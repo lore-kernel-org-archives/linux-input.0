@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795873912;
-	b=YSoxjKt2wUXR3IITW90xocuyrwQ5fbTUpjJpaTro8FZYhlAij6m3iAxNAW6CFvVgjdU6
-	 qyT2PpqnIou0Hkp0z3MzU3e3nacjU55JncFNZ1lawTiV9b05TZWdjAhD9Ud6nh3Y+6Qn4
-	 q+Qgxyvivw3bg1m8sXLsaY+kqgApreEEZPr8lqH68qOehk92oUeeLu384GkzFweicfFoZ
-	 G31YdRUsEPz/1ngHDakZtQfzTGRN1DCT7eBjU+WNcwMVl0CU6KXs0rfAuHQmLM6y+6anU
-	 iCAA5t9O3EMcgz4sCULAe53BrpE6uOVcwz632KXqVAxhEdg7/HC2jTXfcLtSYOazO5Q==
+	t=1795873908;
+	b=nStdO669TVz5pgqKSWdYPw0nraKTg/FeMdgRhIRwzvAc6EQjC80pXs7I+ESSAwz+66c4
+	 ksAuwdWMfLwBqUw8hOKpnqD7tuPMe8DHeRF2eh+Gq8FWQ6c5ibSzzevnDUkJZlCOpdlUR
+	 E2sY66hNEhBqR9hzXiQn1vTz27d5adNfnLPAWJrVGJ6M1bHCWAdusW0Rgv9qYFzt+qzou
+	 IcG00BmX0oUt7b4RbVGY5ZrGYUwppzGKDKXUvuA3qTzkvRvd40CYtT+jjIZ4D8C7L5ZFZ
+	 JtkBkWxP240cbeK6lAxjCOw7LZKS4NXTCWGfDv+2oslg+t6G//t+WldycYfYKbgRLZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795873912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795873908;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Rspamd-Queue-Id;
-	bh=bjLdsgpYe9mamn5E+YpR666RCqIy1t1bYWOxM+a7YQk=;
-	b=fQToU4Aa7MPfioJRQK3wWIfIFy5qONB6FYXKcwiLe08EWevP9O3SYetlqsEbn8V4kIMd
-	 3yPxYzedw/YHnjGitFX9AGFu+U+iWsualqvRGqBCFonOU3Cn6DJ7F13d2ueQPjf4JZuX9
-	 iZBYj0ykl/b7WPIdpcUrNSDIMALW6Cgw5WIgPIlG2Tta/2MBf/KQ0QrBSncw61YWJrfnS
-	 1Z8fam1PweOvfnpZOQpoam21W1DB2h/Xy+UX51dKxC4NtWngjk+7YUS7+yfAO3wEGIymt
-	 0l3XVAWXR4Uoo3DVINxfo0yWP5OQY6m4Fw8VU8NNeskD20WPuIa2QjVq0seRAiWnCRA==
+	bh=rxp+ojsSYP6df0Xl+X5RYTP1fM0f6afciX8XTYdpT1E=;
+	b=pG+OkMp/QClrStmf0WY20sgUTGGV/2lhA/iq3/V9Ww4wcX8BZfDwnvYYxNsusm3Ojltw
+	 S1+LlHPVD45HVxz8emjrle5CUb6UeUI/AY0Bc/n0bFKFx3y0LtkjkTkXY+av6p1T/el5O
+	 W7sq/yvivuKNXJOwUhGJ7SSaDRCOra7aSk4R/c6We+BlYRQh6xukZ+swtcrYFSvZEbGYS
+	 IXLudao1AbuY1VwN6O22UCeaJuKyrdaZJR82Ps5Fjn3Tbr8nMtOSxKYO2pdVMbHQUHHJA
+	 9cI0tZmSnW24NxFTHIT+ECYz3uCZLaTvJ6MIv/LCbHzd6JEppnqOfDYh9kt8+RlWuEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=timmermann.space;
 	spf=pass smtp.mailfrom=timmermann.space;
-	dkim=pass header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b="RpxQR/X4";
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=JfvaIfrc;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431A3606A684;
-	Sat, 28 Nov 2026 13:51:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431A3606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80518606A337;
+	Sat, 28 Nov 2026 13:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80518606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timmermann.space
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timmermann.space
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=RpxQR/X4
+	dkim=pass (2048-bit key, unprotected) header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=JfvaIfrc
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jcBXd1x9QzMlkn;
-	Sat, 28 Nov 2026 14:51:45 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jcBXW6sbQzKp25;
+	Sat, 28 Nov 2026 14:51:39 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timmermann.space;
-	s=MBO0001; t=1795873905;
+	s=MBO0001; t=1795873899;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bjLdsgpYe9mamn5E+YpR666RCqIy1t1bYWOxM+a7YQk=;
-	b=RpxQR/X40AzCemX4SlNOJSgjjbrffVVRlG//M02SmrPg1UIP6Fki+tfvj2g8LZvJQt55Ft
-	gThhNWwTfcrqRQT1B2KIRrmhCyPa055gsKMe9nI08nZFmkhQ7O13TIhoiMl4TOLgEtFyj2
-	nJ4TnfqEHwfnCrlJUFPnzXCb2650xD1Ox/fVLUQt8sUFKMPPctW+zhC44EmV6EGcPfjt7g
-	6nVT63d175U9VXtcZw3ZFrQ7MOSQC1CB0Luw/2+sDlibye6Qfb/M7L1E9dZwM6uIwsiOlX
-	dZo2XatjwSfZjiHh8nLeyua63Z0aukZ3vIPvpQS79Kg7SVTJGusHL9Pnm41D4g==
+	bh=rxp+ojsSYP6df0Xl+X5RYTP1fM0f6afciX8XTYdpT1E=;
+	b=JfvaIfrcj2TigiUqVR1TG8CiMZlJZWNqdm9Ujp0NakY909O53e19zPQ81j/Yy+u2JEhRhF
+	taLyxrThwK94t2tOp5z/W7u3BErWPRch4jW+toVKK/9pOtGkmTn3rO1SJLcglMnGYZTqfH
+	uacssl/Hb3wG9nYWMw3On1Llzua3//FzPtRPjrxP0g3gYMVp6hFBPuV+MI6LjNdFxoF3gS
+	3d64uL34DhBwLF8PnbLhbQ74BNuw31lowkWmAiI3i8cWbA5rrd9xVpySRci91PbVrIwHIY
+	WPtYMP4r6KgA+OIaBxZHzt9TuJaEywlsmls+SURdB6FilCcNWnfz6Q3zqYooxw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of foss@timmermann.space designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=foss@timmermann.space
 From: Lukas Timmermann <foss@timmermann.space>
-Date: Sat, 28 Nov 2026 14:51:34 +0100
-Subject: [PATCH v2 7/7] MAINTAINERS: add entry for Samsung S6SY761
- touchscreen driver
+Date: Sat, 28 Nov 2026 14:51:28 +0100
+Subject: [PATCH v2 1/7] dt-bindings: input: touchscreen: samsung,s6sy761:
+ Add S6SY791 and reset GPIO
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,7 +69,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-lat3st-google-raven-touch-upstream-v2-7-1be5c1029087@timmermann.space>
+Message-Id: <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
 References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
 In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
 To: Lukas Timmermann <foss@timmermann.space>, 
@@ -84,34 +84,101 @@ Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Rspamd-Queue-Id: 4jcBXd1x9QzMlkn
+X-Rspamd-Queue-Id: 4jcBXW6sbQzKp25
 
-Add a MAINTAINERS entry for the S6SY761 driver and its binding, which
-currently have no entry.
+S6SY791 is the SPI-based counterpart of S6SY761. The register map and
+commands are identical for the subset the kernel currently implements.
+Therefore add S6SY791 as a related touch controller.
+
+Optionally, the reset line can be controlled on some boards,
+such as the Google Pixel 6 Pro (raven).
+
+Also reference spi-peripheral-props for the SPI bus properties.
 
 Signed-off-by: Lukas Timmermann <foss@timmermann.space>
 ---
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../input/touchscreen/samsung,s6sy761.yaml         | 51 +++++++++++++++++++++-
+ 1 file changed, 50 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f53047aa8d3c..9de472b68ea9 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24430,6 +24430,13 @@ F:	Documentation/devicetree/bindings/media/samsung,exynos4212-fimc-lite.yaml
- F:	Documentation/devicetree/bindings/media/samsung,fimc.yaml
- F:	drivers/media/platform/samsung/exynos4-is/
+diff --git a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+index 1ffd17af3c53..d7a116b04f41 100644
+--- a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
++++ b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+@@ -8,13 +8,31 @@ title: Samsung S6SY761 touchscreen controller
  
-+SAMSUNG S6SY761 TOUCHSCREEN DRIVER
-+M:	Lukas Timmermann <foss@timmermann.space>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
-+F:	drivers/input/touchscreen/s6sy761*
+ maintainers:
+   - Andi Shyti <andi.shyti@kernel.org>
++  - Lukas Timmermann <foss@timmermann.space>
+ 
+ allOf:
+   - $ref: touchscreen.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: samsung,s6sy791
++    then:
++      allOf:
++        - $ref: /schemas/spi/spi-peripheral-props.yaml#
++        - required:
++            - spi-cpha
++            - spi-cpol
++    else:
++      properties:
++        spi-cpha: false
++        spi-cpol: false
+ 
+ properties:
+   compatible:
+-    const: samsung,s6sy761
++    enum:
++      - samsung,s6sy761
++      - samsung,s6sy791
+ 
+   reg:
+     maxItems: 1
+@@ -22,6 +40,16 @@ properties:
+   interrupts:
+     maxItems: 1
+ 
++  spi-cpha:
++    type: boolean
 +
- SAMSUNG SOC CLOCK DRIVERS
- M:	Krzysztof Kozlowski <krzk@kernel.org>
- M:	Sylwester Nawrocki <s.nawrocki@samsung.com>
++  spi-cpol:
++    type: boolean
++
++  reset-gpios:
++    maxItems: 1
++    description: GPIO connected to the reset pin of the controller
++
+   avdd-supply: true
+   vdd-supply: true
+ 
+@@ -52,3 +80,24 @@ examples:
+             touchscreen-size-y = <4096>;
+         };
+     };
++
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        touchscreen@0 {
++            compatible = "samsung,s6sy791";
++            reg = <0>;
++            spi-max-frequency = <10000000>;
++            spi-cpol;
++            spi-cpha;
++            interrupt-parent = <&gpa9>;
++            interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
++            reset-gpios = <&gpp26 0 GPIO_ACTIVE_LOW>;
++            avdd-supply = <&ldo26_reg>;
++            vdd-supply = <&ldo25_reg>;
++        };
++    };
 
 -- 
 2.56.1

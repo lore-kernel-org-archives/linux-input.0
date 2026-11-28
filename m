@@ -1,63 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.127
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795899540;
-	b=OEnOJ8D0aU9BQh89IwHrAdsyjxQ+dklSNVFhyg8CR++GceKEaCVDNujALf5kBTl5UseJ
-	 EEJWmMoJmBfFkpdHDo2wOc9GzLjQxMCm4jKyiv+dtKQLAfOBE+F/TuxLwUnhww5PNN1vv
-	 TtY1LtcHOj0aXs2c1eG/FEQK62AxJZDyrA6DLJcImkVVi7FD1E9qsX7wXaiDwAeR5BQoE
-	 mc/m6jQXEP/igEFGjk6lLREhpG+mnWe/+zGVyQY9U/7RbgsnP8/xHerJ6ydl6rQZJAfMr
-	 BHiqVsMEPG+ItnkOYwU67/d1D7N/rBjvs7n6qcsNdBD0AsqJRA14OggBK/h4Lka2mBA==
+	t=1795904702;
+	b=QacirZAXgZwWpSWOKF1Ai1fsZKj9b0Ucev7FnzKvojBKXOdxJe0hxmITG3GLwIC0h6hX
+	 qCdfZhksvzl+3W7TXNl8Bo4Ql3vZ3FPVocRhHwX5FXQ0OgPbeJtSdyMoOlh6H2yvCf5Sn
+	 nX9bX+KILZDdMDPsutZt31qwlZtgDTE5sM/7AprgToeI7casN7pYfdIINw+yBZh7EHmJC
+	 hiWOt1urV92G0QYNQGVmHUMq3Qx3YifT/KWlxPpMBNB3kE2NTNhy7LfUkg165D+ANAx1g
+	 Ya1LqIRNATwbogWuEQPtF7y3vgUBbLnBIHZaEMl3Ej7qchesay77oljGkgphoG5WyJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795899540;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:User-Agent:
-	 References:In-Reply-To:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=swqkilnPBv8LTaixY1a5xNnbkKL2bST10HmVS6vAoF0=;
-	b=vsPE4VOrh+1CPIOjOpY4xU5KZblQlmdQLZTTGtOka/zanHk94T+yvo/i3Xyk7VQyHRVB
-	 qp1COZXQ4OcU9VKM6ELqMnwaqgodpQTn3zeDvzKHjpsFjOvogy5U2xxtLwDy0niNlTA6l
-	 U/Zofp0mnE3Mp8bpZk+7hfCzvRgAJtt4pXOft8x8ViG03ZlvAK92CTxvXe5HbVljpIDZ1
-	 /MdDR4T9RNPTxEvYHDXe+KCWaGfi6GtOFbouTgqKhMWgRgGSFyT0w9jkWIbPbaGaDi6Us
-	 Kb0EK7UOuL5UVColKzBOXSz24Yl3LahlQExMRjAd7B/iMVJfhG919DljVMpKo/yZahQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904702;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Lmz8A8Ly0653hpfgff1noF6lfipSKLOmUqtRuIEFZU4=;
+	b=h77xeYWUOxRJxHm8XaQUPU+4Yuqrs7BuaEfGOclb1b6ux0mi7QjMM2ErGZTVlckNP8Dv
+	 3mZVI0pKEk6oZ6pBps/d9eauTX5fZ30mfkAaqueG9l3Kr5X8KcEqxXZzGqex+S7ese8m3
+	 ZB1nzxI51ZKs/pOucT3Gf5C8Qwe8LcpKl1+VxoRWYuTomFd4sTzNuRXccQlmlTPo1qRN4
+	 +4ta3qzCSY+lRzKa5Up3yAswcoLAeOp2UfGJDlyff6mnt6iRjwNy0sy69uailoOFH5vsa
+	 Z44CbPcRY5zVeCZ5UeP1jvmH/e3gqVEhrFRssGFUoC6rGevq6EC7DHNjKa13uKxe4TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=postmarketos.org;
-	spf=pass smtp.mailfrom=postmarketos.org;
-	dkim=pass header.d=postmarketos.org header.i=@postmarketos.org header.a=rsa-sha256 header.s=key1 header.b=P3Ao12PQ;
-	arc=none smtp.remote-ip=95.215.58.127
-Received: from mta1.migadu.com (out-127.mta1.migadu.com [95.215.58.127])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jlAovNoF;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004FD606A31C
-	for <linux-input@vger.kernel.org>; Sat, 28 Nov 2026 20:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 004FD606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=postmarketos.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=postmarketos.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 898E4606A323
+	for <linux-input@vger.kernel.org>; Sat, 28 Nov 2026 22:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 898E4606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=postmarketos.org header.i=@postmarketos.org header.a=rsa-sha256 header.s=key1 header.b=P3Ao12PQ
-X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=swqkilnPBv8LTaixY1a5xNnbkKL2bST10HmVS6vAoF0=;
- c=simple/simple; d=postmarketos.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795899537; v=1; x=1796504337;
- b=P3Ao12PQz57RYVd1/cr5bgQSVKj7tTu2Kjzkykfx61x1gauWe49FBUhsslQj9ObjEgVyoqAR
- /YyscpaG1du4GqYnXQ4A3mLH4vXf4GEYzrIaBMZwPo6FtgfdtGkNUhqF/AXW/S7di0lQsjx8a7l
- nzLtNOeJmA7FrInkqQqURIDfBOSEE5wV4f4ykw3/YlsMchux1NTcuJmlE0UYu9REBEmSEtTekMg
- cE/QT/eX9lWtKAY6YKD4yeH9WlvEAlXjo1pQfGLeKGb5IzxPsT1S2impQulNqUnOiDo9VrxjjC4
- PUMad6IouHaYTqvMDa0fVgEwTdsbYK6sOs0u9JpbzoB5Q==
-X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id db0d9ad53f6f7032;
-	Sat, 28 Nov 2026 20:58:56 +0000
-X-Mizu-Trace-ID: db0d9ad53f6f7032
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 28 Nov 2026 20:58:09 +0000
-From: Ferass El Hafidi <funderscore@postmarketos.org>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Hans de Goede <hansg@kernel.org>, David Heidelberg <david@ixit.cz>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Val Packett <val@packett.cool>, Hendrik Noack <hendrik-noack@gmx.de>, Ferass El Hafidi <funderscore@postmarketos.org>, Sasha Finkelstein <fnkl.kernel@gmail.com>, Jeff LaBundy <jeff@labundy.com>, linux-input@vger.kernel.org, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] Input: wacom_w9000 - rely on touchscreen_parse_properties() for resolution
-User-Agent: meli/0.8.13
-References: <20261103044708.2461481-1-dmitry.torokhov@gmail.com> <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
-In-Reply-To: <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
-Message-ID: <tp8cy3.3dx4chclbanza@postmarketos.org>
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jlAovNoF
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so61331695e9.0
+        for <linux-input@vger.kernel.org>; Sat, 28 Nov 2026 14:25:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1795904700; x=1796509500; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Lmz8A8Ly0653hpfgff1noF6lfipSKLOmUqtRuIEFZU4=;
+        b=jlAovNoFQqjIiuOVzwmDeLW+d5ZRy0GhW+JxuZjJX2QZpUvyGozuFyUenX04tqMRu8
+         qsO/3w1S3Y0zpKiUseiit000BdiwHzv6QL22UadDtk01hw3pZHFV1t93TvPqBucQZFas
+         f9V8zOjaXztyXzaK6CF8Lmg+7Fn/uLyA2YlGym7bbbZ4rR6MrwHvel8FCj1O723fNfJL
+         sM9LPTXQ/4PJcHHdgwZe4ykbVLzIKAYM3jriIPr42tflUVdhMUfJrR9Byppxg8xaMxkP
+         Ol8cHKMnUqdyVG1IZg6IrrGsUEzAuSi5Od8zhI6jb/tsgf2xO+pr2TF3ZLou6qOlVDuk
+         b4Jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795904700; x=1796509500;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lmz8A8Ly0653hpfgff1noF6lfipSKLOmUqtRuIEFZU4=;
+        b=CALwwZLRhSrQ1A7XFaUzn7Y5F4rr71b8L/qk6rxsCf77Y5ay4Gr+hYcT2do3E4WXuC
+         1m9YyRCmD2fty6gLDVOtYldfVZY9VbQQg2IKY5ScETp9JbUah+MZHbjBh8sJQtNp2l2N
+         AkZZe7vqMaqAPDchYjzwOiGkhU4opZwHHUspd2XOslQve/cAf6l0Owe52rEyQ2VLqzjT
+         Cb5AgCjEXncuhp0PCwTYT60KgZ7Hwai8Rc0TJI56Y1/vxnKRPP5RZ9g1TJsLPACLY9dy
+         WV5QJJgVXTtBWeiZVXhbzI/HdbFpRQmZwQM9rPEyRBU/Sh6i7VOWmQSbxR3+tJAGOEaT
+         GFUA==
+X-Forwarded-Encrypted: i=1; AL+hErH2tiTx3Fc9PhhuFfQpk5WCI3FsOKw+7dQzx//paJtehSFVptVvY0d7qNA/LtMwDHA5cgGHVhyn6bbwTA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+qDE7cebsl8ITEbs4XgjcNE5BulrHOfwEKIUHPWGMWidFLDzXm
+	dXLthBhsYUEEpbK52mQuVT5LWVL2FsBNH4SioES/zn/bnqLckwFt4UNdC6kKHTYU76U=
+X-Gm-Gg: AZFdTZfozLJzGrol643LyeEVLoKtcR5EroyQ/zWhwqBsUDAOKepKofmYStUsGSWGC9O
+	BVJNMURt8H7ZHBiqpoZTnsPhazGgYcjNWLPJ47PZsGyJZ75Is3XnWwdzv7dRKEA8FUuTeAn6IHD
+	K1guXtVWphMHn0YOWYZzODKkTc01LZ7Bm+hLYU1XNk/c2e2qtjQ2TBUwoqHqwiuZLswYmh3zE85
+	CNWadX+E7oJ4WHuPsZErktc5R5P3aSBf5FceeUBBZqn/VGwpQxCalxnWNwXbjizrLEHtA2AMM+/
+	SfvDvfuNckh+DB/b4RirwSAmb4seMtNTFONa99KCzR5dMH3pALDr0vfew9kMTk8Zi5Nb5Fy51sg
+	5+eUETfgB75AHubMD1jaGVwIdETMDsWLri/eSUQ2+xuwv6ZiJCHB6jkKrcVlIo7pb0HBsNXzin6
+	eOZLYbQeIbBfZe+RiwU0JHtvlFahQ6Hp4LuzK/q6ifhhx/YH0Oi2t/Tab0zqMMfVYpNJHnP4e4F
+	wPXZRz3N21dwjUOc+rELmitcRJ0toD7Z4VnpclL3q2c0MkjLu20rjGOu+MsYTPWpeLEns3UYWKu
+	qS2llhFsojLzAS4obWGjr6E1VM7CuQKetw==
+X-Received: by 2002:a05:600c:6744:b0:4bb:afae:150d with SMTP id 5b1f17b1804b1-4bbafae24acmr175042105e9.33.1795904699525;
+        Sat, 28 Nov 2026 14:24:59 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb906635c7sm527689265e9.2.2026.11.28.14.24.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 14:24:57 -0800 (PST)
+Date: Sat, 28 Nov 2026 23:24:55 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	linux-input@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Aleksa Savic <savicaleksa83@gmail.com>, 
+	linux-kernel@vger.kernel.org, Ping Cheng <ping.cheng@wacom.com>, 
+	Jason Gerecke <jason.gerecke@wacom.com>, linux-hwmon@vger.kernel.org, 
+	"Christian A. Ehrhardt" <lk@c--e.de>
+Subject: Re: [PATCH v1 0/9] HID: Make driver_data in hid_device_id a union
+Message-ID: <awtTtfZyz_QjM1bN@monoceros>
+References: <cover.1795589119.git.u.kleine-koenig@baylibre.com>
+ <CAA6zWZLp998F363tRSwJ1VuS6djfnGqPDDWjXC3o=JvYkCuOAQ@mail.gmail.com>
+ <87ba5a17-5007-4d41-8cea-76328e789537@roeck-us.net>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -67,26 +104,78 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="z7uvitqvwbnm5fku"
+Content-Disposition: inline
+In-Reply-To: <87ba5a17-5007-4d41-8cea-76328e789537@roeck-us.net>
 
-On Tue, 03 Nov 2026 04:47, Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
->The input core's touchscreen_parse_properties() helper now parses the
->touchscreen-x-mm and touchscreen-y-mm properties and calculates axis
->resolution in units per millimeter automatically, including handling
->axis swapping.
->
->Rely on touchscreen_parse_properties() to configure axis resolutions and
->remove the manual property parsing and resolution assignment block in
->wacom_w9000_probe(), along with the now-unused local variable.
->
->Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
->---
-> drivers/input/touchscreen/wacom_w9000.c | 10 ----------
-> 1 file changed, 10 deletions(-)
->
 
-Acked-by: Ferass El Hafidi <funderscore@postmarketos.org>
+--z7uvitqvwbnm5fku
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 0/9] HID: Make driver_data in hid_device_id a union
+MIME-Version: 1.0
 
-Best regards,
-Ferass
+Hello Guenter,
+
+On Sat, Nov 28, 2026 at 10:50:45AM -0800, Guenter Roeck wrote:
+> On 11/25/26 06:23, Pawel Zalewski wrote:
+> > For the record I did attempt this in the past [1], this approach was
+> > rejected and a series which changes driver_data to be always an
+> > integer was created instead [2]. However, I personally much prefer the
+> > anonymous union approach, given that it will already be the case in
+> > other subsystems. The HID subsystem doesn't need to go its own way and
+> > the alternative is slightly uglier in practice (as you end up looking
+> > up from tables via an index).
+
+I think pointers for HID devices are a tad uglier compared to other
+devices because you can set driver_data using the new_id mechanism. But
+I think that's the fault of new_id and I'd consider throwing that out.
+(Though Pawel's patch idea to only accept driver data values that
+already exist decreases the danger by a big margin. And then pointers
+are not worse than enums/integers.)
+
+> > [1] https://lore.kernel.org/linux-input/20260518-mod-devicetable-hid_de=
+vice_id-v1-0-a08e3989c283@thegoodpenguin.co.uk/
+> > [2] https://lore.kernel.org/linux-input/20260727-mod-devicetable-hid_de=
+vice_id-v3-0-980896ca283e@thegoodpenguin.co.uk/
+> >=20
+> > Reviewed-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+>=20
+> I don't know what happened with that series, but it does miss
+> at least the hwmon driver which also uses driver_data as pointer
+> (patch 5/9 of this series). Personally I don't really care which
+> approach is used, though I do content the notion that using
+> driver_data as pointer would be an "offender" (unless one declares
+> that the Linux kernel would have more than 500 such "offenders".
+>=20
+> On as side note, unless I am missing something, it seems to me that
+> both series above might miss drivers/hid/hid-steelseries-arctis.c,
+> though possibly I misunderstand the code.
+
+I didn't check Pawel's series, but mine has
+
+ drivers/hid/hid-steelseries-arctis.c     |  39 ++-
+
+in the diffstat.
+
+Best regards
+Uwe
+
+--z7uvitqvwbnm5fku
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsLVLUACgkQj4D7WH0S
+/k7Yhwf/bRF6SfVUPUdv5IDyg5Bvb6/Ge69OBPO7mgBwuzosxAj6t1bpH+KZcG7j
+/DPiMUJorGar3/Xg4w7tVAw4Zhr/2sFQilx/eO5bUHYJRNsbGfC7BJTWDUyhg9a6
+eifRsOSYNv7HszCKdsMJ9bBpO7X4sqGzIlZqQeE+3Yuv4Zp5aHG67bR5BTMcjtzs
+6AkUElI/KGejn1wFID+E7C7pfozFR6NL7MxmLac8nfyTaIBNzUUwDRKz6tYrYgRj
+vZnoeM7pvnMo0+jBjc4ww1tqYOgv55CMY4Zs4w9AbS4AX7NLZ/Pm42QfqfQcjIfV
+bJovqtgQiqCC3cFmx5Y+6nIuSsvJ4w==
+=Opjx
+-----END PGP SIGNATURE-----
+
+--z7uvitqvwbnm5fku--

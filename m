@@ -1,71 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795867655;
-	b=ISFwQpaLERdqTzBhmDhFExhNKO6HxC9NIdXnjbhvWP1MerMHzczCA5OWUEeO8PKz2jg9
-	 WQuGcj6asDSBSR5ZckyOfj5hH5dHMZVnbyS7CK0hGHuJtF6G/x1mvRbJC45diAiH2AdXd
-	 95tE1I1eZvz7kerQweftq/LuNrvkMpn0Bq5CTd6ELmVJpf/rmprf+GGw+Som6q5Tg9Sb0
-	 q8T7Cra7qCvHF2uR8CCQ0xbSkTkWfykkZrltygGx2yhQRlZ06PRfiri8IDwYsrLKW3GzC
-	 GL8XNU28nWi0LZZEaVh0TTyRdluO5vMiShgULKyhUzFu3P3w5wJjK9gEMez3bOWdVzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795867655;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=EfY77nMUd/XMRrZpdy8f9H1Yj7czG2fmNnfdOfTEh4A=;
-	b=c5aD3NtoOWYhWaRU51C0iXFyZIzMqmDgwhGnotzjiTXs21Dbv/0gDW4HlRHjdC/qVUfp
-	 Kx31i1pF/zRGfIkv+zzoDhbv4bc9O4gczU/PmbIYUvuXjEPVKUi9ySp1wj9QMWC9NepMb
-	 kq5LZvlevkuNy+CQaSTGDDZ4p2ssLYI4Hnf8+9zR2wUrWrTGMqWRL7srer+noXFgf58En
-	 7BtsjpRY936z6vp+IMqACvTmnEWd0Cv44YtRCrXoZXWF63S+QqzWVLom2oLkSZJCqhl3D
-	 NM01GTKQFCSbiZ5FiGea0stcjov8V3uNpM08bFpLXhknY/EDKPunrWMJN6ThUHDll1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Lh6857Yw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795872007;
+	b=V3NkErxnOE8rs088YIvx3RV09Pih5nhmrsKUEEreZwB2Pd1JlyDGrBqbbyCjsQvMDDiq
+	 cG3sMJg1IN9lJxHTFGt2HTfSMUdFDLKcvZb514IJQBgo1iJVnGvk4YONABvggNx9cnV/9
+	 4tgJ7zmcIG7D0ToXgBcITSd34FR97yjC37pix7CQy01xbhyLxttqjBph7yKoNWP/lw4XZ
+	 UxqDQnB/Q90NmYEPtk8GBzcW/quDH206e3x4wtKY0eb+WVq2zRbQRx0kWHNmtF/hopck3
+	 bSQgBJ8GYRb2TlEJODFtoogrDZYu3vGvjxd5xX0WdWNW2IXZhh66jXXMdC+w2XIcCwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795872007;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=m1rJYGaETJoIt4vHS89MbOH+bFiOGF3Tj2iPlcPve+Q=;
+	b=0a//R30DqaEQ0HSXZRLrm/0sA4IK/OXAo7lmDmaXRVINa8lJYCgaVXc40mvgr5qAN1Aw
+	 96m4BdP5mb5+cb/KRZge1NwEV01ks9VuXl0RL5ar7ZON3neOGpk+w1AGBTmKQTVOkhB1c
+	 wNtLjBYySmnC7fDxSiw0CkLMtSHUJJ2tAhK1Qfw6+mDp+2BY5CCP/yWOytVY9yQPw1U9e
+	 j1VA5PUTdTCtXAlCcKDqg1OPJ8PnQT8pM+Tt+/9MBP5SasV1yUiFcYQM5SL1qXG5I3Jih
+	 gmXtYMNCGgEkZq7zqUkMeWR+BolwbNXakGmKy+ylfKcOwXXojoMz8XQDaAaB4+LL91Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=hendrik-noack@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Uzr5uWx8;
+	arc=none smtp.remote-ip=212.227.15.19
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA58606A31C;
-	Sat, 28 Nov 2026 12:07:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA58606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418C3606A31F
+	for <linux-input@vger.kernel.org>; Sat, 28 Nov 2026 13:20:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 418C3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Lh6857Yw
-ARC-Seal: i=1; a=rsa-sha256; t=1795867638; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=h8JqIeVeUdIxnajW+PoP1/fgsxkRVOnptaU2i1dzjTjkCQsGd/19QRSKlHlreY1rlW3Fc1xfBzL2DpshSLlxX26nQ0V3dHa7TeUAbFjxMysNhNs1uMQTv/Svn8Dv8Bk7h0elkPDzkeonx+eqbouW1NLuBDvovvEHoKlH/7rxvDY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795867638; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EfY77nMUd/XMRrZpdy8f9H1Yj7czG2fmNnfdOfTEh4A=; 
-	b=AdRUKZLfG+pegqQGHdTN6Mrrq4dqaqUijEEeXpctjK/+rV+KSPGi2GtVdVdAOTUoqVUuUHTQe5Fyd2Rn260RS6GKmFuY+J/eKArzAqUlnZNbXnptkSl47Z4dbSh6jeQv7DIVDjE+AkuDe+sKV9FO5x+ZiWG3Ms/FAKrlcNrghiE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Lh6857YwkqpiHZcjCTepz2Fzr9AZuqv8nuqkQsfvJd3a43sFNnccuMGfi0ixaPDASIt4xUnM7y5wc9pOMCIAVxZZxKjoxiEb0oX/0ypPJufAUEDsgaz0OGlZGDMYcovJo0wmlyJL6PWm3yt8p76zOnCPSd4ORgvNOPFiiGTQLM8cw0hfavJQSMNJs6tuQCGwnhRoMSPXsccNpAksdcBCM4ulCDUrTBY5SKsiMeGOtJ9C4IZ+1Zi1yxpTRV1AOL5P2hn90WEIAhlZkv2555KEhVHnRC5gtTX9Mwk9aGbxq9IIkhosTRckMHaP5zdGqtLKXY32mrPbEjpYrTJEl3obrQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=EfY77nMUd/XMRrZpdy8f9H1Yj7czG2fmNnfdOfTEh4A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795867635726937.8721215312081;
-	Sat, 28 Nov 2026 04:07:15 -0800 (PST)
-Message-ID: <cf6c5f79994e9b1aaa3aca7aac81b00581e89990.camel@rong.moe>
-Subject: Re: [PATCH v3 2/2] HID: lenovo-legion: Add keyboard backlight
- driver for Legion Gen 10
-From: Rong Zhang <i@rong.moe>
-To: ciro.pedrini@gmail.com, Mark Pearson <mpearson-lenovo@squebb.ca>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Ike Panhc
- <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>,  Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, Jiri Kosina
- <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: David Cemin <dcemin@nvidia.com>, Werner Sembach
- <wse@tuxedocomputers.com>,  Aaron Erhardt <aer@tuxedocomputers.com>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-input@vger.kernel.org
-In-Reply-To: <20261127-legion-lighting-rfc-v3-2-15c55d9f15b7@gmail.com>
-References: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com>
-		 <20261127-legion-lighting-rfc-v3-2-15c55d9f15b7@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 20:01:03 +0800
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=hendrik-noack@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Uzr5uWx8
+DKIM2-Signature:  i=1; m=1; t=1795872004;
+ mf=PGhlbmRyaWstbm9hY2tAZ214LmRlPg==;
+ rt=PGxpbnV4LWlucHV0QHZnZXIua2VybmVsLm9yZz4=;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:clkyVl/YDm3jhBaNYSUJw6OfU4sa
+   /HqMT5/Sa03PcBiqDzbgMUCASDPnYIK+fRmjd+JttvnYGwer7nI59PFHhQnTtQTeWGyVzPKpEPA
+   LQpIeKe0UkylxqAjb9i81dsqldemXYBtLOFxpNqmIj5ANrpK05LYTt8njW85KSA72lgv0KWFmF1
+   X/Q9AWsObTz78wzchHztw/kpulpZkKceSMhX2I/nW0XCP5hfMBpxyLpoqKvouUTtIcNFg/VFHgF
+   KlRPUfM1+WcjAtuFNc5HEJ35bKhHZUcmT6hKsL5IyVclimaePSUoR9oOXDtk6zRxByhu6N37iai
+   EQSJgNZJxWP+BQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   5863fzWWGEWxSVNKjzVCIa/s15yMJ7gk8bZ/1ucfbhk=:
+   m1rJYGaETJoIt4vHS89MbOH+bFiOGF3Tj2iPlcPve+Q=,
+  sha512:
+   mMhdFnnaEYVLPVCheG2NSmoaQymSUvI2D/kJ5uJIRffOwpCWLEu1CQ4rNuetMbzB+A8hkXGuCbm+yVVWYEfU5w==:
+   +Qo7Wu+CnP27wc2JP0NR2oRbIqBA1P2oeA/ZCLNz/vLNZ0gsfjx0qTfj52PNOyOQg3Vqj7F6iDA6KQ/3BkRnuw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1795872001; x=1796476801; i=hendrik-noack@gmx.de;
+	bh=m1rJYGaETJoIt4vHS89MbOH+bFiOGF3Tj2iPlcPve+Q=;
+	h=X-UI-Sender-Class:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=Uzr5uWx8QQacBj47Z1c608zg5LC0HpFVUnEchzr97fghvMCZYdJ+4mhG84Xp2ZJ3
+	 19Kg4cmo75ar5kBQm/YuQ2xYMik4RqjnYmNOqWTjGoCQZTaZqzOagrCyiBOHK+Wq7
+	 ichaeSvedjrwWGCI2j/aZmrN0M055XIJbuN2Z7hixmsc9k1VplidKOR5viRQub8Td
+	 1e1GYPKjjFIKSwAn6xVfgdqjUqLaOTSF6oaWHXU+6eIYUSbz024SEaCzorP2KgFlM
+	 TbsOM+mEgScKDSCHlrGfCPWkdhnee0sruF7pzrNlsca46EKCFvCkcWuMRIVN9RdD8
+	 0dJ0IlLVX9sZ+WOJ7Q==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MryXH-1yKwS51Son-00ZnLv; Sat, 28
+ Nov 2026 14:20:00 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -75,465 +78,153 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1-4 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 2/2] Input: wacom_w9000 - add support for Wacom WEZ01
+From: Hendrik Noack <hendrik-noack@gmx.de>
+To: Nizat Mikayilli <nacht@dxdmail.cc>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Hendrik Noack <hendrik-noack@gmx.de>, 
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261108-b4-wacom-w9000-wez01-v1-2-c2b5e3466187@dxdmail.cc>
+References: <20261108-b4-wacom-w9000-wez01-v1-0-c2b5e3466187@dxdmail.cc>
+ <20261108-b4-wacom-w9000-wez01-v1-2-c2b5e3466187@dxdmail.cc>
+Date: Sat, 28 Nov 2026 14:19:41 +0100
+Message-Id: <179587198100.69147.18218538382840865336.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Provags-ID: V03:K1:K4rsE18hJXrolU+CU7tk880ZhJonto/6qLYmyD+wKgJyrfGW169
+ 5Z0o1z1jbFyRCghqUKmr+pQDmAhXYNFnUeFjHwLvcMo7M+sR0C0O7tOKJcATLWzvtr7uJA3
+ lGViREa8bhtFLQJxWe265IEpHi8Too+QNBPmeSsvzZjx1DadqDBtOjJoivQCe7vJk0i4z5/
+ vnlBiKzseSs6EXDFv1Mgg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:18vSrmzTbRQ=;l6fgaRPzmNwdJsztCRX+dhSHQAa
+ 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
 
-Hi Ciro,
-
-Thanks for working on this. I believe we are on the right way, but I
-still have several concerns.
-
-On Fri, 2026-11-27 at 01:11 +0000, Ciro Pedrini via B4 Relay wrote:
-> From: Ciro Pedrini <ciro.pedrini@gmail.com>
+> The WEZ01 uses the W9000 query and coordinate layout, but it is queried
+> with a plain 32-byte read that returns the query at offset 16. Its
+> messages are 17 bytes long, with the packet type in the low nibble of
+> the first byte, and only coordinate messages (type 1) are handled.
+> Pressure is 12 bits wide.
 >=20
-> The keyboard backlight of the Lenovo Legion Pro 7 16IAX10H (2025) has no
-> Linux support: on the test unit nothing ever lit, because the keyboard
-> controller's brightness was 0 from the factory and nothing exposes it.
+> The protocol comes from Samsung's GPL driver for the Galaxy Tab S9.
 >=20
-> The ITE 8258 keyboard controller (048d:c197) is the built-in keyboard and
-> carries a vendor protocol on feature report 0x07 (up to 960 bytes): a
-> request, answered by reading the report back. Its hardware brightness,
-> 0..9, is stored in the controller and applies to every LED of the machine
-> (keys, front strip, rear vents, lid logo). The firmware handles Fn+Up and
-> Fn+Down itself and reports the new level on vendor input report 5; it
-> reports every other set there too, the host's and unchanged ones
-> included.
->=20
-> Expose the brightness as a kbd_backlight LED, legion::kbd_backlight, with
-> brightness_hw_changed for the hotkeys so that desktops show their OSD.
-> Only a change of the level is reported there, so the host's own sets and
-> Fn+Space, which come back with the level already known, are not.
-> Unregistering keeps the level (LED_RETAIN_AT_SHUTDOWN): switching it off
-> would be stored by the controller.
->=20
-> The colours stay the controller's own effects, which Fn+Space cycles. The
-> machine's HID LampArray (048d:c193) is left to hid-generic, or to a
-> generic LampArray driver.
->=20
-> Tested on the 16IAX10H (83F5) with 7.3 as a module: brightness from sysfs
-> and KDE, the hotkeys with KDE's OSD, suspend/resume, unbinding and
-> rebinding.
->=20
-> Signed-off-by: Ciro Pedrini <ciro.pedrini@gmail.com>
-> ---
-> Prepared with Claude Code (Claude Opus 5.5) from measurements on the
-> laptop (usbmon captures) and analysis of the vendor's Windows software
-> for interoperability; I reviewed and tested it.
-> ---
->  MAINTAINERS                     |   1 +
->  drivers/hid/Kconfig             |  12 ++
->  drivers/hid/Makefile            |   1 +
->  drivers/hid/hid-ids.h           |   1 +
->  drivers/hid/hid-lenovo-legion.c | 293 ++++++++++++++++++++++++++++++++++=
-++++++
->  5 files changed, 308 insertions(+)
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ba7650cb86b0..6c622b50ac9b 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -15187,6 +15187,7 @@ F:=09Documentation/ABI/testing/sysfs-driver-hid-l=
-enovo-go
->  F:=09Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s
->  F:=09drivers/hid/hid-lenovo-go-s.c
->  F:=09drivers/hid/hid-lenovo-go.c
-> +F:=09drivers/hid/hid-lenovo-legion.c
->  F:=09drivers/hid/hid-lenovo.c
-> =20
->  LENOVO YOGA BOOK 9 KEYBOARD DOCK DRIVER
-> diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-> index 2481bc01c435..336be96dcd66 100644
-> --- a/drivers/hid/Kconfig
-> +++ b/drivers/hid/Kconfig
-> @@ -652,6 +652,18 @@ config HID_LENOVO_GO_S
->  =09S. Say M here to compile this driver as a module. The module will be =
-called
->  =09hid-lenovo-go-s.
-> =20
-> +config HID_LENOVO_LEGION
-> +=09tristate "Lenovo Legion laptop keyboard backlight"
-> +=09depends on USB_HID
-> +=09depends on LEDS_CLASS
-> +=09help
-> +=09Support for the LEDs of some Lenovo Legion laptops since 2025, with
-> +=09the brightness changes initiated by predefined shortcuts (e.g.,
-> +=09Fn+Up/Down) reported via brightness_hw_changed.
-> +
-> +=09Say M here to compile this driver as a module. The module will be cal=
-led
-> +=09hid-lenovo-legion.
-> +
->  config HID_LETSKETCH
->  =09tristate "Letsketch WP9620N tablets"
->  =09depends on USB_HID
-> diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-> index 43a8eb0f389b..713bb1c89861 100644
-> --- a/drivers/hid/Makefile
-> +++ b/drivers/hid/Makefile
-> @@ -78,6 +78,7 @@ obj-$(CONFIG_HID_LCPOWER)=09+=3D hid-lcpower.o
->  obj-$(CONFIG_HID_LENOVO)=09+=3D hid-lenovo.o
->  obj-$(CONFIG_HID_LENOVO_GO)=09+=3D hid-lenovo-go.o
->  obj-$(CONFIG_HID_LENOVO_GO_S)=09+=3D hid-lenovo-go-s.o
-> +obj-$(CONFIG_HID_LENOVO_LEGION)=09+=3D hid-lenovo-legion.o
->  obj-$(CONFIG_HID_LETSKETCH)=09+=3D hid-letsketch.o
->  obj-$(CONFIG_HID_LOGITECH)=09+=3D hid-logitech.o
->  obj-$(CONFIG_HID_LOGITECH)=09+=3D hid-lg-g15.o
-> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-> index 91319aa6516d..992b9b147e95 100644
-> --- a/drivers/hid/hid-ids.h
-> +++ b/drivers/hid/hid-ids.h
-> @@ -773,6 +773,7 @@
->  #define USB_DEVICE_ID_ITE_LENOVO_YOGA2  0x8350
->  #define I2C_DEVICE_ID_ITE_LENOVO_LEGION_Y720=090x837a
->  #define USB_DEVICE_ID_ITE_LENOVO_YOGA900=090x8396
-> +#define USB_DEVICE_ID_ITE_LENOVO_LEGION_GEN10_KBD=090xc197
->  #define I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_KEYBOARD=090x8987
->  #define I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_G11_KEYBOARD=090x83db
->  #define USB_DEVICE_ID_ITE8595=09=090x8595
-> diff --git a/drivers/hid/hid-lenovo-legion.c b/drivers/hid/hid-lenovo-leg=
-ion.c
-> new file mode 100644
-> index 000000000000..cfd42c52500f
-> --- /dev/null
-> +++ b/drivers/hid/hid-lenovo-legion.c
-> @@ -0,0 +1,293 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * HID driver for the keyboard backlight of Lenovo Legion laptops.
-> + *
-> + * The ITE 8258 keyboard controller (048d:c197) is the built-in keyboard=
- and
-> + * carries Lenovo's vendor lighting protocol on feature report 0x07 (up =
-to
-> + * 960 bytes): a request (struct legion_msg), answered by reading the re=
-port
-> + * back with a GET_FEATURE. Requests and answers may be shorter than the
-> + * report; the answer is ready as soon as the request has been sent.
-> + *
-> + * The backlight brightness is op 0xCE (set) / 0xCD (get), 0..9, stored =
-in the
-> + * controller; it applies to every LED of the machine (keys, front strip=
-, rear
-> + * vents, lid logo). The firmware handles Fn+Up / Fn+Down itself and rep=
-orts
-> + * the new level on vendor input report 5 (struct legion_event). It repo=
-rts
-> + * every other set the same way, also the host's and unchanged levels.
-> + *
-> + * The colours are the controller's own effects. The LEDs can also be ha=
-nded
-> + * to the HID LampArray of the "Lenovo Lighting" device (048d:c193), whi=
-ch
-> + * this driver leaves to others.
-> + */
-> +
-> +#include <linux/build_bug.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/container_of.h>
-> +#include <linux/device.h>
-> +#include <linux/hid.h>
-> +#include <linux/leds.h>
-> +#include <linux/minmax.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/overflow.h>
-> +#include <linux/slab.h>
-> +#include <linux/string.h>
-> +#include <linux/types.h>
-> +
-> +#include <asm/byteorder.h>
-> +#include <asm/rwonce.h>
-> +
-> +#include "hid-ids.h"
-> +
-> +#define LEGION_REPORT_ID=09=090x07
-> +
-> +#define LEGION_OP_GET_BRIGHTNESS=090xcd
-> +#define LEGION_OP_SET_BRIGHTNESS=090xce
-> +#define LEGION_MAX_BRIGHTNESS=09=099
-> +
-> +#define LEGION_EVENT_REPORT_ID=09=090x05
-> +#define LEGION_EVENT_BRIGHTNESS=09=090x02=09/* set by the host, Fn+Up, F=
-n+Space */
-> +#define LEGION_EVENT_BRIGHTNESS_DOWN=090x03=09/* Fn+Down */
-> +
-> +/* Request, and its answer: the value is params[0]. */
-> +struct legion_msg {
-> +=09u8 report_id;
-> +=09u8 op;
-> +=09__le16 len;=09=09=09/* of params */
-> +=09u8 params[];
-> +} __packed;
-> +
-> +#define LEGION_REPORT_PARAM_SIZE=09956
-> +#define LEGION_REPORT_SIZE=09=09960
-> +static_assert(struct_size_t(struct legion_msg, params, LEGION_REPORT_PAR=
-AM_SIZE) =3D=3D
-> +=09      LEGION_REPORT_SIZE);
-> +
-> +struct legion_event {
-> +=09u8 report_id;
-> +=09u8 event;
-> +=09u8 level;=09=09=09/* brightness after the change */
-> +} __packed;
-> +
-> +struct legion_kbd {
-> +=09struct hid_device *hdev;
-> +=09struct mutex lock;=09=09/* one request/answer exchange at a time */
-> +=09struct led_classdev led;
-> +=09u8 level;=09=09=09/* last level set, read or reported */
-> +};
-> +
-> +/*
-> + * Send one request. When @answer is non-NULL, read the controller's ans=
-wer
-> + * and return its value there.
-> + */
-> +static int legion_raw_command(struct legion_kbd *kbd, u8 op, const u8 *p=
-arams,
-> +=09=09=09      size_t len, u8 *answer)
-> +{
-> +=09size_t get_size =3D struct_size_t(struct legion_msg, params, 1);
-> +=09size_t set_size =3D struct_size_t(struct legion_msg, params, len);
-> +=09struct hid_device *hdev =3D kbd->hdev;
-> +=09int ret;
-> +
-> +=09if (len > LEGION_REPORT_PARAM_SIZE)
-> +=09=09return -EINVAL;
-> +
-> +=09/* Not on the stack: usbhid passes the buffer to the USB core for DMA=
-. */
+> Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
 
-Whoops, missed that.
+Reviewed-by: Hendrik Noack <hendrik-noack@gmx.de>
+Tested-by: Hendrik Noack <hendrik-noack@gmx.de>
 
-> +=09struct legion_msg *msg __free(kfree) =3D
-> +=09=09kzalloc_flex(*msg, params, max(len, 1));
-> +=09if (!msg)
-> +=09=09return -ENOMEM;
-> +
-> +=09msg->report_id =3D LEGION_REPORT_ID;
-> +=09msg->op =3D op;
-> +=09msg->len =3D cpu_to_le16(len);
-> +=09memcpy(msg->params, params, len);
-> +
-> +=09guard(mutex)(&kbd->lock);
+I tested it on my n1awifi and v1awifi, both of which have the Wacom
+W9007A. It still works on them as before.
 
-Since you need to serialize SET_REPORT and GET_REPORT anyway, we can use
-a preallocated buffer as v2 did. Sorry for the confusion.
+Best regards
 
-> +
-> +=09ret =3D hid_hw_raw_request(hdev, LEGION_REPORT_ID, (u8 *)msg, set_siz=
-e,
-> +=09=09=09=09 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-> +=09if (ret < 0)
-> +=09=09return ret;
-> +=09if (!answer)
-> +=09=09return 0;
-> +
-> +=09memset(msg, 0, get_size);
-
-I am not sure why this is required.
-
-> +=09ret =3D hid_hw_raw_request(hdev, LEGION_REPORT_ID, (u8 *)msg, get_siz=
-e,
-> +=09=09=09=09 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-> +=09if (ret < 0)
-> +=09=09return ret;
-> +=09if (ret < get_size || msg->report_id !=3D LEGION_REPORT_ID ||
-> +=09    msg->op !=3D op) {
-> +=09=09hid_dbg(hdev, "unexpected answer to 0x%02x\n", op);
-> +=09=09return -EIO;
-> +=09}
-> +
-> +=09*answer =3D msg->params[0];
-> +=09return 0;
-> +}
-> +
-> +static int legion_simple_command(struct legion_kbd *kbd, u8 op, u8 param=
-,
-> +=09=09=09=09 u8 *answer)
-> +{
-> +=09return legion_raw_command(kbd, op, &param, sizeof(param), answer);
-> +}
-> +
-> +static int legion_brightness_set(struct led_classdev *led,
-> +=09=09=09=09 enum led_brightness value)
-> +{
-> +=09struct legion_kbd *kbd =3D container_of(led, struct legion_kbd, led);
-> +=09u8 old =3D READ_ONCE(kbd->level);
-> +=09int ret;
-> +
-> +=09if (value > led->max_brightness)
-> +=09=09return -EINVAL;
-> +
-> +=09/* Before sending: the report of this set may come before we return. =
-*/
-> +=09WRITE_ONCE(kbd->level, value);
-> +=09ret =3D legion_simple_command(kbd, LEGION_OP_SET_BRIGHTNESS, value, N=
-ULL);
-> +=09if (ret)
-> +=09=09WRITE_ONCE(kbd->level, old);
-
-This is very fragile. Could you serialize legion_brightness_{set,get}()
-and legion_raw_event() with kbd->lock, rather than deferring the
-serialization to legion_raw_command()? Note that in this manner you'll
-need to add a lockdep assertion to the latter.
-
-Thanks,
-Rong
-
-> +
-> +=09return ret;
-> +}
-> +
-> +static enum led_brightness legion_brightness_get(struct led_classdev *le=
-d)
-> +{
-> +=09struct legion_kbd *kbd =3D container_of(led, struct legion_kbd, led);
-> +=09u8 value;
-> +=09int ret;
-> +
-> +=09ret =3D legion_simple_command(kbd, LEGION_OP_GET_BRIGHTNESS, 0, &valu=
-e);
-> +=09if (ret) {
-> +=09=09hid_dbg(kbd->hdev, "reading the brightness failed: %d\n", ret);
-> +=09=09return ret;
-> +=09}
-> +
-> +=09if (value > led->max_brightness) {
-> +=09=09hid_dbg(kbd->hdev, "brightness out of range: %u\n", value);
-> +=09=09return -EIO;
-> +=09}
-> +
-> +=09WRITE_ONCE(kbd->level, value);
-> +=09return value;
-> +}
-> +
-> +static int legion_raw_event(struct hid_device *hdev, struct hid_report *=
-report,
-> +=09=09=09    u8 *data, int size)
-> +{
-> +=09const struct legion_event *ev =3D (const struct legion_event *)data;
-> +=09struct legion_kbd *kbd =3D hid_get_drvdata(hdev);
-> +
-> +=09if (size < sizeof(*ev) || ev->report_id !=3D LEGION_EVENT_REPORT_ID)
-> +=09=09return 0;
-> +
-> +=09if (ev->event !=3D LEGION_EVENT_BRIGHTNESS &&
-> +=09    ev->event !=3D LEGION_EVENT_BRIGHTNESS_DOWN)
-> +=09=09return 0;
-> +
-> +=09if (ev->level > kbd->led.max_brightness) {
-> +=09=09hid_dbg(hdev, "brightness event out of range: %u\n", ev->level);
-> +=09=09return 0;
-> +=09}
-> +
-> +=09/*
-> +=09 * Only a change of the level is the hardware's own: the host's sets
-> +=09 * and Fn+Space are reported too, with the level already known.
-> +=09 */
-> +=09if (ev->level =3D=3D READ_ONCE(kbd->level))
-> +=09=09return 0;
-> +=09WRITE_ONCE(kbd->level, ev->level);
-> +
-> +=09/*
-> +=09 * hid-core calls this only after probe() has returned and not once
-> +=09 * remove() has started, so the LED is registered.
-> +=09 */
-> +=09led_classdev_notify_brightness_hw_changed(&kbd->led, ev->level);
-> +
-> +=09return 0;=09/* let hid-core handle the report as usual */
-> +}
-> +
-> +static void legion_stop(void *data)
-> +{
-> +=09struct hid_device *hdev =3D data;
-> +
-> +=09hid_hw_close(hdev);
-> +=09hid_hw_stop(hdev);
-> +}
-> +
-> +static int legion_probe(struct hid_device *hdev, const struct hid_device=
-_id *id)
-> +{
-> +=09struct legion_kbd *kbd;
-> +=09int ret;
-> +
-> +=09/*
-> +=09 * Keep the input devices hid-generic creates for this keyboard (whic=
-h
-> +=09 * sets the same quirk): without it the keyboard, its consumer keys a=
-nd
-> +=09 * its radio button would become one input device.
-> +=09 */
-> +=09hdev->quirks |=3D HID_QUIRK_INPUT_PER_APP;
-> +
-> +=09ret =3D hid_parse(hdev);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-> +=09kbd =3D devm_kzalloc_obj(&hdev->dev, *kbd);
-> +=09if (!kbd)
-> +=09=09return -ENOMEM;
-> +
-> +=09ret =3D devm_mutex_init(&hdev->dev, &kbd->lock);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-> +=09kbd->hdev =3D hdev;
-> +=09hid_set_drvdata(hdev, kbd);
-> +
-> +=09ret =3D hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-> +=09/* Keep the interrupt endpoint polled so hotkey reports always arrive=
-. */
-> +=09ret =3D hid_hw_open(hdev);
-> +=09if (ret) {
-> +=09=09hid_hw_stop(hdev);
-> +=09=09return ret;
-> +=09}
-> +
-> +=09ret =3D devm_add_action_or_reset(&hdev->dev, legion_stop, hdev);
-> +=09if (ret)
-> +=09=09return ret;
-> +
-> +=09kbd->led.name =3D "legion::kbd_backlight";
-> +=09kbd->led.max_brightness =3D LEGION_MAX_BRIGHTNESS;
-> +=09kbd->led.brightness_set_blocking =3D legion_brightness_set;
-> +=09kbd->led.brightness_get =3D legion_brightness_get;
-> +=09kbd->led.flags =3D LED_RETAIN_AT_SHUTDOWN | LED_BRIGHT_HW_CHANGED;
-> +
-> +=09return devm_led_classdev_register(&hdev->dev, &kbd->led);
-> +}
-> +
-> +static void legion_remove(struct hid_device *hdev)
-> +{
-> +=09/*
-> +=09 * Done via devm, the LED first. Without .remove, hid-core would stop
-> +=09 * the device before releasing devm resources: before the LED is gone=
-,
-> +=09 * and twice.
-> +=09 */
-> +}
-> +
-> +static const struct hid_device_id legion_devices[] =3D {
-> +=09{ HID_USB_DEVICE(USB_VENDOR_ID_ITE, USB_DEVICE_ID_ITE_LENOVO_LEGION_G=
-EN10_KBD) },
-> +=09{ }
-> +};
-> +MODULE_DEVICE_TABLE(hid, legion_devices);
-> +
-> +static struct hid_driver legion_driver =3D {
-> +=09.name =3D "hid-lenovo-legion",
-> +=09.id_table =3D legion_devices,
-> +=09.probe =3D legion_probe,
-> +=09.remove =3D legion_remove,
-> +=09.raw_event =3D legion_raw_event,
-> +};
-> +module_hid_driver(legion_driver);
-> +
-> +MODULE_AUTHOR("Ciro Pedrini <ciro.pedrini@gmail.com>");
-> +MODULE_DESCRIPTION("Keyboard backlight of Lenovo Legion laptops");
-> +MODULE_LICENSE("GPL");
+=2D-=20
+Hendrik Noack <hendrik-noack@gmx.de>

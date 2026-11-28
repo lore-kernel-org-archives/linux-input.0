@@ -1,74 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875710;
-	b=glc/Ndh2wc4ro+Fm4wWW9YJ0vGIeFEJfMDStARkZAebEqqQpHLXxKGjb/ywlYqi1ZU8Y
-	 g44I4f17NWmjs1Rn876URQsoHX5sFpg1L1eRTrupTlef/AHceKhcxPVRQdqcY4J0VVOwZ
-	 A9NzRQGV6Fn12xN3eggkrWifO3E3fIf/sYI13zmhUz1Cty0byAXal35s64fhAZh5IreFd
-	 9LqbI5kRrUPoJY13Uf+K9t5C8aVM92vM3xQh2M1ePmF217ztrm7KmCtzFCL/GtrCl1EHK
-	 ck8WMv/EOVUaIrvOLoNQVQSF7IaoecG+mIOP7bdhM0zIITXooearcjlGLny0l5merqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875710;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=hWaQYkONkEBdIsdoNCW8IYt59DBrx+8L3gmIcFUUadI=;
-	b=WwrpomyudO7XLytLU6CHyByTS2B1Z1kf+YQVgb4EJ0HqnfadPtsSKF87vZL2unkHGuZN
-	 uoIG4VZOpsRCjsGEsjUGewcEP4qAKKddcaRQbZdNikqN5qfhdE6VNbI8ZU9PAxTSlgX6G
-	 27PFIrqzNxzVVgjHAntFyEUIEpcema2Lp0VuUp51fIiTstOGZSKEprdcDiHx/0KQzG4D4
-	 cl7JjN8L0bCa2tAt5xTtGuXLS2AMwBY4GQqr8gCyOxvjVeJVBqSQDdsZ8cLMEkqJfRfU4
-	 k++9ldatTDuh6gOojkjG8gUi0le7VdYqtaJLSVomj86Ucu2vDfSbkUW5fDtTbwiJfYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=hendrik-noack@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=JOAsYfyQ;
-	arc=none smtp.remote-ip=212.227.17.20
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795888027;
+	b=Q+FiXAVDNXgLWivp/7EZDgwCQIGGfmHG/2B07InyVG+Gw4KjNQkONN9tieAaSYdk8uZW
+	 PPzwocHib45+r3TGDcaJZm+gg8z0LoU0WMIeBqZUKfRDyrC+36KiMCxBwJJCXcodP+HFU
+	 m6VtcVxKeO1mS0gBNJuiTzFoLON8EHwzdQR/t6krxftQir3X8IhboOYXuMHifAjZ+qqpp
+	 u3szN1dakvd4Bpo9fZSmSJ3u/Wr6rAxyq3FxRMVqTDJwZXK1VxUytTmYbAH0/yhVPETTz
+	 AV8j3COiumkSdxBbnxiseZ456woVRJ3mQ0IdsoySFRw10dhn6vFvqlJ8dFv/WBS9nlA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795888027;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=e7ytIhbq5s5fkzbnVsOzShEfWIGDI2CBgZjX2gzTPSU=;
+	b=gmHLgb2OLI+c0f/UeHcFkJto2L5tonYtJCBMHs6yxPBQUMbXm6fP1a9CwfCG1pnSusHP
+	 pFZWbnzkWJHdJmN6S89gvrfZybWVuEBhbLB2druMQ+ugAZJBxuMC1jxbM54kJZ2KH+UV6
+	 p6iaxL1z1G2eVECqVI6SUf4ATvQm73nFHWlBbzORD30GPNOB9pyvNMOypqZQw2g39RNma
+	 McAi9ZwfvkOB7Ju8IDQQmczpz3j6LAZRfYrA7nbgAv5UgObd5/ETUHSQz4A/EseTfeI24
+	 vYDl0Qh0GwXhPgPb+dZqUDgsZilb1BPx3ltVsVXvcu+YYu7LUOFEz/3K7DchcLX/gYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.it;
+	spf=pass smtp.mailfrom=outlook.it;
+	dkim=pass header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=g5CulCEz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.15
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazolkn19012015.outbound.protection.outlook.com [52.103.14.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDF2606A31C
-	for <linux-input@vger.kernel.org>; Sat, 28 Nov 2026 14:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDF2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87BC606A31C;
+	Sat, 28 Nov 2026 17:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B87BC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=hendrik-noack@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=JOAsYfyQ
-DKIM2-Signature:  i=1; m=1; t=1795875707;
- mf=PGhlbmRyaWstbm9hY2tAZ214LmRlPg==;
- rt=PGxpbnV4LWlucHV0QHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.de;
- s=s31663417:rsa-sha256:d/OMJBlrcBtE1wgmV9xA3dd29mfF
-   9VsZbkHjUKz8YMp0qCHKMYnYeAXrcoS0CKzt8ux+mqqKxlhl6CXNpy22ICwLlXgTckTrBpvDbKg
-   1bqvkWdst427+8jHhxl9D2BeUzYgHaQ4+B01AWYOBdCSlmcxIMlzv7GkNAVf38xrFJaa4yR86NG
-   2dHRC3Z+v7eqBm9Fp/POVsTXgkDL24fxJq0fchxvz9O4HcLVoszE/YXhvN1IkJNwTNlgZDWVFyf
-   CNhUoQ2tY92LH5aSJaAQP+EHAZOHb3ljHWvwjqbHxI9aTuxvm576421SSEVMNF60ysuXetDBIkA
-   ExkezCBv1He0Sw==;
-Message-Instance:  m=1;
- h=sha256:
-   FdatRcN3VXDCooX5to5TkR8qh/7PPh/Smpqtv8xzcVk=:
-   hWaQYkONkEBdIsdoNCW8IYt59DBrx+8L3gmIcFUUadI=,
-  sha512:
-   5Yw5mv28BWik0K0mbTjMGsWGzVb0bNsSjx9bKqSoonN+6wmHkwFdCdlB45Ou7lYUtINKvG7TyPtUwSlfU9OUHQ==:
-   A8gwy0cdBXh4QBuAZGkEERWI/Tv+QMz0uz2zKa+QMoQqkl/E5o2MbMUOlNRBpmfWANTMd15GoqFBh7q/sKSIXA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1795875687; x=1796480487; i=hendrik-noack@gmx.de;
-	bh=hWaQYkONkEBdIsdoNCW8IYt59DBrx+8L3gmIcFUUadI=;
-	h=X-UI-Sender-Class:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=JOAsYfyQ3D34UQ5wCNMHkyBQfYEVbBe58WCVxYTZjIasnhV4l5AyOs86N3gye8Dz
-	 V9JkmN/FS9bXkBfqIkIKpE0GhmG8HXol6oo8EkxNt6FEIYi2NS3NDruDPNLry+pPr
-	 UObfPnHWmPeao1QQeGOj/CbVYm2SAoxjLzRESjvxwFJUHStw39ep5s0MR9c0QuhaE
-	 /fgsSGmv3keSHbkNL0hINMUF+oGm6PkqbahR0y+fDfgsmSQRCHCDWXfNpgp0eGyZ+
-	 hG0sC3qtaL/1+AMUUCqzmIdId5iSc55GOUvu/vTyE9EJ5DzFu88gfAeBa0kzoq9Dx
-	 hsU9LnDRZeqUUAV1bQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MEm27-1xi1TY1Drv-006s4j; Sat, 28
- Nov 2026 15:21:27 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=g5CulCEz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Fo93iNwhiyBh2uOJf5DxPvwoN2I1lm5PoRC28x44+fmEZb8UBW1t2gLp4wPphV1NVfD0Ssocsa1EI8A9xKbIGv0KqiIvjhcIMbA1pJGZC0b4DtRELLIDJLpO9bEXWveu4UZ+Fs4acuaU938lMJHxIZGgvJOrUI0UI6xX6bY0pFS4hL/qJlep68zpUM2WwtAF95zJsG0EqBXV6R2x6KeR0o5lMz+CDRp6XuTej86iRFGydQJT1scZ+nlZdb0mKpvIYpY8iDPsB6/2DJaxT079pPcaZKc2Wmf6GTFbXa4aEhwyBN4uZqiGycoeEjl2T74qrTrPb39N30uzIerRHviUxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=e7ytIhbq5s5fkzbnVsOzShEfWIGDI2CBgZjX2gzTPSU=;
+ b=o0Wa5Q69atDcNlQssavXmMgJ+7EPIQLxvr+39666BnlFkGAg9ySiTOD5PTHSsQ22zLzC12cqu5F9KD2U4yAKSuarcINk0RtkMZoYpwJotMV/OhD5jkXXkHmthnT7Z4l4bCBCkEtH7MqDpDZQ8o1jjbIaQyxraPb4vJFWl9I5B/s/8IPVv1FCDXgTSHL9htZCJke99wHaUaCR5AIT9oduSE8ErwZCY9AkyCVNb+qU0MHhi7o58WwbbxqEn4wE6+PA6vREuGPRIqPtPrQKjNAGsUy5oFhFbjeLSAePADpCHlcuO86n7j7Ir/MRFZ6kzupF7byf+pBUUD4+FqWcOkpNvA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IT;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=e7ytIhbq5s5fkzbnVsOzShEfWIGDI2CBgZjX2gzTPSU=;
+ b=g5CulCEzRQdW1eCrmpn7tPM7q06cM7c21gtEBTipYIv8c/gnJaSMR3NiVN1Xa7sMsNJm1ITrpVOYievCap+GYTsqMZtqbOwvkmFTujir7x7ab0POT0rrcaYQtho8RKu7kyoZRlmceE9rHz+Y/yfVcuypD4aYozuruuQ9sRHeedEAkyspIb4areGwPz9u0roDF+m0knWihQPqsxv5t3ttLwo+0/LtEoezoMtV73krwQp93OZ3SL/Md6DlFByhTxSVCemEPwTKQs62U1Hqe/Ax1nyqVJlJX0vK4vUUMNdyX5Fd6PPkhWa+PNcr4NpsVtVbVvejxgS3EXB9GJbXcRtNWQ==
+Received: from SN6PR19MB2303.namprd19.prod.outlook.com (2603:10b6:805:56::19)
+ by PH0PR19MB5084.namprd19.prod.outlook.com (2603:10b6:510:7b::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sat, 28 Nov
+ 2026 17:47:03 +0000
+Received: from SN6PR19MB2303.namprd19.prod.outlook.com
+ ([fe80::805c:7f80:c69f:876a]) by SN6PR19MB2303.namprd19.prod.outlook.com
+ ([fe80::805c:7f80:c69f:876a%4]) with mapi id 15.21.0662.007; Sat, 28 Nov 2026
+ 17:47:03 +0000
+From: Marco Giunta <marco_giunta@outlook.it>
+To: devnull+ciro.pedrini.gmail.com@kernel.org
+Cc: aer@tuxedocomputers.com,
+	bentiss@kernel.org,
+	ciro.pedrini@gmail.com,
+	dcemin@nvidia.com,
+	derekjohn.clark@gmail.com,
+	hansg@kernel.org,
+	i@rong.moe,
+	ikepanhc@gmail.com,
+	ilpo.jarvinen@linux.intel.com,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mpearson-lenovo@squebb.ca,
+	platform-driver-x86@vger.kernel.org,
+	wse@tuxedocomputers.com,
+	marco_giunta@outlook.it
+Subject: Re: [PATCH v3 0/2] Keyboard backlight for the Lenovo Legion Pro 7 Gen 10
+Date: Sat, 28 Nov 2026 18:46:47 +0100
+Message-ID:
+ <BYAPR19MB229323713AAFB68EC5D8443EFC402@BYAPR19MB2293.namprd19.prod.outlook.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com>
+References: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MI1P293CA0022.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:290:3::19) To BYAPR19MB2293.namprd19.prod.outlook.com
+ (2603:10b6:a02:be::11)
+X-Microsoft-Original-Message-ID:
+ <20261128174647.51642-1-marco_giunta@outlook.it>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -78,146 +110,263 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 2/4] Input: wacom_w9000 - rely on
- touchscreen_parse_properties() for resolution
-From: Hendrik Noack <hendrik-noack@gmx.de>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, David Heidelberg <david@ixit.cz>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Val Packett <val@packett.cool>, 
- Hendrik Noack <hendrik-noack@gmx.de>, 
- Ferass El Hafidi <funderscore@postmarketos.org>, 
- Sasha Finkelstein <fnkl.kernel@gmail.com>, Jeff LaBundy <jeff@labundy.com>, 
- linux-input@vger.kernel.org, asahi@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
-References: <20261103044708.2461481-1-dmitry.torokhov@gmail.com>
- <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
-Date: Sat, 28 Nov 2026 15:21:09 +0100
-Message-Id: <179587566958.70358.2137093838598431241.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Provags-ID: V03:K1:GY2m3SrZt/f7qJDy1gUrH/FGhr7zhnmHuUqS4PydBxyklxCqj/l
- U1/AGlHW5nYstmVJgc9V71QZrDLuGsgqFCCU9L/RloYEKKoCbDjlAptNmHwvKlxsJVSsh7C
- KhKm1r2dTkK+criImDK0gaIeOQNWFVNCA/CZHKkJg8T44grMB67j0S+PBB0rNL9vdQ8TeG4
- 7Bz/aHDp72bOdDwuC9fUQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:fN0qCxvNs0M=;crqwfEtjMvlXbeoXa6p8/urq4rD
- VBeEnFUAXfg7XRnFfyX+1D+2aUf7Hc563Vm5c8sX+AX6uV2F60FJLaE3jDBLQ8RjVFXIg/rso
- /Zf+pIivN/3xcWXpZyDrUP11/pERoaDwiLk9tzhM8XZNz3sQtIScY8IitHUcJ8VnqsykcnsNg
- 7hYMSJj4d7/XiA/2yW47OqgUavsfcSYe9lkRdXNRDKV95txsOdfoGcc6eWmkZmYStLWpqAwaC
- AYJqK1CG57G5J3QEFt8uUjmPJ2NgBXv5C6M1uXrIYVdg6+qqpCt/FDDLttdqP/g1qpADZJ89i
- +n7i9HNP9jyE5ztyWI54M6LJ8yIy0A3Yvw8sE6CFKpAzc+zaddxeB8U+ySzGAv+akJyph7Ahs
- cjZBHgTo5I0nVQQeo9q6mmBoBetC1ycJijHLsDyiL4coHkgtfIQP496Q/BfyrTjg12NfCb3xX
- u9X8KNyVfOJKopKuDLCd5ivx0ZOLiMG74qRv7fsUiL7UaBnrpPYIIr7hWmHPu6NCNUG0SndFf
- LXATW99HWWeozX4egG3YeKpnAZx71dap5DAvbQl7WJg7VYIRpOzlUjNJV2wuY6liHtmMRqd9a
- tA8LeOYvSnK7PzP2WlE8Ibv4veFkd01tZCtlevlwrhtaxrskBlLrmiukEbeinUDxRV5C5OOgn
- mDTauOsViWe5LU9zU/LLsW+eQs7aTGf99Zf6/UsfV8FQ7gVJUSkTwdEsdogur7PWm+yMPCoa6
- 3VBBzsDORCQSEhJozJ1n3AaD7c+FUBxCKEvHi+ZEE8GZPmJORGL0IuDKoKhmZMnG8wc6OjjaX
- Qzg85vt5+6cGdL/ZuGL7eRUIIEBT1IxdHNVHlRJR+MFgmFYZT8Fhg6O0u4a666byAZgOWN8+i
- Se0Fa51j3YtJGNrtDoeHt6x4ePHBC3dk1bGNYU9+7umA81caSzyewwsj3tgPknkRpUxpdLfsN
- lNfSDCJ79NtsLmL64M3TDpqmrnr/b4oSSfZnti/laX9Z0o+FnsJcuQ5mJZefblMivEq4HDb/d
- ILPLyNKWi26a0OLdODu2SVRsffdpEYqoR8A2W+Fx6JN429+vDsusFinFUnl+YuRYIWMDNPBQ9
- bxsfjym+bWx5mfBI6Lp9k34GOfAT73X0nPyVkzEZnGC8mq4Pcp/aMpJda/d2QFXjaHrXBOOGd
- aUl1NCbIHD2ODQC63lWVPCS7Je2iIEDDTfhnlPcpTOXRX6uqg0rXmG1ihDSioQY4jt4W7JHUo
- IiemUkUHD3CF5vh5Ph7HIBNc8iXwPlKT4Fc4AvezMy2PcabFyvQHNhkUaKQGmdULs3V4P0t4Z
- I/N6IYIoSkGUctcDU7lBiS0W8eWb/N1OFiOOn7cRCCzJfJ43V7+SlvuiwbjgRDkDIIuD+poO7
- TBiFaBaEEhByh0+XZ8U79TAbHUh46iQzaaJ8hte+UYSiXW2v1Q0QCI2wShMthXosme1ePZnlL
- 1xRNpxc4oA8cxuQUXPqeicaJC1O4gAGP5ep+HXE3Z3P1hHWZMRfJ4DRTD0xPQSD4v6Ejdh6HY
- f0/vayV7E09ch2UZ7FG9OpvDvd8r84W2Rpqph5RuDNhKmB+Hp4yFzjuNzhsvKfPu97j8VOIBW
- sagpHUFThzYBhj+whUARRwU/S+F5umbiR0GEHl2ivKAZsZkSOIFkFBiH/4w0IXcx/MOBuKAQP
- swHSSUNfYLccri6Y4uTVi3+OXXYECaC74OBI2xDklmJNXdOCzbIZh0XqlFC7UhTCUU9iqTzPA
- a0Ppw4l03CEgaiJMkThRuoY2suyo5tBfgokgp1xmTGUyK74alQfW4IU5gFCME6saCmppX1Y/n
- kk/K/greOMb8ovwZIEeIz6O9La+LS5tH+3d+eaT5UQ3958xmCVasxjaEE6uLJiUNGtNRPszCH
- bn25ZrnN8F1Ud24FZMcsEL0Puei2k8firZYAWuTyLoLspE++98AxiBcUdQ3bHM/hbFCRu4T0H
- 977at0VZSWNMX268UWnzPiorrl9oPEv/IUWk1Iiz0XVJ56VdphrtI+INp2lY3VObO0JUUqx4X
- 4fiQRYOoedbD/hZzfHsv+CUfKGI+N7kTq2w7OgSrtwsB+kovzRxcoxqOWHT95lAGDVJaAZQ/G
- JklkGuFzdnCpCO0AyXJS3bzMaeV8UTL22MfCPXohDWkgk3Od/UJju4PkY+3dfc2QzWqt4I97a
- rXpVtAxqdLMy8Xv8Ouopho7/cKq+NhcMVpGNcKaeujB5wMxIyoo15deja1Ui/MNzS4S4Upqrw
- /0+iu1N+088mUpjo57BaQ0Q9RwpnryPPL9KIqpoftc/BCV3BvDToaBvxLIr/oxG60vWOGuUXn
- 7fAkrpXg2RMmT+uyEtXPbZCQ9KPKcdOATKtOWePEJ7C8tjBtxFCK+Zi5o1A3S2f8MNnZGfq6Q
- HEzQHf/PuFSs1VgBoa4pGIR/XvBliVHvbtt19todNTEQ3YuElg4WuzjUfsvc8NWF/W+qFxZgt
- g7LtbTByqGHHj3DgAOVFz8MHNGaK49SuS3I7xoyJ6y5sfySwOpqp/4XKdtNuHiHL29WZf7AYr
- zCZWe7tvsCUYb/F37ZZwuxDBV+n2YlTPDmG4HjKS0yQFThHC1710sQurOiRvS74JblzOjSvAM
- fE8p9eCmCMKXir6pmlbs0CzvdfrANFYPJkPha8CVMQlJAa1DMyicuzGrW7Qyz2HwO2BkDuRkr
- atG1/f66mUj7hI2jJFHAYOQldyC75ncdheBn4wWYgekUdE+crNucPphMxvcZD5ouhvrGoSzoa
- mSZ5E/9f4W67jfv2kIficYX23MZuCPS6i2h2B4XzB6EpI5niosoeCCxxq6RgABac1d1bKbJIM
- ftSt/aReRaSL5rS7ew97sLHWqfm0AiOJQ4DD2EANvY0gTyNkLhOobbpv55wuGr/i86FEcNW2A
- v4oZQVh1PHKW3/WQa1EVVk8xMLoujk1foMJzrbckRhU5Xq9kRyriOD6RkG7nXhOwzwgWQBKKH
- 25W9BQHxcn6jb4QqNw4QHFVwtBRoa8XqTTtSGOluygfKha76iQVjci3xU5yzDZvXkbOeA+h9s
- 0ZM9Lc9cxsSEITeOClobwa/JGdIiE19Z2fU6XQPBamxUOGzX/a56+o6twwZXyiUB8SonwOKVN
- 9M9sgKLgjmreONinZr36WKSQzuYbqn5ngZFF5axFOYIS4R3SqLFbbben+UeUMh2f5vhg74nAm
- qVD+p2Y8PLFy4DhuDKGqDVQ0+gEUx0C2V55A9nStxZ8xr6U3hHdyMI2nw7VKu8w0cJ113rQue
- lVsjsusaF6z6jbrmA62rCV9baPZ5Whhg8HIn2vfLlyGi45VG8ViZtETAH6bEjR2VpgUjKXAp9
- cLRRhurBkfNsWpVY6hzXMVU8QR6/6uMiGE85llnDVGo9UlpbqhN2bFwFbAIV3p6snqieVPEmA
- 7V0cHmMigQToc4HAVhcYklu+N2R6tTTquBdWwzvZBUXx0Y0lfveqrgaHsV69+TNE+SdnhkfrJ
- 5mLgdAcwSfELZ4Tz3UVy34VC64KAuUwd4qoAwEdaBsCkTnj4lvZwiHhPmu+l5Tbju4/CoJezc
- 4FSt8pg82aaLBHefcK9hE5doQ8VLKmnKM9EhVa1glMVxvcw+327U25RhLiDhlhzQ6oxnzw0y1
- hTEFIAFSvPfUw0/LBSdWzjBv19SBJKSPJ51ERs6YdaG+BaMlypVmJSKq5PwmtZKGg/XlFXBHW
- SqCPijry9leDqKXDMZrHPG4jDqlkFLv9xV+UGfEdHV8G1hjHJzUtzrXEJOPltL3L16G6D+rr3
- IlO/1BuIPnSTNIKSPX91DWDxJXBbk6msW5RyGYMAH1kfjd1ps50EX+L4Z1xbEy4OUx3zs2Zga
- 9juwjYBu9ErE7gzfOzkpWD6Ghre5dFpE2IUVgPTUX369hcv2wv28P7XfS4ByXrMHX3cQt4Eyj
- f9PhXVbLYoK17uq97sl0AfYfkj62LG5zxp1zc7atcgKA6SMJBSGZ3BNl2mtus8WTq6uVAJ6I1
- YtS1gdOiwyzWLivAnwrTc+0OYw4yX4Wj56fPi5JvpK1lVSGyfjtkbOM3PESepN23DUrkVaXpg
- h6PYmGr/O/qKmt+ppiAP/iJWTgG1Gk1FpLyGk2oJQK0ntDBNJsn3sVRyxVKHVEC9gkbo3Sa25
- FomnvlbgHAUliOfxz23V/sxKUgthnyjNrAhdPyFCVlJ8MVkj+2qZCQu84Ml9km9fjfzFXkIAu
- IEmShOtzzVWqEE/b4Cyix0NrXk6LahBxSa6DYcvofeRcpe5y3mCpyWW9J2cgJJUcb0Y/6r0ms
- p7O1NPEMAGT4qX8FFMxZt4diQg3ZPPxl3inMgh6CLXjjhplb8VzuEcP256ZEHkgL/i3GRWpqq
- xxsMu4IbepcuW2P0kJx9doMHwgxloW1EuRUFx7SP7y2C8XedpW+8yZURp/ZwZ7ACaDhhDPocl
- cyioiybb5H7aSwyIezuDgBh+kwfe4rmH/llKVOEUo3oOpcEPCw/oQJD6dkVjKoP9Aq4UARLbv
- UFC40oDQWkZE4d1UP+Sqm/+creOgY8rQnBNBEZkSvnExS6RXOQHCJmSKYjNRSVhPcLowaJ/tu
- 72ntlvG7iYk8Y0fJY4ixGljRaV0TavmJ5nirR/mv3q55RtrQIqgvMyiszYcDTOQweuhkZu/Nr
- N3vOQ8RlDo+sVSooWm1yvnDtxa+A3jqSifmqsvbEm/Jzyt7RRRC4ZVwkoqdga8y1/M/IrsERw
- NbWmSvYWXaL/fKAk1NpA8uRPiG4EwBo6PlBfe5M206JLiTF0hI166nUoKH36f4+fdhgVuZwPw
- 7bb/aI24nugNgKA+DKOH+cgOlRA+T8OGlK4MZfkSOwxTx7Ayd3qaf5ciUjP+uEBaDe3MW7QWU
- fzYjV6EaCdwE+fAMSQIcIKEx7Sayoy2ftbw/ayMk6o3letFFQv13YHaTGk1N4LO24kRw0LPB2
- RxrIFZjS6FNju/mUZXH6bn4fNO5ypDmcL2msW1lYk4bk0gAu0Eb0OqZN/b3FSwYMj4FB6+Lhm
- JQ82NmBDCIdM5Wbb/kaVbpVOjIWMcVc8y82o05pKeErHMGRuUfrAcwDosWgJ0J1PfYV58O960
- 0zdyHR8HMv7W8T5SYaT2jvxPF0O5jzhgFYBY1MmuVeG++HooqlMIk24HrQOWhIL+XzrfHz/6/
- NcYn5Dy33/P9niqSiThVuAPnGZEEB9Ae9/A/f6jEVvmCtzvBNVbyD54GCgyeabDGC8ZckpAyd
- AtvtW37xJWAZWRzcaHRDDK8lo37WreXt4PgOGS2EodugFTciQFl4sVGoSMJDIRXgn9zm1FJF+
- 1HbFw5z+12ZJ8e/rz/bm9A3TZYiws5VbmwmIQZy12JZ7mUyLYAR5zSCzBJVOMTNbUj5Mn20WH
- dJczpySD5ynJoWov9c1dqOfdYICW2Lq3+2gTft3mFI8dAgtVDM/bthiHLFs52MMsfMK2ZgjZq
- NWYL7KgZV1lCOqYxKz8NfFk/e/TgsIAR47VqJchie/jHlnQdxZhUW0AdmX6ferpNV2xPzuDhC
- IAOxABWDwKSeKoRZ1IfVkSG7s8PJZRDW4dGG67+K+mUBpfIv6NS5xRUl4y8kI3T3nMn2kAUpx
- fvP/tmGBMG3tdNhIdFPTTjeReGJNT7Natd9gU9vJeabV3l/IYvSIfrMQCQfw2BDiZPH09Kbo0
- LjBh2JhrPj6DklrWAX50aDvZ1EmL5e9NMfzxSjy9yFNKYT6XzQ7Y2O8IUWKtAgF/ys+oI791H
- BIwM84WU8yx2nj/mxJb7lqHp8i6CPhkEc5JbbwyLlyk4rrsngyKO2WK9Bfq8FOwwJ1pjqXYqg
- kTiA6IUJJgdQsGLkHU7Y22miqy4S22gAjvmDOTDkzzvVd+KAG/6743siPe4eohA5zV1DoDxWu
- RkgrWs6JKpdPOBdYkKXPWvBTZBvEpW9WSUOkaVKLghSMMSG8nePihtBBsybkJTj0pbFq48vK8
- DEZgJrjR0wunmumtEmpZo60DJSCexVqrW585a2TXDUZjJhDJDhoizQH+tA0lIv/9vBrrtvYld
- zLGvDwaklrTFRmetiiJ+VPvr4DA49SzNT04KOFXcSr2u3IoYCtRFC0L3fwL5uBK/NeEUQf1Fh
- WAJaqM673jBR5OdhWJwc7UvczPSW71O+V0isDszM5awLgZz74Mnjv/HwN7M4muGnN+voR7CXy
- D0j7BDBq9TZgM2C8Qd5/w/7K80NjyxII15M/G1fwHXuL9zYI2pvcQ53zRLaivW+W6F2vTEUKi
- DamL2BKKy7Pbi/wrF+YTEmuZOBv+npAwzywRQQqMagVeGXsn/NKIPFTmBPT2WhUeEfwF5VObD
- AwhEBBZPUGPAh8rIPdpIo7gf64QWjlMgosHc2vHZaBsz+wovJhV/r1YG2kdhvldsqmS1rXbE5
- Ut0p5s7Ib0i71OFRCn0y9WFFQZqD7yRiSXMceOTmkUoIaNBpSW9jqaSCEr/TtLCxJybNjmMdq
- Wuafd41v2m35vBEGYfTmm4BALNn+YBTrulmkfQWsIQwSlZhuzt/fxmK2sX0eBoUAN8+TPtUtQ
- sItjfSd+VRP0KiZbH78wWd7Ofg5qc5dfROb5NicEja3TxPjnnCMfLf8DGz8Ng2txuAbw+j8P2
- 0w84Uky+0H7akygDsUfFTwYYJaN38wIPDqt3U6a5EiYWDp+rWp0Lovo+9RKlLHwsUJk3wQEUf
- rVLc35NGO9IJvSg/mbuqzifnbJIW9xJOdw48x33jHV1igvFJH1rukMIfsf94kLESA75pmrBs8
- l5Ec61N5IQiXGF/zCjQdIRB0IdOPp9wkGpuD4nfrdvGqSaoH3g8+1Z2H7C5LhGPfB3QER4cg/
- kO98+3UV099c392iCrgi79eRwRvgE7ghTwTtdud7xzvBY/2DHpuNr+eFPhS4Ne0TVxvD72Ucs
- pTcn3qXgBYORQ5wJ2d6hXJr5eraKETKspac6EJnh2eCBMMyhKbHGTCyM2j5j+CaVfUK/HFhjK
- QaA70Y8llzfDCcGrNo4/wP21XdyMZxWYmFW2/3oT7r8eNWn8kmnY4DOt7RU9htnaqL/vYOxcC
- cjS5bN9eeleJUy0EIQTAAWdNYSnbEqBZiNRLbFlpdnq2dTvbHbYKXt4LVuHENo5RsVdYGwJZW
- CcC5ud9N7oYGL65Bj3brS1HwYwR9TfIz8rcy7+k4mCdU1IuPbwGEeyMKoGWnPPKnhwfkNdG5Q
- ==
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR19MB2303:EE_|PH0PR19MB5084:EE_
+X-MS-Office365-Filtering-Correlation-Id: ef5baeda-1b9a-4787-7503-08df4d779a6f
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|4140399003|25010399006|55001999006|19110799012|8060799015|24021099003|260925184616899003|10092599007|12121999013|5072599009|23021999003|15080799012|41001999006|12091999003|1602099012|10035399007|52005399003|40105399003|56899033|3412199025|440099028|4302099013|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?S3kWLP2aAwSSpnA2S/j8rpszYtkKDB2t9nLZRh+uI9EYJUEmlpZfJYKFtDXW?=
+ =?us-ascii?Q?Q1T3/z2C1XPon2XCImEJirNUK6c05CvsODxINYoayD+4gvaQGrfJH38JU3zw?=
+ =?us-ascii?Q?wP7x1rNJDQTdVPLzqruYOLJHZ48/mGsWFWBm6yKmT2TuAJsUjifAmjuLNUWP?=
+ =?us-ascii?Q?Dz/vOJ9c6nCSjEv/NtwsxBiW4+1bfhWEIp05XUBJRV6De+ZdK5Gito5XqmnA?=
+ =?us-ascii?Q?KPf3J5tfC02WIIG+5QJOkQc56+mKBD0MFF+NIJYiTAwc0R2Mq+bNjz+FKk5D?=
+ =?us-ascii?Q?B4Eu6+bjDLvbGPU7A8QhT35YIcbbaHYiNlXmbNdg3z4yUz4M9kudMd/D30Xb?=
+ =?us-ascii?Q?HrQuPdJKMFGmSk4XiacxFqBzGOXwgVwG5ECMkZZ2lpHgpg9di9Z0Dwty1R2N?=
+ =?us-ascii?Q?LsGQJABjetbnt0UBFRtSh+b8FKHG35eJw2UBXLnYYbb7JhSK39IgHBzoJW20?=
+ =?us-ascii?Q?OtmAJ7PvFvZR+BlxHeegD7cSNQsmD8ztd+ZaFLEIDSCClN+M3QXttRi45eql?=
+ =?us-ascii?Q?0933DwjYurmVyJTLb37jJY3YPfVqkw4d/t/J4WLPM+F5Sa/bTYE11g/Mjrt+?=
+ =?us-ascii?Q?DPnDcTy+9f73rGWfZ3sI40NcdGVv/BLu9/V6K8slmgbGZfomXj8wCZhGT4Mj?=
+ =?us-ascii?Q?VfI79pNOXHT0HuQG0bsVNfe/157F4H96mA8ouC2wL/3sgCX1xIWegOmyI6Tm?=
+ =?us-ascii?Q?eimt/Qr4X0Ei2ayqOjTeVd8O+oLgJ/mbu/lzcHCYRCURUZuhrxNI/hA2F15V?=
+ =?us-ascii?Q?v5D0lDqEygm0jvUbu2b2FpDDhN3zYprmcSXo9xptfTtluZsEFbIL7tLsE1S1?=
+ =?us-ascii?Q?MAxQdcy1XRd86/3IIYy3cAiPBBRHP5FUAz1gp3CdPv0mDyFKOx2+h1wse6wB?=
+ =?us-ascii?Q?NvDgmaUHtW/G6MmxJk4GVTZYSeUxKPA5Z9IB4GCZUpeWOVxbegzjD3xdGlJX?=
+ =?us-ascii?Q?KQRZ38m+9+cVVjbgC4yRo3WuScvYTQ6VR99Xgwn4Jl+4cmfCaRNVPdWZL0yf?=
+ =?us-ascii?Q?UEX+9ESUn0BEDXRR5Y+Y/NUgJOHdIIdrwqsGrRgDg5nadjug2vx40YiT2fRr?=
+ =?us-ascii?Q?RIGD1p6219YlZ3x3R9dNRMdFbGLuJpr1mBduPxVO12/i3QLnH+Doc8jyFlbz?=
+ =?us-ascii?Q?Vci73izMAaJ/zEYy20KeLTMWVTy3jCnqLl+j4jYwSUXEZWI8OM6jwU8=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Ri2F/cz1yW2a7p8tnp5kwT4umttXcsnuSWWZdqlAHKkOW+NDtQotdiWjSSAh?=
+ =?us-ascii?Q?v6OwTnEmDH5XZektpYn8SXoBiprZHvw29Waf2/UuwOq7WzC6Pxu6y0AHJIBd?=
+ =?us-ascii?Q?yJjIyJ9/g2DZW15kGmo1Ieaawf32ZVoFF0itPIzowTqTtHFlO5wVww1Z6gP4?=
+ =?us-ascii?Q?nxzAgkoCufo6bMinB6ovnUzEEMK7g74kOv9ZqmxdAZeP9NoNJSjSjmPYLLA+?=
+ =?us-ascii?Q?/unIUYXhGAvS/MYEbrTr82B6HLFciN2tyhPVHWZe6fhI8+QFhDn+eDw4wg6C?=
+ =?us-ascii?Q?5XhsAZznWSr+TPzVVSejljmbn1Xdpe6G27QKmF9jsiERK3L+XDIzxxWYDkYy?=
+ =?us-ascii?Q?HbQcJPj1PekbMadulDZR7i/SMh0ClZn/KMmZ11MBOPGGraAZkrqAX+U3SIla?=
+ =?us-ascii?Q?9i/UbxyP86Y9UlqNFgmQG9WgnTYRFF0Ugbvi9sioMLgVj7r3xgWMIqAH9yke?=
+ =?us-ascii?Q?5vYNgOy28drWvXCCfe6EWLxzc7rn6z3OGE/qUVHFZqvHo5WC0soQBVZHB+ys?=
+ =?us-ascii?Q?YF9Dnh7g7GNGJVaudxeEGrcOfnuRT9B+a3vP894Egq4Jio9ms29tyKiihcyE?=
+ =?us-ascii?Q?xzOoSYcV15PSVghUQXrdxT4/bmHLOaTewFI0yIcSt/JA3zxKeY8iiMr2yCLq?=
+ =?us-ascii?Q?BgDj3BQTsc75ew1n63XEq94/q8pbINAfMlG1H4FgQQIoH0ooQGjOQIEaNXfY?=
+ =?us-ascii?Q?PORh3Bobr6sy/ACXea0uRNd8/eLE85Z5mdF9QCaUsKktDqk3DfnagC5jT40X?=
+ =?us-ascii?Q?d83tX4xadVpHnxF2YEzq1VaCRGW1CHK0j8fQ6EQ6t9mgeHqONLZooGanQTnZ?=
+ =?us-ascii?Q?l//rbi4Q3zPS4ElW5cs4Pq8Q9FdCwnERE9T+lRZ2ju96GFuwFEW10o8vPraV?=
+ =?us-ascii?Q?F1/okaj/Fk/yhxC3hJHhi4y/3eBvxFpzGVxI6yGtHCXhDgumQ+m4iXjbH9wQ?=
+ =?us-ascii?Q?la/eJpzTpB/B0GAAq9Jcm7ZZt28HQC+1llhoBrIA35UbxosWVgZR1WQzSAel?=
+ =?us-ascii?Q?fti+ohgctPmP9fHcix0BVFCbTNTmbon1OqfZeJZ+19keWiic1nN0PFkuCl7u?=
+ =?us-ascii?Q?rEkoW1p5iN+kXCOQ2/c0vHJIOqUgXFRcrPIVCV0fjAQWkAcLXwdpqFZ5vrTF?=
+ =?us-ascii?Q?44hzgMlABV7fcBHj06/SYzqgIl/yj9bmkKYLKzARbRMbHKIeEbrCK71CXEqr?=
+ =?us-ascii?Q?l1wxHHawXzfp7t7WcGpPNgCZingWsuZGMjDImH//I9xPxlBcpv6k6VQsxTtm?=
+ =?us-ascii?Q?mLIVZCa6OmaqgIvg61qmma7W6ewvIEuGUZRX2S/rxMnlRdoFrJyvd2G89+z+?=
+ =?us-ascii?Q?TrTGWYIfc8f0xXULxf0GtKTyrmQq7ZsnduPoads3H4SUUz3BxUF+U/f0NwVw?=
+ =?us-ascii?Q?SHIRs84=3D?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: ef5baeda-1b9a-4787-7503-08df4d779a6f
+X-MS-Exchange-CrossTenant-AuthSource: BYAPR19MB2293.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 17:47:03.3285
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR19MB5084
 
-> The input core's touchscreen_parse_properties() helper now parses the
-> touchscreen-x-mm and touchscreen-y-mm properties and calculates axis
-> resolution in units per millimeter automatically, including handling
-> axis swapping.
->=20
-> Rely on touchscreen_parse_properties() to configure axis resolutions and
-> remove the manual property parsing and resolution assignment block in
-> wacom_w9000_probe(), along with the now-unused local variable.
->=20
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Hi all,
 
-Reviewed-by: Hendrik Noack <hendrik-noack@gmx.de>
+Ciro, thank you for this series. Some time ago I started working on
+the exact same driver, but never really had the time to polish it and
+submit it. Now that you did, I can happily and lazily skip this effort.
 
-Thanks
+I have some high-level comments on the series. For reference, my laptop is
+the Legion Pro 7 16AFR10H, which is the AMD variant of the 16IAX10H.
 
-=2D-=20
-Hendrik Noack <hendrik-noack@gmx.de>
+Apologies for not sending this earlier, I missed v1 and v2.
+I see that in v3 you already fixed e.g. ignoring the spurious "brightness
+up" event reported after OS/fn+up/fn+space-induced state changes or
+removing the unnecessary sleep, but there are still some missing things.
+
+1. More WMI event codes to be ignored
+--------------------------------------------------------------------------
+(This part is for both Ciro and David, since Rong suggested moving patch 1
+into David's series.)
+
+On my laptop, the WMI codes emitted when pressing fn+space or fn+up/down
+encode the new state, not just "state changed": there are 6 codes for the
+RGB presets and 4 for the brightness levels. Here is the code I had
+written in my draft series:
+
+	/*
+	 * Legion keyboard backlight level, Fn+Up/Down (handled by the firmware,
+	 * changes reported by hid-lenovo-legion)
+	 */
+	{ KE_IGNORE,	0x18 | IDEAPAD_WMI_KEY },	/* off */
+	{ KE_IGNORE,	0x19 | IDEAPAD_WMI_KEY },	/* low */
+	{ KE_IGNORE,	0x1a | IDEAPAD_WMI_KEY },	/* medium */
+	{ KE_IGNORE,	0x26 | IDEAPAD_WMI_KEY },	/* high */
+	/* Legion keyboard lighting preset, Fn+Space (handled by the firmware) */
+	{ KE_IGNORE,	0x20 | IDEAPAD_WMI_KEY },	/* preset 1 */
+	{ KE_IGNORE,	0x21 | IDEAPAD_WMI_KEY },	/* preset 2 */
+	{ KE_IGNORE,	0x22 | IDEAPAD_WMI_KEY },	/* preset 3 */
+	{ KE_IGNORE,	0x23 | IDEAPAD_WMI_KEY },	/* preset 4 */
+	{ KE_IGNORE,	0x24 | IDEAPAD_WMI_KEY },	/* preset 5 */
+	{ KE_IGNORE,	0x25 | IDEAPAD_WMI_KEY },	/* preset 6 */
+
+Ciro:
+The three codes in your patch 1 (0x21 for fn+space, 0x1a for fn+up, 0x19
+for fn+down) are exactly my "preset 2", "medium" and "low". Of course the
+Intel and AMD models' firmwares may simply differ here, but it could also
+be that your laptop behaves like mine and each key press you tested
+happened to land on those states.
+Could you check by cycling through *all* brightness levels and presets
+with evtest? If so, the other seven codes still reach userspace as
+KEY_UNKNOWN on your machine as well with the current patch 1.
+
+My guess is that the two laptops behave identically, since it would be
+unusual for these WMI codes not to be Lenovo-wide constants, especially on
+two closely related models, but this is just a guess on my end. Maybe
+Rong or Mark have some insight on this.
+
+Regardless of the exact meaning on any particular model, the firmware
+handles these keys and the HID driver reports the brightness changes, so
+none of these WMI events are needed and all ten should be KE_IGNORE'd.
+This is the only relevant (and actionable) point I'm trying to make in
+this section.
+
+Whichever version of patch 1 carries all ten codes, in this series or in
+David's, will get my Reviewed-by tag.
+
+2. 0xd1 compatibility check on other Legion models
+--------------------------------------------------------------------------
+On my Legion, and I would assume yours as well, the KBLC ACPI method is
+present in firmware but it's a stub: trying to do anything with it fails,
+and ideapad-laptop says:
+
+ideapad_acpi VPC2004:00: Unknown keyboard type: 1
+
+without registering any platform::kbd_backlight LED cdev.
+
+This makes sense, given that the backlight is actually driven by the USB
+keyboard controller. However, the opposite happens on the Legion Y9000P
+IAX10, which is the China-exclusive version of the 16IAX10H and has the
+same keyboard controller with the same USB ID. A tester of mine kindly ran
+some tests on that laptop; here's the summary:
+
+* The IAX10 only has a white backlight, similarly to most Yogas.
+* Consistently with the above, that device uses the KBLC method: the
+  platform::kbd_backlight LED is already registered and functional
+  (tested with upower on an unpatched kernel). Regarding the hardware,
+  the keyboard's brightness is changed with the Yoga-like fn+space combo,
+  while fn+up/down does nothing.
+* On the HID side, GET_BRIGHTNESS always returns 9 regardless of the
+  actual level, and the controller sends no report 5 on fn+space or on
+  brightness changes through platform::kbd_backlight.
+
+Also note that your 16IAX10H and the tester's Y9000P report the same BIOS
+version, Q7CN77WW (on top of the same 83F5 DMI), so neither the USB ID nor
+DMI/BIOS matching can tell these machines apart. For reference, Lenovo's
+BIOS changelogs, e.g. the latest one:
+https://download.lenovo.com/consumer/mobiles/q7cn83ww.txt
+officially confirm that the same BIOS image is shared between the Legion
+Pro 7 16IAX10H, the Legion Y9000P IAX10H and the Legion Y9000P IAX10.
+
+So if the driver binds based on the USB ID alone, it will register a
+second, broken kbd_backlight LED on devices that already have a
+functioning one.
+
+Fortunately, there seems to be a programmatic way of telling these cases
+apart. This project:
+https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit/
+is a GPLv3 Windows app aiming to replace the proprietary Lenovo apps, and
+includes a complete reverse engineering of the keyboard's HID protocol.
+
+Here is a userspace Linux/Python port of the above targeting exclusively
+the RGB functionality:
+https://github.com/alstergee/legion-spectrum-control/
+
+One opcode reported in these repos that your driver doesn't use is 0xd1,
+which is called "compatibility". I have checked that on my 16AFR10H it
+returns 0, while on my tester's Y9000P it returns 1, so indeed it seems
+like the right tool for the job. Could you confirm that it returns 0
+on your 16IAX10H too, before relying on it?
+
+Overall, my suggestion would be to add a small helper, something like
+legion_is_compatible(), that returns whether the response to 0xd1 is zero;
+alternatively, something like legion_check_compatibility() that returns
+-ENODEV on failure (I personally prefer the simpler version, but I'll
+leave such details to Rong and Ilpo). Either way, I suggest using this
+helper in probe to conditionally skip the LED registration on incompatible
+models, while still keeping the keyboard itself working.
+
+3. Legion Pro 5 Gen 10 models with ID 0xc195
+--------------------------------------------------------------------------
+This part isn't directed at anyone in this thread specifically.
+In some open issues in the second GitHub repo I linked, people report
+trying these HID commands in userspace on Legion Pro 5 Gen 10 models (also
+from 2025), whose keyboard controllers have ID 0xc195 instead of 0xc197.
+Brightness and whole-keyboard colour reportedly work, while per-key
+colours light up the wrong keys (which doesn't matter for this driver,
+since it only handles the brightness for now).
+
+So, if any owner of a Pro 5 Gen 10 model is reading this, please consider
+testing the driver on your device with 0xc195 added to the legion_devices
+table. (I wouldn't recommend adding the ID to the patch without direct
+confirmation.)
+
+4. Some notes on patch 2
+--------------------------------------------------------------------------
+I haven't had time to review the code in detail, but a few things stood
+out while skimming through this thread and the past ones:
+
+* I gave v3 a quick try on my 16AFR10H (on 7.3.6 + Fedora 45 KDE, with
+  devm_kzalloc_obj() replaced by devm_kzalloc() since the former is only
+  available from 7.4). Everything works as expected based on a 5-minute
+  test, including the short reports, suspend/resume (the level is kept
+  and the hotkeys still update the OSD afterwards) and reboots (the level
+  is kept from GRUB onwards, and KDE's slider picks it up).
+  Also, exposing the raw 0-9 range turns out to be a good choice: in my
+  draft I had limited it to the 0/3/6/9 steps used by fn+up/down, but on
+  my laptop the intermediate levels are all visibly different, so KDE's
+  slider gives finer control than the hotkeys do. I didn't know the
+  keyboard had these "hidden" intermediate levels, so thanks for that.
+  BTW, mixing software and hardware controls works as well: starting
+  from an intermediate level (i.e. not a multiple of 3), fn+up and
+  fn+down snap to the nearest multiple of 3 in that direction (e.g.
+  1 + fn+up -> 3, 4 + fn+down -> 3), and KDE's OSD follows on screen.
+  So if this were the final revision I'd give my Tested-by, but I'll
+  save that for a later one.
+* Separately from Rong's question about the function part of the name,
+  "legion::kbd_backlight" uses a vendor/product name as the devicename,
+  which Documentation/leds/leds-class.rst describes as deprecated;
+  ":kbd_backlight" is the documented form, and my suggestion going
+  forward.
+* About Rong's suggestion to serialize legion_brightness_{set,get}() and
+  legion_raw_event() with kbd->lock: if I'm not mistaken, kbd->lock is
+  a mutex and raw_event runs in interrupt context, so it can't be taken
+  there.
+  In my draft I kept a mutex in set/get around the whole SET/GET exchange
+  (with a lockdep assertion in the command helper), plus a spinlock
+  protecting only the cached level, which set() and raw_event both read
+  and write. Unlike your v1 spinlock, which only guarded the redundant
+  "ready" flag, this one protects the current brightness state, which is
+  shared with raw_event.
+  That said, most of my experience is in the sound tree, so I'm not 100%
+  sure this is the best (or even a correct) approach, and I'll gladly
+  defer to Rong on the details.
+
+5. In conclusion...
+--------------------------------------------------------------------------
+Ciro, I'm sure Rong, Ilpo and Mark will offer much more useful and timely
+commentary on the code than I could, so please don't wait for another mail
+from me before sending v4. And when you do, please CC me so I can provide
+my Tested-by and Reviewed-by tags ASAP. Again, I'm quite busy at the
+moment, so I can't give an in-depth review for now, but I'll gladly do
+one later if possible.
+
+Thanks again for working on this.
+
+Best regards,
+Marco

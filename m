@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795873911;
-	b=SXL78ajd0lpFsjVsd21arM0EEOjliRTN0v+C77IBrAjN9cVqalL23/kiFa8mnVQGRoe8
-	 veWTln3ZOF9J0gPvQCXcLqiyeK98DiUY+A5RQmjbk8DXdazzIMi6Tzxlh420WucWaG/J4
-	 dOFHyVnAswN5f8+w8zPy9sQxHI4X7K/IY9WGhe2VeMBZHpyuxOgtzsKvLirKffF8qnVpy
-	 uY2ntvylRhHhSMXklXq3xAHsIN9xaEBy+p9c3urkLfiP/VviY8l1TnDZdY4QAfuGy8Enh
-	 auXhFyyzY41x1bhDiIWoJZSpdzXEjiW6OKOa9OfxbI6JdreBG833LYdmmlOZw+PA6dg==
+	t=1795874343;
+	b=efwqu/6o/5ggYutDRP+AFFOEVYNCWlQLTd9U5/NjLFqOJSvdHtWqjbBi6jEOY/wiS0FL
+	 ZAnEcLJU54z4P+ZSirXGaRERHCuxc316gDJlUe6d3dkAI5NRpsyUHewlT44A/716yjF/4
+	 o6FCaH2nPwpZ51c4d1f+h6ZatFbGPwMY8h4l2QJz0PNHlSU21ugl2LswU9UMaIykwjDRB
+	 oM9ExV0JfoZ99HqczeuH4ISTTBrSQC+smeF17Elr/8LNKnCYXosSYrQnMgzCSeuNTglGQ
+	 buozV/o0fILjeb2iI9d+ax1W5K4gf5Us00GT4hJqfASJhgIyQ9N3+XMIfRzsHyqh1gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795873911;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Rspamd-Queue-Id;
-	bh=OKhL1RyQfYU1mPuHr0IfuJwmsiVrtkgY2MGvOoQEXQI=;
-	b=w0ukJvN0XYQ1vTos/UXP9tstk67HOCJHl7Xt2xoAPASEFH5GmRNLF2m0HF4HCbK5deDV
-	 gT2kX+/ghOW8VWdbN7z9VuY49liStLA7h4FT/p3KpW4+6pDhcqeoh1hhoDk+D/k0Hp+HY
-	 HWksQKFyoh/bFmaGkoKI7ou+c4yibCIR0aDxjJJ41GCH/9SuC8swVysRJEsQHVrfbISCe
-	 nfpG8Vcvsmyc5ptMFnBvg02e0etb8WILf5U/fwH0USijhxVQm7660FeOWPGZ7FtlKn7w8
-	 8UphRiKMHb6g2H2JEMTKvxOaERpVRRbUSV/2J+a5whWWyV2jhq/uZFzL5BHNr0chlFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795874343;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=WyT0rkq21zXsomGxV/+L9235HUZQEkUf5I+LcmsMRfo=;
+	b=e8/Og8VrD9r6CqdpMzOpMud+j363NNTy7KiJefj6mEOSWn6CxdSkV4WXpqkttmloF4Ls
+	 jlBSfiGlMK6w9jZwlP2I0IT4IK+chho5SAMOEg8gh6H31o3XH7socYjbWeWb9DzWM6DgV
+	 wj8Xhgw23IbMo2jKHQSpYUXiGkpfF+Dw4vEDJSxr8HJ5KRHjorwjnI5tYPa/wHJIw8pe/
+	 jpczSkreDrFh1EHKH15uyVXziuhJfBIi8ET0zx1Z+HpQgscRY5rw8o7ED4+d4yiuOEYp2
+	 lfhl/VnrC+59xdEPw0dVkQlwquzoOKNRdRRkZXA1gH7UepE4sQw1oB8MOfuomi7qFqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=timmermann.space;
-	spf=pass smtp.mailfrom=timmermann.space;
-	dkim=pass header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=ZTi0SnQ7;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=favbsUDB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41278606A33F;
-	Sat, 28 Nov 2026 13:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41278606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timmermann.space
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timmermann.space
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD06606A31C;
+	Sat, 28 Nov 2026 13:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=ZTi0SnQ7
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jcBXc3F2tzKmKQ;
-	Sat, 28 Nov 2026 14:51:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timmermann.space;
-	s=MBO0001; t=1795873904;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OKhL1RyQfYU1mPuHr0IfuJwmsiVrtkgY2MGvOoQEXQI=;
-	b=ZTi0SnQ761ftQ76weU0n1A3/YmDfFdNU1xg7TdNjlucRyuClqIcli1CZ28xqIHJegWFDkK
-	hqnN9ExaiasEDTNFivXo/6fpEbvYOXGN98xR1FNFKUZnNgZVU2J+5vMxxH73SlKe+oh830
-	llLOC+ocz9vWMBDSeLIpbvvCSesZaW8e5sWWkbvHRM41txTjRMgiT+1zNsUsdOo6WAUasI
-	+FwJUGAnBwI2HUY+v8Jsb455Bk4GvernpEr9cWEvvSKi7ie2Z4f7M42F2Pj4/xgUXkJpax
-	HeY0NEVzIrXK9LKKoGwqSoQq6GKdnUeZO+4euFPMwJtFMPm5c2AWx2Hrv31Wtw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of foss@timmermann.space designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=foss@timmermann.space
-From: Lukas Timmermann <foss@timmermann.space>
-Date: Sat, 28 Nov 2026 14:51:33 +0100
-Subject: [PATCH v2 6/7] arm64: dts: exynos: gs101-raven: add S6SY791
- touchscreen
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=favbsUDB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83A811F00893;
+	Sat, 28 Nov 2026 13:59:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795874342;
+	bh=WyT0rkq21zXsomGxV/+L9235HUZQEkUf5I+LcmsMRfo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=favbsUDBlB1KNzxEfGfC5p6Lfw66dXAfGxo9nYCNpl1zMLvnmbsGM8GORQZ1tONK+
+	 Yy41tnevahxHKG4J5E2IClQDOowvHw4dgU3SqfzUT/cv1mG2vJnk0NSv44meYDyTj3
+	 6YreSqDzLfrFD5MIASNlKBDiqEGKSJPr4imVr1FPrtvJUVGQeZNA2VHQG6LzTuhxdt
+	 KuG/zdThOT0II4/d/MPJ6O3DZO0GjpOK57RY7SSG/kr+V7awm1eKJYnKTW9offQvf2
+	 Lmt1p/CBuq0VoDO8Xn+Zmwa1ylQqAWomHpkOT0UqLQkCR8IP54czUftZU1gHZOHVGz
+	 Uhva/IxFdeJhQ==
+Message-ID: <sashiko-outbox-238735@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/7] Input: s6sy761 - add reset GPIO support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lukas Timmermann" <foss@timmermann.space>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-3-1be5c1029087@timmermann.space>
+References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+ <20261128-lat3st-google-raven-touch-upstream-v2-3-1be5c1029087@timmermann.space>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 28 Nov 2026 13:59:02 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -66,96 +59,52 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-lat3st-google-raven-touch-upstream-v2-6-1be5c1029087@timmermann.space>
-References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
-In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
-To: Lukas Timmermann <foss@timmermann.space>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Rspamd-Queue-Id: 4jcBXc3F2tzKmKQ
 
-Configure USI11 as SPI controller and add the S6SY791 touchscreen with
-its supplies, reset and interrupt lines.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] Input: s6sy761 - missing regulator and reset GPIO cleanup in
+  s6sy761_power_on()
+--
 
-The touch SPI bus can be muxed between the AP and the AOC coprocessor
-via TS_SPI_SEL (gpp26-1). Hog it low so the AP owns the bus.
+commit 3b9942690d73b1fee8779747d7c6d782289bf2e1
+Author: Lukas Timmermann <foss@timmermann.space>
 
-Signed-off-by: Lukas Timmermann <foss@timmermann.space>
----
- arch/arm64/boot/dts/exynos/google/gs101-raven.dts | 50 +++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+Input: s6sy761 - add reset GPIO support
 
-diff --git a/arch/arm64/boot/dts/exynos/google/gs101-raven.dts b/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-index 7c4273796a22..02b19e39055a 100644
---- a/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-+++ b/arch/arm64/boot/dts/exynos/google/gs101-raven.dts
-@@ -47,3 +47,53 @@ &framebuffer0 {
- 
- 	status = "okay";
- };
-+
-+&gpp26 {
-+	/* TS_SPI_SEL: low = AP owns the touch SPI bus, high = AOC */
-+	ts-spi-sel-hog {
-+		gpio-hog;
-+		gpios = <1 GPIO_ACTIVE_HIGH>;
-+		output-low;
-+		line-name = "ts-spi-sel";
-+	};
-+};
-+
-+&pinctrl_gpio_alive {
-+	ts_irq: ts-irq-pins {
-+		samsung,pins = "gpa9-0";
-+		samsung,pin-function = <GS101_PIN_FUNC_EINT>;
-+		samsung,pin-pud = <GS101_PIN_PULL_NONE>;
-+		samsung,pin-drv = <GS101_PIN_DRV_2_5_MA>;
-+	};
-+};
-+
-+&spi_11 {
-+	cs-gpios = <&gpp23 3 GPIO_ACTIVE_LOW>;
-+	num-cs = <1>;
-+	pinctrl-0 = <&spi11_bus &spi11_cs>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+
-+	touchscreen@0 {
-+		compatible = "samsung,s6sy791";
-+		reg = <0>;
-+		spi-max-frequency = <10000000>;
-+		spi-cpol;
-+		spi-cpha;
-+
-+		interrupt-parent = <&gpa9>;
-+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-0 = <&ts_irq>;
-+		pinctrl-names = "default";
-+
-+		reset-gpios = <&gpp26 0 GPIO_ACTIVE_LOW>;
-+
-+		vdd-supply = <&s2mpg10_ldo25m>;
-+		avdd-supply = <&s2mpg10_ldo26m>;
-+	};
-+};
-+
-+&usi11 {
-+	samsung,mode = <USI_MODE_SPI>;
-+	status = "okay";
-+};
+This commit adds optional reset GPIO support to the s6sy761 touchscreen
+driver, deasserting reset after enabling regulators during power-on and
+asserting it again during power-off.
 
--- 
-2.56.1
+> diff --git a/drivers/input/touchscreen/s6sy761_core.c b/drivers/input/tou=
+chscreen/s6sy761_core.c
+> index e50d9b52e2c43..754c0997a0711 100644
+> --- a/drivers/input/touchscreen/s6sy761_core.c
+> +++ b/drivers/input/touchscreen/s6sy761_core.c
 
+[ ... ]
+
+> @@ -297,6 +299,11 @@ static int s6sy761_power_on(struct s6sy761_data *sda=
+ta)
+>  	if (ret)
+>  		return ret;
+> =20
+> +	if (sdata->reset_gpio !=3D NULL) {
+> +		usleep_range(10000, 11000);
+> +		gpiod_set_value_cansleep(sdata->reset_gpio, 0);
+> +	}
+> +
+>  	msleep(140);
+> =20
+>  	/* double check whether the touch is functional */
+
+[Severity: Medium]
+Does s6sy761_power_on() leave sdata->reset_gpio deasserted and
+sdata->regulators enabled if one of the subsequent s6sy761_read(), boot
+status or s6sy761_write() steps fails?  When called from s6sy761_resume(),
+devres teardown does not run on failure, leaking the regulator enable
+count and leaving the controller powered on and out of reset while
+sdata->irq remains disabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-lat3st-goo=
+gle-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space?part=3D3

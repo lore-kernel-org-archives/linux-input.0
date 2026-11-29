@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943470;
-	b=JhqKS3INwPH0RJgK/9bOa2SROpGghACC4miSyDWTYPwID/HfQoNvO1YWyZipI2rh3Aw5
-	 nLg8Tg53Kuz5qoEcWMmYnIQowmI1q2q8YTKjAwZj85neFFY3ct/KUkqeH8h9exqbdHIJe
-	 WUuvvLytdcecBLRsAMXvGqAi9UwW8b5pXLy87aSQDF15NT+8TA3jSQaeKgSeSmRPGS8+y
-	 DBg3TLo8V6BpxXKNXRAe4FeqfDcOYJZsAoV5CPfrN41sBmmSMRZjugaF/gDjeevGv/ZQW
-	 1RGt2maWlqkfFMuu1+agHd+Jl5AUGEUJ6sn32Ck2Bfxd7r0g6WnrRJtkDi8x1aG7zCw==
+	t=1795946658;
+	b=T9r9+mTuiT8sFOOX3hLQ/IKaJeH8rKrt04xP73/EHdFJBBnfizCYWXdQtLrdEPl8h3U6
+	 XqqK2KPR/gSWbYxmdAJwGhm6xQxL9B1qVlr/uWFrjXHETAWyc7+n3wye0WW7I4loyh1q5
+	 quD4TM9DO1bIEJxNe70xL2YrnCsonqlmp07DELrzgKTjpMHiG+Qnb4upP0Oua8Z81gLQ3
+	 vtTeQZ/9w4dOPuE24IYZ6KDG4yrT44BtN9M/CBftJNf6ubYPG8VaQOuq9iXeSpxbQwyHB
+	 38vBJCfkFMaDnuA1WY+jIK8OE8FKPVC8JPP5ETaCh3ZEEvFkkINYe4KXvMtu/kTjTpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943470;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CkeRKnH1KIPhwlTGtoP+nHL0Qs+M34w1p7uvC/2Skyk=;
-	b=F7SoCPS53MZ9ESFOi5DBpgy7plS4ZghzgldNz/PBuQmL5vFcJG3d+WfluPNsx5wTM1VE
-	 CVOezgHlGpK8JfaOlAE7fnoBZtrKGofrHofTVHHZvJPXBYynElB0IwQMh2TQG/d5be8WI
-	 zKeCuzB9jARmOhgkv/6MSQq6Q/iM6t4GmsE05Ljy7jH+4m98B/IEuNbW3lfBGzeTmPjj6
-	 iekB7aNTp2NNTU4EIwO2ExR2QRlwA52OM67GpCGqipTgo7pFvDrCRcV72qBFHr4LMYQB5
-	 5Pnhysc5cE8OEuo3HDRHmgpPW7S8tC2foxXoOUj48IbFdqP+X4/0BByT240xRvkKsBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=l2x99E4YlKAIsId6jHEpb8GzF0HWkXBp+t5KSV/eEbY=;
+	b=epwm5mEMoLX8j2+mXdYmzef7bi/k91ZfUW+iat29oTAN/FFTnsoFt8CvptrOaB29Q+Eg
+	 axW76fJ1fp8hCIeTqYtT2u0RE2MuC71EBHOBy1FLe+bN8JRpvSrq7+YHvn4jYsTIU0Z8j
+	 NiW/FGc4ADqrF8SRjRHgF11lAJSIudoCNmAyyhf0nj4rCFFp14LSVSvcSjHS85WXPBCR9
+	 GxXVOsikH7UF55dxnF7wQtg9d4nL7NuFnoxjIWgAUV2qUY8gZjKgVVa6vjsGnJ2z3Mfc6
+	 aR7X6ru2aufKhyPusfQVwxgnrOkgXj4meA5bV9Mc+h7yV9plhKGFGyLO+15Lj3BUnkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZS3X+BRn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=taZzVND9;
+	arc=none smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B770A606A325
-	for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 09:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAEF606A325
+	for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 10:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAEF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZS3X+BRn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 460031F00897;
-	Sun, 29 Nov 2026 09:11:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795943470;
-	bh=CkeRKnH1KIPhwlTGtoP+nHL0Qs+M34w1p7uvC/2Skyk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZS3X+BRn+dvctTKOnpPu15g2MGelJM+VOyvMXtHrAO4ihALCU7B45At4//Cd+GwUa
-	 6Ahs2voQF7RKr3OjsQ9DA8pcY8z3lRUaoaUxeZXoCBEPn/3BxybL/qMIOmUJW1hOHj
-	 MXMvdg2wQ4oQRAX/QBAu+DM/J3ERKq1m7b5/OSE3xnGok39ikuInq4hEb+AIRL0DFo
-	 N3WAjOsEEPcXD+W3AhxScMyM/7I+86pJ2+AAlBdrO6cC4/i0JplT7Kdd8KDRgpkXvZ
-	 MvQo3DXR9KjHpsnVj3W+RJSf4ufgDwp42wlqSGgShuAYfhaHxN03YdcC/mK8H7/44r
-	 OemdVG8e6Ycxw==
-Message-ID: <sashiko-outbox-239433@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: ili210x - widen firmware address types to u32
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aibing Chen" <chenaibing@cmss.chinamobile.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
-References: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 09:11:09 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=taZzVND9
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3adf9b1f5aeso88808971fa.0
+        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 02:04:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795946656; x=1796551456; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=l2x99E4YlKAIsId6jHEpb8GzF0HWkXBp+t5KSV/eEbY=;
+        b=taZzVND9pMVVDHjZIePQzws0UCSogOrXrOFLM+UZpSHOn+rLGy7NVImGm7zWuEqcCS
+         is7JuJd2etsvNJGpwHQDZ7W913TqQfSHeCKIt71qoKQjtx91QC57EBW5azaRCpiHZJ3P
+         7xY5CKCzIlHOmldiPNVDtAuB+QnOR6aYfkVRBHrYBSUmuKtNXBYm2FZ5CPq7jVn7Y7z0
+         dKzYZIjAu4kZf6QaHvqwe7BjqCo+JDZ0c8PEUQd3JhaWN7ZFV/IEdJlZv783ta/NUK1a
+         0lGn1YslgtvFicHWfHrRbg7pNzO0buYpQXdx9YExiU5/GGrf6meC60eZfPg9XmkZZT4F
+         ZHjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795946656; x=1796551456;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l2x99E4YlKAIsId6jHEpb8GzF0HWkXBp+t5KSV/eEbY=;
+        b=knKwfsJctZw/fI14nt/dXYMztaQ31WJKIXQvap+lBP9n3B/9ytaJT1jFRX951jTr1A
+         uKyUkua1EqxGvynfBZTw81KBqN+8tZpzU87jh1loGVTnGTfEDx3cOH2pvmsYEkJRkWLi
+         GMERYtpS+RlKUHCzYkd6j8UHXyN4jGZtUBLhW8X2qrw5EyO4lk1eqDy62Q63SB08zwYa
+         EhJdbhZWSnrQTel5oVtuuDIXDUqhE2dETaczpPRRG6gvLfhdYvJN+y6PLoCGenqNthkV
+         dscwAZabZU/U3HP5yLry8dc2Mo2kbL7Ru2mahhbWZvqtObEhSNJpb+OjdKOwJC2kabh6
+         nqRA==
+X-Forwarded-Encrypted: i=1; AL+hErGTT3vlWc4SDrQJXGSKS55KAbCo+ihze3xeCD4SG8UyX4sPWQr/9XSQ2uYsAsslARfbWED0AQvVMEmYEg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z89pCznAQN6JlY9xelk2vCyx0FK88XCRyBLzGaZIMSmygonZZ7m
+	5flYxyhS7mizqg4GTwld9zccqtQIQ+paS6CjwOPbIgY3Am+mhY7nzBfS
+X-Gm-Gg: AZFdTZdYPU8pMKpIm8TjLQb855ouKA7IgMRWYPhouxh2oI/cbG0vaAMEB/WzuAFUEEF
+	gr8abXxOpkXDfzFpEMhSWQLzVwrZI1thLWqvm9Cofxj+xa9DmqeujmkVUwFvDuF/mWkaQai6ctJ
+	eDnvwO/eDlO23aNFBB+lY/CmqIkPIvxzUeYWZgLu45Ufdc5/ntdeyy8mtClgHVHcFf93WH/u017
+	zGlIdpal5du2vFmP5kXr7h/rOEXoxHrvJ8GMLmUsR2VMOHTDieDpLO6cBtmLlA5OcQHiCQWdon+
+	mpulywVKxAbpmzerjSmzw4QWjX/gVrKdPCVEJpxQ/e6thuufCpmQJTSq1Elf9G6sGhdMYGMnvIC
+	64+EthqqcC6VESShrMDai/7U4CAY1fWCgIQ/Qel2/xBKJOmEq8AdZlSmLyAV/kWyX3XQBsAKDhP
+	YWTiXHwsRCzXDh3TCpDCBl7dqsvErWrtf+Wej0T5qrAe7e1aLeou2z/dnMK57JlDSiaHmXlXo6V
+	ceGnE/3a7frUWImahaEtVEG1zaWLZqnYK9OS5MSG2lwOcCk97Zt9s7iGWGn1yXa1P3NrOu4FqWp
+	EFavLWCsJcMIeM9RThVtLvjV3PrwTAeJKYy3SwNhFw9r//IuAY23hrZ7xzAnBP4wSEQ1P4SLMit
+	D/aQ5NsTHtn/MODG6uRuvflxGkBQ3U0Ofn+0Gj23mBbH6Urc=
+X-Received: by 2002:ac2:5695:0:b0:5bf:a872:e73b with SMTP id 2adb3069b0e04-5c1b7c45af4mr8292563e87.28.1795946655562;
+        Sun, 29 Nov 2026 02:04:15 -0800 (PST)
+Received: from ubuntu-mnaranjo-hetzner.taild673f0.ts.net (static.121.93.109.65.clients.your-server.de. [65.109.93.121])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0419c2sm7186887e87.52.2026.11.29.02.04.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 02:04:13 -0800 (PST)
+From: Manuel Naranjo <naranjo.manuel@gmail.com>
+To: Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	linux-mips@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Manuel Naranjo <naranjo.manuel@gmail.com>
+Subject: [PATCH 0/2] Remove obsolete AIRcable USB serial driver
+Date: Sun, 29 Nov 2026 11:03:51 +0100
+Message-ID: <20261129100353.3055950-1-naranjo.manuel@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,83 +103,31 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] Input: ili210x - u16 parameters in ili210x_firmware_update()
-  truncate end addresses
-- [Low] Input: ili210x - missing Fixes trailer for u16 firmware address
-  truncation
---
+As the original author of the aircable USB serial driver, I'd like to
+remove it from the kernel. The AIRcable USB Bluetooth dongle hardware
+was last sold over 20 years ago and is no longer available or testable.
 
-commit 367981bad9bc63de88c9f1f6d4141cec44ab2560
-Author: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Patch 1 removes the driver itself along with its Kconfig, Makefile, and
+defconfig entries. Patch 2 removes the corresponding HID ignore-list
+entry and USB IDs.
 
-> Input: ili210x - widen firmware address types to u32
->
-> The firmware write command uses a 3-byte address field, but the
-> address variables (end, start, fw_addr, ac_end, df_end) are typed as
-> u16, which truncates addresses at 0xffff.  The firmware blob validation
-> allows the last block to end at SZ_64K (0x10000), so df_end can be
-> 0x10000 -- which truncates to 0 in a u16, making the upper byte of the
-> 3-byte address always 0.
->
-> Widen the address types to u32 so that the full 3-byte address range
-> is usable and the upper byte in the write command reflects the actual
-> address.  For the CRC field, write 0x00 for the upper byte directly:
-> CRC-CCITT always produces a 16-bit value, so the upper byte is
-> constant, which also silences the Smatch warning about shifting a
-> 16-bit value by 16.
->
-> Suggested-by: sashiko-bot <sashiko-bot@kernel.org>
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Manuel Naranjo (2):
+  USB: serial: remove aircable driver
+  HID: quirks: remove AIRcable ignore entry
 
-[Severity: Low]
-This fixes a bug in ili251x firmware update support.  Should this
-include:
+ arch/mips/configs/mtx1_defconfig      |   1 -
+ arch/powerpc/configs/ppc6xx_defconfig |   1 -
+ drivers/hid/hid-ids.h                 |   3 -
+ drivers/hid/hid-quirks.c              |   1 -
+ drivers/usb/serial/Kconfig            |   8 --
+ drivers/usb/serial/Makefile           |   1 -
+ drivers/usb/serial/aircable.c         | 160 --------------------------
+ 7 files changed, 175 deletions(-)
+ delete mode 100644 drivers/usb/serial/aircable.c
 
-  Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update suppor=
-t")
+-- 
+2.53.0
 
-> diff --git a/drivers/input/touchscreen/ili210x.c b/drivers/input/touchscr=
-een/ili210x.c
-> index 03e4451d6393c..2e4681813731b 100644
-> --- a/drivers/input/touchscreen/ili210x.c
-> +++ b/drivers/input/touchscreen/ili210x.c
-
-[ ... ]
-
-> @@ -868,7 +868,7 @@ static ssize_t ili210x_firmware_update_store(struct d=
-evice *dev,
->  {
->  	struct i2c_client *client =3D to_i2c_client(dev);
->  	const char *fwname =3D ILI251X_FW_FILENAME;
-> -	u16 ac_end, df_end;
-> +	u32 ac_end, df_end;
->  	int error;
-> =20
->  	const struct firmware *fw __free(firmware) =3D NULL;
-
-[Severity: High]
-Does ili210x_firmware_update() still truncate ac_end and df_end to u16?
-
-ili210x_firmware_update_store() passes ac_end and df_end through
-ili210x_firmware_update() before reaching ili210x_do_firmware_update():
-
-drivers/input/touchscreen/ili210x.c:ili210x_firmware_update() {
-	static ssize_t ili210x_firmware_update(struct device *dev, const u8 *fwbuf,
-					       u16 ac_end, u16 df_end)
-	{
-	...
-		error =3D ili210x_do_firmware_update(priv, fwbuf, ac_end, df_end);
-}
-
-When df_end is SZ_64K (0x10000), ili210x_firmware_update() truncates it
-back to 0.  In ili251x_firmware_write_to_ic(), start is 0xf000 and end is
-0, so the u32 length expression end - start - 2 wraps around to
-0xffff0ffe and causes crc_ccitt() to read ~4 GiB out of bounds past the
-64 KiB fwbuf buffer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129090341.1179=
--1-chenaibing@cmss.chinamobile.com?part=3D1

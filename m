@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979278;
-	b=5VYvVRg2wcxwyNVoAzUMrjLbElS3k3K4qbGNvBmQ88VzN6WLX2VE1gfXT2UsfTrAZ3L1
-	 LYYgjVhDS6yj+yGH9wdb2aj2lvL29mhUFe4+48ll9KI8yYgJV4vsKFUQu1KrP1O/bV6DD
-	 oUVEFtaTnqsK9mJu1GgkysrWWcWYE7ENU46is2vy206IPjTRJyQiUDAAOjoFh3BJcwX0s
-	 GuOUQEAxqo5PcU6Ysnt8wb/OgB691SMqKsQ9fv07guj9OlHfbft2COH/MbexHbOgq4v+V
-	 0vlaGzHSJYKg9cfPKadKSh6M4oGFduxYhWhUz+eLJHJwczO30q00XQ7guTGLXjbMBtg==
+	t=1795979925;
+	b=lGLO19D+1CKBUTnlL1MDd56+j/sLQhp0NS1/jH1/QQGVmfMuMH/85e1TOFsQrI1v8Cj/
+	 CmqQ4ZzftokcVBRahLHp4+dor3gIrjeEL3Y8molfYq4sAM1ZbHxqepKMMxk/LOjtiGMA8
+	 5NG2flkeD4eN0hyHi42xllRP36HA79S3ro89evfc3cneQXrOUY/W9nCmEeWjQ/pC91AEJ
+	 29toGNR+jUTRLayCfv8A47ASirrDY5R10kW5pYxz6MK/+3BKgd548wSyMJELWoKq2TMbH
+	 OoUlT5yaGfjueEexXsImtApeUod/k8ag6nYe/Pk+kreWNJ0pbDqsKZpI4C6CZWM3W4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979278;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=k2+OdHvcIAgdey6n0vPOjXAwTvdhERdTNI1DhV7v5Ds=;
-	b=EJ4cjA/3XwivsZ7tHQQOrVRVpnioCDxSPkTYs0zbrb7JY4DtjiGj4R2KSokRz/K/5duU
-	 OieE1aSph6lDJjb15UjThzG7pFXe4AdvwREF5U1CWxri6XOU3OvY0hNYv8OkugQCElX4t
-	 Ro+jsgQKSA71IKrfFPHHWaZ7ZW6xFe58DtVwj4xZ8ckrGiY/qQzb9HAE5EEnnyh+SvUQC
-	 SbcCcHKjaCvjX4LDcWhZAAAzS1/ra+gYv0WrkuXpxmEyge8L5uVXsVdipFb4ewuU+d5Hd
-	 3qhxARLJHK0TLeQnX1GiCR5nEwaNxsn/kw225LQDzvQEg6hdxTfmFOxNuOTVgxAU0BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979925;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=rv3h4QCAosG5H8aF6gAS4Xq888QIlXWH7GRFD+ZbzPk=;
+	b=lQkxsB809JFuhcBJyPaJBVYa+6Rijx/vABZuq/RMaDMT0RBPD525lm+xRwcOzzsDahDC
+	 UIJ+isGDrHFfOVMXHsoFxHc8huxGcWeMgdONwX6VdjzzOFw+udk5qxD99WU2BJ1IfcQ2N
+	 dF5rwICOWBqWl+xvektmtFfLwegUY5Jz9UKHDPKQZ6dg9qWQBHrY6qL6N3DUxN8iNKW4L
+	 OSXYC2gRrquoQZAvY/n2aTLK3oVSmUinLJ/hDWBQzgGmHJCMXxlneQyvLEZv5Q/+kDkzz
+	 J+LB2JOzd5X9+m2jnpvHedKcBQl/h1wZ7+oVxS1dIfsF1SM8oK9M7SoVFQUy0oxXhmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cc7blVXG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rizvi.nu;
+	spf=pass smtp.mailfrom=rizvi.nu;
+	dkim=pass header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M1caG6Jn;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E97606A31C;
-	Sun, 29 Nov 2026 19:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A621606A323
+	for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 19:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A621606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rizvi.nu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rizvi.nu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cc7blVXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB101F00896;
-	Sun, 29 Nov 2026 19:07:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979277;
-	bh=k2+OdHvcIAgdey6n0vPOjXAwTvdhERdTNI1DhV7v5Ds=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cc7blVXGXcrIfurVqbSogWlrOwtcMUq0LBHokKm7GmAWO7HWYgMtK1rQrR2CL/r2S
-	 IjpKvgRZdLWuIf7XP01l1tOw0E9ML2WKZg9rT8Dvg89F1W3rg1klJ5L1MUExPAjgB0
-	 IJXcKubBQaDh+ScW2oIWdAqpjfyXQFumZFudT8KcOfiZV7RKBX14OrJIL3NS9OCqEE
-	 oBxLXH7XANo5rJFm7uD8mrXf5uIwvu0yKBEFoucUL1WhvscFgLmp/hCQFKdQmBR94v
-	 IOaJ4ORYqIMKkh8QU+M9ICQGfqRaeSJ+Bhl1PjvZIwAZJqP2907P8Jx3BqQCSMsJ4o
-	 8Eiv1a9Of0uog==
-Message-ID: <sashiko-outbox-239936@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/2] Input: add Maxim MAX11936 touchscreen driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Patrick Fischer" <admin@tsv-stahl-riesa.de>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
-References: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
- <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 19:07:56 +0000
+	dkim=pass (2048-bit key) header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M1caG6Jn
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94965745d92so965221585a.2
+        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 11:18:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rizvi-nu.20260707.gappssmtp.com; s=20260707; t=1795979924; x=1796584724; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rv3h4QCAosG5H8aF6gAS4Xq888QIlXWH7GRFD+ZbzPk=;
+        b=M1caG6JnweAwCDJjmclRrsHi0kETzi0Jmz0VBhQxlRDz5oMcn5l1VPuurrc6YtUeUm
+         Tcw7nVf2SHCX9RLVPAyEYATtcpcJPyAgMfvarL0ogszU3gtFLtSI9wguQRFYB6oPLF5D
+         K9lDAYyh6Mdx7xBMVOAkChwONI8+Rvo85xC4YFTLih/FsAxtqJ99B55fVucdFjQ52Aas
+         ckYemlftTqSrCyIJHz2Nkc+j6lluIQ4R92UOrqjEYwkFcrSPZ9OiZUGJvVnNz/7uS+2o
+         EwIQ3Th45AkW463YMJuv8hFPGN+TAYDCbg/fEU5YZSJsvAuz6WRB4lOBVe72YJ1cFZp2
+         34Wg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795979924; x=1796584724;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rv3h4QCAosG5H8aF6gAS4Xq888QIlXWH7GRFD+ZbzPk=;
+        b=LH/y29rcEuGvy+Q8b9L3cQKNshIMUCWREWynQMcxnTvfRYqTIvkAzFTDYYe8weMYKK
+         2fLCGer8FmK/IZgQ3zOqoAXYI0jjWwEPzK1FjHDVh+835UPiNt2sulfGYpflQNUCeg9K
+         tAhqMY/nFqHl4o9Z6g19BoKifkoB9GYnqnWc6tcph/okPv3rGprobKlo3OWMiDAcaaoj
+         fH/7A47DFpOhL2RCkQ6rjY9i8h/TaUpL5RDlJgJJR2urOm2SIpgW4yAc6KE5ULFfaiD1
+         0VdnzGywWHw4z5ULI8i9ts5p9OJeHjMTQkMf2HNYxIQefjsqRhFC+mFoRTaN3YhnVNvj
+         pcCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHQvP2V/E1djSpdIaNkbI7mdZRuUp9tbGbnMUPaGvUECQYNAeWxaMe5Pt0AEZG89Ta8HDJMUMy4qc+CWA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ueluZF7gutjTX2MJp9a9jpnvwjQ16jW+JCsn1a84EolICdZiR
+	OSF+E7Iw6gSHGp501dPxyJQ768BRPuPJZJIynQ/XNKbf4iY7WT+QuiCtuMkQJjus22I=
+X-Gm-Gg: AZFdTZdDAimnT+KZMIwkqQORHkKfhC6X2otvJJWzW4dkTrZOcUF2cuWNaMkiqP2y1vB
+	B/K6+6nmAZPt4Mjvi+HEoY3Em3Rfe/ToJGnkLX6OdxEEOIR6OgpVTuTWAl5wMJTdjDnGmBOJt9m
+	yPJoKB1+YjXZJm2LpSAXW+CValpqaZO/j1uzEH/J36jAqNrNUtb4BokMq04q3CxRmTaS+jwcRhp
+	hzw/TuBvGQmoVvZZbCSkvoO+C4wpimtRtkM9rjoCdV/LCj+llfJIO8WzDPlkIm1zQZRhLu6yVY8
+	+DSYsjzEDQElN96OcxXsR8sFtWKnPsZsccFJPK7wEmAsk22hXkKTSgG40DkqnUusCF7Ryh/hH4d
+	jkvswv9GHE4zA3yTL6itZBp+ryG3EwS0qPOPAKgzbyNov4QFAqT1XCU45YYhiwC4h1aaR+7OU2i
+	8jB926PzpKnosCwGEy0u2sh1QNLWQNZjJ55DodmD1UDF7RVRO7RJJ6uhIg+eye1vs/a8gvZB35b
+	xYJ4Zp2Qlmn4SEMR7X2lYT3bzeOkFSbN8BpVb+ubdsWSTmp9EfSXNlJroGEXk7G7nKpf/tFVZBl
+	FiG5SKoAbV1GVEPZNxJn7qtjVSn4NxSBXwc1DMbketSFcPjYFGQE4EMAYUsk7LsHaDUD0T4syww
+	VfnoQiKs=
+X-Received: by 2002:a05:620a:72c6:20b0:949:bbc8:4965 with SMTP id af79cd13be357-949bbc851b7mr3888737085a.60.1795979924236;
+        Sun, 29 Nov 2026 11:18:44 -0800 (PST)
+Received: from localhost (pool-100-38-3-176.nycmny.fios.verizon.net. [100.38.3.176])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34d427sm2327235785a.9.2026.11.29.11.18.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:18:43 -0800 (PST)
+From: Shan Rizvi <shan@rizvi.nu>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jonathan Cameron <jic23@kernel.org>, Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
+In-Reply-To: <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com>
+References: <179591783777.39.15448655394533903125@rizvi.nu> <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com> <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com>
+Subject: Re: iio: hid-sensor-trigger: unclamped msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony 04F2:B872 secondary proximity sensor
+Date: Sun, 29 Nov 2026 14:18:28 -0500
+Message-ID: <179597990855.41.2142056846322501706@rizvi.nu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,236 +98,41 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] Input: max11936 - unmatched contacts inherit undecided slots
-  in max11936_slots_match()
-- [Medium] Input: max11936 - negative coordinates in max11936_centroid()
-  not clamped
-- [Low] Input: max11936 - page address 0 bypasses buffer check in
-  max11936_read_frame()
---
+On Sun, 2026-11-29 at 09:54 -0800, Srinivas Pandruvada wrote:
+> This may be better. Try the attached:
 
-commit 86f2cacf758e1982ade848c538a3a8dd41492144
-Author: Patrick Fischer <admin@tsv-stahl-riesa.de>
+That works very cleanly on the HP 8EA2 laptop!
 
-Input: add Maxim MAX11936 touchscreen driver
+With invalid_sensor.diff applied to hid-sensor-iio-common:
+- HID-SENSOR-200011.6.auto (0.000100 Hz) is cleanly rejected at probe
+  time before any iio:device is registered:
 
-This commit adds an input driver for the Maxim MAX11936 SPI touchscreen
-controller used in the NVIDIA Tegra Note 7, decoding raw capacitance
-frames into touch and pen contacts in the kernel.
+    hid-sensor-hub 0003:04F2:B872.0001: Invalid sampling interval, will cause task hangs
+    hid_sensor_prox HID-SENSOR-200011.6.auto: failed to setup common attributes
+    hid_sensor_prox HID-SENSOR-200011.6.auto: probe with driver hid_sensor_prox failed with error -22
 
-> diff --git a/drivers/input/touchscreen/max11936-algo.c b/drivers/input/to=
-uchscreen/max11936-algo.c
-> new file mode 100644
-> index 0000000000000..77adb224d8e2f
-> --- /dev/null
-> +++ b/drivers/input/touchscreen/max11936-algo.c
-[ ... ]
-> +/* centroid around a peak, mapped to the screen */
-> +static void max11936_centroid(struct max11936_algo *a, int s, int c,
-> +			      struct max11936_peak *pk)
-> +{
-> +	const struct max11936_panel *p =3D a->p;
-> +	s32 floor =3D SIG(a, s, c) >> FLOOR_SHIFT;
-> +	s32 sw =3D 0, ss =3D 0, sc =3D 0, sq, cq;
-> +
-> +	for (int ds =3D -WIN_S; ds <=3D WIN_S; ds++) {
-> +		for (int dc =3D -WIN_C; dc <=3D WIN_C; dc++) {
-> +			int u =3D s + ds, w =3D c + dc;
-> +			s32 q;
-> +
-> +			if (u < 0 || u >=3D p->n_tx || w < 0 || w >=3D p->n_rx ||
-> +			    SIG(a, u, w) <=3D floor)
-> +				continue;
-> +			q =3D SIG(a, u, w) - floor;
-> +			sw +=3D q;
-> +			ss +=3D q * u;
-> +			sc +=3D q * w;
-> +		}
-> +	}
-> +
-> +	/*
-> +	 * The peak itself is above floor (t_off > 0), so sw > 0. |S| stays
-> +	 * below n_tx * max|code_inv| * DIFF_CLAMP >> 16, for the Tegra Note 7
-> +	 * 8523, which keeps ss * 256 and sc * 256 below 1.3 * 10^9.
-> +	 */
-> +	sq =3D (ss * 256 + sw / 2) / sw;
-> +	cq =3D (sc * 256 + sw / 2) / sw;
-> +	pk->x =3D (p->x0 - ((p->kx * cq) >> 8)) >> 8;
-> +	pk->y =3D (p->y0 - ((p->ky * sq) >> 8)) >> 8;
-> +}
+- The four real sensors (HID-SENSOR-200011.3.auto 10 Hz prox,
+  HID-SENSOR-200041.4.auto ALS, HID-SENSOR-200073.9.auto accel_3d,
+  HID-SENSOR-200076.10.auto gyro_3d) all probe and read normally, with
+  no runtime PM underflows and clean module unload/reload.
 
-[Severity: Medium]
-Should pk->x and pk->y be clamped to [0, p->x_max] and [0, p->y_max]?
+Tested-by: Shan Rizvi <shan@rizvi.nu>
 
-With max11936_tegratab's mapping constants, peaks on the outermost sense
-line (c =3D 23) or drive line (s =3D 39) produce coordinates down to -4.
-max11936_report() passes those negative values to touchscreen_set_mt_pos()
-and touchscreen_report_pos(), which take unsigned int coordinates and
-report values outside the advertised axis ranges.
+Three minor review notes for the formal patch:
+1. value is s32 (hid-sensor-attributes.c:516), so casting
+   (u64)value * 2 >= max_sleep_ms avoids signed 32-bit overflow for
+   descriptors with large 32-bit Report Intervals (REPORT_ID 17 here
+   declares max=2147483647).
+2. Applying the same upper-bound check in
+   hid_sensor_write_samp_freq_value() (and checking poll_value > 0 in
+   hid-sensor-trigger.c:_hid_sensor_power_state()) would also prevent
+   userspace from configuring a hang-inducing sampling frequency after
+   probe or passing a negative error to msleep_interruptible().
+3. Minor whitespace nit: "value =\thid_sensor_read_poll_value(st);" has
+   a tab after '='.
 
-[ ... ]
+Thanks again for the fast turnaround!
 
-> +void max11936_slots_match(const struct max11936_slot *slots, int nslots,
-> +			  const struct max11936_contact *c, int *slot, int n,
-> +			  s32 dmax)
-> +{
-> +	bool taken[MAX11936_MAX_CONTACTS] =3D { };
-> +
-> +	for (int i =3D 0; i < n; i++)
-> +		if (slot[i] >=3D 0 && slot[i] < nslots && slots[slot[i]].reported)
-> +			taken[slot[i]] =3D true;
-> +
-> +	for (int i =3D 0; i < n; i++) {
-> +		s32 best =3D dmax * dmax + 1;
-> +		int u =3D -1;
-> +
-> +		if (slot[i] < 0 || slot[i] >=3D nslots || slots[slot[i]].reported)
-> +			continue;
-> +		for (int k =3D 0; k < nslots; k++) {
-> +			s32 dx =3D c[i].x - slots[k].x, dy =3D c[i].y - slots[k].y;
-> +
-> +			if (!slots[k].active || slots[k].reported || taken[k] ||
-> +			    dx * dx + dy * dy >=3D best)
-> +				continue;
-> +			best =3D dx * dx + dy * dy;
-> +			u =3D k;
-> +		}
-> +		if (u < 0)
-> +			continue;
-> +		/* swap with a contact that got slot u */
-> +		for (int j =3D 0; j < n; j++)
-> +			if (slot[j] =3D=3D u)
-> +				slot[j] =3D slot[i];
-> +		slot[i] =3D u;
-> +		taken[u] =3D true;
-> +	}
-> +}
-> +
-> +/**
-> + * max11936_slots_update() - apply the contacts of a frame to the slots
-> + * @p: panel data
-> + * @slots: slot state
-> + * @nslots: number of @slots
-> + * @c: contacts of the frame
-> + * @slot: slot of each contact (input_mt_assign_slots(), max11936_slots_=
-match())
-> + * @n: number of contacts
-> + *
-> + * A contact is a finger as soon as one frame shows a finger; one that l=
-ooks
-> + * like a pen in its first @p->pen_frames frames is a pen. Until then it=
- is
-> + * not reported, and it is dropped if it vanishes before: pen taps short=
-er
-> + * than that are lost (the shortest one recorded lasted 11 frames). The =
-tool
-> + * stays for the life of the contact. A reported contact that vanishes s=
-tays
-> + * for @p->release frames at its last position, which bridges the flicke=
-r of
-> + * a finger whose signal crosses t_off while it is lifted.
-> + */
-> +void max11936_slots_update(const struct max11936_panel *p,
-> +			   struct max11936_slot *slots, int nslots,
-> +			   const struct max11936_contact *c, const int *slot,
-> +			   int n)
-> +{
-> +	bool seen[MAX11936_MAX_CONTACTS] =3D { };
-> +
-> +	for (int i =3D 0; i < n; i++) {
-> +		struct max11936_slot *s;
-> +
-> +		if (slot[i] < 0 || slot[i] >=3D nslots || seen[slot[i]])
-> +			continue;
-> +		s =3D &slots[slot[i]];
-> +		seen[slot[i]] =3D true;
-> +		s->missed =3D 0;
-> +		s->x =3D c[i].x;
-> +		s->y =3D c[i].y;
-> +
-> +		if (!s->active) {
-> +			s->active =3D true;
-> +			s->reported =3D false;
-> +			s->frames =3D 0;
-> +		}
-> +		if (!s->reported) {
-> +			s->frames++;
-> +			if (!c[i].pen || s->frames >=3D p->pen_frames) {
-> +				s->pen =3D c[i].pen;
-> +				s->reported =3D true;
-> +			}
-> +		}
-> +	}
-
-[Severity: Medium]
-Can an unmatched contact inherit an active undecided slot in
-max11936_slots_match()?
-
-Because unreported slots have no tracking ID in input->mt,
-input_mt_assign_slots() treats them as free and can assign slot[i] =3D k for
-a slot k where slots[k].active is true and slots[k].reported is false.  If
-the previous undecided contact in slot k vanished and a new contact c[i]
-appears farther than dmax away, max11936_slots_match() finds u < 0 (or
-swaps another contact into slot[i]) and leaves slot[i] =3D=3D k.
-max11936_slots_update() then sees s->active already set, so it neither
-expires the vanished contact nor resets s->frames to 0, and the new contact
-inherits the vanished contact's frame count toward p->pen_frames.
-
-Also, because c[] is ordered by signal strength, the greedy loop in
-max11936_slots_match() lets a stronger new contact within dmax claim an
-existing weaker pen contact's undecided slot before that pen contact is
-matched.
-
-> diff --git a/drivers/input/touchscreen/max11936-core.c b/drivers/input/to=
-uchscreen/max11936-core.c
-> new file mode 100644
-> index 0000000000000..e1532df781a3f
-> --- /dev/null
-> +++ b/drivers/input/touchscreen/max11936-core.c
-[ ... ]
-> +static int max11936_read_frame(struct max11936 *ts)
-> +{
-> +	u16 *page =3D ts->page;
-> +	unsigned int len =3D ts->frame_words, off =3D 0;
-> +	u16 base =3D 0;
-> +	int error;
-> +
-> +	while (off < len) {
-> +		unsigned int n =3D min(len - off, MAX11936_PAGE_WORDS);
-> +
-> +		error =3D max11936_read(ts, REG_MAILBOX, page, n + 4);
-> +		if (error)
-> +			return error;
-> +
-> +		if (page[3] =3D=3D PAGE_NOT_LEGACY) {
-> +			max11936_write_reg(ts, REG_LEGACY_MODE, 1);
-> +			max11936_legacy(ts, true);
-> +			return -EAGAIN;
-> +		}
-> +
-> +		usleep_range(MAX11936_PAGE_DELAY_US, MAX11936_PAGE_DELAY_US + 25);
-> +
-> +		if (page[0] !=3D PAGE_DATA) {
-> +			max11936_write_reg(ts, REG_LEGACY_MODE, 1);
-> +			return -EAGAIN;
-> +		}
-> +		if (!off && (page[1] =3D=3D ts->data->buf0 || page[1] =3D=3D ts->data-=
->buf1))
-> +			base =3D page[1];
-> +		if (page[1] !=3D base + off) {
-> +			max11936_write_reg(ts, REG_LEGACY_MODE, 1);
-> +			return -EAGAIN;
-> +		}
-
-[Severity: Low]
-Does page[1] =3D=3D 0 on the first page bypass the buffer address check her=
-e?
-Because base is initialized to 0, page[1] =3D=3D 0 at off =3D=3D 0 satisfies
-page[1] =3D=3D base + off even though it matches neither buf0 nor buf1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129-upstream-t=
-ouch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de?part=3D2
+Shan Rizvi

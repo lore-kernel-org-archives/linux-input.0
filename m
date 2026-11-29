@@ -1,81 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974863;
-	b=G11RkHFNaPFBKRVRj7u8yJW1Tt86oFxC6/6sehJPv1vSu3XOTp891+4QrvvUiiOyUmJr
-	 Vp95THJZ1eTkdT8+Sxb6XZobcKGSDD3eJ5W32JF6ketsfn1RLnTnqSuf9jDUfXk6R6IZu
-	 t3SdAcBMLMIOSeK1RKskdU932aONKRjgYpT4nQRI2rfDhHGXvEhRRa7n+fU3c/Exoz1LU
-	 HfdA90QNogx0XhUwQqlHLe2TQE1QY+A8T+rtUg3cUVSXZI/Vy8Ej/KhnniP9soVvvsdKn
-	 iGkF65UF77rbY9CXMwd1I568gA0I3+HeWBAKmdV54sKFHtFd+9UjoiFEzX/+ZMYvZEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974863;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:User-Agent:
-	 MIME-Version;
-	bh=RtjDwW+t2rJncOONJJJJJ3GpA/L+IlNJJUBNBB5QGYM=;
-	b=DIZl6AGnFX97tZ/oiGWtuucGfI8NXFopLcVKrXeSdjKN7WicNrDR4emfxuJfKL2c91tw
-	 pBu5TDB6t1vqF5BjpzJVlj3vP4q5vIzQi5L4rUxfW+trDzi5XT+GUVjKrdgvAPC6h9n8b
-	 cm+YyHPVXo9w006KugNQ4iAS7kvw82lZImFHssyiATs/kWDip/uBRfXJIt2a4B41sy/Bd
-	 TJ1FeYd7qIOvNj3PovOFMrAzVs+vDZ0giFvgQDf/O04Bo1yfbiIFkxoBS6jOxHd904y4l
-	 5+QQ0NyYGCUJ4nfOj4LDzVdlSBBwIlX3mUJbeBJDtqFBBAN1z4mVuB/u7rCSMoaLdww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nMpgEhgs;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795974883;
+	b=Myj6v/qtA8I6z7wUOgNIx9RKXTt93qEjfA5UivzhZQnwTORatH1DV/7+1xuXLgjZEI5c
+	 lYBzg8hxQRqPANVBF91fdD41C8pPdlNVAnQHBqfi169bdPdQXe6GkW2wbotzby7UYtsxV
+	 TCah/6CsAqGhBLh5fwxogidtrAbTiBzP5HbcFX/zceDwWzljVM4BPeeUByovQoQTRB1W0
+	 HvUFo/7PqoxKykWOXgQ/sHnVgkDLQRGUCI1AxxP2pLlg9UdzZ4GFXuITEKuAMyu8+57DD
+	 XmqNkyS9d05ihmL77TAvQZGUfIuD1FXYr8+QEF1OCPF9/W3nuGtOBUYrxoHojCoj/Vw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974883;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=;
+	b=k3fkJC7nZTR8nykLmh3/D2u1eQITlMYpt6oWmItEm20KqRCSmIMM1XQupO33GKfok4L2
+	 xn5pu4UPqYFZi6iwyaVlpL87VuJtzIXpgbY2tmDxWX3OVOR4ByEZrteXV3vQC8vbb/A6V
+	 SWNowtOiWS8YaoFOs5CzWZk4U2dIvjlelYkgG74nYv0WPezsvAyHxsSgf2mvSXzpoWfHL
+	 u3RKHrnId0bO8eGIDB+9lAjhvcAWRY2zF1KYF/3uDNebUuhckrjLV3z40bbC5TeE6Q1q+
+	 SipCgI+NhVe+4tB2AHGwS3Ugvz1KVv/5MNPuLD+JQ75rnXo2VoKby7V+kt4Y5vJeLHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=N3pjtRbN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D709606A31C;
-	Sun, 29 Nov 2026 17:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D709606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2491606A323;
+	Sun, 29 Nov 2026 17:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2491606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nMpgEhgs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795974862; x=1827510862;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:mime-version;
-  bh=UZlg6aWMTwEHO65fuA98jrnqdlG1LoD1L04oeHn56sY=;
-  b=nMpgEhgs8VnPILvXg1GrJ7qlpZwSfoH5jhrH16gRIHYtfIINNs13dfuG
-   xpnytNyRx91zlCBAcTD4jGT1Y/UIgDU+rEeJ0ODY8wXYDByKY1tQfuOzN
-   UUk4rIVrN77vlvdVOFcKrbv75CL5+2NTShSf1l+gOuGOWlrIec7pIQEIR
-   1HKjp2OlG3RvJKYtlVS3WpiKW/BQ8NGwkDPJWzvIIy9Ug+WFz47s+8jmy
-   StQmT29Nz4bfI1rgkqgAns8oMoh9DQQP65O6vsUxGxHxVvraZUGl3WkRF
-   ajgvKnHkCcr3zxkqaH4ESnLU0OBKj6Ecq9RlnpsHKhEM5eXai99CLuS2h
-   w==;
-X-CSE-ConnectionGUID: IYfMVxyfQKuqbeWMCCwhxw==
-X-CSE-MsgGUID: wVWAbS82Qii9gh/a8CNtvw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4659251"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="diff'?scan'208";a="4659251"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 09:54:21 -0800
-X-CSE-ConnectionGUID: RvRsPzQCSY6uz3MGyU9o7g==
-X-CSE-MsgGUID: XtWfyuspS76bKtwufnvJKw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="diff'?scan'208";a="13072797"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.96]) ([10.124.221.96])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 09:54:21 -0800
-Message-ID: <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com>
-Subject: Re: iio: hid-sensor-trigger: unclamped
- msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony
- 04F2:B872 secondary proximity sensor
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Shan Rizvi <shan@rizvi.nu>, Jonathan Cameron <jic23@kernel.org>, Jiri
- Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
-Date: Sun, 29 Nov 2026 09:54:19 -0800
-In-Reply-To: <179597320466.39.13133294134105261462@rizvi.nu>
-References: <179591783777.39.15448655394533903125@rizvi.nu>
-	 <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com>
-	 <179597320466.39.13133294134105261462@rizvi.nu>
-Content-Type: multipart/mixed; boundary="=-o4EgvwWKt/fw62YrLeX7"
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=N3pjtRbN
+ARC-Seal: i=1; a=rsa-sha256; t=1795974866; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=FHcIcjVMhp6DukDoK0VCzMjlFF7M+FQ3N/70/yEkWUfBLPe85yFcmgIx+J+Rpf8sy3sVVUERlNGDFznefc45sJDEDq1Ko6NMaxZ6b7CJA6Z/r0v3n7zVzCx/IOYYUwPMR1kEHAEvcSWDl5jnX4kfK5RIY2LC4IfGqJokOlutNuM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1795974866; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=; 
+	b=PIWWIC1QNVUPzfwEjGxVLh0ApreM5g6Vx3h903JIiot+vIsM08GKhAiIBr6thvhWiCk9Jn65TCB08D2vbUeYh0e+RqrZRLZa9yJq7K+bo0omEt0JJspuBZtq09eC9qOgIiEgLzXzZF3m2g6JyHgq2lPKkOnTBKpr8HX2SZja0V8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=N3pjtRbNL99K/BVn5N5MfwssqMLiKzy+DEOl8BgVCK6t9Z4Waka5GHb4ognE43iOmYZ2YCu7vW18loOjeZTuxTdfwcIu6erL+UjYtyT2IdzBytjrPEh/DoEhNFH1QlEBExwnMrRLQ01d708TmJ5B3sLCpEYmCJoeswkTzoC+lOi888XeGkF5X4QRr5/lDG/TDj7gaeoAx52eDmsWu952aFcnBAzRCpvrBpHnckqa9aOYT62zQ3WCnSJp530lPS1s/GyxKhEVHiq+q2EjARJBMxepZkZcjhhfvY3L0GvvhHVvPY+2nBYfZ7cO/RHWxa3HJceOV2i5zvp1GObxesq0Hw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17959748635245.764992169899756;
+	Sun, 29 Nov 2026 09:54:23 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v5 00/13] HID: Add hid-plugin framework & convert
+ hid-haptic into a generic plugin
+Date: Mon, 30 Nov 2026 01:52:24 +0800
+Message-Id: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -85,157 +61,142 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XNQW7DIBCF4atErEsFA4xxVr1H1QWGIaZVTASu1
+ Sry3YvTjRUvnzTfP3dWqSSq7Hy6s0JLqilPbZiXE/Ojmy7EU2ib9ai1xt7xMQU+utucPP+65sA
+ 1WdIgoiUTWVO3QjH9PIrvH/+7fg+f5Octs12Mqc65/D5eLnK7YyAApRRwqC+SC+5UIIOAwQV6K
+ 3m6vF4zsS2+wI5LceTQ+GCVcQI7PyA8cbXn6shV49SF6GyH6EV44nrHwRy5blyoTipn+4gGd3x
+ d1z/PyXytfAEAAA==
+X-Change-ID: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
---=-o4EgvwWKt/fw62YrLeX7
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
+The hid-haptic already supports the Haptic usage page, but it only works
+with hid-multitouch. I am also working on adding support for the
+LampArray usage page recently [1].
 
-On Sun, 2026-11-29 at 12:26 -0500, Shan Rizvi wrote:
-> On Sun, 2026-11-29 at 06:37 -0800, Srinivas Pandruvada wrote:
-> > Try this:
-> >=20
-> > Replace:
-> > =C2=A0=C2=A0=C2=A0 if (state && poll_value)
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 msleep_interruptible(poll_va=
-lue * 2);
-> >=20
-> > with
-> >=20
-> > if (state && poll_value > 0) {
-> > 	unsigned long max_sleep_ms =3D 120 * MSEC_PER_SEC;
-> > 	unsigned long sleep_ms;
-> >=20
-> > 	if (IS_ENABLED(CONFIG_DETECT_HUNG_TASK) &&
-> > 	=C2=A0=C2=A0=C2=A0 CONFIG_DEFAULT_HUNG_TASK_TIMEOUT > 0)
-> > 		max_sleep_ms =3D CONFIG_DEFAULT_HUNG_TASK_TIMEOUT *
-> > MSEC_PER_SEC;
-> >=20
-> > 	if (poll_value * 2 > max_sleep_ms)
-> > 		return -EIO;
-> >=20
-> > 	sleep_ms =3D min_t(u64, (u64)poll_value * 2, max_sleep_ms);
-> > 	msleep_interruptible(sleep_ms);
-> > }
->=20
-> Thanks for the quick reply!
->=20
-> I built and tested this on the HP 8EA2 laptop (with (u64)poll_value *
-> 2
-> in the if condition as well, since poll_value is s32 and REPORT_ID 17
-> declares max=3D2147483647, so s32 * 2 could overflow).
->=20
-> Good news:
-> - The multi-hour stall and rpm_resume() D-state hang on
-> =C2=A0 HID-SENSOR-200011.6.auto are gone, and the working 10 Hz proximity
-> =C2=A0 sensor (HID-SENSOR-200011.3.auto) and ALS (HID-SENSOR-
-> 200041.4.auto)
-> =C2=A0 continue to work normally.
->=20
-> However, testing turned up a side effect from returning -EIO inside
-> _hid_sensor_power_state():
->=20
-> Every read of HID-SENSOR-200011.6.auto now triggers a runtime PM
-> underflow in dmesg:
->=20
-> =C2=A0 hid_sensor_prox HID-SENSOR-200011.6.auto: Runtime PM usage count
-> underflow!
->=20
-> Tracing why:
-> 1. drivers/iio/light/hid-sensor-prox.c:prox_read_raw() (lines 93,
-> 103)
-> =C2=A0=C2=A0 calls hid_sensor_power_state(..., true) without checking the
-> return
-> =C2=A0=C2=A0 value, proceeds into sensor_hub_input_attr_get_raw_value() (=
-~5s
-> sync
-> =C2=A0=C2=A0 timeout -> returns 0), and then unconditionally calls
-> =C2=A0=C2=A0 hid_sensor_power_state(..., false). Because
-> =C2=A0=C2=A0 pm_runtime_resume_and_get() already dropped the usage count =
-on -
-> EIO,
-> =C2=A0=C2=A0 the paired pm_runtime_put_autosuspend() underflows on every =
-read.
-> 2. Returning -EIO at line 146 also runs after
-> sensor_hub_device_open(),
-> =C2=A0=C2=A0 atomic_inc(&st->data_ready), powering the sensor to D0/ALL_E=
-VENTS,
-> =C2=A0=C2=A0 and atomic_inc(&st->user_requested_state) in
-> hid_sensor_power_state()
-> =C2=A0=C2=A0 without unwinding them on the error path (affecting callers =
-like
-> =C2=A0=C2=A0 buffer_postenable() that do check the return value), and lat=
-ches
-> =C2=A0=C2=A0 dev->power.runtime_error =3D -EIO.
->=20
-> Two small additional notes:
-> - Capping sleep_ms to CONFIG_DEFAULT_HUNG_TASK_TIMEOUT (120s) could
-> =C2=A0 still let a concurrent reader in rpm_resume() trip the 120s hung-
-> task
-> =C2=A0 warning if a device reports e.g. poll_value =3D 60000 ms; capping
-> lower
-> =C2=A0 (or returning 0 after a smaller clamped sleep, e.g. a few seconds)
-> =C2=A0 would avoid both the hung-task warning and the -EIO
-> unwind/underflow
-> =C2=A0 issues above.
-> - While unloading the unpatched stock module before this test,
-> =C2=A0 modprobe -r hid_sensor_prox also hit the same multi-hour
-> =C2=A0 msleep_interruptible() stall via __device_release_driver() ->
-> =C2=A0 pm_runtime_get_sync() -> hid_sensor_runtime_resume() once runtime
-> PM
-> =C2=A0 had previously been enabled on HID-SENSOR-200011.6.auto (woken by
-> =C2=A0 SIGINT).
->=20
-> Would you prefer:
-> (a) clamping the sleep in _hid_sensor_power_state() and returning 0
-> =C2=A0=C2=A0=C2=A0 (no runtime PM error/underflow, e.g. capping at a few =
-seconds or
-> =C2=A0=C2=A0=C2=A0 half of hung_task timeout), or
+The two drivers have a common characteristic, i.e., they targets
+specific HID usage pages instead of specific devices. This leads to
+additional linkage dependences because the device drivers need to call
+functions provided by the usage page drivers.
 
+Logically, the dependence should be reversed, i.e., a usage page driver
+should be an optional component of the associated device driver and is
+only loaded by the device driver when the device has the usage page.
 
+Introduce hid-plugin framework for loadable plugin modules to achieve
+the said logical dependence. Each plugin has a unique hid_plugin_id when
+enabled, so that HID drivers can connect to it accordingly. The
+framework loads the plugin module when needed. Once loaded (or if the
+plugin is builtin), plugin connection only requires an RCU dereference
+plusing an module refcount increment. Once connected, the plugin's
+private data is initialized with its pointer stored in hid_device.
 
-> (b) keeping the -EIO rejection, checking poll_value before
-> =C2=A0=C2=A0=C2=A0 sensor_hub_device_open() (and decrementing user_reques=
-ted_state
-> on
-> =C2=A0=C2=A0=C2=A0 failure), plus checking hid_sensor_power_state() retur=
-n values in
-> =C2=A0=C2=A0=C2=A0 hid-sensor-prox (and other hid-sensor-* callers)?
->=20
-This may be better. Try the attached:
+On HID driver removal, all HID plugins are automatically disconnected.
+When a plugin turns out to be unsuitable for the associated HID device,
+it's disconnected early to release the resources.
+
+When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
+to the plugin helper functions are eliminated by the compiler.
+
+With the framework, convert hid-haptic to the first plugin. After the
+conversion, it connects to hid-input and becomes a generic plugin.
+
+The first few patches fix pre-existing bugs in hid-haptic and
+hid-multitouch. Then the later patches refactor hid-haptic, implement
+the hid-plugin framework and finish the conversion.
+
+I volunteer to maintain the framework as well as its plugins, including
+hid-haptic and future ones.
+
+Thanks Benjamin Tissoires for the inspiration for the implementation.
+
+[1]: I know Texudo folks are working on adding hid-lamparray to connect
+it to hid-generic. I am not in favor of their design, so I decided to
+write a new one. In my local tree, I've had an independent
+implementation with HIDRAW sniff, autonomous mode as an LED trigger,
+RGB/non-RGB LampArray support, per-key LED device support, etc. I will
+submit it once this series settles.
+
+Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
+Signed-off-by: Rong Zhang <i@rong.moe>
+---
+Changes in v5:
+- Manage HID plugins' private data in the framework
+- Disconnect all connected HID plugins on HID driver removal
+- Add debug printk()s to track (dis)connection and (un)registration
+- Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
+  plugins depend on it
+  - Enable HID_PLUGIN by default to ease Kconfig migration
+  - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
+  - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
+    old value
+- Connect hid-haptic to hid-inpput
+- Convert hid-haptic to a generic plugin
+- Add a quirk flag for Logitech MX Master 4
+- Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
+
+Changes in v4:
+- Drop get_device()/put_device() and try_module_get()/module_put()
+  completely, as they are needless now (thanks Dmitry Torokhov)
+- Drop synchronize_rcu() during registration as other drivers do, as
+  there is nothing to protect
+- Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
+
+Changes in v3:
+- Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
+- Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
+- Fix the return value of hid_haptic_connected_to_input() when
+  hid-haptic is disabled (ditto)
+- Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
+
+Changes in v2:
+- Reject touchpad applications with non-force units (thanks Sashiko)
+- Only call runtime methods if the event source is the same input device
+  as the stored one (ditto)
+- Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
+- Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
+
+---
+Rong Zhang (13):
+      HID: haptic: Get rid of input_ff_destroy() in error paths
+      HID: haptic: Fix use-after-free when draining workqueue
+      HID: haptic, multitouch: Check haptic prerequisite properly
+      HID: haptic: Postpone GET_REPORT to init
+      HID: Add hid-plugin framework for loadable plugin modules
+      HID: haptic: Convert to a loadable plugin module
+      HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
+      HID: Add Ordinal page defines
+      HID: haptic: Handle list reports separately and make auto trigger optional
+      HID: haptic: Decouple from hid-multitouch and support other devices
+      HID: haptic: Add quirk table
+      HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
+      HID: haptic: Add quirk flag for Logitech MX Master 4
+
+ MAINTAINERS                  |   7 +
+ drivers/hid/Kconfig          |  24 ++-
+ drivers/hid/Makefile         |   4 +-
+ drivers/hid/hid-core.c       |   3 +
+ drivers/hid/hid-haptic.c     | 444 ++++++++++++++++++++++++++++---------------
+ drivers/hid/hid-haptic.h     | 181 ++++++++++++------
+ drivers/hid/hid-input.c      |  50 ++++-
+ drivers/hid/hid-multitouch.c |  41 +---
+ drivers/hid/hid-plugin.c     | 172 +++++++++++++++++
+ drivers/hid/hid-plugin.h     | 208 ++++++++++++++++++++
+ include/linux/hid.h          |  25 +++
+ 11 files changed, 906 insertions(+), 253 deletions(-)
+---
+base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
 
 Thanks,
-Srinivas
+Rong
 
-> Happy to test either approach on this hardware and send a patch if
-> you'd
-> like.
->=20
-> Thanks,
-> Shan Rizvi
-
---=-o4EgvwWKt/fw62YrLeX7
-Content-Disposition: attachment; filename="invalid_sensor.diff"
-Content-Transfer-Encoding: base64
-Content-Type: text/x-patch; name="invalid_sensor.diff"; charset="UTF-8"
-
-ZGlmZiAtLWdpdCBhL2RyaXZlcnMvaWlvL2NvbW1vbi9oaWQtc2Vuc29ycy9oaWQtc2Vuc29yLWF0
-dHJpYnV0ZXMuYyBiL2RyaXZlcnMvaWlvL2NvbW1vbi9oaWQtc2Vuc29ycy9oaWQtc2Vuc29yLWF0
-dHJpYnV0ZXMuYwppbmRleCBjYjc3MTM2NDZlMjEuLmI5OTViYmUwODExZiAxMDA2NDQKLS0tIGEv
-ZHJpdmVycy9paW8vY29tbW9uL2hpZC1zZW5zb3JzL2hpZC1zZW5zb3ItYXR0cmlidXRlcy5jCisr
-KyBiL2RyaXZlcnMvaWlvL2NvbW1vbi9oaWQtc2Vuc29ycy9oaWQtc2Vuc29yLWF0dHJpYnV0ZXMu
-YwpAQCAtNTE4LDYgKzUxOCwxOCBAQCBpbnQgaGlkX3NlbnNvcl9wYXJzZV9jb21tb25fYXR0cmli
-dXRlcyhzdHJ1Y3QgaGlkX3NlbnNvcl9odWJfZGV2aWNlICpoc2RldiwKIAlpbnQgaTsKIAogCWhp
-ZF9zZW5zb3JfZ2V0X3JlcG9ydGluZ19pbnRlcnZhbChoc2RldiwgdXNhZ2VfaWQsIHN0KTsKKwl2
-YWx1ZSA9CWhpZF9zZW5zb3JfcmVhZF9wb2xsX3ZhbHVlKHN0KTsKKwlpZiAodmFsdWUgPiAwKSB7
-CisJCXVuc2lnbmVkIGxvbmcgbWF4X3NsZWVwX21zID0gMTIwICogTVNFQ19QRVJfU0VDOyAvKiBk
-ZWZhdWx0IGh1bmcgdGFzayB0aW1lb3V0ICovCisKKwkJaWYgKElTX0VOQUJMRUQoQ09ORklHX0RF
-VEVDVF9IVU5HX1RBU0spICYmIENPTkZJR19ERUZBVUxUX0hVTkdfVEFTS19USU1FT1VUID4gMCkK
-KwkJCW1heF9zbGVlcF9tcyA9IENPTkZJR19ERUZBVUxUX0hVTkdfVEFTS19USU1FT1VUICogTVNF
-Q19QRVJfU0VDOworCisJCWlmICh2YWx1ZSAqIDIgPj0gbWF4X3NsZWVwX21zKSB7CisJCQloaWRf
-ZXJyKGhzZGV2LT5oZGV2LCAiSW52YWxpZCBzYW1wbGluZyBpbnRlcnZhbCwgd2lsbCBjYXVzZSB0
-YXNrIGhhbmdzXG4iKTsKKwkJCXJldHVybiAtRUlOVkFMOworCQl9CisJfQogCiAJc2Vuc29yX2h1
-Yl9pbnB1dF9nZXRfYXR0cmlidXRlX2luZm8oaHNkZXYsCiAJCQkJCUhJRF9GRUFUVVJFX1JFUE9S
-VCwgdXNhZ2VfaWQsCg==
-
-
---=-o4EgvwWKt/fw62YrLeX7--

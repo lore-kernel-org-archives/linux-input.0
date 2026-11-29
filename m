@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976992;
-	b=ge6vaLnCyg9YikIGFqzhI6uUhn8GawYcN8lv3wjiMyVldqfMzG1g+s0P9+8cDpf3H5v1
-	 GpypxlHlJfFHp4Fn0g5J2fMue88MpmlW6eE42i09n+h/H3m+VRSNXMq703WUbfACdmFmE
-	 KktwY/NDhLO0CHrux9R+CuCW2MKscUxYoCf15LW64hruqIWQSzBcKjeFjY/xLKelxyG/q
-	 Ae9dkVOQ4Onguw1pgCI5OGTxRt3ANNNPMnvy0/GYnI/ZOIUSBm7QnCPEU8qzj6Is7/3Ag
-	 z6LvL7RoHUGk/LdeJIf4FnOilDLjw9STXnde2L7+5sb2w7GmmP1fFUD4t7uGrs95bug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976992;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=o3c3aPvlPXJ8kMDVWvXqiByt/qrAPAXUDx9OX+uBMNY=;
-	b=i+gbAgTFuB0wrpeVFr6txGVgSkDmh+R56IKhhjZO/hAG5DiQPUmxJ+AAGv1Re/Hv5yZX
-	 eMTDe1bM9XaMkuXAlBVyTNtwKB6zk2l22Swk85fY4cZJvs7S/7H3Moz7hEfFN0lInRg7k
-	 KwqfCGPWIxgk2gY7gSQM6rAJuMdrqtixsJ5DnOfRdt3yfXnLEs7VJkWUmXQFs0nkfel6t
-	 xp23n/TVUwaGBQRRTpID3OfVDlRKetNEtmxH0Cm6QiGbXMe6xjijhZsHqhzXd9z9Jyrbe
-	 pzd1XJPsVyoDnqOFKIHbMH52w13N+ad96yRmI6G1iLjMX6krqQwu1jpvnuR98Ie/j+g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIakzlxN;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795978507;
+	b=Hb6xo0GlfiSfUvR720krN1TnvMuMWnXxf8Rfp3cRRhuwu9bpZHmJCQf9IuFvniCjV8b7
+	 mnr1CcutTFTC8U6X9zGR9SmFIhmJZlZGtHvYeBfmlbEdGh8jvjq2ORFuuRXRjGKWuG8IB
+	 IahailZLjQokMPhwFc2uxqhlW6E3OEYeUKr7+oZjpeZe1Km9dGbJjFDBMELexvRT5OuVo
+	 IU7eEFZT96FBNGmuT7EEW+Vactt0dHgLmHBnO0m1dKZdDxG78OjMXpQrDAfnCXL41JSq0
+	 US76nG3+h+4zUrEgSC82t5Kf6W/wvQJunJboWzb/thGN3Sg3eup6BpZdGU7Eazxcsag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978507;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t5dEQ6Ub/nWmDutye5KUatxdNGlILrgTwK5d7llB5KY=;
+	b=nJCmQq+4PMA2yvu2NoiOjjlus+HtpEtqZWOpvSqD8qr21n+JSMU1sf+VFD5zjlAwimny
+	 GEc/I1JKbAWCODlJ715eENVtjV8bngkLUZupSJYBqs7KEYRF+pKKtlWDgwiwHxDRmSF4f
+	 dFhHEU/ATicdnlhZyVvCtRWWTmdhqEMhUo8MEmssPttt4haGaRWJzzaObFKGrAdIab2dd
+	 gHdAA7z9AKkiIJCg3yqPNH7pi+8+ov8uEEzqAoIoHP84/jlZh9jR+xmZppMFvdQFohz8l
+	 ioeblrxJk9YU60vRp9QrOeLT9vnOfOEffua9e8zwwFqkBfI9M55dRK95YQjLW/LHKpg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAW80BGd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463AA606A325
-	for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 18:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7966F606A31C;
+	Sun, 29 Nov 2026 18:55:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIakzlxN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A09D1F000C1;
-	Sun, 29 Nov 2026 18:29:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAW80BGd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795978507;
+	b=GPBNsdFt28FOZoxl26F5Hz2aMtw3sAsTZ93dG3l9GsC2Fpa0c0qjQiyNp0zsZzle2Xv6
+	 S0AbV26KuqQojYqlhl0uPTDzjf276YIYoh6u+JCjvt8XRJiJjj0ksxYyOGztK/FqNmasY
+	 ZW0Inoxo1Ay4Bx5C/ibls7ZjlbOTLwEAUHpv5xh1aCqzpN2wsYleeLSk4JKTtH25afiRF
+	 D2Lp7VhHzg7EDNDPiMMgVr77ob5/vAYCXwRhgNWPPMKUUEjcmQLNzaxyk/p+7suZLrcE5
+	 hAC7vTEmKk61ENmnlEjNqomNsbigHNUcQgyhDA8tWRYsbvnNhZIIvg/iy3MkLRMfC0g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795978507;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t5dEQ6Ub/nWmDutye5KUatxdNGlILrgTwK5d7llB5KY=;
+	b=HKj9UY6Bp9eAYvmgi+MZ66idq+uPvacF2YSs9/0oCzETzXFJ9umQEr7Bumczxvm5SE39
+	 YCIcHt1wei6edlMh2Abt3+i1OKI/Hn2osK5t+oAgdoeETG/Ufmq9vLoWkXODml5Os6HoB
+	 9W+TkW1ZW2dL1IdnmqHfLbGHK9qga02inQHjOhKa9u4iuwrtnJHJT3QU0KMjEhHWqHyMF
+	 cgo0oVOBhMbF2GxvMX1Gi+S6Y0EWZNUEsb08PdESBi1ZyvXrIM2K+T0SQgg93ocOOCwd0
+	 lW2imaHymw2g1Dd9AgOvwJLLRpPSHEoRIxpVW8K1ckyXAaf0HxVSuuyNOaB8WHP82Iw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BF7181F00896;
+	Sun, 29 Nov 2026 18:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795976991;
-	bh=o3c3aPvlPXJ8kMDVWvXqiByt/qrAPAXUDx9OX+uBMNY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZIakzlxNOF9J89ph0C+8o/MsARIGILPyRhLWv/d0wj1uCjE7+KvjI6OwaADbg/Klk
-	 HFWkykbNDEPQp6c+g3XdtQQIH1jb1CWt0SJ/21XgSituMckIQSwYqe9VocaJEQZ01s
-	 SkIVw/qxvlmeyF3KGHoRRZXhT4yROiYAVTZLtSp/+iMRsbCOTFVqmzVwVwsAlOkUa+
-	 e/2/x4reLbFRE3m62wj/XG7F+7mcE4EDi6LlWTrraYYsjjgPj8jobjXMaIlRbZKC8A
-	 0yJkrJNE6qx21/PLMujkLA+r1rKsXnqdZ9tLGLd0OzK/hdg8qIY7lmbIfgJNevdpTR
-	 pXzKQwVneHycQ==
-Message-ID: <sashiko-outbox-239912@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/13] HID: haptic: Decouple from hid-multitouch and
- support other devices
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rong Zhang" <i@rong.moe>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261130-hid-haptic-kmod-v5-10-4903f73d8cac@rong.moe>
-References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
- <20261130-hid-haptic-kmod-v5-10-4903f73d8cac@rong.moe>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 18:29:51 +0000
+	s=k20260515; t=1795978507;
+	bh=t5dEQ6Ub/nWmDutye5KUatxdNGlILrgTwK5d7llB5KY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=cAW80BGdwX8btmO9n/iz6q7DKs6jYFAfBtKF18QaE+ZYc8bFWik5ZlHOGhisibkMd
+	 z/grGKlJ1hCrU4ds1+Lfca+EZQbf/XWMX/eKmGj4Inm5S/rg8r5/UXwQ4jpwDvS7iC
+	 AP76koau7zZdYaOjPx1gdgUd2Mrnk1hrE4Zy2rQySQiRE0QdrMgTYA2IGqc85KCpQN
+	 JXE/3eOSdi2Lr7muq1Yiq8f2wi4d1uiT2TfXFipbq43iH2SrG7wxdzVXbzrQuruqjg
+	 jVi01o4C8Wpn+etKtGjsquUbohVM7sGmd1q/nB09uDQ8Eju0fUQ7wueQ2o79D08Zav
+	 sMN8GQiY2UV3A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4710D4E564;
+	Sun, 29 Nov 2026 18:55:02 +0000 (UTC)
+From: Patrick Fischer via B4 Relay <devnull+admin.tsv-stahl-riesa.de@kernel.org>
+Date: Sun, 29 Nov 2026 19:54:48 +0100
+Subject: [PATCH RFC 1/2] dt-bindings: input: touchscreen: Add Maxim
+ MAX11936
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,154 +82,143 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-upstream-touch-max11936-v1-1-6f98b121b56b@tsv-stahl-riesa.de>
+References: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
+In-Reply-To: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Henrik Rydberg <rydberg@bitmath.org>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, linux-input@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Patrick Fischer <admin@tsv-stahl-riesa.de>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795978495; l=3472;
+ i=admin@tsv-stahl-riesa.de; s=20261020; h=from:subject:message-id;
+ bh=ADLJ5PSSkY+h3L4iVigQjK6IE8cNIPqfF3FuVxS0dH0=;
+ b=C8v1vQCtjx4eRjaxiOxJwlyb0zmD/b1VVRr8VBKAM9H+l21yeqq45PCA5LUXm49V6gmVSJgXL
+ vSyeD5QqNRxACrWY87hxSA/auAEj0wL9BxHgL7F+b933ju05ZyA8Xqb
+X-Developer-Key: i=admin@tsv-stahl-riesa.de; a=ed25519;
+ pk=D+v6EloYcEY9PIUHFyTM5sqcGIU/fIXzLUdkR8vjAtk=
+X-Endpoint-Received: by B4 Relay for admin@tsv-stahl-riesa.de/20261020 with
+ auth_id=1251
+X-Original-From: Patrick Fischer <admin@tsv-stahl-riesa.de>
+Reply-To: admin@tsv-stahl-riesa.de
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] HID: haptic: hid_haptic_check_prerequisites() attaches FF to
-  unpopulated input
-- [Medium] HID: haptic: broken stylus matching on composite
-  hid-multitouch devices
---
+From: Patrick Fischer <admin@tsv-stahl-riesa.de>
 
-commit 5e7c8d80793026eea1a44d7350febde68e4e4d18
-Author: Rong Zhang <i@rong.moe>
+The MAX11936 is a capacitive touchscreen controller on SPI from Maxim's
+SmartTouch family, found in the NVIDIA Tegra Note 7. It scans the panel,
+delivers raw frames instead of touch coordinates and holds its interrupt
+line low while a frame is ready.
 
-HID: haptic: Decouple from hid-multitouch and support other devices
+There is no public datasheet. The part number comes from the version
+string of the vendor's Android daemon ("Maxim 11936"). The panel geometry
+(40 drive x 24 sense lines) and the tuning of the evaluation are fixed for
+the one panel known with this controller, and nothing in them is a choice
+of the board. The driver therefore keeps them as match data of the
+compatible instead of DT properties.
 
-This commit allows hid-haptic to fall back to selecting an input device
-based on collection type or multi-input quirks when the HID driver has
-not chosen one, enabling haptic support on devices other than multitouch
-touchpads.
+Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
+---
+Questions on the binding:
+- Is "maxim,max11936" acceptable as compatible without a datasheet or a
+  product page?
+- The supplies are named avdd and dvdd after their use on the board; I
+  have no pin names. Fine?
+- If another panel with this controller shows up, would it get its own
+  compatible (e.g. a board compatible in front of "maxim,max11936")?
 
-Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline_0=
-.pdf [1]
-Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
-uidelines/input-haptics-implementation-guide [2]
-Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
-uidelines/haptic-pen-implementation-guide [3]
+Tool use (see Documentation/process/generated-content.rst): Claude Code
+wrote this binding; I reviewed it.
+---
+ .../bindings/input/touchscreen/maxim,max11936.yaml | 73 ++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
 
-> diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-> index 84b35ec8365a3..eab7bbaaf504a 100644
-> --- a/drivers/hid/hid-haptic.c
-> +++ b/drivers/hid/hid-haptic.c
-> @@ -566,19 +566,55 @@ static int hid_haptic_init(struct hid_device *hdev,=
- struct hid_haptic_device *ha
->  static int hid_haptic_check_prerequisites(struct hid_device *hdev,
->  					  struct hid_haptic_device *haptic, struct hid_input *hi)
->  {
-> +	struct hid_report *report;
-> +
->  	if (!haptic->waveform_list_report || !haptic->duration_list_report ||
->  	    !haptic->manual_trigger_report)
->  		return -ENOENT;
-> =20
-> -	if (IS_ERR_OR_NULL(haptic->input_dev))
-> -		return PTR_ERR(haptic->input_dev) ?: -EXDEV;
-> -
->  	/* Check the prerequisites only. */
->  	if (!hi)
->  		return 1;
-> =20
-> -	if (haptic->input_dev =3D=3D hi->input)
-> -		return 0;
-> +	/*
-> +	 * Honor the HID driver's choice.
-> +	 *
-> +	 * If the driver didn't choose an input device or failed its
-> +	 * prerequisites check, initialize the haptic device without the
-> +	 * integration with the driver.
-> +	 */
-> +	if (IS_ERR_OR_NULL(haptic->input_dev))
-> +		haptic->input_dev =3D NULL;
-> +	else
-> +		return haptic->input_dev !=3D hi->input;
-> +
-> +	/*
-> +	 * A Simple Haptic Controller may be either a Collection Application
-> +	 * (CA) or a Collection Logical (CL):
-> +	 *
-> +	 * A CA is a dedicated HID application, i.e., not associated with other
-> +	 * HID applications. Choose the first HID input device to attach the FF
-> +	 * device, as other FF drivers do. Haptic Mouse usually falls into this
-> +	 * category.
-> +	 *
-> +	 * A CL is contained within another HID application. The HID input
-> +	 * device handling the manual trigger report must be the one handling
-> +	 * the associated HID application. Haptic Touchpad and Stylus usually
-> +	 * fall into this category.
-> +	 *
-> +	 * When HID_QUIRK_MULTI_INPUT is set, the quirky collection hierarchy
-> +	 * makes no sense anyway, so the first input device is chosen instead.
-> +	 */
-> +	if (haptic->manual_trigger_report->application =3D=3D HID_HP_SIMPLECONT=
-ROLLER ||
-> +	    hdev->quirks & HID_QUIRK_MULTI_INPUT) {
-> +		if (list_is_first(&hi->list, &hdev->inputs))
-> +			return 0;
+diff --git a/Documentation/devicetree/bindings/input/touchscreen/maxim,max11936.yaml b/Documentation/devicetree/bindings/input/touchscreen/maxim,max11936.yaml
+new file mode 100644
+index 000000000000..2cb7088950d8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/input/touchscreen/maxim,max11936.yaml
+@@ -0,0 +1,73 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/input/touchscreen/maxim,max11936.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim MAX11936 touchscreen controller
++
++maintainers:
++  - Patrick Fischer <admin@tsv-stahl-riesa.de>
++
++description:
++  Capacitive touchscreen controller on SPI from Maxim's SmartTouch family,
++  as used in the NVIDIA Tegra Note 7. The controller scans the panel and
++  delivers raw frames; it holds its interrupt line low while a frame is
++  ready.
++
++properties:
++  compatible:
++    const: maxim,max11936
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++    description:
++      Level triggered; the controller holds the line active until the frame
++      has been read.
++
++  reset-gpios:
++    maxItems: 1
++
++  avdd-supply:
++    description: Analog supply
++
++  dvdd-supply:
++    description: Digital supply
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - reset-gpios
++  - avdd-supply
++  - dvdd-supply
++
++allOf:
++  - $ref: touchscreen.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        touchscreen@0 {
++            compatible = "maxim,max11936";
++            reg = <0>;
++            spi-max-frequency = <12000000>;
++            interrupt-parent = <&gpio>;
++            interrupts = <82 IRQ_TYPE_LEVEL_LOW>;
++            reset-gpios = <&gpio 84 GPIO_ACTIVE_LOW>;
++            avdd-supply = <&avdd_ts>;
++            dvdd-supply = <&dvdd_lcd>;
++        };
++    };
 
-[Severity: High]
-Can this attach the force-feedback device to an unpopulated hid_input?
+-- 
+2.56.1
 
-In hidinput_connect(), hid_haptic_input_configured() runs before
-hidinput_has_been_populated() removes and frees empty hid_input entries
-from hdev->inputs:
 
-drivers/hid/hid-input.c:hidinput_connect() {
-    ...
-		if (haptic_ff)
-			haptic_ff =3D hid_haptic_input_configured(hid, hidinput) >=3D 0;
-
-		if (!hidinput_has_been_populated(hidinput)) {
-			/* no need to register an input device not populated */
-			hidinput_cleanup_hidinput(hid, hidinput);
-			continue;
-		}
-    ...
-}
-
-If the first hid_input in hdev->inputs has no mapped input usages (such
-as an unmapped vendor collection or battery report), matching it here
-causes hid_haptic_init() to set EV_FF and FF_HAPTIC on hi->input.
-hidinput_has_been_populated() then sees EV_FF set and registers an empty,
-EV_FF-only input device while leaving the actual input device without
-haptic support.  Checking hidinput_has_been_populated(hi) before running
-hid_haptic_input_configured() (or inside hid_haptic_check_prerequisites())
-would avoid selecting unpopulated hid_input instances.
-
-> +	} else {
-> +		list_for_each_entry(report, &hi->reports, hidinput_list) {
-> +			if (report =3D=3D haptic->manual_trigger_report)
-> +				return 0;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does matching hi->reports against haptic->manual_trigger_report work for a
-haptic stylus on a composite hid-multitouch device?
-
-On composite touchscreen and pen devices bound to hid-multitouch
-(HID_QUIRK_INPUT_PER_APP with maxapplication > 1), the pen top-level
-collection has application HID_DG_PEN, while its stylus input fields have
-physical usage HID_DG_STYLUS.  When hidinput_connect() processes
-HID_INPUT_REPORT first, mt_input_mapping() changes hi->application on the
-pen hid_input from HID_DG_PEN to HID_DG_STYLUS:
-
-drivers/hid/hid-multitouch.c:mt_input_mapping() {
-    ...
-	if (field->physical =3D=3D HID_DG_STYLUS)
-		hi->application =3D HID_DG_STYLUS;
-    ...
-}
-
-When hidinput_connect() then processes HID_OUTPUT_REPORT,
-manual_trigger_report still has report->application =3D=3D HID_DG_PEN, so
-hidinput_match_application() does not match the stylus hid_input (now
-HID_DG_STYLUS) and instead allocates a second, unpopulated hid_input for
-manual_trigger_report.  Searching hi->reports here then matches that
-second hid_input rather than the stylus hid_input, registering a separate
-EV_FF-only input device and leaving the stylus input device without haptic
-support.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-hid-haptic=
--kmod-v5-0-4903f73d8cac@rong.moe?part=3D10

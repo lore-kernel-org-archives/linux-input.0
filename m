@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795974968;
-	b=AaP9z9nsdEhDu0Tk2eVFDD7twCXlk1S65vPQpPtQPL5EIVzBWGy8GWWO8Db7JvcemFrS
-	 hF6kOfwznQ0RttAnJYLs2F1f8myiGsN14XAuTAhz8pEH61JQnisJxlV9cH3m/sP6MYzp4
-	 QdZvtfSUSr1fdcpDaUYDfePNDpzgpV8YTNdieEP6Krj37A+Y7KoEeTwGzfC6qxCwRSoSZ
-	 HEwT7vw9dl/Nz28OftcOza4z14zxpSrFUx50EyFZcwCbdEcD4Nt891DRD+NrV0GdtxIaM
-	 /Hm98B9talDITWrBqLVirEKLy+aamGGW6ZQjQrbLGRFEeFCejSHCrP4gWbRRPPMFPJg==
+	t=1795975004;
+	b=aYjg1nAQ1mo8TGx1VGIAMr04qDVeN66WRkNCRtam3kJVNWjgu5uI1lFq2TDE5Ze6tUgV
+	 UT6bpL/MI973lbqA3AxaXynuo1CMWi/Lt3guN19eCkQlHkuITul4ZXE1i69+8p6ODtZ6q
+	 qsbPYy9+rR62vr0/9Cp3XqQcxflnqYOjDNYmWEzp4Y2RHqFiE68Ckx1ScOwxy39GecykG
+	 wIV3z6FrbSyRf6pRtP/I3Eujt2lW/BQbbrJaYi/A3TBlYoJAtgvnewwOfeLlfTPS4/oSe
+	 hHRTgzWxvFZruflg1mhnNk3n3lXYQBa06GH2Plfxi3H7RVuoZvvUtdbfOs0dAgG9ngg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975004;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=wFhNQ+qyKG2LY37b6XkTywXyvEmTvGjol1d3bd3rsbI=;
-	b=K1JgAWwgC3wCUW0WV0ZKknh9BBjSOesYAt5FHn3/eXWD3w9n4KxM0qs3+EjYHjBXWB4m
-	 PpuFODGDs5Fvxs42AKzOVpU8P41vYPH8mCnMic+TYTy2RQepV/H2sKnYEiByHfMMBT1Q8
-	 EqUeTElhESzw4HDwhDzHTz814dLbBjtyMy3c4dxl/pcdhqbid0fsyVVOJvOUsdj9o2bAu
-	 oY4MsIp2mL+boqpT++pcldTtrQAAU+EzxfUnfLf25cVbcOpGuScGM2eIKs91ctTX7wWCe
-	 rJ2JjaZLIIoFfK31Kbu1Ae14VdPtANRpVxtysO5dYgm/Mm2vZlqEAtaIdJvcV+WjVBA==
+	bh=UfeHjBKVRT+5ISq9zxlGEMwqLT6OEijaIbPDnuRqVms=;
+	b=NXcq1m2NJqL3XpoYZ2nF5hNjtul+hFjyrFyBJPX8E30Y/fpioX1PQLHzCMgzDSQleIBq
+	 w15uJ2Qfy/CkaOcOJqabcZST10Q77AzjBwpxutxoeT8p1w64Wq8oG560H9BYNEz2Gu7WK
+	 51Ckieho4aHr/njeNNY0pWi4bfCygAq1XWEiqlKzXPqdjqrB3NVZi44MctJ0itZH+G+tA
+	 ZPb4BO/mmS+Tv+IrZHKn6M3R3fD68KeeCZFMtYTGblrIcGBjeVRVEL34IGg2cDUW1g5W4
+	 xwodvoYhPWB8H8YRtPpkeeQ/xBmOwsvS31bqJVP3FMdXOit7Frm5GtiJYYPixfcI/8g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=klEsqyuA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=U6yZZyuW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCA9606A31C;
-	Sun, 29 Nov 2026 17:56:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DCA9606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4879606A68B;
+	Sun, 29 Nov 2026 17:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4879606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=klEsqyuA
-ARC-Seal: i=1; a=rsa-sha256; t=1795974880; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=U6yZZyuW
+ARC-Seal: i=1; a=rsa-sha256; t=1795974884; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=Lv4ooakh3qWlhRmHgVb8PPOa6lRW0TnK348j0kGpSrIdcESeaEeUzEMmA5eKpItg8Xkt1f3MYXXhjLcRj36i5E2Y7hTZhlVApEtp5FfUVaOpFDsUZNzjUj+robrrDkrmbo3vgDpj5EXFiDl9lh8nLM00XQKEsPxRHxSldJrIiDM=
+	b=f1jbQ0L8+NZ29CkjIAIA6qlldtlbOr4LbDAxOm2nlNgPABNkPg2bJAzRPSNmje04arJBFakwuo60RnqNQLxJy79ITaoIQeUaYEiMM2Qmg+BNgfKaGr1aZcUW3HqIO9Hd6rHmlpgKg/Bz9F99rQpaXmnF+kdZbd/15loE3u21+1Y=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795974880; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=wFhNQ+qyKG2LY37b6XkTywXyvEmTvGjol1d3bd3rsbI=; 
-	b=CosAaodmNgbHpVjzl+wMi9CbjbtJR790Dcg9WP62ZPuvm4ghWFYGjw4ErBXyDdjZ13ABRX+Jk8qg9ITllRE8kYKO2SeWCVs/T3rnyfGGdFCPnz4HrJ2vCu4EzWDIR6WDfBKeKooSDoiaTEAqHtlxsHXspPThkCh1+KnaC0HwTBo=
+	t=1795974884; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=UfeHjBKVRT+5ISq9zxlGEMwqLT6OEijaIbPDnuRqVms=; 
+	b=DQo5Ug4jYJNdZ5P0OzK4nIrUoc9oez4P1ru6n6xCZtZrE83Z1D/Csp0ssj56v0LUj/sTyeLjed0OsygYBrK08VrmydXoFDOiVronQOl6hG4KjzU2aFDsJpCODqhdKhX1SSRgPrPeYvanmD0Kiu5R6m6nYQxXuewhf0XSunbsU0M=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=klEsqyuAoIMPAq16M8DqO1C5rUo2ytbz47y+Pnjc5By87rOaJCbh/WoKYSpBj11A0K7xktVFQwMT5XSRN4uQmPvpzHUJ9E0gJzFgijGTXaRG4SclLria+sPdin7DXipHETrWuOpU0x9U+y5Sr8pOsaRIKfguQ2PnP6nKEzpx1X51kQaborw5s59zpTxHeq/j44X2JCa11dw6KilNp1Wnsv5COJXGmVfUtLV7nd8++0gf9wb7NG47NZHlQLcddMc7NrSqWPy49XmV9Rb8IFolIx1KLmc9WNKfmpAOsm+d/pYlcZ++3aEts3Zv72Lv6+tBV1FwqjHw4ii2C96wELpNhg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=wFhNQ+qyKG2LY37b6XkTywXyvEmTvGjol1d3bd3rsbI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795974877773892.7632905013191;
-	Sun, 29 Nov 2026 09:54:37 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=U6yZZyuWh8eKTCkOBqNlIY/SzB3GQn/AiRk7KvY+KfN/NQ9x3Ll9XPN+6+CkaceW0pVfl8UaxVt5vuFCvPqa4tjKGOson7dLxefV3fhVtvu3HWCiZ+nKXGfb5oW7eXoPWXlJzAFoi5Emr+SlhyLKns2J2Whxu0GJwdPAt2DpRsyGwlDVLu1MtFubhHSwOiASPz/8o/ZxjHSyJRX1PR2A/czhseS0PV9y65nnZCfvq9A/HylhjFGJvfhOCMfRXTIr/l95Bc/8pR3E0byc5rXWCajHGECY/bNWHUtRdAvCT1SQF3YfYdoPLxA0UY9uK1JXrRiS91skzgDFZbqCGsq5lg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=UfeHjBKVRT+5ISq9zxlGEMwqLT6OEijaIbPDnuRqVms=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17959748816601.7498033053161635;
+	Sun, 29 Nov 2026 09:54:41 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Mon, 30 Nov 2026 01:52:29 +0800
-Subject: [PATCH v5 05/13] HID: Add hid-plugin framework for loadable plugin
- modules
+Date: Mon, 30 Nov 2026 01:52:30 +0800
+Subject: [PATCH v5 06/13] HID: haptic: Convert to a loadable plugin module
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-hid-haptic-kmod-v5-5-4903f73d8cac@rong.moe>
+Message-Id: <20261130-hid-haptic-kmod-v5-6-4903f73d8cac@rong.moe>
 References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
 In-Reply-To: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
@@ -73,603 +72,742 @@ Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.17-dev-ce4c1
 X-ZohoMailClient: External
 
-Some devices support some additional HID usage pages which enhance their
-capabilities. The support code for these usage pages is called "HID
-plugin".
+Commit 083a4f3f3cc7 ("HID: Kconfig: Fix build error from
+CONFIG_HID_HAPTIC") built hid-haptic into vmlinux or hid.ko. This is not
+optimal for generic kernel images, as a platform with no multitouch
+device doesn't need it anyway. It's also a bit harsh for enabling it in
+distribution kernels.
 
-The corresponding HID driver calls functions provided by the plugin to
-take the advantage of such enhancements. Without the framework, the HID
-driver must have a linkage dependence on the plugin, which is not
-optimal because the plugin is always loaded into memory even if no
-device actually supports it.
+With the new hid-plugin framework, convert hid-haptic into a loadable
+plugin module, which is only requested on demand.
 
-Logically, the dependence should be reversed, i.e., the plugin should be
-an optional component of the HID driver and is only loaded by the HID
-driver when the device has the usage page.
+The plugin provides complicated methods as callbacks, which can be
+called by using the associated static inline wrappers. Simple methods
+are moved to the header file as static inline ones, too.
 
-Introduce hid-plugin framework for loadable plugin modules to achieve
-the said logical dependence. Each plugin has a unique hid_plugin_id when
-enabled, so that HID drivers can connect to it accordingly. The
-framework loads the plugin module when needed. Once loaded (or if the
-plugin is builtin), plugin connection only requires an RCU dereference
-plusing an module refcount increment. Once connected, the plugin's
-private data is initialized with its pointer stored to hid_device.
+The plugin now connects to hid-input instead of hid-multitouch, only
+leaving several hooks in the latter. Despite that, it still only works
+on hid-multitouch devices. The limitation will be lifted in the future.
 
-On HID driver removal, all HID plugins are automatically disconnected.
-When a plugin turns out to be unsuitable for the associated HID device,
-it's disconnected early to release the resources.
+If the HID driver provides EV_FF itself or ask the HID core not to
+register FF devices, no haptic FF device is registered. Otherwise,
+prefer hid-haptic over hid-pidff.
 
-When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
-to the plugin helper functions are eliminated by the compiler.
+When hid-haptic is disabled, the hid-plugin framework's helper functions
+will ensure that all calls to its methods are subject to dead code
+elimination during compilation.
 
-When all plugins are disabled or when the plugin framework is disabled,
-NR_HID_PLUGINS equals 0, and all plugin infrastructures as well as their
-call sites are eliminated by the compiler. Note that in this case,
-hid_device.plugins[NR_HID_PLUGINS] is still safe as it's not a flexible
-array member thanks to -fstrict-flex-arrays=3. Thus, no #ifdef is added
-around it.
-
-The Kconfig option HID_PLUGIN is solely used to provide a menuconfig.
-Plugins need to select HID_PLUGIN_CORE to really enable the framework.
-This aims to ease the migration of existing Kconfig options, so that
-olddefconfig won't accidentally disable them after the following
-conversion. This also makes sure the hid-plugin framework is not built
-when no plugin is enabled.
-
-I volunteer to maintain the framework as well as plugins.
-
-Thanks Benjamin Tissoires for the inspiration for the implementation.
+The redaundent `default n' statement in Kconfig is also removed for
+tidiness since we are anyway touching its context.
 
 Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
 Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
 Changes in v5:
-- Manage HID plugins' private data in the framework
-- Disconnect all connected HID plugins on HID driver removal
-- Add debug printk()s to track (dis)connection and (un)registration
-- Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
-  plugins depend on it
-  - Enable HID_PLUGIN by default to ease Kconfig migration
-  - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
-  - HID_HAPTIC will select it in the following change, so that
-    olddefconfig preserves HID_HAPTIC's value
-  - HID_PLUGIN shows an empty menu yet. if-endif will be added later
-
-Changes in v4:
-- Drop synchronize_rcu() during registration as other drivers do, as
-there is nothing to protect
-
-Changes in v3:
-- Add missing Return: to hid_plugin_register()'s kernel-doc (thanks
-  Sashiko)
+- Adopt the new hid-plugin design
+- Connect to hid-input
+- Alloc hid_haptic_device in hid_haptic_feature_mapping()
+- Don't move complicated methods to the header file
 ---
- MAINTAINERS              |   6 ++
- drivers/hid/Kconfig      |  16 ++++
- drivers/hid/Makefile     |   2 +
- drivers/hid/hid-core.c   |   3 +
- drivers/hid/hid-plugin.c | 169 ++++++++++++++++++++++++++++++++++++++
- drivers/hid/hid-plugin.h | 208 +++++++++++++++++++++++++++++++++++++++++++++++
- include/linux/hid.h      |  14 ++++
- 7 files changed, 418 insertions(+)
+ MAINTAINERS                  |   1 +
+ drivers/hid/Kconfig          |   8 +-
+ drivers/hid/Makefile         |   2 +-
+ drivers/hid/hid-haptic.c     |  82 +++++++++++----------
+ drivers/hid/hid-haptic.h     | 172 ++++++++++++++++++++++++++-----------------
+ drivers/hid/hid-input.c      |  50 ++++++++++++-
+ drivers/hid/hid-multitouch.c |  35 ++-------
+ drivers/hid/hid-plugin.c     |   3 +
+ include/linux/hid.h          |   8 +-
+ 9 files changed, 221 insertions(+), 140 deletions(-)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..6b2a4a96a333 100644
+index 6b2a4a96a333..b09007428c43 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -11902,6 +11902,12 @@ L:	linux-input@vger.kernel.org
- S:	Supported
- F:	drivers/hid/hid-playstation.c
- 
-+HID PLUGINS
-+M:	Rong Zhang <i@rong.moe>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	drivers/hid/hid-plugin.*
-+
- HID PULSAR DRIVER
- M:	Nikolas Koesling <nikolas@koesling.info>
+@@ -11906,6 +11906,7 @@ HID PLUGINS
+ M:	Rong Zhang <i@rong.moe>
  L:	linux-input@vger.kernel.org
+ S:	Maintained
++F:	drivers/hid/hid-haptic.*
+ F:	drivers/hid/hid-plugin.*
+ 
+ HID PULSAR DRIVER
 diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index 2481bc01c435..f9f4fb4de986 100644
+index f9f4fb4de986..80b950eb54d9 100644
 --- a/drivers/hid/Kconfig
 +++ b/drivers/hid/Kconfig
-@@ -92,6 +92,22 @@ config HID_GENERIC
+@@ -105,12 +105,14 @@ menuconfig HID_PLUGIN
  
  	If unsure, say Y.
  
-+menuconfig HID_PLUGIN
-+	bool "HID plugins"
-+	default y
-+	help
-+	Support for HID plugins, which enhance associated HID drivers by
-+	providing support for additional HID usage pages.
++if HID_PLUGIN
 +
-+	Plugins can be either builtin or modules. A plugin compiled as a module
-+	is made available to HID drivers by automatically request the module
-+	when the HID driver connects to the plugin.
-+
-+	If unsure, say Y.
-+
-+config HID_PLUGIN_CORE
-+	bool
-+
+ config HID_PLUGIN_CORE
+ 	bool
+ 
  config HID_HAPTIC
- 	bool "Haptic touchpad support"
- 	default n
+-	bool "Haptic touchpad support"
+-	default n
++	tristate "Haptic touchpad support"
++	select HID_PLUGIN_CORE
+ 	help
+ 	Support for touchpads with force sensors and haptic actuators instead of a
+ 	traditional button.
+@@ -119,6 +121,8 @@ config HID_HAPTIC
+ 
+ 	If unsure, say N.
+ 
++endif # HID_PLUGIN
++
+ menu "Special HID drivers"
+ 
+ config HID_A4TECH
 diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-index 43a8eb0f389b..b39ccc9a360b 100644
+index b39ccc9a360b..29b983517ac0 100644
 --- a/drivers/hid/Makefile
 +++ b/drivers/hid/Makefile
-@@ -4,6 +4,8 @@
- #
- hid-y			:= hid-core.o hid-input.o hid-quirks.o
+@@ -6,7 +6,7 @@ hid-y			:= hid-core.o hid-input.o hid-quirks.o
  hid-$(CONFIG_DEBUG_FS)		+= hid-debug.o
-+hid-$(CONFIG_HID_PLUGIN_CORE)	+= hid-plugin.o
-+
- hid-$(CONFIG_HID_HAPTIC)	+= hid-haptic.o
+ hid-$(CONFIG_HID_PLUGIN_CORE)	+= hid-plugin.o
+ 
+-hid-$(CONFIG_HID_HAPTIC)	+= hid-haptic.o
++obj-$(CONFIG_HID_HAPTIC)	+= hid-haptic.o
  
  obj-$(CONFIG_HID_BPF)		+= bpf/
-diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-index 4a47deb9d833..98c3b006fff9 100644
---- a/drivers/hid/hid-core.c
-+++ b/drivers/hid/hid-core.c
-@@ -34,6 +34,7 @@
- #include <linux/hidraw.h>
  
- #include "hid-ids.h"
-+#include "hid-plugin.h"
+diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+index 2e9631fa2f69..c8c1c7fddaa6 100644
+--- a/drivers/hid/hid-haptic.c
++++ b/drivers/hid/hid-haptic.c
+@@ -5,14 +5,14 @@
+  *  Copyright (c) 2021 Angela Czubak <acz@semihalf.com>
+  */
  
- /*
-  * Version Information
-@@ -2858,6 +2859,7 @@ static int __hid_device_probe(struct hid_device *hdev, struct hid_driver *hdrv)
- 			hid_device_io_stop(hdev);
- 		devres_release_group(&hdev->dev, hdev->devres_group_id);
- 		hid_close_report(hdev);
-+		hid_plugin_cleanup(hdev);
- 		hdev->driver = NULL;
- 	}
- 
-@@ -2904,6 +2906,7 @@ static void hid_device_remove(struct device *dev)
- 		devres_release_group(&hdev->dev, hdev->devres_group_id);
- 
- 		hid_close_report(hdev);
-+		hid_plugin_cleanup(hdev);
- 		hdev->driver = NULL;
- 	}
- 
-diff --git a/drivers/hid/hid-plugin.c b/drivers/hid/hid-plugin.c
-new file mode 100644
-index 000000000000..f93753d3ee12
---- /dev/null
-+++ b/drivers/hid/hid-plugin.c
-@@ -0,0 +1,169 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ *  HID plugin helpers
-+ *
-+ *  Copyright (c) 2026 Rong Zhang <i@rong.moe>
-+ */
-+
-+#define pr_fmt(fmt) "hid-plugin: " fmt
-+#define dev_fmt pr_fmt
-+
-+#include <linux/bug.h>
-+#include <linux/cleanup.h>
-+#include <linux/compiler.h>
 +#include <linux/err.h>
-+#include <linux/hid.h>
-+#include <linux/module.h>
-+#include <linux/printk.h>
-+#include <linux/rcupdate.h>
-+#include <linux/slab.h>
-+#include <linux/types.h>
+ #include <linux/input/mt.h>
+ #include <linux/module.h>
+ 
+ #include "hid-haptic.h"
+ 
+-void hid_haptic_feature_mapping(struct hid_device *hdev,
+-				struct hid_haptic_device *haptic,
+-				struct hid_field *field, struct hid_usage *usage)
++static void __hid_haptic_feature_mapping(struct hid_device *hdev, struct hid_haptic_device *haptic,
++					 struct hid_field *field, struct hid_usage *usage)
+ {
+ 	u16 usage_hid;
+ 
+@@ -39,10 +39,9 @@ void hid_haptic_feature_mapping(struct hid_device *hdev,
+ 		}
+ 	}
+ }
+-EXPORT_SYMBOL_GPL(hid_haptic_feature_mapping);
+ 
+-bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
+-				    struct hid_input *hi, struct hid_field *field)
++static bool __hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
++					     struct hid_input *hi, struct hid_field *field)
+ {
+ 	if (IS_ERR(haptic->input_dev))
+ 		return false;
+@@ -78,23 +77,6 @@ bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
+ 	haptic->input_dev = ERR_PTR(-EPROTO);
+ 	return false;
+ }
+-EXPORT_SYMBOL_GPL(hid_haptic_check_pressure_unit);
+-
+-int hid_haptic_input_mapping(struct hid_device *hdev,
+-			     struct hid_haptic_device *haptic,
+-			     struct hid_input *hi,
+-			     struct hid_field *field, struct hid_usage *usage,
+-			     unsigned long **bit, int *max)
+-{
+-	if (usage->hid == HID_HP_MANUALTRIGGER) {
+-		haptic->manual_trigger_report = field->report;
+-		/* we don't really want to map these fields */
+-		return -1;
+-	}
+-
+-	return 0;
+-}
+-EXPORT_SYMBOL_GPL(hid_haptic_input_mapping);
+ 
+ static void parse_auto_trigger_field(struct hid_haptic_device *haptic,
+ 				     struct hid_field *field)
+@@ -396,6 +378,9 @@ static void hid_haptic_destroy(struct ff_device *ff)
+ 
+ 	kfree(haptic->hid_usage_map);
+ 	haptic->hid_usage_map = NULL;
 +
++	/* Our private data is managed by hid-plugin. */
++	ff->private = NULL;
+ }
+ 
+ static void hid_haptic_get_reports(struct hid_device *hdev, struct hid_haptic_device *haptic)
+@@ -408,9 +393,8 @@ static void hid_haptic_get_reports(struct hid_device *hdev, struct hid_haptic_de
+ 	hid_device_io_stop(hdev);
+ }
+ 
+-int hid_haptic_init(struct hid_device *hdev,
+-		    struct hid_haptic_device *haptic,
+-		    struct input_dev *dev)
++static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *haptic,
++			   struct input_dev *dev)
+ {
+ 	struct ff_device *ff;
+ 	int ret = 0, r;
+@@ -531,7 +515,6 @@ int hid_haptic_init(struct hid_device *hdev,
+ 	hid_warn(hdev, "Cannot allocate haptic for %s: %d\n", hdev->name, ret);
+ 	return ret;
+ }
+-EXPORT_SYMBOL_GPL(hid_haptic_init);
+ 
+ static int hid_haptic_check_prerequisites(struct hid_device *hdev,
+ 					  struct hid_haptic_device *haptic, struct hid_input *hi)
+@@ -542,14 +525,18 @@ static int hid_haptic_check_prerequisites(struct hid_device *hdev,
+ 	if (IS_ERR_OR_NULL(haptic->input_dev))
+ 		return PTR_ERR(haptic->input_dev) ?: -EXDEV;
+ 
++	/* Check the prerequisites only. */
++	if (!hi)
++		return 1;
++
+ 	if (haptic->input_dev == hi->input)
+ 		return 0;
+ 
+ 	return 1; /* Waiting for the relevant input device. */
+ }
+ 
+-int hid_haptic_input_configured(struct hid_device *hdev,
+-				struct hid_haptic_device *haptic, struct hid_input *hi)
++static int __hid_haptic_input_configured(struct hid_device *hdev,
++					 struct hid_haptic_device *haptic, struct hid_input *hi)
+ {
+ 	int ret;
+ 
+@@ -566,17 +553,34 @@ int hid_haptic_input_configured(struct hid_device *hdev,
+ 
+ 	return 0;
+ }
+-EXPORT_SYMBOL_GPL(hid_haptic_input_configured);
+ 
+-void hid_haptic_pressure_reset(struct hid_haptic_device *haptic)
+-{
+-	haptic->pressure_sum = 0;
+-}
+-EXPORT_SYMBOL_GPL(hid_haptic_pressure_reset);
++static struct hid_plugin_haptic hid_plugin_haptic;
+ 
+-void hid_haptic_pressure_increase(struct hid_haptic_device *haptic,
+-				 __s32 pressure)
++static void *hid_haptic_plugin_connect(struct hid_device *hdev)
+ {
+-	haptic->pressure_sum += pressure;
++	struct hid_haptic_device *haptic = kzalloc_obj(*haptic);
++
++	if (!haptic)
++		return ERR_PTR(-ENOMEM);
++
++	haptic->hdev = hdev;
++	haptic->plugin = &hid_plugin_haptic;
++	return haptic;
+ }
+-EXPORT_SYMBOL_GPL(hid_haptic_pressure_increase);
++
++static struct hid_plugin_haptic hid_plugin_haptic = {
++	.hp = {
++		.owner = THIS_MODULE,
++		.connect = hid_haptic_plugin_connect,
++	},
++	.feature_mapping = __hid_haptic_feature_mapping,
++	.check_pressure_unit = __hid_haptic_check_pressure_unit,
++	.input_configured = __hid_haptic_input_configured,
++};
++module_hid_plugin(haptic, HID_PLUGIN_HAPTIC, &hid_plugin_haptic.hp);
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Angela Czubak <aczubak@google.com>");
++MODULE_AUTHOR("Jonathan Denose <jdenose@google.com>");
++MODULE_AUTHOR("Rong Zhang <i@rong.moe>");
++MODULE_DESCRIPTION("HID helpers for Haptics Page");
+diff --git a/drivers/hid/hid-haptic.h b/drivers/hid/hid-haptic.h
+index e39104f75229..836520bf8dc7 100644
+--- a/drivers/hid/hid-haptic.h
++++ b/drivers/hid/hid-haptic.h
+@@ -5,8 +5,13 @@
+  *  Copyright (c) 2021 Angela Czubak <acz@semihalf.com>
+  */
+ 
++#include <linux/compiler.h>
++#include <linux/container_of.h>
++#include <linux/err.h>
+ #include <linux/hid.h>
+ 
 +#include "hid-plugin.h"
 +
-+static const char * const hid_plugin_mod_names[NR_HID_PLUGINS] = {
+ #define HID_HAPTIC_ORDINAL_WAVEFORMNONE 1
+ #define HID_HAPTIC_ORDINAL_WAVEFORMSTOP 2
+ 
+@@ -51,90 +56,123 @@ struct hid_haptic_device {
+ 	u16 release_ordinal;
+ 	struct hid_haptic_effect *effect;
+ 	struct hid_haptic_effect stop_effect;
++
++	struct hid_plugin_haptic *plugin;
 +};
 +
-+static struct hid_plugin __rcu *hid_plugins[NR_HID_PLUGINS];
-+
-+static inline struct hid_plugin *hid_plugin_try_module_get(enum hid_plugin_id id)
-+{
-+	struct hid_plugin *plugin;
-+
-+	guard(rcu)();
-+
-+	plugin = rcu_dereference(hid_plugins[id]);
-+	if (!plugin)
-+		return NULL;
-+
-+	/* Is the module unloading? */
-+	return try_module_get(plugin->owner) ? plugin : ERR_PTR(-ENOENT);
++struct hid_plugin_haptic {
++	struct hid_plugin hp;
++	void (*feature_mapping)(struct hid_device *hdev, struct hid_haptic_device *haptic,
++				struct hid_field *field, struct hid_usage *usage);
++	bool (*check_pressure_unit)(struct hid_haptic_device *haptic,
++				    struct hid_input *hi, struct hid_field *field);
++	int (*input_configured)(struct hid_device *hdev, struct hid_haptic_device *haptic,
++				struct hid_input *hi);
+ };
+ 
+-#if IS_ENABLED(CONFIG_HID_HAPTIC)
+-static inline bool hid_haptic_connected_to_input(struct hid_haptic_device *haptic,
+-						 struct input_dev *input)
++static inline struct hid_haptic_device *hid_plugin_to_haptic(struct hid_device *hdev)
+ {
++	return hid_plugin_to_priv(hdev, HID_PLUGIN_HAPTIC);
 +}
 +
-+static inline struct hid_plugin *hid_plugin_request(struct hid_device *hdev, enum hid_plugin_id id)
++static inline bool hid_haptic_connected_to_input(struct hid_device *hdev, struct input_dev *input)
 +{
-+	struct hid_plugin *plugin;
-+	const char *mod_name;
++	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
++
++	if (IS_ERR_OR_NULL(haptic))
++		return false;
++
+ 	return haptic->input_dev == input;
+ }
+ 
+-void hid_haptic_feature_mapping(struct hid_device *hdev,
+-				struct hid_haptic_device *haptic,
+-				struct hid_field *field, struct hid_usage
+-				*usage);
+-bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
+-				    struct hid_input *hi, struct hid_field *field);
+-int hid_haptic_input_mapping(struct hid_device *hdev,
+-			     struct hid_haptic_device *haptic,
+-			     struct hid_input *hi,
+-			     struct hid_field *field, struct hid_usage *usage,
+-			     unsigned long **bit, int *max);
+-int hid_haptic_input_configured(struct hid_device *hdev,
+-				struct hid_haptic_device *haptic,
+-				struct hid_input *hi);
+-int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *haptic,
+-		    struct input_dev *dev);
+-void hid_haptic_handle_press_release(struct hid_haptic_device *haptic);
+-void hid_haptic_pressure_reset(struct hid_haptic_device *haptic);
+-void hid_haptic_pressure_increase(struct hid_haptic_device *haptic,
+-				  __s32 pressure);
+-#else
+-static inline bool hid_haptic_connected_to_input(struct hid_haptic_device *haptic,
+-						 struct input_dev *input)
++static inline struct hid_haptic_device *hid_haptic_connect(struct hid_device *hdev)
+ {
+-	return false;
++	return hid_plugin_connect(hdev, HID_PLUGIN_HAPTIC);
+ }
+ 
+-static inline
+-void hid_haptic_feature_mapping(struct hid_device *hdev,
+-				struct hid_haptic_device *haptic,
+-				struct hid_field *field, struct hid_usage
+-				*usage)
+-{}
+-static inline
+-bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
+-				    struct hid_input *hi, struct hid_field *field)
++static inline void hid_haptic_disconnect(struct hid_device *hdev)
+ {
+-	return false;
++	hid_plugin_disconnect(hdev, HID_PLUGIN_HAPTIC);
+ }
+-static inline
+-int hid_haptic_input_mapping(struct hid_device *hdev,
+-			     struct hid_haptic_device *haptic,
+-			     struct hid_input *hi,
+-			     struct hid_field *field, struct hid_usage *usage,
+-			     unsigned long **bit, int *max)
++
++static inline void hid_haptic_feature_mapping(struct hid_device *hdev, struct hid_field *field,
++					      struct hid_usage *usage)
+ {
+-	return 0;
++	struct hid_haptic_device *haptic;
++
++	if ((field->logical & HID_USAGE_PAGE) != HID_UP_HAPTIC &&
++	    (usage->hid & HID_USAGE_PAGE) != HID_UP_HAPTIC)
++		return;
++
++	haptic = hid_plugin_to_haptic(hdev);
++	if (unlikely(!haptic))
++		haptic = hid_haptic_connect(hdev);
++	if (IS_ERR(haptic))
++		return;
++
++	haptic->plugin->feature_mapping(hdev, haptic, field, usage);
+ }
+-static inline
+-int hid_haptic_input_configured(struct hid_device *hdev,
+-				struct hid_haptic_device *haptic,
+-				struct hid_input *hi)
++
++static inline bool hid_haptic_check_pressure_unit(struct hid_device *hdev, struct hid_input *hi,
++						  struct hid_field *field)
+ {
+-	return -EOPNOTSUPP;
++	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
++
++	if (IS_ERR_OR_NULL(haptic))
++		return false;
++
++	return haptic->plugin->check_pressure_unit(haptic, hi, field);
+ }
+-static inline
+-void hid_haptic_reset(struct hid_device *hdev, struct hid_haptic_device *haptic)
+-{}
+-static inline
+-int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *haptic,
+-		    struct input_dev *dev)
++
++static inline int hid_haptic_input_mapping(struct hid_device *hdev, struct hid_input *hi,
++					   struct hid_field *field, struct hid_usage *usage,
++					   unsigned long **bit, int *max)
+ {
++	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
++
++	if (IS_ERR_OR_NULL(haptic))
++		return 0;
++
++	if (usage->hid == HID_HP_MANUALTRIGGER) {
++		haptic->manual_trigger_report = field->report;
++		/* we don't really want to map these fields */
++		return -1;
++	}
++
+ 	return 0;
+ }
+-static inline
+-void hid_haptic_handle_press_release(struct hid_haptic_device *haptic) {}
+-static inline
+-bool hid_haptic_handle_input(struct hid_haptic_device *haptic)
++
++static inline int hid_haptic_input_configured(struct hid_device *hdev, struct hid_input *hi)
+ {
+-	return false;
++	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
 +	int ret;
 +
-+	plugin = hid_plugin_try_module_get(id);
-+	if (plugin)
-+		return plugin;
++	if (IS_ERR_OR_NULL(haptic))
++		return -EOPNOTSUPP;
 +
-+	mod_name = hid_plugin_mod_names[id];
-+	if (WARN_ON(!mod_name)) /* Huh? Builtin plugins can't reach here. */
-+		return ERR_PTR(-ENXIO);
++	ret = haptic->plugin->input_configured(hdev, haptic, hi);
++	if (ret < 0)
++		hid_haptic_disconnect(hdev);
 +
-+	hid_dbg(hdev, "Requesting [%d] %s\n", id, mod_name);
-+
-+	ret = request_module(mod_name);
-+	if (ret) {
-+		hid_warn(hdev, "Failed to request [%d] %s: %d\n", id, mod_name, ret);
-+		return ERR_PTR(-ENXIO); /* Don't return positive error code. */
-+	}
-+
-+	plugin = hid_plugin_try_module_get(id);
-+	return plugin ?: ERR_PTR(-ENOENT);
++	return ret;
 +}
 +
-+void *__hid_plugin_connect(struct hid_device *hdev, enum hid_plugin_id id)
++static inline void hid_haptic_pressure_reset(struct hid_device *hdev)
 +{
-+	struct hid_plugin *plugin;
-+	void *priv = NULL;
++	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
 +
-+	if (WARN_ON(hdev->plugins[id]))
-+		return ERR_PTR(-EEXIST);
-+
-+	hid_dbg(hdev, "Connecting to [%d]\n", id);
-+
-+	plugin = hid_plugin_request(hdev, id);
-+	if (IS_ERR(plugin)) {
-+		hdev->plugins[id] = ERR_CAST(plugin);
-+		return ERR_CAST(plugin);
-+	}
-+
-+	if (plugin->connect)
-+		priv = plugin->connect(hdev);
-+
-+	/* Missing the callback or allocating nothing is a bug. */
-+	if (WARN_ON(!priv))
-+		priv = ERR_PTR(-ENOTCONN);
-+	if (IS_ERR(priv))
-+		module_put(plugin->owner);
-+
-+	hdev->plugins[id] = priv;
-+	return priv;
-+}
-+EXPORT_SYMBOL_GPL(__hid_plugin_connect);
-+
-+static void hid_plugin_disconnect_with_err(struct hid_device *hdev, enum hid_plugin_id id, int err)
-+{
-+	struct hid_plugin *plugin;
-+
-+	if (IS_ERR_OR_NULL(hdev->plugins[id])) {
-+		hdev->plugins[id] = ERR_PTR(err);
++	if (IS_ERR_OR_NULL(haptic))
 +		return;
++
++	haptic->pressure_sum = 0;
++}
++
++static inline void hid_haptic_pressure_increase(struct hid_device *hdev, __s32 pressure)
++{
++	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
++
++	if (IS_ERR_OR_NULL(haptic))
++		return;
++
++	haptic->pressure_sum += pressure;
+ }
+-static inline
+-void hid_haptic_pressure_reset(struct hid_haptic_device *haptic) {}
+-static inline
+-void hid_haptic_pressure_increase(struct hid_haptic_device *haptic,
+-				  __s32 pressure)
+-{}
+-#endif
+diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+index a4d3536c7af2..e9a25a3bfa1b 100644
+--- a/drivers/hid/hid-input.c
++++ b/drivers/hid/hid-input.c
+@@ -20,6 +20,7 @@
+ #include <linux/hid.h>
+ #include <linux/hid-debug.h>
+ 
++#include "hid-haptic.h"
+ #include "hid-ids.h"
+ 
+ #define unk	KEY_UNKNOWN
+@@ -1353,6 +1354,17 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
+ 		}
+ 		break;
+ 
++	case HID_UP_HAPTIC: {
++		int ret = hid_haptic_input_mapping(device, hidinput, field, usage, &bit, &max);
++
++		if (ret > 0)
++			goto mapped;
++		if (ret < 0)
++			goto ignore;
++
++		break;
 +	}
 +
-+	hid_dbg(hdev, "Disconnecting from [%d]: %d\n", id, err);
+ 	case HID_UP_HPVENDOR:	/* Reported on a Dutch layout HP5308 */
+ 		set_bit(EV_REP, input->evbit);
+ 		switch (usage->hid & HID_USAGE) {
+@@ -2054,6 +2066,8 @@ static void report_features(struct hid_device *hid)
+ 					hidinput_setup_battery(hid, HID_FEATURE_REPORT,
+ 							       rep->field[i], false);
+ 
++				hid_haptic_feature_mapping(hid, rep->field[i], usage);
 +
+ 				if (drv->feature_mapping)
+ 					drv->feature_mapping(hid, rep->field[i], usage);
+ 			}
+@@ -2346,6 +2360,7 @@ int hidinput_connect(struct hid_device *hid, unsigned int connect_mask)
+ 	struct hid_driver *drv = hid->driver;
+ 	struct hid_report *report;
+ 	struct hid_input *next, *hidinput = NULL;
++	bool haptic_ff, driver_ff = false;
+ 	unsigned int application;
+ 	int i, k;
+ 
+@@ -2409,20 +2424,42 @@ int hidinput_connect(struct hid_device *hid, unsigned int connect_mask)
+ 
+ 	hidinput_change_resolution_multipliers(hid);
+ 
++	haptic_ff = hid_haptic_input_configured(hid, NULL) >= 0;
++
+ 	list_for_each_entry_safe(hidinput, next, &hid->inputs, list) {
++		bool first = list_is_first(&hidinput->list, &hid->inputs);
++
+ 		if (drv->input_configured &&
+ 		    drv->input_configured(hid, hidinput))
+ 			goto out_unwind;
+ 
++		if (first) {
++			driver_ff = hid_has_ff_input(hid) || !(connect_mask & HID_CONNECT_FF);
++			if (haptic_ff && driver_ff) {
++				hid_info(hid, "prefer driver's FF over haptic\n");
++				hid_haptic_disconnect(hid);
++				haptic_ff = false;
++			} else if (haptic_ff) {
++				/*
++				 * Prefer hid-haptic over hid-pidff.
++				 *
++				 * Skip hid-pidff even if hid-haptic somehow fails
++				 * to initialize, so that the choice is constant.
++				 */
++				driver_ff = true;
++			}
++		}
++
++		if (haptic_ff)
++			haptic_ff = hid_haptic_input_configured(hid, hidinput) >= 0;
++
+ 		if (!hidinput_has_been_populated(hidinput)) {
+ 			/* no need to register an input device not populated */
+ 			hidinput_cleanup_hidinput(hid, hidinput);
+ 			continue;
+ 		}
+ 
+-		if (list_is_first(&hidinput->list, &hid->inputs) &&
+-		    (connect_mask & HID_CONNECT_FF) && hid->ff_init &&
+-		    !hid_has_ff_input(hid))
++		if (first && !driver_ff && hid->ff_init)
+ 			hid->ff_init(hid);
+ 
+ 		if (input_register_device(hidinput->input))
+@@ -2445,6 +2482,13 @@ int hidinput_connect(struct hid_device *hid, unsigned int connect_mask)
+ 	/* unwind the ones we already registered */
+ 	hidinput_disconnect(hid);
+ 
 +	/*
-+	 * Reaching here means the HID device still holds the plugin's module
-+	 * refcount and protects our access.
++	 * On failure, the HID device may still keep connected to the HID
++	 * driver. To prevent holding useless resources during runtime, don't
++	 * wait until driver removal and disconnect hid-haptic early.
 +	 */
-+	plugin = rcu_dereference_protected(hid_plugins[id], true);
++	hid_haptic_disconnect(hid);
 +
-+	if (plugin->disconnect)
-+		plugin->disconnect(hdev, hdev->plugins[id]);
+ 	return -1;
+ }
+ EXPORT_SYMBOL_GPL(hidinput_connect);
+diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
+index e017eff9b784..b8299a1a2bb9 100644
+--- a/drivers/hid/hid-multitouch.c
++++ b/drivers/hid/hid-multitouch.c
+@@ -173,7 +173,6 @@ struct mt_report_data {
+ struct mt_device {
+ 	struct mt_class mtclass;	/* our mt device class */
+ 	struct timer_list release_timer;	/* to release sticky fingers */
+-	struct hid_haptic_device *haptic;	/* haptic related configuration */
+ 	struct hid_device *hdev;	/* hid_device we're attached to */
+ 	unsigned long mt_io_flags;	/* mt flags (MT_IO_FLAGS_RUNNING) */
+ 	unsigned long *active_slots;	/* bitmap of slots with an active
+@@ -604,8 +603,6 @@ static void mt_feature_mapping(struct hid_device *hdev,
+ 			mt_get_feature(hdev, field->report);
+ 		break;
+ 	}
+-
+-	hid_haptic_feature_mapping(hdev, td->haptic, field, usage);
+ }
+ 
+ static void set_abs(struct input_dev *input, unsigned int code,
+@@ -961,9 +958,7 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
+ 		case HID_DG_TIPPRESSURE:
+ 			set_abs(hi->input, ABS_MT_PRESSURE, field,
+ 				cls->sn_pressure);
+-			td->is_haptic_touchpad =
+-				hid_haptic_check_pressure_unit(td->haptic,
+-							       hi, field);
++			td->is_haptic_touchpad = hid_haptic_check_pressure_unit(hdev, hi, field);
+ 			MT_STORE_FIELD(p);
+ 			return 1;
+ 		case HID_DG_SCANTIME:
+@@ -1074,6 +1069,8 @@ static void mt_release_pending_palms(struct mt_device *td,
+ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
+ 			  struct input_dev *input)
+ {
++	struct hid_device *hdev = td->hdev;
 +
-+	module_put(plugin->owner);
-+
-+	kfree(hdev->plugins[id]);
-+	hdev->plugins[id] = ERR_PTR(err);
-+}
-+
-+void __hid_plugin_disconnect(struct hid_device *hdev, enum hid_plugin_id id)
-+{
-+	hid_plugin_disconnect_with_err(hdev, id, -EIDRM);
-+}
-+EXPORT_SYMBOL_GPL(__hid_plugin_disconnect);
-+
-+/* Not exported. Internal use only. */
-+void __hid_plugin_cleanup(struct hid_device *hdev)
-+{
-+	for (int i = 0; i < NR_HID_PLUGINS; i++)
-+		hid_plugin_disconnect_with_err(hdev, i, 0);
-+}
-+
-+int __hid_plugin_register(enum hid_plugin_id id, struct hid_plugin *plugin)
-+{
-+	/*
-+	 * The corresponding plugin is the only writer of hid_plugins[id], so
-+	 * there is no need to protect the our access during registration, as
-+	 * any reader in prior must have got NULL, i.e., there is nothing to
-+	 * protect or synchronize.
-+	 *
-+	 * However, try our best to do some sanity checks.
-+	 */
-+	if (WARN_ON(rcu_access_pointer(hid_plugins[id])))
-+		return -EEXIST;
-+
-+	pr_debug("Registering [%d]\n", id);
-+
-+	rcu_assign_pointer(hid_plugins[id], plugin);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(__hid_plugin_register);
-+
-+void __hid_plugin_unregister(enum hid_plugin_id id, struct hid_plugin *plugin)
-+{
-+	if (WARN_ON(rcu_access_pointer(hid_plugins[id]) != plugin))
-+		return;
-+
-+	pr_debug("Unregistering [%d]\n", id);
-+
-+	rcu_assign_pointer(hid_plugins[id], NULL);
-+	synchronize_rcu();
-+}
-+EXPORT_SYMBOL_GPL(__hid_plugin_unregister);
-diff --git a/drivers/hid/hid-plugin.h b/drivers/hid/hid-plugin.h
-new file mode 100644
-index 000000000000..b4a790bdeb86
---- /dev/null
-+++ b/drivers/hid/hid-plugin.h
-@@ -0,0 +1,208 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ *  HID plugin helpers
-+ *
-+ *  Copyright (c) 2026 Rong Zhang <i@rong.moe>
-+ */
-+
-+#ifndef __HID_PLUGIN_H
-+#define __HID_PLUGIN_H
-+
-+#include <linux/build_bug.h>
-+#include <linux/compiler.h>
-+#include <linux/err.h>
-+#include <linux/hid.h>
-+#include <linux/init.h>
-+#include <linux/module.h>
-+
-+/**
-+ * struct hid_plugin - HID plugin
-+ *
-+ * @owner:	Plugin's owner module
-+ * @connect:	Called on plugin connection to initialize the plugin's private
-+ *		data. Usually the private data needs store a pointer to the
-+ *		plugin itself.
-+ * @disconnect:	Called on plugin disconnection (optional, the private data is
-+ *		always freed by the framework).
-+ */
-+struct hid_plugin {
-+	struct module *owner;
-+	void *(*connect)(struct hid_device *hdev);
-+	void (*disconnect)(struct hid_device *hdev, void *priv);
-+};
-+
-+void *__hid_plugin_connect(struct hid_device *hdev, enum hid_plugin_id id);
-+void __hid_plugin_disconnect(struct hid_device *hdev, enum hid_plugin_id id);
-+void __hid_plugin_cleanup(struct hid_device *hdev);
-+int __hid_plugin_register(enum hid_plugin_id id, struct hid_plugin *plugin);
-+void __hid_plugin_unregister(enum hid_plugin_id id, struct hid_plugin *plugin);
-+
-+/**
-+ * hid_plugin_is_enabled() - Check if a plugin is enabled
-+ * @id: Unique ID of the desired HID plugin, must be a constant expression
-+ *
-+ * Return: Boolean.
-+ */
-+static __always_inline bool hid_plugin_is_enabled(enum hid_plugin_id id)
-+{
-+	BUILD_BUG_ON(!__builtin_constant_p(id) || id >= NR_HID_PLUGINS || id < HID_PLUGIN_DISABLED);
-+
-+	return id != HID_PLUGIN_DISABLED;
-+}
-+
-+/**
-+ * hid_plugin_to_priv() - Retrieve a plugin's private data
-+ * @hdev: HID device
-+ * @id: Unique ID of the HID plugin
-+ *
-+ * Retrieve the private data of a connected HID plugin.
-+ *
-+ * Context: Any context. Concurrent calls to hid_plugin_connect() or
-+ * hid_plugin_disconnect() are forbidden, see also the said methods' context.
-+ *
-+ * Return: Pointer to the private data of the HID plugin. NULL if the plugin has
-+ * not been connected. ERR_PTR() if the plugin is disabled, disconnected early,
-+ * or failed to connect.
-+ */
-+static __always_inline void *hid_plugin_to_priv(struct hid_device *hdev, enum hid_plugin_id id)
-+{
-+	if (!hid_plugin_is_enabled(id))
-+		return ERR_PTR(-EOPNOTSUPP);
-+
-+	return hdev->plugins[id];
-+}
-+
-+/**
-+ * hid_plugin_connect() - Connect a plugin to an HID device
-+ * @hdev: HID device
-+ * @id: Unique ID of the HID plugin
-+ *
-+ * Connect the plugin to @hdev with the plugin's module refcount incremented.
-+ * The module will be loaded when required. The plugin's private data is
-+ * initialized on success.
-+ *
-+ * Must call hid_plugin_to_priv() in prior to try retrieving the plugin's
-+ * private data, and only call this when it turns out to be not connected.
-+ *
-+ * Context: Process context. Can only be called while probing @hdev driver.
-+ *
-+ * Return: Pointer to the private data of the HID plugin, or ERR_PTR(). In the
-+ * latter case, subsequent calls to hid_plugin_to_priv() also returns ERR_PTR()
-+ * to prevent further attempts to connect.
-+ */
-+static __always_inline void *hid_plugin_connect(struct hid_device *hdev, enum hid_plugin_id id)
-+{
-+	if (!hid_plugin_is_enabled(id))
-+		return ERR_PTR(-EOPNOTSUPP);
-+
-+	return __hid_plugin_connect(hdev, id);
-+}
-+
-+/**
-+ * hid_plugin_disconnect() - Disconnect a plugin from an HID device early
-+ * @hdev: HID device
-+ * @id: Unique ID of the HID plugin
-+ *
-+ * Disconnect a connected HID plugin from @hdev, and decrement the plugin's
-+ * module refcount. Calling this when the plugin is not currently connected is a
-+ * no-op, except that ERR_PTR(-EIDRM) is still propagated (see below).
-+ *
-+ * Usually plugins are automatically disconnected by the HID core. This is
-+ * provided to disconnect a plugin to release resources early, e.g., when the
-+ * plugin is unsuitable for @hdev. After disconnection, the plugin's private
-+ * data is freed and any subsequent calls to hid_plugin_to_priv() will return
-+ * ERR_PTR(-EIDRM) to prevent further attempts to connect.
-+ *
-+ * Context: Any context outside the plugin module. Can only be called while
-+ * probing or removing @hdev driver.
-+ */
-+static __always_inline void hid_plugin_disconnect(struct hid_device *hdev, enum hid_plugin_id id)
-+{
-+	if (!hid_plugin_is_enabled(id))
-+		return;
-+
-+	__hid_plugin_disconnect(hdev, id);
-+}
-+
-+/**
-+ * hid_plugin_cleanup() - Disconnect all plugins from an HID device
-+ * @hdev: HID device
-+ *
-+ * Disconnect all connected HID plugins from @hdev. Unlike
-+ * hid_plugin_disconnect(), this permits (or reenables) further connection
-+ * attempts.
-+ *
-+ * Context: Any context. Called while HID core is removing @hdev driver.
-+ * Plugins should use hid_plugin_disconnect() instead.
-+ */
-+static __always_inline void hid_plugin_cleanup(struct hid_device *hdev)
-+{
-+	if (!NR_HID_PLUGINS)
-+		return;
-+
-+	__hid_plugin_cleanup(hdev);
-+}
-+
-+/**
-+ * hid_plugin_register() - Register a plugin
-+ * @id: Unique ID of @plugin
-+ * @plugin: Pointer to the HID plugin
-+ *
-+ * Context: Any context.
-+ *
-+ * Return: 0 on success, or an error.
-+ */
-+static __always_inline int hid_plugin_register(enum hid_plugin_id id, struct hid_plugin *plugin)
-+{
-+	BUILD_BUG_ON(!hid_plugin_is_enabled(id));
-+
-+	return __hid_plugin_register(id, plugin);
-+}
-+
-+/**
-+ * hid_plugin_unregister() - Unregister a plugin
-+ * @id: Unique ID of @plugin
-+ * @plugin: Pointer to the HID plugin
-+ *
-+ * Context: Process context.
-+ */
-+static __always_inline void hid_plugin_unregister(enum hid_plugin_id id, struct hid_plugin *plugin)
-+{
-+	BUILD_BUG_ON(!hid_plugin_is_enabled(id));
-+
-+	__hid_plugin_unregister(id, plugin);
-+}
-+
-+/*
-+ * Usage:
-+ *
-+ *	struct hid_foo_plugin {
-+ *		struct hid_plugin hp;
-+ *		void (*bar)(struct hid_device *hdev);
-+ *	};
-+ *
-+ *	static struct hid_foo_plugin hid_foo_plugin = {
-+ *		.hp = {
-+ *			.owner = THIS_MODULE,
-+ *			.connect = foo_plugin_connect,
-+ *			.disconnect = foo_plugin_disconnect,
-+ *		},
-+ *		.bar = hid_foo_bar,
-+ *	};
-+ *	module_hid_plugin(hid_foo, HID_PLUGIN_FOO, &hid_foo_plugin.hp);
-+ *
-+ * Must also update hid_plugin_id and hid_plugin_mod_names.
-+ */
-+#define module_hid_plugin(_name, _id, _plugin)		\
-+static int __init hid_plugin_##_name##_init(void)	\
-+{							\
-+	return hid_plugin_register(_id, _plugin);	\
-+}							\
-+subsys_initcall(hid_plugin_##_name##_init);		\
-+static void __exit hid_plugin_##_name##_exit(void)	\
-+{							\
-+	hid_plugin_unregister(_id, _plugin);		\
-+}							\
-+module_exit(hid_plugin_##_name##_exit)
-+
-+#endif /* __HID_PLUGIN_H */
+ 	if (app->quirks & MT_QUIRK_WIN8_PTP_BUTTONS)
+ 		input_event(input, EV_KEY, BTN_LEFT, app->left_button_state);
+ 
+@@ -1085,8 +1082,8 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
+ 
+ 	app->num_received = 0;
+ 	app->left_button_state = 0;
+-	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
+-		hid_haptic_pressure_reset(td->haptic);
++	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(hdev, input))
++		hid_haptic_pressure_reset(hdev);
+ }
+ 
+ static int mt_compute_timestamp(struct mt_application *app, __s32 value)
+@@ -1238,8 +1235,8 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
+ 			minor = minor >> 1;
+ 		}
+ 
+-		if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
+-			hid_haptic_pressure_increase(td->haptic, *slot->p);
++		if (td->is_haptic_touchpad && hid_haptic_connected_to_input(hdev, input))
++			hid_haptic_pressure_increase(hdev, *slot->p);
+ 
+ 		x = hdev->quirks & HID_QUIRK_X_INVERT ?
+ 			input_abs_get_max(input, ABS_MT_POSITION_X) - *slot->x :
+@@ -1441,7 +1438,7 @@ static int mt_touch_input_configured(struct hid_device *hdev,
+ 	if (cls->is_indirect)
+ 		app->mt_flags |= INPUT_MT_POINTER;
+ 
+-	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
++	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(hdev, input))
+ 		app->mt_flags |= INPUT_MT_TOTAL_FORCE;
+ 
+ 	if (app->quirks & MT_QUIRK_NOT_SEEN_MEANS_UP)
+@@ -1490,7 +1487,6 @@ static int mt_input_mapping(struct hid_device *hdev, struct hid_input *hi,
+ 	struct mt_device *td = hid_get_drvdata(hdev);
+ 	struct mt_application *application;
+ 	struct mt_report_data *rdata;
+-	int ret;
+ 
+ 	rdata = mt_find_report_data(td, field->report);
+ 	if (!rdata) {
+@@ -1553,11 +1549,6 @@ static int mt_input_mapping(struct hid_device *hdev, struct hid_input *hi,
+ 	if (field->physical == HID_DG_STYLUS)
+ 		hi->application = HID_DG_STYLUS;
+ 
+-	ret = hid_haptic_input_mapping(hdev, td->haptic, hi, field, usage, bit,
+-				       max);
+-	if (ret != 0)
+-		return ret;
+-
+ 	/* let hid-core decide for the others */
+ 	return 0;
+ }
+@@ -1954,9 +1945,6 @@ static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
+ 	struct hid_report *report;
+ 	int ret;
+ 
+-	if (!td->is_haptic_touchpad)
+-		td->is_haptic_touchpad = !hid_haptic_input_configured(hdev, td->haptic, hi);
+-
+ 	list_for_each_entry(report, &hi->reports, hidinput_list) {
+ 		rdata = mt_find_report_data(td, report);
+ 		if (!rdata) {
+@@ -2125,11 +2113,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		dev_err(&hdev->dev, "cannot allocate multitouch data\n");
+ 		return -ENOMEM;
+ 	}
+-	td->haptic = devm_kzalloc_obj(&hdev->dev, *(td->haptic));
+-	if (!td->haptic)
+-		return -ENOMEM;
+ 
+-	td->haptic->hdev = hdev;
+ 	td->hdev = hdev;
+ 	td->mtclass = *mtclass;
+ 	td->inputmode_value = MT_INPUTMODE_TOUCHSCREEN;
+@@ -2198,9 +2182,6 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 
+ 	mt_set_modes(hdev, HID_LATENCY_NORMAL, TOUCHPAD_REPORT_ALL);
+ 
+-	if (!td->is_haptic_touchpad)
+-		devm_kfree(&hdev->dev, td->haptic);
+-
+ 	return 0;
+ }
+ 
+diff --git a/drivers/hid/hid-plugin.c b/drivers/hid/hid-plugin.c
+index f93753d3ee12..b4de74e70021 100644
+--- a/drivers/hid/hid-plugin.c
++++ b/drivers/hid/hid-plugin.c
+@@ -22,6 +22,9 @@
+ #include "hid-plugin.h"
+ 
+ static const char * const hid_plugin_mod_names[NR_HID_PLUGINS] = {
++#if IS_MODULE(CONFIG_HID_HAPTIC)
++	[HID_PLUGIN_HAPTIC] = "hid-haptic",
++#endif
+ };
+ 
+ static struct hid_plugin __rcu *hid_plugins[NR_HID_PLUGINS];
 diff --git a/include/linux/hid.h b/include/linux/hid.h
-index 8d17b741638c..2444aabcb604 100644
+index 2444aabcb604..585b3336f4a7 100644
 --- a/include/linux/hid.h
 +++ b/include/linux/hid.h
-@@ -15,6 +15,7 @@
+@@ -676,6 +676,12 @@ struct hid_ll_driver;
+ enum hid_plugin_id {
+ 	HID_PLUGIN_DISABLED	= -1,
  
- 
- #include <linux/bitops.h>
-+#include <linux/build_bug.h>
- #include <linux/types.h>
- #include <linux/slab.h>
- #include <linux/list.h>
-@@ -22,6 +23,7 @@
- #include <linux/timer.h>
- #include <linux/workqueue.h>
- #include <linux/input.h>
-+#include <linux/kconfig.h>
- #include <linux/semaphore.h>
- #include <linux/mutex.h>
- #include <linux/power_supply.h>
-@@ -671,6 +673,16 @@ struct hid_battery {
- struct hid_driver;
- struct hid_ll_driver;
- 
-+enum hid_plugin_id {
-+	HID_PLUGIN_DISABLED	= -1,
-+
-+	NR_HID_PLUGINS,
-+};
-+
-+#if !IS_ENABLED(CONFIG_HID_PLUGIN_CORE)
-+static_assert(NR_HID_PLUGINS == 0);
++#if IS_ENABLED(CONFIG_HID_HAPTIC)
++	HID_PLUGIN_HAPTIC,
++#else
++#define HID_PLUGIN_HAPTIC	HID_PLUGIN_DISABLED
 +#endif
 +
- struct hid_device {
- 	const __u8 *dev_rdesc;						/* device report descriptor */
- 	const __u8 *bpf_rdesc;						/* bpf modified report descriptor, if any */
-@@ -752,6 +764,8 @@ struct hid_device {
- #ifdef CONFIG_HID_BPF
+ 	NR_HID_PLUGINS,
+ };
+ 
+@@ -765,7 +771,7 @@ struct hid_device {
  	struct hid_bpf bpf;						/* hid-bpf data */
  #endif /* CONFIG_HID_BPF */
-+
-+	struct hid_plugin_private *plugins[NR_HID_PLUGINS];
+ 
+-	struct hid_plugin_private *plugins[NR_HID_PLUGINS];
++	void *plugins[NR_HID_PLUGINS];
  };
  
  void hiddev_free(struct kref *ref);

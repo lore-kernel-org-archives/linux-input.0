@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795976407;
-	b=S5szUcz85YImS6YfcHEihE5vkWO37MkvfBQitOZ29oyHFXLXl5U8E7hMPULwm3H1t6EH
-	 0LxKTjlXeY+QGsynvoNkmce9vM+00svTcozck0yUJUq1C7oAw5XxyPQOcy6ztfC6OAouN
-	 Zx9TyYZYNAYTI1GE8MK6L+TBXOwKyuqnXGBVbASI+BfhAl7prmR75/muIsvE3ho4E/7Nm
-	 mNMY5ewckkMruyP7lyHODk5n7f/qWeLiIpbaS8QuoS/eN9Uw48dbbP7NLdwgWprmvKAcY
-	 BE6D/fMfljMHE4BvFz0/O0+B1I2mAJgMtFY2v/DLY4b0gPRyd3QbVaWyI8Os/fGx6ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976407;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=FPKOC0KK/vbekEWnPjMa9JE69RBn48wBjECrgrjDlCw=;
-	b=U6pnUtnFROWzOwQoxgKTinD640nlzroSBExDvcdcsurvFkspnEJRN/cECYFUbinRRyNH
-	 v3mN2dcYhk1MRJTXwwuZsPV8/eJ9tgxobmY6lHcWFZjIP3bWIwGFF/0DXZOD2Gpv/8Rtx
-	 j4bb+bgjPASemPv9A/B5Ij6X+u00//YL9+eUJo/1Qt09KJTKqS4e/eec93WO1WH+BR50s
-	 pQShcuFdMiaiqlgxU0RS1Ms2DhLseUzBKTaFnamVbtvjf4FOtggmU0cB52ltoS2eqL05I
-	 67vvZC/szQrR1zSguzu414So/erDjL1ltMWHhFo+MiYJ4/j0mZsSOopxv5udp9wyNsw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=NCVITKbR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795976992;
+	b=ge6vaLnCyg9YikIGFqzhI6uUhn8GawYcN8lv3wjiMyVldqfMzG1g+s0P9+8cDpf3H5v1
+	 GpypxlHlJfFHp4Fn0g5J2fMue88MpmlW6eE42i09n+h/H3m+VRSNXMq703WUbfACdmFmE
+	 KktwY/NDhLO0CHrux9R+CuCW2MKscUxYoCf15LW64hruqIWQSzBcKjeFjY/xLKelxyG/q
+	 Ae9dkVOQ4Onguw1pgCI5OGTxRt3ANNNPMnvy0/GYnI/ZOIUSBm7QnCPEU8qzj6Is7/3Ag
+	 z6LvL7RoHUGk/LdeJIf4FnOilDLjw9STXnde2L7+5sb2w7GmmP1fFUD4t7uGrs95bug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976992;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=o3c3aPvlPXJ8kMDVWvXqiByt/qrAPAXUDx9OX+uBMNY=;
+	b=i+gbAgTFuB0wrpeVFr6txGVgSkDmh+R56IKhhjZO/hAG5DiQPUmxJ+AAGv1Re/Hv5yZX
+	 eMTDe1bM9XaMkuXAlBVyTNtwKB6zk2l22Swk85fY4cZJvs7S/7H3Moz7hEfFN0lInRg7k
+	 KwqfCGPWIxgk2gY7gSQM6rAJuMdrqtixsJ5DnOfRdt3yfXnLEs7VJkWUmXQFs0nkfel6t
+	 xp23n/TVUwaGBQRRTpID3OfVDlRKetNEtmxH0Cm6QiGbXMe6xjijhZsHqhzXd9z9Jyrbe
+	 pzd1XJPsVyoDnqOFKIHbMH52w13N+ad96yRmI6G1iLjMX6krqQwu1jpvnuR98Ie/j+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIakzlxN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA05606A31C
-	for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 18:20:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FA05606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463AA606A325
+	for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 18:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=NCVITKbR
-ARC-Seal: i=1; a=rsa-sha256; t=1795976403; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=b6hkYeQ+TRT2D0ZbaNOTQozBannM3OcgmP3TklsOXLvGlRBdvh4cZffUVb43Z7eBqvbQXhUlmPZlC6vVDIbl2iGHVDMmiGwJXXG+WiabzRyiU0jiQHMwVWC/hSJVm2r7N0BWzCHNRaTYJtogvARQN9QJfIeJdcTqpqJvMmGkMBI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795976403; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=FPKOC0KK/vbekEWnPjMa9JE69RBn48wBjECrgrjDlCw=; 
-	b=g2kxBf7RI8lNiaQYr6gXDpG8zMU+3QS+E/qMuS1Hm7KToccd0bwQKF4YZo6UA/tr4B3rt0MGIhgNSqtB7fGYP/MeVyWdsnl0UXVih8QydGxjP0uJEFCFubSv2Qbp9d2NqUiAg9dJCyokW4vc9ULklG740TXmCCa12QKlJIlHTxw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=NCVITKbRmdjtLPv4dEGp+H5q/MXY2d7yA7J3zSIMc/TNZcnx/ITP88ydhiUn+eneiUzwoHwIZ0maRu2SPz89k6LPMWG0F+Ul4S4tnQNOcdb6r4LXgVT1ZpDiImZ5PvySOlBOPCVINJGEXO2nhE9ZWcxyh+haew+d1EanjOgyH1sPapsZ5xADY5kd1T1YFUfHXwk6/AssoKNFNDhWj0SuXOVqgExLEvFTLGAENcRjh5PtvzCfC3gY2+bn8nHW1xI9foCAdpqU33lcwal4fY1+KOqZ3/n2wFfFGumcXa3K/pTXC9GRHrkxOAfShxCsn3EVJUE4f2VHhXXNT/UNJToctQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=FPKOC0KK/vbekEWnPjMa9JE69RBn48wBjECrgrjDlCw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795976402234343.48049207350596;
-	Sun, 29 Nov 2026 10:20:02 -0800 (PST)
-Message-ID: <68da3f3e731d4c4d48ef4752836c90bf348e8844.camel@rong.moe>
-Subject: Re: [PATCH v5 03/13] HID: haptic, multitouch: Check haptic
- prerequisite properly
-From: Rong Zhang <i@rong.moe>
-To: sashiko-reviews@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIakzlxN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A09D1F000C1;
+	Sun, 29 Nov 2026 18:29:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795976991;
+	bh=o3c3aPvlPXJ8kMDVWvXqiByt/qrAPAXUDx9OX+uBMNY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZIakzlxNOF9J89ph0C+8o/MsARIGILPyRhLWv/d0wj1uCjE7+KvjI6OwaADbg/Klk
+	 HFWkykbNDEPQp6c+g3XdtQQIH1jb1CWt0SJ/21XgSituMckIQSwYqe9VocaJEQZ01s
+	 SkIVw/qxvlmeyF3KGHoRRZXhT4yROiYAVTZLtSp/+iMRsbCOTFVqmzVwVwsAlOkUa+
+	 e/2/x4reLbFRE3m62wj/XG7F+7mcE4EDi6LlWTrraYYsjjgPj8jobjXMaIlRbZKC8A
+	 0yJkrJNE6qx21/PLMujkLA+r1rKsXnqdZ9tLGLd0OzK/hdg8qIY7lmbIfgJNevdpTR
+	 pXzKQwVneHycQ==
+Message-ID: <sashiko-outbox-239912@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 10/13] HID: haptic: Decouple from hid-multitouch and
+ support other devices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rong Zhang" <i@rong.moe>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <6154c6be928a0af6c39cad363f933549dd6c15c0.camel@rong.moe>
+In-Reply-To: <20261130-hid-haptic-kmod-v5-10-4903f73d8cac@rong.moe>
 References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
-		 <20261130-hid-haptic-kmod-v5-3-4903f73d8cac@rong.moe>
-		 <sashiko-outbox-239880@kernel.org>
-	 <6154c6be928a0af6c39cad363f933549dd6c15c0.camel@rong.moe>
-Content-Type: text/plain; charset="UTF-8"
+ <20261130-hid-haptic-kmod-v5-10-4903f73d8cac@rong.moe>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 02:19:45 +0800
+Date: Sun, 29 Nov 2026 18:29:51 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,110 +60,154 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Evolution 3.62.1-4 
-X-ZohoMailClient: External
 
-Hi All,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] HID: haptic: hid_haptic_check_prerequisites() attaches FF to
+  unpopulated input
+- [Medium] HID: haptic: broken stylus matching on composite
+  hid-multitouch devices
+--
 
-On Mon, 2026-11-30 at 02:14 +0800, Rong Zhang wrote:
-> Hi All,
->=20
-> On Sun, 2026-11-29 at 18:10 +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] HID: multitouch: inverted guard in mt_input_configured() skips
-> >   haptic init
-> > --
-> >=20
-> > commit 9de6cdc8393811c21adee3b9cba77ef4b2490c87
-> > Author: Rong Zhang <i@rong.moe>
-> >=20
-> > HID: haptic, multitouch: Check haptic prerequisite properly
-> >=20
-> > This commit tightens haptic touchpad prerequisite checks by validating =
-that
-> > all HID_DG_TIPPRESSURE usages share matching force units and annotation=
-s on a
-> > single HID_DG_TOUCHPAD input device, and gates runtime haptic calls on =
-the
-> > matched input device.
-> >=20
-> > > diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouc=
-h.c
-> > > index f63d6f6550bd8..e017eff9b784f 100644
-> > > --- a/drivers/hid/hid-multitouch.c
-> > > +++ b/drivers/hid/hid-multitouch.c
-> > [ ... ]
-> > > @@ -1954,14 +1954,8 @@ static int mt_input_configured(struct hid_devi=
-ce *hdev, struct hid_input *hi)
-> > >  =09struct hid_report *report;
-> > >  =09int ret;
-> > > =20
-> > > -=09if (td->is_haptic_touchpad && (td->mtclass.name =3D=3D MT_CLS_WIN=
-_8 ||
-> > > -=09    td->mtclass.name =3D=3D MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
-> > > -=09    td->mtclass.name =3D=3D MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE)) =
-{
-> > > -=09=09if (hid_haptic_input_configured(hdev, td->haptic, hi) =3D=3D 0=
-)
-> > > -=09=09=09td->is_haptic_touchpad =3D false;
-> > > -=09} else {
-> > > -=09=09td->is_haptic_touchpad =3D false;
-> > > -=09}
-> > > +=09if (!td->is_haptic_touchpad)
-> > > +=09=09td->is_haptic_touchpad =3D !hid_haptic_input_configured(hdev, =
-td->haptic, hi);
-> >=20
-> > [Severity: High]
-> > Does the !td->is_haptic_touchpad check invert the condition and prevent
-> > hid_haptic_input_configured() from initializing haptic touchpads?
->=20
-> Whoops, missed this when I was restoring is_haptic_touchpad in the code
-> path below. I will fix it in the next revision.
+commit 5e7c8d80793026eea1a44d7350febde68e4e4d18
+Author: Rong Zhang <i@rong.moe>
 
-Err, I meant "above". I must be too tired...
+HID: haptic: Decouple from hid-multitouch and support other devices
 
-Sorry for the confusion,
-Rong
+This commit allows hid-haptic to fall back to selecting an input device
+based on collection type or multi-input quirks when the HID driver has
+not chosen one, enabling haptic support on devices other than multitouch
+touchpads.
 
->=20
-> Thanks,
-> Rong
->=20
-> >=20
-> > During input mapping, mt_touch_input_mapping() already sets
-> > td->is_haptic_touchpad from hid_haptic_check_pressure_unit():
-> >=20
-> > drivers/hid/hid-multitouch.c:mt_touch_input_mapping() {
-> >     ...
-> > =09=09case HID_DG_TIPPRESSURE:
-> > =09=09=09set_abs(hi->input, ABS_MT_PRESSURE, field,
-> > =09=09=09=09cls->sn_pressure);
-> > =09=09=09td->is_haptic_touchpad =3D
-> > =09=09=09=09hid_haptic_check_pressure_unit(td->haptic,
-> > =09=09=09=09=09=09=09       hi, field);
-> >     ...
-> > }
-> >=20
-> > When hid_haptic_check_pressure_unit() succeeds and caches haptic->input=
-_dev,
-> > td->is_haptic_touchpad is already true on entry to mt_input_configured(=
-), so
-> > hid_haptic_input_configured() and hid_haptic_init() are skipped.  Conve=
-rsely,
-> > when td->is_haptic_touchpad is false on entry, haptic->input_dev is NUL=
-L or
-> > ERR_PTR(-EPROTO), so hid_haptic_check_prerequisites() fails and
-> > hid_haptic_init() is unreachable.  In addition, non-haptic touchpads th=
-at
-> > report HID_DG_TIPPRESSURE in grams or newtons without haptic trigger re=
-ports
-> > are never cleared by hid_haptic_check_prerequisites(), leaving
-> > td->is_haptic_touchpad true on an uninitialized haptic device.
-> >=20
-> > This call is later removed in commit "HID: haptic: Convert to a loadabl=
-e
-> > plugin module", but it breaks haptic initialization at this point in th=
-e
-> > series and in stable backports of this commit.
+Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline_0=
+.pdf [1]
+Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
+uidelines/input-haptics-implementation-guide [2]
+Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
+uidelines/haptic-pen-implementation-guide [3]
+
+> diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+> index 84b35ec8365a3..eab7bbaaf504a 100644
+> --- a/drivers/hid/hid-haptic.c
+> +++ b/drivers/hid/hid-haptic.c
+> @@ -566,19 +566,55 @@ static int hid_haptic_init(struct hid_device *hdev,=
+ struct hid_haptic_device *ha
+>  static int hid_haptic_check_prerequisites(struct hid_device *hdev,
+>  					  struct hid_haptic_device *haptic, struct hid_input *hi)
+>  {
+> +	struct hid_report *report;
+> +
+>  	if (!haptic->waveform_list_report || !haptic->duration_list_report ||
+>  	    !haptic->manual_trigger_report)
+>  		return -ENOENT;
+> =20
+> -	if (IS_ERR_OR_NULL(haptic->input_dev))
+> -		return PTR_ERR(haptic->input_dev) ?: -EXDEV;
+> -
+>  	/* Check the prerequisites only. */
+>  	if (!hi)
+>  		return 1;
+> =20
+> -	if (haptic->input_dev =3D=3D hi->input)
+> -		return 0;
+> +	/*
+> +	 * Honor the HID driver's choice.
+> +	 *
+> +	 * If the driver didn't choose an input device or failed its
+> +	 * prerequisites check, initialize the haptic device without the
+> +	 * integration with the driver.
+> +	 */
+> +	if (IS_ERR_OR_NULL(haptic->input_dev))
+> +		haptic->input_dev =3D NULL;
+> +	else
+> +		return haptic->input_dev !=3D hi->input;
+> +
+> +	/*
+> +	 * A Simple Haptic Controller may be either a Collection Application
+> +	 * (CA) or a Collection Logical (CL):
+> +	 *
+> +	 * A CA is a dedicated HID application, i.e., not associated with other
+> +	 * HID applications. Choose the first HID input device to attach the FF
+> +	 * device, as other FF drivers do. Haptic Mouse usually falls into this
+> +	 * category.
+> +	 *
+> +	 * A CL is contained within another HID application. The HID input
+> +	 * device handling the manual trigger report must be the one handling
+> +	 * the associated HID application. Haptic Touchpad and Stylus usually
+> +	 * fall into this category.
+> +	 *
+> +	 * When HID_QUIRK_MULTI_INPUT is set, the quirky collection hierarchy
+> +	 * makes no sense anyway, so the first input device is chosen instead.
+> +	 */
+> +	if (haptic->manual_trigger_report->application =3D=3D HID_HP_SIMPLECONT=
+ROLLER ||
+> +	    hdev->quirks & HID_QUIRK_MULTI_INPUT) {
+> +		if (list_is_first(&hi->list, &hdev->inputs))
+> +			return 0;
+
+[Severity: High]
+Can this attach the force-feedback device to an unpopulated hid_input?
+
+In hidinput_connect(), hid_haptic_input_configured() runs before
+hidinput_has_been_populated() removes and frees empty hid_input entries
+from hdev->inputs:
+
+drivers/hid/hid-input.c:hidinput_connect() {
+    ...
+		if (haptic_ff)
+			haptic_ff =3D hid_haptic_input_configured(hid, hidinput) >=3D 0;
+
+		if (!hidinput_has_been_populated(hidinput)) {
+			/* no need to register an input device not populated */
+			hidinput_cleanup_hidinput(hid, hidinput);
+			continue;
+		}
+    ...
+}
+
+If the first hid_input in hdev->inputs has no mapped input usages (such
+as an unmapped vendor collection or battery report), matching it here
+causes hid_haptic_init() to set EV_FF and FF_HAPTIC on hi->input.
+hidinput_has_been_populated() then sees EV_FF set and registers an empty,
+EV_FF-only input device while leaving the actual input device without
+haptic support.  Checking hidinput_has_been_populated(hi) before running
+hid_haptic_input_configured() (or inside hid_haptic_check_prerequisites())
+would avoid selecting unpopulated hid_input instances.
+
+> +	} else {
+> +		list_for_each_entry(report, &hi->reports, hidinput_list) {
+> +			if (report =3D=3D haptic->manual_trigger_report)
+> +				return 0;
+> +		}
+> +	}
+
+[Severity: Medium]
+Does matching hi->reports against haptic->manual_trigger_report work for a
+haptic stylus on a composite hid-multitouch device?
+
+On composite touchscreen and pen devices bound to hid-multitouch
+(HID_QUIRK_INPUT_PER_APP with maxapplication > 1), the pen top-level
+collection has application HID_DG_PEN, while its stylus input fields have
+physical usage HID_DG_STYLUS.  When hidinput_connect() processes
+HID_INPUT_REPORT first, mt_input_mapping() changes hi->application on the
+pen hid_input from HID_DG_PEN to HID_DG_STYLUS:
+
+drivers/hid/hid-multitouch.c:mt_input_mapping() {
+    ...
+	if (field->physical =3D=3D HID_DG_STYLUS)
+		hi->application =3D HID_DG_STYLUS;
+    ...
+}
+
+When hidinput_connect() then processes HID_OUTPUT_REPORT,
+manual_trigger_report still has report->application =3D=3D HID_DG_PEN, so
+hidinput_match_application() does not match the stylus hid_input (now
+HID_DG_STYLUS) and instead allocates a second, unpopulated hid_input for
+manual_trigger_report.  Searching hi->reports here then matches that
+second hid_input rather than the stylus hid_input, registering a separate
+EV_FF-only input device and leaving the stylus input device without haptic
+support.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-hid-haptic=
+-kmod-v5-0-4903f73d8cac@rong.moe?part=3D10

@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795975138;
-	b=cgdMyA2+VAB5Chw0n4wK/yKDpLVQ+4ZapyS1WTQuYiatJR1V66txcO9qoxXMFR01jF32
-	 nmvJn+N69K9FIjrkfOhfhQ4X7xUeqLGNihThiYwLnvSRgbCktmIC0IFAv/7lEpeO5QM12
-	 CCLpKMmBFi20Rfwd/E+60Ixl1QUe1I1qxZi/djhZ1dKz18deDwybHEjwg+hGFPJEMBihR
-	 SILuCYuzbbbCYUa78902oMK3LDFAWI10FI0dUNLYjfsFkf6fNHrJqIWJ47OhcVSHFajQp
-	 TN2unupxBBryLKjYAb+pdwx83o5Fsa3I3TWS3Ob5yYJfkkD6eVVlylpFyOJAE8rVlug==
+	t=1795975169;
+	b=3lu22C2035R9RguA5Gf4nvXPEQ5TSYPSCiyelg1hz6mgzWZQF+WtvEyRnuvWia46CToq
+	 rvqOq4cuJ6lKx8X9IXuV+PUuPTIfKCrDlRaaoiabXGxHKRhHaauYEBacWsHExRlcOaZdt
+	 5p3WNt6t45IrqEoyWZh/v9dHGOH2nVpFYoHDAL3MKdjEHRYeWJcxC2SrYGWtR4dz0lrrv
+	 nGRVHH6ovZSA4rXxJrSGmM3p/AGUP6ZVMOHe5WUxnRIzQV/VCAPYe44fOjvvqZgyaHyJ3
+	 xVqux5QPlIQWrJ15FUf4VuNQ6bVc8xgrdgJhUfg/G444eS7saeLcp6u4liPQINfww2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975169;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=K+fp0OnNHTJfuZ4KN9sDkhq0wpmUN24HK/Vei6UBwf0=;
-	b=bPe+TUA/0j2OBMCAwktvNd6rCu/AoL/tHFUwb25/VrML/zK9kJhXIGtX+mJWhnbijK8e
-	 QS2drCDiXST8L/BxoI7CfIcdx/upK75mFcaSwVZeM9AvJN4LN/gxeZw1OF7gnkP5xRnYn
-	 rUPEeagLyLbIpyeIN1+wUxIBymKybbgoiy3MV36wPpWibcK2JuRAa7iA/666w2d/ISVI3
-	 DSx5Wlmc0f6bUr51crYae9RCaScmUKfG33CPD9G5ffLnuTzFi8a5i5HPblEonE7cRZbu1
-	 TqkSoGRzU6UNE9CWa5FW2SPZB+v5o/tZ1uF4c1I42x9bOAdF7Y8hz/xdlgxje5dQBEg==
+	bh=Id1ra84Ya8Mawfpg77whJ9k8C0oZnJrYLkU/24+6UvY=;
+	b=ZBOU8hpsUrN1dSMk0Q9YNajezYLuFIpb9zRgp05mlofSzg2cnJdHs14HOiMueYnNJ/HT
+	 WK4cdn/gS7OCFclF6kdbCGLtCOCIbF46K3P64eLZiENzmUsuoc2u2mtuLx89yeq5Mliuu
+	 15KjSV7QQebVIJoPl9X9AjrCGxFkO5XQow7JTs87+PDzcOVOFAkcm/WpCmH9MffLhOUvv
+	 VjhmiBlFi4L6Kro2lre/sIWF3H7jbSb5i+NKlP/B+wAmuIn6KZ6yAUiYV/w45IB9mjXux
+	 7kocm4P3G4Zs5KVWoxIoLtF5p+8GmwSGb20HaiQVNVR3wrLvPzSQ9EyGjELonE5AmEw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=IprIDqqn;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fiIHBb+j;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
 Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA147606A6A5;
-	Sun, 29 Nov 2026 17:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA147606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE9E606A687;
+	Sun, 29 Nov 2026 17:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE9E606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=IprIDqqn
-ARC-Seal: i=1; a=rsa-sha256; t=1795974898; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fiIHBb+j
+ARC-Seal: i=1; a=rsa-sha256; t=1795974902; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=WlkcFf+j2r9n+YrMKYKroNWF8+Ov1utFnJrVD/stOBDKmqJPwgaTu9CSgu5EBDSCQqP/wqr+afyKX0VeHsoums0BMD27pij7dkiYv3P/oU1l3wyWmFQAr+Tjgy+85RLDbckdkKTHrcUCjJfJT4S4I4at1087iqlYTjBMH/bFSMs=
+	b=fnojzteP/eI6zCw2pvqfX0R531zXJvd+T/4HgO8CkNy4oErX8js9+oOhUivDMVeo4La0BvEvzoxHQC4U0EKuZs8Pl56oQjpwynI55Qkxoca5GG/3ila+zab8u7H+vGeDQ3oR75/d6WQDTTInA8lcgNvV/V55d7daeEDjiLsQo5k=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795974898; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=K+fp0OnNHTJfuZ4KN9sDkhq0wpmUN24HK/Vei6UBwf0=; 
-	b=cKmGm3n9zsMTK3LvGtpX/eXFqTYHDjuY/P96WUffeZcwepWF/MB4BipKYYPthDZcF5FVv8HWnV41NQaSiHyc34s12FwV9SA8CCGpgU1X2a27DM7Cco70SNnaZDdRzulmLQCSfUUrVucAly7Hkpc8fLIYvJTlsGKSwVH/3aEvyqQ=
+	t=1795974902; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Id1ra84Ya8Mawfpg77whJ9k8C0oZnJrYLkU/24+6UvY=; 
+	b=D7i3iVuE1KzOf9yONudAW7JwPJEn0Lw01u5XyM3yqRJyYncy6kNMPU5UHrD8TU9oD/JHq89OK4jhIWOavUHgbC09ahy882Z7GvJfjQaiiIcMDn5vT48mPlrb5DcJypricWIlXFSCdGTa2PAuFv1gzJil6LbycMt8DbkCN/po99Q=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=IprIDqqn7gjy2nJEiVyQ0Ffj3GoL7Mm9CL+hVvgdeWgcxhawdlW6WBVhlMcdFy45Fh0Rg+w1CF7aMPnjQdXOIyffngUSse44YR4JBuBZxsf4zYNH+BAE0lrUYc6FB3yuhz8bE67ncQfEbQHxud3+y4AA1MzrS92NlkRLM2ldXGKAC3Fr8w86KYkRVfRiM6EjAqhuUjsCC221WGbALaahUcdAv6xqedpzKkr6TDrN6ejfuU5OvEjjf858Am8MDLs0jY9Q3oC73+YhhFEBROQ4Vs+iJZOGWfRQkQTleHUlTeKYIsLWhUpPpURMDx+9+Xg4lQVvQVEpf5iQTDaIqDFXWw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=K+fp0OnNHTJfuZ4KN9sDkhq0wpmUN24HK/Vei6UBwf0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795974897096147.93627008311523;
-	Sun, 29 Nov 2026 09:54:57 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=fiIHBb+jQi8eZ3Du+Zs1UCl3XnO8IhOLr5ScocD95gJVkc+dpuPX4qRPLt5u+swuk7BYEtN/z0j5wCc00eC8XcDNReWiDWXrvEVtZSfkbxbudk3RBrap4rqoAxuL+vece1ymKvSDA4FaYAEC6z3CX3z4zPB1JQEN6PWJyUztFXlX68hPedk0XAbkj3CNoViUcNaEbitJBjfXmwVRKnPvdiWuKGngOo+hi3pgcBA/QDpClgIZ/QIMlNgN9b7Nyst4jIIjaeZEGpmToD+XowermPOnm3dpWvfpQ6PAt5FxUz7JwGmtvNthAqOemSa9o9wpBzO1WyejqYFNyWIkBiD+sg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Id1ra84Ya8Mawfpg77whJ9k8C0oZnJrYLkU/24+6UvY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1795974899661126.53400591581146;
+	Sun, 29 Nov 2026 09:54:59 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Mon, 30 Nov 2026 01:52:36 +0800
-Subject: [PATCH v5 12/13] HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to
- disable retriggering
+Date: Mon, 30 Nov 2026 01:52:37 +0800
+Subject: [PATCH v5 13/13] HID: haptic: Add quirk flag for Logitech MX
+ Master 4
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-hid-haptic-kmod-v5-12-4903f73d8cac@rong.moe>
+Message-Id: <20261130-hid-haptic-kmod-v5-13-4903f73d8cac@rong.moe>
 References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
 In-Reply-To: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
@@ -73,58 +73,46 @@ Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.17-dev-ce4c1
 X-ZohoMailClient: External
 
-Some devices do not support retriggering. If the relevant fields are
-set, they do not trigger at all, as if no FF effect is played.
+The Logitech MX Master 4 is a mouse with haptic feedback. Its report
+descriptor mimics the example in [1], and thus declares Repeat Count and
+Retrigger Period usages.
 
-Add a new quirk flag HID_HAPTIC_QUIRK_NO_RETRIGGER to zero the relevant
-fields before filling the effect buf, so that faulty devices is always
-triggered normally.
+However, its retriggering functionality is completely broken. When
+filling Repeat Count with a non-zero value, it simply ignores the report
+and plays nothing.
 
+Add HID_HAPTIC_QUIRK_NO_RETRIGGER for Logitech MX Master 4 to prevent
+the said field from breaking the FF device.
+
+Note that the Logitech Bolt receiver is also matched, as no other
+Logitech device supports HID haptic.
+
+Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/input-haptics-implementation-guide [1]
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
- drivers/hid/hid-haptic.c | 8 ++++++++
- drivers/hid/hid-haptic.h | 2 ++
- 2 files changed, 10 insertions(+)
+ drivers/hid/hid-haptic.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index 1c314c273316..a8762799249c 100644
+index a8762799249c..9f2eb9caa9b6 100644
 --- a/drivers/hid/hid-haptic.c
 +++ b/drivers/hid/hid-haptic.c
-@@ -27,6 +27,9 @@ static u32 hid_haptic_match_quirks(struct hid_device *hdev)
+@@ -15,8 +15,15 @@
+ #include <linux/types.h>
  
- 	quirks = id ? id->driver_data : 0;
+ #include "hid-haptic.h"
++#include "hid-ids.h"
  
-+	if (quirks & HID_HAPTIC_QUIRK_NO_RETRIGGER)
-+		hid_notice(hdev, "Device does not support retriggering\n");
-+
- 	return quirks;
- }
+ static const struct hid_device_id hid_haptic_quirks[] = {
++	/* Logitech MX Master 4 over Logitech Bolt receiver */
++	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_BOLT_RECEIVER),
++		.driver_data = HID_HAPTIC_QUIRK_NO_RETRIGGER },
++	/* Logitech MX Master 4 over Bluetooth */
++	{ HID_BLUETOOTH_DEVICE(USB_VENDOR_ID_LOGITECH, 0xb042),
++		.driver_data = HID_HAPTIC_QUIRK_NO_RETRIGGER },
+ 	{ }
+ };
  
-@@ -286,6 +289,11 @@ static int hid_haptic_upload_effect(struct input_dev *dev, struct ff_effect *eff
- 	if (ordinal < 1)
- 		return -EINVAL;
- 
-+	if (haptic->quirks & HID_HAPTIC_QUIRK_NO_RETRIGGER) {
-+		effect->u.haptic.repeat_count = 0;
-+		effect->u.haptic.retrigger_period = 0;
-+	}
-+
- 	/* Fill the buffer for the effect id */
- 	fill_effect_buf(haptic, &effect->u.haptic, &haptic->effect[effect->id],
- 			ordinal);
-diff --git a/drivers/hid/hid-haptic.h b/drivers/hid/hid-haptic.h
-index 350948ae6866..cc6d8e2e5e71 100644
---- a/drivers/hid/hid-haptic.h
-+++ b/drivers/hid/hid-haptic.h
-@@ -19,6 +19,8 @@
- #define HID_HAPTIC_MODE_DEVICE 0
- #define HID_HAPTIC_MODE_HOST 1
- 
-+#define HID_HAPTIC_QUIRK_NO_RETRIGGER	BIT(0)
-+
- struct hid_haptic_effect {
- 	u8 *report_buf;
- 	struct input_dev *input_dev;
 
 -- 
 2.55.0

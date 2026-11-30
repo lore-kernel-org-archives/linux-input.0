@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035108;
-	b=3o6vAVIymxhdAZgaxsQQAvDkimjloPaakk0zAbkhx+sISV4xyWiXn7TcK9JRvIAK45pV
-	 8Q1fF2fvCVIxFBVt2jKQt0ckojRUpQcXhwuWeTOXCKDFQmRrIHSDOe1A8PZJxdCWiuPyi
-	 o9n8IT8NUaeseg3nL2OmHfPONPlZSwMRoIOLqF04YLVwbitV/8QhVZWC43zdakGALa4SM
-	 wrPlmZ9I+9voyPdc7aKrfzvPENgGG3kV22u3cejJGA3Spr/UdrEkxdZgBdeAMelolK9qk
-	 m3i+ijpaytmVav0Lp6O7PqGNVSJULB0ZjSIBrp2F6DK1vRuFOo5addBKm3wqi/NWsSA==
+	t=1796036695;
+	b=nOnWwErFlxhhE6BPNQTNElSxCzK7EH507NQ4laQzYzRHC2kd/VIn8hHqmYs0PEt4hNSE
+	 mTkzdoVVaJaCSTK+MwuFI8rWYKlkN9f/hkHYnxmZJSa2mDFgx2bQTfGLzlgvl0mQm2BiD
+	 ZQeJO3CUpCq++wCcehmO09dGD3VhIwVpi5Cz3EYY6BOt+agzWcKsbu1WwIsrxt4o5mSrU
+	 L/ryXwKdv37LOSKJp+7/DduqPGxZ0hvh0ogYRIcPQbBGNUl6U1vegwmpJDwmRydGxfi96
+	 lHEskkK2lafPfbJ1MduEF8/xuPL3/BtwrS1pe+Pc5IXIZlTrEgx0eKbCPs6btwpAvyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035108;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=URdWf9lMux4nHBAr+YjhfDEeRmLRy7IUPGcUCfynUYM=;
-	b=vE77LWVTyuEyw64p/Yjg2jrLa23ZW3CcJ6ujZh5BuPInIXtXIAV4Hurwdus2zsk2wFNl
-	 /NVqTIIXc2FpWTGeBZkKuSB0iZztZKxlBTFxSh6UqWE0sxSfznhaAfGa6tTfUcN1eDmY8
-	 HmO2KoLzworuQYlIiXeMUwLxaak8haKE+1561xMrzM4ZmpJtPGPsRA6GGeouQ4j1PlarI
-	 I7zHUIqVelPM00+aSkUru5y0YpWkcKfxDhCzZgCkE6K+UdOoIIJ1LwnWUOlchtqM1Kswi
-	 28vCwMu/2BCI3Sz4n7D89kfNMlLv1NBLIecPDxU0F8KjF0YKs9EdOelJBNWJW5RuurQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036695;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=xj0Hbe2958rOL1p0JREuHQnY5ImBgHJ7HM9kMUfJGa8=;
+	b=43MMYLgRTwC9dN65mRzCeg7ZpNDAf0PVBGIJcxfVjQgJ3oWwNvNG+UGD79YJeKjxJFJZ
+	 R7SKyZklsGqCiozXY3t0Kd5c4AmixGljoJt/m1JsWpki2aY8s2Wv1qqELXiv8ZkwJ0jy6
+	 oFYFS4CvdpUNux4QWWVdnm0auBAhrC3OsriRnWPma6OXPj3LPN0vH5/90+miYydettaL1
+	 bZPSqtq9n0iXKqiIeoA4fjBxScBnfYlz8LDmQEJeQ1atr2VXelH5SBy53PmlzFLhdtJbg
+	 PkpBpAhJjjvWZk4ZQAZjXKQx1s/KJbOeGukxN06wMLUQc7pWtNdFikkKPEZRAACBr5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=minlexx.ru;
-	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b="bRhq/dg7";
-	arc=none smtp.remote-ip=31.31.198.150
-Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyvBeYKI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D71D606A31C;
-	Mon, 30 Nov 2026 10:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D71D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63332606A325;
+	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=bRhq/dg7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
-	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=URdWf9lMux4nHBAr+YjhfDEeRmLRy7IUPGcUCfynUYM=; b=bRhq/dg79h7yAGElJaBEVyAKyd
-	lm9DlnBHXcHN6LheOO8SSRMSXG6Y3Ewj4PhVc8nTOu34RW/lViofUa1VaICjBgPRO5nWf20gM6QuI
-	AhzeVkBoLhbaPR9PYMlNj04l+9q4/ADKMr9pNlPnuikyOo2hPsIyOWUS8ynEEEul0Tw4=;
-Received: 
-	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xXym9-00000008aJe-0E4f;
-	Mon, 30 Nov 2026 13:38:26 +0300
-Message-ID: <3cabda58-7fdc-49c8-9d5a-cdbb43663f44@minlexx.ru>
-Date: Mon, 30 Nov 2026 13:38:24 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyvBeYKI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94AF21F00897;
+	Mon, 30 Nov 2026 11:04:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036694;
+	bh=xj0Hbe2958rOL1p0JREuHQnY5ImBgHJ7HM9kMUfJGa8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=DyvBeYKIOfHbXuv3V/PdGCfLsijZowvfWJ91OBX+pCAGUkFJFYGaP/L50mBJrlMLY
+	 r9Omfohf8+nT7ix5iq5L1mxIF2F1s/BV3y7iATSNABtHeH+I/Qf7kw9GFDvHNzlsF7
+	 Eqbb7xs6FvMFzooz3/Fs4L11WtN8urSDKHEOReIJk9FDCZTLH8WJbJmn6VoYM5aT83
+	 XQSfZ1dZmE43Y2EWlG0LIhvUm5XHLHLotYDqznLRGnf20+fGUtN1GigFrfXT61eQ9H
+	 4Fnbg/zmMx2weW/f20hSwo5sN4IwCJ25AxzE3g2AqweZl0T6E2ug2Gvxn+FDZ8FAEQ
+	 UQdeg8We+JTnw==
+From: Benjamin Tissoires <bentiss@kernel.org>
+To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Jingyuan Liang <jingyliang@chromium.org>
+Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
+ linux-trace-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, daleyo@gmail.com, 
+ Jarrett Schultz <jaschultz@microsoft.com>, 
+ Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
+In-Reply-To: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
+References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
+Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
+Message-Id: <179603667800.328104.9375209355503748002.b4-ty@b4>
+Date: Mon, 30 Nov 2026 12:04:38 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,101 +69,54 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 9/9] arm64: dts: qcom: sdm660-xiaomi-lavender: Enable
- haptics
-To: david@ixit.cz, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: David Collins <david.collins@oss.qualcomm.com>,
- Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
- Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
- Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- phone-devel@vger.kernel.org
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-9-a64ecd72d3bb@ixit.cz>
-Content-Language: en-US
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-9-a64ecd72d3bb@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036690; l=1863;
+ i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
+ bh=Y5vXtWqm2V6y7EBoRXlwujyhyiFJw+gJam6grhL7h00=;
+ b=L0jRqtSZUHSGBNPGJG76VYrKPAiofgmxBYL+0Y7IyxvKXLbXWXaE6Ebao+24wA0QzRL9e9wCp
+ DErB8sBr/bWAjGeNn6rMtsJMp2fig0yCbISR7hxWMkE4w9f0gKABBr6
+X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
+ pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
 
-On 11/30/26 03:13, David Heidelberg via B4 Relay wrote:
-> From: David Heidelberg <david@ixit.cz>
+On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
+> Add spi-hid transport driver
 > 
-> The Xiaomi Redmi Note 7 (lavender) uses an ERM vibrator driven by the
-> PM660 haptics module with up to 3132 mV (the vendor's 3200 mV rounded
-> down to the 116 mV step of VMAX) in direct mode and a 6665 us sample play
-> rate (the vendor's 6667 us rounded down to the 5 us step of RATE_CFG).
+> This series picks up the spi-hid driver work originally started by
+> Microsoft. The patch breakdown has been modified and the implementation
+> has been refactored to address upstream feedback and testing issues. We
+> are submitting this as a new series while keeping the original sign-off
+> chain to reflect the history.
 > 
-> The downstream lavender-base.dtsi also sets qcom,lra-resonance-sig-shape,
-> which the vendor qti-haptics driver ignores for ERM actuators.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
->   arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts | 11 +++++++++++
->   1 file changed, 11 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts b/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts
-> index a9926ad6c6f9f..81d1289c98642 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts
-> +++ b/arch/arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts
-> @@ -6,16 +6,17 @@
->   
->   /dts-v1/;
->   
->   #include "sdm660.dtsi"
->   #include "pm660.dtsi"
->   #include "pm660l.dtsi"
->   #include <dt-bindings/input/input.h>
->   #include <dt-bindings/input/gpio-keys.h>
-> +#include <dt-bindings/input/qcom,haptics.h>
->   
->   / {
->   	model = "Xiaomi Redmi Note 7";
->   	compatible = "xiaomi,lavender", "qcom,sdm660";
->   	chassis-type = "handset";
->   
->   	aliases {
->   		serial0 = &blsp1_uart2;
-> @@ -88,16 +89,26 @@ extcon_usb: extcon-usb {
->   		id-gpios = <&tlmm 58 GPIO_ACTIVE_HIGH>;
->   	};
->   };
->   
->   &blsp1_uart2 {
->   	status = "okay";
->   };
->   
-> +&pm660_haptics {
-> +	qcom,actuator-type = <QCOM_HAPTICS_ACTUATOR_ERM>;
-> +	qcom,vmax-microvolt = <3132000>;
-> +	qcom,play-mode = <QCOM_HAPTICS_PLAY_MODE_DIRECT>;
-> +	qcom,play-rate-us = <6665>;
-> +	qcom,brake-pattern = <0x3 0x3 0x0 0x0>;
-> +
-> +	status = "okay";
-> +};
-> +
->   &pon_pwrkey {
->   	status = "okay";
->   };
->   
->   &pon_resin {
->   	status = "okay";
->   
->   	linux,code = <KEY_VOLUMEDOWN>;
-> 
+> [...]
 
-It vibrates! Thanks.
+Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
 
-Tested-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+[01/11] Documentation: Correction in HID output_report callback description.
+        https://git.kernel.org/hid/hid/c/13e66e46f131
+[02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
+        https://git.kernel.org/hid/hid/c/5650fa1193f2
+[03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
+        https://git.kernel.org/hid/hid/c/228adae75caa
+[04/11] HID: spi-hid: add spi-hid driver HID layer
+        https://git.kernel.org/hid/hid/c/198270c33dc0
+[05/11] HID: spi-hid: add HID SPI protocol implementation
+        https://git.kernel.org/hid/hid/c/bfa737d083ac
+[06/11] HID: spi-hid: add spi_hid traces
+        https://git.kernel.org/hid/hid/c/10e0ca21496a
+[07/11] HID: spi-hid: add ACPI support for HID over SPI
+        https://git.kernel.org/hid/hid/c/53a73eb282b9
+[08/11] dt-bindings: input: Document hid-over-spi DT schema
+        https://git.kernel.org/hid/hid/c/373cb0928cbe
+[09/11] HID: spi-hid: add device tree support for HID over SPI
+        https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
+[10/11] HID: spi-hid: add power management implementation
+        https://git.kernel.org/hid/hid/c/547efcd26b57
+[11/11] HID: spi-hid: add panel follower support
+        https://git.kernel.org/hid/hid/c/b0515d0016cb
 
---
-Regards,
-Alexey Minnekhanov
+Cheers,
+-- 
+Benjamin Tissoires <bentiss@kernel.org>
+

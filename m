@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008807;
-	b=c0VC8sp8FljUUelIPlJ54nm0s2xPaDZQfUiW1PE02yrunrSbHMHJMU3xwebM719vcsnZ
-	 cZX2sfq2c5Bg7JfaNsPILaK0auzZ026PFp0sVuxe+S9L/NsQZQzDHiKUJ+dvby8Rlq6jX
-	 iRa0nxnftaQT4pAsef7/Ltr3d0p4YnaY7x7k86gh+BPT0kGL5nmeQIHYct77pAYpY8Vga
-	 +65paYAhwwJB/D7lscGLBpECL6spYnVYIaVlGRE3jecMKkbuXli4jzcEavjlEbvcoaCSW
-	 1DS26XeKLplxbAote7Hh23AnuZlcWkNvwDYdPReNLWK0YfEi85tPplTfcVI2wPvzp8g==
+	t=1796011984;
+	b=cTgEiXWM7Wkh67lxLX7C+z6AROkHXm5Ggc/CmYIh2C2jgQwo/ZGSu2a4plCkbIzgiRiX
+	 zA26JWwuaam3NJIBxFQnkhDBN5jCpug1aSr1/9/i90SKO0zI3Qyk3sHzvTsgJk1EfP/Om
+	 lExGj+3KsgHbyxJgjGoP+urb+U0sZyKBcz77ZZadXWAARuHqNLZvpQI4dv6rKznoZIOzK
+	 PFAGE7MwEWX0sP0IeFBXI/LhntDsqQ5XtmHVdogesg0z9Hls5wUWtZ+0Fzo2g3jSsUQu1
+	 f6ElnXVyiFJklPt3FTVulocH2c/IKQdQ6Pfh9u+3BXjn6UgNYqniFhvljqiYKRXFN/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008807;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BV6bzo8hfQnHIPYwAPx17eoOMsnL3FBjRNmehfPrrFo=;
-	b=bjQdbbqQlApcl5AIAfRlUiaXcFTd0GTD3OT4iP2t4PCzPzn2/DJT9QWQHnN01N7icI1o
-	 yrpnDyglJqTZWAA0CUy0nNhA5NHgVZx1nywG4FgKLukA6Jx0LEVq6Anx3R2hPyBoJHonv
-	 U1LcBoeqz3TQ5+Ftvi8ZpKqqHHiUaFzYK2kWYb/0yxwtBbBFJw7BUNjSfec9WRNRuY2g1
-	 V4oEyP73D/gIEuspPX3cK5/nk/pkZq+fQvlGeX6PKK86E9XEunQis1WSDN4neddZkYzoL
-	 oPB6AjkHqShVt9XVb3yCtm5I3N42e79YiJLdWlS/ZlwC/aHIf/GE4leuaOo+JLbaLJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796011984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ud5jaW6/p6/GirLiV3/nLyaaIVFde0Vf873lrmvz1Vw=;
+	b=iXtJK6IpKzQTQsp8kK964hdotNx2i9aXvVZv/upb2Dg46i26/ukLRtE1+qfqm2BOcyOs
+	 nzJqUlEvSzRKNc5XIEw13b+BElhHOOt1DdGK0bsPGI4HBCfw1pqX/Qp7gmzLuQBskycM+
+	 cfVmZ8MJru0K7JgE/RYjuksLUKXV911fldYXAo+dvv4RsTi7bijLQRaXesEZSBsuFjLnN
+	 N3LvUqzIikljUlnhoVOPQTtFzZk4dJhink4zFLJyHo9Ax0UxYyD/suPp11hpKgtJGUdxs
+	 38sCpRN+zQOGdZX2g6cyEmsj2NOjBzEas0+zBBCF7Z2zQKflMp4r2XovmXZF62rr7bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFVf51Z8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0sWCHI7Y;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA39606A31C
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 03:20:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848F5606A31C
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 04:13:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 848F5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFVf51Z8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED3D1F00896;
-	Mon, 30 Nov 2026 03:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796008807;
-	bh=BV6bzo8hfQnHIPYwAPx17eoOMsnL3FBjRNmehfPrrFo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XFVf51Z8hO7tjGjiGW6IEVxhaCkEyj5r7m3T3qRCKEGy1pvmhLjZFRufoKsMJ0vOg
-	 pV+Iqh/bnad8YrMzj9zrmyYsWsa6DmsCFWgb5C4fG+GmOw9g5kQt822ea6RovRDolW
-	 sgYVFK+H3Vcdif4kxDFS3EIY4UwVDmiY2rPzh/wvSpNwZPsHFvLR+WljdK7E70/EgQ
-	 cGqRH4I2VGNmotRERLFGtfK461c43xbslPdq8NUOtbrXVPF9lkkCgcyh8hy4MyZg3t
-	 Dz+aU6Dp79aL9nX7JphypuYSiGgtoEg1rLzg8Ds70l7/Q2pptrfDv32CJwYgVPEDhU
-	 fvSwZpgv3lk+g==
-Message-ID: <sashiko-outbox-240303@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: multitouch: Add report ID mismatch quirk for
- Hotlotus touchscreen
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Roy <rongh7426@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261130030838.822718-1-rongh7426@gmail.com>
-References: <20261130030838.822718-1-rongh7426@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 03:20:06 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0sWCHI7Y
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-15ea896ddc8so16395661c88.0
+        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 20:13:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796011984; x=1796616784; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ud5jaW6/p6/GirLiV3/nLyaaIVFde0Vf873lrmvz1Vw=;
+        b=0sWCHI7YEm1wRD3jfX3vL09EW6BBMkgVsgeWxSacKTVWuDzuzODsp4SdKQKeGsFZFP
+         Utm/cueS5eyQDs4GN0UWE+R4vTS9ThtrQoRLaAlAdZtpBetWkUr6HeLDP7vAj9uxebJi
+         W/fhZpBjcP0fKZ31vpCX3bCQIA0UuzxF9342M6shH2lfabVyzLIvx4VryqiuB4hyVUva
+         GS0scC8QcNAXZjQexQK3dkLwQWASPhnwzz4GmW5t8Y2+q7UERPbN776rNZ/iBpsUb/tP
+         5TRxv1baC6wv0/ls+xfUjs1UgGUDPg3uie4a7hmGLROuh17hygtpvvRuzJVMmLOSrGfm
+         7xFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796011984; x=1796616784;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ud5jaW6/p6/GirLiV3/nLyaaIVFde0Vf873lrmvz1Vw=;
+        b=nFnX7ztSl+pMtf15Tw7kD2FbvLM588BBWHUnD2tGcy6u+zRP61HKqVmOZ9nnpx+pXz
+         EiigZNdFu4/bVB+iH0I4hioeVzxDpTH315dstd0zIK4Xeo6oJX0Xu3orVwVea92T+iEH
+         8knhUUfijIGhk0pBcgrywdxT+z+czy9C/6WSa69YvcVlQTykny/PXJnF7iuPX+rSbO2+
+         dJz+65mUe6KBeWx0EiOM3WXyuC24QuUqJBmvzHtOJ+S6ZqA6s/Ot6uS3LONHQONPmmG7
+         uZetPREZ//+DHhqVyYfXjPP0Wt079vS70zDhp7Pg5EeU/rIN2lkHSlm3FyJO0HYlxppw
+         PR9Q==
+X-Forwarded-Encrypted: i=1; AL+hErH0ep5Cjxyeu6BH45Dk3cKV+lrhxlvbiJP63csHmZiFjEvwd4t4aZjE5LcPCjL104wbwBQgRXSlV/JDag==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/REisxufDxaiL/tW25f8ncM5QB7V72GSYHxJcNFMoRVgOOSzVP
+	d0/gnWyachxa9nUIffkk+2LOMrxhrASzxdJLbQigM1BmOp2euTviR6gg
+X-Gm-Gg: AZFdTZemXxyTjtwDK6S2RamQvRC1wJcGCWwwdsQOEqCLyWaAxAtRUcDkrMxnGAUpd/t
+	I/E7/qr3Lz2tZDwQoqXYeZOeMalPKDyFuMRqa+P6ia2kH0T2NyhmZdbQzlvuIQokFF/d6+vVmMB
+	JJuut2SZhLo0UViYrd/zecJyG0Gnovt4IMgLCHiNi+Vc1q23KJ60ySR/YXS3AW/HWtsT4ZRuR3c
+	cuj7NrjwAU4MgwiUd1zO/mM3J+oBgGguQN+Y/3FAbTL3X2dSbmr29dsGEyHa36kx8uZJ2g9ftPp
+	6Ue8gmxNESShqdtacVIGG1RMy83TIipZwL48GCJIP4elU7EV82QErSL7FPpgQAoUUXJ8HZRTMsN
+	vNqTMJf3JzQDvHDlYO1oj1RpKtx2JsmI8jq1/jmUkiu/wJq4UA7UD8o92OghXej9KFm5BsBrE78
+	tsm0uOd81lreEFR6ogdMqnv2jawGKwWMSrG05ci7xgqdZ5LT58ajhc7K7rviG2c15JMW6X5DW1+
+	XhNYr4cdomRPfb3kX302lFVixUclG9E2ae/l+/YJ7q7d17uwjqvJgjhHY+xYpWrLldJOhq4Hgvm
+	muWP/znArhrfEEFA9XDS3s20y4oziGAOydd4KyEhQGmgTte0R9mcaDhHADMEqivBEcmsLg==
+X-Received: by 2002:a05:701b:42c4:20b0:1b3:aa92:b183 with SMTP id a92af1059eb24-1b556898c1bmr32085936c88.15.1796011983660;
+        Sun, 29 Nov 2026 20:13:03 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm72090659c88.15.2026.11.29.20.13.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 20:13:03 -0800 (PST)
+Date: Sun, 29 Nov 2026 20:12:59 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Lukas Timmermann <foss@timmermann.space>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Andi Shyti <andi.shyti@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	=?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH v2 2/7] Input: s6sy761 - split into core and I2C modules
+Message-ID: <awz3XATT4k0l4T0Z@google.com>
+References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+ <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,86 +101,23 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] HID: multitouch: missing
-  MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH class checks
---
+Hi Lukas,
 
-commit fd49861faa4f7fe3e4fba1b55791da7ce0ece89a
-Author: Roy <rongh7426@gmail.com>
+On Sat, Nov 28, 2026 at 02:51:29PM +0100, Lukas Timmermann wrote:
+>  struct s6sy761_data {
+> -	struct i2c_client *client;
+> +	struct device *dev;
+> +	const struct s6sy761_bus_ops *bus_ops;
 
-HID: multitouch: Add report ID mismatch quirk for Hotlotus touchscreen
+Would the driver benefit from using regmap instead of
+hand-rolled transport accessors?
 
-This commit introduces MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH and assigns
-the Hotlotus touchscreen (0712:0010) to it so that a mismatched report ID
-in its Win8 certification feature report response is accepted.
+Thanks.
 
-> diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
-> index f63d6f6550bd8..fe28d8c7dda45 100644
-> --- a/drivers/hid/hid-multitouch.c
-> +++ b/drivers/hid/hid-multitouch.c
-> @@ -216,6 +216,7 @@ static void mt_post_parse(struct mt_device *td, struc=
-t mt_application *app);
->  #define MT_CLS_WIN_8_NO_STICKY_FINGERS		0x0017
->  #define MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU	0x0018
->  #define MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE	0x0019
-> +#define MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH	0x001a
-> =20
->  /* vendor specific classes */
->  #define MT_CLS_3M				0x0101
-> @@ -347,6 +348,15 @@ static const struct mt_class mt_classes[] =3D {
->  			MT_QUIRK_WIN8_PTP_BUTTONS |
->  			MT_QUIRK_KEEP_LATENCY_ON_CLOSE,
->  		.export_all_inputs =3D true },
-> +	{ .name =3D MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH,
-> +		.quirks =3D MT_QUIRK_ALWAYS_VALID |
-> +			MT_QUIRK_IGNORE_DUPLICATES |
-> +			MT_QUIRK_HOVERING |
-> +			MT_QUIRK_CONTACT_CNT_ACCURATE |
-> +			MT_QUIRK_STICKY_FINGERS |
-> +			MT_QUIRK_WIN8_PTP_BUTTONS |
-> +			MT_QUIRK_IGNORE_FEATURE_ID_MISMATCH,
-> +		.export_all_inputs =3D true },
-
-[Severity: Medium]
-Should MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH also be added to the
-MT_CLS_WIN_8* class checks in mt_touch_input_mapping() and
-mt_input_configured()?
-
-Unlike the static flags in mt_classes[], MT_QUIRK_CONFIDENCE is enabled
-dynamically for generic Win8 classes when HID_DG_CONFIDENCE is mapped:
-
-drivers/hid/hid-multitouch.c:mt_touch_input_mapping() {
-    ...
-		case HID_DG_CONFIDENCE:
-			if ((cls->name =3D=3D MT_CLS_WIN_8 ||
-			     cls->name =3D=3D MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
-			     cls->name =3D=3D MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU ||
-			     cls->name =3D=3D MT_CLS_WIN_8_DISABLE_WAKEUP ||
-			     cls->name =3D=3D MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE) &&
-				(field->application =3D=3D HID_DG_TOUCHPAD ||
-				 field->application =3D=3D HID_DG_TOUCHSCREEN))
-				app->quirks |=3D MT_QUIRK_CONFIDENCE;
-    ...
-}
-
-Without MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH in that check, any Win8
-touchscreen or touchpad using this class that reports HID_DG_CONFIDENCE
-loses MT_QUIRK_CONFIDENCE (and thus ABS_MT_TOOL_TYPE / MT_TOOL_PALM palm
-rejection) compared to MT_CLS_WIN_8.  Similarly, mt_input_configured()
-checks td->mtclass.name against the MT_CLS_WIN_8* classes before calling
-hid_haptic_input_configured().
-
-Also, commit aaaea79efba5 ("HID: multitouch: Add report ID mismatch quirk
-for ASUS ROG Z13 Folio") only set MT_QUIRK_CONFIDENCE explicitly in
-MT_CLS_ASUS_ROG_Z13_FOLIO because that class was not in the
-mt_touch_input_mapping() list; adding MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMAT=
-CH
-to those checks would allow the ASUS ROG Z13 Folio to share this generic
-Win8 class instead of duplicating it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130030838.8227=
-18-1-rongh7426@gmail.com?part=3D1
+-- 
+Dmitry

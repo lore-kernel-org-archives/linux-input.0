@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017379;
-	b=R8+wmUonJEExqhSM+SKhxW7QfZ7QBOwA+PvtIXjMWaVqEmChPJijchiuBleEisff/LgW
-	 vsPD7Cp88JHibAXooHfiRIyg7lHHOQPqy8huA4TqavSEVF83/G7hB9b6J5GxHFe7NyPM/
-	 f7URx6YskMpqMmQ305QnM+PXAfMfmf3ivyWnIGCrHqTbY/UQuR2LCM2cY2xxixVe8BV2C
-	 8rcJQP7q1zcdX+LVa/WUj1H9bYZ6/f331HhOllY2VBjn/bX/3XbxB9s7GzmLiSQ51pkAB
-	 tmouo5YS4eq64OsCYxaD0eOXc33v6ao62o9VNG8dlDTI7VKhDGu2vpts+0AKwciv9Vw==
+	t=1796017380;
+	b=n8OQLWOPFRq6Q0nLpvSHV3l59jUKWcUk3Dx6AHO94Y28cCzNkEsVlt1n/4DCdp4TiiTC
+	 9hLZs++O2p8+74FJDYfVUtLGoljTaez8pEVOuNARThMzj0mFs2A4Io78pm4kwv9e6ZX9m
+	 2W8t0lJitSf7a55Jmo4CL7k+lupsjrNLxPb/MwgWXhUMt2mOxXj1fImLIK8wgIZbbaqn8
+	 ciNudTDkn2RvwJML5tkUR8tDMSCa4FRJGb9qMpfh8nusVtmfE28qD3cF/8dTXyoPNhXYr
+	 zeKIDo+wcC3A551VRvOo3ZNB9O2jhD774IC+Q7WBNS3N9DIr5kmGPT81Shwt5FbCuVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017380;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KUpXpzdASVPiR/wSVOilTRMmcJG2SWQrnonDd92R0+E=;
-	b=qKaQJ0hV2Ic/iF5TLCU5IwX4idR6PYkTsMbG0J8SuBwxgsP6m58wozrDns2B+3BAex8m
-	 3p42jE01KjcdT1UomxMv5brFk0xlrSCyoDSfzdlSjvw5k9cVwpFI4QcxcwJWECfQzmnnW
-	 h7wZxCYcBOh7muj6jvkZM8agfw0ojporHFf4vpsa9hHE4Cj4WlfpYwXWmPw2CAIhVNCXR
-	 jbzgo08pVAd060aQHVmyc7N7rX8XLkaOFVv0N2ktTBRByUeDvrIWfUFIRjZjq/9G/OHca
-	 C0+/deG9YG3ltYAb7W/a8xHHOQlNwX7iTt3eGXicumwjlismY13yrM9FV9lWVDz22bQ==
+	bh=at04FEIZ5Ye1Dh5P3sHxEaPRFi7viUN7Rlus/BhV6cs=;
+	b=y6jOmHqfGOqcKefdIZ8cms12cCnkmo8Yp08Frzr7q8hgXwf36nZB6tPdVqx8rFyvSrZX
+	 hOnoFoPNdWDGzifdWfpSf71LCwf2ZK9QpG7K+t76dwcC76PSmP8PF3ii4wfmp/QEq+e+p
+	 1+SB0Hf9Wi+kK0UKD17cHI1Y5lkljM8mziZpqJSWPeq267rf6PB6FzbJUQDk4z1PeDdr3
+	 taENUBeEz4oTy59gmQUQaD/5v8hfgKd+WnEsuLzEZdHuaNrfbXzc9cJS0OH4Gc/YeVq+h
+	 LoRYeUtsiFqxGtwBoGCDXEdUggFoY6pNgejPIEer5uqXzdA0LGLIGEJxJq+s6KUq6Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DlYyylgk;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cm4l4Fm0;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E75606A31C
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 05:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E75606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE526606A331
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 05:42:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE526606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DlYyylgk
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so6508857a91.3
-        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 21:42:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cm4l4Fm0
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so4300426a91.2
+        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 21:42:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017378; x=1796622178; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796017379; x=1796622179; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KUpXpzdASVPiR/wSVOilTRMmcJG2SWQrnonDd92R0+E=;
-        b=DlYyylgk+3j5dPY2xUGVrQxj6YhbHupB2PSriPNQmu+eyg479IP3LmQDihaMSenX7U
-         FlqOdXqBPkFBKB9n32V8YxKPfhhVI+45Zyfadc4pCRWzMThJyqOinKJ6sDvfHxvCGFfl
-         +Mip0XYcssp3kgjUO0e3xzLBP5Oeo6JRwWAa8fSlioAhfamHnLr554ZtlKeJHGuVFLko
-         cIoYuoOs1xObOxF+GAQhG1sUlEC31IOqgEG+gzJE/i0pl+B2E8QOaGcNxJyJq9qb0cie
-         0SMo7BUlCfYytF6GnKyA1EKRzRkIsXhIthl0KWCoTWbaIhHNBA4jE1hZxVaGOlSD+6gA
-         +QWw==
+        bh=at04FEIZ5Ye1Dh5P3sHxEaPRFi7viUN7Rlus/BhV6cs=;
+        b=Cm4l4Fm0ufGL6jCRfxx70h+lHk0P+90jFTMwKiF1lXEijCkU0XDfaNSQ8p36KDp4Aw
+         HMnV73Eh45q7zNwvdfek8ajDRvlTAWjlu1BBkUZ5RLW0BQNjcWAGbbX9UHoizC5lt0vb
+         lZI78VIV/GO65orPs2+nVLWghWoVpQtW+n+0BzneldD02updpcqMJoFXGPLH1Dv3fN7B
+         naJdJP53oL7PU4IEUKlHigkpQwTAdgOg51Q5uh4Xh0/B3eLQFnxoZGqxcg3WhIuXrJqF
+         gtONxnfVQlqeLKChMXjj97i8w+1oAZB1T+8v0rLjGn0eRf6d4Q75lbT3+z03ZkQeXUId
+         umtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017378; x=1796622178;
+        d=1e100.net; s=20260707; t=1796017379; x=1796622179;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KUpXpzdASVPiR/wSVOilTRMmcJG2SWQrnonDd92R0+E=;
-        b=H7sAiAQ/H/JD/JqwpmYfRHOjppfxkCT4uIpWOCUhoTGXDx+MPkwH/j6BRKOyIfDX1m
-         4dKb1mPhwD782G9WXXzEIqAEfmf35B/hBBo/6U+ro9/s5XYGUgQEsd2Le1tuQCRDbDXH
-         rDEiGg8+YHp40FF3uXA5lvCRny/L0RX81M2G/CXeXMhUU4iBoQvlM8nONPnHHJeLY5W2
-         LnedYf3WJj/I2b+8TCSArt8Uz+D76R3zxrrjVNwzkOa7fVlx/FmBUMlj72DW+rXCZSTv
-         4YDg7dVLRbRuDrGGQCb1uK8ieD3f1LXdxLjFM3fpSIf/6zif9YjwETn47YRbK57b3Zal
-         Xwvg==
-X-Gm-Message-State: APuU4Z9WMYJ7Ng4qnubHGl+6TcjaktgwwAH8Nv9d/NmA39x7nH8z7iv4
-	Fo31dmwlYR/8RVwtWYXv/rkr3Kpu2NytH+Vs9dkn3ZGubqzhGzqsv99mQbtQ4w==
-X-Gm-Gg: AZFdTZfFFGfsCEeR52KnDAOblqUh5rTDclYoau6L9ISPrFYvVL6DLd8olbXNLIODi/i
-	wkLW0jj3K3avF+vLJucTDHHYnfBd6P+ldusQvl8Uisl+7bINeJ95gP0Keu+yfw40/i3Fd5EEijm
-	rXWa6pZeHgS06MSTJ+Ja4OKyjedTI95zjUJONeb+Ko//4bjma838Qvpz38mgHYDzkoEJ4iEK9Yu
-	iwVOkr/J9khZ1TId5OFjDpT7+jLOn++fC9yun4bdtm2o141Prm/Tcq8Dhil3HOKQhwmMvIVK7eW
-	Pm7KTYBaL1gi8pgeSWPsgXEkZwU2K/h4RJkaz11SA/ksLo80A0ODx4cyc2NKheUXqnpK9VyMGkx
-	pItaKlONted8CUZiwio01p4G43MzpYQznzrgqHcEz0KOb1ChidkelxswyvLn2/zsL2+5NIMZ7tF
-	fSNUrp3zXmc7549Ift0OdTRSvgXkpVxWaDnSXjLuUMhNRf6Phn6wmT/Ezfg+5PAOYH6Dr5hqKKE
-	0EVTd/7/CliqY9+oNtrJ+SUFmbuO7XAVSbDdy7DGJTlGje/BAP9jb/TG3ryHQxLP01srhz+FlcK
-	6gJR+xo2K8zaLC4KoLQ31DDb0cnCJFg6PfBTz6dFOqJ8KO6TehcaSmjemglGjDZtzkr426WVkm+
-	tzMD5RDHPcnkGHhp9
-X-Received: by 2002:a17:90b:2c86:b0:3ac:9c37:9430 with SMTP id 98e67ed59e1d1-3b41c9b2bbfmr32925039a91.21.1796017378218;
-        Sun, 29 Nov 2026 21:42:58 -0800 (PST)
+        bh=at04FEIZ5Ye1Dh5P3sHxEaPRFi7viUN7Rlus/BhV6cs=;
+        b=RTMQLWlHo0pQY/Ph3mRD6NcVPeExbe8r8gfkS0qumpAxe3bbkPmW0mn98lOLRjWyBg
+         4oLdT6OS8VQIBO26N6vAhIYlyrXA91SvOfSxhW4oo/jy5sFK3mrtu7tN199WM4aKtOGj
+         sMpyVriodJGXplpcwQP+U3QHLrY+p1iGl2HDjcBhrOba+hIAk3R+rK9jqJsoTphkHE+1
+         I5e+D6Ygn6NNXvoHYRRIT5S0CVnqaHenDo1W77tRa4rklAkwehF7pmoqODRIG+8I5CQm
+         Gzo1rAb+WrojcM1F0DBEpLEQVWHKJS/ewWLTXb2Yp8VVtpPNF8eWvbkGRCUTA+H8CgxT
+         yLBQ==
+X-Gm-Message-State: APuU4Z9YNvHUOfz6meCd5VsYj49LcmJgZWL+vcsaZgwnT3OLteaFICjk
+	/kwWSmsTUcSug4aHzxJWVAEy9af6nQ5otg7KuCcutgjeeSkrKIFsAe5AqEoVug==
+X-Gm-Gg: AZFdTZdFkBvL3Wbvd+FkpX910Nt8IJLhfDyDZer1X5lEN0LqJ1ppNVkfW3hu8jRnobN
+	DoBf493bTQsGL2bOYdxDCdH86aMdc0HOoCe/PwbBFnN2EpmmBhMW7b8pAE3P2VBcd0tB9ia/HhK
+	12wDlaST78d9ybxiw8h3kXb3UNgd7Rzn9e86lFITjVpV5y0R/3hJSGbRvPMhwze0ArnnVyL0MNo
+	u+ETt7Cd39CdagMGjG7FPmHxzZHxINoK2NFo1Z5s1XTegQ+M8da27BY9dIuZaNZPSEA+jqLezpI
+	FePtblgiRjGtPMU5CMLAtIGbvIcZO6/4OaW/nCrtUGUnkaxayQi3rHGzDUiGlX/NSc+3TPnHsqP
+	PUYp4DH85JUWrdz762wGB/ytkfoRFFjLf3z/3jMos9EfZLSefyzvjq+4alK0TtOVHuesVIFnEup
+	lpuTCyq5mB8snQIG3LTRI4DFiZ50JM1zdjpOa8RJkE2J+Pa46vHwpNaTDgLRB9AI10jvYKUA2Z2
+	mZwXPbJvOIQVOwVhHMl4McNntDeHnOKs1mnAujPfOkNBm7BmYXK4SkkrA0AlpbWfVkOxM4bf2Pd
+	nTMP/LHHNhrFt0VLTnWZzJGYl/Gi05dnfDiiEYdLrTc8dtOZUyg79g3KiCEDAqh1R9i8X8bBNA/
+	+5pSvcAgY/idbvq/P
+X-Received: by 2002:a17:90b:4a48:b0:3b1:4018:bfdd with SMTP id 98e67ed59e1d1-3b41c7d5cc7mr28301460a91.7.1796017379398;
+        Sun, 29 Nov 2026 21:42:59 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm57059306a91.8.2026.11.29.21.42.56
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm57059306a91.8.2026.11.29.21.42.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:42:56 -0800 (PST)
+        Sun, 29 Nov 2026 21:42:58 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: linux-input@vger.kernel.org
 Cc: Lee Jones <lee@kernel.org>,
 	Vojtech Pavlik <vojtech@ucw.cz>,
 	Guanglei Zhu <zhugl3@xiaopeng.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 6/8] Input: adi - use dev_warn() in adi_id_decode()
-Date: Sun, 29 Nov 2026 21:42:43 -0800
-Message-ID: <20261130054245.2215181-7-dmitry.torokhov@gmail.com>
+Subject: [PATCH 7/8] Input: adi - use BIT() and GENMASK() for bitmasks and bit checks
+Date: Sun, 29 Nov 2026 21:42:44 -0800
+Message-ID: <20261130054245.2215181-8-dmitry.torokhov@gmail.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
 References: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
@@ -101,56 +101,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Convert the remaining printk(KERN_WARNING) calls in adi_id_decode() to
-dev_warn() against the gameport device, dropping the manual driver name
-prefix.
+Replace raw hexadecimal bitmasks and open-coded bit shifts with BIT()
+and GENMASK() helpers for the capability flags, gameport strobe mask,
+stream data bit, and pad direction decoding.
+
+No functional changes intended.
 
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/input/joystick/adi.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/input/joystick/adi.c | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/input/joystick/adi.c b/drivers/input/joystick/adi.c
-index 34febfc54ae3..6eb8dabda4e5 100644
+index 6eb8dabda4e5..787af165db2a 100644
 --- a/drivers/input/joystick/adi.c
 +++ b/drivers/input/joystick/adi.c
-@@ -362,7 +362,8 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
- 		return;
+@@ -7,6 +7,7 @@
+  * Logitech ADI joystick family driver for Linux
+  */
  
- 	if (adi->ret < (t = adi_get_bits(adi, 10))) {
--		printk(KERN_WARNING "adi: Short ID packet: reported: %d != read: %d\n", t, adi->ret);
-+		dev_warn(dev, "Short ID packet: reported: %d != read: %d\n",
-+			 t, adi->ret);
- 		return;
- 	}
++#include <linux/bits.h>
+ #include <linux/delay.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+@@ -39,8 +40,10 @@ MODULE_LICENSE("GPL");
+ #define ADI_MAX_CNAME_LENGTH	16
+ #define ADI_MAX_PHYS_LENGTH	64
  
-@@ -373,7 +374,7 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
- 	adi->length = adi_get_bits(adi, 10);
+-#define ADI_FLAG_HAT		0x04
+-#define ADI_FLAG_10BIT		0x08
++#define ADI_FLAG_HAT		BIT(2)
++#define ADI_FLAG_10BIT		BIT(3)
++#define ADI_DATA_BIT		BIT(5)
++#define ADI_STROBE_MASK		GENMASK(5, 4)
  
- 	if (adi->length >= ADI_MAX_LENGTH || adi->length < ADI_MIN_LENGTH) {
--		printk(KERN_WARNING "adi: Bad data packet length (%d).\n", adi->length);
-+		dev_warn(dev, "Bad data packet length (%d).\n", adi->length);
- 		adi->length = 0;
- 		return;
- 	}
-@@ -382,7 +383,7 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
- 	adi->buttons = adi_get_bits(adi, 6);
+ #define ADI_ID_WMED		0x00
+ #define ADI_ID_TPD		0x01
+@@ -170,13 +173,13 @@ static void adi_read_packet(struct adi_port *port)
+ 		w = u ^ (v = x = gameport_read(gameport));
+ 		for (i = 0; i < 2; i++, w >>= 2, x >>= 2) {
+ 			t[i]--;
+-			if ((w & 0x30) && s[i]) {
+-				if ((w & 0x30) < 0x30 &&
++			if ((w & ADI_STROBE_MASK) && s[i]) {
++				if ((w & ADI_STROBE_MASK) != ADI_STROBE_MASK &&
+ 				    adi[i].ret < ADI_MAX_LENGTH - 1 && t[i] > 0) {
+ 					adi[i].data[++adi[i].ret] = w;
+ 					t[i] = gameport_time(gameport, ADI_MAX_STROBE);
+ 				} else t[i] = 0;
+-			} else if (!(x & 0x30)) s[i] = 1;
++			} else if (!(x & ADI_STROBE_MASK)) s[i] = 1;
+ 		}
+ 	} while (t[0] > 0 || t[1] > 0);
  
- 	if (adi_get_bits(adi, 6) != 8 && adi->hats) {
--		printk(KERN_WARNING "adi: Other than 8-dir POVs not supported yet.\n");
-+		dev_warn(dev, "Other than 8-dir POVs not supported yet.\n");
- 		adi->length = 0;
- 		return;
- 	}
-@@ -411,7 +412,8 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
+@@ -198,7 +201,7 @@ static void adi_move_bits(struct adi_port *port, int length)
+ 	adi[0].idx = adi[1].idx = 0;
  
- 	t = 8 + adi->buttons + adi->axes10 * 10 + adi->axes8 * 8 + adi->hats * 4;
- 	if (adi->length != t && adi->length != t + (t & 1)) {
--		printk(KERN_WARNING "adi: Expected length %d != data length %d\n", t, adi->length);
-+		dev_warn(dev, "Expected length %d != data length %d\n",
-+			 t, adi->length);
- 		adi->length = 0;
- 		return;
+ 	if (adi[0].ret <= 0 || adi[1].ret <= 0) return;
+-	if (adi[0].data[0] & 0x20 || ~adi[1].data[0] & 0x20) return;
++	if (adi[0].data[0] & ADI_DATA_BIT || !(adi[1].data[0] & ADI_DATA_BIT)) return;
+ 
+ 	if (length <= 0)
+ 		goto err_out;
+@@ -230,7 +233,7 @@ static inline int adi_get_bits(struct adi *adi, int count)
+ 	int i;
+ 	if ((adi->idx += count) > adi->ret) return 0;
+ 	for (i = 0; i < count; i++)
+-		bits |= ((adi->data[adi->idx - i] >> 5) & 1) << i;
++		bits |= !!(adi->data[adi->idx - i] & ADI_DATA_BIT) << i;
+ 	return bits;
+ }
+ 
+@@ -257,8 +260,8 @@ static int adi_decode(struct adi *adi)
+ 	for (i = 0; i < adi->buttons && i < 63; i++) {
+ 		if (i == adi->pad) {
+ 			t = adi_get_bits(adi, 4);
+-			input_report_abs(dev, *abs++, ((t >> 2) & 1) - ( t       & 1));
+-			input_report_abs(dev, *abs++, ((t >> 1) & 1) - ((t >> 3) & 1));
++			input_report_abs(dev, *abs++, !!(t & BIT(2)) - !!(t & BIT(0)));
++			input_report_abs(dev, *abs++, !!(t & BIT(1)) - !!(t & BIT(3)));
+ 		}
+ 		input_report_key(dev, *key++, adi_get_bits(adi, 1));
  	}
 -- 
 2.56.1.839.g22a8290db9-goog

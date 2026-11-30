@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071196;
-	b=1/DdvNMgY3VY5gzDtwLy+fLM3IMx/6lDqUN3qpUNkS3lKWzsBgVXjoI6u2iZIr+ph0m6
-	 8ZaIFYUbmuKDCWasOvzUsxGHyIsRAp11LTqSTAGi7bKSTa+CqDFrZWgaogBDLHHV/76z2
-	 WYjYxh7POalsGxNwJKaG8706hk3/AKJsMOjhTrqMjDUR24m46UPDVv1RqRG2BfMkpnJL0
-	 JcVXcOm5jsPLWy1QkMzYR5lQDQqkHOdbla2MirlmnOZfvi5XuSn1vLgeQLGeDpepfbaWa
-	 1FqGV0ja2Iis9sfnp4Oe8nPUHm5Ydb24u31WqXKvZ+WQ6ERTBCGAdyICbzqhjXGoMrA==
+	t=1796071628;
+	b=Kcu1u+KaGMFRYntC6npkcjQDK5cq1X03qEkTOk3QEwJwHwy99nssDwQpD+QZH+uNuges
+	 Py3qq3Sz2htASQLM2Fgg63dH6GAVblYm3BMbtm/v0Jpf1H0cISN6rLaEkhFMTLBQVxhpZ
+	 JTc3ZKkNrBJuGXRXCeyEkxImKgzivyUXwP2Wc5yq4OGmeMqMty7fQjsev7CgXmAesy5s4
+	 yZI4KoaGTbkZUueCCfLg4tOnYOZd0COMBhVsgaHqO/r0zxsW2E5pZQN/F1FyL1H/ei4r1
+	 td38e/UsmR6AeBixVBCjOWNBbyZnvDcQFkJRAhNKFBfGvUN18LBXvw3yPVPu3k1gN6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071628;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition;
-	bh=NN8sq79ue36UOD6eqi8/DzWoPJ/LckUJkoPwpdWWGyw=;
-	b=ky7gBvzeiRNnwVOhlVQnVpeW5H+5zN5PQftHZYQJOfIxHlNWTdkkb9ggcLEAonjEGp9K
-	 xzTSXHooc4Y4FogZev1ETXEWKjeKwBtKWIIRAWArvOdbrkB2B9qvevMbzrf95WN/5MobN
-	 Y9BZurJnfR1nTdNfZAyhk4edCiFmVZhh+kcJCavcf6ToJaLpnbItXL9jD8aYX4qJjNIQL
-	 e8Aohjv4FFEdtuvQJpGY6Ea6s4hHOsIiTLWp3Nqw8uds70ndWLq/gDyLL5ysaA2OPeerk
-	 TsD6UCazfPuNDbnmGkj/ZsW1w40uhsedBfYOGf4GzNEXNtz3c+DcoJDesOoA2l7tSmA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
+	b=44d67Quy11M3XqTWK2V/BxJqQukpwOK4u9Fd7tGEgIg5FgcvdtHbWH6aw7dcNsZk81OL
+	 IoRb21O6Z3wW5q0g6tcLxcO52XEj2PgOU+jj+XuxBX42SRSdr5aqUgmagQelzcRzxeaDu
+	 YqtF4lbaACBWbTCcniYQnbg/X0A5VMzNubwgswsf2M+0as51GrPI5D8Q/jVEoHhQz+Mtk
+	 D05Fd7azgshPeY4kyvtLPUwhAXY8DbybvsSMA3P4PNaOxLiuiDywSMovy6q9Py/fpjSTK
+	 3dMOQBDmUK2HbmKGgUIT2aMTVBD3Yca5vHXr5/viKjMgffZ87Ajn5rra/NaTLcc/8ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YH06g2SY;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOGFHcCx;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA07606A31A
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 20:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA07606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D544606A31A
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 20:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D544606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YH06g2SY
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5786e099cso10804830c88.0
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 12:39:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOGFHcCx
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so113189895e9.3
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 12:47:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796071195; x=1796675995; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NN8sq79ue36UOD6eqi8/DzWoPJ/LckUJkoPwpdWWGyw=;
-        b=YH06g2SYnRLno5MDpMb31DeAcupMyw4WSBNt2gzf+aqWHNYv5w4uyclrPnib9AhH6s
-         tppMo/TTfgx4Qi7wFORA041ciKDYO8eV3xwdKvesILQcyJQ1tplGGSsbWpnIXaiapkuP
-         CGlYpuN7E+WW+5JP9RLBnhxEVj3bPMsWwXvLzsvqq9FtqbETBBmT4lX23QYEGsYoTM/m
-         mvgb2PaKH9LM4/2EqrTxMizlErLkuesiGthIw0R1GjJTCekQ0ECcHcmVoLhhdQspRBeA
-         Laby88Y+8WFbpmfgYzsa0J+lZxD37HTwcz/YKkjqZHoij8ArhFA7yEclUPhe7vE0udvG
-         3tiQ==
+        d=gmail.com; s=20260707; t=1796071627; x=1796676427; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
+        b=wOGFHcCx77EdHBTeRjmNP6hSRKrVayXErZC+RaFWtp8PooqQhKF7bjJG+G7zcCdkej
+         0uFICZZqWDtMeuh19yBGf4V/QeeX3ib48iFR7rAM4m1SMaA8hXLG2gliG+AK/TL9D25g
+         e48mvo6e/YGAe3Lg48/XL4FWWKR9F5RoGLqLmjq9sNao2XT8J70sMrvBokxcyV5FXl4P
+         RirL6RPoaG2La7p3YSWhqdN3G++qenjIhjvcuLgHh4AALIc7pRUd5f0nrBg7FK3UEzg0
+         gpWZuINYiNnw3LfDOIPF4IAfpqfm+mzmP8cxiqSaa9Ky4m8IOcmNo2GaAXHOJbg1nRdN
+         uP4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796071195; x=1796675995;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NN8sq79ue36UOD6eqi8/DzWoPJ/LckUJkoPwpdWWGyw=;
-        b=uQRHF2hOIxaphciwTh3zcmXilO8T4NuAx03IpjqwCTDqrk9oEeuGkOWSybTd7259eq
-         o+dXKrJMUveddmabXR4ExMu8kcwojr897PPim1nDU6lsYAyimF+U1xk+imaEWj6kK3yz
-         AAkufXx8rcMX3i8QRk52QSMmcFqhDyZxMi1GTmgZ49m5Q8u06eH3HHctOBiiUkybuWTb
-         QlV5adlfB2/TJ/BoCMvK3WINKFGF9/cSxs0R38vGg68cws28B4Z/Zo5ujXfb8Fu8kI8f
-         9nop/G9uAA4DOgmQYcURPfnbg+EEIj7V/A546b74MGWisARO5oHtgYv7B2yDSogMICH+
-         FFNQ==
-X-Gm-Message-State: APuU4Z8LbvNKGWO8Vwy4G7O3aPih+vT9KQkCeBlEuyrpSnPw1mfzWAEx
-	opGOdHxsLY4hEg1KE6BCe9CSFjdhsl/uNyUcW3KqJAcMuySslhN5WOS1
-X-Gm-Gg: AZFdTZem/w2+/Ocv1EAoVCqDgL0Jch4xtjvQ0fFrN9szomyab3zvaN3cLp2iMTDMqwR
-	JwGGg4Td6lImQo8BGHrYnmhqp5T/v+xV2KJT8gVBxAI5d+sKToRuAFneBVx6egjA6hO/STA3AVF
-	kguaO+mCgrSRJhX3Yk9NAmpPYQu65k7VChKpA6BAxatqZVjYLrirQ/wfxotLB4Ce16ZZhIxt272
-	Y4ZnFINZvB8ANKLj/jyOXQrmNj9N6P+mVpamrR4iGDUhG5QXZOlZssWchztDvI6VTrilM7kbnZC
-	GPNhfe7dAR87jyDf90eNF0eUHJh2zRsUAU2TJGEe89pYdC+3EKl2+FO8LQx8OHg4bsRIyDKx/HO
-	YnFui14KE6RLA0NTAvpawx/RRwYaUs02dDgUid1gc+K8q0ivFjFiONenz+eEWZ9WAktprKqvc3K
-	TSIo9tiLKjo6XRvXEwKTM/arB6R6N8KEO9IsCsK5iiYhqdC8kJ1cIo8DlLRQWEk/1/rRItaU7Yu
-	70lXWtJo7Q7mMHe44SLinvGxibtMKOvC9P7mAxNLFbRD5jQ7jRyrs9oaY5V8tyVk5vtLH9daD/0
-	aZodae+z31hd70ETQGkNih8lTAQ8xJIPMOk9f+lwYcy1p/j21rnm1FqBza+lup7GJKEb
-X-Received: by 2002:a05:7022:3f07:b0:1a9:cad6:5b58 with SMTP id a92af1059eb24-1b55693c483mr33693941c88.39.1796071194979;
-        Mon, 30 Nov 2026 12:39:54 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm98237353c88.5.2026.11.30.12.39.54
+        d=1e100.net; s=20260707; t=1796071627; x=1796676427;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
+        b=JCRVtlkmF26p1Wda3gecBed7cjlEPyoGEC0wHZvLPZd8TxOai1nPgQyQWzfdeD4jUG
+         ylb+z2CstuEMEjDLclWL/Dt7ML4umJyelXA0s4oKcqmJWqhxlah30t4I8UcuK1WbUUyv
+         LJdMV6PaEhDe0836Dd1cKBt6l6cPKrp0v2zyvHropXoLnNvm4cZ/Q9CbNLoyh9d39Io9
+         nWJENFz6JgG72Scxgwwrpf9Ki3bTJKkMLMVzU1j3QRoFcb1sWEibqyijQTYAkyqMwhDF
+         ENm14ufkzKtHCTrCTL7Bnkg3goTotet6LCMgZ/gPep6gntDhC6dCVMHqcU6lzaL+WJOY
+         4DmQ==
+X-Forwarded-Encrypted: i=1; AL+hErESrhGHFwXN1A8wYFnB5vm+o4qst2qoTdqvt1JguCye2qS5A8NqzGN2tfSlv+jMtIVXPv82enPUZlpMWw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pDq6l9daWZ7jNhniFsEI/g9WPxIHNe2yXdzP8fr4JvsU1qlVt
+	HEffzFyiPO61c449tjVB/NJyy03Pf+0i+5ZIQW0As4NmA6cRWQTxn/W5
+X-Gm-Gg: AZFdTZca/Tszjt+SaSeolqHbiVw5TEltUkv0t6HFIL7ybuyQMxh6rl0lzem6Luw4A7q
+	gDCsbr4vh2hm+uxgCzx+D99t80w4faBHM2c3TO7a0Qcg4I75wjvPmGsksPQCkTf1fCLZzHXjS7g
+	RBoMl7cyTUGcf3eBkXLxdhv7+1vACVL9GpuV8lTysgd8leK7vGwK4oIEpGsVw4I/JmxwzjdUFiE
+	UZvERUNDSSiBXwFMRMNg1wEGKcTcDLY9yHOtEwVsC3ofIP8Q8xmeSAPtkCnNxjqgZl5QaNhFAoa
+	qv6rYVm1RMQCENXcaKt/ZCB3Csx091x9g+rrw2GRwHrKIkoqFnEO82LN2VI/4EFen7gyh2Tm33b
+	EKSEvmZNVm1HuP+xV1hTkjF/0gk4MgYEijb5cuzlpXqX91n8Mf/tN1opD2l2Cea3uH5czvHDTvD
+	+cTq69EPkuNeKUDtryM74iZSsFbMBSuk8GsqZ9hkyn4+g/FFEGjbSkUWwu/iAPj/vDDwyhCnMf6
+	lKylVSSRagSBtKZINhbBBn3wkcEvAgUJVT9HAWTQvQlU7K4fslOwVmm8xMwXWNjY+h+FXtjBT/r
+	Onq1yB42siij6gIiCtEFttVMXVevTBNBit8g4mfeA9iJXPyuLw==
+X-Received: by 2002:a05:600c:4f0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bb8881941bmr751771175e9.24.1796071626806;
+        Mon, 30 Nov 2026 12:47:06 -0800 (PST)
+Received: from m2.. ([37.142.159.181])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm890252395e9.12.2026.11.30.12.47.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:39:54 -0800 (PST)
-Date: Mon, 30 Nov 2026 12:39:53 -0800
-Message-ID: <c35befc6eb7c89ce2491cadf7e043eb1@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Feng-Yi Hsueh <fyhsueh4linux@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	ychuang3@nuvoton.com,
-	schung@nuvoton.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	u.kleine-koenig@baylibre.com
-Subject: Re: [PATCH v2 2/2] Input: keyboard: Add Nuvoton MA35D1 keypad driver
-In-Reply-To: <20261113090229.32838-1-fyhsueh4linux@gmail.com>
-References: <20261113084852.32727-1-fyhsueh4linux@gmail.com> <20261113090229.32838-1-fyhsueh4linux@gmail.com>
+        Mon, 30 Nov 2026 12:47:06 -0800 (PST)
+From: Michael Zaidman <michael.zaidman@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Michael Zaidman <michael.zaidman@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
+	Germain Hebert <germain.hebert@ca.abb.com>,
+	Christina Quast <contact@christina-quast.de>,
+	Rio Liu <rio@r26.me>,
+	Bruno Giacomazzi <brunoceg1@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
+Date: Mon, 30 Nov 2026 22:46:55 +0200
+Message-ID: <20261130204656.8744-1-michael.zaidman@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+References: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,103 +111,102 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi Feng-Yi,
+Hi Linus,
 
-On Fri, Nov 13, 2026 at 05:02:29PM +0800, Feng-Yi Hsueh wrote:
-> Add support for the Nuvoton MA35D1 hardware matrix keypad
-> controller.
+On Mon, Nov 30, 2026 at 12:15:36AM +0100, Linus Walleij wrote:
+> > +/* Multi-function pin functions */
+> > +enum {
+> > +       FT260_MFPIN_GPIO                = 0x00,
+> > +       FT260_MFPIN_SUSPOUT             = 0x01,
+> [...]
 >
-> The driver handles key press and release interrupts, reports
-> key events through the Linux input subsystem, and manages
-> the peripheral clock during device open, close, and system
-> suspend and resume.
+> This is clearly pin multiplexing, by the textbook.
+
+Yes. These are the values of the FT260 HID reports that select the
+function of the pins GPIO2, GPIOA and GPIOG.
+
+> > +FT260_SSTAT_ATTR_SHOW(gpio2_func);
+> > +FT260_BYTE_ATTR_STORE(gpio2_func, ft260_set_gpio2_func_report,
+> > +                     FT260_SELECT_GPIO2_FUNC, ft260_gpio_en_update);
+> > +static DEVICE_ATTR_RW(gpio2_func);
+> [...]
 >
-> Signed-off-by: Feng-Yi Hsueh <fyhsueh4linux@gmail.com>
+> Is this a custom sysfs to expose and set pin multiplexing?
 
-Thank you for the driver, a few comments below.
+Yes, for four files. gpio2_func, gpioa_func and gpiog_func select the
+function of these three pins. uart_dcd_ri switches GPIO4 and GPIO5
+between GPIO and the UART DCD and RI lines.
 
-...
->  obj-$(CONFIG_KEYBOARD_LPC32XX)		+= lpc32xx-keys.o
-> +obj-$(CONFIG_KEYBOARD_MA35D1) 		+= ma35d1_keypad.o
+The other files in the hunk, i2c_enable, uart_mode, clock_ctl and
+clock, are in mainline since v5.13. The patch only adds a callback
+argument to their store macro. For i2c_enable and uart_mode, the
+callback updates the mask of the GPIO lines.
 
-Stray space before the tabs.
+> I think this hacking needs to stop.
+>
+> This driver needs to be using proper pin control.
+>
+> If I was doing this I would spawn a new platform device,
+> figure out some transport mechanism and create a new
+> combined pin control and GPIO driver in drivers/pinctrl/* for this.
 
-...
-> +	int irq;
-> +	bool running;	/* protected by input->mutex */
-> +};
+This fits the MFD split that we discussed in the v1 thread, with the
+pin control and GPIO driver as one child device. There I wrote that I
+would land the current driver first, and do the MFD split as its own
+series once this one is in the tree [1]. I keep that plan.
 
-Why do we need "running"? Input core pairs open() and close() under
-input->mutex on input_device_enabled() transitions, and suspend() and
-resume() both check input_device_enabled() while userspace is frozen.
-The only case where it makes a difference is if clk_prepare_enable()
-fails on resume and a later close() or suspend() calls
-ma35d1_keypad_disable() again. If that is what you are guarding against,
-please add a brief comment; otherwise please drop it.
+> 1. Do what I did in
+>   commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
+>   "HID: mcp2221: Add module parameter to enfoce GPIO mode"
+>   and control the mode with a module parameters instead
+>   of custom sysfs files.
 
-...
-> +/* Release software key states when hardware scanning is stopped. */
-> +static void ma35d1_keypad_release_keys(struct ma35d1_keypad *keypad)
-> +{
-> +	struct input_dev *input = keypad->input;
-> +	unsigned int row, col, scan, code;
-> +	bool reported = false;
-> +
-> +	for (row = 0; row < keypad->rows; row++) {
-> +		for (col = 0; col < keypad->cols; col++) {
-> +			scan = MATRIX_SCAN_CODE(row, col, keypad->row_shift);
-> +			code = keypad->keycodes[scan];
-> +			if (code == KEY_RESERVED || !test_bit(code, input->key))
-> +				continue;
-> +
-> +			input_event(input, EV_MSC, MSC_SCAN, scan);
-> +			input_report_key(input, code, 0);
-> +			reported = true;
-> +		}
-> +	}
-> +
-> +	if (reported)
-> +		input_sync(input);
-> +}
+For the FT260 this removes functions that the files have now:
 
-Input core already releases pressed keys on suspend, freeze, inhibit,
-and disconnect. Only plain close() does not, and scanning keycodes[]
-against input->key here will emit a bogus MSC_SCAN if two matrix
-positions map to the same keycode (it also checks input->key and
-keycodes[] outside input->event_lock). If you want to release keys on
-close, dropping the synthetic MSC_SCAN would be cleaner, or you can
-just drop this helper and let input core handle it.
+- A parameter like gpio_mode_enforce has one value for all FT260
+  chips in the system. The sysfs files set each chip on its own.
+- It can only switch a pin to GPIO. The three pins have more
+  functions: GPIOA can be TX_ACTIVE or TX_LED, GPIO2 can be
+  SUSPOUT_N, SUSPOUT or PWREN_N, and GPIOG can be BCD_DET, RX_LED or
+  PWREN_N. To select one of these, the user would have to program
+  the eFUSE or an EEPROM with the FTDI tool FT_PROG.
 
-...
-> +		while (events) {
-> +			bit = __ffs(events);
-> +			events &= ~BIT(bit);
+The out-of-tree driver has had the three *_func files since December
+2022, and uart_dcd_ri since March 2024.
 
-Making "events" an unsigned long and using
-for_each_set_bit(bit, &events, 32) would be cleaner than iterating with
-__ffs() manually.
+> 2. Bite the bullet and implement some standardized
+>   sysfs ABI for pin control for selected groups and functions
+>   of a pin controller from userspace. No custom stuff.
+>   This to be done after moving the driver over to
+>   drivers/pinctrl.
 
-...
-> +	keypad = devm_kzalloc(dev, sizeof(*keypad), GFP_KERNEL);
+Documentation/driver-api/pin-control.rst describes no such interface.
+For userspace it has only the debugfs file pinmux-select. As you say,
+this work comes after the move to drivers/pinctrl, so it belongs to
+the MFD series.
 
-Please use devm_kzalloc_obj(dev, *keypad).
+For v5 I propose this:
 
-...
-> +	keypad->clk = devm_clk_get(dev, NULL);
-> +	if (IS_ERR(keypad->clk))
-> +		return dev_err_probe(dev, PTR_ERR(keypad->clk),
-> +				     "failed to get KPI clock\n");
+- Patch 3 adds the gpiochip without the four files. The gpiochip uses
+  the pin functions that the chip reports at probe.
+- The four files move to a separate patch at the end of the series,
+  with an entry in Documentation/ABI/testing/. No other patch
+  depends on it.
 
-Patch 1/2 adds an optional "resets" property to the binding, but the
-driver does not handle it at all. Should probe acquire and deassert it
-with devm_reset_control_get_optional_exclusive_deasserted(), or is there
-a reason to leave reset handling out?
+Without that patch the driver loses functions that users of the
+out-of-tree driver have today. With the chip defaults, GPIO2, GPIOA
+and GPIOG are not GPIO lines, and the driver gives no other way to
+make them GPIO lines. For example, in [2] a user writes 0 to
+gpio2_func to get GPIO2 as a GPIO line.
 
-Thanks.
+Jiri, Benjamin, the separate patch lets you decide on it apart from
+the rest of the series. When the MFD series moves the pins to a pin
+control driver, the files go to Documentation/ABI/obsolete/.
 
--- 
-Dmitry
+[1] https://lore.kernel.org/all/20260926183136.25146-1-michael.zaidman@gmail.com/
+[2] https://github.com/MichaelZaidman/hid-ft260/issues/9
+
+Thanks,
+Michael

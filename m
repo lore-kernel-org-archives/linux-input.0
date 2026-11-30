@@ -1,96 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796003721;
-	b=mR25RujiC7nTWtK65JV5lZrhwAsJImF40zXKAEryjPxv8e0mse1z3EFwjDzLrRiZ5LJJ
-	 kwoAwpmaoSFuiZapBy+UnqrQakWvkfEBpzjIxDZvgdbHI3yy5AbGdcdPE0m9ZzpSGubjZ
-	 D/9kIhmBZN0ieadcLPKvucIseiYvXTVnYivEvghzuNtP4UUcFGVBgYdWJgpwUZ1W8iepM
-	 qRYq4082RrNJkU5od+hnkKRz/OHWnSTeyH3bpuT13S8QEoExCTtdhI9xniVkNPMI3xAJm
-	 TRm/1Iyk6cqar2BKYJVkGUskggOTvbTDmWNonrVlhoQULwbBlSn5nbrlodJsXpeXsAg==
+	t=1796005735;
+	b=tyN/wQvgAEWq6adacztbuVWxAucLDRlBJvWHrApAezBXTm+zSf0SCF0MFhGpWNy516sg
+	 qXcW0ruGTC2G6XKr1YkpRpPCQZKLtEVVGd6oChLvyZusEQCAOCS1co39lRrnDZpLYLeW/
+	 2WkRE+jKPoHOx9erMGHhYqJR8NGeZ0qBr7HQPjjI8u20TMjgEQ4pKH4pRcfpsRc2Q3jwt
+	 Ep0BuA6dVtChzrNHjmVmNQPZbcr16Ashe/sbGaxlB/glEEnGgtEbfZ2BmSsSL4F0dflWt
+	 w533Iyj/v0Qr1Ug6HFcGfY6o9WGZ0jLPg7j5923x+c12k5OWoAdlVX2j1QdWjUAPpZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003721;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rj+2I3EzYynBABljjb7z81f2G/51UZnv9zHy1StyJCg=;
-	b=af04AzAB1tJu5LMqWbuQZbBxaQfWxDE2QRzaaQ4hbXjrBwkviOtfUZeaytnnFrXvgQY6
-	 fMxGyXe7nie00y/L+AlGGbCx3OhRmfUWi32xUZxVJKXQiqiLJwpYBae1JVYtSP/j7YAe7
-	 7p7AojZzXy/Km29Cix20lvkyrTETLmJlAFpr92fq3LDKE+9z4hXYslPBSsrZInBgAKEFu
-	 PJa0WbBwkq+uwb0h5/sz1NE0pF2jq0BSCSas6nFwEoOHQe+qI4tnbp1itNvEyqiuD3X2Z
-	 8htVxxAOcTfmo5lwLepUNKnCxWwP7gkuAz+EFrMaeH8bm+tsdWL1h+A91ZxxFUgH+gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005735;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hOGJafJYtVZQE9oHTFWYh4Ua2tEPpp68Z/oRIecqAx0=;
+	b=UN49lKwuSEiKGT5GarIabTrsVKkQqW3qEoNZMBjQpkMmdCy1cs8Ws15w5TN39BhndR3I
+	 2v3zAIEq/m0ySMnpRyVz8zLeCBQDTc8fBGkdDuRjlGBQl0A7lLU3vqXEwrlpd8UH/R3vP
+	 UxihrxldkDUQXAZIfqba55tW4EaGjaUfr/IXbbuAMC97xkBIvpFxWMsK2FbufzzvfYuSW
+	 2AOrbAjuuGdjZJ5iz9r/FPMfMQsYSpmWBR25mtZVk2sY6gedB7UVsPxxokejsoWntKRyM
+	 S20yFILUq9Wdfkgpxsj7U4fdGBeZVQH5+WCFzb5LC/+16WW4Qo8Lkh02gNlJnteDPYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfkTsCeV;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3xipbou;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05BC2606A687
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 01:55:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05BC2606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C585606A31D;
+	Mon, 30 Nov 2026 02:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C585606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfkTsCeV
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so408058a91.0
-        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 17:55:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796003720; x=1796608520; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rj+2I3EzYynBABljjb7z81f2G/51UZnv9zHy1StyJCg=;
-        b=dfkTsCeVXtK23t84GrqwuTmh9lAxVroft70MnKTqyhpuQyrZc95DgpNub+PueaKTBS
-         NBVFh9l1ApwXBuOSSwTStgQwbi1SAAgWJIM//5sOIKCUp0jKLuGPEPGfbIhq/mrgUrm+
-         SSLQabPcI7HqqTyWRGp/0VDsMv5yQYo2ZgJyutBB1CkDfiz8yYv2UO7BGlFCEOeDn0ig
-         BI4pykQJOmmg9rQI/U4tkasY3wpmys25kritPLvVJd73jHi73rcvD96tG1ux5rKV0Ilb
-         y3ldbm23eXIKvhYWzF5XwzZ860pSz/AcBZEuBAzAjy6gadccaubV0LqMNibHSCnU9+02
-         N4PQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796003720; x=1796608520;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rj+2I3EzYynBABljjb7z81f2G/51UZnv9zHy1StyJCg=;
-        b=iZClPhj5HJXBEc7+lQ/CYnCGzO4MD8DwBwaISRUi0ucD9e5IH0rBQLwSNQz7XPwxhL
-         G1OZRVEJWzneO9vG+oHzVppZtTFVFrnReJO9aEv5xoBcprISHkiqjjNDcrykVtgGp2JO
-         r7wh5jkBz5ZrV2QcJckA0bIp84S1Cs68AnRdyshC+ZMZMkxtvGVqgu24r4j+I+XW81oH
-         GeFJxio4Qg3Akimord9p9KV4HAFqa04EXXkY+CwC/Ug8bRQMHQDQaItj61nJgMMUjCqF
-         4NaRz7kXP69hQ1xWudBWEKixO5c4VK6NS37BY2QQU3YT2zF5qzcTgl3ZBSRvNnCyZYkQ
-         cLpw==
-X-Forwarded-Encrypted: i=1; AL+hErFROy3rkgnOr4cGqjEtmJA6MEWhDvlGwfr+tGjgC05gQcOTrkyPTlE0T6ISom+l7J1qNmyvoWXQIlJDHg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ct958+DOLUgro7TxW7CWwhuPxy6ZAZNcySNq9nQUtJs+zp0AO
-	LfrwN/Y1VxmvqpB2/akHnnHVya5Busr0GEW5Ab96g9/ALlHiIkjbEcof
-X-Gm-Gg: AZFdTZcHf46FOyVjT6+q4oKlbReuXubeoFcGdcndw4SaGl88p7KqyQqkejy7NENDNig
-	hI6mW5OGgefz9h/Gyw3i7S/Z0FqHvQXHp/8JKhQx4DBvM53vDQhtYKGkOsKYsKuwO7AcRZDbXWw
-	IMZcg9yBNj4KbNboptdTU7EkvW8qOL8G11GXtijIgxgnnoCXQApkfc/U4rh9Jg9OytrQTLzsMzw
-	AXwrD1ML9zaahSN0NRv+nVBow7plcdAyBNz2YkInpJqWRvgAvJ93MahMpGhnlQSHkvjs5+R/AY5
-	c/34Hc3nTDp1brepsDNtrXYJ0Q1ykBJmVWJ8HbMUOU9KxFwVuQrM2kZ2B8UpGwlPwmX30FkiII0
-	gwQE41DrE6eMPxMODh/ZidveqDXol9jrH7uvODWdftryRVhouVXQB/kNxYagh/sr+Ja5YNZpOuw
-	DsljYmn9b71dvtXa4krpRrEs1Sjdf4thBiwIl+UxpPuTAFb0AlvuWIQiITuWHw/IC7jof+Btc9a
-	PH8S5xOdeYEWHT4j0RdMsxslOrbQJvvkc5yC3ye5uzQA++NHQVKA8zuEIkVT8rfO4ru6DYVAJwh
-	t/wi2oDTZlL1QWVS0zYxz4eHXaPHjzT27kwLv6LSNlB26GBThUJHXLl2HGHpS4J+RIqhbrwK0Qi
-	zmDPAF6BHKtuSftSUASusx+9ZqRYvYxRR+Xt4ynJCoiVWhg04hg==
-X-Received: by 2002:a17:90b:3d4d:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3b41c95b149mr31549700a91.40.1796003720292;
-        Sun, 29 Nov 2026 17:55:20 -0800 (PST)
-Received: from sscapacity ([115.145.173.196])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d639fdsm53085732a91.10.2026.11.29.17.55.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 17:55:16 -0800 (PST)
-From: Jaegyun Lee <dreams200260@gmail.com>
-To: Ping Cheng <ping.cheng@wacom.com>,
-	Jason Gerecke <jason.gerecke@wacom.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: Jaegyun Lee <dreams200260@gmail.com>,
-	linux-input@vger.kernel.org,
-	Jinmo Yang <jinmo44.yang@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] HID: wacom: fix use-after-free of battery power supply from input path
-Date: Mon, 30 Nov 2026 01:54:55 +0000
-Message-ID: <20261130015457.2127701-1-dreams200260@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J3xipbou
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796005734; x=1827541734;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3ps5lJxL8+mzju3DskaGXB03PBNLojiA07DtrjF4QN4=;
+  b=J3xipbou0lNOUHNNQt2UwyGEVkP3tBWSB6FG3xuPJb+ZQwKh+4PTnlV8
+   0IJ0qPuRu6ZzXwYXtW3ilkXnkdROCJp486w+sHHGx80WfaCoEIJ83jHEp
+   KJ7v5tnuPfIWPLerOUoWHz9hTA9RR96oRdMmkDBvLwLizMopsBLMj3rld
+   xmEFhdSOVSRu9bbGo7vPF7KtM3S1gWWQDDSYeo4PTek2gZr43cqZOlK2u
+   Bnol6aWP/xNt/zJRVE+1+6YU2Va9jNW/Onw1sR9sIuc8BLn6CQE8TVgx3
+   S6bL2X7KuEwGkQHt6t7fJB3JZhVT8Rc7fC6lACP1qb2rKQqKIeBsP1/JY
+   A==;
+X-CSE-ConnectionGUID: FUz4lI/6Qyqho2pRbXrhaw==
+X-CSE-MsgGUID: eJJjKnnGTSepwF/PfzQVOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4811893"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4811893"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:53 -0800
+X-CSE-ConnectionGUID: iDQHFH7VSumKrF8UdTUZhw==
+X-CSE-MsgGUID: ZCRqYLY2SHOIQInv9sSDjA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12688795"
+Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:28:45 -0800
+Date: Mon, 30 Nov 2026 10:28:38 +0800
+From: Zhenzhong Duan <zhenzhong.duan@intel.com>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH 16/17] driver core: Document trust admission and initrd
+ authorization
+Message-ID: <awzfVpjr0UWk5PJD@gnr-sp-2s-612>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-16-1e536825b4eb@nvidia.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -100,223 +110,354 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261105-device-trust-core-v1-16-1e536825b4eb@nvidia.com>
 
-__wacom_notify_battery() runs from the HID input report path and calls
-power_supply_changed() on wacom_battery->battery without any locking.
-wacom_destroy_battery() releases that supply with devres_release_group()
-from wacom_battery_work(), wacom_aes_battery_handler() and
-wacom_wireless_work(), and only then clears ->battery.  An input report
-that arrives during the release makes power_supply_changed() touch freed
-memory.
+On Thu, Nov 05, 2026 at 01:42:29PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
+> 
+> Policy agents and bus drivers need a shared definition of authorization,
+> commitment and active trust across boot and device lifetime.
+> 
+> Document the admission state machine and disabled-to-authorized initrd
+> sequence, including built-in probes and pending work. Explain DMA domain
+> preparation, binding restrictions, device replacement and current userspace
+> integration requirements. Distinguish attestation and containment from the
+> permission to bind a functional driver.
+> 
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> ---
+>  .../driver-api/driver-model/device-trust.rst       | 294 +++++++++++++++++++++
+>  Documentation/driver-api/driver-model/index.rst    |   1 +
+>  2 files changed, 295 insertions(+)
+> 
+> diff --git a/Documentation/driver-api/driver-model/device-trust.rst b/Documentation/driver-api/driver-model/device-trust.rst
+> new file mode 100644
+> index 0000000000000..1013784daeaca
+> --- /dev/null
+> +++ b/Documentation/driver-api/driver-model/device-trust.rst
+> @@ -0,0 +1,294 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +============
+> +Device trust
+> +============
+> +
+> +Device trust controls how the kernel uses a device. It does not verify the
+> +device's identity or firmware. Driver core tracks the requested policy,
+> +permission to bind, and active trust level separately.
+> +
+> +Policy and active trust
+> +=======================
+> +
+> +The writable ``trust_policy`` attribute accepts ``default``, ``disabled``,
+> +``adversary``, or ``full``. The bus may set the initial policy; otherwise it
+> +starts as ``default``. Boot options can override it for all devices, a
+> +named driver, or an individual device. See `Boot policy`_ for precedence.
+> +
+> +The read-only ``trust`` attribute reports the active trust level:
+> +
+> +``DEVICE_TRUST_DISABLED`` (``disabled``)
+> +  There is no active driver setup or binding. The requested policy decides
+> +  whether a later bind is allowed.
+> +
+> +``DEVICE_TRUST_ADVERSARY`` (``adversary``)
+> +  The kernel treats the device as potentially malicious. The bus and DMA
+> +  layers must enforce the restrictions needed to operate it.
+> +
+> +``DEVICE_TRUST_FULL`` (``full``)
+> +  The device uses the normal privileges allowed by the bus and DMA policy.
+> +
+> +Policy resolution
+> +=================
+> +
+> +A bus can implement ``bus_type::trust_resolve`` to choose the active level
+> +from the device, candidate driver, and requested policy. For ``default``,
+> +it may use topology or firmware information. Other policies must resolve
+> +to the matching level or fail.
+> +
+> +The callback must not enable the device or grant DMA access. Those steps
+> +belong in setup callbacks, after resolution and before probe.
+> +
+> +Without this callback, ``default`` and ``full`` resolve to
+> +``DEVICE_TRUST_FULL``, and ``adversary`` to ``DEVICE_TRUST_ADVERSARY``.
+> +Explicit ``disabled`` blocks binding. The bus remains responsible for
+> +enforcing the chosen level's restrictions.
+> +
+> +Admission and policy writes
+> +===========================
+> +
+> +Authorization is userspace's choice of adversary or full for a disabled
+> +device. Commitment happens when the kernel accepts a policy and operating
+> +level, before starting driver setup. Both limit later policy changes.
+> +
+> +The states below are internal; they are not additional sysfs values.
+> +``P`` is the requested policy and ``L`` is the committed operating level.
+> +
+> +.. list-table:: Admission states
+> +   :header-rows: 1
+> +   :widths: 25 40 35
+> +
+> +   * - State
+> +     - Meaning
+> +     - Policy writes
+> +   * - SELECTABLE
+> +     - The device has not been authorized or committed.
+> +     - Any policy is allowed. Selecting disabled enters WAITING.
+> +   * - WAITING
+> +     - Policy is disabled - no operating level is committed.
+> +     - Choose adversary or full to enter AUTHORIZED(P).
+> +   * - AUTHORIZED(P)
+> +     - Userspace has chosen adversary or full from WAITING.
+> +     - The policy cannot change, even before setup begins.
+> +   * - COMMITTED(P, L)
+> +     - The kernel has accepted P and L for setup.
+> +     - Neither the policy nor the operating level can change.
+> +
+> +Bus defaults and boot options set the initial state: disabled starts in
+> +WAITING; other policies start in SELECTABLE. Driver boot rules apply later,
+> +when a matching driver attempts to bind. They may still replace this
+> +initial state, including WAITING, unless a per-device boot entry or a
+> +successful policy write takes precedence.
+> +
+> +Userspace cannot move WAITING back to SELECTABLE by writing ``default``.
+> +Choosing adversary or full from WAITING locks that policy immediately.
+> +
+> +After boot initialization, the state transitions are::
+> +
+> +  SELECTABLE ----select disabled----> WAITING
+> +      |                                 |
+> +      |                             authorize
+> +      |                           adversary/full
+> +      |                                 |
+> +      |                                 v
+> +      |                            AUTHORIZED(P)
+> +      |                                 |
+> +      +------ permitted resolution -----+
+> +                       |
+> +                       v
+> +                 COMMITTED(P, L)
+> +
+> +Binding and device lifetime
+> +============================
+> +
+> +A manual bind that reaches WAITING returns ``-EPERM`` before driver or DMA
+> +setup. Automatic matching skips the rejected driver and tries the next
+> +candidate. Repeated rejected attempts leave the policy writable for later
+> +authorization.
+> +
+> +Active trust stays at L through DMA setup, probe, operation, removal, and
+> +``bus_type::dma_cleanup``. It returns to disabled only after cleanup ends.
+> +
+> +The state lasts for the device object's lifetime, including the switch
+> +from initrd to the root filesystem. Unbinding and rebinding a registered
+> +device does not reset it. A removed device cannot be registered again; a
+> +new object starts with bus and boot policy.
+> +
+> +A driver can claim a USB interface before it is registered. The claim fails
+> +if the interface's own policy is disabled. A driver rule and other claims
+> +are admitted when the interface is registered, and a refusal then releases
+> +the claim. The policy of a claimed interface cannot be changed, and
+> +registration does not admit it while ``drivers_autoprobe`` is disabled.
+> +
+> +Boot policy
+> +===========
+> +
+> +Built-in drivers can probe before userspace starts. Use boot options to
+> +set their initial policy. All three options accept default, disabled,
+> +adversary, and full.
+> +
+> +``device_trust.default=`` sets policy for all devices. If omitted or set
+> +to default, it preserves bus policy. Other values replace bus policy,
+> +including topology and removability defaults. The last valid value wins;
+> +invalid values are reported and ignored.
+> +
+> +``device_trust=`` sets policy for individual devices::
+> +
+> +  device_trust=pci:0000:01:00.0=adversary,pci:0000:02:00.0=disabled
+> +
+> +Each entry is ``<bus>:<device>=<policy>``. Names must match
+> +``/sys/bus/<bus>/devices/<device>`` exactly. The first colon separates the
+> +bus name; later colons are part of the device name. Names cannot contain
+> +whitespace, control characters, commas, equals signs, or double quotes.
+> +Wildcards are not supported.
+> +
+> +A device entry overrides driver rules, the global setting, and bus policy,
+> +regardless of option order. Explicit default asks the bus or generic
+> +resolver to choose a level, even if the global setting is disabled. The
+> +last entry for a device wins. If the option is repeated, the last valid
+> +list replaces all earlier lists. A malformed list is ignored in full,
+> +with a warning.
+> +
+> +``device_trust.driver=`` sets policy by driver name::
+> +
+> +  device_trust.driver=pci:e1000=disabled,pci:nvme=full
+> +
+> +Each entry is ``<bus>:<driver>=<policy>``. Use exact names from
+> +``/sys/bus/<bus>/drivers/<driver>``, not module names or aliases. The name
+> +restrictions and list handling are the same as for device entries. The
+> +two lists are independent. Driver rules cover built-in drivers, modules,
+> +and hotplug.
+> +
+> +The first bind attempt with a matching driver rule applies it before
+> +resolution and setup. It overrides bus and global defaults, including
+> +global disabled. It cannot override a per-device entry, any successful
+> +sysfs policy write, or an existing authorization or commitment. It applies
+> +only once per device object, even if resolution or setup fails.
 
-With CONFIG_DEBUG_OBJECTS_WORK=y on v7.4-rc5, the supply is freed with
-its ->changed_work still queued:
+In a corner case, if two drivers matching a device, first failed probe and
+next driver inherits a policy that was chosen for a different driver.
+E.g., device_trust.driver=pci:drvA=full,pci:drvB=adversary
 
-[   22.884165] ODEBUG: free active (active state 0) object: (____ptrval____) object type: work_struct hint: power_supply_changed_work+0x0/0x290
-[   22.885513] WARNING: lib/debugobjects.c:629 at debug_print_object+0x1a4/0x3b0, CPU#1: kworker/1:1/40
-[   22.889350] CPU: 1 UID: 0 PID: 40 Comm: kworker/1:1 Not tainted 7.4.0-rc5 #20 PREEMPT
-[   22.890096] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
-[   22.891060] Workqueue: events wacom_battery_work
-[   22.898926] Call Trace:
-[   22.899671]  debug_check_no_obj_freed+0x496/0x5f0
-[   22.902563]  kfree+0x2a8/0x5b0
-[   22.903327]  device_release+0xd7/0x280
-[   22.904590]  kobject_put+0x1b8/0x340
-[   22.904971]  device_unregister+0x2c/0x40
-[   22.905334]  release_nodes+0xbc/0x380
-[   22.906171]  devres_release_group+0x1c7/0x2d0
-[   22.907351]  wacom_battery_work+0xec/0x180
-[   22.907714]  process_one_work+0xa81/0x1ac0
-[   22.910051]  worker_thread+0x728/0x1060
-[   22.910994]  kthread+0x3ac/0x4a0
-[   22.911295]  ret_from_fork+0x7a9/0x9b0
-[   22.913392]  ret_from_fork_asm+0x1a/0x30
+drvB's policy is ignored, and drvB runs at FULL instead of the ADVERSARY level
+it was configured for.
 
-Protect ->battery with a per-battery spinlock: the input path holds it
-across power_supply_changed(), and teardown takes and clears the pointer
-under it before releasing the supply.
+Do we allow driver policy outlive beyong that driver's binding lifetime.
 
-Clearing ->battery first lets wacom_battery_work() open a new devres
-group while another worker is still releasing the old one.  Both groups
-are keyed by &battery->bat_desc and find_group() returns the newest, so
-if the new group is opened before the teardown looks it up, the teardown
-releases the new group and the creator's devres_close_group() hits the
-BUG_ON() in add_dr() on the old, already closed group.  Serialize
-creation against teardown with a dedicated mutex.  wacom->lock cannot be
-used: power_supply_unregister() waits for the brightness work of any LED
-bound to the supply's triggers, and wacom_led_brightness_set() takes
-wacom->lock.
+Thanks
+Zhenzhong
 
-Do the same for the remote batteries.
-
-Fixes: fce9957d8f61 ("HID: wacom: Allow dynamic battery creation/destruction")
-Cc: stable@vger.kernel.org
-Co-developed-by: Jinmo Yang <jinmo44.yang@gmail.com>
-Signed-off-by: Jinmo Yang <jinmo44.yang@gmail.com>
-Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
----
- drivers/hid/wacom.h     |  2 ++
- drivers/hid/wacom_sys.c | 47 +++++++++++++++++++++++++++++++++++------
- drivers/hid/wacom_wac.c |  3 +++
- 3 files changed, 46 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/hid/wacom.h b/drivers/hid/wacom.h
-index d2398b1cdbb2..1f70b0ef55bc 100644
---- a/drivers/hid/wacom.h
-+++ b/drivers/hid/wacom.h
-@@ -132,6 +132,7 @@ struct wacom_battery {
- 	struct wacom *wacom;
- 	struct power_supply_desc bat_desc;
- 	struct power_supply *battery;
-+	spinlock_t battery_lock;
- 	char bat_name[WACOM_NAME_MAX];
- 	int bat_status;
- 	int battery_capacity;
-@@ -160,6 +161,7 @@ struct wacom {
- 	struct wacom_wac wacom_wac;
- 	struct hid_device *hdev;
- 	struct mutex lock;
-+	struct mutex battery_mutex;
- 	struct work_struct wireless_work;
- 	struct work_struct battery_work;
- 	struct work_struct remote_work;
-diff --git a/drivers/hid/wacom_sys.c b/drivers/hid/wacom_sys.c
-index deed513bf5c0..8e52f035b8c2 100644
---- a/drivers/hid/wacom_sys.c
-+++ b/drivers/hid/wacom_sys.c
-@@ -1824,11 +1824,16 @@ static int __wacom_initialize_battery(struct wacom *wacom,
- 	struct power_supply_config psy_cfg = { .drv_data = battery, };
- 	struct power_supply *ps_bat;
- 	struct power_supply_desc *bat_desc = &battery->bat_desc;
-+	unsigned long flags;
- 	unsigned long n;
- 	int error;
- 
--	if (!devres_open_group(dev, bat_desc, GFP_KERNEL))
-+	mutex_lock(&wacom->battery_mutex);
-+
-+	if (!devres_open_group(dev, bat_desc, GFP_KERNEL)) {
-+		mutex_unlock(&wacom->battery_mutex);
- 		return -ENOMEM;
-+	}
- 
- 	battery->wacom = wacom;
- 
-@@ -1850,13 +1855,17 @@ static int __wacom_initialize_battery(struct wacom *wacom,
- 
- 	power_supply_powers(ps_bat, &wacom->hdev->dev);
- 
-+	spin_lock_irqsave(&battery->battery_lock, flags);
- 	battery->battery = ps_bat;
-+	spin_unlock_irqrestore(&battery->battery_lock, flags);
- 
- 	devres_close_group(dev, bat_desc);
-+	mutex_unlock(&wacom->battery_mutex);
- 	return 0;
- 
- err:
- 	devres_release_group(dev, bat_desc);
-+	mutex_unlock(&wacom->battery_mutex);
- 	return error;
- }
- 
-@@ -1870,11 +1879,21 @@ static int wacom_initialize_battery(struct wacom *wacom)
- 
- static void wacom_destroy_battery(struct wacom *wacom)
- {
--	if (wacom->battery.battery) {
-+	struct power_supply *battery;
-+	unsigned long flags;
-+
-+	mutex_lock(&wacom->battery_mutex);
-+
-+	spin_lock_irqsave(&wacom->battery.battery_lock, flags);
-+	battery = wacom->battery.battery;
-+	wacom->battery.battery = NULL;
-+	spin_unlock_irqrestore(&wacom->battery.battery_lock, flags);
-+
-+	if (battery)
- 		devres_release_group(&wacom->hdev->dev,
- 				     &wacom->battery.bat_desc);
--		wacom->battery.battery = NULL;
--	}
-+
-+	mutex_unlock(&wacom->battery_mutex);
- }
- 
- static void wacom_aes_battery_handler(struct work_struct *work)
-@@ -2062,6 +2081,9 @@ static int wacom_initialize_remotes(struct wacom *wacom)
- 	if (!remote)
- 		return -ENOMEM;
- 
-+	for (i = 0; i < WACOM_MAX_REMOTES; i++)
-+		spin_lock_init(&remote->remotes[i].battery.battery_lock);
-+
- 	wacom->remote = remote;
- 
- 	spin_lock_init(&remote->remote_lock);
-@@ -2692,13 +2714,24 @@ static void wacom_wireless_work(struct work_struct *work)
- static void wacom_remote_destroy_battery(struct wacom *wacom, int index)
- {
- 	struct wacom_remote *remote = wacom->remote;
-+	struct power_supply *battery;
-+	unsigned long flags;
- 
--	if (remote->remotes[index].battery.battery) {
-+	mutex_lock(&wacom->battery_mutex);
-+
-+	spin_lock_irqsave(&remote->remotes[index].battery.battery_lock, flags);
-+	battery = remote->remotes[index].battery.battery;
-+	remote->remotes[index].battery.battery = NULL;
-+	spin_unlock_irqrestore(&remote->remotes[index].battery.battery_lock,
-+			       flags);
-+
-+	if (battery) {
- 		devres_release_group(&wacom->hdev->dev,
- 				     &remote->remotes[index].battery.bat_desc);
--		remote->remotes[index].battery.battery = NULL;
- 		remote->remotes[index].active_time = 0;
- 	}
-+
-+	mutex_unlock(&wacom->battery_mutex);
- }
- 
- static void wacom_remote_destroy_one(struct wacom *wacom, unsigned int index)
-@@ -2959,6 +2992,8 @@ static int wacom_probe(struct hid_device *hdev,
- 	}
- 
- 	mutex_init(&wacom->lock);
-+	mutex_init(&wacom->battery_mutex);
-+	spin_lock_init(&wacom->battery.battery_lock);
- 	INIT_DELAYED_WORK(&wacom->init_work, wacom_init_work);
- 	INIT_DELAYED_WORK(&wacom->aes_battery_work, wacom_aes_battery_handler);
- 	INIT_WORK(&wacom->wireless_work, wacom_wireless_work);
-diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
-index ab89a11d6740..6066551aea09 100644
---- a/drivers/hid/wacom_wac.c
-+++ b/drivers/hid/wacom_wac.c
-@@ -95,6 +95,7 @@ static void __wacom_notify_battery(struct wacom_battery *battery,
- 		       battery->bat_charging     != bat_charging  ||
- 		       battery->bat_connected    != bat_connected ||
- 		       battery->ps_connected     != ps_connected;
-+	unsigned long flags;
- 
- 	if (changed) {
- 		battery->bat_status = bat_status;
-@@ -103,8 +104,10 @@ static void __wacom_notify_battery(struct wacom_battery *battery,
- 		battery->bat_connected = bat_connected;
- 		battery->ps_connected = ps_connected;
- 
-+		spin_lock_irqsave(&battery->battery_lock, flags);
- 		if (battery->battery)
- 			power_supply_changed(battery->battery);
-+		spin_unlock_irqrestore(&battery->battery_lock, flags);
- 	}
- }
- 
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.53.0
-
+> +
+> +After a disabled driver rule applies, rejected probes and driver changes
+> +leave the device in WAITING until userspace authorizes it. Before any rule
+> +applies, a driver with no matching rule may still bind. Use global or
+> +per-device disabled to block every driver.
+> +
+> +For example, an initrd can hold all devices except one needed at boot::
+> +
+> +  device_trust.default=disabled device_trust=pci:0000:00:01.0=full
+> +
+> +Include exceptions for every device and supplier needed to reach the
+> +initrd and perform attestation. These exceptions allow operation before
+> +fresh initrd attestation. Unlisted devices stay disabled even if their
+> +bus would normally choose adversary or full.
+> +
+> +Global and per-device rules apply before device registration. Buses that
+> +need policy earlier call ``device_trust_init()`` after setting the bus,
+> +name, and initial policy. PCI does this during discovery, before header
+> +fixups, ACS setup, and IOMMU configuration. PCI applies topology and
+> +removability defaults only to default policy. A child's explicit boot
+> +entry overrides inherited policy. Driver rules wait until a candidate
+> +driver is known and cannot change these earlier discovery choices.
+> +
+> +All boot rules remain available for newly discovered devices. Reapplying
+> +initialization to an already registered device does not reset its state.
+> +These options are not runtime controls or proof of hardware identity.
+> +Disabled blocks early binding and allows later authorization. Adversary
+> +and full permit early binding without fresh initrd attestation.
+> +
+> +DMA containment
+> +===============
+> +
+> +Disabled blocks driver binding, not DMA that hardware starts on its own.
+> +The bus and IOMMU must provide containment while a device waits for
+> +authorization.
+> +
+> +For PCI devices whose policy is disabled or adversary at discovery, the
+> +IOMMU core selects a strict translated default domain for the whole group.
+> +AMD domain selection and Intel bypass checks apply the same restriction.
+> +This prepares a disabled device for later adversary authorization without
+> +granting permission to bind. Later full authorization may keep these
+> +restrictions. PCI does not record the ATS capability of such a device, even
+> +after a later full authorization, and sets ACS Translation Blocking for it
+> +where the path supports it.
+> +
+> +Adversary does not require an IOMMU. Without an IOMMU group, or with IOMMU
+> +support compiled out, binding uses the platform's normal DMA configuration.
+> +Adversary policy alone does not provide DMA isolation.
+> +
+> +Binding does not check the IOMMU domain. Neither a driver rule nor a sysfs
+> +policy write reconfigures it, so a policy selected after discovery may
+> +bind with an identity or deferred-invalidation domain. Select the policy
+> +with ``device_trust=`` or ``device_trust.default=`` for it to apply at
+> +discovery. Outside PCI, discovery does not select a domain. Changing a
+> +group's domain type through sysfs is not checked against trust. A setup
+> +failure after commitment leaves the chosen mode fixed; it cannot fall back
+> +to full.
+> +
+> +Adversarial IOMMU mappings that are not aligned to IOMMU pages need an
+> +active SWIOTLB bounce-buffer pool. Low-memory x86 systems may need
+> +``swiotlb=force`` to keep this pool available. Without it, mappings can fail
+> +even after the driver binds.
+> +
+> +Drivers marked ``driver_managed_dma`` bypass the kernel DMA API's default
+> +domain handling and must provide their own DMA containment. Drivers that
+> +do not use DMA need no domain.
+> +
+> +Initrd attestation sequence
+> +===========================
+> +
+> +For a device that uses normal driver attachment, such as a PCI function:
+> +
+> +1. Boot with ``device_trust.default=disabled`` to hold all devices, or
+> +   ``device_trust=pci:0000:01:00.0=disabled`` to hold one. Add exceptions
+> +   needed to reach the initrd and provide DMA containment while waiting.
+> +   ``device_trust.driver=pci:e1000=disabled`` can instead hold a known
+> +   driver; global disabled also covers other drivers. Disabled attempts
+> +   remain in WAITING, including attempts by built-in drivers.
+> +2. In the initrd, control probing and attest the current device through a
+> +   transport that works without its functional driver. Keep policy disabled
+> +   during verification and preparation. Leave it disabled if verification
+> +   fails or is unavailable. Removal or replacement invalidates the result;
+> +   a reused bus address is not proof of identity. Repeat attestation if a
+> +   reset or preparation step invalidates the evidence.
+> +3. Once all checks and preparation are complete, write adversary or full
+> +   to ``trust_policy``. This locks the choice and allows binding.
+> +4. Request binding through ``drivers_probe`` or another attach path. The
+> +   kernel commits the operating level before setup. Retries keep the same
+> +   policy and level. An attachment deferred before the driver's probe
+> +   callback returns ``-EAGAIN``; retry later. A successful write does not
+> +   guarantee that a driver bound, so check the device's ``driver`` link.
+> +
+> +Queued or concurrent probes may start as soon as step 3 completes, before
+> +step 4. Evidence must still be valid when authorizing the device.
+> +Boot exceptions that permit adversary or full allow early operation
+> +without fresh initrd attestation.
+> +
+> +The kernel interface provides neither an attestation transport nor a verifier.
+> +
+> +Driver use and independent properties
+> +=====================================
+> +
+> +Drivers read active trust with ``device_get_trust_level()`` or
+> +``device_is_adversarial()``. They may cache it while bound, but must not
+> +change requested policy or treat trust as proof of other security
+> +properties. Use the adversary check for features such as peer-to-peer DMA,
+> +device memory, PASID/SVA, or paths that bypass the DMA API. General DMA
+> +containment belongs in bus and IOMMU code.
+> +
+> +Discovery code uses ``device_policy_is_adversarial()`` to check requested
+> +policy before binding or after unbind. This helper does not resolve
+> +default policy or report active trust.
+> +
+> +Code that needs the level fixed for the device's lifetime can use
+> +``device_get_committed_trust_level()``. It returns disabled before
+> +commitment and the fixed level afterwards, including after failed setup
+> +or unbind. It does not permit operation while unbound.
+> +
+> +Trust does not describe transport protection, TDISP T=1/RUN, link
+> +encryption, private MMIO, verified evidence, or access to private versus
+> +shared memory. T=1 can use either adversary or full. In particular,
+> +``force_dma_unencrypted()`` describes DMA addressability and must not be
+> +derived from trust.
+> +
+> +Policy writes cannot revoke authorization or switch an operating device
+> +between adversary and full. Stopping it requires a separate procedure to
+> +quiesce the driver, tear down DMA, and contain the device on its bus.
+> diff --git a/Documentation/driver-api/driver-model/index.rst b/Documentation/driver-api/driver-model/index.rst
+> index abeb4b36636b6..af547cd13b2c4 100644
+> --- a/Documentation/driver-api/driver-model/index.rst
+> +++ b/Documentation/driver-api/driver-model/index.rst
+> @@ -9,6 +9,7 @@ Driver Model
+>     bus
+>     design-patterns
+>     device
+> +   device-trust
+>     devres
+>     driver
+>     overview
+> 
+> -- 
+> 2.56.0
+> 

@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998375;
-	b=lC5PdEe0tNhhe1ttVwjYz+cW+MFS0VOEuJ9obgijgPgmBig9sklNvQlVKZzlzYCQS3d8
-	 HeVFKicqRBKAgEJYbjDfgg/GYQxWVsLXxc0PI1msgRAcjRFCndDxgCLAw4RU2bye/VTDR
-	 gEHAl2A6J1Z6lPKMnDs80J4MhwezgABw1/e59fbYB5K4SUpnPuSCsCJvmqTjyYILms1V4
-	 OQPtEkPq2bCKkBPkljGPGe31lX28GL4GgjHVw7bRT0MKlYg4a1CHRlqWPiiaqnJcMfPcV
-	 gaB+ydegdXvyBt+8Xx8LCrp7taDuhGl7+cb52MLEWidcWEx4Ej8HM9f79LiFMBdjykg==
+	t=1796003721;
+	b=mR25RujiC7nTWtK65JV5lZrhwAsJImF40zXKAEryjPxv8e0mse1z3EFwjDzLrRiZ5LJJ
+	 kwoAwpmaoSFuiZapBy+UnqrQakWvkfEBpzjIxDZvgdbHI3yy5AbGdcdPE0m9ZzpSGubjZ
+	 D/9kIhmBZN0ieadcLPKvucIseiYvXTVnYivEvghzuNtP4UUcFGVBgYdWJgpwUZ1W8iepM
+	 qRYq4082RrNJkU5od+hnkKRz/OHWnSTeyH3bpuT13S8QEoExCTtdhI9xniVkNPMI3xAJm
+	 TRm/1Iyk6cqar2BKYJVkGUskggOTvbTDmWNonrVlhoQULwbBlSn5nbrlodJsXpeXsAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998375;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7ktSyFkXy+eluxIqjav3M0VRIq6g69hP8+RliIQ4OHg=;
-	b=KNEpfDaSFGmnCnbHmB/1oyNaJ0yHlEEYpDvzImOSOymnmqvEFY7cFiZappPScDFs3v0/
-	 dNjg9P6+s0E10OT9PSOzHdDC+V/hdauyd1saIiP68D8FSgSOzly9Fs5403UNjxII/Mqfw
-	 CQ3wYORf8rbuR5TQri9dQ4RkndCJtXLqdqqrOnUG77NNuMudNvT15dIoe9Jrei5ef95QO
-	 aw0q2gyNqfeEr6Ip+Mqjog+/OdTXH484kbLNMyp/DkOPjv15H/Qf8Zw8Ub0uptd4IRr0V
-	 UTPEwAJx0LUHkrqwUVvRHwTYh1CB3MF7muo8EPuxhWUisC7ThyadrHJ2DYVo62GM+pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796003721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rj+2I3EzYynBABljjb7z81f2G/51UZnv9zHy1StyJCg=;
+	b=af04AzAB1tJu5LMqWbuQZbBxaQfWxDE2QRzaaQ4hbXjrBwkviOtfUZeaytnnFrXvgQY6
+	 fMxGyXe7nie00y/L+AlGGbCx3OhRmfUWi32xUZxVJKXQiqiLJwpYBae1JVYtSP/j7YAe7
+	 7p7AojZzXy/Km29Cix20lvkyrTETLmJlAFpr92fq3LDKE+9z4hXYslPBSsrZInBgAKEFu
+	 PJa0WbBwkq+uwb0h5/sz1NE0pF2jq0BSCSas6nFwEoOHQe+qI4tnbp1itNvEyqiuD3X2Z
+	 8htVxxAOcTfmo5lwLepUNKnCxWwP7gkuAz+EFrMaeH8bm+tsdWL1h+A91ZxxFUgH+gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UYSK6IU/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfkTsCeV;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7554606A31C;
-	Mon, 30 Nov 2026 00:26:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05BC2606A687
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 01:55:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05BC2606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYSK6IU/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AB501F00897;
-	Mon, 30 Nov 2026 00:26:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998375;
-	bh=7ktSyFkXy+eluxIqjav3M0VRIq6g69hP8+RliIQ4OHg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UYSK6IU/gbfrAr1rlIxVmBwhgz3RHZnlKH7shZomegalBXQvTUePjAyhAZLHVam5O
-	 pw6ZPM59yLLaoGQxhTeH7rr3b5tMD83M5ra2hC7XZ5mLbSlI60wYCoLqWMS8k4MSky
-	 rddRQDk+fEKSZL/tRp+mR4VaI75g1dDVaoPTNZPqWmuMK7RQSsBtDtS1gN7srLpxbp
-	 L+dc9ItyMAlmwmlqOt9q3PHoMmumBXbKXjbJlbsIG3hWxhocIiNaRaQnVF5Aryb8xS
-	 flJ2Dd+3cP6A6vONHzzw6+3sum4y1sFcoMzJw172PvL/Gt6IxvmmucK7CGWGX5aef5
-	 h1DWvJOa3VTtA==
-Message-ID: <sashiko-outbox-240154@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm
- PMI8998 haptics driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Heidelberg" <david@ixit.cz>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 00:26:14 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dfkTsCeV
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so408058a91.0
+        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 17:55:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796003720; x=1796608520; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rj+2I3EzYynBABljjb7z81f2G/51UZnv9zHy1StyJCg=;
+        b=dfkTsCeVXtK23t84GrqwuTmh9lAxVroft70MnKTqyhpuQyrZc95DgpNub+PueaKTBS
+         NBVFh9l1ApwXBuOSSwTStgQwbi1SAAgWJIM//5sOIKCUp0jKLuGPEPGfbIhq/mrgUrm+
+         SSLQabPcI7HqqTyWRGp/0VDsMv5yQYo2ZgJyutBB1CkDfiz8yYv2UO7BGlFCEOeDn0ig
+         BI4pykQJOmmg9rQI/U4tkasY3wpmys25kritPLvVJd73jHi73rcvD96tG1ux5rKV0Ilb
+         y3ldbm23eXIKvhYWzF5XwzZ860pSz/AcBZEuBAzAjy6gadccaubV0LqMNibHSCnU9+02
+         N4PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796003720; x=1796608520;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rj+2I3EzYynBABljjb7z81f2G/51UZnv9zHy1StyJCg=;
+        b=iZClPhj5HJXBEc7+lQ/CYnCGzO4MD8DwBwaISRUi0ucD9e5IH0rBQLwSNQz7XPwxhL
+         G1OZRVEJWzneO9vG+oHzVppZtTFVFrnReJO9aEv5xoBcprISHkiqjjNDcrykVtgGp2JO
+         r7wh5jkBz5ZrV2QcJckA0bIp84S1Cs68AnRdyshC+ZMZMkxtvGVqgu24r4j+I+XW81oH
+         GeFJxio4Qg3Akimord9p9KV4HAFqa04EXXkY+CwC/Ug8bRQMHQDQaItj61nJgMMUjCqF
+         4NaRz7kXP69hQ1xWudBWEKixO5c4VK6NS37BY2QQU3YT2zF5qzcTgl3ZBSRvNnCyZYkQ
+         cLpw==
+X-Forwarded-Encrypted: i=1; AL+hErFROy3rkgnOr4cGqjEtmJA6MEWhDvlGwfr+tGjgC05gQcOTrkyPTlE0T6ISom+l7J1qNmyvoWXQIlJDHg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Ct958+DOLUgro7TxW7CWwhuPxy6ZAZNcySNq9nQUtJs+zp0AO
+	LfrwN/Y1VxmvqpB2/akHnnHVya5Busr0GEW5Ab96g9/ALlHiIkjbEcof
+X-Gm-Gg: AZFdTZcHf46FOyVjT6+q4oKlbReuXubeoFcGdcndw4SaGl88p7KqyQqkejy7NENDNig
+	hI6mW5OGgefz9h/Gyw3i7S/Z0FqHvQXHp/8JKhQx4DBvM53vDQhtYKGkOsKYsKuwO7AcRZDbXWw
+	IMZcg9yBNj4KbNboptdTU7EkvW8qOL8G11GXtijIgxgnnoCXQApkfc/U4rh9Jg9OytrQTLzsMzw
+	AXwrD1ML9zaahSN0NRv+nVBow7plcdAyBNz2YkInpJqWRvgAvJ93MahMpGhnlQSHkvjs5+R/AY5
+	c/34Hc3nTDp1brepsDNtrXYJ0Q1ykBJmVWJ8HbMUOU9KxFwVuQrM2kZ2B8UpGwlPwmX30FkiII0
+	gwQE41DrE6eMPxMODh/ZidveqDXol9jrH7uvODWdftryRVhouVXQB/kNxYagh/sr+Ja5YNZpOuw
+	DsljYmn9b71dvtXa4krpRrEs1Sjdf4thBiwIl+UxpPuTAFb0AlvuWIQiITuWHw/IC7jof+Btc9a
+	PH8S5xOdeYEWHT4j0RdMsxslOrbQJvvkc5yC3ye5uzQA++NHQVKA8zuEIkVT8rfO4ru6DYVAJwh
+	t/wi2oDTZlL1QWVS0zYxz4eHXaPHjzT27kwLv6LSNlB26GBThUJHXLl2HGHpS4J+RIqhbrwK0Qi
+	zmDPAF6BHKtuSftSUASusx+9ZqRYvYxRR+Xt4ynJCoiVWhg04hg==
+X-Received: by 2002:a17:90b:3d4d:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3b41c95b149mr31549700a91.40.1796003720292;
+        Sun, 29 Nov 2026 17:55:20 -0800 (PST)
+Received: from sscapacity ([115.145.173.196])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d639fdsm53085732a91.10.2026.11.29.17.55.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 17:55:16 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Jaegyun Lee <dreams200260@gmail.com>,
+	linux-input@vger.kernel.org,
+	Jinmo Yang <jinmo44.yang@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] HID: wacom: fix use-after-free of battery power supply from input path
+Date: Mon, 30 Nov 2026 01:54:55 +0000
+Message-ID: <20261130015457.2127701-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,327 +99,224 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] Input: race between pmi8998_haptics_work() and
-  pmi8998_haptics_erase()
-- [Medium] Input: premature auto_res_work execution in
-  pmi8998_haptics_auto_res_work()
-- [Low] Input: direct error return in multi-failure qcom-pmi8998-haptics
-  helpers
---
+__wacom_notify_battery() runs from the HID input report path and calls
+power_supply_changed() on wacom_battery->battery without any locking.
+wacom_destroy_battery() releases that supply with devres_release_group()
+from wacom_battery_work(), wacom_aes_battery_handler() and
+wacom_wireless_work(), and only then clears ->battery.  An input report
+that arrives during the release makes power_supply_changed() touch freed
+memory.
 
-commit c3d9968584652dc5c9afb2487c36dd83fdc8de7f
-Author: David Heidelberg <david@ixit.cz>
+With CONFIG_DEBUG_OBJECTS_WORK=y on v7.4-rc5, the supply is freed with
+its ->changed_work still queued:
 
-Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 haptics driver
+[   22.884165] ODEBUG: free active (active state 0) object: (____ptrval____) object type: work_struct hint: power_supply_changed_work+0x0/0x290
+[   22.885513] WARNING: lib/debugobjects.c:629 at debug_print_object+0x1a4/0x3b0, CPU#1: kworker/1:1/40
+[   22.889350] CPU: 1 UID: 0 PID: 40 Comm: kworker/1:1 Not tainted 7.4.0-rc5 #20 PREEMPT
+[   22.890096] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+[   22.891060] Workqueue: events wacom_battery_work
+[   22.898926] Call Trace:
+[   22.899671]  debug_check_no_obj_freed+0x496/0x5f0
+[   22.902563]  kfree+0x2a8/0x5b0
+[   22.903327]  device_release+0xd7/0x280
+[   22.904590]  kobject_put+0x1b8/0x340
+[   22.904971]  device_unregister+0x2c/0x40
+[   22.905334]  release_nodes+0xbc/0x380
+[   22.906171]  devres_release_group+0x1c7/0x2d0
+[   22.907351]  wacom_battery_work+0xec/0x180
+[   22.907714]  process_one_work+0xa81/0x1ac0
+[   22.910051]  worker_thread+0x728/0x1060
+[   22.910994]  kthread+0x3ac/0x4a0
+[   22.911295]  ret_from_fork+0x7a9/0x9b0
+[   22.913392]  ret_from_fork_asm+0x1a/0x30
 
-This commit adds an input force-feedback driver for the haptics module in
-the Qualcomm PMI8998 and PM660 PMICs, supporting LRA and ERM actuators in
-direct and buffer playback modes.
+Protect ->battery with a per-battery spinlock: the input path holds it
+across power_supply_changed(), and teardown takes and clears the pointer
+under it before releasing the supply.
 
-> diff --git a/drivers/input/misc/qcom-pmi8998-haptics.c b/drivers/input/mi=
-sc/qcom-pmi8998-haptics.c
-> new file mode 100644
-> index 0000000000000..480c56bc35f42
-> --- /dev/null
-> +++ b/drivers/input/misc/qcom-pmi8998-haptics.c
-> @@ -0,0 +1,2025 @@
+Clearing ->battery first lets wacom_battery_work() open a new devres
+group while another worker is still releasing the old one.  Both groups
+are keyed by &battery->bat_desc and find_group() returns the newest, so
+if the new group is opened before the teardown looks it up, the teardown
+releases the new group and the creator's devres_close_group() hits the
+BUG_ON() in add_dr() on the old, already closed group.  Serialize
+creation against teardown with a dedicated mutex.  wacom->lock cannot be
+used: power_supply_unregister() waits for the brightness work of any LED
+bound to the supply's triggers, and wacom_led_brightness_set() takes
+wacom->lock.
 
-[ ... ]
+Do the same for the remote batteries.
 
-> +static int pmi8998_haptics_write_play_mode(struct pmi8998_haptics *hapti=
-cs,
-> +					   u8 source)
-> +{
-> +	u8 val;
-> +
-> +	if (!is_haptics_idle(haptics))
-> +		return -EBUSY;
-> +
-> +	val =3D FIELD_PREP(HAP_WF_SOURCE_MASK, source);
-> +	return pmi8998_haptics_write_masked(haptics, HAP_SEL_REG,
-> +					    HAP_WF_SOURCE_MASK, val);
-> +}
+Fixes: fce9957d8f61 ("HID: wacom: Allow dynamic battery creation/destruction")
+Cc: stable@vger.kernel.org
+Co-developed-by: Jinmo Yang <jinmo44.yang@gmail.com>
+Signed-off-by: Jinmo Yang <jinmo44.yang@gmail.com>
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+---
+ drivers/hid/wacom.h     |  2 ++
+ drivers/hid/wacom_sys.c | 47 +++++++++++++++++++++++++++++++++++------
+ drivers/hid/wacom_wac.c |  3 +++
+ 3 files changed, 46 insertions(+), 6 deletions(-)
 
-[ ... ]
+diff --git a/drivers/hid/wacom.h b/drivers/hid/wacom.h
+index d2398b1cdbb2..1f70b0ef55bc 100644
+--- a/drivers/hid/wacom.h
++++ b/drivers/hid/wacom.h
+@@ -132,6 +132,7 @@ struct wacom_battery {
+ 	struct wacom *wacom;
+ 	struct power_supply_desc bat_desc;
+ 	struct power_supply *battery;
++	spinlock_t battery_lock;
+ 	char bat_name[WACOM_NAME_MAX];
+ 	int bat_status;
+ 	int battery_capacity;
+@@ -160,6 +161,7 @@ struct wacom {
+ 	struct wacom_wac wacom_wac;
+ 	struct hid_device *hdev;
+ 	struct mutex lock;
++	struct mutex battery_mutex;
+ 	struct work_struct wireless_work;
+ 	struct work_struct battery_work;
+ 	struct work_struct remote_work;
+diff --git a/drivers/hid/wacom_sys.c b/drivers/hid/wacom_sys.c
+index deed513bf5c0..8e52f035b8c2 100644
+--- a/drivers/hid/wacom_sys.c
++++ b/drivers/hid/wacom_sys.c
+@@ -1824,11 +1824,16 @@ static int __wacom_initialize_battery(struct wacom *wacom,
+ 	struct power_supply_config psy_cfg = { .drv_data = battery, };
+ 	struct power_supply *ps_bat;
+ 	struct power_supply_desc *bat_desc = &battery->bat_desc;
++	unsigned long flags;
+ 	unsigned long n;
+ 	int error;
+ 
+-	if (!devres_open_group(dev, bat_desc, GFP_KERNEL))
++	mutex_lock(&wacom->battery_mutex);
++
++	if (!devres_open_group(dev, bat_desc, GFP_KERNEL)) {
++		mutex_unlock(&wacom->battery_mutex);
+ 		return -ENOMEM;
++	}
+ 
+ 	battery->wacom = wacom;
+ 
+@@ -1850,13 +1855,17 @@ static int __wacom_initialize_battery(struct wacom *wacom,
+ 
+ 	power_supply_powers(ps_bat, &wacom->hdev->dev);
+ 
++	spin_lock_irqsave(&battery->battery_lock, flags);
+ 	battery->battery = ps_bat;
++	spin_unlock_irqrestore(&battery->battery_lock, flags);
+ 
+ 	devres_close_group(dev, bat_desc);
++	mutex_unlock(&wacom->battery_mutex);
+ 	return 0;
+ 
+ err:
+ 	devres_release_group(dev, bat_desc);
++	mutex_unlock(&wacom->battery_mutex);
+ 	return error;
+ }
+ 
+@@ -1870,11 +1879,21 @@ static int wacom_initialize_battery(struct wacom *wacom)
+ 
+ static void wacom_destroy_battery(struct wacom *wacom)
+ {
+-	if (wacom->battery.battery) {
++	struct power_supply *battery;
++	unsigned long flags;
++
++	mutex_lock(&wacom->battery_mutex);
++
++	spin_lock_irqsave(&wacom->battery.battery_lock, flags);
++	battery = wacom->battery.battery;
++	wacom->battery.battery = NULL;
++	spin_unlock_irqrestore(&wacom->battery.battery_lock, flags);
++
++	if (battery)
+ 		devres_release_group(&wacom->hdev->dev,
+ 				     &wacom->battery.bat_desc);
+-		wacom->battery.battery = NULL;
+-	}
++
++	mutex_unlock(&wacom->battery_mutex);
+ }
+ 
+ static void wacom_aes_battery_handler(struct work_struct *work)
+@@ -2062,6 +2081,9 @@ static int wacom_initialize_remotes(struct wacom *wacom)
+ 	if (!remote)
+ 		return -ENOMEM;
+ 
++	for (i = 0; i < WACOM_MAX_REMOTES; i++)
++		spin_lock_init(&remote->remotes[i].battery.battery_lock);
++
+ 	wacom->remote = remote;
+ 
+ 	spin_lock_init(&remote->remote_lock);
+@@ -2692,13 +2714,24 @@ static void wacom_wireless_work(struct work_struct *work)
+ static void wacom_remote_destroy_battery(struct wacom *wacom, int index)
+ {
+ 	struct wacom_remote *remote = wacom->remote;
++	struct power_supply *battery;
++	unsigned long flags;
+ 
+-	if (remote->remotes[index].battery.battery) {
++	mutex_lock(&wacom->battery_mutex);
++
++	spin_lock_irqsave(&remote->remotes[index].battery.battery_lock, flags);
++	battery = remote->remotes[index].battery.battery;
++	remote->remotes[index].battery.battery = NULL;
++	spin_unlock_irqrestore(&remote->remotes[index].battery.battery_lock,
++			       flags);
++
++	if (battery) {
+ 		devres_release_group(&wacom->hdev->dev,
+ 				     &remote->remotes[index].battery.bat_desc);
+-		remote->remotes[index].battery.battery = NULL;
+ 		remote->remotes[index].active_time = 0;
+ 	}
++
++	mutex_unlock(&wacom->battery_mutex);
+ }
+ 
+ static void wacom_remote_destroy_one(struct wacom *wacom, unsigned int index)
+@@ -2959,6 +2992,8 @@ static int wacom_probe(struct hid_device *hdev,
+ 	}
+ 
+ 	mutex_init(&wacom->lock);
++	mutex_init(&wacom->battery_mutex);
++	spin_lock_init(&wacom->battery.battery_lock);
+ 	INIT_DELAYED_WORK(&wacom->init_work, wacom_init_work);
+ 	INIT_DELAYED_WORK(&wacom->aes_battery_work, wacom_aes_battery_handler);
+ 	INIT_WORK(&wacom->wireless_work, wacom_wireless_work);
+diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
+index ab89a11d6740..6066551aea09 100644
+--- a/drivers/hid/wacom_wac.c
++++ b/drivers/hid/wacom_wac.c
+@@ -95,6 +95,7 @@ static void __wacom_notify_battery(struct wacom_battery *battery,
+ 		       battery->bat_charging     != bat_charging  ||
+ 		       battery->bat_connected    != bat_connected ||
+ 		       battery->ps_connected     != ps_connected;
++	unsigned long flags;
+ 
+ 	if (changed) {
+ 		battery->bat_status = bat_status;
+@@ -103,8 +104,10 @@ static void __wacom_notify_battery(struct wacom_battery *battery,
+ 		battery->bat_connected = bat_connected;
+ 		battery->ps_connected = ps_connected;
+ 
++		spin_lock_irqsave(&battery->battery_lock, flags);
+ 		if (battery->battery)
+ 			power_supply_changed(battery->battery);
++		spin_unlock_irqrestore(&battery->battery_lock, flags);
+ 	}
+ }
+ 
 
-> +static void pmi8998_haptics_auto_res_work(struct work_struct *work)
-> +{
-> +	struct pmi8998_haptics *haptics =3D container_of(to_delayed_work(work),
-> +						      struct pmi8998_haptics,
-> +						      auto_res_work);
-> +
-> +	guard(mutex)(&haptics->play_lock);
-> +
-> +	if (!haptics->hw_enabled)
-> +		return;
-> +
-> +	if (!haptics->auto_res_enabled) {
-> +		if (pmi8998_haptics_set_auto_res(haptics, true) < 0)
-> +			return;
-> +		if (haptics->data->hw_auto_res)
-> +			return;
-> +	} else {
-> +		pmi8998_haptics_update_rate(haptics);
-> +		if (!haptics->auto_res_enabled)
-> +			return;
-> +	}
-> +
-> +	mod_delayed_work(system_percpu_wq, &haptics->auto_res_work,
-> +			 msecs_to_jiffies(HAP_AUTO_RES_POLL_MS));
-> +}
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.53.0
 
-[ ... ]
-
-> +static int pm660_haptics_init_chip(struct pmi8998_haptics *haptics)
-> +{
-> +	u8 val =3D HAP_EN_CTL3_DEFAULT;
-> +	int err;
-> +
-> +	err =3D pmi8998_haptics_write(haptics, HAP_EN_CTL3_REG, &val, 1);
-> +	if (err < 0)
-> +		return err;
-> +
-> +	return pmi8998_haptics_write_masked(haptics, HAP_ZX_CFG_REG,
-> +					    HAP_ZX_DET_DEB_MASK,
-> +					    HAP_ZX_DET_DEB_80US);
-> +}
-> +
-> +static int pm660_haptics_config_auto_res(struct pmi8998_haptics *haptics)
-> +{
-> +	u8 val, mask;
-> +	int err;
-> +
-> +	if (haptics->auto_res_mode =3D=3D QCOM_LRA_AUTO_RES_MODE_QWD) {
-> +		val =3D FIELD_PREP(PM660_AUTO_RES_MODE_MASK, PM660_AUTO_RES_QWD) |
-> +		      FIELD_PREP(PM660_CAL_DURATION_MASK, haptics->lra_high_z);
-> +	} else {
-> +		u8 cal_period =3D ilog2(haptics->res_cal_period /
-> +				      HAP_RES_CAL_PERIOD_MIN) + 1;
-> +
-> +		val =3D FIELD_PREP(PM660_AUTO_RES_MODE_MASK, PM660_AUTO_RES_ZXD) |
-> +		      FIELD_PREP(PM660_CAL_DURATION_MASK, haptics->lra_high_z) |
-> +		      PM660_CAL_EOP_EN_BIT |
-> +		      FIELD_PREP(PM660_LRA_RES_CAL_MASK, cal_period);
-> +	}
-> +
-> +	mask =3D PM660_AUTO_RES_MODE_MASK | PM660_CAL_DURATION_MASK |
-> +	       PM660_CAL_EOP_EN_BIT | PM660_LRA_RES_CAL_MASK;
-> +
-> +	err =3D pmi8998_haptics_write_masked(haptics, HAP_LRA_AUTO_RES_REG,
-> +					   mask, val);
-> +	if (err < 0)
-> +		return err;
-> +
-> +	val =3D HAP_SEL_AUTO_RES_PERIOD_BIT |
-> +	      FIELD_PREP(HAP_AUTO_RES_CNT_ERR_DELTA_MASK,
-> +			 HAP_AUTO_RES_CNT_ERR_DELTA_DEF) |
-> +	      HAP_AUTO_RES_ERR_RECOVERY_BIT |
-> +	      FIELD_PREP(HAP_AUTO_RES_EN_DLY_MASK, HAP_AUTO_RES_EN_DLY_DEF);
-> +
-> +	return pmi8998_haptics_write(haptics, HAP_AUTO_RES_CTRL_REG, &val, 1);
-> +}
-
-[Severity: Low]
-This isn't a bug, but input subsystem style prefers that functions with
-multiple failure points (pmi8998_haptics_write_play_mode(),
-pm660_haptics_init_chip(), and pm660_haptics_config_auto_res()) check the
-final call's error and explicitly return 0 on the success path rather than
-ending with "return action(...);".
-
-[ ... ]
-
-> +static int pmi8998_haptics_hw_start_locked(struct pmi8998_haptics *hapti=
-cs)
-> +{
-> +	int err;
-> +
-> +	lockdep_assert_held(&haptics->play_lock);
-> +
-> +	cancel_delayed_work(&haptics->auto_res_work);
-
-[ ... ]
-
-> +	if (haptics->act_type =3D=3D HAP_TYPE_LRA) {
-> +		if (haptics->auto_res_mode =3D=3D QCOM_LRA_AUTO_RES_MODE_QWD) {
-> +			/*
-> +			 * With the quarter-wave detection mode the high impedance is
-> +			 * applied for every LRA cycle, so there is not enough back-EMF
-> +			 * at the start of the playback. Defer enabling auto resonance
-> +			 * until the actuator has vibrated for a few cycles.
-> +			 */
-> +			mod_delayed_work(system_percpu_wq, &haptics->auto_res_work,
-> +					 msecs_to_jiffies(HAPTICS_BACK_EMF_DELAY_MS));
-> +		} else {
-> +			err =3D pmi8998_haptics_set_auto_res(haptics, true);
-> +			if (err < 0) {
-> +				dev_err(haptics->dev, "Error enabling auto_res, err=3D%d\n",
-> +					err);
-> +				goto out_disable;
-> +			}
-> +
-> +			/*
-> +			 * Follow the resonance of the actuator while it is driven, the
-> +			 * measured drive period is read back from the hardware.
-> +			 */
-> +			if (!haptics->data->hw_auto_res)
-> +				mod_delayed_work(system_percpu_wq,
-> +						 &haptics->auto_res_work,
-> +						 msecs_to_jiffies(HAP_AUTO_RES_POLL_MS));
-> +		}
-> +	}
-
-[Severity: Medium]
-Can an already-dispatched pmi8998_haptics_auto_res_work() run immediately
-after pmi8998_haptics_hw_start_locked() releases haptics->play_lock,
-skipping the back-EMF or calibration delay?
-
-CPU0                                    CPU1 (kworker)
-pmi8998_haptics_work()
-  lock(&haptics->play_lock)
-                                        pmi8998_haptics_auto_res_work()
-                                          lock(&haptics->play_lock) [blocks]
-  pmi8998_haptics_hw_start_locked()
-    cancel_delayed_work(&auto_res_work)
-    pmi8998_haptics_set_auto_res(false)
-    ...
-    mod_delayed_work(..., 20 ms)
-  unlock(&haptics->play_lock)
-                                          [acquires play_lock at t =3D 0 ms]
-                                          if (!haptics->auto_res_enabled)
-                                            pmi8998_haptics_set_auto_res(tr=
-ue)
-                                              <-- enables before back-EMF d=
-elay
-
-cancel_delayed_work() cannot cancel a worker already blocked on
-haptics->play_lock, and unlike pmi8998_haptics_stop_work(),
-pmi8998_haptics_auto_res_work() does not check a readiness timestamp after
-acquiring the lock.
-
-In QWD mode, the waiting worker enables auto-resonance at 0 ms without
-waiting HAPTICS_BACK_EMF_DELAY_MS; on PM660 (where hw_auto_res is true), it
-also leaves the 20 ms timer armed, which later sees auto_res_enabled =3D=3D=
- true
-and starts software polling via pmi8998_haptics_update_rate().  In ZXD_EOP
-mode, the waiting worker calls pmi8998_haptics_update_rate() at 0 ms before
-haptics->auto_res_ready has elapsed, reading an uncalibrated period that
-can disable auto-resonance.
-
-Checking time_after_eq(jiffies, haptics->auto_res_ready) in
-pmi8998_haptics_auto_res_work() (and setting auto_res_ready when arming the
-QWD back-EMF delay) would prevent the stale worker from acting early.
-
-[ ... ]
-
-> +static void pmi8998_haptics_work(struct work_struct *work)
-> +{
-> +	struct pmi8998_haptics *haptics =3D container_of(work,
-> +						       struct pmi8998_haptics,
-> +						       work);
-> +
-> +	for (;;) {
-> +		struct pmi8998_haptics_effect *eff =3D NULL;
-> +		int effect_id;
-> +		bool play;
-> +		int err =3D 0;
-> +
-> +		scoped_guard(spinlock_irqsave, &haptics->req_lock) {
-> +			if (!list_empty(&haptics->play_queue)) {
-> +				eff =3D list_first_entry(&haptics->play_queue,
-> +						       struct pmi8998_haptics_effect,
-> +						       play_node);
-> +				list_del_init(&eff->play_node);
-> +				play =3D eff->play_req;
-> +			}
-> +		}
-> +
-> +		if (!eff)
-> +			return;
-> +
-> +		effect_id =3D eff - haptics->effects;
-> +		dev_dbg(haptics->dev, "%s: effect: %d play: %d\n",
-> +			__func__, effect_id, play);
-> +
-> +		scoped_guard(mutex, &haptics->play_lock) {
-> +			if (play)
-> +				err =3D pmi8998_haptics_enable_locked(haptics,
-> +								    effect_id);
-> +			else if (haptics->active_effect_id =3D=3D effect_id)
-> +				err =3D pmi8998_haptics_disable_locked(haptics);
-> +		}
-> +
-> +		if (err < 0)
-> +			dev_err(haptics->dev, "Error setting haptics, err=3D%d\n",
-> +				err);
-> +	}
-> +}
-
-[ ... ]
-
-> +static int pmi8998_haptics_erase(struct input_dev *dev, int effect_id)
-> +{
-> +	struct pmi8998_haptics *haptics =3D input_get_drvdata(dev);
-> +	struct pmi8998_haptics_effect *eff;
-> +
-> +	if (effect_id < 0 || effect_id >=3D HAPTICS_MAX_EFFECTS)
-> +		return -EINVAL;
-> +
-> +	guard(mutex)(&haptics->play_lock);
-> +
-> +	eff =3D &haptics->effects[effect_id];
-> +
-> +	scoped_guard(spinlock_irqsave, &haptics->req_lock)
-> +		list_del_init(&eff->play_node);
-> +
-> +	if (haptics->active_effect_id =3D=3D effect_id)
-> +		pmi8998_haptics_disable_locked(haptics);
-> +
-> +	eff->mode =3D PMI8998_HAPTICS_MODE_NONE;
-
-[Severity: Medium]
-Can pmi8998_haptics_work() race with pmi8998_haptics_erase() (or a stop
-request) by popping eff->play_node and snapshotting play =3D eff->play_req
-before acquiring haptics->play_lock?
-
-CPU0 (kworker)                          CPU1
-pmi8998_haptics_work()
-  lock(&haptics->req_lock)
-  list_del_init(&eff->play_node)
-  play =3D eff->play_req; /* true */
-  unlock(&haptics->req_lock)
-                                        erase_effect()
-                                          pmi8998_haptics_playback(..., 0)
-                                            eff->play_req =3D false
-                                            list_add_tail(&eff->play_node, =
-...)
-                                          pmi8998_haptics_erase()
-                                            lock(&haptics->play_lock)
-                                            list_del_init(&eff->play_node)
-                                            eff->mode =3D PMI8998_HAPTICS_M=
-ODE_NONE
-                                            unlock(&haptics->play_lock)
-  lock(&haptics->play_lock)
-  if (play)
-    pmi8998_haptics_enable_locked()     <-- runs after erase
-
-When pmi8998_haptics_work() finally acquires haptics->play_lock with its
-stale play =3D=3D true snapshot, pmi8998_haptics_enable_locked() either fai=
-ls
-with -EINVAL and logs a spurious dev_err(), or, if a new effect has already
-been uploaded into the freed slot, starts vibrating the new effect after its
-stop request was deleted by pmi8998_haptics_erase().  Popping eff->play_node
-before acquiring haptics->play_lock also prevents start/stop requests from
-coalescing in play_queue while play_lock is held across SPMI writes and
-pmi8998_haptics_wait_idle().
-
-Since pmi8998_haptics_erase() already nests req_lock inside play_lock,
-acquiring play_lock before taking req_lock to dequeue from play_queue in
-pmi8998_haptics_work() would avoid this race and keep request coalescing
-intact.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-qcom-pmi89=
-98-haptics-v8-0-a64ecd72d3bb@ixit.cz?part=3D3

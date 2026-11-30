@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017380;
-	b=n8OQLWOPFRq6Q0nLpvSHV3l59jUKWcUk3Dx6AHO94Y28cCzNkEsVlt1n/4DCdp4TiiTC
-	 9hLZs++O2p8+74FJDYfVUtLGoljTaez8pEVOuNARThMzj0mFs2A4Io78pm4kwv9e6ZX9m
-	 2W8t0lJitSf7a55Jmo4CL7k+lupsjrNLxPb/MwgWXhUMt2mOxXj1fImLIK8wgIZbbaqn8
-	 ciNudTDkn2RvwJML5tkUR8tDMSCa4FRJGb9qMpfh8nusVtmfE28qD3cF/8dTXyoPNhXYr
-	 zeKIDo+wcC3A551VRvOo3ZNB9O2jhD774IC+Q7WBNS3N9DIr5kmGPT81Shwt5FbCuVQ==
+	t=1796017381;
+	b=fO3LlMBQokOkhzfxJwhYenitX5Vl0Rb/h15qXa4aWCfFaMG/zqVjrKuRGRL5PMZk8AEb
+	 gwF6XT0mJvHLb/3h6kXduv2ym6D0zbF5k3B72Peb0fQfC7OA7170qGa36LvQyvishzViW
+	 Mn7/2egxnMYMzh6CpG3uFsAdgGFnPdnaWVfodUlrvXSB5KlVkm5//2ORYDKEP39iQxSVe
+	 h1E1gKTT5hVXb0LVp8GuSisFmQ9ILU+F3yq01WWyrI7LwdVIKmH/fJN+3cblc6Ws6ULyR
+	 dWjh82zTMGCusLBwINtS+D+0cSeIuJeA2+LuC0W069ZDav2oRU9ceAzWQJKUpjDCUbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796017381;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=at04FEIZ5Ye1Dh5P3sHxEaPRFi7viUN7Rlus/BhV6cs=;
-	b=y6jOmHqfGOqcKefdIZ8cms12cCnkmo8Yp08Frzr7q8hgXwf36nZB6tPdVqx8rFyvSrZX
-	 hOnoFoPNdWDGzifdWfpSf71LCwf2ZK9QpG7K+t76dwcC76PSmP8PF3ii4wfmp/QEq+e+p
-	 1+SB0Hf9Wi+kK0UKD17cHI1Y5lkljM8mziZpqJSWPeq267rf6PB6FzbJUQDk4z1PeDdr3
-	 taENUBeEz4oTy59gmQUQaD/5v8hfgKd+WnEsuLzEZdHuaNrfbXzc9cJS0OH4Gc/YeVq+h
-	 LoRYeUtsiFqxGtwBoGCDXEdUggFoY6pNgejPIEer5uqXzdA0LGLIGEJxJq+s6KUq6Gg==
+	bh=pqKW5XlaBEQaOM/1jI70YDIl2C3/+NK+VuzqfWJd3Ok=;
+	b=Mh93ql/2bY9E922fYo6tpEVaW0/gEXYAKdo9V1hUt7DCVxfpOPg4XQbrAycIxJYFcZwn
+	 Zh5vHgs7MuqVTGYYj+Qk7rIM8yQzZEMthV//LsYlnbnKJxsBGjFFwIXB5jnVN6vJPqCbi
+	 L8o2aD7569DIsipaBHxjHxfPMqa6yQBPW4nEZ9FV7rfvA2wWdH+JgYNMlhfclK3jP46aR
+	 AjrFTKz1dYuzZdcUJfsxYgvpxlOq7mp/z/kvb/tSAVhVa0jKRqhyP5vaLleyOUBpQn8kS
+	 LfotLfMhV+hNnoyvgFeiNqr+/8poiHX1AP1dpSmvLeaM/RMrkRQgDbZ+rXNB6dKUgGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cm4l4Fm0;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mflf3F+H;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE526606A331
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 05:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE526606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4100E606A685
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 05:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4100E606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cm4l4Fm0
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so4300426a91.2
-        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 21:42:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mflf3F+H
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cdeaf4ea5e0so2269316a12.1
+        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 21:43:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017379; x=1796622179; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796017381; x=1796622181; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=at04FEIZ5Ye1Dh5P3sHxEaPRFi7viUN7Rlus/BhV6cs=;
-        b=Cm4l4Fm0ufGL6jCRfxx70h+lHk0P+90jFTMwKiF1lXEijCkU0XDfaNSQ8p36KDp4Aw
-         HMnV73Eh45q7zNwvdfek8ajDRvlTAWjlu1BBkUZ5RLW0BQNjcWAGbbX9UHoizC5lt0vb
-         lZI78VIV/GO65orPs2+nVLWghWoVpQtW+n+0BzneldD02updpcqMJoFXGPLH1Dv3fN7B
-         naJdJP53oL7PU4IEUKlHigkpQwTAdgOg51Q5uh4Xh0/B3eLQFnxoZGqxcg3WhIuXrJqF
-         gtONxnfVQlqeLKChMXjj97i8w+1oAZB1T+8v0rLjGn0eRf6d4Q75lbT3+z03ZkQeXUId
-         umtA==
+        bh=pqKW5XlaBEQaOM/1jI70YDIl2C3/+NK+VuzqfWJd3Ok=;
+        b=mflf3F+HFkK839g5Piff/j7rObT1tCUAzd1FYHTJsFwAVb3/6JJcnrMizjMwhIetz+
+         iY26rNCWzpu1S43S0PoxykoNY91exSIqk9nPtfjnWpWJqvEbI5w1HoPwipDkddft3RX4
+         /NLntCEanIzcQeKTIV/okkc5yDUKjaXjodlF55GGKjh8PPkWlqTwzsUlgVI9rvGaFWeJ
+         hMJ217G4nTd1w+9GtEsNMB+o41Hscfks/DVhUC+kYtvuayUfabscuvDiXdEwclVk+pW2
+         v2cdrUTLE7b3Dn0v6nSc68E9M/ouf0qXrtYH7nevDwawZsixeIeTqYgulON/zgSS5wuA
+         P/Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017379; x=1796622179;
+        d=1e100.net; s=20260707; t=1796017381; x=1796622181;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=at04FEIZ5Ye1Dh5P3sHxEaPRFi7viUN7Rlus/BhV6cs=;
-        b=RTMQLWlHo0pQY/Ph3mRD6NcVPeExbe8r8gfkS0qumpAxe3bbkPmW0mn98lOLRjWyBg
-         4oLdT6OS8VQIBO26N6vAhIYlyrXA91SvOfSxhW4oo/jy5sFK3mrtu7tN199WM4aKtOGj
-         sMpyVriodJGXplpcwQP+U3QHLrY+p1iGl2HDjcBhrOba+hIAk3R+rK9jqJsoTphkHE+1
-         I5e+D6Ygn6NNXvoHYRRIT5S0CVnqaHenDo1W77tRa4rklAkwehF7pmoqODRIG+8I5CQm
-         Gzo1rAb+WrojcM1F0DBEpLEQVWHKJS/ewWLTXb2Yp8VVtpPNF8eWvbkGRCUTA+H8CgxT
-         yLBQ==
-X-Gm-Message-State: APuU4Z9YNvHUOfz6meCd5VsYj49LcmJgZWL+vcsaZgwnT3OLteaFICjk
-	/kwWSmsTUcSug4aHzxJWVAEy9af6nQ5otg7KuCcutgjeeSkrKIFsAe5AqEoVug==
-X-Gm-Gg: AZFdTZdFkBvL3Wbvd+FkpX910Nt8IJLhfDyDZer1X5lEN0LqJ1ppNVkfW3hu8jRnobN
-	DoBf493bTQsGL2bOYdxDCdH86aMdc0HOoCe/PwbBFnN2EpmmBhMW7b8pAE3P2VBcd0tB9ia/HhK
-	12wDlaST78d9ybxiw8h3kXb3UNgd7Rzn9e86lFITjVpV5y0R/3hJSGbRvPMhwze0ArnnVyL0MNo
-	u+ETt7Cd39CdagMGjG7FPmHxzZHxINoK2NFo1Z5s1XTegQ+M8da27BY9dIuZaNZPSEA+jqLezpI
-	FePtblgiRjGtPMU5CMLAtIGbvIcZO6/4OaW/nCrtUGUnkaxayQi3rHGzDUiGlX/NSc+3TPnHsqP
-	PUYp4DH85JUWrdz762wGB/ytkfoRFFjLf3z/3jMos9EfZLSefyzvjq+4alK0TtOVHuesVIFnEup
-	lpuTCyq5mB8snQIG3LTRI4DFiZ50JM1zdjpOa8RJkE2J+Pa46vHwpNaTDgLRB9AI10jvYKUA2Z2
-	mZwXPbJvOIQVOwVhHMl4McNntDeHnOKs1mnAujPfOkNBm7BmYXK4SkkrA0AlpbWfVkOxM4bf2Pd
-	nTMP/LHHNhrFt0VLTnWZzJGYl/Gi05dnfDiiEYdLrTc8dtOZUyg79g3KiCEDAqh1R9i8X8bBNA/
-	+5pSvcAgY/idbvq/P
-X-Received: by 2002:a17:90b:4a48:b0:3b1:4018:bfdd with SMTP id 98e67ed59e1d1-3b41c7d5cc7mr28301460a91.7.1796017379398;
-        Sun, 29 Nov 2026 21:42:59 -0800 (PST)
+        bh=pqKW5XlaBEQaOM/1jI70YDIl2C3/+NK+VuzqfWJd3Ok=;
+        b=QJxEsqhrLdyN2rxI8O4Bu3HUwJDMxZ4UCH0ppiBGMQzWHR5NaoUvfABLDbO2AvFjkv
+         O+5MrsJsOrcedGj7V0ni1jrVbq7fJLTkSTe7lFqBMiUVuF9w0GlcM7zNsSCazsdvp4nU
+         MDUQIrDroAtSXnu+cgvANM+9DViGHkRQARMSnK8QpAw7IxxDHBfdmhuoKzcGaCv0AbAk
+         bHlALSh3TKyrqLbrnH18ym4h3EGNCeEAUud8uGCowkXIlBxofIun5uMta7djJ8yOkGhZ
+         dAfKA1VowuDz/DhGINGP5w7uuBfkFmoRMNr9hXI/FPlMUFOC3qFmjgb9sWTfePc2kqE1
+         SjhA==
+X-Gm-Message-State: APuU4Z9hVVReq7Ip0VdHg9eCvfLGIftDEWq6bA0UdoQgFSVSpkZ3+0bm
+	FcxGCfYUd5ImGGtZYxMXufMxOBzlXwO7dEhkkQ2AOEQN3dJL5kxVbEf8hFiiIQ==
+X-Gm-Gg: AZFdTZcTrVJk/XDTZyW9eAbSzfZXPNgX1jpvQd/0jnDA7MPCIrIL5jkKsX/ix4449GY
+	ZD/WDO9jJpUtMtouN7XMqgHzCIfKLjvDyyJXTIjvffO6X5gpkDFmRdqEDTeLW5zdrd7oTOKtsaa
+	nuQAuv/U9A4ykmhDnoIphhnpT4LVKK0b0QRjKecDgAXjRcyxeeM7L5Ifu6d/JzkHUKEpnzMg4uu
+	sIwn7X8ZgRa7+c+Rw70/3lJn6z8v13a43DNji98UWBXV4rr+OltxP+GTpUgKAECNpjQU9CaDMMu
+	803NsUoITniOh5pnC1euAig7vsjfEuX5/7ofa7T2LwNVAM+l5/u4loj7NX70me3WUvQlujb6ShH
+	PSnJwud+k3cB5Jd4OFUDzTZbZpiycjrv5GUj1Pb7AueXG/5AAy06/DMZ5YcEzJYPzGpnQ0OXnWM
+	/ULG0t4PzX2nfrmU7+Y5zZXKcle/Yr9EFSY8ZsxcIpkvMcEg+mZ+eMMrrbY0VoibRDcFpY3mmzA
+	okA90IR8rb2b5UzMfcPIbItOZNA6zmGYnUwOFXCucjxA5YBQv9W+dxJwcWi42U+PJ289+ueW/Pr
+	XLV8w5ZtskA/2yYiaOW89meuxKfMCCtuNeuKMYGy6QElaZPX1ze971B0TRI2eIiKC2oEYnJlthr
+	wd+2GLZDg8/zpkqZu
+X-Received: by 2002:a17:90b:2f8c:b0:3ac:9ed8:f301 with SMTP id 98e67ed59e1d1-3b41c93fac6mr21725738a91.30.1796017380549;
+        Sun, 29 Nov 2026 21:43:00 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm57059306a91.8.2026.11.29.21.42.58
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm57059306a91.8.2026.11.29.21.42.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:42:58 -0800 (PST)
+        Sun, 29 Nov 2026 21:43:00 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: linux-input@vger.kernel.org
 Cc: Lee Jones <lee@kernel.org>,
 	Vojtech Pavlik <vojtech@ucw.cz>,
 	Guanglei Zhu <zhugl3@xiaopeng.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 7/8] Input: adi - use BIT() and GENMASK() for bitmasks and bit checks
-Date: Sun, 29 Nov 2026 21:42:44 -0800
-Message-ID: <20261130054245.2215181-8-dmitry.torokhov@gmail.com>
+Subject: [PATCH 8/8] Input: adi - clean up formatting
+Date: Sun, 29 Nov 2026 21:42:45 -0800
+Message-ID: <20261130054245.2215181-9-dmitry.torokhov@gmail.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
 References: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
@@ -101,88 +101,274 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace raw hexadecimal bitmasks and open-coded bit shifts with BIT()
-and GENMASK() helpers for the capability flags, gameport strobe mask,
-stream data bit, and pad direction decoding.
+Wrap the static capability and hat-mapping tables within 80 columns,
+add missing blank lines between declarations, move assignments out of
+conditionals, split single-line statements and chained assignments onto
+separate lines, balance braces and remove redundant void return
+statements, and fix switch, conditional, and error-label indentation.
 
 No functional changes intended.
 
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/input/joystick/adi.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ drivers/input/joystick/adi.c | 129 ++++++++++++++++++++++++-----------
+ 1 file changed, 90 insertions(+), 39 deletions(-)
 
 diff --git a/drivers/input/joystick/adi.c b/drivers/input/joystick/adi.c
-index 6eb8dabda4e5..787af165db2a 100644
+index 787af165db2a..9d461734a3d1 100644
 --- a/drivers/input/joystick/adi.c
 +++ b/drivers/input/joystick/adi.c
-@@ -7,6 +7,7 @@
-  * Logitech ADI joystick family driver for Linux
+@@ -61,16 +61,46 @@ MODULE_LICENSE("GPL");
+  * Names, buttons, axes ...
   */
  
-+#include <linux/bits.h>
- #include <linux/delay.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-@@ -39,8 +40,10 @@ MODULE_LICENSE("GPL");
- #define ADI_MAX_CNAME_LENGTH	16
- #define ADI_MAX_PHYS_LENGTH	64
+-static const unsigned char adi_wmgpe_abs[] =	{ ABS_X, ABS_Y, ABS_HAT0X, ABS_HAT0Y };
+-static const unsigned char adi_wmi_abs[] =	{ ABS_X, ABS_Y, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y, ABS_HAT2X, ABS_HAT2Y };
+-static const unsigned char adi_wmed3d_abs[] =	{ ABS_X, ABS_Y, ABS_THROTTLE, ABS_RZ, ABS_HAT0X, ABS_HAT0Y };
+-static const unsigned char adi_cm2_abs[] =	{ ABS_X, ABS_Y, ABS_Z, ABS_RX, ABS_RY, ABS_RZ };
+-static const unsigned char adi_wmf_abs[] =	{ ABS_WHEEL, ABS_GAS, ABS_BRAKE, ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y, ABS_HAT2X, ABS_HAT2Y };
++static const unsigned char adi_wmgpe_abs[] = {
++	ABS_X, ABS_Y, ABS_HAT0X, ABS_HAT0Y
++};
++
++static const unsigned char adi_wmi_abs[] = {
++	ABS_X, ABS_Y, ABS_THROTTLE,
++	ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y, ABS_HAT2X, ABS_HAT2Y
++};
++
++static const unsigned char adi_wmed3d_abs[] = {
++	ABS_X, ABS_Y, ABS_THROTTLE, ABS_RZ, ABS_HAT0X, ABS_HAT0Y
++};
++
++static const unsigned char adi_cm2_abs[] = {
++	ABS_X, ABS_Y, ABS_Z, ABS_RX, ABS_RY, ABS_RZ
++};
  
--#define ADI_FLAG_HAT		0x04
--#define ADI_FLAG_10BIT		0x08
-+#define ADI_FLAG_HAT		BIT(2)
-+#define ADI_FLAG_10BIT		BIT(3)
-+#define ADI_DATA_BIT		BIT(5)
-+#define ADI_STROBE_MASK		GENMASK(5, 4)
+-static const unsigned short adi_wmgpe_key[] =	{ BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z,  BTN_TL, BTN_TR, BTN_START, BTN_MODE, BTN_SELECT };
+-static const unsigned short adi_wmi_key[] =	{ BTN_TRIGGER,  BTN_TOP, BTN_THUMB, BTN_TOP2, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4, BTN_EXTRA };
+-static const unsigned short adi_wmed3d_key[] =	{ BTN_TRIGGER, BTN_THUMB, BTN_THUMB2, BTN_TOP, BTN_TOP2, BTN_BASE, BTN_BASE2 };
+-static const unsigned short adi_cm2_key[] =	{ BTN_1, BTN_2, BTN_3, BTN_4, BTN_5, BTN_6, BTN_7, BTN_8 };
++static const unsigned char adi_wmf_abs[] = {
++	ABS_WHEEL, ABS_GAS, ABS_BRAKE,
++	ABS_HAT0X, ABS_HAT0Y, ABS_HAT1X, ABS_HAT1Y, ABS_HAT2X, ABS_HAT2Y
++};
++
++static const unsigned short adi_wmgpe_key[] = {
++	BTN_A, BTN_B, BTN_C, BTN_X, BTN_Y, BTN_Z,
++	BTN_TL, BTN_TR, BTN_START, BTN_MODE, BTN_SELECT
++};
++
++static const unsigned short adi_wmi_key[] = {
++	BTN_TRIGGER, BTN_TOP, BTN_THUMB, BTN_TOP2,
++	BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4, BTN_EXTRA
++};
++
++static const unsigned short adi_wmed3d_key[] = {
++	BTN_TRIGGER, BTN_THUMB, BTN_THUMB2, BTN_TOP, BTN_TOP2,
++	BTN_BASE, BTN_BASE2
++};
++
++static const unsigned short adi_cm2_key[] = {
++	BTN_1, BTN_2, BTN_3, BTN_4, BTN_5, BTN_6, BTN_7, BTN_8
++};
  
- #define ADI_ID_WMED		0x00
- #define ADI_ID_TPD		0x01
-@@ -170,13 +173,13 @@ static void adi_read_packet(struct adi_port *port)
- 		w = u ^ (v = x = gameport_read(gameport));
- 		for (i = 0; i < 2; i++, w >>= 2, x >>= 2) {
- 			t[i]--;
--			if ((w & 0x30) && s[i]) {
--				if ((w & 0x30) < 0x30 &&
-+			if ((w & ADI_STROBE_MASK) && s[i]) {
-+				if ((w & ADI_STROBE_MASK) != ADI_STROBE_MASK &&
+ struct adi_model {
+ 	const char *name;
+@@ -109,7 +139,10 @@ static const struct adi_model adi_models[] = {
+ static struct {
+ 	int x;
+ 	int y;
+-} adi_hat_to_axis[] = {{ 0, 0}, { 0,-1}, { 1,-1}, { 1, 0}, { 1, 1}, { 0, 1}, {-1, 1}, {-1, 0}, {-1,-1}};
++} adi_hat_to_axis[] = {
++	{ 0, 0 }, { 0, -1 }, { 1, -1 }, { 1, 0 }, { 1, 1 },
++	{ 0, 1 }, { -1, 1 }, { -1, 0 }, { -1, -1 }
++};
+ 
+ /*
+  * Per-port information.
+@@ -178,14 +211,16 @@ static void adi_read_packet(struct adi_port *port)
  				    adi[i].ret < ADI_MAX_LENGTH - 1 && t[i] > 0) {
  					adi[i].data[++adi[i].ret] = w;
  					t[i] = gameport_time(gameport, ADI_MAX_STROBE);
- 				} else t[i] = 0;
--			} else if (!(x & 0x30)) s[i] = 1;
-+			} else if (!(x & ADI_STROBE_MASK)) s[i] = 1;
+-				} else t[i] = 0;
+-			} else if (!(x & ADI_STROBE_MASK)) s[i] = 1;
++				} else {
++					t[i] = 0;
++				}
++			} else if (!(x & ADI_STROBE_MASK)) {
++				s[i] = 1;
++			}
  		}
  	} while (t[0] > 0 || t[1] > 0);
  
-@@ -198,7 +201,7 @@ static void adi_move_bits(struct adi_port *port, int length)
- 	adi[0].idx = adi[1].idx = 0;
+ 	local_irq_restore(flags);
+-
+-	return;
+ }
  
- 	if (adi[0].ret <= 0 || adi[1].ret <= 0) return;
--	if (adi[0].data[0] & 0x20 || ~adi[1].data[0] & 0x20) return;
-+	if (adi[0].data[0] & ADI_DATA_BIT || !(adi[1].data[0] & ADI_DATA_BIT)) return;
+ /*
+@@ -195,13 +230,16 @@ static void adi_read_packet(struct adi_port *port)
+ 
+ static void adi_move_bits(struct adi_port *port, int length)
+ {
+-	int i, offset;
+ 	struct adi *adi = port->adi;
++	int i, offset;
+ 
+-	adi[0].idx = adi[1].idx = 0;
++	adi[0].idx = 0;
++	adi[1].idx = 0;
+ 
+-	if (adi[0].ret <= 0 || adi[1].ret <= 0) return;
+-	if (adi[0].data[0] & ADI_DATA_BIT || !(adi[1].data[0] & ADI_DATA_BIT)) return;
++	if (adi[0].ret <= 0 || adi[1].ret <= 0)
++		return;
++	if (adi[0].data[0] & ADI_DATA_BIT || !(adi[1].data[0] & ADI_DATA_BIT))
++		return;
  
  	if (length <= 0)
  		goto err_out;
-@@ -230,7 +233,7 @@ static inline int adi_get_bits(struct adi *adi, int count)
+@@ -231,7 +269,11 @@ static inline int adi_get_bits(struct adi *adi, int count)
+ {
+ 	int bits = 0;
  	int i;
- 	if ((adi->idx += count) > adi->ret) return 0;
+-	if ((adi->idx += count) > adi->ret) return 0;
++
++	adi->idx += count;
++	if (adi->idx > adi->ret)
++		return 0;
++
  	for (i = 0; i < count; i++)
--		bits |= ((adi->data[adi->idx - i] >> 5) & 1) << i;
-+		bits |= !!(adi->data[adi->idx - i] & ADI_DATA_BIT) << i;
+ 		bits |= !!(adi->data[adi->idx - i] & ADI_DATA_BIT) << i;
  	return bits;
- }
+@@ -248,7 +290,8 @@ static int adi_decode(struct adi *adi)
+ 	const unsigned short *key = adi->model->key;
+ 	int i, t;
  
-@@ -257,8 +260,8 @@ static int adi_decode(struct adi *adi)
- 	for (i = 0; i < adi->buttons && i < 63; i++) {
- 		if (i == adi->pad) {
- 			t = adi_get_bits(adi, 4);
--			input_report_abs(dev, *abs++, ((t >> 2) & 1) - ( t       & 1));
--			input_report_abs(dev, *abs++, ((t >> 1) & 1) - ((t >> 3) & 1));
-+			input_report_abs(dev, *abs++, !!(t & BIT(2)) - !!(t & BIT(0)));
-+			input_report_abs(dev, *abs++, !!(t & BIT(1)) - !!(t & BIT(3)));
- 		}
- 		input_report_key(dev, *key++, adi_get_bits(adi, 1));
+-	if (adi->ret < adi->length || adi->id != (adi_get_bits(adi, 4) | (adi_get_bits(adi, 4) << 4)))
++	if (adi->ret < adi->length ||
++	    adi->id != (adi_get_bits(adi, 4) | (adi_get_bits(adi, 4) << 4)))
+ 		return -1;
+ 
+ 	for (i = 0; i < adi->axes10; i++)
+@@ -267,7 +310,9 @@ static int adi_decode(struct adi *adi)
  	}
+ 
+ 	for (i = 0; i < adi->hats; i++) {
+-		if ((t = adi_get_bits(adi, 4)) > 8) t = 0;
++		t = adi_get_bits(adi, 4);
++		if (t > 8)
++			t = 0;
+ 		input_report_abs(dev, *abs++, adi_hat_to_axis[t].x);
+ 		input_report_abs(dev, *abs++, adi_hat_to_axis[t].y);
+ 	}
+@@ -294,7 +339,7 @@ static int adi_read(struct adi_port *port)
+ 
+ 	for (i = 0; i < 2; i++)
+ 		if (port->adi[i].length)
+-			 result |= adi_decode(port->adi + i);
++			result |= adi_decode(port->adi + i);
+ 
+ 	return result;
+ }
+@@ -350,7 +395,7 @@ static void adi_init_digital(struct gameport *gameport)
+ 			msleep(seq[i]);
+ 		if (seq[i] < 0) {
+ 			mdelay(-seq[i]);
+-			udelay(-seq[i]*14);	/* It looks like mdelay() is off by approx 1.4% */
++			udelay(-seq[i] * 14);	/* It looks like mdelay() is off by approx 1.4% */
+ 		}
+ 	}
+ }
+@@ -364,7 +409,8 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
+ 	if (adi->ret < ADI_MIN_ID_LENGTH) /* Minimum ID packet length */
+ 		return;
+ 
+-	if (adi->ret < (t = adi_get_bits(adi, 10))) {
++	t = adi_get_bits(adi, 10);
++	if (adi->ret < t) {
+ 		dev_warn(dev, "Short ID packet: reported: %d != read: %d\n",
+ 			 t, adi->ret);
+ 		return;
+@@ -372,7 +418,9 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
+ 
+ 	adi->id = adi_get_bits(adi, 4) | (adi_get_bits(adi, 4) << 4);
+ 
+-	if ((t = adi_get_bits(adi, 4)) & ADI_FLAG_HAT) adi->hats++;
++	t = adi_get_bits(adi, 4);
++	if (t & ADI_FLAG_HAT)
++		adi->hats++;
+ 
+ 	adi->length = adi_get_bits(adi, 10);
+ 
+@@ -422,15 +470,15 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
+ 	}
+ 
+ 	switch (adi->id) {
+-		case ADI_ID_TPD:
+-			adi->pad = 4;
+-			break;
+-		case ADI_ID_WGP:
+-			adi->pad = 0;
+-			break;
+-		default:
+-			adi->pad = -1;
+-			break;
++	case ADI_ID_TPD:
++		adi->pad = 4;
++		break;
++	case ADI_ID_WGP:
++		adi->pad = 0;
++		break;
++	default:
++		adi->pad = -1;
++		break;
+ 	}
+ 
+ 	if (adi->pad >= 0) {
+@@ -461,9 +509,10 @@ static int adi_init_input(struct adi *adi, struct adi_port *port, int half)
+ 	struct input_dev *input_dev;
+ 	int i;
+ 
+-	adi->dev = input_dev = input_allocate_device();
++	input_dev = input_allocate_device();
+ 	if (!input_dev)
+ 		return -ENOMEM;
++	adi->dev = input_dev;
+ 
+ 	if (adi->model->name)
+ 		scnprintf(adi->name, sizeof(adi->name),
+@@ -506,7 +555,6 @@ static void adi_init_center(struct adi *adi)
+ 		return;
+ 
+ 	for (i = 0; i < adi_num_axes(adi); i++) {
+-
+ 		t = adi->model->abs[i];
+ 		x = input_abs_get_val(adi->dev, t);
+ 
+@@ -585,16 +633,19 @@ static int adi_connect(struct gameport *gameport, struct gameport_driver *drv)
+ 
+ 	return 0;
+ 
+- fail3: while (--i >= 0) {
++fail3:
++	while (--i >= 0) {
+ 		if (port->adi[i].length > 0) {
+ 			input_unregister_device(port->adi[i].dev);
+ 			port->adi[i].dev = NULL;
+ 		}
+ 	}
+- fail2:	for (i = 0; i < 2; i++)
++fail2:
++	for (i = 0; i < 2; i++)
+ 		input_free_device(port->adi[i].dev);
+ 	gameport_close(gameport);
+- fail1:	gameport_set_drvdata(gameport, NULL);
++fail1:
++	gameport_set_drvdata(gameport, NULL);
+ 	kfree(port);
+ 	return err;
+ }
 -- 
 2.56.1.839.g22a8290db9-goog
 

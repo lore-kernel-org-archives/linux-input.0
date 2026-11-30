@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031224;
-	b=feLM9iRhT+OQdEd8q6rfTgsCNZ1/7inGcKhz/I8nPuAumE25xXViPre8kHmT3N2zyUUZ
-	 x9OI02n0iTdhOLkoQUEpkCGLuEqMtK80a2QHSbZWjJDNM+zaZfx5HJflAn7uTJaHN7sn5
-	 5DSsxmcXVWTJVBRpjkYuHIpt4V9Juhw5pBYVkq3N+t76PeMOZw/DH4Ka1of/DcAowQs1F
-	 jqHQlFVhKm6E5+6m0ZIx59JV+UVmrV9Xp1GtS7754WOWUSsr3yoQCGg6fyiRwn4W2/ptQ
-	 ovrF1fY76mvDZExTN/iJFDVHein+ix4h6ZO99/2wW1jD9/qdZlHjwxnkyvDvjsZXWyw==
+	t=1796031386;
+	b=P04t79JBOG6AxpIHu82uuVp9zDEpYyZQVXtDxTGBW3xGNMZ6cGHLyU0oNDTP6ihETB95
+	 HzoxHLgTVDCMQ/aXJWvvkxaXt6ZFPj7m/0OsO5roOaasH1SS0w086FLJwYncOZt0sHPT8
+	 MRUufbcGVm0iOUk/nrFEyGrK72SdbRYO+NEizWY71JsrEHe7uOU8LXUolau026AFRHaM4
+	 hsvLp56VFQvNBlyVPDWyoIPJQeNr7gPoBnw4FWKWmlqWcW9iVbZXk4KfJbCf52AD+pvp2
+	 U+oHDU13sGgYRsuRoLUf6LxH1xiXR0/qX4fxaTDHmGie7Kuj5bIyBDdNNEUqerD3Vfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031386;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qmk1CaPFM82kw6UQr/SM4MtKAlh07jh0sjQ343bSQV0=;
-	b=hUe6TUEtwI+Fznx8J8u581lAbXLXXV0qI47o/XTG5RfBCpl1W1ep33pjH2aSe8LkT6N+
-	 63YiEZpUfePQKYdGD/7OIAw83GUZEemZZIT362jD8sihXJJtFF9+K0ZP5I737U0A5AznL
-	 wf1JE4sLwegfPTwZM4IP2OKVxcQO8nf7iBczGzSn8TlK4/zyuia3B5/CLoIs/zhhQfE1X
-	 lVCaG5D9Am/Xs5WAhhVfetUKroCvCw49SckxxWs0FBeDedqd/FijituPmNdljn/mHmMDi
-	 0rtOAO5PQsGeUoZGi73tWraBmUPgemonUEKB24zUReUFOMI2sx4T2LHUxTnUCuR/vRg==
+	bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+	b=gWpuFp4hmR4Y+sEbYvE5o6av1QE3CUfX3Gb/o2DJfvzfIzUYxI6Kt1o6JNl2x+q8RGEf
+	 vrLvbY4qvuMPnKNMGHyntfp82AnKWUAZd22E7+wvZculHUmGO2Mrf0Ub/DtL7d9JtoQIv
+	 jDoeK3SXB57RekLxwOJdfdikjfFYmqx+NtrBtHRn6cbd1515x7BCruVFQTk4nvbnBVJqf
+	 MzIh6yYDJQag4Wes7lvF6p37e1G6qlB4Q42Y2OVjducPwTYPfdtON7lH2gUs1+8/2iSgh
+	 cTsfH5OMhNfsFCHo0mwkrEpmmfNmb2j2kHwV1W29FjHGJLj4TOLHSC6u0uEHrDEiJ4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cbNOetnc;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l9spRbXP;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C16606A69B
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 09:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C16606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72FA3606A339
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 09:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72FA3606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cbNOetnc
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so88108355e9.0
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 01:33:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l9spRbXP
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb606491faso53200315e9.3
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 01:36:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796031222; x=1796636022; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796031385; x=1796636185; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qmk1CaPFM82kw6UQr/SM4MtKAlh07jh0sjQ343bSQV0=;
-        b=cbNOetncd2auqo09tA0f0FkxacsV4IF+/IV8AHq1TOD1sy8Q0r10BnUeYwbJPktzcB
-         X6ChX8FhDsx/eE/nZilByN8CqWHKCNa5sfknRPj8ouD06Plt1FPWbWTqNnqmU4O6GlMt
-         gsfs/TDrxFuOwAq/VQn0NaNr7svaH6P548DhlDuh8g6IA3AzoGLzn0mwdMx7EJzjachw
-         qt3rr4oNyv+btJ56DtregX/aTm1pLiyaY+TEiFiEV3/c5W1tsnvwBzJA3XAxzFg/tGUq
-         R4fzYc80eoZJnIGyoAuyY3FwCoO0DiwgIR0hOclrlSVl6L4bDLk1C2kcy85wo9GDhD4Z
-         fmaQ==
+        bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+        b=l9spRbXPZQqW7xYlyQhH/HoPFEwIjBhh3B6NoanF3Na5z/cQqN2F9nZ6vH0tmsF98i
+         s+l1XzpQL7TgUFWndJ14FjXyGgXke4y53UpRUdXcvKjc6NbYBIuruAdc5VDgPyzLOXDU
+         u5n4IRNFPoNOZ3JBND2eRl8mKKJYe2PSOLtnwdFhb5yyYBjZIm3bYEg3C9tasaHgLwXL
+         1Ccjf063zzy7eYCg+BXPr355zFixwUqpuY7yHXoJgavtzp7NsWwUVmuNxHMXFWyQ5JJD
+         Isj02VxFaGf4pQdnpB7+Ypn/snGQzPL10izcIiIJJzSjmtu7Rn95MlmBoKkd9LYurVtG
+         3vPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796031222; x=1796636022;
+        d=1e100.net; s=20260707; t=1796031385; x=1796636185;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qmk1CaPFM82kw6UQr/SM4MtKAlh07jh0sjQ343bSQV0=;
-        b=Sn6aTnflqnFrv0nudKwdWIRAHkV9oKc44NwgdiQexhG25tTHJ6WzPCvi5ksmwC7foB
-         1XZG0iOjg8x3+3SLQgrQarIxoksDp9af5Uo6x6gOwE7/BMulU9eEANda3k7mED1S/OMJ
-         tbTaf4fXnJm/iLizMducDpXFTTeh6TNIgdZBVYhsqNeTqa5Ea2R0yqs4vdQVfet6vHol
-         Fi1MMTVVDP7oGtfoz4mkCAWlVDP5thJtZSnCNObGPmerf61eN7WgxDXnWN+Z+JRXyOQ6
-         yUlNeCf4xe0IlE1CX2nZxLjNty4ifPimjL53yYJO55diruEjmH6BdPcmhzv6QGr7e3ms
-         bRgw==
-X-Forwarded-Encrypted: i=1; AL+hErG1PV7pEfBLTJYCqhBjDn7UrJOwu3PboRIQLaq9c3MsVyUrIRBBMa3MBl9FYyamE0MO02PUFYtogjWr+g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8azEmhnaEjXHhHFt43ozLV5p24QomTn6xhgOUziFPaJfpZWyPs
-	9HyxxuT3mCKcO3fRpTUm6w+DIeA+uYBKiL+7FSyfybX6cipt9bVWnKRuyWCFxccV8kU=
-X-Gm-Gg: AZFdTZfu/aVla710ey+a5Z9z8gykkH2U9eqyle4XkewS/n1LU7KbrYPhFBVv9tsrHtG
-	FLxkw+3RpuXxcp5SC3XcZ1H/8Uqythy08TY76LqrEjmj0SPPwYK9ot/pY3j7vbUGzmglvXjGxOd
-	1jmKjFi2hvRCIkt+NHFEDaXN2UoQws+lDBbwtHHlGrTKOtyPfOG5QBUKvbzNJzyu6GSaBPbgItF
-	c2PRGAM4SBKPTm02rMmbm26y5MufxLZq10ZNh2qJ/oKYWeAjf3yOY4LTE5EE5Bi92Y5eD2/Uim5
-	7PO1G6VtLBeal5CCYp4S/7AVSKFnZl1OMYYm/BcNWPotUA9oghX+NIPMCUMYV6Q6KEvYGsaMon2
-	K6oIFpuD0G4wEZt/+X9EgL6A1PQTlmsmOLfO+9DeY++eP0rueeOHYK91RBwwbr3rt/r+KFmXwfC
-	BOJ6fPDo/xbDPl03yGtAO6nJh0Egx+jgiplw/46Zdg9ELKS8eP06MDV1I4yS2yrOWgP3W3xDy5e
-	sqrtQB5sdvPtXjOsauTgmF1H2YJCWi3FnBgD/mgvhuK6dTiU/iUOlkl/AUI4F1znVG+Fl8TRbuV
-	VE42sGDWoNFuMV0mgoS1ltrJIxl1wmMNPMKJK+lZI/FI+vJq7u63PHDVkcg2WeCyVHVrEN4CafD
-	4QqYEBbZGxtq41cwpxpcZ0tmnsaivh9j/+idk
-X-Received: by 2002:a05:600c:1389:b0:4bb:6519:477e with SMTP id 5b1f17b1804b1-4bb88813b35mr669690545e9.17.1796031222076;
-        Mon, 30 Nov 2026 01:33:42 -0800 (PST)
+        bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+        b=u247QUAr7+7xlebbm7l+PT3Qs39MWENsv+UGw6w54glsVvcByjzjaIKlaJ8pPmfLkK
+         wW0y5jGCgUgLfWmjWHxjr2oRjq/O78Z/lcqazQUb4BMR3Z9N8MCqsaIaFurGR4XKv9AK
+         8nAmzA55rXE8p99bUgkEse2RAvqOd11NBaa5jolrIoWaqVjXE1JajLbve5eAyJPqVL4h
+         yfqHNAWKmBpSYljaOeytBRrRg6kwyPyu66KwgWUHL3ITEzsUwO1Qlj57KppZ9HSTIU7r
+         bFH96GDBQTz4xLpMLVB53BPrSEWWQyKNQn6ZCW+Ng92I6RXrPtEGPESBbRAtZclxKrvJ
+         /HLA==
+X-Forwarded-Encrypted: i=1; AL+hErFNhkYJSKrw0q8Q8YrG6VkzmhApTOKhJikD+r0ua8jDo8mqHmA5zXVxfy4F9Tcm6lUNGIz8xWIgAoHp7w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xxce6SCVWryAmAXr+A/y2JueYL7bEFJQoT4M1M4gHgEDwYq18
+	ciosUQFJxDJ7qojrUfmily5Kx0H1Q+ufHSYTbz3uzy0BPqJONwPITAVc2hGl8t4Rndg=
+X-Gm-Gg: AZFdTZdOp68kdzGorGHLmRYHhFImKY6O0v9nW3Wbp1mopSUR75ul+JDeduCx3iQ3I2G
+	+sO7cW72qPrY4cKGQX99r797KpdHGLkg013RhFwZfd2GuJ0mqdLd392u4aqE2vU1v6JBQU4Fs6C
+	LVRnMvyEuqQl3Yxe6HPx+9vR9kKTQzLexR65F6TjaL+EKm9S5wTXk3LsoMxMAUcL2oxH1dABznf
+	atHex3NC+Ra92uapU8DwpFrKyVJUSeuvm3xy2G++5tlAt9Giq4ckic+MedQh1W36RKFu5gl4VN6
+	dwBGHCGu3AVel1tHGP32YMMiB4nY54DzRmS1ynW4kppvJ77TpbMP0F8QttV9ZiFFHnpD+8jqC2I
+	J6MqRcqp3iF3kQTmoc8vUg3ibXcamdUH1CGARB14RMSnoxaAmFg8d4InGex9ysNrr8eYcvO7hUC
+	J0jDslzkNKNgym5mOn+isFRQWg7Hap6pnRNsJjELh7ZDGUR8PfGLEhXfMpkmgfLJWvf6wYdM1DK
+	5Hykf/obByQUNL51jWvn2cOTlkINB3Q5SeqU10urfE8gF0PZdPzexxsJs+UrNKrTRBdH7Fu2VLH
+	6MmPgJ/KLvKu8AZwrTpjSwUTJLDzTqh0RjVs1Rw91Htckc73TLvRPzhg5DnHtQV6IJP6BFMFXXb
+	Y6yKMgnsz3ySFc5D1qS0UpJqkMGbSPVQga6ue
+X-Received: by 2002:a05:600c:638e:b0:4bb:6c5e:b006 with SMTP id 5b1f17b1804b1-4bb887e265fmr623049935e9.3.1796031384768;
+        Mon, 30 Nov 2026 01:36:24 -0800 (PST)
 Received: from localhost (p200300f65f125a08387e7f7fdd460e07.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:387e:7f7f:dd46:e07])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ab6bb989e3sm64820371f8f.52.2026.11.30.01.33.41
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb90660cb4sm901500475e9.2.2026.11.30.01.36.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:33:41 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:33:40 +0100
+        Mon, 30 Nov 2026 01:36:24 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:36:23 +0100
 From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: David Heidelberg <david@ixit.cz>
+To: Patrick Fischer <admin@tsv-stahl-riesa.de>
 Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
 	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, David Collins <david.collins@oss.qualcomm.com>, 
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>, Casey Connolly <casey@connolly.tech>, 
-	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm
- PMI8998 haptics driver
-Message-ID: <aw1BmxXL1y-JYj7X@monoceros>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+	Conor Dooley <conor+dt@kernel.org>, Henrik Rydberg <rydberg@bitmath.org>, 
+	Svyatoslav Ryhel <clamor95@gmail.com>, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC 2/2] Input: add Maxim MAX11936 touchscreen driver
+Message-ID: <aw1DBJkxptRqqwJB@monoceros>
+References: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
+ <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -107,73 +102,42 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6gqmpodsjyzi4grg"
+	protocol="application/pgp-signature"; boundary="lgf5vtx7a63axtlk"
 Content-Disposition: inline
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+In-Reply-To: <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
 
 
---6gqmpodsjyzi4grg
+--lgf5vtx7a63axtlk
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm
- PMI8998 haptics driver
+Subject: Re: [PATCH RFC 2/2] Input: add Maxim MAX11936 touchscreen driver
 MIME-Version: 1.0
 
-On Mon, Nov 30, 2026 at 01:13:50AM +0100, David Heidelberg wrote:
+On Sun, Nov 29, 2026 at 07:54:49PM +0100, Patrick Fischer wrote:
 > +#include <linux/mod_devicetable.h>
 > [...]
-> +#include <linux/platform_device.h>
+> +#include <linux/spi/spi.h>
 
-<linux/platform_device.h> already provides of_device_id without the
-unneeded transitive includes that <linux/mod_devicetable.h> has. So
-please drop the latter to reduce build dependencies in your driver (and
-to not interfer with my quest to remove <linux/mod_devicetable.h>).
-
-> [...]
-> +static void pmi8998_haptics_shutdown(struct platform_device *pdev)
-> +{
-> +	struct pmi8998_haptics *haptics = platform_get_drvdata(pdev);
-> +
-> +	pmi8998_haptics_stop_all(haptics);
-> +}
-
-Is this really needed? If yes a comment describing why would be awesome.
-
-> [...]
-> +static struct platform_driver pmi8998_haptics_driver = {
-> +	.probe		= pmi8998_haptics_probe,
-> +	.shutdown	= pmi8998_haptics_shutdown,
-> +	.driver		= {
-> +		.name	= "qcom-pmi8998-haptics",
-> +		.pm	= pm_sleep_ptr(&pmi8998_haptics_pm_ops),
-> +		.of_match_table = pmi8998_haptics_match_table,
-
-I'm not a fan of aligning the = in such initializers, because it tends
-so be broken by later patches (or they have to touch more lines than
-necessary to reinstate the alignment). Sometimes the alignment is even
-broken from the start ...
-
-If you ask me, just use a single space before the =.
-
-> +	},
-> +};
+<linux/spi/spi.h> already provides spi_device_is and of_device_id
+without the additional headers (and thus build dependencies) that
+<linux/mod_devicetable.h> gives you. So please drop the latter.
 
 Best regards
 Uwe
 
---6gqmpodsjyzi4grg
+--lgf5vtx7a63axtlk
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNQvEACgkQj4D7WH0S
-/k4q9QgAtXTt/n345SjxFP7FNSYEFuRlMGc+BkBt8SCg0GvpUoAKj6sPgUpSrqBO
-aFhW7wKBaAbqxYonmb9i+0JjvpNTZ+DP0xjrWqxez9V0W85i2o489RCNf668wKQ5
-fknVMXNZK3K6JK8UFaM0xKdRS44BClOc/ewz+fsrgWtFUCseoKmYLTZuVMjxqyWL
-YQ2xKQDvLOzVHHtLTzoEb84fkj4bspslrSf84LPvlF7QuodvjWM1iAK3p9XCSTIt
-SEQ2CAqCdF95T5V2cR+eMfzNUHR435JMcWu3Yq6iYfsJDP0V7X4lhXZ39AIFo+Es
-BuSiaCCJ6TTKu804w8asiSrDWFUu+g==
-=VWAU
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNQ5QACgkQj4D7WH0S
+/k4f2ggAgrYCiVrReBClzX9tXpyN/Z1+tT/fvYHL7HQWZLv7l/P6RWMjxgt7F8NJ
+k6WiqxVTjM7xd9xKISGPsOfOgHcs7yvCosT+desh5mpes8TWqfRt1S36xwl67uKQ
+ab68V0iP/bG9Va/qdsjbcKeINVyUbhUXYzeVBmgH8Fwr0gVLmeftekGsviqb20P4
+qNW2iafXCeXZ4q+kEg1SAkKd74g1ANyLYW6P5mfIwLEltW+CelVBRTIH3u7Xcick
+b4n4/8Gn0qxffet34jwmLWGnWcwKapqIe1VFwrxHifW/9RhgKPxZrdKCnpjcJ8Vy
+7XbGYIDjOxstZMx97fD3DqKAlQbm8g==
+=2snB
 -----END PGP SIGNATURE-----
 
---6gqmpodsjyzi4grg--
+--lgf5vtx7a63axtlk--

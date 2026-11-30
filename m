@@ -1,99 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019106;
-	b=Wdi0Hya8EnsuqQiOM7KHjwqQT1O8N9CM652rhKCbj7rvaa8ymM/kOQb+dwFX6A1+kjTx
-	 4CKlAiHo/VvpjUMjEyBPzMhSXCRCWnEJmapo67kRJNTPgXlaLMZPKk+LJVSn6eya+uQq5
-	 3goSsWs/9kMOvLao1JadFkFKVbEgxSjvyVJsMFfukYqqfxaaDuThQmVFcknted9+k7fr4
-	 u42wAnUEVypZ9xAQThacBJQ89TkD9QyQTsUQMk95ZOJZPE0vv41BkJxRGKocYXZUja0p0
-	 6APUumRhqDZJHSTqmLRd5LG9O/wTohfhv+CLH8nf4D23Fu2c5X/UYqrn4u5fVrkbXWw==
+	t=1796019765;
+	b=g/oLt1tlbeF7WcejoiZvNrlPeeMWYltHla/trnM7brzhEXPZ/02hr5icD+iN0U9SgVnD
+	 PqXFzuAo5hFzz3/xn+E+xlECW0nQsZduxHfnoyC2rCsymFhXLDpjZQ5t20QBJddhUeLa0
+	 Xma71uKIikX/4I6zPsSGKGFqtrxT7fz8EwMkQWHyq4pOLNkozJb2vk2ByDR1/nAQNFBje
+	 tB/dSmAWEispUfMv6TNn8IsrRyQuBRU4XAfRyow25Pz/0kifz55mV5MmOrdgU2ir4hzTh
+	 OQrgw/ee6IFfRRtc0LE1deQ6ZLQ82mWJpUj177iZoXV2zyueB1YWKHcmE6JWDyZTNug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019765;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=C8nbaWxeHTBFfBtVgiE1qDJUgVCrv2i6CoHWk9MzzVw=;
-	b=VrIuS5A6FjXrbnYqgOKjkq7P0i35nqGOVAefghUjFwfGfDKi3+E+CRow12Aw4yDJlFw6
-	 eR61Ux3QivAsrLxqcyHiEhFRlUyAYM+FtmbcNY2OogqQQIWTV0W5/iKCadjKyxWIY0FMH
-	 Ld+ZfOyqz3LLhmEvEBolmmVhS8Xbq9dtZdgcA8EmMsyCZ+tXYzkmPnniSJyXUv/2GAFlR
-	 SSAJl5jzCTYOJfMaQguTLteemQoKyi71yz9VWbSwkZJQtoG34XSwCL1/kuG9y6kN9B9S5
-	 VG1CqngtzeuoE8OWT6UUpKRe7/oc6ggEAQ605AxJSj/bgxILUOieL+Bx4+vxjARpJCw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yR7FebbHrkXDf4WIFR4oFvDUn2J6n44s7jWk7zIxaFk=;
+	b=06d9C9571FbzlfZiWw1isvUJNgmF5cBAQ6KrWuwRU46tOBPUSREc/kslqQlBT0GOnvhX
+	 /rXNif4xFz7/QA2ei6TtZEkt1v6ZWEC5PJfDt67OL7xoE5WFmgihYYUtUFOUVDWvcnuqq
+	 3HXrcuw8kDR8e6gWudMsQzI8ieWnwkZbyA0uyeMBMkSF5cEgLoWZDg8QWb4GsB1izy/c7
+	 hYdgdQm9m11+DnRSDRtTNCRjRq8rz6JrqSOK9f6RGQhoRqWQW99UF5n83Fw9ewYeQcIN8
+	 Rdy/YPq+iM+I8tbSGrcs7so9sojxFaCawCIk2/1ZOBYHBTjZrJ5bEjVGjunP25vi0mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAxpM1QQ;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vO7F+Jsx;
 	arc=none smtp.remote-ip=209.85.216.44
 Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720BC606A31C
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 06:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 720BC606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5462606A335
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 06:22:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5462606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aAxpM1QQ
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso4867911a91.2
-        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 22:11:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vO7F+Jsx
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1156634a91.1
+        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 22:22:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796019106; x=1796623906; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C8nbaWxeHTBFfBtVgiE1qDJUgVCrv2i6CoHWk9MzzVw=;
-        b=aAxpM1QQw4+qwtbjJrKnMAVlqqFpDO+c9oDCLdvD4ZtobwUSRi6vBNNrZS1JHUDmnv
-         2ni7YXFWb51F2nC/9sYFPunN2Gp/tx5mdyZ+Ozgoz7ps5NhoVI5P7rcfEADbqF3BjBCm
-         idhFngIJrUBKNnnBgzpbzriQJori6AT1EBa8McMPY9TBpyG6kyBE5fBGtcs37xdKVwhB
-         HyM5B8WBMNxE9k++iRZNyRZqW0v624TfySnwlgDhz0nu8UbM3sbJ3gYEcxtf6Kzbiht2
-         IsPnnBea2di3tnDffz8vdjTwar6pOZtsoUZ7KRmAVknF9Y8y7k1q8hmj+hLhslUXPTri
-         Oa9w==
+        d=gmail.com; s=20260707; t=1796019764; x=1796624564; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yR7FebbHrkXDf4WIFR4oFvDUn2J6n44s7jWk7zIxaFk=;
+        b=vO7F+Jsx0JhYFf5RFvzDy0xqfuI1mVfxBMuC0hyxxxYXhlOT3oNdU/iCUgBsnuTNWC
+         +ijCBPwKUjzH6OIZ7G54cdSgzRHt+RjnrKAOpgekaeCz5oOhgFhwDZgF7oYrsE5M7w+4
+         xRIRW/NnrQJh3hwEoHo88YfxpXCba+tOCAl6hpbH4i35EeAH5C44RI0B5I2Dk8bZeqmQ
+         emgK5YTIpBgEhL5xxsK5J6i5auunabm5QUHiIEfj5AHRTh+KVa977QpkaY0qc6OhP1TM
+         KE/ck/IEhsR26SJmwyFJfGHSV3bUtMJYqZIJDtmVBwFQv8cQ+J/yGfid9NW6mFkBSBSl
+         GpFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019106; x=1796623906;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=C8nbaWxeHTBFfBtVgiE1qDJUgVCrv2i6CoHWk9MzzVw=;
-        b=tbFtkmaVfDL5vRbo72DoOfZJXM55mnQdNSCt+CkN+f0FqDS44zm2YGNyD7v8cmyeX/
-         QRN/XqzEFDF9paktSRajrjxkj+2gtvyo1QwozWN9NRuF8fZQTVh/amcxOWR+/iB33V2L
-         il/OB+8JnWQ+WhBms82StIukuycqrr+ox4AVIqWzHD2KS+/r82xyyRLGlwajMJrD95uu
-         YFvL8A8l5JNda/2Al6xQLkTuiVRevLJp8pr7D2UKFsduGmQg20mF6cFrX9xCF5NVua92
-         2ragvbT4INL9ml/WyI9kidIOkiAVpAjGxHRjgH6fcy16C6Q7kII0GMZWx8zgjrC2y9eF
-         q3bA==
-X-Forwarded-Encrypted: i=1; AL+hErH/7HiJhYOgte3oMTak0KnETJ5coQr6nHA6OMZ/YdKy+gTe0LE3e2NDbS2WJVK9nWedK8mLkwwdeobcYg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FuiGf4iKNS6Fi5E3Cd8NG8FtGVchG45mqH1wabw6sYYKj0wLI
-	0UsKt2Y117VwjGTL68psGroyXf4xEFEPihT17sh+SuN0r7ZCe9KZAPlQ
-X-Gm-Gg: AZFdTZc3CanuYRr+kd9tONskum1ZnjRJMzsgCXmnQUV/b3dxJJkTfdAkB6zcwd+qR+4
-	yE6YI/xGKIvm1AKgJ+T9Hol+8dbZS+HNToTKvvb4Hbj5gMGyGV0uCp/OIuDx7zEqHdFvqOafto3
-	c1QDTjc1fPTwpgFiUMkhaDhsZ+e1rK3Dp8910WqqnZlBQZO5weI0UmmSh7gWh/7YHPpGgSCJO+n
-	zvPBP5+8QkTFXaKE9L34mRPdlYOkfSrtariEfBR2X+imD0qTJHfsE1p2jPOLzAEaEWbMvStBpho
-	a+EgG6hSyhsOrwzqUPaxKM4NnUMseOXpi9P5wn64brqWr+84sYI6rRdsMGbf+SgwMygd1+WC4ui
-	ePXF5GL/h+T/4LHt5Ug2I7Qv0zA4OXTTqwPSLJybVvJ7pgO0G4+3ldvP8wa/eC06QlWZrtWeNKq
-	ZYr/4SUC4TIqWIYjOUaKO9PKilYh09XMNknm3PCw5PtAZFlHHWw9ufl5UldIGPXPCCYkPU6wXTg
-	2wE7fL/lxMI9PKLzxHjqEHP32sSH+XIEasIfR0yLl+KWPhwlkJ9RNMviep9J8ejNWBcJbAW1sv+
-	CyFcfXW4iBGt1P2NfGlba94FcJoDURO6OUHA4GhPgIAtIet39grNOmzcf6zYQvKNs3GsxAUyDYW
-	KTA87AytWFlGKDQ==
-X-Received: by 2002:a17:90b:5887:b0:3a0:4668:4cb0 with SMTP id 98e67ed59e1d1-3b41c95ecf5mr32677513a91.47.1796019105681;
-        Sun, 29 Nov 2026 22:11:45 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm51682543a91.13.2026.11.29.22.11.44
+        d=1e100.net; s=20260707; t=1796019764; x=1796624564;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yR7FebbHrkXDf4WIFR4oFvDUn2J6n44s7jWk7zIxaFk=;
+        b=f46H+4xiU5DkmIVbrAszIOIdVxJ6dp7Y3QM8xpTiy5BICd84YOM/m4toAYIXzxyf3W
+         VSXuRxoM8GOjEJdAOqXkYHT6VW1be4ArICYV1LNed5kXRZYjR1DGSswm2eKSLkwSVfZj
+         NCbVrUro0VLIYwLCaVCFNedzSmz9PXZGZamcmog/Dy1rCEn3UDh1xJWoA5lgtDZEd+/p
+         5/6EHBI9sHJMUfNbNCZpi2OKvfUU8plj5igtoJ/Tb0qZPKzYkTZyvaT9NJ4qYE6spVF1
+         R3QiIrFz4a3GBwnWkeh+PiyHx3JSncKZyqRNkb48kZHtBGQbTDvIm/Uaz3v0CrB3+KlR
+         aSAA==
+X-Gm-Message-State: APuU4Z965Z4BT4fXIQ14jllM4VilGriP6aYrY2wLzZ1dq6FIS/9nlbG8
+	hhZbmY9NUo3gIzmfXZCqSabxvlNshMWsZX03Rq/JOqZGA0gYJk/Q9WA4
+X-Gm-Gg: AZFdTZcybWTIb2c7pLFkGX2IQ4z9iAYeQUpH2krUMsjnfXoC2TzyQftAHGadpJ/y1mK
+	mAfXnAGkLS5lMQZYEW41V27xebmCQLaLqEJj9wkP3BxgINvYZKXIKW9IB5RySgFrx+LS5wutOt0
+	b/XE5Xr6r7WgS53egpG9nQwbFpLkz5XXLogjVQvaZw2/fQlyz5lbYr9mvbl3bfGOXdTY0NDHUf4
+	Y2HR99sMsyRcLuY1V3WtGsYGVqj6gmqLxEdL6cg/osz4J2OHRy2SmR+iscPWxgbGbIA0h3WFVWm
+	GNL4gTUlCFX7/PlemSgAv7a9Qny3Agvkt1XOfOCMXXzUPQ7DMVtdfn8bcQUqWsCGZ1SEWSBAkzU
+	VpEWmaRnBgD4M8tk1BocTEyZLe4AVCLPLzYlfV1LSHNrYZaSCNb5J4ZI3vdFzCg94T26/gKIqgx
+	MgR/sZOLPkUFmLfjwRZ+SWuUsQDFCCJtWpNVCFT22mAZ6xQfla17yyMu9lbLVMha56TZvS3GZ2a
+	1Zz+u6EcuDELL4IRUQD+8UbAwHW6OgCawe64n1fk2D8MEpMkWq17Dc80kZNcvLi93A2Bp17RFAb
+	EIaEZncCjx98jrN6vZ6wKVZbmk9ptRKNF+uN4qzTRZBF2OSB+vSbDPYQgrHICfbYsnHAnNfekVB
+	TeNhlk14=
+X-Received: by 2002:a17:90b:2d8a:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3b41c952eefmr32691240a91.41.1796019763921;
+        Sun, 29 Nov 2026 22:22:43 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm50524640a91.9.2026.11.29.22.22.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:11:45 -0800 (PST)
-Date: Sun, 29 Nov 2026 22:11:44 -0800
-Message-ID: <8f2eb3d31ef10a1854ea1f73ed48d918@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: arina.kharlamova@mbzuai.ac.ae
-Cc: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>,
-	Jonathan Cameron <jic23@cam.ac.uk>,
-	Alan Cox <alan@linux.intel.com>,
-	Eric Andersson <eric.andersson@unixphere.com>,
-	Albert Zhang <xu.zhang@bosch-sensortec.com>,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH] Input: bma150 - Fix runtime PM usage count leak in open
-In-Reply-To: <20261129-s2p-c10-v1-1-a4e4c4a3cdad@mbzuai.ac.ae>
-References: <20261129-s2p-c10-v1-1-a4e4c4a3cdad@mbzuai.ac.ae>
+        Sun, 29 Nov 2026 22:22:43 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] HID: multitouch: Add report ID mismatch quirk for Hotlotus touchscreen
+Date: Mon, 30 Nov 2026 14:22:40 +0800
+Message-ID: <20261130062240.830426-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -103,53 +94,118 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi Arina,
+The Hotlotus touchscreen (0712:0010, sold with some small HDMI displays)
+answers a GET_REPORT for its Win8 certification blob, feature report 3,
+with report ID 5 as the first byte. The rest of the buffer is the usual
+blob. The driver then logs on every probe:
 
-On Sun, Nov 29, 2026 at 11:26:31AM +0400, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-...
-> @@ -347,8 +347,10 @@ static int bma150_open(struct input_dev *input)
->  	int error;
->  
->  	error = pm_runtime_get_sync(&bma150->client->dev);
-> -	if (error < 0 && error != -ENOSYS)
-> +	if (error < 0 && error != -ENOSYS) {
-> +		pm_runtime_put_noidle(&bma150->client->dev);
->  		return error;
-> +	}
+  hid-multitouch 0003:0712:0010.0001: Returned feature report did not match the request
 
-Please switch this to pm_runtime_resume_and_get() instead, which drops
-the usage count automatically on failure and returns 0 or a negative
-error code. Since __pm_runtime_resume() returns 1 (not -ENOSYS) when
-CONFIG_PM is disabled, pm_runtime_resume_and_get() returns 0 in that case
-and the check simplifies to:
+The device works otherwise. Use the quirk added for the ASUS ROG Z13
+Folio, in a Win8 class that keeps the quirks this device gets today.
+Add the class to the MT_CLS_WIN_8 checks for Confidence and haptic
+touchpads too, so it behaves like MT_CLS_WIN_8 apart from the quirk.
 
-	error = pm_runtime_resume_and_get(&bma150->client->dev);
-	if (error)
-		return error;
+Tested on a Raspberry Pi 5 by rebinding the device: the message is gone,
+the quirks only gain MT_QUIRK_IGNORE_FEATURE_ID_MISMATCH and the input
+device has the same capabilities.
 
->  	/*
->  	 * See if runtime PM woke up the device. If runtime PM
->  	 * is disabled we need to do it ourselves.
->  	 */
->  	if (bma150->mode != BMA150_MODE_NORMAL) {
->  		error = bma150_set_mode(bma150, BMA150_MODE_NORMAL);
-> -		if (error)
-> +		if (error) {
-> +			pm_runtime_put_sync(&bma150->client->dev);
->  			return error;
-> +		}
->  	}
+This patch was written with the help of an AI coding assistant (Claude).
+I tested it on hardware and reviewed the change.
 
-Plain pm_runtime_put() is sufficient here; unlike bma150_close(), there
-is no follow-up check on bma150->mode so there is no need to wait
-synchronously for suspend on the error path.
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+---
+Changes in v2:
+- Add the new class to the MT_CLS_WIN_8 checks in
+  mt_touch_input_mapping() and mt_input_configured(), as the Sashiko
+  review bot pointed out. This device has no Confidence usage and is
+  not a touchpad, so it behaves the same as with v1; retested on the
+  Pi with the same results.
+- Use my full name.
 
-Thanks.
+v1: https://lore.kernel.org/all/20261130030838.822718-1-rongh7426@gmail.com/
 
+ drivers/hid/hid-ids.h        |  3 +++
+ drivers/hid/hid-multitouch.c | 22 ++++++++++++++++++++--
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 91319aa..ec03df9 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -700,6 +700,9 @@
+ #define USB_VENDOR_ID_HORI			0x0f0d
+ #define USB_DEVICE_ID_HORI_WIRELESS_SWITCH_PAD	0x00f6
+ 
++#define USB_VENDOR_ID_HOTLOTUS		0x0712
++#define USB_DEVICE_ID_HOTLOTUS_TOUCHSCREEN	0x0010
++
+ #define USB_VENDOR_ID_HP		0x03f0
+ #define USB_PRODUCT_ID_HP_HYPERX_QUADCAST_2			0x07b4
+ #define USB_PRODUCT_ID_HP_ELITE_PRESENTER_MOUSE_464A		0x464a
+diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
+index 3afca07..495f1e3 100644
+--- a/drivers/hid/hid-multitouch.c
++++ b/drivers/hid/hid-multitouch.c
+@@ -216,6 +216,7 @@ static void mt_post_parse(struct mt_device *td, struct mt_application *app);
+ #define MT_CLS_WIN_8_NO_STICKY_FINGERS		0x0017
+ #define MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU	0x0018
+ #define MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE	0x0019
++#define MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH	0x001a
+ 
+ /* vendor specific classes */
+ #define MT_CLS_3M				0x0101
+@@ -347,6 +348,15 @@ static const struct mt_class mt_classes[] = {
+ 			MT_QUIRK_WIN8_PTP_BUTTONS |
+ 			MT_QUIRK_KEEP_LATENCY_ON_CLOSE,
+ 		.export_all_inputs = true },
++	{ .name = MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH,
++		.quirks = MT_QUIRK_ALWAYS_VALID |
++			MT_QUIRK_IGNORE_DUPLICATES |
++			MT_QUIRK_HOVERING |
++			MT_QUIRK_CONTACT_CNT_ACCURATE |
++			MT_QUIRK_STICKY_FINGERS |
++			MT_QUIRK_WIN8_PTP_BUTTONS |
++			MT_QUIRK_IGNORE_FEATURE_ID_MISMATCH,
++		.export_all_inputs = true },
+ 
+ 	/*
+ 	 * vendor specific classes
+@@ -894,7 +904,8 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
+ 			     cls->name == MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
+ 			     cls->name == MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU ||
+ 			     cls->name == MT_CLS_WIN_8_DISABLE_WAKEUP ||
+-			     cls->name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE) &&
++			     cls->name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE ||
++			     cls->name == MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH) &&
+ 				(field->application == HID_DG_TOUCHPAD ||
+ 				 field->application == HID_DG_TOUCHSCREEN))
+ 				app->quirks |= MT_QUIRK_CONFIDENCE;
+@@ -1956,7 +1967,8 @@ static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
+ 
+ 	if (td->is_haptic_touchpad && (td->mtclass.name == MT_CLS_WIN_8 ||
+ 	    td->mtclass.name == MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
+-	    td->mtclass.name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE)) {
++	    td->mtclass.name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE ||
++	    td->mtclass.name == MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH)) {
+ 		if (hid_haptic_input_configured(hdev, td->haptic, hi) == 0)
+ 			td->is_haptic_touchpad = false;
+ 	} else {
+@@ -2495,6 +2507,12 @@ static const struct hid_device_id mt_devices[] = {
+ 		HID_DEVICE(BUS_I2C, HID_GROUP_MULTITOUCH_WIN_8,
+ 			0x35cc, 0x0104) },
+ 
++	/* Hotlotus touchscreen */
++	{ .driver_data = MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH,
++		HID_DEVICE(BUS_USB, HID_GROUP_MULTITOUCH_WIN_8,
++			USB_VENDOR_ID_HOTLOTUS,
++			USB_DEVICE_ID_HOTLOTUS_TOUCHSCREEN) },
++
+ 	/* Ilitek dual touch panel */
+ 	{  .driver_data = MT_CLS_NSMU,
+ 		MT_USB_DEVICE(USB_VENDOR_ID_ILITEK,
 -- 
-Dmitry
+2.51.1.windows.1
+

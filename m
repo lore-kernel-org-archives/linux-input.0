@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057236;
-	b=HivGfl9ruG4NU04JaknhJI9fUPTXmu7kW4j3Kz+xcvI3JtXSr5ud8ftpHfPk5wJKrrUE
-	 NxPr8y1mISAbpaA9Lc8d63ozVdf591qDcyMosSIGiFLE7VhQbk7pGKztR2YUwukDubtpR
-	 H89D8A4SvfwKRUcnIEcZIT5cSSM/myKWPHRNoTq/GuN0jyLw/CDC4ZUN3oYKtmhTyv3pV
-	 4qSYGavKxJAasvxl5u7ahBHuyZKJhusBik/FxsCyk9/h0n2y+kHNPHh6/uM/Znr+HHJWK
-	 KUBKwe1sq93dM9ZFJazkjQ8mMLx+0jJC0POoXs4ojSWGW9HqXxMk+nMWjRXOHaikQGA==
+	t=1796058289;
+	b=lqSANhOnnv8JEXbsp0Ixkv/zoSoU4imgHjyIa+FmyyH8TprJ+tPXJaGyL2EKOcKa2Y0s
+	 RkglOg9WY7ZOP74uqLAv4ecV/V9L9jiq7Xhl4jwqoqA82GV/EvnDXVioCdRnNLFyzTeMy
+	 3cguOvKDN93BO/QT41+A+fo0zd1yOvaywSScm/8k1k8SFUl/rHcNR8CdzPSTc6fAK1QTd
+	 0f+gijuebSkAbbnRZxP0Os9YcB7ed/Mbey0WPYYBKRA19humVOsaQm7zievBH4N5hhcVU
+	 cXwKGd3Wmt16Ga7/j2sHFQzdsL7WB6T/01PTIKZlGqYlk7FFY4QQsW0kbzwJI32QczQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057236;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Gm-Message-State:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=hAeuxN5yxOvZcDjvBN42i/8fK5dnFybaFmr7HC0ZTYg=;
-	b=HNxKpev0WxvraWYtbucqOgPoWrLu/ovIzI8hNeKJvMbHxy8DRQERIcS8cV7XkbiCURsj
-	 r92QOrDCQqrPP8WVJFVq6bE2NOm6okGjDFFWR+wUtAXgl5eOzRP65TJ3m7tNnFeOgg+P6
-	 n6x3jrDncOSC6rnAPKrtem6+pqV78Q/4+0SRViz3vh/h4NssUjrJyuVZtG++K9qE6mRkc
-	 I6n12JJ42ZCOA2uW/zoEo+RsEWXPoMIxghpBLTFbYrfx49WgwQcvturX/KFSuaRAW7K+Z
-	 8ej0S+vvftLCsokrlf2HuOH4XVAjT3liZHWsN7+EaZNBSI4if4MZqQipbgd16qpc1cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058289;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=I8rUrF9gEwP6gmxpTjJFTxsTZcZ6uE+aXe52kra5xNs=;
+	b=AK1p4Fr/Sld88BhtqMgC3Z5BEO1KlUlUQwQTgbB50ockOTwqUiL6YHf4DzxVtJp7PYfI
+	 Lgf9FgyiI2zRnF1CdTKc302cAUWn7WJLn+31cO7piVSkLLCdRHzHHiSdaMYCdFwp7ikh3
+	 GNzgt+99+nH+edGQ7h+RVU8OpWUQDgMYVMWKr81bHhL27Xo0pIAypguPiMezey9G1z4hA
+	 XOCZ054pZS07yekHcotAZLUT55QpJQ3A9ABZuF/1vPfbms4UFAj5OLBTRdj+YupPBrDIg
+	 E2dp0T97wCeIOGzQpGpTS2hY8+AIyzjgfW2BEKSL0RLrbhITm+bolyBmKQukUAWvi0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=schn.dev;
-	spf=pass smtp.mailfrom=em1293540.schn.dev;
-	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b="P0yOO+/6";
-	arc=none smtp.remote-ip=158.120.83.102
-Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Icbuq2Si;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32F9606A32E
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 16:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D32F9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=schn.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E6E606A325
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 17:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E6E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=P0yOO+/6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
- i=@schn.dev; q=dns/txt; s=s1293540; t=1796057225; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=hAeuxN5yxOvZcDjvBN42i/8fK5dnFybaFmr7HC0ZTYg=;
- b=P0yOO+/6Pphj6P18fToNwdtEU4sxjtw2t0W1KgZKwx2NUWfu0eC5uMj/kaggVH8sO8q0v
- SGAMnt31xxfIqPgSbet+zLLIDprndIn5oGmZNCSn/IMoNjE2er+peBWw6cp5J0mQrjHZR2C
- FprxMsE2A0qosEapLwyJzaP4oS7vAO//cIR99N5/QPDF79AF08yETSX0L1ixUp2loRQkbfj
- MkKPyoD5wi2Uaa0/41NsC1ms0BPehnHx4RdHQc6MoMTJVgd3rHyzVK8ACqMxnwUf5APoV2s
- nVYDQNtVzwBNTNjpAZE0bv2SxMm5zAbHGaz/gGX93bYmEBMytK0srGABmvRw==
-Received: from [10.47.251.38] (helo=mail-pf1-f172.google.com)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
-	(Exim 4.100.1)
-	(envelope-from <sofia@schn.dev>)
-	id 1xY4Wt-AIkwcC8qzs9-4N1W
-	for linux-input@vger.kernel.org;
-	Mon, 30 Nov 2026 16:47:03 +0000
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so5309115b3a.0
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 08:47:02 -0800 (PST)
-X-Gm-Message-State: APuU4Z9+zlSSdx2CKOu5P9lhfkoI7qENIVFJV4FuqG9sDztR67y/rH/j
-	qjYb0AKayg36+FUH/wt9toFWJAt5tY+e2+NZ17c4WsRFsFEgEYViBM9D0+6Zc4nvsktUJk96rjs
-	NrCXsAojDd1ohnWOK07sljLG7Rfn2y2Q=
-X-Received: by 2002:a05:6a00:8d92:b0:89a:5:92a0 with SMTP id
- d2e1a72fcca58-8c87d11ecdfmr33193560b3a.46.1796057222541; Mon, 30 Nov 2026
- 08:47:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Icbuq2Si
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-15ea896ddc8so17583561c88.0
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 09:04:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796058283; x=1796663083; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=I8rUrF9gEwP6gmxpTjJFTxsTZcZ6uE+aXe52kra5xNs=;
+        b=Icbuq2Si07kORSZfVXY3sjXWijQhNWC476IgNC97CayAOz6WVoB5CXfEhnylnXvfs1
+         /YKneJWfqQNu1pOPjkaUjDzwnuVbS5VO3uicYtFv7wnkVITLMUUK58yqqk2Qm1B3AW4H
+         0AS0WeU/Knpa4JaWQXViACpxl0mr/KVJk9pVcl9n12U1npnZcKZEkhAZI3QY9YSdrbCh
+         shioBVJILlKnM3w1rEr9vF9/j7t9NWnUlZgL1Pxxo5/QDMOwvwkq99/Uw8irTHQrFoS3
+         5+h2yIoJkXiKDzda88qjRFn7P0FcTAZNnRRVr0J4iKvYHZgI7TbhfNxAoiKCli+7LQBI
+         eAMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796058283; x=1796663083;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I8rUrF9gEwP6gmxpTjJFTxsTZcZ6uE+aXe52kra5xNs=;
+        b=1BIom/OGq4bUgvuCVOBAcUdVERynOer7ZbQADpsMuwnnCAdFPaKvuqcoY28VS+o43I
+         z8XNIa3PjUcegHdjDbW4eCP0+oaKjprdBt/dsAUhPjGlQPj1Ap3e+YjDQHO8Lro7m0m6
+         bV/kl1sJhyxOqYt57yAZqLQwe36aW0ae1olOZGdZ2izZxEL2YcnE79VMAQRddXMuSgdy
+         TySXpLtzjO0sgpEjAKQCAxufCzj0eMrvF7nP/jpANsPaqH0OlnMKUX//M60kDj1jAKqM
+         qVDQigNDjEkHUiR/58utEt5HrqNzqfXXSujj3GuGTbiq0cUC8GoYNqPb2ZBQjvyjNr/j
+         6SxA==
+X-Forwarded-Encrypted: i=1; AL+hErFaw2d0E+eaCP4JjJwJIy/O7uqoLwkpgJIJkBC0hgoZANwqWP9AgMdftKdyM94exwbel27fY2Fu3AxpUg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nzAoxjhm8rhdrCQcIKHs7Zj3zybx6rWiOekSvjaW7vww6pG9O
+	JDfS1pgSq7IWFv5Qy9Nm2UnQ1Wu52fZYCgUHDclAHHVBocrhhnmxpjWA
+X-Gm-Gg: AZFdTZf1fc+lKCDWWZpHElosDsi8j97naiy12WiXiZ5DiAl8RLUE3qMzAmVFg8JC+GT
+	aIh5ffwQ2qan1gAmDSUu44NXC15NWriNFTdR1069iQMxFnAzonjhLSMdHOzvLP1QsvosH/2BhlU
+	+sJvCHnam1nEqbjT4UjyyGCm9rbauv/e2LIoLeu+Yjfmruf1sZJ+LQW2qj3xhmXvZjm3V/w/v6y
+	rpdpTUvuoogdStrC8HnAnND3qrEQQCykOxgil765cBHqSR/3WRjEBqEwP8xi9p7/ShHeFGtGIHT
+	8UDzGfbZb53y+y/i5pUanC72/HFA0l9OEuuprB/nN/ui8KKP2CfobFND2rZqsKepTE4NocbUdTH
+	jIFdL2i56lWisJddAPGk2L4hWRUq73YJ39IpH2lDwSQySE2SRkLW6SVq/TVn47iC7RUN0r+kun/
+	0w7gXlN3XOcvx5SM4hdB6GKK9FQURVdkXcG5I34O/a/mmJVx2zxtoThAaRsUXmXVA3zPCJsFFiE
+	bWm5AAHhi5GMO6ec00g954x5nN3EyMuNAOwDKXCJkcTVAjepPC6kMT2WPo61QYfBWg9KgFqdvHZ
+	aAFBs97H5gMzUdFzEbdB93VQ7QITjLtkQbWxsbtookdxjahztbg=
+X-Received: by 2002:a05:701a:c96a:b0:14a:8cff:fbb8 with SMTP id a92af1059eb24-1b5568c8dffmr27309608c88.28.1796058282989;
+        Mon, 30 Nov 2026 09:04:42 -0800 (PST)
+Received: from ehlo.thunderbird.net ([2401:4900:8fc5:92f8:cc3:d33e:6853:a9a7])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567e2bd1sm76601490c88.3.2026.11.30.09.04.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 09:04:42 -0800 (PST)
+Date: Mon, 30 Nov 2026 22:34:24 +0530
+From: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+CC: Jiri Kosina <jikos@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ David Lechner <dlechner@baylibre.com>,
+ =?ISO-8859-1?Q?Nuno_S=E1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, linux-input@vger.kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2_3/7=5D_iio=3A_magnetometer=3A_hid-sens?=
+ =?US-ASCII?Q?or-magn-3d=3A_drop_redundant_probe_error_messages?=
+User-Agent: Thunderbird for Android
+In-Reply-To: <awlkzVRCTNaA4-gJ@ashevche-desk.local>
+References: <20261127-19-oct-hid-iio-unified-print-framework-v2-0-3f476fe1a940@gmail.com> <20261127-19-oct-hid-iio-unified-print-framework-v2-3-3f476fe1a940@gmail.com> <awlkzVRCTNaA4-gJ@ashevche-desk.local>
+Message-ID: <6D3C4DCD-559F-4552-ABAB-C37BCB84F6AD@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -68,35 +103,55 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261022211357.223232-1-sofia@schn.dev>
-In-Reply-To: <20261022211357.223232-1-sofia@schn.dev>
-From: Sofia Schneider <sofia@schn.dev>
-Date: Mon, 30 Nov 2026 13:46:51 -0300
-X-Gmail-Original-Message-ID: <CAMoDTWhBwd1iqQ-w=omKu0msecXO1oActkAs9TGVQOu_hSEk2Q@mail.gmail.com>
-X-Gm-Features: Aa3M54qBzdFsROqAIWV4GncuY1Mixj1PfGqRTDquq0fMS8iQPbGqZuZyXBrgwHg
-Message-ID: <CAMoDTWhBwd1iqQ-w=omKu0msecXO1oActkAs9TGVQOu_hSEk2Q@mail.gmail.com>
-Subject: Re: [PATCH v6] HID: hp: Add support for HyperX headset devices
-To: jkosina@suse.com, bentiss@kernel.org, Jiri Kosina <jikos@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1293540m:1293540aeMqBQq:1293540sJ5gRE6pit
-X-smtpcorp-track: bT6vvQRvSsWk.O4daz3rWm515.FFT3Sg_5Dvy
 
-Hi Benjamin, Jiri,
 
-On Thu, Oct 22, 2026 at 6:14=E2=80=AFPM Sofia Schneider <sofia@schn.dev> wr=
+
+On 27 November 2026 4:39:01=E2=80=AFpm IST, Andy Shevchenko <andriy=2Eshev=
+chenko@intel=2Ecom> wrote:
+>On Fri, Nov 27, 2026 at 04:03:58PM +0530, Sanjay Chitroda via B4 Relay wr=
 ote:
+>>=20
+>> The probe path emits error messages for conditions where the failure is
+>> either already conveyed by the returned error code or can be identified
+>> from the existing debug messages in the magn_3d_parse_report()=2E
+>>=20
+>> Remove the redundant error messages to reduce log noise and simplify th=
+e
+>> error handling code=2E
 >
-> Introduce a HID driver for HyperX Cloud III Wireless headsets,
-> supporting battery reporting and connection status.
+>=2E=2E=2E
 >
-> Tested with a HyperX Cloud III Wireless only, for lack of
-> other testable devices.
+>> -	if (attr_count <=3D 0) {
+>> -		dev_err(&pdev->dev,
+>> -			"failed to find any supported usage attributes in report\n");
+>> +	if (attr_count <=3D 0)
+>>  		return  -EINVAL;
+>> -	}
+>
+>What is the meaning of attr_count < 0 value? Does it hold the error code =
+already?
+>
 
-Gentle ping on v6 of this patch. It still applies cleanly on top of
-current hid/for-next. Let me know if any further changes are needed.
+attr_count is not the error code=2E it's incremented for each supported ma=
+gnetic channel usage found in the HID report=2E
 
-Thanks,
-Sofia
+>=2E=2E=2E
+>
+>> static int magn_3d_parse_report(struct platform_device *pdev,
+>
+>> -	if (*chan_count <=3D 0) {
+>> -		dev_err(&pdev->dev,
+>> -			"failed to find any magnetic channels setup\n");
+>> +	if (*chan_count <=3D 0)
+>>  		return -EINVAL;
+>> -	}
+>
+>Same question here=2E
+
+*chan_count is the number of IIO channels successfully configured from the=
+ discovered HID attributes=2E
+
+>

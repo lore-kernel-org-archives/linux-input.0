@@ -1,112 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056033;
-	b=XKgtD1SbCwG7y0Eh3ddTycEOSC6kNsWBSMx+Y0Utjjpxl154q/gNNop1QlPpPYYJFFtY
-	 a6YFRBjk7jyuFzuk+Zm/xd9OCEZRMKAVHyNgdjk0DxXp+17S855vk7pTOCjrm4ATcnK0O
-	 IVU3M5NzjRiD+R6Y2N2+Ll5VzO5mZ7S9R5JcEv0RHdBdVXirKswdNibFlSg9cuVgWH2k5
-	 7Fc+J+fMC4asJEqq/BSkutjhrsHpUf3E+RDBO7dIN0gTGBiZeMgho6LxZzgSp4nzM/9PO
-	 Mp5Frni5QFX5SRIuElfQzL74p3nSC2iacyH3Y18hHROjcZN9Fy7vrgiZIKWBoT3JomA==
+	t=1796056307;
+	b=N2ZHOdbI8cZmSi2P57VINgo5mSgOb/3GClVstVi3xjA5Ni2tNqffFNG/++x2suUnOBMT
+	 WTHL0x1SZ7ZipEEmSA7/MbcSTZetMCBUUk/WdI5WOfTcjfcWKYDCXAoQESBZnfm69udzi
+	 V0dvtWDwQAjfmhy4BUDdyY9wdcqR7RhaJO+plQWvZOK9b8WwnfyFsudzBI39yUcz+257D
+	 NGHZmaB0dbkEcuswe6C9sqgWjha2LtK1E3WIjWR4A5AtVBEwOjnrfuDeiAVLRvuJpvqER
+	 uL/GUb5TgAwph8Fx3qAmcgCz+BcSmAIkZp2b/zUk+JrXZVaCaUOjG1wQNMjtopglGkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
-	b=35fixXbhQ+2snTiacidHZ4h+lChTYFv2bJkvadVnKi26U52cbByjOZRVKX7pHnm/sRIf
-	 gcgh+KWkHFeAPT+GdJ/4ie7xwjasWR7XDTucLGoe0nF70NjnYEL4TxnryaytbZTNe6T77
-	 FKVkKDqy+1I5TMJdNGkYuFce3VAXDc67xbcsIFx1Ik9Eih1TyTnpR7SlHs25jtRaC6/BB
-	 rmAm8KOY+ITrEd/CeC12XPgFnWacP8Br7zBwLt0GACivGI6Ksb5fTZBRQfs29U50bwZI6
-	 ckgvveTQIoiVE7UaX+2sWvfV0aI+5JV6CUiiGygy624N2MP23dzH2pjE4o0iqbe5+BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056307;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=ofoRPSD/awe+WP8Bc7/9HphmVuzj9DXe79suHkRSlik=;
+	b=NLqSlnD8p3XDAgvybsHzdxkZQS4L2ZCD8ARFktPEIK10HG7uoB50Ux3TuVuQcXScLxCg
+	 vgUnvHvOpOiOSiDLyW0kHb5a4WwnYdn2/QLue9zgw39WIe79u6VNSjabe92m2U8Rcrqe9
+	 rPuKvm1o9Hx9Gpz1uUwN2CyAltrhc2s3kA3bumhk62D5jU7iA60HwA/HpLKct/6v+ugjJ
+	 7FFOLAme+abWv6ODRL6QylQEHUk7DyHCmIKxLCKDMgVDdxx+htt/0SStI8RDItAShAhZW
+	 e1aXa85aFksuVRPM3UbPMFOTDi5c1zidfxX7Yl5m2kzQufydHKhI/l0exCzYSjOX5aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XgUA9ug+;
-	arc=none smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=PwANaKBE;
+	arc=none smtp.remote-ip=188.68.61.103
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C71A606A32A
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 16:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C71A606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EBB9606A31C
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 16:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EBB9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XgUA9ug+
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ab4354db11so105504231fa.1
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 08:27:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056031; x=1796660831; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
-        b=XgUA9ug+Oebn1BWTwrJKf/t1tAD+C97yIUEIMKB9LPV5iGvwnbSdSLmyMAa4QoSsr8
-         TJv9VuHWdGuAft5rl3S+aZ7EJRlSYuNbmtjKBTcGQyZ16/zsMnNvhML0EQ2/28iK3Cdb
-         KGe/iK2A6SXQETWtNvOYlL5GRH9dgIPhg9BL12krGQ34RlTbg8cYaXfT29Exqrtc5Aj+
-         XH3IDdlTX9ZRZ1F68KrulI+jWKVB8K8RaFOp5XMtfXQs1F/vpvw2RuHanw9oKQXrwzb7
-         qWnKk7Hp38QUJDDyt3xu2AbGzUNJ1or4SUMhh5Rq40sIROhOsLzkO7zyDhjHJHFUZ10c
-         yymg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056031; x=1796660831;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
-        b=pEfeuDkRXDNvumD/ZWa4vM6XbKNCId2lMhLNmqLHgFf5N8RMCU8Ca733PW7M5iaoIU
-         nd0ivaXdd7/VIRwS/Mc/zX5iFgBzk0e9azI3zYr/+2vMlunVfeh8Bg4RhxADp9HvoTn2
-         78JO2oTk9xKPS463iDOvho1H2Kj05rWWaNsKQ1lRB6y+puflL2VsXoiLBep5QubOzFX+
-         Ma2b10RGXGL4vg1zwqOY5USWq15Pr9hWqgoxkvv1n04vegDKk5hwk6yhedVoeVsDqmmY
-         Mfuy9WPS4RwpXSGR0BComjX5JrsFnIkvHNMLx4JiykGcAKQG9cX9aqaQMg6t8bETHXLo
-         gxPg==
-X-Forwarded-Encrypted: i=1; AL+hErHz2taC13j/2QfvAhqzErp7Y17oLgcU7z7OUpB6OrxC/sHRWOO9rpHBEmEn/9OFhyv7fW7ZZTANhHZEGQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9y3SCmbmV9jfoKYHh3nlagS2jiTJzTKK2zVF7rVQw0TdeUOQd4
-	1eDE3QwV/b/bEA6AAp3vd2+NUu2EHUJ4mqixlRrKWM0GDPrKtoI17aLM
-X-Gm-Gg: AZFdTZdbN6FPVAOiYlZMOJMHfIssvy5wmhaxIarR4jJM7P5EvIMWmaIO8dmqM5DtbN+
-	gi/vFvBB61dycjuJTy+fkEpai2zSJvUlVp10fbY+vPIzdqJnaPUhKtLuXlY8t47+fQ9v7YSCgts
-	Fo/bZClno02j0Kvzh1RA2MfZRxwIbBtmrJ73cxXzD0d88D1Jc3hDPdec96SGY96hsfCz2nDwM2p
-	8vRf+meN+KRi5E+nD8q6Tg/DsXGrUmrUncL1avo7D4IMPnShOU3FzvpuRSmJoEByM7poG79lrZh
-	4fyChwy77R3n5KKDsyeHiXAWolY/OzN4+68KuXX1ACVf7XBMNaNZoSLzcykHYVyjZDSIxcFMsVt
-	947/Cv74lsVhp97YalZtVEFq4s/A82jSaoOQ8i9tWsmZ7Bal3CoNPRKpDQ9/o+J4kVvy7pQvFcN
-	HW0iBmv5uYwsy4nfOPqYR2CcmZ0BAfoldcTZuA0wWNEi9139YIbtcO+5Tzw3BxsQxPjge3zt5WC
-	4AG1uLpJtkZcy58AOCoPm6OwtomH+MqGIDuhRvCs/zQI7LPxVOA3j8K3K/xhWjxjGbsEVO2YRqn
-	CLXLbL/XhVRgoB4CaXMYYbsS0DXiwjypmnUbzzZkRmkNjFsPIu2OEuc1dgN+mmOQ7xFAs8juCwU
-	kZWgyxIt6GKmLjkQE+yqk7yjJuFu6yDqg+JKm41LQumo+wejELEy9R+W7XH45c72beBil2wHqKW
-	v22Cr9mEoFBbTJvwIdHlfd9k6Sta/1YHc=
-X-Received: by 2002:a05:651c:a1ab:b0:3ab:2a19:8624 with SMTP id 38308e7fff4ca-3ae7f9b1f9emr83820031fa.5.1796056031334;
-        Mon, 30 Nov 2026 08:27:11 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8050fdeasm90175201fa.15.2026.11.30.08.27.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:27:11 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>,
-	linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 haptics driver
-Date: Mon, 30 Nov 2026 18:26:56 +0200
-Message-ID: <20261130162656.1178045-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130161634.1162156-1-gabin278@gmail.com>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz> <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz> <20261130152157.1120287-1-gabin278@gmail.com> <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz> <20261130161634.1162156-1-gabin278@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=PwANaKBE
+Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdV0H5fpZz8L6S;
+	Mon, 30 Nov 2026 17:31:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796056303;
+	bh=1eoNgerzuwlsmXMtOhmTE7q2cuuBYdGqkKAlLOKe5x4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=PwANaKBENJvxzhw/gtXaSqvrxkMhHxE4eQKkWvBGiJgbiEhnsy7VjQLT3bHux2i5y
+	 muD8ZnHShTEAxlcaDIZejazkugnFO26EfyN1H0pFvBn/DNmd+hOIENLcZEVoz4HQ/v
+	 slsYY+aLaJawrUmAjvUGf/Fv86v0oYCHn48+OspGSCm/mHNs3Wpovxzb6t1+QpD94M
+	 Yar3qUcPj/ZqxOo2jUXZbIYIELZSia/bjZjPfJ6mZCsoRbiN+CakOFco9ZhzWiWlgf
+	 vDWiIMlKlVqVVX9k4rns9iCqcr1WJsQVdmhcQIxwTHQXq31feLBfPZyhgCIuN193vr
+	 pZzwr+N/dBdVQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdV0H4yLKz8K2Q;
+	Mon, 30 Nov 2026 17:31:43 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jdV0G0WBLz8sb7;
+	Mon, 30 Nov 2026 17:31:42 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 3B02B5F957;
+	Mon, 30 Nov 2026 17:31:36 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <2d78dce1-b0ce-4244-a10f-de36e63e3a96@leemhuis.info>
+Date: Mon, 30 Nov 2026 17:31:35 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -116,8 +74,90 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] HID: logitech-hidpp: Signature M650 Bluetooth side
+ buttons broken in GNOME/browsers
+To: Felix Plamper <felix@plamper.com>, linux-input@vger.kernel.org
+Cc: jikos@kernel.org, bentiss@kernel.org, hadess@hadess.net,
+ regressions@lists.linux.dev, edouglas7358@gmail.com
+References: <74ce70a8-8faf-4bf0-8967-e5b4a4418ced@plamper.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <74ce70a8-8faf-4bf0-8967-e5b4a4418ced@plamper.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179605629657.2526438.3247829231494776425@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 3B02B5F957
+X-NC-CID: RetutUNFfG9N5ec1OwJYFvdDB8FbS0Y2FJFrtVCULp8epab7xzo=
 
-Same on a second PM660 (Xiaomi Mi 9 SE, stock Android kernel). The
-vendor driver sets this register to 1 (800 mA). Writing 2 reads back
-0, writing 3 reads back 1.
+On 11/24/26 14:08, Felix Plamper wrote:
+> 
+> After upgrading to Linux 7.3.4 (NixOS 26.05, GNOME 50 / Wayland), the
+> two side buttons on my Logitech Signature M650 (Bluetooth ID
+> 0005:046D:B02A) stopped working for Back/Forward navigation in GNOME
+> apps and web browsers. The same mouse still works as expected over the
+> USB dongle.
+> 
+> This appears to be a regression introduced by:
+>   HID: logitech-hidpp: enable reprogrammable buttons on Signature M650
+
+FWIW, that is 81a2f7801c11c7, merged for v7.3-rc1
+
+You used the word "appears", hence: could you try if 7.4-rc5 is still
+affected and if a revert fixes it?
+
+Ciao, Thorsten
+> Before Linux 7.3 (and still over USB), the side buttons emitted
+> BTN_SIDE (275) and BTN_EXTRA (276). With the new HID++ 2.0 diversion
+> enabled for Bluetooth in 7.3, they now emit BTN_BACK (278) and
+> BTN_FORWARD (277), which GTK/Firefox/Chromium seem to ignore for
+> standard mouse Back/Forward navigation.
+> 
+> Remapping BTN_BACK -> BTN_SIDE and BTN_FORWARD -> BTN_EXTRA in
+> userspace (via evremap) immediately restores Back/Forward navigation.
+> 
+> Wouldn't it make more sense to map the diverted 0x0053 / 0x0056 controls
+> to BTN_SIDE and BTN_EXTRA instead of BTN_BACK and BTN_FORWARD so
+> standard Linux desktop navigation doesn't break?
+> 
+> Device info (libinput list-devices):
+>   Device: Logitech Signature M650
+>   Id:     bluetooth:046d:b02a
+> 
+> Logs:
+> $ sudo libinput debug-events
+> event16  POINTER_BUTTON               +390.788s        BTN_BACK (278)
+> pressed, seat count: 1
+> event16  POINTER_BUTTON               +390.953s        BTN_BACK (278)
+> released, seat count: 0
+> event16  POINTER_BUTTON               +392.506s        BTN_FORWARD (277)
+> pressed, seat count: 1
+> event16  POINTER_BUTTON               +392.701s        BTN_FORWARD (277)
+> released, seat count: 0
+> 
+> After Remap:
+>  event17  POINTER_BUTTON               +0.570s  BTN_EXTRA (276) pressed,
+> seat count: 1
+>  event17  POINTER_BUTTON               +0.773s  BTN_EXTRA (276)
+> released, seat count: 0
+>  event17  POINTER_BUTTON               +1.635s  BTN_SIDE (275) pressed,
+> seat count: 1
+>  event17  POINTER_BUTTON               +1.808s  BTN_SIDE (275) released,
+> seat count: 0
+> 
+> With USB Dongle:
+>  event19  POINTER_BUTTON               +2.828s  BTN_SIDE (275) pressed,
+> seat count: 1
+>  event19  POINTER_BUTTON               +2.835s  BTN_SIDE (275) released,
+> seat count: 0
+>  event19  POINTER_BUTTON               +5.003s  BTN_EXTRA (276) pressed,
+> seat count: 1
+>  event19  POINTER_BUTTON               +5.010s  BTN_EXTRA (276)
+> released, seat count: 0
+> 
+> #regzbot introduced: v7.2..v7.3
+> 
+> Thanks,
+> Felix Plamper
+

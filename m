@@ -1,95 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069147;
-	b=t7fXIadAXjp0lI7/Hpm05hvYMWnXTDND4BongIi1kP0mAZGuw6bjvBv7xVPGjdhDgqZ0
-	 62m50vjJO79qUrf05MSpG/wMXTb1STVfNItZxL9qxeX2d6FqCMmnSjPA5cgRTMoYZCO6N
-	 SQxUSDzTcYI4I1kcrD0D198uwnvQtLMjYpPh2Y2ai2Ns8FH4Snajyncx0JaZJPHCc2P8/
-	 yvQCGb8IpF6Qi2Ia9li17rkU53xASgjKwaKCGEuROqp8l8h4q8QARUFHq9TNkS0XSiBiZ
-	 zMWa6GiIsxI7FUvBTzTLw3FN/4VKnTKuTNf08t2jgUbLIGTEOYJujLgNrXT/I8R/T+A==
+	t=1796070085;
+	b=TiNn1Mfh9vaKiDezWUt+GDDSJ8tc+c7K92A2ZndCOXRQYewZXyAVPED17FZ+HK4jDAzm
+	 diAh70A9bk0tIl5bdtwNW5AMPFePFE7AqMaQs1uNpFpNv2SBJomNBIasEkQm5hz1/ouHP
+	 Yuu4hMT+tzJ31NxonqSYZ1dBhL4O+Vp5MhwTCQb20fCEaaITE5Xqt145n324cxUxE2tCI
+	 MiIwOcAun62eztnaW0u9rBNx2GtIFtt/l3wjya1LqIQ22AYJ6ZRy/a3SrVaTIveAvZd9V
+	 MA7cndviMXvKgFQJC9Srz/ldJdansHG0YXt6GUAv1/zFoHIASuw2RcUmhQ6tXwCQItw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070085;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
-	b=4XyXc2CIvlBAmX78G/S4z2bHP3TEIMFoquph630DkthQcobiWX5R4pQ4zLmU8CPx8kvO
-	 UiCkXHD9HXW3po/O/pETarNK/F4nP6UnSkMLs2Rtoylyh8z8POXrW5M9HuPcw+i3upoOt
-	 cTeV0RNCoqEVLCo/fRJSFCqs/gXpWeQnF1jYwuuLyo2BJutWs7a3doTjzS16TP38O5Swm
-	 hlxsuMU2KcNl/ZH+JiaLdphG62iXItjnb2nHZ3wHEV3wbDxQ+QKUr2RR2jPHkQuQr0/up
-	 oIxmTKMXa6jFv4p4qOAwBrzGBQN2GTSyl50ta6T5J4FBtzsezO0zlqcbHF5h8Cu7ycw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Content-Disposition;
+	bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
+	b=pTa4HOHdA2srdlI0Xi2cQ4Ze9YWTTQrNMHfzDqXREhBD+pc6SCjHzYMOr8wZdq5QdinV
+	 21oTv3bteLYmrEgr+VACtgB47JXT2R5Y2wNTe76CVycOCv6Uh+hbcNR0IBzb31eTM5rFK
+	 UfnhR6tpaPEXflAp5Md+1mGjHMVULIg14EIaAbQUd1JpVK9DTAaPCqCepnCI0JO80seaA
+	 R/+w1l6GzN+oC0WeBYGd+MNh+NHeWDojZ9vBbqThAo9tVB3L+6MfznkkUeq3YjEHmfIxo
+	 /M2FRCtAkI2BFLleraeQLd0U40Cw+3as78Q64RvADzqivSYiEtFro21U1YYY9LMs0qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OraGCdNK;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbt1xaeF;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C40606A33A
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 20:05:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05C40606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649BB606A320
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 20:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 649BB606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OraGCdNK
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso4999470a12.1
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 12:05:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbt1xaeF
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b563e32936so6542202c88.1
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 12:21:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796069146; x=1796673946; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
-        b=OraGCdNKGoY+/FKseQ4nMrr2Z/wp9o2Z15HbocobNHzckx2OlUGmvtYhEFURanpQUh
-         pkdi77t40ZzTQvfSqXJlOs4qItIrGcDnlWL1E+2/T0fYRPS4k8hgf1lVsE5OUz6Q3pYQ
-         awoSIOARt2GFFMWQVUjodRNkB1QlZ2haMwEKVRYJ6S+LdmzN4ln86lnBylhSQwWANKgo
-         E6GKMLjK2UR5eimWT0Yc8Au0TCc5eZZEsPIIYRm4xsPp3lFBJf47dZFG3jfEYzpqn4VA
-         9mygUHH6WS1HcSo3dgJ8WigLS3Qy52OI8n8mzZ0G4EMs2hUsSf67924b7jDeVjtHZgkC
-         brJQ==
+        d=gmail.com; s=20260707; t=1796070083; x=1796674883; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
+        b=rbt1xaeFUDzoSEcxSutSXVxqqqxbteIP52+RszulLDO8PPF0d4vsSfkK4Ycbkpy0tD
+         ky7zeRQZAWPX638FTXTB+j6BtduOzVwKEik8opojcH1/AG1QQ8fuTPCCowwkolmPCXMY
+         djhwV8ncRO6TrdZ1CZDQK+nknS32dzQUU3Ih6fdMiJlmpMaaXeUjIrDAZlZr82B9Gq68
+         gOx/vRCmOE//IP0UD9+jHrr8/vUpTzzwJrOgCOcyBeC6l0YlVo0GMSrL9IyXTk4oxsin
+         WTuEwSdbJNgLM1z8/LtzUEN1pgFMAvPmdnyNXmDLhc0dpej9fBuo+ZrSBm234gz20zdL
+         lXAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796069146; x=1796673946;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
-        b=MINH2w1QdXpxzFJhMpCO0fyCmS4rul50ewdvAz7rQJqx22cetEyf+u0FWKIuPjEhYz
-         YJKnx6FzMIYry5sR48TYqQ8VBpV2YtiR6xdI44AFRyzQmHC0mwgAs7PKOr3W7xOuIYdy
-         8GN7j/IW5fS7Mh+HE/hP0algy7AqXB8odIfPeep8MVWkHDAIS/lmZ8zPQ6oIKyTfN9it
-         5JDKPfwVJf1XV05OfCKyOspMNDc00vCD2Kgg/ybyqPqsuxeR7KIk5Hwom0Jg6Immjf8s
-         PhTGJGx1Y2dzRjoGPWcubjIa5Hs9Oi2ne5vtSLQL7YNbHk+/kgDsmi6PVEHt6YHShsOl
-         S3DA==
-X-Forwarded-Encrypted: i=1; AL+hErFWrBfZbZfPuhfyyXpJXKLGHucgtOCBw7viJUQYj0TilgF53wi+ZFHz4hL872fEARdwfwwUTBti13Z7lA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KI+q3KVhn6vkFC3TSt9exDvzuKe3vqLi0qw/Q8q6S5phF/4Ar
-	1RkHq0DWz3r9M/WK+mtbPnbnw0ko1ElmUsp0XjwG+MRBzZ3swbzDYf/q
-X-Gm-Gg: AZFdTZc3V3Fx24o9KiyK++88pyDM50BZS4svA/GCQWY6qol3Z5nJvgeEsNg1p7Uy0eL
-	gw/R8VRlgIvqAoWDZjp+Db8zNxa+3zP9U31p0sNnxWGYSFvBEa/Elop/LaWDLyx29ntTH8QQsk4
-	BJMJeWJB87YBE4f8ayhK6YCnGFAntT6lRzsF8ZPmF0pm9ZDwQ2p/U9TVPCbKua30OthofJJxpH9
-	UuM+scDjwAnlPgrQtcSd2Q0YLiXOQHJL2ZZm250YEe4r3SUea7iCLmA+HGFYBLiYDiCCoeD3YXR
-	7gYwS3mLe9qPKUwMTQHXzrfFsErnWa1Wryu9u9H2PVPSgilisxFBMEcyDqdL6qmtEFCzAqoPzck
-	Gn303KxF8HzL2W0L+zo/8f61cpRjlXxPgIVeJcr0P3VnDIeLEKPh/MqdiacDFoHcRHL2KrQp57P
-	hggfLRGXwml02hHqnlF1/7PIluNtpMbvTJ2TjG+lMLlBFgPE3XctsfZKtgQulw2BGdLhn8aOijk
-	0GHsx4ovbHExmWMFR5do/qbIN+WFfQXCgt/MaQikucgGNcpgDjvgeXbDOm7JdOf7wt9fHGXjGwH
-	mrtrpe57YDksBnEoLcmgLk98/y/8S3EnxZKahDbW2QbCsne12jd4jlkszqYryC9nrI2/hA==
-X-Received: by 2002:a17:90b:3d92:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b41c8e0602mr21267116a91.14.1796069146222;
-        Mon, 30 Nov 2026 12:05:46 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578dca0sm57150845a91.2.2026.11.30.12.05.43
+        d=1e100.net; s=20260707; t=1796070083; x=1796674883;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
+        b=LD9sz0g0R6Z2Ig8DG1dMTomUorI4roqBKRzpe0PzgHTjoRznHCXxLL6ivu6CDiUVEF
+         g3ABWTVU3qm/gxFdLy3lcFwe+JDb9NPltPdIoMjXzMFV8eUYgMSVKiCQbIMA6RsAz6ni
+         P55ENOpmI4aYIHCF/bX7Iy443Gfkp3bUGtltXgxJDwTbug3iFkO0ILoTVRHTpDppRrO4
+         8Y1LOYj5IyBTeWN3DLhWDyDnkrF3nUdfW2yl/zrRm7VET5xQTwnV+4n1+6PVZEUQaGPH
+         MDllbPG0VWGBG1gTiEVR5AAHpKPDsiZ3U4I7sGf7M8qV8XUtmKgdrgLA2xGUBMkvQh7J
+         eVzw==
+X-Gm-Message-State: APuU4Z8QqJh58vOFLzfw1KGK23ITlYfdtOXR62rHiQgydTknpTeUGOSb
+	6nZffngwbo5qPXF5I4zJdg/jiTzStNtPHFs+iSSUNfyb1422txkAGmlb
+X-Gm-Gg: AZFdTZcCaygcVbpE+uxSpyfK9UpGJ9g/Vq5ReXGEPk7xMiLfwv/KwbNvu4rZqozZAy2
+	0yBwhEhChgH4m9aIomVFhXVt9WUwFQ9ITY+Kz9+VhMv21B0e9Koe6InTY03JEgQ3G5Q4JaH2ClV
+	C8Df317d0hxMaVNOfcVS5gBQkND/dvODD57gghToLgG4W//hwlv0YUevzWdMN2p6ljAE5JhOkky
+	KP5O91nFeh0No3AeGVf9yikM3x6/ZsIvPijQiWx3bDu/blsp5TqudIzhASJ/GwMFufwEDGoTjTP
+	9FZ7J2O8trtUkBh4u/Shl/weCeGOfU9L9UCsnlfIttI/rpNAaWec1MGxtvOA0J3ayrOrIEQ4FNI
+	jZrBzc3wrqavtp5xjavvRwaWGvquFAfHMyUFp5t9bSewuqEhdRmYIbroNIpCZLh9SXm+M91nWQP
+	bWN/4K3bjLObzTUBE0jpujsRX2FBxJ4mUYhuybG7VqjK4FMtZlnezye8H9HAacfao2X2T+oLtca
+	FbzTz+1KYjt1eILxFJeTUFOPHOq8EFX/nQwX/f+iOW9/9Bed8qYd0uwuiFKvSwzpMxP4BB5OnCf
+	ytwHfvaxmru8jXV0laVV1VLYPiMYFbLr1AdkqmyWsDytQ9b4hpJOJzArop2WwEECVywR
+X-Received: by 2002:a05:701a:cccd:20b0:1b5:3819:f8f with SMTP id a92af1059eb24-1b55692aa4emr33141019c88.36.1796070083296;
+        Mon, 30 Nov 2026 12:21:23 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm77727699c88.2.2026.11.30.12.21.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:05:43 -0800 (PST)
-Date: Mon, 30 Nov 2026 12:05:41 -0800
+        Mon, 30 Nov 2026 12:21:22 -0800 (PST)
+Date: Mon, 30 Nov 2026 12:21:21 -0800
+Message-ID: <1ca7055b40b6f0c6e71f2d2582c4c5ad@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: wyibo6109@gmail.com, linux-input@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
-Message-ID: <aw3Wy0B5m1J0Fje7@google.com>
-References: <20261128081835.366128-1-wyibo6109@gmail.com>
- <20261128081835.366128-2-wyibo6109@gmail.com>
- <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	sashiko-bot <sashiko-bot@kernel.org>
+Subject: Re: [PATCH] Input: ili210x - widen firmware address types to u32
+In-Reply-To: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
+References: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -100,99 +98,58 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
 
-On Sun, Nov 29, 2026 at 11:57:37AM +0100, Krzysztof Kozlowski wrote:
-> On Sat, Nov 28, 2026 at 02:18:34AM -0600, wyibo6109@gmail.com wrote:
-> > From: Yibo Wang <wyibo6109@gmail.com>
-> > 
-> > Binding for the OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin
-> > smart keyboards, built around a Tinno keyboard MCU and attached to a
-> > tablet UART.  Describes the supply, TX-gate and wake GPIOs, with a
-> > MAINTAINERS entry.
-> > 
-> > The compatible names the tablet project the pogo port belongs to
-> > (caihong, erhai or iceland), which pins the keyboard generation and
-> > with it the protocol extensions the host may use: the 0x3A general
-> > sub-commands grew over time, from the caihong (sm8650 era) keyboards
-> > with neither wake notification nor backlight, through erhai (sm8750
-> > era, wake notification) to iceland (sm8850 era, keyboard backlight).
-> > 
-> > The keyboard is a fixed physical device, so the touchpad geometry and
-> > the product names are per-project constants and live in the driver.
-> > 
-> > The binding documentation was prepared with the assistance of an LLM;
-> > the technical content was reviewed, adjusted and validated by the
-> > author.
-> 
-> This goes to the changelog
-> 
-> 
-> > 
-> > Assisted-by: Z.ai:GLM-5.3
-> 
-> Drop
-> 
-> > Signed-off-by: Yibo Wang <wyibo6109@gmail.com>
-> > ---
-> >  .../bindings/input/oneplus,pogo-keyboard.yaml | 70 +++++++++++++++++++
-> >  MAINTAINERS                                   |  6 ++
-> >  2 files changed, 76 insertions(+)
-> >  create mode 100644 Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
-> > 
-> > diff --git a/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml b/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
-> > new file mode 100644
-> > index 0000000000..e76e82ea6a
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
-> > @@ -0,0 +1,70 @@
-> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > +# Copyright (c) 2026 Yibo Wang <wyibo6109@gmail.com>
-> > +%YAML 1.2
-> > +---
-> > +$id: http://devicetree.org/schemas/input/oneplus,pogo-keyboard.yaml#
-> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > +
-> > +title: OnePlus / OPPO Pad pogo-pin smart keyboard
-> > +
-> > +maintainers:
-> > +  - Yibo Wang <wyibo6109@gmail.com>
-> > +
-> > +description:
-> > +  The OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin smart
-> > +  keyboards, built around a Tinno keyboard MCU.  The keyboard is
-> > +  attached to a tablet UART and speaks a framed half-duplex protocol
-> > +  over a shared single wire; host transmission is gated onto the wire
-> > +  by a PMIC GPIO for the duration of a frame.  It provides a keyboard
-> > +  matrix, a touchpad and a keyboard backlight.
-> > +
-> > +allOf:
-> > +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
-> > +
-> > +properties:
-> > +  compatible:
-> > +    description: |
-> 
-> Do not need '|' unless you need to preserve formatting.
-> 
-> > +      Names the tablet project the pogo port belongs to, which pins the
-> > +      keyboard generation and the protocol extensions the host may
-> > +      use: caihong (sm8650 era) supports neither the wake notification
-> > +      nor a backlight, erhai (sm8750 era) adds the wake notification,
-> > +      iceland (sm8850 era) adds the keyboard backlight.
-> > +    enum:
-> > +      - oneplus,caihong-pogo-keyboard
-> > +      - oneplus,erhai-pogo-keyboard
-> > +      - oneplus,iceland-pogo-keyboard
-> > +
-> > +  power-gpios:
-> > +    description:
-> > +      GPIO enabling the keyboard supply, held high while attached.
-> 
-> powerdown-gpios, I guess
+Hi Aibing,
 
-Should it be a supply instead of GPIO? And then use "regulator-gpio".
+On Sun, Nov 29, 2026 at 05:03:41PM +0800, Aibing Chen wrote:
+> Widen the address types to u32 so that the full 3-byte address range
+> is usable and the upper byte in the write command reflects the actual
+> address.  For the CRC field, write 0x00 for the upper byte directly:
+> CRC-CCITT always produces a 16-bit value, so the upper byte is
+> constant, which also silences the Smatch warning about shifting a
+> 16-bit value by 16.
+>
+> Suggested-by: sashiko-bot <sashiko-bot@kernel.org>
+> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+
+Please address the two issues Sashiko pointed out: widen ac_end and
+df_end to u32 in ili210x_firmware_update() as well (otherwise 0x10000 is
+still truncated back to 0 before reaching ili210x_do_firmware_update()),
+and add the Fixes tag:
+
+  Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update support")
+
+Please also keep the Reported-by and Closes tags for the kernel test
+robot Smatch report from your earlier patch, and mark the respin as v2
+so it is clear it supersedes the previous submission.
+
+...
+> @@ -717,7 +717,7 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
+>  	u8 cmd_wr[10] = {
+>  		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
+>  		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
+> -		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
+> +		0x00, (crc >> 8) & 0xff, crc & 0xff
+>  	};
+
+Please use put_unaligned_be24() instead of open-coding the byte shifts:
+
+	u8 cmd_wr[10] = { REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash };
+
+	put_unaligned_be24(end, &cmd_wr[4]);
+	put_unaligned_be24(crc, &cmd_wr[7]);
+
+Separately, as a follow-up cleanup patch, could you also update the
+firmware update and cached-state helpers to take "struct ili210x *priv"
+directly (starting from ili210x_firmware_update_store() and
+ili210x_i2c_probe()) instead of bouncing between dev, client, and priv
+and repeating to_i2c_client() / i2c_get_clientdata()? While at it,
+ili210x_firmware_update() and the four ili251x_firmware_update_*()
+helpers returning ssize_t can switch to int. (Keep
+ili210x_hardware_reset() taking reset_gpio since probe calls it before
+priv is allocated.)
 
 Thanks.
 

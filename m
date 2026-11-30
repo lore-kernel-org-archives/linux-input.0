@@ -1,83 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058980;
-	b=4RuqYoGMn2kZggWN07F7u09LZCZkAvO6Nl/AStzhds7u4lXYZtWZJkNk/bqxky+BGXGe
-	 QcKABeb25mM+snVSodJ9Gaf60kiycJ1ICLjcMX0JLlqbGaXNY7/rlH0gbnPLTBsMycGV9
-	 StMz30v3XrufmKIUwjS/Cocrnpdd3VbV6jpTCeMtLK+nPeh4afa7DulBI07x2g5e+SpPL
-	 48gbDcwEO1cSC89SK5/B6ptLByPqvkQBU5kS2RoLZMQnKsw6o273z0924W+6ZcyXYgYEk
-	 yT6iprBHxyxqEQ0uDBq5hzVkHCNMMZS7uhs2Aogq7+8IxozWx7lrFTA9oJEdxpQD9jg==
+	t=1796060759;
+	b=Extx+3h49RaBsKBAI+XA/85NRZecYp5E6ILauZYeCnISGZNsz3Ug3RaoCWkDHzP8vKJl
+	 KqONUcpHJGUlW55W8KCJsPB01zsOp2h73No/u31fLeGPoP7m7hdFBbOROewQ3oM0wTa4Q
+	 0MXz0nPddKyBPNGP4MuELZsydo3G2CNxZHQvjdu2iYro6yf+soDh1c1exxb4neljGtyoD
+	 KQgeAuu8VAqxrRFX4Ar3F0S3/LFvCt/4812en6k7St62YrodnAtqHa/ND4peIEEPLpIsn
+	 hq0dT2iVmCj6lPqGKlBPVYrkamGEfMHwP0v0CmHhJIAXf54Mv5qeD8mauEegV7RFLTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058980;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=sFHAdXD4Bid+cqzYB3ZkZqNF3HdDGl8LmrpRbW/IeCs=;
-	b=F/EeNHRfwx0s24Vhokw7nA78hmcH2V7f13o8H8XZJVnfcM3oQr/SZWaXmFc7ErwkQD94
-	 I+4CPDd/qDxHZvz+As0p3w6rNRje8gBV8/Kl9XQ8UwxsE/avlKhFBlKc7dFBOqsa73N3T
-	 q7xFvNDjLMPIOMnxXmOEAAhEqMBccU8fqxQll4yP/tJEeCiiin/CcfOKrRn70cp60HmUy
-	 cvghOLsPDfZ9crtZYmGrVR2yK/9XyUpTZZJEGSvp6mcnoV6v8os7TiosMzkQC8uSRKeDE
-	 M0y+D1/9rGGt4BdT/JKnon4DpykUhZZedp0UbJ2ZcJxlRxTbbn3tdk4IDAgTznkBe/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060759;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=yAUyw4NvS5CQVCrDsoF6Lj1X9loTx6D/HKw/2nvhAxI=;
+	b=3wn/pQWEhie5Cn3WMazANVoIjTONO2bLHLBIk2oFli6TyMPV5oIVNBhKawAF7+OEd2+g
+	 yU8zBpEl+JgTE/ovRs13nc6kK9EUlJEJWrQwj21uWmjj2q2Bv+kHL/psk10SAOfdnM4wJ
+	 5rzqUTvDp9tqFVYGEU5xU0BxmbpQdHFnAzoIZ6EFssSH/cWfeEsu++cx4f7MpW0I+bea6
+	 bohGsMwnsKOcYM3GXHlfrfZALvVudIpDewvkLtVFBqRsDv3yqrCrRQce9hblAJZPUWuyb
+	 yqkoNuih9coiTr1fhrAOSLf1yDwytrlrhPemubULQcRFg1azHVm+nv2hAPoLbkkhxSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gIKMZJ0Y;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rizvi.nu;
+	spf=pass smtp.mailfrom=rizvi.nu;
+	dkim=pass header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="aUnpV/0o";
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856CE606A31C;
-	Mon, 30 Nov 2026 17:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 856CE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B052606A31C
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 17:45:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B052606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rizvi.nu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rizvi.nu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gIKMZJ0Y
+	dkim=pass (2048-bit key) header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aUnpV/0o
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-9495f083657so1149805685a.0
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 09:45:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796058980; x=1827594980;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=sFHAdXD4Bid+cqzYB3ZkZqNF3HdDGl8LmrpRbW/IeCs=;
-  b=gIKMZJ0YaT3CU9AizISbfQMHcyro5IZuVgPWhVaV+wl8dUCqjkdEbp5Y
-   ulBdNgoqLQZQ2BEvLY0yp/ApPLM7XVve5RhC1fWIgawQOpPhjpxRNpP8J
-   lX97WS3opTJ4SfDBGb4ZbdcF/Ha7xOIJy8MQT0IbVKa4bIbXgzrJUoSeX
-   y8d5gRYoj5CaX6cZjmvsv3x4JmD3AKREQfcmuBfRDS+P9OakH/K+o+HVK
-   8mXRAOr5bJKnZENHhueGEravME5VJUMfOA2OxE4dySXGIZAJYV2oiLEFw
-   WgnmlPV5ejl1PWvUH1m/rkbtBecTPS6WNMqhp4qLijDZGxVmtdPZW9exm
-   Q==;
-X-CSE-ConnectionGUID: uX1N9QvJQ9OblniYlWRUSg==
-X-CSE-MsgGUID: CRHioe6hSne10SqW7+naQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4902222"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4902222"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:16:19 -0800
-X-CSE-ConnectionGUID: 5ozZUYWaRCuFBzvFx8WuLg==
-X-CSE-MsgGUID: OFFsNe1ERkmH+bgVAPI3fA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12828932"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:16:17 -0800
-Date: Mon, 30 Nov 2026 19:16:13 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Sanjay Chitroda <sanjayembeddedse@gmail.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/7] iio: magnetometer: hid-sensor-magn-3d: drop
- redundant probe error messages
-Message-ID: <aw2vXdjLY4UGy-8P@ashevche-desk.local>
-References: <20261127-19-oct-hid-iio-unified-print-framework-v2-0-3f476fe1a940@gmail.com>
- <20261127-19-oct-hid-iio-unified-print-framework-v2-3-3f476fe1a940@gmail.com>
- <awlkzVRCTNaA4-gJ@ashevche-desk.local>
- <6D3C4DCD-559F-4552-ABAB-C37BCB84F6AD@gmail.com>
+        d=rizvi-nu.20260707.gappssmtp.com; s=20260707; t=1796060757; x=1796665557; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yAUyw4NvS5CQVCrDsoF6Lj1X9loTx6D/HKw/2nvhAxI=;
+        b=aUnpV/0oR6mPxxzuk5ZYya6gmVNIKo8E9IvMl7CTE6tB++7+k3en0YO4JcnUQz2GuC
+         KGhGPV8dtmyCOeNhqIR1EnEJYKbhdfQrn9yGmJzr83LzTV+8nXBeZh0yse3CdhZoGHHu
+         8IC4SVuD0bpPgqhMX3yuOtJMYoFoaGtBTZvEo9/ez8ET+LxkutaMxQYnSagNSZqRQ4La
+         sTdS6GlXrsxqAkSLfvfbD0DDL1hZlmP0WIDKswvyu+aT+yoHWuUGlxE3sQDLoLE8NHZZ
+         tgSHRgku18UgqdG5GTHrZMfpv/U8ZnSfdclrvQSAYgE1RpNMlCiLp3rRJJVNvbf5nTC6
+         oDpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060757; x=1796665557;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yAUyw4NvS5CQVCrDsoF6Lj1X9loTx6D/HKw/2nvhAxI=;
+        b=JyyYcNsHwBbVqh+7xGMXSPvhfQ5DTKaJcLWgg6SPCM9Lr4Xht6MIc8T3G6Gtk98liw
+         lB/FGlQ/W9Oykh5iTY73RN+nzCirEmEp/I8mjIX3gXdwsofOgRJHcBPlz1DplEpEZjWJ
+         7GkISazGsr1N3qhx/i3XKHiS/JLLCSjHSp+nkmJ2TqBLCR6Tj5vmZwglC5fOwFa0oli+
+         LsSiyfLW/Pw9ZahnjgsXGXTT0lUZxAHQ/4D1tQ/zzf4lF0HujoJpL95VzP3BfWEQ+8ZW
+         k8ZK11bL9H+TW21hStfWzdvkt6ZtfMSiOgpbcI8x0/bNjv9gOOmD5EEembz24Q44cMZa
+         WV8g==
+X-Forwarded-Encrypted: i=1; AL+hErHmwKWvYN67RZKeYg2YmaTybMCTDxdSU8QFF+Az8KnN9G9Sm7Z+gS6FbnJhcAxdbXVriScfV02zWlVVZQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2R+yhSkFPYzFhQyTl0aCU3itBS3OkQIWLEtg7val7jxITeFwC
+	Ue5cxf9dR4DVNfvuV0P/9ERlDXA/lmdbHxthIRwX9lko7j/GwAvk4Jiq6qk1lb9Grm0=
+X-Gm-Gg: AZFdTZf2qqkwKiYVxM9ZLZQFTb9wjr3ARdh1IxUJhs+Z2BkNZhIoROaDD0W28kbEiCu
+	LIgsiYtE7Ysgwpl+YnoSYh7FG6w7szkKOkRjxC+17A/1TSyWPLvEmhP3C19i1PXsZKptlwBrxn5
+	Es41nl/cKctsSUybghp8PTzv7b9R3jQiJ/p0HQnjeoSH+L7SJxECuxxZGUEJlOB1s2BkYOXAHU/
+	hpTbhpbv/nOP8N3ZGG7D67kH5S+uiAR4S5AabS3pdxTPQxzBOTPB/C80mN+sprol8akg2l+mzEs
+	uujyxZIXV5YsMVi0zJUqB5ju4Y0bBAL+wcZXJfrQGwVfGxLYz+S4Fc+C3orLv6iyp3wfxi4LxG9
+	XkhGy6jl81rp3TZvgEt55YVOBU+nwwepYqlEbVbgsGlFXYhmBLu3djCcvwgiQ79ZKqXCrcl9dAM
+	6FNRjGV1knO+vZRjEUhvFaZfVs6jCn45d91eB2AJ4wCvt+Q5H4AgTulMsPlLwpTAB1P12ubG9B5
+	qMZ7g+V2IkgPpabjXYLNakPporb3JBNCofr3gL5KA0F6fnJYGCS8SIu8RP7lxJSSYiCCtDIQb9y
+	g1FV7/EjvyOWXqkugYsgWZpsX6kAwubr/tdyKhGMcAscmhN+OsxHErFhPzNugQ==
+X-Received: by 2002:a05:620a:469e:b0:949:7493:7c09 with SMTP id af79cd13be357-949bab2b324mr6203182385a.47.1796060756701;
+        Mon, 30 Nov 2026 09:45:56 -0800 (PST)
+Received: from localhost (pool-100-38-3-176.nycmny.fios.verizon.net. [100.38.3.176])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949caf98d34sm2378758185a.2.2026.11.30.09.45.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:45:56 -0800 (PST)
+From: Shan Rizvi <shan@rizvi.nu>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jonathan Cameron <jic23@kernel.org>, Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
+In-Reply-To: <62dfb2d336378b0df89799e6c944ba4728a2b37c.camel@linux.intel.com>
+References: <179591783777.39.15448655394533903125@rizvi.nu> <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com> <179597320466.39.13133294134105261462@rizvi.nu> <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com> <179597990855.41.2142056846322501706@rizvi.nu> <62dfb2d336378b0df89799e6c944ba4728a2b37c.camel@linux.intel.com>
+Subject: Re: iio: hid-sensor-trigger: unclamped msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony 04F2:B872 secondary proximity sensor
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -87,54 +94,37 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <6D3C4DCD-559F-4552-ABAB-C37BCB84F6AD@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Date: Mon, 30 Nov 2026 12:45:55 -0500
+Message-ID: <179606075544.1070896.11410129502695294348@rizvi.nu>
 
-On Mon, Nov 30, 2026 at 10:34:24PM +0530, Sanjay Chitroda wrote:
-> On 27 November 2026 4:39:01 pm IST, Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> >On Fri, Nov 27, 2026 at 04:03:58PM +0530, Sanjay Chitroda via B4 Relay wrote:
+On Mon, 2026-11-30 at 05:07 -0800, Srinivas Pandruvada wrote:
+> I think I want to fix by setting report interval rather than ignoring
+> that sensor. Try the attached.
 
-...
+Tested on the HP 8EA2 (Chicony 04F2:B872) against 7.2.15:
 
-> >> -	if (attr_count <= 0) {
-> >> -		dev_err(&pdev->dev,
-> >> -			"failed to find any supported usage attributes in report\n");
-> >> +	if (attr_count <= 0)
-> >>  		return  -EINVAL;
-> >> -	}
-> >
-> >What is the meaning of attr_count < 0 value? Does it hold the error code already?
-> >
-> 
-> attr_count is not the error code. it's incremented for each supported
-> magnetic channel usage found in the HID report.
+- Initial HID-SENSOR-200011.6.auto sampling frequency: 0.000100 Hz.
+- First read of in_proximity0_raw returned 0 in 9560 ms (runtime_status
+  transitioned to active, no hung task, no runtime PM underflow).
+- Two concurrent reads of in_proximity0_raw both returned 0 cleanly in
+  10237 ms with no D-state block.
+- After runtime autosuspend (4 s idle -> suspended), a subsequent read
+  returned 0 in 9303 ms and in_proximity0_sampling_frequency updated
+  from 0.000100 Hz to 0.500000 Hz (2000 ms).
+- The working sensors (HID-SENSOR-200011.3.auto 10 Hz prox and
+  HID-SENSOR-200041.4.auto 10 Hz ALS) continued reading normally, and
+  module unload/reload completed cleanly.
 
-What is the negative meaning?
+One small observation: in_proximity0_sampling_frequency still read
+0.000100 Hz immediately after the first read and only switched to
+0.500000 Hz after the post-autosuspend power-on (likely because
+hid_sensor_limit_poll_value() runs before power_state/report_state are
+written on the first D0 transition). Either way, the sleep was bounded
+at 4 s from the very first read and the hang is completely gone.
 
-...
+Tested-by: Shan Rizvi <shan@rizvi.nu>
 
-> >> static int magn_3d_parse_report(struct platform_device *pdev,
-> >
-> >> -	if (*chan_count <= 0) {
-> >> -		dev_err(&pdev->dev,
-> >> -			"failed to find any magnetic channels setup\n");
-> >> +	if (*chan_count <= 0)
-> >>  		return -EINVAL;
-> >> -	}
-> >
-> >Same question here.
-> 
-> *chan_count is the number of IIO channels successfully configured from the
-> discovered HID attributes.
-
-It doesn't answer the question.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Thanks,
+Shan

@@ -1,85 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.6.129.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065398;
-	b=34rG9/jXZq9Zvl/zxPkBFmZRc9J7v+GALnDBD+zTAEGiMixc/xcxdVhfD7/HsizLmMI+
-	 0fYmnPVJDjZHWuvV68cYgNZWibMr/sFSn+iptEdGus1E3MMJ3my7HBw7JFyvORuyrI65v
-	 dV8gR1I85Om66xyKZ2Tmr/WmqgmdwlMzX/NCGEQNOeAm9JFGM8zF4zmVXRVMfrdVoVcv/
-	 9JkriTbVt68PN7Z31YKk11ctC96s4ZY+kq88LLUkMw2VW36erYMmJ/it/tzKGiM8z6Hle
-	 wnEb3xsXJU3SYbz5nGaZLTRXRaYRau2vxtMBITNdBJn4nRCsLm/kdVHCl059DO5/wDA==
+	t=1796065997;
+	b=43d0PeuJy3tYQ+wdKbv672MU1Tlse0hQcRjaXt1heImSiKS0Mjr/2n/jrUqGUv5WCbPg
+	 4Or7TUJ2iK5RykkKI5Tt3g/OWXmqnvFglKLWdGpQW7yEfNNVrbevHbgljypVVRjw5cds/
+	 FPWdj25KVIJsyZ7ISL+koxuuYQN+c1+mbUMsU+4sk/aURES5/8WYR2uQrtJ4ykutGntn/
+	 rmVED8ANePSGdt571OX6hmbMoIqZfyW9/JQ6lABjYxgOReQcICbJADIVICl3EW3V9W8JP
+	 7ZvkU0X+1NuygCXdlEuYaCvsaqdzLgKEFujaR0oKZ+HsChJLPphed8Vm9cSfuXUasoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065398;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:User-Agent:
-	 MIME-Version;
-	bh=tTGt9doehVM0IzjC0LreLZNqeDy8K6cQhC40SC6IBFw=;
-	b=Z25vxlRzZU2Zf0j0WYwri8GL6lplwhOEW9uYGLZ5pVIK2u6n014xdX+72Jc4FqOh1T1d
-	 D9SEfk8bwN+WPCrzn//MIQZonkIvNL6/cv6CWog401EwftJtaqlForlFAgNsHFVHjMF0w
-	 wqrub60zWL1ahZfaWnHyFEKgKu6GnrGF2mtM69KO9FQsgPwWvuv04K66cpnde1j2GO5NL
-	 VPYeOagSNcZnkMowazyDXveQAjedFflHy2r16/EQjcTMzz4qyfP6JQAi0LeYf1PtXJXmV
-	 vVVc+JqgaSdvS2LozCPSp6Z0GQVMWIouqoS/HwEPHbFYl9SpP/hN43gCnRKkcyqyLAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065997;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Date:From:To:Cc:Message-ID:In-Reply-To:References:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=fDxT3SnSVANgRs1e8KOr0EhDxqj8z7KxvW5Ji11PVYs=;
+	b=bpm+gaDlG+EwVK/rGYHk6CxTGHJDecRzcK/aC9L6KcG0YlN9sCOAlnl+H/l7x8lAJO1M
+	 Yn28jjzF43aFDpR+ksaFW603oRI8OPpUX519xvn0aiMQ8B24vHvfktFRRzWp70V9Kt3nd
+	 q3+Hdq/U2fp3eNpXWGkbyFRBBezl+tN2PvwZYWaXzUVOZUHit+W1iuMHyKQLnmQlDVTlc
+	 ILGo7APEQtdh87GZGEez6KPDeZpw0SSTV0npt41QwzvklxKAPZDjN9h5EYiZYgZ03LeBt
+	 x6zHYpIGN5fncMSEOw7Qr4Gprkx6Zw4qxS7M5zXZhYux9ALwhtOM1wbqrE8CsfT1AJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZzHMrrjf;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=NA5ZPcvR;
+	arc=none smtp.remote-ip=74.6.129.42
+Received: from sonic301-3.consmr.mail.bf2.yahoo.com (sonic301-3.consmr.mail.bf2.yahoo.com [74.6.129.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2D3606A320;
-	Mon, 30 Nov 2026 19:03:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD2D3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C41606A31C
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 19:13:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C41606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZzHMrrjf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796065397; x=1827601397;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:mime-version;
-  bh=tTGt9doehVM0IzjC0LreLZNqeDy8K6cQhC40SC6IBFw=;
-  b=ZzHMrrjfFdfwZvWikcR22vIxUP/4v/v/Fqh11pHIPGgYxlyEBUOASr1i
-   m2dIBHeOoTEJrOtX911wkACQ+85phm5fnJUG2gSIk+PXb51CgdAM/bUbh
-   bnjfP2RgKYFIQPgz2ak+JwteZ/6qiymsuTWJlnDg+bOUUq/DU/yMDF/yf
-   Vw66VCPHfNdl1OD4kRjrk79gScyQrkcOulWIWhmWTyGBDKwkTWzeiKFkK
-   QGlFaP/rriLRXEH8lb+AD61ybbLsueCOe/dQ+bldAlva2VvjADMqKDqN4
-   KZ8VnhCqaHODQBn1prVbzLeB1B05gzC+5LjMFchZg12PdwiQku5gb36h9
-   w==;
-X-CSE-ConnectionGUID: 27lSFVSwSTy4UCnErbPlLQ==
-X-CSE-MsgGUID: 9H8UHPK7RCad+0XkY/dVeA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4876902"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208,223";a="4876902"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:03:16 -0800
-X-CSE-ConnectionGUID: 8qQIDJzeSK+uupCyPzqNfg==
-X-CSE-MsgGUID: M7kaW8P8TGKnOuLGPD4dew==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208,223";a="13432693"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.124]) ([10.124.221.124])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:03:16 -0800
-Message-ID: <4c44d7f40b820dd1cb78b77d46747d291a4fc5de.camel@linux.intel.com>
-Subject: Re: iio: hid-sensor-trigger: unclamped
- msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony
- 04F2:B872 secondary proximity sensor
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Shan Rizvi <shan@rizvi.nu>, Jonathan Cameron <jic23@kernel.org>, Jiri
- Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
-Date: Mon, 30 Nov 2026 11:03:14 -0800
-In-Reply-To: <179606075544.1070896.11410129502695294348@rizvi.nu>
-References: <179591783777.39.15448655394533903125@rizvi.nu>
-	 <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com>
-	 <179597320466.39.13133294134105261462@rizvi.nu>
-	 <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com>
-	 <179597990855.41.2142056846322501706@rizvi.nu>
-	 <62dfb2d336378b0df89799e6c944ba4728a2b37c.camel@linux.intel.com>
-	 <179606075544.1070896.11410129502695294348@rizvi.nu>
-Content-Type: multipart/mixed; boundary="=-+qAYLnRc/qqqobcMxxLs"
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=NA5ZPcvR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796065996; bh=fDxT3SnSVANgRs1e8KOr0EhDxqj8z7KxvW5Ji11PVYs=; h=Date:From:To:Cc:In-Reply-To:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=NA5ZPcvRIgcVCpHFup9fkSpriYbh+PEGzxh7WkAty91gm/eck+Fv10KuT9rWMW44vsV5FDfb9j+xrpGMY+K+i88anjgiAuC3310Q+itvFoh5f8ROpeyuWoHaEG75NHV1xgCgrWAgaEqnOFn3OszVt6iG+sRfwoiJ8jCUwKXK338+CcuiEgacoXMvIQtllNvE1H3mPTdT6CyJsVWw/2iV12SVCFFTHkhJf0BQIE1SD0X/wkRBxIW5S34VJRRH0FPi/P+ZJ+CLj+S83iYw4k4LKPxNtf6ZLefyMHOeCEQEA3u2I9+kC8e+3tDu6nkqX9MsNQSBlLcqtEQfl7rIbeOhYw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796065996; bh=zuO61+hGym2QwaWwm5ldjAyES1HSioSK1HUzSKK5kKy=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=Uaaz9kvVKOaVGyw7dEuPxjozjaQX82PpioHYvPJgIX1W68kQ7PwdVlNjBxGF1+LkIBRVO2vp17mjO62SQ9bEm5SSCquvzD3BmpwSP6QxSNqH5uQ9KHW1K0o8t0E7PUK/RbC8RtinVgpwbT94Ctd9H7FHPAUYESA6ALTcsry7wUP8C70VE64QRNrLht+S0Ntk/++e9KvcqxQwb7YmHOCzLus+Bh0r5kU+BbN15kdSpU9z82ybCb6NP8hReGLuy4YvVOqfa5UoNomwEsoHSBFBYIE+vOnSgJnJTANzrm1ke/Q3UDEUqIHl8x6Hj/FXiVEBYgb0SED1BHmOu7HhWXyzXw==
+X-YMail-OSG: KoUWeHoVM1lAaVE25mpMi5SSUeTy2zJNMgWi2IYL4re5rywNsLIFzpbQkQDuKoa
+ NEhaIcZcsog7VssmSaE7Ock_MpbzqFktCnTVW6xxNmK_CDE2E0poS4hP.ZOgLqxk_rHh0KuiLJeQ
+ EuDB1No4cUqmMssmdJz3lviWkpN0RQPwZeXSMWupd3w0OIa0to0B0xYvTn0wHr9tj.HgyWjJqWi4
+ uN5Ggsd4tJEiQWMPPRFK8JByPa0nknGNUXzZ_Cii9wfjwK_bUCCgQHC112IwwLpbkA.W2Hna32Fy
+ GFqENbBRKHvxI_uur0Svk83KV1x3AlHklhpuOFKxN7d90TKfEwz7_ruO490006_D4kKdb58QO9gd
+ yrSw945a9q1Kwu2RBJFGnISPqog94EM9CjP49GgamsN172nrCYYTO0wOECac5f.YMpsODgP8xI4E
+ oZpG87WKg4X0bCEZeBSwCq1f.NGfCKw1O41H519s7vlGcaPgX0m0OtB8GrP8mGDvf.utKZhjWFUF
+ 1jjpK48EAfHsEJcwKOmN2MA6nnhs8sdxuR9AfvfbntjbM68Oml2h5B2XwKeojZQH8pILuMc1HhRB
+ krXUDppheHJemaS9.PCoGPl6vRpgESWFgAaoIp5Pg928eqryGUE.Yw8qHv9T7Uu3_VCwEJRRHphy
+ le6g5GxZHZ6tXmtwt0jsYFjNv3gouvXqcC4k7.fwgWIPFBFsE.zg0ifZ.4gJVsRXmk6Fr1dYHWlO
+ SZEGGUwqKcSyyMSiNJAvtU0LtogdZlyg_43PChJ8j1yNlMPDGvxsSJRc.VdX3qLRzEvEyvXRpqMh
+ RWN5q94Mos6_8H7V6sWX8wFeBd_QiguyHTyjh7tdhdlhGQxHiY36.10ArLhPl_qPjYE0wqedg4y7
+ 4RfzVN7o3fiK64K.TcS2eK1UHfCsWTJJBZZI3e9SiPMXv4suZOJR680eCyyKLpM.qqQV.0UosXDy
+ g4PZjpPi7e8aJBML3B_ul6JH5At78YjH.kYSU051pRviqWkUSqehxB6NQ__JoemqknH_6PxnuYPB
+ 75xgLj1OL1ToXRPV7EZhTQ.gRn7p0yyFbDdBuTSUi4m7Hl38X_H0tmWWowPYUcEr28TFW7T.i8ue
+ 2.9B5jD10vvMtKwItbYBqkFJAjuUexaWPgK6qti63f6Q9aYaNu5C7Bq4xoaGrMlczrTWJAEFksYs
+ A4UZ.jQs7m2HqHPYlcT0_dhsjmjskfqGWMMlz23U7RqW693Lpk88pVlsKE2bPyK_B2VrTsgiIUi1
+ 2We_Kgy897Y08LtApKZgQYOgsNsqpVksZzW6feT6Nhu.pnyz.jnlL8ALEqyMjtogNWB1hAkpo0KZ
+ SSd2_W3VgPI9i966UAzkPhrq7FbnL6iiutLL3G8EKTOJBSRpKO4tSmtkzNHlLduHrOKci0_Jac2_
+ Xcr__lvX96hDC_LW8Iatz2xTewcvqDcetnJL0etCf0FWMi3COeHfER0_8KrPJyMvOKeU55_A7E3q
+ cRTQprSc7HscPjErqCGg666_P56P8oL1IGCHTIwrL7xwv5_VsvAVVzpwB.IC8N6H2lV84ahJGTi2
+ HRnvu9cVZlv8EjTbWIKzmx75pU6AuVIwgbYRcXi_8uMb.ESiWrglK5hRgS9Vh3Ye5_FiNB6fS9MY
+ pd2eDDFmHm78Jz3r86a3dszZ.h8hVSb1_TvRgPJ3uekPaao2520k7ZzV.iEEAXVaTHKJT.8DObBk
+ NxFsOhsIVLQQzecyA3aEMEvedjh..yp9gdf1Oh351ybP2lf1bRAcXnKyrFMA7fPWDSwRrfTa.hFJ
+ 6D0fnaRHJU5kTgsmUgSR.VFzOTg79.2mEPaX1wxnM_SpT_8B1E7A7sLWV1z8xW_SAP2HMGDUBTyT
+ PX62Lh.9CdBSmI72KTsGeQKMg_qL2L8PrRx_kRNuAa4hrPk709kRdxqbVxWYg_gZl5dhT9zLsVeK
+ 9XSko2gm7Lf6FJUbDjDf3.Y9XkhveujzyYX0mnW1OUdyxpxfviatdRRKxkbQ8SOc3VqPY9ugQbF6
+ qd8PPqnu639CpwJXPt8WHRFL_OPN2GDsl_mVxxwJH_q1tF76srdc6_YEBRBtG3KfhAjuQ7R7tL_O
+ 9X0tnQgl2Ya20PKDBkWcMZ_lhf7fSn3LZdSKrIdrQOWxZEXsWMyK4eZUoqwrb3.pACnQOk1RhOAy
+ Mn2sAvf0jtaGMO4BS6msEG4BUAeNFhRLNBgvq4x4SC0gaiuN5iPJoRnZDknwsfmuDY3A8mL45fG7
+ gCir65QHNLE3qxoHspiKOYQ--
+X-Sonic-MF: <dicion001@yahoo.com>
+X-Sonic-ID: d2ca27f9-6613-4bb8-a971-46dbd42b9eea
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic301.consmr.mail.bf2.yahoo.com with HTTP; Mon, 30 Nov 2026 19:13:16 +0000
+Date: Mon, 30 Nov 2026 19:12:30 +0000 (UTC)
+From: Richard Thomas <dicion001@yahoo.com>
+To: Sriman Achanta <srimanachanta@gmail.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Bastien Nocera <hadess@hadess.net>, 
+	Christian Mayer <git@mayer-bgk.de>, 
+	"linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, 
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>, 
+	=?UTF-8?Q?Erik_H=C3=A5kansson?= <erikhakan@gmail.com>, 
+	Martin Oberleiter <martin.oberleiter@netixx.it>, 
+	Michal Pecio <michal.pecio@gmail.com>
+Message-ID: <1630927346.1412133.1796065950539@mail.yahoo.com>
+In-Reply-To: <822491757.1403966.1796063993274@mail.yahoo.com>
+References: <822491757.1403966.1796063993274.ref@mail.yahoo.com> <822491757.1403966.1796063993274@mail.yahoo.com>
+Subject: Re: [REGRESSION] hid-steelseries-arctis: Arctis 7 (1038:12ad)
+ floods "input irq status -75" and drops off USB
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -89,129 +94,577 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27100 YMailNovation
 
---=-+qAYLnRc/qqqobcMxxLs
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Adding Erik (author of 7e749a797282, which added 1038:12ad to the
+driver), Martin, and Michal, who have been looking at this.
 
-On Mon, 2026-11-30 at 12:45 -0500, Shan Rizvi wrote:
-> On Mon, 2026-11-30 at 05:07 -0800, Srinivas Pandruvada wrote:
-> > I think I want to fix by setting report interval rather than
-> > ignoring
-> > that sensor. Try the attached.
->=20
-> Tested on the HP 8EA2 (Chicony 04F2:B872) against 7.2.15:
->=20
-> - Initial HID-SENSOR-200011.6.auto sampling frequency: 0.000100 Hz.
-> - First read of in_proximity0_raw returned 0 in 9560 ms
-> (runtime_status
-> =C2=A0 transitioned to active, no hung task, no runtime PM underflow).
-> - Two concurrent reads of in_proximity0_raw both returned 0 cleanly
-> in
-> =C2=A0 10237 ms with no D-state block.
-> - After runtime autosuspend (4 s idle -> suspended), a subsequent
-> read
-> =C2=A0 returned 0 in 9303 ms and in_proximity0_sampling_frequency updated
-> =C2=A0 from 0.000100 Hz to 0.500000 Hz (2000 ms).
-> - The working sensors (HID-SENSOR-200011.3.auto 10 Hz prox and
-> =C2=A0 HID-SENSOR-200041.4.auto 10 Hz ALS) continued reading normally, an=
-d
-> =C2=A0 module unload/reload completed cleanly.
->=20
-> One small observation: in_proximity0_sampling_frequency still read
-> 0.000100 Hz immediately after the first read and only switched to
-> 0.500000 Hz after the post-autosuspend power-on (likely because
-> hid_sensor_limit_poll_value() runs before power_state/report_state
-> are
-> written on the first D0 transition). Either way, the sleep was
-> bounded
-> at 4 s from the very first read and the hang is completely gone.
->=20
-Changed the order, please try.
+Since sending my report I found that this is the same issue as:
+
+- kernel bugzilla 222298, where comment #3 reports that Martin's patch
+fixes it on 7.3.6:
+https://bugzilla.kernel.org/show_bug.cgi?id=222298
+- Jannis Haesihus's report on linux-input (7.3.0), which says it only
+happens while the headset is switched off:
+https://lore.kernel.org/linux-input/CAKW8xf_AE4do5yBnHsfnPiXVAkJifPB4=Gt6Q4T0ZmddUN0Sqw@mail.gmail.com/
+- Erik's question on the Arctis 7 (2018) thread about why he can't
+reproduce it:
+https://lore.kernel.org/linux-input/Rv7nePC3RfOSidIKv_K-KQ@gmail.com/
+
+Erik, in case it helps you reproduce it: it happens reliably here.
+The receiver is on
+a root port of an Intel 700 Series xHCI (8086:7a60), not behind a hub.
+Other full-speed HID devices share the bus behind a separate hub.
+About 4 s after hid-steelseries-arctis binds, every interrupt IN
+transfer on EP 0x83 (wMaxPacketSize 32, bInterval 1) completes with
+-EOVERFLOW, about 1000 per second, until the port drops and the device
+re-enumerates. With the driver blacklisted there are no errors and no
+disconnects.
+
+That fits both Michal's theory (overlong packets from the receiver
+until the port is disabled) and Martin's fix, which stops the
+back-to-back status requests and stops polling for battery while the
+headset is off.
+
+I'm happy to test Martin's patch (or Erik's msleep variant) on Fedora's
+7.3.6 and report back with Tested-by. As far as I can see, neither
+patch is in hid.git yet. Since this breaks the receiver completely for
+affected users on 7.3, could one of them be considered for
+for-7.4/upstream-fixes with Cc: stable?
+
+#regzbot link: https://bugzilla.kernel.org/show_bug.cgi?id=222298
+#regzbot link: https://lore.kernel.org/linux-input/CAKW8xf_AE4do5yBnHsfnPiXVAkJifPB4=Gt6Q4T0ZmddUN0Sqw@mail.gmail.com/
+#regzbot monitor: https://lore.kernel.org/all/20261029-arctis7-battery-v1-1-599a4554af30@netixx.it/
 
 Thanks,
-Srinivas
 
-> Tested-by: Shan Rizvi <shan@rizvi.nu>
->=20
-> Thanks,
-> Shan
-
---=-+qAYLnRc/qqqobcMxxLs
-Content-Disposition: attachment;
-	filename*0=0001-iio-hid-sensors-Limit-the-poll-interval-when-powerin.pat;
-	filename*1=ch
-Content-Transfer-Encoding: base64
-Content-Type: text/x-patch;
-	name="0001-iio-hid-sensors-Limit-the-poll-interval-when-powerin.patch";
-	charset="UTF-8"
-
-RnJvbSAwODIyYmMzZjI4MGRkYWYwNDdmYzNjYzUwZjZkMDM2MmNiNjFkZWNmIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBTcmluaXZhcyBQYW5kcnV2YWRhIDxzcmluaXZhcy5wYW5kcnV2
-YWRhQGxpbnV4LmludGVsLmNvbT4KRGF0ZTogTW9uLCAzMCBOb3YgMjAyNiAwNTowMzowNiAtMDgw
-MApTdWJqZWN0OiBbUEFUQ0ggdjJdIGlpbzogaGlkLXNlbnNvcnM6IExpbWl0IHRoZSBwb2xsIGlu
-dGVydmFsIHdoZW4gcG93ZXJpbmcgb24KCldoZW4gYSBzZW5zb3IgaXMgcG93ZXJlZCBvbiwgX2hp
-ZF9zZW5zb3JfcG93ZXJfc3RhdGUoKSB3YWl0cyBmb3IgdHdpY2UKdGhlIHBvbGwgaW50ZXJ2YWwg
-cmVhZCBmcm9tIHRoZSBzZW5zb3IsIHNvIHRoYXQgdGhlIGZpcnN0IHNhbXBsZSBpcwphdmFpbGFi
-bGUuIE9uIHNvbWUgcGxhdGZvcm1zIHRoZSBwb2xsIGludGVydmFsIGlzIG5vdCBpbml0aWFsaXpl
-ZCBhbmQKaGFzIGEgdmVyeSBsYXJnZSB2YWx1ZS4gVGhpcyByZXN1bHRzIGluIGEgdmVyeSBsb25n
-IHNsZWVwIGluCm1zbGVlcF9pbnRlcnJ1cHRpYmxlKCksIGFuZCB0aGUgdXNlciBzcGFjZSBwcm9j
-ZXNzIHJlYWRpbmcgdGhlIHNlbnNvcgphcHBlYXJzIHRvIGhhbmcuCgpSYXcgc2FtcGxlIHJlYWRz
-IHRpbWUgb3V0IGFmdGVyIDUgc2Vjb25kcyBpbgpzZW5zb3JfaHViX2lucHV0X2F0dHJfZ2V0X3Jh
-d192YWx1ZSgpLCBzbyB0aGVyZSBpcyBubyBwb2ludCBpbiB3YWl0aW5nCmxvbmdlciB0aGFuIHRo
-YXQuIFdoZW4gdGhlIHBvbGwgaW50ZXJ2YWwgaXMgbW9yZSB0aGFuIDIgc2Vjb25kcywgc2V0CnRo
-ZSBwb2xsIGludGVydmFsIHRvIDIgc2Vjb25kcywgd2hpY2ggbGltaXRzIHRoZSB3YWl0IHRvIDQg
-c2Vjb25kcy4KClJlYWQgYW5kIHNldCB0aGUgcG9sbCBpbnRlcnZhbCBhZnRlciB0aGUgcG93ZXIg
-c3RhdGUgYW5kIHJlcG9ydGluZwpzdGF0ZSBhcmUgc2V0LCBhcyB0aGUgc2Vuc29yIG1heSBub3Qg
-YWNjZXB0IGEgbmV3IHBvbGwgaW50ZXJ2YWwgd2hpbGUKaXQgaXMgbm90IHBvd2VyZWQgb24uCgpB
-bHNvIHdoZW4gcmVhZGluZyB0aGUgcG9sbCBpbnRlcnZhbCBmYWlscywgaGlkX3NlbnNvcl9yZWFk
-X3BvbGxfdmFsdWUoKQpyZXR1cm5zIC1FSU5WQUwsIHdoaWNoIGlzIHBhc3NlZCB0byBtc2xlZXBf
-aW50ZXJydXB0aWJsZSgpIGFzIGEgaHVnZQp1bnNpZ25lZCB2YWx1ZS4gRG9uJ3Qgd2FpdCBpbiB0
-aGlzIGNhc2UuCgpGaXhlczogMmI4OTYzNWU5YTllICgiaWlvOiBoaWRfc2Vuc29yX2h1YjogQ29t
-bW9uIFBNIGZ1bmN0aW9ucyIpCkNvLUF1dGhvcmVkLUJ5OiBDbGF1ZGUgT3B1cyA1LjUgPG5vcmVw
-bHlAYW50aHJvcGljLmNvbT4KLS0tCiAuLi4vY29tbW9uL2hpZC1zZW5zb3JzL2hpZC1zZW5zb3It
-dHJpZ2dlci5jICAgfCA0MyArKysrKysrKysrKysrKysrLS0tCiAxIGZpbGUgY2hhbmdlZCwgMzgg
-aW5zZXJ0aW9ucygrKSwgNSBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9kcml2ZXJzL2lpby9j
-b21tb24vaGlkLXNlbnNvcnMvaGlkLXNlbnNvci10cmlnZ2VyLmMgYi9kcml2ZXJzL2lpby9jb21t
-b24vaGlkLXNlbnNvcnMvaGlkLXNlbnNvci10cmlnZ2VyLmMKaW5kZXggNjA4MDhlMjQzMGNhLi44
-ZTVjMDZkNTlkNjMgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvaWlvL2NvbW1vbi9oaWQtc2Vuc29ycy9o
-aWQtc2Vuc29yLXRyaWdnZXIuYworKysgYi9kcml2ZXJzL2lpby9jb21tb24vaGlkLXNlbnNvcnMv
-aGlkLXNlbnNvci10cmlnZ2VyLmMKQEAgLTgyLDExICs4Miw0MCBAQCBzdGF0aWMgY29uc3Qgc3Ry
-dWN0IGlpb19kZXZfYXR0ciAqaGlkX3NlbnNvcl9maWZvX2F0dHJpYnV0ZXNbXSA9IHsKIAlOVUxM
-LAogfTsKIAorLyoKKyAqIFJhdyBzYW1wbGUgcmVhZHMgdGltZSBvdXQgYWZ0ZXIgNSBzZWNvbmRz
-LCBhbmQgdGhlIHBvd2VyIG9uIHBhdGggd2FpdHMgZm9yCisgKiB0d2ljZSB0aGUgcG9sbCBpbnRl
-cnZhbC4gTGltaXQgdGhlIHBvbGwgaW50ZXJ2YWwsIHNvIHRoYXQgdGhlIHdhaXQgaXMgd2l0aGlu
-CisgKiB0aGUgdGltZW91dC4KKyAqLworI2RlZmluZSBISURfU0VOU09SX01BWF9QT0xMX0lOVEVS
-VkFMX01TCTIwMDAKKworc3RhdGljIHMzMiBoaWRfc2Vuc29yX2xpbWl0X3BvbGxfdmFsdWUoc3Ry
-dWN0IGhpZF9zZW5zb3JfY29tbW9uICpzdCkKK3sKKwlzMzIgcG9sbF92YWx1ZSwgdmFsdWU7CisK
-Kwlwb2xsX3ZhbHVlID0gaGlkX3NlbnNvcl9yZWFkX3BvbGxfdmFsdWUoc3QpOworCWlmIChwb2xs
-X3ZhbHVlIDwgMCkKKwkJcmV0dXJuIDA7CisKKwlpZiAocG9sbF92YWx1ZSA8PSBISURfU0VOU09S
-X01BWF9QT0xMX0lOVEVSVkFMX01TKQorCQlyZXR1cm4gcG9sbF92YWx1ZTsKKworCWlmIChzdC0+
-cG9sbC51bml0cyA9PSBISURfVVNBR0VfU0VOU09SX1VOSVRTX1NFQ09ORCkKKwkJdmFsdWUgPSBI
-SURfU0VOU09SX01BWF9QT0xMX0lOVEVSVkFMX01TIC8gTVNFQ19QRVJfU0VDOworCWVsc2UKKwkJ
-dmFsdWUgPSBISURfU0VOU09SX01BWF9QT0xMX0lOVEVSVkFMX01TOworCisJaWYgKCFzZW5zb3Jf
-aHViX3NldF9mZWF0dXJlKHN0LT5oc2Rldiwgc3QtPnBvbGwucmVwb3J0X2lkLAorCQkJCSAgICBz
-dC0+cG9sbC5pbmRleCwgc2l6ZW9mKHZhbHVlKSwgJnZhbHVlKSkKKwkJc3QtPnBvbGxfaW50ZXJ2
-YWwgPSB2YWx1ZTsKKworCXJldHVybiBISURfU0VOU09SX01BWF9QT0xMX0lOVEVSVkFMX01TOwor
-fQorCiBzdGF0aWMgaW50IF9oaWRfc2Vuc29yX3Bvd2VyX3N0YXRlKHN0cnVjdCBoaWRfc2Vuc29y
-X2NvbW1vbiAqc3QsIGJvb2wgc3RhdGUpCiB7CiAJaW50IHN0YXRlX3ZhbDsKIAlpbnQgcmVwb3J0
-X3ZhbDsKLQlzMzIgcG9sbF92YWx1ZSA9IDA7CiAKIAlpZiAoc3RhdGUpIHsKIAkJaWYgKHNlbnNv
-cl9odWJfZGV2aWNlX29wZW4oc3QtPmhzZGV2KSkKQEAgLTEwMiw4ICsxMzEsNiBAQCBzdGF0aWMg
-aW50IF9oaWRfc2Vuc29yX3Bvd2VyX3N0YXRlKHN0cnVjdCBoaWRfc2Vuc29yX2NvbW1vbiAqc3Qs
-IGJvb2wgc3RhdGUpCiAJCQlzdC0+cmVwb3J0X3N0YXRlLnJlcG9ydF9pZCwKIAkJCXN0LT5yZXBv
-cnRfc3RhdGUuaW5kZXgsCiAJCQlISURfVVNBR0VfU0VOU09SX1BST1BfUkVQT1JUSU5HX1NUQVRF
-X0FMTF9FVkVOVFNfRU5VTSk7Ci0KLQkJcG9sbF92YWx1ZSA9IGhpZF9zZW5zb3JfcmVhZF9wb2xs
-X3ZhbHVlKHN0KTsKIAl9IGVsc2UgewogCQlpbnQgdmFsOwogCkBAIC0xNDMsOCArMTcwLDE0IEBA
-IHN0YXRpYyBpbnQgX2hpZF9zZW5zb3JfcG93ZXJfc3RhdGUoc3RydWN0IGhpZF9zZW5zb3JfY29t
-bW9uICpzdCwgYm9vbCBzdGF0ZSkKIAlzZW5zb3JfaHViX2dldF9mZWF0dXJlKHN0LT5oc2Rldiwg
-c3QtPnBvd2VyX3N0YXRlLnJlcG9ydF9pZCwKIAkJCSAgICAgICBzdC0+cG93ZXJfc3RhdGUuaW5k
-ZXgsCiAJCQkgICAgICAgc2l6ZW9mKHN0YXRlX3ZhbCksICZzdGF0ZV92YWwpOwotCWlmIChzdGF0
-ZSAmJiBwb2xsX3ZhbHVlKQotCQltc2xlZXBfaW50ZXJydXB0aWJsZShwb2xsX3ZhbHVlICogMik7
-CisJaWYgKHN0YXRlKSB7CisJCXMzMiBwb2xsX3ZhbHVlOworCisJCS8qIFRoZSBzZW5zb3IgbWF5
-IGlnbm9yZSB0aGUgcG9sbCBpbnRlcnZhbCB3aGVuIG5vdCBwb3dlcmVkIG9uICovCisJCXBvbGxf
-dmFsdWUgPSBoaWRfc2Vuc29yX2xpbWl0X3BvbGxfdmFsdWUoc3QpOworCQlpZiAocG9sbF92YWx1
-ZSkKKwkJCW1zbGVlcF9pbnRlcnJ1cHRpYmxlKHBvbGxfdmFsdWUgKiAyKTsKKwl9CiAKIAlyZXR1
-cm4gMDsKIH0KLS0gCjIuNTYuMAoK
+-- Rich Thomas
 
 
---=-+qAYLnRc/qqqobcMxxLs--
+
+
+
+
+On Monday, November 30, 2026 at 12:39:53 PM CST, Richard Thomas <dicion001@yahoo.com> wrote: 
+
+
+
+
+
+
+Hi,
+
+Since moving to 7.3, my SteelSeries Arctis 7 wireless dongle (1038:12ad,
+bcdDevice 1.19) repeatedly disconnects and re-enumerates, and the kernel
+log floods with "input irq status -75" (-EOVERFLOW) from the dongle's HID
+interface. I usually have to replug the dongle several times before it
+stays connected. Blacklisting hid_steelseries_arctis fixes it completely.
+
+Kernel: 7.3.6-300.fc45.x86_64 (Fedora 45, distro kernel, not tainted)
+Also seen on 7.3.4-300.fc45.
+Last good: 7.2.15-200.fc44 (Fedora 44 distro kernel)
+Host: Intel 700 Series xHCI [8086:7a60], dongle on a root port
+Device: 1038:12ad "SteelSeries Arctis 7", USB 1.1 full speed
+Interface 5 = HID, EP 0x83 IN, interrupt, wMaxPacketSize 32,
+bInterval 1 (full lsusb -v output at the end)
+
+What I see:
+
+- About 4 s after hid-steelseries-arctis binds to interface 5, the -75
+flood starts at roughly 1000 lines per second, which matches the
+1 ms bInterval, so every interrupt IN transfer seems to overflow.
+The dongle then disconnects and re-enumerates, often in a loop.
+- With the driver blacklisted (interface 5 handled by usbhid alone),
+there are no -75 errors and no disconnects. Audio and mic work
+normally through snd-usb-audio. Only the battery/status reporting
+is lost.
+- On 7.3.4 I also had a boot with 5 disconnects and no -75 flood, so the
+disconnects may not always come with the flood.
+
+Reproduction: plug in the dongle with the headset powered on. 
+
+Log of one cycle (7.3.6):
+
+[12:22:00.458743] usb 1-4: new full-speed USB device number 29 using xhci_hcd
+[12:22:00.616644] usb 1-4: New USB device found, idVendor=1038, idProduct=12ad, bcdDevice= 1.19
+[12:22:00.649043] usb 1-4: Product: SteelSeries Arctis 7
+[12:22:00.727758] usb 1-4: 4:0: broken mixer GET_CUR (-16384/0/256 => 0)
+[12:22:00.772612] usb 1-4: 2:3: broken mixer GET_CUR (-16384/0/256 => 0)
+[12:22:00.848634] hid-steelseries-arctis 0003:1038:12AD.0017: input,hiddev98,hidraw7: USB HID v1.11 Device [SteelSeries SteelSeries Arctis 7] on usb-0000:00:14.0-4/input5
+[12:22:04.012960] usb 1-4: input irq status -75 received
+[12:22:04.013960] usb 1-4: input irq status -75 received
+... (987 of these within 12:22:04 alone) ...
+[12:22:11.077376] usb 1-4: USB disconnect, device number 29
+[12:22:20.870775] usb 1-4: new full-speed USB device number 30 using xhci_hcd
+[12:22:21.341712] hid-steelseries-arctis 0003:1038:12AD.0018: ... on usb-0000:00:14.0-4/input5
+... flood resumes, ~57,000 lines in 80 s ...
+
+After "blacklist hid_steelseries_arctis" and a replug at 12:24:12: zero
+-75 messages and no disconnects.
+
+The same problem has been reported by others on 7.3.4, 7.3.5 and 7.3.6
+(Arch and Bazzite):
+https://github.com/ublue-os/bazzite/issues/6411
+https://github.com/ublue-os/bazzite/issues/6344
+
+I'm happy to test patches or collect more data (usbmon traces, debug
+output, the HID report descriptor).
+
+#regzbot introduced: v7.2..v7.3
+
+Thanks,
+Rich Thomas
+
+Yes, Claude helped me researching and documenting this issue and writing the email.
+
+
+
+---- lsusb -v -d 1038:12ad ----
+---- 
+---- 
+Bus 001 Device 032: ID 1038:12ad SteelSeries ApS SteelSeries Arctis 7
+Negotiated speed: Full Speed (12Mbps)
+Device Descriptor:
+bLength 18
+bDescriptorType 1
+bcdUSB 1.10
+bDeviceClass 0 [unknown]
+bDeviceSubClass 0 [unknown]
+bDeviceProtocol 0 
+bMaxPacketSize0 64
+idVendor 0x1038 SteelSeries ApS
+idProduct 0x12ad SteelSeries Arctis 7
+bcdDevice 1.19
+iManufacturer 4 SteelSeries 
+iProduct 5 SteelSeries Arctis 7
+iSerial 0 
+bNumConfigurations 1
+Configuration Descriptor:
+bLength 9
+bDescriptorType 2
+wTotalLength 0x01bd
+bNumInterfaces 6
+bConfigurationValue 1
+iConfiguration 0 
+bmAttributes 0x80
+(Bus Powered)
+MaxPower 100mA
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 0
+bAlternateSetting 0
+bNumEndpoints 0
+bInterfaceClass 1 Audio
+bInterfaceSubClass 1 Control Device
+bInterfaceProtocol 0 
+iInterface 1 
+AudioControl Interface Descriptor:
+bLength 10
+bDescriptorType 36
+bDescriptorSubtype 1 (HEADER)
+bcdADC 1.00
+wTotalLength 0x0046
+bInCollection 2
+baInterfaceNr(0) 1
+baInterfaceNr(1) 2
+AudioControl Interface Descriptor:
+bLength 12
+bDescriptorType 36
+bDescriptorSubtype 2 (INPUT_TERMINAL)
+bTerminalID 6
+wTerminalType 0x0402 Headset
+bAssocTerminal 80
+bNrChannels 1
+wChannelConfig 0x0000
+iChannelNames 0 
+iTerminal 0 
+AudioControl Interface Descriptor:
+bLength 9
+bDescriptorType 36
+bDescriptorSubtype 6 (FEATURE_UNIT)
+bUnitID 3
+bSourceID 6
+bControlSize 1
+bmaControls(0) 0x03
+Mute Control
+Volume Control
+bmaControls(1) 0x00
+iFeature 0 
+AudioControl Interface Descriptor:
+bLength 9
+bDescriptorType 36
+bDescriptorSubtype 3 (OUTPUT_TERMINAL)
+bTerminalID 7
+wTerminalType 0x0101 USB Streaming
+bAssocTerminal 0
+bSourceID 3
+iTerminal 0 
+AudioControl Interface Descriptor:
+bLength 12
+bDescriptorType 36
+bDescriptorSubtype 2 (INPUT_TERMINAL)
+bTerminalID 96
+wTerminalType 0x0101 USB Streaming
+bAssocTerminal 0
+bNrChannels 1
+wChannelConfig 0x0000
+iChannelNames 0 
+iTerminal 0 
+AudioControl Interface Descriptor:
+bLength 9
+bDescriptorType 36
+bDescriptorSubtype 6 (FEATURE_UNIT)
+bUnitID 4
+bSourceID 96
+bControlSize 1
+bmaControls(0) 0x03
+Mute Control
+Volume Control
+bmaControls(1) 0x00
+iFeature 0 
+AudioControl Interface Descriptor:
+bLength 9
+bDescriptorType 36
+bDescriptorSubtype 3 (OUTPUT_TERMINAL)
+bTerminalID 80
+wTerminalType 0x0402 Headset
+bAssocTerminal 6
+bSourceID 4
+iTerminal 0 
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 1
+bAlternateSetting 0
+bNumEndpoints 0
+bInterfaceClass 1 Audio
+bInterfaceSubClass 2 Streaming
+bInterfaceProtocol 0 
+iInterface 0 
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 1
+bAlternateSetting 1
+bNumEndpoints 1
+bInterfaceClass 1 Audio
+bInterfaceSubClass 2 Streaming
+bInterfaceProtocol 0 
+iInterface 0 
+AudioStreaming Interface Descriptor:
+bLength 7
+bDescriptorType 36
+bDescriptorSubtype 1 (AS_GENERAL)
+bTerminalLink 7
+bDelay 0 frames
+wFormatTag 0x0001 PCM
+AudioStreaming Interface Descriptor:
+bLength 32
+bDescriptorType 36
+bDescriptorSubtype 2 (FORMAT_TYPE)
+bFormatType 1 (FORMAT_TYPE_I)
+bNrChannels 1
+bSubframeSize 2
+bBitResolution 16
+bSamFreqType 8 Discrete
+tSamFreq[ 0] 8000
+tSamFreq[ 1] 11025
+tSamFreq[ 2] 16000
+tSamFreq[ 3] 22050
+tSamFreq[ 4] 24000
+tSamFreq[ 5] 32000
+tSamFreq[ 6] 44100
+tSamFreq[ 7] 48000
+Endpoint Descriptor:
+bLength 9
+bDescriptorType 5
+bEndpointAddress 0x81 EP 1 IN
+bmAttributes 13
+Transfer Type Isochronous
+Synch Type Synchronous
+Usage Type Data
+wMaxPacketSize 0x0090 1x 144 bytes
+bInterval 1
+bRefresh 0
+bSynchAddress 0
+AudioStreaming Endpoint Descriptor:
+bLength 7
+bDescriptorType 37
+bDescriptorSubtype 1 (EP_GENERAL)
+bmAttributes 0x01
+Sampling Frequency
+bLockDelayUnits 0 Undefined
+wLockDelay 0x0000
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 2
+bAlternateSetting 0
+bNumEndpoints 0
+bInterfaceClass 1 Audio
+bInterfaceSubClass 2 Streaming
+bInterfaceProtocol 0 
+iInterface 0 
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 2
+bAlternateSetting 1
+bNumEndpoints 1
+bInterfaceClass 1 Audio
+bInterfaceSubClass 2 Streaming
+bInterfaceProtocol 0 
+iInterface 0 
+AudioStreaming Interface Descriptor:
+bLength 7
+bDescriptorType 36
+bDescriptorSubtype 1 (AS_GENERAL)
+bTerminalLink 96
+bDelay 0 frames
+wFormatTag 0x0001 PCM
+AudioStreaming Interface Descriptor:
+bLength 32
+bDescriptorType 36
+bDescriptorSubtype 2 (FORMAT_TYPE)
+bFormatType 1 (FORMAT_TYPE_I)
+bNrChannels 1
+bSubframeSize 2
+bBitResolution 16
+bSamFreqType 8 Discrete
+tSamFreq[ 0] 8000
+tSamFreq[ 1] 11025
+tSamFreq[ 2] 16000
+tSamFreq[ 3] 22050
+tSamFreq[ 4] 24000
+tSamFreq[ 5] 32000
+tSamFreq[ 6] 44100
+tSamFreq[ 7] 48000
+Endpoint Descriptor:
+bLength 9
+bDescriptorType 5
+bEndpointAddress 0x06 EP 6 OUT
+bmAttributes 13
+Transfer Type Isochronous
+Synch Type Synchronous
+Usage Type Data
+wMaxPacketSize 0x0090 1x 144 bytes
+bInterval 1
+bRefresh 0
+bSynchAddress 0
+AudioStreaming Endpoint Descriptor:
+bLength 7
+bDescriptorType 37
+bDescriptorSubtype 1 (EP_GENERAL)
+bmAttributes 0x01
+Sampling Frequency
+bLockDelayUnits 0 Undefined
+wLockDelay 0x0000
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 3
+bAlternateSetting 0
+bNumEndpoints 0
+bInterfaceClass 1 Audio
+bInterfaceSubClass 1 Control Device
+bInterfaceProtocol 0 
+iInterface 2 
+AudioControl Interface Descriptor:
+bLength 9
+bDescriptorType 36
+bDescriptorSubtype 1 (HEADER)
+bcdADC 1.00
+wTotalLength 0x0028
+bInCollection 1
+baInterfaceNr(0) 4
+AudioControl Interface Descriptor:
+bLength 12
+bDescriptorType 36
+bDescriptorSubtype 2 (INPUT_TERMINAL)
+bTerminalID 1
+wTerminalType 0x0101 USB Streaming
+bAssocTerminal 0
+bNrChannels 2
+wChannelConfig 0x0003
+Left Front (L)
+Right Front (R)
+iChannelNames 0 
+iTerminal 0 
+AudioControl Interface Descriptor:
+bLength 10
+bDescriptorType 36
+bDescriptorSubtype 6 (FEATURE_UNIT)
+bUnitID 2
+bSourceID 1
+bControlSize 1
+bmaControls(0) 0x03
+Mute Control
+Volume Control
+bmaControls(1) 0x00
+bmaControls(2) 0x00
+iFeature 0 
+AudioControl Interface Descriptor:
+bLength 9
+bDescriptorType 36
+bDescriptorSubtype 3 (OUTPUT_TERMINAL)
+bTerminalID 5
+wTerminalType 0x0302 Headphones
+bAssocTerminal 0
+bSourceID 2
+iTerminal 0 
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 4
+bAlternateSetting 0
+bNumEndpoints 0
+bInterfaceClass 1 Audio
+bInterfaceSubClass 2 Streaming
+bInterfaceProtocol 0 
+iInterface 0 
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 4
+bAlternateSetting 1
+bNumEndpoints 1
+bInterfaceClass 1 Audio
+bInterfaceSubClass 2 Streaming
+bInterfaceProtocol 0 
+iInterface 0 
+AudioStreaming Interface Descriptor:
+bLength 7
+bDescriptorType 36
+bDescriptorSubtype 1 (AS_GENERAL)
+bTerminalLink 1
+bDelay 0 frames
+wFormatTag 0x0001 PCM
+AudioStreaming Interface Descriptor:
+bLength 32
+bDescriptorType 36
+bDescriptorSubtype 2 (FORMAT_TYPE)
+bFormatType 1 (FORMAT_TYPE_I)
+bNrChannels 1
+bSubframeSize 2
+bBitResolution 16
+bSamFreqType 8 Discrete
+tSamFreq[ 0] 8000
+tSamFreq[ 1] 11025
+tSamFreq[ 2] 16000
+tSamFreq[ 3] 22050
+tSamFreq[ 4] 24000
+tSamFreq[ 5] 32000
+tSamFreq[ 6] 44100
+tSamFreq[ 7] 48000
+Endpoint Descriptor:
+bLength 9
+bDescriptorType 5
+bEndpointAddress 0x02 EP 2 OUT
+bmAttributes 13
+Transfer Type Isochronous
+Synch Type Synchronous
+Usage Type Data
+wMaxPacketSize 0x0090 1x 144 bytes
+bInterval 1
+bRefresh 0
+bSynchAddress 0
+AudioStreaming Endpoint Descriptor:
+bLength 7
+bDescriptorType 37
+bDescriptorSubtype 1 (EP_GENERAL)
+bmAttributes 0x01
+Sampling Frequency
+bLockDelayUnits 0 Undefined
+wLockDelay 0x0000
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 4
+bAlternateSetting 2
+bNumEndpoints 1
+bInterfaceClass 1 Audio
+bInterfaceSubClass 2 Streaming
+bInterfaceProtocol 0 
+iInterface 0 
+AudioStreaming Interface Descriptor:
+bLength 7
+bDescriptorType 36
+bDescriptorSubtype 1 (AS_GENERAL)
+bTerminalLink 1
+bDelay 0 frames
+wFormatTag 0x0001 PCM
+AudioStreaming Interface Descriptor:
+bLength 32
+bDescriptorType 36
+bDescriptorSubtype 2 (FORMAT_TYPE)
+bFormatType 1 (FORMAT_TYPE_I)
+bNrChannels 2
+bSubframeSize 2
+bBitResolution 16
+bSamFreqType 8 Discrete
+tSamFreq[ 0] 8000
+tSamFreq[ 1] 11025
+tSamFreq[ 2] 16000
+tSamFreq[ 3] 22050
+tSamFreq[ 4] 24000
+tSamFreq[ 5] 32000
+tSamFreq[ 6] 44100
+tSamFreq[ 7] 48000
+Endpoint Descriptor:
+bLength 9
+bDescriptorType 5
+bEndpointAddress 0x02 EP 2 OUT
+bmAttributes 13
+Transfer Type Isochronous
+Synch Type Synchronous
+Usage Type Data
+wMaxPacketSize 0x0120 1x 288 bytes
+bInterval 1
+bRefresh 0
+bSynchAddress 0
+AudioStreaming Endpoint Descriptor:
+bLength 7
+bDescriptorType 37
+bDescriptorSubtype 1 (EP_GENERAL)
+bmAttributes 0x01
+Sampling Frequency
+bLockDelayUnits 0 Undefined
+wLockDelay 0x0000
+Interface Descriptor:
+bLength 9
+bDescriptorType 4
+bInterfaceNumber 5
+bAlternateSetting 0
+bNumEndpoints 1
+bInterfaceClass 3 Human Interface Device
+bInterfaceSubClass 0 [unknown]
+bInterfaceProtocol 0 
+iInterface 3 
+HID Device Descriptor:
+bLength 9
+bDescriptorType 33
+bcdHID 1.11
+bCountryCode 0 Not supported
+bNumDescriptors 1
+bDescriptorType 34 Report
+wDescriptorLength 398
+Report Descriptors: 
+** UNAVAILABLE **
+Endpoint Descriptor:
+bLength 7
+bDescriptorType 5
+bEndpointAddress 0x83 EP 3 IN
+bmAttributes 3
+Transfer Type Interrupt
+Synch Type None
+Usage Type Data
+wMaxPacketSize 0x0020 1x 32 bytes
+bInterval 1
+
+
+
+
+

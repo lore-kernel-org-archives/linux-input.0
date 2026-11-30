@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019765;
-	b=g/oLt1tlbeF7WcejoiZvNrlPeeMWYltHla/trnM7brzhEXPZ/02hr5icD+iN0U9SgVnD
-	 PqXFzuAo5hFzz3/xn+E+xlECW0nQsZduxHfnoyC2rCsymFhXLDpjZQ5t20QBJddhUeLa0
-	 Xma71uKIikX/4I6zPsSGKGFqtrxT7fz8EwMkQWHyq4pOLNkozJb2vk2ByDR1/nAQNFBje
-	 tB/dSmAWEispUfMv6TNn8IsrRyQuBRU4XAfRyow25Pz/0kifz55mV5MmOrdgU2ir4hzTh
-	 OQrgw/ee6IFfRRtc0LE1deQ6ZLQ82mWJpUj177iZoXV2zyueB1YWKHcmE6JWDyZTNug==
+	t=1796024180;
+	b=A9BPulV/YQQv84SiELvnsaLzLShn9DT7E7Qsnfy+7R/MzVTCvqNAWIbWi2odS+xwQwSP
+	 NTZJQAHkfkF3eVsLDVxtN2y/dnbKkl43qH8kdki19vuti01OGVjKtI1NAmyYgjgBdF9J3
+	 YFcrSdycPU5gh/53y7KHNd5T8r8u/44CQUkXErG2hlarIIOupHX/9fIzuPJNKvkqxbuYP
+	 UgtKNBGcsvwcjV42oAeThM8VnwqP7af/UmIGaJbtvRtErFZDyIsiKr5CX9vbGJFlHM38G
+	 QpIdaAQvwTTq8BLPdYJKCzUWPbfIPafJ1eFWcIH/ZIqGiqU+XxtaWzA/h/FVP+0ZqcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yR7FebbHrkXDf4WIFR4oFvDUn2J6n44s7jWk7zIxaFk=;
-	b=06d9C9571FbzlfZiWw1isvUJNgmF5cBAQ6KrWuwRU46tOBPUSREc/kslqQlBT0GOnvhX
-	 /rXNif4xFz7/QA2ei6TtZEkt1v6ZWEC5PJfDt67OL7xoE5WFmgihYYUtUFOUVDWvcnuqq
-	 3HXrcuw8kDR8e6gWudMsQzI8ieWnwkZbyA0uyeMBMkSF5cEgLoWZDg8QWb4GsB1izy/c7
-	 hYdgdQm9m11+DnRSDRtTNCRjRq8rz6JrqSOK9f6RGQhoRqWQW99UF5n83Fw9ewYeQcIN8
-	 Rdy/YPq+iM+I8tbSGrcs7so9sojxFaCawCIk2/1ZOBYHBTjZrJ5bEjVGjunP25vi0mw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2V2O1N4wzMCA78P81xyuPjuB8D1heMXbgHsRit/EXdw=;
+	b=gncvymdXD7rLLAW6gj9vSdeCpSxn2pKWUCf4rDRqn4miLQTjT4MBLRkiCg1sEuHMLB02
+	 kUjoHWQ49GWicAZkYfmE0hw74JvVzghXY8DXDuvcpYskvFs030PL8TpYfVxhCVEovGYwC
+	 MmntNQrP1DDNiDc1LyIOjIMYfN+Eal9Re3ejF0Eutt7Tjxk2KeeNPKE/FxcYdGk4SFjsO
+	 n58Fh5F2DubwGtc/3266V9dIkgya/IMrnU9tm2tbBDOhk9UfANeWppGEC1a10ey27ZWqT
+	 vwWjUo6H3Pj7AmqrABmi5ttB74ycnS8GcF3bUL2BkfzubErV3lHMoeNEPWcYau9Tndw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vO7F+Jsx;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmlTcrB6;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5462606A335
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 06:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5462606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CADB606A320
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 07:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CADB606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vO7F+Jsx
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1156634a91.1
-        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 22:22:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmlTcrB6
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5bcdae234ecso5464934e87.3
+        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 23:36:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796019764; x=1796624564; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796024178; x=1796628978; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yR7FebbHrkXDf4WIFR4oFvDUn2J6n44s7jWk7zIxaFk=;
-        b=vO7F+Jsx0JhYFf5RFvzDy0xqfuI1mVfxBMuC0hyxxxYXhlOT3oNdU/iCUgBsnuTNWC
-         +ijCBPwKUjzH6OIZ7G54cdSgzRHt+RjnrKAOpgekaeCz5oOhgFhwDZgF7oYrsE5M7w+4
-         xRIRW/NnrQJh3hwEoHo88YfxpXCba+tOCAl6hpbH4i35EeAH5C44RI0B5I2Dk8bZeqmQ
-         emgK5YTIpBgEhL5xxsK5J6i5auunabm5QUHiIEfj5AHRTh+KVa977QpkaY0qc6OhP1TM
-         KE/ck/IEhsR26SJmwyFJfGHSV3bUtMJYqZIJDtmVBwFQv8cQ+J/yGfid9NW6mFkBSBSl
-         GpFw==
+        bh=2V2O1N4wzMCA78P81xyuPjuB8D1heMXbgHsRit/EXdw=;
+        b=YmlTcrB6Eq3Hm8eW8V1j83FyYZNOqEou0S3hfZnXPUUB213lfbNGZ6NZbVmZMlAwrl
+         dIOvTBUY99bZDHCfYkbc99k4x3G/3o9xu7q1ZvWRqgsNRO9PiZ46kQ+OMEFKqOqbVPUL
+         AcN4hvl4XSkhs2afrTPb2AeOH3PDFWITR1A60W8cvC8bMJS2/FhjQ+LsGYk9sc+6LN1r
+         2zWnMJusB8mdx0T/dIrDom3Zw8cOlU7GpMeTTThNaAV7twDYChHEjKWOanIfZIiinDqC
+         Bv+7WsR7+jOgzZcTjVe/ymAadMILCZWEaMTb9r8EGwDkibb8Tg/NYm/ni62RAtLVYvAV
+         A1VA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019764; x=1796624564;
+        d=1e100.net; s=20260707; t=1796024178; x=1796628978;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yR7FebbHrkXDf4WIFR4oFvDUn2J6n44s7jWk7zIxaFk=;
-        b=f46H+4xiU5DkmIVbrAszIOIdVxJ6dp7Y3QM8xpTiy5BICd84YOM/m4toAYIXzxyf3W
-         VSXuRxoM8GOjEJdAOqXkYHT6VW1be4ArICYV1LNed5kXRZYjR1DGSswm2eKSLkwSVfZj
-         NCbVrUro0VLIYwLCaVCFNedzSmz9PXZGZamcmog/Dy1rCEn3UDh1xJWoA5lgtDZEd+/p
-         5/6EHBI9sHJMUfNbNCZpi2OKvfUU8plj5igtoJ/Tb0qZPKzYkTZyvaT9NJ4qYE6spVF1
-         R3QiIrFz4a3GBwnWkeh+PiyHx3JSncKZyqRNkb48kZHtBGQbTDvIm/Uaz3v0CrB3+KlR
-         aSAA==
-X-Gm-Message-State: APuU4Z965Z4BT4fXIQ14jllM4VilGriP6aYrY2wLzZ1dq6FIS/9nlbG8
-	hhZbmY9NUo3gIzmfXZCqSabxvlNshMWsZX03Rq/JOqZGA0gYJk/Q9WA4
-X-Gm-Gg: AZFdTZcybWTIb2c7pLFkGX2IQ4z9iAYeQUpH2krUMsjnfXoC2TzyQftAHGadpJ/y1mK
-	mAfXnAGkLS5lMQZYEW41V27xebmCQLaLqEJj9wkP3BxgINvYZKXIKW9IB5RySgFrx+LS5wutOt0
-	b/XE5Xr6r7WgS53egpG9nQwbFpLkz5XXLogjVQvaZw2/fQlyz5lbYr9mvbl3bfGOXdTY0NDHUf4
-	Y2HR99sMsyRcLuY1V3WtGsYGVqj6gmqLxEdL6cg/osz4J2OHRy2SmR+iscPWxgbGbIA0h3WFVWm
-	GNL4gTUlCFX7/PlemSgAv7a9Qny3Agvkt1XOfOCMXXzUPQ7DMVtdfn8bcQUqWsCGZ1SEWSBAkzU
-	VpEWmaRnBgD4M8tk1BocTEyZLe4AVCLPLzYlfV1LSHNrYZaSCNb5J4ZI3vdFzCg94T26/gKIqgx
-	MgR/sZOLPkUFmLfjwRZ+SWuUsQDFCCJtWpNVCFT22mAZ6xQfla17yyMu9lbLVMha56TZvS3GZ2a
-	1Zz+u6EcuDELL4IRUQD+8UbAwHW6OgCawe64n1fk2D8MEpMkWq17Dc80kZNcvLi93A2Bp17RFAb
-	EIaEZncCjx98jrN6vZ6wKVZbmk9ptRKNF+uN4qzTRZBF2OSB+vSbDPYQgrHICfbYsnHAnNfekVB
-	TeNhlk14=
-X-Received: by 2002:a17:90b:2d8a:b0:3ab:413:49b6 with SMTP id 98e67ed59e1d1-3b41c952eefmr32691240a91.41.1796019763921;
-        Sun, 29 Nov 2026 22:22:43 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm50524640a91.9.2026.11.29.22.22.42
+        bh=2V2O1N4wzMCA78P81xyuPjuB8D1heMXbgHsRit/EXdw=;
+        b=qRCESt7CE5V0Ywcau3x7WL9MNo7d1REhNJ29dVRKDUeJ8d/4MV9Hrd5C0YZUAJ+lqd
+         xSh7nn2X+TMUGm1VLtQULOTCi/0DbjZmDs9kMyCqZqJ+WZLDYNa2WFiPoHcokq3XSLtr
+         RSBiuGUiPaDKj0TBlj4oCsQ5N9CAZmC6mkhq2djHjTxAbb+rfG+LMyajfSGEzUAmC0VR
+         L1CbibPJJGzDUOBeA5EgUT1mmcg65e2YlIqjQUpQ0UzzaU7/A7NKcOHdC4ukhDKlutwG
+         iS6RCTl0+woewtqMuuqUIu8vYmId3jWDSn0BfLSqka3/+ddnW0lqUbIi/fuAMyqtmNzp
+         EFIw==
+X-Gm-Message-State: APuU4Z9Db8YLlqw0gupqZKchinjuyXfxCYPnnOWrvwIOYH8t1qEEijBX
+	4S2wpqbpQyYeBGON8qhcgIgNEGYhmqXkYQZqety+4MPKBqUX4LmCYfOL
+X-Gm-Gg: AZFdTZckWxKPm3XPuaHkERe/7xHj6ZofhkRzp9+dx2D9Gbrb8G/6opd81Yhdz9jtlq3
+	NZGXVszCj0fKC9b0U/BVBptEOVp1rcHqTYdEcJNe0LIOuelVs2lh+rkCCEdsUsxlWK4HVuC6GCe
+	VqY4UN8ARgxr6MfYoXIhBKzgTeQ3eFkHIRBjtzDMTMh4OoCtPK4Fstl6i1D6iYYIIXRtkzkWulE
+	TUYhoF5235+bLTT4zCEilntWIi7MzrFEDtl+Zwd8cgBIsirUjjlBwMlyL3fo3uawUM2xipqMqRM
+	p2y2ZHlaaISiNCG/G+XkaSKgyggmf/cqZ8CluneWRWbYkCnER+9nNg4qZi3KUG1GEG2Xept7vPT
+	OTrZXzgGBRE/pSjkv/nl/z4UhDscRr9l82MuiGfx69p1YgsD8UYvE1GftJW+pSnyIklHjInhe56
+	3XRbiHJmgnoALw0zlqLHWXaYdon/bxbBiDX8ksegFzXVClDmcr+BSfkDDtLqxvMSs9pHSEnVVmi
+	nRglR1IY+YlJGdcsffHZ9t687if2xZ9GcPGNEaEqh+uph7GdIF9MWMrt7h0IBDN0agzWBcha2TA
+	x+aOB9aXdAdHiGoI0ZoIZi5QV2WnRYrF5zybXjqLjOdgaeyVIiIk/NQZyCdrVXEzmVkHHFf2FUP
+	5c3aOXw==
+X-Received: by 2002:a05:6512:31c3:b0:5c0:a57:2cc5 with SMTP id 2adb3069b0e04-5c1bc67e930mr8231547e87.3.1796024178378;
+        Sun, 29 Nov 2026 23:36:18 -0800 (PST)
+Received: from DESKTOP-H31NV6.corp.uxvtechnologies.com ([83.94.96.179])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd06432asm8447405e87.69.2026.11.29.23.36.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:22:43 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
+        Sun, 29 Nov 2026 23:36:17 -0800 (PST)
+From: Sander Ventrup <sander.ventrup@gmail.com>
+X-Google-Original-From: Sander Ventrup <svp@uxvtechnologies.com>
+To: jikos@kernel.org,
+	bentiss@kernel.org
 Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] HID: multitouch: Add report ID mismatch quirk for Hotlotus touchscreen
-Date: Mon, 30 Nov 2026 14:22:40 +0800
-Message-ID: <20261130062240.830426-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
+	linux-kernel@vger.kernel.org,
+	Sander Ventrup <svp@uxvtechnologies.com>
+Subject: [PATCH] HID: quirks: Add HID_QUIRK_MULTI_INPUT for UXV Technologies SROC X1
+Date: Mon, 30 Nov 2026 08:36:13 +0100
+Message-ID: <20261130073613.2706-1-svp@uxvtechnologies.com>
+X-Mailer: git-send-email 2.56.0.windows.4
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -96,116 +99,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Hotlotus touchscreen (0712:0010, sold with some small HDMI displays)
-answers a GET_REPORT for its Win8 certification blob, feature report 3,
-with report ID 5 as the first byte. The rest of the buffer is the usual
-blob. The driver then logs on every probe:
+The UXV Technologies SROC X1 exposes both a touchscreen and an ambient
+light sensor on the same USB HID endpoint. Without HID_QUIRK_MULTI_INPUT,
+their report collections are merged into a single input device, preventing
+proper separation and handling of the touch and sensor interfaces.
 
-  hid-multitouch 0003:0712:0010.0001: Returned feature report did not match the request
+Add HID_QUIRK_MULTI_INPUT so each collection is registered independently.
 
-The device works otherwise. Use the quirk added for the ASUS ROG Z13
-Folio, in a Win8 class that keeps the quirks this device gets today.
-Add the class to the MT_CLS_WIN_8 checks for Confidence and haptic
-touchpads too, so it behaves like MT_CLS_WIN_8 apart from the quirk.
-
-Tested on a Raspberry Pi 5 by rebinding the device: the message is gone,
-the quirks only gain MT_QUIRK_IGNORE_FEATURE_ID_MISMATCH and the input
-device has the same capabilities.
-
-This patch was written with the help of an AI coding assistant (Claude).
-I tested it on hardware and reviewed the change.
-
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Signed-off-by: Sander Ventrup <svp@uxvtechnologies.com>
 ---
-Changes in v2:
-- Add the new class to the MT_CLS_WIN_8 checks in
-  mt_touch_input_mapping() and mt_input_configured(), as the Sashiko
-  review bot pointed out. This device has no Confidence usage and is
-  not a touchpad, so it behaves the same as with v1; retested on the
-  Pi with the same results.
-- Use my full name.
-
-v1: https://lore.kernel.org/all/20261130030838.822718-1-rongh7426@gmail.com/
-
- drivers/hid/hid-ids.h        |  3 +++
- drivers/hid/hid-multitouch.c | 22 ++++++++++++++++++++--
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ drivers/hid/hid-ids.h    | 3 +++
+ drivers/hid/hid-quirks.c | 1 +
+ 2 files changed, 4 insertions(+)
 
 diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 91319aa..ec03df9 100644
+index c40d818417a2..b97a4a54dbfe 100644
 --- a/drivers/hid/hid-ids.h
 +++ b/drivers/hid/hid-ids.h
-@@ -700,6 +700,9 @@
- #define USB_VENDOR_ID_HORI			0x0f0d
- #define USB_DEVICE_ID_HORI_WIRELESS_SWITCH_PAD	0x00f6
+@@ -1586,6 +1586,9 @@
+ #define USB_DEVICE_ID_UNITEC_USB_TOUCH_0709	0x0709
+ #define USB_DEVICE_ID_UNITEC_USB_TOUCH_0A19	0x0a19
  
-+#define USB_VENDOR_ID_HOTLOTUS		0x0712
-+#define USB_DEVICE_ID_HOTLOTUS_TOUCHSCREEN	0x0010
++#define USB_VENDOR_ID_UXVTECHNOLOGIES	0x372c
++#define USB_DEVICE_ID_UXVTECHNOLOGIES_SROC_X1	0x0113
 +
- #define USB_VENDOR_ID_HP		0x03f0
- #define USB_PRODUCT_ID_HP_HYPERX_QUADCAST_2			0x07b4
- #define USB_PRODUCT_ID_HP_ELITE_PRESENTER_MOUSE_464A		0x464a
-diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
-index 3afca07..495f1e3 100644
---- a/drivers/hid/hid-multitouch.c
-+++ b/drivers/hid/hid-multitouch.c
-@@ -216,6 +216,7 @@ static void mt_post_parse(struct mt_device *td, struct mt_application *app);
- #define MT_CLS_WIN_8_NO_STICKY_FINGERS		0x0017
- #define MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU	0x0018
- #define MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE	0x0019
-+#define MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH	0x001a
- 
- /* vendor specific classes */
- #define MT_CLS_3M				0x0101
-@@ -347,6 +348,15 @@ static const struct mt_class mt_classes[] = {
- 			MT_QUIRK_WIN8_PTP_BUTTONS |
- 			MT_QUIRK_KEEP_LATENCY_ON_CLOSE,
- 		.export_all_inputs = true },
-+	{ .name = MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH,
-+		.quirks = MT_QUIRK_ALWAYS_VALID |
-+			MT_QUIRK_IGNORE_DUPLICATES |
-+			MT_QUIRK_HOVERING |
-+			MT_QUIRK_CONTACT_CNT_ACCURATE |
-+			MT_QUIRK_STICKY_FINGERS |
-+			MT_QUIRK_WIN8_PTP_BUTTONS |
-+			MT_QUIRK_IGNORE_FEATURE_ID_MISMATCH,
-+		.export_all_inputs = true },
- 
- 	/*
- 	 * vendor specific classes
-@@ -894,7 +904,8 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
- 			     cls->name == MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
- 			     cls->name == MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU ||
- 			     cls->name == MT_CLS_WIN_8_DISABLE_WAKEUP ||
--			     cls->name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE) &&
-+			     cls->name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE ||
-+			     cls->name == MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH) &&
- 				(field->application == HID_DG_TOUCHPAD ||
- 				 field->application == HID_DG_TOUCHSCREEN))
- 				app->quirks |= MT_QUIRK_CONFIDENCE;
-@@ -1956,7 +1967,8 @@ static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
- 
- 	if (td->is_haptic_touchpad && (td->mtclass.name == MT_CLS_WIN_8 ||
- 	    td->mtclass.name == MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
--	    td->mtclass.name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE)) {
-+	    td->mtclass.name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE ||
-+	    td->mtclass.name == MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH)) {
- 		if (hid_haptic_input_configured(hdev, td->haptic, hi) == 0)
- 			td->is_haptic_touchpad = false;
- 	} else {
-@@ -2495,6 +2507,12 @@ static const struct hid_device_id mt_devices[] = {
- 		HID_DEVICE(BUS_I2C, HID_GROUP_MULTITOUCH_WIN_8,
- 			0x35cc, 0x0104) },
- 
-+	/* Hotlotus touchscreen */
-+	{ .driver_data = MT_CLS_WIN_8_IGNORE_FEATURE_ID_MISMATCH,
-+		HID_DEVICE(BUS_USB, HID_GROUP_MULTITOUCH_WIN_8,
-+			USB_VENDOR_ID_HOTLOTUS,
-+			USB_DEVICE_ID_HOTLOTUS_TOUCHSCREEN) },
-+
- 	/* Ilitek dual touch panel */
- 	{  .driver_data = MT_CLS_NSMU,
- 		MT_USB_DEVICE(USB_VENDOR_ID_ILITEK,
+ #define USB_VENDOR_ID_VELLEMAN		0x10cf
+ #define USB_DEVICE_ID_VELLEMAN_K8055_FIRST	0x5500
+ #define USB_DEVICE_ID_VELLEMAN_K8055_LAST	0x5503
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index 39e93b1383b1..301ad4895a9b 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -220,6 +220,7 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_UCLOGIC, USB_DEVICE_ID_UCLOGIC_TABLET_KNA5), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_UCLOGIC, USB_DEVICE_ID_UCLOGIC_TABLET_TWA60), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_UGTIZER, USB_DEVICE_ID_UGTIZER_TABLET_WP5540), HID_QUIRK_MULTI_INPUT },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_UXVTECHNOLOGIES, USB_DEVICE_ID_UXVTECHNOLOGIES_SROC_X1), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_VRS, USB_DEVICE_ID_VRS_R295), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_WALTOP, USB_DEVICE_ID_WALTOP_MEDIA_TABLET_10_6_INCH), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_WALTOP, USB_DEVICE_ID_WALTOP_MEDIA_TABLET_14_1_INCH), HID_QUIRK_MULTI_INPUT },
 -- 
-2.51.1.windows.1
+2.56.0.windows.4
 

@@ -1,103 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038616;
-	b=RPSnEq/r7tTjMIOpERKBKu+o+W2SUx+/WkxxNxJxk74RwHIAe9M+yTWXCVDi1WdQvKEk
-	 0q/ugYitdzoL/pC0TFskJPYnkZ0skhkEbMy5U0mUP3djoHmB7jRv99j/mArymklOF6OQ3
-	 EqZS4R1hxkQ1xcO5QNdJaOWN+1nkV7WMQ6PI6x9N/y4zJT/6hTZxF+Ndmt3NN40eCdXSw
-	 ifJY4CMlJPuJR/tJ6Plht90NPeoGMtrNzQhL8+XpGseR5hD95UJXbJYhEq7ukG3nQ/43A
-	 /ye59+T9u52+s9tTIea4Et1geqByyyLKIYAzLvQm2hNdfJLY7jqDrtIWV1gtYugmPcQ==
+	t=1796040405;
+	b=bMbiLwGLDbkefzdEsm22eKfIYQl5Qn9l8FmKt+b498QtbrQEec2m5fdxaqAGf04WhGdj
+	 mWXdk5dO699XDtxe+O/ANy9eq2AIe5ULrc2DNr2lwjmLbmosskufewixrr0GOYSfhBpAb
+	 yeIdQZb2zxDLurL+R0fQgNQ6Lp8Zk+a2IkXVVdvEwZ7wSc6Fhgqi0cIll79P7w5Ste3LW
+	 BeCIn6TD/VQ4+MQPEGX56DpVzj0x/uUuI2bB2T7YBeqqI3KTeoZL6OiOhx9ogd+mSKBnb
+	 HySIpGpXNwX/2GKU2Bl41E86vRkn/POABsSCZR2j8i2TO3AD/RkIH1TJW5qhHPlONTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040405;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=kZWrP0v+uDsvBVfbVn5edN3tKoqM0bij3hMDnRc08nc=;
-	b=mJ45HZy1f78KAZ/Qtg8o2tcOaOiPVbK2SF2kayzDxbx/pMsPRVVv1R1cYS9VtgM+cSto
-	 fqQJCmTxUeRWD2DUdY8beK/KoiW2X2JGc7b+KMoKyBQhPXwZGZ9DctfC6hxAKnNBqtZ9/
-	 rVfu+rJ4x5gQ35oS/tWThrWfjtVeVeL3dJnRVMGKbZsVRGxQpAkTprab1eTTwD/WEl8JW
-	 IJFKhhkNZmdg/jMfqHeXtwEi1ywY0t9yDfVC6hUIpGPumMp1docprv/ox83vMRVEoCKyc
-	 bLHFdOtByXLWLhjalviUiRrKQKQkUETiL8h1qszEjr3/Mo7Cx6lv0x8LUPu7qp6qkPQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+He5SxEzBr+vIrJdyDVslNC1TnxYkqxTXjsrmCrWXBI=;
+	b=ab5KwmSo7SzuMiISb0PYXXq3ws5A2AU83L+JISOb+hJSSN44r+VQQrAFAOPD3VVnTnM5
+	 +RXVBohzHCulQ/2OD4tdPjTp94+2eUxCkqQzyIi4pjyPc/vI6X79XwczkaLdnNyqPWiqu
+	 tyY7LTv3SNDkWFegZzykFX0sf0D11jARvfwSZiVzPYQYonvCXYcSCHUwd7iyQKQFdSD5L
+	 Zw2Ow3TBbyILXOiTaoIVvqHmv8GlTUn+WtVmFk8Le4HwL7jBJNOCJM3Ni1B9UBPs56UOW
+	 PmhGotccR+1I+UUUMhHOeXHFZeNX+3Eb6dp331sLSH0QcppX1fnBy0K/TUtKySSykwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A+mWuGbD;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GfkPeDrB;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92357606A32A
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 11:36:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92357606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AE9606A31C
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 12:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AE9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A+mWuGbD
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so105913285e9.3
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 03:36:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GfkPeDrB
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386cf1041cdso9252872eec.0
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 04:06:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796038614; x=1796643414; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kZWrP0v+uDsvBVfbVn5edN3tKoqM0bij3hMDnRc08nc=;
-        b=A+mWuGbDASlzie8GA6dU2lhlX7gW9v0P+KF+v+e51TkuqZWEu1FFCBU9dD26LggQKc
-         nJfjRBY96dm43w9kHuiwXDoJKW22wdYzq91QAjZRD9pwtEGeSoisDxhLKkVYKwWug4Vh
-         YPnC8bgh2dHdggODOdyKWzRrjA4T5a5AWbIwebY2Kg2G7zK3R41wiz0hGIoyCcSG1a9X
-         GtVvptCFwNdnEjgEkddn5+p3swM72DDDFHEZkEj77nQKISnTw70nYdztVlHsJAB2l8Vn
-         xBudalaj2qST5ZfcIam3biTp3/8AUr8ZBO8Zd6gJKN0EtbXgaKYNa+Yb/tZPcDQXGTeN
-         vuGg==
+        d=gmail.com; s=20260707; t=1796040404; x=1796645204; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+He5SxEzBr+vIrJdyDVslNC1TnxYkqxTXjsrmCrWXBI=;
+        b=GfkPeDrBl8scyB8T1f7nH9PXpZRu5oUzquucssnQMYDE+qwepabigpNmEN/4k0fuSd
+         biOM3/MQYisE5pBct9+oNGrDHHqY+Q5KOQ86oFbNTwtg5mXS2iRjLwz7WgFZW0DckqeZ
+         fANjrr1o1fiuXfgaJnzCiN5GBlpSE9K5OoNJf8fkK4rYQhWqSKQYjKP/YcD9q8W0XxIl
+         Z76i92HJu4zlmeKdgqfzFJHD32u9dAKgzu+LTEv7oo3f5/5CFAMDzpfSUvPWAjuY5U7x
+         WFvYH0ocrmy80lLBkW1/xVMA5SIqW6HtnDALYBsy+r2RaDWpkW5jHN63CbEgqTylFbog
+         RDtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796038614; x=1796643414;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kZWrP0v+uDsvBVfbVn5edN3tKoqM0bij3hMDnRc08nc=;
-        b=q7DvqSsRDw54+4cp4/UIXtO0Vjy4EJdXGxgqtdmjgd5Qd+/EQLQncZawPUJ3p6CO8+
-         SuQm6HsUzGnmVfW7a/BWkpGYE+VRQ0cRSe8WRHFMwbYBkQN+EMY+sa0/vQZd5t1W8dAC
-         HYCHjGEoRiQU8gWVlo3iSmsVEVEXQ0du9Nx0sOCSQ5hRxs6BPHK21sX91A0HovPRvvoq
-         7hI3/3D+GcWO23O5lV1qQfyhs3Yy7O2vS7Y2GwJwnytxnILg15KyW9sb63ROpZVK02Si
-         2fKssp0MrhKZsECVewh6FCLPe36nB16A4Hl2Vhxaze5M5FLJC/XJ8nJg+F4l+mDRP8Dt
-         Fc4g==
-X-Forwarded-Encrypted: i=1; AL+hErG2q+lQHaJNyzpGsQjGma2aDI8K6U00xSYMQYqXhwzw9dwUgqj+3prl9BTbaTlt+gGikeDuaNyM6lS7Tw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8YCrB7mES4v85LX0e6+sAU8YxuORfbkq7mj+/bZX3w339sDHMF
-	cYhChXrGlqB+0HsELLD0nBNYXYAY+r3gJrX4IvDBm7uX2UZdZ3lmmv1F49bYazmt7/8=
-X-Gm-Gg: AZFdTZfCi3T78PDa/MfXs4hmoBmQ3TZyzTrPpNun5f0OUTlmJGEbWqN+Jj/W1XT9gwO
-	xcwadNPEx03lCm1W/EIBIHXMpNt5SsIIFA6vb7LMUbw6gQ/MYnZndonslEEW+x86gSFSP87M/Ti
-	p4lh64CNoPD+qmKQXyBITq3iSttqiI7ewlhQwOMtlP0kf/wlyB9CoWFoyoiV1XUoFt3hjLuf4Re
-	EV8s3lMdYl5I5jDBAAzpI0/mcfN0tIFoMhxizBbuVPQoIpB6ugIfBSaoFdpPcLBUR7AMXfJm1I3
-	18ijTlL4rOQy2W0VbdBKWMffg/A2ecvCZeEiRvC8JLUMaDuVqejecxHTVcg+kY99r6m6Ynae8RT
-	IrFhJVeGBW4eVrglaSr3LRPli0AyE32U1ApYrirPWB/sAg2TqVNYOzswrJrF9B/DUYB1LBNdXWs
-	wCGgeof/Lta7vqlSva7ZF8ARwdfRBjPnJVtsq5ZjyXN+J+esdDE9cbqFqniP4/wy7WS6BzIEaLP
-	h/9ZiSqSLGwtiSL1CH2wXVo0Fafi4f5hKwpmP4v7HT+ae9o3Bb/GH7kH4wuwuPTEkhNCFddcOC9
-	P2ChM1drCoLY6whi01I/nj1zI8Jigdj2GVoZc+xUnjhbHnLP+8eaIkX9DboDanYVRXjN2hT/rly
-	9Tk1rY6hnQ9aoM8E=
-X-Received: by 2002:a05:600c:3113:b0:4bb:693e:4c8e with SMTP id 5b1f17b1804b1-4bb88816a53mr707595735e9.21.1796038613837;
-        Mon, 30 Nov 2026 03:36:53 -0800 (PST)
-Received: from localhost (p200300f65f125a08387e7f7fdd460e07.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:387e:7f7f:dd46:e07])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ab65cb42absm63730491f8f.1.2026.11.30.03.36.52
+        d=1e100.net; s=20260707; t=1796040404; x=1796645204;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+He5SxEzBr+vIrJdyDVslNC1TnxYkqxTXjsrmCrWXBI=;
+        b=tXqQf1FNgKnpUdnX7RKSWKeauyMm4eeEJ52dd8h1T2DdXMpzs5kHeGWVj2Ub/GwY1E
+         L60dP33g+Nw+etEJjlHI0MWxCd68oszsW7sfxqTfKbqRLcUms0x4U9+V0xLH2K3bZQJz
+         SSUEhZqwtdOamoyNor9oHAwmQHMwUpIFoM9osCI2eEzk8iuQJgQw6k3Am89rw18dV2/v
+         VJEIGKfAHzHl1j+L3TUEaH+Zq5s+/htpPNaKpRVZ2OsvzofyukI9ro9UaEnzZGgxrp6o
+         CsJffMUvvlFMKwt4XLaOnsuOdnFpy+6x3oXjVuLxvbRBfUMypUYg35UbH4UGb7d+Mhby
+         77JA==
+X-Gm-Message-State: APuU4Z9yhPes3ZFHNdpSfRe6NMxVIWISrLuRaW1YIEL2RcUdk17IJ4pX
+	l3NrmVhtH0PNqYM4AQrfPg5/gjawI4NNgARHyYHvO0uxFNA/0VIYmWad
+X-Gm-Gg: AZFdTZd6F3grJJ/oh6E/NaID6XZmMY4K7Sw2DlT+X3oU9nMDsf1S3WDLCOPR91k4u6W
+	oRGUHKGzMHOc4055DqVj6014FxLDViODEr0F6sAB0c2xsxSCNfwYhjn/RHVdf9ZA32CuCJRro5Z
+	kP6g6kB4A1ftSRGMnYf5w19MNtNoVHTBXj4JAoLnfx2IX1mC+8vlgba672Nokg8TvqrTacsIXNp
+	uMUD4eNAtiSZZFaa/AAicTLgrdW14cMqHyptlW/JXrsOMBidfab5oQu240ZqbDcmIGprcktL50+
+	/xCW2HwFgyMUTRP4FnSURN+mURK7oN3PGPibBpqVhtUXxZySmUBV9NX6kCCuCgtcmA/r6UDDGyh
+	9TC3YVxLT9UZ77NyBPCcCdD6pqZTjyT9hZJCV99qEowv9ynSbMlsMAfBx6urwH6QCIaKU8ZftrU
+	ICDrWRBWZFE5HpzYQc1l2Iqx+6PETylp7Jeb+EwuidwrmUW4TFZSO3PTLeNfVynvJaTrzF80Xhg
+	tGQMUd9DvL5woXYZ9oa8voVZzx3oh1lsVYDeuTOktnfRrsE9vq6afjCTm3HAww7DN9SntUYWHAr
+	DpQs3pHgiQS/nQxFXy/6K+r8juc8D3XYdtoI5xxeINO0dAe4shDT8wfpqDC32N52lJSV/9SV/HI
+	=
+X-Received: by 2002:a05:7301:2108:b0:386:b99:8ff9 with SMTP id 5a478bee46e88-3860b999354mr29168551eec.40.1796040404163;
+        Mon, 30 Nov 2026 04:06:44 -0800 (PST)
+Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm66780272eec.18.2026.11.30.04.06.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:36:53 -0800 (PST)
-Date: Mon, 30 Nov 2026 12:36:51 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Cc: david@ixit.cz, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, 
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>, Casey Connolly <casey@connolly.tech>, 
-	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm
- PMI8998 haptics driver
-Message-ID: <aw1fLOwUFsNHaanb@monoceros>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
- <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
- <bc888393-899a-4c26-9789-ab75d4dc2646@minlexx.ru>
+        Mon, 30 Nov 2026 04:06:43 -0800 (PST)
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org
+Subject: [PATCH] Input: usbtouchscreen - check received length when completing a packet
+Date: Mon, 30 Nov 2026 20:06:40 +0800
+Message-Id: <20261130120640.2437520-1-maoyixie.tju@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -107,49 +92,55 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="udh3pwhezvgxghlo"
-Content-Disposition: inline
-In-Reply-To: <bc888393-899a-4c26-9789-ab75d4dc2646@minlexx.ru>
+Content-Transfer-Encoding: 8bit
 
+usbtouch_process_multi() completes a buffered packet with
+pkt_len - buf_len bytes of the next transfer. It does not check that
+count against the received length. A short transfer makes it copy stale
+bytes. With a small wMaxPacketSize it reads up to 12 bytes past the URB
+buffer. For a touch packet up to four such bytes end up in the reported
+coordinates.
 
---udh3pwhezvgxghlo
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm
- PMI8998 haptics driver
-MIME-Version: 1.0
+If the rest has not arrived, append what was received and wait for the
+next transfer.
 
-[dropped David Collins from Cc:, the email address doesn't exist]
+Found with a CodeQL-based static analysis tool that we are developing.
+Reproduced in a userspace harness under AddressSanitizer. Not tested on
+hardware.
 
-Hello,
+Fixes: 1d3e20236d7a ("[PATCH] USB: usbtouchscreen: unified USB touchscreen driver")
+Fixes: 4ef38351d770 ("Input: usbtouchscreen - separate report and transmit buffer size handling")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/all/20260630070422.459181F000E9@smtp.kernel.org/
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+I used an LLM to help write the harness and this patch.
 
-On Mon, Nov 30, 2026 at 01:36:27PM +0300, Alexey Minnekhanov wrote:
-> On 11/30/26 03:13, David Heidelberg via B4 Relay wrote:
-> > [.. 2136 lines quoted unmodified (I hope) ...]
->=20
-> Tested-by: Alexey Minnekhanov <alexeymin@minlexx.ru> # on PM660
+The one-byte append above this hunk does not advance pkt, so that byte
+is copied a second time. This is older behavior, and I can fix it in a
+second patch if you prefer.
 
-Please trim mails to a relevant part and don't make every reader scroll
-several screens down just to notice your tested-by tag.
+ drivers/input/touchscreen/usbtouchscreen.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Thanks
-Uwe
+diff --git a/drivers/input/touchscreen/usbtouchscreen.c b/drivers/input/touchscreen/usbtouchscreen.c
+index 0bbacb517c28..afb77149a7b1 100644
+--- a/drivers/input/touchscreen/usbtouchscreen.c
++++ b/drivers/input/touchscreen/usbtouchscreen.c
+@@ -1239,6 +1239,12 @@ static void usbtouch_process_multi(struct usbtouch_usb *usbtouch,
+ 		tmp = pkt_len - usbtouch->buf_len;
+ 		if (usbtouch->buf_len + tmp >= usbtouch->type->rept_size)
+ 			goto out_flush_buf;
++		if (tmp > len) {
++			/* still incomplete: append and wait for more */
++			memcpy(usbtouch->buffer + usbtouch->buf_len, pkt, len);
++			usbtouch->buf_len += len;
++			return;
++		}
+ 		memcpy(usbtouch->buffer + usbtouch->buf_len, pkt, tmp);
+ 		usbtouch_process_pkt(usbtouch, usbtouch->buffer, pkt_len);
+ 
+-- 
+2.34.1
 
---udh3pwhezvgxghlo
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNX9EACgkQj4D7WH0S
-/k4hzQf9FhepQxtQmxB4UXyJ3iBVl3mdGVXKptvHjnwKETjSMblPGWAloQpdgi13
-KrVQOOKLmM7jp9xzyQW6mdjO3L35ic4f4uDIJrCwNBkdaeg6w/JomcN7P+rOH0Re
-1rdfYGYjLQNY1dYy/2MW+CHAIE+0hvY/1WvzRkKUTpQHhYtazp8ij3kQaz7E1vx4
-imGkwvZCMdqlgAKYmM7rP1f4Bn5c+oU7c3E7XPApiH6/0AK8Au3PAq1XaEZ2Sta+
-ZxRJzA9povvc5pg8lgMuRRXl7+89pOUuOQ3X4LzHDYS6B9EuWkWQcGfsmDZ76+ji
-lT67C/zjNUHfKKgiwpF1UZy01oVYvw==
-=+H60
------END PGP SIGNATURE-----
-
---udh3pwhezvgxghlo--

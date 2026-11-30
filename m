@@ -1,93 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024180;
-	b=A9BPulV/YQQv84SiELvnsaLzLShn9DT7E7Qsnfy+7R/MzVTCvqNAWIbWi2odS+xwQwSP
-	 NTZJQAHkfkF3eVsLDVxtN2y/dnbKkl43qH8kdki19vuti01OGVjKtI1NAmyYgjgBdF9J3
-	 YFcrSdycPU5gh/53y7KHNd5T8r8u/44CQUkXErG2hlarIIOupHX/9fIzuPJNKvkqxbuYP
-	 UgtKNBGcsvwcjV42oAeThM8VnwqP7af/UmIGaJbtvRtErFZDyIsiKr5CX9vbGJFlHM38G
-	 QpIdaAQvwTTq8BLPdYJKCzUWPbfIPafJ1eFWcIH/ZIqGiqU+XxtaWzA/h/FVP+0ZqcA==
+	t=1796031224;
+	b=feLM9iRhT+OQdEd8q6rfTgsCNZ1/7inGcKhz/I8nPuAumE25xXViPre8kHmT3N2zyUUZ
+	 x9OI02n0iTdhOLkoQUEpkCGLuEqMtK80a2QHSbZWjJDNM+zaZfx5HJflAn7uTJaHN7sn5
+	 5DSsxmcXVWTJVBRpjkYuHIpt4V9Juhw5pBYVkq3N+t76PeMOZw/DH4Ka1of/DcAowQs1F
+	 jqHQlFVhKm6E5+6m0ZIx59JV+UVmrV9Xp1GtS7754WOWUSsr3yoQCGg6fyiRwn4W2/ptQ
+	 ovrF1fY76mvDZExTN/iJFDVHein+ix4h6ZO99/2wW1jD9/qdZlHjwxnkyvDvjsZXWyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2V2O1N4wzMCA78P81xyuPjuB8D1heMXbgHsRit/EXdw=;
-	b=gncvymdXD7rLLAW6gj9vSdeCpSxn2pKWUCf4rDRqn4miLQTjT4MBLRkiCg1sEuHMLB02
-	 kUjoHWQ49GWicAZkYfmE0hw74JvVzghXY8DXDuvcpYskvFs030PL8TpYfVxhCVEovGYwC
-	 MmntNQrP1DDNiDc1LyIOjIMYfN+Eal9Re3ejF0Eutt7Tjxk2KeeNPKE/FxcYdGk4SFjsO
-	 n58Fh5F2DubwGtc/3266V9dIkgya/IMrnU9tm2tbBDOhk9UfANeWppGEC1a10ey27ZWqT
-	 vwWjUo6H3Pj7AmqrABmi5ttB74ycnS8GcF3bUL2BkfzubErV3lHMoeNEPWcYau9Tndw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=qmk1CaPFM82kw6UQr/SM4MtKAlh07jh0sjQ343bSQV0=;
+	b=hUe6TUEtwI+Fznx8J8u581lAbXLXXV0qI47o/XTG5RfBCpl1W1ep33pjH2aSe8LkT6N+
+	 63YiEZpUfePQKYdGD/7OIAw83GUZEemZZIT362jD8sihXJJtFF9+K0ZP5I737U0A5AznL
+	 wf1JE4sLwegfPTwZM4IP2OKVxcQO8nf7iBczGzSn8TlK4/zyuia3B5/CLoIs/zhhQfE1X
+	 lVCaG5D9Am/Xs5WAhhVfetUKroCvCw49SckxxWs0FBeDedqd/FijituPmNdljn/mHmMDi
+	 0rtOAO5PQsGeUoZGi73tWraBmUPgemonUEKB24zUReUFOMI2sx4T2LHUxTnUCuR/vRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmlTcrB6;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cbNOetnc;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CADB606A320
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 07:36:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CADB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C16606A69B
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 09:33:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C16606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YmlTcrB6
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5bcdae234ecso5464934e87.3
-        for <linux-input@vger.kernel.org>; Sun, 29 Nov 2026 23:36:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cbNOetnc
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so88108355e9.0
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 01:33:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796024178; x=1796628978; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2V2O1N4wzMCA78P81xyuPjuB8D1heMXbgHsRit/EXdw=;
-        b=YmlTcrB6Eq3Hm8eW8V1j83FyYZNOqEou0S3hfZnXPUUB213lfbNGZ6NZbVmZMlAwrl
-         dIOvTBUY99bZDHCfYkbc99k4x3G/3o9xu7q1ZvWRqgsNRO9PiZ46kQ+OMEFKqOqbVPUL
-         AcN4hvl4XSkhs2afrTPb2AeOH3PDFWITR1A60W8cvC8bMJS2/FhjQ+LsGYk9sc+6LN1r
-         2zWnMJusB8mdx0T/dIrDom3Zw8cOlU7GpMeTTThNaAV7twDYChHEjKWOanIfZIiinDqC
-         Bv+7WsR7+jOgzZcTjVe/ymAadMILCZWEaMTb9r8EGwDkibb8Tg/NYm/ni62RAtLVYvAV
-         A1VA==
+        d=baylibre.com; s=google; t=1796031222; x=1796636022; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qmk1CaPFM82kw6UQr/SM4MtKAlh07jh0sjQ343bSQV0=;
+        b=cbNOetncd2auqo09tA0f0FkxacsV4IF+/IV8AHq1TOD1sy8Q0r10BnUeYwbJPktzcB
+         X6ChX8FhDsx/eE/nZilByN8CqWHKCNa5sfknRPj8ouD06Plt1FPWbWTqNnqmU4O6GlMt
+         gsfs/TDrxFuOwAq/VQn0NaNr7svaH6P548DhlDuh8g6IA3AzoGLzn0mwdMx7EJzjachw
+         qt3rr4oNyv+btJ56DtregX/aTm1pLiyaY+TEiFiEV3/c5W1tsnvwBzJA3XAxzFg/tGUq
+         R4fzYc80eoZJnIGyoAuyY3FwCoO0DiwgIR0hOclrlSVl6L4bDLk1C2kcy85wo9GDhD4Z
+         fmaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796024178; x=1796628978;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2V2O1N4wzMCA78P81xyuPjuB8D1heMXbgHsRit/EXdw=;
-        b=qRCESt7CE5V0Ywcau3x7WL9MNo7d1REhNJ29dVRKDUeJ8d/4MV9Hrd5C0YZUAJ+lqd
-         xSh7nn2X+TMUGm1VLtQULOTCi/0DbjZmDs9kMyCqZqJ+WZLDYNa2WFiPoHcokq3XSLtr
-         RSBiuGUiPaDKj0TBlj4oCsQ5N9CAZmC6mkhq2djHjTxAbb+rfG+LMyajfSGEzUAmC0VR
-         L1CbibPJJGzDUOBeA5EgUT1mmcg65e2YlIqjQUpQ0UzzaU7/A7NKcOHdC4ukhDKlutwG
-         iS6RCTl0+woewtqMuuqUIu8vYmId3jWDSn0BfLSqka3/+ddnW0lqUbIi/fuAMyqtmNzp
-         EFIw==
-X-Gm-Message-State: APuU4Z9Db8YLlqw0gupqZKchinjuyXfxCYPnnOWrvwIOYH8t1qEEijBX
-	4S2wpqbpQyYeBGON8qhcgIgNEGYhmqXkYQZqety+4MPKBqUX4LmCYfOL
-X-Gm-Gg: AZFdTZckWxKPm3XPuaHkERe/7xHj6ZofhkRzp9+dx2D9Gbrb8G/6opd81Yhdz9jtlq3
-	NZGXVszCj0fKC9b0U/BVBptEOVp1rcHqTYdEcJNe0LIOuelVs2lh+rkCCEdsUsxlWK4HVuC6GCe
-	VqY4UN8ARgxr6MfYoXIhBKzgTeQ3eFkHIRBjtzDMTMh4OoCtPK4Fstl6i1D6iYYIIXRtkzkWulE
-	TUYhoF5235+bLTT4zCEilntWIi7MzrFEDtl+Zwd8cgBIsirUjjlBwMlyL3fo3uawUM2xipqMqRM
-	p2y2ZHlaaISiNCG/G+XkaSKgyggmf/cqZ8CluneWRWbYkCnER+9nNg4qZi3KUG1GEG2Xept7vPT
-	OTrZXzgGBRE/pSjkv/nl/z4UhDscRr9l82MuiGfx69p1YgsD8UYvE1GftJW+pSnyIklHjInhe56
-	3XRbiHJmgnoALw0zlqLHWXaYdon/bxbBiDX8ksegFzXVClDmcr+BSfkDDtLqxvMSs9pHSEnVVmi
-	nRglR1IY+YlJGdcsffHZ9t687if2xZ9GcPGNEaEqh+uph7GdIF9MWMrt7h0IBDN0agzWBcha2TA
-	x+aOB9aXdAdHiGoI0ZoIZi5QV2WnRYrF5zybXjqLjOdgaeyVIiIk/NQZyCdrVXEzmVkHHFf2FUP
-	5c3aOXw==
-X-Received: by 2002:a05:6512:31c3:b0:5c0:a57:2cc5 with SMTP id 2adb3069b0e04-5c1bc67e930mr8231547e87.3.1796024178378;
-        Sun, 29 Nov 2026 23:36:18 -0800 (PST)
-Received: from DESKTOP-H31NV6.corp.uxvtechnologies.com ([83.94.96.179])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd06432asm8447405e87.69.2026.11.29.23.36.17
+        d=1e100.net; s=20260707; t=1796031222; x=1796636022;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qmk1CaPFM82kw6UQr/SM4MtKAlh07jh0sjQ343bSQV0=;
+        b=Sn6aTnflqnFrv0nudKwdWIRAHkV9oKc44NwgdiQexhG25tTHJ6WzPCvi5ksmwC7foB
+         1XZG0iOjg8x3+3SLQgrQarIxoksDp9af5Uo6x6gOwE7/BMulU9eEANda3k7mED1S/OMJ
+         tbTaf4fXnJm/iLizMducDpXFTTeh6TNIgdZBVYhsqNeTqa5Ea2R0yqs4vdQVfet6vHol
+         Fi1MMTVVDP7oGtfoz4mkCAWlVDP5thJtZSnCNObGPmerf61eN7WgxDXnWN+Z+JRXyOQ6
+         yUlNeCf4xe0IlE1CX2nZxLjNty4ifPimjL53yYJO55diruEjmH6BdPcmhzv6QGr7e3ms
+         bRgw==
+X-Forwarded-Encrypted: i=1; AL+hErG1PV7pEfBLTJYCqhBjDn7UrJOwu3PboRIQLaq9c3MsVyUrIRBBMa3MBl9FYyamE0MO02PUFYtogjWr+g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8azEmhnaEjXHhHFt43ozLV5p24QomTn6xhgOUziFPaJfpZWyPs
+	9HyxxuT3mCKcO3fRpTUm6w+DIeA+uYBKiL+7FSyfybX6cipt9bVWnKRuyWCFxccV8kU=
+X-Gm-Gg: AZFdTZfu/aVla710ey+a5Z9z8gykkH2U9eqyle4XkewS/n1LU7KbrYPhFBVv9tsrHtG
+	FLxkw+3RpuXxcp5SC3XcZ1H/8Uqythy08TY76LqrEjmj0SPPwYK9ot/pY3j7vbUGzmglvXjGxOd
+	1jmKjFi2hvRCIkt+NHFEDaXN2UoQws+lDBbwtHHlGrTKOtyPfOG5QBUKvbzNJzyu6GSaBPbgItF
+	c2PRGAM4SBKPTm02rMmbm26y5MufxLZq10ZNh2qJ/oKYWeAjf3yOY4LTE5EE5Bi92Y5eD2/Uim5
+	7PO1G6VtLBeal5CCYp4S/7AVSKFnZl1OMYYm/BcNWPotUA9oghX+NIPMCUMYV6Q6KEvYGsaMon2
+	K6oIFpuD0G4wEZt/+X9EgL6A1PQTlmsmOLfO+9DeY++eP0rueeOHYK91RBwwbr3rt/r+KFmXwfC
+	BOJ6fPDo/xbDPl03yGtAO6nJh0Egx+jgiplw/46Zdg9ELKS8eP06MDV1I4yS2yrOWgP3W3xDy5e
+	sqrtQB5sdvPtXjOsauTgmF1H2YJCWi3FnBgD/mgvhuK6dTiU/iUOlkl/AUI4F1znVG+Fl8TRbuV
+	VE42sGDWoNFuMV0mgoS1ltrJIxl1wmMNPMKJK+lZI/FI+vJq7u63PHDVkcg2WeCyVHVrEN4CafD
+	4QqYEBbZGxtq41cwpxpcZ0tmnsaivh9j/+idk
+X-Received: by 2002:a05:600c:1389:b0:4bb:6519:477e with SMTP id 5b1f17b1804b1-4bb88813b35mr669690545e9.17.1796031222076;
+        Mon, 30 Nov 2026 01:33:42 -0800 (PST)
+Received: from localhost (p200300f65f125a08387e7f7fdd460e07.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:387e:7f7f:dd46:e07])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ab6bb989e3sm64820371f8f.52.2026.11.30.01.33.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 23:36:17 -0800 (PST)
-From: Sander Ventrup <sander.ventrup@gmail.com>
-X-Google-Original-From: Sander Ventrup <svp@uxvtechnologies.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sander Ventrup <svp@uxvtechnologies.com>
-Subject: [PATCH] HID: quirks: Add HID_QUIRK_MULTI_INPUT for UXV Technologies SROC X1
-Date: Mon, 30 Nov 2026 08:36:13 +0100
-Message-ID: <20261130073613.2706-1-svp@uxvtechnologies.com>
-X-Mailer: git-send-email 2.56.0.windows.4
+        Mon, 30 Nov 2026 01:33:41 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:33:40 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, David Collins <david.collins@oss.qualcomm.com>, 
+	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
+	Fenglin Wu <fenglin.wu@oss.qualcomm.com>, Casey Connolly <casey@connolly.tech>, 
+	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm
+ PMI8998 haptics driver
+Message-ID: <aw1BmxXL1y-JYj7X@monoceros>
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+ <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -97,47 +106,74 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6gqmpodsjyzi4grg"
+Content-Disposition: inline
+In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
 
-The UXV Technologies SROC X1 exposes both a touchscreen and an ambient
-light sensor on the same USB HID endpoint. Without HID_QUIRK_MULTI_INPUT,
-their report collections are merged into a single input device, preventing
-proper separation and handling of the touch and sensor interfaces.
 
-Add HID_QUIRK_MULTI_INPUT so each collection is registered independently.
+--6gqmpodsjyzi4grg
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm
+ PMI8998 haptics driver
+MIME-Version: 1.0
 
-Signed-off-by: Sander Ventrup <svp@uxvtechnologies.com>
----
- drivers/hid/hid-ids.h    | 3 +++
- drivers/hid/hid-quirks.c | 1 +
- 2 files changed, 4 insertions(+)
+On Mon, Nov 30, 2026 at 01:13:50AM +0100, David Heidelberg wrote:
+> +#include <linux/mod_devicetable.h>
+> [...]
+> +#include <linux/platform_device.h>
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index c40d818417a2..b97a4a54dbfe 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -1586,6 +1586,9 @@
- #define USB_DEVICE_ID_UNITEC_USB_TOUCH_0709	0x0709
- #define USB_DEVICE_ID_UNITEC_USB_TOUCH_0A19	0x0a19
- 
-+#define USB_VENDOR_ID_UXVTECHNOLOGIES	0x372c
-+#define USB_DEVICE_ID_UXVTECHNOLOGIES_SROC_X1	0x0113
-+
- #define USB_VENDOR_ID_VELLEMAN		0x10cf
- #define USB_DEVICE_ID_VELLEMAN_K8055_FIRST	0x5500
- #define USB_DEVICE_ID_VELLEMAN_K8055_LAST	0x5503
-diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-index 39e93b1383b1..301ad4895a9b 100644
---- a/drivers/hid/hid-quirks.c
-+++ b/drivers/hid/hid-quirks.c
-@@ -220,6 +220,7 @@ static const struct hid_device_id hid_quirks[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_UCLOGIC, USB_DEVICE_ID_UCLOGIC_TABLET_KNA5), HID_QUIRK_MULTI_INPUT },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_UCLOGIC, USB_DEVICE_ID_UCLOGIC_TABLET_TWA60), HID_QUIRK_MULTI_INPUT },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_UGTIZER, USB_DEVICE_ID_UGTIZER_TABLET_WP5540), HID_QUIRK_MULTI_INPUT },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_UXVTECHNOLOGIES, USB_DEVICE_ID_UXVTECHNOLOGIES_SROC_X1), HID_QUIRK_MULTI_INPUT },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_VRS, USB_DEVICE_ID_VRS_R295), HID_QUIRK_ALWAYS_POLL },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_WALTOP, USB_DEVICE_ID_WALTOP_MEDIA_TABLET_10_6_INCH), HID_QUIRK_MULTI_INPUT },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_WALTOP, USB_DEVICE_ID_WALTOP_MEDIA_TABLET_14_1_INCH), HID_QUIRK_MULTI_INPUT },
--- 
-2.56.0.windows.4
+<linux/platform_device.h> already provides of_device_id without the
+unneeded transitive includes that <linux/mod_devicetable.h> has. So
+please drop the latter to reduce build dependencies in your driver (and
+to not interfer with my quest to remove <linux/mod_devicetable.h>).
 
+> [...]
+> +static void pmi8998_haptics_shutdown(struct platform_device *pdev)
+> +{
+> +	struct pmi8998_haptics *haptics = platform_get_drvdata(pdev);
+> +
+> +	pmi8998_haptics_stop_all(haptics);
+> +}
+
+Is this really needed? If yes a comment describing why would be awesome.
+
+> [...]
+> +static struct platform_driver pmi8998_haptics_driver = {
+> +	.probe		= pmi8998_haptics_probe,
+> +	.shutdown	= pmi8998_haptics_shutdown,
+> +	.driver		= {
+> +		.name	= "qcom-pmi8998-haptics",
+> +		.pm	= pm_sleep_ptr(&pmi8998_haptics_pm_ops),
+> +		.of_match_table = pmi8998_haptics_match_table,
+
+I'm not a fan of aligning the = in such initializers, because it tends
+so be broken by later patches (or they have to touch more lines than
+necessary to reinstate the alignment). Sometimes the alignment is even
+broken from the start ...
+
+If you ask me, just use a single space before the =.
+
+> +	},
+> +};
+
+Best regards
+Uwe
+
+--6gqmpodsjyzi4grg
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNQvEACgkQj4D7WH0S
+/k4q9QgAtXTt/n345SjxFP7FNSYEFuRlMGc+BkBt8SCg0GvpUoAKj6sPgUpSrqBO
+aFhW7wKBaAbqxYonmb9i+0JjvpNTZ+DP0xjrWqxez9V0W85i2o489RCNf668wKQ5
+fknVMXNZK3K6JK8UFaM0xKdRS44BClOc/ewz+fsrgWtFUCseoKmYLTZuVMjxqyWL
+YQ2xKQDvLOzVHHtLTzoEb84fkj4bspslrSf84LPvlF7QuodvjWM1iAK3p9XCSTIt
+SEQ2CAqCdF95T5V2cR+eMfzNUHR435JMcWu3Yq6iYfsJDP0V7X4lhXZ39AIFo+Es
+BuSiaCCJ6TTKu804w8asiSrDWFUu+g==
+=VWAU
+-----END PGP SIGNATURE-----
+
+--6gqmpodsjyzi4grg--

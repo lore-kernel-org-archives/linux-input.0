@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795997653;
-	b=AddLr4C9TvcD68CB3Ut2rGNnaLJLGp56GEPvnm0qodF/vd61re12nzS+3IG7HebXGfGR
-	 c7hEdBYUP99PIFc2ri1OvI+pvrZLOU4RCEViJH6elf3vR6fpVuKwWRDMDWMvoj5B5ZuIE
-	 cUPL4kSERP30TH/41aB0pQPQzkC3so+PGIXiDw7Ey1LXDnT7Wv7ny1TJLLWlZmqmP5avk
-	 1i69OBkiGB6iwJdWT73h3xwbEmyaBLLDbeyiXMm14hbqYJ/lvvkn9lWuN2zog9Se6lEqN
-	 h5hFu2rFpgyotEFiHgT4mIBFTs25n/7w4BfcGx60D4mvuyC6sWzhw7bogPljdcDu0sQ==
+	t=1795997649;
+	b=H/bpZh1gSwToWpUOKYqqaGQ7Guq1g337QLeS7/7SwcJbwxTfoWQ5Il2GrPlTond268zq
+	 4WsKYiBKiKOhu2fBQP59ALH7pmqkSIoaTbhr2iN6LOZdnevE7GNA7jlbleq2/TOkG+FjO
+	 yYV0GcBoYlcCQya4PyCgyjSzULRbrDGSQ72QrMsewS8ywvD+EGste3DkZa2o5Qv1S9Tay
+	 Yn6u8G+MoltXLnejptIMiCV/tUN3NR4mTdpFJQEzM3Xrw7zST2bo6ssl17AXGWVwg02cj
+	 1wrs1j9A0qfzftdWTaNEY4P+IZGut+TTIp+bf3qqyZNs9cy9GknHB2qb12hJ5vo/kIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997653;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=W6kVIOvcQCKIxPeV++baondL3ZcyOOuBwYRwaz1Fj40=;
-	b=RpPsdUbIasz8I/e47uEw89wG4UmOBHPC8qonrQ/Z4igPTPBGoQu0qb86XR48n74VV1Od
-	 k9WburaZbjm9HRgAe4N9aw8WmyQ85mL8cGL4eSNoCIy9iWWYsdrQNJvIJQOsjpL7fVX7I
-	 VBtECs4Z1JKwJvquWdEoDjeDqnHJWmgzBZEgFjogkjor30Yd5XjAzfPMv2ivraXzJaXu9
-	 ZHeGwMe0mmEUJH615sZOZTjJxh2x6QGBWX+S3M3aOeZmJPXV09XaeJ/3s8QCUpRXZupTv
-	 KswdpQdXmsCsYDh3aHwic9mG03R077cnDlFcdX//+UwLKCNILWPcYkdSsTH1clXouuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997649;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=s+9Na8WDLoIQ4RZjOx1L6fmbvtPYZC1NN4QuH1QUgLo=;
+	b=1YfkvBU2ApM50CmzfRtWEMxeJT9UX79wGz61RYyLERoiUYnahKvQU/hEIahTpSZeTyxr
+	 JQiqbomyh9iqxQtoftpNP/AgVseI4rtvnqANDXNk/3EPo6VBHo3oxmlTyT6wvD486WPMJ
+	 FLm1UwpUjo4iv9LuEh5+ac0kCC4aQQkPs6IZweFK8Lihc1UlO6O5Vczud1MzMaHnoUy2B
+	 DzLwioErBIjUytPpiEj9r7FY3r6dSO/hoMkTf2mpI+uoIjlfRaLKJOer+JnZzDQlI4kEU
+	 H1DW8OdZxr9hKLGMXgKlryySd96v3pK6NHVW7Vcvh7kD3iVl9Qkmw3MuztaQfdLtvWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kK5e8OTo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjc7IDWl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FD4606A333;
-	Mon, 30 Nov 2026 00:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A9F606A327;
+	Mon, 30 Nov 2026 00:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kK5e8OTo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjc7IDWl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795997652;
-	b=wo36EuILHZ5u5BcVLmm4oers4rX2Jxv39HJc3nk00xf9P92iajhKoUCPjMxf5AmUqlJo
-	 RXVRfZW3XKTJC+jLRZhTZd/S0iBvgp/nIr2Hy65xBhxLUgjPWey0UVPO6dqe7NVPSLipw
-	 w+vhv0erPVIZGxA0o7OeNEOLnVdexm/Mh6wybG5nxWCPrUSorVMX2DUpu2VhJCsokrbMg
-	 cYMDTM0p42VGnGgtsn4cWn/f35dQ36fSBv/tjJ9YO95mW6X5QLZ/RacnyGduD0G1FCyl1
-	 aBb8lU/vdcCPobSwvuF4SuZRRnHxuhagdV/7kd2IkxbdOQI6sMgPky2dIcZuklK+7Eg==
+	t=1795997649;
+	b=IpkpsM2ZYpkGDMHMsM8sZA48nNhS/UBES4ZUin8kJBff3/RndiqQkieL76/UWQonaZ8n
+	 weOepBGFiFoT3XjhXVQJocy6F0Q9PFMCJJ757xr4Id+io3mDwIwdhTwUO0Kgb1luxt+In
+	 pWaj4a3E44/E6hzJ3khiIMxXs1qGZnhkjHrIjYOtNVpraYWEkC1OsuxvHQktyyUdWbhuw
+	 BQQ9XaWtXn409HkKfI5YDd+KcjbLAIZ06qe7lCD41r3/dCY4CrlL3jTlU/xfWj+UvIyFT
+	 YJnj3/wXJEnS9uFIntBjYreZULvnuYN+JITqsD0AjSEzwg1lF97Zm0nAh0FTsbyPnng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795997652;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=W6kVIOvcQCKIxPeV++baondL3ZcyOOuBwYRwaz1Fj40=;
-	b=hlWPcveV28TuDSsBOzM+08+A7MaVdCDrBnUf1zgAnS+OmbRbCU4f4/X2oBAiy0L/ZCLJ
-	 CJOZxZz5FMVGiX5raPwSaCaMkgvG6D7NADCetx8Qqx+MkXeVMtf1/5edS15RXqF+ePdvb
-	 uu18VVm4KBjXPQF3xWAabXvvc6/sT6ZSE2A0Ogn0Q46eJPB0jqYoXQc85B2KbifRTyZDc
-	 gIPCOcd+TC/Z5hFvOvLhr4bUlgEZqfgZPj4aukdFibDufjVmo7nUoNnpAxokNGDvfDSKE
-	 n4LCYrkx8GB6FoONckQuWL+3VO9SUFv3iwOIdRgKYh60cLTL/PAuGKdUqIrOhzb7ULw==
+	c=relaxed/relaxed; t=1795997649;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=s+9Na8WDLoIQ4RZjOx1L6fmbvtPYZC1NN4QuH1QUgLo=;
+	b=Q7bkMqh2UMIirPbPPo3EjPGqoV3NI9NM7Xn4YFgcHVP25JJ2E5/yMhGE0bCnUUWA0Ivf
+	 ISE5AD/NOaS2lsQVjIvRKVTqquFdnUlyZC9BVV9Siypjgy/VTYNumjrQAroSNx6LjD23V
+	 ScGyXnSPSxjChpRP91iK5GiYj+rP9zPBWSKZfATPoCVcuuRlOYOcwYklWf1BAvD/5Oji2
+	 KyN6CDnweNOrgXUdoW3cP5njE11gnqGARZnDefktd+XmlkjeDguR3/DkS6Ne6KmSvEn4L
+	 8pXPutccdk5mnrrXhUlIH/0dXlqSaumsIkvhDUWHtLaGJEkeeMFm5KC4jgQaiXw+kqA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E72E41F0089C;
-	Mon, 30 Nov 2026 00:13:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 139E51F00919;
+	Mon, 30 Nov 2026 00:14:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997652;
-	bh=W6kVIOvcQCKIxPeV++baondL3ZcyOOuBwYRwaz1Fj40=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=kK5e8OTo/uzIPIUp+YFmfyJKM2Hlnf49HOapLCh3rqZuSTghRHLX6uyzjtlTJJRAk
-	 SgCW13GAiH5K9euBVoM6po3lNJIg/8GsC360+Wv0u+iTvp4L+n0v5ToFUdStqK7EpW
-	 tlSdLpm7z1hD+du3QcfbQ5ybezzOsBmNFIXBegQjtzWRITXWwHEfbqEGRMhhwyCPKI
-	 aY61GfzVA3n4NPBLlE1I0G6/vkL9ZlqI7sxENJo4LZZge3KOczQaSsf1FgqdiU4gvS
-	 VFRUilyZUV4KAfsq9y97BHcoiz7RYVFzNK3Ht4Iyy+tIaTu1uqoP+NR+lhibzJUomR
-	 v8DsjotdGT1Yw==
+	s=k20260515; t=1795997649;
+	bh=s+9Na8WDLoIQ4RZjOx1L6fmbvtPYZC1NN4QuH1QUgLo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hjc7IDWl99b8jOb1G2tYNzGDad2p2dMX5grhlq4F2Z/9SLF8S6rVMWc5SehWEiYl+
+	 vVXm72INC+/H0QOJ7e48QBFBxK22rWXUa6T7o7PCudm7M/RcKIvTEOXhCeqNrRk6Y6
+	 vv10QrUkpMsPqdR1lCT9Rd97YT+bqheumTTjfcPoN4ilF/BiQTWJkja34tsyJqesFh
+	 Bdk+fCROnqxHeph8RQnpc9JnqvIuHiwRbY2bRTK5cBgu7YRblvV0YU2WLpzQi+kDyb
+	 qFMBsijwmNSmHaXlpR3dvK1uBzXwXR2xLBWGbR9J5TRdk8ZgK5aUIQDqn+rr9twfTL
+	 nU8hADlvmdU2w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4A7F14E5F6;
+	by lkml.kernel.org (Postfix) with ESMTP id 971864E5FA;
 	Mon, 30 Nov 2026 00:13:59 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Subject: [PATCH v8 0/9] input: Add support for the Qualcomm PMI8998 and
- PM660 haptics
-Date: Mon, 30 Nov 2026 01:13:47 +0100
-Message-Id: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+Date: Mon, 30 Nov 2026 01:13:49 +0100
+Subject: [PATCH v8 2/9] dt-bindings: mfd: qcom,spmi-pmic: Allow the PMI8998
+ haptics child node
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1gZSKTLjVcSFTWNNQZ1OrAji3
- R11+Rb/b2ASVQyqbIMoi5pOY4LLM+C+HT+C+k6GgoqSPHn88TRgGNR577Bvw6xsyM+S3UOIOiF
- IaYjS6Xpt6+a2/V9f4fl8wb4fOokrTXgAAAA=
-X-Change-ID: 20260909-qcom-pmi8998-haptics-c46c81e00fe0
+Message-Id: <20261130-qcom-pmi8998-haptics-v8-2-a64ecd72d3bb@ixit.cz>
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
@@ -105,104 +102,67 @@ Cc: David Collins <david.collins@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
  phone-devel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4107; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1348; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=lv0lO7pekkHUZy//la+EDrE0+XQEo/37HQpQiDD8ywc=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDL/ETQd0yKGaBM9CbzujKVlpMIMY1XHt/jq7q
- cbTZNLxXGSJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCawy/xAAKCRBgAj/E00kg
- ctNpEACJXSLw0xSNvB6deRU7cJNrqZdgSofrbjcrKr37DUoEmNeYQtx+Ql7vdidv03Wo9w92vrT
- U7jEh/sGZCmrKB9OXFeq/iCvfSfnLpkXCIqD+tJ9um8JUh8969i9kSP/Drv0T8X4ABQtd4A/Gfo
- FJlLPNDuD9APFWLXOafJ4pEaFyVh+ujv+JtaoFO+HBd1UPTbRA1VCpdighjlZnrpodtv5BPIX6E
- xUQJZzDexaMt22TMESagfbQRLGRq0mDVpeus4jXvady4Vr4xosMXBlO9m6nh5DyiQQks1wmHT17
- 7PMw64u7Y7fHUhGSXVAl9PIyo8bNLvtZ46K8Gg4VKzRnhEFyX36O4BozEiaZlWxgVg9NYGRazBk
- UKENonGbQaCEUe0pBYjomkDTQT7kDEEBUvTsgot914/pMAV0TzZpwRfL1yuktWneCIgWuhQZq9b
- VDyOKjtQhGRIoirZDiFJMcu1cK1/42wNbNEHDnUqFLNkWYX/SEKF1TWRyxMn3EzTsmJ7b5Cr7Sx
- 313Z3+mnv9VTLdN7oNC84/d3C0NlIwT1Grk9rV0yFGugCh/+3YSxHMvMXwOESCVtn2kobw2sAU0
- N0zm2L38DeCgZH6TcB1UaQZ6GysOHrZaljPi6Kvu0KBJzSdKe1Q7CjxZylA+un7KMJHCoknlleA
- tASZmficbVHpZwA==
+ bh=iHpDHn7lPwampnx4gsZVhykCCDefIKrxqc/WqJwAP6M=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDL/FvbfO41rH/dmsLzX933Ky3OwFqi5haTOJB
+ 5unpaphvg+JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCawy/xQAKCRBgAj/E00kg
+ cpTiD/0dr2YKcrfXioP8i8ozojsQcDJjRxW0LBNzFMaMdR/8crg7B14AZjybyoBisFs3ZsfHo7m
+ 8jujIJOccVNqg/VK/3yw7qkcl6/9XggjVSE3JE2GJ6d4l/0N3SaV2rMAc28QyQ9i95Ktnu//USP
+ EhOAAtA4h0aPdacphte+p6hLs3WVoVrY6jg+pxxFqwaubPL6kVsFC9H1EP98PEDuGFEg+vgrorM
+ XlWKGj47H1HT3GrPoaV7bzdrhQN1GZzjnEl0N5aUBC8lzdaHyQLZlrxS39MNUvFSR6x0EbP/3O/
+ zwZMISma+ZWl0H8J1/vyw7izQ2VWlc3Bgw5RfD3G/d7lGCZGX3Eus/CgqajymjoLlQIfzhqt3s9
+ lba7q/uZDuMDFsWVkNNFqLnbQuO0QmSJU7StOg8bY4950t3YXxfUxpq/J3g05GvmT8vPdC22mAk
+ O6bt3rUErBqL5V0jaIpTGdeuh97VyUnto5z3Y+zOZK9rDiTGDeX7mG68RgB3FxFFQOvCN6GlHYX
+ uZSi+lhW0zrCfQlf36GSpenv7xHD1wS0QWHtF5yGbemOmHuhoc+12tUWZSAgLY+RuvKY7YBRdxC
+ TRXvczUt+x6ofib+aaZIjJaAgIOnRlaIZN1xrLE80dQUjcej9GqzdkqVVZV7mNR83f9mW4zQ1/N
+ OCVTTKIEvkKjrsQ==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
 X-Original-From: David Heidelberg <david@ixit.cz>
 Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-The series adds a driver for the haptics module found in the Qualcomm
-PMI8998 and PM660 PMICs, used together with SDM845 and SDM660 in phones
-such as the OnePlus 6 and 6T, Xiaomi Poco F1, SHIFT6mq and Xiaomi Redmi
-Note 7, and enables it on those boards.
+From: David Heidelberg <david@ixit.cz>
 
-The driver supports both linear resonant actuators (LRA) and eccentric
-rotating mass (ERM) motors via the input force-feedback framework,
-allowing userspace to upload and play FF_RUMBLE, FF_CONSTANT and
-FF_PERIODIC (FF_SINE and FF_CUSTOM) effects and modulate drive strength
-via FF_GAIN. Rumble, constant and sine effects use the board's
-configured play mode (direct or buffer), with the drive voltage scaling
-the amplitude of the waveform. A custom effect carries up to eight
-samples, matching the module's 8-sample waveform buffer, and is played
-in buffer mode.
+The haptics child node currently validates only against the
+qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
+which describes the older haptics module in PMI8998 with a different
+register layout.
 
-For LRA actuators, the haptics module measures the resonance while it is
-driven. The measured drive period is read back from the hardware and
-used to track resonance drift caused by temperature and actuator aging.
-
-The actuator type, play mode, waveform shape, brake pattern, waveform
-and sample repeat counts, sample play rate and auto-resonance detection
-options are configured from the device tree, matching the vendor driver.
-
-This is not the hardware handled by the qcom-spmi-haptics driver for
-PMIH0108 [1]. That one drives the HAP530_HV module of PMIH0108, which has
-separate CFG and PTN register blocks, an 8 KB PCM FIFO and a 50 mV VMAX
-step. PMI8998 and PM660 have a single register block at 0xc000, an
-8-sample waveform buffer, a 116 mV VMAX step and a different
-auto-resonance and fault interface; several register offsets even collide
-with different meanings. Fenglin Wu confirmed that the new driver is not
-meant to cover it [2], so the compatible strings qcom,pmi8998-haptics and
-qcom,pm660-haptics are used on their own, without a qcom,spmi-haptics
-fallback, and the qcom,spmi-pmic schema is taught to accept either
-haptics binding.
-
-This continues Casey Connolly's v7 series from 2022.
-
-[1] https://lore.kernel.org/linux-input/20260828-qcom-spmi-haptics-v7-0-0367b3ac2e1e@oss.qualcomm.com/
-[2] https://lore.kernel.org/linux-input/7dc6b68a-db8d-490a-89aa-596d70d2638c@oss.qualcomm.com/
-
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
-Changes in v8:
-- Complete rework, no longer memory-less, supports multiple modes, ERM support, etc.
-- Link to v7: https://lore.kernel.org/all/20221015172915.1436236-1-caleb@connolly.tech/
+ Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-David Heidelberg (9):
-      dt-bindings: input: Add Qualcomm PMI8998 / PM660 haptics
-      dt-bindings: mfd: qcom,spmi-pmic: Allow the PMI8998 haptics child node
-      Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 haptics driver
-      arm64: dts: qcom: pmi8998: Add haptics node
-      arm64: dts: qcom: sdm845-oneplus: Enable haptics
-      arm64: dts: qcom: sdm845-xiaomi-beryllium: Enable haptics
-      arm64: dts: qcom: sdm845-shift-axolotl: Enable haptics
-      arm64: dts: qcom: pm660: Add haptics node
-      arm64: dts: qcom: sdm660-xiaomi-lavender: Enable haptics
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+index 7a889d8883835..3ed0e69e43ad2 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+@@ -166,17 +166,19 @@ patternProperties:
+       - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
+ 
+   "gpio@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
+ 
+   "^haptics@[0-9a-f]+$":
+     type: object
+-    $ref: /schemas/input/qcom,spmi-haptics.yaml#
++    oneOf:
++      - $ref: /schemas/input/qcom,pmi8998-haptics.yaml#
++      - $ref: /schemas/input/qcom,spmi-haptics.yaml#
+ 
+   "^led-controller@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/leds/qcom,spmi-flash-led.yaml#
+ 
+   "^nvram@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/nvmem/qcom,spmi-sdam.yaml#
 
- .../bindings/input/qcom,pmi8998-haptics.yaml       |  256 +++
- .../devicetree/bindings/mfd/qcom,spmi-pmic.yaml    |    4 +-
- MAINTAINERS                                        |    9 +
- arch/arm64/boot/dts/qcom/pm660.dtsi                |   11 +
- arch/arm64/boot/dts/qcom/pmi8998.dtsi              |   11 +
- .../arm64/boot/dts/qcom/sdm660-xiaomi-lavender.dts |   11 +
- .../arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi |   16 +
- arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts  |   13 +
- .../dts/qcom/sdm845-xiaomi-beryllium-common.dtsi   |   13 +
- drivers/input/misc/Kconfig                         |   13 +
- drivers/input/misc/Makefile                        |    1 +
- drivers/input/misc/qcom-pmi8998-haptics.c          | 2025 ++++++++++++++++++++
- include/dt-bindings/input/qcom,haptics.h           |   46 +
- 13 files changed, 2428 insertions(+), 1 deletion(-)
----
-base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-change-id: 20260909-qcom-pmi8998-haptics-c46c81e00fe0
-
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
+-- 
+2.55.0
 
 

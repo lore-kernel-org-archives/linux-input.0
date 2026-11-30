@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043247;
-	b=Mhh46NT+qPEjsZ4/dmkq6KXo6jdfphaAYBhQNwyCdCrfyXMxw3q+595YzZdLoSGX2EpU
-	 +IbDRyMo5UaylUThrpjsJwdjK65l2lGQ9uQlkHdYtXBAvcSfl/Gyz2vGc5eqwU14ksbMY
-	 9Eh1J3kw/QUnQSTvgohniKwOJKjg9mIdCgI4tcGEBbE7OfV/6WFc7/pfQShVe+aDACTk8
-	 e0uocC95oqb27AXGlwccd6R90P4FtwATY2sRXT4RgEcxZDzbJYVScRXb45f2GSPxRmmqx
-	 6kxI+RN/gpoTeXaUKcAS0onW7x70JsRNwEJTLDa5uODLy+BSRiBBtBTNx/y24bFMrgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Ux7ZukA0HH5t1Ewfzhh5TuzuRpABiodbzpIwF+nFzZc=;
-	b=wT9sxY9WAaDPqvlcydt8AZEouVlCCBmVFnvohAvlHToocThRknuPhwKT2DijxNpH9Dah
-	 Dj62TjUkZCAYIOEpYsWYeWG5CZGbr9NSruvnIeLsdMObgdeQdmaePkGilrz+iQaQkCSaa
-	 w9CzSNLGRumZDocfbh45hGH4RA6nIquhcJnxgk6PjUwH8iEHu6gNWZhKEYgBizrfl+38U
-	 eTjRf3ogTOgyNIjbLa4pUiY5NV+x02+TI6mOQjsXqjviHyJKC/B4rlXPvX7hP9Odr7H2s
-	 6S6KLVIqhYmUk6c4QT1g1A912klzZIdkoZ1R/ESvjsAiXbvVdX1gDD855mJINEG0JeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thegoodpenguin.co.uk;
-	spf=pass smtp.mailfrom=thegoodpenguin.co.uk;
-	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NQPuurXz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796044060;
+	b=JzB6+vhH7AP8Ha2tn81sp778epmQbIYAdSZ0kQflruSwbHm9pD645J4zZmBv62Lfq4uq
+	 L/v3Y30w69O9FQNfXTsLvmCJEGFag55LLG1EOt6Vc0Xj4JWqAVPFhmq+hLSaFY2LjK2ni
+	 h3hElM+xCCOBrwfAzVED6i1b4hVI/JY+gtWjCUCAxgamTOY16MaZmjA9XnNs3DV3z4t2r
+	 87FKePMxMRdoKCir369elyKOq+LxaAgAwAPQMLJqOquhVN2OG4drD5nFcdSwQxVl4jpUw
+	 Ugf49Im+okau9zCMk7FGmNRnFLJhcBrQJ0hhEcsoDVwj5HrSTEXbQwtW9UaAm5Oa8Vw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044060;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:User-Agent:
+	 MIME-Version;
+	bh=zCgPoes1PFws0lesVSvpoV1dc84mOwlaghDlNFz44vE=;
+	b=mktRODXxwJjXoL++0X5hA50OdQXfJpq/u20GiYVIn6Ga8RlR5vY1ojLwMXT3H5rJwC6I
+	 1LbLgmJ9s7gMalx8OyGrEEnG/ihyq51Fr17EJwU42JHg2WHp1TJNBMoeY3hl8yiFmasAg
+	 Kp6ayXk0gGb2pHxjbc2wXR7s7FJrWo1dRR2cAMAt8sxxhuHPMYVxPklP0liMgTBNJ8/4j
+	 7gkzJzgYXiiZcHgf8n7oKEwyimxE/hrleMJBPY1XIzkuPvXHS7CsoYOXMALYAeyM76K4q
+	 UUoR+oOZa3BRvQvJJaXGEOvTE9Catphs8NSPiz8sngRFPdUJB4Lnz2Iw9F12kNNDoow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="CKraZnX/";
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADE4606A325
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 12:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADE4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thegoodpenguin.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3432F606A320;
+	Mon, 30 Nov 2026 13:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3432F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NQPuurXz
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921342fae7eso107621706d6.3
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 04:54:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796043246; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E39flo9o+x1rX8CFzTgAZ7WpiQq3bMeGCdUtrcwkriKdHlOFfRPZwaznlp70/vbPWQ
-         somtyUvoF/VlOHYq2uKMmSQWyFiCZVCmHxTsqzJxG+w/OfhvahsGrIoZlIHVmFyt6Q7X
-         iJCk0+tQRvMCF5CednHEkxOPO7Lfuv3nHaaW1jtYwADiYsGXt0Jwyn8VBZxU0594HzNp
-         pMYN3bivfrFkzjPPJXZS+MCyVdOQTzaSNmtbbndR/h2ak26dlgcSirLNyIxOrsurfOiu
-         EsUosC0wQA4b/Rph/SgYAmWocMcw63eP9Nnr6V4olDUQ9ZjT6vAjmWT36JtMAcPdsxE4
-         7obg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Ux7ZukA0HH5t1Ewfzhh5TuzuRpABiodbzpIwF+nFzZc=;
-        fh=MmJf5bq2qCr2yBfPGHE9kTt/lubglXpXkDfwgyprz+Y=;
-        b=NhjWSbIwFGzCpU5zinCdJxxpP4+iWNMGFcOqKd3u8MQBCicH233JcqNq0eSY4vOl1p
-         At0rCohjCWthgucstOvkCr3BUDUcLGBN1ywQW+VwdARnJYdCosaxhYui6IIY5Q+9lmJp
-         ul/GF4ZFPFexsPGbXL0li6F8whrAtXPBVFszCvQNbck2il02utgvm7aGJMDn4/2ZwRPY
-         MvDUdssTmxd63BV8Cs3JBfI2pUCorxV5aLsHEwx8HWyLF/uwE5Jos7HSv2Egcs8vCSYp
-         8XuCGU+IxKarIY92j97sTrEPfKjloUrv2VAjkxPPucwKnTFmqVqEzkz9dC2+k/t0xHjE
-         JPfA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CKraZnX/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796043246; x=1796648046; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ux7ZukA0HH5t1Ewfzhh5TuzuRpABiodbzpIwF+nFzZc=;
-        b=NQPuurXz3mWTd+qGP6RrnUw3V8AdhyyGAYcq0SoLhSxeQBKBz6d7+ezETob9xYEtkL
-         J9V03QfYzr6b6HAo7Q29/ZE1hy/Qkt+NbKQwJh/YBk+z4BpB9a03PvbOA1NF81sQzz1z
-         7l4TAleIsZ1zHHIJfbHq0KCzGGNC3WYOWQgmd1+hj25960YoD46esMtz6YUBPZeQn6Fj
-         yud18dZ7H47fFPaw08v5WI+rzcjlfSH/0b4rQQO2RO+N3mTBrsfAZjB5eMhwO6y0rCFa
-         PmDemRhkrMxvvYlYlR5QYHIEks9tdhJX5On1oCy1mhnvyPgLD18iXEoZemBTr4RY9EGF
-         uPiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043246; x=1796648046;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ux7ZukA0HH5t1Ewfzhh5TuzuRpABiodbzpIwF+nFzZc=;
-        b=nKbXk6qu5BzkBbm/lBmG6im6hfIA9A2jzV6WVkLxr7RzaXL3YJQWuYLQPPxySj6LTs
-         +dCZa7vDBJ+mJ0wk8nx31m+dcU1cWDoLePnQ8FhMlMkaH6XGmaA+ra+tCHhtkuaM8EM2
-         wnx+uHtbUDwi3gr9/YTRejLpaNpEfA3Ho0mYlSrCtCpB22EctngTB4myxDE8Hz7nZjm7
-         0QCRdG3YvVzoWRAWWOFiSUb+MIW/65jaeICQ1HiHxAoZKl9S9T40j0C2VewR47c3G1aN
-         y23KLZ1o31VrNKpZDgc/fn+lo5w8VRby6BSdcuq2X5TMJsLIQuVWsuebPZxkAinQ1ap0
-         1Kiw==
-X-Forwarded-Encrypted: i=1; AL+hErGA77pbua5hH6K/xWV3EFfMRclbcn+9UDHoKZPf3yF290Y1zppcv2sO1PqulhGSgO8O5MRB1JlfR9zhtQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tDNItFCq/HcN8vby2AWmG2boRkE3NtMoxmES30Nq1Y78HIC2O
-	sxmM/8xMqA6OCn4Ozq/nZZIKpcWxtCplHpKmKXQNjAz3ni3FZ7TLus6/9F8a8K5V3f2HyZ27mSH
-	hxasC7tf/DVURO062DZcyjD3VmcX7kqSEQ+E54PBWWg==
-X-Gm-Gg: AZFdTZeqBJiqZZpeZU17nqQ+JdSO6nli+dJ8ebQvYiN20KB3bLxYqQ4lM7hseu8zyU/
-	/0Q77QRN7WdTGQK7fzd4mFGoM+uMTp6cyLGlBlmiqlCpS+i9uPgbDCtmu+Vzi6Ed4UwnMsK2Vb8
-	KJ6X4nyJj6jdtV3eLWAW4pVyrGQbb1CO/A9EjDYPGtQ0QJvIzQLn73Jbn2u7/WNJZd4mI9gB/gT
-	isXZjW9G5q6Y6mulwmBrubG4khxAWnWNFmnZwDhPYjT4n+T+V1Jn3JG9DFsRbx5+kcdnAKZ4T4p
-	01LLGY5FyB1x6cSkcWsIEYw9Y648NCHvdqnrewKDXY/RP5bpO8ttqyrTcrxAzWXJEnpl4457xV3
-	jKAvGdIcvVkMg6uGAZIACdwlCS/uFsnPqmq9rl91Qd8jOCIJHopEStnHZzcM4+b/dcLxjxaYNuR
-	RMudbm162faSdoj4UmKBW7MKnX5MNlj6M=
-X-Received: by 2002:a05:6214:529b:b0:921:6536:79cf with SMTP id
- 6a1803df08f44-92165367aadmr390627056d6.5.1796043246072; Mon, 30 Nov 2026
- 04:54:06 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796044059; x=1827580059;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:mime-version;
+  bh=zCgPoes1PFws0lesVSvpoV1dc84mOwlaghDlNFz44vE=;
+  b=CKraZnX/X+lcXN8B+lfdtCH7n8UK1lygBCR/ngXENUoUjZoPrFKaBchZ
+   XErFURSxm4JHLgZpdigwFEBqvCVxbk7+CTSdAnEBvZBWPrTAG7924ZVER
+   nxus2EHejbXbAWVUiBJoLN7oD293onARycmmS5sdJRiXODQs+v7gWO4Hp
+   2Sxg5lZMCnWsp7yaugkK3UA/PsMZlealMqFPqLNOY3zGEf3Nb3EATcKQj
+   7pz9UyJKXqObeOE8Z9Koecxgvw3VtRl6J435D790XkqxXPykFwaKbaIIk
+   5VIBdLWulhEZiOWmKOLv+vFnbDk/z3W6JuQaHpZFgm/Z8w//JN3krGKTZ
+   A==;
+X-CSE-ConnectionGUID: oNWXlVz6TEm9FJ4vczSQ2Q==
+X-CSE-MsgGUID: OujXBEdfS5ijSI0FZKLjVQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4934479"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208,223";a="4934479"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:07:39 -0800
+X-CSE-ConnectionGUID: 4xH5/cL5Rbi/CVgFNoGH/g==
+X-CSE-MsgGUID: 2CUNaL8YSS6vkfFaalEsJA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208,223";a="13532785"
+Received: from spandruv-desk1.amr.corp.intel.com (HELO [10.124.221.124]) ([10.124.221.124])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:07:38 -0800
+Message-ID: <62dfb2d336378b0df89799e6c944ba4728a2b37c.camel@linux.intel.com>
+Subject: Re: iio: hid-sensor-trigger: unclamped
+ msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony
+ 04F2:B872 secondary proximity sensor
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: Shan Rizvi <shan@rizvi.nu>, Jonathan Cameron <jic23@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
+Date: Mon, 30 Nov 2026 05:07:36 -0800
+In-Reply-To: <179597990855.41.2142056846322501706@rizvi.nu>
+References: <179591783777.39.15448655394533903125@rizvi.nu>
+	 <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com>
+	 <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com>
+	 <179597990855.41.2142056846322501706@rizvi.nu>
+Content-Type: multipart/mixed; boundary="=-bljIut7Xd1sG27Qv5s7A"
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,26 +86,131 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795589119.git.u.kleine-koenig@baylibre.com>
- <CAA6zWZLp998F363tRSwJ1VuS6djfnGqPDDWjXC3o=JvYkCuOAQ@mail.gmail.com> <87ba5a17-5007-4d41-8cea-76328e789537@roeck-us.net>
-In-Reply-To: <87ba5a17-5007-4d41-8cea-76328e789537@roeck-us.net>
-From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Mon, 30 Nov 2026 12:53:54 +0000
-X-Gm-Features: Aa3M54qqzIm437Ta-hKoLXIHNxQtflOma7pcgafka0hawEijxChmaU1yDcfK9mg
-Message-ID: <CAA6zWZ+U=PxsttDLjcz3Be8jnzV3MSXgQowUYxsbhvitUjuF0Q@mail.gmail.com>
-Subject: Re: [PATCH v1 0/9] HID: Make driver_data in hid_device_id a union
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-	Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Aleksa Savic <savicaleksa83@gmail.com>, linux-kernel@vger.kernel.org, 
-	Ping Cheng <ping.cheng@wacom.com>, Jason Gerecke <jason.gerecke@wacom.com>, 
-	linux-hwmon@vger.kernel.org, "Christian A. Ehrhardt" <lk@c--e.de>
-Content-Type: text/plain; charset="UTF-8"
 
-> On as side note, unless I am missing something, it seems to me that
-> both series above might miss drivers/hid/hid-steelseries-arctis.c,
-> though possibly I misunderstand the code.
-I have looked at the dates, so the series were created before this
-module existed in its own C file.
+--=-bljIut7Xd1sG27Qv5s7A
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Sun, 2026-11-29 at 14:18 -0500, Shan Rizvi wrote:
+> On Sun, 2026-11-29 at 09:54 -0800, Srinivas Pandruvada wrote:
+> > This may be better. Try the attached:
+>=20
+> That works very cleanly on the HP 8EA2 laptop!
+>=20
+
+I think I want to fix by setting report interval rather than ignoring
+that sensor. Try the attached.
+
+Thanks,
+Srinivas
+
+> With invalid_sensor.diff applied to hid-sensor-iio-common:
+> - HID-SENSOR-200011.6.auto (0.000100 Hz) is cleanly rejected at probe
+> =C2=A0 time before any iio:device is registered:
+>=20
+> =C2=A0=C2=A0=C2=A0 hid-sensor-hub 0003:04F2:B872.0001: Invalid sampling i=
+nterval,
+> will cause task hangs
+> =C2=A0=C2=A0=C2=A0 hid_sensor_prox HID-SENSOR-200011.6.auto: failed to se=
+tup common
+> attributes
+> =C2=A0=C2=A0=C2=A0 hid_sensor_prox HID-SENSOR-200011.6.auto: probe with d=
+river
+> hid_sensor_prox failed with error -22
+>=20
+> - The four real sensors (HID-SENSOR-200011.3.auto 10 Hz prox,
+> =C2=A0 HID-SENSOR-200041.4.auto ALS, HID-SENSOR-200073.9.auto accel_3d,
+> =C2=A0 HID-SENSOR-200076.10.auto gyro_3d) all probe and read normally,
+> with
+> =C2=A0 no runtime PM underflows and clean module unload/reload.
+>=20
+> Tested-by: Shan Rizvi <shan@rizvi.nu>
+>=20
+> Three minor review notes for the formal patch:
+> 1. value is s32 (hid-sensor-attributes.c:516), so casting
+> =C2=A0=C2=A0 (u64)value * 2 >=3D max_sleep_ms avoids signed 32-bit overfl=
+ow for
+> =C2=A0=C2=A0 descriptors with large 32-bit Report Intervals (REPORT_ID 17=
+ here
+> =C2=A0=C2=A0 declares max=3D2147483647).
+> 2. Applying the same upper-bound check in
+> =C2=A0=C2=A0 hid_sensor_write_samp_freq_value() (and checking poll_value =
+> 0 in
+> =C2=A0=C2=A0 hid-sensor-trigger.c:_hid_sensor_power_state()) would also p=
+revent
+> =C2=A0=C2=A0 userspace from configuring a hang-inducing sampling frequenc=
+y
+> after
+> =C2=A0=C2=A0 probe or passing a negative error to msleep_interruptible().
+> 3. Minor whitespace nit: "value =3D\thid_sensor_read_poll_value(st);"
+> has
+> =C2=A0=C2=A0 a tab after '=3D'.
+>=20
+> Thanks again for the fast turnaround!
+>=20
+> Shan Rizvi
+
+--=-bljIut7Xd1sG27Qv5s7A
+Content-Disposition: attachment;
+	filename*0=0001-iio-hid-sensors-Limit-the-poll-interval-when-powerin.pat;
+	filename*1=ch
+Content-Transfer-Encoding: base64
+Content-Type: text/x-patch;
+	name="0001-iio-hid-sensors-Limit-the-poll-interval-when-powerin.patch";
+	charset="UTF-8"
+
+RnJvbSBlYzAyODdjNDMxMDU1Mjk5MDNhMzM1ZGJhY2Y1Nzc1ZGJlYTczYzQ2IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBTcmluaXZhcyBQYW5kcnV2YWRhIDxzcmluaXZhcy5wYW5kcnV2
+YWRhQGxpbnV4LmludGVsLmNvbT4KRGF0ZTogTW9uLCAzMCBOb3YgMjAyNiAwNTowMzowNiAtMDgw
+MApTdWJqZWN0OiBbUEFUQ0hdIGlpbzogaGlkLXNlbnNvcnM6IExpbWl0IHRoZSBwb2xsIGludGVy
+dmFsIHdoZW4gcG93ZXJpbmcgb24KCldoZW4gYSBzZW5zb3IgaXMgcG93ZXJlZCBvbiwgX2hpZF9z
+ZW5zb3JfcG93ZXJfc3RhdGUoKSB3YWl0cyBmb3IgdHdpY2UKdGhlIHBvbGwgaW50ZXJ2YWwgcmVh
+ZCBmcm9tIHRoZSBzZW5zb3IsIHNvIHRoYXQgdGhlIGZpcnN0IHNhbXBsZSBpcwphdmFpbGFibGUu
+IE9uIHNvbWUgcGxhdGZvcm1zIHRoZSBwb2xsIGludGVydmFsIGlzIG5vdCBpbml0aWFsaXplZCBh
+bmQKaGFzIGEgdmVyeSBsYXJnZSB2YWx1ZS4gVGhpcyByZXN1bHRzIGluIGEgdmVyeSBsb25nIHNs
+ZWVwIGluCm1zbGVlcF9pbnRlcnJ1cHRpYmxlKCksIGFuZCB0aGUgdXNlciBzcGFjZSBwcm9jZXNz
+IHJlYWRpbmcgdGhlIHNlbnNvcgphcHBlYXJzIHRvIGhhbmcuCgpSYXcgc2FtcGxlIHJlYWRzIHRp
+bWUgb3V0IGFmdGVyIDUgc2Vjb25kcyBpbgpzZW5zb3JfaHViX2lucHV0X2F0dHJfZ2V0X3Jhd192
+YWx1ZSgpLCBzbyB0aGVyZSBpcyBubyBwb2ludCBpbiB3YWl0aW5nCmxvbmdlciB0aGFuIHRoYXQu
+IFdoZW4gdGhlIHBvbGwgaW50ZXJ2YWwgaXMgbW9yZSB0aGFuIDIgc2Vjb25kcywgc2V0CnRoZSBw
+b2xsIGludGVydmFsIHRvIDIgc2Vjb25kcywgd2hpY2ggbGltaXRzIHRoZSB3YWl0IHRvIDQgc2Vj
+b25kcy4KCkFsc28gd2hlbiByZWFkaW5nIHRoZSBwb2xsIGludGVydmFsIGZhaWxzLCBoaWRfc2Vu
+c29yX3JlYWRfcG9sbF92YWx1ZSgpCnJldHVybnMgLUVJTlZBTCwgd2hpY2ggaXMgcGFzc2VkIHRv
+IG1zbGVlcF9pbnRlcnJ1cHRpYmxlKCkgYXMgYSBodWdlCnVuc2lnbmVkIHZhbHVlLiBEb24ndCB3
+YWl0IGluIHRoaXMgY2FzZS4KCkZpeGVzOiAyYjg5NjM1ZTlhOWUgKCJpaW86IGhpZF9zZW5zb3Jf
+aHViOiBDb21tb24gUE0gZnVuY3Rpb25zIikKU2lnbmVkLW9mZi1ieTogU3Jpbml2YXMgUGFuZHJ1
+dmFkYSA8c3Jpbml2YXMucGFuZHJ1dmFkYUBsaW51eC5pbnRlbC5jb20+Ci0tLQogLi4uL2NvbW1v
+bi9oaWQtc2Vuc29ycy9oaWQtc2Vuc29yLXRyaWdnZXIuYyAgIHwgMzIgKysrKysrKysrKysrKysr
+KysrLQogMSBmaWxlIGNoYW5nZWQsIDMxIGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCmRp
+ZmYgLS1naXQgYS9kcml2ZXJzL2lpby9jb21tb24vaGlkLXNlbnNvcnMvaGlkLXNlbnNvci10cmln
+Z2VyLmMgYi9kcml2ZXJzL2lpby9jb21tb24vaGlkLXNlbnNvcnMvaGlkLXNlbnNvci10cmlnZ2Vy
+LmMKaW5kZXggNjA4MDhlMjQzMGNhLi4zM2QzOGVhN2IzMDggMTAwNjQ0Ci0tLSBhL2RyaXZlcnMv
+aWlvL2NvbW1vbi9oaWQtc2Vuc29ycy9oaWQtc2Vuc29yLXRyaWdnZXIuYworKysgYi9kcml2ZXJz
+L2lpby9jb21tb24vaGlkLXNlbnNvcnMvaGlkLXNlbnNvci10cmlnZ2VyLmMKQEAgLTgyLDYgKzgy
+LDM2IEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3QgaWlvX2Rldl9hdHRyICpoaWRfc2Vuc29yX2ZpZm9f
+YXR0cmlidXRlc1tdID0gewogCU5VTEwsCiB9OwogCisvKgorICogUmF3IHNhbXBsZSByZWFkcyB0
+aW1lIG91dCBhZnRlciA1IHNlY29uZHMsIGFuZCB0aGUgcG93ZXIgb24gcGF0aCB3YWl0cyBmb3IK
+KyAqIHR3aWNlIHRoZSBwb2xsIGludGVydmFsLiBMaW1pdCB0aGUgcG9sbCBpbnRlcnZhbCwgc28g
+dGhhdCB0aGUgd2FpdCBpcyB3aXRoaW4KKyAqIHRoZSB0aW1lb3V0LgorICovCisjZGVmaW5lIEhJ
+RF9TRU5TT1JfTUFYX1BPTExfSU5URVJWQUxfTVMJMjAwMAorCitzdGF0aWMgczMyIGhpZF9zZW5z
+b3JfbGltaXRfcG9sbF92YWx1ZShzdHJ1Y3QgaGlkX3NlbnNvcl9jb21tb24gKnN0KQoreworCXMz
+MiBwb2xsX3ZhbHVlLCB2YWx1ZTsKKworCXBvbGxfdmFsdWUgPSBoaWRfc2Vuc29yX3JlYWRfcG9s
+bF92YWx1ZShzdCk7CisJaWYgKHBvbGxfdmFsdWUgPCAwKQorCQlyZXR1cm4gMDsKKworCWlmIChw
+b2xsX3ZhbHVlIDw9IEhJRF9TRU5TT1JfTUFYX1BPTExfSU5URVJWQUxfTVMpCisJCXJldHVybiBw
+b2xsX3ZhbHVlOworCisJaWYgKHN0LT5wb2xsLnVuaXRzID09IEhJRF9VU0FHRV9TRU5TT1JfVU5J
+VFNfU0VDT05EKQorCQl2YWx1ZSA9IEhJRF9TRU5TT1JfTUFYX1BPTExfSU5URVJWQUxfTVMgLyBN
+U0VDX1BFUl9TRUM7CisJZWxzZQorCQl2YWx1ZSA9IEhJRF9TRU5TT1JfTUFYX1BPTExfSU5URVJW
+QUxfTVM7CisKKwlpZiAoIXNlbnNvcl9odWJfc2V0X2ZlYXR1cmUoc3QtPmhzZGV2LCBzdC0+cG9s
+bC5yZXBvcnRfaWQsCisJCQkJICAgIHN0LT5wb2xsLmluZGV4LCBzaXplb2YodmFsdWUpLCAmdmFs
+dWUpKQorCQlzdC0+cG9sbF9pbnRlcnZhbCA9IHZhbHVlOworCisJcmV0dXJuIEhJRF9TRU5TT1Jf
+TUFYX1BPTExfSU5URVJWQUxfTVM7Cit9CisKIHN0YXRpYyBpbnQgX2hpZF9zZW5zb3JfcG93ZXJf
+c3RhdGUoc3RydWN0IGhpZF9zZW5zb3JfY29tbW9uICpzdCwgYm9vbCBzdGF0ZSkKIHsKIAlpbnQg
+c3RhdGVfdmFsOwpAQCAtMTAzLDcgKzEzMyw3IEBAIHN0YXRpYyBpbnQgX2hpZF9zZW5zb3JfcG93
+ZXJfc3RhdGUoc3RydWN0IGhpZF9zZW5zb3JfY29tbW9uICpzdCwgYm9vbCBzdGF0ZSkKIAkJCXN0
+LT5yZXBvcnRfc3RhdGUuaW5kZXgsCiAJCQlISURfVVNBR0VfU0VOU09SX1BST1BfUkVQT1JUSU5H
+X1NUQVRFX0FMTF9FVkVOVFNfRU5VTSk7CiAKLQkJcG9sbF92YWx1ZSA9IGhpZF9zZW5zb3JfcmVh
+ZF9wb2xsX3ZhbHVlKHN0KTsKKwkJcG9sbF92YWx1ZSA9IGhpZF9zZW5zb3JfbGltaXRfcG9sbF92
+YWx1ZShzdCk7CiAJfSBlbHNlIHsKIAkJaW50IHZhbDsKIAotLSAKMi41Ni4wCgo=
+
+
+--=-bljIut7Xd1sG27Qv5s7A--

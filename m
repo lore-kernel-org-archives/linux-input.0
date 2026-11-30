@@ -1,93 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070085;
-	b=TiNn1Mfh9vaKiDezWUt+GDDSJ8tc+c7K92A2ZndCOXRQYewZXyAVPED17FZ+HK4jDAzm
-	 diAh70A9bk0tIl5bdtwNW5AMPFePFE7AqMaQs1uNpFpNv2SBJomNBIasEkQm5hz1/ouHP
-	 Yuu4hMT+tzJ31NxonqSYZ1dBhL4O+Vp5MhwTCQb20fCEaaITE5Xqt145n324cxUxE2tCI
-	 MiIwOcAun62eztnaW0u9rBNx2GtIFtt/l3wjya1LqIQ22AYJ6ZRy/a3SrVaTIveAvZd9V
-	 MA7cndviMXvKgFQJC9Srz/ldJdansHG0YXt6GUAv1/zFoHIASuw2RcUmhQ6tXwCQItw==
+	t=1796070466;
+	b=jkeUQ+AgntLt/B9H1uI/p3HbQRHAJM4DagJsHlY09s28PPEJhV6fad7oyhoCcabMnebK
+	 8fAtvRUWvhbI4KSiJxKT4ihaacX2cxa7Oc2RI2zaZvmqserE7YfFwi/kFyx497FqbruXr
+	 QFujAxjBuOtFxVRIs0a5gLgiqzBiV3DK/isqVeikkQzd8keV+jQnHyi3AaBJeKCHAQGdZ
+	 7DMBKgZ1glW3eytH2fDGRlhyfvmu6l5FMRH0LidJS/yzb9Q0VOp281sUADvo5+aD7agYL
+	 8R9Y3YZupuB8ROFX/xdSMOcK3pmmbmEcj4X1h0KQ1zWL3TmLXkL0do1ZjroIwj+i79w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition;
-	bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
-	b=pTa4HOHdA2srdlI0Xi2cQ4Ze9YWTTQrNMHfzDqXREhBD+pc6SCjHzYMOr8wZdq5QdinV
-	 21oTv3bteLYmrEgr+VACtgB47JXT2R5Y2wNTe76CVycOCv6Uh+hbcNR0IBzb31eTM5rFK
-	 UfnhR6tpaPEXflAp5Md+1mGjHMVULIg14EIaAbQUd1JpVK9DTAaPCqCepnCI0JO80seaA
-	 R/+w1l6GzN+oC0WeBYGd+MNh+NHeWDojZ9vBbqThAo9tVB3L+6MfznkkUeq3YjEHmfIxo
-	 /M2FRCtAkI2BFLleraeQLd0U40Cw+3as78Q64RvADzqivSYiEtFro21U1YYY9LMs0qg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=75wSoUcIYSEmzo/1DBfGomVacxDOxGtYgs0Y8aOMnN4=;
+	b=XozPCDZuk9Tfnj7hpk28H8bFpiwZlkHBxw/ozKXprPZnrlXU5hvtOI/SNEM69HlK1BUi
+	 L8pBOyBPKCLr3f1+IHOzpsaK/qxG1F+3k/E8evV72WmmLTqWjUoFgfxodscwMKK5qlyuP
+	 575jfy2v2cbQs8fCWlz/BQTn7V+iXmfWdkQ4Ku3KrrhwWlm62eW99RmmASWBNHnMVSL+c
+	 sYw7OinpmA+/pdvV1YH33qGH02aDmJeGkkL1zEPTs1W7ulC1OSWtR23x7XJvyOm3vGzsq
+	 tpJ+sPn4VuQv4yS1FaPBR82BHXKf55WXC7xeXTPXiBb5yQqYkdeQ7MzMhmPsFEzbCZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbt1xaeF;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJcpTOIF;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649BB606A320
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 20:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 649BB606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C8E606A31A
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 20:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77C8E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rbt1xaeF
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b563e32936so6542202c88.1
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 12:21:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RJcpTOIF
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386cf1041cdso10254684eec.0
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 12:27:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796070083; x=1796674883; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
-        b=rbt1xaeFUDzoSEcxSutSXVxqqqxbteIP52+RszulLDO8PPF0d4vsSfkK4Ycbkpy0tD
-         ky7zeRQZAWPX638FTXTB+j6BtduOzVwKEik8opojcH1/AG1QQ8fuTPCCowwkolmPCXMY
-         djhwV8ncRO6TrdZ1CZDQK+nknS32dzQUU3Ih6fdMiJlmpMaaXeUjIrDAZlZr82B9Gq68
-         gOx/vRCmOE//IP0UD9+jHrr8/vUpTzzwJrOgCOcyBeC6l0YlVo0GMSrL9IyXTk4oxsin
-         WTuEwSdbJNgLM1z8/LtzUEN1pgFMAvPmdnyNXmDLhc0dpej9fBuo+ZrSBm234gz20zdL
-         lXAg==
+        d=gmail.com; s=20260707; t=1796070466; x=1796675266; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=75wSoUcIYSEmzo/1DBfGomVacxDOxGtYgs0Y8aOMnN4=;
+        b=RJcpTOIFaJvwqJFJ36W7umuD6dQIQGZm1bmZyXqxuag3RBBXWeSb0rv2DXtdeAqcKr
+         JZhLfRh2jua5i+eLU3XhvraYgJ3UCLeQ4H1eLY1j/QrFbjZhQ2NDBMB2wGegYBUYHmde
+         HAI18yICaNzpe7qjDKHy5saxuC79fpGXJgDjlp6o5AI0NdOWthimq7jWuWQGN2TI0HkW
+         tebvXFLdOVaDCGVC9EzAxLTUpo7AmDOJ8pzsHb/d8ucpCCKC27UXrQuVQyc8IgVjm1e7
+         qiOg6Zcmincn0CuNlt1kf2QuAEzNQB5isBTPKCHgLRKUZxB2UTzSlmwWva8i351ju3cS
+         y1Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796070083; x=1796674883;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yrHBUxNDpOkJc3U9/cz7/FH4HhRJHvwd60+x+9pw+kM=;
-        b=LD9sz0g0R6Z2Ig8DG1dMTomUorI4roqBKRzpe0PzgHTjoRznHCXxLL6ivu6CDiUVEF
-         g3ABWTVU3qm/gxFdLy3lcFwe+JDb9NPltPdIoMjXzMFV8eUYgMSVKiCQbIMA6RsAz6ni
-         P55ENOpmI4aYIHCF/bX7Iy443Gfkp3bUGtltXgxJDwTbug3iFkO0ILoTVRHTpDppRrO4
-         8Y1LOYj5IyBTeWN3DLhWDyDnkrF3nUdfW2yl/zrRm7VET5xQTwnV+4n1+6PVZEUQaGPH
-         MDllbPG0VWGBG1gTiEVR5AAHpKPDsiZ3U4I7sGf7M8qV8XUtmKgdrgLA2xGUBMkvQh7J
-         eVzw==
-X-Gm-Message-State: APuU4Z8QqJh58vOFLzfw1KGK23ITlYfdtOXR62rHiQgydTknpTeUGOSb
-	6nZffngwbo5qPXF5I4zJdg/jiTzStNtPHFs+iSSUNfyb1422txkAGmlb
-X-Gm-Gg: AZFdTZcCaygcVbpE+uxSpyfK9UpGJ9g/Vq5ReXGEPk7xMiLfwv/KwbNvu4rZqozZAy2
-	0yBwhEhChgH4m9aIomVFhXVt9WUwFQ9ITY+Kz9+VhMv21B0e9Koe6InTY03JEgQ3G5Q4JaH2ClV
-	C8Df317d0hxMaVNOfcVS5gBQkND/dvODD57gghToLgG4W//hwlv0YUevzWdMN2p6ljAE5JhOkky
-	KP5O91nFeh0No3AeGVf9yikM3x6/ZsIvPijQiWx3bDu/blsp5TqudIzhASJ/GwMFufwEDGoTjTP
-	9FZ7J2O8trtUkBh4u/Shl/weCeGOfU9L9UCsnlfIttI/rpNAaWec1MGxtvOA0J3ayrOrIEQ4FNI
-	jZrBzc3wrqavtp5xjavvRwaWGvquFAfHMyUFp5t9bSewuqEhdRmYIbroNIpCZLh9SXm+M91nWQP
-	bWN/4K3bjLObzTUBE0jpujsRX2FBxJ4mUYhuybG7VqjK4FMtZlnezye8H9HAacfao2X2T+oLtca
-	FbzTz+1KYjt1eILxFJeTUFOPHOq8EFX/nQwX/f+iOW9/9Bed8qYd0uwuiFKvSwzpMxP4BB5OnCf
-	ytwHfvaxmru8jXV0laVV1VLYPiMYFbLr1AdkqmyWsDytQ9b4hpJOJzArop2WwEECVywR
-X-Received: by 2002:a05:701a:cccd:20b0:1b5:3819:f8f with SMTP id a92af1059eb24-1b55692aa4emr33141019c88.36.1796070083296;
-        Mon, 30 Nov 2026 12:21:23 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm77727699c88.2.2026.11.30.12.21.22
+        d=1e100.net; s=20260707; t=1796070466; x=1796675266;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=75wSoUcIYSEmzo/1DBfGomVacxDOxGtYgs0Y8aOMnN4=;
+        b=Ram44PWXF6zVTWw60gtUx0HZ4Ijg99uikWJ4py2ZRMSxc4FDRHgzsoX3vC64qKFixU
+         b+BHz7yohq+6Q3COts1Sgsp1BxzvsLMZ157jqzzaw+HpwTio0S6BecUxJFluy9+xvjoK
+         4BLblCrEA2FFv16qqJvTGGUAmdaVirwEVVyDOLw2RpFfYshlED+vAJUqCB5Z1WLD+hex
+         CxOAN3kmHo3dubZP0bVDZPIqIufxaE+3pG8CZjijmFRbCP7EkpKCjJiA0T+UPuijVNaz
+         t4hZQXHTDucVLjXaS1ACyQ2voXVI0osKEzehdCwRkg6/ibyCBSjRP+0Y/GIghV/na8XF
+         Kr/A==
+X-Forwarded-Encrypted: i=1; AL+hErGP4oBlJmjkjsPdpyhicckIhuuDXNTUPpDzXqLfKN//gTqnhXKejyezXvPUAb7tmlWLQUTZV1Q698O5Kg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ufKRfr2NI5wZol+nlrWBxSs6CASmEjz/33Rq0X7ML8ZBZ0hHM
+	LFbk5fel/VkjYG2iJHjMbvouJQFq1Jbrvgmj4ndn7epF72Vhh/Nm+ePA
+X-Gm-Gg: AZFdTZdieckRQsU/5xJWGD/jvS3oz/HXsfOoip4SsEL5iKwp+zXIXQqx1Kx3Ks3fx9f
+	dwkRTnXBdmcFI3TJKPMdNQ62BGTnZbDCyecIUj6Q0dzLItGT/l5hxAShNGvj2FCqLfXBBvH0bu3
+	/KhjeAanov2YvHMlXc0GSkqsyR83VoeehuW4tPS9+AX15b4sdjBEYB+7IcJEgA9Fx2LtFbASq8q
+	+tUA8Ey1/7qW61szagcTiYCvPRjzSqbgxTkM4Kv2wfyRwpZHrpy3/AZZWzV9Q96U3xoIbRhy3bO
+	WelzUS+D7+3w7+/BNUm+AUPP93/1hfqad85FLZ2MLKF/JIONSkufa0nrwWZIwFgGeEGyxgSllwc
+	vYE10LKeChe8O5D7cwPwvyDc5+stYiU74FXPrt3aBZxdyZp/HquzwTt+ZlwAlKToir/cvcXtqC6
+	xLIXG0WBt6MHJ+kvufsz5SsxgIAwhiHk2ULVA2y6V5tsF+xqZDgIrp2cTD5o11QOqNqFKuM1XCP
+	6NwPk9ujxUxFIu9zrqgCOxpKkBFaENjt9snDbBGrjGg9I2D8kBPSeLFo5rJ65t7fAYdguGjbgxL
+	GdMOhiMiiFPOq/2HORCuBzTNosuO2ekhCJzCcrTQEXGq8yj1zKJcDOycpqIfoMtsaFGxqg==
+X-Received: by 2002:a05:7300:c001:20b0:386:d2a2:135b with SMTP id 5a478bee46e88-386d2a213e1mr16411114eec.39.1796070465577;
+        Mon, 30 Nov 2026 12:27:45 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm107611648eec.6.2026.11.30.12.27.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:21:22 -0800 (PST)
-Date: Mon, 30 Nov 2026 12:21:21 -0800
-Message-ID: <1ca7055b40b6f0c6e71f2d2582c4c5ad@gmail.com>
+        Mon, 30 Nov 2026 12:27:44 -0800 (PST)
+Date: Mon, 30 Nov 2026 12:27:41 -0800
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-bot <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] Input: ili210x - widen firmware address types to u32
-In-Reply-To: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
-References: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
+To: Jiri Kosina <jikos@kernel.org>
+Cc: Benjamin Tissoires <bentiss@kernel.org>, 
+	Gideon Heinz <gideonheinz02@gmail.com>, Filipe =?utf-8?B?TGHDrW5z?= <lains@riseup.net>, 
+	Bastien Nocera <hadess@hadess.net>, Hans de Goede <hansg@kernel.org>, 
+	Edwin Velds <e.velds@gmail.com>, Stuart Hayhurst <stuart.a.hayhurst@gmail.com>, 
+	Andrey Smirnov <andrew.smirnov@gmail.com>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 04/14] HID: logitech-hidpp: disable works before
+ stopping transport
+Message-ID: <aw3cIKbh1kWJeXAp@google.com>
+References: <20261120-hid-logitech-hidpp-v3-0-cfe2caa1d0eb@gmail.com>
+ <20261120-hid-logitech-hidpp-v3-4-cfe2caa1d0eb@gmail.com>
+ <r078ror3-9q6q-s581-35r4-63pnp1p93s85@xreary.bet>
+ <awCMOvYf64DZfuWF@google.com>
+ <73r1s387-pn80-s74n-o50s-056r1pn8512n@xreary.bet>
+ <2F4EEC0F-5662-4FE4-B9A3-9FCB83B587B1@gmail.com>
+ <op182q3s-q21q-2r18-9p5n-60p7003o64o1@xreary.bet>
+ <awDGXhaRpNcNirgq@google.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -98,58 +109,30 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
+In-Reply-To: <awDGXhaRpNcNirgq@google.com>
 
-Hi Aibing,
+On Fri, Nov 20, 2026 at 02:16:21PM -0800, Dmitry Torokhov wrote:
+> On Fri, Nov 20, 2026 at 10:45:21PM +0100, Jiri Kosina wrote:
+> > On Fri, 20 Nov 2026, Dmitry Torokhov wrote:
+> > 
+> > > >> Ah, yes, I un-exported it in my hidraw cleanup patch series that you
+> > > >> just applied.
+> > > >
+> > > >Hmm, but that cleanup is sitting in hid.git#for-7.5/hidraw, while this 
+> > > >build breakage occured in for-7.4/upstream-fixes, which is based on Linus' 
+> > > >tree and doesn't include that hidraw cleanup ...
+> > > 
+> > > Doesn't next mix it all together? 
+> > 
+> > Right, the build fails on for-next, which is a super-merge of all the 
+> > topic branches. Sorry for the noise,
+> 
+> So how do you want to handle this? Keep this series as is, and apply,
+> and drop either entire hidraw rework or just the offending patch and I
+> will resubmit it once Logitech rework settles in?
 
-On Sun, Nov 29, 2026 at 05:03:41PM +0800, Aibing Chen wrote:
-> Widen the address types to u32 so that the full 3-byte address range
-> is usable and the upper byte in the write command reflects the actual
-> address.  For the CRC field, write 0x00 for the upper byte directly:
-> CRC-CCITT always produces a 16-bit value, so the upper byte is
-> constant, which also silences the Smatch warning about shifting a
-> 16-bit value by 16.
->
-> Suggested-by: sashiko-bot <sashiko-bot@kernel.org>
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-
-Please address the two issues Sashiko pointed out: widen ac_end and
-df_end to u32 in ili210x_firmware_update() as well (otherwise 0x10000 is
-still truncated back to 0 before reaching ili210x_do_firmware_update()),
-and add the Fixes tag:
-
-  Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update support")
-
-Please also keep the Reported-by and Closes tags for the kernel test
-robot Smatch report from your earlier patch, and mark the respin as v2
-so it is clear it supersedes the previous submission.
-
-...
-> @@ -717,7 +717,7 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
->  	u8 cmd_wr[10] = {
->  		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
->  		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
-> -		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
-> +		0x00, (crc >> 8) & 0xff, crc & 0xff
->  	};
-
-Please use put_unaligned_be24() instead of open-coding the byte shifts:
-
-	u8 cmd_wr[10] = { REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash };
-
-	put_unaligned_be24(end, &cmd_wr[4]);
-	put_unaligned_be24(crc, &cmd_wr[7]);
-
-Separately, as a follow-up cleanup patch, could you also update the
-firmware update and cached-state helpers to take "struct ili210x *priv"
-directly (starting from ili210x_firmware_update_store() and
-ili210x_i2c_probe()) instead of bouncing between dev, client, and priv
-and repeating to_i2c_client() / i2c_get_clientdata()? While at it,
-ili210x_firmware_update() and the four ili251x_firmware_update_*()
-helpers returning ssize_t can switch to int. (Keep
-ili210x_hardware_reset() taking reset_gpio since probe calls it before
-priv is allocated.)
+Jiri, please let me know your preference.
 
 Thanks.
 

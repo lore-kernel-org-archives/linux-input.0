@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082338;
-	b=Z4bTFPPoEeAp57VDDgqkWDH9lfWueou6aeLCC8IJUx4QWwpSnj36f64hkay/Tp8UpBr/
-	 3M2x2goTEr+Z9Lea3P9Sz1FgvWuGk43S+b206L+5uhSRp8omBLGB4slLHkxH0zdOeeQFG
-	 W6USf6pR/958W5FFtbfTbI2kfPMULCGXeNkXsY+lteT4GwVie/JY1lj+OxqyYkZoLGNzJ
-	 Bd8x0f2QNljhUh6dZUUl3oPEl9x7w9eltpnLJtpNBwwx2nORD0ta+PZ6RmPs0cRuDtMKa
-	 LuRPdq0O7vbSxudsZ+NTh55qzg1AeCHfGc1vXTkRum2KoTtEnbtKgvijoOE78or3i6Q==
+	t=1796082983;
+	b=kmk7nOscbZvU2GYmhcNY0QKdT+Bca+zo+629fMjLMfdEHqPFosjbVilD74bKeXt+IpC9
+	 oE39fzQE6ynf1p1Sv6QApxAE6gk0JKH/E3uV2mlqdouh3JQ8OnwlI7t9KvG+GFz2Snipa
+	 YpQKEo1TAbu/7lhqX2eDJbIYADK5gqzEogxslJvyXfaNORHUaGF4dAIS4KTgz5lciuYcB
+	 Pfk+eomZ2VqDoQuWrsbHsqo9CNW4+vWJEpThlNP5tbpKnCyqEuOxHYbdXW1+Zarfss0eg
+	 +AVHQvgmnOrhW9q0cZgxfV88/ACo5XDP6TSIE3rUgymIv+kAfVbFvrjEaTHtlD2iKXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082338;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=bKElIdQoBx+DcydNqLcup4euRNJWGxYoFaaceu8ZMxE=;
-	b=4JfF+gKfus/QEvYulq4CfN3OAN5Nyitfbqb5NdrBBnzTfc9QfEvGlZsk6bGnGo40h6gR
-	 92QAoB5sHPGKE10VrnTUO8eoRwvI0bpucBS+P9MyEJh4/A95SLZcY7la2ykuApqG9sz/a
-	 SD5tW0jCwHHWCU2OY2VwLIIIVc+BUd8HKU1vIXIilRYz8gpMWATar2/+NR4Dg5tugNDiz
-	 D5JHBDOdYcqiGH6Grmukl9KN2VKWmi3ak6cIsw3gDtW+ZOdsH0SoIux3rcg7w3S6E3Bwp
-	 ILL0El6qXvnmnfd4I/r8WPd4MzT1Vl+dnbH2eTKnUD7eGKh1HjS0r1/mKMB/uiNwoyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082983;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dDl4zjfEaB+pYJkq80cNF+53nmRG4IMLtw3MtxuPXfk=;
+	b=l8oad6zgQYYQX9gv5wOFien1Wg5zK6CHZYNh0WJ5uvyk5g3epa1O9C1t1ke/oGn+rPwa
+	 5euwuf1/n3H99wlwenTJbo4VfzVckCZg3veI9Y0TQ9Yc/xWzkcE07NGG8+He74AWmKNn1
+	 RkkqYbAeXiVNrl9Ahm5hAKdAmcsYRCOBsWiY6TTnHNwrpJaQs1lH3DOcZ8BHvysZAx49d
+	 6yQMnTaykbtcy/yrGrE0QcmZF24es9FFJgw+YW1oNmKncT81gPqTslgUdiNPeBZGfD5Y6
+	 6sz7bEdoYrJMG7rm7i+PkqGLG+6KjlN60mDRn41h53VBPlyz9rlzv6t7SgIYUoZiocw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hD9kVliI;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ch7t4Qvk;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C159606A32D
-	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 23:45:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C159606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4593B606A329;
+	Mon, 30 Nov 2026 23:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4593B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hD9kVliI
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b59dfe466bso4130126c88.1
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 15:45:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796082337; x=1796687137; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bKElIdQoBx+DcydNqLcup4euRNJWGxYoFaaceu8ZMxE=;
-        b=hD9kVliI1mt+l/04hJUmCGRSiSUc4d/wC2VChO2lNeL+bs//fiOanCI3cmiApeSOYa
-         G4O6C/roPm+P67XXGsJmIuUcV/9jf6dC2IoONLghHz+2SwlLb5ZeWGaowAAVDkrE0PFv
-         SIcCcVRTwZ1/A4wGlPoPyGS0/y4k5e2Dyb4SR332ZZyiMl4+XHd0YDKbg3+mFHU7i/5+
-         1SB8A/PNFXuggW15gw3SXuRFOVANDzUiu20qwUVCr61x6FQxXKwqvSJaF+86FCjJHfJW
-         r/Bwfiaj6IhK2oZD+DcRcnHfWuDtE1Bz7B+tu1M6SgmKuswhVSAgnPlqVsJopyH/gMrc
-         guTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796082337; x=1796687137;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bKElIdQoBx+DcydNqLcup4euRNJWGxYoFaaceu8ZMxE=;
-        b=Jwzfh1eYQNuEuRpM4ZPCHL3dSjntWFgitTxciyl6QyZ6O5Xx5YAX012w7fhrxTeKV6
-         giunTzFqfWRD7NTeSUUs4b9v+T693tlblhEMoiw3yTijeMIAUe9Tf5TeUsDkpsmB/zUu
-         3qcX7Cf0P9h6dk43cnSKiBTtBIZhpfsB2NqjWtNRJz+nOkGvjBY/fQxPjQY1JHCqpQlP
-         D241UUEmpih4ZDGpkrVh8/bB6mEDErfN82Mdfh9sgLdw1wKyPoRi48jFYnLWLMX3Jq2T
-         3go6vIJWcUim2Ht3JJAe6WX/5L12FH6+aESPxpVtl7+P8x/m/FQbMl0z9Je0VTMS1Rcy
-         HSPg==
-X-Forwarded-Encrypted: i=1; AL+hErEwskKkTK3xUjclBV9TZgjnJiB+MWFwz8XyRq0SAWlHig0LOEIePY3PUW250jsCGbK46zVISluoQG+0lg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FqINgDxKPg65w0zVuKlZigKZsygvfGUTrPFXziFNXasS3FLMA
-	sxAGx9W/1a+YM6sew3W2YizTcuQbs4cDGIRLWieaFXi2HPs8rrQhlzDQ
-X-Gm-Gg: AZFdTZef9oK5eyB1EPucDh4Pv8Xu13Lcsk4XJf/LemTQrdq9x/cAYOy5784EdVCscIt
-	HDiwPS3y6Unzueew2K1M0CbVCVTcS1fjlrLrzZz7kQWr3uhzp8RqsYm7h7EWPz5j9n96QT0u0I6
-	72HTb5BF8R5O7rILpO+Ew6/wvso+Rvm2O/qaNNdTVdHIVXLEAjFm9JHS7dDxre+AwcXtASc2INV
-	du80h+3H/XJ7KyL4kOET4MBpFO7Tke7TUdn7ZfSL0YJu48N8X0oqAoLrOE/4o4bA/BHoj4stSXY
-	Ct5nvVCJgS+sUZ6uP7vXxOZcl++bIthDX/GGPtmkTxfy3rpLEPf9ao20MuWn1tbsIUkOzcUZ2oR
-	SrccituGl+ZFKPeIU+XimZuaImv+qJh75FKJMbZFN2FkrwVm0bn8ermLIY/+zlhppV7tQxtjwQu
-	+nDYvaJXpPhs1jLL2fuqtZUdstO/yaWlZImd4OzXTAUZnJanq8BPUocWy/OW6Hn416u9jtWNrBX
-	1ygCaXswd+Mm8DWlq5byjpfK76jX3wq7de6Ec2a4W59IH4vJQoF4GiZFbc2xVrZqJGSVXxPnxmD
-	9A7C/mKpKal3kp32jKxkJ939vAyeDNPoz7mxFUdO5uJKfo84VAtdMWdinz2tGDyV393d
-X-Received: by 2002:a05:7022:5f1c:b0:1b5:aa3f:5ed6 with SMTP id a92af1059eb24-1b5aa3f5fb9mr6094702c88.18.1796082337121;
-        Mon, 30 Nov 2026 15:45:37 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm81023453c88.8.2026.11.30.15.45.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 15:45:36 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:45:35 -0800
-Message-ID: <b416221949886cab1f7c27ad2b5831a0@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Gui-Dong Han <hanguidong02@gmail.com>
-Cc: Dudley Du <dudl@cypress.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH] Input: cyapa - publish PIP command state to the IRQ handler
-In-Reply-To: <20261130031927.557229-1-hanguidong02@gmail.com>
-References: <20261130031927.557229-1-hanguidong02@gmail.com>
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ch7t4Qvk
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id D602353404E0;
+	Tue, 01 Dec 2026 00:56:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796082980;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=dDl4zjfEaB+pYJkq80cNF+53nmRG4IMLtw3MtxuPXfk=;
+	b=ch7t4QvkYMt5UIBpjfsr2ZnyLNdT9lvLUwq3wX4rVVKZCO5B6/x9l8MnAy/Sj2YHpDkZ3c
+	LAf4nmHZS2foHOnk+kY8oy72wz9ei8w1O4jq9Ias8ITWdpAB9sguaamtDo2NsHv9uPbJ57
+	F4XU6kn8CKle3vlD9V0T8F/VXegiXao=
+Message-ID: <dcc4edc7-cdd7-4a78-8502-3405b02acd91@ixit.cz>
+Date: Tue, 1 Dec 2026 00:56:19 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -101,50 +60,94 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998
+ haptics driver
+To: Andrey Derkach <gabin278@gmail.com>
+Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+ <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+ <20261130152157.1120287-1-gabin278@gmail.com>
+ <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz>
+ <20261130161634.1162156-1-gabin278@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261130161634.1162156-1-gabin278@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-Hi Gui-Dong,
+On 30/11/2026 17:16, Andrey Derkach wrote:
+> On Mon, 30 Nov 2026 17:11:33 +0100, David Heidelberg wrote:
+>> but maybe that applies only to the pmi8998? [1]
+> 
+> On PM660 that bit does not exist. The driver writes 2, but the
+> register reads back 0. When I write 3, it reads back 1. So PM660 can
+> only do 400 or 800 mA.
 
-On Mon, Nov 30, 2026 at 11:19:27AM +0800, Gui-Dong Han wrote:
-> Add smp_wmb() before atomic_inc(&pip->cmd_issued) in both command paths,
-> and use atomic_read_acquire(&pip->cmd_issued) in
-> cyapa_pip_irq_cmd_handler() to ensure the setup stores are visible once a
-> nonzero count is observed.
->
-> Fixes: 6972a859601a ("Input: cyapa - add gen5 trackpad device basic functions support")
-> Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
+You been right, I took it from the driver qti-haptics, where 'qcom,ilim-ma' was 
+likely leftover from older leds-qpnp-haptics.c and thus removed later.
 
-Pairing a raw smp_wmb() plus atomic_inc() with atomic_read_acquire() is
-pretty awkward and asymmetric, and since commands are already serialized
-by cmd_lock, cmd_issued is really just a boolean flag rather than a
-counter.
+Current options are just set it to 800 mA for everyone, or expose the 
+configuration option. I'll go for the second one (and add back the DT property 
+for it).
 
-More importantly, adding barriers only papers over a bigger race on the
-error and timeout paths. cyapa_irq() is a threaded IRQ that sleeps in
-I2C reads inside cyapa_pip_irq_cmd_handler(). If a command write fails
-or times out while the handler is still running, the sender decrements
-cmd_issued, clears the response pointers, and returns (with the caller's
-stack response buffers going out of scope) without synchronizing with
-the IRQ thread. The handler can then dereference cleared/freed response
-pointers and run a second atomic_dec(), driving cmd_issued to -1 and
-permanently breaking touch reporting.
+David
 
-Since cyapa_irq() already runs in thread context, I would prefer to drop
-the lockless atomic_t and manual barriers altogether and replace
-cmd_issued with a bool protected by a dedicated mutex separate from
-cmd_lock. Take it with guard()/scoped_guard() during setup, teardown,
-and timeout cancellation (without holding it across I2C writes, polling,
-or wait_for_completion_timeout(), and checking cmd_issued on timeout so
-a racing completion is not discarded), and hold it across
-cyapa_pip_irq_cmd_handler() so it is released before returning to
-cyapa_irq(). That handles memory ordering, the teardown races, and the
--1 underflow together.
+> 
+> I don't have a PMI8998 phone. Someone with one can check it by reading
+> 0xc052 after the driver loads.
 
-Could you please rework and resubmit the patch along those lines?
-
-Thanks.
-
--- 
-Dmitry

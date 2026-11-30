@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077318;
-	b=sWws4SP8mne9r0CGm/uWqFQfaQLB+6W87UMZuOsqFYTgCXEsK4Pu5CnDzAcZF1AqkRRg
-	 k7Lpx4WRDqoawCFGigCFPbdbH7Dehh0Vh+Rn0LDTN2ilE13IBMI+0HyfmAAWGBAq8ns7Q
-	 OJc27hX7kyV3OQ4LbMgyUYcuvwLJRkPQKnWYOd3tkTSysGg3iBuAyRfKtEzHQGU66D5sH
-	 PgoIjk850/ZXmoUQK2lj4Z2SNMQ0zqxb+Z506T2L9uwUm1V9m2neKhwMcmzSMkNiIFVB+
-	 t/iHveO40hZLfd+NxQdBFxS3j0GWjVT83iRyjwMk1DX+2JpgtbKcQvQhunI7NfsDcRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077318;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pGBTJh4V9RXHflKhzPO74jWiUCyrLDQEBJohrXnFM5k=;
-	b=KkPk7BxLZ4/CDjOgiBlyWu7jT3oZHrjHYMG0J/yn1SufLpnBhDx8iEhxX8GJrlBUz8rv
-	 4ijHD1RojMKBDIiEQgISm6YqAHDQWqEt5MbseGK+rPxv4s3E3EDjgZT9zVjG/Rb5hPHFL
-	 TgXH4cYVN0WTMKGllIf4FfR3kNaHlARblb2I3oIo488NjFX2N/Zw8FdmI20bHt1qmHwwh
-	 10eZEZmnVCL3Pd5FOXyWvC2SV+p5wKCQu/liAyC46nSzCPDinPEugQJwYvZSYc3tQjfkG
-	 TnA60Mt6+cbQMdO1wFeKrj5mbIuMviOunuYTAIcApUraDI3SQTzoegG/bxhMnvPWiyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCwT22ol;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796077752;
+	b=Z/kqfpKh4l2xT+72+7PNE84gK5djuA6kXRuxumLBqjKr2VnbV+H1kH8ctqUqrInrqRxa
+	 1ZpPlYGK23XOmmNSL80wqaF18IYNyY/qSRc+3Oh+CoJZAzbOShtP7TsRny5T0VCoudTMn
+	 lnrFlP3k7BqbKRlzjQ9FicP3s1h6Mry11/+z/OkS6r30aRk/Bw++l+CfFbk9kwQfz4OLa
+	 X6horH1aQj8a5ZOtci+ZP7heCvYC8AA0tzx5wOZduUwAjdl6Dk00yJ8PXhUgCer0rs5jy
+	 ZlWX4iW+nHOTZ1X2U/yR8W2h8toDzqgHa/MpK/A3+MjmxKxY4yCM3OYrnulcxkvv+Uw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077752;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/icVKBtmpLDHiJd6FSQxM8PaiEg6Zm8nwEpW45HtwTs=;
+	b=VRJj5lwrzl1ff9MTErClg7He/GAz8/pZdRLzkwvF0D7beP7IJX+Ck/WiQKrymY8bRdz0
+	 C6z9dN8321YT9ocL1bFKYcveLwEndiRB+85Z0Ape2POAcxDAr+0p9WYCC6WMJqKlcFIl3
+	 /ma3dEd0w7sPdbNh9lr0eIqXuD+oAsaVyydMmxyA5wmITTieDAFj3fp6AYKelG9qfiKd4
+	 BT0f0ymlTiNcrR/zek7Wwqc+1sQaGBOVqFf8tJhQxz1IWw7cbCc53bHTca37B4eUIAU8o
+	 CFAJ4OEh2sfvXRZpzO4qkPiyR5eLsUSb2+GptFDp22kwcKTnqOW/ZepDOniu92A28uQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UzrnlgJV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B3BA606A31A;
-	Mon, 30 Nov 2026 22:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D403606A31A
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 22:29:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCwT22ol
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3321F00896;
-	Mon, 30 Nov 2026 22:21:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UzrnlgJV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796077751;
+	b=hS4ubP2NzrxrPyj/Bl5AxXiepKJu1IabUGqfTv/zj7A0imKWA/isbZ7TqEjxtfRc6OvT
+	 dtnt12WQd+sCfrgn07TYYjgKRelAbMcMOsAHe/qOC6UlnepLVO2QLiTESP3A8D2OZJmuc
+	 r3ubSmnMi7k1Rk12zH/BnIVGN5jamFlVlj55PgmBhvNCFlvZ5bXQSGItHthIvqTosTJUn
+	 J8V3gAKjAw9FkyxynEvxNE6pnuCGZ6Ailvgc6Zg1tGpDu1B8NzF6Eb1k+DZ7g9sW9Cq/h
+	 oZiAk6JHm8+klrLZtNKTBuZRINUA5HvR/+tcewv/boUlQd+yiBoK+A+FW1B77oxBi4A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796077751;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/icVKBtmpLDHiJd6FSQxM8PaiEg6Zm8nwEpW45HtwTs=;
+	b=cV1TrpGZD9bSqD9jyeimzzEZiD5N10N5Cpy/azZJjJ/VJMqiRezvJtBzTk6JxDE4h3+5
+	 k/INCE+i9zhvdm2LLKJ80cjTQJI2EswCh0DmitQzb6Ji5QXoNSFmLcuozE13vUeYrI/iB
+	 Yd1u7KsACWzIBd4/eEBHBSNY0kkAgDRs1A8W18RlCeFXSd8LGQxFWLsPD35W+yi2m6LRv
+	 S/zPMGv3fWZqiEh9U+1KB9NbTlgHY9G7Un39wzqWXq7XRZRx/q1uXhlXhYg72lV2W8WII
+	 moqohujTflIfOa85adI3QC8FiWlFO+NMQp+t8I+5GNnrSZKsCnGISF+Jc785vfPzdyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7E9FC1F00897;
+	Mon, 30 Nov 2026 22:29:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796077317;
-	bh=pGBTJh4V9RXHflKhzPO74jWiUCyrLDQEBJohrXnFM5k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QCwT22olTDghRVcYzzmLqVKfZBrvwUbTx2UlGnp/oNZqW8YF40EGwj+rV98nS7pyD
-	 zDHqXsLLsj3lX8dC9hk55qDEEybGf/afWSdHX+4P+X61LsvT7NZbWYm3rc/PBEpZ75
-	 ty6M6srcTR3o4YyVzBW+LDP92Kw7CbAYYbGddkzzkg8Cn4V6aItSsot67q2dCCfA6D
-	 QFiahi2PxyIQop7FKnTkRDaUy9vBACVmj3JqadVw3o7+4vPz2hx5uzNRFQqAi1tv2f
-	 RuhVYv+HVdLOf/PS6RNZxbduwxNPTk9scll2c3ogP5F7j8HZ3MJ11vChOLxHfni9MF
-	 LihBIuoWYBQPg==
-Message-ID: <sashiko-outbox-242099@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] HID: bpf: don't allocate the event buffer for an
- unbound device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xiang Mei" <xmei5@asu.edu>
-Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261130220315.659533-3-xmei5@asu.edu>
-References: <20261130220315.659533-1-xmei5@asu.edu>
- <20261130220315.659533-3-xmei5@asu.edu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 22:21:57 +0000
+	s=k20260515; t=1796077751;
+	bh=/icVKBtmpLDHiJd6FSQxM8PaiEg6Zm8nwEpW45HtwTs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UzrnlgJVNinlvTLh1y7GWcHxt6HuwJz/Y/MzQfsmrDTZ7uNrsKvdbVW6Q+9atkcnN
+	 owvLz8+pL0RpKGLkQX23pKtMv0bzR2jhRaW7xt6kgDYFPvRW9h97MB33SgRanWY9PZ
+	 ipkYsI21HRsBqTzfvtrTPtXqK7GctSRucheSdC5VgZvKiXgouk5iLS3MdaXwwZR87P
+	 65V4UWRs+Qeo1bkU2O1KG7mCAA7/P8tiZFyKYnk8ccsKs5q7Q4OiJdH3ctzFBM0duA
+	 GtdiiE0j+HF4lzIkesjSom3Wav10ycP+bKKV1xAgoTs3qx/gqNXhch1z5TObDKd/uU
+	 3R9uxEU6jPHCw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 143C04EA0E;
+	Mon, 30 Nov 2026 22:29:02 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:29:00 +0400
+Subject: [PATCH v2] Input: bma150 - Fix runtime PM usage count leak in open
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,136 +81,89 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-c10-v2-1-7345a0bb3aff@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQ6CMBBFr0JmbQlTGhJdeQ/DYugMMiYCaaFRC
+ XcXcOnyJe+/v0CUoBLhki0QJGnUod/AnjLwHfV3Mcobgy1shWjPJtrReCwMti1zWZXshGGzxyC
+ tvo7Srf5xnJuH+Gmf70ancRrC+7hKuHv/1YQGDTlx3lHpmfj6bD4zaU4+J4F6XdcvckF3QrMAA
+ AA=
+X-Change-ID: 20261129-s2p-c10-1ffdd363d4ed
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796077741; l=2005;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=I4ByVt07Q7MvQmaYYztUEYmZi/zG/D5pagnJYwXBHfE=;
+ b=EZ2mXsSrbHPFoL2Q+dVDJ5gd+G1EHsrf04eZdk7fvuQnP2igpZA8Fu0sgKGqfP10FVLkayq1C
+ TC4kRRzlgXtBoD48GFPekmc+KJGpDEf3s3EnXTn3K7mI0/NB3pRZD9d
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] HID: bpf: ZERO_SIZE_PTR alloc in __hid_bpf_allocate_data() when
-  reports empty
-- [Medium] HID: bpf: unsynchronized HID_STAT_PARSED check in
-  hid_bpf_reg() races unbind
-- [Medium] HID: bpf: missing event buffer alloc when hid_hw_start()
-  skips hid_connect()
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] HID: bpf: data race in hid_bpf_disconnect_device() [1]
---
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-commit 0ebd0ca34564242602066bbb7c6f117841d9ff5a
-Author: Xiang Mei <xmei5@asu.edu>
+pm_runtime_get_sync() keeps the usage count raised even when it fails,
+and bma150_open() returns on that error without dropping it. The same
+happens when bma150_set_mode() fails. The input core does not call
+close() after a failed open(), so every failed open leaks one count.
 
-HID: bpf: don't allocate the event buffer for an unbound device
+Use pm_runtime_resume_and_get(), which drops the count when it fails,
+and put the reference when setting the mode fails.
 
-This commit gates hid_bpf_allocate_event_data() in hid_bpf_reg() on
-HID_STAT_PARSED so that hdev->bpf.device_data is not allocated as
-ZERO_SIZE_PTR when attaching a hid_device_event program to an unbound devic=
-e.
+Fixes: c17ca3f5a2c9 ("Input: add driver for Bosch Sensortec's BMA150 accelerometer")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+Changes in v2:
+- Use pm_runtime_resume_and_get() and a plain pm_runtime_put() (Dmitry).
+- Link to v1: https://patch.msgid.link/20261129-s2p-c10-v1-1-a4e4c4a3cdad@mbzuai.ac.ae
+---
+ drivers/input/misc/bma150.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-> diff --git a/drivers/hid/bpf/hid_bpf_struct_ops.c b/drivers/hid/bpf/hid_b=
-pf_struct_ops.c
-> index c90b68956cb3b..1039adeac8ae2 100644
-> --- a/drivers/hid/bpf/hid_bpf_struct_ops.c
-> +++ b/drivers/hid/bpf/hid_bpf_struct_ops.c
-> @@ -216,7 +216,7 @@ static int hid_bpf_reg(void *kdata, struct bpf_link *=
-link)
->  		hdev->bpf.rdesc_ops =3D ops;
->  	}
-> =20
-> -	if (ops->hid_device_event) {
-> +	if (ops->hid_device_event && (hdev->status & HID_STAT_PARSED)) {
->  		err =3D hid_bpf_allocate_event_data(hdev);
->  		if (err)
->  			goto out_unlock;
+diff --git a/drivers/input/misc/bma150.c b/drivers/input/misc/bma150.c
+index 16aecc9b5ef4..c14ce8862697 100644
+--- a/drivers/input/misc/bma150.c
++++ b/drivers/input/misc/bma150.c
+@@ -346,8 +346,8 @@ static int bma150_open(struct input_dev *input)
+ 	struct bma150_data *bma150 = input_get_drvdata(input);
+ 	int error;
+ 
+-	error = pm_runtime_get_sync(&bma150->client->dev);
+-	if (error < 0 && error != -ENOSYS)
++	error = pm_runtime_resume_and_get(&bma150->client->dev);
++	if (error)
+ 		return error;
+ 
+ 	/*
+@@ -356,8 +356,10 @@ static int bma150_open(struct input_dev *input)
+ 	 */
+ 	if (bma150->mode != BMA150_MODE_NORMAL) {
+ 		error = bma150_set_mode(bma150, BMA150_MODE_NORMAL);
+-		if (error)
++		if (error) {
++			pm_runtime_put(&bma150->client->dev);
+ 			return error;
++		}
+ 	}
+ 
+ 	return 0;
 
-[Severity: High]
-Can __hid_bpf_allocate_data() still store ZERO_SIZE_PTR in
-hdev->bpf.device_data even when HID_STAT_PARSED is set?
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-c10-1ffdd363d4ed
 
-hid_open_report() -> hid_parse_collections() sets HID_STAT_PARSED even when
-the report descriptor defines no reports (or only zero-length unnumbered
-reports), and hidraw_connect() still claims the device during hid_connect().
-When hid_bpf_allocate_event_data() runs on such a device, max_report_len is
-0, so __hid_bpf_allocate_data() calls kzalloc(0, GFP_KERNEL) and sets
-hdev->bpf.device_data to ZERO_SIZE_PTR with allocated_data =3D=3D 0.  Deliv=
-ering
-an input report then hits the same memcpy() into ZERO_SIZE_PTR in
-dispatch_hid_bpf_device_event().
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-[Severity: Medium]
-What prevents hid_bpf_reg() from racing with hid_device_remove() and
-hid_close_report() while checking HID_STAT_PARSED and walking
-hdev->report_enum?
 
-hid_bpf_reg() holds only hdev->bpf.prog_list_lock, whereas probe and remove
-update hdev->report_enum and HID_STAT_PARSED under device_lock(&hdev->dev)
-and hdev->driver_input_lock.  During unbind, hid_disconnect() calls
-hid_bpf_disconnect_device() before hid_close_report() frees the reports and
-clears HID_STAT_PARSED at the very end:
-
-CPU0                                  CPU1
-hid_device_remove()
-  hid_hw_stop()
-    hid_disconnect()
-      hid_bpf_disconnect_device()
-  ...
-  hid_close_report()
-    hid_free_report(report)
-                                      hid_bpf_reg()
-                                        if (hdev->status & HID_STAT_PARSED)
-                                          hid_bpf_allocate_event_data()
-                                            __hid_bpf_allocate_data()
-                                              hid_report_len(report)
-                                                <-- use-after-free
-    memset(report_enum, 0, ...)
-    device->status &=3D ~HID_STAT_PARSED
-
-If __hid_bpf_allocate_data() runs after memset(report_enum, 0, ...) and
-before HID_STAT_PARSED is cleared, it sees all reports zeroed and allocates
-ZERO_SIZE_PTR into hdev->bpf.device_data after hid_bpf_disconnect_device()
-has already run, crashing on the next input report after rebind.  If it runs
-before hid_close_report() frees the reports (or during a failing
-__hid_device_probe() after hid_open_report()), hdev->bpf.device_data is left
-allocated on the unbound device.
-
-[Severity: Medium]
-Does skipping hid_bpf_allocate_event_data() here leave hdev->bpf.device_data
-NULL for drivers that do not call hid_connect()?
-
-When a hid_device_event program is attached while the device is unbound (or
-reprobed via hid_rdesc_fixup), allocation is deferred to
-hid_bpf_connect_device(), which is only called from hid_connect().  Drivers
-such as hid-ft260, hid-mcp2200, hid-mcp2221 and hid-picolcd_core call
-hid_parse() and hid_hw_start(hdev, 0) without calling hid_connect(), so
-hdev->bpf.device_data stays NULL and dispatch_hid_bpf_device_event() silent=
-ly
-skips all attached hid_device_event programs.
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but nothing serializes
-[1] hid_bpf_allocate_event_data() in hid_bpf_reg() against
-hid_bpf_disconnect_device() during device unbind:
-
-CPU0                                  CPU1
-                                      hid_bpf_reg()
-                                        mutex_lock(&hdev->bpf.prog_list_loc=
-k)
-                                        hid_bpf_allocate_event_data()
-                                          hdev->bpf.device_data =3D alloc_d=
-ata
-hid_bpf_disconnect_device()
-  kfree(hdev->bpf.device_data)
-  hdev->bpf.device_data =3D NULL
-                                        mutex_unlock(&hdev->bpf.prog_list_l=
-ock)
-
-hid_bpf_disconnect_device() runs under hdev->driver_input_lock without taki=
-ng
-hdev->bpf.prog_list_lock, so concurrent attach and unbind race directly on
-hdev->bpf.device_data and hdev->bpf.allocated_data, either freeing the newly
-allocated buffer while attach is in progress or leaking it if the allocation
-stores into hdev->bpf.device_data after hid_bpf_disconnect_device() returns.
-
-[1] https://sashiko.dev/#/bug/linux-a4c268e1-ac73-484a-9c4c-064a698eb6e6
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130220315.6595=
-33-1-xmei5@asu.edu?part=3D2

@@ -1,61 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047952;
-	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
-	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
-	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
-	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
-	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
+	t=1796048046;
+	b=zXycc1w3Qb+LZ+zU1P32H62j39HrFGA5T2xwkGyZWsmjPqYKHga9YXr94H1zlG2nVsIB
+	 u44qClOZMEPLdJLBj49h+Hv/f+qHY30RxBkteM5Vks/o9mY0ZwXV292YGFKvpjQRNux2Q
+	 Ot9OmReV9pmyHaBxbGIAWg0KIEy4t9Twrqf7EEIWKbCx7RcOah+eLyk6XoO6MffpPaxkq
+	 U84R6HZPWdHraEEvjdZ3pmI2h3pfvEANTamkOZygDFqojTunjxjPtqXsCHBHIrdDRitVi
+	 OJ08kQZPgwjoZhzGWqBw3kHRX/Ml0AGYbRIsY4DWIs8ArO8OCkGuG/UooOAWEkoe2pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
-	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
-	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
-	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
-	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+TJOqiainl1LYHbG7uw1rOc7zGzNkCSpMzSxb6aT9U8=;
+	b=h9K+EUb4ZJs0GirxGgaRpu31cakE7vwEH5VjEwVu03oqT7enBfJozjFMWsH4hvSMWS1H
+	 /NSMQv7dq8BE37ZGx9ZczuwpCnAsof3ELhJi2PJJZURVHQz6dYkZVS48/lMD9R/Y2IFHd
+	 2aBZBYF18s9NRNiGrxnMnvFFmaFZ8wstF2a9gVniwtb5zI3/ibUR5zzO0TDNS2lwXyfjv
+	 E8CVFWLjnUalmtw6ZCUINGYb6uayNI30nLBW271Ubj+dAkFclYyaVYcBNZPpEiqJGSoeq
+	 6IE6aPWzfVH7McHfEi62csy4b9x/oMde3FRanZrsu9jtfigOmWv7Pu59uqRYNSQq9pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+stL+hc;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
-	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125D3606A31C
+	for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 14:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 125D3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
-	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047951;
-	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
-	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
-	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
-	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
-	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
-	 WRqtpf8Cy0MBA==
-Date: Mon, 30 Nov 2026 15:12:24 +0100
-From: Benjamin Tissoires <bentiss@kernel.org>
-To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jingyuan Liang <jingyliang@chromium.org>
-Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
-	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
-	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
-Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
-Message-ID: <aw2D9rP-d63n4PcK@beelink>
-References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
- <179603667800.328104.9375209355503748002.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+stL+hc
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso896178f8f.3
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 06:14:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796048044; x=1796652844; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+TJOqiainl1LYHbG7uw1rOc7zGzNkCSpMzSxb6aT9U8=;
+        b=Y+stL+hctvJP5lhc0eh/ke+OBKgZzdqZ0qgLgULEviO9Jkik7ZE/QxlUCYxIOVL8MB
+         EWaWIAqenTEpQPyhTKMOlpIYJ/T44WBNBjNrJdm7KhPa4SLqT6PlOa9sCmhW1d0G9r8h
+         MuY/I/f3MLWbvVHA5uOtL+VxlHIj/+w8SygN0Hn5JqU5QenaXQTIluw+5ZqmOwrI+kFg
+         Wourp5ziHGoWPY77LDlwYvshLaB+IhxSXu9ruk7/XD3dgZ8Udka/HMEm5LHTfYo3ATOB
+         2F6t+X0YinvaFa6Hz1DR7XwDwbH+Q3z687TfVnoBmebQ5E867MS34yOjteQwAF02GI1P
+         MeQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796048044; x=1796652844;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+TJOqiainl1LYHbG7uw1rOc7zGzNkCSpMzSxb6aT9U8=;
+        b=NNQcCxcj0RBXTb9CEXEeqGMz5SdRXgof2+uOeoYi4Rj+cJiSlwvPPkYUm2Q2wCQ+o5
+         0id3E5VW4/7iDq8okJovV1qlbJRPads7Kpf4QAepCsvDkmpc9IyiVRNawp/NGl1J5gcv
+         z9dZM5jjM5jxsW6+vawOr8wL1Z57LwfAlNaPxzub6TDJSnnxQqLVReLbzp79v2je2D4+
+         qrDIHQ4Q6tZXtwCgASj03qbRnen5cLVNeMbygad7YUDsq7hwaHyc8R/v5VLZXP3lom6b
+         ET+46NruSxKSoe68mG6Kxz2gS6E2Lv+y/x3m7/AuUK5HCR2PgWG4PdLWMkT/jFt+2fBD
+         /GVw==
+X-Forwarded-Encrypted: i=1; AL+hErFbiO3Wu9yYwDQo2ZTepZxe6SBdsNAzdHwHQEhvTsq7gwmnk9HycfFe8CcaMjSXyFJR6nNHBiGCs3n/aw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/XX2VloJsSZRftSeH1SwcqLx/4esHV+0Oteitqy1xVQe6J7L9O
+	wp9rSCia3Xff9nEEStfYWXU/78TRKYFm8XuJ/BbfoJcSRIiS5wRZBmvg
+X-Gm-Gg: AZFdTZcClncHL5ogY+6NfBf3TT/qu2rEaspeO9Sp301sSG+taCukKmJvAGWnuppjL0o
+	B+EwJIM17lexnT/D7vKN+yk/8TJH02VUJjSBT7wdVyYcRhJWs53qaVSH/c+SDnMGSTspF/M/2UC
+	cocRMCi334O9j61Em8aROr0uctp3WxIVLYFlkKYoVB21vivtlPNwMxj0buewGKhsW76GDo6dGzR
+	oyV6BKxlh7GHFXOLofHQZnobzJbO44tQq8PPY9dgoW+fMKHLw0wsBfZOgvilTR8VK1Exhjulr1N
+	exNw1sjAjCJfHJbRAjNsQvO4s+dQJMAHoyaszNkS9a3ZZEoAGFrA0YKl7CLLI/BLpNu1uX1L2+3
+	izl1DWF9cx7v7Rh5o0qdzlxCSpLOgjEVS394cz+vTLohfOe4rcQT/dQcKI/akzr0JRvXo41Oajg
+	GogiMLNXbkAYqhP2iMZArwgEpxIk6rkjl4/GvcBurjYuw/RwIfu+PXn5sjbXyCHV/w1rKfeSu7V
+	aH+qV7s8jmnmeDI+DO0eFqb3FbytmEu4eE/+33AUdVGB/jjimoZNT/tS/Mn39wJC8jtuinx09Wa
+	z7pc6SWrCPLpaWcB4GZTLJ4GJDRnBHDtd0VascfExBEpwDHDOu5IwjZLOy7+8YQstXUtHtzD+zC
+	gqna8L8p7mLvo91d7sAGuETXMTrwh9ivuGZ0icO+rfJi63l2Sv6M2uG+Q3F9xlH2TNM/76wDELN
+	q/CXMDKxBwEZA7L3Hw2IsZ6OEqZoWHIey4wwU3NHGZ+by4dk+JIexI5fYC2Uf7k+Axbai9IouQe
+	Eu2yTqX4qJeXJ97LHtplKU=
+X-Received: by 2002:adf:e014:0:10b0:4a7:7bec:e159 with SMTP id ffacd0b85a97d-4abb400bb4fmr48104116f8f.15.1796048044053;
+        Mon, 30 Nov 2026 06:14:04 -0800 (PST)
+Received: from fedora.homenet.telecomitalia.it (host-80-180-247-220.retail.telecomitalia.it. [80.180.247.220])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm64716248f8f.10.2026.11.30.06.14.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:14:03 -0800 (PST)
+From: Andrea Spitaleri <spita90@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Andrea Spitaleri <spita90@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
+	linux-input@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] HID: logitech-hidpp: fix G920 force feedback init timing out
+Date: Mon, 30 Nov 2026 15:13:06 +0100
+Message-ID: <20261130141337.14283-1-spita90@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -65,56 +101,69 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
+Content-Transfer-Encoding: 8bit
 
-On Nov 30 2026, Benjamin Tissoires wrote:
-> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
-> > Add spi-hid transport driver
-> > 
-> > This series picks up the spi-hid driver work originally started by
-> > Microsoft. The patch breakdown has been modified and the implementation
-> > has been refactored to address upstream feedback and testing issues. We
-> > are submitting this as a new series while keeping the original sign-off
-> > chain to reflect the history.
-> > 
-> > [...]
-> 
-> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
+Since commit 544315e40172 ("HID: logitech-hidpp: move FF initialization
+to .input_configured()"), the force feedback of the G920 (and of the
+G923 for Xbox, which shares its class) no longer initializes:
 
-I've temporarily dropped the series from for-next. We are missing SoB
-from Jarrett in patches 1, 2, and 9.
+  logitech-hidpp-device 0003:046D:C262.000A: Unable to initialize force feedback support, errno -110
 
-Cheers,
-Benjamin
+hidpp_input_configured() runs from hid_connect(), which hidpp_probe()
+calls right after hid_device_io_stop(). While IO is stopped,
+__hid_input_report() cannot take driver_input_lock and drops every
+incoming report, so the answer to the first HID++ request of
+g920_get_config() never reaches hidpp_raw_event().
+hidpp_send_message_sync() waits 5 seconds for it, gets an empty response,
+tries twice more and returns -ETIMEDOUT: the probe takes 15 seconds
+longer and the wheel is left without force feedback.
 
-> 
-> [01/11] Documentation: Correction in HID output_report callback description.
->         https://git.kernel.org/hid/hid/c/13e66e46f131
-> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
->         https://git.kernel.org/hid/hid/c/5650fa1193f2
-> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
->         https://git.kernel.org/hid/hid/c/228adae75caa
-> [04/11] HID: spi-hid: add spi-hid driver HID layer
->         https://git.kernel.org/hid/hid/c/198270c33dc0
-> [05/11] HID: spi-hid: add HID SPI protocol implementation
->         https://git.kernel.org/hid/hid/c/bfa737d083ac
-> [06/11] HID: spi-hid: add spi_hid traces
->         https://git.kernel.org/hid/hid/c/10e0ca21496a
-> [07/11] HID: spi-hid: add ACPI support for HID over SPI
->         https://git.kernel.org/hid/hid/c/53a73eb282b9
-> [08/11] dt-bindings: input: Document hid-over-spi DT schema
->         https://git.kernel.org/hid/hid/c/373cb0928cbe
-> [09/11] HID: spi-hid: add device tree support for HID over SPI
->         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
-> [10/11] HID: spi-hid: add power management implementation
->         https://git.kernel.org/hid/hid/c/547efcd26b57
-> [11/11] HID: spi-hid: add panel follower support
->         https://git.kernel.org/hid/hid/c/b0515d0016cb
-> 
-> Cheers,
-> -- 
-> Benjamin Tissoires <bentiss@kernel.org>
-> 
-> 
+Start IO for the duration of the force feedback initialization.
+hdev->claimed is still empty at that point, so the incoming reports only
+reach the driver's raw_event, not hid-input, hiddev or hidraw, which are
+not connected yet.
+
+Tested on a G920 (046d:c262) with 7.3.4: the wheel probes at once and
+has its force feedback again, as on 7.2.
+
+Fixes: 544315e40172 ("HID: logitech-hidpp: move FF initialization to .input_configured()")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Andrea Spitaleri <spita90@gmail.com>
+---
+ drivers/hid/hid-logitech-hidpp.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
+index 60fc6b8..6abf07b 100644
+--- a/drivers/hid/hid-logitech-hidpp.c
++++ b/drivers/hid/hid-logitech-hidpp.c
+@@ -4092,13 +4092,25 @@ static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hid
+ 
+ 	if (hidpp->quirks & HIDPP_QUIRK_CLASS_G920) {
+ 		struct hidpp_ff_private_data data;
++		bool io_stopped;
+ 
+ 		if (!list_is_first(&hidinput->list, &hdev->inputs))
+ 			return 0;
+ 
++		/*
++		 * hidpp_probe() stops IO before hid_connect(), which calls us,
++		 * so the answers to the HID++ requests below would be dropped.
++		 * Allow incoming packets meanwhile: hdev->claimed is not set
++		 * yet, so they only reach hidpp_raw_event().
++		 */
++		io_stopped = !hdev->io_started;
++		if (io_stopped)
++			hid_device_io_start(hdev);
+ 		ret = g920_get_config(hidpp, &data);
+ 		if (!ret)
+ 			ret = hidpp_ff_init(hidpp, &data);
++		if (io_stopped)
++			hid_device_io_stop(hdev);
+ 
+ 		if (ret) {
+ 			hid_warn(hidpp->hid_dev,
+-- 
+2.56.1
+

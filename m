@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129033;
-	b=R9+I42v6j37kwP+AGkn4lnAZKVVhN0tYQ0JIBE/dh0n5kJdoLpCgX6dv5T+Ni/eT4Rd1
-	 UgWpHi5WYUKZwGlgnARYXn1qoC89GSj2cqgfWJ/FUhyKKAj2qA90WQrz8KFNL0QbKWMYF
-	 6VBfOjH2z5mbMMy1zOrBr965a0JmJ2LZ9ObDY/yxO8pGO2ZQuLNScy0ba8ctWC/pXRQaN
-	 nNVrCHvw3E/I3DX3S8qLURU1WipezskZfs5vzPNj8YNzR9bPeePLbweDpPcDJKFcW5AF4
-	 AHwPag/M7JjOuJGlaYLwjHf7lK4kZx+rcDczPmohFjgUQmS3RVszrur+Utcu0oiyzQw==
+	t=1796129095;
+	b=mr/ECF+5wzIzjZZNqVdF4VN+tiv9dy+7Fqs22CfOcSAi/+xjKSL+c5yW8LMWaPOtBNRc
+	 9t2IBGqlGekDHTekS3ogIK0BmXF5gcMwoi+4e9ISb0siWTQtP1R70gMmDakoJyrGjiZZu
+	 OGPqLEYzGvdKsTGvzxE00jEtXMwgwpaB30wDEBgaoyJQidUTfytZP1P1p3Pmoivp60M2S
+	 gLH7gz04CEUjHgsHPM3XgOc6Zbmd1czadE8qh1CEJQrdZ3EZpgDZbYAwojW21mfviIe8F
+	 X6EaK5hzbqhUnCX/xP6Vc/WLAdM+xBfKz6n0BfIjTV2aIZRWSseTtOnBPxwsrjROaJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129095;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=wFSg5UgjM78//8w7Bz1UtjtAYSrqmX/Q0cXxpxH/BEE=;
-	b=qZSegAgBpy8nyvUhrAcg4L+S+MXrVBcu1Ke8YefhrkCCYIpyy+ibWWECpEVlaM5yjZiy
-	 wKY425jKOh0ft7LvUwrxOXD+dVhdS2MB3Iwyxa7sI/1PZ/OAK0kanxUjpNiXs9m/gwlu1
-	 F+kw4EXuHy+kr/XgF8BpkIzj8orV1r7FalQlId5g0C/ExslyRIhv5lVcHzsvJNEdwqjdM
-	 UpwzgxhHaOEgyiOc7oUpNDhe5XUbCOK/mhUfpaGf5/tO7q2DciEdhnegv86MSk4NqOzch
-	 t8B71kF8E0p4fFBmNT8zUyXZw/3fntdjno1nt5mx8XFhr+iSp3+umE9ritY8NAtdolA==
+	bh=EFl0hkEoXp+x/2YQyilE0eVimVWH/4p7eY/bjfv69Mk=;
+	b=UqJ5cxcJNXG0GgPjvL7JzZqcAQQT1pxa3NdYkvq2r7cH14SdMY8tYW7/lSqD8axg8m2K
+	 pLbD9110tmxfdkAFLC/dA6B5/2+BEz87zpJz2nqVwBKU7jR3iHFc8UTtfY3TFOjBlfjej
+	 MiaWzKw7Nw86voMlFOFJhbznBhk8WYupIsQ8B/7scHqw5v1lRdtR+cFf1m7zfoAN5ofmU
+	 TwLdm/sag2HKLnG1ITtmrovMXY1SGPSBHmELQZIYHpb6z3P7k2k2LjvLO4ms0UXZw8NIf
+	 Ke7u25Lo5C9RLwCv+cqE+/f2xYk8icd0UpO5FqAsZ3fhdYGmJ3sZcWiUzJ9U6Y1OQgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLpV6H6G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PO4UmHqx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3322606A31A;
-	Tue,  1 Dec 2026 12:43:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94B4606A31A;
+	Tue,  1 Dec 2026 12:44:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLpV6H6G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3BA1F00893;
-	Tue,  1 Dec 2026 12:43:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PO4UmHqx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0A1A1F00924;
+	Tue,  1 Dec 2026 12:44:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129033;
-	bh=wFSg5UgjM78//8w7Bz1UtjtAYSrqmX/Q0cXxpxH/BEE=;
+	s=k20260515; t=1796129094;
+	bh=EFl0hkEoXp+x/2YQyilE0eVimVWH/4p7eY/bjfv69Mk=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=cLpV6H6GxXiMJMil0GqS/+OCCcOkDff9DQ835UlzhO6mBA03BNzMFhhiLncj+Ateu
-	 THrbC4z6NqqhFXyQW/lOQgncshYSbGkAxX4TVQ2NJv+G2FiCqnGQplEmHdVe3EFQ7o
-	 9mdkLwo1TrOnXOQMC8CnIkxFxc9MMlgx9mb+abxpBPwsKzLCcrLd4opqc+Xcbfa9Au
-	 1eOXUzTJh+N1TucS9J0OrcKksaq7hKplkQutDho+fsQYYeJ1pGIjQ+QltBBw3GVMV8
-	 3TYfP1m4ruro7tb0vGChIT9eGTkoPrnBFUIFrBBVfejCSVqm6tCOCqMwgl5K9C5jft
-	 q6VDn63i+kc5Q==
-Date: Tue, 1 Dec 2026 13:43:50 +0100 (CET)
+	b=PO4UmHqx0B/5Y3eivHTUmesN8HJEtMkCGzczBszrOqbbb1mdbKR9kT4PTuBbMOo/H
+	 ryb6tTuZ3qIwZFvdcGoy8lvco5zS42F6RwE3GhGjhhPamlqYfo6Fbp009p/ilsPxXh
+	 iYP06rXMwAM2T+UcRQ2wpAdEOaHTOBfj+Qkx2HBASApUHjlwny48XhI+h1QN6CXe0V
+	 0iKL4Gezx20wQNj1qD4ekLsWVooDqe9xB7bhRayFJY1n//1mPm1p5/A8DSjcQ8AuJX
+	 HvA61OG842TnzKhRPLmLYHJHReFVtG0oHxzzI5fL5NgCfZw3E3fJLYV2HtfrAiOPla
+	 F1CHD4F8ApUEg==
+Date: Tue, 1 Dec 2026 13:44:51 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: John Vrachnis <john.al.vra@gmail.com>
+To: Stijn Cleynhens <stijncleynhens@gmail.com>
 cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
     linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: quirks: ignore Sony cameras in USB charging mode
-In-Reply-To: <20261124-sony-camera-charger-ignore-v1-1-65e457b43241@gmail.com>
-Message-ID: <136p95p7-o926-87n4-rr34-723701654nsr@xreary.bet>
-References: <20261124-sony-camera-charger-ignore-v1-1-65e457b43241@gmail.com>
+Subject: Re: [PATCH] HID: quirks: add ALWAYS_POLL quirk for Ajazz AK820 Pro
+ 2.4G dongle
+In-Reply-To: <20261126200802.3717356-1-stijncleynhens@gmail.com>
+Message-ID: <72q929n9-qo8r-s3q9-9ns1-36q7r3q601qq@xreary.bet>
+References: <20261126200802.3717356-1-stijncleynhens@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,51 +60,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Tue, 24 Nov 2026, John Vrachnis via B4 Relay wrote:
+On Thu, 26 Nov 2026, Stijn Cleynhens wrote:
 
-> From: John Vrachnis <john.al.vra@gmail.com>
+> The 2.4 GHz dongle of the Ajazz AK820 Pro keyboard (0c45:fdfd) exposes
+> five HID interfaces: keyboard, mouse, a consumer/system control
+> collection, and two vendor-defined interfaces (usage pages 0xff60 and
+> 0xff59) used by the vendor's configuration software.
 > 
-> When a Sony camera such as the ILCE-7M3 (A7 III) is switched off and
-> connected over USB, it enumerates as 054c:0994 "Sony USB Charger" with a
-> single HID interface. The same ID is used by other models in charging
-> mode: usb.ids lists it for the ILCE-6000, while each model has its own
-> IDs for its mass-storage and MTP modes.
+> Nothing opens the vendor interfaces during normal use, so usbhid does
+> not poll them. After a while of use the dongle stops delivering any
+> keyboard input, while it stays enumerated, until it is unplugged and
+> plugged in again. This happens behind several different USB hubs and
+> docks, and not on Windows, which polls every HID interface.
 > 
-> Its 19-byte report descriptor declares one 8-bit input with Generic
-> Desktop usage 0x00 (undefined); the interface does nothing beyond letting
-> the camera draw charging current.
+> The AULA F75 Max ships the same dongle hardware and firmware (bcdDevice
+> 1.38, byte-identical report descriptors) but enumerates as 05ac:024f.
+> That ID already has HID_QUIRK_ALWAYS_POLL, and that dongle never stops
+> working on the same machine.
 > 
-> Sometimes the interface does not answer during probe. usbhid then gives
-> up after 25 seconds, and the device disconnects:
+> Booting with usbhid.quirks=0x0c45:0xfdfd:0x00000400 avoids the problem:
+> the dongle has kept working for several days, where it used to stop
+> after about an hour and a half.
 > 
->   usb 1-1: Product: USB Charger
->   usb 1-1: Manufacturer: Sony
->   usbhid 1-1:1.0: can't add hid device: -110
->   usbhid 1-1:1.0: probe with driver usbhid failed with error -110
->   usb 1-1: USB disconnect, device number 25
-> 
-> This happened in 2 of 6 connections on an AMD 600-series xHCI
-> controller. When probing does succeed, a useless "Sony USB Charger"
-> input device with a single ABS_MISC axis is created instead.
-> 
-> Add the device to hid_ignore_list so usbhid does not bind to it.
-> 
-> Tested on 7.3.4 (Fedora 45) with the equivalent boot parameter
-> usbhid.quirks=0x054c:0x0994:0x4: 13 connections in charging mode, with
-> no probe timeout and no input device, and the camera charged its
-> battery to full.
-> 
-> The problem was found, and this patch and its changelog were drafted,
-> with the help of an AI assistant (Claude) that analysed the kernel log
-> and the device's USB and HID descriptors; I reviewed and tested the
-> change.
-> 
-> Signed-off-by: John Vrachnis <john.al.vra@gmail.com>
-> ---
-> Side note: the older Sony NEX-5R exposes a similar "USB Charger" HID
-> interface (054c:05b2, a consumer-control descriptor) in charging mode.
-> It did not show the probe timeout in 6 connections on the same
-> controller, so it is not included.
+> Signed-off-by: Stijn Cleynhens <stijncleynhens@gmail.com>
 
 Applied, thanks.
 

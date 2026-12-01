@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126696;
-	b=oSZ+bSb6LJOZHre9N2yMhc1YT9xXn1O7X87taPlgmcVUTbE4W5FrY16RrWxihRSmR3TN
-	 G36KhPCmyEOYv9VbxjGMje0JBcS3VwmTa2JgY+GmUCzQ2t5yoREEhAXxIK7krKyLfZ1GS
-	 dTyhi/1FzCSv1gLOiToMfoBGBSNUP/DagJg5LKu4mL08QAz+debMhxfwIoo6K7eiYQ1O/
-	 k9igK+a45l3vCRMJbkknOAf/DEOx/iqKPnbVXt4riJheS+YCr4dczSVz6Bk1/JIYDUaTA
-	 23NelcoFm0TV54ow3fyyXY4sNlmeVwSXqRvtpMj/I+Bn+Y9mmnrEhO5lDc7z4ku2rrQ==
+	t=1796126793;
+	b=z1YbezcthSXvYdDFLDaPAFavxPYL1RpynPkoEm69ZkmFmcSBMbQ4iqcXxZQM/zZF+F9k
+	 EbVqPW6TIjqZ7TPW+6Df7t2a2VHcomL+tTiLy+JnSAw2u2E/C2m2bfPKAIxPRqfw415+M
+	 f/FBGN6sDXtWbWuAx+ykHTSjhXkjCx2/oQVNxwXbMzFvk62CzVdn0xpI78yvqXLJJPw33
+	 udu4E1Zqu4FPtL6pP5Cb8LPzHJk0NgLeGKpj1ymaPsWURL3rW4tW/P2B6Dl6d8J9emWcf
+	 yOJ4SW5B+34fdi+2gUGQz7fH9b/6cBOyVL99LrXyMPTKujlxkaOKf09XJ55jngwRuTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126793;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=4ZG17tNM4EKdKIRwVt0+XOWVQSWw790cubwtp017VAs=;
-	b=J8hjU9ofS5z3V/woJSAaJlvggfHbws1kZM3loY8b5WqPY299Fv7SIesnKoYPL63lG4Jp
-	 rtRJeJj3exPDm5BLVaxhgeLqSWozzWdam/tihqL6peo/530jXenFrOHbxf0V1En/BZpLA
-	 yQVmpQZuawounL/7l3J32XA1Dnp/XuCCXUturnpsfPFUNPdbk8PhZxT5AOclggyE6tYyB
-	 1sXaV5yQin0sKgiw7SfbUbTF2QDGQptkB94bUAU9KV+i0+iYazndg04730mTLvkAn0r/Z
-	 i4wmn74nWLspo/nHXDM1/W6MkQIf5ZC/8fE+O7n12kU49yjzSparmNfJVdnfsThoBKQ==
+	bh=tnoM0FNEyrjBFhE6zde4uOf3B6UheckWfViuenq62u8=;
+	b=RzpKtG8ORCRThh67dJycJOyeJWTzGlaPPDu/NV9qzw3+dcSF3IG0Z8QbBouaOEp3L1bt
+	 N0kLb8WA3zSTBzsVIu3mZbAC37lsMxskOy/80iZlRTeGlrPXDn2rssqHMzp9XJZZdxeU3
+	 k7cl3/4zrhVEJvl3cGH5LpmbeAq2tRwHlDcOxg42ocTb7XZmtuT6a3Z0beEeSI2xQRqeX
+	 5c+iXFp6kzX2nKjWnPCT3mhyX+DhvCsdgrDfPQnyut/H9DWXIgJNL99LDgIE/spk8nHE/
+	 90nePof6b4dcfIsD8kDlz9ISSyfcoZ/r/+ICIPOpGf7cDncdwnUZbqCMNmDQHTTX8IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WTQyme/k";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJguysfG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 089EE606A327;
-	Tue,  1 Dec 2026 12:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72EB606A32A;
+	Tue,  1 Dec 2026 12:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTQyme/k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3E61F000C1;
-	Tue,  1 Dec 2026 12:04:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJguysfG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D513D1F00923;
+	Tue,  1 Dec 2026 12:06:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126695;
-	bh=4ZG17tNM4EKdKIRwVt0+XOWVQSWw790cubwtp017VAs=;
+	s=k20260515; t=1796126793;
+	bh=tnoM0FNEyrjBFhE6zde4uOf3B6UheckWfViuenq62u8=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=WTQyme/kd9C9ogZbBFwXY/Ww2CVHMO4vxXvYWW6Hx2Oc2UCXTmA5QRQaMXbgNnpgB
-	 MCGVBDSFRlOqheY+M6xTdogP3cv0grShHI6LknntUhJcpUWhIB+9mOG6uHm1xOvRAt
-	 DYK993hwPtfBfTMIHBqVtUC+DFYx6jzo4+km6WpkEyqRte49m/XPOOexIbomnMM3O1
-	 DxGMKLXxVllvzKuHBgNXElpEqafJQotmXBaXv92zLwAVIRCMr0McwhE6N1y51KWN4A
-	 t03zB1li43xvA36Q23ri7Nypk4E6WGnYMNgLqDqHUONjd0vJzjfvTg4b1Vi0CLYX00
-	 TgVfcY1WGyjXg==
-Date: Tue, 1 Dec 2026 13:04:53 +0100 (CET)
+	b=PJguysfGgQ6ij9bCTTqD0Dv2/rX/dWhOCB8TasPwTlFbZutvMaYRzVw6p/67/jZfY
+	 G9q4274vgPwM9GzI6Yn7eoZDfYHP4oNDakiUNUq3VI4xfeuWgh8NRLILdNxcYv7n5K
+	 y3mU73MYqFp2NF3TqvAPOXJQkMVdIurA6+iCIeW4owUtyokDLuziHyv9wG7N1gnDex
+	 ADYIY/FWFpTd1XMwdYS9iW5Sp5QTyfr4f8cDoQIJ5KA5MUbLWKEmnwb3CcSf54oL/q
+	 LynJb70bDahtvLVADB/T7lk0DYOhM/mCizC2kaiZlnQnumpy1N9+3yNXPLcnXbh7TP
+	 wkZ9tzNf2BxUQ==
+Date: Tue, 1 Dec 2026 13:06:30 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Tristan Madani <tristmd@gmail.com>
-cc: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
-    Benjamin Tissoires <bentiss@kernel.org>, 
-    Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
-    Mark Pearson <mpearson-lenovo@squebb.ca>, linux-input@vger.kernel.org, 
-    stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH v3 0/2] HID: intel-thc-hid: validate ACPI buffer
- lengths
-In-Reply-To: <20261029141037.2655603-1-tristmd@gmail.com>
-Message-ID: <416482o0-9o5o-2478-90np-r1p96390pn06@xreary.bet>
-References: <20261029141037.2655603-1-tristmd@gmail.com>
+To: Martin Oberleiter <martin.oberleiter@netixx.it>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] HID: steelseries: Add Rival 3 Wireless battery
+ reporting
+In-Reply-To: <20261030-rival3-battery-v1-2-6b1feeaf1f52@netixx.it>
+Message-ID: <1r941rr7-s7nr-o1sr-n5s8-8o8ro4q8pr15@xreary.bet>
+References: <20261030-rival3-battery-v1-0-6b1feeaf1f52@netixx.it> <20261030-rival3-battery-v1-2-6b1feeaf1f52@netixx.it>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -63,15 +60,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Thu, 29 Oct 2026, Tristan Madani wrote:
+On Fri, 30 Oct 2026, Martin Oberleiter via B4 Relay wrote:
 
-> From: Tristan Madani <tristan@talencesecurity.com>
+> From: Martin Oberleiter <martin.oberleiter@netixx.it>
 > 
-> The QuickSPI and QuickI2C ACPI helper functions copy firmware-returned
-> buffers without verifying their length.  This series adds buf_size
-> parameters and overflow checks.
+> The Rival 3 Wireless mouse in 2.4 GHz mode (receiver 1038:1830) reports
+> its battery level on request: an output report AA 01 on the vendor
+> interface (interface 3) is answered through the receiver about 80 ms
+> later by an input report holding the level in percent in the first
+> byte and a charging flag in the third, followed by zero padding. While
+> the mouse is off or asleep, the receiver does not answer. This is the
+> protocol rivalcfg uses.
+> 
+> Register a power supply on that interface and poll it from a delayed
+> work: every 10 minutes while the mouse answers, every minute while it
+> does not, and right after resume. As the reply carries no command echo,
+> it is only accepted while one is awaited and if it has the expected
+> shape. If the mouse does not answer within 500 ms, the status becomes
+> unknown and the last level is kept. Until the first reply, report 100%
+> with an unknown status, as the Arctis headset support does, to avoid a
+> spurious low battery warning. The mouse's other interfaces are left
+> closed until userspace opens them, as with hid-generic.
+> 
+> The status polling in hid-steelseries-arctis is not reused: it is built
+> around headsets with sync and async interfaces and a connection status,
+> while the mouse needs a single request with a reply timeout.
+> 
+> Userspace talking to interface 3 through hidraw at the same time (e.g.
+> rivalcfg) can see the driver's replies, and a reply to its own command
+> with the same shape would be taken as a battery reply.
+> 
+> Tested on a Rival 3 Wireless with its 2.4 GHz receiver: the battery
+> shows up with the level the mouse reports, the status becomes unknown
+> while the mouse is off, and the level is back within a minute of
+> switching it on. Mouse input is unaffected.
+> 
+> The protocol was verified on the device and the driver and this
+> changelog were written with the help of an AI coding assistant (Claude
+> Code).
+> 
+> Signed-off-by: Martin Oberleiter <martin.oberleiter@netixx.it>
 
-Applied, thanks.
+Applied, thank you.
 
 -- 
 Jiri Kosina

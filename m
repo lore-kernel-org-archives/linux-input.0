@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135206;
-	b=OQnwUTOa4kJNcHU0IDyq2++HAJEMj2g7iZaUoretbplj6PZTqauYXEsc3mc/w2CB7sm2
-	 GSJY8rO03cuJJ+R4MQvArwkg0S1V5p8WF/8EVX6tGLMC9du7+s+mJZgcl+I8VM9uiDhB7
-	 DKIgNNZWGC8J/ScuzBaAIF/j4nfYnFiTvTaCg+NETW4b4XFbz0blxN8pHJ3lt4ZhThvC9
-	 lnleft9n1oO17v4mLisVipVHAxEJe29ELfzK1OibsdfL1Zv9NyJm2ZAj/2eBvtcAsmzQB
-	 TLv6JcThv3WxIvt8XAiq4XOVStOeEOu3A8tBJYYVkd6tQ54Xbsfcnuk/eqYs2qCIlSA==
+	t=1796135891;
+	b=4eNnxoBFYCkxzrklGgCsnS6g63oR1FLpDvleAm6kgJiy0CLyrU79jjy1zgLZfoOULO9n
+	 G79ey2IS3ISA0ga7svVnQCQUk1ZamwrDrpUfcnl03VXWOtv9A8s2m8Wp0cA7k9KhTNu4v
+	 m4WC8hVlCHwnwcnJ9EX/kqmq7zsTLdxHMzEK0Vy2N4KCezF2+8jTIyNHZ2TCrcSg5I1Kh
+	 thmoHBbDN1TZzcxLnYxTRUSKKCITAy33SxIQSLrY4hIkYIcBDfqtg3NCX65QMTcoft+et
+	 Ac1Fl7eQ2cU500d6KmqSrYcRY76z795fMms3isNISIkL0tNHqgWeXnlOnrtSF8dtAsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135206;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=RS+I4XRrxQKslE2lSMf0pw50i749qhTc+vU81xmkzeQ=;
-	b=ngszirtoXCw8nVXiZrDECzpuM9MLR7eSeZorA9PuM6yb/+RMd/a9tI7aBvEmBM5WLstF
-	 +jCLMVFBvOG6h7p50AenhUCXY4HVyzD2nObObDN8A1Be/MSKOoYyfYao/LwBxEd4q02Y5
-	 dAjbpKVPJprxkndv7ITfMg8b9WbKBSkJOQrJnCHeLcWmGXYFTGYOpu0nZLfw4yqPgfF4u
-	 n/Xi4y5Vb24dpeU5n9CVU1NdVemLejYgfPnZSMoVSdgRAr+UpTcRCRnLLtFEyioa/NjVQ
-	 fh3Ks/wkTfarlvvDhAySmDguM2b5dEZUmn1fHkJ/5svnlTcXsgeUwNh0KDBiuzi6XTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135891;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Zt1vuKoOPM7di++UOtTVveiVXmKE6t6WX+MHWM+VWgM=;
+	b=Z5IzyWvLvFmlgMRJ07l6Kz5OgJRQ6/a7N7kpVWTSKLEV4ltYaxKEK1v2K7IuUTjNDq90
+	 EHNh2xzyxRu4HDoSmHM2KphkxX+pp0Nvs1HairkPutupfbK1CLBrQbMb8ArQFFWUn2d3U
+	 jyFbA4pLBz9RILCs0HU4l1uNUrGWNrdmvoTmOyVa9cMdnG5NSbXtntdfK6Sl84a9VADMB
+	 CYYZWyzg1gwZQIIksOHoTmqEJJ/XNdnhdx9fvgGVvdllqUwLTSNagg2NKtsdYXWvKfRQx
+	 BzdEpOoxt18ms3ZmOdC47QKFRpVN5Q9rFK+UZVQb7pvKnOZ+wrfzvTEwX/QCPpcI2vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAz7FFiH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mX+4d/YI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79FC606A31A;
-	Tue,  1 Dec 2026 14:26:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BCC4606A320;
+	Tue,  1 Dec 2026 14:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAz7FFiH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA51E1F000C1;
-	Tue,  1 Dec 2026 14:26:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mX+4d/YI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81F031F00899;
+	Tue,  1 Dec 2026 14:38:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135205;
-	bh=RS+I4XRrxQKslE2lSMf0pw50i749qhTc+vU81xmkzeQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=iAz7FFiHiYQJKsgSdEvo1usO+4KM/HU8HLaRUXsUqeMP2tspJC2GZ0xEilNR+mOOs
-	 npAmHPH2/GJ4NLwfl5aivTkkv+m8v7ISjRdUiVM8DpyUxf5ZSEg1ut65e940wmmbbM
-	 NcGeQP8UefvU1ehOxjahOhmHukJk/2cbyaY+0IF4xmrTOWggMfhOlSqppR/scbuabx
-	 ZRlTjfai53EbqdYCWxmtkt4QIQUIQJ/joCS1d+EjvWt+qQyHJm1WejPYaeNS/NE2RZ
-	 ivxvv+oVHh/ffiy3kiOqK8mr7TuqUbNnUUrEkUfnjr1b5Alqx69pwKdI0RO74rYktB
-	 FHT2xzTfE5rpg==
+	s=k20260515; t=1796135890;
+	bh=Zt1vuKoOPM7di++UOtTVveiVXmKE6t6WX+MHWM+VWgM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mX+4d/YIw/TKBRZwKpJMWo6J4Baeso/sVo5WO46vdRvKjcDw0dmM0LbSkEmMLkhAV
+	 DOUe0KUFixCeu3OKuQtMZvxJf8ozsrCjssO9qTWrcfSTzRka3gl7KLt5Ue2dtiunqy
+	 Q/8aCX3XfmZvHG2NBiHmTR37KFWVlY36y/QKS86BVhZSZ5tY2i34DDSGFvmgefvPtW
+	 3ZTpSlWfmc1uDJowX/IUXZJMDaIV1Xt+KU3zfg5Fx9/Yxv9paDOtqqfZ3Azf27XcAL
+	 /PDSguo1mBCKCHfWVFX3ntFJwsqbt59Fkhwzn3BSzxpOeBPGUso+z6FL/7qlmJ08fv
+	 D8OJ9mU9nzqNQ==
+Date: Tue, 1 Dec 2026 15:38:05 +0100
 From: Benjamin Tissoires <bentiss@kernel.org>
-To: linux-input@vger.kernel.org, jikos@kernel.org, 
- Archie Pusaka <apusaka@google.com>
-Cc: lains@riseup.net, hadess@hadess.net, linux-kernel@vger.kernel.org
-In-Reply-To: <20261027061258.3900768-1-apusaka@google.com>
-References: <20261027061258.3900768-1-apusaka@google.com>
-Subject: Re: [PATCH] HID: logitech-hidpp: connect Bluetooth devices before
- HID++ handshake
-Message-Id: <179613520043.328104.10914032548380142157.b4-ty@b4>
-Date: Tue, 01 Dec 2026 15:26:40 +0100
+To: Jiri Kosina <jikos@kernel.org>
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>, 
+	Cristian Mazzotta <cmmazzo@icloud.com>, Armin Wolf <W_Armin@gmx.de>, linux-kernel@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	Tim Guttzeit <tgu@tuxedocomputers.com>, Werner Sembach <wse@tuxedocomputers.com>, 
+	Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>, Hans de Goede <hansg@kernel.org>, Pavel Machek <pavel@ucw.cz>
+Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via
+ hid-lamparray helper
+Message-ID: <aw7aOP1a0Q5x9l-N@beelink>
+References: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
+ <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
+ <n4r1s38r-r33s-10ns-23r2-s32qo4n6700o@xreary.bet>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,26 +62,40 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796135204; l=422;
- i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
- bh=K9IHYE9k6rkjBZlQm3y9tAiU71QKRyz626XcgOfoGa0=;
- b=bnhcmSYzRUwgRkqvNj2cKGf91w883oaC07zxOqNk3tak0dAFP/FE2hDSZkvBqYQwdUOTDDeZu
- +z7BqiFNhm+AXbbvWHJA8jWpT5k1AW93MiPMexwJU7eOZK69g+oNzNR
-X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
- pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <n4r1s38r-r33s-10ns-23r2-s32qo4n6700o@xreary.bet>
 
-On Tue, 27 Oct 2026 06:12:58 +0000, Archie Pusaka wrote:
-> HID: logitech-hidpp: connect Bluetooth devices before HID++ handshake
+Hi Aaron,
 
-Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/logitech), thanks!
+On Dec 01 2026, Jiri Kosina wrote:
+> On Tue, 1 Dec 2026, Aaron Erhardt wrote:
+> 
+> > > Add a new hid-lamparray helper module and integrate it with the
+> > > hid-generic driver.
+> > 
+> > Since this has been sitting around for a while without any feedback by a
+> > maintainer I think it's valid to raise the question whether this will ever be
+> > merged or what changes would be required to get it merged.
+> 
+> Because maintainers are swamped by all the LLM-assisted patch submissions 
+> that we're being constantly bombarded by. Please be patient, thanks for 
+> understanding.
+> 
 
-[1/1] HID: logitech-hidpp: connect Bluetooth devices before HID++ handshake
-      https://git.kernel.org/hid/hid/c/9224fec32ad6
+There's that, but also sashiko expressed some Critical and High warnings
+in its replies. I don't think we should fix all of Sashiko's remarks,
+but we better tackle the potential leaks with a second pair of eyes,
+because otherwise there will be more CVEs coming your way :(.
+
+Some of Sashiko remarks are easy enough to respin (uninitialed buf[0],
+memset to 0 or reset in error path) and allow to have a much better
+driver. And again, we don't require all of Sashiko's comments to be
+fixed. Some can be just explained that they are unlikely to happen.
+
+This greatly reduce the work we have to do on each patch series if we
+(maintainers) don't need to understand every Sashiko complain and
+analyse the validity of each of them.
 
 Cheers,
--- 
-Benjamin Tissoires <bentiss@kernel.org>
-
+Benjamin

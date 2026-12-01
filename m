@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796083921;
-	b=hgOaTPJE4zSuMZSoqSfaJsVX3fxobHJVPOGSoH7XstW88F046LClZ1UVQAgprVj1c9H8
-	 6b6Yb8H3uStYaE9u1+vcmMpLCbrnGUenho0fSHHGp6TjsfRWbQJC+BatHxA5hX1Yz6G7b
-	 xgviefHySlTQ2m63qLzKnMSOU0GK6NiugjW3S5Bsa7t8HUwis7ZUg3hvzxqn3kJzKNZvY
-	 3vmPrquojTdy7mUWqD7ShLYx2N/Qn0E6ZKryJst8IlHipCrJMkalLBVlghpdERLAm1f4m
-	 AB0qaCOeT7eLBwM3vvkhF0n9NZwGTJ9ElHQjBe4ICV3DOfmrJfI8Vti4zpOqpQ0i/bw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083921;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796088311;
+	b=brVrnc02VxO6E8FVXLTAioNked64pC+XWEXqxl+A3bSkvGGDetfqNni6kVNvHskc4oTl
+	 W7LM2qGWHs1Dp3OPP2m0I3XR6+BmmQ/ie8bCqETUVSbIOVn6sXZPHH6aXKT3oAkdtr49j
+	 LUi4JnW2pFSkM4/Dqja020hNyrva2vhKgXOUaYtlnmgViA6pXq+axYIJV1aLU+UohPVvX
+	 UxStDlALHMp9OheTggSBQ7WCdkpy+qUt1fTqqSK2yk+U4REtjsXHTMRWnFS2mq4U9mLWj
+	 rJ9V8tRGDaVDO05ikkA9FLO7JjnSUyG+U21jSHKwaCcuFPh0mauK/3VwlzaqILLufFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jHMCo5zK1G0FFSR/2oUeeI6mb5Q4sA71FnCb8Fa7cdQ=;
-	b=XTpkqF8XEP0c3MiDbCSR7dJhfMxGol6YrylyP0kp+nBJrs6SXH0/aGGjwU+qj2h8vl1o
-	 vjbE5PCY4rCLGrgvqIDaiN0PQsdvNNV4LflL6l6ItDXsHXJDnxyu2qNRVk86UwmeErTyO
-	 kTtPbeEnmCXPygOnQfTCgt0BRFiVX/cTJw6YOUqEh15EnDVyRj6wsqjVSInGw1IQIYTCe
-	 VpRCGbkkH/NsVCwyXqHoKwtnGIFdUVvlmFsPHk1hceyhtkYXpbijFHjo+YH4k6LU7BMF/
-	 HaelCEuPwNVmlG75Ge85F/C2UmeaggCGzgFNgcnNb1PKq777tIpf0r/LIRWIV5Oao5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L+GlSCBMbpLosD299p3zgqBOMvLGd4aj8h3RbPMtctE=;
+	b=4B81ps1jhMJKFk/5Dyl3ayLACGokoWpBFGeKKp56pjlsD8ti+0OkHQDpfR0L8XPBoe5B
+	 8kSulJ8IunlziFO/6+fVc8XX/b44GadLEBFdI/egVB3jBEb52+h/cXzRxitFZEvvIWeg7
+	 z1VHL13vQvhmoGxxYbQZa7IdgQvoGes7CkDvlqEL1mZwEtgGooOjL4tIFxRGvugdv5MMF
+	 PiWLOEmZvDzoXbntIFwWe1FETLpRe2YAVtgv2kEUfN3LBAvGlTsdys/GgekpJ2YqtIi9M
+	 p7ICEm4ClcHxEoff3GDQ8+TaGYyYdq4Tc+urXwR7H/SGJdfkaPMlv0u1UAlCM6XY15w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jNwsxDXc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ix+Hnin8;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D852E606A31A
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 00:12:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D852E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3292D606A325
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 01:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3292D606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jNwsxDXc
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9217800e7f3so57573896d6.0
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 16:12:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796083920; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ch/szvKXbo0IdpLLl73/V5Ae6837QuaATG/o/kPeJ8aE5pY8kIUBJhIrnNYF87pNPV
-         PoDz6rH8lgJ+bKh1uQzusmpj/ST5MEynX/ESXnjiOdll0lE0skaKDMGRP2TuKZ0Jf5P8
-         1z38HdIxm7wlNcK2126G0i+TxyRZwXrOb5lCbLddnlB22NdEG4Ce0txBkDckmZV/o6w2
-         Ii7W8HsKKJ+4BCx3PSVcZ94w0kmYXx6SUNkapAnReISbQtwlxxwV7x9pOuLi4o+LS5WQ
-         VexClv1ddx0lXS1jDqw2gfxpzzUDzWqiiF5pJ+z7CrY3+ZEb44Web/z14bPb/Fzz9x/F
-         qoRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jHMCo5zK1G0FFSR/2oUeeI6mb5Q4sA71FnCb8Fa7cdQ=;
-        fh=SlteUcHECvBJNKu/4B3N0qMAIu1Qec8TXufAo4pbgrE=;
-        b=mF9/V/vXWfNr5PWIQP2TeOuVSrjXJEwrqbJqSw5k8wu60HywAJCYuMbrvkaMmTUOnu
-         5/FPye68Fht2kDX4jAsesLS9oMpkx9KVqC5ajRIMCAAsv4eZNtS6o7faWWmWJSV5Cg2J
-         v02J5yqRD/OWA6zBi9dmK3/ddcgjVS56yURQ+v8dAkvqX9uy0uYttWUexGIDM7hDt3Yy
-         NuwTKBc5KqzD54sbCc0cK9RqbNjF/xeXnT2gbPtvB6hURXKHB/2hX1wlHE9kBBrrE4nd
-         SaNwiGbKfHZFQ/C15vHUMddxttV48aQpUx+wVrMQYxh2rEO+OZd2+vC6wsF0QshPyWlS
-         AhiQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ix+Hnin8
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a2761c69fbso18612390c88.0
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 17:25:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796083920; x=1796688720; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jHMCo5zK1G0FFSR/2oUeeI6mb5Q4sA71FnCb8Fa7cdQ=;
-        b=jNwsxDXchOLJHYK+rnTUL9+iHzmMsfvNvbxraZC+w9syZwmPE3YxDAmNRCv1GLjs6e
-         cxqfX5lRjsSZSiQkETCQ/tuNkRYDKhrf+CZBdXlYTHaPNdS9cHLMijPTTc2TYnDZcWMI
-         MVRhioCJ9Q37zifGgEF3wCVZWz+811jNER9a/KJMp/zWa6k8WbbS3UJNhHDZUvltepHv
-         AD/1vU2uaTvwqlSPvDqS3jCLOD+pamQluC5BQzoXvfpHDZwtutJUNiNYMFvl9Qnf7qgF
-         +JkrxN5LEwMHO3PAwI1eVziv+j9dIrqfx6gxzfyShXSgQE/3MRoUFR1IwU2lli8C8si4
-         l7AA==
+        d=gmail.com; s=20260707; t=1796088310; x=1796693110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L+GlSCBMbpLosD299p3zgqBOMvLGd4aj8h3RbPMtctE=;
+        b=ix+Hnin82NFedsp63JEwbF9IAZ1kqxs5DnnJNWyjkATJqnskCiD+GHqjfCtBmm0OzP
+         Ds5hdp0NWmT6Jzx5WxBe2rXcP/w2gDOG3U+RzhGkKJvofe9v+u53lmqsdeTQn8VIN01j
+         nQ9Vhx05MDMGAp9bsTnWwR5sbeDmQnKCuLArvef+niOob+tBdLcF70yo6yVNavV5Tfm2
+         0Ve5izwL/E5ua3UGBXqK3AHq4V9BHitmzxsNO6i3LmFZFAkKq+v7EWb+BgF0rSnRjJ+i
+         Iy9SxoSNvugmpLPFpNlbsT8Y2JwgCR1hiTkTwpRm/ekTtyIxH08rXPeShhx/NRRlM7E3
+         W/Tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796083920; x=1796688720;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jHMCo5zK1G0FFSR/2oUeeI6mb5Q4sA71FnCb8Fa7cdQ=;
-        b=xGF+nujhqZ+E3bFO+0Rsi3WwoBfKrp0yia3WL/ZZmykRYDGYqQiNznOKQk3rfl3Hqw
-         fHyn1isZCaMyevI6fBItyXsm/yACpxZZXJsDkqOWw+pd9NCDAXqzqE9ABp5ia12evylO
-         yfFEs3f8QeOu074ECgFTg9B/GUHyXAYZNpvjJJjcZd8/nz6joxbEWywYMmkTRjhbYBN7
-         BFMR6RByBD1KkKqUBzbowF3BFPv0ILcZquGuRkZW2p8durrffxmbj0SlO+K0u+vg4YMW
-         geSPkhUsDMZPzADJ9rLtLWmWVxg0tGjKtwS+3o5Hv1sx9vsFlyteTFiDBTDCQTK1sjAU
-         OyRw==
-X-Forwarded-Encrypted: i=1; AL+hErG5tUa5J5OnWvufYtCTsuzowrvD8M0hFFC2tk6MvlzqDin4OasK7lNQ71YJB5M6bL352NTt2mRf2ZT8dQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gKFbIT5mi+5zyejb+nap2rRSOertqjGa+Safx1dD4lY2J/IhD
-	4Nw/ir/GERcP/GREhk47NqX2rK/i2hROX2eBHBkztZy/YlHkYJK4LxQOxHslYd45Sbt7iXVc4fD
-	Gru0dMB2WDa3p7nJpyUKV4aw/V0DD3SE=
-X-Gm-Gg: AZFdTZf7w5YaVx6TLJkO3U5Yg2JzCtgwfHLIafZrN/2fWzc/qmYyc7oRQAwvWqho1fA
-	xA6kVIo7Pcul9ezkKQ7KqUrXYx21r6XhQFSyytsVhrf1+IaYAzFJH1KyhfzXrqgMp5CiSpbH7CU
-	xceBt47Q6dTp/ZFossZqKiMJYSxIPQf25+70x2lGW3fdH7KDeYge7OHp3Niv5bZkHGzb1XZOya2
-	Ret71UryNqDB6VIoqlg3VClPW/cmfJpMGhG3F9VNokAeZFf/suAvZk/uWUmUITzTikI5k57Knax
-	yeHyenuihZr2gEucn3o7bSXeQYL83MOIHWRJdZrqlbEpXdjjKdglQdL0lq8R0LgXn8lAV3+Ex/x
-	JP5uTqVzzA+uk9C7xJXiRaQy9OItpL/zZ2zFfYA==
-X-Received: by 2002:a05:6214:6206:b0:91c:52f2:b469 with SMTP id
- 6a1803df08f44-92134aae832mr480613676d6.15.1796083919589; Mon, 30 Nov 2026
- 16:11:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796088310; x=1796693110;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L+GlSCBMbpLosD299p3zgqBOMvLGd4aj8h3RbPMtctE=;
+        b=ys+XQ31d/qxqzhcPyntKuxFtOocZQNCk1+5nOScMG/rWUZ3xX7mTxrKU3ln58uKmrF
+         Sl71A9OKio/+PsXUcc0ZiwUK+v3t+IjsLFgp5wNxycykeDNB5kL3DLnn8H2hzu5ywpLf
+         8T0JJlJUbjwjNzR+VQH0mj+NEL9Er+mw+RiFnOeXDJs7fGz/CEXUYZswo9zKRNYVRqbf
+         yjfnzPESmyc6d7EJjLXca0AxfPhrHk4uAqu+tZHy+iS1CPeQ9FWyY1kdGc7V2le53U6m
+         LBaPqEZHanEEcUn2F31v+EibQ9UnURPyTk5V8ODb4HRRdaLM3GEKY3/pCBSs1qJsfudb
+         fXXw==
+X-Gm-Message-State: APuU4Z+yLexEUSr7FOlRJCCLQF0bTcwbiZE237kAAEBbO4d9O3DE1ded
+	A16niEGWQrpd1RfZs4dXfPyGw7R7Y/in9j0V9AMhqhulWpe8ZC8poFtvlLXYcw==
+X-Gm-Gg: AZFdTZf8F0LGKUULFaWvJL+RL2FhcKqSIJwM1hxOaJan2BpRAmzTGQ6psDai5HdGEgE
+	TcGurXgG8Qq5lRPg6VYRm1J8pvDlQBR0Q6fgWo3FISTk3Wg5sNEcAb07LOXJUW5n5u2dwVIpLw2
+	hEyb03NCDd5laiyATLj9InWau1Kf3CDu21jB1mLsd/TeJVYGIpBvhPIffyNykv4eWwFfu+MkFJb
+	HhOihURrE6Ze1ttKHMXZtNeOIlkfbrDlKwNJN2MMnkdOCXu1dN7+95dQQfmKcvvOFLBC0aBO5dM
+	8P0vrgqE8wCh66K4+11br7ZB7ZYyzfOS9Fq5IXyTzcIjgd0LxkPWa7aH/6K5Kr9EMyHqlhQNesh
+	zQI118kIkE+2mfhle4EZv6/KaSbsmK8Q781KheTCXNqMV7kCCEIHu4vcD50yTQLuhXk7+tgdImi
+	p1u4ArCPW5CBwx2IFFMOmOLudg2zXL/RmdFdU2gq+s85TZeV0NCfpfdhtBzLt6OS6d1rP0EHaDC
+	qT0vkqyFH9oFGVpA1XSBcnV50D60H3zxqnKAGR98WHfaesO7lCGxRWRPAsC/4T2JLaCZ3vHl269
+	kjiPaWIJXrxHbXrO+vMBKo6XorpfrdXj95JAvJNPWl5KbuGm7Ay5YQXCSlXS17yZto+derEEfSr
+	z0QBnNxFGDbmLhlAjEaG+iC8OF2kPNA==
+X-Received: by 2002:a05:7022:285:20b0:1b5:75d1:3c98 with SMTP id a92af1059eb24-1b575d13eeemr25046955c88.8.1796088310188;
+        Mon, 30 Nov 2026 17:25:10 -0800 (PST)
+Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567e2bd1sm78567761c88.3.2026.11.30.17.25.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 17:25:09 -0800 (PST)
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: Kenhou Iijima <kenhou@kenhou.net>
+Cc: linux-input@vger.kernel.org,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Ana Veto <green.koala2979@fastmail.com>
+Subject: Re: [PATCH v3] HID: hid-msi: Ignore unexpected 0x06 ACKs outside WRITE_PROFILE_DATA
+Date: Mon, 30 Nov 2026 17:25:05 -0800
+Message-ID: <20261201012506.2313913-1-derekjohn.clark@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261116134633.5498-1-kenhou@kenhou.net>
+References: <20261114101045.21986-1-kenhou@kenhou.net> <20261114125059.17772-1-kenhou@kenhou.net> <20261116134633.5498-1-kenhou@kenhou.net>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,130 +99,105 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-playstation-battery-uevent-v1-1-717657f5ea2b@seanjseymour.com>
-In-Reply-To: <20261130-playstation-battery-uevent-v1-1-717657f5ea2b@seanjseymour.com>
-From: Roderick Colenbrander <thunderbird2k@gmail.com>
-Date: Mon, 30 Nov 2026 16:11:47 -0800
-X-Gm-Features: Aa3M54rPJ-5SHOtzLzo4P3Lamk9P0Q4ECGkLSyM2k7hCrkWhbbZyXRzZyOeANlI
-Message-ID: <CAEc3jaDm8_VOwRNVxXqT8roU+Qd=_KTUiYttdQoBvTjq50fMgw@mail.gmail.com>
-Subject: Re: [PATCH] HID: playstation: notify power supply core of battery changes
-To: sean@seanjseymour.com
-Cc: Roderick Colenbrander <roderick.colenbrander@sony.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Sean,
+On Mon, 16 Nov 2026, Kenhou Iijima wrote:
+> Only WRITE_PROFILE_DATA (0x21) waits for a generic 0x06 ACK; reads wait
+> for their own ACK command types. Complete send_cmd_complete on an ACK
+> only while WRITE_PROFILE_DATA is pending, ...
 
-Thanks for sharing your patch, I think it looks good and approved from my s=
-ide.
+Kenhou,
+
+Dropping the drain work and the .reset_resume hook deconflicts my pending
+series that uses it to re-read the gamepad mode and the RGB profile after
+a bus reset. Thank you for that.
+
+The guard can still be completed by a subsequent WRITE_PROFILE_DATA within
+the ACK window.
+
+  t=0      store: WRITE_PROFILE_DATA, then SYNC_TO_ROM with timeout 0
+  t=4ms    ACK 1 arrives, consumed by the orphan_ack_pending path
+  t=10ms   next store: WRITE_PROFILE_DATA is the outstanding command
+  t=560ms  ACK 2, the commit ACK for the command sent at t=0, arrives.
+           With your guard it matches waiting_cmd == WRITE_PROFILE_DATA,
+           so it completes that write. The store returns success for a
+           write the MCU has not acknowledged, and the write's own ACK is
+           then discarded because waiting_cmd is NONE by then.
+
+If we add a counter of the ACK's incremented when the command that
+produces it is sent, and drop it wherever it lands, then we can satisfy an
+arbitrary number of sequential calls. Something like:
+
+<8>
+---
+ drivers/hid/hid-msi.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -339,6 +339,7 @@
+ 	spinlock_t profile_lock; /* Lock for profile_pending read/write */
+ 	struct hid_device *hdev;
+ 	bool orphan_ack_pending;
++	u8 late_acks; /* Second generic ACK the MCU still owes, guarded by cmd_lock */
+ 	struct mutex cfg_mutex; /* mutex for synchronous data */
+ 	struct mutex rom_mutex; /* mutex for SYNC_TO_ROM calls */
+ 	spinlock_t cmd_lock; /* Lock for cmd data read/write */
+@@ -531,6 +532,12 @@
+ 			break;
+ 		}
+ 
++		if (drvdata->late_acks) {
++			drvdata->late_acks--;
++			dev_dbg(&drvdata->hdev->dev, "Dropped a counted MCU ACK\n");
++			break;
++		}
++
+ 		if (drvdata->waiting_cmd != CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA) {
+ 			/*
+ 			 * Only WRITE_PROFILE_DATA waits for a generic 0x06 ACK;
+@@ -619,6 +626,15 @@
+ 			reinit_completion(&drvdata->orphan_ack_complete);
+ 			drvdata->waiting_cmd = CLAW_COMMAND_TYPE_NONE;
+ 			drvdata->orphan_ack_pending = true;
++			/*
++			 * SYNC_TO_ROM and SWITCH_MODE answer a second time, long after
++			 * the transfer that produced it. Count the extra ACK so it is
++			 * dropped wherever it lands rather than taken for the reply of
++			 * whatever command is pending when it arrives.
++			 */
++			if (index == CLAW_COMMAND_TYPE_SYNC_TO_ROM ||
++			    index == CLAW_COMMAND_TYPE_SWITCH_MODE)
++				drvdata->late_acks++;
+ 		}
+ 	}
+ 
+@@ -652,6 +668,7 @@
+ 	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
+ 		drvdata->waiting_cmd = CLAW_COMMAND_TYPE_NONE;
+ 		drvdata->orphan_ack_pending = false;
++		drvdata->late_acks = 0;
+ 	}
+ 	return ret;
+ }
+@@ -2028,6 +2045,10 @@
+ 	cancel_delayed_work_sync(&drvdata->cfg_setup);
+ 	cancel_delayed_work_sync(&drvdata->rgb_queue);
+ 
++	/* A counted ACK can be overtaken by suspend and never arrive. */
++	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
++		drvdata->late_acks = 0;
++
+ 	return 0;
+ }
+ 
+
+</8>
+
+If you apply this on top for v4, please add these before your SOB:
+
+  Co-developed-by: "Derek J. Clark" <derekjohn.clark@gmail.com>
+  Signed-off-by: "Derek J. Clark" <derekjohn.clark@gmail.com>
 
 Thanks,
-Roderick Colenbrander
-Sony Interactive Entertainment
-
-On Mon, Nov 30, 2026 at 4:07=E2=80=AFPM Sean Seymour via B4 Relay
-<devnull+sean.seanjseymour.com@kernel.org> wrote:
->
-> From: Sean Seymour <sean@seanjseymour.com>
->
-> The driver updates battery_status and battery_capacity from the input
-> report handler but never calls power_supply_changed(), so no uevent is
-> emitted when they change. Userspace such as UPower only notices on its
-> next poll, so plugging in or unplugging the charging cable of a
-> DualSense or DualShock 4 shows up in desktop environments late; up to
-> 30 seconds in my testing with UPower's defaults.
->
-> Compare the new values with the cached ones under the lock and call
-> power_supply_changed() after dropping it when they differ.
-> power_supply_changed() does not sleep, so it can be called from the
-> raw_event path, as hid-logitech-hidpp already does. The capacity is
-> reported in 10% steps, so this does not generate frequent events.
->
-> The battery is always registered by the time reports are parsed: the
-> HID core does not deliver input reports to the driver until probe has
-> returned, and probe fails if the battery cannot be registered.
->
-> Tested with two DualSense controllers over Bluetooth, swapping a USB
-> charging cable between them: the uevent now arrives within a few
-> milliseconds of the status change. The DualShock 4 path is
-> compile-tested only.
->
-> The patch and this message were drafted with an AI coding assistant
-> (Claude) and reviewed, built and tested by me.
->
-> Signed-off-by: Sean Seymour <sean@seanjseymour.com>
-> ---
->  drivers/hid/hid-playstation.c | 28 ++++++++++++++++++++--------
->  1 file changed, 20 insertions(+), 8 deletions(-)
->
-> diff --git a/drivers/hid/hid-playstation.c b/drivers/hid/hid-playstation.=
-c
-> index 24e448076..09c9728ce 100644
-> --- a/drivers/hid/hid-playstation.c
-> +++ b/drivers/hid/hid-playstation.c
-> @@ -707,6 +707,24 @@ static int ps_battery_get_property(struct power_supp=
-ly *psy,
->         return ret;
->  }
->
-> +/* Cache the new battery state and notify the power supply core on chang=
-e. */
-> +static void ps_device_set_battery(struct ps_device *dev, u8 capacity, in=
-t status)
-> +{
-> +       bool changed =3D false;
-> +
-> +       scoped_guard(spinlock_irqsave, &dev->lock) {
-> +               if (dev->battery_capacity !=3D capacity ||
-> +                   dev->battery_status !=3D status) {
-> +                       dev->battery_capacity =3D capacity;
-> +                       dev->battery_status =3D status;
-> +                       changed =3D true;
-> +               }
-> +       }
-> +
-> +       if (changed)
-> +               power_supply_changed(dev->battery);
-> +}
-> +
->  static int ps_device_register_battery(struct ps_device *dev)
->  {
->         struct power_supply *battery;
-> @@ -1639,10 +1657,7 @@ static int dualsense_parse_report(struct ps_device=
- *ps_dev, struct hid_report *r
->                 battery_status =3D POWER_SUPPLY_STATUS_UNKNOWN;
->         }
->
-> -       scoped_guard(spinlock_irqsave, &ps_dev->lock) {
-> -               ps_dev->battery_capacity =3D battery_capacity;
-> -               ps_dev->battery_status =3D battery_status;
-> -       }
-> +       ps_device_set_battery(ps_dev, battery_capacity, battery_status);
->
->         return 0;
->  }
-> @@ -2589,10 +2604,7 @@ static int dualshock4_parse_report(struct ps_devic=
-e *ps_dev, struct hid_report *
->                 battery_status =3D POWER_SUPPLY_STATUS_DISCHARGING;
->         }
->
-> -       scoped_guard(spinlock_irqsave, &ps_dev->lock) {
-> -               ps_dev->battery_capacity =3D battery_capacity;
-> -               ps_dev->battery_status =3D battery_status;
-> -       }
-> +       ps_device_set_battery(ps_dev, battery_capacity, battery_status);
->
->         return 0;
->  }
->
-> ---
-> base-commit: bb9d297a5b045256691b68ddd3aedd25595f527f
-> change-id: 20261130-playstation-battery-uevent-2548e911bb36
->
-> Best regards,
-> --
-> Sean Seymour <sean@seanjseymour.com>
->
->
->
+Derek

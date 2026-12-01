@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128882;
-	b=efR+Ml9FbdBRe62KXDw5c0c4SlG4I2G7Hp7fCdaFyREYqlDj8AkGTX/BWcfVcHJ/Olih
-	 xw+JzNeQeFN9yQnfaCp23Jgt6lZ2nVj5+DoyPXg69WH/IBGghVzE1R3P0TKaR5uwSqzFn
-	 aBNkE2qJwR/0Udg8xb2Y2rm6IEa6D7FKrzhcQJRkApwAxcRjPe8/zjL57a/m225pTZ5k1
-	 khwaD12iq50GMwgKFUIs26WWqR/d8SDGeI1T1W1ImzMWqeUENAjI907u61kzzvoVTSqhS
-	 9fji3pMSnIYSrWUnhteDoY46DIvALwkbrbWho+IHRuwOEE1PwCzBUk7vr0oSPe609rg==
+	t=1796128910;
+	b=VZ9hw7V0OMmy16ihjomjmZB5Sj+G152W7EZRRpliRTK3YTHTqCjx3SxCQRYFyEv9FsUz
+	 N/xaGKMFp/IdS4rQ4vle2Qcm+792iCQiy1HZudxtyUTrVilKiPpLl76gjH27cXg1Cua4K
+	 h2auWlJSxFNu5Z0+uIus44ZHv3/gNFsHFgyXtcoGg8obuHEFw7mXlNzJIVHN2Pp/6R7AD
+	 fJ0qa/tnNe7TfIItW4yr6+N+4afGHsnwezzzUXVM5q67XuHja+WQfxpxV1rK+fB+mKfrt
+	 uHUHe3zgNBTsrzsHeEUbETfkmBEs6z/MjgMt8enM0vriAnFeVFYmF3ce/KsiChpJvqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128882;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=iw1lb2NE6moqmbqOMNpUeqrmawHAtc3dQZ02iqTIKfw=;
-	b=QsbIWA6jW0eOONEU/lXmvseCUb6hsNr7947z1AfG1cX0pzdCURZ0LgT00vUY36I/cnBx
-	 4EOXX10ZFnIL539z5mEoz28rNU4VO7+9KMzJ+E2H+wAPfm7v6KG+zrgGR2t4AiiF/QzEL
-	 bMrgQq07b23vp13EGNqxblx2kXlywM36lkPpdUGlVSwn5RcYH0F1ohujIsX2GV5A4jUJg
-	 BRKASXjth+TwwOe5Hy1S3/hpu0i2q0iarFvrtcsE+xVEnUFzZ+X4coSQu67MPS2fq2PtW
-	 EaezbzJj5+G+hvyUvZ2/LRhzdQDO8KN5Cx+Eetv5GRpDbuLEuWedGVKXFZqy/dBN8cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128910;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1FUbtRciU2hSZBFnNEXRottb2UHPGZj0N5Xp0849SSg=;
+	b=RBVeWvzHw6U28NKuB7kpXAOoiYKNprqkgvQO/z3yp+NxC6/y+yT6Bm796UMKI8qyB0P8
+	 2NrEkMAXFBbr1+2KaOH8N2yPpujAK/Kqdp5m7/ROSLkSnA46ao2JqL9IXziOGJ3OCyhjE
+	 ca9fxsi0ISkTKsw/B7Z+re0N9BNTnb3H2ziAHGbfXL3+FJ3l348NClw2oNRmWtnHxOUSe
+	 ifX6Ny/yj32t+gN3d+naKW2LxvOaEuuzhKDQ3axTnt7eIWBYacPep12TEaWvnSkXgu1gA
+	 D0g4lGZvlkeoab9ri7t6aELs7RfMSpCpMUKyeb+1lJ3CfYCuuB7Ht6xB56wP6vtwDfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eX/jERbp";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VSwocldl;
+	arc=none smtp.remote-ip=115.124.28.219
+Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3100B606A32F
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 12:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C2606A31A;
+	Tue,  1 Dec 2026 12:41:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 297C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eX/jERbp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379651F00893;
-	Tue,  1 Dec 2026 12:41:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128881;
-	bh=iw1lb2NE6moqmbqOMNpUeqrmawHAtc3dQZ02iqTIKfw=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=eX/jERbp00Ak394sSZ4Lk4h5pxStL46KB5nsk13FAQLksRnb7YaBQ1J7fLhao/Lxz
-	 IsKUt36tPWEqTnzoWYCjgpme62ukCohT8v+uGQrEzBlxlhQEDVsm6WeAKxSIC5rXs2
-	 oIGKTu4XlIi59OMn9GoD69hVCgTsd23DCv/BMNKubAZyTJDR/5Ev3g2OloZl3YVxtK
-	 tS4/h+zYG65ZP321s+rQ1bVey/hneJkKLOSIsGkgEBt0/c1Ab79XPD0bGm7Dhd5Qzk
-	 Cvs3iAo+GubNUCsC09xxgDexSlSxyabvTl0q2UrcLvn9zAc1kzW0ERsHjQWhMPaSUW
-	 w9zj6uhyXcE7g==
-Date: Tue, 1 Dec 2026 13:41:19 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Aaron Ma <mapengyu@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    Nikolas Koesling <nikolas@koesling.info>, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] HID: pulsar: keep battery online across RF
- standby
-In-Reply-To: <20261124141315.6745-1-mapengyu@gmail.com>
-Message-ID: <87sro4q9-8799-74o3-4p91-p0rop8nqpr48@xreary.bet>
-References: <20261124141315.6745-1-mapengyu@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VSwocldl
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796128906; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=1FUbtRciU2hSZBFnNEXRottb2UHPGZj0N5Xp0849SSg=;
+	b=VSwocldltW7bwxTeyP0wHKZMvI/c9CnKOklNT9HIF7OzQiZVPNI905pb/5BP6opJLHGw73qgvrd3u2ZN9sA451foMVev8eM58gl2ClMy85qMi8AdQfy8bom16SRnCbHxqxINjYGCw6ntlqwGiKcY6+RqqzIB1FVNQP8LAXtJBgo=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1975037|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0249584-0.000238483-0.974803;FP=18292207996290874811|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kEGrT09_1796128906;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kEGrT09_1796128906 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 20:41:46 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: dmitry.torokhov@gmail.com
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	liuc63@xiaopeng.com
+Subject: Re: [PATCH v3 0/4] Input: adi - more bounds checks in the gameport packet path
+Date: Tue,  1 Dec 2026 20:41:45 +0800
+Message-ID: <20261201124145.372124-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201122314.361354-1-zhugl3@xiaopeng.com>
+References: <20261103084135.426629-3-zhugl3@xiaopeng.com> <20261201122314.361354-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,11 +62,26 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-I've applied the series to hid.git#for-7.5/pulsar, thanks.
+Hi Dmitry,
 
--- 
-Jiri Kosina
-SUSE Labs
+Please drop this series.  I had missed your 8-patch series from November
+30: patches 1/8 to 4/8 cover the same four changes, and 3/8 goes further by
+folding the model tables into a descriptor array, so there is nothing left
+here worth reviewing.
 
+Before sending I replayed the four cases in user space with ASan, and the
+results match what you describe: adi_read_packet() stores data[256], a
+length of 1023 in the two-stream merge writes past struct adi_port, a
+10-bit split larger than the 8-bit count gives -1, and a 15-axis packet
+for a 9-axis device walks past adi_wmi_abs[].  All of that is already
+handled by your series.
+
+The cyapa_gen3 v2 sent in the same batch is unrelated and still needs your
+review.
+
+Sorry for the noise.
+
+Guanglei Zhu

@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796091235;
-	b=Y5NC5puMz/ifJVg8C4ctMrng3t1cMQ2jnZrrgATMhbz5s80dctX/6uYAM7n7Fuij1Onm
-	 OZlQFUjy7im7e4NnplAxXntdLAMv1Jo5il0ozgHj4QaWnTNbOWO6y538gIzPxhliFAfgU
-	 gsuwQRXsd7Ja/kcGsacAwXMZMOpfqBFmjuSuh3RSMLGFjprmA6ykEteDX4TAQrdNFEkVH
-	 jeWAtHbAhNhcQh/cK+JCouls2zq4CF7+IO6sXgVYkIyHdTgwrarFOr7Fy87LEYzmVEzcD
-	 rQGAxndCsznAkNCwYU76VswXapdGeGdd3+qKdeitruOko2M8VS5l+RsPc9bBwLkEtnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796091235;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YS/Z2EUC4j0DIJDtW6vcgZDd04gfO67CQTKkpEtzBpk=;
-	b=rBnkxLT1//KqEhtY9hE0crvsTDvUGyraaMGr6zaraHLxT+H8y3/veq/hL5/ypQ/X8sdU
-	 bgKk9Gj7z4nw56b9LDMYAkXLHH6YRZBztfa9ri4TgwBb/T0oZZbMPTzpCSW0Qhxq1dZ6u
-	 XQIsHIlzzdJb+c0kCXJpgxD0OeY7CjcZm8WqUVRyklJiHd0qM2Dr30G8yNXT5uIZjyr6n
-	 LFvtYS1fRp7Vmc/sWSsAv7+A4bhb08vl2fxljw9miBGAgyZUY2o8+yFvhXC458umYBPxU
-	 7EjWfDK8dYZbB877CrzD+lsBbq8HPiSIngDlEstDjO/zbXhiIkfNlncahYwlLl/N1uQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpXOP1T1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796091981;
+	b=MZLfrqd2MC3l3f9l5LineVRXQtyYc+kue1DthZWN8cPdFpXKZSoDjsmCP3x2714hAEp4
+	 eM0bb3lrfYmQ2m7wtnYKucgi4v/TOkz+jlJszd6PKPifmrQ3SgAbfHFBPbcOmI37pwbu9
+	 4g6oAqN7hsbdzlnDdEEwHTUaMAenFEB3JD5AAnz1jmCc7Cy7P0kBb0gnT8cFjSVIGp/f9
+	 s6Zy0T9o3OoVVlCvNUyFIv1yVIoXQZnHHefaVJzG1GQ+N+DyubAXxId6cy/nA2vZuYiIQ
+	 R0hkLmaFcEW0EnPRCl1es+y40DPfOzS0dTauuIHygWYf+tF9iIjRhk9Fklr3XOmnNJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091981;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=spH7DP+fzhCGqaYTk9uQ/85qJwLGgV8ELraPcmb+b/4=;
+	b=ihuDkXI3jjXM+9TG/9Gr0Uswm2g4dqNH7MLckxlXwRDu08P23n+I/2zyomluisVFidxe
+	 J8aVq88lcjyya0VqlgG8D+OsH/zgDjxJanZA8ggsuMSdnWIP+zsAZwPvXZQhvgjhnU2Vf
+	 qk/9jnCSjf8PIJTjESc6z1ZkV4QoVI/iRleoXRen3Whuh4r9Z65qEV336BtJ6e17Su6FI
+	 dE++KytAtboGYjrz6eigw1NwLnseoyqEGtE41OOOg+g+f2ZfdsZE+NsqJPsgAeJ1hXsg1
+	 0/UC41V3RagaeIOGpceo/yfgoTpEjrwN0yR2ZQac81Z6bNGtIpl0XakPeCpSqx7VXQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tdVfIRMS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF229606A680
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 02:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BAE606A31A
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 02:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BAE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpXOP1T1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED641F00898;
-	Tue,  1 Dec 2026 02:13:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796091235;
-	bh=YS/Z2EUC4j0DIJDtW6vcgZDd04gfO67CQTKkpEtzBpk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KpXOP1T10e3e3khSnvWsxaWCf80Y4wDpow29jxd0GsOcV4UgQcWE1jdyXzTNXjavy
-	 2iXdwmhHedFiQdVtrL8wvZjfSPH8L84xA4aFazlffNjTlObnquMsBGEv4TX93xocxb
-	 yZZerLqozoRC8h5pdj/RzyPm5tZayESOrrDqt3v5NXiwRHgOkvV+6oOiIeQlJJQccG
-	 6aDqbjAu62dGlN8FU5MtC9i1nCEtVNzj0fsm0tSYSIlWVLITecI+aFBfX1HVxwwXig
-	 NsEZU8vjgSWkLZYv41hudiwchdKhRz+jrRoRSwK5v9BjyG6bn3JV+TLyGboZoL//4d
-	 ftURYCSOUq49w==
-Message-ID: <sashiko-outbox-242361@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] HID: sony: fix battery name clash between RB4 PS5
- guitars
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sanjay Govind" <sanjay.govind9@gmail.com>, linux-input@vger.kernel.org
-Cc: dmitry.torokhov@gmail.com
-In-Reply-To: <20261201020704.3545243-4-sanjay.govind9@gmail.com>
-References: <20261201020704.3545243-2-sanjay.govind9@gmail.com>
- <20261201020704.3545243-4-sanjay.govind9@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 02:13:54 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tdVfIRMS
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ae2ab35d82so92555231fa.0
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 18:26:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796091980; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Dqa/dT3ts9f2RwelKFieoZ7K/Bw2o7pZHdlMxP2HpbMOdsSmM8BlAQM18J/1aL0gp/
+         R/vB6Mf/RAVGzH0BJXJUg5H33a2MIlAxiSOasgHsIqpxCNpzn7tMsiarOdpCdpa2Bt9R
+         oOlMgKDhtuQysshaE130+VyJA6hGLtFDZ77dJuTxrnhTNp6yKOQolyuznvEHe/TkMBY9
+         yhhouBmHTtvxf8alXJtFacTH7z1DGHxK/EtVv9PuMwIchrTPRFAIbpRjPDMYJbu15pzn
+         aEZXfoRCNJIxDzyfGCrfsZs+LyPnE6KtnRFGVaiH22fAXLpQ78VeAzL9p2MdchsGu95K
+         S0QQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=spH7DP+fzhCGqaYTk9uQ/85qJwLGgV8ELraPcmb+b/4=;
+        fh=dfvPRi+t5KvUF1qpgNVmacxvd83mvku6fE8K+/2kbH8=;
+        b=UZo1xWAqGDujiA5auNvqCfuF9SNXQllU+INnrrRpnn34zu++8dkqgGP6vFtPKKquRV
+         Iz7Ga1vT7J771FWPP0+fHPO5U2u8WEr3CTCykpAleC9THGD0oFtbaubHkztbi9uUJ8A+
+         9W6L7zHMaLlaoSRhYo5Dw3kj/Rn1tKJarP8DMT5QadA57TCxESi+gYAET5wut3h8bNuI
+         QH9nZZuonljEALPR3JaP7wK0XoMHnymoszCd320RnFKyrHu3i1zF3KS1xC6oyGjN2pPL
+         FlFL0PeXc2yVkbp+YtctPs7lsUozMTWB5SjwvAph43tGgAZUaquroZSwDCPrM6jRm+Dh
+         9nEw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796091980; x=1796696780; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=spH7DP+fzhCGqaYTk9uQ/85qJwLGgV8ELraPcmb+b/4=;
+        b=tdVfIRMSlHCkV57lKu35+0rThz/bSjdX+Tk/zOLTsq730nXNNE1aifYV1DhDYWaa13
+         /wOOktqPLRHCA/IZ1tWLrK4zFzMx7q7xGWSWA0M3XsW6+EjoegVQWGhXXQfWK72qXMT+
+         UklJ4J8VqDPnyoOO/IvkAKmfuzJ1lawgf9ouo0w9oQRjV5v9fXXeFUSbeV7y3+vMdFTz
+         r+dNqv4ZANTDl4sNH6L1F2K9DJAKgP4T7qdwJHcSM21Dfg6sk62sOBUkq8q6S8x+EdfE
+         Mbww/h0rxCzgt+MF97AgUxGEIq1wHEuI6P6TCLQyH46lMI+A+HgvXKmalh7RkUqk8XwD
+         nL/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796091980; x=1796696780;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=spH7DP+fzhCGqaYTk9uQ/85qJwLGgV8ELraPcmb+b/4=;
+        b=Pcgx4adUT5DafBdRScXX+j7D+w2l3U+H3fTSU7mlCu2lvKsDcXRc9h8dbFfIVE+zTc
+         bbkPY4HqfVVRF1+3mgmS2cr3zsYGDF55lbHlGW56vVtRQKx+jd9zMbTKZ1mvv74qF9cp
+         t80zzpWrgb1mlHxkBQF1QabePxNNeIAqvkK+2JxGgbav/CWHypaSw4GcqM+Na/i4LEYj
+         52mLFA0+D/FTGPXS+t8HPbY8WKIzjICV+fJB01c9LfUMmeREPqpyKBTJ2oTG0YPn6fJX
+         Ln7p10UWmVr5bzLnpUpfKUpQSiFMSQb7S038tlRZAIgpHfatLfn0jXKAjJj9WU+kLfCf
+         AmqQ==
+X-Gm-Message-State: APuU4Z/CMkgQyMBgwt/8PkoZoB3CAoeqwc5r6ETeHyOe+M4S6Oyxspze
+	3RKkCFHASbO4mMIBjEV0b/GW4eSF6Y3POhzw7UjBDrx5bIqGi83/zkKM2xWuZjDhNZR17J8NGyP
+	eH8R/rqvnPL6vdJ/LtBgS6C9KGCL6u7M=
+X-Gm-Gg: AZFdTZe5k9KeczbRJhKknKvDroglMFY7fUlOf2v9ivzycgVBwdDFhDyWzLH4vJFD5m9
+	AAE4/nKlbq34/3rI+ZaC+Slpi0gmA6AmzFXUVf1Kzene9qJezVyH8vzfADdn+56XEMbsc7OEgz2
+	OkepdVt5aqV4Wt+nRcG+JaCD8i0wdazv95vLPYEk13CBtrTm/KPxULCsqjQGSEC8Z2I7tZtRO+M
+	IHoQCTeREK091o9usIgZCg9Pc8ciNtBja5dNPMVrsqhRjjdpJMnRfWP8L48c7hL0U5kEXOtxPSe
+	fA2VBf/1r/2z2W+e5tW8ME6ecITSQS/kINk5UisCP3f9ul0CRCUgNfirosWXgIkwN10WljLfNr8
+	bMB+dLOExXiqb1mE4rmB7U+hotq/F0LeMLL1gd4rzp/5jB71+u0ficp2aNdtFHU77fM7l7jHTzW
+	M/gCjncb3rHQ+q2i8ZXvkVlXeFLjHLevGDOu/8nVhPXHmBXSn+pVbJ0OK9i+hV
+X-Received: by 2002:a2e:b8c3:0:b0:3ad:f267:a741 with SMTP id
+ 38308e7fff4ca-3ae7f8d46d5mr111123981fa.1.1796091979391; Mon, 30 Nov 2026
+ 18:26:19 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,78 +103,28 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261201020704.3545243-2-sanjay.govind9@gmail.com>
+ <20261201020704.3545243-4-sanjay.govind9@gmail.com> <sashiko-outbox-242361@kernel.org>
+In-Reply-To: <sashiko-outbox-242361@kernel.org>
+From: Sanjay Govind <sanjay.govind9@gmail.com>
+Date: Tue, 1 Dec 2026 15:26:07 +1300
+X-Gm-Features: Aa3M54pl8hORxDZc82TqR_t5KPjRkwA10YlaI2jEsSjtk_f-5MTpUwrtxL0z6rI
+Message-ID: <CALQgdA1kLFkwnoqVL3mh9KKcVDJGz+74-HPBcY_xf4Ttw4LC5g@mail.gmail.com>
+Subject: Re: [PATCH 2/2] HID: sony: fix battery name clash between RB4 PS5 guitars
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] HID: sony: unallocated device_id for non-Sixaxis/RB4 battery
-  fallback
---
+On Tue, Dec 1, 2026 at 3:13=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+> [Severity: Medium]
+> Should sony_set_device_id() allocate an ID for all SONY_BATTERY_SUPPORT
+> devices instead of only SIXAXIS_CONTROLLER | RB4_GUITAR_PS5?
 
-commit 30d3bc106b009d88edc842d4c79b13a204b65426
-Author: Sanjay Govind <sanjay.govind9@gmail.com>
-
-HID: sony: fix battery name clash between RB4 PS5 guitars
-
-This commit allocates a device ID for Rock Band 4 PS5 guitars and appends
-it to the battery power supply name when sc->mac_address is all zeros.
-
-> diff --git a/drivers/hid/hid-sony.c b/drivers/hid/hid-sony.c
-> index 7a25f5acce884..1f1152575ae4e 100644
-> --- a/drivers/hid/hid-sony.c
-> +++ b/drivers/hid/hid-sony.c
-[ ... ]
-> @@ -1906,13 +1907,21 @@ static int sony_battery_get_property(struct power=
-_supply *psy,
-> =20
->  static int sony_battery_probe(struct sony_sc *sc, int append_dev_id)
->  {
-> -	const char *battery_str_fmt =3D append_dev_id ?
-> -		"sony_controller_battery_%pMR_%i" :
-> -		"sony_controller_battery_%pMR";
->  	struct power_supply_config psy_cfg =3D { .drv_data =3D sc, };
->  	struct hid_device *hdev =3D sc->hdev;
-> +	const char *battery_str_fmt;
->  	int ret;
-> =20
-> +	/*
-> +	 * Devices without a MAC address, such as Rock Band 4 PS5 guitars,
-> +	 * would all get the same name, so use the device ID to tell them
-> +	 * apart.
-> +	 */
-> +	if (append_dev_id || is_zero_ether_addr(sc->mac_address))
-> +		battery_str_fmt =3D "sony_controller_battery_%pMR_%i";
-> +	else
-> +		battery_str_fmt =3D "sony_controller_battery_%pMR";
-> +
->  	/*
->  	 * Set the default battery level to 100% to avoid low battery warnings
->  	 * if the battery is polled before the first device report is received.
-> @@ -2085,10 +2094,10 @@ static int sony_set_device_id(struct sony_sc *sc)
->  	int ret;
-> =20
->  	/*
-> -	 * Only Sixaxis controllers get an id.
-> -	 * All others are set to -1.
-> +	 * Only Sixaxis controllers, and Rock Band 4 PS5 guitars which need it
-> +	 * to name their battery, get an id. All others are set to -1.
->  	 */
-> -	if (sc->quirks & SIXAXIS_CONTROLLER) {
-> +	if (sc->quirks & (SIXAXIS_CONTROLLER | RB4_GUITAR_PS5)) {
->  		ret =3D ida_alloc(&sony_device_id_allocator, GFP_KERNEL);
->  		if (ret < 0) {
->  			sc->device_id =3D -1;
-
-[Severity: Medium]
-Should sony_set_device_id() allocate an ID for all SONY_BATTERY_SUPPORT
-devices instead of only SIXAXIS_CONTROLLER | RB4_GUITAR_PS5?
-
-MOTION_CONTROLLER_BT and NAVIGATION_CONTROLLER also register a battery,
-and if sony_get_bt_devaddr() cannot parse a MAC address from hdev->uniq
-in sony_check_add(), probe continues with sc->mac_address left all zeros
-and sc->device_id set to -1.  sony_battery_probe() will then register
-"sony_controller_battery_00:00:00:00:00:00_-1", and connecting a second
-such controller will fail in devm_power_supply_register() with -EEXIST.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201020704.3545=
-243-2-sanjay.govind9@gmail.com?part=3D2
+In practise, navigation and motion controllers either arrive via BT,
+where uniq is filled in, or via USB, where their mac addresses are
+explicitly read. The probe fails if that request fails, so these
+controllers would never actually hit the case of a zeroed mac address.
+If it's worth it, I can raise a V2 to make it allocate an ID for those
+controllers, but it shouldn't be necessary.

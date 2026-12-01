@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125575;
-	b=0WWTW+SrCZ4VqaLr5iU0cHlyBhQJCG8lGaNS5BYDpRzolZJJTtS1QcuqN9oN/UPh8+pa
-	 OwdxtSshn82i49VORJDI39blHUB6SIwKa4gbx1pysJsOCm2wHU/uIWG+rRAtbl2cJcOWN
-	 3E3AhQegoRTzadBl4G3iuhBmSU5NRpHUKM/cVUh0gqIzja8lOhBqonVN3eDoObEQ/i3XI
-	 Iawo5YzWyyJHFlMFexvkc6nlu12J8fmQ92S8/r1peeTVk4XB1Dht0ij20kUmIb0CopC3j
-	 bckUoAxZd+OhhTFykx80OigBQR8w7fjli/JMuFoOUktw2ra2vkXZLg3pSxmUujXhK+Q==
+	t=1796125800;
+	b=w7fSjwvF8jB5pDRMHkmI60GvHLnj0GlWVDj8Y3veZb3QSjUVrsBa603RoEfc3/c1Qm5j
+	 gkkud9mSJ/GKtSfd20KRxYRkp+8iIBvPy2Zbt77tEDHWdcXCT4vXG7m4z16J/FKe7w748
+	 Olgq/ukBkJVNRB7M4UJ09uq2xeNDA7r8YMwsmZt6YxvqnWsofgDjZFLVRVTxMtuyQAQxS
+	 XtQBHuzMaX3//s2AXi2l0tDEbbgnDsDCJX4AZva3uEpU1inhFAoYhvy57bMbhhwYoncfM
+	 yn5UesE38u8mNx7lRuvDb4DIAevqyMY8wUCoaPrVQzzEecx0cueTUiwVNyZxilDi1ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125800;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=brPTY5M/Ac3hNiQPIDnfxsrCrb8XpFG7Z8oV0TwKC1A=;
-	b=hDuBSNaN12XMt9LWyiVqEhvaBetFG7lspfFsHUHn3qR9hXF2UZLz3A6nr+qxuUgLmlwx
-	 CNpg742KEaZgpltPAUbEMHbw8oa+BV6RdfMONMSI3aZ/gN7ALqrwjr0eZgE6rEVGGeMfj
-	 QTGtDTX/iC+MmYvDbu8pABB66c/pvvNnB45Vt40/E4ZZjirEY7v/74oSAgcVIB3kffNDA
-	 C4vTCte/v88c7UyWuFbQwz/E7bYSzaMnaLOzvvgcgHcRIiEf0yBxpfjKrEgiU2XxsePWB
-	 zxWdrTAJysQq3ORXSaMm1L7Y7J1vz0RwtTshOmeLmA2RgkC8wZd0UV3xSHJdcvDXkmA==
+	bh=2MRJd6rEYK6BVgR+4anjEAKollKbo9cv71naWDv9p5E=;
+	b=yDFqRer1SUPXYeWY+0hNs9Zci6Mz+Rwrh/z2SCJd7nLE5LjyweOgmrw3ue+1Vn0D9ASw
+	 I3JGe0W/uB5rf3wnxrwjiasNMc9d6eIL2GIHJZK6WPtt5lRnQxPq1PRZjMEW/r4MZ0eq9
+	 TXtRCznR5HxSwBL+noq83G5B1GvyYe8EGlDgNZCWmA4YobcpkbzNUpQv+tTbZkXUY6e04
+	 t/nz8jc1utqyJDv6n5lm9fCEAq7H3+XFF6SpPtIJDyS5Iy+jDGCId9J0uTeynqyHuK+BP
+	 v1d/pYfWehRZAvqBwJhKghxshOdWmuIRtKVbuqGUYaRH4K1bhDfttk0INyKsIbUtfGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMhZMLnY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KqG/ReK7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FA3606A31A;
-	Tue,  1 Dec 2026 11:46:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48491606A320;
+	Tue,  1 Dec 2026 11:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMhZMLnY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85731F000C1;
-	Tue,  1 Dec 2026 11:46:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqG/ReK7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C951F00893;
+	Tue,  1 Dec 2026 11:49:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125575;
-	bh=brPTY5M/Ac3hNiQPIDnfxsrCrb8XpFG7Z8oV0TwKC1A=;
+	s=k20260515; t=1796125799;
+	bh=2MRJd6rEYK6BVgR+4anjEAKollKbo9cv71naWDv9p5E=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=mMhZMLnYIv3UD5m8bK5ehlNpgdGNFU/0iMf369j3CduKlQ63f7jGM3vr9SEURxHJu
-	 zKQGd9bfqHzoEq9c1aZ7J+g2p84+B8tZkbVNsh7H/mBeTZwAxL7cMVyEEZqmTdtRrh
-	 7N321RXWBkdHUwqCZP4lE64IuKC/FFqMQadZeuSBtKdF1xsWm2kay5uM2z6CCckR+U
-	 SoKe9mU8sxwKgAfilSoDYKnkXY63V6OmijIbne9Yowxv4Oqn1K582/B0zABUPM+HFV
-	 k2wAyOSiJoaabJb1D6iHyF1PJkCjsSogjg0xi6lY3kJYQFbrjN8Lt6XYZgg9Bs7051
-	 /KHHjlCEAC2cg==
-Date: Tue, 1 Dec 2026 12:46:12 +0100 (CET)
+	b=KqG/ReK7keEqSVh37hPy1BE9orcbfW6fhMPf0lJ1BgQ0A3OKPPgDJYCpg1QpXJTcs
+	 HJZG+ALfWhGQ3f5kzBs3mqZr9SCTk+J/ivJ8UE9fGgD3zVQxC2bKzuSMCqJMgkmcuU
+	 B0fSdXvqegbDHjFBavPgi7fpkQdaoWsFKZ/4ZY3bh5Ahd1QSnnGqDihY3eVzHe3Ou2
+	 oSQELy4xKyqNMh81ylL/k15niyXmwWqp9e8Cfk5wPg8ptPgFq9Xzgcx6xAfCPdVvuT
+	 vYa/FgYCxL+lVUB8VuSUEYO+diO2gcRFTnlCRI/NhyH2Q+hDGRbYgY40Ha7Q+LDB4d
+	 eoN+exZrGcCrQ==
+Date: Tue, 1 Dec 2026 12:49:56 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Derek John Clark <derekjohn.clark@gmail.com>
-cc: Aditya Dash <mradityadash@gmail.com>, 
-    Benjamin Tissoires <bentiss@kernel.org>, 
-    Mark Pearson <mpearson-lenovo@squebb.ca>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/7] HID: hid-lenovo-go: fix controller
- configuration
-In-Reply-To: <0110o9ps-299n-qq8r-ro27-qqor7782so77@xreary.bet>
-Message-ID: <9446o670-n5pq-3s20-24s9-4r6889562919@xreary.bet>
-References: <cover.1788222001.git.mradityadash@gmail.com> <CAFqHKTkStExZHvFKP0Kh8USQaGfx0jXO5QmvY4vNhT0eB6ENSw@mail.gmail.com> <0110o9ps-299n-qq8r-ro27-qqor7782so77@xreary.bet>
+To: Tristan Madani <tristmd@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    bpf@vger.kernel.org, stable@vger.kernel.org, 
+    Tristan Madani <tristan@talencesecurity.com>
+Subject: Re: [PATCH v2] HID: core: fix device cleanup on allocation failure
+In-Reply-To: <20261007162808.373024-1-tristmd@gmail.com>
+Message-ID: <q38q8orp-sp32-r5nr-4686-9n8r878s5rp4@xreary.bet>
+References: <20260904080524.3872926-1-tristmd@gmail.com> <20261007162808.373024-1-tristmd@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,25 +60,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Thu, 19 Nov 2026, Jiri Kosina wrote:
+On Wed, 7 Oct 2026, Tristan Madani wrote:
 
-> > For the series:
-> > Reviewed-by: Derek J. Clark <derekjohn.clark@gmail.com>
-> > Tested-by: Derek J. Clark <derekjohn.clark@gmail.com>
+> From: Tristan Madani <tristan@talencesecurity.com>
 > 
-> Thanks.
+> hid_allocate_device() calls hid_destroy_device() in its error path when
+> hid_bpf_device_init() fails.  hid_destroy_device() invokes
+> hid_bpf_destroy_device(), which calls synchronize_srcu() and
+> cleanup_srcu_struct() on the SRCU structure.  However,
+> hid_bpf_device_init() returns the result of init_srcu_struct(), so
+> when it fails, init_srcu_struct() was called but did not succeed and
+> its failure path rolled the SRCU internal pointers back to NULL.
+> Dereferencing them causes a general protection fault.
 > 
-> > Jiri,
-> > Aditya didn't tag stable in Cc for the fixes tags, do you mind adding
-> > that when you pull?
+> Use put_device() directly in the error path to release the device
+> without invoking SRCU cleanup on the failed state.
 > 
-> I don't particularly care about -stable, so if you want the tags there, 
-> please let me know which ones should be added where (or ideally respin the 
-> series with the tags added).
+> Fixes: 6cd735f0e57a ("HID: bpf: protect HID-BPF prog_list access by a SRCU")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+> ---
+> 
+> Changes since v1:
+>   - Updated commit message to clarify that init_srcu_struct() was called
+>     but failed (rolled pointers back to NULL), not that it was never called.
+>   - Updated code comment to match.
+>   Per bpf-ci bot review feedback.
+>  drivers/hid/hid-core.c | 6 +++++-
 
-This is now in hid.git#for-7.5/lenovo. Once merged in Linus' tree, it can 
-be submitted to stable independently. They will probably just pick it up 
-autoimatically anyway.
+Applied, thanks.
 
 -- 
 Jiri Kosina

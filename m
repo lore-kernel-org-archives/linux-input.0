@@ -1,110 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100529;
-	b=REWqWubGHSDQgSTOOR/en/kN05l3WWM2UOcrcgeIUrccdoCs1qfPvIZOjATi1886AWpm
-	 fKEUoKhAkUdImxoGAhQFJw9+IzR2xQoaqPkVlwTirE6dL63FSzp++kKY/JYL4u97Jb+o4
-	 QmcDf/DoAWDUvsUk9635b/eKX/c112q4wJJAjEL8KADxhE1HCtPtvt5JSqfsAwnQjWsZ+
-	 ePjxsGuBJz7d3rpHMvw3bFxsLOQrzIuCvNVowjvWnvTESAnETlYXxsvlNMRsHuRbcAq3T
-	 Wp3rN0NzrEq/PganlsYwpSuFc1kVjK9WoXIzuQ4DlCKAqivrIJgqFPqd87OA/RXpBLw==
+	t=1796104599;
+	b=CNyAHwqYeFk5jLi7J4G5ggNNfrT+P320zxZNlNj/bIp/6QJJ1f9fgHfc8rOD+SN6yqD8
+	 N+1KrsZqa4I8uLqufhXnojmEm/cEi2HcKxVAnzXXxMBLhe6/UXAzFa8SOM8kHeB/tfx3D
+	 vgx+oAHcFUuvEDqyJAS3t/iRxTXvTkNAAFt5O5ouCIMm61HktKOYF068On9dTKOguobf6
+	 d3wwkfXZGj0mLSHtrDYVc7NWOXGSoA82+k0+UeBgnjbYkfkvUJW2vrzTJs4KRxlaQwc/Z
+	 5GyyEp6uDm92CHa6fKSmfNWrTs9sEtw4kBaR5Y5D2P/69X5Z2SReFsadLHUMdU/ZuhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104599;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=zsscbweRSf4gHTtwrxkj9sSo1qHJd9FMOCvai14bitY=;
-	b=Q3pR4EEy9e0qqvZm8PuVeSlFR4rE+fhObtPWJRyoIk6NgbNRP2mfnm8o97zrlDrw8jLO
-	 fTRvUIiQgT2Jq7QZ5rHo3oi21jutG/ClIhbcYLMunxg3GAWe4Ek7veJasF3RKAnbVyJyd
-	 09+tNOOH+e9WuRnU0qE4SLfGUrR/yeXxIJSFJhXPMze9J6MlIYQTWgiclgXxgIyQxDeko
-	 ZRH55SVfJUq52iZ5UnS6IyhowuNATE0GE81YJex7JSt8JH0z/2N5OVtZZFw0MXnt1zz73
-	 XTIoRdvUFbu1L4FIcnbdLtIU3gLx953N02udTguYkdYOIBMzpAruweJRCYLOyIZ5OtQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:To:
+	 Cc:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=w8Wao7WpgbDpdaqptzIFqX74sk/yaMl8T8l8Xe3pH4o=;
+	b=CqaBLHMsAJVzCHOecW+ypwM22bwwoDYjQa0NADqSYv+5AQTS6YBOcoq8LURGx3fRQvCy
+	 I1Hd/EGUZPSshC0DC1Og3PcsXEYflI6nHIdBAqREh4e4M+nJsxQ5qjcN2zBeyLOsKEno+
+	 8ctH6jZzUdgvJ1hIwGIJlxlr5JL+jYQRyornU3m7KYDYzHjUyAElQs94keHetoAwCUjXr
+	 3rUjI4KDFEoGqIcFDxO7fPkzGQYpssgA/VG4dgvIuVlmplyDUEbY/12rBYU/JUCNcunVU
+	 OLs4gN3PY67YFNtLEucL/JWxJNAWXFU1XVP6tzj4hjooc7oW6HMpfI5DuT0oL2I6LzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYTo6fH6;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rlGrXj2r;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C38606A325
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 04:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C38606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BCE606A31A
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 05:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76BCE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYTo6fH6
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-170135e43c7so4021915c88.0
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 20:48:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rlGrXj2r
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c10dc41270so11725000e87.2
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 21:56:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796100526; x=1796705326; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zsscbweRSf4gHTtwrxkj9sSo1qHJd9FMOCvai14bitY=;
-        b=XYTo6fH6SmOCYoDn4q5Hz9abjHktb/ikhwVqJnnJOSUTLDbjrJg9XM7P6E0M/hnnSM
-         79yVlBCQZRbCNebJk2ZOshF1YgaiTuKBFWqZ9OA4MI+Yk8duZKFU6xRJe+NJdOfWhfB+
-         w9XwbciKGc90K1skM/vptMvSiTU7P0KzNyPEfWX/FG6aP1gorNbOv/4PDCLq+evoE3n8
-         e2Kg9xrKsC+Tn3tm7Yep16y9WSSauNk8pbZhZAniSesX7Lja9Ws4AmHCyml1ied6EurI
-         x9wcPpwtrWWKmBflnVXV7I+0Q5O1minoYnz9VoLzlWgKcaDgHUmuZQkcGnUdBVa1FKoi
-         cb0A==
+        d=gmail.com; s=20260707; t=1796104598; x=1796709398; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:cc
+         :to:subject:date:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w8Wao7WpgbDpdaqptzIFqX74sk/yaMl8T8l8Xe3pH4o=;
+        b=rlGrXj2rT0d2sFopRUTSAZ/SHWSp0Ka3fZ9fn12AI2WbHZYQGDjdKIHXxAPpq3f4OK
+         pX+mW/lNqDzu7Jq34wMOdnqPQ9u0jGMaIWp+EQVvBp+xuAQ0l5mfGTO4YT87quCu31fa
+         xdSF87Wxl4Y0MXdqRdZyhFuz5PPs8zT3q4irDGNaDJQQHcHF6JNWe+LD0lLiKWXjj0uS
+         9AFiCt5fasp36N9xIYqdhLnFBOSAOurHzexTp1UjHGbLDKtfxB6gqm5bm/31FZITs/Lx
+         bERgPJN+tPKu8K241idORDsTvp902olCBhAQAMiqlxjZg4K81PNemJlWMlfqYsEtJaXn
+         d6rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796100526; x=1796705326;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=zsscbweRSf4gHTtwrxkj9sSo1qHJd9FMOCvai14bitY=;
-        b=wzWqh+1WOneE6Nr4VHGR7lDi0tIHiE3PLMpcpeF6UIhZO2e99vLYuMK5FiJGt+J1ry
-         AJnLSE9/yk7INJPPktQ6kCMdAQAp9Tlvu+Hckv2ZeUm5XK2Gr1fexznCZ2TvR+ZxCGhG
-         O2TiDdUI3kisHYA0qE19SIzh/ikyG8pCr0adutIPYFvyCLunkckjzqhfX7xXzXKxiJHV
-         x9XsA5DYPa2gB5Gk7dzNJ0m3srYp0XSy4hH756nOqKX5HCNCReo4vxy76Wwo40/QcAyg
-         7UbX2QBC/Ll6ik7iSShBghNbPGuiBgYBIOKX9ly5rm/TAWvgZSrtSrhaiCTcPillzz5u
-         BaMw==
-X-Forwarded-Encrypted: i=1; AL+hErH/Pn2tQ0iANaniM/R0b+/AeLZHH5FY6wpaDI0BPKwsCdORRHQDUNUodzq04+4TWYAmUmQicCas1NBb+Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9aJeSjp9eIVLMBbOz0PrySJZhexvaW9RkAxqMhklPBBsFw4BXG
-	QHX3/EV3MyJLERqoRYQIHT4Rg3xEwrkLbqyNnPixbpb7RjbR/sBdiiCt
-X-Gm-Gg: AZFdTZdKarL1y/a4CdecTjCGDCny9LCJsJcUxSrGnl3smLUYejVDFUMaAFelWFvFrwQ
-	dlXNmnFXm7ce3jooNUd8AuJg8Jd08E5keQcEduV9oVss3dl5jf6WzwfxRl9obPgJzv5Z9z3I5A3
-	K7pya+bL4nCwRIU1MmKteUb+e99Ksh5JuRsAe4hzm1UBPto0l1n7SsZON/WsXC4LkfHeOPJrlLN
-	qVGcSdAKunmy9P40qUze4KKWG+MF/nnGjsIuI6s1q4jOHSdd0s0Qp8WPFOYlmCB83vS8E3ACBGW
-	OG26r5uSA0hi8M3f+oPuJBDoms00HPlOnNwwtJSBlO1mydrp0g6xzPSIn76j5pO4nIvV/XsmYz+
-	4/yBZjgjsgjmyUCvxE0++c3uV6/nLHsruRuLLzF9wY+ydTxZW0D04SeS0KpkC03onu/rO/NHuVv
-	58yBO3XpcN3aqrlWqerMyj1hIOZklF6ZTgihnyKXTr1zvgmNaR6FYQ7yC6rSnYrgjPMKuEvMCpq
-	wLEnOIOP651/5ST49kaPaB2cdtvca0yAcYDCodyt8l0lEJvOh1Kn5w5ixnL6fGlyC+z2P7BC6Nc
-	XLRWq/00xEfsHo8nGp+QU0MXMgWl4PIvlNIEmKXAocV6+zuCnQZSNbgf93l1hGGZNQHQuA==
-X-Received: by 2002:a05:701a:844a:20b0:1b5:ade5:da90 with SMTP id a92af1059eb24-1b5ade5db51mr6280507c88.1.1796100526406;
-        Mon, 30 Nov 2026 20:48:46 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm80866761c88.1.2026.11.30.20.48.45
+        d=1e100.net; s=20260707; t=1796104598; x=1796709398;
+        h=content-transfer-encoding:content-type:mime-version:message-id:cc
+         :to:subject:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=w8Wao7WpgbDpdaqptzIFqX74sk/yaMl8T8l8Xe3pH4o=;
+        b=WOXSjM1hRPcXhGnhCr/VNK49ZGWWd4/4XRLIbs6kuX/sQH7TINN1Oh5cO2NzSIgdQo
+         SpnViObnhTavm3hDUFj/l6smn5xh6fx1cdYEw2KfHHNSGsVsR1c84Z2vET4gsXcGiKp0
+         K73mLE9EwGzkH6rTk1CS12NCMr8chENH5WWK0ug9Ey2K6/q12KOIaBXgQ/DXDA7zDDzB
+         W/6skN8HeCifvwx4OBY9RHwEeb4sxbobP8xZNq7hdZhg8zwFtvG5k9l/x1qXpUrMc0vd
+         UxenBhlWEvP4GaZWng4S6hUxIFGOkXz9/iHsgmzkKnVpqPyBa1l3NmumnN4+X42SyN3/
+         odAg==
+X-Gm-Message-State: APuU4Z8AX9nz+C/q5TMB1YJIop/hUfOKGcp0IDCegVkESt2Bojo/TF5N
+	kpNzxqGTAYWS4aR8/aVUSKb2HueWCqFJsnWToTmL8ToSpwwpJzGfPP0Kw6517uPCb/Y=
+X-Gm-Gg: AZFdTZfLhiiaQAdJEylCJhjuc6/C//ip3fWA+yHNtSNZDL6Ga+8rdVpeTDILS/JoGnD
+	cR0x4ViAy78TwhlChivVFS2ImsCXgPC/6xeHxa0pGaS5hsdJcl2maQlGojE2QDbDRRN3IOgbkds
+	nqH2+Fvcj8tLI3e60cbF7/ob4tIyGn6ZxJAT+ec58p6HQCSsmDuPa8l9XFbqTxnPA7u6Y8oR7kT
+	oNGSkN5c4AS7I5i5utlJFR8CTwEzRla5jbJKeHPRlTZAYSaP5bd0F3/o3kcT0h9lFLLqQirAp04
+	TxugEC7s8WD4AR6Y69fflvSTFJ5nMD9uZMZTzqU30vcZd+NOTtSUGxdZSgJjwWkOz7D9ZSoeI2r
+	ZPsK4r/mXYFnOSdOzrShXUDTOUJLQzYCDPYfT+fZ4kVIurr800YST4kj6EHBiPSmpoaNzi3nnXH
+	7xp6cPfkznUZeo7Wd9/CI6qoBXpA33BafYuSvWjOErgh06WY+L73G0LXtFLNF/dGLP8Jf9aOSD9
+	FETIGME4V2iiB5yCY6CqYXo3GngGOHm1DzisN91ySeC4OezKmpIb0jY2skWWkknTiuwK3rIYJKJ
+	I+nef8RDpvfMa8fEEJ1L/azt2Ea3oUnKyiE66DexKxJDOueQRavCzlE9
+X-Received: by 2002:a05:6512:2255:b0:5c1:4f2b:a2ba with SMTP id 2adb3069b0e04-5c1bc7da45bmr11844184e87.34.1796104597449;
+        Mon, 30 Nov 2026 21:56:37 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd04451csm8719105e87.59.2026.11.30.21.56.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:48:45 -0800 (PST)
-Date: Mon, 30 Nov 2026 20:48:44 -0800
-Message-ID: <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>,
-	linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 haptics driver
-In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
-References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz> <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+        Mon, 30 Nov 2026 21:56:36 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+Date: Tue, 01 Dec 2026 08:55:51 +0300
+Subject: [PATCH] Input: sx8654 - ignore incomplete SX8650 coordinate pairs
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org
+Message-Id:
+ <179610455108.3.15606708745723347564.sx8650-coordinate-pairs@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -114,243 +93,75 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796104581; l=1787;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=fy06gVpwYHKqA+t83MvZuyV5xhtVOYPVXGwYLA+yBkU=;
+ b=umI6xE3ovn9XU0/+fjhqf2GDwCjdz9/Qzl8XZJegGKmS8dbD9TGBoouc6A2Y7gT1IqpX+ias1
+ +SCEt4ECYQ6DFFu70Nh4CbXJOtryqMA7dVCWEcrM4X8CF4qBwk2qrO6
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 
-Hi David,
+Invalid samples can leave one axis unset. Reporting that scan sends
+a spurious coordinate and resets the pen-up timer. Require both
+axes before publishing a sample or extending the timer.
 
-On Mon, Nov 30, 2026 at 01:13:50AM +0100, David Heidelberg wrote:
-> Add a driver for the haptics module in the Qualcomm PMI8998 PMIC, based
-> on the downstream qpnp-haptics driver and using the input force-feedback
-> framework.
->
-> Both linear resonant actuators (LRA) and eccentric rotating mass (ERM)
-> motors are supported in direct and 8-sample buffer play modes.
-> FF_RUMBLE, FF_CONSTANT, FF_PERIODIC (FF_SINE and FF_CUSTOM) effects and
-> FF_GAIN master gain are supported, with requested strength scaled
-> linearly between 116 mV and the board's qcom,vmax-microvolt and timed
-> effects stopped automatically after replay.length ms. For LRA actuators,
-> the module's auto-resonance measurement is polled while driving to track
-> resonance drift within the configured variation bounds; ERM actuators
-> disable auto-resonance and use the configured sample play rate. Active
-> braking and short-circuit fault handling (which shuts down the module if
-> shorts persist) are supported. Audio and PWM waveform sources, overdrive
-> and multi-set waveforms are not implemented.
->
-> PMI8941, PMI8994 and PMI8996 carry a similar block; they can be added
-> once tested.
->
-> Based on work of Casey Connolly.
->
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+Based on Input for-linus (through 55909e337adf).
+Tested touch input on Securifi Almond+ with the backported change.
 
-Thank you for the driver. Please also mention PM660 in the commit
-description since the driver adds support for qcom,pm660-haptics.
+ drivers/input/touchscreen/sx8654.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-The biggest issue here is that the driver grew to over 2000 lines mostly
-because it uses input_ff_create() and implements its own asynchronous FF
-scheduler (effect array, request queue, spinlock, and multiple work
-items). Since this hardware has no autonomous effect memory or replay
-timer, please switch to input_ff_create_memless() like the other
-vibrator drivers in drivers/input/misc/. That gives proper handling of
-replay.delay, repeat counts, FF_GAIN, envelopes, and effect combining,
-avoids hand-rolling partial FF_SINE and FF_CONSTANT support, and drops
-the custom queue and work races (including the work()/erase() race
-Sashiko pointed out).
-
-As a heads up, I am looking into reworking the FF core and ff-memless to
-better handle suspend, resume, and "slow" (sleepable) memoryless
-devices. There is no need to wait on that work, though: a slim driver
-built on the existing input_ff_create_memless() with a single
-work_struct will be straightforward to adapt once those changes land.
-
-Also, is there an actual userspace consumer for FF_CUSTOM? Right now it
-exposes an undocumented driver-private binary format (1 to 8 s16 values
-restricted to the signed 8-bit range, and -1/-2 end up encoded as
-negative zero 0x80) that is also incompatible with the layout proposed
-in qcom-spmi-haptics. Unless something depends on it today, I would drop
-FF_CUSTOM from the initial submission and discuss adding it later with a
-documented ABI.
-
-Because switching to ff-memless removes roughly half the code, I skipped
-most issues inside the custom scheduler. Besides Uwe's comments
-(dropping linux/mod_devicetable.h, dropping "=" alignment) and Sashiko's
-note on explicit error checks instead of tail returns in multi-failure
-functions, a few comments on the parts that will remain are below.
-
-...
-> +static int pmi8998_haptics_write(struct pmi8998_haptics *haptics,
-> +				 u16 offset, u8 *val, int len)
-> +{
-...
-> +	if (is_secure_addr(addr)) {
-...
-> +	} else {
-> +		if (len > 1)
-> +			err = regmap_bulk_write(haptics->regmap, addr, val, len);
-> +		else
-> +			err = regmap_write(haptics->regmap, addr, *val);
-
-Please drop pmi8998_haptics_read(), pmi8998_haptics_write(), and
-pmi8998_haptics_write_masked() (as well as the trivial single-caller
-register wrappers) and call the regmap helpers directly. Seven of the
-nine write call sites are single-byte and only two are multi-byte, so
-there is no reason for a generic wrapper with a "len > 1" split. The
-is_secure_addr() loop here is also dead code since HAP_TEST2_REG is the
-only secure register, and logging dev_err() inside the wrappers produces
-duplicate (sometimes triple) error prints with the callers. Please also
-drop __func__ from dev_err() and dev_dbg() messages.
-
-...
-> +	if (is_secure_addr(addr)) {
-> +		err = regmap_write(haptics->regmap,
-> +				   haptics->base + HAP_SEC_ACCESS_REG,
-> +				   HAP_SEC_ACCESS_UNLOCK);
-> +		if (err < 0) {
-> +			dev_err(haptics->dev, "Error writing unlock code - err %d\n",
-> +				err);
-> +			return err;
-> +		}
-> +	}
-> +
-> +	err = regmap_update_bits(haptics->regmap, addr, mask, val);
-
-The parent SPMI regmap uses REGCACHE_NONE and has no native
-reg_update_bits() handler, so regmap_update_bits() issues an SPMI read
-between unlocking HAP_SEC_ACCESS_REG and writing HAP_TEST2_REG. If the
-register already holds the target value, no write occurs and SEC_ACCESS
-remains unlocked.
-
-Please replace this with a small helper for HAP_TEST2_REG that reads the
-register first, returns early if unchanged, and then writes
-HAP_SEC_ACCESS_UNLOCK followed directly by regmap_write().
-
-...
-> +	/* default from the upstream driver */
-
-s/upstream/downstream/
-
-...
-> +	/*
-> +	 * The upper nibble of the high byte holds bits [11:8] of the
-> +	 * measured drive period.
-> +	 */
-> +	rate = ((u32)(buf[1] & 0xf0) << 4) | buf[0];
-
-Use a named GENMASK() and FIELD_GET() here to match the rest of the
-driver (and GENMASK(1, 0) for HAP_BRAKE_PAT_MASK).
-
-...
-> +static void pmi8998_haptics_auto_res_work(struct work_struct *work)
-
-Sashiko's report about an already-dispatched worker blocked on play_lock
-defeating cancel_delayed_work() (including the PM660 hw_auto_res polling
-case) is valid and still needs to be addressed after switching to
-ff-memless.
-
-...
-> +	if (!(val & SC_FLAG_BIT)) {
-> +		haptics->sc_count = 0;
-> +		return IRQ_HANDLED;
-> +	}
-> +
-> +	temp = ktime_get();
-> +	sc_delta_time_us = ktime_us_delta(temp, haptics->last_sc_time);
-> +	haptics->last_sc_time = temp;
-> +
-> +	if (sc_delta_time_us > SC_COUNT_RST_DELAY_US)
-> +		haptics->sc_count = 0;
-> +	else
-> +		haptics->sc_count++;
-> +
-> +	/* Clear the interrupt flag */
-> +	val = SC_CLR_BIT;
-> +	err = pmi8998_haptics_write(haptics, HAP_SC_CLR_REG, &val, 1);
-> +	if (err < 0)
-> +		return IRQ_HANDLED;
-> +
-> +	if (haptics->sc_count > SC_MAX_COUNT) {
-
-The binding and DTS specify IRQ_TYPE_EDGE_BOTH for the "short"
-interrupt. Since handle_edge_irq() does not keep the line masked while
-the threaded handler runs, does clearing SC_FLAG_BIT via HAP_SC_CLR_REG
-trigger a falling edge where !(val & SC_FLAG_BIT) resets sc_count back
-to 0? Also, why reset sc_count here (or use IRQ_TYPE_EDGE_BOTH instead
-of IRQ_TYPE_EDGE_RISING) when the 1-second timeout already clears it?
-
-Also:
-- Returning early when the HAP_SC_CLR_REG write fails skips the
-  sc_count > SC_MAX_COUNT shutdown check.
-- Starting at sc_count = 0 on the first fault and checking ">" against
-  SC_MAX_COUNT (5) means it takes 7 faults to shut down rather than 5.
-- Once perm_disable is latched and logged with dev_crit(), please do not
-  emit an unratelimited dev_err() on every subsequent playback request
-  from userspace.
-
-...
-> +	haptics = devm_kzalloc(dev, sizeof(*haptics), GFP_KERNEL);
-
-Use devm_kzalloc_obj(dev, *haptics).
-
-...
-> +	haptics->sc_irq = platform_get_irq_byname(pdev, "short");
-> +	if (haptics->sc_irq < 0)
-> +		return dev_err_probe(dev, haptics->sc_irq,
-> +				     "Failed to get short-circuit IRQ\n");
-
-platform_get_irq_byname() already logs via dev_err_probe(), so just
-return the error directly. This can also be a local variable since
-haptics->sc_irq is unused outside probe().
-
-> +
-> +	haptics->vmax = haptics->vmax_limit;
-> +	for (int i = 0; i < HAP_WAVE_SAMP_LEN; i++)
-> +		haptics->wave_samp[i] = HAP_WF_SAMP_MAX;
-
-haptics->wave_samp is overwritten in pmi8998_haptics_start_buffer()
-anyway (and can use memset() where initialization is actually needed).
-
-Also, probe() can be shortened quite a bit by factoring DT parsing out
-and sharing helpers for the repeated power-of-2 repeat counts, variation
-percentage properties, and play-rate bounds check.
-
-...
-> +	err = devm_add_action_or_reset(dev, pmi8998_haptics_teardown, haptics);
-
-This looks redundant with input_dev->close, which input core already
-calls on input_unregister_device() if the device is open.
-
-...
-> +static int pmi8998_haptics_suspend(struct device *dev)
-
-Suspend and resume should take input_dev->mutex to serialize with open
-and close (and note that in the current code upload_effect() can still
-restart hardware without going through the disabled works).
-
-...
-> +static void pmi8998_haptics_shutdown(struct platform_device *pdev)
-> +{
-> +	struct pmi8998_haptics *haptics = platform_get_drvdata(pdev);
-> +
-> +	pmi8998_haptics_stop_all(haptics);
-> +}
-
-Agree with Uwe on checking whether shutdown() is really needed. If a
-reboot can leave the actuator running, please document why and use
-disable_work_sync() / disable_delayed_work_sync() instead of
-cancel_work_sync(), since the input device is still registered here.
-
-A few general cleanups for the next version:
-- Drop unused code and definitions: HAP_PAUSE / HAP_PAUSE_BIT,
-  HAP_ILIM_SEL_400_MA, HAP_ILIM_SEL_800_MA, HAP_SC_DEB_32_CYCLES, and
-  HAP_LRA_AUTO_RES_HI_REG.
-- Use "if (err)" consistently instead of "if (err < 0)" for helpers that
-  only return 0 or a negative errno.
-- Trim comments that merely restate the next line and boilerplate
-  kerneldoc on trivial static helpers.
-
-Thanks.
-
+diff --git a/drivers/input/touchscreen/sx8654.c b/drivers/input/touchscreen/sx8654.c
+index 1ae00cc2a..6fba0176f 100644
+--- a/drivers/input/touchscreen/sx8654.c
++++ b/drivers/input/touchscreen/sx8654.c
+@@ -131,6 +131,7 @@ static irqreturn_t sx8650_irq(int irq, void *handle)
+ 	struct sx8654 *ts = handle;
+ 	struct device *dev = &ts->client->dev;
+ 	int len, i, stat;
++	bool have_x = false, have_y = false;
+ 	u16 x, y;
+ 	u16 ch;
+ 	u16 chdata;
+@@ -155,8 +156,6 @@ static irqreturn_t sx8650_irq(int irq, void *handle)
+ 		return IRQ_HANDLED;
+ 	}
+ 
+-	guard(spinlock_irqsave)(&ts->lock);
+-
+ 	x = 0;
+ 	y = 0;
+ 	for (i = 0; i < nchan; i++) {
+@@ -171,15 +170,22 @@ static irqreturn_t sx8650_irq(int irq, void *handle)
+ 		}
+ 
+ 		ch = chdata >> 12;
+-		if (ch == CH_X)
++		if (ch == CH_X) {
+ 			x = chdata & MAX_12BIT;
+-		else if (ch == CH_Y)
++			have_x = true;
++		} else if (ch == CH_Y) {
+ 			y = chdata & MAX_12BIT;
+-		else
++			have_y = true;
++		} else {
+ 			dev_warn(dev, "unknown channel %d [0x%04x]\n", ch,
+ 				 chdata);
++		}
+ 	}
+ 
++	if (!have_x || !have_y)
++		return IRQ_HANDLED;
++
++	guard(spinlock_irqsave)(&ts->lock);
+ 	touchscreen_report_pos(ts->input, &ts->props, x, y, false);
+ 	input_report_key(ts->input, BTN_TOUCH, 1);
+ 	input_sync(ts->input);
 -- 
-Dmitry
+2.53.0
+

@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127316;
-	b=rjl644mOzkyqEcb3Liw34lZICvyingJQnmDGXT541H04r+Z3z9OWfriWxlpSfgLbh0Ke
-	 moQ56tevvxHOr0tjKoDUsBrXRxNEKTj2W+cFTVmBZUQEASRAMGR7vH38AYazbvSEXB9iy
-	 ZxPjE4gm4K3oTgxBZO0s4CzGtgX+jGY5hU598yEYDn7dBX8EzYjI3nhdf2BuUNJnyVIfD
-	 cUdNWKqbRmj0YxPv/JUvw53moSLlvYFn+6YFAfLWuMX9fXlh+DNhWgJAT61yPsNwd408P
-	 wEMfExCRVKO3F2+g9c/ETFj7rOf5L+5pzxOvwbmvH8hooXe1zamK7h+QyzUlDTcblGA==
+	t=1796127461;
+	b=OUx4FCKUpwAb1lcHFDOvUbq8KoT3b1+ye2kL1bdY+ut8qFmuv+NWHqAtt+rhx5HQOdeB
+	 p7l67g2A/qdud17GVWXeO3TNOiSsvMtMzoApfm+tAwR+85QTHf7Vyyn0KKV1r/yjpUHDK
+	 Rj2ZuyxBcvE3I58EsdDg22DmuuJiZZBgza3CG0s4Dh9vxaZnnBFjhAnYffIPYVZzRmuZx
+	 JCd4w0xnO1MTA7X05d91XUHsGCjLt2pKBLJEj3sEuGV6pyDKWNiDtHcEujAdBPjlytN0W
+	 quIfJddOcXvWj1cgy3UbObHzvWzZA6JlJf+rnaUMaAdIgWfC3ZaF6dxnyvNyUJwRaWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127461;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=uQvgZkBJRSEBaA6VYgAr3q85yjQPL2qSPCFHwt1/Ksk=;
-	b=Mm2nqSEt68G25q0PgRypoRLzA3l/Ux2pKn6C/o7gN1Y5bRbYsO/muyygW3Bbsk4rXbOV
-	 9ZiUVWAMUBBnPyT+rmlApdtoW/cH0qUhVhIy2Lcs2WN5mb2GUVADC/gRaLJCXLjsiGCkv
-	 1z1qIHbNFhlABEPSdNU6mHLL0RhCaDRRus5ZfJ09oN9UhVOL8ZxSHmJy+NIWVAd8j7j57
-	 B4G3XD251S6CB7/N2TrTLHNOB5G/xhPU2xMpZv11O4KbrdTHL6zR+sYIYniN/7JxGPaKs
-	 6+y1XU1H2cliclT7uMRw73L4y7v7UW0NiemH3d8KD+iRDdEpiKThmWLa8te2TPJsGkA==
+	bh=cL5KUjW56hiT8nitwluRHNhHoEx5a0AvsW81Su1utnY=;
+	b=2zbFwSfLwVvEkgV8KcEWUPfkOfXnMY4/w3utlOPxw1pyZt8CvDNTT9brPP8XQpn/A588
+	 mnbnK10irSfDQmUEonCGKcsO4aon76h/+vMaadQRmAv8UlJFE0zsmb7vE8WBg+9z3MvjM
+	 8uYSdxhhu4s9PRmFoALl4hEhIQRItsJaTajdzRy5CcTzav5z9APEonJ72dG52oSKuD8yz
+	 w4q13qF8VT7Bl1jgZsFEwpImfsWum14Idnf451TCfsvVo0Q5ZoNMY1mJkyOwDtL1IfD4u
+	 m4HFN+CjNoLR1DTUSR58pMKEPg7LV3Px4HJHQQBzVz/co+iSylvd2dEEr35rQ8ybCmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBlWXVEq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRES2El3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5F5606A329;
-	Tue,  1 Dec 2026 12:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80171606A31A;
+	Tue,  1 Dec 2026 12:17:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBlWXVEq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3016E1F000C1;
-	Tue,  1 Dec 2026 12:15:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRES2El3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48941F00898;
+	Tue,  1 Dec 2026 12:17:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127315;
-	bh=uQvgZkBJRSEBaA6VYgAr3q85yjQPL2qSPCFHwt1/Ksk=;
+	s=k20260515; t=1796127461;
+	bh=cL5KUjW56hiT8nitwluRHNhHoEx5a0AvsW81Su1utnY=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=nBlWXVEqxDcO3RcSxBBJO6pT/gTeKAJeDoyW8EPJGsrV7sxv5QezNCZLfOoijKj/p
-	 4+qrDhf6ev7k51Bw5FQTs8fzD964yHpQzltMhtB225kJ6zi+oeCCxaag8/9HKkFRCQ
-	 Kl7PKTp8HnPstF44Zng8XlCwI0r2+O5bSl/4kftyBjgkXxrck3eF0Dg/E/vjciTa2a
-	 d9L9AF0glBtQrdVHnlYEstal+Ak4jsyKWffJqsWzIuvQZTwFTUGieCEU6oRnmIyNsF
-	 6csJRM5qKXWLts9vx5qYOHLL5YirimoECLtIo6+aGeV3A+J02iZKZ3Iih74NEi3pMa
-	 gpe2xx3vSvzXg==
-Date: Tue, 1 Dec 2026 13:15:13 +0100 (CET)
+	b=NRES2El3ICtr1MeYkkfHpRUFO5wxAwzyw47dcoBMNzFs09/RF64bEafghKacadUzn
+	 NgWUsVNnhkP1lqRDURup8hhDt5DD9/Qt7wawQTEugiFeOvYS7pmdpwOG9hYj/qy7Uv
+	 CIzBkWMY7CSOjsKGPVvGSxg6E02kk7qC5o0ij4shP7fr/AeOGf5k3ujDGCtxE1cSfG
+	 lmgeOpYj7G06/ZMt2hMDOSFVJkzUY3jvEX7cKtiAc4O+iw8ARKZGZethC9xsITQQxn
+	 AHV9a7bjbLy0ll3FuRFfMHZEA1cZgGIh+96OUpesTK+eKP8DAGblvgs7Dagfj9Qeh7
+	 p5abXJSJWaLUw==
+Date: Tue, 1 Dec 2026 13:17:38 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Liang Haowen <nbg2974@gmail.com>
-cc: linux-input@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: add ALWAYS_POLL quirk for YJX-CHIP EWEADN a8a4
- units
-In-Reply-To: <6ae75618.320b261f.106342.b1ef@mx.google.com>
-Message-ID: <0523q024-13r4-696o-165p-o4q027rr2o58@xreary.bet>
-References: <6ae75618.320b261f.106342.b1ef@mx.google.com>
+To: Jaret Varn <jav26122@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org, Sriman Achanta <srimanachanta@gmail.com>, 
+    =?ISO-8859-15?Q?Erik_H=E5kansson?= <erikhakan@gmail.com>, 
+    Martin Oberleiter <martin.oberleiter@netixx.it>
+Subject: Re: [PATCH] HID: steelseries: Add support for Arctis Pro Wireless
+In-Reply-To: <20261102-hid-arctis-pro-wireless-v1-1-109500e36f5b@gmail.com>
+Message-ID: <8n1q1r9q-0287-0818-r3oq-r90nno1462sq@xreary.bet>
+References: <20261102-hid-arctis-pro-wireless-v1-1-109500e36f5b@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,21 +61,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sun, 1 Nov 2026, Liang Haowen wrote:
+On Mon, 2 Nov 2026, Jaret Varn via B4 Relay wrote:
 
-> Replacement receivers with VID 0xa8a4 first appeared here in
-> October 2026, and the mice themselves use the same VID when
-> connected by USB cable. The interface layout and endpoint match
-> the original 0xa8a5 units, and the endpoint carries the same
-> 9-byte report 0x02 payload, so extend the quirk to keep those
-> pointers alive on boot and replug too.
+> From: Jaret Varn <jav26122@gmail.com>
 > 
-> Link: https://lore.kernel.org/r/20261012154240.33221-1-nbg2974@gmail.com
-> Cc: Jiri Kosina <jikos@kernel.org>
-> Cc: Benjamin Tissoires <bentiss@kernel.org>
-> Cc: linux-input@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Signed-off-by: Liang Haowen <nbg2974@gmail.com>
+> The Arctis Pro Wireless base station (USB ID 1038:1290) answers status
+> queries on HID interface 0, but the driver does not know the device, so
+> the headset battery is not reported to userspace.
+> 
+> Sending 0x41 0xaa returns the connection state in the first byte: 0x04
+> when the headset is connected and 0x02 when it is switched off. Sending
+> 0x40 0xaa returns the battery level on a 0-4 scale. The replies do not
+> echo the request. The second byte was 0x02 in every connection reply
+> and 0x00 in every battery reply, including while swapping the headset
+> battery and the spare battery in the base station, so use it to tell
+> the two replies apart.
+> 
+> The base station keeps reporting the last battery level after the
+> headset is switched off, and reports 0 if it powered up with the
+> headset off, so only update the level while the headset is connected.
+> No unsolicited reports were seen on either HID interface, so rely on
+> the existing periodic status polling.
+> 
+> The base station drops a query that arrives while it is still
+> answering the previous one: sending the two queries back to back left
+> most polls unanswered, and the base station then stopped answering at
+> all until it was reset. Wait 100 ms between them. The connection reply
+> arrives within 3 ms, and a 50 ms gap was already reliable in testing.
+> 
+> Add USB ID 1038:1290 to the driver's device tables.
+> 
+> Signed-off-by: Jaret Varn <jav26122@gmail.com>
 
 Applied, thanks.
 

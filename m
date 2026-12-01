@@ -1,88 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155698;
-	b=TTf20XL9KHzOApj02Zj8YSkU3JbxHoAaC5UGkxSQT8zj6oZSYLyXO1y1T5A6TWPF0C+J
-	 OEdaPr8m3264oyWq7AKq4bpBxc7UIsff+VKsoka4HGeuIcz6thwakh6tWdmQqo6Vy3pwm
-	 Pre39k/2rM5dx4ujVzAYx3FnqM9rORK/PPRJ2e1EV5714XWGvTr3rq7vFvcArrBGgZ4Xj
-	 7Y4W9Zhl6shV8rlZKPf2jybphItNNGrNGcnY1EdpLDm+ifQUA8O9Nj+zJErEOvgoNLl85
-	 JdmMNGcM1GqbKUGlc/ypy6/VoJ5Udb7JP8wEpX8qWBFtGAKUb1w4OFGdN4dfqTWdjWA==
+	t=1796158469;
+	b=0IQhFWk91O3ADHju0GoDWDC/RlwhBQ07DrKiLTOgdn0v+NjcVoN1j0/tMC7sHvRWBZcP
+	 MBlruF3m1LW+fYplClHH5ybDj8GXzVxYwVGQ2nh6kFz2xpzHcIkOYv2AxmK4RcwHk5hW2
+	 TixRYL3R76j4OcyY7g4O7xMV+NwCZmfSbppLJB0d7vnnFRFV2YMkM+sYFFqSQhn2vjXbp
+	 Ll+OjiKpdeR8ehL2GW9Q8O5RdYtcIA/f/AkOmi4qdnMQNzc/NZUr0HGgr9sT37CBrqnmn
+	 abyAGxS1Vq4ALdBjHnJQp5uMxvA5Hp0NUYf2z7Py2Rgnv5Pf0n0ry+9V9KLUY36nvyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155698;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=XW6dFFtNC/PqD67EI97Tc7PQasCTiKt1noYq89LCmpo=;
-	b=hSvxscr6W+j/zndWMb4Aa/NNtH/L6mELI+JBtPkPvsawKbRdUh5ql+Xex7OJAXQjXXkY
-	 NcRe3E7nXM/0NlaR947d2isBaPRmUU2iODuMgKABeTcBnbxMy4kFWBTtgsuE5CQ+KrPI/
-	 KULLLGj/jjBy0yoNdJTAJyo2ia3EzygjU3OtOiP83B1Zy/YxfMNDKiyt+HyD/8SxhAr9v
-	 6m5xRy/8rVzeUEgyq73cAX8koBOaQehfbWus4n3KqV+MrQK9NxFPuXJ5T4aVwR2ArOO2Z
-	 BH/guh/SY+blNeV50np0C/8voDQUVJwaNHn6iavgpAaCqkPaoXnen/uKE1/pI27wsGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158469;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=yMX7r9VIxnWwppsAGigZTXG8THYToHGE+XMCGQNQCRU=;
+	b=DHoaNnIOf931ivaLPwWSpXzdeP1FLJ4BARnVNppcuVDogAH00EdY15YLdSOCD8TTOb3o
+	 BlqdUCtOykqPG/XBX0yxTFdfli+ueej0wWyMPcy/tYvEF5ly5AseT7NZ3ejag8yI1IMeq
+	 haIS1W+nr7n6j1T1YuIFRJuvqz91EChqVP3jj3888QzU85NWLjuXZsSmSDxC2z5mF1JMt
+	 z8B+nyexAS5UCgmh08RoYE4alqiFinPOrvytLnkDgxVLircpvpBK59mrDkuJlQIDOefmm
+	 ilD9fl9IbAIgYea2zL58+2xvAGiNbHE0Aqqu8otps3QTY/qNks8LLrSopMxeL4lD9cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="FRaBr/gJ";
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kc5KJ1Jp;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ABA606A329;
-	Tue,  1 Dec 2026 20:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76ABA606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB87606A333
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 20:54:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB87606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FRaBr/gJ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kc5KJ1Jp
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so18486361a12.2
+        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 12:54:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796155698; x=1827691698;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=XW6dFFtNC/PqD67EI97Tc7PQasCTiKt1noYq89LCmpo=;
-  b=FRaBr/gJd1xqBBvdbQKBuQH4nWET6aRGS3wmTwJwfSJxfgjfZMBdThI8
-   qS08e285DyDaD6/J0Gvg+PipYdipcAm9/LAtFemIToR+7vrfK4cy9B2GA
-   NjpBTRxi9dX5tol7hYN+BBARdEQPeps18p4Vkm3Tdy7PyS4eQLSDwDCkY
-   2OGadQ27ZnwQGWKVpDxdRg1YKOU2L3os87dadU/KZ7EyIjW3IVj/RRW+Q
-   anYluohynYg2vaXZ3QpzgQu90+3qLuc7ZkLKqucs81i+EqXzul13QjuiE
-   I4o9faLnrv8zDRHCvRsqhSb2B3gRfsyn6OIT+vsGKTyMJUa0Xxbcx7zmH
-   w==;
-X-CSE-ConnectionGUID: eKIWeKEpQrCB2NIf/787bg==
-X-CSE-MsgGUID: 7i2nQQo0Q+WHZPF/gjxRLg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5070116"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5070116"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:08:17 -0800
-X-CSE-ConnectionGUID: OpZo6q+/ThCInIllksTLaA==
-X-CSE-MsgGUID: PE1YyxUvQ4mu92BYlHkGvg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13826003"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.178]) ([10.124.221.178])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:08:16 -0800
-Message-ID: <a2d83bbf62345f1b7ff08419962821bd7c84304c.camel@linux.intel.com>
-Subject: Re: iio: hid-sensor-trigger: unclamped
- msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony
- 04F2:B872 secondary proximity sensor
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Shan Rizvi <shan@rizvi.nu>, Jonathan Cameron <jic23@kernel.org>, Jiri
- Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
-Date: Tue, 01 Dec 2026 12:08:15 -0800
-In-Reply-To: <179615474253.3247684.5807786149742177755@rizvi.nu>
-References: <179591783777.39.15448655394533903125@rizvi.nu>
-	 <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com>
-	 <179597320466.39.13133294134105261462@rizvi.nu>
-	 <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com>
-	 <179597990855.41.2142056846322501706@rizvi.nu>
-	 <62dfb2d336378b0df89799e6c944ba4728a2b37c.camel@linux.intel.com>
-	 <179606075544.1070896.11410129502695294348@rizvi.nu>
-	 <4c44d7f40b820dd1cb78b77d46747d291a4fc5de.camel@linux.intel.com>
-	 <179615474253.3247684.5807786149742177755@rizvi.nu>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        d=gmail.com; s=20260707; t=1796158467; x=1796763267; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yMX7r9VIxnWwppsAGigZTXG8THYToHGE+XMCGQNQCRU=;
+        b=kc5KJ1JpIfKPyxOwxCMu9JKHmICbB24wNkFT9clrW9NmnvTjAdAc1F8vuMuFY167Z9
+         Kuro2hRl81D/tPPj+lvKEkXSFGvnObxJeYLdLl7gkZPX9Dfx/NeTcllqN4QFq9ztB9xE
+         HJiu+VypZWP2+nAuZ08EGmcz3OvT0c7WEYTFSi0MSALCi4Vcg2jpbVAS4HFeMNV40ndE
+         4dwPG7DSfA8JVP+5841cm27jeg9RTbnxvg947zp+Acb88QEE4DeztlEWHTri47xgcZPG
+         1UV150aFUa1SJgyeIg3PNIMgLR4w0foardsZTqvf2FqdsEKM15zVFr10iY3Y5n97iLkK
+         4azw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796158467; x=1796763267;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yMX7r9VIxnWwppsAGigZTXG8THYToHGE+XMCGQNQCRU=;
+        b=Ncl/P4co1YZrllI4qNO6S4DbvStVNdplCzbIEOkMLLhyb13AGGkXWnnPJb6/2NQcnX
+         V/Og9qKsdgl4rqgKm6BFyOeXG0lUGH2IXeeYycd3OhaxD/DIYnL0jAeg2iNB71xKSUFJ
+         qT1UoyLjjYe2y4XlLYkj2lcORlYCiQPZG+OL1A3vCzYbedo0BrkkywQCggpSKLJsbCQl
+         swb5ZB5o1IH/lzgCjx5wPNk4z+OjR/t7o49E73r1lInYOKCRO69mPaTd0Ir7FmyoTyXC
+         JNGzc4FHwWlovCtY02lLJgABoLK2GZ5We+IZ8a1NF0HOF9+rqS9Qw9uiDXPzE8obE/uu
+         eWtw==
+X-Forwarded-Encrypted: i=1; AL+hErFxndS/W0B3vGUUPNG5wu2O7kZmvXKk++qL5XyI77JiX0B8z/g4n7u9bmUyYKvix/pOZTOV4ibxqaNmvA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8R8C5QzkBnOHXDlNCV4Hi+qv5uMNirnqktRDE0w+kvQl72k0Dv
+	0qw1CPAZM1LZbRmLt//KckFj+7hfv8eB32quJFnWMa+F76UMphFy6Qal
+X-Gm-Gg: AZFdTZfX5q/ENJKF5nPYrthZqLg8IjbTUxdWGXd8bcvblBgLwCYN3R7X50A0uU4PTxQ
+	JiHi2FoxKd8xoRE2Ju22ROqoQNonFT+JIB3S8aC8bPK2MAd2yK2GeH4BLXMDm3xTSgESTx+OU+u
+	AEkGZx5B4sFStvKNCus8L7MWYKA0VRVPFlhXKZ3BUa1erye4dJyslUC8lQ8/n5xEWM+w0xFb+TY
+	rSEXK/mmfA/cBxoMFXNoiXlflL0RP1W1TpYznHMgdMecGWXMoxzwFGVkdmarbYrr4bmGusc65gU
+	mACEb3MK35JRTvGIsrlU6JVzWeJ+Xw2vqBlSiLpwk4Vl0ZOtEqAKeXnOL4vllpLBgNQ2+fBj26B
+	LFzLRkAd4NEDq2gufEp2z0kB0sfHl3OhKj2FOREG9q8MLeUVU0KKdVeHf63xvbLGyVSth3PAtPR
+	ZtyGfHns42LqHmIB0tw8B64YsY40bDuBVBtKRk1fGh5qgvHzVxFlF8KhG/pdzdgjMCe2amYfynp
+	pTlYObf237cn/ZZpWFWGiv8UiMxBzhQuq6EsvSUU57lw4kWN+Fj7dSHztJsoaTCTqVV7CLgKGQx
+	w8m6LHKyxN2taReMI+6ltJF/N4dbE5eX0vLomfD58vp0i5aYtHCVV4SIPDk/K48e2Phy8HO5TA=
+	=
+X-Received: by 2002:a05:6402:c88e:20b0:6ba:eaf2:159e with SMTP id 4fb4d7f45d1cf-6baeb1fe111mr14364655a12.18.1796158467241;
+        Tue, 01 Dec 2026 12:54:27 -0800 (PST)
+Received: from fedora.localnet (81-224-151-184-no600.tbcn.telia.com. [81.224.151.184])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e35641sm15685099a12.1.2026.12.01.12.54.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 12:54:25 -0800 (PST)
+From: Erik =?UTF-8?B?SMOla2Fuc3Nvbg==?= <erikhakan@gmail.com>
+To: Sriman Achanta <srimanachanta@gmail.com>,
+ Richard Thomas <dicion001@yahoo.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Bastien Nocera <hadess@hadess.net>, Christian Mayer <git@mayer-bgk.de>,
+ "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ Martin Oberleiter <martin.oberleiter@netixx.it>,
+ Michal Pecio <michal.pecio@gmail.com>
+Subject:
+ Re: [REGRESSION] hid-steelseries-arctis: Arctis 7 (1038:12ad) floods "input
+ irq status -75" and drops off USB
+Date: Tue, 01 Dec 2026 21:54:24 +0100
+Message-ID: <4NqFAxIBT6KxKCLoy1neBQ@gmail.com>
+In-Reply-To: <1630927346.1412133.1796065950539@mail.yahoo.com>
+References:
+ <822491757.1403966.1796063993274.ref@mail.yahoo.com>
+ <822491757.1403966.1796063993274@mail.yahoo.com>
+ <1630927346.1412133.1796065950539@mail.yahoo.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -92,65 +108,93 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, 2026-12-01 at 14:52 -0500, Shan Rizvi wrote:
-> On Mon, 2026-11-30 at 11:03 -0800, Srinivas Pandruvada wrote:
-> > Changed the order, please try.
->=20
-> Works here (HP 8EA2, Chicony 04F2:B872, 7.2.15). First read of
-> in_proximity0_raw takes 4.0 s, two concurrent reads 6 ms, a read
-> after
-> autosuspend 4.0 s. No hung task, no runtime PM underflow.
->=20
-> But I owe you a correction: the order doesn't matter. I ran the
-> previous patch and this one back to back with the same debug prints
-> and they behave identically. The 9.5 s reads and the 0.5 Hz I
-> reported
-> last time don't reproduce. The hub started logging "control queue
-> full" a few minutes after that run, so I suspect it was misbehaving
-> and sysfs was showing the cached value, but I can't prove that now.
-> Sorry for the noise.
->=20
-> While checking why the readback never changes, I dumped the feature
-> reports through hidraw. The interval isn't really huge. Report 17
-> doesn't match its descriptor. From offset 5, where both reports
-> declare
-> Report Interval and then Minimum Report Interval as 32 bits each:
->=20
-> =C2=A0 report 1 (working prox), 128 bytes, as declared:
-> =C2=A0=C2=A0=C2=A0 64 00 00 00 64 00 00 00 a0 0f 32 00 c8 00 32 00 ...
->=20
-> =C2=A0 report 17 (this sensor), 119 bytes, 121 declared:
-> =C2=A0=C2=A0=C2=A0 d0 07 64 00 00 00 a0 0f 32 00 19 00 32 00 ...
->=20
-> Report 17 is 2 bytes short, and it only lines up with report 1 if
-> Report Interval is 16 bits on the wire: 2000, then Minimum Report
-> Interval 100, then 4000 and 50 as in report 1. So the driver reads
-> interval | (100 << 16), which is 6553600 ms or more whatever the
-> interval is. Writing sampling_frequency changes only the low 16 bits:
->=20
-> =C2=A0 10 Hz=C2=A0 -> 64 00 64 00
-> =C2=A0 1 Hz=C2=A0=C2=A0 -> e8 03 64 00
-> =C2=A0 0.5 Hz -> d0 07 64 00
->=20
-> (The 2000 above is left over from my earlier tests. I don't know what
-> the firmware starts with.)
->=20
-> So with the patch the SET of 2000 does reach the device, but the
-> value
-> read back is always above the limit, and this sensor gets the write
-> and the 4 s wait on every power on. A descriptor fixup for 04F2:B872
-> would be the real fix for this device. I can test one or send one if
-> you want.
->=20
-> Tested-by: Shan Rizvi <shan@rizvi.nu>
+Hi!
 
-I will submit v1 only as that order makes more sense. First set the
-parameters like report interval and then power on.
+On Monday, 30 November 2026 20:12:30 Central European Standard Time Richard 
+Thomas wrote:
+> Erik, in case it helps you reproduce it: it happens reliably here.
+> The receiver is on
+> a root port of an Intel 700 Series xHCI (8086:7a60), not behind a hub.
+> Other full-speed HID devices share the bus behind a separate hub.
+> About 4 s after hid-steelseries-arctis binds, every interrupt IN
+> transfer on EP 0x83 (wMaxPacketSize 32, bInterval 1) completes with
+> -EOVERFLOW, about 1000 per second, until the port drops and the device
+> re-enumerates. With the driver blacklisted there are no errors and no
+> disconnects.
 
-Thanks,
-Srinivas
+Unfortunately I haven't been able to reproduce it no matter how I try. Various 
+combinations of USB ports have no effect.
 
->=20
-> Thanks,
-> Shan
+However, I also could never reproduce that possibly related bug that both me 
+and Martin's patch actually aims to fix (I had it reported by someone 
+privately, who tested and confirmed my fix), where battery is incorrectly 
+reported as 3%, so I guess it's possible that this bug is only triggered if 
+you also suffer from that other bug?
+
+And I think it's possible that that other bug is triggered by timing issues on 
+different hardware. On some hardware, messages are sent quickly enough to 
+trigger the bug, on some other not.
+
+> 
+> That fits both Michal's theory (overlong packets from the receiver
+> until the port is disabled) and Martin's fix, which stops the
+> back-to-back status requests and stops polling for battery while the
+> headset is off.
+> 
+> I'm happy to test Martin's patch (or Erik's msleep variant) on Fedora's
+> 7.3.6 and report back with Tested-by. As far as I can see, neither
+> patch is in hid.git yet. Since this breaks the receiver completely for
+> affected users on 7.3, could one of them be considered for
+> for-7.4/upstream-fixes with Cc: stable?
+
+Personally, I like Martin's approach to actually wait for a response much 
+better than my own approach to just implement a sleep. Especially since he 
+also never sends the second message if the device is not connected.
+
+My 10ms sleep was inspired by what I found here:
+https://github.com/loteran/Arctis-Sound-Manager/blob/
+342194fb24873b343a4b38336aa14bffabfe6e09/src/arctis_sound_manager/devices/
+arctis_7.yaml#L2-L3
+
+That claims that Steelseries' own GG software (on Windows?) implements that 
+10ms sleep, but I don't know how that was deduced.
+
+So, Martin's approach is definitely better, but perhaps it would be good to 
+*also* do the 10ms sleep, just to be safe? Perhaps the firmware clears buffers 
+and won't trigger either of the bugs as long as it has time to reply properly, 
+and just waiting for the reply is enough, but without insight into the firmware 
+it's hard to say.
+Maybe check how long the wait actually took?
+Something like
+
+	ktime_t start;
+	s64 elapsed_ms;
+
+	start = ktime_get();
+
+	if (!wait_for_completion_timeout(&sd->connection_reply, 
+msecs_to_jiffies(STEELSERIES_ARCTIS_7_REPLY_TIMEOUT_MS))) {
+		hid_dbg(hdev, "No connection status reply, skipping 
+battery request\n");
+		return -ETIMEDOUT;
+	}
+
+	elapsed_ms = ktime_ms_delta(ktime_get(), start);
+	if (elapsed_ms < 10)
+		msleep(10 - elapsed_ms);
+
+Maybe the chances of wait ever being below 10ms are slim, but since it seems 
+to be a timing issue, you never know. And yes, msleep might actually sleep up 
+to 20ms but I don't think that will be an issue here.
+
+Regardless, I prefer Martin's solution as-is without the extra 10ms check over 
+my solution as-is :).
+
+Cheers,
+Erik
+
+
+

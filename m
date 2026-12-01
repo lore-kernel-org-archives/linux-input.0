@@ -1,72 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138211;
-	b=KcaP2uhfGCsdOS+6T171axUZy4EIqm83keFk8+AcJFaRA0VqyqlEiW7YjXRZP+Q1gqiJ
-	 ceqXWHrV3cS5hpyZdhgJ6LsWwz+qf33x5W7d7n99q4Z/P+2kndVBXsDGWTJqWbZLdbRmJ
-	 cQafGlMlO1wgEtzw4uXPoVn8Asxt+N655WfH778gRTn0Y9EfB0jRvW/vNEmSTXwmG+bVX
-	 0aJFzEXyZX1ianAXo3O6ZjbXQtOSX7iyhYux1r9qjsCusocd1h21/rS6fn9Nm7KTVKXfn
-	 FPd+Lx0Co34a+htjoKuFPSgtIUkI5tcEN2Uo8rA6/PyBwsqIbWU6TuOqoanWkBQTOOQ==
+	t=1796138256;
+	b=gBnH62vNS/OVXbO2oBVjEkkEBj/PupaaczeM0hsGaV5pMffqmaj73NokAyni7d3eDVRP
+	 m/gIBccejNTYs20U8f+iyDN79lLG4iCfQs7dF4Z6qFJvCh5oZZCltksl9rK3cLJXIZT0/
+	 YwaW5dH0KGzD8UdG+FpyYMPYb79rrjLEcKIUm7OpWNc/65MruVMQwG/8m2JCSqe0cWX49
+	 DHSNpumFT6I74kACLfMj2SbmB2QyZV+Eo7Bpwtz7HG/se00yRBbjvutJemL8AOuOCnqn+
+	 3gUfws9oktKkaoEsAYhF1oIxZu5WIGMp/QiSniJPmxqaOsM00l3FobvgRe+i/uDu/DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138211;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=o3bAn6Im2uFvGl/K9h86uslUwGF5/6fRBX9d7kUH7KA=;
-	b=TDpn6N3hnn4LIp5A6kEbabcWfGbzhAZVzDJUBzikgvmN9EdZ/O1hRNJsi8RyieIN1uKs
-	 qeeeoQJuZaixcAg9bzhkogR4WRXZEhgbOnR4RiuumYdWCl6hzHIYG0fL/cKt/iTFhkMbS
-	 /2fEprsOI7gvmaF2GktX+aE4X2/yKTMQxUPi/w3Q1qc9xk/rzahwYr0DNqOG/J5De3f8s
-	 8Z+LpXzoFvg/sIQEQk7N9ofXyQN5y6dGQPThihjf5rBWt2EiL6N0req8ZnyJcoH4S8nX7
-	 j0rLJ30AXszXrNuM9hv5EyiIU16IioqQzcyhrrtwbtYvbrg4jkVAmS3TRMTYt574YXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138256;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Gm-Message-State:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=jIwpvxH2QguD6qZwIepNMrUbIBb3ki9fpuZNGL7AL+I=;
+	b=mvHdyKaudhVS6+SbJaKeLoJzOawtEGPLr7uRSomRf3UG8QX2PP3RJBkDAbHGfnQg+dl3
+	 dICnYXYfWivoSqxLI38n9YbvID9ybBO2WWGRyKIJqHzk5lo7lqCGEr1WwBGFDXOG+haM9
+	 OWI0w1hcwRBBWwhVkmnCrkhl6ooPxc0331lmFOfBd+xxVfjfOAKQAzGlYD0lRFCafTPHO
+	 wcMykFjxLS4JM1vrJ9ZYuIYAstNCalPewqw4bYt8zDQs4wl1LjIM9eKNEWAZAhuUrofPv
+	 Yeto7Zfgk7qvDXqVXINsziyPY1/e2pftzFl3p40SukF9j0lSpocVcuXILfWZa/a4vBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=a9CzJ+Qj;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dmarc=pass header.from=schn.dev;
+	spf=pass smtp.mailfrom=em1293540.schn.dev;
+	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=gm9ASPu5;
+	arc=none smtp.remote-ip=158.120.83.102
+Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F24F606A320;
-	Tue,  1 Dec 2026 15:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F24F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4031B606A31A
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 15:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4031B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=a9CzJ+Qj
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 34B8D40904
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796138210; bh=o3bAn6Im2uFvGl/K9h86uslUwGF5/6fRBX9d7kUH7KA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=a9CzJ+QjdEa1yf8O/dPiQ4NCJCFv9SVUY6UL/bTYIO8m/MA5t7xYuSC/sGHGSlAPZ
-	 aJIUdLStBmIsQBATMzvpvpAWTW7CjXRvkI9EDIhQNjySMc4051etR419c5qtpUIVbL
-	 +9d+a9BjD78ajOgETQ2hDW25EZHlKIJJrWhK4KF/XGqwPT6ts0WSXyUTbdWd7Jb6wB
-	 1S3pTz2K5XDVWUqtT6ykNXj6J+xq6HS1jM3fggMeJs/9QWFfpS30wdiIclyeKQkvcm
-	 W7+ZkmCo4Vlo0tpnk/J6iZjcSC/LNvyG6HMfAPyaK0uMrcjVYC6CVvYzfe230haSBK
-	 C41QdM5n3NoDA==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 34B8D40904;
-	Tue,  1 Dec 2026 15:16:50 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Ilpo =?utf-8?Q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-doc@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>, Shuah
- Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, Jiri Kosina
- <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>, Vadim
- Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org, LKML
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 0/3] docs: ABI: report a symbol that one file
- describes twice
-In-Reply-To: <97567413-940f-f5d4-b1cb-3ba7c8acb73b@linux.intel.com>
-References: <20261125221758.2535044-1-takano32@gmail.com>
- <179613666138.15932.15969604689082412217.b4-ty@b4>
- <877bhtgifb.fsf@trenco.lwn.net>
- <97567413-940f-f5d4-b1cb-3ba7c8acb73b@linux.intel.com>
-Date: Tue, 01 Dec 2026 08:16:49 -0700
-Message-ID: <87y0a9f2u6.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=gm9ASPu5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
+ i=@schn.dev; q=dns/txt; s=s1293540; t=1796138253; h=from : subject :
+ to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=jIwpvxH2QguD6qZwIepNMrUbIBb3ki9fpuZNGL7AL+I=;
+ b=gm9ASPu5Z2nr5Ky/vfkBYk/1PwW18KKAAR+p4irZF/MpXEY2e58pheMJK6kVX0v2cUCEN
+ +ojsMu+cecre9vS2FtmDYoF2StFkQ0PdO3dF+dUdYHTo8e1thYTp/oFas9xqzh6zRdWoqUE
+ nGo5K74B2oTvBDLpXa4/vmx2hHToOCLCRkTbXlCD6+vqLoGQ34xKsxYG703b/dNqyfbaHoQ
+ ttlRZyLuzuBNjTPiIqgCIGEB57UsonHuoR2/Ong81ahHkkX2AfTtlFwQWbZ3kqSYtZZCeMv
+ 7oIRgg0NXcGcNnU9v5mt6ggmwRLCbSWEZB8P7DMapH+wMETT5OoZT3i3ttNA==
+Received: from [10.47.251.38] (helo=mail-pj1-f45.google.com)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
+	(Exim 4.100.1)
+	(envelope-from <sofia@schn.dev>)
+	id 1xYPbn-FnQW0hPw7Ib-v6Kt
+	for linux-input@vger.kernel.org;
+	Tue, 01 Dec 2026 15:17:31 +0000
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so3056817a91.1
+        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 07:17:31 -0800 (PST)
+X-Gm-Message-State: APuU4Z8wyjjOL9450rw05mdy0GYKqxjk9NOJY+zNbt4h5fNHbH/95fPu
+	kI66rseewkQJCy5WKg7G0Rn2BRbS7kjcPuyONJXhGNSlRCOdH8luR95XSQIZJRwuqQXxM5p6GWc
+	FXF47px008dAaLjX032iL6OkmHfzoUwA=
+X-Received: by 2002:a17:90b:1d03:b0:3ab:7031:d962 with SMTP id
+ 98e67ed59e1d1-3b41caecd21mr36366012a91.41.1796138250374; Tue, 01 Dec 2026
+ 07:17:30 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -76,58 +68,39 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20260813155312.106584-1-me@idank.dev> <20260816104308.31972-1-me@idank.dev>
+In-Reply-To: <20260816104308.31972-1-me@idank.dev>
+From: Sofia Schneider <sofia@schn.dev>
+Date: Tue, 1 Dec 2026 12:17:18 -0300
+X-Gmail-Original-Message-ID: <CAMoDTWiXsrEs3QJs94idzxJfBp+q3qnK1QoWY0vJQJO5AGUafQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pN54d8qP2GQoEeA9dcO07UKHolieVYpbUZ_inAwC1n2dyWxkxHvO8CL-E
+Message-ID: <CAMoDTWiXsrEs3QJs94idzxJfBp+q3qnK1QoWY0vJQJO5AGUafQ@mail.gmail.com>
+Subject: Re: [PATCH v2] HID: hp: Add support for HyperX Cloud II Wireless
+To: Idan Koblik <me@idank.dev>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	bentiss@kernel.org, jikos@kernel.org, jkosina@suse.com
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1293540m:1293540aeMqBQq:1293540sFFK2-wPTv
+X-smtpcorp-track: d6pj2JcENU7-.aPzNKnFxTQFM.Ap4bigm0ELS
 
-Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com> writes:
+On Sun, Aug 16, 2026 at 7:43=E2=80=AFAM Idan Koblik <me@idank.dev> wrote:
+>
+> Add the device ID for HyperX cloud 2 wireless, which requires
+> the same handling as the devices support by this driver.
+>
+> Tested with HyperX cloud 2 wireless.
 
-> On Tue, 1 Dec 2026, Jonathan Corbet wrote:
->
->> Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com> writes:
->>=20
->> > On Wed, 25 Nov 2026 22:17:55 +0000, TAKANO Mitsuhiro wrote:
->> >
->> >> check_issues() compares a symbol across files, but it skips the case
->> >> where one file describes the same symbol twice: the loop returns as
->> >> soon as the symbol has one file.  The ABI parser keys every entry on
->> >> its own, so a repeated symbol on one file is visible as two entries
->> >> that point at the same file.  Compare at that level.
->> >>=20
->> >> Doing so surfaces two entries that claim the same ABI:
->> >>=20
->> >> [...]
->> >
->> > Thank you for your contribution, it has been applied to my local
->> > review-ilpo-next branch. Note it will show up in the public
->> > platform-drivers-x86/review-ilpo-next branch only once I've pushed my
->> > local branch there, which might take a while.
->> >
->> > FYI [if applicable to your patch], as per Linus' policy change, also
->> > fixes are mostly routed through for-next unless the fix is for a
->> > commit introduced in the most recent cycle or is clearly a regression
->> > fix.
->> >
->> > The list of commits applied:
->> > [1/3] docs: ABI: mlxreg-io: Drop the second shutdown_unlock entry
->> >       commit: deb5935bf1d96df6f48ad94496255299b7fd3564
->> > [2/3] docs: ABI: hid-lenovo-go: Point one entry at the top-level attri=
-bute
->> >       (no commit info)
->> > [3/3] docs: python: abi_parser: Detect a symbol repeated on one file
->> >       (no commit info)
->>=20
->> Um ... this is a docs build-system patch.  Why is that going through
->> your tree?
->
-> I only took the first patch, rest is b4 making mess out of it in it's=20
-> automatic thankyou emails. That "(no commit info)" there's no=20
-> corresponding match in my tree for that change.
->
-> Does that satisfy your concern or are you also worried over the first=20
-> patch? I can drop the first patch if these are wanted in as a series?
+Hi Idan,
 
-Ah, OK, no all is well, sorry for the noise.
+Now that the base hid-hp driver (v6) has been applied to
+hid.git#for-7.5/hp, could you please rebase this patch on top of that
+branch (or hid/for-next once merged) and send a v3? The context in
+drivers/hid/hid-hp.c and drivers/hid/hid-ids.h changed between v4 and
+v6, so v2 won't apply cleanly as-is.
+
+You can keep my Reviewed-by tag in v3.
 
 Thanks,
-
-jon
+Sofia

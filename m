@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143235;
-	b=fjGVuEWbwpDmJbntw/tp8pT13QkEcpGKQWeGsCkXUFSAAsvE3CdmLaHK+V3FTZLK4gd7
-	 r/wMeLy5zfEERvSetQaBKPjvSs2GmAAuBD+7CTyf9cUXMjpCLEsF57lHRZjPs9nDF9RAx
-	 uVdeGhk5LIWmrl2l8l21258Kohd8/AOQvEZgVDG53tunW+LwQ4TFiEp+2Illfo15Sujgm
-	 Su0KL9vrqJRwxp+8DeU3XRXrdfcZJ9Y5A2UM4mAMIcgLwbrnV815YxwYawY8cm/VU/Y1h
-	 EzHRfeskAZpKtf+uyqpsR/Vtsx8W2u7SDWeazlvWhXXdfLnOLlV1kTG6bd2OimXO9eQ==
+	t=1796143765;
+	b=k6/fREI+AFoZY0iW3iD+mcptsnLqDZJZmvJES1jQmaGZs6FGOFvMD87YV8gx6x5/7g2X
+	 6hihsiVp+jrYBx3HfmdWStrWVNiuS1heDBH9ERyaecAQfSPyGuXk0+HXy755WbPLjNyc/
+	 nOaZa/b6jYdGNZLxJrsKPDvsXRPMqD5cdOtBnfa8C/Bl6ZkvEwLvqOE469ezx0JJV5gLP
+	 3u3stvmClrYChYIKR97xVHV43+Uw7w9+rjXQFahzc+FuIhYJ2dbn1iw7clzxemyP8xM4N
+	 WX9GMwW4DQrkGxK7U5p+/C/s2rX/WlVbW2J/6tIGSbaGoO+hgOmAx9xhSMxHZLndorA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143235;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=TlLJZMSLgEdfb8CY4oUnUQP01ChTFeDKMMfr2qlX4ec=;
-	b=pwp9yZT7QseAcMyLUeoNInOkKxL/uZtbw5LfT/dEqbTxgJ7nbNFaqknRelbyb1pdHcjy
-	 u5LArjSLZvWOg2VX0en2Bt4132zZ+0rAndqss1/JApMc5y3UnonN+YF1TTHban1w6BGqO
-	 GDnIlHH2D8nkND+ENoPOReQbfSXwF9B18qVL/EQGMkUNhda06GL1UrqHXviROH+GoBsgl
-	 /+qaRxerL6rEahoBZM/03vPrZ+z8V9z5sFqvc1BZMdmDk3S27FPx3Iz5/Sa0PckXZY/Sv
-	 pI+BoP4uPLSLxHbrXy3+w9eosW6SmwazkWA5RZNLnWKTyJZCc/QtZiMIKJgEQjC9JUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143765;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pKEFdpSmMH2BfX9dq+lTeuA2ECk6NXRDYvHXiIeMGMw=;
+	b=WVbfDFmJNsPG6KEraQrOXWpB691GoUVLO+fVOPKq93Uw4zvkhea/t8RH1Dg+eOs6g4uG
+	 glCc/AMbcEXCwBus07o9/BtXXgX9gfM8omPDMW7qo4Fz+V3NGCOHc/6kk1waFmRrUAF5D
+	 Qt+0HRoyqYumPXbizdV8fSEi9Qh8liGPJqSSMpTJQidWT+UycrYTFjuC4zKFL8oKX0vuL
+	 9vGzr1eYblzM/5rzcbQGLOmfPFvkAHOxuGXV6FPSKGfgr9RhUaB0xuzRSQbcUZ+e6Mymq
+	 vVAo6d0QIVLnnO3VeMSi7AXyJhz2fdBq4O+AEeVXz3VaIFu0N2aJQ6wlEwAl0nXXrtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morknet.de;
-	spf=pass smtp.mailfrom=morknet.de;
-	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=N7YsPKAy;
-	arc=none smtp.remote-ip=217.72.192.74
-Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.74])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=kenhou.net;
+	spf=none smtp.mailfrom=kenhou.net;
+	dkim=pass header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="SV/btBEy";
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD178606A31A
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 16:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD178606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DF25606A31A
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 16:49:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DF25606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kenhou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kenhou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=N7YsPKAy
-DKIM2-Signature:  i=1; m=1; t=1796143226;
- mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
- rt=PGxpbnV4LWlucHV0QHZnZXIua2VybmVsLm9yZz4=;
- d=morknet.de;
- s=s1-ionos:rsa-sha256:mIREZ/BA4Q3/xehXI+mN/BMQ56fK
-   rPpq6DDU75+GvB9ITQSuy/HkkmYf3AffqULqu7EoW38lvL/hIIAyRxb7zC8q+d0Qtj31hlSiKdo
-   oHD+UujakjN+L0al780DWrh6feEp4C+vRZ+43gauZcpub13VBrHBKfLZXQM4QOPheBocEi2qxIl
-   W3VY+zScCP7/jmnyDWqAkQGEwgCa5wZxYV1ODaxN+hKyqGQeCSqfWVBS9aO39TaG0MTsQCGuciZ
-   LHjCndc4yyywcaLhZ55dOokgrpNYwWXDCpDo6vA+2ugjxfqoxL0eowqwvmnMEvs3XJSmHs0wRKB
-   TTuQqpEKmMPU2A==;
-Message-Instance:  m=1;
- h=sha256:
-   3uZrQSnoRr661+ib/LRaXdKoYiQl9xB629E9aN6I6n4=:
-   ZavGdF7EflcH5iTC9QgqeMlrznH01UX4wLuCVD39Iek=,
-  sha512:
-   gOA2qte6EdDkZtx+n+qHy5qelqMgxf0a2NWyo+TVhLWiqf1YxL7G63Y+Q0sg+0SRMYF1c0YSTGwoFon6gqCLYg==:
-   XbqMsXSc2j3Q1sBggZMMlC6rmPWvuf1+moYeU+u6izYOs0yvvwnP4wMIsZYL5vklNXInSAfmgJCkFezvLQplrg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
-	s=s1-ionos; t=1796143226; x=1796748026; i=linux-dev@morknet.de;
-	bh=TlLJZMSLgEdfb8CY4oUnUQP01ChTFeDKMMfr2qlX4ec=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=N7YsPKAyqTCV5Em3yoGgFhpQ/KjYoAnCwKvAF7uzgOwGXo6Ww1z3rPSWfzucozEM
-	 +7PoRNnrX48WDbh1As4uD0JXkcWwixQTW3SNRUoIq9V951C2w5PMz2w2XheyY5XmA
-	 4sqK5O0uXDguBfqE3XZRnMDJ3LTe7XSpWHOZNfK2dlMgUV1Gn9q6U2Ga3w5N7napv
-	 JU/YhDTKNaU5hVbii9KGjFQcXoK6IADWw9IG166KqNpTvZT/H4NCA4VqMQGMwzVVZ
-	 d1E7Do3RvTK7Ln8iN1z2jd7vBTBclp1uDZ2Iz4WTFhU6+hKyvDryF3izpLaaboVej
-	 pK63cQBZKS0KqjsEvA==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue108
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1MXGzQ-1xzG4d48ti-00VKZi; Tue, 01
- Dec 2026 17:40:26 +0100
-Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
-	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B1GeOUP3583116
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Tue, 1 Dec 2026 17:40:24 +0100
-Received: from sagittarius.morknet.de (localhost [127.0.0.1])
-	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6B1GeOmA1170165;
-	Tue, 1 Dec 2026 17:40:24 +0100
-From: "Steffen A. Mork" <linux-dev@morknet.de>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        "Steffen A. Mork" <linux-dev@morknet.de>
-Subject: [PATCH v2] input: amikbd: fix scancode to key code conversion
-Date: Tue,  1 Dec 2026 17:40:21 +0100
-Message-ID: <20261201164021.1170152-1-linux-dev@morknet.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SV/btBEy
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33c10faf6easo1670991eec.0
+        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 08:49:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kenhou-net.20260707.gappssmtp.com; s=20260707; t=1796143764; x=1796748564; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pKEFdpSmMH2BfX9dq+lTeuA2ECk6NXRDYvHXiIeMGMw=;
+        b=SV/btBEym3yTUAMMcyxaedp2ogCB3onyU+lC6lVRGL+7tX5l6mHSLSGUrw2P02YRsT
+         pG0d9QRvETqZc23zn9lsFQXEn9qqphld3FAVwjmsW5cs7ohxcP45KZxRWiZ7WcTFSI4y
+         xMH3Dt4LaRfeWFQMWTnVbGfrk5LM/kCKwOTCB2STNl9WzvnzpZm31vVQB8nNkOBnQn4/
+         S5dL20R7AiUf2PKeOb+cksKISKLTALNKLJNyz2DJx8SGqCvki5flpSXIlVNc53QxIoXo
+         X4CWnpLURucSd3L0SdFBHeE4Iwea4MfBur4yHWp/THHujCmkssGA2NKQmt7qDp7NRurb
+         IDPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796143764; x=1796748564;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pKEFdpSmMH2BfX9dq+lTeuA2ECk6NXRDYvHXiIeMGMw=;
+        b=Gu0WNeDB21rbMdYKJrmnOMBys6Wak1nF3Nk+unkB/TGBmolfhG+V3SZ+53SrQzaFr3
+         JltZ01asqaClF543VvFomrFMi4MKi1a3vg+TW2h3hdkr5sqPaRSvWR5pTQVNbYxXRipL
+         AdKPTCjgiqzvEmMz439xtRXkWVob2q17xbcrAJsZa4sVLJlufcj9YJMU2o17aEQ+XaFz
+         vZ2gu2yHLsZVRsxFGr5GIWgRrzgL3ELLalE70t0kyV2iEKzx/MsLx/ZHv26BGx8rie+G
+         DwlCjuhHNDZYs4L84V3aEaC94aCE9aayxTMMEaX8+LL367oPgfelwa7jVSNQgh4xdF1c
+         cr4A==
+X-Forwarded-Encrypted: i=1; AL+hErH7rfKLpOnJGUUBzqbgzCfmN+FJ2TSxWz6JukoBIdnw3y3JL8Tab4RxMmstNFDaZanSlhUJzopJdmbs+Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+K+0JGBtdtZx7Qe9UxSpU5Bo6oboLup6MijhEatsvPmM7KAlh
+	uYZKsiJiGhXgt1zDt/Bdb9vG+z7rfSnOu9FC02rO4lbdZmEaFScM68S22/06gH0kNuWQ3IZlChD
+	YXIIsTwqPBg==
+X-Gm-Gg: AZFdTZddqltfI/bqhKOKUcURQtsmzF1S3mXMehqfGCfXTw/YYdQxcbiR/nTDhjoXu/p
+	IUmzxFvQPwI75XQU6x+6KbIXL2NGQgWDctjJX3rEhPaOBY9fmmnL2pf8jHgysXahPE3IaZMg5Jx
+	D8c4+7fCYywr+xIf3xt6Y/mwGPJFOoKNKPWJgH2lUUPlhIzxUAg/Jp8NYEcvC/xe5xImJfrQ2S0
+	y34kQk+ecE50gdFz4rbSONlBDkGz+agFlATTXfL0FbfhXnwvBjc/MeaGTPBPQBb14aCsKV2PDr9
+	Mhjopyxg2fPYjpME1QKDfGM7lgWxfEZhOLnG5V0EgFeMO7I9Gc8QmDo3txxgaMaoyxwfnZxHCsS
+	Lhf6vIU8zVflAVSyqmGYJACprnYdiw+X2pgGJ1NzCJpLx1+qT9uCXxhntnerIl6j8nMSgC8n6qN
+	qIhXGeCaDGakEfBdV5ew8neNzPlwXr4yYTiDmo5BQIXKz7va4HFnaEI7m6Cn1YdB/BgurkBS1zM
+	16PPoe3tFpQCtQZfOuwmx99T+X4+/651Vd5ew3OGTR8H/BUJrUG19xsmMbqGJqk1I0R9YFxtRQq
+	BgNDUTNM6otlb0+na8d/lk5yioMWUaSWXtIZ7GFqi5i97rTnTy6j3r7RioWUH0CAs6a7mrgVRYU
+	6mIG4+j54SxK04K04QKSXgdadHun7gbFbDcc4
+X-Received: by 2002:a05:7300:16a3:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-3856ef457b6mr53207968eec.2.1796143764003;
+        Tue, 01 Dec 2026 08:49:24 -0800 (PST)
+Received: from kenhou-claw.tailf09bb7.ts.net ([2400:4051:e0c3:e700:b2d2:93a3:a450:45ae])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm127420047eec.5.2026.12.01.08.49.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:49:23 -0800 (PST)
+From: Kenhou Iijima <kenhou@kenhou.net>
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: Kenhou Iijima <kenhou@kenhou.net>,
+	linux-input@vger.kernel.org,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Ana Veto <green.koala2979@fastmail.com>
+Subject: Re: [PATCH v3] HID: hid-msi: Ignore unexpected 0x06 ACKs outside WRITE_PROFILE_DATA
+Date: Wed,  2 Dec 2026 01:49:21 +0900
+Message-ID: <20261201164921.12907-1-kenhou@kenhou.net>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261201012506.2313913-1-derekjohn.clark@gmail.com>
+References: <20261114101045.21986-1-kenhou@kenhou.net> <20261114125059.17772-1-kenhou@kenhou.net> <20261116134633.5498-1-kenhou@kenhou.net> <20261201012506.2313913-1-derekjohn.clark@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -94,170 +103,67 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
-X-Virus-Status: Clean
-X-Provags-ID: V03:K1:zMnfEmNpHRoxVAopVhRbyvPrpl1i48g0dknanEi41lyFsgqBvg9
- 715FbuwLuXPF+iVn6z5CtN6XDg9k6NnHvIArTPseboZr2I5duYfhQW3l5LJ8W8DvCxLZ04w
- ADCt9HB5sgMSI1cUJuwULEP9ATD3KKQOl2qqexsfj1dMs523LR4wurncDV+r/veuH7ZDsSt
- ePYQdH89b2+fvZKNySpmQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:pRZYgSUTiFQ=;Qll8GDXE38oEoKZ4Om3o//M9ecA
- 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
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Previously the amikbd.c driver passed raw Amiga keyboard scancodes via
-input_report_key(). As a result incorrect key codes were transmitted to
-libinput and the input event framework, while a remapping was
-simultaneously being performed for the VT console via
-amikbd_init_console_keymaps().
+Hi Derek,
 
-This patch corrects the transmission of these scancodes by ensuring that
-the proper Linux key codes are passed to input_report_key() instead.
-Consequently, the remapping for the console is no longer necessary.
+Thanks for spotting the WRITE_PROFILE_DATA window race — that scenario is real
+on firmware 2.30, and testing it on my Claw 8 AI+ (fw 2.30, with all userspace
+daemons stopped) also showed why modeling it with a `late_acks` packet counter
+breaks on this MCU.
 
-The Atari keyboard driver atakbd.c served as a reference for implementing
-this fix.
+The core issue is that the hazard is time-bounded rather than a fixed packet
+debt. Testing `late_acks` on hardware hit -EBUSY for two distinct reasons:
 
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
-000
-Fixes: 5fa28ea42f28 ("[PATCH] m68k: restore amikbd compatibility with 2.4"=
-)
-Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
-=2D--
-Changes in v2:
-- Fix conditional compile issues.
-=2D--
- drivers/input/keyboard/amikbd.c | 47 +++++++++------------------------
- 1 file changed, 12 insertions(+), 35 deletions(-)
+1. Normal back-to-back writes get their own immediate 0x06 eaten:
+   With `rumble_intensity_left` followed 10 ms later by
+   `rumble_intensity_right`:
 
-diff --git a/drivers/input/keyboard/amikbd.c b/drivers/input/keyboard/amik=
-bd.c
-index ecfae0b0b6aa..02efa9ddd719 100644
-=2D-- a/drivers/input/keyboard/amikbd.c
-+++ b/drivers/input/keyboard/amikbd.c
-@@ -26,8 +26,7 @@ MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
- MODULE_DESCRIPTION("Amiga keyboard driver");
- MODULE_LICENSE("GPL");
-=20
--#ifdef CONFIG_VT
--static unsigned char amikbd_keycode[0x78] __initdata =3D {
-+static unsigned short amikbd_keycode[0x78] =3D {
- 	[0]	 =3D KEY_GRAVE,
- 	[1]	 =3D KEY_1,
- 	[2]	 =3D KEY_2,
-@@ -126,32 +125,6 @@ static unsigned char amikbd_keycode[0x78] __initdata =
-=3D {
- 	[103]	 =3D KEY_RIGHTMETA
- };
-=20
--static void __init amikbd_init_console_keymaps(void)
--{
--	/* We can spare 512 bytes on stack for temp_map in init path. */
--	unsigned short temp_map[NR_KEYS];
--	int i, j;
--
--	for (i =3D 0; i < MAX_NR_KEYMAPS; i++) {
--		if (!key_maps[i])
--			continue;
--		memset(temp_map, 0, sizeof(temp_map));
--		for (j =3D 0; j < 0x78; j++) {
--			if (!amikbd_keycode[j])
--				continue;
--			temp_map[j] =3D key_maps[i][amikbd_keycode[j]];
--		}
--		for (j =3D 0; j < NR_KEYS; j++) {
--			if (!temp_map[j])
--				temp_map[j] =3D 0xf200;
--		}
--		memcpy(key_maps[i], temp_map, sizeof(temp_map));
--	}
--}
--#else /* !CONFIG_VT */
--static inline void amikbd_init_console_keymaps(void) {}
--#endif /* !CONFIG_VT */
--
- static const char *amikbd_messages[8] =3D {
- 	[0] =3D KERN_ALERT "amikbd: Ctrl-Amiga-Amiga reset warning!!\n",
- 	[1] =3D KERN_WARNING "amikbd: keyboard lost sync\n",
-@@ -177,11 +150,13 @@ static irqreturn_t amikbd_interrupt(int irq, void *d=
-ata)
- 	scancode >>=3D 1;
-=20
- 	if (scancode < 0x78) {		/* scancodes < 0x78 are keys */
-+		const unsigned short keycode =3D amikbd_keycode[scancode];
-+
- 		if (scancode =3D=3D 98) {	/* CapsLock is a toggle switch key on Amiga *=
-/
--			input_report_key(dev, scancode, 1);
--			input_report_key(dev, scancode, 0);
-+			input_report_key(dev, keycode, 1);
-+			input_report_key(dev, keycode, 0);
- 		} else {
--			input_report_key(dev, scancode, down);
-+			input_report_key(dev, keycode, down);
- 		}
-=20
- 		input_sync(dev);
-@@ -210,11 +185,13 @@ static int __init amikbd_probe(struct platform_devic=
-e *pdev)
- 	dev->id.version =3D 0x0100;
-=20
- 	dev->evbit[0] =3D BIT_MASK(EV_KEY) | BIT_MASK(EV_REP);
-+	dev->keycode =3D amikbd_keycode;
-+	dev->keycodesize =3D sizeof(amikbd_keycode[0]);
-+	dev->keycodemax =3D ARRAY_SIZE(amikbd_keycode);
-=20
--	for (i =3D 0; i < 0x78; i++)
--		set_bit(i, dev->keybit);
--
--	amikbd_init_console_keymaps();
-+	for (i =3D 0; i < dev->keycodemax; i++)
-+		if (amikbd_keycode[i])
-+			set_bit(amikbd_keycode[i], dev->keybit);
-=20
- 	ciaa.cra &=3D ~0x41;	 /* serial data in, turn off TA */
- 	err =3D devm_request_irq(&pdev->dev, IRQ_AMIGA_CIAA_SP, amikbd_interrupt=
-,
-=2D-=20
-2.43.0
+     left store:   0x21 -> 0x06 (3 ms) -> SYNC_TO_ROM (0x22), late_acks = 1
+                   0x06 (3 ms, consumed by orphan_ack_pending)
+     +10 ms right: 0x21 sent (waiting_cmd = 0x21)
+     +3 ms later:  0x06 arrives (the new write's own ACK, well before +560 ms)
+                   -> "Dropped a counted MCU ACK" (late_acks -> 0)
+                   -> "Remaining timeout: 0" (-EBUSY)
 
+   The same -EBUSY reproduces on `gamepad_mode` -> immediate write (47.97 ms,
+   -EBUSY) and `SYNC_TO_ROM` + 560 ms -> write (34.79 ms, -EBUSY).
+
+2. The MCU emits a variable number of 0x06 ACKs (1 or 2), stranding `late_acks`:
+   - Issuing READ_GAMEPAD_MODE (0x26) right after SWITCH_MODE (0x24) suppresses
+     SWITCH_MODE's second 0x06 ACK. `late_acks` stays 1 and breaks the next
+     WRITE_PROFILE_DATA even 1.0 s later (-EBUSY).
+   - SYNC_TO_ROM (0x22) also frequently emits only the single ~515-565 ms
+     commit 0x06 with no immediate +4 ms ACK; once the 25 ms orphan wait
+     expires (or orphan_ack_pending eats that single commit ACK), `late_acks`
+     again drifts out of sync. Conversely, zeroing `late_acks` on `err:` drops
+     pending state on an unrelated failure or signal interruption, re-opening
+     the premature-completion race.
+
+Separately, testing concurrent commands revealed another MCU behavior that also
+calls for a time/completion window rather than a counter: while SYNC_TO_ROM is
+committing to flash, the MCU answers reads immediately (~4-9 ms) but queues
+SWITCH_MODE (0x24) behind the commit and emits a ~16 ms 3-packet 0x06 burst
+(+0/+8/+16 ms) right when the flash commit completes.
+
+For v4, I switched to tracking time/completion windows instead of counting ACKs:
+- Keep the waiting_cmd == WRITE_PROFILE_DATA guard and dev_dbg downgrade for
+  leftover 0x06 packets.
+- Track a unified 35 ms 0x06 quiet window (`ack_quiet_until`, inside cfg_mutex)
+  for non-SYNC_TO_ROM timeout-0 commands and track the SYNC_TO_ROM commit
+  window (700 ms fallback / 100 ms min threshold, outside cfg_mutex via
+  rom_sync_complete), clearing both on remove and suspend.
+- Wait on active windows only before WRITE_PROFILE_DATA so reads and
+  SWITCH_MODE stay unblocked. When a commit-window 0x06 arrives outside an
+  active TX quiet window, complete rom_sync_complete early and open a 35 ms
+  quiet window to absorb any queued post-commit 0x06 burst.
+
+With v4 on the same daemon-free suite (including readback verification,
+concurrent reads + SWITCH_MODE during SYNC_TO_ROM, and SIGALRM interruption),
+every case passes with zero timeouts or lost commits.
+
+I'll send v4 shortly with Reported-by/Closes crediting your report.
+
+Regards,
+Kenhou

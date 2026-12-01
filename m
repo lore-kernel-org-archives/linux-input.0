@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127248;
-	b=xaftdWNlanysT7QMPv74BkgJZueTNaVURcyn6TkgBfHuRMkFTjbc6EGMNb2wOt5OMue3
-	 BENsF8HB+wtdHRKgifL9g6X5+//lyIjuaoltcCZs6EtleO7xRTIbCS3IFFAWh9MXtkDUw
-	 56N2mQUBwZSvlpsIIcRpIHnZqIzIMJQMc4lT9yWiTMtxVpMgDCP7rvkt/7zIYNao+iuXa
-	 8Tur+w9KoEXH7hDsGUvpBeCugDTPu5a3hBrh3pEEnccprW8/qT36aFDUGdHMsoI5L+/ty
-	 M+jBlClg9fF6ecpgjbamSl/s+QgwVdMHcT/AkKf8+2OyWYQmfkd9qte5yo9qTkNd6rw==
+	t=1796127316;
+	b=rjl644mOzkyqEcb3Liw34lZICvyingJQnmDGXT541H04r+Z3z9OWfriWxlpSfgLbh0Ke
+	 moQ56tevvxHOr0tjKoDUsBrXRxNEKTj2W+cFTVmBZUQEASRAMGR7vH38AYazbvSEXB9iy
+	 ZxPjE4gm4K3oTgxBZO0s4CzGtgX+jGY5hU598yEYDn7dBX8EzYjI3nhdf2BuUNJnyVIfD
+	 cUdNWKqbRmj0YxPv/JUvw53moSLlvYFn+6YFAfLWuMX9fXlh+DNhWgJAT61yPsNwd408P
+	 wEMfExCRVKO3F2+g9c/ETFj7rOf5L+5pzxOvwbmvH8hooXe1zamK7h+QyzUlDTcblGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127316;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=Kpm83RNC1JzNZZ047ifD1yshLtm75eRZKpbH4APALK4=;
-	b=0r6pIrUKrG9FzTeLzOcrfRxyco4neM4LVLOPSeDA4/yEW1/fsWzUoYskrn6TnBqGy0c2
-	 l/+zJTjYci/Fy++Wn82avupOwkLJoEjq54xDlgz9dhw7Tlb22VtIgyNAdbcOKlwG/lGiU
-	 /c9F/YEmRpGIMUcDcFJDf0jr/cytvIFjMilMiinh8OAbaWJHxr++a0Y/GKY7jEvJmWYqm
-	 Jb0dW9QZcdcXSIHqZxGYcb0z6Af0EDcBykTySjqAZnSyoROKVXMwGPPsZ+ub/kD+dZf0G
-	 CYOJkY+vQfAGN49phRdIdj89987M5hmCP2ji+d2I0JzV87bEKwdxeFGuHgIp5sYwvTw==
+	bh=uQvgZkBJRSEBaA6VYgAr3q85yjQPL2qSPCFHwt1/Ksk=;
+	b=Mm2nqSEt68G25q0PgRypoRLzA3l/Ux2pKn6C/o7gN1Y5bRbYsO/muyygW3Bbsk4rXbOV
+	 9ZiUVWAMUBBnPyT+rmlApdtoW/cH0qUhVhIy2Lcs2WN5mb2GUVADC/gRaLJCXLjsiGCkv
+	 1z1qIHbNFhlABEPSdNU6mHLL0RhCaDRRus5ZfJ09oN9UhVOL8ZxSHmJy+NIWVAd8j7j57
+	 B4G3XD251S6CB7/N2TrTLHNOB5G/xhPU2xMpZv11O4KbrdTHL6zR+sYIYniN/7JxGPaKs
+	 6+y1XU1H2cliclT7uMRw73L4y7v7UW0NiemH3d8KD+iRDdEpiKThmWLa8te2TPJsGkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mch8yA9i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBlWXVEq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24757606A31A;
-	Tue,  1 Dec 2026 12:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5F5606A329;
+	Tue,  1 Dec 2026 12:15:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mch8yA9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26DA61F0089A;
-	Tue,  1 Dec 2026 12:14:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBlWXVEq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3016E1F000C1;
+	Tue,  1 Dec 2026 12:15:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127247;
-	bh=Kpm83RNC1JzNZZ047ifD1yshLtm75eRZKpbH4APALK4=;
+	s=k20260515; t=1796127315;
+	bh=uQvgZkBJRSEBaA6VYgAr3q85yjQPL2qSPCFHwt1/Ksk=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=Mch8yA9iZC99Y9Y3HXJF+zrf6+Cip4Gerxoc/HU04S4geb5iEgZHOJ4fmKY/vnmcV
-	 u9Wzd6ZSQlh6vchQ+sofg++pZ6fgLKONSM+Ke9W5BkbFa97N0ceuFRFT6x0tjnZ9CP
-	 sJB3cYuhg7izdmGljn1RPIUaq+BnjoRBZ+PxC1z1q8JD/15ESOFQcJnkZ38SAFoHaY
-	 DtFHa0ZEPVEqt5hRuRKfmBd7Dv4ldYDqasiVsRMsS2PnlmDJylQD+nlYkDiOR/Ixf6
-	 VF/02PRB6vP12W/jTCMog86QkLoq1jpQcKbzqoOIFCnTZmYeFMnhAaDDbZDO7pPDZr
-	 OWQBGQUGYq3NQ==
-Date: Tue, 1 Dec 2026 13:14:05 +0100 (CET)
+	b=nBlWXVEqxDcO3RcSxBBJO6pT/gTeKAJeDoyW8EPJGsrV7sxv5QezNCZLfOoijKj/p
+	 4+qrDhf6ev7k51Bw5FQTs8fzD964yHpQzltMhtB225kJ6zi+oeCCxaag8/9HKkFRCQ
+	 Kl7PKTp8HnPstF44Zng8XlCwI0r2+O5bSl/4kftyBjgkXxrck3eF0Dg/E/vjciTa2a
+	 d9L9AF0glBtQrdVHnlYEstal+Ak4jsyKWffJqsWzIuvQZTwFTUGieCEU6oRnmIyNsF
+	 6csJRM5qKXWLts9vx5qYOHLL5YirimoECLtIo6+aGeV3A+J02iZKZ3Iih74NEi3pMa
+	 gpe2xx3vSvzXg==
+Date: Tue, 1 Dec 2026 13:15:13 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: "Jesper B. Christensen" <jaytersen@gmail.com>
-cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
-    bentiss@kernel.org
-Subject: Re: [PATCH] HID: asus: support the Zenbook A14 (UX3407RA) keyboard
- backlight
-In-Reply-To: <20261031215710.11126-1-jaytersen@gmail.com>
-Message-ID: <1q9898n3-7r07-1251-q8s6-p5r41ss01444@xreary.bet>
-References: <20261031215710.11126-1-jaytersen@gmail.com>
+To: Liang Haowen <nbg2974@gmail.com>
+cc: linux-input@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: add ALWAYS_POLL quirk for YJX-CHIP EWEADN a8a4
+ units
+In-Reply-To: <6ae75618.320b261f.106342.b1ef@mx.google.com>
+Message-ID: <0523q024-13r4-696o-165p-o4q027rr2o58@xreary.bet>
+References: <6ae75618.320b261f.106342.b1ef@mx.google.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,32 +60,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sat, 31 Oct 2026, Jesper B. Christensen wrote:
+On Sun, 1 Nov 2026, Liang Haowen wrote:
 
-> The ASUS Zenbook A14 (UX3407RA), a Qualcomm Snapdragon X2 Elite
-> (Hamoa)-based laptop, carries its main keyboard on an I2C-HID device
-> with the ID 0B05:0220. Its Fn/media hotkeys are emitted as vendor-page
-> (HID_UP_ASUSVENDOR) usages on report 0x5A.
+> Replacement receivers with VID 0xa8a4 first appeared here in
+> October 2026, and the mice themselves use the same VID when
+> connected by USB cable. The interface layout and endpoint match
+> the original 0xa8a5 units, and the endpoint carries the same
+> 9-byte report 0x02 payload, so extend the quirk to keep those
+> pointers alive on boot and replug too.
 > 
-> In addition to the the standard I2C keyboard quirks and the keyboard
-> backlight quirk, a few new have been added:
-> 
->   QUIRK_KBD_REPORT_SIZE: The UX3407RA seems to only accept 64 byte
->    reports
->   QUIRK_KBD_OOBE: Refactor existing Out-Of-Box mitigation into a
->    quirk.
-> 
-> The keyboard backlight is software controlled. Since WMI is not
-> available on Snapdragon based platforms this change registers a
-> separate led device that sends hid reports to the Embedded Controller
-> (EC).
-> 
-> Signed-off-by: Jesper B. Christensen <jaytersen@gmail.com>
+> Link: https://lore.kernel.org/r/20261012154240.33221-1-nbg2974@gmail.com
+> Cc: Jiri Kosina <jikos@kernel.org>
+> Cc: Benjamin Tissoires <bentiss@kernel.org>
+> Cc: linux-input@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Signed-off-by: Liang Haowen <nbg2974@gmail.com>
 
-Can you please rebase the patch on top of the hardening that was put in 
-the meantime into asus_kbd_set_report(), and resend?
-
-Thanks, and sorry for the delay,
+Applied, thanks.
 
 -- 
 Jiri Kosina

@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127795;
-	b=peCKiGxUiR7R1wqgqZCuid4Vjj9xnLJfYyATyaZeXRnoZZXYQ+71EdTDu2/iyTWJR5/a
-	 alXMJsF1kSeRJTK0iVa8R1/4tpgkh0vQhiQ+SXBedBd3HhouwXzDb4YkoGcXjikzAV+8P
-	 sTEdWFaT2yelvFH2G6Lmi0FcGaCSrSWgcDN5ASOwZJUN1VxaN1jkw+KPbaI0EibahihNP
-	 0qt8bFG0KBedXnYkwQqP6vchGH9ci9w3fHWJP0oq4CB7VYIffdYWjtCidoIDIR2g9NWpz
-	 v0AQFiGSJkfF78HFpMaUYeq5/UDqr3qjFxZhdo/yO5GysncU5bYrO23EjQXrS6xUu/g==
+	t=1796127801;
+	b=lZ7Ge7tGTZtAzfgSeFyAmUDQLZDz/pvsbreQbq/NgXSQqoskl/pdiH+D5bKOdjwi3qg/
+	 qAuo0FIeWEQld32OOo1HyxY8lLL1k792a2exMjrS9ceN2m51zMb0bzAYW8uJOD81hV+b6
+	 h6JekWwVNIfWG2vHJMfGsCZbn/Dj4xRig/y1kxvrrgUoiOElT0OhPCSUjUg1y5nLMeKD3
+	 tvuI3pqSJgc6fANIBgajAUzV2MjXABK7f0j7pln01AN/Xifec3xB5VWNgUmIqfT1YUvzE
+	 mJXKT2ArPhW8uIrQvqJ3oT1+6+df9yq+v6yeC2Arm2sCroYloZNq1zuaJgy+JoWwKIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127801;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6jNWw7Gj485YUS0rM6MsC7EOSkSNo7XuaWEMOWyUZ+k=;
-	b=X+xHKEjunjNI63jKXvxeRQPAKlRq+BDOgzplgmWHuHRR8gDQIGkBualGlwHRAOy+NzPG
-	 jVSoFTTbGQSNjnY9OwvBJ3ZDq+6YpUNB8KoVhcIGQn2NqlrH2H0XxnSweXZst7tmP8Am+
-	 WD/2OWLot7X8eLQQjIzDKbnUll9LBo2GBZCCeRXth9QTenbNBqJ8Bsg1a4sHZZFU3QYVK
-	 Lz4U51DvA/gH3Zh26U5O3JrW9qJOdW+95VwjXrnvBeOPhlRtK6ZifyxD8hAhXKavzUE+O
-	 tiu6Vuh7eCAZtZfdP0lRSN4GC2o8klIZ6uKMvdYwRbS7+8C69HJwcF4UIAMnMIAMx/g==
+	bh=cq+q2v45bQYk4i7mWUMloGRHyJ9U174Mv0seWn/7Fys=;
+	b=zjPs2PI6eAn+CKKmeO+PU7TPg/HTo9w0u/mEOtQ8ZCwgja+oS/ct3Z9N/i3LsCT2QmZs
+	 mErpa3EtYJtBjQ5Ot1cxi+yFiYUQ3etkAr9zvVfgx7RrqpQTfsRlb+dIvWWRbXfykTNA3
+	 Zke3rRYhE9f+J0q10QdWf6NqrSp6rMK8C4y11n4JkyklVGHwKgIB4otvW0HJ32lkixQgg
+	 gO2zCkzpEKFZvv5nIk10KRgzo7YLbjmHX8VPX/VcLAjqQVgB1NLDlXLtmXeVqXoEaIYf8
+	 ENg6DIGVvUMNvhObU4RMUvyaqMXcF4zaCG1WiSKfckdgTArSHt7qlN/aIe1d7WeW8Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GXsuaq6K;
-	arc=none smtp.remote-ip=115.124.28.171
-Received: from out28-171.mail.aliyun.com (out28-171.mail.aliyun.com [115.124.28.171])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=BQMzw2NV;
+	arc=none smtp.remote-ip=115.124.28.4
+Received: from out28-4.mail.aliyun.com (out28-4.mail.aliyun.com [115.124.28.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2993606A32E;
-	Tue,  1 Dec 2026 12:23:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2993606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F970606A32D;
+	Tue,  1 Dec 2026 12:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F970606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GXsuaq6K
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=BQMzw2NV
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796127790; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=6jNWw7Gj485YUS0rM6MsC7EOSkSNo7XuaWEMOWyUZ+k=;
-	b=GXsuaq6KJFLLP1HKAAyVenP57dKQIPlymYiNl6ePjdmJIWLELD8pEazokr37FNNV/tiUyCB1t6b6uBZqsnZnyPbgmoNi2iYCYOy+QwR1VbGLIyR9uvwHfZED9hFGZcmrob8CpyV8/ArAAgg6DWtPMtCh4fFvZx5rjUtY7L9Tc90=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07624961|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00424129-0.000387356-0.995371;FP=16493982870905425554|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kEGrFRp_1796127789;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kEGrFRp_1796127789 cluster:ay29)
+	t=1796127797; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=cq+q2v45bQYk4i7mWUMloGRHyJ9U174Mv0seWn/7Fys=;
+	b=BQMzw2NVCEUM+EF+BhKfj8QN9+aUyusoXqonaJmj6JVFQ6FGKklj8PO2pgMkxXh9//qYGz6DdWrYFgsug6qf/oDROIgDhvMXScKkfEjumcIAq29DUz3ckJNROgZ72tsfqZfu2Rrlr1PVzVSzREOBmYl13sg1rbyjQEQ3M+JB9ZQ=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.8121229|0.1089389;CH=green;DM=|AD|false|;DS=CONTINUE|ham_system_inform|0.253198-0.00100827-0.745794;FP=3431027509900677074|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kEBT74o_1796127796;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kEBT74o_1796127796 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 20:23:10 +0800
+          Tue, 01 Dec 2026 20:23:16 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
 To: dmitry.torokhov@gmail.com
 Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	liuc63@xiaopeng.com,
 	stable@vger.kernel.org
-Subject: [PATCH v2] Input: cyapa_gen3 - reject reports with too many fingers
-Date: Tue,  1 Dec 2026 20:23:09 +0800
-Message-ID: <20261201122309.361277-1-zhugl3@xiaopeng.com>
+Subject: [PATCH v3 3/4] Input: adi - reject ID packets with wrapped axis or button counts
+Date: Tue,  1 Dec 2026 20:23:13 +0800
+Message-ID: <20261201122314.361354-4-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261103084135.426629-8-zhugl3@xiaopeng.com>
-References: <20261103084135.426629-8-zhugl3@xiaopeng.com>
+In-Reply-To: <20261201122314.361354-1-zhugl3@xiaopeng.com>
+References: <20261103084135.426629-3-zhugl3@xiaopeng.com>
+ <20261201122314.361354-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -65,105 +66,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The finger count is taken from the top nibble of a status byte the
-trackpad firmware fills in, and used to walk the touch array:
+adi_id_decode() derives the counts from fields of the ID packet and
+hands them to adi_decode() and the input device setup:
 
-        num_fingers = (data->finger_btn >> 4) & 0x0f;
-        for (i = 0; i < num_fingers; i++) {
-                const struct cyapa_touch *touch = &data->touches[i];
+        adi->axes10 = adi->axes8 - i;
+        ...
+        adi->buttons -= 4;
 
-The nibble allows up to fifteen fingers, but the array holds the five
-touches the chip is documented to report, so a packet that claims more
-makes the driver report coordinates read from the stack past the
-register block.
+Nothing checks that the packet leaves enough behind for the split.  A
+10-bit axis count larger than the 8-bit one, or a TPD or WGP packet
+with fewer than four buttons, subtracts below zero, and the loops that
+report the axes and buttons then quietly do nothing.  The fields are
+plain char as well, so what they hold depends on whether char is
+signed on the architecture.
 
-Clamping the count was my first attempt.  A packet that reports more
-fingers than the chip has is corrupted, though, and reporting five
-bogus touches to userspace is not better than rejecting it.  A bus
-read that fails and returns 0xff for the whole report block is one way
-in: it sets OP_STATUS_SRC, CYAPA_DEV_NORMAL and OP_DATA_VALID at once,
-so the existing header check lets it through.
+Store the byte fields as u8 and pad as s8 so the values do not change
+with the architecture, and reject an ID packet whose split or button
+count would wrap instead of letting the wrapped value reach the loops
+that walk the axis and button tables.
 
-Reject such a report in the header validation of both the interrupt
-and the poll path.  The driver already reinitializes the device when it
-sees a bad state, so returning -EINVAL from these helpers takes that
-path.  Size the array from GEN3_MAX_FINGERS, and read the count
-through GEN3_FINGER_NUM() in the event path as well: the macro masked
-with 0x07 while the event path masked with 0x0f, and under the old
-mask a count between 8 and 15 folded back into the valid range.
-
-Fixes: 9f1cd857518f ("Input: cyapa - re-design driver to support multi-trackpad in one driver")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
-v2: reject the report in the header validation instead of clamping the
-    count, as asked; size the array from GEN3_MAX_FINGERS and use
-    GEN3_FINGER_NUM() in the event path as well (the macro masked with
-    0x07 while the event path masked with 0x0f).
+Tested with a bit stream builder for the ID packet, built with ASan.
+On master a packet whose 10-bit split is larger than the 8-bit count
+gives axes10 = -1, and a TPD packet with three buttons gives
+buttons = -1; the reporting loops then skip them.  With this patch both
+packets are rejected with length = 0.  Storing the counts as u8 without
+the checks wraps them to 255 instead, and the wrapped counts walk past
+adi_key[] and adi_abs[] - ASan reports a read past the 8 entry table.
 
-Tested with a user space replay of the two helpers, built with ASan.
-On master every count above five walks past the 27-byte report block
-and ASan reports a read at offset 63 of the block; a header check that
-keeps the 0x07 mask still lets counts 8..15 through, since 8 & 0x07 is
-zero.  With this patch counts 0..5 behave as before, counts 6..15 and
-the all-0xff glitch packet return -EINVAL and nothing is reported.
+ drivers/input/joystick/adi.c | 31 ++++++++++++++++++++-----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
- drivers/input/mouse/cyapa_gen3.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/input/mouse/cyapa_gen3.c b/drivers/input/mouse/cyapa_gen3.c
-index fc3fb95..f6860a7 100644
---- a/drivers/input/mouse/cyapa_gen3.c
-+++ b/drivers/input/mouse/cyapa_gen3.c
-@@ -25,7 +25,7 @@
+diff --git a/drivers/input/joystick/adi.c b/drivers/input/joystick/adi.c
+index ad0845e..57a7978 100644
+--- a/drivers/input/joystick/adi.c
++++ b/drivers/input/joystick/adi.c
+@@ -91,18 +91,18 @@ struct adi {
+ 	int length;
+ 	int ret;
+ 	int idx;
+-	unsigned char id;
+-	char buttons;
+-	char axes10;
+-	char axes8;
+-	signed char pad;
+-	char hats;
++	u8 id;
++	u8 buttons;
++	u8 axes10;
++	u8 axes8;
++	s8 pad;
++	u8 hats;
+ 	char *abs;
+ 	short *key;
+ 	char name[ADI_MAX_NAME_LENGTH];
+ 	char cname[ADI_MAX_CNAME_LENGTH];
+ 	char phys[ADI_MAX_PHYS_LENGTH];
+-	unsigned char data[ADI_MAX_LENGTH];
++	u8 data[ADI_MAX_LENGTH];
+ };
  
+ struct adi_port {
+@@ -364,6 +364,12 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
+ 	i = adi_get_bits(adi, 4);
  
- #define GEN3_MAX_FINGERS 5
--#define GEN3_FINGER_NUM(x) (((x) >> 4) & 0x07)
-+#define GEN3_FINGER_NUM(x) (((x) >> 4) & 0x0f)
- 
- #define BLK_HEAD_BYTES 32
- 
-@@ -113,7 +113,7 @@ struct cyapa_reg_data {
- 	 */
- 	u8 finger_btn;
- 	/* CYAPA reports up to 5 touches per packet. */
--	struct cyapa_touch touches[5];
-+	struct cyapa_touch touches[GEN3_MAX_FINGERS];
- } __packed;
- 
- struct gen3_write_block_cmd {
-@@ -1149,7 +1149,7 @@ static int cyapa_gen3_event_process(struct cyapa *cyapa,
- 	int num_fingers;
- 	int i;
- 
--	num_fingers = (data->finger_btn >> 4) & 0x0f;
-+	num_fingers = GEN3_FINGER_NUM(data->finger_btn);
- 	for (i = 0; i < num_fingers; i++) {
- 		const struct cyapa_touch *touch = &data->touches[i];
- 		/* Note: touch->id range is 1 to 15; slots are 0 to 14. */
-@@ -1200,6 +1200,11 @@ static int cyapa_gen3_irq_handler(struct cyapa *cyapa)
- 		return -EINVAL;
+ 	if (t & ADI_FLAG_10BIT) {
++		if (i > adi->axes8) {
++			printk(KERN_WARNING "adi: Bad axis split (%d of %d 10-bit)\n",
++			       i, adi->axes8);
++			adi->length = 0;
++			return;
++		}
+ 		adi->axes10 = adi->axes8 - i;
+ 		adi->axes8 = i;
  	}
+@@ -383,11 +389,14 @@ static void adi_id_decode(struct adi *adi, struct adi_port *port)
  
-+	if (GEN3_FINGER_NUM(data.finger_btn) > GEN3_MAX_FINGERS) {
-+		dev_err(dev, "invalid finger count: %02x\n", data.finger_btn);
-+		return -EINVAL;
-+	}
-+
- 	return cyapa_gen3_event_process(cyapa, &data);
- }
- 
-@@ -1223,6 +1228,9 @@ static int cyapa_gen3_try_poll_handler(struct cyapa *cyapa)
- 	    (data.finger_btn & OP_DATA_VALID) != OP_DATA_VALID)
- 		return -EINVAL;
- 
-+	if (GEN3_FINGER_NUM(data.finger_btn) > GEN3_MAX_FINGERS)
-+		return -EINVAL;
-+
- 	return cyapa_gen3_event_process(cyapa, &data);
- 
- }
+ 	switch (adi->id) {
+ 		case ADI_ID_TPD:
+-			adi->pad = 4;
+-			adi->buttons -= 4;
+-			break;
+ 		case ADI_ID_WGP:
+-			adi->pad = 0;
++			if (adi->buttons < 4) {
++				printk(KERN_WARNING "adi: Bad button count (%d) for device %#x\n",
++				       adi->buttons, adi->id);
++				adi->length = 0;
++				return;
++			}
++			adi->pad = adi->id == ADI_ID_TPD ? 4 : 0;
+ 			adi->buttons -= 4;
+ 			break;
+ 		default:
 -- 
 2.43.0
 

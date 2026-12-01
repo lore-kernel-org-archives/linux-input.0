@@ -1,93 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107459;
-	b=p+erku9lmDJfWsUdxmOvUEatd4qjWtWED1T7xCuuVAV/iWGitQAu37h76pWeDqwuNNVZ
-	 DedGoSt89Xf9Jof4bvbq/vAsxzh6K+qImKMFeUecxIXfBE2UhWc4G09g6JWueabrTPB8D
-	 P7R6V7IfLLNcY7u1dA+aSLjrdaagYRBQkhKU3WN3QGFEc9G2MYrzfaKoPFeVlmwa/JMS/
-	 vOXkrF9tPJ8tagMt4GSGxrVUCUVXrfN/Kfz1G+oNqKm0AmBW++/hMoDCg+tNiEK1tWFi7
-	 8vcOeVUL685h5MkE4DsF20HoV630dXpUZf026HLE2xlSBNblR+8T2f8dZxOaJTYGoPg==
+	t=1796113726;
+	b=LYhI0wH06GT2nvShuBbmp3Gvz01yccqZHvG6pbT4LtAMRbM4qXMcteZCZsbLPdvhiwIC
+	 DnrXq0HfcmUF0vrGNsTmEmLERmkt3yqzgaK6ONdFTLTLQX4EXIuQmLcxQfbdnjfZWmnYa
+	 UffU3usnlA1PkKso7Oy1/7IUbBCa30Xr1mgiRm3H/gkBU/Zuu5W0BGbvZFUsxZTaX7pwV
+	 B1YYlhos1gkOOdLFKz4PPRlsZSx7WoXuOeEPpknYTH/lTywGfAry38bIuDNih7nizoUjR
+	 28BzLjaQ8QcObfHBbEQ9qY3oRE7v2pmfsShosnCuA3F1ltGCsVFb49fRd/sUG88uvJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107459;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition;
-	bh=zusqfYKWiMCgId4wrJHpUo1dC3hCpXiMgh9FArzUsyo=;
-	b=SluMauPYcKB61AN1n1Aw/aCxOSlKU/PUm5bA+G30+fsSWnJIkl8a0wsa69QimPPp0BN5
-	 B7FdsdOqBh6mIBFHRbjB/w6l8SJlYcTiUhhLgB8wi36MmKVwv5OpAyi2tQatExtpzQdyV
-	 n4eA+AbX4kWW9PjQynewEMkI8yKC6NYSfpuB8aLb8QmqAC7/dvAPJvtwPnR/U7ebFmx9l
-	 XxKgqtqf0QaPBi07YiHio5905ycvUwvMyGRRhci6lDb7JcjawNMYpjT0oDM9dwJvlhmIb
-	 +5ZW7LcB0jSuyJJju9MN2Tj8xLcxGTizKG8xj41ZIa6oSFotLeya1xzmgFGIJZcUh1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113726;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3Ei5FvckZh5Rcm07IyFPPY1BGkv4DsnrzdzPoTRUrZQ=;
+	b=ta104j9UQe5JJyJYYMJHwWUQHi83r4yeXeg6Xu4Y5mclRa6uVB/mHUgXyokDcNBOdg40
+	 e6Hn2BXzlhjyICWS6elivo0RqSB4MiLXh0wiL0uhO+WcRhMuKJtiQEefqvuzJkSj1SwuA
+	 NFaZCYPDwGUX53X235GeefpBd6DhalDpzJ+AfWo+fKEYLv2cm7tspNcimhhOC2DodU2Kq
+	 i+FSO27ud6RUroq3ZWpRvylxSrjJ9BOep2J2Kc6Mtw26TLl1Ql69o9wsv7gxZ1SbSjfIC
+	 1DUUpyi0f51hpC4AusNMKsYSorOwnqEx0Vub0drkbXA3ArBecJLg2zb+qvr6FLVl08A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bobjdQzD;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B38606A31A
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 06:44:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57B38606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KjWsbPGQ;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FF5A606A31A;
+	Tue,  1 Dec 2026 08:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF5A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bobjdQzD
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386ab9ab619so17084846eec.1
-        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 22:44:19 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KjWsbPGQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796107458; x=1796712258; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zusqfYKWiMCgId4wrJHpUo1dC3hCpXiMgh9FArzUsyo=;
-        b=bobjdQzDGQ6wo7ZhiqZt2NiJT+PVTHEXb6ubxrsHRbeuIbrzgD++Jh0hcsQhdbyTsa
-         lKvjwryqQuNNJJklEP9ULlx0/vsbDyr7sIXpeGqMucczvE6ezRMMZv8TczBVwNFV+TI9
-         CCBx2QdyS+/p+f159caXctbkuHoiZV4ZetL3LfQWqLKHb+dpbk9gjN8qfaNjDoDOdIZK
-         K6zPcKszZ1mQCa2fp1Djs3OhbF3hzzSGM22KQHkCbrQkdJGb0/NLvUU/lczwZxUZGn9L
-         woqENmO6qPOG/gV2ZszlH7ZQKWd2UzWermV4lu2NYGwxhFRkQQOGcMT6Wb3hiiM2eixv
-         IRDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796107458; x=1796712258;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=zusqfYKWiMCgId4wrJHpUo1dC3hCpXiMgh9FArzUsyo=;
-        b=WBuxZDTDorP8hm7GDeUHzagu4Czsvo+7v3HKpYLjlkoKIkWfeNyjoMX6DUx4M94KW+
-         Vl6W8HF2rUWzSK/4qqmicl3Sy0aGRpS8g4b1K4AbqCwXQSBig/WK0NF9hLP3LtPmoIvZ
-         d9olUOhFK0b/hCT7Oh0/UJ8RLWagrMaTs5crb/ptE2s6imWWtVbqGaojBLTs/fpqpIcu
-         toeDFsuClWb2MvkFS6oBAdtMOxMy541Rtw2BpJnY4aljhbs5Y3k0pIaGsW9HmT9shq/n
-         90H0iUrhnEbQuousOabnfDw5ni0hGjmLU4aPk/uVWGL2M3PndncCqr4SGyTqMRermB/Q
-         Wsuw==
-X-Gm-Message-State: APuU4Z/0cJWht7DFDa8PglMHcQtsGkcSuxFuyittxuNP7mPIekverrVq
-	lXTRRZKFDDmk3wwaIFljqZgcSD8RFX3y2Dh9qZTnsJMGWiiDzUMLo4un
-X-Gm-Gg: AZFdTZe35uR2xZCNpTfISFe3x8+6MgIZKvQC7/Xj6rZGDfuwRvLqvPGD+aGEGZXCu8Y
-	U4JUQbI/904hhQgnpab4Bv46seGKjomDNwxryVMLQ1P1EbgpkJwRFrsnel/7UFKWsn7QXzGzZnD
-	P3VI1LsGfrwZ5l5PEmTzrVyYBJjqZkiUNCua0vDAZOkaB/AFPKJ8wFV5hfoKHW17aj5ZawD3NMY
-	APwIfSt+jA7ZR0Mhcir9aJcFx9KsklVKbGA48H9L437ssPoa82urR1pb5QgvGgmaFRHPBR3vp9W
-	u0DOGjwQBTTrXO6FGnvvO9a6615jH7btZvd8H0bTEqtHUUbnTZPVYnpQqGBa1UoAc5RGh4BFlWf
-	6SWkywfjUPkr1eyXGQuE3EDmXJrUzBIGBs1XEHO/Smz4tlnctTS2WAD5l8ZDz1FiBifMkoylSS/
-	QFrNa4akw5b2SwEx1fZZgFlxPYUKbu2yETpflCWpE8JVugChg1mbceaAXbG+A1yVWhuxmIJztkw
-	I89Yy1qM3Ak1yeNXoz+3ne24p0DgWDklX40RP9GHORzKGY/vyYy1AJbB5phyaF5KqRUUEL/pC0b
-	Rbf5W2PO5k+aI/ubXQ8PrnhDaoeHrDAPqwrP7oOQsBQqR72h3iAVvWWBG6GVCrALIrfo
-X-Received: by 2002:a05:7301:4d11:b0:386:c666:ec45 with SMTP id 5a478bee46e88-386c666eeb2mr19029396eec.12.1796107458309;
-        Mon, 30 Nov 2026 22:44:18 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm66631441eec.17.2026.11.30.22.44.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:44:17 -0800 (PST)
-Date: Mon, 30 Nov 2026 22:44:16 -0800
-Message-ID: <cf414aed6b5dcd0e6f3edecde47f195c@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Rostislav Maksimenko <Maildeltachat1@yandex.ru>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] Input: i8042 - add reset quirk for NEC VersaPro PC-VK22TGSCN
-In-Reply-To: <20261128110810.3347-1-Maildeltachat1@yandex.ru>
-References: <20261128110810.3347-1-Maildeltachat1@yandex.ru>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=3Ei5FvckZh5Rcm07IyFPPY1BGkv4DsnrzdzPoTRUrZQ=; b=KjWsbPGQIkjpQ
+	x5hBCYgKrvA72uOi3uJm0XvkHNQZHlDFgXasEIzAWgszK4weIP49qG9VZhiYX+sn
+	41THjVmquZbp/GGb0ZGRAgrVr2GV8D18I+cnRcaXoMocAmEeZ3qQcKxNmTMhgRrN
+	flZE8S8tgHLRQGpy+tT0tATPdwRf84=
+Received: from [127.0.1.1] (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXPyQ1hQ5r0ikWAQ--.880S2;
+	Tue, 01 Dec 2026 16:28:37 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-input@vger.kernel.org
+Cc: hansg@kernel.org, dmitry.torokhov@gmail.com, phone-devel@vger.kernel.org,
+ konrad.dybcio@oss.qualcomm.com, kholk11@gmail.com, gchan9527@gmail.com
+Subject:
+ Novatek NT36536 touch (SPI, no-flash): how should the firmware be handled?
+Date: Tue, 01 Dec 2026 16:28:37 +0800
+Message-ID: <179611371702.1830771.5623175931444724109@mail.ustc.edu.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -97,58 +59,71 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+X-CM-TRANSID:3pYKCgDXPyQ1hQ5r0ikWAQ--.880S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Aw15Xr1xtry7CrW5Wr1xKrg_yoW5JFW8pF
+	WfKF98CFWkGFyFkFyvya10v393Za1fJ3yUKr15JrWvvws8Crs7trWvyF4Dua4Yyr1xGa4a
+	yFsF93Z7CFs8ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxAI
+	w28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2
+	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5k9NDUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwAasF
 
-Hi Rostislav,
+Hi,
 
-On Sat, Nov 28, 2026 at 02:08:10PM +0300, Rostislav Maksimenko wrote:
-> On the NEC VersaPro PC-VK22TGSCN the internal keyboard and the Elantech
-> touchpad intermittently fail to work at boot. atkbd reports:
->
->   atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
->   atkbd serio0: Failed to enable keyboard on isa0060/serio0
->
-> and the AUX port is never registered, so the touchpad does not appear at
-> all. Both devices work in BIOS and in GRUB, and i8042 status reads are
-> fine (no "Can't read CTR" / "Reset failed"), so the EC-emulated PS/2
-> interface simply does not accept commands until it is reset.
->
-> The failure is frequent: 22 of the last 47 boots in my journal show it,
-> and in all 22 the AUX port is missing as well. Rebooting usually fixes
-> it, which matches the EC not being ready when i8042 initializes.
->
-> Booting with "i8042.reset" fixes both devices: the last 13 boots with
-> that parameter show no failure and a working AUX port, with no side
-> effects observed. Add a DMI quirk for the model I can test. Other
-> VersaPro models from the same era likely need the same quirk, but I have
-> no unit to confirm that.
+Context: Lenovo Legion Y700 Gen4 (SM8750) tablet. The display side is already
+upstream (panel-novatek-nt36536.c, compatible csot,pp8807hb1-1); the touch
+controller is a Novatek NT36536 on SPI and it is the last missing piece for
+the tablet under mainline.
 
-Before applying this quirk, could you help check whether the EC actually
-needs the controller selftest reset command (0xaa), or whether
-"i8042.reset" just delays initialization enough to avoid a boot race
-(for example with the EC finishing initialization or concurrent async
-ACPI EC traffic such as the battery driver)?
+Unlike the parts currently handled by novatek-nvt-ts.c (NT11205, NT36672A),
+this one is a no-flash part: after every power-on/reset the host must
+download the firmware over SPI (the vendor driver loads 4 partitions into
+SRAM and then polls a boot-ready bit). Without that it reports no touch.
 
-Note that "i8042.probe_defer" would not distinguish the two here because
-it only defers when reading CTR fails. Instead, if you have an external
-keyboard or SSH access on a failed boot (without "i8042.reset"), could
-you test whether simply rebinding i8042 later recovers both devices:
+I have a working local driver (926 lines) on 7.3 mainline, and I am reworking
+it the way this family has been accepted so far - by extending
+novatek-nvt-ts.c instead of adding another standalone nt36xxx driver. Four
+patches are ready locally, not posted yet: transport ops, core/i2c split,
+SPI glue (address byte plus one dummy byte, single message) and a binding
+update allowing SPI. What is left is the NT36536 packet format (16-bit
+big-endian coordinates, one byte packet checksum) and the firmware download.
 
-	echo i8042 > /sys/bus/platform/drivers/i8042/unbind
-	echo i8042 > /sys/bus/platform/drivers/i8042/bind
+The question is the firmware, because I would rather ask than write several
+hundred lines that cannot be accepted:
 
-Under the default reset mode, unbinding does not issue the controller
-selftest, so if rebinding works that points to a timing issue rather
-than a permanently wedged controller.
+  (a) firmware-name in DT and the blob in linux-firmware. I checked WHENCE
+      today: linux-firmware currently carries no touchscreen controller
+      firmware at all, so this needs a vendor redistribution grant (the blob
+      ships in Lenovo's factory image).
+  (b) firmware-name in DT only, with the blob supplied by users/distros, as
+      goodix_fwupload.c and apple_z2.c do. Driver fully upstream, the user
+      has to extract one file from the stock image.
+  (c) something else you would prefer.
 
-Could you also share dmesg with "i8042.debug=1" from both a failing boot
-and a working "i8042.reset" boot (including the "PNP: PS/2 Controller"
-line)? That will show where i8042_check_aux() fails and whether
-i8042_controller_selftest() succeeds right away or has to retry.
+If you would rather see the 4 patches posted first and reviewed before the
+firmware part is added, that works for me too - just say so and I will send
+them.
 
-Thanks.
+Evidence for the claims above, all checked today (2026-12-01):
+  - panel-novatek-nt36536.c upstream, of_match { csot,pp8807hb1-1 }
+  - linux-firmware WHENCE: 0 hits for novatek/elan/focaltech/ilitek/goodix/himax
+  - prior art I am deliberately not repeating: nt36xxx v9 (2020-10-28),
+    v10 (2023-08-08, Konrad Dybcio) and the 2024-10-15 SPI RFC/RFT from
+    George Chan - all still "new" in patchwork, none merged
 
--- 
-Dmitry
+Disclosure: this message was prepared with AI assistance (the author reviewed
+it; the measurements, the code and the decisions are the author's). All
+statements above were verified on the hardware or against the trees cited.
+
+Thanks,
+Qianhui Xu
+

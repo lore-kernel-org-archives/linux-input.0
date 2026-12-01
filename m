@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128749;
-	b=DqFS+YOY9TcdtY/Lcgs8O8/SZPqVl7rjzuDTXgRPzU3dCsiQJDyUHfFLmZEjni/34Q5K
-	 Hy2p/i039C6LJDA7RWFhaEvEDnziWgvjdIbH5INWZc0emV79PdESKjkvdsxXLxGJVU8Wh
-	 ptY+O7kFW58botQVSgH90trSKtYH2jm1d1HrFW41+CvKDQMqz51QdBcY/myf9uRkofSw2
-	 UyAesHNGV5Bwt2BgAJGMJQzMk6e8MqpDQBrkk56S+9VBa5SPiVC4ndMWWAKkQt26SM0qw
-	 Y8sABahOABbjGpglGrO10GvltjskCA3zfkdhM3Dy/+VKboD/c1C8xScEIvaqJWLyJkg==
+	t=1796128882;
+	b=efR+Ml9FbdBRe62KXDw5c0c4SlG4I2G7Hp7fCdaFyREYqlDj8AkGTX/BWcfVcHJ/Olih
+	 xw+JzNeQeFN9yQnfaCp23Jgt6lZ2nVj5+DoyPXg69WH/IBGghVzE1R3P0TKaR5uwSqzFn
+	 aBNkE2qJwR/0Udg8xb2Y2rm6IEa6D7FKrzhcQJRkApwAxcRjPe8/zjL57a/m225pTZ5k1
+	 khwaD12iq50GMwgKFUIs26WWqR/d8SDGeI1T1W1ImzMWqeUENAjI907u61kzzvoVTSqhS
+	 9fji3pMSnIYSrWUnhteDoY46DIvALwkbrbWho+IHRuwOEE1PwCzBUk7vr0oSPe609rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128882;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=acth/9fpQ8sRjaX73rx+NXxUQX8A33m1q17PVfPPreg=;
-	b=3PTK78f6ZaQ0KvXwA1ku6tytvb96zmSVCnhR/3aro1+0GUJZI8KRsTrpLMAPSvBPwUWZ
-	 /nGYJnyjPnapss+JWLebU8Xw0QXqVobVtGS1WtEvw6cddxiJqDKDnYtsKkBQlhN5uOqVy
-	 cwGQ8L/B1ngZGP/e+6UIF0Rw0bcNZnfyy2t9LhtUsptEGKEX3EUeD85ypbGKXUxFanQjA
-	 Ii+nQl1gk+LVxwFQivBapTIGKy7UUxsRXHUOzz5XAb+vl7BqOe04/3GoiVfEjjdBznWel
-	 kNNrTYlue6+Se48pncAMtB/E2j3KapJCbyoHkoDGsZDT5BEcfUYdgx3ahIU32LYVDGg==
+	bh=iw1lb2NE6moqmbqOMNpUeqrmawHAtc3dQZ02iqTIKfw=;
+	b=QsbIWA6jW0eOONEU/lXmvseCUb6hsNr7947z1AfG1cX0pzdCURZ0LgT00vUY36I/cnBx
+	 4EOXX10ZFnIL539z5mEoz28rNU4VO7+9KMzJ+E2H+wAPfm7v6KG+zrgGR2t4AiiF/QzEL
+	 bMrgQq07b23vp13EGNqxblx2kXlywM36lkPpdUGlVSwn5RcYH0F1ohujIsX2GV5A4jUJg
+	 BRKASXjth+TwwOe5Hy1S3/hpu0i2q0iarFvrtcsE+xVEnUFzZ+X4coSQu67MPS2fq2PtW
+	 EaezbzJj5+G+hvyUvZ2/LRhzdQDO8KN5Cx+Eetv5GRpDbuLEuWedGVKXFZqy/dBN8cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzvdXiMu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eX/jERbp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E15606A32C
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 12:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3100B606A32F
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 12:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzvdXiMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4ED61F02806;
-	Tue,  1 Dec 2026 12:39:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eX/jERbp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379651F00893;
+	Tue,  1 Dec 2026 12:41:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128749;
-	bh=acth/9fpQ8sRjaX73rx+NXxUQX8A33m1q17PVfPPreg=;
+	s=k20260515; t=1796128881;
+	bh=iw1lb2NE6moqmbqOMNpUeqrmawHAtc3dQZ02iqTIKfw=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=bzvdXiMurH1+WDyuFDZ6TmcU4O0stJfkkhpNvYk1qkU8eJUkjHG+bVT4ORK/ZkORW
-	 LuT7bROmZFk4pqoqDhQnlsSCtIKbxuxsa9yKUcrIxpzXJR/qsBp+AXUc6xLuZrE+Mh
-	 UVsT4oSyD79/NwCZPpGHtlGuu9Q8jgtOAINPNLrDhJ6mr9pq36g58ZKFD3ptSOnrQq
-	 wTxYpC8tVwzfJ9Zs3bYiXdSn5rwHtAO0qw8yHPqhfU5SP1h0rpZI0JE6IhV/UdWikO
-	 ryN/DVbT3fG9lKoAECBNRlSNgsX+1zeTlf0Tic05tu2qfRTDbkamLz0ARZDIteY87Q
-	 FjjgBLryFydHQ==
-Date: Tue, 1 Dec 2026 13:39:06 +0100 (CET)
+	b=eX/jERbp00Ak394sSZ4Lk4h5pxStL46KB5nsk13FAQLksRnb7YaBQ1J7fLhao/Lxz
+	 IsKUt36tPWEqTnzoWYCjgpme62ukCohT8v+uGQrEzBlxlhQEDVsm6WeAKxSIC5rXs2
+	 oIGKTu4XlIi59OMn9GoD69hVCgTsd23DCv/BMNKubAZyTJDR/5Ev3g2OloZl3YVxtK
+	 tS4/h+zYG65ZP321s+rQ1bVey/hneJkKLOSIsGkgEBt0/c1Ab79XPD0bGm7Dhd5Qzk
+	 Cvs3iAo+GubNUCsC09xxgDexSlSxyabvTl0q2UrcLvn9zAc1kzW0ERsHjQWhMPaSUW
+	 w9zj6uhyXcE7g==
+Date: Tue, 1 Dec 2026 13:41:19 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Stefan Strogin <stefan@steils.org>
-cc: linux-input@vger.kernel.org, "Derek J . Clark" <derekjohn.clark@gmail.com>, 
-    Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    Benjamin Tissoires <bentiss@kernel.org>
-Subject: Re: [PATCH] HID: lenovo: add support for the X9 mouse side button
-In-Reply-To: <20261126045214.49445-1-stefan@steils.org>
-Message-ID: <424n0s90-q432-q4n2-8233-q299r5020n5q@xreary.bet>
-References: <20261126045214.49445-1-stefan@steils.org>
+To: Aaron Ma <mapengyu@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, 
+    Nikolas Koesling <nikolas@koesling.info>, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] HID: pulsar: keep battery online across RF
+ standby
+In-Reply-To: <20261124141315.6745-1-mapengyu@gmail.com>
+Message-ID: <87sro4q9-8799-74o3-4p91-p0rop8nqpr48@xreary.bet>
+References: <20261124141315.6745-1-mapengyu@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,21 +60,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Thu, 26 Nov 2026, Stefan Strogin wrote:
-
-> Lenovo Multi-Device Wireless Mouse (X9 Edition) has one side button
-> which sends events in vendor-specific reports that hid-generic does not
-> map to input events.
-> The USB receiver and Bluetooth connection use different report formats.
-> In both formats, the button state field has different values for short
-> and long presses.
-> 
-> Decode both formats and report short presses as BTN_SIDE and long
-> presses as BTN_EXTRA.
-> 
-> Signed-off-by: Stefan Strogin <stefan@steils.org>
-
-Applied to hid.git#for-7.5/lenovo, thanks.
+I've applied the series to hid.git#for-7.5/pulsar, thanks.
 
 -- 
 Jiri Kosina

@@ -1,71 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.57
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098389;
-	b=4HpS4o+qMVTtZoXE8ALXNnK9BU8aRRrP9PHacsmd+mEH99NecGUQsMYF7j7osEFXouF7
-	 U+KZDcfypqAhbE+WB6MXIAGz9s0PPnJ+9ysumGMzaq/w9tsYnMjuBUmB7MBjzm109pzQ2
-	 BoiGuf+NGjT8Ou3UOldGqrjf6d24gMJv/UCx8+4dYSW0fA7MMAu9jB7APl/USSjZxXl/6
-	 CR5T05c8aAu041/2VjDhl5uCIvByq+iSpfLiiZ44RIJCiDOgW/kKRGopurmDs8F5CP+l1
-	 JkNqg9saj0UOmsMEwI8C0ubU9uZqXj0zHUc+AmRQ4fwoxZ/4aq5Opi4AZk48mrI4wEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098389;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=XeLuc+LcmdKGqEJG0FAea8CgSVVuxa08jQQWrVLyyh8=;
-	b=b6IuV4sda0oLlGkSv7j0p/jxiwxPofgd5TP0Xw4JUxWdYz1T4jExML1ygyRpMzmrWjk2
-	 BQTxk/5EOkdbXRNFGwKaoJ8O9wfqaRXi+gWM4ufNDSFKkfHauMEN2Kx37KknwP9aCWPwb
-	 7m6umPwBT24x98RQF4PPQqJN+ifY5A3DjapGIYXxUt2Pu/dv1S+YdM28DjMm4YBrhZDoh
-	 ZnYrXFFmC6XMJa6gqBw+Tq2YhKlilBSIPjl9RJdAP0oKci6WnjLnnUziVdn8c24NbkmHF
-	 MV76xguPCjg2V/hbxzzl/bk3I1TEPVikVCKF4YAD6+nbexkKhmgjP63A4Zyqu/wtF8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=Ta3isTy3;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=bwsEulZD;
-	arc=none smtp.remote-ip=23.251.234.57
-Received: from e234-57.smtp-out.ap-northeast-1.amazonses.com (e234-57.smtp-out.ap-northeast-1.amazonses.com [23.251.234.57])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796098538;
+	b=wACv91jtO2JBWvY/yjP5glyU2C/NA0xJwF4OzNK/yZA98wIpInLznETgW8uUvx+Vxapd
+	 CLHi4XEi5D4EzrwdRDmJMrPN7J6NaYeHgrgEoRf3yRoKI0Tv8z9zzm6lxa8UAgNjN27+2
+	 1YWITuPViH62qT1yuGTD316MRG8BOIrmr21pRdEJQCMYIN0vFhiDKJwxqKvTEFVmxIPHK
+	 ukmYp5C2vXE5oIeft1mTPTR5oFOOAoNJKqQDAoD+33pV+cTlii2LbQbGt1lEh1K/8r8JN
+	 x+dS+BevUcQfraSsVR98JLuNy2z/5WYYNIsg6LrfeFULpeFIrf5nGh+T3HYVPTJDb4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098538;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=SPaazmCpiihqV3VkvHGe4dJjELy7UatnIQ10XKyka9Q=;
+	b=3S9E0zeu8bYsQPAhCFXG+BB1U9iiHKRlrXxRLQURK0LpiGI8YBUxEPEGC2gafh6rXv6X
+	 B/uegmhCS3O8N5cOMj/hB2HgilSPyoAQXQhRWAsCwnYpsWtW/rdxjyFfgb4oEx/IsMUIf
+	 OfU6hpeS1GKo78IQOC6TqaPbOtj1pr2QzfAzN7Cnx7MP447bzXvwbR9BBIt59WsWHLP9F
+	 BSrqGzlLgBtIqz6pF2RiMBj/YkSbWQIsJlOQ2m+qmfa0qb45Kha1dRlYAs9J6AFQKMSab
+	 MgJzeIH7v8zCOiQWrHdKS2I6HXZfYmRxaRiAqSI9GhjC2YpSt9c4EGq4Rcs8H7j0B4g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nx2GwtyG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FFF606A31A;
+	Tue,  1 Dec 2026 04:15:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nx2GwtyG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796098538;
+	b=aL5lu6KP7d0JBW9AOK6TQZZ7hfmOj3q+h/22FbgiNGBf0dQC6Tr6hVFmF2Bf5Y3gAx2+
+	 YKyaajVyktmXLIV/8X2C36Bv8kZCaz8ZN0At3ZkGyhaqVQ11h0GgB0KVaM9epM1xHWhA+
+	 5hb79nW+LI4Lhw7afB3vODUkMjK2ZoHxFwnMcJa0byBaZMtd0OldhF5w3h/XhWXvWBiZt
+	 jfWAJTsxpjWp+SCskbyisN1B9qHrDO2qQqG9VAd00BA0wkCW+5mqt3NPHE95ndCZ/NTXE
+	 DqAkuMb7W1W8cta/haSbVLnMvuezmBdXrX889u11IavTz4oOjLCVJSDeD/ZmIGNSI8g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796098538;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=SPaazmCpiihqV3VkvHGe4dJjELy7UatnIQ10XKyka9Q=;
+	b=UQzjsfkQH16SS1gH+0eULILUHBYTOwyzVBArGP9PHuQvLZD1UHYcEY6V/aHiLGf35Wbw
+	 NfBpnxy5Xu/Z6+D8ampUVZw3hk2Xw1IrHZ7MFWhMbPe1sn11zJ2FOIRgzQQS1mffQQ8h7
+	 Vltg+A0wubPewoc26vwqUXMu93nWt3W7aLz1vYC6VoUqgqD0zffSQRrQYbVRVI7Ua+bq5
+	 vEXCyqvKas98yqfY1PRGImcRRMHzTA3pXWey4NxleQ4ATKJgPWj1BU4IH+sfSCeocDiXK
+	 O0m/EZUpqbS9egGpTZ8aVqhDeKBaipTJmLZCkSA997yLt4mAOirfhkw+zwxodSkQWDg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7CA606A31A;
-	Tue,  1 Dec 2026 04:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7CA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=Ta3isTy3;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=bwsEulZD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1796098388;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=0iEqfYwoyaOgG+Cw050DaGwte6MA1xthbe/VSpvosO0=;
-	b=Ta3isTy3e5YPirJclWUymaNfGt0/TbhsoP+4etSiDhh//r7NIt6hKb4HmYHbKk1l
-	vmcWHhELeN+7eeU6saG8CaIbxQOHP4205bmE28iOEuNnKzFQJuXOVrBoisquzNMNR+K
-	UsDd6/6oN9olfbXgDuA0xYzFcwmHJGla6DOOkloM=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796098388;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=0iEqfYwoyaOgG+Cw050DaGwte6MA1xthbe/VSpvosO0=;
-	b=bwsEulZDcc5a8uXqbBb2sHD9/EdVu6gPtw/PE7oW1eVtNUi1jVuvp2UzrGEmG6iz
-	1dDGrM5IKEoX4bKqK7Ro3yPxnw41cqjnEYxKOF+Ocdk7FFnEAGEuWWgWdCQ4PEtz1z3
-	/XYaYXU8DodElr4pZUB5aausIQ6Fau1WqRwZMbpU=
-In-Reply-To:
- <010601a22fcab279-8d1e3d0c-e1a6-41ab-8841-3108078d406a-000000@ap-northeast-1.amazonses.com>
-References:
- <010601a22fcab279-8d1e3d0c-e1a6-41ab-8841-3108078d406a-000000@ap-northeast-1.amazonses.com>
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: Jingyuan Liang <jingyliang@chromium.org>
-Cc: jikos@kernel.org, bentiss@kernel.org, dmitry.torokhov@gmail.com, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	daleyo@gmail.com, broonie@kernel.org, u.kleine-koenig@baylibre.com, 
-	linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Subject: [RFC PATCH v4 5/5] HID: spi-hid: support the Romulus13 QSPI
- touchpad
-Message-ID: <010601a22fce71cf-33c861fc-712b-436c-8295-6785fc5e6111-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 1 Dec 2026 04:13:08 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id A48FD1F00893;
+	Tue,  1 Dec 2026 04:15:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796098538;
+	bh=SPaazmCpiihqV3VkvHGe4dJjELy7UatnIQ10XKyka9Q=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=nx2GwtyGQxaEm9gmpV0wVVsnrsaJrfNgNVM0RyowXVghRXset3BnM6ponuaE/t25I
+	 OCUBeOtTg8tT1gSjTzdfv3l0wpgXcDqLlrFEKVyH0Dkx9LqmGIpzT5UdcsWXsvVEeP
+	 xwphe8GXZgBtY15IxA5Mx+J+R9H2j5s+XZo46u1jfK4u9yVlMvhMOzIE+F1OCZm4EE
+	 7FXvzhgqq8WZyqu5BhNjgEe9uDkMhbLKv24nCvq/ae/tip/esrpRQEr4EN0JP6XZ0f
+	 CyNbx3Itn0RaYDkiGcSLgpSk0kQC4oZAEIxCMzQNOrY6yV4loKCMXxOZBWNysv3ve/
+	 VVrf8yrSWILmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 03CB14EBA5;
+	Tue,  1 Dec 2026 04:15:37 +0000 (UTC)
+From: Zamiul Rashid via B4 Relay <devnull+zamiulrashid1.gmail.com@kernel.org>
+Subject: [PATCH 0/2] HID: battery reporting for Compx and Keychron Link
+ mouse receivers
+Date: Tue, 01 Dec 2026 10:15:35 +0600
+Message-Id: <20261201-compx-keychron-battery-v1-0-d5210d82dd67@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -75,164 +84,71 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.01-23.251.234.57
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqEMAxA0atI1gbawjjoVcRFrHEMYiupSEW8+
+ xSXb/H/DYlVOEFX3aB8SpIYCmxdgV8o/BhlKgZnXGOdsejjtmdc+fKLxoAjHQfrhe3XE03mQ+1
+ soMS78iz5HffD8/wBqlE0iWgAAAA=
+X-Change-ID: 20261201-compx-keychron-battery-97caad05a9f0
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
+ Zamiul Rashid <zamiulrashid1@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796098536; l=1940;
+ i=zamiulrashid1@gmail.com; s=20261201; h=from:subject:message-id;
+ bh=E/SzSHiMnARl1hJ3di8jwBz61N7hbJiut6Ip5U2cb4Q=;
+ b=4fS+Cm2TUcHHSmRT39yu6squSXBRpKHSEBRQl0eyHioeWQhVp+0upcc6PLPjSxbZF1GD3kL7f
+ 1tWTVtJ3/TUC1tXMvRKx3MEUl+zCUZRjU3dQFcHPi/PCBh0cgRzrcQt
+X-Developer-Key: i=zamiulrashid1@gmail.com; a=ed25519;
+ pk=oNKaK24DcWwTOvR2guXezYsgZ96DsNoOCT8zLoJuows=
+X-Endpoint-Received: by B4 Relay for zamiulrashid1@gmail.com/20261201 with
+ auth_id=1708
+X-Original-From: Zamiul Rashid <zamiulrashid1@gmail.com>
+Reply-To: zamiulrashid1@gmail.com
 
-Add the Romulus13 touchpad's protocol identifiers and power timing to
-the per-compatible data.
+Two common 2.4 GHz mouse receivers do not describe the mouse battery
+with standard HID usages, so the battery level never reaches userspace.
+Each uses its own vendor protocol. I worked both out while writing
+whiskerd [1], a small userspace daemon that reads these batteries
+through hidraw today. These patches move that into the kernel so the
+batteries show up in UPower without extra software.
 
-A reset loses its touchpad mode even when the =
-descriptor CRC is unchanged.
-Recreate the HID device after reset so hidraw =
-clients such as iptsd reopen
-it and reapply the mode without restarting the=
- service.
+Patch 1 adds hid-compx for Compx receivers (248a:5b2f), sold with
+Ajazz, Delux, Genesis, Inphic and other mice. They answer a status
+query on feature report 0x0c, which the driver polls.
 
-Wait for the reset response before scheduling the refresh worker=
- and
-delay READY until the replacement HID device has been parsed. Preserve
-the existing timeout recovery, locking and reset-attempt handling.
+Patch 2 adds hid-keychron for the Keychron Link receiver (3434:d031).
+It pushes the battery level in input report 0x54 when the mouse
+connects or wakes, and the driver listens for it.
 
-Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+Both drivers register a power_supply with scope Device once the first
+reading has arrived. Tested on 7.0 with an Ajazz AJ179P and a Keychron
+M6: the levels match what whiskerd reads, and UPower picks them up.
+
+One note: both receivers also expose keyboard interfaces, and the
+Keychron Link a joystick, so UPower currently labels the batteries
+"keyboard" and "gaming-input". That comes from UPower's sibling-type
+heuristic, not from these drivers.
+
+[1] https://github.com/Zamiul-rashid/whiskerd
+
 ---
- drivers/hid/spi-hid/spi-h=
-id-core.c | 15 ++++++++++-----
- drivers/hid/spi-hid/spi-hid-of.c   | 15 =
-+++++++++++++++
- drivers/hid/spi-hid/spi-hid.h      |  2 ++
- 3 files changed, 27 insertions(+), 5 deletions(-)
+Zamiul Rashid (2):
+      HID: compx: add battery reporting for Compx 2.4 GHz receivers
+      HID: keychron: add battery reporting for the Keychron Link receiver
 
-diff --git a/drivers/hid/spi-hid/spi-hid-core.c b/drivers/hid/spi-hid/spi-h=
-id-core.c
-index 49fb3b0a85e7a400065209a0be8208a6d9afa489..=
-d0ef3e71069314feded929bbbd14dc14b2499fb7 100644
---- =
-a/drivers/hid/spi-hid/spi-hid-core.c
-+++ b/drivers/hid/spi-hid/spi-hid-core=
-.c
-@@ -281,8 +281,8 @@ static const char *spi_hid_power_mode_string(enum =
-hidspi_power_state power_state
-=20
- /*
-  * Wait for the device descriptor =
-response after reset; the device then takes
-- * requests. Set READY here: =
-the report descriptor check that normally sets it
-- * needs power_lock, =
-which callers hold.
-+ * requests. Set READY here for devices that reuse =
-their HID instance. Devices
-+ * that rebind after reset become ready when =
-the new HID instance is parsed.
-  */
- static int spi_hid_wait_for_reset(str=
-uct spi_hid *shid)
- {
-@@ -295,7 +295,8 @@ static int =
-spi_hid_wait_for_reset(struct spi_hid *shid)
- 		return -ETIMEDOUT;
- 	}
-=20
--	set_bit(SPI_HID_READY, &shid->flags);
-+	if (!shid->conf->rebind_after_res=
-et)
-+		set_bit(SPI_HID_READY, &shid->flags);
- 	return 0;
- }
-=20
-@@ -423,6 +424,9 @@ static int spi_hid_resume(struct spi_hid *shid)
- 			schedule_work(&shid->reset_work);
- 			return -ETIMEDOUT;
- 		}
-+		/* Refresh recreates the HID device after a successful handshake. */
-+		if (was_reset && shid->conf->rebind_after_reset)
-+			return 0;
- 		/* HID requests would fail while the device is not ready. */
- 		if (!test_bit(SPI_HID_READY, &shid->flags))
- 			return 0;
-@@ -911,8 +915,9 @@ static void spi_hid_refresh_device(struct spi_hid =
-*shid)
- 				     (size_t)error);
- 	}
-=20
--	/* Same report descriptor, so no=
- need to create a new hid device. */
--	if (new_crc32 =3D=3D =
-shid->report_descriptor_crc32) {
-+	/* Some devices lose userspace-selected =
-modes even with the same CRC. */
-+	if (new_crc32 =3D=3D =
-shid->report_descriptor_crc32 &&
-+	    !shid->conf->rebind_after_reset) {
- 		shid->reset_attempts =3D 0;
- 		set_bit(SPI_HID_READY, &shid->flags);
- 		return;
-diff --git a/drivers/hid/spi-hid/spi-hid-of.c =
-b/drivers/hid/spi-hid/spi-hid-of.c
-index 5148b6b1dd536b5ef64aa5ec5b6489e908=
-8b5ffe..7d3ce1fd8985f54aa781e0e5eac83e67b9faf135 100644
---- a/drivers/hid/spi-hid/spi-hid-of.c
-+++ b/drivers/hid/spi-hid/spi-hid-of=
-.c
-@@ -62,6 +62,19 @@ static const struct spi_hid_of_data microsoft_g6_data=
- =3D {
- 	.minimal_reset_delay_ms =3D 100,
- };
-=20
-+static const struct =
-spi_hid_of_data romulus13_data =3D {
-+	.conf =3D {
-+		.=
-input_report_header_address =3D 0x1000,
-+		.input_report_body_address =3D =
-0x1004,
-+		.output_report_address =3D 0x2000,
-+		.read_opcode =3D 0xeb,
-+		.write_opcode =3D 0xe2,
-+		.rebind_after_reset =3D true,
-+	},
-+	.post_power_on_delay_ms =3D 1000,
-+	.minimal_reset_delay_ms =3D 300,
-+};
-+
- static int spi_hid_of_populate_config(struct spi_hid_of_config *conf,
- 				      struct device *dev)
- {
-@@ -176,12 +189,14 @@ static int =
-spi_hid_of_probe(struct spi_mem *mem)
- }
-=20
- static const struct =
-of_device_id spi_hid_of_match[] =3D {
-+	{ .compatible =3D "microsoft,=
-romulus13-touchpad", .data =3D &romulus13_data },
- 	{ .compatible =3D =
-"microsoft,g6-touch-digitizer", .data =3D &microsoft_g6_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, spi_hid_of_match);
-=20
- static const struct =
-spi_device_id spi_hid_of_id_table[] =3D {
-+	{ .name =3D =
-"romulus13-touchpad", .driver_data =3D (kernel_ulong_t)&romulus13_data },
- 	{ .name =3D "g6-touch-digitizer", .driver_data =3D =
-(kernel_ulong_t)&microsoft_g6_data },
- 	{ }
- };
-diff --git =
-a/drivers/hid/spi-hid/spi-hid.h b/drivers/hid/spi-hid/spi-hid.h
-index e87d1cf05ec34c1258c293b4fd1d3f65e62692e5..2b2f62c83766d31ff0502bbd28a=
-9a15fe18ddb2a 100644
---- a/drivers/hid/spi-hid/spi-hid.h
-+++ b/drivers/hid/spi-hid/spi-hid.h
-@@ -17,6 +17,8 @@ struct spi_hid_conf {
- 	u32 output_report_address;
- 	u8 read_opcode;
- 	u8 write_opcode;
-+	/* Reconnect hidraw clients when reset loses device-specific state. */
-+	bool rebind_after_reset;
- };
-=20
- /**
+ drivers/hid/Kconfig        |  22 +++
+ drivers/hid/Makefile       |   2 +
+ drivers/hid/hid-compx.c    | 330 +++++++++++++++++++++++++++++++++++++++++++++
+ drivers/hid/hid-ids.h      |   2 +
+ drivers/hid/hid-keychron.c | 236 ++++++++++++++++++++++++++++++++
+ 5 files changed, 592 insertions(+)
+---
+base-commit: bb9d297a5b045256691b68ddd3aedd25595f527f
+change-id: 20261201-compx-keychron-battery-97caad05a9f0
+
+Best regards,
+-- 
+Zamiul Rashid <zamiulrashid1@gmail.com>
+
+

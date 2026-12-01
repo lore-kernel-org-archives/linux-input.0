@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125800;
-	b=w7fSjwvF8jB5pDRMHkmI60GvHLnj0GlWVDj8Y3veZb3QSjUVrsBa603RoEfc3/c1Qm5j
-	 gkkud9mSJ/GKtSfd20KRxYRkp+8iIBvPy2Zbt77tEDHWdcXCT4vXG7m4z16J/FKe7w748
-	 Olgq/ukBkJVNRB7M4UJ09uq2xeNDA7r8YMwsmZt6YxvqnWsofgDjZFLVRVTxMtuyQAQxS
-	 XtQBHuzMaX3//s2AXi2l0tDEbbgnDsDCJX4AZva3uEpU1inhFAoYhvy57bMbhhwYoncfM
-	 yn5UesE38u8mNx7lRuvDb4DIAevqyMY8wUCoaPrVQzzEecx0cueTUiwVNyZxilDi1ew==
+	t=1796125875;
+	b=jHBFm/TWeKXXB8V7FRpFHLL7SZeO71FnZm+oWOHyIZtRntS5oeH/MY79eC0nkavSTp10
+	 FVA9PO69yXrT5e+R+IBZkZIAVfpJJkqkJZ9SnflGZPzhjstwIz77z81ezQvUqCzFvCkPk
+	 Jlvx70t2EFwcoa00Lf+ruKugiNJoO2Y4ucn4RyuDfGVau+7AGWamOnC9gNrs0SJv18khF
+	 5W2qnX54NfcSKkKgVV3rlQxKh+8tvyaFCuvDXoARsF1Lvnp25nOBsjW7LzAkG2P5tix9e
+	 dDDr2mCCPkIo4G9joe9WAGPc7aZl1uxxhzRvwv/qtvKGZeA8LtDV8s0DPGFUvBbRviQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125875;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=2MRJd6rEYK6BVgR+4anjEAKollKbo9cv71naWDv9p5E=;
-	b=yDFqRer1SUPXYeWY+0hNs9Zci6Mz+Rwrh/z2SCJd7nLE5LjyweOgmrw3ue+1Vn0D9ASw
-	 I3JGe0W/uB5rf3wnxrwjiasNMc9d6eIL2GIHJZK6WPtt5lRnQxPq1PRZjMEW/r4MZ0eq9
-	 TXtRCznR5HxSwBL+noq83G5B1GvyYe8EGlDgNZCWmA4YobcpkbzNUpQv+tTbZkXUY6e04
-	 t/nz8jc1utqyJDv6n5lm9fCEAq7H3+XFF6SpPtIJDyS5Iy+jDGCId9J0uTeynqyHuK+BP
-	 v1d/pYfWehRZAvqBwJhKghxshOdWmuIRtKVbuqGUYaRH4K1bhDfttk0INyKsIbUtfGw==
+	bh=le5Z4mxL7VK13EzVBbLeu0bDovcHRHoAUfRNJipCKys=;
+	b=cl7sd/d4MLiBdoo9mA3rlczlO/Er+8wb2GpPZycTrOq9JB7PAU41rIl0WXxrAhAaKNHK
+	 aaGyW04PIiOeZcCqr0GJGig+8YaFBmXimX64ASX/9dBa2+InfiHnSGEzvIGRQqHc74nh/
+	 p5dk3QwUlBRzVZDYwBJ1agfSlO/to6gMrPerMv2ReviDwl+5VJdxCrfNjbHpzLpXIZ3nS
+	 pMYdsmt6d8IIn6vr/Ez5tW8KzRHGXSAETsQiDwVBoDNJVyxQ5bLQel4OT4DaPOg8UPPGU
+	 atk8IUdfUVn2CQJ0XskifAgCmgxuxXa9pqETBGNMDFtJnr4YzJwE5vVNQJh455svnjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KqG/ReK7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmrwu+xj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48491606A320;
-	Tue,  1 Dec 2026 11:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E16D606A31A
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 11:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqG/ReK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C951F00893;
-	Tue,  1 Dec 2026 11:49:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmrwu+xj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9701F00893;
+	Tue,  1 Dec 2026 11:51:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125799;
-	bh=2MRJd6rEYK6BVgR+4anjEAKollKbo9cv71naWDv9p5E=;
+	s=k20260515; t=1796125875;
+	bh=le5Z4mxL7VK13EzVBbLeu0bDovcHRHoAUfRNJipCKys=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=KqG/ReK7keEqSVh37hPy1BE9orcbfW6fhMPf0lJ1BgQ0A3OKPPgDJYCpg1QpXJTcs
-	 HJZG+ALfWhGQ3f5kzBs3mqZr9SCTk+J/ivJ8UE9fGgD3zVQxC2bKzuSMCqJMgkmcuU
-	 B0fSdXvqegbDHjFBavPgi7fpkQdaoWsFKZ/4ZY3bh5Ahd1QSnnGqDihY3eVzHe3Ou2
-	 oSQELy4xKyqNMh81ylL/k15niyXmwWqp9e8Cfk5wPg8ptPgFq9Xzgcx6xAfCPdVvuT
-	 vYa/FgYCxL+lVUB8VuSUEYO+diO2gcRFTnlCRI/NhyH2Q+hDGRbYgY40Ha7Q+LDB4d
-	 eoN+exZrGcCrQ==
-Date: Tue, 1 Dec 2026 12:49:56 +0100 (CET)
+	b=Qmrwu+xjif2Ip7eL8q+XtXHRAxYpmc65cqyad5JaKrRepA41DNLPcZ846JfcU8EQG
+	 8SSdIXwn0elQYHE71AQ5ofnuB3SgqEs0yIkdJDWxKwZ87aMjfXl+3MFeR1Q3G+qScO
+	 Xe6Ck5u+wHpl3DdlnXavtf3YcBIgk+Oku570pSodkEkN+ZKvm13DUUejzHc1+4waca
+	 6JDfpsVODB4//J2bbUeHEr3fIuRBtXTQO8Tjkocgndhw3nwEjWt+hfykWlhcU1ca0R
+	 5Aw1zVj/kLvau5PpNnk9Bh7eN1mN7/4Wgbli/j/STZt2kALLZjoDJlsWfMWNyRuopa
+	 Yher0lpa9wsrw==
+Date: Tue, 1 Dec 2026 12:51:12 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Tristan Madani <tristmd@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    bpf@vger.kernel.org, stable@vger.kernel.org, 
-    Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH v2] HID: core: fix device cleanup on allocation failure
-In-Reply-To: <20261007162808.373024-1-tristmd@gmail.com>
-Message-ID: <q38q8orp-sp32-r5nr-4686-9n8r878s5rp4@xreary.bet>
-References: <20260904080524.3872926-1-tristmd@gmail.com> <20261007162808.373024-1-tristmd@gmail.com>
+To: Matt Ervin <matt@impsoftware.org>
+cc: linux-input@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>
+Subject: Re: [PATCH] HID: i2c-hid: reset Synaptics SYNA32A4 on resume
+In-Reply-To: <20261010211743.175600-1-matt@impsoftware.org>
+Message-ID: <171rqs9r-nq3q-624n-7n77-89qn93qn0485@xreary.bet>
+References: <20261010211743.175600-1-matt@impsoftware.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,33 +58,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Wed, 7 Oct 2026, Tristan Madani wrote:
+On Sat, 10 Oct 2026, Matt Ervin wrote:
 
-> From: Tristan Madani <tristan@talencesecurity.com>
+> On the HP OMEN Laptop 15-ek0xxx (board 878B), the Synaptics SYNA32A4
+> touchpad (06CB:CE17, hid-multitouch via i2c_hid_acpi) is quiet before
+> suspend but starts asserting its interrupt continuously within a few
+> seconds of resuming, at a steady ~590 interrupts/s, while producing no
+> input events. The storm does not stop on its own; it persists until the
+> device is reset.
 > 
-> hid_allocate_device() calls hid_destroy_device() in its error path when
-> hid_bpf_device_init() fails.  hid_destroy_device() invokes
-> hid_bpf_destroy_device(), which calls synchronize_srcu() and
-> cleanup_srcu_struct() on the SRCU structure.  However,
-> hid_bpf_device_init() returns the result of init_srcu_struct(), so
-> when it fails, init_srcu_struct() was called but did not succeed and
-> its failure path rolled the SRCU internal pointers back to NULL.
-> Dereferencing them causes a general protection fault.
+> The pad sits behind i2c_designware.1, which shares its IRQ with idma64
+> and snd_hda_intel, so each spurious report also costs ~58 interrupts on
+> the shared line:
 > 
-> Use put_device() directly in the error path to release the device
-> without invoking SRCU cleanup on the failed state.
+>   irq17 (i2c_designware.1): 33968/s   irq63 (SYNA32A4:00): 588/s
+>   irq17 (i2c_designware.1): 34116/s   irq63 (SYNA32A4:00): 588/s
 > 
-> Fixes: 6cd735f0e57a ("HID: bpf: protect HID-BPF prog_list access by a SRCU")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-> ---
+> That keeps CPU0 at ~40% hardirq and denies it deep C-states, measured
+> as 3.5x less C3 residency than a sibling core. Unbinding and rebinding
+> the i2c_hid_acpi driver, which resets the device, takes both rates to
+> zero and the touchpad keeps working normally afterwards.
 > 
-> Changes since v1:
->   - Updated commit message to clarify that init_srcu_struct() was called
->     but failed (rolled pointers back to NULL), not that it was never called.
->   - Updated code comment to match.
->   Per bpf-ci bot review feedback.
->  drivers/hid/hid-core.c | 6 +++++-
+> This is the same failure mode that I2C_HID_QUIRK_RESET_ON_RESUME was
+> added for in commit 538f67407e2c ("HID: i2c-hid: reset Synaptics
+> SYNA2393 on resume"): spurious interrupts after resume until the device
+> is reset. Add the SYNA32A4 to the quirk table so it is reset on resume.
+> 
+> Tested on a 7.2.8 kernel with this change applied to the i2c-hid module:
+> with the stock module a suspend/resume cycle brought the touchpad IRQ to
+> 585/s within ten seconds of resume; with the quirk, two consecutive
+> suspend/resume cycles stayed at 0/s and the touchpad kept working.
+> 
+> Signed-off-by: Matt Ervin <matt@impsoftware.org>
 
 Applied, thanks.
 

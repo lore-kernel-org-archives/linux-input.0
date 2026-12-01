@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104811;
-	b=BIFTfG/2R89jG+WG4Vg3UY6yeSm+1qVVeLAq8FZZrpK17mZ0zG3mT7pf6O/VN35DfqV3
-	 efQmEzECPLHlUjLl6UxrMO91ReYYxNaY1U+fice/Qi/SqlV+cYMzklVDZsUtiKWUQEX3p
-	 S2uCt5XIWH8bMgJrLQDcBomj8Iwu4LCrIM3xZ+/pAd82/UI8Gd4MZRu+gycIYkzozJOQ+
-	 rvKt2QD6t3mV0fjx7BEEKtVGKNa4KPE9Vgir1Z8uSGahllHS3RVB9Rbd/d2WdXYeVH3RA
-	 VsX8BEeJZZguiYqEsGv8fUkxZBSozeapIMPt1edlYn2B5qH+ZnXeixantf51tXlKM/Q==
+	t=1796105244;
+	b=b5GBU2jsIVsaZ40cEZFdVTlZw7MI/7wr0Ctw4HOMOyiGJJVF86bHpGE8XrIAO4/dKuTR
+	 RTIWoBI6HecOKBqNB+1eChnJKSd9SgY7wclqcyV/wquWt5wAaPl9Lsszw6vr7fjq1VeRC
+	 PLPtB2UmQzMLCKrNnaGSy3X2Lw9CgEThNZZr2F1TMTm0B+3Z7Q3IFSTy1O46KQ1QzQp6W
+	 Md0mW9F0sEtG4uatr7wD3046rSNI2VeLqP1LKdZvN6kHy5vl/Hr4Zt2zW/Br+9/6lEYl+
+	 B1WAWR49LLOzbZyX7QSPCu5i9vf5YWq1ZAyEParfUA/SyEJMSUQwhajsdg5oQMLdirQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104811;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OyLfdhH1dJExmMoS97FNR4eaAIQCgxeSD9BOFwvS1g0=;
-	b=hf4bxhdoyGR6W6neohMwZauEZCiWQqRG9t2j2I3p7m8Mvv+DrzRU1+v4ioOxY1dNbP1/
-	 2rw2MuumaUQHEk7U3LRgZfgT5WS07O/7CONZx10FzvP0bOGt0Lj+uD6kHdq0xMdQs8LDN
-	 N2ZdtnzlDTITPncL7yQWFAhnBnGRap/02m3cjXmBmmCdp06qCzVA4klPiXFCxTI+FT+Pc
-	 2OsD2hbfgJGDdBDBYPeqV1XV2vRZhGrheOZ7DeFSy56dTQc6utA9+j9F8ChkMaXkZRELv
-	 UVOaa2icuINP29KukPcxeSIvqob2QRvuz+S9EQFEsYZDslDPUc1GdGVfZZXxcrTVbWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105244;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IwfAC0tLEw/cfEGHPMCg/FO6QqyeJ1CkeVD4a05PRGc=;
+	b=HGtrb96DeFWwFrzvcdabQSE/aGrI8SCG9EdhYy10L9Q9cuP0X31DJXsEXtSaNjvwvMlz
+	 iRHs6DZa5xMxKp+dRma9gVBURp/sbX4gZloKLbZ3M5iXkGcOBxqHuy7O3JZ2EIEaHzRrK
+	 YQ8IjQhlDV+RGi22M2O7NOj5CZMYp5SxbA9LDuRueuZAxT0K2Tzij15oSDeX1hOFrC0lJ
+	 dIm3XdqfolpN7V0Kzy+Q3vrGQZmWMwZs4WcDGRLYo5HQ5u92dX03mzK84fw5NscmXEQDX
+	 MPRJzAfWsPtINawMyYHXuzxE562TLN1JGQK9zmv0JeXDSp+bE/KI7LrYNdd9BaEwd4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwqva4vL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUmvTgwd;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A19606A327
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 06:00:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92849606A31A
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 06:07:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92849606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwqva4vL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CA971F000C1;
-	Tue,  1 Dec 2026 06:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796104811;
-	bh=OyLfdhH1dJExmMoS97FNR4eaAIQCgxeSD9BOFwvS1g0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iwqva4vLZlguGwmFCSs0JBIezvV8oUr/z4lbsyQMdFXZi892Ve2RLq2LBOb38j8rT
-	 CZdqWql/uSGtMcjxKGGZ62wwgj4B5h3mLFyA5MQYAx/bXks4csOluJvQDyh7ochcQ3
-	 DF1d1xLO4BIg3xwgD2ekmwemCd+6CDSCN0JyD1Jd7suLAxG8LSHv12+XhA1iqYqD8P
-	 +onN63p8hFuD5dMSVagUXO63PYIjkISdfb4MTTLDdrjb183M6uBgAhzQorHebzOs04
-	 7q7aZUkas7fYPJgAd7XyWAMXjEZlY9D2xqzpv7pl75w/kXu3Re+V1wDkm9oniArjv0
-	 JO8xmcQkrWDIQ==
-Message-ID: <sashiko-outbox-242659@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: sx8654 - ignore incomplete SX8650 coordinate
- pairs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <179610455108.3.15606708745723347564.sx8650-coordinate-pairs@gmail.com>
-References: <179610455108.3.15606708745723347564.sx8650-coordinate-pairs@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 06:00:10 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gUmvTgwd
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-380c28f9e35so12208583eec.1
+        for <linux-input@vger.kernel.org>; Mon, 30 Nov 2026 22:07:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796105244; x=1796710044; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IwfAC0tLEw/cfEGHPMCg/FO6QqyeJ1CkeVD4a05PRGc=;
+        b=gUmvTgwdEAliGNve5K7Y8oRo4VTSju0X8K5xbDM2Gi7E6WaUD53L3zwAIH21n3w6+M
+         iA/0wb1Hwx5Pt98i5Haey5X46DxJBKtXD/cGjvYi5w+vy6cK7NPqjCa6Hp1iLGWEw/tV
+         mK8BgEa5hzO2IAmwITFByER9ehEMiLnPi6pWF2B2KWOV59aqiqKiVq+pIdjtU2mKMLq2
+         0prQ6RKa8MubyKebtA/CD66MroTd/di8eRAmKw8fyHGbDffiKyyW6tEA+MVd6lr7LvMQ
+         j0D/GgqVfn8opotlHqSy3maCc39bga1dgzpcPrlpXBfazw+8K51/GE7wT8V0SHjqX6bs
+         aJtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796105244; x=1796710044;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IwfAC0tLEw/cfEGHPMCg/FO6QqyeJ1CkeVD4a05PRGc=;
+        b=Z/d2tPFTBfzhB7oJTFp0yLrS+NyGBDW6Lf5OJ4nKQrlgF13hT9ZKVUVuO7UuTn6Ixf
+         k7AgSc8S/snKTSu0hB/Oc8scJSrGvYDYT9hEhJ2lmM76gXJ+yoemUusbfv+7iilUHI7n
+         1pMYmzaaLUKiRPmF5EjfSCW0ZHiE0jwinQdcsXT1JAIptyZJRD0OsqVR7qrrjjnpus2o
+         PJZ2cW6hDcXnxxjuygASULZ2PbpMDjOtGagBV8KARy9nfoeQVNKQ865MjdQmyDsRPLWH
+         cjqjzpSQ3SUNSDqG3yT2cQCJs2z5GvFjEFRzMz59oe5klLV/TeSXDAYe3MLLIvFC3yTn
+         xBuQ==
+X-Gm-Message-State: APuU4Z+qCFhHDs3Zyt8PRoJw9bgnEjPALIBeL3JoVPmohXsMnYvI/Cwe
+	lTRkdl+UcOT88kj1/+0e45Q7hLlgjJEqTtiTGEYiFjYwjtxaBNl6p94a
+X-Gm-Gg: AZFdTZfCY2e4kpLhBROWi6mnv2QY4xerwmM6M5GengCS4WkqrORjE42g2z0x5umDYwL
+	P0PzBHUc3WLfaMs+/gl/hnBdl7pJa/1qSqqWHizSNJh6K04FJ/A1wbX0anycWEP/5WxWPVe0pXS
+	/gcTQHIBWC5qDMdumt7NJuCtUK+tYuOGSmglYasjsQIoBMT8NCRhE/meFcQfpyt5M7lB98SM3yV
+	8+1jhnrUc/k3+MPKQOReJhNSKbWubX++Gjquv5WMejTraLUbAM+jm/fhlmS3eboN84yF80TjpNP
+	u0ctEOXQp9xtrLkYrK9dOCoqy0T7ONw4SlSWcv+T6MXZzaFZizguk8uBal73XxXDRUvxJ3sM70/
+	ppt9a5MhLwE7MksHRyT1Rnc1uaFpEU0+slWtrmXMPZcK3J2ZNf5r2RZjGvKz944shPLXamn8+kM
+	yVqwItktzxlOSe1+YZl0kugHK4o0CvpplMhALXJoHDR8jTxGw9Q5wSaKESJdd9bd3n6nWHHfbE/
+	O52AoVDBeGagFmMynzOwtGGfCIZx9A4TRUa6qOJ0/fvJTytW8/hgZn8MRx/RXflvmttcEnnEbmv
+	X/NuZbZhu6RMZMDxi3XRj1SITXFE8gHiwGecAgS7Kz3TMFYba22awrFiAUWDIXU4WGKaKw==
+X-Received: by 2002:a05:7022:1504:b0:1b5:6e28:a2a6 with SMTP id a92af1059eb24-1b56e28a3ccmr27821427c88.9.1796105243648;
+        Mon, 30 Nov 2026 22:07:23 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm127703172c88.14.2026.11.30.22.07.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 22:07:23 -0800 (PST)
+Date: Mon, 30 Nov 2026 22:07:20 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] Input: psxpad-spi - use devm_pm_runtime_enable()
+Message-ID: <aw5kFZ9j0eaX4LVz@google.com>
+References: <20261201041842.3162217-1-congnt264@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,31 +93,25 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201041842.3162217-1-congnt264@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] Input: sx8654 - missing Fixes trailer for sx8650_irq()
-  coordinate fix
---
+On Tue, Dec 01, 2026 at 11:18:42AM +0700, Cong Nguyen wrote:
+> psxpad_spi_probe() calls pm_runtime_enable(), but the driver has no
+> remove callback and nothing disables runtime PM on unbind. A later
+> probe of the same device then calls pm_runtime_enable() with the
+> disable depth already zero and warns about an unbalanced enable.
+> 
+> Use devm_pm_runtime_enable() so runtime PM is disabled on unbind, and
+> enable it before registering the input device so it is still enabled
+> when that device is closed on unbind.
+> 
+> Fixes: 8be193c7b1f4 ("Input: add support for PlayStation 1/2 joypads connected via SPI")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 
-commit 12155aa9e73f47376a0fb49a3647b577ba99b71f
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+Applied, thank you.
 
-> Input: sx8654 - ignore incomplete SX8650 coordinate pairs
->
-> Invalid samples can leave one axis unset. Reporting that scan sends
-> a spurious coordinate and resets the pen-up timer. Require both
-> axes before publishing a sample or extending the timer.
->
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-
-[Severity: Low]
-This fixes a bug in sx8650_irq() where incomplete coordinate scans report
-a spurious zero coordinate and extend the pen-up timer.  Should this
-include:
-
-  Fixes: 43df039c6d92 ("Input: sx8654 - add sx8650 support")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179610455108.3.1560=
-6708745723347564.sx8650-coordinate-pairs@gmail.com?part=3D1
+-- 
+Dmitry

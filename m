@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126615;
-	b=EJkc5NFKgSC50jQRpOlpakY4rqzIu5cfSjtZZgMMtuZUni0uRI01bM0kouRS90NDSuOp
-	 M8O4/WCbclv9YcKDfzufwts5MG+lfn8qb/n1uKbbNUJRZYMWBt3eLlRH/fNkabhMAq1sC
-	 kH8ff14W7bJ6R7Rq57km2o37b6s10XKUWuEsS92VFbIsLb6DOgONWDn43jMjtJjp8UJIf
-	 phnoQknlUsjlYm2MK7YsXp2ggKlazlaqhhKdHMFrQwBuwGq+UVa7XcpV2vOgHQLWu0Zt6
-	 DkKjs4DHZ9i7f2TBYEUAzuO51cwjRLFjEr8qYCczW/+twM8hTLajt/Z2FGcHsPuILOg==
+	t=1796126696;
+	b=oSZ+bSb6LJOZHre9N2yMhc1YT9xXn1O7X87taPlgmcVUTbE4W5FrY16RrWxihRSmR3TN
+	 G36KhPCmyEOYv9VbxjGMje0JBcS3VwmTa2JgY+GmUCzQ2t5yoREEhAXxIK7krKyLfZ1GS
+	 dTyhi/1FzCSv1gLOiToMfoBGBSNUP/DagJg5LKu4mL08QAz+debMhxfwIoo6K7eiYQ1O/
+	 k9igK+a45l3vCRMJbkknOAf/DEOx/iqKPnbVXt4riJheS+YCr4dczSVz6Bk1/JIYDUaTA
+	 23NelcoFm0TV54ow3fyyXY4sNlmeVwSXqRvtpMj/I+Bn+Y9mmnrEhO5lDc7z4ku2rrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126696;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=frIlgdQMcPAX1WIPL8FLPq2fnDFUNvhhLCffKdJsEJA=;
-	b=W+VMBZwtXavIFPRhRs+1HjSOi+Fq2HxVhWwfTClnHaxzMkipLZyfEYyjVii3XnGzEE1/
-	 +8ozUhcku3Oj98yEEv/6zohoheTR7VA9ppouhXe7bOKSOLYKfgKingwH9l/1HVjyUMFy6
-	 F25CWtXGlVS6VWeKQ3w1xHDmoFfLpOPbr2UlISSNon/Tj2NtCHHxIF2CLkfAYkjk+HT8a
-	 fLGRBENz67BE5nsorhO6bRdPbR96wfRjmQ7Nk4tQZQ5gz5UCBvr8YKeyJixn9FP+oRjFT
-	 e+50TFYOKmfbcFf5DDmDmsACHiIw62kiWwtW++uMYxfJjyPgsl3x6Q7mGt+foU3cLLw==
+	bh=4ZG17tNM4EKdKIRwVt0+XOWVQSWw790cubwtp017VAs=;
+	b=J8hjU9ofS5z3V/woJSAaJlvggfHbws1kZM3loY8b5WqPY299Fv7SIesnKoYPL63lG4Jp
+	 rtRJeJj3exPDm5BLVaxhgeLqSWozzWdam/tihqL6peo/530jXenFrOHbxf0V1En/BZpLA
+	 yQVmpQZuawounL/7l3J32XA1Dnp/XuCCXUturnpsfPFUNPdbk8PhZxT5AOclggyE6tYyB
+	 1sXaV5yQin0sKgiw7SfbUbTF2QDGQptkB94bUAU9KV+i0+iYazndg04730mTLvkAn0r/Z
+	 i4wmn74nWLspo/nHXDM1/W6MkQIf5ZC/8fE+O7n12kU49yjzSparmNfJVdnfsThoBKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnCRDtSi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WTQyme/k";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B685606A320;
-	Tue,  1 Dec 2026 12:03:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 089EE606A327;
+	Tue,  1 Dec 2026 12:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnCRDtSi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8527D1F000C1;
-	Tue,  1 Dec 2026 12:03:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTQyme/k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3E61F000C1;
+	Tue,  1 Dec 2026 12:04:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126615;
-	bh=frIlgdQMcPAX1WIPL8FLPq2fnDFUNvhhLCffKdJsEJA=;
+	s=k20260515; t=1796126695;
+	bh=4ZG17tNM4EKdKIRwVt0+XOWVQSWw790cubwtp017VAs=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=CnCRDtSiW0tCm6A8FiRyqRcs3NfPo6n2/C5M3jsverxEKoSU9jMLoZBb0hxEsXvFk
-	 pwPgF+qg4zd21Yhdohb6tK3JU29CtU4KVFaJWmg/AMbjUAADTU27ZCFLHoZ/Db7LG1
-	 fkVkVTT/gqJiNlnGVeq4CLNkhaTTlbu/PMmN6ji7Tsib4fIc2fSe3alqW4SGV+po8p
-	 7bK1Wet7bZwkzmoeUYovODH1Yu1bT9viwn369mxODz5CXSGryTsUIRxVL9czELTnWH
-	 jfQhD72RwoTL5EfBDOZn1RqDnmczD8kGczp3rxKsn2j3qZrHM5rXlSwXcYY75OZhM9
-	 mIaqU4Y0Ct8mw==
-Date: Tue, 1 Dec 2026 13:03:32 +0100 (CET)
+	b=WTQyme/kd9C9ogZbBFwXY/Ww2CVHMO4vxXvYWW6Hx2Oc2UCXTmA5QRQaMXbgNnpgB
+	 MCGVBDSFRlOqheY+M6xTdogP3cv0grShHI6LknntUhJcpUWhIB+9mOG6uHm1xOvRAt
+	 DYK993hwPtfBfTMIHBqVtUC+DFYx6jzo4+km6WpkEyqRte49m/XPOOexIbomnMM3O1
+	 DxGMKLXxVllvzKuHBgNXElpEqafJQotmXBaXv92zLwAVIRCMr0McwhE6N1y51KWN4A
+	 t03zB1li43xvA36Q23ri7Nypk4E6WGnYMNgLqDqHUONjd0vJzjfvTg4b1Vi0CLYX00
+	 TgVfcY1WGyjXg==
+Date: Tue, 1 Dec 2026 13:04:53 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: George Karagounis <taterraster@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    =?ISO-8859-15?Q?Filipe_La=EDns?= <lains@riseup.net>, 
-    Bastien Nocera <hadess@hadess.net>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org, mail@taterr.org
-Subject: Re: [PATCH v2 0/3] HID: Replace deprecated
- create_singlethread_workqueue
-In-Reply-To: <20261028200839.202670-1-mail@taterr.org>
-Message-ID: <6o0q3q43-sq59-11o4-6r36-q874qq358869@xreary.bet>
-References: <20261028200839.202670-1-mail@taterr.org>
+To: Tristan Madani <tristmd@gmail.com>
+cc: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
+    Benjamin Tissoires <bentiss@kernel.org>, 
+    Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+    Mark Pearson <mpearson-lenovo@squebb.ca>, linux-input@vger.kernel.org, 
+    stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>
+Subject: Re: [PATCH v3 0/2] HID: intel-thc-hid: validate ACPI buffer
+ lengths
+In-Reply-To: <20261029141037.2655603-1-tristmd@gmail.com>
+Message-ID: <416482o0-9o5o-2478-90np-r1p96390pn06@xreary.bet>
+References: <20261029141037.2655603-1-tristmd@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,27 +63,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Wed, 28 Oct 2026, George Karagounis wrote:
+On Thu, 29 Oct 2026, Tristan Madani wrote:
 
-> Hi maintainers,
+> From: Tristan Madani <tristan@talencesecurity.com>
 > 
-> This patch series replaces the deprecated create_singlethread_workqueue()
-> with the more efficient alloc_ordered_workqueue() in three HID drivers.
-> 
-> Changes in v2:
-> - Addressed Sashiko bot review regarding WQ_MEM_RECLAIM misuse. Changed
->   flags to 0 since these queues do not participate in memory reclaim.
-> - Fixed a critical format string vulnerability in hid-haptic.c by passing
->   the format string directly to alloc_ordered_workqueue() and removing
->   the unnecessary kmalloc/sprintf.
-> - Verified runtime behavior by compiling a minimal kernel and booting in
->   QEMU. Confirmed successful initialization and safe HID descriptor parsing
->   via a uhid fuzzer. But needs testing on real hardware.
-> 
-> Best regards,
-> George
-> 
-> George Karagounis (3):
+> The QuickSPI and QuickI2C ACPI helper functions copy firmware-returned
+> buffers without verifying their length.  This series adds buf_size
+> parameters and overflow checks.
 
 Applied, thanks.
 

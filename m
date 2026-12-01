@@ -1,106 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796165678;
-	b=ra2TTUhUQT4T6XQh/HpnuBXyAB9DhBZP1chRANcHdbIfIZH9yU5lDySj5GfFAH2gUOpR
-	 wb7DBV3H6WRFbtypPL+XoF4qwKyNX/EELG/Otm1EcbQZoW9FO9nNkO5yUlLD3JytUMHxW
-	 pPUbT1ZFIyYvc/tTMmzJG3VzRdCa7r/caRDtBiFPKNm2k0FH3XGHX/GnLejlXa9KzsEyr
-	 osgX+E2FjIu6Vw5f6rX5qrr/8tmTD8PtAzsknWMzG4vSLoukjRYZXjqN71fADitHZbne5
-	 Zb2Flotbzg8Jf4FghQoSn2Sz6VqO+Tkfde8V+mbYlS687TT2syimjRhp1W8skjMnIRA==
+	t=1796166499;
+	b=wR/DUpOjnshEFvg5LyqwtzKwHZTcQJ13UzOdlLrNfpTrpvaK+RtMZJC5Gg9gzdasB9mh
+	 h6scqsaotZjgSqGTWqufbfdJoherq0/jgsNukxCgt4Y5jTAEh5VCqQwuMR0az71WDRkwg
+	 hHlXLVbYyrLMCUdZE3Ua0Ska8YOqOAQwpmzwkJ/n7P0hfeby0XCRsroIDTaXxxEROMWjr
+	 gELo5GX5zojNe7cRJBR8xy29erQtXbZly3hGq3NpDcSqJV8nml8YWeKq8fPkR3l1rql4x
+	 DUIEG6QvAIpuEqxaEcJ11FuQNnxZCz0LDDywMpUmnKEKYOsZgg+VPMH+rO1W2H0hHng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165678;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition;
-	bh=g1ZUHihGrhKv2ZCApjfj+b1dLXUOj0GtQ3bjRi5AKCU=;
-	b=J01vre/CLCPQcq2ZgHYnjHtPF3F3Vv5yqDx40ezyYpelD0FLwEo5LYP1AJbf4mYBWPGk
-	 S33uRSSVANHLwyY3lmvUVUmgnzXpWqEv29nHi7/NXKYWGkFEXhXEQJ9NvLn5VpVXTjT3K
-	 QmEAysxJ0ONuXEI31EZ6DYr6gfpjzzI1qQkrNsDQHpMqUfqDqnM7TimRcYUPZWpBIE/hU
-	 bVph31Ot4KPGSO4n/EdJQutlNFDnQVvno0MI0mwT1x5shuEgXdzq6r+U2LgiHjJKVIWWO
-	 Ea5ArxEoeXPnJd8RnA9s8RSiywBsyK72jfmJ/MaEY/bIMYomIcCktBJnJEBLkg8R0ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166499;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:From:
+	 Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0ezuVrGW/qLIV8k79n4cWlk2Xu/jipkKN/RN8ZUR7io=;
+	b=khDF8Hf3XZJQhBTmC8z4TQMTRjm9oR/kXczHW3DJIbgZspf+IbbDM477V9J18FH7PI3n
+	 fASP1aCCSf01Qjs4zEFT9z2XPEO/qiGTv0AOCMQwmEff+i+g0vyfdgSB6kQdu2LLEMb5N
+	 ICFWtKzk4x2XDcosS1aNWVsjKVz7IcFZECW4Y4cPZyysncC5FB9Im8qaEUEZ9ILNwFEn0
+	 YAzwUgKvHuTW58fAJg5rI4KtRRwH9a8zLzWIvaapnlKMswAE4wP0jHq47e8FgL6L9gDfc
+	 eUeKE0TkdvBVP/sK4SP8/K5hFFj6KMwY7tu0SoJvKtv7mkEZ//bJj2hjXnHgJIm+m7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
+	dmarc=fail header.from=joseduarte.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJ3QH4QK;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3B380606A325
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 22:54:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B380606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8267D606A336
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 23:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8267D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=joseduarte.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJ3QH4QK
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so20173913c88.0
-        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 14:54:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796165677; x=1796770477; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g1ZUHihGrhKv2ZCApjfj+b1dLXUOj0GtQ3bjRi5AKCU=;
-        b=gJ3QH4QKELB0+DsXDzZaJ6C3O+RFp8qsubH5kcjxduWdQYTQccVC6Va0Xza7ltwBOf
-         jzlogx2Xn9pDijK2e9ch2Uiod3OX685R6L4CD5rLYJG7vNv+Eap3eL9MoWfXkDGeSvEg
-         Q7xa8d5g2dXvfTSp94Vm33Hn+VFR5QAovxJDfIASVVkF1s4W97696xWGKj0D7/ftSGUS
-         bPbHsYch3SVuOkfprXFBmBUiA7U08ATcz6rmVbMqOI49qZUnpeS/zOti1ggdWs7kwSfj
-         5OJGf1vLx29NtCa8TSdMlKc6mQ0T2Teu8zmSYjLZRn+BQswshFWy74x5iEraU4zUbH8E
-         q3qQ==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51d158acc6so775676366b.0
+        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 15:08:19 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796165677; x=1796770477;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=g1ZUHihGrhKv2ZCApjfj+b1dLXUOj0GtQ3bjRi5AKCU=;
-        b=L7WrotTrScGtDgmgCrPHvXA0klXVpT4gmMQFJCR9krhIauyoGc0wUnzD2AVoMmaFUt
-         HCQVONVUnNAEhfySG+D+/oyy5sM2zHwQCN+Apsoo82h84GYeQ89GZ2zbWRt//O2J2CzI
-         4poNDpd3+LKkhg5k3oiX99Zy9aYOnI+P/HG356RuNMsLh10W9JbFA2WMWpHgGWEdAkE3
-         0dJe5iRyyypjaf44ONMXGxzAztCVDwf7yF3pBhtNdie5ZWlKvdl2+G1onBfp3Q2fH+Sl
-         jCviymwqczgJQAhsKaTcXaxZJoMKJkwiIxNi0hMT8I5TmPDfcUx2On5ZZfQaUcm7UYZE
-         XSAQ==
-X-Gm-Message-State: APuU4Z+7SXb3zoF2iwBwd+I6REf+lcZSSkM1553OpeaY5GI5XRyUqYn/
-	CYO/Rw5vC1bjdeRs1Y7nACaGoYI0kkwAcKaIhv0jFMIXe2KHjm3tCsTf
-X-Gm-Gg: AZFdTZe17Lh180lg4l3C096vnrB9RiYZ0XmsPFxfzrpqfHXt2UHaALWeIdd2e7KVs42
-	700xiSXj3AL3U3Z3wp5hlcWbznIk45vk7Ms3NKRRp7tfTMSlycsMS4p5fTN+fQnuj3/0tfKCykM
-	E8Q3JRounIap4lwMLqqUQwdoPpD7FeVv+W4J2o8hgFHM25+aiVTdxkTBLAOqK0deOpbTNMa3WRd
-	Vsb3y1Rls8jd84Yd0fu5YMmEtlz7Es8kzjsELPsRslN/7+pDSZvkmgfnPIUEHXB2mw7Ga1Btvpa
-	Mbgcb6GRchYkuIiwsxX4lhwreiQqk/deYOTmsRmCFsTEPfBi6xUBzCXMygKn+Pkl5k2TFjoGt72
-	L05i5XARk2lgyqeyNDBJ0c1KBktcQAuKnT+VAd0y+6pwX0TtIvjMwGDxiwpZ2jigJHEPvQHueTp
-	OAFmcwSTO1zJ51tt1uqdNOibum78kMRVnE5+BXbov5Sl1EsVdM5HDpQ+7EmaniW4zJhLyx24cbb
-	idLLowCJYxiuqxD4GxDlKvisqsN7V9x8srRvlH+Bgcq4LyV9oC2vKRTTCLPKI3ELjgIbaHBufMB
-	z35XnDil1v8NXRz2qTsbiQxOvX7tgqEFLCWZeZCCkkVsSdzgd1PVinZVly9un8GDvQrm
-X-Received: by 2002:a05:701b:4502:10b0:1b5:3616:5968 with SMTP id a92af1059eb24-1b556898b59mr37877893c88.14.1796165677256;
-        Tue, 01 Dec 2026 14:54:37 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:2b2:524a:9b40:57c6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55682d301sm90659595c88.10.2026.12.01.14.54.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:54:36 -0800 (PST)
-Date: Tue, 01 Dec 2026 14:54:35 -0800
-Message-ID: <4649eef33d3524e43cf5ad871653f593@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Michał Kopeć <michal@nozomi.space>
-Cc: linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	jikos@kernel.org,
-	bentiss@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	allencl_lin@hotmail.com,
-	tylor_yang@himax.corp-partner.google.com,
-	felix@kaechele.ca,
-	dianders@chromium.org
-Subject: Re: [PATCH v6 1/3] dt-bindings: input: Add Himax HX83102J touchscreen
-In-Reply-To: <20261011181633.1778969-2-michal@nozomi.space>
-References: <20261011181633.1778969-1-michal@nozomi.space> <20261011181633.1778969-2-michal@nozomi.space>
+        d=1e100.net; s=20260707; t=1796166498; x=1796771298;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0ezuVrGW/qLIV8k79n4cWlk2Xu/jipkKN/RN8ZUR7io=;
+        b=OJftovmsVBYTqA4HFldfV2hFPsmVvL8o5JY3HDTwEer+22k/yYyE0jRNTMRdDoGkkZ
+         JxZAMYgN1FnwAuorRimD1SPkxS0Amhd4LPOt5nGMhFy1IVNGHI7RBFGFK9NWkWPQqll2
+         qr+xNZp6F2JEptnk+d5DBlIXpCdaAeyidatLTT7M/qZUoeIjvdimKQ4JkjREe11hLp4e
+         UB2rXnP18Bha682J0UfXqagQ6e791jVEYylnWlVY8g5YD6H2+W4wTlXcFaFyyqfUjmb8
+         0AQIEpqLEM5Fh4PBk19xBH0WGDvCThR6MT6mo+TThmN5t+T+RVGehVCOzUc0xo9rY3/V
+         oUuA==
+X-Gm-Message-State: APuU4Z/zrz1E0TxMM5zZwcoSULjBGbUiYpWG4U6bNn3yapjXDTRIIlvt
+	qcksyYCmFkQRZadUompc1ZGtbRw0jgE17GKCWK1gMHKLAoHOK322dWFs/NIdcGLh3+Q=
+X-Gm-Gg: AZFdTZdBO7lRvRHkzsrSfFaTUFqEA94oz6Y9AVb5iA/V94lTezO19GcEAnv1FBtEyxF
+	xXPIk6dlYvIcKddw46/Em1JJkiyyBvD4yRX2H1JyxWKYvCEDwFO+R/gFdJidfXu6/viwXahO2tH
+	AVt5Yz0ciRzug+HDvvKc0YaQFrp15AB1IX0Dkxfgg9dpwb3stnyAFLHhM7n5VRiJ/b1f7jvLf9e
+	LfZEJ8CMgeS5dwhfCiZIbegjR6MHAub7pEoHpzg8LX8U+GP0FSYiw8COky3vvlut5cIqt0pjvaO
+	T2f2WPEeRHck9vC7cM+YCijKLgYPPzTrBdhofgSz5VgHlE0T5sIQuR6tecD3hT8u6DQvJQx0Lzc
+	8J5pJF7E0807KH9CdsG855MfslYv3zClEsxx3MOhtS1bb4fL1SRAMhk2B7yCsp7ggC2DSWFpuYc
+	F02tu60jgUYObWyCdCwn0iD9IjEPxoHnjI8+x8HVeUpJNRNYXtTxvWvuXQNLQ5fMqEkLZj+UiRQ
+	TxvPXzypRQWFhqaGJVNNr0Jh1JCF9GyhmTDfXVqH85nP0F4E7vEyGE1EVbvmg/9H8tBsQVEIooM
+	KDMw7gfv3K7Ptm4LaAd31BCIjbn0+eHwhfzpJPpmTXFfF+XI7g5fMmF+y2ZG6ulmuYdVyqjYvZd
+	JkYIW53uWeWeya9Vm+gC9NoJeXrRbSQ2Bc4e1KyJ3ts4=
+X-Received: by 2002:a17:907:940a:b0:c33:dbe8:291c with SMTP id a640c23a62f3a-c513a807be9mr3572081466b.20.1796166497569;
+        Tue, 01 Dec 2026 15:08:17 -0800 (PST)
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com. [209.85.218.54])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc5396sm1281751966b.58.2026.12.01.15.08.17
+        for <linux-input@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 15:08:17 -0800 (PST)
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2105035166b.3
+        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 15:08:17 -0800 (PST)
+X-Received: by 2002:a17:906:2b0c:b0:c51:22b1:e797 with SMTP id
+ a640c23a62f3a-c513a5e20f4mr2573603166b.10.1796166497194; Tue, 01 Dec 2026
+ 15:08:17 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -110,42 +78,52 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline
+From: =?UTF-8?B?Sm9zw6kgRHVhcnRl?= <jd@joseduarte.dev>
+Date: Tue, 1 Dec 2026 23:08:05 +0000
+X-Gmail-Original-Message-ID: <CAL0oAWQxWjMD+iG=D9Yc1jHY5Ec2UzU9ztGmHDFM1RJCd5fb3w@mail.gmail.com>
+X-Gm-Features: Aa3M54rO3E-Er6nfDeLclxo3NRhq_bEVTh_YucBJ3B0c2sFuxvjTOhS43ce9x_E
+Message-ID: <CAL0oAWQxWjMD+iG=D9Yc1jHY5Ec2UzU9ztGmHDFM1RJCd5fb3w@mail.gmail.com>
+Subject: [BUG] HID: steelseries-arctis: Arctis 7 (1038:12ad) dongle stops
+ responding after headset power-off
+To: "srimanachanta@gmail.com" <srimanachanta@gmail.com>, jikos@kernel.org, bentiss@kernel.org
+Cc: linux-input@vger.kernel.org, "hadess@hadess.net" <hadess@hadess.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Michał,
+Hi,
 
-On Sun, Oct 11, 2026 at 08:16:31PM +0200, Michał Kopeć wrote:
-> Add the binding for the touch function of the Himax HX83102J, a touch
-> and display driver integrated (TDDI) controller. The touch function is
-> connected over SPI and shares the analog supplies and the reset of the
-> display function, so it is powered and reset together with the panel
-> and has to follow it.
->
-> Co-developed-by: Allen Lin <allencl_lin@hotmail.com>
-> Signed-off-by: Allen Lin <allencl_lin@hotmail.com>
-> Signed-off-by: Michał Kopeć <michal@nozomi.space>
+Since hid-steelseries-arctis started binding to my Arctis 7 (2019,
+USB ID 1038:12ad), the wireless dongle stops responding a few minutes
+after I power off the headset. Sometimes it re-enumerates on its own,
+most of the time it doesn't come back until I physically replug it. When th=
+e
+PC boots with the headset off, the dongle often isn't detected at all.
 
-There was also a patch posted earlier to support HX83102J over I2C with
-Himax's custom non-HID firmware in himax_hx83112b:
+Before this the dongle was handled by hid-generic and behaved fine.
 
-https://lore.kernel.org/r/20250220130749.2019419-1-mastichi@gmail.com
+Kernel: 7.3.5-ogc3.1.fc45.x86_64 (Bazzite build of 7.3.5)
 
-That is the same silicon, just running different firmware and using a
-much simpler binding like the other HX831xx parts in trivial-touch.yaml,
-so taking bare "himax,hx83102j" here will cause a conflict in schema
-checks.
+To reproduce:
+1. Dongle connected, headset on
+2. Power off the headset
+3. Within ~2-3 minutes the dongle drops off the bus
 
-Should we use a separate compatible for the SPI HID variant, similar to
-"goodix,gt7986u-spifw" vs "goodix,gt7986u"?
+Log after powering off the headset at ~22:39:
 
-https://lore.kernel.org/r/20241018020815.3098263-2-charles.goodix@gmail.com
+  usb 1-2: device descriptor read/64, error -110
+  usb 1-2: device descriptor read/64, error -110
+  usb 1-2: device not accepting address 13, error -62
+  usb 1-2: device not accepting address 14, error -62
 
-Maybe "himax,hx83102j-spifw" or "himax,hx83102j-hid", depending on what
-the DT maintainers prefer.
+In another run it reset by itself ~3 minutes after headset
+power-off and re-enumerated fine.
 
-Thanks.
+Booting with module_blacklist=3Dhid_steelseries_arctis makes the
+problem go away: headset off/on cycles and boots work normally.
 
--- 
-Dmitry
+My guess is the periodic status/battery polling sends something the
+older 2019 dongle doesn't handle while no headset is connected, but I
+haven't dug into it. Happy to test patches.
+
+Thanks,
+Jos=C3=A9 Duarte

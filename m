@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796116391;
-	b=TDNUNGvSymVSlLBHRVhhr5ButBiHYuycfJ+DPqwtSDQxc/CnvuPx3ajscwroNzZRYev/
-	 7hg6bflU7L5zEkFUTO65egpsFmkUooylXvOHX5jS3089663CCBVhiSXMYqUErNU109gW2
-	 80wiaFKhh3DLwKJoScpO0Ylfp2mZM5QVCGcvwRUwYTw1aZ5G84x037yntFbVQPMgGOIxM
-	 sl5Z30b+j0Dpy32GZ4Fgl+w36ROePmmq9jRxrAPTG9PqVgTUDTvLWcYTxxIkThtERs1Aa
-	 8ym3CNlJ6NZxanQIrnaBENaflCOG8LycMLnYkDby6RETdyMNKTTAkT636HXcmKBQiVg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=f80kIym3XuXHX281ynBJRqwN5Q/kNsbATAYZvMBA2mo=;
-	b=EfJnyeTanMzWTyksEMGwlGyMUK1BD7yXalxKTuyN0PLGMqpAXH8epEDAkz/7W5289QsS
-	 9Li5zJM2xj0IXxywjwxozOdJNSAJ43CQp4mVqMkzrAHsn/oIfEUtx3HDKkMurEg1gvR8d
-	 6BHZjZgHRYSVV/oyMQ5g45oXjOyAvbDqPkMb7k08ha1hSM3tL5NkTc9/jfS0hpDqbzbDk
-	 CzF3oMeBwQS/4ckdHawCiBxzVl3C/MwZbkji8GfIx6AGOHJTBFx3uGz5iF7I2Es816zah
-	 hUYBzaHLiyT/a7h8prSHoMb1Ow9M0CD4RzOoxMYZx6RVtrpTNaQnCqsveSK1mgEP0og==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRogAXM7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796119072;
+	b=vsQANxcisya8EGJNxNB/vtMOGIc+l6G0ODrIpZhzB2evfZi1RSXaN+GmQUeSx3XB+rrs
+	 YH9CH7E478bmtwl0UJP5kQ2DZ3x0XJhSqf5OXjE/y+/aaa8QK1pmGN33whFh6mbZYeYJa
+	 /aedTpsdIrWP3iLJmwImZJxrURtchLsemyUlf4Tx5C6jJ9gzRaAwpD+5NdQYjb7eET8qo
+	 se61NEQcVfxnz7r+4nmhQVmyvdjVEZiJwTqIkGOuqG4YwWPrcNJy/ftOrfFcukgqobxG/
+	 NQ4aIgr8KJZUv+4airOk57RLohY1pqurr61Z/ap27Kcf7YMxNeYxdtPEdekK1eiJprw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119072;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iH5oAxT21MSj8si1DOEpqsQN7bc6DUs29qwyd2FkYBY=;
+	b=0UIqwjUJeJKvFXmmMYqrkoG6KH+v6Oe/+LXsCg0QC5jmcMUvuKs+FjZA6IxTYWp/FgaE
+	 F2khKj5fm8HZUs4G0IjR5l2YIjvsWALFe+QzUx2LClMuZHwYuUwY9vQ5lvDz4vesVezFs
+	 iKeMt20xOrlTHsCJ0qq2OtsblZnJwFVylCO7qydZox2VWCR8rvH+FG5I0sXD0BogwhCfA
+	 NdV3MwIBn7Dk4fHsfn6AzlxCYr9IJ81LaCgG5bS9OcXkFO+4n4WExbVWVS3eHehbaOJW6
+	 4Sgo/Td3PoEO2BM7EbBM9lFRGIaM/ALz4uODgxx57Sc9n4dLYt79WDzcJgvAnFKAj4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=aJE9bvK8;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF0D606A327
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 09:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF0D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD84606A31A;
+	Tue,  1 Dec 2026 09:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD84606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRogAXM7
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f07a960666so88370635ad.1
-        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 01:13:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796116391; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gG6rFeWAMkKZXvWhgnWrBGKpfGGKt2gmrsW4eqhd7O/VjndbkhuJqj5mkaceFfZfc+
-         gOZeshztJA3VIZYVrYZ0ey0r3FdsWWi6N7RamvRYGgqnNE8hbRCxu7iJ9KE4IMRJCnTm
-         y63eEfQ+n48yrniBvbGANuW1+4CRxXW+wzJqIicbNnAVFvlew/injwb79VsXGsXYfcls
-         FNduUnCGO+N8XosaVNvkVat7lSATvQjo0xqyIzMLN9qMo8vjVn5tRpS+hR5r933nvMbM
-         kfbE9t5k/Sqi6NEEOhZY9eo6fGeXgzbfXecZVfrgvsiDxmm/medFxOY88r8pD8NbgVKS
-         5tjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=f80kIym3XuXHX281ynBJRqwN5Q/kNsbATAYZvMBA2mo=;
-        fh=1LYaqAHKFM/UWRGWvRctYDBC2j77K6EgDJZG73wSG18=;
-        b=KW3w5UVfTcuOVWUbggpuAlSoTACHEHRfF5XvZmErgxn8f/oBAvC09WvM7R769WOlHW
-         3KRkCrulM80c64E+tvMxGpa2qdH9CPdaNK5+RKL84x9n/4WnGQ0UPbQtltPIYNFDyqtp
-         z657/bwIS7tFrSAwIhhqmHUKb8pa06nc44yCPgzN5a0waJgBbDNUHmrdoDNdv+jJn/T3
-         P0yy5fR+lTDXC308d81b4gzx6+sHECe8hUyA+h0dusb0E9QtzBb06C8LmkWBM17JCtTy
-         FHX5ZpR4NeiQclVgoAtphcLGsLeFqQyI19H5H7U7MmB3HuwgGhCg/cLpHFey4GHRcZfX
-         dBBQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796116391; x=1796721191; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=f80kIym3XuXHX281ynBJRqwN5Q/kNsbATAYZvMBA2mo=;
-        b=LRogAXM7y4a5oQdVqpfHHI0babbOVBQTabVFP/w25at6nur78vXrvFetKFj1INA10r
-         3k0L6oXvjBClD31O8RdgQR9Gp2ZE0MKoNzfnhFy2XUoqdYdTx4VOHsl4O7KzAnnjxBwo
-         0WdPQcOmJsTXERy3D4/92ReczasCtRTGswgbAiYX/yeu1u0JxWZ4xyhiOfvcZeySKw0c
-         fGdwHCoECEvOe1baVqKRYLJG/JSdgzQjh4F4nzwx/tQWc7Yd6H/bcYAfpc790Q6yY6se
-         iCjBkZAUid7Njjgf0V7VhsbUuScZJ5TpUS0A6FLslyfrTZwpVfTXCBBXLgj6lmGBJ68t
-         7xEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116391; x=1796721191;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f80kIym3XuXHX281ynBJRqwN5Q/kNsbATAYZvMBA2mo=;
-        b=oj3NNXKKv1qDSt/sXLJwFoB11756QVsLFZQL7fP+iqoSljI1TwH3zK/8W1vCv5ewOX
-         l/idhYKtMEKuxTnpgPAyIRzKo8W4WquRQHJelh+xKCoow64OhvpLl+A2gy2XZTglqH6p
-         vfjaHjvC6I0ZV2QnrmsYwPZlNRyS/F/d5Xf8tMSZaywYRdRrxUfVV9vVa5m+RfT1yAf+
-         l3t2qHyfRnZpWyM+YunV2wqnZ5JXW2iDPo+FJuosQ/q6y9bNKBPVAbHAeUqUJKa9/GbG
-         csWfQZJGAcuA25vdal0ep0mXrwfD6FumsrK5pv34+opVgavNhgOAOiYDX7DOczo7u9th
-         jd3A==
-X-Forwarded-Encrypted: i=1; AL+hErEzB+s5dzj5Lgq9rBPerfHGqP0n6g0aHphlItu4TlP93O3uLwqx4iTA97PFTkZOUNGe8tQ0Ii8CzJkvBQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1qhDG/hjUC1Uvhj+UXfCfPqaPZiCeW3NjC3IeNcZs/MqpDLlQ
-	93OYmluCyNqDhFtkLjq3kpXdrvO6QYXQcsJjv0SYAIkXQWDKKJrXPM16ofPEQnSdPRKJB/t8d7g
-	x7nL+o7ILRiM6vkPftsucSDrNs066pak=
-X-Gm-Gg: AZFdTZf2CA2t/HLPqwcovTjAplOfF3YxS4/UpEbaO5TznWP75glQ8M8FBRQth1krnD7
-	Jy9vjkIlc/mzMnF7R4zV03HtuR9/ElxPYC3eYEYYfDbPw5LG7J5K6cx8W8j+YeULKE7Mgb2uS5B
-	DDCj1Gr2aPvMNkqWN5s5rkxObh6lPIvxd0g3l7i7luTCqPvzAYr4JLTxFRQeBNqgJAvejPonApM
-	bj1wfBWY+KehZzMzCmxt4hSqifpXMVzvBJTF+BN5omybdogAoFQYlitsQBSfD6e+CvpsMQFdzp1
-	XgDfjEHz99n8kyC/UzpQbKrgTe8NPx0bFnqcpZuDF6do4rkErJvigltfA+zDvtCUR+PQdQ5gY38
-	AVeAbztmIWVY4pXWwm8nIv4v/7Pa1k80=
-X-Received: by 2002:a17:90b:2e8c:b0:3b3:b373:6a6a with SMTP id
- 98e67ed59e1d1-3b41c9e45c3mr37601561a91.28.1796116390618; Tue, 01 Dec 2026
- 01:13:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=aJE9bvK8
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 9B01553403FE;
+	Tue, 01 Dec 2026 10:57:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796119067;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=iH5oAxT21MSj8si1DOEpqsQN7bc6DUs29qwyd2FkYBY=;
+	b=aJE9bvK8EofNdzcAmEodJz21v015XYnOUv+Pjh/6ybdHrnPoh96j8IlSJrPznuftJVZI8m
+	hyWZd0XtH75Qu00R0R230OO9W3PKY5Bnl0AQ6SaI2WjNL/K28UUMi272EVxzRHhgCvNqGO
+	p7VD1MqLsVn7tQj8h8kDWoTxVFYnEp0=
+Message-ID: <fc9d0000-5a7f-4b1e-8ec9-3cefd185350f@ixit.cz>
+Date: Tue, 1 Dec 2026 10:57:47 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,48 +60,136 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129100353.3055950-1-naranjo.manuel@gmail.com>
- <aw1NUZlvl3cQdsfJ@hovoldconsulting.com> <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
- <aw6O0uxqk6jC4TK4@hovoldconsulting.com>
-In-Reply-To: <aw6O0uxqk6jC4TK4@hovoldconsulting.com>
-From: Manuel <naranjo.manuel@gmail.com>
-Date: Tue, 1 Dec 2026 10:12:33 +0100
-X-Gm-Features: Aa3M54qumt-EW1WNVZXqsS8nU0p-Apxq9Wq_P7lSaQh43XEktWOM_bcYVpvgeok
-Message-ID: <CAE+Q+ymwXKYNUF+=Ca5wLmzuP3morC1y0scrpGY2CRgZmnuQFg@mail.gmail.com>
-Subject: Re: [PATCH 0/2] Remove obsolete AIRcable USB serial driver
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, linux-usb@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, linux-mips@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998
+ haptics driver
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+ <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+ <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
+ 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
+ lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
+ 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
+ dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
+ F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
+ NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
+ 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
+ AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
+ k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
+ ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
+ AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
+ AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
+ afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
+ loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
+ jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
+ ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
+ VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
+ W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
+ zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
+ QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
+ UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
+ zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
+ 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
+ IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
+ jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
+ FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
+ aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
+ NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
+ AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
+ hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
+ rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
+ qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
+ 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
+ 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
+ 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
+ NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
+ GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
+ yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
+ zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
+ fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
+ ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
+In-Reply-To: <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Alright up to you. We can ignore the entire list of changes then
+On 01/12/2026 05:48, Dmitry Torokhov wrote:
+> Hi David,
+> 
+> On Mon, Nov 30, 2026 at 01:13:50AM +0100, David Heidelberg wrote:
+>> Add a driver for the haptics module in the Qualcomm PMI8998 PMIC, based
+>> on the downstream qpnp-haptics driver and using the input force-feedback
+>> framework.
+>>
+>> Both linear resonant actuators (LRA) and eccentric rotating mass (ERM)
+>> motors are supported in direct and 8-sample buffer play modes.
+>> FF_RUMBLE, FF_CONSTANT, FF_PERIODIC (FF_SINE and FF_CUSTOM) effects and
+>> FF_GAIN master gain are supported, with requested strength scaled
+>> linearly between 116 mV and the board's qcom,vmax-microvolt and timed
+>> effects stopped automatically after replay.length ms. For LRA actuators,
+>> the module's auto-resonance measurement is polled while driving to track
+>> resonance drift within the configured variation bounds; ERM actuators
+>> disable auto-resonance and use the configured sample play rate. Active
+>> braking and short-circuit fault handling (which shuts down the module if
+>> shorts persist) are supported. Audio and PWM waveform sources, overdrive
+>> and multi-set waveforms are not implemented.
+>>
+>> PMI8941, PMI8994 and PMI8996 carry a similar block; they can be added
+>> once tested.
+>>
+>> Based on work of Casey Connolly.
+>>
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+> 
+> Thank you for the driver. Please also mention PM660 in the commit
+> description since the driver adds support for qcom,pm660-haptics.
+> 
+> The biggest issue here is that the driver grew to over 2000 lines mostly
+> because it uses input_ff_create() and implements its own asynchronous FF
+> scheduler (effect array, request queue, spinlock, and multiple work
+> items). Since this hardware has no autonomous effect memory or replay
+> timer, please switch to input_ff_create_memless() like the other
+> vibrator drivers in drivers/input/misc/. That gives proper handling of
+> replay.delay, repeat counts, FF_GAIN, envelopes, and effect combining,
+> avoids hand-rolling partial FF_SINE and FF_CONSTANT support, and drops
+> the custom queue and work races (including the work()/erase() race
+> Sashiko pointed out).
 
-Manuel
+Hi Dmitry.
 
------------------------------
-Naranjo, Manuel Francisco
+What about our waveform buffer the HW has, I wouldn't be able to utilize it with 
+ff-memless, if I'm correct. While I currently dislike the extra complexity, the 
+problem why I went with this approach was mostly because ff-memless couldn't do 
+much.
 
+> 
+> As a heads up, I am looking into reworking the FF core and ff-memless to
+> better handle suspend, resume, and "slow" (sleepable) memoryless
+> devices. There is no need to wait on that work, though: a slim driver
+> built on the existing input_ff_create_memless() with a single
+> work_struct will be straightforward to adapt once those changes land.
 
+If I go for the memless, are there planned at least some changes to, f.e. use 
+the waveform buffers, e.g. opposite of memless?
 
-On Tue, Dec 1, 2026 at 10:09=E2=80=AFAM Johan Hovold <johan@kernel.org> wro=
-te:
->
-> On Mon, Nov 30, 2026 at 11:44:21AM +0100, Manuel wrote:
->
-> > Because I was part of the company back then and it wasn't a sales succe=
-ss,
-> > it was used pretty much by us and a few other people who were not reall=
-y
-> > Linux people.
-> >
-> > I'm fine with it staying in the kernel as long as it doesn't create any
-> > maintenance work for you.
->
-> Ok, thanks for the details. I think we can keep it for now, but it's
-> good to know this in case anything changes.
->
-> Johan
+Thank you
+David
+
+P.S. I won't mind if you use your own wording instead of LLM replies, as I 
+remember these were historically just fine.
+
+[...]

@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.205.69.214
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135089;
-	b=fiiLzNa0M7MHueszLD7uyrDDRcbmJhUI9K5oZrEjfeG/+CXRgOQFzyWByCmnuEhYmIXP
-	 ac8SHgo3eN2dh/Y4Wx1X++74ORgtY94yd2P8PeNp04E2qLNgQNslHZIF6CmFiBoNwa/Yt
-	 4d7SUkByFu9SwzClQ0wMYHC7i9CXnz1IJAx5/0mVxxzt16R1TZXvs5SZa5W4e/iapMBR3
-	 vbpJSnzqweH9Nm6E73YtEzo76RcURqE/Xl87qstEX28cd6bWp0Szm1tvDwIcQefFqVVIg
-	 244uUNPlBwhuiGRgoLYeyqtHBX8CkcNDWxMl4Cf53/1I7Px1GNxHvue2hWw4c7P7Tvg==
+	t=1796135206;
+	b=OQnwUTOa4kJNcHU0IDyq2++HAJEMj2g7iZaUoretbplj6PZTqauYXEsc3mc/w2CB7sm2
+	 GSJY8rO03cuJJ+R4MQvArwkg0S1V5p8WF/8EVX6tGLMC9du7+s+mJZgcl+I8VM9uiDhB7
+	 DKIgNNZWGC8J/ScuzBaAIF/j4nfYnFiTvTaCg+NETW4b4XFbz0blxN8pHJ3lt4ZhThvC9
+	 lnleft9n1oO17v4mLisVipVHAxEJe29ELfzK1OibsdfL1Zv9NyJm2ZAj/2eBvtcAsmzQB
+	 TLv6JcThv3WxIvt8XAiq4XOVStOeEOu3A8tBJYYVkd6tQ54Xbsfcnuk/eqYs2qCIlSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135089;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Feedback-ID;
-	bh=Fmhs67AgYKc/fFMnj6kd+kbdrlv7yvvkyA9CKHT4PPs=;
-	b=5OVhnpaIksqh96ZqBCibOQas35aOIntsrp9p9O3ZBJxw9+6TeDMBLW//xWSfRHtQFMBW
-	 xzuQjxsQbfEtOYL1pFX9ORpiBh93IjOw32543NgIVXupd2SC4C/X0ojbtjUj85S3bH0ZI
-	 fzFB+1e9+Yk1qTCZ98hgBSa9MxGycZpUbCH0ClBkoooJoGp532qwvMsFlA44gN3TpjNOI
-	 4O0pa3I/nhB4JMqEZc69DPV9Y3tdPp0VbxesB1PFjBApPQVeCrEfb0lGEXx0soNgYkdmp
-	 tnW+ZTjt/VSAY8Q6tLbLWzLNl1J9z1HgrgJQmOyZeg0uaLDZ1o36maWZQMbOAGmcZAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135206;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=RS+I4XRrxQKslE2lSMf0pw50i749qhTc+vU81xmkzeQ=;
+	b=ngszirtoXCw8nVXiZrDECzpuM9MLR7eSeZorA9PuM6yb/+RMd/a9tI7aBvEmBM5WLstF
+	 +jCLMVFBvOG6h7p50AenhUCXY4HVyzD2nObObDN8A1Be/MSKOoYyfYao/LwBxEd4q02Y5
+	 dAjbpKVPJprxkndv7ITfMg8b9WbKBSkJOQrJnCHeLcWmGXYFTGYOpu0nZLfw4yqPgfF4u
+	 n/Xi4y5Vb24dpeU5n9CVU1NdVemLejYgfPnZSMoVSdgRAr+UpTcRCRnLLtFEyioa/NjVQ
+	 fh3Ks/wkTfarlvvDhAySmDguM2b5dEZUmn1fHkJ/5svnlTcXsgeUwNh0KDBiuzi6XTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nekopon.pl;
-	spf=pass smtp.mailfrom=nekopon.pl;
-	dkim=pass header.d=nekopon.pl header.i=@nekopon.pl header.a=rsa-sha256 header.s=s1 header.b=d9uE5M4q;
-	arc=none smtp.remote-ip=185.205.69.214
-Received: from mail.w14.tutanota.de (mail.w14.tutanota.de [185.205.69.214])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAz7FFiH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD6D606A32A
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 14:24:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD6D606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nekopon.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nekopon.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79FC606A31A;
+	Tue,  1 Dec 2026 14:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nekopon.pl header.i=@nekopon.pl header.a=rsa-sha256 header.s=s1 header.b=d9uE5M4q
-Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
-	by mail.w14.tutanota.de (Postfix) with ESMTP id AC5551B4DAC77
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 15:24:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796135086;
-	s=s1; d=nekopon.pl;
-	h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Cc:Date:Date:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:Sender:Feedback-ID;
-	bh=Fmhs67AgYKc/fFMnj6kd+kbdrlv7yvvkyA9CKHT4PPs=;
-	b=d9uE5M4qVg53Wb92LNVu45UtPxst70ioxU3ruQvBVRR79Uq+psXQdne82DZhuRJP
-	Ec6Bg9YJUcrtlC3o+d0EzzGO6cvnbfoXCcsO/Iv/LkloD5V6StU6UDlo8PgkidGXPdi
-	dSzPsLBLzwMARAToa4Pze0sIXbr8IkaBSFPIBm5ncVBaKpLRATAT5lH8gWnwxp1ZnvI
-	kGlX+YJt2oe/xVvMakp8zotRo8lsduu22BR21Pr8N7gIuUzIVefnKJrH8CGhZ45EL1c
-	6crbpJGHYahGFwkc2WN/+iUUEE/zNMz/dVh/aa7S90J/tbDuNHhA07fisZZKMVZ52O1
-	pZr/gFkMLw==
-Date: Tue, 1 Dec 2026 15:24:46 +0100 (CET)
-From: Natalia Laskowska <nat@nekopon.pl>
-To: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>
-Cc: Nikolas Koesling <nikolas@koesling.info>, Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Message-ID: <P7lzaZL--F-9@nekopon.pl>
-Subject: [PATCH] HID: pulsar: add ATK A9 Mini+ and Compx 8K dongle support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAz7FFiH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA51E1F000C1;
+	Tue,  1 Dec 2026 14:26:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796135205;
+	bh=RS+I4XRrxQKslE2lSMf0pw50i749qhTc+vU81xmkzeQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=iAz7FFiHiYQJKsgSdEvo1usO+4KM/HU8HLaRUXsUqeMP2tspJC2GZ0xEilNR+mOOs
+	 npAmHPH2/GJ4NLwfl5aivTkkv+m8v7ISjRdUiVM8DpyUxf5ZSEg1ut65e940wmmbbM
+	 NcGeQP8UefvU1ehOxjahOhmHukJk/2cbyaY+0IF4xmrTOWggMfhOlSqppR/scbuabx
+	 ZRlTjfai53EbqdYCWxmtkt4QIQUIQJ/joCS1d+EjvWt+qQyHJm1WejPYaeNS/NE2RZ
+	 ivxvv+oVHh/ffiy3kiOqK8mr7TuqUbNnUUrEkUfnjr1b5Alqx69pwKdI0RO74rYktB
+	 FHT2xzTfE5rpg==
+From: Benjamin Tissoires <bentiss@kernel.org>
+To: linux-input@vger.kernel.org, jikos@kernel.org, 
+ Archie Pusaka <apusaka@google.com>
+Cc: lains@riseup.net, hadess@hadess.net, linux-kernel@vger.kernel.org
+In-Reply-To: <20261027061258.3900768-1-apusaka@google.com>
+References: <20261027061258.3900768-1-apusaka@google.com>
+Subject: Re: [PATCH] HID: logitech-hidpp: connect Bluetooth devices before
+ HID++ handshake
+Message-Id: <179613520043.328104.10914032548380142157.b4-ty@b4>
+Date: Tue, 01 Dec 2026 15:26:40 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -63,98 +59,26 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Feedback-ID: 01132552ba4ad6eef97e3999a4071ddbf87f7bbde2dd5925a6b10ad749dd1f619c18d90bafc86f56123395ac2addfb95aa:018c36acb2cf269ff1fa89517846328c7295cc775c61f42897802065297e4e35aa1d02f5faeab1e59892f530a9d111cc87:tutamail
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796135204; l=422;
+ i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
+ bh=K9IHYE9k6rkjBZlQm3y9tAiU71QKRyz626XcgOfoGa0=;
+ b=bnhcmSYzRUwgRkqvNj2cKGf91w883oaC07zxOqNk3tak0dAFP/FE2hDSZkvBqYQwdUOTDDeZu
+ +z7BqiFNhm+AXbbvWHJA8jWpT5k1AW93MiPMexwJU7eOZK69g+oNzNR
+X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
+ pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
 
-Add the ATK A9 Mini+ (373b:128e) and the Compx 8K wireless dongle
-(373b:1278) to the device table, using the ATK device type already
-handled for the VXE R1 SE+ dongle (373b:1085). Both IDs share the
-0x373b VID, which hid-ids.h already names after each brand for the
-shared 0x3554 VID, so the dongle gets its own USB_VENDOR_ID_COMPX.
+On Tue, 27 Oct 2026 06:12:58 +0000, Archie Pusaka wrote:
+> HID: logitech-hidpp: connect Bluetooth devices before HID++ handshake
 
-Both devices are protocol compatible with TYPE_ATK: the vendor interface
-exposes report id 0x08 as a 16-byte input and a 16-byte output report on
-usage page 0xff02, so they pass the report layout checks in
-pulsar_probe() unchanged. The command framing matches as well: a 17-byte
-request with report id 0x08 and the 0x04 battery query, checksummed so
-that the first 16 bytes sum to 0x4d, and a reply that carries the level
-in byte 6, the charging flag in byte 7 and the voltage in big-endian
-bytes 8-9.
+Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/logitech), thanks!
 
-Tested with an A9 Mini+ over both its wired connection and the 8K
-dongle: battery, charging state and voltage are reported correctly, and
-the charging flag follows the cable.
+[1/1] HID: logitech-hidpp: connect Bluetooth devices before HID++ handshake
+      https://git.kernel.org/hid/hid/c/9224fec32ad6
 
-Signed-off-by: Natalia Laskowska <nat@nekopon.pl>
-Tested-by: Natalia Laskowska <nat@nekopon.pl>
----
- drivers/hid/Kconfig      | 3 ++-
- drivers/hid/hid-ids.h    | 4 ++++
- drivers/hid/hid-pulsar.c | 7 +++++++
- 3 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index d17d960ab..f1628ac48 100644
---- a/drivers/hid/Kconfig
-+++ b/drivers/hid/Kconfig
-@@ -1391,7 +1391,8 @@ config HID_PULSAR
- 	  Provides battery level, voltage, and charging status
- 	  monitoring via the power supply framework.
- 
--	  Additional supported devices: Kysona M600, ATK VXE R1 SE+
-+	  Additional supported devices: Kysona M600, ATK VXE R1 SE+,
-+	  ATK A9 Mini+, Compx 8K wireless dongle
- 
- config HID_WACOM
- 	tristate "Wacom Intuos/Graphire tablet support (USB)"
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index c40d81841..8f2c1fbb6 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -265,6 +265,7 @@
- 
- #define USB_VENDOR_ID_ATK_ALT		0x373B
- #define USB_DEVICE_ID_ATK_VXE_R1_SE_DONGLE	0x1085
-+#define USB_DEVICE_ID_ATK_A9_MINI_WIRED	0x128e
- 
- #define USB_VENDOR_ID_AUREAL		0x0755
- #define USB_DEVICE_ID_AUREAL_W01RN	0x2626
-@@ -370,6 +371,9 @@
- #define USB_DEVICE_ID_CODEMERCS_IOW_FIRST	0x1500
- #define USB_DEVICE_ID_CODEMERCS_IOW_LAST	0x15ff
- 
-+#define USB_VENDOR_ID_COMPX		0x373b
-+#define USB_DEVICE_ID_COMPX_8K_DONGLE	0x1278
-+
- #define USB_VENDOR_ID_COOLER_MASTER	0x2516
- #define USB_DEVICE_ID_COOLER_MASTER_MICE_DONGLE	0x01b7
- 
-diff --git a/drivers/hid/hid-pulsar.c b/drivers/hid/hid-pulsar.c
-index a1f0dcda9..d5814a394 100644
---- a/drivers/hid/hid-pulsar.c
-+++ b/drivers/hid/hid-pulsar.c
-@@ -12,6 +12,9 @@
-  *		-M600
-  *	- ATK
-  *		- VXE R1 SE+
-+ *		- A9 Mini+
-+ *	- Compx
-+ *		- 8K wireless dongle
-  *	- VXE
-  *		- Dragonfly R1 Pro
-  *
-@@ -744,6 +747,10 @@ static const struct hid_device_id pulsar_table[] = {
- 	  .driver_data = TYPE_ATK },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATK_ALT, USB_DEVICE_ID_ATK_VXE_R1_SE_DONGLE),
- 	  .driver_data = TYPE_ATK },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_ATK_ALT, USB_DEVICE_ID_ATK_A9_MINI_WIRED),
-+	  .driver_data = TYPE_ATK },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_COMPX, USB_DEVICE_ID_COMPX_8K_DONGLE),
-+	  .driver_data = TYPE_ATK },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_VXE, USB_DEVICE_ID_VXE_DRAGONFLY_R1_PRO_DONGLE),
- 	  .driver_data = TYPE_VXE },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_VXE, USB_DEVICE_ID_VXE_DRAGONFLY_R1_PRO_WIRED),
+Cheers,
 -- 
-2.56.1
+Benjamin Tissoires <bentiss@kernel.org>
 

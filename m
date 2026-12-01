@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097146;
-	b=fnk9kMgcKFZ50F6uETc7Ljq/rX8mO6FJeOGKCXLhv0uuS2gHzuK418lcS27CY4UF3bWT
-	 whrnDqv8Fk4RVFapmU9i7p1lQQnoIr3KpKXoVartniQ4xZgC+gWP/gfbnkvO4PeqCbpl8
-	 FV58SjctVSTXCqFPUhlr8doxlcTRHPvXmcYRLEA5c4+uu8qMOKViCLr0GpCtr/XR6nwVP
-	 bmK4FPY2OWzxo+haZOsUtBr+XrpG0NvWKZcgEXrwScTr23P1f/kg1YtyZK+UxiyZSS0uo
-	 9y0xumnTV29bae0l2DnwTSYiMp2vKVIarToQl7vVJJgO/iWJbozdeFHNmjs1p5Ej8qw==
+	t=1796097483;
+	b=om91LNdLu3mXBTuY0WU2ykOs7HZgmVYicEOVaIKV0GaYy9vurqlA1aENChlt7Fll3kB0
+	 t9xWVfQ5h2kJIweSmSzU/pb/YhojIhLwxCFUXRXocOmYNlLtuDpDCJekDbjCU03hUnZ82
+	 abjSFGBpiJ5aQL6ArCPxev+Zlu9XuNEFfOrGlsUBsXjafMyUlfTteXI2riopY1EUwsLGJ
+	 vcpu0GmZUohHK9dmlEPadZp8grFCrRPd9yKACKMlV47L0agIoMeiAL4mm5UhyiLmaXXg2
+	 dajd1ItKP2J1rNJJ2UfV3p7Fn8UuztQxqsMY318qyLD+Dny3Do0Ztc54yVvXkvyWE9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097146;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YMmVTXt2Wt7+wXufdTR0798OrbpKvGW4vgqFzG7gsew=;
-	b=segeghX1UAjsol4crt02Ysk5keXDejQ/Lo3KWZyNdCOVRm6Z3db9OP0BWmyGlp9fMLew
-	 ImCRKphbcFEtFuVSIVH752vVGRJbEyBXfhoqgAk41Vsrxlgm/CuNMdzuJv77IYpkuIQ/X
-	 T+8k/NfLSFvOz7C1xekVsvqD/9cEAfQOi+js/WxVZ3sIBV+hllqzkC3Q8Vb9+a6uqE4jW
-	 f0RNdaVRDy4VTpA5H8hwB96z/rx7m70zo+pHv1Taiy2dae9KeiKZhkdfMt36Vgl6elWiv
-	 mFFYq08MztNQv+gKF1u2mM4O5KcxpcXd5dEZrNQ1EV7zxn/wU8QCyenl1T4uXc8E4yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796097483;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=m02ndyUF5blpiBaKxjOs0cmwRFR8Z1yBPBZTtJ8CRRY=;
+	b=lAkcTWjRXQjAtQ6XPCQDdWWMrgjh0vxyzMt4CbFtw2qdOJaTkq/+f2w3ZdNgKRXltyqz
+	 /YVTu45nQEn/YUSnCk9ed3LPozSzSHATtDdUNQ+I21VS58lrr0SkHKKgdd8SOnELwZ+oT
+	 my22nHNuCsVnTqrSHB1cgtKdza/CGcJ6AA9/p77cSHnSCd3zV9EMRkF62AK0aHG0pVXMY
+	 FPhft8vOblAnx20S6uAX6AvzF4sWhaGhfz+xX96Eg7jgInPlgAr1T66srrsmMlApDmR+Q
+	 EwYzJFf4tVky/YXi+bam6QHDhiDNvkmq61FnNnRBDnk4s6XhNptx2EH3THbJncfmNMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="A/pR3Epa";
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C36C606A31A;
-	Tue,  1 Dec 2026 03:52:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C36C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD74TTOM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76E4606A31A;
+	Tue,  1 Dec 2026 03:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=A/pR3Epa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=A/pR3Epaddhf+CoK+fxfNYNKOA+k0qbgtABzB8WM4cuV2gnKJPm4C8MkGTukABi4suvBv2jwTtfc4
-	 6MTbBrQCtD7ZB8N7044AdOWwEip9gvtGjNOW4e2zYxhOlbrwPwJwH8XyHjDaS7Hdl895Rr3nPV6x3g
-	 4N2C570yeVnFqgvw=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b0e446fbb6-4e469;
-	Tue, 01 Dec 2026 11:52:15 +0800 (CST)
-X-RM-TRANSID:2ee66b0e446fbb6-4e469
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b0e446dc53-12e3a;
-	Tue, 01 Dec 2026 11:52:15 +0800 (CST)
-X-RM-TRANSID:2ee36b0e446dc53-12e3a
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] Input: ili210x - widen the firmware address types
-Date: Tue,  1 Dec 2026 11:52:12 +0800
-Message-ID: <20261201035212.105-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD74TTOM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAD6D1F00893;
+	Tue,  1 Dec 2026 03:58:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796097483;
+	bh=m02ndyUF5blpiBaKxjOs0cmwRFR8Z1yBPBZTtJ8CRRY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DD74TTOMuyDFMETYPA/irSpqN2MtanHAX7Vm95cWmnOHkfFuofkTS9IReIYmsmhg8
+	 h6Gr5AaB+lBRls8XnG+0HvVTUa/akWNqJvMydRFI/2/4FO2bbtjdpQ3zzC2Wc6zzno
+	 tooPOXCOWj4BAX5Nvu5dL861M3ys3jH+krN0mgpkssS4WJuGm0ppDuqJUmwG14+Lgk
+	 zf/akWFY1dB0OOwKM9XkyXlJpFE4hZ/dTLSDDAuaS5xMbNDqxobHuvSr2vWnejiuAw
+	 aXnJkapOU29zL3KEb22PRaIQ2A8n5w9BVDxH1XhS9BF132Uhlb1LGMdGesJdeGj3VW
+	 j6Yk1nvOh+Mnw==
+Message-ID: <cb2c3f10-6073-4b3b-99d6-fe6118695dcd@kernel.org>
+Date: Tue, 1 Dec 2026 04:57:58 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -67,105 +51,87 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: wyibo6109@gmail.com, linux-input@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261128081835.366128-1-wyibo6109@gmail.com>
+ <20261128081835.366128-2-wyibo6109@gmail.com>
+ <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
+ <aw3Wy0B5m1J0Fje7@google.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <aw3Wy0B5m1J0Fje7@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The firmware write command carries a 3-byte address, but the address
-variables are all u16, so an address of 0x10000 is truncated to 0.  The
-firmware blob validation explicitly allows the last block to end at
-SZ_64K, so df_end can reach 0x10000 and the dataflash area is then never
-written.
+On 30/11/2026 21:05, Dmitry Torokhov wrote:
+> On Sun, Nov 29, 2026 at 11:57:37AM +0100, Krzysztof Kozlowski wrote:
+>>> +      Names the tablet project the pogo port belongs to, which pins the
+>>> +      keyboard generation and the protocol extensions the host may
+>>> +      use: caihong (sm8650 era) supports neither the wake notification
+>>> +      nor a backlight, erhai (sm8750 era) adds the wake notification,
+>>> +      iceland (sm8850 era) adds the keyboard backlight.
+>>> +    enum:
+>>> +      - oneplus,caihong-pogo-keyboard
+>>> +      - oneplus,erhai-pogo-keyboard
+>>> +      - oneplus,iceland-pogo-keyboard
+>>> +
+>>> +  power-gpios:
+>>> +    description:
+>>> +      GPIO enabling the keyboard supply, held high while attached.
+>>
+>> powerdown-gpios, I guess
+> 
+> Should it be a supply instead of GPIO? And then use "regulator-gpio".
 
-Widen end, start, fw_addr, ac_end and df_end to u32, from the ihex parser
-down to ili210x_firmware_update(), so that the full 3-byte address range
-reaches the command.  Use put_unaligned_be24() for the address and for
-the CRC instead of the open-coded byte shifts; the CRC is 16 bit, so its
-upper byte is the constant zero.
+Indeed, wording is quite confusing. I assumed this is some internal
+XPWRDN pin, but supply suggests, well, supply.
 
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/all/202112071130.VjoibOrG-lkp@intel.com/
-Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update support")
----
-v2:
-- widen the addresses in ili210x_firmware_update() as well.
-- use put_unaligned_be24() instead of the shift and mask expressions.
-- keep the Reported-by and Closes tags of the smatch report, supersede
-  the earlier submission that only added casts.
-
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
- drivers/input/touchscreen/ili210x.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/input/touchscreen/ili210x.c b/drivers/input/touchscreen/ili210x.c
-index 03e4451d6..6ff41c790 100644
---- a/drivers/input/touchscreen/ili210x.c
-+++ b/drivers/input/touchscreen/ili210x.c
-@@ -595,7 +595,7 @@ static ssize_t ili210x_calibrate(struct device *dev,
- static DEVICE_ATTR(calibrate, S_IWUSR, NULL, ili210x_calibrate);
- 
- static const u8 *ili251x_firmware_to_buffer(const struct firmware *fw,
--					    u16 *ac_end, u16 *df_end)
-+					    u32 *ac_end, u32 *df_end)
- {
- 	const struct ihex_binrec *rec;
- 	u32 fw_addr, fw_last_addr = 0;
-@@ -696,14 +696,14 @@ static int ili251x_firmware_busy(struct i2c_client *client)
- }
- 
- static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
--					u16 start, u16 end, u8 dataflash)
-+					u32 start, u32 end, u8 dataflash)
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct ili210x *priv = i2c_get_clientdata(client);
- 	u8 cmd_crc = REG_READ_DATA_CRC;
- 	u8 crcrb[4] = { 0 };
- 	u8 fw_data[33];
--	u16 fw_addr;
-+	u32 fw_addr;
- 	int error;
- 
- 	/*
-@@ -716,10 +716,11 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
- 	/* Unlock write to either AC (application) or DF (dataflash) area */
- 	u8 cmd_wr[10] = {
- 		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
--		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
--		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
- 	};
- 
-+	put_unaligned_be24(end, &cmd_wr[4]);
-+	put_unaligned_be24(crc, &cmd_wr[7]);
-+
- 	error = i2c_master_send(client, cmd_wr, sizeof(cmd_wr));
- 	if (error != sizeof(cmd_wr))
- 		return -EINVAL;
-@@ -781,7 +782,7 @@ static void ili210x_hardware_reset(struct gpio_desc *reset_gpio)
- }
- 
- static int ili210x_do_firmware_update(struct ili210x *priv,
--				      const u8 *fwbuf, u16 ac_end, u16 df_end)
-+				      const u8 *fwbuf, u32 ac_end, u32 df_end)
- {
- 	struct i2c_client *client = priv->client;
- 	struct device *dev = &client->dev;
-@@ -842,7 +843,7 @@ static int ili210x_do_firmware_update(struct ili210x *priv,
- }
- 
- static ssize_t ili210x_firmware_update(struct device *dev, const u8 *fwbuf,
--				       u16 ac_end, u16 df_end)
-+				       u32 ac_end, u32 df_end)
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct ili210x *priv = i2c_get_clientdata(client);
-@@ -868,7 +869,7 @@ static ssize_t ili210x_firmware_update_store(struct device *dev,
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	const char *fwname = ILI251X_FW_FILENAME;
--	u16 ac_end, df_end;
-+	u32 ac_end, df_end;
- 	int error;
- 
- 	const struct firmware *fw __free(firmware) = NULL;
-
-
+Best regards,
+Krzysztof

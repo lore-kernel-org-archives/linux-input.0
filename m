@@ -1,102 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.81
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796154975;
-	b=HbuFmW+XwWs0GxdphAOr956QwVgEIjgh7N96sQjZ/UpuheBGJHX6M0SkNNZvT0Yzk4sz
-	 7HpaiNx9mWcUn4BFXUU3/nNUfF+MkuAiZZXd+Zu+/1HqP9d7ApbR/KQ88OqbIANgqM2O/
-	 W+CDF4vy+o965v1al6g73Q+u9+VuB6f/+e/Pf4ykrc9AYRfpysfsiili54DWbj8guybKE
-	 pFFYwYN5p/l7cCDRFeOk2lD26sgyJ3H2dROfU3Kdxh9bQ7BzP5MezVWZAqGetl/fehpqw
-	 20FgvBTIng01fhYPP5xy9dHYs8uUO2IYrAqlBFCzSVgqPcSPk3rGX/x/sHPOAfgf5ZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154975;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=06aU013Lr2bq+tTk7qBQdg7tM/w2oRx+gmo1dupfU1U=;
-	b=E6uBgSOX58DK6v7sBY7lfJRaNUV7tc2BoJPc+T9F+tKPprInvyjDLjnYnTU0yiwt8AG1
-	 jVFYrrQI4siGn8XHDyGtDS2rBAra3tv9xgapJV3o0upQlP4g4jIrjv57NtiQiaokAvKE2
-	 +NyApym1R5MGCq6AOkoD0kA0YXPxUGOfnzjazb5tSIAJA/iLwRteEFTZY70necCdZXhCd
-	 RKzJE6Et3X+NQ/QJmv7mZn83ORc5Q+hmpq32Gmn2BLCoRv+GwWQvXITmpBI9kG4GGDJeF
-	 69IHXvC4qO7x0xkbGGibVwOHvFjv2+o1i2rD0Y2TQJV/xaOMlBS4av3RYyk4Z06JOyA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ommer.net;
-	spf=fail smtp.mailfrom=ommer.net;
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Cy2wcsiX;
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=iHWIozNM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.81
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796155698;
+	b=TTf20XL9KHzOApj02Zj8YSkU3JbxHoAaC5UGkxSQT8zj6oZSYLyXO1y1T5A6TWPF0C+J
+	 OEdaPr8m3264oyWq7AKq4bpBxc7UIsff+VKsoka4HGeuIcz6thwakh6tWdmQqo6Vy3pwm
+	 Pre39k/2rM5dx4ujVzAYx3FnqM9rORK/PPRJ2e1EV5714XWGvTr3rq7vFvcArrBGgZ4Xj
+	 7Y4W9Zhl6shV8rlZKPf2jybphItNNGrNGcnY1EdpLDm+ifQUA8O9Nj+zJErEOvgoNLl85
+	 JdmMNGcM1GqbKUGlc/ypy6/VoJ5Udb7JP8wEpX8qWBFtGAKUb1w4OFGdN4dfqTWdjWA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155698;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=XW6dFFtNC/PqD67EI97Tc7PQasCTiKt1noYq89LCmpo=;
+	b=hSvxscr6W+j/zndWMb4Aa/NNtH/L6mELI+JBtPkPvsawKbRdUh5ql+Xex7OJAXQjXXkY
+	 NcRe3E7nXM/0NlaR947d2isBaPRmUU2iODuMgKABeTcBnbxMy4kFWBTtgsuE5CQ+KrPI/
+	 KULLLGj/jjBy0yoNdJTAJyo2ia3EzygjU3OtOiP83B1Zy/YxfMNDKiyt+HyD/8SxhAr9v
+	 6m5xRy/8rVzeUEgyq73cAX8koBOaQehfbWus4n3KqV+MrQK9NxFPuXJ5T4aVwR2ArOO2Z
+	 BH/guh/SY+blNeV50np0C/8voDQUVJwaNHn6iavgpAaCqkPaoXnen/uKE1/pI27wsGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="FRaBr/gJ";
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45199606A33A;
-	Tue,  1 Dec 2026 19:56:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45199606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ommer.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=ommer.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ABA606A329;
+	Tue,  1 Dec 2026 20:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76ABA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Cy2wcsiX;
-	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=iHWIozNM
-ARC-Seal: i=1; a=rsa-sha256; t=1796154972; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=qSaPayVFzCVYYkE3Kon45tEPzrdwgKriRhAIAJSCL+NK1PMf1NK9TCclEHav//mJpo
-    WvTHsrWrbrlaOK5oO35WycJPbD3BFvTko5LTAO9SN3AvFSHWn4nWwuqmE52EbqtQButV
-    daF2Yxp3NoiiqSgT3HPkib5+LhhHMxVOQPGfMh549fuCo1L/6P66kqZtJIuWA3rV8NrS
-    8PQ9Zy7Ck10UDAaBhB+8NbzW2z1CgSP/dr8ZaGi4dH32e15ZBmBV/U/iJulBEfmymOLN
-    SsmchKabKPMdUGaouUga3lFMQDfU62PtaI1ZRG4RPLhixpPC4r3BUiGwWXXFUnUO4qoU
-    zYEg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796154972;
-    s=strato-dkim-0002; d=strato.com;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=06aU013Lr2bq+tTk7qBQdg7tM/w2oRx+gmo1dupfU1U=;
-    b=HdA3OSGZZLzRNQii2M9Tnzq8t8IXG7YzOSIV9oX4a1AbCJ9Gbp06cZFQpXZSp1Qa2I
-    hWKyqLyGb6nN6+ErnAju5vGaBT4XpX0IsZ1bKoBOImoRKjA9jTaOIGQ1p039oc9IBn+u
-    733ToTJfh7WghW5HADxiU/haE+girCxWJFC1ET9HVtdHOPRwYD6XVp3ak2kLE+zZYUSY
-    u2WBvoYj2NIZYei/LPITbkCqw0amtfUrffuO1tpuiiddoay+wJ4gU2fk2Jepvy79Ovjw
-    FdgpD3BxC8PNZzxkrjqA+wk3mi3yENpbY+amHERoLqMt/lTbIeggv6arj4Cb/pDvKPog
-    /VaQ==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796154972;
-    s=strato-dkim-0002; d=ommer.net;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=06aU013Lr2bq+tTk7qBQdg7tM/w2oRx+gmo1dupfU1U=;
-    b=Cy2wcsiXmLmKk9iVMgDF+KIj6nWs0cChrezoNrt7ol60w1SgYsoC7YIMuIorRCAlSf
-    +ImRnugiWC2ARgAX8pUzTI4xB528TSspK8wpj702QBja+Ow5Kv4AC2b1Wgsv4Ulbv9FW
-    x6t60eRp3gFjh9/Wu/Bs55XviuhBl21Iozyssr8e1plhG9Nd872NjcxnjiArQh96w+3C
-    w3r87zvKYlantqbpCCupFQqndF602U6Q8nmFwNNidWkWP6hD/sKaHLnGY0IfgpRlQApo
-    TVuPQCJBg7x4hd4P3t2fWibbXWjCOaoyVVMHatdCUa7ADfHZ11CAA4wtVd/0+kxd2S09
-    YGGg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796154972;
-    s=strato-dkim-0003; d=ommer.net;
-    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
-    From:Subject:Sender;
-    bh=06aU013Lr2bq+tTk7qBQdg7tM/w2oRx+gmo1dupfU1U=;
-    b=iHWIozNMZL9pgyu/1ccjfOuzGwqjmoS50vaCXrhw+cHRqFS5nDTLibGPpBoke56v5t
-    1MTz7AUZyQPbg2YX73CA==
-X-RZG-AUTH: ":JGkKZ0mIdPJLfj3rk5MOrv6kH/tvwFubxUqMvsWOyVXJkOABZnPqvKUss3I8QV9//kfQE5VLxMckDxwqiLux7W/wELqRLQ=="
-Received: from localhost.localdomain
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id n2f42d2B1JuBZmb
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Tue, 1 Dec 2026 20:56:11 +0100 (CET)
-From: Henri Ommer <henri@ommer.net>
-To: dmitry.torokhov@gmail.com,
-	job@noorman.info
-Cc: Frank.Li@nxp.com,
-	linux-input@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Henri Ommer <henri@ommer.net>
-Subject: [PATCH v3 3/3] dt-bindings: touchscreen: trivial-touch: Add hx83102d
-Date: Tue,  1 Dec 2026 20:54:56 +0100
-Message-ID: <20261201195456.12571-4-henri@ommer.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201195456.12571-1-henri@ommer.net>
-References: <20261201195456.12571-1-henri@ommer.net>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FRaBr/gJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796155698; x=1827691698;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=XW6dFFtNC/PqD67EI97Tc7PQasCTiKt1noYq89LCmpo=;
+  b=FRaBr/gJd1xqBBvdbQKBuQH4nWET6aRGS3wmTwJwfSJxfgjfZMBdThI8
+   qS08e285DyDaD6/J0Gvg+PipYdipcAm9/LAtFemIToR+7vrfK4cy9B2GA
+   NjpBTRxi9dX5tol7hYN+BBARdEQPeps18p4Vkm3Tdy7PyS4eQLSDwDCkY
+   2OGadQ27ZnwQGWKVpDxdRg1YKOU2L3os87dadU/KZ7EyIjW3IVj/RRW+Q
+   anYluohynYg2vaXZ3QpzgQu90+3qLuc7ZkLKqucs81i+EqXzul13QjuiE
+   I4o9faLnrv8zDRHCvRsqhSb2B3gRfsyn6OIT+vsGKTyMJUa0Xxbcx7zmH
+   w==;
+X-CSE-ConnectionGUID: eKIWeKEpQrCB2NIf/787bg==
+X-CSE-MsgGUID: 7i2nQQo0Q+WHZPF/gjxRLg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5070116"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5070116"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:08:17 -0800
+X-CSE-ConnectionGUID: OpZo6q+/ThCInIllksTLaA==
+X-CSE-MsgGUID: PE1YyxUvQ4mu92BYlHkGvg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13826003"
+Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.178]) ([10.124.221.178])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:08:16 -0800
+Message-ID: <a2d83bbf62345f1b7ff08419962821bd7c84304c.camel@linux.intel.com>
+Subject: Re: iio: hid-sensor-trigger: unclamped
+ msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony
+ 04F2:B872 secondary proximity sensor
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: Shan Rizvi <shan@rizvi.nu>, Jonathan Cameron <jic23@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
+Date: Tue, 01 Dec 2026 12:08:15 -0800
+In-Reply-To: <179615474253.3247684.5807786149742177755@rizvi.nu>
+References: <179591783777.39.15448655394533903125@rizvi.nu>
+	 <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com>
+	 <179597320466.39.13133294134105261462@rizvi.nu>
+	 <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com>
+	 <179597990855.41.2142056846322501706@rizvi.nu>
+	 <62dfb2d336378b0df89799e6c944ba4728a2b37c.camel@linux.intel.com>
+	 <179606075544.1070896.11410129502695294348@rizvi.nu>
+	 <4c44d7f40b820dd1cb78b77d46747d291a4fc5de.camel@linux.intel.com>
+	 <179615474253.3247684.5807786149742177755@rizvi.nu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -106,33 +92,65 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
 
-Adds the Himax hx83102d touchscreen chip compatible string.
-The hx83102d is mostly software-compatible with the hx83112b.
+On Tue, 2026-12-01 at 14:52 -0500, Shan Rizvi wrote:
+> On Mon, 2026-11-30 at 11:03 -0800, Srinivas Pandruvada wrote:
+> > Changed the order, please try.
+>=20
+> Works here (HP 8EA2, Chicony 04F2:B872, 7.2.15). First read of
+> in_proximity0_raw takes 4.0 s, two concurrent reads 6 ms, a read
+> after
+> autosuspend 4.0 s. No hung task, no runtime PM underflow.
+>=20
+> But I owe you a correction: the order doesn't matter. I ran the
+> previous patch and this one back to back with the same debug prints
+> and they behave identically. The 9.5 s reads and the 0.5 Hz I
+> reported
+> last time don't reproduce. The hub started logging "control queue
+> full" a few minutes after that run, so I suspect it was misbehaving
+> and sysfs was showing the cached value, but I can't prove that now.
+> Sorry for the noise.
+>=20
+> While checking why the readback never changes, I dumped the feature
+> reports through hidraw. The interval isn't really huge. Report 17
+> doesn't match its descriptor. From offset 5, where both reports
+> declare
+> Report Interval and then Minimum Report Interval as 32 bits each:
+>=20
+> =C2=A0 report 1 (working prox), 128 bytes, as declared:
+> =C2=A0=C2=A0=C2=A0 64 00 00 00 64 00 00 00 a0 0f 32 00 c8 00 32 00 ...
+>=20
+> =C2=A0 report 17 (this sensor), 119 bytes, 121 declared:
+> =C2=A0=C2=A0=C2=A0 d0 07 64 00 00 00 a0 0f 32 00 19 00 32 00 ...
+>=20
+> Report 17 is 2 bytes short, and it only lines up with report 1 if
+> Report Interval is 16 bits on the wire: 2000, then Minimum Report
+> Interval 100, then 4000 and 50 as in report 1. So the driver reads
+> interval | (100 << 16), which is 6553600 ms or more whatever the
+> interval is. Writing sampling_frequency changes only the low 16 bits:
+>=20
+> =C2=A0 10 Hz=C2=A0 -> 64 00 64 00
+> =C2=A0 1 Hz=C2=A0=C2=A0 -> e8 03 64 00
+> =C2=A0 0.5 Hz -> d0 07 64 00
+>=20
+> (The 2000 above is left over from my earlier tests. I don't know what
+> the firmware starts with.)
+>=20
+> So with the patch the SET of 2000 does reach the device, but the
+> value
+> read back is always above the limit, and this sensor gets the write
+> and the 4 s wait on every power on. A descriptor fixup for 04F2:B872
+> would be the real fix for this device. I can test one or send one if
+> you want.
+>=20
+> Tested-by: Shan Rizvi <shan@rizvi.nu>
 
-Signed-off-by: Henri Ommer <henri@ommer.net>
----
- .../devicetree/bindings/input/touchscreen/trivial-touch.yaml  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I will submit v1 only as that order makes more sense. First set the
+parameters like report interval and then power on.
 
-diff --git a/Documentation/devicetree/bindings/input/touchscreen/trivial-touch.yaml b/Documentation/devicetree/bindings/input/touchscreen/trivial-touch.yaml
-index 6316a8d32f39..d0ee79ba096d 100644
---- a/Documentation/devicetree/bindings/input/touchscreen/trivial-touch.yaml
-+++ b/Documentation/devicetree/bindings/input/touchscreen/trivial-touch.yaml
-@@ -16,9 +16,9 @@ properties:
-       - azoteq,iqs550
-       - azoteq,iqs572
-       - azoteq,iqs525
--      # Himax hx83100a touchscreen controller
-+      # The Himax hx83100a, hx83102d and hx83112b touchscreen controllers
-       - himax,hx83100a
--      # Himax hx83112b touchscreen controller
-+      - himax,hx83102d
-       - himax,hx83112b
-       # Hynitron cstxxx series touchscreen controller
-       - hynitron,cst340
--- 
-Changes in v3: Commit wording
+Thanks,
+Srinivas
 
+>=20
+> Thanks,
+> Shan

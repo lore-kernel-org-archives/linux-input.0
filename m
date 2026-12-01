@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796162248;
-	b=R9HK5J2hMoAJVCMCBOIL8jmz2FVdRxB8oLevEOrP6Ljg3udMvh8OtiWYZTZWpcZfEN1I
-	 18GFfdEZUTwGbnFQXXUy+OQ9BuKPazI4o1q31RPXGDRFBZ+k2M1h9NPZtBahNaVcdsRna
-	 vwS567D1qyYg8PPrw4/GV5E2PLBrowqJuSRHSlyiyV2L/e5zeKm+nVTdd+Wc4HEg7iSeO
-	 RGrqs0PhZMImbS5qEhE1GVewFTcJOteuXaL/TQHWBi8SVmhf1UzObt/3QYDFYjTmbqAk4
-	 XcFm+sJTDVhdLMmm9pIa9RTgIwTPpJQHwin+GuAyFJXxe7eFZlQkZiaCF8MK1LIIOFg==
+	t=1796162319;
+	b=R/6WCb7NQMmvaCT069YzFIkiDgnSeIJHAaLDTeDQfHaL82MvfW0PvionR0M+UpAQsluC
+	 O72VbD6nKUxssOqklwOrqrtHaZSqo9YulDB8JwNUD1sB6JHpEFNz6ogFoNQGkTAQwUxAL
+	 5nLv0EA11PhGM+E1bUqUr/c7aEpCf9KxmMyVtZ5IAgNEQBeyA9nohBc1iaigzYLsSgk4Y
+	 aI1Vip5f29s0Muyw5nxAodIcOBPMLgUT8EM6U14JkF2fibBr5V2n/yoSv/SQ1iNEPVBd5
+	 W+adoQ+byRolBIeTcfC5kz2WpKpZGbJFr84DZXW4SKY9w92cCeOZ0vtVK9pkzCTjVzw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=bH3+UeYDJZGouePcGQTuCLRZHjJ7jIC0TRUA31jtSWE=;
-	b=JuIy7CE2IzOmqBT6Y+BCW6PsznVeBkuV6uxroH1bDYSDHsxaGSh6dCvx4d/Qezs8bmqX
-	 MAboMyb5iHLjzdUGNUHiY26CoL7kTPj0ehM3mVR3vEgLhpA9zYIWf7U3NqO5w4POGWOqQ
-	 35cIEFhF74Z6gO/E5CLywByNtnFWTV4edKCyy+4ze1JM9jnI53mT4DGKgVgerfllQySFm
-	 bVE71qw7s/Mcq9S08X3rFclgroEo/7Gy4MIYmnjbayVLwJFWJipaXrjTTCcQGyN8tGRUE
-	 uXftebQanszxObkq3uFkh6iIUEDtoHRy0cTd2oZbwdTFxZFvdRH+Qjk/b+sK5IjTBkA==
+	bh=8JOayTPXPArnxRi8irPTplPATLvAfyF3LKia02fy3pM=;
+	b=V8m6K+XRMX3MggUbgDhudkcrwAJXrg+EWkGkmN4v4URSF5cm2ze2TrWDnsh2GwkAzFQk
+	 ZWh92/tht0q/QVTezqwhgNphngFIWMczPF2bxwkTd+598xazExg3srM7SUeGyJm357Vkv
+	 fWSZ9KtCw7YX8QCOQnA50o1Azsu4ktIARzznuxh8lzjTxRv1dIeDUVnyVrQDdFLtOTsUp
+	 uyHAKbd+7gkG05tKDujctcgZX4DcUAPtuZNG6OWhiumXdaGmsmsm33US6IDv3weeq+ZaL
+	 JWqhp1SEZW00zRMJfYcrv4PiBOkTzLHX/3+yLXs0wJarRQqqLHSh8BzPFXqkKWfWisw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ii2b6g6z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H9Zz51v7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93171606A32C
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 21:57:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93171606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D11A606A322
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 21:58:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D11A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ii2b6g6z
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5adf7eacdso1153843c88.1
-        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 13:57:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796162247; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H9Zz51v7
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b59dfe466bso5721440c88.1
+        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 13:58:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796162318; cv=none;
         d=google.com; s=arc-20260327;
-        b=K83lvgJ8M+86ewIcFcyiutybKQnmdKlgihjPfS3tM98d5i3KL+FdV2Cmu8kY0a2qNg
-         ujeuFsLp/PIpx6RZ1+MlJ3TCsOfm9S59c7ZnZaxa6Uc9Y41qK5nkHZmZeOKje2X22nTm
-         IORl6s3ZmniKIsccTgSH0ToL32q6y2e3KL657im/QzzHHXFLZ1PP09OwifVfOhNBDsdI
-         PhupYmD1L2yz0HnJ2aj9jfTVvMK86xfh3TcltepXalpNt3jpEaaaIapEtBld50/sZ1nk
-         o8HgJynXgXMaL169jdmX5L265sVO63D5Ve5RfV7Qnfya7hIXNw1zX7e76ofmnKH4kp0O
-         qTng==
+        b=P9EXGyiSBhHmxDTZPyM+JOwm4AxRcPMTD7WnWr19Z2wXrR+Yowlf8G/p3KQwND11kw
+         ySdFpHemLOMy3J6FEjEWZCVbacRUo6bSAQn4AxPpmWhWaW2vvb0C/lx2wLeo4oHvUTSX
+         8wYKZetDb0vWWfQYigeQGlpvTazkuvjhAQOyZewElLq8zi6LoLUoR4kBvSfLnco+nNPi
+         xtKlHcJqrBKPz8fw3znqxT4VvPeumRXak7idMcQvULjcnQobzYvV8PzTvwuJKFmuQIcb
+         OqBM2zOUyQ4JtVNIceuwWi6jhILPMvAlwMzg6sS0eg3T0VVx8cWczhLrOvGeBsg+b6T/
+         1MKw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=bH3+UeYDJZGouePcGQTuCLRZHjJ7jIC0TRUA31jtSWE=;
-        fh=TeVr2RR9NHxe4pnOZXQheXd161wskWSd3UusNCDFhsc=;
-        b=Fv3Y65MxsP5H4RPt7+2ZYsCs/5kRcGr2vbKKJo5AV6HUZnbbFc3vOHLAIyrIVN4tIH
-         GBSgbmToBV//phjf0GGaeiPUy5guhJQZc18wEgbb6hXEUw8cxLJLuANHciyBMl7aLDEV
-         O0OwdCppIprBmblHW0in34YxWl1LVvgmNWoenjjsPcNYP068oVEKnKa7Rlc4lOSBjvbx
-         w9BKIS8iGI/f8Pbkzt/tGTum5XAfFDtI5mSArBVJRmNddhpxKBykZqR+WIKYPaOaeqXO
-         X03yl3nKj1zkZ5wCBCQj9fzhYuUz0McTL5Tkf0rvJ8Oe+F9rUkn/xTxbOVdETNvmlH7Z
-         2iVA==;
+        bh=8JOayTPXPArnxRi8irPTplPATLvAfyF3LKia02fy3pM=;
+        fh=de2x/3tw01H/DqiYfC6/e6F06UPtWCfQr+D2NXPectU=;
+        b=raCp2VavRDzXTc+ixMm3AlvVKHb7xnQaRUkJhewZ1bc8xjdq3C0phnghdYIKEw0t1z
+         TMvPAmVh51SfBdnp7zliLXEwD1nI+/5m68NTMtXiRL3HGCRm35hN3hbp4IdM70pWB8/q
+         wYa8kBaLsUp2mZvTw63B+wSbnqKOcSt67JuEgfAeWGMiPcWoMzcRowPcZ2sBZs6ceouP
+         HgtpDQXaQCv1KobT3gf60uAedMh7bArSIE6EtvJh4WDn38HHGcuPg5mmIxCjNn6ety1C
+         UR/h4TkYYjcKPi4Mk47xY3unmwrqrlAMdu9tJbaoFwGHSDOpLNykU6ufnk/UNutRN6dF
+         8TvQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796162247; x=1796767047; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796162318; x=1796767118; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bH3+UeYDJZGouePcGQTuCLRZHjJ7jIC0TRUA31jtSWE=;
-        b=ii2b6g6zkO9UahmDN23LhZHmuEq60uofLa/W3XkrvrhHYiXxoD02lcZgpQsJn4NfMN
-         pLJnNEom0bbwfB3oR9+mfYZjHNQiq43rFvc/3vwYYjpKCjJh6kTkDLdFaDUSJye08JSn
-         mf/vJYs1HBttJTfs3AHIqgl4agiArTq6kemX/SEhFMvXK8H0MqfEkH9LNKDCoCMNprCF
-         sErPM6E61iKzcGPdksAIarg4xlCBNVElbQ43DRuCuB4NE45gFkWzXoNhxYSYZQ68un5n
-         mpSgExuJjaFbB3IvXu9abYGyw3EMyLfL91/VW0yGNzwwboiIbqL9I5LWze6zhooHJ/Wv
-         VJ9g==
+        bh=8JOayTPXPArnxRi8irPTplPATLvAfyF3LKia02fy3pM=;
+        b=H9Zz51v7/SzhE0uccB5DUSgGmFM7ElSt+Essc1EP4P3hntwySxcO6lx2lPzqq8hc66
+         z+1Jlj2Hil67e+IhdbKbMO/vZ29jKIIhTT4xmQw+IT/hziqzMGYOSLMD9t4b4O3wOIi1
+         JcyIcCZPfGz50nku0MYMj6Mo8J6fdTRAAyhQg8hc43FeTTOqMEoGmha6l2SPJMorHgws
+         TvvT48J6oKUE+QSp0IQXvJHGBLjjld6Gc4MyUkM/v9QYCv0nensZ7y17MDTg9lq0aENM
+         8inDXwoDa0kvwfOBgOi8y0YWgKbf22cfWaC4Ra8kpHE4EmXjikZ4KOb4Ov+ZaWxOcnOp
+         RQDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796162247; x=1796767047;
+        d=1e100.net; s=20260707; t=1796162318; x=1796767118;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=bH3+UeYDJZGouePcGQTuCLRZHjJ7jIC0TRUA31jtSWE=;
-        b=DJCJZrK2N+c0oNoQf4abAmYPoxFx4lsNFo+UOJeHeF5UREmCZGX4Uce+U9WP2Teo9Q
-         YA+zmXPClsdLu0PkoOvjRMJMerdNEeQeygNaH3UBC8XuPJE1/NxsHaLXHP/kFoKf3psU
-         4plBYAIhGdqbj6JtteSZvcGLoOfcJyVsF2VDAeWULcKoePudEQiwc1HNAq+Shpq2yKoO
-         o/B/wd1wu+8WiVLCDZuLHURzJTYmX6W9ypxtKap+a7DFPb+stjgCmZO08djz/hSj3O+L
-         zdGLnTPvWbvdFDPs8gUoDmAV8XJJAFqF1ezCmQNcAmBRZkSIOnKhkj5JqLC9/VYqyuNK
-         uk2w==
-X-Forwarded-Encrypted: i=1; AL+hErHM7Lr/JjJ5IQnhN3lu3ZGgGMqbiRkLoLtGzflzEBAFPCzXFzXR5vU0dYyK4jRoLeOGTukogBlvGMXezQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2J/ucOmdhL9Ut73q8R4IThxHr3a5cWIlDjIDlTcoEqHPnjxgX
-	8G250aCwR+odfYZue12fUVw83A6u1JV3BqGGRzL0CKUyppgKYgDEdPd7sY2+VlevpQGyKMyt4gE
-	09Gx4YOGAHPpI0uG9j+ISC5Ff2CQaiqc=
-X-Gm-Gg: AZFdTZffDmZghuj/L8oY7TGUJ9tqCgcooJx92cqzfRdpQZmdWY0DvROuVWHLo9VGryo
-	pJqWkQmw0WE7uBK6bxW49NF3/p0D4+5nw0hXgEUsavX3t78rF1izY7IX7NzUrp6diRgvv9z0Q/1
-	aGfyN3kpKMD85WwQ7LS/9D86ybwovyh4QckBoSUEW4mxMqBJNT9EcBvI6rbRitUC984eJ5pXD8Y
-	ls9IMPxrtDZJpeRZA5iLxQA6LZBIZl1SewEc462+bGpb4VlkLQn3QVQnKVpAmuqTsJ3vk3Q0UMZ
-	53/yE53rGWAzUwmk6gl6v+ti4jwXcjAV102YLdwq0TnkN3IhHJb4bN/oX3NHEN5RztVfWL+Kf1N
-	HzB6XM4PWMjntINCF2rePFstu8ZpHbfn3ySGv
-X-Received: by 2002:a05:7022:b044:10b0:181:73fc:e53 with SMTP id
- a92af1059eb24-1b5568e7699mr42009738c88.29.1796162246515; Tue, 01 Dec 2026
- 13:57:26 -0800 (PST)
+        bh=8JOayTPXPArnxRi8irPTplPATLvAfyF3LKia02fy3pM=;
+        b=DEeOgUgWv6W5p7ntAwgn8JSrW/Fw3U/5czjOUWP/Dcw7cu+TM2f3LQZhmSMQ/zj1Zx
+         NNpWuCKO8olMkT+fGQhwi/ktdzPa1iIagtXYdKivH9YnjNuL7Xy/QrRLcVyiupLkbKag
+         jJBe88gd0JrCMOLhpmyxoszE+XyVwRuZFUxXO/Wzz4gZduBat4n3YFZKoJFqDaHxK9iB
+         saP7lFJ+2ENL0Dz90A40RcXf3GLAHlXJWqQecmYoyj/nmlhgJGlVl0ctD2mxS1t7DilT
+         92AG1MwaHY0aqi8WQyzHbYu9IqAp5sq6KG4C+/AFv+VIwmnFzajEMg11rbkm3jyM9FFQ
+         rqpQ==
+X-Forwarded-Encrypted: i=1; AL+hErFzDeWibUjWtp7gRFu9vVqFYseqWxRrQGDRRE5GnEQfgZLWx09FUS3OFp/A/SJdnHyfGFa7gZilYMvRGw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+lpW0UT3lcblc6wWZUrYKHkZdB171OrWl6/ES+prxTcU7Twso2
+	IZ2xJzZA5UTx0opUMjv6zKPubgTt/puA798zZNMNv7GdnBL3BmXPXidqUTDZosM4viNEYDwtghT
+	hlVSa8WciBXliC9Dy5OywEABLXzhbOqI=
+X-Gm-Gg: AZFdTZdBjD03KyHPZhmLKtNC+oOrTiDnTcLTGnx9jPZXvJvWuO+2m1nTi+yABV/3tNV
+	XdmTLGxC4cJTtmdIoLpwOXMqyTO7mIE/vsklYiVIGpDHA6AksLWkbyzmfsnKkqHNg2wtLnJhkVS
+	M9dUYhg041uEAyAtygf9fs8BF6TMizkByQJGHLFE6jUK0/GGTbA66EG4eG1RrOeM7K3KXSIY8yF
+	ypmLGqVE0RAlLLES+ZkfgAKoF6vofHjbgfOWbai8Vm+a3DQ6g+NGdPi1x76TPg1Cxvh7nCauiUy
+	BWzl6+LijAyjqrBcpGTUJ2ydU2agT2JOq/gWd1vRfMCa/M0Wne2tFg1poL5UrK8Ne4PovnKBeqx
+	wTjr3by3xYY0ZR07jOF5GGY9caTQ1bcrv0fPx
+X-Received: by 2002:a05:7022:1586:b0:199:e38c:29a0 with SMTP id
+ a92af1059eb24-1b55690e6e8mr42491962c88.31.1796162317666; Tue, 01 Dec 2026
+ 13:58:37 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -103,55 +103,72 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com>
- <20261127-legion-lighting-rfc-v3-2-15c55d9f15b7@gmail.com> <cf6c5f79994e9b1aaa3aca7aac81b00581e89990.camel@rong.moe>
-In-Reply-To: <cf6c5f79994e9b1aaa3aca7aac81b00581e89990.camel@rong.moe>
+References: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com> <BYAPR19MB229323713AAFB68EC5D8443EFC402@BYAPR19MB2293.namprd19.prod.outlook.com>
+In-Reply-To: <BYAPR19MB229323713AAFB68EC5D8443EFC402@BYAPR19MB2293.namprd19.prod.outlook.com>
 From: Ciro Pedrini <ciro.pedrini@gmail.com>
-Date: Tue, 1 Dec 2026 18:57:13 -0300
-X-Gm-Features: Aa3M54rar3UF03rDszFk_CJ_SDGbrhYmj7eoW-wY6pOnpY9WGkeIrOUEMEtnKkk
-Message-ID: <CAPKD0HdVnhZ4D5jxHm4S3W_y2UL2fWa4mAiRTN_1tDm5LHYoTw@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] HID: lenovo-legion: Add keyboard backlight driver
- for Legion Gen 10
-To: Rong Zhang <i@rong.moe>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	Ike Panhc <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, David Cemin <dcemin@nvidia.com>, 
-	Werner Sembach <wse@tuxedocomputers.com>, Aaron Erhardt <aer@tuxedocomputers.com>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-input@vger.kernel.org
+Date: Tue, 1 Dec 2026 18:58:26 -0300
+X-Gm-Features: Aa3M54rvZpejminaLwQtlXHw_QKlCTKG980rkP3rBytc4N1iBxnH6JUCCOiwUOg
+Message-ID: <CAPKD0HfNGqFcf8CwMDX=XnXRmrpcxM-bfy3n+HHu=3=Dpjjs+A@mail.gmail.com>
+Subject: Re: [PATCH v3 0/2] Keyboard backlight for the Lenovo Legion Pro 7 Gen 10
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: devnull+ciro.pedrini.gmail.com@kernel.org, aer@tuxedocomputers.com, 
+	bentiss@kernel.org, dcemin@nvidia.com, derekjohn.clark@gmail.com, 
+	hansg@kernel.org, i@rong.moe, ikepanhc@gmail.com, 
+	ilpo.jarvinen@linux.intel.com, jikos@kernel.org, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mpearson-lenovo@squebb.ca, 
+	platform-driver-x86@vger.kernel.org, wse@tuxedocomputers.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Rong,
+Hi Marco,
 
-On Sat, 2026-11-28 at 20:01 +0800, Rong Zhang wrote:
-> Since you need to serialize SET_REPORT and GET_REPORT anyway, we can use
-> a preallocated buffer as v2 did. Sorry for the confusion.
+Thanks for testing it on the AMD model, and for all the details.
 
-No problem. v4 is back to one buffer, allocated in probe and used under
-the mutex:
+On Sat, 28 Nov 2026 at 18:46, Marco Giunta wrote:
+> Could you check by cycling through *all* brightness levels and presets
+> with evtest? If so, the other seven codes still reach userspace as
+> KEY_UNKNOWN on your machine as well with the current patch 1.
+
+You're right. I went through all levels and all six effects with evtest
+on "Ideapad extra buttons", next to c197's report 5: the code is the new
+state, the same going up and down, and it's exactly your table (0x18,
+0x19, 0x1a, 0x26 for levels 0/3/6/9, 0x20..0x25 for effects 1..6). My
+three codes were just where those presses landed.
+
+Ilpo has already applied patch 1 as it was, so I'll send the other seven
+(0x18, 0x20, 0x22..0x26) as a small follow-up patch on top of it, with
+you in Cc. David: if your series moves the keymap first, it's the same
+lines in wmi-fn-keys.c, and I'll rebase.
+
+> One opcode reported in these repos that your driver doesn't use is 0xd1,
+> which is called "compatibility". I have checked that on my 16AFR10H it
+> returns 0, while on my tester's Y9000P it returns 1, so indeed it seems
+> like the right tool for the job. Could you confirm that it returns 0
+> on your 16IAX10H too, before relying on it?
+
+It returns 0 here, on every read, both as a 5-byte request like the
+driver sends and as a full 960-byte one, and reading it changes nothing
+(brightness and effect read the same before and after). v4 reads it in
+probe: if it isn't 0 the driver registers no LED and the keyboard works
+as before. I can only test the 0 case, so a test on the Y9000P would be
+very welcome if your tester has time.
+
+> "legion::kbd_backlight" uses a vendor/product name as the devicename,
+> which Documentation/leds/leds-class.rst describes as deprecated;
+> ":kbd_backlight" is the documented form, and my suggestion going
+> forward.
+
+Agreed, v4 uses ":kbd_backlight".
+
+> About Rong's suggestion to serialize legion_brightness_{set,get}() and
+> legion_raw_event() with kbd->lock: if I'm not mistaken, kbd->lock is
+> a mutex and raw_event runs in interrupt context, so it can't be taken
+> there.
+
+Thanks for catching that. v4 follows Rong's answer to you: the mutex in
+set and get, an atomic level shared with raw_event.
+
+v4, with you in Cc:
 https://lore.kernel.org/r/20261201-legion-lighting-rfc-v4-1-b08dfda3f295@gmail.com
-
-> > + memset(msg, 0, get_size);
->
-> I am not sure why this is required.
-
-It isn't: an answer shorter than get_size is rejected, so every byte
-checked after the GET comes from the device. Dropped.
-
-> This is very fragile. Could you serialize legion_brightness_{set,get}()
-> and legion_raw_event() with kbd->lock, rather than deferring the
-> serialization to legion_raw_command()? Note that in this manner you'll
-> need to add a lockdep assertion to the latter.
-
-Done as in your reply to Marco: set and get hold the mutex for the whole
-exchange, legion_raw_command() asserts it, and the level is an atomic_t
-that raw_event changes with xchg() and notifies only if it differed. Set
-swaps in the new level before sending and on error puts the old one back
-with cmpxchg(&level, new, old), i.e. the arguments the other way round
-from your sketch, so that a hotkey report that came in meanwhile is kept.
-Get no longer touches the level, so probe reads it once before
-registering the LED. That also covers the race Sashiko reported.
 
 Thanks,
 Ciro

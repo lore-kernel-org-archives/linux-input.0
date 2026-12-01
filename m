@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151752;
-	b=Yer+cJe2OrgHUoZLty9cJEy3rQRlnlUzol7A+Zh1AV4q3U7Fa+z8dJczWn6BqUZDS0bA
-	 wxsqjjsNfP021ujjxjOaL6vflyPHS9btItFjdfs76f4eGxa3kbxt0MyrGTmW6UjcINmu4
-	 My6zUp9Jen7tWiq/9Q9ozCM2stYibTcznaqQQr9gThr9zjvNC5GWec88u9kewoNpGgrso
-	 PZNKkeTJHJwvEj/Ezm+loX2evBbiYlwNeVIr06M4U9jB9rvJCqt3DQMc4lBL8p2UvyTpJ
-	 W1mpHrCPR+QXqf+skMpQuwDaPoeh4OCKUoEos5N31ztRHHV1J4kDth/Yg7lv2y8y8Xg==
+	t=1796154747;
+	b=iXBf3v/9Rov/C5Q5XO5WlHxkMTLtpF3DpgytQUoy9wxfUlVIjbU/P5VKzhnFpxhobyH0
+	 2TxjLA2lQMEqvT0LCU3wncw0XBz38F385/FGisKFanFjrat0KegDfbi0w0AeZxIY5uP+L
+	 uDwk0kr1z8pb9j4nVXrQUp91BZ/dlQi/bIkY5x2tbXubmkzVYl6Zm0yA9p9xwOPkj4Jy9
+	 2XhJEGysXmdJBVymJRVUNTCJVg8BA87q7RfBQRNB3Qi97eWqgOzG7+3pYw9AaD35fRg3B
+	 7VQ4LQUv7/nV2uFRWuQ/mupmsPO+iomEndOGRgQcyEvJE9hYNoQTQZQ8X8SliNyyEzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151752;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+VPjhFGMyF7XawBKXOerZSvyyG7US8TvGUfJIHJV/P0=;
-	b=AjPJj5ZF562ur+BgrlPis0HDITg3MNOdyqfFjGjtksJh7GSK6yzGIMOE+YJRMqAaMTy7
-	 PmZMAOHugCJp4MqhCEN2R1Qc9xULPSnKtlwaVqaxkO726CbqLWRExBDjMZlyoqBpka0/U
-	 lk2I8/VSd2m40oMpbOXsOfetARBycwF/J3TQ7HIudlhKPZtSvpUHx7wvmXv0o7pH2mnU8
-	 ged9n32LpDbAMvWiILYDDqSN+fTZyjZBy+mKM3GJ0GKAdJsLyRZbi5L1l33BY0+ACBGM4
-	 xNi1S53ZP2ZTFxka6BWWPL5wqGU30CFTyEsrgD3pgDhFY6Zl7AP582/bjacmydrm4aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154747;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=wetpn8kCTOqPd6+4ydICjYcMvioVDFaSTdpvdb7yDvE=;
+	b=qK9p8Qm8X2r0xJ0fMcWsB+8EgAc0nhBFIs98EdaURTxLunTORij6WsSj8Rjce+hhhtdV
+	 KGXu2I9/bMOmBsroeuprFIo/Hz7Z33AKYVSSh3S3GKDWatCZVgQiYrPF5OAl8xpFui9Q+
+	 PPgyU/Q/cEo/VOLUBHVYxFrWO1VpNqLLpupqx7/kKPhl8nNa9GCoKlIPYA9xqD1kFN6u/
+	 Ypn7jC+2ZEJZ+uFbPw7sv7hkwDu0L+3Us0Ms8kwqV0sgq79pA6TZbJy+QbZwxw66v7zU4
+	 KfvPpRM3zAhDOrd9xlCqpoBERKga7cQBKVPryYm2R0I5vVnAhcETwrjlHI4TMTcqf3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idksJnxh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=rizvi.nu;
+	spf=pass smtp.mailfrom=rizvi.nu;
+	dkim=pass header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jHK1zoi2;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B123606A31A
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 19:02:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE216606A327
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 19:52:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE216606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rizvi.nu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rizvi.nu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idksJnxh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7B41F00926;
-	Tue,  1 Dec 2026 19:02:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151751;
-	bh=+VPjhFGMyF7XawBKXOerZSvyyG7US8TvGUfJIHJV/P0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=idksJnxhH+MbK2HEMwMxGznV8MuH2U4B1yoDrFZWNpPq8m2xprCOAynfB2GjGT4QJ
-	 k7G+TwJUhGFg2zqZL8zgeJcse2TSLvyWWFjef6idgcwDa5ksIoP2DzNkc4Dqs/X/MH
-	 TmsNAQEPf5SGFLmq4kCwYtVnsXJZ1X1mZIDGukxkGA1N6aOblZf0W+UgURQrJgkQ9N
-	 wN+oYg0+b3rio0dX4EKjh34mDWElZOzOSBRG19Br1U2usoKOVgL/wzUKZxwxfAj8bD
-	 h8QfBOLBHWpBsnGiJxJB73xKEg3TsGAiUznnzOm8WlTnTU5vHur+eeDQf08bjWu7iQ
-	 UgvfDRY3LoeTA==
-Message-ID: <sashiko-outbox-244006@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] HID: asus: support the Zenbook A14 (UX3407RA)
- keyboard backlight
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jesper B. Christensen" <jaytersen@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261201185118.342672-1-jaytersen@gmail.com>
-References: <20261201185118.342672-1-jaytersen@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:02:30 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jHK1zoi2
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-9212dac247aso120067036d6.1
+        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 11:52:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=rizvi-nu.20260707.gappssmtp.com; s=20260707; t=1796154744; x=1796759544; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wetpn8kCTOqPd6+4ydICjYcMvioVDFaSTdpvdb7yDvE=;
+        b=jHK1zoi2yFdSIwMu6v0hRdM5sXHsO/ceqy8b0mtoZ3Ulfvc+pTTphXbOKVjE/H/5L6
+         sjz1oMyo3G9BxbyvlKOTxaQV+5mxI+WFlByEkw9qMetecYDm7G7DezbSdaXpEp8Sh5gG
+         1ZyfOeOOTCBiuxSGquSNvWDT4AGZt1htVPk5E1VC3B2GAfmqgkpeZse4qvAxp42uIquZ
+         BtGwNSavTFKNKpHFtdTBB5yADShFx5hWhspzwTEMNAZi2qkocvGTt1m6oSRRmzX7NMdc
+         PzmpdOAftIDixa7wETLivedZCpo9EzFpoJx14KvQpf5yRL8NesEh3ZBfp1z2YgQHYAA6
+         Q1RQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796154744; x=1796759544;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wetpn8kCTOqPd6+4ydICjYcMvioVDFaSTdpvdb7yDvE=;
+        b=e8n2zkg4IDBwgVDG98czrPSxWLPtavKYsqy8wDGzlxznyPx8Qm5chkdefiYiPvFa+D
+         nLr+D+DX0XBVgQB7rADib2MIq71OPU287iuZ5BZkNtr7uu14ZKispn+c5MIZZ5bIhhWt
+         XFfcsRa+zHo0qcpCkVK57U0w01nyIVHiqG/Y49mu6POMXNJmGRbNvj+6/P0rDJJycqID
+         TM0nG5ZRqKMJGVko8zroFhO6ae9cIdiI2uZH9LETGsqBmVvoKxBChTplA9n/hIUVLwqU
+         VeqeNuntV3TJCYqZVnqLRF9gf8+jh7mblVIiAMNK8gmJFZyYX3WNTksvU0P60IAi8SZC
+         /v2Q==
+X-Forwarded-Encrypted: i=1; AL+hErHCWGTciI46Km7GhFy1Fwxd7LZ3V58wHVe5cY7NBatMZES5uhWuon0ZINwbzIR922pOA5U6JFIndLJJig==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VsPqRvkYg4/D5mhOccm3pu9T3Wd4nJNoWRVUkeb2a657si+7U
+	dw9pPauY6blc5ZyY7TUS+mJ0dduGAm8RnoAuIzNH3roHFBTuyHFFjXr3HFmBTeAEJms=
+X-Gm-Gg: AZFdTZe35Iqsofdrl1lCCVwbjyIDZo0ltXvkl3stCpID7hpoJlPsJfKfzkmWgCATE0e
+	Lnbd6azeXLQ66aNLPfzjJxB0nhGFiFtTqnVGipTHEIlEZstp62KrLK2ewNs+Ss39pQG5NGtaC5D
+	0Iv9lX9DA9zeon1Zso6s8P/mcEVCaNRhjMPSd9i9ri4qQ74WTslAKJYwO5K/yRG9jWCMKFBXVc8
+	Pe/i427hEF2UnOsKyg0kNSvullDk6joxJncPgBS8GMAbZmAUFphLlVQ1IZ9Tvv7VXn5DqFMTj7R
+	H+w+PuYHf4j7YBE8JcQQLWsqCpnhLpdRsrWV5H6/j0pmmqaOnm0BmpIPUaZps9xd0JhXcJ9iJUh
+	1ExKGIpXAKWur8eIdt++GqPaz2+V+xIuXzXNDcZmp3iBqQ/whvHQrB758prC07tI5WNeVNS9CoO
+	d9Qd9YgJXgBdRqGTrDT4/d1A3JqM72/2rlNvnyuwrQjVryXhhpLMWHjiUXqJHUsnqEJZ1U2oSMj
+	QyxD7yeMpHutCO0DHjHt13VYWj7frMJAKIvZbRnFZtLgepOSmCGmPk1Agq64nGY3M1xLxg52oc7
+	XFeSgY33EauHPTQiLkxKfc829CAyqi1VMzpybFBFt3NYiFC4p04ggOh/mDMjJ4s=
+X-Received: by 2002:a05:6214:3a83:b0:921:30d0:14c1 with SMTP id 6a1803df08f44-92134a5d8b5mr734918876d6.28.1796154744528;
+        Tue, 01 Dec 2026 11:52:24 -0800 (PST)
+Received: from localhost (pool-100-38-3-176.nycmny.fios.verizon.net. [100.38.3.176])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134796329sm328238766d6.2.2026.12.01.11.52.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:52:23 -0800 (PST)
+From: Shan Rizvi <shan@rizvi.nu>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jonathan Cameron <jic23@kernel.org>, Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-iio@vger.kernel.org, linux-input@vger.kernel.org
+In-Reply-To: <4c44d7f40b820dd1cb78b77d46747d291a4fc5de.camel@linux.intel.com>
+References: <179591783777.39.15448655394533903125@rizvi.nu> <a3ecc200f5d706c1436a3437043fccf44f1aeebf.camel@linux.intel.com> <179597320466.39.13133294134105261462@rizvi.nu> <b9ac1fb0e7bf68c915b03f0fca4a56a4412e2191.camel@linux.intel.com> <179597990855.41.2142056846322501706@rizvi.nu> <62dfb2d336378b0df89799e6c944ba4728a2b37c.camel@linux.intel.com> <179606075544.1070896.11410129502695294348@rizvi.nu> <4c44d7f40b820dd1cb78b77d46747d291a4fc5de.camel@linux.intel.com>
+Subject: Re: iio: hid-sensor-trigger: unclamped msleep_interruptible(poll_value * 2) stalls runtime PM for hours on Chicony 04F2:B872 secondary proximity sensor
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,277 +93,58 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Tue, 01 Dec 2026 14:52:22 -0500
+Message-ID: <179615474253.3247684.5807786149742177755@rizvi.nu>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] HID: asus: always-true QUIRK_KBD_REPORT_SIZE check in
-  asus_kbd_set_report()
-- [High] HID: asus: sleep in atomic context in
-  asus_kbd_set_brightness_cdev()
-- [Medium] HID: asus: unconsumed KEY_KBDILLUMTOGGLE and LED desync in
-  asus_event()
-- [Medium] HID: asus: error fallthrough and LED init order in
-  asus_kbd_register_leds()
-- [Medium] HID: asus: teardown race on kbd_led_cdev in asus_remove() and
-  asus_probe()
-- [Medium] HID: asus: unsynchronized kbd_backlight_brightness updates
-  across LED paths
---
+On Mon, 2026-11-30 at 11:03 -0800, Srinivas Pandruvada wrote:
+> Changed the order, please try.
 
-commit 88e8e96de263e1806c05ad0eaf08fe87ba34473c
-Author: Jesper B. Christensen <jaytersen@gmail.com>
+Works here (HP 8EA2, Chicony 04F2:B872, 7.2.15). First read of
+in_proximity0_raw takes 4.0 s, two concurrent reads 6 ms, a read after
+autosuspend 4.0 s. No hung task, no runtime PM underflow.
 
-HID: asus: support the Zenbook A14 (UX3407RA) keyboard backlight
+But I owe you a correction: the order doesn't matter. I ran the
+previous patch and this one back to back with the same debug prints
+and they behave identically. The 9.5 s reads and the 0.5 Hz I reported
+last time don't reproduce. The hub started logging "control queue
+full" a few minutes after that run, so I suspect it was misbehaving
+and sysfs was showing the cached value, but I can't prove that now.
+Sorry for the noise.
 
-This commit adds HID device ID 0B05:0220 for the ASUS Zenbook A14
-(UX3407RA) I2C keyboard, introduces QUIRK_KBD_REPORT_SIZE and
-QUIRK_KBD_OOBE, and registers a direct LED class device for the keyboard
-backlight when asus-wmi is unavailable.
+While checking why the readback never changes, I dumped the feature
+reports through hidraw. The interval isn't really huge. Report 17
+doesn't match its descriptor. From offset 5, where both reports declare
+Report Interval and then Minimum Report Interval as 32 bits each:
 
-> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 4f5749c9b2dbb..1e940a495c41c 100644
-> --- a/drivers/hid/hid-asus.c
-> +++ b/drivers/hid/hid-asus.c
+  report 1 (working prox), 128 bytes, as declared:
+    64 00 00 00 64 00 00 00 a0 0f 32 00 c8 00 32 00 ...
 
-[ ... ]
+  report 17 (this sensor), 119 bytes, 121 declared:
+    d0 07 64 00 00 00 a0 0f 32 00 19 00 32 00 ...
 
-> @@ -477,6 +482,7 @@ static int asus_event(struct hid_device *hdev, struct=
- hid_field *field,
->  		case KEY_KBDILLUMDOWN:
->  			return !asus_hid_event(ASUS_EV_BRTDOWN);
->  		case KEY_KBDILLUMTOGGLE:
-> +			asus_kbd_illum_toggle(drvdata);
->  			return !asus_hid_event(ASUS_EV_BRTTOGGLE);
->  		case KEY_FN_ESC:
->  			if (drvdata->quirks & QUIRK_HID_FN_LOCK) {
+Report 17 is 2 bytes short, and it only lines up with report 1 if
+Report Interval is 16 bits on the wire: 2000, then Minimum Report
+Interval 100, then 4000 and 50 as in report 1. So the driver reads
+interval | (100 << 16), which is 6553600 ms or more whatever the
+interval is. Writing sampling_frequency changes only the low 16 bits:
 
-[Severity: Medium]
-Does KEY_KBDILLUMTOGGLE both toggle the backlight in the kernel and get
-forwarded to userspace when asus-wmi is absent?
+  10 Hz  -> 64 00 64 00
+  1 Hz   -> e8 03 64 00
+  0.5 Hz -> d0 07 64 00
 
-When asus-wmi is unavailable, asus_hid_event(ASUS_EV_BRTTOGGLE) returns
--ENODEV, so !asus_hid_event() returns 0 and hid_process_event() reports
-KEY_KBDILLUMTOGGLE to userspace after asus_kbd_illum_toggle() has already
-advanced the hardware brightness.  In addition, asus_kbd_illum_toggle()
-does not update drvdata->kbd_led_cdev.brightness or notify userspace via
-led_classdev_notify_brightness_hw_changed(), so a userspace power daemon
-handling the key event will toggle sysfs a second time from a stale
-brightness value.
+(The 2000 above is left over from my earlier tests. I don't know what
+the firmware starts with.)
 
-> @@ -585,10 +591,18 @@ static int asus_raw_event(struct hid_device *hdev,
->  static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, s=
-ize_t buf_size)
->  {
->  	int ret;
-> -	u8 *dmabuf __free(kfree) =3D kmemdup(buf, buf_size, GFP_KERNEL);
-> +	size_t alloc_size =3D buf_size;
-> +
-> +	if (QUIRK_KBD_REPORT_SIZE)
-> +		alloc_size =3D (buf_size > FEATURE_KBD_REPORT_SIZE) ?
-> +			buf_size : FEATURE_KBD_REPORT_SIZE;
-> +
-> +	u8 *dmabuf __free(kfree) =3D kzalloc(alloc_size, GFP_KERNEL);
->  	if (!dmabuf)
->  		return -ENOMEM;
-> =20
-> +	memcpy(dmabuf, buf, buf_size);
-> +
->  	/* The device may be runtime suspended, e.g. for a deferred backlight c=
-hange */
->  	ret =3D hid_hw_power(hdev, PM_HINT_FULLON);
->  	if (ret < 0)
-> @@ -598,8 +612,8 @@ static int asus_kbd_set_report(struct hid_device *hde=
-v, const u8 *buf, size_t bu
->  	 * The report ID should be set from the incoming buffer due to LED and =
-key
->  	 * interfaces having different pages
->  	 */
-> -	ret =3D hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_=
-REPORT,
-> -				 HID_REQ_SET_REPORT);
-> +	ret =3D hid_hw_raw_request(hdev, buf[0], dmabuf, alloc_size, HID_FEATUR=
-E_REPORT,
-> +				  HID_REQ_SET_REPORT);
->  	hid_hw_power(hdev, PM_HINT_NORMAL);
->  	return ret;
->  }
+So with the patch the SET of 2000 does reach the device, but the value
+read back is always above the limit, and this sensor gets the write
+and the 4 s wait on every power on. A descriptor fixup for 04F2:B872
+would be the real fix for this device. I can test one or send one if
+you want.
 
-[Severity: High]
-Should this test drvdata->quirks & QUIRK_KBD_REPORT_SIZE instead of the
-constant macro QUIRK_KBD_REPORT_SIZE?  Because QUIRK_KBD_REPORT_SIZE is
-BIT(16), the condition is always true, forcing every feature report sent
-through asus_kbd_set_report() on all Asus devices (such as the 6-byte
-asus_kbd_get_functions() and 16-byte asus_kbd_init() reports) to 64 bytes.
+Tested-by: Shan Rizvi <shan@rizvi.nu>
 
-> @@ -718,6 +732,38 @@ static void asus_kbd_set_brightness(struct hid_devic=
-e *hdev, u8 brightness)
->  		hid_err(hdev, "Asus failed to set keyboard backlight: %d\n", ret);
->  }
-> =20
-> +static void asus_kbd_set_brightness_cdev(struct led_classdev *led_cdev,
-> +				    enum led_brightness brightness)
-> +{
-> +	struct asus_drvdata *drvdata =3D container_of(led_cdev, struct asus_drv=
-data, kbd_led_cdev);
-> +	u8 level =3D (u8)brightness;
-> +
-> +	if (level > EC_KBD_MAX_BACKLIGHT)
-> +		level =3D EC_KBD_MAX_BACKLIGHT;
-> +
-> +	asus_kbd_set_brightness(drvdata->hdev, level);
-> +	drvdata->kbd_backlight_brightness =3D level;
-> +}
-
-[Severity: High]
-Can asus_kbd_set_brightness_cdev() sleep in atomic context?
-
-asus_kbd_set_brightness() calls asus_kbd_set_report(), which sleeps in
-kzalloc(..., GFP_KERNEL), hid_hw_power() and hid_hw_raw_request().
-However, asus_kbd_set_brightness_cdev() is wired to the non-sleeping
-led_classdev.brightness_set callback (which the LED core invokes from
-atomic contexts such as the software blink timer and LED triggers) and is
-also called directly from asus_event() -> asus_kbd_illum_toggle(), which
-runs in USB interrupt URB completion context on USB HID keyboards when
-asus-wmi is absent.
-
-Using brightness_set_blocking for kbd_led_cdev (or deferring the update
-through drvdata->worker like asus_kbd_backlight_set()) would avoid
-sleeping in atomic context.
-
-> +
-> +static enum led_brightness asus_kbd_get_brightness_cdev(struct led_class=
-dev *led_cdev)
-> +{
-> +	struct asus_drvdata *drvdata =3D container_of(led_cdev, struct asus_drv=
-data, kbd_led_cdev);
-> +
-> +	return (enum led_brightness)drvdata->kbd_backlight_brightness;
-> +}
-> +
-> +static void asus_kbd_illum_toggle(struct asus_drvdata *drvdata)
-> +{
-> +	if (!drvdata->kbd_led_cdev.brightness_set)
-> +		return;
-> +
-> +	u8 current_level =3D drvdata->kbd_backlight_brightness;
-> +	u8 max_level =3D EC_KBD_MAX_BACKLIGHT;
-> +	u8 next_level =3D (current_level + 1) % (max_level + 1);
-> +
-> +	asus_kbd_set_brightness_cdev(&drvdata->kbd_led_cdev, next_level);
-> +}
-
-[Severity: Medium]
-Can concurrent calls to asus_kbd_set_brightness_cdev() race on
-drvdata->kbd_backlight_brightness?
-
-CPU0 (sysfs brightness_store)     CPU1 (KEY_KBDILLUMTOGGLE)
-asus_kbd_set_brightness_cdev(2)
-  asus_kbd_set_brightness(2)
-                                  asus_kbd_illum_toggle()
-                                    current_level =3D 0
-                                    asus_kbd_set_brightness_cdev(1)
-                                      asus_kbd_set_brightness(1)
-                                      drvdata->kbd_backlight_brightness =3D=
- 1
-  drvdata->kbd_backlight_brightness =3D 2
-                                    <-- out of sync with hardware
-
-sysfs writes hold led_cdev->led_access, asus_event() holds
-hdev->driver_input_lock, and asus_resume() holds neither.  Because
-drvdata->kbd_backlight_brightness is updated only after the blocking HID
-transfer in asus_kbd_set_brightness(), overlapping updates read stale
-levels and can finish out of order.
-
-[ ... ]
-
-> @@ -1012,10 +1058,28 @@ static int asus_kbd_register_leds(struct hid_devi=
-ce *hdev)
->  	drvdata->listener.brightness_set =3D asus_kbd_backlight_set;
->  	ret =3D asus_hid_register_listener(&drvdata->listener);
->  	if (ret < 0) {
-> -		hid_err(hdev, "Unable to register kbd brightness listener: %d\n", ret);
-> +		if (ret !=3D -ENODEV) {
-> +			hid_err(hdev, "Unable to register kbd brightness listener: %d\n", ret=
-);
-> +		}
->  		drvdata->listener.brightness_set =3D NULL;
->  	}
-> =20
-> +	// Non-x86 architectures do not have WMI, just register a led
-> +	// device directly
-> +	if (ret =3D=3D -ENODEV) {
-> +		drvdata->kbd_led_cdev.name =3D "asus::kbd_backlight";
-> +		drvdata->kbd_led_cdev.brightness_set =3D asus_kbd_set_brightness_cdev;
-> +		drvdata->kbd_led_cdev.brightness_get =3D asus_kbd_get_brightness_cdev;
-> +		drvdata->kbd_led_cdev.max_brightness =3D EC_KBD_MAX_BACKLIGHT;
-> +		ret =3D led_classdev_register(&hdev->dev, &drvdata->kbd_led_cdev);
-> +		if (ret < 0) {
-> +			hid_err(hdev, "Unable to register kbd brightness led: %d\n", ret);
-> +			drvdata->kbd_led_cdev.brightness_set =3D NULL;
-> +		}
-> +
-> +		asus_kbd_set_brightness_cdev(&drvdata->kbd_led_cdev, 1);
-> +	}
-> +
->  	return ret;
->  }
-
-[Severity: Medium]
-Does this still call asus_kbd_set_brightness_cdev() when
-led_classdev_register() fails?  The error branch logs the failure and
-clears brightness_set, but falls through without returning.
-
-Also, when registration succeeds, led_classdev_register() calls
-led_update_brightness() -> asus_kbd_get_brightness_cdev() while
-drvdata->kbd_backlight_brightness is still 0, so calling
-asus_kbd_set_brightness_cdev(&drvdata->kbd_led_cdev, 1) afterwards sets
-the hardware and drvdata->kbd_backlight_brightness to 1 while leaving
-drvdata->kbd_led_cdev.brightness at 0.
-
-[ ... ]
-
-> @@ -1676,6 +1746,9 @@ static int asus_probe(struct hid_device *hdev, cons=
-t struct hid_device_id *id)
->  	if (drvdata->xgm_led)
->  		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
-> =20
-> +	if (drvdata->kbd_led_cdev.brightness_set)
-> +		led_classdev_unregister(&drvdata->kbd_led_cdev);
-> +
->  	asus_worker_stop(drvdata->worker);
->  	hid_hw_stop(hdev);
->  	return ret;
-> @@ -1691,6 +1764,9 @@ static void asus_remove(struct hid_device *hdev)
->  	if (drvdata->xgm_led)
->  		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
-> =20
-> +	if (drvdata->kbd_led_cdev.brightness_set)
-> +		led_classdev_unregister(&drvdata->kbd_led_cdev);
-> +
->  	asus_worker_stop(drvdata->worker);
->  	hid_hw_stop(hdev);
->  }
-
-[Severity: Medium]
-Can an incoming KEY_KBDILLUMTOGGLE event use drvdata->kbd_led_cdev after
-led_classdev_unregister()?
-
-CPU0                              CPU1
-asus_remove()
-  led_classdev_unregister(&drvdata->kbd_led_cdev)
-                                  asus_event()
-                                    asus_kbd_illum_toggle()
-                                      if (!drvdata->kbd_led_cdev.brightness=
-_set)
-                                      asus_kbd_set_brightness_cdev()
-                                        <-- uses unregistered LED and turns=
- backlight back on
-  hid_hw_stop(hdev)
-
-led_classdev_unregister() turns the LED off and unregisters the device,
-but does not clear drvdata->kbd_led_cdev.brightness_set, while HID input
-events remain active until hid_hw_stop().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201185118.3426=
-72-1-jaytersen@gmail.com?part=3D1
+Thanks,
+Shan

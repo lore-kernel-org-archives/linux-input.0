@@ -1,105 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159249;
-	b=3ngbr4Z6F54ZOuW7jo9nxg/oCKrmXLnYUc5950XLxt4xru+PUpxNUahEOY8ys4IEFt7c
-	 bT6ftP/EQ0SkUITI27sj/cYbVm2rC9Sx21xUtjgcSHlxvPx712FAAh0dbrGCwZTIJhmEP
-	 2qRKrtq+g4BPS6tJ7+Hw8TNPWlpjarlp2NzBwwxFVT4BOHbqEZ7nbfn1hj9TK89zqDrwS
-	 2K6cw5aZwBOTgICWSnnQQdibPwGBBIMKI47qkfFZM3svi854ZJseKo2VYzELSEJgVWxdP
-	 jg7wW1sVjk9L3qNU1Nery4fQjC6ISFcRW7YayvUnh98l+P4Ey4ejGk3rR+rqvTeCMnQ==
+	t=1796159561;
+	b=BhJilqE8PTUX+D5NaF8Q7PI+aCF4ykTD7Ios9tKCoVEIF05BSSuCK2/dcTRLR0ITp8hP
+	 JuPaQUAJi6RbcVz+FmYfh4ffdTBUNgaMnuKXse17X8+DWuFfg1ABrZOXCCz5SrLBuIHTO
+	 nypEWPdB7Q7G0cEE3WtniIIlxSk22MD3b5JUwlZj0P0LMkckewsSX6yoGVZn/6UP9GuE+
+	 PPElimo6JAfqxPespLDmNdDCGn36f74Pg5AHIWD3zO+3kynVKe/3zdYqLMbGO2aTXvhtG
+	 RwnTEpIgVqPXuyNfEaMGp/p/cXWxIv4Bc49Z8ypeNMQJgTofVrv7Wi5f0HRorQI5ybw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=J6d8U6qeOJlifOXm7m32Cg23OJqhFpKzhBq6FBfDKyo=;
-	b=JDs/wfNsMzeFrNOBxJJ8nomLoqGHjkWKuijhctc43fQ9S/zzXvwZhVRKOWON/DcHacDB
-	 78FpIGgpmL09dsl9vIU4/DFVA4WX/88Gnxnr/IGoigna6xf0dG9CgATd5SEpydoGFOstr
-	 3ycK/x9To35AX0FRQB9vcl79B7eYDagy7extun0/JQLojG7x4QOU1ZPgz5/esKj9qymce
-	 LHzcxV4BnNb7Xxq+WHb7jXx4L8x/sYmO09I+uMOQtGVdjlbjdhnAJg1UL3uMzjhUy9KJI
-	 ElO7AnuAF7o/YDxy270rVMk+MQtPDYTwJLOhTfWRfWMpzxY4RrD+px9MSouCB3TVCzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159561;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=s1FSOGJkjQOsC/1kNXPuQqE+ihMzIzy2cy6kBRhN/4Q=;
+	b=tmh33vdOeC3TH2cQFANJMdqoSklpEJtpqAzfPI6kXMd72Oh6Qo3hzPMMNymDst5z3Nh2
+	 L0WyjaLSUUlLUrAAYbtw8siGXvgegOciJwfaBgMDAMBT7Xhrv7PrGy9UF/h1yAjESUutE
+	 XuLyRxro6q0hl+tolG3VgEZOCo3fBqiCPlw43B2Uxh5N2N4t+i2dPMpZcsIQuiRl7cHqL
+	 OlT/d+0SHIufFip71sEdr+4JLBsI5V8XsvJ/55wVCCP++UmflmazkpkneBRk08pYiwZCo
+	 eJXWbYfWGNbxaYQV+qkOcZvM9HWX0cSRSChQDooLS04fgJJE+8esRFnBBgw2M2nHQSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EV/XgN+6";
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvRIUaTf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E58F606A320
-	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 21:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E58F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACB3606A325
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 21:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EV/XgN+6
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso11842923a12.1
-        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 13:07:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796159247; x=1796764047; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J6d8U6qeOJlifOXm7m32Cg23OJqhFpKzhBq6FBfDKyo=;
-        b=EV/XgN+6T3hCnar3SGNJqvYWihJNMF1BHIgfFujG0GfpY4xkEk5zhsEcSJv2hCB/rY
-         MlhbVJxMAsaCKTDTOcnxNT0oWdI92jhFmywpkBhkAcehhjl613DBVBLA2Z8SW96NZS9b
-         wO1lg6YlR4Snnk+shSy/okbgcu7jxY6xo7niXhJucne5KgqB9Ssvm950OO4OK5oO64iV
-         C1HjGOIFUdMJjn2UAreAiINB3hN4Gl2NwKTPCskFJabGbXOX57rzbyo9dmRXB+6DCCh6
-         5hYFvhzgqCs2Kh+DJ89Fq5aVjjDR9pTFNyD3uZqWzJ2KgKJPX7/DVjz4TImGlm9dmFN6
-         kUbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796159247; x=1796764047;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J6d8U6qeOJlifOXm7m32Cg23OJqhFpKzhBq6FBfDKyo=;
-        b=uNLmlzpcfu7NfjvTWIA7a+Bf+2cpYcgmfjKeFdpSlt86by46oYvyhV/iZ4rG4xmeKa
-         aDZ62hyiK3LzFG0KOzo230RAw0bQCl7u8DgbG31vaK/uemWvidjpOy5wpzqqVxN6xrmU
-         lMtKLQW+7D1wYwcTay6we/zHabAp8QTsQSazBDGfzdSJlqwzwXT6OJKaabUNgWt7vI6U
-         Wp/GsW//kUNYrFYaZrp6iynXggK6yooiXsWWKFkeLyyT9hZaB4sA4abSc85fb+hm7jl8
-         J7uIBHbqhFCYscc4r1CXDjsteZ9FVQZx6FiHkH96w1Ze2516XkK6VhsSCHpBL6SbT+83
-         qRGQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJyREMTrfCIyOpnpSOoxEWI4VNWjoTXXh40hC+unR6odjanWXV9i9fLVN4yn8/+bA+AR7/rjJwlzhu2Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+MWD8L+LRBOwnfwQ53w8lXVYXdaxFP4SPdgt4zRVE0vxZUUxm1
-	mcjjaIgMrIDALLlgIOH+r/S5XfXNb+iGuHxOpZeRqH1HlAfvI/9LV5zS
-X-Gm-Gg: AZFdTZfXpKCb8tl0OODEwg+VqVVxF2+H/a/7rBkgchAcg0Ypzaq7IfnS23qCeVi2AER
-	5IqdXCYX8KJoaoqEPtOH80XhA1kJHET11dX+yftoOzeGYbfonVog+322L9IjQBNmpGMUX/mZD9n
-	yV7TC6uRSDUkim/U+e1hQyQ9S1f2AbcW0sUgv6BhQ+qSfAsNkFLhXvVODkqpOMX+B+/kUw5f6sW
-	gTsUepEUC1+oKHyCwdIqEbmHdrP1qyreA5o48y8QGQGM/hVu1uroLmm4BSiFOvJPlz/8f0f3Hm/
-	zdsoTVvOnEO3niyJUSLHxOP1of5XPOTjb3LHPM1AGtN/9ViahT6KLnmk9fAqpgk844Blj0pn5fY
-	TlyRoeZPWCMMiFGAKmZk3TPVtzTMGxEfzleJvFLsRnwmooYE3C0tRtyQyeRBlQXWFDKPPTF9oLS
-	jSrctJeqYbV0hHkjxWfVpdw992joJwv/FrF1EexzvkAfaTXtGPleUI5VTkBIg4RB19G/7V8EP8r
-	MRiG40qahJH/TjsbJOr1l5SgvW1lnZgfuHE+zrSXfvFv8eLrzMKcwC5aTWYFr18sRhH66bGp7pG
-	Vx3uivMfrQjhExPqc9ldrSclxZvnJ//BnDUb2QtlKGUrdpeJZcvKZ2DdB6IjpRfrhNobhTaTGEx
-	6/jwwSq7E4z8G6WYTSLE=
-X-Received: by 2002:aa7:df05:0:b0:6b6:eefc:ae7a with SMTP id 4fb4d7f45d1cf-6ba37c7b05emr20237966a12.4.1796159246655;
-        Tue, 01 Dec 2026 13:07:26 -0800 (PST)
-Received: from fedora.localnet (81-224-151-184-no600.tbcn.telia.com. [81.224.151.184])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm11582a12.10.2026.12.01.13.07.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 13:07:25 -0800 (PST)
-From: Erik =?UTF-8?B?SMOla2Fuc3Nvbg==?= <erikhakan@gmail.com>
-To: Filipe =?UTF-8?B?TGHDrW5z?= <lains@riseup.net>,
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Bastien Nocera <hadess@hadess.net>, Rafael Passos <rafael@rcpassos.me>
-Cc: Rafael Passos <rafael@rcpassos.me>,
- =?UTF-8?B?R3LDqWdvaXJl?= Stein <greyxor@protonmail.com>,
- Alexey Zagorodnikov <xglooom@gmail.com>,
- Oleksandr Natalenko <oleksandr@natalenko.name>,
- Roman Stingler <roman.stingler@gmail.com>,
- Lovekesh Solanki <lovekeshsolanki00@gmail.com>,
- =?UTF-8?B?S2F0ZcWZaW5hIE1lZHbEm2RvdsOh?= <k8ie@mcld.eu>,
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH RFC 0/4] HID: logitech: add Bolt support with HID++ input handling
-Date: Tue, 01 Dec 2026 22:07:23 +0100
-Message-ID: <bLKv16L5TVCa2dJDszsN-Q@gmail.com>
-In-Reply-To: <DN8TCBLIWD2B.1P74O5469HOL5@rcpassos.me>
-References:
- <20261002-bolt-input-rfc-v1-0-333e1f350586@gmail.com>
- <DN8TCBLIWD2B.1P74O5469HOL5@rcpassos.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvRIUaTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E6EE1F00898
+	for <linux-input@vger.kernel.org>; Tue,  1 Dec 2026 21:12:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796159560;
+	bh=s1FSOGJkjQOsC/1kNXPuQqE+ihMzIzy2cy6kBRhN/4Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UvRIUaTfM5Hpaw2VsnXG9/8bM3u1YWn3WERyjtTK4rrFE8Ys5ybdLv7JW90coSdBL
+	 SPPnzuORRSOAryL/zjRZZvedY1hLoncoFIJQa5C2dpGep0dOJhhhq1cty7fgH70MBw
+	 bAmnvTi2gnxNue11UdUgEshnHRVMLtoZ9Mef1MY/UhIieGIxNV9wBzjW4Cr7sLBCk3
+	 UY2aaeBUSEn7/nXksNKbWRTw6Qz9w/ra2dHmiNzjl5CuUMfTcmgEN7ToJz6UOpt+QE
+	 e8kCpTgRWqa4fSRCXb4wVaZBBh7aI+IbIrCyWdDWjtoebYBttusly3Oh8nSnfhpVJN
+	 cx8P38E5oW8Ew==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c148d4dbfbso10290897e87.3
+        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 13:12:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEdEODR+FiA0rvdMxCHTHrrhhnaMVbhSI0uTiECddxmVR6I1H+HKjNLzjbiO30yNCuDSKG/LcT+Rxfk3A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hjVxFHlKS9049fnOl2sJdaVxIXBVMRJJC4krSvttlYeuFH1lD
+	hIX/ot/Jo5/c43y42IFcduA80oDDLurLxOAvbXytUI+9gqfZeVgX6xBnFMiO/IFNmLa2flgEhy0
+	4UMTfg4NHlEEneKx1ed3ZltV5Z02HdCQ=
+X-Received: by 2002:a05:6512:1599:b0:5c3:3b1a:1c9 with SMTP id
+ 2adb3069b0e04-5c33b1a0266mr6212374e87.50.1796159559405; Tue, 01 Dec 2026
+ 13:12:39 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -109,51 +59,135 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+References: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+ <20261130204656.8744-1-michael.zaidman@gmail.com>
+In-Reply-To: <20261130204656.8744-1-michael.zaidman@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 22:12:25 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+X-Gm-Features: Aa3M54qDAnnIj8rgV_Pc_7Vd_w5k4W1LlQy8UXSpBfz6onXtmThk3Z8SnrL7YnI
+Message-ID: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
+To: Michael Zaidman <michael.zaidman@gmail.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, 
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>, 
+	Germain Hebert <germain.hebert@ca.abb.com>, Christina Quast <contact@christina-quast.de>, 
+	Rio Liu <rio@r26.me>, Bruno Giacomazzi <brunoceg1@gmail.com>, linux-input@vger.kernel.org, 
+	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi!
+Hi Michael,
 
-On Monday, 30 November 2026 21:04:11 Central European Standard Time Rafael 
-Passos wrote:
-> Hi !
-> 
-> I'm happy to say this patchset it working great with my MX Master 3S.
-> On Bolt, and on Bluethooth.
-> I run it "raw", without extra software (like OpenLogi or Solaar).
+On Mon, Nov 30, 2026 at 9:47=E2=80=AFPM Michael Zaidman
+<michael.zaidman@gmail.com> wrote:
 
-Great to hear!
-It runs great with my MX Keys for Business as well, but I still have no Bolt 
-mouse to test with :).
+> > If I was doing this I would spawn a new platform device,
+> > figure out some transport mechanism and create a new
+> > combined pin control and GPIO driver in drivers/pinctrl/* for this.
+>
+> This fits the MFD split that we discussed in the v1 thread, with the
+> pin control and GPIO driver as one child device. There I wrote that I
+> would land the current driver first, and do the MFD split as its own
+> series once this one is in the tree [1]. I keep that plan.
 
-> 
-> Sorry it took so long for me to test it again.
-> I was so busy with new work and life, that I lost your RFC email.
-> I'll keep an eye for future revisions and keep re-testing it.
-> 
+Well I'm not overly enthusiastic about the "merge now, fix later"
+approach to anything to be frank.
 
-No  worries, life is life :)
+Sometimes "later" never happens because people get other
+priorities, like children, or new silicon.
 
-I'll come with a new revision of the RFC in a while. I received a test report 
-mailed to me privately where using a Logitech POP Keys keyboard with this 
-patch caused scrambled input (but mouse worked correctly!) 
-Logs revealed that that keyboard uses a different report format than others, 
-similar to what caused that initial mouse sensitivity issue.
-However, I solved that issue by imitating the behaviour in the driver for the 
-other Logitech receivers, and simply hardcoding the descriptor and format of 
-the virtual HID device.
-But apparently for Bolt, different devices may use different formats, at least 
-keyboards, but theoretically mice too I guess, although there's no known 
-example of that yet.
-Hence, I need to do some work to actually read the real descriptor and 
-dynamically select report format rather than just assume all Bolt devices will 
-use the same.
+> > 1. Do what I did in
+> >   commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
+> >   "HID: mcp2221: Add module parameter to enfoce GPIO mode"
+> >   and control the mode with a module parameters instead
+> >   of custom sysfs files.
+>
+> For the FT260 this removes functions that the files have now:
+>
+> - A parameter like gpio_mode_enforce has one value for all FT260
+>   chips in the system. The sysfs files set each chip on its own.
 
-I'm waiting for some more logs from the POP Keys, and also I need to find the 
-time to work on this, but hopefully we'll have something soon-ish! 7.4 is 
-already in RC, so 7.5 earliest.
+Yeah I agree it would be better to have something runtime
+for this. And sysfs does have the topology of things laid out
+and that is to its advantage.
 
-Cheers!
-Erik
+> - It can only switch a pin to GPIO. The three pins have more
+>   functions: GPIOA can be TX_ACTIVE or TX_LED, GPIO2 can be
+>   SUSPOUT_N, SUSPOUT or PWREN_N, and GPIOG can be BCD_DET, RX_LED or
+>   PWREN_N. To select one of these, the user would have to program
+>   the eFUSE or an EEPROM with the FTDI tool FT_PROG.
+>
+> The out-of-tree driver has had the three *_func files since December
+> 2022, and uart_dcd_ri since March 2024.
 
+Interesting solution. But does not scale and is not standard.
 
+> > 2. Bite the bullet and implement some standardized
+> >   sysfs ABI for pin control for selected groups and functions
+> >   of a pin controller from userspace. No custom stuff.
+> >   This to be done after moving the driver over to
+> >   drivers/pinctrl.
+>
+> Documentation/driver-api/pin-control.rst describes no such interface.
+
+I mean literally what I say, that you should implement it,
+as opt-in, per-driver, in the pin control core. I could help, of
+course.
+
+> For userspace it has only the debugfs file pinmux-select. As you say,
+> this work comes after the move to drivers/pinctrl, so it belongs to
+> the MFD series.
+
+Okay.
+
+> For v5 I propose this:
+>
+> - Patch 3 adds the gpiochip without the four files. The gpiochip uses
+>   the pin functions that the chip reports at probe.
+
+Fair enough.
+
+> - The four files move to a separate patch at the end of the series,
+>   with an entry in Documentation/ABI/testing/. No other patch
+>   depends on it.
+
+I would NACK that patch, so I recommend not sending it.
+
+> Without that patch the driver loses functions that users of the
+> out-of-tree driver have today.
+
+We (the Linux kernel community) don't care about out-of-tree
+drivers. We care about the right, maintainable, generalized
+solution to a problem more than most things.
+
+Other projects are more utility-oriented than Linux
+along the lines "look users must have this now" but this is
+not a technical argument to push in a substandard solution.
+
+OpenWrt where I also work is such a project and there
+I act differently, it's not like I don't understand the stance
+or somewhat agree with it in other contexts.
+
+> With the chip defaults, GPIO2, GPIOA
+> and GPIOG are not GPIO lines, and the driver gives no other way to
+> make them GPIO lines. For example, in [2] a user writes 0 to
+> gpio2_func to get GPIO2 as a GPIO line.
+>
+> Jiri, Benjamin, the separate patch lets you decide on it apart from
+> the rest of the series. When the MFD series moves the pins to a pin
+> control driver, the files go to Documentation/ABI/obsolete/.
+
+You are advising the HID maintainers to merge a custom pin
+control ABI that the pin control maintainer is opposed to?
+
+Oh well, I've had worse things done to code I care
+about.
+
+But I don't think that's good for the community.
+
+Yours,
+Linus Walleij

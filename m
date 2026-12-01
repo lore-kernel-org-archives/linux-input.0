@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128910;
-	b=VZ9hw7V0OMmy16ihjomjmZB5Sj+G152W7EZRRpliRTK3YTHTqCjx3SxCQRYFyEv9FsUz
-	 N/xaGKMFp/IdS4rQ4vle2Qcm+792iCQiy1HZudxtyUTrVilKiPpLl76gjH27cXg1Cua4K
-	 h2auWlJSxFNu5Z0+uIus44ZHv3/gNFsHFgyXtcoGg8obuHEFw7mXlNzJIVHN2Pp/6R7AD
-	 fJ0qa/tnNe7TfIItW4yr6+N+4afGHsnwezzzUXVM5q67XuHja+WQfxpxV1rK+fB+mKfrt
-	 uHUHe3zgNBTsrzsHeEUbETfkmBEs6z/MjgMt8enM0vriAnFeVFYmF3ce/KsiChpJvqg==
+	t=1796129033;
+	b=R9+I42v6j37kwP+AGkn4lnAZKVVhN0tYQ0JIBE/dh0n5kJdoLpCgX6dv5T+Ni/eT4Rd1
+	 UgWpHi5WYUKZwGlgnARYXn1qoC89GSj2cqgfWJ/FUhyKKAj2qA90WQrz8KFNL0QbKWMYF
+	 6VBfOjH2z5mbMMy1zOrBr965a0JmJ2LZ9ObDY/yxO8pGO2ZQuLNScy0ba8ctWC/pXRQaN
+	 nNVrCHvw3E/I3DX3S8qLURU1WipezskZfs5vzPNj8YNzR9bPeePLbweDpPcDJKFcW5AF4
+	 AHwPag/M7JjOuJGlaYLwjHf7lK4kZx+rcDczPmohFjgUQmS3RVszrur+Utcu0oiyzQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128910;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1FUbtRciU2hSZBFnNEXRottb2UHPGZj0N5Xp0849SSg=;
-	b=RBVeWvzHw6U28NKuB7kpXAOoiYKNprqkgvQO/z3yp+NxC6/y+yT6Bm796UMKI8qyB0P8
-	 2NrEkMAXFBbr1+2KaOH8N2yPpujAK/Kqdp5m7/ROSLkSnA46ao2JqL9IXziOGJ3OCyhjE
-	 ca9fxsi0ISkTKsw/B7Z+re0N9BNTnb3H2ziAHGbfXL3+FJ3l348NClw2oNRmWtnHxOUSe
-	 ifX6Ny/yj32t+gN3d+naKW2LxvOaEuuzhKDQ3axTnt7eIWBYacPep12TEaWvnSkXgu1gA
-	 D0g4lGZvlkeoab9ri7t6aELs7RfMSpCpMUKyeb+1lJ3CfYCuuB7Ht6xB56wP6vtwDfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129033;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=wFSg5UgjM78//8w7Bz1UtjtAYSrqmX/Q0cXxpxH/BEE=;
+	b=qZSegAgBpy8nyvUhrAcg4L+S+MXrVBcu1Ke8YefhrkCCYIpyy+ibWWECpEVlaM5yjZiy
+	 wKY425jKOh0ft7LvUwrxOXD+dVhdS2MB3Iwyxa7sI/1PZ/OAK0kanxUjpNiXs9m/gwlu1
+	 F+kw4EXuHy+kr/XgF8BpkIzj8orV1r7FalQlId5g0C/ExslyRIhv5lVcHzsvJNEdwqjdM
+	 UpwzgxhHaOEgyiOc7oUpNDhe5XUbCOK/mhUfpaGf5/tO7q2DciEdhnegv86MSk4NqOzch
+	 t8B71kF8E0p4fFBmNT8zUyXZw/3fntdjno1nt5mx8XFhr+iSp3+umE9ritY8NAtdolA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VSwocldl;
-	arc=none smtp.remote-ip=115.124.28.219
-Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLpV6H6G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C2606A31A;
-	Tue,  1 Dec 2026 12:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 297C2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3322606A31A;
+	Tue,  1 Dec 2026 12:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VSwocldl
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796128906; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=1FUbtRciU2hSZBFnNEXRottb2UHPGZj0N5Xp0849SSg=;
-	b=VSwocldltW7bwxTeyP0wHKZMvI/c9CnKOklNT9HIF7OzQiZVPNI905pb/5BP6opJLHGw73qgvrd3u2ZN9sA451foMVev8eM58gl2ClMy85qMi8AdQfy8bom16SRnCbHxqxINjYGCw6ntlqwGiKcY6+RqqzIB1FVNQP8LAXtJBgo=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1975037|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0249584-0.000238483-0.974803;FP=18292207996290874811|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kEGrT09_1796128906;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kEGrT09_1796128906 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 20:41:46 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	liuc63@xiaopeng.com
-Subject: Re: [PATCH v3 0/4] Input: adi - more bounds checks in the gameport packet path
-Date: Tue,  1 Dec 2026 20:41:45 +0800
-Message-ID: <20261201124145.372124-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122314.361354-1-zhugl3@xiaopeng.com>
-References: <20261103084135.426629-3-zhugl3@xiaopeng.com> <20261201122314.361354-1-zhugl3@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLpV6H6G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3BA1F00893;
+	Tue,  1 Dec 2026 12:43:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796129033;
+	bh=wFSg5UgjM78//8w7Bz1UtjtAYSrqmX/Q0cXxpxH/BEE=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=cLpV6H6GxXiMJMil0GqS/+OCCcOkDff9DQ835UlzhO6mBA03BNzMFhhiLncj+Ateu
+	 THrbC4z6NqqhFXyQW/lOQgncshYSbGkAxX4TVQ2NJv+G2FiCqnGQplEmHdVe3EFQ7o
+	 9mdkLwo1TrOnXOQMC8CnIkxFxc9MMlgx9mb+abxpBPwsKzLCcrLd4opqc+Xcbfa9Au
+	 1eOXUzTJh+N1TucS9J0OrcKksaq7hKplkQutDho+fsQYYeJ1pGIjQ+QltBBw3GVMV8
+	 3TYfP1m4ruro7tb0vGChIT9eGTkoPrnBFUIFrBBVfejCSVqm6tCOCqMwgl5K9C5jft
+	 q6VDn63i+kc5Q==
+Date: Tue, 1 Dec 2026 13:43:50 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: John Vrachnis <john.al.vra@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: quirks: ignore Sony cameras in USB charging mode
+In-Reply-To: <20261124-sony-camera-charger-ignore-v1-1-65e457b43241@gmail.com>
+Message-ID: <136p95p7-o926-87n4-rr34-723701654nsr@xreary.bet>
+References: <20261124-sony-camera-charger-ignore-v1-1-65e457b43241@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,26 +57,57 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Dmitry,
+On Tue, 24 Nov 2026, John Vrachnis via B4 Relay wrote:
 
-Please drop this series.  I had missed your 8-patch series from November
-30: patches 1/8 to 4/8 cover the same four changes, and 3/8 goes further by
-folding the model tables into a descriptor array, so there is nothing left
-here worth reviewing.
+> From: John Vrachnis <john.al.vra@gmail.com>
+> 
+> When a Sony camera such as the ILCE-7M3 (A7 III) is switched off and
+> connected over USB, it enumerates as 054c:0994 "Sony USB Charger" with a
+> single HID interface. The same ID is used by other models in charging
+> mode: usb.ids lists it for the ILCE-6000, while each model has its own
+> IDs for its mass-storage and MTP modes.
+> 
+> Its 19-byte report descriptor declares one 8-bit input with Generic
+> Desktop usage 0x00 (undefined); the interface does nothing beyond letting
+> the camera draw charging current.
+> 
+> Sometimes the interface does not answer during probe. usbhid then gives
+> up after 25 seconds, and the device disconnects:
+> 
+>   usb 1-1: Product: USB Charger
+>   usb 1-1: Manufacturer: Sony
+>   usbhid 1-1:1.0: can't add hid device: -110
+>   usbhid 1-1:1.0: probe with driver usbhid failed with error -110
+>   usb 1-1: USB disconnect, device number 25
+> 
+> This happened in 2 of 6 connections on an AMD 600-series xHCI
+> controller. When probing does succeed, a useless "Sony USB Charger"
+> input device with a single ABS_MISC axis is created instead.
+> 
+> Add the device to hid_ignore_list so usbhid does not bind to it.
+> 
+> Tested on 7.3.4 (Fedora 45) with the equivalent boot parameter
+> usbhid.quirks=0x054c:0x0994:0x4: 13 connections in charging mode, with
+> no probe timeout and no input device, and the camera charged its
+> battery to full.
+> 
+> The problem was found, and this patch and its changelog were drafted,
+> with the help of an AI assistant (Claude) that analysed the kernel log
+> and the device's USB and HID descriptors; I reviewed and tested the
+> change.
+> 
+> Signed-off-by: John Vrachnis <john.al.vra@gmail.com>
+> ---
+> Side note: the older Sony NEX-5R exposes a similar "USB Charger" HID
+> interface (054c:05b2, a consumer-control descriptor) in charging mode.
+> It did not show the probe timeout in 6 connections on the same
+> controller, so it is not included.
 
-Before sending I replayed the four cases in user space with ASan, and the
-results match what you describe: adi_read_packet() stores data[256], a
-length of 1023 in the two-stream merge writes past struct adi_port, a
-10-bit split larger than the 8-bit count gives -1, and a 15-axis packet
-for a 9-axis device walks past adi_wmi_abs[].  All of that is already
-handled by your series.
+Applied, thanks.
 
-The cyapa_gen3 v2 sent in the same batch is unrelated and still needs your
-review.
+-- 
+Jiri Kosina
+SUSE Labs
 
-Sorry for the noise.
-
-Guanglei Zhu

@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126148;
-	b=l6u6TTQQtAqdV03XB6L2lwy6mGErE5F1uUyCOM9EKy3lyRBdjvpAp/mPoV4/HuZq2MDS
-	 nMWGv1lfthdvN333bSeyWu34z39GWAa1xlU1vGlVXQkTkHrBO4NrV4Q4w+KefxxckRH2y
-	 4JsBqwlkgpMVfUEO6baepASHwiAHyWFpVAZkaX5KQkepCIkhub9lHEW97+tkWwxfpVNQf
-	 Z99e9t/oVblfWTOH+IviCiZLTwE31Zja8RMgtEnySPoCiF/99atcIrfUd7w1/yvqVuQ6z
-	 CWHFzyGZ/ILuWk7Rcqnn0/YjLB9RmFH7+eAo2GPmmKVHqpYuYDEHt1hBNrcKdbUZItw==
+	t=1796126253;
+	b=med2fj+GlqoWJQW5E2lvkBqy1hzfOdnWsRXd6nBm+l8MvjgHDHTKSBP3WrSkTfazhCyw
+	 bMYp6oi9RFxjWbodBEIqtxZ3VJrjKnLW5K5gJq1j3ZjguYU2MUV87Qv5xl2blttB5pwTm
+	 tiz/aLpzRadndB+Y9OPQUEN5GfkzuveuSSb9P5hLbevOwJwUXDXhuTuOVsYCTLFCgLwBt
+	 K47IScdJivHZC8y7locySSsrnaRB5r67itIDDsRC5wfcfHrsGuEz4vgz9X0aNnNeaZhGh
+	 kdRaMOJbVY5/pSzB19oD8SlVh+fsL7QuwwTE00RyKOKWjOAVQ26MdbeqXrCP21ryCqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126253;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=aMYtjEiGZgfklozbuDPhPYgnthhVFnXbtYxMH13GxnI=;
-	b=RVgBP17vg/hO+fCqg7BAf8VZQeSAezmkNzdPUkJQohQYSi9Pw4F46tTFmoY3yLq22y9O
-	 i/sbfuhhuobY9i3zANCHAL78DQ+M9bYRx0EzuxdIB9gVHJiaZjCnvh8UitWJu5zjRZtOA
-	 VUXOnA89Qaa5I8tYs7kh6Jy1wI3eb9hQr3yXPnBpsX6d9+joBn51SO1uTKqQmdfhT2bf+
-	 ZIlCUk3W1fWcLWGVHLZWv5a2whHullFYu7LTKot5DHkdFX1RT+GF+zYAzTfOaYst3TxXu
-	 SIV91BvTgprsWGGf+R6YMN5CQZvv+cPVpVVTr3SiGO2hqH0o4kbv7pVmaQVLYYjBXsQ==
+	bh=MD+odqhHNMmf9jy0HHj7IFv362dfmrixbRFs97bkD3c=;
+	b=ZTf+OCnNuRCWiJROcygqgNVURjuTfdgQTKJGpLT7W7Xxv7EzzhmGcFbNNQKCJMFIm0X1
+	 UmDdJtnprEHt3izC14BY02rpE4+52KGHWrF2bslua1FaJBLJj1bxPZOsDSaK+Zp552w75
+	 Fy8sZ6TD+8p/9iGbb4Z2HOiaXTfRIU7QdLRhqmzC6kSiSZFn8exbJbgVDiS52pkfQC2E4
+	 t1vPcIeA8nd8gW3VDPfMNu9svLFgQcGq21seP0y9c5EnyRcV4N5uhKQY9u7j8RQvlTMiv
+	 vZZCmkpzFuz77SEeumB250rLDyD2gG2+7ra8pVl57f2ztHNf7VMabkI2npHnPJsiCqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LisMvljL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZQe6IJT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89D1606A32A;
-	Tue,  1 Dec 2026 11:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DED606A31A;
+	Tue,  1 Dec 2026 11:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LisMvljL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D9C1F00898;
-	Tue,  1 Dec 2026 11:55:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZQe6IJT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CD91F00893;
+	Tue,  1 Dec 2026 11:57:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126148;
-	bh=aMYtjEiGZgfklozbuDPhPYgnthhVFnXbtYxMH13GxnI=;
+	s=k20260515; t=1796126252;
+	bh=MD+odqhHNMmf9jy0HHj7IFv362dfmrixbRFs97bkD3c=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=LisMvljLtg2jCzdz3PV1JUleERr8A7fEkAwlBXR7E2OMqazqOPgPxjnNJqM0CHovb
-	 PfQo93Z87xp2ObpsrFkD6VGJndQXPOAoBoMCpROGCmWhdIiwZ//W7ZoIyG6GypZsfV
-	 L5oXFD8T31rKh1IQgLiPXHE0DOZMHqVTmlIyAu2y7UZmDdJnlHtIe5FNC+SA8B+AY+
-	 bXS3Clf8VhExTfZOqheP6tXehYittSH2XNgAZaFmkxzb+YSEnWM6nBzNMv0lyAHkV5
-	 WLXQhAz4LNpvssWRtxrWI/IsLtMwoRUvlPXpZH6YlAyJAPwIoRVTr+0MXFNBUbPRt4
-	 /6/+0FZel1RSQ==
-Date: Tue, 1 Dec 2026 12:55:45 +0100 (CET)
+	b=lZQe6IJTLfb1mqu11Ns838Y/yXMFHcCZXkVW9DucIDu+pH/mA46m6yquX9u5b7JJB
+	 5Yb1ao7RHYXvybiNG7N7p5Z0uX/X/n2PcXRcpJYS1nRqO+zfdV1fPTkTtO1Ty4n2y3
+	 IT+7mIUXjBhKJlA43fRrM1CTZJE+40F7mGtyerozIWcnmecD4DEOMULoW5Jc9aKljs
+	 j8j//NTE+BGyWrczqhdO4elD1CBsVu1iWqnpNOThMp2SnTepC2QiEQAZ6oP6jFfDKS
+	 BdlM30QsnQ1Fq8ukR9Mrl4asSdYU4kIUBJE/2QcvqA/pGN/ttJJY+BrekIWc9HurI8
+	 89yJuiYPsArkg==
+Date: Tue, 1 Dec 2026 12:57:29 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Vishnu Sankar <vishnuocv@gmail.com>
-cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, bentiss@kernel.org, 
-    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    vsankar@lenovo.com
-Subject: Re: [PATCH] HID: lenovo: Add keyboard backlight support for the X13
- detachable folio
-In-Reply-To: <20261021200841.75370-1-vishnuocv@gmail.com>
-Message-ID: <p550o127-q5os-8rqs-490q-593prs90570q@xreary.bet>
-References: <20261021200841.75370-1-vishnuocv@gmail.com>
+To: Sofia Schneider <sofia@schn.dev>
+cc: bentiss@kernel.org, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6] HID: hp: Add support for HyperX headset devices
+In-Reply-To: <20261022211357.223232-1-sofia@schn.dev>
+Message-ID: <s37380p8-320s-n77o-1p00-o80p900s19rq@xreary.bet>
+References: <20261022211357.223232-1-sofia@schn.dev>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,26 +59,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Thu, 22 Oct 2026, Vishnu Sankar wrote:
+On Thu, 22 Oct 2026, Sofia Schneider wrote:
 
-> The keyboard backlight of the ThinkPad X13 detachable folio is reached
-> over HID rather than through the EC, so thinkpad_acpi exposes nothing
-> for it and userspace can neither read the level nor set it.
+> Introduce a HID driver for HyperX Cloud III Wireless headsets,
+> supporting battery reporting and connection status.
 > 
-> The folio takes and reports the level over the same vendor reports this
-> driver already uses for the Fn-lock, mute and mic-mute indicators, so
-> register a kbd_backlight LED class device on top of them.
+> Tested with a HyperX Cloud III Wireless only, for lack of
+> other testable devices.
 > 
-> The firmware cycles the level on Fn+Space by itself.  Report the
-> resulting state to the LED class device instead of the keypress, which
-> userspace would otherwise act on a second time.
-> 
-> Tested on a ThinkPad X13 Detachable (17ef:62af), BIOS R3IET32WM.
-> 
-> Suggested-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> Signed-off-by: Vishnu Sankar <vishnuocv@gmail.com>
+> Signed-off-by: Sofia Schneider <sofia@schn.dev>
 
-Applied to hid.git#for-7.5/lenovo, thanks.
+Applied to hid.git#for-7.5/hp, thanks.
 
 -- 
 Jiri Kosina

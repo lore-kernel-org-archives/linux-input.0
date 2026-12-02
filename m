@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171557;
-	b=TfQcg3IVjX8ALbGs2aTZfHluDL7qDkKNki9u9PFISyu2FpfyYwnjOgqzBeuIaWag2wWD
-	 0PgxLsgAZMtO3FudaLElq/FbjyUU5eSHTUnEGGLjru064qV1Fr9/zBbFDKhnQrgcwGOsI
-	 9w9iddXmz2RMNvG9jm7zfjosjpt5C7mAjYSRJ2qnw1py/Z6+Fu6ym57esTC7H+jwiTPBu
-	 Q6J5rjSVw5rAsgpEIBq8CQc8vDCqVEjihzuQgQQnA+4i87DmyWIPGiJ1FC4Ji6YQcKhtA
-	 c5RmyKrXSm4KfKbQgrHrTL+U6Yd8uO/unepXgw2ptf5CGpogtDacWEyH22w4j9V1bzA==
+	t=1796171926;
+	b=0IorzmmZGkgvTDEOK71hH5OS3TmARQuv/UpFPltWzSX+A9mjsP97lcWj7mOn728zSH+A
+	 64kF8e/9uKMR5/0qXTXqip0MZzUjg54AR0QCh7cuo/crrYAkGfHoiSjJUxIo9wRJ2q3x3
+	 UOWCFjivAwIo2+65/UcG3XukQnkqqd6iqlH4RcVuhgoxy4mocA+cvi7d49EhQs3BJ2Kgf
+	 R6+Svf/EhWFCl7c22vYwrredcD3vyEhTfmXPnwgBx9K9iCIuOUhb2OrWQWpPGKy0m6Brx
+	 YnF35FTv9xtY7MWKjtsxcoqXeQFSbF0IIUXpajhrZx3dSr5o3jwMPV5P5bgHz2FwX2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171557;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=z0xoZEfLFBS1MrqJmugjKSkStWy043qDouxjrvYuOIE=;
-	b=Hb4jIoOkASr2jp+3AY1Dx1uMID4+gkkPSy3HUnCcnRIxILoNmdly2w0IWvO+Y7zyJd0+
-	 9dJKSt8wKLl/KFl14szdnPhC0NB/1uSXFTOM7qtdFaiDSoGjT5n4QW+N+RU9Grzj6NCxp
-	 dCmzn1bcNUD36u6/D78n9FXYP9jB0SlJtPzhGNlkVOY/u4dRhc8gUMagg0qsPLdehThea
-	 MKxvjI5trc7I7cZDfL35rvsJT/2wFGl26yp7NmYG/VoI1YzVGBfyKU6USDLOj8aPMjV8m
-	 kD5LhrjI6s44iCN6VSDNyAJNOf1/tP7Rdi1SdxQsbNw39H2rP2fGazhrMLJW2Avn7hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171926;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=y7YxwXacG7V0lYF+Z+/dygH64W3LBnamsnD1h2k0UlA=;
+	b=L5/YaiAiCVNSjDMRKSNELGZjGKCutphPnB6Qwkfijgq1djBTqEhFRCt8JFB4T32yByHx
+	 wl36jdOAIXJXyZ/fuIeVCTf8sizYusQcVP2JKsjeeOy+kC5upTH1HGMfKoWc/96aZMW6E
+	 3Y97iknF8EMBvESy4qH3grq4op6G4PZtM3d3JAbDARG9CDnq8VGMxKnXrDz+ara84pWpT
+	 A/02f4p9KWGQ2WMKajDon0bP+3Pb1XqtxclTbHZ3l2tqdJhn8dJT6BRY6WgrPlixEhXct
+	 TZ+diR5KOqm886v//jX07m62SrYc9CDOIQzZuOe49n7LjpuM5iahZynulE4d39J+Epg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=iaObj2IS;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06FCE606A31A;
-	Wed,  2 Dec 2026 00:32:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06FCE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R2jK/9HJ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B69A606A32A;
+	Wed,  2 Dec 2026 00:38:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=iaObj2IS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=z0xoZEfLFBS1MrqJmugjKSkStWy043qDou
-	xjrvYuOIE=; b=iaObj2ISBH9v97KTk6KEjmZ4iXVWs+YJzydJGREh4cVDI2/U1z
-	RtJB9G0Jw6D7H5BuzkaxHZJa1g0VLulk2sQc48aqgASU6GqfhjSd+UyEdrDVHu6U
-	LEPkHB60klHDPcRga0SdJBAeh/UIirepjD+okdeJYbi0RwfViSuRL17Ko=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3Q0j_Zg9rb3wZAQ--.2047S7;
-	Wed, 02 Dec 2026 08:32:27 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: dmitry.torokhov@gmail.com,
-	hansg@kernel.org
-Cc: linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	konrad.dybcio@oss.qualcomm.com,
-	kholk11@gmail.com,
-	gchan9527@gmail.com
-Subject: [PATCH 6/7] dt-bindings: input: novatek,nvt-ts - add the NT36536 compatible
-Date: Wed,  2 Dec 2026 08:31:58 +0800
-Message-ID: <20261202003159.1321846-6-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2jK/9HJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7951F00893;
+	Wed,  2 Dec 2026 00:38:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796171926;
+	bh=y7YxwXacG7V0lYF+Z+/dygH64W3LBnamsnD1h2k0UlA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R2jK/9HJ9EuAdu3Sxoq2bRANln9UccA0B6/JcSVfVb/BtmL4Ez9+bEQOlD8rBOfpz
+	 qwhVmJhBp0/Qa3KXyVBUsZidkjK2Bpyn3IZUzlQDMBRQkAkq473KNduUCUzNWHWgLI
+	 ObeC3UvIKAZA8e7bpQu6rVHW2UsXWPuoI52lWUVUBT87Ze2K/Rth41nscOotWg2tW5
+	 u5JZ1v3BF2d23vqahJY73B83N/lEQgJ9nYT+X0vH4kqhdGwo8SqTtgF5Qk/eoXJFQs
+	 +33kmnm5D5UlDLXO1282N517F51rNujqQlQ0/XgmAHvWFO6S+Rz5y77C+IT0vOHk+X
+	 5RjbsYTFHPJyw==
+Message-ID: <sashiko-outbox-244512@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/7] Input: novatek-nvt-ts - split bus independent core
+ out
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261202003159.1321846-2-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261202003159.1321846-2-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 00:38:45 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -67,48 +60,99 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgC3Q0j_Zg9rb3wZAQ--.2047S7
-X-Coremail-Antispam: 1UD129KBjvdXoW7JF47Xr1xAFWfWw45Kry8Zrb_yoWfXrX_XF
-	WxAF1kurn8tF4fKan0vwsxArnrZF4UZr97Awn8JrsYy34xCrZxJa9xG348ArW7GFW3u3Wk
-	Was3WrWvqwsrGjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbkkYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Wr0E3s1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7
-	IE14v26r126s0DM28IrcIa0xkI8VCY1x0267AKxVW5JVCq3wA2ocxC64kIII0Yj41l84x0
-	c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2
-	IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E
-	87Iv6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
-	AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
-	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x07UitxhUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAIsr
 
-The NT36536 uses the same register space and SPI framing as the parts
-already described here, it just reports a different touch packet layout.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] Input: missing dev_set_drvdata() in nvt_ts_probe() causes
+  suspend NULL deref
+--
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
- .../devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml    | 1 +
- 1 file changed, 1 insertion(+)
+commit 6091ea62bfff4d047f5416c450fcaedba40ba1e3
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-diff --git a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-index f1992c1fb76e1..4b6b05397fee3 100644
---- a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-+++ b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-@@ -17,6 +17,7 @@ properties:
-   compatible:
-     enum:
-       - novatek,nt11205-ts
-+      - novatek,nt36536-ts
-       - novatek,nt36672a-ts
- 
-   reg:
--- 
-2.53.0
+Input: novatek-nvt-ts - split bus independent core out
 
+This commit splits the Novatek NVT touchscreen driver into a
+bus-independent core and an I2C transport module.
+
+> diff --git a/drivers/input/touchscreen/novatek-nvt-ts.c b/drivers/input/t=
+ouchscreen/novatek-nvt-ts-core.c
+> similarity index 61%
+> rename from drivers/input/touchscreen/novatek-nvt-ts.c
+> rename to drivers/input/touchscreen/novatek-nvt-ts-core.c
+> index d1aa42533db2a..522b5e6131c9e 100644
+> --- a/drivers/input/touchscreen/novatek-nvt-ts.c
+> +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
+
+[ ... ]
+
+> @@ -192,7 +110,7 @@ static void nvt_ts_stop(struct input_dev *dev)
+>  	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+>  }
+> =20
+> -static int nvt_ts_suspend(struct device *dev)
+> +int nvt_ts_suspend(struct device *dev)
+>  {
+>  	struct nvt_ts_data *data =3D dev_get_drvdata(dev);
+> =20
+> @@ -204,7 +122,7 @@ static int nvt_ts_suspend(struct device *dev)
+>  	return 0;
+>  }
+> =20
+> -static int nvt_ts_resume(struct device *dev)
+> +int nvt_ts_resume(struct device *dev)
+>  {
+>  	struct nvt_ts_data *data =3D dev_get_drvdata(dev);
+> =20
+> @@ -216,17 +134,15 @@ static int nvt_ts_resume(struct device *dev)
+>  	return 0;
+>  }
+> =20
+> -static DEFINE_SIMPLE_DEV_PM_OPS(nvt_ts_pm_ops, nvt_ts_suspend, nvt_ts_re=
+sume);
+> -
+> -static int nvt_ts_probe(struct i2c_client *client)
+> +int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_op=
+s,
+> +		 int irq, unsigned int bustype, const char *name)
+>  {
+> -	struct device *dev =3D &client->dev;
+>  	int error, width, height, irq_type;
+>  	struct nvt_ts_data *data;
+>  	const struct nvt_ts_i2c_chip_data *chip;
+>  	struct input_dev *input;
+> =20
+> -	if (!client->irq) {
+> +	if (!irq) {
+>  		dev_err(dev, "Error no irq specified\n");
+>  		return -EINVAL;
+>  	}
+> @@ -235,14 +151,13 @@ static int nvt_ts_probe(struct i2c_client *client)
+>  	if (!data)
+>  		return -ENOMEM;
+> =20
+> -	chip =3D device_get_match_data(&client->dev);
+> +	chip =3D device_get_match_data(dev);
+>  	if (!chip)
+>  		return -EINVAL;
+> =20
+>  	data->dev =3D dev;
+> -	data->bus_ops =3D &nvt_ts_i2c_bus_ops;
+> -	data->irq =3D client->irq;
+> -	i2c_set_clientdata(client, data);
+> +	data->bus_ops =3D bus_ops;
+> +	data->irq =3D irq;
+
+[Severity: High]
+Does removing i2c_set_clientdata(client, data) without calling
+dev_set_drvdata(dev, data) cause a NULL pointer dereference in
+nvt_ts_suspend() and nvt_ts_resume()?
+
+nvt_ts_suspend() and nvt_ts_resume() fetch data via dev_get_drvdata(dev)
+and immediately access &data->input->mutex, while input_set_drvdata(input,
+data) later in nvt_ts_probe() only sets driver data on the child input
+device.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202003159.1321=
+846-1-xiaqinghuan@mail.ustc.edu.cn?part=3D2

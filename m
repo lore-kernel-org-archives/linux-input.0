@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192084;
-	b=dt5ESxSeiWd3FY6qxeBgagVzipWWzzUljeaK6s2w5XHYmBpauyF6Un7a/RTVREH5sVNd
-	 Epupo+6b98xCrJ68oe/BXSohtA0vNm9Iaxp5F2AY2xWLDhnpecEDlgpxYCV6/PomyG54I
-	 0/KLgDoaty0FL8PW+X93/XQV6EqQz7IhlxjEASTKPjh74qMBloeDJV11PbHCj2J4kJ6US
-	 4EhApeTItZKkveK7AQ3zd23DNTk3rr6VznVwxoU1jQX76SRvOgLuuStYNwHqUg1oZ8zW+
-	 BapV/8pZI5ZUwCF1TxLosvSAkn5hlisvZSyKqdIGFNvO/+kP6JTXvYtGkcLydpeg1yg==
+	t=1796192090;
+	b=q4C33R7f2i3CUDM2/c6Uq27fD7BRDszBHL0jcuAHSAdL36+Gor+K3tU6jPY62w3tIpZs
+	 KYvKLL+T2hyfikp9SOqcqVZQpHQBsFeMmkUUYzZM1GEvA8i2BViSNE6PxbkrEz5abdbCq
+	 acurYkFLwxQwTwaZ5etnqZRL/va4hONG6uuLITFNsyOJ/jX9bD+pJCh8oF743yhW6YMYH
+	 Lcu6GGn3kZdaYVDRhIdMZpACzzIl0WHf/JudSPBKi7rBVll3t7bXpKzfDkvLOsUrN00rX
+	 D7wNfYuWkGobkOAsK+Bva5TI33zrye2cL8XLbr3OR6AY62ZT1Q9QSTBY92JHKv0cshA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192090;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=Ot90+zqkVwvtS+DmfFdpBgreG/An5AwwVxF70EibJrQ=;
-	b=J3TozIIRuY9niGdJeoNkuBG1afPPAxVrWW+XxQ/uDP6Iz+lCHM7bRY/YL4W4E/p7K8ih
-	 XA35D2ceVQJq3SoMFFBDNdHBZsg0B+Lx7fBefR7IEw14OZ+Jrr4VntCQ10BNnwH/O13Kb
-	 h6iZMpBgyXQL30ypInQDLo1KafH0TGtCFYig9YF06Iradw6IXuWCoZh5VhhNEwP/9O6RJ
-	 fMYO59R2TsaI86k1PqamQsLdm1f0oos+0OvRhhpJ62bzuaGNnnnEvtY5hpbOJXjbViiej
-	 oSjUzF4kh294+hxqPbQHyrMHEALHGAq8KbcZANu+m5fcPPZNZBhfdDJ1UXK1xBizhHw==
+	bh=YlN3PZbYekwasXt0XXybpk4a1GXV7sV2FhXjoYfihdA=;
+	b=2LxqbW+wUpGPa1YwfzdY3HfSnCRAwokmtTGnAjHRm+nbCocENvryzIRM7dcpEdz+rqha
+	 VO/q5rWL60Iyby4Gdrck8dFcDIG8EyWQO7yM+ZQR37xSR9fQrJ9qjUs0hFJqplZEuij1a
+	 jRzO2GZBgs4HU1ISn2p3XIu0pnhwtrVeJCi0otCLITvlWiWvesro1E21Pgl9d5XAPiAtS
+	 XU5JAB+KsgGjESezWLEklPaRGuWWR1CQmh5/BMQXvbLV+11j/T0+TBydD1iOR5d0xlLIY
+	 2GYd9PyLShHuOjOVLUm3YlMF2ZTDrBR+xTpDf0q7tdFpA5h13lrTZqVO7itldKS/QiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="s/E2KJG3";
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vOfp6ICN;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98E1F606A690;
-	Wed,  2 Dec 2026 06:14:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E1F606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDF7A606A329;
+	Wed,  2 Dec 2026 06:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDF7A606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=s/E2KJG3
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vOfp6ICN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=Ot90+zqkVwvtS+DmfFdpBgreG/An5AwwVx
-	F70EibJrQ=; b=s/E2KJG3RGw+XZhIPghxiGVnX9yE5npnKFHfKnn9vrZgP2f5Wx
-	xRlVvGWHu7iOA5fEYkk8pn404hBZ7JIvC7qE8UVDukvVkhHrnQqetWl70t7bKxXc
-	ymd2M9PZLCGPrg9W42vhLdOh29qgPJTYJWW2em+5sFcjwp0ZnOZ989AxA=
+	Content-Transfer-Encoding; bh=YlN3PZbYekwasXt0XXybpk4a1GXV7sV2Fh
+	XjoYfihdA=; b=vOfp6ICNly/nUj38at0bL6GRg1CiQICaiOhZuEoFbymIqDyqa3
+	MQySMnh4V7tB1Ob9I2w0aVR13gyV33OWR3U2e0Ox9+VMuNfNU+Bi6EewmTlgbsGn
+	evEtXIxjCxSBHC1Gak8t6oKPPH7QW2T3zy8uljyVOqM3N/4QWz8VAVXUI=
 Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnJzw2tw9r4SkbAQ--.420S5;
-	Wed, 02 Dec 2026 14:14:36 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCnJzw2tw9r4SkbAQ--.420S6;
+	Wed, 02 Dec 2026 14:14:40 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: dmitry.torokhov@gmail.com,
 	hansg@kernel.org
@@ -53,9 +53,9 @@ Cc: linux-input@vger.kernel.org,
 	konrad.dybcio@oss.qualcomm.com,
 	kholk11@gmail.com,
 	gchan9527@gmail.com
-Subject: [PATCH v4 4/7] dt-bindings: input: novatek,nvt-ts - allow SPI wiring
-Date: Wed,  2 Dec 2026 14:14:11 +0800
-Message-ID: <20261202061414.548247-4-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v4 5/7] Input: novatek-nvt-ts - add NT36536 packet decoding
+Date: Wed,  2 Dec 2026 14:14:12 +0800
+Message-ID: <20261202061414.548247-5-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202061414.548247-1-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261202061414.548247-1-xiaqinghuan@mail.ustc.edu.cn>
@@ -69,34 +69,61 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCnJzw2tw9r4SkbAQ--.420S5
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cw48WFW8AF43tryxAw15XFb_yoW8Cr4fpF
-	s8Cr43KF4DXw1fKw4Sqa4vk3W5AFWxJry5KF9xtr18Gwn09FsYvr4SyFn5WF1rJrZ7ZF13
-	KrWv934fKwnxAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
-	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
-	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
-	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
-	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
-	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
-	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
-	Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
-	43ZEXa7IU8wjjDUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAosL
+X-CM-TRANSID:3pYKCgCnJzw2tw9r4SkbAQ--.420S6
+X-Coremail-Antispam: 1UD129KBjvAXoWfGF18AFW8uw45AFy5Xw4xJFb_yoW8WFWkZo
+	WfXFnxX3WxK34DC39rCwn5tFnrX3WfWr15ursxKw1DAanxJw4Yga4Ika4jvF47WwsYkr45
+	try5XFyFya98tF1xn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUO27k0a2IF6w4kM7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0
+	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87
+	I2jVAFwI0_JF0E3s1l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2
+	F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjx
+	v20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2
+	z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
+	AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1l
+	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04
+	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
+	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
+	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
+	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
+	vEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIev
+	Ja73UjIFyTuYvjxUgebkDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAApsK
 
-The controllers described by this binding can be connected over SPI as well
-as over I2C, so reference spi-peripheral-props.yaml and add a SPI example.
+NT36xxx controllers differ from the NT11205 in the touch packet layout:
+the report starts with the touch records and the checksum of their first
+64 bytes follows at offset 64, coordinates are 16 bit big endian and the
+fifth byte of a record holds the contact width. They also have no
+parameter block, so the geometry comes from the device tree and the
+number of slots from the chip data.
 
-The compatible strings are unchanged: the bus is implied by the node the
-touchscreen is a child of.
+Add a per chip report callback and move the NT11205 decoding behind it, add
+the NT36xxx decoding with its packet checksum, and make the parameter block
+read conditional on the chip data advertising a chip id.
+
+The NT36536 itself is a no-flash part and needs its firmware downloaded by
+the host before it reports touches; that is a separate patch, so this one
+only adds the SPI match entries and the binding compatible.
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
+Changes in v4:
+- only register ABS_MT_TOUCH_MAJOR for controllers whose packets carry the
+  contact width; the NT11205 and NT36672A do not report one.
+- the NT36xxx report is 108 bytes, the first 64 bytes are summed up by the
+  byte at offset 64; read that much instead of 109 bytes.
+
+Changes in v3:
+- include <linux/bitfield.h> for FIELD_GET(); it is currently only reachable
+  through architecture headers, so the file does not build on x86_64.
+- decode the touch records from the start of the report and checksum its
+  first 64 bytes: the first byte of a register read is the first report
+  byte, so the previous offsets shifted every record by one.
+- set up ABS_MT_TOUCH_MAJOR, otherwise the input core drops the width that
+  the NT36xxx decoder reports.
+- for controllers without a parameter block, set the X and Y capabilities
+  before touchscreen_parse_properties() so that the device tree geometry is
+  applied to them, and reject a device tree that carries none.
+- keep EXPORT_SYMBOL_GPL(nvt_nt36672a_ts_data) next to its definition.
 
 *** AI-assistance disclosure ***
 This patch was prepared with the help of an LLM coding assistant.  The
@@ -104,44 +131,405 @@ author reviewed every line, checked every quoted claim against the tree,
 and ran the gates quoted in the cover letter; the design decisions and
 any errors are the author's.
 
- .../input/touchscreen/novatek,nvt-ts.yaml     | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../input/touchscreen/novatek-nvt-ts-core.c   | 192 +++++++++++++++---
+ .../input/touchscreen/novatek-nvt-ts-i2c.c    |   2 +-
+ .../input/touchscreen/novatek-nvt-ts-spi.c    |   4 +-
+ drivers/input/touchscreen/novatek-nvt-ts.h    |  30 ++-
+ 4 files changed, 189 insertions(+), 39 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-index bd6a60486d1f1..f1992c1fb76e1 100644
---- a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-+++ b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-@@ -11,6 +11,7 @@ maintainers:
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
+index d0e2c8bf22157..89e7f1eaf39c9 100644
+--- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
++++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
+@@ -9,8 +9,10 @@
+  * Copyright (c) 2023 Hans de Goede <hdegoede@redhat.com>
+  */
  
- allOf:
-   - $ref: touchscreen.yaml#
-+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++#include <linux/bitfield.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
++#include <linux/irq.h>
+ #include <linux/input/mt.h>
+ #include <linux/module.h>
+ #include <linux/property.h>
+@@ -31,9 +33,12 @@ static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t co
+ 	return data->bus_ops->read(data, reg, buf, count);
+ }
  
- properties:
-   compatible:
-@@ -59,4 +60,24 @@ examples:
-         };
-     };
+-static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
++/*
++ * NT11205/NT36672A packet: one record per touch slot, 6 bytes each, 12 bit
++ * coordinates packed as x = b[1] << 4 | b[3] >> 4, y = b[2] << 4 | b[3] & 0xf.
++ */
++static int nvt_ts_report_nt11205(struct nvt_ts_data *data)
+ {
+-	struct nvt_ts_data *data = dev_id;
+ 	struct device *dev = data->dev;
+ 	int i, error, slot, x, y;
+ 	bool active;
+@@ -42,7 +47,7 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+ 	error = nvt_ts_read_data(data, NVT_TS_TOUCH_START, data->buf,
+ 				 data->max_touches * NVT_TS_TOUCH_SIZE);
+ 	if (error)
+-		return IRQ_HANDLED;
++		return error;
  
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    spi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
+ 	for (i = 0; i < data->max_touches; i++) {
+ 		touch = &data->buf[i * NVT_TS_TOUCH_SIZE];
+@@ -81,6 +86,77 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+ 	input_mt_sync_frame(data->input);
+ 	input_sync(data->input);
+ 
++	return 0;
++}
 +
-+        touchscreen@0 {
-+            compatible = "novatek,nt36672a-ts";
-+            reg = <0>;
-+            spi-max-frequency = <4000000>;
-+            interrupts-extended = <&tlmm 31 IRQ_TYPE_EDGE_RISING>;
-+            reset-gpios = <&tlmm 32 GPIO_ACTIVE_LOW>;
-+            vcc-supply = <&vreg_l22a_2p85>;
-+            iovcc-supply = <&vreg_l14a_1p8>;
-+            touchscreen-size-x = <1080>;
-+            touchscreen-size-y = <2246>;
-+        };
-+    };
++/*
++ * NT36xxx checksum: the byte at NVT_TS_NT36XXX_CHECKSUM is the two's
++ * complement of the sum of the first 64 bytes of the report.
++ */
++static bool nvt_ts_nt36xxx_checksum_ok(const u8 *buf)
++{
++	u8 sum = 0;
++	int i;
 +
- ...
++	for (i = 0; i < NVT_TS_NT36XXX_CHECKSUM; i++)
++		sum += buf[i];
++
++	return (u8)(~sum + 1) == buf[NVT_TS_NT36XXX_CHECKSUM];
++}
++
++/*
++ * NT36xxx packet: 6 byte touch records at the start of the report with the
++ * checksum at offset 64, coordinates are 16 bit big endian and b[5] carries
++ * the width.
++ */
++static int nvt_ts_report_nt36xxx(struct nvt_ts_data *data)
++{
++	struct device *dev = data->dev;
++	int i, error;
++
++	error = nvt_ts_read_data(data, NVT_TS_TOUCH_START, data->buf,
++				 NVT_TS_NT36XXX_PACKET_SIZE);
++	if (error)
++		return error;
++
++	if (!nvt_ts_nt36xxx_checksum_ok(data->buf)) {
++		dev_dbg(dev, "bad touch packet checksum\n");
++		return -EIO;
++	}
++
++	for (i = 0; i < data->max_touches; i++) {
++		const u8 *touch = &data->buf[i * NVT_TS_TOUCH_SIZE];
++		u8 state = FIELD_GET(NVT_TS_TOUCH_TYPE_MASK, touch[0]);
++		unsigned int id = (touch[0] >> NVT_TS_TOUCH_SLOT_SHIFT) - 1;
++		unsigned int x, y, width;
++
++		if (state != NVT_TS_TOUCH_NEW && state != NVT_TS_TOUCH_UPDATE)
++			continue;
++		if (id >= data->max_touches)
++			continue;
++
++		x = get_unaligned_be16(&touch[1]);
++		y = get_unaligned_be16(&touch[3]);
++		width = touch[5] ?: 1;
++
++		input_mt_slot(data->input, id);
++		input_mt_report_slot_state(data->input, MT_TOOL_FINGER, true);
++		touchscreen_report_pos(data->input, &data->prop, x, y, true);
++		input_report_abs(data->input, ABS_MT_TOUCH_MAJOR, width);
++	}
++
++	input_mt_sync_frame(data->input);
++	input_sync(data->input);
++
++	return 0;
++}
++
++static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
++{
++	struct nvt_ts_data *data = dev_id;
++
++	data->chip->report_touches(data);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -137,9 +213,10 @@ int nvt_ts_resume(struct device *dev)
+ EXPORT_SYMBOL_GPL(nvt_ts_resume);
+ 
+ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+-		 const struct nvt_ts_i2c_chip_data *chip, int irq,
++		 const struct nvt_ts_chip_data *chip, int irq,
+ 		 unsigned int bustype, const char *name)
+ {
++	unsigned long irq_flags;
+ 	int error, width, height, irq_type;
+ 	struct nvt_ts_data *data;
+ 	struct input_dev *input;
+@@ -157,6 +234,7 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+ 
+ 	data->dev = dev;
+ 	data->bus_ops = bus_ops;
++	data->chip = chip;
+ 	data->irq = irq;
+ 
+ 	/*
+@@ -191,33 +269,52 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+ 
+ 	/* Wait for controller to come out of reset before params read */
+ 	msleep(100);
+-	error = nvt_ts_read_data(data, NVT_TS_PARAMETERS_START,
+-				 data->buf, NVT_TS_PARAMS_SIZE);
++
++	width = 0;
++	height = 0;
++	irq_type = -1;
++
++	if (chip->chip_id) {
++		/*
++		 * NT11205/NT36672A describe themselves: geometry, slot count
++		 * and interrupt type all come from the parameter block.
++		 */
++		error = nvt_ts_read_data(data, NVT_TS_PARAMETERS_START,
++					 data->buf, NVT_TS_PARAMS_SIZE);
++		if (error)
++			goto out_power_down;
++
++		width = get_unaligned_be16(&data->buf[NVT_TS_PARAMS_WIDTH]);
++		height = get_unaligned_be16(&data->buf[NVT_TS_PARAMS_HEIGHT]);
++		data->max_touches = data->buf[NVT_TS_PARAMS_MAX_TOUCH];
++		irq_type = data->buf[NVT_TS_PARAMS_IRQ_TYPE];
++
++		if (width > NVT_TS_MAX_SIZE || height >= NVT_TS_MAX_SIZE ||
++		    data->max_touches > NVT_TS_MAX_TOUCHES ||
++		    irq_type >= ARRAY_SIZE(nvt_ts_irq_type) ||
++		    data->buf[NVT_TS_PARAMS_CHIP_ID] != chip->chip_id) {
++			dev_err(dev, "Unsupported touchscreen parameters: %*ph\n",
++				NVT_TS_PARAMS_SIZE, data->buf);
++			error = -EIO;
++			goto out_power_down;
++		}
++
++		dev_dbg(dev, "Detected %dx%d touchscreen with %d max touches\n",
++			width, height, data->max_touches);
++
++		if (data->buf[NVT_TS_PARAMS_MAX_BUTTONS])
++			dev_warn(dev, "Touchscreen buttons are not supported\n");
++	} else {
++		/* No parameter block: geometry comes from DT, slots from chip data */
++		data->max_touches = chip->max_touches;
++	}
++
++out_power_down:
+ 	gpiod_set_value_cansleep(data->reset_gpio, 1); /* Put back in reset */
+ 	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+ 	if (error)
+ 		return error;
+ 
+-	width  = get_unaligned_be16(&data->buf[NVT_TS_PARAMS_WIDTH]);
+-	height = get_unaligned_be16(&data->buf[NVT_TS_PARAMS_HEIGHT]);
+-	data->max_touches = data->buf[NVT_TS_PARAMS_MAX_TOUCH];
+-	irq_type = data->buf[NVT_TS_PARAMS_IRQ_TYPE];
+-
+-	if (width > NVT_TS_MAX_SIZE || height >= NVT_TS_MAX_SIZE ||
+-	    data->max_touches > NVT_TS_MAX_TOUCHES ||
+-	    irq_type >= ARRAY_SIZE(nvt_ts_irq_type) ||
+-	    data->buf[NVT_TS_PARAMS_CHIP_ID] != chip->chip_id) {
+-		dev_err(dev, "Unsupported touchscreen parameters: %*ph\n",
+-			NVT_TS_PARAMS_SIZE, data->buf);
+-		return -EIO;
+-	}
+-
+-	dev_dbg(dev, "Detected %dx%d touchscreen with %d max touches\n",
+-		width, height, data->max_touches);
+-
+-	if (data->buf[NVT_TS_PARAMS_MAX_BUTTONS])
+-		dev_warn(dev, "Touchscreen buttons are not supported\n");
+-
+ 	input = devm_input_allocate_device(dev);
+ 	if (!input)
+ 		return -ENOMEM;
+@@ -227,9 +324,23 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+ 	input->open = nvt_ts_start;
+ 	input->close = nvt_ts_stop;
+ 
+-	input_set_abs_params(input, ABS_MT_POSITION_X, 0, width - 1, 0, 0);
+-	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, height - 1, 0, 0);
++	if (width)
++		input_set_abs_params(input, ABS_MT_POSITION_X, 0, width - 1, 0, 0);
++	else
++		input_set_capability(input, EV_ABS, ABS_MT_POSITION_X);
++	if (height)
++		input_set_abs_params(input, ABS_MT_POSITION_Y, 0, height - 1, 0, 0);
++	else
++		input_set_capability(input, EV_ABS, ABS_MT_POSITION_Y);
++	if (chip->reports_width)
++		input_set_abs_params(input, ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0);
++
+ 	touchscreen_parse_properties(input, true, &data->prop);
++	if (!input_abs_get_max(input, ABS_MT_POSITION_X) ||
++	    !input_abs_get_max(input, ABS_MT_POSITION_Y)) {
++		dev_err(dev, "touchscreen-size-x and/or -y missing\n");
++		return -EINVAL;
++	}
+ 
+ 	error = input_mt_init_slots(input, data->max_touches,
+ 				    INPUT_MT_DIRECT | INPUT_MT_DROP_UNUSED);
+@@ -239,9 +350,13 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+ 	data->input = input;
+ 	input_set_drvdata(input, data);
+ 
++	if (irq_type >= 0)
++		irq_flags = nvt_ts_irq_type[irq_type];
++	else
++		irq_flags = irq_get_trigger_type(data->irq) ?: IRQF_TRIGGER_FALLING;
++
+ 	error = devm_request_threaded_irq(dev, data->irq, NULL, nvt_ts_irq,
+-					  IRQF_ONESHOT | IRQF_NO_AUTOEN |
+-						nvt_ts_irq_type[irq_type],
++					  IRQF_ONESHOT | IRQF_NO_AUTOEN | irq_flags,
+ 					  name, data);
+ 	if (error) {
+ 		dev_err(dev, "failed to request irq: %d\n", error);
+@@ -258,16 +373,29 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+ }
+ EXPORT_SYMBOL_GPL(nvt_ts_probe);
+ 
+-const struct nvt_ts_i2c_chip_data nvt_nt11205_ts_data = {
++const struct nvt_ts_chip_data nvt_nt11205_ts_data = {
+ 	.chip_id = 0x05,
++	.report_touches = nvt_ts_report_nt11205,
+ };
+ EXPORT_SYMBOL_GPL(nvt_nt11205_ts_data);
+ 
+-const struct nvt_ts_i2c_chip_data nvt_nt36672a_ts_data = {
++const struct nvt_ts_chip_data nvt_nt36672a_ts_data = {
+ 	.chip_id = 0x08,
++	.report_touches = nvt_ts_report_nt11205,
+ };
+ EXPORT_SYMBOL_GPL(nvt_nt36672a_ts_data);
+ 
++/*
++ * NT36xxx parts have no parameter block and (in the no-flash variants) need
++ * their firmware downloaded by the host, so max_touches comes from here.
++ */
++const struct nvt_ts_chip_data nvt_nt36536_ts_data = {
++	.max_touches = NVT_TS_MAX_TOUCHES,
++	.reports_width = true,
++	.report_touches = nvt_ts_report_nt36xxx,
++};
++EXPORT_SYMBOL_GPL(nvt_nt36536_ts_data);
++
+ MODULE_DESCRIPTION("Novatek NVT touchscreen core driver");
+ MODULE_AUTHOR("Hans de Goede <hdegoede@redhat.com>");
+ MODULE_LICENSE("GPL");
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts-i2c.c b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+index 8991a0d531a45..1dec7bbba7cec 100644
+--- a/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
++++ b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+@@ -45,7 +45,7 @@ static const struct nvt_ts_bus_ops nvt_ts_i2c_bus_ops = {
+ 
+ static int nvt_ts_i2c_probe(struct i2c_client *client)
+ {
+-	const struct nvt_ts_i2c_chip_data *chip = i2c_get_match_data(client);
++	const struct nvt_ts_chip_data *chip = i2c_get_match_data(client);
+ 
+ 	if (!chip)
+ 		return -EINVAL;
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
+index 8840e764623d3..4691b97a7e523 100644
+--- a/drivers/input/touchscreen/novatek-nvt-ts-spi.c
++++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
+@@ -61,7 +61,7 @@ static const struct nvt_ts_bus_ops nvt_ts_spi_bus_ops = {
+ 
+ static int nvt_ts_spi_probe(struct spi_device *spi)
+ {
+-	const struct nvt_ts_i2c_chip_data *chip = spi_get_device_match_data(spi);
++	const struct nvt_ts_chip_data *chip = spi_get_device_match_data(spi);
+ 
+ 	if (!chip)
+ 		return -EINVAL;
+@@ -72,6 +72,7 @@ static int nvt_ts_spi_probe(struct spi_device *spi)
+ 
+ static const struct of_device_id nvt_ts_spi_of_match[] = {
+ 	{ .compatible = "novatek,nt11205-ts", .data = &nvt_nt11205_ts_data },
++	{ .compatible = "novatek,nt36536-ts", .data = &nvt_nt36536_ts_data },
+ 	{ .compatible = "novatek,nt36672a-ts", .data = &nvt_nt36672a_ts_data },
+ 	{ }
+ };
+@@ -79,6 +80,7 @@ MODULE_DEVICE_TABLE(of, nvt_ts_spi_of_match);
+ 
+ static const struct spi_device_id nvt_ts_spi_id[] = {
+ 	{ .name = "nt11205-ts", .driver_data = (unsigned long)&nvt_nt11205_ts_data },
++	{ .name = "nt36536-ts", .driver_data = (unsigned long)&nvt_nt36536_ts_data },
+ 	{ .name = "nt36672a-ts", .driver_data = (unsigned long)&nvt_nt36672a_ts_data },
+ 	{ }
+ };
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
+index 096f7ade4f513..7e2b207acb947 100644
+--- a/drivers/input/touchscreen/novatek-nvt-ts.h
++++ b/drivers/input/touchscreen/novatek-nvt-ts.h
+@@ -32,6 +32,13 @@
+ #define NVT_TS_MAX_TOUCHES		10
+ #define NVT_TS_MAX_SIZE			4096
+ 
++/* NT36xxx touch report: 108 bytes, checksum at 64 covers the first 64 */
++#define NVT_TS_NT36XXX_PACKET_SIZE	108
++#define NVT_TS_NT36XXX_CHECKSUM		64
++
++/* Large enough for every packet this driver reads */
++#define NVT_TS_MAX_PACKET		NVT_TS_NT36XXX_PACKET_SIZE
++
+ #define NVT_TS_TOUCH_INVALID		0xff
+ #define NVT_TS_TOUCH_SLOT_SHIFT		3
+ #define NVT_TS_TOUCH_TYPE_MASK		GENMASK(2, 0)
+@@ -52,30 +59,43 @@ struct nvt_ts_bus_ops {
+ 	int (*read)(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count);
+ };
+ 
+-struct nvt_ts_i2c_chip_data {
++/**
++ * struct nvt_ts_chip_data - per controller variant data
++ * @chip_id: chip id expected in the parameter block, 0 when the controller
++ *	     has no parameter block at all
++ * @max_touches: touch slots, used when there is no parameter block
++ * @reports_width: the packets of this controller carry the contact width
++ * @report_touches: decode one touch packet into input events
++ */
++struct nvt_ts_chip_data {
+ 	u8 chip_id;
++	unsigned int max_touches;
++	bool reports_width;
++	int (*report_touches)(struct nvt_ts_data *data);
+ };
+ 
+ struct nvt_ts_data {
+ 	struct device *dev;
+ 	const struct nvt_ts_bus_ops *bus_ops;
++	const struct nvt_ts_chip_data *chip;
+ 	struct input_dev *input;
+ 	int irq;
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator_bulk_data regulators[2];
+ 	struct touchscreen_properties prop;
+ 	int max_touches;
+-	u8 buf[NVT_TS_TOUCH_SIZE * NVT_TS_MAX_TOUCHES];
++	u8 buf[NVT_TS_MAX_PACKET];
+ };
+ 
+ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
+-		 const struct nvt_ts_i2c_chip_data *chip, int irq,
++		 const struct nvt_ts_chip_data *chip, int irq,
+ 		 unsigned int bustype, const char *name);
+ 
+ int nvt_ts_suspend(struct device *dev);
+ int nvt_ts_resume(struct device *dev);
+ 
+-extern const struct nvt_ts_i2c_chip_data nvt_nt11205_ts_data;
+-extern const struct nvt_ts_i2c_chip_data nvt_nt36672a_ts_data;
++extern const struct nvt_ts_chip_data nvt_nt11205_ts_data;
++extern const struct nvt_ts_chip_data nvt_nt36672a_ts_data;
++extern const struct nvt_ts_chip_data nvt_nt36536_ts_data;
+ 
+ #endif /* _NOVATEK_NVT_TS_H */
 

@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796173710;
-	b=gqSIXDmdx3n2hoekovU42cWg3xnSASX89fGhpWb3e2Kdq+f/F0/cJrif3N+TOodLca2A
-	 i0prEEDZ+L3DDvHkbcsb6qXKnEoUuAHNVTpXgjw1x+PA2mOF6cXt99MUkeq8uoXrFtK5R
-	 Ll3qDCIjujcI3Qw+WfdkiU6Ivyny9yCsC4BGlbFeRPsv3UOZ+mJvDZ8ghu51LMRPwm35a
-	 /B8Ty7Omn1XMJKi0K4s+N8JbEH2ezLu0z2hUhfScAyR/7VvbrU5ACg00mYFokQlTPJY8Q
-	 j8NUxXzPE4bJ47Aa45HIS55hG+4K44GmaEE0kfPgymm4OiZz9b04q3W5Q6sU+gRvLyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173710;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=84fS81NL2lZR00js5NQjuJkhGytBgbOxQSDORLwZXE0=;
-	b=Y5fUlCibKS58Tkt9sOFIItboJKknJDJ38X45pLzmgoodfSJjOD0VW/BWjGUGV45Aowz5
-	 h7KB6qIxDR/DvUazHndx1cWZMEu6UHkO8EdvNlzhSMPGJTOKyjgBgi3RncQdUaF8um/xL
-	 udQfVoIN6AJm+jJ9Yw1Fr0+fsCN56iCkGFgnmf7lhPnDMxsMZaDa+o7MMY/axB9C6W5G4
-	 60JXxMjAjeNzTWjd9yj6Gc+dAs/w30d50dQIz1N5qsjLHcTSI4Rx0ew7czYQ7m2YFdPXr
-	 Yv8Imx4mdKvBHuEHJ61qv2gO8DpGoIIK/S3G2fsUCGjDQp6hSpX9P1kufVlcz8/0eUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X0oXKeVh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796174135;
+	b=SSrCvTn/sohh6v7oDDcRcYD3cHb0JMwGda7yWtOOfY3THDn7bP26oY+t0OvNjnse2Uj/
+	 gV5BmVxESHUJrOmrcc1BAc2hTGebifoE5FxMSMsm0gAXhjv6ArOizrNzGCJ+5ZJ/Y9ppo
+	 CdNTgr15bDWv1WkYVGNPXzn59cLBrzVTz3hyie1v4iuaic69ZiTzauwT7iuPyc3uI8OwQ
+	 ciWGaDP9mCU1nWqIl3jGysAzVe5VquQLBUj3QqiXAQ+uyNGnniVP3484hnWH7WV9uBg6L
+	 Ep+hw7i3TRgdJKuwhu0ZkXfbTlYRznPYVPbaSOVEpZjo1A8CCfqWofUwRTRS6zA3C6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174135;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=YsUznmMr6U8m2su4gxzzTt7KUwdoyctTIT3s+LlPnG0=;
+	b=E96Vvz6qpJCdnrVnHn+NMRIreAYAx/nY8JLz8kC2s/zCRyQPjKI7lVMO/r6lrGmoQaX0
+	 D8bfX0T8BFLnedkH8jjUxUMbBvpy/P6QSnM6hObQ9dM/9xpwk1Ue+Cw01dBjRm+XQBtMO
+	 NmsTCrwSmPFSEsXaQsGSM2SRmn97nxlXyuqyu/FAYeBNmrIzoWSmIJ1Bid0XGLFIvrIRh
+	 xsHvmG3hx/u39cg7lmJ07QVzdcT8gVzwUw2c4KbffY1caG4vfS0ZmBjHaYvbm8MKIC2Sv
+	 Av+iGwzWM3zzxwvaMV+wIMykLkkebbwjPPenxvt68NOTTx+uv/W1abggD00gkK5Bnqg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPQ8EJ+Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CF9606A31A
-	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 01:08:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68CF9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6512F606A327;
+	Wed,  2 Dec 2026 01:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X0oXKeVh
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c148d4dbfbso10452129e87.3
-        for <linux-input@vger.kernel.org>; Tue, 01 Dec 2026 17:08:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796173709; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bBCH7QgodRWwbmJLCqUyHm2FzHW6IaLMPR6VsJaxrsQCfMnFF+r6hb+2SKZGFOZWs4
-         so9tY7Ydg+763yduQMWqsP4xZy6J3+7gEcTG3jBF7N1QrEVc2vimI70QOV8NjLwuR8wm
-         2JGIimv01tAIZY18k+kctu0T5W9J27BhQNJ8CGy9EwIb9mfe+N1aee6ISCb6lbsGdlp4
-         kZsXo7IL2f2GphTV6YCE6IRlEhhXoe7BJygRD13WgbDQaBvdvZTHQDl+dhJd9EkCedtT
-         zmX/jdqojJxfvek9kt929yuzekmxaszDx9/Akg5ayz17KbO3bOEg0KMKXyhnxL7MbmUP
-         b1Hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=84fS81NL2lZR00js5NQjuJkhGytBgbOxQSDORLwZXE0=;
-        fh=F1EwQLQvDV1yKH3AsbBJi52Gf7HZ539wHWe9D1TCJv4=;
-        b=eOpv8WEymCRjycPcRmv8vIbEPbg6RGmRO8ky2ClipEauxAHOn+kWNLBA4DGlwVC2hH
-         qEkCWauyG+twr/MAdsXfJaG49X5JiS4QRrUHetKgIQaHLSfTs/LFEQUSz60z8vEs/KKN
-         Q3bhhUt1qQsEoCu/OusHxbY/GeqCHPSG3gGEfllHXQ5npGrR0t+pSm+dSV1OahJCntZm
-         CmeFV1K1ULkbrwFiyilBDwjY1pv7PKcpV2ABoIQZvqrN0h2/Fso51CYgMWAbc4ZJHZkm
-         Gor9alx7st2HxUvCIhjUbt9AnYzDlMIL9ciudKhs2VgYHMiRp+8AnNNN6rsIJDoc1tB0
-         TOTA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796173709; x=1796778509; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=84fS81NL2lZR00js5NQjuJkhGytBgbOxQSDORLwZXE0=;
-        b=X0oXKeVhaKkH5Zay55apYMRsSTWMByqIRx8YOsldYKrhgKDj9mGnBqpkFgBtPbkrHp
-         no5WIXjzOiWzf4PGWxU7s7XYuI3O/Bst0MDh3pMJUSjsxnQyzkY/QXnYmGjlUXOVdklJ
-         LJ99FLM1wg64QxJ929kP/rXPAul0gZbA8gm2x6g34wTmsoPLQoLXa/vTebNH2oXlHkMJ
-         SKiyUnMzJRZCU8ESBT8oaiwJs/NV3LFZPvdKjc2TNj0s8gsJLGkVU1Hf1W6mT+TkbHUr
-         mRi6rZmc8m3uuV8OV4R6ndFojgMiIo7/oaInukBl+Qawg7ey/jXHqF9Y3trs3fF5U1RL
-         z52g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796173709; x=1796778509;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=84fS81NL2lZR00js5NQjuJkhGytBgbOxQSDORLwZXE0=;
-        b=BSVBCyiYSJU3GHqYJWx+VEKSIL0behdrfh+aaNVSoLD+rSnX3Dhqj6nYNQjO7YjUvx
-         KfltC2WYFp3bvDgbdbjAaBTY7QHM2qpcLxW1C3RheZKziNSn9JFTUoj9L7u6Ldn67AYt
-         mvdrmdNcMIYSTva+S2hh2Xm8M1I0zXUN+4t0vfqcWC9k5hnCQWZIhe77zbvhitLechZk
-         lHKSHC9gKTY/UFFar42hwdkaphY2i9Pgd53JSCZjdUZSpvxk+ZWoKXb/DRvxE95llgDC
-         WuU+U91XsbwaPKen0z5CZ6VopsnurlAH9+oogw5JNEZ0Ejqg2a7r6u4rvijtxAOsvWeI
-         n4gg==
-X-Forwarded-Encrypted: i=1; AL+hErHTp1G7ifG+mUrwVsb1e1rjA4Sw3WvkV3mu3ynu+o59N5DxnNSt9/285BwiG8a0z1C+Yn+h6mSeOYLhxw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CEnTK29nFuVm02dWRtLuoVFrBcsPRaUO4V5XTeSBi93HZi6UP
-	YHPLytKQuPyeltEKr9Xn5Mg09Yi0WCa6XOZYt2dI64u3OhvlAVFyUGuHzhkVoJhF9C+0jYP0Kv7
-	QZMP0mriOtHB5q5yKXbmQ4YBSzQzGyhKKhBY4KW4t
-X-Gm-Gg: AZFdTZcOO11iFgK7F33GgfDFoTdksal/t9ZK/qyf9Jbnf/+81uvpvSi86LFEOfx+ilq
-	jReAhIIQ7gTPmzGlbonBguOjHXwnCFz18NGlLjBuKMRjWwlJj0R0BV98fsd8KIEByqQLLw1xe9v
-	cbzV14d86Sg0TcVgrSTIEIgkxjIlJ7VkUOjIo7FUG0+l4r/F4smjO8vO3oLHiBSSuJ0W9OWa0Nv
-	LBUNS4xr8oVkOHKDZuHJJXINmEStlo9p8EbH6wn6w3sqJIC9Ztc5+54gIi2VWug9OZIjWjtq8x3
-	jOzYaexHwP46/d+t5eKpD60YmHlSp6f19dZzktSugjanpDz3HHhuuH6/wv9xjufBJBdUfEnN5+l
-	ylubk7A8sYOOLQxHm73geLjrG27yh52LtxQmKAdAw8+NCKOZ3fYhHij4hJpOKyQNuORz6odjjGS
-	QeJNlWl75AfDju
-X-Received: by 2002:a05:6512:3b08:b0:5c1:b29a:1ba3 with SMTP id
- 2adb3069b0e04-5c1bc7d5ce5mr15401686e87.29.1796173708287; Tue, 01 Dec 2026
- 17:08:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPQ8EJ+Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB3E31F00919;
+	Wed,  2 Dec 2026 01:15:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796174135;
+	bh=YsUznmMr6U8m2su4gxzzTt7KUwdoyctTIT3s+LlPnG0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nPQ8EJ+YNcybX6PFupWQWF9DsIjCcjbe9RUg7llYLbEzLxue1DB7qGSsQKN5cR/IY
+	 uP8Ty3p0FVyWSrxJD9OGwnohQribzOQh7cXBY/LmBDn5S/qb5dpQU7uPQgW/+Ms9j6
+	 Gh8EUKfJDufHV0IHIHrIxi86waoQsUZHhcgpbMV4biOxbdUN1pvKUrATPZ9ECDaVDp
+	 I+IhDEs+gEjXylSVXwovmfG99lUFIeZ/LqE6PY0xHUUB4CvA2bzsnSeAFF5LZ2yzeS
+	 69b7rFXHd4BRXe0JGk/5gmIkDmhZMXSQaNtwpm+HfsiBbLd4hHgXf936wbqHqVPxTc
+	 vUqKZiZV9aGog==
+Message-ID: <sashiko-outbox-244583@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 6/7] dt-bindings: input: novatek,nvt-ts - add the
+ NT36536 compatible
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261202010542.2508257-6-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202010542.2508257-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261202010542.2508257-6-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 01:15:34 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -103,46 +60,137 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261126024337.4168845-1-svv@google.com> <20261126024337.4168845-2-svv@google.com>
- <CANRwn3S9GxR_qqtjsPHkTkypqwuw5NtD3M80aBN8g1ku0ex=0w@mail.gmail.com>
-In-Reply-To: <CANRwn3S9GxR_qqtjsPHkTkypqwuw5NtD3M80aBN8g1ku0ex=0w@mail.gmail.com>
-From: Siarhei Vishniakou <svv@google.com>
-Date: Tue, 1 Dec 2026 17:08:12 -0800
-X-Gm-Features: Aa3M54oNc8hwt7LJ0w_jH9DKfPo31acsSgvtdweM9ZbZ_P_NUL6-XY0IfPp97RU
-Message-ID: <CAKF84v2wFtMh_rDDkXWnoMhRGm4pqXwM98yaTndo9mHgNwph2Q@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] Input: add ABS_TWIST event code
-To: Jason Gerecke <killertofu@gmail.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, Ping Cheng <ping.cheng@wacom.com>, 
-	Jason Gerecke <jason.gerecke@wacom.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Henrik Rydberg <rydberg@bitmath.org>, linux-input@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
->
-> Probably nit-picking but It might make sense to explicitly state that
-> the physical ranges [0, 360) and [-180, 180) only apply for hardware
-> without a restricted angular range to better dovetail with the next
-> statement.
->
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] Input: novatek-nvt-ts: broken DT axis setup in nvt_ts_probe()
+- [High] Input: novatek-nvt-ts: missing linux/bitfield.h include for
+  FIELD_GET()
+- [Medium] Input: novatek-nvt-ts: unregistered ABS_MT_TOUCH_MAJOR in
+  nvt_ts_probe()
+--
 
-Thanks Jason! I agree that the wording is currently vague (and
-borderline contradictory).
-I will revise the docs to make it clear how a device that doesn't
-support the full 360-degree range is supposed to declare this in the
-driver.
+commit 2354ad35fa28bbbffb01b63befc83c37b13ef941
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-For now, I'm thinking something along the following lines:
-If you support the full range:
-    - Resolution is optional
-    - Set min/max to match the full revolution, and calculate
-resolution appropriately (or set to 0).
-    - Rotating past max wraps back to min.
-If you only support a portion of the range:
-    - Resolution is required
-    - Set min / max to the supported range and also specify the resolution.
+Input: novatek-nvt-ts - add NT36536 packet decoding
 
-I will send out a v3 with the corrected docs after Peter has provided
-feedback to reduce the churn.
+This commit adds packet decoding and SPI match entries for the NT36536
+touchscreen controller, and makes the parameter block read in nvt_ts_probe()
+conditional on chip_id.
+
+> diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/in=
+put/touchscreen/novatek-nvt-ts-core.c
+> index 747fa8bbe3157..f67170474c76e 100644
+> --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
+> +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
+[ ... ]
+> @@ -81,6 +85,76 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+>  	input_mt_sync_frame(data->input);
+>  	input_sync(data->input);
+> =20
+> +	return 0;
+> +}
+> +
+[ ... ]
+> +static int nvt_ts_report_nt36xxx(struct nvt_ts_data *data)
+> +{
+> +	struct device *dev =3D data->dev;
+> +	int i, error;
+> +
+> +	error =3D nvt_ts_read_data(data, NVT_TS_TOUCH_START, data->buf,
+> +				 NVT_TS_NT36XXX_PACKET_SIZE);
+> +	if (error)
+> +		return error;
+> +
+> +	if (!nvt_ts_nt36xxx_checksum_ok(data->buf)) {
+> +		dev_dbg(dev, "bad touch packet checksum\n");
+> +		return -EIO;
+> +	}
+> +
+> +	for (i =3D 0; i < data->max_touches; i++) {
+> +		const u8 *touch =3D &data->buf[1 + i * NVT_TS_TOUCH_SIZE];
+> +		u8 state =3D FIELD_GET(NVT_TS_TOUCH_TYPE_MASK, touch[0]);
+
+[Severity: High]
+Does this need to include linux/bitfield.h for FIELD_GET()?  On architectur=
+es
+such as x86 that do not pull it in transitively, the build fails with an
+implicit function declaration.
+
+> +		unsigned int id =3D (touch[0] >> NVT_TS_TOUCH_SLOT_SHIFT) - 1;
+> +		unsigned int x, y, width;
+> +
+> +		if (state !=3D NVT_TS_TOUCH_NEW && state !=3D NVT_TS_TOUCH_UPDATE)
+> +			continue;
+> +		if (id >=3D data->max_touches)
+> +			continue;
+> +
+> +		x =3D get_unaligned_be16(&touch[1]);
+> +		y =3D get_unaligned_be16(&touch[3]);
+> +		width =3D touch[5] ?: 1;
+> +
+> +		input_mt_slot(data->input, id);
+> +		input_mt_report_slot_state(data->input, MT_TOOL_FINGER, true);
+> +		touchscreen_report_pos(data->input, &data->prop, x, y, true);
+> +		input_report_abs(data->input, ABS_MT_TOUCH_MAJOR, width);
+
+[Severity: Medium]
+Are these ABS_MT_TOUCH_MAJOR events dropped by the input core?  nvt_ts_prob=
+e()
+only sets up ABS_MT_POSITION_X and ABS_MT_POSITION_Y via
+input_set_abs_params(), so ABS_MT_TOUCH_MAJOR is never set in input->absbit.
+
+[ ... ]
+
+> @@ -223,9 +318,17 @@ int nvt_ts_probe(struct device *dev, const struct nv=
+t_ts_bus_ops *bus_ops,
+>  	input->open =3D nvt_ts_start;
+>  	input->close =3D nvt_ts_stop;
+> =20
+> -	input_set_abs_params(input, ABS_MT_POSITION_X, 0, width - 1, 0, 0);
+> -	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, height - 1, 0, 0);
+> +	if (width)
+> +		input_set_abs_params(input, ABS_MT_POSITION_X, 0, width - 1, 0, 0);
+> +	if (height)
+> +		input_set_abs_params(input, ABS_MT_POSITION_Y, 0, height - 1, 0, 0);
+>  	touchscreen_parse_properties(input, true, &data->prop);
+> +	if (!width)
+> +		input_set_abs_params(input, ABS_MT_POSITION_X, 0,
+> +				     data->prop.max_x - 1, 0, 0);
+> +	if (!height)
+> +		input_set_abs_params(input, ABS_MT_POSITION_Y, 0,
+> +				     data->prop.max_y - 1, 0, 0);
+
+[Severity: High]
+Does touchscreen_parse_properties() fail to set up the X and Y axes when
+chip->chip_id is 0?
+
+When width and height are 0, skipping input_set_abs_params() before
+touchscreen_parse_properties() leaves ABS_MT_POSITION_X and ABS_MT_POSITION=
+_Y
+unset in input->absbit:
+
+drivers/input/touchscreen.c:touchscreen_set_params() {
+	if (!test_bit(axis, dev->absbit)) {
+		dev_warn(&dev->dev,
+			 "Parameters are specified but the axis %lu is not set up\n",
+			 axis);
+		return;
+	}
+    ...
+}
+
+As a result, touchscreen_parse_properties() logs a warning for both axes,
+leaves data->prop.max_x and data->prop.max_y at 0, and the subsequent
+input_set_abs_params() calls configure both axis maximums to -1.
+
+Setting the capabilities with input_set_capability(input, EV_ABS,
+ABS_MT_POSITION_X) and ABS_MT_POSITION_Y before touchscreen_parse_propertie=
+s()
+lets touchscreen_parse_properties() configure the axes directly from device
+tree without calling input_set_abs_params() afterwards.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202010542.2508=
+257-1-xiaqinghuan@mail.ustc.edu.cn?part=3D6

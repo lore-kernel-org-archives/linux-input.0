@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796236782;
-	b=W/wlHovK4juFW5PcVwz74h/uTU340EQDR3tJtZCmJt0x5+qDq3BuWUZnOMU06O5WP5e2
-	 lu4AFYXI6U9csgJFwPQFvEqNJiwLrTdZ8feOrzRxQvPrvcFRIHCouW6NAQK0pWRDqdmEL
-	 4NPiqI0cUn4GGhXjZWVm8hIbpVa38zDPyP5/EVlMAmYbTfOJZbfV/8VbsW3/fAQWvoI5b
-	 DMGdQ+6N6Wz98XbakThYXkU8CG3gBo9qGsQzwTUKGN4DThRCuLW/Jsm4maMzesw0x3WuJ
-	 KLnnkwUTD5M98hFcLvfsIhh3xxW1Ma2BOg6qkRm53ai78kdLk8r3RixT0pnddL+dndg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236782;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=XyQOZCulqGLKMkHHCpLmpaZ2NmJxhdOod2/BbLFcbXM=;
-	b=Dvthjz9zzJRVqe3Aq28KdFacr19MDAHt+Uv8Djc+UX1pWVKXTc4KleX73QVQ0t0yObxO
-	 GHeSmE8BSb+UI7WiozlSFRy4bkRoqTyxR6h2k5ieQW7n+uRXwoYjmGAkwL/IJ0eJ5cR+i
-	 Rk/LtltNo/ZXn5bWEaji+SuZTtn3itERPecaZnG3ScGIXBNcNlxXYGA2j9Ub1wzDGt2IL
-	 siGJuap0Scj7NyY0SarqAqvCxiw44slGSWuSISjZgL5ITp87IiSCNwp8c3qvq9vTRAB+Q
-	 7MkzAlHUCYpWw26F0yyBlMHp9qQE4JCiKl40t7s4rnTPWStn9obGpMAiXNY+UVepp1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=RximE1ne;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796238428;
+	b=Qo6b8AqhZ18grmNLY7yvV2q6IeJdoIWpe/oQVqT/R9cIcV5DEf7K0RoPMbpmERxIyxKA
+	 7wg73OtdZ2dEPZGMh3I0LcfVKqCCOqGiiMIl1yNIRj9y1qiyRHcd8/cDehkR38RrHrF8H
+	 VbTNHR58rhZrstTxNjhlPqRY26j+i3icRHn4qBl1J56YVz7kFFT3X9IQm9ukko/THcBJA
+	 UNPLr9qXobFxpgNCXOMEFmPU65FuqLXEHB6kNHaYi5vp7v/oolpyJlZjkGr4JZ+yxqRZl
+	 FOcFgA7LPmwMqqAUp+Od01Kvmddkscjz5a6x5ZSci6194YtfPuwHaRvu9fC6Hl02n1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238428;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/FZnfzcje0LZQ/REbNVbQT6owHr+nPjCulK/lXA9yok=;
+	b=Ik2FJn3WTbTllLAxsIaA8hV68nk0EzhfHELMSTsQ6IF1oqXpm/P2M5sTfSs4SdGp8usr
+	 VTvv8frVx9JGzPbQ7RCVvESJFYjqqUWI3BEu0H9hrw4eYJcMFFMQ2kl6ow7yunfshQySK
+	 Q/u9MCMdLVHo2gvWq7Mog/Gi8P/Uwi4zfgTJRRFdSUF6TGmTO2myX5jYJgsWKpE/gK+Ue
+	 7rBfwoq1UjS4ABeisxrHL/X3xg0gZJH9uP5cVmk1g7AWyGtT8XEUuHfpdoBVQQkqEvfcK
+	 LIk3cTaXe5R41rvqrllIfxJLh89FSTuO1Gj4Hmw6WGoRKacwNnJd5PYDb/ie1LWjpUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWKmZPFv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB97606A6BA;
-	Wed,  2 Dec 2026 18:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB97606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C386606A322
+	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 19:07:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=RximE1ne
-ARC-Seal: i=1; a=rsa-sha256; t=1796236461; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=awirtlbD8GYPhSGUfiCt37o3JShQUOyfYSkWUKgTYnV5l27g6zfQEX+CBN+s9e2g1xOi+QXnl531D9zjfIX5e5sxNnC9waJgQCns8BZay+1Hb3GhAfOpI5bf1LWo7/ASlEiawgcamyKbsNnSyV7QSHcTftZkNSeSISbAxrpWCro=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796236461; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XyQOZCulqGLKMkHHCpLmpaZ2NmJxhdOod2/BbLFcbXM=; 
-	b=IfD7pKFTFAdHDuggS/J8h2j1fXlMx830RExto8m0de5wAMQ5nNMFYIBDVZgMJrv3ABzrF338SICDLc/NeaKEUEAk7eCF+gTR4fODuuxtZKfEGPeT6BGiLQ7ZhPsYTzlDHJChjcnsODAVdDDKteCuIP+KxDPEmM0fuYAP0CCr1FI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=RximE1ne6mIPVUMBSc/o9vhsNNVNrsUXbD79fJszmfYUB6Fap82eyWdGlJsMjGkWbcHB/D15CXRNZ2AwkOqUJWWHNYZOztr7sNyJz49w7KEdvrRKe9Shxx/mBq2giJ52+DyQQYEZpE1mD37lqG+WR75UDPAIZYaPCD0bUwxIuIVgmkXDkUPmG6pzBYh7JP/yLYAWl8YaLJ5cE1zeLIQsQjPSZDQFaTGWg3cUpuQ6Vvrg6sHPRQ3edBZDj8S7Utlww1Rs15xRoRbGaRFkeqloOMQFLJJTM7bwieRGNrKNGEZjjjBImcjpYdBKlanLjm6d48Mw66jKzAYqN6Q39CeR5g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=XyQOZCulqGLKMkHHCpLmpaZ2NmJxhdOod2/BbLFcbXM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796236459018623.5373680980473;
-	Wed, 2 Dec 2026 10:34:19 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Thu, 03 Dec 2026 02:33:29 +0800
-Subject: [PATCH v6 13/13] HID: haptic: Add quirk flag for Logitech MX
- Master 4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWKmZPFv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4B761F000C1;
+	Wed,  2 Dec 2026 19:07:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796238427;
+	bh=/FZnfzcje0LZQ/REbNVbQT6owHr+nPjCulK/lXA9yok=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dWKmZPFvmImStl8ng20N1EuIXl29RZtnFYoX3pLodlY/VinJW2Bq1dL9PRpVT1rYe
+	 k2B1LRyaqI8mBjpfjavc4+HbU+HL/APxnYDrZeylC3+QRooQoboidGgFvAD8emgO58
+	 mQ3uAgw0GVxXQtaaVHQmz8w6gWlWeWTAaOgRSdcnl3OVMFHuymq/IRAO1Aoab6ajbG
+	 pj7yl8Zjt/HHR6n+B6zVUJs9idxkjixvLdL0OJkQIRGvFBGI1MOWoCI2g6YthZbywZ
+	 a3dd7R1t/4SSoEfO8rHehCyBNr9vvU0PeCKUjd2J1YiWKbZVREf2BbFzGPvALBVnUy
+	 CmRVDZDDf7AAg==
+Message-ID: <sashiko-outbox-246526@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 06/13] HID: haptic: Convert to a loadable plugin
+ module
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rong Zhang" <i@rong.moe>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261203-hid-haptic-kmod-v6-6-95a1273b9e40@rong.moe>
+References: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
+ <20261203-hid-haptic-kmod-v6-6-95a1273b9e40@rong.moe>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 19:07:07 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,61 +60,103 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hid-haptic-kmod-v6-13-95a1273b9e40@rong.moe>
-References: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
-In-Reply-To: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
 
-The Logitech MX Master 4 is a mouse with haptic feedback. Its report
-descriptor mimics the example in [1], and thus declares Repeat Count and
-Retrigger Period usages.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: input: drv->input_configured() runs before haptic FF
+  checks
+--
 
-However, its retriggering functionality is completely broken. When
-filling Repeat Count with a non-zero value, it simply ignores the report
-and plays nothing.
+commit 8be6fb5c6f2eedc7e241b2c32350b9e02e719950
+Author: Rong Zhang <i@rong.moe>
 
-Add HID_HAPTIC_QUIRK_NO_RETRIGGER for Logitech MX Master 4 to prevent
-the said field from breaking the FF device.
+HID: haptic: Convert to a loadable plugin module
 
-Note that the Logitech Bolt receiver is also matched, as no other
-Logitech device supports HID haptic.
+This commit converts hid-haptic into a loadable hid-plugin module and
+moves the haptic initialization hooks from hid-multitouch into hid-input.
 
-Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/input-haptics-implementation-guide [1]
-Signed-off-by: Rong Zhang <i@rong.moe>
----
- drivers/hid/hid-haptic.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35=
+inqda3exwzs3tk3ff@oagat6g46zto/
 
-diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index 0b75dff9fcc7..5b276215f72b 100644
---- a/drivers/hid/hid-haptic.c
-+++ b/drivers/hid/hid-haptic.c
-@@ -16,8 +16,15 @@
- #include <linux/types.h>
- 
- #include "hid-haptic.h"
-+#include "hid-ids.h"
- 
- static const struct hid_device_id hid_haptic_quirks[] = {
-+	/* Logitech MX Master 4 over Logitech Bolt receiver */
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_BOLT_RECEIVER),
-+		.driver_data = HID_HAPTIC_QUIRK_NO_RETRIGGER },
-+	/* Logitech MX Master 4 over Bluetooth */
-+	{ HID_BLUETOOTH_DEVICE(USB_VENDOR_ID_LOGITECH, 0xb042),
-+		.driver_data = HID_HAPTIC_QUIRK_NO_RETRIGGER },
- 	{ }
- };
- 
+> diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+> index 80cdd2f2beffe..847621d53a61b 100644
+> --- a/drivers/hid/hid-input.c
+> +++ b/drivers/hid/hid-input.c
+[ ... ]
+> @@ -2409,21 +2424,38 @@ int hidinput_connect(struct hid_device *hid, unsi=
+gned int connect_mask)
+> =20
+>  	hidinput_change_resolution_multipliers(hid);
+> =20
+> +	haptic_ff =3D hid_haptic_input_configured(hid, NULL) >=3D 0;
+> +
+>  	list_for_each_entry_safe(hidinput, next, &hid->inputs, list) {
+> +		bool first =3D list_is_first(&hidinput->list, &hid->inputs);
+> +
+>  		if (drv->input_configured &&
+>  		    drv->input_configured(hid, hidinput))
+>  			goto out_unwind;
+> =20
+> +		if (first) {
+> +			driver_ff =3D hid_has_ff_input(hid) || !(connect_mask & HID_CONNECT_F=
+F);
+> +			if (haptic_ff && driver_ff) {
+> +				hid_info(hid, "prefer driver's FF over haptic\n");
+> +				haptic_ff =3D false;
+> +			}
+> +		}
+> +
+>  		if (!hidinput_has_been_populated(hidinput)) {
+>  			/* no need to register an input device not populated */
+>  			hidinput_cleanup_hidinput(hid, hidinput);
+>  			continue;
+>  		}
+> =20
+> -		if (list_is_first(&hidinput->list, &hid->inputs) &&
+> -		    (connect_mask & HID_CONNECT_FF) && hid->ff_init &&
+> -		    !hid_has_ff_input(hid))
+> -			hid->ff_init(hid);
+> +		if (first && !driver_ff && hid->ff_init)
+> +			driver_ff =3D !hid->ff_init(hid);
+> +
+> +		if (haptic_ff && driver_ff) {
+> +			hid_info(hid, "prefer PIDFF over haptic\n");
+> +			haptic_ff =3D false;
+> +		} else if (haptic_ff) {
+> +			haptic_ff =3D hid_haptic_input_configured(hid, hidinput) >=3D 0;
+> +		}
+> =20
+>  		if (input_register_device(hidinput->input))
+>  			goto out_unwind;
 
--- 
-2.55.0
+[Severity: Medium]
+Can calling drv->input_configured() before hid_haptic_input_configured()
+and the driver_ff checks leave the multitouch device configured with
+INPUT_MT_TOTAL_FORCE and td->is_haptic_touchpad set when haptic FF is
+skipped or fails to initialize?
 
+Before this commit, mt_input_configured() ran
+hid_haptic_input_configured() and updated td->is_haptic_touchpad before
+calling mt_touch_input_configured().  Now, hid_haptic_input_configured()
+with NULL only checks prerequisites, so haptic->input_dev is still equal
+to hi->input when drv->input_configured() runs:
+
+drivers/hid/hid-multitouch.c:mt_touch_input_configured() {
+    ...
+	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(hdev, input))
+		app->mt_flags |=3D INPUT_MT_TOTAL_FORCE;
+    ...
+	ret =3D input_mt_init_slots(input, td->maxcontacts, app->mt_flags);
+    ...
+}
+
+If haptic FF is then skipped because driver_ff is true, or if
+hid_haptic_init() fails inside hid_haptic_input_configured(hid, hidinput),
+the input device is registered with INPUT_MT_TOTAL_FORCE enabled (changing
+ABS_PRESSURE pointer emulation) without FF_HAPTIC or
+INPUT_PROP_PRESSUREPAD, and td->is_haptic_touchpad stays true for the life
+of the device.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-hid-haptic=
+-kmod-v6-0-95a1273b9e40@rong.moe?part=3D6

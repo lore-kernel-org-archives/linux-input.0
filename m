@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796248366;
-	b=WJ8KVXYgK/98qH+tngWcDl9X5xuVR4r3wzk73p59wjEzNZF3JztH28es2ULxo3l0ZNQb
-	 Np2remGAPUI1LbGiNY1uWulw3iX0zEzKqVYI3xwSo/lDLtobNqVFKuHI+XoGVSg+/mM1V
-	 0KMx22pO2R8o8EZNEXHRKBDqn2CBbOW8zxOZInZ++3brOpm1984pFB/WIYXaZ+FnYwyG3
-	 95tvGzQpftEJgnL2mPGq8T/h5bqa4ydcG1/QD43ZUTF2N4Z20KDkks4xTfpXvCmo2psXp
-	 G64gPekLFtAyPWDdQtmtEfPkal1JWAN2cs6d++QiwBO8m+aCKaQly7bJKSxNYZhz+bw==
+	t=1796248360;
+	b=M97tPLoxoiLaqhHxCiFcbLeMhJRdbt148kdmblPp3HAZAEsOaRqiXLeVE/ovvVjLPEed
+	 Q0Y+0jQhmqbhUNwzeUa8bAwhRPDF1eeA2p89585J4CwIKvYcBnw3DtqzL/vDoNnrUvEkO
+	 DBJXMOrTbqQZ81vwv0xQQtdthBJ4kyOXZDzjFuDHBdDiDpw/JxmU4OBV9h9JjQMRS2hwu
+	 SQVlzRPIdGw84Om14+mtVUrYEDoVOdxbRMNJ5aKFy0dQwo3oRTY7JUtMdkQsNL3MCvNo/
+	 TrGUSedbyOlbvrLe1sPOfEZ6YUirDzkMItmRVUTkJ7G8FxWsi8ENlwL2N4hxXAJUjXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248360;
 	h=Received:DKIM-Signature:Received:Content-Type:
-	 Content-Transfer-Encoding:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=KXyaevE51AQ2/L2fVd1Lovk1lyfbWC2bP0YutlrVFJQ=;
-	b=P0zRmFvCDXN196+QuxDy5U1UZHybT2bc8hadFgEorF1yEOGeNOg43mtyXB92hCnU2OoX
-	 ftM5OsYEu+RKAl5zpniDtaKoGBd80IQggVgKwg3x/IlVoLbv++BoRpU9bFiNx7I3Gr24w
-	 JUeZSNo7yvlct7O9uTaaE/EKXnFUDbUXXuhRJxoTaa1govV6gh5xyTaXIdrfYjuuCa3QC
-	 L75VdcEfZev2PKJsos0pydMqi4HZPUxalMqUP3e6h/kigQjZkHJH4Bli6zuu0qiCwn4FG
-	 SDOmMh4ijRyI6IKIzj4sBrRvYi/dAYMuQxZS9I5OQUDtQJXV3Am9wn+iDus+KvtrqIw==
+	 Content-Transfer-Encoding:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=2vV8IvaF9xbvSkQ2O2RJsoeUv1BrEOUX6/qfzbWcmpk=;
+	b=3vUXs6UUKfeuuh9pIBZrg5Ichhs440VDVBrA73MXB3FOEXKtAB5onv9KacPNvLyCbjgI
+	 zwF+uO34dj58nOjcaVovI4/AyJRwyY8vm3zqbKztYa54nCS21apmv9vJUV5tksQZkpT74
+	 S/P1ZtsobH/wNtwyoK798q4TdiyBlx+AtA1vFIcKoUfADyN+J9+V801nl0fzFZZGgtogm
+	 HlGDjx+oR7Qy9eIXdtKPQ3fNEiuvTQDhzx6OQt5Eg61FIhoyHUJ8sqcsp7H2WC6qGt0f4
+	 kqFgbtAUyeYAOxbbb/Vai1GTRj4kJntNpfwbYsArcUjgoP6YBMGF143hrp/D95IfLVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XD/0PhLO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrtMcqCE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E960D606A681;
-	Wed,  2 Dec 2026 21:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B29E606A322;
+	Wed,  2 Dec 2026 21:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XD/0PhLO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrtMcqCE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796248365;
-	b=jYoHucqtTbEjcol8jMYVzqBdfunGJGd+UUX+gv7chGDxqf36EeTQOIMYHSbtSazaZWv4
-	 PfBYPjBDoJC2piAxMwrHXP+me3FMRTAXKvi+rx9CLMmI+/F403c2gqZ1w4j+gO+6ThUMt
-	 GMYfGP8mT8kcfDLdDbjnES9aQSZd4MjCWx0ebvaojCHeKnFhLa6CPCMno9QJn+8sedWPW
-	 rehoiV8PxJgzgJmSlZusWEQekgtDMGNrF/UvuGsEMgoVI9qnMBSugup/jtBMCqpUtmAWs
-	 XgUhj9yKZWkukvE+o+o6OQ81wvJGUtj1fI5HksMyOWLA+jLdkhH8Ki6heLN3EsgtOXw==
+	t=1796248360;
+	b=qlePWOoVjHpVjjwFof9uy5E4bl93PBn9SeVCx72tRHPjyP1KT51HVvN/7leF0QnUzPTb
+	 HOMS3iWjQ0ufknDmhCneMyh2iZWv2PYK6ILMVPhotAItnbhpBi5jEJEOYIX+33i/Fr+sn
+	 5h2KiIoRwnlqQh/KRKJpDTEddByXgWiUqezwzdSf4hsrIByGQRYbYYQrNt2RSLCRzQjdT
+	 Tav5INu800nMi10afFIM1MYJ4r2JEjMS6EyDoxcwivwpUIkubVF9utLNdKgNgyF1l46UP
+	 ZWcKzpgTUWalyD1IS87a5DeU/tZgEbUIOoQ+F7jwP3KljHM0apmwxBjy4g03mkqXmig==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796248365;
+	c=relaxed/relaxed; t=1796248360;
 	h=DKIM-Signature:Received:Content-Type:Content-Transfer-Encoding:From:
-	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=KXyaevE51AQ2/L2fVd1Lovk1lyfbWC2bP0YutlrVFJQ=;
-	b=2KGvZ/rmEmRurp/BN8HPbjwLZj92SypnTuLBV4lwZkvSzrqIkXOhTdvtoyJpBtIeKE9V
-	 EdAl4wjrRAuUeMFyu6/NogpCRwOi+Ocvi4KbDR/320rJtMr0M42j6JtvErssEvKIfXTra
-	 x5R3DUJ8akz/jek8U/GUlucQSoLhvJw/UzgnizVbE0Un8DBNfsw3Yu0hxWlsCOlt+46YG
-	 IGz4FGMyH0xHhUZwSBWubOA7AmYd50ldH5q/kBHzcYjNVpKOSX2VhMc4BzkDAQZKMLPVw
-	 4jx7OB+gJS5djJe6hBIdUOudFVgMZPcRUJqQO8gPtGm4IN/0bEUPUBU3+bBnDvQwjaw==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=2vV8IvaF9xbvSkQ2O2RJsoeUv1BrEOUX6/qfzbWcmpk=;
+	b=JBi8z2VyehKzkl4XqMkwlPFJ8xvC2CbnQGWpIa7D7ZEvWzv5tEllEoRmahMXAONkdpZZ
+	 VeC4U2TZHM5RjzjhrC5mMsHqH6g/MB1750ZkGrR+nzJuah8n0pQk8VmyOy9p2BK4JCBW6
+	 3UTWw418vsaPAL3eFNWwwJJ7o3b5cF57AnAYqt4NVYc5Fvuw7mpzQolv0YVvOygfkLhqK
+	 qBuudd6M1JVdEr8GMtG9iQyLnQw+vq5j0c+8VPYMnbeRQZ3wY+JG4DtFAmyNBizXHU9iJ
+	 SqPMKuHkaLKTzKLs7ymgz3iOTCLs61EJ3uF2OXmSW+3hNOJTUVzdMpjUTDtmFBVTyCw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D9D971F0089B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E6611F0089A;
 	Wed,  2 Dec 2026 21:52:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248365;
-	bh=KXyaevE51AQ2/L2fVd1Lovk1lyfbWC2bP0YutlrVFJQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=XD/0PhLOGTeOpD5xpitlws9YsafnfXV7wqe8eeE2MI7T+K/pU2r1MeMs9PAVZnl9u
-	 hssvbU5Jk5ktLsEShHGolxX5n9x0LhR8NwTtGVeJRZfyF3YdYuOYOTGEwX4OwGj7ls
-	 m97KXKAUUHvGPckz47JwXNGYPZEWp6gSlflG8HjAYcaxnEWzOEpFbGGeCdt3yBZ8bF
-	 86l8Q4W/UmaLS/G1ZK6ej5I3Km3ZQ2/bIxj2xOxlbROHZr2pNCGnwp1uje70Nxz+aa
-	 WfMgPUEQbRW08jWFE2WqpkimgYBG8W4JxKeRTkPibjybZ0TXEK+ot8R6XITTdP7P6G
-	 RqFdUJ96pgdfA==
+	s=k20260515; t=1796248359;
+	bh=2vV8IvaF9xbvSkQ2O2RJsoeUv1BrEOUX6/qfzbWcmpk=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=IrtMcqCE4UQ5zViz/vqMtokjeI8+n3PCqS5h23tQefVZI98qpR3p4UjQNc+exrJ0B
+	 6oFPxZNRUFhBEg9i2WQVjJipBTsPGnokN2pKj7YVt1A/fa+J19WhvitEikgg7yhbAe
+	 y2r5C1A6OWtwRIyUvpFLa3PC7oO411d9fDXgtNT5LfPbOFFc3rfjdi3AZT3eZ5bx/l
+	 MDbvq5uZ7ZicFYFuSOOxVphL6ANsr82e8BY6zR0ekAG6zoXkG3BTXppWzFpR1CRvk8
+	 3F0i96X9YZdsfrmcm9SflnCKhQLnngICXDY4B0cRpzJ2+acEaKPNokoWJ+CCnmHWvH
+	 3XEKjsqohwGiA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 62B144F69C;
-	Wed,  2 Dec 2026 21:52:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BFC864F694;
+	Wed,  2 Dec 2026 21:52:19 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 From: Mizuno Miotsuki via B4 Relay <devnull+founder.crepuse.com@kernel.org>
@@ -77,12 +77,10 @@ To: dmitry.torokhov@gmail.com
 Cc: krzk+dt@kernel.org, linux-input@vger.kernel.org, 
  linux-kernel@vger.kernel.org, icenowy@aosc.io, conor+dt@kernel.org, 
  robh@kernel.org, devicetree@vger.kernel.org
-Subject: [PATCH v5 RESEND 3/3] Input: add Nsiway NS2009 resistive
- touchscreen  driver
+Subject: [PATCH v5 RESEND 0/3] Add Nsiway NS2009 resistive touchscreen
+ support
 Date: Wed, 02 Dec 2026 21:45:21 +0000
-Message-ID: <179624792144.94024.9548528515524512270.ns2009-v5-resend-3@crepuse.com>
-In-Reply-To: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
-References: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
+Message-ID: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
 X-Mailer: b4 0.16.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -93,13 +91,13 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9878;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2126;
  i=founder@crepuse.com; s=20261012; h=from:subject:message-id;
- bh=TDCTyGDEUKd8X8csU6CJK+bDq8VurdV+ZeVGdvYWx+w=;
- b=owGbwMvMwCUmds2G2fVJ/hLG02pJDNkCk4Vi3lj3p5S+dWn6csLkh91Xtydm0xNcnxipCmwKm
- jdFp/pjx0QWBjEuBksxRZbZouzlh5pXXJs7ockOZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
- NNIx0DFm4OIUgKmeLMPwP+TvXv0JVrHTmnxUo/LVdz1v+WRUn1c64Uz2zuZjnv/dHBkZdjRdmdv
- rarOqy//fEckJ078ck2ZV6il+fG+GbHLStB1RrAA=
+ bh=ivea5+cjpRT5P6CESkNzubxokJLNLiDBgIhZfOpgs0o=;
+ b=owGbwMvMwCUmds2G2fVJ/hLG02pJDNkCkwW3HbtY9HzBRvWSJoXdn1NXOixru/9V+//iWwUPD
+ hjk3rVK75jIwiDGxWAppsgyW5S9/FDzimtzJzTZwcxhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
+ hkY6BjrGDFycAjDVr94wMjz0/fBiwW4JA0nHjujeE8JTX2f+eKMbxMkxfVfB5o2ayfkM/8PldCf
+ 2XVuuUyZ07Vvi2/OfL50Ty98gsPSc1dPrHLXRxSwA
 X-Developer-Key: i=founder@crepuse.com; a=openpgp;
  fpr=9B150777C283A8D69D90823E16D63C0345E46FA4
 X-Endpoint-Received: by B4 Relay for founder@crepuse.com/20261012 with
@@ -107,319 +105,53 @@ X-Endpoint-Received: by B4 Relay for founder@crepuse.com/20261012 with
 X-Original-From: Mizuno Miotsuki <founder@crepuse.com>
 Reply-To: founder@crepuse.com
 
-From: Mizuno Miotsuki <founder@crepuse.com>
+Add the Nsiway vendor prefix, hardware binding and standalone polling
+input driver for the NS2009.
 
-Add a polling driver for the NS2009 four-wire resistive touchscreen
-controller, derived from Icenowy Zheng's original implementation.
+Changes since v4:
+- Remove the review-attribution sentence from the binding commit message.
+- Add Conor Dooley's Reviewed-by to the binding. No code changes.
 
-Read 12-bit X, Y and Z1 samples every 30 ms. Validate the two-byte response
-and its zero padding, discard incomplete samples and release contact on
-read errors. Report touch state on every valid sample so input-core state
-resets cannot strand a held contact. Apply common touchscreen transforms
-and a configurable raw Z1 contact threshold.
+Changes since v3:
+- Require vdd-supply following Conor Dooley's review; keep vref-supply
+  optional, including for the 10-pin package without a VREF pin.
+- Manage declared supplies over the input open/close lifecycle and retain
+  an outstanding enable reference if disabling fails.
+- Use a named I2C device-ID initializer following the bot review.
+- Preserve Conor's Acked-by on the unchanged vendor-prefix patch.
 
-Acquire VDD and an optional external VREF. Enable supplies when input is
-opened and disable them after polling stops. Preserve an outstanding
-reference if disable fails so reopening cannot accumulate references;
-retry cleanup after input unregisters.
+Tested on UNIHIKER M10 V1.2 with the real vcc_io regulator: touch, release,
+dragging, open/close and inhibit/uninhibit passed. Tests used a validation
+module and a temporary live-DT supply property; the final DTB has not been
+booted. s2idle resume passed; deep wake remains unresolved.
 
-Touch reporting and input lifecycle tests passed on an UNIHIKER M10 V1.2
-using the real shared vcc_io regulator. Tests used a registration-name-only
-validation module and a temporary live-DT supply property. The shared rail
-remained always-on; no electrical power switching is claimed.
+TSC2007 reuse was investigated, but polling and raw-contact handling still
+need separate policy and TI hardware regression coverage is outstanding.
+
+The board DTS is a separate Rockchip series depending on this binding and
+the previously submitted common I2C2 enablement.
 
 Signed-off-by: Mizuno Miotsuki <founder@crepuse.com>
 ---
- MAINTAINERS                        |   1 +
- drivers/input/touchscreen/Kconfig  |  10 ++
- drivers/input/touchscreen/Makefile |   1 +
- drivers/input/touchscreen/ns2009.c | 230 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 242 insertions(+)
+Mizuno Miotsuki (3):
+      dt-bindings: vendor-prefixes: add Nsiway
+      dt-bindings: input: touchscreen: add Nsiway NS2009
+      Input: add Nsiway NS2009 resistive touchscreen driver
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 696f2badc49c..e282c02ec13f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19472,6 +19472,7 @@ M:	Mizuno Miotsuki <founder@crepuse.com>
- L:	linux-input@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/input/touchscreen/nsiway,ns2009.yaml
-+F:	drivers/input/touchscreen/ns2009.c
- 
- NTB AMD DRIVER
- M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9b9ae8ac3f7f..d4cdf1a7e057 100644
---- a/drivers/input/touchscreen/Kconfig
-+++ b/drivers/input/touchscreen/Kconfig
-@@ -691,6 +691,16 @@ config TOUCHSCREEN_MTOUCH
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called mtouch.
- 
-+config TOUCHSCREEN_NS2009
-+	tristate "Nsiway NS2009 touchscreen controller"
-+	depends on I2C
-+	help
-+	  Say Y here if you have a resistive touchscreen using the Nsiway
-+	  NS2009 controller connected over I2C.
-+
-+	  To compile this driver as a module, choose M here: the module will be
-+	  called ns2009.
-+
- config TOUCHSCREEN_NOVATEK_NVT_TS
- 	tristate "Novatek NT11205 touchscreen support"
- 	depends on I2C
-diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
-index bfd9de83389d..c5fc2062d7cf 100644
---- a/drivers/input/touchscreen/Makefile
-+++ b/drivers/input/touchscreen/Makefile
-@@ -68,6 +68,7 @@ obj-$(CONFIG_TOUCHSCREEN_MIGOR)		+= migor_ts.o
- obj-$(CONFIG_TOUCHSCREEN_MMS114)	+= mms114.o
- obj-$(CONFIG_TOUCHSCREEN_MSG2638)	+= msg2638.o
- obj-$(CONFIG_TOUCHSCREEN_MTOUCH)	+= mtouch.o
-+obj-$(CONFIG_TOUCHSCREEN_NS2009)	+= ns2009.o
- obj-$(CONFIG_TOUCHSCREEN_NOVATEK_NVT_TS)	+= novatek-nvt-ts.o
- obj-$(CONFIG_TOUCHSCREEN_HP600)		+= hp680_ts_input.o
- obj-$(CONFIG_TOUCHSCREEN_HP7XX)		+= jornada720_ts.o
-diff --git a/drivers/input/touchscreen/ns2009.c b/drivers/input/touchscreen/ns2009.c
-new file mode 100644
-index 000000000000..9d9af1dc9542
---- /dev/null
-+++ b/drivers/input/touchscreen/ns2009.c
-@@ -0,0 +1,230 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Nsiway NS2009 resistive touchscreen controller
-+ *
-+ * Copyright (C) 2017 Icenowy Zheng <icenowy@aosc.xyz>
-+ * Portions derived from silead.c:
-+ * Copyright (C) 2014-2015 Intel Corporation
-+ */
-+
-+#include <linux/i2c.h>
-+#include <linux/input.h>
-+#include <linux/input/touchscreen.h>
-+#include <linux/module.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+
-+#define NS2009_POLL_INTERVAL_MS		30
-+#define NS2009_MAX_12BIT		0xfff
-+
-+#define NS2009_READ_X_LOW_POWER_12BIT	0xc0
-+#define NS2009_READ_Y_LOW_POWER_12BIT	0xd0
-+#define NS2009_READ_Z1_LOW_POWER_12BIT	0xe0
-+
-+/* Historical driver default; boards may override via firmware properties. */
-+#define NS2009_DEFAULT_PEN_DOWN_Z1	80
-+
-+struct ns2009_data {
-+	struct i2c_client *client;
-+	struct touchscreen_properties prop;
-+	struct regulator_bulk_data supplies[2];
-+	unsigned int num_supplies;
-+	bool supplies_enabled;
-+	u16 pen_down_z1;
-+};
-+
-+static int ns2009_read_data(struct ns2009_data *data, u8 command, u16 *value)
-+{
-+	u8 raw[2];
-+	int error;
-+
-+	error = i2c_smbus_read_i2c_block_data(data->client, command,
-+					      sizeof(raw), raw);
-+	if (error < 0)
-+		return error;
-+	if (error != sizeof(raw))
-+		return -EIO;
-+	/* The 12-bit result is left-aligned; the remaining bits must be zero. */
-+	if (raw[1] & 0x0f) {
-+		dev_err_ratelimited(&data->client->dev,
-+				    "invalid sample for command %#02x: %02x %02x\n",
-+				    command, raw[0], raw[1]);
-+		return -EIO;
-+	}
-+
-+	*value = (raw[0] << 4) | (raw[1] >> 4);
-+	return 0;
-+}
-+
-+static void ns2009_poll(struct input_dev *input)
-+{
-+	struct ns2009_data *data = input_get_drvdata(input);
-+	u16 x, y, z1;
-+	int error;
-+
-+	error = ns2009_read_data(data, NS2009_READ_Z1_LOW_POWER_12BIT, &z1);
-+	if (error)
-+		goto read_error;
-+
-+	if (z1 < data->pen_down_z1)
-+		goto release;
-+
-+	error = ns2009_read_data(data, NS2009_READ_X_LOW_POWER_12BIT, &x);
-+	if (error)
-+		goto read_error;
-+
-+	error = ns2009_read_data(data, NS2009_READ_Y_LOW_POWER_12BIT, &y);
-+	if (error)
-+		goto read_error;
-+
-+	/* The input core filters repeats and may independently clear key state. */
-+	input_report_key(input, BTN_TOUCH, 1);
-+	touchscreen_report_pos(input, &data->prop, x, y, false);
-+	input_sync(input);
-+	return;
-+
-+read_error:
-+	dev_err_ratelimited(&data->client->dev,
-+			    "failed to poll touch data: %d\n", error);
-+	/* An unreadable sample must not leave an active touch stuck down. */
-+release:
-+	input_report_key(input, BTN_TOUCH, 0);
-+	input_sync(input);
-+}
-+
-+static void ns2009_power_off(void *arg)
-+{
-+	struct ns2009_data *data = arg;
-+	int error;
-+
-+	if (!data->supplies_enabled)
-+		return;
-+
-+	error = regulator_bulk_disable(data->num_supplies, data->supplies);
-+	if (error)
-+		dev_err(&data->client->dev, "failed to disable supplies: %d\n",
-+			error);
-+	else
-+		data->supplies_enabled = false;
-+}
-+
-+static int ns2009_open(struct input_dev *input)
-+{
-+	struct ns2009_data *data = input_get_drvdata(input);
-+	int error;
-+
-+	if (data->supplies_enabled)
-+		return 0;
-+
-+	error = regulator_bulk_enable(data->num_supplies, data->supplies);
-+	if (!error)
-+		data->supplies_enabled = true;
-+	return error;
-+}
-+
-+static void ns2009_close(struct input_dev *input)
-+{
-+	ns2009_power_off(input_get_drvdata(input));
-+}
-+
-+static int ns2009_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct ns2009_data *data;
-+	struct input_dev *input;
-+	u32 value;
-+	int error;
-+
-+	if (!i2c_check_functionality(client->adapter,
-+				     I2C_FUNC_SMBUS_READ_I2C_BLOCK))
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "required SMBus block read is unavailable\n");
-+
-+	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->client = client;
-+	data->supplies[0].supply = "vdd";
-+	data->num_supplies = 1;
-+	if (device_property_present(dev, "vref-supply")) {
-+		data->supplies[1].supply = "vref";
-+		data->num_supplies++;
-+	}
-+
-+	error = devm_regulator_bulk_get(dev, data->num_supplies, data->supplies);
-+	if (error)
-+		return dev_err_probe(dev, error, "failed to get supplies\n");
-+
-+	error = devm_add_action_or_reset(dev, ns2009_power_off, data);
-+	if (error)
-+		return error;
-+
-+	input = devm_input_allocate_device(dev);
-+	if (!input)
-+		return -ENOMEM;
-+	data->pen_down_z1 = NS2009_DEFAULT_PEN_DOWN_Z1;
-+	if (device_property_present(dev, "touchscreen-min-pressure")) {
-+		error = device_property_read_u32(dev, "touchscreen-min-pressure",
-+						 &value);
-+		if (error)
-+			return dev_err_probe(dev, error,
-+					     "failed to read touchscreen-min-pressure\n");
-+		if (!value || value > NS2009_MAX_12BIT)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "touchscreen-min-pressure must be 1..4095\n");
-+		data->pen_down_z1 = value;
-+	}
-+	input_set_drvdata(input, data);
-+
-+	input->name = "ns2009_ts";
-+	input->phys = "input/ts";
-+	input->open = ns2009_open;
-+	input->close = ns2009_close;
-+	input->id.bustype = BUS_I2C;
-+
-+	__set_bit(INPUT_PROP_DIRECT, input->propbit);
-+	input_set_capability(input, EV_KEY, BTN_TOUCH);
-+	input_set_abs_params(input, ABS_X, 0, NS2009_MAX_12BIT, 32, 0);
-+	input_set_abs_params(input, ABS_Y, 0, NS2009_MAX_12BIT, 16, 0);
-+	touchscreen_parse_properties(input, false, &data->prop);
-+
-+	error = input_setup_polling(input, ns2009_poll);
-+	if (error)
-+		return dev_err_probe(dev, error, "failed to set up polling\n");
-+
-+	input_set_poll_interval(input, NS2009_POLL_INTERVAL_MS);
-+
-+	error = input_register_device(input);
-+	if (error)
-+		return dev_err_probe(dev, error,
-+				     "failed to register input device\n");
-+
-+	return 0;
-+}
-+
-+static const struct i2c_device_id ns2009_id[] = {
-+	{ .name = "ns2009" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, ns2009_id);
-+
-+static const struct of_device_id ns2009_of_match[] = {
-+	{ .compatible = "nsiway,ns2009" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, ns2009_of_match);
-+
-+static struct i2c_driver ns2009_driver = {
-+	.driver = {
-+		.name = "ns2009",
-+		.of_match_table = ns2009_of_match,
-+	},
-+	.probe = ns2009_probe,
-+	.id_table = ns2009_id,
-+};
-+module_i2c_driver(ns2009_driver);
-+
-+MODULE_AUTHOR("Icenowy Zheng <icenowy@aosc.xyz>");
-+MODULE_DESCRIPTION("Nsiway NS2009 resistive touchscreen controller");
-+MODULE_LICENSE("GPL");
+ .../bindings/input/touchscreen/nsiway,ns2009.yaml  |  79 +++++++
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ MAINTAINERS                                        |   7 +
+ drivers/input/touchscreen/Kconfig                  |  10 +
+ drivers/input/touchscreen/Makefile                 |   1 +
+ drivers/input/touchscreen/ns2009.c                 | 230 +++++++++++++++++++++
+ 6 files changed, 329 insertions(+)
+---
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+change-id: 20261013-review-self-ns2009-v4-20261013-693ff98b425f
 
--- 
-2.56.0
+Best regards,
+--  
+Mizuno Miotsuki <founder@crepuse.com>
 
 
 

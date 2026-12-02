@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182876;
-	b=nXjmVqQqq6WBmJ0zbIdeVGkEaQOIOUe5wMYIaeO/gMXhqrQqcICCBCov47r5aEEjqvws
-	 SrJ9Pq/eFr/xiHLozpRhcC9vWe89CIhjkIwrtLExmAdua3Fh8T2/jN5BF3BvksP7l687y
-	 d4vbGvxpw2ti90oRli9Ci/6ZCxl7jH0QqrvtrpxOgJ483tQ16ppZJt6+K6UehtdgqeBsf
-	 EAoswKeNn1YJAjuGwcvhtBopmlV7GBs8YOl++59DP5EAzTnwGx/vBwHR/eyZQYCPZnCgx
-	 t4Q0dE0Mb68ng8HvGgnuHm4wHgTKsAksqAlXAqM/ZnM7nPoZp5NPQ286CNJe90CY4CQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182876;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=NnwNA3rcuH+Vo4Jdj1D+cvo7KxaBw990wQeq10icAe0=;
-	b=dLiBgCPwOcmVZX1dCpRBRpWeLft5IEVqoBfu3u9qwmv8d6pHSWtIwuSFH7rlP3jXa0QB
-	 LZfWJfdf8GLZUpU3vB4iyIyx2ndw4dk1F+9/jBxda0j01UuC1dpLb0bxA+vPdXFrQD7YO
-	 /19PomKhrPjAIkiyOKurgnWUd+VUslL29vnCIWCx2lAm0mY52HNrigl8GMZoRy+WyzNCv
-	 i076MHUqXFSwOZDhN1a1TS4RlOi0QJteLMHrJnMZpSpd2Ux9hd8vQ4MmcurYtcOlcJap8
-	 7vycurgBcJ8hWoaS4Kg3KUbqFm2ipolKCbRK88WDDzUTD5PmBSlDlM9rwBXHiVRRigQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e2gJz3+m;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7558B606A31A;
-	Wed,  2 Dec 2026 03:41:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7558B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796183538;
+	b=yNv2i8QAtvGqHnHfXn4cz6fkMpEUaWe/niRRscJgLGerQ9XEqPO5kx05bebetrA4sY9g
+	 poRnnp7dG+LIMkJCCEvOHkHh7fS7Tt9A+TwvN2zyfseY4UcMyfhp3NFZZMNBoVNAa/Wam
+	 ++gKG1rMvlBSiPF3s/iHYiIyTh964NaYkgTaFvwCUqbTuES3/+Zw0A6kVVb35B3PtBEpG
+	 F2GtG7QznKNFWp/HThxNJXkMcd5JDr1ALW0xia5DZh3HUxWVV/Kjd2O5GKzRyNnxP6SOg
+	 6Lr1i+QJGk64oNThl6VynyBZ+OSwfWpIEa61r7J7vaznidJ8A/8ysLlaECWxp6uY71g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183538;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bDAAbaZYpco+W79hFw2LhJ+rrysDXnLqp4UCd2NAj/o=;
+	b=UNSuHdp/0oxuuI6AwiFMlJq205tYfBOOs65mfyW0bUJLR4keck1LIJTOka+GtXtKZpe3
+	 zn2FnR6oeyeDMulRyKJ2IDktlsON8MZWsM4EFACBZwPfs0II4QANBI2hu9rqJQdwdpQfl
+	 D14UIbLJcCmbCy9DHqJ4KSd3dnEpurYcaCHFM2ZLCaAiigscUsJnkCf8Cx61+jKfr5/EE
+	 tDy/2Ix/7uCbb0NFcoiNXpgb6avYtel9ggR6rV9iJ0I6UUBVc/xmgayi6Gd35UBwxoR5v
+	 25CakS5HmSWimHofTHBL6Q6cbvGecVTh1P7QkWCt6M+uYuC/bhwUFGBwkcXBNycwZRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.in;
+	spf=pass smtp.mailfrom=outlook.in;
+	dkim=pass header.d=OUTLOOK.IN header.i=@OUTLOOK.IN header.a=rsa-sha256 header.s=selector1 header.b=aVHbgPVk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.61
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazolkn19012061.outbound.protection.outlook.com [52.103.43.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6DC606A31A;
+	Wed,  2 Dec 2026 03:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB6DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e2gJz3+m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=NnwNA3rcuH+Vo4Jdj1D+cvo7KxaBw990wQ
-	eq10icAe0=; b=e2gJz3+mxACFwZBUz/yVjketsfqI3MdCgpfl5mwSPp22dj4sxN
-	/jVUK2vGtcQujdba9P59BHH7pU6GzZBNm2QixXAtSugOEFa69KJGAI0/7HVf+Jrb
-	GMV2UypeafJ9QPsXCc64odueUdP6670vAelCwhDZ0NHA8jSSccfRWGtYE=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXo0cnkw9r92saAQ--.312S8;
-	Wed, 02 Dec 2026 11:41:02 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: dmitry.torokhov@gmail.com,
-	hansg@kernel.org
-Cc: linux-input@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IN header.i=@OUTLOOK.IN header.a=rsa-sha256 header.s=selector1 header.b=aVHbgPVk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JGJPxFc+k75N5uoCePJ3gg2H+jTvh6yDjgOJysXb3SNilgPsP8zGRkbwIFF5IxUdJsIVKhtrhCSwNo6GLIu5oNU7C4ElMa20WOvZ6dWgIh6CUdt8MugAdBzTo0IH28S1T8+h/awqAAXeD3jj81gmcCLobaFVqjdV3E8owr8Ccz3QucsKxrtUpgiahVVZWnincFb3l8nBioMhHG+bI1CSPqV0KkymwCsToyfOlftI2uMKZ0LW5EbOAgVkfTAgocfOmTD+cuaHoBcOZ75DnBatloKGkXL0/brTzvFUYUwP0jf6lyBnyFkQemOboaNWTnnrFYNH74LmMSqtQXqUzrgV4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bDAAbaZYpco+W79hFw2LhJ+rrysDXnLqp4UCd2NAj/o=;
+ b=xVdB4yMrq9Y+XDhwTVJyut7b+RUtw9K9oFHwasRia3hRp67KLZ5kZLPwn7rc+/3eeeEiSCz9xVyrZ5pkoEeVxAyKvLlpuMkxHP2k/0YQ6XQSdyWho5/gkyOQndD1DwRhufbkF1fNC9zvxPOWlM6z3egGo4uJr+h3YY4x7J1UTQSoaT7ZrHFlTavxbFr4Vz+IpVaKhNSAKdOGdK9sc3mgZmz0K37e1wBSjbsVvrzckf6HwSDOIELGxz8cvqSnfJ5D/TOT8WxuaahTr+jQEn21gaHW7bxwEpBYGjIQXDOqrFetPfdevhnqrVJvqmp/cMfuNgEtwQJKaLl3pr+nFaZJzw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IN;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bDAAbaZYpco+W79hFw2LhJ+rrysDXnLqp4UCd2NAj/o=;
+ b=aVHbgPVkQyLjejSEqOuetnDdLAqn4BbxjSMipfrjVXL+UWWszm11aigkmsUVeWyEJBmZUsx4cpi9ZqiR3/EkrroDEKujl1TqY4KsW6l1j5ZJlZ3kBGB9WvNodtKBycUNVWWgMQYeBfwoYj5o0xTcqvr7sCiNL10DlvVVdLsqHXGR0lVHrlSHCatrBhjoc+Zk6dpo1T5H+bcFUvpBtAWCCfYmkTjQe71ZpNsLTme9MNmEEOnEEwU8ry+ky5Ihq+A3LQc6b0MuupdUoMC5606mP9UAHhMSB+jJgZEL2AvHWvYv3v5huIZ1wo4MT73tN4kXSjmXDeDnw30CG674vG/B0Q==
+Received: from TYSPR01MB6204.apcprd01.prod.exchangelabs.com
+ (2603:1096:405:53::14) by SG2PPFF5F77FF35.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Wed, 2 Dec 2026 03:52:12 +0000
+Received: from TYSPR01MB6204.apcprd01.prod.exchangelabs.com
+ ([fe80::fb31:bf3b:597e:24e3]) by TYSPR01MB6204.apcprd01.prod.exchangelabs.com
+ ([fe80::fb31:bf3b:597e:24e3%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 03:52:12 +0000
+From: Shujath Mohd <shujath@outlook.in>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
+	Vincent Huang <vincent.huang@tw.synaptics.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	linux-input@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	konrad.dybcio@oss.qualcomm.com,
-	kholk11@gmail.com,
-	gchan9527@gmail.com
-Subject: [PATCH v3 7/7] Input: novatek-nvt-ts - add no-flash firmware download
-Date: Wed,  2 Dec 2026 11:40:23 +0800
-Message-ID: <20261202034023.1744045-7-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202034023.1744045-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261202034023.1744045-1-xiaqinghuan@mail.ustc.edu.cn>
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH 0/3] drm_panel_follower support for RMI4
+Date: Wed,  2 Dec 2026 09:22:01 +0530
+Message-ID:
+ <TYSPR01MB620488E16385E79D817E390CC34C2@TYSPR01MB6204.apcprd01.prod.exchangelabs.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20260911-topic-rmi4_panel_follower-v1-0-c1b2cf1cdb62@oss.qualcomm.com>
+References: <20260911-topic-rmi4_panel_follower-v1-0-c1b2cf1cdb62@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0270.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:21d::17) To TYSPR01MB6204.apcprd01.prod.exchangelabs.com
+ (2603:1096:405:53::14)
+X-Microsoft-Original-Message-ID: <20261202035201.161962-1-shujath@outlook.in>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -68,783 +105,97 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAXo0cnkw9r92saAQ--.312S8
-X-Coremail-Antispam: 1UD129KBjvAXoWfXFyUKFW5ZF45GFyxWw1Dtrb_yoW8tFyUXo
-	WfXFsrta18J3yUu3yDCry3tFsrX3ZFkr1rJrs8JF1qka43Xr18Kw1fCa4rW3y3XwsYkFs3
-	J340qFW5Zanav3Wfn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUO27k0a2IF6w4kM7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0
-	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87
-	I2jVAFwI0_JF0E3s1l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2
-	F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjx
-	v20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2
-	z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
-	AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
-	vEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjxUgebkDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAjsA
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: TYSPR01MB6204:EE_|SG2PPFF5F77FF35:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 8e0f315e-01c8-494d-bbe9-8b375971bccd
+request-id: 765c82ba-cfaa-4fac-570d-08df5027a53b
+X-MS-Office365-Filtering-Correlation-Id: 765c82ba-cfaa-4fac-570d-08df5027a53b
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|25010399006|4140399003|19110799012|260925184616899003|8060799015|24021099003|55001999006|6090799003|5072599009|23021999003|15080799012|52005399003|40105399003|26104999009|3412199025|440099028;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?VWJ2aGYvaTdYbWkzTlZRMml5aWJWOFR2NXhPYXFkS0Jya25xKzdPTHJ4T0Nh?=
+ =?utf-8?B?WHdIMThFZldwUlNhVFhyOXBDSUlWUzNxdlU1TWpLQ09RbDg0cVcyTXE5UFJq?=
+ =?utf-8?B?aFp1NGZ0SlBEa2F5UWdtbTg3L1UvVW55aGpOUW9TdXl6dVB4bUdMemx4Tk9P?=
+ =?utf-8?B?ZkgwYjcrSWxmN0ZPTU5ER09oZ3ZBRjZISWQ3eHl3NjFIaEc1a0pyN2tCY2Ir?=
+ =?utf-8?B?a09HNjNrdEthSlVkbm9Sc015NlU4ZWxBUDdaTTcxbDB2VUc2cDJIcjQvdFNo?=
+ =?utf-8?B?SnNnVG9GVHZXVVlabUt0UGtHTnAvSW1yV1dwVU1DZldMVTd6ZGxRcXIzVnNo?=
+ =?utf-8?B?MDZEY1UvT1JDLytmSHZtYVQ5SUIvd0R3UmwvampicVc4WUFlYktYOENSWHg3?=
+ =?utf-8?B?TGM0Vk5kbW01SmVWdlZ2Tk10a1JxQlJyellHT3BjVHoyUCthV25GcW1pZzFE?=
+ =?utf-8?B?dFRsY2kvYWxyVGhTa1REVXVGaW5UWmJXb1JwQm1WOFJURjB4Y0JQckIvdWpK?=
+ =?utf-8?B?TkR5djBheWZJV0tLOXZjRzJjU1JnV1VWVktlYmFqSllVWHJxdEszdjBNUGZJ?=
+ =?utf-8?B?YXhLS1htZ1RnUDgwU2h0TndYaVgxOFJRNnNwd2tnc1E4MUh2czRzb3BYZEth?=
+ =?utf-8?B?UGdFbCthd1ZibWhNVlplVEJaWWhOK0NybU1TTVpuU0piZmVBU3VKUnpISWw1?=
+ =?utf-8?B?Nk4vRzk4VDJxMlA5SUZOUnZXSmluSmNEendOZzZFZGNMcUFraUZxU1c0WG94?=
+ =?utf-8?B?ZkFvdDlpaEowZDFlc2hUajRQVmVycGVKTnBacHpubFlpUFpjdkplZ3dWa1d3?=
+ =?utf-8?B?aDh5clovUVI3WGtGVEdFUC9kQ2FBTms0MTF2SFkrNm9IblV3REthT2J2VEha?=
+ =?utf-8?B?bmpybkl0YmUvbFhYZlgvL01QQjV5V2xVc0trZ0s1Q3I1dTFSU2F0K0QzU0Zu?=
+ =?utf-8?B?TGdpUFEyRVJNRm9XVTZJbmN1U3ZCY1BjbzFWdkNRME92Rm1VV1BqSzlHcGJ5?=
+ =?utf-8?B?T1Z4dEUvVm00cjhrbU9LSWJodkt1UEc0dkgyT1o1Zzhjc28raGZwZm9BdWtU?=
+ =?utf-8?B?bDBMUHh4cU51YW9FbHprQml5NGdNc1JveXc1d2pJVlZyRVltaWZtVjNyeXhs?=
+ =?utf-8?B?QjA4OUJFZXlFUmJtWnhTaHNoNWs0emdEaUJEMU1QNm93Z0d2UmVWeGk5V1g5?=
+ =?utf-8?B?R091V0lEMVh2QXFmK2VjSVFXTWwzSHp4clBIY0gvNmZUYlZJV05CNVRTazRC?=
+ =?utf-8?B?YXBhOXdtZU4reVhmbmxNOVNvWW5HTUFkTWVsTXMxN00wQklwMEE1dENqaGc2?=
+ =?utf-8?Q?4fnojq7eDXxdl3tISTMr5cu50M9Wtfy6Jk?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?clFvNmluVjVuZTdpU1pWM21Ha3o2VDZIZEZ5Nmx4ajd4NlpESHkyTGlQZTcx?=
+ =?utf-8?B?QkF5TGlOWmNHcVRMdFRwdnVSN2VORVNmZ1Z0OVU5SXdIM1ZVUFJHbGhrVGVK?=
+ =?utf-8?B?M3ZLNGlyeUVaS1loYUh1aFVUSVJ0WkJaM2M1MHhGRFpSd0xhTHZQeXppRGg0?=
+ =?utf-8?B?WUdTVllpRWtuQjM5a2I5eEF1b2JpenVzem5WaUFqSU9lRTJRcHFqMzdITlNo?=
+ =?utf-8?B?NThicXk4T2x5UDNZbzB0TWU1Y09ndWVraUJ0NEd1bTlURmhrd01BMEhrckpm?=
+ =?utf-8?B?Q2Rqek1JSXNlbkprekRoUHk2MG9ySlBIczBrZUlBRXRmR0FyT04vV3NEWVo3?=
+ =?utf-8?B?ZVhxVVRVeDZ2UDNKVStRTE5zTHp6dkFhMFN3OWJqRHFRbnRQQUlEYWo0VlRv?=
+ =?utf-8?B?MG1lSU04UnNsY3RHdExEM3QwZWc4RDZJbzkzUDE0a2thdzV6MkRlQ1Q1bElh?=
+ =?utf-8?B?TXJLVVJweEQrbHdzNFdMYUlnbWhqS3Fjc1ZKYVF1aWJOUWRJQzRiMERhc1R3?=
+ =?utf-8?B?RGtHTWxOWGY4VDUwd2FaTC9yblNJNHFYSnRyTXhtM0dCVnpVejdQMHdrRGFs?=
+ =?utf-8?B?d1pIZVdvQThuUlVNYTJJdVJBLzEvdW52UmlYeUR3SkRBZmZuTWVPaWlQSHV1?=
+ =?utf-8?B?b1kvU2dmK0poT2d5L3JjRTR5SFVQdkRUdkdoeXZaN1d5VTBxWGFRSG9GNlFK?=
+ =?utf-8?B?c1pRZ1RRRCtSQXVnNHZNeHp0ODVLRnB1bFZUdWRmOVlaL3llRTg0OG5Ub0hz?=
+ =?utf-8?B?blFIczdVZ3NkeGZyQm90bjJyWEF0OGU4U2xvT0g0a20waHdGbElzTHVvTlJ6?=
+ =?utf-8?B?Sk9DZ0NqZzQxcklWRmxaa0h1TlVzeUU1cUNhRFgyUGkzMGlWZ0NwZVVQblN1?=
+ =?utf-8?B?VVJ1RHRuenJXd09BeTBpOTY5bjZHdGYxZVo1UU5XajBHcFNyOTJocm5Mbzhl?=
+ =?utf-8?B?WGg4T2VGSkdyOGVjZEFsQ0F5NVc0MXd5aEg2TXY0ejF6cEN0ZlZ0NG5pWDFG?=
+ =?utf-8?B?WGJqOHUwZmdTSmRrL21acjRIM28zZ1k0MjR2T1B4UjRjL0ZIYXFOYUhLK0pu?=
+ =?utf-8?B?TjlGQ0VYOUtQakZjWHJ5MUVla2hvRDFab0F0Vy9XMXY1SWtXUFlPZnFFdnBa?=
+ =?utf-8?B?OE9jSmNSKytSaDNJQ0RESGNKNjRLZWR0YWE5RTBZS2V3VU5JYWdlVkZnRHdZ?=
+ =?utf-8?B?bk15NFQ0UWtOZ1JHeFgwOXUwZFFhaXVQd0FnTC9DRnBqZkNkakZBZSs1WlBl?=
+ =?utf-8?B?MWp6WGE2YmszZEt5SDhmcVpYOE9UcHU4cXA0K2x0ZUJ1TWg0RjBmc1dpOUZT?=
+ =?utf-8?B?UEpjVEcvTU44eTFjMDRDYk9lNEhzSisyd1p5aG9uY3lrNkQ1amNjZ0NrSHdq?=
+ =?utf-8?B?dGpuYlRmNCtsSHVML0t2NVhsLzF0OEx6MGN2MVlieUg4MDRYKzJMTnJwL1V3?=
+ =?utf-8?B?TFIySXcvTXlYRTlWQVR6REs4SGIrRE1PNURDQk5PUUpvY21tUUw4VTJ5QVNC?=
+ =?utf-8?B?UHNhZjdURVpqOURRMC9zYWE0Rnp6NGwxNlVPa3NISFdBb2F0c2lLWDNURkpu?=
+ =?utf-8?B?czF3ZU1QQzVGdGtNbis2eVNBUjYrZC9zRi9GeEVVYUtyYVlHVmNPZ0F4Vi9V?=
+ =?utf-8?B?NVlWSHkrMk1wbUlkZGFJNTVKd3ZTZzRMc1cwUllSa3F0cmI0RWF5eFNBb1c4?=
+ =?utf-8?B?ZVdLOHVicW1aT2dJeitzUnZ5SHFqUEkyenU1b1B0eWpJeU9FdXYyeHBuMHpE?=
+ =?utf-8?B?Z1hkblFWbWZyempmUy9rTStiZk1Td005Qi9TUVFvUzhibjJQTkkrcmtnVUFh?=
+ =?utf-8?B?ejhSejdsNnBnSXpqYWQ3Y2pKRUJDVXVYMXJ1WkZCU0xFMWY1YTUrTmYrQmNP?=
+ =?utf-8?Q?Z0BbFLNBdzHI0?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-3e488.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 765c82ba-cfaa-4fac-570d-08df5027a53b
+X-MS-Exchange-CrossTenant-AuthSource: TYSPR01MB6204.apcprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:52:11.9685
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2PPFF5F77FF35
 
-Controllers without on-board flash come out of reset with nothing but a
-bootloader, so the host has to upload the image before they report touches.
-The image is a container of up to 32 partitions, each with a file offset, a
-SRAM address, a length and a CRC of the loaded data. Upload it whenever the
-controller is powered up, as a no-flash part loses the firmware on power
-down: identify the silicon, reset the bootloader, put the CRCs in the
-checksum banks, push the partitions into SRAM in 15 KiB chunks, then assert
-BOOT_RDY and wait for the reset state and the firmware info to come back.
+Hi Konrad,
 
-firmware-name is optional and the image is not shipped with the kernel.
-Without it the controller is used as is, which leaves a no-flash part quiet
-but keeps the flash based ones working. The image seen so far is 253952
-bytes in 4 partitions.
+I tested this series on Sony Xperia XZ2 Compact (apollo) with a
+v7.4-rc5-based kernel (the patches are not in that baseline yet).
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-Changes in v3:
-- copy the command to a DMA safe buffer in the SPI write callback:
-  spi_write() maps the buffer for DMA instead of bouncing it, while the
-  upload helpers build their commands on the stack.
-- track whether the controller is powered up, so that a firmware upload that
-  fails in nvt_ts_start() during resume does not make the next
-  nvt_ts_stop() disable the regulators and the interrupt a second time.
-- fix the description of the cascade marker: it is the descriptor that
-  copies a non-zero length from the start of the file, not one with a zero
-  length.  The search is unchanged, a zero length descriptor is simply never
-  added as a partition; the marker is what locates the second header of the
-  cascade image we have.
-- release the upload buffer and the firmware with __free() instead of the
-  out_free label and release_firmware().
-- report an unexpected trim ID, otherwise probing fails with -ENODEV and
-  no message at all.
-- upload the last byte of every partition: the length field in the container
-  is the offset of that byte, not the number of bytes, so the payload is one
-  byte longer than the field says.  Without it the boot loader never started
-  the automatic copy and the upload timed out on the hardware.
+With 1/3-3/3 applied:
+- touchscreen@2c uses panel = <&panel> (the old fake incell-supply is
+  gone)
+- rmi_i2c waits on the panel and logs "registering I2C-connected sensor"
+  after prepare
+- Synaptics TD4353jdi shows up as an input device and is usable
 
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
+So the drm_panel_follower path works on Tama ClearPad / in-cell as
+intended. Happy to retest a v2 if anything changes.
 
- .../input/touchscreen/novatek,nvt-ts.yaml     |   9 +-
- drivers/input/touchscreen/Kconfig             |   1 +
- .../input/touchscreen/novatek-nvt-ts-core.c   | 541 +++++++++++++++++-
- .../input/touchscreen/novatek-nvt-ts-spi.c    |  24 +
- drivers/input/touchscreen/novatek-nvt-ts.h    |   6 +
- 5 files changed, 580 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-index 4b6b05397fee3..0911e780d16fd 100644
---- a/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-+++ b/Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
-@@ -32,6 +32,12 @@ properties:
-   vcc-supply: true
-   iovcc-supply: true
- 
-+  firmware-name:
-+    description:
-+      Firmware file uploaded by the host at open time. Needed by the
-+      controllers that have no on-board flash, optional otherwise, and the
-+      file itself is not distributed with the kernel.
-+
- required:
-   - compatible
-   - reg
-@@ -69,13 +75,14 @@ examples:
-         #size-cells = <0>;
- 
-         touchscreen@0 {
--            compatible = "novatek,nt36672a-ts";
-+            compatible = "novatek,nt36536-ts";
-             reg = <0>;
-             spi-max-frequency = <4000000>;
-             interrupts-extended = <&tlmm 31 IRQ_TYPE_EDGE_RISING>;
-             reset-gpios = <&tlmm 32 GPIO_ACTIVE_LOW>;
-             vcc-supply = <&vreg_l22a_2p85>;
-             iovcc-supply = <&vreg_l14a_1p8>;
-+            firmware-name = "novatek/nt36536-fw.bin";
-             touchscreen-size-x = <1080>;
-             touchscreen-size-y = <2246>;
-         };
-diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9a276729a1630..2b7866a1a4fc3 100644
---- a/drivers/input/touchscreen/Kconfig
-+++ b/drivers/input/touchscreen/Kconfig
-@@ -693,6 +693,7 @@ config TOUCHSCREEN_MTOUCH
- 
- config TOUCHSCREEN_NOVATEK_NVT_TS_CORE
- 	tristate
-+	select FW_LOADER
- 
- config TOUCHSCREEN_NOVATEK_NVT_TS
- 	tristate "Novatek NT11205 touchscreen support"
-diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-index d1035f6058ed6..540d3d2cb70e6 100644
---- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
-+++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
-@@ -11,11 +11,13 @@
- 
- #include <linux/bitfield.h>
- #include <linux/delay.h>
-+#include <linux/firmware.h>
- #include <linux/interrupt.h>
- #include <linux/irq.h>
- #include <linux/input/mt.h>
- #include <linux/module.h>
- #include <linux/property.h>
-+#include <linux/slab.h>
- 
- #include <linux/unaligned.h>
- 
-@@ -33,6 +35,12 @@ static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t co
- 	return data->bus_ops->read(data, reg, buf, count);
- }
- 
-+static int nvt_ts_write_data(struct nvt_ts_data *data, const u8 *buf,
-+			     size_t count)
-+{
-+	return data->bus_ops->write(data, buf, count);
-+}
-+
- /*
-  * NT11205/NT36672A packet: one record per touch slot, 6 bytes each, 12 bit
-  * coordinates packed as x = b[1] << 4 | b[3] >> 4, y = b[2] << 4 | b[3] & 0xf.
-@@ -160,6 +168,505 @@ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
- 
-+/*
-+ * NT36xxx firmware download
-+ *
-+ * The no-flash parts come out of reset with nothing but a bootloader; the host
-+ * has to upload the image into SRAM and start it. The image is a container of
-+ * partitions, each with a file offset, a SRAM address, a length and a CRC of
-+ * the data the bootloader ends up with.
-+ */
-+#define NVT_TS_FW_XFER_LEN		15360
-+#define NVT_TS_FW_MAX_PARTITIONS	32
-+#define NVT_TS_FW_END_FLAG_LEN		3
-+#define NVT_TS_FW_PID			0x6097
-+
-+#define NVT_TS_FW_ENG_RESET_ADDR	0x7fff80
-+#define NVT_TS_FW_TRIM_ADDR		0x1fb104
-+#define NVT_TS_FW_BOOTLOADER_RST_ADDR	0x1fb43e
-+#define NVT_TS_FW_BOOT_RDY_ADDR		0x1fb50d
-+#define NVT_TS_FW_AUTO_COPY_ADDR	0x1fc825
-+#define NVT_TS_FW_CASCADE_STRAP_ADDR	0x1fb12c
-+#define NVT_TS_FW_ILM_DES_ADDR		0x1fcc30
-+#define NVT_TS_FW_ILM_LENGTH_ADDR	0x1fcc34
-+#define NVT_TS_FW_ILM_CRC_ADDR		0x1fcc38
-+#define NVT_TS_FW_DLM_DES_ADDR		0x1fcc40
-+#define NVT_TS_FW_DLM_LENGTH_ADDR	0x1fcc44
-+#define NVT_TS_FW_DLM_CRC_ADDR		0x1fcc48
-+#define NVT_TS_FW_EVENT_BUF_ADDR	0x130900
-+
-+#define NVT_TS_FW_EVENT_HOST_CMD	0x50
-+#define NVT_TS_FW_EVENT_RESET_DONE	0x60
-+#define NVT_TS_FW_EVENT_INFO		0x78
-+#define NVT_TS_FW_RESET_STATE_MIN	0xa0
-+#define NVT_TS_FW_RESET_STATE_MAX	0xaf
-+
-+struct nvt_ts_fw_partition {
-+	u32 file_offs;
-+	u32 sram_addr;
-+	u32 size;
-+	u32 crc;
-+};
-+
-+static int nvt_ts_fw_set_page(struct nvt_ts_data *data, u32 addr)
-+{
-+	u8 buf[] = { 0xff, (addr >> 15) & 0xff, (addr >> 7) & 0xff };
-+
-+	return nvt_ts_write_data(data, buf, sizeof(buf));
-+}
-+
-+static int nvt_ts_fw_write_byte(struct nvt_ts_data *data, u32 addr, u8 value)
-+{
-+	u8 buf[] = { (addr & 0x7f) | BIT(7), value };
-+	int error;
-+
-+	error = nvt_ts_fw_set_page(data, addr);
-+	if (error)
-+		return error;
-+
-+	return nvt_ts_write_data(data, buf, sizeof(buf));
-+}
-+
-+static int nvt_ts_fw_write_value(struct nvt_ts_data *data, u32 addr, u32 value,
-+				 unsigned int size)
-+{
-+	u8 buf[] = {
-+		(addr & 0x7f) | BIT(7),
-+		value & 0xff,
-+		(value >> 8) & 0xff,
-+		(value >> 16) & 0xff,
-+		(value >> 24) & 0xff,
-+	};
-+	int error;
-+
-+	error = nvt_ts_fw_set_page(data, addr);
-+	if (error)
-+		return error;
-+
-+	return nvt_ts_write_data(data, buf, size + 1);
-+}
-+
-+static int nvt_ts_fw_read_block(struct nvt_ts_data *data, u32 addr, u8 *buf,
-+				size_t count)
-+{
-+	int error;
-+
-+	error = nvt_ts_fw_set_page(data, addr);
-+	if (error)
-+		return error;
-+
-+	return nvt_ts_read_data(data, addr & 0x7f, buf, count);
-+}
-+
-+static int nvt_ts_fw_bootloader_reset(struct nvt_ts_data *data)
-+{
-+	int error;
-+
-+	error = nvt_ts_fw_write_byte(data, NVT_TS_FW_BOOTLOADER_RST_ADDR, 0x69);
-+	if (error)
-+		return error;
-+
-+	usleep_range(5000, 5500);
-+
-+	return 0;
-+}
-+
-+static int nvt_ts_fw_identify(struct nvt_ts_data *data)
-+{
-+	u8 trim[7] = { (NVT_TS_FW_TRIM_ADDR & 0x7f) | BIT(7) };
-+	u8 strap;
-+	int error;
-+
-+	error = nvt_ts_fw_write_byte(data, NVT_TS_FW_ENG_RESET_ADDR, 0x5a);
-+	if (error)
-+		return error;
-+
-+	usleep_range(11000, 11500);
-+
-+	error = nvt_ts_fw_bootloader_reset(data);
-+	if (error)
-+		return error;
-+
-+	/* The bootloader latches the trim read address from a write */
-+	error = nvt_ts_fw_set_page(data, NVT_TS_FW_TRIM_ADDR);
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_write_data(data, trim, sizeof(trim));
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_read_data(data, NVT_TS_FW_TRIM_ADDR & 0x7f, trim + 1,
-+				 sizeof(trim) - 1);
-+	if (error)
-+		return error;
-+
-+	/* The firmware image is only valid for this silicon */
-+	if (trim[1] != 0x15 || trim[4] != 0x23 ||
-+	    trim[5] != 0x65 || trim[6] != 0x03) {
-+		dev_err(data->dev, "unexpected trim ID %*ph\n",
-+			(int)sizeof(trim) - 1, trim + 1);
-+		return -ENODEV;
-+	}
-+
-+	error = nvt_ts_fw_read_block(data, NVT_TS_FW_CASCADE_STRAP_ADDR, &strap,
-+				     1);
-+	if (error)
-+		return error;
-+
-+	dev_dbg(data->dev, "cascade strap %02x\n", strap);
-+
-+	return 0;
-+}
-+
-+static int nvt_ts_fw_add_partition(const struct firmware *fw,
-+				   struct nvt_ts_fw_partition *partitions,
-+				   unsigned int *num_partitions, u32 file_offs,
-+				   u32 sram_addr, u32 size, u32 crc)
-+{
-+	struct nvt_ts_fw_partition *partition;
-+
-+	if (!size)
-+		return 0;
-+	if (*num_partitions >= NVT_TS_FW_MAX_PARTITIONS)
-+		return -E2BIG;
-+	if (file_offs >= fw->size || size >= fw->size - file_offs)
-+		return -EINVAL;
-+	if (sram_addr > 0x7fffff || size > 0x7fffff - sram_addr)
-+		return -EINVAL;
-+
-+	partition = &partitions[(*num_partitions)++];
-+	partition->file_offs = file_offs;
-+	partition->sram_addr = sram_addr;
-+	partition->size = size;
-+	partition->crc = crc;
-+
-+	return 0;
-+}
-+
-+/*
-+ * The image starts with a header that ends at the file offset stored in its
-+ * first word, followed by the second header of a cascade pair. The end of the
-+ * first header is marked by the only descriptor that describes a non-zero
-+ * length copied from the start of the file.
-+ */
-+static int nvt_ts_fw_parse(const struct firmware *fw,
-+			   struct nvt_ts_fw_partition *partitions,
-+			   unsigned int *num_partitions, bool *cascade)
-+{
-+	const u8 *data = fw->data;
-+	u32 header_end, limit, pos;
-+	u32 file_offs, sram_addr, size, crc;
-+	unsigned int i;
-+	int error;
-+
-+	if (fw->size < 4096 ||
-+	    memcmp(data + fw->size - NVT_TS_FW_END_FLAG_LEN, "NVT",
-+		   NVT_TS_FW_END_FLAG_LEN))
-+		return -EINVAL;
-+	if (data[fw->size - 4096] + data[fw->size - 4095] != 0xff)
-+		return -EINVAL;
-+
-+	header_end = get_unaligned_le32(data);
-+	if (header_end < 0x30 || header_end > fw->size || header_end % 16)
-+		return -EINVAL;
-+
-+	/* Overlay images need a separate DLM header parser */
-+	if (data[0x28] & BIT(4))
-+		return -EOPNOTSUPP;
-+
-+	*cascade = !!(data[0x20] & BIT(1));
-+	if (*cascade && (data[0x29] & BIT(0)))
-+		return -EOPNOTSUPP;
-+
-+	*num_partitions = 0;
-+
-+	limit = header_end;
-+	for (pos = 0x30; pos <= header_end - 0x10; pos += 0x10) {
-+		if (get_unaligned_le32(data + pos + 4) &&
-+		    !get_unaligned_le32(data + pos + 8)) {
-+			limit = pos + 0x10;
-+			break;
-+		}
-+	}
-+	if (*cascade && limit > header_end / 2)
-+		return -EINVAL;
-+
-+	for (i = 0; i < 2; i++) {
-+		pos = i * 12;
-+		file_offs = get_unaligned_le32(data + pos);
-+		sram_addr = get_unaligned_le32(data + pos + 4);
-+		size = get_unaligned_le32(data + pos + 8);
-+		crc = get_unaligned_le32(data + 0x18 + i * 4);
-+		if (!size)
-+			return -EINVAL;
-+
-+		error = nvt_ts_fw_add_partition(fw, partitions, num_partitions,
-+						file_offs, sram_addr, size, crc);
-+		if (error)
-+			return error;
-+	}
-+
-+	for (pos = 0x30; pos <= limit - 0x10; pos += 0x10) {
-+		sram_addr = get_unaligned_le32(data + pos);
-+		size = get_unaligned_le32(data + pos + 4);
-+		file_offs = get_unaligned_le32(data + pos + 8);
-+		crc = get_unaligned_le32(data + pos + 12);
-+
-+		error = nvt_ts_fw_add_partition(fw, partitions, num_partitions,
-+						file_offs, sram_addr, size, crc);
-+		if (error)
-+			return error;
-+	}
-+
-+	if (*cascade) {
-+		pos = 2 * limit - 0x10;
-+		sram_addr = get_unaligned_le32(data + pos);
-+		size = get_unaligned_le32(data + pos + 4);
-+		file_offs = get_unaligned_le32(data + pos + 8);
-+		crc = get_unaligned_le32(data + pos + 12);
-+		if (!size || file_offs != limit)
-+			return -EINVAL;
-+
-+		error = nvt_ts_fw_add_partition(fw, partitions, num_partitions,
-+						file_offs, sram_addr, size, crc);
-+		if (error)
-+			return error;
-+	}
-+
-+	return *num_partitions >= 2 ? 0 : -EINVAL;
-+}
-+
-+static int nvt_ts_fw_write_partition(struct nvt_ts_data *data,
-+				     const struct firmware *fw,
-+				     const struct nvt_ts_fw_partition *partition,
-+				     u8 *xfer)
-+{
-+	/*
-+	 * The container stores the file offset of the last byte of a
-+	 * partition, not its length: both headers of a cascade image are
-+	 * `limit` bytes long and carry limit - 1, and the length registers are
-+	 * programmed with the same value.  Copy that last byte as well, the
-+	 * boot loader does not start the automatic copy without it.
-+	 */
-+	size_t remaining = partition->size + 1;
-+	u32 file_offs = partition->file_offs;
-+	u32 sram_addr = partition->sram_addr;
-+	int error;
-+
-+	while (remaining) {
-+		size_t len = min_t(size_t, remaining, NVT_TS_FW_XFER_LEN);
-+
-+		error = nvt_ts_fw_set_page(data, sram_addr);
-+		if (error)
-+			return error;
-+
-+		xfer[0] = (sram_addr & 0x7f) | BIT(7);
-+		memcpy(xfer + 1, fw->data + file_offs, len);
-+
-+		error = nvt_ts_write_data(data, xfer, len + 1);
-+		if (error)
-+			return error;
-+
-+		sram_addr += len;
-+		file_offs += len;
-+		remaining -= len;
-+	}
-+
-+	return 0;
-+}
-+
-+static int nvt_ts_fw_set_crc_banks(struct nvt_ts_data *data,
-+				   const struct nvt_ts_fw_partition *partitions)
-+{
-+	int error;
-+
-+	error = nvt_ts_fw_write_value(data, NVT_TS_FW_ILM_DES_ADDR,
-+				      partitions[0].sram_addr, 3);
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_fw_write_value(data, NVT_TS_FW_ILM_LENGTH_ADDR,
-+				      partitions[0].size, 3);
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_fw_write_value(data, NVT_TS_FW_ILM_CRC_ADDR,
-+				      partitions[0].crc, 4);
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_fw_write_value(data, NVT_TS_FW_DLM_DES_ADDR,
-+				      partitions[1].sram_addr, 3);
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_fw_write_value(data, NVT_TS_FW_DLM_LENGTH_ADDR,
-+				      partitions[1].size, 3);
-+	if (error)
-+		return error;
-+
-+	return nvt_ts_fw_write_value(data, NVT_TS_FW_DLM_CRC_ADDR,
-+				     partitions[1].crc, 4);
-+}
-+
-+static int nvt_ts_fw_wait_auto_copy(struct nvt_ts_data *data)
-+{
-+	u8 status;
-+	int error, retry;
-+
-+	for (retry = 0; retry < 200; retry++) {
-+		error = nvt_ts_fw_read_block(data, NVT_TS_FW_AUTO_COPY_ADDR,
-+					     &status, 1);
-+		if (error)
-+			return error;
-+		if (!status)
-+			return 0;
-+
-+		usleep_range(1000, 1500);
-+	}
-+
-+	dev_err(data->dev, "auto-copy timed out, status %02x\n", status);
-+
-+	return -ETIMEDOUT;
-+}
-+
-+static int nvt_ts_fw_wait_reset(struct nvt_ts_data *data)
-+{
-+	u8 state[5];
-+	int error, retry;
-+
-+	for (retry = 0; retry < 100; retry++) {
-+		usleep_range(10000, 11000);
-+		error = nvt_ts_fw_read_block(data,
-+					     NVT_TS_FW_EVENT_BUF_ADDR |
-+					     NVT_TS_FW_EVENT_RESET_DONE,
-+					     state, sizeof(state));
-+		if (error)
-+			return error;
-+		if (state[0] >= NVT_TS_FW_RESET_STATE_MIN &&
-+		    state[0] <= NVT_TS_FW_RESET_STATE_MAX)
-+			return 0;
-+	}
-+
-+	dev_err(data->dev, "reset state timeout: %*ph\n", (int)sizeof(state),
-+		state);
-+
-+	return -ETIMEDOUT;
-+}
-+
-+static int nvt_ts_fw_check_info(struct nvt_ts_data *data)
-+{
-+	u8 info[38];
-+	u16 pid;
-+	int error;
-+
-+	error = nvt_ts_fw_read_block(data, NVT_TS_FW_EVENT_BUF_ADDR |
-+				    NVT_TS_FW_EVENT_INFO, info, sizeof(info));
-+	if (error)
-+		return error;
-+
-+	if (info[0] + info[1] != 0xff)
-+		return -EIO;
-+
-+	pid = (info[35] << 8) | info[34];
-+	dev_dbg(data->dev, "firmware %02x.%02x event protocol %02x PID %04x\n",
-+		info[0], info[13], info[12], pid);
-+
-+	return pid == NVT_TS_FW_PID ? 0 : -ENODEV;
-+}
-+
-+static int nvt_ts_fw_upload(struct nvt_ts_data *data,
-+			    const struct firmware *fw)
-+{
-+	u8 *xfer __free(kfree) = NULL;
-+	struct nvt_ts_fw_partition partitions[NVT_TS_FW_MAX_PARTITIONS] = {};
-+	unsigned int num_partitions, i;
-+	u8 reset_done[7] = { NVT_TS_FW_EVENT_RESET_DONE | BIT(7) };
-+	u8 host_cmd[] = { NVT_TS_FW_EVENT_HOST_CMD | BIT(7), 0xae, 0 };
-+	bool cascade;
-+	int error;
-+
-+	error = nvt_ts_fw_parse(fw, partitions, &num_partitions, &cascade);
-+	if (error)
-+		return error;
-+
-+	xfer = kmalloc(NVT_TS_FW_XFER_LEN + 1, GFP_KERNEL);
-+	if (!xfer)
-+		return -ENOMEM;
-+
-+	error = nvt_ts_fw_identify(data);
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_fw_bootloader_reset(data);
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_fw_set_crc_banks(data, partitions);
-+	if (error)
-+		return error;
-+
-+	if (cascade) {
-+		error = nvt_ts_fw_write_byte(data, NVT_TS_FW_AUTO_COPY_ADDR, 0x56);
-+		if (error)
-+			return error;
-+	}
-+
-+	for (i = 0; i < num_partitions; i++) {
-+		error = nvt_ts_fw_write_partition(data, fw, &partitions[i], xfer);
-+		if (error)
-+			return error;
-+	}
-+
-+	if (cascade) {
-+		error = nvt_ts_fw_wait_auto_copy(data);
-+		if (error)
-+			return error;
-+	}
-+
-+	error = nvt_ts_fw_set_page(data, NVT_TS_FW_EVENT_BUF_ADDR);
-+	if (error)
-+		return error;
-+
-+	/* Clear a pending reset event, then ask for the CRC check and boot */
-+	error = nvt_ts_write_data(data, reset_done, sizeof(reset_done));
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_write_data(data, host_cmd, sizeof(host_cmd));
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_fw_write_byte(data, NVT_TS_FW_BOOT_RDY_ADDR, 1);
-+	if (error)
-+		return error;
-+
-+	error = nvt_ts_fw_wait_reset(data);
-+	if (error)
-+		return error;
-+
-+	return nvt_ts_fw_check_info(data);
-+}
-+
-+static int nvt_ts_load_firmware(struct nvt_ts_data *data)
-+{
-+	const struct firmware *fw __free(firmware) = NULL;
-+	int error;
-+
-+	if (!data->firmware_name)
-+		return 0;
-+
-+	error = request_firmware(&fw, data->firmware_name, data->dev);
-+	if (error) {
-+		dev_err(data->dev, "failed to load %s: %d\n",
-+			data->firmware_name, error);
-+		return error;
-+	}
-+
-+	return nvt_ts_fw_upload(data, fw);
-+}
-+
- static int nvt_ts_start(struct input_dev *dev)
- {
- 	struct nvt_ts_data *data = input_get_drvdata(dev);
-@@ -171,9 +671,24 @@ static int nvt_ts_start(struct input_dev *dev)
- 		return error;
- 	}
- 
--	enable_irq(data->irq);
- 	gpiod_set_value_cansleep(data->reset_gpio, 0);
- 
-+	/*
-+	 * A controller without on-board flash only starts reporting touches
-+	 * once its firmware has been uploaded, and it loses the firmware when
-+	 * it is powered down again.
-+	 */
-+	error = nvt_ts_load_firmware(data);
-+	if (error) {
-+		gpiod_set_value_cansleep(data->reset_gpio, 1);
-+		regulator_bulk_disable(ARRAY_SIZE(data->regulators),
-+				       data->regulators);
-+		return error;
-+	}
-+
-+	enable_irq(data->irq);
-+	data->powered = true;
-+
- 	return 0;
- }
- 
-@@ -181,6 +696,10 @@ static void nvt_ts_stop(struct input_dev *dev)
- {
- 	struct nvt_ts_data *data = input_get_drvdata(dev);
- 
-+	if (!data->powered)
-+		return;
-+
-+	data->powered = false;
- 	disable_irq(data->irq);
- 	gpiod_set_value_cansleep(data->reset_gpio, 1);
- 	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
-@@ -237,6 +756,20 @@ int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
- 	data->chip = chip;
- 	data->irq = irq;
- 
-+	/*
-+	 * firmware-name is optional: without it the controller is used as is,
-+	 * which leaves the no-flash parts without firmware and thus without
-+	 * touches, but keeps the flash based ones working.
-+	 */
-+	error = device_property_read_string(dev, "firmware-name",
-+					    &data->firmware_name);
-+	if (error) {
-+		data->firmware_name = NULL;
-+	} else if (!bus_ops->write) {
-+		dev_err(dev, "firmware-name given, but this bus cannot write\n");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	/*
- 	 * VCC is the analog voltage supply
- 	 * IOVCC is the digital voltage supply
-diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-index 4691b97a7e523..7fb36e11c68a7 100644
---- a/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-+++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
-@@ -55,8 +55,32 @@ static int nvt_ts_spi_read(struct nvt_ts_data *data, u8 reg, u8 *buf,
- 	return error;
- }
- 
-+static int nvt_ts_spi_write(struct nvt_ts_data *data, const u8 *buf,
-+			    size_t count)
-+{
-+	struct spi_device *spi = to_spi_device(data->dev);
-+	u8 *xfer;
-+	int error;
-+
-+	/*
-+	 * Unlike spi_write_then_read(), spi_write() does not bounce the buffer
-+	 * and maps it for DMA as is, while the firmware upload helpers build
-+	 * their commands on the stack.
-+	 */
-+	xfer = kmalloc(count, GFP_KERNEL);
-+	if (!xfer)
-+		return -ENOMEM;
-+
-+	memcpy(xfer, buf, count);
-+	error = spi_write(spi, xfer, count);
-+	kfree(xfer);
-+
-+	return error;
-+}
-+
- static const struct nvt_ts_bus_ops nvt_ts_spi_bus_ops = {
- 	.read = nvt_ts_spi_read,
-+	.write = nvt_ts_spi_write,
- };
- 
- static int nvt_ts_spi_probe(struct spi_device *spi)
-diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
-index d82a68b7b0b52..0befaec455d44 100644
---- a/drivers/input/touchscreen/novatek-nvt-ts.h
-+++ b/drivers/input/touchscreen/novatek-nvt-ts.h
-@@ -51,12 +51,16 @@ struct nvt_ts_data;
- /**
-  * struct nvt_ts_bus_ops - transport specific operations
-  * @read: read @count bytes of the controller into @buf
-+ * @write: write @count bytes from @buf, the first byte of @buf being the
-+ *	   register address with bit 7 set; optional, only bus attachments
-+ *	   that can upload firmware implement it
-  *
-  * The controller exposes a flat register space; transports differ only in
-  * how a register read is framed on the wire.
-  */
- struct nvt_ts_bus_ops {
- 	int (*read)(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count);
-+	int (*write)(struct nvt_ts_data *data, const u8 *buf, size_t count);
- };
- 
- /**
-@@ -81,7 +85,9 @@ struct nvt_ts_data {
- 	struct gpio_desc *reset_gpio;
- 	struct regulator_bulk_data regulators[2];
- 	struct touchscreen_properties prop;
-+	const char *firmware_name;
- 	int max_touches;
-+	bool powered;		/* regulators on, controller out of reset */
- 	u8 buf[NVT_TS_MAX_PACKET];
- };
- 
-
+Tested-by: Shujath Mohd <shujath@outlook.in>

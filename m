@@ -1,59 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201793;
-	b=Z8Mi1R4RIHpwjkZGqKObzqvosBhDd82t50jC0w47B7qmujocycSnV3IqD6RvSM4Q6A9A
-	 hVK0igu1X97M4E4K5iFh9dChvjKZx4eMH6MH6t0xtWXxS4+ceK6z3eHSOCUJVdjlMdbY8
-	 S2FfQiKWRif7XiwG0gRi9gEdTSQFSdm1Mg8cV6rDoidqPONsinwMS4hs2KUgnPSYQcnUK
-	 6PilvxiT6HCCA0rXyel1meB5/2JFgTEbdt3tUi2xA80E2oIiId2Th+RADZLuQ+9sj/M3/
-	 cLPi4Bxv6F6a3rAUWU2Bwe7U/sheywUF3F9PcJrY187CoJ51/e6LBOvg8/08PlEvaLw==
+	t=1796202051;
+	b=4vmgj26Td0sB5/928hUQZC3gHKPFdvfwy9xnhPQ+DyoW7NKos2tfqrzdX/bX5Gie+N3w
+	 FdGQzVQ0Xo+IYRtDR3+qGjDKoxX1zMK/oFPwDpCsYwO6ubjD8YQWhyMeKGXq593bYRBMX
+	 k2ED2syDOtjSvg2wBY3GVOnYMo2tpIVEoEyEEBtfENVJQCamIQQswutQuruqtxkDFmV+1
+	 8gybNAvE0Zen38+0va7/uEyQSTDICFiKBkRFHZUDG/r4ymuiP8U+LVBbE+hlhXqh/0Euk
+	 A+My538vyUCUg/2zk0Y0FOVZdG84xcBbYapKf28Chlp5QKpefVSbKkG3+nJRxNpJEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202051;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=R8R5clbzIDGij3iGRTSuMtJimjolG9+gTQx3pEhCGOg=;
-	b=iV1nN0uZTC64411Fx9PwRK8WHaHcMHd9sbDbUiTUCS3D7MhQUDrDXe9z7RWRcTWQfnNt
-	 D/ppyFBefWDrr8KN9VDf44LWZ2oHprzH1zAa3AKWIDITqKLM3XxoaQR4sSlbcREdUzOpR
-	 VtwpbxrDPBb+GQNhNsZCVdE6faFjDTaXK9l7zEC8x71Mv7tdQeO6sweeB0FSV5y7ZJull
-	 rN3/Tp1NCn5Qbr6+Gk7DeaDkWDGmA1Wm2vDqgh5+LkQRAVm1EVvLlhBaeiSsAA8TOwxRW
-	 3zyCZrwvN4mpxST7f+AsscoArFOCkgfcZeebVkvyd9SuNtZRpFi8q950uBHIdZCQ4Dw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=d4dnlKKh0NGHjwAE/six2rHrOnJdys8bxID5b+AfgCc=;
+	b=thbSBYvWxLKYf0uCakl7tdDVGsmTNNfDxHzwzOMn89j6OWZSMHtLt5OIBsTlofrd5Zet
+	 bherXR2G17oG4U4QhoioOvEzCsynfkBynycjBA4pLY+1WqBCr1KZzordP9mPKLefb0Q0z
+	 gKUaBmnQI5CR+IksSv8306geH6sTU80Ymd14FkxF6xccTOPcxFsX0kRUUVuQtp9xHOyzZ
+	 vUuDCsBT5hEaXU2Ey6HZ7ldqWNWFKalRDvBFbrBDOLNjESP33szANyTMEECNMBlr9C2xm
+	 1Mrtibcjr47GVqkLCX5SbQ9TMZldb4B0Drdq94U7M/LpjYPqTfNDh1ucMnS/E1FxMBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W9S45/Jl";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jii+yYZH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 70395606A329;
-	Wed,  2 Dec 2026 08:56:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91302606A693;
+	Wed,  2 Dec 2026 09:00:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9S45/Jl
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8C9471F0089B;
-	Wed,  2 Dec 2026 08:56:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201792;
-	bh=R8R5clbzIDGij3iGRTSuMtJimjolG9+gTQx3pEhCGOg=;
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jii+yYZH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FA1D1F00897;
+	Wed,  2 Dec 2026 09:00:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796202051;
+	bh=d4dnlKKh0NGHjwAE/six2rHrOnJdys8bxID5b+AfgCc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=W9S45/Jl3ngdUk6Mqd9MaU/69fs00R6M+8t7oXNAe7TDX9VfZeIU3+MBjJUROUon/
-	 TArQ5u6U6dI8JsHCtiQh0qgVOs0GJzbk2whYt0Yd75i/NTwvj5TWWoiQh2g4W+eXmI
-	 490LhgQo0t05ASIEetXW60qXCdFxihR/Y3m5GgMDts4HKFeSOMrUdCyJLcLuNv/l1z
-	 /4VNb30WS7AXD5TtxlHx2opgorguq12H+6h6EOQFi7PqZW1w6P4NJN0/1uxGrxesaL
-	 +3SF2PEL9CncA5pBYXqvOTD+XEWJ4KyzEJ8iHsV9vXhh4TWFRv4D2/4NHlKW54ml8p
-	 jQZ00WKkTBOBQ==
-Date: Wed, 2 Dec 2026 09:56:29 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	sashiko-reviews@lists.linux.dev, Michael Zaidman <michael.zaidman@gmail.com>, 
-	linux-input@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-Message-ID: <bkvvpn3gqd4lqdaimddovzti3ar4p7hpwrn7tk6y4gkcqr24t6@7dljjm6exjir>
-References: <20261117200423.19561-1-michael.zaidman@gmail.com>
- <20261117200423.19561-4-michael.zaidman@gmail.com>
- <sashiko-outbox-219595@kernel.org>
- <CAD++jLkYkuCLgA27gQwzv4YW3Js5F4njJwDqCeG=5as1u_=KSQ@mail.gmail.com>
- <aad705560d3d562f7ad7703092433a88@gmail.com>
- <CAD++jL=EWxORKsgdEmjYoXOosYxTieLOofUnNN=ssDTNm60JkA@mail.gmail.com>
+	b=jii+yYZH8eR6ZKnCm3rBigUmOYjUDXX2c08BAY2Cxy1IIGycw5+9o3JjOrkqYm9T+
+	 csBD5tyI5Bo7865H6G4tfBBhXiNHRXRjOcVkZVq6hP7T5/G+mcvX6Q9GAX55dVeGOn
+	 VCVOSkzpTca2s0DG3WxoH9vP4m9TjpxiXEWg/gEk=
+Date: Wed, 2 Dec 2026 10:00:47 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Rahul Priolkar <rahul.priolkar@asu.edu>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-input@vger.kernel.org
+Subject: Re: [BUG] tty: sysrq: duplicate input handler registration on
+ v7.4-rc5
+Message-ID: <2026120242-corridor-chase-3d79@gregkh>
+References: <6b0fd458.e5646aef.135df4.76b7@mx.google.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -63,37 +56,39 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jL=EWxORKsgdEmjYoXOosYxTieLOofUnNN=ssDTNm60JkA@mail.gmail.com>
+In-Reply-To: <6b0fd458.e5646aef.135df4.76b7@mx.google.com>
 
-On Tue, Dec 01, 2026 at 09:58:04PM +0100, Linus Walleij wrote:
-> Hi Dmitry,
+On Wed, Dec 02, 2026 at 12:18:32AM -0800, Rahul Priolkar wrote:
+> Hello,
 > 
-> On Mon, Nov 30, 2026 at 5:35 AM Dmitry Torokhov
-> <dmitry.torokhov@gmail.com> wrote:
+> On Linux v7.4-rc5 (fe6ff8d5d675), we observed duplicate entries for
+> the SysRq input handler on a defconfig-based x86_64 guest. In each
+> trial, we updated kernel.sysrq and checked /proc/bus/input/handlers
+> for exactly one SysRq entry. With concurrent updates, the handler
+> appeared 60 times in one listing after 98 trials. Updating kernel.sysrq
+> requires root in the initial user namespace.
 > 
-> > Yes, kernel/subsystem/gpio.md in review-prompts would be the place for
-> > it. It already triggers on gpio_chip usage anywhere in the tree, whereas
-> > a separate pinctrl guide would not load when a driver avoids pinctrl
-> > altogether.
+> Our reading of drivers/tty/sysrq.c is that sysrq_toggle_support() can
+> register the static handler twice because the enable-state check and
+> registration are not serialized. Does that match your understanding of
+> the failure?
 > 
-> I don't know, it could be a mux between i2c and spi on the same
-> pins and a GPIO driver wouldn't trigger it.
+> A debug build with DEBUG_LIST and BUG_ON_DATA_CORRUPTION stopped in
+> the first run. The relevant frames were:
 > 
-> They could appear in MFD but I think Lee would immediately
-> see it so that would be safe.
+>   kernel BUG at lib/list_debug.c:37!
+>   RIP: 0010:__list_add_valid_or_report
+>    input_register_handler
+>    sysrq_register_handler
+>    sysrq_sysctl_handler
 > 
-> > That said, this rule is not really documented in the kernel tree either,
-> > so neither humans nor LLMs have much to go on. If the diff below matches
-> > what you have in mind, I am happy to send it as a proper patch.
-> 
-> This certainly makes the kernel a better place!
-> Send it to Bartosz.
-> Reviewed-by: Linus Walleij <linusw@kernel.org>
->
+> On the unmodified kernel, we ran the updates one at a time as a
+> control. All 3,000 trials showed exactly one handler entry. We then
+> tested an rc5 build that included a mutex around sysrq_toggle_support()
+> along with our other candidate fixes. Across 6,000 concurrent-update
+> trials, we saw no duplicate entries or kernel warnings. I can share
+> the candidate patch if useful.
 
-Indeed! Please send a patch.
-
-Bart
+Always send a patch.

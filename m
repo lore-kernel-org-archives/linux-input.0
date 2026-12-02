@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224965;
-	b=4gZdUBWPeeOlHfo1lNSu/3DLlRe8gnKzEP1Otgxt6gok439h2hn70A9yp5pCkRsapwYS
-	 +BhWWnv6k4Bl8uhQgsEuojhjMn8g1IaZU5cMg7ODNDUCryiycXMNHu4/JtkBHASSjMUP7
-	 so2ETqQaIIkDZyIuc//KNxhplZlHscfH4AuLmQ90h5umqLfncCAqbWCxzoutNOmCnw0wL
-	 SIhHdXVALsa83voC7+q/60Z2oyTdo1wzF9YmzN/CaxgmBE3ICO5QyMwhTGnPPlOO3H5ZL
-	 uljTy2N9J1DVCS/hEru7FnrizhmT2S8zg9bs3oHCIJHpPiT1sBsnRC0+HkKpIQDLwGw==
+	t=1796226144;
+	b=FXUQQbC8CFDMqF6r/Ri1SimH7UboszrxL2sqF7M+/k7HVta24HWEAp9HhrNY0ogwDNFh
+	 1kLNntV7rOw9/5ZlfASe5xHcIhLRme3cYej1CvYzrPwLFRscJhhHI388OXBXDtEm+/MgP
+	 HwWjsiSADXDU7xYsI/4w/pyMEAJ+MI663pRa6dnpGeazZC8ikPbNxNrtsDTJ2aJ2p5rli
+	 rcvN8CTB82B8l5KpQ29Tt42Bm1iLyER/MYZ+Hu818Of7ICfy2M3Qm8pSvdLQONvHNNK5p
+	 dIqs5SJmZvsXys9tncRUZOPpf0m38VQQdIfVMrv7Wi0Bcoa5B486Qdgnkvj1ezRWsig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224965;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9rGnr8/3WD7ZzOisNLZqWZn81MMC9nIXSnV2RQz/3FY=;
-	b=d46hKwqxLjxGWPXMNGHLGps5ZGwcQpwzuKNB3qemqHFUAmOB+tJhTmK/Gxf7zoWzl6FH
-	 /iq+5S18bwjN0tzVDmQDTsDfYB1s7s/Ax1XvYGFfQ+l7/Fu+s1iuDzkCJR/qNfwfvqOKO
-	 9ir/LyuBUw4RHfsuskZtUkUsry9z20QOI3DqqbYlqIJXAGh7IZsjdVKq1/EL6vzEm/Bxc
-	 50kFCrOmceEnWFRyNo+e7SOjWZ+Efa5bf1NDJOPhYqfzdhTFq/EMAFGmQFQiGQMfP9tHJ
-	 LMGawIZIDpNmvx4Q/6Hh6uFvx7V+kGFJ0QDMS2ErGTQkhpmAzKKGUTf+OQbYIG6FaNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226144;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=dF1USrvRNpMrmnTS8rvmlKy3r2fu7miEd/8d5xow+hY=;
+	b=Xizm1XzH1Q3VT6vBIDdR3vJmXHVK4TORaDxsNl+tJ5Naoq4zbSV4jUhH5nl+GffTiw0y
+	 cOBID010If1YTPJ4YM+N87ipYmFCNPNGrcfRnPKEiC/lWmPV/h56s2s5F9/Dbo38d1gOG
+	 DGvwdlod0s0xdfKXPD2rE2WDXUXc9aBjoDLV4Fia8sDZj+im8UmxxipPZEqwGxpq0JDA2
+	 x2pU/8I4enGtFisPU4EInkJqs3xQ/JKL6zWfImgFsCS42YojuTnHUAS+5UobDhOrD3FrA
+	 L8lYvVjOXMRNqyBx/tQElMyoiw8EQ2RLk8U4qj3/anJ9icqbt0Y8F5rpwo/Oe6xmL0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGODQAWx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=f7bpHhXo;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0F2606A336;
-	Wed,  2 Dec 2026 15:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE2D606A31A;
+	Wed,  2 Dec 2026 15:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE2D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGODQAWx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DA5F1F0089B;
-	Wed,  2 Dec 2026 15:22:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224964;
-	bh=9rGnr8/3WD7ZzOisNLZqWZn81MMC9nIXSnV2RQz/3FY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eGODQAWxwGEeWpO0IjzhkyODLJ18N22nLF5XRF8qE4ARVL2LhPTMBJM9+IY5nef6R
-	 1d9qHSmsLnoDL4O38gSw0RkuzmJqC8B71s3fq9A1lFzxmY5qxO4Hs4gwSzvtRE+fw7
-	 ugOwyU6cQhwEHvrH6S05tIA+erqkLef50WdpgDN2NrbDvWIeHf4MmaCyZ1Ru43msjU
-	 2Uam8u5uybFVY48C906CBtYvMJ8fdWpFX/da7DnH3Yfko4hI8ocazQ+4cepNvjPvIZ
-	 0Lug1qXT/qtc9MdogtGWT1JT/XNHc7veOcVI4/2QIpWynHnHQ0OZk59wUXC57Q9ZNw
-	 MUTN+LsFHqmzA==
-Date: Wed, 2 Dec 2026 09:22:42 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Hugo Villeneuve <hugo@hugovil.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org, linux-iio@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-serial@vger.kernel.org,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: update maintainer email address
-Message-ID: <179622491269.2712130.3635658374186759619.robh@kernel.org>
-References: <20261130144215.1018106-1-hugo@hugovil.com>
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=f7bpHhXo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:Content-Type
+	:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:Date:Message-ID:
+	Reply-To:Content-ID:Content-Description;
+	bh=dF1USrvRNpMrmnTS8rvmlKy3r2fu7miEd/8d5xow+hY=; b=f7bpHhXoig/CT69QV429TYCrdD
+	AySzqzu5bO3wJXhKqY3x3nZ2drUMgQvcbNXHFbq9Fzr/WcDF/w6lVtUHUVEQXyIAf4M9hcrhkPVs1
+	OSFF5BvTXBlYIC675t4tzfSgUWqmzPvDn1xyb1iCvdOO+kGSEaKlzURd4I5a50UPIJSlbHF75dO7K
+	T4Lsf+zfyoOkj2LMEbOud6q53A+Apd2SWjkrHlzOAz0FySPn3zvfhMFMhgrKeYThuegXkT1q4sdNn
+	IXySHUoxr4u5iF+aOFxtPbHXcb7gxk5xLvKSq05kTd8KG/GAEMoJ58YCj96+saOx3vygnpjLaEkFi
+	jN5vEOYw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xYmTB-001cK8-1x;
+	Wed, 02 Dec 2026 15:42:10 +0000
+Message-ID: <4d428958d78432a03d661900cfe99961@debian.org>
+Date: Wed, 02 Dec 2026 23:39:47 +0800
+From: Emfox Zhou <emfox@debian.org>
+To: "Xu, Even" <even.xu@intel.com>
+Cc: "Sun, Xinpeng" <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v10 4/6] HID: intel-thc-hid: intel-ipts: add the HID device
+In-Reply-To: <SJ0PR11MB770417E1C700F1ABB58A57ECF44C2@SJ0PR11MB7704.namprd11.prod.outlook.com>
+References: <f8529097ea0778363ba902af07f910036f7f5b94.1795794049.git.emfox@debian.org>
+ <SJ0PR11MB770417E1C700F1ABB58A57ECF44C2@SJ0PR11MB7704.namprd11.prod.outlook.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -66,22 +71,24 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130144215.1018106-1-hugo@hugovil.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
+On Wed, 2 Dec 2026, Xu, Even wrote:
+> Why all buffers are need to be resized?
 
-On Mon, 30 Nov 2026 09:42:06 -0500, Hugo Villeneuve wrote:
-> I no longer work for dimonoff, hvilleneuve@dimonoff.com corporate address
-> will be deactivated on november 27, so switch to my private address.
-> 
-> Signed-off-by: Hugo Villeneuve <hugo@hugovil.com>
-> ---
->  Documentation/devicetree/bindings/iio/adc/ti,ads7924.yaml       | 2 +-
->  .../devicetree/bindings/input/gpio-charlieplex-keypad.yaml      | 2 +-
->  Documentation/devicetree/bindings/serial/maxim,max310x.yaml     | 2 +-
->  Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml     | 2 +-
->  4 files changed, 4 insertions(+), 4 deletions(-)
-> 
+The sizes come from the configuration block, which is only readable after
+the controller is out of reset in thc_ipts_port_start(), so probe cannot
+know them and the buffers are allocated on the first start.
+thc_ipts_resize() only grows, so a normal start is a few comparisons and
+no allocation; it runs again on every start because a resume may report
+larger limits.  All four follow max_rx/max_tx: desc and feature hold
+replies that arrive through the receive engine, so they are bounded by
+max_rx as well.
 
-Applied, thanks!
+Your other comments on this series are addressed in the v11 I am about to
+post.
+
+Thanks,
+Emfox

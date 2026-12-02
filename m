@@ -1,63 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197097;
-	b=pMa4GMPjE6OtX8HnpxNPqHDQdMNqkvwvKpxpzFoeLEBEaUlcDnd4YYYaCYYyG1rkTZ9w
-	 jt06b+3C6khkm7Y74mCS7tYkCSUpv7Txm90oRXQGWMwFFHUU22JsyFhRZPypAx7SKwRfb
-	 p/Ecztj4Evyyc8Hyhz1qtR6IUQV6n6s3IFkf+sI3cJR8DGXARkDCnC6h8I6guxWaak93d
-	 elg6BWBXb6xLfiNpUUL6fGudYPG3tSWSIxUjqAMTqgBctfhuF4116uxAWzYF+D3ln5uCw
-	 aj/9VwM2PlzZJHiGEdb1SorNjyMJljcPSKFpL7knsue2u2IsaLP77kSwErlLb4lwWjw==
+	t=1796199515;
+	b=Zfd9j9kD7aL+QSrQ2YTMMDXN6b6hC5J/skUdpGGAVzIARXrivLT9veWpdX38G6epPmL+
+	 KfDsv2MK/1dtfY/zGJnyBZp/qiC8BkHZooTuWJRLlO/sbb7yItUcBeND4WU8OtLsSlcCk
+	 SMewzqZsvnitRyiwXrv02zbk31d4N3HHvQvZySRrOz6MZng9e2Wfq34j3d02v+vCayr0i
+	 8fscVzvAeuDrq7KyLsswRusbW+MS81mgUzrPRF51AF4rbLoMyq7hgUeOBW8DTbCC+UnBS
+	 WLT03a7k6Xv7fBzOcXKfAZhUeDq0ZhzQEhC0YNNkomVCCAZPTXICN4JnbAhdzmD4wFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197097;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8kISoQtHjYh1G35QsIAmmashlIkKNPI44Khi+ntes9o=;
-	b=gb/Xr2YtivZedqBK6e0PxrmCXHY1jlKHbrY7JkKaXh5w8+xhpI99XORCmHR6tUVBWsy8
-	 PqdY0oPhWWscs44M+M3kGrwlQKIpQiW46/RL/P1HFLloVt//AcEsgs3opoA4kNOmwnibn
-	 EilKYJ7lJVckGyfcEpTjNLPG1Yt33KKUTKwnFdWzCbPtElDTu3lCa7Tw+nwVKSGCs2L1/
-	 5AHcq7SBOuQKAvwf1ZBm/Lkawzkz8HfJtEdTA72bQgRUM22+HjmMDlkOi0zposPG2giUg
-	 yas3pkmZ8iV3ONcJQ20fR74KTzLvHSo/wFBSx6SYAEvzWlwKZLj+Qbdc6KSTFkGdLAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199515;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:From:To:Cc:Subject:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BEwgJka/P0zTsXx5QtSLXWMW6NFjTjy/9/zl10wbWFU=;
+	b=e4zKrCVO0mgPkWlKma62fFd7ckdPw+XFz8xN5WD1TbfKBXM4ByN2BC6z4dGFocGsd2pC
+	 y8hLzvB/6Lk7X1El8qlfjSlwMkQB/ZykYYM8MMTF1OReFDvIMf8+OovQtd6YFYMyfv3p6
+	 VCPUl0NsQrkBNiUAlYvdm76AtE0VnJRyFPXg+tpSUC6QjmXvTLGCDD3OSrlAe7w/P+RqS
+	 0+pVawaopNdLLdRGadU9j0yZJAU3JZ5TvYBuLZrEiZhoHfNM8xGe4WILzbDFtdFsd9YPD
+	 I7KSZJqGdiACMlU/HNyX+e1+mKFlwWPleSvnwc8WMiZJnwuCoprVJfDrn6T6lKm7FRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=h2oonD+P;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6AC0606A31A;
-	Wed,  2 Dec 2026 07:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AC0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=cmXkKDt4;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89488606A31A
+	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 08:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89488606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=h2oonD+P
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=cmXkKDt4
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386c337edfeso1572705eec.1
+        for <linux-input@vger.kernel.org>; Wed, 02 Dec 2026 00:18:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=h2oonD+P4zPuw8cVAW4Dkpo6JHLqi7sp/v67lw8lelmVbL5V4QQmevfg/gvRDNSHgtoXMaNPH2Olf
-	 QaFBWSnQsUhxVNUQkIlzQ6SJZX1e0LIBPSLigIKIIKVQdM2rY75bgWuist36mYoDIyzHSaFq1RKQpd
-	 jauI+st+9mgfUb1A=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b0fcae48ac-939a2;
-	Wed, 02 Dec 2026 15:38:13 +0800 (CST)
-X-RM-TRANSID:2ee96b0fcae48ac-939a2
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b0fcae37aa-c5a14;
-	Wed, 02 Dec 2026 15:38:13 +0800 (CST)
-X-RM-TRANSID:2eea6b0fcae37aa-c5a14
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] Input: keyboard: use scnprintf() for the physical paths
-Date: Wed,  2 Dec 2026 15:38:11 +0800
-Message-ID: <20261202073811.1447-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+        d=asu.edu; s=google; t=1796199514; x=1796804314; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
+         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BEwgJka/P0zTsXx5QtSLXWMW6NFjTjy/9/zl10wbWFU=;
+        b=cmXkKDt4fweUMgN1cWViwT1RumLbnsh1GjgSBV4nNje3RkS450FTh4kcgY3BE46Wmp
+         nSO8f9BZLwvoztfxYk9Qguob1QwMjlsMTzg3a9ehETC+pNQxM6bD+ffUzMiUPROAIJEE
+         RA+LT9PjTH6r3FvpUTjFpQ6IuGnfD0KGOHyUbDC0nmuWkCiMIWFdkF2wAZ0i1605PXxS
+         PeZa8LBt/xAYCUunbd0i2ZdSW7PQnc+KvjPS24EY4GfZorzjh7JeKa9mh2Rrj+oLKTMQ
+         Hm09K92oBa1V1XEod+VYAYKEMTBeuxs3CIpJJ++MBum2K/p85JhOAD3v5tByTTkoNDWw
+         pJ8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796199514; x=1796804314;
+        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
+         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BEwgJka/P0zTsXx5QtSLXWMW6NFjTjy/9/zl10wbWFU=;
+        b=R6VUIGyESHPf4Xn2wFkA2xGueOUmPqpnMoXzmJwU2M7Hqgd+LbVOsYPZoLiKB7oSdO
+         rIv7gOCXjth3dcga7Lq1kSw47STOejUkhv2cOdygwgk78BeFoVVjDOJKbpb6YQErK5Zv
+         f8H9OcR1ndjtqBGuvtHQVrdvmiW0lxDkTFXW4YQwS/sss0E62Ov/XidtmdfkPmCFeTOc
+         0c4CoGWMGfiZ3oBfwixdUuZYm2XIpJPhQ5iZqrFTD0BzO8pF2hKk27FxRMAgI4UMXdfi
+         A83kg85XF5hPW2P5O+plL9tzvDplPb8lLS7PT+qeUzYJ1dzqwIbyw66O2s1xC6CEjFvV
+         s1Pw==
+X-Forwarded-Encrypted: i=1; AL+hErG8v52vrGVa8NkA7VUT0EmCvwjYwHkDCuefPWWmAZ5enj7bXlhGRRjgtW757YxYOA5q9tDqeymjbude0w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VOzteVknjsywYzAcVguijpM7w2opJZTQKH5kmG5JSxlhvCtV4
+	72pWiQb4b638/nPQ0tSV91UwLcV+Zozu2kUKpMv6cnQqTWe28T/aKrhmGaFU1ZNHVA==
+X-Gm-Gg: AZFdTZca0hFX6+qzRxtTVHrH3488LtFVZyUofvgIebMlJcPhPM1zGPK0CadeXcyyccO
+	jdj7+xnUMYPiQmYFJ8xBHaMmd+KsUsdcb6VBnLw8fyja05KLww5pyBvuKMJeV+5SNOofjgjruI6
+	S2C2fdd+oRyZvRCU3pCATqM01awQSCfA1p6H8YGI4jcHiBAoWAWFtP/aPNmeM8/3/nq5rB0Z1cI
+	6yRzjsCKWZerapxHTXrePuBvSgcU9FsvtroGYkyGSpaI3jNbKzwrbD+fNa6qRQLqgDxTqbmplXQ
+	R+fUbJkBs81SasTprjRcQu/vR/Rf4KWXU7huxkI5j0utsrD/rvjTR66LbGg2QMq1aQ7XhiM0QdK
+	P6WO8uDA3qkn/ct7h1sT56paM+7tHkecNuabv5t8nn7t8Un3Xuw+2LrmewYdIOkFFyn/3sYYTgr
+	3mp31QttOlX1ATNeAaI+CyyhLOVRVo252vdOxNjB8U8JCatCIMjl3RUcgRZVbhT/wYPu+1IDIC6
+	oC2rwMmZICt6MtB5XhR4sms0FM9lfYl1KSsNkjV3hOpTA6NNQAI09FbC94yvVzQG4hN7bEdHb7L
+	9UJxKuo3cK5x34e8QrA=
+X-Received: by 2002:a05:7301:1a08:b0:386:a698:6755 with SMTP id 5a478bee46e88-386a69868cbmr48817680eec.0.1796199513386;
+        Wed, 02 Dec 2026 00:18:33 -0800 (PST)
+Received: from 06-sysrq-toggle-double-register.eml ([2607:fb91:4185:7cd1:cb94:a89d:255b:5c40])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm103400831eec.8.2026.12.02.00.18.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 00:18:32 -0800 (PST)
+Message-ID: <6b0fd458.e5646aef.135df4.76b7@mx.google.com>
+Date: Wed, 02 Dec 2026 00:18:32 -0800 (PST)
+From: Rahul Priolkar <rahul.priolkar@asu.edu>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
+Subject: [BUG] tty: sysrq: duplicate input handler registration on v7.4-rc5
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -67,101 +97,36 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The keyboard drivers compose the physical path of their input devices as
-"%s/input0" from serio->phys, which is a 32 byte string, into buffers of
-the same size.  The composed string can reach 39 bytes, so it does not
-fit: the path is informational and truncating it is acceptable, but the
-call sites do not say so.
+Hello,
 
-Because -Wformat-truncation is enabled for W=1 builds and COMPILE_TEST
-configurations turn the warning into an error through CONFIG_WERROR,
-these files do not build today, for example:
+On Linux v7.4-rc5 (fe6ff8d5d675), we observed duplicate entries for
+the SysRq input handler on a defconfig-based x86_64 guest. In each
+trial, we updated kernel.sysrq and checked /proc/bus/input/handlers
+for exactly one SysRq entry. With concurrent updates, the handler
+appeared 60 times in one listing after 98 trials. Updating kernel.sysrq
+requires root in the initial user namespace.
 
-  drivers/input/keyboard/xtkbd.c:80:55: error: '/input0' directive output
-    may be truncated writing 7 bytes into a region of size between 1 and
-    32 [-Werror=format-truncation=]
+Our reading of drivers/tty/sysrq.c is that sysrq_toggle_support() can
+register the static handler twice because the enable-state check and
+registration are not serialized. Does that match your understanding of
+the failure?
 
-Use scnprintf(), the helper that expresses a bounded, truncation tolerant
-write, so that the files build warning free and the intent is visible at
-the call sites.
+A debug build with DEBUG_LIST and BUG_ON_DATA_CORRUPTION stopped in
+the first run. The relevant frames were:
 
-No functional change.
+  kernel BUG at lib/list_debug.c:37!
+  RIP: 0010:__list_add_valid_or_report
+   input_register_handler
+   sysrq_register_handler
+   sysrq_sysctl_handler
 
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
- drivers/input/keyboard/lkkbd.c     | 2 +-
- drivers/input/keyboard/newtonkbd.c | 2 +-
- drivers/input/keyboard/stowaway.c  | 2 +-
- drivers/input/keyboard/sunkbd.c    | 2 +-
- drivers/input/keyboard/xtkbd.c     | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+On the unmodified kernel, we ran the updates one at a time as a
+control. All 3,000 trials showed exactly one handler entry. We then
+tested an rc5 build that included a mutex around sysrq_toggle_support()
+along with our other candidate fixes. Across 6,000 concurrent-update
+trials, we saw no duplicate entries or kernel warnings. I can share
+the candidate patch if useful.
 
-diff --git a/drivers/input/keyboard/lkkbd.c b/drivers/input/keyboard/lkkbd.c
-index f5c2267a2..5a7141719 100644
---- a/drivers/input/keyboard/lkkbd.c
-+++ b/drivers/input/keyboard/lkkbd.c
-@@ -624,7 +624,7 @@ static int lkkbd_connect(struct serio *serio, struct serio_driver *drv)
- 	memcpy(lk->keycode, lkkbd_keycode, sizeof(lk->keycode));
- 
- 	strscpy(lk->name, "DEC LK keyboard", sizeof(lk->name));
--	snprintf(lk->phys, sizeof(lk->phys), "%s/input0", serio->phys);
-+	scnprintf(lk->phys, sizeof(lk->phys), "%s/input0", serio->phys);
- 
- 	input_dev->name = lk->name;
- 	input_dev->phys = lk->phys;
-diff --git a/drivers/input/keyboard/newtonkbd.c b/drivers/input/keyboard/newtonkbd.c
-index e60d1181d..675d744a9 100644
---- a/drivers/input/keyboard/newtonkbd.c
-+++ b/drivers/input/keyboard/newtonkbd.c
-@@ -75,7 +75,7 @@ static int nkbd_connect(struct serio *serio, struct serio_driver *drv)
- 
- 	nkbd->serio = serio;
- 	nkbd->dev = input_dev;
--	snprintf(nkbd->phys, sizeof(nkbd->phys), "%s/input0", serio->phys);
-+	scnprintf(nkbd->phys, sizeof(nkbd->phys), "%s/input0", serio->phys);
- 	memcpy(nkbd->keycode, nkbd_keycode, sizeof(nkbd->keycode));
- 
- 	input_dev->name = "Newton Keyboard";
-diff --git a/drivers/input/keyboard/stowaway.c b/drivers/input/keyboard/stowaway.c
-index eade05542..a33166241 100644
---- a/drivers/input/keyboard/stowaway.c
-+++ b/drivers/input/keyboard/stowaway.c
-@@ -79,7 +79,7 @@ static int skbd_connect(struct serio *serio, struct serio_driver *drv)
- 
- 	skbd->serio = serio;
- 	skbd->dev = input_dev;
--	snprintf(skbd->phys, sizeof(skbd->phys), "%s/input0", serio->phys);
-+	scnprintf(skbd->phys, sizeof(skbd->phys), "%s/input0", serio->phys);
- 	memcpy(skbd->keycode, skbd_keycode, sizeof(skbd->keycode));
- 
- 	input_dev->name = "Stowaway Keyboard";
-diff --git a/drivers/input/keyboard/sunkbd.c b/drivers/input/keyboard/sunkbd.c
-index 5a0020827..0c0179a1c 100644
---- a/drivers/input/keyboard/sunkbd.c
-+++ b/drivers/input/keyboard/sunkbd.c
-@@ -271,7 +271,7 @@ static int sunkbd_connect(struct serio *serio, struct serio_driver *drv)
- 	sunkbd->dev = input_dev;
- 	init_waitqueue_head(&sunkbd->wait);
- 	INIT_WORK(&sunkbd->tq, sunkbd_reinit);
--	snprintf(sunkbd->phys, sizeof(sunkbd->phys), "%s/input0", serio->phys);
-+	scnprintf(sunkbd->phys, sizeof(sunkbd->phys), "%s/input0", serio->phys);
- 
- 	serio_set_drvdata(serio, sunkbd);
- 
-diff --git a/drivers/input/keyboard/xtkbd.c b/drivers/input/keyboard/xtkbd.c
-index c0b4978a8..256a2b703 100644
---- a/drivers/input/keyboard/xtkbd.c
-+++ b/drivers/input/keyboard/xtkbd.c
-@@ -77,7 +77,7 @@ static int xtkbd_connect(struct serio *serio, struct serio_driver *drv)
- 
- 	xtkbd->serio = serio;
- 	xtkbd->dev = input_dev;
--	snprintf(xtkbd->phys, sizeof(xtkbd->phys), "%s/input0", serio->phys);
-+	scnprintf(xtkbd->phys, sizeof(xtkbd->phys), "%s/input0", serio->phys);
- 	memcpy(xtkbd->keycode, xtkbd_keycode, sizeof(xtkbd->keycode));
- 
- 	input_dev->name = "XT Keyboard";
-
-
+Thanks,
+Rahul Priolkar

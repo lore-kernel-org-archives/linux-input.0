@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172407;
-	b=4IZn53o1Ao9eSwo7YzLnEE9RfMwN/owWpzhVubkOqQFmwqK9pBIn5TLzF0zy9zDnYl3u
-	 7IOru5qbBRZeLtNEt7486ZIU3nAOeDfO7poW4KIPpjaO2yFyHgVGUrTvVdZDK9FiB1OQX
-	 Om+DxnvMTnF39+XvQUzjZ1dmJ3yiq0TNqS1+SDp0eYBDZqN8fWfZVgnJC2lkFJkXB2vZt
-	 uuDO7izYZ1PzppAAKu1+qnOH9I/usyt4BS4sBfCJA3gwElMkyO1DB9UoLSWho0WnmUh4C
-	 NIpD0dOBI89uvCs6NGihsIQZJMG3YMo3rgWHe/fNMT1jQZql8/pgZInhUFcJlMK17ug==
+	t=1796172823;
+	b=S+UB1EyVjkBlluzJZk0zjjiobtSNdbtxBkEumwosUINb4hgDANQFE3uxARaB3Si+vaDR
+	 YJqsKMQIyWKo8FrNKoFjADDeujyjdevFkBVGE+0781OTCp64SymDZdEUFdJZcuzjmfs6T
+	 cnwoNDvymbsWDHy8upt7vkK22XGCsRgqQGsRYzu27xkC3+0cWKeLSKkX4xG4czV/9NGvy
+	 nJuGZBhTiz8qM9qFf+vWCxu9/9XYePAzHnGQwquKrmF+EOyMcGgLSzB/5/qKvRHq3frUi
+	 i+REsjwE3Ke6bi534cEbnEFGyW14iLhtkqHWQQXO7eLdJTUfXYSV+kxQCQIh/QphQFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172823;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=GiGnisFv8MdzX7ICi3IZOMwIpfOEUDaW2QWVfOKkiww=;
-	b=wB10AeJ/zPk8V6av0CJIC7KhPQM6IwriO+h+JQDd2xqeinPkXNT4/OsfuoCIZf1RtaHz
-	 GMe1p3XeyKqAoHIEnF2ZsMJNmUiOAiCLUoO5x6G0wgIbmy2RA44LVW+T1JXxdRyXn5/zz
-	 pfpSi1Hje9TPTMiUgkmDuiuHoYdnmZXQCMpgDFXsqxfO3j74MjIA2oyjXEzZ35173K09Y
-	 QR8E9tG0hfexVm+qRrEU8dcby7oTOnhUckGqcGcTzUM+STX6LHmP2YRHsilw/DwYrrYQx
-	 0qg7ZegrK4/SLQZ3AxkCOmbi42bxMFGU1SdbuajAZoclEpFeeINBnSHgaqao9Ag5PpA==
+	bh=sIRhQPXWqKp4+Vaq6JQv7ghTsxO0XXWSTDt5W7QR1wE=;
+	b=LbgybGCTIo0Nlbz890jsAdAutIex7tE+R03iPZOQAlHFhJ9OGo5QY8Uf134ibEHpctAF
+	 enhxtUpE3K2t4wm4b9Z2iunEL/nF6/duGoEoQGbrfzGe4LwcN6gGuS94rdcsyyAJ97nGh
+	 C1I4Qnpi2iLZqFOz09WN88rfQqyTPZzaliKwzmCT14NHH3y9PMt+G98Zzg21u4pFrR2Cw
+	 PyOxWO/j1kCmKWx/M3loLhi3RXP1UUV8pmcPVlit1SXAACcAXeIgS/ov6NVAZX/9sEUtu
+	 WUQcH/5P7CAHKPVxxeNsrCHfSuxAEuk9u+kkpu/chRYfEph5vFBzmT7iVYp0bCrthHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2bZpnNe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTGUgk3H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C94FB606A31A;
-	Wed,  2 Dec 2026 00:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09EAC606A31A;
+	Wed,  2 Dec 2026 00:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2bZpnNe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667AE1F00893;
-	Wed,  2 Dec 2026 00:46:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTGUgk3H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A944E1F00893;
+	Wed,  2 Dec 2026 00:53:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796172407;
-	bh=GiGnisFv8MdzX7ICi3IZOMwIpfOEUDaW2QWVfOKkiww=;
+	s=k20260515; t=1796172822;
+	bh=sIRhQPXWqKp4+Vaq6JQv7ghTsxO0XXWSTDt5W7QR1wE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l2bZpnNetIAV1SPwLFMFPyqa9QWPOdwXg/426NwvwDKj4NvK7rSH/H/dO8qDwbBCi
-	 3H0q+kHhSXIoN/fgJftnTqch65b+FN3e11FOxQdqY+PDkcHkQSHDs3J4AadazemN5k
-	 jJXkQonx8eBWYFkt/uiZGw2Bxz+7oEDbKUiPGue5Ja/oeZ4O/pTz2zIJ0VNJqQaLJu
-	 Tquxn8MEGESkM1UGL6Ub221Nn8EQRYTFauijVrikTyb2bgQlGT/Y3T6r/MrTToq+jU
-	 +Ll9bv7J5xfXDuLdro4l9ktrSl3NArgZJz4FpQ/95tW2BtIm+ihiHkG+3iMm9oiwse
-	 VK5EWHQ2Toi9Q==
-Message-ID: <sashiko-outbox-244532@kernel.org>
+	b=BTGUgk3HW2Pve8Lh/AMJWT2uKAREu/t8x9S+SMtrkMrieK2g9ABUGmBrNezY/o5Tv
+	 tHuyWJtECjxf4OJROdXhwU9TGH2+1zEQn4grH54YWo6Bui2/gKERsjM3V6T4I7YLVs
+	 7H1r2jQmzIU+ADjdFV1CZbmx2Q9dFJKHHegwVXzv8fRtlF2P/NKkqakSecWxTVljE/
+	 rl2YvILy8jlEUR0tL83JjEgV9GgLzWmXOIdfyvQYnrQ8Y7AGf3mDKyKsCR99fTygEJ
+	 hf+gxDTdnzrbJIth8gWGEwawEgQb7ZAkGIEfuKO2fGqP00mJsnJJzFL4DKyzx0mY8A
+	 tPQZRvX621npg==
+Message-ID: <sashiko-outbox-244549@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/7] Input: novatek-nvt-ts - add NT36536 packet decoding
+Subject: Re: [PATCH 7/7] Input: novatek-nvt-ts - add no-flash firmware
+ download
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261202003159.1321846-5-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261202003159.1321846-7-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261202003159.1321846-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261202003159.1321846-5-xiaqinghuan@mail.ustc.edu.cn>
+ <20261202003159.1321846-7-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 00:46:47 +0000
+Date: Wed, 02 Dec 2026 00:53:42 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,145 +61,107 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] Input: novatek-nvt-ts - broken X/Y axis setup in nvt_ts_probe()
-- [High] Input: novatek-nvt-ts - missing dev_set_drvdata() in
-  nvt_ts_probe()
-- [Medium] Input: novatek-nvt-ts - missing ABS_MT_TOUCH_MAJOR setup in
-  nvt_ts_probe()
+- [High] Input: novatek-nvt-ts - DMA from stack in nvt_ts_spi_write()
+  callers
+- [Medium] Input: novatek-nvt-ts - unbalanced IRQ/regulators if
+  nvt_ts_start() fails
 --
 
-commit 629485efc8c5bb9921461a8d9bf9ca2e03a38ccb
+commit ba7ffce013641ae13b88a77b35356567c7d1fd3e
 Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-Input: novatek-nvt-ts - add NT36536 packet decoding
+Input: novatek-nvt-ts - add no-flash firmware download
 
-This commit adds a per-chip touch report callback, implements the NT36xxx
-packet decoding and checksum verification, makes reading the parameter
-block conditional on chip_id, and registers SPI match entries for NT36536.
+This commit adds firmware download support for flashless Novatek
+touchscreen controllers, uploading partitioned firmware images to SRAM
+when the controller powers up.
 
 > diff --git a/drivers/input/touchscreen/novatek-nvt-ts-core.c b/drivers/in=
 put/touchscreen/novatek-nvt-ts-core.c
-> index 227dc7eaed929..4303d0901c91d 100644
+> index 4303d0901c91d..4d374235b2bfb 100644
 > --- a/drivers/input/touchscreen/novatek-nvt-ts-core.c
 > +++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
 [ ... ]
-> +/*
-> + * NT36xxx packet: 108 bytes of payload plus a checksum, records start at
-> + * offset 1, coordinates are 16 bit big endian and b[5] carries the widt=
-h.
-> + */
-> +static int nvt_ts_report_nt36xxx(struct nvt_ts_data *data)
-> +{
-> +	struct device *dev =3D data->dev;
-> +	int i, error;
-> +
-> +	error =3D nvt_ts_read_data(data, NVT_TS_TOUCH_START, data->buf,
-> +				 NVT_TS_NT36XXX_PACKET_SIZE);
-> +	if (error)
+> @@ -169,9 +676,23 @@ static int nvt_ts_start(struct input_dev *dev)
+>  		return error;
+>  	}
+> =20
+> -	enable_irq(data->irq);
+>  	gpiod_set_value_cansleep(data->reset_gpio, 0);
+> =20
+> +	/*
+> +	 * A controller without on-board flash only starts reporting touches
+> +	 * once its firmware has been uploaded, and it loses the firmware when
+> +	 * it is powered down again.
+> +	 */
+> +	error =3D nvt_ts_load_firmware(data);
+> +	if (error) {
+> +		gpiod_set_value_cansleep(data->reset_gpio, 1);
+> +		regulator_bulk_disable(ARRAY_SIZE(data->regulators),
+> +				       data->regulators);
 > +		return error;
-> +
-> +	if (!nvt_ts_nt36xxx_checksum_ok(data->buf)) {
-> +		dev_dbg(dev, "bad touch packet checksum\n");
-> +		return -EIO;
 > +	}
 > +
-> +	for (i =3D 0; i < data->max_touches; i++) {
-> +		const u8 *touch =3D &data->buf[1 + i * NVT_TS_TOUCH_SIZE];
-> +		u8 state =3D FIELD_GET(NVT_TS_TOUCH_TYPE_MASK, touch[0]);
-> +		unsigned int id =3D (touch[0] >> NVT_TS_TOUCH_SLOT_SHIFT) - 1;
-> +		unsigned int x, y, width;
+> +	enable_irq(data->irq);
 > +
-> +		if (state !=3D NVT_TS_TOUCH_NEW && state !=3D NVT_TS_TOUCH_UPDATE)
-> +			continue;
-> +		if (id >=3D data->max_touches)
-> +			continue;
-> +
-> +		x =3D get_unaligned_be16(&touch[1]);
-> +		y =3D get_unaligned_be16(&touch[3]);
-> +		width =3D touch[5] ?: 1;
-> +
-> +		input_mt_slot(data->input, id);
-> +		input_mt_report_slot_state(data->input, MT_TOOL_FINGER, true);
-> +		touchscreen_report_pos(data->input, &data->prop, x, y, true);
-> +		input_report_abs(data->input, ABS_MT_TOUCH_MAJOR, width);
-> +	}
+>  	return 0;
+>  }
 
 [Severity: Medium]
-Does nvt_ts_probe() need to register ABS_MT_TOUCH_MAJOR with
-input_set_abs_params()?  Without that, ABS_MT_TOUCH_MAJOR is not set in
-data->input->absbit and the input core silently drops every contact width
-event reported here.
+Can a failure in nvt_ts_load_firmware() during nvt_ts_resume() unbalance
+data->irq and data->regulators?
 
-[ ... ]
+When the device is open, nvt_ts_suspend() calls nvt_ts_stop() to disable
+the IRQ and regulators, and nvt_ts_resume() calls nvt_ts_start():
 
-> @@ -159,6 +234,7 @@ int nvt_ts_probe(struct device *dev, const struct nvt=
-_ts_bus_ops *bus_ops,
-> =20
->  	data->dev =3D dev;
->  	data->bus_ops =3D bus_ops;
-> +	data->chip =3D chip;
->  	data->irq =3D irq;
-
-[Severity: High]
-Should nvt_ts_probe() call dev_set_drvdata(dev, data) here?
-
-Only input_set_drvdata(input, data) is called later in nvt_ts_probe(),
-which sets driver_data on input->dev rather than on the bus device dev.
-When the system suspends or resumes, nvt_ts_suspend() and nvt_ts_resume()
-call dev_get_drvdata(dev), get NULL, and dereference it at
-&data->input->mutex.
-
-[ ... ]
-
-> @@ -225,9 +320,17 @@ int nvt_ts_probe(struct device *dev, const struct nv=
-t_ts_bus_ops *bus_ops,
->  	input->open =3D nvt_ts_start;
->  	input->close =3D nvt_ts_stop;
-> =20
-> -	input_set_abs_params(input, ABS_MT_POSITION_X, 0, width - 1, 0, 0);
-> -	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, height - 1, 0, 0);
-> +	if (width)
-> +		input_set_abs_params(input, ABS_MT_POSITION_X, 0, width - 1, 0, 0);
-> +	if (height)
-> +		input_set_abs_params(input, ABS_MT_POSITION_Y, 0, height - 1, 0, 0);
->  	touchscreen_parse_properties(input, true, &data->prop);
-> +	if (!width)
-> +		input_set_abs_params(input, ABS_MT_POSITION_X, 0,
-> +				     data->prop.max_x - 1, 0, 0);
-> +	if (!height)
-> +		input_set_abs_params(input, ABS_MT_POSITION_Y, 0,
-> +				     data->prop.max_y - 1, 0, 0);
-
-[Severity: High]
-Does skipping input_set_abs_params() before touchscreen_parse_properties()
-leave ABS_MT_POSITION_X and ABS_MT_POSITION_Y unset when width and height
-are 0?
-
-touchscreen_parse_properties() calls touchscreen_set_params(), which
-requires the axis bit to already be set in dev->absbit:
-
-drivers/input/touchscreen.c:touchscreen_set_params() {
-	if (!test_bit(axis, dev->absbit)) {
-		dev_warn(&dev->dev,
-			 "Parameters are specified but the axis %lu is not set up\n",
-			 axis);
-		return;
-	}
+drivers/input/touchscreen/novatek-nvt-ts-core.c:nvt_ts_stop() {
+	disable_irq(data->irq);
+	gpiod_set_value_cansleep(data->reset_gpio, 1);
+	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
 }
 
-For chips without a parameter block (such as NT36536), width and height
-are 0, so touchscreen_set_params() warns and returns early without
-configuring the axes, leaving data->prop.max_x and data->prop.max_y at 0.
-The subsequent input_set_abs_params() calls then configure the X and Y
-maximums as -1.  In addition, when touchscreen_parse_properties() succeeds
-it already sets the axis maximums (and any minimum, fuzz, resolution, or
-axis swap from DT), so calling input_set_abs_params() afterwards with
-data->prop.max_x - 1 would subtract 1 a second time and overwrite those
-properties; registering the capabilities with input_set_capability()
-before touchscreen_parse_properties() avoids both issues.
+If nvt_ts_load_firmware() fails on resume, nvt_ts_start() disables the
+regulators and returns before calling enable_irq(data->irq), while
+input_device_enabled(data->input) remains true.  When the input device is
+later closed or suspended again, nvt_ts_stop() runs a second time,
+calling regulator_bulk_disable() on already-disabled regulators and
+incrementing the IRQ disable depth to 2 so future opens can no longer
+re-enable data->irq.
+
+[ ... ]
+
+> diff --git a/drivers/input/touchscreen/novatek-nvt-ts-spi.c b/drivers/inp=
+ut/touchscreen/novatek-nvt-ts-spi.c
+> index c7b36e29cb983..5b878695f5ac7 100644
+> --- a/drivers/input/touchscreen/novatek-nvt-ts-spi.c
+> +++ b/drivers/input/touchscreen/novatek-nvt-ts-spi.c
+> @@ -28,8 +28,17 @@ static int nvt_ts_spi_read(struct nvt_ts_data *data, u=
+8 reg, u8 *buf,
+>  	return spi_write_then_read(spi, cmd, sizeof(cmd), buf, count);
+>  }
+> =20
+> +static int nvt_ts_spi_write(struct nvt_ts_data *data, const u8 *buf,
+> +			    size_t count)
+> +{
+> +	struct spi_device *spi =3D to_spi_device(data->dev);
+> +
+> +	return spi_write(spi, buf, count);
+> +}
+
+[Severity: High]
+Does nvt_ts_spi_write() pass stack-allocated buffers directly to
+spi_write()?
+
+Unlike spi_write_then_read() in nvt_ts_spi_read(), spi_write() does not
+bounce tx_buf and requires DMA-safe memory.  Callers in the firmware
+loader such as nvt_ts_fw_set_page(), nvt_ts_fw_write_byte(),
+nvt_ts_fw_write_value(), nvt_ts_fw_identify() and nvt_ts_fw_upload() pass
+stack arrays (buf, trim, reset_done and host_cmd) to nvt_ts_write_data(),
+which will fail DMA mapping with VMAP_STACK or corrupt stack memory on
+SPI controllers that use DMA.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202003159.1321=
-846-1-xiaqinghuan@mail.ustc.edu.cn?part=3D5
+846-1-xiaqinghuan@mail.ustc.edu.cn?part=3D7

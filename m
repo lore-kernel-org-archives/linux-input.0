@@ -1,166 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796242869;
-	b=wgEInPvVfp/5IYXnl4vCLkGIjtGHqj/4d2fww5xD4LT1KLQJapGIfQgBAQjFdFCd+/1g
-	 tugE7fPYFcZXPPhdXldojqNxUvgkZJo/gl+lJTHG8Z+7gJsXGmDX/ThbP8xK59z8KRf5D
-	 J43fEDXAep7iBOanNJX1UlH2hC6jXLXgzKn3rgk3P7YAdCCiYLtokkidewe4TpsCFaVAB
-	 zaY5y5uNLTzZHZ4DfB1zJVEkzxE18DJ2yDizFpVHTIp27uOUzEDJkou1i9ceA3/J4Y/EC
-	 LKVlXDhUiJVWzkEPtBgxRfLrj0w7dsKziauJURgRscBQEPjf6rh0TfGP2/GMR1C1hBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242869;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uh1zzW1DevJRG3qxWNgHDGOyTmzPGrKzzVmVaTvNvlg=;
-	b=jptJSd4mvCRT0jNCko1OVJRhxOE8ONTqpuHxyRkmC7N470ePn9VgawDa5Es1B90+nCpP
-	 r1TNsdUjK49sBDS6M3ygMcLTndcIWasXdZEsFMpFonUDxUHrgXb4wgoOEoO05GMzQ584p
-	 5lfzR5RNtkyinqI4CuaaynOvB/c8P+La7EYoWny6THVkgWg8zs2qOHCVQxP5xQXUMawxi
-	 henAIrCaUXyt+qECc/WCluGa0VawD1CSkCcq7vI4XX3i5+Xfsh5+z8pugaFYvzFQxpzRl
-	 /7buPKGu2JqAxMCeXNr2pl/u2mEbu9AzSVU82brUA+buOHXNdejTmTRX9o4z0cVljxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.it;
-	spf=pass smtp.mailfrom=hotmail.it;
-	dkim=pass header.d=HOTMAIL.IT header.i=@HOTMAIL.IT header.a=rsa-sha256 header.s=selector1 header.b=bqvca87I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.8
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazolkn19012008.outbound.protection.outlook.com [52.103.32.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245048;
+	b=P+YTtj3Q6hSV1llXw4ESB9BIQ6bEswX0w4e5E7GbHUrZwYAsr+b3WBBgSNP/n88/kpuA
+	 LQZ+kZhwOGF7hJMr9Npgxrqd4z0QVOVQUwl1GW1SHQaSOqvmsK9jAlPLQa0sYe4TN3CX1
+	 tqjMQFXStPLf3+EOQLUUXmleNTM/2UZxsfEmAcKpXWrpKt/K3wuCQIl9qo9ELX+Dq8pJZ
+	 j4PMW2PJ7btDZUYWoD8OOtwdcB/aOb2pGDqPemzk39xxKp4d5Ky7GAoHz0PbuiqhGPWxd
+	 Tjm3H217QtmT3mAjqqO8fYFgfzCJ1hM3ienaWc4QuSu/WQJXjjOB8Fw0eKTL4WtdBZA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245048;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
+	b=DH6H2Ap3GTJRdpqlRK1PPxPQaCXHUR0epcFF6SPbdGT9kUAyye/ACN2ucXsaNHs2AzSH
+	 oBhb4xjwpQaIyL21Vt7X+WD8URPKeroQp7FNK6hJcwTHq1KOapQQ991cXmXB7bqs+3Adb
+	 cmihreJZjDAFCuEoiJJIYS3lRS1AYAMEw8hsYcNj3NRSwuxBwj/W9SOjXUveSv40GVcrS
+	 4PVp8RUhDZAXuVLmxlEIM+u4HqmXMwVoqYgKD1G1Qac/hcLVJ43NkDjjbzrAijXzVqZqP
+	 D88hp08cQLnXQdecQvZVv7PI+K18DyRpmLmWLNXccCXamJHsYwneQBTFeWVhKP1ZIAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hof/nqFm";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0528F606A322;
-	Wed,  2 Dec 2026 20:21:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0528F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38900606A335
+	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=HOTMAIL.IT header.i=@HOTMAIL.IT header.a=rsa-sha256 header.s=selector1 header.b=bqvca87I
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sNKZDqUX89b6auZ3/QVmpas33pVX1Dlu0Sk/Q9ypiXumMPn/HhKHjzPa50gY/besXxA4AJGVcYp14OkqGAflGI9SFYzts7VWH5/biQpcO5KzYZQ7Ha8Dr5zGu/M/9qObtrhn1aS62OMIt9VpQOLedpZ4PWZHZLNtHF0kFHXMO+2BJp312ozrtcEPB4TItpeRmtRa9md5/yPVWCUbks9PKkcI3X9lMJgC39nAoMqORZX2al8bAWzrbJp4TG6eeUwKBLmdyqb/XqOXaeUfM+N6CIPsPbpfC7qTXnAqPXhrIKDvtGV4Kwx/Qy10ea5orcl5qAB7Us/GsfqPHAeIio5Nhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uh1zzW1DevJRG3qxWNgHDGOyTmzPGrKzzVmVaTvNvlg=;
- b=ZszvH5D462hRGkFqBUiOUU+YANPs7DCYUG0rF6UKxStXDXRnVVZi81MsgWYoZ3GIMOyGxliRNl66OsYj61MJTP1PK4biSwIPSpNy4Lyotn1zh0F9VzLQ3ApZMmbnxqIBcGfRCkzLpswFMf3OPf+7cj/sAht76ycwA34SxPbzxFvOoSVkn78roFIN84mYQmoPh8Y5zj6Fk41qLKFfKoXSDa5mvtmBRhyI7c0Xwj7OId8Ee6tNDgVO+9kFQh9V1aVg6YPBG0ePWW3JeIBaaUHcxq9gRk8Qxtqf9OqvurjYAcV9dFLeebrG9FJfufe0SsEXAbRl13/3UPiVqdle1py06A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=HOTMAIL.IT;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uh1zzW1DevJRG3qxWNgHDGOyTmzPGrKzzVmVaTvNvlg=;
- b=bqvca87I9CKTgLGAInBvgNfMRRFnh1suUyEV7zv6dxOw6t+5SWQgRrYmmc5nfRGexDAs1vCXporws9Zn9vXBk/XvuDjp1UIXdTTWrTZGP6M7aeB8l6N0ZcYhGg4Kxsr81xuAbbhMPVXMnrc3C1AXmO4Q+/Cn/YzqO34PKdvo1yQEEjHkeJ9mZuU2t5+gaF15E9UmZhtbEkUsbhEAceCIR/702wAC18cUUaFrz1Ek+foLObt3zVIjwsiLLBdQeg0CURM0VwSFHL8RQPr4xWJhCWgECWZ/9u4iO9ac1ZiwDNFJX4Xij2x5V7hwCJ/8FLbW7X2hQ2oNUyMKjsmfeR3Y2A==
-Received: from PRAP251MB0706.EURP251.PROD.OUTLOOK.COM (2603:10a6:102:294::21)
- by GV2P251MB825368.EURP251.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 2 Dec
- 2026 20:21:05 +0000
-Received: from PRAP251MB0706.EURP251.PROD.OUTLOOK.COM
- ([fe80::830d:4c6d:e6b7:769f]) by PRAP251MB0706.EURP251.PROD.OUTLOOK.COM
- ([fe80::830d:4c6d:e6b7:769f%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 20:21:05 +0000
-From: Marco Mattiolo <marco.mattiolo@hotmail.it>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Bjorn Andersson
-	<andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa
-	<abelvesa@kernel.org>
-CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>, David
- Heidelberg <david@ixit.cz>, Marco Mattiolo <marco.mattiolo@hotmail.it>
-Subject: [PATCH RESEND 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen
- pins, add mode-switch pin
-Thread-Topic: [PATCH RESEND 4/5] arm64: dts: qcom: sdm845-google: Group
- touchscreen pins, add mode-switch pin
-Thread-Index: AQHdgpqo0dg0mqrIXEWTshjt16Q4BA==
-Date: Wed, 2 Dec 2026 20:21:05 +0000
-Message-ID: <20261202-crosshatch_touchscreen-v1-4-bb7b5d83ca76@hotmail.it>
-References: <20261202-crosshatch_touchscreen-v1-0-bb7b5d83ca76@hotmail.it>
-In-Reply-To: <20261202-crosshatch_touchscreen-v1-0-bb7b5d83ca76@hotmail.it>
-Accept-Language: it-IT, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: PRAP251MB0706:EE_|GV2P251MB825368:EE_
-x-ms-publictraffictype: Email
-client-request-id: a8fe06f8-c7f8-4f05-80f3-dcd5bb301e57
-request-id: bb0011d2-a27a-4bee-4f88-08df50b1cb05
-x-ms-office365-filtering-correlation-id: bb0011d2-a27a-4bee-4f88-08df50b1cb05
-x-microsoft-antispam:
- BCL:0;ARA:14566002|51005399006|25031999004|15080799012|55001999006|37011999003|24021099003|38102599003|31061999003|19110799012|8060799015|8062599012|25010399006|440099028|3412199025|102099032|40105399003|1710799026;
-x-microsoft-antispam-message-info:
- =?utf-8?B?S2x2QldJb0JlNWFJRFdJTnRvU01HUWVmTEV6QWpubVZxRVQydDlJRGFkeDFU?=
- =?utf-8?B?K0pHa3RlV2pOQ1NCdFJ6angrR1M2eXFHU0VFWDg3T1VsanNIbEdzTk5SelN5?=
- =?utf-8?B?SkNwOG9UMWg1UFVOQ05zU0o2ays4WlcyVWZ1YXlkc3Raa0dZbG1ZbFQ4VEFm?=
- =?utf-8?B?Z293aTl4b2lwSjNQdWdLWE1UbG0zNDdIeDlmMGJUTW80c254UkFZc2thK3F0?=
- =?utf-8?B?L2JWa2lHejVRUFJOVlRYT0VGYjdCaytyV2lJUHRNNm0zNTFFL0FXR00xYjB5?=
- =?utf-8?B?QmIzMndIQ05pWUc1aGZNZk92OGlmSm1CWldHd3F3c1ZDQmRuRlVjY2FwTkQ5?=
- =?utf-8?B?bURRcVMydzdyd0VkREwrMU1iVFdlRVlWMzVjS0pnaGZBKzQ0T0tDbVZ5WHNI?=
- =?utf-8?B?ZGFTWWdpNTl4a0tFRnRuQXFVNVdjZC9aeFk5OEtpTUh5bXZYMy9zNTB1OWRJ?=
- =?utf-8?B?WWZvZStkR0RwU1N2RndvY0llQ2p0WTF5K202ck1UTXBpVzkwbGxEaVl4cDJW?=
- =?utf-8?B?d1QwcVBiSlNYUTVKNWRHUjArMHdZeHZLdzc3ZlNzckNQcFJOc2hnU0pGNkN4?=
- =?utf-8?B?Mm5SNy9NN3Y0NmtQcTlhdE5PODdxRlhzNXdHRUlTZDFwRWNnYkJ1WWF0RE10?=
- =?utf-8?B?Z2xIUXZSZlRJSVMrYlZSTlRNeUdsclJsU2Y3MitRR2xwTEdIRFFpSWFSZkR2?=
- =?utf-8?B?ZG5jZ1BtRXRPa25DN3pVTmJ0MmFGZTlBMjJVQnNtcTZ3QmRERzZxM1pQVHZN?=
- =?utf-8?B?RFhjbURlVWViVlRvQnUvdlhwbnlhUVdONWR3bzNxcG5DQ3pPK3VYTlp4dnBB?=
- =?utf-8?B?bzdnY09zSzE5bFBXL1hnenNvWjM1aHlPc29Gck80NTFaSlQ4N2s5VjdJQUZZ?=
- =?utf-8?B?cUQrNjFsbDNTZXBwU0g5V3MwUmJPS0xWL01nbXA3YTk1djlmS2ZrZDZTM1Y4?=
- =?utf-8?B?RjNuZ0RmSTBJcXFad0hxRmV6ekFURGpTOG53TGc1Y2Z3TFJxTnVsNUY1OXov?=
- =?utf-8?B?TGdaeVErRk9wMEVqMmVIVmR1SWJISVhQVnV3Q05VU05PWGppTTRkOEQ2Yk01?=
- =?utf-8?B?SjMwYnkyZ2FmVlZoLy9YUHpCMVdlZmdLV1E1Tk44bk9DOFBMd0pKOW0rRDZY?=
- =?utf-8?B?MW9sakZEY0JGRWRYRndGcWtUOGd1NVRPenExS29GRktCMjR4VVlZalV0SHJu?=
- =?utf-8?B?OFExQmdNTE1pRzFhdWJ2bTR0TFhBYmhnNXAxUnFVMVYrUHZ2bFFzNW5PUFJT?=
- =?utf-8?B?M2dOWHVjUUtsNUtjVU96Vk5WcElLVndydzYxYTBYU2dLR2dsdlFqWi95dG9T?=
- =?utf-8?B?Q1lnZTRQTGxQNTZqQjhIV0RLOEZXeXRHR0RyRUl2ajVDZ0twWEZ4VkM5RXFu?=
- =?utf-8?B?SjVmR2hScFdiVzhWR3Z6NnBTcHBCc09KMHdramR6WXhSVFdONU1WZElqL0pM?=
- =?utf-8?B?aUYrOGlTNHAzY2hUR25qQ3VqeVNrVURkVFFMSnF3PT0=?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?cDRJR1djcnBlZ3FpY0NzZkV3aGQyalUwaHJHVm8yTEdLRzM2S0ljRWM0OGJB?=
- =?utf-8?B?Q0JUMG53ZzFBOVBYSGpTbDlUdU9CaFZoOUtiQVdERVBnMHRBSFBLcjFJZmxJ?=
- =?utf-8?B?UVk1dXlwYlNqWnQzcGhGdko1NG9TSFlMVVlxMDd6V0FnMXJSSDF2QitjNXBR?=
- =?utf-8?B?aXBwZ1RIMms1NlRFSlpVb1JrUzVrUk1NWXdaUmdkQ1QzMjVFczJtVk1YS0pV?=
- =?utf-8?B?OXpzZDJmNlJIYWxHSWd2QVhtOWh2VzRpblg2SnhuMytIeUIvT1NFekgzR0Jk?=
- =?utf-8?B?Y0FmM0J6TGxlTExNcyt4US9haWVOV0tveXByTUJHSnZEQ2owOFE0Ylh1VWhL?=
- =?utf-8?B?K0FWN1R5c2JMMjZhRVlKZWY4R3FsN3g0dGxzUEdyTk1tSjhLcjJnVE9OY3N3?=
- =?utf-8?B?MUQ1VGtxSFBKUmhnMGJCRXQ4bGRJVjdOcmpwR3h2N3ZzeEUrSjgrTzB0K01Q?=
- =?utf-8?B?MmRjalFDYzhYVlpGSndvcWxvTFJwRmRzR0VKamVPcWFpdmNrTnVKeGJ6dFVj?=
- =?utf-8?B?VllWclgzQVpBc1ZJb2IzekR2NC92ZE9xdW1tT1FXVVBtdjNXZ2FMa0FKTVZZ?=
- =?utf-8?B?bVh5RlJaMlMrNDJuSlREL2ZpWUdCeFg1c0ZxZ0hoVUJrWnZOMUtsQytuSUl4?=
- =?utf-8?B?QW5rZ2s2SENsVWdTZjJHbWxEWEtUb1MzcjI5NWZETFBSRXo2ZWtPTENNQ0hR?=
- =?utf-8?B?Nm9keHRLaDNIU1FjbldOYW9hTDRvWGxSRi9lT1h4YUh6WitZYURMQWhySHBX?=
- =?utf-8?B?bXJVRS9Id2t6eUJUK1FNNWVQOFpoL0pJQmNRKzhSVTNnQjdua1JlR3JzNUJ6?=
- =?utf-8?B?cFF2WEhMMnE5WC9DWUVqOHZ2bGVzUFVGM3NpZ283NU9WNlY1RTBqbEI2WHFV?=
- =?utf-8?B?Z1hxNlJZbFE4K0xYTS9YSHJCN3o1eVVVYk54Vno5NWZaNlBpWmlVWFJxWkFM?=
- =?utf-8?B?QlhrUEQ2b0Q1ZmhnZXpaUWx2TlNxTE80bDV3bS9wRDJFNVRRbDRTSndHZFcr?=
- =?utf-8?B?KzZtNTlZc2lYa0tkSTVNYit3UEs3bk8xYktmRHNHSzRhaFEyNUE4bFRKYzl0?=
- =?utf-8?B?NUtmTTZnMFZObHpHaXlsblBrbGt6LzdVZkdhZ3VpTkxTaDEyT0RyaG9nWXB2?=
- =?utf-8?B?MEFJYUszZDV3SGg0Tmt6ZGQvcTRYaytGSk9Zdlo3OW1YTUFuWisxS1FQODFO?=
- =?utf-8?B?bXBYNGllZkoybTZSWEk2Z2xaMWVIVk9yOGpUSzF0bU52UHpJU0R3b2xJVWhI?=
- =?utf-8?B?UDN3aDRiLzVTMCtacC8vVi9uWStGTnFUME1BUTJEektQdjBpZmI2YndPRnNy?=
- =?utf-8?B?YllEYTJGb3FKTHAvaTE5REJ6REtNeTE1ZSs5NG9kR1RzSXc2c2hYUWhsdWpG?=
- =?utf-8?B?VTFxMXdSc1FNZnFuR2xoNndiNDZMbFpKWmsxY1V3Z1B6Y2tEZjc3RTdFSE5C?=
- =?utf-8?B?eDZ4Uk9odXdCWkdVV1dTNGk3a09hb1YvRnlvYmJKVklaMER3Rmt2eFRrNmFk?=
- =?utf-8?B?WUtMWVRGYnR0VTNJQ2tEdDBHTkcxVkQwTnNNWDlybVNma0s1cEJGZk9xZWNt?=
- =?utf-8?B?bTJpWFZ4UVU1ZzVUa0d6K2ZMbnllTlo1ZXZpdFJSMGhyTnRKYUpvbTNTQzVw?=
- =?utf-8?B?UHZPQTR1ank0ak1sL0h3QjVKcnRUMDdsSHpodCtvTGtSNFhDL3dLNzZRWGw1?=
- =?utf-8?B?RWdzVjNBRTZiZ2lER1RuWkJTUHF1LzdaUWZySFdZbSttdk83VFc3ck84YVpY?=
- =?utf-8?B?enJvK1ZMNEF1ZkZRemxCTjYwSStaTmxLREt2ZnhuNXJEMW1lbzFsSm1FR1Nv?=
- =?utf-8?B?OWJWQnBRRG5oK2ZVeGdYdE1vOEY5d2Npa052MCtWMGY3WUtnSFk1R3Vid3Vl?=
- =?utf-8?Q?bBkR8kNat1BDf?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <8762086C68FA5F4AA5B9FC10A23DBE2D@EURP251.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hof/nqFm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EADD1F00930
+	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796245047;
+	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Hof/nqFmFjY2la4LTUd+TbGovSXkrhVfUVHqq28IQyh8IQZS0+v8Fm01VNSv92Txd
+	 esSrapTpBqxhIDa8rXIOdwuq1StnO81AW6bDxzAJ6H+lwiX2m01NPYkq2LwrH7lydZ
+	 mF58vUNx0S3joSZHY4a8dhiku+bGwayxwNBgT8djMmrjTr6BPcvbhwnxwIsgKg19ML
+	 l7ewMlLro6tP6+7ysM2QOwAroliqyfM7i5XwlcQXqxjfoERjihrvsXERwfnwyU4T2X
+	 BfG84E5xK6CE45uWHWRhUUMVcFSNWKbRxp3edRlERCnU/9QAnB8DfzznM0GmXnhPDk
+	 JwLH34HU6RIZg==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c10dc41270so14014981e87.2
+        for <linux-input@vger.kernel.org>; Wed, 02 Dec 2026 12:57:27 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEFcFv5yobnuskq6/pN8gNvtVs3jYgygLGxpn7HJ4czgfatPPuai8z96iw8QYtMoT0owx1mie/OGdhhQQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9GYvCewoobbEykNdVuLeC6/cU0wHMaAbdovrtPiS1ufe3kfdY6
+	Ek/8tWpNOaFvFK+tM6VIM9UryqMO3XcM0X2qeyBIFk6oPU09exadhmFmIxnqhyZaxsO55IgTQgN
+	7z18dTfIJ4yAgjpfwX9qcNYzYDZWjbf0=
+X-Received: by 2002:a05:6512:1189:b0:5c0:465:3fb2 with SMTP id
+ 2adb3069b0e04-5c1bc691013mr11138019e87.3.1796245045562; Wed, 02 Dec 2026
+ 12:57:25 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -170,58 +59,186 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-fe3f5.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PRAP251MB0706.EURP251.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb0011d2-a27a-4bee-4f88-08df50b1cb05
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 20:21:05.4892
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2P251MB825368
+References: <8497d7101dc7524be91edbaa5a9face5@gmail.com> <20261128232509.3175087-1-ragaprasanth@gmail.com>
+In-Reply-To: <20261128232509.3175087-1-ragaprasanth@gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 2 Dec 2026 21:57:13 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
+X-Gm-Features: Aa3M54rktqxJPK21gtFVcBkechLX8jl6JEGKVbAVAWURQqlgs4s2b55qR9Pk-_Y
+Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
+Subject: Re: [PATCH] PM: wakeirq: Clear driver wake IRQs on unbind
+To: Prasanth R <ragaprasanth@gmail.com>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Hans de Goede <hansg@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Support Opensource <support.opensource@diasemi.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Frank Li <Frank.Li@nxp.com>, Marco Felsch <m.felsch@pengutronix.de>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-UGl4ZWwgMyBhbmQgUGl4ZWwgMyBYTCB1c2UgZGlmZmVyZW50IHRvdWNoc2NyZWVuIGNvbnRyb2xs
-ZXJzIG9uIHRoZSBzYW1lCnBpbnM6IHJlc2V0IG9uIGdwaW85OSwgaW50ZXJydXB0IG9uIGdwaW8x
-MjUsIGFuZCB0aGUgQVAvU0xQSSBJMkMgYnVzCnN3aXRjaCBvbiBncGlvMTM2LiBNb3ZlIHRoZSBy
-ZXNldCBhbmQgaW50ZXJydXB0IHBpbiBjb25maWd1cmF0aW9uIGludG8gYQpzaW5nbGUgdG91Y2hz
-Y3JlZW4tZGVmYXVsdC1zdGF0ZSwgYWRkIHRoZSBzd2l0Y2ggcGluIHRvIGl0LCBhbmQgdXNlIHRo
-ZQpncm91cGVkIHN0YXRlIG9uIGJsdWVsaW5lLgoKU3VnZ2VzdGVkLWJ5OiBEYXZpZCBIZWlkZWxi
-ZXJnIDxkYXZpZEBpeGl0LmN6PgpTaWduZWQtb2ZmLWJ5OiBNYXJjbyBNYXR0aW9sbyA8bWFyY28u
-bWF0dGlvbG9AaG90bWFpbC5pdD4KLS0tCiAuLi4vYXJtNjQvYm9vdC9kdHMvcWNvbS9zZG04NDUt
-Z29vZ2xlLWJsdWVsaW5lLmR0cyB8IDE5ICsrKysrKysrKysrKy0KIGFyY2gvYXJtNjQvYm9vdC9k
-dHMvcWNvbS9zZG04NDUtZ29vZ2xlLWNvbW1vbi5kdHNpIHwgMzEgKysrKysrKysrKysrKystLS0t
-LS0tLQogMiBmaWxlcyBjaGFuZ2VkLCAzOCBpbnNlcnRpb25zKCspLCAxMiBkZWxldGlvbnMoLSkK
-CmRpZmYgLS1naXQgYS9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1ibHVl
-bGluZS5kdHMgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1ibHVlbGlu
-ZS5kdHMKaW5kZXggYTAwMGM3NTQ5NGYxYy4uYTQxMmQyZTkzODUwYSAxMDA2NDQKLS0tIGEvYXJj
-aC9hcm02NC9ib290L2R0cy9xY29tL3NkbTg0NS1nb29nbGUtYmx1ZWxpbmUuZHRzCisrKyBiL2Fy
-Y2gvYXJtNjQvYm9vdC9kdHMvcWNvbS9zZG04NDUtZ29vZ2xlLWJsdWVsaW5lLmR0cwpAQCAtMjYs
-NyArMjYsMjQgQEAgJmkyYzIgewogCiAJc3RhdHVzID0gIm9rYXkiOwogCi0JLyogU1QsRlRTIEAg
-NDkgKi8KKwl0b3VjaHNjcmVlbkA0OSB7CisJCWNvbXBhdGlibGUgPSAic3Qsc3RtZnRzNSI7CisJ
-CXJlZyA9IDwweDQ5PjsKKworCQlwaW5jdHJsLTAgPSA8JnRvdWNoc2NyZWVuX2RlZmF1bHQ+Owor
-CQlwaW5jdHJsLW5hbWVzID0gImRlZmF1bHQiOworCisJCWludGVycnVwdHMtZXh0ZW5kZWQgPSA8
-JnRsbW0gMTI1IElSUV9UWVBFX0xFVkVMX0xPVz47CisKKwkJbW9kZS1zd2l0Y2gtZ3Bpb3MgPSA8
-JnRsbW0gMTM2IEdQSU9fQUNUSVZFX0hJR0g+OworCQlyZXNldC1ncGlvcyA9IDwmdGxtbSA5OSBH
-UElPX0FDVElWRV9MT1c+OworCisJCWF2ZGQtc3VwcGx5ID0gPCZ2cmVnX2wxOWFfM3AzPjsKKwkJ
-dmRkLXN1cHBseSA9IDwmdnJlZ19sMTRhXzFwOD47CisKKwkJdG91Y2hzY3JlZW4tc2l6ZS14ID0g
-PDEwODA+OworCQl0b3VjaHNjcmVlbi1zaXplLXkgPSA8MjE2MD47CisJfTsKIH07CiAKICZtZHNz
-X2RzaTAgewpkaWZmIC0tZ2l0IGEvYXJjaC9hcm02NC9ib290L2R0cy9xY29tL3NkbTg0NS1nb29n
-bGUtY29tbW9uLmR0c2kgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1j
-b21tb24uZHRzaQppbmRleCAzYzk2NTZiODhiNjk2Li5hNzA2ZWZlYzFiMTBlIDEwMDY0NAotLS0g
-YS9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1jb21tb24uZHRzaQorKysg
-Yi9hcmNoL2FybTY0L2Jvb3QvZHRzL3Fjb20vc2RtODQ1LWdvb2dsZS1jb21tb24uZHRzaQpAQCAt
-NTIzLDE4ICs1MjMsMjcgQEAgZmlybXdhcmUtcGlucyB7CiAKIAl9OwogCi0JdG91Y2hzY3JlZW5f
-cmVzZXQ6IHRzLXJlc2V0LXN0YXRlIHsKLQkJcGlucyA9ICJncGlvOTkiOwotCQlmdW5jdGlvbiA9
-ICJncGlvIjsKLQkJZHJpdmUtc3RyZW5ndGggPSA8OD47Ci0JCWJpYXMtcHVsbC11cDsKLQl9Owor
-CXRvdWNoc2NyZWVuX2RlZmF1bHQ6IHRvdWNoc2NyZWVuLWRlZmF1bHQtc3RhdGUgeworCQlyZXNl
-dC1waW5zIHsKKwkJCXBpbnMgPSAiZ3Bpbzk5IjsKKwkJCWZ1bmN0aW9uID0gImdwaW8iOworCQkJ
-ZHJpdmUtc3RyZW5ndGggPSA8OD47CisJCQliaWFzLXB1bGwtdXA7CisJCX07CisKKwkJaXJxLXBp
-bnMgeworCQkJcGlucyA9ICJncGlvMTI1IjsKKwkJCWZ1bmN0aW9uID0gImdwaW8iOworCQkJZHJp
-dmUtc3RyZW5ndGggPSA8Mj47CisJCQliaWFzLWRpc2FibGU7CisJCX07CiAKLQl0b3VjaHNjcmVl
-bl9waW5zOiB0cy1waW5zLWdwaW8tc3RhdGUgewotCQlwaW5zID0gImdwaW8xMjUiOwotCQlmdW5j
-dGlvbiA9ICJncGlvIjsKLQkJZHJpdmUtc3RyZW5ndGggPSA8Mj47Ci0JCWJpYXMtZGlzYWJsZTsK
-KwkJc3dpdGNoLXBpbnMgeworCQkJcGlucyA9ICJncGlvMTM2IjsKKwkJCWZ1bmN0aW9uID0gImdw
-aW8iOworCQkJZHJpdmUtc3RyZW5ndGggPSA8Mj47CisJCQliaWFzLWRpc2FibGU7CisJCX07CiAJ
-fTsKIH07CiAKCi0tIAoyLjUzLjAKCg==
+On Sun, Nov 29, 2026 at 12:25=E2=80=AFAM Prasanth R <ragaprasanth@gmail.com=
+> wrote:
+>
+> A wake IRQ set up by a driver with dev_pm_set_wake_irq() or
+> dev_pm_set_dedicated_wake_irq() stays attached to the device after the
+> driver is unbound, unless the driver or its bus clears it. Many drivers
+> don't, and unlike the I2C core, the platform and SPI buses don't either.
+> When the driver is bound again, dev_pm_set_wake_irq() warns "wake irq
+> already initialized" and returns -EEXIST. The same happens when probe
+> fails after setting the wake IRQ, for example with -EPROBE_DEFER.
+>
+> Mark a wake IRQ that is set while a driver is bound, and clear it in
+> device_unbind_cleanup(), which runs on unbind and after a failed probe.
+> Wake IRQs set up without a driver, like the PCI WAKE# IRQ set when the
+> device is registered, stay in place.
+>
+> Drivers and buses that already clear the wake IRQ, directly or with
+> devm_pm_set_wake_irq(), are not affected: it is gone by then.
+>
+> Tested on an i.MX6Q SABRE-SD: the snvs RTC and power key drivers can be
+> unbound and bound again through sysfs without changes to the drivers.
+>
+> Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+> Link: https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo=
+.co.jp
+> Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+
+Applied a 7.5 material with one non-essential change below.
+
+> ---
+> Dmitry suggested doing this in the driver core instead of in each
+> driver [1].
+>
+> - It fixes rebinding of the platform and SPI drivers in [1], for
+>   example rtc-snvs and snvs_pwrkey, which I tested.
+> - Only wake IRQs set while a driver is bound are cleared. The PCI
+>   WAKE# IRQ, set in pci_device_add(), is kept.
+> - I checked all 64 callers of the wake IRQ setters. None sets a wake
+>   IRQ on another device that has its own driver.
+> - Wakeup sources from device_init_wakeup() are not changed. Drivers
+>   that check its return value, like rtc-atcrtc100, still need
+>   devm_device_init_wakeup() to bind again.
+>
+> I'm holding v2 of [1] until this is decided.
+>
+> [1] https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo.c=
+o.jp
+>
+> I used an AI assistant (Claude) to find this and write the change.
+>
+>  drivers/base/dd.c            |  1 +
+>  drivers/base/power/power.h   |  3 +++
+>  drivers/base/power/wakeirq.c | 22 +++++++++++++++++++++-
+>  3 files changed, 25 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+> index 521232519..06ebe7ee8 100644
+> --- a/drivers/base/dd.c
+> +++ b/drivers/base/dd.c
+> @@ -596,6 +596,7 @@ static void device_unbind_cleanup(struct device *dev)
+>         if (dev->driver->p_cb.post_unbind_rust)
+>                 dev->driver->p_cb.post_unbind_rust(dev);
+>         devres_release_all(dev);
+> +       dev_pm_clear_driver_wake_irq(dev);
+>         arch_teardown_dma_ops(dev);
+>         kfree(dev->dma_range_map);
+>         dev->dma_range_map =3D NULL;
+> diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
+> index 8823aceea..e8b7611ec 100644
+> --- a/drivers/base/power/power.h
+> +++ b/drivers/base/power/power.h
+> @@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
+>                                          WAKE_IRQ_DEDICATED_MANAGED | \
+>                                          WAKE_IRQ_DEDICATED_REVERSE)
+>  #define WAKE_IRQ_DEDICATED_ENABLED     BIT(3)
+> +#define WAKE_IRQ_DRIVER_BOUND          BIT(4)
+
+I've renamed this new flag to WAKE_IRQ_CLEAR_ON_UNBIND.
+
+Thanks!
+
+>
+>  struct wake_irq {
+>         struct device *dev;
+> @@ -44,6 +45,7 @@ extern void dev_pm_enable_wake_irq_check(struct device =
+*dev,
+>                                          bool can_change_status);
+>  extern void dev_pm_disable_wake_irq_check(struct device *dev, bool cond_=
+disable);
+>  extern void dev_pm_enable_wake_irq_complete(struct device *dev);
+> +void dev_pm_clear_driver_wake_irq(struct device *dev);
+>
+>  #ifdef CONFIG_PM_SLEEP
+>
+> @@ -90,6 +92,7 @@ static inline void pm_runtime_early_init(struct device =
+*dev)
+>  static inline void pm_runtime_init(struct device *dev) {}
+>  static inline void pm_runtime_reinit(struct device *dev) {}
+>  static inline void pm_runtime_remove(struct device *dev) {}
+> +static inline void dev_pm_clear_driver_wake_irq(struct device *dev) {}
+>
+>  static inline int dpm_sysfs_add(struct device *dev) { return 0; }
+>  static inline void dpm_sysfs_remove(struct device *dev) {}
+> diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
+> index ad23f0fa5..6280c007c 100644
+> --- a/drivers/base/power/wakeirq.c
+> +++ b/drivers/base/power/wakeirq.c
+> @@ -30,6 +30,10 @@ static int dev_pm_attach_wake_irq(struct device *dev, =
+struct wake_irq *wirq)
+>                 return -EEXIST;
+>         }
+>
+> +       /* The driver core clears this wake IRQ when the driver goes away=
+ */
+> +       if (dev->driver)
+> +               wirq->status |=3D WAKE_IRQ_DRIVER_BOUND;
+> +
+>         dev->power.wakeirq =3D wirq;
+>         device_wakeup_attach_irq(dev, wirq);
+>
+> @@ -106,6 +110,22 @@ void dev_pm_clear_wake_irq(struct device *dev)
+>  }
+>  EXPORT_SYMBOL_GPL(dev_pm_clear_wake_irq);
+>
+> +/**
+> + * dev_pm_clear_driver_wake_irq - Clear a wake IRQ set while a driver wa=
+s bound
+> + * @dev: Device entry
+> + *
+> + * Called by the driver core after a driver is unbound or fails to probe=
+.
+> + * Wake IRQs set up without a driver, for example by the bus when the de=
+vice
+> + * is registered, stay in place.
+> + */
+> +void dev_pm_clear_driver_wake_irq(struct device *dev)
+> +{
+> +       struct wake_irq *wirq =3D dev->power.wakeirq;
+> +
+> +       if (wirq && (wirq->status & WAKE_IRQ_DRIVER_BOUND))
+> +               dev_pm_clear_wake_irq(dev);
+> +}
+> +
+>  static void devm_pm_clear_wake_irq(void *dev)
+>  {
+>         dev_pm_clear_wake_irq(dev);
+> @@ -209,7 +229,7 @@ static int __dev_pm_set_dedicated_wake_irq(struct dev=
+ice *dev, int irq, unsigned
+>         if (err)
+>                 goto err_free_irq;
+>
+> -       wirq->status =3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
+> +       wirq->status |=3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
+>
+>         return err;
+>
+> --
+> 2.43.0
+>
+>

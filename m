@@ -1,66 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.108.3.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221614;
-	b=Ax4eQ9GYvCEOvgwmNz7w4xNtEwZ7iWGJ/BetJL7SPl6bRnwZUl35Hcl29rJa0Uf+Bhqm
-	 HRTfF5wXzO7BKhriHGLA93oKj7E+X5WKK299EL/eaKZq/3rz9vC+L04efpV1mCJ8Wjazc
-	 bjWaMt8LQn2whFzIp6glk0c7C9eH/bgTo9FKTSQAIBkneqnGASiCaXntQ66I2YLZiU7z4
-	 VKbcgmV6pxa7M2Gl+cNfQ6d1LvB8WbgO6um+0rSBw8vrfWf2ybKTQzL42HwmY5yHf3cQY
-	 IQb1rBDrIGBBfBU5fh49LNzd8OE8nPa1/m6SqzEBqruhFvF1JLHAhbyr35/8Lc9fPGg==
+	t=1796224729;
+	b=Z7bZ8SxNBjokECfNsuVSSXN5z+pavMx+oRVE/GtTO3y5M/7KNxMjdKRA95cB2o2LPPIT
+	 D+fwPeEVAaERI43CdipO9CvRA9IitTa3WDaYCM8IZc+2DYAZvNl+wRIMUPERdABy7SPNC
+	 YmygQCUKFyR/n/RWN6p/wmtNfZOBRBryzTWzW+xhURoVl+zKBvb/m4zF52Afrsuujy+kt
+	 b5kqhtwVZgR1hRJBxz1mV4J61vO9WVWXNUvoL2EGDHD14FW8jAkdR9ItwzFnE+Pl9hqLv
+	 dnEi2erdFLNl8C4MBY+jOui+wy8bWB0ABWxhJ5lGoC8wLb3UcI2lMOZy+NJytiH74JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221614;
-	h=DMARC-Filter:DKIM-Signature:X-SMAIL-HELO:Received:X-Sender:
-	 X-SMAIL-MID:Received:Date:Received:From:Reply-To:To:Cc:Subject:
-	 X-Priority:Mime-Version:Message-ID:X-MessageID:X-SMAIL-UIID:X-Mailer:
-	 Content-Type:Content-Transfer-Encoding:Content-Disposition;
-	bh=b4GQ/NZbi+9ZPUhKwTKcO5JgNvJ7ZQAuEDt8fTCs10E=;
-	b=V7H82dTXnZ/DMIMbImeRwpXgyD67BwYAhaBF0X/rw8Dwp0HXmmv0mKZCPjgbBauYrI1b
-	 JoEZfbt44DHNYoMJS7nVemN1+g6LJQcJjjL+31BLp26BerwSzrsYKOgC+lbfD856IXiW2
-	 /axEWrM4aVyznVq6hEn3/q8NzyS5Ncr99oeLO5/BALRnuM8u5Qy/m74KLlrms9As/NFb7
-	 hAKI5v886LT7es8z3u3Aiiy5JBgMUaW9BBZMJ0IwadtS1BIBnGN4tH4VxnIiyL9IyC3aF
-	 JtvfKC/eOrWXrAhO4D3eL9v8WJ+Sekz1B8u15SWRG8Zc70UWCH27KgGM1MBXmu1mvVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224729;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=cggN8tudyiMpWp6rEu+/nARvv9t1cJCGpcejymUciAo=;
+	b=Z2WaEPyZxwZRX1pXcjZ7L3ZmPe6ouYYoexfsLfbaGTjcQFBPkgyvIywhyRCHtNju0oWZ
+	 O9UHb61+Fua/g30sP4JuXbMcOBWMOYmbeEntEGwdD7q1N6RRqvToEYVuc7w99zkQRIGct
+	 PljMzN723vZXWfeU2SzKsbgdbN8XwgcXqSVw4hdF7wn9lsFgFF+qiEJXITJH9pJKncW0F
+	 7Ts74ZSzVcYZLeAuE3YKLl9MQXLymXbMLVr1JVOyKyaUTBeUAe4uBnR1GE7UKRRWefFX2
+	 ypPGv5GpYYd2evZg3Gha94ghY3k22rTBeb0AfzIJJR6qYGb6NPlH8iAWk6TY/bemQkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sina.com;
-	spf=pass smtp.mailfrom=sina.com;
-	dkim=pass header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=IzkXSknu;
-	arc=none smtp.remote-ip=202.108.3.166
-Received: from mail3-166.sinamail.sina.com.cn (mail3-166.sinamail.sina.com.cn [202.108.3.166])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5158E606A31A
-	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 14:26:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5158E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sina.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sina.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JV6VAgro;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 490AB606A31A;
+	Wed,  2 Dec 2026 15:18:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490AB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=IzkXSknu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sina.com; s=201208; t=1796221612;
-	bh=b4GQ/NZbi+9ZPUhKwTKcO5JgNvJ7ZQAuEDt8fTCs10E=;
-	h=Date:From:Subject:Message-ID;
-	b=IzkXSknuhHUsuWSU8l+j7En5K14xw+MLGSJFcFnzBMOe4mkqZrXXLT5qE4EmO+duz
-	 vITzp9GPWXYhmpFEL5e7AO6Zz07Mo8gYOvj+zE/Wd1Ng5xnngnlbsjle1+Wp2Bbxtb
-	 jcXjRhfg97ITzK+fhqYwQlo/AkDC/wwdULI4F2jk=
-X-SMAIL-HELO: webmail.sinamail.sina.com.cn
-Received: from unknown (HELO webmail.sinamail.sina.com.cn)([10.54.31.76])
-	by sina.com (10.54.253.31) with SMTP
-	id 6B102AA200006437; Wed, 2 Dec 2026 22:26:42 +0800 (CST)
-X-Sender: wanderhf@sina.com
-Authentication-Results: sina.com;
-	 spf=none smtp.mailfrom=wanderhf@sina.com;
-	 dkim=none header.i=none;
-	 dmarc=none action=none header.from=wanderhf@sina.com
-X-SMAIL-MID: 9363836815911
-Received: by webmail.sinamail.sina.com.cn (Postfix, from userid 994)
-	id A672B26F1; Wed,  2 Dec 2026 22:26:42 +0800 (CST)
-Date: Wed, 02 Dec 2026 22:26:42 +0800
-Received: from wanderhf@sina.com ([223.104.80.76]) by m0.mail.sina.com.cn via HTTP;
- Wed, 02 Dec 2026 22:26:42 +0800
-From: wanderhf@sina.com
-Reply-To: wanderhf@sina.com
-To: "linux-input" <linux-input@vger.kernel.org>
-Cc: "dmitry.torokhov" <dmitry.torokhov@gmail.com>
-Subject: Synaptics touchpad with PNP ID TOS01f7 (Dynabook Portege X30L-G)
- also needs InterTouch
-X-Priority: 3
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JV6VAgro
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=cggN8tudyiMpWp6rEu+/nARvv9t1cJCGpc
+	ejymUciAo=; b=JV6VAgrozWgc2vnasNAfwVja6aSaW4oj48iDuvwxtxplnwL7Xw
+	RVBGxlUuAss2Jl7wEt7M1drGdpCyxc/m9KUckJkFTJPKNXHOIQ24jClJlIaWgiZg
+	aNHtWCFnzKjFTSZpr65iZ7tKK19q1p4wjfVL6FLC215g9Qmtro11yLeJs=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXkjbRNhBrBawdAQ--.1275S2;
+	Wed, 02 Dec 2026 23:18:41 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/7] Input: novatek-nvt-ts - add transport ops abstraction
+Date: Wed,  2 Dec 2026 23:18:41 +0800
+Message-ID: <20261202151841.700519-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <f85b712f-fd3d-4637-9734-459cc23a020f@kernel.org>
+References: <20261202091015.4003538-1-xiaqinghuan@mail.ustc.edu.cn> <f85b712f-fd3d-4637-9734-459cc23a020f@kernel.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,93 +66,45 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Message-ID: <6b102aa2a11487.02083514.69fddece@m0.mail.sina.com.cn>
-X-MessageID: abf2d932ab308a9099ef1029588c7de6_202612
-X-SMAIL-UIID: C09E850411237CAFD4790E28869811A0-20261202-222642-2
-X-Mailer: Sina WebMail 4.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAXkjbRNhBrBawdAQ--.1275S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Jw43ArWxAw4rtFWDGFy8Krg_yoWDurcE93
+	4DJa4fJ3Wqya109F48Xr4YkrWSga4UtrZrtFWDXw12kry8Grs5Za4qgrs3JF1fXrs8C3ZF
+	yF4Yva48ZF13WjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbVxYjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVW8JVWxJw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26F4UJVW0obIYCTnIWIevJa
+	73UjIFyTuYvjxU2-txDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKJcrgAQsi
 
-SGksDQogICAgICBJJ20gdmVyeSBzb3JyeSwgSSBmb3Jnb3QgdG8gc2VuZCBpdCBpbiBwbGFpbiB0
-ZXh0IGVhcmxpZXIsIHNvIEkgaGF2ZSB0byByZXNlbmQgaXQuICANCkFkZGl0aW9uYWxseSwgdGhp
-cyBhbmFseXNpcyB3YXMgY29uZHVjdGVkIGJ5IERlZXBzZWVrIGFuZCByZXBvcnRlZCBvbiB0aGlz
-IGlzc3VlIGJhc2VkIG9uIGhpcyBhZHZpY2UNCg0KU3VtbWFyeQ0KPT09PT09PQ0KDQpUaGUgU3lu
-YXB0aWNzIHRvdWNocGFkIGluIGEgRHluYWJvb2sgUG9ydGVnZSBYMzBMLUcgcmVwb3J0aW5nIHRo
-ZSBQTlAgSUQNCiJUT1MwMWY3IiBpcyBub3QgY292ZXJlZCBieSBzbWJ1c19wbnBfaWRzW10gaW4g
-ZHJpdmVycy9pbnB1dC9tb3VzZS8NCnN5bmFwdGljcy5jLiAgSXQgdGhlcmVmb3JlIHN0YXlzIGlu
-IFBTLzIgZmFsbGJhY2sgbW9kZSwgd2hlcmUgdGhlIHBhY2tldA0Kc3RyZWFtIGlzIGNvcnJ1cHQg
-YW5kIHRoZSB0b3VjaHBhZCBpcyBjb21wbGV0ZWx5IHVudXNhYmxlLiAgRm9yY2luZw0KcHNtb3Vz
-ZS5zeW5hcHRpY3NfaW50ZXJ0b3VjaD0xIG1ha2VzIGl0IHdvcmsgY29ycmVjdGx5Lg0KDQoiVE9T
-MDFmNiIgKHNhbWUgbWFjaGluZSBmYW1pbHkpIHdhcyBhZGRlZCBpbiA0N2Q3NjhiMzJlNjQgKCJJ
-bnB1dDoNCnN5bmFwdGljcyAtIGVuYWJsZSBJbnRlclRvdWNoIG9uIER5bmFib29rIFBvcnRlZ2Ug
-WDMwTC1HIikuICAiVE9TMDFmNyINCmxvb2tzIGxpa2UgYW5vdGhlciB2YXJpYW50IG9mIHRoZSBz
-YW1lIG1hY2hpbmUgYW5kIGFwcGVhcnMgdG8gbmVlZCB0aGUNCnNhbWUgdHJlYXRtZW50Lg0KDQpI
-YXJkd2FyZQ0KPT09PT09PT0NCg0KICBNYWNoaW5lICAgOiBkeW5hYm9vayBQT1JURUdFIFgzMEwt
-RyAoUFVaMjBRLTFLRjAxVCksIEJJT1MgNC41MCAwMi8xMy8yMDIzDQogIFRvdWNocGFkICA6IFN5
-bmFwdGljcywgQUNQSSBQTlAgSUQgVE9TMDFmNyAvIFBOUDBmMTMNCiAgICAgICAgICAgICAgbW9k
-ZWw6IDEsIGZ3OiA4LjE2LCBib2FyZCBpZDogMzI2NywgZncgaWQ6IDMxNTE1MzcNCiAgICAgICAg
-ICAgICAgUk1JIHByb2R1Y3Q6IFRNMzI2Ny0wMTANCiAgS2VybmVsICAgIDogNy4wLjAtNDQtZ2Vu
-ZXJpYyAoVWJ1bnR1IDI2LjA0KQ0KICBTZXNzaW9uICAgOiBHTk9NRSAvIFdheWxhbmQNCg0KT2Jz
-ZXJ2ZWQgYmVoYXZpb3VyIHdpdGggdGhlIGRlZmF1bHQgUFMvMiBmYWxsYmFjaw0KPT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KDQpUaGUgZGV2aWNlIGlz
-IGRldGVjdGVkIGFuZCBpdHMgY2FwYWJpbGl0aWVzIGFyZSByZWFkIGZpbmUsIGJ1dCB0aGUgZGF0
-YQ0KcGFja2V0cyBhcmUgY29ycnVwdDoNCg0KICBwc21vdXNlIHNlcmlvMjogc3luYXB0aWNzOiBx
-dWVyaWVkIG1heCBjb29yZGluYXRlczogeCBbLi41NjgwXSwgeSBbLi40NzYyXQ0KICBwc21vdXNl
-IHNlcmlvMjogc3luYXB0aWNzOiBxdWVyaWVkIG1pbiBjb29yZGluYXRlczogeCBbMTI2MC4uXSwg
-eSBbMTA5Mi4uXQ0KICBwc21vdXNlIHNlcmlvMjogc3luYXB0aWNzOiBZb3VyIHRvdWNocGFkIChQ
-TlA6IFRPUzAxZjcgUE5QMGYxMykgc2F5cyBpdA0KICAgIGNhbiBzdXBwb3J0IGEgZGlmZmVyZW50
-IGJ1cy4gSWYgaTJjLWhpZCBhbmQgaGlkLXJtaSBhcmUgbm90IHVzZWQsIHlvdQ0KICAgIG1pZ2h0
-IHdhbnQgdG8gdHJ5IHNldHRpbmcgcHNtb3VzZS5zeW5hcHRpY3NfaW50ZXJ0b3VjaCB0byAxIGFu
-ZCByZXBvcnQNCiAgICB0aGlzIHRvIGxpbnV4LWlucHV0QHZnZXIua2VybmVsLm9yZy4NCiAgcHNt
-b3VzZSBzZXJpbzI6IHN5bmFwdGljczogVG91Y2hwYWQgbW9kZWw6IDEsIGZ3OiA4LjE2LCBpZDog
-MHgxZTJiMSwNCiAgICBjYXBzOiAweGYwMGEyMy8weDg0MDMwMC8weDEyZTgwMC8weDQwMDAwMCwg
-Ym9hcmQgaWQ6IDMyNjcsIGZ3IGlkOiAzMTUxNTM3DQogIGlucHV0OiBTeW5QUy8yIFN5bmFwdGlj
-cyBUb3VjaFBhZCBhcyAvZGV2aWNlcy9wbGF0Zm9ybS9pODA0Mi9zZXJpbzIvaW5wdXQvaW5wdXQx
-MA0KDQogIHBzbW91c2Ugc2VyaW8yOiBUb3VjaFBhZCBhdCBpc2EwMDYwL3NlcmlvMi9pbnB1dDAg
-bG9zdCBzeW5jIGF0IGJ5dGUgMQ0KICBwc21vdXNlIHNlcmlvMjogVG91Y2hQYWQgYXQgaXNhMDA2
-MC9zZXJpbzIvaW5wdXQwIGxvc3Qgc3luYyBhdCBieXRlIDQNCiAgcHNtb3VzZSBzZXJpbzI6IGlz
-c3VpbmcgcmVjb25uZWN0IHJlcXVlc3QNCiAgcHNtb3VzZSBzZXJpbzI6IHJlc3luYyBmYWlsZWQs
-IGlzc3VpbmcgcmVjb25uZWN0IHJlcXVlc3QNCiAgcHNtb3VzZSBzZXJpbzI6IHN5bmFwdGljczog
-dXNpbmcgcmVsYXhlZCBwYWNrZXQgdmFsaWRhdGlvbg0KDQpUaGlzIHJlcGVhdHMgaW4gYnVyc3Rz
-IHdoZW5ldmVyIHRoZSB0b3VjaHBhZCBpcyB0b3VjaGVkLiAgT3ZlciBzZXZlbiBib290cw0KdGhl
-IGNvdW50ZXJzIHdlcmU6IDk1eCAibG9zdCBzeW5jIGF0IGJ5dGUgMSIsIDIzeCAibG9zdCBzeW5j
-IGF0IGJ5dGUgNCIsDQoyMXggImlzc3VpbmcgcmVjb25uZWN0IHJlcXVlc3QiLCAyeCAicmVzeW5j
-IGZhaWxlZCIuICBJdCBoYXBwZW5zIG9uIGJvdGgNCjYueC1lcmEgYW5kIDcuMC4wIGtlcm5lbHMs
-IHNvIGl0IGlzIG5vdCBhIHJlZ3Jlc3Npb24gZnJvbSBhIHNpbmdsZSByZWxlYXNlLg0KDQpsaWJp
-bnB1dCBldmVudHVhbGx5IHRocm93cyBhd2F5IHdoYXRldmVyIGdldHMgdGhyb3VnaCwgc28gdGhl
-IGN1cnNvciBuZXZlcg0KbW92ZXMgYXQgYWxsOg0KDQogIGxpYmlucHV0IGVycm9yOiBldmVudDcg
-LSBTeW5QUy8yIFN5bmFwdGljcyBUb3VjaFBhZDoNCiAgICBrZXJuZWwgYnVnOiBUb3VjaCBqdW1w
-IGRldGVjdGVkIGFuZCBkaXNjYXJkZWQuDQoNClJlc3VsdDogdGhlIHRvdWNocGFkIGlzIGNvbXBs
-ZXRlbHkgZGVhZCB0byB0aGUgdXNlciBpbiBQUy8yIG1vZGUuDQoNCldvcmthcm91bmQgLyBmaXgN
-Cj09PT09PT09PT09PT09PT0NCg0KICAjIG1vZHByb2JlIC1yIHBzbW91c2UNCiAgIyBtb2Rwcm9i
-ZSBwc21vdXNlIHN5bmFwdGljc19pbnRlcnRvdWNoPTENCg0KdGhlbjoNCg0KICBwc21vdXNlIHNl
-cmlvMjogc3luYXB0aWNzOiBUcnlpbmcgdG8gc2V0IHVwIFNNQnVzIGFjY2Vzcw0KICBybWk0X3Nt
-YnVzIDAtMDAyYzogcmVnaXN0ZXJpbmcgU01idXMtY29ubmVjdGVkIHNlbnNvcg0KICBybWk0X2Yw
-MSBybWk0LTAwLmZuMDE6IGZvdW5kIFJNSSBkZXZpY2UsIG1hbnVmYWN0dXJlcjogU3luYXB0aWNz
-LA0KICAgIHByb2R1Y3Q6IFRNMzI2Ny0wMTAsIGZ3IGlkOiAzMTUxNTM3DQogIGlucHV0OiBTeW5h
-cHRpY3MgVE0zMjY3LTAxMCBhcw0KICAgIC9kZXZpY2VzL3BjaTAwMDA6MDAvMDAwMDowMDoxZi40
-L2kyYy0wLzAtMDAyYy9ybWk0LTAwL2lucHV0L2lucHV0MjgNCg0KQWZ0ZXIgdGhlIHN3aXRjaCB0
-aGUgZGV2aWNlIHJlcG9ydHMgQnVzPTAwMWQgKEJVU19STUkpLCBQaHlzPXJtaTQtMDAvaW5wdXQw
-LA0KYW5kIHRoZXJlIGFyZSBubyBtb3JlICJsb3N0IHN5bmMiIG1lc3NhZ2VzIGFuZCBubyBsaWJp
-bnB1dCB3YXJuaW5ncy4NCmZuMDEvZm4xMS9mbjMwL2ZuMzQvZm41NC9mbjU1IGFyZSBhbGwgYm91
-bmQgYW5kIHRoZSB0b3VjaHBhZCB3b3Jrcw0KcGVyZmVjdGx5ICh0d28tZmluZ2VyIHNjcm9sbGlu
-ZywgdGFwLXRvLWNsaWNrLCBjbGlja3BhZCBidXR0b25zKS4NCg0KUmVxdWVzdA0KPT09PT09PQ0K
-DQpDb3VsZCAiVE9TMDFmNyIgYmUgYWRkZWQgdG8gc21idXNfcG5wX2lkc1tdIGFzIHdlbGw/ICBU
-aGUgY2hhbmdlIHdvdWxkIGJlDQp0aGUgc2FtZSBvbmUtbGluZXIgdGhhdCB3YXMgZG9uZSBmb3Ig
-VE9TMDFmNjoNCg0KICAtLS0gYS9kcml2ZXJzL2lucHV0L21vdXNlL3N5bmFwdGljcy5jDQogICsr
-KyBiL2RyaXZlcnMvaW5wdXQvbW91c2Uvc3luYXB0aWNzLmMNCiAgQEAgLTE5Niw2ICsxOTYsNyBA
-QCBzdGF0aWMgY29uc3QgY2hhciAqIGNvbnN0IHNtYnVzX3BucF9pZHNbXSA9IHsNCiAgICAgICAg
-ICAiVE9TMDFmNiIsIC8qIER5bmFib29rIFBvcnRlZ2UgWDMwTC1HICovDQogICsgICAgICAgIlRP
-UzAxZjciLCAvKiBEeW5hYm9vayBQb3J0ZWdlIFgzMEwtRyAqLw0KICAgICAgICAgICJUT1MwMjEz
-IiwgLyogRHluYWJvb2sgUG9ydGVnZSBYMzAtRCAqLw0KDQpJIGFtIHJlcG9ydGluZyB0aGlzIGFu
-b255bW91c2x5LCBzbyBJIGNhbm5vdCBwcm92aWRlIGEgU2lnbmVkLW9mZi1ieTogZm9yIGENCnBh
-dGNoLiAgSWYgYSBmb3JtYWwgcGF0Y2ggaXMgcmVxdWlyZWQsIEkgd291bGQgYmUgZ3JhdGVmdWwg
-aWYgc29tZW9uZSBjb3VsZA0KY2FycnkgaXQsIG9yIEkgYW0gaGFwcHkgdG8gYW5zd2VyIGFueSBm
-b2xsb3ctdXAgcXVlc3Rpb25zLg0KDQpUaGFua3MgZm9yIHlvdXIgd29yayBvbiB0aGUgaW5wdXQg
-c3Vic3lzdGVtLg0KDQotLQ0KUmVwb3J0ZXI6IGFub255bW91cw0KKGhvc3RuYW1lLCBtYWNoaW5l
-IHNlcmlhbCBudW1iZXIgYW5kIG90aGVyIGlkZW50aWZ5aW5nIGRldGFpbHMgb21pdHRlZCBvbg0K
-cHVycG9zZTsgdGhlIGhhcmR3YXJlIGFib3ZlIGlzIGlkZW50aWZpZWQgb25seSBieSBpdHMgcHVi
-bGljIG1vZGVsIG5hbWUp
+Prepared with an LLM assistant; I verified every claim below.
+
+You are right, five versions within one day was too fast; sorry
+(today alone v3/v4/v5 went out at 03:40Z/06:14Z/09:10Z per my Sent
+Items log).  I will stop the quick respins.  No v6 is queued; from
+here on a new version only goes out with a substantive change.
+
+DT side: I withdraw the two dt-bindings patches (4/7 and 6/7) and will
+not resubmit them on their own.  They are still listed as "new" in the
+DT queue (patchwork series 1229165, patches 15045554 and 15045556), so
+if an explicit state marker is needed, tell me how you want it and I
+will do that instead of another post.  Any bindings update will only
+reappear together with the next driver-side version.
+
+Before the next version I will, as local validation:
+  1. run the series against the actual NT36536 panel on my board
+     (probe, register access, and input events via evtest);
+  2. run dt_binding_check/dtbs_check on the bindings patches;
+and report both in the cover letter.  No timeline promised; the next
+post comes when both are done.
 

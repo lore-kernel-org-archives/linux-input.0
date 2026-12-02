@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245048;
-	b=P+YTtj3Q6hSV1llXw4ESB9BIQ6bEswX0w4e5E7GbHUrZwYAsr+b3WBBgSNP/n88/kpuA
-	 LQZ+kZhwOGF7hJMr9Npgxrqd4z0QVOVQUwl1GW1SHQaSOqvmsK9jAlPLQa0sYe4TN3CX1
-	 tqjMQFXStPLf3+EOQLUUXmleNTM/2UZxsfEmAcKpXWrpKt/K3wuCQIl9qo9ELX+Dq8pJZ
-	 j4PMW2PJ7btDZUYWoD8OOtwdcB/aOb2pGDqPemzk39xxKp4d5Ky7GAoHz0PbuiqhGPWxd
-	 Tjm3H217QtmT3mAjqqO8fYFgfzCJ1hM3ienaWc4QuSu/WQJXjjOB8Fw0eKTL4WtdBZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245048;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
-	b=DH6H2Ap3GTJRdpqlRK1PPxPQaCXHUR0epcFF6SPbdGT9kUAyye/ACN2ucXsaNHs2AzSH
-	 oBhb4xjwpQaIyL21Vt7X+WD8URPKeroQp7FNK6hJcwTHq1KOapQQ991cXmXB7bqs+3Adb
-	 cmihreJZjDAFCuEoiJJIYS3lRS1AYAMEw8hsYcNj3NRSwuxBwj/W9SOjXUveSv40GVcrS
-	 4PVp8RUhDZAXuVLmxlEIM+u4HqmXMwVoqYgKD1G1Qac/hcLVJ43NkDjjbzrAijXzVqZqP
-	 D88hp08cQLnXQdecQvZVv7PI+K18DyRpmLmWLNXccCXamJHsYwneQBTFeWVhKP1ZIAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hof/nqFm";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796246611;
+	b=szvyw72KlO74WmDGzZaabj2NJLON+CKmwF8V3R7KHRqZAex9ha4QyPACNqOJzSc39Rtf
+	 k+hf3vQMkeEo3P0GnbSVdbnHaTNAE0I9fkOb+RmvuwAxhJPJlEiZ6Ep7xmQU63Vrxd1Pg
+	 0NS/yKa87NDJPaS7kmijg2YZlkG+v54Nu5C7FsjVCxDA1w9UtXLv/mt+MxoiMDl3LNTiQ
+	 bFBTo6gVQ3Gr+LwetukVadrz2cYkE6Ba3/jUdirtY+4vVyUx/tlsfK//xBF5SZ+NwB5bT
+	 NMa8zD1m/wbsegrARXmoiVZq/WmKS1CWvtZk4JFNbAJ3jvQW7xOc0CCKaZoldiLphow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246611;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
+	b=t3ziI6z6KH1yZbDNSljBR5qoV9okn3athjpV3lFvUY9ZsadLAdX3oc7y74gyBZD4qKuy
+	 dmRCW1VADshcuvgkS+wpP1815K0ax1YPwYbT/U5MJRe42RDCU0vedhAqyYYbL8Eg488o5
+	 hNlj5reWByIKgomo3JpQz4Dcsru9LV8lfODPGYxpKG8r89H90D1SQVp9ivwAUlY3Tr3Yt
+	 RQG9YTg+t1inF6kolyFjE+j02GBekipsCZpbC0QcwYOySVcDLcE9yuk/o/BqLOr1dsCy4
+	 x8m3uGR/smdl51w0UM8lNeSym0XM9LrOv2oOorjYbYxkik4bT8yGsol0IpnMyEvLIMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuVKWDec;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38900606A335
-	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C49606A335;
+	Wed,  2 Dec 2026 21:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hof/nqFm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EADD1F00930
-	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuVKWDec
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796246611;
+	b=og8VC/T0QojyMBq+F+XvfSyM2q3qTApHIjNENi0T2ie6pUXYm/0hCrU65uICP99VKhPv
+	 JdB2msmDX1KWTdgfTKZyhIemF7l/kgE09vbzbsWl48n2G+rvDOSK8mTx+WWJkuRfOZO9c
+	 hNn/nqz96/PsFLZJLJhVSGUnSV/mqH6L6kvI+oIvY1eDZ3xvvQPs4iMuEBtsDQ/5v7GpD
+	 w++tTvSVFWyTT7mr2+z9PCY19BJMT2wcScLN91a8GEdco31ZD4gReX/ptUQRDjO3tq3l8
+	 KuEs3G/zg/0Piy0nUpS62p6GawCWCopXs/I1MfIeqYhLJRR5qMew+mspgN5YiHwvTTw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796246611;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
+	b=Wr/O/KW9OGynxum2Usdal9MhFE+7wxUt3e2kNvA9mipPQTheIQ3PKPyOT8GK+1ed+9mF
+	 kkDZgcsftxCUTYiu8L0zoh/AUq2JpcOiscjfwxaRPP+sQLzIBezPsXwU+sUOP+uD1jC6y
+	 vxRBRJGXvOhyPirEEzV0GlAmf7INkpv+WZoEvrW3cGgb5+ubepAskSkjAne0LWiiH37Bq
+	 97C00z5GrAP7hM9Lx2TjwAxgLER5c6Re4v757BqKR+qcCudJQHchLsPZttKpAG3epj1JS
+	 YaBl3ZzpPjjBqvqrD2Aw4lKyjzETnqR2Qp45cvOg7x6EiwKQnYWWS9KJU+ze9GJ9B3A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 090891F0089F;
+	Wed,  2 Dec 2026 21:23:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245047;
-	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Hof/nqFmFjY2la4LTUd+TbGovSXkrhVfUVHqq28IQyh8IQZS0+v8Fm01VNSv92Txd
-	 esSrapTpBqxhIDa8rXIOdwuq1StnO81AW6bDxzAJ6H+lwiX2m01NPYkq2LwrH7lydZ
-	 mF58vUNx0S3joSZHY4a8dhiku+bGwayxwNBgT8djMmrjTr6BPcvbhwnxwIsgKg19ML
-	 l7ewMlLro6tP6+7ysM2QOwAroliqyfM7i5XwlcQXqxjfoERjihrvsXERwfnwyU4T2X
-	 BfG84E5xK6CE45uWHWRhUUMVcFSNWKbRxp3edRlERCnU/9QAnB8DfzznM0GmXnhPDk
-	 JwLH34HU6RIZg==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c10dc41270so14014981e87.2
-        for <linux-input@vger.kernel.org>; Wed, 02 Dec 2026 12:57:27 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEFcFv5yobnuskq6/pN8gNvtVs3jYgygLGxpn7HJ4czgfatPPuai8z96iw8QYtMoT0owx1mie/OGdhhQQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9GYvCewoobbEykNdVuLeC6/cU0wHMaAbdovrtPiS1ufe3kfdY6
-	Ek/8tWpNOaFvFK+tM6VIM9UryqMO3XcM0X2qeyBIFk6oPU09exadhmFmIxnqhyZaxsO55IgTQgN
-	7z18dTfIJ4yAgjpfwX9qcNYzYDZWjbf0=
-X-Received: by 2002:a05:6512:1189:b0:5c0:465:3fb2 with SMTP id
- 2adb3069b0e04-5c1bc691013mr11138019e87.3.1796245045562; Wed, 02 Dec 2026
- 12:57:25 -0800 (PST)
+	s=k20260515; t=1796246611;
+	bh=aK1BZl0TPBmu99OgE1F8CajRtQYFJTib9f0LIOJtB70=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LuVKWDec+8TO/IXi50FriRhB6Ex2HFnCCdyjPRbgbPtjNDSJp3t7gRdFGYv2T2nDT
+	 iGaPny+KJ5uVj4pqS9XnUX4msp5/AnD6Kkg38VgNDBrZpYs1EFb14ATNxerXR0VK0p
+	 u1QWj7n328qEDWl60FYmbaZU2KNmVe9D8U6kvX1Wbzpx8aErIn9Lk7kreGN4BvDbVE
+	 4YS86gdVJv15bgHybfhf+oAA4J4sPwf5m4aVOSYdwhYCvDO9K74YQ+zqoi/kNv16Eh
+	 WtvU8GWz3yEy9s9hJij0q4SZ91g6P+e9EnUOW0m1n6oRvcx24bemnfQCuuiQU2r1f9
+	 i0y0eVBkq2Dqw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A90B4F665;
+	Wed,  2 Dec 2026 21:23:19 +0000 (UTC)
+From: Yassine Ouamer via B4 Relay <devnull+yassine.ouamer.proton.me@kernel.org>
+Date: Wed, 02 Dec 2026 22:22:28 +0100
+Subject: [PATCH 1/4] HID: bpf: don't allocate an empty device event buffer
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,186 +82,94 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <8497d7101dc7524be91edbaa5a9face5@gmail.com> <20261128232509.3175087-1-ragaprasanth@gmail.com>
-In-Reply-To: <20261128232509.3175087-1-ragaprasanth@gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 21:57:13 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
-X-Gm-Features: Aa3M54rktqxJPK21gtFVcBkechLX8jl6JEGKVbAVAWURQqlgs4s2b55qR9Pk-_Y
-Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
-Subject: Re: [PATCH] PM: wakeirq: Clear driver wake IRQs on unbind
-To: Prasanth R <ragaprasanth@gmail.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Hans de Goede <hansg@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Support Opensource <support.opensource@diasemi.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Frank Li <Frank.Li@nxp.com>, Marco Felsch <m.felsch@pengutronix.de>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-hid-bpf-event-buffer-v1-1-53e3b6ce8336@proton.me>
+References: <20261202-hid-bpf-event-buffer-v1-0-53e3b6ce8336@proton.me>
+In-Reply-To: <20261202-hid-bpf-event-buffer-v1-0-53e3b6ce8336@proton.me>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Yassine Ouamer <yassine.ouamer@proton.me>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796246553; l=2662;
+ i=yassine.ouamer@proton.me; s=20261202; h=from:subject:message-id;
+ bh=2LA3Hed/OqXgXRR0pnvSAHT9Wv44SV+rWO0SseNBSdk=;
+ b=fK1nqeCDGdBDBzmJ+2jc5dpZNjCMAuj2+4bW1wCGEJIMxBFry208+RMx+HU4aoln3SvH4RlY2
+ mcfHe7/jJtwA79n0S2NKT2yPtX1RzcAtnbuGHLwF7GNeMxFcEvVoxEW
+X-Developer-Key: i=yassine.ouamer@proton.me; a=ed25519;
+ pk=gkJ91ZESe2vybH06g6rhwkRKLj/Uh2p1mvCXczI4azU=
+X-Endpoint-Received: by B4 Relay for yassine.ouamer@proton.me/20261202 with
+ auth_id=1727
+X-Original-From: Yassine Ouamer <yassine.ouamer@proton.me>
+Reply-To: yassine.ouamer@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 12:25=E2=80=AFAM Prasanth R <ragaprasanth@gmail.com=
-> wrote:
->
-> A wake IRQ set up by a driver with dev_pm_set_wake_irq() or
-> dev_pm_set_dedicated_wake_irq() stays attached to the device after the
-> driver is unbound, unless the driver or its bus clears it. Many drivers
-> don't, and unlike the I2C core, the platform and SPI buses don't either.
-> When the driver is bound again, dev_pm_set_wake_irq() warns "wake irq
-> already initialized" and returns -EEXIST. The same happens when probe
-> fails after setting the wake IRQ, for example with -EPROBE_DEFER.
->
-> Mark a wake IRQ that is set while a driver is bound, and clear it in
-> device_unbind_cleanup(), which runs on unbind and after a failed probe.
-> Wake IRQs set up without a driver, like the PCI WAKE# IRQ set when the
-> device is registered, stay in place.
->
-> Drivers and buses that already clear the wake IRQ, directly or with
-> devm_pm_set_wake_irq(), are not affected: it is gone by then.
->
-> Tested on an i.MX6Q SABRE-SD: the snvs RTC and power key drivers can be
-> unbound and bound again through sysfs without changes to the drivers.
->
-> Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> Link: https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo=
-.co.jp
-> Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+From: Yassine Ouamer <yassine.ouamer@proton.me>
 
-Applied a 7.5 material with one non-essential change below.
+A device whose own report descriptor the HID core refuses (for instance
+one with a report size over 256 bits) has no reports until a HID-BPF
+report descriptor fixup is attached and the device is probed again. If
+the struct_ops carrying the fixup also has a hid_device_event hook,
+hid_bpf_allocate_event_data() runs when it is attached, before that
+probe, finds no report, and kzalloc(0) returns ZERO_SIZE_PTR. When the
+probe then connects the device, hid_bpf_connect_device() sees a
+non-NULL device_data, takes it as already allocated and keeps it, so
+the first input report is copied to ZERO_SIZE_PTR:
 
-> ---
-> Dmitry suggested doing this in the driver core instead of in each
-> driver [1].
->
-> - It fixes rebinding of the platform and SPI drivers in [1], for
->   example rtc-snvs and snvs_pwrkey, which I tested.
-> - Only wake IRQs set while a driver is bound are cleared. The PCI
->   WAKE# IRQ, set in pci_device_add(), is kept.
-> - I checked all 64 callers of the wake IRQ setters. None sets a wake
->   IRQ on another device that has its own driver.
-> - Wakeup sources from device_init_wakeup() are not changed. Drivers
->   that check its return value, like rtc-atcrtc100, still need
->   devm_device_init_wakeup() to bind again.
->
-> I'm holding v2 of [1] until this is decided.
->
-> [1] https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo.c=
-o.jp
->
-> I used an AI assistant (Claude) to find this and write the change.
->
->  drivers/base/dd.c            |  1 +
->  drivers/base/power/power.h   |  3 +++
->  drivers/base/power/wakeirq.c | 22 +++++++++++++++++++++-
->  3 files changed, 25 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-> index 521232519..06ebe7ee8 100644
-> --- a/drivers/base/dd.c
-> +++ b/drivers/base/dd.c
-> @@ -596,6 +596,7 @@ static void device_unbind_cleanup(struct device *dev)
->         if (dev->driver->p_cb.post_unbind_rust)
->                 dev->driver->p_cb.post_unbind_rust(dev);
->         devres_release_all(dev);
-> +       dev_pm_clear_driver_wake_irq(dev);
->         arch_teardown_dma_ops(dev);
->         kfree(dev->dma_range_map);
->         dev->dma_range_map =3D NULL;
-> diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
-> index 8823aceea..e8b7611ec 100644
-> --- a/drivers/base/power/power.h
-> +++ b/drivers/base/power/power.h
-> @@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
->                                          WAKE_IRQ_DEDICATED_MANAGED | \
->                                          WAKE_IRQ_DEDICATED_REVERSE)
->  #define WAKE_IRQ_DEDICATED_ENABLED     BIT(3)
-> +#define WAKE_IRQ_DRIVER_BOUND          BIT(4)
+  BUG: kernel NULL pointer dereference, address: 0000000000000010
+  #PF: supervisor write access in kernel mode
+  RIP: 0010:memcpy_orig+0xcd/0x140
+  Call Trace:
+   dispatch_hid_bpf_device_event
+   __hid_input_report
+   hid_safe_input_report
+   uhid_char_write
 
-I've renamed this new flag to WAKE_IRQ_CLEAR_ON_UNBIND.
+Seen with the Apple Siri Remote (4th generation, 004C:0316) over
+Bluetooth LE, whose report descriptor declares a single 1664-bit
+report, and a HID-BPF program replacing it: the machine had to be
+rebooted, bluetoothd being stuck in D state.
 
-Thanks!
+Allocate nothing while the device has no reports: device_data stays
+NULL, which dispatch_hid_bpf_device_event() already takes as no buffer
+yet, and hid_bpf_connect_device() allocates it once the fixed report
+descriptor has been parsed.
 
->
->  struct wake_irq {
->         struct device *dev;
-> @@ -44,6 +45,7 @@ extern void dev_pm_enable_wake_irq_check(struct device =
-*dev,
->                                          bool can_change_status);
->  extern void dev_pm_disable_wake_irq_check(struct device *dev, bool cond_=
-disable);
->  extern void dev_pm_enable_wake_irq_complete(struct device *dev);
-> +void dev_pm_clear_driver_wake_irq(struct device *dev);
->
->  #ifdef CONFIG_PM_SLEEP
->
-> @@ -90,6 +92,7 @@ static inline void pm_runtime_early_init(struct device =
-*dev)
->  static inline void pm_runtime_init(struct device *dev) {}
->  static inline void pm_runtime_reinit(struct device *dev) {}
->  static inline void pm_runtime_remove(struct device *dev) {}
-> +static inline void dev_pm_clear_driver_wake_irq(struct device *dev) {}
->
->  static inline int dpm_sysfs_add(struct device *dev) { return 0; }
->  static inline void dpm_sysfs_remove(struct device *dev) {}
-> diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
-> index ad23f0fa5..6280c007c 100644
-> --- a/drivers/base/power/wakeirq.c
-> +++ b/drivers/base/power/wakeirq.c
-> @@ -30,6 +30,10 @@ static int dev_pm_attach_wake_irq(struct device *dev, =
-struct wake_irq *wirq)
->                 return -EEXIST;
->         }
->
-> +       /* The driver core clears this wake IRQ when the driver goes away=
- */
-> +       if (dev->driver)
-> +               wirq->status |=3D WAKE_IRQ_DRIVER_BOUND;
-> +
->         dev->power.wakeirq =3D wirq;
->         device_wakeup_attach_irq(dev, wirq);
->
-> @@ -106,6 +110,22 @@ void dev_pm_clear_wake_irq(struct device *dev)
->  }
->  EXPORT_SYMBOL_GPL(dev_pm_clear_wake_irq);
->
-> +/**
-> + * dev_pm_clear_driver_wake_irq - Clear a wake IRQ set while a driver wa=
-s bound
-> + * @dev: Device entry
-> + *
-> + * Called by the driver core after a driver is unbound or fails to probe=
-.
-> + * Wake IRQs set up without a driver, for example by the bus when the de=
-vice
-> + * is registered, stay in place.
-> + */
-> +void dev_pm_clear_driver_wake_irq(struct device *dev)
-> +{
-> +       struct wake_irq *wirq =3D dev->power.wakeirq;
-> +
-> +       if (wirq && (wirq->status & WAKE_IRQ_DRIVER_BOUND))
-> +               dev_pm_clear_wake_irq(dev);
-> +}
-> +
->  static void devm_pm_clear_wake_irq(void *dev)
->  {
->         dev_pm_clear_wake_irq(dev);
-> @@ -209,7 +229,7 @@ static int __dev_pm_set_dedicated_wake_irq(struct dev=
-ice *dev, int irq, unsigned
->         if (err)
->                 goto err_free_irq;
->
-> -       wirq->status =3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
-> +       wirq->status |=3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
->
->         return err;
->
-> --
-> 2.43.0
->
->
+The bug was found while writing a HID-BPF program for that device; the
+analysis, this change and its commit message were written with an AI
+coding assistant (Claude, by Anthropic).
+
+Fixes: 658ee5a64fcf ("HID: bpf: allocate data memory for device_event BPF programs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
+---
+ drivers/hid/bpf/hid_bpf_dispatch.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/hid/bpf/hid_bpf_dispatch.c b/drivers/hid/bpf/hid_bpf_dispatch.c
+index 6b467c74601c..714014560fb8 100644
+--- a/drivers/hid/bpf/hid_bpf_dispatch.c
++++ b/drivers/hid/bpf/hid_bpf_dispatch.c
+@@ -243,6 +243,15 @@ static int __hid_bpf_allocate_data(struct hid_device *hdev, u8 **data, u32 *size
+ 		}
+ 	}
+ 
++	/*
++	 * A device whose own report descriptor was refused has no reports
++	 * until a report descriptor fixup makes them and the device is probed
++	 * again: nothing to allocate before, hid_bpf_connect_device() does it
++	 * then. kzalloc(0) would give ZERO_SIZE_PTR, which looks allocated.
++	 */
++	if (!max_report_len)
++		return 0;
++
+ 	/*
+ 	 * Give us a little bit of extra space and some predictability in the
+ 	 * buffer length we create. This way, we can tell users that they can
+
+-- 
+2.53.0
+
+

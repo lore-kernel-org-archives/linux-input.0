@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231067;
-	b=U5sun7TCiWyE8KdELWPM5pr+fr2X6+3xpi5eIbxUxqVYgZCzt8/Um6z+4ID6q9cEpvGh
-	 CeRwXriMPnV6pOkeQRexlZmtxWKzpo8oQq887r1ECeECA9C+d92kElK5MTc/Ibv1ZaUz1
-	 InlY+zgNUTktMHfWbzME+P2zMnEnO4bttfFu3wRlA1vIiwjHw7kXxVk0DdHSzvp6DopVD
-	 ueUXoi+AACS1GEdILoS8n5fucj0LBHgjIiV6G7jp410OCC69bxN9g7C5PhBkRds3r2N9X
-	 P/ca3PhNZTMfVJEe113wu33S8lIWTNUe4JNz+MX+K530yV5PTJR+YYTsuY3+1BYwNdg==
+	t=1796235316;
+	b=4CfGlAEWuXmRALdc1ElPfjJacWmmt+A3KCtb5hfLK1HZH3bCRN2v71PZ6VLZ87XOFcjU
+	 DYrvTzluhuDSE/AMmsSZYtm/enYkRtHXipu/13wwokS+WRUk74toKCHY9Mv6mNFCfoYSf
+	 yfAqtz0A3FrhGGKadtOSB368UT0MXMzZmOt+U0DWhELeCq9/TTR4GgTxhcEjUrV7BpUBu
+	 voulX0jG8qmVM7N2z0EMTTB/lPlCGlJD8HEIuVquymY/9r4+2Si23rf4FSSPB4p6l2LwO
+	 x3/5pX2SQIuj1no/LuwzZajb7K+34xyyRGzXnO+81CBwrei1USFgf6BjXoBBBcYJkqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231067;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=/Yk3W0nIlwzMoD1kx+82gd65aWS5AksaqyIPDzCEpIo=;
-	b=a4K/XH4uoqbf02fX7e1GlWTK6NGcquXzLdFJ1fgFdujVP9sjIwsTWkLDitX7XnEE3X4n
-	 uAzrBAAm0/9uh8I9Z4ic1wZiugGyDWLK/3hmwZw4bdAVYqEi+qHL0RH5cUC6/Fcn/7xIe
-	 lyJsgWq4lM8uGFx2RWpJ/ehsxk1NLjthaoNZJ7AaS1Rz+LWxo6tmiJc79HDca+xq2DWoa
-	 xMoVNJrViQE9TnTC2IIdyr52H2Eze6+2BtiSUNn5XcW+gc28aEI4yHQZwC1kVY6fn8JSV
-	 NO+hdHAK8Yx0khoyXIqLAESBXOaxH+FZgM82caJ0bPQ6F+BNf1w/K3iHJDrs1ue7BVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235316;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:X-Rspamd-Queue-Id;
+	bh=0HxPc4txRqAW7j02YcSvtUob5wxlh7iSVSy9U79w3CY=;
+	b=EsPsVKe7DEg9HbQWkUZAKHs0GVa+DZMjJezkI+A9IIoo7c4Abd2YCIs5tCYKXOTROoN0
+	 v0VbVovKypcCub9IMBXPbfI4DWJrJawcS50mvw0H62v95H8//U3+WqofdsbeDs5gL9h3/
+	 eI1QIUbVNLfvnX+bytdUZaUkDVLJTYY5xp0uJ6w4YIXBKI9w/dRuwQgS9XKQf0yJiiz6S
+	 mPoqyruGegXEmIMKyi5EdzrkqmTk+1m0h0bzcbXA590KTrJon9VC/e0OxDLix2Idm6kLB
+	 gvOxBoxDXEDOEeGxOEzs8EILpTL1Mb2IY6pgJH0wP9aORe4OCnPWus3L8t8a5MiuRIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RtEKKFTu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=timmermann.space;
+	spf=pass smtp.mailfrom=timmermann.space;
+	dkim=pass header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=dVf8BusV;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC570606A323;
-	Wed,  2 Dec 2026 17:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6852606A32F;
+	Wed,  2 Dec 2026 18:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6852606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=timmermann.space
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timmermann.space
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RtEKKFTu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3941F0089F;
-	Wed,  2 Dec 2026 17:04:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796231066;
-	bh=/Yk3W0nIlwzMoD1kx+82gd65aWS5AksaqyIPDzCEpIo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RtEKKFTuFVbQQzh8Be9Pl7GOt3F+MUKSs9iGFYkJbbF2dOp/U+qvZGEJybI6ABhjX
-	 EPUrkixS2LzaJU2Kk0qG5jSVLus2w7M+HgLkZ77gg00xNdJfOSDE8PIxlSH4vwjRzX
-	 ZgjSLvhqevNbNXQyonsw2k4GRASIkIFaWcs9wXUTtkE5uZuxw6p/ro6gtnZN8arcsM
-	 KJKixiAASwQXx5/IB5toKWsQy1BiVi1HbMfPaXpd4XvOM2fQ13VvoEYP1ZeM0Lc19z
-	 SuKrJmvVCnyK66My1BFMFUr9qfxwjberAWHcMDd3qmv3I2SjS+Q6fpp+OStmg7gTeB
-	 Y5mNnngjOcJ7A==
-Message-ID: <sashiko-outbox-246285@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/2] Input: add OnePlus/OPPO Pad pogo-pin keyboard
- serdev driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: wyibo6109@gmail.com, linux-input@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261202164457.1577424-3-wyibo6109@gmail.com>
-References: <20261202164457.1577424-1-wyibo6109@gmail.com>
- <20261202164457.1577424-3-wyibo6109@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:04:25 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=dVf8BusV
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jfmBc3DBpzKqc1;
+	Wed, 02 Dec 2026 19:15:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timmermann.space;
+	s=MBO0001; t=1796235304;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=0HxPc4txRqAW7j02YcSvtUob5wxlh7iSVSy9U79w3CY=;
+	b=dVf8BusVsLKqzYVEa/j2miV6MpiQzlgjdi+hzcQzEfKjLjMmMn8rycopM5BbAyn2Ud3twA
+	27V0BEHx33olYhtk8g5UIl6hGcv/lZl4V6d5+UUSjS5ZyW/TGnb89ObIjD2wh2lcsaAzP2
+	3cAzI64V6QLPXXRLMYeWgPQVAHuG0JsHQ7vyB76JQ6nBtfPw88tgk2tQBGtgR6m+RweZ84
+	A8rOPMDMr5Emus2ooreq8tX4BtNYJllhmJgGX8oFQenKcV7ckyWyYL86IeUWgaxEMn6tOp
+	2wY9vxUiQGb5KbqOEo762RCvXbV5XM0mNtbhbW6EagOWHAEE9K0W5nXzO2rpKw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of lukas@timmermann.space designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=lukas@timmermann.space
+Message-ID: <65f2dbe8-b582-4e84-bced-7fe02bb56938@timmermann.space>
+Date: Wed, 2 Dec 2026 19:15:02 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,667 +63,275 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/7] Input: s6sy761 - split into core and I2C modules
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Lukas Timmermann <foss@timmermann.space>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Tudor Ambarus <tudor.ambarus@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, linux-input@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+ <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
+ <awz3XATT4k0l4T0Z@google.com>
+ <ff91db46fb6a98d3f600f1e7553d544416318554.camel@linaro.org>
+Content-Language: en-US, de-DE
+From: Lukas Timmermann <lukas@timmermann.space>
+Autocrypt: addr=lukas@timmermann.space; keydata=
+ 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
+In-Reply-To: <ff91db46fb6a98d3f600f1e7553d544416318554.camel@linaro.org>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------RL0z7beyPpf2BwCx0UY3xuN1"
+X-Rspamd-Queue-Id: 4jfmBc3DBpzKqc1
 
-Thank you for your contribution! Sashiko AI review found 15 potential
-issues to consider:
-- [High] Input: oneplus-pogo-kbd: wake_irq left enabled in
-  pogo_detect_work()
-- [High] Input: oneplus-pogo-kbd: unsynchronized wake_irq_enabled in
-  pogo_remove()
-- [High] Input: oneplus-pogo-kbd: always-on power fails in
-  pogo_detect_work()
-- [Medium] Input: oneplus-pogo-kbd: missing ABS_MT_TOOL_TYPE in
-  pogo_register_inputs()
-- [Medium] Input: oneplus-pogo-kbd: unbalanced regulator_disable() in
-  pogo_power_off()
-- [Medium] Input: oneplus-pogo-kbd: battery frames hijack replies in
-  pogo_handle_frame()
-- [Medium] Input: oneplus-pogo-kbd: lockless response race in
-  pogo_xfer()
-- [Medium] Input: oneplus-pogo-kbd: unlocked state updates in
-  pogo_handle_sync()
-- [Medium] Input: oneplus-pogo-kbd: stuck keys and touches on replug in
-  pogo_plug_work()
-- [Medium] Input: oneplus-pogo-kbd: unrecoverable plug_work error and
-  sync fallthrough
-- [Medium] Input: oneplus-pogo-kbd: work cancellation race in
-  pogo_remove() and probe
-- [Medium] Input: oneplus-pogo-kbd: unsynchronized UART TX across
-  power-off and remove
-- [Low] Input: oneplus-pogo-kbd: Kconfig selects non-existent INPUT_MT
-  symbol
-- [Low] Input: oneplus-pogo-kbd: unhandled GPIO error in
-  pogo_detect_work()
-- [Low] Input: oneplus-pogo-kbd: 2-byte truncation of max-length replies
-  in resp
---
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------RL0z7beyPpf2BwCx0UY3xuN1
+Content-Type: multipart/mixed; boundary="------------IVJyDSQIX1W0kobFH0T4195l";
+ protected-headers="v1"; hp="clear"
+Message-ID: <65f2dbe8-b582-4e84-bced-7fe02bb56938@timmermann.space>
+Date: Wed, 2 Dec 2026 19:15:02 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/7] Input: s6sy761 - split into core and I2C modules
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Lukas Timmermann <foss@timmermann.space>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Tudor Ambarus <tudor.ambarus@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>, linux-input@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+ <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
+ <awz3XATT4k0l4T0Z@google.com>
+ <ff91db46fb6a98d3f600f1e7553d544416318554.camel@linaro.org>
+Content-Language: en-US, de-DE
+From: Lukas Timmermann <lukas@timmermann.space>
+Autocrypt: addr=lukas@timmermann.space; keydata=
+ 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
+In-Reply-To: <ff91db46fb6a98d3f600f1e7553d544416318554.camel@linaro.org>
 
-commit 611ce95078d79beb5bc1fcb1313e1abec7174a8c
-Author: Yibo Wang <wyibo6109@gmail.com>
+--------------IVJyDSQIX1W0kobFH0T4195l
+Content-Type: multipart/mixed; boundary="------------UJaIq0RlsNN9lrWpcd42J0da"
 
-Input: add OnePlus/OPPO Pad pogo-pin keyboard serdev driver
+--------------UJaIq0RlsNN9lrWpcd42J0da
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-This commit adds a serdev input and LED backlight driver for the magnetic
-pogo-pin keyboard and touchpad used on OnePlus and OPPO Pad tablets.
+SGkgQW5kcsOpLA0KDQp0aGFuayB5b3UgZm9yIHRoZSBraW5kIHdvcmRzLiBJIGxvdmUgdG8g
+aGVscCBvdXQgaWYgcG9zc2libGUuDQoNCkFtIDMwLjExLjI2IHVtIDEwOjU3IHNjaHJpZWIg
+QW5kcsOpIERyYXN6aWs6DQoNCj4+IFdvdWxkIHRoZSBkcml2ZXIgYmVuZWZpdCBmcm9tIHVz
+aW5nIHJlZ21hcCBpbnN0ZWFkIG9mDQo+PiBoYW5kLXJvbGxlZCB0cmFuc3BvcnQgYWNjZXNz
+b3JzPw0KPiANCj4gRm9yIGFuIGV4YW1wbGUgKHRoZXJlIGFyZSBvdGhlcnMgb2YgY291cnNl
+KSwgY29tbWl0cyA1MzM4NzA5MDg5YjcgNjgwZWY1NzkxNWRiDQo+IGRpZCBhIHNpbWlsYXIg
+c3BsaXQgaW50byB0cmFuc3BvcnQgYW5kIGNvbW1vbiBjb2RlLg0KDQpJIGxvb2tlZCBhdCBi
+b3RoIG9mIHlvdXIgY29tbWl0cy4NCg0KQXQgZmlyc3QsIEkgdHJpZWQgdG8gZG8gdGhpcyBw
+YXRjaCB3aXRoIHJlZ21hcCBhcyBJIHRob3VnaHQgaXQgd291bGQgYmUgDQpjbGVhbmVyLiBC
+dXQgdGhlIHRvdWNoc2NyZWVuIGlzbid0IHJlYWxseSByZWdpc3RlciBiYXNlZCBidXQgd29y
+a3Mgb24gDQpzaW5nbGUgY29tbWFuZHMuIEFzIGZhciBhcyBJIHVuZGVyc3Rvb2QgaXQsIHJl
+Z21hcCBoYXMgZmVhdHVyZXMgbGlrZSANCmNhY2hpbmcsIGJpdHdpc2Ugb3BlcmF0aW9ucyBh
+bmQgaGFuZGxlcyBJUlFzIGluIGNvbmp1bmN0aW9uIHdpdGggDQpyZWdpc3RlcnMuIFNvIG9u
+IHNlY29uZCB0aG91Z2h0IEkga2VwdCB0aGUgdHJhbnNwb3J0IGNvZGUgYW5kIGp1c3QgZGlk
+IA0KdGhlIHNwbGl0Lg0KDQpCdXQgSSBoYXZlIHRvIHNheSBJJ20gc3RpbGwgbGVhcm5pbmcg
+d2hlbiBpdCBjb21lcyB0byBrZXJuZWwgDQpkZXZlbG9wbWVudCwgc28gYW55IGFkdmljZSBp
+cyBhbHdheXMgd2VsY29tZS4gOi0pDQoNCkdyZWV0aW5ncw0KTHVrYXMNCg0KPiANCj4gQ2hl
+ZXJzLA0KPiBBbmRyZScNCg0K
+--------------UJaIq0RlsNN9lrWpcd42J0da
+Content-Type: application/pgp-keys; name="OpenPGP_0xAB171A08F05A61B1.asc"
+Content-Disposition: attachment; filename="OpenPGP_0xAB171A08F05A61B1.asc"
+Content-Description: OpenPGP public key
+Content-Transfer-Encoding: quoted-printable
 
-> diff --git a/drivers/input/keyboard/Kconfig b/drivers/input/keyboard/Kcon=
-fig
-> index 07790614e27fc..3cf1928f85057 100644
-> --- a/drivers/input/keyboard/Kconfig
-> +++ b/drivers/input/keyboard/Kconfig
-> @@ -757,4 +757,17 @@ config KEYBOARD_CYPRESS_SF
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called cypress-sf.
-> =20
-> +config KEYBOARD_ONEPLUS_POGO
-> +	tristate "OnePlus/OPPO Pad pogo-pin keyboard"
-> +	depends on SERIAL_DEV_BUS && GPIOLIB
-> +	depends on LEDS_CLASS
-> +	select INPUT_MT
+-----BEGIN PGP PUBLIC KEY BLOCK-----
 
-[Severity: Low]
-Does Kconfig define an INPUT_MT symbol?  input-mt.o is built into
-input-core.o unconditionally under CONFIG_INPUT, so selecting INPUT_MT
-triggers a Kconfig undefined-symbol warning.
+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
+Vi1nhdnKTNbdeJ4MixP+qkdt8602ScE93g=3D=3D
+=3DiJZN
+-----END PGP PUBLIC KEY BLOCK-----
 
-[ ... ]
+--------------UJaIq0RlsNN9lrWpcd42J0da--
 
-> diff --git a/drivers/input/keyboard/oneplus-pogo-kbd.c b/drivers/input/ke=
-yboard/oneplus-pogo-kbd.c
-> new file mode 100644
-> index 0000000000000..6208eda984c67
-> --- /dev/null
-> +++ b/drivers/input/keyboard/oneplus-pogo-kbd.c
-> @@ -0,0 +1,1272 @@
+--------------IVJyDSQIX1W0kobFH0T4195l--
 
-[ ... ]
+--------------RL0z7beyPpf2BwCx0UY3xuN1
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-> +	/* host -> keyboard transfers */
-> +	struct mutex io_lock;
-> +	struct mutex state_lock;
-> +	struct completion echo_done;
-> +	struct completion resp_done;
-> +	u8 tx_cmd;
-> +	bool tx_pending;
-> +	bool quitting;
-> +	u8 resp[OWB_MAX_PAYLOAD];
-> +	unsigned int resp_len;
+-----BEGIN PGP SIGNATURE-----
 
-[Severity: Low]
-Should resp[] be sized OWB_MAX_PAYLOAD + 2?  pogo_handle_frame() copies
-cmd, len and payload (len + 2 bytes, up to 130 bytes) into kb->resp and
-clamps to sizeof(kb->resp), which truncates the last two bytes of a
-maximum-length reply.
+wsF5BAABCAAjFiEEFVSYHcM0zrRCIAfwqxcaCPBaYbEFAmsQYCYFAwAAAAAACgkQqxcaCPBaYbFi
+0w/8CCfWAKFameZ1WXd2ZVk1VLKazPIkXHFnFhrzgtiytsnqo9pkNahN8V46MB95okqub6FkmUtK
+YdxlO/jCIA1rcOgPYReTPoBpbj8c8vZN4i3amEJEnT/bs1rQ1F4BaPHCte8FJOoK/06Ta9iImI3L
+XlddiWqzGPsOLoNeOWJMzscSJGXQCP3BBoi3cvsZniibJEgjJhwC6hp6h3vNLyWDL271FJkY1PTx
+FLEvNhT01nhTRr4eJQ/ZI25v/g2ryU8DW/ftV3tOxbyBsK2j+U5emaJROuVrJccAa3KCZPli+Cjy
+dKtDwXL/lAGseezur/AvUu4veAVKZ70q4KoTPk6zda+OtBu3ng6eTNHyCywJyMs/BFZ9twVCuHEt
+P61rdK2FGZ4LyXc2e4rH105FOhe1QK6e3xg2BqfrFAp9PIe7efsXZfc+w1oWTyrqLvSMtDxcXMqJ
+1Q2vFnYX8F/4Epv6DbSpGllobBwvfVZjyligcNFki36Zd8V3ugJc1DTYXW6UsUJ5u5fu7HKTkE8D
++87q3TVdlytbmX6tMeZIdxeIbevejCdvYJlABrww7/lyDGjjRv56ZprZJotd+eQe2xXVG8RcUyrM
+3qwDqsYWJudo+qBtsJPz8dkVRCKPHE/c5KthPjXZj5Sd1n0dkvkLEKL1enbRQUVUdWI0CDnjNJAA
+wVo=
+=DV0d
+-----END PGP SIGNATURE-----
 
-[ ... ]
-
-> +static int pogo_xfer(struct pogo_kbd *kb, u8 cmd, const u8 *payload, u8 =
-len,
-> +		     u8 *resp, unsigned int resp_size)
-> +{
-> +	u8 frame[OWB_TX_BUF_LEN];
-> +	unsigned int frame_len;
-> +	int attempt, ret =3D -ETIMEDOUT;
-> +
-> +	if (len > OWB_MAX_PAYLOAD)
-> +		return -EINVAL;
-> +
-> +	frame_len =3D owb_build_frame(frame, cmd, payload, len);
-> +	print_hex_dump_debug("pogo tx: ", DUMP_PREFIX_NONE, 32, 1, frame, frame=
-_len, false);
-> +
-> +	mutex_lock(&kb->io_lock);
-> +	for (attempt =3D 0; attempt < POGO_XFER_RETRIES; attempt++) {
-> +		bool echoed;
-> +
-> +		/*
-> +		 * Drop any late echo/reply of the previous attempt: with
-> +		 * tx_pending cleared the RX path ignores frames until the
-> +		 * transfer below re-arms, so a delayed reply cannot complete
-> +		 * the fresh iteration or race the resp buffer.
-> +		 */
-> +		WRITE_ONCE(kb->tx_pending, false);
-> +		reinit_completion(&kb->echo_done);
-> +		reinit_completion(&kb->resp_done);
-> +		kb->tx_cmd =3D cmd;
-> +		WRITE_ONCE(kb->tx_pending, true);
-> +
-> +		gpiod_set_value_cansleep(kb->tx_en_gpio, 1);
-> +		usleep_range(POGO_TX_GATE_ON_US, POGO_TX_GATE_ON_US + 50);
-> +
-> +		ret =3D serdev_device_write(kb->serdev, frame, frame_len,
-> +					  msecs_to_jiffies(POGO_RESP_TIMEOUT_MS));
-> +		if (ret >=3D 0)
-> +			serdev_device_wait_until_sent(kb->serdev,
-> +						      msecs_to_jiffies(20));
-> +
-> +		/*
-> +		 * Release the wire as soon as the last bit is out: the MCU
-> +		 * answers within a few hundred microseconds and would collide
-> +		 * with our idle-high TX driver otherwise.  The echo is only
-> +		 * checked afterwards, it is already queued in the tty buffer.
-> +		 */
-> +		usleep_range(POGO_TX_GATE_OFF_US, POGO_TX_GATE_OFF_US + 50);
-> +		gpiod_set_value_cansleep(kb->tx_en_gpio, 0);
-> +
-> +		echoed =3D wait_for_completion_timeout(&kb->echo_done,
-> +				msecs_to_jiffies(POGO_ECHO_TIMEOUT_MS)) !=3D 0;
-> +
-> +		if (ret < 0) {
-> +			dev_warn(kb->dev, "cmd 0x%02x write failed: %d\n", cmd, ret);
-> +			continue;
-> +		}
-> +		if (!echoed) {
-> +			dev_dbg(kb->dev, "cmd 0x%02x: no echo\n", cmd);
-> +			ret =3D -EIO;
-> +			continue;
-> +		}
-> +		if (!resp) {
-> +			ret =3D 0;
-> +			break;
-> +		}
-> +		if (wait_for_completion_timeout(&kb->resp_done,
-> +				msecs_to_jiffies(POGO_RESP_TIMEOUT_MS))) {
-> +			unsigned int n =3D min(kb->resp_len, resp_size);
-> +
-> +			/* stop the RX path before copying the reply out */
-> +			WRITE_ONCE(kb->tx_pending, false);
-> +			memcpy(resp, kb->resp, n);
-> +			ret =3D n;
-> +			break;
-> +		}
-
-[Severity: Medium]
-Can a late echo or reply from a timed-out attempt race with the next retry
-or with the response copy in pogo_xfer()?
-
-CPU0 (pogo_xfer)                  CPU1 (pogo_handle_frame)
-wait_for_completion_timeout()
-  /* times out */
-WRITE_ONCE(kb->tx_pending, false)
-reinit_completion(&kb->echo_done)
-reinit_completion(&kb->resp_done)
-kb->tx_cmd =3D cmd
-WRITE_ONCE(kb->tx_pending, true)
-                                  /* late reply from attempt 0 */
-                                  if (READ_ONCE(kb->tx_pending) && ...)
-                                    memcpy(kb->resp, ...)
-                                    complete(&kb->resp_done)
-gpiod_set_value_cansleep(..., 1)
-serdev_device_write(...)
-...
-wait_for_completion_timeout(&kb->resp_done)
-  /* returns immediately on stale reply */
-  n =3D min(kb->resp_len, resp_size)
-  WRITE_ONCE(kb->tx_pending, false)
-                                  /* actual reply for attempt 1 */
-                                  kb->resp_len =3D ...
-                                  memcpy(kb->resp, ...) <-- data race
-  memcpy(resp, kb->resp, n)
-
-tx_pending is re-armed at the top of the retry loop before the new frame
-is transmitted, and pogo_handle_frame() neither holds a lock nor clears
-tx_pending when writing kb->resp_len and kb->resp.  Guarding tx_pending,
-resp_len and resp with a spinlock will serialize the RX callback against
-retry setup and reply copying.
-
-[ ... ]
-
-> +	tp->name =3D kb->tp_name;
-> +	tp->phys =3D "pogo/input1";
-> +	tp->dev.parent =3D kb->dev;
-> +	tp->id.bustype =3D BUS_HOST;
-> +	tp->id.vendor =3D 0x22d9;
-> +	tp->id.product =3D 0x3869;
-> +	tp->id.version =3D 0x0010;
-> +	input_set_drvdata(tp, kb);
-> +	__set_bit(EV_KEY, tp->evbit);
-> +	__set_bit(BTN_LEFT, tp->keybit);
-> +	__set_bit(INPUT_PROP_POINTER, tp->propbit);
-> +	__set_bit(INPUT_PROP_BUTTONPAD, tp->propbit);
-> +	input_set_abs_params(tp, ABS_MT_POSITION_X, 0, kb->hw->tp_max_x, 0, 0);
-> +	input_set_abs_params(tp, ABS_MT_POSITION_Y, 0, kb->hw->tp_max_y, 0, 0);
-> +	input_abs_set_res(tp, ABS_MT_POSITION_X, kb->hw->tp_res_x);
-> +	input_abs_set_res(tp, ABS_MT_POSITION_Y, kb->hw->tp_res_y);
-> +	ret =3D input_mt_init_slots(tp, POGO_TOUCH_FINGERS,
-> +				  INPUT_MT_POINTER | INPUT_MT_DROP_UNUSED);
-
-[Severity: Medium]
-Does pogo_register_inputs() need to register ABS_MT_TOOL_TYPE on tp?
-
-pogo_report_touchpad() passes MT_TOOL_PALM or MT_TOOL_FINGER to
-input_mt_report_slot_state(), which emits ABS_MT_TOOL_TYPE.  Because
-input_mt_init_slots() only sets up ABS_MT_SLOT and ABS_MT_TRACKING_ID, the
-input core drops ABS_MT_TOOL_TYPE events unless input_set_abs_params(tp,
-ABS_MT_TOOL_TYPE, 0, MT_TOOL_PALM, 0, 0) is called, leaving palm contacts
-indistinguishable from finger touches.
-
-[ ... ]
-
-> +static void pogo_handle_sync(struct pogo_kbd *kb, const u8 *p, unsigned =
-int len)
-> +{
-> +	bool replug =3D false;
-> +
-> +	if (len < 2)
-> +		return;
-> +
-> +	if (p[0] =3D=3D OWB_SYNC_PLUG_IN && p[1] =3D=3D 0x02 && len >=3D 9) {
-> +		kb->brand =3D p[2];
-> +		memcpy(kb->mac, &p[3], POGO_MAC_LEN);
-> +		/*
-> +		 * The MCU repeats this frame until the host has talked to it;
-> +		 * only a plug-in frame after regular heartbeats is a re-plug.
-> +		 */
-> +		replug =3D kb->connected && kb->hb_seen;
-> +	} else if (p[0] =3D=3D OWB_SYNC_HEARTBEAT && p[1] =3D=3D 0x02 && len >=
-=3D 10) {
-> +		kb->brand =3D p[3];
-> +		memcpy(kb->mac, &p[4], POGO_MAC_LEN);
-> +		kb->hb_seen =3D true;
-> +	}
-> +
-> +	if (!kb->connected || replug) {
-> +		kb->connected =3D true;
-> +		kb->hb_seen =3D false;
-> +		kb->retry_ms =3D POGO_RETRY_MIN_MS;
-> +		if (!READ_ONCE(kb->quitting))
-> +			schedule_work(&kb->plug_work);
-> +	}
-> +}
-
-[Severity: Medium]
-Can a queued sync frame processed concurrently with pogo_power_off() leave
-kb->connected stuck at true while kb->powered is false?
-
-CPU0 (pogo_hb_work)               CPU1 (pogo_receive_buf)
-pogo_power_off()
-  mutex_lock(&kb->state_lock)
-  kb->connected =3D false
-  kb->powered =3D false
-  mutex_unlock(&kb->state_lock)
-                                  pogo_handle_sync()
-                                    if (!kb->connected || replug)
-                                      kb->connected =3D true
-                                      schedule_work(&kb->plug_work)
-                                  pogo_plug_work()
-                                    if (... || !kb->powered || ...)
-                                      return;  <-- kb->connected left true
-
-pogo_handle_sync() updates kb->connected and kb->hb_seen without holding
-kb->state_lock or checking kb->powered.  Once kb->connected is left true
-with kb->powered false, sysfs reports the detached keyboard as connected
-and LED or backlight updates attempt UART transfers on an unpowered bus.
-Also, neither pogo_power_off() nor pogo_power_on() resets kb->in_frame or
-kb->sync_cnt across power cycles.
-
-> +
-> +static void pogo_handle_frame(struct pogo_kbd *kb, const u8 *f, unsigned=
- int n)
-> +{
-
-[ ... ]
-
-> +	default:
-> +		if (cmd =3D=3D OWB_CMD_GENERAL_ACK && len >=3D 4 &&
-> +		    payload[0] =3D=3D OWB_GEN_BATTERY_STATUS)
-> +			kb->battery_level =3D payload[2];
-> +
-> +		if (READ_ONCE(kb->tx_pending) && cmd =3D=3D kb->tx_cmd + 1) {
-> +			/* reply layout for callers: cmd, len, payload */
-> +			kb->resp_len =3D min_t(unsigned int, len + 2, sizeof(kb->resp));
-> +			memcpy(kb->resp, &f[3], kb->resp_len);
-> +			complete(&kb->resp_done);
-> +		} else {
-> +			dev_dbg(kb->dev, "unhandled frame cmd 0x%02x len %u\n",
-> +				cmd, len);
-> +		}
-> +		break;
-> +	}
-> +}
-
-[Severity: Medium]
-Should the unsolicited OWB_GEN_BATTERY_STATUS check break out of the
-switch?
-
-Because it falls through into the tx_pending check and carries
-OWB_CMD_GENERAL_ACK (OWB_CMD_GENERAL + 1), an unsolicited battery frame
-arriving while pogo_set_general() is waiting for a reply overwrites
-kb->resp and completes kb->resp_done, causing pogo_set_general() to fail
-with -EPROTO (resp[2] !=3D sub).
-
-[ ... ]
-
-> +static void pogo_wake_irq_enable(struct pogo_kbd *kb, bool enable)
-> +{
-> +	if (enable =3D=3D kb->wake_irq_enabled)
-> +		return;
-> +	if (enable) {
-> +		/*
-> +		 * Update the state before enabling: the ISR may fire on
-> +		 * another CPU the moment enable_irq() runs and flip the
-> +		 * state to false; assigning after enable_irq() would
-> +		 * clobber that and desynchronise software and hardware.
-> +		 */
-> +		kb->wake_irq_enabled =3D true;
-> +		enable_irq(kb->wake_irq);
-> +	} else {
-> +		/* disable_irq() waits for a running ISR before returning */
-> +		disable_irq(kb->wake_irq);
-> +		kb->wake_irq_enabled =3D false;
-> +	}
-> +}
-
-[Severity: High]
-Can unsynchronized accesses to kb->wake_irq_enabled race between
-pogo_wake_isr(), pogo_wake_irq_enable() and pogo_remove()?
-
-CPU0 (pogo_remove)                CPU1 (<hardirq> pogo_wake_isr)
-                                  disable_irq_nosync(irq)
-                                  kb->wake_irq_enabled =3D false
-                                  if (!READ_ONCE(kb->quitting))
-WRITE_ONCE(kb->quitting, true)
-pogo_wake_irq_enable(kb, false)
-  if (enable =3D=3D kb->wake_irq_enabled)
-    return; /* skips disable_irq() */
-cancel_delayed_work_sync(&kb->detect_work)
-...
-                                    mod_delayed_work(..., &kb->detect_work,=
- ...)
-                                      <-- queued after cancel, use-after-fr=
-ee
-
-If pogo_wake_isr() clears kb->wake_irq_enabled before pogo_remove() calls
-pogo_wake_irq_enable(kb, false), pogo_wake_irq_enable() returns early
-without calling disable_irq() to wait for the running ISR.  Conversely, if
-pogo_wake_isr() fires after pogo_wake_irq_enable(kb, false) checks
-kb->wake_irq_enabled, both disable_irq_nosync() and disable_irq() run,
-bumping the IRQ disable depth to 2 so a subsequent enable_irq() leaves
-wake_irq disabled.
-
-In addition, pogo_detect_work() does not re-check kb->quitting after its
-120 ms sampling loop before calling pogo_power_on() or
-pogo_wake_irq_enable(kb, true).
-
-> +
-> +static void pogo_power_on(struct pogo_kbd *kb)
-> +{
-> +	int ret;
-> +
-> +	dev_dbg(kb->dev, "power on\n");
-> +	mutex_lock(&kb->state_lock);
-> +	kb->connected =3D false;
-> +	kb->hb_seen =3D false;
-> +	kb->battery_level =3D -1;
-> +	kb->last_rx =3D jiffies;
-> +	kb->powered =3D true;
-> +	mutex_unlock(&kb->state_lock);
-> +	if (kb->vdd) {
-> +		ret =3D regulator_enable(kb->vdd);
-> +		if (ret)
-> +			dev_warn(kb->dev, "failed to enable vdd: %d\n", ret);
-> +	}
-> +	if (kb->enable_gpio)
-> +		gpiod_set_value_cansleep(kb->enable_gpio, 1);
-> +	mod_delayed_work(system_dfl_wq, &kb->hb_work,
-> +			 msecs_to_jiffies(POGO_HB_POLL_MS));
-> +}
-> +
-> +static void pogo_power_off(struct pogo_kbd *kb)
-> +{
-> +	bool was_connected;
-> +
-> +	mutex_lock(&kb->state_lock);
-> +	was_connected =3D kb->connected;
-> +	kb->connected =3D false;
-> +	kb->powered =3D false;
-> +	mutex_unlock(&kb->state_lock);
-> +
-> +	dev_dbg(kb->dev, "power off\n");
-> +	if (kb->enable_gpio)
-> +		gpiod_set_value_cansleep(kb->enable_gpio, 0);
-> +	if (kb->vdd && regulator_disable(kb->vdd))
-> +		dev_warn(kb->dev, "failed to disable vdd\n");
-
-[Severity: Medium]
-Does pogo_power_off() call regulator_disable(kb->vdd) even when
-kb->powered is already false?
-
-pogo_remove() unconditionally calls pogo_power_off(kb).  When the driver
-is unbound while no keyboard is attached (or after pogo_hb_work() has
-already powered it off), kb->powered is false and regulator_disable() is
-called on an already disabled regulator, triggering an unbalanced
-regulator disable WARN in _regulator_disable().  The same imbalance occurs
-if regulator_enable() fails in pogo_power_on(), which still sets
-kb->powered =3D true and schedules hb_work.
-
-> +	if (was_connected)
-> +		dev_info(kb->dev, "keyboard detached\n");
-> +
-> +	/*
-> +	 * Unregister whenever the devices exist, not only when connected:
-> +	 * pogo_plug_work() can race a disconnect and register them after
-> +	 * this function already ran once, and pogo_remove() relies on this
-> +	 * to release them.  No-op when already unregistered.
-> +	 */
-> +	pogo_unregister_inputs(kb);
-> +}
-> +
-> +static void pogo_detect_work(struct work_struct *work)
-> +{
-> +	struct pogo_kbd *kb =3D container_of(work, struct pogo_kbd,
-> +					   detect_work.work);
-> +
-> +	int i;
-> +
-> +	if (READ_ONCE(kb->quitting) || kb->powered)
-> +		return;
-> +
-> +	/* the unpowered keyboard holds the wire low; require a stable level */
-> +	for (i =3D 0; i < POGO_DETECT_SAMPLES; i++) {\n> +		if (!gpiod_get_valu=
-e_cansleep(kb->wake_gpio))
-> +			break;
-> +		msleep(POGO_DETECT_SAMPLE_MS);
-> +	}
-
-[Severity: Low]
-Can a negative error code from gpiod_get_value_cansleep(kb->wake_gpio) be
-treated as an active wake signal here and in the re-check below?  Checking
-gpiod_get_value_cansleep(kb->wake_gpio) <=3D 0 in the loop (and > 0 below)
-avoids powering on or rescheduling detect_work on a GPIO read error.
-
-> +	if (i =3D=3D POGO_DETECT_SAMPLES) {
-> +		pogo_power_on(kb);
-> +		return;
-> +	}
-
-[Severity: High]
-Can kb->powered ever become true on boards where neither vdd-supply nor
-enable-gpios is provided?
-
-The commit message notes that boards providing neither keep keyboard power
-always-on.  However, as the comment above states, only an unpowered
-keyboard holds the shared wire continuously low across 6 x 20 ms samples;
-an already-powered MCU holds the UART wire idle-high between 0.3 ms sync
-frames.  As a result, pogo_detect_work() never reaches POGO_DETECT_SAMPLES
-to call pogo_power_on(), kb->powered stays false, and pogo_plug_work()
-always bails out at !kb->powered without registering the input devices.
-
-> +
-> +	kb->retry_ms =3D POGO_RETRY_MIN_MS;
-> +	pogo_wake_irq_enable(kb, true);
-> +	/* the edge may have happened before the irq was armed */
-> +	if (!READ_ONCE(kb->quitting) && gpiod_get_value_cansleep(kb->wake_gpio))
-> +		mod_delayed_work(system_dfl_wq, &kb->detect_work,
-> +				 msecs_to_jiffies(POGO_DETECT_DEBOUNCE_MS));
-> +}
-
-[Severity: High]
-Does rescheduling detect_work here leave wake_irq enabled across
-pogo_power_on()?
-
-If wake_gpio goes active just before pogo_wake_irq_enable(kb, true),
-wake_irq is enabled and detect_work is rescheduled for 120 ms later.
-Because the unpowered keyboard holds the line steady, pogo_wake_isr() does
-not fire in the meantime, and on the next run pogo_detect_work() sees 6
-active samples and calls pogo_power_on(kb) without disabling wake_irq,
-leaving wake_irq enabled while 921600-baud UART traffic starts on the
-shared wire.
-
-> +
-> +static void pogo_hb_work(struct work_struct *work)
-> +{
-> +	struct pogo_kbd *kb =3D container_of(work, struct pogo_kbd, hb_work.wor=
-k);
-> +	unsigned int timeout =3D kb->connected ? POGO_HB_TIMEOUT_MS :
-> +					       POGO_BOOT_TIMEOUT_MS;
-> +
-> +	if (!kb->powered)
-> +		return;
-> +
-> +	if (time_before(jiffies, kb->last_rx + msecs_to_jiffies(timeout))) {
-> +		if (!READ_ONCE(kb->quitting))
-> +			schedule_delayed_work(&kb->hb_work,
-> +					      msecs_to_jiffies(POGO_HB_POLL_MS));
-> +		return;
-> +	}
-> +
-> +	dev_dbg(kb->dev, "heartbeat lost (%s)\n",
-> +		kb->connected ? "connected" : "booting");
-> +	pogo_power_off(kb);
-> +
-> +	/* re-arm: retry while the wake line still reports a keyboard */
-> +	if (!READ_ONCE(kb->quitting))
-> +		schedule_delayed_work(&kb->detect_work,
-> +				      msecs_to_jiffies(kb->retry_ms));
-> +	kb->retry_ms =3D min(kb->retry_ms * 2, POGO_RETRY_MAX_MS);
-> +}
-
-[Severity: Medium]
-Can pogo_power_off() cut power while pogo_xfer() is still driving UART TX
-onto the shared wire?
-
-pogo_power_off() lowers enable_gpio and disables vdd without serializing
-against kb->io_lock or cancelling plug_work and led_work, and pogo_xfer()
-never checks kb->powered or kb->quitting across its 3 retries (which also
-causes pogo_remove() to stall waiting for all retries to time out after
-setting kb->quitting =3D true makes pogo_receive_buf() drop all echoes).  In
-addition, scheduling detect_work after kb->retry_ms (1 s to 30 s) on
-heartbeat loss leaves wake_irq disabled for the entire backoff window
-after a normal detach.
-
-> +
-> +static void pogo_plug_work(struct work_struct *work)
-> +{
-> +	struct pogo_kbd *kb =3D container_of(work, struct pogo_kbd, plug_work);
-> +	int ret;
-> +
-> +	if (READ_ONCE(kb->quitting) || !kb->powered || !kb->connected)
-> +		return;
-> +
-> +	if (!kb->kbd) {
-> +		ret =3D pogo_register_inputs(kb);
-> +		if (ret) {
-> +			dev_err(kb->dev, "failed to register input devices: %d\n",
-> +				ret);
-> +			return;
-> +		}
-> +		/*
-> +		 * A disconnect may have raced the registration: power_off()
-> +		 * could have run before kb->kbd was assigned and therefore
-> +		 * could not unregister.  Re-check under state_lock and undo.
-> +		 */
-> +		mutex_lock(&kb->state_lock);
-> +		if (!kb->powered) {
-> +			mutex_unlock(&kb->state_lock);
-> +			pogo_unregister_inputs(kb);
-> +			return;
-> +		}
-> +		mutex_unlock(&kb->state_lock);
-> +		dev_info(kb->dev, "keyboard attached: %s (brand %u, mac %pM)\n",
-> +			 kb->kbd_name, kb->brand, kb->mac);
-> +	}
-
-[Severity: Medium]
-If a fast re-plug or MCU reset happens while kb->kbd is already
-registered, should pogo_plug_work() call pogo_release_all(kb) under
-kb->input_lock?
-
-When pogo_handle_sync() detects a re-plug before the 500 ms heartbeat
-timeout expires, kb->kbd is non-NULL so pogo_plug_work() skips
-registration and never releases keys or touchpad slots that were held down
-before the MCU reset, leaving them stuck pressed (and autorepeating).
-
-> +
-> +	/*
-> +	 * Report the host as awake: this is what moves the MCU from the
-> +	 * repeated plug-in sync frames to regular heartbeats.  Then restore
-> +	 * the host side state on the (possibly re-plugged) MCU.
-> +	 */
-> +	/* caihong era MCUs have no wake notification sub-command */
-> +	if (kb->hw->features & POGO_FEAT_WAKE_NOTIFY) {
-> +		ret =3D pogo_set_general(kb, OWB_GEN_SLEEP, 0);
-> +		if (ret)
-> +			dev_warn(kb->dev, "wake notify failed: %d\n", ret);
-> +	}
-
-[Severity: Medium]
-What happens if pogo_set_general(kb, OWB_GEN_SLEEP, 0) or
-pogo_register_inputs(kb) fails in pogo_plug_work()?
-
-pogo_handle_sync() already set kb->connected =3D true and kb->hb_seen =3D
-false before scheduling plug_work.  If the wake notification fails, the
-MCU keeps sending OWB_SYNC_PLUG_IN every 100 ms (refreshing kb->last_rx so
-hb_work never times out), while pogo_handle_sync() sees kb->connected &&
-!kb->hb_seen and never schedules plug_work again, leaving the link wedged.
-In pogo_handle_sync(), an unrecognized 0x2F frame with len >=3D 2 also falls
-through to mark kb->connected =3D true with uninitialized brand/MAC, and an
-initial OWB_SYNC_HEARTBEAT frame sets kb->hb_seen =3D true only for if
-(!kb->connected) to immediately overwrite it with false.
-
-[ ... ]
-
-> +static void pogo_remove(struct serdev_device *serdev)
-> +{
-> +	struct pogo_kbd *kb =3D serdev_device_get_drvdata(serdev);
-> +
-> +	/*
-> +	 * Stop the world first: with quitting set, the RX path and the
-> +	 * works stop queueing each other, so the cancels below cannot be
-> +	 * undone again.  The wake IRQ is disabled (and any in-flight ISR
-> +	 * finished) before detect_work is cancelled.
-> +	 */
-> +	WRITE_ONCE(kb->quitting, true);
-> +	pogo_wake_irq_enable(kb, false);
-> +	cancel_delayed_work_sync(&kb->detect_work);
-> +	cancel_delayed_work_sync(&kb->hb_work);
-> +	cancel_work_sync(&kb->plug_work);
-
-[Severity: Medium]
-Can pogo_hb_work() or pogo_receive_buf() re-queue work after
-cancel_*_work_sync() in pogo_remove() and pogo_probe()'s err_shutdown
-path?
-
-CPU0 (pogo_remove)                CPU1 (kworker / serdev RX)
-                                  pogo_hb_work()
-                                    if (!READ_ONCE(kb->quitting))
-WRITE_ONCE(kb->quitting, true)
-cancel_delayed_work_sync(&kb->detect_work)
-                                      schedule_delayed_work(&kb->detect_wor=
-k, ...)
-cancel_delayed_work_sync(&kb->hb_work)
-...
-/* devm frees kb while detect_work is still pending */
-
-detect_work is cancelled before hb_work even though pogo_hb_work() queues
-detect_work, and serdev remains open until devres cleanup runs after
-pogo_remove() returns so an in-flight pogo_receive_buf() ->
-pogo_handle_sync() that just passed !READ_ONCE(kb->quitting) can likewise
-call schedule_work(&kb->plug_work) after cancel_work_sync(&kb->plug_work).
-Using disable_delayed_work_sync() and disable_work_sync() (and cancelling
-hb_work before detect_work) prevents work items from being re-queued
-during teardown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202164457.1577=
-424-1-wyibo6109@gmail.com?part=3D2
+--------------RL0z7beyPpf2BwCx0UY3xuN1--

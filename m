@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229910;
-	b=Be4WWQ78vFCrg8y80AUNLhUyqN6CiEuxfSaKm1QJ/JRRO37QpmfXsUnEZe8XhHDZ4gSn
-	 E7SoPHWs3Gtu/O4OE3AkvVUvmK3QSj0tB3dBdqnJLHWSyYj/QSm7nmOCIFT2CfpWB3iQL
-	 hvY+4/5ZUXQ+vZZnyBWst9kuS2N/0Rlz+pl69ay6BM48pefKEwz3grGOjyFSd0eNu3EBW
-	 JGykL3TxgYs+v6SueRSMZwnoRkT6IiqPDd+AdzQHPHNbDN9YY2zImePKUgy8W8nlYVLNn
-	 RJ320hkiZQvxAFefZZ1lHiZAlvqv2KHzNnl0xHiyExm8QZWatgemfTDpdWdpKjM+mig==
+	t=1796231067;
+	b=U5sun7TCiWyE8KdELWPM5pr+fr2X6+3xpi5eIbxUxqVYgZCzt8/Um6z+4ID6q9cEpvGh
+	 CeRwXriMPnV6pOkeQRexlZmtxWKzpo8oQq887r1ECeECA9C+d92kElK5MTc/Ibv1ZaUz1
+	 InlY+zgNUTktMHfWbzME+P2zMnEnO4bttfFu3wRlA1vIiwjHw7kXxVk0DdHSzvp6DopVD
+	 ueUXoi+AACS1GEdILoS8n5fucj0LBHgjIiV6G7jp410OCC69bxN9g7C5PhBkRds3r2N9X
+	 P/ca3PhNZTMfVJEe113wu33S8lIWTNUe4JNz+MX+K530yV5PTJR+YYTsuY3+1BYwNdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229910;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T7rSLqMEmWDCzop2G7Xg4a6VQlZk2xy/veUrfdR9bPw=;
-	b=aWWtcRvCgg4M4NsuRNgaZy0BD6U9dYJ8TbBIZxhPv8esCcXMJCcFvwRdNatGkQ1vLRok
-	 M1smACOJxz4mX3lH65REpBwH6ogD8Dx+XMyACs4TNnipUaTCjaobljYlzhKBPfXcJgQKy
-	 j+WVKhXtMiwhvNtMxUFb9O0c3KUpXZMXiVyM84KYU0sA7nsYVTrhm7+zKlHTT8VDHwMzD
-	 KBxWtHhzXJnHbrXS3+L+owDT9l8+5Kuk6Ej7ZF4bIW/sKONa1GTFl+vimkAP5Ig4aDnl/
-	 DHf/z/ooo5OrQdVsi04kmZ7ZE0gQBgNwUGlbb/2yNHw/B55f3NryilxtAQL953BJ2wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231067;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/Yk3W0nIlwzMoD1kx+82gd65aWS5AksaqyIPDzCEpIo=;
+	b=a4K/XH4uoqbf02fX7e1GlWTK6NGcquXzLdFJ1fgFdujVP9sjIwsTWkLDitX7XnEE3X4n
+	 uAzrBAAm0/9uh8I9Z4ic1wZiugGyDWLK/3hmwZw4bdAVYqEi+qHL0RH5cUC6/Fcn/7xIe
+	 lyJsgWq4lM8uGFx2RWpJ/ehsxk1NLjthaoNZJ7AaS1Rz+LWxo6tmiJc79HDca+xq2DWoa
+	 xMoVNJrViQE9TnTC2IIdyr52H2Eze6+2BtiSUNn5XcW+gc28aEI4yHQZwC1kVY6fn8JSV
+	 NO+hdHAK8Yx0khoyXIqLAESBXOaxH+FZgM82caJ0bPQ6F+BNf1w/K3iHJDrs1ue7BVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z7iOs0z3;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RtEKKFTu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF20A606A333
-	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 16:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF20A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC570606A323;
+	Wed,  2 Dec 2026 17:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z7iOs0z3
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so6643434b3a.0
-        for <linux-input@vger.kernel.org>; Wed, 02 Dec 2026 08:45:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229908; x=1796834708; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T7rSLqMEmWDCzop2G7Xg4a6VQlZk2xy/veUrfdR9bPw=;
-        b=Z7iOs0z3JNUEiCO39onwLVCPvekTtsqQfNkIGJQRz60x+RfwIj8TNyi39C8XrX9r5g
-         v/2PoZe8jpbp4pqcIVwYzgM91vL8oqiGX3D326drZ8E9Ix2tKL7vmzOteNOD4p+MD5NU
-         YJQPWEoXzunfnoB8P/aA4mqAQppBTRpibIA2QgIOLyPHVHiVeEB3duTx9NJyiS4p0IRO
-         EOoedUTZLlYgH83cOJZeE2S9taAsHmN7imVvGMpdptib6VG+C+1XCIyl3DvLUfn+s304
-         r+Bqpxk92atMYtSz2C7BiFs3bEosTPitCmzbyPVFcHJ7wCrc3RkqEhXiUixndYIB6knW
-         cDXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229908; x=1796834708;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T7rSLqMEmWDCzop2G7Xg4a6VQlZk2xy/veUrfdR9bPw=;
-        b=L63OTwoq2JC1HOYPFBGNc8apxYJpv/cz8WZRigTgP7NbzA3tjquwU3KFfeHI4FM5ZV
-         LNpSrYzSBVAmWY4DDboARo/Wtt339X97d41WC/J4126ssQ5oIAClYPlGcO2t+uS6Dv/q
-         W4p222gDT8KimqDcqJg0FNJ+UMIczSfNs5AiGvS+WPYWKg2iaFrgYXznaZeboywqQBke
-         eBJ5klaMtnzHNmHLUf+5jCLleh/kr82HpT7GXI3jdgfraJSluzOKg6xYnOz22MCgl3cz
-         QnhiqgwebeH37cDnd66pBQduaGq9qxruUdGrcbOGUrY7Kl2TuDmCpaPnuK09Q9NX2465
-         zUcg==
-X-Forwarded-Encrypted: i=1; AL+hErHs8vA7Rs4UeSznoC/0o2vYS6f8i+/KuG5B9XiVohe6gj39i0Tl55u2h69a3z9qWt9KMUZ/gh6dHDXaXg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KdXjuUwyLn3irO6lpZzRBViVJbpB9rwZUQv5If8mgIVRW2Dpe
-	0tECuRugYRGZCtiFNQkx1wwLzEnG3NM9SN49wa22DB2XSKoqIToElvZO
-X-Gm-Gg: AZFdTZdRcjExB0nT98xPEGw1a9nRV2vOZjMlx3tP0v3VMAeJFziuAPGU1k1Tucf4p6L
-	V81Uf+pNeDX0u5crMBTPGQ7U2KHb52KIHI7tTMO03zBQJTQ4BijXVUu15YlEX9T0Va+xrAYvKLf
-	EMriNAwY1yuWajmkrdDRezemDxlceim365EXeiQnaZRlkWv2xW3ndgmU1fQ2wHHM18yFTrlb3vX
-	TiGzTwnRWYL0JB1Umj2fLW7civJSS+uN5i3PTK6SF3ny+WSd2V1Sr8Yp+9F46iLD0xTe7fvMyjg
-	f8pUIoUW3cB5qVWao+UgEY21C7Hh9XR/U+0TTU5Y/wVIq/iCno02ZrGCAsDFc2fUUDR6eOC31NT
-	5qRVhgvhyb7Yi9NtwvZdNLJaAF4TwjEAHXxCQsxBGGRdkTIPA3dO5BoL/XuCWge525ydof7a1W7
-	SHGBmiJe7sEmRzLqxfqwHtjFsY5L1sE8oAwBWd2U+4+6ba89E3Y43AgP8VhCuqXIGiEl/Nwey3z
-	TaTiqtGdMUAt7xMTJ6j3lUBBsk2s43FVgcyrrHN6HBkHZrCReyGWoMGfXVbTielgs42Uthw6yVX
-	n/g+rU4HLy0HK6rZ3PnB6n0HGfhH
-X-Received: by 2002:a05:6a00:2e93:b0:89c:6b2e:8413 with SMTP id d2e1a72fcca58-8c87cd3cf48mr40331876b3a.40.1796229907080;
-        Wed, 02 Dec 2026 08:45:07 -0800 (PST)
-Received: from wyb-ms7e59 ([2001:df1:7880:4::50a])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm22196082b3a.15.2026.12.02.08.45.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 08:45:06 -0800 (PST)
-From: wyibo6109@gmail.com
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-input@vger.kernel.org
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yibo Wang <wyibo6109@gmail.com>
-Subject: [PATCH v8 2/2] Input: add OnePlus/OPPO Pad pogo-pin keyboard serdev driver
-Date: Wed,  2 Dec 2026 10:44:57 -0600
-Message-ID: <20261202164457.1577424-3-wyibo6109@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202164457.1577424-1-wyibo6109@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RtEKKFTu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A3941F0089F;
+	Wed,  2 Dec 2026 17:04:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796231066;
+	bh=/Yk3W0nIlwzMoD1kx+82gd65aWS5AksaqyIPDzCEpIo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RtEKKFTuFVbQQzh8Be9Pl7GOt3F+MUKSs9iGFYkJbbF2dOp/U+qvZGEJybI6ABhjX
+	 EPUrkixS2LzaJU2Kk0qG5jSVLus2w7M+HgLkZ77gg00xNdJfOSDE8PIxlSH4vwjRzX
+	 ZgjSLvhqevNbNXQyonsw2k4GRASIkIFaWcs9wXUTtkE5uZuxw6p/ro6gtnZN8arcsM
+	 KJKixiAASwQXx5/IB5toKWsQy1BiVi1HbMfPaXpd4XvOM2fQ13VvoEYP1ZeM0Lc19z
+	 SuKrJmvVCnyK66My1BFMFUr9qfxwjberAWHcMDd3qmv3I2SjS+Q6fpp+OStmg7gTeB
+	 Y5mNnngjOcJ7A==
+Message-ID: <sashiko-outbox-246285@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/2] Input: add OnePlus/OPPO Pad pogo-pin keyboard
+ serdev driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: wyibo6109@gmail.com, linux-input@vger.kernel.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261202164457.1577424-3-wyibo6109@gmail.com>
 References: <20261202164457.1577424-1-wyibo6109@gmail.com>
+ <20261202164457.1577424-3-wyibo6109@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 17:04:25 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -101,1390 +60,667 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Yibo Wang <wyibo6109@gmail.com>
+Thank you for your contribution! Sashiko AI review found 15 potential
+issues to consider:
+- [High] Input: oneplus-pogo-kbd: wake_irq left enabled in
+  pogo_detect_work()
+- [High] Input: oneplus-pogo-kbd: unsynchronized wake_irq_enabled in
+  pogo_remove()
+- [High] Input: oneplus-pogo-kbd: always-on power fails in
+  pogo_detect_work()
+- [Medium] Input: oneplus-pogo-kbd: missing ABS_MT_TOOL_TYPE in
+  pogo_register_inputs()
+- [Medium] Input: oneplus-pogo-kbd: unbalanced regulator_disable() in
+  pogo_power_off()
+- [Medium] Input: oneplus-pogo-kbd: battery frames hijack replies in
+  pogo_handle_frame()
+- [Medium] Input: oneplus-pogo-kbd: lockless response race in
+  pogo_xfer()
+- [Medium] Input: oneplus-pogo-kbd: unlocked state updates in
+  pogo_handle_sync()
+- [Medium] Input: oneplus-pogo-kbd: stuck keys and touches on replug in
+  pogo_plug_work()
+- [Medium] Input: oneplus-pogo-kbd: unrecoverable plug_work error and
+  sync fallthrough
+- [Medium] Input: oneplus-pogo-kbd: work cancellation race in
+  pogo_remove() and probe
+- [Medium] Input: oneplus-pogo-kbd: unsynchronized UART TX across
+  power-off and remove
+- [Low] Input: oneplus-pogo-kbd: Kconfig selects non-existent INPUT_MT
+  symbol
+- [Low] Input: oneplus-pogo-kbd: unhandled GPIO error in
+  pogo_detect_work()
+- [Low] Input: oneplus-pogo-kbd: 2-byte truncation of max-length replies
+  in resp
+--
 
-Clean-room serdev driver for the Tinno keyboard MCU used by the OnePlus
-Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro smart keyboards, replacing the
-vendor platform driver that depends on a downstream msm_geni_serial
-callback and a user-space held tty fd.
+commit 611ce95078d79beb5bc1fcb1313e1abec7174a8c
+Author: Yibo Wang <wyibo6109@gmail.com>
 
-The MCU speaks a framed "one wire bus" protocol over a half-duplex
-921600 8N1 UART: 8x 0x55 preamble, 0xF1, src/dst address, cmd, len,
-payload, CRC16-IBM (poly 0x8005, init 0xC596), 0xFE, 4x 0xAA.  Host TX is
-gated onto the shared wire by a PMIC GPIO for the duration of a frame
-(450us before, 300us after) and every host frame is echoed back on RX.
+Input: add OnePlus/OPPO Pad pogo-pin keyboard serdev driver
 
-Supported: attach detection via the wake GPIO + 100ms heartbeat timeout,
-touchpad, function/URL keys and the keyboard backlight exposed as a
-"pogo-keyboard::kbd_backlight" LED class device (max 100, the range the
-MCU accepts) so UPower and the desktop keyboard-backlight controls drive
-it through the standard interface.  The backlight level is cached while
-detached and restored on re-attach.
+This commit adds a serdev input and LED backlight driver for the magnetic
+pogo-pin keyboard and touchpad used on OnePlus and OPPO Pad tablets.
 
-Two robustness fixes are folded in from bring-up:
+> diff --git a/drivers/input/keyboard/Kconfig b/drivers/input/keyboard/Kcon=
+fig
+> index 07790614e27fc..3cf1928f85057 100644
+> --- a/drivers/input/keyboard/Kconfig
+> +++ b/drivers/input/keyboard/Kconfig
+> @@ -757,4 +757,17 @@ config KEYBOARD_CYPRESS_SF
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called cypress-sf.
+> =20
+> +config KEYBOARD_ONEPLUS_POGO
+> +	tristate "OnePlus/OPPO Pad pogo-pin keyboard"
+> +	depends on SERIAL_DEV_BUS && GPIOLIB
+> +	depends on LEDS_CLASS
+> +	select INPUT_MT
 
-1. The MCU keeps sending the plug-in sync frame (0x2F/0x01) every 100 ms
-   until the host reports its wake state (0x3A/0x02); only then does it
-   switch to regular heartbeats (0x2F/0x05).  Treat a repeated plug-in
-   frame as a re-plug only once heartbeats have been seen, and send the
-   wake notification on attach, otherwise the LED re-send loop at 10 Hz
-   collides with the MCU and drops the link a few minutes after boot.
+[Severity: Low]
+Does Kconfig define an INPUT_MT symbol?  input-mt.o is built into
+input-core.o unconditionally under CONFIG_INPUT, so selecting INPUT_MT
+triggers a Kconfig undefined-symbol warning.
 
-2. After a heartbeat timeout the detect path sampled the wake line once;
-   it now re-arms detection properly so a working keyboard is picked up
-   again without a re-plug.
+[ ... ]
 
-The driver covers all three keyboard generations, selected by the
-compatible (caihong, erhai, iceland - the tablet projects): per-project
-feature flags decide which 0x3A general sub-commands are used, so the
-caihong era keyboards skip the wake notification and only iceland
-registers the backlight LED.  The touchpad geometry and the product
-names are per-project constants carried in the match data.  The
-MAINTAINERS entry from the binding patch gains the driver file.
+> diff --git a/drivers/input/keyboard/oneplus-pogo-kbd.c b/drivers/input/ke=
+yboard/oneplus-pogo-kbd.c
+> new file mode 100644
+> index 0000000000000..6208eda984c67
+> --- /dev/null
+> +++ b/drivers/input/keyboard/oneplus-pogo-kbd.c
+> @@ -0,0 +1,1272 @@
 
-The keyboard power follows the described topology: at attach the
-regulator, if present, is enabled before the enable pin is raised;
-on detach the enable pin is lowered before the regulator is turned
-off.  Either may be absent, and boards that provide neither keep the
-power always-on.
+[ ... ]
 
-Tested-by: Yibo Wang <wyibo6109@gmail.com>
-Signed-off-by: Yibo Wang <wyibo6109@gmail.com>
----
- MAINTAINERS                               |    1 +
- drivers/input/keyboard/Kconfig            |   13 +
- drivers/input/keyboard/Makefile           |    1 +
- drivers/input/keyboard/oneplus-pogo-kbd.c | 1272 +++++++++++++++++++++
- 4 files changed, 1287 insertions(+)
- create mode 100644 drivers/input/keyboard/oneplus-pogo-kbd.c
+> +	/* host -> keyboard transfers */
+> +	struct mutex io_lock;
+> +	struct mutex state_lock;
+> +	struct completion echo_done;
+> +	struct completion resp_done;
+> +	u8 tx_cmd;
+> +	bool tx_pending;
+> +	bool quitting;
+> +	u8 resp[OWB_MAX_PAYLOAD];
+> +	unsigned int resp_len;
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7730128d6c..849b5e3228 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20168,6 +20168,7 @@ M:	Yibo Wang <wyibo6109@gmail.com>
- L:	linux-input@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
-+F:	drivers/input/keyboard/oneplus-pogo-kbd.c
- 
- ONEXPLAYER HID DRIVER
- M:	Derek J. Clark <derekjohn.clark@gmail.com>
-diff --git a/drivers/input/keyboard/Kconfig b/drivers/input/keyboard/Kconfig
-index 9d1019ba02..011b9248b9 100644
---- a/drivers/input/keyboard/Kconfig
-+++ b/drivers/input/keyboard/Kconfig
-@@ -806,4 +806,17 @@ config KEYBOARD_CYPRESS_SF
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called cypress-sf.
- 
-+config KEYBOARD_ONEPLUS_POGO
-+	tristate "OnePlus/OPPO Pad pogo-pin keyboard"
-+	depends on SERIAL_DEV_BUS && GPIOLIB
-+	depends on LEDS_CLASS
-+	select INPUT_MT
-+	help
-+	  Say Y here to enable the magnetic pogo-pin keyboard with touchpad
-+	  used by OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro.  The keyboard
-+	  MCU talks a framed protocol over a half-duplex UART.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called oneplus-pogo-kbd.
-+
- endif
-diff --git a/drivers/input/keyboard/Makefile b/drivers/input/keyboard/Makefile
-index 60bb7baf80..3554c50118 100644
---- a/drivers/input/keyboard/Makefile
-+++ b/drivers/input/keyboard/Makefile
-@@ -50,6 +50,7 @@ obj-$(CONFIG_KEYBOARD_NEWTON)		+= newtonkbd.o
- obj-$(CONFIG_KEYBOARD_NSPIRE)		+= nspire-keypad.o
- obj-$(CONFIG_KEYBOARD_OMAP)		+= omap-keypad.o
- obj-$(CONFIG_KEYBOARD_OMAP4)		+= omap4-keypad.o
-+obj-$(CONFIG_KEYBOARD_ONEPLUS_POGO)	+= oneplus-pogo-kbd.o
- obj-$(CONFIG_KEYBOARD_OPENCORES)	+= opencores-kbd.o
- obj-$(CONFIG_KEYBOARD_PINEPHONE)	+= pinephone-keyboard.o
- obj-$(CONFIG_KEYBOARD_PMIC8XXX)		+= pmic8xxx-keypad.o
-diff --git a/drivers/input/keyboard/oneplus-pogo-kbd.c b/drivers/input/keyboard/oneplus-pogo-kbd.c
-new file mode 100644
-index 0000000000..6208eda984
---- /dev/null
-+++ b/drivers/input/keyboard/oneplus-pogo-kbd.c
-@@ -0,0 +1,1272 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * OnePlus / OPPO Pad pogo-pin keyboard driver (Tinno keyboard MCU)
-+ *
-+ * The keyboard hangs off a half-duplex UART (921600 8N1) carried over the
-+ * pogo pins: a single data wire is shared by the host TX and the keyboard
-+ * TX.  The host TX is gated onto the wire by a PMIC GPIO which is only
-+ * asserted while a frame is being sent; every host frame is therefore
-+ * echoed back on RX.  The same wire is also routed to a plain GPIO that is
-+ * used for attach detection while the keyboard is unpowered.
-+ *
-+ * Frame format ("one wire bus"):
-+ *
-+ *   55 x8 | F1 | src | dst | cmd | len | payload[len] | crc_hi crc_lo | FE | AA x4
-+ *
-+ * src/dst are 0xA1 (keyboard) and 0xA2 (pad).  CRC16 uses the IBM polynomial
-+ * 0x8005 (MSB first, init 0xC596) over F1 .. payload.  Replies carry cmd + 1.
-+ *
-+ * Unsolicited keyboard frames: 0x01 keys (HID boot report), 0x02 consumer
-+ * keys (two LE16 HID usages), 0x03 touchpad, 0x2F sync/heartbeat (~100 ms).
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/input.h>
-+#include <linux/input/mt.h>
-+#include <linux/interrupt.h>
-+#include <linux/jiffies.h>
-+#include <linux/kernel.h>
-+#include <linux/leds.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/serdev.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/sysfs.h>
-+#include <linux/unaligned.h>
-+#include <linux/workqueue.h>
-+
-+#define POGO_BAUD		921600
-+
-+#define OWB_HEAD_SYNC		0x55
-+#define OWB_TAIL_SYNC		0xAA
-+#define OWB_START		0xF1
-+#define OWB_START_REPEAT	0xF2
-+#define OWB_END			0xFE
-+#define OWB_ADDR_KBD		0xA1
-+#define OWB_ADDR_PAD		0xA2
-+
-+#define OWB_HEAD_SYNC_LEN	8
-+#define OWB_TAIL_SYNC_LEN	4
-+#define OWB_HDR_LEN		5	/* start, src, dst, cmd, len */
-+#define OWB_TRAILER_LEN		5	/* crc(2), end, tail sync(2) seen on rx */
-+#define OWB_MAX_PAYLOAD		128
-+#define OWB_RX_BUF_LEN		(OWB_HDR_LEN + OWB_MAX_PAYLOAD + OWB_TRAILER_LEN)
-+#define OWB_TX_BUF_LEN		(OWB_HEAD_SYNC_LEN + OWB_HDR_LEN + OWB_MAX_PAYLOAD + \
-+				 2 + 1 + OWB_TAIL_SYNC_LEN)
-+
-+#define OWB_CRC_POLY		0x8005
-+#define OWB_CRC_INIT		0xC596
-+
-+/* main commands */
-+#define OWB_CMD_KEYS		0x01
-+#define OWB_CMD_MEDIA_KEYS	0x02
-+#define OWB_CMD_TOUCHPAD	0x03
-+#define OWB_CMD_PARAM_SET	0x20
-+#define OWB_CMD_SYNC_UPLOAD	0x2F
-+#define OWB_CMD_GENERAL		0x3A
-+#define OWB_CMD_GENERAL_ACK	0x3B
-+
-+/* 0x3A sub commands */
-+#define OWB_GEN_SLEEP		0x02
-+#define OWB_GEN_BATTERY_STATUS	0x0E
-+#define OWB_GEN_BRIGHTNESS	0x1C
-+
-+/* sync upload sub commands */
-+#define OWB_SYNC_PLUG_IN	0x01
-+#define OWB_SYNC_HEARTBEAT	0x05
-+
-+/* timing, all derived from the vendor driver */
-+#define POGO_TX_GATE_ON_US	450
-+#define POGO_TX_GATE_OFF_US	300
-+#define POGO_ECHO_TIMEOUT_MS	50
-+#define POGO_RESP_TIMEOUT_MS	100
-+#define POGO_XFER_RETRIES	3
-+#define POGO_DETECT_DEBOUNCE_MS	120
-+#define POGO_DETECT_SAMPLES	6	/* 6 x 20 ms, as the vendor driver */
-+#define POGO_DETECT_SAMPLE_MS	20
-+#define POGO_HB_POLL_MS		250
-+#define POGO_HB_TIMEOUT_MS	500	/* after the first sync frame */
-+#define POGO_BOOT_TIMEOUT_MS	2000	/* power on -> first sync frame */
-+#define POGO_RETRY_MIN_MS	1000
-+#define POGO_RETRY_MAX_MS	30000
-+
-+#define POGO_TOUCH_FINGERS	5
-+#define POGO_TOUCH_REC_LEN	5
-+#define POGO_KEY_REPORT_LEN	8
-+#define POGO_MEDIA_REPORT_LEN	4
-+#define POGO_MAC_LEN		6
-+#define POGO_BACKLIGHT_MAX	100	/* MCU accepts 0..100 */
-+
-+/*
-+ * Per-project hardware description, selected by the compatible string.
-+ * The 0x3A general sub-commands grew over the keyboard generations:
-+ * caihong (sm8650 era) has neither the wake notification nor a
-+ * backlight, erhai (sm8750 era) adds the wake notification, iceland
-+ * (sm8850 era) adds the keyboard backlight.
-+ */
-+#define POGO_FEAT_WAKE_NOTIFY	BIT(0)
-+#define POGO_FEAT_BACKLIGHT	BIT(1)
-+
-+static const char * const caihong_names[] = {
-+	"OPPO Pad 3 Pro Keyboard",
-+	"OnePlus Pad Pro Keyboard",
-+	"OnePlus Pad Smart Keyboard",
-+};
-+
-+static const char * const erhai_names[] = {
-+	"OPPO Pad 4 Pro Keyboard",
-+	"OnePlus Pad 2 Pro Keyboard",
-+	"OnePlus Pad 3 Keyboard",
-+};
-+
-+static const char * const iceland_names[] = {
-+	"OPPO Pad 5 Pro Smart Keyboard",
-+	"OnePlus Pad 3 Pro Smart Keyboard",
-+	"OnePlus Pad 4 Smart Keyboard",
-+};
-+
-+struct pogo_kbd_hw {
-+	unsigned int features;
-+	u32 tp_max_x, tp_max_y;
-+	u32 tp_res_x, tp_res_y;
-+	const char * const *names;
-+	unsigned int num_names;
-+};
-+
-+static const struct pogo_kbd_hw pogo_caihong_hw = {
-+	.tp_max_x = 2764,
-+	.tp_max_y = 1630,
-+	.names = caihong_names,
-+	.num_names = ARRAY_SIZE(caihong_names),
-+};
-+
-+static const struct pogo_kbd_hw pogo_erhai_hw = {
-+	.features = POGO_FEAT_WAKE_NOTIFY,
-+	.tp_max_x = 2764,
-+	.tp_max_y = 1630,
-+	.tp_res_x = 23,
-+	.tp_res_y = 23,
-+	.names = erhai_names,
-+	.num_names = ARRAY_SIZE(erhai_names),
-+};
-+
-+static const struct pogo_kbd_hw pogo_iceland_hw = {
-+	.features = POGO_FEAT_WAKE_NOTIFY | POGO_FEAT_BACKLIGHT,
-+	.tp_max_x = 2560,
-+	.tp_max_y = 1440,
-+	.tp_res_x = 24,
-+	.tp_res_y = 25,
-+	.names = iceland_names,
-+	.num_names = ARRAY_SIZE(iceland_names),
-+};
-+
-+struct pogo_kbd {
-+	struct serdev_device *serdev;
-+	struct device *dev;
-+
-+	struct gpio_desc *enable_gpio;
-+	struct gpio_desc *tx_en_gpio;
-+	struct gpio_desc *wake_gpio;
-+	struct regulator *vdd;
-+	int wake_irq;
-+	bool wake_irq_enabled;
-+
-+	/* rx frame assembly, serdev receive context only */
-+	u8 rx_buf[OWB_RX_BUF_LEN];
-+	unsigned int rx_len;
-+	unsigned int rx_expected;
-+	unsigned int sync_cnt;
-+	bool in_frame;
-+
-+	/* host -> keyboard transfers */
-+	struct mutex io_lock;
-+	struct mutex state_lock;
-+	struct completion echo_done;
-+	struct completion resp_done;
-+	u8 tx_cmd;
-+	bool tx_pending;
-+	bool quitting;
-+	u8 resp[OWB_MAX_PAYLOAD];
-+	unsigned int resp_len;
-+
-+	/* link state */
-+	bool powered;
-+	bool connected;
-+	bool hb_seen;		/* MCU left its plug-in phase */
-+	unsigned long last_rx;
-+	unsigned int retry_ms;
-+	u8 brand;
-+	const struct pogo_kbd_hw *hw;
-+	u8 mac[POGO_MAC_LEN];
-+	int battery_level;
-+
-+	struct delayed_work detect_work;
-+	struct delayed_work hb_work;
-+	struct work_struct plug_work;
-+	struct work_struct led_work;
-+	bool caps_led;
-+	struct led_classdev backlight;
-+	u8 brightness;
-+
-+	/* input */
-+	struct mutex input_lock;
-+	struct input_dev *kbd;
-+	struct input_dev *tp;
-+	u8 old_keys[POGO_KEY_REPORT_LEN];
-+	u8 old_media[POGO_MEDIA_REPORT_LEN];
-+	char kbd_name[64];
-+	char tp_name[64];
-+};
-+
-+/* HID boot keyboard usage -> linux keycode, identical to usbkbd + vendor extras */
-+static const unsigned char pogo_keycode[256] = {
-+	  0,  0,  0,  0, 30, 48, 46, 32, 18, 33, 34, 35, 23, 36, 37, 38,
-+	 50, 49, 24, 25, 16, 19, 31, 20, 22, 47, 17, 45, 21, 44,  2,  3,
-+	  4,  5,  6,  7,  8,  9, 10, 11, 28,  1, 14, 15, 57, 12, 13, 26,
-+	 27, 43, 43, 39, 40, 41, 51, 52, 53, 58, 59, 60, 61, 62, 63, 64,
-+	 65, 66, 67, 68, 87, 88, 99, 70, 119, 110, 102, 104, 111, 107, 109, 106,
-+	105, 108, 103, 69, 98, 55, 74, 78, 96, 79, 80, 81, 75, 76, 77, 71,
-+	 72, 73, 82, 83, 86, 127, 116, 117, 183, 184, 185, 186, 187, 188, 189, 190,
-+	191, 192, 193, 194, 134, 138, 130, 132, 128, 129, 131, 137, 133, 135, 136, 113,
-+	115, 114,  0,  0,  0, 121,  0, 89, 93, 124, 92, 94, 95,  0,  0,  0,
-+	122, 123, 90, 91, 85,  0,  0,  0,  0,  0,  0,  0, 111,  0,  0,  0,
-+	  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-+	  0,  0,  0,  0,  0,  0, 179, 180,  0,  0,  0,  0,  0,  0,  0,  0,
-+	  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
-+	  0,  0,  0,  0,  0,  0,  0,  0, 111,  0,  0,  0,  0,  0,  0,  0,
-+	 29, 42, 56, 125, 97, 54, 100, 126, 164, 166, 165, 163, 161, 115, 114, 113,
-+	150, 158, 159, 128, 136, 177, 178, 176, 142, 152, 173, 140,  0,  0,  0,  0
-+};
-+
-+/* HID consumer usage -> linux keycode for the function row */
-+static const struct {
-+	u16 usage;
-+	u16 keycode;
-+} pogo_media_keys[] = {
-+	{ 0x070, KEY_BRIGHTNESSDOWN },
-+	{ 0x06f, KEY_BRIGHTNESSUP },
-+	{ 0x0e2, KEY_MUTE },
-+	{ 0x0ea, KEY_VOLUMEDOWN },
-+	{ 0x0e9, KEY_VOLUMEUP },
-+	{ 0x224, KEY_BACK },
-+	{ 0x38e, KEY_SCREENLOCK },
-+	{ 0x390, KEY_KBD_LAYOUT_NEXT },
-+	{ 0x391, KEY_MICMUTE },
-+	{ 0x392, KEY_TOUCHPAD_TOGGLE },
-+	{ 0x393, KEY_SEARCH },
-+	{ 0x394, KEY_FULL_SCREEN },
-+	{ 0x395, KEY_SELECTIVE_SCREENSHOT },
-+	{ 0x397, KEY_PROG1 },
-+	{ 0x398, KEY_PROG2 },
-+	{ 0x399, KEY_PROG3 },
-+	{ 0x0cd, KEY_PLAYPAUSE },
-+	{ 0x0b5, KEY_NEXTSONG },
-+	{ 0x0b6, KEY_PREVIOUSSONG },
-+	{ 0x244, KEY_APPSELECT },
-+	{ 0x2fa, KEY_ASSISTANT },
-+	{ 0x1d0, KEY_FN },
-+};
-+
-+/* ------------------------------------------------------------------------ */
-+/* framing                                                                  */
-+
-+static u16 owb_crc16(const u8 *buf, unsigned int len)
-+{
-+	u16 crc = OWB_CRC_INIT;
-+	unsigned int i, bit;
-+
-+	for (i = 0; i < len; i++) {
-+		u8 data = buf[i];
-+
-+		for (bit = 0; bit < 8; bit++) {
-+			bool feedback = (crc ^ (data << 8)) & 0x8000;
-+
-+			crc <<= 1;
-+			if (feedback)
-+				crc ^= OWB_CRC_POLY;
-+			data <<= 1;
-+		}
-+	}
-+	return crc;
-+}
-+
-+static unsigned int owb_build_frame(u8 *out, u8 cmd, const u8 *payload, u8 len)
-+{
-+	unsigned int n = 0;
-+	u16 crc;
-+
-+	memset(out, OWB_HEAD_SYNC, OWB_HEAD_SYNC_LEN);
-+	n += OWB_HEAD_SYNC_LEN;
-+	out[n++] = OWB_START;
-+	out[n++] = OWB_ADDR_PAD;
-+	out[n++] = OWB_ADDR_KBD;
-+	out[n++] = cmd;
-+	out[n++] = len;
-+	memcpy(&out[n], payload, len);
-+	n += len;
-+	crc = owb_crc16(&out[OWB_HEAD_SYNC_LEN], OWB_HDR_LEN + len);
-+	out[n++] = crc >> 8;
-+	out[n++] = crc & 0xff;
-+	out[n++] = OWB_END;
-+	memset(&out[n], OWB_TAIL_SYNC, OWB_TAIL_SYNC_LEN);
-+	n += OWB_TAIL_SYNC_LEN;
-+
-+	return n;
-+}
-+
-+/* ------------------------------------------------------------------------ */
-+/* host -> keyboard                                                         */
-+
-+/*
-+ * Send cmd/payload and optionally wait for the cmd + 1 reply.  The reply
-+ * (cmd, len, data...) is copied to @resp when non-NULL and its length is
-+ * returned.  Process context only; serialised by io_lock.
-+ */
-+static int pogo_xfer(struct pogo_kbd *kb, u8 cmd, const u8 *payload, u8 len,
-+		     u8 *resp, unsigned int resp_size)
-+{
-+	u8 frame[OWB_TX_BUF_LEN];
-+	unsigned int frame_len;
-+	int attempt, ret = -ETIMEDOUT;
-+
-+	if (len > OWB_MAX_PAYLOAD)
-+		return -EINVAL;
-+
-+	frame_len = owb_build_frame(frame, cmd, payload, len);
-+	print_hex_dump_debug("pogo tx: ", DUMP_PREFIX_NONE, 32, 1, frame, frame_len, false);
-+
-+	mutex_lock(&kb->io_lock);
-+	for (attempt = 0; attempt < POGO_XFER_RETRIES; attempt++) {
-+		bool echoed;
-+
-+		/*
-+		 * Drop any late echo/reply of the previous attempt: with
-+		 * tx_pending cleared the RX path ignores frames until the
-+		 * transfer below re-arms, so a delayed reply cannot complete
-+		 * the fresh iteration or race the resp buffer.
-+		 */
-+		WRITE_ONCE(kb->tx_pending, false);
-+		reinit_completion(&kb->echo_done);
-+		reinit_completion(&kb->resp_done);
-+		kb->tx_cmd = cmd;
-+		WRITE_ONCE(kb->tx_pending, true);
-+
-+		gpiod_set_value_cansleep(kb->tx_en_gpio, 1);
-+		usleep_range(POGO_TX_GATE_ON_US, POGO_TX_GATE_ON_US + 50);
-+
-+		ret = serdev_device_write(kb->serdev, frame, frame_len,
-+					  msecs_to_jiffies(POGO_RESP_TIMEOUT_MS));
-+		if (ret >= 0)
-+			serdev_device_wait_until_sent(kb->serdev,
-+						      msecs_to_jiffies(20));
-+
-+		/*
-+		 * Release the wire as soon as the last bit is out: the MCU
-+		 * answers within a few hundred microseconds and would collide
-+		 * with our idle-high TX driver otherwise.  The echo is only
-+		 * checked afterwards, it is already queued in the tty buffer.
-+		 */
-+		usleep_range(POGO_TX_GATE_OFF_US, POGO_TX_GATE_OFF_US + 50);
-+		gpiod_set_value_cansleep(kb->tx_en_gpio, 0);
-+
-+		echoed = wait_for_completion_timeout(&kb->echo_done,
-+				msecs_to_jiffies(POGO_ECHO_TIMEOUT_MS)) != 0;
-+
-+		if (ret < 0) {
-+			dev_warn(kb->dev, "cmd 0x%02x write failed: %d\n", cmd, ret);
-+			continue;
-+		}
-+		if (!echoed) {
-+			dev_dbg(kb->dev, "cmd 0x%02x: no echo\n", cmd);
-+			ret = -EIO;
-+			continue;
-+		}
-+		if (!resp) {
-+			ret = 0;
-+			break;
-+		}
-+		if (wait_for_completion_timeout(&kb->resp_done,
-+				msecs_to_jiffies(POGO_RESP_TIMEOUT_MS))) {
-+			unsigned int n = min(kb->resp_len, resp_size);
-+
-+			/* stop the RX path before copying the reply out */
-+			WRITE_ONCE(kb->tx_pending, false);
-+			memcpy(resp, kb->resp, n);
-+			ret = n;
-+			break;
-+		}
-+		dev_dbg(kb->dev, "cmd 0x%02x: no reply\n", cmd);
-+		ret = -ETIMEDOUT;
-+	}
-+	WRITE_ONCE(kb->tx_pending, false);
-+	mutex_unlock(&kb->io_lock);
-+
-+	return ret;
-+}
-+
-+static int pogo_set_general(struct pogo_kbd *kb, u8 sub, u8 value)
-+{
-+	const u8 payload[] = { sub, 0x01, value };
-+	u8 resp[8];
-+	int ret;
-+
-+	ret = pogo_xfer(kb, OWB_CMD_GENERAL, payload, sizeof(payload),
-+			resp, sizeof(resp));
-+	if (ret < 0)
-+		return ret;
-+	if (ret < 3 || resp[0] != OWB_CMD_GENERAL_ACK || resp[2] != sub)
-+		return -EPROTO;
-+	return 0;
-+}
-+
-+static int pogo_set_leds(struct pogo_kbd *kb)
-+{
-+	/* parameter 0x0D "led state": caps, reserved, mute, mic */
-+	const u8 payload[] = { 0x0D, 0x04, kb->caps_led, 0x00, 0x00, 0x00 };
-+
-+	return pogo_xfer(kb, OWB_CMD_PARAM_SET, payload, sizeof(payload),
-+			 NULL, 0);
-+}
-+
-+/* ------------------------------------------------------------------------ */
-+/* input reporting (input_lock held)                                        */
-+
-+static void pogo_report_keys(struct pogo_kbd *kb, const u8 *rep)
-+{
-+	struct input_dev *input = kb->kbd;
-+	int i;
-+
-+	for (i = 0; i < 8; i++)
-+		input_report_key(input, pogo_keycode[i + 224], (rep[0] >> i) & 1);
-+
-+	for (i = 2; i < POGO_KEY_REPORT_LEN; i++) {
-+		u8 old = kb->old_keys[i], new = rep[i];
-+
-+		if (old > 3 && !memchr(rep + 2, old, 6)) {
-+			if (pogo_keycode[old])
-+				input_report_key(input, pogo_keycode[old], 0);
-+			else
-+				dev_dbg(kb->dev, "unknown scancode %#x released\n", old);
-+		}
-+		if (new > 3 && !memchr(kb->old_keys + 2, new, 6)) {
-+			if (pogo_keycode[new])
-+				input_report_key(input, pogo_keycode[new], 1);
-+			else
-+				dev_dbg(kb->dev, "unknown scancode %#x pressed\n", new);
-+		}
-+	}
-+	input_sync(input);
-+	memcpy(kb->old_keys, rep, POGO_KEY_REPORT_LEN);
-+}
-+
-+static int pogo_media_keycode(u16 usage)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(pogo_media_keys); i++)
-+		if (pogo_media_keys[i].usage == usage)
-+			return pogo_media_keys[i].keycode;
-+	return 0;
-+}
-+
-+static bool pogo_media_has(const u8 *rep, u16 usage)
-+{
-+	return get_unaligned_le16(rep) == usage ||
-+	       get_unaligned_le16(rep + 2) == usage;
-+}
-+
-+static void pogo_report_media(struct pogo_kbd *kb, const u8 *rep)
-+{
-+	struct input_dev *input = kb->kbd;
-+	int i;
-+
-+	for (i = 0; i < POGO_MEDIA_REPORT_LEN; i += 2) {
-+		u16 old = get_unaligned_le16(kb->old_media + i);
-+		u16 new = get_unaligned_le16(rep + i);
-+		int code;
-+
-+		if (old && !pogo_media_has(rep, old)) {
-+			code = pogo_media_keycode(old);
-+			if (code)
-+				input_report_key(input, code, 0);
-+		}
-+		if (new && !pogo_media_has(kb->old_media, new)) {
-+			code = pogo_media_keycode(new);
-+			if (code)
-+				input_report_key(input, code, 1);
-+			else
-+				dev_dbg(kb->dev, "unknown consumer usage %#x\n", new);
-+		}
-+	}
-+	input_sync(input);
-+	memcpy(kb->old_media, rep, POGO_MEDIA_REPORT_LEN);
-+}
-+
-+/*
-+ * Touchpad payload: fingers x {flags, x_lo, x_hi, y_lo, y_hi} followed by
-+ * an optional 16 bit pressure, a finger count byte and a button byte.
-+ * flags: [7:4] slot id, [1] down, [1:0] palm (2 = palm).
-+ */
-+static void pogo_report_touchpad(struct pogo_kbd *kb, const u8 *data,
-+				 unsigned int len)
-+{
-+	struct input_dev *input = kb->tp;
-+	unsigned int fingers, i;
-+	u8 buttons;
-+
-+	if (len < 2)
-+		return;
-+	buttons = data[len - 1];
-+	fingers = data[len - 2];
-+	if (fingers > POGO_TOUCH_FINGERS ||
-+	    fingers * POGO_TOUCH_REC_LEN + 2 > len)
-+		return;
-+
-+	for (i = 0; i < fingers; i++) {
-+		const u8 *rec = data + i * POGO_TOUCH_REC_LEN;
-+		unsigned int slot = rec[0] >> 4;
-+		bool down = rec[0] & BIT(1);
-+		unsigned int tool = (rec[0] & 0x03) == 0x02 ?
-+				    MT_TOOL_PALM : MT_TOOL_FINGER;
-+
-+		if (slot >= POGO_TOUCH_FINGERS)
-+			continue;
-+		input_mt_slot(input, slot);
-+		input_mt_report_slot_state(input, tool, down);
-+		if (down) {
-+			input_report_abs(input, ABS_MT_POSITION_X,
-+					 get_unaligned_le16(rec + 1));
-+			input_report_abs(input, ABS_MT_POSITION_Y,
-+					 get_unaligned_le16(rec + 3));
-+		}
-+	}
-+	input_mt_sync_frame(input);
-+	/* clickpad: libinput derives left/right from the finger position */
-+	input_report_key(input, BTN_LEFT, buttons & 0x03);
-+	input_sync(input);
-+}
-+
-+static void pogo_release_all(struct pogo_kbd *kb)
-+{
-+	static const u8 zeros[POGO_KEY_REPORT_LEN];
-+
-+	if (kb->kbd) {
-+		pogo_report_keys(kb, zeros);
-+		pogo_report_media(kb, zeros);
-+	}
-+	if (kb->tp) {
-+		input_mt_sync_frame(kb->tp);
-+		input_report_key(kb->tp, BTN_LEFT, 0);
-+		input_sync(kb->tp);
-+	}
-+}
-+
-+static int pogo_kbd_event(struct input_dev *input, unsigned int type,
-+			  unsigned int code, int value)
-+{
-+	struct pogo_kbd *kb = input_get_drvdata(input);
-+
-+	if (type != EV_LED || code != LED_CAPSL)
-+		return -EINVAL;
-+
-+	kb->caps_led = !!value;
-+	if (!READ_ONCE(kb->quitting))
-+		schedule_work(&kb->led_work);
-+	return 0;
-+}
-+
-+static int pogo_register_inputs(struct pogo_kbd *kb)
-+{
-+	struct input_dev *kbd, *tp;
-+	const char *name;
-+	int i, ret;
-+
-+	name = "Pogo Keyboard";
-+	if (kb->brand >= 1 && kb->brand <= kb->hw->num_names)
-+		name = kb->hw->names[kb->brand - 1];
-+	snprintf(kb->kbd_name, sizeof(kb->kbd_name), "%s", name);
-+	snprintf(kb->tp_name, sizeof(kb->tp_name), "%s Touchpad", name);
-+
-+	kbd = input_allocate_device();
-+	tp = input_allocate_device();
-+	if (!kbd || !tp) {
-+		ret = -ENOMEM;
-+		goto err_free;
-+	}
-+
-+	kbd->name = kb->kbd_name;
-+	kbd->phys = "pogo/input0";
-+	kbd->dev.parent = kb->dev;
-+	kbd->id.bustype = BUS_HOST;
-+	kbd->id.vendor = 0x22d9;
-+	kbd->id.product = 0x3869;
-+	kbd->id.version = 0x0010;
-+	kbd->event = pogo_kbd_event;
-+	input_set_drvdata(kbd, kb);
-+	__set_bit(EV_KEY, kbd->evbit);
-+	__set_bit(EV_REP, kbd->evbit);
-+	__set_bit(EV_LED, kbd->evbit);
-+	__set_bit(LED_CAPSL, kbd->ledbit);
-+	for (i = 0; i < ARRAY_SIZE(pogo_keycode); i++)
-+		if (pogo_keycode[i])
-+			__set_bit(pogo_keycode[i], kbd->keybit);
-+	for (i = 0; i < ARRAY_SIZE(pogo_media_keys); i++)
-+		__set_bit(pogo_media_keys[i].keycode, kbd->keybit);
-+
-+	tp->name = kb->tp_name;
-+	tp->phys = "pogo/input1";
-+	tp->dev.parent = kb->dev;
-+	tp->id.bustype = BUS_HOST;
-+	tp->id.vendor = 0x22d9;
-+	tp->id.product = 0x3869;
-+	tp->id.version = 0x0010;
-+	input_set_drvdata(tp, kb);
-+	__set_bit(EV_KEY, tp->evbit);
-+	__set_bit(BTN_LEFT, tp->keybit);
-+	__set_bit(INPUT_PROP_POINTER, tp->propbit);
-+	__set_bit(INPUT_PROP_BUTTONPAD, tp->propbit);
-+	input_set_abs_params(tp, ABS_MT_POSITION_X, 0, kb->hw->tp_max_x, 0, 0);
-+	input_set_abs_params(tp, ABS_MT_POSITION_Y, 0, kb->hw->tp_max_y, 0, 0);
-+	input_abs_set_res(tp, ABS_MT_POSITION_X, kb->hw->tp_res_x);
-+	input_abs_set_res(tp, ABS_MT_POSITION_Y, kb->hw->tp_res_y);
-+	ret = input_mt_init_slots(tp, POGO_TOUCH_FINGERS,
-+				  INPUT_MT_POINTER | INPUT_MT_DROP_UNUSED);
-+	if (ret)
-+		goto err_free;
-+
-+	ret = input_register_device(kbd);
-+	if (ret)
-+		goto err_free;
-+	ret = input_register_device(tp);
-+	if (ret) {
-+		input_unregister_device(kbd);
-+		kbd = NULL;
-+		goto err_free;
-+	}
-+
-+	mutex_lock(&kb->input_lock);
-+	kb->kbd = kbd;
-+	kb->tp = tp;
-+	mutex_unlock(&kb->input_lock);
-+	return 0;
-+
-+err_free:
-+	input_free_device(tp);
-+	input_free_device(kbd);
-+	return ret;
-+}
-+
-+static void pogo_unregister_inputs(struct pogo_kbd *kb)
-+{
-+	struct input_dev *kbd, *tp;
-+
-+	mutex_lock(&kb->input_lock);
-+	pogo_release_all(kb);
-+	kbd = kb->kbd;
-+	tp = kb->tp;
-+	kb->kbd = NULL;
-+	kb->tp = NULL;
-+	memset(kb->old_keys, 0, sizeof(kb->old_keys));
-+	memset(kb->old_media, 0, sizeof(kb->old_media));
-+	mutex_unlock(&kb->input_lock);
-+
-+	if (tp)
-+		input_unregister_device(tp);
-+	if (kbd)
-+		input_unregister_device(kbd);
-+}
-+
-+/* ------------------------------------------------------------------------ */
-+/* rx path (serdev receive context)                                         */
-+
-+static void pogo_handle_sync(struct pogo_kbd *kb, const u8 *p, unsigned int len)
-+{
-+	bool replug = false;
-+
-+	if (len < 2)
-+		return;
-+
-+	if (p[0] == OWB_SYNC_PLUG_IN && p[1] == 0x02 && len >= 9) {
-+		kb->brand = p[2];
-+		memcpy(kb->mac, &p[3], POGO_MAC_LEN);
-+		/*
-+		 * The MCU repeats this frame until the host has talked to it;
-+		 * only a plug-in frame after regular heartbeats is a re-plug.
-+		 */
-+		replug = kb->connected && kb->hb_seen;
-+	} else if (p[0] == OWB_SYNC_HEARTBEAT && p[1] == 0x02 && len >= 10) {
-+		kb->brand = p[3];
-+		memcpy(kb->mac, &p[4], POGO_MAC_LEN);
-+		kb->hb_seen = true;
-+	}
-+
-+	if (!kb->connected || replug) {
-+		kb->connected = true;
-+		kb->hb_seen = false;
-+		kb->retry_ms = POGO_RETRY_MIN_MS;
-+		if (!READ_ONCE(kb->quitting))
-+			schedule_work(&kb->plug_work);
-+	}
-+}
-+
-+static void pogo_handle_frame(struct pogo_kbd *kb, const u8 *f, unsigned int n)
-+{
-+	u8 src = f[1], cmd = f[3], len = f[4];
-+	const u8 *payload = &f[OWB_HDR_LEN];
-+
-+	if (src == OWB_ADDR_PAD) {
-+		/* our own frame echoed back through the shared wire */
-+		if (READ_ONCE(kb->tx_pending) && cmd == kb->tx_cmd)
-+			complete(&kb->echo_done);
-+		return;
-+	}
-+	if (src != OWB_ADDR_KBD)
-+		return;
-+
-+	kb->last_rx = jiffies;
-+
-+	switch (cmd) {
-+	case OWB_CMD_KEYS:
-+		if (len < POGO_KEY_REPORT_LEN)
-+			break;
-+		mutex_lock(&kb->input_lock);
-+		if (kb->kbd)
-+			pogo_report_keys(kb, payload);
-+		mutex_unlock(&kb->input_lock);
-+		break;
-+	case OWB_CMD_MEDIA_KEYS:
-+		if (len < POGO_MEDIA_REPORT_LEN)
-+			break;
-+		mutex_lock(&kb->input_lock);
-+		if (kb->kbd)
-+			pogo_report_media(kb, payload);
-+		mutex_unlock(&kb->input_lock);
-+		break;
-+	case OWB_CMD_TOUCHPAD:
-+		mutex_lock(&kb->input_lock);
-+		if (kb->tp)
-+			pogo_report_touchpad(kb, payload, len);
-+		mutex_unlock(&kb->input_lock);
-+		break;
-+	case OWB_CMD_SYNC_UPLOAD:
-+		pogo_handle_sync(kb, payload, len);
-+		break;
-+	default:
-+		if (cmd == OWB_CMD_GENERAL_ACK && len >= 4 &&
-+		    payload[0] == OWB_GEN_BATTERY_STATUS)
-+			kb->battery_level = payload[2];
-+
-+		if (READ_ONCE(kb->tx_pending) && cmd == kb->tx_cmd + 1) {
-+			/* reply layout for callers: cmd, len, payload */
-+			kb->resp_len = min_t(unsigned int, len + 2, sizeof(kb->resp));
-+			memcpy(kb->resp, &f[3], kb->resp_len);
-+			complete(&kb->resp_done);
-+		} else {
-+			dev_dbg(kb->dev, "unhandled frame cmd 0x%02x len %u\n",
-+				cmd, len);
-+		}
-+		break;
-+	}
-+}
-+
-+static void pogo_rx_frame_done(struct pogo_kbd *kb)
-+{
-+	const u8 *f = kb->rx_buf;
-+	unsigned int n = kb->rx_len;
-+	u16 crc = (f[n - 5] << 8) | f[n - 4];
-+
-+	if (f[n - 3] != OWB_END || f[n - 2] != OWB_TAIL_SYNC ||
-+	    f[n - 1] != OWB_TAIL_SYNC) {
-+		dev_dbg(kb->dev, "bad frame trailer\n");
-+		return;
-+	}
-+	if (crc != owb_crc16(f, n - 5)) {
-+		dev_dbg(kb->dev, "bad crc %04x\n", crc);
-+		return;
-+	}
-+	pogo_handle_frame(kb, f, n);
-+}
-+
-+static void pogo_rx_byte(struct pogo_kbd *kb, u8 c)
-+{
-+	if (!kb->in_frame) {
-+		if (c == OWB_HEAD_SYNC) {
-+			kb->sync_cnt++;
-+			return;
-+		}
-+		if ((c == OWB_START || c == OWB_START_REPEAT) &&
-+		    kb->sync_cnt >= 4) {
-+			kb->in_frame = true;
-+			kb->rx_len = 0;
-+			kb->rx_expected = 0;
-+			kb->rx_buf[kb->rx_len++] = c;
-+		}
-+		kb->sync_cnt = 0;
-+		return;
-+	}
-+
-+	kb->rx_buf[kb->rx_len++] = c;
-+
-+	if (kb->rx_len == OWB_HDR_LEN) {
-+		kb->rx_expected = OWB_HDR_LEN + c + OWB_TRAILER_LEN;
-+		if (kb->rx_expected > sizeof(kb->rx_buf)) {
-+			kb->in_frame = false;
-+			return;
-+		}
-+	}
-+	if (!kb->rx_expected || kb->rx_len < kb->rx_expected)
-+		return;
-+
-+	kb->in_frame = false;
-+	pogo_rx_frame_done(kb);
-+}
-+
-+static size_t pogo_receive_buf(struct serdev_device *serdev, const u8 *data,
-+			       size_t count)
-+{
-+	struct pogo_kbd *kb = serdev_device_get_drvdata(serdev);
-+	size_t i;
-+
-+	/* teardown: no new work off the RX path once remove started */
-+	if (READ_ONCE(kb->quitting))
-+		return 0;
-+
-+	print_hex_dump_debug("pogo rx: ", DUMP_PREFIX_NONE, 32, 1, data, count, false);
-+	for (i = 0; i < count; i++)
-+		pogo_rx_byte(kb, data[i]);
-+	return count;
-+}
-+
-+static const struct serdev_device_ops pogo_serdev_ops = {
-+	.receive_buf = pogo_receive_buf,
-+	.write_wakeup = serdev_device_write_wakeup,
-+};
-+
-+/* ------------------------------------------------------------------------ */
-+/* power / attach state machine (process context)                           */
-+
-+static void pogo_wake_irq_enable(struct pogo_kbd *kb, bool enable)
-+{
-+	if (enable == kb->wake_irq_enabled)
-+		return;
-+	if (enable) {
-+		/*
-+		 * Update the state before enabling: the ISR may fire on
-+		 * another CPU the moment enable_irq() runs and flip the
-+		 * state to false; assigning after enable_irq() would
-+		 * clobber that and desynchronise software and hardware.
-+		 */
-+		kb->wake_irq_enabled = true;
-+		enable_irq(kb->wake_irq);
-+	} else {
-+		/* disable_irq() waits for a running ISR before returning */
-+		disable_irq(kb->wake_irq);
-+		kb->wake_irq_enabled = false;
-+	}
-+}
-+
-+static void pogo_power_on(struct pogo_kbd *kb)
-+{
-+	int ret;
-+
-+	dev_dbg(kb->dev, "power on\n");
-+	mutex_lock(&kb->state_lock);
-+	kb->connected = false;
-+	kb->hb_seen = false;
-+	kb->battery_level = -1;
-+	kb->last_rx = jiffies;
-+	kb->powered = true;
-+	mutex_unlock(&kb->state_lock);
-+	if (kb->vdd) {
-+		ret = regulator_enable(kb->vdd);
-+		if (ret)
-+			dev_warn(kb->dev, "failed to enable vdd: %d\n", ret);
-+	}
-+	if (kb->enable_gpio)
-+		gpiod_set_value_cansleep(kb->enable_gpio, 1);
-+	mod_delayed_work(system_dfl_wq, &kb->hb_work,
-+			 msecs_to_jiffies(POGO_HB_POLL_MS));
-+}
-+
-+static void pogo_power_off(struct pogo_kbd *kb)
-+{
-+	bool was_connected;
-+
-+	mutex_lock(&kb->state_lock);
-+	was_connected = kb->connected;
-+	kb->connected = false;
-+	kb->powered = false;
-+	mutex_unlock(&kb->state_lock);
-+
-+	dev_dbg(kb->dev, "power off\n");
-+	if (kb->enable_gpio)
-+		gpiod_set_value_cansleep(kb->enable_gpio, 0);
-+	if (kb->vdd && regulator_disable(kb->vdd))
-+		dev_warn(kb->dev, "failed to disable vdd\n");
-+	if (was_connected)
-+		dev_info(kb->dev, "keyboard detached\n");
-+
-+	/*
-+	 * Unregister whenever the devices exist, not only when connected:
-+	 * pogo_plug_work() can race a disconnect and register them after
-+	 * this function already ran once, and pogo_remove() relies on this
-+	 * to release them.  No-op when already unregistered.
-+	 */
-+	pogo_unregister_inputs(kb);
-+}
-+
-+static void pogo_detect_work(struct work_struct *work)
-+{
-+	struct pogo_kbd *kb = container_of(work, struct pogo_kbd,
-+					   detect_work.work);
-+
-+	int i;
-+
-+	if (READ_ONCE(kb->quitting) || kb->powered)
-+		return;
-+
-+	/* the unpowered keyboard holds the wire low; require a stable level */
-+	for (i = 0; i < POGO_DETECT_SAMPLES; i++) {
-+		if (!gpiod_get_value_cansleep(kb->wake_gpio))
-+			break;
-+		msleep(POGO_DETECT_SAMPLE_MS);
-+	}
-+	if (i == POGO_DETECT_SAMPLES) {
-+		pogo_power_on(kb);
-+		return;
-+	}
-+
-+	kb->retry_ms = POGO_RETRY_MIN_MS;
-+	pogo_wake_irq_enable(kb, true);
-+	/* the edge may have happened before the irq was armed */
-+	if (!READ_ONCE(kb->quitting) && gpiod_get_value_cansleep(kb->wake_gpio))
-+		mod_delayed_work(system_dfl_wq, &kb->detect_work,
-+				 msecs_to_jiffies(POGO_DETECT_DEBOUNCE_MS));
-+}
-+
-+static void pogo_hb_work(struct work_struct *work)
-+{
-+	struct pogo_kbd *kb = container_of(work, struct pogo_kbd, hb_work.work);
-+	unsigned int timeout = kb->connected ? POGO_HB_TIMEOUT_MS :
-+					       POGO_BOOT_TIMEOUT_MS;
-+
-+	if (!kb->powered)
-+		return;
-+
-+	if (time_before(jiffies, kb->last_rx + msecs_to_jiffies(timeout))) {
-+		if (!READ_ONCE(kb->quitting))
-+			schedule_delayed_work(&kb->hb_work,
-+					      msecs_to_jiffies(POGO_HB_POLL_MS));
-+		return;
-+	}
-+
-+	dev_dbg(kb->dev, "heartbeat lost (%s)\n",
-+		kb->connected ? "connected" : "booting");
-+	pogo_power_off(kb);
-+
-+	/* re-arm: retry while the wake line still reports a keyboard */
-+	if (!READ_ONCE(kb->quitting))
-+		schedule_delayed_work(&kb->detect_work,
-+				      msecs_to_jiffies(kb->retry_ms));
-+	kb->retry_ms = min(kb->retry_ms * 2, POGO_RETRY_MAX_MS);
-+}
-+
-+static void pogo_plug_work(struct work_struct *work)
-+{
-+	struct pogo_kbd *kb = container_of(work, struct pogo_kbd, plug_work);
-+	int ret;
-+
-+	if (READ_ONCE(kb->quitting) || !kb->powered || !kb->connected)
-+		return;
-+
-+	if (!kb->kbd) {
-+		ret = pogo_register_inputs(kb);
-+		if (ret) {
-+			dev_err(kb->dev, "failed to register input devices: %d\n",
-+				ret);
-+			return;
-+		}
-+		/*
-+		 * A disconnect may have raced the registration: power_off()
-+		 * could have run before kb->kbd was assigned and therefore
-+		 * could not unregister.  Re-check under state_lock and undo.
-+		 */
-+		mutex_lock(&kb->state_lock);
-+		if (!kb->powered) {
-+			mutex_unlock(&kb->state_lock);
-+			pogo_unregister_inputs(kb);
-+			return;
-+		}
-+		mutex_unlock(&kb->state_lock);
-+		dev_info(kb->dev, "keyboard attached: %s (brand %u, mac %pM)\n",
-+			 kb->kbd_name, kb->brand, kb->mac);
-+	}
-+
-+	/*
-+	 * Report the host as awake: this is what moves the MCU from the
-+	 * repeated plug-in sync frames to regular heartbeats.  Then restore
-+	 * the host side state on the (possibly re-plugged) MCU.
-+	 */
-+	/* caihong era MCUs have no wake notification sub-command */
-+	if (kb->hw->features & POGO_FEAT_WAKE_NOTIFY) {
-+		ret = pogo_set_general(kb, OWB_GEN_SLEEP, 0);
-+		if (ret)
-+			dev_warn(kb->dev, "wake notify failed: %d\n", ret);
-+	}
-+	pogo_set_leds(kb);
-+	if (kb->brightness)
-+		pogo_set_general(kb, OWB_GEN_BRIGHTNESS, kb->brightness);
-+}
-+
-+/* ------------------------------------------------------------------------ */
-+/* keyboard backlight as a LED class device (picked up by UPower/GNOME)    */
-+
-+static int pogo_backlight_set(struct led_classdev *cdev, enum led_brightness value)
-+{
-+	struct pogo_kbd *kb = container_of(cdev, struct pogo_kbd, backlight);
-+
-+	kb->brightness = value;
-+	/* when detached just remember the level; plug_work restores it */
-+	if (!kb->connected)
-+		return 0;
-+	return pogo_set_general(kb, OWB_GEN_BRIGHTNESS, value);
-+}
-+
-+static int pogo_register_backlight(struct pogo_kbd *kb)
-+{
-+	struct led_init_data init_data = {
-+		/* no colour: yields "pogo-keyboard::kbd_backlight" */
-+		.default_label = ":" LED_FUNCTION_KBD_BACKLIGHT,
-+		.devicename = "pogo-keyboard",
-+	};
-+
-+	kb->backlight.max_brightness = POGO_BACKLIGHT_MAX;
-+	kb->backlight.brightness_set_blocking = pogo_backlight_set;
-+	kb->backlight.flags = LED_CORE_SUSPENDRESUME;
-+
-+	return devm_led_classdev_register_ext(kb->dev, &kb->backlight, &init_data);
-+}
-+
-+static void pogo_led_work(struct work_struct *work)
-+{
-+	struct pogo_kbd *kb = container_of(work, struct pogo_kbd, led_work);
-+
-+	if (kb->connected)
-+		pogo_set_leds(kb);
-+}
-+
-+static irqreturn_t pogo_wake_isr(int irq, void *data)
-+{
-+	struct pogo_kbd *kb = data;
-+
-+	/* the wire carries UART traffic once powered; stay quiet until then */
-+	disable_irq_nosync(irq);
-+	kb->wake_irq_enabled = false;
-+	if (!READ_ONCE(kb->quitting))
-+		mod_delayed_work(system_dfl_wq, &kb->detect_work,
-+				 msecs_to_jiffies(POGO_DETECT_DEBOUNCE_MS));
-+	return IRQ_HANDLED;
-+}
-+
-+/* ------------------------------------------------------------------------ */
-+/* sysfs: keyboard battery and link state                                   */
-+
-+static ssize_t battery_level_show(struct device *dev,
-+				  struct device_attribute *attr, char *buf)
-+{
-+	struct pogo_kbd *kb = dev_get_drvdata(dev);
-+
-+	if (!kb->connected)
-+		return -ENODEV;
-+	/* only keyboards with a battery push 0x0E status frames */
-+	if (kb->battery_level < 0)
-+		return -ENODATA;
-+	return sysfs_emit(buf, "%d\n", kb->battery_level);
-+}
-+static DEVICE_ATTR_RO(battery_level);
-+
-+static ssize_t connected_show(struct device *dev,
-+			      struct device_attribute *attr, char *buf)
-+{
-+	struct pogo_kbd *kb = dev_get_drvdata(dev);
-+
-+	return sysfs_emit(buf, "%d\n", kb->connected);
-+}
-+static DEVICE_ATTR_RO(connected);
-+
-+static struct attribute *pogo_attrs[] = {
-+	&dev_attr_battery_level.attr,
-+	&dev_attr_connected.attr,
-+	NULL
-+};
-+ATTRIBUTE_GROUPS(pogo);
-+
-+/* ------------------------------------------------------------------------ */
-+/* probe / remove                                                           */
-+
-+static int pogo_parse_dt(struct pogo_kbd *kb)
-+{
-+	struct device *dev = kb->dev;
-+
-+	kb->vdd = devm_regulator_get_optional(dev, "vdd");
-+	if (IS_ERR(kb->vdd)) {
-+		if (PTR_ERR(kb->vdd) == -ENODEV)
-+			kb->vdd = NULL;
-+		else
-+			return dev_err_probe(dev, PTR_ERR(kb->vdd), "vdd supply\n");
-+	}
-+
-+	kb->enable_gpio = devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_LOW);
-+	if (IS_ERR(kb->enable_gpio))
-+		return dev_err_probe(dev, PTR_ERR(kb->enable_gpio), "enable gpio\n");
-+
-+	kb->tx_en_gpio = devm_gpiod_get(dev, "tx-enable", GPIOD_OUT_LOW);
-+	if (IS_ERR(kb->tx_en_gpio))
-+		return dev_err_probe(dev, PTR_ERR(kb->tx_en_gpio),
-+				     "tx-enable gpio\n");
-+
-+	kb->wake_gpio = devm_gpiod_get(dev, "wake", GPIOD_IN);
-+	if (IS_ERR(kb->wake_gpio))
-+		return dev_err_probe(dev, PTR_ERR(kb->wake_gpio), "wake gpio\n");
-+
-+	kb->wake_irq = gpiod_to_irq(kb->wake_gpio);
-+	if (kb->wake_irq < 0)
-+		return dev_err_probe(dev, kb->wake_irq, "wake irq\n");
-+
-+	return 0;
-+}
-+
-+static int pogo_probe(struct serdev_device *serdev)
-+{
-+	struct device *dev = &serdev->dev;
-+	struct pogo_kbd *kb;
-+	int ret;
-+
-+	kb = devm_kzalloc(dev, sizeof(*kb), GFP_KERNEL);
-+	if (!kb)
-+		return -ENOMEM;
-+
-+	kb->serdev = serdev;
-+	kb->dev = dev;
-+	kb->hw = device_get_match_data(dev);
-+	kb->battery_level = -1;
-+	kb->retry_ms = POGO_RETRY_MIN_MS;
-+	mutex_init(&kb->io_lock);
-+	mutex_init(&kb->input_lock);
-+	mutex_init(&kb->state_lock);
-+	init_completion(&kb->echo_done);
-+	init_completion(&kb->resp_done);
-+	INIT_DELAYED_WORK(&kb->detect_work, pogo_detect_work);
-+	INIT_DELAYED_WORK(&kb->hb_work, pogo_hb_work);
-+	INIT_WORK(&kb->plug_work, pogo_plug_work);
-+	INIT_WORK(&kb->led_work, pogo_led_work);
-+	serdev_device_set_drvdata(serdev, kb);
-+
-+	ret = pogo_parse_dt(kb);
-+	if (ret)
-+		return ret;
-+
-+	serdev_device_set_client_ops(serdev, &pogo_serdev_ops);
-+	ret = devm_serdev_device_open(dev, serdev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to open serdev\n");
-+
-+	ret = serdev_device_set_baudrate(serdev, POGO_BAUD);
-+	if (ret != POGO_BAUD)
-+		dev_warn(dev, "baudrate set to %d instead of %d\n", ret, POGO_BAUD);
-+	serdev_device_set_flow_control(serdev, false);
-+	ret = serdev_device_set_parity(serdev, SERDEV_PARITY_NONE);
-+	if (ret) {
-+		ret = dev_err_probe(dev, ret, "failed to set parity\n");
-+		goto err_shutdown;
-+	}
-+
-+	if (kb->hw->features & POGO_FEAT_BACKLIGHT) {
-+		ret = pogo_register_backlight(kb);
-+		if (ret) {
-+			ret = dev_err_probe(dev, ret, "failed to register backlight\n");
-+			goto err_shutdown;
-+		}
-+	}
-+
-+	ret = devm_request_irq(dev, kb->wake_irq, pogo_wake_isr,
-+			       IRQF_TRIGGER_FALLING | IRQF_NO_AUTOEN,
-+			       dev_name(dev), kb);
-+	if (ret) {
-+		ret = dev_err_probe(dev, ret, "failed to request wake irq\n");
-+		goto err_shutdown;
-+	}
-+
-+	/* evaluate the current attach state; enables the irq when idle */
-+	schedule_delayed_work(&kb->detect_work,
-+			      msecs_to_jiffies(POGO_DETECT_DEBOUNCE_MS));
-+
-+	dev_dbg(dev, "pogo keyboard link ready (wake irq %d)\n", kb->wake_irq);
-+	return 0;
-+
-+err_shutdown:
-+	/*
-+	 * The serdev stays open until devres cleanup runs after probe
-+	 * fails, and the RX path can already have queued work: tear it
-+	 * down here instead of relying on remove(), which is not called
-+	 * for a failed probe.
-+	 */
-+	WRITE_ONCE(kb->quitting, true);
-+	cancel_delayed_work_sync(&kb->detect_work);
-+	cancel_delayed_work_sync(&kb->hb_work);
-+	cancel_work_sync(&kb->plug_work);
-+	cancel_work_sync(&kb->led_work);
-+	return ret;
-+}
-+
-+static void pogo_remove(struct serdev_device *serdev)
-+{
-+	struct pogo_kbd *kb = serdev_device_get_drvdata(serdev);
-+
-+	/*
-+	 * Stop the world first: with quitting set, the RX path and the
-+	 * works stop queueing each other, so the cancels below cannot be
-+	 * undone again.  The wake IRQ is disabled (and any in-flight ISR
-+	 * finished) before detect_work is cancelled.
-+	 */
-+	WRITE_ONCE(kb->quitting, true);
-+	pogo_wake_irq_enable(kb, false);
-+	cancel_delayed_work_sync(&kb->detect_work);
-+	cancel_delayed_work_sync(&kb->hb_work);
-+	cancel_work_sync(&kb->plug_work);
-+
-+	/* unregisters the input devices, the last possible led_work queuer */
-+	pogo_power_off(kb);
-+
-+	/* flush a led_work queued before the inputs went away */
-+	cancel_work_sync(&kb->led_work);
-+}
-+
-+static const struct of_device_id pogo_of_match[] = {
-+	{ .compatible = "oneplus,caihong-pogo-keyboard", .data = &pogo_caihong_hw },
-+	{ .compatible = "oneplus,erhai-pogo-keyboard", .data = &pogo_erhai_hw },
-+	{ .compatible = "oneplus,iceland-pogo-keyboard", .data = &pogo_iceland_hw },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, pogo_of_match);
-+
-+static struct serdev_device_driver pogo_driver = {
-+	.probe = pogo_probe,
-+	.remove = pogo_remove,
-+	.driver = {
-+		.name = "oneplus-pogo-kbd",
-+		.of_match_table = pogo_of_match,
-+		.dev_groups = pogo_groups,
-+	},
-+};
-+module_serdev_device_driver(pogo_driver);
-+
-+MODULE_DESCRIPTION("OnePlus/OPPO Pad pogo-pin keyboard driver");
-+MODULE_LICENSE("GPL");
--- 
-2.53.0
+[Severity: Low]
+Should resp[] be sized OWB_MAX_PAYLOAD + 2?  pogo_handle_frame() copies
+cmd, len and payload (len + 2 bytes, up to 130 bytes) into kb->resp and
+clamps to sizeof(kb->resp), which truncates the last two bytes of a
+maximum-length reply.
 
+[ ... ]
+
+> +static int pogo_xfer(struct pogo_kbd *kb, u8 cmd, const u8 *payload, u8 =
+len,
+> +		     u8 *resp, unsigned int resp_size)
+> +{
+> +	u8 frame[OWB_TX_BUF_LEN];
+> +	unsigned int frame_len;
+> +	int attempt, ret =3D -ETIMEDOUT;
+> +
+> +	if (len > OWB_MAX_PAYLOAD)
+> +		return -EINVAL;
+> +
+> +	frame_len =3D owb_build_frame(frame, cmd, payload, len);
+> +	print_hex_dump_debug("pogo tx: ", DUMP_PREFIX_NONE, 32, 1, frame, frame=
+_len, false);
+> +
+> +	mutex_lock(&kb->io_lock);
+> +	for (attempt =3D 0; attempt < POGO_XFER_RETRIES; attempt++) {
+> +		bool echoed;
+> +
+> +		/*
+> +		 * Drop any late echo/reply of the previous attempt: with
+> +		 * tx_pending cleared the RX path ignores frames until the
+> +		 * transfer below re-arms, so a delayed reply cannot complete
+> +		 * the fresh iteration or race the resp buffer.
+> +		 */
+> +		WRITE_ONCE(kb->tx_pending, false);
+> +		reinit_completion(&kb->echo_done);
+> +		reinit_completion(&kb->resp_done);
+> +		kb->tx_cmd =3D cmd;
+> +		WRITE_ONCE(kb->tx_pending, true);
+> +
+> +		gpiod_set_value_cansleep(kb->tx_en_gpio, 1);
+> +		usleep_range(POGO_TX_GATE_ON_US, POGO_TX_GATE_ON_US + 50);
+> +
+> +		ret =3D serdev_device_write(kb->serdev, frame, frame_len,
+> +					  msecs_to_jiffies(POGO_RESP_TIMEOUT_MS));
+> +		if (ret >=3D 0)
+> +			serdev_device_wait_until_sent(kb->serdev,
+> +						      msecs_to_jiffies(20));
+> +
+> +		/*
+> +		 * Release the wire as soon as the last bit is out: the MCU
+> +		 * answers within a few hundred microseconds and would collide
+> +		 * with our idle-high TX driver otherwise.  The echo is only
+> +		 * checked afterwards, it is already queued in the tty buffer.
+> +		 */
+> +		usleep_range(POGO_TX_GATE_OFF_US, POGO_TX_GATE_OFF_US + 50);
+> +		gpiod_set_value_cansleep(kb->tx_en_gpio, 0);
+> +
+> +		echoed =3D wait_for_completion_timeout(&kb->echo_done,
+> +				msecs_to_jiffies(POGO_ECHO_TIMEOUT_MS)) !=3D 0;
+> +
+> +		if (ret < 0) {
+> +			dev_warn(kb->dev, "cmd 0x%02x write failed: %d\n", cmd, ret);
+> +			continue;
+> +		}
+> +		if (!echoed) {
+> +			dev_dbg(kb->dev, "cmd 0x%02x: no echo\n", cmd);
+> +			ret =3D -EIO;
+> +			continue;
+> +		}
+> +		if (!resp) {
+> +			ret =3D 0;
+> +			break;
+> +		}
+> +		if (wait_for_completion_timeout(&kb->resp_done,
+> +				msecs_to_jiffies(POGO_RESP_TIMEOUT_MS))) {
+> +			unsigned int n =3D min(kb->resp_len, resp_size);
+> +
+> +			/* stop the RX path before copying the reply out */
+> +			WRITE_ONCE(kb->tx_pending, false);
+> +			memcpy(resp, kb->resp, n);
+> +			ret =3D n;
+> +			break;
+> +		}
+
+[Severity: Medium]
+Can a late echo or reply from a timed-out attempt race with the next retry
+or with the response copy in pogo_xfer()?
+
+CPU0 (pogo_xfer)                  CPU1 (pogo_handle_frame)
+wait_for_completion_timeout()
+  /* times out */
+WRITE_ONCE(kb->tx_pending, false)
+reinit_completion(&kb->echo_done)
+reinit_completion(&kb->resp_done)
+kb->tx_cmd =3D cmd
+WRITE_ONCE(kb->tx_pending, true)
+                                  /* late reply from attempt 0 */
+                                  if (READ_ONCE(kb->tx_pending) && ...)
+                                    memcpy(kb->resp, ...)
+                                    complete(&kb->resp_done)
+gpiod_set_value_cansleep(..., 1)
+serdev_device_write(...)
+...
+wait_for_completion_timeout(&kb->resp_done)
+  /* returns immediately on stale reply */
+  n =3D min(kb->resp_len, resp_size)
+  WRITE_ONCE(kb->tx_pending, false)
+                                  /* actual reply for attempt 1 */
+                                  kb->resp_len =3D ...
+                                  memcpy(kb->resp, ...) <-- data race
+  memcpy(resp, kb->resp, n)
+
+tx_pending is re-armed at the top of the retry loop before the new frame
+is transmitted, and pogo_handle_frame() neither holds a lock nor clears
+tx_pending when writing kb->resp_len and kb->resp.  Guarding tx_pending,
+resp_len and resp with a spinlock will serialize the RX callback against
+retry setup and reply copying.
+
+[ ... ]
+
+> +	tp->name =3D kb->tp_name;
+> +	tp->phys =3D "pogo/input1";
+> +	tp->dev.parent =3D kb->dev;
+> +	tp->id.bustype =3D BUS_HOST;
+> +	tp->id.vendor =3D 0x22d9;
+> +	tp->id.product =3D 0x3869;
+> +	tp->id.version =3D 0x0010;
+> +	input_set_drvdata(tp, kb);
+> +	__set_bit(EV_KEY, tp->evbit);
+> +	__set_bit(BTN_LEFT, tp->keybit);
+> +	__set_bit(INPUT_PROP_POINTER, tp->propbit);
+> +	__set_bit(INPUT_PROP_BUTTONPAD, tp->propbit);
+> +	input_set_abs_params(tp, ABS_MT_POSITION_X, 0, kb->hw->tp_max_x, 0, 0);
+> +	input_set_abs_params(tp, ABS_MT_POSITION_Y, 0, kb->hw->tp_max_y, 0, 0);
+> +	input_abs_set_res(tp, ABS_MT_POSITION_X, kb->hw->tp_res_x);
+> +	input_abs_set_res(tp, ABS_MT_POSITION_Y, kb->hw->tp_res_y);
+> +	ret =3D input_mt_init_slots(tp, POGO_TOUCH_FINGERS,
+> +				  INPUT_MT_POINTER | INPUT_MT_DROP_UNUSED);
+
+[Severity: Medium]
+Does pogo_register_inputs() need to register ABS_MT_TOOL_TYPE on tp?
+
+pogo_report_touchpad() passes MT_TOOL_PALM or MT_TOOL_FINGER to
+input_mt_report_slot_state(), which emits ABS_MT_TOOL_TYPE.  Because
+input_mt_init_slots() only sets up ABS_MT_SLOT and ABS_MT_TRACKING_ID, the
+input core drops ABS_MT_TOOL_TYPE events unless input_set_abs_params(tp,
+ABS_MT_TOOL_TYPE, 0, MT_TOOL_PALM, 0, 0) is called, leaving palm contacts
+indistinguishable from finger touches.
+
+[ ... ]
+
+> +static void pogo_handle_sync(struct pogo_kbd *kb, const u8 *p, unsigned =
+int len)
+> +{
+> +	bool replug =3D false;
+> +
+> +	if (len < 2)
+> +		return;
+> +
+> +	if (p[0] =3D=3D OWB_SYNC_PLUG_IN && p[1] =3D=3D 0x02 && len >=3D 9) {
+> +		kb->brand =3D p[2];
+> +		memcpy(kb->mac, &p[3], POGO_MAC_LEN);
+> +		/*
+> +		 * The MCU repeats this frame until the host has talked to it;
+> +		 * only a plug-in frame after regular heartbeats is a re-plug.
+> +		 */
+> +		replug =3D kb->connected && kb->hb_seen;
+> +	} else if (p[0] =3D=3D OWB_SYNC_HEARTBEAT && p[1] =3D=3D 0x02 && len >=
+=3D 10) {
+> +		kb->brand =3D p[3];
+> +		memcpy(kb->mac, &p[4], POGO_MAC_LEN);
+> +		kb->hb_seen =3D true;
+> +	}
+> +
+> +	if (!kb->connected || replug) {
+> +		kb->connected =3D true;
+> +		kb->hb_seen =3D false;
+> +		kb->retry_ms =3D POGO_RETRY_MIN_MS;
+> +		if (!READ_ONCE(kb->quitting))
+> +			schedule_work(&kb->plug_work);
+> +	}
+> +}
+
+[Severity: Medium]
+Can a queued sync frame processed concurrently with pogo_power_off() leave
+kb->connected stuck at true while kb->powered is false?
+
+CPU0 (pogo_hb_work)               CPU1 (pogo_receive_buf)
+pogo_power_off()
+  mutex_lock(&kb->state_lock)
+  kb->connected =3D false
+  kb->powered =3D false
+  mutex_unlock(&kb->state_lock)
+                                  pogo_handle_sync()
+                                    if (!kb->connected || replug)
+                                      kb->connected =3D true
+                                      schedule_work(&kb->plug_work)
+                                  pogo_plug_work()
+                                    if (... || !kb->powered || ...)
+                                      return;  <-- kb->connected left true
+
+pogo_handle_sync() updates kb->connected and kb->hb_seen without holding
+kb->state_lock or checking kb->powered.  Once kb->connected is left true
+with kb->powered false, sysfs reports the detached keyboard as connected
+and LED or backlight updates attempt UART transfers on an unpowered bus.
+Also, neither pogo_power_off() nor pogo_power_on() resets kb->in_frame or
+kb->sync_cnt across power cycles.
+
+> +
+> +static void pogo_handle_frame(struct pogo_kbd *kb, const u8 *f, unsigned=
+ int n)
+> +{
+
+[ ... ]
+
+> +	default:
+> +		if (cmd =3D=3D OWB_CMD_GENERAL_ACK && len >=3D 4 &&
+> +		    payload[0] =3D=3D OWB_GEN_BATTERY_STATUS)
+> +			kb->battery_level =3D payload[2];
+> +
+> +		if (READ_ONCE(kb->tx_pending) && cmd =3D=3D kb->tx_cmd + 1) {
+> +			/* reply layout for callers: cmd, len, payload */
+> +			kb->resp_len =3D min_t(unsigned int, len + 2, sizeof(kb->resp));
+> +			memcpy(kb->resp, &f[3], kb->resp_len);
+> +			complete(&kb->resp_done);
+> +		} else {
+> +			dev_dbg(kb->dev, "unhandled frame cmd 0x%02x len %u\n",
+> +				cmd, len);
+> +		}
+> +		break;
+> +	}
+> +}
+
+[Severity: Medium]
+Should the unsolicited OWB_GEN_BATTERY_STATUS check break out of the
+switch?
+
+Because it falls through into the tx_pending check and carries
+OWB_CMD_GENERAL_ACK (OWB_CMD_GENERAL + 1), an unsolicited battery frame
+arriving while pogo_set_general() is waiting for a reply overwrites
+kb->resp and completes kb->resp_done, causing pogo_set_general() to fail
+with -EPROTO (resp[2] !=3D sub).
+
+[ ... ]
+
+> +static void pogo_wake_irq_enable(struct pogo_kbd *kb, bool enable)
+> +{
+> +	if (enable =3D=3D kb->wake_irq_enabled)
+> +		return;
+> +	if (enable) {
+> +		/*
+> +		 * Update the state before enabling: the ISR may fire on
+> +		 * another CPU the moment enable_irq() runs and flip the
+> +		 * state to false; assigning after enable_irq() would
+> +		 * clobber that and desynchronise software and hardware.
+> +		 */
+> +		kb->wake_irq_enabled =3D true;
+> +		enable_irq(kb->wake_irq);
+> +	} else {
+> +		/* disable_irq() waits for a running ISR before returning */
+> +		disable_irq(kb->wake_irq);
+> +		kb->wake_irq_enabled =3D false;
+> +	}
+> +}
+
+[Severity: High]
+Can unsynchronized accesses to kb->wake_irq_enabled race between
+pogo_wake_isr(), pogo_wake_irq_enable() and pogo_remove()?
+
+CPU0 (pogo_remove)                CPU1 (<hardirq> pogo_wake_isr)
+                                  disable_irq_nosync(irq)
+                                  kb->wake_irq_enabled =3D false
+                                  if (!READ_ONCE(kb->quitting))
+WRITE_ONCE(kb->quitting, true)
+pogo_wake_irq_enable(kb, false)
+  if (enable =3D=3D kb->wake_irq_enabled)
+    return; /* skips disable_irq() */
+cancel_delayed_work_sync(&kb->detect_work)
+...
+                                    mod_delayed_work(..., &kb->detect_work,=
+ ...)
+                                      <-- queued after cancel, use-after-fr=
+ee
+
+If pogo_wake_isr() clears kb->wake_irq_enabled before pogo_remove() calls
+pogo_wake_irq_enable(kb, false), pogo_wake_irq_enable() returns early
+without calling disable_irq() to wait for the running ISR.  Conversely, if
+pogo_wake_isr() fires after pogo_wake_irq_enable(kb, false) checks
+kb->wake_irq_enabled, both disable_irq_nosync() and disable_irq() run,
+bumping the IRQ disable depth to 2 so a subsequent enable_irq() leaves
+wake_irq disabled.
+
+In addition, pogo_detect_work() does not re-check kb->quitting after its
+120 ms sampling loop before calling pogo_power_on() or
+pogo_wake_irq_enable(kb, true).
+
+> +
+> +static void pogo_power_on(struct pogo_kbd *kb)
+> +{
+> +	int ret;
+> +
+> +	dev_dbg(kb->dev, "power on\n");
+> +	mutex_lock(&kb->state_lock);
+> +	kb->connected =3D false;
+> +	kb->hb_seen =3D false;
+> +	kb->battery_level =3D -1;
+> +	kb->last_rx =3D jiffies;
+> +	kb->powered =3D true;
+> +	mutex_unlock(&kb->state_lock);
+> +	if (kb->vdd) {
+> +		ret =3D regulator_enable(kb->vdd);
+> +		if (ret)
+> +			dev_warn(kb->dev, "failed to enable vdd: %d\n", ret);
+> +	}
+> +	if (kb->enable_gpio)
+> +		gpiod_set_value_cansleep(kb->enable_gpio, 1);
+> +	mod_delayed_work(system_dfl_wq, &kb->hb_work,
+> +			 msecs_to_jiffies(POGO_HB_POLL_MS));
+> +}
+> +
+> +static void pogo_power_off(struct pogo_kbd *kb)
+> +{
+> +	bool was_connected;
+> +
+> +	mutex_lock(&kb->state_lock);
+> +	was_connected =3D kb->connected;
+> +	kb->connected =3D false;
+> +	kb->powered =3D false;
+> +	mutex_unlock(&kb->state_lock);
+> +
+> +	dev_dbg(kb->dev, "power off\n");
+> +	if (kb->enable_gpio)
+> +		gpiod_set_value_cansleep(kb->enable_gpio, 0);
+> +	if (kb->vdd && regulator_disable(kb->vdd))
+> +		dev_warn(kb->dev, "failed to disable vdd\n");
+
+[Severity: Medium]
+Does pogo_power_off() call regulator_disable(kb->vdd) even when
+kb->powered is already false?
+
+pogo_remove() unconditionally calls pogo_power_off(kb).  When the driver
+is unbound while no keyboard is attached (or after pogo_hb_work() has
+already powered it off), kb->powered is false and regulator_disable() is
+called on an already disabled regulator, triggering an unbalanced
+regulator disable WARN in _regulator_disable().  The same imbalance occurs
+if regulator_enable() fails in pogo_power_on(), which still sets
+kb->powered =3D true and schedules hb_work.
+
+> +	if (was_connected)
+> +		dev_info(kb->dev, "keyboard detached\n");
+> +
+> +	/*
+> +	 * Unregister whenever the devices exist, not only when connected:
+> +	 * pogo_plug_work() can race a disconnect and register them after
+> +	 * this function already ran once, and pogo_remove() relies on this
+> +	 * to release them.  No-op when already unregistered.
+> +	 */
+> +	pogo_unregister_inputs(kb);
+> +}
+> +
+> +static void pogo_detect_work(struct work_struct *work)
+> +{
+> +	struct pogo_kbd *kb =3D container_of(work, struct pogo_kbd,
+> +					   detect_work.work);
+> +
+> +	int i;
+> +
+> +	if (READ_ONCE(kb->quitting) || kb->powered)
+> +		return;
+> +
+> +	/* the unpowered keyboard holds the wire low; require a stable level */
+> +	for (i =3D 0; i < POGO_DETECT_SAMPLES; i++) {\n> +		if (!gpiod_get_valu=
+e_cansleep(kb->wake_gpio))
+> +			break;
+> +		msleep(POGO_DETECT_SAMPLE_MS);
+> +	}
+
+[Severity: Low]
+Can a negative error code from gpiod_get_value_cansleep(kb->wake_gpio) be
+treated as an active wake signal here and in the re-check below?  Checking
+gpiod_get_value_cansleep(kb->wake_gpio) <=3D 0 in the loop (and > 0 below)
+avoids powering on or rescheduling detect_work on a GPIO read error.
+
+> +	if (i =3D=3D POGO_DETECT_SAMPLES) {
+> +		pogo_power_on(kb);
+> +		return;
+> +	}
+
+[Severity: High]
+Can kb->powered ever become true on boards where neither vdd-supply nor
+enable-gpios is provided?
+
+The commit message notes that boards providing neither keep keyboard power
+always-on.  However, as the comment above states, only an unpowered
+keyboard holds the shared wire continuously low across 6 x 20 ms samples;
+an already-powered MCU holds the UART wire idle-high between 0.3 ms sync
+frames.  As a result, pogo_detect_work() never reaches POGO_DETECT_SAMPLES
+to call pogo_power_on(), kb->powered stays false, and pogo_plug_work()
+always bails out at !kb->powered without registering the input devices.
+
+> +
+> +	kb->retry_ms =3D POGO_RETRY_MIN_MS;
+> +	pogo_wake_irq_enable(kb, true);
+> +	/* the edge may have happened before the irq was armed */
+> +	if (!READ_ONCE(kb->quitting) && gpiod_get_value_cansleep(kb->wake_gpio))
+> +		mod_delayed_work(system_dfl_wq, &kb->detect_work,
+> +				 msecs_to_jiffies(POGO_DETECT_DEBOUNCE_MS));
+> +}
+
+[Severity: High]
+Does rescheduling detect_work here leave wake_irq enabled across
+pogo_power_on()?
+
+If wake_gpio goes active just before pogo_wake_irq_enable(kb, true),
+wake_irq is enabled and detect_work is rescheduled for 120 ms later.
+Because the unpowered keyboard holds the line steady, pogo_wake_isr() does
+not fire in the meantime, and on the next run pogo_detect_work() sees 6
+active samples and calls pogo_power_on(kb) without disabling wake_irq,
+leaving wake_irq enabled while 921600-baud UART traffic starts on the
+shared wire.
+
+> +
+> +static void pogo_hb_work(struct work_struct *work)
+> +{
+> +	struct pogo_kbd *kb =3D container_of(work, struct pogo_kbd, hb_work.wor=
+k);
+> +	unsigned int timeout =3D kb->connected ? POGO_HB_TIMEOUT_MS :
+> +					       POGO_BOOT_TIMEOUT_MS;
+> +
+> +	if (!kb->powered)
+> +		return;
+> +
+> +	if (time_before(jiffies, kb->last_rx + msecs_to_jiffies(timeout))) {
+> +		if (!READ_ONCE(kb->quitting))
+> +			schedule_delayed_work(&kb->hb_work,
+> +					      msecs_to_jiffies(POGO_HB_POLL_MS));
+> +		return;
+> +	}
+> +
+> +	dev_dbg(kb->dev, "heartbeat lost (%s)\n",
+> +		kb->connected ? "connected" : "booting");
+> +	pogo_power_off(kb);
+> +
+> +	/* re-arm: retry while the wake line still reports a keyboard */
+> +	if (!READ_ONCE(kb->quitting))
+> +		schedule_delayed_work(&kb->detect_work,
+> +				      msecs_to_jiffies(kb->retry_ms));
+> +	kb->retry_ms =3D min(kb->retry_ms * 2, POGO_RETRY_MAX_MS);
+> +}
+
+[Severity: Medium]
+Can pogo_power_off() cut power while pogo_xfer() is still driving UART TX
+onto the shared wire?
+
+pogo_power_off() lowers enable_gpio and disables vdd without serializing
+against kb->io_lock or cancelling plug_work and led_work, and pogo_xfer()
+never checks kb->powered or kb->quitting across its 3 retries (which also
+causes pogo_remove() to stall waiting for all retries to time out after
+setting kb->quitting =3D true makes pogo_receive_buf() drop all echoes).  In
+addition, scheduling detect_work after kb->retry_ms (1 s to 30 s) on
+heartbeat loss leaves wake_irq disabled for the entire backoff window
+after a normal detach.
+
+> +
+> +static void pogo_plug_work(struct work_struct *work)
+> +{
+> +	struct pogo_kbd *kb =3D container_of(work, struct pogo_kbd, plug_work);
+> +	int ret;
+> +
+> +	if (READ_ONCE(kb->quitting) || !kb->powered || !kb->connected)
+> +		return;
+> +
+> +	if (!kb->kbd) {
+> +		ret =3D pogo_register_inputs(kb);
+> +		if (ret) {
+> +			dev_err(kb->dev, "failed to register input devices: %d\n",
+> +				ret);
+> +			return;
+> +		}
+> +		/*
+> +		 * A disconnect may have raced the registration: power_off()
+> +		 * could have run before kb->kbd was assigned and therefore
+> +		 * could not unregister.  Re-check under state_lock and undo.
+> +		 */
+> +		mutex_lock(&kb->state_lock);
+> +		if (!kb->powered) {
+> +			mutex_unlock(&kb->state_lock);
+> +			pogo_unregister_inputs(kb);
+> +			return;
+> +		}
+> +		mutex_unlock(&kb->state_lock);
+> +		dev_info(kb->dev, "keyboard attached: %s (brand %u, mac %pM)\n",
+> +			 kb->kbd_name, kb->brand, kb->mac);
+> +	}
+
+[Severity: Medium]
+If a fast re-plug or MCU reset happens while kb->kbd is already
+registered, should pogo_plug_work() call pogo_release_all(kb) under
+kb->input_lock?
+
+When pogo_handle_sync() detects a re-plug before the 500 ms heartbeat
+timeout expires, kb->kbd is non-NULL so pogo_plug_work() skips
+registration and never releases keys or touchpad slots that were held down
+before the MCU reset, leaving them stuck pressed (and autorepeating).
+
+> +
+> +	/*
+> +	 * Report the host as awake: this is what moves the MCU from the
+> +	 * repeated plug-in sync frames to regular heartbeats.  Then restore
+> +	 * the host side state on the (possibly re-plugged) MCU.
+> +	 */
+> +	/* caihong era MCUs have no wake notification sub-command */
+> +	if (kb->hw->features & POGO_FEAT_WAKE_NOTIFY) {
+> +		ret =3D pogo_set_general(kb, OWB_GEN_SLEEP, 0);
+> +		if (ret)
+> +			dev_warn(kb->dev, "wake notify failed: %d\n", ret);
+> +	}
+
+[Severity: Medium]
+What happens if pogo_set_general(kb, OWB_GEN_SLEEP, 0) or
+pogo_register_inputs(kb) fails in pogo_plug_work()?
+
+pogo_handle_sync() already set kb->connected =3D true and kb->hb_seen =3D
+false before scheduling plug_work.  If the wake notification fails, the
+MCU keeps sending OWB_SYNC_PLUG_IN every 100 ms (refreshing kb->last_rx so
+hb_work never times out), while pogo_handle_sync() sees kb->connected &&
+!kb->hb_seen and never schedules plug_work again, leaving the link wedged.
+In pogo_handle_sync(), an unrecognized 0x2F frame with len >=3D 2 also falls
+through to mark kb->connected =3D true with uninitialized brand/MAC, and an
+initial OWB_SYNC_HEARTBEAT frame sets kb->hb_seen =3D true only for if
+(!kb->connected) to immediately overwrite it with false.
+
+[ ... ]
+
+> +static void pogo_remove(struct serdev_device *serdev)
+> +{
+> +	struct pogo_kbd *kb =3D serdev_device_get_drvdata(serdev);
+> +
+> +	/*
+> +	 * Stop the world first: with quitting set, the RX path and the
+> +	 * works stop queueing each other, so the cancels below cannot be
+> +	 * undone again.  The wake IRQ is disabled (and any in-flight ISR
+> +	 * finished) before detect_work is cancelled.
+> +	 */
+> +	WRITE_ONCE(kb->quitting, true);
+> +	pogo_wake_irq_enable(kb, false);
+> +	cancel_delayed_work_sync(&kb->detect_work);
+> +	cancel_delayed_work_sync(&kb->hb_work);
+> +	cancel_work_sync(&kb->plug_work);
+
+[Severity: Medium]
+Can pogo_hb_work() or pogo_receive_buf() re-queue work after
+cancel_*_work_sync() in pogo_remove() and pogo_probe()'s err_shutdown
+path?
+
+CPU0 (pogo_remove)                CPU1 (kworker / serdev RX)
+                                  pogo_hb_work()
+                                    if (!READ_ONCE(kb->quitting))
+WRITE_ONCE(kb->quitting, true)
+cancel_delayed_work_sync(&kb->detect_work)
+                                      schedule_delayed_work(&kb->detect_wor=
+k, ...)
+cancel_delayed_work_sync(&kb->hb_work)
+...
+/* devm frees kb while detect_work is still pending */
+
+detect_work is cancelled before hb_work even though pogo_hb_work() queues
+detect_work, and serdev remains open until devres cleanup runs after
+pogo_remove() returns so an in-flight pogo_receive_buf() ->
+pogo_handle_sync() that just passed !READ_ONCE(kb->quitting) can likewise
+call schedule_work(&kb->plug_work) after cancel_work_sync(&kb->plug_work).
+Using disable_delayed_work_sync() and disable_work_sync() (and cancelling
+hb_work before detect_work) prevents work items from being re-queued
+during teardown.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202164457.1577=
+424-1-wyibo6109@gmail.com?part=3D2

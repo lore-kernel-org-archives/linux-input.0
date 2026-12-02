@@ -1,48 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180928;
-	b=U1RiHf7ENdjUZ/3v9HRuoRPVk2xvAuFzPTBZq1hEyQvLpuCNjw1LUk1y8pJheBzY96JF
-	 a/UsFPnEPnI8DckVtbm0HIBwR1AHWuriSJp33NquEGOxku+CnZ4j7mL2e4pVpn225bPQP
-	 nOwc2BBefsM/l08J5dhPB+YU6CZEr8FnpjJ38bl7MoW0sp0rRRJzVXWUjZEgFRMO31XYw
-	 9EhvILE4pz+i/SMBEzGNFiug60ygRaDuALc6hc8Jzxo1B8d+sHYfpP9DJbHZoRsgo1vBg
-	 QPCtCECTAkaRCBYTbElf96DnXzsc37qOkqa14VGSGAW6O7aeLRVXHrNgvXuugDO6oEw==
+	t=1796182837;
+	b=RlFpdOC/JGN6E4314C2to4WqBOaWPkLpXOfkstNsWyS1tG9E9fDPH23T/gCIAArCPSGC
+	 gKDWVE3iLzO8qDqCIkUMSQ2j0whIABJf3WV+SZQAGDnkVM7J4cVFE9G5sdeLFAlXLkudk
+	 4p4lzoFGs7MMvA0urdIq29j1TxNXsOizutQuSK57Mch0fmFjc5RnF1SquTfB/bqa92Z+I
+	 uwJJyFQx2eAHnKafCfCDbVwxOj/MAmLjGaoqv0CqqZ34y57CxiIIxIVC3Ys19uLcS8UbN
+	 b52D0Qx1+i85nF+5Q8THEPIWqA2yGOPPP3/aPaUHM4Y3+umckudTRODE8O7P1KKWC5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180928;
-	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=/37iGDdte6fGbml5H2zGKTniwrAQfmIFvjur3f3ZypE=;
-	b=Dw/1VKgbwgCTp4oMDWO3TtmI58L/y7pMYMx1Mqd7DE/Yslzlgr1gQ8CfaTqHf6OCUpzD
-	 n8fidD40ewnrkSDju1l37DfUXYhsdTZXW2Y0YCmDZEahy2eVYRcr5hdwut1KMvc0tC5dC
-	 sUJR4P8Yd7nVqKZwTBtr5apZzZGHZyE2K7De/NPKxWW5feHQKU4bYDmL4PwLGbQaQpQ2R
-	 GnVIHaVP0WaxhU+LoKoyKOGBhLSr+CMocCUVRtOllj4nC3SK3gThf2HFNYDCBmtLYN0I3
-	 p5d/oW3F3KkNqtBwcFGzKPgrChXkLjH65pSz36Tw6Ya5TxTHnzqgU59I7WG1zrNurdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182837;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=UyDKC040ZpTRtNTwMKQG4atfnpAHCtTM+0yLcZBpTD4=;
+	b=iQLY0K2ZJubdVAQDt92J6nCynseeSWlk+1O09NsDZ2p7TtxPhurPFOENLB95WIXDLeLv
+	 kvaTKBVMrCLihuJA8xHKuBUk7rFAQaYzWMN1pBQPgzr9JKZvKqc3XwRieetqwA0S0kK4R
+	 /yCvztIm05Rd4VXt2HtWm9WFyiehtA7sm6OOmXYRdqBquoEEg56UhcFB6D7BsIqp1L5BF
+	 8mulCNV4mUZCyh+9b0nVyPVuPkJgJ1uW97ajeVRQ1TgkDB+jTjUmIt3Ylsu05dZCBJO9v
+	 pZAxmgNruVlvwXh/c36e6UUgPv8zsqqlxr5rns2tj1wMCtPI7vVDEWiJ0zCoCF6JTDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51122606A6A8;
-	Wed,  2 Dec 2026 03:08:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60B71F00926;
-	Wed,  2 Dec 2026 03:08:47 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id EF16A182063; Wed, 02 Dec 2026 04:08:43 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, Ion Agorria <ion@agorria.com>, 
- Lee Jones <lee@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Sebastian Reichel <sre@kernel.org>, Geert Uytterhoeven <geert@kernel.org>
-Cc: mfd@lists.linux.dev, linux-input@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-tegra@vger.kernel.org, 
- Geert Uytterhoeven <geert+renesas@glider.be>
-In-Reply-To: <cover.1795355432.git.geert+renesas@glider.be>
-References: <cover.1795355432.git.geert+renesas@glider.be>
-Subject: Re: (subset) [PATCH v2 0/4] Improve MFD_ASUS_TRANSFORMER_EC
- dependencies
-Message-Id: <179618092396.51303.17360358618508855173.b4-ty@b4>
-Date: Wed, 02 Dec 2026 04:08:43 +0100
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Vg3w3TTw;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF2D1606A32F;
+	Wed,  2 Dec 2026 03:40:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2D1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Vg3w3TTw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=UyDKC040ZpTRtNTwMKQG4atfnpAHCtTM+0
+	yLcZBpTD4=; b=Vg3w3TTwMEWvAHsRQ3kMMiyG1MoCwCZLi9PnuEEFMGwaX73fwe
+	47o+jUvC73lxwss0X1HV/yV/Rz6ojKGW8l74fsKnf3uGYt9G6qQfnifT/a8wB42m
+	J95ilf889g5m55EVCt4mnU3+yW3USXZWiCf7RcslS/HTtMJ4sJm+4m3Ac=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXo0cnkw9r92saAQ--.312S3;
+	Wed, 02 Dec 2026 11:40:27 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: dmitry.torokhov@gmail.com,
+	hansg@kernel.org
+Cc: linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	konrad.dybcio@oss.qualcomm.com,
+	kholk11@gmail.com,
+	gchan9527@gmail.com
+Subject: [PATCH v3 2/7] Input: novatek-nvt-ts - split bus independent core out
+Date: Wed,  2 Dec 2026 11:40:18 +0800
+Message-ID: <20261202034023.1744045-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202034023.1744045-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202034023.1744045-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -52,30 +68,536 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAXo0cnkw9r92saAQ--.312S3
+X-Coremail-Antispam: 1UD129KBjvAXoWfJw4kJr4UWryxZF43Kr48WFg_yoW8Ww1fuo
+	WfXF17Z3W8tr9rC392ywnxtFnrXw1xCr45Zan0yr4Du3ZrtrWUKa4xCa4UXF17Wr95Cr4U
+	J347Xa45AayvkF1xn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUOF7k0a2IF6w4kM7kC6x804xWl14x267AKxVW5JVWrJwAFc2x0
+	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87
+	I2jVAFwI0_Jr4l82xGYIkIc2x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY
+	1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20x
+	vEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280
+	aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
+	Aqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S
+	6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7Mx
+	kF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4U
+	MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67
+	AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
+	80aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU
+	0xZFpf9x07bwksgUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAes9
 
+Prepare for controllers that can be wired to SPI as well as I2C: move the
+link independent part (parameter parsing, event decoding, open/close, PM)
+into novatek-nvt-ts-core.c, keep the I2C message construction and the
+i2c_driver in novatek-nvt-ts-i2c.c, and share the private data structure
+through novatek-nvt-ts.h.
 
-On Sun, 22 Nov 2026 14:56:29 +0100, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> 	Hi all,
-> 
-> This patch series improves dependencies for the MFD_ASUS_TRANSFORMER_EC
-> MFD driver and its various subdrivers:
->   - The first patch adds a missing dependency for the MFD driver,
->   - The other patches enable compile-testing for the input, serio, and
->     battery subdrivers.
-> 
-> [...]
+The module is still built as novatek-nvt-ts.ko from the same Kconfig
+symbol, so existing users see no change.  The reset line is optional in the
+binding, so probe no longer fails on boards that reset the controller in
+band.
 
-Applied, thanks!
+Update the MAINTAINERS file pattern to cover the new files.
 
-[4/4] power: supply: Enable compile-testing for BATTERY_ASUS_TRANSFORMER_EC
-      commit: cf23495790f995b041d7c713580508168c13906f
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+Changes in v3:
+- make the reset GPIO optional: the binding does not require it, and these
+  controllers are reset in band rather than through a GPIO.  A missing GPIO
+  is fine for gpiod_set_value_cansleep(), so the power sequences are unchanged.
 
-Best regards,
--- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
+Changes in v2:
+- set the bus device driver data with dev_set_drvdata() so that
+  dev_get_drvdata() in nvt_ts_suspend()/nvt_ts_resume() returns the private
+  data.  v1 removed i2c_set_clientdata() here without a replacement and
+  dereferenced NULL on system suspend and resume.
+- resolve the per controller data in the bus glue and pass it to the core:
+  device_get_match_data() only consults OF/ACPI match tables and returns
+  NULL for a device matched through the i2c_device_id table.
+
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
+
+ MAINTAINERS                                   |   2 +-
+ drivers/input/touchscreen/Makefile            |   1 +
+ ...novatek-nvt-ts.c => novatek-nvt-ts-core.c} | 165 +++---------------
+ .../input/touchscreen/novatek-nvt-ts-i2c.c    |  87 +++++++++
+ drivers/input/touchscreen/novatek-nvt-ts.h    |  81 +++++++++
+ 5 files changed, 196 insertions(+), 140 deletions(-)
+ rename drivers/input/touchscreen/{novatek-nvt-ts.c => novatek-nvt-ts-core.c} (60%)
+ create mode 100644 drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+ create mode 100644 drivers/input/touchscreen/novatek-nvt-ts.h
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c498..3f04a46750971 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -19968,7 +19968,7 @@ M:	Hans de Goede <hansg@kernel.org>
+ L:	linux-input@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/input/touchscreen/novatek,nvt-ts.yaml
+-F:	drivers/input/touchscreen/novatek-nvt-ts.c
++F:	drivers/input/touchscreen/novatek-nvt-ts*
+ 
+ NSDEPS
+ M:	Matthias Maennich <maennich@google.com>
+diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
+index bfd9de83389d8..d7b4bae24c409 100644
+--- a/drivers/input/touchscreen/Makefile
++++ b/drivers/input/touchscreen/Makefile
+@@ -69,6 +69,7 @@ obj-$(CONFIG_TOUCHSCREEN_MMS114)	+= mms114.o
+ obj-$(CONFIG_TOUCHSCREEN_MSG2638)	+= msg2638.o
+ obj-$(CONFIG_TOUCHSCREEN_MTOUCH)	+= mtouch.o
+ obj-$(CONFIG_TOUCHSCREEN_NOVATEK_NVT_TS)	+= novatek-nvt-ts.o
++novatek-nvt-ts-y := novatek-nvt-ts-core.o novatek-nvt-ts-i2c.o
+ obj-$(CONFIG_TOUCHSCREEN_HP600)		+= hp680_ts_input.o
+ obj-$(CONFIG_TOUCHSCREEN_HP7XX)		+= jornada720_ts.o
+ obj-$(CONFIG_TOUCHSCREEN_IPAQ_MICRO)	+= ipaq-micro-ts.o
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts.c b/drivers/input/touchscreen/novatek-nvt-ts-core.c
+similarity index 60%
+rename from drivers/input/touchscreen/novatek-nvt-ts.c
+rename to drivers/input/touchscreen/novatek-nvt-ts-core.c
+index d1aa42533db2a..aaa121d1f963b 100644
+--- a/drivers/input/touchscreen/novatek-nvt-ts.c
++++ b/drivers/input/touchscreen/novatek-nvt-ts-core.c
+@@ -1,44 +1,23 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ /*
+- * Driver for Novatek NT11205 i2c touchscreen controller as found
+- * on the Acer Iconia One 7 B1-750 tablet.
++ * Novatek NVT touchscreen controller - bus independent core
++ *
++ * The controllers this driver supports expose a flat register space and one
++ * touch event packet format; the bus attachments only provide the register
++ * read framing.
+  *
+  * Copyright (c) 2023 Hans de Goede <hdegoede@redhat.com>
+  */
+ 
+ #include <linux/delay.h>
+-#include <linux/gpio/consumer.h>
+ #include <linux/interrupt.h>
+-#include <linux/i2c.h>
+-#include <linux/input.h>
+ #include <linux/input/mt.h>
+-#include <linux/input/touchscreen.h>
+ #include <linux/module.h>
++#include <linux/property.h>
+ 
+ #include <linux/unaligned.h>
+ 
+-#define NVT_TS_TOUCH_START		0x00
+-#define NVT_TS_TOUCH_SIZE		6
+-
+-#define NVT_TS_PARAMETERS_START		0x78
+-/* These are offsets from NVT_TS_PARAMETERS_START */
+-#define NVT_TS_PARAMS_WIDTH		0x04
+-#define NVT_TS_PARAMS_HEIGHT		0x06
+-#define NVT_TS_PARAMS_MAX_TOUCH		0x09
+-#define NVT_TS_PARAMS_MAX_BUTTONS	0x0a
+-#define NVT_TS_PARAMS_IRQ_TYPE		0x0b
+-#define NVT_TS_PARAMS_CHIP_ID		0x0e
+-#define NVT_TS_PARAMS_SIZE		0x0f
+-
+-#define NVT_TS_MAX_TOUCHES		10
+-#define NVT_TS_MAX_SIZE			4096
+-
+-#define NVT_TS_TOUCH_INVALID		0xff
+-#define NVT_TS_TOUCH_SLOT_SHIFT		3
+-#define NVT_TS_TOUCH_TYPE_MASK		GENMASK(2, 0)
+-#define NVT_TS_TOUCH_NEW		1
+-#define NVT_TS_TOUCH_UPDATE		2
+-#define NVT_TS_TOUCH_RELEASE		3
++#include "novatek-nvt-ts.h"
+ 
+ static const int nvt_ts_irq_type[4] = {
+ 	IRQF_TRIGGER_RISING,
+@@ -47,67 +26,6 @@ static const int nvt_ts_irq_type[4] = {
+ 	IRQF_TRIGGER_HIGH
+ };
+ 
+-struct nvt_ts_data;
+-
+-/**
+- * struct nvt_ts_bus_ops - transport specific operations
+- * @read: read @count bytes of the controller into @buf
+- *
+- * The controller exposes a flat register space; transports differ only in
+- * how a register read is framed on the wire.
+- */
+-struct nvt_ts_bus_ops {
+-	int (*read)(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count);
+-};
+-
+-struct nvt_ts_i2c_chip_data {
+-	u8 chip_id;
+-};
+-
+-struct nvt_ts_data {
+-	struct device *dev;
+-	const struct nvt_ts_bus_ops *bus_ops;
+-	struct input_dev *input;
+-	int irq;
+-	struct gpio_desc *reset_gpio;
+-	struct regulator_bulk_data regulators[2];
+-	struct touchscreen_properties prop;
+-	int max_touches;
+-	u8 buf[NVT_TS_TOUCH_SIZE * NVT_TS_MAX_TOUCHES];
+-};
+-
+-static int nvt_ts_i2c_read(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count)
+-{
+-	struct i2c_client *client = to_i2c_client(data->dev);
+-
+-	struct i2c_msg msg[2] = {
+-		{
+-			.addr = client->addr,
+-			.len = 1,
+-			.buf = &reg,
+-		},
+-		{
+-			.addr = client->addr,
+-			.flags = I2C_M_RD,
+-			.len = count,
+-			.buf = buf,
+-		}
+-	};
+-	int ret;
+-
+-	ret = i2c_transfer(client->adapter, msg, ARRAY_SIZE(msg));
+-	if (ret != ARRAY_SIZE(msg)) {
+-		dev_err(&client->dev, "Error reading from 0x%02x: %d\n", reg, ret);
+-		return (ret < 0) ? ret : -EIO;
+-	}
+-
+-	return 0;
+-}
+-
+-static const struct nvt_ts_bus_ops nvt_ts_i2c_bus_ops = {
+-	.read = nvt_ts_i2c_read,
+-};
+-
+ static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count)
+ {
+ 	return data->bus_ops->read(data, reg, buf, count);
+@@ -192,7 +110,7 @@ static void nvt_ts_stop(struct input_dev *dev)
+ 	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+ }
+ 
+-static int nvt_ts_suspend(struct device *dev)
++int nvt_ts_suspend(struct device *dev)
+ {
+ 	struct nvt_ts_data *data = dev_get_drvdata(dev);
+ 
+@@ -204,7 +122,7 @@ static int nvt_ts_suspend(struct device *dev)
+ 	return 0;
+ }
+ 
+-static int nvt_ts_resume(struct device *dev)
++int nvt_ts_resume(struct device *dev)
+ {
+ 	struct nvt_ts_data *data = dev_get_drvdata(dev);
+ 
+@@ -216,17 +134,15 @@ static int nvt_ts_resume(struct device *dev)
+ 	return 0;
+ }
+ 
+-static DEFINE_SIMPLE_DEV_PM_OPS(nvt_ts_pm_ops, nvt_ts_suspend, nvt_ts_resume);
+-
+-static int nvt_ts_probe(struct i2c_client *client)
++int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
++		 const struct nvt_ts_i2c_chip_data *chip, int irq,
++		 unsigned int bustype, const char *name)
+ {
+-	struct device *dev = &client->dev;
+ 	int error, width, height, irq_type;
+ 	struct nvt_ts_data *data;
+-	const struct nvt_ts_i2c_chip_data *chip;
+ 	struct input_dev *input;
+ 
+-	if (!client->irq) {
++	if (!irq) {
+ 		dev_err(dev, "Error no irq specified\n");
+ 		return -EINVAL;
+ 	}
+@@ -235,14 +151,11 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 	if (!data)
+ 		return -ENOMEM;
+ 
+-	chip = device_get_match_data(&client->dev);
+-	if (!chip)
+-		return -EINVAL;
++	dev_set_drvdata(dev, data);
+ 
+ 	data->dev = dev;
+-	data->bus_ops = &nvt_ts_i2c_bus_ops;
+-	data->irq = client->irq;
+-	i2c_set_clientdata(client, data);
++	data->bus_ops = bus_ops;
++	data->irq = irq;
+ 
+ 	/*
+ 	 * VCC is the analog voltage supply
+@@ -262,7 +175,11 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 		return error;
+ 	}
+ 
+-	data->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
++	/*
++	 * The reset line is optional: some boards reset the controller in band
++	 * and have no such GPIO.  gpiod_set_value_cansleep() ignores NULL.
++	 */
++	data->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
+ 	error = PTR_ERR_OR_ZERO(data->reset_gpio);
+ 	if (error) {
+ 		regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+@@ -303,8 +220,8 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 	if (!input)
+ 		return -ENOMEM;
+ 
+-	input->name = client->name;
+-	input->id.bustype = BUS_I2C;
++	input->name = name;
++	input->id.bustype = bustype;
+ 	input->open = nvt_ts_start;
+ 	input->close = nvt_ts_stop;
+ 
+@@ -323,7 +240,7 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 	error = devm_request_threaded_irq(dev, data->irq, NULL, nvt_ts_irq,
+ 					  IRQF_ONESHOT | IRQF_NO_AUTOEN |
+ 						nvt_ts_irq_type[irq_type],
+-					  client->name, data);
++					  name, data);
+ 	if (error) {
+ 		dev_err(dev, "failed to request irq: %d\n", error);
+ 		return error;
+@@ -338,40 +255,10 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 	return 0;
+ }
+ 
+-static const struct nvt_ts_i2c_chip_data nvt_nt11205_ts_data = {
++const struct nvt_ts_i2c_chip_data nvt_nt11205_ts_data = {
+ 	.chip_id = 0x05,
+ };
+ 
+-static const struct nvt_ts_i2c_chip_data nvt_nt36672a_ts_data = {
++const struct nvt_ts_i2c_chip_data nvt_nt36672a_ts_data = {
+ 	.chip_id = 0x08,
+ };
+-
+-static const struct of_device_id nvt_ts_of_match[] = {
+-	{ .compatible = "novatek,nt11205-ts", .data = &nvt_nt11205_ts_data },
+-	{ .compatible = "novatek,nt36672a-ts", .data = &nvt_nt36672a_ts_data },
+-	{ }
+-};
+-MODULE_DEVICE_TABLE(of, nvt_ts_of_match);
+-
+-static const struct i2c_device_id nvt_ts_i2c_id[] = {
+-	{ .name = "nt11205-ts", .driver_data = (unsigned long)&nvt_nt11205_ts_data },
+-	{ .name = "nt36672a-ts", .driver_data = (unsigned long)&nvt_nt36672a_ts_data },
+-	{ }
+-};
+-MODULE_DEVICE_TABLE(i2c, nvt_ts_i2c_id);
+-
+-static struct i2c_driver nvt_ts_driver = {
+-	.driver = {
+-		.name	= "novatek-nvt-ts",
+-		.pm	= pm_sleep_ptr(&nvt_ts_pm_ops),
+-		.of_match_table = nvt_ts_of_match,
+-	},
+-	.probe = nvt_ts_probe,
+-	.id_table = nvt_ts_i2c_id,
+-};
+-
+-module_i2c_driver(nvt_ts_driver);
+-
+-MODULE_DESCRIPTION("Novatek NT11205 touchscreen driver");
+-MODULE_AUTHOR("Hans de Goede <hdegoede@redhat.com>");
+-MODULE_LICENSE("GPL");
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts-i2c.c b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+new file mode 100644
+index 0000000000000..8991a0d531a45
+--- /dev/null
++++ b/drivers/input/touchscreen/novatek-nvt-ts-i2c.c
+@@ -0,0 +1,87 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Driver for Novatek NT11205 i2c touchscreen controller as found
++ * on the Acer Iconia One 7 B1-750 tablet.
++ *
++ * Copyright (c) 2023 Hans de Goede <hdegoede@redhat.com>
++ */
++
++#include <linux/i2c.h>
++#include <linux/module.h>
++
++#include "novatek-nvt-ts.h"
++
++static int nvt_ts_i2c_read(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count)
++{
++	struct i2c_client *client = to_i2c_client(data->dev);
++
++	struct i2c_msg msg[2] = {
++		{
++			.addr = client->addr,
++			.len = 1,
++			.buf = &reg,
++		},
++		{
++			.addr = client->addr,
++			.flags = I2C_M_RD,
++			.len = count,
++			.buf = buf,
++		}
++	};
++	int ret;
++
++	ret = i2c_transfer(client->adapter, msg, ARRAY_SIZE(msg));
++	if (ret != ARRAY_SIZE(msg)) {
++		dev_err(&client->dev, "Error reading from 0x%02x: %d\n", reg, ret);
++		return (ret < 0) ? ret : -EIO;
++	}
++
++	return 0;
++}
++
++static const struct nvt_ts_bus_ops nvt_ts_i2c_bus_ops = {
++	.read = nvt_ts_i2c_read,
++};
++
++static int nvt_ts_i2c_probe(struct i2c_client *client)
++{
++	const struct nvt_ts_i2c_chip_data *chip = i2c_get_match_data(client);
++
++	if (!chip)
++		return -EINVAL;
++
++	return nvt_ts_probe(&client->dev, &nvt_ts_i2c_bus_ops, chip, client->irq,
++			    BUS_I2C, client->name);
++}
++
++static const struct of_device_id nvt_ts_of_match[] = {
++	{ .compatible = "novatek,nt11205-ts", .data = &nvt_nt11205_ts_data },
++	{ .compatible = "novatek,nt36672a-ts", .data = &nvt_nt36672a_ts_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, nvt_ts_of_match);
++
++static const struct i2c_device_id nvt_ts_i2c_id[] = {
++	{ .name = "nt11205-ts", .driver_data = (unsigned long)&nvt_nt11205_ts_data },
++	{ .name = "nt36672a-ts", .driver_data = (unsigned long)&nvt_nt36672a_ts_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, nvt_ts_i2c_id);
++
++static DEFINE_SIMPLE_DEV_PM_OPS(nvt_ts_pm_ops, nvt_ts_suspend, nvt_ts_resume);
++
++static struct i2c_driver nvt_ts_driver = {
++	.driver = {
++		.name	= "novatek-nvt-ts",
++		.pm	= pm_sleep_ptr(&nvt_ts_pm_ops),
++		.of_match_table = nvt_ts_of_match,
++	},
++	.probe = nvt_ts_i2c_probe,
++	.id_table = nvt_ts_i2c_id,
++};
++
++module_i2c_driver(nvt_ts_driver);
++
++MODULE_DESCRIPTION("Novatek NT11205 touchscreen driver");
++MODULE_AUTHOR("Hans de Goede <hdegoede@redhat.com>");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts.h b/drivers/input/touchscreen/novatek-nvt-ts.h
+new file mode 100644
+index 0000000000000..096f7ade4f513
+--- /dev/null
++++ b/drivers/input/touchscreen/novatek-nvt-ts.h
+@@ -0,0 +1,81 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Novatek NVT touchscreen controller - shared definitions
++ *
++ * The controllers supported by this driver expose a flat register space and
++ * one touch event packet format; buses only differ in register read framing.
++ */
++
++#ifndef _NOVATEK_NVT_TS_H
++#define _NOVATEK_NVT_TS_H
++
++#include <linux/device.h>
++#include <linux/gpio/consumer.h>
++#include <linux/input.h>
++#include <linux/input/touchscreen.h>
++#include <linux/regulator/consumer.h>
++#include <linux/types.h>
++
++#define NVT_TS_TOUCH_START		0x00
++#define NVT_TS_TOUCH_SIZE		6
++
++#define NVT_TS_PARAMETERS_START		0x78
++/* These are offsets from NVT_TS_PARAMETERS_START */
++#define NVT_TS_PARAMS_WIDTH		0x04
++#define NVT_TS_PARAMS_HEIGHT		0x06
++#define NVT_TS_PARAMS_MAX_TOUCH		0x09
++#define NVT_TS_PARAMS_MAX_BUTTONS	0x0a
++#define NVT_TS_PARAMS_IRQ_TYPE		0x0b
++#define NVT_TS_PARAMS_CHIP_ID		0x0e
++#define NVT_TS_PARAMS_SIZE		0x0f
++
++#define NVT_TS_MAX_TOUCHES		10
++#define NVT_TS_MAX_SIZE			4096
++
++#define NVT_TS_TOUCH_INVALID		0xff
++#define NVT_TS_TOUCH_SLOT_SHIFT		3
++#define NVT_TS_TOUCH_TYPE_MASK		GENMASK(2, 0)
++#define NVT_TS_TOUCH_NEW		1
++#define NVT_TS_TOUCH_UPDATE		2
++#define NVT_TS_TOUCH_RELEASE		3
++
++struct nvt_ts_data;
++
++/**
++ * struct nvt_ts_bus_ops - transport specific operations
++ * @read: read @count bytes of the controller into @buf
++ *
++ * The controller exposes a flat register space; transports differ only in
++ * how a register read is framed on the wire.
++ */
++struct nvt_ts_bus_ops {
++	int (*read)(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count);
++};
++
++struct nvt_ts_i2c_chip_data {
++	u8 chip_id;
++};
++
++struct nvt_ts_data {
++	struct device *dev;
++	const struct nvt_ts_bus_ops *bus_ops;
++	struct input_dev *input;
++	int irq;
++	struct gpio_desc *reset_gpio;
++	struct regulator_bulk_data regulators[2];
++	struct touchscreen_properties prop;
++	int max_touches;
++	u8 buf[NVT_TS_TOUCH_SIZE * NVT_TS_MAX_TOUCHES];
++};
++
++int nvt_ts_probe(struct device *dev, const struct nvt_ts_bus_ops *bus_ops,
++		 const struct nvt_ts_i2c_chip_data *chip, int irq,
++		 unsigned int bustype, const char *name);
++
++int nvt_ts_suspend(struct device *dev);
++int nvt_ts_resume(struct device *dev);
++
++extern const struct nvt_ts_i2c_chip_data nvt_nt11205_ts_data;
++extern const struct nvt_ts_i2c_chip_data nvt_nt36672a_ts_data;
++
++#endif /* _NOVATEK_NVT_TS_H */
 

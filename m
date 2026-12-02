@@ -1,165 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229750;
-	b=Jo1NWWpx3+dFgI6wh2ZgUTBMy4dK6QiyfFVVEIgPnSLww9qXBanUIGHRfqRV8QROxb4t
-	 f0bHbDmX2XjUh1Q3sPIvxLbRCUVD7pKozV6d9PjvwxzqPpHif4wtHopk0PrIB1EZfMb9f
-	 VnXa6s6WHzS4jKdWlGSHYpfHxmm+7ETXyUTvrpVasYVM7YzTHj87CY9xXlbyRl5Nh0hLo
-	 +LZ45Wit9q8u3yOwArXdabI6my970VGnDDzfeGy+LhM6jiXlDrLfo5qjW65v+kPrlkks4
-	 elPaQ7kGgHaw0Fh3qQNGdfDqfBDVy8F+tYWbc7SOIJ2OlggAoH39661QJ82yzAt8EaQ==
+	t=1796229902;
+	b=uFLvhxTSAf/vZg5QG65+UQqTAnljBaFc8TR/853z2nIoPXLVW+R7tFGFSWEr6MUNhZy0
+	 nk+99QNiIV7KlgfQvRRf0P3hP2yUh9+V1BmOpxrbvo7SCe2conYGBOLfsiDbDB8EhF0dO
+	 2aatkMqeUY6clBDm5lJdbv6rf3vxPnCkr2Pxnwtf49TEYj0+D4KIb6QTy1+dmsfLXWWrU
+	 lrZvfH2EgDN+Obe5r3SvporIZLRBBzSfzdgj4ot5XwipLYIq+N+UNATNsSkdFnAVPkbCr
+	 8xP2qY+xtdQUOhOC/hVId5H6khCtQHfoWY5C8j/NO5OkHIPwHv7D6mltJtyJlbSl1SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229750;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=p5CnlUsjQccbdPtPFCb6iJyEGniXxUYawBhgUutI01rSPCgCRkK5q91qU93ZQucU5owm
-	 RqR9PoO4Cq/iCaoDLi+JPyBIFQI7C9hKt/cjbExImPTzoN+kn8IRQEssvlI79GKXqlh0E
-	 OV1EbYmw/O35KCaD0sYKAWvEJtdfcyrzEA7fWO9Ko6fM6ETzjBt/JtXiFbE43oFU06Eso
-	 GSp76QAmQJG/3LGGEYagbMg8pgzdb5IEBlm4vBaFO8ZYdzczY9k33IdqpFgNtlK5W6QCM
-	 //tbosm6q1ngJsJA0qHN79mwoO0WUs/WzcwAokZIGbCE14WuJPfMLsNB7rEJvsiJsww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229902;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lYK73AXEt3CHivmpYpIFlVuMNsuPhI1h/CreKWFHq34=;
+	b=G0LtZ351/nJVnUor0XU9HP4Q4EdiXWZzqE4rKqug2+VgqxYSok560ZvuTgtIxhl01kCC
+	 eEpFOCmkrq6ww4K3191Czf0rBBpHu3pCvKlZLW2eG0RsKXnzxhFBMAxMAySzdqvmM/vEx
+	 BM8fzHGDg/7ksM+GLVrpJWnCwdxB92SZk5jxP/ompFBGO8w6hBhanYpYh90dvUqNckMO4
+	 WWx4BBM3rt8kkqs/PQiNLKA+lUs9jBDdjw4XJ4JcR+CegGTJlcINKlQ5p4C3kzB925Qah
+	 dg9NicsQUXmadqrKvCtnHNc/GvloxeKGK7Vlk7TISRfkgUpDvzrJ5vWltlOLIvIwNMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MZX5d/px";
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C626606A322;
-	Wed,  2 Dec 2026 16:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C626606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9627C606A32C
+	for <linux-input@vger.kernel.org>; Wed,  2 Dec 2026 16:45:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9627C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 6D6EC2045C;
-	Wed,  2 Dec 2026 16:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
-	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
-	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229746;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
-	wBJ6v6OeZ+2uuZAw==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=JRy129g7;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=1BnnpanJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
-	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
-	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229746;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
-	wBJ6v6OeZ+2uuZAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CB76B13505;
-	Wed,  2 Dec 2026 16:42:24 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id teo+KHBKEGuLbAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:42:24 +0000
-Date: Wed, 02 Dec 2026 17:42:24 +0100
-Message-ID: <8733sfws5r.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZX5d/px
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so7165843b3a.1
+        for <linux-input@vger.kernel.org>; Wed, 02 Dec 2026 08:45:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796229902; x=1796834702; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lYK73AXEt3CHivmpYpIFlVuMNsuPhI1h/CreKWFHq34=;
+        b=MZX5d/pxMsbXTfVsP9JJJD/9VXXCSfVGe1ODNNDP/S6MeSCSCPv2fDwMxdVSIBoUdv
+         FFezdEEVC6gqKIHOr8BwVZF9vhSYSjHG0rM67+uNaQbZUTfhv3w4NyjHTyN/kizIBY9j
+         3nGEy9Deihq0BOEEZrRZDzcGpQI/HOzGau94r71W3/lpO+SiBV8r3zOtxS5YjmPxPurJ
+         pJfrNwGFKwCNb/LZ6lHstvdrgs54W/qFwC0WJflXM2IxIbZzuA40rZUdLQnHKr9JdDvq
+         dXdUA8aiEM2N/Cenb8L51qxSCSqAdGr2vBt7ezr+rdxqEw8NIXFNIwxl0EV5nrjXUojc
+         mlzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796229902; x=1796834702;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lYK73AXEt3CHivmpYpIFlVuMNsuPhI1h/CreKWFHq34=;
+        b=HMhjSH3Se+z+YBw2bs+gtybi6Vq9S/UifFJsYMzdSN/PiXhoiqzKEFN/iDYtoqgzF1
+         nb5MRCqd3XzF6//ILOeFCR5JtgY1IOaANJrwWovdwYhMC5YOqa5Ijhp9aY+iQC0sqPIL
+         gL1HH/yUtmCgGn/2GjUq+mB9MMQfxKLOS2yHh7T+Th+zzVcH0nZbsUDyFY4qUAf97Gtb
+         SyENDhpIOPdQ7haxu1bO4okVB2ctlFuPr/DagnHrP7Z/QbOyTSm7AWg59HgpfKaYphw1
+         Dpf9+OqIfI+dZzgMHv8iUpEKpTdyS2VZKLV3WuU2E/3cqR20C1o8M7ZS/PD77ebSfX8R
+         SzDw==
+X-Forwarded-Encrypted: i=1; AL+hErGkugTQPZ0mAfPjT4+nmeSng4zK3xFYGqEDNcFP+mSj+X3awSKRI7b4t/EI+8kRruxYHydsEECd+j40mg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/bS0IrlRYCf7ng9PuHZIQe1NzfDubVr6cKKDFJ6yO4Pi2kkXyb
+	d0uiljAy9C+laHm6rmpEn8NXxSfw/MbpD76ou2+wVrpE8fFIJzDKoe5o
+X-Gm-Gg: AZFdTZfUdIQN/iJelfttdLz0SLqPaEE5ZH2g28VHT3mA0BVaNuildltDaVbH439iMiR
+	MR9sXWHAIWwgNy/q+eLJ1cj5k/ZaxzObj+UhTXiBhLDYNtS/h+NcjI5pjKTq4GiuJ5D1eu8b7vJ
+	yFRr1WptryL+3DibQ6K4GtKeUfqZPkbpCyu4uPw2oPiVsn1XpP1MgPpCtN7wZq4IpXPKLBjoSqh
+	pBaAgsXKrDHkXhjtHgGulXKQdaTHrf9pKfeLtqt0HceHsJP/WvKa86+POdVph568/jPR+vRlbIh
+	GHB0y4CaixyeBqZ6GJyBJiJ5s24qCKP72361MycVVP2LPxTg9hOeaBcm+P6WJIkgf7PNl0ZnVnf
+	lGfoNZVL8zA3yEC/uREtOLyQscyQoLoyVp+MQLraZpBcht3hX5xZVF9BnSTh0IVl5iMSdiwPN33
+	tXNBLYF8tRHRc74uHl/FS0o1P+ypekHFNjCiT/3qmXPMeZvskU1XVxP0ZRQeCkgDQXjH4DHFjfX
+	CHoN+N9ao4UBdkXeuJSDP+U1Yypjc3JZOsmMIT0/HAEGZ4GfsK6L5XJt51azYV9tm263Xy1shWd
+	nux1DUM=
+X-Received: by 2002:a05:6a00:3d16:b0:899:394d:2976 with SMTP id d2e1a72fcca58-8c87ca50249mr45473351b3a.39.1796229901627;
+        Wed, 02 Dec 2026 08:45:01 -0800 (PST)
+Received: from wyb-ms7e59 ([2001:df1:7880:4::50a])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm22196082b3a.15.2026.12.02.08.44.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 08:45:01 -0800 (PST)
+From: wyibo6109@gmail.com
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-input@vger.kernel.org
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v4 09/33] ALSA: usb-audio: Release interface claims when probe fails
-In-Reply-To: <20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
-References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
-	<20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	Yibo Wang <wyibo6109@gmail.com>
+Subject: [PATCH v8 0/2] Input: add support for OnePlus/OPPO Pad pogo-pin keyboards
+Date: Wed,  2 Dec 2026 10:44:55 -0600
+Message-ID: <20261202164457.1577424-1-wyibo6109@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -168,88 +98,121 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-11.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TAGGED_RCPT(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[linuxfoundation.org,kernel.org,gmail.com,lunn.ch,armlinux.org.uk,davemloft.net,redhat.com,sipsolutions.net,lwn.net,infradead.org,google.com,8bytes.org,amd.com,arm.com,linux.intel.com,holtmann.org,mediatek.com,mansr.com,rowland.harvard.edu,perex.cz,suse.com,linux-foundation.org,de.ibm.com,osdl.org,garzik.org,intel.com,acm.org,vger.kernel.org,lists.linux.dev,suse.de,ziepe.ca];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	RCPT_COUNT_GT_50(0.00)[60];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -11.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 6D6EC2045C
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 24 Nov 2026 10:43:40 +0100,
-Leon Romanovsky wrote:
-> 
-> From: Leon Romanovsky <leonro@nvidia.com>
-> 
-> If the first control-interface probe fails after claiming streaming or
-> MIDI interfaces, freeing the card leaves those claims behind. Module
-> unload can then race with registration of the claimed interfaces and
-> leave dangling driver pointers.
-> 
-> Release auxiliary claims when discarding a newly created card. Preserve
-> them when a failed secondary probe leaves an existing card in use.
-> 
-> Fixes: 9ad3d6ccf5ee ("[PATCH] USB: Remove USB private semaphore")
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+From: Yibo Wang <wyibo6109@gmail.com>
 
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
+This series adds support for the magnetic pogo-pin smart keyboards of
+the OnePlus Pad 3 Pro / Pad 4 and the OPPO Pad 5 Pro.  The keyboard is
+built around a Tinno MCU attached to a tablet UART.  Both sides share a
+single data wire, so the host gates its transmission onto the bus with a
+PMIC GPIO for the duration of a frame, and every host frame is echoed
+back on RX.
+
+The MCU speaks a framed "one wire bus" protocol over the half-duplex
+921600 8N1 UART: 8x 0x55 preamble, 0xF1, src/dst addresses, command,
+length, payload, CRC16-IBM (poly 0x8005, init 0xC596), 0xFE and 4x 0xAA.
+The protocol was reverse engineered from the vendor kernel driver; this
+is a clean-room serdev reimplementation that replaces the downstream
+platform driver, which depends on a private msm_geni_serial callback and
+a user-space held tty fd.
+
+The core protocol (framing, keys, touchpad, sync/heartbeat) has been
+carried unchanged across four SoC generations of these keyboards, from
+the sm8550 era to the sm8850 ones covered here; only the 0x3A general
+sub-commands grew over time.  Patch 1 adds the DT binding, patch 2 the
+driver.
+
+Changes in v8, addressing Dmitry Torokhov's and Krzysztof Kozlowski's
+comments:
+
+- the power handling now covers both vendor models: an optional
+  vdd-supply regulator and an optional enable-gpios pin, powered up in
+  that order and down in reverse, with either or both allowed to be
+  absent;
+
+- renamed power-gpios to enable-gpios to say what the pin does;
+
+- reworded the compatible description so it needs no block scalar
+  (Rob's comment on v7).
+
+Changes in v7, addressing Krzysztof Kozlowski's comments:
+
+- dropped the touchscreen size/mm properties from the binding as
+  agreed: the touchpad geometry is per-project driver data and neither
+  the binding documents it nor the driver parses it from DT;
+
+- moved the MAINTAINERS entry to its alphabetical place, after
+  ONENAND;
+
+Changes in v5, addressing Rob Herring's comments on the binding:
+
+- dropped the block scalar from the top-level description;
+
+- rewrapped the descriptions to stay within 75 columns;
+
+- restored the serial parent node in the example.
+
+Changes in v4, after Krzysztof Kozlowski's comment that the binding
+describes the keyboard rather than the MCU (wording only, no functional
+change):
+
+- the binding description and the commit messages now describe the
+  keyboard (built around the Tinno MCU) instead of the MCU itself, and
+  spell out that a keyboard is a fixed physical device, so the touchpad
+  geometry and the product names are per-compatible constants in the
+  driver.
+
+Changes in v3:
+
+- the compatible names the tablet project the pogo port belongs to
+  (oneplus,caihong- / erhai- / iceland-pogo-keyboard, the codenames
+  used by the vendor trees), and the driver carries a per-project
+  description in the OF match data: feature flags gate each 0x3A
+  general sub-command (caihong, sm8650 era, has no wake notification
+  and no backlight; erhai, sm8750 era, adds the wake notification;
+  iceland, sm8850 era, adds the keyboard backlight), while the touchpad
+  geometry and the per-brand product names are per-project constants -
+  the wake notification is skipped and the backlight LED only
+  registered where supported;
+
+- the touchpad geometry and product names are no longer DT properties:
+  they are fixed per project and live in the driver; the common
+  touchscreen properties (touchscreen-size-x/y, touchscreen-x-mm/y-mm)
+  remain as an optional override, parsed with
+  touchscreen_parse_properties(), for the unlikely case of a variant.
+
+Changes in v2:
+
+- dropped the redundant "binding" from the dt-bindings subject;
+
+- replaced the custom oneplus,touchpad-xy-max/-resolution properties
+  with the common touchscreen properties;
+
+- dropped the serial wrapper node from the binding example;
+
+- the MAINTAINERS entry added with the binding references only the
+  binding file; the driver F: line is added together with the driver
+  patch.
+
+Tested on the OnePlus Pad 4 (iceland) running Linux 7.2.0-sm8850
+(v7.2-based iceland tree).
 
 
-thanks,
+Yibo Wang (2):
+  dt-bindings: input: add OnePlus pogo-pin keyboard
+  Input: add OnePlus/OPPO Pad pogo-pin keyboard serdev driver
 
-Takashi
+ .../bindings/input/oneplus,pogo-keyboard.yaml |   78 ++
+ MAINTAINERS                                   |    7 +
+ drivers/input/keyboard/Kconfig                |   13 +
+ drivers/input/keyboard/Makefile               |    1 +
+ drivers/input/keyboard/oneplus-pogo-kbd.c     | 1272 ++++++++++++++++++++
+ 5 files changed, 1371 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+ create mode 100644 drivers/input/keyboard/oneplus-pogo-kbd.c
 
+-- 
+2.53.0
 
-> ---
->  sound/usb/card.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/sound/usb/card.c b/sound/usb/card.c
-> index 59979b793fe91..56ebdd61f72e7 100644
-> --- a/sound/usb/card.c
-> +++ b/sound/usb/card.c
-> @@ -1090,6 +1090,13 @@ static int usb_audio_probe(struct usb_interface *intf,
->  		atomic_dec(&chip->active);
->  		if (!chip->num_interfaces) {
->  			usb_audio_disconnect_components(chip);
-> +			for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
-> +				struct usb_interface *iface = dev->actconfig->interface[i];
-> +
-> +				if (iface->dev.driver == &usb_audio_driver.driver &&
-> +				    usb_get_intfdata(iface) == USB_AUDIO_IFACE_UNUSED)
-> +					usb_driver_release_interface(&usb_audio_driver, iface);
-> +			}
->  			snd_card_free(chip->card);
->  		}
->  	}
-> 
-> -- 
-> 2.56.1
-> 

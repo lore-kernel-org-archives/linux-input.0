@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303193;
-	b=AGsMgJLe8D6Gu1z5ZrZVikS0gF4JDTA7wihWLfytnYGVEPyslOXRfJoJ35gcXsK4D+pb
-	 QZHDIV6oFXODZs05bEtRqVJNqm3OGcGGZxnTeUgBTTuLQNvXaa7wZdN/fhWWWjGNOw/Fx
-	 n1V82pHfhmzLjFnfaGOFSZ06YjB5JqYrz8LzhB8pFi1t2jpAn8DTuovFBMIWbxaj21T5D
-	 +jCmSAISVrOFgZEZr7jPYXAlC3CwcSIoaPWL13HJw+rofxZLaDyRJewpIHUFOdSr79Ygl
-	 4HkF+Zq3INQbARRLdRCaySquJGN5BVcLBBRYAGCW/0kxRV212ffxt/8CmiAxqXtbSuQ==
+	t=1796305097;
+	b=s27XN/8yTYweHT793MK/4b6uvqcB3rHetAdqJ8O2pOQj+oaDaKGDZnDgk8UYKqCkJV8h
+	 VR6jbyFH2rMd2TZwPXknLrI7OMKXqYzZQFxpZAanrTEYQRXHGXd6mlpZnp7CXm7rs02ZJ
+	 utzzQuG2WaPzHTWqbIkMZ9JoTZp0ihPGEkEM6AfOfpmIQ3xAz+P8NHk+gPLyXxkkNlT/f
+	 xorhMnPDrfCSMFLJLdLqlaMvkJqUsh33Qmaie3pqfzXF56iNitvzt2KrkxyUHWRXzuFdB
+	 Ox16p4L/ubd1MsMBTE355KMoAwLsTFB7E+8pXmtdUXISqr9fbFhRB+fiiz9RnYU9ugg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303193;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UngkqixcUvVqS1c1R9aBmZkR0ThqdiCiTE8mzRmESoU=;
-	b=j1bbwHGXHNj3TbicR/34ydxP5/5QBdsHOY68HDUOnfn9KipMvDiWDjasatrAbXGqQ9+q
-	 MII/HtYJEg0C/0Y2LWUjZzr4KBPcw/ADOeDcIPrvG3b1rSdRU2lvxw6xzp496u2kljfQH
-	 is0oHlV0P7E24wqF66/3OjH8lmhcy6HQQgRwpk+4+DHb1KzgegkCvNH483o1vaw9z+3Jc
-	 +aZpt5eFIPu4Hn8sGoSxDJok9829/OVs9jk54eyz0h/Pt1JzBjitG2haKjND6ACNpBPMc
-	 LFAAEQ1/ZZ+BYMvs/vlP4cmbaxjwR/+4kxMobSZ0/LPm9nQctSm0Ek+oJKRYStwEjGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rEFg3Phn8PwTeZ0Oj1ZS4IG7ZSNSxSIZ7kF8GTdWvvw=;
+	b=WLVemq/S02FTXBzn2PY+zWG+4oduiR5WssSTqp6gPlX5AX8TQ5+nwREAt+SFflR5qHr/
+	 ck79QtnvbSF9xBJTLr6B292w3bS9FTuzA3a1Ny5Ad7ZEd7N/hZAxKpQvVr1g4Vldc/FPL
+	 os/rOp5dW7PQ9IBrHXagg1N/xOvHdjaNVAFO4ywJh6VzlFVxvc0nlgahk6psFMgty1TRo
+	 aHo6dmi2ghlfy8J5Lrn0NKTu/Vr45lIUqtOOAcW1NB5TtE281kM/viTf6Wt5fmuAKXjPu
+	 aqGT0ZCoLWlJ0doyz1KD2otHLFLJpkSq7SGrhQdjUIxQ9rxXaXUN53G7CPYxJFM/mfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1O7gL2v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zlv0N4OG;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B12606A68D
-	for <linux-input@vger.kernel.org>; Thu,  3 Dec 2026 13:06:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12690606A32F
+	for <linux-input@vger.kernel.org>; Thu,  3 Dec 2026 13:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12690606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1O7gL2v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385751F00898;
-	Thu,  3 Dec 2026 13:06:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303193;
-	bh=UngkqixcUvVqS1c1R9aBmZkR0ThqdiCiTE8mzRmESoU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W1O7gL2vHbSkOODt5ahGivhlb+sDjAg8h9s6npnGEm5/2CW6Dk1MlcmgRZmqcGFRQ
-	 dqos1RRicaPESNWAy6e0P1CATB0odo0eidd6CsjDiuzVIwurS2xfL9ymSb3ZpKIFxm
-	 K3gN3bu6wbth9/gtdEn1PL4zJ2+XpiORxm2Cz4hDeqlEyPvYzyCanM+m6/NliG3JsW
-	 Fu64v8YK9mqfU/2uVvToJYbdfY7aqkjgSk0gv4TpxjBiBvTV53fLYSCpd3jq5GpI8U
-	 w/wNaFw+I4XsZ/3J8mQovKRN4x90ql1AauEvp5K+aou7jcCC7VLDjQuR0NehUnN6NX
-	 Tv3cZ9KZrq/WA==
-Message-ID: <sashiko-outbox-247823@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] Input: synaptics-rmi4 - support the LEDs of
- function $30
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "ahmad baghereslami" <ahmad.b1995@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <1fa0ea288e9a119c8a1add0e46885d92deff2574.1796302238.git.ahmad.b1995@gmail.com>
-References: <cover.1796302238.git.ahmad.b1995@gmail.com>
- <1fa0ea288e9a119c8a1add0e46885d92deff2574.1796302238.git.ahmad.b1995@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:06:32 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zlv0N4OG
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so118534855e9.1
+        for <linux-input@vger.kernel.org>; Thu, 03 Dec 2026 05:38:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796305095; x=1796909895; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rEFg3Phn8PwTeZ0Oj1ZS4IG7ZSNSxSIZ7kF8GTdWvvw=;
+        b=zlv0N4OGQE5qeRAFJOq3M1aV3f4y1H1JfPIbijUVHiBiuWluPDHd9pHqNGwK2Jn+Z+
+         GeWmYcyoGXy9kErwxKA6KqVOx8neyx8vyhw+nniA3TmGUreyWvHzn5wQlS1LSF8S3q8h
+         ssm88LU2EchDnIMPZaoPe7WJouPsqwaTSlwAYy020W/nrf18JaKu9I07XjmF0cBjOW1d
+         l//AqLvaj4Dbmq5QtJ73TJI0+XA4cLTkv6WfYU+c2XHfEAssJlb4kNE9Kn8+iy0KhCcb
+         4wDYV03Z2QMILch1Pga97zxi436zhwYTZAfyFaypMSS9Hn9+9x+4FbVOO5re/4QyQOj8
+         U2vA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796305095; x=1796909895;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rEFg3Phn8PwTeZ0Oj1ZS4IG7ZSNSxSIZ7kF8GTdWvvw=;
+        b=sCD4oZ4D6x7n9YXA95JP0Icf5SgwfmZoQzd4VBAMYmdjKT8heVTb47PrY+t10bCXcB
+         A9C/mRHMmQ6cpLbGKdMXLYaC4HnoaTJnA8SwdvahkYmDhj1ns9QkwxSRZbE0y64GFpqD
+         LdWcGbAnHD7e5V5ckNj9u3LReeYSKn+QRCABrN9+i8TPrg3n05Iu1ZMjT2iBAgwL3+43
+         v7jUAiJG6WasvJC6Ey4ANrDi4NrOLHePYezUjsBjNynel9dc7dBB6gvEtobb1G471F5m
+         /HAdrttiYx2eqM6qcrlOdghyWn0oDi5fiq9Cl9tyhGtrvunI3RxKMB7lSq8PAJauN4V6
+         KWVg==
+X-Forwarded-Encrypted: i=1; AL+hErHMUPXFrRgCDVpNtg7MM8sbmr1ks5Zql0nxMYKL+75KT7pM85CrGHQp3WU61fl/Ni/rkqT0CbBruqcG6g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0hoh6nbT5pNkq9xD4/Tv3eMuYq+s3ZWVD1uXMzIJRRp4dPMiy
+	y9hWN7GZHTXTWNFJNEk/xSAy57blYqzlJsB2hmnrmgXS6XYfX9AD/pal
+X-Gm-Gg: AZFdTZdaUm+qSPNcdj5sdz1VyaSW9nAebOq6cxzrdESBwRsJkwYbYjTbxkoMg7PShS8
+	DvVjHPioWLUpUy2mFsnQ86siKAzA7X0tXxBVm2ePo5W4ZjIpsaKgrlLx9Nu4AxuNrQWA/B7PGHG
+	ytfNMsxAVLOfCJFm2fICpn5qlph1lm/BHZeZ32Eh49V9AdWvNCvfAaK3mftyalhslIC8bdVrh0q
+	aZ9F3B0pzsmpMj6w7NAFtAqOB9fBWZZqya0djALQjfjq2GqBjo+2r3qWxTvk2MpZ2pZi3LPs+ig
+	nrhB2lFU0jtYWeimQW6rjl0ipu/uuYyUPZfur9J3voNVLxNOSYGR54DoUlDhAWBi2MTWAOEijAA
+	CNr3Q2gFHAzlqm6lcFQBh9dPU/tAUCWow9oBOPc5tEDr0gzqeKL9h8gLSTYUn5qNZgGWJKWkIyD
+	KJInu7SmI6tE8tBDIu1vTZg3IjTP05UqXKYKavVxtRoVjzDRWBl8itAuvTrR2ODfN+z9a+dqwOY
+	DOThcl1/4SGJryN/sL9w0UUiKYOGbXgnrPYAAyuPEDyH+1jBEMsZjYaTk04QMUXuWA+8moj7hAq
+	qa0PdBwXTh1uN40YJbWYxgrpI/hoB4IQLVWZFKfE9BcOvH7mpUVeQmKdmY3eb6uCHYjb/RimVzq
+	FAH2NTP+DE2UWgTjBJj7Qmjk=
+X-Received: by 2002:a05:600c:19d0:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bb88824b18mr853463135e9.33.1796305095318;
+        Thu, 03 Dec 2026 05:38:15 -0800 (PST)
+Received: from DESKTOP-BJ3EVC4.lan (89-148-88-41.pool.digikabel.hu. [89.148.88.41])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792c9sm79836155e9.3.2026.12.03.05.38.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 05:38:14 -0800 (PST)
+From: Abdur Rofik <rofikcoga@gmail.com>
+To: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Abdur Rofik <rofikcoga@gmail.com>
+Subject: Re: [PATCH v6 0/6] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
+Date: Thu,  3 Dec 2026 14:38:13 +0100
+Message-Id: <20261203133813.3089-1-rofikcoga@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261125032802.8460-1-rofikcoga@gmail.com>
+References: <20261125032802.8460-1-rofikcoga@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,208 +108,22 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] input: rmi4: dangling input->keycode UAF when
-  rmi_f30_register_leds() fails
-- [Medium] input: rmi4: missing LED_CORE_SUSPENDRESUME allows LED writes
-  while suspended
-- [Medium] input: rmi4: rmi_f30_led_set() mutates ctrl[4] cache before
-  rmi_write()
-- [Low] input: rmi4: unlocked read of ctrl[4] byte in
-  rmi_f30_register_leds()
-- [Low] input: rmi4: non-standard sysfs LED naming format in
-  rmi_f30_register_leds()
---
+Hi everyone,
 
-commit f9ec26fc6f5ccca7c6290c03ae86094eeccdb79b
-Author: ahmad baghereslami <ahmad.b1995@gmail.com>
+Gentle ping on this v6 series [1], sent on November 25, in case it got
+lost around the late -rc window.
 
-Input: synaptics-rmi4 - support the LEDs of function $30
+All review feedback from v5 has been addressed (vendor consistency for
+the panel and touchscreen bindings/drivers, removing the board-level
+MAINTAINERS entry, and squashing the new board DTS into a single
+commit).
 
-This patch registers an LED class device for each LED pin of Synaptics RMI4
-function $30 and serializes LED control register updates with
-rmi_f30_config() using a mutex.
+When you have a moment, could you please take a look?
 
-> diff --git a/drivers/input/rmi4/rmi_f30.c b/drivers/input/rmi4/rmi_f30.c
-> index 2fd009be774c7..724c820f7dbe9 100644
-> --- a/drivers/input/rmi4/rmi_f30.c
-> +++ b/drivers/input/rmi4/rmi_f30.c
+[1] https://lore.kernel.org/r/20261125032802.8460-1-rofikcoga@gmail.com
 
-[ ... ]
-
-> @@ -362,6 +378,92 @@ static int rmi_f30_initialize(struct rmi_function *f=
-n, struct f30_data *f30)
->  	return 0;
->  }
-> =20
-> +/*
-> + * Control 4 has a bit per pin that turns the LED on that pin on, and
-> + * control 6 a byte per pin with the brightness of its LED. The values a=
-re
-> + * kept in ctrl_regs, which rmi_f30_config() writes back after a reset.
-> + */
-> +static int rmi_f30_led_set(struct led_classdev *cdev,
-> +			   enum led_brightness value)
-> +{
-> +	struct rmi_f30_led *led =3D container_of(cdev, struct rmi_f30_led, cdev=
-);
-> +	struct rmi_device *rmi_dev =3D led->fn->rmi_dev;
-> +	struct rmi_f30_ctrl_data *on =3D &led->f30->ctrl[4];
-> +	struct rmi_f30_ctrl_data *level =3D &led->f30->ctrl[6];
-> +	unsigned int reg =3D led->pin >> 3;
-> +	u8 mask =3D BIT(led->pin & 0x07);
-> +	int error;
-> +
-> +	guard(mutex)(&led->f30->ctrl_mutex);
-> +
-> +	if (value) {
-> +		error =3D rmi_write(rmi_dev, level->address + led->pin, value);
-> +		if (error)
-> +			return error;
-> +
-> +		level->regs[led->pin] =3D value;
-> +		on->regs[reg] |=3D mask;
-> +	} else {
-> +		on->regs[reg] &=3D ~mask;
-> +	}
-> +
-> +	return rmi_write(rmi_dev, on->address + reg, on->regs[reg]);
-> +}
-
-[Severity: Medium]
-Should on->regs[reg] only be updated after rmi_write() succeeds, as is
-done for level->regs[led->pin]?
-
-If the control 4 write fails, on->regs[reg] is left modified in
-f30->ctrl_regs, so a later rmi_f30_config() or an update to another LED in
-the same 8-pin bank will silently push the failed pin's uncommitted state
-to hardware.  Computing the new byte in a local variable and storing it
-into on->regs[reg] only after rmi_write() returns 0 keeps the cache
-consistent.
-
-[ ... ]
-
-> +static int rmi_f30_register_leds(struct rmi_function *fn, struct f30_dat=
-a *f30)
-> +{
-> +	struct rmi_f30_led *led;
-> +	unsigned int pin;
-> +	int error;
-> +
-> +	if (!IS_REACHABLE(CONFIG_LEDS_CLASS) || !f30->has_led)
-> +		return 0;
-> +
-> +	for (pin =3D 0; pin < f30->gpioled_count; pin++) {
-> +		if (!rmi_f30_is_led(f30, pin))
-> +			continue;
-> +
-> +		led =3D devm_kzalloc(&fn->dev, sizeof(*led), GFP_KERNEL);
-> +		if (!led)
-> +			return -ENOMEM;
-> +
-> +		led->fn =3D fn;
-> +		led->f30 =3D f30;
-> +		led->pin =3D pin;
-> +		led->cdev.name =3D devm_kasprintf(&fn->dev, GFP_KERNEL, "%s::led%u",
-> +						dev_name(&fn->dev), pin);
-
-[Severity: Low]
-Should the LED name use a standard LED_FUNCTION_* constant with a "-%u"
-suffix instead of "led%u"?
-
-Documentation/leds/leds-class.rst specifies the devicename:color:function
-format using LED_FUNCTION_* definitions from
-include/dt-bindings/leds/common.h (such as LED_FUNCTION_INDICATOR with
-"-%u" for multiple LEDs).  Since sysfs LED names become userspace ABI,
-aligning the name before merge avoids exposing a non-standard "::ledN"
-interface.
-
-> +		if (!led->cdev.name)
-> +			return -ENOMEM;
-> +
-> +		led->cdev.max_brightness =3D U8_MAX;
-> +		led->cdev.brightness_set_blocking =3D rmi_f30_led_set;
-
-[Severity: Medium]
-Should led->cdev.flags set LED_CORE_SUSPENDRESUME?
-
-Without LED_CORE_SUSPENDRESUME, led_suspend() neither sets LED_SUSPENDED
-nor flushes set_brightness_work before the parent RMI4 transport suspends.
-Because brightness_set_blocking queues work on the non-freezable leds_wq,
-an active trigger or software blink can still run rmi_f30_led_set() ->
-rmi_write() after rmi_i2c_suspend() disables sensor regulators or after
-the I2C/SMBus adapter suspends (triggering "Transfer while suspended"
-warnings and -ESHUTDOWN), or race with rmi_smb_reset() during resume.
-
-> +		if (f30->ctrl[4].regs[pin >> 3] & BIT(pin & 0x07))
-> +			led->cdev.brightness =3D f30->ctrl[6].regs[pin];
-> +
-> +		rmi_dbg(RMI_DEBUG_FN, &fn->dev,
-> +			"%s: LED on pin %u, on %#x, brightness %#x\n", __func__,
-> +			pin, f30->ctrl[4].regs[pin >> 3], f30->ctrl[6].regs[pin]);
-> +
-> +		error =3D devm_led_classdev_register(&fn->dev, &led->cdev);
-
-[Severity: Low]
-Can reading f30->ctrl[4].regs[pin >> 3] here race with rmi_f30_led_set()
-on multi-LED devices?
-
-Once an earlier loop iteration registers a pin via
-devm_led_classdev_register(), a sysfs write or trigger can run
-rmi_f30_led_set() under f30->ctrl_mutex and modify that same control 4
-byte while a later iteration reads it unlocked.  Reading the initial
-control 4 and control 6 values under f30->ctrl_mutex avoids the data race.
-
-[ ... ]
-
-> @@ -385,12 +487,17 @@ static int rmi_f30_probe(struct rmi_function *fn)
-> =20
->  	f30->input =3D drv_data->input;
-> =20
-> +	error =3D devm_mutex_init(&fn->dev, &f30->ctrl_mutex);
-> +	if (error)
-> +		return error;
-> +
->  	error =3D rmi_f30_initialize(fn, f30);
->  	if (error)
->  		return error;
-> =20
->  	dev_set_drvdata(&fn->dev, f30);
-> -	return 0;
-> +
-> +	return rmi_f30_register_leds(fn, f30);
->  }
-
-[Severity: High]
-Does returning an error from rmi_f30_register_leds() leave a dangling
-input->keycode pointer and cause a use-after-free?
-
-rmi_f30_initialize() -> rmi_f30_map_gpios() allocates f30->gpioled_key_map
-with devm on &fn->dev and installs it into the longer-lived parent input
-device:
-
-drivers/input/rmi4/rmi_f30.c:rmi_f30_map_gpios() {
-	...
-	input->keycode =3D f30->gpioled_key_map;
-	input->keycodesize =3D sizeof(f30->gpioled_key_map[0]);
-	input->keycodemax =3D f30->gpioled_count;
-	...
-}
-
-If rmi_f30_register_leds() fails, driver core unwinds &fn->dev devres and
-frees f30->gpioled_key_map, but device_add(&fn->dev) still returns 0 so
-rmi_driver_probe() registers data->input with the freed keycode pointer.
-Any local user able to open the evdev device can then trigger a heap
-use-after-free read or 16-bit write via EVIOCGKEYCODE / EVIOCSKEYCODE
-(input_default_setkeycode()), and aborting probe also loses all F30
-touchpad and trackstick buttons when optional LED registration fails.
-
-Clearing input->keycode, input->keycodesize, and input->keycodemax on
-error (or treating LED registration failure as non-fatal with a warning)
-would avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796302238.gi=
-t.ahmad.b1995@gmail.com?part=3D1
+Thanks,
+Abdur Rofik

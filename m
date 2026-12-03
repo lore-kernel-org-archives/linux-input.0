@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299496;
-	b=1TsTLxG982rmkEohp1Wfljr4nG6qnQWZ46k3mRcbVlcq18O+jQK9bvpRVxYmmPn888sU
-	 J4ymwpFoRzqmyUmvqsTsOfqnhCK96gbSjpzQHnvIUJCgimYxPRKi8igXlYkZtlkLiKJL/
-	 7pGXf6UqsFliSoon5O7miQ79wxxFAORb4Ta1G3R3LriBeSd9it5JX00KVdlUCjHFSFK2o
-	 B90NKzcu2rj4mUTIFArn8eY2vrW/9lkyuPamvonbutvOAymFS1kRCxuBa/7QB2OVVUZjA
-	 YTeiQoXE8plsAHEXq8x+qQM6Z3OQoshwqXc2HP62ZjmapvIlsGvHPUYj9lau5c581cA==
+	t=1796299499;
+	b=fycG2f2YXolN05+FdUmAoyTv6zBA6uuaaudow/XQPFPFWf96fzkQdvloOvNf/i4RCQ3Q
+	 gU16O/x+3G59O3mtjiqGmnITgDOy3DaK5wgrUKMH7wFVaGnDObieBcgCaJx5QUZ14HF35
+	 fqkykpu+rKUTE6nv1qfwpVLYuXlwCshg5BW2jRD3oDIO4/D5vs52sL1u+IB3jqwk66ypu
+	 h7u0Y8UqdRIW2Hh69l9ZXtVP3m55ua8sn+NbNkoQACpW3ecz8Kh2eLy2AHvypqRTpYozK
+	 QWrSAF8EQRQYoPJs4C+CWQZ5soPAzQf6E0ZqPl/UX2B40dMlWRGDZw+Mymh+ZMtevqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
-	b=3yA7DbAEzLp1Yp4xqJeKxxEKG77D9TUB88Be+cni65N/dD/1j42E+44PeWce5XGUMAeD
-	 iZWVHsruHlRgsdC5w5piX7i966lDAZUiKjyHTqv1407Ovc4BL7kl/7EHgWHRvKA7KQgkP
-	 LbPSAl8ftuWQcU+9FM5xJ4z2kGs1L4KP0PCjjFEGHf3nlYr4fudDIDKMHwM84C27gSaco
-	 8pb6nJv3WbGSn2/Y2sVVZbPGbNba6UUdO47jfR74hyf+OhaBKroIJXSYEz2WRazmRLW08
-	 XoVVA4LJVLy+tAsXQNeFOUZcCo+7Bku8JfvADkLjis5GwPBukadBbUXdC+Ovi55yx/g==
+	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
+	b=YquwiqJWqU1kjlRNwBHU9WMeVGcL7FqW5ieK9XLtWT9XOYwBoVB26VJWVLmT9xV3Bbww
+	 vos5UiRUskiEIhQPKZxVlIlXk9YsUFGO5KL7MBwJUs8kPX0SYlyIRJWqFQ4BiXoDPawqk
+	 xfiO5OaSxkM+QG++jEoIT9xN9/7rxEuhl9zpnIzlV+lMbbrdaW3SaxBPUhDyeZKAvNhVD
+	 62YSq9GQtgLi/YASn7YK4IBvBc2rZNJprMhWFceuwOwtxaWNm4sfnziFADiOYNBQvOgjL
+	 bubR7aBG09XQ8DHsB4p9oLFD5/iMArXJ2A1JDLrom0kDkWWlt7vlTWJwSPkSPgkdLaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNJeldgm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYgMv+zt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B0B60A5BD5;
-	Thu,  3 Dec 2026 12:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEED606FD01;
+	Thu,  3 Dec 2026 12:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GNJeldgm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C99B1F00898;
-	Thu,  3 Dec 2026 12:04:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYgMv+zt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73C71F000C1;
+	Thu,  3 Dec 2026 12:04:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299496;
-	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
+	s=k20260515; t=1796299499;
+	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GNJeldgmNw25QdfDljBkKL12FZaqLEqhxrgWNGf9yVmCRZw0bXPsYcMJhAeXZzawg
-	 uIEaU50UNTWTWBu6mWN8bSfbfSNdSf/tIViNyA34ySo+p14XWmSD4Iu7SyHUKBRBKs
-	 X1jptJB8XYerY6876vzvT0gyyOTMNQ48epDIuLTppHQBUeESg+jf+xLHpPGbKd6E9W
-	 /NUJ6gH602gEvtLLwsn1Yw33zGgIz8Ghwyqz7y1s4u0mgvDp72ztSjlVU5E31E8suw
-	 D/k4ciEtJ0903QT6b4ALuFB93lD9ZsUA3MC5+t69+6rTJnsZz3j/Vp9Qw8WnRXnnme
-	 h+24dwkZa5IjA==
+	b=SYgMv+ztJ4M79S+txnANgasr6bvLzH27F/WhDZ4L1l/yIM16CmsoALBaVTnivyC8i
+	 CTjyqsJMCePycgOPvwuBsJRl8YC386+aBUNcYQknnzM0ZECBJE70JeohyhXqoPPGOl
+	 khmd6y/rb80k5+HHGk5johmfBTVNIldFAlpapElB1J0YaBCrhXmo7HUGVJJZINRjzR
+	 kuobQhAGCCMRaI7bnKpxMXfandaB+o2/MqY8xlgFsdMWIkfWbzcVATGdDQUOrT29Rl
+	 eZess017OafykrLCNe6dmVJttZNr0PGXy29jzdkIlnVeHR7K0Ndit+TQzYHWpqGu5m
+	 c3RQEWcbxajyQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 14/33] cdx: Propagate DMA configuration errors
-Date: Thu,  3 Dec 2026 14:03:36 +0200
-Message-ID: <20261203-device-trust-core-v5-14-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 18/33] Input: serio - use the compatibility driver attachment API
+Date: Thu,  3 Dec 2026 14:03:40 +0200
+Message-ID: <20261203-device-trust-core-v5-18-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,32 +122,72 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-CDX reports successful DMA configuration when firmware setup defers or
-default-domain acquisition fails. Driver probing can then proceed without
-the required DMA setup or IOMMU ownership.
+Manual serio binding holds serio_mutex, but generic sysfs probing does
+not take that mutex. The two paths can race while updating driver state
+or cleaning up a failed probe.
 
-Return the configuration result so driver core stops or defers probing
-instead of allowing a driver to use a rejected domain.
+Use device_driver_attach_unrestricted() after the port ID check to
+centralize binding and cleanup. Acquire the device lock with
+device_trylock() to exclude generic probing, returning -EBUSY instead of
+waiting while holding serio_mutex. Map legacy -1 connect failures to
+-ENODEV in the probe callback so they are not reported as -EPERM, while
+preserving errors returned by the attachment helper.
 
-Fixes: 2959ab247061 ("cdx: add the cdx bus driver")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/cdx/cdx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/input/serio/serio.c | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/cdx/cdx.c b/drivers/cdx/cdx.c
-index a118a89a7779..0a030bf52269 100644
---- a/drivers/cdx/cdx.c
-+++ b/drivers/cdx/cdx.c
-@@ -367,7 +367,7 @@ static int cdx_dma_configure(struct device *dev)
- 			arch_teardown_dma_ops(dev);
- 	}
+diff --git a/drivers/input/serio/serio.c b/drivers/input/serio/serio.c
+index 54dd26249b02..f239217d7de4 100644
+--- a/drivers/input/serio/serio.c
++++ b/drivers/input/serio/serio.c
+@@ -83,26 +83,15 @@ static int serio_bind_driver(struct serio *serio, struct serio_driver *drv)
+ {
+ 	int error;
  
+-	if (serio_match_port(drv->id_table, serio)) {
++	if (!serio_match_port(drv->id_table, serio))
++		return 0;
+ 
+-		serio->dev.driver = &drv->driver;
+-		if (serio_connect_driver(serio, drv)) {
+-			serio->dev.driver = NULL;
+-			return -ENODEV;
+-		}
++	if (!device_trylock(&serio->dev))
++		return -EBUSY;
+ 
+-		error = device_bind_driver(&serio->dev);
+-		if (error) {
+-			dev_warn(&serio->dev,
+-				 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
+-				 serio->phys, serio->name,
+-				 drv->description, error);
+-			serio_disconnect_driver(serio);
+-			serio->dev.driver = NULL;
+-			return error;
+-		}
+-	}
 -	return 0;
-+	return ret;
++	error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
++	device_unlock(&serio->dev);
++	return error;
  }
  
- static void cdx_dma_cleanup(struct device *dev)
+ static void serio_find_driver(struct serio *serio)
+@@ -744,8 +733,10 @@ static int serio_driver_probe(struct device *dev)
+ {
+ 	struct serio *serio = to_serio_port(dev);
+ 	struct serio_driver *drv = to_serio_driver(dev->driver);
++	int error;
+ 
+-	return serio_connect_driver(serio, drv);
++	error = serio_connect_driver(serio, drv);
++	return error == -1 ? -ENODEV : error;
+ }
+ 
+ static void serio_driver_remove(struct device *dev)
 
 -- 
 2.56.1

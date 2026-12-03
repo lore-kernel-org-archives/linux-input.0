@@ -1,108 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293701;
-	b=c7BZ0cHwBUOfviHeSmltzR1AfmkfwIBD3kPxpQgTwUq6EP7S0/3tat6f1ltyUKhHAGjT
-	 Nz6h8VPT3J4wti4Ts9NRyvuzu2HbZkOJDVTKilZlZrdYyHwzMv/t28NKGPil7iT4y4NJk
-	 Z72kkiTz+6a8xj5k8VsLoEj4wVIeJhceVg70EN8RBf3cXGkg7O+VBBRZByY3GrC6tD4hp
-	 h0RaX0OhXeKxnHUi9QlQLQ1ShShornkrdbU5gmY9y+WkdJotLfUdEv/xpA0hYBu8Kjn+Z
-	 sDGdqhxGKlLH2Mef1hnlhXDsijYmT8B3znCVzX1DN+MKsSW9M9E5NfbNu1/RFboy78w==
+	t=1796295921;
+	b=gukjnaxdSmouImXTX6YV067LyJ5c9rANyJG7feeXwkBEK8lKfbG9mDqX5OtbZtDj+fmm
+	 NrBLKNusqrOz/gE4fUIGJDOTAP5gYrVekGNX/JQLZUrkhjDnKEJhAxX+mqyxcdZb9BXuQ
+	 jxR6bmYC8StW2/eTJZdC6T0rux8Pyf8UmUCkbyArBzGjyJhNBWDfUG+q8qBuYQro4JloS
+	 cozbtb79Z3D7w+j2tcF/VNGYr4WQOZMzWvO2rFxDNxauTXNBcSD7o8nN3HJeH9T1eBEEe
+	 k9q5TaFbNMEeN2AnIAzNMfSoaEXow8xEtmAr6bBwPhTUMc3WMhHS3/EjW66zEYiY7Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=baPHAUVn105IsuTimJ1w9BpmOZR7M38wctrS7SDWUmY=;
-	b=jGcGy9CVEdYwJ2/l2ozbc19qqMWvCCpfDtxfDeTOA2E8HK0U9WnwtpkscMHK8bOk9ntF
-	 rLbI17MDV/LrgxEnMT8qBw6Chsp16nm7X5oLgwafOqROMiCEJwY4kXq9ZowslfCxNFzl8
-	 MIxiAmQDP9c16AzRACjPO85wL7p2o3cKuTjmPacGP7LQp74OzqDWpTUnh93py1t5PzwZa
-	 OO8DMkem6Gu1Q8l2/DQu27V8HzbB8Fgu6JR6XhjBwPTki9NB+d/vrsl8Twj7hlk5Gv4LH
-	 yQClMKSJIz/AFbtv75koMeb3nJp/3dgU5G52XuQb7Gva1hOl1vfELaF4MBGAhQALF9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295921;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=U4jxBKAnH/n1ZuTVutTmuwCiMtgWHwBROAUi/s74azk=;
+	b=frxBYyM3pfcAudw6IveWJd7bev/HWDRfhjz4ANUsmmI0lP6KB2wzpY+H6c5QQ5WUXcYI
+	 7lPxiJG6znydqdcP+UE7bjKvMT36OOZ3+qmpBIRtj9kW9TJ6NEPWLkw0MTc7LnXXeLk+j
+	 ARWAs5wV3kXf0uhxm86kG2VQ9pXtEosRSWF9xrgRx4TXoID+fKx66S80NB2wQheROaY5I
+	 2PL8HQ0U0bWSjAJfmsi0R2qs1H3M1HNmRBl8B+ZKjkAxfdTquOajiGpkhn/+pdiE5JSv4
+	 uVnZhdt6D7uosijX/ktAQGZcoh6YhCiWfxj+Ew0R/SmrX6bRplBIC66/+ctuLzbf+WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VV56OlWJ;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1UZuz6Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2C8606A332
-	for <linux-input@vger.kernel.org>; Thu,  3 Dec 2026 10:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F2C8606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D776606A322;
+	Thu,  3 Dec 2026 11:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VV56OlWJ
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so446154f8f.0
-        for <linux-input@vger.kernel.org>; Thu, 03 Dec 2026 02:28:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796293700; x=1796898500; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=baPHAUVn105IsuTimJ1w9BpmOZR7M38wctrS7SDWUmY=;
-        b=VV56OlWJpkTDetRL3dvPmM/CPQzEuV4Inh1pLSVJN7I0AvbZJPwYaFtLJd5+qtuP/o
-         R3N0qt6IGjS6JN9JujIXyw0wcxMpLVf52wsVk357AjJMCPA2Dc6ZBGL+4bpUQ9snkIKo
-         BYjSjRDV4xvGtTjQAmSD1qTwSXBafAWDGzjRicbiccGSIDVQemiALGau7fn3qmTNeVBz
-         aiWw5cxE0rs55U/jM4ek6HvIzlc8EMr02YJHr94UP50EjWRslzKM6ullfjdHvjyFSoGj
-         kMgiryB9ozG4wacNRpvnfN2eWJqz8LjbRtA4IHZthh3I+LVcKNtRdoQz0hl2xTYfFyVN
-         TkqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293700; x=1796898500;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=baPHAUVn105IsuTimJ1w9BpmOZR7M38wctrS7SDWUmY=;
-        b=FoEe8it9pQhIWvnN92EYAPTb0KAOEjE9BPNkjAaZMOUyUUyL31l0kXyZURVR/MTZ2n
-         fgqz6FxVs+yYI9GFc3gTnzwQ11BbvfH4rQ8l412LrXWgDTJsDB5TJWw2rLKG9EkUrN6w
-         jtXir9UriUYxbmklJ1cqhxOGtjnNoqT4F3wvsBJTYUUq8OxETYWLkK+aHHUthQ783Dmd
-         Qd2pe6YVJHZWnnkutTBgttRjlstGsixrgwsOHt5Y5zy1sqVoCzdyXdvHZ7ZCijQ25ysu
-         kjez9SF5lRTgb/WOgWCVbVj4b77cAEaVS2mYCwuJbP2S2H398hKZE7yBb9f+gYXTi4rL
-         Qz+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHgcLS9GTXK/rIDdlL6PETzT5+sRlwH7hQEVU8gWZl6Opy7X12tZo8xnNiKfdFuWupZV0lbCJoG2W3M3w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Q3Nq9Rm3d6TBfqpnaavPuBrKhT1nZyuJkFNlGNOiVNtWCfmws
-	D7SMpTDVCoMOTrrzR0xx+UhKf+kqQIsF2yiJlpCdXD1sLT/WynL9QpA6GMSKQ+buzFQ=
-X-Gm-Gg: AZFdTZePqTE2Fd3NDhUL1zMVDwXQJ27ZgTe0qPJLGJ68b7r8hMkowwDW4Q8Lq8oM5dM
-	9/cF+BhHEJ4GXY2AoiyPpPJj8FoRyh8b2KiRXs0dMueNDMe9+qpggbdfq5wtMGL4RpRSZ03RlrZ
-	sfkggDPOsaIWIyuscYExbsEOmfpR3l9kCoM1tVDSEEz+RXfmHiP7Aj1sEnzsBm7PTfCrndU7GoG
-	Y2/4BhSBxeFZa5Fp686f2RP9+g+GZtovH3gHGriqed0CL2bpfVGSAB/Z0TMzGcCe448FeQkU+kh
-	8U83STshcxxOORfYDxzaGJJgp8GCYubHWOw7M9+350+Rv5GQBxCQZlZ4jQ5NpJH8QaDZnMkZ2kl
-	okxFvSzWBEH/8Lb+zqpZ//7x2co6cPaWgxXiLe96TiUyFZz+G2r61Q73dqh06BjptPzbpc5ScaQ
-	6WXQguowBsq+vJRJpT+0lB3oa/IL78Z3Gy+fpKjclB/Ea9FI5YHDc3Ys6J/pOftgXkcUoBSTkL7
-	7ewZ80SpXooL46wIv2uqFSm6Rn9Q3z3FJNcO4cSZxl3d8BrfxPMmROCELOgFeFacaVPC9Au5bQT
-	+pZXHwUEXimcoIWVj8IhShfX91IovPmz4g==
-X-Received: by 2002:a5d:64c9:0:b0:4cf:f441:d72d with SMTP id ffacd0b85a97d-4cff441d8d3mr2272349f8f.9.1796293699937;
-        Thu, 03 Dec 2026 02:28:19 -0800 (PST)
-Received: from draszik.lan ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm5237882f8f.59.2026.12.03.02.28.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:28:19 -0800 (PST)
-Message-ID: <9b9d07921a05c8520fc53552f7c59ed6f7d8c2ac.camel@linaro.org>
-Subject: Re: [PATCH v2 2/7] Input: s6sy761 - split into core and I2C modules
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Lukas Timmermann <lukas@timmermann.space>, Lukas Timmermann
-	 <foss@timmermann.space>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Peter Griffin	 <peter.griffin@linaro.org>, Tudor Ambarus
- <tudor.ambarus@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, Dmitry Torokhov
- <dmitry.torokhov@gmail.com>
-Date: Thu, 03 Dec 2026 10:28:38 +0000
-In-Reply-To: <65f2dbe8-b582-4e84-bced-7fe02bb56938@timmermann.space>
-References: 
-	<20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
-	 <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
-	 <awz3XATT4k0l4T0Z@google.com>
-	 <ff91db46fb6a98d3f600f1e7553d544416318554.camel@linaro.org>
-	 <65f2dbe8-b582-4e84-bced-7fe02bb56938@timmermann.space>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1UZuz6Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75501F00893;
+	Thu,  3 Dec 2026 11:05:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796295921;
+	bh=U4jxBKAnH/n1ZuTVutTmuwCiMtgWHwBROAUi/s74azk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=m1UZuz6ZOq6WTiApewdyZGNM2iDONZNXYB/LOfKrhji0QewAClKr7hQhOJOV4lnkv
+	 k05Ne+AhgpXLYiCxOSEjQU7ClDewQqQ3Pho5SGEA55ClsEoUN3qaJ+cmMgHD/gOQi3
+	 Z4SUxy+b9UU4yM3JEfVTvtQ7KlZi1cfqCgXYdMCxklfLCVlxxGSm6B60cDSy42GTpJ
+	 sM5TV4s0mwuZeEtmbV2x64K2y3bPDlh2vBSod7eKj5mym5YhvFpaMj1K3CIy/A9BK1
+	 w/WVPOFMmj0nXrbPX3Z+/6+V+TrOKCPkz0LlMw22SgDY9kAw6T+YJZDiX0YR3oa4DE
+	 q4VEJec3h31QA==
+Message-ID: <97b489c1-bc45-4f3e-86b3-b491e4c5bc7d@kernel.org>
+Date: Thu, 3 Dec 2026 12:05:16 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -112,41 +51,90 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
+To: wyibo6109@gmail.com
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261202164027.1571792-1-wyibo6109@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261202164027.1571792-1-wyibo6109@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Lukas,
+On 02/12/2026 17:40, wyibo6109@gmail.com wrote:
+> From: Yibo Wang <wyibo6109@gmail.com>
+> 
+> Hi Krzysztof, Dmitry,
+> 
+> On 01/12/2026 04:57, Krzysztof Kozlowski wrote:
+>>> Should it be a supply instead of GPIO? And then use "regulator-gpio".
+>>
+>> Indeed, wording is quite confusing. I assumed this is some internal
+>> XPWRDN pin, but supply suggests, well, supply.
+> 
+> The vendor driver shows it depends on the board: it keys its power
+> handling on the presence of a pogopin-power-supply property (feeding
+> the connector from an LDO) and otherwise drives a pinctrl power
+> enable, see setup_power_config() in
+> https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/oneplus/sm8850_b_16.0.0_oneplus_15/vendor/oplus/kernel/device_info/pogo_keyboard
+> 
+> So v8 describes both, each optional:
+> 
+> - vdd-supply for boards that feed the connector through an LDO;
+> 
+> - enable-gpios for the enable pin, active high, driven high while the
+>   keyboard is attached.  It is an enable and not a powerdown input:
+>   the vendor pinctrl states it replaces are named pogo_power_enable /
+>   pogo_power_disable.
 
-On Wed, 2026-12-02 at 19:15 +0100, Lukas Timmermann wrote:
-> At first, I tried to do this patch with regmap as I thought it would be=
-=20
-> cleaner. But the touchscreen isn't really register based but works on=20
-> single commands. As far as I understood it, regmap has features like=20
-> caching, bitwise operations and handles IRQs in conjunction with=20
-> registers.
+No, this is one thing. Based on schematics or datasheet. It cannot be
+both - GPIO and power supply.
 
-REGCACHE_NONE is the default, and custom framed SPI protocols already use
-devm_regmap_init() with custom  .read/.write callbacks, e.g.
-drivers/input/touchscreen/goodix_berlin_spi.c paired with
-devm_regmap_init_i2c() in drivers/input/touchscreen/goodix_berlin_i2c.c
-
-> So on second thought I kept the transport code and just did=20
-> the split.
->=20
-> But I have to say I'm still learning when it comes to kernel=20
-> development, so any advice is always welcome. :-)
-
-Regmap is great, as you get tracing and locking and debugfs for free
-and it's a nice abstraction and you should be able to get rid of the
-manual I2C transfer code in this driver.
-
-It looks doable - you could do something like regmap + a separate
-cmd(dev, u8) callback (like drivers/input/touchscreen/tsc200[45].c) to
-allow for the 0-byte payloads (SENSE_ON|OFF) and custom SPI .read/.write
-for the framing (like drivers/input/touchscreen/goodix_berlin_spi.c)
-
-That would reuse devm_regmap_init_i2c() and regmap locking/tracing for all
-data transfers (except the 0-byte payload).
-
-
-
-Cheers,
-Andre'
+Best regards,
+Krzysztof

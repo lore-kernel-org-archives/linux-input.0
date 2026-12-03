@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796322194;
-	b=btLfgMANm2HKwwM88KRAOpCyqoq0EYfhOH9Rwp6Qwy1LJus8ggM0EtNvCtlJ1fULU6vz
-	 0X+iP7MFq2QmfP6qJAKpByUai0CC7Swcr/0nOHb3GLVlxK0eQSoMfKhTr3n3YtXvh1I4D
-	 8DtBHoAhi2LbMNeYvV6swn6tTT/PRfdv+tXLtN2tJVdYYhQkfb93HpDcR+5r9HlmJupq9
-	 UWuaNRje6zLTLHUP1UnMgoGsU1W7dUWXR/U2WgTBy1/ppPKrt9bMYCkgwSyDo0rDNm7Wy
-	 jfnrWiXMPqwhYIi+tSOAdqgNN5LMf9zgK2kaOJr1MEWeyxp4U5imtTiQOd2xhD1RY/Q==
+	t=1796322916;
+	b=glAV+yvnUi9VxTd9DfEdgDtXWpJxEuOZ+uNW68afPdqeAnEzIaAtnczh5slMz9G+DN16
+	 /fNM07+BBCsWhvEQywpfaz496t7bw/jwkg5KoGW48UA5LPJB8+3FlfS2+jtON+3kX99g9
+	 0dGfnzbAFI2GvyUjoQ8FjL71/8yCsWyc+Hx89ZTQqunv+pRrKMgBrChuZYbjffbgfQLtd
+	 0kqTGZdkGlDv2oOgfBfXrP0zHAZiddxVyYTmKe+zg4duInAEKHOVxHZRIhWMT5CRB0w8v
+	 /DF1YNZbK/UBwcM5th6Gh44+8syFdA0i8lt+VURgbF6aZbC+7n6n+E5qWjCvQ2Mn7tg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322194;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mzIQ8+NuC2Sx1VJWZSOg57AlJleG7qqO1By3Usg6bk0=;
-	b=VxpJDoddTj2ThLs7xlEhwqnjxsqbu0EvrICw+o0KNE1vIFHIdCiJ895gHq4MRdMvGkKh
-	 xuJyX9iTNnWH9266BFSjI841WTIM+jgxssQ7v81wq1odKvtUPoU3/6T5C1SgkKAPxup5S
-	 wD9Qi/uhOu8TMBskXoK5oIct/lNC/YChvMazxkQuVFILH5Pd+PMGlC+i90VjE4C48CbJi
-	 hPUGyGriOeDAHQi5wXriP/6W3cf7DNmlAUarhLEfP8BEuTyB+tk6HkzHF4qxNANCWkKKZ
-	 Hw/SqzcoQ+oTvm1u5/kqvK/fM2Vq4Tgis8f3ZMI2WXR4qHVY0GXFsRG/s1/m1aChmdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322916;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
+	b=sicsoS0n3zNi2pVYYdoL6sKnS/VYtgeZlgnEPpO9DbCGSaF19Yrb4m503xp5FVCUbrFc
+	 WRNA35xsSKj3z5afbrBSYQgUnTXjC6jeU3BG1DYgi6Ln5pWSgPlRIgnPAJaKtIgOo4Wni
+	 MsNgg1PUW4dtiR+ejvD0eWnD1I+QKAGSXD3oG7NcWc7Vizr73ejpRSFPYYStRAz6OoRf6
+	 0t/FHBmQ4ZUV/P9V3bqUvUVtzYmw8Fzs9Ym8DNHQA8g5QcqxVD6u/R8WpVprhWp/cMWgN
+	 MRnAABy2BfFgdaz3VE26us1OPreUFViDbK+5EhCKb82tf6VafxaZh1cFjzpSpbwjPyA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuxveYu+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F87C606A322;
-	Thu,  3 Dec 2026 18:23:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuxveYu+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796322194;
-	b=QITfRhrHFDElzmRQ55O90kAropU56PcNL+UwAo0+G8yFES+8sBMtLfZrOK4PInWHSexj
-	 fw7+40SITGj2xrx2+QanXheSGwSYjhjBC8nmDxvmCpMt9EqD26ZH74ZJ/WskAzgcdxFiW
-	 iOa9bEzAGTWIA7tT3O+sJd3THf3yC2+yDYy3fNSFG32xVS6UEhxW5LDivmK1kEXJ2aRn2
-	 SmTx7zJGCFs2mQE556P6WaUnwcveOWNxg6inaGnvjeEuHtuX1dtnnstUyJ4PN5MQ+kjqf
-	 DZUrvqOnGEEPeBsnerOHNaYk9tJ413SRHfy4QMhY06VKjWxo/324gKhSTFo9PyqquVw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796322194;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mzIQ8+NuC2Sx1VJWZSOg57AlJleG7qqO1By3Usg6bk0=;
-	b=Quh1CkcIdeu2allxmZ4k1oEp6rBp0VVE8sJL0tLP17PASFim7vhxZLXxaET267+hZ/MX
-	 CC+bTH7w+yjvyZXLxEWDvJBAdxkCFXHnLNAKfLGxBjiu2c6yME2cR0efTbUT0C3rsiH7Y
-	 rAWuafsktnWnl2K1odRuvj96QHQxDG6SCBLbXBYSC9UtyaMFhYJa5SI+a6Sx9Q0jwBA0Z
-	 F9iJpgOsGS5ReqPreaGa9YT7F145sYFHEtSkaKT8juJQ30D7dJCFN6GUukeD9mGXWdRzD
-	 pGQdcKOy9CNmmvLF1TT8idpGeJ+SnHSae3CKNb89HXubG6nY8jvCCGhDDAmmPTa0Ylg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pN81JaKc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
+Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6E5451F00893;
-	Thu,  3 Dec 2026 18:23:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796322194;
-	bh=mzIQ8+NuC2Sx1VJWZSOg57AlJleG7qqO1By3Usg6bk0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iuxveYu+1XItSRd9DE2hK17N3v9G7FinrU+TLvR/KmA4qFAhV8fNcgWo3VWmrNANq
-	 2bkLXwpbfF3coW11EhG6YzBsaAAdLx31eWNY6pOYW0+9FdegQ8aoSrWXSQJM0/KHCO
-	 +TPa7tOzsNgCzDqUkVqiE9I3oKWGrbIve1GOf5ffuCKoYZ/GH6kemv8WfELSpvd7MX
-	 Xn9OzMkCZXHoy3QgTt/8nh3jckj+l+Tiw0C3mZtrD02GcTUvuTCfjeoCmLp1W8uNi6
-	 oV+91X/ZDeSz5C9IDO47wSI5/IOdfK7owXh6OttUq46Bmbv1kBiZS5LuqUVcdmJPhZ
-	 JGr9qrPaGjyUg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 00A754FAA3;
-	Thu,  3 Dec 2026 18:23:13 +0000 (UTC)
-From: Martin Oberleiter via B4 Relay <devnull+martin.oberleiter.netixx.it@kernel.org>
-Date: Thu, 03 Dec 2026 19:23:07 +0100
-Subject: [PATCH v2] HID: steelseries: Fix Arctis 7 battery reading 3% on
- overlapping requests
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 146AF606A32C
+	for <linux-input@vger.kernel.org>; Thu,  3 Dec 2026 18:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 146AF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pN81JaKc
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3adf9b1f5aeso12301631fa.0
+        for <linux-input@vger.kernel.org>; Thu, 03 Dec 2026 10:35:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796322914; cv=none;
+        d=google.com; s=arc-20260327;
+        b=A6FKczL3p5axARQCGsvcHFRWm622fFzsw/lY1p3JqZcTVhlkcsQzPCw6GLEmJX8wBF
+         lBQ5Z0U8H9YCsxFp1NFTOMt8l2xhJCMFvTwWaHVTNbdKB8hqQwfPcyvW4LAnIk2+TEKZ
+         AYETRlwKGg04QiWwrLG4S5rdBQvn0uSdY61ELkpWxy4RglybGtt3TNeT6gvKLqwqqiP8
+         tuVVKOP8tQkqCBulNt99csrqD29DwhUzTjcAiyKc2CSN/tTyIQy7gIZg8Kvv6U2nF3pI
+         JsrySlhvsLxA8uXUO122F/umfuqnUKqa6eulsKooqFK13DBTX7OzsxZv/CUjRXmxWS1R
+         p4cg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
+        fh=W/Z4rHgJuogPp6AJdsjLWqKbhaWJaxtsRavke9EU83g=;
+        b=Iz5dUF4RcGz42Gu0PskPJG6P6wfxifEUoff7SKvCZzyqST8398CddfqQ9UzaOOMSdf
+         TdNqYeEHebsw2M0PPZWu41ngYcsyDWozrfzif2SOrq6HDy895tS3xNt81MoUdEPk1vjV
+         WjGjscXizfYvnxnj0qLnN1Q/L1xEGQFcxYK8eP9+wB7Uxx7USEFxHGEtpSeMV6dxj6NE
+         8cJHEdvZxizawGFtYS7DFlCjoE6MrJS1Fh/TTqtFdtkrT3oAaCB+akUsyzTBCub9DZbU
+         /f4WIRpo3i8pAUc5zZi4ptfAQNnvfaeJ6t187YjZKJl1qrdTCLXEytgiOV+a6FiednRu
+         bnLw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796322914; x=1796927714; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
+        b=pN81JaKcIuKXeAxe0jVxTJ8JAGaeFaN7DlQt+OYf8s1WmNUNQrjdTXjdpn+1LLy3OF
+         lNFucuSZHSVAZs/YkENg78EHOlF2xGjZ7V80BL/Z4aj/3UqKxYJ06uOEaX233B8aJSTj
+         EINElX7uhIDhIF+hd38Omt4593QrxO1CtFe9AR5qWtgbWB4RIvcW5v3vsxsvNOqxaQmg
+         0RFsDiRxwGxQhHH0AK3xQy2SrmNmz4TzBdrKw5kRAEAwDJg8DNnb+4jMv7YWFtHaSVZu
+         P1t7OJhSOL4Huvrc9wQH6pKz2lQ6f/IvFzY91FPmb9gy8EgWkXJlLHoBJz1SLiLSNOoW
+         fPHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796322914; x=1796927714;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gbbopcTqFV3KCRa2oRk4Xha5f3MiA7hWuE/1l1+K8aI=;
+        b=Rn1+XVflX8uqsQ3aazhixEYFOkmIgLqK28BiuTVNf1pCkvlmaoyjn2xNBHRUf0J6Hy
+         zuYTkq7VpKgOWIjlh6ODy+kzmWa4jJFlY89bbn71WX5aS9whj2c2R2j6oZQOxwIDDQtc
+         ZqLt0cCXG3BTU411gW3FR7nT+UEumoLlIUNZWCdDuoopEIypNSPJ1jsUbjQtjGejEjBn
+         Duu5Foniov00cIzQz4FLUdTccgfmefkCkiOYAEFtpa1F++RSKqOnkWds/HJ3bPfLa5Jq
+         IDaFBbJK6TtLpXeNMj6Uhtg61Wo0uhot/IDz6M/E/qTEjRv3UhCXkVH0N/iInudjc8Y8
+         itKw==
+X-Forwarded-Encrypted: i=1; AL+hErG3HvV2yHdKgiuyxPlyhnKaN8CaSx3tIo6mUrOnlkizMqetsjN6CnQCwMxvM4AEBW22/wvDxqRjoP4WpQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9NMJ9T3jwNyWQevOu1AZ6kxsTsf6FvPIs2bhGVZYrzI7LCvWdP
+	bY3R7ik8DqkMRfkJdcBqxawY+Sio5iHTRJfCd9dD78HlkRUTbiUfyAnFa3SJm0up6PASqdQrAdE
+	Th1Cs3/0xmMHMYpCNZsXGzI8cRAZBNV5kOA==
+X-Gm-Gg: AZFdTZeMCs1YXz1gQoLhJ6x6wAVarVjErqKan+Fa6N9CoZou9splje66LBml7oaI/Ja
+	oCarZnFp2YZLmpb4HFG6vTQ0WQOk3FpxRPp3kIgZUEAd4dKh3OiQH03cxN7jkTR5PX3xiqDfdLU
+	YKnsPdcfhzNCBSP8eeqvV+aYTdx0J6jA4TjUQDxdDwb0AzMYyiMD0PrRBl76bw3jyiwfacKhqp5
+	atmMByRLqLuJmtdZjJcJNpXU4fNenhxWjmWMTzF3HU5KWyuEVa4nL4gwPgDdp5q/4HNXX4Qwsuh
+	7iwgU2KUvgqiQ4gbmdDRfkV00i0IGIBhLutSGPDwjDOg0gbOYrbT/j+pZTMcpL/mWmEem2Ony7J
+	4Q/0QRAoo+psha/bAXCVDHtvEu88ynNtPbFF1hghbFgYFsDVppB1Pp474hKR0qEJKUOxafRozm6
+	CcnsGsUlLXodAi8IiCB/wAPrn+Vg==
+X-Received: by 2002:a05:6512:3f04:b0:5c1:a96d:911e with SMTP id
+ 2adb3069b0e04-5c37988e932mr784130e87.5.1796322914022; Thu, 03 Dec 2026
+ 10:35:14 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,199 +105,31 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-arctis7-battery-v2-1-5ea29f516329@netixx.it>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0JmbQ0trQZX3sOwKGUq4wJMZyQQw
- t0tuHb5kvffX4ExETLcihUSTsQ0DhnMqYDQ++GJirrMYEpz0aWplU9BiK+q9SKYFqUrY6KtInY
- BIa/eCSPNR/HR/Jg/7QuD7Jnd6IllTMtxOend+1+ftNLK1bW3zlkfq/I+oNA8n0mg2bbtC1jqI
- 4zAAAAA
-X-Change-ID: 20261029-arctis7-battery-1322f43fedce
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: =?utf-8?q?Erik_H=C3=A5kansson?= <erikhakan@gmail.com>, 
- Michal Pecio <michal.pecio@gmail.com>, linux-input@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Martin Oberleiter <martin.oberleiter@netixx.it>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796322192; l=6816;
- i=martin.oberleiter@netixx.it; s=20261029; h=from:subject:message-id;
- bh=Ce/HOqXV1mjzPLDl3MOxi8PMrWuvvoX+oUCzmUnwQjE=;
- b=Mr5l7qiMBh2ePM4tQOvuoceE/O38IA92oOSQEBKNWp5PvKCxNxSZVUFQ8oHRv+DjtC4iYWKLD
- kO61SyuHSkEC3r/sUztAE5VDQFJAMQb8JqXGW5smrPyjE6GmaIWJptQ
-X-Developer-Key: i=martin.oberleiter@netixx.it; a=ed25519;
- pk=yZvkAuAsIiJ76LEGGTR3TI7+Xjw7lGN1dK6jcv72XZo=
-X-Endpoint-Received: by B4 Relay for martin.oberleiter@netixx.it/20261029
- with auth_id=1358
-X-Original-From: Martin Oberleiter <martin.oberleiter@netixx.it>
-Reply-To: martin.oberleiter@netixx.it
-Content-Transfer-Encoding: 7bit
+References: <20261119134041.16611-1-festevam@gmail.com> <20261121231726.71aa1aba@jic23-hlaptop>
+ <CAOMZO5Dp6KYkd6=hsK366x_83ji9tdumq9k5tWXJGvW0EeRpDg@mail.gmail.com> <20261129005010.6379977d@jic23-hlaptop>
+In-Reply-To: <20261129005010.6379977d@jic23-hlaptop>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Thu, 3 Dec 2026 15:35:00 -0300
+X-Gm-Features: Aa3M54qV4dbWWHugSoHGlnql49uy19Y8K8ix-0R2q97zouy9puTPj1fF76xlJ4A
+Message-ID: <CAOMZO5BZqPFPStRwC2TpnjKjoj1s-svhr0Uaxh7hh2RiEWGTJQ@mail.gmail.com>
+Subject: Re: [PATCH v5 1/4] dt-bindings: mfd: mxs-lradc: Fix interrupt order
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: lee@kernel.org, maz@kernel.org, andy@kernel.org, dmitry.torokhov@gmail.com, 
+	linux-input@vger.kernel.org, mfd@lists.linux.dev, linux-iio@vger.kernel.org, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, crofts@kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Martin Oberleiter <martin.oberleiter@netixx.it>
+Hi Jonathan,
 
-The Arctis 7 (2018) status poll sends the connection (0x14) and battery
-(0x18) requests back to back. The transmitter answers the connection
-request within about a millisecond, but if the battery request arrives
-before that answer has gone out, it sends the connection reply relabeled
-with the 0x18 command byte. The "connected" status byte (0x03) is then
-parsed as a battery level of 3%, followed some 30 ms later by the real
-battery reply:
+On Sat, Nov 28, 2026 at 9:50=E2=80=AFPM Jonathan Cameron <jic23@kernel.org>=
+ wrote:
 
-  req 06 14
-  req 06 18
-  rx  06 18 03 19 01 ...   <- connection reply, relabeled
-  rx  06 18 4b 00 c8 ...   <- real battery reply (75%)
+> I'm assuming there will be a v6 given other feedback.
 
-On a 1038:12ad transmitter this happened on roughly every third poll, so
-the reported capacity flipped between 3% and the real value every few
-seconds and the desktop kept raising low battery notifications.
+I sent v6 with only the two mfd patches (3/4 and 4/4 on v5).
 
-Since the same driver change, users have also reported the transmitter
-flooding the log with "input irq status -75 received", its port being
-"disabled by hub (EMI?)", and the transmitter disappearing when the
-headset is switched off, as tracked in the bug below. The -75 flood and
-the port disable were seen here too, shortly after plugging in the
-transmitter with the unpatched driver, and have not been seen with this
-patch applied. Users in the bug report confirm that the patch resolves
-the disconnects for them.
-
-Wait for the connection reply before sending the battery request, and
-only send it if that reply says the headset is connected. The driver's
-battery request then no longer overlaps its connection request, and it
-is not sent once the transmitter has reported the headset as off (the
-transmitter answers it with 0 in that state). If no connection reply
-arrives within 100 ms, skip the battery request for this poll. Waiting
-for the reply rather than sleeping for a fixed time avoids guessing how
-long the transmitter takes to answer.
-
-Userspace talking to the transmitter through hidraw at the same time
-(e.g. HeadsetControl) can still overlap with the driver's requests;
-that is not addressed here.
-
-Tested on a 1038:12ad transmitter: the capacity stays stable while the
-headset is on, keeps its last value when it is switched off, and shows
-the real value right after it is switched back on.
-
-The issue was diagnosed and the fix and this changelog were written
-with the help of an AI coding assistant (Claude Code), from kernel logs
-and instrumented builds of the driver on the affected hardware.
-
-Fixes: 7e749a797282 ("HID: steelseries: Add support for Arctis 7 (2018)")
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222298
-Cc: stable@vger.kernel.org
-Signed-off-by: Martin Oberleiter <martin.oberleiter@netixx.it>
----
-Changes in v2:
-- Rebased onto hid.git for-7.4/upstream-fixes. No code changes.
-- Changelog now also covers the -75 floods, port disables and
-  disconnects tracked in bugzilla 222298, which users there report
-  this patch fixes; added Closes: and Cc: stable.
-
-Erik, I missed your "[PATCH] HID: steelseries: space Arctis 7 status
-requests" from 24 October when I sent v1, sorry about that. Both patches
-target the same overlap. Yours spaces the two requests by 10 ms; this one
-waits for the connection reply and does not ask for the battery while
-the headset is off. I'm happy to go with whichever you and the
-maintainers prefer. The testers in bug 222298 ran this one.
-
-Michal, thanks for raising the -75 reports on the list. The transmitter
-here showed both the -75 flood and "disabled by hub (EMI?)" with the
-unpatched driver, on a root port and not behind a hub, and neither
-again since running this patch.
-
-On for-next, the patch has a trivial context conflict with the Arctis
-Pro Wireless support patch, as both add an include next to
-linux/device.h.
----
- drivers/hid/hid-steelseries-arctis.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
-
-diff --git a/drivers/hid/hid-steelseries-arctis.c b/drivers/hid/hid-steelseries-arctis.c
-index df61fa33d..7b83ff8a3 100644
---- a/drivers/hid/hid-steelseries-arctis.c
-+++ b/drivers/hid/hid-steelseries-arctis.c
-@@ -6,6 +6,7 @@
-  *  Copyright (c) 2026 Sriman Achanta
-  */
- 
-+#include <linux/completion.h>
- #include <linux/device.h>
- #include <linux/hid.h>
- #include <linux/kref.h>
-@@ -47,6 +48,7 @@ struct steelseries_device {
- 	bool battery_charging;
- 
- 	spinlock_t lock;
-+	struct completion connection_reply;
- 	bool removed;
- };
- 
-@@ -101,16 +103,44 @@ static int steelseries_arctis_1_request_status(struct hid_device *hdev)
- 	return steelseries_send_output_report(hdev, data, sizeof(data));
- }
- 
-+#define STEELSERIES_ARCTIS_7_REPLY_TIMEOUT_MS	100
-+
- static int steelseries_arctis_7_2018_request_status(struct hid_device *hdev)
- {
-+	struct steelseries_device *sd = hid_get_drvdata(hdev);
- 	const u8 connection[] = { 0x06, 0x14 };
- 	const u8 battery[] = { 0x06, 0x18 };
-+	unsigned long flags;
-+	bool connected;
- 	int ret;
- 
-+	reinit_completion(&sd->connection_reply);
-+
- 	ret = steelseries_send_output_report(hdev, connection, sizeof(connection));
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * A request that reaches the transmitter before it has answered the
-+	 * previous one is answered with that stale reply relabeled with the
-+	 * new command byte, so a "connected" (0x03) reply to 0x14 would read
-+	 * as 3% battery. With the headset off, the battery reply is 0. Only
-+	 * ask for the battery once the connection reply is in and says the
-+	 * headset is connected.
-+	 */
-+	if (!wait_for_completion_timeout(&sd->connection_reply,
-+					 msecs_to_jiffies(STEELSERIES_ARCTIS_7_REPLY_TIMEOUT_MS))) {
-+		hid_dbg(hdev, "No connection status reply, skipping battery request\n");
-+		return -ETIMEDOUT;
-+	}
-+
-+	spin_lock_irqsave(&sd->lock, flags);
-+	connected = sd->headset_connected;
-+	spin_unlock_irqrestore(&sd->lock, flags);
-+
-+	if (!connected)
-+		return 0;
-+
- 	return steelseries_send_output_report(hdev, battery, sizeof(battery));
- }
- 
-@@ -175,6 +205,7 @@ static void steelseries_arctis_7_2018_parse_status(struct steelseries_device *sd
- 	case 0x14:
- 		/* 0x03 means that the headset is connected to the transmitter. */
- 		sd->headset_connected = data[2] == 0x03;
-+		complete(&sd->connection_reply);
- 		break;
- 	case 0x18:
- 		if (!sd->headset_connected)
-@@ -518,6 +549,7 @@ static int steelseries_arctis_probe(struct hid_device *hdev,
- 		sd->hdev = hdev;
- 		sd->info = info;
- 		spin_lock_init(&sd->lock);
-+		init_completion(&sd->connection_reply);
- 		INIT_DELAYED_WORK(&sd->status_work, steelseries_status_timer_work_handler);
- 
- 		ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-
----
-base-commit: b8d126a64d8e5f5f3b81ac3f5d89fb69d8954df7
-change-id: 20261029-arctis7-battery-1322f43fedce
-
-Best regards,
---  
-Martin Oberleiter <martin.oberleiter@netixx.it>
-
-
+Patch 3/4 failed to apply against the latest codebase, so I rebased it
+against linux-next, and now it applies successfully.

@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299525;
-	b=ZlbICows3oWuX5ipIvQdTet8/H9VIPm/b4eXL1xghGDFdCc5iN3cBgLRjqpPseLPkQMi
-	 AeIVfV+5fLQaplOL0BvoS/lUwOzFCak7R56rMvR2+TOeh/EemSaqiKpRbiiJ0YAsl7b4W
-	 NhPpzgPzUs+g/zPm5JRfoJ/Jq+3ljoyHymgSX+kn+KIMh2PrCsxKsgGP0pnVEKCZvaerc
-	 EGwj06n/DEvwpyZz5pFNgEP4Mm7u/qpELiLQSDaPIFg8cNLdACYcoG038n6rDQ3vFpsad
-	 FeGXmXTORKCvqYMrjojWJ977qF3nZ9/egG0vsvJCp3Yw0B7god+39xZVhSqRf5Jh0PA==
+	t=1796299528;
+	b=D3t+iQiyczctVJ9J168wS1o9jHwiv/xlFRcbyM5xCi1+tBM7L5MZ16hyR/ormr9v67hr
+	 jrtAvHuvBYr7rghTOMI3B4L65DRihm3PYFGfVSXEg+MZVBxTf42PTwxDQSXrAX3qLJGAC
+	 uGVvEVoZIf+Prqiu4pgjuBDPbykc4QXGLfJ6IggnYftiJCHrj6XGXlKOMKu/ZNtJ0xIxy
+	 ie5vbkrehGoHMV97Jon9xw3f9gm155VsSEGIv0MH+ZvNN77V6meS1/o5rk2tXabRoARm0
+	 K3oeCok5vT1BBQ3ldwwDE6XKv/EbdvfuzqU076aWgUnKvwbpLK2ea71cI7dXnkCRL2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299528;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=EZQl10dwZjjnk+aWGB8bXZQzEVg9a+CDEUYvHRI5kHg=;
-	b=faFOULmtX1W2Dm0tcv+dqsKIxJdfeHNBcOFAt+PftHo9fYTVUHm2K/hd0d+nqDslmvBv
-	 UpcG9D+u75KunqYSfFcdZdbIf1+jJyBRnSWcPI1+2kSewHypvMxRe4xSZlzIeu9A123Eq
-	 COAykYV3u2DhzPKArjdIYdzeZJ4vEaqO/YW4UWdvHvo3Bz5sLfLm5iw6mUmz1qHcoOJJF
-	 Ed/ccQqwsRcF9Gcw6Y87RWk0Kwd+3VNvDs5BbwXn9IGBCktB7iXBDBvjYDkY13Iyhz3iT
-	 eBP7/MvyK6CI9OwIrqIZARRo5v5ZFpvqFM5HLSIlzDLyVlXXB9Cj3iwuqAZFV76RAbg==
+	bh=kt2m9427XsVYDKnB8EuHsoyWj6rXM5RG2skHoGKQKrI=;
+	b=WDl2VzOvDyc/+d9aoBxLYmgDhELfaz+jkngkqunp2xIsyb+m+R2KPwLL2QNJ/lfLv+aq
+	 fi5vgDWRNtfoXYd1Nu7BgjgMG/dKfaSUFjQYkW5rMYwvPjKcg9id2ELVclWBH4Dr1VEz7
+	 8LSdymO81YO1eKEzOt/rZHttCgtxokKOOEkfZIbR2/PmxyhU0t2tlpng1ypHW3m3YhGSC
+	 PH9fF1GbwkEaQfVuquZpWdmLvuu8gjQp/1gGd7YKJx0U0O5YRlnM1WpGDfgmsUPfegQLf
+	 t2HIdTk3+BbOWHJla+bT6+mpfzw2igclXaa9T3l3H8PJ+Zhj08B0bOnL+wJNm0++S1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3GxuoXc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOoCMLQE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4558D606AC05;
-	Thu,  3 Dec 2026 12:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D09606B1EB;
+	Thu,  3 Dec 2026 12:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3GxuoXc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6386D1F00919;
-	Thu,  3 Dec 2026 12:05:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOoCMLQE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC4E1F00924;
+	Thu,  3 Dec 2026 12:05:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299525;
-	bh=EZQl10dwZjjnk+aWGB8bXZQzEVg9a+CDEUYvHRI5kHg=;
+	s=k20260515; t=1796299528;
+	bh=kt2m9427XsVYDKnB8EuHsoyWj6rXM5RG2skHoGKQKrI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k3GxuoXct4qX4aTWweASCsQNIFoT0TM5k2ijKvvNJtdx2BRnjKu0EBOoVYVXsaMjV
-	 1ldQqq2HC828lCSkj8hLeXUkEE14WI6FHfMsCVbvyZXZewZ5yNlX3BdplwjRmXO/iY
-	 OyOK//VUEkEhsG2Cxz+8BL/MI6wL6+6rG4/099bvuJUQ+0wcSlkJAkUk0jBUj5XQqz
-	 J2YFewSC0vG1iHZ0mArw1iA+tn60DcJKdFK9I5rFSRoqrp7+l+N+dbNavBVX3xgQbb
-	 6yDtDPOpzQ7IaZxJiUrbZYdQ3LvbsfuNY+XAD15diBP1p9Hs1RCF9bRuFftTDFwCI0
-	 7qXl25mm+wkNQ==
+	b=mOoCMLQECvax1IFd/ybnYzcIc8F1xGT57yCgi8sJl3DLQ8FjzGEHfEDv14z+pH2sS
+	 yuqs072y67JsLT8gjuAplSWlv525tG4Xap/48Z7DXI44tuXloCqp59UooVOx6zyD/q
+	 orjiZGLzAvA0lvU1o2TmkrSmgVaKudTIeJc/dX2qzv0EeCHCdD74qUwHPB7MaBnFLk
+	 7eTr25WU9WLAfH2fDg5Z08uXJzyuEgwz9LNZKD4tVz10xXstyuTpI9Yp6yecUNYBj0
+	 PDxv6J7cUA4w7WaDzjfPCaelW7bc31MJfrl9UL8+kZMOEDqUBvIjPe9DQ+Mf7roeS7
+	 OBYPX6rrYo4dA==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 27/33] driver core: Document trust admission and initrd authorization
-Date: Thu,  3 Dec 2026 14:03:49 +0200
-Message-ID: <20261203-device-trust-core-v5-27-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 28/33] PCI: Use device trust for platform restrictions
+Date: Thu,  3 Dec 2026 14:03:50 +0200
+Message-ID: <20261203-device-trust-core-v5-28-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,287 +122,190 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-Allowing a driver to bind does not establish device identity or prevent DMA
-initiated by the hardware. An initrd that treats those as equivalent could
-authorize a device before attestation or containment is ready.
+PCI topology already identifies devices that need restricted operation.
+Generic trust policy must inherit that classification so authorization
+and PCI restrictions use the same policy.
 
-Document the authorization workflow and the division of responsibility
-between userspace, driver core and bus infrastructure. Explain which
-decisions survive probe failure and unbind, and when queued probes may
-start, so policy agents can prepare the device before granting access.
-Include the kernel-doc of the device trust API.
+Resolve discovery-time restrictions from the requested policy, since active
+trust is established only before driver setup. Retain the untrusted flag
+for IOMMU consumers until their conversion. The initial target is
+confidential computing guests without an IOMMU; synchronizing later
+authorization with IOMMU domains and ATS remains follow-up work.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- .../driver-api/driver-model/device-trust.rst       | 247 +++++++++++++++++++++
- Documentation/driver-api/driver-model/index.rst    |   1 +
- 2 files changed, 248 insertions(+)
+ .../driver-api/driver-model/device-trust.rst          |  6 +++---
+ drivers/pci/ats.c                                     |  4 ++--
+ drivers/pci/pci.c                                     |  5 +++--
+ drivers/pci/probe.c                                   | 19 +++++++++----------
+ drivers/pci/quirks.c                                  |  7 ++++---
+ include/linux/device.h                                |  5 +++++
+ include/linux/pci.h                                   | 10 ++++++++++
+ 7 files changed, 36 insertions(+), 20 deletions(-)
 
 diff --git a/Documentation/driver-api/driver-model/device-trust.rst b/Documentation/driver-api/driver-model/device-trust.rst
-new file mode 100644
-index 000000000000..de26a2cf049e
---- /dev/null
+index de26a2cf049e..a3dab9534460 100644
+--- a/Documentation/driver-api/driver-model/device-trust.rst
 +++ b/Documentation/driver-api/driver-model/device-trust.rst
-@@ -0,0 +1,247 @@
-+.. SPDX-License-Identifier: GPL-2.0
+@@ -204,9 +204,9 @@ binding uses the platform's normal DMA setup. Drivers that manage DMA
+ themselves must provide their own containment. Drivers that do not use
+ DMA need no domain.
+ 
+-Device trust does not change DMA handling, IOMMU domain selection or
+-ATS based on the active level; existing bus and platform code still
+-decides them. Connecting them is separate work. If setup fails after
++The first target is confidential computing guests without an IOMMU. On
++systems with an IOMMU, policy changes after discovery do not yet update
++domain selection or ATS; that is follow-up work. If setup fails after
+ commitment, the device keeps the committed level and cannot fall back to
+ ``unrestricted``.
+ 
+diff --git a/drivers/pci/ats.c b/drivers/pci/ats.c
+index 9cb23780093d..c8c96acc2634 100644
+--- a/drivers/pci/ats.c
++++ b/drivers/pci/ats.c
+@@ -21,7 +21,7 @@ void pci_ats_init(struct pci_dev *dev)
+ {
+ 	int pos;
+ 
+-	if (pci_ats_disabled())
++	if (pci_ats_disabled() || pci_dev_default_is_restricted(dev))
+ 		return;
+ 
+ 	pos = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ATS);
+@@ -40,7 +40,7 @@ void pci_ats_init(struct pci_dev *dev)
+  */
+ bool pci_ats_supported(struct pci_dev *dev)
+ {
+-	if (!dev->ats_cap || dev->untrusted)
++	if (!dev->ats_cap)
+ 		return false;
+ 
+ 	if (dev->is_virtfn)
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba8144..a60701bdece4 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -1016,8 +1016,9 @@ static void pci_std_enable_acs(struct pci_dev *dev, struct pci_acs *caps)
+ 	/* Upstream Forwarding */
+ 	caps->ctrl |= (dev->acs_capabilities & PCI_ACS_UF);
+ 
+-	/* Enable Translation Blocking for external devices and noats */
+-	if (pci_ats_disabled() || dev->external_facing || dev->untrusted)
++	/* Enable Translation Blocking when ATS is unavailable or restricted. */
++	if (pci_ats_disabled() || dev->external_facing ||
++	    pci_dev_default_is_restricted(dev))
+ 		caps->ctrl |= (dev->acs_capabilities & PCI_ACS_TB);
+ }
+ 
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 9a178e0e5f7f..606ab8a3aa8e 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -1738,24 +1738,21 @@ static void set_pcie_cxl(struct pci_dev *dev)
+ 
+ }
+ 
+-static void set_pcie_untrusted(struct pci_dev *dev)
++static void pci_set_default_trust_policy(struct pci_dev *dev)
+ {
+ 	struct pci_dev *parent = pci_upstream_bridge(dev);
+ 
+ 	if (!parent)
+ 		return;
+-	/*
+-	 * If the upstream bridge is untrusted we treat this device as
+-	 * untrusted as well.
+-	 */
+-	if (parent->untrusted) {
+-		dev->untrusted = true;
 +
-+============
-+Device trust
-+============
++	if (device_policy_is_adversarial(&parent->dev)) {
++		dev->dev.trust_policy = DEVICE_TRUST_POLICY_ADVERSARIAL;
+ 		return;
+ 	}
+ 
+ 	if (arch_pci_dev_is_removable(dev)) {
+-		pci_dbg(dev, "marking as untrusted\n");
+-		dev->untrusted = true;
++		pci_dbg(dev, "setting adversarial trust policy\n");
++		dev->dev.trust_policy = DEVICE_TRUST_POLICY_ADVERSARIAL;
+ 	}
+ }
+ 
+@@ -2082,7 +2079,9 @@ int pci_setup_device(struct pci_dev *dev)
+ 
+ 	set_pcie_cxl(dev);
+ 
+-	set_pcie_untrusted(dev);
++	pci_set_default_trust_policy(dev);
++	dev->untrusted = device_policy_is_adversarial(&dev->dev);
++	device_trust_init(&dev->dev);
+ 
+ 	/* "Unknown power state" */
+ 	dev->current_state = PCI_UNKNOWN;
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 7f1f47ea2ee4..1afad28d1b5e 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -5525,8 +5525,8 @@ static void pci_quirk_enable_intel_rp_mpc_acs(struct pci_dev *dev)
+  * Currently this quirk does the equivalent of
+  * PCI_ACS_SV | PCI_ACS_RR | PCI_ACS_CR | PCI_ACS_UF
+  *
+- * TODO: This quirk also needs to do equivalent of PCI_ACS_TB,
+- * if dev->external_facing || dev->untrusted
++ * TODO: This quirk also needs to do the equivalent of PCI_ACS_TB when the
++ * device is external-facing or ATS is restricted by trust policy.
+  */
+ static int pci_quirk_enable_intel_pch_acs(struct pci_dev *dev)
+ {
+@@ -5567,7 +5567,8 @@ static int pci_quirk_enable_intel_spt_pch_acs(struct pci_dev *dev)
+ 	ctrl |= (cap & PCI_ACS_CR);
+ 	ctrl |= (cap & PCI_ACS_UF);
+ 
+-	if (pci_ats_disabled() || dev->external_facing || dev->untrusted)
++	if (pci_ats_disabled() || dev->external_facing ||
++	    pci_dev_default_is_restricted(dev))
+ 		ctrl |= (cap & PCI_ACS_TB);
+ 
+ 	pci_write_config_dword(dev, pos + INTEL_SPT_ACS_CTRL, ctrl);
+diff --git a/include/linux/device.h b/include/linux/device.h
+index 2914b7191d34..5c86e7a19e47 100644
+--- a/include/linux/device.h
++++ b/include/linux/device.h
+@@ -933,6 +933,11 @@ static inline bool device_iommu_mapped(struct device *dev)
+ 	return (dev->iommu_group != NULL);
+ }
+ 
++static inline bool device_policy_is_adversarial(const struct device *dev)
++{
++	return READ_ONCE(dev->trust_policy) == DEVICE_TRUST_POLICY_ADVERSARIAL;
++}
 +
-+Device trust controls how the kernel uses a device. It does not verify
-+the device's identity or firmware.
+ static inline bool device_policy_is_blocked(const struct device *dev)
+ {
+ 	return READ_ONCE(dev->trust_policy) == DEVICE_TRUST_POLICY_BLOCKED;
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index aa3765a20a96..5da9f7fabf1e 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -616,6 +616,16 @@ static inline struct pci_dev *to_pci_dev(const struct device *dev)
+ {
+ 	return container_of(dev, struct pci_dev, dev);
+ }
 +
-+Each device has a requested policy and an active trust level. The bus,
-+boot options and userspace set the policy. When a driver binds, driver
-+core turns the policy into a level, and bus, DMA and driver code act on
-+that level.
++static inline bool
++pci_dev_default_is_restricted(const struct pci_dev *pdev)
++{
++	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
 +
-+Policies and levels
-+===================
++	return policy == DEVICE_TRUST_POLICY_BLOCKED ||
++	       policy == DEVICE_TRUST_POLICY_ADVERSARIAL;
++}
 +
-+The ``trust_policy`` sysfs attribute holds the requested policy:
-+
-+- ``bus``: the bus chooses the level.
-+- ``blocked``: no driver may bind.
-+- ``adversarial``: treat the device as potentially malicious.
-+- ``unrestricted``: use the device normally.
-+
-+The bus may set the initial policy; otherwise it is ``bus``. Boot
-+options can replace it; see `Boot options`_.
-+
-+The read-only ``trust`` attribute shows the active level:
-+
-+- ``blocked`` (``DEVICE_TRUST_BLOCKED``): no driver is set up or bound.
-+- ``adversarial`` (``DEVICE_TRUST_ADVERSARIAL``): the device may be
-+  malicious. This is only a label; protection comes from bus, DMA and
-+  driver code that checks it.
-+- ``unrestricted`` (``DEVICE_TRUST_UNRESTRICTED``): the device has the
-+  normal privileges that the bus and DMA policy allow.
-+
-+On a bus without a ``trust_resolve`` callback, ``bus`` and
-+``unrestricted`` give ``unrestricted``, and ``adversarial`` gives
-+``adversarial``.
-+
-+Boot options
-+============
-+
-+Built-in drivers can bind before userspace starts, so boot options set
-+the initial policy. ``<policy>`` is one of the four policy names.
-+
-+``device_trust``
-+  Enable device trust with ``blocked`` as the default.
-+
-+``device_trust.default=<policy>``
-+  Set the policy of all devices. ``bus`` keeps the bus policy; other
-+  values replace it, including topology and removability defaults.
-+
-+``device_trust=<bus>:<device>=<policy>[,...]``
-+  Set the policy of single devices, named as in
-+  ``/sys/bus/<bus>/devices/<device>``. The first colon ends the bus name;
-+  later colons belong to the device name.
-+
-+``device_trust.driver=<bus>:<driver>=<policy>[,...]``
-+  Set the policy of devices that a driver binds, named as in
-+  ``/sys/bus/<bus>/drivers/<driver>``. Module names and aliases do not
-+  match. Quote the option if a driver name contains spaces.
-+
-+Any ``device_trust`` option, even an unknown one or one without a value,
-+makes ``blocked`` the default. ``device_trust.default=`` replaces that
-+default wherever it appears; the last valid value wins.
-+
-+Names must match exactly, without wildcards. They cannot contain commas,
-+equals signs, double quotes or control characters, and device names
-+cannot contain whitespace. In a list, the last entry for a name wins. If
-+an option is repeated, the last valid list replaces the earlier ones. A
-+malformed list is ignored entirely, with a warning. Boot rules also apply
-+to devices found after boot, and driver rules to modules.
-+
-+A device entry takes precedence over driver rules, the global default
-+and bus policy, wherever it appears. A device entry of ``bus`` lets
-+the bus choose the level even when the global default is ``blocked``.
-+
-+Boot options do not prove a device's identity.
-+
-+Driver rules
-+------------
-+
-+A driver rule applies at the first bind attempt by a matching driver,
-+before the level is chosen. It replaces bus and global policy, including
-+a global ``blocked``. It does not apply if the device has a device entry,
-+has been authorized or committed, or has had a successful policy write.
-+With ``device_trust.default=unrestricted``, writing the current value
-+does not count as such a write. A rule applies only once per device,
-+even if binding fails.
-+
-+Several drivers can match one device. Once a driver rule has set the
-+policy, a later driver whose rule names a different policy is rejected,
-+even if both policies give the same level. If the device was committed
-+without a driver rule, a later driver's rule may name another policy but
-+must give the committed level. A driver never binds against its own
-+rule. Drivers without a rule use the device's current policy.
-+
-+After a ``blocked`` driver rule applies, the device waits for
-+authorization, even if other drivers try to bind. Userspace can
-+authorize it unless ``device_trust.default=unrestricted`` is set.
-+
-+Changing the policy
-+===================
-+
-+Without device trust boot options, the kernel works as before: bus
-+defaults and bus authorization interfaces are unchanged, and
-+``trust_policy`` accepts only its current value. Any device trust boot
-+option enables policy changes; ``device_trust.default=bus`` does so
-+without changing bus defaults.
-+
-+``device_trust.default=unrestricted`` is the exception. It fixes the
-+policy of every device, including devices with boot exceptions. Writing
-+a different value returns ``-EBUSY``, and writing the current value
-+changes nothing. Boot rules still apply.
-+
-+When policy changes are enabled, a device is in one of these states:
-+
-+- Selectable: any policy can be written. Writing ``blocked`` makes the
-+  device wait.
-+- Waiting: the policy is ``blocked``. Only ``adversarial`` or
-+  ``unrestricted`` can be written, which authorizes the device. Writing
-+  ``bus`` does not unblock it.
-+- Authorized: the policy cannot change.
-+- Committed: before driver setup, the kernel fixed the policy and the
-+  level. Neither can change.
-+
-+A device starts as waiting if its initial policy is ``blocked``, and as
-+selectable otherwise. A different policy cannot be written while a
-+driver is bound. Rejected writes return ``-EBUSY``.
-+
-+A device keeps its state for the lifetime of the device object,
-+including across the switch from initrd to the root filesystem.
-+Unbinding and rebinding do not reset it. A removed device that is found
-+again is a new object and starts from bus and boot policy.
-+
-+Policy writes cannot revoke authorization or move a running device
-+between ``adversarial`` and ``unrestricted``. Stopping a device needs a
-+separate procedure that stops its driver, tears down DMA and contains the
-+device on its bus.
-+
-+Driver binding
-+==============
-+
-+A driver cannot bind a ``blocked`` device. A manual bind returns
-+``-EPERM`` before any driver or DMA setup, and automatic matching moves
-+on to the next driver. The device keeps waiting for authorization.
-+
-+The active level stays the same from DMA setup, through probe, operation
-+and removal, until ``bus_type::dma_cleanup`` finishes. Then it returns to
-+``blocked``.
-+
-+Initrd attestation
-+==================
-+
-+An initrd can check devices before their drivers use them:
-+
-+1. Boot with ``device_trust.default=blocked`` to hold all devices, or
-+   with ``device_trust.default=bus`` and ``blocked`` device entries
-+   to hold some. Add exceptions for the devices and suppliers needed to
-+   reach the initrd, attest devices and contain DMA meanwhile. Held
-+   devices stay blocked even if their bus would choose another level, and
-+   built-in drivers cannot bind them.
-+
-+2. In the initrd, control probing and attest the device through a
-+   transport that works without its driver. Keep it ``blocked`` during
-+   verification and preparation, and leave it blocked if verification
-+   fails or is not possible. Attest again if a reset or preparation step
-+   invalidates the evidence. Removing or replacing the device invalidates
-+   the result; a reused bus address does not prove identity.
-+
-+3. Write ``adversarial`` or ``unrestricted`` to ``trust_policy``. This
-+   fixes the policy and allows binding. Queued or concurrent probes may
-+   start at once, so the evidence must still be valid at this point.
-+
-+4. Bind the driver through ``drivers_probe`` or another attach path. The
-+   kernel commits the level before setup, and retries keep the same
-+   policy and level. Retry on ``-EAGAIN``. A scan may skip rejected
-+   drivers without returning an error, and a successful
-+   ``drivers_probe`` write does not wait for a probe that is already
-+   running.
-+
-+The ``driver`` link appears before probe completes, so it does not show
-+that binding succeeded. Watch for the ``bind`` uevent of the current
-+device object, starting before step 3, or use a synchronous per-driver
-+bind.
-+
-+A driver whose probe callback exists only during init cannot retry a
-+binding held by ``blocked``. Its devices need a boot exception, or the
-+driver needs a probe callback that stays available. Boot exceptions with
-+``adversarial`` or ``unrestricted`` let devices operate without fresh
-+attestation. The kernel provides neither an attestation transport nor a
-+verifier.
-+
-+DMA
-+===
-+
-+``blocked`` stops driver binding, not DMA that the hardware starts on its
-+own. The bus and IOMMU must contain such DMA while the device waits.
-+
-+``adversarial`` does not require an IOMMU and does not isolate DMA by
-+itself. Without an IOMMU group, or with IOMMU support compiled out,
-+binding uses the platform's normal DMA setup. Drivers that manage DMA
-+themselves must provide their own containment. Drivers that do not use
-+DMA need no domain.
-+
-+Device trust does not change DMA handling, IOMMU domain selection or
-+ATS based on the active level; existing bus and platform code still
-+decides them. Connecting them is separate work. If setup fails after
-+commitment, the device keeps the committed level and cannot fall back to
-+``unrestricted``.
-+
-+Bus and driver interfaces
-+=========================
-+
-+A bus can implement the ``trust_resolve`` callback of struct bus_type to
-+choose the level from the device, the candidate driver and the policy.
-+For ``bus`` it may use topology or firmware data; any other policy
-+must give the level of the same name, or the callback fails. The
-+callback must not enable the device or grant DMA access; setup callbacks
-+do that after it, before probe.
-+
-+Global and device boot rules apply when the device is added. A bus that
-+needs the policy earlier calls device_trust_init(). Bus code that
-+operates a device before device_add() admits it with
-+device_trust_prepare() and ends the active level with
-+device_trust_clear(). Buses with their own authorization interfaces can
-+check device_trust_enabled() and request policies with
-+device_trust_set_policy().
-+
-+Drivers may cache the active level while bound, but must not change the
-+policy. Check device_is_adversarial() on paths that bypass the DMA API;
-+general DMA containment belongs in bus and IOMMU code. A committed level
-+does not allow using the device while it is unbound.
-+
-+Trust does not describe transport protection, encryption, verified
-+identity, memory privacy or DMA addressability. Keep those properties
-+separate from the policy and level.
-+
-+device_driver_attach_unrestricted() keeps devices out of device trust
-+authorization and **must not be used in new code**; use
-+device_driver_attach() instead.
-+
-+.. kernel-doc:: include/linux/device/trust.h
-+
-+.. kernel-doc:: drivers/base/trust.c
-+   :export:
-diff --git a/Documentation/driver-api/driver-model/index.rst b/Documentation/driver-api/driver-model/index.rst
-index abeb4b36636b..af547cd13b2c 100644
---- a/Documentation/driver-api/driver-model/index.rst
-+++ b/Documentation/driver-api/driver-model/index.rst
-@@ -9,6 +9,7 @@ Driver Model
-    bus
-    design-patterns
-    device
-+   device-trust
-    devres
-    driver
-    overview
+ #define for_each_pci_dev(d) while ((d = pci_get_device(PCI_ANY_ID, PCI_ANY_ID, d)) != NULL)
+ #define for_each_pci_dev_reverse(d) \
+ 	while ((d = pci_get_device_reverse(PCI_ANY_ID, PCI_ANY_ID, d)) != NULL)
 
 -- 
 2.56.1

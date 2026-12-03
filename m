@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295921;
-	b=gukjnaxdSmouImXTX6YV067LyJ5c9rANyJG7feeXwkBEK8lKfbG9mDqX5OtbZtDj+fmm
-	 NrBLKNusqrOz/gE4fUIGJDOTAP5gYrVekGNX/JQLZUrkhjDnKEJhAxX+mqyxcdZb9BXuQ
-	 jxR6bmYC8StW2/eTJZdC6T0rux8Pyf8UmUCkbyArBzGjyJhNBWDfUG+q8qBuYQro4JloS
-	 cozbtb79Z3D7w+j2tcF/VNGYr4WQOZMzWvO2rFxDNxauTXNBcSD7o8nN3HJeH9T1eBEEe
-	 k9q5TaFbNMEeN2AnIAzNMfSoaEXow8xEtmAr6bBwPhTUMc3WMhHS3/EjW66zEYiY7Tg==
+	t=1796296065;
+	b=5IM4DDnhvCBWPBuDQomOABN6UECZ5nrcPpC8YEq2wLCeB13smU/pZ4ex8D1ce5nec546
+	 aEFO6cBgnuTpuzBxvr9nPBMm2MVjeNIy9andEuQBQfsPuzVfPijtQemepPKgNOH52LlLL
+	 Ucu90IQQp7lOP6w4x+4tzAXLl40+wgAHlQmtHAQ4MtGnNEWjofg6hZae6I/FS+jFMH3UD
+	 VecjO8I5RgITQxtesoBynu8sD3Dm80hf3RJBeOx/0a5HUlF38fhip3Cba9VFS6ZXmJIos
+	 FtLQ4a2yZDrBxVXVmK5i4pU2qIobh/UF8Or/wPC/m5nGU/9hAdPWyFRPIyp+Ts1L5RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296065;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=U4jxBKAnH/n1ZuTVutTmuwCiMtgWHwBROAUi/s74azk=;
-	b=frxBYyM3pfcAudw6IveWJd7bev/HWDRfhjz4ANUsmmI0lP6KB2wzpY+H6c5QQ5WUXcYI
-	 7lPxiJG6znydqdcP+UE7bjKvMT36OOZ3+qmpBIRtj9kW9TJ6NEPWLkw0MTc7LnXXeLk+j
-	 ARWAs5wV3kXf0uhxm86kG2VQ9pXtEosRSWF9xrgRx4TXoID+fKx66S80NB2wQheROaY5I
-	 2PL8HQ0U0bWSjAJfmsi0R2qs1H3M1HNmRBl8B+ZKjkAxfdTquOajiGpkhn/+pdiE5JSv4
-	 uVnZhdt6D7uosijX/ktAQGZcoh6YhCiWfxj+Ew0R/SmrX6bRplBIC66/+ctuLzbf+WA==
+	bh=zUsaj4v9pYMePKq4jGYVRwmwiyL6UuEPRbelzFQLwps=;
+	b=iM8sEENNNKHNXtp76TmjKlBCwVuivZ8Q8Hxz2/LJ7A2Odnrn0w7eikvhKx79jCOlEpHc
+	 6yJPNS0VyeZVtKRkSwxjNcDH6EZMKGp6hVVBUeU47MQvG8Jyi/uqiqpbuF4ximFJ4LJSF
+	 O8fCIXsuONlSlndojhOMG+4YLrsgEZJz05hwq7enfRDRIkeul+HRkVVs+BQsdOSYxjBGC
+	 z32Y2FnOwZ89k9btu7M7gsbMSYD9RHPyg17fr3upY0JBzpoUvZz0Ho6VekoJvMLN1hen/
+	 4GaAl+K5+Y42GTPm01d9CI0OPx9eB51fF4CBjetxJOm9cVmJLEJYnf8QLFc7ADHvA7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1UZuz6Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6+X6Y8t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D776606A322;
-	Thu,  3 Dec 2026 11:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896BD606A322;
+	Thu,  3 Dec 2026 11:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1UZuz6Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75501F00893;
-	Thu,  3 Dec 2026 11:05:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6+X6Y8t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8FEA1F000C1;
+	Thu,  3 Dec 2026 11:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295921;
-	bh=U4jxBKAnH/n1ZuTVutTmuwCiMtgWHwBROAUi/s74azk=;
+	s=k20260515; t=1796296065;
+	bh=zUsaj4v9pYMePKq4jGYVRwmwiyL6UuEPRbelzFQLwps=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=m1UZuz6ZOq6WTiApewdyZGNM2iDONZNXYB/LOfKrhji0QewAClKr7hQhOJOV4lnkv
-	 k05Ne+AhgpXLYiCxOSEjQU7ClDewQqQ3Pho5SGEA55ClsEoUN3qaJ+cmMgHD/gOQi3
-	 Z4SUxy+b9UU4yM3JEfVTvtQ7KlZi1cfqCgXYdMCxklfLCVlxxGSm6B60cDSy42GTpJ
-	 sM5TV4s0mwuZeEtmbV2x64K2y3bPDlh2vBSod7eKj5mym5YhvFpaMj1K3CIy/A9BK1
-	 w/WVPOFMmj0nXrbPX3Z+/6+V+TrOKCPkz0LlMw22SgDY9kAw6T+YJZDiX0YR3oa4DE
-	 q4VEJec3h31QA==
-Message-ID: <97b489c1-bc45-4f3e-86b3-b491e4c5bc7d@kernel.org>
-Date: Thu, 3 Dec 2026 12:05:16 +0100
+	b=i6+X6Y8tqlrrgLfZblwl3HsqRIra3DLbju4ARByGG3X8xt0/06G2ukbigkDULAaxq
+	 qkjYS7FnkTN2sCs2zrv2rdKhqupJeaw4w1/eMDf2UG78OuzZm3uY4gMoxZoNpTRogH
+	 CaHlp4thJQEum99l1t15DG64onqvVSTEI0Q6KhgqZy2mrbSleto4nSv/+rcAiHaHil
+	 ossU/fSL2XFEqXi5O8vdGTR2MBZQnh0oT9RWkyGTHq4XxV029W3lid5PJDWCl4NQdS
+	 VyWRsIPwRXKdS/E/LPUHjQTMQ9eKMigtMflLNdnFwo1wkdfPG/eg454ja/maB2IHZV
+	 l9YZP1iYX9Saw==
+Message-ID: <97424879-49d7-4161-9329-94e963a0da47@kernel.org>
+Date: Thu, 3 Dec 2026 12:07:40 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -52,12 +52,13 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
-To: wyibo6109@gmail.com
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+Subject: Re: [PATCH v8 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
+To: wyibo6109@gmail.com, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ linux-input@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202164027.1571792-1-wyibo6109@gmail.com>
+References: <20261202164457.1577424-1-wyibo6109@gmail.com>
+ <20261202164457.1577424-2-wyibo6109@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -103,38 +104,49 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261202164027.1571792-1-wyibo6109@gmail.com>
+In-Reply-To: <20261202164457.1577424-2-wyibo6109@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 02/12/2026 17:40, wyibo6109@gmail.com wrote:
+On 02/12/2026 17:44, wyibo6109@gmail.com wrote:
 > From: Yibo Wang <wyibo6109@gmail.com>
 > 
-> Hi Krzysztof, Dmitry,
-> 
-> On 01/12/2026 04:57, Krzysztof Kozlowski wrote:
->>> Should it be a supply instead of GPIO? And then use "regulator-gpio".
->>
->> Indeed, wording is quite confusing. I assumed this is some internal
->> XPWRDN pin, but supply suggests, well, supply.
-> 
-> The vendor driver shows it depends on the board: it keys its power
-> handling on the presence of a pogopin-power-supply property (feeding
-> the connector from an LDO) and otherwise drives a pinctrl power
-> enable, see setup_power_config() in
-> https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/oneplus/sm8850_b_16.0.0_oneplus_15/vendor/oplus/kernel/device_info/pogo_keyboard
-> 
-> So v8 describes both, each optional:
-> 
-> - vdd-supply for boards that feed the connector through an LDO;
-> 
-> - enable-gpios for the enable pin, active high, driven high while the
->   keyboard is attached.  It is an enable and not a powerdown input:
->   the vendor pinctrl states it replaces are named pogo_power_enable /
->   pogo_power_disable.
+> Binding for the OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin
+> smart keyboards, built around a Tinno keyboard MCU and attached to a
+> tablet UART.  Describes the supply, the TX-gate and enable GPIOs and
+> the wake line, with a MAINTAINERS entry.
 
-No, this is one thing. Based on schematics or datasheet. It cannot be
-both - GPIO and power supply.
+Please use scripts/get_maintainers.pl to get a list of necessary people
+and lists to CC (and consider --no-git-fallback argument, so you will
+not CC people just because they made one commit years ago). It might
+happen, that command when run on an older kernel, gives you outdated
+entries. Therefore please be sure you base your patches on recent Linux
+kernel.
+
+Tools like b4 or scripts/get_maintainer.pl provide you proper list of
+people, so fix your workflow. Tools might also fail if you work on some
+ancient tree (don't, instead use mainline) or work on fork of kernel
+(don't, instead use mainline). Just use b4 and everything should be
+fine, although remember about `b4 prep --auto-to-cc` if you added new
+patches to the patchset.
+
+...
+
+> +
+> +  vdd-supply:
+> +    description:
+> +      Keyboard supply regulator, for boards that feed the pogo
+> +      connector through an LDO.  Boards that tie it always-on can
+> +      leave it out.
+> +
+> +  enable-gpios:
+> +    description:
+> +      Enable for the keyboard, driven high while attached.  On boards
+> +      without an LDO this pin gates the keyboard power; boards that
+> +      tie it always-on can leave it out.
+
+How device could have and sometimes not have VDD supply pin? Board is
+irrelevant here, you don't describe the board but this keyboard.
 
 Best regards,
 Krzysztof

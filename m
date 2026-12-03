@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299538;
-	b=z2+fYuPGvN7T4NVcavUkbAlGH3PmyztknaGHvJ9on7LRyuYsUYB1zQFhg3j+5GtwaAu+
-	 CFHd0RxKtEQEyT5qAy3A63jnYwdp0/UaJXYmkSTeXVPJwF7YFRnZWUzRPdCVl/uwK8MTm
-	 V+jl9quceSVW2el45rJZiPIzj23ihEnA693XoUjzgBG3LWudvjElm3b8aVUynWcXHJU4i
-	 QBAqeFRN3NDHK5LURIhV7tsJpMA04oGa4pcncBxPHUZNnVVqARhDaZiDHITlKdVmUmu8v
-	 K14iiSLBY8biQMuYYXZzmGTsl3Dre4DrR+o0MrqORalin930StiUa906hAWnDzMoYSw==
+	t=1796299535;
+	b=UswMiThGklMPowtUgSEYbtUm1sUjrOJA3CWuIcr6HRkGaGaaulxBGI3lyW/kGZdEu47t
+	 D3VOZhP/4SBVUbXm8KPy7P88/BDziZsV3dHyhvdZ++RzZnf6jml+EygjH1MHX7V1o3uyY
+	 msycuLPjgpwmkxXMXGNNcDI6Pk7spL7d40AMlkd8dMjRSw2HeMLj5WuupGXTaq9+FFH/a
+	 rzKjuBQzGvNM+dzRm3yy40bxqcF2YJvpKKmk4rSvDiIm7/RsNSaoPS35Gek7Qe6MHMn7G
+	 87Z7cM9Nq48GKvRLICkR9rNxWc6xGTfH7BDO8+tcP5Owhj/OPzlmYsaymJ0BId1kmYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=rZJSigvj+pTCgnG5y2QNi+gxQi9CD0t5ud+77470tGY=;
-	b=nOW1SWdEanngKcFzit3MI7BC1QZQnC+61mBAG6BKMUQ3U/bHOKCxOc3zWB4SrhDHvtmL
-	 CqPPeSNeYfrrAVzsvDpevi6AKCRTc9irpPomeKQ7pCObhO5QSAV/HCbpL3Fj9me0BuEaU
-	 GAUxbx5ewCOndS6RijLnieyCdGKb9lSiviw8Z7Q0uWS77YFLKO2isWZstF6K1lXxYba0i
-	 joivMIWFzORlRvY0eHJT7b5ewciSUQWpCx9I1BfOklL4oqbEKU7xROl1vAFZCEE3IRGjy
-	 Bu/rAw3ABw64NCtpyl7b4LY118SGCNfMjjVYyoNLJxyPR60F6najUmhw+gf+YilxbXg==
+	bh=cwf3r85ZZQ4dQFBUbB7R1mqtLuwg531HdWJJlZTABxQ=;
+	b=WGYx4oxzudX003OMC42/4VL5XxNrr4JbV021iqbVjM9x4PkTrLCDxGSj8eZK6afXiI5t
+	 bAHi1deAM/fCZfgV9HVdOibmk0TdLd+zc7vqAF0JxqVlfgYvUzvuBmkexqFKlPwSRE/GZ
+	 4SKmr4A2XsW1gbWrTGxhiFVacBPEI+IA8KAJvRgQwzv8l6T7C86RJczqabCQZYP7GuURY
+	 LiWP9cBDitLwqsREVu1hu+dni8M3litoniQIsxl/gQhe3pAok0dSJ+3WUm5ijJa1GXi9k
+	 rmgjErg3ZJO2hniGSBeD4nXc2W8Llz/3BbwTHXd9GCc0CWcDCpV9F1FeL+1A6VqAudg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4pP4vZq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYNAM+S0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2EC60A263F;
-	Thu,  3 Dec 2026 12:05:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19E6606BB9B;
+	Thu,  3 Dec 2026 12:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4pP4vZq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8FA71F0089C;
-	Thu,  3 Dec 2026 12:05:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYNAM+S0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DB91F0089B;
+	Thu,  3 Dec 2026 12:05:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299537;
-	bh=rZJSigvj+pTCgnG5y2QNi+gxQi9CD0t5ud+77470tGY=;
+	s=k20260515; t=1796299534;
+	bh=cwf3r85ZZQ4dQFBUbB7R1mqtLuwg531HdWJJlZTABxQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z4pP4vZqTGVgq6zrZQ+QUOQ9DTl8rVkesOLASrcse4+Z+HuxANjEafBSPypEx8kKh
-	 aGN/Ev+wBkMwas83FomoL72D+M0/O/Zt6rc8S+qWxDEAhFNlyiLBBvV8Xvf/495kmq
-	 FvVNaXmYKZ1wXE8pJXWf1KPRerG7BZp+0jFGkulKOtcQnOjbix9Taomghiq3OFGaIJ
-	 uGukkPwdiWD93d91kwxZVxgv13cnrZ+7eEulBS2iBICIxSu6kwklf52awa53IBAkuV
-	 ZpwDqylGhJB6U+WPh3aad1+8dBwDELWbSiXC6KD9pftgY6I39loJtxJhppr4iFx69U
-	 1mKUOqH2SQmnA==
+	b=IYNAM+S0bQNcFk76XHdYeamksJT66YPgJXFhSDzjUJ6zmwCBVk2QWvsK3lphzYrAE
+	 ccdFEdfJ7sEPCKShbZAaamFYUAQmtSybCRtsIzbBoCjUQbqNVnojcO1ZQpT2/tJsA1
+	 cEhTk6IdqP/XBA5MhOtR2mt/2+jhBb3UBWoG6h99wWP7BRI3qq/c05p0PCrj4q2hGY
+	 sPm/gDvy1magPWXhBGO4YRUVx7wJsZPDYFoRvvtN/4n5Q0762l8VZPLA+P252609jf
+	 va5AtopCbO+eeQHTVNrIPpISmcey0aP7Mbo0Yxy06E1zeAM3DsmLHU1jjQai0Sk/cQ
+	 a77CZnEBnaP2w==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 25/33] driver core: Expose committed device trust level
-Date: Thu,  3 Dec 2026 14:03:47 +0200
-Message-ID: <20261203-device-trust-core-v5-25-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 30/33] driver core: Allow driver attachment with the device lock held
+Date: Thu,  3 Dec 2026 14:03:52 +0200
+Message-ID: <20261203-device-trust-core-v5-30-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,57 +122,101 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-After probe failure or unbind, active trust returns to blocked while the
-accepted operating level remains committed. IOMMU state and other
-infrastructure can outlive the driver, so active trust alone cannot tell
-them which operating level was accepted.
+USB authorization needs to keep driver attachment and its configuration
+result under the same device lock. Dropping the lock to call
+device_attach() would let another request change that result before the
+authorizing caller can inspect it.
 
-Expose the retained commitment separately. This lets infrastructure honor
-the original level after probe failure or unbind without mistaking inactive
-driver state for a new authorization opportunity.
+Provide synchronous attachment for callers that already hold the device
+lock. Keep asynchronous scheduling outside the lock in the existing path.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/base/trust.c         | 13 +++++++++++++
- include/linux/device/trust.h |  1 +
- 2 files changed, 14 insertions(+)
+ drivers/base/dd.c      | 34 ++++++++++++++++++++++++++++++----
+ include/linux/device.h |  1 +
+ 2 files changed, 31 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/base/trust.c b/drivers/base/trust.c
-index 8ed414d6eb0e..9f7478bd7a6d 100644
---- a/drivers/base/trust.c
-+++ b/drivers/base/trust.c
-@@ -157,6 +157,19 @@ enum device_trust_level device_get_trust_level(const struct device *dev)
+diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+index 4c4723384dc6..2f45b53e5ba9 100644
+--- a/drivers/base/dd.c
++++ b/drivers/base/dd.c
+@@ -1222,12 +1222,11 @@ static void __device_attach_async_helper(void *_dev, async_cookie_t cookie)
+ 	put_device(dev);
  }
- EXPORT_SYMBOL_GPL(device_get_trust_level);
+ 
+-static int __device_attach(struct device *dev, bool allow_async)
++static int __device_attach_locked(struct device *dev, bool allow_async,
++				  bool *async)
+ {
+ 	int ret = 0;
+-	bool async = false;
+ 
+-	device_lock(dev);
+ 	mutex_lock(&dev->p->driver_lock);
+ 	if (dev->p->dead) {
+ 		goto out_unlock;
+@@ -1265,7 +1264,7 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 			 */
+ 			dev_dbg(dev, "scheduling asynchronous probe\n");
+ 			get_device(dev);
+-			async = true;
++			*async = true;
+ 		} else {
+ 			pm_request_idle(dev);
+ 		}
+@@ -1275,6 +1274,16 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 	}
+ out_unlock:
+ 	mutex_unlock(&dev->p->driver_lock);
++	return ret;
++}
++
++static int __device_attach(struct device *dev, bool allow_async)
++{
++	bool async = false;
++	int ret;
++
++	device_lock(dev);
++	ret = __device_attach_locked(dev, allow_async, &async);
+ 	device_unlock(dev);
+ 	if (async && !async_schedule_dev_nocall(__device_attach_async_helper, dev)) {
+ 		put_device(dev);
+@@ -1284,6 +1293,23 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 	return ret;
+ }
  
 +/**
-+ * device_get_committed_trust_level - Return the lifetime trust commitment
-+ * @dev: device to inspect
++ * device_attach_locked - try to attach a driver with the device locked
++ * @dev: device to attach
 + *
-+ * Return: %DEVICE_TRUST_BLOCKED before admission, otherwise the level fixed
-+ * before driver setup. The commitment survives setup failure and unbind.
++ * Synchronous device_attach() with the device lock held by the caller.
++ * When called for a USB interface, the parent lock must also be held.
++ * The device lock remains held on return.
++ *
++ * Return: 1 if bound, 0 if no driver bound, or a negative error.
 + */
-+enum device_trust_level device_get_committed_trust_level(const struct device *dev)
++int device_attach_locked(struct device *dev)
 +{
-+	return READ_ONCE(dev->trust_committed_level);
++	device_lock_assert(dev);
++	return __device_attach_locked(dev, false, NULL);
 +}
-+EXPORT_SYMBOL_GPL(device_get_committed_trust_level);
++EXPORT_SYMBOL_GPL(device_attach_locked);
 +
  /**
-  * device_is_adversarial - Test whether a device is operated as an adversary
-  * @dev: device to inspect
-diff --git a/include/linux/device/trust.h b/include/linux/device/trust.h
-index f39523df03ae..250cf4004193 100644
---- a/include/linux/device/trust.h
-+++ b/include/linux/device/trust.h
-@@ -48,6 +48,7 @@ int device_trust_set_policy_locked(struct device *dev,
- 				   enum device_trust_policy policy);
- int device_trust_set_policy(struct device *dev, enum device_trust_policy policy);
- enum device_trust_level device_get_trust_level(const struct device *dev);
-+enum device_trust_level device_get_committed_trust_level(const struct device *dev);
- bool device_is_adversarial(const struct device *dev);
- 
- #endif /* _DEVICE_TRUST_H_ */
+  * device_attach - try to attach device to a driver.
+  * @dev: device.
+diff --git a/include/linux/device.h b/include/linux/device.h
+index 5c86e7a19e47..3857545f67df 100644
+--- a/include/linux/device.h
++++ b/include/linux/device.h
+@@ -1337,6 +1337,7 @@ int __must_check device_driver_attach_unrestricted(
+ int __must_check device_bind_driver(struct device *dev);
+ void device_release_driver(struct device *dev);
+ int  __must_check device_attach(struct device *dev);
++int __must_check device_attach_locked(struct device *dev);
+ int __must_check driver_attach(const struct device_driver *drv);
+ void device_initial_probe(struct device *dev);
+ int __must_check device_reprobe(struct device *dev);
 
 -- 
 2.56.1

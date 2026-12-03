@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299453;
-	b=wSjfN8MgC0YsatXmgufsYaq/bOMI48VLp+Hv014RXa7mPEYrY3QPTzM0CMXodUTgfBmy
-	 ElkQORMIG/a6+rbmlS1lAlOAoHSCIBiwBLMUk5YBvsypboZTQmn5WehBWQBJuOHP91hiQ
-	 oFeV09Ia9QDrokN/OBbss3kELEwpTfwhTqea6TEbmiP98K/fqZ9crqxVoSlR7Fdy5FusN
-	 cgXIK5KVe2p8CgVQJNbfRRgMtmHvIa7lsxnIoqoEtzDX43S6N1eqdMUp/dKCHdte2JTqB
-	 dLx6GVGc6pcrsFhnZJas2c/PBvGX0zdzyeOY+QLmjDUSvZCx1ZAFA5reLkg2te01RyA==
+	t=1796299459;
+	b=Uvqo1Frc3Skoj50SHkxMf4IW1kZxH0+vLJtjhQMC9/xb03wR6j8LX+bvX5SPh3GnjSQ4
+	 cnsa1Ie6q/pSmZWrsiQCdNjBTa/O3fakg1kGvcs5+6JF17Yog40iYArt1RYeZ8Engygke
+	 zzDRYUx0+yTf4YdEJR5ybGgJJbLIl8wg/ivK7HyUsInkpuLla/sqw2NTQY2AYRd8DVEPe
+	 GyaUkYdr2Tc/RMJBbdDsvRSRqu/ngl9zrR+NduEWuDHssCCaorA4LTcBtrJCekQdoDVtD
+	 t2HnpFTxe6mZMJgZmqjL8ler3NI406X4S2RxCQrr1peZouokoT8yCqL2YuC1GHo6I9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=v600VY2aNTqtS+aOBRMYSk5cMkTX81jpmowUcV1SjX8=;
-	b=UH6w02xdrnkiCDTYtJRVJqcpYhviu5SlNi8V8GXvzcpohC+rldxmExkMtChZN8Yttto3
-	 MH1ZwYb16kwILA3xLJ3LX2aKQr4seCXCGJJOFP1SLkjQ3GXxt2FeZbHZDeNiMovLWTIn1
-	 Ao2pY7HPS9O1X+U9ipGoXxzn8CURaYDKr4NuskWH3ARB2MspEOYY+OO+7Z960Y99h2S6Z
-	 Y+QDc3UyuxXhzSVPdDAJzMfvyUKXA3IHyH6X3/AORFjEf1CUR9/Zfk9bwTEIfPrUv1tKd
-	 g8QMoPAZ9FkeiMeJbX5cCTd/X+2Wz3phMnK1A1wLjpzRROZH4fLqk+X3VUD8s2gYIbw==
+	bh=K3M3pYvTEMMehCkE0Ic8gyOwhu5oLFPO11od9rZ1Ovo=;
+	b=f4b6tKr7Y2NgbViEUYfh+/dRm7iIPoldH65OpMaSj6DYKoee0Cmq3oG61aYzklDFurCP
+	 /qcxGvKtVQzGgrmKe2LESZlJNElKzdolBQZo/KHqwJJXLA103KIKpoHrHDXmKAK7C/WT0
+	 xO6RJ9q4ERThftu1VWNVQbc6+Kyxk3XbnR2J21Uqzyy4HxAwqXZICLUbNJ4ouJZ2wOax+
+	 9ixYs1b9pITp5vrGjltp9+U0UiwMIW8TKTdVnT2rZAiNGeq2mWb9pBfUux7Thb87DxRu5
+	 ++Iph9MPq05LFPYL3pLowBRK7/u1uxDHwIrU2gsm2rDITuKuf0loCrm2dUufhLAbgog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z42ZoHPJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjyNaiho;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12159606A322;
-	Thu,  3 Dec 2026 12:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBC0606A683;
+	Thu,  3 Dec 2026 12:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z42ZoHPJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C531F008A0;
-	Thu,  3 Dec 2026 12:04:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjyNaiho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EE911F00925;
+	Thu,  3 Dec 2026 12:04:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299452;
-	bh=v600VY2aNTqtS+aOBRMYSk5cMkTX81jpmowUcV1SjX8=;
+	s=k20260515; t=1796299458;
+	bh=K3M3pYvTEMMehCkE0Ic8gyOwhu5oLFPO11od9rZ1Ovo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z42ZoHPJKopFxN5Qxv770u1r2b4NVKFdwJP4EbpeQQvMPakDq8o8832esbZGgLSxV
-	 Dz/pRVHcnGHz3CUOJDB+VPglzZWSVbKdhefsqw/Ko8AE78Js1Mcy+6aBwxE9pHM4u3
-	 ZCjrzChQ8ULMubbkEMGQH5wm6VQXtU3mrAOdu5+mf/J+lSK13FzvWoEr4++zQmFw73
-	 arGxAxELTQWu+aAdBvCkvrMNiuHHMcb3iyU/sqsNIz0w81izaOD8jYIy0KTvq6cVP+
-	 I8Kw+X4uyUnT0LYdqoLsDZzJtVQeSWDVecKDBx5IZEnfgKfGO2iwagTucae53iOF/q
-	 6DIlgQC5TxCZg==
+	b=gjyNaihokgZTpn9SVDGXgk7NsLzhs917R1cFOa6Znp7kLegL1brIAJJWK+vZLjv/1
+	 A9ikQyA90cu6syWFMzxANFMr4T//KLWjB1vUJwnYZC1ygWxmWRgZCPpJoraHzmt53K
+	 HmpuInyZfoeekjHaxkw/1ZN4Hu1YxAZsJZJnxyaIknaLXlQLB9ZWPxJnuMX6h+Sy3w
+	 zoL2mPiV0c73DmW9MbC1atRFZN4joE2bv1j4NjwUkXxB1WPs6tyYujxwZy/h1n78oI
+	 /tvLHhrE3Hyye0JSiRPj33bXBrXpnASeiNfx5l465FI57pwJhq9HA0X8Iol5sMNjNB
+	 m33lfdxrBXNPQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 04/33] USB: serial: Register USB drivers with their owning module
-Date: Thu,  3 Dec 2026 14:03:26 +0200
-Message-ID: <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 06/33] USB: Reject usbfs connect requests for unregistered interfaces
+Date: Thu,  3 Dec 2026 14:03:28 +0200
+Message-ID: <20261203-device-trust-core-v5-6-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,68 +122,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-The USB-serial core allocates each USB driver on behalf of its serial
-module, which deregisters and frees it during module exit. Registering
-through usb_register() instead identifies the USB-serial core as its
-owner, so a module reference does not retain the driver's allocation.
+USB core does not register DT-disabled interfaces, and an interface whose
+registration failed stays in the active configuration. USBDEVFS_CONNECT
+still asks driver core to attach a driver to such an interface:
 
-Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-Keep the module name separate from the USB driver name so built-in drivers
-also link to the correct module.
+proc_ioctl()
+  device_attach()
+    __device_attach()
 
-Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+The interface has no driver-core private data, so the request
+dereferences a NULL pointer.
+
+Return -ENODEV for an unregistered interface. An interface claimed by a
+sibling driver keeps reporting -EBUSY.
+
+Fixes: ef0ff68351be ("driver core: Probe devices asynchronously instead of the driver")
+Fixes: 654888327e9f ("driver core: Avoid binding drivers to dead devices")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/serial/usb-serial.c | 4 +++-
- include/linux/usb/serial.h      | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ drivers/usb/core/devio.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 4a19621f08ba..ccbd0875339a 100644
---- a/drivers/usb/serial/usb-serial.c
-+++ b/drivers/usb/serial/usb-serial.c
-@@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-  * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
-  * @owner: owning module
-  * @name: name of the usb_driver for this set of @serial_drivers
-+ * @mod_name: name of the module containing the serial drivers
-  * @id_table: list of all devices this @serial_drivers set binds to
-  *
-  * Registers all the drivers in the @serial_drivers array, and dynamically
-@@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
-  */
- int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
- 				  struct module *owner, const char *name,
-+				  const char *mod_name,
- 				  const struct usb_device_id *id_table)
- {
- 	int rc;
-@@ -1559,7 +1561,7 @@ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers
- 		}
- 	}
+diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
+index 101cb9425480..1491ba015bcd 100644
+--- a/drivers/usb/core/devio.c
++++ b/drivers/usb/core/devio.c
+@@ -2366,10 +2366,12 @@ static int proc_ioctl(struct usb_dev_state *ps, struct usbdevfs_ioctl *ctl)
  
--	rc = usb_register(udriver);
-+	rc = usb_register_driver(udriver, owner, mod_name);
- 	if (rc)
- 		goto err_free_driver;
+ 	/* let kernel drivers try to (re)bind to the interface */
+ 	case USBDEVFS_CONNECT:
+-		if (!intf->dev.driver)
+-			retval = device_attach(&intf->dev);
+-		else
++		if (intf->dev.driver)
+ 			retval = -EBUSY;
++		else if (!device_is_registered(&intf->dev))
++			retval = -ENODEV;
++		else
++			retval = device_attach(&intf->dev);
+ 		break;
  
-diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
-index 5866f19d3c7b..fcfd0e26e0ff 100644
---- a/include/linux/usb/serial.h
-+++ b/include/linux/usb/serial.h
-@@ -321,9 +321,11 @@ struct usb_serial_driver {
- 	container_of(d, struct usb_serial_driver, driver)
- 
- #define usb_serial_register_drivers(serial_drivers, name, id_table) \
--	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, name, id_table)
-+	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, name, \
-+				      KBUILD_MODNAME, id_table)
- int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
- 				  struct module *owner, const char *name,
-+				  const char *mod_name,
- 				  const struct usb_device_id *id_table);
- void usb_serial_deregister_drivers(struct usb_serial_driver *const serial_drivers[]);
- void usb_serial_port_softint(struct usb_serial_port *port);
+ 	/* talk directly to the interface's driver */
 
 -- 
 2.56.1

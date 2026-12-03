@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290724;
-	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
-	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
-	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
-	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
-	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
+	t=1796292329;
+	b=CnBiX6IRQfD2ocxL9GxTHx0UP2kXIk/tVSlF4zNOE+EunWVoS0WzevwcDDXCZNmyRT5Q
+	 rpUpf+6yHt7sJUrXCpgZ2hecgFznNsGvJEXLM36lgwhYm93GaXmFt3C+SIrl4MOS3EEPZ
+	 2HTkVMa5oGC/eFBmkMj1SmIyNNzwnQouoTBA8hhWf5+eONxZMz8XxsezQ6E4iX5YDoMHZ
+	 MImjMT4xeJg1kKy0KCd2cGsFjDuVZY02KKHqinZ0MZTn9LDW0ASjiwO8FkY0DbiJViQeY
+	 ZL65aHUlSdPfAX23hGndxwNCkbbCvemU7VO0t7y+xT7apNjnM+ujyadyCvHyU0mD29g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
-	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
-	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
-	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
-	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
-	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292329;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QFKlcyxLMt8UB68tfmP+PSqL3WGSMzZKmegXLWkg7/M=;
+	b=cByVGSucMvi1AU8W5Q8K++hexkOpxLGXKWK2m+sYtZ6I6df85ub+tWswYPwd8zYmtSEr
+	 gXunXuLP1+QbPv7rLLDNG0eRCpS6w1ees2avYreTSMNDKtujck0Ei0QhXZH2nbYW39Raj
+	 cCUjgqTnycR75o9+qTLBCirlBvvpCDn8XTON64ccZCDeQqu13ly/eMa4lc3TwN4LGAgSa
+	 LM9Wn3Ap/kBoafuxQRdehUzs9piXpz3xp9RTVkntWdBDorJelk4PMXfJKuWfY8pPV5bwi
+	 OyImeMs3CTo97hRFbHGi4ZecsG/jwgnBFDpqkz+HFsgX47NUGNZapF1opduslLi0DcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tuxedocomputers.com;
+	spf=pass smtp.mailfrom=tuxedocomputers.com;
+	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=AamhyeRq;
+	arc=none smtp.remote-ip=157.90.84.7
+Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
-	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD822606A322;
+	Thu,  3 Dec 2026 10:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD822606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
-	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290724;
-	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
-	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
-	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
-	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
-	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
-	 eqbJ3yfTBGulQ==
-Date: Thu, 3 Dec 2026 11:38:39 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
- level
-Message-ID: <20261203093839.GO31440@unreal>
-References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
- <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
- <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
+	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=AamhyeRq
+Received: from [10.10.11.130] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
+	(Authenticated sender: a.erhardt@tuxedocomputers.com)
+	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id C834C2FC0059;
+	Thu,  3 Dec 2026 11:05:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
+	s=default; t=1796292320;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QFKlcyxLMt8UB68tfmP+PSqL3WGSMzZKmegXLWkg7/M=;
+	b=AamhyeRqv7EEdCb+t/Ud0npw+bHgyrQHIFW50jHoMLVh51LlyLiqFxLM2amG+H5FnjtAav
+	Rb75h/inyiGFRT+/ZWAbeOHfNufyu1pRbAoCu61C2t63POrMuZjeGHKeqt4guXLlNGil44
+	sjdyZChzacWgiC4EUzPYz+EzzUMWxGc=
+Authentication-Results: mail.tuxedocomputers.com;
+	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
+Message-ID: <d0a8118c-fd4b-435f-ab66-a41e424edce4@tuxedocomputers.com>
+Date: Thu, 3 Dec 2026 11:05:19 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -103,91 +60,80 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via
+ hid-lamparray helper
+To: Benjamin Tissoires <bentiss@kernel.org>, Jiri Kosina <jikos@kernel.org>
+Cc: Cristian Mazzotta <cmmazzo@icloud.com>, Armin Wolf <W_Armin@gmx.de>,
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-leds@vger.kernel.org, Tim Guttzeit <tgu@tuxedocomputers.com>,
+ Werner Sembach <wse@tuxedocomputers.com>,
+ Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
+ Hans de Goede <hansg@kernel.org>, Pavel Machek <pavel@ucw.cz>,
+ Rong Zhang <i@rong.moe>
+References: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
+ <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
+ <n4r1s38r-r33s-10ns-23r2-s32qo4n6700o@xreary.bet> <aw7aOP1a0Q5x9l-N@beelink>
+Content-Language: en-US
+From: Aaron Erhardt <aer@tuxedocomputers.com>
+In-Reply-To: <aw7aOP1a0Q5x9l-N@beelink>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
-> On 24/11/26 20:43, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > Attestation needs to hold devices before driver probing and DMA setup.
-> > Authorization on individual buses does not provide a common policy that
-> > drivers and infrastructure can use.
-> > 
-> > Introduce a shared admission policy and operating trust level. Keep the
-> > accepted level fixed for the device's lifetime because unbind or failed
-> > setup does not necessarily undo hardware configuration. Retain active trust
-> > through teardown so cleanup uses the same assumptions as setup. Preserve
-> > existing behavior when no trust boot options are supplied.
-> > 
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+Am 01.12.26 um 15:38 schrieb Benjamin Tissoires:
+> Hi Aaron,
 > 
+> On Dec 01 2026, Jiri Kosina wrote:
+>> On Tue, 1 Dec 2026, Aaron Erhardt wrote:
+>>
+>>>> Add a new hid-lamparray helper module and integrate it with the
+>>>> hid-generic driver.
+>>>
+>>> Since this has been sitting around for a while without any feedback by a
+>>> maintainer I think it's valid to raise the question whether this will ever be
+>>> merged or what changes would be required to get it merged.
+>>
+>> Because maintainers are swamped by all the LLM-assisted patch submissions 
+>> that we're being constantly bombarded by. Please be patient, thanks for 
+>> understanding.
+>>
 > 
-> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
-
-Thanks
-
-<...>
-
-> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
-> > +/**
-> > + * enum device_trust_state - Device trust authorization and commitment
-> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
-> > + *	policy changes are enabled, any policy can be selected. Selecting
-> > + *	blocked enters %DEVICE_TRUST_WAITING.
-> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
-> > + *	authorization requires adversarial or unrestricted and enters
-> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
-> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
-> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
-> > + *	been committed.
-> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
-> > + *	driver setup. Both remain fixed through setup failure and unbind.
+> There's that, but also sashiko expressed some Critical and High warnings
+> in its replies. I don't think we should fix all of Sashiko's remarks,
+> but we better tackle the potential leaks with a second pair of eyes,
+> because otherwise there will be more CVEs coming your way :(.
 > 
+> Some of Sashiko remarks are easy enough to respin (uninitialed buf[0],
+> memset to 0 or reset in error path) and allow to have a much better
+> driver. And again, we don't require all of Sashiko's comments to be
+> fixed. Some can be just explained that they are unlikely to happen.
 > 
-> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
-
-I don't think so. This is internal state required by the trust_state logic
-and its corresponding KUnit tests.
-
-<...>
-
-> > +/**
-> > + * device_is_adversarial - Test whether a device is operated as an adversary
-> > + * @dev: device to inspect
-> > + *
-> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
-> > + */
-> > +bool device_is_adversarial(const struct device *dev)
-> > +{
-> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
-> > +}
-> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
+> This greatly reduce the work we have to do on each patch series if we
+> (maintainers) don't need to understand every Sashiko complain and
+> analyse the validity of each of them.
 > 
-> Can be static inline.
+> Cheers,
+> Benjamin
 
-This function is used later in the patch "iommu: Use device trust for
-DMA restrictions".
+I fully understand that. Thanks for your work and putting in the effort to
+maintain this subsystem despite all the LLM noise!
 
-> 
-> > +
-> > +static const char * const device_trust_policy_names[] = {
-> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
-> 
-> This "default" is a bus-specific default? 
+The unfortunate situation of this series is, that when I took it over at v4 it
+was apparently already going the wrong direction architecturally (despite being
+functional), but there was no human with experience in the subsystem giving us
+feedback until recently. There is no value in fixing Sashiko's concerns when
+there is something off at a deeper level. Yet, I understand that from your 
+perspective it makes more sense to wait for all remarks to be addressed first.
 
-Yes. default means “don’t override” - each device keeps whatever its bus decides.
+See the thread with Rong on his recent patch series:
+https://lore.kernel.org/all/46649abf4d02743350f4358ca9ed4adc8be573da.camel@rong.moe/
 
-> I'd probably call it "bus":
-> 
-> device_trust.default=bus
+Earlier feedback would have been immensely helpful, especially because I'm
+quite new to this subsystem and this is not simply a regular hid-driver.
 
-Sure, let's change.
+Since Rong mentioned in his series that he has his own implementation in a
+local tree that would be a much better fit architecturally, I would suggest to
+pause or even stop work on this series in favor of his.
 
-> 
-> 
-> Seeing device_trust.default=default makes my brain explode :) Thanks,
-
-Thanks
+Best regards
+Aaron

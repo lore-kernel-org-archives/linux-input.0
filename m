@@ -1,67 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263523;
-	b=5gEVpsY+EC6k4EpesYLHhz7vu2lUT3rd1lVgDQ91GATMYgExLVgtG3xjIC5rP86ezE+5
-	 unreu9rWA4NyeNw66Aqu18CbKUt+Ebmr8+9WyXtwn1pdYMkvG81P/sJ1gIlHBf5eh3mh+
-	 0UDqT5VMmWCYjtEBGpAkIzDe813ttUmyKYtCfLEpX4ObdaoYukgaGe/Yo3DhhA7PioRLF
-	 Bmqs4LHELNRXfaqNLl/nZyLopaS8zh03DKIcvdvrjRillLO49VOQTOjkPH5ciImiwNVFX
-	 9ht0k0ZKfzZrV1fzOMUWwPQH4YN54La4AbvQ1kZZ478yv9yKQY48ylzURmNIyR8ygIA==
+	t=1796263815;
+	b=5ibPVI/jDZlLiS4qXlG80U7xqQtOlCSfiFfsqxYVnnWXWYxDuTdn8xqG8M2QiJsJeKrD
+	 3hjX3N7cG+36Laaa5JMu+/jxkU5IHmIjPcN0LRMH7NG9yOD1qa2gYZg8fnXTI8ZrtcTvi
+	 5KCAWmOENR1yz+IZTUU4aEtyh8yEehU02BCUJvdmVHsXmKri9Yu+nBQD5LBPYeB00Z5+l
+	 hlaGiC0oJSkkbpAzItNabC0B8TWn6V+HvF1isgsxLJzKFluCB51h2mVBifs8R6SjIhM5l
+	 LZhU1IufySTm0dVcgFP2eWmPPqX9dhdEQqQan4bv2fSFnAUo3jtAQLdjWq4ysa3McfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263523;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=SpPg8bqdZHe1VgB3N8maSsvtHfOfmupC6WEz+3d+YVo=;
-	b=XvcMY1L19Uw06Q4STVtePReStvhBqI8yHQjq4b5p0HYxgrnntQzbcfKesvv66FjkN3CX
-	 qBC0au3RCu8Rjk/d1RhG6ImZh0TZEwXgv1rj1OUCNMeFVK1CCLBnAs4f8fiPlK7IYO5mt
-	 snCRERK0k9SaZ/NfDJWPEOraBtuXsfq1d4f8H267Emz71Al0PbXAaMAfCB4Io/meGhgmG
-	 L+WRrA5O/dTDxNd7sgCws5lrrX+CAI5YA/QH/uAuVgStla/qidkwZLqkzAYYHleuxRoXz
-	 QHxZdch60o02UoeJMoeL0mGlpeLkGo+eu2OFmv+EHUcU/IPy6NGJKel9m1HEEJVy0WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263815;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=i/CFWqEykz4bbekqMJ3FrwuzmWVsUCaRzUqUQuZusdo=;
+	b=ZXAPjkIKhpIJPm4FSlzNocQXF9QhO3HNIu1xvVbxr/R3A4ciBsjIVea0TSVH7IQ+Y6hK
+	 PsLvM86TPzZKB3BUwxohSa4Aq67bL39uku5et5OK41g551zo7auAtQ57BpU156XFaNYVg
+	 +5L4Km4azPF3M9acJcbw5WkU0/FkqzFuhlpwMjTzAJk/NOzxWQS+fPtqFWn9jCSbMoykj
+	 P81bWu214+dXsGzj8FTePBldtovExNxeYCxu6jchdz03wdRj1n16pKA90HOpD8g9qDU1j
+	 6UriPJZ2DRm2okrtTmz6DOZoGd3VjBZgfvkRoi0IZAPcV6jYp2s7tUwEFNQXR50MzIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=HXeWpxte;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--svv.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="BOD/gbnt";
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CC2606A322;
-	Thu,  3 Dec 2026 02:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7CC2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7903E606A32C
+	for <linux-input@vger.kernel.org>; Thu,  3 Dec 2026 02:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7903E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--svv.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=HXeWpxte
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=SpPg8bqdZHe1VgB3N8maSsvtHfOfmupC6WEz+3d+YVo=; b=HXeWpxteccGJH4g6W9y7VOzcJQ
-	EUsOv1NWWPzp9ZrVHnHi5gNRtx/l/myE11Y2tHmUlBomsI8qVEPoSo8DDWZPsZ3yr1RBkQ+fDUJmR
-	3fvJJ55hLSlFE9chhl14kInZSJxqht4s3VyZLYmAJ9UpBCiz2DB+/OkTSLs8XQOoY8/kWcojn/1mE
-	TBWWNOjmorJlbaoB4HVZJURejeXq2BBW8ROTKiuy0zWDFkdq1uvIqFCOmFxnfPT8Olw/S9GqxaFnD
-	Wa8FEmsqiufLYoiHnhdpOdnouu/mxpjNl2jpS/uouEIbcaPQL7701PckK1G83pw3585BJ1lOcVWuh
-	kylPYYng==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xYwCD-001xN8-20;
-	Thu, 03 Dec 2026 02:05:18 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Even Xu <even.xu@intel.com>,
-	Xinpeng Sun <xinpeng.sun@intel.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v11 6/6] HID: intel-thc-hid: intel-ipts: document the IPTS mode
-Date: Thu,  3 Dec 2026 10:04:15 +0800
-Message-ID: <20261203020433.2631656-6-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1796215044.git.emfox@debian.org>
-References: <cover.1796215044.git.emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BOD/gbnt
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1383723dfddso2088461c88.0
+        for <linux-input@vger.kernel.org>; Wed, 02 Dec 2026 18:10:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796263814; x=1796868614; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i/CFWqEykz4bbekqMJ3FrwuzmWVsUCaRzUqUQuZusdo=;
+        b=BOD/gbntOUIVBLQyScQc7wR83615Y2D6E2ZdpKt/PG9IkO+xdDZ41CC+VJd2mRe7Eh
+         yAQeJo7z9jxebqFy4n6lCgkEg4P3D6UZ4pzKdCgTZIc0GfH7bPekzaU1zmJZWMp7K80R
+         uYCpz2SHlBIPAO+Ce4Gnxoka6bakqLawvRQwYbBFrZ8PI5GalUw6RJ/1ulmSNwoNfPjA
+         oMMAtsraxWInSOYj8nHUm2i7ebumNZ3ycr2EK41JteFbGM6tD4CdtsRR9yxhHsAQXaAb
+         vqTOifGEuYNkxOwxe3ny3N9Iz6J9G0rsinMsqc9Q/SxiFfdYFwRUhWnrrsCcK78On2DO
+         R6ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796263814; x=1796868614;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i/CFWqEykz4bbekqMJ3FrwuzmWVsUCaRzUqUQuZusdo=;
+        b=jJF0AunmhrNRWhDb89bI2p/P1o6HmelLP2LKrtBSvAGEEIaIXGJOXFTYs1ZOiteyBd
+         84fQAyLRVxhgWV1PIVOAmX6qT0jU4j+BnBjZM42NNp241t8gCFHh4DfI4j0c3Z9+E9FK
+         DQG9haAeQNUG9ZmbYuBWn3VYAczuiuh9t1gf7SuoVTJRG9Bz1F04tdxN9jjDTVS1m1Rb
+         tXNS6sDrnK7x/Ln9OvZf5IWybDm8oFUEp3cMVMdq2lYmDTYsvaYExbtga1L3cH34Q9YR
+         3eJj9AyUQjAB76u6DFdFYjBnnq9s2OXsHG9mcXHlO0hIYsS049BM5SzaGdwtIK8CfFxv
+         q90Q==
+X-Forwarded-Encrypted: i=1; AL+hErHCZJTpyCvuY73edeRUfepQan/wAB1N+7YW2C+JUI7cq8zB3n0W8SuSHbaCSIDZolHxhbqi6k43kjUpSw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bngbFwLpD5xglfcGT7nPTT547FZNiXnfJFY5Ye9x/Tj84X8GX
+	T3KglLTgw9hHtAE8v+yW1euUdg5jGscdCnbggHQQCvYNdOYBrLu/NayxjMMzRNBmh1WW4A==
+X-Received: from dlxx13.prod.google.com ([2002:a05:7022:408d:b0:1b2:4b00:1331])
+ (user=svv job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4555:20b0:1b5:2988:eba7
+ with SMTP id a92af1059eb24-1b556947286mr42507328c88.41.1796263813311; Wed, 02
+ Dec 2026 18:10:13 -0800 (PST)
+Date: Wed,  2 Dec 2026 18:10:02 -0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -70,162 +74,104 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203021005.1106826-1-svv@google.com>
+Subject: [PATCH v3 0/3] Input: add ABS_TWIST and support it in HID and Wacom
+From: Siarhei Vishniakou <svv@google.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, Ping Cheng <ping.cheng@wacom.com>, 
+	Jason Gerecke <jason.gerecke@wacom.com>
+Cc: Peter Hutterer <peter.hutterer@who-t.net>, Jason Gerecke <killertofu@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Henrik Rydberg <rydberg@bitmath.org>, linux-input@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Siarhei Vishniakou <svv@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Document the IPTS mode: configuration block, frame layout, data window,
-enabling order and driver structure.
+Some styli can report rotation along their long ("barrel") axis,
+commonly referred to as "twist". While the HID specification defines
+this usage as HID_DG_TWIST (0x000d0041) in the Digitizers page, there is
+currently no corresponding evdev axis code to expose it to userspace.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- Documentation/hid/intel-thc-hid.rst | 136 +++++++++++++++++++++++++++-
- 1 file changed, 135 insertions(+), 1 deletion(-)
+Because evdev has no MSC_SCAN equivalent for axes, drivers and OEMs
+currently work around this by mapping stylus twist onto unrelated axes
+such as ABS_Z or ABS_RZ. As a result, userspace input stacks must
+maintain device-specific workarounds to know which axis carries twist.
 
-diff --git a/Documentation/hid/intel-thc-hid.rst b/Documentation/hid/intel-thc-hid.rst
-index 8b378c57b..5ae93a5dc 100644
---- a/Documentation/hid/intel-thc-hid.rst
-+++ b/Documentation/hid/intel-thc-hid.rst
-@@ -590,7 +590,141 @@ To debug THC, event tracing mechanism is used. To enable debug logs::
-   echo 1 > /sys/kernel/debug/tracing/events/intel_thc/enable
-   cat /sys/kernel/debug/tracing/trace
- 
--7. Reference
-+7. IPTS Mode
-+============
-+
-+THC also supports IPTS mode, the private Intel Precise Touch and Stylus
-+protocol. The port drives the touch controller over plain SPI and moves the
-+data through the same DMA engines, but the framing is private and the
-+parameters come from the controller itself instead of ACPI. The
-+``intel-ipts`` module handles ports in that mode, which is what Tiger Lake,
-+Lakefield, Alder Lake and Raptor Lake hardware use.
-+
-+This section describes how the driver uses those ports. It is not a
-+specification: everything below comes from observing the controller and is
-+limited to what this driver relies on.
-+
-+7.1 Configuration Block
-+-----------------------
-+
-+At SPI address 0 the controller exposes a 64 byte block. The driver reads it
-+over the PIO path after releasing the controller from reset, and retries
-+until the tag ``$TIC`` (``0x43495424``) appears, because the block is only
-+partially filled while the controller is still starting.
-+
-+Two steps come before that read: the DMA engines are unconfigured first, so
-+engines the firmware left armed do not keep writing through the PRD base it
-+had mapped, and the interrupt trigger is switched to edge, without which the
-+first read is unreliable.
-+
-+Fields the driver uses:
-+
-+======  ==========================================================
-+Offset  Meaning
-+======  ==========================================================
-+0x08    buffer sizes, ``(size / 64) - 1``; Rx bits 13:0, Tx 23:14
-+0x0c    touch engine control: enable BIT(0), HID reports BIT(2),
-+        power state GENMASK(5, 3)
-+0x14    controller tag, ``$TIC``
-+0x18    SPI timing: clock divisor GENMASK(3, 1), divide-by-8 and
-+        dual/quad bits
-+0x1c    vendor and product ID reported to HID
-+0x20    product revision
-+======  ==========================================================
-+
-+The driver enables the touch engine with reports and full power, and clears
-+it again when the port is shut down.
-+
-+The offsets above, the frame codes and the header sizes below are compiled
-+into ``ipts.h``; a ``static_assert()`` on the offsets the driver reads makes
-+a mismatch a build failure rather than a quiet misread.
-+
-+7.2 Frames
-+----------
-+
-+Both directions carry a code and a length in front of the payload. Frames
-+from the controller use a 64 byte header, frames to it an 8 byte header, and
-+only the latter has the payload padded to a four byte boundary.
-+
-+==== ========================== =======================
-+Code Received from controller   Sent to controller
-+==== ========================== =======================
-+3    input report               set feature
-+4    feature report             get feature
-+5    report descriptor          output report
-+7    reset request              get report descriptor
-+==== ========================== =======================
-+
-+A report descriptor comes back with eight bytes of preamble that the driver
-+skips.
-+
-+7.3 Data Window
-+---------------
-+
-+Bulk transfers go through address ``0x1000`` of the controller, not through
-+address 0. The DMA engines have to be pointed there explicitly, otherwise
-+they write into the configuration block and the controller drops the frames
-+without reporting an error. The input header address is zero: that is where
-+the controller writes the interrupt cause word, at the start of the
-+configuration block.
-+
-+7.4 Enabling and Flow Control
-+-----------------------------
-+
-+The port has to be released from quiesce before the driver enables the
-+touch engine: quiescing holds back the device interrupt and the data path,
-+not the configuration access, which is why the block above is read while the
-+port is still quiesced. The interrupt configuration programs the interrupt
-+type field in the device to the invalid value, and starting the receive
-+engine then replaces that field with the type it expects, so the two have to
-+happen in that order.
-+
-+The controller starts streaming once user space asks for it, through a set
-+feature request on report 5. The driver does not do that on its own; the
-+daemon that opens hidraw sends it.
-+
-+7.5 What Is Left to User Space
-+------------------------------
-+
-+The reports carry heatmap data, and turning that into contacts is a
-+substantial image-processing job that already exists in user space. The
-+driver therefore stops at the HID layer: the report descriptor comes from
-+the controller and is not written by the driver, the report stream is
-+available through hidraw, and ``iptsd`` decodes it into input events.
-+
-+System sleep tears the port down and brings it back, so the hidraw node is
-+destroyed and re-created: a daemon has to reopen it after resume.
-+
-+7.6 Driver Structure
-+--------------------
-+
-+The driver is split the way the HIDSPI and HIDI2C backends are:
-+``ipts-protocol.c`` owns the port, the configuration block, the DMA
-+engines, the interrupt and the frames, including the frames that carry
-+the report descriptor and the feature reports; ``ipts-hid.c`` owns the
-+HID device and the callbacks that ask for them; ``pci-ipts.c`` is the
-+PCI glue.
-+
-+Bring-up is one sequence: quiesce the data path, select the port, program
-+the bulk data window, switch the interrupt trigger to edge, start with the
-+slow SPI timing, pulse the controller reset, read the configuration block,
-+apply the timing it reports, configure the DMA engines and then enable the
-+interrupt and register the HID device.  Quiescing gates the whole data
-+path, not only the interrupt, so the port stays quiesced until the block
-+has been read and the timing applied.
-+
-+A transfer error is recovered from a work item and not from the threaded
-+handler: resetting the receive engine takes the bus lock, which the write
-+path holds while it waits for the completion the handler delivers.  The
-+work item masks the port before it touches the engine.
-+
-+The report descriptor and each feature report are asked for over the
-+transport and arrive as frames of their own. One request is kept on the
-+wire at a time; a request that times out shuts the feature channel until
-+the port is restarted, because nothing on the wire tells a late answer
-+from the next one's.
-+
-+8. Reference
- ============
- - HIDSPI: https://download.microsoft.com/download/c/a/0/ca07aef3-3e10-4022-b1e9-c98cea99465d/HidSpiProtocolSpec.pdf
- - HIDI2C: https://download.microsoft.com/download/7/d/d/7dd44bb7-2a7a-4505-ac1c-7227d3d96d5b/hid-over-i2c-protocol-spec-v1-0.docx
+This series introduces a dedicated ABS_TWIST (0x1d) axis for single-tool
+devices such as styli and wires it up in the HID subsystem:
+
+1. Input: Define ABS_TWIST (0x1d) in input-event-codes.h, add its name
+   to hid-debug.c, and document its semantics in event-codes.rst.
+2. HID: Map HID_DG_TWIST (0x000d0041) to ABS_TWIST in hid-input, compute
+   its resolution in units/radian, and add KUnit test coverage.
+3. HID: wacom: Report un-offset pen twist on ABS_TWIST (zero at top/-Y)
+   while keeping the shifted ABS_Z axis (zero at left/-X) for backwards
+   compatibility with existing applications.
+
+v2: https://lore.kernel.org/linux-input/20261126024337.4168845-1-svv@google.com/
+v1: https://lore.kernel.org/linux-input/20261110020632.4003499-1-svv@google.com/
+
+Changes in v3:
+- Patch 1 (Jason, Peter):
+  - Clarified docs on how to properly handle restricted angular ranges.
+    Also explained that asymmetric ranges are acceptable.
+- Patch 2:
+  - No changes.
+- Patch 3:
+  - No changes.
+
+Changes in v2:
+- Rebased onto v7.4-rc4 (8d7fe9885c62, including hid-for-linus-2026112301).
+- Patch 1 (Dmitry):
+  - Moved ABS_TWIST directly below ABS_SND_PROFILE in event-codes.rst.
+  - Expanded event-codes.rst with precise value semantics: clockwise
+    rotation when viewed down the barrel toward the surface, zero when
+    the neutral reference faces the top (-Y, north) of the surface,
+    support for both non-negative [0, 360) and signed [-180, 180)
+    full-revolution ranges with wraparound, units/radian resolution,
+    and the distinction from ABS_MT_ORIENTATION.
+- Patch 2:
+  - No changes.
+- Patch 3 (Jason):
+  - Added comments explaining the forced angular resolution_code in
+    wacom_map_usage(), the order-dependent double-mapping in
+    wacom_wac_pen_usage_mapping(), and explicit ABS_Z emission in
+    wacom_wac_pen_event().
+  - Emit un-offset twist (zero at top/-Y, matching ABS_TWIST
+    documentation and HID_DG_TWIST) on ABS_TWIST across all three pen
+    rotation paths, while preserving the +1/4 revolution offset (zero at
+    left/-X) on legacy ABS_Z.
+
+Testing:
+Hardware-tested with a Wacom Intuos Pro and Art Pen 2 (HID_GENERIC
+path): verified ABS_TWIST reports 0 when the barrel button points to the
+top (-Y) edge, increases clockwise when viewed from eraser toward tip,
+tracks ABS_Z with a constant +450 (+90 deg) offset, resets cleanly to 0
+on proximity exit, and exposes min -900, max 899, resolution 287.
+
+Note for Input/HID maintainers: Patch 1 has Peter's Acked-by and Patch 3
+has Jason's Reviewed-by. Patch 2 still needs HID review, and please let
+me know how you prefer to merge this cross-subsystem series (e.g., all
+patches via the HID tree with Dmitry's Ack on Patch 1, or Patch 1 via an
+Input immutable branch).
+
+Siarhei Vishniakou (3):
+  Input: add ABS_TWIST event code
+  HID: input: map Digitizers Twist usage to ABS_TWIST
+  HID: wacom: report ABS_TWIST alongside ABS_Z for pen twist
+
+ Documentation/input/event-codes.rst    | 26 +++++++
+ drivers/hid/hid-debug.c                |  1 +
+ drivers/hid/hid-input-test.c           | 87 ++++++++++++++++++++++++
+ drivers/hid/hid-input.c                |  5 ++
+ drivers/hid/wacom_wac.c                | 94 ++++++++++++++++++++------
+ include/uapi/linux/input-event-codes.h |  1 +
+ 6 files changed, 192 insertions(+), 22 deletions(-)
+
+
+base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+-- 
+2.56.1.911.g883d8bcb20-goog
+

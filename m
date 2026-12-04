@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422978;
-	b=T7zNcFK4JLUs8HHg1J/1a2CCK3zVOd1OttO4Zs09xzV/Z40kTlcRYJXH4WsAkDF/mWWY
-	 k7Bcj0O+CLdDCSUwCzO2UbwmzK9vKtGZouLgctL01gGntETvINVPULXHoMsNYUoJ8LuhN
-	 chiX9lN6y5oyrQ2WHU3F/cWlPLEtCCN3ZGkN59w285nYGFubQs8IapVxq3EM/Fv3r3Jad
-	 L4w53oCcsdd7w2eLRbCe36lQObTcAzbnYUvfeR9BkbMeQR9BGTJTfeBA+FcSqVU4Nm1ES
-	 B9p54VXx/yxaGqTDu7xGfRpqm+o2UIQLOr3V0nLTIeGtT+4JpKVsAelj3fRrFWiofYQ==
+	t=1796423109;
+	b=B2hBDPvw2wC65bFy58vbWxxMnSJl4vkUdLH4VAMBtsWzb0g0ArasZpi6+vRaDUYlFOLR
+	 qcfJD397DlzWypRwMJb1AILzPe0fs1hRsZvSAJq9qWMaLtTYKYh50v9EHYIWrmtCgOyPT
+	 BSEgasJfgGVIkQ/QyUtePrLGwOMuK6NDGxAldgOlbL2Q/REQXeGFfIY0uD96LBXB7DQGa
+	 o6Pa3vzPm/Pj+ZeU3AhVxeZty5khmPOEVed/kzliddiyHvMPiOrHqKFtVwj1bKXrYdNg8
+	 N3zzpne4tOAXmlVOx8hvLT53ZA18QJBiSg6hRvMWX39lLAe8fMd6Ot2F4GbV0liUivg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423109;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xr8oCNv713f/bFyhEVwnLLFIybuP0+ih2L2kxh+ymBk=;
-	b=lckxxieNLwD8KR43/LSu36FXX2sNPT1uB42OTFsVuinC99g6f6mwdyVmxHmLl4SYIuK5
-	 2JyjA1cc6iLvCgxhmkv41GXdsJnWJWLoWUiIs3rPS6zh27L1L63f7Z+iIe23HxEi8g/Ft
-	 2fxB3+zqDDFz71uTjVq9NWejtx78cLDOkb/XW4vaIROWSGfFrGuvsdiqAmDXKT7vg8U6a
-	 YN6ShR2a++yySbYGVIPE+Kb3a5tpyPVgrCx+irAKBUuSXU/gWcSya/LEaMuN4m/s/L+Fb
-	 XFP39Na1Yy0IQzL+7/Veq3gCKgUfh7EWbc8Sapfxhrns63Wtp7Ljd0RrPmnFyt4cHYA==
+	bh=4oRkZ2E/11JVYX0gSZgzc0INk1OSRM9lUE1tRH1Tvpk=;
+	b=cZgrY5B0Q0qIL3WP0VzmPQBSeG/TYTDYyvzW1wxK8rfnD2VvkRZ+GDkw34Uz07w3J/Xf
+	 BYjCB8efV+baIZ/iNp1y184ngXcPZQ2nW32wqjUNu8UkLB+AIHUPQH4rfQBbAFH+9NuSt
+	 hDFwyacyfK98NnmSCaliw/I4apa/xZ5yFQT2CXW/IrDhBm2UIk6Ecd9Mn4UbEiE1/pdHK
+	 Y+Pc7j9VdML08WmMlJTFYHkVAMMQ5DRkBKYIPEp9En09ZikTkkhsYDq8TjWhfDhlELGPT
+	 upFrmDSVWCcUnaxgQ1kXjxFJIlLRz3HyvkbYOGFnODiL8+gVSP99OK74ypZVndDFARw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdEdN49z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKqerS6O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3779606A334;
-	Fri,  4 Dec 2026 22:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C45606A32C;
+	Fri,  4 Dec 2026 22:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdEdN49z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 000D61F00A07;
-	Fri,  4 Dec 2026 22:22:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MKqerS6O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860DE1F00936;
+	Fri,  4 Dec 2026 22:25:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422978;
-	bh=xr8oCNv713f/bFyhEVwnLLFIybuP0+ih2L2kxh+ymBk=;
+	s=k20260515; t=1796423108;
+	bh=4oRkZ2E/11JVYX0gSZgzc0INk1OSRM9lUE1tRH1Tvpk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WdEdN49zdXfWQB4ZHNGZn2yOn4pdYnhjip76CCoofq/sFJiSTMBIHvYACsknmOfPZ
-	 ZngsfIvTfFwIgqHTtL9zOnC958WfS98p3JWhkR4TkF7UoT1kqGHo9B9bZ8trR7dpfP
-	 BjFVcXOoVssyDzHHud8lWdQ5w6Y/Z8hL2/myPUqCgY3GE+r5+MJHnl3IwyrMWl1/kI
-	 p5GJ5fBgmhE8077jodke4KNf5thFilnd7/XJM8Cm8lWXhWtSLb2qbGcHK0QcdF1Lpy
-	 Ee+vjdAb1vOYmDd/fLJm6GZWXPyctodyT7ewf+xzy752ECYwutrd2UaCpb/EGBdaAg
-	 5VORUVQTtdAHA==
-Message-ID: <sashiko-outbox-250749@kernel.org>
+	b=MKqerS6O/lp9P7B0t7keWxk6/AvkxvDBER+vlGXiInn8vpLtuLRmvEHTBBi6PwNTc
+	 2ywphbKFlglRIgZrzCLyxoE9XqjiQATkWlN7gqwynSM3gC4nM42mTFfPnhop4gz5V3
+	 4/hYgG5FIreq4qpSF09UUSZxYTz5rQtjgApuJvOE+iT9k3i0wgHIUsOVd/BHxn4cJ3
+	 WaQaH4LqGaoyxFZzadxcVNHwXfBI7TyHdfd35Ud5oonn5etzTNYAvpaPRWIZVwuPCL
+	 csML/DYA0ssB7hFx3O5byMYfwQmLUpbMmoG8YDR7UeJlj0Y5R4bDcLMr38nXeuqbHH
+	 +nfol8tt4BY/g==
+Message-ID: <sashiko-outbox-250752@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] arm64: dts: qcom: sdm845-google-crosshatch: Add
- touchscreen support
+Subject: Re: [PATCH 3/5] Input: s6sy761 - Add mode-switch support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261204-crosshatch_touchscreen-v1-5-9f76ff10eab1@runbox.com>
+In-Reply-To: <20261204-crosshatch_touchscreen-v1-3-9f76ff10eab1@runbox.com>
 References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
- <20261204-crosshatch_touchscreen-v1-5-9f76ff10eab1@runbox.com>
+ <20261204-crosshatch_touchscreen-v1-3-9f76ff10eab1@runbox.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:22:57 +0000
+Date: Fri, 04 Dec 2026 22:25:08 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,87 +60,75 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: qcom: crosshatch accidentally deletes mdss disabled
-  override
-- [Medium] Input: s6sy761: s6sy761_power_on() leaves reset GPIO
-  deasserted on error
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] Input: s6sy761: s6sy761_power_on() leaves reset deasserted on
+  error
 --
 
-commit 64cc994b433a5ec33a076729ba6ce3a2c5dbc02b
+commit 038329598e92eec17f68c862bc567c93b4e723cc
 Author: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-arm64: dts: qcom: sdm845-google-crosshatch: Add touchscreen support
+Input: s6sy761 - Add mode-switch support
 
-This commit adds the Samsung s6sy761 touchscreen node on i2c2 for the Google
-Pixel 3 XL (crosshatch) and removes the disabled override for mdss.
+This commit adds support for an optional mode-switch GPIO in the s6sy761
+touchscreen driver and asserts it during probe so the AP owns the touch I2C
+bus before the first I2C access.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts b/arch=
-/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> index 2a81ca1d00b1b..7550a0b1041dd 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
-> @@ -26,9 +26,26 @@ &framebuffer0 {
->  	stride =3D <(1440 * 4)>;
->  };
+> diff --git a/drivers/input/touchscreen/s6sy761.c b/drivers/input/touchscr=
+een/s6sy761.c
+> index 5972a3194a7dc..7f2730e306999 100644
+> --- a/drivers/input/touchscreen/s6sy761.c
+> +++ b/drivers/input/touchscreen/s6sy761.c
+
+[ ... ]
+
+> @@ -436,6 +437,16 @@ static int s6sy761_probe(struct i2c_client *client)
+>  		return dev_err_probe(&client->dev, PTR_ERR(sdata->reset_gpio),
+>  				     "Failed to get reset GPIO\n");
 > =20
-> -&mdss {
-> -	/* Disable for now so simple-framebuffer continues working */
-> -	status =3D "disabled";
-
-[Severity: High]
-Was removing the &mdss disabled override accidental?
-
-sdm845-google-common.dtsi enables &mdss, while &dispcc remains disabled in
-this file.  Because &mdss depends on &dispcc for its power domain and
-clocks, msm-mdss repeatedly defers and fails probe at boot, delaying
-sync_state() on mmss_noc, mem_noc, apps_smmu, and rpmhpd.
-
-> +&i2c2 {
-> +	clock-frequency =3D <400000>;
+> +	/*
+> +	 * Some boards share the touch I2C bus between the AP and the SLPI
+> +	 * sensor DSP; make the AP the bus master before talking to the chip.
+> +	 */
+> +	gpiod =3D devm_gpiod_get_optional(&client->dev, "mode-switch",
+> +					GPIOD_OUT_HIGH);
+> +	if (IS_ERR(gpiod))
+> +		return dev_err_probe(&client->dev, PTR_ERR(gpiod),
+> +				     "Failed to get mode-switch GPIO\n");
 > +
-> +	status =3D "okay";
-> +
-> +	touchscreen@48 {
-> +		compatible =3D "samsung,s6sy761";
-> +		reg =3D <0x48>;
-> +
-> +		interrupts-extended =3D <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
-> +
-> +		pinctrl-0 =3D <&touchscreen_default>;
-> +		pinctrl-names =3D "default";
-> +
-> +		reset-gpios =3D <&tlmm 99 GPIO_ACTIVE_LOW>;
+>  	err =3D devm_add_action_or_reset(&client->dev, s6sy761_power_off, sdata=
+);
+>  	if (err)
+>  		return err;
 
 [Severity: Medium]
-Does s6sy761_power_on() leave reset_gpio deasserted on error now that
-reset-gpios is wired up here?
-
-In drivers/input/touchscreen/s6sy761.c (added in commit "Input: s6sy761 -
-Add optional reset GPIO support"), s6sy761_power_on() deasserts reset_gpio
-before the I2C boot checks, but err_disable_regulators does not re-assert
-it:
+In commit "Input: s6sy761 - Add optional reset GPIO support", does
+s6sy761_power_on() leave sdata->reset_gpio deasserted on error?
 
 drivers/input/touchscreen/s6sy761.c:s6sy761_power_on() {
-    ...
-	/* release the optional reset line, then wait for the boot */
+	...
 	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
-    ...
+	msleep(140);
+	...
+	if (ret < 0)
+		goto err_disable_regulators;
+	...
 err_disable_regulators:
 	regulator_bulk_disable(ARRAY_SIZE(sdata->regulators),
 			       sdata->regulators);
 	return ret;
 }
 
-Because sdata->powered_up remains false when s6sy761_power_on() fails,
-s6sy761_power_off() returns early too.  On an I2C failure during probe or
-resume, the active-low reset line stays driven high while the supplies are
-off, risking back-powering the controller.
+If an I2C transfer or boot status check fails after releasing reset,
+err_disable_regulators disables vdd and avdd without re-asserting
+sdata->reset_gpio.  Because sdata->powered_up is still false,
+s6sy761_power_off() returns early and does not assert it either.
 
-Should err_disable_regulators assert sdata->reset_gpio before calling
-regulator_bulk_disable()?
+This leaves the active-low reset line driven high while the controller
+supplies are off, risking back-powering the chip through ESD diodes and
+preventing a clean reset pulse on a later s6sy761_resume().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-crosshatch=
-_touchscreen-v1-0-9f76ff10eab1@runbox.com?part=3D5
+_touchscreen-v1-0-9f76ff10eab1@runbox.com?part=3D3

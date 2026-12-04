@@ -1,81 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410991;
-	b=lQ94c3uow1/Myw4c8EqOIIgUFUOzBVwvOIh3/LAWU24MnYeOGjylueEWnx8yQuUxqwwZ
-	 PLgTJ605F0VKX7u5+jd8eKfQx47pqxpUt2BClyi7uMbt+5yVBmYwuLYxihxxxR60JUhpy
-	 0qrC0WnHzloSzTeClT0gC1oMGBwUEZGQkpTD1cjrt4HWf7hII7DL0A+rR5Q+jbJhGQnzV
-	 /OdbJtOtK+4I88wV3Vxy1/71Hp/BotQMWUjIoAGSHvMfTAKRNmyVUZqhYP8B0XRnbppRe
-	 Gp9rjyKMmj9p10dCv31gMMnTSBXlOTFbxB15PgmT2Vfdc248O2HWL9BxbftGlJJWevQ==
+	t=1796416313;
+	b=dObGP7rmWHxqRm1GakIkuz5pV7j8tU5fUbQg8Sf6y1WQRhdIfXwEVrzJywyXO/eWbFcI
+	 9VIYFF+Erxo7xDMxVYtkgPIPVRMDG4AWY96q7cwwx5Gvn+mf4LMQj78kQMPO/++CXCwrx
+	 3jWK12jj9Fwe9E2xeo7HaYxvhaHRBHCufOF8tw1ZqSZgi3c9tH/A219Sbtgq/24Uk8Sh2
+	 HtCx/RQ9fQGLYLBJXlkXS9+stKXpE/gH0tp4QrhPQOrZMK7cRcVbiqDoJ+EeTmMxRdI39
+	 xa7inT9aPV43LQe5E03j8Eiuy61Y4hvrslG1xQ055vV3M56sqQnFCUzimVDgKSuZZHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410991;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Wb7n/T7IVmfWqnkDCNBZzHCY9YWolhdZQp24bdkOUPU=;
-	b=n3BvOrzZdyxHe5kEblsfHiMmpABeo/KwfWVrIZ/WKUf4kHQ6jUSW0QFLDGF13gNAUg/c
-	 4ofaL7lhjYueAo7M0N8y+Wrtlz2XEoWruJaFuHkLW6gHHRYvoYUmb31MlJkK4Xj8BiTFt
-	 WLsapwZCQ7R1ZmCsQepSevihXrp8kRNNOl7r7+ysHYBoSvNF8aizwnyp1rFyCnnNdSpjU
-	 pZgPbRE1EjD6rEBZXsRF/KiLbqgG6F8TBTfE4Nb7UBUiNP457CqR0gIxtgyFFCO+C8EwI
-	 DQjESfsKfOvpUDC5prjJ69rjcik1ML/Mot4+92TiaAopxOWon4QomD8189KfuIC94cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416313;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wLkabxXfAEtamu4dNQIvlThslk5UmX2JXuNFzZc+yso=;
+	b=Brdh4Dr8u6TZpzs6b2IVTv+tyse11b2/Cb66N1MuEUcyGIJdOWmJ+E0AgBr/AN2bciSm
+	 /rwU7vAde/0pYW+cN/tn02rjnLxpd2xR8MDTD2OSC/Xwv0VsEMmDGhwmqZrud/XKa6sbq
+	 MbCV+Fpa+knyZwTuyp4W1NaiuPYpavCgvVHcD9kqhOBEmAG/xOg/NBOjRD/9eFBMKCk4l
+	 Rn2PLR5JUlcGU5uyNRtouRX8UKwuGzkq+k9caygTpgpwxjAP1xHuIBLerFnsditqwlKHS
+	 lmJm75MG4JHyE8MyuDrrmGqq/hYZxaqY7zlYu9cSUHH5CTbP3zIpoYbslxcvXkuU5Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="K/UIkLBI";
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9K1xMP9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387AC606A32C
-	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 19:03:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 387AC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267A5606A322;
+	Fri,  4 Dec 2026 20:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K/UIkLBI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796410990; x=1827946990;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=Wb7n/T7IVmfWqnkDCNBZzHCY9YWolhdZQp24bdkOUPU=;
-  b=K/UIkLBIU79J3W/SlfVYipD13KV0Zq9uLVnRDc/s3n73Tg0euNWZxmEB
-   EJb9ZlDH1ANUxcXJpwpEkxvsQHOqdnEidosHGUiPCSjMIOwSxN0qqG0+f
-   cm9P1C/T5F/amCOWq76Xakx/xEb0NtYMz6kupz+9U2Pf0GWCKwzR1g4TF
-   WolTGLoV0CoOU5cJ2SDXlbMAJQXidgzFWfTJllUy3SiKi+MpfADL4ydT9
-   zv/cwSR88hGRAPG6E0PlUUUz5XPDhCfNI/EszpAumxPQIaH/83HWoUccX
-   goTVs4Mvwyg4+NYWY6bIvJCtPLuwhI1ZDsujv/KEgEpJrBTRCJ0IZ3wgu
-   w==;
-X-CSE-ConnectionGUID: P1v2WN/8TNu4Ih0IDR9Xyg==
-X-CSE-MsgGUID: UD9BWZFWR/Kwp4vn2xej2A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5287145"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5287145"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:02:18 -0800
-X-CSE-ConnectionGUID: 4HxUhbsyTbifmeWNzuQXIw==
-X-CSE-MsgGUID: DkZDLf9zRHqZjGTddes/VA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14443709"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.220.13]) ([10.124.220.13])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:02:17 -0800
-Message-ID: <677463758ef7c94752edff0cb1740943cf2bbeb7.camel@linux.intel.com>
-Subject: Re: [PATCH v2 1/2] HID: intel-ish-hid: Reallocate the descriptor
- buffers for a longer response
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Zhang Lixu <lixu.zhang@intel.com>, Maoyi Xie <maoyixie.tju@gmail.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- 	linux-input@vger.kernel.org
-Date: Fri, 04 Dec 2026 11:02:16 -0800
-In-Reply-To: <axJUpBN4jk_0-vK0@lixuzha-desk.sh.intel.com>
-References: <20261125090633.1385386-1-maoyixie.tju@gmail.com>
-	 <20261125090633.1385386-2-maoyixie.tju@gmail.com>
-	 <axJUpBN4jk_0-vK0@lixuzha-desk.sh.intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9K1xMP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F22E1F00A06;
+	Fri,  4 Dec 2026 20:31:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796416312;
+	bh=wLkabxXfAEtamu4dNQIvlThslk5UmX2JXuNFzZc+yso=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y9K1xMP9NBArCsscyZ2OUPj7PGcVud2l/fT8JkwxCoPPOSN759tZQmAkRfQyRiF41
+	 yv4vj4VbJJ05X0yH5DOGqhHbuxatylSr5B8tNIn9bDkvW4uDMkhQHY8N+DGS9cyrW8
+	 ZRqzhmYwqhVL9Vh/CL/aGWY/dQOvknReoKTKTgi26qzBia5jbRLk0vfkxOAqecIsSB
+	 5IqndT7O+9ZTYlcb9dRtZbBbrFz7bVjMNw0Tq1aiW1+kizRpoOoJPKnVaacMu0R+db
+	 /KgdgmlXE5f2msqIRBZWUQCkTGH3l8bNjzj3SbRqofSR7wrMd3F387Bvamwl3eExMu
+	 5cJrSXNhyG3Vg==
+Date: Fri, 4 Dec 2026 14:31:51 -0600
+From: Rob Herring <robh@kernel.org>
+To: EMCP333 <emcp@enser.io>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
+	Vincent Huang <vincent.huang@tw.synaptics.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Casey Connolly <casey.connolly@linaro.org>,
+	linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: input: syna,rmi4: Document wakeup-source
+Message-ID: <20261204203151.GA1173595-robh@kernel.org>
+References: <20261122-b4-rmi4-wakeup-v1-0-1b662be4a9d6@enser.io>
+ <20261122-b4-rmi4-wakeup-v1-1-1b662be4a9d6@enser.io>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -85,45 +67,40 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-b4-rmi4-wakeup-v1-1-1b662be4a9d6@enser.io>
 
-On Fri, 2026-12-04 at 13:52 +0800, Zhang Lixu wrote:
-> On Wed, Nov 25, 2026 at 05:06:32PM +0800, Maoyi Xie wrote:
-> > process_recv() allocates hid_descr[i] and report_descr[i] only when
-> > they
-> > are NULL. It then copies each response into them with the length of
-> > that response. After an ISH reset, a longer descriptor for the same
-> > index can overflow the buffer allocated for the first response. A
-> > second, longer response to one request does the same.
-> >=20
-> > Size the buffer to the received length with devm_krealloc() before
-> > the
-> > copy. Ignore a response whose done flag is already set.
-> > ishtp_hid_parse() may be reading the report descriptor at that
-> > point.
-> >=20
-> > Found with a CodeQL-based static analysis tool that we are
-> > developing.
-> > Reproduced in a userspace harness under AddressSanitizer. Not
-> > tested on
-> > hardware.
-> >=20
-> > Fixes: 0b28cb4bcb17 ("HID: intel-ish-hid: ISH HID client driver")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
->=20
-> Looks good to me. Tested on Intel PTL ISH hardware across repeated
-> firmware resets, module reload.
->=20
-> Reviewed-by: Zhang Lixu <lixu.zhang@intel.com>
-> Tested-by: Zhang Lixu <lixu.zhang@intel.com>
->=20
-    Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+On Sun, Nov 22, 2026 at 05:13:50AM +0000, EMCP333 wrote:
+> The I2C core already turns a "wakeup-source" property into a
+> wakeup-capable device: of_i2c_get_board_info() sets I2C_CLIENT_WAKE and
+> i2c_device_probe() then calls device_init_wakeup() and
+> dev_pm_set_wake_irq(). rmi_driver additionally arms the attention IRQ
+> with enable_irq_wake() in rmi_disable_irq() when device_may_wakeup() is
+> true.
 
-> > ---
-> > v2:
-> > - Ignore a response whose done flag is already set (Sashiko
-> > review).
-> > - Shorten the commit message.
-> > v1:
-> > https://lore.kernel.org/linux-input/20261123092816.2200718-2-maoyixie.t=
-ju@gmail.com/
+What Linux does isn't really relevant to the binding.
+
+> 
+> The binding does not list the property, so a board that sets it fails
+> dtbs_check:
+> 
+>   sdm845-oneplus-fajita.dtb: synaptics-rmi4-i2c@20 (syna,rmi4-s3706b):
+>     Unevaluated properties are not allowed ('wakeup-source' was unexpected)
+> 
+> Allow it.
+
+Why is allowing the correct thing? That's what the commit message should 
+say. That boils down to the synaptics device is capable of waking up a 
+sleeping system by ??? (touch event or ...).
+
+> 
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
+> 
+> Signed-off-by: EMCP333 <emcp@enser.io>
+
+Need a name here.
+
+Rob

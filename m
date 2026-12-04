@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345977;
-	b=G0Eb931TdIIjTvrjwsdKO2ld9j2UmIq0IORWzelfU4CPqF3wv3QsBtjpDQHxHZ16YCpc
-	 EmtZiUmGga1ojJEq1Tx6x/VdlO6aqDu4EiycKXec94nL21W52FJViwlsaiZdcTJw6XUnH
-	 Ut673HEGsAv96xlQIYhKAhWEik4othphnErzm6zK1EJMaCiuRdx1IloKmZB3qZV7QznXN
-	 us4gtVnAExntlQALCi5qM/u4tMNqR51Mj4tWJS+IaGnHIoCZMt+4Yuq6vno0Ag6Oj54RX
-	 EGtXC8SI90yYWxmpZJ9WahzbLJgtgN6ZLgvYJKOTsw59DroHCEQc/zTtk1S/l+xg+tQ==
+	t=1796345978;
+	b=2E4ly2GN1jsgSRxd8FnasxNP26StmuO2/Q0yUOordXma7UVDj0sBfytRSWu345IvwLRj
+	 cnhel3SjrK6xP6pAdKAi4vQMnPuwgKOnMnTV16yrawWQulPTzhMa6+dQ8KbLZ+w3NMLlX
+	 i+sDaxevJU7Pea9j290/9Z9k1QrM0NOWXhyH/U6Bj2KmNL5Iy19kmF1X9PLnkaaucdm9D
+	 Qnji18wd/3BFQmgjg8g7FJdg8Uinrn5bXvxPvES8SXkWdHK3oYZla3e6eUKOGwZZ7I0v3
+	 unLlKzVh1jSDv2VJCqPIIdbL/2QoBgRu8lAD+bVFs/JX1IGnRJvQaQBvsEzjqHJA39A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796345978;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=y2UWU2vqOwVGExYfy6VRIK7YY80iQP9PozNbQSiq6c4=;
-	b=mgZaXLmeDraL7rrtc7gG1g2Hi/+opTZEtiSoJQODUZ9fhPonUwgaRf88Z20FBo9Ho0M6
-	 E/JJseOhUFjksPWZ9lJgjfIsKH78fl981nm2ghax2nqTDvKMVqSZKxoSwayESAo7NevYa
-	 K4ymEp6hkDNt8wXeQnLBK6c9iHlwr6RJVTbeephw6JHbyuTlGXbQ6L34VySgyz0Cd9gCg
-	 Oc3ww42GDNyIMxZUJ2XL3lUbZUDuVzqHf3izKIAvroEbTrztTJTTnT/d8uHXxARog2W0W
-	 3E6EIaKoclsPpvfftGBYssQMAce5gDEFDhnuHWGbOskfxg9cObIp8Hilbw/j6Y20BLw==
+	bh=kxSEf5q/wvrfsdTUykFkDGm7ei34NXGM1U8X2TkikD8=;
+	b=YIvnoGgdip/k5rXYd0qii7wOa4BXc3JzeF9SOSZMzvTDlpqh6zgFm4VoUlEKOvYNbrxE
+	 Ua3vo0qtbS3vUut292SpSB3GbiJRLd5uUl2C3MeSl2C3u6kIHqg+9HPZjZsDN5xOU91FY
+	 egBgkwbtv1AucvEHu55gSyWRuy5lQq8BbSg2Bn8HRjDgpu24u30pRFKYC2Gk6GGpdYxRY
+	 dTWJ9fubwtcz0gpCEYY2lQe9JmBf6oIuLY3LsIP5h0jBwvwPpksQUhHoVgxS2zOyRUD67
+	 xR7vrb40FO3+6TMP7SGcQI6BSK/ckC63JhZfQVFc9N59dAeoFoHUvX+Jk17MZbA906A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="A5/MtFCK";
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V+SNt5mn;
 	arc=none smtp.remote-ip=198.137.202.133
 Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A05606A335;
-	Fri,  4 Dec 2026 00:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A05606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D54606A680;
+	Fri,  4 Dec 2026 00:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D54606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A5/MtFCK
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V+SNt5mn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=y2UWU2vqOwVGExYfy6VRIK7YY80iQP9PozNbQSiq6c4=; b=A5/MtFCKny5JQ+QOtkcbXsWOEJ
-	1oQX+g6aa0IOxH4LvZqkSbYjk4HFUchK3Lu4P6e5KMyI/dZXCsx6y6k9quqtAoXvnir+o5cf7YJs1
-	JPU7/EjG9jopWVUwdEvwHULXkD0R4rPGNchRNK+xxtab3leiBSgmXdQ1lSkTd4EiT/hW0GnKpaRtb
-	hSVg1NM1xFfOOi++z7Af1pekQreMf2QvLMD66HORXoC1A+VBcRbewB2TYdJlBYdW7W5PHEIyC+cRt
-	aBqXX7bo7lORXb7OMy04MVbqGZVd28hXlhjkOMj8Tn+/1MVqn09OdFrtpM9kPl7IHXeanfVrvwRLz
-	ZIDxlnxg==;
+	bh=kxSEf5q/wvrfsdTUykFkDGm7ei34NXGM1U8X2TkikD8=; b=V+SNt5mnjkE+ybLMbM29YMs6m1
+	Y6b1Px/1eZVlVF925WvEi6uSw2HrOas/ut2fHlvK8iNlG356gBhDcR1N2e+TMMcEI9WzFa5E+bmP7
+	LBHrh01Dul1X/LClBD+Nr7I15/Bcv5cCBqMtJWFBeqg0ETfM1AfELAnsQgyWZ/qr34QN5jA+8upcq
+	RRcp6+YFDAWeczRgw9WO7VFTtS2ammW1g2v7ZOOmgKhkPKGT4EsE744c6JC3biu4BqAN1aGVi06V0
+	Pcy4fjAr/YDcGrzbEJGW9lcwcObXmBmkp3f24f7/AZsXRCm2qWBiZJ9t6Mz91WypbKVvuphcIfoAd
+	I+2iGASA==;
 Received: from [50.53.43.113] (helo=[192.168.254.34])
 	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZHeB-0000000GI3G-11wq;
-	Fri, 04 Dec 2026 00:59:35 +0000
-Message-ID: <e1067f41-ce75-4a33-94c8-018e8510ff76@infradead.org>
-Date: Thu, 3 Dec 2026 16:59:34 -0800
+	id 1xZHeD-0000000GI3G-1xnR;
+	Fri, 04 Dec 2026 00:59:37 +0000
+Message-ID: <613ae587-d842-46cf-a5d7-3ad4d91857f2@infradead.org>
+Date: Thu, 3 Dec 2026 16:59:37 -0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,8 +59,8 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] docs: python: abi_parser: Detect a symbol repeated
- on one file
+Subject: Re: [PATCH v2 2/3] docs: ABI: hid-lenovo-go: Point one entry at the
+ top-level attribute
 To: TAKANO Mitsuhiro <takano32@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
  linux-doc@vger.kernel.org
 Cc: Shuah Khan <skhan@linuxfoundation.org>,
@@ -71,33 +71,44 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>,
  Vadim Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20261125221758.2535044-1-takano32@gmail.com>
- <20261125221758.2535044-4-takano32@gmail.com>
+ <20261125221758.2535044-3-takano32@gmail.com>
 Content-Language: en-US
 From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261125221758.2535044-4-takano32@gmail.com>
+In-Reply-To: <20261125221758.2535044-3-takano32@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 11/25/26 2:17 PM, TAKANO Mitsuhiro wrote:
-> check_issues() warns when a symbol shows up on more than one file, but
-> it never looks at a symbol that two entries on the same file claim:
-> "if len(files) == 1: continue" skips that case.
+> The protocol_version entry at line 389 describes the internal MCU, but
+> its path carries a right_handle/ prefix, which is the group the
+> removable right controller lives in.  The entry at line 566 already
+> uses right_handle/protocol_version for that controller's own attribute,
+> so two entries claim the same file and abi_parser reports the symbol as
+> repeated.
 > 
-> The parser stores every entry under a key of its own, so a repeated
-> symbol on one file is visible as two entries with the same file.
-> Compare at that level and warn, and keep the cross-file case
-> informational, because two drivers may expose an attribute with the
-> same name for different devices, as sysfs-driver-hid-lenovo-go and
-> sysfs-driver-hid-lenovo-go-s do.
+> The internal MCU attribute is not under a group directory.
+> LEGO_DEVICE_ATTR_RO() takes its fourth argument as the prefix of the
+> _show() callback, not as a sysfs group name, and mcu_attr_group has no
+> .name:
 > 
-> Verification: get_abi.py --dir Documentation/ABI validate used to
-> print four warnings for the cross-file case and nothing for the
-> repeated one.  It now prints four informational messages for the
-> former and two warnings for the latter, at sysfs-driver-mlxreg-io
-> lines 348 and 744 and at sysfs-driver-hid-lenovo-go lines 389 and
-> 566.
+>   LEGO_DEVICE_ATTR_RO(version_protocol_mcu, "protocol_version",
+>                       USB_MCU, version);
+> 
+>   static struct attribute *mcu_attrs[] = {
+>           ...
+>           &dev_attr_version_product_mcu.attr,
+>           &dev_attr_version_protocol_mcu.attr,
+>           NULL,
+>   };
+> 
+>   static const struct attribute_group mcu_attr_group = {
+>           .attrs = mcu_attrs,
+>   };
+> 
+> So the attribute appears directly under the HID device, beside
+> product_version, and the path loses the prefix.
 > 
 > Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 
@@ -115,74 +126,22 @@ Thanks.
 > - The checker keeps its warning for an entry without a file, counts
 >   lines rather than occurrences, and drops an unused loop key.
 > 
->  tools/lib/python/abi/abi_parser.py | 48 ++++++++++++++++++++----------
->  1 file changed, 32 insertions(+), 16 deletions(-)
+>  Documentation/ABI/testing/sysfs-driver-hid-lenovo-go | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> diff --git a/tools/lib/python/abi/abi_parser.py b/tools/lib/python/abi/abi_parser.py
-> index d7bb20ef3acc..8b51659fb6ca 100644
-> --- a/tools/lib/python/abi/abi_parser.py
-> +++ b/tools/lib/python/abi/abi_parser.py
-> @@ -554,28 +554,44 @@ class AbiParser:
->      def check_issues(self):
->          """Warn about duplicated ABI entries."""
+> diff --git a/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go b/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
+> index c8221373ef76..6ba874913c1e 100644
+> --- a/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
+> +++ b/Documentation/ABI/testing/sysfs-driver-hid-lenovo-go
+> @@ -386,7 +386,7 @@ Description:	This displays the product version of the internal MCU.
 >  
-> -        for what, v in self.what_symbols.items():
-> -            files = v.get("file")
-> -            if not files:
-> +        # Two entries on the same file that claim the same symbol are a
-> +        # copy-and-paste mistake.  The parser gives every entry a key of its
-> +        # own, so such a pair shows up as two entries here.
-> +        per_file = {}
-> +        for v in self.data.values():
-> +            if v.get("type") == "File":
-> +                continue
-> +
-> +            file_ref = v.get("file")
-> +            if not file_ref:
->                  # Should never happen if the parser works properly
-> -                self.log.warning("%s doesn't have a file associated", what)
-> +                self.log.warning("%s doesn't have a file associated",
-> +                                 v.get("what"))
->                  continue
+>  		Applies to Lenovo Legion Go and Go 2 line of handheld devices.
 >  
-> -            if len(files) == 1:
-> +            fname = file_ref[0][0]
-> +            for what in v.get("what", []):
-> +                per_file.setdefault((fname, what), set()).add(v.get("line_no"))
-> +
-> +        for (fname, what), lines in sorted(per_file.items()):
-> +            if len(lines) < 2:
->                  continue
->  
-> -            f = []
-> -            for fname, lines in sorted(files.items()):
-> -                if not lines:
-> -                    f.append(f"{fname}")
-> -                elif len(lines) == 1:
-> -                    f.append(f"{fname}:{lines[0]}")
-> -                else:
-> -                    m = fname + "lines "
-> -                    m += ", ".join(str(x) for x in lines)
-> -                    f.append(m)
-> +            self.log.warning("%s is defined %d times at %s: lines %s",
-> +                             what, len(lines), fname,
-> +                             ", ".join(str(x) for x in sorted(lines)))
-> +
-> +        # The same symbol on more than one file is normal: two drivers may
-> +        # expose an attribute with the same name for different devices, as
-> +        # sysfs-driver-hid-lenovo-go and sysfs-driver-hid-lenovo-go-s do.
-> +        # Report it, but do not call it a problem.
-> +        for what, v in self.what_symbols.items():
-> +            files = v.get("file")
-> +            if not files or len(files) < 2:
-> +                continue
->  
-> -            self.log.warning("%s is defined %d times: %s", what, len(f), "; ".join(f))
-> +            self.log.info("%s is documented on %d files: %s", what,
-> +                          len(files), "; ".join(sorted(files)))
->  
->      def search_symbols(self, expr):
->          """ Searches for ABI symbols."""
+> -What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/right_handle/protocol_version
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/protocol_version
+>  Date:		April 2026
+>  Contact:	linux-input@vger.kernel.org
+>  Description:	This displays the protocol version of the internal MCU.
 
 -- 
 ~Randy

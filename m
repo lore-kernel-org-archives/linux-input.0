@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796422887;
-	b=2CqBu9fdcXiXZC+O75t+bNceOEREeqz6u/bSLDEl+XJvB/HSNNpbIDr8U18wHy3UaSd+
-	 0hGvUVIsxwBdxk9m2mDnn0JKlq4XwtXGQw1i0t4YWC+U+1cf+Zw8vqKtBZWe4JVO9zkfE
-	 7uB77P2yzBbDWY5wGkZHf/3z6MtwWORRj45bcoTlheYCwarwqi+thCrymb4DuRyP9NB+z
-	 4ET4pGezyxquMg99QARsqBH2o6OzK6vG8e3AwP4DxD54y9U4Jp6BVnZghdqrtLY61QC9z
-	 2aqlPaxiV9+JXVqxpSrXWro/98xaFKSSLZs82A2XFC8aaRTCcZCwWzbmDsF9v49CDqA==
+	t=1796422978;
+	b=T7zNcFK4JLUs8HHg1J/1a2CCK3zVOd1OttO4Zs09xzV/Z40kTlcRYJXH4WsAkDF/mWWY
+	 k7Bcj0O+CLdDCSUwCzO2UbwmzK9vKtGZouLgctL01gGntETvINVPULXHoMsNYUoJ8LuhN
+	 chiX9lN6y5oyrQ2WHU3F/cWlPLEtCCN3ZGkN59w285nYGFubQs8IapVxq3EM/Fv3r3Jad
+	 L4w53oCcsdd7w2eLRbCe36lQObTcAzbnYUvfeR9BkbMeQR9BGTJTfeBA+FcSqVU4Nm1ES
+	 B9p54VXx/yxaGqTDu7xGfRpqm+o2UIQLOr3V0nLTIeGtT+4JpKVsAelj3fRrFWiofYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796422887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422978;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=OuM6vWjoUBZkByqxDB/seDoqvSWXPtLPOJbkTu5AsC4=;
-	b=J85k4fclRhO3kDVqNidgUsDlzpUM3FnQxSOjipSRqJ0w4JCXtAioxx/DNN4x6f39P7rx
-	 Av/w6891BRjXbddnYWjk3Otm+nE76wCaUns1IZku5bl5Z5/5VecEe8u2voH+cbQLnWfZP
-	 bNLYe7j9UgjR4xkbDsBQE7+XwGB76g3glVNuUXUfFsfyzlW+HGAm3CTqYLmARZ72Qgvm+
-	 NZIrVco463nQr7QIV3HqcEPDKilMONIztESFP9cS/oNYFezxhA62MtleSXXrauu1a8Ve5
-	 VhUlJDUY5IQzMjN5fNiaagcBg0m3hMLMgk2vdQ+TrsnGZD4MwmwqMIILqsCS0wAaYpA==
+	bh=xr8oCNv713f/bFyhEVwnLLFIybuP0+ih2L2kxh+ymBk=;
+	b=lckxxieNLwD8KR43/LSu36FXX2sNPT1uB42OTFsVuinC99g6f6mwdyVmxHmLl4SYIuK5
+	 2JyjA1cc6iLvCgxhmkv41GXdsJnWJWLoWUiIs3rPS6zh27L1L63f7Z+iIe23HxEi8g/Ft
+	 2fxB3+zqDDFz71uTjVq9NWejtx78cLDOkb/XW4vaIROWSGfFrGuvsdiqAmDXKT7vg8U6a
+	 YN6ShR2a++yySbYGVIPE+Kb3a5tpyPVgrCx+irAKBUuSXU/gWcSya/LEaMuN4m/s/L+Fb
+	 XFP39Na1Yy0IQzL+7/Veq3gCKgUfh7EWbc8Sapfxhrns63Wtp7Ljd0RrPmnFyt4cHYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctbjdycl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdEdN49z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32250606A688;
-	Fri,  4 Dec 2026 22:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3779606A334;
+	Fri,  4 Dec 2026 22:22:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctbjdycl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A5051F0093B;
-	Fri,  4 Dec 2026 22:21:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdEdN49z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 000D61F00A07;
+	Fri,  4 Dec 2026 22:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422886;
-	bh=OuM6vWjoUBZkByqxDB/seDoqvSWXPtLPOJbkTu5AsC4=;
+	s=k20260515; t=1796422978;
+	bh=xr8oCNv713f/bFyhEVwnLLFIybuP0+ih2L2kxh+ymBk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ctbjdycl5VFbjSzUK+tTf8SCeD7lj3rewgZDq+XZEiFlmXkN4u4H6Qeb6Dkx9dCf6
-	 MCkFtX9N//hytZnFvvv3rGHZunLCDSNYiJQV+kfWfUzY3LWnOq6gZ4qpc4m/vKy4fg
-	 5tU6hNxvDd4zVKJYPS8P97fPmn6LiVb17NZkw/NJHPFJdFRQKMC/2bVV+HTgF91VF2
-	 rBKhQN5/ybrAkc6p07noIqYvnb8ZU1zIp5Q5YbrfOw16yUIFb4N8dbErwcbOliG/zs
-	 tz9XZErCNiP9aLKMpv+y4dlXYygL/gLTDsN8Q4MMRADkfPEcDtSZJQ55vH+iNiEjp1
-	 ROYQQbgkXhEJA==
-Message-ID: <sashiko-outbox-250747@kernel.org>
+	b=WdEdN49zdXfWQB4ZHNGZn2yOn4pdYnhjip76CCoofq/sFJiSTMBIHvYACsknmOfPZ
+	 ZngsfIvTfFwIgqHTtL9zOnC958WfS98p3JWhkR4TkF7UoT1kqGHo9B9bZ8trR7dpfP
+	 BjFVcXOoVssyDzHHud8lWdQ5w6Y/Z8hL2/myPUqCgY3GE+r5+MJHnl3IwyrMWl1/kI
+	 p5GJ5fBgmhE8077jodke4KNf5thFilnd7/XJM8Cm8lWXhWtSLb2qbGcHK0QcdF1Lpy
+	 Ee+vjdAb1vOYmDd/fLJm6GZWXPyctodyT7ewf+xzy752ECYwutrd2UaCpb/EGBdaAg
+	 5VORUVQTtdAHA==
+Message-ID: <sashiko-outbox-250749@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/5] arm64: dts: qcom: sdm845-google: Group touchscreen
- pins, add mode-switch pin
+Subject: Re: [PATCH 5/5] arm64: dts: qcom: sdm845-google-crosshatch: Add
+ touchscreen support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
+In-Reply-To: <20261204-crosshatch_touchscreen-v1-5-9f76ff10eab1@runbox.com>
 References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
- <20261204-crosshatch_touchscreen-v1-4-9f76ff10eab1@runbox.com>
+ <20261204-crosshatch_touchscreen-v1-5-9f76ff10eab1@runbox.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 22:21:26 +0000
+Date: Fri, 04 Dec 2026 22:22:57 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,41 +61,87 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: commit message omits adding st,stmfts5
-  touchscreen on blueline
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] arm64: dts: qcom: crosshatch accidentally deletes mdss disabled
+  override
+- [Medium] Input: s6sy761: s6sy761_power_on() leaves reset GPIO
+  deasserted on error
 --
 
-commit d14c0ae894c19e8982350b2d1047223567d0ff49
+commit 64cc994b433a5ec33a076729ba6ce3a2c5dbc02b
 Author: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-> arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch =
-pin
->
-> Pixel 3 and Pixel 3 XL use different touchscreen controllers on the same
-> pins: reset on gpio99, interrupt on gpio125, and the AP/SLPI I2C bus
-> switch on gpio136. Move the reset and interrupt pin configuration into a
-> single touchscreen-default-state, add the switch pin to it, and use the
-> grouped state on blueline.
->
-> Suggested-by: David Heidelberg <david@ixit.cz>
-> Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
+arm64: dts: qcom: sdm845-google-crosshatch: Add touchscreen support
+
+This commit adds the Samsung s6sy761 touchscreen node on i2c2 for the Google
+Pixel 3 XL (crosshatch) and removes the disabled override for mdss.
+
+> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts b/arch=
+/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+> index 2a81ca1d00b1b..7550a0b1041dd 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+> @@ -26,9 +26,26 @@ &framebuffer0 {
+>  	stride =3D <(1440 * 4)>;
+>  };
+> =20
+> -&mdss {
+> -	/* Disable for now so simple-framebuffer continues working */
+> -	status =3D "disabled";
+
+[Severity: High]
+Was removing the &mdss disabled override accidental?
+
+sdm845-google-common.dtsi enables &mdss, while &dispcc remains disabled in
+this file.  Because &mdss depends on &dispcc for its power domain and
+clocks, msm-mdss repeatedly defers and fails probe at boot, delaying
+sync_state() on mmss_noc, mem_noc, apps_smmu, and rpmhpd.
+
+> +&i2c2 {
+> +	clock-frequency =3D <400000>;
+> +
+> +	status =3D "okay";
+> +
+> +	touchscreen@48 {
+> +		compatible =3D "samsung,s6sy761";
+> +		reg =3D <0x48>;
+> +
+> +		interrupts-extended =3D <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
+> +
+> +		pinctrl-0 =3D <&touchscreen_default>;
+> +		pinctrl-names =3D "default";
+> +
+> +		reset-gpios =3D <&tlmm 99 GPIO_ACTIVE_LOW>;
 
 [Severity: Medium]
-Should the commit message mention that this patch adds and enables the
-st,stmfts5 touchscreen@49 node on blueline, or should that enablement be
-split into a separate commit?
+Does s6sy761_power_on() leave reset_gpio deasserted on error now that
+reset-gpios is wired up here?
 
-Before this change, &i2c2 in sdm845-google-blueline.dts only had a
-placeholder comment and no touchscreen node.  Saying "use the grouped
-state on blueline" reads as updating an existing node's pinctrl state,
-whereas the diff adds the full touchscreen device.
+In drivers/input/touchscreen/s6sy761.c (added in commit "Input: s6sy761 -
+Add optional reset GPIO support"), s6sy761_power_on() deasserts reset_gpio
+before the I2C boot checks, but err_disable_regulators does not re-assert
+it:
 
-Bundling hardware enablement into a pinctrl reorganization commit can
-mislead reviewers and complicate bisection if touchscreen probing or
-&i2c2 regresses on blueline.
+drivers/input/touchscreen/s6sy761.c:s6sy761_power_on() {
+    ...
+	/* release the optional reset line, then wait for the boot */
+	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
+    ...
+err_disable_regulators:
+	regulator_bulk_disable(ARRAY_SIZE(sdata->regulators),
+			       sdata->regulators);
+	return ret;
+}
+
+Because sdata->powered_up remains false when s6sy761_power_on() fails,
+s6sy761_power_off() returns early too.  On an I2C failure during probe or
+resume, the active-low reset line stays driven high while the supplies are
+off, risking back-powering the controller.
+
+Should err_disable_regulators assert sdata->reset_gpio before calling
+regulator_bulk_disable()?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-crosshatch=
-_touchscreen-v1-0-9f76ff10eab1@runbox.com?part=3D4
+_touchscreen-v1-0-9f76ff10eab1@runbox.com?part=3D5

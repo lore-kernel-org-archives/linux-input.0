@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354017;
-	b=WTbJpJFwrKulbaQr8k2ZGXUmwiLeRlAQ3eQCG8OIQ8PRJ2iIpbtXOI89VzVM7uAjxDPO
-	 jHJMp3CaYhkvP1zzRGLvaBHGilHBtqDa/qemnEhshjpwFke9+UKpJJRg8ljWXjkDULgTI
-	 bavV9VCVfu55MM5cBzeTEr8FIfmvVbmklhYHRZsR9DXP1rYkMQWLIDa8W9i11BMWV/0lq
-	 TS2TadTFEOx1R59+WmuC28mQmyPmJcpZsMaiFwrSvFivyvJjU3ynilxNJHhCEHQSTXhf5
-	 5ZaTMsyKeVIMGWwEaNwNirwWCUr0KXe44+Mc5K4S0OwRT9pilO9e0LHWQWbrcQ3fcWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354017;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/v2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=;
-	b=bbCPzkVwCcCyCNxGG/O3QIphBcCrWLzaKuU2wMf/gm356U5fHp5oPGy1ZAIF8xdUBBux
-	 m4bFd63cmhCiP9v4AMBatJXUktjfoEvnEhVcVLYP/pfLheAeHvansMqcqcr3aMMdHo+dR
-	 gs5HYY7pztM9NlvbjmiMjIqrX4u3sXRGaBU/xBMbWi+0G1iXmuDvN+bw7LNBj40RH/7yu
-	 u/DyAfNTq57e5YozXQ5UkyxG9OYsiF0UXsDEC56k6FZVhr/NUwic5JFEBh4RnI05/Y8q/
-	 4p83c3h4K6HfuFCQM5NEkrDq+Lz4RuJjUciheM2nE4WlVL/bsoLOgyWe9ybr6b0WD/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796361115;
+	b=aEt98yIbX3sCqJLeST9piQsAL/JzEUu8jJjcTQjCf2Gz1rFO4/BewP/knq19325OluAs
+	 9Y/2Cv1vJ8q8h5gRFv8KQ5YR7ZD29FIysrSw+WHeyy5cmWE7fQMhNuhReHGA8MS329UCj
+	 pO92XfDa23nUV+5kl2e6mSS+ZtETMg7KMSLUiJSOoFDbLo1nDGJdTYb+oO7j7SFaUeCtt
+	 RI3H4tZ6Y8urKEp3QCbbPrViF6MbUqvyLk2dluZT0iA3TxBuaSp1q1k2h7n7tv1pJONsL
+	 m368PlJnCW/vSJ5dejX4wkbmp1kw2q5gdmvOdUPz2awSypOCh5873lgpJs+Ojw17Ejg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796361115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=yILdyYF+A59IdbA2Oz+Xuz9bAbBQBKWV3VBHzDIfoio=;
+	b=MTEqU6uK1H6n9aLmVt7zhX6n9lGKBc5sJ8lx+L8371l4NJzxfxw9kFzI5jDymQq6aiam
+	 PY/VtpVuOqsGv8HvgNuK7nRw0fOAtOIF6vR4EVUNBCU0YJOR5XGa0FemDA79CV3/0VULE
+	 us0X5TsktWaNPxkGW9CZA3Y3qO1xgJ57L5zUL6oBWTYjTrV9YTNoJWw89SKcWazQH1QJe
+	 dlixa1yJec2nOXYXSU+8CDYK9a/sK+IVvhY7c/1adO1A31PWWMdmMiEsuSgTbSJ7OoPR/
+	 L8pmlPc+0FBtT00PDchQQHj0+VO4kwNDFGUo5BJO7SK7EVMjZsRB46x+OPI8p55XZvQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RtS2xm0D;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE36606A32C;
-	Fri,  4 Dec 2026 03:13:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE36606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0969E606A322
+	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 05:11:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0969E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/v
-	2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=; b=kgDoKiX0uxtDDK2Vf2
-	xFov7fjTAOA/eUUhK98RUEXeAA55PhZx7bUooeGV5uuSwWR2+eYumkYxVl0FBj97
-	b2j5EzCxvJd3QAbxb2EPTnkmKIXrPf2nvZ3Pe4G8qp3cXqR5P61Wc3sFQblNSSOL
-	x2GgiwzkIi6dAH/FQzLmoogvo=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+LbLxJrwbC_NA--.19642S2;
-	Fri, 04 Dec 2026 11:13:32 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] Input: cyapa - serialize firmware update and input unregister
-Date: Fri,  4 Dec 2026 11:13:31 +0800
-Message-ID: <20261204031331.1758678-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RtS2xm0D
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f12565so398188c88.1
+        for <linux-input@vger.kernel.org>; Thu, 03 Dec 2026 21:11:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796361114; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Porv/g8vwIPJk488U2Ww9XqSKlXU5+A30AL2rpT3Lxp2E+hwmXGyDKSNkvOnVr3Szv
+         Q3tMuZwdcsiIFcAz5iZwy4lsaz7PgGDdc7xcTodyy+FWiQagXWqlDKbzwokuytIksBln
+         o37DOylRBXdMg5milh5UqHyckEd7MVYQz514BBOp0CW57wOt4mJpe3M9dtlf4FtUQp5Z
+         PZa6jsmZ+UmDCxs3omc2yAr+fmU64OE4sicQ5AVbwc7+ht1lvRzWpW9F2gz6Yg6zgArs
+         0xkvSia+uq/kWKEo54+vP85l53kClDYo0rg9SzFWRbM366MhXuYNYzGsW2YLW8Zdsgw1
+         uAGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yILdyYF+A59IdbA2Oz+Xuz9bAbBQBKWV3VBHzDIfoio=;
+        fh=YBcehSSY7yx80850h0oC2gTKJH00a3ZvcfGC2mseCV0=;
+        b=rBKLNNLe9BCCX2xIbsGgaIY1qvATY3IzDv9g2MY0sHiKgTuY0k9Xem7FOoG/Xf9/4Y
+         O+VN0Q+ZDnzGNrK+Ov/QXxaxZhXzPZh/b8hOBst/H29Su8nrySt7qbgut8NxvqhIfKR8
+         t9raQCPVksFpKNjTyzF5SAfefxT6rkHsPxDknxv6rhmWW4EjN1vVPDYAd8d4ttyYvdhW
+         N7dPfrAVLa61I7DfE3ytrSTTYcjFiUNjrBaesJdfOAazGOia2KePBvQ6+7sIQdhk1yA3
+         CSrg4pDYi+lFtQPeNCQB9oAee4suJtyOGSFHiM9W3yznvWleX0w5pgJpEckFyx4/8PsZ
+         nQGg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796361114; x=1796965914; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yILdyYF+A59IdbA2Oz+Xuz9bAbBQBKWV3VBHzDIfoio=;
+        b=RtS2xm0DBLcU2kTeHIEiSbJRDlto070axJiMgGCWogSSiL4WjqAVY/C0N63z4uH2di
+         0zasrhLWQ0KWY6uabZ/WwnIDLXSKtv2O51dSOBJ2EHIFmqlG4zWsKqN4KnDjMY6BtD1j
+         LKuk0TercUisZtjHQWLz3+FeE+Thw0wX1YI15B+sQ8HlUBiBVO6hJuVzONQY3BWDBz9G
+         94VmrkRX7AQzrr8DUhdC42GwAX0ArjLha1PfrMTLjaC8W1M60pWDqk4YHXV6RifxppYy
+         XaEN4XaAdoVNBwArJvlDeIX/bHBTdj12pdydKo0vDMeEtKuV6h9HMXFPLYJdXyF90fQK
+         FjRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796361114; x=1796965914;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yILdyYF+A59IdbA2Oz+Xuz9bAbBQBKWV3VBHzDIfoio=;
+        b=TWjqbAwH8+ude8pvRVwjzKqHJKu9rRxjKFlTJZA5qAsdRP8aAl4tiz8R54h3mt37td
+         VkQ2zZ5EDLKhjXzWon2p0T5w4zx8vrVBYTreVmtGulEHK+wKB/McltpYvHvZC3QCHe+6
+         CAjwGC0EFEJ6G6gKBk3RBlctsf0QFV6WFrUrhJBgZ9WEv995ui7aCAiuHsBrCOcz59rS
+         xYolsRy8eIfInYzxlwvCsxNizq63a0+vTJElxd70TYZjyNvEN9HgR6cRpuZtub7CQ9KO
+         L/4nYGBcbpa+8Q69go6HMX7NA/53OHfFIOk0k+C3QAzKeRlArItSe4/BYSCxxuZ2cNno
+         5b3g==
+X-Forwarded-Encrypted: i=1; AL+hErFQaZg0tx4x8nEZAoAXfiwSF6L0odOMf5kQPXDlLv5YxcQye0PQSZ5JXxrMI42kNhVER6ykdkhVCmHHiA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZLwYF/Nf90FabULQK036S71UbTo3T+YQJ3d/m5r0nFq26vTmh
+	BpMugo1BMXwLREIBLq44gwrqbArwC+Ey18J4SfjN0HAz4i5lAHd+1nELo87wsp/7EnfJ/2AkLmm
+	DJhiEV6WKbIFVfTAa3sR+FpSNeDjyPNE=
+X-Gm-Gg: AZFdTZdHGrdo+AO/PG8koqHh90Ecn+t3eGfAoj+lyIMiAZbez4CQW7idComSTY0OPr/
+	nXDe6V7ZYHYrasN8yPD8/Ctttu6D4glRmKM26wN9h3RWxz0IDdPvyzdI6ZDX/zmb0ll+whIJTUB
+	Xi/yFhAQP1dQA8G95Hdf28rJgUDjagYBRVb/BtLa+qmDQJ5JT8ieU8h+WX3JfnkLtDayM9IOrKJ
+	qyKOg+JhEF++0FGSxoMT+kjT8nHn+JhpgwjBSHdZWqAtPwgrFTrLkMAkGBmKnk1Xu/0USungmzq
+	4nd77CHjG1Si22OPJCN7ppEtYC6KdR2Z9KVpfKEJT+ne4ToOzdpvu5ok62I5eKjVUTDyODRu7jd
+	0Vw0vFPCIQZ/6xYzANxzcauyUWagW3+q6KDOmdg==
+X-Received: by 2002:a05:7022:f905:b0:184:992:c9ec with SMTP id
+ a92af1059eb24-1b5d726bf91mr947571c88.38.1796361113934; Thu, 03 Dec 2026
+ 21:11:53 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,88 +104,81 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H+LbLxJrwbC_NA--.19642S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw17KFy5Cw1UZF4xZF48tFb_yoW5WFy3pr
-	W5Wayjkr17t3y0q3sFyr4UZFWxKwn7KayYkrWkJ3WxAF45tryF9r98Ja4xCFyUJr98Cr4j
-	qF4kC3y5ua1UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RxismsSL9yZLgAA3c
+References: <20261017013956.2440130-1-derekjohn.clark@gmail.com> <q0185s0r-7nnn-88s1-3362-850r670n8n7s@xreary.bet>
+In-Reply-To: <q0185s0r-7nnn-88s1-3362-850r670n8n7s@xreary.bet>
+From: Derek John Clark <derekjohn.clark@gmail.com>
+Date: Thu, 3 Dec 2026 21:11:42 -0800
+X-Gm-Features: Aa3M54rNiaJFogupCmhCBwQOLzyiexIMbeqeelGqjhWQfHmF_Zu5Wv1BuywtZQc
+Message-ID: <CAFqHKT=h6P0i3ihoW=ca62UPhQYZd4aURufNS=FVUwB16giEkg@mail.gmail.com>
+Subject: Re: [PATCH v2 00/11] HID: hid-lenovo-go-s: Fix various bugs
+To: Jiri Kosina <jikos@kernel.org>
+Cc: Benjamin Tissoires <bentiss@kernel.org>, 
+	"Pierre-Loup A . Griffais" <pgriffais@valvesoftware.com>, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kernel@lists.opengamingcollective.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-cyapa_update_fw_store() checks, unregisters, and clears cyapa->input
-before acquiring state_sync_lock. Because kernfs only serializes writes
-per open file handle, two concurrent writes to update_fw on separate file
-descriptors can both observe a non-NULL cyapa->input and call
-input_unregister_device() twice on the same input_dev.
+On Tue, Dec 1, 2026 at 3:54=E2=80=AFAM Jiri Kosina <jikos@kernel.org> wrote=
+:
+>
+> On Fri, 16 Oct 2026, Derek J. Clark wrote:
+>
+> > This series fixes various bugs in the hid-lenovo-go-s driver
+> >
+> > Patch 1 fixes a dropped error on return from mcu_property_out().
+> >
+> > Patch 2 creates a mechanism to ignore stale responses if they timed out
+> > in the previous command.
+> >
+> > Patch 3 fixes a deadlock if the device is removed while cfg_setup() is
+> > running.
+> >
+> > Patch 4 adds missing pm_ptr to the reset_resume function pointer.
+> >
+> > Patch 5 adds a kobject_uevent notify during reset-resume to ensure the
+> > os_mode return is caught by udev.
+> >
+> > Patch 6 adds a suspend callback to cancel delayed work and re-queue the
+> > cfg_setup if the device was suspended prior to or during the work.
+> >
+> > Patch 7 moves attribute init to the end of cfg_setup, ensuring the
+> > attributes can only be used once the MCU is ready.
+> >
+> > Patch 8 reorganizes hid_gos_cfg and renames it to gos_cfg_drvdata in
+> > preparation for later fixes.
+> >
+> > Patch 9 moves the static led_classdev to become a member of the drvdata
+> > struct.
+> >
+> > Patch 10 moves drvdata from a static global to a device allocated
+> > struct.
+> >
+> > Patch 11 stops and closes the HID device when probe fails.
+>
+> Some of the patches don't apply cleanly any more (sorry for the delay),
+> could you please base it on for-7.5/lenovo branch and resubmit?
+>
+> Also, it seems like some of the patches we'd like to have still in 7.4,
+> but not all of them.
+> If you could separate this into two sets, one for 7.4 and one that could
+> wait go in 7.5, that'd be appreciated.
+>
+> Thanks, and apologies again for the delay,
+>
 
-Calling input_unregister_device() while holding state_sync_lock would
-deadlock against cyapa_close() and invert lock ordering with
-input->mutex. Add a dedicated update_fw_lock mutex to serialize
-cyapa_update_fw_store() around unregistering cyapa->input and the
-subsequent state_sync_lock-protected firmware update and reinitialization.
+Hi Jiri,
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+It doesn't apply because v1 was already pushed to Linus' tree for 7.4.
+What I'll do is post a new series that contains the delta between v1
+and v2, plus feedback from Sashiko on v2 rolled in. That whole series
+will go towards 7.5 and I'll CC stable for the fixes so they land ASAP
+after they get pulled in. LMK of you'd rather go in a different
+direction with it.
 
-Fixes: c806b0b84d20 ("Input: cyapa - add sysfs interfaces support in the cyapa driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/input/mouse/cyapa.h | 2 ++
- drivers/input/mouse/cyapa.c | 7 +++++++
- 2 files changed, 9 insertions(+)
+Thanks,
+Derek
 
-diff --git a/drivers/input/mouse/cyapa.h b/drivers/input/mouse/cyapa.h
-index ce951fe4516a..7e2b0712bb98 100644
---- a/drivers/input/mouse/cyapa.h
-+++ b/drivers/input/mouse/cyapa.h
-@@ -377,6 +377,8 @@ struct cyapa {
- 	 * to sync and wait other interface and detecting are done or ready.
- 	 */
- 	struct mutex state_sync_lock;
-+	/* Serializes firmware update and input_unregister_device() */
-+	struct mutex update_fw_lock;
- 
- 	const struct cyapa_dev_ops *ops;
- 
-diff --git a/drivers/input/mouse/cyapa.c b/drivers/input/mouse/cyapa.c
-index c086d28f1412..24b4bcd33837 100644
---- a/drivers/input/mouse/cyapa.c
-+++ b/drivers/input/mouse/cyapa.c
-@@ -592,6 +592,7 @@ static int cyapa_initialize(struct cyapa *cyapa)
- 	cyapa->state = CYAPA_STATE_NO_DEVICE;
- 	cyapa->gen = CYAPA_GEN_UNKNOWN;
- 	mutex_init(&cyapa->state_sync_lock);
-+	mutex_init(&cyapa->update_fw_lock);
- 
- 	/*
- 	 * Set to hard code default, they will be updated with trackpad set
-@@ -1087,6 +1088,10 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 	else
- 		fw_name[count] = '\0';
- 
-+	error = mutex_lock_interruptible(&cyapa->update_fw_lock);
-+	if (error)
-+		return error;
-+
- 	if (cyapa->input) {
- 		/*
- 		 * Force the input device to be registered after the firmware
-@@ -1104,6 +1109,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 		 * previous state just as it entered fw update entrance.
- 		 */
- 		cyapa_reinitialize(cyapa);
-+		mutex_unlock(&cyapa->update_fw_lock);
- 		return error;
- 	}
- 
-@@ -1124,6 +1130,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
- 	}
- 
- 	mutex_unlock(&cyapa->state_sync_lock);
-+	mutex_unlock(&cyapa->update_fw_lock);
- 
- 	return error ? error : count;
- }
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
-
+> --
+> Jiri Kosina
+> SUSE Labs
+>

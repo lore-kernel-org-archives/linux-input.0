@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343532;
-	b=4IdYrjVL13wQm7+Tb/C8FcwBKnyzMEuUw37rdAne0QofwV2Fr7VmU0AzFjYSkGqbYxHX
-	 dJ3LI0EbIkwcY+9OSaBSJXsjGkBY5BwOHyFAyfW0DtlmrXCkHkVWutDQEKoBSwR9Aak3f
-	 qTuK59+vZ4jaXFY/EEFVy15fEKiQfTJoVdSELtLHnKXTb0roEXmkCwBHHmtB99YxZ3FPl
-	 FVofv6Q/DUSUwjLvIQLop/34tZA1yXg4gBh0ECXntGJr9yyXLMBsujIcaMDeKBsAlobYW
-	 wNzV5+98Px9LF7WG91jkPxK0eNxe6/pgOAw7k6sB0BKbbXGWZogxXVHscgDZq0YM4BA==
+	t=1796344330;
+	b=c1jAI+/tumefqWAVpYFPeoYHGvkjWVpjK/GlSFgINGQD+A8Y8D+gocUKvgkL/kDAuVlB
+	 3SaFNtoMlOfnu0BAB87mFE6apE5iGpxmjDlZlpcSia70i/BqFdY59Z3P0HlASb92zmiMc
+	 hwWcO7Gcy9+6LBi6CxcBqpG9d7DqhwFgIksF4oTwTL3/qmBU/Cs+Z4QfgcbXpVpDCfXHp
+	 5t65DKg1tsXxywPuEERiNujN5sh2hjP/jP8bDPo01yonTlkjSbCeWC2dGCmSflqU/fhGx
+	 i/1DuQo9He6DDybvL53NH57ll744pLN+9obwlLzhS0ev0Vu1ZyionOWAJ/ThabKikWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343532;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0XzMe0UdOP60nNziUF3lncUC5iHy5O0gydFgyd8WRJI=;
-	b=1F7V4KRCN6Ia1FyMslI0BRfgm6Ah7HT3ze7mf3uFb9h1pVPVAzWrlk0SCcaP5d6Mkjot
-	 p4ZGwJHfebDnyso2SzAJQZmkK/1rJ7HZijJprcU57jea8yYOnHUejDew5ugZjBKSX9H2J
-	 rRzJnLUBLFmzRn69k22IA+xLpmtII6Rg47CG36Ltnz3+To5dLoFn5sHQl1PKg61gI1f12
-	 PuUZfgTlK2q47Mtpb4EnfQxi2hEs+OqTby/WT0ZCdBK6Ljq6i+x2Fc6te/mQHW3yLF//8
-	 2379vQAtB8TIGW5h6d5+V7W2B2HhSK6cUDOgYnlh1calzTBnIGbJ3oYRwwKi4S4blag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344330;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=uDABr6dUtZ/ov+l4LKhmpIOZBayPVxPAxpkCUprOqFU=;
+	b=VcerwghnkW7DB8tbWqFnMsNrr/vsirFohtkB9nCC+N0idFwTarMUunIS84NaUtIbjnks
+	 gIHEhC3AaC4d6u8ZzPU/kGJX0Xwdn1PH/RY5uFsGipNeezW1HVdrnXyYyUKYVEAjvCEVZ
+	 +OqEfC924bn8AfUoazVk/zTEnVEjVPk9fR2s7YUHup559Yenle1X/pvKtfoM9PtHK5/kl
+	 5TFqItLnKe699XOOz9LpifX+a+VXfbi7eiYKaKmCK/jt4io3Y9ecB+LlqBLvEFTFSQ8vr
+	 Npl/2PTWN9Gd46P5kXUXYo1v3PIkbGA4y0Morgx05Y5tkJ/eCVmfeRnr7cjpbIZXCfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mOBaxEwM;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IE8pe+Rj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48484606A33F
-	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 00:18:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48484606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6365606A32C;
+	Fri,  4 Dec 2026 00:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mOBaxEwM
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3866a784546so484457eec.0
-        for <linux-input@vger.kernel.org>; Thu, 03 Dec 2026 16:18:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796343531; x=1796948331; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0XzMe0UdOP60nNziUF3lncUC5iHy5O0gydFgyd8WRJI=;
-        b=mOBaxEwMjK7G0Wh9WglqfIo/7BM1hf+3Tx06v8rV5AIHHXsUWeHuu+W7zVeUze4xy/
-         l7sWvsH6J8Ej+30Ebsyu+lK2Cze8I8gfc+fRn+LKOQYxJe/a7dS0rQFW3eOUeOUSTsvh
-         9RFajpDqXT+AxSexRbPbbIvg1Y6nzISnKYEz446ls2b0nk+0PAgGWAmfH3AHnUd7p9cK
-         ed4RB1zgOHlaWwYfWux2Xupxpt3xQVHE1k+BW8XSL4/kEng0vjM8u01vwXAcA6W641i/
-         qx1acQRe0GkguNYraLZ7THasIIOo5BiCmS3fIU3NvOWvocbiFsh4ZiWAoIx7a5WjyEoG
-         H57A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796343531; x=1796948331;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0XzMe0UdOP60nNziUF3lncUC5iHy5O0gydFgyd8WRJI=;
-        b=Q5ahMZ1EBDCPJhnRZB76KwgcoK5D57znEyc5XhJvYjw2jTyVsj5CBb3s2iAkv9L/Kz
-         mXtZbr86Ah7pSIBkHnZGt7m6TmjT9yEvBVW2iZVZgJhrlg3aIsHwaLCH4BLu4lMeZ55f
-         Evk1afvP67jrRUyYmW43R6BI31gW0vadilqMEnBhOEHZecHdsCCXPJtR1uU87JJ1NzXS
-         LRr/oOmjz+uDivGmoGM9UwI5WfFmhpof13TGZ/B2QouqIjSLcqVHo7MP8TuRMMwoMfVy
-         seY8Gocm2PSTWI5O01t0LD5KWS9amoQObs26bE5sTkIcRdZD95kYG9CzEZOfjEp3/qp2
-         x+Rg==
-X-Gm-Message-State: APuU4Z/KppfftLukADxRYW2mQEIiQuJk5BUYPJyMYL43ecrlo8VYEHqE
-	QRF4lhjrqqUsNDpas3J5J4yxOJqirUmXkIwf2LZW0ZZ9OGl5gfMnRwqO
-X-Gm-Gg: AZFdTZfgQ87/DW5r94qzWNUMYEMD2RkqzMdNEOEfAYgVjPRc7C7UfV1zL22GhOxjdMH
-	nQj0rEz4kzQR4Br0fhyEL7VUBIfQX51XuayvGReRumN2O7kelEAyV98tDxYJ7ipU8s1r1hvb28d
-	TH9EGQ2FpxWrvPYgQDcZM9CWfg1KElpThx5gNs246Ijxv6N3ckfQppsLIW1VbHiKw5b0Zmc3D8m
-	7hw2iitYmKiWQff65ol5lAyTpGvL7PXi45YD8wSR/IR8GBi+0zK3HADFZwx9j6GyZaAtQJp05yd
-	8CfhZVKt/4M7YsCvFCP8WvJG77lnxJnUME284v7ZG7Kw7EyXb7nc9CI1cZqgIIJYldm4+gZt7x6
-	hCyGo0g0uvoHAmDJfyrcUR5VsoUWL6oo3gN2udc+JRuvaxAyqK1qHYfsfDZeC/yup+ytoooFxJT
-	NviPnfN2yORh5t6nztAGo345H3D4IzDaLrZ62uD+Om7YEJLiTaQ4OEok0QXrf25RP5PuDxD4jY8
-	+w82zC4oZvGMCsqPigQJsyfnpiKDopyE8T0Ud8skm9YiAPSTXToDTBDqzdyaHMdTzA+aG9EpyS8
-	in8bNPJKJB7wRF9/1LrLES3Mxxkz+LQO4kNrMSananqe2BvxHU/h/ktpPoqTueDQM7QUmhJCdo0
-	uZxlT2cwVgVC2NoRKLJY39yhkpc7ylA==
-X-Received: by 2002:a05:7300:4f24:b0:386:240c:19dd with SMTP id 5a478bee46e88-387520b0356mr396256eec.9.1796343531243;
-        Thu, 03 Dec 2026 16:18:51 -0800 (PST)
-Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm1130836eec.12.2026.12.03.16.18.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:18:50 -0800 (PST)
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
-	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH 2/8] HID: hid-msi: Move the ROM commit to an explicit apply attribute
-Date: Thu,  3 Dec 2026 16:18:40 -0800
-Message-ID: <20261204001846.3801336-3-derekjohn.clark@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261204001846.3801336-1-derekjohn.clark@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IE8pe+Rj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8A71F000C2;
+	Fri,  4 Dec 2026 00:32:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796344330;
+	bh=uDABr6dUtZ/ov+l4LKhmpIOZBayPVxPAxpkCUprOqFU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IE8pe+RjarWin2mkuOdSM7HpF0guBHCK26Hvc1ek+eaLj96s8eJ3jQtz9MwshvIJA
+	 MRQHl1H0BsTyA2MSqXKjkbrmCXODO+LOPeL610BO/urHDMmlY0r5B2XtXeSqVkhfxc
+	 Z3gKUbiA+P5GhWj/WFylT3/m0cH0CvySJ3i6hetrL9SNVwaenVSSiUKj2cz7KCqGGI
+	 TCwXA5l4maSdKdgskZ74h3EQ6X9u/zk5+2jLXLZltnM7x+PzL7B01CX+UylwKJSl8Z
+	 snAI0Sw5jVxePv0uRqp+Qr0PZmwuv99XKuVtEKuTXoZvC9iPnweEv1HTEqQ0gZy7n+
+	 swudRcQncwp2Q==
+Message-ID: <sashiko-outbox-248830@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6/8] HID: hid-msi: Defer RGB updates while the MCU is
+ suspended
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261204001846.3801336-7-derekjohn.clark@gmail.com>
 References: <20261204001846.3801336-1-derekjohn.clark@gmail.com>
+ <20261204001846.3801336-7-derekjohn.clark@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 00:32:10 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -102,167 +60,185 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Four write paths end with SYNC_TO_ROM, the command that copies the MCU
-working copy to its internal flash. They are the M-key store behind
-button_m1 and button_m2, rumble_intensity_left/right and the RGB state
-write behind effect, speed and enabled.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] HID: hid-msi: unconditional rgb_dirty clear in
+  claw_write_rgb_state()
+- [Medium] HID: hid-msi: TOCTOU race in cfg_setup_fn() overwrites
+  concurrent RGB updates
+- [Medium] HID: hid-msi: apply_store() commits stale MCU RAM while
+  rgb_dirty is pending
+--
 
-Changes to settings without SYNC_TO_ROM survive until the MCU is power
-cycled, so a write on every change adds unnecessary wear on the internal
-flash. Add a write-only attribute, apply, that issues SYNC_TO_ROM on
-demand and drop it from those four paths.
+commit bff64a28bf114d7d4e680c8a15718af9d92745dc
+Author: Derek J. Clark <derekjohn.clark@gmail.com>
 
-This changes how userspace interacts, though it isn't a critical
-difference. Users who want the changes to persist will need to do an
-additional step, but most users are using userspace tools that set the
-last configured state on startup already. Every store currently reaches
-the flash, causing excess wear, and the life of the chip outweighs
-userspace ABI stability in this case.
+HID: hid-msi: Defer RGB updates while the MCU is suspended
 
-Fixes: 93ff13ed1c4b ("HID: hid-msi: Add M-key mapping attributes")
-Fixes: 95547c53f1c6 ("HID: hid-msi: Add Rumble Intensity Attributes")
-Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
----
- drivers/hid/hid-msi.c | 72 +++++++++++++++++++++++--------------------
- 1 file changed, 38 insertions(+), 34 deletions(-)
+This patch adds an rgb_dirty flag to struct claw_drvdata so RGB updates
+scheduled while the MCU is suspended are tracked, replayed on resume, and
+not overwritten by cfg_setup_fn() reading back MCU state.
 
-diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index d4128955e463..0e1e5e6f664d 100644
---- a/drivers/hid/hid-msi.c
-+++ b/drivers/hid/hid-msi.c
-@@ -340,7 +340,7 @@ struct claw_drvdata {
- 	struct hid_device *hdev;
- 	bool orphan_ack_pending;
- 	struct mutex cfg_mutex; /* mutex for synchronous data */
--	struct mutex rom_mutex; /* mutex for SYNC_TO_ROM calls */
-+	struct mutex rom_mutex; /* Serialises profile writes and the ROM commit */
- 	spinlock_t cmd_lock; /* Lock for cmd data read/write */
- 	u8 waiting_cmd;
- 	int cmd_status;
-@@ -852,6 +852,39 @@ static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
- }
- static DEVICE_ATTR_WO(reset);
- 
-+static ssize_t apply_store(struct device *dev, struct device_attribute *attr,
-+			   const char *buf, size_t count)
-+{
-+	struct hid_device *hdev = to_hid_device(dev);
-+	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
-+	bool val;
-+	int ret;
-+
-+	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
-+		if (!smp_load_acquire(&drvdata->gp_registered))
-+			return -ENODEV;
-+	}
-+
-+	ret = kstrtobool(buf, &val);
-+	if (ret)
-+		return ret;
-+
-+	if (!val)
-+		return -EINVAL;
-+
-+	flush_delayed_work(&drvdata->rgb_queue);
-+
-+	guard(mutex)(&drvdata->rom_mutex);
-+
-+	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
-+	if (ret)
-+		return ret;
-+
-+	return count;
-+}
-+static DEVICE_ATTR_WO(apply);
-+
- static int mkey_mapping_name_to_code(const char *name)
- {
- 	int i;
-@@ -918,12 +951,6 @@ static int claw_mkey_store(struct device *dev, const char *buf, u8 mkey)
- 					    (u8 *)&report, sizeof(report), 25);
- 		if (ret)
- 			return ret;
--		/* MCU will not send ACK until the USB transaction completes. ACK is sent
--		 * immediately after and will hit the stale state machine, before the next
--		 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
--		 * for ACK that ill never come.
--		 */
--		ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
- 	}
- 
- 	return ret;
-@@ -1054,15 +1081,6 @@ static ssize_t rumble_intensity_left_store(struct device *dev,
- 	if (ret)
- 		return ret;
- 
--	/* MCU will not send ACK until the USB transaction completes. ACK is sent
--	 * immediately after and will hit the stale state machine, before the next
--	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
--	 * for ACK that ill never come.
--	 */
--	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
--	if (ret)
--		return ret;
--
- 	return count;
- }
- 
-@@ -1128,15 +1146,6 @@ static ssize_t rumble_intensity_right_store(struct device *dev,
- 	if (ret)
- 		return ret;
- 
--	/* MCU will not send ACK until the USB transaction completes. ACK is sent
--	 * immediately after and will hit the stale state machine, before the next
--	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
--	 * for ACK that ill never come.
--	 */
--	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
--	if (ret)
--		return ret;
--
- 	return count;
- }
- 
-@@ -1196,7 +1205,8 @@ static umode_t claw_gamepad_attr_is_visible(struct kobject *kobj, struct attribu
- 	    attr == &dev_attr_gamepad_mode_index.attr ||
- 	    attr == &dev_attr_mkeys_function.attr ||
- 	    attr == &dev_attr_mkeys_function_index.attr ||
--	    attr == &dev_attr_reset.attr)
-+	    attr == &dev_attr_reset.attr ||
-+	    attr == &dev_attr_apply.attr)
- 		return attr->mode;
- 
- 	/* Hide rumble attrs if not supported */
-@@ -1218,6 +1228,7 @@ static struct attribute *claw_gamepad_attrs[] = {
- 	&dev_attr_mkeys_function.attr,
- 	&dev_attr_mkeys_function_index.attr,
- 	&dev_attr_reset.attr,
-+	&dev_attr_apply.attr,
- 	&dev_attr_rumble_intensity_left.attr,
- 	&dev_attr_rumble_intensity_right.attr,
- 	&dev_attr_rumble_intensity_range.attr,
-@@ -1292,14 +1303,7 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
- 		write_addr += CLAW_RGB_FRAME_OFFSET;
- 	}
- 
--	/* MCU will not send ACK until the USB transaction completes. ACK is sent
--	 * immediately after and will hit the stale state machine, before the next
--	 * command re-arms the state machine. Timeout 0 ensures no deadlock waiting
--	 * for ACK that ill never come.
--	 */
--	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
--
--	return ret;
-+	return 0;
- }
- 
- /* Fill all zones with the same color */
--- 
-2.56.0
+> diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+> index d6134ff310f3a..d2cd0d7397aa4 100644
+> --- a/drivers/hid/hid-msi.c
+> +++ b/drivers/hid/hid-msi.c
 
+[ ... ]
+
+> @@ -1319,13 +1320,19 @@ static int claw_write_rgb_state(struct claw_drvda=
+ta *drvdata)
+>  		/* Serialize the rgb_report and write it to MCU */
+>  		ret =3D claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_WRITE_P=
+ROFILE_DATA,
+>  					    (u8 *)&report, sizeof(report), 25);
+> -		if (ret)
+> +		if (ret) {
+> +			/* Pairs with smp_load_acquire from cfg_resume_fn. */
+> +			smp_store_release(&drvdata->rgb_dirty, true);
+>  			return ret;
+> +		}
+> =20
+>  		/* Increment the write addr by the offset for the next frame */
+>  		write_addr +=3D CLAW_RGB_FRAME_OFFSET;
+>  	}
+> =20
+> +	/* Pairs with smp_load_acquire from cfg_resume_fn */
+> +	smp_store_release(&drvdata->rgb_dirty, false);
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can this unconditional clear of drvdata->rgb_dirty drop a newer RGB update
+that arrived while claw_write_rgb_state() was transmitting an earlier one?
+
+Because the RGB sysfs stores and claw_led_brightness_set() do not take
+rom_mutex, a new update can set rgb_dirty and re-arm rgb_queue while an
+in-flight claw_write_rgb_state() is still sending frames for an older
+snapshot:
+
+CPU0 (claw_rgb_queue_fn)           CPU1 (effect_store / claw_suspend)
+claw_apply_rgb_state()
+  claw_write_rgb_state()
+    write frames for update A
+                                   drvdata->rgb_effect =3D B
+                                   claw_rgb_schedule()
+                                     rgb_dirty =3D true
+                                     mod_delayed_work(..., 50ms)
+    rgb_dirty =3D false              <-- clears dirty for update B
+                                   claw_suspend()
+                                     cancel_delayed_work_sync(&rgb_queue)
+
+If suspend runs before the re-armed work completes, rgb_queue is cancelled
+with rgb_dirty already cleared (and if update B already blocked on
+rom_mutex, the drvdata->suspended check in claw_write_rgb_state() returns
+-EBUSY without re-marking rgb_dirty).  On resume, cfg_resume_fn() sees
+rgb_dirty as false and never replays update B, leaving sysfs out of sync
+with the MCU.
+
+Tracking a monotonic generation counter incremented in claw_rgb_schedule(),
+snapshotted before reading RGB state in claw_apply_rgb_state(), and only
+clearing rgb_dirty when the generation still matches after all frames
+succeed would avoid clobbering concurrent updates.
+
+[ ... ]
+
+> @@ -1762,6 +1778,13 @@ static void cfg_setup_fn(struct work_struct *work)
+>  	gamepad_ready =3D true;
+> =20
+>  prep_rgb:
+> +	/* Pairs with smp_store_release from claw_rgb_schedule */
+> +	dirty =3D smp_load_acquire(&drvdata->rgb_dirty);
+> +	if (dirty) {
+> +		rgb_ready =3D true;
+> +		goto try_gamepad;
+> +	}
+> +
+>  	ret =3D claw_read_rgb_config(drvdata->hdev);
+>  	if (ret) {
+>  		dev_err(&drvdata->hdev->dev,
+
+[Severity: Medium]
+Can an RGB update that arrives during claw_read_rgb_config() still be
+overwritten by stale MCU data?
+
+After a reset-resume, cfg_resume_fn() clears drvdata->suspended and
+schedules cfg_setup_fn() while rgb_registered is already true.
+cfg_setup_fn() checks rgb_dirty only once before claw_read_rgb_config()
+sends 8 sequential read reports under profile_mutex:
+
+CPU0 (cfg_setup_fn)                CPU1 (speed_store / HID irq)
+dirty =3D rgb_dirty  /* false */
+claw_read_rgb_config()
+  send READ_PROFILE frame 0
+                                   drvdata->rgb_speed =3D new_speed
+                                   claw_rgb_schedule()
+                                     rgb_dirty =3D true
+                                   claw_profile_event()
+                                     drvdata->rgb_speed =3D mcu_speed <-- l=
+ost
+...
+dirty =3D rgb_dirty  /* true */
+claw_rgb_schedule()                <-- replays clobbered MCU values
+
+claw_profile_event() acquires frame_lock without checking rgb_dirty and
+overwrites rgb_frames[], rgb_speed, brightness, and subled_info with the
+MCU reply, which cfg_setup_fn() then schedules to be written back.  Also,
+because claw_read_rgb_config() does not hold rom_mutex, claw_rgb_queue_fn()
+can fire mid-read and transmit a mix of old MCU frames and newly composed
+frames.
+
+[ ... ]
+
+> @@ -1843,6 +1873,9 @@ static void cfg_resume_fn(struct work_struct *work)
+>  	/* Pairs with smp_store_release from claw_resume in process context */
+>  	resync =3D smp_load_acquire(&drvdata->resync);
+> =20
+> +	/* Pairs with smp_store_release from claw_rgb_schedule. */
+> +	rgb_dirty =3D smp_load_acquire(&drvdata->rgb_dirty);
+> +
+>  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+>  		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq =
+context */
+>  		gp_registered =3D smp_load_acquire(&drvdata->gp_registered);
+> @@ -1852,6 +1885,8 @@ static void cfg_resume_fn(struct work_struct *work)
+> =20
+>  	if (resync || !gp_registered || !rgb_registered)
+>  		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
+> +	else if (rgb_dirty)
+> +		claw_rgb_schedule(drvdata);
+>  }
+
+[Severity: Medium]
+Can apply_store() commit stale or partially-written MCU RAM to ROM while
+rgb_dirty is pending?
+
+apply_store() only flushes rgb_queue and checks drvdata->suspended before
+issuing CLAW_COMMAND_TYPE_SYNC_TO_ROM:
+
+drivers/hid/hid-msi.c:apply_store() {
+	...
+	flush_delayed_work(&drvdata->rgb_queue);
+
+	guard(mutex)(&drvdata->rom_mutex);
+	if (drvdata->suspended)
+		return -EBUSY;
+
+	ret =3D claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0=
+, 0);
+	...
+}
+
+When resync is true, cfg_resume_fn() clears drvdata->suspended and
+schedules cfg_setup for 500 ms later without queuing rgb_queue, leaving a
+500 ms window where suspended is false, rgb_dirty is true, and rgb_queue is
+idle.  A mid-loop write error in claw_write_rgb_state() similarly leaves
+rgb_dirty true with rgb_queue idle and partial frames in MCU RAM.  Writing
+1 to apply in either state makes flush_delayed_work() a no-op and flashes
+the stale or torn MCU RAM to ROM while reporting success.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204001846.3801=
+336-1-derekjohn.clark@gmail.com?part=3D6

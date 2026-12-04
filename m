@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351168;
-	b=IYxohVIYWBRyqCPhCxwH+Gzunb2fwkXsosP0Si2DK742MbiDqjyQzbkLqNYP+xqe7RjY
-	 OqTunkBE5UjFZkjq+zGONQovu+hVbED3fgHanNFjl2wu0ZyHkXM/k/OTj65H4ojFCl9c4
-	 C6GMv5xguXSHVXAbXtzLux0TfN1Bq/Y1+J6K+fvDcszZ1EC8UZZroAtwGRJUMHN/Ff4JP
-	 kOKcu/CS5LQ6ueiVD+ZNPKBkt/Zu8kt4SPsFTH8cxDbIXB3Q6BxmkYgeUz0P5Php2lkla
-	 Px3Q7rPN9iiAcZURxLAiuV97j2Gp5mr5/pg4MfBK6KLJn1j8k8PJHrMh4WXQnZ+UPgw==
+	t=1796351485;
+	b=NWqzQejQTNldxmCo0KCkXk1Bbm7AFejAdcpUZUNrAjghpUgKvJmROWeFNmqg6SRUoH7G
+	 im3iVUOVrT9s4tI9g/sJ7j177Jkg0Of404HepQ28k/mYRU6RU2Xacbw6OsRLeT9MjXK3y
+	 aPSjCtqGn0uONtfLZPVbgk+06olNx/2wEEZo52UzHhosVbeZc/YF8sIkZqnvvhqy1XgJs
+	 mvo2Rped6lYmgplfD5+q4PXb/L9i0npzpcjtSO0MsVI3zxvXV935UeWxpPpzRKG/xsaPV
+	 YmfkRrENZTyUxzBEmelR1Lv0CbxghQ4lknWIgCn16Flcsvmc/b+suO/olqrc6RKb92Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351168;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cL/wNSGK6r1U/AidPrqmamWm6HW/kLujjAZ8wSzZjjo=;
-	b=1Q8a25CD+njs3Lf/VfbrvMcjtxjL56yIAc4J7g5T3hIs63GuOn/k6zUkpnWYCkddPxv9
-	 Erytd1IwCVCcF+HgY0Qg6Ju8f81UlPkKteR2pXrrkmLA4UCtlvbNWFXtGvjKsVha5mulg
-	 qUQ38zREJNQ0TyFOxfraxzu4xHwFjeGD7J5ITxwo8in0nffczhOcLtRdjkoPQCWl4rhe+
-	 35gAW+50V/NbmgN4bZOL00QmLHRnwvF4V1zGoncRJDYiW73LX+I+k++zXzr3vH4FEz1oU
-	 w4twBfBD4JpPLtArBf1x92H0CnB7tYVIT6mn9Gp11YF9Ch1WVlFTp4gI6RyGPfe3AZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351485;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=HWlSnBzAe2ZTEy7MGDe3TcVldNdLGYwjXnZ1QhYUK1g=;
+	b=uiXWLVQxfyQzJBtDKs+wrxXRaD9JLANvu1HkcjIkoujWSMKuJHOhTk0FKCzbY4HxGrts
+	 FDrKagLugDAEUcPRqF2RlMCTmsPjmTjdB5avvsBASwAPTzkRcU8uNlTMd80upR/xtzoYR
+	 G49d/DCaQY91bWlSeFPxZRkikov6ZJ6Ixc7rCm6oZrGFk5OY+awsjQPnXrtjgupY6qI8R
+	 gLYdaq5fZyLBkOkcnCVkwGnaHuSfaT8GcMwFY+QzdrqDw4TY6g4MrUstaPJqaJml1jsmq
+	 oMo6DVq0AILO/07QrNL2p/XjeN/4rNCwIjZcMMizL4pSaGy8a5qVK83dyU4AgQkcBFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=In66NO0D;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btuC3bhS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C89B606A322
-	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 02:26:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C89B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43C1606A322
+	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 02:31:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=In66NO0D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=cL
-	/wNSGK6r1U/AidPrqmamWm6HW/kLujjAZ8wSzZjjo=; b=In66NO0DqrUSZLeCl0
-	cFO/G9GqbdK+v3vyd3KO+2N1a+KSiwYfgCWRT5YSCQwKFSL88pEdEVBTWNCaoQGA
-	d7dd/ZtEtvfW8SV5eb8JQCU3XhXupRPzBOxb1xClOGlzApgE32FEm8fXbTIv3vMR
-	FXMWPms/1OFkZ8oyqTp3kpRsE=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3_7S2JBJr+urWLw--.32748S2;
-	Fri, 04 Dec 2026 10:25:59 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] HID: lg4ff: use IS_REACHABLE(CONFIG_LEDS_CLASS) for wheel LEDs
-Date: Fri,  4 Dec 2026 10:25:56 +0800
-Message-ID: <179635115621.74470.12359277234264394358@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btuC3bhS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308B61F000CE;
+	Fri,  4 Dec 2026 02:31:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796351485;
+	bh=HWlSnBzAe2ZTEy7MGDe3TcVldNdLGYwjXnZ1QhYUK1g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=btuC3bhSbHPQ5rqAT0Saift/0yQ5iKuXskiBjZufvkmURyTtc8yVZBTIGUm3UeXjt
+	 5HlSATwuHrZaz1gcoZ7usfvciosW8/jXvTXBkMdY77c1k7yfnRB7BX4M7lt9TCyzo+
+	 tIB0b8AxQJS/yr9Feg+95k6SD4Pcp+ggoJPcNJz+q6W7ovPOa85ieAxaEJh/UdaFkW
+	 DU0LcLPZngiKixG8SrY8MVxcutI5sg9HKsV97miFUUWI4xg+J7OCsmXd/+C+H75Wae
+	 sJvp9LLoWr3UrnTR17GrV3Trj+Bur4MWtGQtmANC7jB5GmgfUB/MgMmmfo2ApBlCzU
+	 eHwirEi/x+UjQ==
+Message-ID: <sashiko-outbox-248977@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: use IS_REACHABLE(CONFIG_HID_KUNIT_TEST) for
+ inlined KUnit tests
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pengpeng Hou" <hppiscas@163.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <179634995880.74470.16564934617135542670@163.com>
+References: <179634995880.74470.16564934617135542670@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 02:31:24 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,76 +59,87 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_7S2JBJr+urWLw--.32748S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uFykur4kJw1rWFW3ZFWUurg_yoW8Kw1UpF
-	WxWayUKw4kWr4kGr4DA3Z5CF98ur1kXa40gFy8W34FqF1Yv3W3JF1qyFyjyry5WFWDGw42
-	ganYgw47AFW0vw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZZ2xUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7ReVXmsSJLeBMQAA3r
 
-The Logitech wheel driver omits the RPM LED class integration when both
-it and the LED class are modules. This affects the supported wheel
-models even when their LED hardware is present.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: IS_REACHABLE() embeds KUnit tests and MODULE_* tags in
+  hid/uclogic
+--
 
-Use IS_REACHABLE for the state, callbacks, registration and teardown;
-leave the model selection unchanged.
+commit 56471648f10e8fd31480b4cebd55002c586cb470
+Author: Pengpeng Hou <hppiscas@163.com>
 
-The issue was found by our static-analysis tool and manually reviewed.
+HID: use IS_REACHABLE(CONFIG_HID_KUNIT_TEST) for inlined KUnit tests
 
-Fixes: 22bcefdc8838 ("HID: hid-lg4ff: Add support for G27 LEDs")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built hid-lg4ff.o on x86-64 with GCC 11.4 and W=1
-(CONFIG_HID_LOGITECH=m, CONFIG_LOGIWHEELS_FF=y, CONFIG_LEDS_CLASS=m). No
-runtime or hardware test was performed.
+This patch replaces #ifdef CONFIG_HID_KUNIT_TEST with
+IS_REACHABLE(CONFIG_HID_KUNIT_TEST) in hid-input.c, hid-uclogic-core.c,
+and hid-uclogic-params.c so the included KUnit test files are compiled
+when both the drivers and CONFIG_HID_KUNIT_TEST are built as modules.
 
- drivers/hid/hid-lg4ff.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+> index a4d3536c7af29..c97490fa3f8c9 100644
+> --- a/drivers/hid/hid-input.c
+> +++ b/drivers/hid/hid-input.c
+> @@ -2478,6 +2478,6 @@ void hidinput_reset_resume(struct hid_device *hid)
+>  }
+>  EXPORT_SYMBOL_GPL(hidinput_reset_resume);
+> =20
+> -#ifdef CONFIG_HID_KUNIT_TEST
+> +#if IS_REACHABLE(CONFIG_HID_KUNIT_TEST)
+>  #include "hid-input-test.c"
+>  #endif
+> diff --git a/drivers/hid/hid-uclogic-core.c b/drivers/hid/hid-uclogic-cor=
+e.c
+> index eea4238b94213..821cc4a72d848 100644
+> --- a/drivers/hid/hid-uclogic-core.c
+> +++ b/drivers/hid/hid-uclogic-core.c
+> @@ -657,6 +657,6 @@ MODULE_DESCRIPTION("HID driver for UC-Logic devices n=
+ot fully compliant with HID
+>  MODULE_LICENSE("GPL");
+>  MODULE_DESCRIPTION("HID driver for UC-Logic devices not fully compliant =
+with HID standard");
+> =20
+> -#ifdef CONFIG_HID_KUNIT_TEST
+> +#if IS_REACHABLE(CONFIG_HID_KUNIT_TEST)
+>  #include "hid-uclogic-core-test.c"
+>  #endif
+> diff --git a/drivers/hid/hid-uclogic-params.c b/drivers/hid/hid-uclogic-p=
+arams.c
+> index ed16f50f21edc..8c5617bca7a17 100644
+> --- a/drivers/hid/hid-uclogic-params.c
+> +++ b/drivers/hid/hid-uclogic-params.c
+> @@ -2019,6 +2019,6 @@ int uclogic_params_init(struct uclogic_params *para=
+ms,
+>  	return rc;
+>  }
+> =20
+> -#ifdef CONFIG_HID_KUNIT_TEST
+> +#if IS_REACHABLE(CONFIG_HID_KUNIT_TEST)
+>  #include "hid-uclogic-params-test.c"
+>  #endif
 
-diff --git a/drivers/hid/hid-lg4ff.c b/drivers/hid/hid-lg4ff.c
-index 62f99a93210c9d28b91b64236874dfd7d3127f75..d4411a696cc48eca1c30e9571ce97f047f5349e1 100644
---- a/drivers/hid/hid-lg4ff.c
-+++ b/drivers/hid/hid-lg4ff.c
-@@ -67,7 +67,7 @@ struct lg4ff_wheel_data {
- 	u16 range;
- 	const u16 min_range;
- 	const u16 max_range;
--#ifdef CONFIG_LEDS_CLASS
-+#if IS_REACHABLE(CONFIG_LEDS_CLASS)
- 	u8  led_state;
- 	struct led_classdev *led[5];
- #endif
-@@ -1092,7 +1092,7 @@ static ssize_t lg4ff_real_id_store(struct device *dev, struct device_attribute *
- }
- static DEVICE_ATTR(real_id, S_IRUGO, lg4ff_real_id_show, lg4ff_real_id_store);
- 
--#ifdef CONFIG_LEDS_CLASS
-+#if IS_REACHABLE(CONFIG_LEDS_CLASS)
- static void lg4ff_set_leds(struct hid_device *hid, u8 leds)
- {
- 	struct lg_drv_data *drv_data;
-@@ -1399,7 +1399,7 @@ int lg4ff_init(struct hid_device *hid)
- 	if (entry->wdata.set_range)
- 		entry->wdata.set_range(hid, entry->wdata.range);
- 
--#ifdef CONFIG_LEDS_CLASS
-+#if IS_REACHABLE(CONFIG_LEDS_CLASS)
- 	/* register led subsystem - G27/G29 only */
- 	entry->wdata.led_state = 0;
- 	for (j = 0; j < 5; j++)
-@@ -1482,7 +1482,7 @@ int lg4ff_deinit(struct hid_device *hid)
- 
- 	device_remove_file(&hid->dev, &dev_attr_combine_pedals);
- 	device_remove_file(&hid->dev, &dev_attr_range);
--#ifdef CONFIG_LEDS_CLASS
-+#if IS_REACHABLE(CONFIG_LEDS_CLASS)
- 	{
- 		int j;
- 		struct led_classdev *led;
+[Severity: Medium]
+Should these KUnit test files be embedded directly into hid.ko and
+hid-uclogic.ko via IS_REACHABLE()?
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+In modular builds such as allmodconfig or CONFIG_KUNIT_ALL_TESTS=3Dm, this
+gives core hid.ko and hid-uclogic.ko a hard runtime dependency on kunit.ko.
+kunit_module_notify() then runs the embedded suites whenever hid.ko or
+hid-uclogic.ko loads, and the tests cannot be run or unloaded independently.
 
+All three included test files also contain standalone MODULE_DESCRIPTION(),
+MODULE_LICENSE(), and MODULE_AUTHOR() macros, which end up in hid.ko and
+hid-uclogic.ko modinfo alongside the drivers' own metadata.
+
+Meanwhile, with the default CONFIG_HID=3Dy and CONFIG_HID_KUNIT_TEST=3Dm,
+IS_REACHABLE(CONFIG_HID_KUNIT_TEST) still evaluates to 0 and omits all
+three suites.
+
+Instead of embedding tests in host modules, expose the static helpers with
+VISIBLE_IF_KUNIT and EXPORT_SYMBOL_IF_KUNIT and build separate modules, as
+in Documentation/dev-tools/kunit/usage.rst and f4ceb2a044f6 ("HID: uclogic:
+Avoid linking common code into multiple modules").
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179634995880.74470.=
+16564934617135542670@163.com?part=3D1

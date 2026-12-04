@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345981;
-	b=VutPDmFBQnp6LoG/S5DI4dmLAoB68IsGN435N3q1cifzqVSWWogXTYZws4Cz5FRhkHOG
-	 EwpUBfZmGIpZeb+rgFKAMGt2xBwxIzLtTSTEcbNiReZJ2E1eYqIo/oWOKFtzJ0bUjeZyY
-	 J09DLTnubjeqCXEhoNgzetrtqMgIhsiuF3co6+J+Lwz2wPN08FozWz/cp/oxwYov4IMmI
-	 ZS9yY8hZ1NFuNERjXF+7Etc1h9Rh8PkqkNgiISn98AeZ4xx4eLoJsNo7ef3Y8U5AA95AM
-	 iNdcXmM/r4PYLRoPWIf7VhWPST/ubaUqli3ZKdTOrQYChZI2RtUw7QtcGshYr0KEZeg==
+	t=1796349385;
+	b=rARpJVa03GM5TpfV8UlfViRm4+pPj9pXu8042+N/4BkifFDdxvD2z46eL9wro6fgQoYC
+	 nHQbEaZCyfRsGs+/18VX+mlLNUs5l2zO25V2wuJRMsFlWh6LuXgjLFt6VyUEF7hwaf3DS
+	 o+2lZadbq31+ou8wHYIdVBViN291PLK/P637jTDDqVhf8lSogT8UxK2iBwOCKxvyxSg5y
+	 ApwOlcEvkKoKW0vw0TkKW3gabQwKkiTox/vSnmppnHCugVk4fkUB/ctaNWtfzGpxWIEoR
+	 0WGCNtHB73dAJVTlL8TTLplDieujtrxI7Fhoign9NIyhvtYcoMFtRpExUrQ5KDiV0EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345981;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wCU0eTlQ/OGowuSlMNGlQtu8FArawNQWCUsEMsfH/ro=;
-	b=BUsG8v3r/DMBkj2fa3R4KfW7JljFHErYZfWfC1dK0i6KtlYFSJu2/0yLscIyiq7Rt6TP
-	 DCrfOO+bajzrbSoXBPRD/Xafu3SXnqjkHdPBhRar4fUgJJL8YYDeAmyNQkoncotlAmj53
-	 G5il/0kpBsbjLAKIWUUEdsdVHSzc0Qkm5BlmZ4A+Dr0+mYiRxdzViG08aE/WorGIodi9/
-	 bWeeu5rdMVdERZhcN89Yd1uR88IUWQqurvy3U3PggvpwpQ4Q1TfV9ziYGB10rnQWtBf8T
-	 ftc6T8ulIbkDQns/b2ypzUEmPFHTFupxzIkmMMwh20lSg8kDVIdJg8tdephlx/f1KzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349385;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Fsd5YY5q77oo3BKMrGUUcTpnjdPHqYh4hEqVW2FhLN8=;
+	b=w5T6IOERwfhkezRx6Pl+QR5xFP5Lc38pPhDCrxZMwzRiN8vpb9MKnxwYVdzESm2eEr3V
+	 Gs9xVMOkHiET3OaogqMkC7qp902lPiM3szj9lqZ+hKPQ0OckN5mwx4N46ECsA2Z1uy85C
+	 MOkejw6ofbRVtMnTc/9a7zoxjRSrUxlXuVeQKl7Qwh2wFqDwCyJptU5x7ffxKZBeMKfX/
+	 Wu5G4VWQs3O4cM7+HMuEtej0cjqyffWSed3PISH3HJv8SFclV1lzTrfMoifw7flj6hJoE
+	 RWFijATkbKiHJ/L7e3twixtqYVWPs86IWoMnTywP++PlC+vO/dcfQQaFqokO4QuL/nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J1dGbxpJ;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UI0dhhB6;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2014F606A6AF;
-	Fri,  4 Dec 2026 00:59:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2014F606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F178D606A322;
+	Fri,  4 Dec 2026 01:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F178D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J1dGbxpJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=wCU0eTlQ/OGowuSlMNGlQtu8FArawNQWCUsEMsfH/ro=; b=J1dGbxpJ0lvvqUq6SGGSWV4EE5
-	7TAZIJIiUNapkqruf9PW9gNFvch2dSZasJ4FqKA5mY2nzAy/oycoNll9qP0lUzfP6uNBgBVGSAU0J
-	qXFO1etpLxMHA/iyYqYXpcKVHCC8N1OhfPNDmSsbf2BCKjAGJ35IJ6HGXs39eDCHBnxgg+4/vOTZe
-	lyAJe+5kJ+mcjEHLU/DsuP6cDxiM7VxgBXCx9ZyDClVG00bBqZEOj/V3Af6M9QZ66znyb6IJqa2IY
-	B8qLODlCfo1Le7K2pvujwDIdAp5pLtlyzvWbitF7f7XISyh2+E1mTOhAeOMkdZAc2IigcHhnc1VYF
-	5drdDEgw==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZHeG-0000000GI3G-2Mty;
-	Fri, 04 Dec 2026 00:59:40 +0000
-Message-ID: <7bca01a5-0db1-45d6-8402-447d6a797ca0@infradead.org>
-Date: Thu, 3 Dec 2026 16:59:39 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UI0dhhB6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fs
+	d5YY5q77oo3BKMrGUUcTpnjdPHqYh4hEqVW2FhLN8=; b=UI0dhhB662+vp5TiXU
+	Bn1xNy64+hVqVOQVD4Lyt1iNCQ9LO96y3nGfy8RPoJmizHdkphwTtgM3wUlYGSJ3
+	hBtfqFNHE46+p0dPDEYidOCP2Lydi5aHTz8QeUwRslybVMOIJXT8sVMxh+JYGive
+	xL4WP789yWPpsVjdPPQ23EED4=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDXX6PDHRJraEzYLQ--.39887S2;
+	Fri, 04 Dec 2026 09:56:20 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>
+Subject: [PATCH] Input: n64joy - depend on INPUT=y
+Date: Fri,  4 Dec 2026 09:56:17 +0800
+Message-ID: <179634937775.74470.7823080482647997053@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,88 +60,50 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] docs: ABI: mlxreg-io: Drop the second
- shutdown_unlock entry
-To: TAKANO Mitsuhiro <takano32@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Vadim Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261125221758.2535044-1-takano32@gmail.com>
- <20261125221758.2535044-2-takano32@gmail.com>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261125221758.2535044-2-takano32@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXX6PDHRJraEzYLQ--.39887S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr1DtF18CryDtw48Ary5urg_yoW8Xw4rpF
+	Z8ta4jkr4DXa1Yya1UtFyfuFyUKas7JFy5uFs8G34UZr98urWI9rZ8Ka43JFWUAwn7Aw1j
+	qr9YgF4jyFWDCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU573DUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gTXoGsSHcR2WQAA3S
 
+INPUT_JOYSTICK and the N64 joystick option can both be y when INPUT=m.
+The N64 object is then selected for a built-in target below a modular
+directory.
 
+Only offer the boolean N64 option with INPUT=y. Leave board selection
+and the built-in configuration unchanged.
 
-On 11/25/26 2:17 PM, TAKANO Mitsuhiro wrote:
-> Commit 4e29dd3821df ("Documentation/ABI: Add new attribute for
-> mlxreg-io sysfs interfaces") added shutdown_unlock as a new attribute,
-> but sysfs-driver-mlxreg-io already described it in the October 2021
-> block.  The tree ended up with two entries for the same file, and with
-> two different defaults: the older one says "Default is 1", the newer
-> one says "Default value is 0".
-> 
-> Keep the entry that came first, which documents the behaviour in full
-> and carries the kernel version the attribute appeared in, and drop the
-> later copy.
-> 
-> Which default applies is a property of the board's CPLD, not of the
-> driver: mlxreg_io_attr_show() returns the register bit as it is.
-> 
-> Verification: get_abi.py --dir Documentation/ABI validate no longer
-> reports shutdown_unlock twice.
-> 
-> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+The issue was found by our static-analysis tool and manually reviewed.
 
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Thanks.
+Fixes: 3bdffa8ffb45 ("Input: Add N64 controller driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Using a Nintendo 64 MIPS configuration with VT disabled, Kconfig
+previously accepted the driver with INPUT=m. After the change it was
+disabled with INPUT=m and remained available with INPUT=y. This was a
+Kconfig test using the kernel dummy cross tools; no target binary was
+built.
 
-> ---
-> Changes in v2:
-> - The documents are fixed before the checker is added, so the tree
->   does not gain warnings in the middle of the series.
-> - The internal MCU protocol_version entry points at the top-level
->   attribute; v1 gave it the prefix of the removable controller's
->   group, which made it name the same file as that entry.
-> - The checker keeps its warning for an entry without a file, counts
->   lines rather than occurrences, and drops an unused loop key.
-> 
->  Documentation/ABI/stable/sysfs-driver-mlxreg-io | 12 ------------
->  1 file changed, 12 deletions(-)
-> 
-> diff --git a/Documentation/ABI/stable/sysfs-driver-mlxreg-io b/Documentation/ABI/stable/sysfs-driver-mlxreg-io
-> index f59461111221..00cff8965b22 100644
-> --- a/Documentation/ABI/stable/sysfs-driver-mlxreg-io
-> +++ b/Documentation/ABI/stable/sysfs-driver-mlxreg-io
-> @@ -741,18 +741,6 @@ Description:	This file, when set 1, indicates that access to protected
->  
->  		The file is read only.
->  
-> -What:		/sys/devices/platform/mlxplat/mlxreg-io/hwmon/hwmon*/shutdown_unlock
-> -Date:		May 2025
-> -KernelVersion:	6.16
-> -Contact:	Vadim Pasternak <vadimp@nvidia.com>
-> -Description:	When ASICs are getting overheated, system protection
-> -		hardware mechanism enforces system reboot. After system
-> -		reboot ASICs come up in locked state. To unlock ASICs,
-> -		this file should be written 1
-> -		Default value is 0.
-> -
-> -		The file is read/write.
-> -
->  What:		/sys/devices/platform/mlxplat/i2c_mlxcpld.*/i2c-*/i2c-*/*-00**/mlxreg-io.*/hwmon/hwmon*/boot_progress
->  Date:		May 2025
->  KernelVersion:	6.16
+ drivers/input/joystick/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
--- 
-~Randy
+diff --git a/drivers/input/joystick/Kconfig b/drivers/input/joystick/Kconfig
+index 7755e5b454d2cb8d1b8ec8295647c4a47d787d8c..6323e398f3580c01cbb432139472d5715533577a 100644
+--- a/drivers/input/joystick/Kconfig
++++ b/drivers/input/joystick/Kconfig
+@@ -395,7 +395,7 @@ config JOYSTICK_FSIA6B
+ 
+ config JOYSTICK_N64
+ 	bool "N64 controller"
+-	depends on MACH_NINTENDO64
++	depends on MACH_NINTENDO64 && INPUT=y
+ 	help
+ 	  Say Y here if you want enable support for the four
+ 	  built-in controller ports on the Nintendo 64 console.
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+

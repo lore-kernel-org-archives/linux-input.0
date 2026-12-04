@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351835;
-	b=g7qBKu11GbxlOpxgvlvIfWqINwi/BfhwGgg2P16+HNW83z/tASqeoz6usiIs7eXsWNq0
-	 TQ7Q9StfqklbpsDOk/alAOjwCJhWTzL2QXlAE94c3mQ4bbL3ibkh/POIN16PfyzU9Qhi3
-	 Ri6keQ+gmXPmbBLqMY7GGdcDQzMUc8O9UuQFzXyQVu0lzBTodsST9mQsAui5XgrBRGQcs
-	 aLAPxvyrVmFoltV/XwVXD6uNe3WfWklGlove370Xnlxxv4mZbfoOo4HaDapEidfeOYuyI
-	 ufM/hXD9M4Wuf2s4nho0UUhznOUz/Mv6AMp/opuKPhlfZU74R1O+iRfy267iqUJuzEA==
+	t=1796354017;
+	b=WTbJpJFwrKulbaQr8k2ZGXUmwiLeRlAQ3eQCG8OIQ8PRJ2iIpbtXOI89VzVM7uAjxDPO
+	 jHJMp3CaYhkvP1zzRGLvaBHGilHBtqDa/qemnEhshjpwFke9+UKpJJRg8ljWXjkDULgTI
+	 bavV9VCVfu55MM5cBzeTEr8FIfmvVbmklhYHRZsR9DXP1rYkMQWLIDa8W9i11BMWV/0lq
+	 TS2TadTFEOx1R59+WmuC28mQmyPmJcpZsMaiFwrSvFivyvJjU3ynilxNJHhCEHQSTXhf5
+	 5ZaTMsyKeVIMGWwEaNwNirwWCUr0KXe44+Mc5K4S0OwRT9pilO9e0LHWQWbrcQ3fcWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351835;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9niS1VppCVbCeTlO+sT8Hj/H5p54wDsiIzajl7XVhs4=;
-	b=qWFawmiESEKps1X9DLk6cM2zlgcnzBRXNzWLkjTj7yt5DLhPyDW/dsG0ONV56ddhJbym
-	 aMa95S/7B7dYSWRgFIX0edNPKjiSa2s3ZbBLmUfdZsk5fKKNWw3Z3/ao7fGzR0pw8m82M
-	 vDajvEVLTfPAwNn9C8KhmgqGahjbb2H82uwdPXNRR/hz/yf1HrRrqklt0Oln0Dkh0IiEJ
-	 yhkyVTDxkA8VUCGAS1u/teXFFww2/Pih38hY1JSC+QyVLySGrKImRnZZuqkLebM6+zwQK
-	 jX9VCfp7AEWkMqzcXeN2w4i7y2QrfuC26NS+8MkS59XcLuj0001DjYTdZaKiWI7rGrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354017;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/v2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=;
+	b=bbCPzkVwCcCyCNxGG/O3QIphBcCrWLzaKuU2wMf/gm356U5fHp5oPGy1ZAIF8xdUBBux
+	 m4bFd63cmhCiP9v4AMBatJXUktjfoEvnEhVcVLYP/pfLheAeHvansMqcqcr3aMMdHo+dR
+	 gs5HYY7pztM9NlvbjmiMjIqrX4u3sXRGaBU/xBMbWi+0G1iXmuDvN+bw7LNBj40RH/7yu
+	 u/DyAfNTq57e5YozXQ5UkyxG9OYsiF0UXsDEC56k6FZVhr/NUwic5JFEBh4RnI05/Y8q/
+	 4p83c3h4K6HfuFCQM5NEkrDq+Lz4RuJjUciheM2nE4WlVL/bsoLOgyWe9ybr6b0WD/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ou/MX74S";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B135606A32D
-	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 02:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE36606A32C;
+	Fri,  4 Dec 2026 03:13:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE36606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ou/MX74S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD25A1F00897;
-	Fri,  4 Dec 2026 02:37:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796351835;
-	bh=9niS1VppCVbCeTlO+sT8Hj/H5p54wDsiIzajl7XVhs4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ou/MX74SMZ1StBOoSGns4gC/mkd6fCKoeYeMK+AfrwjF9dUFiwbFTtKL1VA2SIdwe
-	 9zRWyV48aWFb+blRu8XssQ9oho+FTbYLCCgoccP8dSzlPeJFNxKmC/TChwWIVDG6B7
-	 2ZUn7bTHKnTdlT8IdWp5xuBNKpvSdt3Je8jFAlBdSfBarWnSYucclWVQ2otTLC7QQL
-	 j7HQUedy8FeQB+f7wj0CZ0hLWSoQcMnKbdV1xCP9g2+pJ7OBlBRgHEgzoIS5tWAvSq
-	 AghgUTYMClkBpjcrys8N7QbZoDV2lViTeO4Evb2eiWbjvE9QNmqjBCatyhyepL4JFi
-	 WRrcis+GsgKFQ==
-Message-ID: <sashiko-outbox-248990@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: lg4ff: use IS_REACHABLE(CONFIG_LEDS_CLASS) for
- wheel LEDs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pengpeng Hou" <hppiscas@163.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <179635115621.74470.12359277234264394358@163.com>
-References: <179635115621.74470.12359277234264394358@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:37:14 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgDoKiX0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/v
+	2v2vTihAOivLrnkdu0hDubjsTJxLfNZB1AKd5jE2U=; b=kgDoKiX0uxtDDK2Vf2
+	xFov7fjTAOA/eUUhK98RUEXeAA55PhZx7bUooeGV5uuSwWR2+eYumkYxVl0FBj97
+	b2j5EzCxvJd3QAbxb2EPTnkmKIXrPf2nvZ3Pe4G8qp3cXqR5P61Wc3sFQblNSSOL
+	x2GgiwzkIi6dAH/FQzLmoogvo=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+LbLxJrwbC_NA--.19642S2;
+	Fri, 04 Dec 2026 11:13:32 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] Input: cyapa - serialize firmware update and input unregister
+Date: Fri,  4 Dec 2026 11:13:31 +0800
+Message-ID: <20261204031331.1758678-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,49 +59,89 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H+LbLxJrwbC_NA--.19642S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCw17KFy5Cw1UZF4xZF48tFb_yoW5WFy3pr
+	W5Wayjkr17t3y0q3sFyr4UZFWxKwn7KayYkrWkJ3WxAF45tryF9r98Ja4xCFyUJr98Cr4j
+	qF4kC3y5ua1UZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jlNtsUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RxismsSL9yZLgAA3c
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] HID: lg4ff: redundant IS_REACHABLE(CONFIG_LEDS_CLASS)
-  preprocessor guards
---
+cyapa_update_fw_store() checks, unregisters, and clears cyapa->input
+before acquiring state_sync_lock. Because kernfs only serializes writes
+per open file handle, two concurrent writes to update_fw on separate file
+descriptors can both observe a non-NULL cyapa->input and call
+input_unregister_device() twice on the same input_dev.
 
-commit a37dabf5bd6831438894f407db9423b32e6bd057
-Author: Pengpeng Hou <hppiscas@163.com>
+Calling input_unregister_device() while holding state_sync_lock would
+deadlock against cyapa_close() and invert lock ordering with
+input->mutex. Add a dedicated update_fw_lock mutex to serialize
+cyapa_update_fw_store() around unregistering cyapa->input and the
+subsequent state_sync_lock-protected firmware update and reinitialization.
 
-HID: lg4ff: use IS_REACHABLE(CONFIG_LEDS_CLASS) for wheel LEDs
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-This commit replaces the #ifdef CONFIG_LEDS_CLASS guards in
-drivers/hid/hid-lg4ff.c with #if IS_REACHABLE(CONFIG_LEDS_CLASS) so wheel
-RPM LED support is compiled when both the driver and the LED class are
-modules.
+Fixes: c806b0b84d20 ("Input: cyapa - add sysfs interfaces support in the cyapa driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/input/mouse/cyapa.h | 2 ++
+ drivers/input/mouse/cyapa.c | 7 +++++++
+ 2 files changed, 9 insertions(+)
 
-> diff --git a/drivers/hid/hid-lg4ff.c b/drivers/hid/hid-lg4ff.c
-> index 62f99a93210c9..d4411a696cc48 100644
-> --- a/drivers/hid/hid-lg4ff.c
-> +++ b/drivers/hid/hid-lg4ff.c
-> @@ -67,7 +67,7 @@ struct lg4ff_wheel_data {
->  	u16 range;
->  	const u16 min_range;
->  	const u16 max_range;
-> -#ifdef CONFIG_LEDS_CLASS
-> +#if IS_REACHABLE(CONFIG_LEDS_CLASS)
->  	u8  led_state;
->  	struct led_classdev *led[5];
->  #endif
+diff --git a/drivers/input/mouse/cyapa.h b/drivers/input/mouse/cyapa.h
+index ce951fe4516a..7e2b0712bb98 100644
+--- a/drivers/input/mouse/cyapa.h
++++ b/drivers/input/mouse/cyapa.h
+@@ -377,6 +377,8 @@ struct cyapa {
+ 	 * to sync and wait other interface and detecting are done or ready.
+ 	 */
+ 	struct mutex state_sync_lock;
++	/* Serializes firmware update and input_unregister_device() */
++	struct mutex update_fw_lock;
+ 
+ 	const struct cyapa_dev_ops *ops;
+ 
+diff --git a/drivers/input/mouse/cyapa.c b/drivers/input/mouse/cyapa.c
+index c086d28f1412..24b4bcd33837 100644
+--- a/drivers/input/mouse/cyapa.c
++++ b/drivers/input/mouse/cyapa.c
+@@ -592,6 +592,7 @@ static int cyapa_initialize(struct cyapa *cyapa)
+ 	cyapa->state = CYAPA_STATE_NO_DEVICE;
+ 	cyapa->gen = CYAPA_GEN_UNKNOWN;
+ 	mutex_init(&cyapa->state_sync_lock);
++	mutex_init(&cyapa->update_fw_lock);
+ 
+ 	/*
+ 	 * Set to hard code default, they will be updated with trackpad set
+@@ -1087,6 +1088,10 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
+ 	else
+ 		fw_name[count] = '\0';
+ 
++	error = mutex_lock_interruptible(&cyapa->update_fw_lock);
++	if (error)
++		return error;
++
+ 	if (cyapa->input) {
+ 		/*
+ 		 * Force the input device to be registered after the firmware
+@@ -1104,6 +1109,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
+ 		 * previous state just as it entered fw update entrance.
+ 		 */
+ 		cyapa_reinitialize(cyapa);
++		mutex_unlock(&cyapa->update_fw_lock);
+ 		return error;
+ 	}
+ 
+@@ -1124,6 +1130,7 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
+ 	}
+ 
+ 	mutex_unlock(&cyapa->state_sync_lock);
++	mutex_unlock(&cyapa->update_fw_lock);
+ 
+ 	return error ? error : count;
+ }
 
-[Severity: Low]
-Are these IS_REACHABLE(CONFIG_LEDS_CLASS) guards needed at all?
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
-In drivers/hid/Kconfig, HID_LOGITECH unconditionally depends on
-LEDS_CLASS and LOGIWHEELS_FF depends on HID_LOGITECH.  Since hid-lg4ff.o
-is only linked into hid-logitech.o, CONFIG_LEDS_CLASS is always reachable
-whenever hid-lg4ff.c is built.
-
-Removing all four preprocessor guards and the extra scoping block in
-lg4ff_deinit() would be simpler and avoid suggesting that LED class
-support is optional.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179635115621.74470.=
-12359277234264394358@163.com?part=3D1

@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796349385;
-	b=rARpJVa03GM5TpfV8UlfViRm4+pPj9pXu8042+N/4BkifFDdxvD2z46eL9wro6fgQoYC
-	 nHQbEaZCyfRsGs+/18VX+mlLNUs5l2zO25V2wuJRMsFlWh6LuXgjLFt6VyUEF7hwaf3DS
-	 o+2lZadbq31+ou8wHYIdVBViN291PLK/P637jTDDqVhf8lSogT8UxK2iBwOCKxvyxSg5y
-	 ApwOlcEvkKoKW0vw0TkKW3gabQwKkiTox/vSnmppnHCugVk4fkUB/ctaNWtfzGpxWIEoR
-	 0WGCNtHB73dAJVTlL8TTLplDieujtrxI7Fhoign9NIyhvtYcoMFtRpExUrQ5KDiV0EA==
+	t=1796349975;
+	b=pEe//q/j9STjnpTk515rFRXhOtgix3KC8nOhrLK0XDYgso3IZi1Y3BF/gkVODrJxc1XX
+	 1iiQefHuTqDe3+39Pr9l63oQ3tlKpoPA30DTEtKxPyeBnSPYXA6Y/aF3jkC+q9beAu69X
+	 Tr9cf61MbPQS6IXkw8aFDM+bYkIs2DBU0a6TvoW28+wI++0oWmOaIQ6MWvwhy87SmzoBo
+	 HaS3MzayfTwGo6F6sWN0v9CpiSvRG5OyjOTJqM1a1Q+it34xjeLYgvmT/P0NuOyuiQTBz
+	 xFoiSalGRwPDiG17bue8UgpL3QOhkdZ6YdgLpqhNof5fNtNb5p3QmeK3fMxQon5upDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796349385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349975;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Fsd5YY5q77oo3BKMrGUUcTpnjdPHqYh4hEqVW2FhLN8=;
-	b=w5T6IOERwfhkezRx6Pl+QR5xFP5Lc38pPhDCrxZMwzRiN8vpb9MKnxwYVdzESm2eEr3V
-	 Gs9xVMOkHiET3OaogqMkC7qp902lPiM3szj9lqZ+hKPQ0OckN5mwx4N46ECsA2Z1uy85C
-	 MOkejw6ofbRVtMnTc/9a7zoxjRSrUxlXuVeQKl7Qwh2wFqDwCyJptU5x7ffxKZBeMKfX/
-	 Wu5G4VWQs3O4cM7+HMuEtej0cjqyffWSed3PISH3HJv8SFclV1lzTrfMoifw7flj6hJoE
-	 RWFijATkbKiHJ/L7e3twixtqYVWPs86IWoMnTywP++PlC+vO/dcfQQaFqokO4QuL/nA==
+	bh=LXBLmoH9H2rHU/QFPRql7Yh3BwP63LXeEtRY206C9Js=;
+	b=gS8H36MnnAyQS12XCoyvoQ3TEZzUmRYiT+wEQVVdkftqkfmt00gW1N2RFmlVMa5eR3RS
+	 2tvTrao78eHgb8R45xg2XL1pN028Mfp8Z5wtMybObiod3iIA7oma1r4AGax1k3ObBAcqP
+	 yCdep3XXrDuI9RcxIam2bmgKMuMgUQX4XcfbyAcYnChTPp/qBhi1xW+vAri8I/ZyhLZs5
+	 CVZey73NXXada7g2Oqgg3Q/Yobo6zXOy7tagsRibk0hqTU/hRN59xVB+cchFkWp+DjZ5E
+	 H98ZB/Jr7Zz62BRnxYMpxkUPz4BtEC8PErT2lCUscY+b+flheF0nlSkNJ5N4A67uu5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UI0dhhB6;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o0W87zVx;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F178D606A322;
-	Fri,  4 Dec 2026 01:56:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F178D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91804606A322
+	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 02:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91804606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UI0dhhB6
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=o0W87zVx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fs
-	d5YY5q77oo3BKMrGUUcTpnjdPHqYh4hEqVW2FhLN8=; b=UI0dhhB662+vp5TiXU
-	Bn1xNy64+hVqVOQVD4Lyt1iNCQ9LO96y3nGfy8RPoJmizHdkphwTtgM3wUlYGSJ3
-	hBtfqFNHE46+p0dPDEYidOCP2Lydi5aHTz8QeUwRslybVMOIJXT8sVMxh+JYGive
-	xL4WP789yWPpsVjdPPQ23EED4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=LX
+	BLmoH9H2rHU/QFPRql7Yh3BwP63LXeEtRY206C9Js=; b=o0W87zVxNkdi4R7iqB
+	mhV/6FY0dvDu34W/xY8WO3ETTGll1B084IANYlANnQ4xmvpNKXogMw9bB+fUc0Sp
+	FZQkt2lG0zR4AyZSDucwsxjWwtkG0CFKqn2SW/XdrVzMWFEOF4vlpcm4e+yhpAmE
+	OUDL470R64m7zw5PoOcwCRvEc=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDXX6PDHRJraEzYLQ--.39887S2;
-	Fri, 04 Dec 2026 09:56:20 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3fyQIIBJrg8DpMA--.45812S2;
+	Fri, 04 Dec 2026 10:06:01 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
 Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
 	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] Input: n64joy - depend on INPUT=y
-Date: Fri,  4 Dec 2026 09:56:17 +0800
-Message-ID: <179634937775.74470.7823080482647997053@163.com>
+Subject: [PATCH] HID: use IS_REACHABLE(CONFIG_HID_KUNIT_TEST) for inlined KUnit tests
+Date: Fri,  4 Dec 2026 10:05:58 +0800
+Message-ID: <179634995880.74470.16564934617135542670@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -61,49 +61,77 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXX6PDHRJraEzYLQ--.39887S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJr1DtF18CryDtw48Ary5urg_yoW8Xw4rpF
-	Z8ta4jkr4DXa1Yya1UtFyfuFyUKas7JFy5uFs8G34UZr98urWI9rZ8Ka43JFWUAwn7Aw1j
-	qr9YgF4jyFWDCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU573DUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gTXoGsSHcR2WQAA3S
+X-CM-TRANSID:_____wD3fyQIIBJrg8DpMA--.45812S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFykGFy3Zw47Jr4kCF1xZrb_yoW5Aw1rpF
+	Z5JFW2yrs8G3W0kayjvay5Wa45A3WkJFyF9FykC3yDZF1rAa4kGF90ya4DXry5JayDAana
+	gr95tr1fWF90v37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUjApbUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7glpMmsSIAk18wAA3q
 
-INPUT_JOYSTICK and the N64 joystick option can both be y when INPUT=m.
-The N64 object is then selected for a built-in target below a modular
-directory.
+The HID input and UC-Logic KUnit sources are included by their
+respective drivers. With HID, UC-Logic and the test option modular, the
+ordinary ifdefs omit the embedded suites from those modules.
 
-Only offer the boolean N64 option with INPUT=y. Leave board selection
-and the built-in configuration unchanged.
+Select the includes using IS_REACHABLE. This changes inclusion in the
+existing hosts; it does not introduce a separate test module for a
+built-in host.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 3bdffa8ffb45 ("Input: Add N64 controller driver")
+Fixes: a64cbf3ce631 ("HID: uclogic: Refactor UGEE v2 string descriptor parsing")
+Fixes: a251d6576d2a ("HID: uclogic: Handle wireless device reconnection")
+Fixes: a608dc1c0639 ("HID: input: map battery system charging")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 The original patch was prepared with Gemini. Codex assisted with this
 review and revision (Assisted-by: gpt 5).
-Using a Nintendo 64 MIPS configuration with VT disabled, Kconfig
-previously accepted the driver with INPUT=m. After the change it was
-disabled with INPUT=m and remained available with INPUT=y. This was a
-Kconfig test using the kernel dummy cross tools; no target binary was
-built.
+Built hid-input.o, hid-uclogic-core.o, hid-uclogic-params.o on x86-64
+with GCC 11.4 and W=1 (CONFIG_HID=m, CONFIG_HID_UCLOGIC=m,
+CONFIG_HID_KUNIT_TEST=m, CONFIG_KUNIT=m). With the same configuration
+the 3 affected suite symbols were absent before the change and present
+afterwards. The suites were not run.
 
- drivers/input/joystick/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hid/hid-input.c          | 2 +-
+ drivers/hid/hid-uclogic-core.c   | 2 +-
+ drivers/hid/hid-uclogic-params.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/input/joystick/Kconfig b/drivers/input/joystick/Kconfig
-index 7755e5b454d2cb8d1b8ec8295647c4a47d787d8c..6323e398f3580c01cbb432139472d5715533577a 100644
---- a/drivers/input/joystick/Kconfig
-+++ b/drivers/input/joystick/Kconfig
-@@ -395,7 +395,7 @@ config JOYSTICK_FSIA6B
+diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+index a4d3536c7af29ad8613be998ba31788992090ca2..c97490fa3f8c9b5142a6e402f9c807f80d245289 100644
+--- a/drivers/hid/hid-input.c
++++ b/drivers/hid/hid-input.c
+@@ -2478,6 +2478,6 @@ void hidinput_reset_resume(struct hid_device *hid)
+ }
+ EXPORT_SYMBOL_GPL(hidinput_reset_resume);
  
- config JOYSTICK_N64
- 	bool "N64 controller"
--	depends on MACH_NINTENDO64
-+	depends on MACH_NINTENDO64 && INPUT=y
- 	help
- 	  Say Y here if you want enable support for the four
- 	  built-in controller ports on the Nintendo 64 console.
+-#ifdef CONFIG_HID_KUNIT_TEST
++#if IS_REACHABLE(CONFIG_HID_KUNIT_TEST)
+ #include "hid-input-test.c"
+ #endif
+diff --git a/drivers/hid/hid-uclogic-core.c b/drivers/hid/hid-uclogic-core.c
+index eea4238b9421384b2eb4cb455b79a9ab3076efbb..821cc4a72d84809dd258b22d88fa5db966a4369a 100644
+--- a/drivers/hid/hid-uclogic-core.c
++++ b/drivers/hid/hid-uclogic-core.c
+@@ -657,6 +657,6 @@ MODULE_DESCRIPTION("HID driver for UC-Logic devices not fully compliant with HID
+ MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("HID driver for UC-Logic devices not fully compliant with HID standard");
+ 
+-#ifdef CONFIG_HID_KUNIT_TEST
++#if IS_REACHABLE(CONFIG_HID_KUNIT_TEST)
+ #include "hid-uclogic-core-test.c"
+ #endif
+diff --git a/drivers/hid/hid-uclogic-params.c b/drivers/hid/hid-uclogic-params.c
+index ed16f50f21edc8f7fc16f1144eee21253247d402..8c5617bca7a17ec5255faaf5869f697135d3736f 100644
+--- a/drivers/hid/hid-uclogic-params.c
++++ b/drivers/hid/hid-uclogic-params.c
+@@ -2019,6 +2019,6 @@ cleanup:
+ 	return rc;
+ }
+ 
+-#ifdef CONFIG_HID_KUNIT_TEST
++#if IS_REACHABLE(CONFIG_HID_KUNIT_TEST)
+ #include "hid-uclogic-params-test.c"
+ #endif
 
 base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 

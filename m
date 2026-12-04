@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378468;
-	b=ksX8MmIYYtisFtEgV/J0n4Im8BvE0YYOg0jaIhV33n4AnZej11dduSQxPdoSxVnTYV+U
-	 s5szsoinqn8EFNGjUGESeycafTNhop5rvOn+42I8m9g0zfkCvCGNAaLvua5wEObPIgtWi
-	 vriVK40lO1L+JGlh+t37v4hAwNMwyPGgXew+Tt/r5zSADTIN9Spuk3CDDVC2w/OdwdEfQ
-	 u5pB1EUNzxFAAjwmLssrpn0nQyG/Xa2FZrcssR2QG+EOMTdLJjSovyhtVr39OiF1GWD98
-	 TuMeioJ6+oS2pCUMB1cChsOHJaD0W3UtBcDiaGle+qvAacHF2SVZdA/ZoGxF0VZN/CQ==
+	t=1796379131;
+	b=svJ450zSXL3P+UvqSjFBABLxfNOc37l6Jcvhi/Jc0Fk3LaMrICigOSetLe0w5kuPikGM
+	 k4aX9u8/qZ7rWj/1sbXfqxsF+PqnNVRY32RLYPNdYM3mpas1VH0CD1hXNXjbSQ8gIgc4W
+	 EgQin7itl7zlByZXBxofpc0pF419Q5KbXogRdA9JQLNFViCmYBFeSoAVa3Z2hNe6XeCao
+	 Q2Hm1v5URK4h19XS9UtdpqRYaLeyQoBr/r0+2jDVTPrOjUAQoJZQNhMgSubhUtq5mDm3M
+	 odZqHfsNmS89FdevD3xdfojxOt6xb16kHvx91XPcAk4mh3LiHHoeUHkWG2fewWarzwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379131;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Ueg89IBFy9zSCFqGgfWx/qyL4hu/QFOezVuYToIsxZw=;
-	b=MZ86LkQG50c6SKHwdlAcHL57WWAer7aHOYqkFluP2E0o7K95SSREkM/5zxxKPW3kjfeH
-	 wqEgcCZy6pYcfqqJT5lCq1IISQaVKDh5I9K45eISUWrkAgd9RNa8HBLIJ4u0Tz09wWvPx
-	 oE5D6ldz8Y0VeaT564upfzhwTDDZjtN9bJKuheDY7pADBjkGLRll1MXzZ2/5sNAKcu5sM
-	 7Qa5EBLGil11o805hSIpZKQBOqflaHrSTxyaZTVtZDXMB4An2dhA2SJQdQoH5jej/MZmh
-	 l7MZF5GJclrh3roVLpUqzds20WLMKTUCcqbLeMOM8vCm42k3kpwfdh9PCkw4HVT9bgw==
+	bh=QaBmpwF3NySRdZOOD5HmTzdXQF09nYn09zSd8298vQE=;
+	b=R9pxmpnMDzn2b9Kx34DTq8ctZTM02NvK0hjPX0Ym/jg5Rl1efGYISorjjtm2ziF5NFUc
+	 DbXVBSsnXbxnGdNDZvtPmKtRJmunIwayUeOQmAqusOeT/s0FV1cOE1tSkuxA+XFFf3Vu2
+	 sKqqrQLt/7cChH9wuVKhyFMkq3wxDmJ+Qey+jI0oBLGhKdNGDLvNkYJAcUpDGMdwKLToT
+	 Y35I/BKjRGe/PkX1oeXk9jo1CnC5XZ5zH3PCk68nX9CxX1wp8b3M4kgv7sgKlX2JM2V7L
+	 JuoLGRIBQHRxMQPqfqf8yDA1BDLe9IOaN5jsvjn/qx89eeeO1C0apGG2vhdXxdf24Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ixit.cz;
 	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=Zuyd6reK;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=jFgSTryL;
 	arc=none smtp.remote-ip=84.42.129.46
 Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6206F606A32C
-	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 10:01:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6206F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FC8606A322;
+	Fri,  4 Dec 2026 10:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8FC8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=Zuyd6reK
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=jFgSTryL
 Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 839D85340464;
-	Fri, 04 Dec 2026 11:01:04 +0100 (CET)
+	by ixit.cz (Postfix) with ESMTPSA id 58FD153401E9;
+	Fri, 04 Dec 2026 11:12:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796378464;
+	t=1796379128;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=Ueg89IBFy9zSCFqGgfWx/qyL4hu/QFOezVuYToIsxZw=;
-	b=Zuyd6reKzAQ+mq9ZkOEQ0HzpXSV+umpj68U4B1+PBK+Coc0f8uw8dMixlyHA2o9OQyIk8/
-	K45ACFw8kEvEJa5aj/b6uMhNL1QBbCF9PgGru6p1oUeQjdispVDLnaIICJr/c6H1Q3y4Cp
-	M5u8kcx+dq8lZj8cWLizHK7uPO9n5cg=
-Message-ID: <d21c0091-3fcc-48ba-b5b7-263a69e7a6fb@ixit.cz>
-Date: Fri, 4 Dec 2026 11:01:04 +0100
+	bh=QaBmpwF3NySRdZOOD5HmTzdXQF09nYn09zSd8298vQE=;
+	b=jFgSTryLJoXlcu27XiMrChO7mLZ8DLnrSo1f7twB3GBbaUU+g+hetNi9g2NtKbjvqWHCaj
+	aMDVidMismGBrC/rCnvgfU1AmzzvMm/utgDXAsbDx/+ay+/mw3yIZxebY0EBaZ2eRY+r31
+	nwXVTN/x7303CZPCqXTeDVOJcIbgumM=
+Message-ID: <3e1eeb64-5db2-4c68-afdc-1c4992a08124@ixit.cz>
+Date: Fri, 4 Dec 2026 11:12:08 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,11 +61,16 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/5] Input: support for STM FTS5
-To: sthho law <17236081@qq.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
-References: <20260925-stmfts5-v8-0-0fcf49e2c85f@ixit.cz>
- <tencent_3A2B31024DB51E413C6F87F331098FFBD207@qq.com>
+Subject: Re: [PATCH RFC 0/3] Input - Tap to wake for FT5452
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ Bjorn Andersson <andersson@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org,
+ Abel Vesa <abelvesa@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, =?UTF-8?Q?Guido_G=C3=BCnther?=
+ <agx@sigxcpu.org>
+References: <20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz>
 Content-Language: en-US, cs-CZ
 From: David Heidelberg <david@ixit.cz>
 Autocrypt: addr=david@ixit.cz; keydata=
@@ -111,57 +116,54 @@ Autocrypt: addr=david@ixit.cz; keydata=
  zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
  fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
  ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <tencent_3A2B31024DB51E413C6F87F331098FFBD207@qq.com>
+In-Reply-To: <20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 04/12/2026 09:04, sthho law wrote:
-> Hi David,
+On 04/11/2026 13:54, David Heidelberg via B4 Relay wrote:
+> Sending RFC just to validate if this would be the correct approach to
+> implementing the tap toi wake functionality
 > 
-> I have been bringing a Meizu 16X (SDM670) up on mainline and its panel
-> uses an ST FingerTip controller running FTM5 firmware: chip ID 0x3936,
-> read through the 0xFA hardware register window at 0x20000000; the CRC
-> register 0x20000078 reads 0x000002c0, so the 0x03 error mask is clear.
-> The FTM4 probe in
-> stmfts.c fails on it with -ETIMEDOUT after about 1.0 s, which is exactly
-> what your series addresses.
-> 
-> I have not been able to test your series yet, so what follows is only what
-> I verified from userspace on the raw I2C bus, because the GENI controller
-> of this board returns zeros for register reads and the panel had to be
-> moved to i2c-gpio.  All of it is consistent with your FTS5 ops:
-> 
-> - After a soft reset (register 0x20000024 = 0x81) the controller reports
->    event 0x03, controller ready, on 0x86.  Its firmware runs from flash, so
->    no download step was needed.
-> - Scan mode "0xA0 0x00 0x01" (active, multi-touch) works, and with it the
->    panel reports 8 byte records: 0x13 enter, 0x23 motion, 0x33 leave, with
->    x = ((ev[3] & 0x0f) << 8) | ev[2], y = (ev[4] << 4) | (ev[3] >> 4),
->    touch id = (ev[1] & 0xf0) >> 4, and ev[7] & 0x1f as the number of records
->    still pending in the FIFO.
-> - On a 1080x2160 panel the coordinates run up to 1079 and 2159.
-> - The interrupt line stays low while the FIFO is not empty, so the drain
->    has to happen in the threaded handler; after s2idle resume the same
->    initialisation sequence is needed, as your series does.
-> 
-> If another test platform is useful, I can run v8 on this device and report
-> back.  It is a plain I2C bus, level-low interrupt, avdd and vdd supplies,
-> 1080x2160 panel, and I can iterate quickly.
+> I've tested this patch, it does wake up the phone.
+> The second assessment is let device shell to react to double-tap input
+> device when phone is only in screen-off mode, thus the second input
+> device to bind to (when touchscreen is in the runtime sleep).
 
-Hello.
+Hello Dmitry,
 
-Happy to see another phone may use this driver.
+would you like implementation tap to wake like this or should I figure out 
+something else, or do you have a better approach on your mind?
 
-For the integration tests use the linux-next git tree, where this patch is 
-already commited. Any additional testing is useful. When tested, please report 
-here on mailing list, and if you need specific fixes for your firmware version 
-or something needs to be adjusted according what downstream STMFTS driver (from 
-Android tree), try to send the minimal fix needed against the current codebase.
+Your decision early would help, as for full testing is better when compositors 
+can handle this scenario with two input devices (when screen is off, but 
+touchscreen is not suspended yet and need to show unlock screen after double 
+tap, for example).
 
 Thanks
 David
 
 > 
-> Regards,
-> sthho law
+> Feel free to skip detailed review for RFC v1, I'll polish the code for
+> upcoming v2 submission, after design discussion and approval.
+> 
+> Thanks
+> 
+> Signed-off-by: David Heidelberg <david@ixit.cz>
+> ---
+> David Heidelberg (3):
+>        dt-bindings: input: touchscreen: edt-ft5x06: Add wakeup gestures
+>        Input: edt-ft5x06 - Add wakeup gesture support for FT5452
+>        arm64: dts: qcom: sdm845-shift-axolotl: Wake the system on a touchscreen double tap
+> 
+>   .../bindings/input/touchscreen/edt-ft5x06.yaml     |  37 ++++
+>   arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts  |   6 +
+>   drivers/input/touchscreen/edt-ft5x06.c             | 205 ++++++++++++++++++++-
+>   3 files changed, 244 insertions(+), 4 deletions(-)
+> ---
+> base-commit: 2637bdec0535a2044cd830eba9a79363651d9043
+> change-id: 20261104-ft5x06-double-tap-8022020de323
+> 
+> Best regards,
+> --
+> David Heidelberg <david@ixit.cz>
 

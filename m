@@ -1,77 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366605;
-	b=YDx1sO2iLD0M3vrLb18PKQ96Gkvpmde1tsbSyqt9VCTm4utd1l0EWMgCIbWRYhUYgvAY
-	 zdfof0IITP92bEf34opGm2zWIeH0o7PXMCtxceuxpFvNxNeq7nHTwqO7cOeZtLG/Bmo3w
-	 E595YXUaNeT037bbRGwz6lIeSQppUoBcxWdhjA/+4pK5MuvIvyeyqdGo5EHeAI+OFis3Q
-	 67B++S7Bs6tyXYTk8J06jgSMgicQTkew6dVlsDTrIPZZbViH6vO5PWyZqKRQbxtJDh6vZ
-	 5/MwNqEU5UA4nXVGz0RLAMCVwrJRD1dAi+r28Vs9xcTxnN0EwWF04alzifnizggefmw==
+	t=1796371589;
+	b=BNLYbOP6nKU2DZMzz/PoSgz2cJkafbSlEjm4EFWKUPSR4fyGwBdvr3Odgny0JAtaydXO
+	 ACpFanXScnSGCKqEgdWtM9FXaNmmF+Pqip3Y1nd60EXL3WW6CYfVfs8TyeBDsqXzKyKTu
+	 az1FoGfgh20FKsnnJjqw+KpB4KQrAD2ZlzRXV0KTEWoDxasu9hTUVwQ3d3tJJ79TWNu0w
+	 1pNUmuVEeELiV0RZcTEq0uua1lIHYgelkZ0zFEmM+pHgC93tA9H4wT1jwLRQfAOnQvnZe
+	 ACBo5vCD1xLPPvS5Kx1A7ZHq91/fptIrT8KdjY26so7t+D0M3/2BHtpP+eMN0bwswCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366605;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=zuwDwbpzNhMeByxb32RgwRzB7R6FAhhtNE7JSe7PxPs=;
-	b=z/pwPvKOzxiLfbm/c96nUFXA/gUhEeOzU8mo8Ttp+T/5D6d/+D+CKQysIHroDKUVLOnM
-	 zkZknEGC1Q5bZQQw+SK+3KMn+oTAYn62Bl2ACN0qsc4fQjSQVLHgwY9LyfyJnbUuTF7J2
-	 yZIpDa0nhZAX0DieE299wGJ3KjtXfLlNDdooVyjISTidVwb6PcYyLzDR9XE1Ql5xe6W37
-	 th8GyKNnmVWx5Nhu4GZY1k4s2hd9dE42dJyiax0T8i/4z/effy9VSoLXQwS7oWfLAS+/O
-	 aS4viIp2RxpeNiHnjbBGIEwwL9P1ZKFuJQIRakVHuKt9mQaE/WO+TR5xcKVvmgZgi8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371589;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Z0ElCgY3rxommoDWSOpU09TXZIN5wxhup1PGp1/a63U=;
+	b=35NYHmqBn+v/oXiQuoxAyMldbEqAvqLU9p2Kbhl4IgfTB9JT5kBruzKgGjzCf37YllAP
+	 ABhFavIgqMXUVCucEjuq6bMjc9OIXnSowXQyeCYkeKDdJLP4DPUERKN4JNkhf9lHowIyD
+	 OckNV7thZOw2NT0PZxBmPz+uPFfdxPrUyEAHZwNoOO3EUptv5bUqTeaK9OLVejhRLyxPp
+	 fxB0MCSkTdshzA5oFkh0CAUezcsuZybf/8tX0BXycSV5jCyU4yWGfE+ImZddx+q4ga832
+	 kFd5434A56hRY4jO2nia+jc3ySOuRUjAXacqF/q/t0tqcy68W4mZq73v6zmzBulOs/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nsZ6X13N;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mYDmz2D3;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44118606A322
-	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 06:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44118606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086F3606A322
+	for <linux-input@vger.kernel.org>; Fri,  4 Dec 2026 08:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 086F3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nsZ6X13N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796366606; x=1827902606;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zuwDwbpzNhMeByxb32RgwRzB7R6FAhhtNE7JSe7PxPs=;
-  b=nsZ6X13NzPag7sxtQLGKLBHdln/0i+FkALcjHI9bThEM31ZwDH4YBN1O
-   DSve4tlXB8G0Lok3pY7pLDvw5IheYCh7CLMMM1TUgfpToK0kSSaOtHW7H
-   +cz2x5e4ThtZeUCY7rZYp/OSzANr3JjXdJYncRap6MPfO0QTxkH7+UyRK
-   Ovuh9ltl6LR70+yzmRdLSAedNnVmk8MJVXdk9Se5x0AMPaP9953Gs61IR
-   3CimFf8j00qeCCJX2VDShbfvA77FxC+nBD2f8+3eopeLCIhwJRpnOP8GY
-   rPgfNfTKdqjyuxK07r0wtSxfsLkbzZF9ZhnDpJqWdWFQ3HwqyK/sgDgLL
-   g==;
-X-CSE-ConnectionGUID: Or928Kv7S7u9KVCxEeHs+A==
-X-CSE-MsgGUID: p895EcMaS3mSEUj7wzVTMQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5321735"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5321735"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:42:50 -0800
-X-CSE-ConnectionGUID: hXUGvuIVRF2bHBr3KU/ShA==
-X-CSE-MsgGUID: 2GWyPljoTs6LCcE6ODnBbQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14293164"
-Received: from lixuzha-desk.sh.intel.com ([10.238.208.185])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:42:47 -0800
-Date: Fri, 4 Dec 2026 14:42:45 +0800
-From: Zhang Lixu <lixu.zhang@intel.com>
-To: Maoyi Xie <maoyixie.tju@gmail.com>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
-	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] HID: intel-ish-hid: Allocate hid_devices for the
- largest device count
-Message-ID: <axJgOXJ28ehUSAGd@lixuzha-desk.sh.intel.com>
-References: <20261125090633.1385386-1-maoyixie.tju@gmail.com>
- <20261125090633.1385386-3-maoyixie.tju@gmail.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mYDmz2D3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796371584; bh=Z0ElCgY3rxommoDWSOpU09TXZIN5wxhup1PGp1/a63U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mYDmz2D3sujcJ7Dbv/u4fPJDJqibVbA5AqcXNzJIROFhe9QjnDFyW9JBi3cnA+LgF
+	 moO5EILyWAq20h/R7cCErwIYmmtFXIcmbgmaUEKzVQipNksnq3bZU5ks+WxfXzjJMw
+	 5lf5eKWgwBpA086ZsibHPX4558QPnsuOI2R/PX4I=
+Received: from 1.0.0.127.in-addr.arpa ([113.70.96.231])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 19689462; Fri, 04 Dec 2026 16:06:22 +0800
+X-QQ-mid: xmsmtpt1796371582tyu7hi853
+Message-ID: <tencent_3A2B31024DB51E413C6F87F331098FFBD207@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoeKAXzw3S4/wiwrFspPky+lErIXt1bdSD/tY8iV4XIK2QeP+OXgC
+	 MyC+BNAzYbo9Fnhx0tptADeGmRxQc+hmxkp68PiTzqQh+x7wUy8AmT45PXe7cKMLx/bT+Ut5EzLJ
+	 ocow3lkWOOdkbW5pPTLfizoRYRM+dJaBeOa786CJ+G46enKghkgd5Nzzen5724ibJguASK4F+i22
+	 mZmx9d6XZl3xk4NMR6NFKUOY0FAk0rSgwzJ0rHGx8k7WtyqGpeNZCNPJSvhBFl62N8NfqVnHVHpw
+	 gyw/V0mcegpA4oUPkC5mSVsEWCiVkC56ZRmZuyW02Segi9jbeGHa5Y4UTBZrP2qIl4LHQj6BFYti
+	 DGMIheHuoCmxOxka4NANHGkukPEz8CZpzHrrc7OAy8oQtG9vrM/NiVkjlUmr9kWBkNVDVU5Qi0bc
+	 +boDkOC+bQ8Xj9LIG9J16kW/6CSxzzx3V0yiT1mM0Xi7zmBSaVybx/UbKwX6It7RoKCQfRlLHpYv
+	 8ZUVO9YuoBXubRPbHHS4qzpvG7Js/HR5jRlkd4kKkTpEaFtPTenvj5299Eb+kvvsf5T8aXPTh2LD
+	 P307iLEf+G5kJS5+9nIVlnmqlV4NL3wzqIwb24DenRpCJ9ohQv4kKPX6i9NRwi2oHMcfQpygVFUd
+	 /4I5K64YywYX8CGHXciAeoY6nn4a4Ire3Yr/FgFZjiKEpS5rhPmT7brkipzuotC2vrCyPbAIcCEl
+	 5d5YPtf+kZzPhZ3NiCqfD1aG0YKH68YTbiwffXxBmjGZhNipmHN7loyb6xIZe/J1ovmjRJnAcHcz
+	 RJma5NR+vDL7T4WWQfDAHEGw2HqIaJi/WOeejWkkdepBD1/kNh1yBz74jATC3hXaFfRPTm7ZGMwe
+	 2xgzcJvWcCa4gNEe/U0ECqM+u/GRFn3B+gAmQL/QeK6UbWN5sRqE205FAh0HVPJjp9M7y4+R2zsL
+	 0DOdQVIsHqe6IEsgJA0rRd/efiAjrMX6e9+8XP5rv6T3yvPKYEwrNjawzVYK65ahQVKeUtq7Tavu
+	 Vq/eurBTILq5F4zPXClcxuFowmRAffNsmMuFbunY5nw2iZVYofB0qxz9pRsDI=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: sthho law <17236081@qq.com>
+To: linux-input@vger.kernel.org
+Cc: David Heidelberg <david@ixit.cz>, Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: Re: [PATCH v8 0/5] Input: support for STM FTS5
+Date: Fri, 04 Dec 2026 16:04:52 +0800
+X-OQ-MSGID: <179637149245.34202.4807305593420346909@17236081.qq.com>
+In-Reply-To: <20260925-stmfts5-v8-0-0fcf49e2c85f@ixit.cz>
+References: <20260925-stmfts5-v8-0-0fcf49e2c85f@ixit.cz>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -81,65 +77,41 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261125090633.1385386-3-maoyixie.tju@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 05:06:33PM +0800, Maoyi Xie wrote:
-> process_recv() allocates hid_devices only when it is NULL, with the
-> count of the first ENUM_DEVICES response. It then copies as many
-> entries as each response announces. A later response with a larger
-> count, for example after an ISH reset, can write past the array.
-> 
-> The count is one byte. Allocate the array once for U8_MAX entries. The
-> array is never reallocated, because hid_ishtp_cl_init() and the request
-> paths read it without a lock.
-> 
-> Found with a CodeQL-based static analysis tool that we are developing.
-> Reproduced in a userspace harness under AddressSanitizer. Not tested on
-> hardware.
-> 
-> Fixes: 0b28cb4bcb17 ("HID: intel-ish-hid: ISH HID client driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-> ---
-> v2:
-> - Allocate the array once for the largest count and do not reallocate
->   it (Sashiko review).
-> - The subject changed with that.
-> - Shorten the commit message.
-> v1: https://lore.kernel.org/linux-input/20261123092816.2200718-3-maoyixie.tju@gmail.com/
-> 
-> I used an LLM to help write the harness and this patch.
-> 
->  drivers/hid/intel-ish-hid/ishtp-hid-client.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/hid/intel-ish-hid/ishtp-hid-client.c b/drivers/hid/intel-ish-hid/ishtp-hid-client.c
-> index d1eccdc37e7a..0837af243904 100644
-> --- a/drivers/hid/intel-ish-hid/ishtp-hid-client.c
-> +++ b/drivers/hid/intel-ish-hid/ishtp-hid-client.c
-> @@ -128,7 +128,7 @@ static void process_recv(struct ishtp_cl *hid_ishtp_cl, void *recv_buf,
->  			if (!client_data->hid_devices)
->  				client_data->hid_devices = devm_kcalloc(
->  						cl_data_to_dev(client_data),
-> -						client_data->hid_dev_count,
-> +						U8_MAX,
+Hi David,
 
-Personally, I'd prefer MAX_HID_DEVICES over U8_MAX here, even
-without [1].
+I have been bringing a Meizu 16X (SDM670) up on mainline and its panel
+uses an ST FingerTip controller running FTM5 firmware: chip ID 0x3936,
+read through the 0xFA hardware register window at 0x20000000; the CRC
+register 0x20000078 reads 0x000002c0, so the 0x03 error mask is clear.
+The FTM4 probe in
+stmfts.c fails on it with -ETIMEDOUT after about 1.0 s, which is exactly
+what your series addresses.
 
-hid_devices[] is indexed 1:1 with report_descr[], hid_descr[], and
-hid_sensor_hubs[] in struct ishtp_cl_data, all of which are sized to
-MAX_HID_DEVICES, and ISH firmware keeps the enumerated count within
-MAX_HID_DEVICES as well.
+I have not been able to test your series yet, so what follows is only what
+I verified from userspace on the raw I2C bus, because the GENI controller
+of this board returns zeros for register reads and the panel had to be
+moved to i2c-gpio.  All of it is consistent with your FTS5 ops:
 
-Thanks,
-Lixu
+- After a soft reset (register 0x20000024 = 0x81) the controller reports
+  event 0x03, controller ready, on 0x86.  Its firmware runs from flash, so
+  no download step was needed.
+- Scan mode "0xA0 0x00 0x01" (active, multi-touch) works, and with it the
+  panel reports 8 byte records: 0x13 enter, 0x23 motion, 0x33 leave, with
+  x = ((ev[3] & 0x0f) << 8) | ev[2], y = (ev[4] << 4) | (ev[3] >> 4),
+  touch id = (ev[1] & 0xf0) >> 4, and ev[7] & 0x1f as the number of records
+  still pending in the FIFO.
+- On a 1080x2160 panel the coordinates run up to 1079 and 2159.
+- The interrupt line stays low while the FIFO is not empty, so the drain
+  has to happen in the threaded handler; after s2idle resume the same
+  initialisation sequence is needed, as your series does.
 
->  						sizeof(struct device_info),
->  						GFP_KERNEL);
->  			if (!client_data->hid_devices) {
-> -- 
-> 2.34.1
-> 
+If another test platform is useful, I can run v8 on this device and report
+back.  It is a plain I2C bus, level-low interrupt, avdd and vdd supplies,
+1080x2160 panel, and I can iterate quickly.
+
+Regards,
+sthho law
+

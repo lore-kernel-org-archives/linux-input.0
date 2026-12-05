@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796497714;
-	b=Glx3VZ1b/acrszoGZeemaCcjIfpGCgs8UISv57+IfqbD//i5bl1lgtb9JpljoNElD0sF
-	 aSnsIbbHnDcHWDAFaTYuI+jiAJoCZF/yIu2citqcFU78RzndxbDTxeKMpBUdZeti4Zsf9
-	 oT6Q9lxB1X4NcRaz7+a+ipM/oRCMfbP/ixRoJ3HNdJXhe7lJbHmdVAQ0FAQyIQV2iE2hF
-	 pcOPNE6WsCOSSxnn1zdyaXSs2RM4D3LNzHYIKaphqNbM51d2/wjH6vXZ3xz0VvApJgZx6
-	 sChu4MOIKwEv6Sp/USZRSRIffLW5cDHDZ46U2WGv2IeXNT0cKSB2CtIlQSPRdPoBDXg==
+	t=1796497871;
+	b=oQ3jesfXJ42D+WzWjBTvJ21NT+PxVya6ui0KyYmNNxX3pCs113ynfxBzVfK0sDzu9Fdb
+	 3m3UUfsIcltWAz255TD9uGaz4Kk+Hyh0jS7hvj1RqcOTnPsS561fhoiWPMBwrLzG2G/Sc
+	 1lkbUUMtB4W1M0MPafcRFj2UnmtIoDxR4omiCrXbMWUhK6ahHAN+LeeSh+Va56RiMJ+Vw
+	 NFVuKjrdsfH1qkF//Hg2d0s/xyKqD9V2y9n56dYqyXkEchb4n6AIsTflQ3fFqbwrIrRXX
+	 ZlSUZOZjOwkJ9bEZCBEyOevQhxYYddktWhRhNtDtsmEmerfUrsGZNOqd7SvhY6iYyJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796497714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796497871;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DRReeVqQ7ao+l+Ft2pdD/hH7bhlZZ86Oek4+n+neXJk=;
-	b=o10KSrG8kryIV2Qbn+AwvNJ8peOouBGEcYxDaF9eSHes4geaDVYA5QeO52otmqJ5pzD5
-	 duJWSoAVLYa8qbzgsn9OTJ0vhTd+RKEHHeVpAYj6GTpoxd1NE9meq4QW8ULi0PpZ/qM80
-	 uDN8DC4OYbTxxRCi5XoxHsOWBf2KOdNVUkSLORYHxVHt3Dd+pe99e1OcLJP5bR9B+rnqJ
-	 WGN78+Pm+DkURdAMNb8tRHqzBPLjcFAU66cKXZEjYwOXBaN5DNKGKpNwsHTX1bQbkq1sq
-	 N28Wi4roCadZzBXrwiih+CI37o74C0hf4t6agmjxF04qI66ripamFpvwafzYXo7OQrA==
+	bh=iy1BduMzkwSg6uPM8kH5Ns5bSlus5dMk12YZry7SDPY=;
+	b=GExS2MW3n5wiGhUnJPW4y7jEDh/XH4NaCTPzJSenBOcJjOz8RyYAGjT4wpfKspAOyWw5
+	 JOGqKERICmu+uhqvd1SB98gRkH1zYb5wn5E005hpvWmmxU15mD28YqCWvuhy0KOa/gjnT
+	 5MMmfoZSCTH5z7F5KV5eD9G1K19zQoGx4RiSiXhETlGOzDclePw+6b4wcoJaPo5HjMhuF
+	 YuJkJxJpLRwdwoMDW+OUb2RKemP4HtQjBLXkAq4EaICgCr1Xjx+OFkgQ+ZCR+mZRBGlMn
+	 yZa8RUNxeOJe6OOlOTDyReIWV39C451NmCGaISYBjSRH5bWmTUSV7tzXCUnVZseJqZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCzzv4RK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fL+uvN8R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE77606A335
-	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 19:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0219E606A31F
+	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 19:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UCzzv4RK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7E31F00A10;
-	Sat,  5 Dec 2026 19:08:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fL+uvN8R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875941F00A07;
+	Sat,  5 Dec 2026 19:11:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796497713;
-	bh=DRReeVqQ7ao+l+Ft2pdD/hH7bhlZZ86Oek4+n+neXJk=;
+	s=k20260515; t=1796497870;
+	bh=iy1BduMzkwSg6uPM8kH5Ns5bSlus5dMk12YZry7SDPY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UCzzv4RK65oO4y+1y6F8snf/HuRjucTZa6vvF3pzCTW/9/JUQhNAAtT7WAo8fK6Kp
-	 nxw5pjH7Cmd8fQ5qj8AKHTtB2/Tm62l8UE2dzjz0VcbWc9XVvfhL9C9jZZTR0jLDnO
-	 KKcNNRE4JRmRCseJn5Wtq5wDvWZMM4jXVwsIm8FxRVOoqhBG5h25PTn9hQg/ZUW8i9
-	 h/RYnxpOiSxcEiciFuiWkI6xqhVoO3nIL02+VQ+cnoiVh6Z8RtjVgPfJZjgCHdhfzD
-	 bO7eY05mK7hknV/eCUw63ZAMFID0uayyqnI/G3uBstML6tOa4vRf7I6NvVdNgu/4TS
-	 6SyIkljsikf3Q==
-Message-ID: <sashiko-outbox-251849@kernel.org>
+	b=fL+uvN8RwPqfRsEaz50rs2aDNzrJYcZnMcw3/5EtH+LAgaMMNDHYn8FM9aUCUbpUW
+	 /8AqU0R1eZS/1cXXj41jf9va9lvfA2J68PLAS3jAPuOQv9+qQAe9/t7rjvCBeQONCU
+	 MsmJJVz9/rXrUu9EQiLb/PcO7O9YlstxRgOQS4Vc4yWkLmHIWQOkLtzfcgrwhPdh4j
+	 St0N3asJz8ZRvPyMARbsBiPzl6UajBy3L2Meh4WO6OyAzBJF3hbInNvGq31TJw9paP
+	 HdaoPS7hoiFYB8j2ryiKup15aXxCxogqRPmnoVwo325t7tqVSGPqXb3lBn0S+Wutpy
+	 WH4srupi/MC2A==
+Message-ID: <sashiko-outbox-251851@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/13] HID: haptic: Decouple from hid-multitouch and
- support other devices
+Subject: Re: [PATCH v7 06/13] HID: haptic: Convert to a loadable plugin
+ module
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rong Zhang" <i@rong.moe>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261206-hid-haptic-kmod-v7-10-3eea47035836@rong.moe>
+In-Reply-To: <20261206-hid-haptic-kmod-v7-6-3eea47035836@rong.moe>
 References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
- <20261206-hid-haptic-kmod-v7-10-3eea47035836@rong.moe>
+ <20261206-hid-haptic-kmod-v7-6-3eea47035836@rong.moe>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 19:08:33 +0000
+Date: Sat, 05 Dec 2026 19:11:10 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,129 +61,195 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] HID: haptic: input_ff_create() clobbers dev->event and breaks
-  EV_LED output
-- [Medium] HID: mt_input_mapping() drops HID_HP_SIMPLECONTROLLER manual
-  trigger report
-- [Medium] HID: haptic: hid_haptic_check_prerequisites() misses
-  hid-multitouch stylus
+- [Medium] HID: hidinput_connect() misses driver EV_FF registered on
+  non-first input
+- [Medium] HID: haptic: deferred input_ff_destroy() races with
+  hid_plugin_cleanup()
+- [Low] HID: hidinput_connect() checks >=3D 0 instead of > 0 on haptic
+  setup
+- [Low] hid: undocumented struct hid_device plugins type fixup belongs
+  in prior commit
 --
 
-commit d155e51e55b92ebbcc18762778f9eccc7eddda48
+commit 12dbd9791931128158828d6e3e2e142a60955399
 Author: Rong Zhang <i@rong.moe>
 
-HID: haptic: Decouple from hid-multitouch and support other devices
+HID: haptic: Convert to a loadable plugin module
 
-This commit decouples hid-haptic from hid-multitouch by adding fallback
-input device selection based on whether the Simple Haptic Controller is a
-Collection Application or a Collection Logical, and logs an info message
-when the haptic force-feedback device is connected.
+This commit converts hid-haptic into a loadable hid-plugin module and
+moves its feature mapping, input mapping, and FF registration hooks into
+hid-input.
 
-Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline_0=
-.pdf [1]
-Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
-uidelines/input-haptics-implementation-guide [2]
-Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
-uidelines/haptic-pen-implementation-guide [3]
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35=
+inqda3exwzs3tk3ff@oagat6g46zto/
 
 > diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-> index 40bb641fc1f5d..aae4ff1f0ccaa 100644
+> index 43e9aa60fca9d..ab2366a58de4b 100644
 > --- a/drivers/hid/hid-haptic.c
 > +++ b/drivers/hid/hid-haptic.c
 
 [ ... ]
 
-> @@ -566,19 +567,55 @@ static int hid_haptic_init(struct hid_device *hdev,=
- struct hid_haptic_device *ha
->  static int hid_haptic_check_prerequisites(struct hid_device *hdev,
->  					  struct hid_haptic_device *haptic, struct hid_input *hi)
->  {
-
-[ ... ]
-
-> +	if (haptic->manual_trigger_report->application =3D=3D HID_HP_SIMPLECONT=
-ROLLER ||
-> +	    hdev->quirks & HID_QUIRK_MULTI_INPUT) {
-> +		if (list_is_first(&hi->list, &hdev->inputs))
-> +			return 0;
-
-[Severity: Medium]
-Can a standalone HID_HP_SIMPLECONTROLLER collection on a hid-multitouch
-device reach this check if its mt_class does not set export_all_inputs?
-
-In hidinput_configure_usage(), device->driver->input_mapping() runs
-before HID_UP_HAPTIC is dispatched to hid_haptic_input_mapping() and
-ignores the usage on a negative return.  When export_all_inputs is false
-(e.g. MT_CLS_DEFAULT), mt_input_mapping() rejects HID_HP_SIMPLECONTROLLER.
-
-As a result, haptic->manual_trigger_report remains NULL and
-hid_haptic_check_prerequisites() fails with -ENOENT, leaving haptic
-force-feedback uninitialized on those devices.
-
-> +	} else {
-> +		list_for_each_entry(report, &hi->reports, hidinput_list) {
-> +			if (report =3D=3D haptic->manual_trigger_report)
-> +				return 0;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does requiring exact pointer equality against haptic->manual_trigger_report
-miss the stylus hid_input on composite Windows 8 touchscreen and haptic pen
-devices bound to hid-multitouch?
-
-In hidinput_connect(), input reports are mapped before output reports.
-For a HID_DG_PEN application containing a HID_DG_STYLUS physical
-collection, mt_input_mapping() overwrites hi->application to HID_DG_STYLUS
-while leaving report->application as HID_DG_PEN.
-
-When manual_trigger_report is mapped next under HID_QUIRK_INPUT_PER_APP,
-hidinput_match_application() compares hidinput->application
-(HID_DG_STYLUS) against report->application (HID_DG_PEN) and puts
-manual_trigger_report on a separate hid_input.
-
-That separate hid_input is either discarded by hidinput_cleanup_hidinput()
-(dropping haptic force-feedback) or populated with only BTN_STYLUS by
-mt_input_configured() (attaching FF_HAPTIC to a separate input device).
-
-Matching report->application against
-haptic->manual_trigger_report->application, or avoiding the mismatch in
-hid-multitouch, would attach force-feedback to the stylus.
-
-[ ... ]
-
-> @@ -586,17 +623,22 @@ static int hid_haptic_check_prerequisites(struct hi=
-d_device *hdev,
->  static int __hid_haptic_input_configured(struct hid_device *hdev,
->  					 struct hid_haptic_device *haptic, struct hid_input *hi)
->  {
-> +	bool driver_integration;
->  	int ret;
-> =20
->  	ret =3D hid_haptic_check_prerequisites(hdev, haptic, hi);
->  	if (ret)
->  		return ret;
-> =20
-> +	driver_integration =3D haptic->input_dev =3D=3D hi->input;
+> +static bool hid_haptic_plugin_bound(struct hid_device *hdev, void *data)
+> +{
+> +	struct hid_haptic_device *haptic =3D data;
 > +
->  	ret =3D hid_haptic_init(hdev, haptic, hi->input);
+> +	return !!haptic->wq;
+>  }
+> -EXPORT_SYMBOL_GPL(hid_haptic_pressure_increase);
+> +
+> +static void hid_haptic_plugin_disconnect(struct hid_device *hdev, void *=
+data)
+> +{
+> +	/*
+> +	 * The FF device must have been destroyed when we reach here, but if
+> +	 * something goes wrong, leak our private data and pray...
+> +	 */
+> +	if (!WARN_ON(hid_haptic_plugin_bound(hdev, data)))
+> +		kfree(data);
+> +}
 
 [Severity: Medium]
-Will hid_haptic_init() break EV_LED output now that hid-haptic can attach
-to generic HID input devices such as composite keyboard and haptic devices?
+Can deferred input_ff_destroy() race with hid_plugin_cleanup() and cause a
+use-after-free on haptic or on unloaded hid-haptic module text?
 
-hidinput_allocate() sets dev->event =3D hidinput_input_event, which handles
-both EV_LED output and EV_FF (by delegating to input_ff_event()).
-However, hid_haptic_init() calls input_ff_create(), which unconditionally
-overwrites dev->event with input_ff_event().
+If hidinput_connect() fails after hid_haptic_init() (for example
+input_register_device() fails with -EINTR after device_add()),
+hidinput_disconnect() calls input_free_device() on the unregistered
+hidinput->input without calling input_ff_destroy().  When a concurrent
+device_for_each_child() iterator still holds a reference on &dev->dev (or
+under CONFIG_DEBUG_KOBJECT_RELEASE), input_dev_release() and
+hid_haptic_destroy() are deferred past hidinput_disconnect().
 
-Because input_ff_event() returns 0 for non-EV_FF events, all EV_LED output
-such as Caps Lock or indicator LEDs is silently dropped on the attached
-input device.  Restoring dev->event after input_ff_create() would keep
-EV_LED working.
+CPU0                                CPU1
+hidinput_disconnect()
+  input_free_device()
+    /* klist iter still holds ref */
+                                    put_device(&dev->dev)
+                                      input_dev_release()
+                                        hid_haptic_destroy()
+                                          destroy_workqueue(haptic->wq)
+                                          haptic->wq =3D NULL
+hid_plugin_cleanup()
+  hid_haptic_plugin_disconnect()
+    !hid_haptic_plugin_bound()
+    kfree(haptic)
+  module_put(plugin->owner)
+                                          kfree(haptic->stop_effect...)
+                                            <-- use-after-free
+
+If hid_plugin_cleanup() runs before haptic->wq is cleared,
+hid_haptic_plugin_disconnect() hits the WARN_ON() and leaks haptic, while
+hid_plugin_disconnect_with_err() still drops the module reference, allowing
+hid-haptic to be unloaded before hid_haptic_destroy() executes.
+
+Calling input_ff_destroy(hidinput->input) before
+input_free_device(hidinput->input) in hidinput_disconnect(), and clearing
+haptic->wq last in hid_haptic_destroy(), would avoid both races.
+
+> diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+> index 80cdd2f2beffe..05025746c80e3 100644
+> --- a/drivers/hid/hid-input.c
+> +++ b/drivers/hid/hid-input.c
+
+[ ... ]
+
+> @@ -2409,21 +2424,43 @@ int hidinput_connect(struct hid_device *hid, unsi=
+gned int connect_mask)
+> =20
+>  	hidinput_change_resolution_multipliers(hid);
+> =20
+> +	/*
+> +	 * If the driver manages haptic, honor its choice and do not register
+> +	 * any FF device ourselves.
+> +	 */
+> +	driver_ff =3D hid_haptic_connected_to_input(hid, NULL);
+> +	haptic_ff =3D !driver_ff && hid_haptic_input_configured(hid, NULL) >=3D=
+ 0;
+> +
+>  	list_for_each_entry_safe(hidinput, next, &hid->inputs, list) {
+> +		bool first =3D list_is_first(&hidinput->list, &hid->inputs);
+> +
+>  		if (drv->input_configured &&
+>  		    drv->input_configured(hid, hidinput))
+>  			goto out_unwind;
+> =20
+> +		if (first && !driver_ff) {
+> +			driver_ff =3D hid_has_ff_input(hid) || !(connect_mask & HID_CONNECT_F=
+F);
+> +			if (haptic_ff && driver_ff) {
+> +				hid_info(hid, "prefer driver's FF over haptic\n");
+> +				haptic_ff =3D false;
+> +			}
+> +		}
+
+[Severity: Medium]
+Can this clobber and leak a driver's ff_device when a multi-input HID
+device registers EV_FF in drv->input_configured() on a non-first hidinput?
+
+Because the hid_has_ff_input(hid) check is gated on first, driver_ff stays
+false and haptic_ff stays true on later hidinput entries.  If
+hid_haptic_input_configured() then calls hid_haptic_init() ->
+input_ff_create() on that same input_dev, input_ff_create() unconditionally
+overwrites dev->ff without destroying the driver's existing ff_device.
+
+Also, deferring !(connect_mask & HID_CONNECT_FF) until inside the loop runs
+hid_haptic_input_configured(hid, NULL) unnecessarily and logs "prefer
+driver's FF over haptic" when the driver simply omitted HID_CONNECT_FF.
+Checking !(connect_mask & HID_CONNECT_FF) before the loop and checking
+hid_has_ff_input(hid) on each iteration while !driver_ff would handle both.
+
+>  		if (!hidinput_has_been_populated(hidinput)) {
+>  			/* no need to register an input device not populated */
+>  			hidinput_cleanup_hidinput(hid, hidinput);
+>  			continue;
+>  		}
+> =20
+> -		if (list_is_first(&hidinput->list, &hid->inputs) &&
+> -		    (connect_mask & HID_CONNECT_FF) && hid->ff_init &&
+> -		    !hid_has_ff_input(hid))
+> -			hid->ff_init(hid);
+> +		if (first && !driver_ff && hid->ff_init)
+> +			driver_ff =3D !hid->ff_init(hid);
+> +
+> +		if (haptic_ff && driver_ff) {
+> +			hid_info(hid, "prefer PIDFF over haptic\n");
+> +			haptic_ff =3D false;
+> +		} else if (haptic_ff) {
+> +			haptic_ff =3D hid_haptic_input_configured(hid, hidinput) >=3D 0;
+> +		}
+
+[Severity: Low]
+Should this check > 0 instead of >=3D 0?
+
+__hid_haptic_input_configured() returns 0 once haptic FF is bound and 1
+while still waiting for the target hidinput.  Using >=3D 0 leaves haptic_ff
+true after binding succeeds, so every remaining hidinput on a multi-input
+device keeps calling hid_haptic_input_configured().
+
+> diff --git a/include/linux/hid.h b/include/linux/hid.h
+> index f881f5631cfe5..4ea9cb4b49f9a 100644
+> --- a/include/linux/hid.h
+> +++ b/include/linux/hid.h
+
+[ ... ]
+
+> @@ -765,7 +771,7 @@ struct hid_device {
+>  	struct hid_bpf bpf;						/* hid-bpf data */
+>  #endif /* CONFIG_HID_BPF */
+> =20
+> -	struct hid_plugin_private *plugins[NR_HID_PLUGINS];
+> +	void *plugins[NR_HID_PLUGINS];
+>  };
+
+[Severity: Low]
+This type fixup isn't mentioned in the commit message and is unrelated to
+converting hid-haptic.  Should it be squashed into commit "HID: Add
+hid-plugin framework for loadable plugin modules", which introduced struct
+hid_plugin_private?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-hid-haptic=
--kmod-v7-0-3eea47035836@rong.moe?part=3D10
+-kmod-v7-0-3eea47035836@rong.moe?part=3D6

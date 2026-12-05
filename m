@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796509617;
-	b=guWbKLwf2eVRJDVtRHIJTf455eW3W7WPKKf4bxi0P/mZiUAys46TkDkMn/cu/HmkmxEA
-	 Q0IO8QbUswmGmJW1q/Sbo0viCYxE0NuhG/EwJEurJ5EfOw0BKS3oecqgGE4DKto6GtTRt
-	 LYmcoBZf5FOOpk8D1bTZXKJwrQ0L6ZxNAZVXwqqJje/XMfw0HooJ1VLchUjiZjgczbpWj
-	 jJs7BuMdSZGeOv2/Yv1wf0LzrzV7cbVcD+2H4m0Iz/1W5oubKUpM4EiIO0YHdXwU7wKv9
-	 8+zXA/ecX0jGCQxhpNoArTblPUJ7dLv+TpseHTnAqMAcaIydsspgXici++jWaKP4/zA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796509617;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2mLqLaleIbR5+PONjagMTMSnph3ol9+J9Pc5gU9t7Qk=;
-	b=lPT+odBod5pmL+sjDd+x1PhgcnXRe19eJ/mWXi4DvFNuvx0LyJTL/49HIcixERhjfnXx
-	 tW91H5Zfpr+TX/yVVCQFIQc739eYTj/ktjcKHvWnjcJaEAnuE0rM7Ve3EBw5SG6VmU2wc
-	 4W38Fpw9nqsdnNBKgPctzIG/D4YWgarg8njPRC+CJ9x1EteJ6YQrw4a1DVixw1yd5xKp1
-	 XuVi0rOps0T+MhVh0MxwL85E7Ch/kbmOx17MPeM3teujO0CRQ3Y2KbbUwZKJGZXIWIwX6
-	 YiigmhtCZRi9fdd6kENwsUt5JpjsNX2PaU14jl6GrqQ0cLBEVBM7E/UgpmPB864nGvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=FzkbeDzr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.22
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010022.outbound.protection.outlook.com [52.103.2.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796514380;
+	b=bGyyJSODtWfRY6LB/gGxa+HllohJI2wUyDCh+PxBYJDW//hfvHjahSWAuSYLlnXH7Aii
+	 jp0AWG5Kp+OzPUZYttu2zg6qcUtXOv6A1JnhkmAeHZ7RU4eeU3lh48FI35dGZx2Su6npm
+	 S2hLIsre4tPt9214OOErRc4D3B1zphqFHw2y7XzhhKBbext2v22l8zztduLT2h0po8Xy5
+	 BOV6OLP/DUOziW3sTH42cx8PLpKlGEuqK6s1MKcOn8RQv2hmpxmtbAkPLuwWYFzmlE3yV
+	 D4C5+ND9nPnSszlwbYLGmU0LB2KkDEsMxxfXLsNe8YM9dVHe5wo2jJn3omnvo86oRlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514380;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=0Bp7c8VPZ2P8pnVCUCxS5BuM1vX8Ur5Mb3OI6bDP9JA=;
+	b=jv1N2MlJgD8Xv7tCUaJBzFV0iT69XRsNDH6cM6Nl/XTm/GDOeXToJsswoK3C5EeadtYN
+	 i4cs78YhbuPuR6eXZAPc5T9IIZlA8RGp4RsVX6Wk6HLdhZbdOQNB7Mi9NimoJSEeI0rjh
+	 0TxueGPb6yJhupZNFTjHg0GnMIM8c0WVrjj3xg1awNX9aV+VQu/R/pFuKkYL1hWriOyJe
+	 A7tHVBkXrb2UiGAut19C0h6dhqUkoAo55BWOfxDspvup3lyrZbDy2b+48sqe7VvBJrvFA
+	 78pzjADVolfejqCEYXQ24vGcabENIC0WpQkUZZzuU+UIo0tWDAt/Z/MzEBdCF3EEZhA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=AAgIGyj7;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1DB606A31F;
-	Sat,  5 Dec 2026 22:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D1DB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D488E606A322
+	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 23:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D488E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=FzkbeDzr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CvDWJSJwiUwt36IKrK+6gUxVYh6nfaW9CS9fL75w9hcvzRWt+FJcmpvFXwfqpFKdAfRFUDVnuAzU2MAje9sVeKizB5MAKfFB6k5bBLUDlTkfiNBMsRWmsN/ZPbcnaI2UJu3BHh2z3ZTaDbQTZ9fFWhdfrTuW5olL3Bz2mm1sIBSrTYV6Miv4//y1gccOnCGctW6rkET9Brxm5KDEDCGXWH5UDql+gVkbkZa8JKWo6sD4RJHnLAhx4NOEsZ2/NPcd5uJkDKu8zRo0azk3vMJcOhWLPIRU9Ah20cUs45EIkku7h8HJfVyLWeMof99mkijXJB4gvVIFsWdagxmrlp0qBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2mLqLaleIbR5+PONjagMTMSnph3ol9+J9Pc5gU9t7Qk=;
- b=S9oVIkd2bR7oGjCFuR+r3m7n1JLsqci4iX9o4RTCQzol/e9/OMukv7loj5WlnCe03ugcx2z4N4v3C5Kny/63kEy3Q84jwdRN4dPeBNCaMQuaAYBgxxvIMD7cc2e1vF4O7FyVDkZTnPzGdrV9oRnQuoKizMA0yR9XfQaLo5xtxnTJlcpsZduoqOFwGavmcBB3DPK590id8p9SE1M02T6/V2kLEtbInodghzE5khCNl7C4YDmgtvK+4LRsj2KcHMl8t8v68LJm67qb9YJreZagxWcx/LXYV2Y75pvUiDIjYG796sjYurDPuEBMn8mAgM1JToT2mnamRQlOyy40RMeWeg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2mLqLaleIbR5+PONjagMTMSnph3ol9+J9Pc5gU9t7Qk=;
- b=FzkbeDzr30vZGx8fFM7fOPjw+1yFT06vUq8R14FOGLHOPencxdSEsZ6eotsry2Fe9KxNOWthbfHuuQ4gtjlF/aGuA1ltutifTX4ZAdpI+c70SgbuE8OlDXKXefCN7ZWe1V4YQEmdlMOtmzCS1de8l42cUSRKjmXjqIx7jLe9tX3+7NWBcvv+Xj08wwx8QzUw8+KqoAsKbqB/Re0eMYrLG+7N6VBBMiF2eJXy2CnwuT4eMtji98EWDVqJ5lgKUzP8V5KUKxMb8SGTIUrae2HZi9GxxBq93IBGPnmghUTtUN6WB3x7SRPIM9YGhCpqjGajiG9yglhzZxoJaoZ65ynwvQ==
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
- by IA4PR12MB9836.namprd12.prod.outlook.com (2603:10b6:208:5d0::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 22:26:54 +0000
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.009; Sat, 5 Dec 2026
- 22:26:53 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: linux@roeck-us.net
-Cc: bentiss@kernel.org,
-	chernyakin.victor.j@outlook.com,
-	corbet@lwn.net,
-	jikos@kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rdunlap@infradead.org,
-	skhan@linuxfoundation.org
-Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
-Date: Sat,  5 Dec 2026 16:26:43 -0600
-Message-ID:
- <SN1PR12MB2528BD9060331735F97F0C59A5492@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <574b68aa-14b0-4b52-bfc6-6a3e10244288@roeck-us.net>
-References: <574b68aa-14b0-4b52-bfc6-6a3e10244288@roeck-us.net>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH0PR04CA0097.namprd04.prod.outlook.com
- (2603:10b6:610:75::12) To SN1PR12MB2528.namprd12.prod.outlook.com
- (2603:10b6:802:28::33)
-X-Microsoft-Original-Message-ID:
- <20261205222643.231726-1-chernyakin.victor.j@outlook.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=AAgIGyj7
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id ZrF8xvdXkV16IZzSNxZx4v; Sat, 05 Dec 2026 23:46:19 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZzSMxiMFS2M28ZzSMxKqVt; Sat, 05 Dec 2026 23:46:18 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b14a24a
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=UlD8ZINGwkgqAI__ffEA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=0Bp7c8VPZ2P8pnVCUCxS5BuM1vX8Ur5Mb3OI6bDP9JA=; b=AAgIGyj72l85
+	1J79ET0JM/kkzObQygQeZuypqqtBZXWec0SLBxAxl+cQ2yLzxTTtBkTieS9ZsHaCY9ZVeLdPr3tWm
+	mwyx42kAc/3FkNPvZmEharAAo2AxTPjF+2iPiH0ciiHdAtQeWG4NedzzZFOUaLKuPgkmBrHQw7+Eu
+	OBZc2jCzpcakkJ3Hi4MEo70rAi8vDnfOO/Mf6Wv6dJUKFe2R3DmbsuzzkNBpSp/dxmLcOvC90YUuI
+	+uKO4iKAEuLzyFC6Ofr/lfpZ9WBAuKbKlWM3qhT7lh2ExG978beGTxTLGBC3A5PqPyPyFQe0qDaZ/
+	Hw7zaNwyqkBvF/BpwVvYWA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35644)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZzSM-00000003HQH-0SEk;
+	Sun, 06 Dec 2026 05:16:18 +0530
+Message-ID: <fd216a85-cf51-4d70-b1d3-29b81ed5074c@roeck-us.net>
+Date: Sat, 5 Dec 2026 15:46:16 -0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,115 +75,115 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|IA4PR12MB9836:EE_
-X-MS-Office365-Filtering-Correlation-Id: 41f46959-8acc-47c0-b1f4-08df531edcfc
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|24121999003|23021999003|5072599009|15080799012|41001999006|25010399006|8060799015|19110799012|4140399003|12121999013|24021099003|22091999003|260925184616899003|51005399006|440099028|3412199025|40105399003|26121999007|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?ZbgrgORNSZAZtXZZ2C+wHbtL5o9T6O/3JU8WC/04uHwi/OBZgfjPzcqxvBmg?=
- =?us-ascii?Q?WRrO/IX5wMv5JQaEYVN4Kt7+DT+ZxmMlqreawz77EKYGK+PfAVJ9Uts6wxAy?=
- =?us-ascii?Q?9uVieDR7vuJf4c0XbB84Rxq0cJFLH7XpiC6KnG+SZyCx/a3lXD6eeHksTIRC?=
- =?us-ascii?Q?GuS1xpUw5l00aSMBq9RCLaR4JZ73XLY39zV/nINolTX5kowz85RSKthznTzp?=
- =?us-ascii?Q?NV9pG+03T9sVPk5zgZ7am/PVelJEY9bjSzuj83OgCUjz9zA14robVZ6/WLu0?=
- =?us-ascii?Q?tdZcQRWX2TITXMlNmumLSanTCFDCqwK7BGPIT8JEM/Ln66W3mykBna3YGvKt?=
- =?us-ascii?Q?pS7HhT/2Rm3Orqs9WPkfByvuDKbsRJn0n/CZe8B8o10YD0B8hAo3KfDbpnYe?=
- =?us-ascii?Q?Q1TEqQmNfIOZSYCSMlD3f5Cavx4kCwLsQT1plM8qqqGJCCrNi+YvJLqUp9Vk?=
- =?us-ascii?Q?NxLfoWpWKG7MsnRHHPp4ly4mG3lrruFiC4MrR11IqnCiPU+NaFnmtE71Ty2v?=
- =?us-ascii?Q?5zTXfb0nqV25iLwWP5J6+9me3Qrphg0HyIakgQ6apvsvawCsD9kdsz9Z0rIg?=
- =?us-ascii?Q?XqUKPEN0YOrJT2jGRHGhzAG/OfTXr2OsQgidijOvFD2wdNp+0cw8IU5cTDWE?=
- =?us-ascii?Q?mHkTCnFyyhs9GBgKXUJGxLUm7o14gCXjhaVjhxddAk06lU05fUfGMzK425ZT?=
- =?us-ascii?Q?Vbl3oS5bako3JfHPudjaCFIfv0viA0dkI43JABV2j3QXU3JLJ2YjJ+Uab67q?=
- =?us-ascii?Q?hijyje7bD+4p2by8f24tuDxZJn4illRNHCHy7q3xQGajvX0ghBgbR3zAhW0s?=
- =?us-ascii?Q?yScCYp8Re+cNOT5IWPvQA5X3KVUGX4ljVvZ70FahbPzI/+8NIV9Z/wzAKTNR?=
- =?us-ascii?Q?O3MTEdF6t0yYsK+SUV/uy77kv+t67uqi2qYPlxmhOxdhgKdO+NXAz+UkXF88?=
- =?us-ascii?Q?LZJzP62EUt5wPZhzWsZF3xNpIqv1M+HFILrK3tWkXcTShaYlNAz480s6/z85?=
- =?us-ascii?Q?gtxtACrfcpEiHpf4SaoStmyC0P4I2sfaEln2pvSsRiRgbrkZQFFkwsE4tsqj?=
- =?us-ascii?Q?yluG+E6AeTVhWlidkjVMHnyMrFLYfzua3z9q+G3NYTTb+gVHGWGSP4fcrMAf?=
- =?us-ascii?Q?B2S6Sdx815bt?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?AmxrvwqtalPx7S8S3emf2wbcXj6tYpChnah4DAYeX+KtlYklRK0+WWP2eYnz?=
- =?us-ascii?Q?GFB5RG5hB0lkgTForYhjZF7opA8t9xkJW0tLhoDd8FSMziY1laCPZrFerbAl?=
- =?us-ascii?Q?wUOCd32TsjrQiA/iz63XEAgPQlpu+Y1bIPmsurtCeqiTt22FNylrPIqjDNFu?=
- =?us-ascii?Q?L/bPGKzcUOA2aGOQdiPduqK6TSq++D7OcWC43am1lXibWsYTWy2Y4mBbeiXt?=
- =?us-ascii?Q?t7ek6wkA+Ln9BzOMt5C2rfGbIVF7jkMvmPMtzL7vzkMPodNDBTB+EGC0xrzf?=
- =?us-ascii?Q?uu3iLDIidLCqc02rVVTiddrzPWq47ElJlzrq7S11YllFCZgQZf5umdOzsMCf?=
- =?us-ascii?Q?uDs1FaL7wTFLYQkNRxKBDTl72NPOlvZNY7zTmLQB0MugaU8MQtD6UL2Aj19Q?=
- =?us-ascii?Q?nt137jX+F1h+3jRa/x7YOFbp0KVm8mSU1D2jm+W12PXPZcmOzbIHZyalA6YN?=
- =?us-ascii?Q?RcoaEr0cVKyurfE+vV97aAxBcSYdeTgarBviuQ9NEPS42QKrtiVrepDu+zGg?=
- =?us-ascii?Q?g9AkyL7uzV61/RlvJhTFCkusdr8F99BR6cBM66MWG94cNHx8P0g9VaOYdjj7?=
- =?us-ascii?Q?euWdDPyYrUhxJbucXkmjXzxFTbEGfJNiMs0kkwk7VSqtwUaSV1IWUHydFrpd?=
- =?us-ascii?Q?ZYgP0KgSPtA11Ovm9FqLukS7OPuSLXrvdlr1BMV4/8rWIcX6Df7fCH1Ai3nC?=
- =?us-ascii?Q?XHzj6/z77xOu7fLUhfg5OKfSZj/ol1rk6E4Vl3G/+Guq/T6cMfMywBVtTdg9?=
- =?us-ascii?Q?SH67u/FFArPZJY+gmo0i1wFdYhtbQdZerHBNf0qcHblmoNuR8giLjysxl4gu?=
- =?us-ascii?Q?CjG6busnoc+FxvPkNwB5ZKEQN2rUkawhXzFhWurSP9SG2KTVIQ17Ag0vYGWu?=
- =?us-ascii?Q?cPWtXiFONtVcrLQRTvJvv0stUR/6ookjHAg9deDf5c/uml0wixXX6AnQxWDJ?=
- =?us-ascii?Q?Lv1ZgIwOv9I0xwy9p6XY4anfToKnDIxRvU7mc9OdXlZFnSWexyhgF+LQIFXu?=
- =?us-ascii?Q?n3HYOHQ6NPlEEyx+LIu4/xv7LEbOzqvf1NUSk/naIfYn03HDTtZ/eDi8OOIq?=
- =?us-ascii?Q?X5ARih+m8AVuFUvfhcDgPcC79Up6wLjivwGs/CznEeX7GZZLjMEUq2whbkf3?=
- =?us-ascii?Q?Vw0Bn7OAj0b8h1GpTl1XsUSU+u/wahI6nL3i1l0m+6xPzMjMjcrBU0nQpSC9?=
- =?us-ascii?Q?D+102PrjDLkbTtAWZZJ87KCapf+uaRTv+kAc93h2O89xL0mddigjhy5XlLb5?=
- =?us-ascii?Q?aJupFS0BSsULprJVeoRNjKyLM8l2L3J/28LE81f9EEgzVhsdQFdKYyNUBQwg?=
- =?us-ascii?Q?dWlcgIbZ7WqKCzYXwEOOljD07wsbLMT5p01dedc2kLRwq6zFd+0VvlLAPtmk?=
- =?us-ascii?Q?sWKxkj4F98zvlB1mldI13xYaszd54r99ZnwP71Ti/ulDuG7JaA=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 41f46959-8acc-47c0-b1f4-08df531edcfc
-X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 22:26:53.4675
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB9836
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+ sashiko-bot@kernel.org
+Cc: dmitry.torokhov@gmail.com, linux-hwmon@vger.kernel.org,
+ linux-input@vger.kernel.org, sashiko-reviews@lists.linux.dev
+References: <sashiko-outbox-251860@kernel.org>
+ <SN1PR12MB252817634625A6E5A531FABDA5492@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <SN1PR12MB252817634625A6E5A531FABDA5492@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZzSM-00000003HQH-0SEk
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35644
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNTGBpyeIXkQimRJ7qy1GaKOGUtYCFTvCzPs3q+i09G9sn0EM/H9Y09+OvwEQ6JsktJ6WHv9PVyL3XO1GugTY6ZXLOrw27vJzjdZDFxIgCpdlEH1C612
+ Dm2o0KiMtqaHsN8D6mzImUXKmu5Dl7uTaM02DXK8sjyhCFw5OTujPEpQ7iH6KT2E0n0gyvd/TAxYLOExagXMhIZiXy2NCekcn7B8isSoKFQLJGvwx0+hpDDc
 
-> > This is a USB fan controller (VID 0x1532, PID 0x0F3C) that supports
-> > up to 8 connected fans. The driver exposes their RPM readings and allows
-> > setting their PWM duty cycles.
-> > 
-> > The controller can report which of its ports actually have fans connected,
-> > and whether those fans are 3-wire or 4-wire. The driver uses this
-> > information to limit the exposed sysfs attributes to meaningful ones.
-> > 
-> > Although the controller supports hotplugging fans (it can generate an event
-> > when this happens), I've chosen to not implement this in the driver,
-> > because it seems like a big headache (manually tracking and dynamically
-> > adding/removing all those sysfs files) for little gain (is anyone actually
-> > hotplugging their fans?). Instead the driver just queries which fans are
-> > present once at startup and goes with that.
-> > 
-> > Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-> > ---
-> > 
-> > I've included two nonstandard sysfs files that expose the controller's
-> > firmware version and serial number. I know the contributing guidelines
-> > discourage nonstandard attributes, but this seems like a reasonable use,
-> > for this kind of extra info? If not I can remove them.
-> > 
+On 12/5/26 14:18, Victor Chernyakin wrote:
+...
+>>> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
+>>> +{
+>>> +	unsigned long timeout;
+>>> +	int ret;
+>>> +
+>>> +	++d->current_sequence_number;
+>>> +	d->current_sequence_number %= 31; /* Synapse also wraps around after 31. */
+>>> +
+>>> +	d->report.sequence_number = d->current_sequence_number;
+>>
+>> [Severity: Low]
+>> Is there an off-by-one in the sequence number wrap-around?
+>>
+>> Using %= 31 wraps 31 to 0, so sequence number 31 is never emitted and the
+>> counter wraps after 30 instead of after 31 as the comment states.  When
+>> d->current_sequence_number wraps to 0 on every 31st transfer, an all-zero
+>> response would also pass both the checksum and sequence_number checks and
+>> return -EIO immediately instead of retrying.
 > 
-> Please use debugfs for such attributes.
+> I messed up the comment, the code does match Synapse though.
 > 
-> > Tested by manually poking sysfs attributes, and in CoolerControl.
-> 
-> Not an actual review, but this is what checkpatch reports.
-> 
-> CHECK: Please use a blank line after function/struct/union/enum declarations
-> #404: FILE: drivers/hwmon/razer_pwm_pc_fan_controller.c:103:
-> +};
-> +static_assert(sizeof(struct razer_pwm_report) == 90);
-> 
-> --> Add empty line
 
-I think the visual coupling makes sense here, but I see existing drivers
-doing it both ways. I guess I'll add the line just to silence the warning.
+That seems unusual. It makes the sequence number space 0..30.
+It _might_ make sense if the sequence number space is 1..31 (with 0 being
+invalid), but that does not seem to be the case here.
 
-> WARNING: msleep < 20ms can sleep for up to 20ms; see function description of msleep().
-> #451: FILE: drivers/hwmon/razer_pwm_pc_fan_controller.c:150:
-> +		msleep(10); /* Synapse seems to use approximately this delay. */
-> 
-> --> Use fsleep().
+Sashiko's concern is specifically the use of sequence number 0,
+with could result in accepting an all-zero response. Is it possible that
+the intent is to use 1..31 for sequence numbers ?
 
-Done
+Thanks,
+Guenter
+

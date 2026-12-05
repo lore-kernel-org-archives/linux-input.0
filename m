@@ -1,65 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796507212;
-	b=0YyNS/Yi284kB8jmoFDbN94hw5uiUpLd8kuH9L274qJlvPO0uDU6kwFMBI2/E/ywJR0h
-	 feJ18rKQ0G30hwIaZss8uyBAs7+c1cSeGzeiAdhwjTADvCGiBIjWlo25QRJs0GERY6huS
-	 MkDOLgGQGVQaf0KvokywLE2R23YnZCd3/TKT6sJHWzWggw/T9ygy+4cdBoLnG2QpADVPH
-	 oJlMAFzr+DaQKbw6RVh9UtMmuVuONCaGhI2FY2vXrcXPfCFRjXwNqp3+4XSEysa5EempW
-	 FoyrbZTnq+ktYfGScLzxjw6CX/j74qOj/QHbfCMyAGKfROmHLzXISMu8xhy4EKlnDRg==
+	t=1796509132;
+	b=d+j2Be6CdWFBWGpYhfJsE3a+UdDtqlGyM84Eu0yHn6RXVythjjJtCSYGtY0jRK22+4G+
+	 V/YWfBvYosQ+sC5rXK42zcd0zD3CnV1hgCJYb1fy9KWDhAwUNNHYGiUjKee9Dzwt8+KKp
+	 vT0BO72z/7xKVTY1kMVw+800VWfEiogbxvSWPqI7ukeOXzisS72ivSYPdbC4FYGaNLyqw
+	 9Vc+rjI0mCTzlYhoo/HkG0Ix5FxNEz9jglhQv77+J2VAiOEg9z6cLeWHTtXe1OcAIGQC3
+	 A2swRZ2GoW49QA0B5Q48X5C1D4exyx5+5+lAwk2uYtEmCT/J9S3iiFD06Uff6FXWRIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796507212;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=;
-	b=xHv/M+CrounuXKT1YlhhcYf3rDm2M9t96LL1qIRoOZmF2iXfWsgaLmNYrGQJ/YKPOozZ
-	 x8Q/AZ4tAJuPGD94/+uEaqjReL8bIaM1Q5KmUtdv1cpltZiTH3KeJsO+24CyexzrhW+fJ
-	 WEm/WyPL5sSpJQa1ctY9Rsn9vfG1Trw+pFA2HOX0tQNqv7jmzVQyPfDxakx7OTkwMq7pV
-	 DPpbyiDp4V4KUYf9u+RnxPuzvi+pxWFKxx/zk03pGePnKAnRRGCScpOVN7SzyjPldrJHR
-	 FDPx5bJsJmnYsm4RpgnIS3bQrKQhpuz9CnG6eSr6FLzImpnTtVRLXFtx+3gIX6rCtVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796509132;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cPIgMIe8U1u1uepmmAzsegbQ0WW/CXl5JhFa8hHdfs4=;
+	b=lbTkXTowQ9JrI6x0gxemSURar/s9rjnozCtvcqZEfF/7TOYsHkzQFpXgzd5m3i4Wj9Xw
+	 Mpi8hi58PsF/9s0cwAMqZg+h0m9Iw3qouanbR8XYQMi25DP4uHMkTL7+3yExJuYef+IUn
+	 RvT5bKicwbjLAsdEUjpLkbeh2ouhq3GG+ywQU1rWKJQxwqA56gnyxAz0tlVCxhjbjz/dY
+	 S2P9qCHgebIUwPy0umUlpnxliCEOLJI3qUILeOhPxpLK7gtXpao0NvpwNZ2ePwz41taAj
+	 xNLTv3BiRyKuzvq3o1bf2zeJOrExKN24tb1jib++PyEkxRTm3h5RmRl8lu3CgUfpbRg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Rql8l4B2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=EdidSflD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.32
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azolkn19010032.outbound.protection.outlook.com [52.103.10.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89F5606A322
-	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 21:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89F5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F42606A31F;
+	Sat,  5 Dec 2026 22:18:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1F42606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Rql8l4B2
-ARC-Seal: i=1; a=rsa-sha256; t=1796507205; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=HK151i/KGXWBHrBMD7vyFXIxkq2f2W7xObWgnDmHZaL0wnG3RaWlK+zeWBwMG2WAPPxQOEeBIin9pgJu6vf+OFnhwH2/gx0UACf5KhhS5ccRP8b23+uCEKl+fw5VoVkG3ZUjUsMEEuu+qcTBjQyd00BnLB0QFNdbRReCdAQLN28=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796507205; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=; 
-	b=jVTsRLeYZFdoQ//fNuZmEy9qrDBjPoRijvKXj6CwYQdpnRAzK1RBitN5r0i13K51p6lt6rrXu3AigvHXYxlAZEHL1OjW0+8imb/oq0KwVWDSUtRlHkDG7dERTA6e1iaqwliLaQbHDcd2MK+LOCH+8EQ9043vSPb3IkHLyc5k9j0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Rql8l4B2EKDNrvwO/rvWNjgjx00v5xOUr5sTXiotbWWddg2bV46wHIu7PyFZGuB3OcCR7FsbRq73PINbxwhcWtrD/zrKmgyakoTzPA7JBHhAvcb44qfo6z8oP2RxLBEJ7EneE6Grk/2fP3X0E56xKhlFZ28NBzVIJx/nyyZ7iGB+q3jVWTwKejD1FGwhjrUABZCU/Hb5JBGoQoFYj6DuuBAFpd53ZoV3UnT59YH8ibZEZ8HLZhaxRTM9bPj5Hf9K78/4MdFdBMTnCFs1UXcdUYtwypZ+ciVyA5uXOqVIE3A4UNUIAL2iu9vD4xBhv0b4utuT+n8t+YGq/BUjoOUqpg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796507202081366.228908629858;
-	Sat, 5 Dec 2026 13:46:42 -0800 (PST)
-Message-ID: <6d62057cd97f857ad162a079e6ced3c1389e56c3.camel@rong.moe>
-Subject: Re: [PATCH v7 10/13] HID: haptic: Decouple from hid-multitouch and
- support other devices
-From: Rong Zhang <i@rong.moe>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org, sashiko-reviews@lists.linux.dev
-In-Reply-To: <sashiko-outbox-251849@kernel.org>
-References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
-	 <20261206-hid-haptic-kmod-v7-10-3eea47035836@rong.moe>
-	 <sashiko-outbox-251849@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 05:41:37 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=EdidSflD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tGxFO8SUrHh5HGOkCO8DLcdh2qGwtjTPnwVd09SippAeTddDvKrTypPwwVSKCvH+W8Hg2BgBgAxiVWWcCE0444kmYRGZ0R6g4yC+FgvsoiW0aLbUapx3FEciOL/aWOY36sUVT50DXplc1DxV8m9/wvTTMYqGtf1hdZ8XcAqIxnFTiSlVUvAu3tfzhzou3oNVDheUfoaeK3qfE+WP8UOHZP1ruJKWMtwVbW8oTP35yEXHdxRlj9pkbyvu6OJmsRR5mHAnBe1NuG7xC+8omirx0UZN1wC3D9JC+HRx5CHFdvhSYC7XJ4wgyvrYXfWXviQXeFb7iTKaREht5XHw6EwwGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cPIgMIe8U1u1uepmmAzsegbQ0WW/CXl5JhFa8hHdfs4=;
+ b=iV5wr6Jyj66QLXZCA/7hdyKsxZsLyIMglu52Z5t4FAjmQdfzR4SghFHkK28KrM+I5bhF/UAUcO+MjyUPfQQ43cTtL3385WT3lU3aUYCy0D/wI9dJejrav0iLIp53dcetiyag1mcwJz1O6l/xOisIv/Hp7INFdbmiNcAS8686sPR8uNUpfuNC3g3h8ipZT+SpUUWD9ZjGh1Slx4APUUWVBTJOB1KYq/uNs+aL6kivIO1lXaDKmagAyZXeeHDxF0qac8xydG/OTtrW+T9bO1hYoEJNFomJKwkr/GpRhbLUh3nqgZrvRBB/XHOrPk8msZHfaKgw2oy4QiXQ7CMQRixihw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cPIgMIe8U1u1uepmmAzsegbQ0WW/CXl5JhFa8hHdfs4=;
+ b=EdidSflDxIhkLp5JS8igANBz2+keEVzQi7pVOMB/L+B6tQFh2/do2BN+g2tJiOI0ew09y+tDHFwP84tAvqz2ScIgZTRfS7UGnyMz8iBvfnAfdZrVBjdns4zmIztJd4LDdCM62od/eRXFVtF/hXS5ChQ9tqCtoRDL1+cA09kJTs6jU706qz1kd3ROBpgoTBsy9+NMEf2N16kIJoYxYHJaWsHcoM8cWC1tqBsOMx9QhJtb0DMszHySUTPLJtGB9yAHutjyLhPHCem97wpdFCK3g8QSUT9PaEWkRrrKzXBECwriFMWwCq3JmmKgCv06lJG3uj5YC8upEeqPsBhYYAu04w==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by CH8PR12MB9815.namprd12.prod.outlook.com (2603:10b6:610:277::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 22:18:49 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.009; Sat, 5 Dec 2026
+ 22:18:48 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: sashiko-bot@kernel.org
+Cc: chernyakin.victor.j@outlook.com,
+	dmitry.torokhov@gmail.com,
+	linux-hwmon@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	linux@roeck-us.net
+Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
+Date: Sat,  5 Dec 2026 16:18:37 -0600
+Message-ID:
+ <SN1PR12MB252817634625A6E5A531FABDA5492@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-251860@kernel.org>
+References: <sashiko-outbox-251860@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH2PR03CA0011.namprd03.prod.outlook.com
+ (2603:10b6:610:59::21) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261205221838.200243-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,172 +100,249 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|CH8PR12MB9815:EE_
+X-MS-Office365-Filtering-Correlation-Id: d04195c8-35ae-46e9-6e50-08df531dbbde
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|15080799012|23021999003|22091999003|24121999003|12121999013|24021099003|19110799012|8060799015|25010399006|260925184616899003|4140399003|41001999006|5072599009|53005399003|26121999007|40105399003|3412199025|440099028|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?qF4/OujSOChrWTYWKKnk8iPZoLW0YNKfIcA0PIs3lFVp9SZ+rAJfghMz7lRa?=
+ =?us-ascii?Q?ABwb2STi4+c1OLce1FAd8efb+p1vdtM0FM93xn1cm4eAhp7lVEGce5Q886f2?=
+ =?us-ascii?Q?w8GvvJNJUo+F5TqSP2cOGlBENRk1G4Z7eTpBhnVnnwjc/GrGNrtzSALpSvn4?=
+ =?us-ascii?Q?E+Qfrs+FzqYYcC6lY3MyDJDbmbnDz1les6CIXbZJh5rfzBjkEVpGw3auqyF+?=
+ =?us-ascii?Q?WsGHQ+eNEXjPdic80af/eEKXgzgWzPOFcAsUCXV+xqG/DjUwKT3Dv6w4jHBV?=
+ =?us-ascii?Q?PHswEFMVK5tIwCnEThu8Cke9ETCMnmL2XCs/nBxFXGabjQb659tKq4i40FYL?=
+ =?us-ascii?Q?I34HelPmpeqlJQQ9/PZVPkrsUm5rLzj9EDlwxMTE3sXdhPKtU8hV3udE64qp?=
+ =?us-ascii?Q?PITNwPA04vlWTanhXE98IdT351PPWk/Buej1vwb2WiKI9n2aXywF4T3r5TLk?=
+ =?us-ascii?Q?QNEExjP1aUmkBAsxAkEJ6DaY6sWr1SnW8b4mfJlCoX0ZXs2z/L8lf2OOmrHl?=
+ =?us-ascii?Q?NYCyZIhA5P3K6ftTpD7gm1rMIgEkMzX/6dygzV7qDGG/CU0dcXb9J5Wr7Wl0?=
+ =?us-ascii?Q?XcXhOc9yKJuB+W05T8CpDsViG4u8Id6cjlndoPLSmt8xm43NWHs0cgjJzVGZ?=
+ =?us-ascii?Q?YtBAoNkPkxfaj1CGDj2n/u1TSktg7r4p2szjzJHy3Tx/Cu5AtrC8t0V/+n/t?=
+ =?us-ascii?Q?XR2UHje4z4h78HQbC0XpmW23AYZV9GLnvM1Itw/eKMvgS9RD2wnBmZCW7+Jm?=
+ =?us-ascii?Q?5H3GcMGb5zCPNzEDpqpDnucmeka2AhNv93s6cunxvt6iYaZMt13wo2oltpJc?=
+ =?us-ascii?Q?JvZBCtbqOJoZssnyPDa99Y0DBmAlP9dpB8la+lQzI1TAnO/WLaTzbFoXd0Fo?=
+ =?us-ascii?Q?WpLFYlCdTYdddpsgKbs0OC3WEe2YOZFEpdwrqZRD91JgAoagUNfauSXh51JN?=
+ =?us-ascii?Q?gSTQwlZfIIt1JWxlrrgXT5LD2ORiL6gUG0YL1kA2p19iSYAYWMwagiNy6e7O?=
+ =?us-ascii?Q?qm5lc+P9CFC/gK91b28eqvP5eMEzkUDItpTWptDZB2uAJlSOmf1TqQ9n0C5P?=
+ =?us-ascii?Q?UykxMi8slk8UdZoekkua8QrTtfLtz+TRbrryP6AcEShrAqqpY40XqUANtzKO?=
+ =?us-ascii?Q?XpOLCIyv8ir5?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ZJZVSUBWFLR4AILDKbmRqR3VU9WaXd0tzTrCyKhFgLC942QdgbcvtkzZbLRi?=
+ =?us-ascii?Q?7Ra0csCdbJ6Pda6E/BflUT829Gv5t50XO/rQ061QvuDe8LGnOVRHWPt2kukx?=
+ =?us-ascii?Q?PM2cefs+ZMKA90HUi+97iQZtdBX9AgcXOFLcgvfAbzw+TRCTl2x0O1wzXeLY?=
+ =?us-ascii?Q?sPuTUIIHA59xX9RO/dFl0QnDe6Q04Q+9EHVmBbgMxGVKaRL/t5q1E//Z/2v5?=
+ =?us-ascii?Q?gMVAzPS+bNprFc4Z5euAmoflHSyS7JHHdVxfZrfsqpBgDEvCWn1a7SLRTS2g?=
+ =?us-ascii?Q?531pf6EFm5tELDWk9/Y3lpHqnOm2LHPUJSHbSrKNhY0VFKRbDmLwm3u7OT3i?=
+ =?us-ascii?Q?4Hpd901Djgrq4ZIIHJn7NzXXH80okpGGLHmTfE9GXYVuNfLfE7AeenP/24+o?=
+ =?us-ascii?Q?L+4AmfKUVddKCzeQR4FuSVqdviTYboITz4Lq2gvtZr/Z3m83gvfM2+AHWtaQ?=
+ =?us-ascii?Q?1MW8z0oyOTUH71fzeHee9H44pm3p48gXbSHyU8KwmR/tXo+MaR+6cMNdRnB9?=
+ =?us-ascii?Q?+Ud89eEmBI2DR0UCs3IHrI3PAhgQyz9wcm7uTBy6wuniZn1DdLB07cmF+AHq?=
+ =?us-ascii?Q?UgAAL9AXn82VVAWwZX7hWLRbRavYWXhY9qghzTNXg5JNuVD/IbscrdiZ2rkO?=
+ =?us-ascii?Q?Fjfy/OkF6+09YU7WO86uGsvLHqmj+salVbIwG9YW5yqlTPtVRgteSiIeQria?=
+ =?us-ascii?Q?qrm7b2wLFMe+KbgLRB4YXMvd0PPar6Iubz2/Vlkr0xeFsZT8iFS35loAsOi7?=
+ =?us-ascii?Q?gq/+jQ7Qji+sRRvdI9mSYcSZfdY3V76FT9OQD4u377irCzVO5euiWX1MNpx1?=
+ =?us-ascii?Q?7mQuxJ09BO2nUc3XygJO+8JpQ0YF0ADevzAkZ0H7aiMZj7syjNLsQCxO24AD?=
+ =?us-ascii?Q?i7vqyt37Jcmq+NHPlIDvC7GhO9dZcPr1ITUMtutAaMzIwgfeJPZnr6CVfbJ7?=
+ =?us-ascii?Q?b9MrynasXKm99yeupeGMy0bYJBDGWNIBiRHTPWHmVgjiqn+SX/wqIVpgg3rK?=
+ =?us-ascii?Q?qj7/HEqySUg+YrqLU21jOWYiyZOlS35f5yVKVKnU3IwvAlqSp1zaPGZD4zAe?=
+ =?us-ascii?Q?YmGgM5zAQo1GP67qaLavjzj3cqjFYAVQf/VfGj9yXc3M8SpxsVkuTL/kGpVm?=
+ =?us-ascii?Q?nLEz3kB6TRr5Y3QTPUzBSWo6PXpc0q8wvGTS1VswY3/Eo7pQZvGaeRLZ8vAc?=
+ =?us-ascii?Q?70X7ycdriaPqcY+cBuX+ZnN2TONF8ZzXAIHRZ/YMMleXyqvsx2+Hid8Fvs9c?=
+ =?us-ascii?Q?Oq/ZorjVOOh4aRv+WjYbHjBNRNP4P8OcbNWY7ngbf7bsaDVPhFA3BA6kRqYV?=
+ =?us-ascii?Q?8DUVXZwOst9yhhNCXxfPsnGpK0idASC1YWLqKW+gjT9zjyozxoWIP5AccHbL?=
+ =?us-ascii?Q?yMZLk0LXTSeNqo3no97gmUS3WhRxnHQRYRrNifLKAEHZBG9Tsw=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d04195c8-35ae-46e9-6e50-08df531dbbde
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 22:18:48.8025
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB9815
 
-Hi Dmitry,
+> > @@ -976,6 +976,7 @@ static const struct hid_device_id hid_ignore_list[] = {
+> >  	{ HID_USB_DEVICE(USB_VENDOR_ID_PETZL, USB_DEVICE_ID_PETZL_HEADLAMP) },
+> >  	{ HID_USB_DEVICE(USB_VENDOR_ID_PHILIPS, USB_DEVICE_ID_PHILIPS_IEEE802154_DONGLE) },
+> >  	{ HID_USB_DEVICE(USB_VENDOR_ID_POWERCOM, USB_DEVICE_ID_POWERCOM_UPS) },
+> > +	{ HID_USB_DEVICE(USB_VENDOR_ID_RAZER, 0x0F3C) },
+> >  	{ HID_USB_DEVICE(USB_VENDOR_ID_SAI, USB_DEVICE_ID_CYPRESS_HIDCOM) },
+> >  #if IS_ENABLED(CONFIG_MOUSE_SYNAPTICS_USB)
+> >  	{ HID_USB_DEVICE(USB_VENDOR_ID_SYNAPTICS, USB_DEVICE_ID_SYNAPTICS_TP) },
+> 
+> [Severity: High]
+> Does adding 0x1532:0x0F3C unconditionally to hid_ignore_list[] break
+> existing userspace hidraw access?
+> 
+> When CONFIG_SENSORS_RAZER_PWM_PC_FAN_CONTROLLER is disabled, usbhid still
+> rejects the device because hid_gets_squirk() applies HID_QUIRK_IGNORE to
+> every entry in hid_ignore_list[], leaving userspace tools with no
+> /dev/hidraw* node and no kernel driver bound.  In addition,
+> hid_ignore_list[] blocks all HID interfaces on the device even though
+> razer_pwm_table only binds interface 0x00.
+> 
+> Since razer_pwm_send_report() only sends standard HID Feature Report
+> requests (HID_REQ_SET_REPORT and HID_REQ_GET_REPORT), could this driver be
+> implemented as a struct hid_driver using hid_hw_raw_request() instead,
+> avoiding hid_ignore_list[] altogether?
 
-On Sat, 2026-12-05 at 19:08 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] HID: haptic: input_ff_create() clobbers dev->event and breaks
->   EV_LED output
-> - [Medium] HID: mt_input_mapping() drops HID_HP_SIMPLECONTROLLER manual
->   trigger report
-> - [Medium] HID: haptic: hid_haptic_check_prerequisites() misses
->   hid-multitouch stylus
-> --
->=20
-> commit d155e51e55b92ebbcc18762778f9eccc7eddda48
-> Author: Rong Zhang <i@rong.moe>
->=20
-> HID: haptic: Decouple from hid-multitouch and support other devices
->=20
-> This commit decouples hid-haptic from hid-multitouch by adding fallback
-> input device selection based on whether the Simple Haptic Controller is a
-> Collection Application or a Collection Logical, and logs an info message
-> when the haptic force-feedback device is connected.
->=20
-> Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline=
-_0.pdf [1]
-> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
--guidelines/input-haptics-implementation-guide [2]
-> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
--guidelines/haptic-pen-implementation-guide [3]
->=20
-> > diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-> > index 40bb641fc1f5d..aae4ff1f0ccaa 100644
-> > --- a/drivers/hid/hid-haptic.c
-> > +++ b/drivers/hid/hid-haptic.c
->=20
-> [ ... ]
->=20
-> > @@ -566,19 +567,55 @@ static int hid_haptic_init(struct hid_device *hde=
-v, struct hid_haptic_device *ha
-> >  static int hid_haptic_check_prerequisites(struct hid_device *hdev,
-> >  =09=09=09=09=09  struct hid_haptic_device *haptic, struct hid_input *h=
-i)
-> >  {
->=20
-> [ ... ]
->=20
-> > +=09if (haptic->manual_trigger_report->application =3D=3D HID_HP_SIMPLE=
-CONTROLLER ||
-> > +=09    hdev->quirks & HID_QUIRK_MULTI_INPUT) {
-> > +=09=09if (list_is_first(&hi->list, &hdev->inputs))
-> > +=09=09=09return 0;
->=20
-> [Severity: Medium]
-> Can a standalone HID_HP_SIMPLECONTROLLER collection on a hid-multitouch
-> device reach this check if its mt_class does not set export_all_inputs?
->=20
-> In hidinput_configure_usage(), device->driver->input_mapping() runs
-> before HID_UP_HAPTIC is dispatched to hid_haptic_input_mapping() and
-> ignores the usage on a negative return.  When export_all_inputs is false
-> (e.g. MT_CLS_DEFAULT), mt_input_mapping() rejects HID_HP_SIMPLECONTROLLER=
-.
->=20
-> As a result, haptic->manual_trigger_report remains NULL and
-> hid_haptic_check_prerequisites() fails with -ENOENT, leaving haptic
-> force-feedback uninitialized on those devices.
+I was a bit confused on this point. In my (limited) understanding,
+the point of HID is to standardize some common interfaces so that
+generic drivers can understand them. But if the device is all
+vendor-specific functionality, does going through the HID subsystem
+actually get us anything? But I guess I'm going against the grain by not
+using it? I see that other hwmon drivers generally do use it, so alright,
+switched to it and removed the quirk.
 
-Ack.
-
->=20
-> > +=09} else {
-> > +=09=09list_for_each_entry(report, &hi->reports, hidinput_list) {
-> > +=09=09=09if (report =3D=3D haptic->manual_trigger_report)
-> > +=09=09=09=09return 0;
-> > +=09=09}
-> > +=09}
->=20
-> [Severity: Medium]
-> Does requiring exact pointer equality against haptic->manual_trigger_repo=
-rt
-> miss the stylus hid_input on composite Windows 8 touchscreen and haptic p=
-en
-> devices bound to hid-multitouch?
->=20
-> In hidinput_connect(), input reports are mapped before output reports.
-> For a HID_DG_PEN application containing a HID_DG_STYLUS physical
-> collection, mt_input_mapping() overwrites hi->application to HID_DG_STYLU=
-S
-> while leaving report->application as HID_DG_PEN.
->=20
-> When manual_trigger_report is mapped next under HID_QUIRK_INPUT_PER_APP,
-> hidinput_match_application() compares hidinput->application
-> (HID_DG_STYLUS) against report->application (HID_DG_PEN) and puts
-> manual_trigger_report on a separate hid_input.
->=20
-> That separate hid_input is either discarded by hidinput_cleanup_hidinput(=
-)
-> (dropping haptic force-feedback) or populated with only BTN_STYLUS by
-> mt_input_configured() (attaching FF_HAPTIC to a separate input device).
->=20
-> Matching report->application against
-> haptic->manual_trigger_report->application,=C2=A0
->=20
-
-I've said again and again: such haptic stylus does not exist.
-
-That being said, I will take this approach because it eliminates the need
-of iterating hi->reports.
-
-> or avoiding the mismatch in
-> hid-multitouch, would attach force-feedback to the stylus.
->=20
-> [ ... ]
->=20
-> > @@ -586,17 +623,22 @@ static int hid_haptic_check_prerequisites(struct =
-hid_device *hdev,
-> >  static int __hid_haptic_input_configured(struct hid_device *hdev,
-> >  =09=09=09=09=09 struct hid_haptic_device *haptic, struct hid_input *hi=
-)
-> >  {
-> > +=09bool driver_integration;
-> >  =09int ret;
-> > =20
-> >  =09ret =3D hid_haptic_check_prerequisites(hdev, haptic, hi);
-> >  =09if (ret)
-> >  =09=09return ret;
-> > =20
-> > +=09driver_integration =3D haptic->input_dev =3D=3D hi->input;
+> > +static int razer_pwm_send_report(struct razer_pwm_dev *d)
+> > +{
+> > +	unsigned long timeout;
+> > +	int ret;
 > > +
-> >  =09ret =3D hid_haptic_init(hdev, haptic, hi->input);
->=20
+> > +	++d->current_sequence_number;
+> > +	d->current_sequence_number %= 31; /* Synapse also wraps around after 31. */
+> > +
+> > +	d->report.sequence_number = d->current_sequence_number;
+> 
+> [Severity: Low]
+> Is there an off-by-one in the sequence number wrap-around?
+> 
+> Using %= 31 wraps 31 to 0, so sequence number 31 is never emitted and the
+> counter wraps after 30 instead of after 31 as the comment states.  When
+> d->current_sequence_number wraps to 0 on every 31st transfer, an all-zero
+> response would also pass both the checksum and sequence_number checks and
+> return -EIO immediately instead of retrying.
+
+I messed up the comment, the code does match Synapse though.
+
+> > +static int razer_pwm_set_pwm(struct razer_pwm_dev *d, u8 channel, u8 val)
+> > +{
+> > +	int ret;
+> > +
+> > +	d->report = (struct razer_pwm_report) {
+> > +		RAZER_PWM_CMD_SET_CHANNEL_MODE,
+> > +		.set_channel_mode = {
+> > +			.always_1 = 1,
+> > +			.channel_plus_5 = channel + 5,
+> > +			.mode = RAZER_PWM_CHANNEL_MODE_MANUAL,
+> > +		},
+> > +	};
+> 
 > [Severity: Medium]
-> Will hid_haptic_init() break EV_LED output now that hid-haptic can attach
-> to generic HID input devices such as composite keyboard and haptic device=
-s?
->=20
-> hidinput_allocate() sets dev->event =3D hidinput_input_event, which handl=
-es
-> both EV_LED output and EV_FF (by delegating to input_ff_event()).
-> However, hid_haptic_init() calls input_ff_create(), which unconditionally
-> overwrites dev->event with input_ff_event().
->=20
-> Because input_ff_event() returns 0 for non-EV_FF events, all EV_LED outpu=
-t
-> such as Caps Lock or indicator LEDs is silently dropped on the attached
-> input device.  Restoring dev->event after input_ff_create() would keep
-> EV_LED working.
+> Can assigning a compound literal with a smaller union member leave the
+> remaining bytes of d->report uninitialized?
+> 
+> On compilers without -fzero-init-padding-bits=all (such as GCC 8.1 through
+> 14), bytes beyond the designated union member are unspecified.  For
+> RAZER_PWM_CMD_SET_CHANNEL_MODE, payload_len is 4 while set_channel_mode
+> only defines 3 bytes, so byte 3 of the command payload and the remaining
+> tail bytes in the 80-byte union can contain stale response bytes or
+> uninitialized stack data that get checksummed and sent over USB.  The same
+> applies to the .set_duty_cycle and .get_rpm assignments in
+> razer_pwm_set_pwm() and razer_pwm_hwmon_read().
+> 
+> Zeroing d->report with memset() before populating the request fields would
+> avoid this across all supported compilers. 
 
-@Dmitry, what do you think about this?
+I've chosen instead to add the appropriate number of padding bytes to the
+definitions of the unions. That way the code isn't littered with memsets.
 
-While backing up dev->event and restring it after input_ff_create() will
-fix this, I believe the correct semantics should be:
+> > +	ret = razer_pwm_send_report(d);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	/*
+> > +	 * The controller's firmware refuses to set any duty cycle lower
+> > +	 * than 33% (it rounds up any lower values to 33%, expect of course for
+> > +	 * the value 0, which disables the fan). Reflect that behaviour here.
+> > +	 */
+> > +	if (val != 0)
+> > +		val = umax(val, 255 / 3);
+> > +
+> > +	d->report = (struct razer_pwm_report) {
+> > +		RAZER_PWM_CMD_SET_DUTY_CYCLE,
+> > +		.set_duty_cycle = {
+> > +			.always_1 = 1,
+> > +			.channel_plus_5 = channel + 5,
+> > +			.percent = DIV_ROUND_CLOSEST(val * 100, 255),
+> > +		},
+> > +	};
+> > +	ret = razer_pwm_send_report(d);
+> > +	d->cached_pwm_might_be_stale[channel] = !!ret;
+> > +	if (ret)
+> > +		return ret;
+> 
+> [Severity: Medium]
+> If the first razer_pwm_send_report() for RAZER_PWM_CMD_SET_CHANNEL_MODE
+> fails, does this leave d->cached_pwm_might_be_stale[channel] as false?
+> 
+> During probe and resume, razer_pwm_resume() ignores errors from
+> razer_pwm_set_pwm(), and d->cached_pwm_might_be_stale[] starts out false
+> with d->cached_pwm[] pre-populated to 127.  If SET_CHANNEL_MODE fails,
+> subsequent reads of pwm[1-8] return the unapplied cached value instead of
+> -ENODATA.
+> 
+> Setting d->cached_pwm_might_be_stale[channel] = true before sending
+> SET_CHANNEL_MODE (or on its error path) would keep the cache state
+> consistent.
 
-input_ff_create() {
-=09...
-=09if (!dev->flush)
-=09=09dev->flush =3D input_ff_flush;
-=09if (!dev->event)
-=09=09dev->event =3D input_ff_event;
-=09...
-}
+Good catch, applied suggested fix.
 
-If you ack on this I will add a patch to the series with the change,
-otherwise I will restore dev->event in hid-haptic.
+> Can firmware_version_show() and serial_number_show() race with hwmon
+> callbacks on the shared d->report buffer and d->current_sequence_number?
 
-Thanks,
-Rong
+Fixed by reading those values up front in probe(), so the *_show functions
+don't talk to the device at all.
+
+> > +	hwmon_dev = devm_hwmon_device_register_with_info(&intf->dev,
+> > +							 "razer_pwm_pc_fan_controller",
+> > +							 d,
+> > +							 &razer_pwm_chip_info,
+> > +							 razer_pwm_groups);
+> > +	return PTR_ERR_OR_ZERO(hwmon_dev);
+> > +}
+> > +
+> > +static void razer_pwm_disconnect(struct usb_interface *intf) {}
+> 
+> [Severity: Medium]
+> Does using devm_hwmon_device_register_with_info() with an empty
+> razer_pwm_disconnect() allow usb_control_msg() calls to run after
+> disconnect() returns?
+> 
+> During unbind, __device_release_driver() runs usb_unbind_interface() and
+> driver->disconnect() before device_unbind_cleanup() runs devres cleanup to
+> unregister the hwmon device.  Because usb_disable_interface() does not
+> disable ep0, active or newly entered sysfs callbacks can keep issuing
+> usb_control_msg() transfers while usb_unbind_interface() resets interface
+> state and autosuspends the device, violating the usb_control_msg()
+> contract that disconnect() must wait for in-flight calls to complete.
+> 
+> Registering with hwmon_device_register_with_info() and calling
+> hwmon_device_unregister() in razer_pwm_disconnect() would ensure sysfs
+> callbacks drain before disconnect() returns.
+
+Problem should be gone in the new HID-based driver.
+ 
+> > +static struct usb_driver razer_pwm_driver = {
+> > +	.name = "razer_pwm_pc_fan_controller",
+> > +	.id_table = razer_pwm_table,
+> > +	.probe = razer_pwm_probe,
+> > +	.disconnect = razer_pwm_disconnect,
+> > +	.suspend = razer_pwm_suspend,
+> > +	.resume = razer_pwm_resume,
+> > +};
+> 
+> [Severity: Medium]
+> Should razer_pwm_driver also set .reset_resume = razer_pwm_resume?
+> 
+> When the USB port loses power during suspend or hibernation,
+> usb_resume_interface() skips driver->resume() if driver->reset_resume is
+> NULL and sets intf->needs_binding = 1 instead.  USB core then unbinds and
+> re-probes the driver, recreating the hwmon device and resetting all 4-wire
+> fans back to 50% (127) instead of restoring d->cached_pwm[].
+
+That seems correct, added.

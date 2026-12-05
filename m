@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796496137;
-	b=cquhjPSRmDTAdxAJE5ZobwB8A7wBxStE4qzyLqDU/QiXO3sI8EdHlPGHAxiobTxnZp+I
-	 WRU8JL7BDoxRoi0VENTdix9NvzupT/HISSrOZOTrsRGC6tuqjvhLVu2NtwhaYE447zuqO
-	 VH6KaCSYiqCnaITvfS3mwFjOpuXJ0nnBcAcduPIQ/p4eQrdgFt1/D/zoOtyNpunHxihqc
-	 j26ttF3FApEWLG1r0LTtlj4VsBoF+bB5mp/lfMYZiW7AGUb/+MiyfeNcY87u38FNUo7dV
-	 ol2nsPS9Qt1vD0voRXjmU6sLhwchhHYxeM6O/1Vcka/g3UhHMZMMTvdDHnlmTO5kMjg==
+	t=1796496148;
+	b=12/ozlx95Vshm86w+mgLyv8ifOjx324jerdro1WA4BuPDHCFUAjEofVf3ddPX3/2xouB
+	 MXnPJ761IGg6S9nVQJiBGbwjlpL8FyBqhPhMyF4uvaDVhFxGC0ClSkwNh1FaojAXdI7qv
+	 ly0vUMwU0/M9EgldUpZaTNKM+x5elUIRGbP60d8WGtjmuPi6ovMm1rsqdjpZcpbGV2Axo
+	 +djsdrv7Vd8kaHuDNUD0OcwuE+Xq5t62fx2oW8T5PaWdQN0/5sbcayCTD2PvNgBUnNcAq
+	 bEcoqufq0yt6OSesJat7uUC6vEdBNaKw+J/vwMlPuY9Tkc8HLFPM87nnMeHHiExo4iA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496137;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=;
-	b=YFa6jqnwOCC6aUasBjJ0/DeJT5OrW566z8hVonRf+IAUEj56+6FS4Wiy+lwZLez0Xi1E
-	 AfywCL8lhfCRkULiwNjpbT2vfsKTgipGzFKH2vOWfh6YvHhF3huUqqNRwRXrLWcL+70ur
-	 kTiMHwxISUv+3FNMequ7Zihu7tYY7TijK9CsSAuNa8RydoLUsl4PYvVIUsUE1nlVAssEI
-	 onQtLZ34i459lbxZm2ycU/YfoEWUwrbQ70ObZtGER1cIaf7+kAzTRgTOGc42bOBwIZ7s3
-	 C4/Gq6VUtPMhmYhR6/qWF1TcEaBPcxwXcUmL/lWmDiJkjnxEXinjPi068gaH8f5iD4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496148;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=3AYKKQ3tZ1oga8N31lK0NTPbPAaf5gIZdZRK72HQhxM=;
+	b=hHXASX3jolGBJGMk+d+yBYHWGNfu8PJ2Pfoskbhw/olNUZHzjQIAn9YxsHWHOJebC+tv
+	 Iy+mqlB+GbFw4X/QXebMOdYohhVGCLliWno8FLdqqTUilBN/4DDaLOACuNjRsIA1M3+Ab
+	 ERIwNgqwA+JKQostvftldcHqr5a4bNxA6pbmk5vVZoDesdolryVGeJo1p1ENhnWjcHpN1
+	 HlUFIeWvXAz1PIy7q9Qf7LDo5/HS18jzsorC7Ilyx1rEO8xbhImHdkN0ec8Kry69XCz7c
+	 xE3gPX8jaX+JOd1474cyHiZ6alAhXIv29g29bBxezasPBAAUAR/hk6rWoybtlU8yVqw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZVpq0dZ6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=dATUjpwD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3068A606A31F;
-	Sat,  5 Dec 2026 18:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3068A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24CBA606A31F;
+	Sat,  5 Dec 2026 18:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24CBA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZVpq0dZ6
-ARC-Seal: i=1; a=rsa-sha256; t=1796496120; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=dATUjpwD
+ARC-Seal: i=1; a=rsa-sha256; t=1796496124; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=a6x5D8Jbu++F3RgKO/XbIMiWJ+KDHghaKy1UxQqXr9HOssnbQRU2cbn1oXSDdEs1qPvemBkmz6xQIWgkLvU7ZFMNRrYk3js/amNqBjEGwFzVu62wFT/kwYu9l3nXyFHckpq/1EO/bMJiNGxSHIy8HI9Zk4CDVbqseTr8BWU2kt4=
+	b=MXhU0ytmtN5AwSNPSO3YhCLmYvWyDTFF3F55A6RVm/V1YrtKcOmDrtHJAfLwD9BuP+1Hukc5aQzv07UluRC+IsDfIDDOOSeoXeY19KXNUkLWEhJungi7YSKbOQ4mITYZQ6Q3A8P1xEo+E6mEjNwjluEaiVbe5oJuUzSgVkcvYi4=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796496120; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=; 
-	b=WChQkWN5OiSj5YL1ycimTfmTO9ZeR2LSlb6cMps7E+mEHd0nkvtpTuKgb4rTdqCLNabZpc54Fhqm9iXe1LzqrkwXbRTFOX+Gau6Cy7Egouh1q8DTTnmojEyrdqiSZ53HB093bLpgM1ovvCS138XSmDPVYBeVmArmgeiOAawk8SY=
+	t=1796496124; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=3AYKKQ3tZ1oga8N31lK0NTPbPAaf5gIZdZRK72HQhxM=; 
+	b=B1qryvzvaiH1FFT4kKvLMfEqHCZUtKDTqMcJsagS/gf5r7XZypHzjPE0SeSpRPS28jr+zXSi2QzszI6WzZxyMns4BxwxXA/m+IToZFkOUAkTQmmz+aVwjbllovqQ2bM7PrRGe0udDjscd0L4vvIVwJxNIg6mGruN53ok+bwdIQ0=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=ZVpq0dZ6YPkwFyF03ieluJjA23Dwi3Em1mR4RnlrLA5jXvuem9wiGVYNe03aS5E1+z29HS9qRANLrRhRveIfItqUBgmb0rQdVlG7+vpWvrpI9H0dCv31gKZxIatPGwfboPZ9V92xF03/raFP045RS7nz32btAfs9ti95BBko0kkgsxLQfb4bkp5LtsOOR0iW1zzzcwtjcbGwGJyANaTOYwMoM5MFUxsnlbkmuhZ8nV5/a2Txyu7lSTWVeQGt+vggXPLmzmQ/8Ih4a1tI4SSaylK7hvqq2hCSQOyVMhAn+U6jhMtY2MngmHCP7+Z1xKoyrd48r3ByaBVX+y9Neu4B/w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796496118999970.4088472939077;
-	Sat, 5 Dec 2026 10:41:58 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=dATUjpwDzk64CN354Cvxg4vGVw2DCuKg3vt5uXFiTCK7T3tufBkkA8hYdjrncKjc3xVMUqjw72OjnNYc3QYS2cRZqu52SfyC7duSmTzIU7o2x/uPI1iSffiWCFlgsSgXzUJRy2Ax5I2OP2md5mjx6/LDO5v+Kh7QFhwDZNL9glAwDmGucPRN74O6iS6kNosrce2azA55yOCI37a8H3ddBuZFdFRtAjS0KmU8iExzgGJ8wiCXWc3wcsZmHRu8WlOvJ3J9rfvlzN59NZ06K6BOy63g3TYquLKbjLIz2rj3OOe15rfmLJCXCvYTJGqRAdbcqlVuRxGsBUXxfYVw4ymXJw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=3AYKKQ3tZ1oga8N31lK0NTPbPAaf5gIZdZRK72HQhxM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796496122140777.5704081254532;
+	Sat, 5 Dec 2026 10:42:02 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Subject: [PATCH v7 00/13] HID: Add hid-plugin framework & convert
- hid-haptic into a generic plugin
-Date: Sun, 06 Dec 2026 02:41:49 +0800
-Message-Id: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
+Date: Sun, 06 Dec 2026 02:41:50 +0800
+Subject: [PATCH v7 01/13] HID: haptic: Get rid of input_ff_destroy() in
+ error paths
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -63,12 +62,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23OQW7DIBAF0KtErEsFAwzQVe9RdYFhiGkVO7Jdq
- 1Xkuxeni1p2ll/678/c2EhDoZG9nG5soLmMpe9qsE8nFtvQnYmXVDPzqLVGH3hbEm/DdSqRf17
- 6xDU50iCyI5NZVdeBcvm+L769/+Xxq/mgOK0za6Mt49QPP/eTs1x7DASglAIO67PkggeVyCBgC
- oleh747P196Yuv4DBsuxZFD5Y1TJgi0sUHYcbXl6shV5WRTDs4iRpF2XG84mCPXlQtlpQrOZzS
- 442bD1YPnTeXaC5WtSi6GuOP4z0E8eB4r9yZIsKrxpMWGL8vyC4+P7Zn6AQAA
-X-Change-ID: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+Message-Id: <20261206-hid-haptic-kmod-v7-1-3eea47035836@rong.moe>
+References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
+In-Reply-To: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
  Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
  Dmitry Torokhov <dmitry.torokhov@gmail.com>
@@ -78,163 +74,111 @@ Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org,
 X-Mailer: b4 0.17-dev-ce4c1
 X-ZohoMailClient: External
 
-Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
-The hid-haptic already supports the Haptic usage page, but it only works
-with hid-multitouch. I am also working on adding support for the
-LampArray usage page recently [1].
+It's painful to have error paths after calling input_ff_create(),
+because input_ff_destroy() frees too much things but does not restore
+some other things. For example, every error path calling
+input_ff_destroy() frees ff->private, while the others don't. This
+divergence has caused quite a lot of trouble.
 
-The two drivers have a common characteristic, i.e., they targets
-specific HID usage pages instead of specific devices. This leads to
-additional linkage dependences because the device drivers need to call
-functions provided by the usage page drivers.
+Additionally, the driver's get_device() bail-out path calls module_put()
+right before hid_haptic_destroy() calling it again, causing refcount
+underflow.
 
-Logically, the dependence should be reversed, i.e., a usage page driver
-should be an optional component of the associated device driver and is
-only loaded by the device driver when the device has the usage page.
+Since commit 2ae35f090d02 ("Input: destroy force-feedback device on
+input unregistration"), the HID device is now guaranteed to have a
+longer lifetime than the FF device, making get_device()/put_device()
+unnecessary.
 
-Introduce hid-plugin framework for loadable plugin modules to achieve
-the said logical dependence. Each plugin has a unique hid_plugin_id when
-enabled, so that HID drivers can connect to it accordingly.
+Due to the driver being unable to build as a module since commit
+083a4f3f3cc7 ("HID: Kconfig: Fix build error from CONFIG_HID_HAPTIC"),
+try_module_get()/module_put() is needless, too.
 
-Plugins can be either builtin or modules. A plugin module is requested
-asynchronously when a HID device tries to use it. If the module is not
-available yet, the device is probed without the plugin and reprobed once
-the plugin registers itself. The reprobe procedure is inspired by commit
-c17a7476e4c4 ("HID: core: rewrite the hid-generic automatic unbind").
+Remove the said calls, so that there is no error path after
+input_ff_create(), eliminating the call to input_ff_destroy(). In this
+manner, we don't need to restore dev->flush and dev->event either.
 
-Once a plugin is fully loaded (or if the plugin is builtin), subsequent
-plugin connection attempts only require RCU dereferences and module
-refcount increments, without the need of requesting a module.
-
-The plugin's private data is automatically initialized on connection
-with its pointer stored into hid_device. Disconnection also frees it
-automatically. When the HID device is about to finish probe, unbound
-plugins are automatically disconnected, and HID driver removal
-disconnects all plugins. When a plugin turns out to be unsuitable for
-the associated HID device, it can also be disconnected early to prevent
-further use of the plugin.
-
-When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
-to the plugin helper functions are eliminated by the compiler.
-
-With the framework, convert hid-haptic to the first plugin. After the
-conversion, it connects to hid-input and becomes a generic plugin.
-
-The first few patches fix pre-existing bugs in hid-haptic and
-hid-multitouch. Then the later patches refactor hid-haptic, implement
-the hid-plugin framework and finish the conversion. Finally, generalize
-hid-haptic.
-
-I volunteer to maintain the framework as well as its plugins, including
-hid-haptic and future ones.
-
-Thanks Benjamin Tissoires for the inspiration for the implementation.
-
-[1]: I know Texudo folks are working on adding hid-lamparray to connect
-it to hid-generic. I am not in favor of their design, so I decided to
-write a new one. In my local tree, I've had an independent
-implementation with HIDRAW sniff, autonomous mode as an LED trigger,
-RGB/non-RGB LampArray support, per-key LED device support, etc. I will
-submit it once this series settles.
-
-Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
-Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
+Fixes: 344ff3584957 ("HID: haptic: initialize haptic device")
+Cc: stable@vger.kernel.org
+Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://msgid.link/f44447354f28c295e79a025bbcab7a4e@gmail.com
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
-Changes in v7:
-- Skip haptic/PIDFF registration in hidinput_connect() if the driver
-  (e.g., hid-multitouch) manages haptic (thanks Sashiko)
-- Link to v6: https://patch.msgid.link/20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe
-
-Changes in v6:
-- Rebase on top of hid/for-next
-- Name hid-haptic's workqueue with the input device's kobject name to
-  fix name collision and WQ_NAME_LEN warning
-- Fix inverted td->is_haptic_touchpad check (thanks Sashiko)
-- Use request_module_nowait() instead of request_module(), as the latter
-  can't be used within aysnc context where some i2c-hid drivers add
-  devices
-- Disconnect unbound plugins automatically by consulting the
-  newly-introduced bound() callback
-- Free plugins' private data in their disconnect() callback for correct
-  semantics, i.e., release resources wherever they were allocated
-- Check mandatory callbacks on registration
-- Add device_lock_assert() annotations
-- Constify struct hid_plugin
-- Do not attach haptic FF to unpopulated input (thanks Sashiko)
-- Prefer PIDFF over hid-haptic
-- Update the Kconfig help string to reflect the fact that hid-haptic
-  becomes generic
-- Link to v5: https://patch.msgid.link/20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe
-
-Changes in v5:
-- Manage HID plugins' private data in the framework
-- Disconnect all connected HID plugins on HID driver removal
-- Add debug printk()s to track (dis)connection and (un)registration
-- Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
-  plugins depend on it
-  - Enable HID_PLUGIN by default to ease Kconfig migration
-  - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
-  - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
-    old value
-- Connect hid-haptic to hid-inpput
-- Convert hid-haptic to a generic plugin
-- Add a quirk flag for Logitech MX Master 4
-- Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
-
 Changes in v4:
 - Drop get_device()/put_device() and try_module_get()/module_put()
   completely, as they are needless now (thanks Dmitry Torokhov)
-- Drop synchronize_rcu() during registration as other drivers do, as
-  there is nothing to protect
-- Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
-
-Changes in v3:
-- Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
-- Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
-- Fix the return value of hid_haptic_connected_to_input() when
-  hid-haptic is disabled (ditto)
-- Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
-
-Changes in v2:
-- Reject touchpad applications with non-force units (thanks Sashiko)
-- Only call runtime methods if the event source is the same input device
-  as the stored one (ditto)
-- Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
-- Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
-
 ---
-Rong Zhang (13):
-      HID: haptic: Get rid of input_ff_destroy() in error paths
-      HID: haptic: Fix use-after-free when draining workqueue
-      HID: haptic, multitouch: Check haptic prerequisite properly
-      HID: haptic: Postpone GET_REPORT to init
-      HID: Add hid-plugin framework for loadable plugin modules
-      HID: haptic: Convert to a loadable plugin module
-      HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
-      HID: Add Ordinal page defines
-      HID: haptic: Handle list reports separately and make auto trigger optional
-      HID: haptic: Decouple from hid-multitouch and support other devices
-      HID: haptic: Add quirk table
-      HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
-      HID: haptic: Add quirk flag for Logitech MX Master 4
+ drivers/hid/hid-haptic.c | 25 -------------------------
+ 1 file changed, 25 deletions(-)
 
- MAINTAINERS                  |   7 +
- drivers/hid/Kconfig          |  36 +++-
- drivers/hid/Makefile         |   4 +-
- drivers/hid/hid-core.c       |   6 +
- drivers/hid/hid-haptic.c     | 476 +++++++++++++++++++++++++++++--------------
- drivers/hid/hid-haptic.h     | 184 +++++++++++------
- drivers/hid/hid-input.c      |  45 +++-
- drivers/hid/hid-multitouch.c |  42 +---
- drivers/hid/hid-plugin.c     | 304 +++++++++++++++++++++++++++
- drivers/hid/hid-plugin.h     | 257 +++++++++++++++++++++++
- include/linux/hid.h          |  25 +++
- 11 files changed, 1125 insertions(+), 261 deletions(-)
----
-base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
-change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+index 9e50276c2dc5..c20c14bdb3e8 100644
+--- a/drivers/hid/hid-haptic.c
++++ b/drivers/hid/hid-haptic.c
+@@ -380,12 +380,8 @@ static int hid_haptic_erase(struct input_dev *dev, int effect_id)
+ static void hid_haptic_destroy(struct ff_device *ff)
+ {
+ 	struct hid_haptic_device *haptic = ff->private;
+-	struct hid_device *hdev = haptic->hdev;
+ 	int r;
+ 
+-	if (hdev)
+-		put_device(&hdev->dev);
+-
+ 	kfree(haptic->stop_effect.report_buf);
+ 	haptic->stop_effect.report_buf = NULL;
+ 
+@@ -404,8 +400,6 @@ static void hid_haptic_destroy(struct ff_device *ff)
+ 
+ 	kfree(haptic->hid_usage_map);
+ 	haptic->hid_usage_map = NULL;
+-
+-	module_put(THIS_MODULE);
+ }
+ 
+ int hid_haptic_init(struct hid_device *hdev,
+@@ -418,8 +412,6 @@ int hid_haptic_init(struct hid_device *hdev,
+ 		.hid_usage = HID_HP_WAVEFORMSTOP & HID_USAGE,
+ 	};
+ 	const char *prefix = "hid-haptic";
+-	int (*flush)(struct input_dev *dev, struct file *file);
+-	int (*event)(struct input_dev *dev, unsigned int type, unsigned int code, int value);
+ 
+ 	haptic->hdev = hdev;
+ 	haptic->max_waveform_id = max(2u, haptic->max_waveform_id);
+@@ -493,8 +485,6 @@ int hid_haptic_init(struct hid_device *hdev,
+ 
+ 	input_set_capability(dev, EV_FF, FF_HAPTIC);
+ 
+-	flush = dev->flush;
+-	event = dev->event;
+ 	ret = input_ff_create(dev, FF_MAX_EFFECTS);
+ 	if (ret) {
+ 		dev_err(&hdev->dev, "Failed to create ff device.\n");
+@@ -507,23 +497,8 @@ int hid_haptic_init(struct hid_device *hdev,
+ 	ff->playback = hid_haptic_playback;
+ 	ff->erase = hid_haptic_erase;
+ 	ff->destroy = hid_haptic_destroy;
+-	if (!try_module_get(THIS_MODULE)) {
+-		dev_err(&hdev->dev, "Failed to increase module count.\n");
+-		goto input_free;
+-	}
+-	if (!get_device(&hdev->dev)) {
+-		dev_err(&hdev->dev, "Failed to get hdev device.\n");
+-		module_put(THIS_MODULE);
+-		goto input_free;
+-	}
+ 	return 0;
+ 
+-input_free:
+-	input_ff_destroy(dev);
+-	/* Restore dev flush and event */
+-	dev->flush = flush;
+-	dev->event = event;
+-	return ret;
+ stop_buffer_free:
+ 	kfree(haptic->stop_effect.report_buf);
+ 	haptic->stop_effect.report_buf = NULL;
 
-Thanks,
-Rong
+-- 
+2.55.0
 

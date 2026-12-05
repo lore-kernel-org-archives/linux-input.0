@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796491119;
-	b=0EUKzM1PzyIwRvsuIcJZ6Y5mZbZsMmS+riFuFzwuPMAwfWgLSSan+lShC020WUlkZcgT
-	 WpMHVNU7Q4xoyMqCY/slAkzbR9VP8k4cWqkIbF/27DmEsTEWMcff3ENTUFhDt+4pFVmK9
-	 urVUHsjJfMcwwODCx0sUsv3W+HoF9HFuNJ58pd2szHc/57sJ/8SAQt4j6A3LZ8Wi6TRpP
-	 10ALJZc7Wb3DmtEOlAMXO2nhs+olakKdJLRVz1jbD3OAINbDHKaPprzodNX4NbcZQ9fgw
-	 7UL4UJJ7E8R34lBq9EJHjCWSihqd3ndlxJ2iI7AZxYuHdCPCK0XOG+Dug+sgXTnom5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491119;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GsOUYo/rz+ZVcn8ZrPdn18uezWB7apeRR8fKulhgjFk=;
-	b=kfI+Q46E9w4HOO/XCnpifsQJ038rLsRKDK4q129+wTAdhTm7qTvBocqIShtLgesFstnR
-	 wrgRPPUXPLsmmYMaEj9YpDbFr0oHQFiPctDDfPZ6L5ozaizdcLBBf3eMm/WZ1ECuN5Ami
-	 bT1BRbyafbYtYQvTfzhbb1oHxcR/xAwM+tQ9ZG58ip7KMwaBqGRA8UvG7pnFqAS3BBvvu
-	 bDcg7/6A5q3z1MbdWkTgAjDTRDCkzSJqzoWWVpveKQtNPjbXoNSl8dWTsruq+uluBo1UH
-	 vDA/QgBdMdKxP0ep9LyZ4Vf826uAb1bsgmuyHdUxgbKkfHD5cSNNadguZiocshmLisw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5a8+1V8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796492144;
+	b=TpkXAZ/jKAdivufJI1bjWrY4pF1wtGKK02btF0q/BLILkcCYj36TvTPXX3Ss5aTby6zL
+	 W1wiwlsly5pVGZJs4MEmvCECdGBXWPmH8yYFipQKCHrKhEzsmqRQDqkDvdZ/Kwr6dVuTM
+	 CCo8/psHM+S7brIzJDDiPC5e9wxrR94nbpgsiUoCIxGfItQGHVn0Wg3YORDtNYjEZMdlF
+	 Bpl7DLldKHntnrGInoW0kvpnwPzS5M5ILIzlN1AL094WpXBrzXc/4B3nJRYUmfVmG0iNa
+	 Uq0zwEx4fDoVYDP0YAZmeQ+zzzkamcFFDtlAXmFCRxzffLOnXindt18KjryF3g/m7vw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796492144;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=TqsLv2R1e2AKtzs03pVYBQNKwWdgubtgCpDefkthwPc=;
+	b=xNaN+UpJWc+0nzbEztSFjCjhftIdC3y51/Wx1rWC3c7hyMXLnWOdm0eFAs1hrQ5ZIA/M
+	 vLeULpw1iamSBPzq5IWesZCeF79mMrxFsJmNmRLBfu+3PdNraRR1/MQbtnaQ2XccN6UHM
+	 O8+H0kbTy0hcV06zHPq18A64JpLKaCn1pSSWfnh1pigu7PVCmma/Vsrczrps/etCJN3vd
+	 +1A4Ne4QTAXbQX48RhzyWwm7uQOouIB+++qZFN6zfvUs/GibXCoM9qfMUDFhi003+AaNu
+	 6mWJb3vwPcRLl1i+wuXP/mi16EbNGWOI3bjeKPmKEtZ09TpxdQp7/1jVy/VEyKNzgOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjPsoRBF;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB17606A31F
-	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 17:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD41606A31F
+	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 17:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5a8+1V8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796491119;
-	b=rEugaKUpA/H4glpNebpTeowprHbNJS/qJK0dJC8+1Mw7QTDzc4I4zItBJOa8+ZBp5pgS
-	 20FW6ynlm9PzkurJQuPhBwMahGUyVj+qKOkCgtaoIrzZ3Oxu2cJ1JJxSMvEhcph0KF/xE
-	 9AyhW5bGHSBd4M6UAd7tX5mRjJ1fO/2yto41UEYaD+nc/iiR02qgu/pXjRweAyP6AW8Jy
-	 9lalZOWCkaHnzZYnusU4w1zBxrJTt94TUaUxHcWI6OnvJppVcEEeRSVNXPzFNjAsxXcxK
-	 HT6ltn7L0+TtcJFhdKbXCGyEhwSAHyHTqrv09ZvuqeVYijN0rKb1qvMkDUTjkszx9gA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796491119;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GsOUYo/rz+ZVcn8ZrPdn18uezWB7apeRR8fKulhgjFk=;
-	b=ZGX5eYxwW7zsf2xNBhxx1xSd0PWW8YhfQRBd2O5ZF0OCyK8g08oVp97ASAo3QTxrztNi
-	 N073awxO1dz/Rhr0XqvVSE9H5+56w0xwwiN7uEA6E7V2cfWHElOo2OxRJAMZdNc6y19aW
-	 5pOPoI5uvpLv4KOxDUD6Dp1bNsfUTlTM9V6D048NoqYR+jR++XWk0lJvOXoYDuPJHmBi3
-	 vV79rW4U81t+Qw8zhYUFbWfyykEgCvp17KdUCXjbjSAFt9Bk2m13zjQlPk+5FpaE1u/6H
-	 Z9Rse+1oWmI1Zcm789l/Tc6AWTj9esmmD9+qbQNttw9kkigNq33Wz3w5c7jiuZX7Nrg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6792F1F0092B;
-	Sat,  5 Dec 2026 17:18:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjPsoRBF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFCF01F0092B;
+	Sat,  5 Dec 2026 17:35:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796491119;
-	bh=GsOUYo/rz+ZVcn8ZrPdn18uezWB7apeRR8fKulhgjFk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=l5a8+1V8vx6PHBmFH7vR+OXWlMcXDX7o4lSA4JdJT3Otpxrx3ZfbqzYQ8DOpqkaOg
-	 HS0QvBZrL/9ZwJmuHCk9Do1E97ED7LtRDevnV/s+jBvOdTU1Fk0ioFQ4OfRYJIaint
-	 gpUFR7rdbrRXY4NVN56aOdpBRyC8+24RB5L07nfkMOteCGP5Z4o+Y8muxqKarSshwT
-	 cDLWW69xUpjt+B3vyS/wR3AQASGBoWb4t+M70xlJs/iclXFfE1MZu8Kp/vbIv7L39P
-	 IXPdfybil2wJzgLuW69FbyJB9HIPKktF8hsfGYCofVsI12XAlId0ucpeRgo9+6m7rh
-	 dX+talOio09vw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B80D3503E1;
-	Sat,  5 Dec 2026 17:18:37 +0000 (UTC)
-From: Damiano Ognissanti via B4 Relay <devnull+damiano.chalmers.se@kernel.org>
-Date: Sat, 05 Dec 2026 18:18:35 +0100
-Subject: [PATCH v2] HID: logitech-hidpp: add raw touchpad support for the
- K400 Plus
+	s=k20260515; t=1796492144;
+	bh=TqsLv2R1e2AKtzs03pVYBQNKwWdgubtgCpDefkthwPc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WjPsoRBFg0WyW69fEVGmDjR6LB3ZChCQoNik8Xx08tL1Ysve6yiQfT0ElxspUoEnV
+	 3mAU3tpEzmCUTt1Ms+B2LcfvwSHp6tpml8ZJ0QMucIIPRySDq4ys8Jqnuru6y09xpW
+	 DEUVmed+D2SgO8Toz7jme+dhDi7v04ofLnWE+6s5IGZ3AEtxqWBVCPR4eRA/QvkHEV
+	 CZvmk7ptsDVNqc6Zu962oH01k1fq6DUjIsfhihP6cAi9nhfLiuVQVkjHgHQxIpHZol
+	 QbuOXpbphYTi6LtkAZn1JIOVu04oyfcm46eUAqR4BD2uaz9Ityo69lTvS3b4ffTGRg
+	 nRqN4G2279TFA==
+Message-ID: <sashiko-outbox-251773@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] HID: logitech-hidpp: add raw touchpad support for
+ the K400 Plus
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Damiano Ognissanti" <damiano@chalmers.se>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261205-k400plus-v2-1-35d4c17d0c9b@chalmers.se>
+References: <20261205-k400plus-v2-1-35d4c17d0c9b@chalmers.se>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 17:35:43 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -82,529 +59,215 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-k400plus-v2-1-35d4c17d0c9b@chalmers.se>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Oyw6CMBBFf4XM2pq2WEJd8R+GBY+pVBFIBxoN6
- b/b4tblSc597EDoLBJcsx0cekt2niLIUwbd0Ex3ZLaPDJLLQkiu2PPC+TJuxLjmKm/KXGhlIOq
- LQ2PfR9Wt/jFt7QO7NeWTMVhaZ/c5trxI3p9aL5hgfSk19kZrU7RV/DG+0NGZEOoQwhfUeQt3t
- AAAAA==
-X-Change-ID: 20261205-k400plus-09053a83195f
-To: =?utf-8?q?Filipe_La=C3=ADns?= <lains@riseup.net>, 
- Bastien Nocera <hadess@hadess.net>, Jiri Kosina <jikos@kernel.org>, 
- Benjamin Tissoires <bentiss@kernel.org>, 
- Henrik Rydberg <rydberg@bitmath.org>
-Cc: linux-input@vger.kernel.org, Damiano Ognissanti <damiano@chalmers.se>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796491117; l=17347;
- i=damiano@chalmers.se; s=20261205; h=from:subject:message-id;
- bh=TSZ5BMwkQIXjDmohW2XWSMoBvUqm5I5gLg6qS474+Cs=;
- b=rUihHMcGfvtP+ULVXWX8ea6gByzulZmHozFR23qKLYzxzS4L5kkHOqFEgbfeP0ijQl+divOV3
- BvkS8ZgKC8lC681N/D5bKzS2SPD8oOZYTrS7yjFm/2PcsGwEidhdupQ
-X-Developer-Key: i=damiano@chalmers.se; a=ed25519;
- pk=3BpW3Piuhg4Pz9TjRVIU12+5pqFh2d1E0p3SSmpu6q4=
-X-Endpoint-Received: by B4 Relay for damiano@chalmers.se/20261205 with
- auth_id=1753
-X-Original-From: Damiano Ognissanti <damiano@chalmers.se>
-Reply-To: damiano@chalmers.se
-Content-Transfer-Encoding: 8bit
 
-From: Damiano Ognissanti <damiano@chalmers.se>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] HID: logitech-hidpp: dropping HID_GD_MOUSE breaks K400 Plus
+  mouse fallback
+- [Medium] HID: logitech-hidpp: K400 Plus default mode change and module
+  parameter
+- [Medium] HID: logitech-hidpp: probe race on hdev->name and raw-mode
+  leak on error
+- [Low] HID: logitech-hidpp: duplicate WTP logic and K400 Plus fields in
+  wtp_data
+- [Low] HID: logitech-hidpp: redundant evbit setup and generic
+  input_event() use
+- [Low] HID: logitech-hidpp: k400p_raw_event() ignores end_of_frame on
+  MT sync
+--
 
-The Logitech K400 Plus (0x404d) is a keyboard with an embedded
-touchpad. By default the touchpad is exposed as a relative mouse and
-all touch handling (tapping, two-finger scrolling) is done in firmware.
-The firmware scrolling only reports whole wheel detents, only starts
-after the fingers have moved some distance and ignores slow finger
-movements, which makes it hard to control.
+commit d3f967091f6c14c07b9e166f154750ea441d9ff0
+Author: Damiano Ognissanti <damiano@chalmers.se>
 
-The keyboard also supports the HID++ feature 0x6100 (TouchPad Raw XY),
-the same feature that is used by the wireless touchpads handled by the
-WTP class. In raw mode it reports the absolute position of up to two
-fingers (3570x2040 units at 1390 dpi) at about 83 Hz.
+HID: logitech-hidpp: add raw touchpad support for the K400 Plus
 
-The WTP class cannot be reused as is, because it turns the whole HID
-device into a touchpad and drops all other usages, while the K400 Plus
-also needs its keyboard. Add a K400 Plus class instead, which:
+This commit adds a K400 Plus device class to hid-logitech-hidpp that enables
+HID++ 0x6100 raw touchpad reporting on a separate multitouch input device
+while dropping the default HID mouse collection, along with a
+disable_raw_touchpad module parameter to retain firmware mouse mode.
 
- - keeps the keyboard HID inputs untouched,
- - enables raw reporting on connect and on every reconnect, and then
-   creates a separate multitouch input node for the touchpad,
- - moves the physical left and right buttons from the regular mouse
-   report to the touchpad node, like HIDPP_QUIRK_WTP_PHYSICAL_BUTTONS
-   does, so that contacts and buttons are on one device; the mouse
-   collection is not mapped anymore, as it carries nothing else in raw
-   mode,
- - releases all contacts and buttons when the keyboard disconnects,
- - hands the touchpad back to the firmware when the driver is removed.
+> diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-=
+hidpp.c
+> index a170aaf635b0e..9e64e35724b04 100644
+> --- a/drivers/hid/hid-logitech-hidpp.c
+> +++ b/drivers/hid/hid-logitech-hidpp.c
+> @@ -38,6 +38,11 @@ module_param(disable_tap_to_click, bool, 0644);
+>  MODULE_PARM_DESC(disable_tap_to_click,
+>  	"Disable Tap-To-Click mode reporting for touchpads (only on the K400 cu=
+rrently).");
+> =20
+> +static bool disable_raw_touchpad;
+> +module_param(disable_raw_touchpad, bool, 0444);
+> +MODULE_PARM_DESC(disable_raw_touchpad,
+> +	"Keep the firmware mouse mode for keyboards with a raw touchpad (only o=
+n the K400 Plus currently).");
 
-The new module parameter disable_raw_touchpad keeps the previous
-firmware mouse behaviour, for setups without a touchpad-aware
-userspace.
+[Severity: Medium]
+Does switching the K400 Plus (0x404d) from its default relative HID mouse to
+an absolute multitouch touchpad break existing userspace setups on kernel
+upgrade?
 
-The configuration query and the raw report parsing are shared with the
-WTP code.
+Previously, 0x404d matched LDJ_DEVICE(HID_ANY_ID) and exposed a standard
+EV_REL mouse.  Dropping HID_GD_MOUSE and exposing only an EV_ABS touchpad
+regresses pointer support and existing mouse rules on non-libinput setups
+(such as HTPC, console/GPM, or minimal X11) unless users pass
+disable_raw_touchpad=3D1.  Adding a global read-only disable_raw_touchpad
+parameter also reintroduces a pattern removed in commit cae253d6033d
+("Revert "HID: logitech-hidpp: add a module parameter to keep firmware
+gestures"").
 
-Raw mode on the TK820 combo keyboard was reverted because of a firmware
-bug causing delayed and repeated keys while fingers rest on the touch
-sensor. This does not happen on the K400 Plus: typing, including
-holding a key, works normally with a finger resting on the touchpad or
-while moving the pointer.
+[ ... ]
 
-With this, userspace (libinput) handles the touchpad like any other
-touchpad, including smooth two-finger scrolling, tapping,
-click-and-drag and gestures.
+> @@ -2938,6 +2945,9 @@ struct wtp_data {
+>  	u8 maxcontacts;
+>  	bool flip_y;
+>  	unsigned int resolution;
+> +	/* separate touchpad input node and its lock, only used by the K400 Plu=
+s */
+> +	struct input_dev *tp_input;
+> +	spinlock_t tp_lock;
+>  };
 
-Tested on a K400 Plus (firmware RQK 63.02.B0016) paired to a Unifying
-receiver (046d:c52b), on v7.3.1: pointer motion, tapping, two-finger
-scrolling, physical buttons and click-and-drag, typing with fingers on
-the touchpad, switching the keyboard off and on while touching,
-disable_raw_touchpad=1, and unloading the module (the touchpad goes
-back to firmware mode). Also builds without warnings (W=1) on v7.4-rc5
-and on hid.git for-next.
+[Severity: Low]
+Can HIDPP_QUIRK_CLASS_WTP be generalized or share common helpers instead of
+adding K400-Plus-only fields to struct wtp_data and duplicating the WTP cla=
+ss
+as k400p_*?
 
-The code and this changelog were written with an AI coding assistant
-(Claude Opus 5.5, by Anthropic), which also analysed raw report dumps
-from my keyboard to work out the report format. I reviewed the result
-and tested it on my hardware as described above.
+Duplicating wtp_allocate(), wtp_populate_input(), wtp_connect(),
+wtp_touch_event(), and wtp_raw_event() into a parallel class causes the two
+HID++ 0x6100 touchpad paths to diverge in protocol and lifecycle handling.
+Commit 3a61e97563d7 ("HID: logitech-hidpp: support combo keyboard touchpad
+TK820") previously layered combo-keyboard support onto HIDPP_QUIRK_CLASS_WT=
+P.
 
-Signed-off-by: Damiano Ognissanti <damiano@chalmers.se>
----
-This is my first kernel patch, feedback welcome.
----
-Changes in v2:
-- Move the physical buttons to the touchpad node and stop mapping the
-  mouse collection, so that contacts and buttons are on one device.
-- Add the disable_raw_touchpad module parameter to keep the firmware
-  mouse mode.
-- Enable raw mode before creating the touchpad node, and turn it off
-  again if that fails.
-- Free the input device and its name if creating the node fails.
-- Publish the touchpad node with smp_store_release() and serialize
-  report handling with a spinlock.
-- Release all contacts and buttons on disconnect and reconnect.
-- Cancel the connect work before leaving raw mode on removal, and send
-  that command under send_mutex.
-- Reject an invalid touchpad configuration.
-- Tested for the TK820 firmware bug (delayed/repeated keys with fingers
-  on the touchpad): not present on the K400 Plus.
-- Link to v1: https://patch.msgid.link/20261205-k400plus-v1-1-d829edf99f6b@chalmers.se
+[ ... ]
 
-To: Filipe Laíns <lains@riseup.net>
-To: Bastien Nocera <hadess@hadess.net>
-To: Jiri Kosina <jikos@kernel.org>
-To: Benjamin Tissoires <bentiss@kernel.org>
-To: Henrik Rydberg <rydberg@bitmath.org>
-Cc: linux-input@vger.kernel.org
----
- drivers/hid/hid-logitech-hidpp.c | 303 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 303 insertions(+)
+> +static void k400p_populate_input(struct wtp_data *wd, struct input_dev *=
+input)
+> +{
+> +	__set_bit(EV_ABS, input->evbit);
+> +	__set_bit(EV_KEY, input->evbit);
+> +
+> +	input_set_abs_params(input, ABS_MT_POSITION_X, 0, wd->x_size, 0, 0);
+> +	input_abs_set_res(input, ABS_MT_POSITION_X, wd->resolution);
+> +	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, wd->y_size, 0, 0);
+> +	input_abs_set_res(input, ABS_MT_POSITION_Y, wd->resolution);
+> +
+> +	/* the physical buttons, taken over from the regular mouse report */
+> +	input_set_capability(input, EV_KEY, BTN_LEFT);
+> +	input_set_capability(input, EV_KEY, BTN_RIGHT);
+> +}
 
-diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index a170aaf63..9e64e3572 100644
---- a/drivers/hid/hid-logitech-hidpp.c
-+++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -38,6 +38,11 @@ module_param(disable_tap_to_click, bool, 0644);
- MODULE_PARM_DESC(disable_tap_to_click,
- 	"Disable Tap-To-Click mode reporting for touchpads (only on the K400 currently).");
- 
-+static bool disable_raw_touchpad;
-+module_param(disable_raw_touchpad, bool, 0444);
-+MODULE_PARM_DESC(disable_raw_touchpad,
-+	"Keep the firmware mouse mode for keyboards with a raw touchpad (only on the K400 Plus currently).");
-+
- /* Define a non-zero software ID to identify our own requests */
- #define LINUX_KERNEL_SW_ID			0x01
- 
-@@ -64,6 +69,7 @@ MODULE_PARM_DESC(disable_tap_to_click,
- #define HIDPP_QUIRK_CLASS_K400			BIT(2)
- #define HIDPP_QUIRK_CLASS_G920			BIT(3)
- #define HIDPP_QUIRK_CLASS_K750			BIT(4)
-+#define HIDPP_QUIRK_CLASS_K400_PLUS		BIT(5)
- 
- /* bits 2..20 are reserved for classes */
- /* #define HIDPP_QUIRK_CONNECT_EVENTS		BIT(21) disabled */
-@@ -180,6 +186,7 @@ struct hidpp_scroll_counter {
- };
- 
- struct hidpp_reprog_control_mapping;
-+static struct input_dev *hidpp_allocate_input(struct hid_device *hdev);
- 
- struct hidpp_device {
- 	struct hid_device *hid_dev;
-@@ -2938,6 +2945,9 @@ struct wtp_data {
- 	u8 maxcontacts;
- 	bool flip_y;
- 	unsigned int resolution;
-+	/* separate touchpad input node and its lock, only used by the K400 Plus */
-+	struct input_dev *tp_input;
-+	spinlock_t tp_lock;
- };
- 
- static int wtp_input_mapping(struct hid_device *hdev, struct hid_input *hi,
-@@ -3409,6 +3419,272 @@ static int k400_connect(struct hid_device *hdev)
- 	return k400_disable_tap_to_click(hidpp);
- }
- 
-+/* ------------------------------------------------------------------------- */
-+/* Logitech K400 Plus: keyboard with a raw touchpad                          */
-+/* ------------------------------------------------------------------------- */
-+
-+/*
-+ * The K400 Plus normally reports its touchpad as a relative mouse, with
-+ * tap, scroll and gesture handling done in firmware. It also supports the
-+ * HID++ feature 0x6100 (TouchPad Raw XY), like the T650/T651 touchpads.
-+ *
-+ * Unlike those, the K400 Plus is a keyboard too, so the regular HID inputs
-+ * are kept as they are and the raw touch data is reported on a separate
-+ * multitouch input node, so that userspace (libinput) can treat it as a
-+ * real touchpad.
-+ */
-+
-+static void k400p_populate_input(struct wtp_data *wd, struct input_dev *input)
-+{
-+	__set_bit(EV_ABS, input->evbit);
-+	__set_bit(EV_KEY, input->evbit);
-+
-+	input_set_abs_params(input, ABS_MT_POSITION_X, 0, wd->x_size, 0, 0);
-+	input_abs_set_res(input, ABS_MT_POSITION_X, wd->resolution);
-+	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, wd->y_size, 0, 0);
-+	input_abs_set_res(input, ABS_MT_POSITION_Y, wd->resolution);
-+
-+	/* the physical buttons, taken over from the regular mouse report */
-+	input_set_capability(input, EV_KEY, BTN_LEFT);
-+	input_set_capability(input, EV_KEY, BTN_RIGHT);
-+}
-+
-+static int k400p_allocate(struct hid_device *hdev,
-+			  const struct hid_device_id *id)
-+{
-+	struct hidpp_device *hidpp = hid_get_drvdata(hdev);
-+	struct wtp_data *wd;
-+	int ret;
-+
-+	ret = wtp_allocate(hdev, id);
-+	if (ret)
-+		return ret;
-+
-+	wd = hidpp->private_data;
-+	spin_lock_init(&wd->tp_lock);
-+
-+	return 0;
-+}
-+
-+static int k400p_create_touchpad(struct hidpp_device *hidpp)
-+{
-+	struct hid_device *hdev = hidpp->hid_dev;
-+	struct wtp_data *wd = hidpp->private_data;
-+	struct input_dev *input;
-+	int ret;
-+
-+	input = hidpp_allocate_input(hdev);
-+	if (!input)
-+		return -ENOMEM;
-+
-+	input->name = devm_kasprintf(&hdev->dev, GFP_KERNEL, "%s Touchpad",
-+				     hdev->name);
-+	if (!input->name) {
-+		ret = -ENOMEM;
-+		goto err_free_input;
-+	}
-+
-+	k400p_populate_input(wd, input);
-+
-+	ret = input_mt_init_slots(input, wd->maxcontacts,
-+				  INPUT_MT_POINTER | INPUT_MT_DROP_UNUSED);
-+	if (ret)
-+		goto err_free_name;
-+
-+	ret = input_register_device(input);
-+	if (ret)
-+		goto err_free_name;
-+
-+	/* pairs with smp_load_acquire() in k400p_raw_event() */
-+	smp_store_release(&wd->tp_input, input);
-+	return 0;
-+
-+err_free_name:
-+	devm_kfree(&hdev->dev, input->name);
-+err_free_input:
-+	input_free_device(input);
-+	return ret;
-+}
-+
-+/* Release all contacts and buttons, e.g. when the keyboard disconnects. */
-+static void k400p_release_contacts(struct wtp_data *wd)
-+{
-+	struct input_dev *input;
-+	unsigned long flags;
-+	int i;
-+
-+	if (!wd)
-+		return;
-+
-+	/* pairs with smp_store_release() in k400p_create_touchpad() */
-+	input = smp_load_acquire(&wd->tp_input);
-+	if (!input)
-+		return;
-+
-+	spin_lock_irqsave(&wd->tp_lock, flags);
-+	for (i = 0; i < wd->maxcontacts; i++) {
-+		input_mt_slot(input, i);
-+		input_mt_report_slot_inactive(input);
-+	}
-+	input_mt_sync_frame(input);
-+	input_report_key(input, BTN_LEFT, 0);
-+	input_report_key(input, BTN_RIGHT, 0);
-+	input_sync(input);
-+	spin_unlock_irqrestore(&wd->tp_lock, flags);
-+}
-+
-+static int k400p_connect(struct hid_device *hdev)
-+{
-+	struct hidpp_device *hidpp = hid_get_drvdata(hdev);
-+	struct wtp_data *wd = hidpp->private_data;
-+	int ret;
-+
-+	/* contacts from before a reconnect are stale */
-+	k400p_release_contacts(wd);
-+
-+	if (!wd->x_size) {
-+		ret = wtp_get_config(hidpp);
-+		if (ret) {
-+			hid_err(hdev, "Can not get touchpad config: %d\n", ret);
-+			return ret;
-+		}
-+
-+		if (!wd->x_size || !wd->y_size || !wd->maxcontacts) {
-+			hid_err(hdev, "Invalid touchpad config\n");
-+			wd->x_size = 0;
-+			return -EINVAL;
-+		}
-+	}
-+
-+	ret = hidpp_touchpad_set_raw_report_state(hidpp, wd->mt_feature_index,
-+						  true, true);
-+	if (ret) {
-+		hid_err(hdev, "Can not enable raw touchpad reporting: %d\n", ret);
-+		return ret;
-+	}
-+
-+	if (!wd->tp_input) {
-+		ret = k400p_create_touchpad(hidpp);
-+		if (ret) {
-+			hid_err(hdev, "Can not create touchpad input: %d\n", ret);
-+			hidpp_touchpad_set_raw_report_state(hidpp,
-+					wd->mt_feature_index, false, false);
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static void k400p_touch_event(struct wtp_data *wd, struct input_dev *input,
-+			      struct hidpp_touchpad_raw_xy_finger *finger)
-+{
-+	bool touching = finger->contact_status == 1;
-+	int slot;
-+
-+	if (!finger->finger_id || finger->contact_type)
-+		/* no actual data */
-+		return;
-+
-+	slot = input_mt_get_slot_by_key(input, finger->finger_id);
-+	if (slot < 0)
-+		return;
-+
-+	input_mt_slot(input, slot);
-+	input_mt_report_slot_state(input, MT_TOOL_FINGER, touching);
-+	if (touching) {
-+		input_event(input, EV_ABS, ABS_MT_POSITION_X, finger->x);
-+		input_event(input, EV_ABS, ABS_MT_POSITION_Y,
-+			    wd->flip_y ? wd->y_size - finger->y : finger->y);
-+	}
-+}
-+
-+static int k400p_raw_event(struct hid_device *hdev, u8 *data, int size)
-+{
-+	struct hidpp_device *hidpp = hid_get_drvdata(hdev);
-+	struct wtp_data *wd = hidpp->private_data;
-+	struct hidpp_report *report = (struct hidpp_report *)data;
-+	struct hidpp_touchpad_raw_xy raw;
-+	struct input_dev *input;
-+	unsigned long flags;
-+	int i;
-+
-+	if (!wd)
-+		return 0;
-+
-+	/* pairs with smp_store_release() in k400p_create_touchpad() */
-+	input = smp_load_acquire(&wd->tp_input);
-+	if (!input)
-+		return 0;
-+
-+	switch (data[0]) {
-+	case 0x02:
-+		/*
-+		 * Regular mouse report. In raw mode it only carries the
-+		 * physical buttons, which belong to the touchpad.
-+		 */
-+		if (size < 2)
-+			return 0;
-+
-+		spin_lock_irqsave(&wd->tp_lock, flags);
-+		input_report_key(input, BTN_LEFT, !!(data[1] & 0x01));
-+		input_report_key(input, BTN_RIGHT, !!(data[1] & 0x02));
-+		input_sync(input);
-+		spin_unlock_irqrestore(&wd->tp_lock, flags);
-+		return 1;
-+
-+	case REPORT_ID_HIDPP_LONG:
-+		/* size is already checked in hidpp_raw_event. */
-+		if (report->fap.feature_index != wd->mt_feature_index ||
-+		    report->fap.funcindex_clientid != EVENT_TOUCHPAD_RAW_XY)
-+			return 0;
-+
-+		hidpp_touchpad_raw_xy_event(hidpp, data + 4, &raw);
-+
-+		spin_lock_irqsave(&wd->tp_lock, flags);
-+		for (i = 0; i < 2; i++)
-+			k400p_touch_event(wd, input, &raw.fingers[i]);
-+
-+		/* fingers not reported in this frame have been lifted */
-+		input_mt_sync_frame(input);
-+		input_sync(input);
-+		spin_unlock_irqrestore(&wd->tp_lock, flags);
-+		return 1;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Hand the touchpad back to the firmware when the driver is removed.
-+ * Must be called after the connect work has been cancelled.
-+ */
-+static void k400p_stop_raw(struct hidpp_device *hidpp)
-+{
-+	struct wtp_data *wd = hidpp->private_data;
-+	struct hidpp_report *message;
-+
-+	if (!wd || !wd->mt_feature_index)
-+		return;
-+
-+	message = kzalloc_obj(struct hidpp_report);
-+	if (!message)
-+		return;
-+
-+	/* fire and forget: no answers are received while being removed */
-+	message->report_id = REPORT_ID_HIDPP_LONG;
-+	message->fap.feature_index = wd->mt_feature_index;
-+	message->fap.funcindex_clientid = CMD_TOUCHPAD_SET_RAW_REPORT_STATE |
-+					  LINUX_KERNEL_SW_ID;
-+	message->fap.params[0] = 0;
-+
-+	mutex_lock(&hidpp->send_mutex);
-+	__hidpp_send_report(hidpp->hid_dev, message);
-+	mutex_unlock(&hidpp->send_mutex);
-+
-+	kfree(message);
-+}
-+
- /* ------------------------------------------------------------------------- */
- /* Logitech G920 Driving Force Racing Wheel for Xbox One                     */
- /* ------------------------------------------------------------------------- */
-@@ -4032,6 +4308,10 @@ static int hidpp_input_mapping(struct hid_device *hdev, struct hid_input *hi,
- 	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560 &&
- 			field->application != HID_GD_MOUSE)
- 		return m560_input_mapping(hdev, hi, field, usage, bit, max);
-+	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_K400_PLUS &&
-+		 field->application == HID_GD_MOUSE)
-+		/* replaced by the touchpad input, see k400p_raw_event() */
-+		return -1;
- 
- 	if (hdev->product == DINOVO_MINI_PRODUCT_ID)
- 		return lg_dinovo_input_mapping(hdev, hi, field, usage, bit, max);
-@@ -4273,6 +4553,8 @@ static int hidpp_raw_event(struct hid_device *hdev, struct hid_report *report,
- 		return wtp_raw_event(hdev, data, size);
- 	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560)
- 		return m560_raw_event(hdev, data, size);
-+	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_K400_PLUS)
-+		return k400p_raw_event(hdev, data, size);
- 
- 	return 0;
- }
-@@ -4470,6 +4752,8 @@ static void hidpp_connect_event(struct work_struct *work)
- 	ret = hidpp_root_get_protocol_version(hidpp);
- 	if (ret) {
- 		hid_dbg(hidpp->hid_dev, "Disconnected\n");
-+		if (hidpp->quirks & HIDPP_QUIRK_CLASS_K400_PLUS)
-+			k400p_release_contacts(hidpp->private_data);
- 		if (hidpp->battery.ps) {
- 			hidpp->battery.online = false;
- 			hidpp->battery.status = POWER_SUPPLY_STATUS_UNKNOWN;
-@@ -4491,6 +4775,9 @@ static void hidpp_connect_event(struct work_struct *work)
- 		ret = k400_connect(hdev);
- 		if (ret)
- 			return;
-+	} else if (hidpp->quirks & HIDPP_QUIRK_CLASS_K400_PLUS) {
-+		/* the keyboard keeps working even if this fails */
-+		k400p_connect(hdev);
- 	}
- 
- 	if (hidpp->quirks & HIDPP_QUIRK_HIDPP_WHEELS) {
-@@ -4711,6 +4998,9 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	    hidpp_application_equals(hdev, HID_GD_KEYBOARD))
- 		hidpp->quirks |= HIDPP_QUIRK_HIDPP_CONSUMER_VENDOR_KEYS;
- 
-+	if (disable_raw_touchpad)
-+		hidpp->quirks &= ~HIDPP_QUIRK_CLASS_K400_PLUS;
-+
- 	if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP) {
- 		ret = wtp_allocate(hdev, id);
- 		if (ret)
-@@ -4719,6 +5009,10 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		ret = k400_allocate(hdev);
- 		if (ret)
- 			return ret;
-+	} else if (hidpp->quirks & HIDPP_QUIRK_CLASS_K400_PLUS) {
-+		ret = k400p_allocate(hdev, id);
-+		if (ret)
-+			return ret;
- 	}
- 
- 	INIT_WORK(&hidpp->work, hidpp_connect_event);
-@@ -4830,6 +5124,12 @@ static void hidpp_remove(struct hid_device *hdev)
- 
- 	sysfs_remove_group(&hdev->dev.kobj, &ps_attribute_group);
- 
-+	if (hidpp->quirks & HIDPP_QUIRK_CLASS_K400_PLUS) {
-+		/* make sure a pending connect does not re-enable raw mode */
-+		cancel_work_sync(&hidpp->work);
-+		k400p_stop_raw(hidpp);
-+	}
-+
- 	hid_hw_stop(hdev);
- 	cancel_work_sync(&hidpp->work);
- 	cancel_work_sync(&hidpp->reset_hi_res_work);
-@@ -4868,6 +5168,9 @@ static const struct hid_device_id hidpp_devices[] = {
- 	{ /* Keyboard logitech K400 */
- 	  LDJ_DEVICE(0x4024),
- 	  .driver_data = HIDPP_QUIRK_CLASS_K400 },
-+	{ /* Keyboard Logitech K400 Plus */
-+	  LDJ_DEVICE(0x404d),
-+	  .driver_data = HIDPP_QUIRK_CLASS_K400_PLUS },
- 	{ /* Solar Keyboard Logitech K750 */
- 	  LDJ_DEVICE(0x4002),
- 	  .driver_data = HIDPP_QUIRK_CLASS_K750 },
+[Severity: Low]
+This isn't a bug, but __set_bit(EV_ABS, input->evbit) and
+__set_bit(EV_KEY, input->evbit) are redundant here because
+input_set_abs_params() and input_set_capability() already set those bits.
+Similarly, k400p_touch_event() uses generic input_event(input, EV_ABS, ...)
+where input_report_abs() is preferred.
 
----
-base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
-change-id: 20261205-k400plus-09053a83195f
+[ ... ]
 
-Best regards,
---  
-Damiano Ognissanti <damiano@chalmers.se>
+> +static int k400p_create_touchpad(struct hidpp_device *hidpp)
+> +{
+> +	struct hid_device *hdev =3D hidpp->hid_dev;
+> +	struct wtp_data *wd =3D hidpp->private_data;
+> +	struct input_dev *input;
+> +	int ret;
+> +
+> +	input =3D hidpp_allocate_input(hdev);
+> +	if (!input)
+> +		return -ENOMEM;
+> +
+> +	input->name =3D devm_kasprintf(&hdev->dev, GFP_KERNEL, "%s Touchpad",
+> +				     hdev->name);
 
+[Severity: Medium]
+Can this race with hidpp_unifying_init() updating hdev->name during probe?
 
+In hidpp_probe(), hid_device_io_start(hdev) allows incoming HID++ reports
+before hidpp_unifying_init() writes hdev->name and before hid_connect() run=
+s.
+If a Unifying 0x41 connect notification arrives in that window,
+hidpp_raw_hidpp_event() schedules hidpp->work concurrently:
+
+CPU0                              CPU1
+hidpp_probe()
+  hid_device_io_start(hdev)
+                                  hidpp_raw_hidpp_event()
+                                    schedule_work(&hidpp->work)
+  hidpp_unifying_init(hidpp)      hidpp_connect_event()
+    snprintf(hdev->name, ...)       k400p_connect()
+                                      k400p_create_touchpad()
+                                        devm_kasprintf(..., hdev->name)
+                                          <-- data race on hdev->name
+
+That unlocked race can leave the touchpad permanently registered with a
+torn, truncated, or placeholder name.
+
+In the same window, if k400p_connect() enables raw mode and hid_connect()
+then fails, the hid_hw_init_fail error path in hidpp_probe() calls
+hid_hw_stop() before cancel_work_sync(&hidpp->work) and never calls
+k400p_stop_raw(), leaving the touchpad stuck in raw mode after probe failur=
+e.
+
+[ ... ]
+
+> +	case REPORT_ID_HIDPP_LONG:
+> +		/* size is already checked in hidpp_raw_event. */
+> +		if (report->fap.feature_index !=3D wd->mt_feature_index ||
+> +		    report->fap.funcindex_clientid !=3D EVENT_TOUCHPAD_RAW_XY)
+> +			return 0;
+> +
+> +		hidpp_touchpad_raw_xy_event(hidpp, data + 4, &raw);
+> +
+> +		spin_lock_irqsave(&wd->tp_lock, flags);
+> +		for (i =3D 0; i < 2; i++)
+> +			k400p_touch_event(wd, input, &raw.fingers[i]);
+> +
+> +		/* fingers not reported in this frame have been lifted */
+> +		input_mt_sync_frame(input);
+> +		input_sync(input);
+> +		spin_unlock_irqrestore(&wd->tp_lock, flags);
+> +		return 1;
+
+[Severity: Low]
+Should input_mt_sync_frame() and input_sync() be guarded with
+"if (raw.end_of_frame || raw.finger_count <=3D 2)" as in
+wtp_send_raw_xy_event()?
+
+Each HID++ 0x6100 report carries at most two fingers, while k400p_connect()
+accepts any non-zero wd->maxcontacts and initializes slots with
+INPUT_MT_DROP_UNUSED.  If a firmware revision or another device using this
+class reports more than two fingers across multiple packets, syncing
+unconditionally on every packet will prematurely drop contacts carried in
+the remaining packets of the frame.
+
+[ ... ]
+
+> @@ -4032,6 +4308,10 @@ static int hidpp_input_mapping(struct hid_device *=
+hdev, struct hid_input *hi,
+>  	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560 &&
+>  			field->application !=3D HID_GD_MOUSE)
+>  		return m560_input_mapping(hdev, hi, field, usage, bit, max);
+> +	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_K400_PLUS &&
+> +		 field->application =3D=3D HID_GD_MOUSE)
+> +		/* replaced by the touchpad input, see k400p_raw_event() */
+> +		return -1;
+
+[Severity: Medium]
+Does unconditionally dropping HID_GD_MOUSE here break the fallback to
+firmware mouse mode when raw touchpad initialization fails?
+
+hid_connect() runs during probe before hidpp_connect_event() calls
+k400p_connect().  If wtp_get_config() or k400p_create_touchpad() fails,
+k400p_connect() leaves wd->tp_input NULL and disables raw reporting to retu=
+rn
+the hardware to firmware mouse mode, and hidpp_connect_event() ignores the
+error.  Because k400p_raw_event() returns 0 when wd->tp_input is NULL and
+HID_GD_MOUSE was already unmapped, firmware mouse reports have no input
+device and the touchpad produces no pointer or button input at all.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-k400plus-v=
+2-1-35d4c17d0c9b@chalmers.se?part=3D1

@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796496231;
-	b=UpFI0HO7wuYivo8tHTx9NMzneig1v9Yf5obrnGLd8/zbndxpA0PZ/+6WAo+2zneGYg9F
-	 E4zHth2wpbssTEXWZN6/SeZSbnJDG4MeYv0tBw7hO4mom/DYc6Khi+T/gjpf6JjZqZnQy
-	 OkLYegaAjQE+XwJS9zgKin1bzeBuubF4oYwa+HyZfqmdzaG2RYdsxf+qfkCjyqO5HlwKW
-	 k+PAhq8NxXKs1Ij6YBqDLmrIq0uHBXQRjdgoe/vcQvP4VHTy4LIOHj6bV/heG4qs7j9kk
-	 7Ik3PBLMHHpxh3+uZHfSH13QGTAKtclV8jRiLlDRWB3y4XmzW4nLimNBxTMQS2QqaXQ==
+	t=1796496246;
+	b=wYPGX27t2WokWljg6rYYYJQAbF3uSla6L+ygpPH5mGPpe/+zr9f7HQrUVZEUcxz+IJx/
+	 8a6Y4MUePwBA2n6XILch7sGKIKmVQT90PewwQ4o8nBkr+H4WZwHdQgY4Yah4RN3DP5IXD
+	 dmC2Ny24AhVeG2mlIgMGwdkwrcLbqnISKNKxkQoAxUcHDBADVB1HwnvQ6+VPCHaMym8o0
+	 /dnuaWkPz5F+TUbqvfWIhMaVEovFfm51RCj3F3pjrhnT9Du+pYvDemzQx3n4O2V1trgMN
+	 7nmkh5FsRhYVRZ5QzKygd9qqVRZ4glvDZ692gssL9Q501LQedQyAlefOqkioYjrAatA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496246;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=u1JGNzh+DWtcOxRJ69IHpBEIthWt0mVttVXWj8PbPiY=;
-	b=jHypO4WaKvFtVKU01Rn+bka99zrFkV4N8eSDdpH87C51YFGKgEqjmo9OhwCeULbBUnTe
-	 CZBBEUQyFEO47VzN0eW2cpjRU1OvHRrCyIpcUidyVxkcwjEK41d0DXf9dn4KJ2WYYaLKp
-	 ZRyjJDXxLor9j+HrFVvcA+JCVDJ0ZiBiqx0GsPWkXCezw4+Efnl5aXvx5nhlHKSvK3a+i
-	 wB92NM2qjamIXkdhmSIr6xPCbzw2z/a57iZS3qAZJ3bpacI92qH5wlK4hokf4H0cQxby/
-	 ldnwqJgiNSSgUqHj2V0dg0aWsxCYNo9pv4XSp54t61C0C/5hjQZ+Ebkdo+ftsDanZ0A==
+	bh=18zKj+QjipXpjsQ68sqwQNmNZruX39YQH7fMfZDEFTo=;
+	b=zijtK7NQgw6nkWVXeoSzO59nWx2NKnf7hdnlQ1b/ZTCwDiaBzqz8sFvA9xDqz39KeL8Q
+	 QSfipSJ/EKC/hgqHkSTEF0mhit0eVgNSZPucFJoRZRIffhSaKWVdJ9pejPHWEpyEkXGn/
+	 OWroa+WghzV0Cp8GHk5LEH1Jxu8E71fHF8phnTMqxuHFtyqzAdhb8pZ9g4EdrQhHb1y3q
+	 /mqmm+bq1IPj+7WuKs6ksYnXjAB78Vy1tc/T6gC8SuJFE3yorIKEvyqFCWSYHDkNadG4p
+	 XLybdGp+8tYMzTVV8Jd9i5nCcKojcozt8WHwACsmLNuyv6llgaipJAugoF1JHzIZkvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=cXb4kB4C;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=WZegVdli;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2805606A69F;
-	Sat,  5 Dec 2026 18:43:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2805606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5B9606A6B0;
+	Sat,  5 Dec 2026 18:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C5B9606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=cXb4kB4C
-ARC-Seal: i=1; a=rsa-sha256; t=1796496142; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=WZegVdli
+ARC-Seal: i=1; a=rsa-sha256; t=1796496144; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=IUZyXECaamUDbLCtWpiU1qdF6RXqy7VJALfKLBTQasKcEX80sfJrhHUHJn/dieOV1BKZf27K91Fvq0wNiFKPH6Z2rHVlvFFtutgSfXboi3XFYbKm9+X3qsWgHsCmI6eGfCbsbH2zzKgPnmM+exsx/DEUqnv83syR359Wi8F6fi8=
+	b=Bv+TDgdIi1ugyqKstWzF0LUPU29uiOb9FDr8D6rLq8OXORMQnw60x0FUjEszQVG24qZt2ZyL8SrRqfumyT+5KYvsJef88Ld3s4HV26gHjfO42vAdlgoH5DoEvL69cA2HZxVRFAvZ3N5AMGia5WEIIsVn1C03FV3SE6HuBIk0ZNc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796496142; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=u1JGNzh+DWtcOxRJ69IHpBEIthWt0mVttVXWj8PbPiY=; 
-	b=ILDbgY7tX8ZAfoIH2ujFcneyKWFi2/va7hM3+We7a+eKkIqxjZDOOI2uQFSlEd7TKQ+uJfmxT1eYfSH69lj9PEumu0/iIl8cXnNPkjM8UbwufdEJvHVZo6+jsBzmhwYXIrwkYopm3GmxivDEXr85IUTvt5aWdSA2/qwut01sP4w=
+	t=1796496144; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=18zKj+QjipXpjsQ68sqwQNmNZruX39YQH7fMfZDEFTo=; 
+	b=IRXlMo3BKOWmXA+Y69hcwgJwW2F9cmAnBdA56FNyfH/Z42aEzNgpPPC3ucOmUK0xJpiiGT6B9uUE/5FDwI6kFDQvBHewvnPAMrU2aC5PoM0xXOAfZTKVhCNmC2CmgezGMPa/pRI821p0s8IuNt5F59TJGqG9EHEktiXXf0AhCTg=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=cXb4kB4CVkI9es1esEOyOED7M9zeku3qRkV2NGQ0+4vmi2hP1xebSX0Jeo+sKmwJ8cpO5cKVzCieDvXDBQWJXzjmc011s3nLwSWzhTBhMdUR9xtBzPfyHhRpFuGvlEM1lp5Q1SyVPDefeSnJ0zJP2nD+N5yVQG6Tyd5aNFtNBpaRM/30Npx8J3/Ush45Q6bej5PDiYRsDlE+EuRKtj069pBNW8KeYPme5wCK84bqUaXCvMOt8QfyE3b7vJQUXthQ4Jq0kcJFZafc/hbOpael4U6H0d/N8pvRraop8FcfZ5XgT3gZ6RjlJ2Kvwvz810nnt10NEV0Aln+w4vhH0KtlyA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=u1JGNzh+DWtcOxRJ69IHpBEIthWt0mVttVXWj8PbPiY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796496140660213.17891181128778;
-	Sat, 5 Dec 2026 10:42:20 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=WZegVdlilYKCgH2kWTVye3xgXGE2ZJvvCK7loiPc+ayB99svRT3C5hAtV7tRpwFtTAd422zoJ7h5E2i93ra30f1yf7DG+3PUjxFRyZ6es0mhW7rOdTmbM8QDwe/e+niJYgqM5Fb0KYgJuWRbUehbUmtSCco7wEEKqvU6hoB3B0ruIX1XCn0cTrFjPc0EOaExSXWWXnWgsp2SdQIqJZwIiqNz430bSaQtfclSK9Xs3FwKW1A4TMhPbIq3QkgFEexGhOShugUM/XxYK06U85Osy3S/gg93T1tPAV89QRw/xbHzSdI5OFqWeDWfdN4C3zbl4ImPsD+mghuhyoSLfhD9Lw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=18zKj+QjipXpjsQ68sqwQNmNZruX39YQH7fMfZDEFTo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17964961433713.9183413455074287;
+	Sat, 5 Dec 2026 10:42:23 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Sun, 06 Dec 2026 02:41:56 +0800
-Subject: [PATCH v7 07/13] HID: haptic: Adopt pr_fmt, dev_fmt and hid_*()
- printk helpers
+Date: Sun, 06 Dec 2026 02:41:57 +0800
+Subject: [PATCH v7 08/13] HID: Add Ordinal page defines
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-hid-haptic-kmod-v7-7-3eea47035836@rong.moe>
+Message-Id: <20261206-hid-haptic-kmod-v7-8-3eea47035836@rong.moe>
 References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
 In-Reply-To: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
@@ -73,81 +72,44 @@ Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org,
 X-Mailer: b4 0.17-dev-ce4c1
 X-ZohoMailClient: External
 
-Now that hid-haptic has been converted into a plugin and will support
-all sorts of devices in the following changes, printing messages under
-other HID driver's hood may be confusing.
+Currently, the only macro for the HID Ordinal Page is HID_UP_ORDINAL,
+which only matches the usage page itself.
 
-Add pr_fmt and dev_fmt to help identify the source of printk messages.
+This leads to inconvenience when drivers need to match both Ordinal and
+non-Ordinal HID usages at once. They must use either nested switch
+statements (usage pages, and then usages) or mixed if-else and switch
+statements, which are hard to read and maintain.
 
-Meanwhile, migrate from the tedious dev_*() printk helpers to tidier
-hid_*() ones.
+Meanwhile, only usage 0x1-0xffff within the page is defined, and usage 0
+is reserved and should be rejected, so simply matching the Ordinal page
+and extracting the usage ID is essentially not the correct way to match
+valid Ordinal usages.
 
+Introduce HID_OD_MINIMUM and HID_OD_MAXIMUM to properly describe the
+valid range of Ordinal usages, as well as providing HID_OD_RANGE for
+switch statements to match Ordinal usages with ease.
+
+Link: https://usb.org/sites/default/files/hut1_7.pdf
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
- drivers/hid/hid-haptic.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ include/linux/hid.h | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index ab2366a58de4..bd2f72e94b12 100644
---- a/drivers/hid/hid-haptic.c
-+++ b/drivers/hid/hid-haptic.c
-@@ -5,6 +5,9 @@
-  *  Copyright (c) 2021 Angela Czubak <acz@semihalf.com>
-  */
+diff --git a/include/linux/hid.h b/include/linux/hid.h
+index 4ea9cb4b49f9..e877a6cdca48 100644
+--- a/include/linux/hid.h
++++ b/include/linux/hid.h
+@@ -231,6 +231,11 @@ struct hid_item {
  
-+#define pr_fmt(fmt) "hid-haptic: " fmt
-+#define dev_fmt pr_fmt
+ #define HID_DC_BATTERYSTRENGTH	0x00060020
+ 
++#define HID_OD_MINIMUM		0x000a0001
++#define HID_OD_MAXIMUM		0x000affff
++/* Use in switch statements. */
++#define HID_OD_RANGE		HID_OD_MINIMUM ... HID_OD_MAXIMUM
 +
- #include <linux/err.h>
- #include <linux/input/mt.h>
- #include <linux/module.h>
-@@ -18,8 +21,7 @@ static void __hid_haptic_feature_mapping(struct hid_device *hdev, struct hid_hap
- 
- 	if (usage->hid == HID_HP_AUTOTRIGGER) {
- 		if (usage->usage_index >= field->report_count) {
--			dev_err(&hdev->dev,
--				"HID_HP_AUTOTRIGGER out of range\n");
-+			hid_err(hdev, "HID_HP_AUTOTRIGGER out of range\n");
- 			return;
- 		}
- 		haptic->auto_trigger_report = field->report;
-@@ -418,7 +420,7 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
- 	}
- 
- 	if (haptic->max_waveform_id != haptic->max_duration_id)
--		dev_warn(&hdev->dev,
-+		hid_warn(hdev,
- 			 "Haptic duration and waveform lists have different max id (%u and %u).\n",
- 			 haptic->max_duration_id, haptic->max_waveform_id);
- 
-@@ -449,8 +451,7 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
- 			hid_alloc_report_buf(haptic->manual_trigger_report,
- 					     GFP_KERNEL);
- 		if (!haptic->effect[r].report_buf) {
--			dev_err(&hdev->dev,
--				"Failed to allocate a buffer for an effect.\n");
-+			hid_err(hdev, "Failed to allocate a buffer for an effect.\n");
- 			ret = -ENOMEM;
- 			goto buffer_free;
- 		}
-@@ -461,8 +462,7 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
- 		hid_alloc_report_buf(haptic->manual_trigger_report,
- 				     GFP_KERNEL);
- 	if (!haptic->stop_effect.report_buf) {
--		dev_err(&hdev->dev,
--			"Failed to allocate a buffer for stop effect.\n");
-+		hid_err(hdev, "Failed to allocate a buffer for stop effect.\n");
- 		ret = -ENOMEM;
- 		goto buffer_free;
- 	}
-@@ -481,7 +481,7 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
- 
- 	ret = input_ff_create(dev, FF_MAX_EFFECTS);
- 	if (ret) {
--		dev_err(&hdev->dev, "Failed to create ff device.\n");
-+		hid_err(hdev, "Failed to create ff device.\n");
- 		goto reset_evbit;
- 	}
+ #define HID_CP_CONSUMER_CONTROL	0x000c0001
+ #define HID_CP_AC_PAN		0x000c0238
  
 
 -- 

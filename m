@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796497341;
-	b=XwXq5ceGsrRLX2astfjng3pAMTldH2vddONP8cVxklbe9FrVpJ8gLxl0rni8Ix3IqJGO
-	 l0wviynxxtLPzwU/Sicp6lBmMR0gQK8jLPrAvGDVYpylgUxyEdBDiUHBYb8ltQWiJdjWz
-	 DV4JMNJvQSaizgcS9CG0gNakVzwAjJ/i9E3Mm7YlwY1ELbCerSL44y+llO2hj7P3uU7t8
-	 ZvxTeoMwmGphbUg65WcaO2AX1HIytr5YfqZpL6+N3lemq9Q/kRTzJcRc9hbRC6L0gIePR
-	 j8TVqtfd3WmYuGZx5DpG1l01X8gkH40mq1zojTPUAvg/P354ERWqMoXOi79l/qklEdg==
+	t=1796497429;
+	b=vHik/17XjRMjo2puxh+48yM4j6CEmU3LDmuWm6mA4JcFrzmawsmZ3TyEFda3oZHRzd8c
+	 2Y60y+C6DyiPte92xfAHOdwEiJm1uOR8yyluoMt0NGmdWW66oZqP8YndedUKavOT6iL7l
+	 5M4KNKH/lvjA2+6bHf44VHbGhGLvF/NEMvkVXieFhhMXXs46TDvtut2kBlhbyPMyDV06I
+	 782Q3+guTZ9cqZWYmf2xXe2rnr+7M10ZS0yxGLfzX+aGWz5dQ5Gidd32TFhsxcQnC5QNW
+	 9dq5KBTfXdLvDr/QZkcUZWOs1SXS8MWwuAiYUgKFJT72xu2ug9haYPvsoP2pSdDND+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796497341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796497429;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Xif1Y4DeH8tFvatOcBNQkLx+p+yJyVlPI7mFt0X+Y/4=;
-	b=LiomhQGtZ6HPaCHSZHdLhpXuakQb67KovYD3YAlDAqyduNwRep1GOCEpzuvKOCbby01l
-	 scplUKmsYmq7kYDPCnNdakPhVy+r1HwdOhCxVNcBc5mh3FFjR4ir9ARx3+bQ0kxwSm7e8
-	 ZSQq0CIJCoxXDtoGmP9IuqU6KlGjNMY6Sj1JHr8wrpajEuDYnW3RubBffdn6/12x7uWhv
-	 Vj/WpzkXic+Clpnx279968vXckhkOYGQ8R4+D0AVDUWPo21Z+dvswodRpQnAx/ORYxitI
-	 QI/MMspBXN2hVu39crjONgxLUcti4/SILTKDgGTXWFQ4SDDlDU60iJBWaVbMyx1WczA==
+	bh=lCk8d6Zg8pozr47IVIsO9mzX/Vw3JRzroMdtHmY0iSM=;
+	b=gS7HlUPJiCXhxi6LTL2srEmLUGZur2H+QqhDtqm7RN3TpD05SRcgKH3OsvpQinKalooT
+	 tzHWUhW2EMPG2CRqmoU6dOE8zwM5xNXMpx2QY/wx1UgJ1dhI7jcJPiQvvHpHjx39PHZsq
+	 QngRlu73n2mprHdBJ2ZwF0P9d3Xej/9EVncSA/63TTdGSxkife0a6AiZCGjd5is+Fihvt
+	 uu+0IQVpjvOj5OHcRf9+BapQuOtc7CEkRxbRDAPmHNUPjscS8B35irWg2Flx5b2VZ3q0H
+	 RABQZ+wc96ntZ/c14zvYhTxzHkQrq1laAsZ1gtDd7gMqCUOHy4q/qSKiM65nar4DNTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohSD7bcA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nx7VZbNG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F22F606A31F
-	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 19:02:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C940606A31F
+	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 19:03:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohSD7bcA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCB081F00936;
-	Sat,  5 Dec 2026 19:02:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nx7VZbNG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84EE1F00936;
+	Sat,  5 Dec 2026 19:03:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796497340;
-	bh=Xif1Y4DeH8tFvatOcBNQkLx+p+yJyVlPI7mFt0X+Y/4=;
+	s=k20260515; t=1796497429;
+	bh=lCk8d6Zg8pozr47IVIsO9mzX/Vw3JRzroMdtHmY0iSM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ohSD7bcA2Uqo7Bo+8P+bXOC7O91qwgo9++VBa/IQxKeT796wXT20rUBg6lniXXNBW
-	 zkXnY1N+FlFUjsMdWbnLvrEFnIpzqcpeCoRJZP3yWV2yP43h3AQOyMfVgu7cPOawMn
-	 p0Hov4GY5OnOAHL++MdrRtFocVfaWPxebf6cs5ZXXAov1PvHDheoBwGDItXWDLkX3j
-	 qwhAJz/a8r66w6ns8T/oMkbKWkT5pzv9sE1WuSthB/K8ypjFRu+mKdwdOxsg0AhHOg
-	 ns0Pm2U4rmKrZTuZkfeCXfDJNt8bqlbPBMqf3VTe9Xa9EOVkzydxE5tTD1wyvG+j3j
-	 kxxKc3rSR2W7g==
-Message-ID: <sashiko-outbox-251838@kernel.org>
+	b=Nx7VZbNG/N44prWBCItCh2XCPtopCK2C1DwVuv1PvFIF/6mSb1H8bTpH9z+fyhedb
+	 jiRPysrNA1aWC8sTpwc/Mqy/4rJreiE6eZ+98h4QjHTqfa1+3etX+QVMwXRx7mAFBr
+	 /GO4fnLiTix1OO5aYYkgNqNtTfI6lUkjZGolSIiHwNQmipLBmzumHcmPheIgh9DZ3D
+	 h2BlAyu5g7uINL0SYILC45wg5b63n7X/IxabdENLQlPN/WREXhQdBUPTxj6KeeRRQf
+	 jD3hR0K5N/BViDkD3AkPBbHyv1TnrK3cygChbxdxUt3XDjpXgs+g7OlUyU3PHDz/k4
+	 2Imn0yQUYfsKg==
+Message-ID: <sashiko-outbox-251844@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 04/13] HID: haptic: Postpone GET_REPORT to init
+Subject: Re: [PATCH v7 03/13] HID: haptic, multitouch: Check haptic
+ prerequisite properly
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rong Zhang" <i@rong.moe>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261206-hid-haptic-kmod-v7-4-3eea47035836@rong.moe>
+In-Reply-To: <20261206-hid-haptic-kmod-v7-3-3eea47035836@rong.moe>
 References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
- <20261206-hid-haptic-kmod-v7-4-3eea47035836@rong.moe>
+ <20261206-hid-haptic-kmod-v7-3-3eea47035836@rong.moe>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 19:02:20 +0000
+Date: Sat, 05 Dec 2026 19:03:48 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,93 +63,43 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] HID: haptic: GET_REPORT response dropped in
-  hid_haptic_get_reports()
+- [Low] HID: haptic: commit message misstates is_haptic_touchpad and
+  pressure checks
 --
 
-commit e9a0e0a74b863b6170a9e69a6a306d7df96ed6bd
+commit 6712e64226c13489743efd6a2bae216176bd137f
 Author: Rong Zhang <i@rong.moe>
 
-HID: haptic: Postpone GET_REPORT to init
+HID: haptic, multitouch: Check haptic prerequisite properly
 
-This commit moves the GET_REPORT request for the haptic auto-trigger feature
-report from hid_haptic_feature_mapping() to hid_haptic_init() via a new
-hid_haptic_get_reports() helper, and parses default_auto_trigger in
-parse_auto_trigger_field().
+This commit caches the first valid HID_DG_TOUCHPAD input device during
+pressure unit validation, rejects mismatched pressure annotations or
+duplicate touchpad devices, and restricts haptic setup and runtime callbacks
+to that device.
 
-> diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-> index c396a817ec6e5..43e9aa60fca9d 100644
-> --- a/drivers/hid/hid-haptic.c
-> +++ b/drivers/hid/hid-haptic.c
+> Reject annotation mismatches and duplicated HID_DG_TOUCHPAD input
+> devices to address the first issue. The annotation mismatch check only
+> compares unit, logical_minimum, and physical_minimum to adhere to the
+> previous intent as much as possible.
 
 [ ... ]
 
-> @@ -402,6 +398,16 @@ static void hid_haptic_destroy(struct ff_device *ff)
->  	haptic->hid_usage_map =3D NULL;
->  }
-> =20
-> +static void hid_haptic_get_reports(struct hid_device *hdev, struct hid_h=
-aptic_device *haptic)
-> +{
-> +	hid_device_io_start(hdev);
-> +
-> +	hid_hw_request(hdev, haptic->auto_trigger_report, HID_REQ_GET_REPORT);
-> +
-> +	hid_hw_wait(hdev);
-> +	hid_device_io_stop(hdev);
-> +}
-> +
->  int hid_haptic_init(struct hid_device *hdev,
->  		    struct hid_haptic_device *haptic,
->  		    struct input_dev *dev)
-> @@ -438,6 +444,9 @@ int hid_haptic_init(struct hid_device *hdev,
->  		HID_HP_WAVEFORMSTOP & HID_USAGE;
-> =20
->  	mutex_init(&haptic->auto_trigger_mutex);
-> +
-> +	hid_haptic_get_reports(hdev, haptic);
-> +
->  	for (r =3D 0; r < haptic->auto_trigger_report->maxfield; r++)
->  		parse_auto_trigger_field(haptic, haptic->auto_trigger_report->field[r]=
-);
+> With these, the td->is_haptic_touchpad is converted into a one-way
+> (false =3D> true) flipping manner. The MT_CLS check is also removed in
+> favor of the prerequisite checks.
 
-[Severity: Medium]
-Can the GET_REPORT response for auto_trigger_report be silently dropped her=
-e?
+[Severity: Low]
+Are these two descriptions in the commit message accurate?
 
-Previously this ran in report_features() before any hid_input was registere=
-d.
-Now hid_haptic_init() runs from drv->input_configured() inside the
-hidinput_connect() loop, which calls input_register_device() for each
-hid_input as it iterates.
+td->is_haptic_touchpad still flips from true back to false when a later
+HID_DG_TIPPRESSURE usage is rejected in hid_haptic_check_pressure_unit(),
+or when hid_haptic_input_configured() returns non-zero in
+mt_input_configured() (such as a touchpad without haptic trigger reports).
 
-On a composite device where an earlier hid_input is registered first,
-userspace can open it and call hid_hw_open(), enabling hardware input repor=
-ts
-before hid_haptic_get_reports() runs:
-
-CPU0 (hidinput_connect)           CPU1 (input IRQ)
-hid_haptic_get_reports()
-  hid_device_io_start(hdev)
-    up(&hdev->driver_input_lock)
-                                  __hid_input_report()
-                                    down_trylock(&driver_input_lock)
-  hid_hw_request(..., GET_REPORT)
-    __hid_request()
-      hid_input_report()
-        down_trylock() -> -EBUSY  <-- response silently dropped
-
-Both __hid_request() and hid_ctrl() ignore the -EBUSY return from
-hid_input_report(), so parse_auto_trigger_field() reads zeroed field->value=
-[]
-entries.  That leaves default_auto_trigger, hid_usage_map[], and
-duration_map[] unpopulated, breaking mode switching and waveform uploads.
-
-Fetching the report synchronously with hid_hw_raw_request() and feeding it =
-to
-hid_report_raw_event() while keeping driver_input_lock held (as
-mt_get_feature() does) avoids releasing the lock and prevents this race.
+In addition, hid_haptic_check_pressure_unit() compares
+haptic->force_resolution against input_abs_get_res(hi->input,
+ABS_MT_PRESSURE), not just unit, logical_minimum, and physical_minimum.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-hid-haptic=
--kmod-v7-0-3eea47035836@rong.moe?part=3D4
+-kmod-v7-0-3eea47035836@rong.moe?part=3D3

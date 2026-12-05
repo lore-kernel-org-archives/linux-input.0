@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796496267;
-	b=LUXKhGFzjpTccLzHvGeKgRs03Bn5FP8pZw6EVal/UE291XPTeXlZ366pQcyFJAS3EX+H
-	 wD8sPYs4Wcu0ffNuI4LPi97IXf3YplaxkX+V0kmWdZnB/ej+nNN5afgSrJJxekZCVP001
-	 UDKJcIM54cfra0mMw4pLxLCB4YdVcbzLdqXS+m2MOeDZ7+727EzuEamUVJxfqmgXul1SZ
-	 asi8q2U7skELLo/W1TmhciHiAgiFaIQTnqRnzBdXMzMgbsGXCwCh5ttU8CXKoV8iGchEo
-	 10VmI+dREhz7FyUEOQ1q1xFF3NSfKqc/PJA6w19EH0v7EyNreN2nyLnNjtHyG9YaStA==
+	t=1796496282;
+	b=w6wFLboQi9UkbrD6MPlSalvSdVkOAB+0KZBbIBjFj+4GnjqBqfZBdhNFqKbQlxG0sIJB
+	 yYygElv7l5gFzgIEDh7BXRhF7bqm62cvEyk/7wZvZH4hkcB2jiBA6i9de5o8twBU1tIAo
+	 Rmz3KTPGOm0CDQ6E7S51+vY8TkpRGIvC3BJvCjNt26xWR9U6ZPI6o30XvNfkH1Xqy1XuM
+	 +b2pKs+a5CWnb908WN/PFXgq3BweyyVO5kUvp5JVDPyISe0PGJMwcl1bhekVKpVAmQk+q
+	 LPE89lTRPsG2q+6edRWOfKuODaC9JeLsJHSpb4lnK9Yt4+5IspVpP7atAd4n8scUisQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496282;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=ME9yApvLlgGUnnfN9CZbj91nI9m36Y/1KrVgj1n/TrQ=;
-	b=GIvLeWkDKuUiRDzHN3Q1UROyiafC5W36+6liS6XAAGJHup2RClMh1Pi3rFZ3evINk6BR
-	 UCA2Zna3yqGSUW1qfhf1TzYcCcYLeYQ+Yde5kzVowlZhQa0j6rPn7xbUqbGSi9CnQxQO9
-	 g142I6Pecre9QTG0zuO6OhhMsjy/3tPex2dFkP4ROxATeCaWgvpStFVmaxso5yyBUxXbt
-	 2bdHGp15QR4pxIyX5UgdIEOInx06wTnvz3LZcBFhBa+xZ9z4xtF585JIo3h2rXTiT5S5b
-	 oVZWQGgVzV0zfowqaQgFlshuWNb0in3DTaRHD8oMXDgL4Hcx/VzgfGoM9s2xzwEGQ5w==
+	bh=D6P5zy/EgcnELng6pN/Vwy3YRRGtlHEzeGXe5mdE1EA=;
+	b=cpqctXbS7zUf2UqQYNlkg5V+TV5BXBZrgFKDyaz3xlyUW6BmwYENAkLa+XQARZa0F3gG
+	 X5kHUj9h2IIeglQ3oFae9bKV2WvJxU2u7glF4BTQFAD4SatAdiwE2zz5xVhWF515+PKos
+	 vhR5T3d0kJ8IlarrfHLjZKpGTc39qxhOzPfIsy/BB9qk5qm4Ri4wcC+3Xa/Fq0LVvTRPg
+	 xBdUbhUfxvCIKwmTWN8LRt8f+PL/7SM2MCMWHFvvV5i/Aw7YwlagNPx5VxdblKfDcK/Uc
+	 Bd1i1x4kZyooPomGahqI+qO3freLXUsnzOVqXFKSkEVtoAlTbt54eCFiHR1CDGOQbWg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=CBYXhN4u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=l8M76iae;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0574C606A697;
-	Sat,  5 Dec 2026 18:44:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0574C606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39896606A688;
+	Sat,  5 Dec 2026 18:44:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39896606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=CBYXhN4u
-ARC-Seal: i=1; a=rsa-sha256; t=1796496148; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=l8M76iae
+ARC-Seal: i=1; a=rsa-sha256; t=1796496150; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=hc78VT/fpQITwkSWu4LLm0IDwVeG8ehcv3O5ffx3TCdEh6sbQHM3uREG22jYa1hCQNPrLDc/oRCs8IHEtl/Ade2cO5/kg9CtYHYNf5kxowGv2HgUuvoXJWi0Q10u8pu+VkkX27v9t4DrMfJ9rHDshwp1UlVMke3DBiHuE6fvpWY=
+	b=gmi9vbI44Zw9r4iiHUCbqxoi1ZutQXGsHlzCdBj+W8RwGW0llG9LhaUGJlMv7Lpy098XduLQ7n/ErH+bf6/RZ5M+eosHXozyMRe60p0DaX3ku6E55RJRzHaFY/1U+DHe1tX6+KEm5irmwiOJicp3mh2hLr9h5WikzJJUGFheB/E=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796496148; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ME9yApvLlgGUnnfN9CZbj91nI9m36Y/1KrVgj1n/TrQ=; 
-	b=jTFMDbsmsE3cVm/vSRAnEu1n2amRVZWiNAFSCUceVn/bpvuxj3bJMZn86/7HH+8OiZ/I2PH83X8HU4hLG/SexrpbE8xBhgAWP+hF5p59FSGp2yTvjwJcb5Dzcz43lK6eS0Hl5mYr67UaAhBZgFpM5atU5QBKiYi+kNwBau59j1o=
+	t=1796496150; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=D6P5zy/EgcnELng6pN/Vwy3YRRGtlHEzeGXe5mdE1EA=; 
+	b=VGkjJBRGbUvMer9CdgvHxyDgu3+2h2u/N/o6zDP8sWa1DNHNTYSemg+O2PGHR2ZzE0B39Z0TjyZ9yanFxKXCR7oVM/evECbGmUzsHC1OzFRo6dBQsXkk0/eFBImPB5Rm2JFYENGdgfSL5NaPdYOYNz6HptzXdxgf7Zg6ThzRNv0=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=CBYXhN4uqedT1JDg6/KUhCX6f4GVZZgPttEzj2joxTMdvwiS83bOBLBsGTsPTXtxv6UDWaHghTt+WD18/4yeiho5q9GPDRG6R3VcBdAeGrSKpJP3ZxprVrqjJ2q1b06Z0RNAY74OrrsPBoKJKSxuWLTQey00N2pBhWE+++Lsla1JFatJzrXmnE/fA0oG+etvPNrLXTqO6slxUVRoLP135Dym5Q+nG1oZA2PcZT+D2iTiAhf3R8y8vtKGvMhbih/ngHzVQpRDl3HSTxDYTbSbIUw6GM518cIqSBqFoZKn9G847g0KAA2G/13XP3DvBqEn5z9nYnicu0ZIJViGiZ+HvA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=ME9yApvLlgGUnnfN9CZbj91nI9m36Y/1KrVgj1n/TrQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796496146053544.8998462689096;
-	Sat, 5 Dec 2026 10:42:26 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=l8M76iaeBqJ1lyCpzsrDnudKhgE0igRY5Bdcqn7ZSd6ZuQUT/383O8f4taTiDxgOOdyzM3Az8R9ocKubIPRNEmxj35WTXAGiFotIX/TYgBu/ov7bYRU7zNi9WUVvz154Jyrdy3TiZ16RP6bWVZTKmBAddrCo6P9+ZUzaeOcScURwoGlNSFrVLRPVTq3gcYh7QF7v5sZVODdICh57AK3V7tiqRH1v4QeRAc55/e5zfqjqplizQyO7QQwsmK5L+aAlxbtuhlQYwTw2v52+ocusc+Lx7MCvODy7bvdw/2jNEQJNG3xqKuIv9ahWUF8kWMO2buGWnA1/NRZbJmtwgbLrVg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=D6P5zy/EgcnELng6pN/Vwy3YRRGtlHEzeGXe5mdE1EA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796496148722997.2645591776891;
+	Sat, 5 Dec 2026 10:42:28 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Sun, 06 Dec 2026 02:41:58 +0800
-Subject: [PATCH v7 09/13] HID: haptic: Handle list reports separately and
- make auto trigger optional
+Date: Sun, 06 Dec 2026 02:41:59 +0800
+Subject: [PATCH v7 10/13] HID: haptic: Decouple from hid-multitouch and
+ support other devices
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-hid-haptic-kmod-v7-9-3eea47035836@rong.moe>
+Message-Id: <20261206-hid-haptic-kmod-v7-10-3eea47035836@rong.moe>
 References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
 In-Reply-To: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
@@ -73,264 +73,169 @@ Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org,
 X-Mailer: b4 0.17-dev-ce4c1
 X-ZohoMailClient: External
 
-The Waveform List and Duration List collections are read-only and
-inherently different from the Auto Trigger freture, which is read-write.
-The latter may use a dedicated report or even missing [1] on some device
-due to the difference.
+Currently, hid-haptic only works on multitouch devices that have passed
+the pressure unit check.
 
-Handle list reports separately to decouple them from the auto trigger
-report, so that the latter becomes optional.
+According to [1], a Simple Haptic Controller may be either a Collection
+Application (CA) or a Collection Logical (CL):
 
-According to [1][2], Waveform Vendor Page and ID shall be declared
-within the Waveform List. The requirement is now enforced to
-intentionally ignore malformed Vendor Page and ID and further simplify
-the code to make it more readable.
+A CA is a dedicated HID application, i.e., not associated with other HID
+applications. Choose the first HID input device to attach the FF device,
+as other FF drivers do. Haptic Mouse usually falls into this category as
+long as it follows the example in [2].
 
-Also adopt the newly introduced HID_OD_RANGE macro to get rid of mixed
-if-else and switch statements.
+A CL is contained within another HID application. The HID input device
+handling the manual trigger report must be the one handling the
+associated HID application. Haptic Touchpad and Stylus usually fall into
+this category as long as they follow the examples in [2][3].
 
-Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/input-haptics-implementation-guide [1]
-Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline_0.pdf [2]
+When HID_QUIRK_MULTI_INPUT is set, the quirky collection hierarchy makes
+no sense anyway, so the first input device is chosen instead.
+
+Fall back to the above strategy when hid-multitouch didn't choose an
+input device due to pressure unit check failure or non-multitouch
+device. In this case, hid-haptic works without the integration with
+hid-multitouch.
+
+With these, hid-plugin now becomes a generic plugin, so also add an info
+message for device identification after haptic is connected.
+
+Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline_0.pdf [1]
+Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/input-haptics-implementation-guide [2]
+Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/haptic-pen-implementation-guide [3]
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
- drivers/hid/hid-haptic.c | 134 ++++++++++++++++++++++++++++++++---------------
- drivers/hid/hid-haptic.h |   2 +
- 2 files changed, 93 insertions(+), 43 deletions(-)
+Changes in v6:
+- Print dev_name(&hi->input->dev) instead of hi->input->name. The former
+  is its kobject name and is unique, while the latter is not unique
+- Update the Kconfig help string to reflect the fact that hid-haptic
+  becomes generic
+---
+ drivers/hid/Kconfig      | 11 +++++-----
+ drivers/hid/hid-haptic.c | 54 ++++++++++++++++++++++++++++++++++++++++++------
+ 2 files changed, 54 insertions(+), 11 deletions(-)
 
+diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+index 04ab152b3d54..a804bee08cce 100644
+--- a/drivers/hid/Kconfig
++++ b/drivers/hid/Kconfig
+@@ -112,13 +112,14 @@ config HID_PLUGIN_CORE
+ 	bool
+ 
+ config HID_HAPTIC
+-	tristate "Haptic touchpad support"
++	tristate "Haptic usage page support"
+ 	select HID_PLUGIN_CORE
+ 	help
+-	Support for touchpads with force sensors and haptic actuators instead of a
+-	traditional button.
+-	Adds extra parsing and FF device for the hid multitouch driver.
+-	It can be used for Elan 2703 haptic touchpad.
++	Support for devices that implement the HID Haptic usage page, for
++	example, touchpads with force sensors and haptic actuators instead of a
++	traditional button, as well as mouses and styli with haptic feedback.
++
++	The plugin adds extra parsing and FF device for the these devices.
+ 
+ 	If unsure, say N.
+ 
 diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index bd2f72e94b12..40bb641fc1f5 100644
+index 40bb641fc1f5..aae4ff1f0cca 100644
 --- a/drivers/hid/hid-haptic.c
 +++ b/drivers/hid/hid-haptic.c
-@@ -8,9 +8,11 @@
- #define pr_fmt(fmt) "hid-haptic: " fmt
+@@ -9,6 +9,7 @@
  #define dev_fmt pr_fmt
  
-+#include <linux/bitmap.h>
+ #include <linux/bitmap.h>
++#include <linux/device.h>
  #include <linux/err.h>
  #include <linux/input/mt.h>
  #include <linux/module.h>
-+#include <linux/types.h>
- 
- #include "hid-haptic.h"
- 
-@@ -19,26 +21,33 @@ static void __hid_haptic_feature_mapping(struct hid_device *hdev, struct hid_hap
- {
- 	u16 usage_hid;
- 
--	if (usage->hid == HID_HP_AUTOTRIGGER) {
-+	switch (usage->hid) {
-+	case HID_HP_AUTOTRIGGER:
- 		if (usage->usage_index >= field->report_count) {
- 			hid_err(hdev, "HID_HP_AUTOTRIGGER out of range\n");
- 			return;
- 		}
- 		haptic->auto_trigger_report = field->report;
--	} else if ((usage->hid & HID_USAGE_PAGE) == HID_UP_ORDINAL) {
-+		break;
-+	case HID_OD_RANGE:
- 		usage_hid = usage->hid & HID_USAGE;
- 		switch (field->logical) {
- 		case HID_HP_WAVEFORMLIST:
-+			haptic->waveform_list_report = field->report;
- 			if (usage_hid > haptic->max_waveform_id)
- 				haptic->max_waveform_id = usage_hid;
- 			break;
- 		case HID_HP_DURATIONLIST:
-+			haptic->duration_list_report = field->report;
- 			if (usage_hid > haptic->max_duration_id)
- 				haptic->max_duration_id = usage_hid;
- 			break;
- 		default:
- 			break;
- 		}
-+		break;
-+	default:
-+		break;
- 	}
- }
- 
-@@ -80,53 +89,69 @@ static bool __hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
- 	return false;
- }
- 
--static void parse_auto_trigger_field(struct hid_haptic_device *haptic,
--				     struct hid_field *field)
-+static void parse_waveform_list(struct hid_haptic_device *haptic, struct hid_field *field)
- {
- 	int count = field->report_count;
- 	int n;
- 	u16 usage_hid;
- 
-+	if (field->logical != HID_HP_WAVEFORMLIST)
-+		return;
-+
- 	for (n = 0; n < count; n++) {
--		switch (field->usage[n].hid & HID_USAGE_PAGE) {
--		case HID_UP_ORDINAL:
-+		switch (field->usage[n].hid) {
-+		case HID_OD_RANGE:
- 			usage_hid = field->usage[n].hid & HID_USAGE;
--			switch (field->logical) {
--			case HID_HP_WAVEFORMLIST:
--				haptic->hid_usage_map[usage_hid] = field->value[n];
--				if (field->value[n] ==
--				    (HID_HP_WAVEFORMPRESS & HID_USAGE)) {
--					haptic->press_ordinal = usage_hid;
--				} else if (field->value[n] ==
--					   (HID_HP_WAVEFORMRELEASE & HID_USAGE)) {
--					haptic->release_ordinal = usage_hid;
--				}
--				break;
--			case HID_HP_DURATIONLIST:
--				haptic->duration_map[usage_hid] =
--					field->value[n];
--				break;
--			default:
--				break;
--			}
-+			haptic->hid_usage_map[usage_hid] = field->value[n];
-+			if (field->value[n] == (HID_HP_WAVEFORMPRESS & HID_USAGE))
-+				haptic->press_ordinal = usage_hid;
-+			else if (field->value[n] == (HID_HP_WAVEFORMRELEASE & HID_USAGE))
-+				haptic->release_ordinal = usage_hid;
- 			break;
--		case HID_UP_HAPTIC:
--			switch (field->usage[n].hid) {
--			case HID_HP_AUTOTRIGGER:
--				haptic->default_auto_trigger = field->value[n];
--				break;
--			case HID_HP_WAVEFORMVENDORID:
--				haptic->vendor_id = field->value[n];
--				break;
--			case HID_HP_WAVEFORMVENDORPAGE:
--				haptic->vendor_page = field->value[n];
--				break;
--			default:
--				break;
--			}
-+		case HID_HP_WAVEFORMVENDORID:
-+			haptic->vendor_id = field->value[n];
-+			break;
-+		case HID_HP_WAVEFORMVENDORPAGE:
-+			haptic->vendor_page = field->value[n];
-+			break;
-+		default:
-+			break;
-+		}
-+	}
-+}
-+
-+static void parse_duration_list(struct hid_haptic_device *haptic, struct hid_field *field)
-+{
-+	int count = field->report_count;
-+	int n;
-+	u16 usage_hid;
-+
-+	if (field->logical != HID_HP_DURATIONLIST)
-+		return;
-+
-+	for (n = 0; n < count; n++) {
-+		switch (field->usage[n].hid) {
-+		case HID_OD_RANGE:
-+			usage_hid = field->usage[n].hid & HID_USAGE;
-+			haptic->duration_map[usage_hid] = field->value[n];
-+			break;
-+		default:
-+			break;
-+		}
-+	}
-+}
-+
-+static void parse_auto_trigger_field(struct hid_haptic_device *haptic, struct hid_field *field)
-+{
-+	int count = field->report_count;
-+	int n;
-+
-+	for (n = 0; n < count; n++) {
-+		switch (field->usage[n].hid) {
-+		case HID_HP_AUTOTRIGGER:
-+			haptic->default_auto_trigger = field->value[n];
- 			break;
- 		default:
--			/* Should not really happen */
- 			break;
- 		}
- 	}
-@@ -194,6 +219,9 @@ static void switch_mode(struct hid_device *hdev, struct hid_haptic_device *hapti
- 	s32 value;
- 	int i, j;
- 
-+	if (!rep)
-+		return;
-+
- 	if (mode == HID_HAPTIC_MODE_HOST)
- 		value = HID_HAPTIC_ORDINAL_WAVEFORMSTOP;
- 	else
-@@ -387,11 +415,26 @@ static void hid_haptic_destroy(struct ff_device *ff)
- 
- static void hid_haptic_get_reports(struct hid_device *hdev, struct hid_haptic_device *haptic)
- {
-+	DECLARE_BITMAP(usage_map, HID_MAX_IDS) = {};
-+	int i;
-+
-+	__set_bit(haptic->waveform_list_report->id, usage_map);
-+	__set_bit(haptic->duration_list_report->id, usage_map);
-+	if (haptic->auto_trigger_report)
-+		__set_bit(haptic->auto_trigger_report->id, usage_map);
-+
- 	hid_device_io_start(hdev);
- 
--	hid_hw_request(hdev, haptic->auto_trigger_report, HID_REQ_GET_REPORT);
-+	/*
-+	 * The three collections/usages may share the same report, or use
-+	 * dedicated ones. Skip duplicate GET_REPORT requests.
-+	 */
-+	for_each_set_bit(i, usage_map, HID_MAX_IDS) {
-+		hid_hw_request(hdev, hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[i],
-+			       HID_REQ_GET_REPORT);
-+		hid_hw_wait(hdev);
-+	}
- 
--	hid_hw_wait(hdev);
- 	hid_device_io_stop(hdev);
- }
- 
-@@ -433,7 +476,11 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
- 
- 	hid_haptic_get_reports(hdev, haptic);
- 
--	for (r = 0; r < haptic->auto_trigger_report->maxfield; r++)
-+	for (r = 0; r < haptic->waveform_list_report->maxfield; r++)
-+		parse_waveform_list(haptic, haptic->waveform_list_report->field[r]);
-+	for (r = 0; r < haptic->duration_list_report->maxfield; r++)
-+		parse_duration_list(haptic, haptic->duration_list_report->field[r]);
-+	for (r = 0; haptic->auto_trigger_report && r < haptic->auto_trigger_report->maxfield; r++)
- 		parse_auto_trigger_field(haptic, haptic->auto_trigger_report->field[r]);
- 
- 	haptic->input_dev = dev;
-@@ -519,7 +566,8 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
+@@ -566,19 +567,55 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
  static int hid_haptic_check_prerequisites(struct hid_device *hdev,
  					  struct hid_haptic_device *haptic, struct hid_input *hi)
  {
--	if (!haptic->auto_trigger_report || !haptic->manual_trigger_report)
-+	if (!haptic->waveform_list_report || !haptic->duration_list_report ||
-+	    !haptic->manual_trigger_report)
++	struct hid_report *report;
++
+ 	if (!haptic->waveform_list_report || !haptic->duration_list_report ||
+ 	    !haptic->manual_trigger_report)
  		return -ENOENT;
  
- 	if (IS_ERR_OR_NULL(haptic->input_dev))
-diff --git a/drivers/hid/hid-haptic.h b/drivers/hid/hid-haptic.h
-index 0bdb2b1ffc81..e6b0b1fbfbf5 100644
---- a/drivers/hid/hid-haptic.h
-+++ b/drivers/hid/hid-haptic.h
-@@ -34,6 +34,8 @@ struct hid_haptic_effect_node {
- struct hid_haptic_device {
- 	struct input_dev *input_dev;
- 	struct hid_device *hdev;
-+	struct hid_report *waveform_list_report;
-+	struct hid_report *duration_list_report;
- 	struct hid_report *auto_trigger_report;
- 	struct mutex auto_trigger_mutex;
- 	struct workqueue_struct *wq;
+-	if (IS_ERR_OR_NULL(haptic->input_dev))
+-		return PTR_ERR(haptic->input_dev) ?: -EXDEV;
+-
+ 	/* Check the prerequisites only. */
+ 	if (!hi)
+ 		return 1;
+ 
+-	if (haptic->input_dev == hi->input)
+-		return 0;
++	/*
++	 * Honor the HID driver's choice.
++	 *
++	 * If the driver didn't choose an input device or failed its
++	 * prerequisites check, initialize the haptic device without the
++	 * integration with the driver.
++	 */
++	if (IS_ERR_OR_NULL(haptic->input_dev))
++		haptic->input_dev = NULL;
++	else
++		return haptic->input_dev != hi->input;
++
++	/*
++	 * A Simple Haptic Controller may be either a Collection Application
++	 * (CA) or a Collection Logical (CL):
++	 *
++	 * A CA is a dedicated HID application, i.e., not associated with other
++	 * HID applications. Choose the first HID input device to attach the FF
++	 * device, as other FF drivers do. Haptic Mouse usually falls into this
++	 * category.
++	 *
++	 * A CL is contained within another HID application. The HID input
++	 * device handling the manual trigger report must be the one handling
++	 * the associated HID application. Haptic Touchpad and Stylus usually
++	 * fall into this category.
++	 *
++	 * When HID_QUIRK_MULTI_INPUT is set, the quirky collection hierarchy
++	 * makes no sense anyway, so the first input device is chosen instead.
++	 */
++	if (haptic->manual_trigger_report->application == HID_HP_SIMPLECONTROLLER ||
++	    hdev->quirks & HID_QUIRK_MULTI_INPUT) {
++		if (list_is_first(&hi->list, &hdev->inputs))
++			return 0;
++	} else {
++		list_for_each_entry(report, &hi->reports, hidinput_list) {
++			if (report == haptic->manual_trigger_report)
++				return 0;
++		}
++	}
+ 
+ 	return 1; /* Waiting for the relevant input device. */
+ }
+@@ -586,17 +623,22 @@ static int hid_haptic_check_prerequisites(struct hid_device *hdev,
+ static int __hid_haptic_input_configured(struct hid_device *hdev,
+ 					 struct hid_haptic_device *haptic, struct hid_input *hi)
+ {
++	bool driver_integration;
+ 	int ret;
+ 
+ 	ret = hid_haptic_check_prerequisites(hdev, haptic, hi);
+ 	if (ret)
+ 		return ret;
+ 
++	driver_integration = haptic->input_dev == hi->input;
++
+ 	ret = hid_haptic_init(hdev, haptic, hi->input);
+ 	if (ret)
+ 		return ret;
+ 
+-	if (hi->application == HID_DG_TOUCHPAD)
++	hid_info(hdev, "Haptic FF connected to %s\n", dev_name(&hi->input->dev));
++
++	if (driver_integration && hi->application == HID_DG_TOUCHPAD)
+ 		__set_bit(INPUT_PROP_PRESSUREPAD, hi->input->propbit);
+ 
+ 	return 0;
 
 -- 
 2.55.0

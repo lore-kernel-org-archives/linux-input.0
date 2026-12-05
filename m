@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796492144;
-	b=TpkXAZ/jKAdivufJI1bjWrY4pF1wtGKK02btF0q/BLILkcCYj36TvTPXX3Ss5aTby6zL
-	 W1wiwlsly5pVGZJs4MEmvCECdGBXWPmH8yYFipQKCHrKhEzsmqRQDqkDvdZ/Kwr6dVuTM
-	 CCo8/psHM+S7brIzJDDiPC5e9wxrR94nbpgsiUoCIxGfItQGHVn0Wg3YORDtNYjEZMdlF
-	 Bpl7DLldKHntnrGInoW0kvpnwPzS5M5ILIzlN1AL094WpXBrzXc/4B3nJRYUmfVmG0iNa
-	 Uq0zwEx4fDoVYDP0YAZmeQ+zzzkamcFFDtlAXmFCRxzffLOnXindt18KjryF3g/m7vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796492144;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TqsLv2R1e2AKtzs03pVYBQNKwWdgubtgCpDefkthwPc=;
-	b=xNaN+UpJWc+0nzbEztSFjCjhftIdC3y51/Wx1rWC3c7hyMXLnWOdm0eFAs1hrQ5ZIA/M
-	 vLeULpw1iamSBPzq5IWesZCeF79mMrxFsJmNmRLBfu+3PdNraRR1/MQbtnaQ2XccN6UHM
-	 O8+H0kbTy0hcV06zHPq18A64JpLKaCn1pSSWfnh1pigu7PVCmma/Vsrczrps/etCJN3vd
-	 +1A4Ne4QTAXbQX48RhzyWwm7uQOouIB+++qZFN6zfvUs/GibXCoM9qfMUDFhi003+AaNu
-	 6mWJb3vwPcRLl1i+wuXP/mi16EbNGWOI3bjeKPmKEtZ09TpxdQp7/1jVy/VEyKNzgOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjPsoRBF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796496137;
+	b=cquhjPSRmDTAdxAJE5ZobwB8A7wBxStE4qzyLqDU/QiXO3sI8EdHlPGHAxiobTxnZp+I
+	 WRU8JL7BDoxRoi0VENTdix9NvzupT/HISSrOZOTrsRGC6tuqjvhLVu2NtwhaYE447zuqO
+	 VH6KaCSYiqCnaITvfS3mwFjOpuXJ0nnBcAcduPIQ/p4eQrdgFt1/D/zoOtyNpunHxihqc
+	 j26ttF3FApEWLG1r0LTtlj4VsBoF+bB5mp/lfMYZiW7AGUb/+MiyfeNcY87u38FNUo7dV
+	 ol2nsPS9Qt1vD0voRXjmU6sLhwchhHYxeM6O/1Vcka/g3UhHMZMMTvdDHnlmTO5kMjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496137;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=;
+	b=YFa6jqnwOCC6aUasBjJ0/DeJT5OrW566z8hVonRf+IAUEj56+6FS4Wiy+lwZLez0Xi1E
+	 AfywCL8lhfCRkULiwNjpbT2vfsKTgipGzFKH2vOWfh6YvHhF3huUqqNRwRXrLWcL+70ur
+	 kTiMHwxISUv+3FNMequ7Zihu7tYY7TijK9CsSAuNa8RydoLUsl4PYvVIUsUE1nlVAssEI
+	 onQtLZ34i459lbxZm2ycU/YfoEWUwrbQ70ObZtGER1cIaf7+kAzTRgTOGc42bOBwIZ7s3
+	 C4/Gq6VUtPMhmYhR6/qWF1TcEaBPcxwXcUmL/lWmDiJkjnxEXinjPi068gaH8f5iD4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZVpq0dZ6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD41606A31F
-	for <linux-input@vger.kernel.org>; Sat,  5 Dec 2026 17:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3068A606A31F;
+	Sat,  5 Dec 2026 18:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3068A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjPsoRBF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFCF01F0092B;
-	Sat,  5 Dec 2026 17:35:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796492144;
-	bh=TqsLv2R1e2AKtzs03pVYBQNKwWdgubtgCpDefkthwPc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WjPsoRBFg0WyW69fEVGmDjR6LB3ZChCQoNik8Xx08tL1Ysve6yiQfT0ElxspUoEnV
-	 3mAU3tpEzmCUTt1Ms+B2LcfvwSHp6tpml8ZJ0QMucIIPRySDq4ys8Jqnuru6y09xpW
-	 DEUVmed+D2SgO8Toz7jme+dhDi7v04ofLnWE+6s5IGZ3AEtxqWBVCPR4eRA/QvkHEV
-	 CZvmk7ptsDVNqc6Zu962oH01k1fq6DUjIsfhihP6cAi9nhfLiuVQVkjHgHQxIpHZol
-	 QbuOXpbphYTi6LtkAZn1JIOVu04oyfcm46eUAqR4BD2uaz9Ityo69lTvS3b4ffTGRg
-	 nRqN4G2279TFA==
-Message-ID: <sashiko-outbox-251773@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] HID: logitech-hidpp: add raw touchpad support for
- the K400 Plus
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damiano Ognissanti" <damiano@chalmers.se>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261205-k400plus-v2-1-35d4c17d0c9b@chalmers.se>
-References: <20261205-k400plus-v2-1-35d4c17d0c9b@chalmers.se>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 17:35:43 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=ZVpq0dZ6
+ARC-Seal: i=1; a=rsa-sha256; t=1796496120; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=a6x5D8Jbu++F3RgKO/XbIMiWJ+KDHghaKy1UxQqXr9HOssnbQRU2cbn1oXSDdEs1qPvemBkmz6xQIWgkLvU7ZFMNRrYk3js/amNqBjEGwFzVu62wFT/kwYu9l3nXyFHckpq/1EO/bMJiNGxSHIy8HI9Zk4CDVbqseTr8BWU2kt4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796496120; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=; 
+	b=WChQkWN5OiSj5YL1ycimTfmTO9ZeR2LSlb6cMps7E+mEHd0nkvtpTuKgb4rTdqCLNabZpc54Fhqm9iXe1LzqrkwXbRTFOX+Gau6Cy7Egouh1q8DTTnmojEyrdqiSZ53HB093bLpgM1ovvCS138XSmDPVYBeVmArmgeiOAawk8SY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=ZVpq0dZ6YPkwFyF03ieluJjA23Dwi3Em1mR4RnlrLA5jXvuem9wiGVYNe03aS5E1+z29HS9qRANLrRhRveIfItqUBgmb0rQdVlG7+vpWvrpI9H0dCv31gKZxIatPGwfboPZ9V92xF03/raFP045RS7nz32btAfs9ti95BBko0kkgsxLQfb4bkp5LtsOOR0iW1zzzcwtjcbGwGJyANaTOYwMoM5MFUxsnlbkmuhZ8nV5/a2Txyu7lSTWVeQGt+vggXPLmzmQ/8Ih4a1tI4SSaylK7hvqq2hCSQOyVMhAn+U6jhMtY2MngmHCP7+Z1xKoyrd48r3ByaBVX+y9Neu4B/w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+kb5OI76i4obwxEg4vXP6r3EUcycW7KlOGqQqhbqIpo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796496118999970.4088472939077;
+	Sat, 5 Dec 2026 10:41:58 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v7 00/13] HID: Add hid-plugin framework & convert
+ hid-haptic into a generic plugin
+Date: Sun, 06 Dec 2026 02:41:49 +0800
+Message-Id: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,215 +60,181 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23OQW7DIBAF0KtErEsFAwzQVe9RdYFhiGkVO7Jdq
+ 1Xkuxeni1p2ll/678/c2EhDoZG9nG5soLmMpe9qsE8nFtvQnYmXVDPzqLVGH3hbEm/DdSqRf17
+ 6xDU50iCyI5NZVdeBcvm+L769/+Xxq/mgOK0za6Mt49QPP/eTs1x7DASglAIO67PkggeVyCBgC
+ oleh747P196Yuv4DBsuxZFD5Y1TJgi0sUHYcbXl6shV5WRTDs4iRpF2XG84mCPXlQtlpQrOZzS
+ 442bD1YPnTeXaC5WtSi6GuOP4z0E8eB4r9yZIsKrxpMWGL8vyC4+P7Zn6AQAA
+X-Change-ID: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] HID: logitech-hidpp: dropping HID_GD_MOUSE breaks K400 Plus
-  mouse fallback
-- [Medium] HID: logitech-hidpp: K400 Plus default mode change and module
-  parameter
-- [Medium] HID: logitech-hidpp: probe race on hdev->name and raw-mode
-  leak on error
-- [Low] HID: logitech-hidpp: duplicate WTP logic and K400 Plus fields in
-  wtp_data
-- [Low] HID: logitech-hidpp: redundant evbit setup and generic
-  input_event() use
-- [Low] HID: logitech-hidpp: k400p_raw_event() ignores end_of_frame on
-  MT sync
---
+Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
+The hid-haptic already supports the Haptic usage page, but it only works
+with hid-multitouch. I am also working on adding support for the
+LampArray usage page recently [1].
 
-commit d3f967091f6c14c07b9e166f154750ea441d9ff0
-Author: Damiano Ognissanti <damiano@chalmers.se>
+The two drivers have a common characteristic, i.e., they targets
+specific HID usage pages instead of specific devices. This leads to
+additional linkage dependences because the device drivers need to call
+functions provided by the usage page drivers.
 
-HID: logitech-hidpp: add raw touchpad support for the K400 Plus
+Logically, the dependence should be reversed, i.e., a usage page driver
+should be an optional component of the associated device driver and is
+only loaded by the device driver when the device has the usage page.
 
-This commit adds a K400 Plus device class to hid-logitech-hidpp that enables
-HID++ 0x6100 raw touchpad reporting on a separate multitouch input device
-while dropping the default HID mouse collection, along with a
-disable_raw_touchpad module parameter to retain firmware mouse mode.
+Introduce hid-plugin framework for loadable plugin modules to achieve
+the said logical dependence. Each plugin has a unique hid_plugin_id when
+enabled, so that HID drivers can connect to it accordingly.
 
-> diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-=
-hidpp.c
-> index a170aaf635b0e..9e64e35724b04 100644
-> --- a/drivers/hid/hid-logitech-hidpp.c
-> +++ b/drivers/hid/hid-logitech-hidpp.c
-> @@ -38,6 +38,11 @@ module_param(disable_tap_to_click, bool, 0644);
->  MODULE_PARM_DESC(disable_tap_to_click,
->  	"Disable Tap-To-Click mode reporting for touchpads (only on the K400 cu=
-rrently).");
-> =20
-> +static bool disable_raw_touchpad;
-> +module_param(disable_raw_touchpad, bool, 0444);
-> +MODULE_PARM_DESC(disable_raw_touchpad,
-> +	"Keep the firmware mouse mode for keyboards with a raw touchpad (only o=
-n the K400 Plus currently).");
+Plugins can be either builtin or modules. A plugin module is requested
+asynchronously when a HID device tries to use it. If the module is not
+available yet, the device is probed without the plugin and reprobed once
+the plugin registers itself. The reprobe procedure is inspired by commit
+c17a7476e4c4 ("HID: core: rewrite the hid-generic automatic unbind").
 
-[Severity: Medium]
-Does switching the K400 Plus (0x404d) from its default relative HID mouse to
-an absolute multitouch touchpad break existing userspace setups on kernel
-upgrade?
+Once a plugin is fully loaded (or if the plugin is builtin), subsequent
+plugin connection attempts only require RCU dereferences and module
+refcount increments, without the need of requesting a module.
 
-Previously, 0x404d matched LDJ_DEVICE(HID_ANY_ID) and exposed a standard
-EV_REL mouse.  Dropping HID_GD_MOUSE and exposing only an EV_ABS touchpad
-regresses pointer support and existing mouse rules on non-libinput setups
-(such as HTPC, console/GPM, or minimal X11) unless users pass
-disable_raw_touchpad=3D1.  Adding a global read-only disable_raw_touchpad
-parameter also reintroduces a pattern removed in commit cae253d6033d
-("Revert "HID: logitech-hidpp: add a module parameter to keep firmware
-gestures"").
+The plugin's private data is automatically initialized on connection
+with its pointer stored into hid_device. Disconnection also frees it
+automatically. When the HID device is about to finish probe, unbound
+plugins are automatically disconnected, and HID driver removal
+disconnects all plugins. When a plugin turns out to be unsuitable for
+the associated HID device, it can also be disconnected early to prevent
+further use of the plugin.
 
-[ ... ]
+When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
+to the plugin helper functions are eliminated by the compiler.
 
-> @@ -2938,6 +2945,9 @@ struct wtp_data {
->  	u8 maxcontacts;
->  	bool flip_y;
->  	unsigned int resolution;
-> +	/* separate touchpad input node and its lock, only used by the K400 Plu=
-s */
-> +	struct input_dev *tp_input;
-> +	spinlock_t tp_lock;
->  };
+With the framework, convert hid-haptic to the first plugin. After the
+conversion, it connects to hid-input and becomes a generic plugin.
 
-[Severity: Low]
-Can HIDPP_QUIRK_CLASS_WTP be generalized or share common helpers instead of
-adding K400-Plus-only fields to struct wtp_data and duplicating the WTP cla=
-ss
-as k400p_*?
+The first few patches fix pre-existing bugs in hid-haptic and
+hid-multitouch. Then the later patches refactor hid-haptic, implement
+the hid-plugin framework and finish the conversion. Finally, generalize
+hid-haptic.
 
-Duplicating wtp_allocate(), wtp_populate_input(), wtp_connect(),
-wtp_touch_event(), and wtp_raw_event() into a parallel class causes the two
-HID++ 0x6100 touchpad paths to diverge in protocol and lifecycle handling.
-Commit 3a61e97563d7 ("HID: logitech-hidpp: support combo keyboard touchpad
-TK820") previously layered combo-keyboard support onto HIDPP_QUIRK_CLASS_WT=
-P.
+I volunteer to maintain the framework as well as its plugins, including
+hid-haptic and future ones.
 
-[ ... ]
+Thanks Benjamin Tissoires for the inspiration for the implementation.
 
-> +static void k400p_populate_input(struct wtp_data *wd, struct input_dev *=
-input)
-> +{
-> +	__set_bit(EV_ABS, input->evbit);
-> +	__set_bit(EV_KEY, input->evbit);
-> +
-> +	input_set_abs_params(input, ABS_MT_POSITION_X, 0, wd->x_size, 0, 0);
-> +	input_abs_set_res(input, ABS_MT_POSITION_X, wd->resolution);
-> +	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, wd->y_size, 0, 0);
-> +	input_abs_set_res(input, ABS_MT_POSITION_Y, wd->resolution);
-> +
-> +	/* the physical buttons, taken over from the regular mouse report */
-> +	input_set_capability(input, EV_KEY, BTN_LEFT);
-> +	input_set_capability(input, EV_KEY, BTN_RIGHT);
-> +}
+[1]: I know Texudo folks are working on adding hid-lamparray to connect
+it to hid-generic. I am not in favor of their design, so I decided to
+write a new one. In my local tree, I've had an independent
+implementation with HIDRAW sniff, autonomous mode as an LED trigger,
+RGB/non-RGB LampArray support, per-key LED device support, etc. I will
+submit it once this series settles.
 
-[Severity: Low]
-This isn't a bug, but __set_bit(EV_ABS, input->evbit) and
-__set_bit(EV_KEY, input->evbit) are redundant here because
-input_set_abs_params() and input_set_capability() already set those bits.
-Similarly, k400p_touch_event() uses generic input_event(input, EV_ABS, ...)
-where input_report_abs() is preferred.
+Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
+Signed-off-by: Rong Zhang <i@rong.moe>
+---
+Changes in v7:
+- Skip haptic/PIDFF registration in hidinput_connect() if the driver
+  (e.g., hid-multitouch) manages haptic (thanks Sashiko)
+- Link to v6: https://patch.msgid.link/20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe
 
-[ ... ]
+Changes in v6:
+- Rebase on top of hid/for-next
+- Name hid-haptic's workqueue with the input device's kobject name to
+  fix name collision and WQ_NAME_LEN warning
+- Fix inverted td->is_haptic_touchpad check (thanks Sashiko)
+- Use request_module_nowait() instead of request_module(), as the latter
+  can't be used within aysnc context where some i2c-hid drivers add
+  devices
+- Disconnect unbound plugins automatically by consulting the
+  newly-introduced bound() callback
+- Free plugins' private data in their disconnect() callback for correct
+  semantics, i.e., release resources wherever they were allocated
+- Check mandatory callbacks on registration
+- Add device_lock_assert() annotations
+- Constify struct hid_plugin
+- Do not attach haptic FF to unpopulated input (thanks Sashiko)
+- Prefer PIDFF over hid-haptic
+- Update the Kconfig help string to reflect the fact that hid-haptic
+  becomes generic
+- Link to v5: https://patch.msgid.link/20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe
 
-> +static int k400p_create_touchpad(struct hidpp_device *hidpp)
-> +{
-> +	struct hid_device *hdev =3D hidpp->hid_dev;
-> +	struct wtp_data *wd =3D hidpp->private_data;
-> +	struct input_dev *input;
-> +	int ret;
-> +
-> +	input =3D hidpp_allocate_input(hdev);
-> +	if (!input)
-> +		return -ENOMEM;
-> +
-> +	input->name =3D devm_kasprintf(&hdev->dev, GFP_KERNEL, "%s Touchpad",
-> +				     hdev->name);
+Changes in v5:
+- Manage HID plugins' private data in the framework
+- Disconnect all connected HID plugins on HID driver removal
+- Add debug printk()s to track (dis)connection and (un)registration
+- Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
+  plugins depend on it
+  - Enable HID_PLUGIN by default to ease Kconfig migration
+  - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
+  - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
+    old value
+- Connect hid-haptic to hid-inpput
+- Convert hid-haptic to a generic plugin
+- Add a quirk flag for Logitech MX Master 4
+- Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
 
-[Severity: Medium]
-Can this race with hidpp_unifying_init() updating hdev->name during probe?
+Changes in v4:
+- Drop get_device()/put_device() and try_module_get()/module_put()
+  completely, as they are needless now (thanks Dmitry Torokhov)
+- Drop synchronize_rcu() during registration as other drivers do, as
+  there is nothing to protect
+- Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
 
-In hidpp_probe(), hid_device_io_start(hdev) allows incoming HID++ reports
-before hidpp_unifying_init() writes hdev->name and before hid_connect() run=
-s.
-If a Unifying 0x41 connect notification arrives in that window,
-hidpp_raw_hidpp_event() schedules hidpp->work concurrently:
+Changes in v3:
+- Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
+- Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
+- Fix the return value of hid_haptic_connected_to_input() when
+  hid-haptic is disabled (ditto)
+- Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
 
-CPU0                              CPU1
-hidpp_probe()
-  hid_device_io_start(hdev)
-                                  hidpp_raw_hidpp_event()
-                                    schedule_work(&hidpp->work)
-  hidpp_unifying_init(hidpp)      hidpp_connect_event()
-    snprintf(hdev->name, ...)       k400p_connect()
-                                      k400p_create_touchpad()
-                                        devm_kasprintf(..., hdev->name)
-                                          <-- data race on hdev->name
+Changes in v2:
+- Reject touchpad applications with non-force units (thanks Sashiko)
+- Only call runtime methods if the event source is the same input device
+  as the stored one (ditto)
+- Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
+- Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
 
-That unlocked race can leave the touchpad permanently registered with a
-torn, truncated, or placeholder name.
+---
+Rong Zhang (13):
+      HID: haptic: Get rid of input_ff_destroy() in error paths
+      HID: haptic: Fix use-after-free when draining workqueue
+      HID: haptic, multitouch: Check haptic prerequisite properly
+      HID: haptic: Postpone GET_REPORT to init
+      HID: Add hid-plugin framework for loadable plugin modules
+      HID: haptic: Convert to a loadable plugin module
+      HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
+      HID: Add Ordinal page defines
+      HID: haptic: Handle list reports separately and make auto trigger optional
+      HID: haptic: Decouple from hid-multitouch and support other devices
+      HID: haptic: Add quirk table
+      HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
+      HID: haptic: Add quirk flag for Logitech MX Master 4
 
-In the same window, if k400p_connect() enables raw mode and hid_connect()
-then fails, the hid_hw_init_fail error path in hidpp_probe() calls
-hid_hw_stop() before cancel_work_sync(&hidpp->work) and never calls
-k400p_stop_raw(), leaving the touchpad stuck in raw mode after probe failur=
-e.
+ MAINTAINERS                  |   7 +
+ drivers/hid/Kconfig          |  36 +++-
+ drivers/hid/Makefile         |   4 +-
+ drivers/hid/hid-core.c       |   6 +
+ drivers/hid/hid-haptic.c     | 476 +++++++++++++++++++++++++++++--------------
+ drivers/hid/hid-haptic.h     | 184 +++++++++++------
+ drivers/hid/hid-input.c      |  45 +++-
+ drivers/hid/hid-multitouch.c |  42 +---
+ drivers/hid/hid-plugin.c     | 304 +++++++++++++++++++++++++++
+ drivers/hid/hid-plugin.h     | 257 +++++++++++++++++++++++
+ include/linux/hid.h          |  25 +++
+ 11 files changed, 1125 insertions(+), 261 deletions(-)
+---
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
 
-[ ... ]
+Thanks,
+Rong
 
-> +	case REPORT_ID_HIDPP_LONG:
-> +		/* size is already checked in hidpp_raw_event. */
-> +		if (report->fap.feature_index !=3D wd->mt_feature_index ||
-> +		    report->fap.funcindex_clientid !=3D EVENT_TOUCHPAD_RAW_XY)
-> +			return 0;
-> +
-> +		hidpp_touchpad_raw_xy_event(hidpp, data + 4, &raw);
-> +
-> +		spin_lock_irqsave(&wd->tp_lock, flags);
-> +		for (i =3D 0; i < 2; i++)
-> +			k400p_touch_event(wd, input, &raw.fingers[i]);
-> +
-> +		/* fingers not reported in this frame have been lifted */
-> +		input_mt_sync_frame(input);
-> +		input_sync(input);
-> +		spin_unlock_irqrestore(&wd->tp_lock, flags);
-> +		return 1;
-
-[Severity: Low]
-Should input_mt_sync_frame() and input_sync() be guarded with
-"if (raw.end_of_frame || raw.finger_count <=3D 2)" as in
-wtp_send_raw_xy_event()?
-
-Each HID++ 0x6100 report carries at most two fingers, while k400p_connect()
-accepts any non-zero wd->maxcontacts and initializes slots with
-INPUT_MT_DROP_UNUSED.  If a firmware revision or another device using this
-class reports more than two fingers across multiple packets, syncing
-unconditionally on every packet will prematurely drop contacts carried in
-the remaining packets of the frame.
-
-[ ... ]
-
-> @@ -4032,6 +4308,10 @@ static int hidpp_input_mapping(struct hid_device *=
-hdev, struct hid_input *hi,
->  	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560 &&
->  			field->application !=3D HID_GD_MOUSE)
->  		return m560_input_mapping(hdev, hi, field, usage, bit, max);
-> +	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_K400_PLUS &&
-> +		 field->application =3D=3D HID_GD_MOUSE)
-> +		/* replaced by the touchpad input, see k400p_raw_event() */
-> +		return -1;
-
-[Severity: Medium]
-Does unconditionally dropping HID_GD_MOUSE here break the fallback to
-firmware mouse mode when raw touchpad initialization fails?
-
-hid_connect() runs during probe before hidpp_connect_event() calls
-k400p_connect().  If wtp_get_config() or k400p_create_touchpad() fails,
-k400p_connect() leaves wd->tp_input NULL and disables raw reporting to retu=
-rn
-the hardware to firmware mouse mode, and hidpp_connect_event() ignores the
-error.  Because k400p_raw_event() returns 0 when wd->tp_input is NULL and
-HID_GD_MOUSE was already unmapped, firmware mouse reports have no input
-device and the touchpad produces no pointer or button input at all.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-k400plus-v=
-2-1-35d4c17d0c9b@chalmers.se?part=3D1

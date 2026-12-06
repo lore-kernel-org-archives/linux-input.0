@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796570658;
-	b=WhIxOjj+ASWA4w8wlT5nUugFMg+PyM38UpzLXi5xSjz7aEUhxmeEaWpCTt+464kRavlQ
-	 cLRaHthpxKHKEmU1fIbfv6TYe2UXRT1osGz6Dkh0ki65lIknEm5QLxPaDw+FuusTuhwhD
-	 BnrR94pqIir6Na11wt2H0Qklukbeyf+WJoy/ZSLqpr/ndViqLyIvZRIR1xDFgrwu9EJss
-	 suouzGjSCqGBCrwpXBJtyYsOdAJpOwY1K0ExoqTFaiFQJtbQj1Yuc9IS/NH2uBZ2aSmdZ
-	 Ml0FckKLKc11GkZvM4ojWkpKF0pTHEGse2rhYjNs+WGIURVIcgpVvHrtxcHMGQXF8bA==
+	t=1796570774;
+	b=VY85Vi1vfuE8omWXqMP0TboxsXrVI58DCiehTyzeEREo7yokV+ZbJTD5DLrr7wgTWAka
+	 LfcRFblaTGJlHhFopd4FgW4fqBLv7I1vc+ZI16L1u4HgRhDXfTCP8Z8n4VtVvnwSlUZdC
+	 Q4kxWjh7zAltBKkaTWWRs+E1xBOQ1FshvJ2f9GcOJea/hzYT5B//n5oQ2xJO+tH8sxCLT
+	 MQpwZJSRdt1nLJn+88iCmCoTfTTNkTeKXf34vbtn0FnXEEP1Jc36UFDBs0ouVSzdBARKr
+	 ThfKm74kVvDnnmOBGWOqSE5Nzx9BcxKESPBb/GiSEt3qjcdz+G5P8EXH9IrVKOOOQbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570658;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=7bhbjIlGFZev0SGQuRzMC8pB5rlp8EMZdCqjYmmAkWE=;
-	b=eXYYWddRPZMBc6nAL3fhj/hp0X+K8JAjoL8ug+ma8CcGAGhu5H+gsSWQuGemNt/ffNcf
-	 y4tFExSkcSCC6Mu+AynJ1j6mEOUGfx1/RzJOuYseNxoKcRIuAF21ifJKurtb6TvCipXk3
-	 zaBKkgfaJk5b0BVyjTr+7XzYl/ezY0MBHtVgT6cnT00+KFYnrVT0ojsJEQwc5T2pk0M4Z
-	 xFxHJmlsWDEUVwBTXqHt46DUSczIN6izgVkw+Uu+IDVyOZUiN8oDF6nP2C50qeNsXwAZw
-	 wdsmhTRwufiWw2L9/2d3oFsJRGlX0FgU75A4MmTZT9Odan+PAK73lTw5WzJfu0UhXaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570774;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=15SGvXte7QyqkLWQtJC8EC3TOCG90M0VH+BTTnyLLAE=;
+	b=POHpdV+TUZtwYaz3/GyeZuy1xGKdyD66+7bosTnN5TKd/Gx/fRjCMs0ekFdDt9CQfq5+
+	 I+msWzqX3kTvaPiGgSD2XjeOKu1j1qx9NNtQMYqXwofD4mUFrEj10Kp8QpQ+jieXoVOeu
+	 iTXs8b+J2cihAEAzjmfa51ESa9sTp/C0xoyeOy9aQKDuM1LHOhZfH2hqn9u4Ki9dNNZiV
+	 gv7ijB2qoQNTZHzB+wvsp8L7lmtTHrH7wtHqsZsT09YsrNBvtZFf8Ix/kRmLA6HWndZiN
+	 GDRvmn82+yMIFNYqxc/mzcUd+wmMH/dAwONTKjbzDneZtBQSxiOY2Fo3ttav3R1yovA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OB33MAUi;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIw27miw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F9A606A322
-	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 15:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F9A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCD7606A31F
+	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 15:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OB33MAUi
-Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
-	by cmsmtp with ESMTPS
-	id a5lLx02ya4vCDaE5yxy3Oh; Sun, 06 Dec 2026 15:24:11 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id aE5yx1uRCI1BWaE5yxC0xs; Sun, 06 Dec 2026 15:24:10 +0000
-X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b157e1a
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=4TBjeb_2VdthRTu_oAYA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=7bhbjIlGFZev0SGQuRzMC8pB5rlp8EMZdCqjYmmAkWE=; b=OB33MAUi+SmQ
-	AkUgO6CcY1QfozLT17cl0jgaqDkoixCdH6syy3IAInBc7Q7o3plKsmK5OFJ3zoxUSyReixLxjE1Sj
-	V0PsTWv5c7c5roMGPOTE95g+OwGm6bHI0Dwes1hkcu7ejs+xxH60N3IZzsCRLaOXHgBeEuAeRfQtk
-	SuhcySK5YYXs0SWiVfY20bZbM1NaOPRM6j8q8rrGuWZ9/42qZAvc/Dre/u2y10d3j36jJ4mnCqHOh
-	FlFAGSKXcG8qQy9DR6ih+IybhUkpm3WUPba7+0FfpqiT2tvpgleMTHxpNLvUeBsDcJLCxvmpLk6uW
-	rfoYMPiPYd1KZ3It3M3nfA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:52052)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaE5x-00000002EMF-3Ue7;
-	Sun, 06 Dec 2026 20:54:09 +0530
-Message-ID: <4d49da6e-4d94-4765-8da1-5ea8f38aaa7f@roeck-us.net>
-Date: Sun, 6 Dec 2026 07:24:08 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIw27miw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7ED1F0092B;
+	Sun,  6 Dec 2026 15:26:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796570774;
+	bh=15SGvXte7QyqkLWQtJC8EC3TOCG90M0VH+BTTnyLLAE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TIw27miwzPH1fQ23aqxGwqEzt4DWgjhG083Zx3bUENaSkbJHA/wnK5qWOp0WSJvM1
+	 gnhltYt0LJ95JeRSv6knFTIDFrm3UJZjgOO1sJRsNnfpGKblLy22+UG1lE9MsPhNxy
+	 i4zKvcAlv9931YtT8S+mVdILQovoF4OybU7dMliTjWFRzvII2u4eyqBuKv8CaosK4A
+	 EpaCXlO80GFKNQ1V1d119ROL0ykFsG3f2V9FKE7/3e/FKvY06FI3GRCcehdbge3Woj
+	 lY/Ie+aegHP68DApjyrtoDsArKeFMrNikHEJEpsI33OyiHVPTNU3uITHQBbZOY7wML
+	 YJD46JWaNFi1w==
+Message-ID: <sashiko-outbox-252516@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] Input: cyapa - protect PIP command state with a
+ mutex
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gui-Dong Han" <hanguidong02@gmail.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261206150836.1589315-3-hanguidong02@gmail.com>
+References: <20261206150836.1589315-1-hanguidong02@gmail.com>
+ <20261206150836.1589315-3-hanguidong02@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 15:26:13 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -74,155 +60,122 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: dmitry.torokhov@gmail.com, linux-hwmon@vger.kernel.org,
- linux-input@vger.kernel.org, sashiko-bot@kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <127ffc49-8561-4ec5-849d-aacf330f6318@roeck-us.net>
- <SN1PR12MB25285F20EAB355A45871DD4DA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <SN1PR12MB25285F20EAB355A45871DD4DA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaE5x-00000002EMF-3Ue7
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:52052
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfNh+hEQmHpPwZLQhinXxFXEBtYkqvlSBYbSfrI17KFeBOdNcHQoHmxGHJBtQa87GHB91cfa6aJHV18x8LkkoE1TJB+Tp3ufkyGul+qYJJAG3gFzeEKNm
- pXFqcJY64NFdBhKtBCO70KGLWC9E3Zor7KWyZlf2qc0DWda3LpjY6rUcAYNZSN96l37bjOvkOpiqKI6jfL/zS4T1tmVQ5KUdkIhgxJUmm4EOKNOphAYjw44b
 
-On 12/6/26 06:46, Victor Chernyakin wrote:
->>>>>>> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
->>>>>>> +{
->>>>>>> +	unsigned long timeout;
->>>>>>> +	int ret;
->>>>>>> +
->>>>>>> +	++d->current_sequence_number;
->>>>>>> +	d->current_sequence_number %= 31; /* Synapse also wraps around after 31. */
->>>>>>> +
->>>>>>> +	d->report.sequence_number = d->current_sequence_number;
->>>>>>
->>>>>> [Severity: Low]
->>>>>> Is there an off-by-one in the sequence number wrap-around?
->>>>>>
->>>>>> Using %= 31 wraps 31 to 0, so sequence number 31 is never emitted and the
->>>>>> counter wraps after 30 instead of after 31 as the comment states.  When
->>>>>> d->current_sequence_number wraps to 0 on every 31st transfer, an all-zero
->>>>>> response would also pass both the checksum and sequence_number checks and
->>>>>> return -EIO immediately instead of retrying.
->>>>>
->>>>> I messed up the comment, the code does match Synapse though.
->>>>>
->>>>
->>>> That seems unusual. It makes the sequence number space 0..30.
->>>> It _might_ make sense if the sequence number space is 1..31 (with 0 being
->>>> invalid), but that does not seem to be the case here.
->>>>
->>>> Sashiko's concern is specifically the use of sequence number 0,
->>>> with could result in accepting an all-zero response. Is it possible that
->>>> the intent is to use 1..31 for sequence numbers ?
->>>
->>> It *is* weird, but Synapse really does seem to use 0..30.
->>> I've looked through my packet captures again to make sure I'm not
->>> missing anything, and yes, the highest sequence number is 0x1E (30),
->>> after which the next packet's sequence number is 0.
->>>
->>> Re: accepting an all-zero packet: yes, I can see how that could
->>> happen. But is an all-zero packet a particularly likely failure mode
->>> that we need to guard against? We don't validate the reply packet
->>> too rigorously anyway (e.g. we don't check that the .command or
->>> .payload_length fields match what we sent). If you think this is indeed
->>> worth guarding against though, I'm happy to add that, it's only a couple
->>> extra lines.
->>
->> Did you try to use 1..31 and/or 0..31 for sequence numbers instead ?
->>
->> My personal preference would be to either use 1..31 or to use 0..31
->> and have an extra check to ensure that packets with 0 sequence number
->> are correct. I am not convinced that the Synapse code is correct.
-> 
-> I tried using 0..31 just now and it works, the firmware doesn't seem picky.
-> I could imagine that the reason Synapse uses 0..30 is because, somewhere in
-> its source code, someone wrote "i %= 0x1F" when they really
-> meant "i &= 0x1F", but since both work, no one noticed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] Input: cyapa: write -ETIMEDOUT conflated with wait timeout
+- [Low] Input: cyapa: redundant cmd_issued clear in
+  cyapa_i2c_pip_cmd_irq_sync()
+--
 
-That is what I suspected.
+commit 95e66c57279da8d1eaad356018e06ca54d645bea
+Author: Gui-Dong Han <hanguidong02@gmail.com>
 
-> 
-> Also, sorry, I think I got confused about the all-zero packet. It's not
-> that the current code would *accept* an all-zero packet; it would
-> recognize that it's invalid, because 0x00 isn't a valid RAZER_PWM_STATUS_*.
-> The question is about how it responds: currently, it fails with -EIO, but
-> Sashiko is suggesting trying to read another packet instead. I think
-> the current -EIO response is good as is. If we get an all-zero packet,
-> something is really wrong, and bailing out immediately seems correct.
-> 
-> So, given that, I'll switch to 0..31 for v2, but with no extra check.
-> Does that seem correct to you?
+Input: cyapa - protect PIP command state with a mutex
 
-Yes.
+This commit replaces the atomic_t cmd_issued counter with a boolean
+protected by a new cmd_state_lock mutex shared between command setup,
+teardown, and cyapa_pip_irq_cmd_handler().  On IRQ timeout, it rechecks
+cmd_issued under cmd_state_lock before falling back to polling.
 
-Thanks,
-Guenter
+Link: https://lore.kernel.org/b416221949886cab1f7c27ad2b5831a0@gmail.com
 
+> diff --git a/drivers/input/mouse/cyapa_gen5.c b/drivers/input/mouse/cyapa=
+_gen5.c
+> index 512db6cd4e855..36152418b90dd 100644
+> --- a/drivers/input/mouse/cyapa_gen5.c
+> +++ b/drivers/input/mouse/cyapa_gen5.c
+
+[ ... ]
+
+> @@ -541,23 +542,14 @@ static int cyapa_do_i2c_pip_cmd_irq_sync(
+>  	struct cyapa_pip_cmd_states *pip =3D &cyapa->cmd_states.pip;
+>  	int error;
+> =20
+> -	/* Wait for interrupt to set ready completion */
+> -	init_completion(&pip->cmd_ready);
+> -
+> -	atomic_inc(&pip->cmd_issued);
+>  	error =3D cyapa_i2c_pip_write(cyapa, cmd, cmd_len);
+> -	if (error) {
+> -		atomic_dec(&pip->cmd_issued);
+> -		return (error < 0) ? error : -EIO;
+> -	}
+> +	if (error)
+> +		return error < 0 ? error : -EIO;
+> =20
+>  	/* Wait for interrupt to indicate command is completed. */
+> -	timeout =3D wait_for_completion_timeout(&pip->cmd_ready,
+> -				msecs_to_jiffies(timeout));
+> -	if (timeout =3D=3D 0) {
+> -		atomic_dec(&pip->cmd_issued);
+> +	if (!wait_for_completion_timeout(&pip->cmd_ready,
+> +					 msecs_to_jiffies(timeout)))
+>  		return -ETIMEDOUT;
+> -	}
+> =20
+>  	return 0;
+>  }
+
+[ ... ]
+
+> +	scoped_guard(mutex, &pip->cmd_state_lock) {
+> +		if (irq_mode && error =3D=3D -ETIMEDOUT) {
+> +			if (!pip->cmd_issued) {
+> +				error =3D 0;
+> +			} else if (resp_data && resp_len &&
+> +				   *resp_len !=3D 0 && func) {
+
+[Severity: Medium]
+Can this conflate an I2C write timeout with a completion wait timeout?
+
+cyapa_do_i2c_pip_cmd_irq_sync() returns the raw negative errno from
+cyapa_i2c_pip_write(), which can be -ETIMEDOUT from i2c_master_send(),
+and also returns -ETIMEDOUT when wait_for_completion_timeout() expires.
+
+If a concurrent IRQ clears pip->cmd_issued after a write timeout (for
+example, on a reset packet), the !pip->cmd_issued branch turns the
+failed write into success and returns stale response data to callers
+such as firmware update; otherwise, it falls back to polling.
+
+Distinguishing the write error from the completion wait timeout would
+prevent a failed write from being treated as a completed command or
+entering the polling fallback.
+
+> +				/*
+> +				 * For some old version, there was no interrupt
+> +				 * for the command response data, so need to
+> +				 * poll here to try to get the response data.
+> +				 */
+> +				pip->cmd_issued =3D false;
+> +				error =3D cyapa_empty_pip_output_data(cyapa,
+> +								    resp_data,
+> +								    resp_len,
+> +								    func);
+> +				if (error || *resp_len =3D=3D 0)
+> +					error =3D error ? error : -ETIMEDOUT;
+> +			}
+> +		}
+> =20
+> -	pip->resp_sort_func =3D NULL;
+> -	pip->resp_data =3D NULL;
+> -	pip->resp_len =3D NULL;
+> -	pip->in_progress_cmd =3D PIP_INVALID_CMD;
+> +		pip->cmd_issued =3D false;
+> +		pip->resp_sort_func =3D NULL;
+> +		pip->resp_data =3D NULL;
+> +		pip->resp_len =3D NULL;
+> +		pip->in_progress_cmd =3D PIP_INVALID_CMD;
+> +	}
+
+[Severity: Low]
+Is the pip->cmd_issued =3D false assignment before
+cyapa_empty_pip_output_data() redundant?
+
+pip->cmd_state_lock remains held across the call, nothing inside it
+reads pip->cmd_issued, and pip->cmd_issued is cleared unconditionally
+right after the if block before unlocking.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206150836.1589=
+315-1-hanguidong02@gmail.com?part=3D2

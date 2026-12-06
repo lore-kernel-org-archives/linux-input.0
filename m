@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796570774;
-	b=VY85Vi1vfuE8omWXqMP0TboxsXrVI58DCiehTyzeEREo7yokV+ZbJTD5DLrr7wgTWAka
-	 LfcRFblaTGJlHhFopd4FgW4fqBLv7I1vc+ZI16L1u4HgRhDXfTCP8Z8n4VtVvnwSlUZdC
-	 Q4kxWjh7zAltBKkaTWWRs+E1xBOQ1FshvJ2f9GcOJea/hzYT5B//n5oQ2xJO+tH8sxCLT
-	 MQpwZJSRdt1nLJn+88iCmCoTfTTNkTeKXf34vbtn0FnXEEP1Jc36UFDBs0ouVSzdBARKr
-	 ThfKm74kVvDnnmOBGWOqSE5Nzx9BcxKESPBb/GiSEt3qjcdz+G5P8EXH9IrVKOOOQbQ==
+	t=1796574795;
+	b=iavlcbE7b9+YgFxOznR4UVbcYfKa6st8PS23vJNxqUDKpNtKAiJljf3miFToTLFp/bPm
+	 OVA21bT4Baa3ocyAJQSCOnQoo+GFdvjjMTgLNAHVystm7cG1sApXcuvg9AazzzwYsIsL1
+	 u2eCOTvP4FKHjrkzdeaAHXFqiHnABre0WqhE2oHpdfrOM/e+lgFTHduIrS0/zloK2MMCH
+	 k0vxDOcAEM1pSOyEy/BsvChoYk9Iqn9iWCUTTnmEdi5k6gAjhGKO1+KOfWDb7jJvXSRGa
+	 Ypy7HitCwDsXH79UmvyHwtKh3/V8eRGr+v/gVW2dQE7UfDg+q/uJ1b+B7WePQ06V9fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570774;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=15SGvXte7QyqkLWQtJC8EC3TOCG90M0VH+BTTnyLLAE=;
-	b=POHpdV+TUZtwYaz3/GyeZuy1xGKdyD66+7bosTnN5TKd/Gx/fRjCMs0ekFdDt9CQfq5+
-	 I+msWzqX3kTvaPiGgSD2XjeOKu1j1qx9NNtQMYqXwofD4mUFrEj10Kp8QpQ+jieXoVOeu
-	 iTXs8b+J2cihAEAzjmfa51ESa9sTp/C0xoyeOy9aQKDuM1LHOhZfH2hqn9u4Ki9dNNZiV
-	 gv7ijB2qoQNTZHzB+wvsp8L7lmtTHrH7wtHqsZsT09YsrNBvtZFf8Ix/kRmLA6HWndZiN
-	 GDRvmn82+yMIFNYqxc/mzcUd+wmMH/dAwONTKjbzDneZtBQSxiOY2Fo3ttav3R1yovA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574795;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=lir8I9xObvyi5ybDTV9/grUp+alOPpIIkbDhL5p9Dgs=;
+	b=1Vjqyw8LzY9fdi89EyhgUZI8ePwekndEkl6scWv0QTuGFoZJqqjIyaktll4H/sKQ7C4W
+	 q7Um8qSbIlw7EsWZlUw/7/r0/70xALquBLIQZPmTYahmAmP0b4YTJiMHxTk1tmhrwSwYx
+	 X0v1v5UmtpE9QF5Y+NJZYffVIDGMhnJs0Te2a9GLJBxgVyofsZMrVT+GjncN/Xoh3dALy
+	 jULySa/La5l67ZqUUjSLQFCwBEHvV+3umadpzSvQHkcUlXAtdaRFMrLCFQTIHWAK+bEXD
+	 jgDQVMUKuH0pWeq5CcBbMjMI5pbfz/Q7JX1M3DhkiJh/32K7ZE6Dqhvs5HQuV6SpBmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIw27miw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.222.43
+Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com [209.85.222.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCD7606A31F
-	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 15:26:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIw27miw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7ED1F0092B;
-	Sun,  6 Dec 2026 15:26:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796570774;
-	bh=15SGvXte7QyqkLWQtJC8EC3TOCG90M0VH+BTTnyLLAE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TIw27miwzPH1fQ23aqxGwqEzt4DWgjhG083Zx3bUENaSkbJHA/wnK5qWOp0WSJvM1
-	 gnhltYt0LJ95JeRSv6knFTIDFrm3UJZjgOO1sJRsNnfpGKblLy22+UG1lE9MsPhNxy
-	 i4zKvcAlv9931YtT8S+mVdILQovoF4OybU7dMliTjWFRzvII2u4eyqBuKv8CaosK4A
-	 EpaCXlO80GFKNQ1V1d119ROL0ykFsG3f2V9FKE7/3e/FKvY06FI3GRCcehdbge3Woj
-	 lY/Ie+aegHP68DApjyrtoDsArKeFMrNikHEJEpsI33OyiHVPTNU3uITHQBbZOY7wML
-	 YJD46JWaNFi1w==
-Message-ID: <sashiko-outbox-252516@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] Input: cyapa - protect PIP command state with a
- mutex
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gui-Dong Han" <hanguidong02@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261206150836.1589315-3-hanguidong02@gmail.com>
-References: <20261206150836.1589315-1-hanguidong02@gmail.com>
- <20261206150836.1589315-3-hanguidong02@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 15:26:13 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DB2606A321
+	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 16:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8DB2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-97ccbba8e86so501084241.3
+        for <linux-input@vger.kernel.org>; Sun, 06 Dec 2026 08:33:14 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796574794; x=1797179594;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=lir8I9xObvyi5ybDTV9/grUp+alOPpIIkbDhL5p9Dgs=;
+        b=ynPHYOrpP3e01Jbow26oShSlMT6M1zZoT8o6KYKjAaEnLcx8rt2Xyh8le7GFdFdo9m
+         omTY2igZfNkCJJllZSDjD1/R0bX30qq7/AckhV2vZqnixLJdX7tbv0zbQZlq17NhjaXL
+         +vqapNxf+nR622nbCx2a6ZAJKsD3m6bHBQTngwhUFR/FVpDP+2iGbglcp6bGhF+Kl6eC
+         WOkb0ZjggEhUJIFDmcuq2cXCDkEjxCzL26sDjdwbICk6r8f2i45pAwirsr1Wz3XCqof8
+         mldDgxmw9tx3tsnHglO0gL4LE8B/jA3UFqzPcKv24iYQhf9G+zvT1dNTGdz9FozRKqy8
+         HV7g==
+X-Forwarded-Encrypted: i=1; AL+hErFJkyDfg6NRj27fVb+xMn9KixobUtNIya19OV4eJac/nQrksxTDF9jP74umFCMqAsfijGxYzwfXLLcPkw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWxK7LXRJOhLo+7v0Uoye0kQK9u3q6d6OKtyC93OvLsIbrp/DQ
+	vHRt/fIp0dqPNiQASV1WYx6vIHX710YsStybBYnvsxxC7s6DDYaVMSN8DeeXNGjz
+X-Gm-Gg: AZFdTZciKebWcpi+PGtUTEwRlNQ/nH6vNLY06D/Tui5AojNc+W9KymccmclUZrdJRyf
+	UzzLqRg2CrzyVohxtmwAt82hFzmeP+GY5f41UF1j6LLQ3zOKFFlRkQlKrbYXNzhFE1JfVCxdK4M
+	9gqzZY95uZkap0K7Syje0pZGRNLy7ig5MyChaZyCt4TsUtaJa/GZu4qqYnjnBVAmZjr6QMktpIZ
+	GIKq32BerQ9L2n6G8PlSSASb8FpnvvZKaizEijganBhJAjPmObuEdY9zuKWKsGeT5/ohnFtEVhq
+	UoVgkCfF593nsbUWm4tAsDI4Z80eM0SELexBGsdLHGAVzLypD1LqOnSgIBRWDoPijAeEKMHjQ0E
+	PmewYz0OzruI8aRCU65E14moRIDlwq0eKL7idwWDd6Y5bZMn+Yu4FeiHsnb+9A2Bt0VEdg0RlUY
+	0uGVp20iQEBTA9w+rL/qvus9ZKiKb8zUeNOHSBa54/pNiEXEOsatpMz3+BHcc3vuqnaZHo1xNbv
+	rpopxxgtxjX+J/pZLi91J9aLyxn3D00ev/MUU3yLdLsoAB8MGe2leIe2mwbU3m896RT4us9wg6c
+	2hIYvM7z8s0aYtz56svVYUmXGqCkvRNt5QjiloYyebrLbxjritQSd8oQHfluuuzIWg==
+X-Received: by 2002:a05:6102:e07:b0:7d0:56e8:d146 with SMTP id ada2fe7eead31-7daec7719demr6534884137.12.1796574793645;
+        Sun, 06 Dec 2026 08:33:13 -0800 (PST)
+Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com. [209.85.217.42])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dc3815sm4049429241.10.2026.12.06.08.33.13
+        for <linux-input@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Dec 2026 08:33:13 -0800 (PST)
+Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7cc81984fceso797763137.0
+        for <linux-input@vger.kernel.org>; Sun, 06 Dec 2026 08:33:13 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHUJvOezxOIkLPWMBRjMe8zFRrXjeqVj3OzPW5BQPOGVTgxZxiutX73CdynzNX9VSp98Gz9xJ2PKzre0A==@vger.kernel.org
+X-Received: by 2002:a05:6102:5345:b0:7c0:1d48:b2a2 with SMTP id
+ ada2fe7eead31-7daec89e984mr6534672137.31.1796574793089; Sun, 06 Dec 2026
+ 08:33:13 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,122 +79,59 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261201164021.1170152-1-linux-dev@morknet.de>
+ <99f5d4890e592841187d73efeb7f4fa5@gmail.com> <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
+In-Reply-To: <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Sun, 6 Dec 2026 17:33:02 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
+X-Gm-Features: Aa3M54roNVGlB7dzD8HAbrGXXDdUpE9NEVRI7blX7wNsu6qQeri_D96ezDBAMDc
+Message-ID: <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
+Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
+To: "Steffen A. Mork" <linux-dev@morknet.de>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org, 
+	linux-m68k@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Debian m68k <debian-68k@lists.debian.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] Input: cyapa: write -ETIMEDOUT conflated with wait timeout
-- [Low] Input: cyapa: redundant cmd_issued clear in
-  cyapa_i2c_pip_cmd_irq_sync()
+Hi Steffen,
+
+On Wed, 2 Dec 2026 at 16:53, Steffen A. Mork <linux-dev@morknet.de> wrote:
+> Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
+> > Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
+> > console keymaps working, and Roman Zippel pushed back against switching
+> > to standard Linux keycodes when this came up again in 2007:
+> >
+> > https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@mail.gmail.com
+> >
+> > It has been the driver's behavior for 20 years now and changing it will
+> > break setups still using existing Amiga keymaps. Unless Geert wants this
+> > change, we should leave the driver alone.
+
+> IMO we should rethink the 20 year old behaviour since there is no
+> scancode mapping in evdev and X11. So X and espacially xterm is unusable
+> with the actual amikbd.c
+
+Unfortunately currently I am not in a position to test this.
+This definitely needs synchronization with the distro people, as
+recovering from broken keymaps is never fun.
+
+BTW, which X server are you using?
+
+AFAIK there is no more support for non-packed frame buffers in recent
+Xorg releases.  XF68_FBDev was removed ages ago.
+Same for KDrive/Xfbdev, which gained non-packed frame buffer support
+just before its early retirement.
+
+Gr{oetje,eeting}s,
+
+                        Geert
+
+
 --
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-commit 95e66c57279da8d1eaad356018e06ca54d645bea
-Author: Gui-Dong Han <hanguidong02@gmail.com>
-
-Input: cyapa - protect PIP command state with a mutex
-
-This commit replaces the atomic_t cmd_issued counter with a boolean
-protected by a new cmd_state_lock mutex shared between command setup,
-teardown, and cyapa_pip_irq_cmd_handler().  On IRQ timeout, it rechecks
-cmd_issued under cmd_state_lock before falling back to polling.
-
-Link: https://lore.kernel.org/b416221949886cab1f7c27ad2b5831a0@gmail.com
-
-> diff --git a/drivers/input/mouse/cyapa_gen5.c b/drivers/input/mouse/cyapa=
-_gen5.c
-> index 512db6cd4e855..36152418b90dd 100644
-> --- a/drivers/input/mouse/cyapa_gen5.c
-> +++ b/drivers/input/mouse/cyapa_gen5.c
-
-[ ... ]
-
-> @@ -541,23 +542,14 @@ static int cyapa_do_i2c_pip_cmd_irq_sync(
->  	struct cyapa_pip_cmd_states *pip =3D &cyapa->cmd_states.pip;
->  	int error;
-> =20
-> -	/* Wait for interrupt to set ready completion */
-> -	init_completion(&pip->cmd_ready);
-> -
-> -	atomic_inc(&pip->cmd_issued);
->  	error =3D cyapa_i2c_pip_write(cyapa, cmd, cmd_len);
-> -	if (error) {
-> -		atomic_dec(&pip->cmd_issued);
-> -		return (error < 0) ? error : -EIO;
-> -	}
-> +	if (error)
-> +		return error < 0 ? error : -EIO;
-> =20
->  	/* Wait for interrupt to indicate command is completed. */
-> -	timeout =3D wait_for_completion_timeout(&pip->cmd_ready,
-> -				msecs_to_jiffies(timeout));
-> -	if (timeout =3D=3D 0) {
-> -		atomic_dec(&pip->cmd_issued);
-> +	if (!wait_for_completion_timeout(&pip->cmd_ready,
-> +					 msecs_to_jiffies(timeout)))
->  		return -ETIMEDOUT;
-> -	}
-> =20
->  	return 0;
->  }
-
-[ ... ]
-
-> +	scoped_guard(mutex, &pip->cmd_state_lock) {
-> +		if (irq_mode && error =3D=3D -ETIMEDOUT) {
-> +			if (!pip->cmd_issued) {
-> +				error =3D 0;
-> +			} else if (resp_data && resp_len &&
-> +				   *resp_len !=3D 0 && func) {
-
-[Severity: Medium]
-Can this conflate an I2C write timeout with a completion wait timeout?
-
-cyapa_do_i2c_pip_cmd_irq_sync() returns the raw negative errno from
-cyapa_i2c_pip_write(), which can be -ETIMEDOUT from i2c_master_send(),
-and also returns -ETIMEDOUT when wait_for_completion_timeout() expires.
-
-If a concurrent IRQ clears pip->cmd_issued after a write timeout (for
-example, on a reset packet), the !pip->cmd_issued branch turns the
-failed write into success and returns stale response data to callers
-such as firmware update; otherwise, it falls back to polling.
-
-Distinguishing the write error from the completion wait timeout would
-prevent a failed write from being treated as a completed command or
-entering the polling fallback.
-
-> +				/*
-> +				 * For some old version, there was no interrupt
-> +				 * for the command response data, so need to
-> +				 * poll here to try to get the response data.
-> +				 */
-> +				pip->cmd_issued =3D false;
-> +				error =3D cyapa_empty_pip_output_data(cyapa,
-> +								    resp_data,
-> +								    resp_len,
-> +								    func);
-> +				if (error || *resp_len =3D=3D 0)
-> +					error =3D error ? error : -ETIMEDOUT;
-> +			}
-> +		}
-> =20
-> -	pip->resp_sort_func =3D NULL;
-> -	pip->resp_data =3D NULL;
-> -	pip->resp_len =3D NULL;
-> -	pip->in_progress_cmd =3D PIP_INVALID_CMD;
-> +		pip->cmd_issued =3D false;
-> +		pip->resp_sort_func =3D NULL;
-> +		pip->resp_data =3D NULL;
-> +		pip->resp_len =3D NULL;
-> +		pip->in_progress_cmd =3D PIP_INVALID_CMD;
-> +	}
-
-[Severity: Low]
-Is the pip->cmd_issued =3D false assignment before
-cyapa_empty_pip_output_data() redundant?
-
-pip->cmd_state_lock remains held across the call, nothing inside it
-reads pip->cmd_issued, and pip->cmd_issued is cleared unconditionally
-right after the if block before unlocking.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206150836.1589=
-315-1-hanguidong02@gmail.com?part=3D2
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds

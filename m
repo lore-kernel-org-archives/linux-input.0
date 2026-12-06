@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796531790;
-	b=FRJHxriRovNEZNcNGRE7m1JRxV+Z1Np06cPURwjm57cc2DUbHDR69y3jKwcA36EDuUaO
-	 px1rxQJvPzSl7SN0GqEmU2xWIk4sH5zfeIn5yhOFi5ZnDUKy434S0BSsi+zJCIlO0nhyt
-	 2buZ1pkjENodqJ43RuwyxFtUK/To3IhHDitOpMdfOZg8wq9X8PP29GNPJ8hxkbG+kwtF/
-	 P75jGQ090mggEGTTHWiycC8PYaw/RLOep04s7F6D06BfBGWQztC1U0DYHiKZObr/v3Esa
-	 t6KoYubaW7Gmk80XNLlAiWCDkAhK1bhTQBM6sE1BVs+UBSWO/rjiC0HMyb9FFW4LYRA==
+	t=1796532197;
+	b=OeSN3SpV/V9gF2hXqTItvHUW63udw5L0Mch82uYo72f0wGsRAOZBkfeXesc+5a4NUEk6
+	 ajNWUBRGZKUZ+0sKLpyICGw7sKhV5J0mOqbK4e477S/xOZyrGbaWHqobKyl9n8GAXnnuP
+	 gtW5iZ14dq4Gf+A7teuZ2GJ8oKFahZasxYS4SIeFT8e3NXc1c7CKOgl9tMfSHDJaQJiiJ
+	 fevaRoizamMaCEppG2L2gyUPXIoUHn9CXPspttbzHF/1J8i+62VntLFTbpZtsC4OgsKce
+	 LojBGJcCks9KM18Tw892zjkS7nywF/JPzp3z0QPaph42pHWnPZwNRaeZtJ4uzF29yTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796531790;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7njp0Ily1vD7Q11ry1BWIs60f5pThO/QcclXZNNATsw=;
-	b=3cLARywRo3TM2hTKfyBawOBhfW8R/vIiSublgNaReNZiZGuwVLbxPjvLs7hFIFIxawPp
-	 cowdjrFvoSoqDZZ4HWHrlBHEsLLmMTwkHkqfe7UcAG7nwkuFuIdn9eJIA3kA+wAzmjTyr
-	 1IQMmHyg1K1T1IYFbcE5h4Yj9kqFGw3e/rpR5NKOJhKf2gJEgz08oaJKvEvzp2j4MkSXz
-	 QOfaSv4/rCaPRCGGdmYuAmpcfdQzYNudMT+GuM2XAU2wOjalUgLwWAJ3WG7mJ0i2BQ6yX
-	 iZ/gji1xAiHDIevHDWvP/P3O2V0VD3p70lQwzy9YX15fHOmnl0G36hkMBGmALXQDswg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796532197;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=9K05z2vAh2A0hNcA2rRAo54FALsAnK/VULZbPGt3ZUs=;
+	b=hkpURLtl0KG+B8H0e3n4nkM62Tqo5zA1UQ18USzW0QtuhDkLppIqWIlOouPeT+YMb8/h
+	 MYWNtJs/nuci8mcHksMPYquH77g/Hm7ouo9JbwC7pA1rEDcv9F9Heudbzdx9t8Hn8AwaJ
+	 iJsSZYKPm1V9QhvpvvKYY7eK5nWR1GFCPfYVrXQHVXNTg4dz0iCtOyB/MWo9D0vWDzbFJ
+	 y/lm4gxQvfOzig7WFuMcfI3gJYPG69i86pk0D4/Be3AokMb0Cuyl1CwZOR9txwG9/0rk/
+	 LZ5e0rDxT10c+qFh2fubJDL+mOhapuHdWzi/f9K/VMuyA/MX63kSARlT3GutVutOfJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kGmzfyHn;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZI8fBa95;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4B0606A321
-	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 04:36:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D4B0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4579606A31F
+	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 04:43:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4579606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kGmzfyHn
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386c336eab8so4035737eec.0
-        for <linux-input@vger.kernel.org>; Sat, 05 Dec 2026 20:36:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796531790; x=1797136590; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7njp0Ily1vD7Q11ry1BWIs60f5pThO/QcclXZNNATsw=;
-        b=kGmzfyHn1mj3W9hTHI+WCpvPh00XkmKoD1JYVCPx48j3BG3xgCTEiIsIIUfuEuulQ0
-         SQoAuwjCC7D0WtVzf4LNOOiMZlVy9oDG6acuRCfAnhCKXMYn6TA6pPqpX4C0+Dar1PxR
-         zuR3nxvGxWf3MbytJS8ttpU/AzIY9gl2qlQF8CNN9GUXXmlld4ti1Kap3sURIadSHdHx
-         puIAFc0izGYVU1P9KPOzJj2+B+VUzfN67Yee3L6seBTY54V2fRPxkAtzFxZlw5kOr055
-         mT4RDmfMO21sQ3obQ1RSvhbllwCgGCBNR5/IHwmYQiWkAvVu776OeAcnf0X6Hq/0p3IS
-         xpYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796531790; x=1797136590;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7njp0Ily1vD7Q11ry1BWIs60f5pThO/QcclXZNNATsw=;
-        b=wO9G0KdF7csnuuJ87dc5mQGnBL46/abP9eMLzXrKqTCl1Pb+bVuFmujFxX1vQqbLcn
-         UDJCohmIrM5za8QHPeWjy64yQW76UsUEPyo93rjdy2swRXS0rcMUdxR8RX+aNlu0l0QP
-         ti/d/dtUq7lH8O/CRykvVK13PHS6SPk4z0z0wrdbQtcTBPaDA+WHw4nJupTv4U6+izhy
-         loE9A13uEeQZVf4kJ/QYVtUFAoJxq9oIgPGIgceCrXLhfeGNmYRiePXciLxPCiHf/INu
-         doslglHivs0Fa8w6tg4dyGo6RI4fwe/JWYiVXsafN3RQJ3lxKX1+NcwWiX1swWH5idsH
-         O/gg==
-X-Gm-Message-State: AB4q+uGMrGV1MC5hgDstYNFKyQfpdawz9ZPFfgk/O+9wduFPgrbiTAF1
-	MO2OXdYhLol5FE4t9Kf557kNmap5HF1+3XkQvMUiOAZ3D8tRgvuk1LeSPkCbLw==
-X-Gm-Gg: AZFdTZcpD1o3EYlyHsVjlSrIhITbrpbMzOa0H6jud+VEpzBAtQJUs834l4fB13TDyPM
-	tJsfmidfqcFrjkEuXbia0dbpammYk1+2toI/QmWIGbCDuP+fX+rRu5rE41n+WnAyUQxLRhdu2iQ
-	M4sqM0FHGCPdFREFipWEsf/nGUklNmicHlDrAzkjhRiQWmR7yAQCfFSiIjBKZKSGdZyrTJvzcvp
-	SNOO/Bp6/NMS/SXKg7Q6zcnQLqv4trsVn0u+69HbwAacM2UCyKe6btbquas4EX7aN1xky3rAbhh
-	dHq5H7HErPmwRpuA4Bxa7GCtphZHN/QEJXb8iJ68myvxCahfr8Fx6ATt6bajIYbMFMmVPWsJ7J9
-	7d1LtsvsAjTaO2WaSZkX8WjzScFFW9NF2i8eitAAm9ezztNxU0t7WYl2ukoIJh+Deu3L8vK3sb7
-	v0SAmMiVgaappr3EpPNxK0YmKpgiBNfv/mdo92geiTQBwfwdvaayVGYF1Ca0ke/2JP82FDzRzix
-	OHBa7aUOUrqDpL2SCKgoAo14ruaHuLclpVJ8bMfIj3vSGCyFvcXwUamH+cj9TOAfJfvLeOgvLWA
-	ZY015NcXCZhZXAhCFSxsyw3+KIX9sknRsWVWYmhoi5xSjYN+3wDMYn9WWRp2xTT6RCj9aA==
-X-Received: by 2002:a05:693c:8096:b0:386:a10b:f709 with SMTP id 5a478bee46e88-38742db7b14mr10125239eec.21.1796531789522;
-        Sat, 05 Dec 2026 20:36:29 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:9c1c:d617:9ac7:42d5])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm26477093eec.5.2026.12.05.20.36.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 20:36:28 -0800 (PST)
-Date: Sat, 5 Dec 2026 20:36:26 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Shirong Zhao <shxzhaosr@163.com>, Rob Herring <robh@kernel.org>
-Cc: linux-input@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] Input: rotary_encoder - default steps to 24 to avoid
- divide by zero
-Message-ID: <axTj7m91WwwDSFFr@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZI8fBa95
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9K
+	05z2vAh2A0hNcA2rRAo54FALsAnK/VULZbPGt3ZUs=; b=ZI8fBa95X4Of4NCE5r
+	EgYQ5V7mxXNOgEHUo2Q2eS9x1e2FccjGqvkjndRUqLBn8Qnq63v89+C+18e1Pqfn
+	yE83hGU3Lon0aUuk9nVfacXibJQAwZ3QgmFx7s0brNd6GJEmW+FKHwwm8FYDUoaO
+	oBHyXSR33emmR62QrxY8vKzRk=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3F+7W5xRroaKkLw--.58362S2;
+	Sun, 06 Dec 2026 12:43:03 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v2] Input: rotary-encoder - honour the documented default step count
+Date: Sun,  6 Dec 2026 12:43:01 +0800
+Message-ID: <20261206044302.30-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205112855.18-1-shxzhaosr@163.com>
 References: <20261205112855.18-1-shxzhaosr@163.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -95,39 +63,68 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205112855.18-1-shxzhaosr@163.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3F+7W5xRroaKkLw--.58362S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1kXw13Xr45GFyrCF4DArb_yoW8ZFy7pF
+	43AFWYkryrWr4xAw10yr45AFyYk34Yya15Ka40yw1Iq343CrW8tF9IyF1DWF1UC3WSvFWU
+	Jrn8uF43uay7Cr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0p_eOpDUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7RcPTWsU59f7TgAA3C
 
-Hi Shirong,
+The driver reads "rotary-encoder,steps" but ignores the return value.  The
+binding documents the property as optional with a default of 24, yet the
+driver leaves steps at 0 when the property is absent, and the IRQ handler
+then does
 
-On Sat, Dec 05, 2026 at 07:28:55PM +0800, Shirong Zhao wrote:
-> The driver reads the device-tree property "rotary-encoder,steps" but
-> ignores the return value and applies no default.  If the property is
-> absent (or explicitly 0), steps stays 0 after the kzalloc'd structure is
-> filled, and the IRQ handler does
-> 
-> 	if (encoder->rollover)
-> 		pos %= encoder->steps;
-> 
-> i.e. a modulo by zero when "rotary-encoder,rollover" is set.  The binding
-> documented a default of 24; honour it and also treat a failing read as
-> using the default.
+	if (encoder->rollover)
+		pos %= encoder->steps;
 
-I can see using the default if the schema says its an optional property,
-but if somebody trues to specify 0 why not reject it?
+i.e. a modulo by zero when rollover is also set.  A zero step count also
+makes input_set_abs_params() advertise an empty range.
 
-> 
-> Fixes: 80c99bcd2861 ("Input: rotary-encoder - add DT bindings")
-> Cc: stable@vger.kernel.org
+Use the documented default when the property is absent, and reject an
+explicit value of 0 because a full turnaround cannot have zero steps.
 
-In any case, I do not see the reason for this to be in stable. DT data
-it is not an untrusted input.
+Fixes: 80c99bcd2861 ("Input: rotary-encoder - add DT bindings")
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v2:
+ - Use the default only when the property is absent and reject an
+   explicit zero with -EINVAL, as requested by Dmitry Torokhov.
+ - Drop Cc: stable; DT data is not untrusted input.
 
-I really am not sure how much we want to validate in kernel vs relying
-on schema validation. Rob, anything from your side?
+ drivers/input/misc/rotary_encoder.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Thanks.
-
+diff --git a/drivers/input/misc/rotary_encoder.c b/drivers/input/misc/rotary_encoder.c
+index 6c932e4..9bf5472 100644
+--- a/drivers/input/misc/rotary_encoder.c
++++ b/drivers/input/misc/rotary_encoder.c
+@@ -30,6 +30,8 @@ enum rotary_encoder_encoding {
+ 	ROTENC_BINARY,
+ };
+ 
++#define ROTARY_ENCODER_DEFAULT_STEPS	24
++
+ struct rotary_encoder {
+ 	struct input_dev *input;
+ 
+@@ -191,7 +193,14 @@ static int rotary_encoder_probe(struct platform_device *pdev)
+ 
+ 	mutex_init(&encoder->access_mutex);
+ 
+-	device_property_read_u32(dev, "rotary-encoder,steps", &encoder->steps);
++	err = device_property_read_u32(dev, "rotary-encoder,steps", &encoder->steps);
++	if (err) {
++		/* The binding documents a default of 24 steps. */
++		encoder->steps = ROTARY_ENCODER_DEFAULT_STEPS;
++	} else if (!encoder->steps) {
++		dev_err(dev, "rotary-encoder,steps must not be zero\n");
++		return -EINVAL;
++	}
+ 
+ 	err = device_property_read_u32(dev, "rotary-encoder,steps-per-period",
+ 				       &steps_per_period);
 -- 
-Dmitry
+2.53.0
+

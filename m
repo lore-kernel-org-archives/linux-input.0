@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=145.253.228.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796576885;
-	b=gw0Tpdb2r7jQ3tx9+f5+IC5Jyytwffj1VKd5FzkmxjSC/2PopXmiciAjAU+q/+AwzHU6
-	 V7vKIbXhpdSXe7ZNkGcIxGt2IuWQwGYsc7HkdFf3NAZZPYoT7XVGDMaVYs/Ux3qDNHMF6
-	 3yhJLPWNxHFxmPZaWmwcoT6EckajBJKJEuddiXQo3LK9HolOJlLjLIvOd/jyE84QMGNpU
-	 MY14JgXkTF9E0O9MO3Rq23Z27DGu144UAleLU0DYdRr8sVks2/Gmdj7f4V5i+SgJ8pvLj
-	 Mqw1ChzyLZEasaCaej/GfiHXf63VqvBKyDNa4xnENSRO78s6EF4EeT8dzTX4DEUw5bQ==
+	t=1796586215;
+	b=rmoGBESmWcjG7u0Vw/VxiMW5hbiEfBNBotxxZ/wJBEs7nE6iwTQY+loPlXp+tAtYJXMR
+	 nKo4lS61Zu7I8iuapPmPbvYVVVeY/RM5HRFAGgwdvA2pM9rxbe1mVirVs8/j/+iiLgVd5
+	 Mr2wD+SgtBscoN7Hkv8EpLs1znV8BzbOd0iAlo08oRAcS71oVgd3U34Ye3KIxrsWjZpyZ
+	 dUKtrZvunc5FWtApM6TqXejfde4+5CFA5px73aWJDcnfBI7TZm/ht+iWULdDA+Muzp1uc
+	 RD2Gwa50OvWDubKfQ1XZa0+FhAZwB0l8UIwwHhKlB8wzyMaEindx8q9BFf1lvwQdYaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796576885;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-purgate-server:X-purgate-type:X-purgate:
-	 X-purgate-size:X-purgate-ID;
-	bh=hn9nhjEwrn6Gq2qYaQ5iPhLp5kACXfaZ72XPfxlUTYM=;
-	b=MhKEtTYPVwPvAEbo1uOEnT8oEx74xgoLCHDf8oY53RzcDQp0V2vPafeuu4Y7IZa2HWEJ
-	 TDECdUe27n/h4D0Ynn9rz9mWt5OudIplY8hPhq+C15iQ9hdGwcr0zvn+VyGOuNemh9FF6
-	 6iL/nxoEVZdtxn6K5xTVWjSWkmmGDUT2b2hsBvgPGkI98yEqtfDsqqwr/zeEvd8cI97CZ
-	 OebjN+XflNBEIWxZp6pcTje404NC9HR97b52PIuu7+TGKPvQ6FKZyzc8YNABA1hCQhQ/9
-	 LrNGI+bbHhOQDhqe6yrtPP3hOyBYgtPiR3ISI7Qb+UDMfCqtInpS4t5dj10i1ZfCjIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796586215;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WDouqzeSUG9mzV7Uf58VtPC0DmHjJoZtEwF0Ulo+c2k=;
+	b=5LR122y1DRPEZdoTwComU0YyX0H1Hs9mz+Ln3MlJN2PhejGr+h9Vy/gU9DsvJtZugIwa
+	 b15KFmrTszgfS4nIl405hN0xl4JlJCj6IO500Apgu8o/XU7iT6uoU8DXaygqwyQ/zn/EP
+	 8QmfujtOpkAfNtIfAORtoGz2PlcapJbksqWM9AkvVvsgXjJffGVnL67WCWQ3feSOw2CbI
+	 eJDty19SOuSURBbklo77s9yP9wY+pzvOzmY+zQujrTgbt3WD5GI180Ornl4xcfOz0hArz
+	 O+LlnQ2KCRA5HoDkHxAcsHAL6sVjtwwNelUGMxDiabl9w3zXKxt+wj2/Ui5tT4AqONA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arcor.de;
-	spf=pass smtp.mailfrom=arcor.de;
-	dkim=pass header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=p8bZH8dE;
-	arc=none smtp.remote-ip=145.253.228.164
-Received: from mr4.vodafonemail.de (mr4.vodafonemail.de [145.253.228.164])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PHQ8M2CL;
+	arc=none smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 527B0606A31F
-	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 17:08:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 527B0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=arcor.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arcor.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BCB606A31F
+	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 19:43:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BCB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arcor.de header.i=@arcor.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=p8bZH8dE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arcor.de;
-	s=vfde-mb-mr2-23sep; t=1796576876;
-	bh=hn9nhjEwrn6Gq2qYaQ5iPhLp5kACXfaZ72XPfxlUTYM=;
-	h=Message-ID:Date:User-Agent:Content-Language:To:From:Subject:
-	 Content-Type:From;
-	b=p8bZH8dEofOkCLlBdMAkwLqUZUhtioA3tmbPLqCx0VjGO+avFbOaT8kMIip57K+4a
-	 A+HCXZK7mEphqnQZ8N4SyoUWkq3Tr1nBt3CuISem95GEg2Lb5BLj7dBODDkBy46kHq
-	 jb77uBfrbALgPhRCgr3Oabjc4EaHXosEhEJg4xxg=
-Received: from smtp.vodafone.de (unknown [10.5.0.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by mr4.vodafonemail.de (Postfix) with ESMTPS id 4jjBWJ2qTYz3sHq2
-	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 17:07:56 +0000 (UTC)
-Received: from [192.168.178.20] (ip-178-026-190-087.vkd85.pools.vodafone-ip.de [178.26.190.87])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.vodafone.de (Postfix) with ESMTPSA id 4jjBWJ0nXwzB2sK
-	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 17:07:52 +0000 (UTC)
-Message-ID: <ded67b30-ba5d-4e5a-8d19-7db4f4f03a1b@arcor.de>
-Date: Sun, 6 Dec 2026 18:07:52 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PHQ8M2CL
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4d6981c67so15486277b3.1
+        for <linux-input@vger.kernel.org>; Sun, 06 Dec 2026 11:43:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796586214; x=1797191014; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WDouqzeSUG9mzV7Uf58VtPC0DmHjJoZtEwF0Ulo+c2k=;
+        b=PHQ8M2CLsdpqOvFs1MbuOGQVLqLtKkAhIFKcSW6wzzgEByYUBnpJUTjnN0ocxsInRi
+         a49rt/azHUPH3TXaU36B0jwapRzHlKR9fpyQpCI2HeH287wz0ZiCKS5ZvWDfuKX+twVw
+         giUKPC1iGKmUzyK8MTA0j82kmVnypArPBdi5IZxFy47wtW2eTPtFE6WS+idTOJOi69Af
+         8+FLwbkXj9QQcd4UKLY91sBnktDJ3IYRybkP2AGrG5v2KIoOJC8DV/n2N8PSmRvYEsIC
+         aLWJcHqTFijifvPValgD9fsowKQvPSLRpU6EbPVdqRGj+Nl1zHszE4noDisfc2falMgu
+         Y5jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796586214; x=1797191014;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WDouqzeSUG9mzV7Uf58VtPC0DmHjJoZtEwF0Ulo+c2k=;
+        b=JuRk/4UFlL/13ipT33sQ9K710ZeDBChOCDi15lPGaosv8WhTiUoG+wA/K3X3veOMCk
+         j+925gD1bKt0e/3HKYmi49jp7t+wNgF3J1Bi7C93MHIuz5jRV5eAthORkUOVwn6C4b0+
+         uEP6YZprzoBxv+RQGUJRhK3Op+KSulewR8NtqfhbyUbKlIy01OcRbbUrfYc/GKqy3QkY
+         eHBuX7aY4DgHU8m0sQEzO/jKnBvilqQs2k+EV9E89x8up0xI43SGWB4OgyPVJRhHW58R
+         vzRO/Ruw1Dg0+SSBFM3+SZU6RQestngwWU/mcuM4XQRR1Tr9Wl1j1rp3N7bdqfwSIipS
+         xnKQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHelGvbz9SPt2ihhJzp4dlslazrN9x2jd9bGxSPJw1CqzJDuYNoQcIAC42+uLkwPiRJQqf1x4psKWukg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFYA388Kf2tf7fSNnW6kRB8+69+Bctug8Q8LYaHoiA91SxHzAt
+	Squ5IhpJkJo6ypEtyomWjrTx2QvNOvKwDyo293uALzTi+RpIO1XMIScw
+X-Gm-Gg: AZFdTZchI+/NU/fN1mw4TduunTAUdzcR9tvzzqCnDLWXkAYEdJNvXvhwneJx2eesOF+
+	k9I4iwfXfKbPPZeo1+GsM945Oy9RauMHD7/aDMz7/53hXTxLMZHpRWoba06jZ0w3/NeYwQfTwwn
+	t1rBbfvDlXzlKeUVmCgkTxKx9s9QRcJLsT71PMGrBsxh8dRc5ZY6591CCR9Rr8zIgh9CAZkRN3V
+	JehtjqFP2LeuYhAR/xOENWkhaOGj7a43eSoaGzXP04nHTln00MDwq0P4L2uCQA9OehvVWWH9XOI
+	Y+m6nJlZe6V8DsWPXiVzMdz1/5XyK3VjTrQxgcMSnoNV3CJL9d2k8V5WZrvV3EDKlBSlUUFRd45
+	rvE4Gu31UJFq52DodESs39dnlTLG8CdsAC7BU7ks74f2KtKuyHrl74rEUG7fo3b95Fjp7P4DEqv
+	1bbTHCbpELp6fUYUkIIBLZCD6btNow6ml0KGthbRwsk8/kDftPgbJciT12N1FnDwx6kfTweP6ca
+	hcpyolPwGUio5zpv7XdqS4RKYxNFUtSaA9gO5xsZw+vJltE9iw7VR3PPFgrazGixlSxIWI1TKIZ
+	rhoPq6L6OiJg+rHJTkA1WtU0IuDh/w==
+X-Received: by 2002:a05:690c:6284:b0:8b4:cd96:e2e1 with SMTP id 00721157ae682-8b659dc869fmr42860117b3.3.1796586214413;
+        Sun, 06 Dec 2026 11:43:34 -0800 (PST)
+Received: from pop-os.UNKNOWN ([107.205.52.32])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660db6867sm36184407b3.33.2026.12.06.11.43.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 11:43:34 -0800 (PST)
+From: Kevin Joyce <emujoyce@gmail.com>
+To: Zamiul Rashid <zamiulrashid1@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Kevin Joyce <emujoyce@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] HID: compx: add battery reporting for Compx 2.4 GHz receivers
+Date: Sun,  6 Dec 2026 14:41:18 -0500
+Message-ID: <20261206194313.54472-1-emujoyce@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201-compx-keychron-battery-v1-1-d5210d82dd67@gmail.com>
+References: <20261201-compx-keychron-battery-v1-1-d5210d82dd67@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -65,83 +100,29 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: de-DE
-To: linux-input@vger.kernel.org
-From: MG <noems@arcor.de>
-Subject: [REGRESSION] Wacom AES Pen (0xc0210eaf) on Dell Latitude 7350
- Detachable drops out for several minutes on 7.x kernel
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-purgate-server: smtpa01
-X-purgate-type: clean
-X-purgate: clean
-X-purgate-size: 2877
-X-purgate-ID: 155817::1796576876-03FA2EB7-AACFEA5F/0/0
 
-Hi,
+Hi Zamiul, Jiri, Benjamin,
 
-I am reporting a regression on a Dell Latitude 7350 Detachable (Intel 
-Meteor Lake) regarding the Wacom AES stylus (Dell Premier Rechargeable 
-Active Pen PN7522W, detected as 'AES Pen', ID 0xc0210eaf).
+Funny coincidence: I submitted an unrelated patch adding
+drivers/hid/hid-compx.c and CONFIG_HID_COMPX just three minutes before
+this series [1].
 
-### Problem Description
-On Linux 6.8 (6.8.0-151-generic), the stylus works reliably without any 
-dropouts.
-After upgrading to Linux 7.x ([HIER AUSGABE VON: uname -r]), the stylus 
-randomly stops responding mid-stroke and remains unresponsive for 
-several minutes before recovering.
+Looking at both patches, we are targeting two different CompX hardware
+families and protocols:
 
-Importantly, finger touch input on the exact same touchscreen continues 
-to work normally during the stylus dropout, which indicates that the 
-underlying bus/controller is still active and the issue is specific to 
-the Wacom AES pen channel/driver.
+  - This patch: Telink-based CompX 248a:5b2f ("SSCYPL Wireless-Receiver"),
+    using Feature report 0x0c (cmd 0x20, SET_REPORT + GET_REPORT).
+  - My patch: Areson/CompX 25a7:fa09 / 25a7:fa0a dual-mode mice
+    (Redragon M801P-RGB), using 17-byte checksummed Feature report 0x08
+    requests + Input report 0x09 replies (cmds 0x03/0x04).
 
-### Steps to Reproduce
-1. Boot Linux 7.x on a Dell Latitude 7350 Detachable.
-2. Write or draw continuously with the Wacom AES stylus.
-3. Observe intermittent dropouts where only the stylus stops reporting 
-events for several minutes at a time (while finger touch continues to work).
+Jiri, Benjamin: how would you prefer we handle the naming overlap? I am
+happy to either rename mine (e.g. hid-compx-25a7 or similar) or
+coordinate with Zamiul on a single hid-compx.c that dispatches by
+device/protocol via driver_data.
 
-### What Was Already Ruled Out
-- Bus / Controller lockup: Finger touch events continue working without 
-interruption while the pen is unresponsive.
-- Runtime Power Management: Disabling runtime PM across I2C/PCI devices 
-does not prevent the dropouts.
-- Bluetooth: The PN7522W pen was unpaired/disconnected from Bluetooth 
-(running purely in passive Wacom AES capacitive mode), and the dropouts 
-still occur.
-- Userspace / Wayland: Verified via `libinput debug-events` that the pen 
-event stream abruptly terminates at the kernel/evdev level 
-(`TABLET_TOOL_PROXIMITY proximity-out` mid-stroke, followed by complete 
-silence from the pen device for several minutes).
+[1] https://lore.kernel.org/r/20261201041210.435540-1-emujoyce@gmail.com
 
-### Relevant Logs (`libinput debug-events`)
-Mid-stroke drop observed on `/dev/input/event4`:
-
-  event4   TABLET_TOOL_AXIS         27  +2153.030s  262.76*/105.24* 
-tilt: 16.76 /12.06      pressure: 0.00
-  event4   TABLET_TOOL_AXIS         28  +2153.035s  262.25*/106.75* 
-tilt: 16.76 /12.06      pressure: 0.00
-  event4   TABLET_TOOL_PROXIMITY        +2153.066s  261.18 /109.60  
-tilt: 16.76 /12.06      pressure: 0.00  pen ('AES Pen', 0xc0210eaf, id 
-0x806b) proximity-out
-  [... followed by a multi-minute freeze of pen events while finger 
-touch still works ...]
-
-### System & Hardware Details
-- Device: Dell Latitude 7350 Detachable
-- Stylus: Dell Premier Rechargeable Active Pen (PN7522W, Wacom AES)
-- Working kernel: 6.8.0-151-generic (Ubuntu / KDE neon)
-- Broken kernel: [HIER AUSGABE VON: uname -r]
-- Input device path: [HIER AUSGABE VON: udevadm info -q path -n 
-/dev/input/event4]
-- Loaded HID/Wacom modules:
-[HIER AUSGABE VON: lsmod | grep -iE "wacom|thc|hid"]
-
-Please let me know if you need any additional logs, HID descriptors, or 
-testing.
-
-Best regards,
-Matthias
-
+Thanks,
+Kevin

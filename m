@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796600060;
-	b=uA3jfeKjV2xZfsea4TRU9PAfZ1mV5ERU4IJxdLuzFp3TVHpqysKEOBVb7qZtJzejYRG2
-	 SwBJtNiKzGDGXv8p2e3+cNT8AQbSeKhA6JZ38PtPm8Cr8hHwLPhI3qZKvFK36RBEKu6P8
-	 AOnKy9+TR5UNTAziggUE0oMWM1Xy7N39SIkGAAf6vTm7/PtYOwWsomlQdBU3KXGbyeGCj
-	 URUouBJiZOvD9m0q3m8rIEXUvZ4NxRXYaHdqWEvvye8znvnnruZNa70YzBm8Wl0hgF1qP
-	 SV+pcF7AHCijudip+oPEEaezHCfswOEsbhtpZ5IIbPvh+cmcTGNRxkEXwGO/uiTXjwA==
+	t=1796601180;
+	b=lbbTmOe/ua4p/2Hq1YrlfnlNOW671J1Y7uy8hLyLVrZoSkAauPC/KPXh2c4wU0upDfkw
+	 A1yfyqI/JFBp23E/JrW2Cgs93cdQfSydS3jjMw2a+x5S/O3b5+0WWjny95TY+0W4/BMip
+	 8b1Mm2Zv0kDQJmwW1UHXfMC2grcnd2uw+Olwjo7fLWx0WDtZpyRDMsP+KDOmk7fT+z7L7
+	 yu3OHi87mviuFIQcDBCYpo08VptzZaE4rCpiOB9PUYkZuQyHC2mDsxGzRfSuAWMcWLsje
+	 cl8x+TEIUYPlMoXz4sobjBy7Nf/GBmve9ZB8sWbMmxSqqTcbUS1VWJGOCz8v14G/wug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796600060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796601180;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VsxxmknIKDMH1krO5Zqargb27AfSOAER02bXq/dasWQ=;
-	b=UnGrTV9obanyDEyafAQNDkXjIQf+tNw0WfjAAQuwDuITXMJDN0hlLi51aXbQ43aS2fhQ
-	 oiH7VGbHZWubkZGNeG3HOV7g5baJozAbAZX3gnUv/PSMNzKPmbxmHQdKXwPJj90uj72ud
-	 mGWdcPXJ9OWIwiedbLAEcDgumiMCVt6SJT1LhoXhI2EMRN82oRm4Wdnv+hq2bUMC3KKpA
-	 IlpDhHZL+hphuM3QcDYLnbnJ2YPFmVFvMTnh+3jCik36iV4p1pnrNv1DNLWTbQ00tAAGk
-	 5UdWnyqUzagO3YlApyNSxwGdbNQ3bvHw6Xl+VCuzhbQtJMFD76OQfEohAtQ72MSJqdQ==
+	bh=YFbQ1TDXYfK1kvRN6Ekf6PYvlAS4kUmsa5Thc5tZF6M=;
+	b=XlWG01oXYPXneBLqa4axzPgcPi9yKAG2oQcjKj9DKb5AuWjQFWuUMjtRWf7QWuRfXxfa
+	 +WHdBbhQyb/1ZNfZQBDvAZIViXgUd4xdfzRl1fgGowr2XS4Tkpv9zJcwQuau/fpFrNZ8a
+	 b40/t06LgnXo7Q9+L/wE0NXntmW02bUNYMJLamOciFc2NTs1gqxSX83z3DqdvtPlfnjSh
+	 ICZxXsxXFy7/OdrXyqwkM92lsLjK/f1a9znFAgIPDa4j1cPzp2FC1QvMsum1cma8J7r0H
+	 WW6FFSJY7uyLkI67QiqXALfXHVfjHJWGPrTMrS8zG2fG+GP4fIb7nWCqE/84jJ1EXQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=My6OJfG6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0yVMaMx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB1F606A31F;
-	Sun,  6 Dec 2026 23:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71EE606A31F
+	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 23:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=My6OJfG6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE831F0093B;
-	Sun,  6 Dec 2026 23:34:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0yVMaMx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E67D1F0093B;
+	Sun,  6 Dec 2026 23:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796600059;
-	bh=VsxxmknIKDMH1krO5Zqargb27AfSOAER02bXq/dasWQ=;
+	s=k20260515; t=1796601179;
+	bh=YFbQ1TDXYfK1kvRN6Ekf6PYvlAS4kUmsa5Thc5tZF6M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=My6OJfG6PmTlLaVKIShU5/+PkhcfjKyXlDXE2N46pJgdduax2jCB0puX3VrcwU8Gx
-	 cXgEn5/YeC/WEp9Z4E7l45Emg+AV8+pHx+jtdBAulwHxJL3thc8LVmeurDCpFOJ1qw
-	 zYHWVh1oEUW/YbGCPplC/GEF2t+rB4617INDenawKrcRYppXyYHAiWM50+Gfvs1mWJ
-	 8VuiFuuZ5lM7oJdZaAm3awycD0PfrjcWLolAA0P9IM0GamurcMrbyaEUi+YCZ8LBPz
-	 3zLlQ9NdERzwhwLuNx9Fzvz9bXQVh6TnSY0y5CAxUXPRLB4UdYp+GRUgp8glqdVEfm
-	 dmhIMcQhUeVpg==
-Message-ID: <sashiko-outbox-253047@kernel.org>
+	b=W0yVMaMxkUk03sI6ZfPi359RuBhEvaae7FYztHticSPaaKPKwykAyyF5Cu+p2iVsR
+	 k/7U7ptT+DrSgSWYmjIk1/w+cwL+1jtugKoDMiZK2OwAQW1txID/qPvgnnyRAsTKPn
+	 sUX7yMohjIXUf7hWk0KIXQt2P09bdl0NP2DfTzXhT+q0LcusphkzpRHEnSX8mVB5P3
+	 mIsP4ITp9MyTaShq4WuW0J9ziSpfv1qzTtm6a8KLa7dkj8Djh9Jx7tcjzh/Hn4/ol4
+	 mYpvgJ0ndlIsb90d4gUYuFxGwVUZAhrpolk0MPjbCpYFoL7cb5RJqVvK4Ti44nO55U
+	 ygD1DSu8uCntg==
+Message-ID: <sashiko-outbox-253059@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 03/10] Input: qcom-pmi8998-haptics - Add Qualcomm
- PMI8998 / PM660 haptics driver
+Subject: Re: [PATCH 1/2] Input: mt - give a position to the nearest of
+ several matching slots
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Heidelberg" <david@ixit.cz>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-3-96f5d7ab4ee9@ixit.cz>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-3-96f5d7ab4ee9@ixit.cz>
+To: "Patrick Fischer" <admin@tsv-stahl-riesa.de>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261207-upstream-input-mt-assign-slots-v1-1-00bda65d2e0b@tsv-stahl-riesa.de>
+References: <20261207-upstream-input-mt-assign-slots-v1-0-00bda65d2e0b@tsv-stahl-riesa.de>
+ <20261207-upstream-input-mt-assign-slots-v1-1-00bda65d2e0b@tsv-stahl-riesa.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 23:34:19 +0000
+Date: Sun, 06 Dec 2026 23:52:58 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,242 +61,139 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] input: pmi8998_haptics_init() leaves pre-enabled hardware
-  running
-- [Medium] input: pmi8998_haptics_stop_locked() leaves hw_enabled set on
-  disable error
-- [Medium] Input: pmi8998_haptics_close() cancels works without
-  disabling them
-- [Medium] Input: qcom-pmi8998-haptics: clear SC fault latch before
-  stopping playback
-- [Low] input: pmi8998_haptics_update_rate() uses strict bounds
-  rejecting valid rates
-- [Low] input: pmi8998_haptics_auto_res_work() ignores perm_disable on
-  fault
+- [Medium] input: mt: input_mt_set_slots() workaround leaves
+  adjust_dual() bug unfixed
+- [Low] input: mt: Fixes trailer cites 73e8a8e777d8 instead of
+  448c7f3830ca
+- [Low] input: signed 32-bit int overflow in input_mt_dist2() distance
+  calculation
 --
 
-commit 778736676fc0fd14e75c5a38a45b0469ebbcf379
-Author: David Heidelberg <david@ixit.cz>
+commit a56cb5b67464c7b2c01177e31927dec925b93969
+Author: Patrick Fischer <admin@tsv-stahl-riesa.de>
 
-Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 / PM660 haptics driver
-
-This commit adds a force-feedback haptics driver for the Qualcomm PMI8998
-and PM660 PMICs using input_ff_create_memless(), supporting LRA and ERM
-actuators, auto-resonance tracking, active braking, and short-circuit fault
-handling.
-
-> diff --git a/drivers/input/misc/qcom-pmi8998-haptics.c b/drivers/input/mi=
-sc/qcom-pmi8998-haptics.c
-> new file mode 100644
-> index 0000000000000..2fe8a45212baf
-> --- /dev/null
-> +++ b/drivers/input/misc/qcom-pmi8998-haptics.c
-
-[ ... ]
-
-> +	if (rate <=3D haptics->rate_min_limit ||
-> +	    rate >=3D haptics->rate_max_limit) {
-> +		dev_dbg(haptics->dev,
-> +			"Measured drive period 0x%x out of range [0x%x, 0x%x], disabling auto=
- resonance\n",
-> +			rate, haptics->rate_min_limit, haptics->rate_max_limit);
-> +		pmi8998_haptics_disable_auto_res(haptics);
-> +		return;
-> +	}
-
-[Severity: Low]
-Should this bounds check use < and > instead of <=3D and >=3D?
-
-pmi8998_haptics_init() computes rate_max_limit with truncating integer
-division, so whenever play_rate * rate_var_pct_max < 100 (for example,
-qcom,lra-period-us =3D 400 with 1% variation), rate_max_limit equals
-play_rate.  With >=3D, even a measured period equal to the nominal
-play_rate is rejected and disables auto-resonance.
-
-Checking !rate || rate < haptics->rate_min_limit || rate >
-haptics->rate_max_limit matches the closed interval in the debug message
-while still rejecting a zero reading if rate_min_limit truncates to 0.
-
-[ ... ]
-
-> +static void pmi8998_haptics_auto_res_work(struct work_struct *work)
-> +{
-> +	struct pmi8998_haptics *haptics =3D container_of(to_delayed_work(work),
-> +						       struct pmi8998_haptics,
-> +						       auto_res_work);
-> +	unsigned long delay =3D msecs_to_jiffies(HAP_AUTO_RES_POLL_MS);
-> +
-> +	guard(mutex)(&haptics->play_lock);
-> +
-> +	if (!haptics->hw_enabled || time_before(jiffies, haptics->auto_res_read=
-y))
-> +		return;
-> +
-> +	if (!haptics->auto_res_enabled) {
-> +		if (pmi8998_haptics_set_auto_res(haptics, true))
-> +			return;
+> Input: mt - give a position to the nearest of several matching slots
+>
+> input_mt_assign_slots() reduces the distance matrix and then lets
+> input_mt_set_slots() hand each position to the active slots whose
+> reduced entry is negative. Since commit 73e8a8e777d8 ("Input: MT - make
+> slot assignment work for overcovered solutions") a slot takes at most
+> one position, but nothing stops several slots from taking the same
+> position: each of them overwrites slots[j], so the position ends up in
+> the last matching slot, not in the nearest one.
+>
+> This happens with a finite dmax as soon as one position lies within
+> dmax of two active slots. With a single position the second pass of
+> find_reduced_matrix() works on one-element columns and pulls every
+> entry below mu to -1, so both slots match. Example with dmax =3D 160: a
+> position 2 px from slot 0 and 111 px from slot 1 is assigned to slot 1,
+> the contact in slot 0 is released and the finger appears to jump.
+>
+> When a position already has a slot, keep the nearer of the two. If the
+> slot being checked loses, it goes on to its next matching position; a
+> slot that is displaced by a nearer one gets no other position and is
+> released.
+>
+> The wrong assignment was found by Claude Code while comparing the
+> contacts of a touchscreen driver in development against its raw frames.
+>
+> Fixes: 73e8a8e777d8 ("Input: MT - make slot assignment work for overcover=
+ed solutions")
+> Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
 
 [Severity: Low]
-Can pmi8998_haptics_auto_res_work() re-enable auto-resonance after a
-permanent short-circuit shutdown?
+Should the Fixes tag cite 448c7f3830ca ("Input: MT - add support for
+balanced slot assignment") instead of 73e8a8e777d8 ("Input: MT - make
+slot assignment work for overcovered solutions")?
 
-When sc_count reaches SC_MAX_COUNT, pmi8998_haptics_sc_irq_handler() sets
-perm_disable =3D true and hw_enabled =3D true before calling
-pmi8998_haptics_stop_locked().  If an auto_res_work instance is already
-waiting on play_lock and the HAP_EN_CTL_REG write in stop_locked() fails,
-hw_enabled stays true.
+The cited commit only stopped one active slot from claiming multiple
+positions, while overwriting slots[j] across active slots already
+existed before it.  Finite-dmax balanced slot assignment, which produces
+these overcovered matrices, was introduced by 448c7f3830ca ("Input: MT -
+add support for balanced slot assignment").
 
-Because this check omits haptics->perm_disable, the waiting worker then
-re-enables auto-resonance and on PMI8998 reschedules itself every 20 ms
-indefinitely.  Returning early when haptics->perm_disable is set avoids
-this.
-
-[ ... ]
-
-> +static int pmi8998_haptics_init(struct pmi8998_haptics *haptics)
+> diff --git a/drivers/input/input-mt.c b/drivers/input/input-mt.c
+> index 4fe386fa86afd..0a42ba921dd56 100644
+> --- a/drivers/input/input-mt.c
+> +++ b/drivers/input/input-mt.c
+> @@ -421,8 +421,18 @@ static int input_mt_set_matrix(struct input_mt *mt,
+>  	return w - mt->red;
+>  }
+> =20
+> +static int input_mt_dist2(const struct input_mt_slot *s,
+> +			  const struct input_mt_pos *p)
 > +{
-> +	u16 play_rate;
-> +	int err;
+> +	int dx =3D input_mt_get_value(s, ABS_MT_POSITION_X) - p->x;
+> +	int dy =3D input_mt_get_value(s, ABS_MT_POSITION_Y) - p->y;
 > +
-> +	err =3D regmap_update_bits(haptics->regmap, haptics->base + HAP_CFG1_RE=
-G,
-> +				 HAP_ACT_TYPE_MASK, haptics->act_type);
-
-[Severity: Medium]
-Does pmi8998_haptics_init() leave the actuator running if the hardware
-was already enabled before probe?
-
-Because the PMIC haptics block drives the actuator autonomously, a
-bootloader vibration pulse or a crash before kexec can leave HAP_PLAY_REG
-and HAP_EN_CTL_REG enabled.  pmi8998_haptics_init() then reconfigures the
-actuator mode, drive period, and full vmax_limit while the H-bridge is
-still active.
-
-Worse, haptics->hw_enabled starts as false, so
-pmi8998_haptics_stop_locked() returns early without clearing the hardware
-registers.  Close, suspend, shutdown, and zero-magnitude playback will not
-silence the motor until userspace starts and stops a new effect.  Clearing
-HAP_PLAY_REG and HAP_EN_CTL_REG at the start of init would synchronize
-software and hardware state.
-
-[ ... ]
-
-> +	err =3D regmap_write(haptics->regmap, haptics->base + HAP_PLAY_REG, 0);
-
-[ ... ]
-
-> +	/*
-> +	 * Disable the module even when stopping playback failed so the
-> +	 * actuator is not left running.
-> +	 */
-> +	err =3D regmap_write(haptics->regmap, haptics->base + HAP_EN_CTL_REG, 0=
-);
-> +	if (err) {
-> +		dev_err(haptics->dev, "Failed to disable module: %d\n", err);
-> +		if (!final_err)
-> +			final_err =3D err;
-> +	} else {
-> +		haptics->hw_enabled =3D false;
-> +	}
-
-[Severity: Medium]
-Can a transient failure writing HAP_EN_CTL_REG leave playback stuck off?
-
-At this point HAP_PLAY_REG has already been cleared to 0, stopping
-playback in hardware, but haptics->hw_enabled stays true if disabling
-HAP_EN_CTL_REG fails.
-
-On the next non-zero request, pmi8998_haptics_work() sees
-haptics->hw_enabled as true and only updates HAP_VMAX_CFG_REG instead of
-calling pmi8998_haptics_start_locked(), so HAP_PLAY_BIT is never set and
-the actuator stays silent until a later stop succeeds.  Tracking active
-playback separately from module enable avoids conflating the two states.
-
-[ ... ]
-
-> +	err =3D regmap_write(haptics->regmap, haptics->base + HAP_SC_CLR_REG,
-> +			   SC_CLR_BIT);
-> +	if (err)
-> +		dev_err(haptics->dev, "Failed to clear short-circuit flag: %d\n",
-> +			err);
-> +
-> +	if (haptics->sc_count >=3D SC_MAX_COUNT) {
-> +		dev_crit(haptics->dev,
-> +			 "Short circuit persists, disabling haptics\n");
-> +		haptics->perm_disable =3D true;
-> +		haptics->auto_res_enabled =3D false;
-> +		haptics->hw_enabled =3D true;
-> +		err =3D pmi8998_haptics_stop_locked(haptics);
-> +		if (err)
-> +			dev_err(haptics->dev, "Failed to disable haptics: %d\n",
-> +				err);
-> +	}
-
-[Severity: Medium]
-Does writing HAP_SC_CLR_REG before pmi8998_haptics_stop_locked() re-enable
-drive into a persistent short circuit?
-
-Clearing SC_CLR_BIT releases the hardware short-circuit latch while
-HAP_EN_CTL_REG and HAP_PLAY_REG are still set.  When sc_count reaches
-SC_MAX_COUNT, this allows the H-bridge to drive into the short across the
-dev_crit() call and the subsequent SPMI writes, or indefinitely if
-stop_locked() fails because perm_disable then suppresses further IRQ
-handling.
-
-Since the SPMI interrupt is acknowledged independently of HAP_SC_CLR_REG,
-stopping playback and disabling the module before clearing SC_CLR_BIT on a
-persistent fault avoids re-energizing the shorted output.
-
-[ ... ]
-
-> +static void pmi8998_haptics_stop(struct pmi8998_haptics *haptics)
-> +{
-> +	cancel_work_sync(&haptics->work);
-> +	cancel_delayed_work_sync(&haptics->auto_res_work);
-> +
-> +	guard(mutex)(&haptics->play_lock);
-> +	pmi8998_haptics_stop_locked(haptics);
-> +}
-> +
-> +static void pmi8998_haptics_close(struct input_dev *dev)
-> +{
-> +	struct pmi8998_haptics *haptics =3D input_get_drvdata(dev);
-> +
-> +	pmi8998_haptics_stop(haptics);
+> +	return dx * dx + dy * dy;
 > +}
 
+[Severity: Low]
+Can dx * dx + dy * dy overflow signed 32-bit int here?
+
+Userspace writing to /dev/input/eventN can store unclamped 32-bit
+ABS_MT_POSITION_X/Y values into mt->slots via evdev_write() ->
+input_inject_event() -> input_handle_abs_event().
+
+When the squared distance overflows signed int, it triggers UBSAN under
+CONFIG_UBSAN_SIGNED_WRAP and wraps to a small or negative value,
+inverting the nearest-slot check in input_mt_set_slots().  Widening dx
+and dy to s64 and returning u64 avoids the overflow.
+
+[ ... ]
+
+> @@ -435,10 +445,19 @@ static void input_mt_set_slots(struct input_mt *mt,
+>  			continue;
+> =20
+>  		for (j =3D 0; j !=3D num_pos; j++) {
+> -			if (w[j] < 0) {
+> -				slots[j] =3D s - mt->slots;
+> -				break;
+> -			}
+> +			if (w[j] >=3D 0)
+> +				continue;
+> +			/*
+> +			 * The reduction can leave more than one active slot
+> +			 * matching the same position. Give the position to the
+> +			 * nearest of them; the others are released.
+> +			 */
+> +			if (slots[j] >=3D 0 &&
+> +			    input_mt_dist2(&mt->slots[slots[j]], &pos[j]) <=3D
+> +			    input_mt_dist2(s, &pos[j]))
+> +				continue;
+> +			slots[j] =3D s - mt->slots;
+> +			break;
+>  		}
+
 [Severity: Medium]
-Can playback restart while the input device is inhibited?
+Does this tie-breaker mask only the single-position symptom while leaving
+the underlying bug in adjust_dual() unfixed?
 
-When userspace inhibits an open input device via sysfs,
-input_inhibit_device() calls dev->close() without flushing FF effects or
-stopping the ff-memless timer.  Because pmi8998_haptics_stop() only
-cancels the works without disabling them, an active effect with a replay
-delay, envelope, or repeat count can reschedule haptics->work:
+drivers/input/input-mt.c:adjust_dual() {
+	...
+	c =3D (f + s + 1) / 2;
+	if (c =3D=3D 0 || (c > mu && (!eq || mu > 0)))
+		return 0;
+	...
+}
 
-CPU0                              CPU1
-input_inhibit_device()
-  pmi8998_haptics_close()
-    pmi8998_haptics_stop()
-      cancel_work_sync(&work)
-      pmi8998_haptics_stop_locked()
-                                  <softirq>
-                                  ml_effect_timer()
-                                    ml_play_effects()
-                                      pmi8998_haptics_play_effect()
-                                        schedule_work(&work)
-                                  pmi8998_haptics_work()
-                                    pmi8998_haptics_start_locked()
-                                      <-- playback restarts while inhibited
+When dmax > 0, (!eq || mu > 0) is always true, so adjust_dual() allows
+0 < c <=3D mu on unmatched all-positive rows where eq =3D=3D 0.  With two or
+more positions, pulling an eliminated row negative corrupts the next
+column pass and pushes the nearest slot to w[j] >=3D 0, hiding it here.
 
-This turns the actuator and 20 ms auto-resonance polling back on while the
-device is inhibited.  Disabling both works during probe and in
-pmi8998_haptics_close(), and re-enabling them in an input_dev->open()
-callback, matches the suspend/resume handling and prevents playback while
-closed or inhibited.
+For example, with dmax =3D 160, active slots at (0, 0), (100, 0), (200, 0),
+and new positions (98, 0) and (200, 0), find_reduced_matrix() converges
+with w[0] =3D=3D 0 for slot 1.  input_mt_set_slots() then assigns (98, 0) to
+slot 0 (98 px away) and releases slot 1 (2 px away).
+
+The same adjust_dual() condition also allows matches beyond dmax: a
+single active slot 300 px away with dmax =3D 160 (mu =3D 51200) yields
+c =3D 38801 <=3D 51200 and gets pulled to -1 instead of being released.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-pmi89=
-98-haptics-v9-0-96f5d7ab4ee9@ixit.cz?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-upstream-i=
+nput-mt-assign-slots-v1-0-00bda65d2e0b@tsv-stahl-riesa.de?part=3D1

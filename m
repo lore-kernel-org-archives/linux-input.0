@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796588686;
-	b=aQwHT/BwMBFaWCJ10Wf2LCrnarIZqhBFMBpFlEnQG7dthQS1WKvi7yTCSoAdsWUMISv8
-	 ivWU1noZf3HyNc2PP6WTNu4HsxTEZiEDvF7VQ6xclGFT+vk6G3QTEoO+5BdueR3cZpsYQ
-	 +uxdiXwiEIm01agCarZt3pxnE+dLzJRmDQ1DbI3Mku4ENRlGb8uddrgyWMntxomo9kLvW
-	 gWR9UyvTE9sad8KyXrXQ/T513X74TvhjiC5xQGWytT1SMs1Wjh60PJqwZyKS1WIGRfrCH
-	 hLLL5eQfBdFu+WZ3UsVxiIRw2slMX/lytmS9oGVL2QVFXPsOvjGb+ogqPl060hvmPoQ==
+	t=1796588687;
+	b=S3hZtnOWvOq79GlKQqkVhmtTC+KCr2qJf3Cpje4uC3UA8UxGl7jZq0FafV2znymamuiA
+	 Q8dbnBXJDHbjz1nbASQbi1+2Eo90n801TiCgvXGSd67Hx9UwLHcr+8BzvZTfikaceZ3fN
+	 HTgkcyAoDu1kqhYRG+TtqpmO7MvIDo3ZEj0GrWvW1Wcz5NMbiOCuXAFDqEdfPmWkYOGX7
+	 VjZ7wO4AHsPvjy1CAId96TuWNNHTFDVCSqouRrNwHf+OAsb50sNopWU1OQkpFANU5MW5c
+	 uVBPXITk6h8F5tXaL1VsQO55BJi0gPoAIIIM91/9qRTU33fDiKXafThBlYgXzQ4PboA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588686;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3tOBcvqFEGwyQSJi6UcUDzfm5sLsit/ub36fq8YvNbs=;
-	b=2ZeEfcLEhu48TKI0c5ML8G6FJaUVJHarfs3KHn2seGMrjoyM3zPRNrLGkmXOZONlYVRF
-	 DfoT+dhtCH0i7sXMtkIBsE3WwnT6CNs1zn8QeT1PtCVlNZ0hCs5szgv+wCs33bxft7uP/
-	 bChdkQlco14Bswi4KArpGAGqVVHmXRCNlSjzWxWjG4fosjTr7FIv5+BmiIGJk5bPpO//Z
-	 39as2cuc0HY1xqG+iMj7NvxZx6mrviFh0cxVQ9CCdPMKbz5DfCP96/MlZMQAKsNQ+tH7Y
-	 X0BZaXFqG87Qq4km/DyRtx3bYtTrRPs0uwaxIRf+PopJcc+MANDcLB03QRFJ0lp7+wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588687;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	b=BwUYDVte767T4seVON0jGdxHcX3YsvM/prhfKqIlf3Xos2S5UNHaDtBNWc3U4hKlyzma
+	 4/d1Dn7KSrgYgRM5F9g0WjJSGNVZBO0c/R3iw6XYQ8wePbP+zg6uaBaP1unCZFgYLc4Pl
+	 7HovS+TfVn7lxW92PTy7s8RGgorjD3g3eSWVXhQNeDxGTFzgClJw6eurGcfCAmOC8s4ER
+	 k/artmq9iZRwR0IRQVqkow6jj5zhC2b0sKMZx8j+5tNgJ6Tov6aLoZQupasj/EuCibQvM
+	 rdIqlc0MmsUI+p9R64FhmCTScxeBGuK6pCEfClUjR/S4KkLroO0k14eMGMCr2QTkTYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuGFfAgs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+iYUpN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D08606A68B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F1D606A682;
 	Sun,  6 Dec 2026 20:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuGFfAgs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ED+iYUpN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796588686;
-	b=zmIK3+cYCXo/hz2T+45Y0SzBTykXh0wPIC8ufJg2d7y9YCkzQLquE4wei0fgUHlKEf4X
-	 j2k2sJAMw+i+x1YOOqXqUaTeiT2H2tS3fZ3aMJj1lWvDxIfsi6NQI+6yYOLUFDKgSW5YN
-	 vYzsnCnqpoVN7F1iQWoBvP4OEN4yAcQ8lo5FDC0EZpgVIqyO0AVnf1F8dJmGBdRZKWZQI
-	 /m4TimEWhagkCd/VVVgTVoewkfG9DcoM/xa2uonNm4LyFwF5HMt5Yx8jQdyhal3Cya/O4
-	 HaydefH5G0NwrTzmv3kuC+T4OUnQZ3Xer6LBEkMQu85/mH8HOtZhOGIIAYpCbg8kCqw==
+	b=Rrgc1QUjxFPkSEEVazEoP2N0IUOvVA6A9Me+zN2AAIdUDeuxGp38V4Wh9NXg4wQILusW
+	 Vm+OXU0U4AsibPlNuEGP/Kw+cW0yRLiX5ZlkGG4QcmvzuI7RA/phHFpEFi+SNROwKPz7L
+	 73Ej0YD9PWTiE3LpRxQm2o/vAhqHNO+Z5DONgFFjo87U/7xSldbSLQnQj8WnEZB9q31Si
+	 uakFLbN3PPbmKQLESkIQuImJXt7WGzURWku9Jn4nJ3LU0g12lxIgoeJZQgRRif6tm3U8j
+	 KiH7vNNLU9NyesBbqv8a8PcaEnxcCwrAS2LmnSniExy5oXH+YeHk+bolDAvvd+Hjyiw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796588686;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3tOBcvqFEGwyQSJi6UcUDzfm5sLsit/ub36fq8YvNbs=;
-	b=l+qNdSdDeHsj+lg9ReOQg3QpHpXoNNFat+ytS2qpCOgYo2kDcvhAaU3VQk93TmXfFgR7
-	 ZYzQ9iJjWrJ4OGsfXxm77LrEnkkr9OMqNpWKyDceeYu4Vrv1/cA+FPLOaNFxkCDWzpeTA
-	 jY7Ozv3qO16URDntxSNbbxMnzLf3tD9PJ2Gshn+oaskk018Jfec0jvljpxF+NU/C5fdgr
-	 /rW7Q0Ap0BWytgFiim6Sv5W8ftffIHXw9kYjZhni8LGpjxN3eBmyjJnrLUz72pvicr03Z
-	 WWz6fGD058pSyypspHao34BndynQjm4LIDeqWkrEUeYMDfjEsjMc8FLBtUrzAAjOg+w==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	b=GCNrXv74bgb+d1koE//tS9bTvs34Peq5q3Tc//ULrN4H7LYdb0fluX+iXu/mHk0rg6D7
+	 lAg7/h0lTZByy1XNYq7/aRb7LNlwCAzjTlpgGwqCX1idgYB8fOHdaPhdi8x1bieAMQSh5
+	 l6OQStm6n8uwjbJRHHLb97KGUV3jLbM9hBjdw+ImMDGjSZNM+iMCOu/r/FUEqPhol4KDj
+	 sAxJR41N/b79e9HFHYsmK77jzU/C6hv+HvC3MoY2KpxT+tvNXmjkk++gZgWiP0R+bXD4E
+	 x1yUwk+hQTz0uapXz+v7u9IR3ov3GThDtUdAlFRXCJZCXqU3oU50cC8SMIpuehgTWSA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 228C01F00A1C;
-	Sun,  6 Dec 2026 20:24:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id ECE511F00A1A;
+	Sun,  6 Dec 2026 20:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796588686;
-	bh=3tOBcvqFEGwyQSJi6UcUDzfm5sLsit/ub36fq8YvNbs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WuGFfAgsOZZhl2kDRFBjPuT4YdSq30Qe5FlW8kmjxOt6lRoygKkTHjt/hm4wW8hiB
-	 l4uL+p7a9nQNEDEZbmtVki4oETYe6G18pnq/Ahe5QVIuD0T2HKko8vAelAbeO2OJ5o
-	 T9FfGU6hZjSN/S8yGwxVCDa1vCHabht+Y99ZK6CHnriYplk4wrzdxu7rc5iG9f6PWE
-	 oDurcYjCzEC98htKHTp80BKhNEcdrIjxVN9we0hvUBsltYqNwtCIDVVv9lwlXio5G+
-	 1IgWaakQfT/3h4Ga0r0sywQdngUv2qoK2Cgt8NSPfDZonr2BPpp6kuj+g/4A8hFpoV
-	 ypjC3E2+nDL1A==
+	bh=NdhTgLJDAfhUkV/epzA3qqZXZYmzYzhOMhV+/mDI8oA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ED+iYUpNuAfO8eRofLQVBN9W2Ux/YjwLYlweeIAHSO3I+kTK4n62nUp41f1/DcYg0
+	 KxeqSjtq098xaAK0BWdxUU0u3RPxkXP5lpDYvHtI2G4fyA4Uqf+RGhaSXMBRg1utwp
+	 mFq9jsl3voh79kadByr+Ah/oa1O0QEyWsJPsaO35pQqq48bGX896pnVbCgtQryZxPx
+	 u59s7Xuz3F0moDq3vRp2xNgBVTsBo5dym/pqOe5w0ZF3V1gjPiHBFZahVbW76+osV4
+	 Gq9mxXYCSDIjqpwiQks6h2Lx+0W4oVH5uFWtUMUav/29sYMHva5FESWfkADUmo8eOT
+	 CgO/0WhSQ75qQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A7AD950923;
+	by lkml.kernel.org (Postfix) with ESMTP id 7D54B5090C;
 	Sun,  6 Dec 2026 20:24:45 +0000 (UTC)
 From: John Iliopoulos via B4 Relay <devnull+jxftw2424.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 22:24:41 +0200
-Subject: [PATCH 1/3] HID: amd_sfh: Zero-initialize cmd_base in
- amd_stop_all_sensor_v2()
+Subject: [PATCH 0/3] HID: amd_sfh: Fix MP2 v2 cold-boot and companion
+ response handling
+Date: Sun, 06 Dec 2026 22:24:40 +0200
+Message-Id: <20261206-hp-envy-15-eu0xxx-v1-0-1a989fda86e5@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-hp-envy-15-eu0xxx-v1-1-1a989fda86e5@gmail.com>
-References: <20261206-hp-envy-15-eu0xxx-v1-0-1a989fda86e5@gmail.com>
-In-Reply-To: <20261206-hp-envy-15-eu0xxx-v1-0-1a989fda86e5@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrDIBAF0KsMf50BR6igVyldpHGazMYEpcEiu
+ Xsh7wBvoGk1bUg0UPW0ZntBIpkIyzaXVdkyEsE7H8S7wNvBWs4fy4P163rvHOeYYxZ556CYCEf
+ Vj/X7fL6u6w+l+Ro1YwAAAA==
+X-Change-ID: 20261206-hp-envy-15-eu0xxx-9a9d9d11bd6e
 To: Basavaraj Natikar <basavaraj.natikar@amd.com>, 
  Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
  Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, 
@@ -95,50 +98,79 @@ Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
  linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
  John Iliopoulos <jxftw2424@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796588684; l=1127;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796588684; l=2999;
  i=jxftw2424@gmail.com; s=20261206; h=from:subject:message-id;
- bh=oZzusdiPPlJ8OnXGUz7kUOk/fGd7k27AanMzzKmdLBQ=;
- b=5QFxX+ArSfmsJnyHdcrzaVhwwI9oDKUiDNC/BnoGMfMFBO6/bhCZIAqOgdCSissjAk5RV/JTj
- DqWyH005gDOAfvY/m48A0A8Q5XJWg+zmQaqkm+cKL3qJBmCgzrB8N2u
+ bh=cfObVUS+9cfK9Okoa9FV/W84DAaquTLVC+0RFG6QUhA=;
+ b=sr4Ta7+JsYpQrkJZHWhzuR4AW4aSucelVGpdWYn4hRd+R+DKHsBZy8olIENTPzTKguzFRG5Vt
+ d2dy2m338OiBkgZrOmpNhgOBQ/zOldXI/353ZYrBiORcrlowZ4GpktC
 X-Developer-Key: i=jxftw2424@gmail.com; a=ed25519;
  pk=kokTwlnFtTcpG8liv3lGUg+Y2tGGGteb56/A5axd8ps=
 X-Endpoint-Received: by B4 Relay for jxftw2424@gmail.com/20261206 with
  auth_id=1770
 X-Original-From: John Iliopoulos <jxftw2424@gmail.com>
 Reply-To: jxftw2424@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: John Iliopoulos <jxftw2424@gmail.com>
+On an HP ENVY x360 Convertible 15-eu0xxx (Ryzen 7 5700U / Lucienne,
+BIOS F.18, MP2 1022:15e4), automatic screen rotation fails on cold boot
+(accel_3d missing until amd_sfh is reloaded), gyroscope and tablet-mode
+detection (amd_sfh_tabletmode) intermittently fail to initialize, and
+driver unload/suspend can stall for 10 seconds.
 
-Unlike amd_start_sensor_v2() and amd_stop_sensor_v2(),
-amd_stop_all_sensor_v2() does not zero-initialize cmd_base.ul before
-populating fields of cmd_base.cmd_v2. As a result, the rsvd1, length,
-and mem_type bitfields contain uninitialized stack data when written
-to AMD_C2P_MSG0.
+Tracing AMD_P2C_MSG(0)/(1) during sensor enable/disable shows three
+underlying bugs in the MP2 v2 command path of amd_sfh_pcie.c:
 
-Initialize cmd_base.ul to 0 before setting the command fields.
+1. amd_stop_all_sensor_v2() writes uninitialized stack bits in
+   cmd_base.ul to AMD_C2P_MSG0.
+2. MP2 v2 firmware auto-enables/disables internal companion sensors
+   (sid 0x15 with gyroscope sid 0x1; sid 0xd with operating-mode
+   sid 0xf) and overwrites the single AMD_P2C_MSG(0) register, causing
+   10-second timeouts that drop gyro_3d / amd_sfh_tabletmode or stall
+   unload/suspend.
+3. On cold boot, MP2 v2 latches the first ENABLE_SENSOR command
+   (flipping discovery status from 0 to 3 in AMD_P2C_MSG(1)) but leaves
+   AMD_P2C_MSG(0) at 0 until a second C2P doorbell arrives, causing a
+   10-second timeout and missing accel_3d.
 
-Fixes: f264481ad614 ("HID: amd_sfh: Extend driver capabilities for multi-generation support")
-Cc: stable@vger.kernel.org
+Rather than adding model-specific DMI quirks, this series fixes the
+MP2 v2 command/response handling directly.
+
+Testing & QA (HP ENVY x360 15-eu0xxx, BIOS F.18, on hid/for-7.5/amd-sfh):
+- True power-off cold boot: all four sensors (accel_3d, gyro_3d,
+  magn_3d, amd_sfh_tabletmode) initialize cleanly in ~3.5 s (2 s
+  cold-boot retry + ~1.5 s MP2 completion).
+- Warm reboot: all four sensors active; screen rotation (monitor-sensor)
+  and SW_TABLET_MODE verified via libinput and Hyprland.
+- Suspend/resume (s2idle): 0.166 s device suspend (no 10 s hang) and
+  clean sensor resume.
+- 20/20 consecutive modprobe -r / modprobe reload cycles passed,
+  including verified recovery from a live 0x000d0348 companion-sensor
+  overwrite.
+- Build & static checks: clean with checkpatch.pl --strict --codespell,
+  sparse (W=1 C=1), KCFLAGS=-W, checkstack.pl, and
+  CONFIG_AMD_SFH_HID={y,m,n}.
+
+Tooling disclosure (per Documentation/process/generated-content.rst):
+An AI coding assistant was used during register diagnosis, patch
+drafting, and commit message/cover letter editing. All register traces
+and hardware tests were run on the real device, and all code has been
+reviewed by the submitter.
+
 Signed-off-by: John Iliopoulos <jxftw2424@gmail.com>
 ---
- drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 1 +
- 1 file changed, 1 insertion(+)
+John Iliopoulos (3):
+      HID: amd_sfh: Zero-initialize cmd_base in amd_stop_all_sensor_v2()
+      HID: amd_sfh: Handle MP2 v2 companion sensor response overwrites
+      HID: amd_sfh: Re-trigger stalled first MP2 v2 enable command on cold boot
 
-diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-index f48a096a6d2b..f70669bb403e 100644
---- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-+++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-@@ -95,6 +95,7 @@ static void amd_stop_all_sensor_v2(struct amd_mp2_dev *privdata)
- {
- 	union sfh_cmd_base cmd_base;
- 
-+	cmd_base.ul = 0;
- 	cmd_base.cmd_v2.cmd_id = STOP_ALL_SENSORS;
- 	cmd_base.cmd_v2.intr_disable = intr_disable;
- 	cmd_base.cmd_v2.period = 0;
+ drivers/hid/amd-sfh-hid/amd_sfh_common.h |  2 +
+ drivers/hid/amd-sfh-hid/amd_sfh_pcie.c   | 88 +++++++++++++++++++++++++++++---
+ 2 files changed, 84 insertions(+), 6 deletions(-)
+---
+base-commit: a7d5d1e3925598724aa63b64d25c1bbff718b081
+change-id: 20261206-hp-envy-15-eu0xxx-9a9d9d11bd6e
 
+Best regards,
 -- 
-2.56.1
+John Iliopoulos <jxftw2424@gmail.com>
 
 

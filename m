@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796598780;
-	b=EhC/k0tTYW0g7bOpvDAdiqUkEl/zNp7fHJlb4knz8KirmQg5XFe5ZQ5DNTQZTb6coniE
-	 wBJch83oc+w+Mg1L/SYx7ZETAFIk4S9YoG2MTOFbkX5ZYqhzdfNsQ4UHeYuqlWPO54KXZ
-	 HiXMrWyWL+2PThf3tE1kKyWdS0S1XB6MwNQNnRdHz4YEPVpcqOikzwRFmVM2auxAD6/JL
-	 TrcNDJvgLUA2CQPTlmKFBi5JzzllktESB1lf9do1XBulkp5Ei71c+T+XYTDs2xeC1Xlyn
-	 BukZDX+w9/P85wgDG1SMHhxx7nMQAR8YnmngoCeLWh1yjrFuM6QExGTjBxYwgDGPrnA==
+	t=1796598781;
+	b=dXH24UOmvvKqkWluFmu0Tx2pkU4oZp6JVbSRcXpqvmitK8RhYUC89Vj29mMQXzd+zgeT
+	 o6ponoAwhXCArtconek+mlAexE2JiDqqbWZoaOiRXg3REfWiCIGlN9bJVdGtTRW/bUkDO
+	 HPRkGi44YTm38CShCJlpQLQRmVejWICFuFl6UuvlMuYJhmsuEyOzJ+P0KrwWwopYNrOxJ
+	 BfYxyC1Sh79cyjHlQyOvpHYLnUiFWKXuXHCn+Yvs6auxaYM092BBTFz/wQMG0AFIYi5Uc
+	 wtaYx7/793XeBWfskJ2eUDOvLK7FW+4OpCd/lep3QXKorqBQrVN39bBTXQDDG7TMZEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598781;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=gB9LRTYQ84OUnv0S7W53zizZPHKacAJ8avY06mIk5lY=;
-	b=tBJ/+h3u3No195zlEbwy/ntGwGoFfXgVfzZ0MG/VlUtPKPb6Pf6iUYu1HPASMXd1GSks
-	 wyh17DcVMJj6At6ApzKhdQ18Ukb3slHW7ZZdOxDN0Otak1mdwYl6QTc1u1SaMdcSQGJ7X
-	 f9W4kholsMsNczbbg2q/aTmGyALQ/caqbNhCmBChUaNWbKUd24MSHCzgLql6ZyQvsnGUW
-	 8dEktycN1cL8G3CpZhevmEuE+rFq7n+q8db07DDYm5joVLfVaP5t1Y5Zbt3PM4J8i1Kbj
-	 DX7mOPun+32+93O4CUieWWyT3qlQGte6ieWU2FuvoK5FQrH1xV//lTfWdLMb76ofOow==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UTvaVf/TiWeFDZMkga03G+9PMB2860mi0CVayzta/Xs=;
+	b=i5GJ4IjoFy0rIV0QVJ4aF4L6MVxSaoLKWZVqZs8Pfoljm2EstwCegE0DlTqPcGEu3DLd
+	 vH4n8oAzOL3c4mysZpr96V31Pr1NJKRksAq7fHwFgcsYBmfSFdrn17BT+ZmYK7pm4e7yI
+	 T/9oOcAqiRnTYcd/7S+PUHqM4anoPqrnMQz3gWQIcz9jlZa4LA8NcLY4Orv5LjXgb0rZ8
+	 x6LwiZCiNBnY/oLV54C7LGDao0nzVXNXFbh9fErcdVRbdyqtpfTSNYpa3WfJUzpswVHSe
+	 iKSpkesObYqJftv6sLkXScZel47tdIZ0eBIsHkBCUvAiK4xaqE0H1G3XLvMeof8aAvQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuglwpH3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uc1G5Xm3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA31D606A6BA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE1060A2601;
 	Sun,  6 Dec 2026 23:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AuglwpH3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uc1G5Xm3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796598780;
-	b=QAAp72WjfOcqC0o413RGsJG34s0PFi9/Ml7osM9TDMHEeMabH9/4H38QhimV9+Z/TVW+
-	 o4s+IYXBmtLNA5DVDb/lBwx0yqAI770aUGKP62VcRv72qXpLoi2oV62r9xWnOK/ya0hgf
-	 UaeG4zlFZQM70p+8EeDuhleS3IVPN9GRwJSGl9cZN4LL4LnqfFi5vK2+J2KNpAy0lTODg
-	 Xi/IX9k+6IcFXifP8jEG834ZKVk2JrAOctlRqJoHx874sZQ1Bl4SemnTs8F8VJ5b4XLSj
-	 8Rt3gzZRj/QNx9obonNI67L2jV7/xezfqcisEzck4MNErnWr501+0AjACHicIXMJ8nQ==
+	b=MgmG6gsAlpZ17Q4Su+Q2prpFPg9P+QKZD7b/DH+WaKJehQsnDMg6q9c5RO5f1KFaNsBM
+	 B90cGyr6854J7Xd3DDcoEQXsHf41j/bi2ndkziFV4dGpcxRh9Nrl8MImKpzp+bdrDeiXf
+	 /DMJn2wOIiH4G6Z0mGX+zEmIdpMGsWWG2OIgZ8kSuw0Yu/ipvye/h9iuqUY9UTPE34efA
+	 2W3D4RuVkHimTt+z5cUDGJadpHFcG6R/vmi8zJRfc4GR6dGNqwHAEu5HnEGz8J9omuECB
+	 qD6MVgX72LNQINmRoD/qX6z1c5n6W19XL+zQe+Hsj4AGIAU3i1PHUdXVrcAgrfgc/oA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796598780;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=gB9LRTYQ84OUnv0S7W53zizZPHKacAJ8avY06mIk5lY=;
-	b=ZL29iiK/Uya/Y+O/4K+Wm10Ejr63gLOV5N2W+vj35hmxHOAID+lS0jGicb3/wDKpITWR
-	 ZshJdF2IykrrVQaCQtd79w0lwpsAQQzjYUqihVzwBgzuE+or4ettphvYZN/D0LbTle9V4
-	 yLbAGNjqLmiXWJ/5QNcmyI9l/tMyvpX/8qvutZ48r31XnlkAss7Avja1QQgvTzinRlCqA
-	 oqFpdWC0ZodHciMmoW5LAd5eLtih53go+O+ZU9uHYTxvl+OUhW5G1uaSPR4CJbhMC9miN
-	 JmNYRpWwEHubv5Pos6zttlxXUDrIYyfztpsJ6qvVpkd7F+hKLxBh6yuPuAnAYdcPUrQ==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UTvaVf/TiWeFDZMkga03G+9PMB2860mi0CVayzta/Xs=;
+	b=hmwzDyLG3yH/k8XlTaNVSc0x6SpGbc19XJddwUOmymrAmOKhqyDj/FREmjQ3qAN24kOf
+	 VAhH7Hroau+QZTkIdR1leE47PLrmMxOtRlQKuIE+qQPm2VEYNVRPkQyw7AFEAX2nPrCcj
+	 B3BsLHnhJFB0hSLqrqiFYy13hREuIQffWwaUz/dRmEOh6lTQUM8qWOwCtgbfg9IeIItza
+	 mT921wwMY2E+USj/HiyH0UTqT0MWSHca2O/l0JLhikwjlWVkwXin9k//I4VJIpGQu16rE
+	 UOu3jEjRgBNsQTq5M4HJyfk7D+KSOysTf+k3MTyzq6mIZogOBsiQXNHeRlIRHXuvmUg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EA1FA1F00A10;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C7C11F00A07;
 	Sun,  6 Dec 2026 23:12:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796598780;
-	bh=gB9LRTYQ84OUnv0S7W53zizZPHKacAJ8avY06mIk5lY=;
+	bh=UTvaVf/TiWeFDZMkga03G+9PMB2860mi0CVayzta/Xs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AuglwpH3jayEgr18zG4Zr+SJ7Boj4EcnDqt4jk+nJKEqmWWox3QY36mKSHrzJU9bf
-	 0SaOn76ULbCR+/xRMeQto8ZXKydNB+HNEBBQU7/J0R4uIKPlgOGxffTtrEnEHsfl17
-	 m8uEjZZKiS0/IgLrGNs4lzM3n9iVSQAJZkI2t6n5HG9zS8oZdwt/rkLyQYi6fWILSi
-	 qMbKFNlu2umLNLHiK03boo6M8XclWNbOB81QN74Iwe4e+laYiqM1+ju27KJB8vmQO6
-	 uKPtUOGxuZXelWuDjsDALHd5FJTa9swslwBEw4qq1huuab3z0Qy1pRiIAFhCTF6iHM
-	 2Uk1o1xb7GeKw==
+	b=Uc1G5Xm3Huh52WglMpAqNB80WLCT374tZ05Cq8FraDZgPu7HbO217T4Z0qTu5La+s
+	 xeWWBHT98bCV76ABVf7ZUe+Vl39gbRGfqgYMfl6hJK0YseWKD2ZEri1XApv2EwI5j8
+	 RW7sgykVD/Sh4D4Ip1I09jGtA0FC7Yy6sr6Fyk00ZgoPRWWVyYDcL4F/L4qbNFFeDS
+	 xntRvpjXViCQ63/11kOmm1qPhnWl2AjQfFlJEDsX6vS9bejqPWzwzbsOEeSCK2HUaw
+	 xAV5zPZC4UqoB06MSwyiqM1F+9Fdee8/fC80qabAUQZC8tEhbY24cjC1ndNzjTtHTv
+	 XPPwm04yPeFpQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EB8AB509CB;
+	by lkml.kernel.org (Postfix) with ESMTP id 927A2509C4;
 	Sun,  6 Dec 2026 23:12:57 +0000 (UTC)
 From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Mon, 07 Dec 2026 00:13:01 +0100
-Subject: [PATCH v9 10/10] arm64: dts: qcom: sdm630-sony-xperia-nile: Add
- haptics node
+Date: Mon, 07 Dec 2026 00:12:59 +0100
+Subject: [PATCH v9 08/10] arm64: dts: qcom: pm660: Add haptics node
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,8 +83,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-qcom-pmi8998-haptics-v9-10-96f5d7ab4ee9@ixit.cz>
+Message-Id: <20261207-qcom-pmi8998-haptics-v9-8-96f5d7ab4ee9@ixit.cz>
 References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
 In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
@@ -103,85 +101,65 @@ Cc: Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
  phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>, 
  Alexey Minnekhanov <alexeymin@minlexx.ru>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1631; i=david@ixit.cz;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1120; i=david@ixit.cz;
  h=from:subject:message-id;
- bh=XnKSGhDZcEfuda4zlBMdZnXPAND+l399HMmSdlPjDSw=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrFev2IdX+lO1aQlUwf9n7KhANAoahoEmstPNUP
- nJBAYyiF0iJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxXr9gAKCRBgAj/E00kg
- clYyD/9EFgRTZra8yPQ6mxReUA3q0kA4nmI32WAPOW1lzPvbYhwXh1neng5u3fkHT5jMzg3j8UD
- NM+/EWt06ZaEo/evZWaKqlRCaJHpQi9KdSmq2EYwJPH/L79hLU+zjuKZ7oIi2eOMnr+r/eulh8J
- /cBeR9NBDW6DafBvHlhsn0tCPNLBM5d1jqSDAso81c794MoUJAWHFIoTePt/tMDMent28Fe1a4G
- IJ7czvSXDqoxsTfOdnuvRiMBOZGj0LFKLqeBgiSIzEbW5OQBt9q6a5fZKCD7Q8AnZuyavWWe75X
- C787VAAEajyXYfimCxQlMxpDWMXa1Qw9nSwaXnmS3ZmuiKwjWuSHI2tDxr1HCrMnwnUOQDcilDX
- p40SXHxKwO/OSvGpCuMqP3ZrTbFSe+cPJ0it7mI56q8cU/46V4ECNIMlDCfkkFyuWQwLNOVOm6K
- DScyURWtFxPXnW8+4lqup5iK5+p5ABTKZkf1uPluZr0SVqRH4d7SESDN4NH15D4s1k1vIwQUGTF
- BNY0CJ3p5LfBe2jowrbR1VCftRfjimvG+ZniFWquumyNhaVWanwA/cvQkr9JzirVaRbfH47CeQo
- W7IGRnWkOq4BMgwUmO6y+TEJak1WikvHJ6J4owxnaprop8L/0rZ2aOhNL5wrwAXinBvWyzv/ofX
- Prg7frTvqsgM1zw==
+ bh=p7SdrScr4t+bXSTFBThYLfzvu62MnoHJnx+IfCvmfGw=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrFev2KBCnWlkM88HT5vJ1seeKKCTSBYvt3pUJR
+ 0b+FmJZpbWJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCaxXr9gAKCRBgAj/E00kg
+ clUJEACXOHYhubZWd6KHDhKAWA/AMsElYbSq3qYHb2ja4Z36A06fEwkHbnzgIwB5Lxmev9qda7y
+ LCtoxCtLLWfmvT+ZSjJCNHXja2Y377PMLzXgaiGMpHXzQL9RBdV24Ue/0QpKsIOcp/nb/oe/+Tg
+ yvusWFIGhJDFIuGBzwbEo8GAlnmmBfeHNdpWuXwLDUZ7j8JGamqWXdlcuIHUlRpZxyc9eVkltop
+ QVWo7CF216P+rT3K5JzKcQgjc0ocv9RSoXdioPwT4jHVl+5tb5/AkTdqQskZh8sk5m/G4/CAfrH
+ z8V4Uarnx9NdPsPM7tqGc9+EZ5Ccvzp9+LcvxLdUvuNAZWfawDVmg2YsF/FX3Y7t8+lZvL3bIXw
+ e022fgPYUutP3UFjuBi2vg32+GOR8MLsNykGTLScn87O69hW/r4ZNpHzyA+mnlOW0M4Xk2rE/hj
+ o6vzB96Ci88SgxNDgC6dpuGLLAvnUpROF6zLvFsOgG5avBdwf758aQyL7z051lpmZDJxszBpIWB
+ /Oy+0wT2XVyJ7cyOxrrcmaTmcdEQbzUlcHb7prRVHQSrFKxbyzP5uFE9iRtOfF16IbqK3K9g2Op
+ IaVLfH3ODmrp6iz6SmcHSSiLnUNjdwWKc/ECFFHYu/506gsJ85y6B73ZMHLX6nFeimu47aLRvRO
+ GGNhHnomRf2U2zg==
 X-Developer-Key: i=david@ixit.cz; a=openpgp;
  fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
 X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
 X-Original-From: David Heidelberg <david@ixit.cz>
 Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+From: David Heidelberg <david@ixit.cz>
 
-Describe vibration motor used on sdm630-sony-xperia-nile phones
-family, using the newly added pmi8998-haptics driver.
+Add the haptics module of the PM660 PMIC at 0xc000 on USID 1. It stays
+disabled until a board configures its actuator.
 
-Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+Tested-by: Andrey Derkach <gabin278@gmail.com> # on PM660 (Lenovo S5 Pro, ERM)
+Signed-off-by: David Heidelberg <david@ixit.cz>
 ---
- arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ arch/arm64/boot/dts/qcom/pm660.dtsi | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-index 40522e237eac8..aadec2e80f7fc 100644
---- a/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm630-sony-xperia-nile.dtsi
-@@ -5,16 +5,17 @@
-  *                     <angelogioacchino.delregno@somainline.org>
-  */
+diff --git a/arch/arm64/boot/dts/qcom/pm660.dtsi b/arch/arm64/boot/dts/qcom/pm660.dtsi
+index 156b2ddff0dcb..38cad38ef0bb3 100644
+--- a/arch/arm64/boot/dts/qcom/pm660.dtsi
++++ b/arch/arm64/boot/dts/qcom/pm660.dtsi
+@@ -220,10 +220,21 @@ pmic@1 {
+ 		compatible = "qcom,pm660", "qcom,spmi-pmic";
+ 		reg = <0x1 SPMI_USID>;
+ 		#address-cells = <1>;
+ 		#size-cells = <0>;
  
- #include "pm660.dtsi"
- #include "pm660l.dtsi"
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/input/gpio-keys.h>
-+#include <dt-bindings/input/qcom,haptics.h>
- #include <dt-bindings/leds/common.h>
- 
- / {
- 	/* required for bootloader to select correct board */
- 	qcom,msm-id = <318 0>;
- 	qcom,board-id = <8 1>;
- 	qcom,pmic-id = <0x1001b 0x101011a 0x00 0x00 0x1001b 0x201011a 0x00 0x00>;
- 
-@@ -209,16 +210,25 @@ &blsp1_uart2 {
- };
- 
- &blsp2_uart1 {
- 	status = "okay";
- 
- 	/* HCI Bluetooth */
- };
- 
-+&pm660_haptics {
-+	qcom,actuator-type = <QCOM_HAPTICS_ACTUATOR_ERM>;
-+	qcom,vmax-microvolt = <3016000>;
-+	qcom,drive-period-us = <6665>;
-+	qcom,brake-pattern = <0x3 0x3 0x0 0x0>;
+ 		pm660_spmi_regulators: regulators {
+ 			compatible = "qcom,pm660-regulators";
+ 		};
 +
-+	status = "okay";
-+};
++		pm660_haptics: haptics@c000 {
++			compatible = "qcom,pm660-haptics";
++			reg = <0xc000>;
 +
- &pm660l_lpg {
- 	qcom,power-source = <1>;
- 
- 	status = "okay";
- 
- 	multi-led {
- 		color = <LED_COLOR_ID_RGB>;
- 		function = LED_FUNCTION_STATUS;
++			interrupts = <0x1 0xc0 0x0 IRQ_TYPE_EDGE_RISING>,
++				     <0x1 0xc0 0x1 IRQ_TYPE_EDGE_BOTH>;
++			interrupt-names = "short", "play";
++
++			status = "disabled";
++		};
+ 	};
+ };
 
 -- 
 2.55.0

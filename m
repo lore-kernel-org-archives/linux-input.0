@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527465;
-	b=uV5q95KJTfeocumLF/iCfIyzCySzkoa8+lkc5r8CgiDzlQYScdcy4igQVCaMs5z46H9G
-	 TObUyshlLrxvZu5SkvqFPSoyZ0jqZL+aUR2QCO9BckHCC/BZUgT6JmYyZt8mdQUN4yUyf
-	 /CWsWx5sACrm3N3XKckQJngxiheOsCiUYYHu5OICq9SvwXZeFKM7RtdT8umRWyuxGUC2F
-	 Gthrf68MqmNnNhdSOZnJnNJTn5dcp76/83AjtEGeiAPu6MarzCncbNwnXK0rYcD8vaBgW
-	 C3I5Ha3GPxtYmOWuQmsrF+JAP98JO0+MaCRIW28uCVI1ZqNSCwkan8tLh2wjGU5IamA==
+	t=1796531790;
+	b=FRJHxriRovNEZNcNGRE7m1JRxV+Z1Np06cPURwjm57cc2DUbHDR69y3jKwcA36EDuUaO
+	 px1rxQJvPzSl7SN0GqEmU2xWIk4sH5zfeIn5yhOFi5ZnDUKy434S0BSsi+zJCIlO0nhyt
+	 2buZ1pkjENodqJ43RuwyxFtUK/To3IhHDitOpMdfOZg8wq9X8PP29GNPJ8hxkbG+kwtF/
+	 P75jGQ090mggEGTTHWiycC8PYaw/RLOep04s7F6D06BfBGWQztC1U0DYHiKZObr/v3Esa
+	 t6KoYubaW7Gmk80XNLlAiWCDkAhK1bhTQBM6sE1BVs+UBSWO/rjiC0HMyb9FFW4LYRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527465;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=o65m/Ed8k/txt8jQLpgPJXRmVynpry++XyNQCYw+d6U=;
-	b=CgDE2EN7mtSLFjWlKCRv57h0OXaBuTB2tBJLneaiZkb0Z5ipDkmwY4dhurimi1hYJ5vI
-	 a1Vrgsx7ZOSKjmLPYPJ4EY8RU+nvK0op5/m/SfPzTNwtMJGqrZNcFJjWDSnaVPoUV21gK
-	 /fmSi6KH9Q0x9s1WnYeruFQB2DYyE3X82G2OicHxeP59VrLPh+jYz2Ki1Mb/1uWfmV4Z3
-	 PcU7RAC29RkmUDOZpw0GlhkQtakPqZa15hFB7ozCdtDJVH97meStma8tzWRgBNxQFhN2J
-	 0gjpN5qyFCifT2/ggmjvy0X8XpFXCJhP0g0AzTtod6gnQK+E/+ip10zss0BeU7/0j7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796531790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7njp0Ily1vD7Q11ry1BWIs60f5pThO/QcclXZNNATsw=;
+	b=3cLARywRo3TM2hTKfyBawOBhfW8R/vIiSublgNaReNZiZGuwVLbxPjvLs7hFIFIxawPp
+	 cowdjrFvoSoqDZZ4HWHrlBHEsLLmMTwkHkqfe7UcAG7nwkuFuIdn9eJIA3kA+wAzmjTyr
+	 1IQMmHyg1K1T1IYFbcE5h4Yj9kqFGw3e/rpR5NKOJhKf2gJEgz08oaJKvEvzp2j4MkSXz
+	 QOfaSv4/rCaPRCGGdmYuAmpcfdQzYNudMT+GuM2XAU2wOjalUgLwWAJ3WG7mJ0i2BQ6yX
+	 iZ/gji1xAiHDIevHDWvP/P3O2V0VD3p70lQwzy9YX15fHOmnl0G36hkMBGmALXQDswg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp2Pt+bB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kGmzfyHn;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F741606A31F;
-	Sun,  6 Dec 2026 03:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4B0606A321
+	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 04:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D4B0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cp2Pt+bB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE5A1F0093B;
-	Sun,  6 Dec 2026 03:24:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796527465;
-	bh=o65m/Ed8k/txt8jQLpgPJXRmVynpry++XyNQCYw+d6U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Cp2Pt+bBCuIBve85i73KDOBjWKb6OIt8avlaxyZsrHWMlIbeo2qaT3pvIhbR2CRx/
-	 nUE6i6ZmhNMbRkNa+VJu18OTHCICATODA6QR1pVdQIyxAyv1WcJolCgc4cqvoQV426
-	 4aNAvm+UaANDFocaoAFfw1FZa/PWAhEojqqPB7UO1EOzJqSU7t+mb/77+EHSN72Hi5
-	 SEQcAEOVXBOafknmpXO/g38gs27wgEtHPgDlkEkeS3em4j4XlHWeo59IwRwkWW8c3G
-	 cosUcMmGzU1heVJUzZE0Gdz07z6PwCwoB2z0d+9PRdI30/IOHgLWc3YaGKTLpLNLYu
-	 VSbCnAyLYwvVQ==
-Message-ID: <sashiko-outbox-252122@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 7/9] power: axp20x_battery: Estimate AXP192 capacity
- from the OCV table
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <matemolnar88@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261206-axp192-v7-7-0200fc77da53@gmail.com>
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
- <20261206-axp192-v7-7-0200fc77da53@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 03:24:24 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kGmzfyHn
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386c336eab8so4035737eec.0
+        for <linux-input@vger.kernel.org>; Sat, 05 Dec 2026 20:36:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796531790; x=1797136590; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7njp0Ily1vD7Q11ry1BWIs60f5pThO/QcclXZNNATsw=;
+        b=kGmzfyHn1mj3W9hTHI+WCpvPh00XkmKoD1JYVCPx48j3BG3xgCTEiIsIIUfuEuulQ0
+         SQoAuwjCC7D0WtVzf4LNOOiMZlVy9oDG6acuRCfAnhCKXMYn6TA6pPqpX4C0+Dar1PxR
+         zuR3nxvGxWf3MbytJS8ttpU/AzIY9gl2qlQF8CNN9GUXXmlld4ti1Kap3sURIadSHdHx
+         puIAFc0izGYVU1P9KPOzJj2+B+VUzfN67Yee3L6seBTY54V2fRPxkAtzFxZlw5kOr055
+         mT4RDmfMO21sQ3obQ1RSvhbllwCgGCBNR5/IHwmYQiWkAvVu776OeAcnf0X6Hq/0p3IS
+         xpYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796531790; x=1797136590;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7njp0Ily1vD7Q11ry1BWIs60f5pThO/QcclXZNNATsw=;
+        b=wO9G0KdF7csnuuJ87dc5mQGnBL46/abP9eMLzXrKqTCl1Pb+bVuFmujFxX1vQqbLcn
+         UDJCohmIrM5za8QHPeWjy64yQW76UsUEPyo93rjdy2swRXS0rcMUdxR8RX+aNlu0l0QP
+         ti/d/dtUq7lH8O/CRykvVK13PHS6SPk4z0z0wrdbQtcTBPaDA+WHw4nJupTv4U6+izhy
+         loE9A13uEeQZVf4kJ/QYVtUFAoJxq9oIgPGIgceCrXLhfeGNmYRiePXciLxPCiHf/INu
+         doslglHivs0Fa8w6tg4dyGo6RI4fwe/JWYiVXsafN3RQJ3lxKX1+NcwWiX1swWH5idsH
+         O/gg==
+X-Gm-Message-State: AB4q+uGMrGV1MC5hgDstYNFKyQfpdawz9ZPFfgk/O+9wduFPgrbiTAF1
+	MO2OXdYhLol5FE4t9Kf557kNmap5HF1+3XkQvMUiOAZ3D8tRgvuk1LeSPkCbLw==
+X-Gm-Gg: AZFdTZcpD1o3EYlyHsVjlSrIhITbrpbMzOa0H6jud+VEpzBAtQJUs834l4fB13TDyPM
+	tJsfmidfqcFrjkEuXbia0dbpammYk1+2toI/QmWIGbCDuP+fX+rRu5rE41n+WnAyUQxLRhdu2iQ
+	M4sqM0FHGCPdFREFipWEsf/nGUklNmicHlDrAzkjhRiQWmR7yAQCfFSiIjBKZKSGdZyrTJvzcvp
+	SNOO/Bp6/NMS/SXKg7Q6zcnQLqv4trsVn0u+69HbwAacM2UCyKe6btbquas4EX7aN1xky3rAbhh
+	dHq5H7HErPmwRpuA4Bxa7GCtphZHN/QEJXb8iJ68myvxCahfr8Fx6ATt6bajIYbMFMmVPWsJ7J9
+	7d1LtsvsAjTaO2WaSZkX8WjzScFFW9NF2i8eitAAm9ezztNxU0t7WYl2ukoIJh+Deu3L8vK3sb7
+	v0SAmMiVgaappr3EpPNxK0YmKpgiBNfv/mdo92geiTQBwfwdvaayVGYF1Ca0ke/2JP82FDzRzix
+	OHBa7aUOUrqDpL2SCKgoAo14ruaHuLclpVJ8bMfIj3vSGCyFvcXwUamH+cj9TOAfJfvLeOgvLWA
+	ZY015NcXCZhZXAhCFSxsyw3+KIX9sknRsWVWYmhoi5xSjYN+3wDMYn9WWRp2xTT6RCj9aA==
+X-Received: by 2002:a05:693c:8096:b0:386:a10b:f709 with SMTP id 5a478bee46e88-38742db7b14mr10125239eec.21.1796531789522;
+        Sat, 05 Dec 2026 20:36:29 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:9c1c:d617:9ac7:42d5])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm26477093eec.5.2026.12.05.20.36.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 20:36:28 -0800 (PST)
+Date: Sat, 5 Dec 2026 20:36:26 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Shirong Zhao <shxzhaosr@163.com>, Rob Herring <robh@kernel.org>
+Cc: linux-input@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] Input: rotary_encoder - default steps to 24 to avoid
+ divide by zero
+Message-ID: <axTj7m91WwwDSFFr@google.com>
+References: <20261205112855.18-1-shxzhaosr@163.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,146 +94,40 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261205112855.18-1-shxzhaosr@163.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] power: axp20x_battery: probe race on bat_info and batt in ocv
-  capacity path
-- [Low] power: axp20x_battery: missing has_fg in axp717_data retains
-  unused bat_info
-- [Low] power: axp20x_battery: unconditional CURRENT_NOW read in ocv
-  capacity path
-- [Low] power: axp20x_battery: stray board codename in
-  axp20x_battery_ocv_capacity()
-- [Low] power: axp20x_battery: axp192_battery_props duplicates
-  axp20x_battery_props
---
+Hi Shirong,
 
-commit a78f3397c5935dce53f82b239be5baaf83190c73
-Author: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
+On Sat, Dec 05, 2026 at 07:28:55PM +0800, Shirong Zhao wrote:
+> The driver reads the device-tree property "rotary-encoder,steps" but
+> ignores the return value and applies no default.  If the property is
+> absent (or explicitly 0), steps stays 0 after the kzalloc'd structure is
+> filled, and the IRQ handler does
+> 
+> 	if (encoder->rollover)
+> 		pos %= encoder->steps;
+> 
+> i.e. a modulo by zero when "rotary-encoder,rollover" is set.  The binding
+> documented a default of 24; honour it and also treat a failing read as
+> using the default.
 
-power: axp20x_battery: Estimate AXP192 capacity from the OCV table
+I can see using the default if the schema says its an optional property,
+but if somebody trues to specify 0 why not reject it?
 
-This commit estimates battery capacity from the battery's OCV table on
-PMICs without a fuel gauge, exposes POWER_SUPPLY_PROP_CAPACITY on AXP192,
-and keeps the parsed battery info around after probe for those PMICs.
+> 
+> Fixes: 80c99bcd2861 ("Input: rotary-encoder - add DT bindings")
+> Cc: stable@vger.kernel.org
 
-> diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply=
-/axp20x_battery.c
-> index b55089a81e17d..3c3cf349f9dda 100644
-> --- a/drivers/power/supply/axp20x_battery.c
-> +++ b/drivers/power/supply/axp20x_battery.c
+In any case, I do not see the reason for this to be in stable. DT data
+it is not an untrusted input.
 
-[ ... ]
+I really am not sure how much we want to validate in kernel vs relying
+on schema validation. Rob, anything from your side?
 
-> @@ -285,6 +288,50 @@ static int axp717_get_constant_charge_current(struct=
- axp20x_batt_ps *axp,
+Thanks.
 
-[ ... ]
-
-> +	ret =3D axp20x_battery_get_prop(axp20x_batt->batt,
-> +				      POWER_SUPPLY_PROP_CURRENT_NOW, &i);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (info->factory_internal_resistance_uohm > 0)
-> +		v.intval -=3D div_s64((s64)i.intval *
-> +				    info->factory_internal_resistance_uohm,
-> +				    1000000);
-
-[Severity: Low]
-Should the POWER_SUPPLY_PROP_CURRENT_NOW read be moved inside the
-factory_internal_resistance_uohm check?
-
-When factory-internal-resistance-micro-ohms is omitted from devicetree,
-power_supply_get_battery_info() leaves factory_internal_resistance_uohm at
--EINVAL and i.intval is discarded.  Reading CURRENT_NOW unconditionally
-triggers unnecessary volatile I2C reads on every capacity query and fails
-capacity estimation if the unused current channel returns an error.
-
-> +
-> +	/* ponytail: no temperature sensor wired up, assume 20 C */
-> +	ret =3D power_supply_batinfo_ocv2cap(info, v.intval, 20);
-
-[Severity: Low]
-This isn't a bug, but "ponytail" looks like a leftover out-of-tree board
-codename in a generic PMIC driver comment.
-
-[ ... ]
-
-> @@ -955,6 +1006,7 @@ static enum power_supply_property axp192_battery_pro=
-ps[] =3D {
->  	POWER_SUPPLY_PROP_HEALTH,
->  	POWER_SUPPLY_PROP_VOLTAGE_MAX,
->  	POWER_SUPPLY_PROP_VOLTAGE_MIN,
-> +	POWER_SUPPLY_PROP_CAPACITY,
->  };
-
-[Severity: Low]
-With POWER_SUPPLY_PROP_CAPACITY added, axp192_battery_props[] is now
-identical to axp20x_battery_props[].  Can axp192_batt_ps_desc reuse
-axp20x_battery_props directly and drop the duplicate array?
-
-> @@ -1237,7 +1289,11 @@ static int axp20x_power_probe(struct platform_devi=
-ce *pdev)
-> =20
->  	if (!power_supply_get_battery_info(axp20x_batt->batt, &info)) {
->  		axp20x_batt->data->set_bat_info(pdev, axp20x_batt, info);
-> -		power_supply_put_battery_info(axp20x_batt->batt, info);
-> +		/* Without a fuel gauge the OCV table is used for the capacity */
-> +		if (axp20x_batt->data->has_fg)
-> +			power_supply_put_battery_info(axp20x_batt->batt, info);
-
-[Severity: Low]
-Does gating power_supply_put_battery_info() on data->has_fg retain an
-unused battery_info allocation on AXP717?
-
-axp717_data omits .has_fg =3D true even though AXP717 has a hardware fuel
-gauge and axp717_battery_get_prop() reads AXP717_BATT_PERCENT_DATA
-directly without ever using axp20x_batt->bat_info.
-
-> +		else
-> +			axp20x_batt->bat_info =3D info;
->  	}
-
-[Severity: Medium]
-Can concurrent sysfs readers race with axp20x_power_probe() on
-axp20x_batt->bat_info and axp20x_batt->batt?
-
-devm_power_supply_register() calls device_add() and sets
-psy->initialized =3D true before returning, so userspace (such as udev or
-UPower) can read capacity while probe is still storing axp20x_batt->batt
-and axp20x_batt->bat_info:
-
-CPU0                                CPU1
-axp20x_power_probe()
-  devm_power_supply_register()
-    device_add()
-    psy->initialized =3D true
-  axp20x_batt->batt =3D psy
-  ...
-  axp20x_batt->bat_info =3D info
-                                    sysfs read capacity
-                                      axp20x_battery_ocv_capacity()
-                                        info =3D axp20x_batt->bat_info
-                                        axp20x_battery_get_prop(
-                                          axp20x_batt->batt, ...)
-                                          <-- NULL deref if reordered
-
-Both pointers are written and read with plain accesses and no locking or
-release/acquire ordering.  Early readers before bat_info is stored get
-spurious -ENODATA, and on weakly-ordered architectures CPU1 can observe a
-non-NULL bat_info alongside uninitialized *info fields or a stale NULL
-axp20x_batt->batt, leading to a NULL pointer dereference in
-power_supply_get_drvdata().
-
-In addition, __power_supply_register() already parses and stores
-psy->battery_info before device_add() for POWER_SUPPLY_TYPE_BATTERY
-devices, so keeping bat_info duplicates that allocation.  Passing psy from
-axp20x_battery_get_prop() into axp20x_battery_ocv_capacity() and reading
-psy->battery_info avoids the probe race, the bat_info field, and the
-duplicate allocation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-axp192-v7-=
-0-0200fc77da53@gmail.com?part=3D7
+-- 
+Dmitry

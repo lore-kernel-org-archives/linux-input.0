@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796589914;
-	b=i+mqy0vaTuXODphHYEePmWVFyOHHldm4kFT/wQ7p8eD9yYGRIaIMpatQY5ptBeVTJiPW
-	 u2YqEleGubq6gJ1Ohk+p6bVN//QodQvwkMdpN3PU4V8JRx0hLIlVoOedmZYhnomZgQ0RA
-	 sMB5u4mLxPFapS+ZyE4MFE6c/zFxzBZWrBGDqi4XHmbqBCKLTbiurTQ+kG7yaWLw9FIxn
-	 dntaTJ++jkzkQH+DBPu++LknWylicmYDptlMHw3as/gRYbjeUxvAt7vgvV+XG34cICBbl
-	 cYJ6h0vQFYv80TPXBT+e7QwR0WVqdJMER3yheBeg1Q6r8AYb3h4Qbp8HzN4ObKeYQ1g==
+	t=1796592186;
+	b=3bmtzDkMnxq0gtqFjb7K4zeSpNgml0jmJvH1LrOCpKIRSM1nPSWKCcYidQp9ho8ouf5+
+	 jkXUkYIawhMMyN+gDwT2OxPjkfZGkGM22Tsoza7rtRg7Y1FZ1V/MH+JU3VkSfIMYutVjs
+	 lqmSNfwjf5/86Je2KL0nEdKcm7FhmXIes2t/EOgAMhfQkJYL2rZPdTOOR8r8bVI8vy9Vn
+	 uQkvbhYwFB5hd7vUkcWPZgl3qm79Y+vcCgZUKH8cK1ZLKbGCLYhw3sUJSPOvC49K4WKbA
+	 qtsMoIpFuZzj/RRTteNe7WphY//GNQxQjjMEcxdfF7bCm7fqMQsrxxYAsXu4cssh0Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796589914;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=LpjtCRabu+qqxzVTyTvzlxBdKsSycgyqjdyP+w0o7VY=;
-	b=zczYIyQy4Aw6s51k932LfInPiL+AcHCDz6HFaI5gpdB43oaNuTypSKQ4L7xksXFLx5Ia
-	 MW4HZjQeyIosKuKPslZvdOBrWOuA4a0HTzU+dX2Cm5rOHnk6RiwEI5Z7veclPE2x7ahXO
-	 UNZpkOqLupAmfhkO2lITMoJ1QKpF6B5J7Dg9aniKcDoKem1dO99JLvdnUSP2vG69q6fkT
-	 xDJOY6Un4CkY4fjI3SiJTR2PTwT0Z9pTZmoFdWL1yDnLWMbysr+0mrpJj1NzeTWZlvZ/r
-	 hUw5MRmpN7szT4nC6Q8cfMeo69/d8v1ArD0YhBRsZAu/VvZ2DB1hBzkeNaSE5mAPNfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592186;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0m5F+VLVrksQspQsVF3f7rx3PF+pj+rRYo5sO2DDJ2Y=;
+	b=10umriNcKFM+6YQbJRPOwOKdUrQhzhXFNUsgU1HBxxxLTuoCvYVb3b5wRDt0gMM/zdCa
+	 M8f1Td6/pN4n0o5qHd591RRA2SxbxLoUa2fpfupnLzk2mf3AkewlqvudXCWzqfBvfNKNT
+	 FmMBy4sklV4MV/Yv9TQ8/k+WBfgXMS0nrbiZqfzlm5kgXAewdjSq4BjNebaGbiYDcAJUV
+	 eEoddS+wBGxCRVNDZjJ/qdWYqUcQ7PLnfHDlVpL4rYQDSW9WtehKDRyNnM8Y6e6eD1Cvq
+	 sE5Fr0qGd5/jeKp75Pb1r5hYgvWfV8Yyen7+SwX6Tm2I+v7MmjNGoLIZhCmPIFRKNKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZZpXLY/K";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQrON7V4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C26B606A31F
-	for <linux-input@vger.kernel.org>; Sun,  6 Dec 2026 20:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FF9606A31F;
+	Sun,  6 Dec 2026 21:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZpXLY/K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BC0A1F0093B;
-	Sun,  6 Dec 2026 20:45:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQrON7V4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D22861F0092B;
+	Sun,  6 Dec 2026 21:23:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796589914;
-	bh=LpjtCRabu+qqxzVTyTvzlxBdKsSycgyqjdyP+w0o7VY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZZpXLY/KpYt6Xtw5CyRogQO4TYaQygp8SlGxvYQggGAgsxjHyquiPRElEAE9xMq+/
-	 U+kzXqlKjUj5aFwVQqJcWVJ5rFYNZftmtkdd9aaYiOcsJE7PfUcQGgiQXaaPtV+Kvy
-	 sTy2Pldwm00ut678ngsmbytNnh+j8veOC6sfMvfX6XAIgODIeg03ao+/bf8mN1Z4Do
-	 S2F0xC8pRKy6EZasSrBtCgv0u59hwP6M3ZQxL1sCicDBzATD0qA2A7+K1jg/TTzZTq
-	 n6NWAPdWTXjWceZUCxpbgJURJiXziGE8ad8lCAUIF9vcp6c8tOyTLTh1bpw8vephq+
-	 6KEUpX9eSaNwA==
-Message-ID: <sashiko-outbox-252848@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] HID: amd_sfh: Handle MP2 v2 companion sensor
- response overwrites
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "John Iliopoulos" <jxftw2424@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261206-hp-envy-15-eu0xxx-v1-2-1a989fda86e5@gmail.com>
-References: <20261206-hp-envy-15-eu0xxx-v1-0-1a989fda86e5@gmail.com>
- <20261206-hp-envy-15-eu0xxx-v1-2-1a989fda86e5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 20:45:13 +0000
+	s=k20260515; t=1796592186;
+	bh=0m5F+VLVrksQspQsVF3f7rx3PF+pj+rRYo5sO2DDJ2Y=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=OQrON7V4r2FJHAbWgVyIzj4wvmiJ7oA3YwTk4L19Hx5xZMNJCFa9A48+LGlaiSQ0s
+	 oAAYrikdl01iNg6pRMhRmFuIyuBORkZkSKke0t/YNiTh0zJuFrNbJghlK6kElbiDrZ
+	 R3gLw/NB6R/yDdXNjPhCvBso3dB+MhHGbFegXfN8qRCDSh8LRgibfjQMVr0SjMRtAG
+	 1JCZazkcFQNGpl/prCJolXJ422tfvfKLS6vCjSQilsXqCFWDO1Q+730bVNWMsOPEKe
+	 3pfmjoOEO+o8mVRaJectgUPp25947hfNXmWTDrb6BKolMyv7qncG4dZQIuqoJKRg6k
+	 5eKhJJ4xPGIsg==
+Date: Sun, 6 Dec 2026 21:23:00 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Shan Rizvi <shan@rizvi.nu>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Chia-Lin Kao <acelan.kao@canonical.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] HID: sensor-hub: Fix report 17 interval size on Chicony
+ 04f2:b872
+Message-ID: <20261206212300.2d7e0aa0@jic23-hlaptop>
+In-Reply-To: <20261203153842.565409-1-shan@rizvi.nu>
+References: <20261203153842.565409-1-shan@rizvi.nu>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,161 +62,137 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] HID: amd_sfh: spurious companion retry in
-  amd_sfh_wait_response_v2()
-- [Medium] HID: amd_sfh: amd_sfh_wait_response_v2() doubles timeout to
-  20s on retry
-- [Low] HID: amd_sfh: 50 us poll in amd_sfh_wait_response_v2() lacks
-  backoff
-- [Low] HID: amd_sfh: amd_sfh_resp_v2_is_companion() misses repeat
-  companion value
---
+On Thu,  3 Dec 2026 10:38:42 -0500
+Shan Rizvi <shan@rizvi.nu> wrote:
 
-commit 910e919bce59563c93deff5ae73fe722eae04ced
-Author: John Iliopoulos <jxftw2424@gmail.com>
+> On the Chicony HP 5MP Camera sensor hub (04f2:b872, bcdDevice 0x1020,
+> HP OmniBook X Flip 16 8EA2, BIOS F.07), probing the secondary proximity
+> sensor (feature report 17) via iio_info or iio-sensor-proxy stalls
+> runtime PM resume for hours.
 
-HID: amd_sfh: Handle MP2 v2 companion sensor response overwrites
+This is too much detail.
 
-This patch captures AMD_P2C_MSG(0) before issuing MP2 v2 start and stop
-commands, reduces the response poll interval to 50 us, and retries
-AMD_C2P_MSG0 once if a companion sensor response appears to overwrite the
-requested sensor's completion.
+All we really need is that it reports the wrong size and that the symptom
+of misaligned parsing is that we get a very wrong timing value leading
+to runtime PM stall for hours.
 
-> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh=
--hid/amd_sfh_pcie.c
-> index f70669bb403ed..a2ddd1b5b1e5c 100644
-> --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-> @@ -44,16 +44,64 @@ static bool intr_disable =3D true;
->  module_param_named(intr_disable, intr_disable, bool, 0444);
->  MODULE_PARM_DESC(intr_disable, "override the interrupt disable sensor bi=
-t");
-> =20
-> +#define AMD_SFH_POLL_INTERVAL_US	50
-> +#define AMD_SFH_COMPANION_WAIT_US	50000
-> +#define AMD_SFH_RESP_TIMEOUT_US		10000000
+> 
+> All byte offsets below include the leading report ID at byte 0. Report
+> 17 declares Report Interval (usage 0x030e) and Minimum Report Interval
+> (usage 0x0304) as 32-bit fields for a 122-byte report. On the wire,
+> GET_REPORT returns 120 bytes: a 16-bit Report Interval at bytes 6..7
+> followed immediately by the 32-bit Minimum Report Interval (100 ms) at
+> bytes 8..11 and the remaining fields, shifting every subsequent field
+> left by two bytes (including Friendly Name and Persistent Unique ID):
+> 
+>   parsed at declared offsets (bytes 26..57): "P AI SENSOR"
+>   actual wire layout         (bytes 24..55): "HP AI SENSOR"
+> 
+> Because hid-sensor-hub parses Report Interval as 32 bits, the default
+> wire bytes (d0 07 64 00) decode as 6,555,600 ms instead of 2000 ms,
+> causing in_proximity0_sampling_frequency to read 0.000100 and stalling
+> hid-sensor-trigger's runtime PM resume in
+> msleep_interruptible(poll_value * 2) for ~3.64 hours. On the write path,
+> hid-sensor-hub likewise constructs a 122-byte SET_REPORT with every
+> field after Report Interval shifted right by two bytes. Because this
+> device exposes working ALS (report 10) and primary proximity (report 1)
+> sensors, adding 04f2:b872 to hid_ignore_list would regress working
+> sensors.
+> 
+> Fix report 17's Report Size (32 -> 16) and Logical Maximum
+> (0x7fffffff -> 0x0000ffff) in-place in sensor_hub_report_fixup(),
+> matching the 1846-byte descriptor and the 18-byte item sequence at
+> offset 1553.
+> 
+> Tested on kernel 7.2.15 with stock hid-sensor-trigger:
+> in_proximity0_sampling_frequency reads 0.500000 and round-trips across
+> 10, 1, and 0.5 Hz; raw HIDIOCGFEATURE dumps confirm SET_REPORT updates
+> bytes 6..7 without altering trailing fields; warm reads of
+> in_proximity0_raw return a live value (~212 ms) without stalling
+> runtime PM resume. After runtime autosuspend, a raw read can still hit
+> the pre-existing 5 s completion timeout in
+> sensor_hub_input_attr_get_raw_value() (returning 0), which is a
+> separate issue not addressed by this patch. Primary proximity and ALS
+> continue working.
 
-[Severity: Low]
-Does polling uniformly at 50 us across the full 10-second timeout generate
-excessive hrtimer wakeups and MMIO traffic?
+Move this bit under the ---  Testing stuff doesn't need to be in the
+commit log unless the situation is very unusual and so changed how the
+patch was written.  It is useful for review discussion though.
 
-readl_poll_timeout() sleeps with usleep_range((sleep_us >> 2) + 1, sleep_us=
-),
-which for 50 us produces 20,000 to ~77,000 wakeups and BAR2 reads per secon=
-d,
-preventing deep CPU C-states when a sensor takes seconds to respond or times
-out.  Fast 50 us polling could be limited to a short initial window before
-backing off to 500 us or coarser.
 
-[ ... ]
-
-> +static bool amd_sfh_resp_v2_is_companion(union cmd_response resp, u32 pr=
-ev,
-> +					 u8 sid, u32 sensor_sts)
-> +{
-> +	return resp.resp !=3D prev &&
-> +	       resp.response_v2.response =3D=3D sensor_sts &&
-> +	       resp.response_v2.status =3D=3D 0 &&
-> +	       sid !=3D 0xff && resp.response_v2.sensor_id !=3D sid;
-> +}
-
-[Severity: Low]
-Can requiring resp.resp !=3D prev miss a fresh companion overwrite when
-AMD_P2C_MSG(0) already holds the identical companion response from an earli=
-er
-attempt?
-
-For example, in an op_idx-only (or op_idx plus HPD_IDX) configuration, if
-amd_sfh_resume() times out after a companion overwrite, sensor_sts stays
-SENSOR_DISABLED and the next amd_sfh_suspend() skips stop().  The following
-amd_sfh_resume() then captures that stale companion value in prev_p2c0,
-bypassing companion detection and spinning for the full 10-second timeout.
-
+> 
+> Link: https://lore.kernel.org/r/179591783777.39.15448655394533903125@rizvi.nu
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shan Rizvi <shan@rizvi.nu>
+> ---
+> Notes:
+> - Based on hid.git for-next; runtime-tested on 7.2.15 against stock
+>   hid-sensor-trigger.
+> - In the linked thread, Srinivas noted he plans to send a generic
+>   hid-sensor-trigger poll-interval clamp. Even with trigger-side
+>   clamping, report 17 still needs this descriptor fixup so GET_REPORT
+>   and SET_REPORT field offsets align.
+> - Kept in-kernel in sensor_hub_report_fixup() rather than HID-BPF
+>   because probing this sensor can stall runtime PM resume for hours on
+>   systems without udev-hid-bpf installed.
+>  drivers/hid/hid-ids.h        |  1 +
+>  drivers/hid/hid-sensor-hub.c | 28 ++++++++++++++++++++++++++++
+>  2 files changed, 29 insertions(+)
+> 
+> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+> index f841667..a6d84a7 100644
+> --- a/drivers/hid/hid-ids.h
+> +++ b/drivers/hid/hid-ids.h
+> @@ -349,6 +349,7 @@
+>  #define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA	0xb824
+>  #define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA2	0xb82c
+>  #define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA3	0xb882
+> +#define USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA4	0xb872
+>  
+>  #define USB_VENDOR_ID_CHUNGHWAT		0x2247
+>  #define USB_DEVICE_ID_CHUNGHWAT_MULTITOUCH	0x0001
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+> index 2a7f247..8fdee5a 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -674,6 +674,34 @@ static const __u8 *sensor_hub_report_fixup(struct hid_device *hdev, __u8 *rdesc,
+>  		rdesc[917] = rdesc[938] = rdesc[959] = 0xff;
+>  	}
+>  
+> +	/*
+> +	 * Chicony HP 5MP Camera (04f2:b872) declares report 17's Report
+> +	 * Interval (usage 0x030e) as 32-bit, but firmware sends and expects
+> +	 * 16 bits (119-byte feature payload instead of 121). Fix Report Size
+> +	 * and Logical Maximum so report 17 matches the wire layout.
+> +	 */
+> +	if (hdev->vendor == USB_VENDOR_ID_CHICONY &&
+> +	    hdev->product == USB_DEVICE_ID_CHICONY_HP_5MP_CAMERA4 &&
+> +	    *rsize == 1846) {
+> +		static const __u8 report17_interval[] = {
+> +			0x0a, 0x0e, 0x03,             /* Usage (Report Interval) */
+> +			0x15, 0x00,                   /* Logical Minimum (0) */
+> +			0x27, 0xff, 0xff, 0xff, 0x7f, /* Logical Maximum (0x7fffffff) */
+> +			0x75, 0x20,                   /* Report Size (32) */
+> +			0x95, 0x01,                   /* Report Count (1) */
+> +			0x55, 0x00,                   /* Unit Exponent (0) */
+> +			0xb1, 0x02,                   /* Feature (Data,Var,Abs) */
+> +		};
 > +
->  static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32=
- sensor_sts)
->  {
->  	union cmd_response cmd_resp;
-> +	u32 prev_p2c0 =3D mp2->prev_p2c0;
-> +	bool retried =3D false;
+> +		if (!memcmp(&rdesc[1553], report17_interval,
+> +			    sizeof(report17_interval))) {
+> +			hid_info(hdev, "fixing up Chicony HP 5MP Camera report 17 interval size\n");
+> +			rdesc[1561] = 0x00;
+> +			rdesc[1562] = 0x00;
+> +			rdesc[1564] = 0x10;
+> +		}
+> +	}
 > +
-> +	for (;;) {
-> +		if (!readl_poll_timeout(mp2->mmio + AMD_P2C_MSG(0), cmd_resp.resp,
-> +					amd_sfh_resp_v2_matches(cmd_resp, sid, sensor_sts) ||
-> +					(!retried &&
-> +					 amd_sfh_resp_v2_is_companion(cmd_resp, prev_p2c0,
-> +								      sid, sensor_sts)),
-> +					AMD_SFH_POLL_INTERVAL_US, AMD_SFH_RESP_TIMEOUT_US)) {
+>  	return rdesc;
+>  }
+>  
+> base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
 
-[Severity: Medium]
-Does the retry iteration double the worst-case wait from 10 seconds to up to
-20.05 seconds?
-
-Passing the full AMD_SFH_RESP_TIMEOUT_US on every iteration means a late
-companion response followed by a failing or re-overwritten retry stalls for=
- a
-second full 10-second timeout during probe, suspend, resume, or removal.
-Tracking a single deadline across iterations and passing the remaining time
-would keep the 10-second bound.
-
-> +			if (amd_sfh_resp_v2_matches(cmd_resp, sid, sensor_sts))
-> +				return cmd_resp.response_v2.response;
-> +
-> +			/*
-> +			 * MP2 firmware may emit a response for an internal companion
-> +			 * sensor just before or after the requested sensor, overwriting
-> +			 * P2C_MSG0. Wait briefly in case the requested response is still
-> +			 * arriving, otherwise re-trigger the command once.
-> +			 */
-> +			if (!readl_poll_timeout(mp2->mmio + AMD_P2C_MSG(0), cmd_resp.resp,
-> +						amd_sfh_resp_v2_matches(cmd_resp, sid, sensor_sts),
-> +						AMD_SFH_POLL_INTERVAL_US,
-> +						AMD_SFH_COMPANION_WAIT_US))
-> +				return cmd_resp.response_v2.response;
-> +
-> +			dev_dbg(&mp2->pdev->dev,
-> +				"sid 0x%x response overwritten by 0x%08x, retrying\n",
-> +				sid, cmd_resp.resp);
-> +			writel(readl(mp2->mmio + AMD_C2P_MSG0), mp2->mmio + AMD_C2P_MSG0);
-> +			retried =3D true;
-> +			continue;
-
-[Severity: Medium]
-Can a trailing companion response from the preceding sensor trigger a
-mid-flight retry of AMD_C2P_MSG0 and consume the single retry allowance for
-the next sensor?
-
-Callers such as amd_sfh_resume() issue consecutive start() commands back to
-back with no delay (for instance, gyro_idx followed by op_idx):
-
-Host                              MP2 firmware
-start(gyro_idx)
-wait_response(gyro_idx)
-                                  P2C_MSG0 =3D gyro_idx enabled
-returns SENSOR_ENABLED
-start(op_idx)
-  prev_p2c0 =3D gyro_idx enabled
-  C2P_MSG0 =3D enable op_idx
-                                  P2C_MSG0 =3D 0x15 enabled (gyro companion)
-wait_response(op_idx)
-  is_companion() =3D=3D true          <-- misattributed to op_idx
-  waits 50 ms (op_idx still busy)
-  re-writes C2P_MSG0, retried=3D1   <-- mid-flight retry, consumes retry sl=
-ot
-
-If op_idx takes more than 50 ms to initialize, its single retry is spent on
-gyro_idx's trailing companion.  When op_idx's own companion later overwrites
-P2C_MSG0, recovery is disabled and op_idx times out after 10 seconds as
-SENSOR_DISABLED.
-
-Also, if MP2 writes a non-zero error status for the requested sensor during
-the 50 ms wait, amd_sfh_resp_v2_matches() ignores status !=3D 0 and trigger=
-s an
-unnecessary retry.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-hp-envy-15=
--eu0xxx-v1-0-1a989fda86e5@gmail.com?part=3D2

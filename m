@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614799;
-	b=qEVo3PIiemHgNMdIxObE633LDdMIK1/ZlEJRGCDGk4pYNCbq1nNFKovUHmyaWKW54VyP
-	 FrP5TBx0wgVKa4uMHu2XjXNMr46RaD2Bg6NAVNGE1fhbRpoSWBy1NCNwYwOwb4d/N02DG
-	 QHXGRxEPmBxXor8K4KeU+kvfhCgfRs7x38Y6uwvUVpMhub42wvi4dCrpUUwugMEuRt+UW
-	 KNaCZZrbKj7la37344zvdLOb0BW41zpBr528exkd7W1L70Klu+zvt6YtOoCZAewi9nvLo
-	 0xApXHqEKgPdV4GfSz+meY8F8fWTgIOgb8W4SWFb/i3lfPK1YEUry9hrqR2IHZNujfQ==
+	t=1796614884;
+	b=yEhwah94okXNYIpICB57qVTiETlZ0Egtp951lEVOLt+FAYMZEjhcISokKsMCLO+9Ex9P
+	 9Xp6+d528746uG0CHFqYdJgiuGb++xQ69bRXiztqFx/noDvpH4bA54mkSu1pLjtdXxVYk
+	 9DAHRZOZO/z3iQoKuQjkGCPwPczFM5dQjVXlycwRXVQAvc7wsacLfFH5TdhhjEmb92o4i
+	 Px+JHd8VDEepADrscdKdAoLmSbfrLI3Y6HgdE1nS/Aon3d80u5AlXR3op68P1V9z9kOuI
+	 kHxomu088XU55JbaOotgZo8VrKH2grlt2wMRC/FZ/cU3XtaGAGIJNXTYk65wRsO2nMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614884;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NMaCbBrj5vRJNodZwX/ZIseGICh7NaEtshCc7KxMqFI=;
-	b=LkwPblq/r29NTo6HJoQu5EQi/LuZhDqEZ0c6qqZokvNLsBdYM6XpvV1a0R053Fpe4UYZ
-	 3CxudGxi4FjVnql9wMLIFz4rNQLkBgMdWCbI/2K/rCsaUdO40AcSbRLojmfJF/C3IIBqG
-	 wQnT4bTMqKC4uctpUDqNkt9N5iIbnC3XJmb6OvYKBQg28DP0/4LMh4CEsiS5Vzs8OTyKo
-	 2orPQu5VnJB3ZP2SS68oNJVenn0PVz4KEClOYAA6294NYvS7KGVm6pl5JN4x8zPK1T8sz
-	 vNj+geockZ/yGG7ZADWOzkBQ6MDczGgWvsu+Nnehc9s2OOsN3unSKlnjpSBQix7SYRw==
+	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
+	b=UR05P50qeSjt2oPAyPJDibhFndKp6vx4evAYHNVbaMRpjC60Z0RPG+hIDmPWXXC+V3yg
+	 9OeS3sKvZB9TRpggxMndfj/PXEGbNzKneahDV//Qj2qTVCOT2OicxGsajUX6MxR8rnsc5
+	 t5nG0oqU1LQ0tD9pRTR/g2Qo3OY31zC0JNv3la8nVCcM+DwAGDQIhN48E769IiIzcfsuA
+	 Fj4IBrOpPo//OGIc5VBETk06dY/zJ7FTFHnxxcI9vhQJzqyzzmb1QWTGor0P3oIcovrmD
+	 tJV5P8XSFO0pdB2bxtgJe/BzHobds+NeDvFY+/cZ3TFXHMAt1/C+PTKFOZPWNH3KsAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LN40Ct/l";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B94606A332;
-	Mon,  7 Dec 2026 03:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE96606A31D;
+	Mon,  7 Dec 2026 03:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN40Ct/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15B131F00936;
-	Mon,  7 Dec 2026 03:39:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8191E1F00936;
+	Mon,  7 Dec 2026 03:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614799;
-	bh=NMaCbBrj5vRJNodZwX/ZIseGICh7NaEtshCc7KxMqFI=;
+	s=k20260515; t=1796614884;
+	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LN40Ct/lQMBXpEt6ypFA4Sv3wT7S14r8jhYNPqJzm+eBa8XmTCVnn5+LFJitjiqWx
-	 C4qmd9zAeVvpTszhUAeohUB611AWEk+SHRm7AtN2Rxo/T1DebYRGSaKA60HbWsL+BV
-	 NeLWgJ1GL8rZx4utPg5Vpzm35XA8mGJTnd6vAfNb4vQ8QXvTelquFHRbxZcMFVwgJS
-	 E9pMTNoTjo7kbdmQ+Ak1xo9Pnms3Uxzd8bSL4IEh2+thyko2KMIyTJRIjoDnNp8RCV
-	 OlIMYw5+sraLUoD1764WA05AV40jF/iCLEeOlsWT8rt4p38nzg08yqPntMnbaUZdPV
-	 3DPcE4o/hqUFQ==
-Date: Mon, 7 Dec 2026 04:39:54 +0100
+	b=ZA5dfy2jJy5YskQdkHZP3hejpNmiMmTwdL8QKVtLW56cMz7JYHg27qaNkBki06pNI
+	 4ZD2Kd0FHicVbh/t0dcAsTfbkmTjDZMe4Fy7E3TXgXuQhiUMskoNUZkNCkqkLuvs3F
+	 0pAxmB84/Vzh95QGqurqSivwMUlnSc7yIq6IkU/tFw9nu9HkiII1CDDTnBQwxgY53g
+	 6v6dicoRnZhIVy6n1da/w/6CsKeDoqZ5/cmkGwu+U5bCVNgge3JMzZ59Y7SmsZUrsr
+	 GCKVX4o8Dg4eKlL8HJTyZQKs8UKe/ChQ1uuVpOSikyzrVSdaanEBtDeEjMs5HFTuIm
+	 jgc5zK5KQQU8Q==
+Date: Mon, 7 Dec 2026 04:41:20 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: David Heidelberg <david@ixit.cz>
 Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
@@ -52,11 +52,11 @@ Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org, 
 	Andrey Derkach <gabin278@gmail.com>, Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: Re: [PATCH v9 01/10] dt-bindings: input: Add Qualcomm PMI8998 /
- PM660 haptics
-Message-ID: <20261207-berserk-quartz-yak-caf5fd@quoll>
+Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
+ PMI8998 haptics child node
+Message-ID: <20261207-proud-valiant-mamba-12ef61@quoll>
 References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-1-96f5d7ab4ee9@ixit.cz>
+ <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -68,71 +68,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-1-96f5d7ab4ee9@ixit.cz>
+In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
 
-On Mon, Dec 07, 2026 at 12:12:52AM +0100, David Heidelberg wrote:
-> +  qcom,drive-period-us:
-> +    description:
-> +      Drive period of each cycle (such as active brake cycles or waveform
-> +      buffer samples) for an ERM actuator.
-> +    default: 5715
-> +    minimum: 5
-> +    maximum: 20475
-> +    multipleOf: 5
-> +
-> +  qcom,vmax-microvolt:
-> +    description:
-> +      Maximum drive voltage of the actuator.
-> +    minimum: 116000
-> +    maximum: 3596000
-> +    multipleOf: 116000
-> +
-> +  qcom,lra-auto-res-mode:
-> +    description:
-> +      Detection mode of the auto resonance of the LRA.
-> +      See include/dt-bindings/input/qcom,haptics.h for the available modes.
+On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
+> The haptics child node currently validates only against the
+> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
+> which describes the older haptics module in PMI8998 with a different
+> register layout.
+> 
+> Signed-off-by: David Heidelberg <david@ixit.cz>
 
-What is exactly the benefit of all these defines? Why these cannot be
-strings?
+Probably the Same comment as before - this depends on the previous patch
+so your cover letter, or better this changelog, must clearly state that.
 
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    enum:
-> +      - 0  # QCOM_LRA_AUTO_RES_MODE_QWD
-> +      - 1  # QCOM_LRA_AUTO_RES_MODE_ZXD_EOP
+> ---
+>  Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+> index 7a889d8883835..3ed0e69e43ad2 100644
+> --- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+> +++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+> @@ -166,17 +166,19 @@ patternProperties:
+>        - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
+>  
+>    "gpio@[0-9a-f]+$":
+>      type: object
+>      $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
+>  
+>    "^haptics@[0-9a-f]+$":
+>      type: object
+> -    $ref: /schemas/input/qcom,spmi-haptics.yaml#
+> +    oneOf:
+> +      - $ref: /schemas/input/qcom,pmi8998-haptics.yaml#
+> +      - $ref: /schemas/input/qcom,spmi-haptics.yaml#
 
-This exactly should be a string... - qwd and zxd_eop
-
-Same in other places.
-
-> +
-> +  qcom,lra-res-cal-period:
-> +    description:
-> +      Number of LRA cycles used to calibrate the resonance frequency during
-
-period suggests 'us' unit, but you have cycles, so please name the
-property respectively, e.g. qcom,lra-res-cal-period-cycles
-
-
-> +      the auto resonance detection.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    enum: [4, 8, 16, 32, 64, 128, 256]
-> +
-> +  qcom,wave-shape:
-> +    description:
-> +      Shape of the waveform driven into the LRA actuator.
-> +      See include/dt-bindings/input/qcom,haptics.h for the available shapes.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    enum:
-> +      - 0  # QCOM_HAPTICS_WAVE_SHAPE_SINE
-> +      - 1  # QCOM_HAPTICS_WAVE_SHAPE_SQUARE
-> +
-> +  qcom,lra-high-z:
-> +    description:
-> +      High impedance option applied to the LRA while the auto resonance
-> +      detection runs. See include/dt-bindings/input/qcom,haptics.h for the
-> +      available options.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    enum: [0, 1, 2, 3]
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof

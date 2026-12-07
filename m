@@ -1,66 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796602832;
-	b=IIUewRYJZpBIshX6uKOmpzuNS91DNWQX/GVyQ3fBzwQ9KJWl/ZjD7R69Rj7fTPpTlO5s
-	 q6dSor3et05UX7igw+AbrMvIRAplKS1rpNZW2YJBarifwWT5xUtcFmrKKJ/IxwmEld44j
-	 yrzU8mujZwOpaZwMwtjMcto3qCNA/D6yw62pHBnelObWGGtS74FdUpi7mtMoGpjxnSfhJ
-	 JpqH3HDtVmJAm5763bQqdQ7Jh3zhLvp7HuIek7LmsQdaUabVQpLaciLPf0p0tRyGa73b3
-	 i2/klFubS2gKjG+bE9Js+W2VbhBgWxU5jVzDMi/F8/i4lCH3zC4AIYUuzoA9a0AI+wQ==
+	t=1796604239;
+	b=SCbFy/WYwmxhdcfh09ct35t0OOr43XtsebHhLSyl9kMKkdQkmoyj4KvG5Q59+fmDsrRy
+	 2LbRs4sNbQAYMxUtNDtq/jknIzrnicmxET3DxAwqUcKABY+OiCBtcnaWU8HmYcqRX7uNd
+	 Bko3nkcUFawnWxVbv6XTT3v9q6veGfpFWbQDAYClRQ4EVfMu8HqBTzLTCMwq41B8Gwfs+
+	 +v3KrmE2lL5xaQ/5yNLhlf2oeMVlwaIJpWyRz5Er1YHycQvEa7AdvQza/wVBbdLu4ZEmq
+	 Og8/9e5hfSDf1Lk1XTzC3AcRo+UNg8dt9qgRk/Rwmxvoy6kra8csLA+lPmCbd5ACQ3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796602832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796604239;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qxjlZkGAa/cfDI4M2wTVNtpVsxk8+OP4yXaS589QAuo=;
-	b=nOnYnOOrCrmmO977iCCeeD9frCZr8id2WhYpWhVYL7Vdbo92i3B7AN7NWnlw/gTAkDmz
-	 rssrirUin7ZJfbrGJVptrXkcqNyQmXoDtrH/h3kMri+mSmlJiKQcEVuifvCA5xCRY/0gf
-	 17ysj2DqwkaKHY7466NcvMJQ2t2lulOghvoquQ0PlZlKc7qE5qJhoccuvUbC1FzRBrFK5
-	 wlrTcQiLmuIWoJx6c7/70uXXdrh2+CCR0o3h56ro19eMItdVha2kbPrp8GtXqP6fJdR3l
-	 3FRvvE9qiqDCwpHXPGTL4eRYCSSt/gVCpWtspqubzNXK5th1QER9BDbRdOrpTB+b4nQ==
+	bh=oaxKZpxSvW9BAmh/9CIm5EBGCnsl/m9jg52GRmMDNEM=;
+	b=su+KggubRq85kfM2ABG9YN/kk6BRqJqwPL/qn/c95c0Tqva39N1VtrssPkEzX2SFhuCm
+	 HuT7Nvhq83X0Tx0Cvna9FjslwN8lH6lBouNlpF1ISE2BIcptCyaVI05IrM0qij5St/rqo
+	 gVEvHhKW3UlaN5MdqGucx8XlQd0tgS94oOKyG94vZEltRuVdO6iwqGlIJ3EWdmGGCG5/X
+	 tqcvYm/LY8s0I87b4KRDEWI/okuMplLbwZwCV/0VqrEiDapUNqL16VEm3EuL/ia8XDIOR
+	 w9iBL3u89pLy7BLhp5qrtTimMMNJtYTX0yD1lIYLMsDcnH3a7wAAixu5RBRRtg1W/9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gou5xnVv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNKblmNj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BDC606A31F;
-	Mon,  7 Dec 2026 00:20:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB5C606A322;
+	Mon,  7 Dec 2026 00:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gou5xnVv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055D91F00936;
-	Mon,  7 Dec 2026 00:20:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNKblmNj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56A5C1F00A07;
+	Mon,  7 Dec 2026 00:43:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796602832;
-	bh=qxjlZkGAa/cfDI4M2wTVNtpVsxk8+OP4yXaS589QAuo=;
+	s=k20260515; t=1796604239;
+	bh=oaxKZpxSvW9BAmh/9CIm5EBGCnsl/m9jg52GRmMDNEM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Gou5xnVvZm/jqybD5+WaFpD2bREh52sOPRInfevgXJIHfc7G545BjM+5fFzcZSkDp
-	 5v5roGT8EggM95w5fR0yHsRKR0WQyzhbk8GRlQZMtbyyjy1W3mb8CQNo1eDYbGz04q
-	 k1NQvXvAb7rLxLlXt6sqxDtzmomJdIm9Z9mWECfNivmqFvDRQiehPRHw+3sG85cIPs
-	 99NtFkfutgWpHYF5tewsFoJJv948uIIVlITE52OHEQ0THCXekEUb1bRGt5XWrUAMM0
-	 0suHmkfd8QGOdpIzNWICGkeSb8Z3muld2nD1tolw+PVrnH1V91RhbGlfBnCsCfpBmV
-	 XgFzu5kMVPCvw==
-Date: Mon, 7 Dec 2026 00:20:24 +0000
+	b=ZNKblmNjj2W43D32QcFF5e72a0THu8hJJNJFsh2eihgBTjUoNs3T/lwpomapNxZHF
+	 FxW+X6o7IKyOzUTiiKkFULX4iskRHEEXUnZ+DaC6hP1YuY8CEP0KjiQ4IcnPiRjr2f
+	 zekbaetSZ5jDBrncYgqWc1QIdrEYiQ1+660aq20Wi5pDfvT79wmF0DCaJxHHOjIHTm
+	 RJkZ9vZXaflOsYRvLsaMIxl4pN8DhJEBMUreAOQvL2NDcwrbcPdWbmrvEIP+3GH14w
+	 WRyMpbGMTEu9yr+Vq6pxUThZQf708zhNqtx3nnLndAZmsRu2twK61DrfCzWe93ptTI
+	 AkQfJJz2RkusA==
+Date: Mon, 7 Dec 2026 00:43:53 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: =?UTF-8?B?TW9sbsOhciBNw6F0w6k=?= via B4 Relay
- <devnull+matemolnar88.gmail.com@kernel.org>
-Cc: matemolnar88@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Dmitry Torokhov
- <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-input@vger.kernel.org, mfd@lists.linux.dev, Aidan MacDonald
- <aidanmacdonald.0x0@gmail.com>, Alex Bee <knaerzche@gmail.com>
-Subject: Re: [PATCH v7 1/9] dt-bindings: iio: adc: axp209: Add AXP192
- compatible
-Message-ID: <20261207002024.7ddab4d4@jic23-hlaptop>
-In-Reply-To: <20261206-axp192-v7-1-0200fc77da53@gmail.com>
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com>
-	<20261206-axp192-v7-1-0200fc77da53@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>, Jiri Kosina
+ <jikos@kernel.org>, Srinivas Pandruvada
+ <srinivas.pandruvada@linux.intel.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-input@vger.kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/7] iio: magnetometer: hid-sensor-magn-3d: drop
+ redundant probe error messages
+Message-ID: <20261207004353.44a38b0f@jic23-hlaptop>
+In-Reply-To: <aw2vXdjLY4UGy-8P@ashevche-desk.local>
+References: <20261127-19-oct-hid-iio-unified-print-framework-v2-0-3f476fe1a940@gmail.com>
+	<20261127-19-oct-hid-iio-unified-print-framework-v2-3-3f476fe1a940@gmail.com>
+	<awlkzVRCTNaA4-gJ@ashevche-desk.local>
+	<6D3C4DCD-559F-4552-ABAB-C37BCB84F6AD@gmail.com>
+	<aw2vXdjLY4UGy-8P@ashevche-desk.local>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -74,21 +71,61 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, 06 Dec 2026 04:08:53 +0100
-Moln=C3=A1r M=C3=A1t=C3=A9 via B4 Relay <devnull+matemolnar88.gmail.com@ker=
-nel.org> wrote:
+On Mon, 30 Nov 2026 19:16:13 +0200
+Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
 
-> From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+> On Mon, Nov 30, 2026 at 10:34:24PM +0530, Sanjay Chitroda wrote:
+> > On 27 November 2026 4:39:01=E2=80=AFpm IST, Andy Shevchenko <andriy.she=
+vchenko@intel.com> wrote: =20
+> > >On Fri, Nov 27, 2026 at 04:03:58PM +0530, Sanjay Chitroda via B4 Relay=
+ wrote: =20
 >=20
-> The AXP192 is identical to the AXP20x, except for two additional
-> GPIO ADC channels.
+> ...
 >=20
-> Acked-by: Rob Herring <robh@kernel.org>
-> Reviewed-by: Chen-Yu Tsai <wens@csie.org>
-> Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-> Signed-off-by: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
-Applied this one as independent of the rest.
+> > >> -	if (attr_count <=3D 0) {
+> > >> -		dev_err(&pdev->dev,
+> > >> -			"failed to find any supported usage attributes in report\n");
+> > >> +	if (attr_count <=3D 0)
+> > >>  		return  -EINVAL;
+> > >> -	} =20
+> > >
+> > >What is the meaning of attr_count < 0 value? Does it hold the error co=
+de already?
+> > > =20
+> >=20
+> > attr_count is not the error code. it's incremented for each supported
+> > magnetic channel usage found in the HID report. =20
+>=20
+> What is the negative meaning?
+>=20
+> ...
+>=20
+> > >> static int magn_3d_parse_report(struct platform_device *pdev, =20
+> > > =20
+> > >> -	if (*chan_count <=3D 0) {
+> > >> -		dev_err(&pdev->dev,
+> > >> -			"failed to find any magnetic channels setup\n");
+> > >> +	if (*chan_count <=3D 0)
+> > >>  		return -EINVAL;
+> > >> -	} =20
+> > >
+> > >Same question here. =20
+> >=20
+> > *chan_count is the number of IIO channels successfully configured from =
+the
+> > discovered HID attributes. =20
+>=20
+> It doesn't answer the question.
+>=20
+Hi Sanjay,
+
+Just a reminder that this patch hasn't been applied given these outstanding
+questions from Andy.
+
+No rush, but I'm now going to assume a v3 of this one and mark it as such
+in patchwork.
 
 Thanks,
 
 Jonathan
+

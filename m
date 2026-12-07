@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628230;
-	b=atWJ9UWfPbELJ5cQWmdVHveu8502G3b8NPZ/pzKS09qk5pyYrf9Y0onNIbUR7tD2FHJf
-	 xieqMwZ4p341MsZKy/8tTWodmChQID399oTUdhMQMgxFqZFAExu44KjuYKvXKLtXczYXn
-	 MhFUqSWXGSm60JxS64D5pvJ3aiuR4OWgayvJezMOfBpeV5XL3XOyihmaUSjhi6K0gMiDM
-	 ex9rAfBw+0x5j6wavZQOuKZ0UaezAM4Sqnc4tJp314VdNLraNehOEKbrrHLRdYUKk4oea
-	 EXw3ihso7XZFvhYjk4BXh/lqIbJ5LLLNMJTMTN/caYxM2W1HDNf5rcZbBeg1PYuOb7Q==
+	t=1796628347;
+	b=2nnAtZCgVl4xHLE1fCUoP5qyrxkmmHdP+x69+cWaeNJzmsEqTC4NHfC/4NyfqMEVBaML
+	 Z6PBIIBfToDK9OlVMPowrX/jL91dycx3qZfSxDAMbWjzy7a0qnk4nLKRQtoK2dnIcWN5H
+	 NeCPhEK3xwboG7EoEoN1lLuQ0ugn59hPA44qu57FQXjdk3yMyF2d676knHQNHG5gH+qWy
+	 A6yYMOP+zNu1TgUf6WBBpKdns9yq7GbC5akj3hpFsqELld430hJe4vvCiovJWwGeqcPR/
+	 FDiE1JywVP1HYZmmipL6FxjJ1shu4IFite8HunD7nSuMNyRyB4ECxQYORPAnoRP2uxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628230;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MecSaNS2HU/cJZRNhb9f1zK2jjcmSuqHfeUQrWHldzc=;
-	b=BIcoCj/velUZRjfzecRWPlwypBA5v3sE2hdtIEn6KD/mRzo8SLMUfIHWzVBspoYWaZOj
-	 5KeM1efbZdkGDzmtv4OkrHiGJQj5e9+1s009RvbCawovMW41nO9FkPh+sZqQBqziv5JbJ
-	 4zN1JtW0HD0f9WC3+pS3s9fDxyLV6kYNpY7eLROeUp2khtpV6axbiE9UpWkeEMh40b1ds
-	 XiFXUe0Cu4fwdFtsk38UroYfnAs9yP4AijYtgMB8aVhuTN9qCDEzdShINOxQC6wndRXoG
-	 qO7LkJ6erRDHeN4axS990ch20amk4lnrIjOTJ4Cone7JStdqjZwBRBULloIjoBdE32A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628347;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kMjc+cH4dEbgDsHtknpHtTHBtjYloGammAhV4tS4YB0=;
+	b=wmKmdeLHZdBhyAlOP8f88rXCqOyRYuhe7pQFFfr8CXTrbo/YWL47V21F74x6RNLYIX3+
+	 Q5AqiaYf3ixp54O+vufDSiFUR9BznVCmbtuMnxT+erHewopWaYm1Ycy3k6Lys3bYr0OoN
+	 cFH9JiYL908rPZrwZLY2eKDZUaLn8f+OxQ4l+j8kUOScpZzVznzC7T8eYVlYK/tblEZwd
+	 HeXXXc6iSew6PR3kCAZc1y8dtAstClbTWMXXaXOYiRWMcJcyZmLTbXMJlcZQW4nDj8lwi
+	 nrWfyqngNi4ptDbjTgK4pObsiAk4nq7SdDFiV0fjPaRAzwpFElPKNurCyzZwN5LOK1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bFwIos/+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kiU94dix;
+	arc=none smtp.remote-ip=95.215.58.96
+Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718BB606A31D
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 07:23:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951E9606A324
+	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 07:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 951E9606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFwIos/+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38DF1F0093B;
-	Mon,  7 Dec 2026 07:23:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796628230;
-	bh=MecSaNS2HU/cJZRNhb9f1zK2jjcmSuqHfeUQrWHldzc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bFwIos/+eu2lxy/qsLFXw+BAw4qynrac9sA8U84i4DbKtu4WYfODG1KGIucvUnrNH
-	 7sHScdI77W34nJ1ZVSwRUj49mx7RZzJIQa5a4QOZm3mYfehRaZuiRBPBFIzo2FkP2U
-	 S5iRofu2OLU5i2aTcJuFcwRDEOEINUxPu/oTqy0rOWwWTPBNsiq/YUORKCproKgNnc
-	 JyV8Tc+4sr7Vm9nOU5N+XrIUC4ShMVuCz3Tb45knlboT0fpMh0NccXwt3csUPiAIen
-	 XNzQgUY2jNVxDHdDFI2vJPCG2vtUdUsQpWDeDe7zjZtTgpltRQnbqV34ADTDIN3YUE
-	 +CPHP5y3Zq5Kg==
-Message-ID: <sashiko-outbox-253484@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: atkbd - skip deactivate for HONOR XWC-P's
- internal keyboard
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cryolitia PukNgae" <cryolitia.pukngae@linux.dev>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261207-honor-v1-1-bec5533ede5d@linux.dev>
-References: <20261207-honor-v1-1-bec5533ede5d@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 07:23:49 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kiU94dix
+X-Envelope-To: linux-input@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=IrnH6idgRfgje4i2qPCssiEqe9WdKMG9HkH0XPGu0YY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796628344; v=1; x=1797233144;
+ b=kiU94dixdI95dqi7dPF2EwK3vXm264NJwY1eZnOBk/8oaN6AupMk1vWT5+0x4sRrwq6IFvv2
+ vu7VzM21Xchc4VoHZ8ozhuRqNcNjYbVSoThWvQCvBo/XKS/S/6Cd9fBD7+U6FETzqLZhoUNXle0
+ KIV6ENgXvDl/kGw1GZQxiHsw=
+X-Envelope-To: linux-input@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 96604a377fa94ab3;
+	Mon, 07 Dec 2026 07:25:44 +0000
+X-Mizu-Trace-ID: 96604a377fa94ab3
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9c0df715-83a6-4d34-9815-28b4ea92ef66@linux.dev>
+Date: Mon, 7 Dec 2026 15:25:26 +0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,45 +57,58 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Input: atkbd - skip deactivate for HONOR XWC-P's internal
+ keyboard
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+References: <20261207-honor-v1-1-bec5533ede5d@linux.dev>
+ <sashiko-outbox-253484@kernel.org>
+Content-Language: en-US
+From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+In-Reply-To: <sashiko-outbox-253484@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] Input: atkbd: commit message and comment disagree on HONOR XWC-P
-  model name
---
 
-commit b22929336e19146d3f2a722676539240f5000161
-Author: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 
-Input: atkbd - skip deactivate for HONOR XWC-P's internal keyboard
+在 2026/12/7 15:23, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] Input: atkbd: commit message and comment disagree on HONOR XWC-P
+>   model name
+> --
+> 
+> commit b22929336e19146d3f2a722676539240f5000161
+> Author: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+> 
+> Input: atkbd - skip deactivate for HONOR XWC-P's internal keyboard
+> 
+> This commit adds a DMI quirk entry to skip atkbd_deactivate() on the
+> HONOR XWC-P laptop.
+> 
+>> diff --git a/drivers/input/keyboard/atkbd.c b/drivers/input/keyboard/atkbd.c
+>> index 019cfa8553f91..9e77abcf6031b 100644
+>> --- a/drivers/input/keyboard/atkbd.c
+>> +++ b/drivers/input/keyboard/atkbd.c
+>> @@ -1919,6 +1919,14 @@ static const struct dmi_system_id atkbd_dmi_quirk_table[] __initconst = {
+>>  		},
+>>  		.callback = atkbd_deactivate_fixup,
+>>  	},
+>> +	{
+>> +		/* HONOR MagicBook Pro 16 2026 */
+>> +		.matches = {
+>> +			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
+>> +			DMI_MATCH(DMI_PRODUCT_NAME, "XWC-P"),
+>> +		},
+>> +		.callback = atkbd_deactivate_fixup,
+>> +	},
+> 
+> [Severity: Low]
+> The commit message refers to HONOR XWC-P as "HONOR MagicBook 16 2026",
+> while this comment labels it "HONOR MagicBook Pro 16 2026".  Should the
+> commit message and comment be aligned to the accurate model name?
+> 
 
-This commit adds a DMI quirk entry to skip atkbd_deactivate() on the
-HONOR XWC-P laptop.
-
-> diff --git a/drivers/input/keyboard/atkbd.c b/drivers/input/keyboard/atkb=
-d.c
-> index 019cfa8553f91..9e77abcf6031b 100644
-> --- a/drivers/input/keyboard/atkbd.c
-> +++ b/drivers/input/keyboard/atkbd.c
-> @@ -1919,6 +1919,14 @@ static const struct dmi_system_id atkbd_dmi_quirk_=
-table[] __initconst =3D {
->  		},
->  		.callback =3D atkbd_deactivate_fixup,
->  	},
-> +	{
-> +		/* HONOR MagicBook Pro 16 2026 */
-> +		.matches =3D {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "XWC-P"),
-> +		},
-> +		.callback =3D atkbd_deactivate_fixup,
-> +	},
-
-[Severity: Low]
-The commit message refers to HONOR XWC-P as "HONOR MagicBook 16 2026",
-while this comment labels it "HONOR MagicBook Pro 16 2026".  Should the
-commit message and comment be aligned to the accurate model name?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-honor-v1-1=
--bec5533ede5d@linux.dev?part=3D1
+Apologies for this oversight; I will send v2.

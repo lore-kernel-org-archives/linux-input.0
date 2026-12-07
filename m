@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646805;
-	b=rhz+rW6p3AZ5PPQ9Xp6TZcJ0/bv49A6Y2yuex/l4HZlhvBewa2aSejaLmPH3KedXk9WL
-	 FuvhU+ZTsMYeBID8+S34fMuMYy1VeervSt4hxak7rL1bNtimiSFjTZaP7yg/20LurHL9z
-	 l9U11WxkQDyigt7yqnTUSGnlk1WgEYJtRiDQQNDtRNQ3SIbTpDtP/+OOaYYgu47pJ2kCQ
-	 DaW65KLFEO98lb3BY9nQcgpz/eEWgHIqevC8aXOnXkLOqUKqCgcjhwb2eu7o5+Axy8Ldd
-	 Ndw5Dr4XNw+H6ttY+4U1AYlnuAc2FkNN91LD7bdamoVak6GjHhoKbsoWL6H1ewtDBFw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646805;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=ubZXMZrZWVrpqHUoG6TDLGnjehttOALRO9ewMgfePiM=;
-	b=itAVewtosIuVPHkiUOMwS9ZiVUri0QwYnk86RdBg6qLaJawoT90Tth0Dmol/4aJ5re3L
-	 RxIsEmDaVe3uvHKDLhT3CeF2LNHqIfWmkdgiL8aTKHP6FlakCJyhs88yiZtz0UP4JK2ME
-	 RLLULYOq4Z2ypeF8dLGB+ivswNOV7K0UOajKqeEJxD8tPDUr1UgGdBkgTZljeR2Rzu20L
-	 KMG4ojAecFiCv6gy7LG1USO38rv/RdhjSYokfUvvuP+DuVRMHKvDze8a3IeUzhNZiMOef
-	 unSIOYOFuJ3qsME8g/4i73ipdo7E+vor4i5EF4ItavYYezNZg9BSm0voq+whYPuemzw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pgxx2Cc7;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796646904;
+	b=ptaiQLKljkqCZ3DraULgSzbKh5n9mtKOXHvPmaArfxguV5eMmWynhnCUpieMUubArkVM
+	 qR6REVJdu/yhsn6vdOMQ2oACyWTXTGP9YStUt820RjBkYohQ6DKmldEd3E/cVEPjkz7sp
+	 6g8aI31+R5EQ4t2KQrlZnKgFo+24hKUGtetbapXxqv0Mwp53p/kVIqwagBvdW6+FqShHW
+	 njblPJnb+Gj7rtOn5xRwxbtV8y1QH9DsHhe9X9kMtBVmNhROplUsw22i1uX9H5RQyY95E
+	 9mgKCsz0J7EoGQjpeL/2u7oCpPL+D+fFs1rgleXA6p7RRFFKp2tQ3y32FAp+mXSPGFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646904;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=349uNc2Gje5AYMWtPHcOek3Z3gTwvUm3m74nB+KCe3Y=;
+	b=moghUshuU8vyj+zB/zsezunWy8XzswLM0WCR4nmsvWc7el7VWS11ENQ1wm7cRwps6E+J
+	 02b9SbVx26MjTjSpGxaHWoN1Z/PUb6soSx9SQZ3a/gizeuBMKsJtLWAIwoRews06AGLt4
+	 jKUfhdzItAlw1uH0OeSCBTy93mqYkaDQKibsQ95CQsA9abwqbelu3s4txHNVfXLy9z46/
+	 dlItdYUyvVkn7nkIpQBlokoclD1htbQ39E+w795VPT1kRwmPsXNXaNYMtdH600ugB4P7w
+	 w33cJ1jr/raY7vchcps6MUs5EUp19ChGzwv6ho+2AHt0aThKtGhvlLZf8KNZuefevrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAUP6Nh+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F327F606A31D
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 12:33:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F327F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10587606A333;
+	Mon,  7 Dec 2026 12:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pgxx2Cc7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796646804; x=1828182804;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ubZXMZrZWVrpqHUoG6TDLGnjehttOALRO9ewMgfePiM=;
-  b=Pgxx2Cc7Wr/7OY1RecGtMUfYLZlCF6OKxL+cP9nFkXRy5oM+OXGjn2rK
-   GwZ9h8Mj6I9+O48Ly19ndfFLIwhzze6Mlyg8pDlf4WFP8vepnZ9Ni19gZ
-   dzYJtDHkYug17aFj6Ln0AvCmwXdMlxfsV+VAEnlH+zUWSFOFwttZw4SNK
-   1Le5jIYZYzE0kjcm5nLTGukzoWtqRWjtZMM2tECEvdwZxMzJTtRZ1jII8
-   me66dM7zhHRlvIUWBD1cgDNcqdLu6fEs0Ce5SfIkE7yBIJrVr5hqG+Uv3
-   7Uy6eKWEvdYqYB+aw9Hv/zeqtiZQT6j645n+Aac5i0BlMAx2rp4kigY8y
-   A==;
-X-CSE-ConnectionGUID: FqlJiHrARNuytI5GZ58Nlg==
-X-CSE-MsgGUID: zYBNStHJRlmKv2W9MhmHlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5537159"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5537159"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:33:24 -0800
-X-CSE-ConnectionGUID: +I8XFo+/RnGYmA2iCb3Ocg==
-X-CSE-MsgGUID: XGnaoOGaQ+aZPuGB/M3ZTQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15159862"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:33:22 -0800
-Date: Mon, 7 Dec 2026 14:33:20 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-Subject: Re: [PATCH v1 1/1] i2c-hid: acpi-prp0001: Fix the OF ID table
- handling and related
-Message-ID: <axankOfiTK2DSWoO@ashevche-desk.local>
-References: <20261207092912.3667738-1-andriy.shevchenko@linux.intel.com>
- <sashiko-outbox-253714@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAUP6Nh+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796646903;
+	b=UphGPtAAOd9Pc4uOHCLvf4Mve0B95kPWu8q5wLmrm5vm3/O08uvAX9dO+GQNK7Jxw25V
+	 hhNyWUGveieShSmfo3IoHpLQRLxXHL7OGa6dmOMeiZUCQtTHGJhEKyB4VtvA8Swx0zGfb
+	 CfUbhMBVtItBMyuYwqnzALKC/c+lomD4pjYWA6I2qQ+yUIpuRQnVbxUvxpeMFwwgXP8mr
+	 V5TFM4lQFPMcY2hxv9GEZR0bIQzcadHBxQlITjCNL2xc8GEm/UqnIdYf8bsQbWW7DXaw5
+	 1gfXCJZ2LVA2wvNDOtsCTe3ud+k4dZnPhR0Z4ekPugocEWJ/qDn2Q00jN7FoYWjl6EQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796646903;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=349uNc2Gje5AYMWtPHcOek3Z3gTwvUm3m74nB+KCe3Y=;
+	b=3Z604lV3TG1rOM+5yF0OoC4Hc0dFQofcQq082r3IMrGDRY+mGlCh8OV0WOvnH0KZ86e2
+	 jKsO36gfoVUB+eNe1umHl1fGw1CAvuyV0A4REISV+dI8XhYWSeHdOwWPMzrcbIDBgJmrg
+	 Ph+vTm8b9rklo1GNzFiSrveKWQuYp81qmb9VLDUcUZGnbjJyjxO96XVksC2/b8jiNJGCs
+	 Je+r4JTVgwYhPEUMnUiQbdrkCfLqnY+bidUAKUgGQXKDYt97WPXeB411HFFWOAQ5sx9t1
+	 J7RIXOif/rW1FlZLkvWJjoLA/4nRnTN1FZ4Z15iP2K3K5YIJeIe3RMDEwhTeUTV03kw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B5DA71F0093B;
+	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796646903;
+	bh=349uNc2Gje5AYMWtPHcOek3Z3gTwvUm3m74nB+KCe3Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RAUP6Nh+bXkN0dM4k/cmUNaWqAGLeu+yBd2SmGRYmRrtlr/KjcdWBaGOYv9WyRq0j
+	 R7HXLiPbP1rXJMcQuy0A5ebOZCilTkCyfPpObx+HxUwaskGDj7eydpGc58RescM4XQ
+	 GEkUXpMrKV6s4HdCpxaIj6X8kdCC5cTpAAVRGt8hWjGcxYJMZMG2hZtHvcCgwJ8z6l
+	 lVk33jnqv6C+Aovri4s2zBKfcX0AXEGBHGFPYxHvXSKGftw/ZlbV96k7hFlUyZXakP
+	 V4XdbYMj9B1bv0R3AizBVky4nPYUKLn4BAzgE86+ZbBrCxM1yRtXqxxgHkWai14gpa
+	 SLUkjKtTKglLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 42A9250CC3;
+	Mon,  7 Dec 2026 12:35:00 +0000 (UTC)
+From: Michael Reeves via B4 Relay <devnull+michael.reeves077.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 12:34:58 +0000
+Subject: [PATCH v6 2/8] dt-bindings: input: Add common HID properties
+ schema
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -79,55 +83,74 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-253714@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+ Benjamin Tissoires <bentiss@kernel.org>, 
+ Michael Reeves <michael.reeves077@gmail.com>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-input@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646898; l=1236;
+ i=michael.reeves077@gmail.com; s=20261107; h=from:subject:message-id;
+ bh=t7EN1ZkYNdmIydhLSTbmDbmk4Hyh/Oh8fykuEQ0DL4U=;
+ b=SnRyuTB3t6zBmJr/F/OkKdncQDfJTZAsnKPe6LXHOkD4RpjmTUSiHi3P6JKcmg1/zi3wPFUeB
+ 9rBeuCZ/ApuBA0PpnDm4CQQrxj+ffnj/hqa9+4w9OQkazIflDajNCLk
+X-Developer-Key: i=michael.reeves077@gmail.com; a=ed25519;
+ pk=ykwkLcuByJYb/cdLc2UuoYP03pIzwrscEZg30+4tJL8=
+X-Endpoint-Received: by B4 Relay for michael.reeves077@gmail.com/20261107
+ with auth_id=1442
+X-Original-From: Michael Reeves <michael.reeves077@gmail.com>
+Reply-To: michael.reeves077@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 09:39:37AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] i2c-hid: acpi-prp0001: missing Fixes trailer for fd7c67d05fb6
-> - [Low] i2c-hid: acpi-prp0001: commit log omits technical rationale for
->   change
-> --
-> 
-> commit 1816832c2074e4a35ea6568d7b5a2c5f3f473270
-> Author: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> 
-> > i2c-hid: acpi-prp0001: Fix the OF ID table handling and related
-> >
-> > The driver has a messy approach on how to handle enumeration on
-> > ACPI based platforms via OF ID table. First of all, the of_match_ptr()
-> > is a cargo cult which is not needed. Sashiko was even right in the
-> > assumption to drop it completely but the author went with a comment
-> > to shut Sashiko up with unclear reason why. Moreover, the header
-> > inclusion section is a mess, which needs to be fixed in order to
-> > have ACPI and device property APIs available. Fix all this here.
-> 
-> [Severity: Low]
-> Could the commit message explain the concrete bug being fixed instead of
-> referencing prior review commentary?
+From: Michael Reeves <michael.reeves077@gmail.com>
 
-> acpi_driver_match_device() calls acpi_of_match_device() even when
-> CONFIG_OF is disabled, so wrapping .of_match_table in of_match_ptr()
-> leaves it NULL on CONFIG_OF=n kernels and breaks PRP0001 matching when
-> "hid-over-i2c" is not the first compatible string.
-> 
-> >
-> > Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> 
-> [Severity: Low]
-> This fixes broken CONFIG_OF=n ACPI PRP0001 matching introduced when the
-> driver was added.  Should this include:
-> 
->   Fixes: fd7c67d05fb6 ("HID: i2c-hid: Refactor _DSM helper and add i2c-hid-acpi-prp0001 driver")
+Add a shared schema for generic HID device properties, defining
+hid-country-code to represent the USB HID bCountryCode value for
+localized keyboard layouts.
 
-Okay, I have nothing against these. I can do it in v2.
+Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
+---
+ Documentation/devicetree/bindings/input/hid.yaml | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/input/hid.yaml b/Documentation/devicetree/bindings/input/hid.yaml
+new file mode 100644
+index 000000000000..38a59e99e3cc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/input/hid.yaml
+@@ -0,0 +1,21 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/input/hid.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HID Devices Common Properties
++
++maintainers:
++  - Michael Reeves <michael.reeves077@gmail.com>
++
++properties:
++  hid-country-code:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    default: 0
++    maximum: 255
++    description:
++      USB HID country code (bCountryCode) for the keyboard layout variant.
++      The default value of 0 indicates a non-localized layout.
++
++additionalProperties: true
 
 -- 
-With Best Regards,
-Andy Shevchenko
+2.56.0
 
 

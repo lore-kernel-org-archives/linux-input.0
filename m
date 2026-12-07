@@ -1,52 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.238.5.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667188;
-	b=sBmw9Vmi/a6DolCHdAPk2CrvVPk5iCuyuuKfGUVAmwbREAVaJNF9yeBLHNzPSSbiqGfU
-	 8oNkqZ3mWMnT0zpBPTppWEtvKyME49q7ceFiDZB4PcVTc3x/Ftlt4W/vrShas9nkFQbZE
-	 5yXz3V/KxX/lN6KCAmYSV/ZRJ/yuVuEetrL8q7INnafHrxWiLHsYpleheDV83Uji+PPl0
-	 GbHozdGdmvkHjqGSXGvASB499Sroa0td26hWaoEvMcmfgc3ZJ7Vg0NeYZxPUwx07CZY6n
-	 g659KqlGUwHLtYk/b/4Z4Y+OT+wgpWXu7vI7nMl0nG3rbCvCGl5n/WXIKoaAr/O2Ccw==
+	t=1796671942;
+	b=aZE2oZEP3sJbK861/ahv3EXZ7WgL8RS4k77OOMp57gZdJSLcQFoFdRi01gxlQzvSetoE
+	 cQ1LgDlKOWkxj80yt0I8hcg9pueAiYF1jQCcsU1ZC3vXx0F7aUDGneVtPsnP0WnZLf3Ht
+	 301Z6otEkSQ4NMo1ResdrW8y8GArH5DRineF93tG9zrOcOTuRfTHyxyhg2XrsOOn2eXe+
+	 s/PilUpCPGjxrYbJbkgAZDq0+AiHUFmp9Y/SkRWdi82oAh5MLjHuv8vDiF9KI50AWwZuh
+	 hXd6cyoPnkKy5FaRW2RynsE2/qFWEY2aZPFQ+0Zugj+ZXVdNEIsZwBZaojvLf2hCjEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667188;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=55BuX3JzdPB221JILCAxZNDVsOgaV4mMZ7tEkCEZ2As=;
-	b=4yx6rBDF9iUm6qXH9rmAIWGhctYlM80XZPniSEqTEiPnPYnteDfHkRwGkdfSpOGd8BUI
-	 2AePddSk0MUTLHVfqxOBibyi6QsSbfDaY7vxBcUCqTJ7HPOWTM9+V+neND2mrsiFYDmXb
-	 /bAnAfTKtruja9e/2mJROB7HF/i+IisyelmTaZ0mczwFI48jhfzni9Qru9tnMD0sdg7gT
-	 I4NzU50vynBnDgenGvYV61T9sf8/M0mKJ0C1a587O6mn6z6p3UvSuSPi/fSq1cvB9fMh1
-	 afIG0KIBNJZOcBH7wCP76AgxF5IXRWaGBFIEZfnctxp0m+P1eLOCP6GmYXtCVS/An1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671942;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rWd2TCy6ntu3p5337JmuzDLkwr2HYmNAPDaJeS0DgAE=;
+	b=OHOprfJoAP0f+c65Zdh10wHwuQCPF2vi19kLSr2po/Pu2jlL2ldJe5C2xkso3mOUAZ7j
+	 cV1/yJElqSRkGsjZJeOVNSceKEEk6laLrZBzIWDchgkKO0YEK1QEER5/vdjD6ZIY4iHuk
+	 suC3x5DjUn0bYXUH/O7yxMi5LtqulVpu/MSbLPBTujdEIe9RZLuQfU4/h8mOugMHVgMPb
+	 vT4FJoG5Lo64lsm1Fv3EUkg16qOQ3XeLXp3zW+CCxMKmUQnJCJP5JosikYW4YWjoVPmYP
+	 wooJ2XvACVJFpEyaOxwyhewhpS9qKM1WffCD9GERyMQ2H5xnHyf8ev88l/p7y79cgjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bitmath.se;
-	spf=pass smtp.mailfrom=bitmath.se;
-	dkim=pass header.d=bitmath.se header.i=@bitmath.se header.a=rsa-sha256 header.s=mail header.b=PML8Hojf;
-	arc=none smtp.remote-ip=62.238.5.112
-Received: from mail.bitmath.se (mail.bitmath.se [62.238.5.112])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyQtfCBh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626A2606A31D;
-	Mon,  7 Dec 2026 18:13:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bitmath.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bitmath.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAA8606A31C;
+	Mon,  7 Dec 2026 19:32:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bitmath.se header.i=@bitmath.se header.a=rsa-sha256 header.s=mail header.b=PML8Hojf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=bitmath.se; s=mail;
-	t=1796667178; bh=Qr/Oi2OZ6/GOLOE3lZniIi4Kun/3W6oXb9151+Zdvlg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=PML8HojfMx29PdlBmLePzBn1tGxvx+VdMh4v3VZzx4UvhsxZx8+O5+vJ82vLZKcf1
-	 u8Jy5QElca9Pt0dXSCxVw18pK+zUDuOeEEUkaDVCcfvDli1bBGy9XOl4JLYgogrrPl
-	 KLEtNXghSyXDpnSjz7X4llCicxVA9YRhEot89Tr3c0eF1A15C+JXnugCD379519Rai
-	 7l4U5wXS3hLUlmCJAxAMRZjDEftG2PxlAC8gi51zGsgF3E7BDpU6yFNDNU9OMjlALa
-	 8UQGgFcHN/QdTJcDnZVVgIZ3oIUwqr9qZYVMSikTO88DscsuPbfWI7KzAHmNTdOZ6e
-	 pKcjZa/KwyvEg==
-Received: from [192.168.19.13] (h-155-4-132-124.NA.cust.bahnhof.se [155.4.132.124])
-	by mail.bitmath.se (Postfix) with ESMTPSA id 925C13E923;
-	Mon,  7 Dec 2026 18:12:58 +0000 (UTC)
-Message-ID: <3cc8759f-9e54-4daa-8cde-53389737370c@bitmath.se>
-Date: Mon, 7 Dec 2026 19:13:09 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyQtfCBh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4A31F00936;
+	Mon,  7 Dec 2026 19:32:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671942;
+	bh=rWd2TCy6ntu3p5337JmuzDLkwr2HYmNAPDaJeS0DgAE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YyQtfCBhxnRigOeTMONqyeh5Ace4isU3ArxvinqvON2ZeJOTDWQzJd7eOWIADKz4O
+	 qaGp3qMcUZShhvXYh4A46fv3YIzYBS/1xTyLZkycVZvWViWzOFGsZwdDwaxOzZBCz0
+	 4yz/rWRhHvlHOQ1BiM/6Nen8yeoUsBhtu2zDmBrWmjV9GvG0GoED/bGMTp5tdjnWUl
+	 NTHiGRZ2CHT0ViV+TqGjQ1Jdgr61P3TysJGBBS+oXnLVTMg1BkcLIiCXCigUkllL6Z
+	 3496DaYjJJaji0tFQlMuJcKKiXdgS9uhqgO/8u5JAh1IHxn64lYp6CBl9Ec6IwTSoG
+	 j7K+DsMbNDHgQ==
+Date: Mon, 7 Dec 2026 19:32:16 +0000
+From: Conor Dooley <conor@kernel.org>
+To: michael.reeves077@gmail.com
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties
+ schema
+Message-ID: <20261207-haven-arrive-8f07b1223590@spud>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -56,123 +66,81 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH 1/2] Input: mt - give a position to the nearest of several
- matching slots
-To: admin@tsv-stahl-riesa.de, Henrik Rydberg <rydberg@bitmath.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Hans de Goede
- <hansg@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261207-upstream-input-mt-assign-slots-v1-0-00bda65d2e0b@tsv-stahl-riesa.de>
- <20261207-upstream-input-mt-assign-slots-v1-1-00bda65d2e0b@tsv-stahl-riesa.de>
-Content-Language: en-US
-From: Henrik Rydberg <rydberg@bitmath.se>
-In-Reply-To: <20261207-upstream-input-mt-assign-slots-v1-1-00bda65d2e0b@tsv-stahl-riesa.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="nV6lKuOBJ07I/ddZ"
+Content-Disposition: inline
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
 
-Hi Patrick,
+--nV6lKuOBJ07I/ddZ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 12/7/26 12:19 AM, Patrick Fischer via B4 Relay wrote:
-> From: Patrick Fischer <admin@tsv-stahl-riesa.de>
->
-> input_mt_assign_slots() reduces the distance matrix and then lets
-> input_mt_set_slots() hand each position to the active slots whose
-> reduced entry is negative. Since commit 73e8a8e777d8 ("Input: MT - make
-> slot assignment work for overcovered solutions") a slot takes at most
-> one position, but nothing stops several slots from taking the same
-> position: each of them overwrites slots[j], so the position ends up in
-> the last matching slot, not in the nearest one.
->
-> This happens with a finite dmax as soon as one position lies within
-> dmax of two active slots. With a single position the second pass of
-> find_reduced_matrix() works on one-element columns and pulls every
-> entry below mu to -1, so both slots match. Example with dmax = 160: a
-> position 2 px from slot 0 and 111 px from slot 1 is assigned to slot 1,
-> the contact in slot 0 is released and the finger appears to jump.
->
-> When a position already has a slot, keep the nearer of the two. If the
-> slot being checked loses, it goes on to its next matching position; a
-> slot that is displaced by a nearer one gets no other position and is
-> released.
->
-> The wrong assignment was found by Claude Code while comparing the
-> contacts of a touchscreen driver in development against its raw frames.
->
-> Fixes: 73e8a8e777d8 ("Input: MT - make slot assignment work for overcovered solutions")
-> Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
-
-I believe the assignment constraint should be guaranteed by the reduce 
-matrix construction, so it is should be fixed there, rather than at the 
-assignment stage. Let me see if I can reproduce the bug and come up with 
-a suggestion.
-
-Thanks,
-Henrik
-
+On Mon, Dec 07, 2026 at 12:34:58PM +0000, Michael Reeves via B4 Relay wrote:
+> From: Michael Reeves <michael.reeves077@gmail.com>
+>=20
+> Add a shared schema for generic HID device properties, defining
+> hid-country-code to represent the USB HID bCountryCode value for
+> localized keyboard layouts.
+>=20
+> Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
 > ---
-> Tool use: the change and this message were drafted with Claude Code
-> (Anthropic) and reviewed by me.
-> ---
->   drivers/input/input-mt.c | 31 +++++++++++++++++++++++++------
->   1 file changed, 25 insertions(+), 6 deletions(-)
->
-> diff --git a/drivers/input/input-mt.c b/drivers/input/input-mt.c
-> index 4fe386fa86af..0a42ba921dd5 100644
-> --- a/drivers/input/input-mt.c
-> +++ b/drivers/input/input-mt.c
-> @@ -421,8 +421,18 @@ static int input_mt_set_matrix(struct input_mt *mt,
->   	return w - mt->red;
->   }
->   
-> +static int input_mt_dist2(const struct input_mt_slot *s,
-> +			  const struct input_mt_pos *p)
-> +{
-> +	int dx = input_mt_get_value(s, ABS_MT_POSITION_X) - p->x;
-> +	int dy = input_mt_get_value(s, ABS_MT_POSITION_Y) - p->y;
+>  Documentation/devicetree/bindings/input/hid.yaml | 21 ++++++++++++++++++=
++++
+>  1 file changed, 21 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/input/hid.yaml b/Documenta=
+tion/devicetree/bindings/input/hid.yaml
+> new file mode 100644
+> index 000000000000..38a59e99e3cc
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/input/hid.yaml
+> @@ -0,0 +1,21 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/input/hid.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +	return dx * dx + dy * dy;
-> +}
+> +title: HID Devices Common Properties
 > +
->   static void input_mt_set_slots(struct input_mt *mt,
-> -			       int *slots, int num_pos)
-> +			       int *slots, const struct input_mt_pos *pos,
-> +			       int num_pos)
->   {
->   	struct input_mt_slot *s;
->   	int *w = mt->red, j;
-> @@ -435,10 +445,19 @@ static void input_mt_set_slots(struct input_mt *mt,
->   			continue;
->   
->   		for (j = 0; j != num_pos; j++) {
-> -			if (w[j] < 0) {
-> -				slots[j] = s - mt->slots;
-> -				break;
-> -			}
-> +			if (w[j] >= 0)
-> +				continue;
-> +			/*
-> +			 * The reduction can leave more than one active slot
-> +			 * matching the same position. Give the position to the
-> +			 * nearest of them; the others are released.
-> +			 */
-> +			if (slots[j] >= 0 &&
-> +			    input_mt_dist2(&mt->slots[slots[j]], &pos[j]) <=
-> +			    input_mt_dist2(s, &pos[j]))
-> +				continue;
-> +			slots[j] = s - mt->slots;
-> +			break;
->   		}
->   
->   		w += num_pos;
-> @@ -492,7 +511,7 @@ int input_mt_assign_slots(struct input_dev *dev, int *slots,
->   
->   	nrc = input_mt_set_matrix(mt, pos, num_pos, mu);
->   	find_reduced_matrix(mt->red, num_pos, nrc / num_pos, nrc, mu);
-> -	input_mt_set_slots(mt, slots, num_pos);
-> +	input_mt_set_slots(mt, slots, pos, num_pos);
->   
->   	return 0;
->   }
->
+> +maintainers:
+> +  - Michael Reeves <michael.reeves077@gmail.com>
+> +
+> +properties:
+> +  hid-country-code:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    default: 0
+> +    maximum: 255
+> +    description:
+> +      USB HID country code (bCountryCode) for the keyboard layout varian=
+t.
+> +      The default value of 0 indicates a non-localized layout.
 
+What does "non-localised" mean? That whatever the device reports is
+accurate, and the populating this means the device does not report
+accurately?
+
+I dunno enough about USB HID to know why this is needed, but it is odd
+to me that something like this has only become required now.
+
+> +
+> +additionalProperties: true
+>=20
+> --=20
+> 2.56.0
+>=20
+>=20
+
+--nV6lKuOBJ07I/ddZ
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxcJwAAKCRB4tDGHoIJi
+0tE6AP0UvOG1SmUtfCio01UnRDutNrHAG0Glaj0ykqPJPZExBQD+LswCFup/ZpwB
+2omM8FemnnZWLvI8ovD4jIKDrS9W0Q4=
+=d+Ar
+-----END PGP SIGNATURE-----
+
+--nV6lKuOBJ07I/ddZ--

@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796633429;
-	b=UBpmxqHMrBR+PP/MhSW4yGH0E8KYwfAhybmOWHyFEoZQAPp5ZbAwv/bzaHDxd8ETWfwA
-	 A1btVb062WF7xTXMYvDw/9vuW3B2dSGTvOkt9obLqLOFhyKmrXZ4Td0FS/17B2q12yHz7
-	 Y4LxuVT4zYrEzidjr/4zA/eppqOg/mhL1SwBW04lvWEAf4Gtn3/Dmc8pcWjen0DG6BoGW
-	 UTqVWcbndXct8bJioUqDEOMLwSWYGbM2RLytg/oCuVXgmzCtPH0zY9VJFGKOdH5q3kxIU
-	 fD8lm8hCgHY2jhUsi8QU8wUYqCHrDB579bZXE+m3mw83n7R1MUomtweqZ05gMYeb9zQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
-	b=PyloZsSIcuquXrNaHfR0sQt6K2khZlwtLJZQKCCsMfH5WmClsl8s7Z1nlsJ4Ojj9F9MI
-	 i95DkiseAsdXFZssDiIRM1SHBc8GyW5yQ7T18QwKHvZD9x624z4hsEgEdXJuBDD0DIeWm
-	 MeCctce4yHU6iOZKrhGYlGQqVpYTohnaTjAhh9+bNCKPLhNh7sOlSj1Lf2qqV8jfnfOa1
-	 aGvoigmK30VSU/c65rCRqTPMiexZzkDK/N9BNlCiFPByYKWlpnsSI0QFwMyjzWB+EN5zJ
-	 XlBUp4R2h4erh6QFx504NRtt9HXD3TYxRHDcFzDvliBfMrDpszGnfvwCNqpJWkO3V8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjxCE3qX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635765;
+	b=fQjd3oSwnTisQCg+oQRHCPAyVIsFI21S6P6xobMIQqfTlzu2EBPWOy0nPUwQpAsr4a88
+	 UdNSEYCcW1fiAoK4+WvHVBwP8MuFNp/0UEwIS8dxdzy8FIXGBQfew+w1BEqbGDKkulAKI
+	 sWrljw0i7qgkKpPynJ32xW9VKdCY9hbJZyHV+MNYNJJnE1MOnSJTDCuWfjelvWVlWfZhO
+	 M5MKRwY/IGFt2qGzVycFihrJKcHCYZGVXQfT04COjvAztQ1K+wEBgJ0+oQlCQh1n5bZ49
+	 mIdy2uEcujtE1soqsxR45CdH+KLJ/HIrWuMKToO01BFKSibx/ZxGO/D1ZXCk+/zegLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635765;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RidK5nueJsTwFfulelXtcLA5mJh8UQfnJNibcBuPh2A=;
+	b=rGdbVwT/jBjPzf27TgoT5FNc4BeMRfhMZ6JQj7WJxic9zdxQ22o5ert1Rii6HcDCeK1n
+	 MwH52RnJrCyF09XcfjZ1EPEQUX83OVQ1Ly7MSAKoYjxCwV0j/zhH1dHlGYBJ19x9BN+f0
+	 jJEq5NlWwu58jfEcNCQJIpR2cCzJkjhGszzG3gDpy5zF8XPxjQ2b0Z4/3mqIweX96Rsig
+	 v26H7ti+P8tcsTwxPyQM6TStKVjJ37oWUV64FP70XKR+HhNJyjN9XzOtfOFkVsVDC/Ime
+	 UbjuQ3LXQYlBVSRHlAz0Shupwu1hQrAOzJ2UVK70FfrTqSaBhEUYBvWJFSgG5CL4osw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ON8PSGbj;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB64606A321
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 08:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB64606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E129606A688
+	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 09:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E129606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjxCE3qX
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c527383d51eso323371166b.0
-        for <linux-input@vger.kernel.org>; Mon, 07 Dec 2026 00:50:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796633427; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pKJdsaXsDsHw4AIDCbMivLWiWOUtvfMYJKz/YLA7GW6wkGOGKNtU3ExNu+V0Nzgv+U
-         7bBf/x9KyFiCtf6dResM+wRskCw267G49Yne4Nkf+P+RVXwM/uyrnFdRj+evBgqVuYGU
-         HjAPNpo4xBiZ2PLssfbiKfnVHO1cVV9Mc9i6jBplOO0VXr7iQBNvWizDUPBi3TRf/W69
-         8W/4dUEM5vIWp0nD4GxBAyiy/eZD3UV+k/383n6q9BngnHe4HuPz8xQ2y6Z0Q6PViB07
-         haNIq6Wg7uZK7dXCmFqPfWU8jsyOI5310VMKNJ7KRbSYS2pK8NVxZceoZRPjYkTpt9WR
-         BZDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
-        fh=B4YZ+AUqUumPXs17cVYoVpMsO79FUM9JZS2AmpCyuTA=;
-        b=LuJAHFClzTXlYyI0itUwM2ENc+qlpWnAwguhK1EeNt0bTHviiXx+lUtl7IUgXn8XYj
-         bGX4SVk3t3E9BiqZOlbRDl9XhqUd/Hnp2hJcyG2Cpn6iW+3AYnM2ZsJBB62pHtGWyshY
-         88pwOGikiv0W4su2+nP24zQ/j7KvFPn24VesZyzz8Od2caTV61NPR1XBqksQOiSQwry+
-         8K2Uvd7VRCJgrQu3yfDYInPhcG+RBcYgftX9sPKQbLXIeHOEw+sF2qyV6Z5Jh0VTGOjs
-         pEU6H+X5q9pnMvFVZYoX1VzDKSJC3afqVXsTqKONE/GHzQIvTFKiCHQd3yHgm0Gtlem5
-         Z2bQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ON8PSGbj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796633427; x=1797238227; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
-        b=MjxCE3qXToMJeNG69+xsQgxyTF4VFUlF747rocVHEKVlth2co6hRgnivw/Mc/XOgul
-         cQFaOpP1IAhferhhdv8LQ0lgO2TVstELux9FYyNjvnMVfkYsjqiKN8hczRAFCWvVBnNi
-         TdMd14dq2FZ+kSfRmVb+VBGHk4vPRNIg1PaooWW/qsKqfJiVJkRBUrqzHMot2JeJb9ge
-         3A7C63sBrRwQsXrJS30zcX3xkeV4PbKmHttmLuGrbM/XsRxgWOSuRuJrtfsA9Xl9a2Io
-         vSm2XOttXoMz6PEmr+5u2ICvIsDIzHQQqF0MeOSnWSRieMFx0SRHCqkiHf0HIQFQCPWD
-         yKXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633427; x=1797238227;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Rr5ilkDwn6FLNBDNPHmh41HgMa9tH7KYxdSy2w2Pa4o=;
-        b=FIL6lx+P/f1MYRY9LWVQ71x0yRT1Yhxit1uGy9MSVJ1SOKgxDmqekaxl8OZwNJKxyG
-         5G5kTbFVwkXnJnGtDyuSXfgExJ8dyEA+IXXhK6EHdZ7HHNzwUjw/wVrupqrrdqboxDtG
-         WlX1jE67UpTrmw5A2Vf0E/RWucijiR25NMpU+JRaIqICvKHCUYJDdbRndixc5zMfdsyd
-         FlPz1bv09H44Zuj4uzoPHaFPvoARdOKLTqUEwUHUGRDRi8sIheaAwtnlJ3Q3uTd6+JR9
-         4QMFWlKmQB+wcKErt2JMFNSsbydXYKGFR5Yuug8sc0VQF1bi44U/qSsxZLI8p+DuI/8G
-         ESOA==
-X-Forwarded-Encrypted: i=1; AL+hErGYbSQavT5HQZd+yXxWELM9v1u1c9QwPUozAGNCwLtyIuJqucu/Qm7ZzdZZvOoGDh/ode5reabK0kACYg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8TQMXUBqKHy92rcwGUxYEQY7MdRl7w15YxWaGwskK1VEZ7FFBJ
-	tP5vRxCXq7seEWhnKjESYV4u9GCANpnbAsQvipKViZ3zIiCCpc2QtWbtcmic3QPX94wJpoexgp0
-	WXypw+9oPFzImpNeFSBPan55NdPVgty0=
-X-Gm-Gg: AZFdTZeqVWsmPvacVMm3O3B1HevBkmLwlQex5E9D7GqN4/+SxE5InqQT1uz+oDXQQ5N
-	+dwIACpkMop3BNrSa9IK1dY8fmYmq9fAq+ldA7DKsX3gmbhWwdy76Of/k4A4WE0JBKS0+Ela9zv
-	oZdTQLJIUlKw0LLj7BOGJQnum/xp9XsxOCHXnvtPR5XocLoqxV/sFzfhZnVZ5w5C3LeC83qasar
-	e2ElwnDU3qUe8qzz8P2LsAfzJsyXqmAj0H8K+J6SoMzkYAyoW7zHuUIB8vlkvn8ZCPQd6xk5ukc
-	1QoJEtOgB90ZB7BZykO0jcMEXTSrJiKKmJ0kAknW/OHzrlS/fMbDT4FM7IBIkaQ0yunj7ex+uTw
-	8c9xqPKKgyu+fpBzaoqNzp5+laDDAd+sVUFUucz9CxQFXB4NCMH9Egy9DUI7+y3AVKlTk3a0QFB
-	7mJDcPzJ63M7O1W+kQ3LDOP9Wc7Onsyy+t6qalzjeJJI6H81tyZwDuPFz/1fhAHlLeQmk7VKLZQ
-	Ho=
-X-Received: by 2002:a17:907:7b94:b0:c51:369a:4263 with SMTP id
- a640c23a62f3a-c5249062439mr847425966b.10.1796633427086; Mon, 07 Dec 2026
- 00:50:27 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796635757; x=1828171757;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=RidK5nueJsTwFfulelXtcLA5mJh8UQfnJNibcBuPh2A=;
+  b=ON8PSGbjliMAz8li7i0WIKU8CB3j7W3U4qhBPetvMacN4Am1a3EtEb7s
+   BE462e+JBWm/SumfV6K6yLDUA/BmELLIEPN3SZ+ILPvgvWEiiIB6z1WCX
+   YpMFGs1l8Xf8mzwsuuvJITREiUf+TACOao3eZngwXWq4APmrV/1sfLjU3
+   T4vICbdCOrxdfKUhyU0HIcjaOkCD8cldRiEQlw+BfWs9302k3QbdV1PA9
+   lWEoP/lzQNT5JbDCtpL/yP7+eZn7AAaJXciIdOXaeJZKiHWQEw97WKiOq
+   3gnDbVouenvRQqOFuMGLyA/7o96wOtHynppRaJJ1TgCPqzasQ52dHJ+8d
+   A==;
+X-CSE-ConnectionGUID: kSAkqxf8T668+hRiBZnfXA==
+X-CSE-MsgGUID: ftqR1jg8SWaCIojiBA0Ldw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5481048"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5481048"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:29:16 -0800
+X-CSE-ConnectionGUID: 819FKJQATEixF3PKcmnKNg==
+X-CSE-MsgGUID: U6xdwobqSHuLTyrcPHpjAA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14573442"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa006.jf.intel.com with ESMTP; 07 Dec 2026 01:29:15 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1003)
+	id 84CCD98; Mon, 07 Dec 2026 10:29:13 +0100 (CET)
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: =?UTF-8?q?=E8=B0=A2=E8=87=B4=E9=82=A6=20=28XIE=20Zhibang=29?= <Yeking@Red54.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-input@vger.kernel.org
+Cc: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Hans de Goede <hansg@kernel.org>
+Subject: [PATCH v1 1/1] i2c-hid: acpi-prp0001: Fix the OF ID table handling and related
+Date: Mon,  7 Dec 2026 10:24:26 +0100
+Message-ID: <20261207092912.3667738-1-andriy.shevchenko@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -106,77 +83,89 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-axp192-v7-0-0200fc77da53@gmail.com> <20261206-axp192-v7-8-0200fc77da53@gmail.com>
- <axTnsH2GJSzR2I9C@google.com>
-In-Reply-To: <axTnsH2GJSzR2I9C@google.com>
-From: =?UTF-8?B?TcOhdMOpIE1vbG7DoXI=?= <r4nd3l8888@gmail.com>
-Date: Mon, 7 Dec 2026 09:49:50 +0100
-X-Gm-Features: Aa3M54oAQ7GdoW-zSTzUx6t9FAqrsZHYJ51udLBtsbG5ph7K33ufQIOfrdXSafE
-Message-ID: <CAGj8ho2r_pW2Se-NerE9hAyrZ84NmJ3kMouow2s=bUG0ZBN-6g@mail.gmail.com>
-Subject: Re: [PATCH v7 8/9] Input: axp20x-pek: Add AXP192 support
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Lee Jones <lee@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-input@vger.kernel.org, mfd@lists.linux.dev, 
-	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, Alex Bee <knaerzche@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Yes. The AXP192 cell passes the short-press and long-press interrupts
-under the existing PEK_DBR/PEK_DBF names. So the driver still requests
-both and with press_events_only each of them reports a full
-press/release. If you'd prefer I can give them their own names
-(PEK_SHORT/PEK_LONG) in v8 to make that clearer.
+The driver has a messy approach on how to handle enumeration on
+ACPI based platforms via OF ID table. First of all, the of_match_ptr()
+is a cargo cult which is not needed. Sashiko was even right in the
+assumption to drop it completely but the author went with a comment
+to shut Sashiko up with unclear reason why. Moreover, the header
+inclusion section is a mess, which needs to be fixed in order to
+have ACPI and device property APIs available. Fix all this here.
 
-(I'm switching to this address for the series from v8 on.)
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+---
 
-Thanks,
-M=C3=A1t=C3=A9
+I'm truly do not understand what the problem with i2c-hid-of.c to incorporate
+this "driver" as a whole? Since i2c-hid-of is already FW agnostic, there is
+nothing wrong to handle the quirk for ACPI there. Perhaps the problem is the
+name of the i2c-hid-of?
 
-On Sun, 6 Dec 2026 at 05:44, Dmitry Torokhov <dmitry.torokhov@gmail.com> wr=
-ote:
->
-> On Sun, Dec 06, 2026 at 04:09:00AM +0100, Moln=C3=A1r M=C3=A1t=C3=A9 via =
-B4 Relay wrote:
-> > From: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
-> >
-> > The AXP192 has no rising/falling edge interrupts for the power key.
-> > It only raises short-press and long-press events, after the key has
-> > been released. Add an axp192-pek variant that reports each of those as
-> > a complete press, so userspace sees a normal KEY_POWER press/release.
-> >
-> > Set the variant info before the input device is registered, as the
-> > interrupt handler now uses it.
-> >
-> > Signed-off-by: Moln=C3=A1r M=C3=A1t=C3=A9 <matemolnar88@gmail.com>
-> > ---
-> >  drivers/input/misc/axp20x-pek.c | 29 +++++++++++++++++++++++++++--
-> >  1 file changed, 27 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/input/misc/axp20x-pek.c b/drivers/input/misc/axp20=
-x-pek.c
-> > index a02cdabcf..739da57ca 100644
-> > --- a/drivers/input/misc/axp20x-pek.c
-> > +++ b/drivers/input/misc/axp20x-pek.c
-> > @@ -35,6 +35,11 @@ struct axp20x_info {
-> >       unsigned int startup_mask;
-> >       const struct axp20x_time *shutdown_time;
-> >       unsigned int shutdown_mask;
-> > +     /*
-> > +      * The PMIC only reports short and long presses after the button =
-is
-> > +      * released, not the edges, so each event is a complete press.
-> > +      */
-> > +     bool press_events_only;
->
-> Does it still register 2 interrupts?
->
-> Thanks.
->
-> --
-> Dmitry
+Yes, I briefly read the discussion and I'm surprised we have this ugly "driver"
+to begin with. Like Hans told in the first messages that expanding i2c-hid-of is
+least ugly solution.
+
+Cc: Hans de Goede <hansg@kernel.org>
+Cc: =?UTF-8?B?6LCi6Ie06YKmIChYSUUgWmhpYmFuZyk=?= <Yeking@Red54.com>
+
+ drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c b/drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c
+index d2cf4714ae7f..f92e3da35c92 100644
+--- a/drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c
++++ b/drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c
+@@ -10,11 +10,15 @@
+  * Copyright (C) 2026 谢致邦 (XIE Zhibang) <Yeking@Red54.com>
+  */
+ 
++#include <linux/acpi.h>
+ #include <linux/delay.h>
+-#include <linux/device.h>
++#include <linux/device/driver.h>
++#include <linux/dev_printk.h>
++#include <linux/errno.h>
+ #include <linux/i2c.h>
+ #include <linux/module.h>
+-#include <linux/of.h>
++#include <linux/property.h>
++#include <linux/types.h>
+ 
+ #include "i2c-hid.h"
+ #include "i2c-hid-acpi.h"
+@@ -67,7 +71,7 @@ static int i2c_hid_acpi_prp0001_probe(struct i2c_client *client)
+ 
+ static const struct of_device_id i2c_hid_acpi_prp0001_of_match[] = {
+ 	{ .compatible = "hid-over-i2c" },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, i2c_hid_acpi_prp0001_of_match);
+ 
+@@ -82,21 +86,13 @@ static struct i2c_driver i2c_hid_acpi_prp0001_driver = {
+ 		.name	= "i2c_hid_acpi_prp0001",
+ 		.pm	= &i2c_hid_core_pm,
+ 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
+-		/*
+-		 * of_match_ptr() makes this NULL when CONFIG_OF=n, but that's
+-		 * fine: the I2C id_table with "hid-over-i2c" handles matching
+-		 * via client->name (set by acpi_set_modalias() from the _DSD
+-		 * compatible property).
+-		 */
+-		.of_match_table = of_match_ptr(i2c_hid_acpi_prp0001_of_match),
++		.of_match_table = i2c_hid_acpi_prp0001_of_match,
+ 	},
+-
+ 	.probe		= i2c_hid_acpi_prp0001_probe,
+ 	.remove		= i2c_hid_core_remove,
+ 	.shutdown	= i2c_hid_core_shutdown,
+ 	.id_table	= i2c_hid_acpi_prp0001_id,
+ };
+-
+ module_i2c_driver(i2c_hid_acpi_prp0001_driver);
+ 
+ MODULE_DESCRIPTION("HID over I2C driver for PRP0001 devices missing hid-descr-addr");
+-- 
+2.50.1
+

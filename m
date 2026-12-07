@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654523;
-	b=m6tJLlqzMBgK/sC3rO+nEsqmwDQtvX1WnRwiKijLu3t5ThyGD8BjSkLTDasIGqz1JSjQ
-	 1g0OlZ6fZVzK/3p7te3sqcNQzOYKRxiLSaXISFXbo0O66hDmkbK11SGdF/pwpxs3j3QLd
-	 jmpSLgRuDJf/Rli9iKeZWxk9nFA38I9Ubh8ahVN0J9hy5l0p0s2nH+xlSbtxoI/98Ffeg
-	 yKZPj4tP1Ca39jW8M7s6PPSAFm5coRWdqxbGaBOhgCLV1/J8AJ/G72Geu3naNnFAdw/DJ
-	 ojE20EIO5ZYd/gYpFM35FY2X03OmojWJWpcm/2hwlKbtDSx2Z196GVVJ0Cgri6EKKDg==
+	t=1796655351;
+	b=DSfnAOqlw2Eb9OTe8vJqduaivb/Y1z4IBR467trIDB16ozf3XS9so7FmCTO1d6fRLE7b
+	 u8ywAkAVtg+OvdivaUxUZ87f2ucu37LY2PYqZPmsJi8ZEL0GFhhurfYsF8LbFdpqri0SC
+	 HtSAhYRBGkg6gUijrzOqzdA5xK/XmecIMJme/dYvkp/zn4gxwtWo69Hpcg3/Gkm5ikRJq
+	 cPH8trRmZfxcL42XbbYPds4TFR1jhlFYPEgJsUwkFmDjDEFT2Ho6n6kAvPySDfWm52p1s
+	 ylx56PopPs42rvTU31CXvGnfSW13wXWAxBVTBImWhSlaEPZmlcRC0DYm+6WNKNRQyEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655351;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+0Zo68lHg8tzw7twaGaFEQzn4wNuDt3tGlAgle2ERT8=;
-	b=J90y4DKoo10YxJEJKj9rvrthRnAnAIxYqsIv+LzKctSqUIR1O7+Suu5zUwJp1phqEXJQ
-	 xEAcbH3XRu7bwhz0e4dy6BHiQf3NmSTjGL97C74QOCFe3WPVjjSvQg2Uc7AnUBknYk77i
-	 Oad8nM3use1rlFikapI8qx/dNuYoY8OzpL7Tc0UFRZaiOoD1exE+pq600D7V0tXrwtTac
-	 Isr75N1nMD9ggdUFQm1qG0KFEblCNAUrW/mN6PAYtLl5KYlAckgyd64vZ68L4L8KSnQIW
-	 JmISzA0cyG1hBX9UlBZ+sJ5eTD+hGRpWoP5kNbubjQAZog8bCCi6UZsTebyc9Hg8IPg==
+	bh=SraIQVUcJSNZZSkX+m7lcKA5gKc8/eTJ5elu3/+5aAs=;
+	b=w3AAx7KTmB3SNvLZdW7Wx1jvsQztI9UJ392pfrgvDtU9gAcJtn3iZaNwa8CTpx2kXju4
+	 kJjs290FRqAteVn46cdHGC+V1cMeCb+mU24ovQ9W5vN/MoKxjk8AzjGgyZ6n00eL8SstB
+	 Bp1LOfMmSQtaE0UVl3JFQC7OqTuF/F8HYq349c78gGtqYvOqcGo+LQZoE7q4FTyLfdZT+
+	 BPqgoYOXjHMy2wh9cWoEU25C9WiiCZY45IcS+f/73PJZ4mFYGm9Mq3rdKItUGQzYkRy1U
+	 7yM0LKLUVbCKC796S9fAur4GizpW6dobbXaqF++SXZyHOb3l4DPSn/ROGbn2Xt1o8TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aY0hQ/C/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uubcce8J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD35606A31D;
-	Mon,  7 Dec 2026 14:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9936606A31F;
+	Mon,  7 Dec 2026 14:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aY0hQ/C/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CAB51F00A11;
-	Mon,  7 Dec 2026 14:42:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uubcce8J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672231F00A15;
+	Mon,  7 Dec 2026 14:55:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654522;
-	bh=+0Zo68lHg8tzw7twaGaFEQzn4wNuDt3tGlAgle2ERT8=;
+	s=k20260515; t=1796655351;
+	bh=SraIQVUcJSNZZSkX+m7lcKA5gKc8/eTJ5elu3/+5aAs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aY0hQ/C/UpAyMZqWuT8BFM9cY2g/FGJT1nK61hVgAwrmReWo3palTS9ads6kclkdQ
-	 Z+RhZpablB2j0Xoss5XOV1L79omyHlCLsY+5pKRqEfATSrCHoKmC+hlUsbpx3qLpp0
-	 zQYyc7DhDY+4l/2u7Mz37NDejLOuuekqwnhL6yeRBwoan3IyyORNy59VxHJvNoSb+B
-	 6QyJ2Xj/DEEi3NnNVNiwdvJHRGRmsmJztuKLg8MoJN+N6GucKKWQyGspy39xYvPq45
-	 IdQB83OxnbDxmk6oUgGkeNN/LL06p6UzOV44fD8RPU7CJRfX1tT+upBJkd2K6IiI91
-	 EUwFTtfRA3OUQ==
-Message-ID: <sashiko-outbox-254267@kernel.org>
+	b=Uubcce8Juaj/Oh+2/qsJnEjGg1XXzkycicoGaU/xfehZwVpvSa7WnTx1TMeBEsVE3
+	 2AMqP2JxWEH/SGSb5/7b2xcgeDZ/tj3Hxk6NFEYqDDuDT7kjuyiSYSuRPW8lr6IzUq
+	 JHpkFrblG/WrF6cWZkTIiQMs3Mg86IjELUtYj1wVVceowgfCbwFtY/I2/80Tv6cT2E
+	 Hxe4Wf9pYotHbRRuSYhgzjHN7RzsUzX3KF1OVQ6nkCJ++AC4pQCitsHJmqfbMnCnUg
+	 KCI4xAkm2m8uL5RV+LOUcrka7J+4pvYtOXHOlh2xl1Xb43Ng3tyY4QTxfuvUe7fqOE
+	 5hu1v5ocuIViA==
+Message-ID: <sashiko-outbox-254297@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 7/8] arm64: dts: apple: Add MTP DockChannel HID nodes
+Subject: Re: [PATCH v6 8/8] arm64: dts: apple: Enable DockChannel HID on M2
+ and M3 laptops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michael Reeves" <michael.reeves077@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-7-5981a5a9700d@gmail.com>
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-8-5981a5a9700d@gmail.com>
 References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-7-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-8-5981a5a9700d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:42:02 +0000
+Date: Mon, 07 Dec 2026 14:55:51 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,82 +63,88 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] arm64: dts: apple: use generic mailbox node name for mtp_mbox
-  nodes
-- [Low] arm64: dts: apple: DTS coding style regressions in newly added
-  MTP nodes
+- [Medium] arm64: dts: apple: M3 MTP compatibles missing from mailbox
+  and DART schemas
+- [Low] arm64: dts: apple: custom keyboard OF alias violates DT policy
 --
 
-commit b8d42f0326e238051c7b7da320ac0fa4cbbc8676
+commit c75b6f303bfaaf464270f724c4af693e6e645697
 Author: Michael Reeves <michael.reeves077@gmail.com>
 
-arm64: dts: apple: Add MTP DockChannel HID nodes
+arm64: dts: apple: Enable DockChannel HID on M2 and M3 laptops
 
-This commit adds disabled MTP nodes (RTKit ASC mailbox, DART IOMMU,
-DockChannel mailbox, and DockChannel HID client) for the Apple SoCs used
-by M2 and M3 systems.
+This commit enables the MTP mailbox, DART, DockChannel mailbox, and
+DockChannel HID nodes and adds a keyboard alias across the M2 and M3
+laptop device trees.
 
-> diff --git a/arch/arm64/boot/dts/apple/t602x-die0.dtsi b/arch/arm64/boot/=
-dts/apple/t602x-die0.dtsi
-> index 05819755a18fe..a377912d35d2d 100644
-> --- a/arch/arm64/boot/dts/apple/t602x-die0.dtsi
-> +++ b/arch/arm64/boot/dts/apple/t602x-die0.dtsi
-> @@ -162,6 +162,53 @@ pinctrl_smc: pinctrl@2a2820000 {
->  				<AIC_IRQ 0 857 IRQ_TYPE_LEVEL_HIGH>;
->  	};
+> diff --git a/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi b/arch/arm64/=
+boot/dts/apple/t602x-j414-j416.dtsi
+> index 0e806d8ddf81b..52862feb2c640 100644
+> --- a/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t602x-j414-j416.dtsi
+> @@ -16,6 +16,12 @@
 > =20
-> +	mtp_hid: hid@2a9400000 {
-> +		compatible =3D "apple,t6020-dockchannel-hid", "apple,t8112-dockchannel=
--hid";
-> +		reg =3D <0x2 0xa9400000 0x0 0x4000>,
-> +		      <0x2 0xa9c00000 0x0 0x100000>;
-> +		reg-names =3D "asc", "sram";
-> +		mboxes =3D <&mtp_mbox>, <&mtp_dockchannel>;
-> +		mbox-names =3D "asc", "dockchannel";
-> +		iommus =3D <&mtp_dart 1>;
-> +		status =3D "disabled";
+>  #include "t600x-j314-j316.dtsi"
+> =20
+> +/ {
+> +	aliases {
+> +		keyboard =3D &mtp_hid;
 > +	};
+> +};
 
 [Severity: Low]
-Should these new MTP nodes follow the devicetree coding style in
-Documentation/devicetree/bindings/dts-coding-style.rst to avoid
-dt-check-style regressions?
+Should the custom keyboard alias be dropped here and in the other seven
+modified DTS/DTSI files?
 
-In all five mtp_hid nodes, iommus is placed after mboxes and mbox-names
-rather than in alphabetical order before them.  All 20 newly added MTP
-nodes also omit the blank line before status =3D "disabled", unlike the
-existing disabled nodes in t6030.dtsi, t6031-die0.dtsi, and t8122.dtsi.
+Custom OF aliases outside the standard subsystem-generic set are disallowed
+by Documentation/devicetree/bindings/writing-bindings.rst.  No kernel driver
+queries /aliases/keyboard: dchid_create_work() reads hid-country-code from
+its own node, and mtp_hid carries both keyboard and trackpad interfaces.
 
-Finally, several compatible lines exceed 84 columns (mtp_hid in
-t602x-die0.dtsi, t6030.dtsi, and t6031-die0.dtsi, and mtp_dockchannel in
-t6030.dtsi and t8122.dtsi), whereas mtp_hid in t8122.dtsi wraps its
-compatible property across two lines.
+The commit message also says the alias is added "so the transport can expose
+the internal keyboard", which inaccurately implies the kernel driver relies
+on it.
 
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi b/arch/arm64/=
+boot/dts/apple/t603x-j514-j516.dtsi
+> index bbee373044f94..e564dcecfeebf 100644
+> --- a/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi
+> +++ b/arch/arm64/boot/dts/apple/t603x-j514-j516.dtsi
+
+[ ... ]
+
+> @@ -67,3 +68,20 @@ &serial0 {
+>  &fpwm0 {
+>  	status =3D "okay";
+>  };
 > +
-> +	mtp_mbox: mbox@2a9408000 {
-> +		compatible =3D "apple,t6020-asc-mailbox", "apple,asc-mailbox-v4";
-> +		reg =3D <0x2 0xa9408000 0x0 0x4000>;
-> +		interrupt-parent =3D <&aic>;
-> +		interrupts =3D <AIC_IRQ 0 693 IRQ_TYPE_LEVEL_HIGH>,
-> +			     <AIC_IRQ 0 694 IRQ_TYPE_LEVEL_HIGH>,
-> +			     <AIC_IRQ 0 695 IRQ_TYPE_LEVEL_HIGH>,
-> +			     <AIC_IRQ 0 696 IRQ_TYPE_LEVEL_HIGH>;
-> +		interrupt-names =3D "send-empty", "send-not-empty",
-> +				  "recv-empty", "recv-not-empty";
-> +		#mbox-cells =3D <0>;
-> +		status =3D "disabled";
-> +	};
+> +&mtp_mbox {
+> +	status =3D "okay";
+> +};
+> +
+> +&mtp_dart {
+> +	status =3D "okay";
+> +};
 
-[Severity: Low]
-Should the five mtp_mbox nodes use the generic mailbox@ node name instead
-of mbox@?
+[Severity: Medium]
+Will enabling mtp_mbox and mtp_dart on the M3 laptops (here and in
+t8122-j504.dts, t8122-j613.dts, and t8122-j615.dts) break make dtbs_check?
 
-The Devicetree specification and
-Documentation/devicetree/bindings/mailbox/apple,mailbox.yaml use mailbox@
-for mailbox controllers, as do the adjacent mtp_dockchannel nodes in this
-commit.  The t6030.dtsi, t6031-die0.dtsi, and t8122.dtsi files previously
-had no mbox@ nodes.
+The M3 SoC nodes from commit "arm64: dts: apple: Add MTP DockChannel HID
+nodes" use apple,t6030-asc-mailbox, apple,t6031-asc-mailbox,
+apple,t8122-asc-mailbox, apple,t6030-dart, apple,t6031-dart, and
+apple,t8122-dart.
+
+None of these compatibles are documented in
+Documentation/devicetree/bindings/mailbox/apple,mailbox.yaml or
+Documentation/devicetree/bindings/iommu/apple,dart.yaml, so enabling these
+nodes fails schema validation across all nine M3 laptop DTBs.
+
+Adding the M3 compatibles to both binding schemas before enabling the nodes
+would avoid the dtbs_check failures.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-apple-m=
-tp-keyboard-v6-0-5981a5a9700d@gmail.com?part=3D7
+tp-keyboard-v6-0-5981a5a9700d@gmail.com?part=3D8

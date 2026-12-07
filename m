@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630463;
-	b=de4d6K4qr6Kt/LRSuiH4caNLUwCQOprxPxQlN9JP2VfFM9s++v6+4tSOiNr7RN2Sld1v
-	 9ydnkJ05hoNKy5WtJXlS3U1Vls5bbNQyddWNc/sUcGYXdUNZL7b1Up0yoGCwlYNduOuJu
-	 C8qXNgEwrMY66wRqvR1sV9b2U7g8hIixBTcsIlLKjFZ6ecuywcJJBuY4/BFo2wC0JTtbe
-	 538wTKXBUw0zc4t8dr59CfXUt40T08JrGJE/kxSpYKUR3ChsT14O8vRkcTg+kUv7oDTFM
-	 LBrugzBjTZxf3PqoLJML9ezWxeADv8hj+Z0YVB/QxbnzaQKr0SkRdhmVbQHU/YLvBRw==
+	t=1796631110;
+	b=CURELx1u6qXJRD2f7jIFYaxtyCXT9AgJ7WFW8OpeGjWgY+XJpXAc7qKiZnp7EqamyHni
+	 fZfogAT4uE2LGTHHXEjsIqOp8O25ToEMPLVmdZi1ZBuc/Q28MP+sqOSLblI3lvni58HR1
+	 MX45l8g/Qa21ySElAkmOY78b/QkuiW6Fqj+nz4bqGwKCrwkG6Kc3jcrZ9HsX7OiWyE0z+
+	 2neUc+/Ds3vUQ9BU+H8R/Lh670BOpCS6LjLrJkB7p8b4inY8jH5O1dQA4LNXtuwE0+V/6
+	 U2ZTxIshMrWJC++aFQ2sHwooEEba9CHy7jr2Wf+VCj+YpD7qY3WnYp/qpyvrxOnsX8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631110;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
-	b=PVvPeVrzbEHJa8IYRnbvUm+N4IvRbKadReYCwTrPAWcVg+kp3Ef95+EB7d84HIEogPTp
-	 g7YfG+uTjkoLSGwyMtTfX0cp5CIDhK76kqin0A267Fq8ek5JdHPu3amRLXa/kylFBD33P
-	 rd0SFp7x+vxtrIO3ePL99WX2luduiXJL2Sr5qVDl8JkPJ5jzaDUQOEqY8sVpRLNzZf0g4
-	 ZaMJFAJdKhblzXhP5aks5h8hc9xVZWcNvt31YLHuPt7WV8Gup//I7iI8n9c8U/RxoKb7W
-	 LpO+ZIrOtAREnX8CJBQOUgzyEgBDnrkNuZnVYpvUxOwecRAZkj2/le+f7BlqHaAbODA==
+	bh=oOsvBrmoAGs3maZ3OmFRr1/7bZ8UqiT65mhLFPcmkwA=;
+	b=BzIviersCPp0mnMTWW0q4Y7Ysg5qrOTAnDvCek69+XAKpRNzlmzfU5nGPlV+cpkEO3CU
+	 iDpj5kd+wHERSFSV6gkBYtlrnlm/XYjhcMoszRS8TgvE4i0QY0vxwP2/yTn9QCBteNhaT
+	 Sm1MOEGpKpST3251tQPSS84hUuntnFLBkH05clVzvf4ePJ5OtkRcyEk9jsvTeQGGqZJWT
+	 QNVt26+aKOECGoTx6xtMoazBrTZTn3LeYuwbuttsGv379u3aQy2VrQZfJspiwj68aDno1
+	 2hr3DFWj4Sisc2Eyarmlvj0WNOPXdajdfIscbeQ/nm6eJChLCA0zD+pKyIelirbqMRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/+z8NW/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F52606A31F;
-	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A989C606A31D;
+	Mon,  7 Dec 2026 08:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9861A1F0093B;
-	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/+z8NW/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A181F00936;
+	Mon,  7 Dec 2026 08:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796630462;
-	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	s=k20260515; t=1796631110;
+	bh=oOsvBrmoAGs3maZ3OmFRr1/7bZ8UqiT65mhLFPcmkwA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ok+luNUEomW8lOuco+y1sISrNXOhO89JKjSQX4kkKj0bQ9w1rhRQaTiiaHavw50uw
-	 /GlEVKvDgYl+EgRLkEo2LJRUJI4rJQix+RXV5Y8fnNxiUGj6elmjY48Lh/4hlPlRJp
-	 hBdFgs1v3Y+xm/+wB571LabkfH+fm5OOkflWYC3gP5S211c1Mqkw3O/CBR3QzdCvOA
-	 IpyDrJBd9X9wpvYWj74lzh5gLMXVSnTnEdvYGGnhuhO3q6Gnp/C9AN40KRKWfEbj1H
-	 dcjxP1HSgoTSyD7ukw3HXJTiW/Qm2Cuv2yaAPWGzHVGjx7szWaN3WNCaAEEcbYCayI
-	 NFM50S2hjwvLw==
+	b=L/+z8NW/M9hffgUttC+RLdhAaLXfov6SkD3Qd9LYZpOyVBCpbJ3+VtLJz2fJMYY7S
+	 43qTFn45ODCKAr8QIFd1HrygqpVKv0xz2NY1mJFhDJPRIdJihsGEXDazhxVVje3D9b
+	 fFFDnO1QRU2NQaF91Vas1KG6x1K4uYs43IqPD9sZU0Nm7o278WGGENlfIfWgvI0D07
+	 EP9iGhKZgo26mP+sfC7hsmJYjtW5h3gKE7QhmiCiHh7YJ2f6NriJuGtwTwVBGYz7Fd
+	 zQMhYiF0NhOPABlLkQDwsIeXha2rjmO1HJoUYpdz1KX7OQFRM7sWoALAqT1n+A/VH8
+	 3bl/LQytvynlw==
 Received: from johan by xi.lan with local (Exim 4.100.2)
 	(envelope-from <johan@kernel.org>)
-	id 1xaTec-00000007AqC-09U0;
-	Mon, 07 Dec 2026 09:00:58 +0100
-Date: Mon, 7 Dec 2026 09:00:58 +0100
+	id 1xaTp3-00000007AyE-3rlt;
+	Mon, 07 Dec 2026 09:11:45 +0100
+Date: Mon, 7 Dec 2026 09:11:45 +0100
 From: Johan Hovold <johan@kernel.org>
 To: Leon Romanovsky <leon@kernel.org>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -92,11 +92,11 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 10/33] USB: Pin modules for unregistered interface
- claims
-Message-ID: <axZnukR7a9XCpXm5@hovoldconsulting.com>
+Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <axZqQY8bMV_-exyY@hovoldconsulting.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -108,44 +108,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
+In-Reply-To: <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
 
-On Thu, Dec 03, 2026 at 02:03:32PM +0200, Leon Romanovsky wrote:
+On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
 > From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> A successful CDC-ACM control probe can claim its data interface before
-> registration. If data registration fails, cleanup can race with module
-> unload when no tty is open:
-> 
-> Thread A (cleanup)                            Thread B (unload)
-> 
-> usb_driver_release_refused_claim(data)
+> The USB-serial core allocates each USB driver on behalf of its serial
+> module, which deregisters and frees it during module exit. Registering
+> through usb_register() instead identifies the USB-serial core as its
+> owner, so a module reference does not retain the driver's allocation.
 
-This function is not added until later in this series so this
-commit message does not make much sense as it stands.
+The change itself is fine (and restores the original intent) but there's
+no mention of this patch in the change log and not clear from this
+commit message why you want to fix it now (e.g. as nothing takes a
+module reference until later in this series).
 
->  usb_unbind_interface(data)
->   acm_disconnect(data)
->    usb_driver_release_interface(control)
->     device_release_driver(control)
->      device_release_driver_internal()
->       __device_release_driver()
->        klist_remove() [last bound interface]
->                                               delete_module()
->                                                acm_exit()
->                                                 usb_deregister()
->                                                  driver_unregister()
->                                                   bus_remove_driver()
->                                                    driver_detach()
->                                                     [empty list]
->                                                free_module()
->    [resumes in freed acm_disconnect()]
->    tty_port_put()
+Note that this will also affect the async_probe module parameter which
+will now control both the USB driver and the USB serial driver.
+
+Also it seems most of the findings in this series are LLM-assisted but I
+couldn't find any mention of how you used LLMs or links to Sashiko
+reports etc.
+
+> Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> Keep the module name separate from the USB driver name so built-in drivers
+> also link to the correct module.
 > 
-> The empty list lets unload skip the USB device lock and free the module
-> before the callback returns. Hold a module reference through registration
-> or cleanup, preparing for the cleanup added next.
-> 
+> Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
 > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> ---
+>  drivers/usb/serial/usb-serial.c | 4 +++-
+>  include/linux/usb/serial.h      | 4 +++-
+>  2 files changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+> index 4a19621f08ba..ccbd0875339a 100644
+> --- a/drivers/usb/serial/usb-serial.c
+> +++ b/drivers/usb/serial/usb-serial.c
+> @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+>   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+>   * @owner: owning module
+>   * @name: name of the usb_driver for this set of @serial_drivers
+> + * @mod_name: name of the module containing the serial drivers
+>   * @id_table: list of all devices this @serial_drivers set binds to
+>   *
+>   * Registers all the drivers in the @serial_drivers array, and dynamically
+> @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+>   */
+>  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+>  				  struct module *owner, const char *name,
+> +				  const char *mod_name,
+
+Please keep owner and mod_name together here.
+
+>  				  const struct usb_device_id *id_table)
+>  {
+>  	int rc;
 
 Johan

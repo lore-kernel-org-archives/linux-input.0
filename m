@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796647168;
-	b=K3iQkqcqyhCxqLU+9Q9X5VzV3YuNjwG3JmUEu11XPo5oF6tK2OIlGlCURCyEtQwOIBFS
-	 XfmHzbS2ZsduVyXBQLMRHwpmXBsH3aGbk3ppmCtwZgc0K3/PN5Msf4uLIfNuh6sAORjbD
-	 tlB173RS2ICqjK72zyEaR8TJqWs9f0UJb+MT6X9YJuCqwT6pJansSWrWXpsv6Fknfaxcz
-	 iK901vbu1Us7HebNIqqWjVItZmUBvJ7pr81uDIIt5322IA3dho0KKWYD0pbS5Qah6W8zz
-	 nzvcMaP7sEkw073Ml0/Are70PpiLI40DwDYa2nmDCP4n/j6XIXhcnr/6OSP7A6JIa2g==
+	b=PbdT9ouMK4mrpnwzzZYF7C5mX4YQrb0bEu2mn6WKyA+BAp/TxSC5Iiv6T3EfxxcDube7
+	 +3dEst8SCcIeXG96uQl4onT2OnF+J8ROoR2U/zz5RDiQY3nyJ/cWiCmvj5W8e1V9TMfG2
+	 pMmtyuV4nbxjmIppF+ZH3VxtQJ8grEjbd/30gYSTOwOhEzvWCUxxO3zEvb7827zyYV9Kz
+	 ntmQ0eWQw4AyyHO0j9FMIWUhD71witZqaElYV4x7OHB/Xl3cnutYRl7LjDAojmFDooh8e
+	 NYxgL5DfvjABfqYdRdmTcnfr9dJ87Bi4uD/uHKKXdik0h42z4Vh2nnOPiSpeqyDft8g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796647168;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D+UrJxfv6XgvULGSYVclfF7b1+ksXsOn0Wa4HDEnEYI=;
-	b=uyDlN7DpalkHYoI/zmS+w95vY5up/+LQE+/29SEOWhjJoz5OXpHDZN1tW4/enaXiksFp
-	 PjP5/jCfGKQLvSHZ/Qp7UMU2ItCutEEJq1LYVBKx7VW5PVQYE9TNhGPsxDrnnz3261Pto
-	 YRW7O0txqKl3AMWLeezXT3vQq0tXN0/sU3Y7F68AVBWYWh+PJctdiHk3HZLlsxvSjC+0n
-	 pNxCQgVBijbVf+2sqplHohQiejKrzL/TL50nM5DPEINfnHY57Cszm4gaGHVBVyf/FA7S8
-	 SGYBdOIAu7q5BHLWkllbBDqCUWAr9prBF6JJSFoUkw7aAAcVT/+iAK6kxKED9VTH+IQ==
+	bh=G4e5JEwvS/JRoHR7hw1qfYmHnQk6r5JL9PPNJygkEhg=;
+	b=Mjq2yDtrFzIQxfHuXiycRWA0BeGZqgVMAV1kAz81Zwz0+z55Hvc045ylfUy0wSupuDrZ
+	 WHMMaL5FKBZlnx7qvxl2RnUdvZgxE8WICxmGT1p6mA+6pHLzPh0kA2m/gABKhu31JJUCD
+	 IzxS8xg027Yieo4g+tLbxJ/EN3tZzYWJCNYFjAImiZMqfLQB9J4YvZnrMjZdO+3nVBmP1
+	 t88n6zYV69pjKsJp7RcywnSOym72DVulo76DkomV+NWtxSz5pulKXO1GFK2EtlYUusvtm
+	 doaI+rDuVeV1KhySVWUo2EajgmTFk/zG3TTqQhaa77Xl5ZXcbtp/8LvbJE5R+mP7+Vw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlveV3W5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TY2u8q7/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DE960A261A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D74606A691;
 	Mon,  7 Dec 2026 12:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlveV3W5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TY2u8q7/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796647168;
-	b=OlTsD56irXSzShSzDxJ6hdGdljZ19ekBuuxU79co4Ch2GIS4kEtngFzTIV6STOMnMd9h
-	 jSkBElgX4c6xZxlVsCz+rTwwrrGHXAvEjTvBJHfBwPTboXhZmGTWB2X/xZs0j5vxS6mg6
-	 fhYG7m2cgPWIBlPOf+tRRibJtCCJfRL2brw2wlJOksGajmbdfAhO1exEcsUmGQu0cD3jB
-	 XHn8KmlOcJQ4i6z+l6Gec80ah2ro8HuDAYqX9pkHuXVd69ESvQka1ufS9c0LWksjDkSrZ
-	 koLdMrE70HiSyJqeGzBd/GeP0e3JamMQSrJu9FozNw+9VLDChXRceOksTLv3TQYA5AA==
+	b=Bun/2t1yzAo6xoSuMDi/8VLfvR+hTS1kxWTBHJ8/AHe/HPjutuXEzZR086G73JTbLAQg
+	 RpZ+0EzHYkayvWHFIyMTRPwHvcT5cwT3O4U9fH+zOPVAZGpeSwuuJxmKuK3R/MbnxZgoa
+	 AAMHjeuvlG2yOIthkX5n1hPwD2cWJJr4quJBIaDfdfIn/IULgcDHqML6ijZPEcbq5++67
+	 rjQsemkI8VxUALxW2JYLy35TyohefDE5rJRz6pLfCJi5q39xpLOGPG05BFmRNedr+lm+N
+	 pj8viyw0xvhzMjKuYcYdSyL51XIg8QrEWsAvCeD+Te1jI0g14j/sX3l4c/lM/QW2Deg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796647168;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D+UrJxfv6XgvULGSYVclfF7b1+ksXsOn0Wa4HDEnEYI=;
-	b=WJyWGiziKXmtoZtQqVl3U0MtH/thnc0o+BVsyWF+Kaj9Y4Q4jO77dfLFJzoBM6sgmj2k
-	 ph5FJ8p8wVkx1AQ1U+g4PdN8xwHwHjr7BuCqahhXb2+kJtffM4ZUFSFq8/HlKBKGvldcD
-	 DGf5U3bwXMdn7N73yzGYcYZ+WBOkRVj2cknX2+O/LveZ/4gObjPmOt6hbQJ21t8RV1uO3
-	 ensJimyfjujv360zwjaaHl8/FedoHG6eAdW9jE0cfcp0+d1mRUuLYMzG58E/tmZBjDWRE
-	 seFlncrnCicJLhBN7VpoISdvCs5t/U1pEs1ZrH5nem41peC/B+/o3hq8Wbc3QaGMhvw==
+	bh=G4e5JEwvS/JRoHR7hw1qfYmHnQk6r5JL9PPNJygkEhg=;
+	b=UJqZvPE5YL/mCYKQzp+I5FT6kGd1P5LD92kfpT+ZSaN0xTb5MMFJA8nW5VPpLx6EIjd5
+	 EyKhGPxEDf77y42EGsQjnlAiaYn3obqhy9BvaR80WJxAWTwM3eD91TkV52DbQXmg2e/Gc
+	 2k8XgpIKng6UKzxoY5bdLSu8TVU5UbjaIb1B3PsU4K7onaJf3FYQMpYcHa/kHhcZFIzPH
+	 IjQjOVceMkmbHLxqhS4A+i3vNnsXvQQhE0Tg3UQH7ApChVFVv2NG/PoCYNKLIhkNBlC9N
+	 z1uNSXmwhcYKYJfW1tsI7srismjL3MYBHrs35CdQn+SGkRaW5iGLQubb3ChOANV2H0Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF4BB1F00A25;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A8D81F00A1D;
 	Mon,  7 Dec 2026 12:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796647168;
-	bh=D+UrJxfv6XgvULGSYVclfF7b1+ksXsOn0Wa4HDEnEYI=;
+	bh=G4e5JEwvS/JRoHR7hw1qfYmHnQk6r5JL9PPNJygkEhg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LlveV3W5DG4pb9FJ7ARvG+HhcRaikxKYPqBayydTaW8jEzV67bgwJ9tmdOxFAz0nr
-	 jA7lMKqjKGPH/aECKKmFq1+0erMoVVOZqj649WLc4GOdNED9lWRePxvawVL0MC5ESa
-	 ZhUh8xUcI5sVEza6VIr7qrzjAQNJHMTsxUfoRMbpElbiD1y4ryIDWW7fdFu1JtsLOO
-	 C9x+vjORPdPnE8hBt6lIi3AUQ3yK7zbnfjidn0UEO0zYKI7UBXb64uSHOYpf7nyNqI
-	 rINphJNykdwbK5Sf7mQC2vrJF483Beht+iDe9Lo1fj8p773tsA+aGEe52vJgezzUTq
-	 rqLm85kyCP34w==
+	b=TY2u8q7/gYeaaADcxryeUVHxN5JnVhugtZNmqRILc1RMDtMMJWW3jhMMj4+g8X6FP
+	 1FhTRhWxfV9PRlt7PKpp5Fhp2iV4czGaz2nMwM7eUFh/Wpesh14cAOzZNZ1M7nf2wg
+	 kxr60oiYEKK0MOMREjiZi9vsdYB2oYYQqP8hPD8ddJ5L4RIa4/Z8KpK7dqrZ8AejW2
+	 z+uXPI8XmrfGNiLuVkGoc7ZFJvhD2YFtI4n/0meNjShsErUy91UGjtEfH2i9t1krlk
+	 +ThekVLNcQ24cWNq19W3fV1m7tiE90ymgFT+Jj678VS4x01w5LskiiK66od5r0l7e0
+	 K6CTMe2VG1hzQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 388A750D0F;
+	by lkml.kernel.org (Postfix) with ESMTP id 0D53750D0C;
 	Mon,  7 Dec 2026 12:39:25 +0000 (UTC)
 From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+r4nd3l8888.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 13:39:30 +0100
-Subject: [PATCH v8 10/10] mfd: axp20x: Add the AXP192 power key cell
+Date: Mon, 07 Dec 2026 13:39:29 +0100
+Subject: [PATCH v8 09/10] Input: axp20x-pek: Add AXP192 support
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-axp192-v8-10-26fc6a4890b4@gmail.com>
+Message-Id: <20261207-axp192-v8-9-26fc6a4890b4@gmail.com>
 References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
 In-Reply-To: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
@@ -98,11 +98,11 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Alex Bee <knaerzche@gmail.com>, 
  =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647162; l=1490;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647162; l=3591;
  i=r4nd3l8888@gmail.com; s=20261206; h=from:subject:message-id;
- bh=NZefMWe4d2AUW9bBG0f5XrUcyOJeMcgTQF/liKfZ/TA=;
- b=3/LUi6XmdSfT/nqocHZptOXm/XRQUSias6Dte96qvNnXA1kzJUFuxRmI/ImYoeOfqOOE9UaOV
- qsk2dX8NJk8DZ8bkwTJ9S1gL6KNoIfygUXAIUfyMhOp/5eDvT9ApmD9
+ bh=izcHx37Gw+1LAUKwsshqNIu1t+ixc9AHz+Xuk5CWeV0=;
+ b=FNGQ4GmJuR+bm6GzSWUINkyNJoK3aqj/b86e5ZNoK2k1P53McbZyE7JFuadgXbufItHVy1TVe
+ B0x8iZpjPd0B9tQQ7YK9kSKSzpnAkecQcbvDZb892FlnCGadh/dpamd
 X-Developer-Key: i=r4nd3l8888@gmail.com; a=ed25519;
  pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
 X-Endpoint-Received: by B4 Relay for r4nd3l8888@gmail.com/20261206 with
@@ -113,43 +113,111 @@ Content-Transfer-Encoding: 8bit
 
 From: Molnár Máté <r4nd3l8888@gmail.com>
 
-Register the power key for the AXP192. It only has short and long press
-interrupts, which are passed to the axp192-pek variant of the
-axp20x-pek driver under the usual PEK_DBF/PEK_DBR names.
+The AXP192 has no rising/falling edge interrupts for the power key.
+It only raises short-press and long-press events, after the key has
+been released. Add an axp192-pek variant that reports each of those as
+a complete press, so userspace sees a normal KEY_POWER press/release.
+
+The AXP192 also encodes the power-on time differently: 128, 512, 1000
+and 2000 ms, so give it its own startup time table.
+
+Set the variant info before the input device is registered, as the
+interrupt handler now uses it.
 
 Signed-off-by: Molnár Máté <r4nd3l8888@gmail.com>
 ---
- drivers/mfd/axp20x.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/input/misc/axp20x-pek.c | 36 ++++++++++++++++++++++++++++++++++--
+ 1 file changed, 34 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mfd/axp20x.c b/drivers/mfd/axp20x.c
-index 4d770e718..f9bf06ddb 100644
---- a/drivers/mfd/axp20x.c
-+++ b/drivers/mfd/axp20x.c
-@@ -363,6 +363,12 @@ static const struct resource axp288_fuel_gauge_resources[] = {
- 	DEFINE_RES_IRQ(AXP288_IRQ_WL1),
+diff --git a/drivers/input/misc/axp20x-pek.c b/drivers/input/misc/axp20x-pek.c
+index a02cdabcf..0a53d4ce8 100644
+--- a/drivers/input/misc/axp20x-pek.c
++++ b/drivers/input/misc/axp20x-pek.c
+@@ -35,6 +35,11 @@ struct axp20x_info {
+ 	unsigned int startup_mask;
+ 	const struct axp20x_time *shutdown_time;
+ 	unsigned int shutdown_mask;
++	/*
++	 * The PMIC only reports short and long presses after the button is
++	 * released, not the edges, so each event is a complete press.
++	 */
++	bool press_events_only;
  };
  
-+/* The AXP192 has no PEK edge interrupts, only short and long press events */
-+static const struct resource axp192_pek_resources[] = {
-+	DEFINE_RES_IRQ_NAMED(AXP192_IRQ_PEK_LONG, "PEK_DBR"),
-+	DEFINE_RES_IRQ_NAMED(AXP192_IRQ_PEK_SHORT, "PEK_DBF"),
+ struct axp20x_pek {
+@@ -57,6 +62,13 @@ static const struct axp20x_time startup_time[] = {
+ 	{ .time = 2000, .idx = 3 },
+ };
+ 
++static const struct axp20x_time axp192_startup_time[] = {
++	{ .time = 128,  .idx = 0 },
++	{ .time = 512,  .idx = 1 },
++	{ .time = 1000, .idx = 2 },
++	{ .time = 2000, .idx = 3 },
 +};
 +
- static const struct resource axp313a_pek_resources[] = {
- 	DEFINE_RES_IRQ_NAMED(AXP313A_IRQ_PEK_RIS_EDGE, "PEK_DBR"),
- 	DEFINE_RES_IRQ_NAMED(AXP313A_IRQ_PEK_FAL_EDGE, "PEK_DBF"),
-@@ -956,6 +962,10 @@ static const struct mfd_cell axp192_cells[] = {
- 		.of_compatible	= "x-powers,axp192-usb-power-supply",
- 		.num_resources	= ARRAY_SIZE(axp192_usb_power_supply_resources),
- 		.resources	= axp192_usb_power_supply_resources,
-+	}, {
-+		.name		= "axp192-pek",
-+		.num_resources	= ARRAY_SIZE(axp192_pek_resources),
-+		.resources	= axp192_pek_resources,
- 	},
- 	{	.name		= "axp20x-regulator" },
+ static const struct axp20x_time axp221_startup_time[] = {
+ 	{ .time = 128,  .idx = 0 },
+ 	{ .time = 1000, .idx = 1 },
+@@ -78,6 +90,14 @@ static const struct axp20x_info axp20x_info = {
+ 	.shutdown_mask = AXP20X_PEK_SHUTDOWN_MASK,
  };
+ 
++static const struct axp20x_info axp192_info = {
++	.startup_time = axp192_startup_time,
++	.startup_mask = AXP20X_PEK_STARTUP_MASK,
++	.shutdown_time = shutdown_time,
++	.shutdown_mask = AXP20X_PEK_SHUTDOWN_MASK,
++	.press_events_only = true,
++};
++
+ static const struct axp20x_info axp221_info = {
+ 	.startup_time = axp221_startup_time,
+ 	.startup_mask = AXP20X_PEK_STARTUP_MASK,
+@@ -200,6 +220,15 @@ static irqreturn_t axp20x_pek_irq(int irq, void *pwr)
+ 	struct input_dev *idev = pwr;
+ 	struct axp20x_pek *axp20x_pek = input_get_drvdata(idev);
+ 
++	if (axp20x_pek->info->press_events_only) {
++		input_report_key(idev, KEY_POWER, true);
++		input_sync(idev);
++		input_report_key(idev, KEY_POWER, false);
++		input_sync(idev);
++
++		return IRQ_HANDLED;
++	}
++
+ 	/*
+ 	 * The power-button is connected to ground so a falling edge (dbf)
+ 	 * means it is pressed.
+@@ -311,6 +340,7 @@ static int axp20x_pek_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	axp20x_pek->axp20x = dev_get_drvdata(pdev->dev.parent);
++	axp20x_pek->info = (struct axp20x_info *)match->driver_data;
+ 
+ 	if (axp20x_pek_should_register_input(axp20x_pek)) {
+ 		error = axp20x_pek_probe_input_device(axp20x_pek, pdev);
+@@ -318,8 +348,6 @@ static int axp20x_pek_probe(struct platform_device *pdev)
+ 			return error;
+ 	}
+ 
+-	axp20x_pek->info = (struct axp20x_info *)match->driver_data;
+-
+ 	platform_set_drvdata(pdev, axp20x_pek);
+ 
+ 	return 0;
+@@ -393,6 +421,10 @@ static const struct platform_device_id axp_pek_id_match[] = {
+ 		.name = "axp20x-pek",
+ 		.driver_data = (kernel_ulong_t)&axp20x_info,
+ 	},
++	{
++		.name = "axp192-pek",
++		.driver_data = (kernel_ulong_t)&axp192_info,
++	},
+ 	{
+ 		.name = "axp221-pek",
+ 		.driver_data = (kernel_ulong_t)&axp221_info,
 
 -- 
 2.43.0

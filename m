@@ -1,62 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614884;
-	b=yEhwah94okXNYIpICB57qVTiETlZ0Egtp951lEVOLt+FAYMZEjhcISokKsMCLO+9Ex9P
-	 9Xp6+d528746uG0CHFqYdJgiuGb++xQ69bRXiztqFx/noDvpH4bA54mkSu1pLjtdXxVYk
-	 9DAHRZOZO/z3iQoKuQjkGCPwPczFM5dQjVXlycwRXVQAvc7wsacLfFH5TdhhjEmb92o4i
-	 Px+JHd8VDEepADrscdKdAoLmSbfrLI3Y6HgdE1nS/Aon3d80u5AlXR3op68P1V9z9kOuI
-	 kHxomu088XU55JbaOotgZo8VrKH2grlt2wMRC/FZ/cU3XtaGAGIJNXTYk65wRsO2nMw==
+	t=1796618027;
+	b=UwEk2bgTqAw71siT3HPPt22F7cV05SVAZ0w7JQy1BRz4vuZYTHVoGjxw+GFzQDh+mknZ
+	 P2AFuC2lGN4y7e4krHDt14L75mp0mFweVNqjNuqj/fj62jLYI7s+mo/xJwybtCZ5a9mNh
+	 NyUHqRhR8/Jf21HwhP4pXuS6RtYTXLJXiAw5FQ0GbgiGqR7MWTtzabFQUZ577CBB4HHNr
+	 Kfl+CTeUzf8Of+/PlvpLfXOnYTQUa+cGv1BjxgN71a6lP0KnwOY9yJkZZG1q3F+KMbSNU
+	 bPlNCCGN5+AaNQmQOeyH+pgN7Qqw2xDk5REN0OZ8SqbMrxmOLT5vZEGIfbGTSzjnXPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614884;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
-	b=UR05P50qeSjt2oPAyPJDibhFndKp6vx4evAYHNVbaMRpjC60Z0RPG+hIDmPWXXC+V3yg
-	 9OeS3sKvZB9TRpggxMndfj/PXEGbNzKneahDV//Qj2qTVCOT2OicxGsajUX6MxR8rnsc5
-	 t5nG0oqU1LQ0tD9pRTR/g2Qo3OY31zC0JNv3la8nVCcM+DwAGDQIhN48E769IiIzcfsuA
-	 Fj4IBrOpPo//OGIc5VBETk06dY/zJ7FTFHnxxcI9vhQJzqyzzmb1QWTGor0P3oIcovrmD
-	 tJV5P8XSFO0pdB2bxtgJe/BzHobds+NeDvFY+/cZ3TFXHMAt1/C+PTKFOZPWNH3KsAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618027;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jSrCo/PINIlEsOA7XdpvadRF95/0Iekp+S578yk7dzI=;
+	b=fwE9UT8GT9TkXiLtkpQ9CU2mihoniDx9YqAVWyK8qbdlEZ4wdIidPQovHvbDfPvFUgiJ
+	 KvqYfJbLfeHu79XHP6o0XbNX0PG1aFYinavliDPZskc9dipzcT5upIghiWAT2B+MfKiMw
+	 agfiYmUjqeI+QnPA3uc2W8Sx1wQz+yhdjGyAxi3Awo+CWkPxQGyYWfER86W42FJBmOF8O
+	 9Io+/TEk1lbYjSm8iEZOITxuJGUsgBKNG7bI1kILeB7mTBo/qZ7g3T27BWMquv7evhO6t
+	 irXAMbw/dSVwMCcjCg2dJcyhmE8hKEbDZHtX1D6o3p5GmuEJUGMhF4gfrXYLhd8yIvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="XyERq/wX";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE96606A31D;
-	Mon,  7 Dec 2026 03:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B010C606A31D;
+	Mon,  7 Dec 2026 04:33:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B010C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZA5dfy2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8191E1F00936;
-	Mon,  7 Dec 2026 03:41:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614884;
-	bh=z21B7AjLdK4YCctb3rq4xzbWJUytEr9uxOxRXtMai2k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZA5dfy2jJy5YskQdkHZP3hejpNmiMmTwdL8QKVtLW56cMz7JYHg27qaNkBki06pNI
-	 4ZD2Kd0FHicVbh/t0dcAsTfbkmTjDZMe4Fy7E3TXgXuQhiUMskoNUZkNCkqkLuvs3F
-	 0pAxmB84/Vzh95QGqurqSivwMUlnSc7yIq6IkU/tFw9nu9HkiII1CDDTnBQwxgY53g
-	 6v6dicoRnZhIVy6n1da/w/6CsKeDoqZ5/cmkGwu+U5bCVNgge3JMzZ59Y7SmsZUrsr
-	 GCKVX4o8Dg4eKlL8HJTyZQKs8UKe/ChQ1uuVpOSikyzrVSdaanEBtDeEjMs5HFTuIm
-	 jgc5zK5KQQU8Q==
-Date: Mon, 7 Dec 2026 04:41:20 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, 
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>, Casey Connolly <casey@connolly.tech>, 
-	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev, phone-devel@vger.kernel.org, 
-	Andrey Derkach <gabin278@gmail.com>, Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
- PMI8998 haptics child node
-Message-ID: <20261207-proud-valiant-mamba-12ef61@quoll>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XyERq/wX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Content-Type:MIME-Version:From:To:Subject:Date:
+	Message-ID; bh=jSrCo/PINIlEsOA7XdpvadRF95/0Iekp+S578yk7dzI=; b=X
+	yERq/wXqeioPVDN1+fS/LwEWhWeF2/0wTu8CMk8FLqbKDsxtYFk5u9LKDHahxV31
+	tmrUnu9ZYCpG+z0vQpy6qJmLUo/xeaAm2Qf4nypzQuL+oci48H/PBIKuiEv+7Nib
+	ltWKDCLJzFAcYbFWdWr54aF9RtqXDG8esQhos8ULuM=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -66,45 +50,126 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
+From: Zeknes <zeknes0202@163.com>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+ Joonhoe Kim <26rote@gmail.com>, linux-input@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: aw86927 - handle the AW8693X play and boost
+ register layout
+Date: Mon, 07 Dec 2026 12:33:29 +0800
+Message-ID: <179661800997.426268.14973275805120373288@163.com>
+In-Reply-To: <20261124045040.559317-6-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261124045040.559317-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261124045040.559317-6-xiaqinghuan@mail.ustc.edu.cn>
+X-CM-TRANSID:_____wD3H_0aNxZrZ5q7MQ--.52832S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZry8Gr47Zr4DXw4rXFWrZrb_yoWrAry8pF
+	45Ca4DtrWjgrWIkw1vkr1vvFyxurnagrsrX3sFg3s3J3ZxJw48Krn3tw1IyFyvyFy5Kw15
+	G3Z2vF1qvr4DW3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Us6pPUUUUU=
+X-CM-SenderInfo: x2hn0vbvqsiji6rwjhhfrp/xtbC-ho0a2sWNxoEPwAA3Q
 
-On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
-> The haptics child node currently validates only against the
-> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
-> which describes the older haptics module in PMI8998 with a different
-> register layout.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+Hi Qianhui,
 
-Probably the Same comment as before - this depends on the previous patch
-so your cover letter, or better this changelog, must clearly state that.
+While testing this series on the Lenovo Legion Tab Y700 Gen 5 (TB323FU, two
+AW86937 on one I2C bus), I found two register differences in patch 5/6:
 
-> ---
->  Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> index 7a889d8883835..3ed0e69e43ad2 100644
-> --- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> +++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
-> @@ -166,17 +166,19 @@ patternProperties:
->        - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
->  
->    "gpio@[0-9a-f]+$":
->      type: object
->      $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
->  
->    "^haptics@[0-9a-f]+$":
->      type: object
-> -    $ref: /schemas/input/qcom,spmi-haptics.yaml#
-> +    oneOf:
-> +      - $ref: /schemas/input/qcom,pmi8998-haptics.yaml#
-> +      - $ref: /schemas/input/qcom,spmi-haptics.yaml#
+1. PLAYCFG3 (0x08) AUTO_BST stays at bit 4 on AW86937/AW86938, the same
+   position as on the AW86927; bit 2 is BRK_BST_MD. Writing BIT(2) instead
+   of BIT(4) therefore leaves AUTO_BST disabled during RAM playback and turns
+   the brake-boost mode on.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+2. VBATCTRL (0x4c) bit 6 selects the software tracked VBAT value when it is
+   cleared on AW86937/AW86938 as well as on the AW86927, so writing 1 selects
+   the RAM/hardware VBAT compensation instead.
 
-Best regards,
-Krzysztof
+The proposed fix below programs PLAYCFG3 bit 4 for AUTO_BST, clears
+BRK_BST_MD on the AW8693x parts, and uses the software VBAT mode for every
+model. The AW86927 path is unchanged.
+
+Tested on two TB323FU tablets (mainline v7.3 plus this series, Fedora 45
+aarch64): while playing, both chips read back PLAYCFG3 = 0x10 and
+VBATCTRL = 0x00, i.e. AUTO_BST enabled, BRK_BST_MD clear and software VBAT
+mode selected. Without the fix the writes in 5/6 leave AUTO_BST (bit 4)
+clear and set bit 2 instead, and select the hardware VBAT compensation.
+The patch applies cleanly on top of v4 5/6 (and on top of the full 1/6-6/6
+series), checkpatch.pl --strict is clean, and
+drivers/input/misc/aw86927.o builds with W=1 and -Werror.
+
+Would you consider folding this into v5, or taking it as a follow-up?
+
+Thanks,
+Zeknes
+
+ drivers/input/misc/aw86927.c | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
+index 782ce3634..909451022 100644
+--- a/drivers/input/misc/aw86927.c
++++ b/drivers/input/misc/aw86927.c
+@@ -50,11 +50,11 @@
+ #define AW86938_PLAYCFG1_BST_7000MV		0x09
+ 
+ /*
+- * The AW8693x parts move auto-boost to bit 2 of PLAYCFG3 and stop playback
+- * by selecting the dedicated stop mode and then issuing a GO, unlike the
+- * AW86927 which has an explicit STOP bit in PLAYCFG4.
++ * On AW86937/AW86938, AUTO_BST remains at bit 4 of PLAYCFG3 while bit 2 is
++ * BRK_BST_MD.  Playback is stopped by selecting PLAY_MODE_STOP in PLAYCFG3
++ * and then issuing GO in PLAYCFG4, unlike AW86927's explicit STOP bit.
+  */
+-#define AW8693X_PLAYCFG3_AUTO_BST_MASK		BIT(2)
++#define AW8693X_PLAYCFG3_BRK_BST_MD_MASK	BIT(2)
+ #define AW8693X_PLAYCFG3_PLAY_MODE_STOP		3
+ 
+ #define AW86927_PLAYCFG2_REG			0x07
+@@ -290,7 +290,10 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 	case AW86927_RAM_MODE:
+ 		err = regmap_update_bits(haptics->regmap,
+ 					 AW86927_PLAYCFG3_REG,
+-					 AW86927_PLAYCFG3_PLAY_MODE_MASK,
++					 haptics->model == AW86927 ?
++					 AW86927_PLAYCFG3_PLAY_MODE_MASK :
++					 AW86927_PLAYCFG3_PLAY_MODE_MASK |
++					 AW8693X_PLAYCFG3_BRK_BST_MD_MASK,
+ 					 FIELD_PREP(AW86927_PLAYCFG3_PLAY_MODE_MASK,
+ 						    AW86927_PLAYCFG3_PLAY_MODE_RAM));
+ 		if (err)
+@@ -313,8 +316,7 @@ static int aw86927_play_mode(struct aw86927_data *haptics, u8 play_mode)
+ 					 AW86927_VBATCTRL_REG,
+ 					 AW86927_VBATCTRL_VBAT_MODE_MASK,
+ 					 FIELD_PREP(AW86927_VBATCTRL_VBAT_MODE_MASK,
+-						    haptics->model == AW86927 ?
+-						    AW86927_VBATCTRL_VBAT_MODE_SW : 1));
++						    AW86927_VBATCTRL_VBAT_MODE_SW));
+ 		if (err)
+ 			return err;
+ 
+@@ -393,13 +395,9 @@ static int aw86927_play_sine(struct aw86927_data *haptics)
+ 		return err;
+ 
+ 	err = regmap_update_bits(haptics->regmap, AW86927_PLAYCFG3_REG,
+-				 haptics->model == AW86927 ?
+-				 AW86927_PLAYCFG3_AUTO_BST_MASK :
+-				 AW8693X_PLAYCFG3_AUTO_BST_MASK,
+-				 haptics->model == AW86927 ?
++				 AW86927_PLAYCFG3_AUTO_BST_MASK,
+ 				 FIELD_PREP(AW86927_PLAYCFG3_AUTO_BST_MASK,
+-					    AW86927_PLAYCFG3_AUTO_BST_ENABLE) :
+-				 AW8693X_PLAYCFG3_AUTO_BST_MASK);
++					    AW86927_PLAYCFG3_AUTO_BST_ENABLE));
+ 	if (err)
+ 		return err;
+ 
+@@ -639,7 +637,8 @@ static int aw86927_haptic_init(struct aw86927_data *haptics)
+ 				 AW86927_PLAYCFG3_REG,
+ 				 haptics->model == AW86927 ?
+ 				 AW86927_PLAYCFG3_AUTO_BST_MASK :
+-				 AW8693X_PLAYCFG3_AUTO_BST_MASK, 0);
++				 AW86927_PLAYCFG3_AUTO_BST_MASK |
++				 AW8693X_PLAYCFG3_BRK_BST_MD_MASK, 0);
+ 	if (err)
+ 		return err;
 

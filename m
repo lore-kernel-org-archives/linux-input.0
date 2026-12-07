@@ -1,77 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635792;
-	b=BP4Um6qtp5P8les3CfIaeJ/tNtzyZMED6MwLjH5DV1f/9qqq07XN50aqQJ/NMtP6cXor
-	 zaqWRNP8m8TjYLbiXLABH6YSKdSfv25+DASagdFeSr82vRUl9eUjyckMr91ZgivOa4Omk
-	 vRkHh5BAln+WFvtbj1vJ54kUz96lPVrpLeo+61TDL8wenwLs5QsUKRKEOF2DVHWnxxH90
-	 +7WGkvPUbUMjs+rqIi8yzNReeNrfBIYHZm1ApLaKICH7Td86vB+r300D0ibmK+GqXMsx4
-	 e5kH7jmGMI7sYUsFRIjugEy/bIEorGwaI9vfBWiMahtqXhCrKSsmZfCx/N44wFSrbMw==
+	t=1796635927;
+	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
+	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
+	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
+	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
+	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635792;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Tj1aMsAyYzaOGT5q9LfHILxaFxGfrBaE3bC8pi3zMy4=;
-	b=aEai8EZHKBh/BOt9Obuq1wPaPhNK2q6M4mFI+jSzmfo6Wm9iOfYS9jZF9XOQVS6oTFuw
-	 pTUdUYiwyABzAj4Q35uxHWh52Oq83W5broZSP7mfVboLnW7mLODF00gI2TIK8FtM0wgqE
-	 Vi3O7owyTLyVoq8BiwKorwg0rzODC8VaJ80sQoqoihBdnw/OX6s+0hfK0FjrLDLrBVlHa
-	 XJadKNed2jKZFHZgc4whxS79jaE81Cy2BsshFPD8uZOYsfqupItga2fWL9f6S9of9Zz3u
-	 4FUvlDQhNI5H1KWtKhd1I1ZsctTjbufABr4KvWCEp9yj3b7nABljUdho52A+289VAkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
+	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
+	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
+	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
+	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yq3eW9ul;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAAF606A691
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 09:29:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DAAF606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
+	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yq3eW9ul
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796635786; x=1828171786;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Tj1aMsAyYzaOGT5q9LfHILxaFxGfrBaE3bC8pi3zMy4=;
-  b=Yq3eW9ulog6tIN6mOwDANCpIbmNqU+7Wumw+Kj8kdFP2SroAeHGctiYM
-   oR3nMiwWrIODYvU8Hp0qk2KJNbRuvwNXdWqo+pAHsT9pHdidwpuZagElZ
-   99kgWTu6YQ5dlE/RLK3SCrOC5qvbvbdy+xYFaO2kZmpASFFsacScq1wDo
-   AaTHlx9RJSNZOvxlfVs0BUDzmsK1EMqR4NK43vZeMieNv4nBAZ2EGOXFj
-   T1cMvceQGyDHRuWp6/dS3nSBUiHYWNdf9FdzsglZOvBpSpiDR5rHfJ1zH
-   2XDVlwuw6AUDmn7gjYqEmiMaI44fOj4bCpHdcFWGdef4re3Um2SVliSoq
-   w==;
-X-CSE-ConnectionGUID: BBCqg0R3Qq6/cr0Jz2pIYA==
-X-CSE-MsgGUID: +W3r319oQjqMA4stDI20GA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5546727"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5546727"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:29:45 -0800
-X-CSE-ConnectionGUID: ugpz4AjGRA23VjxFaHrnKg==
-X-CSE-MsgGUID: pZ/YI0q/QR+KOlTqTpc3lQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15235522"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa010.fm.intel.com with ESMTP; 07 Dec 2026 01:29:44 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1003)
-	id EB06498; Mon, 07 Dec 2026 10:29:43 +0100 (CET)
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-input@vger.kernel.org
-Cc: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Subject: [PATCH v1 1/1] i2c-hid: Combine depends on DRM || !DRM
-Date: Mon,  7 Dec 2026 10:29:42 +0100
-Message-ID: <20261207092942.3669801-1-andriy.shevchenko@linux.intel.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
+	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796635926;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
+	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
+	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
+	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
+	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
+	 nV7EIgUNxN8fg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
+In-Reply-To: <20261116144103.GU11319@unreal>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
+ <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
+ <20261116144103.GU11319@unreal>
+Date: Mon, 07 Dec 2026 15:01:52 +0530
+Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -81,68 +94,66 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-All of the modules under I2C_HID require the same dependency.
-Combine it under the menu dependency.
+Leon Romanovsky <leon@kernel.org> writes:
 
-Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
----
- drivers/hid/i2c-hid/Kconfig | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
+>> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
+>> > > +static inline bool
+>> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
+>> > > +{
+>> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
+>> > > +
+>> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
+>> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
+>> > > +}
+>> > > +
+>> > 
+>> > Could you clarify how this series will work alongside device acceptance
+>> > and private-memory access?
+>> > 
+>> > In particular, what should callers of device_cc_accepted() use under
+>> > this model?
+>> 
+>> Who is calling device_cc_accepted? I thought we were keeping that
+>> internal to the DMA PI?
+>> 
+>> > My understanding is that trust describes the operating
+>> > policy, not TDISP acceptance or DMA access to private memory.
+>> 
+>> Right.
+>> 
+>> > Therefore,
+>> > neither FULL nor ADVERSARY alone indicates whether a device can access
+>> > private memory?
+>> 
+>> Right.
+>> 
+>> Once you turn on TDISP you effectively activate DMA, just like turning
+>> on the IOMMU.
+>> 
+>> Userspace then gets to choose how the rest of the system behavess. You
+>> can still run a strict viommu with an adversarial driver even if you
+>> enabled TDISP and can DMA to all memory.
+>> 
+>> I don't know if many people would choose that combination, but it is
+>> there.
+>> 
+>> > You also mention that once a trust level other than DISABLED is set, it
+>> > cannot be changed during the device's lifetime. If a device initially
+>> > operates in ADVERSARY mode and later attestation justifies FULL
+>> > operation, is that transition intentionally unsupported for the existing
+>> > device object? As documented, unbind/rebind and reset preserve the
+>> > committed level.
+>> 
+>> I think it should only be for the duration of a bound driver?
+>
+> For now, I decided to disallow state changes because the IOMMU may outlive the
+> bound device. Unbinding does not fully reset the device, so we must quiesce it
+> to ensure complete security.
+>
 
-diff --git a/drivers/hid/i2c-hid/Kconfig b/drivers/hid/i2c-hid/Kconfig
-index e8d51f410cc1..c387e5b051f9 100644
---- a/drivers/hid/i2c-hid/Kconfig
-+++ b/drivers/hid/i2c-hid/Kconfig
-@@ -3,13 +3,14 @@ menuconfig I2C_HID
- 	tristate "I2C HID support"
- 	default y
- 	depends on I2C
-+	# We need to call into panel code so if DRM=m, this can't be 'y'
-+	depends on DRM if DRM
- 
- if I2C_HID
- 
- config I2C_HID_ACPI
- 	tristate "HID over I2C transport layer ACPI driver"
- 	depends on ACPI
--	depends on DRM || !DRM
- 	select I2C_HID_CORE
- 	help
- 	  Say Y here if you use a keyboard, a touchpad, a touchscreen, or any
-@@ -26,7 +27,6 @@ config I2C_HID_OF
- 	tristate "HID over I2C transport layer Open Firmware driver"
- 	# No "depends on OF" because this can also be used for manually
- 	# (board-file) instantiated "hid-over-i2c" type i2c-clients.
--	depends on DRM || !DRM
- 	select I2C_HID_CORE
- 	help
- 	  Say Y here if you use a keyboard, a touchpad, a touchscreen, or any
-@@ -43,7 +43,6 @@ config I2C_HID_OF
- config I2C_HID_OF_ELAN
- 	tristate "Driver for Elan hid-i2c based devices on OF systems"
- 	depends on OF
--	depends on DRM || !DRM
- 	select I2C_HID_CORE
- 	help
- 	  Say Y here if you want support for Elan i2c devices that use
-@@ -59,7 +58,6 @@ config I2C_HID_OF_ELAN
- config I2C_HID_OF_GOODIX
- 	tristate "Driver for Goodix hid-i2c based devices on OF systems"
- 	depends on OF
--	depends on DRM || !DRM
- 	select I2C_HID_CORE
- 	help
- 	  Say Y here if you want support for Goodix i2c devices that use
-@@ -74,7 +72,5 @@ config I2C_HID_OF_GOODIX
- 
- config I2C_HID_CORE
- 	tristate
--	# We need to call into panel code so if DRM=m, this can't be 'y'
--	depends on DRM || !DRM
- endif
- 
--- 
-2.50.1
+Can we allow this when the guest has no IOMMU and uses dma-direct instead?
 
+-aneesh

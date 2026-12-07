@@ -1,90 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635927;
-	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
-	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
-	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
-	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
-	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
+	t=1796636378;
+	b=J2e4YHBGAIDAMVJscdl4OZmu1+VsDdZNPw0HdfKt951KVI1dqr5RDSLxYlLbLDiEAD93
+	 DNh94XZzmf0xYKGp1QuwVfmEO3WwszsbgwIjLUZziCPaev8qocHP541vRqcLg+630+Gun
+	 fn4vEqu9cmhIyhcDQItKxsg1WX4ugsrvh5smCWSLMhyTEwVc+dwNRoGRy9Y1jK63iYYnY
+	 GqDxhYszCnBp68j4V/0dSk+MIKc6ZDIqXUooU5sT9LLJlm7XWclSa++Br/7j33kVXnx8W
+	 rDLVwpgWPAQAGNHBQTsG1SaI0E6gL7a5IccsomNSn5Es0/mYWY+YBjmgM1Ce6hw2Row==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
-	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
-	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
-	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
-	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636378;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=V+YQePKHE0DmwoVS2BlHQ4Vi0NkYQMSvz+BrM5IDUvc=;
+	b=YOan/uvj1v42o4Zawk7DhewI0DCe+96PrvV0kZBd7iAw8MUBwIDgdz/+eg+zuD1NLXkV
+	 ACbVMEf1nTgjYVQYBqWKPIViUrDT0Uwy3r1LQXn8VUZnHC31n3LTGi0Exo/dd982yoITu
+	 OyTNPfb+Hza0O7HQAycJ/GfgoSz2iXICwzzt2It9kPru0SA/AcpsSE+oXL9CLfrCM1sCo
+	 sp3fgFnvPUgV4FTOINe9axdcW932fjt8BtOzuSAxaz4j5gOMU0fIHrSRvwAKsExNKcQkn
+	 EYa36GduOMAAdrJjykAZ21FfSKqe5u9rY/0+7D+RVHzRSmfTOhyx/mRZhsmdhyDU/xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnISVriI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
-	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FF8606A31D
+	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 09:39:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
-	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnISVriI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49A231F00936;
+	Mon,  7 Dec 2026 09:39:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635926;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
-	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
-	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
-	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
-	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
-	 nV7EIgUNxN8fg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
-In-Reply-To: <20261116144103.GU11319@unreal>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
- <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
- <20261116144103.GU11319@unreal>
-Date: Mon, 07 Dec 2026 15:01:52 +0530
-Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
+	s=k20260515; t=1796636378;
+	bh=V+YQePKHE0DmwoVS2BlHQ4Vi0NkYQMSvz+BrM5IDUvc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UnISVriIResNiUExghDwgU+EARdGZYycd4q1L5z6av3CLLUNeUbaWyulCHdtPATdq
+	 5YYqxv6ZX3Jc5I3qlbix+fA5eeAYhv4E7S8nABXuuheZagKKWtqcrqzCb0z18tpT1E
+	 GLYnSuIPZ4Dr/+o9LXiZRbuDTefiCzIoQ5HD01zmdGD3cYMXVvFLm9z4WzfFcpTO2/
+	 5ytwmd2Tkuc/LJ3PlyZdvtl84qqxcpJmB/pWs1dtNZd/iZzNfU+jpbboodZQptjyZ2
+	 Nj0nRx9TMJKFsDfvBMBvqcPBZFWL2igGly73F93w6SLjKthcO8xo6JtEMeDBISM8SN
+	 Q68PZ6WfYs4pg==
+Message-ID: <sashiko-outbox-253714@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 1/1] i2c-hid: acpi-prp0001: Fix the OF ID table
+ handling and related
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>, linux-input@vger.kernel.org
+Cc: dmitry.torokhov@gmail.com
+In-Reply-To: <20261207092912.3667738-1-andriy.shevchenko@linux.intel.com>
+References: <20261207092912.3667738-1-andriy.shevchenko@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 09:39:37 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -93,67 +59,46 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
 
-Leon Romanovsky <leon@kernel.org> writes:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] i2c-hid: acpi-prp0001: missing Fixes trailer for fd7c67d05fb6
+- [Low] i2c-hid: acpi-prp0001: commit log omits technical rationale for
+  change
+--
 
-> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
->> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
->> > > +static inline bool
->> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
->> > > +{
->> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
->> > > +
->> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
->> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
->> > > +}
->> > > +
->> > 
->> > Could you clarify how this series will work alongside device acceptance
->> > and private-memory access?
->> > 
->> > In particular, what should callers of device_cc_accepted() use under
->> > this model?
->> 
->> Who is calling device_cc_accepted? I thought we were keeping that
->> internal to the DMA PI?
->> 
->> > My understanding is that trust describes the operating
->> > policy, not TDISP acceptance or DMA access to private memory.
->> 
->> Right.
->> 
->> > Therefore,
->> > neither FULL nor ADVERSARY alone indicates whether a device can access
->> > private memory?
->> 
->> Right.
->> 
->> Once you turn on TDISP you effectively activate DMA, just like turning
->> on the IOMMU.
->> 
->> Userspace then gets to choose how the rest of the system behavess. You
->> can still run a strict viommu with an adversarial driver even if you
->> enabled TDISP and can DMA to all memory.
->> 
->> I don't know if many people would choose that combination, but it is
->> there.
->> 
->> > You also mention that once a trust level other than DISABLED is set, it
->> > cannot be changed during the device's lifetime. If a device initially
->> > operates in ADVERSARY mode and later attestation justifies FULL
->> > operation, is that transition intentionally unsupported for the existing
->> > device object? As documented, unbind/rebind and reset preserve the
->> > committed level.
->> 
->> I think it should only be for the duration of a bound driver?
+commit 1816832c2074e4a35ea6568d7b5a2c5f3f473270
+Author: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+
+> i2c-hid: acpi-prp0001: Fix the OF ID table handling and related
 >
-> For now, I decided to disallow state changes because the IOMMU may outlive the
-> bound device. Unbinding does not fully reset the device, so we must quiesce it
-> to ensure complete security.
+> The driver has a messy approach on how to handle enumeration on
+> ACPI based platforms via OF ID table. First of all, the of_match_ptr()
+> is a cargo cult which is not needed. Sashiko was even right in the
+> assumption to drop it completely but the author went with a comment
+> to shut Sashiko up with unclear reason why. Moreover, the header
+> inclusion section is a mess, which needs to be fixed in order to
+> have ACPI and device property APIs available. Fix all this here.
+
+[Severity: Low]
+Could the commit message explain the concrete bug being fixed instead of
+referencing prior review commentary?
+
+acpi_driver_match_device() calls acpi_of_match_device() even when
+CONFIG_OF is disabled, so wrapping .of_match_table in of_match_ptr()
+leaves it NULL on CONFIG_OF=3Dn kernels and breaks PRP0001 matching when
+"hid-over-i2c" is not the first compatible string.
+
 >
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-Can we allow this when the guest has no IOMMU and uses dma-direct instead?
+[Severity: Low]
+This fixes broken CONFIG_OF=3Dn ACPI PRP0001 matching introduced when the
+driver was added.  Should this include:
 
--aneesh
+  Fixes: fd7c67d05fb6 ("HID: i2c-hid: Refactor _DSM helper and add i2c-hid-=
+acpi-prp0001 driver")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207092912.3667=
+738-1-andriy.shevchenko@linux.intel.com?part=3D1

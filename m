@@ -1,69 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672706;
-	b=2QIDJaeUZ0TfiKN3FHYI/1rkYxj0KnJbHQCOkr6p1q/sL7M6TWltOkY++nRX36qf8yrG
-	 LNCnKYu7AZfWhGI2H/q+QXlo/NiYAanArU3bLjGB4khAAKAePPQFB3YrOgANR2ed5CfAg
-	 O4o8t8PF5SIUVFnXEE8V2jZu9BwcXN5LiqkHUrUBtMGeITevFSesqNA6MwLtggUUDTM1V
-	 CrId4Y2j1POkqaiCAq8PE8Rb8+uwniROlUwDmq2JJz0ppT1W47MYpbDJmEE8KcabsXtTe
-	 2Q3pP5dIInanirWdHnHfrPb1vhYWfQSLvvA4p91WC33TG+giwubb3qdpvEd+VfzA5NA==
+	t=1796673753;
+	b=rxyuVRi8IKfMnCQv5ZB/LH612yMphSDByA01hhfQGKxzSn9RCLwaKdPpknyWcAgQz8Cb
+	 ODwYifA/ZCOb0fZ50z4xTFgLZQ9uGkK5DjLgKZmrBecIQeoZXCLlZW6Z97tGzKMbEVm3v
+	 RLsxXBFI45+lURqJ44kxNGGqSrktzMLUjnwKeNRN+B94i0aLUjxrGsblGEdxm4HEZgHzw
+	 koJ7gGnEgRsBnAYH4lZjF8nW7vyQNwCpb1UVdsNSyigf5fm+qmsDF5Dijwpvbt2Oj1hp4
+	 1kedR1qp85ZD/bmal81zUKZq4wZWUbzjp7dew+yYNT+09iEsc7aIoHyvuiiaNWJ+Etg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672706;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=yLBMEtUsaaV7ETYzFEispBQYNRJU7XNdLjbsvk9kqhU=;
-	b=MuNMUpkAcZ/Aptuag4QgSDpmtuPK/jsx4h5w0yPrq9Fs6EURRn/XifBS8M0q9j6Xmo33
-	 5EpjiQTnRmQmQOTgI8Qy7fS/Y7uu241bnktZCJ4UywpA3tNJROZz7f4Fw6yU5NnJmGwik
-	 48jhnA9QvpU1A8kr+QZ5v1EpBrekHBfKN4qii+cYIb9DgY3kN4aY0fnN0isDHFI4sFFYE
-	 9HxBp3wBr6crKQMC3ME8ZANLoknGNMLRfw94sL01nY+B8c7SPYtBQaMyuhZ+XbkhtvDdn
-	 QCFOAosxHyddu49TOyYo5ozYs4C0qqVsu4cwWwRCTZXO4PEqXm4FiMu/mFo9bsdD0Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673753;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3cp7DwySiJfI8+MkMvvnnR5jvWsvqCOXVDe161uWTII=;
+	b=0VYi6umBoQDsjUvMXZIYggG+pRHkGXW6KKlqa64NC2I/cuOZQTV42NRKMB718oaJR04U
+	 kED3xzmid/qf++u2WPbc0LtK51GT9TtTcz75cOnxd5nc2eo1GBOy0nV9qF2c+cMeYvLoZ
+	 E3Vl1iUri+EyJ0yKgFMEHiR7TD/MPSQLSQzy0p+UL87OHsslYIvYPdEkDCLuO8FC6puXw
+	 MoC+YQRx4TamzESQFxcj1CxAmxTTeWjtsQ/RgjX9mcGXp2n5pjM39xHvMoAq4Ru95jWhK
+	 YjuOo3qf1zahZO72CYLX3xmYQvCzmi3qiLAtJQgHCj67hZkrg90VH/+UzDk+ffZWjRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=stCphou4;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB8enDQ3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C925606A32F;
-	Mon,  7 Dec 2026 19:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C925606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E9B606A31C;
+	Mon,  7 Dec 2026 20:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=stCphou4
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 9AC1040662
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796672705; bh=yLBMEtUsaaV7ETYzFEispBQYNRJU7XNdLjbsvk9kqhU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=stCphou4u6P4N89dGTKI/fBALTCau4XwYDnDg45NShiC1if4TeP49fxfU88ubn7fu
-	 KpmWhbX/ClJ8b+Rm5IHnOabkZ/jZIRzmTpHrD+sNS+jx51TSzUed0a+EZDVBVZubts
-	 v9Th2gYyRky9q2O/X3vRAm9xVDHRHPNMSe2HMDmgGCTNgP1Yr44t3J4Wmbsy79uHhK
-	 tJFTbVAl+eYEFmNUjaHII27iQeUSpGERhyYbBXoK4saPnHvvSiyIRrM6H3b/JZzWFF
-	 BFRRawfOhmUQuoxiSkR7Pdf9+YvzS2WtFzh7kH0DIrcEWalTppVQRPUch+8L/ZZ1aT
-	 E3FQdr0pz9G4g==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 9AC1040662;
-	Mon,  7 Dec 2026 19:45:05 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: TAKANO Mitsuhiro <takano32@gmail.com>, linux-doc@vger.kernel.org
-Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Mauro Carvalho Chehab
- <mchehab+huawei@kernel.org>, Jiri Kosina <jikos@kernel.org>, Benjamin
- Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, Hans de Goede
- <hansg@kernel.org>, Ilpo =?utf-8?Q?J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, Vadim
- Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: Re: [PATCH v2 0/3] docs: ABI: report a symbol that one file
- describes twice
-In-Reply-To: <20261125221758.2535044-1-takano32@gmail.com>
-References: <20261125221758.2535044-1-takano32@gmail.com>
-Date: Mon, 07 Dec 2026 12:45:04 -0700
-Message-ID: <87v75427un.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB8enDQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA4A1F00936;
+	Mon,  7 Dec 2026 20:02:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673752;
+	bh=3cp7DwySiJfI8+MkMvvnnR5jvWsvqCOXVDe161uWTII=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KB8enDQ3JrMOhHFrEQq35889hJLQqnWANjDESJJITmFPrpZDlVrutZAB9AEWenUv4
+	 R6y4uTdjS/uBC+6B+uwpB58mGtvFKfxEspbP8Sje482wn8eWGTgcF6WJFFMoU/oPNq
+	 In5UPDLL1188je8kxxhqGNdEMCZ10DlFIKpSxGUIkZoV4imDLhDUtDKXQVadUdT55R
+	 xa/ISBVvMWb6dhraJwFpOVzRSSWC2pHO82KQuY6RwCk2R+f8BGKWZTt0/Fp4E4Psc0
+	 8jArPUR6MyFHeaY2v5C4u8qyTJzuI8FcRdUYzW979Ceq6zsvsxD4JZ+udhF5Zox2Pq
+	 3wduBlkyz1gMw==
+Date: Mon, 7 Dec 2026 14:02:30 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Lukas Timmermann <foss@timmermann.space>
+Cc: Conor Dooley <conor+dt@kernel.org>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	linux-kernel@vger.kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	linux-samsung-soc@vger.kernel.org,
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 1/7] dt-bindings: input: touchscreen: samsung,s6sy761:
+ Add S6SY791 and reset GPIO
+Message-ID: <179667375043.2980846.2384391093001816765.robh@kernel.org>
+References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+ <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -73,58 +69,26 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-1-1be5c1029087@timmermann.space>
 
-TAKANO Mitsuhiro <takano32@gmail.com> writes:
 
-> check_issues() compares a symbol across files, but it skips the case
-> where one file describes the same symbol twice: the loop returns as
-> soon as the symbol has one file.  The ABI parser keys every entry on
-> its own, so a repeated symbol on one file is visible as two entries
-> that point at the same file.  Compare at that level.
->
-> Doing so surfaces two entries that claim the same ABI:
->
->   - shutdown_unlock in sysfs-driver-mlxreg-io, described once in the
->     October 2021 block and again in May 2025 with a different default;
->   - the internal MCU protocol_version in sysfs-driver-hid-lenovo-go,
->     whose entry carries right_handle/, the group the removable
->     controller lives in.
->
-> The two documentation fixes come first, so the tree does not gain
-> warnings in the middle of the series, and the checker is added last.
->
-> Four symbols are described by two files each.  That is legitimate when
-> two drivers expose an attribute with the same name for different
-> devices, as hid-lenovo-go and hid-lenovo-go-s do, so the cross-file
-> case keeps being reported, but as information rather than as a
-> warning.
->
-> The first version was posted on 2026-11-25:
->
-> https://lore.kernel.org/all/20261125190742.2420486-1-takano32@gmail.com/
->
-> This version points the internal MCU entry at the top-level attribute,
-> which is where sysfs_create_groups() puts it since mcu_attr_group has
-> no name, and the checker keeps its warning for an entry that ends up
-> without a file, counts lines rather than occurrences, and drops an
-> unused loop key.
->
-> An AI coding assistant found the two duplicate entries and drafted the
-> checker.  The counts above come from running get_abi.py validate
-> before and after; the paths and the group were read from the driver,
-> not from the document being fixed.
->
-> TAKANO Mitsuhiro (3):
->   docs: ABI: mlxreg-io: Drop the second shutdown_unlock entry
->   docs: ABI: hid-lenovo-go: Point one entry at the top-level attribute
->   docs: python: abi_parser: Detect a symbol repeated on one file
->
->  .../ABI/stable/sysfs-driver-mlxreg-io         | 12 -----
->  .../ABI/testing/sysfs-driver-hid-lenovo-go    |  2 +-
->  tools/lib/python/abi/abi_parser.py            | 48 ++++++++++++-------
->  3 files changed, 33 insertions(+), 29 deletions(-)
+On Sat, 28 Nov 2026 14:51:28 +0100, Lukas Timmermann wrote:
+> S6SY791 is the SPI-based counterpart of S6SY761. The register map and
+> commands are identical for the subset the kernel currently implements.
+> Therefore add S6SY791 as a related touch controller.
+> 
+> Optionally, the reset line can be controlled on some boards,
+> such as the Google Pixel 6 Pro (raven).
+> 
+> Also reference spi-peripheral-props for the SPI bus properties.
+> 
+> Signed-off-by: Lukas Timmermann <foss@timmermann.space>
+> ---
+>  .../input/touchscreen/samsung,s6sy761.yaml         | 51 +++++++++++++++++++++-
+>  1 file changed, 50 insertions(+), 1 deletion(-)
+> 
 
-Patches 2 and 3 applied, thanks.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-jon

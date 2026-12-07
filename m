@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796647166;
-	b=wQ/nvrLKNsHIBSIMTtgrJjkYNme30p8rMm3jMtYuduZ+5mUlKjSwmscIVfLMYfo/bsWa
-	 X9NZVvt35kr8RmcI5vp9GokCitl4UFDXP30xbfFyoultpsMWHPlsCB9G//+aqgq/Egdo9
-	 IrV75Bv9LjsUDe9QoLXNgF6WIy1QMA8NwtUfL++WvMCvlz4Uf2hB/Rw1foH1NkUyGJRft
-	 mZxZtLmP3Fuag9Zm9vXwkNuQb7dsVlfvs8cag0WsyMtj1oftJ+FFP6XIyBbdfXdgUb1gV
-	 AM63bIeBfXFbFu3+KhKXzLSQZ1Q9HcIzsznUqZacgi/JIibIkA/F75MZruFkm8nRXtg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647166;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
-	b=VA/VXyAtq6w0oNMdui6sMftatM1wOK0ZtiOQsK1xQzNamK8bFWbFszQCd1hJOHEfufOi
-	 umYbeGjSyuGhS/65iwzV0jWQELf7Q+F53GHNNeFmppKxPU6AuzQlws2XtwW/5ZFfGCirU
-	 qTq6Bl9h0MgqPnIgAs8P0eUd+SzqoT/suMABaN0FGw8jkSWHlQOXhQPSCwbz/bBnzGTlE
-	 QSFxCVIp958DtKf04bmARAgJhm7wx+LTgZ6PzDI+Ml0JCk96NjRLRnfyt4VP2AJ70H/oD
-	 6cNwsUVsEwtSc7lgPOoBeYofkZ3NjlhFT6QtpEIABUBdePjamZ7qRaCnvomSn6JOELg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OChX1N65;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796649950;
+	b=3jyj7E7mMCTXX5eGoOF55GbWAyVhcCKZQ5hGIFPFkwo82F+FxTPTcd1F3FWHg3EAeFGO
+	 Tea2AWk7QUDcEGb4QRKiEvlRgeXMl157K/oKMj2e8f8ObCrQ0nzrCoZb3lQozpD52GbNw
+	 ROene1jUb9aWAnCLkQHr/U7Ok1KiaSCameRlfk3WF+EDFqj2O9Bov/yRtlBnuzlyAz7P7
+	 UKQvXxVCxyEC0oia7Iv9vLiwUC8tsYJaUSOTO1UzOf4XDzrdGOpxGc9kD+HB8cWEliHja
+	 R/JEecsRuKhWF+upsmAkrDGICn0FpBwaLlxcHfjUBKIXiV68rlEu1Wo7ig0yU7mjU5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649950;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=vEE971cjQMCmVJI9K3C4VLexO5t8sI5Ebd3qfP95ulY=;
+	b=OwW9lJhYvTtSxabfGHwGp2g8/j8nO9DvxX8cOzWd1Ke6/GVy4PrRFWrvYTCtKqCcUIrW
+	 Ne7M5CwdxgeXJmVI7D1io3dXr40RE4NGKRhQI6OQw2tCJSB+SofU2ff5IW2coqvLBv2/V
+	 ihSbc6JG8zrlsox85bj1awyp9Hbo9nb+3wH/gynoZxi47pkga2wNZAb14Glrb9E0vyZaD
+	 PzVkPGnLmQa8VXEMtbEFSfgt+46Yv4k3rDP1L3clRN2+HljsGZ/GcMHSjmdmXOUWw5evx
+	 Su1f3KXsXughl01kGh7ZFNZViOZ0MSZ258yF+2QUhZx3YyPhHUIkXCj/7Req31S85Tg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kQyQZShT;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4028C606A6A7;
-	Mon,  7 Dec 2026 12:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BE6606A31D
+	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 13:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BE6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OChX1N65
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796647165;
-	b=qF8d2MG8qV/uzQF8C61RicSx6x8RfRMG6OAxx+rdmxmSp0trKZ3dG4MVh6lZkb0OqXSx
-	 asrpZAbgnyQlypXNxKpF5sKONRdUkbfhIS45cgTBh8kQbHJN/6zANzjSDOkr8Fd4kJmah
-	 rRGPbHy6XGcx4Fn34Gfffzuok0IOROpkjazSWfr+lyAKxnf/4Ayrhqy0Eg+3huDEkyiRI
-	 cULC8h3ZCLNqqs5Y7RwS5PogphhGQ83vKL9iiprXPrsKid1/ig2Iw3WBNK+cG2b1LjL3L
-	 IpnLu3BAFOECXWdLweq+YFiT9r3omuj1A7JY0moy+6n3RoQlMmXu9l/038bDdkG+GLg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796647165;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
-	b=AThP5UzcxBcRNgMVpcMY4hcdL9D/cHgnFjS0oNGkIB6SiuRXoDauibq0prYNzf5vZLI0
-	 +Jpt8w920yMv9wW6zHfnUsLcUpvD+lXPh7SedQS91LqaGPMk31aqhhUb2vEie5XEzjUPj
-	 StRQMyIJrQzGXwcBOIRm6H3vd7Ce29zafwiENrylBxM67kAIOSK2Lr0bQxRinQqGxJXkv
-	 cE65TfTrZDg6XOT+rOnaAo4GaN710tYnXRcLLdOFBlGAVKrPGlqc6k1RyqSLscngDt/eC
-	 mJ6KIok4CmlTEET4k+N9Vp4smSYPGu5wZoVIes83cFs9Cn0oHslTA6A+LgBX50lLuUQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9857F1F00A14;
-	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647165;
-	bh=aVOwc5j3/Ezn2cfZDeKB1MrqWjpNYFi30QjO9eqRkmI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OChX1N65pWe2+I8ycZuaQVW/X6fwX5Pm3M/7RUxM0v2e5PxWZSK3kuznnuV5s4YCs
-	 c+ibFF63XAD3ULTb+10h6JZKvBASmHfMYgf2g505/qn/QoCuKS7ub9Cz4EgzdJAhmb
-	 mzoI65nMfFgVf0y2SPQsZfWITjpukkzTlF3Qzunb7cuoSs/bNvsfR7mAO2aqmyYxD7
-	 i4s9SG/q49NkhJsKHC19sTdAD3MC67+4wCQPpLW4zsyO8q43NSk94Zet72z0fK2Iz3
-	 go9k8pSvUMrzLf5x1ubMUFXNbIjoasMTXLQIHXp2DP4OWEz9Bsqru2DgiaK095kEM4
-	 M2pp1ZjfBkThg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 23E2450CFA;
-	Mon,  7 Dec 2026 12:39:24 +0000 (UTC)
-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9_via_B4_Relay?= <devnull+r4nd3l8888.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 13:39:24 +0100
-Subject: [PATCH v8 04/10] regulator: axp20x: Add support for AXP192
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kQyQZShT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796649950; x=1828185950;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=vEE971cjQMCmVJI9K3C4VLexO5t8sI5Ebd3qfP95ulY=;
+  b=kQyQZShTCP6A8zWDV0cCJWe3Y62m3s3BV3reruzsv1R1/wYLhPwcGwA1
+   2m4Uv66mf3/pQQH/M1uzvtBk49T50DWjAXT95PKNYE4UfZcQPiuzMd2G1
+   mcaBz9jTonnzd1xPIxdS+compqXH0zgZTJqh6wpkkqf855jtQjwbGrpqJ
+   KP3NB3ZfaMxRUINdXSvm/4KDWECplTsVYw27idJDyAHOrCl6vEixnk3Hz
+   ASvb3+4hFFnEnYNSUvgbz6pOxDgm+MUEx9q60dW4bUgRdgZfbMgg3sroK
+   PDUNVRdU2p5Tpmay3Jw6ehpw6U7PtSmYhWpICP407rXwirb4Q9xEnZmSr
+   A==;
+X-CSE-ConnectionGUID: WAlqiiQZSKu+8vR8piN+GA==
+X-CSE-MsgGUID: qmxCG9oIQ3CzbRJ0ejlwTQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5663335"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5663335"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:25:50 -0800
+X-CSE-ConnectionGUID: dLWYRnOHQBuXCqTRQOIZWA==
+X-CSE-MsgGUID: tA/Y0VWtSiWuziatYDB4hw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14588808"
+Received: from dnelso2-mobl.amr.corp.intel.com (HELO [10.124.220.129]) ([10.124.220.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 05:25:48 -0800
+Message-ID: <43dc5101c864def5b5a207436e5d9f39231ddb71.camel@linux.intel.com>
+Subject: Re: [PATCH v3 2/2] HID: intel-ish-hid: Allocate hid_devices for
+ MAX_HID_DEVICES entries
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: "Zhang, Lixu" <lixu.zhang@intel.com>, "maoyixie.tju@gmail.com"
+	 <maoyixie.tju@gmail.com>, Jiri Kosina <jikos@kernel.org>
+Cc: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, Benjamin
+ Tissoires <bentiss@kernel.org>
+Date: Mon, 07 Dec 2026 05:25:46 -0800
+In-Reply-To: <SJ0PR11MB5613FD1B5776A4FD296FFAB293572@SJ0PR11MB5613.namprd11.prod.outlook.com>
+References: <20261206-ishtp-hid-buffers-v3-0-1dff00637cb7@gmail.com>
+	 <20261206-ishtp-hid-buffers-v3-2-1dff00637cb7@gmail.com>
+	 <SJ0PR11MB5613FD1B5776A4FD296FFAB293572@SJ0PR11MB5613.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -82,214 +86,89 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-axp192-v8-4-26fc6a4890b4@gmail.com>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
-In-Reply-To: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Sebastian Reichel <sre@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, 
- Aidan MacDonald <aidanmacdonald.0x0@gmail.com>, 
- Alex Bee <knaerzche@gmail.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, 
- =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647162; l=6306;
- i=r4nd3l8888@gmail.com; s=20261206; h=from:subject:message-id;
- bh=6W0JQlhgr+fpfwSABZp12U0NENjFKQ2SuK2CAYeTb/4=;
- b=fe2Nzeh0l6vMFMdkCqqYYTKvuhJUAFFzYLauad4Ax+jlQ9l5M6G7lMqCGef/fuDGsGhFc/Tka
- 9my07Hw/rGDCM3XhweiiM3vcopkaa+PdmmawFNIKOhDU91dqrCP1SdT
-X-Developer-Key: i=r4nd3l8888@gmail.com; a=ed25519;
- pk=o0eaP3d+Tu4uOuWOIB+3z9PU2PVp44IJx39jgd4q4F4=
-X-Endpoint-Received: by B4 Relay for r4nd3l8888@gmail.com/20261206 with
- auth_id=1775
-X-Original-From: =?utf-8?q?Moln=C3=A1r_M=C3=A1t=C3=A9?= <r4nd3l8888@gmail.com>
-Reply-To: r4nd3l8888@gmail.com
 
-From: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+On Mon, 2026-12-07 at 07:52 +0000, Zhang, Lixu wrote:
+> > -----Original Message-----
+> > From: Maoyi Xie via B4 Relay
+> > <devnull+maoyixie.tju.gmail.com@kernel.org>
+> > Sent: Sunday, December 6, 2026 12:07 AM
+> > To: Jiri Kosina <jikos@kernel.org>; Srinivas Pandruvada
+> > <srinivas.pandruvada@linux.intel.com>
+> > Cc: Maoyi Xie <maoyixie.tju@gmail.com>;
+> > linux-input@vger.kernel.org;
+> > Benjamin Tissoires <bentiss@kernel.org>; Zhang, Lixu
+> > <lixu.zhang@intel.com>
+> > Subject: [PATCH v3 2/2] HID: intel-ish-hid: Allocate hid_devices
+> > for
+> > MAX_HID_DEVICES entries
+> >=20
+> > From: Maoyi Xie <maoyixie.tju@gmail.com>
+> >=20
+> > process_recv() allocates hid_devices only when it is NULL, with the
+> > count of the
+> > first ENUM_DEVICES response. It then copies as many entries as each
+> > response
+> > announces. A later response with a larger count, for example after
+> > an ISH reset,
+> > can write past the array.
+> >=20
+> > Allocate the array once for MAX_HID_DEVICES entries, the size of
+> > the other
+> > per-device arrays. The array is never reallocated, because
+> > hid_ishtp_cl_init() and the request paths read it without a lock.
+> >=20
+> > Found with a CodeQL-based static analysis tool that we are
+> > developing.
+> > Reproduced in a userspace harness under AddressSanitizer. Not
+> > tested on
+> > hardware.
+> >=20
+> > Fixes: 0b28cb4bcb17 ("HID: intel-ish-hid: ISH HID client driver")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+>=20
+> Reviewed-by: Zhang Lixu <lixu.zhang@intel.com>
+> Tested-by: Zhang Lixu <lixu.zhang@intel.com>
 
-Add support for the AXP192 PMIC.
+Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-Acked-by: Mark Brown <broonie@kernel.org>
-Reviewed-by: Andy Shevchenko <andy.shevchenko@gmail.com>
-Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-[Molnár Máté: start the LDO_IO0 range at 1800 mV, it has a 4-bit field]
-Signed-off-by: Molnár Máté <r4nd3l8888@gmail.com>
----
- drivers/regulator/axp20x-regulator.c | 100 +++++++++++++++++++++++++++++++----
- 1 file changed, 91 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/regulator/axp20x-regulator.c b/drivers/regulator/axp20x-regulator.c
-index 53b1e0499..dd63baf48 100644
---- a/drivers/regulator/axp20x-regulator.c
-+++ b/drivers/regulator/axp20x-regulator.c
-@@ -26,6 +26,29 @@
- #include <linux/regulator/machine.h>
- #include <linux/regulator/of_regulator.h>
- 
-+#define AXP192_GPIO0_FUNC_MASK		GENMASK(2, 0)
-+
-+#define AXP192_IO_ENABLED		0x02
-+#define AXP192_IO_DISABLED		0x06
-+
-+#define AXP192_WORKMODE_DCDC1_MASK	BIT_MASK(3)
-+#define AXP192_WORKMODE_DCDC2_MASK	BIT_MASK(2)
-+#define AXP192_WORKMODE_DCDC3_MASK	BIT_MASK(1)
-+
-+#define AXP192_DCDC1_V_OUT_MASK		GENMASK(6, 0)
-+#define AXP192_DCDC2_V_OUT_MASK		GENMASK(5, 0)
-+#define AXP192_DCDC3_V_OUT_MASK		GENMASK(6, 0)
-+#define AXP192_LDO2_V_OUT_MASK		GENMASK(7, 4)
-+#define AXP192_LDO3_V_OUT_MASK		GENMASK(3, 0)
-+#define AXP192_LDO_IO0_V_OUT_MASK	GENMASK(7, 4)
-+
-+#define AXP192_PWR_OUT_EXTEN_MASK	BIT_MASK(6)
-+#define AXP192_PWR_OUT_DCDC2_MASK	BIT_MASK(4)
-+#define AXP192_PWR_OUT_LDO3_MASK	BIT_MASK(3)
-+#define AXP192_PWR_OUT_LDO2_MASK	BIT_MASK(2)
-+#define AXP192_PWR_OUT_DCDC3_MASK	BIT_MASK(1)
-+#define AXP192_PWR_OUT_DCDC1_MASK	BIT_MASK(0)
-+
- #define AXP20X_GPIO0_FUNC_MASK		GENMASK(3, 0)
- #define AXP20X_GPIO1_FUNC_MASK		GENMASK(3, 0)
- 
-@@ -460,25 +483,32 @@ static int axp20x_set_ramp_delay(struct regulator_dev *rdev, int ramp)
- 
- 	switch (axp20x->variant) {
- 	case AXP209_ID:
--		if (id == AXP20X_DCDC2) {
-+		if (id == AXP20X_LDO3) {
- 			slew_rates = axp209_dcdc2_ldo3_slew_rates;
- 			rate_count = ARRAY_SIZE(axp209_dcdc2_ldo3_slew_rates);
- 			reg = AXP20X_DCDC2_LDO3_V_RAMP;
--			mask = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE_MASK |
--			       AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN_MASK;
-+			mask = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE_MASK |
-+			       AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN_MASK;
- 			enable = (ramp > 0) ?
--				 AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN : 0;
-+				 AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN : 0;
- 			break;
- 		}
- 
--		if (id == AXP20X_LDO3) {
-+		fallthrough;
-+
-+	case AXP192_ID:
-+		/*
-+		 * AXP192 and AXP209 share the same DCDC2 ramp configuration
-+		 */
-+		if ((axp20x->variant == AXP209_ID && id == AXP20X_DCDC2) ||
-+		    (axp20x->variant == AXP192_ID && id == AXP192_DCDC2)) {
- 			slew_rates = axp209_dcdc2_ldo3_slew_rates;
- 			rate_count = ARRAY_SIZE(axp209_dcdc2_ldo3_slew_rates);
- 			reg = AXP20X_DCDC2_LDO3_V_RAMP;
--			mask = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE_MASK |
--			       AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN_MASK;
-+			mask = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE_MASK |
-+			       AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN_MASK;
- 			enable = (ramp > 0) ?
--				 AXP20X_DCDC2_LDO3_V_RAMP_LDO3_EN : 0;
-+				 AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_EN : 0;
- 			break;
- 		}
- 
-@@ -500,7 +530,8 @@ static int axp20x_set_ramp_delay(struct regulator_dev *rdev, int ramp)
- 			if (ramp > slew_rates[i])
- 				break;
- 
--			if (id == AXP20X_DCDC2)
-+			if ((axp20x->variant == AXP209_ID && id == AXP20X_DCDC2) ||
-+			    (axp20x->variant == AXP192_ID && id == AXP192_DCDC2))
- 				cfg = AXP20X_DCDC2_LDO3_V_RAMP_DCDC2_RATE(i);
- 			else
- 				cfg = AXP20X_DCDC2_LDO3_V_RAMP_LDO3_RATE(i);
-@@ -596,6 +627,29 @@ static const struct regulator_ops axp20x_ops_sw = {
- 	.is_enabled		= regulator_is_enabled_regmap,
- };
- 
-+static const struct regulator_desc axp192_regulators[] = {
-+	AXP_DESC(AXP192, DCDC1, "dcdc1", "vin1", 700, 3500, 25,
-+		 AXP192_DCDC1_V_OUT, AXP192_DCDC1_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC1_MASK),
-+	AXP_DESC(AXP192, DCDC2, "dcdc2", "vin2", 700, 2275, 25,
-+		 AXP192_DCDC2_V_OUT, AXP192_DCDC2_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC2_MASK),
-+	AXP_DESC(AXP192, DCDC3, "dcdc3", "vin3", 700, 3500, 25,
-+		 AXP192_DCDC3_V_OUT, AXP192_DCDC3_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_DCDC3_MASK),
-+	AXP_DESC_FIXED(AXP192, LDO1, "ldo1", "acin", 1250),
-+	AXP_DESC(AXP192, LDO2, "ldo2", "ldoin", 1800, 3300, 100,
-+		 AXP192_LDO2_3_V_OUT, AXP192_LDO2_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_LDO2_MASK),
-+	AXP_DESC(AXP192, LDO3, "ldo3", "ldoin", 1800, 3300, 100,
-+		 AXP192_LDO2_3_V_OUT, AXP192_LDO3_V_OUT_MASK,
-+		 AXP192_PWR_OUT_CTRL, AXP192_PWR_OUT_LDO3_MASK),
-+	AXP_DESC_IO(AXP192, LDO_IO0, "ldo_io0", "ips", 1800, 3300, 100,
-+		    AXP192_LDO_IO0_V_OUT, AXP192_LDO_IO0_V_OUT_MASK,
-+		    AXP192_GPIO0_CTRL, AXP192_GPIO0_FUNC_MASK,
-+		    AXP192_IO_ENABLED, AXP192_IO_DISABLED),
-+};
-+
- static const struct linear_range axp20x_ldo4_ranges[] = {
- 	REGULATOR_LINEAR_RANGE(1250000,
- 			       AXP20X_LDO4_V_OUT_1250mV_START,
-@@ -1314,6 +1368,12 @@ static int axp20x_set_dcdc_freq(struct platform_device *pdev, u32 dcdcfreq)
- 	u32 min, max, def, step;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		min = 900;
-+		max = 2025;
-+		def = 1500;
-+		step = 75;
-+		break;
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		min = 750;
-@@ -1418,6 +1478,24 @@ static int axp20x_set_dcdc_workmode(struct regulator_dev *rdev, int id, u32 work
- 	unsigned int mask;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		switch (id) {
-+		case AXP192_DCDC1:
-+			mask = AXP192_WORKMODE_DCDC1_MASK;
-+			break;
-+		case AXP192_DCDC2:
-+			mask = AXP192_WORKMODE_DCDC2_MASK;
-+			break;
-+		case AXP192_DCDC3:
-+			mask = AXP192_WORKMODE_DCDC3_MASK;
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+
-+		workmode <<= ffs(mask) - 1;
-+		break;
-+
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		if ((id != AXP20X_DCDC2) && (id != AXP20X_DCDC3))
-@@ -1568,6 +1646,10 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
- 	bool drivevbus = false;
- 
- 	switch (axp20x->variant) {
-+	case AXP192_ID:
-+		regulators = axp192_regulators;
-+		nregulators = AXP192_REG_ID_MAX;
-+		break;
- 	case AXP202_ID:
- 	case AXP209_ID:
- 		regulators = axp20x_regulators;
-
--- 
-2.43.0
-
-
+>=20
+> > ---
+> > v3:
+> > - Allocate MAX_HID_DEVICES entries instead of U8_MAX, as Zhang Lixu
+> > =C2=A0suggested.
+> > - Rebase on hid.git for-next.
+> > - Change the subject to name MAX_HID_DEVICES.
+> >=20
+> > I used an LLM to help write the harness and this patch.
+> > ---
+> > drivers/hid/intel-ish-hid/ishtp-hid-client.c | 2 +-
+> > 1 file changed, 1 insertion(+), 1 deletion(-)
+> >=20
+> > diff --git a/drivers/hid/intel-ish-hid/ishtp-hid-client.c
+> > b/drivers/hid/intel-ish-
+> > hid/ishtp-hid-client.c
+> > index d521c520178b..47cc2fb71810 100644
+> > --- a/drivers/hid/intel-ish-hid/ishtp-hid-client.c
+> > +++ b/drivers/hid/intel-ish-hid/ishtp-hid-client.c
+> > @@ -128,7 +128,7 @@ static void process_recv(struct ishtp_cl
+> > *hid_ishtp_cl,
+> > void *recv_buf,
+> > 			if (!client_data->hid_devices)
+> > 				client_data->hid_devices =3D
+> > devm_kzalloc_objs(cl_data_to_dev(client_data),
+> >=20
+> > struct device_info,
+> > -
+> > client_data->hid_dev_count);
+> > +
+> > MAX_HID_DEVICES);
+> > 			if (!client_data->hid_devices) {
+> > 				dev_err(cl_data_to_dev(client_data
+> > ),
+> > 				"Mem alloc failed for hid device
+> > info\n");
+> >=20
+> > --
+> > 2.34.1
+> >=20

@@ -1,131 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650646;
-	b=ltFMrS6O/339+rRZNAc47KGs5uzZRuFWvQmXTDv4QxwAO5NI1N4R0Ym+ImZe5PfItHPw
-	 rabtrkqLLNJ2uY+ThfZZDhZqSMub/CtAspiH69ehj6vI1fS6Ls1i2Em3gZ9eEcx4TZAxu
-	 ojPKH22XReR/Yw12V84g4qEamRScbcxle+ZJX28tr/0gwLrnOEFKH/tzpUK5VC6N1hDTd
-	 0ECH/DDUUn8ecGdEgUsHBvks5Z0hwyh1gCDf3UqMDtpcje2BrLoxeq7Q0zniJCoRKaxjN
-	 wKdcSS9jSNTPzYeIgvY3XAB364HI1ldbCOm9Gcg2jYT4rlMGWqkq8iaSwc142IAKB1g==
+	t=1796650890;
+	b=CFMKt6KgzFVAduUOA3AtuSU+CK7T0lWA103sE0DgmoxACYSTEcXSSA9GvHdnikArwhsi
+	 Gd/+JI5d1VfJ3Nk/MObwxj9Smn2S05HdrRTwGP1UkJH4inUqR/ok83yF3hrfkfPbWfZV0
+	 fuXvjxadV7lP31u4kJZgSa4c2f3ptEoHjzH4ANF8dbih/7dodTJ893P4v/x14NR7EngGK
+	 rA/dZCOrS+JjWfuxWU7lIZqxehJrYl7LcM0sHPuLvPOkJXkTne3jvpgBGD+QBKsXkiN81
+	 D034iu7o2CZJYxMlIykNachCbWN6ebv0Da2d49I3PtVMHDu/pm0E/LXS9/YlZVlz1XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650646;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-	b=z0eA3CvxRkJCJFse500BCKJWpAy7ruUlmR4HIpNLcMFhqHQHiIRjUHwVtHzgNAqBRLov
-	 e5/dm/79EXEqhgOS3NRiqvi9uq9zVNCg6T9rCnU9LIQY1PNSA+IWT8AwtEfzRsKK3KGTG
-	 94vVxkYv+q/XL2Fdp5PEvoU3xZlv90dJEpoKrRov0XfklhM373KEERVldC7C6Mm351cvn
-	 nqqCQUo3CYwE6A1v3uIQL/Mf3aC9dyuDueQQ0urAFFEN5LYNuE0ll0TSCg0ZkIBHtYl9F
-	 nWLJlOwShu2V8Y8kuaVsMG0T87f+EzAJumy4BWDxJpWnhWb1VMeX65A+3Ey1P2/zRVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650890;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=5psADPRP+Lr4YEvtqdocgv/LyPnsPhhW2bTxqV4Pqxo=;
+	b=xfy3I8piRN98IEPuuaxjBDeZaQgYYaUNAIwQU6YUs8bQaj/RZW/SHQDiHBNyzD7qOzHl
+	 iB2R3glTeCJ56xALva6n5+Y1V56e9u38Q2HLPUIkQnfBTCYVMkzdHXvmpA3hBPiSz1Hsn
+	 C2A9tPCHYl4cF0IVja6bt+aSVxw7H50ohjOkwkt2SZOh0bcmqLSRfZVK5BuYUg6s/pZmu
+	 08f6zFk2nq6yuRjk3rg37QjxQBdBgsac22oegavQBQVmVx3n+EUctYtANPC8CnZIR6aH9
+	 VdUPT/NC4kq6NGVcrESQz4++73fIVFpoEgtFkjnjh/JCj4XGgd+WIHRidi1TjHVYkEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CALcnNwi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A3E606A321
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 13:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A3E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84EE606A334;
+	Mon,  7 Dec 2026 13:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921d59aa5d2so25644716d6.0
-        for <linux-input@vger.kernel.org>; Mon, 07 Dec 2026 05:37:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796650645; x=1797255445; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=OQwqmSzNRI6EGk3/lrlLjN9cB21/ZR3w6zSdBvAyLME1LnHPGEG5nlf1qt+qdNqKJK
-         sF/IrmfbZNJmDZP5zFJGNSMHa3SnVXq85j5ztEo7iWMnJbFDiNXH3PeHG0Xgr90s+fXT
-         wKrm/xYly4Lt4c9aP/4KLfvaZ6Uq8T36HjaZ75F7RW5oS3gXnMaUOazi/WmgZ9Jck+c7
-         aTOutFuh/aGXrbOB24rbKMS5ng49hpVHnLIK/RsWy8NoqsJO4nai15IG2sJ2eUA2XBRm
-         0dFeZBd1EfgKvBggP++OyOhbyYkVAaHx9v5zaqfN9pMAwf73Qy6Ubsa+cfMFQlm5Rc9C
-         YYmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650645; x=1797255445;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=i5n3huBTyX2PpXKmznH0pR0SonB/i71BDWhCMDJUPE6n1tzP71yMoSiHCwCeDri2Lg
-         tE1ScNpeLx0W3IYQGpEsCSWQ5j6Hzmp7FJdIBVUQnQw2yJm7etOaBP59znGOatnBaSyh
-         6QHu4QWkEibvSxI5v632Dg/KnXwxIXzsyYYXCF4kXfVBFIl7i9tsOuuL5tU3YsdooCSq
-         HO2RlSBEITsKIUFhesssH+0QK82Rp8qR1zF5TzC+++izLN96a9eJkSUiSgErfqCTt5/Q
-         nVco0EKXglGOMzMDoZoDqLzGWu+GTUEOCDHotgB407tmjgJifbY8nahEQUTtz8WsDETO
-         IK5g==
-X-Forwarded-Encrypted: i=1; AL+hErF51Xa9vFqLtW2I0isp04FM1b+tN9he2FNBrXBJ8nlkbpYbIvkY/un3O1ba+nRnwwx4c5yqaqf7ERxM7Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOAM4JjgkHAvebQ80CpFkq/8WwNPJlFQhVMjvsYLMNwxdn5/RT
-	r0VFuJKuIPR8mRyrnAvvxs+VqIl0JYU+A0OCAvDgRq2P3jlaDa3hCGS/0A0BgWQ/cRo=
-X-Gm-Gg: AZFdTZduJtW3ym1fYcQ34ixMPj3D3Mem3ZEXu7LiRHEuTKtGGGh24sD3Zxv7jrI8soA
-	WJaYmLHWX06WXl1tNyIWt0kUBdiCddXq5UWzWIT0kq1C3X+orJ27mR6vawJ6oljTsdsjYPMfaXe
-	z67v99UUzK+45YYhCbab9YgF6t+wLhcdYP2rvk+Bsd2eHkKXMv3ojCUfQBbfTgFaybEEcGzUv0l
-	zm70q1PfuWmUoc77kNl99jXUrjjh39StoNb03rmChx5FF6uYew5l6N0I3LpGh7xaH6rcfuFiaXH
-	Dkq/2/Eh6jWQug30P/LVz4L7bFAlj8p1u7dXVJIs/NskoHk2aRJtGrJT1+sRfuYUDKLlN+TFVHW
-	lSaebl47v10SRWhLghpTHWfwHSvj+z2Z4+gFhqB7D025m7ijfeaUQu4Yo5hnT6f8l1joSSOKcPx
-	u4vZyNktLou08Q/HmYaFtr9gz+QCwczBbCCcHeSGQnMQ+DK0xdD+/0iIOkArLwAMmMs8l4KKjmU
-	GG0QHRa3R/Q9iLXraWjTTsjUEghrlOBSOCTUfFLXoRERSC0I7T9qu1B/zJZuJzefHnuuwIG5GZS
-	eA5d+THXGAHa/SvTc6sDNZ5xgE0/H0KSTCeppPx08NfVW5k7bL94FIr6tOLV0n6whl7iEg9HsmK
-	bi5B8SRxYCi0UEMiajoWvTfP1c3mU1ho=
-X-Received: by 2002:a05:6214:dae:b0:91f:3230:2a4 with SMTP id 6a1803df08f44-921e2686ab6mr157828926d6.53.1796650645444;
-        Mon, 07 Dec 2026 05:37:25 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm90464566d6.6.2026.12.07.05.37.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:37:24 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xaYuC-0000000HZtm-0vp5;
-	Mon, 07 Dec 2026 09:37:24 -0400
-Date: Mon, 7 Dec 2026 09:37:24 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Leon Romanovsky <leon@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
- through sysfs
-Message-ID: <20261207133724.GM1074888@ziepe.ca>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
- <yq5a33s9pogf.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CALcnNwi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4FC1F00A11;
+	Mon,  7 Dec 2026 13:41:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796650890;
+	bh=5psADPRP+Lr4YEvtqdocgv/LyPnsPhhW2bTxqV4Pqxo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CALcnNwirFU4G5MP39enK8pmsEHf3odmDlwbIFZCHe3lkpb46ATgw6w6NFR17hUVy
+	 0R+mjJr6zHln8yFIwefBB3a11fGpEKqdY2KK3TI7qYf8h+EjbiaecBIG3NbefZoS5J
+	 lNPbXZubhNErnlMgrsLpERBeyiAo/ilZm0nO2zX38wn6bRZgeVVV6cfFoVt4chNmIK
+	 wRft/QcLNPplzqn+bXsUWCsXJm6lLD0bDcllNegc1Pa4epWv/Tja+Uxe772YxuQ5lR
+	 DhwZZ/bNBzwtgdAPeD+AULhtNJdmGtES6tlblC/Yg2lqYQ7pIf8GiQvSncLusC36m0
+	 LoaxFUsc57WdQ==
+Message-ID: <sashiko-outbox-254160@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 4/8] mailbox: apple: Add DockChannel FIFO controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michael Reeves" <michael.reeves077@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-4-5981a5a9700d@gmail.com>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-4-5981a5a9700d@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 13:41:29 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -134,48 +59,117 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5a33s9pogf.fsf@kernel.org>
 
-On Mon, Dec 07, 2026 at 12:27:52PM +0530, Aneesh Kumar K.V wrote:
-> Leon Romanovsky <leon@kernel.org> writes:
-> 
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> 
->  [ ... 249 lines skipped ... ] 
-> 
-> > +static ssize_t trust_policy_store(struct device *dev,
-> > +				  const struct device_attribute *attr,
-> > +				  const char *buf, size_t count)
-> > +{
-> > +	int policy, ret;
-> > +
-> > +	policy = sysfs_match_string(device_trust_policy_names, buf);
-> > +	if (policy < 0)
-> > +		return policy;
-> > +
-> > +	ret = device_trust_set_policy(dev, policy);
-> > +
-> > +	return ret ? ret : count;
-> > +}
-> > +static DEVICE_ATTR_RW(trust_policy);
-> > +
-> 
-> Should we have a bus-level callback here? For example, for a PCI device
-> in a confidential-computing guest, the callback could reject a
-> transition to the fully trusted state unless the device has been
-> accepted through TDISP and is in the TDISP_RUN state.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mailbox: apple: unbounded RX loop in
+  apple_dockchannel_irq_thread()
+- [Medium] mailbox: apple: premature TX completion race in
+  apple_dockchannel_irq_thread()
+--
 
-Why?
+commit e4b989252a84954e84222b6f7f6b4fcd3c7db364
+Author: Michael Reeves <michael.reeves077@gmail.com>
 
-It is a weird choice, but there is no technical reason to prevent a
-user from selecting that configuration.
+mailbox: apple: Add DockChannel FIFO controller
 
-Realistically there won't often be a difference between adversarial
-and full in a CC VM unless there is special driver support. There is
-rarely a vIOMMU in a CC VM, and we already have forced swiotlb
-protections.
+This commit adds a mailbox controller driver for the Apple DockChannel
+hardware FIFO, using PIO transfers and a threaded interrupt handler for
+TX-empty completion and RX delivery.
 
-Jason
+> diff --git a/drivers/mailbox/apple-dockchannel.c b/drivers/mailbox/apple-=
+dockchannel.c
+> new file mode 100644
+> index 0000000000000..f6e666435a6cb
+> --- /dev/null
+> +++ b/drivers/mailbox/apple-dockchannel.c
+> @@ -0,0 +1,367 @@
+
+[ ... ]
+
+> +	if (pending & dc->irq_tx) {
+> +		writel(dc->irq_tx, dc->irq_base + IRQ_FLAG);
+> +		if (apple_dockchannel_tx_empty(dc)) {
+> +			apple_dockchannel_irq_disable(dc, dc->irq_tx);
+> +			tx_done =3D dc->tx_active;
+> +			dc->tx_active =3D false;
+> +		}
+> +	}
+> +
+> +	rx_pending =3D !!(pending & dc->irq_rx);
+> +
+> +	spin_unlock_irqrestore(&dc->lock, irqflags);
+> +
+> +	if (tx_done)
+> +		mbox_chan_txdone(&dc->chan, 0);
+
+[Severity: Medium]
+Can releasing dc->lock and clearing dc->tx_active before calling
+mbox_chan_txdone() prematurely complete a newly submitted message?
+
+When the TX FIFO is not empty, apple_dockchannel_send_data() enables
+dc->irq_tx, sets dc->tx_active =3D true, and returns -EBUSY, so msg_submit()
+leaves chan->active_req as MBOX_NO_MSG.  Once the prior FIFO contents
+drain, a concurrent send can race into the gap before mbox_chan_txdone():
+
+CPU0                                  CPU1
+apple_dockchannel_irq_thread()
+  spin_lock_irqsave(&dc->lock)
+  tx_done =3D dc->tx_active  (true)
+  dc->tx_active =3D false
+  spin_unlock_irqrestore(&dc->lock)
+                                      mbox_send_message(new_msg)
+                                        msg_submit()
+                                          apple_dockchannel_send_data()
+                                            dc->tx_active =3D true
+                                            apple_dockchannel_write(...)
+                                            return 0
+                                          chan->active_req =3D new_msg
+  mbox_chan_txdone(&dc->chan, 0)
+    tx_tick()
+      mssg =3D chan->active_req
+      chan->active_req =3D MBOX_NO_MSG
+      tx_done(cl, new_msg, 0)         <-- premature TX completion
+
+This reports new_msg as complete while its bytes are still in the TX FIFO
+and leaves chan->active_req as MBOX_NO_MSG while dc->tx_active is true.
+
+> +	if (rx_pending) {
+> +		for (;;) {
+> +			struct apple_dockchannel_msg msg;
+> +			size_t avail;
+> +
+> +			avail =3D readl_relaxed(dc->data_base + DATA_RX_COUNT);
+> +			if (!avail) {
+> +				writel(dc->irq_rx, dc->irq_base + IRQ_FLAG);
+> +				avail =3D readl_relaxed(dc->data_base + DATA_RX_COUNT);
+> +				if (!avail)
+> +					break;
+> +			}
+> +
+> +			avail =3D min_t(size_t, avail, APPLE_DOCKCHANNEL_FIFO_SIZE);
+> +
+> +			apple_dockchannel_read(dc, dc->rx_buf, avail);
+> +
+> +			msg.data =3D dc->rx_buf;
+> +			msg.len =3D avail;
+> +			mbox_chan_received_data(&dc->chan, &msg);
+> +		}
+> +	}
+
+[Severity: Medium]
+Can this unbounded RX drain loop starve TX completions and stall shutdown?
+
+apple_dockchannel_irq_thread() is registered with IRQF_ONESHOT, so dc->irq
+stays masked until the thread returns.  Under sustained RX traffic, the
+loop never exits to service dc->irq_tx or let the SCHED_FIFO IRQ thread
+yield.
+
+This can cause mbox_send_message() timeouts and block
+apple_dockchannel_shutdown() indefinitely in disable_irq(dc->irq).
+Bounding the loop to a fixed byte or iteration budget per invocation and
+leaving dc->irq_rx set in IRQ_FLAG when data remains would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-apple-m=
+tp-keyboard-v6-0-5981a5a9700d@gmail.com?part=3D4

@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.255.230.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652874;
-	b=yOTUd8gDWB4VjA4ysOO11QTEwkbtemudE4rADskMA6RHY2OPF0Vl09lggQ6tOTEkrXpV
-	 pi2kBIAQSEj0A7arHuTirmtdxNZefhmu40B0DnW/DkfzniugKs4SlohIiAuBLSL56UJSc
-	 +uP28Y4E1T1SDuPDzyVL97CoMIA8asZTW8TOJ2sgeNLXV2OIpHuVSssNY1u2PJIIwpZZR
-	 7h5Sd/YqiLVqxhRI1s3ouuObdx6HuarwRAigcQaGkVZVVESDrSjicNrHSAdmHO54sC6mA
-	 PhYAgIGl0j9db5hUmAxTzIb6jtvnBrfkIzKr19tnmUVwZsZp0n+vx8nf6udUaPbE1Bg==
+	t=1796653405;
+	b=gIaAOZCe+9b2D+/1KbHGP6JilCcK4KtI9KGFjk9dTvptp13/ZKDl3C2DyHsE6uKAPiyW
+	 j+VmScfnZ9GF2Ekuryr87j+ZBTe3K/DXPs9asOoe30m+c5JN1sbgCKuZkqhSCzTVFosbj
+	 J92JrY7QwDuJETJY+nILMBaswG+k/JJWgp3dusrIDG07LxCDylrh81ldcNxbpMZ4DBI4V
+	 CzLis0si0CtJaiUrv5tlmykXpnzgFDHlsKBo8uZpvF88GST9EGua12DMP1E+lzzlY2Wco
+	 uQ1ZnY6UaqvoZ0FNjoabnc48WN7lTwM5dyCDwz6M+t2Hn5G3z/jSyE25gdPwJIUIziQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652874;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Na9iYMzdZg9ljLm/3lx78/0kNKC+v/Wzgs+VDKX8Bxs=;
-	b=PfG0jQXTgteC3ziFoQAOD2wSmbZ5NHSSCCFk0gaeRNRbpw3Q+RUTxV+h3hGVRLY0umwV
-	 WWnzODvg6IbN9IAQZB9Oq97YkEdyIcZY2zYX28Gi/cjbHivszx0S7GzihFD+4TDO1UGEV
-	 AZ3A3p1FVPBV4YkAsv9hUeng5unwoQRmyEXpnANUehnjBNrjPdeptLDEBrRDkYarKYvZR
-	 D7lilxOSfEdxy1NbuTDtt9rsAZbOyZgON84Ly+k7hJKTUsuLd7UbXQJGiMpCJEABXujwz
-	 Z+C+VttTYl1Rfo9OxEkX+w9fw9FzB45oqzy3E1H6Yb9j3rRJy+kv/gnHudIrN5Rjv8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653405;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Bounce-Cookie;
+	bh=CmURsmbxB3YHgfvym3vibNlYd3C3CuYXKVT+d+z3O0M=;
+	b=tuCEx8QZESXsoN0Rk1kJiB8UbO+MAZ1deOrxivKZitvSZEoqQ5/Dhx2u70dCBm0APFv4
+	 bm0f+Wk9RFGzg89agJbOcd5bBlSAA6aYlbrmEwvcPdm3fXQdxaXoMlr2VKDBPmFxv2Jli
+	 CEreD3Bk/kiADKOAoeUncbeejR51DWzCEYWPrvA3iLmgVZH/0TBXuFI6aIWcjdZMzqc6f
+	 gPo4HM2tnSMG2qMoXA7e8V1rGMxzrfkj0yNELQtKG4z4x3IhY6Rl7I1KJbuTS4UmBHWbo
+	 qvZ3xWAfn9geaXibL1+2f9lodJ6h2T5PpNfyI3LbdVyQvLuhhnIrRTAmyRybINxoHlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl7fRmIe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ucw.cz;
+	spf=pass smtp.mailfrom=ucw.cz;
+	dkim=pass header.d=ucw.cz header.i=@ucw.cz header.a=rsa-sha256 header.s=gen1 header.b=NTCrMjx0;
+	arc=none smtp.remote-ip=46.255.230.98
+Received: from jabberwock.ucw.cz (jabberwock.ucw.cz [46.255.230.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 142F5606A31D;
-	Mon,  7 Dec 2026 14:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B8C606A31D;
+	Mon,  7 Dec 2026 14:23:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B8C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucw.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucw.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vl7fRmIe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF151F0093B;
-	Mon,  7 Dec 2026 14:14:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652873;
-	bh=Na9iYMzdZg9ljLm/3lx78/0kNKC+v/Wzgs+VDKX8Bxs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vl7fRmIeYQiACbto8yHsWol2M1eDfUzGsJcmij2wSbtuq0JOn9jpPrj8gWHDTGtwQ
-	 PZrPRUKiA5jcrYQ1dra1b/mWznyV15h4XNb5bfz2vLShWvQQBF4LPG0vgyH5P4nkJQ
-	 k+BNw+z6W4FfA6WzVRSECpqrLiFLwJ3DdrkDKvvZs+BfgjTC3GtN2/Sowi/t6yNZ6S
-	 KsWqQ15cKmvhqET522F/iJHuA8Ajx7cLRHa+voVF/SRhFiNqbP3t0rDQYK5uCj/hv1
-	 bAdtty+1aH3quoOjIXIl9howaHuJEJ34iV+oDE7z/gZGbrrxjJc1Ck0Qmn7jRdbtm5
-	 3lA2RgL8EbFDA==
-Message-ID: <sashiko-outbox-254216@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 07/10] power: axp20x_battery: Add support for AXP192
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <r4nd3l8888@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261207-axp192-v8-7-26fc6a4890b4@gmail.com>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
- <20261207-axp192-v8-7-26fc6a4890b4@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:14:33 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=ucw.cz header.i=@ucw.cz header.a=rsa-sha256 header.s=gen1 header.b=NTCrMjx0
+Received: from ucw.cz (unknown [91.219.245.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: vojtech)
+	by jabberwock.ucw.cz (Postfix) with ESMTPSA id 2A30C32925A;
+	Mon, 07 Dec 2026 15:23:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ucw.cz; s=gen1;
+	t=1796653394;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CmURsmbxB3YHgfvym3vibNlYd3C3CuYXKVT+d+z3O0M=;
+	b=NTCrMjx0+yRpbR1JIQlhgFBgzR3tSfw4HLg5NAJ7vwvpm93N4j0RjC4k+zbTpksL4GOQy7
+	dHeTf4FZLQzaXE0oiV36JOiqDgpB8E5ENSLb5gBI6NQHfL/LkEcP6obU6vNaVJIOsRuclV
+	x6LldZcNF0p4EUWLrUM4L0cbLIH6k0Q=
+Date: Mon, 7 Dec 2026 15:23:12 +0100
+From: Vojtech Pavlik <vojtech@ucw.cz>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, Lee Jones <lee@kernel.org>,
+	Guanglei Zhu <zhugl3@xiaopeng.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/8] Input: adi - bounds checking fixes and driver
+ cleanups
+Message-ID: <axbBUOiHAO_73f3u@ucw.cz>
+References: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,59 +66,46 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130054245.2215181-1-dmitry.torokhov@gmail.com>
+X-Bounce-Cookie: It's a lemon tree, dear Watson!
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] power: supply: axp192_batt_ps_desc uses inconsistent sysfs name
-  axp192-battery
---
+Yes, those all are cleanups that make sense.
 
-commit 27ceb7ccb31b62d44fadad395caa0099ce18c631
-Author: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+On Sun, Nov 29, 2026 at 09:42:37PM -0800, Dmitry Torokhov wrote:
+> This series fixes packet bounds checking and ID packet validation in the
+> Logitech ADI joystick driver, followed by a few follow-up cleanups.
+> 
+> The first three patches fix the off-by-one packet buffer write in
+> adi_read_packet(), bound the two-stream merge in adi_move_bits(), and
+> consolidate the parallel model tables into a descriptor array so
+> adi_id_decode() can reject underflowing or out-of-range axis, pad, and
+> button counts. The remaining patches switch to explicit fixed-width types
+> and const tables, simplify device name formatting by dropping the
+> temporary buffer and dynamic format string, convert remaining warnings to
+> dev_warn(), adopt BIT() and GENMASK() for bitmasks and bit checks, and
+> clean up coding style across the driver.
+> 
+> Thanks.
+> 
+> Dmitry Torokhov (8):
+>   Input: adi - fix out-of-bounds write in adi_read_packet()
+>   Input: adi - bound two-stream packet merge in adi_move_bits()
+>   Input: adi - validate ID packet axis and button counts
+>   Input: adi - use explicit fixed-width types and const tables
+>   Input: adi - simplify device name formatting
+>   Input: adi - use dev_warn() in adi_id_decode()
+>   Input: adi - use BIT() and GENMASK() for bitmasks and bit checks
+>   Input: adi - clean up formatting
+> 
+>  drivers/input/joystick/adi.c | 301 +++++++++++++++++++++++++----------
+>  1 file changed, 214 insertions(+), 87 deletions(-)
+> 
+> -- 
+> 2.56.1.839.g22a8290db9-goog
+> 
 
-power: axp20x_battery: Add support for AXP192
-
-This commit adds battery charger support for the X-Powers AXP192 PMIC to
-the axp20x_battery driver, using a dedicated property list without
-capacity reporting and a constant charge current lookup table.
-
-> diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply=
-/axp20x_battery.c
-> index c412d3a7c34d8..223ad8072579a 100644
-> --- a/drivers/power/supply/axp20x_battery.c
-> +++ b/drivers/power/supply/axp20x_battery.c
-> @@ -972,6 +972,29 @@ static int axp717_battery_prop_writeable(struct powe=
-r_supply *psy,
-
-[ ... ]
-
-> +static const struct power_supply_desc axp192_batt_ps_desc =3D {
-> +	.name =3D "axp192-battery",
-> +	.type =3D POWER_SUPPLY_TYPE_BATTERY,
-> +	.properties =3D axp192_battery_props,
-> +	.num_properties =3D ARRAY_SIZE(axp192_battery_props),
-> +	.property_is_writeable =3D axp20x_battery_prop_writeable,
-> +	.get_property =3D axp20x_battery_get_prop,
-> +	.set_property =3D axp20x_battery_set_prop,
-> +};
-> +
->  static const struct power_supply_desc axp209_batt_ps_desc =3D {
->  	.name =3D "axp20x-battery",
-
-[Severity: Low]
-Should axp192_batt_ps_desc use "axp20x-battery" for .name instead of
-"axp192-battery"?
-
-Every other descriptor in this driver (axp209_batt_ps_desc and
-axp717_batt_ps_desc) uses "axp20x-battery", and sibling AXP192 power
-supplies keep the "axp20x-*" sysfs naming (axp20x-usb in
-axp20x_usb_power.c and axp20x-ac in drivers/mfd/axp20x.c).
-
-Using "axp192-battery" creates an inconsistent sysfs ABI name under
-/sys/class/power_supply/.  It also prevents reusing axp209_batt_ps_desc
-in commit "power: axp20x_battery: Estimate AXP192 capacity from the OCV
-table", where .name becomes the only difference between the two.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-axp192-v8-=
-0-26fc6a4890b4@gmail.com?part=3D7
+-- 
+Vojtech Pavlik

@@ -1,81 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649980;
-	b=joVio6y81JlLGzDhaUxe06vCUAHXkMVO/dOHPEX68AOr360biNrSyy7x3EPzaS+NI6mn
-	 v8GuZm/bVWTncIVMG17l9aoCsh/+YqK3romArBYJDuCmRhB1287xhdyaaMvLUjMqAcGnK
-	 2YXh/M+ovIsa14kCrkSHZYioZXpbMck391YAEbVUaGVfqKSCIvGHHsM9S41mqnwysYQ55
-	 G7JP7aKdcyyoiyGBpTOKSXdMlTKFPuvt/fss2KsuoKohTGr4C6+J4PFgD3erGXSXSePMF
-	 UNmbmwMXXc6M4I/2Pa1XhD9jWbUKQSXW5krA3fgI8RAJUPENifzwF+xbaOH3CQOUOWg==
+	t=1796650430;
+	b=Y0GRLwK6yvM5epQ86p/NjFejbG4rQ3rz14cuvYeLa34oUchit/wvDWIrQ6dgtwWrZG6J
+	 ZJHrSyN9LqViplenjNx2KjyPke4ii1jwGv2dDmix/CYwsLria7DfcuG2TJPLr2Tm37CK5
+	 G7TSnz2A39xgnCtCgCFzt58CKvIqLA2IhGffcUbEZGG5LwjB9RMcFCq1t080a9qfpBacQ
+	 crachUjQuaLsM7Ss4NqXSjFUqadMhZ6kkl5blH2XY5ADdENmhy09EVgUKZzDEhVqLmBWk
+	 uLDyvXIkW4U+Ayr5g2GfNWHUccBLdPNzd4C4OCscwMN8qKwLhuaE6foNHKqOlQB0GBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649980;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NFaWbBjSNMjAE+TPwC+vbHHp+QvB6AIHB5dX/fHULyk=;
-	b=1s/mVxHP80ds14JQGMZly/RUHF5s4h1WZDU5eDdV9B8OHv27qr9GkIhOIAFw7qnjtdkj
-	 j+GyQdDQLyFQf02BPnvOUipnrXTxRMLua69hf9OhPbYHzzG8zSIpYaMrhL5y1vLXU22al
-	 WKPIpMp4eZk8W7ODS0M3jQvsib19ybWCL/DyzBCWuqvlqWXMrMK92ozHBSTr3ZSX18B+C
-	 0A4NxOtRzniNCw3FCF1cCBTJHkPqz7Zvx3ojCvsCK79xtM8bUESeyZoh6F14hqBF4jYz+
-	 HfclpzBdKPoukehPDkbaVx06tu4WMZz3w2IKe0LF/1swFukyDNd/Q+4kKFdZLRXVVbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650430;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=Iovdj5jcRW2NrGtqAnb4xhc3BSqyn5Ek0nlWFZAoSwo=;
+	b=jy0kUxM4hdbaoo6/AHdEE5N1HkF/UbQ7F/bnbneid2if1VjsZne8noc31uRgR8vEizsy
+	 ZgGSKkzADqhcwz270WRNK3f3uqWBCzcKTPvKjmlf+nMHW65m9esk+JQ1S+O5yRum0bzWf
+	 xwcS1tN58/E18TZ803PIrVQuHxG2GFv/SQJX7OvDUQ8xpMHvSKp66L9C4sYEGltxTGybo
+	 1LUa0AmewNXdIVt6dF0v7ou2jmCruwrD13g7d8GLJ9K6hLy58wRTowqNWp6QhJ4HoARwl
+	 0Tu8BbXA3vtSiNYinHZL8XdyowDchzV8xv/OfwM4B7HYGppMqKcKvaT8z0WVp/Aek+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=Red54.com;
-	spf=pass smtp.mailfrom=red54.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="ZKtaF8/k";
-	arc=none smtp.remote-ip=203.205.221.231
-Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PWQqLM+F;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F9B606A31D
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 13:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F9B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=Red54.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=red54.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5F6606A31D
+	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 13:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B5F6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ZKtaF8/k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796649969; bh=NFaWbBjSNMjAE+TPwC+vbHHp+QvB6AIHB5dX/fHULyk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZKtaF8/kHgXJ0iS6C0eebIbp+v00DiXIdpxQYh4xMjmp7bZGbGSLOyJ6eLyRqqcJW
-	 nHHbV3pcNxjwDR/6FOCEJ0H++8X8GDCmUAxbNgmfjgGTMhu8TPIEejvuIhUbITs0OA
-	 ASe3J7xBnss6J8IB3GFZpvcW1fCwySxiFK1ME0D4=
-Received: from mail.red54.com ([139.99.8.57])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 67A2C6E7; Mon, 07 Dec 2026 21:25:58 +0800
-X-QQ-mid: xmsmtpt1796649958t0quwmo4p
-Message-ID: <tencent_FD29B08EF6AF27C49AFF0FE1B9AD1DFD6705@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5SJdyKRmq7ZXtnffv2/I1g6Q1Qts/D9eJ8vMk1+pOOCy5OowT/y
-	 Ojnh164VLDgBQ59JYim2VCNSfScFD/h735E8+gBKt26p4H8CFroaetXkZzzltPeP5n4XVb+CZxZl
-	 O/ntdjMGqvtZxzbroeYYYiEalnSz7MP+ZJBi6rFbwDXBGCWAInnZusohkVsFKTeiEzc4iXADw/Gr
-	 w8iTQWta7EQL+qwyXDZ55wUFhKWM6147MEYfLFvZ4ATJ5iDHFNh1sonGYDCCDASO8NSb8eP4NDeR
-	 qcju9F32m1wN16hGBS8NYSVzh1sXurWVJ+/8zGzu19w+8NSUUtCY75DtgXHLe2xNz1j/GVBrMbWG
-	 sfklIujrNY5aTPV71Bgf14oglfTHf0OWzSt5FNUcmPtey32S5Vd7ouXqL5+NGQBnXjRV4p+x/n5e
-	 0lviPlihuZFCubGsQChnhDXwgzgd26i/fwiuhYlRAuSRTK2n+KZw/t9UcVlCKqGIw/ij480HHbUK
-	 WuKz0H1WN9+X+aKu2joc1clFu0LPG7MpLCu9OIbFRLhqzx60F7GjRK+JSNyQy0sLJgtVVyyP5Qb5
-	 G1J1qxzXWqWh9ZZYlwvPWJMpvfve1sHQKOHB6rdCesOybgQdK/FrMFT/WKaEKihNF5DzysPsIbd0
-	 riZ/XZM63jynr1HpEDRO3DiM+TRgOGZ171eHU/6OhtToL5DAd7kX6Hzdx94Um31mzETQlD23zw6s
-	 pN+PDhFtOiUNYEBp2HIs87epEa4mV0a+N8Uwtp2rRGG5bZ7UJqkkUKq0N6Nbo53e0wu678vfgKtn
-	 F9plFDvNKLTS4p4VSU4auTGt8PLGW5JsaFvZpZ0wPrzPK36FDi7DjnAtIDVt54Z/sLrAAhlFACuf
-	 ikRHGQliC1sUuQ2ACst1IbxlDjkjvEefwRZa0Y/c78krPWa0zrjBu0YnpQZCUribIqJ3bYCrVAmt
-	 NWMftMREath4Qv5+EQmzqJLw5h0BIEhNnB0dJxxYB+e2bW9sWnDgqgY5aZB4rqqJN2WnaUxu2Bfi
-	 H2KAJCuw4C9EX3R7SCN72gXpgB/3PJpseb0vJboPidXDZ6YGyZeQ1/mWj4zmbOknmZNgpOwdkNB7
-	 n5TJlFDUm/3DDZXpkSTu8b8AP5dMJXpz3NR9fXciPQ5j0tHykK+Py5cA8/Rwq0pxkxY5qZH7YKGL
-	 rYXw0+d5+x2WG9Pg4gVT9BTaOt
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-Sender: yeking@red54.com
-From: Yeking@Red54.com
-To: andriy.shevchenko@linux.intel.com
-Cc: Yeking@Red54.com,
-	bentiss@kernel.org,
-	hansg@kernel.org,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH v1 1/1] i2c-hid: acpi-prp0001: Fix the OF ID table handling and related
-Date: Mon,  7 Dec 2026 13:25:55 +0000
-X-OQ-MSGID: <20261207132555.49485-1-Yeking@Red54.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207092912.3667738-1-andriy.shevchenko@linux.intel.com>
-References: <20261207092912.3667738-1-andriy.shevchenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PWQqLM+F
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso27999301fa.3
+        for <linux-input@vger.kernel.org>; Mon, 07 Dec 2026 05:33:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796650428; x=1797255228; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Iovdj5jcRW2NrGtqAnb4xhc3BSqyn5Ek0nlWFZAoSwo=;
+        b=PWQqLM+FddqMindUlRd/R2GwSmyOpQryHpZxwciMvHyRtS2c63F8Xzvv58lE5MDdI4
+         MDlfOQq4Gi1O3eCJiAnbxrQn67YICCpMX3+99lJln34DYLT0jSab5s7i+yplc+huy6h3
+         4H1HKeog6ESdWm72AC9erxBjjBZIHuTc33u1Ak9BpYEe5OuZTufTrSWL8tRrcNMtLMKJ
+         w92273WEFE7ZViccFeVqD0dMiRLRgj6/EbciDbhw2b9Mr5dfX5jhyZyJMiuxtvjuZq5R
+         A4mT/dtr+QO0BdkYNeZ6MhekI/viMbW/ITqJ1ly+lF4AdLO42B/Y9k7DnHKE4q90jMRq
+         Zjpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796650428; x=1797255228;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Iovdj5jcRW2NrGtqAnb4xhc3BSqyn5Ek0nlWFZAoSwo=;
+        b=E176uR0yRfnG52IQPOXcp8pFg3Vj3wtmTGTHLFx4RxUep6O2a3f0eX3AIvZIUdYioe
+         spSckYDArG6Rgo639eTsR4zRvGZ1Wh7jKFcKJOSeFjjKzgZRuwIloV7wj5bIpXp+Offk
+         frYseMxc6Kn4sBXgm2kqCr1s3GMK+A76EBde56I5cmneRKLATBm54j0HiIlmYv5SSvmG
+         cfHIt1cyjk+hb1gpw3ZFiMfyvubM/r7cjgozz9chJvv/CCgkjTPf0Fm/Z1KkkyTt87jI
+         QfpB7i+lEa6AFRpedEWYt1YjYFPCnAYOMTQn471QEJq9CK0stVnopoNvcjlOkalMRVth
+         /eJw==
+X-Gm-Message-State: AB4q+uHqbqcPy9613AjPafH1K50nQ/QYQUQZoNwJIvDJmRLfija9EU5w
+	y8WrgDeEEJ1urJmTskxbEgIepI/PM8Rcs2xMyrBAs3bOpBz/fL9FSpmwPVVLigZcKKIfwg==
+X-Gm-Gg: AZFdTZcQ9UI674hmJWvAr1bkfpsnw3HB8HVeoHP5XL8+ucApyk01e7OOu18PDWI6usA
+	SGC7+t/mw67DjSE1E7nU7UohFDTWNLc8mu3GwJ2rkfxoiwfPCw3z+vZwuyIyc/oJ9v4IowiAhum
+	wB1hgRvJOyRrffM9HY4Js2VO6EZ5joaXTgdpwQqlsH326yS40mgqVyTVHijmxKRROHrn90XzlOr
+	/Pg9H9AOy8Tbv/Kvl/qVtl8izEyinJesJW9pcZTjaueUzHg9M+dwZ308oENwz1c4enQu+6ZPlzG
+	R6eK7kEuI4uSvjDbUmJ17s3oV006aD2MLS0XQfLsDAEHivWYyXd5d8u+APx8xqdplpagSonw0jq
+	SlU1gRouGOhM8zsDpA972oxv3IncmJYWRlL2xQewH0CYUp05WDFubkXmYBDYlt49G5Mx5inhF+w
+	AkyHDinxbjPdKJ///VI6/wAwoenx7bNXNJn+tVCCJx2KsAYcmBj4AG5RFYJdwEp0xyDZLnxcBTp
+	UYw6G0lncmNmFWVFBPdQNIcUf+3y64fJo3VnU/wjNtojQFfia0wNJrQDGQVmTJgRFuJvvcT5o6D
+	LA7GqeoXQG61ece3fP8GN/E2NXFo3x81neZ+Me3wnkzDnWVFYmK2rXc=
+X-Received: by 2002:a05:6512:3e1c:b0:5c1:5976:1d30 with SMTP id 2adb3069b0e04-5c38619f285mr2538644e87.57.1796650427727;
+        Mon, 07 Dec 2026 05:33:47 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c38f24a7fdsm1961017e87.23.2026.12.07.05.33.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:33:47 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+Date: Mon, 07 Dec 2026 16:33:31 +0300
+Subject: [PATCH v2] Input: sx8654 - quiesce SX8650 conversions on shutdown
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -85,23 +89,201 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-sx8650-quiesce-v2-1-cf14bdf64b3b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0Jmbc20hBZdeQ/DAsoAY4RqCwRDu
+ LsF1y5f8v77KwTyTAGuyQqeZg7shgjqlIDtyqElwXVkUKi0VGhEWHKdoXhPcWVJKKqbNK80Zqm
+ GOHp5ang5gvfix2GqHmTHvbIbHYfR+c/xOMvd+xufpZACy4sxslKoDd7avuTn2boeim3bvt1bN
+ lq+AAAA
+X-Change-ID: 20261207-sx8650-quiesce-2edf38b60536
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-Hi Andy,
+SX8650 can leave NIRQ asserted by an unread conversion when the device
+is closed with pen-trigger mode active. On Securifi Almond+ the
+controller remains powered across a reboot.
 
-I'd push back on "a comment to shut Sashiko up with unclear reason why".
-That comment names a specific, checkable mechanism:
-with CONFIG_OF=n, i2c_device_match() (drivers/i2c/i2c-core-base.c) falls through to i2c_match_id() on client->name,
-which acpi_set_modalias() (drivers/acpi/bus.c) derives from the single "hid-over-i2c" in _DSD.
-It answered the review at
-https://lore.kernel.org/all/20260609110608.3F4C21F00898@smtp.kernel.org/
-The "non-functional" claim there simply overlooked the i2c_match_id() step in i2c_device_match().
-"unclear reason why" does not hold, and "shut Sashiko up" attributes a motive the thread does not record.
+Clear the conversion rate before issuing MANAUTO. If CONVIRQ is still
+set, read the pending conversion without reporting it as input. Use the
+same sequence at shutdown, even if the input device was already closed.
 
-On folding this into i2c-hid-of.c: that approach was tried as a 3-patch
-series and objected to in review by Benjamin Tissoires (HID maintainer).
-https://lore.kernel.org/all/aiAW9sSLVqmT6l87@beelink/
+The I2C core no longer masks the IRQ when the driver has a shutdown
+callback. For SX8654, SX8655 and SX8656, disable the IRQ if the input
+is active, without issuing I2C transfers. An inactive device already
+has its IRQ disabled.
 
-Regards,
-Zhibang
+Serialize shutdown with input open and close so a late open cannot
+restart conversions and a late close cannot disable the IRQ again.
+
+Fixes: 43df039c6d92 ("Input: sx8654 - add sx8650 support")
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+Changes in v2:
+- Keep IRQ shutdown for SX8654, SX8655 and SX8656 without adding I2C
+  transfers. Leave the SX8650 stop sequence in place.
+- Keep the number of bytes read separate from the error return value.
+- Sashiko reported the IRQ shutdown regression:
+  https://lore.kernel.org/linux-input/sashiko-outbox-254032@kernel.org/
+- Tested on Securifi Almond+ (SX8650) after a normal reboot into USB
+  Debian: input close/reopen and a physical press and release.
+  SX8654/55/56 were checked in a host test using the I2C core shutdown
+  dispatcher with mocked devices.
+- Codex generated the driver edits and host test and drafted this
+  changelog. The review traced the I2C core fallback and verified the
+  regression against both v1 and v2.
+- Link to v1: https://lore.kernel.org/linux-input/20261207-sx8650-quiesce-v1-1-0a9771b20670@gmail.com/
+---
+ drivers/input/touchscreen/sx8654.c | 83 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 81 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/input/touchscreen/sx8654.c b/drivers/input/touchscreen/sx8654.c
+index 23fb0c683592..b5d1145f3e57 100644
+--- a/drivers/input/touchscreen/sx8654.c
++++ b/drivers/input/touchscreen/sx8654.c
+@@ -97,6 +97,7 @@ struct sx8654 {
+ 	struct input_dev *input;
+ 	struct i2c_client *client;
+ 	struct gpio_desc *gpio_reset;
++	bool shutting_down; /* protected by input->mutex */
+ 
+ 	spinlock_t lock;	/* for input reporting from irq/timer */
+ 	struct timer_list timer;
+@@ -253,12 +254,62 @@ static int sx8654_reset(struct sx8654 *ts)
+ 	return 0;
+ }
+ 
++static int sx8650_enter_manual_mode(struct sx8654 *ts)
++{
++	struct i2c_client *client = ts->client;
++	u8 data[MAX_I2C_READ_LEN];
++	int error, stat, mask, len, count;
++
++	/* Stop conversions before switching out of pen-trigger mode. */
++	error = i2c_smbus_write_byte_data(client, I2C_REG_TOUCH0, RATE_MANUAL);
++	if (error)
++		return error;
++
++	error = i2c_smbus_write_byte(client, ts->data->cmd_manual);
++	if (error)
++		return error;
++
++	stat = i2c_smbus_read_byte_data(client, CMD_READ_REGISTER | I2C_REG_SX8650_STAT);
++	if (stat < 0)
++		return stat;
++	if (!(stat & SX8650_STAT_CONVIRQ))
++		return 0;
++
++	/* An unread conversion keeps NIRQ asserted. */
++	mask = i2c_smbus_read_byte_data(client, CMD_READ_REGISTER | I2C_REG_CHANMASK);
++	if (mask < 0)
++		return mask;
++	len = hweight8(mask & GENMASK(7, 3)) * sizeof(__be16);
++	if (!len)
++		return -EIO;
++
++	count = i2c_master_recv(client, data, len);
++	if (count < 0)
++		return count;
++	if (count != len)
++		return -EIO;
++
++	return 0;
++}
++
++static void sx8650_stop(struct sx8654 *ts)
++{
++	int error;
++
++	error = sx8650_enter_manual_mode(ts);
++	if (error)
++		dev_warn(&ts->client->dev, "failed to stop conversions: %d\n", error);
++}
++
+ static int sx8654_open(struct input_dev *dev)
+ {
+ 	struct sx8654 *sx8654 = input_get_drvdata(dev);
+ 	struct i2c_client *client = sx8654->client;
+ 	int error;
+ 
++	if (sx8654->shutting_down)
++		return -ESHUTDOWN;
++
+ 	/* enable pen trigger mode */
+ 	error = i2c_smbus_write_byte_data(client, I2C_REG_TOUCH0,
+ 					  RATE_5000CPS | POWDLY_1_1MS);
+@@ -284,12 +335,18 @@ static void sx8654_close(struct input_dev *dev)
+ 	struct i2c_client *client = sx8654->client;
+ 	int error;
+ 
++	if (sx8654->shutting_down)
++		return;
++
+ 	disable_irq(client->irq);
+ 
+-	if (!sx8654->data->has_irq_penrelease)
++	if (!sx8654->data->has_irq_penrelease) {
+ 		timer_delete_sync(&sx8654->timer);
++		sx8650_stop(sx8654);
++		return;
++	}
+ 
+-	/* enable manual mode mode */
++	/* Enable manual mode. */
+ 	error = i2c_smbus_write_byte(client, sx8654->data->cmd_manual);
+ 	if (error) {
+ 		dev_err(&client->dev, "writing command CMD_MANUAL failed");
+@@ -359,6 +416,7 @@ static int sx8654_probe(struct i2c_client *client)
+ 	sx8654->input = input;
+ 
+ 	input_set_drvdata(sx8654->input, sx8654);
++	i2c_set_clientdata(client, sx8654);
+ 
+ 	error = sx8654_reset(sx8654);
+ 	if (error) {
+@@ -457,6 +515,26 @@ static const struct i2c_device_id sx8654_id_table[] = {
+ };
+ MODULE_DEVICE_TABLE(i2c, sx8654_id_table);
+ 
++static void sx8654_shutdown(struct i2c_client *client)
++{
++	struct sx8654 *ts = i2c_get_clientdata(client);
++
++	guard(mutex)(&ts->input->mutex);
++	if (ts->shutting_down)
++		return;
++
++	if (input_device_enabled(ts->input)) {
++		if (ts->data->has_irq_penrelease)
++			disable_irq(client->irq);
++		else
++			sx8654_close(ts->input);
++	} else if (!ts->data->has_irq_penrelease) {
++		sx8650_stop(ts);
++	}
++
++	ts->shutting_down = true;
++}
++
+ static struct i2c_driver sx8654_driver = {
+ 	.driver = {
+ 		.name = "sx8654",
+@@ -464,6 +542,7 @@ static struct i2c_driver sx8654_driver = {
+ 	},
+ 	.id_table = sx8654_id_table,
+ 	.probe = sx8654_probe,
++	.shutdown = sx8654_shutdown,
+ };
+ module_i2c_driver(sx8654_driver);
+ 
+
+---
+base-commit: d89b56aeb013309b75f18c505f989fd966eda80f
+change-id: 20261207-sx8650-quiesce-2edf38b60536
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
 

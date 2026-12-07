@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641012;
-	b=FjKmZVt6kNdYq6byEd1vkVTgW1fh9cU/AXhFcuyHcbPGXksIJ4Ver3UEo/qUI+gsDQer
-	 Gw3iSg//+W+UHJfzr/GCTjBTxKVGQuZOCfPOb1CH1fFHfCkxQy5+UzpoaO9en75yTRRR7
-	 xNcpH/vXJMAmqVPl5y35/BOcJEQm3S7e//traITPsEvuqARNK5tk2wZfgh5UMN1agarne
-	 S7H16dHDSKZDrBYXKOdA3TZ6FUFvQpleQZZR8zcDvcmNgtX+vSrIYMJimwMQhqFmMyhe7
-	 j+DEbzzPgEIv5u2x9CSPMdIrVCd4bmrQGUqfXA9CnlX/fr35O9675FuEtHT9EWgM4uQ==
+	t=1796641272;
+	b=nthj65+SU9dxVuDdqdz+GMns8TkyTGghQ5LLFWcWfIRz+7bOxnayBkX2Tv92c7gt1ld9
+	 DARPWFxeTIXjiXtLO0MZdiCZSWCCOaMd9vsePunlcJTfXVn4TvTL8QwrfdCPKmEMbMV+O
+	 QEYD6jrw8gDBJixqNHDhmBYND7wfJBswTAIK1GToOI0E+DmkDJPWTWYdo8vQMoW5Oi0s1
+	 2IPI7ExZa0vFBDFfIzeX5EibgrFtiIsanCQaBjUJOggknGFutlRL94/UpWgWPHeXI1W1J
+	 +DVGBDUfu8OTrld4GqOz7Y1MqO+G7OEf06029ch/retg5Av1iRZnaTd1hGE0O2FgKyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641012;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=EWHo9B9UTr2nHDSZA6Q13wG6F+hpOgn0xmgAIPxFiuQ=;
-	b=5BHtq8NytNivxWFZ93UMBxsU1xWyD3M+TFLNNZSM2XJcQ6Sl2Frs3C7eiOCG627Hqwdo
-	 gAaep4EYRCMZdgTFh+C37e09I4/K5tNS+Wyn+dBiGqMd3/ORsbmAMcLkqogtiQ4nTL86K
-	 FBg52LOvCeNkXnnMdQZwb1CZulDxBu91s28Ex3/GqijQyhebE10Izee4Tj6uO0mNQ77PY
-	 Y5fCuABuzxGDli6NYwbNSEQnELowrsm+4SZd19xe+Zhakc2AcHkSTsny+yavMpbAM+wNX
-	 vsMHj+dvrnaq168MB3vBk4893l5RVhNiNbHPkzWo3H6T9VAZpwrZuBRcLAiS3kFzxEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641272;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/IfEJKJRy/oY5pGK9udfEQU0210EcNSqYlunAF8eb4s=;
+	b=bLLDnBVK8I+e6rWl40q3cK6TY+cczPyKuEgxaj3lpxsRnTVs/Ae/R/ssKQ7wGL4Z2/Jo
+	 wuYjX7HyhIjfxJS01OpRxBpo53w+Izn4rWUra7IBiX3sAyyeCqrG1CNqkfdK0vp7r7WCV
+	 oV0ub9KJAL30tKiHacI+1szHVSihYKGENwRwJzalOOaBW/Rj1LVfI0dHGomGJUZSftLNJ
+	 DFSJctMyNbjejqI96MYDxPrLqhLyiKQjW7oJgzOHPXofI6wM4raXxeBe4vvp7bx2LUM/O
+	 Ij+v58TcPBomYJhYWQVNJfsMgmWuIZP/B0lccBku3aZgf8Fo41rNGQeFQ3OJnKeSocg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qqOSgTT3;
-	arc=none smtp.remote-ip=202.12.124.136
-Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
+	dmarc=pass header.from=runbox.com;
+	spf=pass smtp.mailfrom=runbox.com;
+	dkim=pass header.d=runbox.com header.i=@runbox.com header.a=rsa-sha256 header.s=selector1 header.b=dbkXyqqF;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0177C606A33B;
-	Mon,  7 Dec 2026 10:56:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0177C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D22606A31D;
+	Mon,  7 Dec 2026 11:01:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36D22606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=runbox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=runbox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qqOSgTT3
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 319291300480;
-	Mon,  7 Dec 2026 05:56:50 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 05:56:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796641009; x=
-	1796644609; bh=EWHo9B9UTr2nHDSZA6Q13wG6F+hpOgn0xmgAIPxFiuQ=; b=q
-	qOSgTT3mCTnwFtZtMNM63YqLi5FMZYBSPnEGqYWci4nnUFRoBav8saoJKfMS6pxr
-	N6zrLOFM+S970T83TemiQ0ButxgoKAr1r62KwD/K3Ueg9MLASEgxjEd49aGnU9Nw
-	Lf28rXsCAtFIsb9pXYMEWTzfhQWhdRdh9S2u2Dxxqpf0dIpPyMIVqdRguouailTr
-	1s2ODEwnEjIaklwgFyXYfL2gF7bTV3Jx2ZEtTq5v9YgYErmEDIpD/aauJZERC3I5
-	FwDxExPrMME2alXXpkM1ch2pg5tJtzM7jb23dVU7JNCcKk6+ty6W/JcPjKaKZR5b
-	BfydJaf8Zpq9XWPJDxLrQ==
-X-ME-Sender: <xms:7pAWa3CHuvMarPUA_GFu3XZNrkNY64M_c83XwWSeiBfETjItU9rQdg>
-    <xme:7pAWa4Ue6TJy4vGd9zbq5ndknzca68SCngtqFNOlmFY3RNDpSQFL8h0UcU2UWLELd
-    xEh9-EJ6XJvmBcLEmjNBuN506I56x_U7yy7zVLQK32tib9-eLzDjMNs>
-X-ME-Proxy-Cause: dmFkZTGxZTigXKTJC9aITdrVZQsGJVl32l2Pkdrr79mADbDUdKTu4JmpV3/rPvUm7Zxlt5
-    irYYDNfVYr6NHix8V+9JkKilY6X71HaOm1/eWImyFWVpwINZGa41r9CrJ374vzd3lLeCiI
-    KzGeZ7IONZLsW61I1iLBLEREMUTo3FxVMW9awx9BDsLsIuS/hL+l832mGj55/OPJr51Dvu
-    thyoiUhXlq9F77KqVuCXfsMI/W1uUiD4yPiDWokKNlGOip1Cbuyyxb+ohpZHKPbeNdM0Sx
-    T4GeWcj7tJyFXXx2HRQTYr+Qmvxls/EPP62vUw9f8wVwahKqqaJBvkl+hI6+uMoObfXncJ
-    Nu1jSdRGgBxk2xs2RqxXI8eGEXP1DDSdGqoAQz1lWfqSD3Hhl7hLeB1LCY46TnA7dviN8h
-    YSjWmQ4HR/tE5Rh3N79MzvGNa7of79zKldquCn2a5eV6yWsGwd/Z2hM1xq5TdrBEEz6LEo
-    +lGkaj3CRlNtWQVKPYfMD12wjKyaqGlUKApJwk5RbAJiATaP8WzPplubC91Uwl3SuxroxQ
-    UeIlJyzsU5J5sZg3PhjFHcjgwh7f5P3YR7cELpYIxWlzjDNuMLqH9btwOteHd/c6fM4f58
-    5h1UAVxU2FIKDjvInXkxHGqt/S+PVQ3LsNKdZ03aTRtJb0ynPB/eUTiDWJAQ
-X-ME-Proxy: <xmx:8JAWa8APOzajSJCH5GYjLMFOicmLh7WmUY1e7x7DAt68bFUins9hhg>
-    <xmx:8JAWa6gyBA2cSV7jg62af-HwteXLmV5D7MezV9MPqFAxQVGJvEzIzA>
-    <xmx:8JAWaxzS7zXUPg5GuCtyDofozyaD76WJVjXedi2Z4eiktScdNh-nUQ>
-    <xmx:8JAWaz1-ZZqjRRwm2ygXjZDaIth_XrdAnStUSDtL5ekcLqhCl6VImg>
-    <xmx:8ZAWa6uoZAWDfOrWLM2lHFm8KDcr7kXvp0wIuStwc2kwYBFNv_Fnp1up>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 97EC4F8009C; Mon,  7 Dec 2026 05:56:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=runbox.com header.i=@runbox.com header.a=rsa-sha256 header.s=selector1 header.b=dbkXyqqF
+Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <marco.mattiolo@runbox.com>)
+	id 1xaWSr-00CIOk-Uo; Mon, 07 Dec 2026 12:01:01 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=runbox.com;
+	 s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References
+	:Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=/IfEJKJRy/oY5pGK9udfEQU0210EcNSqYlunAF8eb4s=; b=dbkXyqqFUzq72wDcOG2KIV/Fj9
+	wLz40HXiCTf2PBk9P6n8COUHDFtR9WtzZr1iQaFVSbwu6fdFh1/sNo5O8T0gYyGyBD8xib3YBBfeo
+	FJQIQehd4pUFgLX7Oi44KMl3C7z9llSLknLrhQfFfhxJNog9bsCgZycWGvHhCHOodpUd1HPyJbLAh
+	REipmZTKxNUZPlvcg6cvra/IFha6/rnRaTZzfwFym4IZCHwo0qY7nJaIs2EIR8p0B3m79kkDCem4D
+	Lea1uMMdOUUZOOL9/w2lI6FoTdQOaUFSEWcOmfiykYShUp0s7Cs0f4h6YdpeOrcHIHFxJylBtpfcH
+	C8qFMgHw==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
+	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <marco.mattiolo@runbox.com>)
+	id 1xaWSp-0001lH-I5; Mon, 07 Dec 2026 12:01:00 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (1574187)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xaWSZ-00BWBB-D5;
+	Mon, 07 Dec 2026 12:00:43 +0100
+Message-ID: <0f87ea75-5901-42b0-a4e1-2dff236835e7@runbox.com>
+Date: Mon, 7 Dec 2026 12:00:36 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,80 +66,87 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ADOM0BFBCuYo
-Date: Mon, 07 Dec 2026 11:56:26 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Steffen A. Mork" <linux-dev@morknet.de>
-Cc: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
- linux-input@vger.kernel.org, linux-m68k@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- "Debian m68k" <debian-68k@lists.debian.org>
-Message-Id: <8ac9fba1-e1f1-4df9-a366-f124e8fab46e@app.fastmail.com>
-In-Reply-To: <c74bd1b7-4a54-4ad5-ad91-42130291bd54@morknet.de>
-References: <20261201164021.1170152-1-linux-dev@morknet.de>
- <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
- <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
- <CAMuHMdVYemmm9Lz--acnXCQr20_nvtJhV6MjdaoUt7dEM=9_ow@mail.gmail.com>
- <c74bd1b7-4a54-4ad5-ad91-42130291bd54@morknet.de>
-Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+From: Marco Mattiolo <marco.mattiolo@runbox.com>
+Subject: Re: [PATCH 1/5] dt-bindings: input: touchscreen: samsung,s6sy761:
+ Introduce reset and mode-switch GPIOs
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>
+References: <20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com>
+ <20261204-crosshatch_touchscreen-v1-1-9f76ff10eab1@runbox.com>
+ <axNsBVyU9JV0I6I3@google.com>
+Content-Language: it-IT
+In-Reply-To: <axNsBVyU9JV0I6I3@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Steffen,
+Hi Dmitry,
 
-On Mon, Dec 7, 2026, at 11:47, Steffen A. Mork wrote:
-> Am 06.12.26 um 17:33 schrieb Geert Uytterhoeven:
->> On Wed, 2 Dec 2026 at 16:53, Steffen A. Mork <linux-dev@morknet.de> wrote:
->>> Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
->>>> Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
->>>> console keymaps working, and Roman Zippel pushed back against switching
->>>> to standard Linux keycodes when this came up again in 2007:
->>>>
->>>> https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@mail.gmail.com
->>>>
->>>> It has been the driver's behavior for 20 years now and changing it will
->>>> break setups still using existing Amiga keymaps. Unless Geert wants this
->>>> change, we should leave the driver alone.
->> 
->>> IMO we should rethink the 20 year old behaviour since there is no
->>> scancode mapping in evdev and X11. So X and espacially xterm is unusable
->>> with the actual amikbd.c
->> 
->> Unfortunately currently I am not in a position to test this.
->> This definitely needs synchronization with the distro people, as
->> recovering from broken keymaps is never fun.
+Il 05/12/26 2:44 AM, Dmitry Torokhov ha scritto:
+> Hi Marco,
 >
-> I know what you mean. ;-) I'm using Debian/Sid since it is the only
-> currently supported m68k distro. Based on the pc105/de keyboard layout,
-> I've adjusted the Amiga keys, which differ from a standard PC keyboard,
-> on both the VT and X. It's a lightweight workaround that should be easy
-> for the distro maintainers to merge.
+> On Fri, Dec 04, 2026 at 11:13:12PM +0100, Marco Mattiolo via B4 Relay wrote:
+>> From: Marco Mattiolo <marco.mattiolo@runbox.com>
+>>
+>> Pixel 3 XL (google-crosshatch) features this touchscreen using reset and
+>> mode-switch GPIO pins.
+>>
+>> Suggested-by: David Heidelberg <david@ixit.cz>
+>> Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
+>> ---
+>>  .../devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml | 10 ++++++++++
+>>  1 file changed, 10 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+>> index 1ffd17af3c53..6f9af51d8461 100644
+>> --- a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+>> +++ b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+>> @@ -25,6 +25,16 @@ properties:
+>>    avdd-supply: true
+>>    vdd-supply: true
+>>  
+>> +  reset-gpios:
+>> +    description: Reset GPIO (active-low)
+>> +    maxItems: 1
+>> +
+>> +  mode-switch-gpios:
+>> +    description:
+>> +      Selects the I2C bus master on boards that share the touch bus between
+>> +      the AP and the SLPI sensor DSP. Asserted gives the bus to the AP.
+>> +    maxItems: 1
+> Does this really belong to the touch controller binding? This seems a
+> board quirk, completely independent from the touch controller.
 >
->> BTW, which X server are you using?
+> Maybe pinctrl can be leveraged here somehow?
 >
-> I'm still using fvwm on my Ubuntu/x86 machines, so it's straightforward
-> to use Xorg/fvwm on my Amiga 2000 as well.
->
->> AFAIK there is no more support for non-packed frame buffers in recent
->> Xorg releases.  XF68_FBDev was removed ages ago.
->> Same for KDrive/Xfbdev, which gained non-packed frame buffer support
->> just before its early retirement.
->
-> Xorg/fvwm works fine with a BSC FrameMaster true-color gfx card running
+> Thanks.
 
-OK, packed pixels.
+This is likely a bad wording on my side for describing the mode-switch-gpios property, thank you for pointing
 
-> the resurrected fm2fb driver.
+it out.
 
-resurrected?
+It should be better described as "Optional switch between touchscreen SLPI and AP mode." like David did in 
 
-Gr{oetje,eeting}s,
+https://lore.kernel.org/all/20260907-stmfts5-v7-2-4a53381cd038@ixit.cz/
 
-                                                Geert
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+We based this work on the assumption the touchscreen of the crosshatch (Google Pixel 3 XL) to behave similarly
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+to the blueline one (Google Pixel 3), as the former is the bigger variant of the latter, therefore their
+
+only differences are panel, touchscreen and battery capacity. Indeed, touchscreens are controlled similarly,
+
+as we verified on respective devices.
+
+
+Would such a rephrase of the property description be ok?
+
+Kind regards
+
+Marco
+

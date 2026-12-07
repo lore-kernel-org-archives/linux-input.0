@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658473;
-	b=Q+rmgt8C3kJn5cvrpjGOMF/9v5qub4q0LipN2POYbmZ+nJZNe/mEVcctJaEE0y48S8jO
-	 rq5l7DIsE0ht/3XTNW5cNv6n+FRwZ8LVB3SpNQePCuT3bMtj9kPgMkh5RCTKjjWFXEFAZ
-	 lxL0SKFpGcx8uCx2hxveOCEOOg49esAQyqXcXnTuZhImNgRH6EhlJvIAKOM7mp87DWJDN
-	 WHZtBI7UPDFNgcF8lNCQW+p+Xbgtk4M505odPLwfz+Q+BbFy+CpzwpnWxjrWLGqVzxXZp
-	 eZhd+Zvkqc1ZB74tWmBZOSO9VxHgDzLEexgDvNmtS3I+eitD/jWSczcL5oR93Vkb9Tg==
+	t=1796658844;
+	b=0c+CY+eMeou7SOEHsP8yCMsPTlCdu8geEssSIjWF5zefuHvtm35+wMirJmlIKeFqhDAF
+	 vQHuM09iJxG+v+GoksuIkPZkc+WhEiXkTv12vPjUlJDr7guTKwztD20k1Bj2Y354VcCg7
+	 bjCY21MNC5R/rgX+hr6XeoAVL/9vtoWF+IdoAV7bJYNgP+om5ODmJ8mI9JL7g8cdnjDRR
+	 hbDVwKsQHBneDNa69otIw2ElveIjRHjrWGqzrB8n6Ym0Cw0EnqMm73Touc7lVTEgtABdW
+	 UmAz8+CeLMfwSVKsttjFmJpjf4+kcZaRiP3aHhViWpDCdjl3dkdxkgcJ16hxTHyD28A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658844;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
 	 Organization;
-	bh=Iy6ukPeVfa+dNCADDTtK3pMnHpgqFsV1uaVGNCFui6U=;
-	b=B2fIvq1K9ncGgp5Qb4UDi3TkL8xfDt+ASgWE2lupGaIlMVHYj5Fek3vgHH4iVdQsuypK
-	 Uxjwm+qq6oeK1B5YohlGJgTQBAelnL7tiT4h3MPtTEpyiy59d3JP2aEpurdNV/UDbCH6N
-	 oHSTwu1DvfOO9i1StX6XYoYW5MKM3s92tqvIM1J1V4Lz0S78czsp10RhU1GdeIgUD4rYQ
-	 MDgb76ATCvanrKTi+PQ6DdvxtdJtmyYJgoWlfDyy78fWHPSsn+R9h1yivFPo2F2SgAM8i
-	 16bla991VxxXWbdMRX8cCEIxebvZRVYEuxxyaf8dfkcWInajq+Jo01vFKtaveuGeLRA==
+	bh=bo5cKuKSmrPkLbWzCDHtL+Gc1MTHgLiZ3yLyuNuG8gE=;
+	b=McOmMdj+OWRy53N7+XgsXw79fY331z7ItI1MXnI9F8FIAs2WhdUH4UJE2m80aHQWlVG2
+	 VfWf2NJIg0KHIECkl5frugUC+Cx4hH5YKKEau5G0lhB1yIXc0yfazpUlaOY1OFPpWjZZI
+	 an22MQIkl2JRse+MsEREcbd7OVJS0+g/hKuSMXiVGDAIfR9a88/EaLCe6veSu2rk5TUSE
+	 rYOuDCoSBaDgNVhuxwomqEKBfQa2B/7OUI/7/NUUMaK8Kws5+7jD3lOzKqakVA5hJnMVJ
+	 aIH11MZg+j9m3aIqC8B6J1cuNeCoc6H7ryqDalDbXFxNqXC8l4G3B2LDT/Cgca369Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMTKE+gV;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TlXbq17v;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F61606A31D;
-	Mon,  7 Dec 2026 15:47:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F61606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB27A606A31F;
+	Mon,  7 Dec 2026 15:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB27A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMTKE+gV
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TlXbq17v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796658474; x=1828194474;
+  t=1796658844; x=1828194844;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:content-transfer-encoding:in-reply-to;
-  bh=Iy6ukPeVfa+dNCADDTtK3pMnHpgqFsV1uaVGNCFui6U=;
-  b=MMTKE+gVI8KmLJSV0SbSjlWhG8L/WLzWEuTk4MlF1KwjDWMpFoC3pK/d
-   s7Idd9EhHFLawFoBCi7c6dlw0xNn3VdM9Zje/4VUlBgg2W+VuUiM15Rod
-   y0sUDE8b4qfdu7MoHcA2OtPNw0/mjHUxxC9+IIG8YhwSDJx4KhKdand9o
-   oUEKyjpvbOND/8Ghth31BMQ1D+QzoYNg+Rpb6PzFp5T1PEMBXmcCRO0Or
-   75Ovh6rtZF1COHINjRGu6df3pMxfZ01ZDeRuvgWa0P2xy8ZMQ9xocRAun
-   QIew5/M/g0ld92fBenwH0Gq21J3lf5AsnSX4NBcm6ZI2lbWMxoG8Y5lu2
-   g==;
-X-CSE-ConnectionGUID: FobG6lC+Tp+ssgSMSiyj+g==
-X-CSE-MsgGUID: kkAeDwg7Txemr1Gtx/qTjA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5577998"
+  bh=bo5cKuKSmrPkLbWzCDHtL+Gc1MTHgLiZ3yLyuNuG8gE=;
+  b=TlXbq17vRqovppTpXgcP74xXqn+5IpewaMVMbnEHp+LqnXkYgCu2eL+6
+   YnIPLvNYCFDFMJuppTb4m2eOKHpkEcUZD8nVL1QGZrFK7e4bIcbCXSU60
+   mgJ0oa9LAOVBtooVMUIY+MLY3AIDk2elcTrHRZbGl/8ID2MZgcyj60dVW
+   k/JEY/Q8EXjtXfsh5QsDD1DmR54dRLFSDeQmCLW2094IXoCJWGIFtohJL
+   J8SgXw7oIA5+Ec2pMmrngIcHRYnxT6rlFBLWrg4Ljq/SPRTpfJZievnrd
+   J8pX+l3Fl4OtHnI4AJNSIG2w9+YgxwAIxYjlKWfNSZxOHln9SQmAv5AP/
+   Q==;
+X-CSE-ConnectionGUID: EyGb3XQ1QY+cDLPTiiTFog==
+X-CSE-MsgGUID: dAhNfUfjSiOmKZOpr83gJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5499321"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5577998"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:47:53 -0800
-X-CSE-ConnectionGUID: GVuZbny4RA2Lg+p+/TVyng==
-X-CSE-MsgGUID: j/ePk1tsSm6T3T5cVh4RfA==
+   d="scan'208";a="5499321"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:54:04 -0800
+X-CSE-ConnectionGUID: PFg8c9izTKq08pAU5mZ+Pw==
+X-CSE-MsgGUID: EQEr30jJRLydRlpBcZBnsQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14523282"
+   d="scan'208";a="14787625"
 Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:47:48 -0800
-Date: Mon, 7 Dec 2026 17:47:45 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 07:53:56 -0800
+Date: Mon, 7 Dec 2026 17:53:53 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: r4nd3l8888@gmail.com
 Cc: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
@@ -78,11 +78,11 @@ Cc: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
 	linux-input@vger.kernel.org, mfd@lists.linux.dev,
 	Aidan MacDonald <aidanmacdonald.0x0@gmail.com>,
 	Alex Bee <knaerzche@gmail.com>
-Subject: Re: [PATCH v8 06/10] power: axp20x_battery: Support battery status
- without fuel gauge
-Message-ID: <axbVIcer-mStKBp2@ashevche-desk.local>
+Subject: Re: [PATCH v8 08/10] power: axp20x_battery: Estimate AXP192 capacity
+ from the OCV table
+Message-ID: <axbWkYvJCZeyCjp2@ashevche-desk.local>
 References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
- <20261207-axp192-v8-6-26fc6a4890b4@gmail.com>
+ <20261207-axp192-v8-8-26fc6a4890b4@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -95,94 +95,78 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207-axp192-v8-6-26fc6a4890b4@gmail.com>
+In-Reply-To: <20261207-axp192-v8-8-26fc6a4890b4@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 01:39:26PM +0100, Molnár Máté via B4 Relay wrote:
-
-> Add a "has_fg" flag to indicate that the chip has a fuel gauge.
-> Report battery full status on chips with no fuel gauge using the
-> battery voltage, unless charging is disabled or there is no battery.
-
-> Signed-off-by: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
-> [Molnár Máté: rebased onto the current driver, which now has per-variant
->  descriptors and callbacks; dropped the review tags because of the rework;
->  move the check into a helper, check the charger enable and battery
->  presence bits, use MICROVOLT_PER_MILLIVOLT, set has_fg on the AXP717]
-
-Instead of polluting each patch, just make the summary in the cover letter,
-more review rounds more changes more pollution here.
+On Mon, Dec 07, 2026 at 01:39:28PM +0100, Molnár Máté via B4 Relay wrote:
+> 
+> The AXP192 has no fuel gauge, so the driver does not report a capacity
+> at all. Userspace then has no idea how full the battery is: UPower, for
+> example, reads 0% and powers the device off as soon as the battery
+> reports discharging.
+> 
+> Use the OCV table of the monitored battery, when one is given, to
+> estimate the capacity from the battery voltage. The voltage is corrected
+> for the drop across the battery's internal resistance when the battery
+> info has it. The battery info comes from the power supply core, which
+> keeps it for the lifetime of the power supply.
+> 
+> With the capacity in place the AXP192 reports the same properties as
+> the AXP20x, so drop its own property list.
 
 ...
 
 > +/*
-> + * Without a fuel gauge, report a battery as full when its voltage is at least
-> + * the recharge threshold. According to the AXP192 datasheet, charging restarts
-> + * when the battery voltage drops below V_rch = V_tgt - 0.1 V.
+> + * Estimate the capacity from the open circuit voltage for PMICs without a
+> + * fuel gauge, using the OCV table of the monitored battery. The OCV is
+> + * approximated from the battery voltage and current with the battery's
+> + * internal resistance, when it is known.
 > + */
-> +static int axp20x_battery_status_no_fg(struct axp20x_batt_ps *axp20x_batt,
-> +				       int *status)
+> +static int axp20x_battery_ocv_capacity(struct power_supply *psy, int *val)
 > +{
-> +	unsigned int reg;
-> +	int max_uv, bat_uv;
+> +	struct power_supply_battery_info *info = psy->battery_info;
+
+I would make a temporary variable
+
+	s64 resistance_uOhm = info->factory_internal_resistance_uohm;
+
+> +	union power_supply_propval v, i;
 > +	int ret;
-
-Keep it in reversed xmas tree order. Also I would distinguish mV and µV and use
-SI suffices
-
-	int max_uV, bat_mv, bat_uV;
-	unsigned int reg;
-	int ret;
-
-> +	ret = regmap_read(axp20x_batt->regmap, AXP20X_PWR_OP_MODE, &reg);
+> +
+> +	if (!info || !info->ocv_table[0])
+> +		return -ENODATA;
+> +
+> +	ret = axp20x_battery_get_prop(psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &v);
 > +	if (ret)
 > +		return ret;
-> +
-> +	if (!(reg & AXP20X_PWR_OP_BATT_PRESENT)) {
-> +		*status = POWER_SUPPLY_STATUS_UNKNOWN;
-> +		return 0;
+
+> +	if (info->factory_internal_resistance_uohm > 0) {
+
+Can it be negative at all?
+
+	if (resistance_uOhm) {
+
+> +		ret = axp20x_battery_get_prop(psy, POWER_SUPPLY_PROP_CURRENT_NOW, &i);
+> +		if (ret)
+> +			return ret;
+
+> +		v.intval -= div_s64((s64)i.intval * info->factory_internal_resistance_uohm,
+> +				    MICRO);
+
+		v.intval -= div_s64(i.intval * resistance_uOhm, MICRO);
+
 > +	}
 > +
-> +	ret = regmap_read(axp20x_batt->regmap, AXP20X_CHRG_CTRL1, &reg);
-> +	if (ret)
+> +	/* There is no battery temperature reading, assume 20 C */
+
+We are able to use UTF-8, so 20°C
+
+> +	ret = power_supply_batinfo_ocv2cap(info, v.intval, 20);
+> +	if (ret < 0)
 > +		return ret;
 > +
-> +	if (!(reg & AXP20X_CHRG_CTRL1_ENABLE)) {
-> +		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
-> +		return 0;
-> +	}
-> +
-> +	ret = axp20x_batt->data->get_max_voltage(axp20x_batt, &max_uv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* IIO reports the battery voltage in mV */
-> +	ret = iio_read_channel_processed(axp20x_batt->batt_v, &bat_uv);
-
-	ret = iio_read_channel_processed(axp20x_batt->batt_v, &bat_mV);
-
-> +	if (ret)
-> +		return ret;
-
-> +	bat_uv *= MICROVOLT_PER_MILLIVOLT;
-
-	bat_uV = bat_mV * MICROVOLT_PER_MILLIVOLT;
-
-> +
-
-Drop redundant blank line as the below related to the above assignment.
-
-> +	if (bat_uv >= max_uv - 100000)
-
-100 * MICROVOLT_PER_MILLIVOLT ?
-
-	if (bat_uV >= max_uV - 100 * MICROVOLT_PER_MILLIVOLT)
-
-> +		*status = POWER_SUPPLY_STATUS_FULL;
-> +	else
-> +		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
-> +
+> +	*val = ret;
 > +	return 0;
 > +}
 

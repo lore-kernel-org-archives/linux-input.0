@@ -1,90 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679248;
-	b=fsXVox3ZscqzrHPMDkDvIjLB7y+FpdLdLuMe1miPcdjH+kUftDue5oHFpIVTMc3GO7p0
-	 I1y6c3fDFUa6AzQrZcaCA5LxoC0zme7VX5BGqUdwcnnClQISFXJLWK6QW+glmwMFrE4BZ
-	 8IuB2PbfJMZr38m/0jjAry0xl4O0Le73bcC8NAnLOHFOSR+on9reoybEN1xHGuenfwrDv
-	 rbEQ9n2i1aKO/pnp3A8UEeoKu4NmbroEEKwNEaksverUiANiEjlMYeXQNK0nvOmzuAHp0
-	 CwHFRp1oI6BtxLAigBSENDC+eFRWgHMC9Y0xBYbF/OiBaRkfNnaHxrAzFEb9YuStrrQ==
+	t=1796679252;
+	b=z623pc+ghdSM6vABWDZLTkbW8Llaq1KfpKfgkkI6oitJjv10yyEjlahL8q1iGoZGkwqK
+	 GCAw58x37RPkG/jtwk9camU9br6ELZ8rdlU14GmT8MOOH0Hw0XObvEAY1/aSd/ocvhJXQ
+	 6QQH3Vh0WGev/d4elCzq04SOs+6v9GoUmq72RqU7Qq8Kcyp6qBxVHYP1tw9IZUZMSuaUZ
+	 wUBTJwTJ5v/Q/b46Vw1WJb5DMAUtf+JgdIfSBDUk8iu5hWti3Wqhpd+ST5nxs33xXwOn9
+	 co7+Y19b5i3fU1B9EAytkCvsHl1GMuInFWh/vtU7DK2SNfjzoP0/i1UYWpiRJ19GY2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679252;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=y6JFohF7Q9m3cHaeCJN4cKTmB49n8tZ92tvXV9VQEKU=;
-	b=cYd97riLnVlfpR3NLYm0OyKvntiVnBMwJomx7e95tumOBZPVbM4mGxgrZI2sGbV5nGun
-	 zA3+SpV0VfdeFMqSXlkarC6uVVRSve8KZD4qJ60HfLIiSjy24W8Mk1NaAbURUVebq7e0s
-	 HpYuuJoC055t9qF2sLJkCf6aI+MrzK7juSa8IkdoojPuPbgcw9MGpFu/FKOqSdfbXvvUz
-	 WS0znk5Rq72kKULr1an2beb9jnqZomwIOiDgjlzOYe4kSN/k3XRBnsZcYurnNVFnux8PL
-	 QPMB3qWNjGtWEsubDltWHqJqlYLHf0t/gXRAGc0fCxyqRopXZc2g2qGLCvE4zX2UUgg==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=vFBwoj4SIhjU1RSZASWJWJCrvII87WpoFFKgSuC7KKI=;
+	b=KcgxZdAtPAAKIC0CW6JwQkSrD7bctti4om5qYcM/pzhyPKCG3cHfdiL8PsxsCiQ8LrkR
+	 Oh3FNmZJ1z6wtJ5g1oVT+dg++wHw5SeenrsQrSg/liozlOw79d3X73v+EHSTXkctIBZxs
+	 J+u9jRLTBS0hOmDDiZ5MqwPr0O3xQ0W/kGjteA9MAPdWwurfkWsxdPVShNtfMYtDjjN5Z
+	 mWI7HsbxBL9bb5TyhMMtBZHDxDSsJMM3CePy5cH4caijW7aK9UARBaFutJEs9pD0IL4kp
+	 RLa78k80dlRyunBoS8WExAly3kA2y70KuE+mn5FNErllGksuuYJQq3w85UT/GTB4a3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kqjlrUk7;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZQSb0ooY;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC134606A335
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 21:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC134606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8C5606A31C
+	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 21:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A8C5606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=kqjlrUk7
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so4593581c88.0
-        for <linux-input@vger.kernel.org>; Mon, 07 Dec 2026 13:34:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZQSb0ooY
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f12565so2735068c88.1
+        for <linux-input@vger.kernel.org>; Mon, 07 Dec 2026 13:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796679247; x=1797284047; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y6JFohF7Q9m3cHaeCJN4cKTmB49n8tZ92tvXV9VQEKU=;
-        b=kqjlrUk7eoTHfrIsWb/06nQ3J2qaccJSn0LpyI/VI3TmF68+EBb0+umHJNI1+goF2P
-         Ae0e6g+cY5vEnsKLBOsyIvHq6EhKPM/zUGMjFjkIeisaTLr1BJmzxvpn++JuA7VrZmOj
-         ulC9pSm9SNuNvPtgIMNP+eUqlYCiOJ3oLhH+gZONTaaDltCICbMQpp7q++jtBdFfV+xy
-         8Ho9eGI15WdslHpmYirezqjMU9IBXaKrdivCgA/h3tQuYqQluugLA7ScyBD5hKRYAjp8
-         tBdmUK3Pj4daJHl4Ie52YKtOllbVFT7IxtN6r0t8eBD5hw0XzY7RbkjJy4lqtFVoDsIy
-         SPqA==
+        d=kernel.dk; s=google; t=1796679252; x=1797284052; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vFBwoj4SIhjU1RSZASWJWJCrvII87WpoFFKgSuC7KKI=;
+        b=ZQSb0ooYmndzM/YKILi5w/p4P31wW2p4pHi/ndVIDOr5atzPgW5SzCs2T6MxKXWSbL
+         hR2xLt4xAAq76zMFW3Uht90Kvql2bMhJuatNmNAq6A45cq1/cLBgTXkKee69mA1/yg2D
+         uOfRW9nXvgEZoW2cNt7QP/Sr5NZdhFcnj2pIyxKy7OotV6B0NWBpmQ+VU3hcIiLKGARh
+         yqEKgpE9bQUeCigoAFWoj2hc0QIm0Of15/SKw8LaB9zupiEDKm3zHQnOXe2qf8Lc1TxS
+         korXAnhvM2p0LgC+pEoAkzxTXSYdSrSpUnyMWdYkv4HaO/IGySNfiZCrHCLzc1duJYZF
+         TZZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679247; x=1797284047;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y6JFohF7Q9m3cHaeCJN4cKTmB49n8tZ92tvXV9VQEKU=;
-        b=N6k8fb/c9r6Me2Z8GeUQrhZ0X3LX27wzZ1lTfkx81yiB+RYZw9ThMZPnpOW2s/Eiz2
-         OUWPLeHj9aQsR/ylPTdz2TMSKZFCcFlqjnUCQCTfZkJZx0TVHap+oeO+qp3Y5eQDdwxn
-         +BfuDjPRytkUvGiEfjwcWB+JeX1bbJpUbSykIzYfxOTHTxqXAE/x+9/JEZzyUfg2aoTw
-         +JHStRcER2lQ9XxGQq/SrEKb1HVS9EwBgQdj3uIKmx3fHr5b7FeCiwM5b24N79AKm7zv
-         q19SCSzCjWN/vr2FDSrkSPvTY0KegiNio59w2tvmhNBiuolypUIHu/hKiDkgyV0OMI6y
-         t4BA==
-X-Forwarded-Encrypted: i=1; AL+hErEtp8y5jhNn1MbBJEE8k2kXj52h59Qr6aDzrojoo7oiRU/uaygyjtErr4tkHu2ywnokVCe9QlOlvu7gsA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnWFq/TBpA+FiWG9OgySxyr7VPfWTjVKhI3mn4mPRWujQop/2B
-	mRvqdnYeJJKHuTv0DNTrQWdw19aR8EeUbdcvZhl7UxnAXqmFbA42aSMOj+hgCeDUEXzQbfQO3KN
-	dbMD45A0=
-X-Gm-Gg: AZFdTZe947YnB3NIwGctjebuRfgR7fCx1L9/QgrJqGP/AxQ172hTC42EpgY3AEqoL2X
-	yn0TZ9MewhxMGUdiRMsZS1UHPVG0+aBZqYH0CHtoGLi02O62NnBqXs1J/RyVRZ1SzFpzOEUFALJ
-	PGwcPKVYHEaMYFCxx9l0AkpUh21WwvjzYc2OtaKr08ZRAtMi5cTCIWO9FUC3Vv84L4C5XEnZZpQ
-	IeS3SlapqXG0wcKHo0zJ1Nb7xupXu87NwdVolN8b2gkeZmnQEktUo1u68L61Abrds9Lk0JxfX3e
-	vdIAkn4GBlRC6KmOuZe8Q/Sh8oOaahxBOcYbzAVCYIfMsrvpDpWV9EUG8MTRFX5w98sBSC3Aygs
-	sOKny1CVN5pKtCSrd3IhHhg7H9P8XJw0edI9E/yVkqoUpsft7YXv7D4HL6YYZYSwKW2RLQoNOvh
-	FUsxLm9jkMkTJzrM1t5uiZk6e0AQ1zzZPPdafCp2sK6BlvSQwjT5ytk8nVfeMXx6pSs4Z5j/8ka
-	dPbh1ZejqlHd77afS4M1uND7ACE+49nwAdSGZcpIaf9295f3zDi4b0Kvv4/6dUZikLKymnxSPX+
-	hhIrmJeQSGBR9rMLl29rXzT9dZ6uTgSPde1SoJeo3LMBUTTy9gyNxy6kQsDrsx2XigucYhsjvlG
-	v5xKQvTgQFOHi51tJpw2i1CmGZdW9AAKyIDMADx2cI0fpsbNX
-X-Received: by 2002:a05:693c:87d1:10b0:389:a992:beeb with SMTP id 5a478bee46e88-389a992c168mr1178571eec.14.1796679247053;
-        Mon, 07 Dec 2026 13:34:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796679252; x=1797284052;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vFBwoj4SIhjU1RSZASWJWJCrvII87WpoFFKgSuC7KKI=;
+        b=plfeNvj40jon1dCEi/Qwf9N/llC3Qxr1wIqWWRrfIuddP8TgmUwwqFfTG9qNs5DgNU
+         xBIHBPLW+hf/IsCKHcsRzoSKHKp08kkoSRT0Pw1lMxov+se7+DcCAREZJU50Utq3qUtk
+         iK4Q5glOLfLO+2jseSMWAmCw0s/zwIYmS1DFGJ5LCPMSdUF1K9WvtCou5PvlJezvd9ua
+         Cy+e9tWhPI/T55TeuutoEPjPOBRZbLE86tZi8rwboXQZ5tAb80AumDHTTBeGnD+A2+XQ
+         SYV5elNymkkXy9KRt8TxGSeEXtfDUEi0dvfNDLLCtAe8//p0LpNyUrFY2b+aB5V3oCJG
+         VXtw==
+X-Forwarded-Encrypted: i=1; AL+hErHJbwNdgdZsne3cXns2eooq2whuMobAFeDbbYyxWI7lUit33ZqUjsCCnnoOjpsmqLZ1lS8Uqk/yIY3r5g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Mk4gDIZRUwvx/gdI71iOvAcve4hX2zHgcIy97S7+gddcVqE6B
+	tV/ROyUkFaO9aoteDPzzvZyQPeF/HllmrDGqdqY8sd5PqxfG1ncfptypQvch5X4vr5g=
+X-Gm-Gg: AZFdTZdZiWk5AsyhaW5e9fBtBPoc3yEGsES1NEzPRMKlldfRiWkQjdbxbaObD3JXcKJ
+	8YmoDDxAYtOfmim4NrRGwIT7ZzylTToua/WrHT+gazdqLT5mri1RIA6N0Cly72vTJ/2wumDotHC
+	dbmd8HhsqoCpW8mDJ6LyFMjs6gy72L/Zva2BzsO21MwDPb4IvdVqjRIShCNhvvvbZlhGII/6peW
+	KFt/8yb010gJdVoz/QiX5xZVoTKE38FshfNJj2SyHeEXT41CE9XOZRGCUv88GXdhjFFDlXYkktS
+	BSes1X6lws8HYxv+MUrHB150osaLZfcuIg2SE7TuHNNDsuqAY7+GDFOjGER+5SfT5cdVSeqEZt4
+	zKAw+XYBecB5iGh49YFDJPheEpNBU1z4VLkPC++YgOG0bRgNP7O4lWvgHDQ1sm/RyxbZHV31RSs
+	QOAOAkBzpwIoMuX29WNenzdYLoT+6YgP7t9iFEnPFLu2gTS4JBMP+BY2lTZ8HlBuBYwxy0ft1Sr
+	c/dWxcAofwcIYq2dye9hGBG/gcEk2zxCRWa61fQD2MgrNgukrlFpLAdla5j9R2y/337/Qwn9IfY
+	dKIbKHvONTteoHlWn7uwYXi/xvAw+BNPYSNsG8AzFZtGXObrYdyyLQk8Uu4uKNh4yQjGNw8ZnvZ
+	xTifF3qQYVH47t8FntVDa0L6/13bWnak2cDK3+W4tbHNAxsk1
+X-Received: by 2002:a05:7022:ea8d:b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b5d7115820mr11356093c88.17.1796679251645;
+        Mon, 07 Dec 2026 13:34:11 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm50519900eec.2.2026.12.07.13.34.06
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d04e7sm38566630c88.1.2026.12.07.13.34.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:34:06 -0800 (PST)
+        Mon, 07 Dec 2026 13:34:11 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-Date: Mon, 07 Dec 2026 14:34:06 -0700
-Subject: [PATCH 2/2] Input: uinput - convert read and write to iter based
- ops
+Subject: [PATCH 0/2] HID: uhid, hidraw: convert to iter based read/write
+Date: Mon, 07 Dec 2026 14:34:10 -0700
+Message-Id: <20261207-nowait-hid-v1-0-78bec4a8b6c2@kernel.dk>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -96,305 +94,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-nowait-input-v1-2-1d624ff07b04@kernel.dk>
-References: <20261207-nowait-input-v1-0-1d624ff07b04@kernel.dk>
-In-Reply-To: <20261207-nowait-input-v1-0-1d624ff07b04@kernel.dk>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBBA0V+RWWtiKp6/IhZVg7EoaeuRiH9XL
+ M/i3gscWSYHdXSBpZ0dLyYA4wj0pMxIgvtgkInMUSaFMMuh2IuJe5FipbIBu1IrhBCslgY+v1n
+ T/nZbN5P27wHu+wFlw8dobgAAAA==
+X-Change-ID: 20261207-nowait-hid-319a5f1b8ca1
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ David Rheinsberg <david@readahead.eu>
 Cc: Jens Axboe <axboe@kernel.dk>, linux-input@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Convert uinput to read_iter and write_iter using the iov_iter event
-helpers, treat IOCB_NOWAIT like O_NONBLOCK when waiting for events, and
-set FMODE_NOWAIT on open. The legacy device setup write copies the setup
-struct from the iterator.
+Hi,
 
-That was the last user of input_event_from_user() and
-input_event_to_user(), remove them.
+uhid and hidraw use ->read and ->write, which can't be told about
+IOCB_NOWAIT, so io_uring has to hand IO on them to io-wq. Convert uhid
+reads and writes and hidraw reads to iter based ops, treat IOCB_NOWAIT
+like O_NONBLOCK when waiting, and set FMODE_NOWAIT on open.
 
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org
+UHID_DESTROY waits for device teardown and fails with -EAGAIN for
+IOCB_NOWAIT. hidraw writes are synchronous to the device and stay on
+->write.
+
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- drivers/input/input-compat.c | 68 --------------------------------------------
- drivers/input/input-compat.h |  6 ----
- drivers/input/misc/uinput.c  | 54 +++++++++++++++++++++--------------
- 3 files changed, 32 insertions(+), 96 deletions(-)
+Jens Axboe (2):
+      HID: uhid: convert read and write to iter based ops
+      HID: hidraw: convert read to read_iter
 
-diff --git a/drivers/input/input-compat.c b/drivers/input/input-compat.c
-index 2aefa47d5e93..ba53f3f82241 100644
---- a/drivers/input/input-compat.c
-+++ b/drivers/input/input-compat.c
-@@ -13,54 +13,6 @@
- 
- #ifdef CONFIG_COMPAT
- 
--int input_event_from_user(const char __user *buffer,
--			  struct input_event *event)
--{
--	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
--		struct input_event_compat compat_event;
--
--		if (copy_from_user(&compat_event, buffer,
--				   sizeof(struct input_event_compat)))
--			return -EFAULT;
--
--		event->input_event_sec = compat_event.sec;
--		event->input_event_usec = compat_event.usec;
--		event->type = compat_event.type;
--		event->code = compat_event.code;
--		event->value = compat_event.value;
--
--	} else {
--		if (copy_from_user(event, buffer, sizeof(struct input_event)))
--			return -EFAULT;
--	}
--
--	return 0;
--}
--
--int input_event_to_user(char __user *buffer,
--			const struct input_event *event)
--{
--	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
--		struct input_event_compat compat_event;
--
--		compat_event.sec = event->input_event_sec;
--		compat_event.usec = event->input_event_usec;
--		compat_event.type = event->type;
--		compat_event.code = event->code;
--		compat_event.value = event->value;
--
--		if (copy_to_user(buffer, &compat_event,
--				 sizeof(struct input_event_compat)))
--			return -EFAULT;
--
--	} else {
--		if (copy_to_user(buffer, event, sizeof(struct input_event)))
--			return -EFAULT;
--	}
--
--	return 0;
--}
--
- int input_event_from_iter(struct iov_iter *from, struct input_event *event)
- {
- 	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
-@@ -172,24 +124,6 @@ int input_bits_to_string(char *buf, int buf_size, unsigned long bits,
- 
- #else
- 
--int input_event_from_user(const char __user *buffer,
--			 struct input_event *event)
--{
--	if (copy_from_user(event, buffer, sizeof(struct input_event)))
--		return -EFAULT;
--
--	return 0;
--}
--
--int input_event_to_user(char __user *buffer,
--			const struct input_event *event)
--{
--	if (copy_to_user(buffer, event, sizeof(struct input_event)))
--		return -EFAULT;
--
--	return 0;
--}
--
- int input_event_from_iter(struct iov_iter *from, struct input_event *event)
- {
- 	if (!copy_from_iter_full(event, sizeof(struct input_event), from))
-@@ -228,8 +162,6 @@ int input_bits_to_string(char *buf, int buf_size, unsigned long bits,
- 
- #endif /* CONFIG_COMPAT */
- 
--EXPORT_SYMBOL_GPL(input_event_from_user);
--EXPORT_SYMBOL_GPL(input_event_to_user);
- EXPORT_SYMBOL_GPL(input_event_from_iter);
- EXPORT_SYMBOL_GPL(input_event_to_iter);
- EXPORT_SYMBOL_GPL(input_ff_effect_from_user);
-diff --git a/drivers/input/input-compat.h b/drivers/input/input-compat.h
-index 9534182b98b4..2759cea00ae1 100644
---- a/drivers/input/input-compat.h
-+++ b/drivers/input/input-compat.h
-@@ -66,12 +66,6 @@ static inline size_t input_event_size(void)
- 
- #endif /* CONFIG_COMPAT */
- 
--int input_event_from_user(const char __user *buffer,
--			 struct input_event *event);
--
--int input_event_to_user(char __user *buffer,
--			const struct input_event *event);
--
- struct iov_iter;
- 
- int input_event_from_iter(struct iov_iter *from, struct input_event *event);
-diff --git a/drivers/input/misc/uinput.c b/drivers/input/misc/uinput.c
-index d32fa4b508fc..cd8a81a64830 100644
---- a/drivers/input/misc/uinput.c
-+++ b/drivers/input/misc/uinput.c
-@@ -30,6 +30,7 @@
- #include <linux/overflow.h>
- #include <linux/spinlock.h>
- #include <linux/input/mt.h>
-+#include <linux/uio.h>
- #include "../input-compat.h"
- 
- #define UINPUT_NAME		"uinput"
-@@ -412,6 +413,7 @@ static int uinput_open(struct inode *inode, struct file *file)
- 
- 	file->private_data = newdev;
- 	stream_open(inode, file);
-+	file->f_mode |= FMODE_NOWAIT;
- 
- 	return 0;
- }
-@@ -543,8 +545,9 @@ static int uinput_abs_setup(struct uinput_device *udev,
- 
- /* legacy setup via write() */
- static int uinput_setup_device_legacy(struct uinput_device *udev,
--				      const char __user *buffer, size_t count)
-+				      struct iov_iter *from)
- {
-+	size_t count = iov_iter_count(from);
- 	struct uinput_user_dev	*user_dev;
- 	struct input_dev	*dev;
- 	int			i;
-@@ -561,9 +564,13 @@ static int uinput_setup_device_legacy(struct uinput_device *udev,
- 
- 	dev = udev->dev;
- 
--	user_dev = memdup_user(buffer, sizeof(struct uinput_user_dev));
--	if (IS_ERR(user_dev))
--		return PTR_ERR(user_dev);
-+	user_dev = kmalloc_obj(*user_dev);
-+	if (!user_dev)
-+		return -ENOMEM;
-+	if (!copy_from_iter_full(user_dev, sizeof(*user_dev), from)) {
-+		kfree(user_dev);
-+		return -EFAULT;
-+	}
- 
- 	udev->ff_effects_max = user_dev->ff_effects_max;
- 
-@@ -634,8 +641,9 @@ static bool is_valid_timestamp(const ktime_t timestamp)
- }
- 
- static ssize_t uinput_inject_events(struct uinput_device *udev,
--				    const char __user *buffer, size_t count)
-+				    struct iov_iter *from)
- {
-+	size_t count = iov_iter_count(from);
- 	struct input_event ev;
- 	size_t bytes = 0;
- 	ktime_t timestamp;
-@@ -650,7 +658,7 @@ static ssize_t uinput_inject_events(struct uinput_device *udev,
- 		 * count to let userspace know that it got it's buffers
- 		 * all wrong.
- 		 */
--		if (input_event_from_user(buffer + bytes, &ev))
-+		if (input_event_from_iter(from, &ev))
- 			return -EFAULT;
- 
- 		timestamp = ktime_set(ev.input_event_sec, ev.input_event_usec * NSEC_PER_USEC);
-@@ -665,13 +673,12 @@ static ssize_t uinput_inject_events(struct uinput_device *udev,
- 	return bytes;
- }
- 
--static ssize_t uinput_write(struct file *file, const char __user *buffer,
--			    size_t count, loff_t *ppos)
-+static ssize_t uinput_write(struct kiocb *iocb, struct iov_iter *from)
- {
--	struct uinput_device *udev = file->private_data;
-+	struct uinput_device *udev = iocb->ki_filp->private_data;
- 	int retval;
- 
--	if (count == 0)
-+	if (iov_iter_count(from) == 0)
- 		return 0;
- 
- 	retval = mutex_lock_interruptible(&udev->mutex);
-@@ -679,8 +686,8 @@ static ssize_t uinput_write(struct file *file, const char __user *buffer,
- 		return retval;
- 
- 	retval = udev->state == UIST_CREATED ?
--			uinput_inject_events(udev, buffer, count) :
--			uinput_setup_device_legacy(udev, buffer, count);
-+			uinput_inject_events(udev, from) :
-+			uinput_setup_device_legacy(udev, from);
- 
- 	mutex_unlock(&udev->mutex);
- 
-@@ -706,15 +713,16 @@ static bool uinput_fetch_next_event(struct uinput_device *udev,
- }
- 
- static ssize_t uinput_events_to_user(struct uinput_device *udev,
--				     char __user *buffer, size_t count)
-+				     struct iov_iter *to)
- {
-+	size_t count = iov_iter_count(to);
- 	struct input_event event;
- 	size_t read = 0;
- 
- 	while (read + input_event_size() <= count &&
- 	       uinput_fetch_next_event(udev, &event)) {
- 
--		if (input_event_to_user(buffer + read, &event))
-+		if (input_event_to_iter(to, &event))
- 			return -EFAULT;
- 
- 		read += input_event_size();
-@@ -723,10 +731,13 @@ static ssize_t uinput_events_to_user(struct uinput_device *udev,
- 	return read;
- }
- 
--static ssize_t uinput_read(struct file *file, char __user *buffer,
--			   size_t count, loff_t *ppos)
-+static ssize_t uinput_read(struct kiocb *iocb, struct iov_iter *to)
- {
-+	struct file *file = iocb->ki_filp;
- 	struct uinput_device *udev = file->private_data;
-+	bool nonblock = file->f_flags & O_NONBLOCK ||
-+			iocb->ki_flags & IOCB_NOWAIT;
-+	size_t count = iov_iter_count(to);
- 	ssize_t retval;
- 
- 	if (count != 0 && count < input_event_size())
-@@ -739,18 +750,17 @@ static ssize_t uinput_read(struct file *file, char __user *buffer,
- 
- 		if (udev->state != UIST_CREATED)
- 			retval = -ENODEV;
--		else if (udev->head == udev->tail &&
--			 (file->f_flags & O_NONBLOCK))
-+		else if (udev->head == udev->tail && nonblock)
- 			retval = -EAGAIN;
- 		else
--			retval = uinput_events_to_user(udev, buffer, count);
-+			retval = uinput_events_to_user(udev, to);
- 
- 		mutex_unlock(&udev->mutex);
- 
- 		if (retval || count == 0)
- 			break;
- 
--		if (!(file->f_flags & O_NONBLOCK))
-+		if (!nonblock)
- 			retval = wait_event_interruptible(udev->waitq,
- 						  udev->head != udev->tail ||
- 						  udev->state != UIST_CREATED);
-@@ -1147,8 +1157,8 @@ static const struct file_operations uinput_fops = {
- 	.owner		= THIS_MODULE,
- 	.open		= uinput_open,
- 	.release	= uinput_release,
--	.read		= uinput_read,
--	.write		= uinput_write,
-+	.read_iter	= uinput_read,
-+	.write_iter	= uinput_write,
- 	.poll		= uinput_poll,
- 	.unlocked_ioctl	= uinput_ioctl,
- #ifdef CONFIG_COMPAT
+ drivers/hid/hidraw.c | 13 +++++++++----
+ drivers/hid/uhid.c   | 47 ++++++++++++++++++++++++++++-------------------
+ 2 files changed, 37 insertions(+), 23 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-nowait-hid-319a5f1b8ca1
 
--- 
-2.55.0
+Best regards,
+--  
+Jens Axboe
 

@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680738;
-	b=EVhyE5UxQWn5hppB8vEQBhi3D5GwM/Jdb89KwCfnkFs8RIeQ3Ub2+EJ60+k0hXMnEl2P
-	 VxR3D64Fj8P/KrC3AonybrTBJXCPvKN8OCgJwSH1k+BI/DCk82mQRHSPMRMbDtyrV2MIK
-	 8bUQybjPuXadLZ+0RGOmE1RNB2/Jg5Cm9D+7JdxswneTPFzLR+jW8DcNtjOQYIrhfw0Lt
-	 AEc7zvnLPjjcxgPMeabjErKg5PIqLKcCALkpyW7NtxJ86FZUF2Xj8kyitNwD4fZQSiI7R
-	 Xj45XmoC/aL+HC/aV9VnpAX4z8orToUvn8X+Cl/0YaB3TrNJiIx8GDjNmXz8KH1xsyg==
+	t=1796681084;
+	b=NtnL5a8MzTrjb21EanwdEQxGI0loAiQB3OjGs3XjrbOZNxmEqkTrHwfRFSts0GlrxqwU
+	 BoD1fQQjeY0DSpxfB5OBSbW1MR5Ni2bYu1eWi5n+K/NaqU8lRoqX4kTKQ0tHKyPNYAaX5
+	 tVRGGvfdm9T9TdDvZhZ1RzVWXx+nabqs3+zhzppJW4rSOG0YhN6QKvZziD3gSlZStfGN7
+	 O7983cTfNeMQ/mo8dC0dLfvXSghnTNOcI55q6671m2vPk52ZrWVmRJhcbf4iTKTxzoY7M
+	 qC59moRNAdR4ywJsojqkkDuwq+hH6a9T0I80QcpvfP83sDEkNIj6ILYpXzwXI5Bjr4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681084;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FQKNVPnMRPdINdGLWWO7s5//wpSziImr0AMoEHZmTeo=;
-	b=dj3mvsF4J2eMv01ZiIC0nlbkXPc2mMVf/sW1lSu+qLVqtbqm3+wqkjk5vbIjDEt2v6+g
-	 wj5g1Ai7T1Ue0Bn+6C+lU1J/0qhZUw7xfvrLX958mzIoj3QC5YlTO3Rg1+e+2IAPQEZYs
-	 My0QYkXFJVK0taJP2RFiO8f4HazWQaoJi+N3smYOzdu4oUdyuaxfSFGmWfXy03M+iZMGe
-	 tLUiuH74t6IDVrpNXw0fuQz5bzv1pbYf1m8UsUmZJA9av32Wp0SkD9gZqbv2BOOCurBwQ
-	 QQhkdNgSztrK6JWJxbiNaU/0jR7ncvhtmk20tblYZ93OvR0fGXitJ3TYqeRbl9bUrlA==
+	bh=aAdaiucpjqQ4JA8Wsy5NkGEgtOB3oT2wogyj8r3lhHI=;
+	b=qWd1RPNsZzADbnsFuLmhFkefUTJxgPxvfGZESkSdyMSFbQBDFn3MdzkiqABsvC0W81xS
+	 WU4rZ+hVY+d9xvrhFb1QMpr7Fqc5I+kf0XscVM2rIS4vMlFbR4KOC3aJcETom08VTcLLV
+	 9ajle8LgBBEh/025QjqJMtLHeMziq+qE0wqsemzp4oYVyvlSccgEGjrcDAkKV0/kj69k7
+	 S7zzqCOwYvnahexqVtqT00UrEyRy6lvtW0WVZtxnjVZ5HtIrlgFw0E4h8aS7FvCtT64Hu
+	 m1nEJPzTg0/ZpPZ2ZxY94XDB4uLF3jhXAnFfAbJIOrBDXIYYKKC5XlW/06atv4grU4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kU7U+62K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhYRGymR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A34A606A338
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 21:58:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7562A606A31D
+	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 22:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kU7U+62K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3CE1F00A04;
-	Mon,  7 Dec 2026 21:58:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhYRGymR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040731F00936;
+	Mon,  7 Dec 2026 22:04:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796680737;
-	bh=FQKNVPnMRPdINdGLWWO7s5//wpSziImr0AMoEHZmTeo=;
+	s=k20260515; t=1796681084;
+	bh=aAdaiucpjqQ4JA8Wsy5NkGEgtOB3oT2wogyj8r3lhHI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kU7U+62Kliu/szvv4wBkGIe7hlK/V4VPfh+WZTGMdlpo4kJoVL1GRbKctbwT+4eDm
-	 wzmIupYDkD+0xv010IBLs9m6R+8cvEAhKP3ZkzUXwrcM6pV2SVHjO2dmDaOCz6CE8s
-	 1aShXUlWzV5jjTTl/UGAb/76oWbuATkxh5VUpSyVUV27lTSFSYPP6kriml5KOkFaDP
-	 NLsxnHIc/PDU2Kk5lT1TehdeCsW0AabADhMXJmGNmT43AzMjxN10YRW8qsNSgpPtQO
-	 ygijel9rqbcKVNs7nQ2dd6WKQUXFxi93IdygCaH2koKzxBG/u3GwC/X2BtC1zjbNIx
-	 94L9lCvIanm5A==
-Message-ID: <sashiko-outbox-255223@kernel.org>
+	b=HhYRGymRYaUllBYS1FvLAeZnJIziN07zPB90gi/h9lbW+9LC6sWd/YFLbnGQdC9y8
+	 WsvIbjLHQhjPXgERAWP3CIwz03HigqIuEJ/ppycKNsTVdYYfivvI0r351rU65rR/he
+	 NLGqvFO31BomBDHw2O/Mpz6Y+5S41GOgxsDgXCC8lK8uEQgDRW4yLVF6Ei1aAQI31G
+	 Sy9u2z3LgmVdeZpP9V6sd3HWEZ0SZwt7WxfOrQ9c7OXH0fu3n599LEyDxWtAqDKt+X
+	 uXcWr9nnK6KSLeZar50Q5g4y+lcYzKGJhfYt3GmIEn/C9BUjSmQ1VKKpXXVKL+ESd9
+	 9ah77VjqV5L0g==
+Message-ID: <sashiko-outbox-255234@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] Input: evdev - convert read and write to iter based
- ops
+Subject: Re: [PATCH 1/2] HID: uhid: convert read and write to iter based ops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jens Axboe" <axboe@kernel.dk>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261207-nowait-input-v1-1-1d624ff07b04@kernel.dk>
-References: <20261207-nowait-input-v1-0-1d624ff07b04@kernel.dk>
- <20261207-nowait-input-v1-1-1d624ff07b04@kernel.dk>
+In-Reply-To: <20261207-nowait-hid-v1-1-78bec4a8b6c2@kernel.dk>
+References: <20261207-nowait-hid-v1-0-78bec4a8b6c2@kernel.dk>
+ <20261207-nowait-hid-v1-1-78bec4a8b6c2@kernel.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:58:57 +0000
+Date: Mon, 07 Dec 2026 22:04:41 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,107 +60,119 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] input: input_event_{from,to}_iter() use in_compat_syscall() in
-  async io_uring
-- [Medium] input: evdev: evdev_write() blocks on evdev->mutex under
+- [Critical] HID: uhid: iter ops break documented multi-event
+  readv()/writev() UAPI
+- [Medium] HID: uhid: uhid_char_read()/write() block on devlock under
   IOCB_NOWAIT
+- [Medium] HID: uhid: UHID_DESTROY -EAGAIN loops 128 times in io_uring
+  due to EPOLLOUT
 --
 
-commit e46f64960cefb67d4f0e7e19ea72a7e26d3c5023
+commit 3bfc2d4e43e5babccb3b600552eb2aa43c64ef85
 Author: Jens Axboe <axboe@kernel.dk>
 
-Input: evdev - convert read and write to iter based ops
+HID: uhid: convert read and write to iter based ops
 
-This commit adds input_event_from_iter() and input_event_to_iter(), converts
-evdev to read_iter and write_iter with IOCB_NOWAIT handling on read, and se=
-ts
-FMODE_NOWAIT in evdev_open().
+This commit converts uhid's read and write file operations to iter-based
+read_iter and write_iter callbacks, sets FMODE_NOWAIT on open, handles
+IOCB_NOWAIT when waiting for events, and fails UHID_DESTROY with -EAGAIN
+under IOCB_NOWAIT.
 
-> diff --git a/drivers/input/evdev.c b/drivers/input/evdev.c
-> index 8bfaaa45e0b95..74a67f57b916f 100644
-> --- a/drivers/input/evdev.c
-> +++ b/drivers/input/evdev.c
+> diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
+> index 37b60c3aaf66a..f152a2ec8ffa1 100644
+> --- a/drivers/hid/uhid.c
+> +++ b/drivers/hid/uhid.c
 
 [ ... ]
 
-> @@ -486,6 +487,7 @@ static int evdev_open(struct inode *inode, struct fil=
-e *file)
+> @@ -650,6 +652,7 @@ static int uhid_char_open(struct inode *inode, struct=
+ file *file)
 > =20
->  	file->private_data =3D client;
+>  	file->private_data =3D uhid;
 >  	stream_open(inode, file);
 > +	file->f_mode |=3D FMODE_NOWAIT;
 > =20
 >  	return 0;
-> =20
-> @@ -495,11 +497,11 @@ static int evdev_open(struct inode *inode, struct f=
-ile *file)
->  	return error;
 >  }
-> =20
-> -static ssize_t evdev_write(struct file *file, const char __user *buffer,
-> -			   size_t count, loff_t *ppos)
-> +static ssize_t evdev_write(struct kiocb *iocb, struct iov_iter *from)
->  {
-> -	struct evdev_client *client =3D file->private_data;
-> +	struct evdev_client *client =3D iocb->ki_filp->private_data;
->  	struct evdev *evdev =3D client->evdev;
-> +	size_t count =3D iov_iter_count(from);
->  	struct input_event event;
->  	int retval =3D 0;
 
 [Severity: Medium]
-Can evdev_write() block on evdev->mutex when called with IOCB_NOWAIT?
+Can uhid_char_read() and uhid_char_write() still block on uhid->devlock
+when IOCB_NOWAIT is set?
 
-Setting FMODE_NOWAIT lets io_uring invoke evdev_write() inline with
-IOCB_NOWAIT under ctx->uring_lock.  evdev_write() still calls
-mutex_lock_interruptible(&evdev->mutex), which can stall submission when
-evdev->mutex is held across synchronize_rcu() in evdev_ungrab() or ioctls.
+Both call mutex_lock_interruptible(&uhid->devlock) unconditionally.  While
+uhid_dev_destroy() holds that lock across cancel_work_sync() and
+hid_destroy_device(), uhid_hid_stop() queues UHID_STOP and wakes
+uhid->waitq, sending a woken io_uring reader into the contended mutex.
 
-When IOCB_NOWAIT is set, evdev_write() should use mutex_trylock() and return
--EAGAIN on contention.
-
-[ ... ]
-
-> diff --git a/drivers/input/input-compat.c b/drivers/input/input-compat.c
-> index 8860a07302942..2aefa47d5e935 100644
-> --- a/drivers/input/input-compat.c
-> +++ b/drivers/input/input-compat.c
+Concurrent IOCB_NOWAIT writes also block on uhid->devlock before checking
+the event type, stalling the caller's io_uring submission, task_work, or
+SQPOLL thread for the duration of teardown.  Using mutex_trylock() and
+returning -EAGAIN under IOCB_NOWAIT would avoid blocking.
 
 [ ... ]
 
-> @@ -60,6 +61,56 @@ int input_event_to_user(char __user *buffer,
->  	return 0;
->  }
-> =20
-> +int input_event_from_iter(struct iov_iter *from, struct input_event *eve=
-nt)
-> +{
-> +	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
+> @@ -758,7 +763,11 @@ static ssize_t uhid_char_write(struct file *file, co=
+nst char __user *buffer,
+>  		ret =3D uhid_dev_create2(uhid, &uhid->input_buf);
+>  		break;
+>  	case UHID_DESTROY:
+> -		ret =3D uhid_dev_destroy(uhid);
+> +		/* waits for the device to be torn down */
+> +		if (iocb->ki_flags & IOCB_NOWAIT)
+> +			ret =3D -EAGAIN;
+> +		else
+> +			ret =3D uhid_dev_destroy(uhid);
+>  		break;
+>  	case UHID_INPUT:
+>  		ret =3D uhid_dev_input(uhid, &uhid->input_buf);
+
+[Severity: Medium]
+Will returning -EAGAIN here make io_uring spin 128 times before falling
+back to io-wq?
+
+When io_write() gets -EAGAIN, io_queue_async() arms poll via
+io_arm_poll_handler().  uhid_char_poll() unconditionally reports EPOLLOUT
+| EPOLLWRNORM, so polling immediately returns IO_APOLL_READY and requeues
+the write with IOCB_NOWAIT still set.
+
+This repeats the lock, memset(), userspace copy, and poll cycle
+APOLL_MAX_RETRY (128) times until io_req_alloc_apoll() exhausts retries
+and aborts to io-wq.  Unsupported event types hit the same loop because
+io_write() converts -EOPNOTSUPP to -EAGAIN when IOCB_NOWAIT is set.
 
 [ ... ]
 
-> +int input_event_to_iter(struct iov_iter *to, const struct input_event *e=
-vent)
-> +{
-> +	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
+> @@ -800,8 +809,8 @@ static const struct file_operations uhid_fops =3D {
+>  	.owner		=3D THIS_MODULE,
+>  	.open		=3D uhid_char_open,
+>  	.release	=3D uhid_char_release,
+> -	.read		=3D uhid_char_read,
+> -	.write		=3D uhid_char_write,
+> +	.read_iter	=3D uhid_char_read,
+> +	.write_iter	=3D uhid_char_write,
+>  	.poll		=3D uhid_char_poll,
+>  };
 
-[Severity: High]
-Will in_compat_syscall() select the wrong event layout when io_uring runs
-evdev_read() or evdev_write() asynchronously?
+[Severity: Critical]
+Does switching uhid_fops to read_iter and write_iter break the documented
+multi-event readv()/writev() UAPI?
 
-On 64-bit kernels with !COMPAT_USE_64BIT_TIME (such as x86_64 IA32 emulatio=
-n),
-in_compat_syscall() checks the per-syscall TS_COMPAT flag, which is cleared
-on return to userspace.  When a 32-bit task submits IORING_OP_READ and no
-events are ready, the poll retry runs in task_work with TS_COMPAT cleared.
+Documentation/hid/uhid.rst specifies that readv()/writev() handle multiple
+events in a single syscall, one per iovec.  Previously, vfs_readv() and
+vfs_writev() used do_loop_readv_writev() to invoke uhid_char_read() or
+uhid_char_write() once per iovec.
 
-input_event_size() and input_event_to_iter() then use the 24-byte native
-struct input_event instead of the 16-byte compat layout.  Valid 16-byte
-buffers fail with -EINVAL, larger compat buffers silently receive 24-byte
-records, and async evdev_write() misparses compat writes the same way.
+With read_iter and write_iter set, they use do_iter_readv_writev() and
+pass the combined iov_iter in a single call.  uhid_char_write() then
+processes at most one event (merging shorter iovecs or silently dropping
+later ones) while returning the full combined count as if all succeeded.
+
+Likewise, uhid_char_read() dequeues at most one event across the whole
+vector and spills its bytes into later iovecs if the first is smaller than
+sizeof(**uhid->outq).
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nowait-inp=
-ut-v1-0-1d624ff07b04@kernel.dk?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nowait-hid=
+-v1-0-78bec4a8b6c2@kernel.dk?part=3D1

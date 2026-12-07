@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651262;
-	b=eePI1SSoJXfv30ETZUrWarU65NEZwgEezNts3CCMNyV/eEqlqQLzuoRtD+IL8lIuQnds
-	 O2w6BOfvHJ6eyrAsmKc+3jLEX/d6ys02dPE13HcR7vPu/QvHQgmuz6lIj8rneVSB4nTwX
-	 uhO++PA5tb4TSG0ZbbsPRquY8w7OaiCsqMIDPmceupnZcjQRyfcHDuatiGxnFVWKwTd3g
-	 QJ81cNJt/yc9+qqEGnnsX9LFko7zR2BBjPzFSs/ebHbaYkWhTCoInUwIvLimciGH9M2bq
-	 TRmcwQfw+jJCoW10DNg1P98VLcB2rH+XrN9+hWu4Ijq5HdKYtNOgRkcCjh/YFhHuYJw==
+	t=1796651776;
+	b=0URRgHGwsgHE6A2ML5pQN8fEDYG+4i6twp50goxvRNHsK3XwskVOJ50ApTGXn8DrUEjV
+	 30EmQYpT/63V5CVevUadmHzkQH3hU41Mf4/CjSyouCDh3fXttTJACt1N4UHOLpt4mhVP0
+	 m6wNxJAK9In3rGo9AV+VMHmnoPM2n6cKDGDQqlyp0rWFDJNw8AqW1HhG/1reL/oj+izOn
+	 oHwgh7G+DSWGYN55YboLcWL+QUabD6GVrDjfMUgJHeMpmS34uLelMUJoWMlPFUgg/cOuK
+	 MuZEqyDFKk9dmpXAD/jNoZRQ67CfUGhRPs6Oztx77n+A/yCSz/GePZgwn26vkH5/HbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651776;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lI0W+K9OQbC8uqglFYMORIMO+4YE8X2YpeTcvpvzOJ0=;
-	b=U0h6wwXsoH84J8udgdsQRcOXdYp1XrharP7CcZvzihThFYjKDB4rcAi/ZgLGXBQhPNya
-	 Rh1b2cZRCTlAvGAkjnty9DRDqb4BYXJ+NRVar6bH0Jb7GPSLyGHrwpmCt1QD5I2DINoUP
-	 UbLHhapxXo7oGSUJcFkgab+w0n41oG3INYA2Z40oa4JkN8Wig3OSSH2NXoP1Mzc1STIAA
-	 C79opLJojXWNhryU7J6Ayqz9baiwLZXWENuvo1HO7ipivoeN4D/AGRHgfRVJ9Bd+z+8UZ
-	 ei8zStZ0hjrH/pvgUe5zdkeKYc9+REjN0HFmBSpj2W0A094mxxY1qq/mwvxEaN5sTfA==
+	bh=ZNX5OyIjnfKgLTbF6S6r+NXNzRTrk7fdNrCpO/7W124=;
+	b=YjKRkcUHaJOCd2pB83MH4qrnQoA1jE6No4DP8i1xatgapk0DXwrfub+RQTdWRie/8yoO
+	 TG9NtNxMz5uE9QIKr9sOUi1tSgje0tT+A+1+OE+ci61ZS5fOxYUrtkk7GNl6axA+QdqPf
+	 yC7RVsyUGQQPg6y9e288pnjnLs4sRWCs4Y4w9/XWXQ438vVs9JDSgdi2Osv+0rXeHTRXt
+	 H7umww4TwR9KUYWSHlXLAG7K5EuCjxeYD6B7kgbI7Mfxzq74yAFmvoYruBNHfQQ6TcBT6
+	 Tpc6d4CZzXmxIYqbLD7eWeP9ZmQJWZPwh2msRfQX+tjd2nxP2hFwiA7EcRCjbCGEEkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWmKMrCL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyu4aqac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E555606A31D;
-	Mon,  7 Dec 2026 13:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB95606A683;
+	Mon,  7 Dec 2026 13:56:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWmKMrCL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11931F00A07;
-	Mon,  7 Dec 2026 13:47:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyu4aqac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8FA1F00A14;
+	Mon,  7 Dec 2026 13:56:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651262;
-	bh=lI0W+K9OQbC8uqglFYMORIMO+4YE8X2YpeTcvpvzOJ0=;
+	s=k20260515; t=1796651776;
+	bh=ZNX5OyIjnfKgLTbF6S6r+NXNzRTrk7fdNrCpO/7W124=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mWmKMrCLCR4NsLQ9GV9azDM8+OXDDdn5RBjmYBLEJfrMzDmdep9i8I1mpP4NlzQ1n
-	 G7HEr54qyaGcDO1BJaEj4/RE6ZfiKmwvZb/BRPebtl6BUdiWdFiNbsSObMmKbyAqWX
-	 Oy7OYEaH0a1ass3y+R2PxRnPer35+pC23NAAgHhdVMetZTjXjb3LhJZ2VuBu2g+r3N
-	 HOGCDnhfX84varR1ROOc4XbJBuj7HfT83AoCjEXz9Ik0iAS7OgkLU3XLHXBTFwXTlT
-	 1H2xJoa8fd0gp5a2JpIKJNqGWiFPaj24B3nfV/CwIgK6a/O29W3DqL00oekU2oXSo6
-	 3R8Nofxn82rCg==
-Message-ID: <sashiko-outbox-254170@kernel.org>
+	b=fyu4aqacZj79cNi8JN7qs1KvfzAuOSmotYHssy62C1O0kEFAeNxgN3gSqwVJaoZXY
+	 mytzc5q1hi/0UWkom1HZS5MvxZVT8dcq9KmZ+PA8g4TjUrOUZM7l7Az3jEckNgbmVs
+	 z+amZM8obHlreARtJma9Or2RE6qknMMWziUVikmXihsF60bCyTpqWFxT4R2MHSIvrD
+	 19xvib+emFez7E2ftsxY94UuKkW+BUyXlroiegwLL+q5nrgPvPySDgR2Fn5vpmhaQ+
+	 /jpJbiZMH9kqLrrXa+EXyK7Lm+sQfD/hRwz9yLkgLA19EishB9XLxzvn3BCstLHq+1
+	 dOkoaP2cuCTtg==
+Message-ID: <sashiko-outbox-254182@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 05/10] power: axp20x_battery: Add constant charge
- current table
+Subject: Re: [PATCH v6 5/8] HID: apple: Add support for DockChannel HID
+ keyboards
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TW9sbsOhciBNw6F0w6k=?= <r4nd3l8888@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261207-axp192-v8-5-26fc6a4890b4@gmail.com>
-References: <20261207-axp192-v8-0-26fc6a4890b4@gmail.com>
- <20261207-axp192-v8-5-26fc6a4890b4@gmail.com>
+To: "Michael Reeves" <michael.reeves077@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261207-b4-apple-mtp-keyboard-v6-5-5981a5a9700d@gmail.com>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-5-5981a5a9700d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 13:47:41 +0000
+Date: Mon, 07 Dec 2026 13:56:15 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,70 +61,100 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] power: axp20x_get_constant_charge_current() indexes ccc_table
-  with racy *val
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] HID: apple: HID-BPF rdesc fixup wipes
+  HID_GROUP_APPLE_DOCKCHANNEL
+- [Low] HID: apple: undocumented hid_info() rewrite in
+  apple_input_configured()
 --
 
-commit 8d1f181beffd87a0a1fb2053725f81d1d0c13b64
-Author: Aidan MacDonald <aidanmacdonald.0x0@gmail.com>
+commit f6172fb2a0434f35ecb7bbc5b17a9ad71f258675
+Author: Michael Reeves <michael.reeves077@gmail.com>
 
-power: axp20x_battery: Add constant charge current table
+HID: apple: Add support for DockChannel HID keyboards
 
-This commit adds an optional lookup table (ccc_table) to struct axp_data for
-variants whose constant charge current cannot be represented as a linear
-range.  It also replaces the hard-coded 300 mA fallback minimum with the
-first table entry or ccc_offset.
+This commit adds HID_GROUP_APPLE_DOCKCHANNEL, matches host-bus
+DockChannel keyboards in hid-apple with the modern Magic Keyboard Fn-key
+table, and rewords the Fn-key-disabled log message in
+apple_input_configured().
 
-> diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply=
-/axp20x_battery.c
-> index 4af1a209c9cf3..a954fe9062393 100644
-> --- a/drivers/power/supply/axp20x_battery.c
-> +++ b/drivers/power/supply/axp20x_battery.c
+> diff --git a/drivers/hid/hid-apple.c b/drivers/hid/hid-apple.c
+> index a1e4372d904df..a4a635291d11f 100644
+> --- a/drivers/hid/hid-apple.c
+> +++ b/drivers/hid/hid-apple.c
 
 [ ... ]
 
-> @@ -253,7 +261,10 @@ static int axp20x_get_constant_charge_current(struct=
- axp20x_batt_ps *axp,
+> @@ -772,7 +782,7 @@ static int apple_input_configured(struct hid_device *=
+hdev,
+>  	struct apple_sc *asc =3D hid_get_drvdata(hdev);
 > =20
->  	*val &=3D AXP20X_CHRG_CTRL1_TGT_CURR;
-> =20
-> -	*val =3D *val * axp->data->ccc_scale + axp->data->ccc_offset;
-> +	if (axp->data->ccc_table)
-> +		*val =3D axp->data->ccc_table[*val];
-> +	else
-> +		*val =3D *val * axp->data->ccc_scale + axp->data->ccc_offset;
-> =20
->  	return 0;
->  }
+>  	if (((asc->quirks & APPLE_HAS_FN) && !asc->fn_found) || apple_is_omoton=
+_kb066(hdev)) {
+> -		hid_info(hdev, "Fn key not found (Apple Wireless Keyboard clone?), dis=
+abling Fn key handling\n");
+> +		hid_info(hdev, "Disabling function quirk for device without function k=
+ey\n");
+>  		asc->quirks &=3D ~APPLE_HAS_FN;
+>  	}
 
 [Severity: Low]
-Can indexing axp->data->ccc_table with *val read out of bounds if *val is
-modified concurrently during probe?
+Why is this hid_info() message being changed here?  The commit message
+doesn't mention or explain the rewording.
 
-axp20x_power_probe() registers the power supply before calling
-axp20x_get_constant_charge_current() with &axp20x_batt->max_ccc.  Since
-constant_charge_current_max is writable from sysfs once registered, a
-concurrent write can race with the in-place update of *val:
+The same check also matches apple_is_omoton_kb066(hdev), which per
+221cea1003d8 ("HID: apple: disable Fn key handling on the Omoton KB066")
+has a physical Fn key handled in firmware rather than lacking one, so
+"device without function key" is misleading for that keyboard and drops
+the clone hint.
 
-CPU0                              CPU1
-axp20x_power_probe()
-  devm_power_supply_register()
-  ...
-  axp20x_get_constant_charge_current(..., &max_ccc)
-    *val &=3D AXP20X_CHRG_CTRL1_TGT_CURR
-                                  axp20x_battery_set_prop()
-                                    axp20x_set_max_constant_charge_current()
-                                      axp->max_ccc =3D charge_current
-    *val =3D ccc_table[*val]
-      <-- out-of-bounds read if *val is reloaded
+[ ... ]
 
-If the compiler reloads *val from memory after CPU1 writes a microamp value
-to axp->max_ccc, indexing the 16-element ccc_table reads past the end of the
-table.  Reading the register into a local variable before storing the
-converted microamp value into *val avoids the racy table index.
+> @@ -1251,6 +1261,9 @@ static const struct hid_device_id apple_devices[] =
+=3D {
+>  		.driver_data =3D APPLE_HAS_FN | APPLE_ISO_TILDE_QUIRK },
+>  	{ HID_USB_DEVICE(USB_VENDOR_ID_APPLE, USB_DEVICE_ID_APPLE_TOUCHBAR_BACK=
+LIGHT),
+>  		.driver_data =3D APPLE_MAGIC_BACKLIGHT },
+> +	{ HID_DEVICE(BUS_HOST, HID_GROUP_APPLE_DOCKCHANNEL,
+> +		     HID_ANY_ID, HID_ANY_ID),
+> +		.driver_data =3D APPLE_HAS_FN | APPLE_ISO_TILDE_QUIRK },
+> =20
+>  	{ }
+>  };
+
+[Severity: Medium]
+Will attaching a HID-BPF rdesc_fixup program permanently unbind hid-apple
+from DockChannel keyboards?
+
+When a HID-BPF program modifies the report descriptor, hid_bpf_reconnect()
+triggers device_reprobe() and __hid_device_probe() resets hdev->group
+before matching the driver:
+
+drivers/hid/hid-core.c:__hid_device_probe() {
+    ...
+		if (original_rdesc !=3D hdev->bpf_rdesc) {
+			hdev->group =3D 0;
+			hid_set_group(hdev);
+		}
+	}
+
+	if (!hid_check_device_match(hdev, hdrv, &id))
+		return -ENODEV;
+    ...
+}
+
+hid_set_group() calls hid_scan_report(), which resets hdev->group to
+HID_GROUP_GENERIC because it cannot reconstruct transport-assigned vendor
+groups like HID_GROUP_APPLE_DOCKCHANNEL.  hid_check_device_match() then
+rejects hid-apple with -ENODEV, falling back to hid-generic.
+
+The keyboard then loses Fn-key translation and ISO tilde handling, and
+detaching the HID-BPF program re-runs hid_scan_report(), leaving
+hdev->group stuck at HID_GROUP_GENERIC until the DockChannel device is
+re-probed or the system reboots.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-axp192-v8-=
-0-26fc6a4890b4@gmail.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-b4-apple-m=
+tp-keyboard-v6-0-5981a5a9700d@gmail.com?part=3D5

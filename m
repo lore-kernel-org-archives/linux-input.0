@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747310;
-	b=DZkdr6fIw7hM1QXkYNNbLRFIQrsyZYXwdRitkMtu6LLb3Ha7vGSH3ZduNfrBObweJ+F2
-	 heWHiAq6kJn0fw1ZmJeEjhvCOEfENMOet6t/DaX6NTaDd4GxLtfm5dTC0C+e8etd3KNJj
-	 8FqO4bg1HpgL/eRIOneKmMFtnpH3Z/iGdtwhARvp6Rg3hTiu+y5K2UltyzzB+nAYtajVu
-	 5bRAQHz7GFkEan8kJSDaVXJ3YsBRHMWc+yP05EpotkqixkXebOlTfHChcdbzufmRPMj0N
-	 KSm4an8czKE8d52bfSxiXMnZOq7qd9FweYBQZSr1Q93+OYiH14qV4VhHPm2IbotVIJg==
+	t=1796747311;
+	b=Ja8fgU07hgw0n7i7Ak5rkQ8oX0f4WLEI3siYplFhDbaHKtcYo3FtDzelGwPYpODACwvp
+	 MIhbR6o3Q5l9I3+s1gJ8gS6YD1l9/pFa1fzJF7bBz5tDE6goBqdfMIa6SBymcsQdqnArv
+	 +gWi2kTvQAC6rNkuImQahhfSF7RlD6KVlb0RD9vF54rzWEtZkrwC8SRUzGh0vP1sNxysf
+	 ZIPwRMal599TvL23thEr9uI8OTk3OUis9x3AxFJHyrgWvB1+7QoDg7e6yFl9C7ux0W6lv
+	 wnJfIVUAJv2/zGFNRu04uFVA+B36fcmBnf8S4VYMi12VE8yCidzsKGfg4tsnyzV7M0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747310;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
-	b=YZFZrDGvNgpFwBGiUUSyMwVrKY8oxe8WMY0jrJZx4NXrPgNI0mOq6lyg9EpJpP/9EYGv
-	 MDi8GcW44Q/Kf4PBF5zlNudWAtm1UgWmdtcFfH+VAgpnlyloxxkUp48ld6fSIXrtoG6k0
-	 +OLCox6OiWk7+XUnyPdjuDGMdHY7PyXnm8qFaH5FKK2Sfctckfd4vC6amYVd+C9xCl/Hm
-	 ZN+FXfQH8BjU1HwNLeF3WEqJmsSqve8T+chskJXoy3bTvyj70FB/HEj4LUNyW89Me22w1
-	 jMCrSDoYZhSUU2XwZy0litJrq9PDfVc7tDQ4jUvStn9MFmxg9nzlfHGFCUH9RjeCBog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747311;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SBJRVEy9r93BukOnkJWip30B7/YguYRSj9N1w80Dzao=;
+	b=Y/UW+TA87XqvIYa3SJ41kdaUw6QfGD0y1iYrcQyiLNMfjLACmAeGRU22u0AsqHbQ06dn
+	 cd4PznyofoQijFat2Z1XIJe2UeEICVUZvDkiXX2vjKDSQlZdXd+7K1+HPUNHxrQkBIJDH
+	 oOvSBKEAC5STnUOZdXYHlR6NhLsgV9bcx7ad3VHdG0vE4pEf2uog30h4U+zLZ2Lh5Pp2s
+	 3dw6pHkCuzRXnru6GaKBI5vtZv7fPQIsW89BQcacDn6VUpdLbjm4pDuE3n5zLO+v4DWiA
+	 5WKGelX6xo3ihFhcXR4+Q7mMW8HJrcqDKQPJZVGjhX9TRihhY4B0uPJSjYBu0GMVKqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ApaM9Cu0;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrRlVLcE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 422DE606A335
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 16:28:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 422DE606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60675606A335;
+	Tue,  8 Dec 2026 16:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ApaM9Cu0
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387609bc451so963576eec.1
-        for <linux-input@vger.kernel.org>; Tue, 08 Dec 2026 08:28:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796747308; x=1797352108; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
-        b=ApaM9Cu0IQ7VrvHDo+DQyu/yljOW4rx2NM4Vo/LEyX2Jhmk8w/ilJg98ZLXqlW2btS
-         g9GILTAuKRVs08//7xxeLimZGScvbvcHEZiuSI1fH8Te6UUn2MWh2fvm3jTl+wvMwOBu
-         bGBApBRvtdfqwv+4/WMTKjtK1vqhi02kxWzC4e4CNObH/2rRK8WoajxSRshZ/PDSFqh3
-         XAmRU8kPS4w5bECEbfXSUnmTH5BUAO8DD8RNnZWvWLVUl/ICu/DBCYuNmh+/Sow7PKfI
-         xywxUagbS85s97kw6ECk7igAOcd8pwupFsL/3g6Rinb7CGRnZX707okkmQN4/oXTM43d
-         J7VQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747308; x=1797352108;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
-        b=mzcB3Cox3yO0GFqpTVzJzTFdl196fG+27tmr0gK4ZxYNooR3a2bjCv3E1i7FdRy5fg
-         sRO4lgFWnTnOxarDKPGdgwjXrRfWKblYxpV59rgNlGzHIKOUMoeIUVWynvCaMO+B6pd1
-         U9T6iN3inm1GQcHlBjPB4+AkHSF/y72alStv6nO35ZoR1OKArzCkvaDhSzFHqWBPTusn
-         OZstS7IFB5qCGEAIjJbkK08YfHhm+I6CDIByp8UWOWKLL7EP0dnBHPIxX/DYSDq3GdaK
-         t94sCo3hFE+zDzApo6AVEbiJbw6N7UbnvbNvvhzO64Bp0jC+SoAB8faU9EmzFBdUthNr
-         gJog==
-X-Forwarded-Encrypted: i=1; AL+hErG+OrcR31An+D1PlzugUWmRSDc8nmcp1r2ljPnQamI2iGEVOE40DI/VINvqfbK2kSoZPIYVKWkVV38O6g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8sMFJeqIqsoVbX6M81ebAjLmINIwUYFR/G6XvmVtTueonx0yd
-	WDAaOSt0Fp9BZr/8yWDZyfxTutH+MTL7CNU4wcS8xm/3hxo1/JjXz8ffTB4ZKXDkeOg=
-X-Gm-Gg: AZFdTZeZjD/iIwGs6Qv/Kgpikp7deKaW9ydGP3YpQQGUR9kS6mUNt/Qvidmmp/eWaeq
-	7ygrE2+KgVcnkwfc1HUIa0jA+lDKqTKxltYIjKpgbC39KMqBehNY5q6qNHMBXbUdAKiCvE+UxJ+
-	rP/oYRmI+IX3er4kPQztfRg/HKtn83gYLrz9hda31Uumn5w+qQpydFxfE/WI6Hob04oP2DyZyl4
-	UlNsP3xYu4qlBx3JJYXiOg1F/0rGJ365+tykqTtQxEtZXEdlLTLV+qriCLJXl6wNyrQVMGKezl4
-	Iz9GNp8p7WuuaqSr2G7/wxvLGmWFd0eiI8dYzrK/l7/bAPksZy8n3ae5C4nY4uwqpxQh00zhozy
-	uMeYI+Y08zjqnRxbWzXGfYK2YI81dP53YdjKnsQtQfipplMs8Jbe9Rh0YU+WyFnUWV40QSv+bnL
-	a304KJ3h9l+4uqMmVrDLEDISCXDq64XBSrC9l3PaZrBs6hUg8BUgHBXpnkh5Bc9w9Sv8VFSZlWQ
-	LUfzd9l2LRtWAVo4XghPsLCt73ZGQDI+ktihH+8/eN+6FsX4P6jodZTyv/yHCVpRV03a+0ibEqe
-	d5SrxacYK1QzinyyqGTCeNeUPYDmnm/+xRQo1UaJODrv4x/cSmBnLnAh6x1B8YHpVMPCAT+tvP6
-	xsxoirT3UGyul6QXFLogPfkmdVTKCSGZnSdPyzgPqhViHtD7a8maJicsJsYHea2ISTrUM
-X-Received: by 2002:a05:693c:8955:10b0:384:a3c5:35b8 with SMTP id 5a478bee46e88-389abec5aa1mr2755425eec.8.1796747308092;
-        Tue, 08 Dec 2026 08:28:28 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm88230239eec.18.2026.12.08.08.28.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:28:27 -0800 (PST)
-Message-ID: <9a5a209c-b52b-4e3f-bb35-92aa62ecaf7b@kernel.dk>
-Date: Tue, 8 Dec 2026 09:28:27 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrRlVLcE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFDD71F00A04;
+	Tue,  8 Dec 2026 16:28:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796747311;
+	bh=SBJRVEy9r93BukOnkJWip30B7/YguYRSj9N1w80Dzao=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KrRlVLcEbU2eAXSWh/9tmSo5OvXhuUyr6ZyFr7EL34UQ28ZkDBlDLgQnhI0s6BokI
+	 rmAfhgvDhZr7cl0uee1gbTsiy4qybDEy7kthI1+msZSoENcXKu4K1jao29E4eQ8xVj
+	 QiCYVdZlIIHh36DAEJPHTeDAjKERmdORP78dsh2tZVizsDVHFlDT/3KSOfG2wzNSYz
+	 0igwFyhtTM/lKKVhY21vkHlalSo/BSd4z6VTBUU79hsZyu3rVnuoSl9cjCRH57BbKP
+	 0WeoefoD1zdLfWEVavdbFcNQJNRCydCPMPmV4WH/HSJuWq+BCcbR7nMXICYdEysbb8
+	 G/qWPfQZRCAbA==
+Message-ID: <sashiko-outbox-257025@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 02/19] Bluetooth: btusb: Fix MediaTek ISO claim locking
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Leon Romanovsky" <leon@kernel.org>
+Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261208-usb-fixes-v1-2-61674379a6f3@nvidia.com>
+References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+ <20261208-usb-fixes-v1-2-61674379a6f3@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -93,56 +60,85 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] Input: evdev - convert read and write to iter based
- ops
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-input@vger.kernel.org
-References: <20261207-nowait-input-v1-0-1d624ff07b04@kernel.dk>
- <20261207-nowait-input-v1-1-1d624ff07b04@kernel.dk>
- <sashiko-outbox-255223@kernel.org>
- <9fc769f4-fbaa-4400-8c80-47f92dcd7d64@kernel.dk>
- <489adbe40aec601c50072a927bb419d3@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <489adbe40aec601c50072a927bb419d3@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 16:28:30 +0000
 
-On 12/7/26 9:23 PM, Dmitry Torokhov wrote:
-> Hi Jens,
-> 
-> On Mon, Dec 07, 2026 at 03:23:15PM -0700, Jens Axboe wrote:
->> On 12/7/26 2:58 PM, sashiko-bot@kernel.org wrote:
->>> [Severity: High]
->>> Will in_compat_syscall() select the wrong event layout when io_uring runs
->>> evdev_read() or evdev_write() asynchronously?
->>
->> That looks correct, but it's not new with my change. A 32-bit
->> task doing io_uring reads or writes on a blocking evdev fd has those
->> issued from io-wq today, and in_compat_syscall() is never true there
->> either. So that case already gets the native event layout. Separate
->> issue. Doesn't mean it should not get fixed, but it's not related to
->> this change.
-> 
-> Before and outside of io_uring, all evdev (and uinput) reads and writes
-> ran synchronously in the context of a userspace syscall, where
-> in_compat_syscall() was reliable. It was io_uring that started executing
-> ->read() and ->write() asynchronously outside syscall context without
-> preserving compat mode.
-> 
-> If evdev is going to be driven from io_uring, whoever added that support
-> needs to fix compat mode first instead of piling more on top of a broken
-> path. Note that we can not just record in_compat_syscall() at open()
-> time, because a 64-bit broker such as logind may open /dev/input/event*
-> and pass the fd to a 32-bit process.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] Bluetooth: btusb: 5x retry of usb_lock_device_for_reset()
+  stalls disconnect
+--
 
-Yes, things with ABIs that didn't factor in 32-bit vs 64-bit differences
-(like evdev) that need compat are indeed broken. But we need the iocb
-conversion done first before we can fix that, as the cleanest approach
-is to carry it in an IOCB_ flag, similar to what networking does for MSG
-compat. Hence this is not "piling more on top of a broken path", it's a
-step towards also fixing that.
+commit 3736cc3a1017867369b7c179c63e31de00452235
+Author: Leon Romanovsky <leon@kernel.org>
 
--- 
-Jens Axboe
+Bluetooth: btusb: Fix MediaTek ISO claim locking
+
+This commit updates btusb_mtk_claim_iso_intf() to resume the interface and
+acquire the parent USB device lock with usb_lock_device_for_reset() before
+claiming the MediaTek ISO interface, propagating resume and lock failures
+to btusb_mtk_setup().
+
+> diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_mai=
+n.c
+> index 95398e2ca098e..935db139176be 100644
+> --- a/drivers/bluetooth/btusb_main.c
+> +++ b/drivers/bluetooth/btusb_main.c
+> @@ -2995,40 +2995,54 @@ static int btusb_recv_event_realtek(struct hci_de=
+v *hdev, struct sk_buff *skb)
+>  	return hci_recv_frame(hdev, skb);
+>  }
+> =20
+> -static void btusb_mtk_claim_iso_intf(struct btusb_data *data)
+> +#define BTUSB_MTK_ISO_LOCK_TRIES	5
+> +static int btusb_mtk_claim_iso_intf(struct btusb_data *data)
+
+[ ... ]
+
+> +	err =3D usb_autopm_get_interface(data->intf);
+> +	if (err)
+> +		return err;
+> +
+> +	/* Disconnect may hold the parent lock while waiting for this work. */
+> +	for (i =3D 0; i < BTUSB_MTK_ISO_LOCK_TRIES; i++) {
+> +		err =3D usb_lock_device_for_reset(data->udev, data->intf);
+> +		if (err !=3D -EBUSY)
+> +			break;
+> +	}
+> +	if (err)
+> +		goto put_interface;
+
+[Severity: Medium]
+Can this retry loop stall btusb_disconnect() for 5 seconds during module
+unload?
+
+usb_lock_device_for_reset() already polls for one second and returns
+-EBUSY as a deadlock bailout, aborting early only if udev is detached or
+the passed interface is unbinding.  On rmmod btusb, driver_detach()
+unbinds interfaces in reverse order, so data->isoc detaches first:
+
+CPU0 (rmmod btusb)                CPU1 (hci_power_on)
+driver_detach() [data->isoc]
+  lock(&data->udev->dev.mutex)
+  isoc->condition =3D UNBINDING
+  btusb_disconnect(data->isoc)
+    hci_unregister_dev(hdev)
+      set HCI_UNREGISTER
+      disable_work_sync(power_on)
+                                  btusb_mtk_claim_iso_intf()
+                                    for (i =3D 0; i < 5; i++)
+                                      usb_lock_device_for_reset(...)
+                                        <-- 5x 1s -EBUSY stall
+    usb_driver_release_interface(
+      &btusb_driver, data->intf)
+
+Because data->intf->condition remains USB_INTERFACE_BOUND until after
+hci_unregister_dev() returns, all five retries time out, stalling
+btusb_disconnect(), data->udev->dev.mutex, and hdev->req_workqueue for 5
+seconds.
+
+Checking HCI_UNREGISTER between attempts or avoiding retries around
+usb_lock_device_for_reset() would avoid multiplying the bailout timeout.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-fixes-=
+v1-0-61674379a6f3@nvidia.com?part=3D2

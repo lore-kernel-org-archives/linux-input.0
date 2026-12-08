@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745739;
-	b=2xWZLw6dJqY1AmlfWCc4xtOmyXRpLMebamIu0QaU80LeUeLEYsdFaUPuf+KaunRwhZ8N
-	 GWl837owfRjPjrtctTmzCRdVOQSet64oO8LdcuQRzJd87CXzpAHwdACtojsp6EUWR7jv7
-	 2Ran0xa1NL/sGH7usNKddc/FAKytmS8as8NIYW6G/hMe2N7vae9C/M/NpEoHiqCzM+DF7
-	 NWCi/j6EeCVJaxlW2b08HywsaT2D1yIP7rT2OZZUiw1TZDmuqAIcPbS+msZe18ynX3QN1
-	 gW1wz+8lKHrAsJ+DIdNpqRMw3aqhOol2zK8koJuA3wdnS8+QAXpFYKeZV4BMh5XWa4Q==
+	t=1796745746;
+	b=om81MHqapGJZgbphHLJ8p37bob1QpM/DvoLGxhWfwjTukBDjMHR6L0UmUoygUGRlg/OL
+	 kIbvSxWzncUQztpmQsK6m4kRLPGz8nAhe+Ih7d4FHy1l4JisaHN/Ws7Sqn3id3lH62wOa
+	 WJO/xEBh5a0kOPeeUBrscvv0pisASr4FBZCK8gVeyMl/D1TpB0M9xvTyjiNwK7c7u7uS+
+	 XOE8c0END8tCoEMLK8DkT93eVyXqQwjGNUD4BgAHi4crM/cBXSBBSbP6Cc9SLrq4OmyQw
+	 EgJIvvICtBKoV+qwwmHUAmdVV5TaY2j8nCk10ZKC/gew0QUOfxtq4WtORnFwAdCjiXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745746;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
-	b=kgIH+6qUjBFJxUVcdjGzV1kt0sYreVXi2EcAAOw50PRG5b0S6jigE7o2L1lra1Pmfhos
-	 SerQ4+J2s4tuyLEPJ8MYSwqvMlFAhTHL8p+4Z0fxnTbkSgitLjTmJ4DaKB8NFnBKpNmQE
-	 g4ST/U4CRoRjjwBvyH+W3fN/Vp+QktpX3UwZKPDcmJoYhham/vyqvPrKNOIJr91SKE+yr
-	 rMpTIoe/JzG27hAhvIqV5Phcb0tLffq60DN2BfXE/ixiSyUJbE3afPQqwX2vqZgK18i9D
-	 fHUk/GXbfduKRkvK2bQ493sBCT12uDvgLDvkRqfK3g4jzMKQNtJP7lJVNMWJEFNR3Eg==
+	bh=ZKJ5ReCk0cQwXMZMPUrJmvQy1eRQa8mvgRfHO711X/Y=;
+	b=FDerhuatKZTNm30XZOsJpP7pgfdHd+1/Jy58bQn/XHZ19DMrOMCZFzBbtRxc0GcLaLyo
+	 Rm3mkmouK6HUrDwlAGgAGYjhhqSqUPKcKPxn0ElprYkls5wkII0et1qBMZcGqa/l9vFJl
+	 MEBDHPawY6vZlrNDpxfssRzahOFKTztpc2yDnMLPBGpn38ifTxmtw9PtiazIaCGRh+Tni
+	 Whh0DQZDnCOW2hqCO3KCuzAL0yWxZTnEjepuGeODqk+zk/pqIbQe0TahRrDveud6GoP9Q
+	 qI+FSzfZYWV1OSzNdWNrSaPO4gnKJTLvV4bWzilcHgtjbOhWaMmyfQAmh3mTOftKvXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGvU9JEh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCxVLtvZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB3C606A696;
-	Tue,  8 Dec 2026 16:02:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE28B606A696;
+	Tue,  8 Dec 2026 16:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGvU9JEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4823C1F00936;
-	Tue,  8 Dec 2026 16:02:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCxVLtvZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEFEC1F00A1A;
+	Tue,  8 Dec 2026 16:02:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745739;
-	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
+	s=k20260515; t=1796745745;
+	bh=ZKJ5ReCk0cQwXMZMPUrJmvQy1eRQa8mvgRfHO711X/Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RGvU9JEhfVqFoAMtfNHAcjsKRtWrL+fNIuDmGxmZPFXvpwtOsisJconnzNUDHB1tt
-	 fuwO7Fj3Gve0wTne7fF2V8i6IhVyadDV7d3m+j5/YPZeb12bl0oYjrS3NA9iepIe0D
-	 OXIfDTF9BCUqL9Fp5J4EziFaD1H5hs3aMsJGIeLyWsp34AvKwfV1/UUtAUq/zT/HYH
-	 2G8/yUFGHQNoPLDtVCnfOv3LJPT9D/oF1slKJr/EQUB+Zf0y7z7Ic0hThFaBu8MPN/
-	 7tAEnsKv24uqGNNzs5C7VkVQnT9ypT2GcBiY8QSUjO99b+/5NiEJDAEBzrmtXY5FzX
-	 q797NFVTZAaaw==
+	b=QCxVLtvZ8q9XlBi08eqUQuPu3fr6NSb5ZK3hdmbIDA5NtHgdg0Z8rBCC9SkT1r5WS
+	 WAcZBkCE6QAbXf+nSM0O/0NezUdSbQvgoSOQIfPBHlrwvdkjzabJZmYjdHupTO6AwN
+	 oCZy22Pn2iTL/UXu7lvbSiOr3Q3Et57UOSq0Oe2nElqsBWhRwU7TIMRvrhm3nh8gBp
+	 3+llmtPDqk+TorZp0VLDjnDICAVjLs30xseMYVQY2IGFtJxn4lA3TG7/F+OF3cCp4l
+	 pIWHznI7kXStA0CneeQBFQ/NYFqZ2a91q/n/4F+g0FoVC1ldJWlghdvTh0fKpacIlE
+	 7Av9JFkzLJP7g==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH 14/19] cdx: Propagate DMA configuration errors
-Date: Tue,  8 Dec 2026 18:01:24 +0200
-Message-ID: <20261208-usb-fixes-v1-14-61674379a6f3@nvidia.com>
+Subject: [PATCH 15/19] driver core: Report deferred probes through sysfs drivers_probe
+Date: Tue,  8 Dec 2026 18:01:25 +0200
+Message-ID: <20261208-usb-fixes-v1-15-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
@@ -97,32 +97,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-CDX reports successful DMA configuration when firmware setup defers or
-default-domain acquisition fails. Driver probing can then proceed without
-the required DMA setup or IOMMU ownership.
+commit b8c5cec23d5c ("Driver core: udev triggered device-<>driver
+binding") introduced the concept of "Systems who want to control the
+driver binding with udev" can use the drivers_probe sysfs to trigger a
+driver bind based on the kernel's match list.
 
-Return the configuration result so driver core stops or defers probing
-instead of allowing a driver to use a rejected domain.
+If attaching the driver is deferred before its probe callback runs,
+userspace sees EINVAL and cannot tell it should try again, maybe after
+loading other drivers.
 
-Fixes: 2959ab247061 ("cdx: add the cdx bus driver")
+Map that deferral to EAGAIN and add missed documentation for the
+drivers_probe sysfs. A deferral requested by the probe callback itself
+is still not reported.
+
+Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/cdx/cdx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/ABI/testing/sysfs-bus-drivers-probe | 14 ++++++++++++++
+ MAINTAINERS                                       |  1 +
+ drivers/base/bus.c                                |  9 +++++++--
+ 3 files changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/cdx/cdx.c b/drivers/cdx/cdx.c
-index a118a89a7779..0a030bf52269 100644
---- a/drivers/cdx/cdx.c
-+++ b/drivers/cdx/cdx.c
-@@ -367,7 +367,7 @@ static int cdx_dma_configure(struct device *dev)
- 			arch_teardown_dma_ops(dev);
- 	}
+diff --git a/Documentation/ABI/testing/sysfs-bus-drivers-probe b/Documentation/ABI/testing/sysfs-bus-drivers-probe
+new file mode 100644
+index 000000000000..ed8828e55d6b
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-bus-drivers-probe
+@@ -0,0 +1,14 @@
++What:		/sys/bus/.../drivers_probe
++Date:		February 2007
++Contact:	driver-core@lists.linux.dev
++Description:
++		(WO) Writing a device name requests driver attachment on this
++		bus, even when drivers_autoprobe is disabled. A successful
++		write does not guarantee that a driver bound. The driver link
++		can appear before probe completes; a bind uevent signals
++		successful binding.
++
++		EAGAIN means attachment was deferred before the driver's probe
++		callback, for example while a supplier or the device itself
++		is not ready. ENODEV means the device was not found. Other
++		attachment errors return EINVAL.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..12dce8e0e9ed 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8151,6 +8151,7 @@ M:	Johan Hovold <johan@kernel.org>
+ L:	driver-core@lists.linux.dev
+ S:	Supported
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
++F:	Documentation/ABI/testing/sysfs-bus-drivers-probe
+ F:	Documentation/core-api/kobject.rst
+ F:	Documentation/driver-api/driver-model/
+ F:	drivers/base/
+diff --git a/drivers/base/bus.c b/drivers/base/bus.c
+index 396097fdb316..ecff32c3704b 100644
+--- a/drivers/base/bus.c
++++ b/drivers/base/bus.c
+@@ -310,13 +310,18 @@ static ssize_t drivers_probe_store(const struct bus_type *bus,
+ 				   const char *buf, size_t count)
+ {
+ 	struct device *dev;
+-	int err = -EINVAL;
++	int err;
  
--	return 0;
-+	return ret;
+ 	dev = bus_find_device_by_name(bus, NULL, buf);
+ 	if (!dev)
+ 		return -ENODEV;
+-	if (bus_rescan_devices_helper(dev, NULL) == 0)
++	err = bus_rescan_devices_helper(dev, NULL);
++	if (!err)
+ 		err = count;
++	else if (err == -EPROBE_DEFER)
++		err = -EAGAIN;
++	else
++		err = -EINVAL;
+ 	put_device(dev);
+ 	return err;
  }
- 
- static void cdx_dma_cleanup(struct device *dev)
 
 -- 
 2.56.1

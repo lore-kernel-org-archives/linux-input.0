@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796715658;
-	b=QwNVm1UwpK40Np98ReYeuIXb1Yl0UMoLD7GEzj+EhwO0TFvk6F7NkKHcIg2nP7T8c8J7
-	 p3EciLgmKifty7HJUHD1rTbbvpwzxNQbOx7KnH9Rm9RQeF7JWhVEIpID4mi8fghGvY1D6
-	 MX4nnKlJcFkgpz2wlQssRfiToZeTE9T1t8JY2XarIB80CkyRKkabB3pf9dbukPt0mQN8G
-	 JObo4/6eVwNhwJ618K+I7IWkc4RIb9hYp9z0oC8Ox6kUWla7qbyeMmZfV2Jv9T1kUiynl
-	 lNN08c1tTvQMrnVZMmxRAzaAFU0S+94MBMGYB9U6V3yxP7ZJqw4z/w0Vh3tjZXRNzaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=elVktcMejxlaSYfoYYkQ1zitClq+T2NjjHl0KdjQC9w=;
-	b=hSvR6ErnZVkjElAtOcMz3D1vPTGNp2p6lbnyWuhFzu0fX/+Kf8+Hq8ez3oRiKKaIMJGW
-	 5cB0f/DhNt+VPrXMYjUtpNfYC9Cn/3HFFZderXnLiExEGkx+Qa+XeWkfM2VIM2tb0+6fE
-	 dKHRokRFMpS+tMcgANWI7EKJw43ym4N52p5QShgISRtCc467ezP75Z5H0ndOqodWMGQIy
-	 btowXCwIdK3QtzAn+lrrFRAJ+LrTIjPvYLaFV0GBr8zkO9Bv5+iztaNhmuUyMHhEwyge7
-	 zSDj96XPqEDNZIgZsUrbJKw4O6t2ozQ6NqyjuMFB3z053YaXEq4/wnjz4Zz6FYS0cHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X/q3WCEq";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796717346;
+	b=o4PcnHE6EkE+k5719FSCtigrweeYcIL/pWekMOEHm1pPUma1kUU2WgpwrGhjyhGQuwJF
+	 aCg7+LNOflK3s985X6qL3HaHAju2LLz3AWiyRyeYfKozORxTRmRQeh6qiN8bXFm/6PuTw
+	 4h57LjpivIzU7ZI2dEeRFC5nJ1lo63LKX5MNQwcP+n2KV9FbTgVhm+TItWL96EZ6puhil
+	 ndHKBSo2eRpfgKOsNOzZbdqRE66Kr98BFTnGaE/FcXZ/aqqrW0V7FShl7UtrNjQFWr+ox
+	 hbt3j3GI/o8OAf/JRvBSI6bKE6/HM7eaN32mB4ewI+n+H9t2hPcZeaDdCeHv7JchKTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717346;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=H6LlcmpWVS+S/9X4erwTT6orJhcTqTBpNT/9vk/UXsQ=;
+	b=F4hWNGnIEkNOrvEZ5iNAdAVMxKkhZTUB4WE2L5aFN6AuCD1z7kTMMv+3i211hsO1UQEi
+	 MQeieFJtuP+nsFgVUWcmnArzOhnuuxRF7GvWqwMiHOXvIjUDAkqvjST3Ul2bUz9y0l0ai
+	 GhXR5G4VLqqO0geZMw8WWFRXQ9C5RXAxRrYBrUfmcNRNsOk5C/3EY8no4mkupIsaXO50E
+	 g8Q0iBw4B1qlnfcMta05gcTkmY5VZQ7YkfXF/Dmdfg3nMjo2RuuECGZo7eXDQc7kWwbK+
+	 +vvn2MJDJPMv5phhJL2RWNYfwjJR3qvgouiNE90OblNkuhRDwcf0JIlT8T0729Dzuzw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pgr1Dia2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A50606A33B
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 07:40:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A50606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC872606A32D;
+	Tue,  8 Dec 2026 08:09:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X/q3WCEq
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4cd576f2aso31625147b3.0
-        for <linux-input@vger.kernel.org>; Mon, 07 Dec 2026 23:40:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796715657; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FzXSEPHQIEb8UyYi+odc8blhzgbveDUjthSfo4GL7payMnss+Q+KbMu87RUWCGC/n8
-         Yod1pZEl2zDOkJVvxNWw6Wfr7LVzBA7rNf3YswrfNDf5i5GX1HPZKlaR7wOBtXOS5pYK
-         3LJKJGA8XpbMeBxo/1STb6xXrw9Pyj9aY17lpLxo/0m+sOQbs34ny5IDxY/qs6fHQpKp
-         vN3Pr+GIPsILhoy4owExdXnz94xrRT6fxfGOkEgFS6OHuhgRtFyjhDWNmWd4jMkBtHTx
-         ivvfd+Z6hon/WFaQJVr53M/kgrWyj0w2gDN0eDMc40zPexSLerzBfl+CJ04FoR7rXzHZ
-         J1eA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=elVktcMejxlaSYfoYYkQ1zitClq+T2NjjHl0KdjQC9w=;
-        fh=v9lrSXLqPdFmNKW83Z+Q3Li1oX2wcsx6G82sxbgwT0E=;
-        b=HZqzsSyExbvQCE1ZCPf0+nmlzupgLaW6zB3Ed2NNgGfqlqhZNTlwCEBCuDu8/+0iFL
-         B1yU1+MXYh2sbiWzCbnyF+eL1ha4RDA+qmNXkng5hfNeLWmnHq/9T9U5NflFXWQ34vNk
-         OdkILSjtRhPcG7WaphcFhxawdagcz1VaG7qrmq5MROzoATo2wrpwSgsQfo3vN9BSC3gF
-         Rm/INcw9RhL84VIOThxbHkbRlYcquLv7GavZmkVq+6MA0rF3vTbPJ4+qirMy8Fopc5VX
-         yv62uLbhMaltZCFhzHngtExGAi3NS/R4NfxWz0Zi3XM1MwDVS1lNfpxnbyrml2kRUZ+p
-         /GYA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796715657; x=1797320457; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=elVktcMejxlaSYfoYYkQ1zitClq+T2NjjHl0KdjQC9w=;
-        b=X/q3WCEqJ93XrSGBsUAgeFamTH3F6rRim2kEjGTet2ktMvUrkKho/dB6kBD43d5awX
-         iZn1tgJrueB+KHvRqym+Qdtl24hZ2m4hLFJpf/tO/v5rrP8rUsNRR92fzmakA1Z/XQa1
-         oSgzWZiErTBTJnetfz5S9i6CWelU2GFRZRqxjXAjih4F4jCXkP4nlpO2MvIV7/304B6y
-         y72SWmJHeYxnww4qOAU6QyZ1waE+DgtONhYXIALmpD48Be13ybN9b6P1LzhrvMc+V/+T
-         2AOBUpFDSCFYyMfoTMggxt06/PVeM/xJh1MUDD8FBaD+iuvL7J6zhQPnvta89JJCHWuF
-         E9MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796715657; x=1797320457;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=elVktcMejxlaSYfoYYkQ1zitClq+T2NjjHl0KdjQC9w=;
-        b=eZIfxQpzCRxwcYnVjuuLu1gIykoMyIDNh/JyfLkvsTUImXX6L4ClvRB2/QR6oSo3Rb
-         fIofVYJiMk2mUKWRgYYJ0fTb0U2z5Oj6QiUOMPoFO2etx72YlF48dDb87onyFN0i4FzI
-         +foUG5rPKqr3+yYxOVXMOWvdfUL8tJgcAwS7GlMXOYUIEYr9iO865v4m1zwBiqZqkxff
-         1MOwTYUIcDW8zcszlpekCVBKZ8j42y5X0qP0oPjfnxF/4nUrMN5R3c0121XYehf3C1ym
-         IBTp+gO1wqI1lnnEGmgFPM9frhxeSOzBoKCp/ZqzKVfI8BcU4lnGKt8tAF67tH8Db4v4
-         Z3Cw==
-X-Forwarded-Encrypted: i=1; AL+hErHS7ViSwy2836LYrYifvQ4NTxO4uH0XBya3t+9xlQzFw3QbtatURikb4+4NN2w/FPJ/0jxYHG1JyL/evQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR4WTv7ASKqX6S+jmcd49IpY7JES3TAMahaoIKtKTi70M6c+O9
-	kN+ipfbQVEU9Bo47Qi8C474r6eHmXIcVp5X+qikt6GNQWGr78Wu2+YxK4WDgrmbXv9oG2T02M9v
-	hP/WhU4c7/NnbgVs7eJJcJeDQEUa7TY0=
-X-Gm-Gg: AZFdTZeFrcOHmqTO0tEe3G6cmkbKtIkRgZ51OCSxq5zNIlIlHw+Owopj3KXt9XqZryj
-	tfJb19uNn+yQ+m2UhO1OdPkzM5X0oi1CK9GxadPTCiEBrTOArcxnMfPm1t2rLu+gJHVyEy4E1EJ
-	wlY7WmdyF6RUoRXbWXgdtR9LfZuA8hjGjB3oKVOUtrHGhfyuEJKL/y2X06kNshmNRX2Bq3xM2Gi
-	gfy+WDIMvED6kbEHxWIAc0XHrxjWUXyxTkCM4EU40IEE9d9DeNvpLFT9wugm041So0nMK7Xcveo
-	Lqhd5E01p7zX4KZsABTLW0HRzfp9paXx+5OtHOwBkjIQPEpFfle4sxS6yoISAXAoPjPnmuwkN1Z
-	jOgO8EnMdx3G/5qKHoc+OpNJ9ra1d/NHEEKe+dZc7lVl8FPYoCTBpR1L4qkBGS1lyrGRu2Xf0zg
-	ZEq+ZuE4yUt3mK9xe/5j0k/19cMQ==
-X-Received: by 2002:a05:690c:7205:b0:8b5:cc63:8114 with SMTP id
- 00721157ae682-8b660d4bd4bmr61234157b3.32.1796715657076; Mon, 07 Dec 2026
- 23:40:57 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pgr1Dia2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9C81F0092B;
+	Tue,  8 Dec 2026 08:09:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796717345;
+	bh=H6LlcmpWVS+S/9X4erwTT6orJhcTqTBpNT/9vk/UXsQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Pgr1Dia2B9LI6L3fq1j6i6plZ/rlWDPWffq6LSGNbrPppRYd9oj5Ko0yOiGTSZsfw
+	 hAbjZs2rG5R34fYyHjbRx7qEf2UQ3k32qzzDuZFCzQSNAx7PRAeTEvUlIMZhm1/XfT
+	 KMuvAwWhLJ5pb8jcmZPmQWPBKjS1xewmSBx2AUiw=
+Date: Tue, 8 Dec 2026 17:09:03 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>, Jiri Slaby <jirislaby@kernel.org>,
+	Shuah Khan <shuah@kernel.org>, Daan De Meyer <daan@amutable.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+Message-ID: <2026120815-think-grumpily-3d79@gregkh>
+References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
+ <2026120809-stubble-disloyal-f8c7@gregkh>
+ <CADvTj4odCeG-yxyxJahkLQ6wR0BjjE8RaZF8We1XuwHTRopOUw@mail.gmail.com>
+ <2026120814-veggie-reactor-9c49@gregkh>
+ <CADvTj4ohVR6ZLnJobKhv8uCP7b18o2oPVN+RF5FveaDG=4veqg@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -105,53 +72,84 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com> <20261207-untrimmed-justice-525cc8fe8bed@spud>
-In-Reply-To: <20261207-untrimmed-justice-525cc8fe8bed@spud>
-From: Michael Reeves <michael.reeves077@gmail.com>
-Date: Tue, 8 Dec 2026 18:40:45 +1100
-X-Gm-Features: Aa3M54qKY9b2czTLNcpJFDyqnUoNm5o7WwSeyTsBO5B1cauj8yr8iNjH3lE_avM
-Message-ID: <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
-Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID transport
-To: Conor Dooley <conor@kernel.org>
-Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-input@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CADvTj4ohVR6ZLnJobKhv8uCP7b18o2oPVN+RF5FveaDG=4veqg@mail.gmail.com>
 
-Hi Conor,
+On Tue, Dec 08, 2026 at 12:03:26AM -0700, James Hilliard wrote:
+> On Mon, Dec 7, 2026 at 11:43 PM Greg Kroah-Hartman
+> <gregkh@linuxfoundation.org> wrote:
+> >
+> > On Mon, Dec 07, 2026 at 11:30:35PM -0700, James Hilliard wrote:
+> > > On Mon, Dec 7, 2026 at 11:13 PM Greg Kroah-Hartman
+> > > <gregkh@linuxfoundation.org> wrote:
+> > > >
+> > > > On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
+> > > > > Hi,
+> > > > >
+> > > > > ttys have no way of being told that a single read or write shouldn't
+> > > > > block. IOCB_NOWAIT is never looked at, and the files don't set
+> > > > > FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+> > > > > io-wq or issues it inline once poll says the tty is ready, where it can
+> > > > > then sleep in io_uring_enter().
+> > > > >
+> > > > > Patches 1-2 are prep. The line discipline read and write ops get the
+> > > > > kiocb rather than the file, and the read op becomes an iov_iter based
+> > > > > one, which gets rid of the 64 byte bounce loop and the cookie
+> > > > > continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+> > > > > and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+> > > > > FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+> > > > > failing a nowait write with -EINTR because io_uring task work is
+> > > > > pending, and patch 6 adds a selftest for the io_uring case.
+> > > > >
+> > > > > One behavior change to note from patch 2: with VMIN above 64, a
+> > > > > non-canonical read no longer returns after the first 64 bytes.
+> > > >
+> > > > So the goal here is to use io_uring for tty connections?  While that is
+> > > > cool, who actually needs this?  Are people doing lots of tty connections
+> > > > that they care about the overhead of a normal read/write?
+> > >
+> > > We run systems with configurations such as 3 uarts running at 12M baud.
+> > >
+> > > Would this help with that sort of use case?
+> >
+> > Are you seeing latencies or problems running at that rate today?  That
+> > doesn't seem very "high speed" compared to storage i/o rates these days.
+> 
+> I'm not sure about latency since our use case is not particularly latency
+> sensitive in general, however we have seen a lot of issues with RX buffer
+> overruns that are non-trivial to handle due to the relatively high RX rates.
+> 
+> We're trying to move to DMA driven RX but I haven't come up with a
+> reliable way to do that since the DMA engine on our SoC appears to
+> require dynamic descriptor resizing to handle more than 1 UART at
+> 12M baud.
+> 
+> This is tricky since our sunxi h616's dmaengine can stall with DMA
+> descriptors above size 1 if say there's only 1 byte received over uart
+> before a response is expected. The issue is that the dmaengine's speed
+> limits are tied more with descriptor count than bytes being transferred
+> so we need to dynamically scale the descriptor size up when the FIFO's
+> have a substantial backlog. I've prototyped something along these lines
+> but have not managed to make it fully reliable.
+> 
+> Not to mention it's way too easy to run into interrupt storms as well so
+> a hybrid irq poll strategy also seems to be needed to deal with that.
+> 
+> I'm not sure if this is the best way of handling this but I've essentially
+> tried using FIFO threshold triggered interrupts to dynamically resize
+> dma descriptors, this kind of works but the logic is super complicated.
+> 
+> I did find a ton of UART bugs in the process of trying to make this work
+> reliably so I've been sending in patches fixing those initially.
 
-On Tue, Dec 8, 2026 at 6:35=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
-e:
-> I'm curious here, where is the actual variance seen here?
-> e.g. what causes a, for example, t8122-dockchannel-hid to see both trackp=
-ads
-> with STM and without? Different SKUs of the laptop?
+If you are having overrun problems like this with the hardware, then I
+doubt the ability for userspace to send _more_ data to the hardware
+faster is going to help out anymore :)
 
-Yes, it depends on the laptop model/SKU. Specifically, whether the SKU
-has a haptic touch trackpad (exposes STM and found in MacBook Air,
-MacBook Pro) or traditional trackpad (does not expose STM and found in
-MacBook Neo).
+But hey, try the patches out and see!
 
-So, the SoC alone (i.e. t8122) isn't enough to tell, because it is a
-device external to the SoC and Apple could pair any SoC with any
-trackpad depending on what they want to do.
+thanks,
 
-Their current lineup pairs less performant SoCs with the "cheap"
-(non-STM) trackpad and more performant SoCs with the haptic (STM)
-trackpad for business reasons, but this is just a heuristic and not
-reliable enough, as a discussed by me with Krzysztof [1] and Yureka
-with Rob [2].
-
-[1] https://lore.kernel.org/all/CANpmGNufv4_PM=3D1D1E-KRNQOuCPj8k+sGUJ1Y2Hk=
-kAtoSuL0Ow@mail.gmail.com/
-[2] https://lore.kernel.org/asahi/20260925-apple-mtp-keyboard-final-v4-0-30=
-4c267518f4@gmail.com/T/#mc53edc016ef1484c18e217b941b927bbf86f2cea
-
-Thanks,
-Michael
+greg k-h

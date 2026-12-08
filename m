@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796748598;
-	b=p7kX15WMbBuQ8L9S29nVTNpSGu2nZgg3h8VWHQQuEnTC30zjBCOmTTwBI4iTJWBpYa5E
-	 LTaFix0idv1H/Y6CJCbc5SEacSipnZW+Xj7UTRmnJ8z1K96WE7uc5dOlyg37L1VU/3uzs
-	 TIjcCSpBPK4kBmiXZilYmluhJqcLkIKrgFPCC1J6S9JKIDzY2FzpxMblTCjOMJnqrBEZf
-	 LJOjCTOnumvt3b58XCpkD9RB2b0pm9cG6Ou6Idk+OdF/ow5FLuAHLMkXFeUafSmnjYmle
-	 PFxjA3pqgy0VNqmKBxhXjeG2zaO260ic3wGLuCl88Xk7aOZoLu6mqgapqY8PFJsX+wA==
+	t=1796749269;
+	b=nO+A3o3B2wOpmdg/NXmpgs2rR7ZgfVh3a7Mrp7gg3UMM9+quHtK0LFigQuuJVYffNPKX
+	 0NjGbHh7dNVyFbyohYNQoyGo2WIJeSJUEnzJuEmA7o//1+ihtdWyFGrHeJS/RJKlKnMit
+	 rLw6bMjScYcVxITBf9LWzWneg4D1DHKNur81OPYek0E5sHMfFoLq+Tk+UIr5kXIeR6rr9
+	 UKmMcPfYG0hvqXpkTUOCLmEypxRvI24tNxEtP4qdMVcdwe/4LJLhoLqV1Kxhjwps8gs5o
+	 R52K43Y+/qwKGjFt9fDxFnggDmDLNUUGZczyErO5YR8fZIBol7eAm8hUkZXA0/OdnZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796748598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796749269;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2BPNoXmeKXEIaLdP5zW6EXdS3d74qyRym2IjPgFznRQ=;
-	b=PHUxPDUBFMhY5hx+yJKsbM6ATopdIhutvlkk2rnq0DYX2cgVUS9vUBISBWFZjhXgpKux
-	 QZgo2b5ZoHzFFmcfOIBxWCkLEvgBDa5yd8oo2JeW2ICHtfFBe6Bp9MkmxImk2AEfsF00w
-	 rf0JUHE5AZlNqcDR+8xAj7WS2TeEiSLL7vpFqAzdBAUZcF0w+LAEfNe8vQJlp1WzFOWjq
-	 EH9eqCXDKdjQZ5Md+NYcsBIcLDWrZjd0uT0HglghfQMjYubRQrO1Gz7Yr9G2vDiEznE44
-	 cIfOym0HNR7/0oNuouuZoR6KV31gEbNpZ+j+Yg+r20roru+moLhmkRdHkqcniTkERnw==
+	bh=V735t1eGDuCr9DAg2PXk6+jLF17nnHM30tfSfBGJdh8=;
+	b=YL2csaCiY4UqzDiKa6Smw1aywif1t0+eobX590tjHrcnpPcM/kjV5+vhsConpaOOZcLY
+	 RENkhXpnqob6bqstb3DV8s2R28uZLIcHjwgHBgugDPIPGwr3NW0Ue+6/sWibQPb/RZs/N
+	 1ga+F+pryIQ3uqOBRrKjOjycimy9i2kIZ0hSnxzo51Yy9x2h/AcoOGtetuXLA/czeppOp
+	 Ut1KAHvZD9r4pms0KKW+/kkx0mZ12WhooeSH1tqHtEfQX0ff4ZV02wjtb87j6Vye04e9B
+	 kqv3zosK/6geg0vu2QnJquWgqAW55y3ANJgWaWYk6E2i1klM+YgSUG5ZO0jglZRYz5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDCWBZi4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ykdv/nwH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0B8606A687;
-	Tue,  8 Dec 2026 16:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB65606A33F;
+	Tue,  8 Dec 2026 17:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDCWBZi4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5971F00A04;
-	Tue,  8 Dec 2026 16:49:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ykdv/nwH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C15C51F00936;
+	Tue,  8 Dec 2026 17:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796748598;
-	bh=2BPNoXmeKXEIaLdP5zW6EXdS3d74qyRym2IjPgFznRQ=;
+	s=k20260515; t=1796749269;
+	bh=V735t1eGDuCr9DAg2PXk6+jLF17nnHM30tfSfBGJdh8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UDCWBZi4sSU9uiHAq3vSuYnT0wNZOqEp+zkfQQJkduqXPbC5mxrsYNqSmYiEJ7w2u
-	 e32P9kq0teYWV0QuHtSbruR43IB+T8SWegmLpurioGe1T9UThHsLc7XRQYGY0aBDOD
-	 6JBp3NUP4Qgoh6iyZIrE+RhAzyKtwYjupcUhWWuUMRZ7nFA5Fc2+Vq11U4XsbS0T4I
-	 e0s9zTlE7e9QAXJoCHmzZBQs4EBUZhHW8SCyQYGcYAnkX9a2a8wxp6EqC6J3VgGcb2
-	 Xy3h+NwG2pUrcmPE7OG7sAdVzRpZFKglMcPumvC0ZmwNx97VOd0RGzdEljVFM59w8R
-	 tIzpCWNoNLZlw==
-Message-ID: <sashiko-outbox-257099@kernel.org>
+	b=Ykdv/nwH2/lQcuNznYtChW2nFyDp5b1fyrEEoWNc6z4eSTGgCyuvu38GoBL0HyjPH
+	 yBWxPIw9g5sF50N4iwcrwfEPHt0+UTMJ5/Drg5SIcDGMXNt7pW1r18vpq6fbZrHqvZ
+	 00nAQdBpHsirN9N1uhI8wDez7kUwFPdzNiHBYVfJsnj0g+XfV9Q9hfn4c6womXGjvG
+	 ZaTmRXh+OYE8kjeq2jaAOKsp+c839WeTefrpWLuoAVsO8KJfOst4wXt3532WgkYTYI
+	 nivl7oexo9Qw9k74r+aWmNEhimmyhwcGKGF7vvupQpa0Mtl/92lohvl9vHkSeuDnwB
+	 8dYtMNeXdWKLQ==
+Message-ID: <sashiko-outbox-257125@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/19] USB: Unwind interface claims after registration
- or binding failure
+Subject: Re: [PATCH 16/19] driver core: Add a compatibility API for manual
+ driver attachment
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Leon Romanovsky" <leon@kernel.org>
 Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261208-usb-fixes-v1-12-61674379a6f3@nvidia.com>
+In-Reply-To: <20261208-usb-fixes-v1-16-61674379a6f3@nvidia.com>
 References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
- <20261208-usb-fixes-v1-12-61674379a6f3@nvidia.com>
+ <20261208-usb-fixes-v1-16-61674379a6f3@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,106 +61,162 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:49:58 +0000
+Date: Tue, 08 Dec 2026 17:01:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: usb_has_claimant() matches unrelated instances and
-  unconfigures device
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] driver core: AB-BA deadlock with rtnl_lock in
+  device_bind_driver()
+- [Medium] driver core: dev->p UAF in device_release_driver_internal()
+- [Medium] driver core: device_driver_attach_unrestricted() bypasses
+  defer_all_probes
 --
 
-commit fa49e349de65692c51cd37bfc7c1c7f427d74103
+commit d75e72733c2e44ee0669db7e2d36249ef91bbfbe
 Author: Leon Romanovsky <leon@kernel.org>
 
-USB: Unwind interface claims after registration or binding failure
+driver core: Add a compatibility API for manual driver attachment
 
-This commit releases unbound interface claims after device_add() fails or
-leaves a claimed interface unbound, removes the configuration if sibling
-claims remain, and disconnects unregistered claims during device teardown.
+This commit adds device_driver_attach_unrestricted() and a per-device
+driver_lock mutex to serialize manual driver binding with normal probing,
+removal, and deletion.
 
-> diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
-> index cfb4cbdbe76fa..e7a23e406f8a2 100644
-> --- a/drivers/usb/core/message.c
-> +++ b/drivers/usb/core/message.c
+> diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+> index 52123251965de..6ac1486b9fbb5 100644
+> --- a/drivers/base/dd.c
+> +++ b/drivers/base/dd.c
 
 [ ... ]
 
-> @@ -2020,6 +2023,25 @@ int usb_set_wireless_status(struct usb_interface *=
-iface,
->  }
->  EXPORT_SYMBOL_GPL(usb_set_wireless_status);
+> @@ -545,16 +560,85 @@ int device_bind_driver(struct device *dev)
+>  {
+>  	int ret;
 > =20
-> +static bool usb_has_claimant(struct usb_device *dev,
-> +			     const struct device_driver *claimant)
-> +{
-> +	struct usb_host_config *config =3D dev->actconfig;
-> +	int i;
-> +
-> +	for (i =3D 0; i < config->desc.bNumInterfaces; i++) {
-> +		struct device *intf =3D &config->interface[i]->dev;
-> +		bool claimed;
-> +
-> +		device_lock(intf);
-> +		claimed =3D intf->driver =3D=3D claimant;
-> +		device_unlock(intf);
-> +		if (claimed)
-> +			return true;
-> +	}
-> +	return false;
+> -	ret =3D driver_sysfs_add(dev);
+> -	if (!ret) {
+> -		device_links_force_bind(dev);
+> -		driver_bound(dev);
+> +	mutex_lock(&dev->p->driver_lock);
+> +	ret =3D __device_bind_driver(dev);
+> +	mutex_unlock(&dev->p->driver_lock);
+> +	return ret;
 > +}
+> +EXPORT_SYMBOL_GPL(device_bind_driver);
+
+[Severity: High]
+Can locking dev->p->driver_lock here cause an ABBA deadlock with rtnl_lock?
+
+CPU0                              CPU1
+----                              ----
+lock(rtnl_lock)
+                                  lock(&dev->p->driver_lock)
+lock(&dev->p->driver_lock)
+                                  lock(rtnl_lock)
+
+ *** DEADLOCK ***
+
+CPU0: ndo_open() -> ... -> phy_attach_direct() -> device_bind_driver()
+CPU1: __driver_attach() -> __device_driver_lock() -> phy_probe() ->
+      phy_setup_ports() -> phy_sfp_probe() -> sfp_bus_add_upstream()
+
+phy_attach_direct() calls device_bind_driver() while holding rtnl_lock(),
+whereas normal PHY probing and removal hold dev->p->driver_lock across
+phy_probe() and phy_remove(), which acquire rtnl_lock() via
+sfp_bus_add_upstream() and sfp_bus_del_upstream().
+
+Because device_private_init() sets lockdep_set_novalidate_class() on
+driver_lock, lockdep will not warn about this inversion.  When hit, the
+global rtnl_lock is permanently wedged.
 
 [ ... ]
 
-> @@ -2285,10 +2308,26 @@ int usb_set_configuration(struct usb_device *dev,=
- int configuration)
->  			intf->cur_altsetting->desc.bInterfaceNumber);
->  		device_enable_async_suspend(&intf->dev);
->  		device_lock(&intf->dev);
-> +		claimant =3D intf->dev.driver;
->  		claim_owner =3D xchg(&intf->claim_owner, NULL);
->  		device_unlock(&intf->dev);
->  		ret =3D device_add(&intf->dev);
-> -		module_put(claim_owner);
-> +		if (claimant &&
-> +		    usb_driver_release_refused_claim(intf, claimant)) {
-> +			bool unconfigure =3D usb_has_claimant(dev, claimant);
+> +int device_driver_attach_unrestricted(const struct device_driver *drv,
+> +				      struct device *dev)
+> +{
+> +	int ret;
 > +
-> +			get_device(&intf->dev);
-> +			if (unconfigure)
-> +				usb_set_configuration(dev, -1);
-> +			module_put(claim_owner);
-> +			put_device(&intf->dev);
-> +			if (unconfigure) {
-> +				usb_autosuspend_device(dev);
-> +				return ret ? ret : -ENODEV;
-> +			}
-> +		} else {
-> +			module_put(claim_owner);
-> +		}
+> +	if (!device_is_registered(dev))
+> +		return -ENODEV;
+> +	if (!mutex_trylock(&dev->p->driver_lock))
+> +		return -EBUSY;
+> +	if (dev->p->dead) {
+> +		ret =3D -ENODEV;
+> +		goto unlock;
+>  	}
+> +	if (!dev_ready_to_probe(dev)) {
+> +		ret =3D -EAGAIN;
+> +		goto unlock;
+> +	}
+> +	if (dev->driver) {
+> +		ret =3D -EBUSY;
+> +		goto unlock;
+> +	}
+> +
+> +	device_set_driver(dev, drv);
+> +	if (dev->bus->probe)
+> +		ret =3D dev->bus->probe(dev);
+>  	else
+> -		bus_notify(dev, BUS_NOTIFY_DRIVER_NOT_BOUND);
+> +		ret =3D drv->probe(dev);
 
 [Severity: Medium]
-Can usb_has_claimant() match an unrelated, healthy instance of the same
-driver and tear down the entire device configuration?
+Should device_driver_attach_unrestricted() check defer_all_probes before
+probing?
 
-usb_has_claimant() checks only intf->driver =3D=3D claimant across every
-interface in dev->actconfig.  On a dual CDC-ACM device (interfaces 0+1
-and 2+3), if interface 3 fails device_add() or binding, acm_disconnect()
-cleanly releases interface 2 via usb_driver_release_interface().
+During reboot or poweroff, device_shutdown() calls device_block_probing()
+with userspace running, then releases device_lock(dev) without setting
+dev->p->dead.  Because defer_all_probes is not checked here, a concurrent
+sysfs drvctl write can probe and bind a driver onto a shut-down device.
 
-Even though instance 2 leaves no sibling claims behind, usb_has_claimant()
-still matches interface 0 from instance 1 and triggers
-usb_set_configuration(dev, -1), tearing down the healthy first instance
-and any other functions on the device.
+With CONFIG_SUSPEND_FREEZER=3Dn, the same bypass lets dev->driver be set and
+cleared concurrently with unlocked dev->driver && dev->driver->pm checks
+in device_suspend_late() and other late/noirq PM callbacks, risking a NULL
+pointer dereference.
 
-Even when sibling claims do remain, calling usb_set_configuration(dev, -1)
-tears down unrelated functions on composite devices and skips registering
-the remaining interfaces.
+Omitting probe_count accounting and wake_up_all(&probe_waitqueue) also
+lets wait_for_device_probe() return while an attach is in flight.
+Checking defer_all_probes (returning -EAGAIN) and updating probe_count
+around the probe and bind section would close both gaps.
 
-Also, when device_add() returns 0 (for example on a binding failure or
-disabled drivers_autoprobe), returning -ENODEV causes callers such as
-usb_generic_driver_probe() to suppress error logging and silently leave
-the device unconfigured in USB_STATE_ADDRESS.
+[ ... ]
+
+> @@ -1374,6 +1462,9 @@ void device_release_driver_internal(struct device *=
+dev,
+>  				    const struct device_driver *drv,
+>  				    struct device *parent)
+>  {
+> +	if (!dev->p)
+> +		return;
+> +
+>  	__device_driver_lock(dev, parent);
+> =20
+>  	if (!drv || drv =3D=3D dev->driver)
+
+[Severity: Medium]
+Can this unlocked dev->p check race with device_add() error teardown and
+cause a use-after-free or NULL pointer dereference?
+
+CPU0                              CPU1
+device_add()
+  bus_add_device(dev)
+                                  unbind_store()
+                                    bus_find_device_by_name()
+                                    device_release_driver_internal()
+                                      if (!dev->p) /* non-NULL */
+  dpm_sysfs_add(dev) fails
+  device_set_driver(dev, NULL)
+  bus_remove_device(dev)
+  kfree(dev->p)
+  dev->p =3D NULL
+                                      __device_driver_lock(dev, parent)
+                                        mutex_lock(&dev->p->driver_lock)
+                                          <-- use-after-free / NULL deref
+
+Previously, __device_driver_lock() only took dev->mutex and
+__device_release_driver() skipped dev->p when dev->driver was NULL.  Now
+__device_driver_lock() and __device_driver_unlock() unconditionally access
+dev->p->driver_lock, while device_add() frees dev->p without device_lock().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-fixes-=
-v1-0-61674379a6f3@nvidia.com?part=3D12
+v1-0-61674379a6f3@nvidia.com?part=3D16

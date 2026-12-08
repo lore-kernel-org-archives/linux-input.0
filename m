@@ -1,125 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796699218;
-	b=PnOxgjB5WKumYpkejdZ2Ww84sp5ySfS7d/CWmUXoPoMTUNQ3WqpdaAdEu53/DuTrg9JO
-	 OsDfyKu4dnFrtN217JRhwxsq9G/WbyUNdzcthtx7jgFnnvfmdJzXqCI8irdAh1ki30wkL
-	 R4tbGP6VEfY1CAQMfSo4Nca5eJZLCbJpJXbjiV7djz02LYo2WFgfgq0uzilr8CRq71sG5
-	 LAA/tDYARDzaKfXWDRiHqBTfOE2szE8Mm73gzWgzF+FYPAMgj2BuuaTlGEh952RP60o8m
-	 7dJlcZafvtk/4RVJDsE/eMYK2mRXsF005UuP9fE3eq4rJmCQmF0xBkAwGY7F0mgQSVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699218;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=kNGkiXTj3rJDRdpnoC+LzmXspQ8l9sSOnr3cR7/fnB4=;
-	b=spXgZUOxYgOGvi04LsK42ObBkcOXZbhxv+T2aqJ1uXQaqnGNhOvsNsSL2hKy+HpCCF9j
-	 bKdjCLDDSr9Uqr2vT890VvLZoexj14JsrVhnkcnmXf5XTB0+sloBlUP+1XChOHrXWHiav
-	 HWpTFVLwolMDZ6FATZ9fyBcwXYDDKQCDIa4itBnVMn7eVJ9ko4fHLDWZ2cJ113N1rlMAu
-	 od1LI5J/sb4m4uFgowPuMzz3NZfjkGeFPuKmZTSZk5IiXLPfq+JYm1zXxb9oFIW/F7olm
-	 manirQcDVBNw4k0R/DGVUQcA3KYJxRO991qTlwb+FbrSxaZOcYwGL//QJ+yvWO6XHaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pinetinc.com;
-	spf=pass smtp.mailfrom=pinetinc.com;
-	dkim=pass header.d=pinetinc.com header.i=@pinetinc.com header.a=rsa-sha256 header.s=fm3 header.b=N9BfNyD3;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=12cwDgV2;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796701638;
+	b=hg4LgKeiR/5/t/DbLLWnGYBGSI9CcynxeXwGt1tmmUMgD0SK4xfIzNuNVqF8IgQZw+7N
+	 RL0PbQxRMN82R3quzNPLDLjWOaUw3ScMXilJ43LacrZ2LCZUlPk/AzdVacyfmHlxSvH/V
+	 PhLT/UxHexovV6Xt+tGbVah9uAokoNRE4L2BZhCbJkpnLd9Gy/gZ2e4PFE3Y4dvkzowz6
+	 8CqDGsz4jdvysycU5F5Etv7Mzx2hBqnep/BnmXKVA4U8eCxPQ90w6MDMHPskwixIWeRzl
+	 73FjeeWJJ6a1BkL8Qf/nqwYocJpIR7hszitu84GAG/klcsz8kG7idrj61yvt4x3xB+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796701638;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=IOxIR9LAih2PjDuE/Ls183nUoIuD5v/AKqFm0u6vY1g=;
+	b=uVFp9wL6bj21SUCnJkIcltC/bPBpsnW+qPzdZnVOnjudhaQGJL05T3p1yKu3uVeAqNMt
+	 t4+0ig9lzBt1jxHKlUnxlUgeyMoU0lNs3Tf8wYN8AptaaBXrE5INMElR7AzHjBIRUHOb9
+	 yZfMJAnIXkVTDvpkGbeDsVc6/xgJZCWf0FqP4iiD2+8f0h6L6bsznqIhjEaOxtZWUXWnv
+	 f+Ie0AFEFdEn02wP5AAcDt8kFJg8kcnwbE153guqSrO5ZmTxlaZxgifXx5Dk9F0Sqw3xK
+	 F5xR52o6fXSsxetbPfAvzVAD+oOYKXiWRBEV/D0UbH7/heFf9G2F3L74hNAj1Z5FtWA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=VvBWHADt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AB8606A31D
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 03:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AB8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pinetinc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pinetinc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BEC606A32D
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 03:47:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pinetinc.com header.i=@pinetinc.com header.a=rsa-sha256 header.s=fm3 header.b=N9BfNyD3;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=12cwDgV2
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.phl.internal (Postfix) with ESMTP id 01E76EC01A2
-	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 22:06:57 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-11.internal (MEProxy); Mon, 07 Dec 2026 22:06:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pinetinc.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796699216; x=
-	1796785616; bh=kNGkiXTj3rJDRdpnoC+LzmXspQ8l9sSOnr3cR7/fnB4=; b=N
-	9BfNyD3YsVpTw3BR5lkb9fyYKUcZ5ZQDFZpXPSAnmmvAWFzJj02EQ1blAxlcUvdi
-	Zx2qjDt172TyxSEbvz9+k6LjiaaGtkjrjnolvTSdfPLPjGLenN4qN+cA2XK1mxCv
-	7xitliseON9K1NVMTGIoN0hbnIpcnJhKCqwXIfKgT9xD6LoOOgZNg0rC6uScIrBj
-	mKEBk8qf6z3kHwZcg5Ylmo/Et0HTP7XMnGMb9GdoIG58Enr17NYmsTWu4KFGvKNc
-	zDzyZAoMcxARUDuMqpmwKWQALilHkPw/0s+qT+OHZ0DrYFw/yL5E0sOJVYodcTHd
-	leQrz+4HGCsVMfLwpoklQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796699216; x=1796785616; bh=k
-	NGkiXTj3rJDRdpnoC+LzmXspQ8l9sSOnr3cR7/fnB4=; b=12cwDgV2xtbrfvUge
-	LlJ3ZSx8/mgBwjanytQXnJ6HINMvqYwZEV5T/32BKqi3K99XM/9zc3UqMoXTBbtw
-	Oeg/Ylzchlpb4Bj5ooV7de1TWP++rt3Gt4DRoeJWIjmhDMZ8lFWA5kIFTnu3u3TI
-	RVj/Cx5BXUDPnKh7ym2k4kg5sQ2fiLCcRSh66K0aDRWFawVr4NihaOFjDjCYVWjs
-	uo0gREeyQvMkokxyDQoBhgDtLDD3K5woiPhXLnegqSwRCMQ3lgjLjsyFJDVq2VZX
-	pT4P/vdqJJvMjTU3tGL0+bgWBudwcE/4Rr5s2EcV/pXNST9tp48157t4hMg6Nd1j
-	T8LAA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pinetinc.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796699216; d=pinetinc.com;
-	mf=PGh1Z29AcGluZXRpbmMuY29tPg==;
-	rt=PGxpbnV4LWlucHV0QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:EynOiZhYWdLuV1IszeMEp4KVtwpZD8C2zNuFIjIPxlZ62Y/
-	IiA3J/j6zpL0jhoBQrvg3S2WKtrO611vkJU/3AV2Tu3zUTTt0dyCaifuZ2mb23w9
-	wgTe1KCy4hYBnvipjpof20m81IzzYKZb5quZx9fCzHDhyPJQDji+O/zwDxsOakFu
-	bLghrDAGcDKQIk38LUJW68Bqd4HeTszAgG/ZOddaEBTpLAvsJcmXW8gi4a7OIDgi
-	b9uyaaTio9VU21nKAOeleC+U26cy3Ofad8ti12lPtEEv5u5SPPPT4buA2a5TPS2o
-	0qcBXR4oP6DlzXdYC3uOSo1ln3AevTz25lBwCjA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:wlmfDB5ERDgKLQuiH3lXoF5NPhaJQIWoOvdpdC5SFRo=:CnAXI92oxZMW8+ds1WiA97jkmO6NbpXQDTTkTcKgMx0=;
-X-ME-Sender: <xms:UHQXa80WNkHmd1wiAImB_vXYv1BC2qO9r-ZHAxJ5GD0g2t1GCZOLXQ>
-    <xme:UHQXa3xRL7ZB829I-T8s6QMF7-NmjDu2D3n0uy1lvdif10jJDe4GR1ZRMxxGX7JiX
-    RqV3-1ozii_bhr86rU4vuojYHLNvyHFa0dN8w5X9GOa64Jh2R2J>
-X-ME-Received: <xmr:UHQXazHuXwPjYgXShD0tR3MTizOsQcsnEXnGnIlr6sE9pgbmt6RFiUfg1wEYJ-_A7ILojPedvm9zW7tP1JiCwxhUiqdmlurbtFuWxginiaUrXnIkTHfMBlEa2EDTDNHvQ1xY-wi9KL7hdkqU>
-X-ME-Proxy-Cause: dmFkZTGhLqDLJ2TcvnG1KGpD5k+vYU/zErw4F73XGkuNznC+JFddelnFC4oQLT9oBTz5aI
-    WLUUmuTSmvptWMQGUNG+UH125+JFRx+piWzltzvFiZPkgOryz88bjdtdnKz/RpFLkx+elq
-    CQL/GER+nH7FjLcxi99W/uTDNFJ+accsdZRPH1qFhKbxZw7v9wy3yI922fgz5gmsC9fCPa
-    9OIytEjjy9DFLvOLSsXkt1E+J55MOiPyEtCZqoC06Uc5Jx/zeNm1zXxWG+bNFBfobg3o5P
-    HQ+iYxDkp8NMEK2g5lMGrzLjdksyZdPDFO1ww6nO+sFDli1DK6LsFC6hA0QVSo6GFCalTM
-    +vv/onzYImTIIcxXxxC/Qg24YzHfeWg5GBqfrx9QGKJdYxngrIJUGr/G3aDc4pfhOaBE+E
-    7LQMpZ/N3DW7oC4pW3MJmMSqOTORmIzvLief0SneBKqcoOaB/PvmxthmK/K8m1jKecuFhG
-    KQCV5qHM1DezpDSVMzo3dBEhQLHWU2vrTDyI2diInRH7mDfC2fAWczi+s9LWAa4zrKZQwF
-    iR+MUE/DrBsQUD/iguujFuCrBEdjl5ggE1Iyumup4Uu5y+xc42h0ZB0RKNuTlr6Ib9mMl0
-    CFDgZuiSt4PUnl4Zgto5mt00cz0BLjxGqYh6LXBmQoMqBMXGGXeYjrtF1xVg
-X-ME-Proxy: <xmx:UHQXa6bQUQVpohwYZupv6wk8Wa26VvwkLnlBpTD-HXU_A05ilLow3Q>
-    <xmx:UHQXa1BWLYa-Fg19HN-OLgTBrV62dcznRij-1uRBTuLh7BXE7uN9gQ>
-    <xmx:UHQXaymbAl2FUR9cRje-tdDqKpT_kXCMjVCcIurq5L9uGMGVLASZ-w>
-    <xmx:UHQXa2yk2xzkZrM9QNTocwuyg8C0k8vabMtZaYQ-6-x-CReAFBUfbg>
-    <xmx:UHQXa0qK3FZCcNlYRpkmlfgYErZFyD4l5V7ZWzq6PsqD6wLnTH_Y8hpC>
-Feedback-ID: i21984386:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 22:06:56 -0500 (EST)
-From: Hugo Pinet <hugo@pinetinc.com>
-To: spita90@gmail.com
-Cc: bentiss@kernel.org,
-	dmitry.torokhov@gmail.com,
-	jikos@kernel.org,
-	lains@riseup.net,
-	linux-input@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] HID: logitech-hidpp: fix G920 force feedback init timing out
-Date: Mon,  7 Dec 2026 22:06:50 -0500
-Message-ID: <20261208030650.16645-1-hugo@pinetinc.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130141337.14283-1-spita90@gmail.com>
-References: <20261130141337.14283-1-spita90@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=VvBWHADt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796701638;
+	b=bu8d5VMH7mGSenmmj3rWDI10b2giyDBEQvrKFSKPaPIR6L+GQdOUOYg7v+eN82BDEetM
+	 gPXU4GPjGqaA3zO5iYVCWhcLGjQeAKTZVQEUc4DcPpZc/I+CVsbhcDp4SsIS5O8mwoy84
+	 Uchq0zg2FF7q/G9l6EPYGnLOLT6xF65Jt0yEqKyr28sYi/Vdc/c8JQjxuIrs/Z4qeo/l5
+	 K01RK+vX2RIEqbUgTl7rBwoq/ls3JZJKy8w6pgmQv3uF8j1Y9C2QAsYkEDrvy6W5y7dHc
+	 bQZBvQlAF+Yzo7BlU0NqV+obIBg7h29OxeE4pjRB5OVxRjL1qpgeERyhECGIAD/49jQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796701638;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=IOxIR9LAih2PjDuE/Ls183nUoIuD5v/AKqFm0u6vY1g=;
+	b=HMZnHI8YLelNlHODwLbromvpu5AZm5oj2BtU6U/f+PUr+dabcFRkDJ74MdvGQnCdGiNj
+	 8fErj/QcELSLjdN3p4mYanRCrSvNgDyqAUWJNvG/yT9UjAinR0XM2CkTHPaSxLpWUUFkM
+	 CDwevMSp2rYYB4IVDF7vMgETSfJF0Ej4RTEqq+7Rws87WsfJfYiD080Y/IirT2TTVW7PQ
+	 skZTftN2RLVJdvVI90bZeYspm5ppze9pF1GoAJ3ai8ApXTt4qjYh6tRn6inK+WZBdja67
+	 3m83bW6XGo+9DmNuz6TnvaRF2UlnVy6WOcxVxJbyw4dHjm0kLBbb563QcAvfvRpBlVA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C7E541F00A13;
+	Tue,  8 Dec 2026 03:47:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1796701638; bh=IOxIR9LAih2PjDuE/Ls183nUoIuD5v/AKqFm0u6vY1g=;
+	h=From:Date:Subject:To:Cc;
+	b=VvBWHADtYa+RuvRlHYkdpmPNNKfhkaOTt3ybN7hgKq97OdwRAz0az0vsnDT3C3E7W
+	 JuFB5dXZU+Gi6iHPMQtTvy9OOy+kaPBBZmupTn7rl/A/pepj8O8+TNl/2Ec2YLYZM2
+	 aQewrQ+I9xe6/XZhMiuHMoo799TlBna4JUDzUhME=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 53F1A510FD;
+	Tue,  8 Dec 2026 03:47:15 +0000 (UTC)
+From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Date: Tue, 08 Dec 2026 11:47:03 +0800
+Subject: [PATCH v3] Input: atkbd - skip deactivate for all HONOR laptops
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -129,20 +77,103 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-honor-v3-1-a98dd1ba78e9@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ7CIBAFf8XsWUyBUIkn/8N4KLC1awwYaElN0
+ 38X6sUYj5O8mbdAwkiY4LRbIGKmRMEXkPsd2KHzN2TkCoNoRMtFc2RD8CEy1I5L2fKmVRLK9hm
+ xp3nrXK4fTpO5ox2rXBcDpTHE13aUed39NjNnnBm0SkmJDpU7P8hP88FhhtrM4q8limV7o63V2
+ mjsvq11Xd8DGk+q4gAAAA==
+X-Change-ID: 20261207-honor-e8d133610653
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>
+Cc: linux-input@vger.kernel.org, Rey Sky <2649730335git@gmail.com>, 
+ stable@kernel.org, Cryolitia PukNgae <cryolitia.pukngae@linux.dev>, 
+ zhanjun@uniontech.com, Mingcong Bai <jeffbai@aosc.io>, 
+ Kexy Biscuit <kexybiscuit@aosc.io>, kernel@uniontech.com, 
+ Donglin Lyu <donglin_lyu@outlook.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796701634; l=2469;
+ i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
+ bh=flTFCV782KFkUBQeeJsaUsGqxD1uiEk0e0CRDLUjiSc=;
+ b=2sfMJQRQnFaGVLdZjnV4xGDXN9vKgHV5eVZfAqmiT2/NfeyYOfTUo1Jh5QBkwtjDRGvfgPvg8
+ TIKsqZFlI+FBq3KVaGllBn2Gb4z1+FFdwlldT+68s5rOi7Ieddse9k2
+X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
+ pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
+X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
+ with auth_id=712
 
-On Mon, 30 Nov 2026 15:13:06 +0100, Andrea Spitaleri wrote:
-> Since commit 544315e40172 ("HID: logitech-hidpp: move FF initialization
-> to .input_configured()"), the force feedback of the G920 (and of the
-> G923 for Xbox, which shares its class) no longer initializes:
+Several HONOR laptops require the atkbd_deactivate_fixup quirk for
+their internal keyboards to work. In addition to the already quirked
+BCC-N, FMB-P and ZQC-P models, the same issue has now been reported
+on the XWC-P (HONOR MagicBook Pro 16 2026).
 
-Same here with a G923 for Xbox (046d:c26e) on 7.3.7 (Arch Linux). With
-the stock module, the probe stalls for about 16 seconds and ends with:
+So far, no HONOR laptop has been found that does not require this
+quirk. Since deactivating the keyboard during probe is not strictly
+necessary, replace the model-specific HONOR entries with a single
+vendor-wide quirk instead of adding individual models as they are
+reported.
 
-  logitech-hidpp-device 0003:046D:C26E.0009: Unable to initialize force feedback support, errno -110
+Fixes: 9cf6e24c9fbf17e52de9fff07f12be7565ea6d61 ("Input: atkbd - do not skip atkbd_deactivate() when skipping ATKBD_CMD_GETID")
+Tested-by: Rey Sky <2649730335git@gmail.com> # XWC-P
+Cc: stable@kernel.org
+Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+---
+Cc: zhanjun@uniontech.com
+Cc: Mingcong Bai <jeffbai@aosc.io>
+Cc: Kexy Biscuit <kexybiscuit@aosc.io>
+Cc: kernel@uniontech.com
+Cc: Donglin Lyu <donglin_lyu@outlook.com>
+---
+Changes in v3:
+- Skip deactivate for all HONOR laptops instead of adding new one
+- Link to v2: https://patch.msgid.link/20261207-honor-v2-1-cfb8cc88b8ea@linux.dev
 
-With this patch applied on top of 7.3.7, the wheel probes in about
-150 ms, logs "Force feedback support loaded (firmware release 1)", and
-force feedback works again (checked with fftest).
+Changes in v2:
+- oversight
+- Link to v1: https://patch.msgid.link/20261207-honor-v1-1-bec5533ede5d@linux.dev
 
-Tested-by: Hugo Pinet <hugo@pinetinc.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Hans de Goede <hansg@kernel.org>
+Cc: linux-input@vger.kernel.org
+---
+ drivers/input/keyboard/atkbd.c | 16 ----------------
+ 1 file changed, 16 deletions(-)
+
+diff --git a/drivers/input/keyboard/atkbd.c b/drivers/input/keyboard/atkbd.c
+index 019cfa8553f9..87ba5f79ff6e 100644
+--- a/drivers/input/keyboard/atkbd.c
++++ b/drivers/input/keyboard/atkbd.c
+@@ -1908,22 +1908,6 @@ static const struct dmi_system_id atkbd_dmi_quirk_table[] __initconst = {
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
+-			DMI_MATCH(DMI_PRODUCT_NAME, "BCC-N"),
+-		},
+-		.callback = atkbd_deactivate_fixup,
+-	},
+-	{
+-		.matches = {
+-			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
+-			DMI_MATCH(DMI_PRODUCT_NAME, "FMB-P"),
+-		},
+-		.callback = atkbd_deactivate_fixup,
+-	},
+-	{
+-		/* HONOR MagicBook Pro 14 2026 */
+-		.matches = {
+-			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
+-			DMI_MATCH(DMI_PRODUCT_NAME, "ZQC-P"),
+ 		},
+ 		.callback = atkbd_deactivate_fixup,
+ 	},
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261207-honor-e8d133610653
+
+Best regards,
+--  
+Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+
+

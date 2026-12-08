@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796713419;
-	b=cHu+ifZc+EWQ54eYHVb3mlCAkJw/pYJtFfjwaFYV5YWDs00Ic+dBmT3QLNDFOlAH0net
-	 UCitODOUIT+6g/Wbs1irMsBhHCdk/Q865koOCn4AzNc0n1/sidV0AtRB8DIIJOz96JXIb
-	 WXbdjtZza35zyofGVd3LdvL+eGNjTecEsdRMl1RvwtIw25aFP13OQbDZLOUDv0dWwXQ5w
-	 6CmwCWihYbPkl06uydjCZehphsGyVEVeaD0a/cIiFrmgCHkIfa+Fhf41JLoZj/jGNYN5H
-	 M/Rj9iIVMOjrYSokEonc2hXa6iLpLGLywsZXIW7a8ETS9G5mE0FQqdyjdRlWblN5f+A==
+	t=1796714659;
+	b=m+/N2N1xPBqzMN5FXEoJl96NTH+D1On5RToZKgroq52HXW9/1fkpMcxZokC4ZIt8EoaU
+	 4UPQBQAzGui0TcVstVORLPbrx4k3FZ8QzGyAGXZACMGUrNk0K+HbO4hiuEWGr5ajsWjzf
+	 gbFcwJk07zvSBhcHnTrwoQFGhaVxefLqfog5s3WGZq1SFsREzQwoRceOTRIvMxxouUgRR
+	 9uBEMxrzwvPz4p24xhlVDSY4WdAGDHDwTLZIWKW3/dvCSxPa9orBkkInPmSumV12L/Gr1
+	 pCasRCL8lqyK/OEatxQyS1gd469QtzAhW+gmiobmNb96bonkbjyrPBRhMTSLZ6RdcAQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796714659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=huKJAnKu0pj33iFAs3hnYKK+zyIK7g/F+exZReIj4ew=;
-	b=JZUA/UR/RLi/GY56V30YH+yoBASIyyMF5PqqWNzRTxiiUiFqtu0QD8iPy7RZBDsqQBzz
-	 lma8klQf5alLfUt3sWt9SpigcguzmnwXhaCR2ha+PE+zxY4rhK+006eunlP20tE42hAD3
-	 mff8ZFaMbWpHo4xX2bzq7Z0L7z2rJ93ZbvaY7k/BFVOuUuyPBBy6baQaGfsP4I6dKC3mp
-	 Q3ln2oeulDS8EWiUCjjiBNMhCaVVzjnP9iosDwuz7r18Rjz0o7GLQl8FwOkQSSlsov3T+
-	 ZB61JvpHV+3kUQ+aA5WlC9awUYGYsnGvAc3TrA5s18S8KtNUEX68ngaBtt+MkQecpEg==
+	bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+	b=afT9aL9xztfzqzMZVuqcVH7x6LHiSsNf3z4p6nO6vLGspoySDQCsx6pnRwP9fTmQgzfJ
+	 jDxem7zcFurBnQur+j1R70ubv6BZq0q+kIBUKsF4v5SCJJJ3iHAU5il8DlZhvi1Fi/+HA
+	 v7xH0D/23MxowVsbI6j6nocaJUqIis26HfIVyaAndWUAdukqrK+YrV0h3fZYP/htZjXrQ
+	 LR2ao5dnAjvWhLMcO63fvWm1yFE1nFrZ8xGY5qcAaJ+Vp96Idgrk2ctY7NI3AC9EEfucR
+	 iuXxpNu5pgusJOJ40uN3Ov6ANLRhMl501xN7UPvj65leAYaM/CfiUSmZaye1hPO7nOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbefjB+S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.52
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFpsmkos;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E05606A32D
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 07:03:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E05606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA8A606A31D
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 07:24:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA8A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbefjB+S
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so2345289241.3
-        for <linux-input@vger.kernel.org>; Mon, 07 Dec 2026 23:03:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796713418; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFpsmkos
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d26094beso33622047b3.1
+        for <linux-input@vger.kernel.org>; Mon, 07 Dec 2026 23:24:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796714658; cv=none;
         d=google.com; s=arc-20260327;
-        b=iukCmtBAGYMQjhVKjDVbOH5vKT9KvewV2S6iw+o2KX7HBrRpIvm/QFveIaJZR8evWR
-         Rfz67L6OyGcLUKTRIZxnh3VnHHTHHyEa0S9O/8QBjhGF2m8OOdbWsiZ5VnqpjKW2FSRu
-         PQ7dJ5l07mw3Wiv2/MzjQo96Y0ZEe17JdTOhTZCHTOK2vzUsDxmJGt8fWQP9w1eYQG0e
-         lqQDLNES10HLgXBRo9nG5st6PO3hDp+TvhVDYMmApcS/tPPMOhFKrz62axzMbD3gZFya
-         Re3nvCylonZ/bg11AOl321WSAmc9LBwtCztLjPjMgn077HDV/EBppgoZLkZzmp4dlGL9
-         PZ0w==
+        b=asgR777U/ji3GKK0wEKbXEyvUp/DEJQucLvOFMQcw90hN+3MpocZ+u/mTR85yCRnmh
+         2kQvuvCCulpT54fgu850870SMqA7q2vzNFB9jhgbYuBqH7UDDzAWG/4mjVoLDANcCgMr
+         +Oi/LbVLraIUhUcaC51E70oWUli+r2TP+UoKw8PtGnaoQdyXLLfj2eRa5pxDzfmuFer7
+         oGv2CSG8Hddiz0amRrbMEgCRH9DcooHgtwrkyWQ1ZHmO6Y/vrYWjja8rYyenQ0rwomIg
+         prZ5LYmRv3zURifSjA0ycChRLhDN30f/csmArXvzvuLWj5TbXMej/VvpRguv5sdC47Kh
+         xgnQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=huKJAnKu0pj33iFAs3hnYKK+zyIK7g/F+exZReIj4ew=;
-        fh=SgAHlWyZ1vcGOUWzTN4pVQIDUqZviab3647k5HOTtk8=;
-        b=Sk0V3+NYDpLAte2eGidZ5h3UpcDdUlsiqiASkEIAHuleZ3x1qeD1enJM32BmUhmCr0
-         lyrosNOyryvaf9LMjUeK3XnnVz/MgC2gxVGJahjU1o2I/ZBH2KXCp8eL+AoB6Va9qvVW
-         p9PCS+7VhwVZzQo/OUCc8H2zY8Mr7i+lp3VFXLNHexlen1mtRnSNFDqzbs6q9G4omd5k
-         MQJJ/fKh6mIbrrDP4/tX7c20GKj0XWCy1u+lD3/xIkESHkwpTM5muRXG7+IseoKCaHJI
-         AaVoT6jIndbMYmqpHRpruiiEK9Ko0Qb0RTxuW6ZMl6oOyZohRh32+KpE44MM9Uid8E39
-         meTg==;
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        fh=j2SEztfvHk56LzUIofCwhiRYPwh10sXSe2hp8Ym1drY=;
+        b=bDBIYzPNZcELiaFKC945XiLfOnWl32Hq36vhbh+f6gdBGSWdOc2pgJenxo8oISvqVx
+         5K9FqlJjZsHUXNh7K8ng6pduRwBovSuyQGg8eHl819W/Ue/GJlBCAyBz3VBCiLYdwgI5
+         XX9fjOVlaLIKG9GtnhB1HJTEpUmPIG6405zdM16Xo7aI0aNvsbe2057n4O0p0P6hsv5f
+         NhZZgLqzBCfYGPtQXVdj0aLEYvqb4hcpNHC1KHNGvaspVVnmzrrmjtjDgtG7mDeUi6BD
+         WvtHXJT208WqS1oQMwjy1mUt3MWUpyel0wZU2n4Cdqsx2RqLbuFbFaiTvwvZ6r46suoI
+         krPQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796713418; x=1797318218; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796714658; x=1797319458; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=huKJAnKu0pj33iFAs3hnYKK+zyIK7g/F+exZReIj4ew=;
-        b=nbefjB+SbDOT1GAmfYL2m7oGMDrGdJGistV88WO1ImrTKFDxnMkt1nZKhPTIdyjZ0P
-         V312djjVarGUHXCZSvRG1CALPVCCMAZ8sbJ/2p8cu+LPxI6ewKiAnW+wMUcWQ4lrPOTp
-         UYFBwYVYLR1jq6A6yIyE+wZA8oxbAjd7jNC3kVQjjrtec8OZQPeyi+rUn6XVJOyLxDk+
-         DMjrhIaMO2yGVDecL3zvuko993n+VEAymGzRFkwtRAR+mOVins3bMZD+Cg/tjGeZcAcg
-         g0Gq4tnG118TJUMb7h4u+kmXqxv8JkYqP6FJ7KyJSgBZ4fvx3ugAqzg7IWxsMMJKI+dD
-         yKgw==
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        b=aFpsmkos2Q7t6QgLKIF7SfMMGO9kH1U42er6MLHRR1XAr1C0zB5iv3+zytE/TuIH4o
+         ntiuScZEQ0uppVsX/SnsukcQue6Wy5y+Z8xh2grLAbJa7KxAVP8vaag5eAm95izdV0qC
+         Zu9LcICUxKN8daE8hkuc4O5HYHz+io4e0daG9emSc+Xp/pm7y0STX9EWmW3rXzNn8G5J
+         gdcTgoNqkQW2KI46TdxEtXXJQLz+xwR62c61YPw68LGtH3B9lHYAO13VduOt1LSHQyY0
+         QHqSOhoUMBzj6iWX+Qy/zQRmVQS7qOvHoNzl1eZ16EqJ9B7Yv6bZ6AP2X6qu76r1meYS
+         ArFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796713418; x=1797318218;
+        d=1e100.net; s=20260707; t=1796714658; x=1797319458;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=huKJAnKu0pj33iFAs3hnYKK+zyIK7g/F+exZReIj4ew=;
-        b=2MCsbsS2EPwO4Q7UJlwDjXY0M4ltidDFvSx+olvaNvevRlxvwDI8I5NQCVyvcScOqS
-         idiMxbNJ5ttAysxq8OfQxbiNUHXAmyWaCQraib/S2Hox8b1Ntz3xkyg+QSYRlPdCMSYg
-         TmPjg9n1rR00lSfJjOczYci3vaF5+1abQ66QR9yxrroF3WTiCz9rajeB117dn0Z4Ks7c
-         DPklxLTEmA79f2n+jiK/dvSi8hpY0Ho8muNymyE5mDzuB4LjWZIKfpf3QitCgnrGaVd/
-         e1VDotA7a6SYacKdWt5y9kyjL16xgp2LfAIqy5IR/RMvaOEPE55q29RlJD8r8PCqrZ3Z
-         cScQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9XULeQqJeosygnwPWPO7Ni24q4vPvGGGs2KHyZX+JnzsznWVXrB0FSDq4Usqaowhn344dsAvT7iUjBw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjXGg1HsmZkm/wbXRLUNso8w526UHN7WSIKy8+XVn2T7thcMcQ
-	JJt6WKUuW58ql49kZULNYJ2XHSNt7Rl152xeEwWyz0Kt12bYb3VzprzZK75lh7y3wYGZ6BXfJwy
-	QmdxnnYQE/5OWscwqHbWMNAEGyo0R/D0=
-X-Gm-Gg: AZFdTZfgOCovj19kFvcSr6O8wzlrVL57tBHaE6EbndsVrSKY+64BA5qpWq5dL5potFL
-	bxFkVE9JHDYom/LfQLuXk/0HzspXYKZiw4HfOuU+TVJbVh/PbRacMGJT9Yl+Lqq8b0dgZ6RXNu0
-	nX8eW+gwKuNKI3RZknSJMnUCiLMtboU/89/kJFXLDEwaAuULFcZEMkeUBoOp3otfIFcIzToF5ue
-	CdZJLo1L3aSc5ENgH+6oW2DyNUqFGPliX5nX6xOZlsOydRD3JIxF4c4Hf4bJ0G0TmcsMy8xEbC7
-	CfUaxsICny32Fsk6vCSD2Jt3O93MEpM8PGbTLp6ySxAT8bVuozr65sIg0rNzLciyZbSZvKBXDgg
-	md0Q4gBHmkEwehkRremcP7/GpB7yTOZjbmBRv6NxLlRErjRsHrKObcgJL32YY7oS6yFuCKzBuRE
-	J78WH2C99g90D3HrNIfR5d2aKKALqb7p/wY4e1KbWX3uj7yZL3JiyFruZ2cQ96l+oGm7IKrstXW
-	XqUh7aCrHkz8u8CkTbtuehVEBnQ7Ng=
-X-Received: by 2002:a05:6102:54a4:b0:7db:385e:c68 with SMTP id
- ada2fe7eead31-7db385e1d2cmr822749137.14.1796713417681; Mon, 07 Dec 2026
- 23:03:37 -0800 (PST)
+        bh=C9SFMCOTvMYWipTupxeFW1SQoG9mSFaHSMKZJJ949Q4=;
+        b=yAdiwU+v7XZeOwHlyIieQOpVRjPbOR9wU7ls8JfeNFtlpR3KtzKNIb4Z7BJyyypQWB
+         LUfGURauwy1RQM9GF7ijoShgk7koqPxjcgZxQO/D3sPD6cQ9zAVAQ2PFgLndEffFBttU
+         mEIYzLVTEqnVlygIVkY1poQ80+6T/6ZJnrlbRJC2p6TbbxJfjr597p4nL3P1X7LduRUw
+         xwv4MBvxSHgbQdA++C7K8HiuRzERTKjJmryp9IlKWm1jw2NDGHsl8m3VEn0pcuganeEL
+         datvnZACaSwy2Q/8GSv3CSLnNXr25dag0yhItWUYXWCjFC7uWgZiQ0dcD6rrz7O6gYYA
+         nagA==
+X-Forwarded-Encrypted: i=1; AL+hErG5KaqvabcAe6+vFzeRJS/hnxl9Fvjc9uRNf3SCYUtEnmu76fvHTEQSXHdB3u5+T1nZGb+txnapuze+/g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpMLkpy8BJ5Ft6HHV8i1nuzfvp2quGcLLxhZzket7IUdTkHNxA
+	afcSkuNjPj/SRGSf68IcKrk3KBtxVeBUAhkft2zMso2DlglK8joi1SC1vakjlFwEjqBBB4KFux+
+	Yuxu/6Cmak1ps282j8mFrBS+mrZcn+JM=
+X-Gm-Gg: AZFdTZeUuXv+aUSqiWYs3Sqz+tYLon9ZzyPRrvi5e6mIFmZ20zHeW3F6kJ7Ygyi4qrV
+	JGT0TwB1IDeyfh/MtpkQw81dzEeoAUieKKrXnlYRCRWEqugGzOl7oQNEH78XvOiN038pTIHQVfb
+	D4KWxfdi69I5rOMlRNB8LWqfDI5sdbEz4/7ozB50ZrD30s59NKm7HaERquaWavoC1yqGf6KYE8p
+	5/YGbzNiOWJb8ngktTpU2PtOKO5vpn3wUsEjfQ1Kd6bmLjrQQU4FAPDVD/XQzzPxdKedKAtuQN6
+	Sf64M6b1sRyNc61EB2FDdaqqooXU7h48H2TSMxoaRsgqM+7a7GCsrskxfIb6LfVssjk8P6ksWpD
+	AzQNLORcQ/e2cW714OVwVsgpRlkJdLjleCKHPJqU35p0CLfV6UhfLP3HoVp8jkLWUHJBBasovVy
+	CAoQT5KX8SAUn/6txht/Y9o4vUpH16T7Bka+wAqnxSUgwmDMw=
+X-Received: by 2002:a05:690c:79c:b0:8b4:e2dc:3f18 with SMTP id
+ 00721157ae682-8b659db80c2mr67438557b3.3.1796714658190; Mon, 07 Dec 2026
+ 23:24:18 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -106,106 +105,67 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <2026120809-stubble-disloyal-f8c7@gregkh> <CADvTj4odCeG-yxyxJahkLQ6wR0BjjE8RaZF8We1XuwHTRopOUw@mail.gmail.com>
- <2026120814-veggie-reactor-9c49@gregkh>
-In-Reply-To: <2026120814-veggie-reactor-9c49@gregkh>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 8 Dec 2026 00:03:26 -0700
-X-Gm-Features: Aa3M54oUYgZuaYtmj9qcZXZtHJA4XHDmDNx8eNd_8LyK-IfozMxlaP01DjuNB3E
-Message-ID: <CADvTj4ohVR6ZLnJobKhv8uCP7b18o2oPVN+RF5FveaDG=4veqg@mail.gmail.com>
-Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, David Heidelberg <david@ixit.cz>, 
-	Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, linux-bluetooth@vger.kernel.org, 
-	linux-input@vger.kernel.org, linux-ppp@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-serial@vger.kernel.org, 
-	oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com> <20261207-haven-arrive-8f07b1223590@spud>
+In-Reply-To: <20261207-haven-arrive-8f07b1223590@spud>
+From: Michael Reeves <michael.reeves077@gmail.com>
+Date: Tue, 8 Dec 2026 18:24:07 +1100
+X-Gm-Features: Aa3M54rR0n5lgsnfDyARISqrTQN3UdKFnIgfo7JCxX3TwBw6WLy0WJdeoLNV5Jg
+Message-ID: <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties schema
+To: Conor Dooley <conor@kernel.org>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 7, 2026 at 11:43=E2=80=AFPM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> On Mon, Dec 07, 2026 at 11:30:35PM -0700, James Hilliard wrote:
-> > On Mon, Dec 7, 2026 at 11:13=E2=80=AFPM Greg Kroah-Hartman
-> > <gregkh@linuxfoundation.org> wrote:
-> > >
-> > > On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
-> > > > Hi,
-> > > >
-> > > > ttys have no way of being told that a single read or write shouldn'=
-t
-> > > > block. IOCB_NOWAIT is never looked at, and the files don't set
-> > > > FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO =
-to
-> > > > io-wq or issues it inline once poll says the tty is ready, where it=
- can
-> > > > then sleep in io_uring_enter().
-> > > >
-> > > > Patches 1-2 are prep. The line discipline read and write ops get th=
-e
-> > > > kiocb rather than the file, and the read op becomes an iov_iter bas=
-ed
-> > > > one, which gets rid of the 64 byte bounce loop and the cookie
-> > > > continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hd=
-lc
-> > > > and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
-> > > > FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() fro=
-m
-> > > > failing a nowait write with -EINTR because io_uring task work is
-> > > > pending, and patch 6 adds a selftest for the io_uring case.
-> > > >
-> > > > One behavior change to note from patch 2: with VMIN above 64, a
-> > > > non-canonical read no longer returns after the first 64 bytes.
-> > >
-> > > So the goal here is to use io_uring for tty connections?  While that =
-is
-> > > cool, who actually needs this?  Are people doing lots of tty connecti=
-ons
-> > > that they care about the overhead of a normal read/write?
-> >
-> > We run systems with configurations such as 3 uarts running at 12M baud.
-> >
-> > Would this help with that sort of use case?
->
-> Are you seeing latencies or problems running at that rate today?  That
-> doesn't seem very "high speed" compared to storage i/o rates these days.
+Hi Conor,
 
-I'm not sure about latency since our use case is not particularly latency
-sensitive in general, however we have seen a lot of issues with RX buffer
-overruns that are non-trivial to handle due to the relatively high RX rates=
-.
+On Tue, Dec 8, 2026 at 6:32=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+e:
+> What does "non-localised" mean? That whatever the device reports is
+> accurate, and the populating this means the device does not report
+> accurately?
 
-We're trying to move to DMA driven RX but I haven't come up with a
-reliable way to do that since the DMA engine on our SoC appears to
-require dynamic descriptor resizing to handle more than 1 UART at
-12M baud.
+No, the device here does not report anything at all. This property is
+filled by the bootloader.
 
-This is tricky since our sunxi h616's dmaengine can stall with DMA
-descriptors above size 1 if say there's only 1 byte received over uart
-before a response is expected. The issue is that the dmaengine's speed
-limits are tied more with descriptor count than bytes being transferred
-so we need to dynamically scale the descriptor size up when the FIFO's
-have a substantial backlog. I've prototyped something along these lines
-but have not managed to make it fully reliable.
+0 is the default value to mean that the HID device has no specific
+localization ("Not Supported" in the spec [1]), i.e. that the specific
+localization is either unknown or irrelevant.
 
-Not to mention it's way too easy to run into interrupt storms as well so
-a hybrid irq poll strategy also seems to be needed to deal with that.
+In the specific case of Apple hardware, it means that the bootloader
+hasn't been able to determine the localization of the specified
+device, or that the device is not localized.
 
-I'm not sure if this is the best way of handling this but I've essentially
-tried using FIFO threshold triggered interrupts to dynamically resize
-dma descriptors, this kind of works but the logic is super complicated.
+> I dunno enough about USB HID to know why this is needed, but it is odd
+> to me that something like this has only become required now.
 
-I did find a ton of UART bugs in the process of trying to make this work
-reliably so I've been sending in patches fixing those initially.
+This isn't for USB HID (which can report it at runtime). It is just
+the HID country code according to the USB mapping table [1], which non
+USB HID transports (here Apple DockChannel) use but can't necessarily
+query from the hardware.
 
->
-> thanks,
->
-> greg k-h
+It is needed now, because for Apple DockChannel HID devices, there's
+no way to find out the localization at runtime, and it must be filled
+in the DT by the bootloader (which Apple does for macOS, too).
+
+It's unprefixed in a common hid.yaml schema per Rob and Krzysztof's
+feedback on earlier versions. [2] [3] (in [3], Rob is referring to
+[4]).
+
+[1] Section 6.2.1 of
+https://www.usb.org/sites/default/files/documents/hid1_11.pdf
+[2] https://lore.kernel.org/all/3b5ac166-17aa-4418-bdb8-c7b9de22b991@kernel=
+.org/
+[3] https://lore.kernel.org/all/20261006160049.GA2406717-robh@kernel.org/
+[4] https://lore.kernel.org/all/20260925121638.9F4B51F000FF@smtp.kernel.org=
+/
+
+Thanks,
+Michael

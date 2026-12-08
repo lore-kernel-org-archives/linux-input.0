@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761588;
-	b=wPAVmKD/zA9WzYFsTVWTuL+DBDCkWWxO5PHuCATsj2pgFomtXhIipl8BIt8z25yMOuxs
-	 EHd84FMWJAz6/zCdNZJtjlGA9dR2nEGlW0Rp+oNWqnA1wDXbdU+cuPqkEWggo1L/S7/i4
-	 0HnEyNbNOll10GP6xuHLkSdLxOLl8OYI/afF71J5QDbqNOlhizkeIQzKqLNkMMvfvTliH
-	 0bB6P7Mi3hpMG5SfR6Vnp1ev414vBalWnYBrO9Zo15OSrzX4bg1NT1/EsWHO8N9JyD015
-	 F+pa6y+tRBWcY8CTaPesRNw23ICjrGOBJoiGOxfVceXVyKkyBFoVRrr2tjwrHen+5rA==
+	t=1796761709;
+	b=Y4MX8UEQXRqMpCT9MzJ6HpulEnL5ZKZEw2ryq1dDZWgMrG46V/GYbYsjjZhd2bYy6bAk
+	 9+0IyfuUmk4cY1tLP16EVo7Lc0TAxqB9jAskfmTmIC6aPtEc36d0zIC12UmMnzqrSeL/V
+	 FwIXeUnBUr9fXpiMtWRPJ3W8MzsxqK3OurHyxTNFxWLIdEUHgRjYTEB77ypYt0XXltgH1
+	 fI6wmfs9G/o/lIA17309bx+sk+J3C1i9fTiqoDRgJNXl0pKy6SUzBWRgGyOknQngMS7pM
+	 81U/g3G3iC45bdfIEsChhPeDQ+skCzXMYVI+ZDHwUiAcNharoB49gz67bhEzFxX2KjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761709;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zHKvI2DpIZFHm64hiVdQogxCuMWsb4yEmZiVhwjXtcg=;
-	b=KOATslQvo8zKndvPwErjtua3348NFSLIb09si8DsUtz2z9qx0WYelxnpPBkdPk7KVT6J
-	 lIdfLOgTKbWnM2QKJmFROlsGQe/vbTUGxeYYw3D1HdjK718abPAvfzggcW4pVH/L1pS7w
-	 pKCbFp8t5pEHUMk8nxeutvs3oz+BZlU6wgba7Sbv9a0uJybLRZ28kmOqGPRMGvXF6GNpd
-	 5HUd8/6NQ+WN1J3d5Ei/Vs9DMsMdczPQa3EmgKEDGKYHLMSlvpIIi8SatWyeMfBorIlvo
-	 uMAH1ly33VD/cgYuiFl4vEgw9Fu4CHW+4BNLnjggPd5myQlLfMBYcizibJyXulrPQ3Q==
+	bh=xgxl88Jtz8knEl88KMFZuBKgYvmMnJBjXOjmoA5Kq30=;
+	b=2wceKweTu8B/tkVHsK8HhAdg8LibXHAr0sK/fTgyKn5CMGcQ4DocDWjNn2dkjupm6BVZ
+	 Dk6YmtPS4+K7J4TQRbF1ONOK+Wz3zx7we6aUxon3TXewcreHjVm5ePzzUKPtSdlYQ3G5B
+	 UjnRqNsyQ89cubrTAngCYWyO14vxYpjH8wllssqoK1V/Atl9B68u0KWY4lFv/EjkGr1Ra
+	 QpKAG2KVrV+GexVk/GnnuTX+RvzOVb4d7lOH5S8TQOsSwGDiSZMAo7egPThbJ6IW3hd9A
+	 KqG4Hzigf1SQWif3oPpNEpQ/9mrKElY9y2EcXicknpJfuoPtfv3EdISoK5VNS0Te8rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy8MYebd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OabQ7BVf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4BA606A32D;
-	Tue,  8 Dec 2026 20:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05588606A31D;
+	Tue,  8 Dec 2026 20:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy8MYebd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A5A1F00A06;
-	Tue,  8 Dec 2026 20:26:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OabQ7BVf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAED1F0092B;
+	Tue,  8 Dec 2026 20:28:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761588;
-	bh=zHKvI2DpIZFHm64hiVdQogxCuMWsb4yEmZiVhwjXtcg=;
+	s=k20260515; t=1796761708;
+	bh=xgxl88Jtz8knEl88KMFZuBKgYvmMnJBjXOjmoA5Kq30=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xy8MYebd58qAqMkY5bTShDbhlYiSL63W4hi3sWI2MCMC6+nbbQrZ+YXK1K6iLXPrT
-	 W6EdqLw7n4ehGZZyAi8FoYVgbP6w7Tw3Yc24ShBt1+H3FrM3jPqtQpNPs0nqBv1cp2
-	 XPYoUtMFa5UJRKkgE4ZsBQH/8FRPWSy6YXIlPydHQI39h4jM1RtQZEM2CgyK5MCWRD
-	 ktfhr9XHSPb3Vn1+Sf70/zF0pHjWhnHN/SGyKrtlHwp9gZy/ONyt26YTM+NmvtRFxq
-	 cD0fG3384j+6AskxOK3ZUdb1kVkyOrCgKAPAJdHFUWBhVB2/+4O53uuHxVz240xFRU
-	 TYrk0mAIN+f9w==
-Date: Tue, 8 Dec 2026 20:26:23 +0000
+	b=OabQ7BVfrtaXZTiICtpa7gdUUvtUL4uNIS0NSImXlGAKUQoiZb8d6opIwmuHaAAmW
+	 CPgPLb3CKbmInro74GGtzmxRg/Op0gD8mRQLJM0QIbldWTIhboGfUfdijtx2hkFPtf
+	 N2cppCKaur0kxhnVh94GHHDrIItzaGqB+L0yZQear/b47EcXftz3TcvfzxUD419vRK
+	 xsd36s8iwVzokhZFLBFRXKcSQqAsCcLjlRpSFe+uQV2kNCmX46YDJWJKqII43bZato
+	 OtUq7WCUMPbfCED2mvc/FWWJStiuPWCE4xmyEV1d///HeTrVt25EC81rcDJtw9Cvfr
+	 69V/XHpDyePRA==
+Date: Tue, 8 Dec 2026 20:28:23 +0000
 From: Conor Dooley <conor@kernel.org>
 To: Michael Reeves <michael.reeves077@gmail.com>
 Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
@@ -52,13 +52,13 @@ Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
 	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org, linux-input@vger.kernel.org
-Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties
- schema
-Message-ID: <20261208-snarl-unexposed-f932930fd875@spud>
+Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID
+ transport
+Message-ID: <20261208-endorse-bazooka-046a83f79a0b@spud>
 References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
- <20261207-haven-arrive-8f07b1223590@spud>
- <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
+ <20261207-untrimmed-justice-525cc8fe8bed@spud>
+ <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,92 +69,67 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="BVsVK2eHraS7k4wU"
+	protocol="application/pgp-signature"; boundary="A/tCulgK5j80ZAq0"
 Content-Disposition: inline
-In-Reply-To: <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+In-Reply-To: <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
 
---BVsVK2eHraS7k4wU
+--A/tCulgK5j80ZAq0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 06:24:07PM +1100, Michael Reeves wrote:
+On Tue, Dec 08, 2026 at 06:40:45PM +1100, Michael Reeves wrote:
 > Hi Conor,
 >=20
-
-Please try to cull less context in the future.
-
-> On Tue, Dec 8, 2026 at 6:32=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
+> On Tue, Dec 8, 2026 at 6:35=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
 ote:
-> > What does "non-localised" mean? That whatever the device reports is
-> > accurate, and the populating this means the device does not report
-> > accurately?
+> > I'm curious here, where is the actual variance seen here?
+> > e.g. what causes a, for example, t8122-dockchannel-hid to see both trac=
+kpads
+> > with STM and without? Different SKUs of the laptop?
 >=20
-> No, the device here does not report anything at all. This property is
-> filled by the bootloader.
-
-Well yeah, I wouldn't expect the property to be needed if the device did
-report it. My question was about if other devices didn't require this
-because they did report it.
-
-> 0 is the default value to mean that the HID device has no specific
-> localization ("Not Supported" in the spec [1]), i.e. that the specific
-> localization is either unknown or irrelevant.
+> Yes, it depends on the laptop model/SKU. Specifically, whether the SKU
+> has a haptic touch trackpad (exposes STM and found in MacBook Air,
+> MacBook Pro) or traditional trackpad (does not expose STM and found in
+> MacBook Neo).
 >=20
-> In the specific case of Apple hardware, it means that the bootloader
-> hasn't been able to determine the localization of the specified
-> device, or that the device is not localized.
-
-The thing with defaults is that it means that any device without the
-property has the default behaviour, which you're prescribing to be
-that there is no localisation or that the localisation cannot be
-determined.
-I think I would expect the default to be set on a per device basis
-rather than globally, presumably the default for some other device could
-well be something specific.
-
-> > I dunno enough about USB HID to know why this is needed, but it is odd
-> > to me that something like this has only become required now.
+> So, the SoC alone (i.e. t8122) isn't enough to tell, because it is a
+> device external to the SoC and Apple could pair any SoC with any
+> trackpad depending on what they want to do.
 >=20
-> This isn't for USB HID (which can report it at runtime). It is just
+> Their current lineup pairs less performant SoCs with the "cheap"
+> (non-STM) trackpad and more performant SoCs with the haptic (STM)
+> trackpad for business reasons, but this is just a heuristic and not
+> reliable enough, as a discussed by me with Krzysztof [1] and Yureka
+> with Rob [2].
 
-Well ain't that confusing.. I think you need to reword your commit
-message explicitly to cover that the intended use for this is non-USB
-devices that cannot report it. As-is, it looks to someone like me that
-this is intended for USB HID!
+Yeah, I figured it was going to be something like that.
 
-> the HID country code according to the USB mapping table [1], which non
-> USB HID transports (here Apple DockChannel) use but can't necessarily
-> query from the hardware.
+This patch seems fine, but I would like the country code default moved
+in here I think.
+
+Cheers,
+Conor.
+
 >=20
-> It is needed now, because for Apple DockChannel HID devices, there's
-> no way to find out the localization at runtime, and it must be filled
-> in the DT by the bootloader (which Apple does for macOS, too).
->=20
-> It's unprefixed in a common hid.yaml schema per Rob and Krzysztof's
-> feedback on earlier versions. [2] [3] (in [3], Rob is referring to
-> [4]).
->=20
-> [1] Section 6.2.1 of
-> https://www.usb.org/sites/default/files/documents/hid1_11.pdf
-> [2] https://lore.kernel.org/all/3b5ac166-17aa-4418-bdb8-c7b9de22b991@kern=
-el.org/
-> [3] https://lore.kernel.org/all/20261006160049.GA2406717-robh@kernel.org/
-> [4] https://lore.kernel.org/all/20260925121638.9F4B51F000FF@smtp.kernel.o=
-rg/
+> [1] https://lore.kernel.org/all/CANpmGNufv4_PM=3D1D1E-KRNQOuCPj8k+sGUJ1Y2=
+HkkAtoSuL0Ow@mail.gmail.com/
+> [2] https://lore.kernel.org/asahi/20260925-apple-mtp-keyboard-final-v4-0-=
+304c267518f4@gmail.com/T/#mc53edc016ef1484c18e217b941b927bbf86f2cea
 >=20
 > Thanks,
 > Michael
+>=20
 
---BVsVK2eHraS7k4wU
+--A/tCulgK5j80ZAq0
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhn7wAKCRB4tDGHoIJi
-0gptAPwLrtI4+2Dq8lXbmcHrAgmGtCAbT/TFhFj4f8xqyj3H7wD+IgH35p47xW/z
-n6p5Vlw+toPJ0jTynX4NgenA49Ru3Q0=
-=WeYA
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhoZwAKCRB4tDGHoIJi
+0iDwAQDwdtyX5Q2FQaEsvM5/Fzv9nB3B/4g04Qw9uQQYDCAmxQD/dHL9Ya9V60Nv
+yYm0yZp1AvsblcjcBv5x8OZmXc41/g8=
+=r4iH
 -----END PGP SIGNATURE-----
 
---BVsVK2eHraS7k4wU--
+--A/tCulgK5j80ZAq0--

@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747056;
-	b=eHgIZnNDHr4bOvxXLwy8WR+kXVpFdtvmFj3l8jemdveWyUIBwnXHjNF9fHq8jFz0KLOd
-	 iu9c9Ys+WxpDhPz/nJxtjlJ0lHGNxqM8cI7s84Uuo/nubSER5rckczW/iNZJhKF7ng1i2
-	 B1PsKJJiTj47pCIBgdthsIi8Hmbk4RnLdNDEG8xgbg/XJNygAI1gLdxMj+5BJtiSycm2W
-	 m/MJzdJRNfsBvWFIXQbniQJCU6c2NmAh/LL37JTCKSfadAmHXni0YzlS3XXgm63TGb9RZ
-	 m1bZxO1pIcA7om6fZK1T/g9t9WhSjr+HCOgT8QVwpy8HON4Io2yOV7hDUyp5pR1m0MQ==
+	t=1796747310;
+	b=DZkdr6fIw7hM1QXkYNNbLRFIQrsyZYXwdRitkMtu6LLb3Ha7vGSH3ZduNfrBObweJ+F2
+	 heWHiAq6kJn0fw1ZmJeEjhvCOEfENMOet6t/DaX6NTaDd4GxLtfm5dTC0C+e8etd3KNJj
+	 8FqO4bg1HpgL/eRIOneKmMFtnpH3Z/iGdtwhARvp6Rg3hTiu+y5K2UltyzzB+nAYtajVu
+	 5bRAQHz7GFkEan8kJSDaVXJ3YsBRHMWc+yP05EpotkqixkXebOlTfHChcdbzufmRPMj0N
+	 KSm4an8czKE8d52bfSxiXMnZOq7qd9FweYBQZSr1Q93+OYiH14qV4VhHPm2IbotVIJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747056;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9/0xvqOWLO41b46RvLysHWaI/3uN3sJFhSSXuo1v2kk=;
-	b=X1DRdcVWxaL+7tMn46/qs63pIjNBK8mxyc8n6W3FZ1tPCc5MC9FwEnFFXMOQ21S0rMjL
-	 yFxRAafm1Ha4Oim7gFQxfwfr50c0I8b8/c0ph+2w7ZEqTB7mXyFZMQTXuAG1ZCIACX0Rx
-	 NwGhn4ixhV2qb/AVMO9nuH24dHbUFNq9g/NL52NVqqSlsydSPNVr0053Z/Q9pb2QPalOw
-	 wAQVvoPrUX066zb9ppSfg61z3NR5iyBhmDvcxypudLBspfjGcY4Sz0p9+9tUky/JtU0wQ
-	 UMGOLnZ8Zom9kTjpZwWoG2v65n8Ce4IEKebMyNwbybkkU/+nA6Z8gjTK/KcbGulxKxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747310;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
+	b=YZFZrDGvNgpFwBGiUUSyMwVrKY8oxe8WMY0jrJZx4NXrPgNI0mOq6lyg9EpJpP/9EYGv
+	 MDi8GcW44Q/Kf4PBF5zlNudWAtm1UgWmdtcFfH+VAgpnlyloxxkUp48ld6fSIXrtoG6k0
+	 +OLCox6OiWk7+XUnyPdjuDGMdHY7PyXnm8qFaH5FKK2Sfctckfd4vC6amYVd+C9xCl/Hm
+	 ZN+FXfQH8BjU1HwNLeF3WEqJmsSqve8T+chskJXoy3bTvyj70FB/HEj4LUNyW89Me22w1
+	 jMCrSDoYZhSUU2XwZy0litJrq9PDfVc7tDQ4jUvStn9MFmxg9nzlfHGFCUH9RjeCBog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEGKXyQF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ApaM9Cu0;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BBFA606A31D;
-	Tue,  8 Dec 2026 16:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 422DE606A335
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 16:28:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 422DE606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEGKXyQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE40C1F0092B;
-	Tue,  8 Dec 2026 16:24:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747056;
-	bh=9/0xvqOWLO41b46RvLysHWaI/3uN3sJFhSSXuo1v2kk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CEGKXyQFCorONfldLXNFUCrOu3dvxlS7CPce2Oe/UyxhedBAYi0KmtHwt7lZp0HE9
-	 3bHJaXJ5+Sii3bvC0VA1NCyFIN1J+Wb4o4bWO0T9CK2MH9pPh+EOUM4XCY2/OFx8S3
-	 tINI7qUsP4o060oinUVxx4Xp4wk6G2/2Xm5sG7dd9c+AB8KjoDLsJaQrkzHjwqx4iN
-	 w9UjvclHVrAlmGT8y+OlFvhuBxJquv3DuLJYY+dJ4mIyWtxLOJY7QPiBbpsUN3OEje
-	 SNbLFfqqB9baSWbJy8kU5dA8xd2pTLEWZJVsWxzDMPJqNln7wuBHW1Nhur+nmd5I74
-	 hC2VsfThEl1Dw==
-Message-ID: <sashiko-outbox-257018@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 06/19] USB: Reject usbfs connect requests for
- unregistered interfaces
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leon Romanovsky" <leon@kernel.org>
-Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261208-usb-fixes-v1-6-61674379a6f3@nvidia.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
- <20261208-usb-fixes-v1-6-61674379a6f3@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ApaM9Cu0
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387609bc451so963576eec.1
+        for <linux-input@vger.kernel.org>; Tue, 08 Dec 2026 08:28:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796747308; x=1797352108; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
+        b=ApaM9Cu0IQ7VrvHDo+DQyu/yljOW4rx2NM4Vo/LEyX2Jhmk8w/ilJg98ZLXqlW2btS
+         g9GILTAuKRVs08//7xxeLimZGScvbvcHEZiuSI1fH8Te6UUn2MWh2fvm3jTl+wvMwOBu
+         bGBApBRvtdfqwv+4/WMTKjtK1vqhi02kxWzC4e4CNObH/2rRK8WoajxSRshZ/PDSFqh3
+         XAmRU8kPS4w5bECEbfXSUnmTH5BUAO8DD8RNnZWvWLVUl/ICu/DBCYuNmh+/Sow7PKfI
+         xywxUagbS85s97kw6ECk7igAOcd8pwupFsL/3g6Rinb7CGRnZX707okkmQN4/oXTM43d
+         J7VQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747308; x=1797352108;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
+        b=mzcB3Cox3yO0GFqpTVzJzTFdl196fG+27tmr0gK4ZxYNooR3a2bjCv3E1i7FdRy5fg
+         sRO4lgFWnTnOxarDKPGdgwjXrRfWKblYxpV59rgNlGzHIKOUMoeIUVWynvCaMO+B6pd1
+         U9T6iN3inm1GQcHlBjPB4+AkHSF/y72alStv6nO35ZoR1OKArzCkvaDhSzFHqWBPTusn
+         OZstS7IFB5qCGEAIjJbkK08YfHhm+I6CDIByp8UWOWKLL7EP0dnBHPIxX/DYSDq3GdaK
+         t94sCo3hFE+zDzApo6AVEbiJbw6N7UbnvbNvvhzO64Bp0jC+SoAB8faU9EmzFBdUthNr
+         gJog==
+X-Forwarded-Encrypted: i=1; AL+hErG+OrcR31An+D1PlzugUWmRSDc8nmcp1r2ljPnQamI2iGEVOE40DI/VINvqfbK2kSoZPIYVKWkVV38O6g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8sMFJeqIqsoVbX6M81ebAjLmINIwUYFR/G6XvmVtTueonx0yd
+	WDAaOSt0Fp9BZr/8yWDZyfxTutH+MTL7CNU4wcS8xm/3hxo1/JjXz8ffTB4ZKXDkeOg=
+X-Gm-Gg: AZFdTZeZjD/iIwGs6Qv/Kgpikp7deKaW9ydGP3YpQQGUR9kS6mUNt/Qvidmmp/eWaeq
+	7ygrE2+KgVcnkwfc1HUIa0jA+lDKqTKxltYIjKpgbC39KMqBehNY5q6qNHMBXbUdAKiCvE+UxJ+
+	rP/oYRmI+IX3er4kPQztfRg/HKtn83gYLrz9hda31Uumn5w+qQpydFxfE/WI6Hob04oP2DyZyl4
+	UlNsP3xYu4qlBx3JJYXiOg1F/0rGJ365+tykqTtQxEtZXEdlLTLV+qriCLJXl6wNyrQVMGKezl4
+	Iz9GNp8p7WuuaqSr2G7/wxvLGmWFd0eiI8dYzrK/l7/bAPksZy8n3ae5C4nY4uwqpxQh00zhozy
+	uMeYI+Y08zjqnRxbWzXGfYK2YI81dP53YdjKnsQtQfipplMs8Jbe9Rh0YU+WyFnUWV40QSv+bnL
+	a304KJ3h9l+4uqMmVrDLEDISCXDq64XBSrC9l3PaZrBs6hUg8BUgHBXpnkh5Bc9w9Sv8VFSZlWQ
+	LUfzd9l2LRtWAVo4XghPsLCt73ZGQDI+ktihH+8/eN+6FsX4P6jodZTyv/yHCVpRV03a+0ibEqe
+	d5SrxacYK1QzinyyqGTCeNeUPYDmnm/+xRQo1UaJODrv4x/cSmBnLnAh6x1B8YHpVMPCAT+tvP6
+	xsxoirT3UGyul6QXFLogPfkmdVTKCSGZnSdPyzgPqhViHtD7a8maJicsJsYHea2ISTrUM
+X-Received: by 2002:a05:693c:8955:10b0:384:a3c5:35b8 with SMTP id 5a478bee46e88-389abec5aa1mr2755425eec.8.1796747308092;
+        Tue, 08 Dec 2026 08:28:28 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm88230239eec.18.2026.12.08.08.28.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 08:28:27 -0800 (PST)
+Message-ID: <9a5a209c-b52b-4e3f-bb35-92aa62ecaf7b@kernel.dk>
+Date: Tue, 8 Dec 2026 09:28:27 -0700
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,50 +93,56 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:24:15 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] Input: evdev - convert read and write to iter based
+ ops
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-input@vger.kernel.org
+References: <20261207-nowait-input-v1-0-1d624ff07b04@kernel.dk>
+ <20261207-nowait-input-v1-1-1d624ff07b04@kernel.dk>
+ <sashiko-outbox-255223@kernel.org>
+ <9fc769f4-fbaa-4400-8c80-47f92dcd7d64@kernel.dk>
+ <489adbe40aec601c50072a927bb419d3@gmail.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <489adbe40aec601c50072a927bb419d3@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] USB: Fixes trailer cites unrelated commit ef0ff68351be
---
+On 12/7/26 9:23 PM, Dmitry Torokhov wrote:
+> Hi Jens,
+> 
+> On Mon, Dec 07, 2026 at 03:23:15PM -0700, Jens Axboe wrote:
+>> On 12/7/26 2:58 PM, sashiko-bot@kernel.org wrote:
+>>> [Severity: High]
+>>> Will in_compat_syscall() select the wrong event layout when io_uring runs
+>>> evdev_read() or evdev_write() asynchronously?
+>>
+>> That looks correct, but it's not new with my change. A 32-bit
+>> task doing io_uring reads or writes on a blocking evdev fd has those
+>> issued from io-wq today, and in_compat_syscall() is never true there
+>> either. So that case already gets the native event layout. Separate
+>> issue. Doesn't mean it should not get fixed, but it's not related to
+>> this change.
+> 
+> Before and outside of io_uring, all evdev (and uinput) reads and writes
+> ran synchronously in the context of a userspace syscall, where
+> in_compat_syscall() was reliable. It was io_uring that started executing
+> ->read() and ->write() asynchronously outside syscall context without
+> preserving compat mode.
+> 
+> If evdev is going to be driven from io_uring, whoever added that support
+> needs to fix compat mode first instead of piling more on top of a broken
+> path. Note that we can not just record in_compat_syscall() at open()
+> time, because a 64-bit broker such as logind may open /dev/input/event*
+> and pass the fd to a 32-bit process.
 
-commit 106578087779566c9d8419f7254af884bf68b507
-Author: Leon Romanovsky <leon@kernel.org>
+Yes, things with ABIs that didn't factor in 32-bit vs 64-bit differences
+(like evdev) that need compat are indeed broken. But we need the iocb
+conversion done first before we can fix that, as the cleanest approach
+is to carry it in an IOCB_ flag, similar to what networking does for MSG
+compat. Hence this is not "piling more on top of a broken path", it's a
+step towards also fixing that.
 
-> USB: Reject usbfs connect requests for unregistered interfaces
->
-> USB core does not register DT-disabled interfaces, and an interface whose
-> registration failed stays in the active configuration. USBDEVFS_CONNECT
-> still asks driver core to attach a driver to such an interface:
->
-> proc_ioctl()
->   device_attach()
->     __device_attach()
->
-> The interface has no driver-core private data, so the request
-> dereferences a NULL pointer.
->
-> Return -ENODEV for an unregistered interface. An interface claimed by a
-> sibling driver keeps reporting -EBUSY.
->
-> Fixes: ef0ff68351be ("driver core: Probe devices asynchronously instead o=
-f the driver")
-> Fixes: 654888327e9f ("driver core: Avoid binding drivers to dead devices")
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-
-[Severity: Low]
-Does the first Fixes tag point to the right commit?
-
-Commit ef0ff68351be ("driver core: Probe devices asynchronously instead of
-the driver") only changed bus_add_driver(), __driver_attach(), and
-struct device_private::async_driver.  None of those are on the
-proc_ioctl() -> device_attach() -> __device_attach() path.
-
-Keeping an unrelated Fixes tag can mislead stable backporting.  Alongside
-654888327e9f ("driver core: Avoid binding drivers to dead devices"), the
-relevant USB commits are 885e97478bf9 ("USB: repair USBDEVFS_CONNECT ioctl")
-and 01fdf179f4b0 ("usb: core: skip interfaces disabled in devicetree").
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-usb-fixes-=
-v1-0-61674379a6f3@nvidia.com?part=3D6
+-- 
+Jens Axboe

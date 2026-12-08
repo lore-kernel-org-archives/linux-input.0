@@ -1,87 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739124;
-	b=se2Ahd4h/+5nxmfV+q9eW4IujyUPSZX1/xdH+PieuB9/yrLa9oV7KV8AjQ+YR6fUZgvK
-	 777e/S1EsJ/86wYf6SYDZSt4TpTNQPWCauhlCQgzOGNBdPUzNIbcIP5cFPZZO+uk6CLjk
-	 4tAtVCsZXXmo82fRHImq+5gmemftLraTV4pawBwinaZ6aypFS1Yxrnx5urJWGGts1pCHY
-	 LDJic12dQ+Y8uO7Tcx5xr3W49YEghKoecUnnEkCInVkPbFKrUhWPFcWaY3fIa2wB+TMQD
-	 HRBA6kRR60/wpqLZ+7gfjkbEvG/O3Y9C8miYywIdrKWhujMsU47xXuaMll8Vtalc1Nw==
+	t=1796739153;
+	b=UUfiYpBz0kTgAgXug2kGbYIYOwrT24eyEY60KvD31eB3zHZ32l5k5cyM0qfwLBL3UnRr
+	 WHrdGKHk90kAc8r6+WmOGc0G5CvrSf8HEvxo4qgO0riOSRTtWwXjtJ/bcbw799Uu8OoEv
+	 PdF8Bmp9bUcSX1QwTWI4jfFOXwHqmJtB4bpuCbiMRPUOxHRUVRmJv8ClykiMKIBfsRGVo
+	 HZlhC5OQ7N805mU5GGc7cFm3KL9jADZ2rjCogJYfkwsEbLdIg/cXTRtf71noFe1Jj4DPy
+	 82tsrKQRdlbi6T2cOZybuSFFKwIbojTn0yAYOoxm+99R7LJbvYZOXqknZBbdNLqk56g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739124;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=da/2rdOafg+6qVg9uDBHetDGrBB8Zp2t7pKL7wRldoM=;
-	b=sdIQLZ/YA7TFc00YYQov/httraIK2XGjWRm5ssBgLGHmKSICrOo0EvR1nakZnxwVkH4d
-	 NhvXgBR2PwZGw480fl6CSBr/uVT91TXYY//Mewr72jqojpXnr0B08X+P2bA2M4t0tppYn
-	 nMQJB2NMK4CGom3WB2u65/6vXG0+2p/hIih2Wo2imik4XVhVdDvkemLLOUElyJ5Rleq7+
-	 JMyliIimb7oBjWdjoSDMtEr8LVFo/Z6sm300CdLOvuEiyk2JKkWKj0bg2DIOIelslDzuw
-	 yhnsKTPllRTGFbFGJwOqnLXIJV1Q0UG9YzgyY9zR+YUoZmS24dLq3zjgj/jEuhJ0tlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739153;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Flag;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=RSuMKi11Yl8p/T15QYydyF2MDWs5o8wGGyvEcN6VfDagPoD/Cql0yt6p3J/forBa3tBy
+	 9tEzwFs0lBkr3QZsEbDYX+oEPVWi++jycEqX6ruNjg06x85MF+n4/a9pM4T4bLHYdqIf8
+	 ruAWlNiu0oWS/RIxP/xfRWheNWEfqZQscLvhNfm7dCMF4Lt6GiM+91Zt3lMaQm0m2gXXm
+	 R3JF2331ogGWv6kirjwqvC672bwE+qo+xG5y2xJXLFKMUeToCPrAzxpdEDBK1XP8ZWYwU
+	 iH13k4/8EUwegJK5DezC3vSHz6NFqXJKoTp85/wtZRosYIOKMfUdltcYDvNBSRpapig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yOdui9G7;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=stWcb2xN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C3G7JU17;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=cRnQ54Zp;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AT79++vf;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9AD606A680
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 14:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9AD606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544F2606A685;
+	Tue,  8 Dec 2026 14:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 544F2606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=yOdui9G7
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-387486ad5abso8242217eec.0
-        for <linux-input@vger.kernel.org>; Tue, 08 Dec 2026 06:12:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796739123; x=1797343923; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=da/2rdOafg+6qVg9uDBHetDGrBB8Zp2t7pKL7wRldoM=;
-        b=yOdui9G7xBc//o+psmuy4NHCW0Ul8jDRao7oomu5O2p7e+yLnvtdKZx3vvyjSohy/3
-         ewO3xTdsowITgn5Idh8GYA6XeiTU/iu3NsJvr37S34HeAoIi5Twadl5gzCzpxdNsog7s
-         6k/Cu92fXzqm4M2vmT4YsgtLsmTxMXr9pWvsxAuDMvqi6Zoobhy/rpV0v1ujypHF+Kbd
-         AqwDMbmEgAYhL2Tx+affdAfAhphpkbX95kcOmAxKpbAPqCuA+tDJtd60Glhf2+aeTIq4
-         iq0KhQ7ZIuEwASpjSOyINkupLDRQpp9xPs+q/COrLNHBkIxUpTgfnzr0OWDh5Fotuned
-         xd5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796739123; x=1797343923;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=da/2rdOafg+6qVg9uDBHetDGrBB8Zp2t7pKL7wRldoM=;
-        b=DcZz1jjTT66tylByRDVve7SOAPVJSUgyaelhiW/aO9Q9zahL52ayf8BeE6zDsaZGHV
-         G89cUxt69K4dotjPEYxT44uq0pXs3wEefOmUsqwgMrmFFC1fcPiTNfMFo+gwtgX6wlfx
-         nSX3HOGmykSv3Oi0F0tAzksbyR0pfT1GpaNaFn0ixkTmRiBbk7S44OFcgWuD19eBMjHh
-         oarM9WOC/pRGe+edg+N2tBDWAcP+sHFUtWKu84rO3Nt+Scck0UpOZHE+2Mn/u64/uKhd
-         eWclcUqQOr8vgOlMKZC915oUIIQoWG35ciDJRy3rsZ/6lP3W/b4Fap4T3U3h+K5Hx88z
-         aekQ==
-X-Gm-Message-State: AB4q+uGkIgi2/EaiWZBZx04yBQkp/E/fqJ4XOyURjSV4QpxHT1yVrlML
-	6f5IAXqIGI1aUHn7V8cniHK7GpLX0bGmqG7ax8wBXwrhqHzN48Hv8/8KZcoHkTJ4gfo=
-X-Gm-Gg: AZFdTZcnLBeVamwCmTykeIZMLvG4cZRoUh3ywGiG2pMWWIGNoNoGoY8RZsh6v1zs9V+
-	E9fbaDSWy784fVe6NsdFK9PMFoOJDGMt8espFYUN0YZ4lcf3/p5e3uHur3bmK3oSaDc3cuEBpLZ
-	ixAsI1O4qysK876oR9dgUhfReilX5MBWMAhzsYxs7veSfjQPIc8jbryDQ064g8IidHWI5/BNvhd
-	OOb2gJPyc3uOpVWzpKbVQ8KDuZPYgMFGXH/xBbnrdTQRRouX9LM4rgcHdZngP40ng97uX60Pxsy
-	mJoUSha04dCCuI8c2EtoVmb5V7zH5X9z+TiBAxQhanungvdHH/TmBkcRJDa/1s24sKNxSBAQ9fV
-	2dpehsH36utDZ7Q8TTUqLou/D64B3cdze92cUVbOEbBzHcwVmFGcjR6Zg4A8klQtgNK/r9rUsbA
-	Amaw9uuNz/dcgHHSlmlKKsqe4jQlWcuAzofaEBGnagHUTURWDqkKql+gDvRMb2IduviJo38U+VR
-	+SHEX/S02jFPrDTwZ9RtPWkZhHr14kLt/NJvmtdQT/zUS+1jUAiqOa0hF2fr2fDdEfDFQUAgjQL
-	ml91CfZedOOmNOtrIicXfhXcp3j7mKSM+N+gq0FElcKkqcsJhIbDkn+sZ8tTKYXNQd9GunAT0tk
-	ywoYygzOH00+DsZjCOEaP5ZUgZ7fm3UkFfbyZyKJCGmtPbcpQLODqqyOGTqmYjBvPnBzP
-X-Received: by 2002:a05:7300:10c:b0:36c:a42d:9bc9 with SMTP id 5a478bee46e88-387521c5cb1mr13140405eec.25.1796739123458;
-        Tue, 08 Dec 2026 06:12:03 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389ad8c132fsm9809548eec.10.2026.12.08.06.12.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:12:02 -0800 (PST)
-Message-ID: <1f41ab13-23da-45a7-9779-f5de04f5abb2@kernel.dk>
-Date: Tue, 8 Dec 2026 07:12:02 -0700
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=stWcb2xN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C3G7JU17;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=cRnQ54Zp;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AT79++vf
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 50D5B1FF52;
+	Tue,  8 Dec 2026 14:12:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796739151; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=stWcb2xNSt63iLs5Bm3XOt4Jfh5ri4iwYxUY6N1dE6jYEvtFHv1dto9EiZF9OmcAHyIJYO
+	R5sJ411ZPwdioMmbqlxDNKKJHPtCIbtBDGaNWVER3NMoZtBy7l78Ll0lEIEsMe/rJTE/2c
+	hNTO+a/hVydQrFTgdcKaX73D38hNJMA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796739151;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=C3G7JU17Yv4e5gA7K4GWlgmTQvd3NSxRDWlXKNEmQGHVwMdstpH0tfQcWAeNiAfa3BRAiS
+	40vfS71Ro1/YUEBA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796739150; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=cRnQ54ZpaFe6nom5Tp1Lv2A9NqNU7XxU7Tl1vfVu9ZBmzn4GCmqa4IThdmqXi6E5DukUTt
+	iGtm9mZMxiFS5j/UJLEBkLoh3fwxWOccpAeoSihEW8q3pEMFoZIbW81uMrQA0R9l4Ur1G4
+	vZH50c/x+5cs9Wnxmn6x8lo/meEfO6A=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796739150;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
+	b=AT79++vf820g1JsAi39uhlhUphwLWwg+BE/WkHpVHsaRfRijMVxKNsqDq/sKebSeGZD5PR
+	EpuCWYMOADEL11Bg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E828A134C6;
+	Tue,  8 Dec 2026 14:12:29 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id ZLN1LE0QGGtiEgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 14:12:29 +0000
+Date: Tue, 08 Dec 2026 15:12:29 +0100
+Message-ID: <87jyljoo8i.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: bentiss@kernel.org, jikos@kernel.org
+Cc: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
+	tiwai@suse.com,
+	perex@perex.cz,
+	linux-input@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v10 0/8] the Topping M62's and E2x2 OTG's vendor controls, on the component framework
+In-Reply-To: <87tskwxemd.wl-tiwai@suse.de>
+References: <20261018205711.168291-1-mikhail.v.gavrilov@gmail.com>
+	<877bjdai6n.wl-tiwai@suse.de>
+	<CABXGCsPhMF8PsP0T-p09Ao_eBvMAE9DM2-2ug+XTRF1kcrA-qw@mail.gmail.com>
+	<87tskwxemd.wl-tiwai@suse.de>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -90,47 +120,72 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/6] tty: honor IOCB_NOWAIT like O_NONBLOCK on read and
- write
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org,
- dmitry.torokhov@gmail.com
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <20261207-nowait-tty-v1-3-ecbf614149f9@kernel.dk>
- <sashiko-outbox-255841@kernel.org>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <sashiko-outbox-255841@kernel.org>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com,suse.com,perex.cz,vger.kernel.org];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -10.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On 12/7/26 11:03 PM, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can skipping the flip-buffer flush here cause spurious 0-byte reads on
-> non-canonical VMIN=0, VTIME=0 ttys?
+On Wed, 02 Dec 2026 09:37:14 +0100,
+Takashi Iwai wrote:
+> 
+> On Tue, 01 Dec 2026 23:28:44 +0100,
+> Mikhail Gavrilov wrote:
+> > 
+> > On Mon, Oct 19, 2026 at 7:17 PM Takashi Iwai <tiwai@suse.de> wrote:
+> > >
+> > > Mikhail, this can't work for upstreaming.  You expanded your series in
+> > > the very last day of the 7.3 quite significantly.  That makes all
+> > > patches mandatory to be reviewed again, and it means that it's not for
+> > > 7.4 but for 7.5 in the next year.
+> > >
+> > > And for 7.5 stuff, now is the worst time for review, as the merge
+> > > window for 7.4 was opened today.  So either have patience for the
+> > > future, or try to fit with the kernel development cycle.
+> > >
+> > 
+> > Hi Takashi,
+> > 
+> > A gentle ping on this series for 7.5. v10 still applies to your
+> > for-next without changes.
+> 
+> See why it's not good to post a large series at a wrong timing? ;)
+> 
+> About the patches: I haven't heard from HID maintainers about the two
+> HID patches yet.
+> 
+> Jiri, Benjamin, is it OK to take this series for 7.5 via sound tree?
+>   https://lore.kernel.org/all/20261018205711.168291-1-mikhail.v.gavrilov@gmail.com
 
-[...]
+Another ping to HID people.
 
-> [Severity: Medium]
-> Can a race on TTY_OTHER_CLOSED between this check and
-> n_tty_wait_for_input() still drop trailing pty output?
+If no objection comes up, I'm going to merge the series in this week.
 
-I've dropped the flush skip for v2, so that IOCB_NOWAIT flushes just
-like O_NONBLOCK does. That should fix both of these.
 
-> [Severity: Medium]
-> Can a blocking n_tty_read() of more than 64 bytes block indefinitely here
-> after already copying data to the caller?
+thanks,
 
-[...]
-
-> [Severity: High]
-> Does n_tty_read() skip n_tty_check_unthrottle(tty) when a read fills
-> count while data remains in read_buf?
-
-These two are the same that were reported for patch 2, fixed for v2.
-
--- 
-Jens Axboe
+Takashi

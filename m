@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759816;
-	b=Pe1UpsFngc/8Rx+jTFPB0YVHnP+/glod7ZGdcs1c57U46bnl8gD8BtEoQjuBOKLlE0L4
-	 CYzWrwesE4CGTGyx3uyfF8d7FQune5MVjzGWN5Na40q46LhOPuu5hbny+HqmGiSPwe8py
-	 /CV516JTEI0K6H5j+KbsXKwVeYPYMjXE2515mY8gCFmDG9SERrYdyeAaihFDDs1Fs8gfc
-	 XvdQwgPxia2wrMXf4DsvvSaM8EDpL/nlC3CkDq8gduk8BixLZd6SsF7zxqYzJ0AXRjxVi
-	 mM4ieAZ/PQVdqGsJ0pFYgwot0bCzcXRfI1TjmJZJ2s3zvD1C3PCg1NV/2F8KAIwz8wg==
+	t=1796761588;
+	b=wPAVmKD/zA9WzYFsTVWTuL+DBDCkWWxO5PHuCATsj2pgFomtXhIipl8BIt8z25yMOuxs
+	 EHd84FMWJAz6/zCdNZJtjlGA9dR2nEGlW0Rp+oNWqnA1wDXbdU+cuPqkEWggo1L/S7/i4
+	 0HnEyNbNOll10GP6xuHLkSdLxOLl8OYI/afF71J5QDbqNOlhizkeIQzKqLNkMMvfvTliH
+	 0bB6P7Mi3hpMG5SfR6Vnp1ev414vBalWnYBrO9Zo15OSrzX4bg1NT1/EsWHO8N9JyD015
+	 F+pa6y+tRBWcY8CTaPesRNw23ICjrGOBJoiGOxfVceXVyKkyBFoVRrr2tjwrHen+5rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759816;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=d2Kijvmx+fr3rrdfI44b7BHz7YnTPpnVHh/AsZKynek=;
-	b=XTjoHys0FyLivFENm3//+xWOBR9AZFTv6gUtWqxdMd+y3CUu+LuQDDOFxsl5ym5Fd+3M
-	 gSBgFKK7rlYzaMfTcL99hJHUDVKff/8dSasE8gm2t1juQAbN1NNiq4e2w5mqPLi1iJ//S
-	 UzYILL0fScECA0UAltFUxxrNyQjUV0Ki4CL867bp336gEYJLn7nAHGKmLThzIDUDAkDOI
-	 Kkog4P1EpUUcHmyR7FLI2d11nLANqZpH0nWMte8bfO+Iu/BkWG89hbALJyqwGRLF7FFPL
-	 Cja0euHzzHHtXshGwH8yLkxtz4j2RwpRPDVFufQkatzR8MRXdGs20yJFwtQFMnopD0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761588;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zHKvI2DpIZFHm64hiVdQogxCuMWsb4yEmZiVhwjXtcg=;
+	b=KOATslQvo8zKndvPwErjtua3348NFSLIb09si8DsUtz2z9qx0WYelxnpPBkdPk7KVT6J
+	 lIdfLOgTKbWnM2QKJmFROlsGQe/vbTUGxeYYw3D1HdjK718abPAvfzggcW4pVH/L1pS7w
+	 pKCbFp8t5pEHUMk8nxeutvs3oz+BZlU6wgba7Sbv9a0uJybLRZ28kmOqGPRMGvXF6GNpd
+	 5HUd8/6NQ+WN1J3d5Ei/Vs9DMsMdczPQa3EmgKEDGKYHLMSlvpIIi8SatWyeMfBorIlvo
+	 uMAH1ly33VD/cgYuiFl4vEgw9Fu4CHW+4BNLnjggPd5myQlLfMBYcizibJyXulrPQ3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=omv8uCBg;
-	arc=none smtp.remote-ip=109.224.244.16
-Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy8MYebd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F59606A31D
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 19:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06F59606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4BA606A32D;
+	Tue,  8 Dec 2026 20:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=omv8uCBg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796759814; x=1797019014;
-	bh=d2Kijvmx+fr3rrdfI44b7BHz7YnTPpnVHh/AsZKynek=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=omv8uCBg3IhM75XNy38rIwck0p+bC0VHSZiM671hO+vM8zu/jCqJrz1cuyF+d8/l0
-	 +2YWQ2c1AYTHhyJFqnetpBGHTTa24Mn1IerS0vUMAqRrN5jD3OSKO5h1yIuz8mQE8b
-	 nQjn1vgwNGlveQvNfktuM7VZCzbFpbycGsnF2H0TUjWDfP6PrXjVAFKRV8MHXTcqKM
-	 OT8E0lcvPT6jah5PKpZ5hAGyTsR92mfAdc8SR5G+NiNhbsvFfaZ7dlB9W+0211jxjD
-	 YtpJuvKnF9qKnCkqgc65Y/4hRmtJmKRHbBwS5z8dDLyT4hYMuV+f7Xvn/3zzml4Ir+
-	 2r+Ies+OUaCVw==
-Date: Tue, 08 Dec 2026 19:56:47 +0000
-To: jikos@kernel.org, bentiss@kernel.org
-From: Benedek Faludi <faludibenedek@proton.me>
-Cc: srimanachanta@gmail.com, linux-input@vger.kernel.org, Benedek Faludi <faludibenedek@proton.me>
-Subject: [PATCH v2] HID: steelseries: Fix battery reading on Arctis Nova 5X
-Message-ID: <20261208195633.186345-1-faludibenedek@proton.me>
-Feedback-ID: 192294384:user:proton
-X-Pm-Message-ID: 86dc2b20252ecbba4caa710ec971c140b07aa7db
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xy8MYebd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A5A1F00A06;
+	Tue,  8 Dec 2026 20:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761588;
+	bh=zHKvI2DpIZFHm64hiVdQogxCuMWsb4yEmZiVhwjXtcg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Xy8MYebd58qAqMkY5bTShDbhlYiSL63W4hi3sWI2MCMC6+nbbQrZ+YXK1K6iLXPrT
+	 W6EdqLw7n4ehGZZyAi8FoYVgbP6w7Tw3Yc24ShBt1+H3FrM3jPqtQpNPs0nqBv1cp2
+	 XPYoUtMFa5UJRKkgE4ZsBQH/8FRPWSy6YXIlPydHQI39h4jM1RtQZEM2CgyK5MCWRD
+	 ktfhr9XHSPb3Vn1+Sf70/zF0pHjWhnHN/SGyKrtlHwp9gZy/ONyt26YTM+NmvtRFxq
+	 cD0fG3384j+6AskxOK3ZUdb1kVkyOrCgKAPAJdHFUWBhVB2/+4O53uuHxVz240xFRU
+	 TYrk0mAIN+f9w==
+Date: Tue, 8 Dec 2026 20:26:23 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Michael Reeves <michael.reeves077@gmail.com>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>, Jassi Brar <jassisinghbrar@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties
+ schema
+Message-ID: <20261208-snarl-unexposed-f932930fd875@spud>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
+ <20261207-haven-arrive-8f07b1223590@spud>
+ <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,105 +68,93 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="BVsVK2eHraS7k4wU"
+Content-Disposition: inline
+In-Reply-To: <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+
+--BVsVK2eHraS7k4wU
 Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-The battery reading on the Arctis Nova 5X may incorrectly report 2% or 3%.
+On Tue, Dec 08, 2026 at 06:24:07PM +1100, Michael Reeves wrote:
+> Hi Conor,
+>=20
 
-This is caused by reading the battery capacity from the wrong byte in
-the full status packet. Read the battery capacity from the fourth byte
-(data[3]) and the charging state from the fifth byte (data[4]) instead.
+Please try to cull less context in the future.
 
-Additionally, only update the battery information when
-sd->headset_connected is true. Before the headset is connected, the
-status packet may contain inaccurate information, causing the driver to
-report 0%.
+> On Tue, Dec 8, 2026 at 6:32=E2=80=AFAM Conor Dooley <conor@kernel.org> wr=
+ote:
+> > What does "non-localised" mean? That whatever the device reports is
+> > accurate, and the populating this means the device does not report
+> > accurately?
+>=20
+> No, the device here does not report anything at all. This property is
+> filled by the bootloader.
 
-Give the Nova 5X its own parser and device_info, as the other devices
-share one Nova parser with a different status packet layout.
+Well yeah, I wouldn't expect the property to be needed if the device did
+report it. My question was about if other devices didn't require this
+because they did report it.
 
-Fixes: 83e70ced0d16 ("HID: steelseries: Add support for Arctis Nova 5X and =
-Nova 7 families")
-Signed-off-by: Benedek Faludi <faludibenedek@proton.me>
----
-Changes in v2:
-- Give the Nova 5X its own parser and device_info, so the other devices
-  using the Nova parser are not affected
+> 0 is the default value to mean that the HID device has no specific
+> localization ("Not Supported" in the spec [1]), i.e. that the specific
+> localization is either unknown or irrelevant.
+>=20
+> In the specific case of Apple hardware, it means that the bootloader
+> hasn't been able to determine the localization of the specified
+> device, or that the device is not localized.
 
-Thank you Sriman for bringing this to my attention!
+The thing with defaults is that it means that any device without the
+property has the default behaviour, which you're prescribing to be
+that there is no localisation or that the localisation cannot be
+determined.
+I think I would expect the default to be set on a per device basis
+rather than globally, presumably the default for some other device could
+well be something specific.
 
- drivers/hid/hid-steelseries-arctis.c | 38 +++++++++++++++++++++++++++-
- 1 file changed, 37 insertions(+), 1 deletion(-)
+> > I dunno enough about USB HID to know why this is needed, but it is odd
+> > to me that something like this has only become required now.
+>=20
+> This isn't for USB HID (which can report it at runtime). It is just
 
-diff --git a/drivers/hid/hid-steelseries-arctis.c b/drivers/hid/hid-steelse=
-ries-arctis.c
-index df61fa33d4c6..566b75223bae 100644
---- a/drivers/hid/hid-steelseries-arctis.c
-+++ b/drivers/hid/hid-steelseries-arctis.c
-@@ -255,6 +255,34 @@ static void steelseries_arctis_nova_7_parse_status(str=
-uct steelseries_device *sd
- =09}
- }
-=20
-+static void steelseries_arctis_nova_5_x_parse_status(struct steelseries_de=
-vice *sd,
-+=09=09=09=09=09=09     u8 *data, int size)
-+{
-+=09if (size < 2)
-+=09=09return;
-+
-+=09switch (data[0]) {
-+=09case 0xb0:
-+=09=09if (size < 5)
-+=09=09=09return;
-+=09=09sd->headset_connected =3D (data[1] =3D=3D 0x03);
-+=09=09if (sd->headset_connected) {
-+=09=09=09sd->battery_capacity =3D data[3];
-+=09=09=09sd->battery_charging =3D (data[4] =3D=3D 0x01);
-+=09=09}
-+=09=09break;
-+=09case 0xb7:
-+=09=09sd->battery_capacity =3D data[1];
-+=09=09break;
-+=09case 0xb9:
-+=09=09sd->headset_connected =3D (data[1] =3D=3D 0x03);
-+=09=09break;
-+=09case 0xbb:
-+=09=09sd->battery_charging =3D (data[1] =3D=3D 0x01);
-+=09=09break;
-+=09}
-+}
-+
- /*
-  * Device info definitions
-  */
-@@ -296,6 +324,14 @@ static const struct steelseries_device_info arctis_nov=
-a_7_info =3D {
- =09.parse_status =3D steelseries_arctis_nova_7_parse_status,
- };
-=20
-+static const struct steelseries_device_info arctis_nova_5_x_info =3D {
-+=09.sync_interface =3D 3,
-+=09.async_interface =3D 5,
-+=09.capabilities =3D SS_CAP_BATTERY,
-+=09.request_status =3D steelseries_arctis_nova_request_status,
-+=09.parse_status =3D steelseries_arctis_nova_5_x_parse_status,
-+};
-+
- /*
-  * Headset wireless status and battery infrastructure
-  */
-@@ -702,7 +738,7 @@ static const struct hid_device_id steelseries_arctis_de=
-vices[] =3D {
- =09  .driver_data =3D (unsigned long)&arctis_9_info },
- =09{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- =09=09=09 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_5_X),
--=09  .driver_data =3D (unsigned long)&arctis_nova_info },
-+=09  .driver_data =3D (unsigned long)&arctis_nova_5_x_info },
- =09{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- =09=09=09 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7),
- =09  .driver_data =3D (unsigned long)&arctis_nova_7_info },
---=20
-2.56.1
+Well ain't that confusing.. I think you need to reword your commit
+message explicitly to cover that the intended use for this is non-USB
+devices that cannot report it. As-is, it looks to someone like me that
+this is intended for USB HID!
 
+> the HID country code according to the USB mapping table [1], which non
+> USB HID transports (here Apple DockChannel) use but can't necessarily
+> query from the hardware.
+>=20
+> It is needed now, because for Apple DockChannel HID devices, there's
+> no way to find out the localization at runtime, and it must be filled
+> in the DT by the bootloader (which Apple does for macOS, too).
+>=20
+> It's unprefixed in a common hid.yaml schema per Rob and Krzysztof's
+> feedback on earlier versions. [2] [3] (in [3], Rob is referring to
+> [4]).
+>=20
+> [1] Section 6.2.1 of
+> https://www.usb.org/sites/default/files/documents/hid1_11.pdf
+> [2] https://lore.kernel.org/all/3b5ac166-17aa-4418-bdb8-c7b9de22b991@kern=
+el.org/
+> [3] https://lore.kernel.org/all/20261006160049.GA2406717-robh@kernel.org/
+> [4] https://lore.kernel.org/all/20260925121638.9F4B51F000FF@smtp.kernel.o=
+rg/
+>=20
+> Thanks,
+> Michael
 
+--BVsVK2eHraS7k4wU
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhn7wAKCRB4tDGHoIJi
+0gptAPwLrtI4+2Dq8lXbmcHrAgmGtCAbT/TFhFj4f8xqyj3H7wD+IgH35p47xW/z
+n6p5Vlw+toPJ0jTynX4NgenA49Ru3Q0=
+=WeYA
+-----END PGP SIGNATURE-----
+
+--BVsVK2eHraS7k4wU--

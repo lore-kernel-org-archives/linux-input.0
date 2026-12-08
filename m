@@ -1,93 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726145;
-	b=fVXWB4QCfjB2MwAwQGVGQBdYur1rrOkLb1+nRGgWvSrQC0+47q8LgUcTTDAfvZSiZQSQ
-	 HzV01kSwBWrxtVJR6UtCSXdpB58bk7i/e62NDEoiuJbcf+xHGeCfDY1ewkfXXYatPT7Vr
-	 B01PzF2HLuPEnTM/p8M3aRO5NbS4jvg/93bNPEvf6pygmIYv88k8fQgmTJIQmmexuobfy
-	 NNVqdTwkLk6yjihaGNZCfvcMEkvNG06ljH7x2mysKAjRlS9vp+0SpWMbi/w6pgU73Coyd
-	 3Y/2SN6dKwlUCJSOZwOjq2IVpL5jMXA35CvPUwD/rV2hYDM+s7wNb3ervRIoMuOP3QQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726145;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aZV09aiYDEgM81i/nLlVx4U01IgcZdv1zohQzp1qiQo=;
-	b=DySVfc8mC5CXdSQRvtSHnFXYkKBVxJQrjU1OKQtmqBdvCF5qc9E6nzR/p0j//x/DrijT
-	 NHImLnCENVD/7wCnEh0uaPTY+cb6dQiQzUIDO8BZOOSsS0uJIxgj2Q9qIMulEDWuARpE6
-	 zbE7hoLoleHsFLVu+XGkTVqCb0w2EwaArz6a2C2GF3iQyUTwBeCxqT00nlycgnFLyfiUV
-	 +eNaaeFdYjjAIGOpykPSqhw671tUOaw8bokR7kOhIPW+pkO+NwLuPtnt15VCr6MQ3KN7l
-	 TrrBbJ20A/9Cwo2zvnbvO8289WOGpJGwwGggG2WEtHeQGi8R7UwcQpithY+Eq5qD4cw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaHCf6CT;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796733092;
+	b=E2PZtrkMSJKdcptT+tfywXCZNJx1QdFZ3kgDgKdOwar6k3Rl7l85nTmhXVmkCXZnc15X
+	 seh3PuYeCUsIkg53x7EcS87bSTDc7Htt68CM+knQNSlZQ56u4wSKzmFfwu+Io5njE23LO
+	 TctzqyNKPc3cOovFL2SpSHt0LefsU+hwUVYQoQVK4nOX7EeQRqi4yupPLiyVahPsTRE5W
+	 GzcqFlHduS2eZWj16dT1ZL6sDJHVDa8+2p+ulCypt2NjcGkU3spabEe2oWbl+MZTQKmnB
+	 cufUzGJu/gW0SalWFUeiQY127IhF0H5xyFyGJCGysBvovtTabB41bBFq9zGuxoWZtjw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733092;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=;
+	b=hREm7lWEwMBfuvgL+pbU8+uzE2Tc3BR6okrAKX1H+A7Fr0lfXNehPyki8crQT3t2F29V
+	 8gTi3LVifOiW8cVFvYes8eLf3AYeq8kC50P0Eep38s/01yqb+QQVs6T9cjFDOdz25oNo3
+	 XuF/cjF/mThrTCPch1aw4Rl6s+g0YlexlTFAeieItDGaJ+k8/3OOBNpJ31Z3yIv/tfqjv
+	 hnDTJ8v5q2ajxsdVvXX1p3B3arNaz6CjSHcagecOJylwRa4G/bA2dSVoRyi4V2ndQFs+f
+	 mxdx9S8lYJ3XnGZVI4zCgKsme9OTpnKk+2VkMsMqTqUFyDq7Fp1PiOJu7AZbd7zpt8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=GSyDvCEN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.12
+Received: from sender6-op-o12.zoho.com (sender6-op-o12.zoho.com [165.173.180.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E154606A32F
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 10:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E154606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA6B606A31D;
+	Tue,  8 Dec 2026 12:31:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA6B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaHCf6CT
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a32576da88so2617328f8f.3
-        for <linux-input@vger.kernel.org>; Tue, 08 Dec 2026 02:35:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796726143; x=1797330943; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aZV09aiYDEgM81i/nLlVx4U01IgcZdv1zohQzp1qiQo=;
-        b=LaHCf6CTgwqFd14pgsoAPPcdVZmTZgfHTF5/HEoifVysA3S4+nMn3/tizPfWXJMV1l
-         Ftu+dXodwTOI1hV3IIjeS9e5tZ718TSJ8f7hJ7Pt7bTfCzu90E7g0jKeyRmt+c5qmgmV
-         3y13ZhB77xdC/w6XOHDiutIVDR+iSdEdTtg1I9Etqewq8Q+SU+zphUd73glt3KUjkJn3
-         HTRlnOUO7M4rk462oersU1/sOmoT9RDpediwauXExvbKnFXw8wE+AGaBz/SvYiSK/BgU
-         giypZpVe0qOMZzMsDDc60/yfPd7osDQyUZF2yOsCxQnUY8aQCU8Eyy88I/ZXfq4+8+W7
-         u5NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796726143; x=1797330943;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aZV09aiYDEgM81i/nLlVx4U01IgcZdv1zohQzp1qiQo=;
-        b=e6r07FJOBcZxCehCa35oKNxbgKLrEc7gXWpdrqFhDaQWQBYb8rhi5JoBdhJnTSyorW
-         2apJcXBw6XLiJKrwXfBLYBFW4aOZJ9tdOz556Q1axi8tydCkv48Ip2XfsDHSBj7jsQ+9
-         V+nAVHoVUPWn8Na61fXGtIpCiPFDvYfYngZdbXdi+83UsDJmOfdxZdIzKcwyGMUKDYX5
-         F8btCZqm8LnytJKyHoApUAFa/DmeSCM4HY1CDjFzZUD7Nj1G5qB6JWuQ051BlVrg76RS
-         nliP7mvJKexqsMiICj8cn2o56ALeMwsjsOAtAA8S5BkrVDROuAvidLzcpAjbW064lMW5
-         jDFg==
-X-Forwarded-Encrypted: i=1; AL+hErGObtwl5SShjl/65fSl+UqeyA7/SSGbE2skSfclKp92SCdI83Lo7nRNW0ssqbgKZxsY5BN/kIQ/x3qLew==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFThF/R+QrvRkIV1hBHLGS/kxclOZ47xujC4nysPMAMfZNyUuCM
-	LX42ZZ5lfc+ocmoj2dNzxDWQgOlIBtX+4+bcDEuVMYVY8KcTLWXnX2t2
-X-Gm-Gg: AZFdTZcDwzS7G9mEjXoPMKiyPH95cyxH4e30gI5Jtel3qYkN4KmTAvgWEKd2wHQdm2S
-	eargpciIOFntd9h6jw2xZCq9fNrd6mYYol+NVfMvnZ8gNqpUnAaze06HlZrZwqbXup6Hw6x3Vrg
-	RFOgZN4LPijkMlkObFHA0yidhDKT+XGSON5+hJXjgatcymU3UOyRFVsw0nlsJ+BfnOnrlrc40I6
-	/urDgxvF30wTWrIfdJUzk0ZaR8FGHXm7W9s1U8tkzCqini8s+coWoS4zRtQApZNf59ABdjfmMQ6
-	76ZAnH9k0ZlQ3YlIOj84BLaOLssZVouaj9By+p8hmF951CtNQ2A/JQ5kiHALPDAxPC6f+ctybhc
-	I/mTs7oPRCfBb5JYXK6S034AR9ZPk6hcj4szW6J3srcQq3dnHiXbjR36uximjgcyc0/D0mPXp83
-	vpjZohF6Efur90LW3JKnkeiJiP23Q4fFnwaZjK4npDnkslCqtHZ+8/Cp/4vpUNjcDemzKnUC152
-	951n+Pu/HddOoLsHOSlCBpaQy57BaEJSLr8WBl1koKGrr39vGUsrqa5xbHRu9AULPMs3v5Q65IB
-	k9HGSmc08sotOoFSxSzw6xIqIGIE7amF1MTwfXeSnoX7Fg==
-X-Received: by 2002:a5d:5c05:0:b0:49d:78ad:a2ec with SMTP id ffacd0b85a97d-4d1e8612008mr29653391f8f.25.1796726143542;
-        Tue, 08 Dec 2026 02:35:43 -0800 (PST)
-Received: from dev1.kernelcare.com ([2a01:4f8:172:1c85::2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm28994317f8f.28.2026.12.08.02.35.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:35:43 -0800 (PST)
-From: Andrey Misiurov <andrey.misyrov@gmail.com>
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	sashal@kernel.org,
-	dmitry.torokhov@gmail.com,
-	linux-input@vger.kernel.org,
-	Andrey Misiurov <andrey.misyrov@gmail.com>
-Subject: [PATCH 6.12.y] Input: elan_i2c - release firmware on the too-small error path
-Date: Tue,  8 Dec 2026 11:35:26 +0100
-Message-ID: <20261208103526.781787-5-andrey.misyrov@gmail.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=GSyDvCEN
+ARC-Seal: i=1; a=rsa-sha256; t=1796733064; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=SzM8+gQmHQtwraIKgfsMCF7123UU/nXMzO/Nfb+72yo33h50kkk/2fpW9Yx4IBq5ewYWjRiIcyHaPn3vPSSC2uFthww+15U8QAkMRjY/3kPec4ufijHX12lIXv2vcyGqyN7gYk+JV8nfaNGOTSveLBf5ZihnG1ak1aNY2IKb/yk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796733064; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=; 
+	b=mCMRLSPk5xcFGMcZXC2D7E7p8Se3BlVrscDsCMJIsFGOVD6MVzfHD/gY9U5BQkvtdT1a7Ir6fgOYPpvjgbepguEVWOSLcwR7ujdqmmefB3KHymug6s3SOXhO1MYELsqiU1FaT6YWuc/e8wwsywPj4Vn5RT9pxF+9aiqs3NjgepA=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=GSyDvCENclOMyPBk/hc0rBcaN/X1+TVZC09OCGJAqe58tuhdwCuxJIo1lN+3oQfSA5wlHjxrMWuhOyBfyc3vQDfZO3bKr/N6ENUiI3RUqByzDk/kJovQfpG6mQn/3CgVGZo43AsDMFLEBgEC5wndBkgBcJsMcIoMfd7V5HyTdrABd4RO6wJ8dbu1ziJrADaRR1X9649FB6LjPdYGH6YKs1xEG/+oQreM1IFCtw6boPRqtNC4vsFGQSmbiWgyt5Zwq24Rsw1Sj3oL3ELLosRrEIOUBsdYNS82H/qEX8lrlY103qtAa9TMNk6YtnlaY8hrteovZIRLjAkRaryGaCkWMQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179673306070643.15377352535779;
+	Tue, 8 Dec 2026 04:31:00 -0800 (PST)
+Message-ID: <5b83cbc277691ce9c317caa25f9d0d9c46135b89.camel@rong.moe>
+Subject: Re: [PATCH 1/3] leds: class: Refuse sysfs writes once
+ unregistration has started
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
+ Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
+ <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
+ <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
+ <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
+ <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261207210156.3639516-5-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+	 <20260709103011.60FE51F000E9@smtp.kernel.org>
+	 <20260723112813.GA3363113@google.com>
+	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+	 <20261207-leds-unregister-v1-1-aambrozewicz@nvidia.com>
+	 <fe88a6272ccc455e74f957fda74ba1e0fcaf70f3.camel@rong.moe>
+	 <20261207210156.3639516-5-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 20:25:50 +0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -97,57 +84,45 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-The 6.12.y backport of upstream 76b0d0baa9ae, commit 3b37190ad3de
-("Input: elan_i2c - validate firmware size before use"), returns
--EBADF when the firmware file is too small. Upstream that is fine: fw
-is declared with __free(firmware), so it is released on every exit.
-On 6.12.y fw is a plain pointer, released only at out_release_fw, so
-each write to update_fw with a too-small firmware file leaks the
-struct firmware and its data buffer:
+Hi Adrian,
 
-  __kmem_cache_alloc_node+0x367/0x5e0
-  kmalloc_trace+0x36/0xa0
-  _request_firmware+0x2ad/0xa90
-  request_firmware+0x41/0x70
-  elan_sysfs_update_fw.cold+0x35/0xbf8 [elan_i2c]
-  dev_attr_store+0x42/0x90
-  sysfs_kf_write+0x114/0x180
-  kernfs_fop_write_iter+0x337/0x530
-  vfs_write+0x54e/0xbe0
-  ksys_write+0x116/0x270
-  do_syscall_64+0x88/0x160
-  entry_SYSCALL_64_after_hwframe+0x6e/0xd8
+On Mon, 2026-12-07 at 22:01 +0100, Adrian Ambrozewicz wrote:
+> Hi Rong,
+>=20
+> On Tue, Dec 08, 2026 at 12:20:49AM +0800, Rong Zhang wrote:
+> > This can be simplified with scoped_guard(), i.e.,
+> >=20
+> > =09scoped_guard(mutex, &led_cdev->led_access) {
+> > #ifdef CONFIG_LEDS_TRIGGERS
+> > =09=09scoped_guard(rwsem_write, &led_cdev->trigger_lock)
+> > #endif
+> > =09=09=09led_cdev->flags |=3D LED_UNREGISTERING;
+> > =09}
+>=20
+> Thanks, that is much shorter. For v2 I plan to use a close variant:
+>=20
+> =09scoped_guard(mutex, &led_cdev->led_access) {
+> #ifdef CONFIG_LEDS_TRIGGERS
+> =09=09guard(rwsem_write)(&led_cdev->trigger_lock);
+> #endif
+> =09=09led_cdev->flags |=3D LED_UNREGISTERING;
+> =09}
+>=20
+> so that the #ifdef wraps a whole statement rather than the head of one,
+> as the scoped_guard() calls under an #ifdef elsewhere in the tree do
+> (e.g. sound/core/ump.c).
 
-Go to out_release_fw, like the other error paths after
-request_firmware().
+Yeah, your variant is indeed neater than mine.
 
-Fixes: 3b37190ad3de ("Input: elan_i2c - validate firmware size before use")
-Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
----
-Stable-only: mainline and 6.18.y+ use __free(firmware) and are not
-affected. The same fix goes separately to each of 5.10.y, 5.15.y,
-6.1.y, 6.6.y and 6.12.y.
+With this:
 
-Same code as 6.1.y, where it was reproduced with kmemleak (20 writes,
-14 objects reported before; 170 writes, none after); the trace above
-is from there. Not tested on this branch: the hunk and the out_release_fw
-path are the same as on 6.1.y.
+   Reviewed-by: Rong Zhang <i@rong.moe>
 
- drivers/input/mouse/elan_i2c_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Thanks,
+Rong
 
-diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
---- a/drivers/input/mouse/elan_i2c_core.c
-+++ b/drivers/input/mouse/elan_i2c_core.c
-@@ -664,7 +664,8 @@ static ssize_t elan_sysfs_update_fw(struct device *dev,
- 
- 	if (fw->size < data->fw_signature_address + sizeof(signature)) {
- 		dev_err(dev, "firmware file too small\n");
--		return -EBADF;
-+		error = -EBADF;
-+		goto out_release_fw;
- 	}
- 
- 	/* Firmware file must match signature data */
+>=20
+> Adrian

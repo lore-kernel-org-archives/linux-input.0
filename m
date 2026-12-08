@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.121
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796752785;
-	b=3emUsZLqDbGZX6VA0V6yqvcQNtT8tSO3oaQxTMbJtmPt/ft0HpdjcNYeu/0W2t8Dpska
-	 lDMa+O7hJsvyRfcdi4DNk/oRKJN66PlOtzt7ZCVdjcv16oxJdHG5CYkINPjHjroAaALA3
-	 TGVM/zqQavdGnn7DDJ/3bJwVU0edVs34UlaeV74g+aAPwIEmoJzgAj9N7QrLDRp0/mIo5
-	 yjc5AsL/8vBkftiT85BXSbP4rh9RKgeW4aR0379xCbPGpL2pEB/j7lCLME/nmG2i726fR
-	 7J4yQ39+5w2TMpRtoqCVn27vEsB+H4+C+8ilQRzSCFJd7QZc8Pz8g8bT1VmBevJoJzQ==
+	t=1796754699;
+	b=DUwqUnbojzbDxoVEHO4ySnbqXcG+ZG0eHVhqHcIBcmNAzBDXgGOV4n0aM07/irQ+eWai
+	 JvJonEpgPwqRAwuf1Hw7rDyRDbzd7nFs+XvdY8d3NzJKMlVcme97Oi9QDVv8s5RqOXZn2
+	 3OoycJd38Sc4wZqckriU/hMGX7/yY0yv49S9thB9F7E3gqBOiWfAiInKZ+F3Xqe/mX/vj
+	 35xTvSnpG0wAWPdzolKf1fZNCHhlNQsGcqQIUkTilxALri9m83BAMVw4pYPiJgFzAUkyc
+	 JI+yWJZ+XpGegj+YAz7EH+5lU5h97rKZgoZPtoE2qwZMinrSVWV4ytmXGvhARm6b/PQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752785;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=i7u6O8giBMpuNj0ITDgEs/Uo571Gf8hKXWEHvlrNx5U=;
-	b=2irOQYC8EiMBHUxrttKl8QzASFnjpVAf+x4FqYayv3t/M9shdn7iv8azFgHUalAe7VU4
-	 9P8FqbKqB/3iewKtt4wiu5L/rZM5mMA4+KBIzl9GC3lQQRF8d+EwmiVVgjrwpZlFf5+C4
-	 smbtX/PC0zlYZuK/5qOmXDFAxpklIYJiBmp2pOnYQm8mwV/mQeWK7mDeZQlVtf6nUloXU
-	 KpfULkweeBwMe4/5jf6E0U8BDfem8cpWu5pYeOuRafGZPlRGehWwP4iNUnGrrNwIEVc0J
-	 wVxxfuf3bjBK7t91fqR9kvEBzBRv9BWZS7GdYCOFaKhp+QG2+lxdRYpj2BE6YNGJPPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
+	b=YHy8IpANYT8+Bwj5zizymOMSgFJ4Yp5rGfYbMTEwJGlfm9UYuOvXiw1lKtGk5+fq79Xc
+	 84alZ48hOGtn7QrTfLPbO7TrvAdnXiSNms31s0B91yFPhpLrPWu4bwr/N7SfVnHwDo4HX
+	 6i2/UZnxoh+bv+kY5KPA2/YlH1Wrt9B2FEQqRIxJIQshfrj1Q/B+fNF9xyJRTtBsNE35r
+	 w+vKWufWKG/e0TVKBPwuROmFeOVrMOzfMNqNo1tH4WZAL2FJh2oYMAVvJSctJfPNHfvCt
+	 qLDVwTOkl/jWQL6yvxG3yaYCE9z9qujO+0A8L8QRBtajeKz0Mv58QEdYQeVBBoUkikg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PoH2uvTK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.121
-Received: from sender6-pp-g121.zoho.com (sender6-pp-g121.zoho.com [165.173.180.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMhnRgW+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.52
+Received: from mail-vs1-f52.google.com (mail-vs1-f52.google.com [209.85.217.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA6F606A31D;
-	Tue,  8 Dec 2026 17:59:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA6F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B561606A335
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 18:31:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B561606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PoH2uvTK
-ARC-Seal: i=1; a=rsa-sha256; t=1796752761; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=D/HGY1Zj2eA7KbpoFXl70pGjRHqSMFG5H7/y8TeqLa81NbWmhmlvOX7T0XiZaTXd6Swfl9+CEP9qI4J870F2+f8FcFzCVDtDfM1k/RIdjBh4doEC9nneC7zlmGgEyv1+ZPlVKi/xqBB3/XsJ/4Rr8RDd8Q6BNp+MoGm68lxYi3g=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796752761; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=i7u6O8giBMpuNj0ITDgEs/Uo571Gf8hKXWEHvlrNx5U=; 
-	b=knndvcIRJgG66k2Q3XshslctSdkgU5h5riMmx4GV5Mzq4ieMIJuwn7d0lgw7dbpk/MNUNAVAuGjUTcmhk7d6GDyBZYhm89rohEkBNKtuldqrO5LtOOAyclhsDTgIKTyB1KHE1n6Zo5pjzefWWt4W0RbNGVdimqzGZ6uIbqWqz+U=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=PoH2uvTKL6R1JbqfKP0lTe4DNK4h+kdZA3v4Eh/fAPbmQQnY7ydFYdGcEKBXayRDUyewJgMnlm1TI5j6Sxeg4vWQHxA1wmCPqmWIezyN9IrApTQNNqDqQSLUhBMphg4cNRkdlwvR4mXiXDyo3Bqy2LTWT+nnCkOug2EZISAk5K9vntMbcmNBcJQStcfbscmQcNMIzCTMsi+yGKc0PgzEf9BBStu1/jIhXep09KBiePFA8W9QyaPp/ql+d5ZbrskRFnPBrxb3AJUJZbw1/HU2ENO+TsckDnSowFHTcFbeFI8Z50kHvsjUWvQEBIBsy+dxm13U9NNehR8BqcB4XhG6uA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=i7u6O8giBMpuNj0ITDgEs/Uo571Gf8hKXWEHvlrNx5U=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796752757579909.1003025724476;
-	Tue, 8 Dec 2026 09:59:17 -0800 (PST)
-Message-ID: <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
-Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
- while sysfs is disabled
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
- Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261208172701.523788-2-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-		 <20260709103011.60FE51F000E9@smtp.kernel.org>
-		 <20260723112813.GA3363113@google.com>
-		 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-		 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
-		 <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
-		 <20261207210156.3639516-6-aambrozewicz@nvidia.com>
-		 <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe>
-		 <20261208172701.523788-2-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 09 Dec 2026 01:58:13 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMhnRgW+
+Received: by mail-vs1-f52.google.com with SMTP id ada2fe7eead31-7d65662077cso33501137.3
+        for <linux-input@vger.kernel.org>; Tue, 08 Dec 2026 10:31:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796754698; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PU3kK7RL9i9ZfnDhPqH83OHEl1Q4fpyMmtX8hRDs6nZ0PQSmpzA5NxYHDutg05DGTG
+         02fXgWaqV+XOllZj6yFa+mMfqqcep2Oi4unv/MUDK1/enIpfORznXjFLBjgPz48Osm9b
+         lU4oWl+x5+gE6E6xZbHOLrShBFImiDcPsCQyotmgJ10OZEVYvmMJ8Myep83rM3GMloiH
+         cTmdMu9tCXr/C7Q5PUmjzk/9oV3/i4rsVBOTUBSTWNalUvr4ORq3NGrihV0uAhXJycHY
+         QN0Wv1L2rfUgNWF/Tu5T2towe8HwT7klwbM8qTtrlGLxJ+WYiFioURkwCfsB2Pjcolfp
+         7vKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
+        fh=ASgoHFFpFQGhQk6ggYFHZE7ywKHKclSe/Z9EYd9x68c=;
+        b=OYMkXaMdPHYiLTkO3+VluB+1D14spDjLHysAIPtStvU8j9LQoC4QtvyeX9ajIt1Wt7
+         cxTgEj7BPyv3REtVGMFr19bto1dg1cGJCTPSGBNZl2eoUMbNS3OU2q6pces36lsxGGHV
+         f/LYqxxtqlVFzw3qEX9P0R4hBB4yD0wWA+eYnci3bgxEYFaW9fJAGwEF7DUJRp+0u267
+         vPiFNth9VDHD3H3MwSjxFmOHcdurQXObHzIeVi7ixcIlXKZaqu8msThuFq6HkuBSNS6w
+         zCWH6t+TTBTD0RUNSdNX43HEBgdw+AZixVQgehqwTzi4XMHP6e059HO1gN5fh65DBDtH
+         TULw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796754698; x=1797359498; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
+        b=hMhnRgW+cVT3SOMgOTZp73cy+dNeRkFKHluxwA608euM6gfkM8GDYbDV4o9XDeQAyc
+         lI76xclnaWJdbDN+9dwIbRffW6o/bVqJCJ1x+7220sTZX4Z3b8u27QNPK3yDuRToeEio
+         NesAn8U14n/qpLygxszHJWEDgxaZbZectaCz5qpgpUHEf2ZR+Cwj+TSEboQAmskc1+xt
+         l87J5fDmINgsKLP+QrCZOGWbrX+D2Qn+PSpr5FUkRMCtWBGN285LIA91IG0cAWbQhjE6
+         ecUyyc8dZPHrFTiJ9uwrz1L3AzDGnH9v3hbuZ2lKaVboChEqWCOna5unPxUCf4mdEFjW
+         cVMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796754698; x=1797359498;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ql4TkU8+sxtPiFVvfaG0OcorSfaudSBa80VcTU4BdBQ=;
+        b=nZSbUdejaBlcv5pKOpfq/R+hPYFQNl2Lrt8er5I7XAs3LB04T8Dpf9yL3KTarw7INK
+         KlON6ugIv1p6pLkI9jXMCNAkwWZXbJhcK/V0um6C3Bdlszghht2mFEQvMOD0CZ3Kdae+
+         UrmzuhL2y3PO7mHtD/L09q2tlDK8xmwiSdsKN5x6Sw5MyVCm3houu1Xfkq2JS3iGvlUv
+         slCdzmtSc1tNoYaF2P/4hZiDdwFgi/xBI3PQKfYMxxOYwEIW/0g7LtoqU0mbOjcH5/Fn
+         eDud6HM9gVLPX0kvSnp9VlsUiJy35bV6ufIde1PPjBOaKmrdu3YrM6IdjtQ0fGJyHDWK
+         yJog==
+X-Forwarded-Encrypted: i=1; AL+hErHm9R1yAq3KNMt1mIzVfnw4gjgFBhIURK3Mvd64E4+fowrFbFCdzxt5EIDAev+Ohmaza2zWBl92jwE7LA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGRJC7mH1+4OCJSKTsJ+opEeyXnhOIFdQLa+cLYHeruDXHxU64
+	wpVbInPwd1CpX2sw+jiQqYWe/enyA1zsYg5QtgPcJRwOQ18t7iFf7r4BA80oCmsUCfI4zUXuTNk
+	3JaYLLMhnsbGrbPRlYq+nEIHRGEEk040=
+X-Gm-Gg: AZFdTZd8NuNmLpf9hz2gCF3N0zkp1cVX3KwtXRzdj5DWLm4WlHNtHgrFxiFdrg+B1wT
+	30BLsEMRxA8WgIVUkNoKzATDSxjh7qeAQ60SKlz7GdlYkwURzjwtvaj0HD/vnSnTjt0yI3S7SUQ
+	oBQqnFLzkMLOwTRzc6YLTwGHY63zqLdIbuwQrNPNejDt9XXfjk2eAypLQznc/rMvM6ClGoeZxrs
+	pmO3mmiwO2p9XOpjrU6wb5ydktY2SOPigqz637A3PUAATuY/yBeHE9Ff68sBFRzZoL7jFeWO2nn
+	FfiY/uQp3TAqaMOp0B/MiFlsVCj6J8xD4RMQgOucCc2H65xq1s0EnCLtLUSTF4kDkjuYct3KhJH
+	I8s0ljJVnpMTFnaZoIAeUd38EY2LcDctEe4+3U4MW8zEdq47PgzbP+6uboRCMidZ+B6uQP+P7Fu
+	boHU/caWObCB5NbDx6r+Ovh+Ka+OXc0/G1PpPMHjcN+kZlNd/c0Zlg1kGqWr/aACrW8XKFFywWn
+	qPs2kiw/e2nlMVySNfA0PV0DqnCClI=
+X-Received: by 2002:a05:6102:6cf:b0:7d8:7198:9ff with SMTP id
+ ada2fe7eead31-7db48ac8f3cmr61428137.5.1796754697899; Tue, 08 Dec 2026
+ 10:31:37 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -86,73 +106,90 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
+ <2026120809-stubble-disloyal-f8c7@gregkh> <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
+In-Reply-To: <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 8 Dec 2026 11:31:26 -0700
+X-Gm-Features: Aa3M54pwP_ChFYes77yYFEyJHk8oNUU3pSOo_jtcQSuOnecEE-Cx7FAOnOjtRnQ
+Message-ID: <CADvTj4o=rWqqEg4Kn8muLfXRkX4ECsNqRgRczunuG0NvhAUF6g@mail.gmail.com>
+Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, Daan De Meyer <daan@amutable.com>, 
+	Christian Brauner <brauner@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, 
+	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Adrian,
+On Tue, Dec 8, 2026 at 6:29=E2=80=AFAM Jens Axboe <axboe@kernel.dk> wrote:
+>
+> On 12/7/26 11:12 PM, Greg Kroah-Hartman wrote:
+> > On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
+> >> Hi,
+> >>
+> >> ttys have no way of being told that a single read or write shouldn't
+> >> block. IOCB_NOWAIT is never looked at, and the files don't set
+> >> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+> >> io-wq or issues it inline once poll says the tty is ready, where it ca=
+n
+> >> then sleep in io_uring_enter().
+> >>
+> >> Patches 1-2 are prep. The line discipline read and write ops get the
+> >> kiocb rather than the file, and the read op becomes an iov_iter based
+> >> one, which gets rid of the 64 byte bounce loop and the cookie
+> >> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+> >> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+> >> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+> >> failing a nowait write with -EINTR because io_uring task work is
+> >> pending, and patch 6 adds a selftest for the io_uring case.
+> >>
+> >> One behavior change to note from patch 2: with VMIN above 64, a
+> >> non-canonical read no longer returns after the first 64 bytes.
+> >
+> > So the goal here is to use io_uring for tty connections?  While that is
+> > cool, who actually needs this?  Are people doing lots of tty connection=
+s
+> > that they care about the overhead of a normal read/write?
+> >
+> > Ok, as I write this, I guess cell modems would care as that's how cpus
+> > are tied to them for network data, but even then, the overall speeds
+> > seem quite low to require io_uring.
+>
+> The goal is not specifically to use io_uring for tty connections, it's
+> to ensure that the kernel drivers are sane and predictable and allow the
+> use of proper nonblocking IO for any device type, really. We have a long
+> history of shitty and unreliable nonblock semantics, and let's not get
+> into the historical mistake that is O_NONBLOCK!
+>
+> And while tty and model speeds are obviously low, there's no need to
+> equate io_uring usage with only being for the fastest and lowest of
+> lateancies. While it does do that, it's also just a generic async
+> interface that you should be able to use across any file type,
+> predictably.
 
-On Tue, 2026-12-08 at 18:27 +0100, Adrian Ambrozewicz wrote:
-> Hi Rong,
->=20
-> On Tue, Dec 08, 2026 at 08:26:31PM +0800, Rong Zhang wrote:
-> > Could you please arrange them like:
-> >=20
-> >    My PATCH 1-2
-> >    Your PATCH 1-3
-> >    My PATCH 3 with only `guard(mutex) led_update_brightness()' and no F=
-ixes:
-> >    tag, see the attachment
->=20
-> Thanks. I plan to carry all three of your patches in v2, your reduced
-> 3/3 included, after our three fixes. Your 2/3 would then convert our
-> check too.
->=20
-> > Since both calls have to be stripped away, there should be no blocker I
-> > guess? You can add Cc: stable to my PATCH 1-2 so that they are backport=
-ed
-> > as needed.
->=20
-> Right, that blocker is gone. In our order your patches need no Cc
-> stable, and stable takes the fixes without the two cleanups. In your
-> order, our check sits on your 2/3 as a plain "return -EBUSY;", and a
-> cherry-pick of it to a stable tree without your 2/3 applies cleanly but
-> returns with led_access held. Your 1/3 also does not apply to 6.18.y or
-> older.
+One rather common issue I've run into is that uart TX doesn't have
+a good way to provide frame separation, we can kind of hack around
+this issue in userspace but it's not ideal so I had prototyped using
+io_uring to allow submission of multiple opaque frames:
+https://lore.kernel.org/all/20261208-submit-serial-framed-tx-v1-v1-0-07c775=
+4dbdee@gmail.com/T/
 
-If your PATCH 2 goes first and mine is queued later, there will be a
-back-and-forth change.
-
-Usually it's preferred to avoid back-and-forth changes as long as you can
-rearrange patches to get rid of them. For example:
-
-Your PATCH 1: leds: class: Refuse sysfs writes once unregistration has star=
-ted
-Your PATCH 3: leds: trigger: Do not attach a trigger to an LED being unregi=
-stered
-  My PATCH 2: leds: multicolor: Adopt guard() for mutex
-Your PATCH 2: leds: multicolor: Refuse multi_intensity writes while sysfs i=
-s disabled
-  My PATCH 1: leds: multicolor: Adopt sysfs_emit_at() everywhere
-  My PATCH 3: leds: multicolor: Update brightness when reading multi_intens=
-ity
-
-In this manner, all multicolor stuff is also gathered together so it's
-somewhat tidier.
-
-Does the order make sense to you?
-
->=20
-> > For this patch, taking the advantage of guard():
-> >=20
-> > Reviewed-by: Rong Zhang <i@rong.moe>
->=20
-> In our order this patch would keep its v1 form. May I keep your
-> Reviewed-by on it?
-
-I don't have a strong preference about this. You can keep my tags anyway.
-
-Thanks,
-Rong
-
->=20
-> Adrian
+>
+> I sent out 11 short series for this, with the hopes of closing all of
+> these gaps once and for all.
+>
+> > Anyway, sashiko turned up a few issues, if you want to address them?
+>
+> For sure, I'll take a look at them.
+>
+> --
+> Jens Axboe
+>

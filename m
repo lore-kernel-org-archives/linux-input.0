@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796690864;
-	b=AEm9o3VSgiYbxQj4ZjpuZ+9UWNbRmiJ6BcyoYGcqprXUPvk2b/vh0CJR5yw2HhMBFUSs
-	 D92gmhCUgONTpJpqpJCwp7n8nlCm9vhXTdLq0LjYndingEBf7ndVrNchdTypUB/Sur8oF
-	 /eMlLX+r2kPD+NWtxXZKdyUoR+naHWDr8EIDT4iwsZ9m3aejkNZneJhj3cklexyV67VBp
-	 ZAEFOFUs3ZuOekaYf4ZVxZfW4cOkAr/KIYqDQvqzZmijt1Xtw8MaObCIbcW3qmCaFVn90
-	 y47lpEGLkFeobjjV0ULFU8UaocR+u3MG1FXiuxAlCXyn7eGLWD327XsDd9WJ/8r3Hrw==
+	t=1796691214;
+	b=X+MN3swQdRhroJJ/h90YKoitPJm6Bjwo8S4U4FOB8IIk9iVSZsqULD5B6PQdlOkyhSxY
+	 +v2suzgDHrOEdE4Q9KLrIvyhExRczNt/V9iJ9njyPyO7C4TyqdvTQ3MLh7tip1n9OwtLN
+	 wi7q8/I+1wrJrE0+EfyxAb+fUX8XtUcqUVLCUGazrwR0OuoaHzoth5Pyd59M2TEqfhKWt
+	 aHrW7jgU/DFuk81/17tG2MFJGuqWyXCQ6HXMmExCWpivp++fsbkZYLFdI8ET2esz/GEkH
+	 C+hyjjtjU3ZeOK2h5KuSnO81KxgbsLGmBQugL53bWi6cjBrpy1kFkoNwSY2k9a6chiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796690864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691214;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0WauYnUiQuJzEBH+4djktKJQhj8+IpV/a81DA9umm8o=;
-	b=ldv2q/q17HNfH6KpOXMqjM9XSQTCLM3L7483/ht0ciQEY1D9uiZnAt5hAq0t46wg0mlr
-	 iVPjXD78E/Pr7EhgUBpWx1hCHJgspB/KhoMN94cWWnOwtAAdRXQJgt5PJ9imBq3mULtkg
-	 h1RamaCWfm0Uafw37ICtIX3UX5vtE+RFzHEhp5c5sz76zlqsmfqRwZ69eKqE0rOKYys9w
-	 gnjPtJ/0JG7QTPF/82YHjB2CEQngrlRr8KH2ybZYkcDHxGxjkWg+ueAFYhqovcoJzblkh
-	 VeXfKq2hhZrBB3MWrRRv59SzpTEd+buJte1ioadE9cSwCLAir979MPM60yLAitBYocA==
+	bh=F6P0VpRTwo5oospJCvvb6vlgO/pR7VhAM4kOgNV0Wt0=;
+	b=Sfy67eUt9FvVQwXObtzb7bUBkZNe+qafNGz0ghe9mYIyRuE+On0AcYwQ+bhZ4b10InBO
+	 pXpzklpUK8nq+Qa8r8sGBZpI98+1K7BNOQYiXb7P56Sc7xTGIsDfN1PEZ+d0zqm1kIMJ/
+	 SSSmOgS+pzX1D0Mxb4Ao0CyYD+SfVLWiW3yh/fOoZkfBRC2KLDm73I/lXXLDmApemvsKv
+	 WcCz/pSpKYB+LHRP5tAnXx1emlTUtldu1y7J3vckwaahJim/QDsREvU9m1jdS+Zt62wVW
+	 Am1V7sswfQKKGQBoIWcr0Y/o4TdE1Pw7TZhqAHW6bigMnhU8L+mhMn2YoRoNk9T3y8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYDIB+Is;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYbzU1pO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F053A606A31D;
-	Tue,  8 Dec 2026 00:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72004606A31D;
+	Tue,  8 Dec 2026 00:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYDIB+Is
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DC261F0092B;
-	Tue,  8 Dec 2026 00:47:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYbzU1pO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DCB1F0092B;
+	Tue,  8 Dec 2026 00:53:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796690863;
-	bh=0WauYnUiQuJzEBH+4djktKJQhj8+IpV/a81DA9umm8o=;
+	s=k20260515; t=1796691214;
+	bh=F6P0VpRTwo5oospJCvvb6vlgO/pR7VhAM4kOgNV0Wt0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AYDIB+IsxPsqft5uRKkf6UGBVLozSctIiLFrSeooBWZHZdF/R6cKfD5DLtow3NlNs
-	 QXlmKAK3COyEofsQszjuwvgaxMT76l3lRHWQpRcZcmdSUDymPVEOnKVIpspQaAkMNJ
-	 ZpJ5zeD9ZgXwgw0/U9Lq0cs83B3a9I+FEoP3HvMvQTQzWfIkXJnf6vOvCyStoMTz2K
-	 3UpqLB4iExs5nLrYOgz8y69wmjmMT+xZfXd6Nj+dxJeBF3faQP/DJH/b5AyIre5T8K
-	 w59I7nCceBBEhrieAIu0PKcGxfRwzaSWSN94UiQot7DBGg3R2ygxZh5LFw4+Am/F33
-	 h4YD9138GFqxQ==
-Message-ID: <sashiko-outbox-255491@kernel.org>
+	b=LYbzU1pOkc3o/L4lTvwaAFyXPFakI/Rt4npOud+VttwmpH74mnZBNWGFguRvd6LL0
+	 1NJdests5O3szgiKif96v5lxhcx4pK8fvXdpbLj1hpR97BtdjKqq5cKP9tpSrbzBTo
+	 I50Jyk3lXLr4Kh97fjwew7UFjAEQMY5X2XrDH/XL1gyxQsjSbuKhAE59vA56uBe0Jv
+	 u2kv3abuSDzT7DP6k08gNLbFz2s4igRcON4OJSMkioty3wmmGWms3E3MDoOGagJf7z
+	 IuntfPgCFqR04KH6cQWzbhEEP9D9DxHeGXxNy1MkBj1bWJBRrtTKbRuHw8WJe/GA9n
+	 3BThyTNbQpa4g==
+Message-ID: <sashiko-outbox-255496@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/6] Input: aw86927 - widen the AW86938 boost mode
- mask
+Subject: Re: [PATCH v5 5/6] Input: aw86927 - handle the AW8693X play and
+ boost register layout
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
 Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261208003938.641444-3-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261208003938.641444-6-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261208003938.641444-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261208003938.641444-3-xiaqinghuan@mail.ustc.edu.cn>
+ <20261208003938.641444-6-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:47:42 +0000
+Date: Tue, 08 Dec 2026 00:53:33 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,60 +61,100 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] input: aw86927: unused boost mask change contradicts commit
-  message
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] Input: aw86927: missing Fixes trailer for commit df53055c540f
+- [Low] Input: aw86927: commit message inaccurately describes per-model
+  bits
+- [Low] Input: aw86927: direct return in aw86927_stop() breaks input
+  style
 --
 
-commit c87fe8253fc2fd4b05a5892b235e6276e8a84946
+commit 7b7a70e747f2d319a0ea529576e01391612e223f
 Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-> Input: aw86927 - widen the AW86938 boost mode mask
+> Input: aw86927 - handle the AW8693X play and boost register layout
 >
-> The boost mode of the AW86938 and AW86937 is a two-bit field at bits 6:5
-> of PLAYCFG1, but the mask is defined as GENMASK(5, 5).  When the driver
-> selects bypass mode it only clears bit 5 and leaves bit 6 at whatever the
-> bootloader left in the register, so the part may keep a boost mode that
-> the driver did not ask for.  Widen the mask so that both bits are
-> programmed.
+> AW86937 and AW86938 share the AW86927 register map with two differences
+> that matter for playback:
 >
-> Fixes: df53055c540f ("Input: aw86927 - add support for Awinic AW86938")
+>   - the boost mode in PLAYCFG1 is a two-bit field at bit 5 instead of
+>     bit 7;
+>   - stopping is a two-step sequence: select PLAY_MODE_STOP in PLAYCFG3
+>     and then issue GO in PLAYCFG4, as the dedicated STOP bit does not
+>     exist for these parts.  A standby timeout after that is a real
+>     failure, so return it instead of forcing the state machine.
+>
+> AUTO_BST is at bit 4 of PLAYCFG3 on all three parts; on AW86937/AW86938
+> bit 2 is BRK_BST_MD, which selects the brake-boost mode and has to stay
+> clear during RAM playback.  VBATCTRL bit 6 keeps the same meaning as
+> well: 0 selects the software tracked VBAT value, 1 the RAM/hardware
+> compensation.  Program both bits per model instead of assuming the
+> AW8693X layout differs.
+
+[Severity: Low]
+Is this last sentence accurate?  AW86927_VBATCTRL_REG in
+aw86927_play_mode() is untouched by this patch, and
+AW86927_PLAYCFG3_AUTO_BST_MASK is still programmed identically across all
+models; only AW8693X_PLAYCFG3_BRK_BST_MD_MASK is gated on the model.
+
 > Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
->
+> Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
+
+[Severity: Low]
+This fixes AW86938 boost-mode selection, BRK_BST_MD clearing, and the
+stop sequence that were broken when AW86938 support was added.  Should
+this include:
+
+  Fixes: df53055c540f ("Input: aw86927 - add support for Awinic AW86938")
+
 > diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
-> index 6d09e5e96b2a0..b9b7315a5dbe8 100644
+> index 699c92a1ce8ce..bd5bd6313c1b8 100644
 > --- a/drivers/input/misc/aw86927.c
 > +++ b/drivers/input/misc/aw86927.c
-> @@ -44,7 +44,7 @@
->  #define AW86927_PLAYCFG1_BST_8500MV		0x50
+
+[ ... ]
+
+> @@ -312,23 +324,38 @@ static int aw86927_play_mode(struct aw86927_data *h=
+aptics, u8 play_mode)
 > =20
->  #define AW86938_PLAYCFG1_REG			0x06
-> -#define AW86938_PLAYCFG1_BST_MODE_MASK		GENMASK(5, 5)
-> +#define AW86938_PLAYCFG1_BST_MODE_MASK		GENMASK(6, 5)
->  #define AW86938_PLAYCFG1_BST_MODE_BYPASS	0
->  #define AW86938_PLAYCFG1_BST_VOUT_VREFSET_MASK	GENMASK(4, 0)
->  #define AW86938_PLAYCFG1_BST_7000MV		0x09
+>  static int aw86927_stop(struct aw86927_data *haptics)
+>  {
+> +	bool aw8693x =3D haptics->model !=3D AW86927;
+>  	int err;
 
-[Severity: Medium]
-Is AW86938_PLAYCFG1_BST_MODE_MASK used anywhere at this commit?
+[ ... ]
 
-aw86927_play_mode() still selects bypass mode with
-AW86927_PLAYCFG1_BST_MODE_MASK for all models, so widening
-AW86938_PLAYCFG1_BST_MODE_MASK is a no-op here.
+>  	err =3D aw86927_wait_enter_standby(haptics);
+> -	if (err) {
+> -		dev_err(haptics->dev, "Failed to enter standby, trying to force it\n");
+> -		err =3D aw86927_play_mode(haptics, AW86927_STANDBY_MODE);
+> -		if (err)
+> -			return err;
+> -	}
+> +	if (!err)
+> +		return 0;
+> =20
+> -	return 0;
+> +	/*
+> +	 * The AW8693x reliably reaches standby through the stop mode above, so=
+ a
+> +	 * timeout there is fatal; the AW86927 sometimes needs the nudge.
+> +	 */
+> +	if (aw8693x)
+> +		return err;
+> +
+> +	dev_err(haptics->dev, "Failed to enter standby, trying to force it\n");
+> +
+> +	return aw86927_play_mode(haptics, AW86927_STANDBY_MODE);
+>  }
 
-The macro is only wired into aw86927_play_mode() later in commit "Input:
-aw86927 - handle the AW8693X play and boost register layout", which has no
-Fixes: tag.  A standalone stable backport following this commit's Fixes: tag
-would therefore leave AW86938 boost mode programming broken.
-
-Also, aw86927_probe() runs both aw86927_hw_reset() and a software reset
-(AW86927_RSTCFG_SOFTRST) before configuring PLAYCFG1, so unprogrammed bits
-start from the chip's reset default rather than bootloader state.
-
-Should this mask change be folded into the wiring patch with the Fixes: tag
-and an updated commit message?
+[Severity: Low]
+This isn't a bug, but input subsystem style prefers avoiding a direct
+return of an error-returning helper in functions with multiple failure
+points, keeping the expanded check (err =3D aw86927_play_mode(...);
+if (err) return err;) followed by an explicit return 0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208003938.6414=
-44-1-xiaqinghuan@mail.ustc.edu.cn?part=3D2
+44-1-xiaqinghuan@mail.ustc.edu.cn?part=3D5

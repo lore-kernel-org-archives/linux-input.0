@@ -1,47 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.209.10.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720722;
-	b=qPVRzgrzAY5iV+dqdyCwtRyLzum4ebx83bmGJf7k01GW6MrVfBAq0HSMd49jraRNleBv
-	 svzXUC3TEZqWf5JVBEii2oaiSLrNCiKq4GaoS7iXDeGsfmS+8WgVW01k5HcMYvPCERwQy
-	 FKLo1dZTn2u6Y5DU6w+mYUq0E0yhPJLKs4ikovIpfyQIbFcOfxviyBgeRIET5b20+HAPd
-	 8/2YtrFVPw8OO6ZUXAjrxg/EO4IsxMZuE4jMjQ/Cduu6F2zqVI6Rq0+FsCmNTPei1+A+i
-	 bgqawRxRbaOKDmpfyMKU3lQolSbG8+eOoojIDJLzjZ00CnWCueaOHro6tw1uRTAPB5Q==
+	t=1796722551;
+	b=At+6BhRiJhbw1hzEoLnEUGRlnp9LYTtBJc3WFj5GQhkrhxMnlxBd6PVcx10xh/gEEIFO
+	 J3/u5zj4y3Lh2qKBV+R2xOuA3LhtsBxsX28Q0EhsIwT/KHTplBgI0i7GSCeUAYzCqVrDK
+	 lMTMN87nho8nL7STTRJ3dEPGkqrO0qnViCLNv4duwmmF4Zn+5hNDkfzyeF+YNzkIcWJvK
+	 AEPGk1m0QlNbGcTGRYbTJ7k/rKZqPSeOv1SI8O6nnpW7o1QrMC+QTgrVMAQs4Nr7gIIdB
+	 2Q6MzscTbt86IwwArziFBd+p16y7Q1Bzk5tpVHeDSntuH9ccHproICFx/i+x82v4cvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720722;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rqFL1eAdA24BZfWaN5Fmt6W/OAgg1krSDtIlWhyFJF8=;
-	b=iTLoqTchHsWPkFiX6HApX5vQPOnZuR4wkeLKnotdi5fnsfk7ZE4JtXL6QirjUF/H+mkj
-	 SmaXBFcVmMVqd9U5D9prTv/FQvWfY/HByEzuSGZ83ruA+ChhUZybWIHF6X6fRQRt5QbQ3
-	 qXMc2bI2ExJm5puVQm8hw1B+cWBw0aoEtLbE3VzcZKYofrVWu9ld9lJ+XMGZgwtwv6UOg
-	 ZvuJAjuMriaznT8Z5n+iY05Az5kQfL1EexndsE0QxcDoPJYV300A+XhMNTZEn1OjYy4+y
-	 H8I0jdw6JszIzH0jD4afu4ZIVakgIbVmXkIMgJXO18UuFBO4QmczKO0krFrt/ppFy/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722551;
+	h=DMARC-Filter:Received:x-libjamoibt:DKIM-Signature:X-Hornet-Cause:
+	 X-Hornet-Score:X-Hornet-Verdict:X-CNFS-Analysis:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=JiPiXaCoEq29WyD8juSGZBiuoFKAZXMxzbW06bL9iLM=;
+	b=aCZTVg86kZ+b2anL4B0/kTd27VSRqqsstcrEZWSGQ/ggsfXuwZVFiDu5+Bmz2goIqZXO
+	 mIqXZSTNB43Vf7rOD6XzJI3jzMhjU8MT0fOVICsQAvn53y+L6QEW7c2h+D9GYjn0ViOd+
+	 LQBdWiS1YsVXCqJ/cU0/oDQk9RAAN9h8bBzjlaaBePF49Zlr7JILDoXlzamR9cgg2EDy5
+	 6OtUuTn3Osya2S8SPjRm4r4dvJmCUb7gE6hRHWNqNrLNr0rAlJjVRM0MsuctXFYGKSu6y
+	 LE8epQEyzZ/bSU+lKYjVgrbllSJrJtLqjUkYvsL1MGvxQoRDmvJ6OElbhlwYcsJKdCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXrpXquf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=libero.it;
+	spf=pass smtp.mailfrom=libero.it;
+	dkim=pass header.d=libero.it header.i=@libero.it header.a=rsa-sha256 header.s=s2021 header.b=n2+rKSmc;
+	arc=none smtp.remote-ip=213.209.10.32
+Received: from libero.it (smtp-32.italiaonline.it [213.209.10.32])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDCE606A338
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 09:05:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E20606A33B
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 09:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E20606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=libero.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=libero.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXrpXquf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FCD11F00A17;
-	Tue,  8 Dec 2026 09:05:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796720722;
-	bh=rqFL1eAdA24BZfWaN5Fmt6W/OAgg1krSDtIlWhyFJF8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=BXrpXqufkQ/OfaWssgSu0JwpUjPUjRXSlqgHVTPPxx3Y7B5Vird/ruFbozVbRWrP/
-	 XkFRLVjUEGr4205LSOapH5hcx2Jt3PRumMbN2O//XK+3Ebd+US7bzSnPHbtN06nENp
-	 W3mxvlulyes/28ejjh90dsCHygWIxgz+6mgu4ISotP9udXxNfbTczXTUUn7Zv4mhRZ
-	 /zVovHgxhxB4itz6B4spJvHxRtxi85r4cydHgwbji5hJEeximm1b28uaHEC54XGCOH
-	 a0xEOXmsxtUutNPiyqnNh82lKHniZd7xWh8j9yYIthFyqN/DxJ7sKCl09qJMWZ+N1d
-	 vINxDA5VKXtfg==
-Message-ID: <daa86190-c990-4a59-95bf-6ce986cc4705@kernel.org>
-Date: Tue, 8 Dec 2026 10:05:18 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=libero.it header.i=@libero.it header.a=rsa-sha256 header.s=s2021 header.b=n2+rKSmc
+Received: from [192.168.1.19] ([212.24.26.3])
+	by smtp-32.iol.local with ESMTPA
+	id arbpxcNGCjSuUarbpx2wUR; Tue, 08 Dec 2026 10:35:42 +0100
+x-libjamoibt: 1601
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2021;
+	t=1796722542; bh=JiPiXaCoEq29WyD8juSGZBiuoFKAZXMxzbW06bL9iLM=;
+	h=From;
+	b=n2+rKSmc9zhpCafwGMwHLqqmXNdiY/+rGvoLqoVqH3mBPXNyDIHmSztrakPZTUkfZ
+	 Ez9UIsqKmTmrfBKP/457qgwvw/8535vWNWXDepeByvSeHXdZaLsUzb/UI4VSp6NXls
+	 AKiNQfVxP5OMkW1wWTeuFyfF/3rS+qz8nfTuPC3YBGgxTmQpRtFlFism9Y0Dr9jP9t
+	 Vrl1g0xG1om1ZsFoTsiOVDdPT3BgKnE+k1AuILMa+diMthkhbTZejrbb9qOsOd3nnD
+	 KqneN97nprVnQBDEke1C3TzGtwEcTu7stqjuZZ3EUtR8KtZgURC/0/dOEP1m/+E+wS
+	 EnDFyktD5KZ5A==
+X-Hornet-Cause: gggruggvucftvghtrhhoucdtuddrgeefjedrtddugdelleeljeculddtuddrgeefiedrtddvmdcutefuodetggdotefrodftvfcurfhrohhfihhlvgemucfkvfetnffktefqpffnkffpgfdpqfgfvfenuceurghilhhouhhtmecufedttdenucenucfjughrpefkffggfgfvvefhufgtgfesthekredttddvjeenucfhrhhomheptehlvghsshgrnhgurhhoucfvuhhrnhgrthhurhhiuceorghlvghsshgrnhgurhhothhurhhnrghtuhhriheslhhisggvrhhordhitheqnecuggftrfgrthhtvghrnhepudeiteelveelgfejgfevfffgfedugfevtddtjeejvdeuueehjefhgfekfeetgfeunecukfhppedvuddvrddvgedrvdeirdefnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehinhgvthepvdduvddrvdegrddviedrfedphhgvlhhopegludelvddrudeikedruddrudelngdpmhgrihhlfhhrohhmpegrlhgvshhsrghnughrohhtuhhrnhgrthhurhhisehlihgsvghrohdrihhtpdfovfetjfhoshhtpehsmhhtphdqfedvrdhiohhlrdhlohgtrghlpdhmohguvgepshhmthhpohhuthdpnhgspghrtghpthhtohephedpghgvohfkrfepkffvpdhrtghpthhtoheplhhinhhugidqihhnphhuthesvhhgvghrrdhkvghrnhgvlhdrohhrghdprhgtphhtthhopehjihhkohhssehkvghrnhgvlhdrohhrghdprhgtphhtthhopehtohhmrghsiidrphgrkhhulhgrrdhofhhitghjrghlnhihsehgmhgrihhlrdgtoh
+X-Hornet-Score: 0
+X-Hornet-Verdict: clean
+X-CNFS-Analysis: v=2.4 cv=Vr0Txe2n c=1 sm=1 tr=0 ts=6b17cf6e cx=a_exe
+ a=YI0wLCxogft6gwSgME9GDQ==:117 a=YI0wLCxogft6gwSgME9GDQ==:17
+ a=IkcTkHD0fZMA:10 a=HGtHNy2hbrhMQZMGSCoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+Message-ID: <7570e2dc-65d8-47c4-8ef1-2e1fcce8dc29@libero.it>
+Date: Tue, 8 Dec 2026 10:35:41 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -52,103 +64,69 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] Input: atkbd - skip deactivate for all HONOR laptops
-To: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, Rey Sky <2649730335git@gmail.com>,
- stable@kernel.org, zhanjun@uniontech.com, Mingcong Bai <jeffbai@aosc.io>,
- Kexy Biscuit <kexybiscuit@aosc.io>, kernel@uniontech.com,
- Donglin Lyu <donglin_lyu@outlook.com>
-References: <20261208-honor-v3-1-a98dd1ba78e9@linux.dev>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261208-honor-v3-1-a98dd1ba78e9@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Language: en-US
+To: linux-input@vger.kernel.org
+Cc: jikos@kernel.org, tomasz.pakula.oficjalny@gmail.com, oleg@makarenk.ooo,
+ bentiss@kernel.org
+From: Alessandro Turnaturi <alessandroturnaturi@libero.it>
+Subject: [PATCH] HID: universal-pidff: Add PXN VD10 Direct Drive wheelbase
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfK2Sm+NwmvQqOLVVYtDWBcH7ciPu8653Hx+WCMaRWrLuPw/3u//XmmYX5CKaNq5hlVQckZEefvoBQBeV4dq1Xibeg+a/HGbnSDGVEptZLcuc3vy3IfnU
+ lqeEr4h5N/XqngZNy9PYlUBBnQvAi0kObmzCx/Yk33nI85iccG4UwWq8JAertD5hFEofY8Oa1y2qO9u1cbu7TZDIGyhPJQVfnGmFVknNKGf3ffa/YtEooMM6
+ +0TjJU1R+KWKcGU8sfF45HGUJ8FuQuejjfy0zwtcKNIYKZ9xrO/LHPnF55+MljoRQAs9oWi59EVJ2vacWiJddqOZtEkfO9ugOw4JaUkTJvU=
 
-Hi,
+ From f4ee2f49fa57b4776e25203f0ec11c1168d36f5b Mon Sep 17 00:00:00 2001
+From: Alessandro Turnaturi <alessandroturnaturi@libero.it>
+Date: Tue, 8 Dec 2026 10:34:19 +0100
+Subject: [PATCH] HID: universal-pidff: Add PXN VD10 Direct Drive wheelbase
 
-On 8-Dec-26 04:47, Cryolitia PukNgae wrote:
-> Several HONOR laptops require the atkbd_deactivate_fixup quirk for
-> their internal keyboards to work. In addition to the already quirked
-> BCC-N, FMB-P and ZQC-P models, the same issue has now been reported
-> on the XWC-P (HONOR MagicBook Pro 16 2026).
-> 
-> So far, no HONOR laptop has been found that does not require this
-> quirk. Since deactivating the keyboard during probe is not strictly
-> necessary, replace the model-specific HONOR entries with a single
-> vendor-wide quirk instead of adding individual models as they are
-> reported.
-> 
-> Fixes: 9cf6e24c9fbf17e52de9fff07f12be7565ea6d61 ("Input: atkbd - do not skip atkbd_deactivate() when skipping ATKBD_CMD_GETID")
-> Tested-by: Rey Sky <2649730335git@gmail.com> # XWC-P
-> Cc: stable@kernel.org
-> Signed-off-by: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Add device ID for the PXN VD10 Direct Drive wheelbase (VID 0x36e6, PID 
+0x4003) to hid-universal-pidff so it benefits from extended button range 
+(>80 buttons for rims such as PXN GT ONE) and high-precision axis 
+fuzz/flat defaults.
 
-Thanks, patch looks good to me:
+Note: Interfaces 01 and 02 expose vendor-specific HID reports used in 
+userspace for rim RGB LEDs and telemetry keep-alive.
 
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Tested-on: Linux 7.3.7-2-cachyos x86_64
+Signed-off-by: Alessandro Turnaturi <alessandroturnaturi@libero.it>
+---
+  drivers/hid/hid-ids.h             | 3 +++
+  drivers/hid/hid-universal-pidff.c | 1 +
+  2 files changed, 4 insertions(+)
 
-Regards,
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index f84166707..0f0d880ce 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -1263,6 +1263,9 @@
+  #define USB_DEVICE_ID_PULSAR_1KHZ    0xf508
+  #define USB_DEVICE_ID_PULSAR_4KHZ    0xf509
 
-Hans
++#define USB_VENDOR_ID_PXN        0x36e6
++#define USB_DEVICE_ID_PXN_VD10        0x4003
++
+  #define I2C_VENDOR_ID_QTEC              0x6243
 
-
-> ---
-> Cc: zhanjun@uniontech.com
-> Cc: Mingcong Bai <jeffbai@aosc.io>
-> Cc: Kexy Biscuit <kexybiscuit@aosc.io>
-> Cc: kernel@uniontech.com
-> Cc: Donglin Lyu <donglin_lyu@outlook.com>
-> ---
-> Changes in v3:
-> - Skip deactivate for all HONOR laptops instead of adding new one
-> - Link to v2: https://patch.msgid.link/20261207-honor-v2-1-cfb8cc88b8ea@linux.dev
-> 
-> Changes in v2:
-> - oversight
-> - Link to v1: https://patch.msgid.link/20261207-honor-v1-1-bec5533ede5d@linux.dev
-> 
-> To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> To: Hans de Goede <hansg@kernel.org>
-> Cc: linux-input@vger.kernel.org
-> ---
->  drivers/input/keyboard/atkbd.c | 16 ----------------
->  1 file changed, 16 deletions(-)
-> 
-> diff --git a/drivers/input/keyboard/atkbd.c b/drivers/input/keyboard/atkbd.c
-> index 019cfa8553f9..87ba5f79ff6e 100644
-> --- a/drivers/input/keyboard/atkbd.c
-> +++ b/drivers/input/keyboard/atkbd.c
-> @@ -1908,22 +1908,6 @@ static const struct dmi_system_id atkbd_dmi_quirk_table[] __initconst = {
->  	{
->  		.matches = {
->  			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-> -			DMI_MATCH(DMI_PRODUCT_NAME, "BCC-N"),
-> -		},
-> -		.callback = atkbd_deactivate_fixup,
-> -	},
-> -	{
-> -		.matches = {
-> -			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-> -			DMI_MATCH(DMI_PRODUCT_NAME, "FMB-P"),
-> -		},
-> -		.callback = atkbd_deactivate_fixup,
-> -	},
-> -	{
-> -		/* HONOR MagicBook Pro 14 2026 */
-> -		.matches = {
-> -			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-> -			DMI_MATCH(DMI_PRODUCT_NAME, "ZQC-P"),
->  		},
->  		.callback = atkbd_deactivate_fixup,
->  	},
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261207-honor-e8d133610653
-> 
-> Best regards,
-> --  
-> Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+  #define USB_VENDOR_ID_QUANTA        0x0408
+diff --git a/drivers/hid/hid-universal-pidff.c 
+b/drivers/hid/hid-universal-pidff.c
+index f1854cfe4..aaab706e1 100644
+--- a/drivers/hid/hid-universal-pidff.c
++++ b/drivers/hid/hid-universal-pidff.c
+@@ -188,6 +188,7 @@ static const struct hid_device_id 
+universal_pidff_devices[] = {
+      { HID_USB_DEVICE(USB_VENDOR_ID_ASETEK, 
+USB_DEVICE_ID_ASETEK_LA_PRIMA) },
+      { HID_USB_DEVICE(USB_VENDOR_ID_ASETEK, 
+USB_DEVICE_ID_ASETEK_TONY_KANAAN) },
+      { HID_USB_DEVICE(USB_VENDOR_ID_TURTLE_BEACH, 
+USB_DEVICE_ID_TB_VELOCITYONE_RACE)},
++    { HID_USB_DEVICE(USB_VENDOR_ID_PXN, USB_DEVICE_ID_PXN_VD10) },
+      {}
+  };
+  MODULE_DEVICE_TABLE(hid, universal_pidff_devices);
+-- 
+2.56.1
 

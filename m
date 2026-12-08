@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745746;
-	b=om81MHqapGJZgbphHLJ8p37bob1QpM/DvoLGxhWfwjTukBDjMHR6L0UmUoygUGRlg/OL
-	 kIbvSxWzncUQztpmQsK6m4kRLPGz8nAhe+Ih7d4FHy1l4JisaHN/Ws7Sqn3id3lH62wOa
-	 WJO/xEBh5a0kOPeeUBrscvv0pisASr4FBZCK8gVeyMl/D1TpB0M9xvTyjiNwK7c7u7uS+
-	 XOE8c0END8tCoEMLK8DkT93eVyXqQwjGNUD4BgAHi4crM/cBXSBBSbP6Cc9SLrq4OmyQw
-	 EgJIvvICtBKoV+qwwmHUAmdVV5TaY2j8nCk10ZKC/gew0QUOfxtq4WtORnFwAdCjiXw==
+	t=1796745749;
+	b=dpvCCklQKZjpHOS5HlRf2jWd91UIfzg0+5WbijyEuGWOmoNw0pIOj8+TtdY2VVoulOQ7
+	 hVZdvZFaEUVrvOPYxT8dv5vreWJvNgb9BHtrPQenkVKwQl0wXpMHgWuqvfQqcJnN5LFrN
+	 KvpQxxfk7s/QbZmJYeCrqwi0/lC7YG/uF1YeqV5skuXdERYzry61vW3FCb2ObifPiOBPs
+	 kEJ9HB00hpqnSaqPa94aselWTRUnoC1LHyxrypB7CSFvJM0rHwepr0ZfM1FYdkCdu3UK0
+	 ZMwlN6khQRvfGYEKXldYK2YzhQh+ns8sLXbfBwc6I4lR7A0lGIkW2YJ/IPzBUuSXkyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745749;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=ZKJ5ReCk0cQwXMZMPUrJmvQy1eRQa8mvgRfHO711X/Y=;
-	b=FDerhuatKZTNm30XZOsJpP7pgfdHd+1/Jy58bQn/XHZ19DMrOMCZFzBbtRxc0GcLaLyo
-	 Rm3mkmouK6HUrDwlAGgAGYjhhqSqUPKcKPxn0ElprYkls5wkII0et1qBMZcGqa/l9vFJl
-	 MEBDHPawY6vZlrNDpxfssRzahOFKTztpc2yDnMLPBGpn38ifTxmtw9PtiazIaCGRh+Tni
-	 Whh0DQZDnCOW2hqCO3KCuzAL0yWxZTnEjepuGeODqk+zk/pqIbQe0TahRrDveud6GoP9Q
-	 qI+FSzfZYWV1OSzNdWNrSaPO4gnKJTLvV4bWzilcHgtjbOhWaMmyfQAmh3mTOftKvXg==
+	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
+	b=g3d4JVIFRB7HOWJY9H2/g8Qr8ezO4Q3LMJ/iFwtKI+3OUrrYaHZpsWa6xHKD+X4jyTcm
+	 9GbRCCPjVsysEAUuE6wwrChOzwt92ZzxZdqpj4/XpPamGrQGIoMHww2ugPnSN5LuS1xVd
+	 Y+fp0/hwaE74i52tSfXH1ykK/RDQlfBU88MZt+1s+aMBHCVrbrnuynOuGJEDspSuKLgi8
+	 77LMUme+hXnaCo+43EBcb4oA0GXm/qpIj4DGBOeO0B1f482hqHTFJ58eQsBl1A5yTma6i
+	 LIktnQn9GaZu903ZODuCpAZYktk8V/FmOQ287hbW9uMoF5UtfMWGIBT5JEnrxnjADHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCxVLtvZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbtSUGhV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE28B606A696;
-	Tue,  8 Dec 2026 16:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC10606BA9A;
+	Tue,  8 Dec 2026 16:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCxVLtvZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEFEC1F00A1A;
-	Tue,  8 Dec 2026 16:02:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbtSUGhV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E0E31F00936;
+	Tue,  8 Dec 2026 16:02:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745745;
-	bh=ZKJ5ReCk0cQwXMZMPUrJmvQy1eRQa8mvgRfHO711X/Y=;
+	s=k20260515; t=1796745748;
+	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QCxVLtvZ8q9XlBi08eqUQuPu3fr6NSb5ZK3hdmbIDA5NtHgdg0Z8rBCC9SkT1r5WS
-	 WAcZBkCE6QAbXf+nSM0O/0NezUdSbQvgoSOQIfPBHlrwvdkjzabJZmYjdHupTO6AwN
-	 oCZy22Pn2iTL/UXu7lvbSiOr3Q3Et57UOSq0Oe2nElqsBWhRwU7TIMRvrhm3nh8gBp
-	 3+llmtPDqk+TorZp0VLDjnDICAVjLs30xseMYVQY2IGFtJxn4lA3TG7/F+OF3cCp4l
-	 pIWHznI7kXStA0CneeQBFQ/NYFqZ2a91q/n/4F+g0FoVC1ldJWlghdvTh0fKpacIlE
-	 7Av9JFkzLJP7g==
+	b=LbtSUGhVWP678bI72VrCPLRdL73cA+FGNUQCO5mr/SRVqFQi+sA7udM5TVYcXgSYF
+	 xjnCePMT/6DRaVeU2jdl0xCLPQrlpQV9i3dctPuQtjddg8NIh9T+6gsOuvp8pQJGJ/
+	 uvy2ZpcymwGvmlYT4h9mttuEjbkKdcjQgyCZIJhOj7C9/OqV5dhZnVPo1mJrfQvUHY
+	 U9NGZyiXEKMe/lIY+K8hFRhUuz41H0FxJ9OGYamiH+6lQcbqzxv17sCu8bOVJ3q6XH
+	 1tFIzc3FYzeIDIKNl0kCP6MpXsOW7JqR4qu6norT3oVf8hrUDkjhZZW+bO7ZtgvBnT
+	 sVp49XdHnLQMw==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH 15/19] driver core: Report deferred probes through sysfs drivers_probe
-Date: Tue,  8 Dec 2026 18:01:25 +0200
-Message-ID: <20261208-usb-fixes-v1-15-61674379a6f3@nvidia.com>
+Subject: [PATCH 17/19] Input: gameport - use the compatibility driver attachment API
+Date: Tue,  8 Dec 2026 18:01:27 +0200
+Message-ID: <20261208-usb-fixes-v1-17-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
@@ -97,84 +97,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-commit b8c5cec23d5c ("Driver core: udev triggered device-<>driver
-binding") introduced the concept of "Systems who want to control the
-driver binding with udev" can use the drivers_probe sysfs to trigger a
-driver bind based on the kernel's match list.
+Manual gameport binding calls the driver's connect callback without the
+device lock, allowing it to race with generic sysfs probing. Normal
+probing would run CONFIG_DEBUG_TEST_DRIVER_REMOVE under gameport_mutex;
+a disconnect callback that unregisters a child port would then deadlock
+trying to acquire the same mutex.
 
-If attaching the driver is deferred before its probe callback runs,
-userspace sees EINVAL and cannot tell it should try again, maybe after
-loading other drivers.
+Use device_driver_attach_unrestricted() to centralize binding and failure
+cleanup without the debug removal cycle. Take the device lock with
+device_trylock() to serialize attachment with generic probing. Return
+-EBUSY on contention because waiting while holding gameport_mutex could
+deadlock with probe cleanup that needs it.
 
-Map that deferral to EAGAIN and add missed documentation for the
-drivers_probe sysfs. A deferral requested by the probe callback itself
-is still not reported.
-
-Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- Documentation/ABI/testing/sysfs-bus-drivers-probe | 14 ++++++++++++++
- MAINTAINERS                                       |  1 +
- drivers/base/bus.c                                |  9 +++++++--
- 3 files changed, 22 insertions(+), 2 deletions(-)
+ drivers/input/gameport/gameport.c | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-drivers-probe b/Documentation/ABI/testing/sysfs-bus-drivers-probe
-new file mode 100644
-index 000000000000..ed8828e55d6b
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-bus-drivers-probe
-@@ -0,0 +1,14 @@
-+What:		/sys/bus/.../drivers_probe
-+Date:		February 2007
-+Contact:	driver-core@lists.linux.dev
-+Description:
-+		(WO) Writing a device name requests driver attachment on this
-+		bus, even when drivers_autoprobe is disabled. A successful
-+		write does not guarantee that a driver bound. The driver link
-+		can appear before probe completes; a bind uevent signals
-+		successful binding.
-+
-+		EAGAIN means attachment was deferred before the driver's probe
-+		callback, for example while a supplier or the device itself
-+		is not ready. ENODEV means the device was not found. Other
-+		attachment errors return EINVAL.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 44540a1eb2b8..12dce8e0e9ed 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8151,6 +8151,7 @@ M:	Johan Hovold <johan@kernel.org>
- L:	driver-core@lists.linux.dev
- S:	Supported
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
-+F:	Documentation/ABI/testing/sysfs-bus-drivers-probe
- F:	Documentation/core-api/kobject.rst
- F:	Documentation/driver-api/driver-model/
- F:	drivers/base/
-diff --git a/drivers/base/bus.c b/drivers/base/bus.c
-index 396097fdb316..ecff32c3704b 100644
---- a/drivers/base/bus.c
-+++ b/drivers/base/bus.c
-@@ -310,13 +310,18 @@ static ssize_t drivers_probe_store(const struct bus_type *bus,
- 				   const char *buf, size_t count)
+diff --git a/drivers/input/gameport/gameport.c b/drivers/input/gameport/gameport.c
+index 9707b155bc94..88b1a3464bf3 100644
+--- a/drivers/input/gameport/gameport.c
++++ b/drivers/input/gameport/gameport.c
+@@ -216,24 +216,12 @@ static int gameport_bind_driver(struct gameport *gameport, struct gameport_drive
  {
- 	struct device *dev;
--	int err = -EINVAL;
-+	int err;
+ 	int error;
  
- 	dev = bus_find_device_by_name(bus, NULL, buf);
- 	if (!dev)
- 		return -ENODEV;
--	if (bus_rescan_devices_helper(dev, NULL) == 0)
-+	err = bus_rescan_devices_helper(dev, NULL);
-+	if (!err)
- 		err = count;
-+	else if (err == -EPROBE_DEFER)
-+		err = -EAGAIN;
-+	else
-+		err = -EINVAL;
- 	put_device(dev);
- 	return err;
+-	gameport->dev.driver = &drv->driver;
+-	if (drv->connect(gameport, drv)) {
+-		gameport->dev.driver = NULL;
+-		return -ENODEV;
+-	}
++	if (!device_trylock(&gameport->dev))
++		return -EBUSY;
+ 
+-	error = device_bind_driver(&gameport->dev);
+-	if (error) {
+-		dev_warn(&gameport->dev,
+-			 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
+-			gameport->phys, gameport->name,
+-			drv->description, error);
+-		drv->disconnect(gameport);
+-		gameport->dev.driver = NULL;
+-		return error;
+-	}
+-
+-	return 0;
++	error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
++	device_unlock(&gameport->dev);
++	return error;
  }
+ 
+ static void gameport_find_driver(struct gameport *gameport)
 
 -- 
 2.56.1

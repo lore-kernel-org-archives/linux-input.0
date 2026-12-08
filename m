@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796764600;
-	b=Fm+5ZU1no2KBKt0uP5PZhNNs8EMAVyiyccKvtiGmRjZdEH6K5FbzYymf0CPaeRJQKck0
-	 MTa/zN/ptCvoLPHY/iZthXe8sIxTBnc63TRP5CRBkSfF8zNmu3KvxanSYgFreshEGNkH4
-	 dmSwl7yrp3+aRWgi6MSu+jGEUzyWWmv7HTOKm+PYnPa/qpXHifK0ZzOLD3kVk9Q1wwXdr
-	 yhuEYq4kBbnzZONNOyY4fykcmvp1Rq0dNZuNCEroq6a5+N9e4tf97x2carQkjTnunBYZK
-	 a5u/c2mefJRMj4NjJmUgHnUp12WKJbUL+6c+jJmpB/9a5xFmW3ohJQ2ktfuWXLM9vDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796764600;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cl6d13eYtdRdobrJrwsKnWzyjUShfElt5Q11Mpp/Pxo=;
-	b=B677RZ3p5b2SMXwdpq8a1hAhRVdy+syreHXtV2wbFgMhBnmt6MIEy/fjOaoRbHW9Q8wh
-	 w9jsyoOwMfsA5RfQ/eD5LV2MGrWV5w8W1s/P783K+LVBF0EhX85ov/ngIXMo38UGgucUk
-	 aYB7GqRKelAsWvXcZiB27WsSW+g5Xb5D/Sx23lEVQwemojiXyPJDvMH/dojpOxgVWZRht
-	 BAJhzJrNy8jCL7OMKq3e7Xb/ZvK4UAG3MUU39qY7xgAfDp5zw75hNzfBpWXLvRWfzlPI/
-	 t5fwpOdazislXyzx0KvWAcMrgaWzWHbQapveaRU3kDlrzllfXHzTE3q+xLxWzBUY6kw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFPor5bi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796765551;
+	b=slPzEdEtGpEQOAqrx7aLxNKDCXay+dMNCnczQmrK+MT6fakKHRs9eqb2RxwgxyY5DEBB
+	 y7HyvH34cigqL9PiTQMnw1t9AhR/yuvrK+9Msoq0/IlvNjkdmuRxi6wB1uCBnujlnMo6v
+	 fMc9sIcwUHi2CnRr1qb81TpFwtJKjtYkQJLyxj1WD0QjpKvQK5HB/KmZdaBrxitqp3xc9
+	 ipyiEDoGAczE9P/6dLRtOcmXxutS2rVnx9rtzt81+0DeKOz1dncA5Sxz9Js/EnwTMVRhi
+	 Ydo/9GewLMXX8cGSAQYgM9mzuOXQYY11WFEc6v7/fvZJ/TTu4xbRSFqGrYN4PQRztOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765551;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PnmQHhrZHBRFrfWAft1wbxXESBrM/LHREotpx9YOCHY=;
+	b=ujmOsHfbi2asQ7+Rl2Q1VbMp39IN6Msqh1nn7iw3cUTXkDOFXVG01TrJC/7hB3/bDW2p
+	 bghn5A5cdxZ/sRzL1xcKVPTIhs8DZUzAJ/pzdxxur0fWOoUbdRKPlv1XtVCa0HtM9b6ht
+	 UZPvAnc/Rj4eJ4eAsieFZWf2v4wrpcx4AAYolQTuhk3lt/CDDIsBZHYgP5D89yDOpkmAh
+	 U3kLxvRbDFTLDevcDuMuMlQ+WfEH0lDPPMgjbYH/tsam4D7osIx4fxyQ+nS1ixWPOc0bg
+	 AV3FCo38FJQkwE45CC82CQS085aCKPy/NFGl1FyASzTvUh7TCZOCynNsqBcX31itNrA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPZCq8d3;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988D7606A31D;
-	Tue,  8 Dec 2026 21:16:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F73606A330
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 21:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bFPor5bi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796764600;
-	b=HHw1Bjic6+cjzbEsHsLNnYt+VwV8y/mpKHg5civJ4ru+Pt5FKgC6b6ESRCsISfyjTPKh
-	 YvazUZvj31E431Gw+hbzawIM6GCSIQkzdncaKEZHGYeEAEWR/hhg4+aXjWLzb+VKrDlho
-	 8c6DkNSpWcH7wakWZ8/IXY3roTZVpCF4G5OLVuxFizSjA94bMfUiZ1OHzIVPwCHb0gNu7
-	 UuC10XQtuYcBqFsnqxDVAOCo0qmbvnDetOknbLTL9ELId1mDrc1cyn69Z4F0sygES5ruF
-	 fuunKduIvGFTEeDlChMneV3Mzl/Y3dwNr1aI1dmpwmAxWQFxCeGf50iW3gg9md/MjIg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796764600;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cl6d13eYtdRdobrJrwsKnWzyjUShfElt5Q11Mpp/Pxo=;
-	b=ws0lmwumEJN22JsPZ8jwwx7EAXVKE1YG0tLKRJloBliJ7XBWLa+55glghYJX9RdyY5Fs
-	 SgVzndg569ioLR2VLYWDJOf11neK4/2la0JBudp1v2ADIzcmFYzTlc8dsq+GagMa/aFzU
-	 xKgZcpgyRmkCK6DcOePjAASmGAG2gN4UsSruH7gVKuJf3o6AEkjg9HdtIKUgwWXn/Q96y
-	 oG6k7GK8mnQ82XZbTaKqrpgU9hn9uHMNx1skCECxEIBzH7CdMn3HA14PSih3L70n7sFrA
-	 jSTgePxWF+nstvPx1bk5ju/6DtCq2yK5GNK4Kcx8ySquhWarCt43CFKtMV8bYySZyOw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 86EBD1F0092B;
-	Tue,  8 Dec 2026 21:16:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPZCq8d3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96AEA1F0092B;
+	Tue,  8 Dec 2026 21:32:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796764600;
-	bh=cl6d13eYtdRdobrJrwsKnWzyjUShfElt5Q11Mpp/Pxo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=bFPor5biFMBhAUb17CbDH9TXmxMWGK/KrbYsfdzv1hzYOTod/ToTC9KPz5K3FhGVI
-	 MIF+/1xtOCG1T8i0233Byd40Hq1b8TWX/KFXSf5+31DPAq1HNC/Pdh/6YsQkClWMAp
-	 G7Ygkd2hkY4X3y9pbd5Fwsaw4gP65FU8fxHlLFNbKWSsSJqK45T4woyo7w0TFjIle3
-	 jYsGxJrTLNFyecq7ngEvtVCOIdKmCHP5o2YeSgtOaJJiB3dAi99fokw9LGfnZtOwQf
-	 3Qpu5HRjf48INMnq65EHU2MPTYbtlyspYgo+KcNGWXdnIz2bPfCqloSk6aEQPishC4
-	 UC1T7zmgbuyCQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 151A4515C8;
-	Tue,  8 Dec 2026 21:16:39 +0000 (UTC)
-From: Mohammadreza Hendiani via B4 Relay <devnull+reza.hendiani.de@kernel.org>
-Date: Tue, 08 Dec 2026 22:16:31 +0100
-Subject: [PATCH] HID: Intel-thc-hid: Intel-thc: Copy every page of a read
- DMA frame
+	s=k20260515; t=1796765551;
+	bh=PnmQHhrZHBRFrfWAft1wbxXESBrM/LHREotpx9YOCHY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PPZCq8d34TfPZtUh+hEBebY/c90IKKzGMGRfZKS7uncxzQBcnQ/U+sHKjocNkPRvM
+	 CSpn2S5sC45vjfM7jc4b/qlwel3qWGPJEEPFbl0WXPyz+7HRBm/IAnA7j2IvIyPTIe
+	 K5yVC/+j6QkJTSVfAQSKWW5ouKOaDtVjENrSwQMY2pO0U6C4KrQPJgM7O1HtP0sIFC
+	 iEpTUYXWTntYIYQTgRA+w79nKx9XsaWPAN/RTuJZVCxYJnyvhdp5/aMQZxe3EfTSLc
+	 JqADGyVey9Sqev4Ta/3BL36pLKtGldM2zbiizdjNpIflO1gpbjGE2t339uOIUyE5Yg
+	 WKk9DDIBgDDHw==
+Message-ID: <sashiko-outbox-257512@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: Intel-thc-hid: Intel-thc: Copy every page of a
+ read DMA frame
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohammadreza Hendiani" <reza@hendiani.de>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261208-sp9-101-thc-sg-copy-v1-1-bfd750976b45@hendiani.de>
+References: <20261208-sp9-101-thc-sg-copy-v1-1-bfd750976b45@hendiani.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,105 +60,71 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-sp9-101-thc-sg-copy-v1-1-bfd750976b45@hendiani.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqEMAxA4atI1gaaOvh3FXHhZFLNRksjooh3t
- 8zyW7x3g0lSMeiLG5IcarqtGVQWwMu0zoL6ywbvfE3etWixQ3KE+8JoM/IWL2zcp6JvYA5SQy5
- jkqDn/zqMz/MCQ2Oc8WUAAAA=
-X-Change-ID: 20261208-sp9-101-thc-sg-copy-70431bfccfe6
-To: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Mohammadreza Hendiani <reza@hendiani.de>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796764597; l=3485;
- i=reza@hendiani.de; s=20261208; h=from:subject:message-id;
- bh=VoHr3mOSgxb5LL0k9Tub7bk5IISU5rkYMfg8UDK6VkE=;
- b=44F0Qc0PU4sBY4JWTQIzfFlx/A7JxsiF6Yc394Ro0J/JDeqjO6nSYJ0ATL/P7qmlTPfwuo8fk
- cRnbVrZHliXCU58NKyztlPP9rJYkmCoH9O5vYHtXXLU3j4H2CWk/F9n
-X-Developer-Key: i=reza@hendiani.de; a=ed25519;
- pk=Lr9XL4yor4Ft3kccyRWh4OOCBvUgoohhGf7yQ5DPw+U=
-X-Endpoint-Received: by B4 Relay for reza@hendiani.de/20261208 with
- auth_id=1808
-X-Original-From: Mohammadreza Hendiani <reza@hendiani.de>
-Reply-To: reza@hendiani.de
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 21:32:31 +0000
 
-From: Mohammadreza Hendiani <reza@hendiani.de>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] HID: intel-thc: dead nent in read_dma_buffer() and
+  calc_message_len()
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] HID: intel-thc: missing SGL sync in read_dma_buffer() &
+  write_dma_buffer() [1]
+--
 
-read_dma_buffer() passes the number of PRD entries a frame used, as
-returned by calc_message_len(), to sg_copy_to_buffer() as the number of
-scatterlist entries to copy from. The PRD entries are built from the DMA
-segments of the mapped list, while the list has one entry per page. With
-an IOMMU, dma_map_sg() may merge pages into one segment, so a frame that
-ends in the first PRD entry can span several pages. Only the first page
-is then copied, the read fails with "Copied 4096 bytes instead of
-requested ...", and the frame is dropped. Frames of up to one page are
-not affected. This was seen with the frames of the IPTS mode that is
-under review on linux-input; no report for the quickspi or quicki2c
-drivers is known.
+commit 4b01b9dbf04d2aa39f08fe7a7d5a8a9af8abf2c2
+Author: Mohammadreza Hendiani <reza@hendiani.de>
 
-Copy from all pages of the list instead; mes_len bounds the copy, and
-max_packet_size bounds mes_len.
+HID: Intel-thc-hid: Intel-thc: Copy every page of a read DMA frame
 
-Commit 0e13150c1a13 ("HID: Intel-thc-hid: Intel-thc: fix dma_unmap_sg()
-nents value") fixed the same mix-up of pages and segments for the unmap.
+This commit updates read_dma_buffer() to pass
+sgls_nent_pages[prd_table_index] instead of the PRD entry count to
+sg_copy_to_buffer(), so frames spanning multiple pages within a merged
+IOMMU DMA segment are copied in full.
 
-Fixes: a688404b2e20 ("HID: intel-thc-hid: intel-thc: Add THC DMA interfaces")
-Signed-off-by: Mohammadreza Hendiani <reza@hendiani.de>
----
-Found while testing the IPTS mode that is under review on linux-input
-(intel-ipts v11), whose frames can be larger than one page. The quickspi
-and quicki2c paths read through the same function, so they are affected
-whenever a frame is larger than 4 KiB and the IOMMU merged the pages.
+> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/driver=
+s/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
+> index c80ef8c205742..28b79094674fd 100644
+> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
+> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
+> @@ -640,8 +640,14 @@ static int read_dma_buffer(struct thc_device *dev,
+>  		return -EMSGSIZE;
+>  	}
+> =20
+> +	/*
+> +	 * nent counts PRD entries, which follow the DMA segments; with an IOMMU
+> +	 * one segment can span several pages of the CPU list. Walk all pages
+> +	 * and let mes_len bound the copy.
+> +	 */
+>  	sg =3D read_config->sgls[prd_table_index];
+> -	ret =3D sg_copy_to_buffer(sg, nent, read_buff, mes_len);
+> +	ret =3D sg_copy_to_buffer(sg, read_config->sgls_nent_pages[prd_table_in=
+dex],
+> +				read_buff, mes_len);
 
-Tool use (Documentation/process/generated-content.rst): Claude Code
-with Claude Opus 5.5 traced the "Copied 4096 bytes instead of requested"
-error to this line, wrote the change and the commit message, searched
-intel-thc-hid for the same mix-up of pages and DMA segments (the other
-users are correct: the PRD fill walks the segments, the unmap and the
-TX copy use the page count), and ran checkpatch and W=1 builds with gcc,
-clang and sparse.
+[Severity: Low]
+Can the nent local variable in read_dma_buffer() and the u8 *nent
+parameter of calc_message_len() be removed now?
 
-I tested this on my Surface Pro 9 together with the intel-ipts v11
-series. Without this patch, using the pen dropped frames with
-"Copied 4096 bytes instead of requested 4404". With the patch, the
-error is gone: touch and pen work, also tested after ten suspend and
-resume cycles.
+With sg_copy_to_buffer() using sgls_nent_pages[prd_table_index], nent is
+written via &nent and never read.  calc_message_len() is a static helper
+with read_dma_buffer() as its only caller, so dropping the unused output
+parameter and updating the comment above avoids leaving dead code behind.
 
-Written with the help of an AI coding assistant (Claude Code).
-I reviewed the change and tested it myself.
----
- drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+[Severity: High]
+This problem wasn't introduced by this patch, but does read_dma_buffer()
+miss a dma_sync_sg_for_cpu() call [1] before sg_copy_to_buffer(),
+and does write_dma_buffer() miss dma_sync_sg_for_device() after
+sg_copy_from_buffer()?
 
-diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-index c80ef8c2057..28b79094674 100644
---- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-+++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-@@ -640,8 +640,14 @@ static int read_dma_buffer(struct thc_device *dev,
- 		return -EMSGSIZE;
- 	}
- 
-+	/*
-+	 * nent counts PRD entries, which follow the DMA segments; with an IOMMU
-+	 * one segment can span several pages of the CPU list. Walk all pages
-+	 * and let mes_len bound the copy.
-+	 */
- 	sg = read_config->sgls[prd_table_index];
--	ret = sg_copy_to_buffer(sg, nent, read_buff, mes_len);
-+	ret = sg_copy_to_buffer(sg, read_config->sgls_nent_pages[prd_table_index],
-+				read_buff, mes_len);
- 	if (ret != mes_len) {
- 		dev_err_once(dev->dev, "Copied %zu bytes instead of requested %zu\n",
- 			     ret, mes_len);
+The scatterlists are mapped once with dma_map_sg() during setup and
+reused across transfers.  On systems using SWIOTLB bounce buffers or
+non-coherent DMA, omitting these sync calls leaves bounce buffers
+unsynchronized and CPU caches stale, corrupting touch data and breaking
+the input device.
 
----
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
-change-id: 20261208-sp9-101-thc-sg-copy-70431bfccfe6
+[1] https://sashiko.dev/#/bug/linux-6baba47c-7328-4175-88d7-815d30bcfbb0
 
-Best regards,
--- 
-Mohammadreza Hendiani <reza@hendiani.de>
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-sp9-101-th=
+c-sg-copy-v1-1-bfd750976b45@hendiani.de?part=3D1

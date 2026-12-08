@@ -1,117 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=71.18.227.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739153;
-	b=UUfiYpBz0kTgAgXug2kGbYIYOwrT24eyEY60KvD31eB3zHZ32l5k5cyM0qfwLBL3UnRr
-	 WHrdGKHk90kAc8r6+WmOGc0G5CvrSf8HEvxo4qgO0riOSRTtWwXjtJ/bcbw799Uu8OoEv
-	 PdF8Bmp9bUcSX1QwTWI4jfFOXwHqmJtB4bpuCbiMRPUOxHRUVRmJv8ClykiMKIBfsRGVo
-	 HZlhC5OQ7N805mU5GGc7cFm3KL9jADZ2rjCogJYfkwsEbLdIg/cXTRtf71noFe1Jj4DPy
-	 82tsrKQRdlbi6T2cOZybuSFFKwIbojTn0yAYOoxm+99R7LJbvYZOXqknZBbdNLqk56g==
+	t=1796743068;
+	b=H52eydZ4gnyHDpvtemmR9ikWCeHCHKiE+jjtp4su4R2QnTFOE+0MhdoS/0Thjkd+rbSR
+	 5jVgyxdKvogRdh2tZiUdvY1hbvT3pRlPyA6KM7t3jslJBlSYK4xpxQ29CWyNVNUnl3XmA
+	 H2lRaU4WaqQ7tS0Fr2qAUTnRdc6LQw83mMtzdmbmLmM4e2h8A7nTdbGFBwVMcmYye/ZMl
+	 CCfDBTMKYdAxK70NUynZB3GfHnBsNmVrJqEPbBwiW2sTaxxU6QO+QOqrh8zPWcTClQs4M
+	 sqpiiElfwl4DoCly/6/DuI7A2OVcXRJ5QaDWWYBzymO7WMV5d8NQ+Sy0SkHMTrJf1vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739153;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Flag;
-	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
-	b=RSuMKi11Yl8p/T15QYydyF2MDWs5o8wGGyvEcN6VfDagPoD/Cql0yt6p3J/forBa3tBy
-	 9tEzwFs0lBkr3QZsEbDYX+oEPVWi++jycEqX6ruNjg06x85MF+n4/a9pM4T4bLHYdqIf8
-	 ruAWlNiu0oWS/RIxP/xfRWheNWEfqZQscLvhNfm7dCMF4Lt6GiM+91Zt3lMaQm0m2gXXm
-	 R3JF2331ogGWv6kirjwqvC672bwE+qo+xG5y2xJXLFKMUeToCPrAzxpdEDBK1XP8ZWYwU
-	 iH13k4/8EUwegJK5DezC3vSHz6NFqXJKoTp85/wtZRosYIOKMfUdltcYDvNBSRpapig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796743068;
+	h=DMARC-Filter:DKIM-Signature:From:Message-Id:Mime-Version:Cc:Subject:
+	 X-Lms-Return-Path:Content-Type:X-Original-From:
+	 Content-Transfer-Encoding:X-Mailer:To:Date:Received;
+	bh=jQcAl1kAoqNh68P3l+5+U+BFDJrdWeMcaR3b3/gzfeQ=;
+	b=t1TzgDgi2mCCD7GYCHjDJC9b+zi3WiAgcehzscPmIcNhBayY4vXqGODmVN2WWrV0nVal
+	 w29GZCKJrFsrdbIygtrPzPQ+RejHF2mpGjORzEGhAP0mvDy+Xn1tyxNVQTHnTFbCTXunp
+	 FYnKGPSphzDUJipJI/Ytg75rBGhELkFo1TpBt3VhFiiB20paPmb+N83qhGNMz+LzCvIkf
+	 jg3fc5YEGfxr72fNf1pa+ICTAid0gitRI+S3q8jl5SeYTFHrrywHlychlUFdAsgc+jfRR
+	 gi/jZOlWs8VhmkA9bNXzIu6/N/UOtoEvbmRq2sBcr1E4G2gZY0VzmfzA/CF7JXxaWHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=stWcb2xN;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C3G7JU17;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=cRnQ54Zp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AT79++vf;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=maredevi.moe;
+	spf=pass smtp.mailfrom=maredevi.moe;
+	dkim=pass header.d=maredevi-moe.20200927.dkim.feishu.cn header.i=@maredevi-moe.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=dZTEw9BB;
+	arc=none smtp.remote-ip=71.18.227.1
+Received: from sg-2-1.ptr.blmpb.com (sg-2-1.ptr.blmpb.com [71.18.227.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544F2606A685;
-	Tue,  8 Dec 2026 14:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 544F2606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4566606A335
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 15:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4566606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=maredevi.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maredevi.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=stWcb2xN;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C3G7JU17;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=cRnQ54Zp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AT79++vf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 50D5B1FF52;
-	Tue,  8 Dec 2026 14:12:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796739151; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
-	b=stWcb2xNSt63iLs5Bm3XOt4Jfh5ri4iwYxUY6N1dE6jYEvtFHv1dto9EiZF9OmcAHyIJYO
-	R5sJ411ZPwdioMmbqlxDNKKJHPtCIbtBDGaNWVER3NMoZtBy7l78Ll0lEIEsMe/rJTE/2c
-	hNTO+a/hVydQrFTgdcKaX73D38hNJMA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796739151;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
-	b=C3G7JU17Yv4e5gA7K4GWlgmTQvd3NSxRDWlXKNEmQGHVwMdstpH0tfQcWAeNiAfa3BRAiS
-	40vfS71Ro1/YUEBA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796739150; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
-	b=cRnQ54ZpaFe6nom5Tp1Lv2A9NqNU7XxU7Tl1vfVu9ZBmzn4GCmqa4IThdmqXi6E5DukUTt
-	iGtm9mZMxiFS5j/UJLEBkLoh3fwxWOccpAeoSihEW8q3pEMFoZIbW81uMrQA0R9l4Ur1G4
-	vZH50c/x+5cs9Wnxmn6x8lo/meEfO6A=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796739150;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p9TMHMRczeVMvmwrlaRP+BMU87GRBSum2ylV5qGOS24=;
-	b=AT79++vf820g1JsAi39uhlhUphwLWwg+BE/WkHpVHsaRfRijMVxKNsqDq/sKebSeGZD5PR
-	EpuCWYMOADEL11Bg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E828A134C6;
-	Tue,  8 Dec 2026 14:12:29 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ZLN1LE0QGGtiEgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 08 Dec 2026 14:12:29 +0000
-Date: Tue, 08 Dec 2026 15:12:29 +0100
-Message-ID: <87jyljoo8i.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: bentiss@kernel.org, jikos@kernel.org
-Cc: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
-	tiwai@suse.com,
-	perex@perex.cz,
-	linux-input@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 0/8] the Topping M62's and E2x2 OTG's vendor controls, on the component framework
-In-Reply-To: <87tskwxemd.wl-tiwai@suse.de>
-References: <20261018205711.168291-1-mikhail.v.gavrilov@gmail.com>
-	<877bjdai6n.wl-tiwai@suse.de>
-	<CABXGCsPhMF8PsP0T-p09Ao_eBvMAE9DM2-2ug+XTRF1kcrA-qw@mail.gmail.com>
-	<87tskwxemd.wl-tiwai@suse.de>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=maredevi-moe.20200927.dkim.feishu.cn header.i=@maredevi-moe.20200927.dkim.feishu.cn header.a=rsa-sha256 header.s=s1 header.b=dZTEw9BB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=maredevi-moe.20200927.dkim.feishu.cn; t=1796743056;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=jQcAl1kAoqNh68P3l+5+U+BFDJrdWeMcaR3b3/gzfeQ=;
+ b=dZTEw9BBkd57+hH6ebFezfBG/hMbMuonK68GWjxTiivhlBANzOvWj3YwN4aAqaZsPbLPg0
+ YEP12QeE8zZFb1cEAC2F1mVGAlHdzUypW5uklLMOrtDmbGMldgL2v/Llxd5feXwvOu4V/d
+ JAtAv2F8f3Ges3stSLfYX4NDDE6FlT0/KV96Eg6Hkm25+MboSo9KgqqIBkgLuLJ2klhoNI
+ AjPYFF2DXZWlD72CXXgbrqmRw3WKmiPwXi/77x77cPSaIhBm+Sk3x+iSPYkoaQp/xD8G+b
+ pRKmmEmH6yN88BFxVIgJHdfjfZ7l60IpJitHIuvGINfqIaLwjoMA/8y7CKBEgg==
+From: "MareDevi" <me@maredevi.moe>
+Message-Id: <20261208151726.146069-1-me@maredevi.moe>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -120,72 +53,68 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Mime-Version: 1.0
+Cc: <linux-input@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	"MareDevi" <me@maredevi.moe>, <stable@vger.kernel.org>
+Subject: [PATCH] HID: quirks: add ALWAYS_POLL quirk for Beiying 8K Wireless Receiver
+X-Lms-Return-Path: <lba+26b181f8f+aff24c+vger.kernel.org+me@maredevi.moe>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[gmail.com,suse.com,perex.cz,vger.kernel.org];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -10.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+X-Original-From: MareDevi <me@maredevi.moe>
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.56.1
+To: "Jiri Kosina" <jikos@kernel.org>, 
+	"Benjamin Tissoires" <bentiss@kernel.org>
+Date: Tue,  8 Dec 2026 23:17:26 +0800
+Received: from Zephyrus ([36.112.29.10]) by smtp.feishu.cn with ESMTPS; Tue, 08 Dec 2026 23:17:34 +0800
 
-On Wed, 02 Dec 2026 09:37:14 +0100,
-Takashi Iwai wrote:
-> 
-> On Tue, 01 Dec 2026 23:28:44 +0100,
-> Mikhail Gavrilov wrote:
-> > 
-> > On Mon, Oct 19, 2026 at 7:17 PM Takashi Iwai <tiwai@suse.de> wrote:
-> > >
-> > > Mikhail, this can't work for upstreaming.  You expanded your series in
-> > > the very last day of the 7.3 quite significantly.  That makes all
-> > > patches mandatory to be reviewed again, and it means that it's not for
-> > > 7.4 but for 7.5 in the next year.
-> > >
-> > > And for 7.5 stuff, now is the worst time for review, as the merge
-> > > window for 7.4 was opened today.  So either have patience for the
-> > > future, or try to fit with the kernel development cycle.
-> > >
-> > 
-> > Hi Takashi,
-> > 
-> > A gentle ping on this series for 7.5. v10 still applies to your
-> > for-next without changes.
-> 
-> See why it's not good to post a large series at a wrong timing? ;)
-> 
-> About the patches: I haven't heard from HID maintainers about the two
-> HID patches yet.
-> 
-> Jiri, Benjamin, is it OK to take this series for 7.5 via sound tree?
->   https://lore.kernel.org/all/20261018205711.168291-1-mikhail.v.gavrilov@gmail.com
+The Beiying Tech 8K Wireless Receiver (372e:106c, used by the AULA
+HERO 68 XS and related wireless keyboards) exposes a vendor-defined HID
+configuration interface (interface 2, usage page 0xff60, EP 0x83 IN,
+wMaxPacketSize=20).
 
-Another ping to HID people.
+Without HID_QUIRK_ALWAYS_POLL, usbhid stops polling EP 0x83 while the
+hidraw node is closed. Unsolicited receiver events accumulate in the
+endpoint FIFO and subsequent configuration requests fail with repeated
+"input irq status -75 received" (-EOVERFLOW) errors, causing hidraw /
+WebHID clients to time out without receiving ACKs.
 
-If no objection comes up, I'm going to merge the series in this week.
+Adding HID_QUIRK_ALWAYS_POLL keeps EP 0x83 continuously polled,
+eliminating the -EOVERFLOW errors and restoring reliable hidraw
+communication.
 
+Cc: stable@vger.kernel.org
+Signed-off-by: MareDevi <me@maredevi.moe>
+---
+ drivers/hid/hid-ids.h    | 3 +++
+ drivers/hid/hid-quirks.c | 2 ++
+ 2 files changed, 5 insertions(+)
 
-thanks,
-
-Takashi
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 85902527f..93f691b2b 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -275,6 +275,9 @@
+ #define USB_VENDOR_ID_BEITONG		0x20dd
+ #define USB_DEVICE_ID_BEITONG_KP20D	0x5159
+ 
++#define USB_VENDOR_ID_BEIYING		0x372e
++#define USB_DEVICE_ID_BEIYING_8K_RECEIVER	0x106c
++
+ #define USB_VENDOR_ID_BELKIN		0x050d
+ #define USB_DEVICE_ID_FLIP_KVM		0x3201
+ 
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index dbc40bb9c..ebd95a337 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -47,6 +47,8 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_CS692), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_UC100KM), HID_QUIRK_NOGET },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_BEITONG, USB_DEVICE_ID_BEITONG_KP20D), HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_BEIYING, USB_DEVICE_ID_BEIYING_8K_RECEIVER),
++		HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_MULTI_TOUCH), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE2), HID_QUIRK_ALWAYS_POLL },
+-- 
+2.56.1

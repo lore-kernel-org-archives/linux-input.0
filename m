@@ -1,52 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697302;
-	b=PJu/k/BSiMWv3E8yBKLESSzBvBuqQG9vCk/JiJu1JZ9yxaAbSK21Fwb8wXfYQxiUgyD8
-	 pV02LsRawTsLFncaWB2YvYHQhEA/A9sSDOahuWq62san7qLkgz9IX0rbZqaeWggPt7KRM
-	 E+7r3wpW9HE/OuyF8DPAgG99G6ULOKF8THSq2V+193NFk3SZ2Ilp7hz/4wURkdTBU8pyQ
-	 gMIIE8YZ6lPcYpUtBqF1xNH7xKZkECnIJNz1yKNa2FRCQT7PC2FKdOeWVo+uSTG/H5Dsx
-	 LxcuQ0CCzr9dzMpiqta4fHnA5Q191P24h8BUtU0bfnWvEUysRduxWA5luwi43iigvfw==
+	t=1796699218;
+	b=PnOxgjB5WKumYpkejdZ2Ww84sp5ySfS7d/CWmUXoPoMTUNQ3WqpdaAdEu53/DuTrg9JO
+	 OsDfyKu4dnFrtN217JRhwxsq9G/WbyUNdzcthtx7jgFnnvfmdJzXqCI8irdAh1ki30wkL
+	 R4tbGP6VEfY1CAQMfSo4Nca5eJZLCbJpJXbjiV7djz02LYo2WFgfgq0uzilr8CRq71sG5
+	 LAA/tDYARDzaKfXWDRiHqBTfOE2szE8Mm73gzWgzF+FYPAMgj2BuuaTlGEh952RP60o8m
+	 7dJlcZafvtk/4RVJDsE/eMYK2mRXsF005UuP9fE3eq4rJmCQmF0xBkAwGY7F0mgQSVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697302;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=AhIuQwUvXK1QUlpr4IbWUMhDO8EpbtlqgKmzeQG1jq8=;
-	b=fWTPoI+elbFtcn1HfhDUfAJ7JBene/vpY/S1lJKXlDl4WhJ/DfWyKDPfU0Y1bFM/SqJr
-	 PzKOkN9PRYO05tqC/Iu0xMsWl9BeRKQ6yOjrKT1R0zNQjQVdVkGq+Iq0uqPDYkDAV58/c
-	 G/Hilo7XJV/losz0hqiZKtHKRuN4E0Y8BeTPS9KJhG6pFdQgva3Fu+D2KlLAXRqZFUlHa
-	 XJI1V75H5tNq+rHplzWPcafPUAjdQq7zpGN5gcF5XdJ3BWNuE7loQDFa6rGvciX89HTHG
-	 ZtlVYQNHrp+PGDtC7P0XT4LEQ+qwx/h48AWTUPxyC1eiEvvE8BJuIR1VX2B1wVF2WYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796699218;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=kNGkiXTj3rJDRdpnoC+LzmXspQ8l9sSOnr3cR7/fnB4=;
+	b=spXgZUOxYgOGvi04LsK42ObBkcOXZbhxv+T2aqJ1uXQaqnGNhOvsNsSL2hKy+HpCCF9j
+	 bKdjCLDDSr9Uqr2vT890VvLZoexj14JsrVhnkcnmXf5XTB0+sloBlUP+1XChOHrXWHiav
+	 HWpTFVLwolMDZ6FATZ9fyBcwXYDDKQCDIa4itBnVMn7eVJ9ko4fHLDWZ2cJ113N1rlMAu
+	 od1LI5J/sb4m4uFgowPuMzz3NZfjkGeFPuKmZTSZk5IiXLPfq+JYm1zXxb9oFIW/F7olm
+	 manirQcDVBNw4k0R/DGVUQcA3KYJxRO991qTlwb+FbrSxaZOcYwGL//QJ+yvWO6XHaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tawheed.cc;
-	spf=pass smtp.mailfrom=tawheed.cc;
-	dkim=pass header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=cZpk0bUX;
-	arc=none smtp.remote-ip=57.103.79.106
-Received: from outbound.st.icloud.com (st-2005i-snip4-3.eps.apple.com [57.103.79.106])
+	dmarc=pass header.from=pinetinc.com;
+	spf=pass smtp.mailfrom=pinetinc.com;
+	dkim=pass header.d=pinetinc.com header.i=@pinetinc.com header.a=rsa-sha256 header.s=fm3 header.b=N9BfNyD3;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=12cwDgV2;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAED606A32D
-	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 02:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFAED606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tawheed.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tawheed.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AB8606A31D
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 03:06:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4AB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pinetinc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pinetinc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=cZpk0bUX
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-20-percent-0 (Postfix) with ESMTPS id 2172D18001DB;
-	Tue, 08 Dec 2026 02:34:56 +0000 (UTC)
-X-ICL-RepId: 01a25381-1041-7e80-9f6c-31c8f73557d8
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tawheed.cc; s=sig1; t=1796697300; x=1828233300; bh=AhIuQwUvXK1QUlpr4IbWUMhDO8EpbtlqgKmzeQG1jq8=; h=Message-ID:Date:MIME-Version:From:Subject:To:Content-Type:x-icloud-hme; b=cZpk0bUXdYr9ObAIiEbcE4drSVddisW41wMVOwJLQ3p0HTHp7U+g1nFcWBLp7k/FQvrt6qXxUPaDgaCYH1QORzxm3y7HKsSPC8AlwxDlRC4mat6qq68uAiEmraIMa8gLSKQ8KkmIXDnxakojwyPiclP1iaOUVX1o5MCBl7ZprTxpKMrUsJQTPXKGqjqnJwrbw4McdM0Ed9xexeoFkMkgKgsKZI0U+P4574Bxs/Xs2RYppkhelq6piuei/ji5e7KBLycG/EpnkCPxjIxMpxQLLMZRNdFh7LCkmp4pssoBRGJyiUtRWFtQ4gMH8VC9AJDrPIWxlwPI8SYwlKAtO0FE5A==
-mail-alias-created-date: 1711150425226
-Received: from [10.0.0.97] (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-20-percent-0 (Postfix) with ESMTPSA id 85D1E1800128;
-	Tue, 08 Dec 2026 02:34:55 +0000 (UTC)
-Message-ID: <d72cff38-cb07-4998-9592-0c4c8c3a5db4@tawheed.cc>
-Date: Mon, 7 Dec 2026 21:34:54 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=pinetinc.com header.i=@pinetinc.com header.a=rsa-sha256 header.s=fm3 header.b=N9BfNyD3;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=12cwDgV2
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.phl.internal (Postfix) with ESMTP id 01E76EC01A2
+	for <linux-input@vger.kernel.org>; Mon,  7 Dec 2026 22:06:57 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-11.internal (MEProxy); Mon, 07 Dec 2026 22:06:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pinetinc.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1796699216; x=
+	1796785616; bh=kNGkiXTj3rJDRdpnoC+LzmXspQ8l9sSOnr3cR7/fnB4=; b=N
+	9BfNyD3YsVpTw3BR5lkb9fyYKUcZ5ZQDFZpXPSAnmmvAWFzJj02EQ1blAxlcUvdi
+	Zx2qjDt172TyxSEbvz9+k6LjiaaGtkjrjnolvTSdfPLPjGLenN4qN+cA2XK1mxCv
+	7xitliseON9K1NVMTGIoN0hbnIpcnJhKCqwXIfKgT9xD6LoOOgZNg0rC6uScIrBj
+	mKEBk8qf6z3kHwZcg5Ylmo/Et0HTP7XMnGMb9GdoIG58Enr17NYmsTWu4KFGvKNc
+	zDzyZAoMcxARUDuMqpmwKWQALilHkPw/0s+qT+OHZ0DrYFw/yL5E0sOJVYodcTHd
+	leQrz+4HGCsVMfLwpoklQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796699216; x=1796785616; bh=k
+	NGkiXTj3rJDRdpnoC+LzmXspQ8l9sSOnr3cR7/fnB4=; b=12cwDgV2xtbrfvUge
+	LlJ3ZSx8/mgBwjanytQXnJ6HINMvqYwZEV5T/32BKqi3K99XM/9zc3UqMoXTBbtw
+	Oeg/Ylzchlpb4Bj5ooV7de1TWP++rt3Gt4DRoeJWIjmhDMZ8lFWA5kIFTnu3u3TI
+	RVj/Cx5BXUDPnKh7ym2k4kg5sQ2fiLCcRSh66K0aDRWFawVr4NihaOFjDjCYVWjs
+	uo0gREeyQvMkokxyDQoBhgDtLDD3K5woiPhXLnegqSwRCMQ3lgjLjsyFJDVq2VZX
+	pT4P/vdqJJvMjTU3tGL0+bgWBudwcE/4Rr5s2EcV/pXNST9tp48157t4hMg6Nd1j
+	T8LAA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pinetinc.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796699216; d=pinetinc.com;
+	mf=PGh1Z29AcGluZXRpbmMuY29tPg==;
+	rt=PGxpbnV4LWlucHV0QHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:EynOiZhYWdLuV1IszeMEp4KVtwpZD8C2zNuFIjIPxlZ62Y/
+	IiA3J/j6zpL0jhoBQrvg3S2WKtrO611vkJU/3AV2Tu3zUTTt0dyCaifuZ2mb23w9
+	wgTe1KCy4hYBnvipjpof20m81IzzYKZb5quZx9fCzHDhyPJQDji+O/zwDxsOakFu
+	bLghrDAGcDKQIk38LUJW68Bqd4HeTszAgG/ZOddaEBTpLAvsJcmXW8gi4a7OIDgi
+	b9uyaaTio9VU21nKAOeleC+U26cy3Ofad8ti12lPtEEv5u5SPPPT4buA2a5TPS2o
+	0qcBXR4oP6DlzXdYC3uOSo1ln3AevTz25lBwCjA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:wlmfDB5ERDgKLQuiH3lXoF5NPhaJQIWoOvdpdC5SFRo=:CnAXI92oxZMW8+ds1WiA97jkmO6NbpXQDTTkTcKgMx0=;
+X-ME-Sender: <xms:UHQXa80WNkHmd1wiAImB_vXYv1BC2qO9r-ZHAxJ5GD0g2t1GCZOLXQ>
+    <xme:UHQXa3xRL7ZB829I-T8s6QMF7-NmjDu2D3n0uy1lvdif10jJDe4GR1ZRMxxGX7JiX
+    RqV3-1ozii_bhr86rU4vuojYHLNvyHFa0dN8w5X9GOa64Jh2R2J>
+X-ME-Received: <xmr:UHQXazHuXwPjYgXShD0tR3MTizOsQcsnEXnGnIlr6sE9pgbmt6RFiUfg1wEYJ-_A7ILojPedvm9zW7tP1JiCwxhUiqdmlurbtFuWxginiaUrXnIkTHfMBlEa2EDTDNHvQ1xY-wi9KL7hdkqU>
+X-ME-Proxy-Cause: dmFkZTGhLqDLJ2TcvnG1KGpD5k+vYU/zErw4F73XGkuNznC+JFddelnFC4oQLT9oBTz5aI
+    WLUUmuTSmvptWMQGUNG+UH125+JFRx+piWzltzvFiZPkgOryz88bjdtdnKz/RpFLkx+elq
+    CQL/GER+nH7FjLcxi99W/uTDNFJ+accsdZRPH1qFhKbxZw7v9wy3yI922fgz5gmsC9fCPa
+    9OIytEjjy9DFLvOLSsXkt1E+J55MOiPyEtCZqoC06Uc5Jx/zeNm1zXxWG+bNFBfobg3o5P
+    HQ+iYxDkp8NMEK2g5lMGrzLjdksyZdPDFO1ww6nO+sFDli1DK6LsFC6hA0QVSo6GFCalTM
+    +vv/onzYImTIIcxXxxC/Qg24YzHfeWg5GBqfrx9QGKJdYxngrIJUGr/G3aDc4pfhOaBE+E
+    7LQMpZ/N3DW7oC4pW3MJmMSqOTORmIzvLief0SneBKqcoOaB/PvmxthmK/K8m1jKecuFhG
+    KQCV5qHM1DezpDSVMzo3dBEhQLHWU2vrTDyI2diInRH7mDfC2fAWczi+s9LWAa4zrKZQwF
+    iR+MUE/DrBsQUD/iguujFuCrBEdjl5ggE1Iyumup4Uu5y+xc42h0ZB0RKNuTlr6Ib9mMl0
+    CFDgZuiSt4PUnl4Zgto5mt00cz0BLjxGqYh6LXBmQoMqBMXGGXeYjrtF1xVg
+X-ME-Proxy: <xmx:UHQXa6bQUQVpohwYZupv6wk8Wa26VvwkLnlBpTD-HXU_A05ilLow3Q>
+    <xmx:UHQXa1BWLYa-Fg19HN-OLgTBrV62dcznRij-1uRBTuLh7BXE7uN9gQ>
+    <xmx:UHQXaymbAl2FUR9cRje-tdDqKpT_kXCMjVCcIurq5L9uGMGVLASZ-w>
+    <xmx:UHQXa2yk2xzkZrM9QNTocwuyg8C0k8vabMtZaYQ-6-x-CReAFBUfbg>
+    <xmx:UHQXa0qK3FZCcNlYRpkmlfgYErZFyD4l5V7ZWzq6PsqD6wLnTH_Y8hpC>
+Feedback-ID: i21984386:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 22:06:56 -0500 (EST)
+From: Hugo Pinet <hugo@pinetinc.com>
+To: spita90@gmail.com
+Cc: bentiss@kernel.org,
+	dmitry.torokhov@gmail.com,
+	jikos@kernel.org,
+	lains@riseup.net,
+	linux-input@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] HID: logitech-hidpp: fix G920 force feedback init timing out
+Date: Mon,  7 Dec 2026 22:06:50 -0500
+Message-ID: <20261208030650.16645-1-hugo@pinetinc.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130141337.14283-1-spita90@gmail.com>
+References: <20261130141337.14283-1-spita90@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -56,78 +129,20 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Tawheed Makhdoomi <_@tawheed.cc>
-Subject: Re: [RFC PATCH 1/3] dt-bindings: input: hid-over-spi: add the Surface
- Pro X touch digitizer
-To: Jiri Kosina <jikos@kernel.org>
-Cc: Benjamin Tissoires <bentiss@kernel.org>,
- Jingyuan Liang <jingyliang@chromium.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-input@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261112172641.407-1-_@tawheed.cc>
- <20261112172641.407-2-_@tawheed.cc>
- <2r51n495-9r07-po31-r450-20320713697n@xreary.bet>
-Content-Language: en-US
-In-Reply-To: <2r51n495-9r07-po31-r450-20320713697n@xreary.bet>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAxMCBTYWx0ZWRfX/OHBW0qUsXu7
- I6DomuKNlVhbRa+I2YYoT4vla+y7Sdcd5JfwZ0prsn0qn0BgVboF5VOavMph5YAfp9f7RaqAHtS
- 6PJOT/4bD8rK2VUH1+ctG9vayf5L31pXuySNNVeBNwjceOY8jAZuMF/UWny2KhNtDtNmhQhgfo9
- 7BNm77pFbjbSWf9tCX9XcEZjleQ2cyRAuWohOP0uNUdgd38BHFLk1e3iFhFf7LsuKHANDbOgvqK
- 4M3MXorvDSGPeiRIEDMy7GYjhQMGqPSuo1MrOv3enZECKz0pwxGcvLVM73fco9EhrHHDexJsd0G
- muWbWH0T89ROgpUvP/RZSmkjqBGtntMQhE0rslct4BzofEPlnQrBChdfcGNdPQ=
-X-Authority-Info-Out: v=2.4 cv=cuwOAF4i c=1 sm=1 tr=0 ts=6b176cd2
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=EYaFdmsEC1CjpenOt5ir:22 a=j0SCq3Ki0iMu3RwR6s3d:22 a=VwQbUJbxAAAA:8
- a=cm27Pg_UAAAA:8 a=jVy5K4fpK5ogUULgQw0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: xSV_HezgSSwh6FrYnVS5sIiJoVvMVTEx
-X-Proofpoint-ORIG-GUID: xSV_HezgSSwh6FrYnVS5sIiJoVvMVTEx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAxMCBTYWx0ZWRfX8g0rzh1PKfTu
- NJ01hH+4eI2aIvdXj5tFt+wM3HuLUfOAxziKzH8x6ztVCFN/dBUedIgh2NPrJVlEwapBYdJTYMb
- Vu0Iu1b/cpXn82JRNzyHVI9MQHJDh9o=
-X-JNJ: AAAAAAABKjp7Vt5ov/12LDICIwTqSsgGcjMHoTAKaL6VcQYCPepbGsbTL8lN2r/d96SdJu
- Jgy5LeCpfZUExYDIf1eYbPkGvwKoWcynX4bvdJW00F6CYwdt+720bkPjYnWSoOijv1FkCS
- dAYoNUt/n2kRoFOL0jtFjzRQqcRp9OSQ/kQCdazt6hujOGruQtM7zVjSqb4rhp07L31mHN
- SlTBPpuPQH5SbOd4lHGdjE1CN2Jyp9EyoSpaiKDsKONPWH5U/EiM5j1LsCsVniCoTvqKs5
- 9fosPAjhN+o1V/tAbMywdmq4/12i/XvVvWtjuOcBmDSCNkZwmT6j0c7rNVd84fSlESIkE7
- WuTpeu0StA96C1B5x6ye2vbZiE97QXHFUI0uz1PU0QCjl4wQy1eIT5NEJQanWSbmWzvwUf
- PInW+FA1s8qMy9NVqwnTPHg/bAWGCFE3bXAQElO1OjNI2NqCmjqhIzHvxUxBwuhKWwfhnZ
- c4x8UEsdDl88tt/8379Se7z4DWd98TjPvInJ11f0eJBdh4ci6ZjE3LaLyU/8IOvkHQ6BEs
- jLDC1w67Qd7JkdalJZrDoG+9q9Kmk4fe0ga8IPp9sQ9bwp4kf0xQGjtHOHwZHwcHSPr4w4
- +sjCFhrg+7wDoyV4/IrTOAB3PFVGbqfJDG0hTkKia+pgRNmN3LORjixeQ3AHoYYZJJ8/83
- ji6SNMh1ElszIYRiWCWQm6tPELmCGj1shc2fhaZOYJsm3bF+NiabNTrW8LZA4HjJ7kWjzb
- hsptEV3afMvWzdwxMj9Kjg4fOevHKQvJrB2xr7NFjT6wQXsfjPTFrxrdWnrWxqVDjHHyyp
- 23IpP/MuSDy5pQfyoGPxq69vxrOnBziiEno5H4SZQJld5Ea6tKZsRo9kxQiU8kCRBWPrIt
- 79JpgXBrTFEica79HAjVfFto9nTkU6yNrkZ/gk6pjjTF2FTgULU81Y7VezA/oH8OIwDktF
- Pw7+fjHjExruIw21+s67mVj3ndtoyJIuSO9chMpzGCrvfkbKWpA66z9O1CNHo+djOZjZca
- h3DLc92eyKsnimx9Hidzzznrddc9OAkL1AF0+mcYLlGK9Ub5ORt9tHrlvn4I6ylRVdl0e1
- T5pIERMTPCGFrsNC/hhtSby9uiA5sOhH38VeXCQQ//5HE9IRkSe0DlGZEZjmcz1ZN+Alcc
- eDvhthB2BHCU2X3AFTTwFh3Q8EJZOLaQult0piHYy9qJK/K4FXymq7/y0fe9CG9kLoxDEG
- MS8SbEwSIlL1tUPkbHogLNmAnjMTc2KqBKbW4IbgZSeMb/Lb/ytNYyzRCke1fAzuLZL/3I
- fMGrKNRPjU7nXj3qBI3cM1XWfcqqAIjK8sz6ZyJK0=
+Content-Transfer-Encoding: 8bit
 
-On Fri, 27 Nov 2026, Jiri Kosina wrote:
-> Which tree is this patch based on, please? I don't have this file in my
-> tree.
+On Mon, 30 Nov 2026 15:13:06 +0100, Andrea Spitaleri wrote:
+> Since commit 544315e40172 ("HID: logitech-hidpp: move FF initialization
+> to .input_configured()"), the force feedback of the G920 (and of the
+> G923 for Xbox, which shares its class) no longer initializes:
 
-Hi Jiri,
+Same here with a G923 for Xbox (046d:c26e) on 7.3.7 (Arch Linux). With
+the stock module, the probe stalls for about 16 seconds and ends with:
 
-Sorry, I should have said this in each patch, not only in the cover
-letter: the series is based on the spi-hid series by Jingyuan Liang,
-"[PATCH v7 00/11] Add spi-hid transport driver" [1], which adds
-hid-over-spi.yaml. The base-commit in the cover letter (04fd628c5c27)
-is v7 11/11.
+  logitech-hidpp-device 0003:046D:C26E.0009: Unable to initialize force feedback support, errno -110
 
-So this can only go in after that series. I will rebase onto whichever
-version of it you take and resend then.
+With this patch applied on top of 7.3.7, the wheel probes in about
+150 ms, logs "Force feedback support loaded (firmware release 1)", and
+force feedback works again (checked with fftest).
 
-[1] https://lore.kernel.org/r/20261024-send-upstream-v7-0-abad13174b43@chromium.org
-
-Thanks,
-Tawheed
+Tested-by: Hugo Pinet <hugo@pinetinc.com>

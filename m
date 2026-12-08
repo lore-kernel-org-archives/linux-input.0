@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746235;
-	b=E4GlvpvAGQ0xmV6AUmjT37B/cDm1wYhoy/YBkmL7WNOry/8fCWvtlLV+nWcaxqJFL2sh
-	 caqmqClWJa9uLkGUPU0XF4HKSOowM1QAfN7U6x0mQ1FFE1/r4dnVWaMjkuswWwaDEQhrf
-	 jyMMetYm3ba4IFEC8SEFBX62Jd7y052Og+rywkRFJEgnA78N1eZAYyKXmxvjNOClwM+9H
-	 eY6C9rq0FmPjdqd479YWXz7KJoqxkibcdZ2JR3qIO3Z0W+hC5P4cinaarcc/2vXi6ifHR
-	 vOsn00ob5neu1fcxYmu8tFtWJkiu71isOb3LFZi7r4b/NiqqwENNG5B2p61nATJE87g==
+	t=1796746448;
+	b=G6x4T6KXfXeEO/yW1JahjDTTQ0/P+3vs3QPpGxbsZlJPwZyPpVEFYYujO34qCVihy5ub
+	 IUkhtr1vBHKCcN0ouqqQeW71IeWmCERDwhiRVuCtGslyEAMseZjXlIHdKAjrrcsicvoXN
+	 +rItaFssKE+IGMhEWG3a7FRm69jxymdoDYGJmdMUF+UoXOva2FnfQh+AD3x7xpoJj/V7T
+	 dqXl76GAMBBRGNBstlyrFPcJyO9fnp+4BsltFc0npMiCWpEh02D1L6DXbFIqGAnOhPYuR
+	 kZJz8+qqZEBgmeVc2kLr8eNq98sktUlr2b8574PnohdpNnbAYVOTtyhvADxUo3Z9cCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746235;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ai0rWmcUAa+pKUcROmU9E0VbNMxhnLEPlJCo3NpNfAA=;
-	b=oxXAZcuSawFMwrIGmL1VrN62gnLbDPUtGJ4IbNhm4aZ3+c5BcBQiQzSGpP7VCoZKDPpI
-	 zgeA5fC6JREy49cAo/4tTQW1JWxGANHthBxyTZSLSClxITy33ksMBMKqMDIjutwbcBzob
-	 ubURBMkgTnxaDcEKfpIZwhLh81RQINtGb18KAVdTzxEAVVjHK+81lF/7MrGdcfG/o5XjW
-	 loLk/9y096H/IVPHQy10XBpfHeT/GAH3xS8Pgw/79XoAdDtJJuWgJ0PsIPMNAcyHlVO9H
-	 EkKHYHy5DU9URsOAwvyXhY331Por5Cdvfh0FilVRA+c9xIB/k6SRt9AzKrUnAyEEOkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746448;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=jpzQbhgWHETCIMmwpXTU0t7p5y6g2cPNOg8AXfBCXPg=;
+	b=XeAouAcf7KtdnhKnHfovLnQABXJkMqqyNr+yJRyxnogwG5F9il5JagGFnOWmOl15Uhio
+	 ic+yW/p3tU6y+FqnwhWskcCmekbhHyqHMcaddCzWGcchrg7Ku7LY/PzIW+6gAwylvemaU
+	 4Jdn8hA/DVvasKgSLjHZB3eGP20e6Mo3Z+qQ6kNC9D7YLYZ0fRw79HRw25weWlAd4kl/L
+	 xiob7lnyi3MwFPf4UgAlb5d7OQnBkg+tw3uwJTgINOJ2EfbSh4ubmT+slH7iqKeBzEEU9
+	 PjV5e4cmsivT0Zjj3P/STThnBW0Q2sEm4tdpePRVz/lD997MJ1moz+cgvJVtEbs0iGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c4X5Be/B";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=lkUusuKJ;
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13549606A31D;
-	Tue,  8 Dec 2026 16:10:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B09606A31D
+	for <linux-input@vger.kernel.org>; Tue,  8 Dec 2026 16:14:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9B09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4X5Be/B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEF431F00936;
-	Tue,  8 Dec 2026 16:10:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796746234;
-	bh=ai0rWmcUAa+pKUcROmU9E0VbNMxhnLEPlJCo3NpNfAA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c4X5Be/BJh8+obryOtUqux6ZWY5lC6CFStwUxcfna1Rlw2FE6i2E/Vq5pAWs3jhkY
-	 ZJN7H7+ie3ld4iwS5DKx99hwFawjilB/Vpr/aPGlkfLVhNNLartpSqTbyhOxlfroEs
-	 mnulUkqTX+h2B28J7VqnKp7mIIFjAS676vGJTJQ3ScHpthymvIHALEuwBmnFSx85+Y
-	 qCt7aQA6e+9HX7XgBlgCWLdxh5ujl0RV0yv4j0HwN/pQy51tCWI9pzDvuhB9imQQFr
-	 +A1qJHnqbakyAX6hVOc1ramvVQh49+9Yxw9siROIfGC958BjVlFwiu1jTlKu5tm+ak
-	 rZBpBR4/KqPNw==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xaxlv-00000007idc-12Wx;
-	Tue, 08 Dec 2026 17:10:31 +0100
-Date: Tue, 8 Dec 2026 17:10:31 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH 00/19] USB and other fixes from device trust series
-Message-ID: <axgr98eF__O2vcL5@hovoldconsulting.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=lkUusuKJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796746445; x=1797005645;
+	bh=jpzQbhgWHETCIMmwpXTU0t7p5y6g2cPNOg8AXfBCXPg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=lkUusuKJCK3pf0t0SSmIMZdXWmAiKAZKc72733TQX4Epyy1IJ8cWrocDrD/3tBjWp
+	 U6aY08POxpE2LmDXB6wH/33pJp+6FD+hujSDGxBZ/ya4wrcsm0k7t6DUiP7NVg7XEy
+	 LbyoppYUqKh8krD9TWF3/NNBjZyytvbun+XoRjP/rtS8N8ik6UXmd9tewU86RESCAe
+	 iH30ISXcn36cEyp7RRmulZqniHBuekEN2SFnJzUHyt2FyaW/r7GCzNFoc826G0vcrs
+	 TnCnJJ7wPNM1OU3+186/RYsXLpeU2m42dboaOLRPsjhkaWlIZzXpQIhquZ1YCe979n
+	 AbIs3QOHNEvvQ==
+Date: Tue, 08 Dec 2026 16:14:02 +0000
+To: jikos@kernel.org
+From: Benedek Faludi <faludibenedek@proton.me>
+Cc: bentiss@kernel.org, srimanachanta@gmail.com, linux-input@vger.kernel.org, Benedek Faludi <faludibenedek@proton.me>
+Subject: [PATCH] HID: steelseries: Fix battery reading on Arctis Nova 5X
+Message-ID: <20261208161359.97848-1-faludibenedek@proton.me>
+Feedback-ID: 192294384:user:proton
+X-Pm-Message-ID: 52414adcc607c58cc4433248561c0ef30ca1861f
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -86,20 +60,82 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------59b6541d5b5bf461e0b330314f7b589d14b8a9464c98ee9d85cc42a1effbf311"; charset=utf-8
 
-On Tue, Dec 08, 2026 at 06:01:10PM +0200, Leon Romanovsky wrote:
-> This is subset of the fixes collected and two changes
-> during development of driver trust functionality in
-> driver core [1].
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------59b6541d5b5bf461e0b330314f7b589d14b8a9464c98ee9d85cc42a1effbf311
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+From: Benedek Faludi <faludibenedek@proton.me>
+To: jikos@kernel.org
+Cc: bentiss@kernel.org,
+	srimanachanta@gmail.com,
+	linux-input@vger.kernel.org,
+	Benedek Faludi <faludibenedek@proton.me>
+Subject: [PATCH] HID: steelseries: Fix battery reading on Arctis Nova 5X
+Date: Tue,  8 Dec 2026 17:13:59 +0100
+Message-ID: <20261208161359.97848-1-faludibenedek@proton.me>
+X-Mailer: git-send-email 2.56.1
+MIME-Version: 1.0
 
-You seem to just have ignored my feedback on v5:
+The battery reading on the Arctis Nova 5X may incorrectly report 2% or 3%.
 
-	https://lore.kernel.org/all/axZnukR7a9XCpXm5@hovoldconsulting.com/
-	https://lore.kernel.org/all/axZqQY8bMV_-exyY@hovoldconsulting.com/
+This is caused by reading the battery capacity from the wrong byte in
+the full status packet. Read the battery capacity from the fourth byte
+(data[3]) and the charging state from the fifth byte (data[4]) instead.
 
-Please address that.
+Additionally, only update the battery information when
+sd->headset_connected is true. Before the headset is connected, the
+status packet may contain inaccurate information, causing the driver to
+report 0%.
 
-Johan
+Fixes: 83e70ced0d16 ("HID: steelseries: Add support for Arctis Nova 5X and Nova 7 families")
+
+Signed-off-by: Benedek Faludi <faludibenedek@proton.me>
+---
+ drivers/hid/hid-steelseries-arctis.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/hid/hid-steelseries-arctis.c b/drivers/hid/hid-steelseries-arctis.c
+index df61fa33d4c6..51fb5912d798 100644
+--- a/drivers/hid/hid-steelseries-arctis.c
++++ b/drivers/hid/hid-steelseries-arctis.c
+@@ -211,11 
++211,13 @@ static void steelseries_arctis_nova_parse_status(struct steelseries_device *sd,
+ 
+ 	switch (data[0]) {
+ 	case 0xb0:
+-		if (size < 4)
++		if (size < 5)
+ 			return;
+ 		sd->headset_connected = (data[1] == 0x03);
+-		sd->battery_capacity = data[2];
+-		sd->battery_charging = (data[3] == 0x01);
++		if (sd->headset_connected) {
++			sd->battery_capacity = data[3];
++			sd->battery_charging = (data[4] == 0x01);
++		}
+ 		break;
+ 	case 0xb7:
+ 		sd->battery_capacity = data[1];
+-- 
+2.56.1
+
+
+--------59b6541d5b5bf461e0b330314f7b589d14b8a9464c98ee9d85cc42a1effbf311
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wqsEARYIAF0FgmsYLMoJEHmtxb8gjD0ENRQAAAAAABwAEHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmdOhWkCGXLSTQ8sqbZLhdhlFiEEXD4Z308xPYDZ
+EXDZea3FvyCMPQQAANTrAP9OuSdsqwpxOwAHDqcTUhLHtUUzeiyKNYTL1jS5
+MpvEEwEAzt8HBYHusIFqDPBQxd9NwuomQ2cyusDiaM/Gkc6LMA4=
+=W23j
+-----END PGP SIGNATURE-----
+
+
+--------59b6541d5b5bf461e0b330314f7b589d14b8a9464c98ee9d85cc42a1effbf311--
+

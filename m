@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842674;
-	b=VMTv9wlxNecZlNnTwnYFu3NGGSfap/iH1ISwhMG5X1a440U6E1q0zW6bcte6pyllFfbC
-	 akduWG3AWH7pu0Ne57bOaeHhtx9gF4Pr6H7TclSMDKKn5s3yp8OsLVfgVXOIsVuN6RiIq
-	 HOxwxuOdMrkE9DrlJPst/hFmvsZDnWBtEVwFyMWmLJJVpH1a72zZ4X3MChZxTjNhx9g5A
-	 Cwza1fw/3cLnWBui1BwlNjXCvBBAHpwVuXlFeirBR9tYW2DSVad/JHfW4TLJ/EfYUTlvs
-	 sS3UUTBtHVqyrQL8UYcf/WAblHi+33aJI2SqpNrLSj4idDWDt67J9Xbzp4EuY0f6exQ==
+	t=1796842726;
+	b=Em+8lCCPrnfvxcdeOaF3neiZh5wBOW+P9KhNKSuPDUhmQb03Q+7pusyiDrS0KLgZNYRe
+	 OuvWFWDtYEB2q6s+u6iYqG7pVDJZ9/oexJeydvvC3SYDFkVCFN7qyEvVTUZv4D59M9Oah
+	 atWSno6Lo7esB4v49hZy7mwHejlXmKnS91cUDTA7tF+VmU83KvQ7Z/mRtZOwpidB7kHtl
+	 cuOvyc14Za9wMfdFv4ZgsokbRz9OIBA3RSR7SlO8FXpAnz3prx20QJP8hutOwDk9NZ41v
+	 /nXBbctNqbQIT/wiEDIHo8ewXgolWGvp9FrcIF2CR9+7nH1jHQZoQtp6ygjo2O2p5jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842726;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VywWJG7M14Y0ztpDF1HAM68HrkveYoN+FcNMkOC0TYk=;
-	b=1+vw/zPfPfOkfnKQwG8gD/eNvHCtR19gJxL+WB9Feh5GtMr01LJwIHGx/9E9ngM/MAau
-	 XcSK6/RH9bwqKROQM8R4PYnnvixGBhAeWyJ4X/R+WhZuDZjcDlfwYeO6rxECYzCiHs103
-	 Ks0F/NlHanZMOXZ2Tn6XnK9ZpmqTPLAYrPMTUqlVTAZhNV9V6lYnC/Y3b5zPsY0Krz6rA
-	 2qNB0qdvjCLcPb9NpUcDvKvxF8mkIwyjoD1bJ5WAnG+q65o9Gm9NT0uGS386SfQ24y2ui
-	 sNw5k0R3ImH+lTdYPVZrHpjR4G/PztKUCsy4lfymGMtKC2yunCaLsEsmtrn/ylbY2cA==
+	bh=UYgcZBqU9kWrcwpGslaaLN+FeBuoMHy+mQlaHW1v9Qg=;
+	b=l607QccC9/aOSRPaR+qgB4dQJ976nqUFPJTJi6lM/OXBt9zPgaFrZYm7h9pldfieugtj
+	 /M6kdpZWiu57DIbkLKYdA9CnRQmljbONB5YLrbzUL7fj4kVPK0MsG1PO2qcqRQ3bWjAIx
+	 cU3Nb0JwN8SoWoBruFCYFy+jxt4OvOdP3nD1EKm+UrKIC6EIjPW/L7q/QuEix6cK/eaHD
+	 qOUCEStOsn/GWfR1lcsXjawmxrTk05E4B0qs0VeYf5XgKo6N3mn63Y6wAItV4QZ5yvd+R
+	 Cd8K2MCAp9Etv9K4Qap4i17ukzvSz56tUo2vrPDTPlBth7os4Hwgb7maOXaU52uZS+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7Q8pUVp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CN+Lcrde;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D76606A31A
-	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:57:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94813606A31A
+	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7Q8pUVp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5A4C1F00936;
-	Wed,  9 Dec 2026 18:57:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CN+Lcrde
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B521F0092B;
+	Wed,  9 Dec 2026 18:58:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842673;
-	bh=VywWJG7M14Y0ztpDF1HAM68HrkveYoN+FcNMkOC0TYk=;
+	s=k20260515; t=1796842726;
+	bh=UYgcZBqU9kWrcwpGslaaLN+FeBuoMHy+mQlaHW1v9Qg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b7Q8pUVpx93yTw3lT+Lu/qnrTB+oSAjwcZ6W+QcmMdvk9bkREu9yA2mYoUZJueUqt
-	 jjZMBNSF8gQXvXEvJcgUh1/DrA0t/GscEa+PzdHEMO4GyXK8yNY7ZHnpGeg3JCJPLi
-	 RhdCujQe7Mz17Zb6wW3NnUJlApWeFeIlizcvu3BPAkxscuy4MYuKcqyA0BYpQauYmz
-	 M/eOf0cfGDSmKu9IytuL+T/L7ZHM6GtxI4SnRlqPifcy6ubstrQ1bso2UyeivP3PLR
-	 8ehOn6N4+RyepnLJOrR7QqW6euUJ1OZzjz44PVSt7spvKGCnuNMlm7N5EE639ATrpf
-	 0kNQTwJZTkdSg==
-Message-ID: <sashiko-outbox-259402@kernel.org>
+	b=CN+LcrdeFCOK2pHknE6ISqDVL7/ts6jfE/hOjxpGqW/DLl75yox/c+7YqMBHDOGNq
+	 57o3NGgO1KYBzW6L5go+2TQVAFAAzZZ4bu5FyJmerRgN4LuVSW9Xkuv2UCKUdaCTcu
+	 16hJYTx71N6Bi/Cx+JQZU9F5OMthARJObMufJ4yNArfKZ/OcZbpvB/UzH3jQWrpNia
+	 C0UmNL6obLmeel1S/Mpw7KbO5KKqzAfgZjRM2SU/ATmyMSnGPpXULqtzjVuH9iVwB7
+	 QIsP1WyB0rP4SpoFIY4B467cAAKhMQjqBtfPHEti9dVkDcMHyxPbWWjb0IFOhGk0wC
+	 238GlZWf8+16A==
+Message-ID: <sashiko-outbox-259406@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] Input: uinput - convert read and write to iter
- based ops
+Subject: Re: [PATCH v2 1/2] HID: uhid: convert read and write to iter based
+ ops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jens Axboe" <axboe@kernel.dk>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261209-nowait-input-v2-2-a255fbfe60e1@kernel.dk>
-References: <20261209-nowait-input-v2-0-a255fbfe60e1@kernel.dk>
- <20261209-nowait-input-v2-2-a255fbfe60e1@kernel.dk>
+In-Reply-To: <20261209-nowait-hid-v2-1-6e2d6e83abfb@kernel.dk>
+References: <20261209-nowait-hid-v2-0-6e2d6e83abfb@kernel.dk>
+ <20261209-nowait-hid-v2-1-6e2d6e83abfb@kernel.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,142 +61,164 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:57:53 +0000
+Date: Wed, 09 Dec 2026 18:58:45 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] input: uinput: uinput_lock() -EAGAIN causes lost io_uring
-  multishot wakeups
-- [Medium] input: uinput: in_compat_syscall() fails in async io_uring
-  read/write
-- [Medium] Input: uinput: uinput_lock() -EAGAIN triggers 128-retry
-  io_uring poll spin
+- [High] HID: uhid: uhid_per_segment() splits ITER_BVEC/ITER_FOLIOQ at
+  page boundaries
+- [High] HID: uhid: uhid_read_event() -EAGAIN on devlock stalls
+  multishot/EPOLLET reads
+- [High] HID: uhid: uhid_lock() trylock -EAGAIN loses multishot read
+  wakeups
 --
 
-commit cc9f387d0b84cfeed48cbadcc0da75b2836c5a4e
+commit 1305c058339969f5f47923462aa64eb62b9dc2b9
 Author: Jens Axboe <axboe@kernel.dk>
 
-Input: uinput - convert read and write to iter based ops
+HID: uhid: convert read and write to iter based ops
 
-This commit converts uinput's read and write paths to read_iter and
-write_iter, sets FMODE_NOWAIT on open, uses mutex_trylock() on udev->mutex
-for IOCB_NOWAIT, and removes the unused input_event_from_user() and
-input_event_to_user() helpers.
+This commit converts uhid's ->read and ->write file operations to ->read_it=
+er
+and ->write_iter, sets FMODE_NOWAIT on open, and handles IOCB_NOWAIT without
+blocking on event waits, devlock, or UHID_DESTROY.
 
-> diff --git a/drivers/input/misc/uinput.c b/drivers/input/misc/uinput.c
-> index d32fa4b508fc5..d1be3eed7e6cd 100644
-> --- a/drivers/input/misc/uinput.c
-> +++ b/drivers/input/misc/uinput.c
+> diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
+> index 37b60c3aaf66a..d5cb3e7bbb2cb 100644
+> --- a/drivers/hid/uhid.c
+> +++ b/drivers/hid/uhid.c
 
 [ ... ]
 
-> @@ -650,7 +658,7 @@ static ssize_t uinput_inject_events(struct uinput_dev=
-ice *udev,
->  		 * count to let userspace know that it got it's buffers
->  		 * all wrong.
->  		 */
-> -		if (input_event_from_user(buffer + bytes, &ev))
-> +		if (input_event_from_iter(from, &ev))
->  			return -EFAULT;
-> =20
->  		timestamp =3D ktime_set(ev.input_event_sec, ev.input_event_usec * NSEC=
-_PER_USEC);
-
-[Severity: Medium]
-Can input_event_from_iter(), input_event_to_iter(), and input_event_size()
-use the wrong struct layout for 32-bit compat io_uring callers?
-
-These helpers select between the 16-byte struct input_event_compat and the
-24-byte struct input_event via in_compat_syscall() && !COMPAT_USE_64BIT_TIM=
-E.
-When uinput_lock() returns -EAGAIN on udev->mutex contention for a 32-bit
-IORING_OP_WRITE, or when FMODE_NOWAIT runs IORING_OP_READ_MULTISHOT from
-IRQ-exit task_work, the request executes in task_work or io-wq where
-TS_COMPAT has been cleared by arch_exit_to_user_mode_prepare().
-
-With in_compat_syscall() evaluating to false, input_event_size() returns 24
-instead of 16, causing single-event 16-byte buffers to fail with -EINVAL and
-larger buffers to be silently read or written with the 64-bit layout.
-
-> @@ -665,22 +673,30 @@ static ssize_t uinput_inject_events(struct uinput_d=
-evice *udev,
->  	return bytes;
+> @@ -669,10 +672,51 @@ static int uhid_char_release(struct inode *inode, s=
+truct file *file)
+>  	return 0;
 >  }
 > =20
-> -static ssize_t uinput_write(struct file *file, const char __user *buffer,
-> -			    size_t count, loff_t *ppos)
-> +/* The mutex is held over device registration, don't wait for IOCB_NOWAI=
-T */
-> +static int uinput_lock(struct uinput_device *udev, struct kiocb *iocb)
+> -static ssize_t uhid_char_read(struct file *file, char __user *buffer,
+> -				size_t count, loff_t *ppos)
+> +/* Device creation and teardown hold devlock, don't wait for IOCB_NOWAIT=
+ */
+> +static int uhid_lock(struct uhid_device *uhid, struct kiocb *iocb)
 >  {
-> -	struct uinput_device *udev =3D file->private_data;
 > +	if (iocb->ki_flags & IOCB_NOWAIT)
-> +		return mutex_trylock(&udev->mutex) ? 0 : -EAGAIN;
+> +		return mutex_trylock(&uhid->devlock) ? 0 : -EAGAIN;
 > +
-> +	return mutex_lock_interruptible(&udev->mutex);
+> +	return mutex_lock_interruptible(&uhid->devlock);
 > +}
 
-[Severity: Medium]
-Will returning -EAGAIN from uinput_lock() on mutex contention trigger a
-128-retry poll spin in io_uring?
+[Severity: High]
+Can returning -EAGAIN from uhid_lock() lose wakeups for
+IORING_OP_READ_MULTISHOT?
 
-When an IORING_OP_WRITE (or a oneshot IORING_OP_READ with buffered events)
-hits a contended udev->mutex, io_queue_async() calls io_arm_poll_handler()
-because uinput implements .poll.  uinput_poll() always reports EPOLLOUT (and
-EPOLLIN whenever udev->head !=3D udev->tail) without checking udev->mutex, =
-so
-__io_arm_poll_handler() immediately removes the waitqueue entry, returns
-IO_APOLL_READY, and requeues task_work.
+uhid_char_poll() reports EPOLLIN whenever uhid->head !=3D uhid->tail, and
+uhid_queue() is the only place that wakes uhid->waitq.  During UHID_DESTROY,
+uhid_dev_destroy() holds uhid->devlock while uhid_hid_stop() queues UHID_ST=
+OP
+and wakes uhid->waitq:
 
-Each contended request therefore spins through 128 failed mutex_trylock()
-attempts, 127 uinput_poll() calls, and 254 IRQ-disabling udev->waitq.lock
-acquisitions while holding ctx->uring_lock before exhausting APOLL_MAX_RETRY
-and punting to io-wq.  Those waitqueue lock cycles also contend directly wi=
-th
-uinput_dev_event() calling wake_up_interruptible(&udev->waitq) under
-dev->event_lock.
+CPU0 (UHID_DESTROY)               CPU1 (IORING_OP_READ_MULTISHOT)
+uhid_write_event()
+  uhid_lock()  /* takes devlock */
+  uhid_dev_destroy()
+    ... -> uhid_hid_stop()
+      uhid_queue(UHID_STOP)
+        wake_up_interruptible(&waitq)
+                                  io_poll_check_events()
+                                    io_read_mshot()
+                                      uhid_read_event()
+                                        uhid_lock() -> -EAGAIN
+                                    return IOU_POLL_NO_ACTION  <-- parked
+  mutex_unlock(&uhid->devlock)    /* waitq not woken; UHID_STOP stranded */
+
+Because io_read_mshot() treats -EAGAIN as an empty queue and releasing
+uhid->devlock never wakes uhid->waitq, the multishot reader sleeps
+indefinitely with UHID_STOP stranded in uhid->outq.  For single-shot
+IORING_OP_READ and concurrent IORING_OP_WRITE under devlock contention,
+returning -EAGAIN while uhid_char_poll() still reports EPOLLIN/EPOLLOUT also
+spins through up to APOLL_MAX_RETRY (128) task_work poll retries.
+
+> +
+> +/*
+> + * One event is handled per read() or write(), and readv() and writev() =
+are
+> + * documented to handle one event per segment. That's what the VFS does =
+for
+> + * ->read() and ->write(), do the same here.
+> + */
+> +static ssize_t uhid_per_segment(struct kiocb *iocb, struct iov_iter *ite=
+r,
+> +				ssize_t (*fn)(struct kiocb *, struct iov_iter *))
+> +{
+> +	ssize_t ret =3D 0;
+> +
+> +	do {
+> +		size_t len =3D iov_iter_single_seg_count(iter);
+> +		struct iov_iter seg =3D *iter;
+> +		ssize_t nr;
+> +
+> +		iov_iter_truncate(&seg, len);
+> +		nr =3D fn(iocb, &seg);
+> +		if (nr < 0) {
+> +			if (!ret)
+> +				ret =3D nr;
+> +			break;
+> +		}
+> +		ret +=3D nr;
+> +		iov_iter_advance(iter, nr);
+> +		if (nr !=3D len)
+> +			break;
+> +	} while (iov_iter_count(iter));
+> +
+> +	return ret;
+> +}
+
+[Severity: High]
+Does uhid_per_segment() split ITER_BVEC and ITER_FOLIOQ buffers at physical
+page or folio boundaries?
+
+iov_iter_single_seg_count() returns a single bio_vec or folio length for
+ITER_BVEC and ITER_FOLIOQ rather than a userspace iovec boundary.  On 4 KB
+page systems, a 4376-byte struct uhid_event passed via IORING_OP_READ_FIXED
+or IORING_OP_WRITE_FIXED spans at least two bio_vec segments built by
+io_import_fixed().
+
+On IORING_OP_WRITE_FIXED, the first iteration truncates and zero-pads the
+event at the page boundary, and the second iteration feeds the remaining
+payload bytes into uhid_write_event() as a new uhid_event with arbitrary
+payload bytes interpreted as uhid_event.type.  On IORING_OP_READ_FIXED, the
+first iteration copies only the first page before freeing
+uhid->outq[uhid->tail], losing the rest of the event, and the second
+iteration reads the next event into the tail of the same buffer.
+
+Should uhid_per_segment() only split iter_is_iovec(iter) ||
+iov_iter_is_kvec(iter) and pass page-backed iterators whole?
 
 [ ... ]
 
-> @@ -723,34 +740,36 @@ static ssize_t uinput_read(struct kiocb *iocb, stru=
-ct iov_iter *to)
->  	if (count !=3D 0 && count < input_event_size())
->  		return -EINVAL;
+> @@ -692,7 +736,7 @@ static ssize_t uhid_char_read(struct file *file, char=
+ __user *buffer,
+>  			return ret;
+>  	}
 > =20
->  	do {
-> -		retval =3D mutex_lock_interruptible(&udev->mutex);
-> +		retval =3D uinput_lock(udev, iocb);
->  		if (retval)
->  			return retval;
+> -	ret =3D mutex_lock_interruptible(&uhid->devlock);
+> +	ret =3D uhid_lock(uhid, iocb);
+>  	if (ret)
+>  		return ret;
 
 [Severity: High]
-Does returning -EAGAIN from uinput_read() on udev->mutex contention lose
-wakeups for io_uring IORING_OP_READ_MULTISHOT?
+Can propagating -EAGAIN from uhid_lock() here stall EPOLLET and multishot
+readers while events are already queued?
 
-CPU0 (writer / ioctl)          CPU1 (multishot read)
-uinput_write()
-  mutex_lock(&udev->mutex)
-                               uinput_dev_event()
-                                 queues event in udev->buff
-                                 wake_up_interruptible(&udev->waitq)
-                               io_poll_check_events() -> io_read_mshot()
-                                 uinput_read() [IOCB_NOWAIT]
-                                   uinput_lock() -> -EAGAIN
-                                 io_read_mshot() -> IOU_RETRY
-                                 returns IOU_POLL_NO_ACTION  <-- sleeps
-  mutex_unlock(&udev->mutex)
-  [no wakeup on udev->waitq]
-
-io_read_mshot() assumes -EAGAIN means the buffer is empty and returns
-IOU_RETRY without scheduling a retry, so io_poll_check_events() drops
-poll_refs and puts the multishot read back to sleep on udev->waitq.  When
-CPU0 unlocks udev->mutex, nothing wakes udev->waitq, stranding the queued
-event until an unrelated future event arrives.
-
-For force-feedback upload or erase requests, this causes
-uinput_request_submit() to stall for 30 seconds in
-wait_for_completion_timeout() and fail with -ETIMEDOUT.
+When uhid->head !=3D uhid->tail and a concurrent write (such as UHID_INPUT2=
+ or
+UHID_CREATE2) holds uhid->devlock, an EPOLLET reader draining with
+preadv2(..., RWF_NOWAIT) or an IORING_OP_READ_MULTISHOT reader receives
+-EAGAIN and stops draining.  Because mutex_unlock(&uhid->devlock) does not
+wake uhid->waitq, a queued UHID_GET_REPORT or UHID_SET_REPORT event remains
+unread until __uhid_report_queue_and_wait() hits its 5-second timeout and
+fails with -EIO.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-inp=
-ut-v2-0-a255fbfe60e1@kernel.dk?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-hid=
+-v2-0-6e2d6e83abfb@kernel.dk?part=3D1

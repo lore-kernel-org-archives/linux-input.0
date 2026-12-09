@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857980;
-	b=Ea1Q8VMlfaiVaxUsiRbA30Z9PCHU4bAr4ZFXPNORerXQdkKPn8X4OX3tjR3gEQ2s+Jt8
-	 ObO5DkmWLY4qAHP0fG2QBF1iQiLm0lFm3WdHPQKoM4ybKtEa5TxU38bM7bzcgGtymHqHr
-	 7+ojhVoUD2uSDke+CAFhJaoBkRQCSi3T/+ucuYI8/zNWPBqyMRMWQ1IghEFT6tY8VJHcO
-	 gTIWJUYwP7l+caB53nbWBJR/6W+nYEgIxxJxqThEfjbNMSVB+OJngR+6SwFyZ0yMue74P
-	 h1d2x+MPoi7ViDfZFTu0c3LdZKhdDdJy4gel/g8wRSUX/LIREX6MnyVp8+vi/qL8eKQ==
+	t=1796858099;
+	b=fm8FjBzjTbbSgfxse46PVVRb7qGoLxOF6g7M/lPGYa323yEW+eTV6vRW/Kw6ktPQ3/r5
+	 OCb9qfsGHotjKaDgghAfv9rXCu4u521rY6n5OJQy6C7TVGgER8HT4xVUbeXiImduC74Rz
+	 4PK3OXTOKW8Kxc6IrLmpZUpiJotAyQLkxjgqOEsKfO8++nRCpbfAO3jMC188MkuE9B3Fa
+	 WQVYew/bFp802CFxXTFH+ju6FTBb/X6qLV3ujEDF/vJ95GUfiPKFu1zrVJpPpYfTvtSe/
+	 ycy/G63kmTNudOhPXclbpTc8Crl80H0W9IQd3tPkasd34CCG5FKiui4jiaEk6I0imqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857980;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hGWSNkEgfDSd64/03VOPmZtXz+SUv1M8eg7x7vGlk78=;
-	b=V/TTgIr9bJV0Tvz1otmaFCEYVhnOIvfwN0wra1uWgZgImu7FQY8kwqI2qTNya7R2J1qg
-	 I28wti0P1H18dSWsAfHlYFbj9YI8WAucd+7dKZ+WgqItHIePzvGw9pSp7c0yCXVbUUw8l
-	 C01ZtBwAZ1ZjsrvuDd7pN5dEtGZQGDm7NV6Y5mYIai4UulGR4L0vVzgW2fnJ43eQEcXIS
-	 KVy5+ctDwyvT1KaN3E7KhH4NEcgAEwoZ2t7MPI89cHcRNKZ7l7M7PR+11Jqe4YgE0HTn+
-	 vglpSy2QHtPyeNmv3Xzlg0fiwkDvLh9TfOsykBMUmBnpNIfWd8m4t4s9NQYVjFBX5vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858099;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=B+5iLvAe/NbYrK6VmjZwXrFAlVdAHUhhnslhNYRqP5g=;
+	b=yZO6CK/6L781UxOeLIPqVO6jqwS9yLTpmdDTPUxgwECuLo3hfi6kTIwfd/hloZZThudp
+	 tDBuIxp83oxpYu6Lj+3+NVzd2mAa1VmA7i4UULuq4NKFToVrikKZL8eS8rtbnVw0ft31p
+	 0jE0cuu5krVYxSVp7kayN5D6KaZW11ifez3ndX4v9pd5QdSssABUfRqF0391AR9zA+qdG
+	 LPYN+3BEKTUgtH+YiFFsZ7s/pcUY+RtfkFw+jx3Aq5FoqgCT9jlg+63LNyVybgOs2W7m0
+	 lLnGS33FpwdAcgxjRkqOQRWDnArM3Dp3WZ9S0enXaa1SWkP7xlsCAXeXJrkBCDzhskg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BmFOG/vM";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=AfGH34xy;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987E1606A31A;
-	Wed,  9 Dec 2026 23:13:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA57606A323
+	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 23:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA57606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmFOG/vM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42C61F0092B;
-	Wed,  9 Dec 2026 23:12:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796857980;
-	bh=hGWSNkEgfDSd64/03VOPmZtXz+SUv1M8eg7x7vGlk78=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BmFOG/vMANJJo7ZcWyQyYB2m8JvMmObjVmGXtf1vSJpD43/Uj4mO1d7U0eZfjrkcN
-	 AfwSAKetw1E2ZMFiUvN4csUvfbXXGU91eWFY99MH41RWe+g7ig6K0O7dv1brZgKC7v
-	 zndFUG5hODf5wv9zFDlrAXsMCgwXdt0DnGPEZbOo9Qp+F6mFbFjO/nBGbl2j+G2p2m
-	 EUdzeIPAtJaO5E/nbFjPf8Nu98KJtFKZwGYSr0q1q0iTTMFiwKLl9SvyUl7HH6XkOw
-	 wvaQ2GcrtfG9KCHDwj4lKOdDac0tNAfBtZcUTIXb6q1KF0Z9gVAiMOM/L146d39gDQ
-	 9HR0P9ba3lv1g==
-Message-ID: <sashiko-outbox-259856@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 1/2] arm64: dts: qcom: sdm845-google: Group
- touchscreen pins, add mode-switch pin
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Heidelberg" <david@ixit.cz>
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210-stmfts5-v10-1-e3b112c55617@ixit.cz>
-References: <20261210-stmfts5-v10-0-e3b112c55617@ixit.cz>
- <20261210-stmfts5-v10-1-e3b112c55617@ixit.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=AfGH34xy
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so2852553c88.1
+        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 15:14:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796858098; x=1797462898; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B+5iLvAe/NbYrK6VmjZwXrFAlVdAHUhhnslhNYRqP5g=;
+        b=AfGH34xym4vPmTnRV7Pix1eCVUm9eHSooAdBgjOcwUUeDimuOtKrST95wLyCbN4NXr
+         53By5/PkibYiLZdIbx94FICCP+q/2mj/7mIReCDuLlJCZ1Yy2nrdSbM7NFPS+qGMCIzI
+         dNeQihi/R45vcZdgT+S9yTV5qtMToUObtOO0Jl9gqo9r/g2fu99b5624EmshPQ4U1u0n
+         xp7100SV52IO0lkrOUl5NKoQUIvj96YB2vPqXuyU5J9hXd3BI+8l7+PnupBwEl9kKe5y
+         AZFCaRvBRM/6a+sevpcynmTjalY8J/XpcYj0ZANHHmyhMy5bjhe8+pihOBewQlIQy5EF
+         lBmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796858098; x=1797462898;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B+5iLvAe/NbYrK6VmjZwXrFAlVdAHUhhnslhNYRqP5g=;
+        b=bF+7GQjniL8Mlb025sGInblK2//SNaWK+GlqRpcuxm2AVUx5HZ7y2xS/BRjSRy7wWY
+         UVSfbEXndrgW4ioHKlkCzs6rrwTlC+60WQjAN/r5K8+0BMbCu8pOqoqXi72xpOdPAVF+
+         OWQbfX6wNd4vLpzijU5mhsuNgypWDvX8C2kqMcO4bbGRPeeDR3vjkxjck5fWuaNw2hl2
+         SKIuzJfuQuFZd8vSarOlVfzhjMCYWC1c3iwrETYrDjUOdwj61u3zbHhCa3okemd79RFy
+         tdRHz7n8BJjn7hqyo+AldqcxHUwm5+TjIW9p34cWptzwwpGPj1i0L0PznSVd2BT7FrHC
+         OMaw==
+X-Gm-Message-State: APuU4Z/KU7VNn494Ga92stvXeqgwvf4rWSjfCrvGOnf+eleXTuurZTaT
+	VNvAPBFfvJopT0H7fqccYNoraPiv6tuOlrDc/LkdbcC3DzU9AJmG67SCHEi4Qf2DgVo=
+X-Gm-Gg: AZFdTZdkhiUXB7s3EqoEGudGEKDjdnr9EwAkp5h2Axw1wj3jdUck3ffjO19pgHRpErQ
+	3D3ncDOeSJ9fuOgaDDFPiJ9qGleg/jdhV6bERcyE6fA6H0eFvRgYPsqQX2hN+xfw4HRkQi99lMo
+	Z08u291wZ9iVvyvaDapWRGq6IR4ibFZQLALb9nFLRzwl0zs5dHXtBKkanWYXMhB0AQQ5xj8MzsG
+	3frpEuXiygSHdcssqFmx+oaUZ5ROPBDo7R/WpNd1nm8Hn4h4Vbc4h/PjWR4Q+C3l+QC90Tha5qi
+	h3NFG+7I0EGdDPAhTnYC5Fg7q6moaoJ76ufWfzzqV3Jdi32f/os6jbSsTEr3f7xOGLhUko/IHWH
+	j18yB5Tmc5I/k7oLNwDIBZaiyQgVjEDPlQlg0IY6JaSUT0+2eA6jHkvkENazIRg0iUMa3G7C0ZU
+	BAINu7aYfgkgfj+DZUkt3K7CBbKcdjmnWBd1KHcMiGT/DZdCnaLcpKoJDLKW4BcxwJ3NeEHO0Ex
+	nIipxpCq0MyXMyxwRk+xyqF8U52UIpzO94SRE73F2HPLIOGz2tM7rrDx2SpauHgFasSrkpbaf+w
+	yck3ysKJc8LCMs4/UPVlBhgrssoz9wDO7CrO1xelfwA/RvW8HDFd7Dtg1vf7KD0Whf4t2ozHv7h
+	EA/usrcbGxZnI1XFuboDTVyzVmayPJmXNQ0EwiKLqZpO7f7I=
+X-Received: by 2002:a05:7022:1507:b0:1b2:60ab:1e9d with SMTP id a92af1059eb24-1b5fe89297bmr4047391c88.37.1796858097757;
+        Wed, 09 Dec 2026 15:14:57 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a16ccsm12895147c88.2.2026.12.09.15.14.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 15:14:57 -0800 (PST)
+Message-ID: <5159590d-585c-426b-b10b-d537b8a8d105@kernel.dk>
+Date: Wed, 9 Dec 2026 16:14:56 -0700
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,39 +91,35 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 23:12:59 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] HID: uhid: convert read and write to iter based
+ ops
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+References: <20261209-nowait-hid-v2-0-6e2d6e83abfb@kernel.dk>
+ <20261209-nowait-hid-v2-1-6e2d6e83abfb@kernel.dk>
+ <sashiko-outbox-259406@kernel.org>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <sashiko-outbox-259406@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dts: qcom: commit message falsely claims blueline uses
-  touchscreen_default
---
+On 12/9/26, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can returning -EAGAIN from uhid_lock() lose wakeups for
+> IORING_OP_READ_MULTISHOT?
 
-commit 27213b4a58fd8ca2cee98ad86bc2d34d2c6b0e9c
-Author: Marco Mattiolo <marco.mattiolo@hotmail.it>
+Hmm yes. devlock is also held over device teardown, which can
+potentially wait for a while, so trylock is the best approach here. I'll
+change it so that the waitqueue is woken when devlock is dropped with
+events left to read, which will retry a read that got -EAGAIN.
 
-arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch pin
+> [Severity: High]
+> Does uhid_per_segment() split ITER_BVEC and ITER_FOLIOQ buffers at physical
+> page or folio boundaries?
 
-This commit groups the touchscreen reset and interrupt pinctrl nodes into
-touchscreen-default-state and adds the mode-switch pin on gpio136 in
-sdm845-google-common.dtsi.
+I'll change it to handle everything else as one buffer.
 
-> Pixel 3 and Pixel 3 XL use different touchscreen controllers on the same
-> pins: reset on gpio99, interrupt on gpio125, and the AP/SLPI I2C bus
-> switch on gpio136. Move the reset and interrupt pin configuration into a
-> single touchscreen-default-state, add the switch pin to it, and use the
-> grouped state on blueline.
-
-[Severity: Low]
-Should the commit message drop the reference to using the grouped state on
-blueline?
-
-This patch only modifies arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
-and leaves arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts untouched;
-the blueline consumer referencing touchscreen_default is added in the
-follow-up commit "arm64: dts: qcom: sdm845-google: Add STM FTS touchscreen
-support".
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-stmfts5-v1=
-0-0-e3b112c55617@ixit.cz?part=3D1
+-- 
+Jens Axboe

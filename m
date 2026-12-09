@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841342;
-	b=MAut9QdS6DhS6sg9qG9Ay+4/RfcDVrm0XU+X+81nwTc+6Ops0JKXwveh9QCgu/bl0dGm
-	 OUMGBTuSCi887P5MAS3NOvlrJWR7ZWMpE8WmxCJgS7OF8pJvNE2gS/aYT40o6EsLkN5jG
-	 6pg9Tx+v+/NTF0GC63g1FCNjfXTiLWP8gPKWpRUSnAKEiOqSGhiIHPizmA1IvuBtNpiFJ
-	 Q+EsqqnxRp1yzGEJj4oBiJHiKfbI7ELDtVf9QZN0rNetk0FhXPAjzFAU49XVExj+Ns/9E
-	 93rBIpb2+lnHQMVdcwD9I2+wJzth7W9CRmhM8TtL4AyxnKPrixRnFiSTPWUpwqCGTpA==
+	t=1796841343;
+	b=CSCBSZ0rR7gMqGDlzqMBt+hWbXnI3IG3fJBor1NsCFcb/K+VOAp2bvUzEuI3yHW17lqH
+	 hkD6MSsJOAZ2q8VlIKJBu4PUHJSHM/US3ix15exzudM9m4d1+Y5K6GzrDMnY7tAjMqwEw
+	 cSyfHD1x/7UKqLXNozrAIhYJgZb4HomRRFT40q05j49vZB1SwaC+LAb0kpCv3WCS+IuFX
+	 RmgSFxQBBBZMCHdOmpbtCdv8+6JxQeVnxrlnHlJm1kmmA4uN0wT55R/RJniJOPmzsGk34
+	 rhhjwgtJS1twt3KqMbvae9FoR1/CSiblt9SrDxSPbD0HDTPW0JCEWn9GboDv1rUpjOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841343;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=aav89b4GnqjveXhNat6epRbA2EaWYALNIoHdunrIvBU=;
-	b=oIIP+bJrAVfdLSz1oYFirf7djk49/yYhrHh0U1UVjReoTURCmvq1a4X3BXPdVWflKpmI
-	 urPBofHaK0iz1kCcgzG4v/k7M6/VQEmOKTPgH8+Hrjs6dKNHU1FeJd8eIdkEzyFvXupQB
-	 +SkpyWtAinMNED5gdZhR04o2M9U8kvNHT3WL2eFqWOqTgbym3yY4BlM/T/gk0DQtKxdpL
-	 cUUVE0pqh4BLR+XPGgJs+oe25BpDill2kwq2zGRIcVUjlOe3u+rtjKqMeIIgY53w5+Y62
-	 2ZiPVhqdNyhXoAwrK9T4V/BOTX8e6dDgLdM31jHqvmI1HxBSLgBjPjsGQl5mEaIqH0Q==
+	bh=4tYR1msz29w53IAW3OI2MxG1zNyav94/nEA0bcUrVxo=;
+	b=qsMVEAECZzAkNxhUHy0XNP8NwVbVfe+0M3I02Na+KOZUMMtAhYjMkZYB9arcwEvHdx7I
+	 JdyTsp+7xP/bEjOsh9+Td4LBUOkldq3h3ut+Du9HeiKBIYYvLwTfMnUYrjU84WhlLcgEL
+	 67FZWlMhICiD7XhMGZrCC/D91AB7kXxg2azfDztwIv1YVp/InAvivysVfJqC5hfMqOFJg
+	 ZdRbsfyqBGJcWSiMWFFqOEiOJbUjV3Gz/g/aKNUFjULrL8yCtbfr0cyPmpUnqzj7aYaso
+	 PfPfRacx/YN8PxdlH0ENg4orjONIvVRNBbvcCQK3JDbLFgZeKhsyb/TOJfjzGXg8guQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=WxyH+fJQ;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=exix5Xu5;
+	arc=none smtp.remote-ip=209.85.160.42
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8AC606A689
-	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:35:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8AC606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C21606A687
+	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:35:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C21606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=WxyH+fJQ
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-8629ef48703so611743a34.3
-        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 10:35:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=exix5Xu5
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-4d3dc583029so935872fac.0
+        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 10:35:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796841341; x=1797446141; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796841342; x=1797446142; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aav89b4GnqjveXhNat6epRbA2EaWYALNIoHdunrIvBU=;
-        b=WxyH+fJQYbM+KTCOfWyEsZLRWaNbQGV6fTmi8YGQAWFzLVjAsP2AfNFr/TsvoxKWrb
-         divWYDQJ/YDko6VBQa1OVhoUHIlUDUi2WZ4QjROBiy0xyrp3Ebh6CM6EGHDEqUM+ia7T
-         3jUh4OFJ7ozc4hNgy/qpPA4hFLt5mTty9Daun2ca0930PJTYq/feO0shdrtsFjRQty3G
-         iMnbTUc2xMIlftfhO9FYn8Ed3hi2xRERaUa7PPDrYLs/VygH8RZh6lug36UPBVkxrWuF
-         xL2Ed/RoXzT8MKTwxiyigWBe6aQc0xKRzIAQ0TtB95EtV2r/7W/XXgzPObMAJFTDq9lF
-         3A6A==
+        bh=4tYR1msz29w53IAW3OI2MxG1zNyav94/nEA0bcUrVxo=;
+        b=exix5Xu5zjIgx8Kyz+wPn/RjDz61SAnTXxiK7VHCZ7Vcu2iV0TAnYuS5pfmZgRQH7x
+         DtCmWknyuYZD3E/FmFwy7lcbURHTGLPu/Nud1Zf0lbzvO5iHi36XWcc8t7SPuiUhUqhk
+         J2cEAtC2I5RQirkYFyEPt7CwhlOUleEQlgK7J8JSxeRSpVEw8D0rX2CzFXvg8wYx+j48
+         jZM1lbYwSTTZZe95XjuoVrJ2647BTDr8Me59XTi6WHvvZHaF/OJsYmlZ9cQCFI0vIh2V
+         5YMKHGviA63vxeq+SgbnLBNo9qh/N4wZlSkKCFVRWlQg4oZ/1jIRVb179PjsY6r1O+xQ
+         41YQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841341; x=1797446141;
+        d=1e100.net; s=20260707; t=1796841342; x=1797446142;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aav89b4GnqjveXhNat6epRbA2EaWYALNIoHdunrIvBU=;
-        b=VnUykg21zuXMQQbnlY7Bn68FeMSIVcB8HQ8HZh1ZqmdjUK270CEdcl96LvHsR+/64h
-         lSN/KqE49J9Iuq6HSj/gNTg9/IhmKGGFbQTj0mFBBOgvXbxkun/29903XsvJHMWm4pEb
-         q/gFfohAkaNVWdraLgY3aNQlWrGBjUh/uzk7aKUT6zWBlRfYs68ThmjZpQsqd6qTX3rL
-         m+GfzE3qDN1q3ePXHKVUeOiUeu58jOdshoAm6RJZYQaC1X44czfioILrzNlWNYhL13Tp
-         SQPhaSBlk4S/BMSmvW7yj+HmUuFWcYKkKvzrnZ0xURNH3TH7SKR5vLBZ9d7MgYpWO2Uf
-         Q73g==
-X-Forwarded-Encrypted: i=1; AL+hErHQKttyaW8C0tpUEkyxNl271sjg5CGDe1YaB2AGMl+HVGb7ivEMXzR+nlTnnQJrsVpjENl3FeicrfvRdg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdfZ73KTLC3V6GE4+YCxnnZaI4fNGC4f7r+505/Ko/Nfb6eLpx
-	8diMcPs/ezqB2FVk+qjn9A6+cNYfMLamcUNMQw3mu6BLzSs4v3UZahD5aTDXDM1nzziNBznH1Qx
-	YswyZaPU=
-X-Gm-Gg: AZFdTZcuRJAL2NQ13vA/QXuLkuqlzdifTSKEf1NeKo/0IlL8DKzutuFo+BhysTkpKg+
-	UHu4sgpJDf0yDjx+d9n6BTpfmmC7Q+cCwjLWGRoo3xi5Dxt8XBaX5Br2F9WL1CxXNFUMCxc7nNc
-	c8wfql+hlz1jSSC6O0nUnUaWnTclumZhn63Al+0lWhOln5aJJh+dsJD72rjDDLrSlahc6a7JlBn
-	QBTJZx6ZD9f9qZMM/xBZscitJ2xo2k7iIkD8bxG5YGugm3tPPjbuIdNbQLtf6PAOGBB2Gtb5ptD
-	MnloJaQ0/km1eJoTZ2+a39pUuNckfpSq6DeXMm7tj2dF+GJJbuSQjqAXr+4nzJow0ijO3s03oPk
-	J8Y0HIVLxI9myElsMhe1mQ8BliCDahZiO0rYh/e5VzcyZ/sjvxQT6JQSE/XHvLq5WTYlQXnbFFo
-	XnAr71EpMbZTVgnzQYUIHk5MSLgrJEFRDYWklEHHkpHneNvSWZfp6f99qrMZTXQfhsFJDNh//x1
-	cW0JikpzJHK+Fbiux71pOUPzGIPpWev9FvQyDx5HFoKLuZc74NW/XCliqPYpxCTy7gy1ywsLH05
-	SHAEntwHRYZESta0/ljYhvhkMOfMQSzYeNC2OaX97kWz3noQ6SS3BoGqEhRRdpR0jinDBnRSdXq
-	JM86eBS751ZpEBvH/ZMyOb43DDv/yNOp/sm+Fys2W+bv8S4A=
-X-Received: by 2002:a05:6808:4f09:b0:4f9:a153:8446 with SMTP id 5614622812f47-57f93eb6bfbmr2552456b6e.38.1796841340928;
-        Wed, 09 Dec 2026 10:35:40 -0800 (PST)
+        bh=4tYR1msz29w53IAW3OI2MxG1zNyav94/nEA0bcUrVxo=;
+        b=PQO+h0ShuoIUjvcdKmDLVRWX5nAqfcW7CYgSAsEnYBEZh6TYsBooLInFiwseilmhdL
+         /98lNU3N3w+jINb0xRRzNJ9DKriSTUEBWUA8NfB3pNaoCLGvQK3DIBVfK+bP1RuugT/P
+         +ni9LFK8y8s6osnX5QUQ3ciVXXL/SDi/OfqhlFajJyI5pHm7CUOpPkkJzw+eCsuF0gFA
+         iltDfZJ61F2OHYJavyp8FUFw0+f62kOw2hfKXwNfbx9rq5BbK1Fm9rJlmYEOyePxCIZi
+         m/vMVjqv7p0gBhD7JpxQkkyKcqmwZ9gdB9aKV/R2Iye3DNhVLauHCChuGgKmPM0PApKY
+         416A==
+X-Forwarded-Encrypted: i=1; AL+hErGMF8qAxvSFvtc5V+k3jA/LGBDJgyeIFt1QZmUK4A7URmSaqJ5cXJJ2wezOSgftyN9c2m/DDsFQFeaXJw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kWkVpuiBdBJIstpt5dlDXG/FJ4pr+wGWGZK5gjhX7d5fnKz0I
+	m4ZmRFHeNzxn0Er5yuCXNIG4JPDGm71++8ZqfS91wfbbU03WP+zXdmopvitGTaQUeZpaHkd2uWL
+	Lnoo1Q/c=
+X-Gm-Gg: AZFdTZenNI5/HO3PpdJ4aemIlm4xJyWH2lMCrA+fI4q4u1q1ABeg+GmEbECRo32V3ww
+	daOwARgBJ+6P1rLfnp0Iebd+QoSMtUjlKXk6p8+1U4DIe3fsiFUDyseoM2LGMVxd83lZENqtadf
+	9pejwseD86EIbpaWHup1/VGFpocAQTjFL7vJLxWbQHqJuCbSiW4S2xHXJWOkr/HdKz95cekJ1zT
+	/d2Nc/eBssd/7pjafXCYXp5qveCkrRmMZLUB8lDJ+efKNVA13k0NsamwEL+yLbMBNUxP4C7gAHP
+	gNGepL69yhoQh/lmFGmQu1Pp1Vi/1PJ5+p1xcd3XBvOLQ9INLF+cj4cIClIr+mWqDrUa4lWg/Y0
+	VtvSQnTu0Ty/o7WCjHlDhyQoz97p0bJHlRuNNamrueOQraDsCi7K/mj1qY6LVLUs7YyRKRo43rM
+	VuY5c2MoVMrF1jxrI8v6ZNgh/9a4tc15OTOJXAP1cK5is1hM76CBEL31bzCa2lsbvfic9qvHt2g
+	s0k0vIuBZiQnWa6BI2FxTVq+gzaQbcxmPf++Yf5pIbNrHt1nGN7bQAzgXZS/38ZQmzHZkdfzeHr
+	6mgL4cT6NZ6tomsopStEvHRG0hmnfUtohyWDNarKC6qzo1wnGCwfwqqEo6pygFrLR5f4q615dQf
+	J5Es134c3su9CK/qE1PbWBI/vgmdTA5rIzQqvedUeksJhjnQ=
+X-Received: by 2002:a05:6808:4f09:b0:4f3:36ff:e521 with SMTP id 5614622812f47-57f93f0e5a1mr2495893b6e.58.1796841342103;
+        Wed, 09 Dec 2026 10:35:42 -0800 (PST)
 Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f9600a633sm2199807b6e.5.2026.12.09.10.35.40
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f9600a633sm2199807b6e.5.2026.12.09.10.35.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:35:40 -0800 (PST)
+        Wed, 09 Dec 2026 10:35:41 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-Date: Wed, 09 Dec 2026 11:35:39 -0700
-Subject: [PATCH v2 1/2] Input: evdev - convert read and write to iter based
- ops
+Date: Wed, 09 Dec 2026 11:35:40 -0700
+Subject: [PATCH v2 2/2] Input: uinput - convert read and write to iter
+ based ops
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -96,268 +96,324 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-nowait-input-v2-1-a255fbfe60e1@kernel.dk>
+Message-Id: <20261209-nowait-input-v2-2-a255fbfe60e1@kernel.dk>
 References: <20261209-nowait-input-v2-0-a255fbfe60e1@kernel.dk>
 In-Reply-To: <20261209-nowait-input-v2-0-a255fbfe60e1@kernel.dk>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Cc: Jens Axboe <axboe@kernel.dk>, linux-input@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-evdev reads and writes go through ->read and ->write, which can't be
-told about IOCB_NOWAIT, so io_uring has to hand them to io-wq for a
-blocking event device. Add input_event_from_iter() and
-input_event_to_iter(), convert evdev to read_iter and write_iter, treat
-IOCB_NOWAIT like O_NONBLOCK when waiting for events, and set
-FMODE_NOWAIT on open.
+Convert uinput to read_iter and write_iter using the iov_iter event
+helpers, treat IOCB_NOWAIT like O_NONBLOCK when waiting for events, and
+set FMODE_NOWAIT on open. The legacy device setup write copies the setup
+struct from the iterator.
 
-Writes take evdev->mutex, which grab and ungrab hold over a grace
-period. Don't wait for it for IOCB_NOWAIT, return -EAGAIN instead.
+Reads and writes take udev->mutex, which is held over registering and
+unregistering the input device. Don't wait for it for IOCB_NOWAIT,
+return -EAGAIN instead.
+
+That was the last user of input_event_from_user() and
+input_event_to_user(), remove them.
 
 Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Cc: linux-input@vger.kernel.org
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- drivers/input/evdev.c        | 40 +++++++++++++++----------
- drivers/input/input-compat.c | 70 ++++++++++++++++++++++++++++++++++++++++++++
- drivers/input/input-compat.h |  6 ++++
- 3 files changed, 101 insertions(+), 15 deletions(-)
+ drivers/input/input-compat.c | 68 --------------------------------------------
+ drivers/input/input-compat.h |  6 ----
+ drivers/input/misc/uinput.c  | 67 +++++++++++++++++++++++++++----------------
+ 3 files changed, 43 insertions(+), 98 deletions(-)
 
-diff --git a/drivers/input/evdev.c b/drivers/input/evdev.c
-index 8bfaaa45e0b9..20bf3db03068 100644
---- a/drivers/input/evdev.c
-+++ b/drivers/input/evdev.c
-@@ -15,6 +15,7 @@
- #include <linux/poll.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
-+#include <linux/uio.h>
- #include <linux/vmalloc.h>
- #include <linux/mm.h>
- #include <linux/module.h>
-@@ -486,6 +487,7 @@ static int evdev_open(struct inode *inode, struct file *file)
+diff --git a/drivers/input/input-compat.c b/drivers/input/input-compat.c
+index 2aefa47d5e93..ba53f3f82241 100644
+--- a/drivers/input/input-compat.c
++++ b/drivers/input/input-compat.c
+@@ -13,54 +13,6 @@
  
- 	file->private_data = client;
+ #ifdef CONFIG_COMPAT
+ 
+-int input_event_from_user(const char __user *buffer,
+-			  struct input_event *event)
+-{
+-	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
+-		struct input_event_compat compat_event;
+-
+-		if (copy_from_user(&compat_event, buffer,
+-				   sizeof(struct input_event_compat)))
+-			return -EFAULT;
+-
+-		event->input_event_sec = compat_event.sec;
+-		event->input_event_usec = compat_event.usec;
+-		event->type = compat_event.type;
+-		event->code = compat_event.code;
+-		event->value = compat_event.value;
+-
+-	} else {
+-		if (copy_from_user(event, buffer, sizeof(struct input_event)))
+-			return -EFAULT;
+-	}
+-
+-	return 0;
+-}
+-
+-int input_event_to_user(char __user *buffer,
+-			const struct input_event *event)
+-{
+-	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
+-		struct input_event_compat compat_event;
+-
+-		compat_event.sec = event->input_event_sec;
+-		compat_event.usec = event->input_event_usec;
+-		compat_event.type = event->type;
+-		compat_event.code = event->code;
+-		compat_event.value = event->value;
+-
+-		if (copy_to_user(buffer, &compat_event,
+-				 sizeof(struct input_event_compat)))
+-			return -EFAULT;
+-
+-	} else {
+-		if (copy_to_user(buffer, event, sizeof(struct input_event)))
+-			return -EFAULT;
+-	}
+-
+-	return 0;
+-}
+-
+ int input_event_from_iter(struct iov_iter *from, struct input_event *event)
+ {
+ 	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
+@@ -172,24 +124,6 @@ int input_bits_to_string(char *buf, int buf_size, unsigned long bits,
+ 
+ #else
+ 
+-int input_event_from_user(const char __user *buffer,
+-			 struct input_event *event)
+-{
+-	if (copy_from_user(event, buffer, sizeof(struct input_event)))
+-		return -EFAULT;
+-
+-	return 0;
+-}
+-
+-int input_event_to_user(char __user *buffer,
+-			const struct input_event *event)
+-{
+-	if (copy_to_user(buffer, event, sizeof(struct input_event)))
+-		return -EFAULT;
+-
+-	return 0;
+-}
+-
+ int input_event_from_iter(struct iov_iter *from, struct input_event *event)
+ {
+ 	if (!copy_from_iter_full(event, sizeof(struct input_event), from))
+@@ -228,8 +162,6 @@ int input_bits_to_string(char *buf, int buf_size, unsigned long bits,
+ 
+ #endif /* CONFIG_COMPAT */
+ 
+-EXPORT_SYMBOL_GPL(input_event_from_user);
+-EXPORT_SYMBOL_GPL(input_event_to_user);
+ EXPORT_SYMBOL_GPL(input_event_from_iter);
+ EXPORT_SYMBOL_GPL(input_event_to_iter);
+ EXPORT_SYMBOL_GPL(input_ff_effect_from_user);
+diff --git a/drivers/input/input-compat.h b/drivers/input/input-compat.h
+index 9534182b98b4..2759cea00ae1 100644
+--- a/drivers/input/input-compat.h
++++ b/drivers/input/input-compat.h
+@@ -66,12 +66,6 @@ static inline size_t input_event_size(void)
+ 
+ #endif /* CONFIG_COMPAT */
+ 
+-int input_event_from_user(const char __user *buffer,
+-			 struct input_event *event);
+-
+-int input_event_to_user(char __user *buffer,
+-			const struct input_event *event);
+-
+ struct iov_iter;
+ 
+ int input_event_from_iter(struct iov_iter *from, struct input_event *event);
+diff --git a/drivers/input/misc/uinput.c b/drivers/input/misc/uinput.c
+index d32fa4b508fc..d1be3eed7e6c 100644
+--- a/drivers/input/misc/uinput.c
++++ b/drivers/input/misc/uinput.c
+@@ -30,6 +30,7 @@
+ #include <linux/overflow.h>
+ #include <linux/spinlock.h>
+ #include <linux/input/mt.h>
++#include <linux/uio.h>
+ #include "../input-compat.h"
+ 
+ #define UINPUT_NAME		"uinput"
+@@ -412,6 +413,7 @@ static int uinput_open(struct inode *inode, struct file *file)
+ 
+ 	file->private_data = newdev;
  	stream_open(inode, file);
 +	file->f_mode |= FMODE_NOWAIT;
  
  	return 0;
- 
-@@ -495,11 +497,11 @@ static int evdev_open(struct inode *inode, struct file *file)
- 	return error;
  }
+@@ -543,8 +545,9 @@ static int uinput_abs_setup(struct uinput_device *udev,
  
--static ssize_t evdev_write(struct file *file, const char __user *buffer,
--			   size_t count, loff_t *ppos)
-+static ssize_t evdev_write(struct kiocb *iocb, struct iov_iter *from)
+ /* legacy setup via write() */
+ static int uinput_setup_device_legacy(struct uinput_device *udev,
+-				      const char __user *buffer, size_t count)
++				      struct iov_iter *from)
  {
--	struct evdev_client *client = file->private_data;
-+	struct evdev_client *client = iocb->ki_filp->private_data;
- 	struct evdev *evdev = client->evdev;
 +	size_t count = iov_iter_count(from);
- 	struct input_event event;
- 	int retval = 0;
+ 	struct uinput_user_dev	*user_dev;
+ 	struct input_dev	*dev;
+ 	int			i;
+@@ -561,9 +564,13 @@ static int uinput_setup_device_legacy(struct uinput_device *udev,
  
-@@ -513,9 +515,15 @@ static ssize_t evdev_write(struct file *file, const char __user *buffer,
- 	if (count != 0 && count < input_event_size())
- 		return -EINVAL;
+ 	dev = udev->dev;
  
--	retval = mutex_lock_interruptible(&evdev->mutex);
--	if (retval)
--		return retval;
-+	/* grab and ungrab hold the mutex over a grace period */
-+	if (iocb->ki_flags & IOCB_NOWAIT) {
-+		if (!mutex_trylock(&evdev->mutex))
-+			return -EAGAIN;
-+	} else {
-+		retval = mutex_lock_interruptible(&evdev->mutex);
-+		if (retval)
-+			return retval;
+-	user_dev = memdup_user(buffer, sizeof(struct uinput_user_dev));
+-	if (IS_ERR(user_dev))
+-		return PTR_ERR(user_dev);
++	user_dev = kmalloc_obj(*user_dev);
++	if (!user_dev)
++		return -ENOMEM;
++	if (!copy_from_iter_full(user_dev, sizeof(*user_dev), from)) {
++		kfree(user_dev);
++		return -EFAULT;
 +	}
  
- 	if (!evdev->exist || client->revoked) {
- 		retval = -ENODEV;
-@@ -524,7 +532,7 @@ static ssize_t evdev_write(struct file *file, const char __user *buffer,
+ 	udev->ff_effects_max = user_dev->ff_effects_max;
  
- 	while (retval + input_event_size() <= count) {
- 
--		if (input_event_from_user(buffer + retval, &event)) {
-+		if (input_event_from_iter(from, &event)) {
- 			retval = -EFAULT;
- 			goto out;
- 		}
-@@ -558,11 +566,14 @@ static int evdev_fetch_next_event(struct evdev_client *client,
- 	return have_event;
+@@ -634,8 +641,9 @@ static bool is_valid_timestamp(const ktime_t timestamp)
  }
  
--static ssize_t evdev_read(struct file *file, char __user *buffer,
--			  size_t count, loff_t *ppos)
-+static ssize_t evdev_read(struct kiocb *iocb, struct iov_iter *to)
+ static ssize_t uinput_inject_events(struct uinput_device *udev,
+-				    const char __user *buffer, size_t count)
++				    struct iov_iter *from)
  {
-+	struct file *file = iocb->ki_filp;
- 	struct evdev_client *client = file->private_data;
- 	struct evdev *evdev = client->evdev;
-+	bool nonblock = file->f_flags & O_NONBLOCK ||
-+			iocb->ki_flags & IOCB_NOWAIT;
++	size_t count = iov_iter_count(from);
+ 	struct input_event ev;
+ 	size_t bytes = 0;
+ 	ktime_t timestamp;
+@@ -650,7 +658,7 @@ static ssize_t uinput_inject_events(struct uinput_device *udev,
+ 		 * count to let userspace know that it got it's buffers
+ 		 * all wrong.
+ 		 */
+-		if (input_event_from_user(buffer + bytes, &ev))
++		if (input_event_from_iter(from, &ev))
+ 			return -EFAULT;
+ 
+ 		timestamp = ktime_set(ev.input_event_sec, ev.input_event_usec * NSEC_PER_USEC);
+@@ -665,22 +673,30 @@ static ssize_t uinput_inject_events(struct uinput_device *udev,
+ 	return bytes;
+ }
+ 
+-static ssize_t uinput_write(struct file *file, const char __user *buffer,
+-			    size_t count, loff_t *ppos)
++/* The mutex is held over device registration, don't wait for IOCB_NOWAIT */
++static int uinput_lock(struct uinput_device *udev, struct kiocb *iocb)
+ {
+-	struct uinput_device *udev = file->private_data;
++	if (iocb->ki_flags & IOCB_NOWAIT)
++		return mutex_trylock(&udev->mutex) ? 0 : -EAGAIN;
++
++	return mutex_lock_interruptible(&udev->mutex);
++}
++
++static ssize_t uinput_write(struct kiocb *iocb, struct iov_iter *from)
++{
++	struct uinput_device *udev = iocb->ki_filp->private_data;
+ 	int retval;
+ 
+-	if (count == 0)
++	if (iov_iter_count(from) == 0)
+ 		return 0;
+ 
+-	retval = mutex_lock_interruptible(&udev->mutex);
++	retval = uinput_lock(udev, iocb);
+ 	if (retval)
+ 		return retval;
+ 
+ 	retval = udev->state == UIST_CREATED ?
+-			uinput_inject_events(udev, buffer, count) :
+-			uinput_setup_device_legacy(udev, buffer, count);
++			uinput_inject_events(udev, from) :
++			uinput_setup_device_legacy(udev, from);
+ 
+ 	mutex_unlock(&udev->mutex);
+ 
+@@ -706,15 +722,16 @@ static bool uinput_fetch_next_event(struct uinput_device *udev,
+ }
+ 
+ static ssize_t uinput_events_to_user(struct uinput_device *udev,
+-				     char __user *buffer, size_t count)
++				     struct iov_iter *to)
+ {
 +	size_t count = iov_iter_count(to);
  	struct input_event event;
  	size_t read = 0;
- 	int error;
-@@ -574,8 +585,7 @@ static ssize_t evdev_read(struct file *file, char __user *buffer,
- 		if (!evdev->exist || client->revoked)
- 			return -ENODEV;
  
--		if (client->packet_head == client->tail &&
--		    (file->f_flags & O_NONBLOCK))
-+		if (client->packet_head == client->tail && nonblock)
- 			return -EAGAIN;
+ 	while (read + input_event_size() <= count &&
+ 	       uinput_fetch_next_event(udev, &event)) {
  
- 		/*
-@@ -588,7 +598,7 @@ static ssize_t evdev_read(struct file *file, char __user *buffer,
- 		while (read + input_event_size() <= count &&
- 		       evdev_fetch_next_event(client, &event)) {
+-		if (input_event_to_user(buffer + read, &event))
++		if (input_event_to_iter(to, &event))
+ 			return -EFAULT;
  
--			if (input_event_to_user(buffer + read, &event))
-+			if (input_event_to_iter(to, &event))
- 				return -EFAULT;
+ 		read += input_event_size();
+@@ -723,34 +740,36 @@ static ssize_t uinput_events_to_user(struct uinput_device *udev,
+ 	return read;
+ }
  
- 			read += input_event_size();
-@@ -597,7 +607,7 @@ static ssize_t evdev_read(struct file *file, char __user *buffer,
- 		if (read)
+-static ssize_t uinput_read(struct file *file, char __user *buffer,
+-			   size_t count, loff_t *ppos)
++static ssize_t uinput_read(struct kiocb *iocb, struct iov_iter *to)
+ {
++	struct file *file = iocb->ki_filp;
+ 	struct uinput_device *udev = file->private_data;
++	bool nonblock = file->f_flags & O_NONBLOCK ||
++			iocb->ki_flags & IOCB_NOWAIT;
++	size_t count = iov_iter_count(to);
+ 	ssize_t retval;
+ 
+ 	if (count != 0 && count < input_event_size())
+ 		return -EINVAL;
+ 
+ 	do {
+-		retval = mutex_lock_interruptible(&udev->mutex);
++		retval = uinput_lock(udev, iocb);
+ 		if (retval)
+ 			return retval;
+ 
+ 		if (udev->state != UIST_CREATED)
+ 			retval = -ENODEV;
+-		else if (udev->head == udev->tail &&
+-			 (file->f_flags & O_NONBLOCK))
++		else if (udev->head == udev->tail && nonblock)
+ 			retval = -EAGAIN;
+ 		else
+-			retval = uinput_events_to_user(udev, buffer, count);
++			retval = uinput_events_to_user(udev, to);
+ 
+ 		mutex_unlock(&udev->mutex);
+ 
+ 		if (retval || count == 0)
  			break;
  
--		if (!(file->f_flags & O_NONBLOCK)) {
-+		if (!nonblock) {
- 			error = wait_event_interruptible(client->wait,
- 					client->packet_head != client->tail ||
- 					!evdev->exist || client->revoked);
-@@ -1296,8 +1306,8 @@ static long evdev_ioctl_compat(struct file *file,
- 
- static const struct file_operations evdev_fops = {
+-		if (!(file->f_flags & O_NONBLOCK))
++		if (!nonblock)
+ 			retval = wait_event_interruptible(udev->waitq,
+ 						  udev->head != udev->tail ||
+ 						  udev->state != UIST_CREATED);
+@@ -1147,8 +1166,8 @@ static const struct file_operations uinput_fops = {
  	.owner		= THIS_MODULE,
--	.read		= evdev_read,
--	.write		= evdev_write,
-+	.read_iter	= evdev_read,
-+	.write_iter	= evdev_write,
- 	.poll		= evdev_poll,
- 	.open		= evdev_open,
- 	.release	= evdev_release,
-diff --git a/drivers/input/input-compat.c b/drivers/input/input-compat.c
-index 8860a0730294..2aefa47d5e93 100644
---- a/drivers/input/input-compat.c
-+++ b/drivers/input/input-compat.c
-@@ -8,6 +8,7 @@
- #include <linux/export.h>
- #include <linux/sprintf.h>
- #include <linux/uaccess.h>
-+#include <linux/uio.h>
- #include "input-compat.h"
- 
+ 	.open		= uinput_open,
+ 	.release	= uinput_release,
+-	.read		= uinput_read,
+-	.write		= uinput_write,
++	.read_iter	= uinput_read,
++	.write_iter	= uinput_write,
+ 	.poll		= uinput_poll,
+ 	.unlocked_ioctl	= uinput_ioctl,
  #ifdef CONFIG_COMPAT
-@@ -60,6 +61,56 @@ int input_event_to_user(char __user *buffer,
- 	return 0;
- }
- 
-+int input_event_from_iter(struct iov_iter *from, struct input_event *event)
-+{
-+	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
-+		struct input_event_compat compat_event;
-+
-+		if (!copy_from_iter_full(&compat_event,
-+					 sizeof(struct input_event_compat),
-+					 from))
-+			return -EFAULT;
-+
-+		event->input_event_sec = compat_event.sec;
-+		event->input_event_usec = compat_event.usec;
-+		event->type = compat_event.type;
-+		event->code = compat_event.code;
-+		event->value = compat_event.value;
-+
-+	} else {
-+		if (!copy_from_iter_full(event, sizeof(struct input_event),
-+					 from))
-+			return -EFAULT;
-+	}
-+
-+	return 0;
-+}
-+
-+int input_event_to_iter(struct iov_iter *to, const struct input_event *event)
-+{
-+	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
-+		struct input_event_compat compat_event;
-+
-+		compat_event.sec = event->input_event_sec;
-+		compat_event.usec = event->input_event_usec;
-+		compat_event.type = event->type;
-+		compat_event.code = event->code;
-+		compat_event.value = event->value;
-+
-+		if (copy_to_iter(&compat_event,
-+				 sizeof(struct input_event_compat), to) !=
-+		    sizeof(struct input_event_compat))
-+			return -EFAULT;
-+
-+	} else {
-+		if (copy_to_iter(event, sizeof(struct input_event), to) !=
-+		    sizeof(struct input_event))
-+			return -EFAULT;
-+	}
-+
-+	return 0;
-+}
-+
- int input_ff_effect_from_user(const char __user *buffer, size_t size,
- 			      struct ff_effect *effect)
- {
-@@ -139,6 +190,23 @@ int input_event_to_user(char __user *buffer,
- 	return 0;
- }
- 
-+int input_event_from_iter(struct iov_iter *from, struct input_event *event)
-+{
-+	if (!copy_from_iter_full(event, sizeof(struct input_event), from))
-+		return -EFAULT;
-+
-+	return 0;
-+}
-+
-+int input_event_to_iter(struct iov_iter *to, const struct input_event *event)
-+{
-+	if (copy_to_iter(event, sizeof(struct input_event), to) !=
-+	    sizeof(struct input_event))
-+		return -EFAULT;
-+
-+	return 0;
-+}
-+
- int input_ff_effect_from_user(const char __user *buffer, size_t size,
- 			      struct ff_effect *effect)
- {
-@@ -162,4 +230,6 @@ int input_bits_to_string(char *buf, int buf_size, unsigned long bits,
- 
- EXPORT_SYMBOL_GPL(input_event_from_user);
- EXPORT_SYMBOL_GPL(input_event_to_user);
-+EXPORT_SYMBOL_GPL(input_event_from_iter);
-+EXPORT_SYMBOL_GPL(input_event_to_iter);
- EXPORT_SYMBOL_GPL(input_ff_effect_from_user);
-diff --git a/drivers/input/input-compat.h b/drivers/input/input-compat.h
-index 99c87ceb923d..9534182b98b4 100644
---- a/drivers/input/input-compat.h
-+++ b/drivers/input/input-compat.h
-@@ -72,6 +72,12 @@ int input_event_from_user(const char __user *buffer,
- int input_event_to_user(char __user *buffer,
- 			const struct input_event *event);
- 
-+struct iov_iter;
-+
-+int input_event_from_iter(struct iov_iter *from, struct input_event *event);
-+
-+int input_event_to_iter(struct iov_iter *to, const struct input_event *event);
-+
- int input_ff_effect_from_user(const char __user *buffer, size_t size,
- 			      struct ff_effect *effect);
- 
 
 -- 
 2.55.0

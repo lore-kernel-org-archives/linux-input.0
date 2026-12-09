@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.46.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842533;
-	b=DCI848cZiNQKTnQFiwRtsJCrSwLHc6/GmXRpy4JMxR103ortXpioPERZEpxyJFxBJ9Mz
-	 1eBysHhzyVl/eB+1Z48D0UJH9XV4uWxv6pPbZo45npd8jCJRWla5wQ0qYlkLR4RxUZFHp
-	 N9BUQe6MBIe7kRakvwf+KYCYGxBCQtiDjL/LtfKMwty9J/XUNqwIZRBmyBq58YPorxDIV
-	 PHcSuHFNSozGqU165BvE7N2gFOvSORgmnV9+zTYo3cmtm8IuwJ8EsBW1Jgd4kTsojoGML
-	 AYLNDHgDLO6pk1w8Q9AbbAG2mEuHmMmCYXolXi3dfeMCZvd9t6qygLvk2lk4vHUo/RA==
+	t=1796842594;
+	b=WLDVWJUAA1aiTJAztIIVWf2msKoqi+DJEJ5jMJSqYPmwQmcCDh8/q7mazNlaFL6Teru9
+	 ga1sY8Iqu+1ykLRNOUlNddGN3rzQgKsUAlscQgWNA9hqbrS/ypAV/5eTRzvdCwj0YdIfC
+	 sKdDQPksslEWDHzAlxTFdCUfme2ge4zuQ2dMM9/FbuJF+oBNpzf1M588b0xFcdEaAa+1O
+	 S0JPu2M04MdCXXftY6Fo2FXonkCOiqou73MXIWYTEWsgN5qfpgWhSnbNcbWTxQSqBl+EV
+	 yrwtxGNGDsxxWqbV7UzP7ik14NG0X3u8UH0T1/RgtkZVZv+iDjgbQESL76sYTYZwEMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842533;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aw9fXWo60UGMhAUYUyNgmDHQHsZWxs5+By4PiDd5jcA=;
-	b=XcSABT+kCVyyvJ5NM0cVm6Zv+QxLjjSGeN6eFjJVyYZIUch2QiOx2zKPT6VALrR5qxes
-	 HGuVavsg6aHpDL/jLAXAds6NM5fHj/L3N6r1JjPHM1lLi4XrzaSZKVG95OcfDBf3h/I1A
-	 /2ep7E7GdTOw4FGQf5T3zUQsnJIMS1B45MzAVqaMUhnYjf5uai7fAQtYz9BcRXsxPNVCu
-	 q0iaBqg7C9AmwtbBF6yYIbJwH+g2w1DFfwQHUOwZlfuHO8E1wr5iA8lKP+AHYfDoItABB
-	 cXZE3bt9wKDCkLHHtQr6oc09ujmJfb4xPeP1Ubog59mwvk878EVLCyIzc6w5/he60hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842594;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=WZXTNJ/6xJFWK2WHbrhEIGjKjCnINUuZudunvMCvJ2w=;
+	b=oNDkLr3/44Pv1J95mqYQtp50huApiY1WgfIsl5cVIfDDlrLsKl6MphCp87nbqoT8PhLC
+	 8YioyXjwl7ngk4xRQqfwOBehfvPooqLbVPcyTJ82RMso94K6Ut8UVAUfPRKPMO4OyI505
+	 HKx7FG/m7oIoDhnLanAJxh7hoOtsX50/xUZdD0Q7cfiRSbHVt8jgOoNAcGbrZ8X8vR+tk
+	 4aPsUjv05i3vpmJAYatQeWf9DBJT0Pisyn9NjvcGo7obqJuEpXp3nZzpWyOtVNHremcWH
+	 Vksh4E7ANqH/XXcmCM62SBmeX8ROnUejLn+b2XvmY7sISYvfEpGhaSRc8kJr7lfBmjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSYUSsLj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=axos-project.com;
+	spf=pass smtp.mailfrom=axos-project.com;
+	arc=none smtp.remote-ip=178.33.46.10
+Received: from 4.mo561.mail-out.ovh.net (4.mo561.mail-out.ovh.net [178.33.46.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C99606A31D
-	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:55:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSYUSsLj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D38DC1F00936;
-	Wed,  9 Dec 2026 18:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842533;
-	bh=aw9fXWo60UGMhAUYUyNgmDHQHsZWxs5+By4PiDd5jcA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bSYUSsLjxcSLsp55I2CGDMGsV0kpDgZu/M87vVuo9enWOL/VzUu6hh+THsw9RerCF
-	 gbJDM7jCibGtntw54lov5G2ZUxhRvBUgifhRYL+eKxblsvhJw1yue2iB2Kbk5O6roc
-	 uad9ZrvLkMGvFeFnxzdjJK1TU7DCkvMJJc00nZ767OA7Y8KSP+IGPQw9G4Pr+zYqmL
-	 0hoIUFx3MdDTUSjo33u8+Ghs+g9v0aFHvoPZrpiiCOFrlqhv/iyX2tVYV9aJcN6Uro
-	 Vmg1w4VDjiNumxs59uVGhCfAyPuWvWq8gixFowbJX+3i7ESrUwDDa7nFlbO2lxl79S
-	 GmTnn/j8Molxw==
-Message-ID: <sashiko-outbox-259396@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] HID: hidraw: convert read to read_iter
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Axboe" <axboe@kernel.dk>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261209-nowait-hid-v2-2-6e2d6e83abfb@kernel.dk>
-References: <20261209-nowait-hid-v2-0-6e2d6e83abfb@kernel.dk>
- <20261209-nowait-hid-v2-2-6e2d6e83abfb@kernel.dk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF82606A31A
+	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FF82606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
+Received: from director1.ghost.mail-out.ovh.net (unknown [10.110.0.231])
+	by mo561.mail-out.ovh.net (Postfix) with ESMTP id 4jl4n61Hhsz5y7N
+	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:56:26 +0000 (UTC)
+Received: from ghost-submission-7ccd8bbbb6-gnqgp (unknown [10.109.231.55])
+	by director1.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 94DD0C0F66;
+	Wed,  9 Dec 2026 18:56:25 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.114])
+	by ghost-submission-7ccd8bbbb6-gnqgp with ESMTPSA
+	id S6ofG1mkGWurRi0A/cY0UA
+	(envelope-from <ardox@axos-project.com>); Wed, 09 Dec 2026 18:56:25 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-114S00858a2b16f-6bfb-46ee-aed4-ad519b67c3de,
+                    6BD4AAD100884CACF8FCF518D06D915DCB440ED9) smtp.auth=ardox@axos-project.com
+X-OVh-ClientIp:88.188.1.141
+From: LeVraiArdox <ardox@axos-project.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	LeVraiArdox <ardox@axos-project.com>
+Subject: [PATCH 0/5] HID/IIO: Support Shinetech ASUS HPD sensor and harden hid-sensor-prox
+Date: Wed,  9 Dec 2026 19:56:29 +0100
+Message-ID: <20261209185634.144123-1-ardox@axos-project.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,126 +66,54 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 18:55:32 +0000
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 11842778172773559018
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGaXpdwXk7peA8U9d4fdwJria3fj57JaVUdnh4mu+OfHGzs0TByTxKfulfNPp0txosyqX/JajvfUF/1binnYhp3TfyjyFP3ThtAYDNIO66bT8gnlNWkyMwnGGb8lNj0T4+BORBw8SM05fTV9/U0xYuzPilIyd4Z/FZ1kipPPGtigtOeLdJLufnIPE/brtmFtw/CDUXEc2K+U+Ewzamsr3IVwEVqOikDvah184J8YPEncI4YEPM2ORNqSKzo60A0rD8qO/PrKE3eklP36XN8l2QhmeLuD0ozIHGz1mSKHXH48/DWeDNHOcNCTkjoymNOabbNi7TlbaCOqAWfsnkFHV4ngNFsxgVaRmDFFVxzWr7giyfZSd0UkgClSpfy6AtMPyMZNFZljGAvmB/cRIgi23Q0cI61Camx8MQ/9w+RFHM7JYN4TCM3aaOCN5pfP/5ViI1d+hXNaU2CmUjQcIcmlORHGAoaLJ02Lpw82pmpo1BmTLo0zd7VfzuvSjCssehtfWhE7dQfACs6NaaEAT+xbASNyBMo5FHN41j+T1mPHDHJDBU1ECkQ1yNUzxZdMp0Vx8nI/0Ijz6qDgJ92g5UbzQC4/kAMruO30L8Qvt8z82dTx3rl5iSMLfYtVrJkx5ngPzzl9892u8xPe8vFF5OmAKfm1VasQS8VbmKW3yUmGK/PDg
+DKIM-Signature: a=rsa-sha256; bh=WZXTNJ/6xJFWK2WHbrhEIGjKjCnINUuZudunvMCvJ2w=;
+ c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
+ t=1796842586; v=1;
+ b=PL/0fkdxuc7Z7tAuAYl4rHY/1MIcmmzuBgNk55RlwOq5IgzzZf+p7XNFBgxe7ZtBCuFteYYB
+ H6j290swAnRewwk9y8hrKTVMZCHVNdZ8HjCLLO6P+AXsr0csDJJgZzDV17mHTHMZftQc5eeq2rH
+ 95lZM0TZn3BPIwZO0ODU7f7qoP9t7tNkSwH4OVOj6AToDOu03kC936i40qq2tfj50DLjZzKmNwj
+ ZOsbpWbkm/3PmBo73ES1kqkNAmdgz9pVw13E8lLUoglUAZGUSA0MS710wBOtrNhivnZLdHd/Raz
+ QVkylTZL9ltUUwrIOb4pTUTSJ3nIoUuMOmqXo42w9n3kg==
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] HID: hidraw: hidraw_read() splits ITER_BVEC buffers at page
-  boundaries
-- [Medium] HID: hidraw: FMODE_NOWAIT breaks RWF_NOWAIT semantics on
-  io_uring writes
-- [Medium] HID: hidraw: zero-length reads discard queued reports and
-  loop indefinitely
---
+This series enables out-of-the-box Human Presence Detection (HPD) on
+laptops equipped with the Shinetech ASUS FHD webcam sensor hub
+(3277:0059), such as the ASUS Zenbook S 16 (UM5606GA), and fixes several
+general issues in hid-sensor-hub and hid-sensor-prox uncovered during
+bring-up:
 
-commit aabed8ef8f279baf49fcb188ef427451e00e6465
-Author: Jens Axboe <axboe@kernel.dk>
+1. Fix a race condition and unaligned memory accesses when reading raw
+   synchronous attributes in hid-sensor-hub.
+2. Filter HID NullState out-of-range sentinels and fall back to Ordinal 1
+   fields when top-level fields report zero/invalid values.
+3. Patch the 0-based enum logical bounds in the Shinetech 3277:0059 report
+   descriptor to match its 1-based firmware values.
+4. Validate logical bounds, signedness, and alignment in hid-sensor-prox.
+5. Initialize a default low presence threshold (1200 mm) on probe and
+   system resume when firmware leaves it at 0.
 
-HID: hidraw: convert read to read_iter
+Tested on an ASUS Zenbook S 16 (UM5606GA) by verifying presence state and
+distance readings via /sys/bus/iio/devices/iio:device* across cold boots
+and s2idle suspend/resume cycles.
 
-This commit converts hidraw's ->read handler to ->read_iter, adds
-IOCB_NOWAIT support, and sets FMODE_NOWAIT on open while keeping
-->write unchanged.
+LeVraiArdox (5):
+  HID: hid-sensor-hub: Fix pending buffer race and unaligned access
+  HID: hid-sensor-hub: Support Ordinal 1 fallback and filter NullState
+    values
+  HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD
+    sensor
+  iio: light: hid-sensor-prox: Validate logical bounds and handle
+    signedness
+  iio: light: hid-sensor-prox: Initialize default low presence threshold
 
-> diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
-> index 9129fabed1813..7af4ea8af1a3d 100644
-> --- a/drivers/hid/hidraw.c
-> +++ b/drivers/hid/hidraw.c
+ drivers/hid/hid-sensor-hub.c        | 438 +++++++++++++++++++++++-----
+ drivers/iio/light/hid-sensor-prox.c | 272 +++++++++++++++--
+ 2 files changed, 620 insertions(+), 90 deletions(-)
 
-[ ... ]
+-- 
+2.56.1
 
-> @@ -107,6 +112,35 @@ static ssize_t hidraw_read(struct file *file, char _=
-_user *buffer, size_t count,
->  	return ret;
->  }
-> =20
-> +/*
-> + * One report is returned per read(), and per segment for readv() as the=
- VFS
-> + * calls ->read() once per segment. Do the same here.
-> + */
-> +static ssize_t hidraw_read(struct kiocb *iocb, struct iov_iter *to)
-> +{
-> +	ssize_t ret =3D 0;
-> +
-> +	do {
-> +		size_t len =3D iov_iter_single_seg_count(to);
-> +		struct iov_iter seg =3D *to;
-> +		ssize_t nr;
-> +
-> +		iov_iter_truncate(&seg, len);
-> +		nr =3D hidraw_read_report(iocb, &seg);
-
-[Severity: High]
-Can iov_iter_single_seg_count() split an ITER_BVEC read across physical
-page boundaries and truncate the HID report?
-
-io_import_fixed() represents a contiguous registered buffer for
-IORING_OP_READ_FIXED as a multi-segment ITER_BVEC whenever it spans a
-page or folio boundary, and iov_iter_single_seg_count() returns only the
-first bio_vec slice.
-
-hidraw_read_report() then copies that slice, frees the queued report,
-and advances list->tail, discarding the remainder.  Because nr =3D=3D len,
-the loop continues into the next page and places a second report into
-the rest of the same buffer.
-
-Before this patch, loop_rw_iter() passed the full contiguous fixed
-buffer to ->read() in one call.  Restricting per-segment splitting to
-iter_is_iovec() and iov_iter_is_kvec() would preserve readv() semantics
-without breaking ITER_BVEC or ITER_FOLIOQ callers.
-
-> +		if (nr < 0) {
-> +			if (!ret)
-> +				ret =3D nr;
-> +			break;
-> +		}
-> +		ret +=3D nr;
-> +		iov_iter_advance(to, nr);
-> +		if (nr !=3D len)
-> +			break;
-> +	} while (iov_iter_count(to));
-
-[Severity: Medium]
-Can a zero-length read discard queued HID reports and loop until the
-buffer is empty?
-
-Because hidraw_read() uses a do-while loop and does not skip zero-length
-segments, a zero-length io_uring read now reaches hidraw_read_report()
-with count =3D=3D 0, whereas loop_rw_iter() previously returned 0
-immediately.
-
-With count =3D=3D 0, len and ret stay 0 while hidraw_read_report() frees
-each queued report and advances list->tail.  The while (ret =3D=3D 0) loop
-then drains every queued report and either returns -EAGAIN or blocks
-indefinitely while discarding incoming reports.
-
-[ ... ]
-
-> @@ -319,6 +353,7 @@ static int hidraw_open(struct inode *inode, struct fi=
-le *file)
->  	list_add_tail(&list->node, &hidraw_table[minor]->list);
->  	spin_unlock_irqrestore(&hidraw_table[minor]->list_lock, flags);
->  	file->private_data =3D list;
-> +	file->f_mode |=3D FMODE_NOWAIT;
-
-[Severity: Medium]
-Does setting FMODE_NOWAIT unconditionally break RWF_NOWAIT write
-semantics for io_uring?
-
-io_write() -> io_rw_init_file() -> kiocb_set_rw_flags() accepts
-RWF_NOWAIT based solely on FMODE_NOWAIT, without checking for
-->write_iter.  When io_write() falls back to loop_rw_iter(),
-non-O_NONBLOCK fds complete with -EAGAIN instead of -EOPNOTSUPP.
-
-Because hidraw_poll() unconditionally reports EPOLLOUT | EPOLLWRNORM,
-callers that poll and retry on -EAGAIN will livelock.  On O_NONBLOCK
-fds, loop_rw_iter() skips the IOCB_NOWAIT check and calls blocking
-hidraw_write() inline.
-
-Only setting FMODE_NOWAIT when !(file->f_mode & FMODE_WRITE), as
-fs/nfs/file.c does, would keep RWF_NOWAIT writes returning -EOPNOTSUPP.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-hid=
--v2-0-6e2d6e83abfb@kernel.dk?part=3D2

@@ -1,102 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.122
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796820627;
-	b=4AJAeChb79/8JadvmKP8xMdNcKxl/BA0Q4Gc9kqFMNGLrrVG+kDYGAnj94O8/qQ0Be8r
-	 YYUUNO7IdEYQn2NQCvtyMsUxUSswz/vKCakPueXp6pXZERqVV5ex9I/gOlw5lZZaRYOmM
-	 s8Vq72WAS4uMTHYA7U9DKiKpLeLUhUwjMmpvIOsAT6JmkLleCUxDfaeRKxSnG2TP4qmM/
-	 /Gk/IeuIzbq8ACNxyWH0fOnAPt7a0VBksw1+m+eUCHz0EhMT4/9PCD8xHTyLXAUXRkgsA
-	 PymdJMIVfllGtYk+LGZ1aoduOHatKWerWQk7mACpcLxFIZwdliL437zB1hAYNgUZXNQ==
+	t=1796821981;
+	b=X20Mty1Y1aIduYmpG0MS0ZP9xAqVaCxgws1ihtiQ+47XmUiIVq5tU5Lxp/qdFVJSn9ne
+	 Jxxwm1zC978O0er/egdEQPIPjMMglx1Cj9ZPygqVLVkIYK1crvAAyOp1ZnqfyByKrNTeP
+	 rjMaUF29EQsfw0XTZPlp5+W4x6oTrGBNBz2t/usrdEtGKNO5swS4adc3Tk07b2gqwLLpD
+	 FuZ6VthncGIqp6aLYspo6E1bqOSez3jx44eanAiCw9E8+ZoUQC+IeKwnk/7MBSQyCcbhG
+	 lv5Fjui+Q6TNeZJloHQXcAUyR/tXhcZIXAxZf+DZGGH/X5CpCb56LByT8Kl/RBWtByA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820627;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-	b=0Sz9I4S8SKoQ4JDBEvwLBsU5y8XErQQHMdZJgyx4q8OlgRnADJ1oysJDAK9JiM+eVtUO
-	 2mxEnJMaouXQ3CznCjiTG1iEitWukQkhwlvlmT9eCj4YKVvFTLi3kkZUaYLd1nh0jBYvw
-	 KB3yPeV9zQ2jWgXQ7LQ3uK7PRWnVXdR57/z2G3tzc4I0UtnR12nqmgLv240w8neA3+6t8
-	 267r6TaMHkjC3cazkt31tusxLXZUVj3nN/54e6IwrIRxWBXVzO/P2uBx9jMQUdrVvbWEy
-	 b71hnlPgCYp8LYgzGjomV6T3WmtkpgeDWc/XpkEp0Ay5i/a8uirv8xZaKoO4XQ8ln4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821981;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=;
+	b=o44ifbJFd9M62RfDy02yR79DKdkJRTP6JakGGeVQ5p8OHpRRtkg7n3cMtYIjgLBGf0h8
+	 WWj+EPNcIm+LQwHLYOWeV42Y/LVFapw2l8fmhz7jWo2jpgb+6jdPuMiMKhSL4vwkQ5b2Y
+	 mIPqxe4/dZBfmKTr9DBXyMXmFm011MUMBchtvK2xHXIdIhnGMIYz1gprHIaUNFequQMwz
+	 lkbkEQgsKkZcY04fkX4zSyibcrNy+cjXo4Tofs8wTzolaYmk12XFZ0JZ3TipgAiyIETMY
+	 /+dLq3R9VzDliUrbyJcjYQw46vrlRcG5w0lgn4nnsos+sVryWdb9BqixDhFt5kmiHaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3IqWswB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EduNGaCw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.122
+Received: from sender5-pp-g122.zoho.com (sender5-pp-g122.zoho.com [165.173.182.122])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E985606A336
-	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 12:50:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E985606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C25606A32D;
+	Wed,  9 Dec 2026 13:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C25606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3IqWswB
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b0dba37a7fso7828417b3.0
-        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 04:50:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796820625; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PgfWA5gSbYx4RJVYo8bhDp5oMr4+S/KuG1YvClwEKikAV2xPlzWqNZNgbjpdFQr0Nr
-         3lFhiNBf63CD1bJguUPqI1UWWlXcAtesQi6Pm0L9dL369zzpAldMG2GXAOsTNe8twzG9
-         NUn83BRz/pHMCbk7HXib7IkUR1J/buYR6GXkQhFew2hdPplrkwFaG1q/rQCLlHJLpH2X
-         uMWh5v8Ms6uwfjEXEpqDCbd5QAxDXQpEctzPcZrNFc6Q/pW1WowSnTZ1+Dcl7GPjr81k
-         plGdJqV4vvX7Y3/1bidXakX9D8T/p+IFL1Pqi43I3QgsuTzMBdxtGVEDFxWwqmLbesKn
-         f6hQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        fh=+i8IqTxgFZY58Z1xPtMQAJejWERjT2+HggU+vAFOgE4=;
-        b=McmbWdl5gLQeaox4PQUH0uukhwQnYyeTamwKLf/XCV3L5yiuxRigOHa7UOCuaznBQn
-         Actw7WDf5YlX87okBvKkDLT/lihnBfxC2X1MHQmLQcfQ1i8AYVoT7Dry6wHT6iC6qyv9
-         7u3dU2afHZBPA0PjdjyAuRXop+F+vq9VtVMKCkv7eJLg+DGBTntZztNS/HwkhkiMmGFI
-         cF1b2bSnZnDo/lByzaf57NY4KSRmEacCQwx3uaFAma436GUqF3HrnVsK+XFz8qiJNrj+
-         nM4r6w3lWwVm0BL6wrm1nI9/Le3+eGpXOdThdk5H8nX0RUEfeCSsdBPKHAf+laJ4Se97
-         en2A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820625; x=1797425425; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        b=T3IqWswBkSrvih/SLAJGcaqcopSkiMWz4xZJaXfxAwiplE5XfV3C4vwwWbbZkQd3Oo
-         z5u1Wzc4du+OAxFud/l9BVn8gwb4U0oX8qNo+3jTQxv4lQtLNM/paXoigXK5yN568Hny
-         Q+3rbuWdl0iLURjvlmA5vTVXYjoIxYMsxGPx2crpjg85GQ37cmVSiSwy7+zH9fXYmuNR
-         e9DoPHc9ssffNXVk/2P/Wm/RBlI/XlZtOVHj8KhtI3aC/GMpgG6e3BgTFXIyT3C2NaIm
-         Q8RRbUQ7oG3BT/1T7LdlJ0agVuWb6js+QQ1o1hlJmZDzgA1gP4t0YYkS8rdPhM2Fe9Eb
-         wnpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820625; x=1797425425;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        b=LUpW2QcdWt+aH19X/FryVi/kAy/YRg2L+hHcYzvYfxvi3wykxLpFoewDadbKDC2Ian
-         Ki0amf84fjCx+yAL60D0GFgr8POkIUsnIwGWTVOeZPra+gEdnkvxU2khBCBDVBdkmoDH
-         bXaW6vRnuAc1ZI3R5JwD1DxywswjZ/MlqVeFQAUS1hZJE+8IkFY/fZg0NPL/HWYVNoQ+
-         Ifs+VEJ0YPnlD9jF+bbVctIvYpCIW72IWCRL4J++GqcyUa/tM993XQ4wWowVkXYttfjI
-         Ed9lXwlG0YJ0GKXMHadoFl2qdeElGLvTDvBMV6fHhpG1AD0qOFtjAVJTTK3pfY7bAWN6
-         oaZA==
-X-Forwarded-Encrypted: i=1; AL+hErFq5Ho+eH7BufLpok1yUs2ASqlsal088EPa/McAe1sOhSPUO1AKCnAZ2dYMOm5ykTPNpWdiDZugKyLpLQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lsWxG36Qa8B4kJJj8JV+jmWuYYePh0GBsVHMIdJaK/i//G6nM
-	XtGRD0rcN+Tu+M1Md43CHSfKm6uesfmx3ChenrBN+skAlRsqt7jaRrxEhkwAswGfSm2gChDMFT8
-	hcnUmoVkWoGUPt9EuSiGdngoQ7xFYYpo=
-X-Gm-Gg: AZFdTZfMl2sDmw/bU6mX7/cJoH6wmI4pn20/2JHZD7w/hwqFkhtG/mjiRkYv7kbHiXQ
-	0xJFEN7jnHeGse6JqL0PZULFSLANGvzlKIo9EBEoM++nGrE+B6uR1tu+AQhSGfm/mnNSrWIR2+i
-	PiLgWsU3hOIcqVhxeD3efPgYO5MnofnQ/DvDGfql4pJxuLasYyGlD0rIZ9kx24pDtLmK7+Y2LhV
-	gj+ukZ2K8wS4pIrtzx7gdxN0zd1e6bnshd28eDsIX5ooPNRmW4FrMrf8GHBfajOGXcHvziFp7WJ
-	sD9djKh1VioHQALneK4FulIAY5X7I5UDW5OnZT9bd0+ZRsWCYNuGLBX2FiYHK4XY+1EMtmXtMZ1
-	TpwPJUU0DSi7sIS/RAg4m8JAb70UEJor7eyN/rHPFaM/dVct8bNjtzic+bM+VGBOxd/Fppo/pcg
-	5h4X21jHD53EnfahcD1TpFwHEHQ4+v+hL4cm1TwZXQ+p1xlvEbAWROZHlGLi22ZGjXByxBKzhpz
-	Pnh/RSuWu3zrKw=
-X-Received: by 2002:a05:690c:c50d:b0:8a9:e801:231c with SMTP id
- 00721157ae682-8b735a55821mr8169117b3.20.1796820625450; Wed, 09 Dec 2026
- 04:50:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EduNGaCw
+ARC-Seal: i=1; a=rsa-sha256; t=1796821957; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=cHu4ovRpDsF0fnghRsVq+AmF+YSJVr5MjpbDwCA0IsZ0Kq3HoVF04kd1W/8TJ/qEeGP/Sb2ar2X7sDxSoeMoCK950Ym/7Vi1rBaZME+qtLLcGl2pZBcoAVrxMBf7G/eQ28VzpUBw1T4P4Tl8HP1WmNZvWuZdD8y5Ru2JXf0ASDg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796821957; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=; 
+	b=VpoUmkXAFpEBIdfuZjVFolQjeV7qUzqG27OGVBMNMw2c4dpSswQwoXJx0gBXaWV1CblpPGJ9KkpPPOyYUKeUxDi8vW/C/MCwf6yH5YkhAhAc7fgS51AJOTxqldss+FIlDFEWP0efYYDZRgohfpfxsW3R6UE/1++WQzkmHiEeiUg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=EduNGaCwzmpBUloXsvCg4pJ4SbVgvLSCXzXR3WVhFJhnKA+lYiRD3zT/J0pKtXtCXip/dtnS96LaNDmCJTWujvmykKI2+MYRNiiWuKPy2ealkpIGD+aWlSJF1pym2O8xWlQV2WKsFx28ufFhk5oSfZvNFjZk4Fv/+ZjRnm2ePWa6yhL8OH+p+BeV+khRWXwbs+tyZAklgADsVFy/Z4KLqRTVodrZ2+Bash643ewpSsRQgaB+J/Rlhkd7Ynz/DzXbRjJpd7A7q/WoXi7VsfAvq2bou0czMi+IPOZqyMd1j2N+XDDnFv/7dM2NMxOmpjR/xtQmvMF0jL9xaz0aeMS0zA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+DUiEiLb0VVc9I/EG8YKeUMujo9H1tMXpft+W3brRqY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796821952677788.7213417144138;
+	Wed, 9 Dec 2026 05:12:32 -0800 (PST)
+Message-ID: <2284caa5e5ac7b6a6365a39ec176615e03528d42.camel@rong.moe>
+Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes
+ while sysfs is disabled
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
+ Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
+ <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
+ <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
+ <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
+ <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261209115344.454496-2-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+	 <20260709103011.60FE51F000E9@smtp.kernel.org>
+	 <20260723112813.GA3363113@google.com>
+	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+	 <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com>
+	 <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe>
+	 <20261207210156.3639516-6-aambrozewicz@nvidia.com>
+	 <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe>
+	 <20261208172701.523788-2-aambrozewicz@nvidia.com>
+	 <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
+	 <20261208203832.1813551-2-aambrozewicz@nvidia.com>
+	 <20261209115344.454496-2-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 21:07:28 +0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -106,52 +89,61 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
- <20261207-untrimmed-justice-525cc8fe8bed@spud> <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
- <20261208-endorse-bazooka-046a83f79a0b@spud>
-In-Reply-To: <20261208-endorse-bazooka-046a83f79a0b@spud>
-From: Michael Reeves <michael.reeves077@gmail.com>
-Date: Wed, 9 Dec 2026 23:50:14 +1100
-X-Gm-Features: Aa3M54qm0yJiOdqSzbxrd4o7rZZ5MSXn1k442XBuY6On01KjREOYhSP34dLKQ_0
-Message-ID: <CANpmGNtb9ycM3v+K2-ZYQCw04bB0VUrcSbJX0TnryypQ5ovAZw@mail.gmail.com>
-Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID transport
-To: Conor Dooley <conor@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
-Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-input@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Hi Conor, Krzysztof and Rob,
+Hi Adrian,
 
-On Wed, Dec 9, 2026 at 7:28=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
-e:
-> > Their current lineup pairs less performant SoCs with the "cheap"
-> > (non-STM) trackpad and more performant SoCs with the haptic (STM)
-> > trackpad for business reasons, but this is just a heuristic and not
-> > reliable enough, as a discussed by me with Krzysztof [1] and Yureka
-> > with Rob [2].
->
-> Yeah, I figured it was going to be something like that.
->
-> This patch seems fine, but I would like the country code default moved
-> in here I think.
+On Wed, 2026-12-09 at 12:53 +0100, Adrian Ambrozewicz wrote:
+> Hi Rong,
+>=20
+> Two points on your "leds: multicolor: Update brightness when reading
+> multi_intensity" before I send v2. Neither is new: brightness_show()
+> already calls led_update_brightness(), so both can happen today through
+> a brightness read; your patch adds a second way in. Both are from
+> reading the code, not reproduced.
 
-In v5 and all previous versions, it used to be in here. It was then
-moved because a "HID country code" could apply to any device, not just
-this.
+Thanks for pointing these out. My two cents:
 
-As I noted in my reply on Patch 1 [1], Rob and Krzysztof previously
-indicated to me that the country code may be better suited to a
-generic schema.  Could you please discuss amongst yourselves and let
-me know which is preferred for v7?
+>=20
+> 1. With a blocking setter and a getter (the G13 in hid-lg-g15), a read
+>    while a brightness write is queued stores the old level in
+>    led_cdev->brightness, and the next multi_intensity write applies it.
 
-[1] https://lore.kernel.org/asahi/20261207-b4-apple-mtp-keyboard-v6-0-5981a=
-5a9700d@gmail.com/T/#mb42ee4fc79beaa9aa176248407d4418929212402
+This is not an issue. Writing to multi_intensity always reapplies the
+latest led_cdev->brightness. It doesn't care where the latest value comes
+from. A led_update_brightness() beforehand (no matter through
+brightness_show() or multi_intensity_show()) does not violate the
+definition of "latest".
+
+OTOH many drivers have been overriding led_cdev->brightness on event to
+provide the latest value, due to their legacy design...
+
+>=20
+> 2. silicom-platform's getter writes subled_info[].brightness, which its
+>    setter uses as scratch. A read during a set can change what the
+>    setter writes,=C2=A0
+>=20
+
+My patch protects multi_intensity_show() with led_cdev->led_access,
+doesn't it? brightness_show() is also protected due to a patch of mine a
+few cycles ago.
+
+> including the final off in led_classdev_unregister().
+
+If you are concerning about this, you can also harden the LED core in a
+follow-up series after this one.
+
+>=20
+> I plan to keep your patch in v2 as is,=C2=A0
+>=20
+
+Please go on.
 
 Thanks,
-Michael
+Rong
+
+> unless you would rather change
+> it or leave it for later.
+>=20
+> Adrian

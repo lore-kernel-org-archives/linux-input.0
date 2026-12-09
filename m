@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858099;
-	b=fm8FjBzjTbbSgfxse46PVVRb7qGoLxOF6g7M/lPGYa323yEW+eTV6vRW/Kw6ktPQ3/r5
-	 OCb9qfsGHotjKaDgghAfv9rXCu4u521rY6n5OJQy6C7TVGgER8HT4xVUbeXiImduC74Rz
-	 4PK3OXTOKW8Kxc6IrLmpZUpiJotAyQLkxjgqOEsKfO8++nRCpbfAO3jMC188MkuE9B3Fa
-	 WQVYew/bFp802CFxXTFH+ju6FTBb/X6qLV3ujEDF/vJ95GUfiPKFu1zrVJpPpYfTvtSe/
-	 ycy/G63kmTNudOhPXclbpTc8Crl80H0W9IQd3tPkasd34CCG5FKiui4jiaEk6I0imqw==
+	t=1796858191;
+	b=h1Ti6tL88+dcD91xBiaX3OGKXFk4Fi1q/NBUssF6ZLeASVHmJGaEh946LPRwnWraz1cj
+	 stghzc2qLj3lawvl6mG3b3OJMAGrLQ9Zx1o8xXbnUKdIMfS8SjgcTUDEVyogqgU39OjCe
+	 NADNf1OV7dtVsjkl8eEEKa4f4n/guYhnmCf5q2VOkd+ppt3u/3j9Q0bb1SZs7YNZshsc1
+	 +4pSkqcIPLijfIS1/aNx9srq/d7NtjS5vppPxSML0zBzcG3Tqe6YpZ/ik5sh3yOlRbzCZ
+	 GdxKOzDdpLFMrLDK9dP4o07Kz/GYaiQ4pgIQRoE/o9o6ZhTy4UzDpkZIyazSCGoeyng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=B+5iLvAe/NbYrK6VmjZwXrFAlVdAHUhhnslhNYRqP5g=;
-	b=yZO6CK/6L781UxOeLIPqVO6jqwS9yLTpmdDTPUxgwECuLo3hfi6kTIwfd/hloZZThudp
-	 tDBuIxp83oxpYu6Lj+3+NVzd2mAa1VmA7i4UULuq4NKFToVrikKZL8eS8rtbnVw0ft31p
-	 0jE0cuu5krVYxSVp7kayN5D6KaZW11ifez3ndX4v9pd5QdSssABUfRqF0391AR9zA+qdG
-	 LPYN+3BEKTUgtH+YiFFsZ7s/pcUY+RtfkFw+jx3Aq5FoqgCT9jlg+63LNyVybgOs2W7m0
-	 lLnGS33FpwdAcgxjRkqOQRWDnArM3Dp3WZ9S0enXaa1SWkP7xlsCAXeXJrkBCDzhskg==
+	bh=LB48goObxcPO5SDz3ucVcvtfu/Roixg+Fk1TjCDWwao=;
+	b=kI1yOSMbxxhOSXSpxuCjfyOvpDmcBGlBWoKZpT5iPXsqVAEpipL4oL3qb+6B+oChtemv
+	 PK0weUBg1hLA9imZy0F8w8J5mWQzBupAwcSUu+crlsSmCsPuLUmuiw3X1F11oRwLBXD4V
+	 qaCtCs/5wb4CSDFlo9xJuIsHxwuRzPL3qYf5P0GvCAKDqYTg/hkp4jbnJ0UORaL8drta9
+	 dtA2CnUUiM63UKSfPqQHtDw5p1YLfiVOecpfM+1LBUSb+kCxu6KwDq42+hfwcBRBvCnBu
+	 J5leF3VO2Al2NxYkgs4rqpMbfeI0hq84QKti8DWFbtvYTXGNW9nzhunMYI669CLsAXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=AfGH34xy;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pzbEG6Uc;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA57606A323
-	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 23:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA57606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49CE3606A31A
+	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 23:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CE3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=AfGH34xy
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so2852553c88.1
-        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 15:14:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pzbEG6Uc
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386ab9ab619so2577103eec.1
+        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 15:16:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796858098; x=1797462898; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796858190; x=1797462990; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B+5iLvAe/NbYrK6VmjZwXrFAlVdAHUhhnslhNYRqP5g=;
-        b=AfGH34xym4vPmTnRV7Pix1eCVUm9eHSooAdBgjOcwUUeDimuOtKrST95wLyCbN4NXr
-         53By5/PkibYiLZdIbx94FICCP+q/2mj/7mIReCDuLlJCZ1Yy2nrdSbM7NFPS+qGMCIzI
-         dNeQihi/R45vcZdgT+S9yTV5qtMToUObtOO0Jl9gqo9r/g2fu99b5624EmshPQ4U1u0n
-         xp7100SV52IO0lkrOUl5NKoQUIvj96YB2vPqXuyU5J9hXd3BI+8l7+PnupBwEl9kKe5y
-         AZFCaRvBRM/6a+sevpcynmTjalY8J/XpcYj0ZANHHmyhMy5bjhe8+pihOBewQlIQy5EF
-         lBmg==
+        bh=LB48goObxcPO5SDz3ucVcvtfu/Roixg+Fk1TjCDWwao=;
+        b=pzbEG6UcXv4AVEJE0OSC8bRgULhuWsqbqKTrNQCnGIXE7wiLYzNa5+9muJC6tgRv/Q
+         S8HYbYlgk7RyaDK1FURie5r8FQrOPINqcvytdrYRE3w0YQQADXpWtEysi4mGwxxB2k9G
+         lmOizOFIsxTbKCdm/sz0tk6amfYJMwwZzPuawrIKF6P5xWXH8u73W8JNrGPQdmPib1nt
+         SShxYAf+CLu0urUWkKVjMduL027WeIvEG8wLcMB6/T+DqTUHfdDnw9kUGxaXdlJhP7BT
+         kUq5bKz/yuo4HoncdNf+pmJXRcOFEfd5EzHIP96R+G8kCT8mBzOh6b0BgefuWOpos8Gf
+         Makg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796858098; x=1797462898;
+        d=1e100.net; s=20260707; t=1796858190; x=1797462990;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=B+5iLvAe/NbYrK6VmjZwXrFAlVdAHUhhnslhNYRqP5g=;
-        b=bF+7GQjniL8Mlb025sGInblK2//SNaWK+GlqRpcuxm2AVUx5HZ7y2xS/BRjSRy7wWY
-         UVSfbEXndrgW4ioHKlkCzs6rrwTlC+60WQjAN/r5K8+0BMbCu8pOqoqXi72xpOdPAVF+
-         OWQbfX6wNd4vLpzijU5mhsuNgypWDvX8C2kqMcO4bbGRPeeDR3vjkxjck5fWuaNw2hl2
-         SKIuzJfuQuFZd8vSarOlVfzhjMCYWC1c3iwrETYrDjUOdwj61u3zbHhCa3okemd79RFy
-         tdRHz7n8BJjn7hqyo+AldqcxHUwm5+TjIW9p34cWptzwwpGPj1i0L0PznSVd2BT7FrHC
-         OMaw==
-X-Gm-Message-State: APuU4Z/KU7VNn494Ga92stvXeqgwvf4rWSjfCrvGOnf+eleXTuurZTaT
-	VNvAPBFfvJopT0H7fqccYNoraPiv6tuOlrDc/LkdbcC3DzU9AJmG67SCHEi4Qf2DgVo=
-X-Gm-Gg: AZFdTZdkhiUXB7s3EqoEGudGEKDjdnr9EwAkp5h2Axw1wj3jdUck3ffjO19pgHRpErQ
-	3D3ncDOeSJ9fuOgaDDFPiJ9qGleg/jdhV6bERcyE6fA6H0eFvRgYPsqQX2hN+xfw4HRkQi99lMo
-	Z08u291wZ9iVvyvaDapWRGq6IR4ibFZQLALb9nFLRzwl0zs5dHXtBKkanWYXMhB0AQQ5xj8MzsG
-	3frpEuXiygSHdcssqFmx+oaUZ5ROPBDo7R/WpNd1nm8Hn4h4Vbc4h/PjWR4Q+C3l+QC90Tha5qi
-	h3NFG+7I0EGdDPAhTnYC5Fg7q6moaoJ76ufWfzzqV3Jdi32f/os6jbSsTEr3f7xOGLhUko/IHWH
-	j18yB5Tmc5I/k7oLNwDIBZaiyQgVjEDPlQlg0IY6JaSUT0+2eA6jHkvkENazIRg0iUMa3G7C0ZU
-	BAINu7aYfgkgfj+DZUkt3K7CBbKcdjmnWBd1KHcMiGT/DZdCnaLcpKoJDLKW4BcxwJ3NeEHO0Ex
-	nIipxpCq0MyXMyxwRk+xyqF8U52UIpzO94SRE73F2HPLIOGz2tM7rrDx2SpauHgFasSrkpbaf+w
-	yck3ysKJc8LCMs4/UPVlBhgrssoz9wDO7CrO1xelfwA/RvW8HDFd7Dtg1vf7KD0Whf4t2ozHv7h
-	EA/usrcbGxZnI1XFuboDTVyzVmayPJmXNQ0EwiKLqZpO7f7I=
-X-Received: by 2002:a05:7022:1507:b0:1b2:60ab:1e9d with SMTP id a92af1059eb24-1b5fe89297bmr4047391c88.37.1796858097757;
-        Wed, 09 Dec 2026 15:14:57 -0800 (PST)
+        bh=LB48goObxcPO5SDz3ucVcvtfu/Roixg+Fk1TjCDWwao=;
+        b=ysGsRkgVIQCmRnNkdL+6rd2uvWv42FmzhZZeig5xeigJnR9zBEKlnnALyS1mITI6+l
+         AGnBww5JmkgpTLM+j7N1fBqXWev9DM5B77GKyZ5aAl/rvH/ZMnYIrW2vK3o3nhl6Octd
+         zzp3+HbX46iHcNsc6zVih40RABcEMA1uHnvpVPJN9Dgo8132elpC7EOOvtbDs6bYqGP8
+         236Ae4X9/dZznhYPg7W9ly3mmLIn0o/7usUKf77gEzg5DU5tPhiNy5r9byj/9YKFEIuC
+         BZHh4pmLdRDn4RkkRYzHVCtUkSEFiOjMz39FpbAq9ger6g8PSn89daPDpBY89mFGAJNZ
+         79CQ==
+X-Gm-Message-State: AB4q+uHyB4R1Xn19p8m+ZRcjW55V4rZz0EH9ST1zNdcHUiyyDHLGuKyy
+	Cr8TrnnwtOZS6H7IgksfXUXE0YljiepibLOfFtRtRjQqqGoO0d9XnVDuHXpYx4QAiDU=
+X-Gm-Gg: AZFdTZejSOl+TGf/QKCBnyjNvpUc5qXtbHjkMB1wizgN2rcdy+Dmh+ZYKGNKE9fmlks
+	R/UE4/kn9MI00rDJBsBC3g36fbuylYild52BqdsC7/0cvylqwg8tCzLepV29iZMUKtQixFCRANa
+	30xtYKGuYW1p9fufi17H5gy7OW1Dd0y/pcQRH6kWKszSMU7lef7ZECwd//XAOGfNr5J6i1vcC7S
+	HSPwTa7kU4F6xRtRu6ez3FhWcHxiwSsIniECkbNFyTwulyjb0f4kKb2VqCTHPYo0szPuea0gVFo
+	w03i67fy7MWKVptd56u7hunVYnzh+/CLAAJ6rAKOc7CFJRUvO6OtKGfGSbNwFODw+0IjaMATmav
+	nYXiine4N5IoqskWe6L1X8iB2kQVU6vMCW13lZsm/DEC+JGPLAoGvgoibc9NTKvDCz+MXIJKvpI
+	a4AV39MKV926rZiE/RgOFY3VYHciG7169OWd3+mJOPNPjCentuq3NxuUuoHjW39/tcHoxIt1YQt
+	roD5LNCQImwB2+qBYABlc9dQiKOe/dKjCNn6L8YnQ0CMQ5ze29HCdwFO50xpf1lWN7QvQkD7IBV
+	Gp+/zHQtFTArgNYvNGx0G61k3iER3q4dWJjFiNcS8LS2cR21MI6jk7YH2n9nqCdVBPca0ozTuX0
+	Db8y9qfWZ5lFZ70qlc2sN8n5CY1KY9ElAtwj2RZFjqIjf2wQ=
+X-Received: by 2002:a05:7300:d20f:b0:387:217d:98d with SMTP id 5a478bee46e88-389bc39e93fmr3479347eec.32.1796858190374;
+        Wed, 09 Dec 2026 15:16:30 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a16ccsm12895147c88.2.2026.12.09.15.14.57
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc42f3sm11114978eec.24.2026.12.09.15.16.29
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 15:14:57 -0800 (PST)
-Message-ID: <5159590d-585c-426b-b10b-d537b8a8d105@kernel.dk>
-Date: Wed, 9 Dec 2026 16:14:56 -0700
+        Wed, 09 Dec 2026 15:16:29 -0800 (PST)
+Message-ID: <e7ab3b2d-0091-46f4-8d31-6540d079dd8a@kernel.dk>
+Date: Wed, 9 Dec 2026 16:16:29 -0700
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -92,34 +92,41 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] HID: uhid: convert read and write to iter based
- ops
+Subject: Re: [PATCH v2 2/2] HID: hidraw: convert read to read_iter
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
 References: <20261209-nowait-hid-v2-0-6e2d6e83abfb@kernel.dk>
- <20261209-nowait-hid-v2-1-6e2d6e83abfb@kernel.dk>
- <sashiko-outbox-259406@kernel.org>
+ <20261209-nowait-hid-v2-2-6e2d6e83abfb@kernel.dk>
+ <sashiko-outbox-259396@kernel.org>
 Content-Language: en-US
 From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <sashiko-outbox-259406@kernel.org>
+In-Reply-To: <sashiko-outbox-259396@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26, sashiko-bot@kernel.org wrote:
+On 12/9/26 11:55 AM, sashiko-bot@kernel.org wrote:
 > [Severity: High]
-> Can returning -EAGAIN from uhid_lock() lose wakeups for
-> IORING_OP_READ_MULTISHOT?
+> Can iov_iter_single_seg_count() split an ITER_BVEC read across physical
+> page boundaries and truncate the HID report?
 
-Hmm yes. devlock is also held over device teardown, which can
-potentially wait for a while, so trylock is the best approach here. I'll
-change it so that the waitqueue is woken when devlock is dropped with
-events left to read, which will retry a read that got -EAGAIN.
+Yep same as the uhid one, same fix for this one.
 
-> [Severity: High]
-> Does uhid_per_segment() split ITER_BVEC and ITER_FOLIOQ buffers at physical
-> page or folio boundaries?
+> [Severity: Medium]
+> Can a zero-length read discard queued HID reports and loop until the
+> buffer is empty?
 
-I'll change it to handle everything else as one buffer.
+Sure, but it does that on the current kernel as well. I can add a prep
+patch for v3 that returns 0 for an empty read.
+
+> [Severity: Medium]
+> Does setting FMODE_NOWAIT unconditionally break RWF_NOWAIT write
+> semantics for io_uring?
+
+Yes, that's what the other posted io_uring patch is for:
+
+https://lore.kernel.org/r/20261207-nowait-io_uring-v1-1-b5c04815fcf0@kernel.dk
+
+and not really anything related to his particular conversion.
 
 -- 
 Jens Axboe

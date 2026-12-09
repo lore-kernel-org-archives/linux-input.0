@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858191;
-	b=h1Ti6tL88+dcD91xBiaX3OGKXFk4Fi1q/NBUssF6ZLeASVHmJGaEh946LPRwnWraz1cj
-	 stghzc2qLj3lawvl6mG3b3OJMAGrLQ9Zx1o8xXbnUKdIMfS8SjgcTUDEVyogqgU39OjCe
-	 NADNf1OV7dtVsjkl8eEEKa4f4n/guYhnmCf5q2VOkd+ppt3u/3j9Q0bb1SZs7YNZshsc1
-	 +4pSkqcIPLijfIS1/aNx9srq/d7NtjS5vppPxSML0zBzcG3Tqe6YpZ/ik5sh3yOlRbzCZ
-	 GdxKOzDdpLFMrLDK9dP4o07Kz/GYaiQ4pgIQRoE/o9o6ZhTy4UzDpkZIyazSCGoeyng==
+	t=1796858286;
+	b=g8Yc+RGhE+blIWdDUeKBbye8aJXb3sD4MjLF39UAK9daWcgoFJ5KhcST5aP1H8T7jT+l
+	 UNyvLeIQCiRUopmyvjsT/0PvcSoo7m3ysU1OWFTc24UlZF7SG57CcJCEjQLallJS9rgYX
+	 zWwPTlXsbSOTCPJO/SiZHA2jEEJbJtkZqZdeI6FJuoQ1Jp8BmgKBxZ/wv7IJrLDRnW5Tp
+	 xUnXftkwJ6J+sdLcjQ3gv/LzgWZUMfFl/DLaCQ3cLq/waVgIsDKhH9uGC57z5q902MjBC
+	 g3zoCEqFNHWojn+aB5yFGRcFsqwXyrqvVfqow3K6+Wawdxd/100xQDOV5eaze+046mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858286;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LB48goObxcPO5SDz3ucVcvtfu/Roixg+Fk1TjCDWwao=;
-	b=kI1yOSMbxxhOSXSpxuCjfyOvpDmcBGlBWoKZpT5iPXsqVAEpipL4oL3qb+6B+oChtemv
-	 PK0weUBg1hLA9imZy0F8w8J5mWQzBupAwcSUu+crlsSmCsPuLUmuiw3X1F11oRwLBXD4V
-	 qaCtCs/5wb4CSDFlo9xJuIsHxwuRzPL3qYf5P0GvCAKDqYTg/hkp4jbnJ0UORaL8drta9
-	 dtA2CnUUiM63UKSfPqQHtDw5p1YLfiVOecpfM+1LBUSb+kCxu6KwDq42+hfwcBRBvCnBu
-	 J5leF3VO2Al2NxYkgs4rqpMbfeI0hq84QKti8DWFbtvYTXGNW9nzhunMYI669CLsAXA==
+	bh=mFNRnorMWs3h+sixL3tGUaZU0lmL7oFZZSf8Zx8coSs=;
+	b=0TQFza7iAuCLlYcLgCGbGVf3jok6V01Mk3yr15x+AJnYjrJcqCqpLZWNBubhXYecd36q
+	 or159MHSr0wmGi68Y3oYLfMovfruoSuYqGpkf4YA/iCA6dYkR4FNZZWBUpI9goz3KwWoQ
+	 EJT5mKuS85yB7p7BpCoWUk7V9F24DsMUOMmhAUXvcr0iahgcohp0pjaTogRpbibTnfxXW
+	 G4CWgK4FrOt45Rmcm7UUJHJgNLNwZClHqC5iq2gGRktFthTyU8+lNH9q0WRO9SZRmVAap
+	 aiukCp4cTa67irMYoska/w1NwkhllixxMfWjikGlAVwvtxVblg97txAye3MlZKyCqHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pzbEG6Uc;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xW7DAZAs;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49CE3606A31A
-	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 23:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CE3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD40D606A323
+	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 23:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD40D606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=pzbEG6Uc
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386ab9ab619so2577103eec.1
-        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 15:16:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=xW7DAZAs
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5adf7eacdso105499c88.1
+        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 15:18:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796858190; x=1797462990; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796858285; x=1797463085; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LB48goObxcPO5SDz3ucVcvtfu/Roixg+Fk1TjCDWwao=;
-        b=pzbEG6UcXv4AVEJE0OSC8bRgULhuWsqbqKTrNQCnGIXE7wiLYzNa5+9muJC6tgRv/Q
-         S8HYbYlgk7RyaDK1FURie5r8FQrOPINqcvytdrYRE3w0YQQADXpWtEysi4mGwxxB2k9G
-         lmOizOFIsxTbKCdm/sz0tk6amfYJMwwZzPuawrIKF6P5xWXH8u73W8JNrGPQdmPib1nt
-         SShxYAf+CLu0urUWkKVjMduL027WeIvEG8wLcMB6/T+DqTUHfdDnw9kUGxaXdlJhP7BT
-         kUq5bKz/yuo4HoncdNf+pmJXRcOFEfd5EzHIP96R+G8kCT8mBzOh6b0BgefuWOpos8Gf
-         Makg==
+        bh=mFNRnorMWs3h+sixL3tGUaZU0lmL7oFZZSf8Zx8coSs=;
+        b=xW7DAZAs5BWzXG0W2nUIuUwUCSicX5nU1kIX1yIzBfboce5N71Qv2MoMZCiydydz1z
+         9mqqOt+eG7UXvmIRoqsEgyN9MetGjf18M8xdabiuvBuxlHsSU9D0+yNBKZCsp1WJOptR
+         D3Sp4gcxoDyKbyRjohNcBqo/s2Eo3jYLDumjTb3CtEzMT40QmjQ2xoMp5MPNqykVIpxm
+         JDYIrmLJfrH0sTSPU4zA5621aI3+r6TWyVYwwqqF/Pehx4BiUZyW9ZGRLder9dPqHMlI
+         Wk3LfdA9vltIyYtcOeybWGTfjuG9zl3yNsK30jZGLmMgeK0bIBg28OUlG6VehwVIBKJR
+         oxcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796858190; x=1797462990;
+        d=1e100.net; s=20260707; t=1796858285; x=1797463085;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LB48goObxcPO5SDz3ucVcvtfu/Roixg+Fk1TjCDWwao=;
-        b=ysGsRkgVIQCmRnNkdL+6rd2uvWv42FmzhZZeig5xeigJnR9zBEKlnnALyS1mITI6+l
-         AGnBww5JmkgpTLM+j7N1fBqXWev9DM5B77GKyZ5aAl/rvH/ZMnYIrW2vK3o3nhl6Octd
-         zzp3+HbX46iHcNsc6zVih40RABcEMA1uHnvpVPJN9Dgo8132elpC7EOOvtbDs6bYqGP8
-         236Ae4X9/dZznhYPg7W9ly3mmLIn0o/7usUKf77gEzg5DU5tPhiNy5r9byj/9YKFEIuC
-         BZHh4pmLdRDn4RkkRYzHVCtUkSEFiOjMz39FpbAq9ger6g8PSn89daPDpBY89mFGAJNZ
-         79CQ==
-X-Gm-Message-State: AB4q+uHyB4R1Xn19p8m+ZRcjW55V4rZz0EH9ST1zNdcHUiyyDHLGuKyy
-	Cr8TrnnwtOZS6H7IgksfXUXE0YljiepibLOfFtRtRjQqqGoO0d9XnVDuHXpYx4QAiDU=
-X-Gm-Gg: AZFdTZejSOl+TGf/QKCBnyjNvpUc5qXtbHjkMB1wizgN2rcdy+Dmh+ZYKGNKE9fmlks
-	R/UE4/kn9MI00rDJBsBC3g36fbuylYild52BqdsC7/0cvylqwg8tCzLepV29iZMUKtQixFCRANa
-	30xtYKGuYW1p9fufi17H5gy7OW1Dd0y/pcQRH6kWKszSMU7lef7ZECwd//XAOGfNr5J6i1vcC7S
-	HSPwTa7kU4F6xRtRu6ez3FhWcHxiwSsIniECkbNFyTwulyjb0f4kKb2VqCTHPYo0szPuea0gVFo
-	w03i67fy7MWKVptd56u7hunVYnzh+/CLAAJ6rAKOc7CFJRUvO6OtKGfGSbNwFODw+0IjaMATmav
-	nYXiine4N5IoqskWe6L1X8iB2kQVU6vMCW13lZsm/DEC+JGPLAoGvgoibc9NTKvDCz+MXIJKvpI
-	a4AV39MKV926rZiE/RgOFY3VYHciG7169OWd3+mJOPNPjCentuq3NxuUuoHjW39/tcHoxIt1YQt
-	roD5LNCQImwB2+qBYABlc9dQiKOe/dKjCNn6L8YnQ0CMQ5ze29HCdwFO50xpf1lWN7QvQkD7IBV
-	Gp+/zHQtFTArgNYvNGx0G61k3iER3q4dWJjFiNcS8LS2cR21MI6jk7YH2n9nqCdVBPca0ozTuX0
-	Db8y9qfWZ5lFZ70qlc2sN8n5CY1KY9ElAtwj2RZFjqIjf2wQ=
-X-Received: by 2002:a05:7300:d20f:b0:387:217d:98d with SMTP id 5a478bee46e88-389bc39e93fmr3479347eec.32.1796858190374;
-        Wed, 09 Dec 2026 15:16:30 -0800 (PST)
+        bh=mFNRnorMWs3h+sixL3tGUaZU0lmL7oFZZSf8Zx8coSs=;
+        b=EU9Lg96t1dzHLGHjLZKSwuhqHXeR66cOtKZm5JJoLf0fLrKjSWhQIxcqG+j5kxUyi1
+         u9fxRxhiYJ+2epsLmw7v86BPTaJ+YjvybdJ+f2TH9JEUOPVX93fKMVlGSt3eMVQMrQUw
+         8DtX7uzfqpNOlK/8Gd+3ftA1qd5SFslEN4D45TnmZsEKo7zF6gVvUCO7gXxSLj3ooVbS
+         6BX8GufcAsBe7BZi8VXpN0K7mCMjHdxZcyGJR4MlsQh8g9RQD0UOFgDQZnkD0AsViwt5
+         R1ZlBHt9Q1TM4IuYbY2/QfTyqkPTevoRK8KFK7vqsoFriW81p9RCz9hDojs8/JtAhDJ8
+         AocQ==
+X-Gm-Message-State: APuU4Z8vPBSrehL+2JXwXpv8wEnRUMLx+3HBSdVngu5fugRmIeiXlfaQ
+	djQd8QfpAwvCKTd5M0o5HdFx3wfSlOZ+jvTmf+RP4XoraDxqTVkPdSRR6RD4jxWfVno=
+X-Gm-Gg: AZFdTZdHgqucvZJdEpmO38e8MKDnTvo0ccRpGLAVKdDr/BQmJvIJKXsB9FFwrOKmpW1
+	/zve6AerhxHl8QWRHO8uTRq92wSIbSfd5bOGIJBPp26gn/OMMo3uV/BjEuRW+iO2oEL6CduGua7
+	xzGnKdltby5P2F4kuF8LWHjyNC5SrUttaWBhxBvyn4un46ehNc7Rg+wTNQJjY45ntOehl0VLQFy
+	ICi4DR+eQM8XdtXP8zAU5lsG+88HnAhgvMAxm1LB7BPT2K+wyXv6Ty25az63DroyTnBE+gvQHao
+	LJUmatcScYV4fXpaupGLqHBIfQn3qxHTfbG9z24yr+PWEzFjHULWdNhKkdXeilrbPpP1tpF8sV3
+	qkIoUwxjetA0F1rGj3Uu4/t2GMEbF1lTPZnnGwfJwTUZHKGwZrJLj+1r1fP/paKBUuRA4yDAdfJ
+	bcOZyAQ60ixMsT/bWh4iIHcxhveUFU2COic0WeornNB+qFwJ75WzdiZ2IBIfNZ6ODyjV8drw0lf
+	pPcoDeoLy7g37uWnKrkj2NNcNesLJ2OuBVgQUzE4iDCZMSY9zA/sGzCAfBX4KQyYNaUKZ6it/QR
+	m9RmfHBMQw6bOPmSC13+RGf56lEVMKfiEvvoGRTjUDJKZtWvHYfVxx0q6DS+DfExDfqTp0hsFbL
+	SH1MewtOo4nbaSh8wyQWwd/s3+2Q+V/qBbjK/vAMEqau8G2U=
+X-Received: by 2002:a05:7023:e61:20b0:166:b307:5855 with SMTP id a92af1059eb24-1b5fe64fcfamr3715983c88.0.1796858284813;
+        Wed, 09 Dec 2026 15:18:04 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc42f3sm11114978eec.24.2026.12.09.15.16.29
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe5a16ccsm12916344c88.2.2026.12.09.15.18.04
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 15:16:29 -0800 (PST)
-Message-ID: <e7ab3b2d-0091-46f4-8d31-6540d079dd8a@kernel.dk>
-Date: Wed, 9 Dec 2026 16:16:29 -0700
+        Wed, 09 Dec 2026 15:18:04 -0800 (PST)
+Message-ID: <97b5c18a-adc4-4e50-84ae-7766a9cb736e@kernel.dk>
+Date: Wed, 9 Dec 2026 16:18:03 -0700
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -92,41 +92,34 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] HID: hidraw: convert read to read_iter
+Subject: Re: [PATCH v2 1/2] Input: evdev - convert read and write to iter
+ based ops
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-References: <20261209-nowait-hid-v2-0-6e2d6e83abfb@kernel.dk>
- <20261209-nowait-hid-v2-2-6e2d6e83abfb@kernel.dk>
- <sashiko-outbox-259396@kernel.org>
+References: <20261209-nowait-input-v2-0-a255fbfe60e1@kernel.dk>
+ <20261209-nowait-input-v2-1-a255fbfe60e1@kernel.dk>
+ <sashiko-outbox-259415@kernel.org>
 Content-Language: en-US
 From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <sashiko-outbox-259396@kernel.org>
+In-Reply-To: <sashiko-outbox-259415@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 11:55 AM, sashiko-bot@kernel.org wrote:
+On 12/9/26 12:01 PM, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can this return -EAGAIN for a zero-length IOCB_NOWAIT read on a blocking
+> evdev fd when no events are queued?
+
+Yep, fixed in the next version. An empty read will then never wait, so
+IOCB_NOWAIT doesn't change what it returns.
+
 > [Severity: High]
-> Can iov_iter_single_seg_count() split an ITER_BVEC read across physical
-> page boundaries and truncate the HID report?
+> As reported by Dmitry Torokhov on v1 [1], can in_compat_syscall() select
+> the wrong event layout when io_uring runs evdev_read() or evdev_write()
+> asynchronously?
 
-Yep same as the uhid one, same fix for this one.
-
-> [Severity: Medium]
-> Can a zero-length read discard queued HID reports and loop until the
-> buffer is empty?
-
-Sure, but it does that on the current kernel as well. I can add a prep
-patch for v3 that returns 0 for an empty read.
-
-> [Severity: Medium]
-> Does setting FMODE_NOWAIT unconditionally break RWF_NOWAIT write
-> semantics for io_uring?
-
-Yes, that's what the other posted io_uring patch is for:
-
-https://lore.kernel.org/r/20261207-nowait-io_uring-v1-1-b5c04815fcf0@kernel.dk
-
-and not really anything related to his particular conversion.
+Won't rehash what I already wrote on this topic yesterday with Dmitry,
+would help if you kept up with the context...
 
 -- 
 Jens Axboe

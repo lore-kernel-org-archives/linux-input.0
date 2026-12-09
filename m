@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.112.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842886;
-	b=eyF/FNdfagDnVPu6qtzLuvU38wVzMRELyYuNdDcabxYOk8qv/FQAomcX3JusFdHgNCF5
-	 Y36lbYTwTUvVHNsAZJnXs0iVfiy46OKwugT00lZ0BnxaPJ8OHCS5dy3OHg5wwnfuGslLp
-	 oT9aD0P5az2k7KFMzM68EpEMyq7Jg0S/Gi8dGNg806FYYY0aXgD/PlIrGy9+/5EEeeQ6Y
-	 LawCIi+C1jU8LsH6enmBnXn45wDWWyEhHc5qbyIBVatyCQ9IaUbeE931+3Of7XAeBq7u5
-	 FeJPMQ5gx8y2Kv/rPbR12iw81Yn9ZERYeR2G+92uyBrFFmwkTTDa/XUDwHJaTayiOYQ==
+	t=1796850799;
+	b=BuurcW5ptF9lKpZib++F/q8Gf5ZzY/6qLDZfhsYvQu2MnnNII74DOUqgvIhoMW4k7SX5
+	 4uWrIkBMtq9Em4CFpVIOGnmSUF7PCrSDy63IqYTXfLpFQS5c18c707GbW3EMLw+03SxU2
+	 Tq0BAtbuvc2vISMEYmI3knaBqk07bOirtBA7ts1ZhMBZV7C13JIbt7IV+Lc2oxIPXCf2M
+	 fb04xaq64SkeY4iT7/YRY4bAGYdg7oAlQ9uBlpRVYhLnDVc/XJ2Q8QW9da3DAq9zYPsKk
+	 3/dCOTiMDrQdRP153LSWHM1UkW1cwuvio31NrHTDE1wt1ks6mbaZw6VEfVC3TL+Akbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842886;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tKZtilwzP8wAK8b+9GhoDHh6ZmpZ1a4+HTWfkpu63Do=;
-	b=wIvxQcs9kzYkZyxir4gqCCFW7G36N2rHsykhjyQhthAGpS8rR2wCnoJjeMJ1q1e+5VC4
-	 nEej40RSNBeuUoixxm1/RLC+hRUlC8dBkAmPk2deKf+U/GfXUX+PKqvZ/RHHFm9l7uVlh
-	 tLpuATDRYuzE5VFGHFE8fvFW6DVD4/WFK0VsOFk3CvONTQSzn/imQqEeZpeeHhbvR5mpF
-	 ysKBgS/fdErLaejHyckmMpyV1TZjiKPdJszwWfh/5YnecGuyhgQbSNhAqZSrvNlhX2Axd
-	 8hlViAPrp+gBBN1lMP+n+uhMweM26aT491NUm4Q0N1Ea9X2x/vu7mzTmYz+nKLJnfFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850799;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=8INIRf6nhrEUuTK0Y/dFUYItmJuU3H6OvwfXSi9XCqY=;
+	b=5rRWs1i2P9/fhnKT6plrVf1OT2+pfExU2nXbn1RZevNkvO5RxcxbDeOMlE0hdN6jOHH0
+	 U+t/PXHqKnAaN5K1zn6ThgYVnLI21P66wCG75OgmcEbo9vxSqedQkf4ZBM5i80XX4Ea4R
+	 g66Uega3OaPA/Myqnjx+WxCruGxUAvS9heHvpHfT7tehTHkNM43AiH60CvXleEPco8mtn
+	 oD4IPNXhNu6bRyGbZDrfb/cixzm8z6GCaeadF7/EWu0qcl3BpS+pBCbsqboI68jC2HxGE
+	 GUj8xc1ZSPQR7EkMfoywPeA+HVsKULChzq/rFqKpVVEIKXMo3gn5UY/1ZaINmTNRmcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSUInwGn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=naghdbishi.com;
+	spf=pass smtp.mailfrom=naghdbishi.com;
+	dkim=pass header.d=naghdbishi.com header.i=@naghdbishi.com header.a=rsa-sha256 header.s=mail header.b=PlRVxJqa;
+	arc=none smtp.remote-ip=116.203.112.117
+Received: from box.abkenar.net (box.abkenar.net [116.203.112.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BD3606A695
-	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 19:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE860606A323;
+	Wed,  9 Dec 2026 21:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE860606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=naghdbishi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naghdbishi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSUInwGn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE0421F00936;
-	Wed,  9 Dec 2026 19:01:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842886;
-	bh=tKZtilwzP8wAK8b+9GhoDHh6ZmpZ1a4+HTWfkpu63Do=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PSUInwGnSvtd20yyymw7q/w6wMI2cgZmTQfF7wQitkEbrsG0wZU89fsbjFsdkBJKu
-	 sTA7b+L+x4elqcUpzcWhKJ4a4HD6h6VgbcARF0ya0qpwfaCx/MopfodEXUiEsqnU5f
-	 ONAG/623I24P+HlhD5PNNsK7Gz214ngoGuUSEQ0DoAzTCD3QOKmC2xrJvhkrxs3rGl
-	 1VdMTybXtxlW6h7ERPmvJsu5+5yJ0Z1En4Y/KHxdmXdJJUsMsA7nK3SsYoPD6SMJfx
-	 x5EgRRQWzNueCIO27X64GislRzl8W7mjZ6YjTu1wCYOQEsCkUqpPYxl7xpHW/TDcDy
-	 G79p9k7v13YEw==
-Message-ID: <sashiko-outbox-259415@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] Input: evdev - convert read and write to iter
- based ops
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Axboe" <axboe@kernel.dk>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261209-nowait-input-v2-1-a255fbfe60e1@kernel.dk>
-References: <20261209-nowait-input-v2-0-a255fbfe60e1@kernel.dk>
- <20261209-nowait-input-v2-1-a255fbfe60e1@kernel.dk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=naghdbishi.com header.i=@naghdbishi.com header.a=rsa-sha256 header.s=mail header.b=PlRVxJqa
+Received: from authenticated-user (box.abkenar.net [116.203.112.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	(No client certificate requested)
+	by box.abkenar.net (Postfix) with ESMTPSA id 3C4AC3F52F;
+	Wed,  9 Dec 2026 22:13:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=naghdbishi.com;
+	s=mail; t=1796850790;
+	bh=DCt0k11vZsfgptM/clW2vgu3CzWBBhFvUaWn1DgZQNU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=PlRVxJqa6fPQkxvW0/3BCq9NRSeLrClQsXrefEm0GMlNwsKbZjG6vIvvgTQ96l6Zd
+	 OC2vJrt4eCaIeT8frNZtNfxgk55pcSLZnJ0rpFUi4UMDjwgZqlfRlmhC0smhSwK5Hw
+	 yXRuBVJvA1oTCRB6fjwdXYr5zG4ixbwb4g855aT+uJW28zuPWL9vfrAOFA9wpP4zzS
+	 MPydvUGcO5ASPUx+wHCVaJjy8K42ev8jQMO6OC+3R1fBDn0h74YdelQYKz69Yk+Rq6
+	 LwpBai821C3+ePiTH+kWxMwfRmFYj08PR4VO6jW46nSgguLP40F9Cqpd79MvYW7pQg
+	 EZ4N5n/Z44ktA==
+From: Hossein Naghdbishi <hossein@naghdbishi.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Maxime Ripard <mripard@kernel.org>,
+	Alistair Francis <alistair@alistair23.me>,
+	=?UTF-8?q?Myl=C3=A8ne=20Josserand?= <mylene.josserand@bootlin.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hossein Naghdbishi <hossein@naghdbishi.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] Input: cyttsp5 - enable regulators before registering cleanup
+Date: Wed,  9 Dec 2026 22:12:50 +0100
+Message-ID: <20261209211251.22607-1-hossein@naghdbishi.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,130 +69,59 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:01:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] input: evdev iter helpers break 32-bit compat ABI in async
-  io_uring
-- [Medium] Input: evdev: evdev_read() returns -EAGAIN for zero-length
-  IOCB_NOWAIT reads
---
+cyttsp5_probe() registers cyttsp5_cleanup() with devm_add_action_or_reset()
+before calling regulator_bulk_enable(). This causes unbalanced regulator
+disables on two error paths:
 
-commit c4b2f890ea1daeb6f0fb7ff445ba277c007a3d54
-Author: Jens Axboe <axboe@kernel.dk>
+1. If devm_add_action_or_reset() fails (e.g. -ENOMEM), the _or_reset
+   helper invokes cyttsp5_cleanup() immediately even though the supplies
+   were never enabled.
+2. If regulator_bulk_enable() fails, the regulator core unwinds any
+   partially enabled supplies before returning an error, and devres
+   teardown then invokes cyttsp5_cleanup() a second time.
 
-Input: evdev - convert read and write to iter based ops
+Enable the regulators before registering the disable action so that
+devm_add_action_or_reset() only runs cleanup when enables are held, and
+failed enables return without triggering an extra disable.
 
-This commit adds input_event_from_iter() and input_event_to_iter(),
-converts evdev from ->read/->write to ->read_iter/->write_iter with
-IOCB_NOWAIT handling, and sets FMODE_NOWAIT on open.
+Compile-tested for arm64 (W=1); error paths verified by code inspection.
+This issue was initially spotted and the commit message drafted with AI
+assistance; the fix, kernel call paths, and build were verified manually.
 
-> diff --git a/drivers/input/evdev.c b/drivers/input/evdev.c
-> index 8bfaaa45e0b95..20bf3db030688 100644
-> --- a/drivers/input/evdev.c
-> +++ b/drivers/input/evdev.c
+Fixes: 5b0c03e24a06 ("Input: Add driver for Cypress Generation 5 touchscreen")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hossein Naghdbishi <hossein@naghdbishi.com>
+---
+ drivers/input/touchscreen/cyttsp5.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-[ ... ]
+diff --git a/drivers/input/touchscreen/cyttsp5.c b/drivers/input/touchscreen/cyttsp5.c
+index 82209bfdf82..4fd94a3a8d7 100644
+--- a/drivers/input/touchscreen/cyttsp5.c
++++ b/drivers/input/touchscreen/cyttsp5.c
+@@ -847,14 +847,14 @@ static int cyttsp5_probe(struct device *dev, struct regmap *regmap, int irq,
+ 	if (error)
+ 		return dev_err_probe(ts->dev, error, "Failed to get regulators\n");
+ 
+-	error = devm_add_action_or_reset(dev, cyttsp5_cleanup, ts);
+-	if (error)
+-		return error;
+-
+ 	error = regulator_bulk_enable(ARRAY_SIZE(ts->supplies), ts->supplies);
+ 	if (error)
+ 		return dev_err_probe(ts->dev, error, "Failed to enable regulators\n");
+ 
++	error = devm_add_action_or_reset(dev, cyttsp5_cleanup, ts);
++	if (error)
++		return error;
++
+ 	ts->input = devm_input_allocate_device(dev);
+ 	if (!ts->input) {
+ 		dev_err(dev, "Error, failed to allocate input device\n");
 
-> @@ -558,11 +566,14 @@ static int evdev_fetch_next_event(struct evdev_clie=
-nt *client,
->  	return have_event;
->  }
-> =20
-> -static ssize_t evdev_read(struct file *file, char __user *buffer,
-> -			  size_t count, loff_t *ppos)
-> +static ssize_t evdev_read(struct kiocb *iocb, struct iov_iter *to)
->  {
-> +	struct file *file =3D iocb->ki_filp;
->  	struct evdev_client *client =3D file->private_data;
->  	struct evdev *evdev =3D client->evdev;
-> +	bool nonblock =3D file->f_flags & O_NONBLOCK ||
-> +			iocb->ki_flags & IOCB_NOWAIT;
-> +	size_t count =3D iov_iter_count(to);
->  	struct input_event event;
->  	size_t read =3D 0;
->  	int error;
-> @@ -574,8 +585,7 @@ static ssize_t evdev_read(struct file *file, char __u=
-ser *buffer,
->  		if (!evdev->exist || client->revoked)
->  			return -ENODEV;
-> =20
-> -		if (client->packet_head =3D=3D client->tail &&
-> -		    (file->f_flags & O_NONBLOCK))
-> +		if (client->packet_head =3D=3D client->tail && nonblock)
->  			return -EAGAIN;
-> =20
->  		/*
+base-commit: 0d4a5266e498ac7c25511cb1fa40d5f3c0a600bc
+-- 
+2.53.0
 
-[Severity: Medium]
-Can this return -EAGAIN for a zero-length IOCB_NOWAIT read on a blocking
-evdev fd when no events are queued?
-
-For a blocking fd, read with count =3D=3D 0 skips the O_NONBLOCK check and
-exits at if (count =3D=3D 0) break to return 0 without waiting.  Combining
-IOCB_NOWAIT into nonblock makes that early check return -EAGAIN instead.
-
-Because FMODE_NOWAIT causes io_uring to try __io_read() with IOCB_NOWAIT,
-an IORING_OP_READ of length 0 on an empty queue fails with -EAGAIN when
-RWF_NOWAIT is set, or arms evdev_poll() and waits for an input event
-before returning 0 when RWF_NOWAIT is clear.
-
-Only O_NONBLOCK should return -EAGAIN before the count =3D=3D 0 check, while
-IOCB_NOWAIT should return -EAGAIN only when evdev_read() would wait.
-
-[ ... ]
-
-> diff --git a/drivers/input/input-compat.c b/drivers/input/input-compat.c
-> index 8860a07302942..2aefa47d5e935 100644
-> --- a/drivers/input/input-compat.c
-> +++ b/drivers/input/input-compat.c
-
-[ ... ]
-
-> @@ -60,6 +61,56 @@ int input_event_to_user(char __user *buffer,
->  	return 0;
->  }
-> =20
-> +int input_event_from_iter(struct iov_iter *from, struct input_event *eve=
-nt)
-> +{
-> +	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
-> +		struct input_event_compat compat_event;
-
-[ ... ]
-
-> +int input_event_to_iter(struct iov_iter *to, const struct input_event *e=
-vent)
-> +{
-> +	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
-> +		struct input_event_compat compat_event;
-
-[Severity: High]
-As reported by Dmitry Torokhov on v1 [1], can in_compat_syscall() select
-the wrong event layout when io_uring runs evdev_read() or evdev_write()
-asynchronously?
-
-On architectures with CONFIG_COMPAT and !COMPAT_USE_64BIT_TIME (such as
-x86_64 IA32), in_compat_syscall() checks TS_COMPAT, which is cleared in
-arch_exit_to_user_mode_prepare() before returning to user mode.
-
-When a 32-bit process submits IORING_OP_READ on a blocking evdev fd and
-the inline IOCB_NOWAIT attempt returns -EAGAIN, io_uring arms evdev_poll()
-and later retries via interrupt-exit task_work (io_poll_task_func() ->
-io_read() -> evdev_read()) with TS_COMPAT cleared.
-
-input_event_size() and input_event_to_iter() then treat the request as
-native 64-bit, so a 16-byte compat buffer fails with -EINVAL while a
-larger buffer silently receives 24-byte struct input_event records.  The
-same mismatch corrupts events on async evdev_write() retries.
-
-io_uring records compat state in IO_RING_F_COMPAT at io_uring_create(),
-so preserving that compat flag across read_iter/write_iter would avoid
-relying on in_compat_syscall().
-
-[1] https://lore.kernel.org/r/489adbe40aec601c50072a927bb419d3@gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-inp=
-ut-v2-0-a255fbfe60e1@kernel.dk?part=3D1

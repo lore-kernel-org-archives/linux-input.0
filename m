@@ -1,65 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.112.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854032;
-	b=sqXpka867ib61dF59Avbs1Ua9nWEX33sLopNN9KqLJJNSb0QIMT0uWKL7VG8Ylz7m60W
-	 nw8HYidbFf195mOUe+IVgH2OWOs5667UETu8PdZgaadpn71Ibt4ynLWvF0SAex/6AGwWA
-	 4LB7+spnuFvKVvmRQYwtjg1OQkOxP+cVwsqsRLmDlYnqEww34EzNbIv5Zj0gpdtZ8/OV2
-	 f8BCXd9yF3dx/F+XtigeEi+21gxdiLpuWD6AMMbjbndc2fMOfYRW8Tjs5/158GWJB6eCf
-	 MneVN3CXrg9XYly4ZMLM1wXWCaD8SvwjeVFeYw/vqZWKBCfI7nmlZlASXJP9hjJmHhg==
+	t=1796857360;
+	b=qv/lM4JtddiJmyjKzeOLiX/gLHtuiA6X4p5QAC1BkKreQDQcDqleAZLTl3CMbCwHw1zG
+	 WS1RiFgZQoLHFoUM1dc6kYmBqzutLFphmv1EyhKO5uNMKy928e2r9NpnML2dG0YvU71y0
+	 bXyZKh+HDAJZkr8Gag0Q0oSKIB8OyIDJ+072uX7c6HS1SPkZUQnwNwknGXyUtPv4AsJkh
+	 VTXrCt6dSBv7zwvre/a0ibqydDASa4H30FuY/qoL07rQnpjgXF2sWpADK46+vWW+VxAhV
+	 Z+MtyIwk2ACVtRQh9FSBHT7nK993YE6qVpD0ETdhDBz4w+ODP+ugnyV+qbbyEA7sK8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854032;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=qYKkt1eRVcCgDLShEO9XWeDUYos4HEwu2B79uvJsPTA=;
-	b=o6EWiRk8hjRB8yqQUC6BVYBhSYTouqhVyy+Eq1GGyEFPBVtjd51FtgcuyyPg0/fM/Fox
-	 femSax4IR5ncLU1sEoNBmEYSdc9MfP8hoj7ZYlhcDZRmijwYu5Ol0ZMnmrZ8XY8dNzrPG
-	 epUydDP895pZHhK9W6BHMzUytKaO/QLpby03tVo6/8c15o9aW9bCMXuXijS8YFFs8u9eE
-	 nG2NKAjl5zTuGjSe4YvqMxGmKRyfH3TMvQYXxpS3RI6pZrx2Bj8sLqrEGYUXP69lYQaqi
-	 /4bZo/jVyngK2FbeuHyazWIE2ocsl6J0E7BQZENsB+l0/J3eV8FNdbqQUSjhqL+2BSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857360;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=a0qr9oKk9BhVHP/KzDAicVrDo2hk0IETehmO40aX1tU=;
+	b=k8WsehF0qQQSZEy/lw6FRh8pWyYjdzM38xxmOjCjbUa+JGWP4M/95/XZKrZhEVYydEDi
+	 QmnVFs2SWcxZlFC2djV1yzs+ZPeCTPGwoPoo7hKkl3Aq17AfJiPhxYjlIE8mqE/PPwQCt
+	 cjaYKxQPTtrRmRcEdPc51Ye4GfOhJCo1+84hwsNGe+/YVSOJ9z2aenS5rWQGzUwsH8P1T
+	 ggwUi/Wg0ACSOpfE1fF4lH3sJWBUh7MCX+oGFvJacX2Hb/uHbt3Sl93NsCxuHvUxCnRyy
+	 rv5oNZ1+URriou0kAkHMauja12V4Oj21smjqqqwI2x/538y4/tCX2uSib2pqRqMXNvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=naghdbishi.com;
-	spf=pass smtp.mailfrom=naghdbishi.com;
-	dkim=pass header.d=naghdbishi.com header.i=@naghdbishi.com header.a=rsa-sha256 header.s=mail header.b=N9sGtYXD;
-	arc=none smtp.remote-ip=116.203.112.117
-Received: from box.abkenar.net (box.abkenar.net [116.203.112.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RpmfvMBG;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6072606A329;
-	Wed,  9 Dec 2026 22:07:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6072606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=naghdbishi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naghdbishi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BAA606A31A;
+	Wed,  9 Dec 2026 23:02:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48BAA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=naghdbishi.com header.i=@naghdbishi.com header.a=rsa-sha256 header.s=mail header.b=N9sGtYXD
-Received: from authenticated-user (box.abkenar.net [116.203.112.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
-	(No client certificate requested)
-	by box.abkenar.net (Postfix) with ESMTPSA id 5F10A3F949;
-	Wed,  9 Dec 2026 23:07:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=naghdbishi.com;
-	s=mail; t=1796854029;
-	bh=yo0kRDu5NXm71v3M319YnYk3+0Xy+bICsuTCLk1KDLw=;
-	h=From:To:Cc:Subject:Date:From;
-	b=N9sGtYXDJ/e/wbfwpWBZQuw1NgLTcb8fGNoWQ4rhjFTK34qHBXuY3Tbowuv/+Sv2v
-	 yOOaQLgYBJ0faYVsASDMl4uKdftv0bpyljsV8ZX4HtxywB4B9rwuoCoQayouwlEQG8
-	 EUsDUd44N9Xp4LuL7pWU+xzuoIsaAU3lifyE6oqGonHKKOA0QzZsKLbCWtyLcDA8Nj
-	 aC3DoiJt1BjXonZ+bPmsKsY7RX/A8QhdhPlLYCMZHxnIfFU6WGvsCJLM32zjp0Y9Nr
-	 HlLtQAC0R0G2xB6hLd1yk0nCyOqKm6Kw5z0HvncX9KQX/5px+QFaLp5siefw4V7bO8
-	 6H6XQ93PKiwIw==
-From: Hossein Naghdbishi <hossein@naghdbishi.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Alistair Francis <alistair@alistair23.me>,
-	=?UTF-8?q?Myl=C3=A8ne=20Josserand?= <mylene.josserand@bootlin.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hossein Naghdbishi <hossein@naghdbishi.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] Input: cyttsp5 - use devm_regulator_bulk_get_enable()
-Date: Wed,  9 Dec 2026 23:06:05 +0100
-Message-ID: <20261209220605.24283-1-hossein@naghdbishi.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RpmfvMBG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796857359; x=1828393359;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=a0qr9oKk9BhVHP/KzDAicVrDo2hk0IETehmO40aX1tU=;
+  b=RpmfvMBG9jVilbWLR6n9KIuUnSJlbX4ELOrfeKzbTTkovQW0lAJTCqyB
+   eDrk40s656kjfYAopajI/M23kWpjNN26dgZlyfOo9cN9oNMDY4XwTRvv+
+   WMqTs2iQGuL4iMQKtN8rvwqv6WCOgzqX2x3Uo2IWl+z2UkyL5bYXkyjZ9
+   KrSTnfZNP6EJeAbgksrZOFe5UTC89qrsT3ePrqjRITlArXFvWMJJpr1Gl
+   R6m62RvLIfBMrB+2Bx3ZcL3qdGnDSBo/PQXHn6IB0aDLOy3CWRfrzNR+b
+   yIHTW5uIJarxFVfZvD05lQkuRamWQ+lApc46EgpDoT11yowA31mo4fP62
+   Q==;
+X-CSE-ConnectionGUID: ytQV6JscQ6eIqJS0l2r2Ug==
+X-CSE-MsgGUID: TSja6UxNS1S8/QAKE5e7Qw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5786253"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5786253"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:02:38 -0800
+X-CSE-ConnectionGUID: TyJF3fXKQViSp1WMOyzFDQ==
+X-CSE-MsgGUID: 8+iHou04T0KKB53s/+q+tg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15544459"
+Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.13]) ([10.124.221.13])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 15:02:38 -0800
+Message-ID: <f29a44def3bce1cbb711d6c0bebbd9d57f926e32.camel@linux.intel.com>
+Subject: Re: [PATCH 1/5] HID: hid-sensor-hub: Fix pending buffer race and
+ unaligned access
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: LeVraiArdox <ardox@axos-project.com>, Jiri Kosina <jikos@kernel.org>, 
+ Benjamin Tissoires
+	 <bentiss@kernel.org>, Jonathan Cameron <jic23@kernel.org>
+Cc: linux-input@vger.kernel.org, linux-iio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 15:02:36 -0800
+In-Reply-To: <20261209185634.144123-2-ardox@axos-project.com>
+References: <20261209185634.144123-1-ardox@axos-project.com>
+	 <20261209185634.144123-2-ardox@axos-project.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,97 +86,128 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-cyttsp5_probe() registers cyttsp5_cleanup() with devm_add_action_or_reset()
-before calling regulator_bulk_enable(). This causes unbalanced regulator
-disables on two error paths:
+On Wed, 2026-12-09 at 19:56 +0100, LeVraiArdox wrote:
+> In sensor_hub_input_attr_get_raw_value(), hsdev->pending.raw_data and
+> hsdev->pending.raw_size are read and freed without holding data-
+> >lock,
+> racing against concurrent input reports in sensor_hub_raw_event().
+> Additionally, dereferencing raw_data directly as u16/s16/u32 assumes
+> natural alignment on a kmalloc'd byte stream.
+>=20
+> Snapshot and clear the pending buffer pointers under data->lock
+> before
+> freeing, protect pending.status clearing in
+> sensor_hub_input_attr_read_values(), and use get_unaligned_le16() /
+> get_unaligned_le32() to decode multi-byte values safely.
+>=20
 
-1. If devm_add_action_or_reset() fails (e.g. -ENOMEM), the _or_reset
-   helper invokes cyttsp5_cleanup() immediately even though the supplies
-   were never enabled.
-2. If regulator_bulk_enable() fails, the regulator core unwinds any
-   partially enabled supplies before returning an error, and devres
-   teardown then invokes cyttsp5_cleanup() a second time.
+Check this:
 
-Since ts->supplies is only used during probe and cleanup, switch to
-devm_regulator_bulk_get_enable() and drop cyttsp5_cleanup() and
-ts->supplies. The helper enables the supplies before registering its
-devm disable action and unwinds partial enables on failure.
+https://lore.kernel.org/all/20261127170712.3163443-5-lee@kernel.org/
 
-Compile-tested for arm64 (W=1); error paths verified by code inspection.
-This issue was initially spotted and the commit message drafted with AI
-assistance; the fix, kernel call paths, and build were verified manually.
+Thanks,
+Srinivas
 
-Fixes: 5b0c03e24a06 ("Input: Add driver for Cypress Generation 5 touchscreen")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hossein Naghdbishi <hossein@naghdbishi.com>
----
-Changes in v2:
-- Switch to devm_regulator_bulk_get_enable() and remove cyttsp5_cleanup()
-  and ts->supplies, as suggested by Sashiko AI review.
-v1: https://lore.kernel.org/r/20261209211251.22607-1-hossein@naghdbishi.com
-
- drivers/input/touchscreen/cyttsp5.c | 26 +++++---------------------
- 1 file changed, 5 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/input/touchscreen/cyttsp5.c b/drivers/input/touchscreen/cyttsp5.c
-index 82209bfdf82..79f48863346 100644
---- a/drivers/input/touchscreen/cyttsp5.c
-+++ b/drivers/input/touchscreen/cyttsp5.c
-@@ -206,7 +206,6 @@ struct cyttsp5 {
- 	int num_prv_rec;
- 	struct regmap *regmap;
- 	struct touchscreen_properties prop;
--	struct regulator_bulk_data supplies[2];
- };
- 
- /*
-@@ -813,16 +812,10 @@ static int cyttsp5_startup(struct cyttsp5 *ts)
- 	return error;
- }
- 
--static void cyttsp5_cleanup(void *data)
--{
--	struct cyttsp5 *ts = data;
+> Signed-off-by: LeVraiArdox <ardox@axos-project.com>
+> ---
+> =C2=A0drivers/hid/hid-sensor-hub.c | 55 +++++++++++++++++++++++----------=
 -
--	regulator_bulk_disable(ARRAY_SIZE(ts->supplies), ts->supplies);
--}
--
- static int cyttsp5_probe(struct device *dev, struct regmap *regmap, int irq,
- 			 const char *name)
- {
-+	static const char * const supplies[] = { "vdd", "vddio" };
- 	struct cyttsp5 *ts;
- 	struct cyttsp5_sysinfo *si;
- 	int error, i;
-@@ -840,20 +833,11 @@ static int cyttsp5_probe(struct device *dev, struct regmap *regmap, int irq,
- 	init_completion(&ts->cmd_done);
- 
- 	/* Power up the device */
--	ts->supplies[0].supply = "vdd";
--	ts->supplies[1].supply = "vddio";
--	error = devm_regulator_bulk_get(dev, ARRAY_SIZE(ts->supplies),
--					ts->supplies);
--	if (error)
--		return dev_err_probe(ts->dev, error, "Failed to get regulators\n");
--
--	error = devm_add_action_or_reset(dev, cyttsp5_cleanup, ts);
--	if (error)
--		return error;
--
--	error = regulator_bulk_enable(ARRAY_SIZE(ts->supplies), ts->supplies);
-+	error = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(supplies),
-+					       supplies);
- 	if (error)
--		return dev_err_probe(ts->dev, error, "Failed to enable regulators\n");
-+		return dev_err_probe(dev, error,
-+				     "Failed to enable regulators\n");
- 
- 	ts->input = devm_input_allocate_device(dev);
- 	if (!ts->input) {
-
-base-commit: 0d4a5266e498ac7c25511cb1fa40d5f3c0a600bc
--- 
-2.53.0
-
+> --
+> =C2=A01 file changed, 35 insertions(+), 20 deletions(-)
+>=20
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
+> hub.c
+> index 6470a290e..1905c1dda 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -12,6 +12,7 @@
+> =C2=A0#include <linux/list.h>
+> =C2=A0#include <linux/hid-sensor-ids.h>
+> =C2=A0#include <linux/hid-sensor-hub.h>
+> +#include <linux/unaligned.h>
+> =C2=A0#include "hid-ids.h"
+> =C2=A0
+> =C2=A0#define HID_SENSOR_HUB_ENUM_QUIRK	0x01
+> @@ -335,7 +336,9 @@ int sensor_hub_input_attr_read_values(struct
+> hid_sensor_hub_device *hsdev,
+> =C2=A0		else if (cycles < 0)
+> =C2=A0			ret =3D cycles;
+> =C2=A0
+> +		spin_lock_irqsave(&data->lock, flags);
+> =C2=A0		hsdev->pending.status =3D false;
+> +		spin_unlock_irqrestore(&data->lock, flags);
+> =C2=A0	}
+> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
+> =C2=A0
+> @@ -375,29 +378,41 @@ int sensor_hub_input_attr_get_raw_value(struct
+> hid_sensor_hub_device *hsdev,
+> =C2=A0	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
+> =C2=A0	mutex_unlock(&data->mutex);
+> =C2=A0	if (flag =3D=3D SENSOR_HUB_SYNC) {
+> +		u8 *raw_buf;
+> +		int raw_sz;
+> +
+> =C2=A0		wait_for_completion_interruptible_timeout(
+> =C2=A0						&hsdev-
+> >pending.ready, HZ*5);
+> -		switch (hsdev->pending.raw_size) {
+> -		case 1:
+> -			if (is_signed)
+> -				ret_val =3D *(s8 *)hsdev-
+> >pending.raw_data;
+> -			else
+> -				ret_val =3D *(u8 *)hsdev-
+> >pending.raw_data;
+> -			break;
+> -		case 2:
+> -			if (is_signed)
+> -				ret_val =3D *(s16 *)hsdev-
+> >pending.raw_data;
+> -			else
+> -				ret_val =3D *(u16 *)hsdev-
+> >pending.raw_data;
+> -			break;
+> -		case 4:
+> -			ret_val =3D *(u32 *)hsdev->pending.raw_data;
+> -			break;
+> -		default:
+> -			ret_val =3D 0;
+> -		}
+> -		kfree(hsdev->pending.raw_data);
+> +		spin_lock_irqsave(&data->lock, flags);
+> +		raw_buf =3D hsdev->pending.raw_data;
+> +		raw_sz =3D hsdev->pending.raw_size;
+> +		hsdev->pending.raw_data =3D NULL;
+> +		hsdev->pending.raw_size =3D 0;
+> =C2=A0		hsdev->pending.status =3D false;
+> +		spin_unlock_irqrestore(&data->lock, flags);
+> +
+> +		if (raw_buf) {
+> +			switch (raw_sz) {
+> +			case 1:
+> +				if (is_signed)
+> +					ret_val =3D *(s8 *)raw_buf;
+> +				else
+> +					ret_val =3D *(u8 *)raw_buf;
+> +				break;
+> +			case 2:
+> +				if (is_signed)
+> +					ret_val =3D
+> (s16)get_unaligned_le16(raw_buf);
+> +				else
+> +					ret_val =3D
+> get_unaligned_le16(raw_buf);
+> +				break;
+> +			case 4:
+> +				ret_val =3D
+> get_unaligned_le32(raw_buf);
+> +				break;
+> +			default:
+> +				ret_val =3D 0;
+> +			}
+> +			kfree(raw_buf);
+> +		}
+> =C2=A0	}
+> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
+> =C2=A0

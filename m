@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789552;
-	b=hUp6/YbYlfbK3LtfCannb5rcwEEJ6h5BV3PlhRO/R3CMR71tuvxI+kxds45hTGB01M1T
-	 nz5MJ2Eyu8dxKqhoqEKApBpKE1sj5Geoyly9GSVTkIpe+7N7HOjm40Qcr5H5LNXCk67V6
-	 9BJzkOG4o2msyKw4KmUYsdH6MRzU20jwEKbgnwEbebgzhdvlgS41gw67QF5KYiZz42a13
-	 uO46zpqdK8QBklqnA/hBlLuj9trG3orrgBMzWJj9hlbvOl+YNT53QuXudFlAncbSY3cb7
-	 e+ODpE30pLGnOWEP0+P/LG6xkfymRTigf2R9WlQmPieEmuhWEpyDP2E6+ffI4d56zCw==
+	t=1796796442;
+	b=MSf2BHSb3ongGIEYcfXmoNCidKh1ZRf7S6PZ+a9S40DeZE5fgyl/hBG8yUZviQ3IxY5q
+	 j1TL0Z1C015pEnGDIsYQib1TAG2PBTkRXrDp3ZjHdSVfa+3xFtY75zR2DNkR1h11G4QVt
+	 qjz4tKOUMR9cR8Pe9z2YdR2nRD6QdJJJZqfeluFi2UaJG/SjPBd6JRcjIM/GhF++b/K7U
+	 yTFaKFHxEz3GBacPdTftVr5ZuYPvDyOvRvvvTVe2N6nm2qgI541w9rPMI0s/D7D03aEtI
+	 4grAh5kYeosQ39obI2lW4dFO/uLex+lt91Fzch7DrCZWEwVpQEZyBgD8wD8SeVaLCYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789552;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=95fmICGiuUs/9DstVpH7DeAHdE+WBDA2VBfr3hZYu3M=;
-	b=lwhFlY8D3Qoit+Np/Orf71wQH0wJVRa2ytwjSZRVmQ6xvi++DuhjzHK3oK9I69z4fI+K
-	 cPuweMn0LHNEEFa92dG6MTp8aTmC8hbnffiD7UZReBxuuw9T7HzT50v/3LX4drZEUGkAm
-	 sN1MsYKMAIbydkp3rO1xfi63/oar0Ky8xqSyw9RPm+20tRT0+DmvK3QE3c7qXCCzmQGPg
-	 UzQ1lugIv3Nquyp51GOqfvApgRm3nAW9UmoRlTLxfGpXnnn9vSUcI4x+D1Wtv/S+39T7X
-	 uuyRPPvXEgwwf4apclBUVV6IJFsXv67hqD5EyLl4DZOTr0+LE4t5YlB070gpOFP6Osg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796442;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=pMcTyNXPbYsvHnn3sr8lnhzf+7Bol7b2ztFsrubbL18=;
+	b=n9QstlV55eTcG+g0AxJEakI5vCPuxaBu3UrWRzovrqZashvS71y4Mw6t7BtLTWVlZ6Nh
+	 +yHHKZsV6NGaY4kFh666UiZI8JDQgfqRZVMBtjgmMJIfX5e1raUXkm36G+D4XbhZt7VDa
+	 6nDuOLR4OEQirAoZOnbOsGavSRshle52pYMEZ7vg8ulUXF2wj8rLjdDMJXyE1tK0+iZPh
+	 HINNeLrMQEuRRYIzuSIWyOfHGST2p5/zT5x8z4TlzQjWv2lGVwYvr2Tw4XVNvEjFXxhrX
+	 R4X5zmaaR4JlGsTESRVN5y30U/TRzAjulqOa+GDKAxgZ9516a6hwRqLBa1ZEhLcJ80w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UyuT0XNq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2EB606A31D;
-	Wed,  9 Dec 2026 04:12:31 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lyHnh9PH;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA3D1606A31D;
+	Wed,  9 Dec 2026 06:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA3D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UyuT0XNq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50CA1F0092B;
-	Wed,  9 Dec 2026 04:12:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796789551;
-	bh=95fmICGiuUs/9DstVpH7DeAHdE+WBDA2VBfr3hZYu3M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UyuT0XNq1X2HAf3aUscsupXfaxEoWWIESRc7FUKD7zLKvboh+cYeJFeXTmeQkFP0e
-	 0KfvCcvmBQqbgKL2u1P6+ZEikQZ03Xxr/4ecP2sff67Ny2ewpyAZGaBkp1yQ13qLc6
-	 i0JeTWWwxpksheqglBYjDFSdviaZchvDh9EWByvo=
-Date: Wed, 9 Dec 2026 13:12:19 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Daan De Meyer <daan@amutable.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
-	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
-Message-ID: <2026120953-twitch-sleet-e5ed@gregkh>
-References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <2026120809-stubble-disloyal-f8c7@gregkh>
- <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lyHnh9PH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=pMcTyNXPbYsvHnn3sr8lnhzf+7Bol7b2ztFsrubbL18=;
+	b=lyHnh9PH0c9VxwAallgwpkYMPr68BDDMELN0NEj8CZh9oyDNdi42EcLIsucBVl
+	sHJECEKvUhTQmCRmWsj2gsc8PABxdbVveVbc2NHe5ncT1++m1VmOre0tlYV8JKv+
+	fw8sR7Dqzmo8/wWj7Akh8kvq7IM9CsncSva5LkFEkzNss=
+Received: from [127.0.1.1] (unknown [114.214.183.134])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXQygQ8BhrYVRCAQ--.445S2;
+	Wed, 09 Dec 2026 14:07:12 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Zeknes <zeknes0202@163.com>
+Cc: Joonhoe Kim <26rote@gmail.com>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: aw86927 - handle the AW8693X play and boost
+ register layout
+Date: Wed, 09 Dec 2026 14:07:12 +0800
+Message-ID: <179679643272.105148.13923061759014878370@mail.ustc.edu.cn>
+In-Reply-To: <179661800997.426268.14973275805120373288@163.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,55 +62,36 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
+X-CM-TRANSID:3pYKCgDXQygQ8BhrYVRCAQ--.445S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrury7CF1xKr18Jr43XFW8WFg_yoWxCFXE9w
+	10y348Ga10qFsrtr1UKanavFn7Ga95GFy2gw4kJr13A3s5uF4xJrW8Krnaq34fGw48XFsr
+	tFs5tF4fZ347ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb28YjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCF04k2
+	0xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2
+	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j0v38UUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sXQaNxMABBsG
 
-On Tue, Dec 08, 2026 at 06:28:32AM -0700, Jens Axboe wrote:
-> On 12/7/26 11:12 PM, Greg Kroah-Hartman wrote:
-> > On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
-> >> Hi,
-> >>
-> >> ttys have no way of being told that a single read or write shouldn't
-> >> block. IOCB_NOWAIT is never looked at, and the files don't set
-> >> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
-> >> io-wq or issues it inline once poll says the tty is ready, where it can
-> >> then sleep in io_uring_enter().
-> >>
-> >> Patches 1-2 are prep. The line discipline read and write ops get the
-> >> kiocb rather than the file, and the read op becomes an iov_iter based
-> >> one, which gets rid of the 64 byte bounce loop and the cookie
-> >> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
-> >> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
-> >> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
-> >> failing a nowait write with -EINTR because io_uring task work is
-> >> pending, and patch 6 adds a selftest for the io_uring case.
-> >>
-> >> One behavior change to note from patch 2: with VMIN above 64, a
-> >> non-canonical read no longer returns after the first 64 bytes.
-> > 
-> > So the goal here is to use io_uring for tty connections?  While that is
-> > cool, who actually needs this?  Are people doing lots of tty connections
-> > that they care about the overhead of a normal read/write?
-> > 
-> > Ok, as I write this, I guess cell modems would care as that's how cpus
-> > are tied to them for network data, but even then, the overall speeds
-> > seem quite low to require io_uring.
-> 
-> The goal is not specifically to use io_uring for tty connections, it's
-> to ensure that the kernel drivers are sane and predictable and allow the
-> use of proper nonblocking IO for any device type, really. We have a long
-> history of shitty and unreliable nonblock semantics, and let's not get
-> into the historical mistake that is O_NONBLOCK!
+You are right on both counts. The bad bits came from 5/6 itself, so folding the
+fix into it beats sending a follow-up that leaves a known-wrong 5/6 on the list.
 
-Agreed!
+v5 5/6 programs AUTO_BST at bit 4 for every model, clears BRK_BST_MD (bit 2) on the
+AW8693x parts and uses the software tracked VBAT mode everywhere; the AW86927 path is
+unchanged. The cover letter quotes your register table and timings, and 5/6 carries
+Joonhoe's Tested-by. Zeknes: for a Tested-by on the two TB323FU units, send the exact
+tag line and I will add it.
 
-> And while tty and model speeds are obviously low, there's no need to
-> equate io_uring usage with only being for the fastest and lowest of
-> lateancies. While it does do that, it's also just a generic async
-> interface that you should be able to use across any file type,
-> predictably.
+This message was prepared with the help of an LLM coding assistant; I reviewed every
+line and take responsibility for the content.
 
-Ok, makes sense, thanks for doing this cleanup work.
+Thanks,
+Qianhui
 
-greg k-h

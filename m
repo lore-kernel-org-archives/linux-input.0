@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842431;
-	b=EP11kiQCPCsdazz6urvQd331nfWKA8uozBhPLROLBOsuM7GWUXXQi0w+eScO1qY+AZKa
-	 TxyhBnWgtl/OV9SjkMYHxCFiqU8Pxm7rw/Y/KfIhJI/mmru7sQjArVVFM7uIOQfnQFpxI
-	 vPpufRTuDl7hzJf5WGhwjXQM/SIK8RywdfdXh7QIYDUT06unjtyNEMaXzYfUdyQczuZza
-	 +Ms0q55HsA7uELR5qLnMN/M5X8ypLQXjI+RnRaFNI6O2/9iJZYw0tuRMDGWG9qZszLP3/
-	 kQS1XQmat0DUfm5Ezl9PuJO3jeItYVAtAGMsFWD4YAiPXPMDcXIWXVY7CRSiHh/YcqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IkXapenle68bPTodfceF/h3JajQKPQZkWcbSbUCH/Fw=;
-	b=wGUzFO5DE2cmHPyM18mNR84XWuEzZlEsjpqW/OKPzWDsnKsEqig91VLwsH5HvL67TWHP
-	 aYZpi04eDKlZktUInL7xkdTGx5VuvJGTSM7j2XWktPOxHniJ9ZPDgIZ/PgLKytzLHWvvN
-	 pzV00xGExup3ZL8bcq3xcRdSVpE4ZSelT5WRbYB9wx0kqzzczsvxc107CTKTvDkhXkZU8
-	 MQhed4EApSBGCgD7021t9QOUkN4lAYKZAGYyIWyjp+Z5tUTaB/ljV9mstuo4pRttudYuM
-	 v9y4jTiAHrhIFu3iu+RudYJKoGyADN9UYp3jo6N8X6TbiRyODFjU/KbYJAEDPXBoZAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdwQZu4d;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796842533;
+	b=DCI848cZiNQKTnQFiwRtsJCrSwLHc6/GmXRpy4JMxR103ortXpioPERZEpxyJFxBJ9Mz
+	 1eBysHhzyVl/eB+1Z48D0UJH9XV4uWxv6pPbZo45npd8jCJRWla5wQ0qYlkLR4RxUZFHp
+	 N9BUQe6MBIe7kRakvwf+KYCYGxBCQtiDjL/LtfKMwty9J/XUNqwIZRBmyBq58YPorxDIV
+	 PHcSuHFNSozGqU165BvE7N2gFOvSORgmnV9+zTYo3cmtm8IuwJ8EsBW1Jgd4kTsojoGML
+	 AYLNDHgDLO6pk1w8Q9AbbAG2mEuHmMmCYXolXi3dfeMCZvd9t6qygLvk2lk4vHUo/RA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842533;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aw9fXWo60UGMhAUYUyNgmDHQHsZWxs5+By4PiDd5jcA=;
+	b=XcSABT+kCVyyvJ5NM0cVm6Zv+QxLjjSGeN6eFjJVyYZIUch2QiOx2zKPT6VALrR5qxes
+	 HGuVavsg6aHpDL/jLAXAds6NM5fHj/L3N6r1JjPHM1lLi4XrzaSZKVG95OcfDBf3h/I1A
+	 /2ep7E7GdTOw4FGQf5T3zUQsnJIMS1B45MzAVqaMUhnYjf5uai7fAQtYz9BcRXsxPNVCu
+	 q0iaBqg7C9AmwtbBF6yYIbJwH+g2w1DFfwQHUOwZlfuHO8E1wr5iA8lKP+AHYfDoItABB
+	 cXZE3bt9wKDCkLHHtQr6oc09ujmJfb4xPeP1Ubog59mwvk878EVLCyIzc6w5/he60hg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSYUSsLj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4BF606A31D
-	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B4BF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C99606A31D
+	for <linux-input@vger.kernel.org>; Wed,  9 Dec 2026 18:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jdwQZu4d
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55d30c054dfso13221981cf.0
-        for <linux-input@vger.kernel.org>; Wed, 09 Dec 2026 10:53:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796842430; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rIK25D7QYjwD8CQHK/9aRTphcENgUTKrNSso2CwuxcGVOeVm84E1i859c3lIPemll7
-         MIA90Fd2RsJN6qhswWAPSWILOp+KmZz/I1d1LF1bkPnrURZnCiX+W0ASpz8I7ytZmUEH
-         uKirqVnlsokla73ebWWz6IrNFuhMd/AyIXKl85v64h7M1h9TXDKvj6vDIXdrBSC/4SGn
-         /I1EzUgKNG0Jto4Iza3fg753BlLnWmVJafJzHF9LCKYfdRiZbyNptZ+/p6EgzKRoYQhY
-         mBYcyhyAXv6EK0Tp4E9YU/2tgpUKT5V+doVC6axrzRwnudFtpf9ovtN3Pe6hwlakVm8F
-         hAAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IkXapenle68bPTodfceF/h3JajQKPQZkWcbSbUCH/Fw=;
-        fh=MgHGG1Z3UI75gZH4ptI073KZ9lGJ5za0nifyNd9NYEY=;
-        b=SmeaSGQ/stucWf/PQ23xX/fbdHNTkasoQ49lq9jS+q+YwGhvAiCxM/YpvAltS/pDOb
-         ssTuPIH0zsWBN/DI+UBu8I0kYAZwao9Jxv5jZVqYI5gCMYJUXzQWH6mt/OYLrEFPG5nY
-         J3xKnN8Ouu+pkvTIcPWpxvu1AVgC7BUjB8ddnUtRWOWai1YxiWf0qRkTfMUXipwllilO
-         z1RQXKmEL5Zu0TX97L9nkNxhVbWwA1mM4CzPlYxVH0LzrsF6fSODSG5bq3BpXTGDPRi9
-         336YhX1ZJkvNyzPDZdMzLk6kds0KQb2PBxskow4EnD2qxOKmYbU1zlgR0w+lMG5LKmDD
-         U5XQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796842430; x=1797447230; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IkXapenle68bPTodfceF/h3JajQKPQZkWcbSbUCH/Fw=;
-        b=jdwQZu4djPhZQQN4xElle2bqeuVYdKmcJEjfsDi2cvmSeeK4iKY7nm6DthinFoAq3T
-         OHmr3kuWNc82rTRKM89im/SlyBz/gfUbRHHvaje2vo820IBpPn61srEllRekj5Va+b+e
-         rrLoiItTW1N0M5JjKv7XB6n5kSDYrlFkEGnQk34IemNXpOzg5X4rk927OOHcKR/MLlby
-         rUm3jPEA/U1NHpkl21MjJ/f6HKL3UZXh+mH4og54D0ui6he6jg6KidYXdjGrSlvmJaai
-         2f8pSZE3PP0RD5MdbpDvJpXLZF4Z8NYwGmJB2TpZ+ejlKaYgeJrxVD4gBO+S9Jsg1Z85
-         FTgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796842430; x=1797447230;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IkXapenle68bPTodfceF/h3JajQKPQZkWcbSbUCH/Fw=;
-        b=FG+KIlr5L6OLYZV7q8RTKLomKk2GN1jK9PTrBLfshq8LDOUH9BeoYRqbNKDOs98ynC
-         5eK6+jV0LA1CFqNKCJv/HvaA+5c4NaEH8vMoCByPP2Bq3Jp/Uy5KF/+/QlEHqo1DvG8H
-         /A17rH8VBigJY24bZL/ic8hqCBWOLiGsDSvEeeYwUC/rooidOcdDdH4jqY9jROvbhg5x
-         6z8+5fxJQq7Ww0PPxby0CUU2HPKOXEqWLbN5+c2jTv6njhEF89B4QlYu5K/fzBBM5odY
-         JjUaF7/OGpwkJMdQki8FNtRiEXuDMkTcEvsNweX2S05ErkKBge8mkF2oSYRMv96chMoc
-         SWQQ==
-X-Forwarded-Encrypted: i=1; AL+hErGbRfl8bbbkboUl4lkE8J3DPkmnloCo8lJPyszdhhLB7WivmRoeaBBZDOXGrWzpGChw75k6oKNe2OANPA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcQZZIpti/1K+F8SCePn/JuTCuL+9hWy+G9/lmkDx9DZnt0Clr
-	GVyrbPgy8GwkFv841Jee4440UGEncUCh5PKMrsN0jAvicCQe6Y30wPU97FWjyazkiuGySo42QFs
-	DsTE6lzPXEI1kSiSP4T5z7aB/JVpihXw=
-X-Gm-Gg: AZFdTZduqrCIzljUWEmzhJ/GSYCxKE+AJ/7KTCtNuTnUvIoBPXTi+pPDEQRsUbNg3Q+
-	pDcc1cN3Ft9gU/muUQK7MSzDXUERGZ+B25IJPeA0SDZAsZCINnvRuqGuxS3oai3L9mU4yet/Sd0
-	ovujYezpvkOqRTGxLbo/yhNUZaBVqcNdfcgXISmxkIKwSErhVSb3YpkpcZ2nKqUT2BK8C+02fGo
-	70G0EPUJg+WdnbU70F+zY+vVSPwGkGN/RfFsrihYrldgK8J3noWhHUQDvQnA72S+2VERrTWfC3B
-	RxAAjjmVQXh53YPY3NKjxFWU3DXQ/tEVB0IS+0Z1sS67OowPRNbd5hg4GSoJxDyzBECDw9JWhst
-	U2ktiaj26yDZncKA/469UHo3vqSYPVlfKkBl0
-X-Received: by 2002:a05:6214:5090:b0:91e:f65f:e980 with SMTP id
- 6a1803df08f44-923c36e7707mr58164496d6.55.1796842429492; Wed, 09 Dec 2026
- 10:53:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSYUSsLj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D38DC1F00936;
+	Wed,  9 Dec 2026 18:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796842533;
+	bh=aw9fXWo60UGMhAUYUyNgmDHQHsZWxs5+By4PiDd5jcA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bSYUSsLjxcSLsp55I2CGDMGsV0kpDgZu/M87vVuo9enWOL/VzUu6hh+THsw9RerCF
+	 gbJDM7jCibGtntw54lov5G2ZUxhRvBUgifhRYL+eKxblsvhJw1yue2iB2Kbk5O6roc
+	 uad9ZrvLkMGvFeFnxzdjJK1TU7DCkvMJJc00nZ767OA7Y8KSP+IGPQw9G4Pr+zYqmL
+	 0hoIUFx3MdDTUSjo33u8+Ghs+g9v0aFHvoPZrpiiCOFrlqhv/iyX2tVYV9aJcN6Uro
+	 Vmg1w4VDjiNumxs59uVGhCfAyPuWvWq8gixFowbJX+3i7ESrUwDDa7nFlbO2lxl79S
+	 GmTnn/j8Molxw==
+Message-ID: <sashiko-outbox-259396@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] HID: hidraw: convert read to read_iter
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jens Axboe" <axboe@kernel.dk>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261209-nowait-hid-v2-2-6e2d6e83abfb@kernel.dk>
+References: <20261209-nowait-hid-v2-0-6e2d6e83abfb@kernel.dk>
+ <20261209-nowait-hid-v2-2-6e2d6e83abfb@kernel.dk>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,115 +60,126 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795405057.git.jinmo44.yang@gmail.com> <27712cb2096f247d723284ab0c59da2ecf4f0146.1795405057.git.jinmo44.yang@gmail.com>
-In-Reply-To: <27712cb2096f247d723284ab0c59da2ecf4f0146.1795405057.git.jinmo44.yang@gmail.com>
-From: Jason Gerecke <killertofu@gmail.com>
-Date: Wed, 9 Dec 2026 10:53:37 -0800
-X-Gm-Features: Aa3M54pFCtrM1JeaiwIU2RlW8ZEPmTQkdHISGLcaRB6ZRKjOB3EEQHpxTrN6N6I
-Message-ID: <CANRwn3TWDTATy=bEpWz3ODYUN7dPLrWHF4j+NNk7zqF4EQxDQw@mail.gmail.com>
-Subject: Re: [PATCH v5 3/6] HID: wacom: add NULL input guards to
- wacom_intuos_irq() and its helpers
-To: Jinmo Yang <jinmo44.yang@gmail.com>, bentiss@kernel.org, jikos@kernel.org
-Cc: ping.cheng@wacom.com, jason.gerecke@wacom.com, dmitry.torokhov@gmail.com, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Claude Opus 5 <noreply@anthropic.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 18:55:32 +0000
 
-On Sun, Nov 22, 2026 at 8:21=E2=80=AFPM Jinmo Yang <jinmo44.yang@gmail.com>=
- wrote:
->
-> Since commit 2f985de0afbe ("HID: wacom: fix wacom_intuos_irq NULL
-> pen_input deref"), wacom_intuos_irq() no longer dereferences pen_input
-> itself.  Its helpers wacom_intuos_inout() and wacom_intuos_general()
-> still do, unconditionally: each takes wacom->pen_input into a local and
-> calls input_report_*() on it.  pen_input can be NULL when
-> wacom_setup_pen_input_capabilities() returns -ENODEV during a successful
-> probe.  Both helpers are called only from wacom_intuos_irq(), so guard
-> them there, after the pad block so that a device with a valid pad but no
-> pen keeps reporting pad events.
->
-> wacom_intuos_pad() uses pad_input throughout, but pad_input can be NULL
-> when wacom_setup_pad_input_capabilities() returns -ENODEV during a
-> successful probe.  Add a NULL guard after the report-ID check.
->
-> Adopt the same return convention as wacom_intuos_inout() and
-> wacom_intuos_general(): return 1 for "handled, don't sync" and 2 for
-> "handled, sync".  Update wacom_intuos_irq() to apply the matching
-> "result - 1" transform so that the NULL-guard path (return 1) suppresses
-> the spurious input_sync() that the old "return 1" would have triggered
-> via wacom_wac_irq().
->
-> Fixes: 10059cdc0ad0 ("Input: wacom - split out the pad device for Intuos/=
-Cintiq")
-> Signed-off-by: Jinmo Yang <jinmo44.yang@gmail.com>
-> Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] HID: hidraw: hidraw_read() splits ITER_BVEC buffers at page
+  boundaries
+- [Medium] HID: hidraw: FMODE_NOWAIT breaks RWF_NOWAIT semantics on
+  io_uring writes
+- [Medium] HID: hidraw: zero-length reads discard queued reports and
+  loop indefinitely
+--
 
-Looks good!
-Signed-off-by: Jason Gerecke <jason.gerecke@wacom.com>
+commit aabed8ef8f279baf49fcb188ef427451e00e6465
+Author: Jens Axboe <axboe@kernel.dk>
 
-@Benjamin and @Jiri: this should be the last patch in this version of
-the set that was missing my review. It should be in good shape to
-merge.
+HID: hidraw: convert read to read_iter
 
-Jason (she/they)
----
-Now instead of four in the eights place /
-you=E2=80=99ve got three, =E2=80=98Cause you added one  /
-(That is to say, eight) to the two,     /
-But you can=E2=80=99t take seven from three,    /
-So you look at the sixty-fours....
+This commit converts hidraw's ->read handler to ->read_iter, adds
+IOCB_NOWAIT support, and sets FMODE_NOWAIT on open while keeping
+->write unchanged.
 
->  drivers/hid/wacom_wac.c | 16 ++++++++++++++--
->  1 file changed, 14 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
-> index d5c2efcc09b8..b162f40397be 100644
-> --- a/drivers/hid/wacom_wac.c
-> +++ b/drivers/hid/wacom_wac.c
-> @@ -581,6 +581,12 @@ static int wacom_intuos_pad(struct wacom_wac *wacom)
->               data[0] =3D=3D WACOM_REPORT_CINTIQPAD))
->                 return 0;
->
-> +       if (!input) {
-> +               dev_warn_once(&container_of(wacom, struct wacom, wacom_wa=
-c)->hdev->dev,
-> +                             "%s: pad_input is NULL\n", __func__);
-> +               return 1; /* handled; the -1 in wacom_intuos_irq() suppre=
-sses sync */
-> +       }
-> +
->         if (features->type >=3D INTUOS4S && features->type <=3D INTUOS4L)=
- {
->                 buttons =3D (data[3] << 1) | (data[2] & 0x01);
->                 ring1 =3D data[1];
-> @@ -716,7 +722,7 @@ static int wacom_intuos_pad(struct wacom_wac *wacom)
->
->         input_event(input, EV_MSC, MSC_SERIAL, 0xffffffff);
->
-> -       return 1;
-> +       return 2;
+> diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
+> index 9129fabed1813..7af4ea8af1a3d 100644
+> --- a/drivers/hid/hidraw.c
+> +++ b/drivers/hid/hidraw.c
+
+[ ... ]
+
+> @@ -107,6 +112,35 @@ static ssize_t hidraw_read(struct file *file, char _=
+_user *buffer, size_t count,
+>  	return ret;
 >  }
->
->  static int wacom_intuos_id_mangle(int tool_id)
-> @@ -1089,7 +1095,13 @@ static int wacom_intuos_irq(struct wacom_wac *waco=
-m_wac)
->         /* process pad events */
->         result =3D wacom_intuos_pad(wacom_wac);
->         if (result)
-> -               return result;
-> +               return result - 1;
+> =20
+> +/*
+> + * One report is returned per read(), and per segment for readv() as the=
+ VFS
+> + * calls ->read() once per segment. Do the same here.
+> + */
+> +static ssize_t hidraw_read(struct kiocb *iocb, struct iov_iter *to)
+> +{
+> +	ssize_t ret =3D 0;
 > +
-> +       if (!wacom_wac->pen_input) {
-> +               dev_warn_once(&wacom->hdev->dev,
-> +                             "%s: pen_input is NULL\n", __func__);
-> +               return 0;
-> +       }
->
->         /* process in/out prox events */
->         result =3D wacom_intuos_inout(wacom_wac);
-> --
-> 2.43.0
->
->
+> +	do {
+> +		size_t len =3D iov_iter_single_seg_count(to);
+> +		struct iov_iter seg =3D *to;
+> +		ssize_t nr;
+> +
+> +		iov_iter_truncate(&seg, len);
+> +		nr =3D hidraw_read_report(iocb, &seg);
+
+[Severity: High]
+Can iov_iter_single_seg_count() split an ITER_BVEC read across physical
+page boundaries and truncate the HID report?
+
+io_import_fixed() represents a contiguous registered buffer for
+IORING_OP_READ_FIXED as a multi-segment ITER_BVEC whenever it spans a
+page or folio boundary, and iov_iter_single_seg_count() returns only the
+first bio_vec slice.
+
+hidraw_read_report() then copies that slice, frees the queued report,
+and advances list->tail, discarding the remainder.  Because nr =3D=3D len,
+the loop continues into the next page and places a second report into
+the rest of the same buffer.
+
+Before this patch, loop_rw_iter() passed the full contiguous fixed
+buffer to ->read() in one call.  Restricting per-segment splitting to
+iter_is_iovec() and iov_iter_is_kvec() would preserve readv() semantics
+without breaking ITER_BVEC or ITER_FOLIOQ callers.
+
+> +		if (nr < 0) {
+> +			if (!ret)
+> +				ret =3D nr;
+> +			break;
+> +		}
+> +		ret +=3D nr;
+> +		iov_iter_advance(to, nr);
+> +		if (nr !=3D len)
+> +			break;
+> +	} while (iov_iter_count(to));
+
+[Severity: Medium]
+Can a zero-length read discard queued HID reports and loop until the
+buffer is empty?
+
+Because hidraw_read() uses a do-while loop and does not skip zero-length
+segments, a zero-length io_uring read now reaches hidraw_read_report()
+with count =3D=3D 0, whereas loop_rw_iter() previously returned 0
+immediately.
+
+With count =3D=3D 0, len and ret stay 0 while hidraw_read_report() frees
+each queued report and advances list->tail.  The while (ret =3D=3D 0) loop
+then drains every queued report and either returns -EAGAIN or blocks
+indefinitely while discarding incoming reports.
+
+[ ... ]
+
+> @@ -319,6 +353,7 @@ static int hidraw_open(struct inode *inode, struct fi=
+le *file)
+>  	list_add_tail(&list->node, &hidraw_table[minor]->list);
+>  	spin_unlock_irqrestore(&hidraw_table[minor]->list_lock, flags);
+>  	file->private_data =3D list;
+> +	file->f_mode |=3D FMODE_NOWAIT;
+
+[Severity: Medium]
+Does setting FMODE_NOWAIT unconditionally break RWF_NOWAIT write
+semantics for io_uring?
+
+io_write() -> io_rw_init_file() -> kiocb_set_rw_flags() accepts
+RWF_NOWAIT based solely on FMODE_NOWAIT, without checking for
+->write_iter.  When io_write() falls back to loop_rw_iter(),
+non-O_NONBLOCK fds complete with -EAGAIN instead of -EOPNOTSUPP.
+
+Because hidraw_poll() unconditionally reports EPOLLOUT | EPOLLWRNORM,
+callers that poll and retry on -EAGAIN will livelock.  On O_NONBLOCK
+fds, loop_rw_iter() skips the IOCB_NOWAIT check and calls blocking
+hidraw_write() inline.
+
+Only setting FMODE_NOWAIT when !(file->f_mode & FMODE_WRITE), as
+fs/nfs/file.c does, would keep RWF_NOWAIT writes returning -EOPNOTSUPP.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-hid=
+-v2-0-6e2d6e83abfb@kernel.dk?part=3D2

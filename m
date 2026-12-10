@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.19
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796884438;
-	b=4kmvE3Ro4iYPSb2mtS/JrDSPbS/HF6mNAWXrptM7qJA7JSmCu2oBTUxJNDOSBR2L/UNU
-	 BDelxfV2r4YGqSkkEBQ5wKa5ocdnMRV+zBKGA2eKwEM1s/ghfs2A00NRqAE8rywH8GA7K
-	 vXAqMA3l8fAk5ZLjqhDp4BcbSip3kxV7BcqRq4dw7whzxFPJug/Yqtod0PbpDC4Z1Yfw/
-	 C9UGutcCnvYgfUxBKp3liWcxM46XYNXbVPDm2gv8XWAFxSo4UH6Qck5t0xXj/6M+mpolm
-	 jKLH6y+JRCUecGLacMjfYDcNup8mAFPZXsOGZvENkwrzOiHh2d4zb7b9i2PVrruFW5w==
+	t=1796884439;
+	b=U6XpQeEA4p2OiZA3dg5e7xmOyWtJ1xK3X+kWa4tvDBxe2MFJiYw+7QYRSS/x0doxFv74
+	 F9c7dCI26hT2srIcRraukuLvFxxOhEy/k9w3JwXvqorH7+X2g2EmhRzfWqKeEKJFLQUF6
+	 IeX2S4CK2ti3Xyjdq9vOYDeteMaKujMODZvlc3Bbyp7/gu7b/+y+KwICaf9q+jbv1RWrH
+	 1xoRkm2IOJuvr32M1QOhmCtqlTCu62yoInY3WQ5mVseOeN+y8MmOwO6hVX5KUj/Y5zu3K
+	 S3aM/WBm3+zVI4Erg/FyYpqfkp6EmJdjWFSmmoR+OlxICdz2ormi1eXIpmMOAZWrQnQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884439;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
@@ -29,73 +29,73 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=zSzVi5RgOd5CLDpczt3HtT4LxKMxCcnCN+BUPMel700=;
-	b=DnIzH64VxONU5lzPeteFulOxE2k2frdgB0udPfEFg0qg8RagdYozd8X3ABQiI+NqJBdy
-	 1TJI7cHtemBmhDJE46zp3MoDwtShVEZLoK8l9QajmsGgBeK7U+W1ze0k38/TsC/oBqclQ
-	 6y/w90LZL6kB1aFDkqjRf5v+BZA2FzwhgIurJ8VoPiRUaBsJhOut2qTNWEA+6ocBRdLn0
-	 zwBfqh0sAYcotz6wT5NzQuL3SLBc1/JpbBhEsaPn/SB0SGFpWG2GfGwc0v6IkOtXrfvYX
-	 2CPK1TV35qRDCmZJ55RvmZ8gXCkgSXV6BOnS0rWC8UcKX9NNCW7JhjF95HPzOXbFwxg==
+	bh=Ff5Ah81/1a8xW/8fJDyPpHer9BgsG2oKhqOYTwiuev8=;
+	b=R5lGFAxaB2g9IC+PKb4gQpHjsquqqifhryPnATwwdR/hKgTC4TM6FbL7Ka6487alvmLN
+	 YIkENLNFWQj2FkwmA7XV/8tHIbnbVMX65CnYdjtLFzk85H2k+J3noLrBbn20BmYcESu57
+	 N2dze/TKmvUyDD+wK4Jj+yNe4iieQgV950EnnIc+WLfaTV2L9cP50kppWS6y0rQVLPyn1
+	 8tTU3I4hXwheVRx0m9rE+RrsmsnxTltmbR9p7C1AMnbsYmT0E4GJBjL8fDnRO8voofEEm
+	 C+mEAMAzitMFJp0ifyigR+wm4viypo5DO/xb9nHrUbcz45KXsD4j793vkTIXO/Nz9nw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jtXBRgXx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WiiOt+XG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10EB606A323;
-	Thu, 10 Dec 2026 06:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D10EB606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FBBC606A331;
+	Thu, 10 Dec 2026 06:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FBBC606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jtXBRgXx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WiiOt+XG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796884438; x=1828420438;
   h=from:to:cc:subject:date:message-id:references:
    in-reply-to:content-transfer-encoding:mime-version;
-  bh=zSzVi5RgOd5CLDpczt3HtT4LxKMxCcnCN+BUPMel700=;
-  b=jtXBRgXxsvPrDI5zZEbPsYQMCugrjvHrgHGe1baA6BeASooGm+b303CU
-   P+SLGBLIKBtoBrCLxMca4zZc/PzC/UgrW0PG/qX2xVPh3aa7fG6nwSUG/
-   FEJGeBDfVixzvkXV7iYNKo0nD3ukJRkC3PXDB8KZlH88sndN4Dgnhq9pH
-   8lnIK6p66hpjVsOiDsByhQ2qqnaCCVRldQ5i0lm4QdKizOKq3ueyxGjkP
-   GWTHXVE+xpppwsIM6i+AuS07din7OoJCzH1vjyOGfaRjRXzXdKBaXMofo
-   oAcdG+WLPoa5f0BdHC/sVuMRc7wwTDkwaxsi1lo3BOdxnSuI9Hi8l6qPc
-   Q==;
-X-CSE-ConnectionGUID: xyKXn1AyR8ib+1zmUgIpUw==
-X-CSE-MsgGUID: an4NJ49XQUSEhByAl4X8jg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5742623"
+  bh=Ff5Ah81/1a8xW/8fJDyPpHer9BgsG2oKhqOYTwiuev8=;
+  b=WiiOt+XGrupeM+jwHyI4oCSqLjRUFIaIiWtusdsl6WZa0QLZBLlmHdPA
+   BPOQhOXB1xZ+MaW5DA441oU0spgiPVwAFPRUqujhxh4Sk75z3vbgoCUPb
+   80dXW7+P2QLN8q9EPd6Phd42PzTE2c4qrL0B80HJqT7ZEVHUQOARb8fQy
+   ifXcKi1uigUfAQLDU+40P4qTghvgvAuSIrf/8LeoUeWKp73LJqLXquUp4
+   jN3L4p8iVpCDFSo7Gp9UnY1hZ1D7XkbDYilojzYqm2TE5q6eVhFEkZlBA
+   UyWeGSc8etIYSE12pWFbLcdONxcUTm2tzKWCVLgr36KU0h7F3r4yRVcZy
+   w==;
+X-CSE-ConnectionGUID: ZVJ5y7v/TMuNPw1AJPBIrA==
+X-CSE-MsgGUID: QTx1k9C9TMm1ty6bo5QIqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5949346"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5742623"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 22:33:47 -0800
-X-CSE-ConnectionGUID: SvV+pwTTQNCkwMuHeEJIaA==
-X-CSE-MsgGUID: c+aKN5L2Thygra4Qxa4k+w==
+   d="scan'208";a="5949346"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 22:33:58 -0800
+X-CSE-ConnectionGUID: f+7xy4+FSL6NwmUFMEw8uA==
+X-CSE-MsgGUID: zrnUFMtMRRSUcyWDz4EpxQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15461311"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 22:33:47 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+   d="scan'208";a="15618200"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 22:33:59 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 22:33:46 -0800
+ 15.2.2562.57; Wed, 9 Dec 2026 22:33:57 -0800
 Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 22:33:46 -0800
-Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.15) by
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 22:33:57 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.38) by
  edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 22:33:45 -0800
+ 15.2.2562.57; Wed, 9 Dec 2026 22:33:57 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XCELYxWFiW69L4xA9qo03ztP2IUt9N1QDgI0TuIZLrGvMPnJ3CmMF9bsNiu/sbRuO4TNuMdIa2d8foGiIBhyVPDTpkq0jgZkdTl5P1+t9Od20k1yehnlwB6S4jXYwQbNxW+WK/EuSXpW4Xi3P5vcV/1YqFmh+qeJiEVtiZ51xJiygW50nR9kqQnAsst57Lhr/AKiCms8t1ILj3h4eGrGAmHAPt63kHBQyHzWM+3GW7tY9aBux0GrezVVvduGkrMrTK+BdTQ8n2OlSnNd6WzBFMfkjTSTJJ+m/U4ChiKoQInQDkvrDddJxRrA1ZGbYuSlT+ACT/efocRAXFiw4yjNMw==
+ b=RC3JxsPSpIA8T1oy/MV9MzBtzFrEL06lOrthUdlC0jUwXmcAWA8jQlJjnOhRiQJcIdVnhzuZNadp4SQq+RdOEqPFq3AZd1AkebHlwXDcafYLkbja+33NTcW/u1w90ENr8XT1DJIirf6VUvsnoxdjZSVJDTxeT1tz77JsLY9fjMEKwSaibvcm3UgRhGXQNl6N8Cn3+MSfBhmF+bjMT6mzexD7nX+vkAdPrA9pmkPQkerVOP75QFtRl9zrP9+3yoDHMpoOAmrNkQvZnaSczEGPNphG2gqNEf7NNJPSZp7ouEBD7GYQe/sKyySAUonl6KERcRkTK4KO9LXy1EAEr2q56Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zSzVi5RgOd5CLDpczt3HtT4LxKMxCcnCN+BUPMel700=;
- b=ytljEtW1fZF4i8bj0MblwmlYQIWS+N/9AGx5dyNrJX0lASpB6Jhv52IX4jyHXVAWmdjQFIOtZtMKLqvpLMWbBrOsccWK2iGA8+ix1q9EIIY5IBpazYEn7n2Wx76g9bHwrMM9+rl1D7dqhKeGT/Zm9YpbeAuBpfWan0zglUl/323XiN8odlGTinbJIPl7JcdPK4tngen0hNF9Ty5lm7LziGXorJhaEGDPIOLy1uDuNEotnkjmJPL/aw9e7IFNQTnunZ8fY5NN3EmZQOcvCLTTeRiBEGOIq/wc9r7ytJh3mC0c2VAwiTR7bqhbfj4gkeBSFGUule03ZIpRq/mdCP4dlg==
+ bh=Ff5Ah81/1a8xW/8fJDyPpHer9BgsG2oKhqOYTwiuev8=;
+ b=BNdX4wNSOx72Tfd4STSrCzVz0Sj1pWO5hmIxtxQx1zqyvt1fqkcpQOLgvls5BFgag7dxeXYTXnvQPeS4hWIu4CNuEFGjb0abUtnCaxEvzewomnlYHby4qrMCudiHZaZ9IrM2/PSa+dJfiAhDkhhFK4lSx9913USo2tDvVFP//U0iVYgJ7EY2UVeLqCYcfuhHjm95tugPfl+qvjXaIdIkhecmJnZXEIzK29VCNiT9dbBj9LcpdMtFySfYeMSGNdZtAOX9BYwA8TI0iu9II6jUlQWuAj0qzT58dLWI1M97nViiFizeJPyVlFH08V4dQlYZ4/KLWKADM2kn6FHe4gQbBg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -103,25 +103,26 @@ Received: from SJ0PR11MB7704.namprd11.prod.outlook.com (2603:10b6:a03:4e7::5)
  by DS6PR11MB989080.namprd11.prod.outlook.com (2603:10b6:8:46b::24) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 06:33:42 +0000
+ 2026 06:33:51 +0000
 Received: from SJ0PR11MB7704.namprd11.prod.outlook.com
  ([fe80::a8b5:7722:c11b:63c5]) by SJ0PR11MB7704.namprd11.prod.outlook.com
  ([fe80::a8b5:7722:c11b:63c5%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 06:33:42 +0000
+ 06:33:50 +0000
 From: "Xu, Even" <even.xu@intel.com>
 To: Emfox Zhou <emfox@debian.org>, "Sun, Xinpeng" <xinpeng.sun@intel.com>,
 	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
 CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v11 2/6] HID: intel-thc-hid: intel-ipts: bring up the port
-Thread-Topic: [PATCH v11 2/6] HID: intel-thc-hid: intel-ipts: bring up the
- port
-Thread-Index: AQHdgsrI8TAzVKLZEUO/ES0C5VWjlLdVoynQ
-Date: Thu, 10 Dec 2026 06:33:42 +0000
-Message-ID: <SJ0PR11MB770454E76419CDB6E3E1489BF4542@SJ0PR11MB7704.namprd11.prod.outlook.com>
+Subject: RE: [PATCH v11 4/6] HID: intel-thc-hid: intel-ipts: add the HID
+ device
+Thread-Topic: [PATCH v11 4/6] HID: intel-thc-hid: intel-ipts: add the HID
+ device
+Thread-Index: AQHdgsrJ7eIv/CU9wE2r9fRFdTaTWbdV13ZQ
+Date: Thu, 10 Dec 2026 06:33:50 +0000
+Message-ID: <SJ0PR11MB7704CA52C43555B5EC3D1F8CF4542@SJ0PR11MB7704.namprd11.prod.outlook.com>
 References: <cover.1796215044.git.emfox@debian.org>
- <20261203020433.2631656-2-emfox@debian.org>
-In-Reply-To: <20261203020433.2631656-2-emfox@debian.org>
+ <20261203020433.2631656-4-emfox@debian.org>
+In-Reply-To: <20261203020433.2631656-4-emfox@debian.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -130,42 +131,42 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: SJ0PR11MB7704:EE_|DS6PR11MB989080:EE_
-x-ms-office365-filtering-correlation-id: cc473d8c-98c7-408d-f361-08df568788c0
+x-ms-office365-filtering-correlation-id: 11b671e0-7508-4779-c3f7-08df56878dbf
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|261009220027099003|261022105027099003|261026140227099003|38070700021|10067099003|261021123027099003|56012099006|261028144727099003|261102123227099003|261021135927099003|261009221227099003|261009221727099003|261009223027099003|261009223327099003|261026121527099003|261021121427099003|261022075727099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
-x-microsoft-antispam-message-info: gZCNMWBf02+AzlETBAYxYTXwnbScsYFvh6uD/ukAuUhk73CduwT4voLqCC3cUDDu+OKBYC+peUufQNa0jmXJgWeft9rSznFoUZY3FQiT1s2qgAro9pofXaVjwuuk26KhKGPxPlvuWgglXsotiMCmD4+lgMk9cLhl8I2Wq2x4yvSCa/p27PTY/UEUEhoAKT7oq5xr8Rx+PLKnNsVDBjBn51ceZCRLy1xR60rdTLwSxyC7oa1Kp3wA7WncDxOycISh9K8iPG5BXYjHtM3P7pPb+DiDw1S3H08ynsOvMIhSXv2CHPxUQSuArpNbsQHduWVDOtBIMY+RvxNUoeIBrl1s1ABKQYg9oOPKotI6zOcrOZZdhMnUpfBbRIvyG0GgS5HMk8kcxYTiwQITH0miR9XYPRIKCfKTtSFvf6VEM9PZ8uy1gWJl6v2NYzGTUO3h2NxKY9U4IuuC64l2K6b2IeVntkxUBCy/fvxy2XGfEkz0EPPNdprXsSmPdnJu30JTitEoYlMTsed5XqHV2ZTVQ/gOWTEMH6WWq1kMVijv1JY0Z9s03hcsW5sh/KVB7FTxEmOwlCP/OHezsevbRFuS2lpPqHQdbzjOIgXDjIdqSj2r/wabZRvhimRCOq6DT8lGMqVQgdjw3Q9V0mfPygqi9aw2EqrEhL9XR0rYqoWpSTO02dSGLs7xlThhbi/VM863YaVVTYflvnJ0MG9Gfs4XOantW9G4yhfxSWgXtPc+7ctdKAI=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(261009220027099003)(261022105027099003)(261026140227099003)(38070700021)(10067099003)(261021123027099003)(56012099006)(261028144727099003)(261102123227099003)(261021135927099003)(261009221227099003)(261009221727099003)(261009223027099003)(261009223327099003)(261026121527099003)(261021121427099003)(261022075727099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|261009220027099003|261022105027099003|261026140227099003|261021133027099003|38070700021|10067099003|261021123027099003|56012099006|261028144727099003|261102123227099003|261021135927099003|261009221227099003|261009221727099003|261009223027099003|261009223327099003|261021130227099003|261026121527099003|261026135527099003|261026130827099003|261022113327099003|261021121427099003|261022075727099003|261022115727099003|18002099003|22082099003|11063799006|5023799004|4143699003|3023799007;
+x-microsoft-antispam-message-info: I3IYNqim6omLQvSNFgJkSsqfOA21xBYOxsimcJ++tneAVvdmTXhAcSRWT6Lh8+4t8eGb7WkCWjJK6/yIc53DOm+YoqV1b4O/zlsPlFEkPNVhQSHaVBeDo6TxyvhJRVrXAfMLa+yDhOIgEHATUxMiMGuEWoY/zc7Bv2MX2apm05d5/5co4/nGRvxIJzJMUAUVzlsVRrQVI3xs/q//mr9sPf/ZKF+B+5RM1D0Ffm95Bk7g09Jdm+dBKNuo0mBnAYWVZFUy0f1R8bybwDMioqMBIjPzHMMkz4+l/ECcT7+h73KB88C5JmVEynwdW1ovsl1lMnxoSjOCBZ4FJ1K4P6RBFs9W/R2sxEYzihHuixINxgPysVuBEnJsLWddkIg8euJ/LD+W7+8789itFnfJ8DawIjmXY1TToIK3JTl3hY4LeO39JI0BF1qzQz9EY8b6mw1MoLCwRTBkY1RitJ/i6nwmCEELB/5/+6kGDe8uJGorLWQapPW0QUzBfbtmmd8aqiRSf7obP5If0uhDYcGb7BEDLKXOrePVZY1gfCJV1KxqcqYehoeXJ9b9ygO3quSHtusFZSypGheJvTDS8s/SUtnDbczmlUgcgJJSkLyXMFd1uJtS0BZKm6RgedLU//ienU8q3ma/9RY+29K6nQT+cIn+beMhs7kWVUgEtchkv1ljsHRC/YWbZdmLVbj80OgMy9dC7W/440h9pDIm9jg/SipYFqq+0Y4VBYy48dEmm2l6HOs=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(261009220027099003)(261022105027099003)(261026140227099003)(261021133027099003)(38070700021)(10067099003)(261021123027099003)(56012099006)(261028144727099003)(261102123227099003)(261021135927099003)(261009221227099003)(261009221727099003)(261009223027099003)(261009223327099003)(261021130227099003)(261026121527099003)(261026135527099003)(261026130827099003)(261022113327099003)(261021121427099003)(261022075727099003)(261022115727099003)(18002099003)(22082099003)(11063799006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?Cwy+3HYMshZ9Yvlp+kwzpAFnr/+FF5oxtP5ebts9Q77z70UxSLW0GCywTXSY?=
- =?us-ascii?Q?8DkgutaeOpq1RykoK7/+/qFikVPiUPOMIcPLeEzwB1v+MYSP+VGpt5b7YYGQ?=
- =?us-ascii?Q?XMmvwdMryXJDThOGIWu9kfvYwf9i0ihxeBjjUHvakORrE5D4mTm8drrDt2wk?=
- =?us-ascii?Q?FH1KybKzw7pZCFfJ5513z11tgX9ZSMzDdsUUkKuXYYuDfo4xeVTPaOSo0Co8?=
- =?us-ascii?Q?/pyeWYfOLtcfr0k6EPnqM0LDGZs9I3LJDhfXbkNovROnLf56R7c9C/fzU/MQ?=
- =?us-ascii?Q?TAuAGQrnkYfYc33lqfQq/28x9aAQO3soxbJmhRm+sIX0ovIndVdJm2bFQExl?=
- =?us-ascii?Q?wkZiHoaa0zN3zRJvQYkr0yWm3oJtit6asDuDu2DuVUJ41IMaX1aa42N3LBR8?=
- =?us-ascii?Q?35xzMt+JuZokQ42kQFMRfoYTAIMuD2qmOpZX7l3YtbJMpJXf8DTooTBujQjr?=
- =?us-ascii?Q?3irV806y7DDVJLWpV7irt7putfh6ZwpMLqDC20fK0t8NdKx0y3JBQOE2FMoy?=
- =?us-ascii?Q?gIB19qhor6haODIafWkzpGtJPh2BrkekgdoMhZQ5xykhxD2caMiXBlYZCb24?=
- =?us-ascii?Q?nqLYcOdMmYBWvjIkBNkQsT7evMPfoMGST3GSkqxXi94hTjC1XRasATJ45xrZ?=
- =?us-ascii?Q?WUSYCx6v2o188bQl54/BAxiZM6R2NpGQ3rWSVnGiwHx+9eylPKlEGoH197Qw?=
- =?us-ascii?Q?BZtFSufhDgWDuGZZFS/mYTd43yFT6s/evUUB9fzw+BtPotiTgeBTG+TDW6rB?=
- =?us-ascii?Q?ozJKPY0VdwCWSm9aYIJNt8+gZ7l8/RYFKNFNQ21azsg8b2lSCBoHzRN1z17g?=
- =?us-ascii?Q?7kQ5FxwY9EV1beNZoQWi4gNVXln+dBYhIYkzCom1fD40+BoCMVh1aflN38ra?=
- =?us-ascii?Q?DNPoyCkavR2mSarjweCOP5AsgaBJEIicqXXU62QtdlY6y1gzY1uFZCP4HmFb?=
- =?us-ascii?Q?orxwraWd0mOTkPfE5DLOl22t5CGbH7fgMtFtstGcs/7sn3oo+w3Nv8x7QOFI?=
- =?us-ascii?Q?e0ZIZKOrG0kwES7c3PfVVGVe6hDbvHh5RzzurFDLRC7TkNI+WJTR7Ttuj/Wr?=
- =?us-ascii?Q?RNgfwO3/aEim2Z4Ja5/D6EgT7H27ZVfTjvNYdbS3XZb9YNxjFnAMWMbBA4Ar?=
- =?us-ascii?Q?KExrzl7zpQfrVhzwdAo+HRS0FcDIIPCzf5Qfnhe6BLytPWxME3LNLH2mpknW?=
- =?us-ascii?Q?Nl1mVd7pf2H/LdVSYMBtGGvRoenJiFIzJpNtVWgvqMepwT1N55H78AzdkU/m?=
- =?us-ascii?Q?k1mdW1pLIroLw9xGd8yPtERMxYSknZNlDnSpyymzoOuRlaiOIfm0xdLeuHL1?=
- =?us-ascii?Q?lfMyL/2y0MeW+YAkQZiuiOOaarid98jOcjijlRGYgMtwa8P0vt4G3B9ayB78?=
- =?us-ascii?Q?46VyvMMgJBD0wEOibWWvOjf92lYdrW5lam7C2mY25PPP6AKaMhoBEsK+Qiir?=
- =?us-ascii?Q?yBtr6P3OAOf4wWSi6TrN2FWmc2pAMqVMxReG8bMV6IHymVBkBsLVS7QURv2W?=
- =?us-ascii?Q?NNWVzkBUktID/e5p2tYcVciRGedt4GNo/fsY7vWH4wV6FwpSf6IfeX5B9Hhi?=
- =?us-ascii?Q?q/zADRfDkJVOUN/eiYBGA/pAXeBNL1hQVZ6LEgc4m+zgrqFbLm8b/P/P8i9K?=
- =?us-ascii?Q?6WTak68jwbTQR5Yv6g76SUa/Nw4bZ4A0ja5p+pf9X654hx3YuLz30BYTOeq/?=
- =?us-ascii?Q?ZxScRLGiODNKiru4046Hyj9Uck5Id3ogLpSEFneFmQS3M4bo?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?1hPu4A2DHs/yWZFVC+z8s16zAcwluuhl9uB448iTK6F73Qh6zVvGovUyl0Ua?=
+ =?us-ascii?Q?Zf9s1otDQ6+QHg4RGNNKqzN24t4z2vcs+EJJAAZNFrftfWuO+rATbNJlTtzb?=
+ =?us-ascii?Q?3ngT/TLs/MSFDSWajV4oUshfdM3pY+rzUlATg/5GU98MQoq8yjXjUt2vmKP3?=
+ =?us-ascii?Q?au34GifWtl2/7WBzsIiS8fkBzVq6+uA70hXOKETHYBFE3zECrok+4CoL6AHp?=
+ =?us-ascii?Q?iSipLega2IUushFbZvw/7u1Y1uSN22WFJWl4kx8YIr7Owk79KsryWk03MRTr?=
+ =?us-ascii?Q?KVfdDsmUpOJO0MSYugINZDDL1gKnGf76XKv7TZaSYB82by6eScLG377Pspkh?=
+ =?us-ascii?Q?9C5gnM5KWj7YvuxrcFitBIfMa+vlRixJ8Fy6s2wpsWDaZ1souOBt8wObbHeP?=
+ =?us-ascii?Q?XYz2O5iYM7v3IW4bDZBbjCM4pPJill2EUB0wI5iL9dklwwssxtdVC9GHTOFd?=
+ =?us-ascii?Q?GzJOVjP4RHyJLErgJ1nS6o6LOITmT4f7LgcEqL9gTY3ntAv47xzGqq3VO8Nn?=
+ =?us-ascii?Q?KIFTjrOnVuiru+SZoKYU0va63TkWbDOxAji8Bh1Bb7iySE24100k+Rc7T0VT?=
+ =?us-ascii?Q?pSzxgwnBiOha8zS2LX8ayF1ry9smijL4KrPGT8KTMyyFUFFfWpPzWeOXxtEf?=
+ =?us-ascii?Q?jNdGS9d0LnQzKzgRYEiY0443eHJS2F3oENikKSvk30/k7y6BgSb3agkYhCV0?=
+ =?us-ascii?Q?KN71NbQ6UwvRh7jGEmPGcpdXopDm2tau88D8kMzxOMzCzkxovEO2lz0zeuBI?=
+ =?us-ascii?Q?mffCso/F+aC2TwBupm5eKwLnf3E9eVPCecdJUI3d8uKzS8TEySRafycz3Fmj?=
+ =?us-ascii?Q?f4qyIMyvEGao0GeFWu4//aF0EQZk4fubj6uKqQl9WVGi5pyKa5Lt43l6h59a?=
+ =?us-ascii?Q?VT5f84XSfvMvr2WaoysIdG9aUiLfRC1tUhIJcDgokQk2NFxZxiwOsSQlZi8L?=
+ =?us-ascii?Q?G2ihba9MnMSzzYElc4KZuuZ/U7EYADZXkddzrXcVPHU8EGn2iNb641LHnKyo?=
+ =?us-ascii?Q?wGZYcjqspsJhrSwHnJuZLeqpbkwPXKePBWWwK+q/upT1lkXay3K5GtnfAgOe?=
+ =?us-ascii?Q?PaH1NAu1Gcu1eSFk5+0ORBeb+dubMj2924ttcrFEwg9CEvuQwnDX7n8fAOYI?=
+ =?us-ascii?Q?86bYTmzuN9P/+2BrdVsIcPIqRujynj02VUn8g9jCdII4s4gcZpsUHbhqOdxl?=
+ =?us-ascii?Q?o+XuTQ7mPlsWVSEFkmb/841TguVe0DxioFItiOpfWvldNDggs1v1kS07bTdG?=
+ =?us-ascii?Q?7iGTyRuN2LeRYNfJkctU9PmEaqQwI9Ja3TG9C+3bZy6YXMg8z1Oubx8x2w3f?=
+ =?us-ascii?Q?JEwqM//Ioj6IlqfW/bSv+rSS6hNLeeT95iQdasiSyWzSn9HiQOojvuwUm5cp?=
+ =?us-ascii?Q?kQ2dRk+dyO9gZF0/2aQHP/VwMhn6+x2YYxc716VkKIqZ254YEia5QS9NrG93?=
+ =?us-ascii?Q?F5dsuX3eZcRvAp6ux7VthHPDFOQfLKePcJc4VXGk1xmnEiL+BwVIKvB9II02?=
+ =?us-ascii?Q?xMiH+REsaJTHcSrSZ1nGgTWUt/uGL2ehLBC9ExYESxF0s+6mGap4ukLHFSqu?=
+ =?us-ascii?Q?j+q83+UriGQK8r+fGMld/E7RuoG4YWTYMF+GglU+8ESNjJLKFtlUf9LnMmq+?=
+ =?us-ascii?Q?WHrH9KSvuEq7wVPszcZ/58SIItqgFTT+joJNBSQk7J5n//o8rqmWJyYhzwHf?=
+ =?us-ascii?Q?zbTkT1F5yBUXEKM0YvRNf/ENqHwrtMFP+SoxJZHyqauRYdNL?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -177,16 +178,16 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: PGkgBdIG+0ih9BlSTrG0rU1Dl2arFEZQVZtvr6EKQTIQXa3ahYKg70DaOQv5uCuKCceIfmW4+CKABBBeJAOtq3cRptGRJfFOy+8VCKAGmtXZqFYn1Z50hzW4o7QM51VOjmFj9fW6xoxcP8f7MySkSA0f+6GuKwoMXGDLYs8VeNJ/gTdhBskm/AvTjOvyXjGR8uwkeDxl71YOZtrqz639q9wb2B5sRd5aZXQ9SU7gM4cQuJ+vOUMjIypMewAPNToRM5pmyLXbtjEYNze6fFZsNqnAWChCowxXjE5x4OdHXsw8aXi3jTPgzfEHzKjVLZCyb9adrE/J7e1p/9JE5GZkpw==
+X-Exchange-RoutingPolicyChecked: hhWdjN0V52sUyLcm1MlweVilwj85aM5xlNQdabvM+I5I6Rga0oJIC3QGDIExakvbSsh6fAX0AnAS0OBIvo4p7T+xbYNFCrC18lcJ4Yhn/j05MBYEvN654rrjb18hBaypKHsvmeOMp2lz8JM8Or51te95eazIOFS7brGheP++DCAm+0XkRUFNsgUafZTXZh+UGWcq0hfJYsb9Zdmoqp/k5xdjMvUTMFbRl3nh893v+akAoJ7daxj39SZa/FjoA6aDKeQ6En1LFY6UyPok2SN8tz/3nULAQU3FU3yqCP+PCOhWr7/7qt0bf6W/56huHjNx6MeEWXGijJZyIYFQrIfabg==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB7704.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc473d8c-98c7-408d-f361-08df568788c0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 06:33:42.4472
+X-MS-Exchange-CrossTenant-Network-Message-Id: 11b671e0-7508-4779-c3f7-08df56878dbf
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 06:33:50.8147
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: SbkJW5vaHHdmds+qmBzKehEHRotcdeiPIWS8AuyJfcCZ9o2oAVo3kQPihNF5bFRkST7EY6PNV0/mEilIJjq5Og==
+X-MS-Exchange-CrossTenant-userprincipalname: t9E4ISYszbjGX1HB+jaOxhuXtILd6Eq7a/oIKu+Sfsi7mYiYuqfTqRRjiPV/l+GAJfDHQHve48ky22tilw5zTQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB989080
 X-OriginatorOrg: intel.com
 
@@ -199,608 +200,358 @@ X-OriginatorOrg: intel.com
 iri
 > Kosina <jikos@kernel.org>; Benjamin Tissoires <bentiss@kernel.org>
 > Cc: linux-input@vger.kernel.org; linux-kernel@vger.kernel.org
-> Subject: [PATCH v11 2/6] HID: intel-thc-hid: intel-ipts: bring up the por=
-t
-
-HID: intel-thc-hid: intel-ipts: Add the IPTS driver framework
-
+> Subject: [PATCH v11 4/6] HID: intel-thc-hid: intel-ipts: add the HID devi=
+ce
 >=20
-> Add the port driver: select the SPI port, reset the controller, read its =
-configuration
-> block over PIO, apply the SPI timing it reports and enable the touch engi=
-ne.
-> Teardown holds the controller in reset.
-
-Some THC ports communicate with touch controllers using IPTS framing
-over SPI rather than HIDSPI. Add a IPTS port driver to support those cases.
-
-This patch adds the IPTS driver framework with PCI device matching and
-port initialization and teardown support. This prepares the controller
-for IPTS communication using its configuration block.
-
-Generally, a commit message should concisely explain why the patch is neede=
-d, what it does, and any impacts or limitations (if have).
-
-Hope you can go through all your patch commit messages and refine them if n=
-eeded.
-
+> Register a HID device for the port and implement its callbacks, with the =
+descriptor
+> and feature handshakes in ipts-hid.c.
 >=20
 > Signed-off-by: Emfox Zhou <emfox@debian.org>
 > ---
->  drivers/hid/intel-thc-hid/Kconfig             |  13 ++
->  drivers/hid/intel-thc-hid/Makefile            |   4 +
->  .../intel-thc-hid/intel-ipts/ipts-protocol.c  | 212 ++++++++++++++++++
->  drivers/hid/intel-thc-hid/intel-ipts/ipts.h   | 140 ++++++++++++
->  .../hid/intel-thc-hid/intel-ipts/pci-ipts.c   | 124 ++++++++++
->  5 files changed, 493 insertions(+)
->  create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
->  create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts.h
->  create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+>  drivers/hid/intel-thc-hid/Makefile            |   1 +
+>  .../hid/intel-thc-hid/intel-ipts/ipts-hid.c   | 267 ++++++++++++++++++
+>  .../intel-thc-hid/intel-ipts/ipts-protocol.c  |   7 +
+>  drivers/hid/intel-thc-hid/intel-ipts/ipts.h   |   2 +
+>  4 files changed, 277 insertions(+)
+>  create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
 >=20
-> diff --git a/drivers/hid/intel-thc-hid/Kconfig b/drivers/hid/intel-thc-hi=
-d/Kconfig
-> index 9d74e53b8..40e3ce198 100644
-> --- a/drivers/hid/intel-thc-hid/Kconfig
-> +++ b/drivers/hid/intel-thc-hid/Kconfig
-> @@ -40,4 +40,17 @@ config INTEL_QUICKI2C
->=20
->  	  Say Y/M here if you want to support Intel QuickI2C. If unsure, say N.
->=20
-> +config INTEL_IPTS
-> +	tristate "Intel Touch Host Controller IPTS mode"
-> +	depends on INTEL_THC_HID
-> +	help
-> +	  Support for THC ports in IPTS mode. Instead of HIDSPI these ports
-> +	  drive the touch controller over plain SPI and carry its reports in a
-> +	  private framing. This driver brings such a port up and reads the
-> +	  controller's configuration block, which describes the report
-> +	  framing.
-> +
-> +	  Say Y/M here if you have an Intel touch controller that runs in IPTS
-> +	  mode. If unsure, say N.
-> +
->  endmenu
 > diff --git a/drivers/hid/intel-thc-hid/Makefile b/drivers/hid/intel-thc-h=
 id/Makefile
-> index f1182253b..a3d6f8b18 100644
+> index a3d6f8b18..34e8aaeb2 100644
 > --- a/drivers/hid/intel-thc-hid/Makefile
 > +++ b/drivers/hid/intel-thc-hid/Makefile
-> @@ -20,4 +20,8 @@ intel-quicki2c-objs +=3D intel-quicki2c/pci-quicki2c.o =
- intel-
-> quicki2c-objs +=3D intel-quicki2c/quicki2c-hid.o  intel-quicki2c-objs +=
-=3D intel-
-> quicki2c/quicki2c-protocol.o
+> @@ -23,5 +23,6 @@ intel-quicki2c-objs +=3D intel-quicki2c/quicki2c-protoc=
+ol.o
+>  obj-$(CONFIG_INTEL_IPTS) +=3D intel-ipts.o  intel-ipts-objs +=3D intel-i=
+pts/pci-ipts.o
+> intel-ipts-objs +=3D intel-ipts/ipts-protocol.o
+> +intel-ipts-objs +=3D intel-ipts/ipts-hid.o
 >=20
-> +obj-$(CONFIG_INTEL_IPTS) +=3D intel-ipts.o intel-ipts-objs +=3D
-> +intel-ipts/pci-ipts.o intel-ipts-objs +=3D intel-ipts/ipts-protocol.o
-> +
 >  ccflags-y +=3D -I $(src)/intel-thc
+> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c b/drivers/hi=
+d/intel-thc-
+> hid/intel-ipts/ipts-hid.c
+> new file mode 100644
+> index 000000000..491029468
+> --- /dev/null
+> +++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+> @@ -0,0 +1,267 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * HID device for THC ports in IPTS mode.
+> + */
+> +
+> +#include <linux/hid.h>
+> +#include <linux/string.h>
+> +
+> +#include "ipts.h"
+> +
+> +static bool thc_ipts_idle(const struct thc_ipts *idev) {
+> +	return !READ_ONCE(idev->recover_pending) &&
+> +	       !READ_ONCE(idev->recovering) &&
+> +	       !READ_ONCE(idev->stopping);
+> +}
+> +
+> +static int thc_ipts_hid_parse(struct hid_device *hdev) {
+> +	struct thc_ipts *idev =3D hdev->driver_data;
+> +	unsigned long timeout =3D
+> msecs_to_jiffies(THC_IPTS_REQ_TIMEOUT_MS);
+> +	u64 zero =3D 0;
+> +	unsigned int retries =3D 0;
+> +	int ret;
+> +	int try =3D 0;
+
+Please follow reverse Christmas tree ordering for variable declarations.
+
+> +
+> +	/* A descriptor from a previous start is not this one's. */
+> +	WRITE_ONCE(idev->have_desc, false);
+> +
+> +	while (try < THC_IPTS_REQ_TRIES) {
+> +		/* An answer that landed after a wait expired is taken here. */
+> +		if (smp_load_acquire(&idev->have_desc))
+> +			break;
+> +
+> +		/* The controller ignores the eight byte argument. */
+> +		ret =3D thc_ipts_send(idev, THC_IPTS_TX_GET_DESC, &zero,
+> +				    sizeof(zero), NULL);
+> +		/*
+> +		 * Both dropped the frame: try again.
+> +		 */
+> +		if (ret =3D=3D -EAGAIN || ret =3D=3D -ETIMEDOUT) {
+> +			if (++retries > THC_IPTS_REQ_TRIES ||
+> +			    !wait_event_timeout(idev->wq,
+> +						thc_ipts_idle(idev), timeout))
+> +				break;
+> +			continue;
+> +		}
+> +		if (ret)
+> +			return ret;
+> +
+> +		try++;
+> +		wait_event_timeout(idev->wq, READ_ONCE(idev->have_desc),
+> +				   timeout);
+> +	}
+> +
+> +	/* Pairs with the release in thc_ipts_descriptor(). */
+> +	if (smp_load_acquire(&idev->have_desc) && idev->desc_len > 0) {
+> +		/* The receive buffer holds more than a descriptor may be. */
+> +		if (idev->desc_len > HID_MAX_DESCRIPTOR_SIZE) {
+> +			dev_err(idev->dev,
+> +				"report descriptor of %zu bytes is too large\n",
+> +				idev->desc_len);
+> +			return -EINVAL;
+> +		}
+> +
+> +		return hid_parse_report(hdev, idev->desc, idev->desc_len);
+> +	}
+> +
+> +	dev_err(idev->dev, "controller did not return a report descriptor\n");
+> +
+> +	return -ETIMEDOUT;
+> +}
+> +
+> +static int thc_ipts_get_feature(struct thc_ipts *idev, unsigned char rep=
+ortnum,
+> +				u8 *buf, size_t len)
+> +{
+> +	unsigned long timeout =3D
+> msecs_to_jiffies(THC_IPTS_REQ_TIMEOUT_MS);
+> +	/* Given by the send below, which only a frame that went out gets. */
+> +	unsigned int seq =3D 0;
+> +	int ret;
+> +
+> +	/*
+> +	 * One request at a time, and the wait happens without the lock: a
+> request
+> +	 * from the handler thread would wait for itself.
+> +	 */
+> +	mutex_lock(&idev->feature_lock);
+> +
+> +	/*
+> +	 * The answer carries only the ID, so a late one cannot be told from th=
+e
+> +	 * next: after a timeout the channel stays shut.
+> +	 */
+> +	if (idev->feature_off) {
+> +		mutex_unlock(&idev->feature_lock);
+> +		return -EIO;
+> +	}
+> +	if (idev->feature_pending) {
+> +		mutex_unlock(&idev->feature_lock);
+> +		return -EBUSY;
+> +	}
+> +
+> +	WRITE_ONCE(idev->feature_done, false);
+> +	idev->feature_id =3D reportnum;
+> +	idev->feature_pending =3D true;
+> +	mutex_unlock(&idev->feature_lock);
+> +
+> +	/*
+> +	 * A refusal wrote nothing: the channel stays open.
+> +	 */
+> +	ret =3D thc_ipts_send(idev, THC_IPTS_TX_GET_FEATURE, &reportnum, 1,
+> &seq);
+> +	if (ret) {
+> +		mutex_lock(&idev->feature_lock);
+> +		idev->feature_pending =3D false;
+> +
+> +		/*
+> +		 * The frame may be out there: its answer cannot be told apart.
+> +		 */
+> +		if (ret =3D=3D -ETIMEDOUT)
+> +			WRITE_ONCE(idev->feature_off, true);
+> +		mutex_unlock(&idev->feature_lock);
+> +
+> +		if (ret =3D=3D -ETIMEDOUT)
+> +			dev_err(idev->dev, "feature report %u not
+> acknowledged\n",
+> +				reportnum);
+> +
+> +		return ret;
+> +	}
+> +
+> +	wait_event_timeout(idev->wq, READ_ONCE(idev->feature_done) ||
+> +			   READ_ONCE(idev->recover_seq) !=3D seq ||
+> +			   READ_ONCE(idev->recover_pending) ||
+> +			   READ_ONCE(idev->recovering) ||
+> +			   READ_ONCE(idev->stopping), timeout);
+> +
+> +	mutex_lock(&idev->feature_lock);
+> +	/* An answer that landed while the wait was expiring counts too. */
+> +	if (!idev->feature_done) {
+> +		/*
+> +		 * A reset dropped whatever was queued: nothing to wait for.
+> +		 */
+> +		if (READ_ONCE(idev->recover_seq) !=3D seq ||
+> +		    READ_ONCE(idev->recover_pending) ||
+> +		    READ_ONCE(idev->recovering) ||
+> +		    READ_ONCE(idev->stopping))
+> +			ret =3D -EIO;
+> +		else
+> +			ret =3D -ETIMEDOUT;
+> +
+> +		idev->feature_pending =3D false;
+> +		/*
+> +		 * Only a timeout leaves a frame out there.
+> +		 */
+> +		if (ret =3D=3D -ETIMEDOUT)
+> +			WRITE_ONCE(idev->feature_off, true);
+> +		mutex_unlock(&idev->feature_lock);
+> +
+> +		if (ret =3D=3D -ETIMEDOUT)
+> +			dev_err(idev->dev, "no feature report %u\n",
+> reportnum);
+> +
+> +		return ret;
+> +	}
+> +
+> +	/* The payload is the report as user space writes it: ID first. */
+> +	len =3D min(len, idev->feature_len);
+> +	if (len)
+> +		memcpy(buf, idev->feature, len);
+> +	idev->feature_pending =3D false;
+> +	mutex_unlock(&idev->feature_lock);
+> +
+> +	return len ?: -EPROTO;
+> +}
+> +
+> +static int thc_ipts_hid_raw_request(struct hid_device *hdev,
+> +				    unsigned char reportnum, __u8 *buf,
+> +				    size_t len, unsigned char rtype,
+> +				    int reqtype)
+> +{
+> +	struct thc_ipts *idev =3D hdev->driver_data;
+> +	u32 code;
+> +	int ret;
+> +
+> +	if (!buf || !len)
+> +		return -EINVAL;
+> +
+> +	if (reqtype =3D=3D HID_REQ_GET_REPORT && rtype =3D=3D
+> HID_FEATURE_REPORT)
+> +		return thc_ipts_get_feature(idev, reportnum, buf, len);
+> +
+> +	if (reqtype !=3D HID_REQ_SET_REPORT ||
+> +	    (rtype !=3D HID_OUTPUT_REPORT && rtype !=3D HID_FEATURE_REPORT))
+> +		return -EOPNOTSUPP;
+> +
+> +	code =3D rtype =3D=3D HID_OUTPUT_REPORT ? THC_IPTS_TX_OUTPUT :
+> +					    THC_IPTS_TX_SET_FEATURE;
+> +
+> +	ret =3D thc_ipts_send(idev, code, buf, len, NULL);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The raw request returns a byte count, which hidraw forwards. */
+> +	return (int)len;
+> +}
+> +
+> +static int thc_ipts_hid_start(struct hid_device *hdev) {
+> +	return 0;
+> +}
+> +
+> +static void thc_ipts_hid_stop(struct hid_device *hdev) { }
+> +
+> +static int thc_ipts_hid_open(struct hid_device *hdev) {
+> +	return 0;
+> +}
+> +
+> +static void thc_ipts_hid_close(struct hid_device *hdev) { }
+> +
+> +static const struct hid_ll_driver thc_ipts_ll_driver =3D {
+> +	.start		=3D thc_ipts_hid_start,
+> +	.stop		=3D thc_ipts_hid_stop,
+> +	.open		=3D thc_ipts_hid_open,
+> +	.close		=3D thc_ipts_hid_close,
+> +	.parse		=3D thc_ipts_hid_parse,
+> +	.raw_request	=3D thc_ipts_hid_raw_request,
+> +};
+> +
+> +void thc_ipts_hid_remove(struct thc_ipts *idev) {
+> +	if (!READ_ONCE(idev->hid))
+> +		return;
+> +
+> +	hid_destroy_device(idev->hid);
+> +	WRITE_ONCE(idev->hid, NULL);
+> +}
+> +
+> +int thc_ipts_hid_add(struct thc_ipts *idev) {
+> +	struct hid_device *hdev;
+> +	int ret;
+> +
+> +	hdev =3D hid_allocate_device();
+> +	if (IS_ERR(hdev))
+> +		return PTR_ERR(hdev);
+> +
+> +	hdev->ll_driver =3D &thc_ipts_ll_driver;
+> +	hdev->bus =3D BUS_PCI;
+> +	hdev->vendor =3D idev->vendor;
+> +	hdev->product =3D idev->product;
+> +	hdev->version =3D le32_to_cpu(idev->cfg.revision) & 0xffff;
+> +	hdev->dev.parent =3D idev->dev;
+> +	hdev->driver_data =3D idev;
+> +	snprintf(hdev->name, sizeof(hdev->name), "intel-ipts %04X:%04X",
+> +		 idev->vendor, idev->product);
+> +	strscpy(hdev->phys, dev_name(idev->dev), sizeof(hdev->phys));
+> +
+> +	ret =3D hid_add_device(hdev);
+> +	if (ret) {
+> +		hid_destroy_device(hdev);
+> +		return ret;
+> +	}
+> +
+> +	WRITE_ONCE(idev->hid, hdev);
+> +
+> +	return 0;
+> +}
 > diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c b/drive=
 rs/hid/intel-
 > thc-hid/intel-ipts/ipts-protocol.c
-> new file mode 100644
-> index 000000000..5d3d8d400
-> --- /dev/null
+> index 9ef4b3cfa..4877ad87a 100644
+> --- a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
 > +++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-> @@ -0,0 +1,212 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Transport for THC ports in IPTS mode: plain SPI with a private framin=
-g.
-> + */
-> +
-> +#include <linux/delay.h>
-> +#include <linux/string.h>
-> +
-> +#include "intel-thc-hw.h"
-> +#include "ipts.h"
-> +
-> +/* Bulk transfers have no address phase, so the SPI opcode is zero. */
-> +#define THC_IPTS_SPI_OPCODE		0
-> +
-> +/* Clock used until the controller has been read, the slowest known-good=
- one.
-> */
-> +#define THC_IPTS_BOOT_SPI_HZ		7812500
-> +
-> +/* Time the controller needs after reset before it answers on the bus. *=
-/
-> +#define THC_IPTS_BOOT_MS		100
-> +
-> +static int thc_ipts_read_cfg(struct thc_ipts *idev) {
-> +	int ret, try;
-> +
-> +	for (try =3D 0; try < THC_IPTS_CFG_TRIES; try++) {
-> +		u32 got =3D 0;
-> +
-> +		memset(&idev->cfg, 0, sizeof(idev->cfg));
-> +		ret =3D thc_tic_pio_read(idev->thc, 0, THC_IPTS_CFG_SIZE, &got,
-> +				       (u32 *)&idev->cfg);
-> +		if (!ret && got =3D=3D THC_IPTS_CFG_SIZE &&
-> +		    le32_to_cpu(idev->cfg.device_id) =3D=3D THC_IPTS_TIC_ID)
-> +			return 0;
-> +
-> +		if (try + 1 < THC_IPTS_CFG_TRIES)
-> +			msleep(THC_IPTS_CFG_RETRY_MS);
-> +	}
-> +
-> +	dev_err(idev->dev,
-> +		"controller did not answer, last id 0x%08x, error %d\n",
-> +		le32_to_cpu(idev->cfg.device_id), ret ?: -EIO);
-> +
-> +	return ret ?: -EIO;
-> +}
-> +
-> +static int thc_ipts_spi_set(struct thc_ipts *idev, u32 hz, u32 mode) {
-> +	int ret;
-> +
-> +	/* No multi-packet transfers in this mode, so both sizes stay zero. */
-> +	ret =3D thc_spi_read_config(idev->thc, hz, mode, THC_IPTS_SPI_OPCODE,
-> 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return thc_spi_write_config(idev->thc, hz, mode,
-> THC_IPTS_SPI_OPCODE,
-> +				     0, 0);
-> +}
-> +
-> +static u32 thc_ipts_spi_mode(u32 cfg)
-> +{
-> +	if (cfg & THC_IPTS_SPI_QUAD)
-> +		return THC_QUAD_IO;
-> +	if (cfg & THC_IPTS_SPI_DUAL)
-> +		return THC_DUAL_IO;
-> +
-> +	return THC_SINGLE_IO;
-> +}
-> +
-> +static int thc_ipts_touch_set(struct thc_ipts *idev, bool enable) {
-> +	u32 touch =3D le32_to_cpu(idev->cfg.touch_cfg);
-> +
-> +	touch &=3D ~(THC_IPTS_TOUCH_POWER_MASK |
-> THC_IPTS_TOUCH_ENABLE |
-> +		   THC_IPTS_TOUCH_HID_REPORT);
-> +	touch |=3D THC_IPTS_TOUCH_POWER(enable ?
-> THC_IPTS_TOUCH_POWER_ON : 0);
-> +	if (enable)
-> +		touch |=3D THC_IPTS_TOUCH_ENABLE |
-> THC_IPTS_TOUCH_HID_REPORT;
-> +
-> +	return thc_tic_pio_write(idev->thc, THC_IPTS_CFG_TOUCH,
-> sizeof(touch),
-> +				 &touch);
-> +}
-> +
-> +/**
-> + * thc_ipts_port_start - bring one port up
-> + * @idev: port to start
-> + */
+> @@ -629,6 +629,11 @@ int thc_ipts_port_start(struct thc_ipts *idev)
+>=20
+>  	thc_interrupt_enable(idev->thc, true);
+>=20
+> +	ret =3D thc_ipts_hid_add(idev);
 
-Not full kernel doc format=20
+Don't think adding hid device in every port start is a good way.
+thc_ipts_port_start() and thc_ipts_port_stop() will be called every suspend=
+/resume, that means driver will create/remove hid device every suspend/resu=
+me time.
+This not only wastes system resources but also prevents the HID device from=
+ waking the system.
 
-> +int thc_ipts_port_start(struct thc_ipts *idev) {
-> +	u32 hz, mode, cfg, div;
-> +	bool supported;
-> +	int ret;
-> +
-> +	ret =3D thc_interrupt_quiesce(idev->thc, true);
 > +	if (ret)
 > +		return ret;
+> +	WRITE_ONCE(idev->state, THC_IPTS_UP);
 > +
-> +	ret =3D thc_port_select(idev->thc, THC_PORT_TYPE_SPI);
-> +	if (ret)
-> +		return ret;
+>  	return 0;
+>  }
+>=20
+> @@ -672,4 +677,6 @@ void thc_ipts_port_stop(struct thc_ipts *idev)
+>  	/* Wait for a handler that may still look at the ring. */
+>  	synchronize_irq(idev->irq);
+>  	thc_interrupt_enable(idev->thc, false);
 > +
-> +	ret =3D thc_port_supported(idev->thc, &supported);
-> +	if (ret)
-> +		return ret;
-> +	if (!supported)
-> +		return -ENODEV;
-> +
-> +	/* Without this the engines write into the configuration block. */
-> +	thc_spi_input_output_address_config(idev->thc, 0,
-> THC_IPTS_BULK_ADDR,
-> +					    THC_IPTS_BULK_ADDR);
-> +
-> +	/*
-> +	 * Firmware may leave the engines armed with its PRD base: stop them
-> +	 * before the controller pushes frames into stale pages.
-> +	 */
-> +	thc_dma_unconfigure(idev->thc);
-> +	/*
-> +	 * Free tables a failed reset left behind.
-> +	 */
-
-Use one line comment here.
-=20
-
-> +	thc_dma_release(idev->thc);
-> +
-> +	ret =3D thc_ipts_spi_set(idev, THC_IPTS_BOOT_SPI_HZ, THC_SINGLE_IO);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The first configuration read is unreliable without edge detect. */
-> +	thc_int_trigger_type_select(idev->thc, true);
-> +
-> +	/*
-> +	 * Firmware may leave the line released: assert and release it before
-> +	 * asking the controller anything.
-> +	 */
-> +	ret =3D thc_port_reset(idev->thc, false);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Out of reset from here: a teardown has to put it back. */
-> +	WRITE_ONCE(idev->state, THC_IPTS_RESET);
-> +
-> +	msleep(THC_IPTS_BOOT_MS);
-> +
-> +	ret =3D thc_ipts_read_cfg(idev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	idev->vendor =3D le16_to_cpu(idev->cfg.vendor);
-> +	idev->product =3D le16_to_cpu(idev->cfg.product);
-> +	idev->max_rx =3D THC_IPTS_RX_BUF_SIZE(le32_to_cpu(idev-
-> >cfg.buf_sizes));
-> +	idev->max_tx =3D THC_IPTS_TX_BUF_SIZE(le32_to_cpu(idev-
-> >cfg.buf_sizes));
-> +	/* TX_BUF_SIZE() never goes below 64, so only the rx half can fail. */
-> +	if (idev->max_rx <=3D THC_IPTS_RX_HDR_SIZE) {
-> +		dev_err(idev->dev, "receive buffer of %zu bytes is too small\n",
-> +			idev->max_rx);
-> +		return -ENODEV;
-> +	}
-> +	/* The configuration block reports the bus timing as a divisor. */
-> +	cfg =3D le32_to_cpu(idev->cfg.spi_cfg);
-> +	div =3D THC_IPTS_SPI_CLKDIV(cfg);
-> +	if (div) {
-> +		hz =3D THC_IPTS_SPI_BASE_HZ / div;
-> +		if (cfg & THC_IPTS_SPI_CLKDIV8)
-> +			hz /=3D 8;
-> +		/*
-> +		 * Round up: the gear table is rounded to 100 Hz and takes the
-> entry not
-> +		 * above the request.
-> +		 */
-> +		hz =3D DIV_ROUND_UP(hz, 100) * 100;
-> +	} else {
-> +		hz =3D 0;
-> +	}
-> +	mode =3D thc_ipts_spi_mode(cfg);
-> +	if (!hz) {
-> +		dev_warn_once(idev->dev, "controller reports divisor 0\n");
-> +		hz =3D THC_IPTS_BOOT_SPI_HZ;
-> +		mode =3D THC_SINGLE_IO;
-> +	}
-> +
-> +	ret =3D thc_ipts_spi_set(idev, hz, mode);
-> +	if (ret) {
-> +		dev_warn(idev->dev,
-> +			 "cannot follow the SPI timing, going slow\n");
-> +		ret =3D thc_ipts_spi_set(idev, THC_IPTS_BOOT_SPI_HZ,
-> +				       THC_SINGLE_IO);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret =3D thc_interrupt_quiesce(idev->thc, false);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D thc_ipts_touch_set(idev, true);
-> +	if (ret)
-> +		return ret;
-> +	WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * thc_ipts_port_stop - tear one port down
-> + * @idev: port to stop
-> + */
-
-Not full kernel doc format.
-
-> +void thc_ipts_port_stop(struct thc_ipts *idev) {
-> +	if (READ_ONCE(idev->state) >=3D THC_IPTS_CONFIG)
-> +		thc_ipts_touch_set(idev, false);
-> +
-> +	/* Keep the touch IC in reset until the next start. */
-> +	thc_port_reset(idev->thc, true);
-> +	thc_interrupt_quiesce(idev->thc, true);
-> +	WRITE_ONCE(idev->state, THC_IPTS_DOWN); }
+> +	thc_ipts_hid_remove(idev);
+>  }
 > diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts.h b/drivers/hid/in=
 tel-thc-
 > hid/intel-ipts/ipts.h
-> new file mode 100644
-> index 000000000..f8a55ac45
-> --- /dev/null
+> index f27ad7f03..f9a09343e 100644
+> --- a/drivers/hid/intel-thc-hid/intel-ipts/ipts.h
 > +++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts.h
-
-As you already splited ipts.c into HID part and IPTS protocol part, I'd sug=
-gest you also move HID part and IPTS protocol part out of ipts.h and create=
- two new header files for them, and only keep PCI device/driver related def=
-inition in ipts.h.
-It will be clearer.
-
-> @@ -0,0 +1,140 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +#ifndef _THC_IPTS_H_
-> +#define _THC_IPTS_H_
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/build_bug.h>
-> +#include <linux/device.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/types.h>
-> +
-> +#include "intel-thc-dev.h"
-> +
-> +/* Configuration block the controller keeps at address zero. */
-> +#define THC_IPTS_CFG_SIZE		64
-> +#define THC_IPTS_CFG_TOUCH		0x0c
-> +#define THC_IPTS_TIC_ID		0x43495424	/* "$TIC" */
-> +
-> +/* Bulk data window. The DMA engines have to be pointed here, not at zer=
-o. */
-> +#define THC_IPTS_BULK_ADDR		0x1000
-> +
-> +#define PCI_DEVICE_ID_INTEL_THC_LKF_PORT1	0x98d0
-> +#define PCI_DEVICE_ID_INTEL_THC_LKF_PORT2	0x98d1
-> +#define PCI_DEVICE_ID_INTEL_THC_TGL_LP_PORT1	0xa0d0
-> +#define PCI_DEVICE_ID_INTEL_THC_TGL_LP_PORT2	0xa0d1
-> +#define PCI_DEVICE_ID_INTEL_THC_TGL_H_PORT1	0x43d0
-> +#define PCI_DEVICE_ID_INTEL_THC_TGL_H_PORT2	0x43d1
-> +#define PCI_DEVICE_ID_INTEL_THC_ADL_S_PORT1	0x7ad8
-> +#define PCI_DEVICE_ID_INTEL_THC_ADL_S_PORT2	0x7ad9
-> +#define PCI_DEVICE_ID_INTEL_THC_ADL_P_PORT1	0x51d0
-> +#define PCI_DEVICE_ID_INTEL_THC_ADL_P_PORT2	0x51d1
-> +#define PCI_DEVICE_ID_INTEL_THC_ADL_M_PORT1	0x54d0
-> +#define PCI_DEVICE_ID_INTEL_THC_ADL_M_PORT2	0x54d1
-> +#define PCI_DEVICE_ID_INTEL_THC_RPL_S_PORT1	0x7a58
-> +#define PCI_DEVICE_ID_INTEL_THC_RPL_S_PORT2	0x7a59
-> +
-> +/* The block fills in while the controller starts, so $TIC is retried. *=
-/
-> +#define THC_IPTS_CFG_TRIES		10
-> +#define THC_IPTS_CFG_RETRY_MS		100
-> +
-> +#define THC_IPTS_CFG_KNOWN		40
-> +
-> +/* The block as far as this driver reads it, padded to its full size.
-> +*/ struct thc_ipts_cfg {
-> +	__le32	irq_cause;
-> +	__le32	error;		/* protocol error flags, not used */
-> +	__le32	buf_sizes;	/* Rx/Tx sizes, see *_BUF_SIZE() */
-> +	__le32	touch_cfg;	/* touch engine control, writable */
-> +	__le32	touch_state;	/* touch engine state, not used */
-> +	__le32	device_id;	/* THC_IPTS_TIC_ID after a good read */
-> +	__le32	spi_cfg;
-> +	__le16	vendor;
-> +	__le16	product;
-> +	__le32	revision;
-> +	__le32	fw_version;	/* changes on every reset, not a version */
-> +	u8	rest[THC_IPTS_CFG_SIZE - THC_IPTS_CFG_KNOWN];
-> +};
-> +
-> +static_assert(sizeof(struct thc_ipts_cfg) =3D=3D THC_IPTS_CFG_SIZE);
-> +
-> +/* The core is handed the struct itself, so the offsets are part of the
-> +deal. */ static_assert(offsetof(struct thc_ipts_cfg, buf_sizes) =3D=3D
-> +0x08); static_assert(offsetof(struct thc_ipts_cfg, touch_cfg) =3D=3D 0x0=
-c);
-> +static_assert(offsetof(struct thc_ipts_cfg, spi_cfg) =3D=3D 0x18);
-> +static_assert(offsetof(struct thc_ipts_cfg, vendor) =3D=3D 0x1c);
-> +static_assert(offsetof(struct thc_ipts_cfg, product) =3D=3D 0x1e);
-> +static_assert(offsetof(struct thc_ipts_cfg, revision) =3D=3D 0x20);
-> +static_assert(offsetof(struct thc_ipts_cfg, device_id) =3D=3D 0x14);
-> +
-> +/* Buffer sizes are stored as (size / 64) - 1, Rx in bits 13:0, Tx in 23=
-:14. */
-> +#define THC_IPTS_DMA_UNIT		64
-> +#define THC_IPTS_RX_BUF_SIZE(val)	\
-> +	((size_t)(FIELD_GET(GENMASK(13, 0), (val)) + 1) * THC_IPTS_DMA_UNIT)
-> +#define THC_IPTS_TX_BUF_SIZE(val)	\
-> +	((size_t)(FIELD_GET(GENMASK(23, 14), (val)) + 1) *
-> THC_IPTS_DMA_UNIT)
-> +
-> +#define THC_IPTS_TOUCH_ENABLE		BIT(0)
-> +#define THC_IPTS_TOUCH_HID_REPORT	BIT(2)
-> +#define THC_IPTS_TOUCH_POWER_ON	3
-> +#define THC_IPTS_TOUCH_POWER_MASK	GENMASK(5, 3)
-> +#define THC_IPTS_TOUCH_POWER(val)	\
-> +	FIELD_PREP(THC_IPTS_TOUCH_POWER_MASK, (val))
-> +
-> +#define THC_IPTS_SPI_CLKDIV(val)	FIELD_GET(GENMASK(3, 1), (val))
-> +#define THC_IPTS_SPI_CLKDIV8		BIT(4)
-> +#define THC_IPTS_SPI_DUAL		BIT(6)
-> +#define THC_IPTS_SPI_QUAD		BIT(7)
-> +/* Base clock of the SPI gears; the divisor is relative to it. */
-> +#define THC_IPTS_SPI_BASE_HZ		125000000
-> +
-> +/* Code and length in front of the payload; the long one is inbound. */
-> +#define THC_IPTS_RX_HDR_SIZE		64
-> +#define THC_IPTS_TX_HDR_SIZE		8
-> +
-> +/**
-> + * enum thc_ipts_state - how far the port has been brought up
-> + * @THC_IPTS_DOWN: no controller, no buffers, no HID device
-> + * @THC_IPTS_RESET: out of reset, configuration not read yet
-> + * @THC_IPTS_CONFIG: configuration read, engines not configured
-> + * @THC_IPTS_DMA: DMA engines configured and may be written to
-> + * @THC_IPTS_UP: HID device registered
-> + *
-> + * The steps only move forward while the port starts and only backward
-> +while
-> + * it stops. A failure therefore leaves the port at the last step that
-> + * completed, and the teardown knows how far to unwind.
-> + */
-> +enum thc_ipts_state {
-> +	THC_IPTS_DOWN,
-> +	THC_IPTS_RESET,
-> +	THC_IPTS_CONFIG,
-> +	THC_IPTS_DMA,
-> +	THC_IPTS_UP,
-> +};
-> +
-> +/**
-> + * struct thc_ipts - state of one THC port in IPTS mode
-> + * @dev: device used for resources and logging
-> + * @thc: shared THC core context
-> + * @cfg: configuration block last read from the controller
-> + * @vendor: vendor ID the controller reports for its HID device
-> + * @product: product ID the controller reports for its HID device
-> + * @max_rx: largest frame the controller may send, in bytes
-> + * @max_tx: largest frame the driver may send, in bytes
-> + * @state: how far the port has been brought up, see enum
-> +thc_ipts_state  */ struct thc_ipts {
-> +	struct device		*dev;
-> +	struct thc_device	*thc;
-> +	struct thc_ipts_cfg	cfg;
-> +	u16			vendor;
-> +	u16			product;
-> +	size_t			max_rx;
-> +	size_t			max_tx;
-> +	enum thc_ipts_state	state;
-> +};
-> +
-> +int thc_ipts_port_start(struct thc_ipts *idev); void
-> +thc_ipts_port_stop(struct thc_ipts *idev);
-> +
-> +#endif /* _THC_IPTS_H_ */
-> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hi=
-d/intel-thc-
-> hid/intel-ipts/pci-ipts.c
-> new file mode 100644
-> index 000000000..5e826d092
-> --- /dev/null
-> +++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-> @@ -0,0 +1,124 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * PCI glue for the Intel Touch Host Controller in IPTS mode. Ports
-> +that
-> + * the HIDSPI driver already claims are deliberately left out of the ID =
-table.
-> + */
-> +
-> +#include <linux/dma-mapping.h>
-> +#include <linux/module.h>
-> +#include <linux/pci.h>
-> +#include <linux/workqueue.h>
-> +
-> +#include "ipts.h"
-> +
-> +static const struct pci_device_id thc_ipts_pci_ids[] =3D {
-> +	/* Lakefield */
-> +	{PCI_DEVICE_DATA(INTEL, THC_LKF_PORT1, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_LKF_PORT2, NULL)},
-> +	/* Tiger Lake */
-> +	{PCI_DEVICE_DATA(INTEL, THC_TGL_LP_PORT1, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_TGL_LP_PORT2, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_TGL_H_PORT1, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_TGL_H_PORT2, NULL)},
-> +	/* Alder Lake */
-> +	{PCI_DEVICE_DATA(INTEL, THC_ADL_S_PORT1, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_ADL_S_PORT2, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_ADL_P_PORT1, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_ADL_P_PORT2, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_ADL_M_PORT1, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_ADL_M_PORT2, NULL)},
-> +	/* Raptor Lake */
-> +	{PCI_DEVICE_DATA(INTEL, THC_RPL_S_PORT1, NULL)},
-> +	{PCI_DEVICE_DATA(INTEL, THC_RPL_S_PORT2, NULL)},
-> +	{}
-> +};
-> +MODULE_DEVICE_TABLE(pci, thc_ipts_pci_ids);
-> +
-> +static int thc_ipts_probe(struct pci_dev *pci, const struct
-> +pci_device_id *id) {
-> +	struct thc_ipts *idev;
-> +	void __iomem *mem;
-> +	int ret;
-> +
-> +	idev =3D devm_kzalloc(&pci->dev, sizeof(*idev), GFP_KERNEL);
-> +	if (!idev)
-> +		return -ENOMEM;
-> +
-> +	idev->dev =3D &pci->dev;
-> +	pci_set_drvdata(pci, idev);
-> +
-> +	ret =3D pcim_enable_device(pci);
-> +	if (ret) {
-> +		dev_err(idev->dev,
-> +			"cannot enable the PCI function, error %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	pci_set_master(pci);
-> +
-> +	mem =3D pcim_iomap_region(pci, 0, KBUILD_MODNAME);
-> +	ret =3D PTR_ERR_OR_ZERO(mem);
-> +	if (ret) {
-> +		dev_err(idev->dev, "cannot map the register space, error %d\n",
-> +			ret);
-> +		return ret;
-> +	}
-> +
-> +	ret =3D dma_set_mask_and_coherent(idev->dev, DMA_BIT_MASK(64));
-> +	if (ret)
-> +		ret =3D dma_set_mask_and_coherent(idev->dev,
-> DMA_BIT_MASK(32));
-> +	if (ret) {
-> +		dev_err(idev->dev, "no usable DMA configuration, error %d\n",
-> +			ret);
-> +		return ret;
-> +	}
-> +
-> +	idev->thc =3D thc_dev_init(idev->dev, mem);
-> +	if (IS_ERR(idev->thc))
-> +		return PTR_ERR(idev->thc);
-> +
-> +	ret =3D thc_ipts_port_start(idev);
-> +	if (ret) {
-> +		thc_ipts_port_stop(idev);
-> +		return ret;
-> +	}
-> +
-> +	dev_info(idev->dev, "controller %04x:%04x rev %u\n",
-> +		 idev->vendor, idev->product, le32_to_cpu(idev->cfg.revision));
-> +	dev_dbg(idev->dev, "spi cfg 0x%08x, rx %zu tx %zu bytes\n",
-> +		le32_to_cpu(idev->cfg.spi_cfg), idev->max_rx, idev->max_tx);
-> +
-> +	return 0;
-> +}
-> +
-> +static void thc_ipts_remove(struct pci_dev *pci) {
-> +	struct thc_ipts *idev =3D pci_get_drvdata(pci);
-> +
-> +	thc_ipts_port_stop(idev);
-> +	pci_clear_master(pci);
-> +}
-> +
-> +static void thc_ipts_shutdown(struct pci_dev *pci) {
-> +	struct thc_ipts *idev =3D pci_get_drvdata(pci);
-> +
-> +	if (idev)
-> +		thc_ipts_port_stop(idev);
-> +}
-> +
-> +static struct pci_driver thc_ipts_driver =3D {
-> +	.name		=3D "intel-ipts",
-> +	.id_table	=3D thc_ipts_pci_ids,
-> +	.probe		=3D thc_ipts_probe,
-> +	.remove		=3D thc_ipts_remove,
-> +	.shutdown	=3D thc_ipts_shutdown,
-> +	/* Bring-up waits for the controller, up to a few seconds. */
-> +	.driver.probe_type =3D PROBE_PREFER_ASYNCHRONOUS, };
-> +module_pci_driver(thc_ipts_driver);
-> +
-> +MODULE_AUTHOR("Emfox Zhou <emfox@debian.org>");
-> +MODULE_DESCRIPTION("IPTS transport for the Intel Touch Host
-> +Controller"); MODULE_LICENSE("GPL"); MODULE_IMPORT_NS("INTEL_THC");
+> @@ -212,6 +212,8 @@ struct thc_ipts {
+>=20
+>  int thc_ipts_send(struct thc_ipts *idev, u32 code, const void *data,
+>  		  size_t len, unsigned int *seq);
+> +int thc_ipts_hid_add(struct thc_ipts *idev); void
+> +thc_ipts_hid_remove(struct thc_ipts *idev);
+>=20
+>  irqreturn_t thc_ipts_hardirq(int irq, void *data);  irqreturn_t thc_ipts=
+_thread(int
+> irq, void *data);

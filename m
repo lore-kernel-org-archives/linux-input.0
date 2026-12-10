@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796928168;
-	b=ZZ19N31Kq2LMDk2asaXQ3JzTz+eX/wnVUBd0YftYJitKKGfoq5DCweVW4AP7LBMPXdmx
-	 F9GfFZRJQfGleLbzGsrpa4BlPdyEzJNKTKPXIdHf2cgXn+eWFz2IB2B3PRkpMThZ4TOOk
-	 woGb1ZBOAnYh2d5GixyfGPfOXCIn+nScUNnpKW964lJ5C0M31EFmGAw68wNSK4cgtTdQG
-	 zN4PcnSgEBFUNQrbgYulOGmg7FZ+1XHPwpqhxvgZOL1JDigjEHLTmdLuJZwlaRe+KsL8X
-	 86rINDiE0wc2aUHxmg1nwYPrbxokZ1wW2uyUKSHBr1kHbvALfVARgGPbPOrAkzEk8Ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928168;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=;
-	b=C/twK2QRnhgXAY0XQOW7gr+Pw3fhtoFpkH7xaFJbm77GOv7nA6DiD7xNLM97hqPpldwq
-	 9DKrfg2vCbwHG7tohGX8gneu9GTFP0XCy/gzd5Bica/QABnNUW15fw5fzib6Q8miRdqHO
-	 ALwzcq6uT9FzU9qat7cU76J10NaDpuP1kY5Tz979BhT6vHmsqFPzL8aVJ1gL8ZI+3hA3/
-	 fmW+fMQQN+jk4g4OFpR2Kg8m90ThE0BowFYgPLko//2K+NNtaNO/WQAvXbVD3O6Z40V6Y
-	 8vJiavdLzjZMUipAzedRQiPTeOQCH39rx0baY9XTq+P9d4aTSxZxi3fuURPeHO7RObQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=X2d081BR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796928347;
+	b=Zscx4q1r+Bz89HPDlL+PaDhVChB0DfDX9LlGN0mz0MKLbxeHmipIxYs9vSaKAjxnx4vD
+	 pO/FI8nnG7yB3HsvF3eyQTC8pOTYR6JelT0uVWE/P4cujLEdL1jL6G56X9Q8epNLwiAJ0
+	 FbVUNosHvmxmkUWkBohJfSXRnPj/1BC1PNRxHfMbwhjM+L2ZfMxR+2sd/N/37EQOF6km6
+	 xVrToxsAtfPkkPjr9Z1vSTTogoJ4IEcMLJx0+7UQ0L/yWjXzvEmaRqZZTE6VlO/fbIGtj
+	 aPBj/HHmRAfEJJ+bg8JIJNo6mXL+ZRcvyfcFeTeJQb8Cdrnb/2FpCi9mqDFm7rQpNmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928347;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7kZTnj6UyIGB8QnBC+N00sFeXtVq5DxegQh0FzODNp8=;
+	b=TJ0iApkTxSxn3bGRpg+f+GugwfyzMxodUQJvGxNOgO3XPFJunLW3labfSmcIZxYR+g1h
+	 pHPTd5ozLjOVWrMc+JAOvr7Ph3cpoM3IAsR1RH2vGuk+vhJ43H3TN/bmkiD4Imou0/Ljo
+	 byILPHeStSiGPf5kzusgPFnXWVaJAprNyD9Vr0dZ17KeZxOpwt1G4EPnFYchGdfMxdS7F
+	 IRdLfsxHsTq6ignP8vNcuuqeXQYSFE0Fy4dDBwyHLcFckVFjUBgsAEI/XUOEFISBtQAMk
+	 tY7B/r51nTHgqyzAlTFJCeRb4e8ab4nDnE9ogEw7uP03wMfpzxU5mnFNvItcebvCB0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0TPIzCk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2C9606A31D;
-	Thu, 10 Dec 2026 18:42:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F02606A31A
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:45:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=X2d081BR
-ARC-Seal: i=1; a=rsa-sha256; t=1796928157; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=eVghrz8wtWrEwo4Ppf4ZTB6y5l/aFRToQU6D5unxBA8HmCMdmHnyP++M7qIqZlUFTjCCIaK7ypankqCL4yegEQeoHe22S1WBA67ALq7y9OF9XEPlQkvWM4j7S2pjqJI0wHV2TafuCwowDNgRZGpiFUjMluoap2SwKanOxLBJtRs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796928157; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=; 
-	b=aNkm4fpz4q02kl7KRlIISnOBmLi6bWLNqbuvMemeu5mDnmFz6jtem3G/RXyUSkF/QAzLQ0AsMlMRtwncNfmn0wOEHBmg2Cti8i1Eh8UHAktwBpI6pFaLFYGVxem+g300gA6VCeqlbNJuZoUr7Tyy80qe7S3yyFFbvtCyc4CtIoE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=X2d081BRS3H6BC4gqk4aowAuO0M6qqw5qgkM++bQ9k21a5Sl2O1Thj05XPJGg/74Mz02V2lvdbsS1oMY5r2MyRTSF+9e4fS9Vr6Y4ibQlc4lGlzu2eh8CuePKWk7ptL4AGJHoxluV0p8qpcUeMXVnLIrw0VikFxzqwplG6uzaU2Q41TGEuBKRR7sZK7vX3LjUeemFsaLMHWqjcReqhyLW1Moia5/NUvm4+CIUVVxEUCovQagblHRFa7JIDQZRug9FCnaYbPR2SYp1P+Z6s8Hu7OVl6Qxh3yItcycup7Oium2wppe64K9Y31pk0NMh0uyuc/EpmB/tN3Ud8tZFRRf7Q==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796928155519877.0462611529057;
-	Thu, 10 Dec 2026 10:42:35 -0800 (PST)
-Message-ID: <e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
-Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
-From: Rong Zhang <i@rong.moe>
-To: sashiko-reviews@lists.linux.dev, Adrian Ambrozewicz
-	 <aambrozewicz@nvidia.com>
-Cc: linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
-	dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <sashiko-outbox-260834@kernel.org>
-References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
-	 <20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
-	 <sashiko-outbox-260834@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0TPIzCk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB351F0092B;
+	Thu, 10 Dec 2026 18:45:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796928347;
+	bh=7kZTnj6UyIGB8QnBC+N00sFeXtVq5DxegQh0FzODNp8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B0TPIzCkV4OUxuKGFSSmMOZIgD6S3aOFGJIgp4LpzjJvuxvJinBiYGm1DCuCN8v30
+	 7E8UuwAmbLM3V9CLJKz3ThjQJ0CeTLKiWBdh/F7JEx1PtPPGWBZNyVSUygfDj8aI3R
+	 i6iVjwlthAHawvwo4AAXPd5dhvZXzEEQEHXese0SJzXQ3/YeEjKb2iMVmGGdg6+iVA
+	 978Pv9+2FYO81eZ5VdKHymcJoQQ97kzqHoqGpBYeskmuebZ+VeA1TAYUV1uAngAbAR
+	 fUeBio/f+GujWcw9Cl4F8/AecPfcX7ttq089ChvU1AUAGnAbRDM8G16MaNNSQtCGj4
+	 avP7nFQSDXqiQ==
+Message-ID: <sashiko-outbox-261872@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 05/15] HID: haptic, multitouch: Check haptic
+ prerequisite properly
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rong Zhang" <i@rong.moe>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261211-hid-haptic-kmod-v8-5-5cdd4ade6c42@rong.moe>
+References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
+ <20261211-hid-haptic-kmod-v8-5-5cdd4ade6c42@rong.moe>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 11 Dec 2026 02:37:31 +0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -70,56 +61,66 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Date: Thu, 10 Dec 2026 18:45:46 +0000
 
-Hi Adrian,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] HID: haptic: hid_haptic_destroy() leaves devm pointer in
+  ff->private
+--
 
-On Thu, 2026-12-10 at 10:43 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] leds: multicolor: Cc stable on guard() cleanup breaks pre-6.5
->   LTS backports
-> --
->=20
-> commit d756470bbb2b929459144f85b4991eac6570ca5e
-> Author: Rong Zhang <i@rong.moe>
->=20
-> > leds: multicolor: Adopt guard() for mutex
-> >=20
-> > Using guard() makes the code more readable and robust, as well as makin=
-g
-> > future changes easier, so adopt it.
-> >=20
-> > Signed-off-by: Rong Zhang <i@rong.moe>
-> > Cc: stable@vger.kernel.org # needed by "leds: multicolor: Refuse multi_=
-intensity writes while sysfs is disabled"
-> > Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
->=20
-> [Severity: Low]
-> Will tagging this guard(mutex) conversion for stable without a version
-> constraint break pre-6.5 stable backports?
->=20
-> include/linux/cleanup.h and guard(mutex) were added in v6.5 by commit
-> 54da6a092431 ("locking: Introduce __cleanup() based infrastructure"),
-> while drivers/leds/led-class-multicolor.c dates back to v5.9 in commit
-> 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class definition"=
-).
->=20
-> Backporting this commit (and commit "leds: multicolor: Refuse
-> multi_intensity writes while sysfs is disabled" on top of it) to active
-> pre-6.5 stable trees such as 6.1.y will fail to build, and a pure cleanup
-> does not match Documentation/process/stable-kernel-rules.rst.
->=20
-> Ordering the bugfix before this cleanup using the existing err_out path
-> would let it backport cleanly without tagging a refactoring for stable;
-> otherwise, the stable tag needs a v6.5+ version constraint.
+commit dd70901dc57a78d9a3e90ab28808dd7630238218
+Author: Rong Zhang <i@rong.moe>
 
-Usually cleanness is preferred over backportability, as it's always
-possible to submit a dedicated backport patch afterward. Thus, I'd
-suggest adding a v6.5+ version constraint to PATCH 4 with a comment
-separated by `---' stating that it will be backported to v6.1 in a
-dedicated patch.
+HID: haptic, multitouch: Check haptic prerequisite properly
 
-Thanks,
-Rong
+This commit validates HID_DG_TIPPRESSURE annotations across usages, caches
+the matching HID_DG_TOUCHPAD input device, and drops the MT_CLS_WIN_8* check
+when initializing haptic support in mt_input_configured().
+
+> diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
+> index f63d6f6550bd8..eaa0b36a9dcee 100644
+> --- a/drivers/hid/hid-multitouch.c
+> +++ b/drivers/hid/hid-multitouch.c
+
+[ ... ]
+
+> @@ -1954,14 +1954,8 @@ static int mt_input_configured(struct hid_device *=
+hdev, struct hid_input *hi)
+>  	struct hid_report *report;
+>  	int ret;
+> =20
+> -	if (td->is_haptic_touchpad && (td->mtclass.name =3D=3D MT_CLS_WIN_8 ||
+> -	    td->mtclass.name =3D=3D MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
+> -	    td->mtclass.name =3D=3D MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE)) {
+> -		if (hid_haptic_input_configured(hdev, td->haptic, hi) =3D=3D 0)
+> -			td->is_haptic_touchpad =3D false;
+> -	} else {
+> -		td->is_haptic_touchpad =3D false;
+> -	}
+> +	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic,=
+ hi->input))
+> +		td->is_haptic_touchpad =3D !hid_haptic_input_configured(hdev, td->hapt=
+ic, hi);
+
+[Severity: High]
+Can removing the MT_CLS_WIN_8* check here expose additional multitouch
+devices to an invalid free and double free of td->haptic on teardown?
+
+mt_probe() allocates td->haptic with devm_kzalloc_obj(), which returns an
+interior pointer inside struct devres, and hid_haptic_init() saves it in
+ff->private.  On device removal, input_ff_destroy() calls
+hid_haptic_destroy() and then kfree(ff->private) since it is not cleared.
+
+Passing that interior devres pointer to kfree() corrupts the slab heap, and
+devres_release_group() in hid_device_remove() then frees the same devres
+allocation a second time.
+
+Commit "HID: haptic: Convert to a loadable plugin module" fixes this later
+in the series, but it is not tagged for stable and leaves this Cc: stable
+patch with a regression for newly enabled classes.  Setting ff->private to
+NULL in hid_haptic_destroy() in or before this patch would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-hid-haptic=
+-kmod-v8-0-5cdd4ade6c42@rong.moe?part=3D5

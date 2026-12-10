@@ -1,71 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916546;
-	b=H8eXaAiWVfkX61XY+NbPNI5TJZ/EZegll/ud3Hae6cwgdSQtp9k2AuU6KgJGD+Hes8/g
-	 Jpd0ivlTQAclx5qfL91Kbl3w0tEUx+VJh9DBLakbmjiqWKCwQwNKOB+6OwRuwJnqoxuwH
-	 YRuZXqx0yMNfIe/dEQxwqWVGsXKuGw0T2Pzhj+yWkHMCrGfH7U3mR2aUPggQJ8YAzMMcf
-	 7+LEgxyJ86teX2XmlCUQ/1PeZjes3fyB49RGtSPwXSYnctsK/+ztHO61Tv/D1x78JcHNg
-	 weRM8V0zEqcFh8EkxwZqir5GaLdlDVa4bj1UKMrX/BpIpfogn982IkDKfAa+S0/WILQ==
+	t=1796916554;
+	b=nf6LsdB4eDkzuztX8wHzOI314slGef8MIP3n60YhkQWjbbkibZb2tYFBiLaqR9Bk0pRl
+	 wYMZR78cA3awqXBuiPzvD74jskXhGpPvyv92QijHCe5uBNv5KuImbCciKAAOyM5bObBIG
+	 VRussNrQAb4cPk0Xi0NbeeM/kKxYO4vn1TqtUbZ13/VJsr73KlWiLX9gRgVesMrO/V8fw
+	 /mB3LATbUCR2EcUS1/wnTnmsFc/xy0GOksTreqFLnamW/N9sUgUmyOhLQmXsbEEmhPLx/
+	 Drp+nSLspwvVMSOpYPyejvyOLQHV1NXRFKG+PENAe2WKkgNpUkDYpXl7smcZEuPiASg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GwCC8yAmGwxgD+/8KLxrdfeRj02XnhoY6MVM6tThRGs=;
-	b=svGIQCVC1NbnEZqTrQCOByrascPgdqIMxSAXSDyJqQtmhDGWnXg7Cdirkza26Of47tRr
-	 72wGKRaTvxlnSGz/j+OvIpJ2yr5xiQYq50ffYBefMZABA0f83hBHFwuwycZVc282DGBjH
-	 D7syY64UBSQHpC7tDUlQJg0UPtTpDxUuHmQqdphiTK4Czks+sQvxYlflcMTY3QxfhfKR6
-	 M+dML2e6prTnG82c5LyUTGFHXlR7NPc3cjXHG/+Ckv9KKJm5lCjIacw/vRZ7lkvljxPaj
-	 gLmR8g3HIiMB8R9KDmaruXMEG98YzdHzlrRQkEj0p2sHP5b2RCthO9fYufFZjnjIwTQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=PWYS4uRINawudnuiKkYB0wXxdPwGLB923x+cl/tAg0E=;
+	b=i5F1maaDgMREoT5sYQFHyBUPPsRIHoFRNWBVhpNzc7IalgVVmWj8/fKinzdPYYUTG6bl
+	 Ph1svK5ya98XhObZRoNbdyFJro3dt3hlbU8KaFpay//GOjsC9G1YrH7vEvdf/I8uXo3iG
+	 Y6M/NgJtv2AFaKx3Yr3XIfKk8G+LwmVACxr6G2W2f2rlZlbHk9tl4mCWHJhDzaYK4g1Fs
+	 Pajbp/QupIKUg0aK5FKiIOk9AUWeiMrX4PkWpPefJkXBZ28l+EvOicl365MTul8yIr0zL
+	 +ToZz1n65MOhGZuc0XC+tD84UAVB6dHVITy2SJoAhzvo1LJy7QSzcMXIkigQQdyb0hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U0Q6k/gi";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVHZdPPw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12164606A31A;
-	Thu, 10 Dec 2026 15:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A803606A31D;
+	Thu, 10 Dec 2026 15:29:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0Q6k/gi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486A31F0092B;
-	Thu, 10 Dec 2026 15:29:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVHZdPPw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CEB71F00936;
+	Thu, 10 Dec 2026 15:29:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916545;
-	bh=GwCC8yAmGwxgD+/8KLxrdfeRj02XnhoY6MVM6tThRGs=;
-	h=From:To:Cc:Subject:Date;
-	b=U0Q6k/gieeEEKtLHqc72UXW6Zyn6GhvsrjNt1rBEbJOSMSZoWEn4Z+ym2r93x12yU
-	 M9kdOtnWXPn0oJBFt248exswwr6+SC8lAhxq0Ip7oDTwZeR3X9Ph03AVNrljE5UmfI
-	 WLHI13faAdm6SfofICfMxN6DFTVfM9Htcf459LryUKETIH1rCA5w1BpRNeWw9D7U8C
-	 pGxwouHIr5euUSICXC8rCHsc8bG5uAMTdrTqDts/Y43WMiUTtgSOnYKjLoD2fYo1W8
-	 FxrhVGYsr/F6nL/bDnmIT0ugnG6zOeDMkMVQNPpOunrQOKYJVakumj3LTQBvOIaQaI
-	 cnMUgJbACbXFQ==
+	s=k20260515; t=1796916554;
+	bh=PWYS4uRINawudnuiKkYB0wXxdPwGLB923x+cl/tAg0E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OVHZdPPwLHPL4hAlKgmtj1lifon33J1i1ZWQn9Hq3FG324Tf+Hn9hWXRwRAIm7ii2
+	 P052ZliOZeFkdTyvWwGhEEMvdnjmkGjDqC9STrBdaBruNeWNGHeUufm9n3Kbb7OCw0
+	 EPQgt4zFqAGOOB9df4vVxpvyQG39QL0/4EYnlsUiFqmwnpZpZM2eucEA9md7kzUWIU
+	 y1UodjU5mLc67RPzyUzyL/hViQSAwqTfwHl2616AsSpfdxfOV0o2agNEfXXLTTB2cP
+	 lXI+8AGy844Pd2DeNAyLbFP0r3Y2uai7ydePeqZFzH4jhieROkGlflGxThf1Pvi3mA
+	 1ReoXNHGT/tVg==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>,
-	Adam Buchbinder <adam.buchbinder@gmail.com>,
-	Christoph Fritz <chf.fritz@googlemail.com>,
-	Dan Murphy <dmurphy@ti.com>,
+To: lee@kernel.org,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Dominic Cerquetti <binary1230@yahoo.com>,
 	Elliot Tester <elliotctester@gmail.com>,
-	Franz Lehner <franz@caos.at>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ivan Hawkes <blackhawk@ivanhawkes.com>,
-	Jan Kratochvil <honza@jikos.cz>,
-	Jeff LaBundy <jeff@labundy.com>,
-	linux-input@vger.kernel.org,
 	Marko Friedemann <mfr@bmx-chemnitz.de>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
 	Oliver Schwartz <Oliver.Schwartz@gmx.de>,
+	Steven Toth <steve@toth.demon.co.uk>,
+	Franz Lehner <franz@caos.at>,
+	Ivan Hawkes <blackhawk@ivanhawkes.com>,
+	Dominic Cerquetti <binary1230@yahoo.com>,
+	Adam Buchbinder <adam.buchbinder@gmail.com>,
+	Jan Kratochvil <honza@jikos.cz>,
+	Christoph Fritz <chf.fritz@googlemail.com>,
+	"Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Pavel Rojtberg <rojtberg@gmail.com>,
-	Steven Toth <steve@toth.demon.co.uk>
-Subject: [PATCH v2 0/5] Input: Fix work teardown, suspend, and SPI bounds bugs (batch 2)
-Date: Thu, 10 Dec 2026 15:28:28 +0000
-Message-ID: <20261210152859.2691009-1-lee@kernel.org>
+	linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/5] Input: xpad - flush presence work on xpad360w_start_input() failure
+Date: Thu, 10 Dec 2026 15:28:29 +0000
+Message-ID: <20261210152859.2691009-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
+References: <20261210152859.2691009-1-lee@kernel.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -75,62 +73,57 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+xpad360w_start_input() submits xpad->irq_in before sending the presence
+inquiry.  If an incoming packet updates xpad->pad_present and schedules
+xpad->work before xpad_inquiry_pad_presence() fails, the error path
+kills the URB without waiting for xpad->work, allowing
+xpad_presence_work() to run after xpad_probe() frees xpad or leaving
+any input device registered by the worker torn down improperly.
 
-This series (batch 2) addresses five remaining Critical and High
-severity reports across input drivers, rebased onto linux-next.  The
-fixes cover xpad360w presence-work flushing on start failure,
-aw86927 haptics work cancellation on teardown, drv2665 and drv2667
-haptics work disabling across suspend/resume, and goodix_berlin_spi
-maximum transfer size validation.
+Flush xpad->work synchronously after killing xpad->irq_in on error so
+xpad->pad_present stays synchronised with xpad->input_created during
+xpad_resume() failures (matching xpad360w_stop_input()), and run
+xpad_deinit_input() and xpad_stop_output() on probe failure in case
+xpad_presence_work() created the input device.
+
+Fixes: 09c8b00ae3e1 ("Input: xpad - handle "present" and "gone" correctly")
+Closes: https://sashiko.dev/#/bug/linux-0c0def42-a340-45bb-860d-c99ba757f43b
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
- - Drop the two already-applied patches (v1 05/10 and 06/10), the two
-   ADI driver patches superseded by Dmitry's rework, and the
-   goodix_berlin_i2c NULL match_data check per Dmitry Torokhov
- - Trim goodix_berlin_spi (patch 5) to only validate max_size as
-   requested by Dmitry Torokhov
- - Switch xpad (patch 1) from cancel_work_sync() to flush_work()
- - Rebase onto linux-next
+ - Use flush_work() instead of cancel_work_sync() on xpad360w_start_input() failure
+ drivers/input/joystick/xpad.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Cc: "Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>
-Cc: Adam Buchbinder <adam.buchbinder@gmail.com>
-Cc: Christoph Fritz <chf.fritz@googlemail.com>
-Cc: Dan Murphy <dmurphy@ti.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Dominic Cerquetti <binary1230@yahoo.com>
-Cc: Elliot Tester <elliotctester@gmail.com>
-Cc: Franz Lehner <franz@caos.at>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
-Cc: Hans de Goede <hansg@kernel.org>
-Cc: Ivan Hawkes <blackhawk@ivanhawkes.com>
-Cc: Jan Kratochvil <honza@jikos.cz>
-Cc: Jeff LaBundy <jeff@labundy.com>
-Cc: linux-input@vger.kernel.org
-Cc: Marko Friedemann <mfr@bmx-chemnitz.de>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Oliver Schwartz <Oliver.Schwartz@gmx.de>
-Cc: Pavel Rojtberg <rojtberg@gmail.com>
-Cc: Steven Toth <steve@toth.demon.co.uk>
-
-Lee Jones (5):
-  Input: xpad - flush presence work on xpad360w_start_input() failure
-  Input: aw86927 - use devm_work_autocancel() for haptics play work
-  Input: drv2665 - disable haptics work across suspend and resume
-  Input: drv2667 - disable haptics work across suspend and resume
-  Input: goodix_berlin_spi - validate SPI max transfer size
-
- drivers/input/joystick/xpad.c                 |  6 +++++-
- drivers/input/misc/aw86927.c                  |  6 +++++-
- drivers/input/misc/drv2665.c                  | 15 ++++++++++-----
- drivers/input/misc/drv2667.c                  | 15 ++++++++++-----
- drivers/input/touchscreen/goodix_berlin_spi.c |  3 +++
- 5 files changed, 33 insertions(+), 12 deletions(-)
-
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index 86f4e756a7fc..4c17486d07dc 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -1880,6 +1880,7 @@ static int xpad360w_start_input(struct usb_xpad *xpad)
+ 	error = xpad_inquiry_pad_presence(xpad);
+ 	if (error) {
+ 		usb_kill_urb(xpad->irq_in);
++		flush_work(&xpad->work);
+ 		return error;
+ 	}
+ 
+@@ -2210,8 +2211,11 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
+ 		 * we're waiting for.
+ 		 */
+ 		error = xpad360w_start_input(xpad);
+-		if (error)
++		if (error) {
++			xpad_deinit_input(xpad);
++			xpad_stop_output(xpad);
+ 			goto err_deinit_output;
++		}
+ 		/*
+ 		 * Wireless controllers require RESET_RESUME to work properly
+ 		 * after suspend. Ideally this quirk should be in usb core
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

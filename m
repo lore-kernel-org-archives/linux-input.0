@@ -1,73 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897781;
-	b=lrkWMujTe378+3xkQK37IkCxQDHgf0qys6iqJmwCYhrrJhd/+baPZz6P6j0zwWXyVuPA
-	 pPX8lGJM5ijr1wUj6JW5MKdEZplRS4AiCiyuFk563ovVUEzwNTpkxZ5HQhFQaQHfF0tAu
-	 ysAKaz/fWP1z/lg6v6BUvcU8WKZFPHzHFMWUokpTHv09Rgu4q2KGV5C3OpYLsINZX3N0H
-	 fEoRHMMqBfMWUfrdYFSkUO+3hsK2R9OEvk5jxgcyPzEgZzVhvuiw8kZe3A3VLEKA3/50X
-	 9qOIoTAZ6D7qROo9Uge8NjgS1hagwOP0gr6cp/j5mnnmao03tZe7Ax5YuNv8rOi2FYA==
+	t=1796898307;
+	b=sp5Ieg7w1m99QUEFnvgb5U225Vm8sm2dnhq4vQlkHdH++wT1hs3pzhMNv6dOw01j25Tv
+	 x+Jaoaznwgo8QmVHV9KA1w29tKybNk1zEj/QWtb0aWDvQqlFe7B6d95QvhyZdZe1U3G/f
+	 lw1j76k8nNMDuRDUv0rU2HWk1QDTgMsHHL95uhDoNF1WO3c72C6Dh/Nu6yuH1tuIZjPJX
+	 83rpwK9qzsk9z3gLUPGwtrLJusfUuyXwafEIIkImJgBgoCHp7GQg7ksr15zMtxzs5YipG
+	 9O8M490tUxP4HUOtvleNd9kynac7AcDXT0ewz5w5wFXMkIPBP+Q4PSeAZOMdV+keVJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897781;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=7jP3t+mAB0g/CdIRmKA4XXU/v6y/y+2Arz0mfmbVPUQ=;
-	b=Zz2qeDbjCByBct/tmi/GpmvFbl+p7wp6G81rRuML7rswPFV0kCao5lbwhbLpb3p2s+dV
-	 C5ZUiPqkqXTM/1np6UVFFkZ5OnETMU6UqfvVQCymqekYFqB1Lb671PH0eupGm1yJfvQ8T
-	 RvqqAx25zLixZfGZgIZIO3KhAL0IHB0EE9MP5sCOw5b/IHQUYobiHpsfu8wLtv8YA2Hx5
-	 xHVolSeiJpoHPfqi6UEpZwtYd17+VID5zri+tPh7Jm+ahVK3/JArssiBXGZWK8lNGIwhx
-	 HpYUqHv8KDRUpsa4JcFqbcMaKTKYIQdZkrl1cwlFlbep2tSMpCIhpn/15BV553Q6oSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898307;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EgOu7ipQYsOjXzcPm6TLJHfa7gtLvWtmiL9GC9knN9w=;
+	b=XX1s7qGoIqePCc3SswhAc3wEE23npnBk+1/XNIRBHp6ACyS+thSdAOKpxPHhTyFstRpJ
+	 lvaekajML0DmfyhIKpSzM4L+Af+vjNJ1ha5KGpdKU74ruHwyzXCohQAcz499BSqdL+/A3
+	 TWf9PNWaO0NtNBDhPBDkU5IiVSrWUz3Od00JNTiom+IOb6vDoiDHv3l05CTHN+lgWNvHO
+	 rqOxcTOzIzWhRRtuvYKJxgm6tep5/fpEZJ17LhQU3adeLHXGFym4Z0Q+ZZXIc3mbD/dug
+	 mKNUuOAlu12VgFg1pqvQH+jUimBUYV72VOjyyyOA5VHJ219snhMe9kZd5gNOXZUg4xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=pkCvtfBQ;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRBz1zBS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3616D606A6BF
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 10:16:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3616D606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A47D606A33B;
+	Thu, 10 Dec 2026 10:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=pkCvtfBQ
-DKIM-Signature: a=rsa-sha256; b=pkCvtfBQB8XErfrnLppO0yejz5VLx9v15plqZdT2XTf8ysZVVWmQHmN9//eOwpohhUF+GadK126quL3gkCNFR97dzIbhP744On45UkXvfXiOpD35LI4Mzl0lQtQXF+C30lfG8bIBAQK90tzTHwrv1ucl/jTL5DXCr6P2WyRbYmCyaz+6nk5uoxfF8tI7KcJIXMG1oIvemexqytKGyjEM/uGWJ/PWUFba21altEc1yQzkTRX86jbLqa1Yg80GOWyXFlhRUzQpz1dRrmwYaypo/gWEMst20OB0nv94AvFIasrUArrMFi71tnMHlE+MLqCxf4gcXkRcP2Fn6zO/pUnzsA==; s=purelymail2; d=purelymail.com; v=1; bh=e5dBii7Uru5x6u07gyu8AX68vlgm4y3mHEbI0oTfq8w=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: linux-input@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 500741295;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 10:15:49 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xbbBk-00000002qJP-0QT2;
-	Thu, 10 Dec 2026 11:15:48 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jiri Kosina <jikos@kernel.org>,  Benjamin Tissoires
- <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?= <lains@riseup.net>,
-  Bastien Nocera
- <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason Gerecke
- <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,  Johan
- Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>,  Sasha Levin
- <sashal@kernel.org>,  "Mario Limonciello (AMD)" <superm1@kernel.org>,
-  Kwok Kin Ming <kenkinming2002@gmail.com>,  linux-input@vger.kernel.org,
-  linux-kernel@vger.kernel.org,  linux-usb@vger.kernel.org,
-  greybus-dev@lists.linaro.org,  linux-staging@lists.linux.dev,
-  bpf@vger.kernel.org,  stable@vger.kernel.org,  Jiri Kosina
- <jkosina@suse.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRBz1zBS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274E01F0092B;
+	Thu, 10 Dec 2026 10:25:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796898307;
+	bh=EgOu7ipQYsOjXzcPm6TLJHfa7gtLvWtmiL9GC9knN9w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hRBz1zBS6+/ctfSNgwu0zODW6eOBryXsbXP62Deo6eoWMGR0rNdiF3uIJfKb3KfJU
+	 ytVybimzmHJFLPXJG60BNBLwo6ne6keXYmpGjH8p4H5Ve8sv21oSQsa+tjWL5uuuRv
+	 VSx9Et53aue3Qq+Yh1oanaXOBfe4AD/0vGF3qtARcM/HOVD+JbpmC7WaLFL5DhuPK7
+	 yCaIeIEX9E4yVjgqVQ5L+ea191Slz6cyB70CEYa3KWq2AzmrXCKjXe5LeoKcJkXwQQ
+	 tgPalZ0QrYeDev09fgasAFr0pWjrSFffr1Wk8bRaC2kqnWrbhwqLleFwDwsqWgdecP
+	 +p2Pxho3MScyQ==
+Date: Thu, 10 Dec 2026 10:25:00 +0000
+From: Lee Jones <lee@kernel.org>
+To: Peter Korsgaard <peter@korsgaard.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	Filipe =?iso-8859-1?Q?La=EDns?= <lains@riseup.net>,
+	Bastien Nocera <hadess@hadess.net>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Kwok Kin Ming <kenkinming2002@gmail.com>,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org, greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev, bpf@vger.kernel.org,
+	stable@vger.kernel.org, Jiri Kosina <jkosina@suse.com>
 Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-In-Reply-To: <20261210091803.GX12361@kernel.org> (Lee Jones's message of "Thu,
-	10 Dec 2026 09:18:03 +0000")
+Message-ID: <20261210102500.GA49569@kernel.org>
 References: <20260601083642.908433-1-lee@kernel.org>
-	<20260601083642.908433-3-lee@kernel.org>
-	<877bhhy1tg.fsf@dell.be.48ers.dk> <20261210091803.GX12361@kernel.org>
-Date: Thu, 10 Dec 2026 11:15:47 +0100
-Message-ID: <87tsklwiek.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+ <20260601083642.908433-3-lee@kernel.org>
+ <877bhhy1tg.fsf@dell.be.48ers.dk>
+ <20261210091803.GX12361@kernel.org>
+ <87tsklwiek.fsf@dell.be.48ers.dk>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -77,33 +73,77 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87tsklwiek.fsf@dell.be.48ers.dk>
 
->>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+> >>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+> 
+> Hi,
+> 
+>  >> What happened to this? I do not see it in linux-6.12.y yet, and without
+>  >> this USB HID devices sending reports shorter than their report
+>  >> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
+>  >> potential OOB by removing bogus memset()") was backported (in v6.12.114).
+>  >> 
+>  >> Same for linux-6.6.y since v6.6.160.
+> 
+>  > How are you looking?  I see it everywhere.
+> 
+> Yes, sorry about the noise - I got confused by the fact that this got
+> backported before the commit it references in its Fixes tag.
+> 
+> I started looking because I have a HID (-abusing) device that sometimes
+> sends short reports, and those are now dropped with:
+> 
+> hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
+> 
+> On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
+> based).
+> 
+> Any ideas?
 
-Hi,
+I pointed my little friend at it - does this help?
 
- >> What happened to this? I do not see it in linux-6.12.y yet, and without
- >> this USB HID devices sending reports shorter than their report
- >> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
- >> potential OOB by removing bogus memset()") was backported (in v6.12.114).
- >> 
- >> Same for linux-6.6.y since v6.6.160.
+"
+The warning message from line 22 comes from the check added in
+hid_report_raw_event():
 
- > How are you looking?  I see it everywhere.
+    if (rsize != size)
 
-Yes, sorry about the noise - I got confused by the fact that this got
-backported before the commit it references in its Fixes tag.
+which logs:
 
-I started looking because I have a HID (-abusing) device that sometimes
-sends short reports, and those are now dropped with:
+    hid_warn(hid, "Event data for report %u was too short (%u vs %u)\n", report->id, rsize, size);
 
-hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
+Previously, hid_report_raw_event() padded short reports ('size < rsize')
+with zeroes via memset() up to 'rsize' (or up to 'HID_MAX_BUFFER_SIZE'),
+allowing devices that send variable-length or truncated reports smaller
+than the size declared in the report descriptor ('rsize = 1023', actual
+'size = 31') to still be processed (or passed to hidraw / drivers).
 
-On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
-based).
+When commit 0a3fe972a7 ("HID: core: Mitigate potential OOB by removing
+bogus memset()") removed the zero-padding and rejected reports where
+'size < rsize', and the subsequent USB HID fix ensured the caller's
+buffer was zero-allocated/sized to the descriptor maximum ('max_size')
+rather than passing the raw USB transfer length or clamping incorrectly,
+the difference between the two kernels comes down to one of two things:
 
-Any ideas?
+1. In the newer tree (7.0.14-based), the transport driver (e.g.
+'usbhid') or hid_input_report() is either zero-padding the buffer in the
+transport layer and passing the padded size, or a follow-up fix relaxed
+the check for 'hidraw'-only / unparsed reports (when '!(hid->claimed &
+HID_CLAIMED_INPUT)'), since 'hidraw' only copies 'size' bytes anyway and
+doesn't parse fields out of 'data' up to 'rsize'. 2. Alternatively, check
+whether the follow-up commit fixing USB HID buffer zeroing (which zeroes
+the 'usbhid' input buffer of size 'max_size') vs.  hid_report_raw_event()
+checking 'size < rsize' differs between 6.12.121 and 7.0.14.
+Specifically, if a device only uses 'hidraw' (typical for vendor
+HID-abusing devices with 1024-byte reports like report ID 125 + 1023
+bytes), rejecting 'size < rsize' before reaching hidraw_report_event()
+breaks 'hidraw' consumers that expect short transfers, OR the transport
+buffer was zero-padded in hid_report_raw_event() using the allocated
+buffer capacity rather than rejecting short reports.
+"
 
 -- 
-Bye, Peter Korsgaard
+Lee Jones

@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926919;
-	b=ZtwZsdJ4dRdCLBkTId75HCk7ZzfOnFpq55B0qx0fWTTf6ww7YQVMNRDVFFuBPvCQMlI/
-	 FoSsNjUiwuFLYOb9sxB9S8SX21xhGDIGu2srMLIvyLaqT/4qHqAo4T8Xk9czpruskU4nO
-	 61Wk6NWQVX/FNFWqoULIjCrQtexZFLg+1mgni6QAmMDDG4H4nCpfDBYbKr2dEHKVCKgeu
-	 kbqhfmxtigTmmmxupr73/Ix6k5mW9QhWBOH6mFPixsImkaoQ+1IuD9sEQWfFsYdu5i6w8
-	 rTJHFJGf2tlikXn4LBkD9rIxKeAij/Fc9x+beWpM8kuEz98Fjd+gr5WJ2pyc3s5nnzA==
+	t=1796927125;
+	b=hbXJPC5oE2XniSo8RBYVS+ilMNTIz2pM9o3jVSZ8G50/bfDdhNHvgOknDs6uJx2/hgjN
+	 ZFJMRXr7fx3F+hb4+Lm9UaGhz5PY31XMyNHyw4JxwA/PUmNOroNFE8NlW3x+pgM18X4H+
+	 l358YsUqZRQOJf3sd3oKfF/DkVGee0tOSBwWg6q6ao1cESs+fpYmsGwEMzxlc7s6fd1Be
+	 h4w4af5prXVxNSUP3BAuqQK3P+2GQfXMgUpgblfMEL1YU5BDLrX34FUMFPIQ+hlt1+PxW
+	 TuYxhZi/Le7QeNQsqsOvUW9K7DOAQjkGprCRvjAErzbFENAtRliEp3s88SePeMrLOCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927125;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rE5CYLnprTSi9eyAXxuwgnX2Y5YG1H0QYmhhsHUyLP8=;
-	b=NseAZ7EuOFIxwlDRBVA1pl33yzMRtREdr5+7XznjOSRxoQaK8IolFLSaL38zL4440yg6
-	 Aw/kRNLdFqqkMJrhlSnQrHG/DT8dK3On005UWOkJ7rnwMJLDlT9ItcTjUEVfMvlnmErXq
-	 1O5srVppfCHfzNZC1V6j170ppwd0wO6tNYTvFR5d1uuK0U4zv9UpaPK/pyRbG03UBmS6q
-	 9mDs9dJHxZhOEyB2izCi1pM5s9Nb9CCyXxKoBCCyMpnzMovtyb1XJ0fOUS1Kk9bBXsSG9
-	 2uxiOEjb10MoBp+yP7z52GNjFviUNqDqHKukeTMBmpW2qkY9wttzxq/Y/VSr3HdMK3g==
+	bh=Yu6hznaUTxMF0R87OCrVtV/v+7u/GEjNsny44ugivfk=;
+	b=NfubbmH/M82TP9EroRxDDsfUCc69ml0EE585oHURZTyERfupg7chl4f7tCmcmdv0qvBU
+	 cKttGLXQtuMsETyW+INsHe+xakiKqZ8Cc1BDTan/H5PqaJXFZDf8GkB2x8nwgLkFyl5wx
+	 5gQ+ZxzfMGZ4XBuh6UhEHuKcMfIc5so5OMkmG6qK98FXBd2AICSoYtyUSwEhTbkysrwJB
+	 TRbjF423T0EWrBI91jXlCkXidRcKLq1SQGnH7e/FzcZcp0yxcSoQt02xGDeU1wSIqUVOr
+	 X9XsMXJR9hK3oa1sBrSRGC7Z1x+pBa+4QAfGzTHPA3p358Yx0pHS3NEi0q4I1xkbfzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRAUzmJ2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3yjmFY9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CBBE606A339
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2807606A31A
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRAUzmJ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D381F0092B;
-	Thu, 10 Dec 2026 18:21:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3yjmFY9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321A91F0092B;
+	Thu, 10 Dec 2026 18:25:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926918;
-	bh=rE5CYLnprTSi9eyAXxuwgnX2Y5YG1H0QYmhhsHUyLP8=;
+	s=k20260515; t=1796927125;
+	bh=Yu6hznaUTxMF0R87OCrVtV/v+7u/GEjNsny44ugivfk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dRAUzmJ2hBYtzQltO3xLWl0ODTFD8FXQ9gB/8YtwWH0EwfjTKg/fAvAtd1MJgu9CY
-	 3Wnn1P8MISGeQVqvIt3QHumRffNeUOg6SWWmIkPfg8upHZ0QA87caAcncWIv/ZnlaV
-	 B3Lkq7RQaz9r8+/isotHZk5pea9KxP6FobS+CuS0KP/6BwgsFjef9o0R8FNcq6EWRB
-	 YLITqr8y0oVPRRenpLTXg9GRHESzA3illi+9QgboMLr2b0Vr0Pt1tgLOg81PQN+l8o
-	 d4E3RJJY3X9gt5gsyabF/Bj6FCELNn/G7XWeymhidPDNcVkRFbIWAyVJKX/h4OYq9/
-	 GbMBb0hGhBg/w==
-Message-ID: <sashiko-outbox-261835@kernel.org>
+	b=b3yjmFY9i25rbtQXKIWcPM3wqkYNAbw6zdg3PxaNHxSL03NXyKWo34cpFmlfGCBD4
+	 2sOh2ASlX9N+tfP9OBmv6hmyMtqLOsKX2xDDcPWDASxcIX7+bSplGxYTYtlo5YyO1y
+	 ZwGR8Yh3Iuy9XKrHPkDXEw8+nQVybzSrJPTvqcED0iLtIOwF40N1FblkiC/cBlB86D
+	 e7zY6N8YOHDL8+3N6iTvaWPSDIRTJaK/vkzrPdNYxnVoCMd668Vc57z+lynar6KU07
+	 7XeXQ/y9HRaeS7Gro+E+2ih0eAkgEtFsrFMr9mg4XLfwTz6yQYoKfijF9FnBDYt+RK
+	 gq2hpbq6vS7gw==
+Message-ID: <sashiko-outbox-261842@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 01/19] HID: asus: size feature reports from the HID
- report descriptor
+Subject: Re: [PATCH v17 04/19] HID: asus: add gamepad configuration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210175858.68422-2-denis.benato@linux.dev>
+In-Reply-To: <20261210175858.68422-5-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
- <20261210175858.68422-2-denis.benato@linux.dev>
+ <20261210175858.68422-5-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,185 +60,143 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:21:57 +0000
+Date: Thu, 10 Dec 2026 18:25:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] HID: asus: wrong report ID used to size 0x0d read in
-  mcu_request_version()
-- [Medium] HID: asus: report type mismatch in asus_has_report_id() and
-  asus_report_len()
-- [Low] HID: asus: buf[0] dereferenced before check in
-  asus_kbd_set_report()
-- [Low] HID: asus: redundant kzalloc() in asus_kbd_init() and
-  asus_kbd_get_functions()
+- [High] HID: asus: deadlock between ally_prefs.lock and USB runtime PM
+  resume
+- [Medium] HID: asus: backlight worker races with Ally 0x5A
+  feature-report transfers
 --
 
-commit 266ad3badd382da230bf6b60da629cbda11595e0
+commit f1befb0908020f39f4945d0ac43448dcebfdc0ff
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: size feature reports from the HID report descriptor
+HID: asus: add gamepad configuration
 
-This commit replaces hardcoded ASUS feature report transfer sizes with
-lengths derived from the device's HID report descriptor, adding
-asus_report_len() and asus_kbd_get_report() and updating feature report
-send and receive paths to use them.
+This commit adds capability detection, persistent configuration state, and
+an xbox_controller sysfs attribute for ROG Ally handhelds.  It also updates
+hid_asus_ally_reset_resume() to wait for the gamepad MCU to report ready
+before reinitializing the device.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index ec08b3908465f..397ceadff19e8 100644
+> index dc48d55043647..08465666b49c0 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
->  static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, s=
-ize_t buf_size)
->  {
-> +	const size_t hw_len =3D asus_report_len(hdev, buf[0]);
->  	int ret;
-> -	struct hid_report *report;
-> +
-> +	if (!buf || !buf_size)
-> +		return -EINVAL;
-
-[Severity: Low]
-Does this read buf[0] before checking if (!buf || !buf_size)?
-
-A NULL buf would cause a NULL pointer dereference and a zero buf_size
-would read past the buffer before the guard runs, and the compiler can
-also eliminate the !buf check as dead code.  Computing hw_len after the
-validation check fixes this.
+> @@ -803,6 +817,280 @@ static int ally_get_endpoint_address(struct hid_dev=
+ice *hdev)
 
 [ ... ]
 
-> @@ -681,19 +766,20 @@ static int asus_kbd_init(struct hid_device *hdev, u=
-8 report_id)
->  		return ret;
->  	}
-> =20
-> -	u8 *readbuf __free(kfree) =3D kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERN=
-EL);
-> +	u8 *readbuf __free(kfree) =3D kzalloc(hw_len, GFP_KERNEL);
->  	if (!readbuf)
->  		return -ENOMEM;
-> =20
-> -	ret =3D hid_hw_raw_request(hdev, report_id, readbuf,
-> -				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
-> -				 HID_REQ_GET_REPORT);
-> +	ret =3D asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
+> +static int ally_check_capability(struct hid_device *hdev,
+> +				  enum ally_command_codes check_cmd)
+> +{
 
 [ ... ]
 
-> -	readbuf =3D kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERNEL);
-> +	u8 *readbuf __free(kfree) =3D kzalloc(hw_len, GFP_KERNEL);
->  	if (!readbuf)
->  		return -ENOMEM;
-> =20
-> -	ret =3D hid_hw_raw_request(hdev, report_id, readbuf,
-> -				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
-> -				 HID_REQ_GET_REPORT);
-> +	ret =3D asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
-
-[Severity: Low]
-Can asus_kbd_init() and asus_kbd_get_functions() use small stack buffers
-instead of kzalloc()?
-
-asus_kbd_get_report() already allocates its own DMA-safe hw_len buffer
-and copies min(buf_size, hw_len) bytes into the caller's buffer.  Since
-asus_kbd_init() only inspects sizeof(buf) bytes and
-asus_kbd_get_functions() only reads readbuf[6], fixed-size stack buffers
-(u8 readbuf[sizeof(buf)] and u8 readbuf[7]) would avoid the double heap
-allocation and extra -ENOMEM paths.
-
-[ ... ]
-
-> @@ -976,10 +1065,15 @@ static int mcu_parse_version_string(const u8 *resp=
-onse, size_t response_size)
-> =20
->  static int mcu_request_version(struct hid_device *hdev)
->  {
-> -	u8 *response __free(kfree) =3D kzalloc(ROG_ALLY_REPORT_SIZE, GFP_KERNEL=
-);
-> -	const u8 request[] =3D { 0x5a, 0x05, 0x03, 0x31, 0x00, 0x20 };
-> +	size_t hw_len =3D asus_report_len(hdev, FEATURE_KBD_REPORT_ID);
-> +	const u8 request[] =3D { FEATURE_KBD_REPORT_ID, 0x05, 0x03, 0x31, 0x00,=
- 0x20 };
->  	int ret;
-> =20
-> +	if (!hw_len)
-> +		return -EINVAL;
+> +	ret =3D ally_gamepad_send_receive_packet(hdev, buf, buf_len);
+> +	if (ret < 0) {
+> +		hid_err(hdev, "Failed to check capability 0x%02x: %d\n", check_cmd, re=
+t);
+> +		return ret;
+> +	}
 > +
-> +	u8 *response __free(kfree) =3D kzalloc(hw_len, GFP_KERNEL);
-> +
->  	if (!response)
->  		return -ENOMEM;
-> =20
-> @@ -987,17 +1081,16 @@ static int mcu_request_version(struct hid_device *=
-hdev)
->  	if (ret < 0)
->  		return ret;
-> =20
-> -	ret =3D hid_hw_raw_request(hdev, FEATURE_REPORT_ID, response,
-> -				ROG_ALLY_REPORT_SIZE, HID_FEATURE_REPORT,
-> -				HID_REQ_GET_REPORT);
-> +	ret =3D hid_hw_raw_request(hdev, FEATURE_REPORT_ID, response, hw_len,
-> +				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
+> +	return buf[1] =3D=3D HID_ALLY_FEATURE_CODE_PAGE && buf[2] =3D=3D check_=
+cmd &&
+> +	       buf[4] =3D=3D ASUS_ALLY_CAPABILITY_SUPPORTED;
+> +}
 
 [Severity: Medium]
-Should mcu_request_version() query the descriptor length for
-FEATURE_REPORT_ID (0x0d) instead of FEATURE_KBD_REPORT_ID (0x5a)?
+Can asus_work() interleave a 0x5A backlight report between the set-report
+and get-report here?
 
-The HID_REQ_GET_REPORT transfer reads FEATURE_REPORT_ID (0x0d) using
-hw_len from 0x5a.  If a device declares report 0x0d with a different
-length than 0x5a, the transfer uses the wrong length and can break MCU
-firmware version validation.
+asus_probe() calls asus_kbd_register_leds() before hid_asus_ally_probe(),
+which registers the asus-wmi listener and immediately queues kbd_led_work.
+That asynchronously runs asus_work() -> asus_kbd_set_brightness() ->
+asus_kbd_set_report() on the same 0x5A interface without holding
+ally_prefs.lock.
 
-If the ROG Ally does not declare report 0x0d and intentionally reuses
-0x5a's length, a comment explaining that quirk and updating the commit
-message (which states that mcu_request_version() sizes the 0x0d response
-from the descriptor) would resolve the mismatch.
+CPU0                              kworker
+asus_probe()
+  asus_kbd_register_leds()
+    queue_work(kbd_led_work)
+  hid_asus_ally_probe()
+    ally_check_capability()
+      ally_dev_set_report(0x5A)
+                                  asus_work()
+                                    asus_kbd_set_brightness()
+                                      asus_kbd_set_report(0x5A)
+      ally_dev_get_report(0x0D)   <-- mismatched reply; returns 0
+
+Because ally_check_capability() returns 0 on a header mismatch rather than
+an error, an interleaved backlight report silently latches a supported
+capability such as xbox_controller_support to false until re-probe.  The
+same race can also hit ally_gamepad_check_ready() during probe or
+reset-resume and cause it to fail with -ENODEV.
 
 [ ... ]
 
-> @@ -1034,17 +1127,12 @@ static void validate_mcu_fw_version(struct hid_de=
-vice *hdev, int idProduct)
+> @@ -1112,6 +1422,23 @@ static int hid_asus_ally_reset_resume(struct hid_d=
+evice *hdev, struct ally_intf
+>  	if (ep !=3D HID_ALLY_INTF_CFG_IN)
+>  		return 0;
 > =20
->  static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
->  {
-> -	struct hid_report *report;
-> -	int t;
-> +	if (report_id >=3D HID_MAX_IDS)
-> +		return false;
-> =20
-> -	for (t =3D HID_INPUT_REPORT; t <=3D HID_FEATURE_REPORT; t++) {
-> -		list_for_each_entry(report, &hdev->report_enum[t].report_list, list) {
-> -			if (report->id =3D=3D report_id)
-> -				return true;
-> -		}
-> -	}
-> -
-> -	return false;
-> +	return asus_find_report(hdev, HID_INPUT_REPORT, report_id) ||
-> +	       asus_find_report(hdev, HID_OUTPUT_REPORT, report_id) ||
-> +	       asus_find_report(hdev, HID_FEATURE_REPORT, report_id);
+> +	/*
+> +	 * The sysfs attributes stay live across suspend: hold the lock while
+> +	 * running the ready handshake so xbox_controller_store() cannot
+> +	 * interleave its set report between the check-ready set and get
+> +	 * report, or send a command before the MCU is ready. Release before
+> +	 * hid_asus_ally_init(): it takes the lock itself and re-applies the
+> +	 * stored configuration, so a store landing in between is applied
+> +	 * against an MCU that already passed the ready check and is then
+> +	 * restored by the init itself.
+> +	 */
+> +	scoped_guard(mutex, &ally_prefs.lock)
+> +		ret =3D ally_gamepad_check_ready(hdev);
+> +	if (ret < 0) {
+> +		hid_err(hdev, "ROG Ally device is not ready: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+>  	return hid_asus_ally_init(hdev);
 >  }
 
-[Severity: Medium]
-Does asus_has_report_id() still match Input and Output reports while
-asus_report_len() now requires a HID_FEATURE_REPORT?
+[Severity: High]
+Can acquiring ally_prefs.lock here (and in hid_asus_ally_init()) deadlock
+with USB runtime PM resume?
 
-All callers of asus_has_report_id() in asus_initialize_reports() and
-asus_probe() gate feature-report paths.  On a device that declares
-report 0x5a, 0x5d, or 0x5e only as an Input or Output report,
-asus_has_report_id() returns true while asus_report_len() returns 0,
-causing asus_kbd_init() and asus_kbd_get_functions() to fail with
--EINVAL.
+xbox_controller_store() holds ally_prefs.lock across
+ally_set_xbox_controller() -> asus_kbd_set_report(), which calls
+hid_hw_power(hdev, PM_HINT_FULLON) -> usb_autopm_get_interface() ->
+rpm_resume().  During a runtime reset-resume, usb_runtime_resume() enters
+hid_asus_ally_reset_resume() with udev->dev in RPM_RESUMING and acquires
+ally_prefs.lock in the opposite order:
 
-This logs spurious warnings on every probe and reset_resume, breaks
-backlight registration, and regresses legacy devices that previously
-worked under the fallback to buf_size in commit b41665c64ab0 ("HID:
-asus: Do not send feature reports larger than declared").
+CPU0                              CPU1
+----                              ----
+rpm_resume() [RPM_RESUMING]
+                                  lock(&ally_prefs.lock)
+                                  rpm_resume() [waits for RPM_RESUMING]
+lock(&ally_prefs.lock)
+
+ *** DEADLOCK ***
+
+CPU0: usb_runtime_resume() -> ... -> asus_reset_resume() ->
+      hid_asus_ally_reset_resume()
+CPU1: xbox_controller_store() -> ally_set_xbox_controller() ->
+      asus_kbd_set_report() -> hid_hw_power(PM_HINT_FULLON) ->
+      usb_autopm_get_interface() -> rpm_resume()
+
+If xbox_controller_store() itself triggers the runtime reset-resume while
+holding ally_prefs.lock, the same thread self-deadlocks recursively on
+ally_prefs.lock.  In either case, USB runtime PM resume, sysfs writes, and
+subsequent xbox_controller readers hang permanently in
+TASK_UNINTERRUPTIBLE sleep.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175858.6842=
-2-1-denis.benato@linux.dev?part=3D1
+2-1-denis.benato@linux.dev?part=3D4

@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926423;
-	b=UEcOhe5OABEgxTsoOI4nP2xOxuX9RiVPL1+ofA+9T6yDAQDhcjocHbNX7pXF4IsjupF4
-	 20X23ldJ4iEflRoGSft71a3OijmiGKr0cRdmbF5H8ETswGnUUpylM7Qom2Eru3L1RbU2b
-	 uaxmBf8ZmFLBUAwGTz+a+eoMjBrwEWRLAsyWNPm6QPuc+1BAqs8QO370xyxWwL8y3YhIg
-	 kzftB3YIeZd9/J371K9etoHUB9bK6D4BJzPJtNDe9RS/vmCvaxKdosz+iXXeY/Uv8bUO8
-	 oOjbhSgGwj8URO4dW48ruiC26UoVkKQA5m49QyFzMwOz2/UFuChanVFS3i0YpNneGSg==
+	t=1796926444;
+	b=UJmzLXLnXQyceqBZzwBNfQJrz66nyf0R+AIjfZd78GyPQa4Lok1QXebO2PWAe26NLOMn
+	 1l3GUTnTaSUQH7E1jTv4zY/vYHRiz6lfVhAj52QffPNgTQ8wes2OpWv+PQu7Moxdl/3EJ
+	 Zz94XYErnL8B3WfGO8PLS0mXQXFaqEXlq9T33zBAQsNTGuhnUKemlQBeitH9/gXDY/HFx
+	 TtQUZaiy3I2AyCTxlCHteXvcdRQpoH+q6hKyTmoSKYlSASBngGHj40Gt7uprdB4HcHDm9
+	 wtoWcq5uqToZoKuu36lScEQltxdCyMYBfwz9JK/DEzPIX9YEaghzSVOX2AVo4paCaQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926444;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xQn20gD/epMBevGPcnyapnNbaT7/UzaAZRJ+04k6Feo=;
-	b=ldZ8QBo0Nis87V+JzgI711hCtqsxh146D5KRtga/1FE08elR1nZXe6yM5Qq1tY6Nzwhz
-	 LqPJl0WWpwaBOHgMMwCQJ+aURi/ZiNj3OUuj12giqQYAlRCMQSWcLfX5bbN7F83H8pXa8
-	 gv3XO+AKh7Qfs2DbDNoBBILAOG0CL7h1CeNngvgSvuNBt1DX0AXojfKheBJYDGCp3y9xL
-	 uRDGSn6Q27tnWZI4gXWoQ5MolUXKDu9uCztp4bHqxYNTWx09x7cSjMNdNGxb2JcATwqEW
-	 /weHgKEVzLCxpYr26bMkOMyYEhIXuvgikrZ+gYBSRdDK8UkDCIDGeK8kRsVqVw6enhQ==
+	bh=Bu9KufCPNKjS3alGePEWvrxCuc8VFiGSi91QOue/Jls=;
+	b=sQDIe+4gLWa0nuKtBLqTyVCdY/7kOW8sPKE8cXFGirtAfNDpnMnDKKY5B9gz2DNO+1c1
+	 xFz4wG4YrEA/UGpE+3d3wIr0MXezm73H26xx/Gd7Tk5s7p6+dqf1x8AmWpIByTkyCEzOp
+	 oQrPVqa+yB2NySJ0dt41MLHH/UMK6ehFdnkT72Bu070ih+gOzWKmrekO5UAhPbFTIdNHh
+	 FIDfM46GbL6TzBWSp4JqNifkxNMrHc3X0o6aBgfeGTHBO57g1nCMU44y0uqgY/N8Gu2BH
+	 l+j2VNCNVH7mzJyAEmfzcY41YPUFZzUH3aWmmvrjemyLd9L6I+bOGUzAJVnyioW5CSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5kEWi0t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0Yd+XBZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0CF6606A32D
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0810606A696
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5kEWi0t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3067A1F00936;
-	Thu, 10 Dec 2026 18:13:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0Yd+XBZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551031F0092B;
+	Thu, 10 Dec 2026 18:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926423;
-	bh=xQn20gD/epMBevGPcnyapnNbaT7/UzaAZRJ+04k6Feo=;
+	s=k20260515; t=1796926444;
+	bh=Bu9KufCPNKjS3alGePEWvrxCuc8VFiGSi91QOue/Jls=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H5kEWi0t04A9VXqwSvyhoClNs6SdBxZ3ameyJZ3hEJRWwNFm5icFkRHiy425qvsem
-	 xCpOahlgJhuu+FMY6mL/CyiN+oxy2CGZGNLtAbSIbIQSIo2OMnFIyRYU/VutY+6f0P
-	 UAG/KmXE8ufW6L650zNvi3HMzimcZ35kel75g8fyQAcc5e+kgXRSTU8ny/8WwlkjJ4
-	 9i9OQ7hSI60Ax4dQTjwwxF6TtnNlfVG3NL6SglIjhAmsQYRGnDEjXnCWbkbM2gf3+U
-	 KNN/cYpH5bIXcUSHtcCpX2eB7tOUjaOL13yOt53MAx+7I0EzyFKf6vuaoxacoQrIB0
-	 b3DGgpORQLS0Q==
-Message-ID: <sashiko-outbox-261811@kernel.org>
+	b=P0Yd+XBZ+iaO5HrAR3wy70N+sRbtRuAj++XrT+YqLVgcHd8JnwFdc92ttp/IQSzUU
+	 CzRu1ce3qGx5omWA3cuDS19COtbXI5K0r9vrqt3VHZuQzP8KDznC5uR4RMHXrcv+UA
+	 YwHpSdyqiBQ+aGCAYonbzdeVsv7GzUbmlZQBKUoN3JBqko4mr+b0VE2/bV3JFF4a2f
+	 WDulAVyXyRnHEq1UWKRgLZu36UvuYaXhMB3h6+nn88Fe9MwqZWpp4gledsh32qTaD6
+	 EDyk5Qo1doR3ZLelrYWZNSSKvCZctYkLohtC99QRBOsAFPzFD3BDlN6J9AGkSL3FZV
+	 uHxkCEVMOoZhA==
+Message-ID: <sashiko-outbox-261813@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 11/19] HID: asus: add support for gamepad mode
+Subject: Re: [PATCH v17 10/19] HID: asus: add support to force feedback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210175858.68422-12-denis.benato@linux.dev>
+In-Reply-To: <20261210175858.68422-11-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
- <20261210175858.68422-12-denis.benato@linux.dev>
+ <20261210175858.68422-11-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,91 +60,135 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:13:42 +0000
+Date: Thu, 10 Dec 2026 18:14:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] HID: asus: deadlock between ally_prefs.lock and USB runtime PM
-  resume
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] HID: asus: missing hid_hw_power() around ally_ff_output()
+  transfers
+- [Medium] HID: asus: missing suspend quiesce and resume sync for Ally
+  force feedback
+- [Low] HID: asus: hid_asus_ally_probe() calls ally_ff_off() after
+  registering input
 --
 
-commit a656f86da95f299ac59458d3ad6dad810f7d03c1
+commit 5f424201decd2ebfa3c92fa77fe41401bfb89b0d
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: add support for gamepad mode
+HID: asus: add support to force feedback
 
-This commit adds the gamepad_mode and gamepad_mode_index sysfs attributes
-for ROG Ally devices to switch between gamepad and desktop modes, and
-restores the saved gamepad mode in hid_asus_ally_init().
+This commit adds FF_RUMBLE force-feedback support for the ASUS ROG Ally X
+gamepad interface using a workqueue to send vendor-specific output reports.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index e55aaf96ba76c..8a5bf80e920f4 100644
+> index 07b3fb6f7bc47..e55aaf96ba76c 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> +static ssize_t gamepad_mode_store(struct device *dev, struct device_attr=
-ibute *attr,
-> +				  const char *buf, size_t count)
+> @@ -2252,6 +2284,84 @@ static struct input_dev *ally_x_alloc_input_dev(st=
+ruct hid_device *hdev,
+>  	return input_dev;
+>  }
+> =20
+> +static int ally_ff_output(struct hid_device *hdev, const void *buf, size=
+_t len)
 > +{
-> +	struct hid_device *hdev =3D to_hid_device(dev);
-> +	u8 mode_byte;
-> +	int mode, ret;
+> +	u8 *dmabuf __free(kfree) =3D kmemdup(buf, len, GFP_KERNEL);
 > +
-> +	mode =3D sysfs_match_string(ally_gamepad_mode_text, buf);
-> +	if (mode < 0)
-> +		return mode;
+> +	if (!dmabuf)
+> +		return -ENOMEM;
 > +
-> +	/* The text index maps to the byte the MCU accepts. */
-> +	mode_byte =3D ally_gamepad_mode_value[mode];
+> +	return hid_hw_output_report(hdev, dmabuf, len);
+> +}
+
+[Severity: Medium]
+Can ally_ff_output() fail with -EHOSTUNREACH when the USB HID interface is
+runtime-suspended?
+
+usbhid_output_report() submits usb_interrupt_msg() directly without taking a
+USB autopm reference or setting HID_OUT_RUNNING, and usbhid_open() releases
+its autopm reference before returning.  With USB autosuspend enabled,
+ally_ff_work_fn() after an idle interval (or ally_ff_quiesce() on unbind)
+can submit a report after usb_suspend_both() clears udev->can_submit,
+causing rumble effects to be dropped or vibration to stay stuck on.
+
+Wrapping non-resume callers such as ally_ff_work_fn() and ally_ff_quiesce()
+in hid_hw_power(hdev, PM_HINT_FULLON) and PM_HINT_NORMAL, like
+asus_kbd_set_report() does, would prevent transfers against a suspended
+interface.
+
+[ ... ]
+
+> @@ -2480,6 +2606,14 @@ static struct ally_intf *hid_asus_ally_probe(struc=
+t hid_device *hdev)
+>  			hid_err(hdev, "Failed to create Ally X gamepad device.\n");
+>  			return ERR_PTR(ret);
+>  		}
 > +
-> +	scoped_guard(mutex, &ally_prefs.lock) {
-> +		ret =3D ally_set_gamepad_mode(hdev, mode_byte);
+> +		/*
+> +		 * This is the interface that owns the rumble output report.
+> +		 * Failure to silence it is not fatal.
+> +		 */
+> +		ret =3D ally_ff_off(hdev);
 > +		if (ret < 0)
-> +			return ret;
-> +
-> +		ally_prefs.gamepad_mode =3D mode_byte;
+> +			hid_warn(hdev, "Failed to disable force-feedback: %d\n", ret);
+>  		break;
+
+[Severity: Low]
+Should ally_ff_off() be called before ally_x_setup_input() registers the
+gamepad?
+
+ally_x_setup_input() sets intf->ff.live to true and exposes the evdev node
+to userspace before probe sends the initial silence report, so an early
+userspace rumble request can race with ally_ff_off() and be silently
+cancelled.  Since hid_hw_start() has already run, silencing the hardware
+before calling ally_x_setup_input() avoids this race.
+
+[ ... ]
+
+> @@ -2502,6 +2636,13 @@ static int hid_asus_ally_reset_resume(struct hid_d=
+evice *hdev, struct ally_intf
+>  		return 0;
+> =20
+>  	ep =3D ally_get_endpoint_address(hdev);
+> +	if (ep =3D=3D HID_ALLY_X_INTF_IN) {
+> +		ret =3D ally_ff_off(hdev);
+> +		if (ret < 0)
+> +			hid_warn(hdev, "Failed to disable force-feedback: %d\n", ret);
+> +		return 0;
 > +	}
+> +
+>  	if (ep !=3D HID_ALLY_INTF_CFG_IN)
+>  		return 0;
 
-[Severity: High]
-Can calling ally_set_gamepad_mode() while holding ally_prefs.lock deadlock
-with USB runtime PM resume?
+[Severity: Medium]
+Does force feedback need to be quiesced on system suspend and synchronized
+on resume?
 
-ally_set_gamepad_mode() sends a feature report via asus_kbd_set_report(),
-which calls hid_hw_power(hdev, PM_HINT_FULLON) -> usb_autopm_get_interface(=
-).
-When the USB device is autosuspended and a reset-resume occurs, this inverts
-the lock order against hid_asus_ally_reset_resume():
+asus_driver has no .suspend callback, and input_dev_suspend() does not stop
+EV_FF effects or ff-memless timers.  Because ally_force_feedback_off uses a
+long sustain (0xFF) and loop count (0xEB), active motors keep vibrating
+across suspend and non-reset asus_resume(), and an unquiesced
+ally_ff_work_fn() can still submit a blocking usb_interrupt_msg() after
+hid_suspend() has ceased I/O.
 
-CPU0                              CPU1
-----                              ----
-lock(&ally_prefs.lock)
-                                  udev->dev status =3D RPM_RESUMING
-rpm_resume(&udev->dev, 0)
-  (waits for RPM_RESUMING)
-                                  lock(&ally_prefs.lock)
+In hid_asus_ally_reset_resume(), ally_ff_off() also runs without stopping
+ally_ff_work_fn() or clearing pending magnitudes in intf->ff.packet:
 
- *** DEADLOCK ***
+reset_resume                      kworker
+hid_asus_ally_reset_resume()
+  ally_ff_off(hdev)
+                                  ally_ff_work_fn()
+                                    report =3D intf->ff.packet
+                                    ally_ff_output(...)  <-- restarts rumble
 
-CPU0: gamepad_mode_store() -> ally_set_gamepad_mode() -> ...
-      -> asus_kbd_set_report() -> hid_hw_power(PM_HINT_FULLON)
-      -> usb_autopm_get_interface() -> rpm_resume()
-CPU1: usb_runtime_resume() -> usb_resume_both() -> hid_reset_resume()
-      -> asus_reset_resume() -> hid_asus_ally_reset_resume()
-
-Both threads hang permanently in TASK_UNINTERRUPTIBLE, wedging sysfs access
-and USB resume until reboot.  A single thread also self-deadlocks if
-gamepad_mode_store() itself triggers usb_runtime_resume() into reset-resume.
-
-Similarly, hid_asus_ally_init() calls ally_set_gamepad_mode() while running
-inside hid_asus_ally_reset_resume(), so its hid_hw_power(PM_HINT_FULLON)
-call self-deadlocks waiting on udev->dev's own RPM_RESUMING state.
-
-Acquiring the USB autopm reference before taking ally_prefs.lock on sysfs
-writes and avoiding hid_hw_power() on the reset-resume path would prevent
-both deadlocks.
+Adding a .suspend callback that clears intf->ff.live, cancels intf->ff.work,
+resets pending packet state, and calls ally_ff_off() (with resume
+re-enabling intf->ff.live) would handle both suspend and reset_resume
+cleanly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175858.6842=
-2-1-denis.benato@linux.dev?part=3D11
+2-1-denis.benato@linux.dev?part=3D10

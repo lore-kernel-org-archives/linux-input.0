@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929467;
-	b=XiCCK0IBwrgGQt4s0jLvcvk3sRf9MxATwY6wiWM4mjiNl4llh+pTNMylMElNJn1jNS/I
-	 IhXMYEtd9cVLO+5yLgRc6es9gEesqN6yIbiIkPIvH1ZSk+DXr1YsbLJe0s2UKdNbj0C/H
-	 QjTF68ute65kpj9i/MHbcSUuWlwQ96i5deO6tv9m/q/JTMzFjp5YtZXl8tUPhQbMF5C+b
-	 yYscyAeq2QpSl0AXz4xDHQt0v/bXbY//jV29VkalLWmpVmg1xjWxdl1IHJmEOlTsXzNVf
-	 hDHQpXLGlSAmGVDICpglEXPlqsQOshg8MJnDl7VibG69sPRNK7JDPUlC4erpaohOdGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929467;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uZRvl8t8uDKoLW+q1pGoOfN7Nix6DCLJ7BdNLXui4YI=;
-	b=VbU3BRL9rA+tiNKA4y1mrdliELLjtym5pP729tA0zhRJ2WAhX7ce8x/TQeMJF7zI8cc4
-	 fOZfohheNH76hDGbXAITik/ZmMzCPSRO9q7IpVSVQWUdT6Dhs8Mzw1FQpDFchpWUW1+HK
-	 FIS6fymZuFcG3W/25eTcJsd5n4vATYFC8nRfoiFETzoIOHE32vPAO/SN2OMtOcIfoN+ER
-	 nCgvupaE09s1TDc2yxMkn3cIXMxaX1FiRr8uXRd/QvE9V1mYLyklNE8Jphgwpq9TmDoEs
-	 lmM0atBnDN1/NiXeJCdm5FKabHqCFamkYsNAPExCY/Em7FIkBbftTZiMxHcTpBpTfaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOMBhma2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796930169;
+	b=BVXE/ceA38ELN6SqbibW6XnzPZ3gXkP/p20SuiVb/CZfQDS0XaUGCJyh4LdN6XQKHRmS
+	 fCEABw2vPNi6Y4lBzczc4GUrtaEP+DCj68gUzCuWhk+8uq2JvNWoZVn7NEkM3lz+bJJdt
+	 KqomFyNYSLCzfvtotk7LapwvCjjeQgTyrbSjp5dJyZdxLxDV1yJwfhflWslWq52++krpZ
+	 WLJDXlM6KzgIMDuVKuJ2sG9kk7A8Ku2NLsVWsNQkj8TiUT9SX7a4D6GH9Brl3wWdkoZnp
+	 Ug8x/kEaCwuVR7wacm/DTuBnzmZOYhyLszo97gDBX/VfWkVung3JJNA6Nf1WTe0f9yQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930169;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=WtlwWSPuEzbFFGyIWasS+bzbKOrYWbOs4BPfWZ8/axo=;
+	b=ayw39unCATS95ZNvM5VHCjOq1Nu/rLBmKGIU2kvQRu+AwM7XLcgmFVk00EUilYiW1MMi
+	 zJIMRJ555mCOiwl+DaWUI/qvWCVAQMYc2mMpC87+9JM6vici+E/DXDgp7KAVD3FxJC9PK
+	 cXw6TMypCq6usI730Vwnznji1nTsLkWf34aicKQN7vK7GZfacPuEZHBGSo6VQ78rJ9mJ7
+	 X5VSumjOY26QUnkaDS6WHh79UllR8EZoCduTJTHg2x6E9v4YRLteo1U3oDhoFqZfqETJK
+	 48KCnQpbl/UGHBcoxVq2z9xb5CTmr7cu5+CiGoocCG+5AZHayQ7q6H/VMe1g7/s/ruw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PLUY3OdD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A41F1606A31A
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:04:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CFE606A31A
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:16:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18CFE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOMBhma2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2331F0092B;
-	Thu, 10 Dec 2026 19:04:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929467;
-	bh=uZRvl8t8uDKoLW+q1pGoOfN7Nix6DCLJ7BdNLXui4YI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mOMBhma2LHhiArsrVbCIOv3LIEzRoqoWo77o0rv56e+hoMJeaIKu+exY0AS6x3EP0
-	 XfKekL3+yrrkWiCrknCIhOW6eX023Th1YhSdF+gt0mWerBXV+SwZWe7fwtXyiUIJp2
-	 8844yTQLUfBjmDOFmHj1wAeKjhdER/iA0Ybs3nOUV37HMQAEVWx6oIMxbslpPhVm+g
-	 dM+u3qt7+6OP8nRjzN4YexduwD1VwA4icsZwlcv77bMniEB2ybKFdgPp6ga4WBFnbg
-	 xVmqaYa2gBTglRDimG/Rqwp1nJvy7ld9plgRLnR1LtWxtTx6cmt8MjhkiD1wiU+kyS
-	 OatI2S1nSuA1A==
-Message-ID: <sashiko-outbox-261888@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 07/15] HID: haptic: Convert to a loadable plugin
- module
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rong Zhang" <i@rong.moe>
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PLUY3OdD
+ARC-Seal: i=1; a=rsa-sha256; t=1796930165; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=mgDBdeeL5xZg1mSXPE6mV7KvNz9xDVopNzFAma5bWQTePN7mwdiw9IzfgnQLH4G23KLk8tD+qiMil2SFmW1bBWHpgpNXKSGJY5n5GyWz/me8Ou9R+ObLUXCPURwbM7IKS9L0m32UmajpRnUAIF6+evyCnYfPKu5M9iFY020+sFc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796930165; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WtlwWSPuEzbFFGyIWasS+bzbKOrYWbOs4BPfWZ8/axo=; 
+	b=iSfug8LS8Zyd5H6NY/qZut1t+rG9P63sd0ztiN4tQ6/DggcF83Kkd6eC/NR5ahnCwzi6gjiiCeGrNx6ZxTPzXnmy8K+XK8FKQrcjQSEtPTzH6xrsTHsTYgD1Wm17vGEZhz1vf1bv7EXu9U15qYyFY0HSn2nAb2VaZjnlOFA8Aog=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=PLUY3OdDd4gidOh6cHlefhiVeTqnflR9QwQN50JoN2YJxlptqnKJGthlg2DgkqlFw9F/VjbEiTxNmNMi4mr3tO4PFv5Hl1I+/LW4qEvQoUzz22xPQOiI5W0j1ajxfevNiyaqOa5EBMqor5oAyG5Ko/ZMwRIcOBwU6Xr1+wlH9nTC4Lc06zPATBDww5HzjtDiT1W5Fv/FkwOh1sjSIvdI2u/sjdJvtzqUrbmMrm7NEnK4e3jYmaFuTSdnbZVTiRJq9yLGeAPs76GPSf+NLmKIZW7ybuzFtSYhrSMTfEfp/NRuXviZykkfiIv1qlmoix446J22ILN3axHB4dG9qprLKw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=WtlwWSPuEzbFFGyIWasS+bzbKOrYWbOs4BPfWZ8/axo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796930162699682.590774119549;
+	Thu, 10 Dec 2026 11:16:02 -0800 (PST)
+Message-ID: <5d816370df9436f9ca6ef67d908676392a1c6bfe.camel@rong.moe>
+Subject: Re: [PATCH v8 06/15] HID: Add hid-plugin framework for loadable
+ plugin modules
+From: Rong Zhang <i@rong.moe>
+To: sashiko-reviews@lists.linux.dev
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211-hid-haptic-kmod-v8-7-5cdd4ade6c42@rong.moe>
+In-Reply-To: <sashiko-outbox-261873@kernel.org>
 References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
- <20261211-hid-haptic-kmod-v8-7-5cdd4ade6c42@rong.moe>
-Content-Type: text/plain; charset=utf-8
+	 <20261211-hid-haptic-kmod-v8-6-5cdd4ade6c42@rong.moe>
+	 <sashiko-outbox-261873@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 03:10:59 +0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,144 +69,138 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:04:26 +0000
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] HID: hid_device_io_start() in report_features() runs
-  raw_event() during probe
-- [Medium] HID: input: report_features() ignores HID_CONNECT_FF for
-  hid-haptic
---
+Hi All,
 
-commit 54e879af13d80b7f17a19801b47bf8f2b9da032c
-Author: Rong Zhang <i@rong.moe>
+On Thu, 2026-12-10 at 18:45 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] HID: hid_plugin_to_priv() doc omits hid_plugin_prune()
+>   concurrency limits
+> - [Low] HID: hid_plugin_register()/hid_plugin_unregister() docs omit
+>   lifetime rules
+> --
+>=20
+> commit 0095965eae4ebd870cc343777e0ac63c8c8f4218
+> Author: Rong Zhang <i@rong.moe>
+>=20
+> HID: Add hid-plugin framework for loadable plugin modules
+>=20
+> This commit introduces the hid-plugin framework so HID drivers can
+> optionally connect to loadable or built-in plugin modules, request
+> missing plugin modules asynchronously, and reprobe waiting devices once
+> a plugin registers.
+>=20
+> Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc=
+35inqda3exwzs3tk3ff@oagat6g46zto/
+>=20
+> > diff --git a/drivers/hid/hid-plugin.h b/drivers/hid/hid-plugin.h
+> > new file mode 100644
+> > index 0000000000000..e3066e1a2a33e
+> > --- /dev/null
+> > +++ b/drivers/hid/hid-plugin.h
+>=20
+> [ ... ]
+>=20
+> > +/**
+> > + * hid_plugin_to_priv() - Retrieve a plugin's private data
+> > + * @hdev: HID device
+> > + * @id: Unique ID of the HID plugin
+> > + *
+> > + * Retrieve the private data of a connected HID plugin.
+> > + *
+> > + * Context: Any context. Concurrent calls to hid_plugin_connect() or
+> > + * hid_plugin_disconnect() are forbidden, see also the said methods' c=
+ontext.
+> > + *
+> > + * Return: Pointer to the private data of the HID plugin. NULL if the =
+plugin has
+> > + * not been connected. ERR_PTR() if the plugin is disabled, disconnect=
+ed early,
+> > + * failed to connect, or is just requested.
+> > + */
+> > +static __always_inline void *hid_plugin_to_priv(struct hid_device *hde=
+v, enum hid_plugin_id id)
+> > +{
+> > +=09if (!hid_plugin_is_enabled(id))
+> > +=09=09return ERR_PTR(-EOPNOTSUPP);
+> > +
+> > +=09return hdev->plugins[id];
+> > +}
+>=20
+> [Severity: Low]
+> Should the Context documentation for hid_plugin_to_priv() also forbid
+> concurrent calls with hid_plugin_prune() and hid_plugin_cleanup()?
 
-HID: haptic: Convert to a loadable plugin module
+I'd rather write something like:
 
-This commit converts hid-haptic into a loadable hid-plugin module and moves
-its feature mapping, input mapping, and FF registration hooks from
-hid-multitouch into hid-input.
+   Context: Any context. During driver probe or removal, call sites
+   outside the probe or removal context are forbidden, see also other
+   methods that may be called in the same duration.
 
-Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35=
-inqda3exwzs3tk3ff@oagat6g46zto/
+>=20
+> __hid_device_probe() calls hid_plugin_prune() after hdrv->probe() returns=
+,
+> when non-report callbacks such as on_hid_hw_open() or workqueues may
+> already be active.  __hid_plugin_prune() only holds device_lock and drain=
+s
+> driver_input_lock before freeing private data via plugin->disconnect().
+>=20
+> A caller outside probe, remove, or HID input report handling that relies
+> on "Any context" could race with hid_plugin_prune() or
+> hid_plugin_cleanup() and hit a use-after-free on the plugin private data.
+>=20
+> [ ... ]
+>=20
+> > +/**
+> > + * hid_plugin_register() - Register a plugin
+> > + * @id: Unique ID of @plugin
+> > + * @plugin: Pointer to the HID plugin
+> > + *
+> > + * This also reprobes all HID devices that have requested the plugin, =
+so that
+> > + * they can connect to it.
+> > + *
+> > + * Context: Any context.
+> > + *
+> > + * Return: 0 on success, or an error.
+> > + */
+> > +static __always_inline int hid_plugin_register(enum hid_plugin_id id,
+> > +=09=09=09=09=09       const struct hid_plugin *plugin)
+> > +{
+> > +=09BUILD_BUG_ON(!hid_plugin_is_enabled(id));
+> > +
+> > +=09return __hid_plugin_register(id, plugin);
+> > +}
+> > +
+> > +/**
+> > + * hid_plugin_unregister() - Unregister a plugin
+> > + * @id: Unique ID of @plugin
+> > + * @plugin: Pointer to the HID plugin
+> > + *
+> > + * Context: Process context.
+> > + */
+> > +static __always_inline void hid_plugin_unregister(enum hid_plugin_id i=
+d,
+> > +=09=09=09=09=09=09  const struct hid_plugin *plugin)
+>=20
+> [Severity: Low]
+> Do the kernel-doc comments for hid_plugin_register() and
+> hid_plugin_unregister() omit required lifetime and initcall constraints?
+>=20
+> hid_plugin_disconnect_with_err() and hid_plugin_reprobe_worker()
+> dereference hid_plugins[id] without a NULL check, relying on the module
+> refcount.  Calling hid_plugin_unregister() outside module_exit(), such as
+> on a module_init() error rollback, can cause a NULL pointer dereference.
+>=20
+> In addition, hid_plugin_register() unconditionally promises to reprobe
+> waiting devices from any context, whereas __hid_plugin_register() skips
+> reprobing when plugin->owner is NULL and relies on built-in plugins
+> registering before HID driver probe via subsys_initcall().
 
-[ ... ]
+Why on earth does Sashiko become so wordy?
 
-> diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
-> index 80cdd2f2beffe..5c7a69b7f2fab 100644
-> --- a/drivers/hid/hid-input.c
-> +++ b/drivers/hid/hid-input.c
-
-[ ... ]
-
-> @@ -2054,6 +2066,8 @@ static void report_features(struct hid_device *hid)
->  					hidinput_setup_battery(hid, HID_FEATURE_REPORT,
->  							       rep->field[i], false);
-> =20
-> +				hid_haptic_feature_mapping(hid, rep->field[i], usage);
-> +
->  				if (drv->feature_mapping)
->  					drv->feature_mapping(hid, rep->field[i], usage);
->  			}
-
-[Severity: High]
-Can calling hid_haptic_feature_mapping() here invoke a driver's raw_event()
-callback while it is still inside hid_hw_start()?
-
-report_features() runs during hidinput_connect() -> hid_connect() ->
-hid_hw_start() for every HID driver that connects to hid-input, before
-input_mapping(), input_configured(), and any post-hid_hw_start() probe
-setup.  When a device advertises a feature report with HID_HP_AUTOTRIGGER,
-__hid_haptic_feature_mapping() calls hid_device_io_start(), which releases
-hdev->driver_input_lock, and then issues HID_REQ_GET_REPORT via
-hid_hw_request().
-
-That lets both concurrent incoming reports and the GET_REPORT reply enter
-hdrv->raw_event() prematurely, violating the HID probe contract.  In drivers
-that rely on that contract, such as hid-elan where drvdata->input is NULL
-until elan_input_configured(), elan_raw_event() -> elan_usb_report_input()
-will hit a NULL pointer dereference.
-
-Fetching the feature report with hid_hw_raw_request() and
-hid_report_raw_event() (matching mt_get_feature() in hid-multitouch.c)
-instead of hid_device_io_start() would avoid releasing driver_input_lock.
-
-[ ... ]
-
-> @@ -2409,21 +2424,44 @@ int hidinput_connect(struct hid_device *hid, unsi=
-gned int connect_mask)
-> =20
->  	hidinput_change_resolution_multipliers(hid);
-> =20
-> +	/*
-> +	 * If the driver manages haptic, honor its choice and do not register
-> +	 * any FF device ourselves.
-> +	 */
-> +	driver_ff =3D hid_haptic_connected_to_input(hid, NULL) ||
-> +		    !(connect_mask & HID_CONNECT_FF);
-> +	haptic_ff =3D !driver_ff && hid_haptic_input_configured(hid, NULL) > 0;
-> +
->  	list_for_each_entry_safe(hidinput, next, &hid->inputs, list) {
-> +		bool first =3D list_is_first(&hidinput->list, &hid->inputs);
-> +
->  		if (drv->input_configured &&
->  		    drv->input_configured(hid, hidinput))
->  			goto out_unwind;
-> =20
-> +		if (!driver_ff) {
-> +			driver_ff =3D hid_has_ff_input(hid);
-> +			if (driver_ff && haptic_ff) {
-> +				hid_info(hid, "prefer driver's FF over haptic\n");
-> +				haptic_ff =3D false;
-> +			}
-> +		}
-> +
->  		if (!hidinput_has_been_populated(hidinput)) {
->  			/* no need to register an input device not populated */
->  			hidinput_cleanup_hidinput(hid, hidinput);
->  			continue;
->  		}
-> =20
-> -		if (list_is_first(&hidinput->list, &hid->inputs) &&
-> -		    (connect_mask & HID_CONNECT_FF) && hid->ff_init &&
-> -		    !hid_has_ff_input(hid))
-> -			hid->ff_init(hid);
-> +		if (first && !driver_ff && hid->ff_init)
-> +			driver_ff =3D !hid->ff_init(hid);
-> +
-> +		if (haptic_ff && driver_ff) {
-> +			hid_info(hid, "prefer PIDFF over haptic\n");
-> +			haptic_ff =3D false;
-> +		} else if (haptic_ff) {
-> +			haptic_ff =3D hid_haptic_input_configured(hid, hidinput) > 0;
-> +		}
-
-[Severity: Medium]
-Does checking HID_CONNECT_FF only after report_features() still trigger
-hid-haptic loading, reprobing, and GET_REPORT I/O for drivers that opt out
-of core FF?
-
-report_features() calls hid_haptic_feature_mapping() unconditionally.  If a
-device bound to a driver that clears HID_CONNECT_FF (such as hid-lg) has a
-HID_UP_HAPTIC feature report and CONFIG_HID_HAPTIC=3Dm is not yet loaded,
-__hid_plugin_connect() requests hid-haptic and stores ERR_PTR(-EAGAIN) in
-hdev->plugins[HID_PLUGIN_HAPTIC].  Because hidinput_connect() never calls
-hid_haptic_disconnect(), __hid_plugin_prune() leaves ERR_PTR(-EAGAIN) in
-place and hid_plugin_reprobe_worker() triggers a spurious device_reprobe()
-once hid-haptic registers.  The same spurious reprobe happens when
-HID_CONNECT_FF is set and driver FF or hid->ff_init() takes precedence.
-
-When hid-haptic is already loaded or built in, __hid_haptic_feature_mapping=
-()
-also issues unsolicited HID_REQ_GET_REPORT transfers during probe and
-hid_haptic_input_mapping() suppresses HID_HP_MANUALTRIGGER, even though
-haptic FF will not be registered.
-
-Checking connect_mask & HID_CONNECT_FF before calling
-hid_haptic_feature_mapping() in report_features(), and calling
-hid_haptic_disconnect() when driver FF or PIDFF wins, would avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-hid-haptic=
--kmod-v8-0-5cdd4ade6c42@rong.moe?part=3D7
+Thanks,
+Rong

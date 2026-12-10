@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872486;
-	b=oIwbdMsXMkIodbzx5X0mBJ+yPzsqXksEdAFF0m14mojPiNfSDHHaKNduXF5yI2DOOKsh
-	 b3nYYprb2hqvGm1E7KsEvpg6Tw5JEt9v6e7BDq81N0NKkizhWSScelp/XniDtkGTodjVi
-	 PPcXls01QKBV9s/MN2E1CMaMndammgESk4KIhIt3nZpqr9w1wZHuPvg/KKhd+LehpIVWH
-	 fqv/CUu5gmata46d6+m4XwhctX3G4CHIAcUZ9A1JJKrVO4FtcVTsbO2aWskk0TdWc4o/z
-	 +Cx8bGlkVZM9v2ayPGWhqszeDkLo7jKzoPcpuiXsFKLHFbU7p2cbLfzSvKpEUfZ9TEA==
+	t=1796872739;
+	b=0eE6onHvqal+IWJ2PTYYvx+va6bYxwBihJolWYTg1ho3TgERgQD7GytdkUfCaxSAbqsh
+	 RIb/oIfD1RNNdvLTArKaMPI6e/SRvZxGm9mns4ag9Slsq11UV3refrycBfGweYJdn6que
+	 6hh9SubrCt84i475j7YfOo9vcDTcRvfSdwqhl52aODptIH8WiwMSph57qSQGXsvZstXWv
+	 z+OpGpbjbbROeI8OJNT59xm6sIFjnrmpZs+GdVMCP2lwHAa+BI05Tgel94Htap1yTg4gt
+	 nntna+HglTa09NG8SX3bupi4JaHWd0omUWgsx8R/R49SYHVgfMGFs6PoxldSecEvOFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872486;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mDGhcky1cPvB/axNJ6CuLB1QRl5bC6A4HqF/RNT19BA=;
-	b=aHSdcIzfO8qFnVjF7vFarMDgsID+GnM/yAZv8lGWEwkK+lE5ieAO5xshFSp98G0NiUMy
-	 GBqtmvHfNV3qH1iDmdVf1ByTt7IlrYo3JqNlOUt5/dtlQw3zjSyge3llj/5+TdhaubGxQ
-	 hGZCx1gG6iPS8wwf6wbGeyANyZOErozgxKfVHjWmLv4ocvYOacB8if6FXWtIlFIfuQuZn
-	 ffN/s766WFAx2v/OwV57Ws+NC+dMaEEKc0aTCW/9xm7Rv82p01BVoFESWRGyDFeSAXNW+
-	 XoCbAJ2xi0jCvtM/g93DdLLu2j6vsZ3lOKF2rrTMcv4U7srJT14TspI+bJNwqyx4Qkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872739;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=al6+AZHrtEYMEsL8Hv+Unxj+ZZz7bjvSP7mGMbxWhZE=;
+	b=RLu3QrLdvSuLZTgukWEuIRUCrXlA7wtnsVhk/4sclU9Tr8PrgeL1nktYQJx3taHhnQao
+	 1fq/Rq0FScvw0++lpxYB80WWwavHmgXYaZxlibbNWV5kAHP01I4Lj8crdoHEkZWHAE747
+	 Q+/0mMnHhqEg/qgMLC62lBeeARBIFzd0+BdnUAHjmdzQUAyz4lI45Pa0FN13qKqw+pyvF
+	 Yg3UyUB+0tkHt2oPvqWRxOLKeBBCSf1coJcfbtFglUJW+ttMIscAIrIKtImULw4T76eh8
+	 pzWVka7eydjP76CeS+1ALNej062xLBn6bzuE65N9kIPqFFIeC/sJzzda4wNZw2IVOnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eeZOwN9q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eepvr12S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D72606A31A;
-	Thu, 10 Dec 2026 03:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06CA606A32D;
+	Thu, 10 Dec 2026 03:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eeZOwN9q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D6591F00A04;
-	Thu, 10 Dec 2026 03:14:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eepvr12S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2791F0092B;
+	Thu, 10 Dec 2026 03:18:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872486;
-	bh=mDGhcky1cPvB/axNJ6CuLB1QRl5bC6A4HqF/RNT19BA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eeZOwN9qCB9Kcfc2lkJR1nuqSjBILH/+kJoyWW3grKfYGv28Knx+Zc40eww35rFpB
-	 S3ks9UqE25Aw4bULTf2QMtdhFz+cEUyIdwPFCnq2BR/ZZOCbbfI/Etp+Jh/LD+1LNH
-	 BSSHY2CEzFKsYZB39lVSTWrtjfHyG7P0UEqkm+hEarCHNYnzfRvN0Bq/466fjiDOq1
-	 jWHvH5G8K78yGAV3H0w6iAh7EwS63wAI0xcCcdgm5AgrvKCCfkIDGgTL082aEGCLL7
-	 EO0R6/lYxOqxhac9Rf8BXGSsoqLtfTfntJiVuk4U+4MRvzCuh1FRSUrWqtZpCktWrE
-	 Zzo6EbffqgORw==
-Date: Thu, 10 Dec 2026 03:14:40 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: LeVraiArdox <ardox@axos-project.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/5] iio: light: hid-sensor-prox: Initialize default low
- presence threshold
-Message-ID: <20261210031440.4bf08d0d@jic23-hlaptop>
-In-Reply-To: <20261209185634.144123-6-ardox@axos-project.com>
-References: <20261209185634.144123-1-ardox@axos-project.com>
-	<20261209185634.144123-6-ardox@axos-project.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796872738;
+	bh=al6+AZHrtEYMEsL8Hv+Unxj+ZZz7bjvSP7mGMbxWhZE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Eepvr12S6gjGpihzAgL0I4poE9tauzzpTFl6AtFvE3+tJ0NTbDLAXPL4kHqEzqyIx
+	 MMXyl3YpNPeZ9oMcpJAsAE+nMlDUnqV81lH9CxGiFKpeN5wpxIRxEaLlOP/oX8yVM2
+	 q5NFYd6iy9unEAl6EyqVgPVO+0s4rDe8Ynw+ZflH7ctrqV+ePW+q5Ur3JuXxOveuwb
+	 6ndB7NW2wu69lfi3lsYtgMslY1JFV6U+os1Udu0V99UaIrnzM3ReG+ByDcJ1d42WkC
+	 ggDVC9XX+nyQ5Ae//27xtnTKrghlc3h6V9vgQl5IQVGUGyYe91Qq8LF+6ZM36iQAdO
+	 4t3sSi2fbmUkA==
+Message-ID: <sashiko-outbox-260055@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] HID: add support for the Xiaomi Elish detachable
+ keyboard
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jianfeng Liu" <liujianfeng1994@gmail.com>, linux-input@vger.kernel.org, linux-usb@vger.kernel.org, devicetree@vger.kernel.org
+Cc: bpf@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261210025628.3190701-4-liujianfeng1994@gmail.com>
+References: <20261210025628.3190701-1-liujianfeng1994@gmail.com>
+ <20261210025628.3190701-4-liujianfeng1994@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -63,328 +61,338 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 03:18:58 +0000
 
-On Wed,  9 Dec 2026 19:56:34 +0100
-LeVraiArdox <ardox@axos-project.com> wrote:
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [Medium] HID: xiaomi-elish: missing child PM callback and wakeup/idle
+  forwarding
+- [Medium] HID: xiaomi-elish: returning -EBUSY in elish_suspend() loops
+  autosuspend
+- [Medium] HID: xiaomi-elish: elish_probe() races driver_input_lock via
+  query_work
+- [Medium] HID: xiaomi-elish: stale notified_state drops notification
+  after poll
+- [Medium] HID: xiaomi-elish: elish_remove() stalls 1000 ms on
+  teardown/unload
+- [Medium] hid: elish_child_power() leaks USB runtime PM usage count on
+  hidraw detach
+- [Low] HID: xiaomi-elish: split reply_lock in elish_query() drops late
+  replies
+- [Low] hid: elish_raw_event() drops short reports via legacy
+  hid_input_report()
+- [Low] HID: xiaomi-elish: elish_raw_event() return 1 and
+  HID_CONNECT_DRIVER reparse
+--
 
-> On some HID Human Presence Detection (HPD) sensors (such as the
-> Shinetech ASUS HPD sensor), the low presence distance threshold
-> feature defaults to 0 on cold boot and after system resume, preventing
-> presence state transitions from firing.
-> 
-> Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-> resume; if unset or out of range, initialize it to a sensible default
-> (1200 mm, clamped to the device's reported min/max feature bounds and
-> converted to the attribute's HID linear unit exponent).
-> 
-> Signed-off-by: LeVraiArdox <ardox@axos-project.com>
-A few comments inline. 
+commit 8ecc2db6fb6eb3525f104abd8c2e87a4e0fe925e
+Author: Jianfeng Liu <liujianfeng1994@gmail.com>
 
+HID: add support for the Xiaomi Elish detachable keyboard
 
-> ---
->  drivers/iio/light/hid-sensor-prox.c | 209 +++++++++++++++++++++++++++-
->  1 file changed, 207 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-sensor-prox.c
-> index 5b7af46f5..67a5cf8e4 100644
-> --- a/drivers/iio/light/hid-sensor-prox.c
-> +++ b/drivers/iio/light/hid-sensor-prox.c
-> @@ -5,8 +5,12 @@
->   */
->  #include <linux/bitops.h>
->  #include <linux/device.h>
-> -#include <linux/platform_device.h>
-> +#include <linux/math.h>
-> +#include <linux/minmax.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm.h>
->  #include <linux/slab.h>
->  #include <linux/hid-sensor-hub.h>
->  #include <linux/unaligned.h>
-> @@ -14,6 +18,14 @@
->  #include <linux/iio/buffer.h>
->  #include "../common/hid-sensors/hid-sensor-trigger.h"
->  
-> +#define HID_USAGE_SENSOR_DATA_MOD_MAXIMUM		0x2000
-> +#define HID_USAGE_SENSOR_DATA_MOD_MINIMUM		0x3000
-> +#define HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW		0x7000
-> +
-> +#define PROX_DEFAULT_PRESENCE_THRESHOLD_MM		1200
-> +#define PROX_MIN_PRESENCE_THRESHOLD_MM			50
-> +#define PROX_MAX_PRESENCE_THRESHOLD_MM			6000
-> +
->  static const u32 prox_usage_ids[] = {
->  	HID_USAGE_SENSOR_HUMAN_PRESENCE,
->  	HID_USAGE_SENSOR_HUMAN_PROXIMITY,
-> @@ -40,6 +52,9 @@ struct prox_state {
->  	int scale_precision[MAX_CHANNELS];
->  	unsigned long scan_mask[2]; /* One entry plus one terminator. */
->  	int num_channels;
-> +	struct mutex threshold_lock; /* Protects threshold_configured */
-> +	struct hid_sensor_hub_attribute_info threshold_low;
-> +	bool threshold_configured;
->  };
->  
->  static const u32 prox_sensitivity_addresses[] = {
-> @@ -80,6 +95,137 @@ static bool prox_value_in_range(const struct hid_sensor_hub_attribute_info *attr
->  	       (u32)raw_val <= (u32)attr->logical_maximum;
->  }
->  
-> +/*
-> + * Convert a distance in millimeters to the raw unit of a HID threshold
-> + * attribute. Per HID Sensor Usages (and hid-sensor-attributes.c), when
-> + * Unit is unspecified (0) the base unit for proximity distance is meters;
-> + * if an explicit HID SI Linear length unit is given (0x11), the base unit
-> + * is centimeters (10^-2 m). Fall back to raw millimeters if the resulting
-> + * exponent is outside standard sub-meter resolutions (10^-4 m .. 10^-1 m).
-> + */
-> +static s32 prox_mm_to_threshold_raw(const struct hid_sensor_hub_attribute_info *attr,
-> +				    s32 mm)
+This commit adds a HID driver for the Xiaomi Elish USB keyboard MCU that
+claims the physical interfaces and dynamically creates or destroys
+BUS_VIRTUAL child HID devices based on MCU attach/detach replies.
+
+> diff --git a/drivers/hid/hid-xiaomi-elish.c b/drivers/hid/hid-xiaomi-elis=
+h.c
+> new file mode 100644
+> index 0000000000000..428ddbf8bfa22
+> --- /dev/null
+> +++ b/drivers/hid/hid-xiaomi-elish.c
+
+[ ... ]
+
+> +static int elish_child_power(struct hid_device *child, int level)
 > +{
-> +	int meter_exp;
-> +
-> +	if (attr->units == HID_USAGE_SENSOR_UNITS_NOT_SPECIFIED)
-> +		meter_exp = hid_sensor_convert_exponent(attr->unit_expo);
-> +	else if (attr->units == HID_USAGE_SENSOR_UNITS_CENTIMETER)
-> +		meter_exp = hid_sensor_convert_exponent(attr->unit_expo) - 2;
-> +	else
-> +		return mm;
-> +
-> +	switch (meter_exp) {
-> +	case -4: /* 0.1 mm */
-> +		return mm * 10;
-> +	case -3: /* 1 mm */
-> +		return mm;
-> +	case -2: /* 1 cm */
-> +		return max(1, DIV_ROUND_CLOSEST(mm, 10));
-> +	case -1: /* 1 dm */
+> +	return hid_hw_power(child->driver_data, level);
+> +}
 
-I'd express them all in mm. dm is obscure!
+[Severity: Medium]
+Can forwarding .power here leak a USB runtime PM usage reference on the
+physical interface when a child's /dev/hidrawX node is open across cover
+detach?
 
-> +		return max(1, DIV_ROUND_CLOSEST(mm, 100));
-> +	default:
-> +		return mm;
+When userspace opens the virtual child's hidraw node, hidraw_open() calls
+hid_hw_power(dev->hid, PM_HINT_FULLON), which delegates through
+usbhid_power() to usb_autopm_get_interface().  If the cover detaches while
+that descriptor is still open, elish_destroy_child() -> hidraw_disconnect()
+-> drop_ref(hidraw, 1) calls hid_hw_close() without calling
+hid_hw_power(hidraw->hid, PM_HINT_NORMAL), and the later hidraw_release()
+skips PM_HINT_NORMAL because hidraw->exist is already 0.  Because the
+physical usb_interface stays bound across child teardown and recreation,
+each such detach permanently leaks +1 on intf->dev.power.usage_count.
+
+Since elish_child_raw_request() and elish_child_output_report() already
+bracket transfers with usb_autopm_get/put_interface(), omitting .power from
+elish_child_ll_driver (or tracking and releasing per-child power references
+on teardown) would avoid the leak.
+
+[ ... ]
+
+> +	/* Keep the DMA buffer separate from fields changed by receive callback=
+s. */
+> +	ret =3D hid_hw_output_report(hdev, elish->command, ELISH_QUERY_SIZE);
+> +	if (ret =3D=3D ELISH_QUERY_SIZE) {
+> +		wait_for_completion_timeout(&elish->reply,
+> +					    msecs_to_jiffies(ELISH_REPLY_TIMEOUT_MS));
+> +		spin_lock_irqsave(&elish->reply_lock, flags);
+> +		ret =3D elish->state;
+> +		spin_unlock_irqrestore(&elish->reply_lock, flags);
+> +	} else if (ret >=3D 0) {
+> +		ret =3D -EIO;
 > +	}
-> +}
-> +
-> +static void prox_ensure_presence_threshold(struct prox_state *st,
-> +					   bool in_active_power)
-> +{
-> +	struct hid_sensor_hub_device *hsdev = st->common_attributes.hsdev;
-> +	struct hid_sensor_hub_attribute_info min_info, max_info;
-> +	u32 min_attr = HID_USAGE_SENSOR_HUMAN_PRESENCE |
-> +		       HID_USAGE_SENSOR_DATA_MOD_MINIMUM;
-> +	u32 max_attr = HID_USAGE_SENSOR_HUMAN_PRESENCE |
-> +		       HID_USAGE_SENSOR_DATA_MOD_MAXIMUM;
-> +	s32 low_bound, high_bound, default_val;
-> +	s32 cur_val = 0, target_val, readback = 0;
-> +	s32 min_cap = 0, max_cap = 0;
-> +	int ret;
-> +
-> +	if (st->threshold_low.report_id < 0 || st->threshold_low.index < 0)
-> +		return;
-> +
-> +	mutex_lock(&st->threshold_lock);
-Not much (or a at all?) used in here, but maybe a good place for
-	guard(mutex)(&st->threshold_lock);
+> +	spin_lock_irqsave(&elish->reply_lock, flags);
+> +	elish->pending =3D false;
+> +	spin_unlock_irqrestore(&elish->reply_lock, flags);
 
-Just to be able to return directly on errors rather than gotos just
-to unlock.
+[Severity: Low]
+Can splitting the reply_lock critical section here drop a late MCU reply
+that elish_raw_event() already accepted?
 
-> +	if (st->threshold_configured)
-> +		goto out_unlock;
-> +
-> +	ret = sensor_hub_get_feature(hsdev, st->threshold_low.report_id,
-> +				     st->threshold_low.index,
-> +				     sizeof(cur_val), &cur_val);
-> +	if (ret < 0)
-> +		goto out_unlock;
-> +
-> +	if (cur_val > 0 && prox_value_in_range(&st->threshold_low, cur_val)) {
-> +		st->threshold_configured = true;
-> +		goto out_unlock;
+CPU0 (elish_query)                  CPU1 (elish_raw_event)
+wait_for_completion_timeout() -> 0
+spin_lock(&elish->reply_lock)
+ret =3D elish->state  /* -ETIMEDOUT */
+spin_unlock(&elish->reply_lock)
+                                    spin_lock(&elish->reply_lock)
+                                    if (elish->pending) {  /* still true */
+                                      elish->state =3D state;
+                                      elish->pending =3D false;
+                                      complete(&elish->reply);
+                                    }
+                                    spin_unlock(&elish->reply_lock)
+spin_lock(&elish->reply_lock)
+elish->pending =3D false
+spin_unlock(&elish->reply_lock)
+return -ETIMEDOUT  <-- reply lost
+
+Clearing elish->pending in the same reply_lock critical section that reads
+elish->state (and in the error path) closes the window and avoids taking
+reply_lock twice per query.
+
+[ ... ]
+
+> +	if (iface->number < ELISH_INPUT_INTERFACES) {
+> +		rcu_read_lock();
+> +		child =3D rcu_dereference(iface->child);
+> +		if (child)
+> +			hid_input_report(child, report->type, data, size, 1);
+> +		rcu_read_unlock();
+> +		return 1;
 > +	}
-> +
-> +	low_bound = prox_mm_to_threshold_raw(&st->threshold_low,
-> +					     PROX_MIN_PRESENCE_THRESHOLD_MM);
-> +	high_bound = prox_mm_to_threshold_raw(&st->threshold_low,
-> +					      PROX_MAX_PRESENCE_THRESHOLD_MM);
-> +	default_val = prox_mm_to_threshold_raw(&st->threshold_low,
-> +					       PROX_DEFAULT_PRESENCE_THRESHOLD_MM);
-> +
-> +	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-> +						hsdev->usage, min_attr,
-> +						&min_info) == 0 &&
-> +	    min_info.units == st->threshold_low.units &&
-> +	    min_info.unit_expo == st->threshold_low.unit_expo &&
-> +	    sensor_hub_get_feature(hsdev, min_info.report_id, min_info.index,
-> +				   sizeof(min_cap), &min_cap) >= 0 &&
-> +	    min_cap > 0 && prox_value_in_range(&min_info, min_cap))
-> +		low_bound = max(low_bound, min_cap);
-> +
-> +	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-> +						hsdev->usage, max_attr,
-> +						&max_info) == 0 &&
-> +	    max_info.units == st->threshold_low.units &&
-> +	    max_info.unit_expo == st->threshold_low.unit_expo &&
-> +	    sensor_hub_get_feature(hsdev, max_info.report_id, max_info.index,
-> +				   sizeof(max_cap), &max_cap) >= 0 &&
-> +	    max_cap > 0 && prox_value_in_range(&max_info, max_cap))
-> +		high_bound = min(high_bound, max_cap);
-> +
-> +	if (st->threshold_low.logical_minimum >= 0 &&
-> +	    (u32)st->threshold_low.logical_maximum > 0)
-> +		high_bound = (s32)min_t(u32, (u32)high_bound,
-> +					(u32)st->threshold_low.logical_maximum);
-> +	else if (st->threshold_low.logical_maximum > 0)
-> +		high_bound = min(high_bound, st->threshold_low.logical_maximum);
-> +
-> +	if (low_bound > high_bound)
-> +		low_bound = high_bound;
 
-	low_bound = min(low_bound, high_bound); perhaps.
+[Severity: Low]
+Will forwarding through legacy hid_input_report() drop short input reports?
 
-> +
-> +	target_val = clamp(default_val, low_bound, high_bound);
-> +
-> +	ret = sensor_hub_set_feature(hsdev, st->threshold_low.report_id,
-> +				     st->threshold_low.index,
-> +				     sizeof(target_val), &target_val);
-> +	if (ret < 0) {
-> +		if (in_active_power)
-> +			st->threshold_configured = true;
-> +		goto out_unlock;
+On USB devices, hid_irq_in() calls hid_safe_input_report() with bufsize set
+to urb->transfer_buffer_length so hid_report_raw_event() can zero-pad short
+packets.  Because __hid_input_report() calls hdrv->raw_event() before
+hid_report_raw_event() pads the buffer, passing size as bufsize via
+hid_input_report() causes hid_report_raw_event() on the child to reject any
+short packet with -EINVAL.  Padding short packets into a buffer sized to
+the maximum input report length and calling hid_safe_input_report() matches
+native usbhid behavior.
+
+[ ... ]
+
+> +	if (iface->number =3D=3D ELISH_NOTIFY_IF) {
+> +		state =3D elish_notification_state(data, size);
+> +		if (state =3D=3D -EPROTO || state =3D=3D -EBADMSG)
+> +			return 0;
+> +		spin_lock_irqsave(&elish->reply_lock, flags);
+> +		/* Ignore repeated status echoes, including any caused by a query. */
+> +		if (elish->notified_state =3D=3D state) {
+> +			spin_unlock_irqrestore(&elish->reply_lock, flags);
+> +			return 0;
+> +		}
+> +		elish->notified_state =3D state;
+> +		elish->generation++;
+> +		spin_unlock_irqrestore(&elish->reply_lock, flags);
+
+[Severity: Medium]
+Can elish->notified_state go stale after a recovery poll and drop the next
+valid cover notification?
+
+elish_query_work() updates elish->gate and elish->last_state from validated
+poll replies, but never updates elish->notified_state.  If the cover is
+connected (notified_state =3D=3D 1), a detach notification is missed, and t=
+he
+5-second recovery poll confirms detach, notified_state remains 1.  When the
+cover is later reattached, the MCU's state =3D=3D 1 notification is dropped=
+ here
+as a duplicate echo, delaying reconnect until the next 5-second poll.
+
+Updating elish->notified_state under elish->reply_lock when elish_query_wor=
+k()
+applies a validated state without a concurrent generation change keeps the
+deduplication state in sync.
+
+[ ... ]
+
+> +	ret =3D hid_hw_start(hdev, HID_CONNECT_DRIVER |
+> +			   (number >=3D ELISH_INPUT_INTERFACES ? HID_CONNECT_HIDRAW : 0));
+> +	if (ret)
+> +		goto err_put;
+
+[Severity: Low]
+Does passing HID_CONNECT_DRIVER here together with returning 1 from
+elish_raw_event() cause every physical report to be parsed unnecessarily?
+
+elish_driver defines neither .event nor .report, yet HID_CONNECT_DRIVER sets
+HID_CLAIMED_DRIVER on all four physical interfaces, allocating unused
+report->field_entries and making hid->claimed !=3D HID_CLAIMED_HIDRAW true =
+on
+the vendor interfaces.  On the input interfaces, __hid_input_report() only
+skips hid_report_raw_event() when raw_event() returns a negative value, so
+returning 1 falls through and runs full hid_process_report() parsing a
+second time in interrupt context on the physical device.
+
+Omitting HID_CONNECT_DRIVER and returning a negative value (such as -1) from
+elish_raw_event() on input interfaces avoids the duplicate parsing.
+
+[ ... ]
+
+> +	mutex_lock(&elish->lock);
+> +	elish->interfaces[number] =3D iface;
+> +	if (number =3D=3D ELISH_COMMAND_IF) {
+> +		memset(&elish->gate, 0, sizeof(elish->gate));
+> +		elish_invalidate_state(elish);
+> +		mod_delayed_work(system_freezable_wq, &elish->query_work, 0);
+> +		hid_info(hdev, "MCU hotplug monitor active; recovery poll=3D%u ms\n",
+> +			 ELISH_POLL_INTERVAL_MS);
+> +	} else if (elish->gate.attached) {
+> +		/* The input interfaces may probe after the MCU query completed. */
+> +		mod_delayed_work(system_freezable_wq, &elish->query_work, 0);
 > +	}
-> +
-> +	ret = sensor_hub_get_feature(hsdev, st->threshold_low.report_id,
-> +				     st->threshold_low.index,
-> +				     sizeof(readback), &readback);
-> +	if (ret >= 0 && readback > 0 &&
-> +	    prox_value_in_range(&st->threshold_low, readback)) {
-> +		st->threshold_configured = true;
-> +		dev_info(&st->common_attributes.pdev->dev,
-> +			 "Initialized HPD presence threshold low to %d\n",
-> +			 readback);
+> +	mutex_unlock(&elish->lock);
+> +	return 0;
 
-That is rather noisy for something we expect to happen. Maybe dev_dbg
-is more appropriate.
+[Severity: Medium]
+Can queueing query_work with delay 0 before hid_device_probe() releases
+hdev->driver_input_lock drop the initial MCU reply?
 
-> +	} else if (in_active_power) {
-> +		st->threshold_configured = true;
+CPU0 (hid_device_probe)             CPU1 (elish_query_work)
+down(&hdev->driver_input_lock)
+elish_probe()
+  mod_delayed_work(..., 0)
+  mutex_unlock(&elish->lock)
+                                    mutex_lock(&elish->lock)
+                                    hid_hw_output_report() /* sends A1 */
+                                    <irq> __hid_input_report()
+                                      down_trylock(driver_input_lock)
+                                        <-- -EBUSY, A2 reply dropped
+up(&hdev->driver_input_lock)
+
+Because elish_probe() never calls hid_device_io_start(hdev), the initial
+query can time out after 1000 ms, log a warning, and withhold input devices
+until the 5-second recovery poll.  Calling hid_device_io_start(hdev) before
+queueing query_work avoids this race.
+
+[ ... ]
+
+> +	mutex_lock(&elish->lock);
+> +	if (iface->number =3D=3D ELISH_COMMAND_IF) {
+> +		elish_invalidate_state(elish);
+> +		memset(&elish->gate, 0, sizeof(elish->gate));
+> +		for (i =3D 0; i < ELISH_INPUT_INTERFACES; i++)
+> +			if (elish->interfaces[i])
+> +				elish_destroy_child(elish->interfaces[i]);
+> +	} else if (iface->number < ELISH_INPUT_INTERFACES) {
+> +		elish_destroy_child(iface);
 > +	}
-> +
-> +out_unlock:
-> +	mutex_unlock(&st->threshold_lock);
-> +}
-> +
->  /* Channel read_raw handler */
->  static int prox_read_raw(struct iio_dev *indio_dev,
->  			 struct iio_chan_spec const *chan,
-> @@ -105,6 +251,8 @@ static int prox_read_raw(struct iio_dev *indio_dev,
->  		hsdev = prox_state->common_attributes.hsdev;
->  		min = prox_state->prox_attr[chan->scan_index].logical_minimum;
->  		hid_sensor_power_state(&prox_state->common_attributes, true);
-> +		if (!prox_state->threshold_configured)
-> +			prox_ensure_presence_threshold(prox_state, true);
->  		raw_val = sensor_hub_input_attr_get_raw_value(hsdev,
->  							      hsdev->usage,
->  							      address,
-> @@ -303,6 +451,7 @@ static int hid_prox_probe(struct platform_device *pdev)
->  	platform_set_drvdata(pdev, indio_dev);
->  
->  	prox_state = iio_priv(indio_dev);
-> +	mutex_init(&prox_state->threshold_lock);
-	ret = devm_mutex_init(&pdev->dev, &prox_state->threshold_lock);
-	if (ret)
-		return ret;
+> +	elish->interfaces[iface->number] =3D NULL;
+> +	if (elish->interfaces[ELISH_COMMAND_IF])
+> +		mod_delayed_work(system_freezable_wq, &elish->query_work, 0);
+> +	mutex_unlock(&elish->lock);
 
-Assuming that's the appropriate lifetime (looks like it)
-Small advantage for debugging locks, but also cheap to do so why not?
+[Severity: Medium]
+Does queuing query_work during interface removal stall teardown for 1000 ms
+on module unload or USB disconnect?
 
->  	prox_state->common_attributes.hsdev = hsdev;
->  	prox_state->common_attributes.pdev = pdev;
->  
-> @@ -321,6 +470,13 @@ static int hid_prox_probe(struct platform_device *pdev)
->  		return ret;
->  	}
->  
-> +	sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-> +					    hsdev->usage,
-> +					    HID_USAGE_SENSOR_HUMAN_PRESENCE |
-> +						HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW,
-> +					    &prox_state->threshold_low);
-> +	prox_ensure_presence_threshold(prox_state, false);
-> +
->  	indio_dev->num_channels = prox_state->num_channels;
->  	indio_dev->channels = prox_state->channels;
->  	indio_dev->available_scan_masks = prox_state->scan_mask;
-> @@ -374,6 +530,55 @@ static void hid_prox_remove(struct platform_device *pdev)
->  	hid_sensor_remove_trigger(indio_dev, &prox_state->common_attributes);
->  }
->  
-> +static int __maybe_unused hid_prox_suspend(struct device *dev)
+On rmmod, driver_detach() removes bound interfaces in LIFO order, so
+interface 3 is removed right before interface 2:
+
+CPU0 (rmmod / driver_detach)        CPU1 (elish_query_work)
+elish_remove(if3)
+  mod_delayed_work(..., 0)
+                                    mutex_lock(&elish->lock)
+                                    hid_hw_output_report() /* sends A1 */
+                                    wait_for_completion_timeout(&reply)
+hid_device_remove(if2)
+  down(&hdev->driver_input_lock)
+  elish_remove(if2)
+    mutex_lock(&elish->lock)
+      <-- blocks on CPU1
+                                    <irq> __hid_input_report(if2)
+                                      down_trylock(driver_input_lock)
+                                        <-- -EBUSY, stalls 1000 ms
+
+Because hid_device_remove() holds driver_input_lock while elish_remove()
+waits on elish->lock, the reply cannot be delivered and elish_query() sits
+until the full 1000 ms timeout expires.  Skipping mod_delayed_work() during
+removal and aborting/completing any pending elish->reply before acquiring
+elish->lock when removing ELISH_COMMAND_IF avoids the stall.
+
+[ ... ]
+
+> +static int elish_suspend(struct hid_device *hdev, pm_message_t message)
 > +{
-> +	return hid_sensor_pm_ops.suspend ? hid_sensor_pm_ops.suspend(dev) : 0;
-Same as case commented on below.
-> +}
-> +
-> +static int __maybe_unused hid_prox_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> +	struct prox_state *prox_state = iio_priv(indio_dev);
-> +	int ret = 0;
-> +
-> +	mutex_lock(&prox_state->threshold_lock);
-> +	prox_state->threshold_configured = false;
-> +	mutex_unlock(&prox_state->threshold_lock);
-> +
-> +	if (hid_sensor_pm_ops.resume)
-> +		ret = hid_sensor_pm_ops.resume(dev);
-> +	if (!ret)
-> +		prox_ensure_presence_threshold(prox_state, false);
-> +
-
-Similar restructure to below to return early if no callback.
-
-> +	return ret;
-> +}
-> +
-> +static int __maybe_unused hid_prox_runtime_suspend(struct device *dev)
-> +{
-> +	return hid_sensor_pm_ops.runtime_suspend ?
-> +	       hid_sensor_pm_ops.runtime_suspend(dev) : 0;
-I'd go with similar pattern to below rather than ternary.
-A little longer, but easier to read.
-
-> +}
-> +
-> +static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> +	struct prox_state *prox_state = iio_priv(indio_dev);
-> +	int ret = 0;
-
-	if (!hid_sensor_pm_ops.runtime_resume)
-		return 0;
-
-	ret = hid_sensor_pm_ops.runtime_resume(dev);
-	if (ret)
-		return ret;
-
-	prox_ensure_presence_threshold(prox_state, true);
-
-	return 0;
- 
-> +
-> +	if (hid_sensor_pm_ops.runtime_resume)
-> +		ret = hid_sensor_pm_ops.runtime_resume(dev);
-> +	if (!ret)
-> +		prox_ensure_presence_threshold(prox_state, true);
-> +
-> +	return ret;
+> +	/* USB runtime resume can leave the MCU in a persistent TRX fault. */
+> +	return PMSG_IS_AUTO(message) ? -EBUSY : 0;
 > +}
 
+[Severity: Medium]
+Does returning -EBUSY for autosuspend here cause an endless periodic
+autosuspend retry loop while the tablet is idle?
+
+Because neither elish_probe() nor elish_query_work() retains a runtime PM
+usage reference, all interfaces sit at usage_count =3D=3D 0.  Every
+autosuspend_delay_ms (default 2 seconds), autosuspend_check() arms
+dev->power.suspend_timer, usb_runtime_suspend() -> hid_suspend() ->
+elish_suspend() returns -EBUSY, hid_suspend() rolls back via
+hid_resume_common() -> hid_restart_io(), usb_runtime_suspend() refreshes
+last_busy via usb_mark_last_busy(), and rpm_suspend() immediately re-arms
+the timer.
+
+Holding a runtime PM reference via hid_hw_power(hdev, PM_HINT_FULLON) in
+elish_probe() and releasing it with PM_HINT_NORMAL in elish_remove() keeps
+usage_count > 0 so autosuspend_check() prevents the timer from being armed
+at all while still allowing system sleep.
+
+> +static struct hid_driver elish_driver =3D {
+> +	.name =3D "xiaomi-elish",
+> +	.id_table =3D elish_devices_table,
+> +	.probe =3D elish_probe,
+> +	.remove =3D elish_remove,
+> +	.raw_event =3D elish_raw_event,
+> +	.suspend =3D pm_ptr(elish_suspend),
+> +};
+
+[Severity: Medium]
+Are system suspend, resume, and reset_resume callbacks ever delivered to
+the BUS_VIRTUAL child HID devices?
+
+hid_bus_type defines no dev_pm_ops, so HID drivers only receive .suspend,
+.resume, and .reset_resume when the parent driver calls
+hid_driver_suspend(), hid_driver_resume(), and hid_driver_reset_resume().
+Because elish_suspend() returns 0 without forwarding to iface->child and
+elish_driver omits .resume and .reset_resume, resuming with the cover
+attached never invokes mt_reset_resume() or hid_generic_reset_resume()
+(elish_create_child() sees iface->child is already non-NULL).  After a USB
+reset-resume or power loss across sleep, mt_reset_resume() never calls
+mt_release_contacts() or mt_set_modes(), which can leave stuck touch slots
+or leave a Win8 precision touchpad stuck in mouse-emulation mode.
+
+Two related gaps show up on the same path: elish_child_ll_driver omits
+.may_wakeup (so hid_hw_may_wakeup() checks the usb_interface instead of the
+usb_device via usbhid_may_wakeup()) and .idle (making hid_hw_idle() in
+mt_resume() a no-op).  Without .resume and .reset_resume invalidating
+notified_state and gate.detach_pending and scheduling an immediate
+query_work, cover changes during sleep also wait up to 5 seconds for the
+recovery poll and a pre-sleep detach_pending timestamp can bypass the
+two-query debounce.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210025628.3190=
+701-1-liujianfeng1994@gmail.com?part=3D3

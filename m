@@ -1,57 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927787;
-	b=LNPdEhrA67ueN8ekymKMoQS1EZzQRPFg3MF0MSgg1Ssjrukocp7KOAqHZg7gc4v34j5e
-	 HJ/hmAgfsf7NuvEMHjJCaJ1FrXZcFT1nhis5fC+jdS6oLsia3x2M9HRY9raK9Dta9Y+f3
-	 YJa5bUlBQa3Ts+00yFUZ9wqxdQLF3Qz4eO8QdLJmdQMutfB0zoBZSxcZu/+O0gIRAXH3Q
-	 wu41SVjqzZrwFa98xIkcjxnym9V25suWvvG5MpgPgQExbG4WnBZOy046brXUKQvae/Z1B
-	 mOhB8w0P88fCINoCS1TwvsR7I1K7yAwrYe9soL4Po+c8Flu5ttrp/B8MR+hcuz/P1mg==
+	t=1796928048;
+	b=p3CT9buDxd4GGjUuxer/ZHIAX9CzKm6Bd6JzBTBW2RiIMA/2t6Cg7YTIhcwi/Tw57mi3
+	 DJt5ZCbDUUhKESCZNRbOgQdeUSugjITt1u4+aGx1d2typJM+eP0l1V0w1Xp/rrDMHoISK
+	 gOWi/A2u4ASAeD+3YBlevOPI326Cz/jmssM3wqZVt/zCO9hclsFN+8NIRf4tEt52Df1JG
+	 PyieKHUZYMN3LjJibvZRLibjxhGGBiBrgs1Uky2a5Zrqcvr78t2CXa29M0APkVJa/FMq+
+	 NJdOOHbyd7Il8p/Vauc6zHDNiDmSKxB8XD/SefkeO+vCmoiLsA9ybKPClCpgyBJCuCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927787;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Lwwf+Z5cbt6ti+xsCUAsY70MmlD9JBcDXqha7+t7uQM=;
-	b=QNja+XG8XwJwCmdiVkGf6R55yDYOBQoZGQQn+VJCa/vg+mkDXPms1AMOUQYaNEdsyVyr
-	 Kx4zmTg1iHLi7Y1EvmT/4wvxZWeJ63zbhxTXnUyEF9q2w6+Lz8saM5ZefAxIy3d6Rdq1p
-	 MtTusj9Yx8sioWh/rTQWzAWsxExyWzkOaQB5NmZ5w1Ged+q+NcCLVQJsEIerr4NEVkIvV
-	 XHgkK5u6M9lnvRruo3xQzG0Zu9XdFYlQeA4hJXE5yikLfxkpkXW86C/WDCojTjI4DEAYu
-	 OfFgvW3pOTT3sX/YGMnKqOMjYLNOugSTc/clD7RlNRNMxPdnQebpZ44/1dzPRvPx3wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928048;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=fqgNK/R2Q+gr7OlWFqqVzgcYsR8LgWi+Vqwt69H85mY=;
+	b=lZLNGyAs4PuHHjAIvRaGO1H837vYZS9zycrK/P+2EeVX0ejBC1rinm8GDbtw2Sa2DljJ
+	 YBSvHlOVSSI7i0XW1VHNr1blL5zPzqNwEANCGFb6h70Z/MVqU8DhPMkQ6CplzLRTqrFbC
+	 QujyNFdMI571OSwasnRKrlw2updJ/KpZesV6mHRZnDIsgAqeM9gOV+PdGax/Xll1t8raQ
+	 nD9wUWopb9WsVdg9wrC1UrkOK8chYoP1O4QX+Mm8nWaj0RRxbsP7L2SPPnjqbnYlaMrX4
+	 nrbuVuEVbU6WrkLHG6LSMNAVYYQTyJQfa3DpR8OEZ2UnJuDuVV/nRSd6n6KQXK8DAJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWMwbpkN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFC7+mhf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC048606A31A
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BBB606A682;
+	Thu, 10 Dec 2026 18:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWMwbpkN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACC2B1F0092B;
-	Thu, 10 Dec 2026 18:36:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFC7+mhf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18261F00A04;
+	Thu, 10 Dec 2026 18:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796927786;
-	bh=Lwwf+Z5cbt6ti+xsCUAsY70MmlD9JBcDXqha7+t7uQM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hWMwbpkNSD18gXl/69Mpixw+0o3zp+dXXxHUI6RGcNqBmnUN43gAvt76B4MxA4weY
-	 oZMf95aOwanx33wiA7vOQ5fb5cMgZo0utmVDm8X3N9fsOogdapwJJsCTITZ4g+PmaB
-	 rcYqzsCo1Esy2SFn8nU8mGBA75jz7dlYD4nJV8BPlHLoSEoaSQ0MPwUMbmoc20mHPU
-	 FQ5KDwj6KywMKH24cPY81n94M7O2X/M2pxaP1JEbbCV2O26psVc/fkRuMIXvnQtX+v
-	 Cb9JVksSLZto1Or7he/nM3lQrQIAiSi3wdF2+F3fiqqkzXNvjYIdK9xnTn/eeG3T5v
-	 l4743k7OlRroQ==
-Message-ID: <sashiko-outbox-261863@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 18/19] platform/x86: asus-armoury: pick the eGPU
- activation from the reported GPU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Denis Benato" <denis.benato@linux.dev>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210175858.68422-19-denis.benato@linux.dev>
-References: <20261210175858.68422-1-denis.benato@linux.dev>
- <20261210175858.68422-19-denis.benato@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796928048;
+	bh=fqgNK/R2Q+gr7OlWFqqVzgcYsR8LgWi+Vqwt69H85mY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TFC7+mhffwhf0e1xWSKj/EESrZtVtj6b/C4PCb4aRK8GmLbTAj3pRYiXrWrGX55yQ
+	 3124Zij5u8FlDgEIAKHxvgVXy9KYZvX77e4xEzbPkQCiW2qMGxtfa4oGr9F745+pLW
+	 YyM+xVqF9C9GFHJ79S6yOkLpmujlQHQa9k3/dMMiPDkQZ9JrInDzSf8++0R4SUPrDw
+	 l7ct6vp9zP7nbtX56JEWAnKBB3CfqXI2IwN1FAzDPRBcUk97mVkWQ0e59HOKROcOTw
+	 LwPP58FGFX8Qevm3PSj+zzvWG1AnaFvns76F7BF6+Gnh34wecVHi5VanqiJNBPBuV+
+	 ohF5Mv2Ziu7Xg==
+From: Sasha Levin <sashal@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
+	Bastien Nocera <hadess@hadess.net>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Viresh Kumar <vireshk@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Kwok Kin Ming <kenkinming2002@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org,
+	Jiri Kosina <jkosina@suse.com>,
+	Peter Korsgaard <peter@korsgaard.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+Date: Thu, 10 Dec 2026 13:40:32 -0500
+Message-ID: <2026-12-10-1-daily-reply-0008@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <87tsklwiek.fsf@dell.be.48ers.dk>
+References: <87tsklwiek.fsf@dell.be.48ers.dk>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,172 +78,29 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:36:26 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] platform/x86: asus-armoury: egpu_enable ABI break and silent
-  NVIDIA fallback
-- [Medium] platform/x86: asus-armoury: hotplug TOCTOU race sends wrong
-  eGPU vendor code
-- [Medium] platform/x86: asus-armoury: HID probe race or version failure
-  sends 0x0001
---
+> hid-generic 0003:0600:01CA.002D: Event data for report 125 was too short (1023 vs 31)
+>
+> On Debian 13 (v6.12.121) but NOT on Ubuntu 7.0.0-43 (which is 7.0.14
+> based).
+>
+> Any ideas?
 
-commit d16fee83bea51b8ff57bdd9787e33d3bc3d89e31
-Author: Denis Benato <denis.benato@linux.dev>
+On 6.12, 6.6 and 6.1 the two HID fixes landed in the reverse order.
+The June backport of
+2c85c61d1332 ("HID: pass the buffer size to hid_report_raw_event")
+went in first and kept the memset() of short reports. Then the October
+backport of
+0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing bogus memset()")
+(6.12.114, 6.6.160, 6.1.191) replaced that block with the hard -EINVAL
+reject again. So hid_report_raw_event() on those trees drops short
+reports that mainline, 7.3 and 6.18 still zero-pad, which is what you
+are seeing.
 
-platform/x86: asus-armoury: pick the eGPU activation from the reported GPU
+Lee, Benjamin: could one of you send a fix-up for 6.12, 6.6 and 6.1
+that brings hid_report_raw_event() back in line with mainline?
 
-This commit parses the external GPU PCI vendor ID from the XG Mobile
-version query in hid-asus, exposes it through asus-wmi, and changes
-asus-armoury's egpu_enable attribute from a four-value enum to a boolean
-that derives the WMI activation code from that vendor.
-
-> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index c282c4bd6aa72..f50b44ad5967b 100644
-> --- a/drivers/hid/hid-asus.c
-> +++ b/drivers/hid/hid-asus.c
-
-[ ... ]
-
-> @@ -5663,6 +5690,8 @@ static int asus_xgm_init(struct hid_device *hdev, s=
-truct asus_drvdata *drvdata)
->  		hid_info(hdev, "XG Mobile: firmware %s, generation %s\n",
->  			 info->firmware_version, info->generation);
-> =20
-> +	asus_wmi_egpu_set_vendor(info->pci_id[ASUS_XGM_PCI_VENDOR]);
-
-[Severity: Medium]
-Can a missed transfer in asus_xgm_get_version() leave the station stuck
-with vendor 0 and cause egpu_enable to send the wrong activation code?
-
-asus_xgm_get_identity() right above this retries three times with
-ssleep(1) because XG Mobile stations can miss probe-time HID transfers,
-but asus_xgm_get_version() runs only once.  If that query fails,
-asus_xgm_init() logs a warning, publishes 0 to asus-wmi, and still
-succeeds probe with no recovery path.
-
-On an AMD or Intel station, a later write of 1 to egpu_enable then
-silently sends 0x0001 (NVIDIA), and with values 2 and 3 removed userspace
-cannot override it without rebinding or replugging.  Retrying
-asus_xgm_get_version() like asus_xgm_get_identity() would avoid failing
-silently on a transient transfer error.
-
-> diff --git a/drivers/platform/asus/asus-armoury.c b/drivers/platform/asus=
-/asus-armoury.c
-> index a9926c94eea41..544426f2f4d59 100644
-> --- a/drivers/platform/asus/asus-armoury.c
-> +++ b/drivers/platform/asus/asus-armoury.c
-
-[ ... ]
-
-> @@ -565,13 +567,28 @@ static bool dgpu_disable_group_visible(struct kobje=
-ct *kobj)
->  ASUS_WMI_SHOW_INT(dgpu_disable_current_value, asus_armoury.dgpu_disable_=
-dev_id);
->  ASUS_ATTR_GROUP_BOOL(dgpu_disable, "dgpu_disable", "Disable the dGPU");
-> =20
-> -/* Values map for eGPU activation requests. */
-> -static u32 egpu_status_map[] =3D {
-> -	[0] =3D 0x00000000U,
-> -	[1] =3D 0x00000001U,
-> -	[2] =3D 0x00000101U,
-> -	[3] =3D 0x00000201U,
-> -};
-> +/*
-> + * egpu_default_enable_value() - Activation value for the connected stat=
-ion
-> + *
-> + * The eGPU switch activation value selects the vendor of the external
-> + * GPU: 0x0001 activates NVIDIA, 0x0101 AMD and 0x0201 Intel. Pick the
-> + * value matching the GPU vendor reported for the connected station,
-> + * and fall back to NVIDIA when no vendor has been reported. The caller
-> + * holds egpu_mutex. asus_wmi_egpu_vendor() takes egpu_vendor_lock.
-> + *
-> + * Return: the activation value for the reported GPU vendor
-> + */
-> +static u32 egpu_default_enable_value(void)
-> +{
-> +	switch (asus_wmi_egpu_vendor()) {
-> +	case PCI_VENDOR_ID_ATI:
-> +		return 0x0101;
-> +	case PCI_VENDOR_ID_INTEL:
-> +		return 0x0201;
-> +	default:
-> +		return 0x0001;
-> +	}
-> +}
-> =20
->  /*
->   * armoury_pci_rescan() - Performs a PCI rescan
-> @@ -605,11 +622,17 @@ static ssize_t egpu_enable_current_value_store(stru=
-ct kobject *kobj, struct kobj
->  	if (err)
->  		return err;
-> =20
-> -	if (requested >=3D ARRAY_SIZE(egpu_status_map))
-> +	if (requested > 1)
->  		return -EINVAL;
-> -	enable =3D egpu_status_map[requested];
-
-[Severity: High]
-Does rejecting values 2 and 3 here break the existing egpu_enable sysfs
-ABI?
-
-Since commit f99eb098090e ("platform/x86: asus-armoury: move existing
-tunings to asus-armoury module"), egpu_enable has exposed possible_values
-0;1;2;3 and accepted 2 (AMD, 0x0101) and 3 (Intel, 0x0201).  Switching
-the attribute to ASUS_ATTR_GROUP_BOOL() and returning -EINVAL for
-requested > 1 breaks userspace that writes 2 or 3, and removes the only
-manual fallback when hid-asus cannot report the vendor.
-
-Because CONFIG_ASUS_ARMOURY does not depend on or imply CONFIG_HID_ASUS,
-any build without hid-asus (or a station outside the two USB product IDs
-and GC31/GC32/GC33 model allowlist in hid-asus) leaves
-asus_wmi_egpu_vendor() returning 0.  egpu_default_enable_value() then
-silently falls back to 0x0001 (NVIDIA) and sends the wrong activation
-code to an AMD or Intel station.
-
-> =20
->  	scoped_guard(mutex, &asus_armoury.egpu_mutex) {
-> +		/*
-> +		 * 0 deactivates the eGPU. 1 activates it with the value for
-> +		 * the GPU reported for the connected station. Read that
-> +		 * vendor in this section.
-> +		 */
-> +		enable =3D requested ? egpu_default_enable_value() : 0;
-> +
->  		/* Ensure the eGPU is connected before attempting to activate it. */
->  		if (enable) {
->  			err =3D armoury_get_devstate(NULL, &result, ASUS_WMI_DEVID_EGPU_CONNE=
-CTED);
-
-[Severity: Medium]
-Can a race with asynchronous HID probing cause
-egpu_enable_current_value_store() to send the wrong activation code?
-
-asus_wmi_egpu_vendor() releases egpu_vendor_lock immediately after
-copying egpu_gpu_vendor, and asus_wmi_egpu_set_vendor() does not take
-egpu_mutex.  When an AMD or Intel station is attached or present at boot,
-the EC can report ASUS_WMI_DEVID_EGPU_CONNECTED as 1 before USB
-enumeration and asus_xgm_init() (which may sleep up to two seconds across
-identity retries) publish the vendor ID:
-
-CPU0 (sysfs write 1)              CPU1 (USB HID probe)
-egpu_enable_current_value_store()
-  lock(&egpu_mutex)
-  egpu_default_enable_value()
-    asus_wmi_egpu_vendor() -> 0   asus_xgm_init()
-    enable =3D 0x0001                 asus_xgm_get_identity() (ssleep)
-  armoury_get_devstate(CONNECTED)   asus_xgm_get_version()
-    -> 1 (EC sees connector)        asus_wmi_egpu_set_vendor(ATI)
-  armoury_set_devstate(0x0001)  <-- wrong vendor code sent
-
-If userspace writes 1 to egpu_enable during that window,
-egpu_default_enable_value() observes 0 and sends 0x0001 (NVIDIA) to
-firmware for an AMD or Intel station.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175858.6842=
-2-1-denis.benato@linux.dev?part=3D18
+-- 
+Thanks,
+Sasha

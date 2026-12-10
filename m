@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903156;
-	b=wy5DEnEPrF9PEpqd0uqUAyYhB5O45iGyJN01YOk/j7NO3H0aMcr9MIXAPdDru9rpeV4s
-	 SvyPxW0xJzqVUN3w8mdIqqqUdBkbxYtOPMB+mSM4jqEVZ3w5FZca1yqQugSeTW267ZK1y
-	 UbU7D9UeoOG3LoJyd4+NDnuDVE1hVz8vQvfv2wd7auioqUJ/PCfnsVqZJzsMSHREoR3cr
-	 0GKNS2LAhLb4yoF5EE7cUzweEVfrsFZJBlejWw9jU50kVxwI6F122k+Z3LgU9tlwMr8R7
-	 B3JbcfxmC3fgnFI4Lkc0r/JP6Hw8j1w0dD9xYuo81whptchJKxQontocaKWZefFFKxw==
+	t=1796904410;
+	b=ykY3V4RDs1hySaZrIXfypF8IyRcbGQJlRph+x6JD59WmDhtKSNaU0zgYUI7uYfHaM9OS
+	 pRCjKlBgdpc8nmEKdzntNrohV9oMk7I2DlgNZ8RHU1etrB2xP22LY0biZo0UgGAidXDS4
+	 qYGed9TXZRkTx/8a2gD/yUIsIrP+QZdBPTjIST8mJpAYeeHUi0a6fJg9gtZh7ReRBdRNM
+	 wdiHo9eXOxh//bpg3an6LFtSbBJZffS2S9TSKWA4uaJ0nrYiAD/9M8cwoBjT8Grg35feB
+	 5/o6oIuVnrpDShobedGlqaJZE5d6sLbycKtlWeQiWpoCC9d8/HXqjCmD3IUkVCpu9QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903156;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=p993xc/fPBnVrpAEJQfgk3fokf8G9J7Cpwk2vvMgIzI=;
-	b=U2QrfefYFJdL48hg85kSHCYVHDHeV/JoFFpgY6iZ+l5idf2dng/ZWtbrCKr0I+WAl/7b
-	 aAPEY3PmXw0XeTRb2K6DpjmPK9mbknS6gmLDT3+6npcgVV3s9Hvc7xtXVlhS5sFUBTAMN
-	 QOBkzZGY/LvcXw/nQD8hhXipGcz/17KWOvB3QWPS1WIdU1Zo57YEusOiLI7BPIrAhhPV6
-	 AvLjkA1ahxEzn/A1cUS2fWmLWurQpDHdqY0QHgmnjHwQiqrd2Dw4XJyM8ilC7UVg6Q8Oy
-	 igINIJBGVS02ZXFkA433QmcwcShm05G5dI4SIFhsWPaYVsjPGILxIa+9x3XfVaOWprA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904410;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
+	b=c9ancdn4OdeHTMd7WW5ZIQ4J3TNKBTwmYTq2xUgQqZYOTlxItH0TG4VmutGvSihWveTj
+	 fPlRnHXPfvLtPqswhUfaFvd6Ub6EA4/rL6SRwX/xR3HsPBn78EFTG7yEijnlYie1Z3Iy0
+	 xeG7jkM9MqOtpceFvhDY9gq+StQwKj2k/zJFgmyFcvWBc/2CRVMetPsSZ+1wdO9GUDjb2
+	 nqeerDArCRvEofjqkX0JjPAWKp65IYvizsM+tLSV5OLidj95zPWqCli8jw31TUNSQtSIv
+	 P+Bz6LY+NgWNt7474OJfD1x/HIvj8ghJJ7wDTVActfMCn8VrwS8JG+uKR2FwRyfnZnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaDEGRHb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8pDlIwJ;
+	arc=none smtp.remote-ip=209.85.210.182
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85C5606A325
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 11:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1709A606A323
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 12:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1709A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaDEGRHb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568D81F0092B;
-	Thu, 10 Dec 2026 11:45:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903155;
-	bh=p993xc/fPBnVrpAEJQfgk3fokf8G9J7Cpwk2vvMgIzI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BaDEGRHbtyIioOPL94xS3fuHY61i5MFTOS2aHS/qS8MeZWUzib1WedCJtyZR71phb
-	 +Cx4EIqlzNVLKYGfc+4PqIUnJpNJhZ7pkx5gJdlMQEXBZVXxMg+jsoqitqq/1jVVin
-	 0vIN6tXdSRnrEDcY2lQ8tdCw0KGQh7iuM9tDG1vz8Z8/uIBRoNLaO9NsqLjqQqilh8
-	 QgF6FmXW2W5+J92dyzPTss2oYVzYR90Zw1ULbsstQbAoUnxxZUrKgAN30MA2u3QFPI
-	 iMaEEKFN4ojaRuNpDVt/hTZNuaDg0fMtqev+kxfOWDD5E2PZKg/903tprYsIP8WxgX
-	 yZjpMZW0HY3Kw==
-Message-ID: <sashiko-outbox-260939@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: add driver for the Lenovo Tab P12 Pro keyboard
- dock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stoicoci Mihaita" <stoicoci.mihaita@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210-q706f-kbd-upstream-v1-1-c296bac08d03@gmail.com>
-References: <20261210-q706f-kbd-upstream-v1-1-c296bac08d03@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8pDlIwJ
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so468524b3a.0
+        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 04:06:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796904408; x=1797509208; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
+        b=M8pDlIwJlB0eMEwJ5+uqpRqzqj3dGiEgPSVGZMPkt0ixNgYErBCHT91xLkpP5sf07v
+         dxBG1xbDCElIE7pq5ICEjVniwTrueXu9RZVQpnrBBnaPgTvpYVce2Wiox2/+7lQ9On1Y
+         QFgLLA+L6F7WW9C7XnY9hnJtLrcuEuUHqetePDaB4ee9NtIFZkZWPXjSvSGXabvEMUOi
+         E4KuZqey2ZOke630ilnUF0TJW18kcm9aSbyDOFww4dh43rc5exnZxs7YeZElnk4W+ujY
+         Knv50Qtx37BpX0NrU4PTGY4MceXXsyS7Uupatdv/21RJhtHAUy91tpTWbd1BqiNIMsBX
+         vgow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796904408; x=1797509208;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pMEM0b83D84is3dEJ42ct7u/kWyzXfwN/Ip/BBtFQXw=;
+        b=LZWChXRy9kd4xxPe6g56H1BGsuP9UrZBAUzQ7N3jt/Na6AaP9rLo9VzAh4kMbJ6ETK
+         XEdwG0o1QaVM72kLpMGnmuKtaKs94b3548R2ookFTcfNSgw4miws7X8Y/XMUHiETnKrm
+         rheWlZDuVZlkBw9ngix0liDEoCbDC7VbFrXW+B2YyzSlblevbEs75JikhLDFYvff3Wkk
+         HmH5lJp5ZDEo9oDIs6Pz+BAqVPIo9S7I/F2RIRpVhuVd+w5zYSvLlHQ428XSl44RPGr/
+         kcZ5e09bf/46hlCrXuSsXmFFibMhNBfRWC6aJQLB4PmOm3V7IkuhvAmRgN8jYAbG87HQ
+         lVbw==
+X-Forwarded-Encrypted: i=1; AL+hErEi/FEMHpzA3uDgLSSWiRAP9plwqPs7uhEwPrIcZhPKXTk2ekbT4XFVMw1m9LcFca44C/LuMC5ymTbs+A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHihZ6Zq+JyHdkJMg6t9ADnmPOR8YCLhLJZ1GpTJy7ByUOUF7IA
+	X3/S5bxaSuRzQZJJUYkXcNj6AHa8lBwHGwm3cKbHN+BiILHrWkq0Nl/W
+X-Gm-Gg: AZFdTZc1igZxLItRoq5TXu51BMUVt7+uelCnTo8H5ivqYNsXp5Ci3S55votDmjVGSwr
+	DkeyrEShL3+lUv2kFtdPvvWqKLYp2tvMwWOgzDLK1ghL0yG1kvuevF+JGj1/kRb9v7bj9HrCIy0
+	bg3MJcKkl+bnrflc4P9MTA2MI5QQ29u4vRJiQMVrE3sQt/bf3lTGmn5UytzKiZlo3K+1fy+0yf2
+	IaDxOZ/hOIk6LO81D8YKPtpZAlR75Gl31VcBjKLHaS5NMmmAy178jaOIECJUv6CCM3M6PxQSywP
+	GvJpqc0sBGWtjU0fYkOlMgS3Fz38KqxP74I9yK7D4PEi4R6Jnxj4ipuaBkoqroYke6RUJyGTGk1
+	Wti4rL4rnrKrfKkBAhhUgtRiAZeXu2Nt+RObtZyJ7A6Rn5Ipwl+xH7viB53OJkYnlNeidvIMzT8
+	7NG81o5LA3u8sr/+7FBVx5CM3bK03c8H9XC3R/RYttZzCLIiVo9tHWfcNbo06thzjJ6DG6DV1kZ
+	BM7TWpJsMMwf7DjlkDsPCS5ic8Mud0LhhEXKZMKnNs0Qr16h/QL6sMP1Nc1BiLpX+6SXYINpcZy
+	l6WspQmWJ/AlUxgccuWXUnhlEITwmcTFxrwCoAFle1oa9pIG4ZsZTr4Og1hF/WxpQA0N1VD5oEj
+	d+Uvm5lMEz7lqPjCd/yFp3O8VtG7q4wARJ2lzGqo0nnypBqJoiGmz
+X-Received: by 2002:a05:6a00:2ea7:b0:8e3:8df6:2d86 with SMTP id d2e1a72fcca58-8e4fb4c04e0mr6372036b3a.6.1796904408129;
+        Thu, 10 Dec 2026 04:06:48 -0800 (PST)
+Received: from [192.168.10.194] (M014010134098.v4.enabler.ne.jp. [14.10.134.98])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e653220303sm1832968b3a.17.2026.12.10.04.06.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 04:06:47 -0800 (PST)
+Message-ID: <acd10066-fc1c-4095-838d-f31f5b74eb9e@gmail.com>
+Date: Thu, 10 Dec 2026 21:06:42 +0900
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,309 +93,175 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:45:54 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v3 10/13] mmc: sdhci-at550: add SiRF AT550
+ programmed-I/O host driver
+To: Adrian Hunter <adrian.hunter@intel.com>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Arnd Bergmann <arnd@arndb.de>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev
+References: <20261127-at550-rfc-v1-v3-0-f2221008912b@gmail.com>
+ <20261127-at550-rfc-v1-v3-10-f2221008912b@gmail.com>
+ <4c6e8177-bd68-4ee9-8554-abacf1e2039f@intel.com>
+Content-Language: en-US
+From: Yogo Yoneda <yogo.0917.sabu@gmail.com>
+In-Reply-To: <4c6e8177-bd68-4ee9-8554-abacf1e2039f@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [Medium] HID: lenovo-q706f: sleeping mutex kbd->led_lock in
-  q706f_handle_status()
-- [Medium] HID: lenovo-q706f: unsynchronized cross-device touchpad I/O
-  in q706f_tp_work()
-- [Medium] HID: lenovo-q706f: missing suspend callback leaves work
-  active across PM
-- [Medium] HID: lenovo-q706f: q706f_resume() omits status refresh and
-  LED restore
-- [Medium] HID: lenovo-q706f: probe err_close stops HID before devm LED
-  teardown
-- [Medium] HID: lenovo-q706f: data race and TOCTOU in
-  q706f_battery_get()
-- [Medium] HID: lenovo-q706f: stale tp_off not reset on detach in
-  q706f_handle_status()
-- [Low] HID: lenovo-q706f: unlocked read of kbd->led_bits in
-  q706f_handle_status()
-- [Low] HID: lenovo-q706f: deprecated system_wq and workqueue mismatch
-  for tp_work
-- [Low] HID: lenovo-q706f: unconditional power_supply_changed() on
-  status reports
---
+Hi Adrian,
 
-commit fd4e8e862684e7e76d30e2849c44a2edd22ce1aa
-Author: Stoicoci Mihaita <stoicoci.mihaita@gmail.com>
+thanks for the review.
 
-HID: add driver for the Lenovo Tab P12 Pro keyboard dock
+On 03/12/2026 ..., Adrian Hunter wrote:
+ >> +/* Standard SDHCI PIO only: do not assume CPU/PCI DMA address 
+equivalence. */
+ >
+ > What has it got to do with PCI?
 
-This commit adds a HID driver for the detachable Lenovo Tab P12 Pro
-(TB-Q706F) pogo keyboard dock, exposing a tablet mode switch, keyboard
-battery power supply, mute key LEDs, touchpad toggle notifications, and
-touchpad PTP re-initialization after MCU reset.
+Nothing, the comment was wrong. For v4 I've rewritten it to say only why
+DMA is not used: I have not verified yet at which addresses the
+controller sees system memory, so the driver uses PIO for now.
 
-> diff --git a/drivers/hid/hid-lenovo-q706f.c b/drivers/hid/hid-lenovo-q706=
-f.c
-> new file mode 100644
-> index 0000000000000..5ca03639ae728
-> --- /dev/null
-> +++ b/drivers/hid/hid-lenovo-q706f.c
+ >> +    .quirks2 = SDHCI_QUIRK2_NO_1_8_V,
+ >
+ > But you are already using "no-1-8-v" property
 
-[ ... ]
+Right, sdhci_get_property() already turns that into
+SDHCI_QUIRK2_NO_1_8_V. As whether the IO lines can do 1.8 V is a board
+property, I've dropped the quirk from the driver and kept no-1-8-v in the
+board devicetree.
 
-> +static void q706f_tp_work(struct work_struct *work)
-> +{
-> +	struct q706f_kbd *kbd =3D container_of(to_delayed_work(work),
-> +					     struct q706f_kbd, tp_work);
-> +	struct device *dev;
-> +	int ret =3D -ENODEV;
-> +
-> +	dev =3D bus_find_device(&hid_bus_type, NULL, NULL, q706f_tp_match);
-> +	if (dev) {
-> +		device_lock(dev);
-> +		/* Only once hid-multitouch has started it. */
-> +		if (dev->driver)
-> +			ret =3D q706f_tp_start(to_hid_device(dev));
-> +		device_unlock(dev);
-> +		put_device(dev);
-> +	}
+Thanks,
+Yuugo
 
-[Severity: Medium]
-Can q706f_tp_work() send I2C feature requests to a powered-down or
-suspending touchpad?
-
-Holding device_lock(dev) on the child hid_device does not serialize
-against the parent i2c_client's removal or async PM lifecycle:
-
-CPU0                              CPU1 (kworker)
-i2c_hid_core_remove()
-  i2c_hid_core_suspend(..., true)
-    i2c_hid_set_power(SLEEP)
-    disable_irq(...)
-    i2c_hid_core_power_down()
-                                  q706f_tp_work()
-                                    device_lock(dev)
-                                    if (dev->driver)
-                                      q706f_tp_start() <-- I2C while off
-  hid_destroy_device(hid)
-    ... device_lock(dev)
-
-The same race applies to async suspend/resume on the parent i2c_client
-since hid_bus_type has no PM callbacks.  In addition, q706f_tp_start()
-unconditionally enables normal latency and touchpad reporting,
-overriding hid-multitouch's mt_on_hid_hw_close() state when the touchpad
-is closed, and q706f_tp_match() does not check that the matched device
-shares the same parent I2C adapter.
-
-> +	if (!ret)
-> +		hid_dbg(kbd->hdev, "touchpad started\n");
-> +	else if (++kbd->tp_tries < Q706F_TP_INIT_TRIES)
-> +		schedule_delayed_work(&kbd->tp_work,
-> +				      msecs_to_jiffies(Q706F_TP_INIT_DELAY_MS));
-> +	else
-> +		hid_warn(kbd->hdev, "touchpad not started: %d\n", ret);
-> +}
-> +
-> +static void q706f_tp_schedule(struct q706f_kbd *kbd)
-> +{
-> +	kbd->tp_tries =3D 0;
-> +	/* The touchpad does not answer for a moment after an MCU reset. */
-> +	mod_delayed_work(system_wq, &kbd->tp_work,
-> +			 msecs_to_jiffies(Q706F_TP_INIT_DELAY_MS));
-> +}
-
-[Severity: Low]
-Will mod_delayed_work(system_wq, ...) trigger a deprecation warning on
-every probe?
-
-system_wq is marked __WQ_DEPRECATED, so __queue_work() emits a
-pr_warn_once() when kbd->tp_work fires, while schedule_delayed_work() in
-q706f_tp_work() requeues the same work item on system_percpu_wq.  Using
-system_dfl_wq or system_percpu_wq consistently in both places avoids the
-warning and the workqueue mismatch.
-
-[ ... ]
-
-> +	switch (psp) {
-> +	case POWER_SUPPLY_PROP_PRESENT:
-> +		val->intval =3D kbd->online && kbd->capacity >=3D 0;
-> +		return 0;
-> +	case POWER_SUPPLY_PROP_CAPACITY:
-> +		if (!kbd->online || kbd->capacity < 0)
-> +			return -ENODATA;
-> +		val->intval =3D kbd->capacity;
-> +		return 0;
-
-[Severity: Medium]
-Can POWER_SUPPLY_PROP_CAPACITY return 0 with a negative capacity (-1)
-during a keyboard detach?
-
-q706f_battery_get() reads kbd->online and kbd->capacity without locking
-or READ_ONCE(), and loads kbd->capacity twice:
-
-CPU0 (sysfs reader)               CPU1 (HID status report)
-q706f_battery_get()
-  if (!kbd->online ||
-      kbd->capacity < 0) // false
-                                  q706f_handle_status()
-                                    kbd->online =3D false
-                                    kbd->capacity =3D -1
-  val->intval =3D kbd->capacity     <-- returns -1 with status 0
-
-Synchronizing reads and writes of kbd->online and kbd->capacity (or
-reading kbd->capacity once into a local variable under a shared lock)
-prevents both the data race and the invalid negative value.
-
-[ ... ]
-
-> +	if (online) {
-> +		int tp_off =3D !!(data[1] & Q706F_STATUS_TP_OFF);
-> +
-> +		/* Only changes: nothing to show at attach or probe. */
-> +		if (kbd->tp_off >=3D 0 && tp_off !=3D kbd->tp_off)
-> +			q706f_report_key(kbd->input, tp_off ? KEY_TOUCHPAD_OFF :
-> +							      KEY_TOUCHPAD_ON);
-> +		kbd->tp_off =3D tp_off;
-> +	}
-
-[Severity: Medium]
-Should kbd->tp_off be reset to -1 when the keyboard is detached?
-
-When !online, kbd->tp_off keeps its pre-detach value instead of
-returning to -1 (unknown).  If the touchpad state differs when the
-keyboard is re-attached, kbd->tp_off >=3D 0 && tp_off !=3D kbd->tp_off
-triggers a spurious KEY_TOUCHPAD_ON or KEY_TOUCHPAD_OFF event on attach,
-contrary to the comment above.
-
-> +	scoped_guard(mutex, &kbd->led_lock) {
-> +		was_online =3D kbd->online;
-> +		kbd->online =3D online;
-> +	}
-
-[Severity: Medium]
-Can q706f_handle_status() sleep in atomic context when acquiring
-kbd->led_lock?
-
-The comment a few lines below notes that this function can run in atomic
-context, and a HID-BPF hook can indeed reach it under rcu_read_lock()
-via dispatch_hid_bpf_device_event() -> hid_bpf_try_input_report() ->
-__hid_input_report() -> q706f_raw_event() -> q706f_handle_status(),
-triggering might_sleep() warnings or deadlocks if contended.
-
-Even on the normal i2c-hid threaded IRQ path, q706f_led_set() and
-q706f_led_work() hold kbd->led_lock across kmalloc() and blocking I2C
-hid_hw_output_report() transfers, stalling incoming status reports while
-hdev->driver_input_lock is held and the keyboard IRQ remains masked.
-Protecting online and led_bits with a spinlock separate from the
-sleeping I/O serialization avoids both issues.
-
-> +	if (capacity >=3D 0 || !online)
-> +		kbd->capacity =3D capacity;
-> +	power_supply_changed(kbd->battery);
-
-[Severity: Low]
-Is power_supply_changed() needed when neither online nor capacity
-changed?
-
-Report 6 also fires for unrelated changes such as idle sleep/wake,
-touchpad toggle, or cover state.  Calling power_supply_changed()
-unconditionally triggers wakeup-source churn, notifier callbacks, and a
-KOBJ_CHANGE uevent on every status report even though only PRESENT and
-CAPACITY are dynamic properties.
-
-> +	/* This can run in atomic context, the LED update sleeps. */
-> +	if (online && !was_online && kbd->led_bits)
-> +		schedule_work(&kbd->led_work);
-
-[Severity: Low]
-Does reading kbd->led_bits here race with q706f_led_set()?
-
-kbd->led_lock was already released above, while q706f_led_set() updates
-kbd->led_bits under kbd->led_lock without holding driver_input_lock.
-Snapshot kbd->led_bits inside the same critical section that updates
-kbd->online to avoid the data race.
-
-[ ... ]
-
-> +	q706f_read_status(kbd);
-> +
-> +	ret =3D q706f_register_led(kbd, &kbd->led_mute, "mute", "audio-mute",
-> +				 q706f_led_mute_set);
-> +	if (!ret)
-> +		ret =3D q706f_register_led(kbd, &kbd->led_micmute, "micmute",
-> +					 "audio-micmute",
-> +					 q706f_led_micmute_set);
-> +	if (ret)
-> +		goto err_close;
-> +
-> +	q706f_tp_schedule(kbd);
-> +
-> +	return 0;
-> +
-> +err_close:
-> +	hid_hw_close(hdev);
-> +err_stop:
-> +	hid_hw_stop(hdev);
-> +	return ret;
-
-[Severity: Medium]
-If registering kbd->led_micmute fails while the keyboard is attached,
-can devm teardown send an output report after hid_hw_stop()?
-
-q706f_read_status() sets kbd->online to true, and err_close closes and
-stops hdev without clearing kbd->online first (unlike q706f_remove()).
-When __hid_device_probe() then releases devres, led_classdev_unregister()
-for kbd->led_mute calls led_set_brightness(LED_OFF) ->
-q706f_led_mute_set() -> q706f_leds_write() -> hid_hw_output_report() on
-the already stopped HID device.
-
-[ ... ]
-
-> +static int q706f_resume(struct hid_device *hdev)
-> +{
-> +	q706f_tp_schedule(hid_get_drvdata(hdev));
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does q706f_resume() leave dock status stale and active mute LEDs off
-after a suspend/resume cycle?
-
-i2c_hid_core_suspend() sleeps and powers down the MCU with the IRQ
-disabled, and i2c_hid_core_resume() invokes reset_resume.  Because
-q706f_resume() does not call q706f_read_status(), attach/detach or
-battery changes during suspend are missed since the MCU only sends
-report 6 on state changes.
-
-Also, q706f_register_led() does not set LED_CORE_SUSPENDRESUME on
-led->flags, so the LED core neither blocks brightness writes while
-suspended nor restores brightness on resume, and q706f_resume() never
-resends kbd->led_bits.
-
-[ ... ]
-
-> +static struct hid_driver q706f_driver =3D {
-> +	.name =3D "lenovo-q706f",
-> +	.id_table =3D q706f_devices,
-> +	.probe =3D q706f_probe,
-> +	.remove =3D q706f_remove,
-> +	.raw_event =3D q706f_raw_event,
-> +	.resume =3D pm_ptr(q706f_resume),
-> +	.reset_resume =3D pm_ptr(q706f_resume),
-> +};
-
-[Severity: Medium]
-Without a .suspend callback, can kbd->tp_work and kbd->led_work run
-against sleeping or powered-down hardware during suspend and removal?
-
-Both work items run on non-freezable workqueues (system_wq and
-system_percpu_wq), and i2c_hid_core_suspend() puts the device to sleep,
-disables its IRQ, and powers it down both during system suspend and in
-i2c_hid_core_remove() before q706f_remove() runs.  An active tp_work
-(retrying for up to 15 seconds) or led_work can therefore issue I2C HID
-transfers to sleeping or powered-down hardware.
-
-In addition, without cancelling kbd->tp_work before suspend,
-q706f_resume() -> q706f_tp_schedule() writes kbd->tp_tries =3D 0
-concurrently with ++kbd->tp_tries in an in-flight q706f_tp_work(), which
-can prematurely abort post-resume touchpad retries.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-q706f-kbd-=
-upstream-v1-1-c296bac08d03@gmail.com?part=3D1
+On 2026/12/03 17:16, Adrian Hunter wrote:
+> On 27/11/2026 12:13, Yuugo Yoneda via B4 Relay wrote:
+>> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+>>
+>> Add a platform SDHCI host driver for the SiRF AT550 using programmed
+>> I/O, as CPU-to-controller DMA address translation is not yet validated.
+>>
+>> Use sdhci_pltfm_init() with default platform ops and
+>> sdhci_pltfm_remove(), leaving bus width, clock limits, and
+>> card-discovery constraints to the device tree.
+>>
+>> Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+>> ---
+>>   MAINTAINERS                    |  1 +
+>>   drivers/mmc/host/Kconfig       | 10 +++++++++
+>>   drivers/mmc/host/Makefile      |  2 ++
+>>   drivers/mmc/host/sdhci-at550.c | 50 ++++++++++++++++++++++++++++++++++++++++++
+>>   4 files changed, 63 insertions(+)
+>>
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 1164152dc..9d02a79a2 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -25858,6 +25858,7 @@ F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
+>>   F:	drivers/clocksource/timer-at550.c
+>>   F:	drivers/input/touchscreen/at550-ts.c
+>>   F:	drivers/irqchip/irq-at550.c
+>> +F:	drivers/mmc/host/sdhci-at550.c
+>>   
+>>   SIS 190 ETHERNET DRIVER
+>>   M:	Francois Romieu <romieu@fr.zoreil.com>
+>> diff --git a/drivers/mmc/host/Kconfig b/drivers/mmc/host/Kconfig
+>> index 79bfc425e..72e7c279a 100644
+>> --- a/drivers/mmc/host/Kconfig
+>> +++ b/drivers/mmc/host/Kconfig
+>> @@ -1125,3 +1125,13 @@ config MMC_LITEX
+>>   	  module will be called litex_mmc.
+>>   
+>>   	  If unsure, say N.
+>> +
+>> +config MMC_SDHCI_AT550
+>> +	tristate "SiRF AT550 SDHCI host"
+>> +	depends on MMC_SDHCI_PLTFM && OF
+>> +	help
+>> +	  Say Y to enable the AT550 removable SD host using programmed I/O.
+>> +	  Firmware must configure the peripheral clock and pin multiplexing.
+>> +	  DMA address translation is not supported by this initial driver.
+>> +	  Card discovery and bus frequency are configured by the device tree.
+>> +	  To build as a module, choose M; it will be called sdhci-at550.
+>> diff --git a/drivers/mmc/host/Makefile b/drivers/mmc/host/Makefile
+>> index fd043afab..6f7b0dd14 100644
+>> --- a/drivers/mmc/host/Makefile
+>> +++ b/drivers/mmc/host/Makefile
+>> @@ -115,3 +115,5 @@ endif
+>>   
+>>   obj-$(CONFIG_MMC_SDHCI_XENON)	+= sdhci-xenon-driver.o
+>>   sdhci-xenon-driver-y		+= sdhci-xenon.o sdhci-xenon-phy.o
+>> +
+>> +obj-$(CONFIG_MMC_SDHCI_AT550) += sdhci-at550.o
+>> diff --git a/drivers/mmc/host/sdhci-at550.c b/drivers/mmc/host/sdhci-at550.c
+>> new file mode 100644
+>> index 000000000..c1f7399ad
+>> --- /dev/null
+>> +++ b/drivers/mmc/host/sdhci-at550.c
+>> @@ -0,0 +1,50 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/* Standard SDHCI PIO only: do not assume CPU/PCI DMA address equivalence. */
+> What has it got to do with PCI?
+>
+>> +#include <linux/mmc/host.h>
+>> +#include <linux/module.h>
+>> +#include <linux/platform_device.h>
+>> +
+>> +#include "sdhci-pltfm.h"
+>> +
+>> +static const struct sdhci_pltfm_data at550_sdhci_data = {
+>> +	.quirks = SDHCI_QUIRK_BROKEN_DMA | SDHCI_QUIRK_BROKEN_ADMA,
+>> +	.quirks2 = SDHCI_QUIRK2_NO_1_8_V,
+> But you are already using "no-1-8-v" property
+>
+>> +};
+>> +
+>> +static int at550_sdhci_probe(struct platform_device *pdev)
+>> +{
+>> +	struct sdhci_host *host;
+>> +	int ret;
+>> +
+>> +	host = sdhci_pltfm_init(pdev, &at550_sdhci_data, 0);
+>> +	if (IS_ERR(host))
+>> +		return PTR_ERR(host);
+>> +
+>> +	ret = mmc_of_parse(host->mmc);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	sdhci_get_property(pdev);
+>> +
+>> +	return sdhci_add_host(host);
+>> +}
+>> +
+>> +static const struct of_device_id at550_sdhci_of_match[] = {
+>> +	{ .compatible = "sirf,at550-sdhci" },
+>> +	{ }
+>> +};
+>> +MODULE_DEVICE_TABLE(of, at550_sdhci_of_match);
+>> +
+>> +static struct platform_driver at550_sdhci_driver = {
+>> +	.probe = at550_sdhci_probe,
+>> +	.remove = sdhci_pltfm_remove,
+>> +	.driver = {
+>> +		.name = "sdhci-at550",
+>> +		.of_match_table = at550_sdhci_of_match,
+>> +		.pm = &sdhci_pltfm_pmops,
+>> +	},
+>> +};
+>> +module_platform_driver(at550_sdhci_driver);
+>> +
+>> +MODULE_DESCRIPTION("SiRF AT550 SDHCI PIO host");
+>> +MODULE_LICENSE("GPL");
+>>

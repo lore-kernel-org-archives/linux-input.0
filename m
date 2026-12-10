@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929363;
-	b=lAkSCgrIbvwvvBp4gtoG51mXLhkjYUj2N6biMNWWd1nrL6Rz4WNmOvu92UECqKG3TYkY
-	 tIOw7SHP9gD5gXOFCB+y52yRbVxt7mraoE+Utzs7OIpv8mGltYOEHKwJVPnZs0w/o3qgs
-	 OC4R2uS99AFtmWR0gr+qCu0dVldIZBYhIuAHe1QkSlZQLxuWjPYvwGCaC+hHKop83IdVn
-	 xaaKxsP56IpkYhVG624OswPEEMuHEozmwGNIUGIzZ7X0fz2qCj6SujrRc+5N0TBjs64Hu
-	 XtZr9GuvRL7XzA3alqCdP0R0EyCjpu6alENr204TCjMacRvF2cK3JFFHnp5YBPujc4Q==
+	t=1796929467;
+	b=XiCCK0IBwrgGQt4s0jLvcvk3sRf9MxATwY6wiWM4mjiNl4llh+pTNMylMElNJn1jNS/I
+	 IhXMYEtd9cVLO+5yLgRc6es9gEesqN6yIbiIkPIvH1ZSk+DXr1YsbLJe0s2UKdNbj0C/H
+	 QjTF68ute65kpj9i/MHbcSUuWlwQ96i5deO6tv9m/q/JTMzFjp5YtZXl8tUPhQbMF5C+b
+	 yYscyAeq2QpSl0AXz4xDHQt0v/bXbY//jV29VkalLWmpVmg1xjWxdl1IHJmEOlTsXzNVf
+	 hDHQpXLGlSAmGVDICpglEXPlqsQOshg8MJnDl7VibG69sPRNK7JDPUlC4erpaohOdGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929467;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/eFzPg0eS5u+rSLmDunM+YhgjSAl0mO0hmRg0ShIuyg=;
-	b=ueRoZSTIpixJsg6zA3GTJfFdWATZBB31d0qsWyzHmGJLy5Gm4rMHNgtKDAL0DLWqYo9Y
-	 pdUmN3TZrUyApY/M8368IlMtrtWh+MEG7+gbib96vXmEVHaw4dGR9Vr6VXLU+D1pvoSyQ
-	 EvLDhayytISBd8+PCM9HFvaRE9hRET/j01ORwtG4UAt5aLIQHlI2AmMmqBjqA5KOJQZtL
-	 hypvuiTnpaCMJLlaGDeVcboKpfk403EQ/8Nvh3/xLaD7izJkwWUza/LjCkVof3T7keOQx
-	 x0il9OgNSOGLY1GsIutg8lHKK/2J1EEVo6OzhftpoI6YdAT/M9pURUFGdCykSbeCjVA==
+	bh=uZRvl8t8uDKoLW+q1pGoOfN7Nix6DCLJ7BdNLXui4YI=;
+	b=VbU3BRL9rA+tiNKA4y1mrdliELLjtym5pP729tA0zhRJ2WAhX7ce8x/TQeMJF7zI8cc4
+	 fOZfohheNH76hDGbXAITik/ZmMzCPSRO9q7IpVSVQWUdT6Dhs8Mzw1FQpDFchpWUW1+HK
+	 FIS6fymZuFcG3W/25eTcJsd5n4vATYFC8nRfoiFETzoIOHE32vPAO/SN2OMtOcIfoN+ER
+	 nCgvupaE09s1TDc2yxMkn3cIXMxaX1FiRr8uXRd/QvE9V1mYLyklNE8Jphgwpq9TmDoEs
+	 lmM0atBnDN1/NiXeJCdm5FKabHqCFamkYsNAPExCY/Em7FIkBbftTZiMxHcTpBpTfaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUKp+oNH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOMBhma2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD3A606A31D
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A41F1606A31A
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:04:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUKp+oNH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD311F0092B;
-	Thu, 10 Dec 2026 19:02:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOMBhma2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2331F0092B;
+	Thu, 10 Dec 2026 19:04:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796929363;
-	bh=/eFzPg0eS5u+rSLmDunM+YhgjSAl0mO0hmRg0ShIuyg=;
+	s=k20260515; t=1796929467;
+	bh=uZRvl8t8uDKoLW+q1pGoOfN7Nix6DCLJ7BdNLXui4YI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WUKp+oNHrHSTs8gb2IqVmmLEyzW6RG4BrtKC6C+rT2O1+wgs8vmf2SiOdXNPz0gA9
-	 PJzi8priW97PWcKRjrZZ/f31dY4ykHboADFcxe24+TdIPu/wRm1l9DGTYYnr3OUY5g
-	 ErG+a1U7LBbSn4b8vlvY2tQp/s7QRub7uHAxzfrM1WOEEhfioEFcBtgrL7Xw7IS4Nb
-	 /GVN/DqHQHFnHhUQyQpIB4ezQni6K4IEnvp4Ltfrtae8ezQ1t4hq49k11Yi3liDbay
-	 i+ivqH+e6IB1z2S2du6mLCOl6OUE5KFen9zxCrVf1oBLyi+qi5szQdckuKZXkA11iN
-	 wXb+790vS8cuQ==
-Message-ID: <sashiko-outbox-261885@kernel.org>
+	b=mOMBhma2LHhiArsrVbCIOv3LIEzRoqoWo77o0rv56e+hoMJeaIKu+exY0AS6x3EP0
+	 XfKekL3+yrrkWiCrknCIhOW6eX023Th1YhSdF+gt0mWerBXV+SwZWe7fwtXyiUIJp2
+	 8844yTQLUfBjmDOFmHj1wAeKjhdER/iA0Ybs3nOUV37HMQAEVWx6oIMxbslpPhVm+g
+	 dM+u3qt7+6OP8nRjzN4YexduwD1VwA4icsZwlcv77bMniEB2ybKFdgPp6ga4WBFnbg
+	 xVmqaYa2gBTglRDimG/Rqwp1nJvy7ld9plgRLnR1LtWxtTx6cmt8MjhkiD1wiU+kyS
+	 OatI2S1nSuA1A==
+Message-ID: <sashiko-outbox-261888@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 10/15] HID: haptic: Handle list reports separately
- and make auto trigger optional
+Subject: Re: [PATCH v8 07/15] HID: haptic: Convert to a loadable plugin
+ module
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rong Zhang" <i@rong.moe>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211-hid-haptic-kmod-v8-10-5cdd4ade6c42@rong.moe>
+In-Reply-To: <20261211-hid-haptic-kmod-v8-7-5cdd4ade6c42@rong.moe>
 References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
- <20261211-hid-haptic-kmod-v8-10-5cdd4ade6c42@rong.moe>
+ <20261211-hid-haptic-kmod-v8-7-5cdd4ade6c42@rong.moe>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,108 +61,144 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:02:42 +0000
+Date: Thu, 10 Dec 2026 19:04:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] HID: haptic: __hid_haptic_feature_mapping() reads unfetched
-  vendor ID/page
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] HID: hid_device_io_start() in report_features() runs
+  raw_event() during probe
+- [Medium] HID: input: report_features() ignores HID_CONNECT_FF for
+  hid-haptic
 --
 
-commit 684939bf9bdda0ae7e9cc1592f6a139463a3fc2d
+commit 54e879af13d80b7f17a19801b47bf8f2b9da032c
 Author: Rong Zhang <i@rong.moe>
 
-HID: haptic: Handle list reports separately and make auto trigger optional
+HID: haptic: Convert to a loadable plugin module
 
-This commit tracks the Waveform List and Duration List feature reports
-independently from the Auto Trigger report so Auto Trigger becomes
-optional, and moves Waveform Vendor ID and Vendor Page parsing into
-__hid_haptic_feature_mapping().
+This commit converts hid-haptic into a loadable hid-plugin module and moves
+its feature mapping, input mapping, and FF registration hooks from
+hid-multitouch into hid-input.
 
-Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
-uidelines/input-haptics-implementation-guide
-Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline_0=
-.pdf
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35=
+inqda3exwzs3tk3ff@oagat6g46zto/
 
-> diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-> index 885c4e690baaa..45034a38a6c5f 100644
-> --- a/drivers/hid/hid-haptic.c
-> +++ b/drivers/hid/hid-haptic.c
-> @@ -15,38 +15,72 @@
+[ ... ]
+
+> diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+> index 80cdd2f2beffe..5c7a69b7f2fab 100644
+> --- a/drivers/hid/hid-input.c
+> +++ b/drivers/hid/hid-input.c
+
+[ ... ]
+
+> @@ -2054,6 +2066,8 @@ static void report_features(struct hid_device *hid)
+>  					hidinput_setup_battery(hid, HID_FEATURE_REPORT,
+>  							       rep->field[i], false);
 > =20
->  #include "hid-haptic.h"
+> +				hid_haptic_feature_mapping(hid, rep->field[i], usage);
+> +
+>  				if (drv->feature_mapping)
+>  					drv->feature_mapping(hid, rep->field[i], usage);
+>  			}
+
+[Severity: High]
+Can calling hid_haptic_feature_mapping() here invoke a driver's raw_event()
+callback while it is still inside hid_hw_start()?
+
+report_features() runs during hidinput_connect() -> hid_connect() ->
+hid_hw_start() for every HID driver that connects to hid-input, before
+input_mapping(), input_configured(), and any post-hid_hw_start() probe
+setup.  When a device advertises a feature report with HID_HP_AUTOTRIGGER,
+__hid_haptic_feature_mapping() calls hid_device_io_start(), which releases
+hdev->driver_input_lock, and then issues HID_REQ_GET_REPORT via
+hid_hw_request().
+
+That lets both concurrent incoming reports and the GET_REPORT reply enter
+hdrv->raw_event() prematurely, violating the HID probe contract.  In drivers
+that rely on that contract, such as hid-elan where drvdata->input is NULL
+until elan_input_configured(), elan_raw_event() -> elan_usb_report_input()
+will hit a NULL pointer dereference.
+
+Fetching the feature report with hid_hw_raw_request() and
+hid_report_raw_event() (matching mt_get_feature() in hid-multitouch.c)
+instead of hid_device_io_start() would avoid releasing driver_input_lock.
+
+[ ... ]
+
+> @@ -2409,21 +2424,44 @@ int hidinput_connect(struct hid_device *hid, unsi=
+gned int connect_mask)
 > =20
-> +static bool hid_haptic_report_seen(struct hid_haptic_device *haptic, str=
-uct hid_report *report)
-> +{
+>  	hidinput_change_resolution_multipliers(hid);
+> =20
 > +	/*
-> +	 * The collections/usages may share a report, so fetch each unique
-> +	 * report only once.
+> +	 * If the driver manages haptic, honor its choice and do not register
+> +	 * any FF device ourselves.
 > +	 */
-> +	return report =3D=3D haptic->waveform_list_report ||
-> +	       report =3D=3D haptic->duration_list_report ||
-> +	       report =3D=3D haptic->auto_trigger_report;
-> +}
+> +	driver_ff =3D hid_haptic_connected_to_input(hid, NULL) ||
+> +		    !(connect_mask & HID_CONNECT_FF);
+> +	haptic_ff =3D !driver_ff && hid_haptic_input_configured(hid, NULL) > 0;
 > +
-> +static void hid_haptic_get_report(struct hid_device *hdev, struct hid_ha=
-ptic_device *haptic,
-> +				  struct hid_report *report)
-> +{
-> +	if (hid_haptic_report_seen(haptic, report))
-> +		return;
+>  	list_for_each_entry_safe(hidinput, next, &hid->inputs, list) {
+> +		bool first =3D list_is_first(&hidinput->list, &hid->inputs);
 > +
-> +	hid_device_io_start(hdev);
-> +	hid_hw_request(hdev, report, HID_REQ_GET_REPORT);
-> +	hid_hw_wait(hdev);
-> +	hid_device_io_stop(hdev);
-> +}
-> +
->  static void __hid_haptic_feature_mapping(struct hid_device *hdev, struct=
- hid_haptic_device *haptic,
->  					 struct hid_field *field, struct hid_usage *usage)
->  {
->  	u16 usage_hid;
+>  		if (drv->input_configured &&
+>  		    drv->input_configured(hid, hidinput))
+>  			goto out_unwind;
 > =20
-> -	if (usage->hid =3D=3D HID_HP_AUTOTRIGGER) {
-> +	switch (usage->hid) {
-> +	case HID_HP_AUTOTRIGGER:
->  		if (usage->usage_index >=3D field->report_count) {
->  			hid_err(hdev, "HID_HP_AUTOTRIGGER out of range\n");
->  			return;
+> +		if (!driver_ff) {
+> +			driver_ff =3D hid_has_ff_input(hid);
+> +			if (driver_ff && haptic_ff) {
+> +				hid_info(hid, "prefer driver's FF over haptic\n");
+> +				haptic_ff =3D false;
+> +			}
+> +		}
+> +
+>  		if (!hidinput_has_been_populated(hidinput)) {
+>  			/* no need to register an input device not populated */
+>  			hidinput_cleanup_hidinput(hid, hidinput);
+>  			continue;
 >  		}
 > =20
-> -		hid_device_io_start(hdev);
-> -		hid_hw_request(hdev, field->report, HID_REQ_GET_REPORT);
-> -		hid_hw_wait(hdev);
-> -		hid_device_io_stop(hdev);
-> -		haptic->default_auto_trigger =3D
-> -			field->value[usage->usage_index];
-> +		hid_haptic_get_report(hdev, haptic, field->report);
->  		haptic->auto_trigger_report =3D field->report;
-> -	} else if ((usage->hid & HID_USAGE_PAGE) =3D=3D HID_UP_ORDINAL) {
-> +		haptic->default_auto_trigger =3D field->value[usage->usage_index];
-> +		break;
-> +	case HID_HP_WAVEFORMVENDORID:
-> +		haptic->vendor_id =3D field->value[usage->usage_index];
-> +		break;
-> +	case HID_HP_WAVEFORMVENDORPAGE:
-> +		haptic->vendor_page =3D field->value[usage->usage_index];
-> +		break;
+> -		if (list_is_first(&hidinput->list, &hid->inputs) &&
+> -		    (connect_mask & HID_CONNECT_FF) && hid->ff_init &&
+> -		    !hid_has_ff_input(hid))
+> -			hid->ff_init(hid);
+> +		if (first && !driver_ff && hid->ff_init)
+> +			driver_ff =3D !hid->ff_init(hid);
+> +
+> +		if (haptic_ff && driver_ff) {
+> +			hid_info(hid, "prefer PIDFF over haptic\n");
+> +			haptic_ff =3D false;
+> +		} else if (haptic_ff) {
+> +			haptic_ff =3D hid_haptic_input_configured(hid, hidinput) > 0;
+> +		}
 
 [Severity: Medium]
-Can haptic->vendor_id and haptic->vendor_page be read before field->report
-has been fetched?
+Does checking HID_CONNECT_FF only after report_features() still trigger
+hid-haptic loading, reprobing, and GET_REPORT I/O for drivers that opt out
+of core FF?
 
-report_features() walks usages in descriptor order before any
-HID_REQ_GET_REPORT runs, so if HID_HP_WAVEFORMVENDORID or
-HID_HP_WAVEFORMVENDORPAGE precedes the other haptic usages in a shared
-report, field->value[] is still 0.
+report_features() calls hid_haptic_feature_mapping() unconditionally.  If a
+device bound to a driver that clears HID_CONNECT_FF (such as hid-lg) has a
+HID_UP_HAPTIC feature report and CONFIG_HID_HAPTIC=3Dm is not yet loaded,
+__hid_plugin_connect() requests hid-haptic and stores ERR_PTR(-EAGAIN) in
+hdev->plugins[HID_PLUGIN_HAPTIC].  Because hidinput_connect() never calls
+hid_haptic_disconnect(), __hid_plugin_prune() leaves ERR_PTR(-EAGAIN) in
+place and hid_plugin_reprobe_worker() triggers a spurious device_reprobe()
+once hid-haptic registers.  The same spurious reprobe happens when
+HID_CONNECT_FF is set and driver FF or hid->ff_init() takes precedence.
 
-hid_haptic_upload_effect() then rejects valid vendor-range waveforms with
--EINVAL.  If these cases call hid_haptic_get_report(),
-hid_haptic_report_seen() will also need to track the report to avoid
-redundant transfers when usages share a report.
+When hid-haptic is already loaded or built in, __hid_haptic_feature_mapping=
+()
+also issues unsolicited HID_REQ_GET_REPORT transfers during probe and
+hid_haptic_input_mapping() suppresses HID_HP_MANUALTRIGGER, even though
+haptic FF will not be registered.
+
+Checking connect_mask & HID_CONNECT_FF before calling
+hid_haptic_feature_mapping() in report_features(), and calling
+hid_haptic_disconnect() when driver FF or PIDFF wins, would avoid both.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-hid-haptic=
--kmod-v8-0-5cdd4ade6c42@rong.moe?part=3D10
+-kmod-v8-0-5cdd4ade6c42@rong.moe?part=3D7

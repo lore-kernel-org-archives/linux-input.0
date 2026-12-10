@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927125;
-	b=hbXJPC5oE2XniSo8RBYVS+ilMNTIz2pM9o3jVSZ8G50/bfDdhNHvgOknDs6uJx2/hgjN
-	 ZFJMRXr7fx3F+hb4+Lm9UaGhz5PY31XMyNHyw4JxwA/PUmNOroNFE8NlW3x+pgM18X4H+
-	 l358YsUqZRQOJf3sd3oKfF/DkVGee0tOSBwWg6q6ao1cESs+fpYmsGwEMzxlc7s6fd1Be
-	 h4w4af5prXVxNSUP3BAuqQK3P+2GQfXMgUpgblfMEL1YU5BDLrX34FUMFPIQ+hlt1+PxW
-	 TuYxhZi/Le7QeNQsqsOvUW9K7DOAQjkGprCRvjAErzbFENAtRliEp3s88SePeMrLOCg==
+	t=1796927158;
+	b=2JFtQUMsA0MuUdWzxXmPD/gTixBbwdndfw1vSKd3EN6uiST/AmPfHvXnhl/CkDWNSL5B
+	 pbWzQgSHY0B8q4U1E7x5vAAK+KFYWf63tVR1boNkvIYfs8XUMxyX4o5JLWx0Sc6EgwD9o
+	 wh0Zc1noTolaOGh0X4T3uIVz1F36Iur5QAcubTegE55eUSfMkqfKwClFc+gI/txYFtQ3L
+	 mepNFNNRfnLahOCK4Crc6h+JGkJWSRoXYZHflclRIjZ76htBWJPjn/Odi9VIhpU9JVTLo
+	 aUe+ITg2Dfzk8O5HPdzbNF2A3oUC0FE6z+XZFPfsrIqBt9ZbvW1B2Qwkc+VtmL/5YAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927158;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Yu6hznaUTxMF0R87OCrVtV/v+7u/GEjNsny44ugivfk=;
-	b=NfubbmH/M82TP9EroRxDDsfUCc69ml0EE585oHURZTyERfupg7chl4f7tCmcmdv0qvBU
-	 cKttGLXQtuMsETyW+INsHe+xakiKqZ8Cc1BDTan/H5PqaJXFZDf8GkB2x8nwgLkFyl5wx
-	 5gQ+ZxzfMGZ4XBuh6UhEHuKcMfIc5so5OMkmG6qK98FXBd2AICSoYtyUSwEhTbkysrwJB
-	 TRbjF423T0EWrBI91jXlCkXidRcKLq1SQGnH7e/FzcZcp0yxcSoQt02xGDeU1wSIqUVOr
-	 X9XsMXJR9hK3oa1sBrSRGC7Z1x+pBa+4QAfGzTHPA3p358Yx0pHS3NEi0q4I1xkbfzQ==
+	bh=9lGKnj2Okgyr1pzfOI8BaXlxgECHEnFNjpTdDlH1BrE=;
+	b=qy0ixEJ6YJQyWSQM7FwsaNIjh+ylH1lDcVsMi2OFYTAs92smp7gvcoO7pKLWg6EI8aHT
+	 8owOvweAA8q8bKzPmi/jPJ3ifihcyOktzSXNq5wDzeg/dmHM195sXiZ+QWQ+Pl1N/PriQ
+	 KIIv4TNiI/nkMzWbZz70iq9N+3dRMVwmQYE4+wNxiK7U4r7YEh45sQgfzM7hnWWwhrH00
+	 2jO6wJ4b0241sSegpmtpUJ2n8svZZvK0hD9yBbEVVLF6L3LZqhl+Lj/7cvoRzjxEQqRvw
+	 rnespISdeLLvjl4TsCAtgqYZS+JxCZnoE8mnIg6VbGvshJZYgEwb/P53x3H3VEomjVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3yjmFY9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzO90aWh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2807606A31A
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:25:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3E0606A330
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3yjmFY9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321A91F0092B;
-	Thu, 10 Dec 2026 18:25:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzO90aWh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62571F00936;
+	Thu, 10 Dec 2026 18:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796927125;
-	bh=Yu6hznaUTxMF0R87OCrVtV/v+7u/GEjNsny44ugivfk=;
+	s=k20260515; t=1796927157;
+	bh=9lGKnj2Okgyr1pzfOI8BaXlxgECHEnFNjpTdDlH1BrE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b3yjmFY9i25rbtQXKIWcPM3wqkYNAbw6zdg3PxaNHxSL03NXyKWo34cpFmlfGCBD4
-	 2sOh2ASlX9N+tfP9OBmv6hmyMtqLOsKX2xDDcPWDASxcIX7+bSplGxYTYtlo5YyO1y
-	 ZwGR8Yh3Iuy9XKrHPkDXEw8+nQVybzSrJPTvqcED0iLtIOwF40N1FblkiC/cBlB86D
-	 e7zY6N8YOHDL8+3N6iTvaWPSDIRTJaK/vkzrPdNYxnVoCMd668Vc57z+lynar6KU07
-	 7XeXQ/y9HRaeS7Gro+E+2ih0eAkgEtFsrFMr9mg4XLfwTz6yQYoKfijF9FnBDYt+RK
-	 gq2hpbq6vS7gw==
-Message-ID: <sashiko-outbox-261842@kernel.org>
+	b=kzO90aWhrrnw5RCbalv4Br/NjDAv7zKi3UAaVZND9YOlvb1F2RO1BlXIBaPpBIg4T
+	 k+HjMBv9pFpn1CLlsIVf2bV+dNXpRVqcp1BM2cgCdJlSr/hJ6MSGV1sNJLN4ZhTPYX
+	 NpaUd4AjyO+Sqiyg92alAeeC4Z6srQxShGQ8xdSAvXnwcUEwNbOez/CdPpVm+gkSjF
+	 phpIavWCaqb/XAAdkU1RRxA1Bsam6pU9oj3tKdIqoJT85a8loMQSQnlizpnmifZAQZ
+	 WtdnfktPj1jIXfTr9sd18yc++ACZ4qMuMeao3WDzdJBSwFywUWlwU4ws1a9B7lsRcF
+	 u5zqNZlI5pI9w==
+Message-ID: <sashiko-outbox-261843@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 04/19] HID: asus: add gamepad configuration
+Subject: Re: [PATCH v17 13/19] HID: asus: add support for btn remapping
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210175858.68422-5-denis.benato@linux.dev>
+In-Reply-To: <20261210175858.68422-14-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
- <20261210175858.68422-5-denis.benato@linux.dev>
+ <20261210175858.68422-14-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,143 +60,266 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:25:24 +0000
+Date: Thu, 10 Dec 2026 18:25:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] HID: asus: deadlock between ally_prefs.lock and USB runtime PM
-  resume
-- [Medium] HID: asus: backlight worker races with Ally 0x5A
-  feature-report transfers
+- [High] HID: asus: ally_prefs.lock held across hid_hw_power() deadlocks
+  reset_resume
+- [Medium] HID: asus: incomplete single-pair rollback in
+  button_remap_store()
+- [Low] HID: asus: unlocked read of turbo_support in
+  ally_create_button_attributes()
+- [Low] HID: asus: mixed cleanup helpers and goto in
+  button_remap_store()
+- [Low] HID: asus: heap-allocate button remap attributes instead of
+  embedding
 --
 
-commit f1befb0908020f39f4945d0ac43448dcebfdc0ff
+commit b719312128bcd3daa2d571b355b610648f728ed3
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: add gamepad configuration
+HID: asus: add support for btn remapping
 
-This commit adds capability detection, persistent configuration state, and
-an xbox_controller sysfs attribute for ROG Ally handhelds.  It also updates
-hid_asus_ally_reset_resume() to wait for the gamepad MCU to report ready
-before reinitializing the device.
+This commit adds per-button remap, macro, and remap_available sysfs
+attributes for ROG Ally handhelds, updates the cached button mappings on
+gamepad mode switches, and restores them on device initialization.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index dc48d55043647..08465666b49c0 100644
+> index 2dbd25539e7ae..48dc33b0c0158 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> @@ -803,6 +817,280 @@ static int ally_get_endpoint_address(struct hid_dev=
-ice *hdev)
+> @@ -962,12 +967,215 @@ struct ally_turbo_config {
+>  	struct ally_btn_turbo_params btn_m1;
+>  };
+> =20
+> +struct button_remap_attr {
+> +	struct device_attribute dev_attr;
+> +	enum ally_button_id button_id;
+> +	bool is_macro;
+> +};
+> +
+> +#define to_button_remap_attr(x) container_of(x, struct button_remap_attr=
+, dev_attr)
+> +
+>  struct ally_btn_sysfs_entry {
+>  	struct attribute_group group;
+> -	struct attribute *attrs[5];
+> +	struct attribute *attrs[8];
+>  	enum ally_button_id btn;
+>  	struct device_attribute attr_turbo_period;
+>  	struct device_attribute attr_toggle_period;
+> +	struct button_remap_attr *remap_attr;
+> +	struct button_remap_attr *macro_attr;
+> +	struct device_attribute attr_remap_available;
+> +};
+
+[Severity: Low]
+Can remap_attr and macro_attr be embedded directly in struct
+ally_btn_sysfs_entry instead of being separately heap-allocated?
+
+Both attributes are created unconditionally for every entry, share the exact
+same lifetime as the entries array, and sit right next to three embedded
+struct device_attribute fields.  Embedding them eliminates 32 kzalloc_obj()
+allocations per probe, the extra OOM unwind path, and the per-entry kfree()
+loops in ally_create_button_attributes() and ally_remove_button_attributes(=
+).
 
 [ ... ]
 
-> +static int ally_check_capability(struct hid_device *hdev,
-> +				  enum ally_command_codes check_cmd)
+> +static ssize_t button_remap_store(struct device *dev,
+> +				  struct device_attribute *attr,
+> +				  const char *buf, size_t count)
 > +{
 
 [ ... ]
 
-> +	ret =3D ally_gamepad_send_receive_packet(hdev, buf, buf_len);
-> +	if (ret < 0) {
-> +		hid_err(hdev, "Failed to check capability 0x%02x: %d\n", check_cmd, re=
-t);
-> +		return ret;
-> +	}
-> +
-> +	return buf[1] =3D=3D HID_ALLY_FEATURE_CODE_PAGE && buf[2] =3D=3D check_=
-cmd &&
-> +	       buf[4] =3D=3D ASUS_ALLY_CAPABILITY_SUPPORTED;
-> +}
-
-[Severity: Medium]
-Can asus_work() interleave a 0x5A backlight report between the set-report
-and get-report here?
-
-asus_probe() calls asus_kbd_register_leds() before hid_asus_ally_probe(),
-which registers the asus-wmi listener and immediately queues kbd_led_work.
-That asynchronously runs asus_work() -> asus_kbd_set_brightness() ->
-asus_kbd_set_report() on the same 0x5A interface without holding
-ally_prefs.lock.
-
-CPU0                              kworker
-asus_probe()
-  asus_kbd_register_leds()
-    queue_work(kbd_led_work)
-  hid_asus_ally_probe()
-    ally_check_capability()
-      ally_dev_set_report(0x5A)
-                                  asus_work()
-                                    asus_kbd_set_brightness()
-                                      asus_kbd_set_report(0x5A)
-      ally_dev_get_report(0x0D)   <-- mismatched reply; returns 0
-
-Because ally_check_capability() returns 0 on a header mismatch rather than
-an error, an interleaved backlight report silently latches a supported
-capability such as xbox_controller_support to false until re-probe.  The
-same race can also hit ally_gamepad_check_ready() during probe or
-reset-resume and cause it to fail with -ENODEV.
-
-[ ... ]
-
-> @@ -1112,6 +1422,23 @@ static int hid_asus_ally_reset_resume(struct hid_d=
-evice *hdev, struct ally_intf
->  	if (ep !=3D HID_ALLY_INTF_CFG_IN)
->  		return 0;
-> =20
-> +	/*
-> +	 * The sysfs attributes stay live across suspend: hold the lock while
-> +	 * running the ready handshake so xbox_controller_store() cannot
-> +	 * interleave its set report between the check-ready set and get
-> +	 * report, or send a command before the MCU is ready. Release before
-> +	 * hid_asus_ally_init(): it takes the lock itself and re-applies the
-> +	 * stored configuration, so a store landing in between is applied
-> +	 * against an MCU that already passed the ready check and is then
-> +	 * restored by the init itself.
-> +	 */
-> +	scoped_guard(mutex, &ally_prefs.lock)
-> +		ret =3D ally_gamepad_check_ready(hdev);
-> +	if (ret < 0) {
-> +		hid_err(hdev, "ROG Ally device is not ready: %d\n", ret);
-> +		return ret;
-> +	}
-> +
->  	return hid_asus_ally_init(hdev);
->  }
+> +	guard(mutex)(&ally_prefs.lock);
 
 [Severity: High]
-Can acquiring ally_prefs.lock here (and in hid_asus_ally_init()) deadlock
-with USB runtime PM resume?
+Can holding ally_prefs.lock across ally_set_button_mapping() deadlock with
+USB runtime resume?
 
-xbox_controller_store() holds ally_prefs.lock across
-ally_set_xbox_controller() -> asus_kbd_set_report(), which calls
+When USB autosuspend is enabled on the ROG Ally device,
+ally_set_button_mapping() reaches asus_kbd_set_report() ->
 hid_hw_power(hdev, PM_HINT_FULLON) -> usb_autopm_get_interface() ->
-rpm_resume().  During a runtime reset-resume, usb_runtime_resume() enters
-hid_asus_ally_reset_resume() with udev->dev in RPM_RESUMING and acquires
-ally_prefs.lock in the opposite order:
+rpm_resume(&udev->dev, 0) while ally_prefs.lock is held.  In the opposite
+direction, a runtime reset-resume enters hid_asus_ally_reset_resume() and
+hid_asus_ally_init() while udev->dev is in RPM_RESUMING, and both acquire
+ally_prefs.lock:
 
 CPU0                              CPU1
 ----                              ----
-rpm_resume() [RPM_RESUMING]
-                                  lock(&ally_prefs.lock)
-                                  rpm_resume() [waits for RPM_RESUMING]
 lock(&ally_prefs.lock)
+                                  udev->dev enters RPM_RESUMING
+rpm_resume(&udev->dev, 0)
+  wait on udev->dev.power.wait_queue
+                                  lock(&ally_prefs.lock)
 
  *** DEADLOCK ***
 
-CPU0: usb_runtime_resume() -> ... -> asus_reset_resume() ->
-      hid_asus_ally_reset_resume()
-CPU1: xbox_controller_store() -> ally_set_xbox_controller() ->
-      asus_kbd_set_report() -> hid_hw_power(PM_HINT_FULLON) ->
-      usb_autopm_get_interface() -> rpm_resume()
+CPU0: button_remap_store() -> ally_set_button_mapping() ->
+      asus_kbd_set_report() -> hid_hw_power() -> rpm_resume()
+CPU1: usb_runtime_resume() -> hid_reset_resume() -> asus_reset_resume() ->
+      hid_asus_ally_reset_resume() / hid_asus_ally_init()
 
-If xbox_controller_store() itself triggers the runtime reset-resume while
-holding ally_prefs.lock, the same thread self-deadlocks recursively on
-ally_prefs.lock.  In either case, USB runtime PM resume, sysfs writes, and
-subsequent xbox_controller readers hang permanently in
-TASK_UNINTERRUPTIBLE sleep.
+This also deadlocks on a single thread if button_remap_store() synchronously
+drives usb_runtime_resume() -> hid_reset_resume(), re-entering
+ally_prefs.lock (and nested hid_hw_power() calls during reset-resume also
+wait on udev->dev.power.wait_queue).  The same lock order appears in
+gamepad_mode_store() across ally_set_gamepad_mode().
+
+Acquiring hid_hw_power(hdev, PM_HINT_FULLON) before locking ally_prefs.lock
+in sysfs store handlers, and sending raw feature reports without
+hid_hw_power() on the reset-resume path, avoids both deadlocks.
+
+[ ... ]
+
+> +	/*
+> +	 * Send mapping to device with the caveat that first
+> +	 * generation devices require individual button pair updates.
+> +	 */
+> +	if (ally_prefs.is_ally_x) {
+> +		ret =3D ally_set_button_mapping(hdev, pair);
+> +		if (ret < 0)
+> +			goto err_restore;
+> +	} else {
+> +		mode_map =3D &ally_prefs.button_mappings;
+> +		for (i =3D 0; i < ARRAY_SIZE(mode_map->button_pairs); i++) {
+> +			mode_map->button_pairs[i].pair_index =3D i + 1;
+> +			ret =3D ally_set_button_mapping(hdev,
+> +						      &mode_map->button_pairs[i]);
+> +			if (ret < 0) {
+> +				/*
+> +				 * Pairs are pushed one at a time. This pair
+> +				 * already reached the hardware when a later
+> +				 * pair is the one that failed.
+> +				 */
+> +				if (i > pair_idx - 1)
+> +					goto err_restore_hw;
+> +				goto err_restore;
+> +			}
+> +		}
+> +	}
+> +	sysfs_notify(&dev->kobj, ally_button_names[btn_attr->button_id],
+> +		     btn_attr->is_macro ? "macro" : "remap");
+> +	return count;
+> +
+> +err_restore_hw:
+> +	*target_map =3D old_code;
+> +
+> +	/* Try to recover the mapping presented to the user. */
+> +	ally_set_button_mapping(hdev, pair);
+> +	goto err_out;
+
+[Severity: Medium]
+Does err_restore_hw leave first-generation ROG Ally hardware inconsistent
+with the rolled-back mapping cache?
+
+err_restore_hw is only reachable from the !ally_prefs.is_ally_x branch,
+which pushes all 9 button pairs, yet err_restore_hw sends only the single
+modified pair via ally_set_button_mapping(hdev, pair) instead of re-sending
+all 9 pairs (for example via ally_apply_button_mappings(hdev)).
+
+The comment above the if/else also contradicts the code: it says
+first-generation devices require individual button pair updates, while the
+is_ally_x branch sends a single pair and the else branch sends all 9.
+
+> +
+> +err_restore:
+> +	*target_map =3D old_code;
+> +
+> +err_out:
+> +	hid_err(hdev, "Failed to set button mapping: %d\n", ret);
+> +	return ret;
+> +}
+
+[Severity: Low]
+button_remap_store() mixes scope-based guard(mutex)(&ally_prefs.lock) with
+goto error labels (err_restore_hw, err_restore, and err_out), and keeps
+ally_prefs.lock held across sysfs_notify() and hid_err() unlike the sibling
+store callbacks in this driver.  Wrapping the locked update and rollback in
+scoped_guard(mutex, &ally_prefs.lock) avoids mixing guard() with goto and
+releases the lock before sysfs_notify() and hid_err().
+
+ally_create_button_attributes() also mixes __free(kfree) on entries with
+goto ally_btn_err_cleanup, which this patch extends with per-entry kfree()
+loops.
+
+[ ... ]
+
+> @@ -2441,11 +3241,11 @@ static void ally_btn_turbo_init_attrs(struct ally=
+_btn_sysfs_entry *entry)
+> =20
+>  static struct ally_btn_sysfs_entry *ally_create_button_attributes(struct=
+ hid_device *hdev)
+>  {
+> +	size_t entries_attr_index;
+>  	int i, ret;
+> =20
+>  	scoped_guard(mutex, &ally_prefs.lock)
+> -		if (!ally_prefs.turbo_support)
+> -			return NULL;
+> +		entries_attr_index =3D ally_prefs.turbo_support ? 4 : 0;
+> =20
+>  	struct ally_btn_sysfs_entry *entries __free(kfree) =3D kzalloc_objs(*en=
+tries, ALLY_BTN_MAX);
+>  	if (!entries)
+> @@ -2454,13 +3254,33 @@ static struct ally_btn_sysfs_entry *ally_create_b=
+utton_attributes(struct hid_dev
+>  	for (i =3D 0; i < ALLY_BTN_MAX; i++) {
+>  		entries[i].btn =3D i;
+> =20
+> -		if (!ally_btn_param(i)) {
+> -			hid_err(hdev, "Invalid button id %d for turbo attributes\n", i);
+> -			ret =3D -EINVAL;
+> +		if (ally_prefs.turbo_support) {
+> +			if (!ally_btn_param(i)) {
+> +				hid_err(hdev, "Invalid button id %d for turbo attributes\n", i);
+> +				ret =3D -EINVAL;
+> +				goto ally_btn_err_cleanup;
+> +			}
+> +
+> +			ally_btn_turbo_init_attrs(&entries[i]);
+> +		}
+> +
+> +		entries[i].remap_attr =3D button_remap_attr_create(i, false);
+> +		entries[i].macro_attr =3D button_remap_attr_create(i, true);
+> +		if (!entries[i].remap_attr || !entries[i].macro_attr) {
+> +			ret =3D -ENOMEM;
+>  			goto ally_btn_err_cleanup;
+>  		}
+> =20
+> -		ally_btn_turbo_init_attrs(&entries[i]);
+> +		sysfs_attr_init(&entries[i].attr_remap_available.attr);
+> +		entries[i].attr_remap_available.attr.name =3D "remap_available";
+> +		entries[i].attr_remap_available.attr.mode =3D 0444;
+> +		entries[i].attr_remap_available.show =3D btn_remap_available_show;
+> +
+> +		entries[i].attrs[entries_attr_index + 0] =3D &entries[i].remap_attr->d=
+ev_attr.attr;
+> +		entries[i].attrs[entries_attr_index + 1] =3D &entries[i].macro_attr->d=
+ev_attr.attr;
+> +		entries[i].attrs[entries_attr_index + 2] =3D &entries[i].attr_remap_av=
+ailable.attr;
+> +		entries[i].attrs[entries_attr_index + 3] =3D NULL;
+
+[Severity: Low]
+Can this unlocked read of ally_prefs.turbo_support race with a concurrent
+probe and corrupt entries[i].attrs?
+
+ally_detect_capabilities() writes ally_prefs.turbo_support under
+ally_prefs.lock.  Here, entries_attr_index is computed under the lock, then
+ally_prefs.turbo_support is re-read unlocked inside the loop.  If
+turbo_support flips from true to false between the two reads,
+entries_attr_index is 4 while attrs[0..3] remain NULL, causing
+sysfs_create_group() to stop at index 0 and expose empty button directories.
+Capturing turbo_support into a local bool inside the scoped_guard (or
+testing entries_attr_index !=3D 0) avoids the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175858.6842=
-2-1-denis.benato@linux.dev?part=3D4
+2-1-denis.benato@linux.dev?part=3D13

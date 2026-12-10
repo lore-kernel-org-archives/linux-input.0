@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796930211;
-	b=XSQRfklMCN51gn1eNVtYadQMX868dizQNGvK8Kw57csReC10UyzlkQPkmsc/fY4z6KIk
-	 xKcO6maa2dneZ+f1PlP5UCKcwsR13kzoNlSoJXRVPYnhsFF5HRiHpfvQdCext0DiCcUHD
-	 Y3Vvx4kf4V4/LBseetFP1eVh8b3RFN+lnZWaHwuTs2YbxNk9o8YR3PAn6z7DKaCagBAG3
-	 oniOWsjRvMjoPDoCxNiVu/4lTlh/RCUXG0OmzIn6GSRKPOU3S8Jseti4hmGeq3B1MmjTx
-	 zkpcjpYbIGWS2BoJrB2TnjUoZiQLTeame1zJGevbP57QHO/tALXTpGsFVrPwWjWMKlw==
+	t=1796930324;
+	b=RgKFYai3E/q6LEEBd7zQ4iBD2d4Rx+0kzZBHZVXPpoisB6U6q5nSRpCArof4EK4jwVzA
+	 4nXtu27aTrH2o9dq8QaLNpsYnuX24tXfkmS5eHtIGduz6UDGmxuMrO7VnO3poFxfkENwa
+	 Ylj4CoF9PA8j6pXbeA5RebZz8uBInuaksfRIvNws3PGygksd5fkSiQbaq8Hcn3Ntov3Li
+	 GBqFYASWvRUTljJ7aigwm0LzyheCEAqQkzBNqjbyghvsJkDaqaCZWaRPRcOWKRWX89qW4
+	 1E37TOKGWd1x9vepqBf1S6Dv8zB+gXAjEC95mol+YasTV/K1J9XlbWwiwtuoMzMw8ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796930211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Message-ID:
-	 To:Cc:Subject;
-	bh=RLQCNfWknxW8jUhx1ytthH/pacNkOBUhQK2MysLWVJ0=;
-	b=XeZmpSoS8VuqrtdyzDgbIHT3/Ksor7sRuEU+C5++M5ESI2cxmSe4OHPfQwD54V/MMpTQ
-	 /5LuYZ1nFSOnwC6eL3L/k1X9/VMO6AfGjmuKrF/jdQX7sfmir/V11HKhIxz2e8h9TW2+Y
-	 hANAV5ST8UBDzGcEWlQ6AOJred7anpEgZIj5ZQU0AlCyJEcrQykZPP2MUBRh6lrb8f3iP
-	 hvhWDXkqlwGcWapDv61TYZHFcqFB91Tu6G85MJmKsO1lEaBPHWb82z3YdMprQlhx7r+uT
-	 2+LuvYJ5vXPUTG8hWntVu/LRn8r91QQpAj7nCDKt79MpbmU+joA6WuLMkjlukHVeBjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930324;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=a2ybNWKegGojvz4iSdroTKaCxCWRxJgznAvV80YGZMo=;
+	b=PnB9ViVNZe5hXLpqQuezJwf1DyJkLSdVcg8xOfLqHKN8tteFoUWO4/qWQVJnFcbWCYmg
+	 HHtuzEIfazCqHBd3wmb/eh3CA3VrxrdouS4bzAylo7c7ErBVUFcQu/5t87yyu7JW/7ljY
+	 GptjvrghSxedHSBMX+YK8L53gfNYKMH7Wybu1LGLWa1xsTLqlLklmBUUTqz7lSdTreLmM
+	 Myk883SCE92gfpKNMkCPENPbA/mEXzY3Ira9a2ihQZvtOBUUiznXi5ssIhsGJ3sKyorhx
+	 voTR7sUXxXx/iGc2Df9nGO/3JNsyC+sWsAraGbl9WW1/xv5PRs9HMNblVwTHT1LITnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aiWpZzkr;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcsppVVx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDF2606A325
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EDF2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A07C606A32E
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aiWpZzkr
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so1399845e9.0
-        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 11:16:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796930210; x=1797535010; darn=vger.kernel.org;
-        h=subject:cc:to:message-id:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RLQCNfWknxW8jUhx1ytthH/pacNkOBUhQK2MysLWVJ0=;
-        b=aiWpZzkrqQVX4on257bLlbSB+V0NH2fAWPQRrVnlpmjriP0E1eVp1roS2dJoK9hf0l
-         Po4RdOUWmvcYByTL3sFbhG6yqaPhr03oTj1u9vbBeXWMsd7d2ez2uvuu6K7/+0ToO1c5
-         CDgMst8BIJke/4avmE/tBkEB5pos6H1CqbhrMxcJzAH0D2CCxeFsqudTb7K257LltIdY
-         eAV1RlkJhXhQvx4+3eZq9ByuuoMQprp5avK7SfYGWhd6gzghVtsOffrYlOuFYUO1x4yX
-         vh8OIEplDe/ErW6K4qcuYvQiqXvE7meWA3yODunNTEEElhMMyhxSIGjrAQ5H9g2E/arU
-         e9Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930210; x=1797535010;
-        h=subject:cc:to:message-id:date:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RLQCNfWknxW8jUhx1ytthH/pacNkOBUhQK2MysLWVJ0=;
-        b=DdWqsafgx5YWF0ETs7AlXRjDMRZGIQGKb0tnrUoQ6sePkTIU2jKbRo4Hv02pmxQiQj
-         fCobshShGncJFtTSYaFyPiWtjuUglEqLbrN4ZJG0qqh8P+cpfFrxpDyvwWKm+9mb7Fzk
-         dDqXGhU6m76JANENm9reoX2JXreMlacJk0gDI6o+jfkTmA098Yfqgo76QNUoivb0whD9
-         HZrnzouleVKKIi9dtzDxj2+ZZQg6ddGY66ni3JY/7X23WHhc5MjsQ64CBCA3vt/ZXNjg
-         Jj2GKJWAkMk9FzgseIqoh5vNfXZDTnc+JnDWydRR5TgFWMz9ubAZLhX28zU99uo6VBQf
-         b9YA==
-X-Gm-Message-State: APuU4Z9NURm9sxlmSdUdZl8ZTnNMK+xZK5z2hKsBteXwI53O+UtTldpE
-	iRa1MyuzC/NeZboTO2bpFJS1Z9emXU2wu88karnEyl72zAlAYYPR50x111eSflo7
-X-Gm-Gg: AZFdTZdRaWZn1NrrO8jk+/88lXusrD+q6N5pqTKPYapyBqjVRaY3I6oE5f9BLRj8HKt
-	1x6Gl6qWhlEDOHo+SABlGSMwpbCrB10cMfS5BxPyW/Xqg88pZBRO7jMkxckSVjyhQf+VAVn/4+O
-	yZIQDRWEBL/tozGM+Krff3tvWXOAApd25+17+LRlus/Z4mla/XR0/zgy+pID2rS63twRE44IV1W
-	gTgdqFAn2ucGQE66+7cAaYAc1HlHMkLz3LiItYRAnQdD+obeBYHXeSeXkCdCh4z5+uL8k6TcCQz
-	kyrQGYKL9Zb3igDdFVTeXdEZJcKCwzBQ48hE37g6dMwTQz8woyEhfb1iLlXb9SpOiOWNe4r94vW
-	AOHPzXYp4JYqC4cHYj4PNSPGMF0pVEu7dZutG4Uwb6DzqHcPNqaoNoFa2pqQbN4WpgktiyPnByZ
-	HHEXQbh+299Dr41k5IL2R9Le9LbrZRQZArc0svMbegJBTqW2SdqFSw9WlZn9dn7dwnat4Fec8Wk
-	7sHMzJepOSVRwtI6TvWO5wSr1RgNuGPweFvtD6lVQZrgNikTtXf/Hmp7vswGET3bc7HHlMnCGPu
-	Op2LvpE+trilO5/pIuNEzBBx
-X-Received: by 2002:a05:600c:6994:b0:4bc:26ab:abc9 with SMTP id 5b1f17b1804b1-4bc27a12ee3mr5372995e9.19.1796930209565;
-        Thu, 10 Dec 2026 11:16:49 -0800 (PST)
-Received: from localhost ([2a0c:5a85:5302:f00:2ddb:3943:d3f6:af13])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc282480b5sm3751575e9.6.2026.12.10.11.16.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:16:49 -0800 (PST)
-From: mqf080@gmail.com
-Date: Thu, 10 Dec 2026 20:16:48 +0100
-Message-ID: <f8889b684bd17ba939427d1b83861850@gmail.com>
-To: linux-input@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org, mqf080@gmail.com
-Subject: [BUG] MECHREVO Yilong15Pro (GM5HG7A): keyboard dead after s2idle
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcsppVVx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 861271F00A04;
+	Thu, 10 Dec 2026 19:18:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796930323;
+	bh=a2ybNWKegGojvz4iSdroTKaCxCWRxJgznAvV80YGZMo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FcsppVVxQb6wlLpIV5Ahy2e3TxATUMQU/h/OMDmBYWiajYyJ3pCX6XUoVDFxgFoJX
+	 +WdoDMTMEn/1KFOG9cAX3Slu8giZn7TfM5Gsmuo0mlXy/yqppDtJAZjAckq+XFgz9N
+	 bA+tVWuOzS7K1SdK8S76iYEVYlyIMlVBn8gsulVoU/X1aSsc+6FH/OMfv7asU8cKtM
+	 Jq4ZiopI6gn5yyoig9L0N3MBTe6nXxeQHSbqCcnxSjSdaeW6MfKnQYD6EiQEf8/Q3r
+	 p0izzOUbfIhE5MQDxCWOVgRhUkOynHotvMF0wTGPXz9SghFYy3RLuP1WFkUN24CFfJ
+	 XLdB/GWCPgCIA==
+Message-ID: <sashiko-outbox-261907@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 12/15] HID: haptic: Decouple from hid-multitouch and
+ support other devices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rong Zhang" <i@rong.moe>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261211-hid-haptic-kmod-v8-12-5cdd4ade6c42@rong.moe>
+References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
+ <20261211-hid-haptic-kmod-v8-12-5cdd4ade6c42@rong.moe>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -88,114 +60,129 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 19:18:43 +0000
 
-Summary
--------
-On the MECHREVO Yilong15Pro Series (GM5HG7A), the internal PS/2 keyboard
-is dead after roughly 60% of s2idle resumes (10 of the 16 complete
-cycles in the retained journal).
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] HID: haptic: hid_haptic_check_prerequisites() only checks
+  first report in hi
+- [Medium] HID: haptic: hid_haptic_check_prerequisites() ignores
+  HID_QUIRK_MULTI_INPUT
+- [Medium] HID: haptic: driver-chosen input_dev skips
+  manual_trigger_report app check
+--
 
-After a failed resume the 8042 KBD port still accepts writes, but nothing
-is ever received back: no ACK, no NAK, no scancode.  atkbd's resume
-reconnect therefore cannot work, and its commands are discarded silently
-because atkbd_connect()/atkbd_reconnect() ignore atkbd_activate()'s
-return value and report success.
+commit b21ea4d472c67f208856d17f35c9b4642eacc8d2
+Author: Rong Zhang <i@rong.moe>
 
-Re-initialising the controller restores the keyboard within about a
-second: the next byte written is ACKed and atkbd re-binds to the new
-serio port.  So the keyboard hardware is fine; the path between the
-controller and the keyboard is down after S0ix, and the kernel never
-restores it, because i8042_pm_resume() does nothing when
-pm_resume_via_firmware() is false.
+HID: haptic: Decouple from hid-multitouch and support other devices
 
-Machine
--------
-    DMI: MECHREVO / Yilong15Pro Series GM5HG7A
-    BIOS: N.1.09MRO19 (11/19/2024), chassis type 10 (Notebook)
-    CPU: AMD Ryzen 7 8845H (Radeon 780M)
-    Kernel: 7.3.7-arch1-1 (Arch/EndeavourOS), mem_sleep = s2idle
-    Keyboard: AT Translated Set 2 keyboard on isa0060, IRQ 1
-    Touchpad: UNIW0001:00 093A:0255 (I2C) - unaffected
+This commit decouples hid-haptic from hid-multitouch so it can bind to
+other haptic HID devices by falling back to matching the report
+application or the first hid_input when no driver selects an input_dev.
 
-Reproduces on a completely stock command line, with no i8042.* or
-atkbd.* parameters (2 of 2 such cycles).  Nothing in
-/sys/power/suspend_stats reports a failure; the resume "succeeds".
+Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline_0=
+.pdf [1]
+Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
+uidelines/input-haptics-implementation-guide [2]
+Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-g=
+uidelines/haptic-pen-implementation-guide [3]
 
-Evidence - the dead window
---------------------------
-i8042.debug=1 i8042.unmask_kbd_data=1, one 92 s suspend:
+> diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+> index 45034a38a6c5f..5d736d9a9c678 100644
+> --- a/drivers/hid/hid-haptic.c
+> +++ b/drivers/hid/hid-haptic.c
 
-    f6 -> i8042 (kbd-data)        atkbd_cleanup, just before the sleep
-    fa <- i8042 (interrupt, 0, 1) last byte ever received
-    [ sleep; 92 s wall clock, invisible in dmesg timestamps ]
-    ff -> i8042 (kbd-data)        first command after wake
-    f5 ->   ed ->   f3 ->   f4 -> all unanswered
-    atkbd serio0: keyboard reset failed on isa0060/serio0
-    atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
-    atkbd serio0: Failed to enable keyboard on isa0060/serio0
+[ ... ]
 
-Seven writes, zero received bytes.  Retrying the reconnect at +3, +6, +9
-and +12 s produces the same silence, so the port does not recover by
-itself.  Every command is a single silent timeout (200 ms; 1000 ms for
-0xFF), matching ps2_do_sendbyte()'s retry-on-NAK-only loop.
+> @@ -551,14 +552,54 @@ static int hid_haptic_check_prerequisites(struct hi=
+d_device *hdev,
+>  	    !haptic->manual_trigger_report)
+>  		return -ENOENT;
+> =20
+> -	if (IS_ERR_OR_NULL(haptic->input_dev))
+> -		return PTR_ERR(haptic->input_dev) ?: -EXDEV;
+> -
+>  	/* Check the prerequisites only. */
+>  	if (!hi)
+>  		return 1;
+> =20
+> -	if (haptic->input_dev =3D=3D hi->input)
+> +	/*
+> +	 * Honor the HID driver's choice.
+> +	 *
+> +	 * If the driver didn't choose an input device or failed its
+> +	 * prerequisites check, initialize the haptic device without the
+> +	 * integration with the driver.
+> +	 */
+> +	if (IS_ERR_OR_NULL(haptic->input_dev))
+> +		haptic->input_dev =3D NULL;
+> +	else
+> +		return haptic->input_dev !=3D hi->input;
 
-Evidence - the recovery
------------------------
-Unbinding and rebinding the i8042 platform driver at +7 s:
+[Severity: Medium]
+Can hid-multitouch hijack haptic->input_dev when the haptic controller
+belongs to a different application on a composite device?
 
-    60 -> i8042 (command) 64 -> i8042 (parameter)
-    60 -> i8042 (command) 65 -> i8042 (parameter)
-    aa -> i8042 (command) 55 <- i8042 (return)  self-test OK
-    serio: i8042 KBD port at 0x60,0x64 irq 1
-    fa <- i8042 (interrupt, 0, 1)               <-- ACK
-    ff -> fa <-  f5 -> fa <-  ed -> fa <-  f3 -> fa <-  f4 -> fa <-
-    input: AT Translated Set 2 keyboard as .../serio1/input18
+On a device with a force-sensing touchpad and a haptic stylus under
+HID_DG_PEN, hidinput_connect() maps input reports before output reports.
+mt_touch_input_mapping() -> __hid_haptic_check_pressure_unit() then claims
+haptic->input_dev for the touchpad before manual_trigger_report is set.
 
-Everything is ACKed immediately after the controller is re-initialised.
-(The re-registered port takes the next serio number; the input node
-stays the same, so userspace sees no device change.)
+Because this branch honors haptic->input_dev unconditionally, the stylus
+FF device gets attached to the touchpad with INPUT_PROP_PRESSUREPAD set,
+leaving the stylus without haptic feedback.
 
-Why the kernel does not recover by itself
------------------------------------------
-1. i8042_pm_suspend()/i8042_pm_resume() deliberately do nothing when
-   pm_suspend_via_firmware() is false, i.e. for s2idle.  Whatever the
-   firmware left in the controller stays.
-2. atkbd_reconnect() ignores atkbd_activate()'s -1 and returns 0, and
-   atkbd_connect() does the same, so serio sees a successful reconnect
-   and never re-probes.
-3. Even if reconnect returned an error, serio_reconnect_port() would
-   immediately call serio_disconnect_port() + serio_find_driver(), i.e.
-   a fresh atkbd_connect() inside the same broken window.
+Checking that the haptic reports belong to HID_DG_TOUCHPAD or
+HID_HP_SIMPLECONTROLLER before letting hid-multitouch claim
+haptic->input_dev would prevent this.
 
-Proposed fix
-------------
-Restore the KBD port after s2idle resume - re-write CTR (or run the
-controller resume path) - either unconditionally for s2idle, gated on a
-"port does not respond" probe, or behind a DMI quirk for this machine.
-That is exactly what unbinding/rebinding i8042 does by hand today.
+[ ... ]
 
-I am happy to test patches, including DMI-quirked variants, and to
-provide full traces.
+> +	if (haptic->manual_trigger_report->application !=3D HID_HP_SIMPLECONTRO=
+LLER &&
+> +	    (hdev->quirks & HID_QUIRK_INPUT_PER_APP) && hdev->maxapplication > =
+1) {
 
-Verified userspace workaround
------------------------------
-A systemd-sleep hook that, after detecting the failed handshake:
-  a) retries an in-place reconnect once (works when the port is alive
-     and atkbd merely raced the resume), then
-  b) unbinds/binds the i8042 platform driver.
-Recovery takes ~5-7 s from wake, with no reboot; verified in KDE Plasma
-on Wayland over several cycles, including two where the firmware left
-the port disabled.
+[Severity: Medium]
+Should this condition also check HID_QUIRK_MULTI_INPUT?
 
-Related observations
---------------------
-* The realtime clock and CLOCK_BOOTTIME are not restored on s2idle
-  resume on this machine either: a 92 s sleep leaves the clock 92 s
-  behind until userspace corrects it.  Probably a separate bug, but it
-  makes dmesg timestamps look compressed across suspend.
-* This model is already in the amd/pmc spurious_8042 list (commit
-  e5f0a698b34e, v6.17) for spurious IRQ1 wakeups; a "Interrupt 1,
-  without any data" line appears at every suspend transition here.
+hidinput_connect() also creates separate hid_input devices per report ID
+when HID_QUIRK_MULTI_INPUT is set, and drivers such as hid-multitouch
+(with MT_QUIRK_FORCE_MULTI_INPUT) clear HID_QUIRK_INPUT_PER_APP while
+setting HID_QUIRK_MULTI_INPUT.
 
-Thanks,
-Qingfei Meng
+On those multi-application devices, this falls through to list_is_first()
+and attaches a Collection Logical haptic actuator to the first, unrelated
+input device instead of the one matching manual_trigger_report->application.
+
+> +		struct hid_report *report =3D
+> +			list_first_entry(&hi->reports, struct hid_report, hidinput_list);
+> +
+> +		/*
+> +		 * Some drivers manipulate hi->application and could potentially
+> +		 * cause double input devices for the same CA. If this is the
+> +		 * case, the second one usually has nothing to do with the
+> +		 * driver's input, so choose the first one instead by matching
+> +		 * the original application usage from the report.
+> +		 */
+> +		if (report->application =3D=3D haptic->manual_trigger_report->applicat=
+ion)
+> +			return 0;
+
+[Severity: Medium]
+Does checking only list_first_entry(&hi->reports, ...) miss haptic
+controllers in applications that are merged into another hid_input?
+
+hidinput_match_application() appends HID_GD_SYSTEM_CONTROL and
+HID_CP_CONSUMER_CONTROL reports onto an existing HID_GD_KEYBOARD
+hid_input, behind its first report.  A Collection Logical haptic
+controller there will never match here, so FF is never initialized.
+
+Iterating over hi->reports with list_for_each_entry() to match
+report->application would handle merged applications as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-hid-haptic=
+-kmod-v8-0-5cdd4ade6c42@rong.moe?part=3D12

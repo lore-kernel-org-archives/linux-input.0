@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891896;
-	b=VtXMwhV8y07IDJl7rh9EAb4zxhWUMfz5BYF6Te/kasSsFOofNjyBdby/en4njvdwALXh
-	 8WLslXxs6OrbB8vZ4bb1d+ddw4ULNwcV3owAPjri83lp58mE4Tmk96V/h4MFXO6JLcV57
-	 KjaN6uxzOBnzCRG8l7Sg+mN3a+nLTHKbFPZUNZGIPY3YmRSiEhhGGgVqa8ddPUTFPB5m6
-	 i7UFUamIIzqIj8aQzH1LhiO30YouKTT34z2fwvNKWbYoUYh9efmujdlCPHNFYB0/Mm+rC
-	 p4tyMoFTSuzIg0qcg7/Pood4okbwwkw19/uUxVeOy113lluhDceZ900ZLPE7CqqvHnQ==
+	t=1796892919;
+	b=dillDIWoHNSCY7BEFnNcpwxXguP3gInq2VJMq/gMU9pDt10w/sNTWZM8tOGrijgFvskE
+	 HzOLuG4FEHQc+rYzBlOJShqoIvEkB2VWxEsfq4hZ3kmirnm4yfTzLMitUBTEZXACoK58B
+	 O9vHvOc1U+1IEQmIfuSjH3j/aTgZKFNkzmjLRxmrdf1A4vJDmGmURc+2GUYTK/i+DOiR+
+	 iYqFUnYyPREMH/iMMBj5tD0QlXDOpnqupB4d32y3gEKVQ/PU3Y2BgpLl5dmo5EDdxBh3i
+	 vjSL7pErlfrRO/vOozuoepZsCLNSsooANl5ueVFmbDEfqTINvC+OBLAea01orh/QjNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891896;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=7YH9Nd6vXymcvKsFy89C0aJsLWoQmM0W/2eRIe1Vdnk=;
-	b=Z0AA/M6KAvk8hTJ6WiuwaYOk0rKZ4W30XlGav1sR9qIYWBtYsepcaRp/YST3FQR1OGmS
-	 4GeITcKGszwp4MD9R6vtKm7yv17N9GVrTYp99lWzXj/9ZFith8sAw+/chu2nHsMdPhPzh
-	 /+xwAVwDrYFrzKBxPPLiGJaS3GQfqPmCL2GwZAkiRiG7vMmb/oejturgjLIkVl2pkEPWd
-	 hqVSFxYmudn90DzKWDehiuhND/k697GR3rMu0SfGwT6GMuQROfLWBQ2kYCnaDrYBPA0XX
-	 rF1ReqfvgHUI/KZQ8oZpkmmuINdHVz/TidgeAkxPC7RVUHUUzp6dmfjgXF+1IKxV1ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892919;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VOQcR2QTmvKkCOmQip9VGDZFLUzZU6SCq9ofBbbj120=;
+	b=YL7L2rQBj4mINlsD4bsALjILXvUE6K+qqPSEw6m8UhSwRqxamvYW7GgFsq4gE5CRiZ83
+	 VhdpyhvSP9HWPTz/lFJQrU2FZ6+ccf5osJ3ZwSdk9Ho/6TsXRwb57fxmNv6MWXTt3hzet
+	 yfod0cAhnQ6GZwmOPda60W5NolFviJljaZ6+SUUTzAVed70Kriy2Dn3FGmZ/jbqLdYOkd
+	 9okv/K3KWvvDJY7FwDlMfl3MUEK/MI4aSoRhGE2NZQd4CvKtS9WuB488jv8FzGniilDkd
+	 1B9ujiMQ9JQ3mix71AxcQRj1OHzOxtKqIe574YfSM2w1h+IHDbuog1Jk4FkZA06Dmeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=MSbdQooo;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b="LxPIpvO/";
-	arc=none smtp.remote-ip=23.251.234.101
-Received: from e234-101.smtp-out.ap-northeast-1.amazonses.com (e234-101.smtp-out.ap-northeast-1.amazonses.com [23.251.234.101])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X6T+7RGZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CDA606A325
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 08:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7CDA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C36E606A334;
+	Thu, 10 Dec 2026 08:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=MSbdQooo;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=LxPIpvO/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796891894;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=7YH9Nd6vXymcvKsFy89C0aJsLWoQmM0W/2eRIe1Vdnk=;
-	b=MSbdQoooXbHciX5qVJR7q2JNfsVyhaoORyjE3+TEgV69hvH2Z3Ue4v8L7iBFwLH0
-	BOs8cm+IOAEDmPM2n8qjUvCuH509jDL34IZkGxh1IfoeTivuM6SepMJwU6djVLoMaWL
-	/3ywp9fY8Yb7eh5hGIoLJtwH2/TaIZXnG4OwyJwo+jZR1h/VoUREU2ZJkfwQEFBCo65
-	2KW7WJpr1JaMVVRHs004TgZTqEKFZigTH+8fFxoVkDPDRzpqIHKSfC5UtNgEIXL1RWA
-	bA2JOgpIa51ys+SAyKIiSHqucMKTzjLTjmzWowrxCfqe6MK+88ow0R1Ht2N20l9iGLr
-	1TuMVbtQ7A==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796891894;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=7YH9Nd6vXymcvKsFy89C0aJsLWoQmM0W/2eRIe1Vdnk=;
-	b=LxPIpvO/thH9qTTThAYdXJGzUOuvqayNyOW2iSAQmlXBhJVBYd6USHBrv6I/dWi4
-	fpyFt8IIsb3j7rRJVNTT2X9bfQJ6cjy0I1NiNiPb0YesibJFfjuh//ePNDKNVvrk0NH
-	6qa0IkdBiAskGCC/OMj0QXzftsAxAN70loh7gQ5I=
-From: Customer Care <care@chinamailservice.com>
-To: linux-input@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8D=E2=80=8B?=
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X6T+7RGZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623D41F0092B;
+	Thu, 10 Dec 2026 08:55:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796892919;
+	bh=VOQcR2QTmvKkCOmQip9VGDZFLUzZU6SCq9ofBbbj120=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X6T+7RGZR4gyW8HfIOuzA8n5tlEF1pAYXUPOtDLLnvvaGrwrbMgiCeaCo/Dck7bhl
+	 IkcxsOHOK45X8DiCL/HCyJIsGdo1g6rpQ+Vhezabee8ebzLh+2xoBl5SAfBdWWY5Pc
+	 PFReQzY7lmIMXuIYW+BpX2f1FS1Tnw88KZcif31E=
+Date: Thu, 10 Dec 2026 09:54:20 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Peter Korsgaard <peter@korsgaard.com>
+Cc: Lee Jones <lee@kernel.org>, Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Filipe =?iso-8859-1?Q?La=EDns?= <lains@riseup.net>,
+	Bastien Nocera <hadess@hadess.net>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Viresh Kumar <vireshk@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>, Sasha Levin <sashal@kernel.org>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Kwok Kin Ming <kenkinming2002@gmail.com>,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org, greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev, bpf@vger.kernel.org,
+	stable@vger.kernel.org, Jiri Kosina <jkosina@suse.com>
+Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
+Message-ID: <2026121009-landfall-pronounce-be9d@gregkh>
+References: <20260601083642.908433-1-lee@kernel.org>
+ <20260601083642.908433-3-lee@kernel.org>
+ <877bhhy1tg.fsf@dell.be.48ers.dk>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -65,24 +67,45 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f1a62d3-2dd2cd8a-2ad2-4ac6-9598-79247eaa5d5d-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 08:38:14 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.101
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <877bhhy1tg.fsf@dell.be.48ers.dk>
 
-Hello,
+On Thu, Dec 10, 2026 at 09:31:07AM +0100, Peter Korsgaard wrote:
+> >>>>> "Lee" == Lee Jones <lee@kernel.org> writes:
+> 
+>  > From: Benjamin Tissoires <bentiss@kernel.org>
+>  > [ Upstream commit 206342541fc887ae919774a43942dc883161fece ]
+> 
+>  > hid_input_report() is used in too many places to have a commit that
+>  > doesn't cross subsystem borders. Instead of changing the API, introduce
+>  > a new one when things matters in the transport layers:
+>  > - usbhid
+>  > - i2chid
+> 
+>  > This effectively revert to the old behavior for those two transport
+>  > layers.
+> 
+>  > Fixes: 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing
+>  > bogus memset()")
+>  > Cc: stable@vger.kernel.org
+>  > Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+>  > Signed-off-by: Jiri Kosina <jkosina@suse.com>
+>  > Signed-off-by: Sasha Levin <sashal@kernel.org>
+>  > (cherry picked from commit 301338b8edadc67a42b1c86add975091e66768d9)
+>  > Signed-off-by: Lee Jones <lee@kernel.org>
+> 
+> What happened to this? I do not see it in linux-6.12.y yet, and without
+> this USB HID devices sending reports shorter than their report
+> descriptors are broken since commit 0a3fe972a7 ("HID: core: Mitigate
+> potential OOB by removing bogus memset()") was backported (in v6.12.114).
+> 
+> Same for linux-6.6.y since v6.6.160.
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+This commit is in the 5.10.273 5.15.224 6.1.191 6.6.160 6.12.93 6.18.33
+7.0.10 7.1 releases.  Odd that there are two git ids in it so did our
+scripts get confused somehow?
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+thanks,
 
-Kind regards,
-Customer Care
-
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8C=E2=80=8B
+greg k-h

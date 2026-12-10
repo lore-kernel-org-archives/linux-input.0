@@ -1,71 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933421;
-	b=sRASLs4HZ91R2GpS3Q8HnjZI4302tdgpwjqjKIZQfS25OV0Jrs8TUHXhSieLhjIWZL0y
-	 fYtgUUu+j+KKzHjsQyKE7JCzLN3mxVaTiOcw4bX3ncH/zCm1INQ2z5GHiAF4x7dARk0lR
-	 i3h/jcBJ+81gw5olaSvuow9O5sSL5wYKGBjAilGOX6hCKza/CZgBLgi8aPzhRlNZ6Imho
-	 tyUCaEdwu33ZJTs/WCT4uhbzX0/u5o42MFaiwbbyg3xKudIITh4Htnz2vci0epJ5CvIT0
-	 +2JGAtCOPcyN7nPofAyzGAhftK8rrJk1r/QqHoHxhGtkRwkk0ifkl8VK8FwCEmO522A==
+	t=1796933842;
+	b=IlG5b/zaJwNblnGCcLqphPar6sVTflhYp5xxzh69QJFLjucTuZoZ4HY9aFPwxLd8VAzS
+	 E2VR8F1/RgCDTKO2kG9qQSIOvrG6vME/qwoCB5miHnoV/7u86PzFmFWdYKEBtoCpNbGNt
+	 pXX3JTV5VxN2lk6ZTcsXdrkM7czkcJEsexOrRtBCXWsoufxoCQOERMcRfm3gRRkXArQD+
+	 ldWFAxEe6dYW0JolW9tuuMyrm/J4nZtHg+YBoHDPDkrlF5qNF9uglOTAKIDYY6+Q+uSFQ
+	 LwAzNqmqby4A6A/kABln+kZwyOzNzzMsOXIOuz9t2yBTj3MaTMHRFIWVi0hO189Zj+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933421;
-	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 User-Agent:MIME-Version:Content-Type;
-	bh=ur0wK4jIjrm+SZ3Cc9d8DyUr9jbYqjZr6yKwFJk5GN8=;
-	b=vRJgfJS4NjYgDIl3lARIkdWNqBbiBG+hrUQiVO6fepyk2RojmtmlLTFj/1R6Avi9Rasw
-	 pU9U3Xlk6mh9gJ+z1UaBDEDYjzFhYU0wUvOEtNSkdTnCmEezuDtXSlpWdVoelskW8OM2x
-	 +9X2RFwc5A8nYkGGaZr0QpRqq9LOO9ogY1RP0J0sgKCnY0x7Vew186E5GULoyi/CNhLcz
-	 hJRvdgdaWIavs5UEc+DwuQdWH71CQcFEgxefHXvVwbxfYo6WCIu8sciijrFqjAze6ibLg
-	 PRKHx7uyRA+7xTx25//Ux8dyZVRl7nKaJIGsjAtebHc4+iZEQswfToOMrBsOhLzuEnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933842;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/lyj4/BZU47ACip2Qo2WhvkjLhX/1LCtLhQmeH3AsmA=;
+	b=mWMtchPxyJK3i7IOzmqdX6fh80ROWA5uRgVy/3ziirbN1rPWXxJm02Xta9j5hG7PJKHA
+	 Yg1V4cgnCezzMmeqfoQHAxDSHXetmW7XXnARpuahN2l8aeCj6tI5JZa4hsTIiHnR5SRCS
+	 QRUshyjBB0spAQTWz2MZpgKsbA/oaqezelkeffDj4NqYoidDO5o58SMeHXq75iedyqeY/
+	 90QfFx3LDLWgIXgNgriVobhI2BdxBgxkZzzKy3pbwmHOu1ER1rb+ELfhc1Dyfnf9J99+w
+	 FMMpYQa29ZYrnuz2z+my/YNgfXq1WKaBxhq3L6Rox8waabaWuxHpMo7f08uz2rEKzSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=korsgaard.com;
-	spf=pass smtp.mailfrom=korsgaard.com;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=PaUueVaQ;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0kj5Sdd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3082606A335
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 20:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3082606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F57606A681;
+	Thu, 10 Dec 2026 20:17:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=PaUueVaQ
-DKIM-Signature: a=rsa-sha256; b=PaUueVaQ9uBoi6edKoiljGC6GiJxqpD/pNs2ZQpo6q6h9YyEM5hZlDubh4MFT9lZZW2G5C+8Lcs10+oP0GZJyEc4wiNc4fHW3uqgv6aqkwepGCyGdhuCc2OgWfkgWAuO8w6Ef9rNP2f468ab05KNtI0SL1UrpVawXNNM8AGApwqlrt6ZEQ2nFoaZxqUO4Q/aJseLTc49LMSui3nEWdBWnihmfOVYytlU/hMuCCab2PL/adC4XAkBf3sMnlbR3wVG55lRHbIcZ8s0SRS+eumS6oADQfhFFbJ2MM3wdncPS3+qIGujpIaD5bQcn6ABag5cFGTODTuEJ0fM9XGzmYGwAA==; s=purelymail2; d=purelymail.com; v=1; bh=ZhDI3K9h0TIKZRW5m8ZasqDxAyBGSXVWNBsMplkwgkE=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 21632:4007:null:purelymail
-X-Pm-Original-To: linux-input@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -718217786;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 20:09:53 +0000 (UTC)
-Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
-	(envelope-from <peter@korsgaard.com>)
-	id 1xbkSd-000000001nK-2Ehm;
-	Thu, 10 Dec 2026 21:09:51 +0100
-From: Peter Korsgaard <peter@korsgaard.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Lee Jones <lee@kernel.org>,  Jiri Kosina <jikos@kernel.org>,  Benjamin
- Tissoires <bentiss@kernel.org>,  Filipe =?utf-8?Q?La=C3=ADns?=
- <lains@riseup.net>,  Bastien
- Nocera <hadess@hadess.net>,  Ping Cheng <ping.cheng@wacom.com>,  Jason
- Gerecke <jason.gerecke@wacom.com>,  Viresh Kumar <vireshk@kernel.org>,
-  Johan Hovold <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>,  "Mario Limonciello (AMD)"
- <superm1@kernel.org>,  Kwok Kin Ming <kenkinming2002@gmail.com>,
-  linux-input@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-usb@vger.kernel.org,  greybus-dev@lists.linaro.org,
-  linux-staging@lists.linux.dev,  bpf@vger.kernel.org,
-  stable@vger.kernel.org,  Jiri Kosina <jkosina@suse.com>
-Subject: Re: [linux-6.12.y 3/4] HID: core: introduce hid_safe_input_report()
-In-Reply-To: <2026-12-10-1-daily-reply-0008@kernel.org> (Sasha Levin's message
-	of "Thu, 10 Dec 2026 13:40:32 -0500")
-References: <87tsklwiek.fsf@dell.be.48ers.dk>
-	<2026-12-10-1-daily-reply-0008@kernel.org>
-Date: Thu, 10 Dec 2026 21:09:51 +0100
-Message-ID: <875wx05240.fsf@dell.be.48ers.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0kj5Sdd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC90F1F00A06;
+	Thu, 10 Dec 2026 20:17:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796933842;
+	bh=/lyj4/BZU47ACip2Qo2WhvkjLhX/1LCtLhQmeH3AsmA=;
+	h=From:To:Cc:Subject:Date;
+	b=D0kj5SddHSbkUh/sgPBpDd3asLwyHE6chNlljjljy+0QxUJPw5nPEF/rLaxjSuX4z
+	 rl39SxqXAJ217ZUtgRTK38RxhRethvvMiZOB9r6HTxzj6niTMoPIwfJvqSJYQYTJS/
+	 QpQk0hBRgbEmu+8e5EVFwhSYEPpncJMgt+M1IWwB9eSXKKWprZuBfGYBn/WVXpyHVy
+	 n76iWr95U2Hf7l+gx4wHo+suLpeDxjlZFdDMKG3d61uRuCQNF+UPMHTlaomvEFEp3+
+	 TQHkZaKnYltOW3ug6CFCQmfLU7/zv4WBl9V/xxlRpReznT3zuU1EF0JfZPFgrqS/GC
+	 AtBye6Ph2uU0g==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	bpf@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Barnab=C3=A1s=20P=C5=91cze?= <pobrn@protonmail.com>,
+	=?UTF-8?q?Beno=C3=AEt=20Sevens?= <bsevens@google.com>,
+	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
+	"He, Bo" <bo.he@intel.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	"Zhang, Jun" <jun.zhang@intel.com>,
+	vojtech@ucw.cz,
+	Andreas Gal <gal@cs.uni-magdeburg.de>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bastien Nocera <hadess@hadess.net>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Charles Wang <charles.goodix@gmail.com>,
+	Dexuan Cui <decui@microsoft.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Jiangshan Yi <yijiangshan@kylinos.cn>,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	linux-hyperv@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	Lopez Casado <nlopezcasad@logitech.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Michael Haboustak <mike-@cinci.rr.com>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Rishi Gupta <gupt21@gmail.com>,
+	Roderick Colenbrander <roderick.colenbrander@sony.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Stefan Achatz <erazor_de@users.sourceforge.net>,
+	Vojtech Pavlik <vojtech@suse.cz>,
+	Wei Liu <wei.liu@kernel.org>,
+	Zhang Lixu <lixu.zhang@intel.com>
+Subject: [RESEND v2 00/10] HID: Fix race conditions, UAFs, and bounds bugs
+Date: Thu, 10 Dec 2026 20:16:11 +0000
+Message-ID: <20261210201714.3623433-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -75,26 +91,77 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
->>>>> "Sasha" == Sasha Levin <sashal@kernel.org> writes:
+These issues were reported by Sashiko.
 
-Hi,
+Resending v2 after two weeks on the list, rebased cleanly onto
+linux-next with all previously collected Reviewed-by and Tested-by tags
+preserved.
 
- >> Any ideas?
+Cc: "Barnabás Pőcze" <pobrn@protonmail.com>
+Cc: "Benoît Sevens" <bsevens@google.com>
+Cc: "Filipe Laíns" <lains@riseup.net>
+Cc: "He, Bo" <bo.he@intel.com>
+Cc: "K. Y. Srinivasan" <kys@microsoft.com>
+Cc: "Zhang, Jun" <jun.zhang@intel.com>
+Cc: <vojtech@ucw.cz>
+Cc: Andreas Gal <gal@cs.uni-magdeburg.de>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Bastien Nocera <hadess@hadess.net>
+Cc: Benjamin Tissoires <bentiss@kernel.org>
+Cc: bpf@vger.kernel.org
+Cc: Charles Wang <charles.goodix@gmail.com>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Jason Gerecke <jason.gerecke@wacom.com>
+Cc: Jiangshan Yi <yijiangshan@kylinos.cn>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-hyperv@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-iio@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: Lopez Casado <nlopezcasad@logitech.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>
+Cc: Michael Haboustak <mike-@cinci.rr.com>
+Cc: Ping Cheng <ping.cheng@wacom.com>
+Cc: Rishi Gupta <gupt21@gmail.com>
+Cc: Roderick Colenbrander <roderick.colenbrander@sony.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Stefan Achatz <erazor_de@users.sourceforge.net>
+Cc: Vojtech Pavlik <vojtech@suse.cz>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Zhang Lixu <lixu.zhang@intel.com>
 
- > On 6.12, 6.6 and 6.1 the two HID fixes landed in the reverse order.
- > The June backport of
- > 2c85c61d1332 ("HID: pass the buffer size to hid_report_raw_event")
- > went in first and kept the memset() of short reports. Then the October
- > backport of
- > 0a3fe972a7cb ("HID: core: Mitigate potential OOB by removing bogus memset()")
- > (6.12.114, 6.6.160, 6.1.191) replaced that block with the hard -EINVAL
- > reject again. So hid_report_raw_event() on those trees drops short
- > reports that mainline, 7.3 and 6.18 still zero-pad, which is what you
- > are seeing.
+Lee Jones (10):
+  HID: core: Protect hid->inputs traversal in hid_check_keys_pressed()
+  HID: mcp2221: Synchronise rxbuf access against raw_event callback
+  HID: logitech-hidpp: Synchronise send_receive_buf against raw events
+  HID: sensor-hub: Serialise synchronous read teardown under data->lock
+  HID: roccat: pyra: Resolve USB device from parent in actual_profile
+  HID: hyperv: Validate VMBus packet and payload bounds on receive
+  HID: hid-goodix-spi: Validate package sizes in goodix_hid_irq()
+  HID: wacom: Stop HID hardware before releasing resources on mode
+    change
+  HID: debug: Hold driver_input_lock while dumping raw report descriptor
+  HID: playstation: Cancel DualSense output worker on create failure
 
-Ahh yes, that makes sense - Thanks!
+ drivers/hid/hid-core.c           | 16 ++++++---
+ drivers/hid/hid-debug.c          | 12 ++++---
+ drivers/hid/hid-goodix-spi.c     | 34 +++++++++++++------
+ drivers/hid/hid-hyperv.c         | 12 +++++++
+ drivers/hid/hid-logitech-hidpp.c | 58 +++++++++++++++++++++-----------
+ drivers/hid/hid-mcp2221.c        | 47 ++++++++++++++------------
+ drivers/hid/hid-playstation.c    |  1 +
+ drivers/hid/hid-roccat-pyra.c    |  9 +++--
+ drivers/hid/hid-sensor-hub.c     | 29 ++++++++++++----
+ drivers/hid/wacom_sys.c          |  4 +--
+ 10 files changed, 150 insertions(+), 72 deletions(-)
 
 -- 
-Bye, Peter Korsgaard
+2.56.1.987.g2ec0ab4260-goog
+

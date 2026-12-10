@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925870;
-	b=g40SUBRSNli2Kn4VxfMVAmLV9+G/xIHpxnKe1s7n2v8hgtWLUCfYA/1tPKR5atX3VAFk
-	 6JnQ+GVq7D7rPR32qo/ZYjCeO1epYA/uDE3YgbIKzNa8csvgFkA2z9R4wdTHLdkb0y7YE
-	 lhlEbvANOQ0UB68c039dEd2FnyhkyAi1/raUN/zF4Hgyn1dJTkATgbvXF3NI4P6y5wd6J
-	 +noDzfQ6Ob0ImoO3/sV0wt6LaWdqwiMFxbxlXCxEhsD0YeFLDViXfMwK+lCFbow4Wvpsu
-	 XEDHeenSWsaJp1kXiAhHNM78j1h6qDKc3tVJhGAJo0ur2w8mKz/ZWI8gKUEBtue8REw==
+	t=1796925881;
+	b=TdOxQa61Ayf6obkIrxgSMfB64OJFPKXfCsuvYwYfDL4fyevGp77ThQMXa+V8ngJzdgmL
+	 cBgO4Kox7yjEt7tm6MN0j8d2o1HtG0LUJh07t46Zk7xt8s1Lg+MYO83WWbPjBmweaof2q
+	 OOa2akesIbbUWumX51D28aNKdaAVdIggMQimTES2VgatKF/WFZdcljtypCgQK1L9MHmL/
+	 BMfv6WKP98FvanOxUJqVVI+NGCQ0cyGsthdWXv28YSDYZbGDnqztcwNOnsNsiojdpVr+X
+	 1gMeBFEg5XAbd/Y75uMEfbEFYW5nPumRrAnEuFiBsQ11VAdgl1s1t6Z7E4vibDX97/g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925881;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=2cT/n8KnJhZ6wnULYgtRyocKdgUk5Db+sVud/iih5ag=;
-	b=j5V84OYDisxC07d0yyLtNcnl04uQ1MNEKuhQpVDiSSXzNdzMTYYg9xWGUUAs+4HuxIDd
-	 OHXLz7d5r/JwYFB4XKjA3ecsijmWH5iY/Ri5AR6U35+fanHnoj+NkLiXTGEhCxb+jmMNQ
-	 RikLgz1SPn1J7rsw7iVa0uPnwJgePe/r26KZTfBQh9BJ+pt4BbbRx+xKNQ6bKNos29pJE
-	 htXEq4habNQANG1rAxndYf2JvuJO/yp2/Q5gQp0m5Uh+rEYk93o5O+1TRyR+Z89OSr2wJ
-	 ePUWKqtSuzrZDnm8ChN7Y9FY0CDErs4pHZYKvO/VG6zsUNAXSBBESlE2vgGwS1tD5aA==
+	bh=O/gXAoYc1Mr+Y3iDwLxFSbyn0/MEIKuppzpiJBzHjPE=;
+	b=pW7HRCe5XViGjNRQZXO+7ty4vrg9A2t9GV4OHuCp8bQ6quKIzPHTYZHSm/IXpG6BAI43
+	 svI1vGQAJI3b4xlf1uuiEGuxT1f/x4B5UyyZQZYmOLOe4JycBfue0+MlA04zlK5BoE4ej
+	 gf4vAhpo1W0MtaUyvpdyScdv2uQBstWsaUVl7nAmXYagKcEF8JtIEz6Izp5yoG7lLZ2Vs
+	 6YfSiD6oXgtcmpk/JVQsh3CgH6FwHt4ghvw42IQFSbvRDpxHdyLv4am3z+8T3QBZiAxDP
+	 Z7GgZuo7haEN4JUfN8XlhrTR9DmxFWf4MopFDCzNnTRJ7zkM8HwBdrtpixgIPEpbEHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qkmNfCKf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=lGdyCL0U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8FC606A31D;
-	Thu, 10 Dec 2026 18:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE8FC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65DAD606A68C;
+	Thu, 10 Dec 2026 18:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65DAD606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qkmNfCKf
-ARC-Seal: i=1; a=rsa-sha256; t=1796925832; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=lGdyCL0U
+ARC-Seal: i=1; a=rsa-sha256; t=1796925837; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=jwJzja276dQZznqdvjXBObqil4910mUAFFuKNKtU5I8Ff7uNX19KQC2Cq0xhdJAwfJE6Bf+4b4OY+9u/Bw7XziAvvVorTLpevrCb+SaqV3Xu3Uxv6eWpoWjMTpgRLDBVqiUHKxhOxBBMNWAFBHkat8vaKyErdKJfidQ0gYt3L/k=
+	b=MLgLoRCKuTM9esASy/mdkIqC6kC+BiKXtANiGgIqbdteOwsgdsff8loYZaPQPs5MUqptSMjPCADyY8l/tBVazKR6aMRmE1+urWHS2QqdoYEDuVAt3x0XLShc+Tkhg/gXOSnoSTcH8aBU1drDWmf6xRhj2uV8IpqjcaPeZeCIfYA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796925832; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=2cT/n8KnJhZ6wnULYgtRyocKdgUk5Db+sVud/iih5ag=; 
-	b=l7BbK0cKS1gu8vytVJGcIKVfcJJStVU2/GKwO9FS1pi7cuuKUR6F6ECx5k/fsOajnJLUDP30XmQs5HL4fDJYDzbSmf++DfXKR0djy/nR0CnmlFo1WUh+d94rNpgKGr+ugdoMxnhq7tlLyUGfkIb4NQl3dftXk9736s/SHeuoDb0=
+	t=1796925837; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=O/gXAoYc1Mr+Y3iDwLxFSbyn0/MEIKuppzpiJBzHjPE=; 
+	b=MVSDQugHIev4bXWT4cvxlqduxUO1+Is5WPNNpC/TPrJhYuGMvlW09ERKSrlqcKgOzjF4pkPze5jqUXwPWutrScB1Z75VXUN2WAqzaHKE+GEh5MCoTxk5gIakMNzicHOALb716r231W58rORAR6t2jAF8B+VdvEA/BfQr6ViC0Wo=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=qkmNfCKfj4QrD7f+cd2GLv07NsqlMjNknYJnuwVpaawca3DXLv4k5JCh8TKeFdKW0vGtDt8fH3z9x8X7Ot4jlQq2jrY8PTh/hCdIT+CSOmmb3zdICDnok6VW1cmVlebz9h1KtdkFUSLf01RTRe+NRwnGq4x+OitDIxvXrpmUaJ6hnXncEHdYXXP8ZOHYp6vWpkT89TV1JN7YNnCsuuZ5b6oMPRJX6YgIcqwH6TBPCbKnQYjThZWixsfICmXNA1xEtBjwXqtGND2M+56gzJLRniLUdQQrK+ltaV3eWeV6XosdB5EEhTtf67JOrVGilzK6xSzxx4bETdckCdbZk8VC4w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=2cT/n8KnJhZ6wnULYgtRyocKdgUk5Db+sVud/iih5ag=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796925825774899.7267147090308;
-	Thu, 10 Dec 2026 10:03:45 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=lGdyCL0UcV6bYhJZmz50l1hf6WeeymU34ci6SyHzplmGFFeCtz2m/Io2GUIxyQfWapASgvIa1wz3Lgaqo1KHAhSl+0dXasT5HRhKXU18QJQDpulcTvFHs0C+JDhDFchazhPwjcwfHtXq3rlb9wi91cXjQ9i7ra86tOI44XP7rK/B6i8hsn/ewVrv5tRu36+YuOjrlDiJQqR1kJ+rnWnBSRBALBz38Nhotc6Vnbx/SK1AYzRVyfrlgrXLqzw7ieyskpJM2W0fHgIgL532qyB5Ezvz+DMKgy6M8XArlOCspcBh3yqojyfSsZ1/PH1+sTAw6glozh1sn7Ij3s5kAYkY6Q==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=O/gXAoYc1Mr+Y3iDwLxFSbyn0/MEIKuppzpiJBzHjPE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17969258289441015.1593916059999;
+	Thu, 10 Dec 2026 10:03:48 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Fri, 11 Dec 2026 02:01:12 +0800
-Subject: [PATCH v8 02/15] Input: ff-core - Do not overwrite existing event
- and flush handlers
+Date: Fri, 11 Dec 2026 02:01:13 +0800
+Subject: [PATCH v8 03/15] HID: haptic: Get rid of input_ff_destroy() in
+ error paths
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-hid-haptic-kmod-v8-2-5cdd4ade6c42@rong.moe>
+Message-Id: <20261211-hid-haptic-kmod-v8-3-5cdd4ade6c42@rong.moe>
 References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
 In-Reply-To: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
@@ -74,103 +74,109 @@ Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org,
 X-Mailer: b4 0.17-dev-ce4c1
 X-ZohoMailClient: External
 
-Currently, input_ff_create() unconditionally installs its default event
-and flush handlers, clobbering the ones that the driver has set up
-beforehand.
+It's painful to have error paths after calling input_ff_create(),
+because input_ff_destroy() frees too much things but does not restore
+some other things. For example, every error path calling
+input_ff_destroy() frees ff->private, while the others don't. This
+divergence has caused quite a lot of trouble.
 
-This matters for HID input devices, as hidinput_input_event() both
-forwards EV_FF to input_ff_event() and translates EV_LED into output
-reports, so replacing it with input_ff_event() silently drops EV_LED
-events as well as the LED state replay done by input_dev_toggle().
+Additionally, the driver's get_device() bail-out path calls module_put()
+right before hid_haptic_destroy() calling it again, causing refcount
+underflow.
 
-Install the default handlers only when the device does not provide its
-own, matching how the input core fills in the default getkeycode and
-setkeycode handlers. This also restores EV_LED handling for every HID
-force-feedback device, since their hidinput_input_event() handler is now
-left in place.
+Since the HID device is now guaranteed to have a longer lifetime than
+the FF device, get_device()/put_device() is no longer unnecessary. The
+FF device is also destroyed while the HID module is still pinned, so
+try_module_get()/module_put() is needless, too.
 
-uinput is the only in-tree user that explicitly restores its own
-handlers, so move them before the call instead of overwriting them
-afterwards.
+Remove the said calls, so that there is no error path after
+input_ff_create(), eliminating the call to input_ff_destroy(). In this
+manner, we don't need to restore dev->flush and dev->event either.
 
-Fixes: 509ca1a938360 ("Input: implement new force feedback interface")
+Fixes: 344ff3584957 ("HID: haptic: initialize haptic device")
 Cc: stable@vger.kernel.org
+Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://msgid.link/f44447354f28c295e79a025bbcab7a4e@gmail.com
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
 Changes in v8:
-- New patch in the series to address Sashiko's concern
-  - https://sashiko.dev/#/patchset/20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe?part=10
----
- drivers/input/ff-core.c     | 10 +++++++---
- drivers/input/misc/uinput.c | 17 +++++++++--------
- 2 files changed, 16 insertions(+), 11 deletions(-)
+- Rephrase commit message (thanks Sashiko)
 
-diff --git a/drivers/input/ff-core.c b/drivers/input/ff-core.c
-index 133b4622dc49..52a1986316e5 100644
---- a/drivers/input/ff-core.c
-+++ b/drivers/input/ff-core.c
-@@ -283,7 +283,9 @@ EXPORT_SYMBOL_GPL(input_ff_event);
-  * @max_effects: maximum number of effects supported by the device
-  *
-  * This function allocates all necessary memory for a force feedback
-- * portion of an input device and installs all default handlers.
-+ * portion of an input device and installs the default event and flush
-+ * handlers if the device did not provide its own, otherwise the
-+ * device's own handlers must call the corresponding ff ones.
-  * @dev->ffbit should be already set up before calling this function.
-  * Once ff device is created you need to setup its upload, erase,
-  * playback and other handlers before registering input device
-@@ -314,8 +316,10 @@ int input_ff_create(struct input_dev *dev, unsigned int max_effects)
- 	ff->max_effects = max_effects;
- 	mutex_init(&ff->mutex);
+Changes in v4:
+- Drop get_device()/put_device() and try_module_get()/module_put()
+  completely, as they are needless now (thanks Dmitry Torokhov)
+---
+ drivers/hid/hid-haptic.c | 25 -------------------------
+ 1 file changed, 25 deletions(-)
+
+diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+index 9e50276c2dc5..c20c14bdb3e8 100644
+--- a/drivers/hid/hid-haptic.c
++++ b/drivers/hid/hid-haptic.c
+@@ -380,12 +380,8 @@ static int hid_haptic_erase(struct input_dev *dev, int effect_id)
+ static void hid_haptic_destroy(struct ff_device *ff)
+ {
+ 	struct hid_haptic_device *haptic = ff->private;
+-	struct hid_device *hdev = haptic->hdev;
+ 	int r;
  
--	dev->flush = input_ff_flush;
--	dev->event = input_ff_event;
-+	if (!dev->flush)
-+		dev->flush = input_ff_flush;
-+	if (!dev->event)
-+		dev->event = input_ff_event;
- 	__set_bit(EV_FF, dev->evbit);
- 
- 	/* Copy "true" bits into ff device bitmap */
-diff --git a/drivers/input/misc/uinput.c b/drivers/input/misc/uinput.c
-index d32fa4b508fc..42e6e0752473 100644
---- a/drivers/input/misc/uinput.c
-+++ b/drivers/input/misc/uinput.c
-@@ -358,7 +358,16 @@ static int uinput_create_device(struct uinput_device *udev)
- 		goto fail1;
- 	}
- 
-+	dev->event = uinput_dev_event;
-+
- 	if (udev->ff_effects_max) {
-+		/*
-+		 * The standard input_ff_flush() implementation does
-+		 * not quite work for uinput as we can't reasonably
-+		 * handle FF requests during device teardown.
-+		 */
-+		dev->flush = uinput_dev_flush;
-+
- 		error = input_ff_create(dev, udev->ff_effects_max);
- 		if (error)
- 			goto fail1;
-@@ -368,16 +377,8 @@ static int uinput_create_device(struct uinput_device *udev)
- 		dev->ff->playback = uinput_dev_playback;
- 		dev->ff->set_gain = uinput_dev_set_gain;
- 		dev->ff->set_autocenter = uinput_dev_set_autocenter;
--		/*
--		 * The standard input_ff_flush() implementation does
--		 * not quite work for uinput as we can't reasonably
--		 * handle FF requests during device teardown.
--		 */
--		dev->flush = uinput_dev_flush;
- 	}
- 
--	dev->event = uinput_dev_event;
+-	if (hdev)
+-		put_device(&hdev->dev);
 -
- 	input_set_drvdata(udev->dev, udev);
+ 	kfree(haptic->stop_effect.report_buf);
+ 	haptic->stop_effect.report_buf = NULL;
  
- 	error = input_register_device(udev->dev);
+@@ -404,8 +400,6 @@ static void hid_haptic_destroy(struct ff_device *ff)
+ 
+ 	kfree(haptic->hid_usage_map);
+ 	haptic->hid_usage_map = NULL;
+-
+-	module_put(THIS_MODULE);
+ }
+ 
+ int hid_haptic_init(struct hid_device *hdev,
+@@ -418,8 +412,6 @@ int hid_haptic_init(struct hid_device *hdev,
+ 		.hid_usage = HID_HP_WAVEFORMSTOP & HID_USAGE,
+ 	};
+ 	const char *prefix = "hid-haptic";
+-	int (*flush)(struct input_dev *dev, struct file *file);
+-	int (*event)(struct input_dev *dev, unsigned int type, unsigned int code, int value);
+ 
+ 	haptic->hdev = hdev;
+ 	haptic->max_waveform_id = max(2u, haptic->max_waveform_id);
+@@ -493,8 +485,6 @@ int hid_haptic_init(struct hid_device *hdev,
+ 
+ 	input_set_capability(dev, EV_FF, FF_HAPTIC);
+ 
+-	flush = dev->flush;
+-	event = dev->event;
+ 	ret = input_ff_create(dev, FF_MAX_EFFECTS);
+ 	if (ret) {
+ 		dev_err(&hdev->dev, "Failed to create ff device.\n");
+@@ -507,23 +497,8 @@ int hid_haptic_init(struct hid_device *hdev,
+ 	ff->playback = hid_haptic_playback;
+ 	ff->erase = hid_haptic_erase;
+ 	ff->destroy = hid_haptic_destroy;
+-	if (!try_module_get(THIS_MODULE)) {
+-		dev_err(&hdev->dev, "Failed to increase module count.\n");
+-		goto input_free;
+-	}
+-	if (!get_device(&hdev->dev)) {
+-		dev_err(&hdev->dev, "Failed to get hdev device.\n");
+-		module_put(THIS_MODULE);
+-		goto input_free;
+-	}
+ 	return 0;
+ 
+-input_free:
+-	input_ff_destroy(dev);
+-	/* Restore dev flush and event */
+-	dev->flush = flush;
+-	dev->event = event;
+-	return ret;
+ stop_buffer_free:
+ 	kfree(haptic->stop_effect.report_buf);
+ 	haptic->stop_effect.report_buf = NULL;
 
 -- 
 2.55.0

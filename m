@@ -1,66 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916554;
-	b=nf6LsdB4eDkzuztX8wHzOI314slGef8MIP3n60YhkQWjbbkibZb2tYFBiLaqR9Bk0pRl
-	 wYMZR78cA3awqXBuiPzvD74jskXhGpPvyv92QijHCe5uBNv5KuImbCciKAAOyM5bObBIG
-	 VRussNrQAb4cPk0Xi0NbeeM/kKxYO4vn1TqtUbZ13/VJsr73KlWiLX9gRgVesMrO/V8fw
-	 /mB3LATbUCR2EcUS1/wnTnmsFc/xy0GOksTreqFLnamW/N9sUgUmyOhLQmXsbEEmhPLx/
-	 Drp+nSLspwvVMSOpYPyejvyOLQHV1NXRFKG+PENAe2WKkgNpUkDYpXl7smcZEuPiASg==
+	t=1796916561;
+	b=2wB90fDjlxA6yedRbNHYUQcvMskhuzQRIJN2kzI2ZFjunxOrR3pZqZExMH4SsxIibUZB
+	 a4QPJ5QqB8u+QzIh/a8PQOo0VzSph+1t2Im2HkWW7j56uvP3ZoIcqHK9Q6RN/x1+mOn1t
+	 H4FLXell3E0iI7V7AyMFrqvfRC+D4/AHJ2ErChnBcAhdRJ5ZaTjEq7+oapp6NNUQz36Kh
+	 mlBa2iqPr8w20B5lffVnxREush87SgNHzItPpeYQLxUsXPBbw9VlobJ0/ep+Tc26Lz7NE
+	 zYnVCoSEA7Oy9se0i6fM0tQQAwiQGD8h0/la9e04y85/c2jd0DWf2+gY2SsBTcpxGnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PWYS4uRINawudnuiKkYB0wXxdPwGLB923x+cl/tAg0E=;
-	b=i5F1maaDgMREoT5sYQFHyBUPPsRIHoFRNWBVhpNzc7IalgVVmWj8/fKinzdPYYUTG6bl
-	 Ph1svK5ya98XhObZRoNbdyFJro3dt3hlbU8KaFpay//GOjsC9G1YrH7vEvdf/I8uXo3iG
-	 Y6M/NgJtv2AFaKx3Yr3XIfKk8G+LwmVACxr6G2W2f2rlZlbHk9tl4mCWHJhDzaYK4g1Fs
-	 Pajbp/QupIKUg0aK5FKiIOk9AUWeiMrX4PkWpPefJkXBZ28l+EvOicl365MTul8yIr0zL
-	 +ToZz1n65MOhGZuc0XC+tD84UAVB6dHVITy2SJoAhzvo1LJy7QSzcMXIkigQQdyb0hw==
+	bh=iEEzz+w9LbO1KbIpm8uQR0YA3jWbOUqmgYObnkLq3FU=;
+	b=SXkXdOO4EbbkBBsKSyODW3qPHfhZAI4i1LuQIF3CKvGLKVU5TFmyXSP8maY+Ru6na7ID
+	 RgbEwBLZomsMGtk+Udy14/U4kKyhDVKVWPPjzXEW3GjbbTi2oWgD/Zuins2qxaInTDE8Q
+	 DmyYCMQZIjlzp5U50/NYo0D8Dn/l0BBXI7+jFg7VdRGhZtu+ZrUXaiztRtr68nPEUFZ8V
+	 SlZeaS0rzYEv+unYgJNlWFdgsqf2+st8wfRzkr/l3QI32Qj26PpRTOSvABH3T14y0MQuq
+	 THZdLk4bgWTZ04X663kpUwqJKtpNcn/dz9ztYKkSSXbyrf49ej/5m/zcEwGZy1y9FhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVHZdPPw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxYQIvO7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A803606A31D;
-	Thu, 10 Dec 2026 15:29:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D674606A31A;
+	Thu, 10 Dec 2026 15:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVHZdPPw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CEB71F00936;
-	Thu, 10 Dec 2026 15:29:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxYQIvO7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1DF71F0092B;
+	Thu, 10 Dec 2026 15:29:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916554;
-	bh=PWYS4uRINawudnuiKkYB0wXxdPwGLB923x+cl/tAg0E=;
+	s=k20260515; t=1796916561;
+	bh=iEEzz+w9LbO1KbIpm8uQR0YA3jWbOUqmgYObnkLq3FU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OVHZdPPwLHPL4hAlKgmtj1lifon33J1i1ZWQn9Hq3FG324Tf+Hn9hWXRwRAIm7ii2
-	 P052ZliOZeFkdTyvWwGhEEMvdnjmkGjDqC9STrBdaBruNeWNGHeUufm9n3Kbb7OCw0
-	 EPQgt4zFqAGOOB9df4vVxpvyQG39QL0/4EYnlsUiFqmwnpZpZM2eucEA9md7kzUWIU
-	 y1UodjU5mLc67RPzyUzyL/hViQSAwqTfwHl2616AsSpfdxfOV0o2agNEfXXLTTB2cP
-	 lXI+8AGy844Pd2DeNAyLbFP0r3Y2uai7ydePeqZFzH4jhieROkGlflGxThf1Pvi3mA
-	 1ReoXNHGT/tVg==
+	b=UxYQIvO7m21iYed5dZGs6vCUYPd22RbTD+oKSXZVyvtcmFCxk3JT+/9b9utVq9Q7I
+	 /A7LI8k2K5hx/vQQYHsZaGZDimppFl+L57FZEFAejCgtpdDk8OQw2bW7ARSxTajZBb
+	 UFduoxhQfXUqLiu5G33FtRZI63fm2DV9+H3B1B4/8C1Pd/UEXt5PSKWgexoHmIX38h
+	 0f0vDTTWHp4qwT2sIb8DQzzUQyTp2lFpHYzhDxx2+nv8C7TlDbWvard97ky6RhMm1y
+	 U9p8+yK36VENA5hTsDb9+0XiQTvW6nmOYeF9RFEMCXn56wcSk0rViZMMqUAHUWRfFl
+	 5s/Czxk62WZCw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Elliot Tester <elliotctester@gmail.com>,
-	Marko Friedemann <mfr@bmx-chemnitz.de>,
-	Oliver Schwartz <Oliver.Schwartz@gmx.de>,
-	Steven Toth <steve@toth.demon.co.uk>,
-	Franz Lehner <franz@caos.at>,
-	Ivan Hawkes <blackhawk@ivanhawkes.com>,
-	Dominic Cerquetti <binary1230@yahoo.com>,
-	Adam Buchbinder <adam.buchbinder@gmail.com>,
-	Jan Kratochvil <honza@jikos.cz>,
-	Christoph Fritz <chf.fritz@googlemail.com>,
-	"Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Pavel Rojtberg <rojtberg@gmail.com>,
+	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
 	linux-input@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/5] Input: xpad - flush presence work on xpad360w_start_input() failure
-Date: Thu, 10 Dec 2026 15:28:29 +0000
-Message-ID: <20261210152859.2691009-2-lee@kernel.org>
+Subject: [PATCH v2 2/5] Input: aw86927 - use devm_work_autocancel() for haptics play work
+Date: Thu, 10 Dec 2026 15:28:30 +0000
+Message-ID: <20261210152859.2691009-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
 References: <20261210152859.2691009-1-lee@kernel.org>
@@ -75,55 +63,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xpad360w_start_input() submits xpad->irq_in before sending the presence
-inquiry.  If an incoming packet updates xpad->pad_present and schedules
-xpad->work before xpad_inquiry_pad_presence() fails, the error path
-kills the URB without waiting for xpad->work, allowing
-xpad_presence_work() to run after xpad_probe() frees xpad or leaving
-any input device registered by the worker torn down improperly.
+aw86927_probe() initialises haptics->play_work with INIT_WORK() and
+relies solely on aw86927_close() to cancel it.  When the input device is
+inhibited at unbind time, input_unregister_device() skips
+aw86927_close() while evdev flush can still schedule play_work, allowing
+aw86927_haptics_play_work() to run after devres frees haptics.
 
-Flush xpad->work synchronously after killing xpad->irq_in on error so
-xpad->pad_present stays synchronised with xpad->input_created during
-xpad_resume() failures (matching xpad360w_stop_input()), and run
-xpad_deinit_input() and xpad_stop_output() on probe failure in case
-xpad_presence_work() created the input device.
+Use devm_work_autocancel() before registering the input device so devres
+cancels play_work after input_unregister_device() and before freeing
+driver resources.
 
-Fixes: 09c8b00ae3e1 ("Input: xpad - handle "present" and "gone" correctly")
-Closes: https://sashiko.dev/#/bug/linux-0c0def42-a340-45bb-860d-c99ba757f43b
+Fixes: 52e06d564ce6 ("Input: aw86927 - add driver for Awinic AW86927")
+Closes: https://sashiko.dev/#/bug/linux-819bee30-4290-430a-b9a3-7dbb99d73505
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-
-v1 => v2:
- - Use flush_work() instead of cancel_work_sync() on xpad360w_start_input() failure
- drivers/input/joystick/xpad.c | 6 +++++-
+ drivers/input/misc/aw86927.c | 6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 86f4e756a7fc..4c17486d07dc 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -1880,6 +1880,7 @@ static int xpad360w_start_input(struct usb_xpad *xpad)
- 	error = xpad_inquiry_pad_presence(xpad);
- 	if (error) {
- 		usb_kill_urb(xpad->irq_in);
-+		flush_work(&xpad->work);
- 		return error;
- 	}
+diff --git a/drivers/input/misc/aw86927.c b/drivers/input/misc/aw86927.c
+index e1b811e183ea..332f9757426b 100644
+--- a/drivers/input/misc/aw86927.c
++++ b/drivers/input/misc/aw86927.c
+@@ -10,6 +10,7 @@
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/delay.h>
++#include <linux/devm-helpers.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+@@ -827,7 +828,10 @@ static int aw86927_probe(struct i2c_client *client)
+ 	if (err)
+ 		return dev_err_probe(haptics->dev, err, "Failed to request threaded irq\n");
  
-@@ -2210,8 +2211,11 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
- 		 * we're waiting for.
- 		 */
- 		error = xpad360w_start_input(xpad);
--		if (error)
-+		if (error) {
-+			xpad_deinit_input(xpad);
-+			xpad_stop_output(xpad);
- 			goto err_deinit_output;
-+		}
- 		/*
- 		 * Wireless controllers require RESET_RESUME to work properly
- 		 * after suspend. Ideally this quirk should be in usb core
+-	INIT_WORK(&haptics->play_work, aw86927_haptics_play_work);
++	err = devm_work_autocancel(haptics->dev, &haptics->play_work,
++				   aw86927_haptics_play_work);
++	if (err)
++		return err;
+ 
+ 	haptics->input_dev->name = "aw86927-haptics";
+ 	haptics->input_dev->close = aw86927_close;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

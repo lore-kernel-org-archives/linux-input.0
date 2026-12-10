@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.50.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.165.56.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928575;
-	b=x+Dd62Z2R05HsILyKJ37cRLBFA5WPIj5e+joqNL6vRezFw+09G+xfTtR3oAWqdQ+kIIr
-	 6r5SGlUhaZBC/pHT99VKWeIeQ6tcwnf+PvGLo65nBtxugyu1R3DqN0m2NSiRVOQjrPAGw
-	 oOTSeFNgdFppj/65kZ0Rqcn9HBHtartbArB7eHF7FiJkHBXEWU8ju1I77LbAUUPKsjSps
-	 vCkEc17Hy2uhSH/mtZZHLhyEWRWeJPhxaGFIf4ov+yMVXtvXiSUJrANnVlUWdlF0lj3Mt
-	 OL+au6jJdlxVCn12nn9CuBkXvzBTPuKZIgdTBxbNNlgB7noPDoWP3b0tMHmhwLMUioA==
+	t=1796928577;
+	b=SNfVnD4lxnaVJtFi0PC9G0aI0PtoAaZPoavfIazGEDWYYPj8LnWHsAB9xymYbM527sTV
+	 QebEZi+rMDuojohWgq3A32xURpeEbOUntae/ekm4HLjtkTbvDri0IUpCWttvpN4p0S0Z/
+	 wUG20RYHPvBWTR7j2MDQ5WtyT8cEDWpyE1yDW6hN/Wokw0gg32GhHdurHMrLEAsiRxYm5
+	 vEb3B98L08opdUL2Bl1Zxss8gc2TNPzcDpYBKo/M995/OUh1SU7Rfn8Xk2znWWwEhVrvw
+	 OE/EZ2XkVKJZ+F7rRoPk0xsww5DrZzQqNOJt7jxkKGQhNIfiWERTKEFkgklWROZaJkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928577;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
 	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=gpmua39UAl4kHYZrRtKFFjK4wYMEE5M6hBGxe9/Dd8E=;
-	b=Acbm792cI1QJ8J0wEZnDJqLJwjMjpygHUds9TDUzWfWJdo5Up/FwGj4F9KjnYyNbf23c
-	 Ws7xMT2+atIN5kdv/UJu9Z86qnlbBU0904E8eRNpDV29h4MHhgUn6/m2HmIVZ5hfnD3pT
-	 eRRGzF0WrbAn5aIz0ga4Vbql66q64uPjtQZojWXxr3nLJWB9f+XVw7rZnBPHbA7tYU+JC
-	 KjU4dkhnYXrTKDYPIXc/iX3zVQyy2L7d9cKPDnUDIFPTZEwA7ERukaHB/o35pKwYoYYQu
-	 Fyy1kh68UamA1zcKdrkpSTdpsVQ/ClpRU064kUWpfvoxG9WPxAXKkL+li8YzJ4RJ2FA==
+	bh=Ta6mJXcARdfHApaF8AMyXmlZd4w/9/yB1XZTgEvrvSo=;
+	b=KE45A149EmsE7TSQL9rM+DMJKXZU7r0Hxiowf7OM8f3RL8Xv92cVUzgcDMIRHIjpz/mA
+	 5SZZPNW64ZNwIs+7/41v42WmK2UPualqejhyWtNPZb6zjdJmG+0XcNDnV197qdl5MLXYG
+	 qqGQxC2Ma5ZE+55nD0BS0WDCswxiQRDaqVAOMuY/e0OuhjWhkEYz8R826xja/TRelcbak
+	 5ojQcrDTZ0/GYuAoCIucejgNZt/MmkcHUIJ9SAuqK8F9ou2Z0pldmDAXMQkE9iqFPcDF0
+	 a/ci7ufCNnIRFa5E1T8+xphzZiIqBYrSqRvEiBUVVj7hEfxw8I+c9EIiFh/QhDPv0mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axos-project.com;
 	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=46.105.50.32
-Received: from 7.mo576.mail-out.ovh.net (7.mo576.mail-out.ovh.net [46.105.50.32])
+	arc=none smtp.remote-ip=188.165.56.163
+Received: from 18.mo581.mail-out.ovh.net (18.mo581.mail-out.ovh.net [188.165.56.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 400CD606A339
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 400CD606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A68606A681
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:49:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A68606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director4.ghost.mail-out.ovh.net (unknown [10.110.58.15])
-	by mo576.mail-out.ovh.net (Postfix) with ESMTP id 4jlhZh1Y5Yz5vtJ
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:49:32 +0000 (UTC)
+Received: from director4.ghost.mail-out.ovh.net (unknown [10.109.254.190])
+	by mo581.mail-out.ovh.net (Postfix) with ESMTP id 4jlhZd0yMGz61DF
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:49:29 +0000 (UTC)
 Received: from ghost-submission-7ccd8bbbb6-6sgp6 (unknown [10.111.174.226])
-	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id A87A2C24E2;
-	Thu, 10 Dec 2026 18:49:31 +0000 (UTC)
+	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 8BE6FC237A;
+	Thu, 10 Dec 2026 18:49:28 +0000 (UTC)
 Received: from axos-project.com ([37.59.142.110])
 	by ghost-submission-7ccd8bbbb6-6sgp6 with ESMTPSA
-	id jY4vFjj0Gmv4QS8A3IVX6Q:T5
-	(envelope-from <ardox@axos-project.com>); Thu, 10 Dec 2026 18:49:31 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-110S004a225b350-ce7a-421f-b19e-68de6b60fd75,
+	id jY4vFjj0Gmv4QS8A3IVX6Q
+	(envelope-from <ardox@axos-project.com>); Thu, 10 Dec 2026 18:49:28 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-110S004e0121900-06d9-47ed-a6bd-e5eaf1c5bdea,
                     6D0831E5C9A758DA2E89FBCDFB80E6B5C633EC0C) smtp.auth=ardox@axos-project.com
 X-OVh-ClientIp:88.188.1.141
 From: Adrian Arjoca <ardox@axos-project.com>
@@ -53,12 +53,10 @@ Cc: linux-input@vger.kernel.org,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Adrian Arjoca <ardox@axos-project.com>
-Subject: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default low presence threshold
-Date: Thu, 10 Dec 2026 19:49:10 +0100
-Message-ID: <20261210184910.14167-5-ardox@axos-project.com>
+Subject: [PATCH v2 0/4] HID/IIO: Support Shinetech ASUS HPD sensor and harden hid-sensor-prox
+Date: Thu, 10 Dec 2026 19:49:06 +0100
+Message-ID: <20261210184910.14167-1-ardox@axos-project.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210184910.14167-1-ardox@axos-project.com>
-References: <20261210184910.14167-1-ardox@axos-project.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,327 +67,62 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 17598941444425050858
+x-ovh-tracer-id: 17598097020010687210
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEA43nfNda4u0SmnQNA/1Fmv4G6/3bRwBWbN2nUTvRT+wLcT2O273zp9E9Ug+1RWaHL/24tC4criSB08dZYUQbHkv4n62Vl4azsgJ6kthj5QXbk6r0PebfPnpe6ee/+/TrSF0y6UK33Qd3a9g7UBULLrrSwo1SQh57aDQQ/c9mpCmcbVhUyh+mFzPMXtPk5pwFCxsI4IfpNgbVVjDTEqP+IZ3PJx3oL5Gm8EAEEJg+XBzckvQ5/7aFL6DdaAeYhFf+5r4KKx6jZkmrX/O36nJXifhj4xoH3v6cS1lsCNQ36E9aaQGk9iRW7l/8a3yNe2SGqzm6/H3BHjuOEMdl0cN6Zn6lWKotQwezd+Xdu4UI6xnPv0QYBTfzZFzU4GEBNjwW+rEZVxPxlRoRHZIZTseUZIYP0GOZt2k+NiL1f/5o+xTf7PboZaG2sVdIG0ylGAqVCOg2oTpbsek7PHdQz7A7Bfxa0DqBAutH3JLCIcYClrwgI5d8pLA761CvdBkUUZRglRyaRRXjywC5Wmvqe5TYeI9KTR2TOk49lbbHHFJih/4AECWI0MyJL31PSL9SxOv/Z5gwt8YcBxpPbo7IiYhPXvpdvMVl91XFxX3ZRU14oznj7XsSe39cnYe8Xqj72O/MPrXk6ttd5/BsXZECjYcORPLLHwmtpCw7p5yTQJFEI1Q
-DKIM-Signature: a=rsa-sha256; bh=gpmua39UAl4kHYZrRtKFFjK4wYMEE5M6hBGxe9/Dd8E=;
+X-VR-SPAMCAUSE: dmFkZTFD+JRPZI9yPqfRHmLJAotpYMMvyElEK+cOnNK3mwXb0lMfS/n/h+9QXTmu7i4ApvpK3ydKIrb6aCnM6QSNLPPUUkXk2s3rCTtTIEKuAk1gNiS+FgGtyGjVJiIi+ugeB6K/vintPfsTs2He0rtFAxOkmxbJukf5F0DfoJXyf14yIP1bfIE42w9Am3br6TU4PX2Ea+Ypn+JAk18Tg+n0LpUFgklMFOIfCXiJTwly8lVbgz9eE1NZBNVeLAOZh69rvTBgKgR54OTzeDJQKhtd3Hsu6Xv9Yl+Gxn5tLaoXXpQzIjEksnYZ7p2shhKeRHhR9uYD5BdRm8jBVX5WX6MFmcKvc9ZSAt3sdsYWdvEd+LC+0eZHzLEastI3gCnMSTD2MME9n0/EG6Jv0QJuBQSFD8iJkr8KOg4KLUUSNHjsaz2UltYi6j87QXGz+LZlGwsQ0We51pXacGsmbMd7OC6o6NqqlIhTOHr2Dr6SWQIDoGRHQSgtGSwm7HluwaEXwJ5YR4z4vvfrtyaUPiGP4m9bwHAHap/7U0ki4tacNkH8ifBzc5VjzKYNkpYu5a3usPdu0NS9/aEFCS1BwMgrWnORPMiQDWK9VugyEfgwud2cSKHbsnurVCo/zasfl6/4vzKdxPZMMwD0IcX7Bpd7MKOEvl1RST6LUdNNDhV1HfPq556TEw
+DKIM-Signature: a=rsa-sha256; bh=Ta6mJXcARdfHApaF8AMyXmlZd4w/9/yB1XZTgEvrvSo=;
  c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1796928572; v=1;
- b=LeZlNeNeTWcxFBIOIgj+IDo8NbsSwJID0YZ1LSIMiX1oC9dNNQ32cJ4ZRmKgRxN9BwxQrSJF
- oMyWmVIet8BrHeJrCfEKqLwPis3qC7bhQvnHJ4Am4eZe6nUpB8+rq1ND7wV4lPxau5pKub+7gXC
- 7sLVQJaK6G6BLPkKcpYyjPyWNUYdIeh6rSD0fdYlZ59dKG/im5rifnXiuy4G7SJG/DAWUmWB6Ao
- zOB7IH1lANvJKJinuzkMTOa53Q6SBUx2qPdOM0xV9HiKQWrdQ4Mnjz5GUba+LMROZCPO0p6TII9
- p+E5Af3W1XI7J1HcJoeaX67reMrEkeTg7ZnXAc+yFMSCg==
+ t=1796928569; v=1;
+ b=BLTDMaPGhSg4650cbGH8w8BsuM3URMqbTixk4amTBxxnZusGjSMt8Y86edO/ZyCUPPYa3lJy
+ YU0fAJH5/RjJ+dgvGFuS3RC+HUk0FRf0J4Zf9yLWCtY9JEtSftOpLBr5zcoaJzvvEfdu1K6WOaS
+ z8hlE2V7jvZdSXyuHsO3wDgtLZS9UqjIo6aFM+SaIz4kvufCSW6VvpXfAMT8ga50qEHw5EQunDO
+ kUO2xP5P9s4vFZrQ4eZkcYRDdQpcQgd7SzejV9alXjW8LM1j4NdiPV1VGBBKEq/165RZCs5G7+w
+ p3VQjJzBUSSV82od7RzDDKAaXAgHPpBYSDsOkZe4euCkw==
 
-On some HID Human Presence Detection (HPD) sensors (such as the
-Shinetech ASUS HPD sensor), the low presence distance threshold
-feature defaults to 0 on cold boot and after system resume, preventing
-presence state transitions from firing.
+This series enables out-of-the-box Human Presence Detection (HPD) on
+laptops equipped with the Shinetech ASUS FHD webcam sensor hub
+(3277:0059), such as the ASUS Zenbook S 16 (UM5606GA), and fixes several
+general issues in hid-sensor-hub and hid-sensor-prox uncovered during
+bring-up:
 
-Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-resume; if unset or out of range, initialize it to a sensible default
-(1200 mm, clamped to the device's reported min/max feature bounds and
-converted to the attribute's HID linear unit exponent).
+1. Filter HID NullState out-of-range sentinels and fall back to Ordinal 1
+   fields when top-level fields report zero/invalid values.
+2. Patch the 0-based enum logical bounds in the Shinetech 3277:0059 report
+   descriptor to match its 1-based firmware values.
+3. Validate logical bounds, signedness, and alignment in hid-sensor-prox.
+4. Initialize a default low presence threshold (1200 mm) on probe and
+   system resume when firmware leaves it at 0.
 
-Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
----
- drivers/iio/light/hid-sensor-prox.c | 224 +++++++++++++++++++++++++++-
- 1 file changed, 222 insertions(+), 2 deletions(-)
+Tested on an ASUS Zenbook S 16 (UM5606GA) by verifying presence state and
+distance readings via /sys/bus/iio/devices/iio:device* across cold boots
+and s2idle suspend/resume cycles.
 
-diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-sensor-prox.c
-index 5b7af46f5..6f237784b 100644
---- a/drivers/iio/light/hid-sensor-prox.c
-+++ b/drivers/iio/light/hid-sensor-prox.c
-@@ -4,9 +4,14 @@
-  * Copyright (c) 2014, Intel Corporation.
-  */
- #include <linux/bitops.h>
-+#include <linux/cleanup.h>
- #include <linux/device.h>
--#include <linux/platform_device.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
- #include <linux/slab.h>
- #include <linux/hid-sensor-hub.h>
- #include <linux/unaligned.h>
-@@ -14,6 +19,14 @@
- #include <linux/iio/buffer.h>
- #include "../common/hid-sensors/hid-sensor-trigger.h"
- 
-+#define HID_USAGE_SENSOR_DATA_MOD_MAXIMUM		0x2000
-+#define HID_USAGE_SENSOR_DATA_MOD_MINIMUM		0x3000
-+#define HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW		0x7000
-+
-+#define PROX_DEFAULT_PRESENCE_THRESHOLD_MM		1200
-+#define PROX_MIN_PRESENCE_THRESHOLD_MM			50
-+#define PROX_MAX_PRESENCE_THRESHOLD_MM			6000
-+
- static const u32 prox_usage_ids[] = {
- 	HID_USAGE_SENSOR_HUMAN_PRESENCE,
- 	HID_USAGE_SENSOR_HUMAN_PROXIMITY,
-@@ -40,6 +53,9 @@ struct prox_state {
- 	int scale_precision[MAX_CHANNELS];
- 	unsigned long scan_mask[2]; /* One entry plus one terminator. */
- 	int num_channels;
-+	struct mutex threshold_lock; /* Protects threshold_configured */
-+	struct hid_sensor_hub_attribute_info threshold_low;
-+	bool threshold_configured;
- };
- 
- static const u32 prox_sensitivity_addresses[] = {
-@@ -80,6 +96,134 @@ static bool prox_value_in_range(const struct hid_sensor_hub_attribute_info *attr
- 	       (u32)raw_val <= (u32)attr->logical_maximum;
- }
- 
-+/*
-+ * Convert a distance in millimeters to the raw unit of a HID threshold
-+ * attribute. Per HID Sensor Usages (and hid-sensor-attributes.c), when
-+ * Unit is unspecified (0) the base unit for proximity distance is meters;
-+ * if an explicit HID SI Linear length unit is given (0x11), the base unit
-+ * is centimeters (10^-2 m). Fall back to raw millimeters if the resulting
-+ * exponent is outside standard sub-meter resolutions (0.1 mm .. 100 mm).
-+ */
-+static s32 prox_mm_to_threshold_raw(const struct hid_sensor_hub_attribute_info *attr,
-+				    s32 mm)
-+{
-+	int meter_exp;
-+
-+	if (attr->units == HID_USAGE_SENSOR_UNITS_NOT_SPECIFIED)
-+		meter_exp = hid_sensor_convert_exponent(attr->unit_expo);
-+	else if (attr->units == HID_USAGE_SENSOR_UNITS_CENTIMETER)
-+		meter_exp = hid_sensor_convert_exponent(attr->unit_expo) - 2;
-+	else
-+		return mm;
-+
-+	switch (meter_exp) {
-+	case -4: /* 0.1 mm */
-+		return mm * 10;
-+	case -3: /* 1 mm */
-+		return mm;
-+	case -2: /* 10 mm */
-+		return max(1, DIV_ROUND_CLOSEST(mm, 10));
-+	case -1: /* 100 mm */
-+		return max(1, DIV_ROUND_CLOSEST(mm, 100));
-+	default:
-+		return mm;
-+	}
-+}
-+
-+static void prox_ensure_presence_threshold(struct prox_state *st,
-+					   bool in_active_power)
-+{
-+	struct hid_sensor_hub_device *hsdev = st->common_attributes.hsdev;
-+	struct hid_sensor_hub_attribute_info min_info, max_info;
-+	u32 min_attr = HID_USAGE_SENSOR_HUMAN_PRESENCE |
-+		       HID_USAGE_SENSOR_DATA_MOD_MINIMUM;
-+	u32 max_attr = HID_USAGE_SENSOR_HUMAN_PRESENCE |
-+		       HID_USAGE_SENSOR_DATA_MOD_MAXIMUM;
-+	s32 low_bound, high_bound, default_val;
-+	s32 cur_val = 0, target_val, readback = 0;
-+	s32 min_cap = 0, max_cap = 0;
-+	int ret;
-+
-+	if (st->threshold_low.report_id < 0 || st->threshold_low.index < 0)
-+		return;
-+
-+	guard(mutex)(&st->threshold_lock);
-+
-+	if (st->threshold_configured)
-+		return;
-+
-+	ret = sensor_hub_get_feature(hsdev, st->threshold_low.report_id,
-+				     st->threshold_low.index,
-+				     sizeof(cur_val), &cur_val);
-+	if (ret < 0)
-+		return;
-+
-+	if (cur_val > 0 && prox_value_in_range(&st->threshold_low, cur_val)) {
-+		st->threshold_configured = true;
-+		return;
-+	}
-+
-+	low_bound = prox_mm_to_threshold_raw(&st->threshold_low,
-+					     PROX_MIN_PRESENCE_THRESHOLD_MM);
-+	high_bound = prox_mm_to_threshold_raw(&st->threshold_low,
-+					      PROX_MAX_PRESENCE_THRESHOLD_MM);
-+	default_val = prox_mm_to_threshold_raw(&st->threshold_low,
-+					       PROX_DEFAULT_PRESENCE_THRESHOLD_MM);
-+
-+	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-+						hsdev->usage, min_attr,
-+						&min_info) == 0 &&
-+	    min_info.units == st->threshold_low.units &&
-+	    min_info.unit_expo == st->threshold_low.unit_expo &&
-+	    sensor_hub_get_feature(hsdev, min_info.report_id, min_info.index,
-+				   sizeof(min_cap), &min_cap) >= 0 &&
-+	    min_cap > 0 && prox_value_in_range(&min_info, min_cap))
-+		low_bound = max(low_bound, min_cap);
-+
-+	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-+						hsdev->usage, max_attr,
-+						&max_info) == 0 &&
-+	    max_info.units == st->threshold_low.units &&
-+	    max_info.unit_expo == st->threshold_low.unit_expo &&
-+	    sensor_hub_get_feature(hsdev, max_info.report_id, max_info.index,
-+				   sizeof(max_cap), &max_cap) >= 0 &&
-+	    max_cap > 0 && prox_value_in_range(&max_info, max_cap))
-+		high_bound = min(high_bound, max_cap);
-+
-+	if (st->threshold_low.logical_minimum >= 0 &&
-+	    (u32)st->threshold_low.logical_maximum > 0)
-+		high_bound = (s32)min_t(u32, (u32)high_bound,
-+					(u32)st->threshold_low.logical_maximum);
-+	else if (st->threshold_low.logical_maximum > 0)
-+		high_bound = min(high_bound, st->threshold_low.logical_maximum);
-+
-+	low_bound = min(low_bound, high_bound);
-+
-+	target_val = clamp(default_val, low_bound, high_bound);
-+
-+	ret = sensor_hub_set_feature(hsdev, st->threshold_low.report_id,
-+				     st->threshold_low.index,
-+				     sizeof(target_val), &target_val);
-+	if (ret < 0) {
-+		if (in_active_power)
-+			st->threshold_configured = true;
-+		return;
-+	}
-+
-+	ret = sensor_hub_get_feature(hsdev, st->threshold_low.report_id,
-+				     st->threshold_low.index,
-+				     sizeof(readback), &readback);
-+	if (ret >= 0 && readback > 0 &&
-+	    prox_value_in_range(&st->threshold_low, readback)) {
-+		st->threshold_configured = true;
-+		dev_dbg(&st->common_attributes.pdev->dev,
-+			"Initialized HPD presence threshold low to %d\n",
-+			 readback);
-+	} else if (in_active_power) {
-+		st->threshold_configured = true;
-+	}
-+}
-+
- /* Channel read_raw handler */
- static int prox_read_raw(struct iio_dev *indio_dev,
- 			 struct iio_chan_spec const *chan,
-@@ -105,6 +249,8 @@ static int prox_read_raw(struct iio_dev *indio_dev,
- 		hsdev = prox_state->common_attributes.hsdev;
- 		min = prox_state->prox_attr[chan->scan_index].logical_minimum;
- 		hid_sensor_power_state(&prox_state->common_attributes, true);
-+		if (!prox_state->threshold_configured)
-+			prox_ensure_presence_threshold(prox_state, true);
- 		raw_val = sensor_hub_input_attr_get_raw_value(hsdev,
- 							      hsdev->usage,
- 							      address,
-@@ -303,6 +449,10 @@ static int hid_prox_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, indio_dev);
- 
- 	prox_state = iio_priv(indio_dev);
-+	ret = devm_mutex_init(&pdev->dev, &prox_state->threshold_lock);
-+	if (ret)
-+		return ret;
-+
- 	prox_state->common_attributes.hsdev = hsdev;
- 	prox_state->common_attributes.pdev = pdev;
- 
-@@ -321,6 +471,13 @@ static int hid_prox_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
-+	sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-+					    hsdev->usage,
-+					    HID_USAGE_SENSOR_HUMAN_PRESENCE |
-+						HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW,
-+					    &prox_state->threshold_low);
-+	prox_ensure_presence_threshold(prox_state, false);
-+
- 	indio_dev->num_channels = prox_state->num_channels;
- 	indio_dev->channels = prox_state->channels;
- 	indio_dev->available_scan_masks = prox_state->scan_mask;
-@@ -374,6 +531,69 @@ static void hid_prox_remove(struct platform_device *pdev)
- 	hid_sensor_remove_trigger(indio_dev, &prox_state->common_attributes);
- }
- 
-+static int __maybe_unused hid_prox_suspend(struct device *dev)
-+{
-+	if (!hid_sensor_pm_ops.suspend)
-+		return 0;
-+
-+	return hid_sensor_pm_ops.suspend(dev);
-+}
-+
-+static int __maybe_unused hid_prox_resume(struct device *dev)
-+{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct prox_state *prox_state = iio_priv(indio_dev);
-+	int ret;
-+
-+	scoped_guard(mutex, &prox_state->threshold_lock)
-+		prox_state->threshold_configured = false;
-+
-+	if (!hid_sensor_pm_ops.resume) {
-+		prox_ensure_presence_threshold(prox_state, false);
-+		return 0;
-+	}
-+
-+	ret = hid_sensor_pm_ops.resume(dev);
-+	if (ret)
-+		return ret;
-+
-+	prox_ensure_presence_threshold(prox_state, false);
-+
-+	return 0;
-+}
-+
-+static int __maybe_unused hid_prox_runtime_suspend(struct device *dev)
-+{
-+	if (!hid_sensor_pm_ops.runtime_suspend)
-+		return 0;
-+
-+	return hid_sensor_pm_ops.runtime_suspend(dev);
-+}
-+
-+static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-+{
-+	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-+	struct prox_state *prox_state = iio_priv(indio_dev);
-+	int ret;
-+
-+	if (!hid_sensor_pm_ops.runtime_resume)
-+		return 0;
-+
-+	ret = hid_sensor_pm_ops.runtime_resume(dev);
-+	if (ret)
-+		return ret;
-+
-+	prox_ensure_presence_threshold(prox_state, true);
-+
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops hid_prox_pm_ops = {
-+	SET_SYSTEM_SLEEP_PM_OPS(hid_prox_suspend, hid_prox_resume)
-+	SET_RUNTIME_PM_OPS(hid_prox_runtime_suspend,
-+			   hid_prox_runtime_resume, NULL)
-+};
-+
- static const struct platform_device_id hid_prox_ids[] = {
- 	{
- 		/* Format: HID-SENSOR-usage_id_in_hex_lowercase */
-@@ -391,7 +611,7 @@ static struct platform_driver hid_prox_platform_driver = {
- 	.id_table = hid_prox_ids,
- 	.driver = {
- 		.name	= KBUILD_MODNAME,
--		.pm	= &hid_sensor_pm_ops,
-+		.pm	= &hid_prox_pm_ops,
- 	},
- 	.probe		= hid_prox_probe,
- 	.remove		= hid_prox_remove,
+Changes in v2:
+- Drop the pending buffer locking patch (already addressed by Lee Jones's
+  "HID: sensor-hub: Serialise synchronous read teardown under data->lock").
+- Add Fixes tag to the Ordinal 1 / NullState patch and restore block
+  comment formatting in hid-sensor-hub.c.
+- Clarify in the commit message that out-of-range NullState readings are
+  reported as 0 in IIO read_raw and buffers.
+- Use guard(mutex), devm_mutex_init(), dev_dbg(), min(), early returns in
+  PM callbacks, and express sub-meter unit resolutions in mm in
+  hid-sensor-prox.c.
+- Use full legal name in From and Signed-off-by.
+
+Adrian Arjoca (4):
+  HID: hid-sensor-hub: Support Ordinal 1 fallback and filter NullState
+    values
+  HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD
+    sensor
+  iio: light: hid-sensor-prox: Validate logical bounds and handle
+    signedness
+  iio: light: hid-sensor-prox: Initialize default low presence threshold
+
+ drivers/hid/hid-sensor-hub.c        | 384 ++++++++++++++++++++++++----
+ drivers/iio/light/hid-sensor-prox.c | 287 +++++++++++++++++++--
+ 2 files changed, 601 insertions(+), 70 deletions(-)
+
 -- 
 2.56.1
 

@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925559;
-	b=eHT4OX44b8t7UCQ88N2v73rY/F8E0EeycYGOfgSByuZnajya/FNpdcB9XU9muM1LOT4u
-	 snIIb5qwZKOREyASZmGafEMpphTvNArpcuw9FpK3AKKTGSHlgsvOu6pHQPdRgCUITNAIJ
-	 uPC6Ebd3WgjmlXCsozqfTY+kWPR7Di77upCqGB7+37HK5OYzy7oVWeIyUQMrvcm6F1vla
-	 AJZQ9yPZi/0vZ5Jje9x/WQVCz1w9C2uFcHH5M5+6o6XPsxCNPyUYG7t3SAe4TXLxIpW4k
-	 0UG+M3LtIrsTs7BjwwDiW6yVCOK/G1byBmkt8FiaWFFpivxBg8i3+iBhZaOroWsYY1A==
+	t=1796925561;
+	b=iLI2IxW5BuLEAzWIJp1uZCAC+7wnlvbB3e+n4oKzgs9jewqaIR3a0qSAvio6OmoywwKc
+	 pEJ9FHUHMjLPDpHCAlsuqpmhdrS3Clcz2N3IQuuM4gRVN40OTKYXFeADgVsuKLokmo1Qw
+	 YHH11JJvDMnlU25UaLSE9zQUuLG3mWpJh9eHnZzGJqytM4IHNVW0ZqXLJHeuC0D9D10HF
+	 V58enWoRjb0a/YIaTiWhsV9SbXiI6ZlDdkw7k8JV8ymiMgP+Y2xCtVVF+KZ0/8Ka/ea/p
+	 p6Khuo1oblaDWwPqNNJaboXuQ+B2ePMBhUxyixHvgqoFCuitxm+W/Prk0dXdOV3Xu1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925561;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NzNq4bUklfax2JxrXs9+1+o7xmrmE8o34miJPaRzz5U=;
-	b=pOHop9ervd6yooJ0QgwsmgmIpdZjpL0SayQsPViR3H3CpEZXfRxpGkoi/caashdcWPSD
-	 TQTGdlQ33wzz677O0GrGgC8tGxuBkwJDqmCbBaa4BTlB7eQ42zDcdypaTJ9+JiSjqye/2
-	 JfgnYRh3CnYyGLX10ZrFdUVrDeyrXsIdPA3PrtG6i5awUME4uKWE78bWbckNGnkUNHN9R
-	 B+CxxeDYgqUyRubYLIbnsfqAHkx5bzUxUGzOar9LF+aV5Ae/byvfu2KsHAVohd62iyUdr
-	 PsfwH6MvEK2R7+popbERPj1wYkwyNcOHWtbMGDNFW/EqFHTZ2xTmS0/8JdDVdnVlphg==
+	bh=dDHRwv2sL09WKucg03mH6ubluyn3YoBvsjpSIYWBS5Y=;
+	b=zGeATRqQr+jVusXd7YlShAL0Iv9dFJKstxsilGnftfaS6zhBlly+7gWTbTN+RIxZKmdj
+	 gbEbp0q4XlnD7h14iigWlxLpvVL/C7D8ntMX423OhZ5pCGz76+gN6T3eU/+PjRM+NjJqo
+	 /84cL36q2OxidtBhQdzCvlnH+x1BGo79d85bdn5uMZ6GLO2SmpxwugG1xsiinPTFyZLOm
+	 kEOXofzqYa4L5kpcbIR20woBReOOK1rp1tAPFKS+tOZsW3w8Zo9I8tzvur8FbqiCLUD6j
+	 yLI1pkqXGlL5OJwTI8GGVO6Ci+Vvf4/KlHmZNHEE+ZUhAzxUIxVbgXoPFPHbz5E1fig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CslcKzNq;
-	arc=none smtp.remote-ip=91.218.175.77
-Received: from mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uKFjFEyd;
+	arc=none smtp.remote-ip=91.218.175.87
+Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68595606A6A4
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 17:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68595606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00D560A2603
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 17:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00D560A2603
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CslcKzNq
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uKFjFEyd
 X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pWxaBLEiuAdxdo5M82HgUmQsWO8GTrVYM6x+xdPCs14=;
+DKIM-Signature: a=rsa-sha256; bh=BiJc1sNJz90tgS/I3PwyOsjR34uwuNqnBDn+5sfNTds=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796925550; v=1; x=1797530350;
- b=CslcKzNqGJXHepDeu8VSnEIxmLcYLEbPoIeCRJKwcgSvHUk6i0H/VwD0BiQ1CODw/mPRMzh2
- OXvP87qnHad2eQxZq5WaOfsnd24KnaplSumvM1B8az69mKSHHA5ZmSQxckZQAO4M6XOXQzxccos
- 4P04m8lc/83A+Aq4Hdc4tZbE=
+ t=1796925556; v=1; x=1797530356;
+ b=uKFjFEydbFn4RFMGN1i4+DyX6qSSvzGz7IoWP1bpmy/Oi+Vtm//o5LuP8KBhxdniAzRCsDaf
+ 2fhH0s5tqjt80H2jyAsNiaLYx2GG3n9Cc47zfrP/vsd14G4I0wLJCycFcFqjJn/YcRPzkSwMgZi
+ s+RGBza/uSMqUqEJLT0WTyYU=
 X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 579a066396ed0d8a;
-	Thu, 10 Dec 2026 17:59:08 +0000
-X-Mizu-Trace-ID: 579a066396ed0d8a
+Received: by smtp.migadu.com with ESMTPS id afe63b3073d2afd1;
+	Thu, 10 Dec 2026 17:59:10 +0000
+X-Mizu-Trace-ID: afe63b3073d2afd1
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v17 04/19] HID: asus: add gamepad configuration
-Date: Thu, 10 Dec 2026 17:58:43 +0000
-Message-ID: <20261210175858.68422-5-denis.benato@linux.dev>
+Subject: [PATCH v17 06/19] HID: asus: add joysticks inner and outer range configuration
+Date: Thu, 10 Dec 2026 17:58:45 +0000
+Message-ID: <20261210175858.68422-7-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210175858.68422-1-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
@@ -85,226 +85,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the base configuration structures for the gamepad configuration,
-detect capabilities and initialize the device in a known state.
-
-The configuration interface exposes xbox_controller. Reading it
-reports whether the handheld is presenting an Xbox gamepad, and
-writing it switches that mode.
-
-hid_asus_ally_reset_resume() now waits for the gamepad MCU to report
-ready and returns that error. A reset resume can fail with -ENODEV
-where it previously always succeeded.
+ROG Ally devices supports configuring joysticks inner and outer range:
+add sysfs attributes to allow userspace modifying the sensitivity
+of those controllers.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
-Signed-off-by: Jonathan LoBue <jlobue10@gmail.com>
 ---
- drivers/hid/hid-asus.c | 332 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 330 insertions(+), 2 deletions(-)
+ drivers/hid/hid-asus.c | 266 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 265 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index dc48d5504364..08465666b49c 100644
+index 28ed44b490ea..8416d240a092 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -28,6 +28,7 @@
- #include <linux/err.h>
- #include <linux/hid.h>
- #include <linux/jiffies.h>
-+#include <linux/kstrtox.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -38,6 +39,7 @@
- #include <linux/platform_profile.h>
- #include <linux/rcupdate.h>
- #include <linux/stddef.h>
-+#include <linux/sysfs.h>
- #include <linux/leds.h>
- #include <linux/types.h>
- #include <linux/unaligned.h>
-@@ -79,6 +81,11 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+@@ -102,6 +102,12 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define ASUS_ALLY_VIBRATION_INTENSITY_MIN 0
+ #define ASUS_ALLY_VIBRATION_INTENSITY_MAX 100
  
- #define HID_ALLY_READY_MAX_TRIES 6
++#define ASUS_ALLY_OUTER_THRESHOLD_MIN 70
++#define ASUS_ALLY_OUTER_THRESHOLD_MAX 100
++
++#define ASUS_ALLY_INNER_THRESHOLD_MIN 0
++#define ASUS_ALLY_INNER_THRESHOLD_MAX 50
++
+ /* Spurious HID codes sent by QUIRK_ROG_NKEY_KEYBOARD devices */
+ #define ASUS_SPURIOUS_CODE_0XEA 0xea
+ #define ASUS_SPURIOUS_CODE_0XEC 0xec
+@@ -851,6 +857,11 @@ static struct ally_prefs {
  
-+#define ASUS_ALLY_XBOX_CONTROLLER_ENABLE 0x01
-+#define ASUS_ALLY_XBOX_CONTROLLER_DISABLE 0x00
+ 	u8 vibration_intensity_left;
+ 	u8 vibration_intensity_right;
 +
-+#define ASUS_ALLY_CAPABILITY_SUPPORTED 0x01
-+
- #define HID_INPUT_KEY_DELETE 0x4c
- #define HID_INPUT_KEY_F20 0x6f
- #define HID_INPUT_LCTRL_MODIFIER 0x01
-@@ -207,6 +214,13 @@ struct ally_intf {
- 	u8 cad_state;
- 	unsigned long cad_last_event_time;
- 	struct delayed_work resume_work;
-+	/*
-+	 * Sysfs groups hang off this interface's hdev. Numbers live in
-+	 * ally_prefs so a re-probe can restore them; ownership of the
-+	 * attributes is per device.
-+	 */
-+	bool sysfs_live;
-+	bool cal_sysfs_live;
- 	/* Deferred free through ally_free(): keeps the memory valid for RCU
- 	 * readers that loaded drvdata->ally before the teardown unpublished
- 	 * it (see hid_asus_ally_terminate()).
-@@ -221,7 +235,7 @@ struct asus_drvdata {
- 	struct input_dev *tp_kbd_input;
- 	struct asus_worker *worker;
- 	unsigned int kbd_backlight_brightness;
--	struct ally_intf *ally;
-+	struct ally_intf __rcu *ally;
- 	const struct asus_touchpad_info *tp;
- 	struct power_supply *battery;
- 	struct power_supply_desc battery_desc;
-@@ -803,6 +817,280 @@ static int ally_get_endpoint_address(struct hid_device *hdev)
- 	return ep->desc.bEndpointAddress;
- }
++	u8 left_deadzone;
++	u8 left_outer_threshold;
++	u8 right_deadzone;
++	u8 right_outer_threshold;
+ } ally_prefs = {
+ 	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
+ };
+@@ -1163,6 +1174,212 @@ static struct attribute *ally_right_vibration_attrs[] = {
+ 	NULL
+ };
  
-+/*
-+ * Settings that must survive the controller powering off and coming back.
-+ * No device or input pointers live here: every transfer uses the interface
-+ * that is bound right now.
-+ *
-+ * One set for the machine is by design. The Ally controller is
-+ * part of the PC, so two ROG Ally HID devices are not bound at
-+ * once. The only way to see a second one is to emulate it with
-+ * uhid, but that would get rejected by the driver meaning that
-+ * this struct can be used on a per-machine basis.
-+ */
-+static struct ally_prefs {
-+	/* Guards every field below, including across the feature report. */
-+	struct mutex lock;
-+
-+	bool initialized;
-+
-+	bool is_ally_x;
-+	bool xbox_controller_support;
-+	bool user_cal_support;
-+	bool turbo_support;
-+	bool resp_curve_support;
-+	bool dir_to_btn_support;
-+	bool gyro_support;
-+	bool anti_deadzone_support;
-+
-+	bool xbox_controller_enabled;
-+	u8 gamepad_mode;
-+} ally_prefs = {
-+	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
-+};
-+
 +/**
-+ * ally_check_capability() - Check if a specific capability is supported
-+ * @hdev: HID device to query
-+ * @check_cmd: capability command code
++ * ally_set_joystick_thresholds() - Set the joystick inner and outer thresholds
++ * @hdev: HID device the command packet is sent on
++ * @left_it: left joystick inner threshold (deadzone)
++ * @left_ot: left joystick outer threshold
++ * @right_it: right joystick inner threshold (deadzone)
++ * @right_ot: right joystick outer threshold
 + *
-+ * Return: 1 if the capability is supported, 0 if not, negative on error.
++ * Context: Caller holds ally_prefs.lock.
++ * Return: 0 on success, -ENOMEM if the command buffer cannot be allocated,
++ * or a negative errno if sending the packet fails.
 + */
-+static int ally_check_capability(struct hid_device *hdev,
-+				  enum ally_command_codes check_cmd)
++static int ally_set_joystick_thresholds(struct hid_device *hdev, u8 left_it,
++					u8 left_ot, u8 right_it, u8 right_ot)
 +{
-+	const u8 payload[] = {};
++	const u8 payload[] = { left_it, left_ot, right_it, right_ot };
 +	size_t buf_len;
 +	int ret;
 +
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, check_cmd, payload,
-+					       sizeof(payload), &buf_len);
-+
-+	if (!buf) {
-+		hid_err(hdev, "Failed to allocate buffer for capability check.\n");
-+		return -ENOMEM;
-+	}
-+
-+	if (buf_len < 5) {
-+		hid_err(hdev, "Capability check response too short.\n");
-+		return -EINVAL;
-+	}
-+
-+	ret = ally_gamepad_send_receive_packet(hdev, buf, buf_len);
-+	if (ret < 0) {
-+		hid_err(hdev, "Failed to check capability 0x%02x: %d\n", check_cmd, ret);
-+		return ret;
-+	}
-+
-+	return buf[1] == HID_ALLY_FEATURE_CODE_PAGE && buf[2] == check_cmd &&
-+	       buf[4] == ASUS_ALLY_CAPABILITY_SUPPORTED;
-+}
-+
-+static int ally_detect_capabilities(struct hid_device *hdev)
-+{
-+	int ret;
-+
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	ally_prefs.is_ally_x = (hdev->product == USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X);
-+
-+	ret = ally_check_capability(hdev, CMD_CHECK_XBOX_SUPPORT);
-+	if (ret < 0)
-+		return ret;
-+	ally_prefs.xbox_controller_support = ret;
-+
-+
-+	ret = ally_check_capability(hdev, CMD_CHECK_USER_CAL_SUPPORT);
-+	if (ret < 0)
-+		return ret;
-+	ally_prefs.user_cal_support = ret;
-+
-+	ret = ally_check_capability(hdev, CMD_CHECK_TURBO_SUPPORT);
-+	if (ret < 0)
-+		return ret;
-+	ally_prefs.turbo_support = ret;
-+
-+	ret = ally_check_capability(hdev, CMD_CHECK_RESP_CURVE_SUPPORT);
-+	if (ret < 0)
-+		return ret;
-+	ally_prefs.resp_curve_support = ret;
-+
-+	ret = ally_check_capability(hdev, CMD_CHECK_DIR_TO_BTN_SUPPORT);
-+	if (ret < 0)
-+		return ret;
-+	ally_prefs.dir_to_btn_support = ret;
-+
-+	ret = ally_check_capability(hdev, CMD_CHECK_GYRO_TO_JOYSTICK);
-+	if (ret < 0)
-+		return ret;
-+	ally_prefs.gyro_support = ret;
-+
-+	ret = ally_check_capability(hdev, CMD_CHECK_ANTI_DEADZONE);
-+	if (ret < 0)
-+		return ret;
-+	ally_prefs.anti_deadzone_support = ret;
-+
-+	return 0;
-+}
-+
-+/**
-+ * ally_set_xbox_controller() - Enable or disable Xbox controller mode
-+ * @hdev: HID device on which the command packet is sent
-+ * @enabled: true to enable Xbox controller mode, false to disable it
-+ *
-+ * Builds a %CMD_SET_XBOX_CONTROLLER packet and sends it to the device. On
-+ * success, the new state is stored in ally_prefs.xbox_controller_enabled.
-+ *
-+ * Context: Caller must hold ally_prefs.lock.
-+ *
-+ * Return: 0 on success, -%EOPNOTSUPP if Xbox controller mode is not
-+ * supported, -%ENOMEM if the command buffer allocation fails, or a negative
-+ * errno from ally_gamepad_send_packet() if sending the packet fails.
-+ */
-+static int ally_set_xbox_controller(struct hid_device *hdev, bool enabled)
-+{
-+	const u8 payload[] = { enabled ?
-+				ASUS_ALLY_XBOX_CONTROLLER_ENABLE :
-+				ASUS_ALLY_XBOX_CONTROLLER_DISABLE };
-+	size_t buf_len;
-+	int ret;
-+
-+	if (!ally_prefs.xbox_controller_support)
-+		return -EOPNOTSUPP;
-+
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_XBOX_CONTROLLER,
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_JOYSTICK_DEADZONE,
 +					       payload, sizeof(payload),
 +					       &buf_len);
 +
@@ -313,223 +157,284 @@ index dc48d5504364..08465666b49c 100644
 +
 +	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
 +	if (ret < 0) {
-+		hid_err(hdev, "Failed to set Xbox controller mode: %d\n", ret);
++		hid_err(hdev, "Failed to set joystick ranges: %d\n", ret);
 +		return ret;
 +	}
 +
-+	ally_prefs.xbox_controller_enabled = enabled;
 +	return 0;
 +}
 +
-+static ssize_t xbox_controller_show(struct device *dev,
-+				    struct device_attribute *attr, char *buf)
++static void ally_joystick_defaults(void)
 +{
 +	guard(mutex)(&ally_prefs.lock);
 +
-+	if (!ally_prefs.xbox_controller_support)
-+		return -EOPNOTSUPP;
++	if (ally_prefs.initialized)
++		return;
 +
-+	return sysfs_emit(buf, "%d\n", ally_prefs.xbox_controller_enabled ? 1 : 0);
++	ally_prefs.left_deadzone = 10;
++	ally_prefs.left_outer_threshold = 90;
++	ally_prefs.right_deadzone = 10;
++	ally_prefs.right_outer_threshold = 90;
 +}
 +
-+static ssize_t xbox_controller_store(struct device *dev,
-+				     struct device_attribute *attr,
-+				     const char *buf, size_t count)
++/* Indices into ally_thresholds[], in the order the MCU packet takes them. */
++enum ally_threshold {
++	ALLY_LEFT_INNER,
++	ALLY_LEFT_OUTER,
++	ALLY_RIGHT_INNER,
++	ALLY_RIGHT_OUTER,
++};
++
++static u8 *const ally_thresholds[] = {
++	[ALLY_LEFT_INNER]  = &ally_prefs.left_deadzone,
++	[ALLY_LEFT_OUTER]  = &ally_prefs.left_outer_threshold,
++	[ALLY_RIGHT_INNER] = &ally_prefs.right_deadzone,
++	[ALLY_RIGHT_OUTER] = &ally_prefs.right_outer_threshold,
++};
++
++static ssize_t ally_threshold_show(char *buf, enum ally_threshold which)
 +{
-+	struct hid_device *hdev = to_hid_device(dev);
-+	bool enabled;
-+	int ret;
-+
-+	ret = kstrtobool(buf, &enabled);
-+	if (ret)
-+		return ret;
-+
 +	guard(mutex)(&ally_prefs.lock);
 +
-+	if (!ally_prefs.xbox_controller_support)
++	if (!ally_prefs.user_cal_support)
 +		return -EOPNOTSUPP;
 +
-+	ret = ally_set_xbox_controller(hdev, enabled);
-+	if (ret < 0)
-+		return ret;
++	return sysfs_emit(buf, "%u\n", *ally_thresholds[which]);
++}
 +
-+	sysfs_notify(&dev->kobj, NULL, "xbox_controller");
++static ssize_t ally_threshold_store(struct device *dev, const char *buf,
++				    size_t count, enum ally_threshold which,
++				    int lo, int hi,
++				    const char *group, const char *name)
++{
++	u8 value, v[ARRAY_SIZE(ally_thresholds)];
++	struct hid_device *hdev = to_hid_device(dev);
++	size_t i;
++	int ret;
++
++	ret = kstrtou8(buf, 10, &value);
++	if (ret || value < lo || value > hi)
++		return -EINVAL;
++
++	scoped_guard(mutex, &ally_prefs.lock) {
++		if (!ally_prefs.user_cal_support)
++			return -EOPNOTSUPP;
++
++		for (i = 0; i < ARRAY_SIZE(v); i++)
++			v[i] = *ally_thresholds[i];
++		v[which] = value;
++
++		ret = ally_set_joystick_thresholds(hdev,
++						   v[ALLY_LEFT_INNER],
++						   v[ALLY_LEFT_OUTER],
++						   v[ALLY_RIGHT_INNER],
++						   v[ALLY_RIGHT_OUTER]);
++		if (ret)
++			return ret;
++
++		*ally_thresholds[which] = value;
++	}
++
++	sysfs_notify(&dev->kobj, group, name);
 +
 +	return count;
 +}
 +
-+static DEVICE_ATTR_RW(xbox_controller);
++/* Generates <side>_joystick_<kind>_threshold_{show,store,range_show}. */
++#define ALLY_THRESHOLD_FUNCS(side, SIDE, kind, KIND)						\
++static ssize_t side##_joystick_##kind##_threshold_show(struct device *dev,			\
++						       struct device_attribute *attr,		\
++						       char *buf)				\
++{												\
++	return ally_threshold_show(buf, ALLY_##SIDE##_##KIND);					\
++}												\
++												\
++static ssize_t side##_joystick_##kind##_threshold_store(struct device *dev,			\
++							struct device_attribute *attr,		\
++							const char *buf, size_t count)		\
++{												\
++	return ally_threshold_store(dev, buf, count, ALLY_##SIDE##_##KIND,			\
++				    ASUS_ALLY_##KIND##_THRESHOLD_MIN,				\
++				    ASUS_ALLY_##KIND##_THRESHOLD_MAX,				\
++				    #side "_joystick_axis", #kind "_threshold");		\
++}												\
++												\
++static ssize_t side##_joystick_##kind##_threshold_range_show(struct device *dev,		\
++							     struct device_attribute *attr,	\
++							     char *buf)				\
++{												\
++	return sysfs_emit(buf, "%u %u\n", ASUS_ALLY_##KIND##_THRESHOLD_MIN,			\
++			  ASUS_ALLY_##KIND##_THRESHOLD_MAX);					\
++}
 +
-+static struct attribute *ally_config_attrs[] = {
-+	&dev_attr_xbox_controller.attr,
++ALLY_THRESHOLD_FUNCS(left,  LEFT,  inner, INNER)
++ALLY_THRESHOLD_FUNCS(left,  LEFT,  outer, OUTER)
++ALLY_THRESHOLD_FUNCS(right, RIGHT, inner, INNER)
++ALLY_THRESHOLD_FUNCS(right, RIGHT, outer, OUTER)
++
++static struct device_attribute dev_attr_left_joystick_inner_threshold =
++	__ATTR(inner_threshold, 0644, left_joystick_inner_threshold_show,
++	       left_joystick_inner_threshold_store);
++
++static struct device_attribute dev_attr_left_joystick_inner_threshold_range =
++	__ATTR(inner_threshold_range, 0444, left_joystick_inner_threshold_range_show, NULL);
++
++static struct device_attribute dev_attr_left_joystick_outer_threshold =
++	__ATTR(outer_threshold, 0644, left_joystick_outer_threshold_show,
++	       left_joystick_outer_threshold_store);
++
++static struct device_attribute dev_attr_left_joystick_outer_threshold_range =
++	__ATTR(outer_threshold_range, 0444, left_joystick_outer_threshold_range_show, NULL);
++
++static struct device_attribute dev_attr_right_joystick_inner_threshold =
++	__ATTR(inner_threshold, 0644, right_joystick_inner_threshold_show,
++	       right_joystick_inner_threshold_store);
++
++static struct device_attribute dev_attr_right_joystick_inner_threshold_range =
++	__ATTR(inner_threshold_range, 0444, right_joystick_inner_threshold_range_show, NULL);
++
++static struct device_attribute dev_attr_right_joystick_outer_threshold =
++	__ATTR(outer_threshold, 0644, right_joystick_outer_threshold_show,
++	       right_joystick_outer_threshold_store);
++
++static struct device_attribute dev_attr_right_joystick_outer_threshold_range =
++	__ATTR(outer_threshold_range, 0444, right_joystick_outer_threshold_range_show, NULL);
++
++static struct attribute *left_joystick_axis_attrs[] = {
++	&dev_attr_left_joystick_inner_threshold.attr,
++	&dev_attr_left_joystick_outer_threshold.attr,
++	&dev_attr_left_joystick_inner_threshold_range.attr,
++	&dev_attr_left_joystick_outer_threshold_range.attr,
 +	NULL
 +};
 +
-+static const struct attribute_group ally_attr_groups[] = {
-+	{
-+		.attrs = ally_config_attrs,
-+	},
++static struct attribute *right_joystick_axis_attrs[] = {
++	&dev_attr_right_joystick_inner_threshold.attr,
++	&dev_attr_right_joystick_outer_threshold.attr,
++	&dev_attr_right_joystick_inner_threshold_range.attr,
++	&dev_attr_right_joystick_outer_threshold_range.attr,
++	NULL
 +};
 +
-+static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
-+{
-+	int ret, i;
++/*
++ * Registered only when the device can configure these parameters. The
++ * callbacks still reject a missing capability.
++ */
++static const struct attribute_group ally_left_joystick_axis_group = {
++	.name = "left_joystick_axis",
++	.attrs = left_joystick_axis_attrs,
++};
 +
-+	ret = ally_detect_capabilities(hdev);
-+	if (ret) {
-+		hid_err(hdev, "Failed to detect capabilities: %d\n", ret);
-+		return ret;
-+	}
++static const struct attribute_group ally_right_joystick_axis_group = {
++	.name = "right_joystick_axis",
++	.attrs = right_joystick_axis_attrs,
++};
 +
-+	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!ally_prefs.initialized) {
-+			ally_prefs.gamepad_mode = 0x01;
-+			ally_prefs.xbox_controller_enabled = true;
-+			ally_prefs.initialized = true;
++static const struct attribute_group *const ally_cal_attr_groups[] = {
++	&ally_left_joystick_axis_group,
++	&ally_right_joystick_axis_group,
++};
++
+ static struct attribute *ally_config_attrs[] = {
+ 	&dev_attr_xbox_controller.attr,
+ 	NULL
+@@ -1184,7 +1401,8 @@ static const struct attribute_group ally_attr_groups[] = {
+ 
+ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
+ {
+-	int ret, i;
++	bool cal_live = false;
++	int ret, i, cal_n = 0;
+ 
+ 	ret = ally_detect_capabilities(hdev);
+ 	if (ret) {
+@@ -1193,6 +1411,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
+ 	}
+ 
+ 	ally_vibration_defaults();
++	ally_joystick_defaults();
+ 
+ 	scoped_guard(mutex, &ally_prefs.lock) {
+ 		if (!ally_prefs.initialized) {
+@@ -1222,15 +1441,44 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
+ 		}
+ 	}
+ 
++	scoped_guard(mutex, &ally_prefs.lock)
++		cal_live = ally_prefs.user_cal_support ||
++			ally_prefs.anti_deadzone_support ||
++			ally_prefs.resp_curve_support;
++
++	/* Skip the calibration groups when the capability is missing. */
++	if (cal_live) {
++		for (; cal_n < ARRAY_SIZE(ally_cal_attr_groups); cal_n++) {
++			ret = sysfs_create_group(&hdev->dev.kobj,
++						ally_cal_attr_groups[cal_n]);
++			if (ret) {
++				hid_err(hdev, "Failed to create Ally sysfs group '%s': %d\n",
++					ally_cal_attr_groups[cal_n]->name, ret);
++				goto err_cal_groups;
++			}
 +		}
-+
-+		if (intf->sysfs_live)
-+			return 0;
 +	}
 +
-+	/*
-+	 * Create and remove sysfs groups without ally_prefs.lock. Attribute
-+	 * methods take that lock while holding a kernfs active reference;
-+	 * removing a group drains those references, so locking here would
-+	 * invert the order and deadlock.
-+	 */
-+	for (i = 0; i < ARRAY_SIZE(ally_attr_groups); i++) {
-+		ret = sysfs_create_group(&hdev->dev.kobj, &ally_attr_groups[i]);
-+		if (ret) {
-+			hid_err(hdev, "Failed to create Ally sysfs group '%s': %d\n",
-+				ally_attr_groups[i].name ?: "", ret);
-+			while (i--)
-+				sysfs_remove_group(&hdev->dev.kobj, &ally_attr_groups[i]);
-+			return ret;
-+		}
-+	}
+ 	scoped_guard(mutex, &ally_prefs.lock) {
++		intf->cal_sysfs_live = cal_live;
+ 		intf->sysfs_live = true;
+ 	}
+ 
+ 	return 0;
 +
-+	scoped_guard(mutex, &ally_prefs.lock) {
-+		intf->sysfs_live = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static void ally_sysfs_remove(struct hid_device *hdev, struct ally_intf *intf)
-+{
-+	int i;
-+
-+	if (!intf)
-+		return;
-+
-+	if (ally_get_endpoint_address(hdev) != HID_ALLY_INTF_CFG_IN)
-+		return;
-+
-+	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!intf->sysfs_live)
-+			return;
-+
-+		intf->sysfs_live = false;
-+	}
++err_cal_groups:
++	while (cal_n--)
++		sysfs_remove_group(&hdev->dev.kobj, ally_cal_attr_groups[cal_n]);
 +
 +	for (i = 0; i < ARRAY_SIZE(ally_attr_groups); i++)
 +		sysfs_remove_group(&hdev->dev.kobj, &ally_attr_groups[i]);
-+}
 +
- struct ally_x_input_report {
- 	__le16 x, y;
- 	__le16 rx, ry;
-@@ -979,12 +1267,25 @@ static int hid_asus_ally_init(struct hid_device *hdev)
++	return ret;
+ }
+ 
+ static void ally_sysfs_remove(struct hid_device *hdev, struct ally_intf *intf)
  {
- 	int ret;
++	bool cal_live;
+ 	int i;
  
-+	/*
-+	 * The sysfs attributes are already live when this runs: hold the
-+	 * lock across both feature report transfers so they cannot
-+	 * interleave with the set report of xbox_controller_store().
-+	 */
-+	guard(mutex)(&ally_prefs.lock);
+ 	if (!intf)
+@@ -1244,10 +1492,17 @@ static void ally_sysfs_remove(struct hid_device *hdev, struct ally_intf *intf)
+ 			return;
+ 
+ 		intf->sysfs_live = false;
++		cal_live = intf->cal_sysfs_live;
++		intf->cal_sysfs_live = false;
+ 	}
+ 
+ 	for (i = 0; i < ARRAY_SIZE(ally_attr_groups); i++)
+ 		sysfs_remove_group(&hdev->dev.kobj, &ally_attr_groups[i]);
 +
- 	/* Failure at this point is non-critical. The packet goes to this interface. */
- 	ret = ally_gamepad_send_packet(hdev, ally_force_feedback_off,
- 				       sizeof(ally_force_feedback_off));
- 	if (ret < 0)
- 		hid_err(hdev, "Ally failed to init force-feedback off: %d\n", ret);
++	if (cal_live) {
++		for (i = 0; i < ARRAY_SIZE(ally_cal_attr_groups); i++)
++			sysfs_remove_group(&hdev->dev.kobj, ally_cal_attr_groups[i]);
++	}
+ }
  
-+	if (ally_prefs.initialized && ally_prefs.xbox_controller_support) {
-+		ret = ally_set_xbox_controller(hdev, ally_prefs.xbox_controller_enabled);
+ struct ally_x_input_report {
+@@ -1457,6 +1712,15 @@ static int hid_asus_ally_init(struct hid_device *hdev)
+ 			hid_warn(hdev, "Failed to restore vibration intensity: %d\n", ret);
+ 	}
+ 
++	if (ally_prefs.initialized && ally_prefs.user_cal_support) {
++		ret = ally_set_joystick_thresholds(hdev, ally_prefs.left_deadzone,
++						   ally_prefs.left_outer_threshold,
++						   ally_prefs.right_deadzone,
++						   ally_prefs.right_outer_threshold);
 +		if (ret < 0)
-+			hid_warn(hdev, "Failed to apply Xbox controller mode: %d\n", ret);
++			hid_warn(hdev, "Failed to restore joystick thresholds: %d\n", ret);
 +	}
 +
  	return 0;
  }
  
-@@ -1072,6 +1373,9 @@ static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
- 		/*
- 		 * This function assumes the asus-specific initialization
- 		 * to have been performed already at this point.
-+		 *
-+		 * The sysfs group does not exist yet, so this handshake
-+		 * cannot race xbox_controller_store(): no lock needed.
- 		 */
- 		ret = ally_gamepad_check_ready(hdev);
- 		if (ret < 0) {
-@@ -1079,6 +1383,12 @@ static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
- 			return ERR_PTR(ret);
- 		}
- 
-+		ret = ally_prefs_setup(hdev, intf);
-+		if (ret < 0) {
-+			hid_err(hdev, "Failed to create Ally cfg: %d\n", ret);
-+			return ERR_PTR(ret);
-+		}
-+
- 		hid_asus_ally_init(hdev);
- 		break;
- 	case HID_ALLY_X_INTF_IN:
-@@ -1099,7 +1409,7 @@ static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
- 
- static int hid_asus_ally_reset_resume(struct hid_device *hdev, struct ally_intf *intf)
- {
--	int ep;
-+	int ep, ret;
- 
- 	/*
- 	 * The extensions failed to probe and the device is operating as a
-@@ -1112,6 +1422,23 @@ static int hid_asus_ally_reset_resume(struct hid_device *hdev, struct ally_intf
- 	if (ep != HID_ALLY_INTF_CFG_IN)
- 		return 0;
- 
-+	/*
-+	 * The sysfs attributes stay live across suspend: hold the lock while
-+	 * running the ready handshake so xbox_controller_store() cannot
-+	 * interleave its set report between the check-ready set and get
-+	 * report, or send a command before the MCU is ready. Release before
-+	 * hid_asus_ally_init(): it takes the lock itself and re-applies the
-+	 * stored configuration, so a store landing in between is applied
-+	 * against an MCU that already passed the ready check and is then
-+	 * restored by the init itself.
-+	 */
-+	scoped_guard(mutex, &ally_prefs.lock)
-+		ret = ally_gamepad_check_ready(hdev);
-+	if (ret < 0) {
-+		hid_err(hdev, "ROG Ally device is not ready: %d\n", ret);
-+		return ret;
-+	}
-+
- 	return hid_asus_ally_init(hdev);
- }
- 
-@@ -1141,6 +1468,7 @@ static struct ally_intf *hid_asus_ally_terminate(struct asus_drvdata *drvdata)
- 
- 	ally_quiesce(ally);
- 	ally_unregister_gamepad(ally);
-+	ally_sysfs_remove(drvdata->hdev, ally);
- 
- 	return ally;
- }
 -- 
 2.47.3
 

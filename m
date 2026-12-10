@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933900;
-	b=wPn/53f3frdFvianKIjEJlZwbH2SdRI37hzRg6vDKyfMSTXc/KAL3ywKepl+E+6Em8wP
-	 gwUY+cAj5Yi3owJ4kQy6VLWeNcDpnPNSB/EZ/rdB7pv2JlkC7p6ySNf1WPfh1nVPKYJ6O
-	 XdYkUQxHVzZjViCGNu8R5U/jHmQdjndPpI8LUBJkub5MWdNSCSlY2rwBpIGmoOtCRS/8j
-	 SCfaweiyrUIx16PBAmQS+lyx1nUDfyXgtyPonxeqzRhb2scCOmrzIoVi/tOhUTp1Of+9v
-	 Hp35I3bjQn5Q7nagUKFWUNCV1CyNSkhrZA643mXKyCP4n4XKM/+bFf6Kh0ZC0d9LKGQ==
+	t=1796933908;
+	b=OTCzY8NzIbIteaIkYAKxGboOQusd695y63WMIe+NA07WpN/Xx7teOGys8knqM85HCDnj
+	 eIXNJHWZ8Cmea8bF5wJWriC3UspAXfMm2DhvbkmjPUcLnmrCOzBS8OQ+xNZfVrq/hmrxp
+	 T2hlwoo/0Wm7O8dMKJojvizCBTiu4obUsNvN4FYIbo7SRRc5JfZP4GK2c4eW84KR/ArIK
+	 /LAGSZp6hLGQwPDkXupWkRzDiG3pLMPJiPnF/eSvH+ljgg8jpbUIOAQMmhqan6oVCLMXV
+	 BzROY4TXcXYcLgOcOU18mwaV/d3Lffu9Qia5UkXbWE9wauyLSpThGzYs2etUb6P03+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933908;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XAt66j4shhb2TP7caPLvq8Tw2NztJ5bjMFdbSZCu6f8=;
-	b=v6ViZsw45PaELp8ggqzAgu0TgCqLZd7/Gka3M0Ze8uSvArfCBLHfyyyGjNuGYa4VtqfJ
-	 SX9L19Knekqg0yjnqJVamzklprcg1qPQYPgBjLhUlX3GtptxjPOjpvdhu8itLam5h2gs4
-	 pOYQ72uAIb4HXNH5xobeDcpWkScPPkeaJ1wFCc5BuPZXGXiqKzMqmli+XsKfbtcPE37bu
-	 3nAgZCECtoWN0GdM0NRDJChjXLMzQS7jtBllMesWN86LBj6Jl2OfwhCN73TDsJe5GNMrR
-	 o/9WBD6Th04f/iL3yt7XAxyKXiP41mPEktrOtj8sUHxvWD7Mm+QT/EFQxTB5B7+PJlg==
+	bh=x6VS9ci4GasxZdV4eWka25IBKYYy6p5l0Wlde3TwGuA=;
+	b=akPxhliCRWmalTRFd9L0pEYJ9+7JOalYsJiUaYHus6k+kqM0pETvddPtEVlCrovDgxEJ
+	 9z9Ex+sZgKPGtUu/91eobtic4mfCTb66sCdP0h3UJhUNX37ePrtgUPTmeQgmCBMUWjHzz
+	 C8Lp/kce2j8kHilW0zIhlDzgudvPpGLid6cIbwFSHlwHARij8Et+soxbNttrJA7QuAqPc
+	 i6b/GLYWuDvTk97CJx8SiLPQNlvki2rClUImo3dpUXUkpoRjjLTc3/0Uf5ljFTa6Xu4eY
+	 j5ftbBJWCEG7GmiYmQ1A3CABLttSZVf8qOI/jsRZG/URssOPjZvZrU8hE2hId9Sg/+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mabtdUDX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfRrecd5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93444606A31A;
-	Thu, 10 Dec 2026 20:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132EB606A31A;
+	Thu, 10 Dec 2026 20:18:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mabtdUDX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2801F0092B;
-	Thu, 10 Dec 2026 20:18:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfRrecd5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8AC01F0092B;
+	Thu, 10 Dec 2026 20:18:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933900;
-	bh=XAt66j4shhb2TP7caPLvq8Tw2NztJ5bjMFdbSZCu6f8=;
+	s=k20260515; t=1796933907;
+	bh=x6VS9ci4GasxZdV4eWka25IBKYYy6p5l0Wlde3TwGuA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mabtdUDXokIf3Feh9p1kNDsX7hBe6NtIEM7wiVBDy0C86V8c+nSCTHO0C5iU+ZsvL
-	 V/EL5XQTSd324mAyopSma6J5G7qY5w2V97K2iy7ypKUx2TxBsM9SHaqf1otOUBaouG
-	 CqxFZ8dBEGEWjhm05LGllzrVcfWVKSobC/3LLDKxdxXjzo6D0p3aoXlYgS4LM39U49
-	 HCUKiKOv48XfMpORqloNOWhaGhsa7gVM+lGZ7JA9It6L0y/hJtPGgXCdysBNdu0k2v
-	 KSKlUBHD0IMQASqHlmKecXdiUI6s3bSTLaMbgxnL4XgQHfPEMoYcrKerQPu3GCyuRR
-	 4du3n0MxnvlGg==
+	b=BfRrecd5aANmVNZ0+xe64nOAsKpvLylCgrC7cNppr7SsHwiysQadFwOn3ZtqFAH6O
+	 Svo38wL1VJlmSvywHbKSD01wOz7FPW8bx0p9Ku/+gL1Rq02tIxMnypb1Ar2+uPDr3I
+	 /4KcrlTXj0rND4MhKwxnRuuFv47lNQI974tmFG4mgB76Sjrk0gtZYWI8zP9GsetFG5
+	 RE4U8US3the0+gPeKDsAyFWTOm6Guk0uBOBB/Wnr7EPwnsu/L/BhFAC1s4r7+Q1ofR
+	 s6BVWf7atZcnU1a7VLBgt5epDZzTzxxsNWhA5SdRZBUL+6q31Q8+7CQ30t+ZooX0dc
+	 goVm0inpTyR/Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Ping Cheng <ping.cheng@wacom.com>,
-	Jason Gerecke <jason.gerecke@wacom.com>,
 	Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org
+	Andreas Gal <gal@cs.uni-magdeburg.de>,
+	Vojtech Pavlik <vojtech@ucw.cz>,
+	"Zhang, Jun" <jun.zhang@intel.com>,
+	"He, Bo" <bo.he@intel.com>,
+	linux-input@vger.kernel.org,
+	bpf@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [RESEND v2 08/10] HID: wacom: Stop HID hardware before releasing resources on mode change
-Date: Thu, 10 Dec 2026 20:16:19 +0000
-Message-ID: <20261210201714.3623433-9-lee@kernel.org>
+Subject: [RESEND v2 09/10] HID: debug: Hold driver_input_lock while dumping raw report descriptor
+Date: Thu, 10 Dec 2026 20:16:20 +0000
+Message-ID: <20261210201714.3623433-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210201714.3623433-1-lee@kernel.org>
 References: <20261210201714.3623433-1-lee@kernel.org>
@@ -65,50 +68,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-wacom_mode_change_work() runs asynchronously on the system workqueue
-without holding driver_input_lock and calls wacom_release_resources()
-before hid_hw_stop() on both the pen and touch interfaces.  Because
-wacom_release_resources() releases the devres group containing
-pen_fifo, input devices, and shared tablet state while USB URBs and HID
-transport remain active, a concurrent wacom_raw_event() triggers a
-use-after-free.
+hid_debug_rdesc_show() reads hdev->rdesc and hdev->rsize and formats
+the raw report descriptor before acquiring hdev->driver_input_lock.
+When a HID driver with report_fixup() unbinds or HID-BPF reprobes the
+device, hid_device_remove() and __hid_device_probe() free hdev->rdesc
+and hdev->bpf_rdesc under hdev->driver_input_lock while the debugfs
+entry remains accessible, causing a use-after-free in
+hid_debug_rdesc_show().
 
-Call hid_hw_stop() before wacom_release_resources() for both interfaces
-to match the teardown order in wacom_remove().
+Acquire hdev->driver_input_lock at the start of hid_debug_rdesc_show()
+before reading hdev->rdesc and hdev->rsize.
 
-Fixes: 4082da80f46a ("HID: wacom: generic: add mode change touch key")
-Closes: https://sashiko.dev/#/bug/linux-e62a8e78-c17f-491a-849b-0690087100f2
+Fixes: cef0d4948cb0 ("HID: debug: fix race condition with between rdesc_show() and device removal")
+Closes: https://sashiko.dev/#/bug/linux-31c0bbf2-e4e7-41e6-ab3b-0d17dfe45389
 Cc: stable@vger.kernel.org
-Reviewed-by: Ping Cheng <ping.cheng@wacom.com>
-Tested-by: Ping Cheng <ping.cheng@wacom.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/hid/wacom_sys.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hid/hid-debug.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/hid/wacom_sys.c b/drivers/hid/wacom_sys.c
-index 2e3ce9b63d7a..5bacd016c686 100644
---- a/drivers/hid/wacom_sys.c
-+++ b/drivers/hid/wacom_sys.c
-@@ -2890,16 +2890,16 @@ static void wacom_mode_change_work(struct work_struct *work)
+diff --git a/drivers/hid/hid-debug.c b/drivers/hid/hid-debug.c
+index f44e6e708404..56207dea4aa7 100644
+--- a/drivers/hid/hid-debug.c
++++ b/drivers/hid/hid-debug.c
+@@ -3654,10 +3654,15 @@ static void hid_dump_input_mapping(struct hid_device *hid, struct seq_file *f)
+ static int hid_debug_rdesc_show(struct seq_file *f, void *p)
+ {
+ 	struct hid_device *hdev = f->private;
+-	const __u8 *rdesc = hdev->rdesc;
+-	unsigned rsize = hdev->rsize;
++	const __u8 *rdesc;
++	unsigned int rsize;
+ 	int i;
  
- 	if (pen) {
- 		wacom1 = hid_get_drvdata(pen);
--		wacom_release_resources(wacom1);
- 		hid_hw_stop(wacom1->hdev);
-+		wacom_release_resources(wacom1);
- 		wacom1->wacom_wac.has_mode_change = true;
- 		wacom1->wacom_wac.is_direct_mode = is_direct;
- 	}
++	if (down_interruptible(&hdev->driver_input_lock))
++		return 0;
++
++	rdesc = hdev->rdesc;
++	rsize = hdev->rsize;
+ 	if (!rdesc) {
+ 		rdesc = hdev->dev_rdesc;
+ 		rsize = hdev->dev_rsize;
+@@ -3669,9 +3674,6 @@ static int hid_debug_rdesc_show(struct seq_file *f, void *p)
+ 	seq_printf(f, "\n\n");
  
- 	if (touch) {
- 		wacom2 = hid_get_drvdata(touch);
--		wacom_release_resources(wacom2);
- 		hid_hw_stop(wacom2->hdev);
-+		wacom_release_resources(wacom2);
- 		wacom2->wacom_wac.has_mode_change = true;
- 		wacom2->wacom_wac.is_direct_mode = is_direct;
- 	}
+ 	/* dump parsed data and input mappings */
+-	if (down_interruptible(&hdev->driver_input_lock))
+-		return 0;
+-
+ 	hid_dump_device(hdev, f);
+ 	seq_printf(f, "\n");
+ 	hid_dump_input_mapping(hdev, f);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

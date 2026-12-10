@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926695;
-	b=KNUR7PayaFQ0X4FUI4cx0jtiO3EwT4Soz1PWK/YpvJbSY6M663U7F9oVVnM53ZOEBxSJ
-	 ZF+0oqACCcE6jQkNNmuwScnMkncTXUECd8pS1ffCume5KdMXUVHzBkdKiX02sXsNKCRm5
-	 tOL/8iFvlkq2q3GtwPboEprdOLBj3ag0Ell/Tph8FlWbCh64Is6xQBl4sQjYtacMpZBU9
-	 AYNbyO6zPz2+7KM3miADzrCwAJYP9MNA2BRavptqQRm54WuA8JPzqbX5fPRsVaVbx4iUf
-	 DGYFUjMwQe1beyWPN4hxaPI6IGLHSmEKGAjSe7X6DmQVInFhNoMeiLt7io4Hf/IJNoA==
+	t=1796926750;
+	b=t7RTCyOkaFNOWsLXe+pGZBRNARmsj3dm2tam0+4xWQswzK4yZHazzr66BYvB8qoKkjzX
+	 AegsE+lD9LiDRd93jPC1P8PAi+criTVTrXTMCVBUylbW+WH8/vkw5ClxHxit9rD/9FAJV
+	 ZgHavorBi1Ill4lWYFSqmyR3xavCs1uey5utBja9r4WfRng0NTA+skoKgbZ4fVU0Pn7dM
+	 yHnntn/KCHnJEaqPHyBEi51sP1y6aL4sCQnXFjywliHr/HsSEycaiQNRvW06zWUP3iHCi
+	 DMYoajT+89xqskNR/5wNe69Stq6EiDuF8fqxnKWH109QJIccu1Mt/Q9s8Gjid2aSPzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926750;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=na2eLAQzGxvik+weupJ8f8viNY8KNLQvqdY/NBvRf0c=;
-	b=DbqqHucrx+Lvs25/KIYReX1FbTz8B0FAYRWUIgSJEJBSH1BRq8FQhi3yTAXAbn09gQtW
-	 kedZt59cooET6oQ5/39IoHTqxPfN0jKD6DSRj9F7f4KwJ8gpK3rnQdoh8xtPW2cgrMr4i
-	 8ZYQUgXTDzeJTMGSldjTD9mcOi9vvTeWNFkw+md2E23wXaHN7F8Xs8IVwcFayzg407qTf
-	 dbfhuKgbc7skdPPROE01XzY5w918TUgiI03VxZr+3anHy2gi5k2wzcMmG+wk+PNZIwaQw
-	 XK9obKYjBA7wHW+4dRwz4QjglAZlDvSSdJFR2y3J+/+Mr/Md7FXYroIQyKlsKZxWmvA==
+	bh=LJZ9HXbVMY3mwdsBNrmGXb/aMNK9/AFnqLyjfdqxfnI=;
+	b=j+7RJ13F1MGOMcBVHTmcfJaqnDfxEhmXvikGoTIwZS+d5809aGHm/es7DI2Nq1b8V8EO
+	 YsJdduQuRwZ7bzCEstSCE8a13E5aQ3leY3TZ2OWPfq939/rAslkFINsYw583XV0b98OQV
+	 pBtwhCk5+kAIdvSb8rfjBBWQ+n+W0YdxngnZB89zLH3xPNGaLKI1H8xTRsKPiyDL8innP
+	 rnMRXUYlVbdW2N7sacxBO0dDnIPX1wDPn43n3EDZIyfWJRivfhaz4O+DJNLOuNDSbCtW9
+	 5gPzAUjAAkwL+UkrPbKnFXh+tM0nYbLnqikMPqWqzkyhtqxJlcsh9PUlITeBxNfmegw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3Hg3cj8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h063dYem;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D017606A32F
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D037606A680
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:19:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3Hg3cj8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9291F00A06;
-	Thu, 10 Dec 2026 18:18:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h063dYem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E102E1F0092B;
+	Thu, 10 Dec 2026 18:19:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926695;
-	bh=na2eLAQzGxvik+weupJ8f8viNY8KNLQvqdY/NBvRf0c=;
+	s=k20260515; t=1796926750;
+	bh=LJZ9HXbVMY3mwdsBNrmGXb/aMNK9/AFnqLyjfdqxfnI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d3Hg3cj8RzsApwyjO8e1lA1PDQk90IJTlRkmrZ22215na1EvqdXFiP6iyknAT484Q
-	 cr4/ZIVoBwyUWbTa6he7kbEByQ5hODR7MBcMreaSsR7x7O7zNzMfo6wf33svMXXc30
-	 hld3mM8IrjN987wWSI6R1wyAQcmBT3HIEpSPNuAXSWQHwGAjbFewfoUr2V8t4xxRFK
-	 O/HjdnTh/S+2xc98T5jwMFhpNcvD0A44pUPKhfkS4apuefO9Z+172X0zhlPLggz644
-	 aoHasedWTKOgezrCHMHbgHezrBhpFCF1Xoy8kFCGHlq/w72fhsGcDv1W+SE2emL1u3
-	 /8ooq1fXcuy4A==
-Message-ID: <sashiko-outbox-261823@kernel.org>
+	b=h063dYem7/TBklDL7aR6AUXSrQFrF9N+d3wLkJDWI6BqXAG3p3STdPV/+vCNYtXUQ
+	 2nzFlWZcsqT/o8mIPQ2ehAw9Rw1E5CU/UKZl4OSqRiyPvTi/xGrQl5Kl5DzMGtWihx
+	 TDAzWNDinvcWyb6gvrWzmNn7H6JEwBvDceXsSW+8Xin0wHbz69tCF37Yt27DHB9PDS
+	 wkdNDvmtx6TF/kNbDrS+PVaFh8wruwF7gDe9DMwPx3JsCPTPUKDzFBP5SPbNQZyl47
+	 aUEn8OyeIQ78yLhZUjagawp6YtBUKo0WNPabSsUKrjFdpVWdlL4pDuGrD34yZRZMUh
+	 ZxGn5Ymoqe8mA==
+Message-ID: <sashiko-outbox-261827@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 08/19] HID: asus: add joysticks anti-deadzone
- configuration
+Subject: Re: [PATCH v17 12/19] HID: asus: add support for turbo buttons
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210175858.68422-9-denis.benato@linux.dev>
+In-Reply-To: <20261210175858.68422-13-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
- <20261210175858.68422-9-denis.benato@linux.dev>
+ <20261210175858.68422-13-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,137 +60,166 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:18:14 +0000
+Date: Thu, 10 Dec 2026 18:19:09 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] HID: asus: lock inversion with runtime PM in
-  ally_anti_deadzone_store()
-- [High] HID: asus: deadlock via hid_hw_power() under ally_prefs.lock
+- [High] HID: asus: lock-ordering inversion in ally_btn_period_store()
+  vs runtime PM
+- [Low] HID: asus: mix of cleanup helpers and goto in
+  ally_create_button_attributes()
 --
 
-commit 5baf685dfc8683e19e9c110793583d82fb5aa622
+commit 358114b675aa21388ac8f0cf3b9201a94c2e7603
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: add joysticks anti-deadzone configuration
+HID: asus: add support for turbo buttons
 
-This commit adds left and right joystick anti-deadzone sysfs attributes
-for ROG Ally devices and restores the configured values during
-hid_asus_ally_init().
+This commit adds per-button turbo and toggle period configuration for ROG
+Ally devices by exposing per-button sysfs attribute groups and restoring
+the saved turbo parameters during device initialization.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 3e20efd6b6f7c..0cdd3b3886a91 100644
+> index 8a5bf80e920f4..2dbd25539e7ae 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> +static ssize_t ally_anti_deadzone_store(struct device *dev, const char *=
-buf,
-> +					size_t count, enum ally_joystick which,
-> +					const char *group)
-> +{
-> +	u8 value, dz[ARRAY_SIZE(ally_anti_deadzones)];
-> +	struct hid_device *hdev =3D to_hid_device(dev);
-> +	unsigned int i;
-> +	int ret;
-> +
-> +	ret =3D kstrtou8(buf, 10, &value);
-> +	if (ret || value > ASUS_ALLY_ANTI_DEADZONE_MAX)
-> +		return -EINVAL;
-> +
-> +	scoped_guard(mutex, &ally_prefs.lock) {
-> +		if (!ally_prefs.anti_deadzone_support) {
-> +			hid_dbg(hdev, "Anti-deadzone not supported on this device\n");
-> +			return -EOPNOTSUPP;
-> +		}
-> +
-> +		for (i =3D 0; i < ARRAY_SIZE(dz); i++)
-> +			dz[i] =3D *ally_anti_deadzones[i];
-> +		dz[which] =3D value;
-> +
-> +		ret =3D ally_set_anti_deadzone(hdev, dz[ALLY_LEFT_JOYSTICK],
-> +					dz[ALLY_RIGHT_JOYSTICK]);
-> +		if (ret)
-> +			return ret;
-> +
-> +		*ally_anti_deadzones[which] =3D value;
-> +	}
-
-[Severity: High]
-Can holding ally_prefs.lock across ally_set_anti_deadzone() deadlock with
-USB runtime PM reset-resume?
-
-ally_set_anti_deadzone() sends the feature report through
-asus_kbd_set_report(), which calls hid_hw_power(hdev, PM_HINT_FULLON) ->
-usbhid_power() -> usb_autopm_get_interface() -> rpm_resume(&udev->dev, 0).
-When the parent USB device runtime-resumes via a reset-resume,
-usb_runtime_resume() holds udev->dev in RPM_RESUMING and calls
-asus_reset_resume() -> hid_asus_ally_reset_resume(), which acquires
-ally_prefs.lock directly and again in hid_asus_ally_init():
-
-CPU0                                 CPU1
-----                                 ----
-lock(&ally_prefs.lock)
-                                     udev->dev =3D RPM_RESUMING
-wait_event(udev->dev RPM_RESUMING)
-                                     lock(&ally_prefs.lock)
-
- *** DEADLOCK ***
-
-CPU0: ally_anti_deadzone_store() -> ally_set_anti_deadzone() ->
-      asus_kbd_set_report() -> hid_hw_power() -> rpm_resume()
-CPU1: usb_runtime_resume() -> usb_resume_both() -> asus_reset_resume() ->
-      hid_asus_ally_reset_resume()
-
-If the device is already runtime-suspended when ally_anti_deadzone_store()
-runs and the resume falls back to reset-resume, the same thread also hits
-a recursive self-deadlock on ally_prefs.lock.  Both paths leave the sysfs
-writer and the USB device wedged in uninterruptible sleep.
-
-Calling hid_hw_power(hdev, PM_HINT_FULLON) before taking ally_prefs.lock
-would avoid the lock inversion.
+> @@ -2165,8 +2244,261 @@ static const struct attribute_group ally_attr_gro=
+ups[] =3D {
 
 [ ... ]
 
-> @@ -1946,6 +2096,13 @@ static int hid_asus_ally_init(struct hid_device *h=
-dev)
->  			hid_warn(hdev, "Failed to restore trigger ranges: %d\n", ret);
->  	}
-> =20
-> +	if (ally_prefs.initialized && ally_prefs.anti_deadzone_support) {
-> +		ret =3D ally_set_anti_deadzone(hdev, ally_prefs.left_anti_deadzone,
-> +					     ally_prefs.right_anti_deadzone);
-> +		if (ret < 0)
-> +			hid_warn(hdev, "Failed to restore anti-deadzone: %d\n", ret);
+> +static ssize_t ally_btn_period_store(struct device *dev,
+> +				     struct ally_btn_sysfs_entry *entry,
+> +				     const char *buf, size_t count,
+> +				     enum ally_btn_period which, u8 max,
+> +				     const char *name)
+> +{
+> +	struct hid_device *hdev =3D to_hid_device(dev);
+> +	struct ally_btn_turbo_params *params;
+> +	u8 old_value, value, *field;
+> +	int ret;
+> +
+> +	ret =3D kstrtou8(buf, 10, &value);
+> +	if (ret)
+> +		return ret;
+> +	if (value > max)
+> +		return -EINVAL;
+> +
+> +	scoped_guard(mutex, &ally_prefs.lock) {
+> +		if (!ally_prefs.turbo_support)
+> +			return -EOPNOTSUPP;
+> +
+> +		params =3D ally_btn_param(entry->btn);
+> +		if (!params)
+> +			return -ENODEV;
+> +
+> +		field =3D ally_btn_period_field(params, which);
+> +		old_value =3D *field;
+> +		*field =3D value;
+> +
+> +		ret =3D ally_set_turbo_params(hdev);
+> +		if (ret) {
+> +			*field =3D old_value;
+> +			return ret;
+> +		}
 > +	}
 > +
->  	return 0;
->  }
+> +	sysfs_notify(&dev->kobj, entry->group.name, name);
+> +
+> +	return count;
+> +}
 
 [Severity: High]
-Can calling ally_set_anti_deadzone() from hid_asus_ally_init() trigger a
-runtime PM self-deadlock during USB reset-resume?
+Can calling ally_set_turbo_params() while holding ally_prefs.lock deadlock
+with USB runtime resume?
 
-During usb_runtime_resume(), udev->dev is in RPM_RESUMING and the HID
-interface is still RPM_SUSPENDED when asus_reset_resume() invokes
-hid_asus_ally_reset_resume() -> hid_asus_ally_init():
+ally_set_turbo_params() sends a feature report via asus_kbd_set_report(),
+which calls hid_hw_power(hdev, PM_HINT_FULLON) -> usb_autopm_get_interface()
+-> rpm_resume(&udev->dev, 0).  When USB autosuspend is enabled and the
+device resumes with udev->reset_resume set (for example via
+USB_QUIRK_RESET_RESUME or hub persist recovery), usb_runtime_resume() calls
+hid_asus_ally_reset_resume() and hid_asus_ally_init(), both of which acquire
+ally_prefs.lock:
 
-usb_runtime_resume()
-  udev->dev =3D RPM_RESUMING
-  usb_resume_both() -> asus_reset_resume()
-    hid_asus_ally_reset_resume() -> hid_asus_ally_init()
-      ally_set_anti_deadzone() -> asus_kbd_set_report()
-        hid_hw_power(hdev, PM_HINT_FULLON)
-          rpm_resume(&udev->dev, 0)  <-- sleeps forever on RPM_RESUMING
+ally_btn_period_store()
+  mutex_lock(&ally_prefs.lock)
+  ally_set_turbo_params()
+    ... -> asus_kbd_set_report()
+      hid_hw_power(hdev, PM_HINT_FULLON)
+        ... -> rpm_resume(&udev->dev, 0)  /* RPM_RESUMING */
+          usb_runtime_resume()
+            ... -> asus_reset_resume()
+              hid_asus_ally_reset_resume()
+                mutex_lock(&ally_prefs.lock)  <-- self-deadlock
 
-Seeing RPM_RESUMING, rpm_resume() sleeps uninterruptibly waiting for the
-current resume to finish, permanently wedging ally_prefs.lock and the USB
-device runtime PM state.
+A concurrent runtime reset-resume on another CPU hits the corresponding
+ABBA deadlock, with ally_btn_period_store() waiting in TASK_UNINTERRUPTIBLE
+on udev->dev.power.wait_queue while hid_asus_ally_reset_resume() waits on
+ally_prefs.lock.  Either case permanently wedges ally_prefs.lock and leaves
+the USB device stuck in RPM_RESUMING, hanging subsequent Ally sysfs
+accesses, USB teardown, and system suspend.
 
-Sending reset-resume reports through a helper that skips hid_hw_power()
-would avoid re-entering rpm_resume().
+Waking the device with hid_hw_power(hdev, PM_HINT_FULLON) before taking
+ally_prefs.lock would avoid inverting the lock order.
+
+[ ... ]
+
+> +static struct ally_btn_sysfs_entry *ally_create_button_attributes(struct=
+ hid_device *hdev)
+> +{
+> +	int i, ret;
+> +
+> +	scoped_guard(mutex, &ally_prefs.lock)
+> +		if (!ally_prefs.turbo_support)
+> +			return NULL;
+> +
+> +	struct ally_btn_sysfs_entry *entries __free(kfree) =3D kzalloc_objs(*en=
+tries, ALLY_BTN_MAX);
+> +	if (!entries)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	for (i =3D 0; i < ALLY_BTN_MAX; i++) {
+> +		entries[i].btn =3D i;
+> +
+> +		if (!ally_btn_param(i)) {
+> +			hid_err(hdev, "Invalid button id %d for turbo attributes\n", i);
+> +			ret =3D -EINVAL;
+> +			goto ally_btn_err_cleanup;
+> +		}
+> +
+> +		ally_btn_turbo_init_attrs(&entries[i]);
+> +		entries[i].group.name =3D ally_button_names[i];
+> +		entries[i].group.attrs =3D entries[i].attrs;
+> +
+> +		ret =3D sysfs_create_group(&hdev->dev.kobj, &entries[i].group);
+> +		if (ret < 0) {
+> +			hid_err(hdev, "Failed to create sysfs group for %s: %d\n",
+> +				ally_button_names[i], ret);
+> +			goto ally_btn_err_cleanup;
+> +		}
+> +	}
+> +
+> +	return no_free_ptr(entries);
+> +
+> +ally_btn_err_cleanup:
+> +	while (i--)
+> +		sysfs_remove_group(&hdev->dev.kobj, &entries[i].group);
+> +
+> +	return ERR_PTR(ret);
+> +}
+
+[Severity: Low]
+This isn't a runtime bug, but ally_create_button_attributes() mixes
+scope-based cleanup helpers (scoped_guard() and __free(kfree)) with
+goto-based error unwinding, contrary to kernel cleanup API conventions.
+ally_prefs_setup() similarly adds a goto err_cal_groups jump alongside
+scoped_guard(mutex, &ally_prefs.lock).  Freeing entries explicitly under
+ally_btn_err_cleanup (or unwinding without goto) would keep the error
+handling uniform.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210175858.6842=
-2-1-denis.benato@linux.dev?part=3D8
+2-1-denis.benato@linux.dev?part=3D12

@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796925562;
-	b=zWwaTRWfGcMmN6kShGrDXG6nhFtD9wfkr1/YjvpZbqAQwZJAUze2qz3d2Nhj/9+dFyqs
-	 N7VbD7HI5WF7Vmb2Zs/8ZRYSoW+3oUAvHqBMuY03hvFUA7sBLz7uocrnjZgCcSODIMJjB
-	 Q6lS8OI0NjpNRUo6uMsfEBx4CvfX2CcEkZFfGvM7fQnb/5K+XOtUmzC4T9IjgD8nzDnlU
-	 WFAff7L1+quCrWl26yIgiLX1kjyg+r2uYyDjlhpKHQeZKe5FQoNdXKDayBfy9fKRlFAfR
-	 ZHicfon34rCm867zTPIbyi0bp6+7FnL6W7cfKjQhKipPAaPYYEKUE8QSYRv0c32EPoQ==
+	b=HzNl9Wh2Tp7W2MzgSULaR2KFq1aMqXwFxqQhf6h8QW+fO3PxM6RiibwCha64qw3B0K8w
+	 /dwlRCKKhrKvYpLTx3F0m2WvGFXPCE0KLIoBHe1P/KuNMJHsVSdcWdM5CAuL+gH3/0e1d
+	 csEFCcQEF5O0RuDMJlErTobMQyNqkDZfuEMGN2W12HNJShU+Kizw8cUKAXUIEuxnl75HH
+	 KLpWbupkKmhyqExB7RxcRYsC8LmzHI4vJQj60WWCMtYZx27vCTSvZ8faQaP6FkW0R7f4m
+	 UuJIlItaicwKCCrNVNjn5U7uestPDmJtJlOuzrZ994NJzNoPqUqQmQYLbYL3xxDKNHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796925562;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jzf00e0d5FdsgNH02Wsu0Khg2i+mcjeUs6/i9QGMoFI=;
-	b=KG9RhAoeboVtL6DMUcAa+7udL/Ki7E0a4luGAeVjeQDshhdI/zLySeMotCABzIpVepxm
-	 UNogu4uTQtP095O0LO8/XnRiU7VgCVXq3Ml6tGK4s5qsILuEAwvRNeYhccDWZn+tXpTpN
-	 XLu1Nu7NOnPTN7ZflDU1J5tL8+8dIZBx6BlcHcE307P1Mj/v0eqN4l+voWfIJvathTPPt
-	 ALLXkc7Oxn5s/FwhSn0yNzjGDP/G8tUMK7abD8L5sD9iGauFcd3mnKNdupjYtpc8p6KH1
-	 UoKzAcAV+hZkz73RCr0CjD04pJh6fUFmXXP2xw8Ynd6f1IeRXpemxWPFoeoupmRDoWg==
+	bh=TO7MDOgHUrxHQsQgE+FFymF8pFCM9j7Klxu29MiDuDk=;
+	b=aqH99xZAxM0cA8dLiNs3vti+gcrhIpNogh99IDY80h7TYYm3BTsbIonofv6IbAEHATm+
+	 JQiXUE1ZE27CJ1+8W5voMopRmRJccDsDHEQjSMFTDWX2zN5uoBPNuZ8vNVCrlt83f6dOK
+	 2jCljvXiAxDfC5mshS3o1TuJkTpgndEsHedgg0phaYRaATEePe1bd/6Wg1kD+5T3N/CHS
+	 8iNassIFdzQ5gw29hTbw8AIfTWyipMkjDzaWXkNxjaq/A4ORITa9mPfsQKEiQ4nkRKsmd
+	 HTemb0PCuy5nXCsw9T7z+ZPM3cNv0/JShcN0mHoAGqzc/3RkGBsMPSMDjaqz51gxNIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wbSI5CPb;
-	arc=none smtp.remote-ip=91.218.175.97
-Received: from mta0.migadu.com (out-97.mta0.migadu.com [91.218.175.97])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oW5T3Xpc;
+	arc=none smtp.remote-ip=95.215.58.179
+Received: from mta1.migadu.com (out-179.mta1.migadu.com [95.215.58.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7736660A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDB760A2609
 	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 17:59:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7736660A2608
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BDB760A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wbSI5CPb
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oW5T3Xpc
 X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9y3ZMzAr4h2l/+a3QRl9O25f4lNM9zMF4k39J5CxQ/g=;
+DKIM-Signature: a=rsa-sha256; bh=A8UsC9uWObSeS4WxGptLUR07+oJShVZ58oyRBDLnXo8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
  t=1796925559; v=1; x=1797530359;
- b=wbSI5CPbwjvsP59FdUcIo0xmzuMxgy1A3LG/FbEom7K3ZCRvplJ8h6s4MBkgE4kFogmGrJ/c
- FYrJL4ziAn9oF3Pz1af/kX6hpJkz87t/NkXOIRgLHUGf6zkL6rqWK+D2VMQ+YPoCCjHUjTscR5A
- Lwg8GRY4ZYQDMGIQx31Djj9A=
+ b=oW5T3XpcQHyvsgkC2LTokkjdu5XZJKEdfA/+t0FYNOQFjiLSahm2ZSl+0p0v3IFKTI8yqCS/
+ dCc2GdMZ1GzCW2y8aPteORvdjB1ZYzX0bCLjGhq+ECOmWRvZ58FfgQg8Zq1Z6ytTLqLEFi0CjDJ
+ 4y/5Usx8N+5hmz+E6h886Fo4=
 X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 36acaf115a37afac;
-	Thu, 10 Dec 2026 17:59:12 +0000
-X-Mizu-Trace-ID: 36acaf115a37afac
+Received: by smtp.migadu.com with ESMTPS id f201341df8ccf8ec;
+	Thu, 10 Dec 2026 17:59:11 +0000
+X-Mizu-Trace-ID: f201341df8ccf8ec
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v17 08/19] HID: asus: add joysticks anti-deadzone configuration
-Date: Thu, 10 Dec 2026 17:58:47 +0000
-Message-ID: <20261210175858.68422-9-denis.benato@linux.dev>
+Subject: [PATCH v17 07/19] HID: asus: add triggers inner and outer range configuration
+Date: Thu, 10 Dec 2026 17:58:46 +0000
+Message-ID: <20261210175858.68422-8-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210175858.68422-1-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
@@ -85,214 +85,279 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ROG Ally devices allow configuring the anti-deadzone parameter for
-the resistive joysticks devices as over time those develops drift,
-therefore allow userspace to configure the anti-deadzone by exposing
-relevant sysfs attributes.
+ROG Ally devices allows configuring inner and outer ranges for triggers
+buttons on the back: allow userspace to configure the sensitivity by
+exposing sysfs attributes.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
 ---
- drivers/hid/hid-asus.c | 157 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 157 insertions(+)
+ drivers/hid/hid-asus.c | 225 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 225 insertions(+)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 3e20efd6b6f7..0cdd3b3886a9 100644
+index 8416d240a092..3e20efd6b6f7 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -108,6 +108,9 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+@@ -108,6 +108,11 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
  #define ASUS_ALLY_INNER_THRESHOLD_MIN 0
  #define ASUS_ALLY_INNER_THRESHOLD_MAX 50
  
-+#define ASUS_ALLY_ANTI_DEADZONE_MIN 0
-+#define ASUS_ALLY_ANTI_DEADZONE_MAX 100
++#define ASUS_ALLY_TRIGGER_RANGE_LOWER_MIN 0
++#define ASUS_ALLY_TRIGGER_RANGE_LOWER_MAX 50
++#define ASUS_ALLY_TRIGGER_RANGE_UPPER_MIN 70
++#define ASUS_ALLY_TRIGGER_RANGE_UPPER_MAX 100
 +
- #define ASUS_ALLY_TRIGGER_RANGE_LOWER_MIN 0
- #define ASUS_ALLY_TRIGGER_RANGE_LOWER_MAX 50
- #define ASUS_ALLY_TRIGGER_RANGE_UPPER_MIN 70
-@@ -872,6 +875,9 @@ static struct ally_prefs {
- 	u8 left_trigger_max;
- 	u8 right_trigger_min;
- 	u8 right_trigger_max;
+ /* Spurious HID codes sent by QUIRK_ROG_NKEY_KEYBOARD devices */
+ #define ASUS_SPURIOUS_CODE_0XEA 0xea
+ #define ASUS_SPURIOUS_CODE_0XEC 0xec
+@@ -862,6 +867,11 @@ static struct ally_prefs {
+ 	u8 left_outer_threshold;
+ 	u8 right_deadzone;
+ 	u8 right_outer_threshold;
 +
-+	u8 left_anti_deadzone;
-+	u8 right_anti_deadzone;
++	u8 left_trigger_min;
++	u8 left_trigger_max;
++	u8 right_trigger_min;
++	u8 right_trigger_max;
  } ally_prefs = {
  	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
  };
-@@ -1355,11 +1361,153 @@ static struct device_attribute dev_attr_right_joystick_outer_threshold =
- static struct device_attribute dev_attr_right_joystick_outer_threshold_range =
- 	__ATTR(outer_threshold_range, 0444, right_joystick_outer_threshold_range_show, NULL);
+@@ -1375,9 +1385,213 @@ static const struct attribute_group ally_right_joystick_axis_group = {
+ 	.attrs = right_joystick_axis_attrs,
+ };
  
 +/**
-+ * ally_set_anti_deadzone() - Send the joystick anti-deadzone values to the device
-+ * @hdev: HID device the packet is sent on
-+ * @left: Anti-deadzone of the left joystick
-+ * @right: Anti-deadzone of the right joystick
++ * ally_set_trigger_ranges() - Set the gamepad trigger travel ranges
++ * @hdev: HID device the command packet is sent on
++ * @left_min: left trigger minimum (start of travel)
++ * @left_max: left trigger maximum (end of travel)
++ * @right_min: right trigger minimum (start of travel)
++ * @right_max: right trigger maximum (end of travel)
 + *
-+ * Context: Caller must hold ally_prefs.lock.
-+ *
-+ * Return: 0 on success, -%EOPNOTSUPP if the device does not support
-+ * anti-deadzone, -%ENOMEM if the command buffer cannot be allocated, or a
-+ * negative error code if sending the packet fails.
++ * Context: Caller holds ally_prefs.lock.
++ * Return: 0 on success, -ENOMEM if the command buffer cannot be allocated,
++ * or a negative errno if sending the packet fails.
 + */
-+static int ally_set_anti_deadzone(struct hid_device *hdev, u8 left, u8 right)
++static int ally_set_trigger_ranges(struct hid_device *hdev, u8 left_min, u8 left_max,
++				   u8 right_min, u8 right_max)
 +{
-+	const u8 payload[] = { left, right };
++	const u8 payload[] = { left_min, left_max, right_min, right_max };
 +	size_t buf_len;
 +	int ret;
 +
-+	if (!ally_prefs.anti_deadzone_support) {
-+		hid_dbg(hdev, "Anti-deadzone not supported on this device\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_ANTI_DEADZONE,
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_TRIGGER_RANGE,
 +					       payload, sizeof(payload),
 +					       &buf_len);
++
 +	if (!buf)
 +		return -ENOMEM;
 +
 +	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
 +	if (ret < 0) {
-+		hid_err(hdev, "Failed to set anti-deadzone values: %d\n", ret);
++		hid_err(hdev, "Failed to set trigger ranges: %d\n", ret);
 +		return ret;
 +	}
 +
 +	return 0;
 +}
 +
-+/* Indices into ally_anti_deadzones[] */
-+enum ally_joystick {
-+	ALLY_LEFT_JOYSTICK,
-+	ALLY_RIGHT_JOYSTICK,
-+};
-+
-+static u8 *const ally_anti_deadzones[] = {
-+	[ALLY_LEFT_JOYSTICK]  = &ally_prefs.left_anti_deadzone,
-+	[ALLY_RIGHT_JOYSTICK] = &ally_prefs.right_anti_deadzone,
-+};
-+
-+static ssize_t ally_anti_deadzone_show(struct device *dev, char *buf,
-+				       enum ally_joystick which)
++static void ally_trigger_defaults(void)
 +{
 +	guard(mutex)(&ally_prefs.lock);
 +
-+	if (!ally_prefs.anti_deadzone_support) {
-+		hid_dbg(to_hid_device(dev), "Anti-deadzone not supported on this device\n");
-+		return -EOPNOTSUPP;
-+	}
++	if (ally_prefs.initialized)
++		return;
 +
-+	return sysfs_emit(buf, "%u\n", *ally_anti_deadzones[which]);
++	ally_prefs.left_trigger_min = ASUS_ALLY_TRIGGER_RANGE_LOWER_MIN;
++	ally_prefs.left_trigger_max = ASUS_ALLY_TRIGGER_RANGE_UPPER_MAX;
++	ally_prefs.right_trigger_min = ASUS_ALLY_TRIGGER_RANGE_LOWER_MIN;
++	ally_prefs.right_trigger_max = ASUS_ALLY_TRIGGER_RANGE_UPPER_MAX;
 +}
 +
-+static ssize_t ally_anti_deadzone_store(struct device *dev, const char *buf,
-+					size_t count, enum ally_joystick which,
-+					const char *group)
++/* Indices into ally_trigger_limits[] */
++enum ally_trigger_limit {
++	ALLY_LEFT_MIN,
++	ALLY_LEFT_MAX,
++	ALLY_RIGHT_MIN,
++	ALLY_RIGHT_MAX,
++};
++
++static u8 * const ally_trigger_limits[] = {
++	[ALLY_LEFT_MIN]  = &ally_prefs.left_trigger_min,
++	[ALLY_LEFT_MAX]  = &ally_prefs.left_trigger_max,
++	[ALLY_RIGHT_MIN] = &ally_prefs.right_trigger_min,
++	[ALLY_RIGHT_MAX] = &ally_prefs.right_trigger_max,
++};
++
++static ssize_t ally_trigger_limit_show(char *buf, enum ally_trigger_limit which)
 +{
-+	u8 value, dz[ARRAY_SIZE(ally_anti_deadzones)];
++	guard(mutex)(&ally_prefs.lock);
++
++	if (!ally_prefs.user_cal_support)
++		return -EOPNOTSUPP;
++
++	return sysfs_emit(buf, "%u\n", *ally_trigger_limits[which]);
++}
++
++static ssize_t ally_trigger_limit_store(struct device *dev, const char *buf,
++					size_t count,
++					enum ally_trigger_limit which,
++					int lo, int hi,
++					const char *group, const char *name)
++{
++	u8 value, v[ARRAY_SIZE(ally_trigger_limits)];
 +	struct hid_device *hdev = to_hid_device(dev);
-+	unsigned int i;
++	size_t i;
 +	int ret;
 +
 +	ret = kstrtou8(buf, 10, &value);
-+	if (ret || value > ASUS_ALLY_ANTI_DEADZONE_MAX)
++	if (ret || value < lo || value > hi)
 +		return -EINVAL;
 +
 +	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!ally_prefs.anti_deadzone_support) {
-+			hid_dbg(hdev, "Anti-deadzone not supported on this device\n");
++		if (!ally_prefs.user_cal_support)
 +			return -EOPNOTSUPP;
-+		}
 +
-+		for (i = 0; i < ARRAY_SIZE(dz); i++)
-+			dz[i] = *ally_anti_deadzones[i];
-+		dz[which] = value;
++		for (i = 0; i < ARRAY_SIZE(v); i++)
++			v[i] = *ally_trigger_limits[i];
++		v[which] = value;
 +
-+		ret = ally_set_anti_deadzone(hdev, dz[ALLY_LEFT_JOYSTICK],
-+					dz[ALLY_RIGHT_JOYSTICK]);
++		ret = ally_set_trigger_ranges(hdev, v[ALLY_LEFT_MIN], v[ALLY_LEFT_MAX],
++					      v[ALLY_RIGHT_MIN], v[ALLY_RIGHT_MAX]);
 +		if (ret)
 +			return ret;
 +
-+		*ally_anti_deadzones[which] = value;
++		*ally_trigger_limits[which] = value;
 +	}
 +
-+	sysfs_notify(&dev->kobj, group, "anti_deadzone");
++	sysfs_notify(&dev->kobj, group, name);
 +
 +	return count;
 +}
 +
-+/* Generates <side>_joystick_anti_deadzone_{show,store,range_show}. */
-+#define ALLY_ANTI_DEADZONE_FUNCS(side, SIDE)						\
-+static ssize_t side##_joystick_anti_deadzone_show(struct device *dev,			\
-+						struct device_attribute *attr,		\
-+						char *buf)				\
-+{											\
-+	return ally_anti_deadzone_show(dev, buf, ALLY_##SIDE##_JOYSTICK);		\
-+}											\
-+											\
-+static ssize_t side##_joystick_anti_deadzone_store(struct device *dev,			\
-+						struct device_attribute *attr,		\
-+						const char *buf, size_t count)		\
-+{											\
-+	return ally_anti_deadzone_store(dev, buf, count, ALLY_##SIDE##_JOYSTICK,	\
-+					#side "_joystick_axis");			\
-+}											\
-+											\
-+static ssize_t side##_joystick_anti_deadzone_range_show(struct device *dev,		\
-+							struct device_attribute *attr,	\
-+							char *buf)			\
-+{											\
-+	return sysfs_emit(buf, "%u %u\n", ASUS_ALLY_ANTI_DEADZONE_MIN,			\
-+			  ASUS_ALLY_ANTI_DEADZONE_MAX);					\
++/*
++ * Generates <side>_trigger_range_<limit>_limit_{show,store,range_show}.
++ * @lo is the lowest value the store accepts; it is 0 (no check) for the
++ * "lower" limits, matching the original code, which only checked the maximum.
++ */
++#define ALLY_TRIGGER_LIMIT_FUNCS(side, limit, LIMIT, which, lo)					\
++static ssize_t side##_trigger_range_##limit##_limit_show(struct device *dev,			\
++							 struct device_attribute *attr,		\
++							 char *buf)				\
++{												\
++	return ally_trigger_limit_show(buf, which);						\
++}												\
++												\
++static ssize_t side##_trigger_range_##limit##_limit_store(struct device *dev,			\
++							  struct device_attribute *attr,	\
++							  const char *buf,			\
++							  size_t count)				\
++{												\
++	return ally_trigger_limit_store(dev, buf, count, which, lo,				\
++					ASUS_ALLY_TRIGGER_RANGE_##LIMIT##_MAX,			\
++					#side "_trigger", "range_" #limit "_limit");		\
++}												\
++												\
++static ssize_t side##_trigger_range_##limit##_limit_range_show(struct device *dev,		\
++							       struct device_attribute *attr,	\
++							       char *buf)			\
++{												\
++	return sysfs_emit(buf, "%u %u\n", ASUS_ALLY_TRIGGER_RANGE_##LIMIT##_MIN,		\
++			  ASUS_ALLY_TRIGGER_RANGE_##LIMIT##_MAX);				\
 +}
 +
-+ALLY_ANTI_DEADZONE_FUNCS(left, LEFT)
-+ALLY_ANTI_DEADZONE_FUNCS(right, RIGHT)
++ALLY_TRIGGER_LIMIT_FUNCS(left,  lower, LOWER, ALLY_LEFT_MIN,  0)
++ALLY_TRIGGER_LIMIT_FUNCS(left,  upper, UPPER, ALLY_LEFT_MAX,  ASUS_ALLY_TRIGGER_RANGE_UPPER_MIN)
++ALLY_TRIGGER_LIMIT_FUNCS(right, lower, LOWER, ALLY_RIGHT_MIN, 0)
++ALLY_TRIGGER_LIMIT_FUNCS(right, upper, UPPER, ALLY_RIGHT_MAX, ASUS_ALLY_TRIGGER_RANGE_UPPER_MIN)
 +
-+static struct device_attribute dev_attr_left_joystick_anti_deadzone =
-+	__ATTR(anti_deadzone, 0644, left_joystick_anti_deadzone_show,
-+	       left_joystick_anti_deadzone_store);
++static struct device_attribute dev_attr_left_trigger_range_lower_limit =
++	__ATTR(range_lower_limit, 0644, left_trigger_range_lower_limit_show,
++	       left_trigger_range_lower_limit_store);
 +
-+static struct device_attribute dev_attr_left_joystick_anti_deadzone_range =
-+	__ATTR(anti_deadzone_range, 0444, left_joystick_anti_deadzone_range_show, NULL);
++static struct device_attribute dev_attr_left_trigger_range_lower_limit_range =
++	__ATTR(range_lower_limit_range, 0444,
++	       left_trigger_range_lower_limit_range_show, NULL);
 +
-+static struct device_attribute dev_attr_right_joystick_anti_deadzone =
-+	__ATTR(anti_deadzone, 0644, right_joystick_anti_deadzone_show,
-+	       right_joystick_anti_deadzone_store);
++static struct device_attribute dev_attr_left_trigger_range_upper_limit =
++	__ATTR(range_upper_limit, 0644, left_trigger_range_upper_limit_show,
++	       left_trigger_range_upper_limit_store);
 +
-+static struct device_attribute dev_attr_right_joystick_anti_deadzone_range =
-+	__ATTR(anti_deadzone_range, 0444, right_joystick_anti_deadzone_range_show, NULL);
++static struct device_attribute dev_attr_left_trigger_range_upper_limit_range =
++	__ATTR(range_upper_limit_range, 0444,
++	       left_trigger_range_upper_limit_range_show, NULL);
 +
- static struct attribute *left_joystick_axis_attrs[] = {
- 	&dev_attr_left_joystick_inner_threshold.attr,
- 	&dev_attr_left_joystick_outer_threshold.attr,
- 	&dev_attr_left_joystick_inner_threshold_range.attr,
- 	&dev_attr_left_joystick_outer_threshold_range.attr,
-+	&dev_attr_left_joystick_anti_deadzone.attr,
-+	&dev_attr_left_joystick_anti_deadzone_range.attr,
- 	NULL
++static struct device_attribute dev_attr_right_trigger_range_lower_limit =
++	__ATTR(range_lower_limit, 0644, right_trigger_range_lower_limit_show,
++	       right_trigger_range_lower_limit_store);
++
++static struct device_attribute dev_attr_right_trigger_range_lower_limit_range =
++	__ATTR(range_lower_limit_range, 0444,
++	       right_trigger_range_lower_limit_range_show, NULL);
++
++static struct device_attribute dev_attr_right_trigger_range_upper_limit =
++	__ATTR(range_upper_limit, 0644, right_trigger_range_upper_limit_show,
++	       right_trigger_range_upper_limit_store);
++
++static struct device_attribute dev_attr_right_trigger_range_upper_limit_range =
++	__ATTR(range_upper_limit_range, 0444,
++	       right_trigger_range_upper_limit_range_show, NULL);
++
++static struct attribute *left_trigger_attrs[] = {
++	&dev_attr_left_trigger_range_lower_limit.attr,
++	&dev_attr_left_trigger_range_upper_limit.attr,
++	&dev_attr_left_trigger_range_lower_limit_range.attr,
++	&dev_attr_left_trigger_range_upper_limit_range.attr,
++	NULL
++};
++
++static struct attribute *right_trigger_attrs[] = {
++	&dev_attr_right_trigger_range_lower_limit.attr,
++	&dev_attr_right_trigger_range_upper_limit.attr,
++	&dev_attr_right_trigger_range_lower_limit_range.attr,
++	&dev_attr_right_trigger_range_upper_limit_range.attr,
++	NULL
++};
++
++static const struct attribute_group ally_left_trigger_group = {
++	.name = "left_trigger",
++	.attrs = left_trigger_attrs,
++};
++
++static const struct attribute_group ally_right_trigger_group = {
++	.name = "right_trigger",
++	.attrs = right_trigger_attrs,
++};
+ static const struct attribute_group *const ally_cal_attr_groups[] = {
+ 	&ally_left_joystick_axis_group,
+ 	&ally_right_joystick_axis_group,
++	&ally_left_trigger_group,
++	&ally_right_trigger_group,
  };
  
-@@ -1368,6 +1516,8 @@ static struct attribute *right_joystick_axis_attrs[] = {
- 	&dev_attr_right_joystick_outer_threshold.attr,
- 	&dev_attr_right_joystick_inner_threshold_range.attr,
- 	&dev_attr_right_joystick_outer_threshold_range.attr,
-+	&dev_attr_right_joystick_anti_deadzone.attr,
-+	&dev_attr_right_joystick_anti_deadzone_range.attr,
- 	NULL
- };
+ static struct attribute *ally_config_attrs[] = {
+@@ -1412,6 +1626,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
  
-@@ -1946,6 +2096,13 @@ static int hid_asus_ally_init(struct hid_device *hdev)
- 			hid_warn(hdev, "Failed to restore trigger ranges: %d\n", ret);
+ 	ally_vibration_defaults();
+ 	ally_joystick_defaults();
++	ally_trigger_defaults();
+ 
+ 	scoped_guard(mutex, &ally_prefs.lock) {
+ 		if (!ally_prefs.initialized) {
+@@ -1721,6 +1936,16 @@ static int hid_asus_ally_init(struct hid_device *hdev)
+ 			hid_warn(hdev, "Failed to restore joystick thresholds: %d\n", ret);
  	}
  
-+	if (ally_prefs.initialized && ally_prefs.anti_deadzone_support) {
-+		ret = ally_set_anti_deadzone(hdev, ally_prefs.left_anti_deadzone,
-+					     ally_prefs.right_anti_deadzone);
++	if (ally_prefs.initialized && ally_prefs.user_cal_support) {
++		ret = ally_set_trigger_ranges(hdev,
++					      ally_prefs.left_trigger_min,
++					      ally_prefs.left_trigger_max,
++					      ally_prefs.right_trigger_min,
++					      ally_prefs.right_trigger_max);
 +		if (ret < 0)
-+			hid_warn(hdev, "Failed to restore anti-deadzone: %d\n", ret);
++			hid_warn(hdev, "Failed to restore trigger ranges: %d\n", ret);
 +	}
 +
  	return 0;

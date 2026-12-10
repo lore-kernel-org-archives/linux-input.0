@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916574;
-	b=q46Gc3qpaAgWCQgUFjYqbu3zQZCZGJXq1kY6Yp7fKmfKMm6jhE7923+4W2T+UkTH5/4X
-	 uzoiN6lUru6JBu6o/nu/7wDArYNa26+SS6bnvRYaj4s4q4zr1aV8iGylSrgCGcGyMm56X
-	 cFxgNinPJXkzcvlKD5QnNp+ttP42gA+4DLYeCAUeksAIVbON/5KK+M3Tc1l5dAAxwRkuJ
-	 9NbFjGRBFvsho2/VtSKG7Cef/vQu9zybhhOnKxU/UHTkkamLzMhZxrwi+1lkWJm1AExVu
-	 +rwrpBqp3JVn6KwhycL7gs85XI9eocB41qHQTwdaF8ZzmR9Ec+xq+w0Z+7+4BWZ0jkQ==
+	t=1796916581;
+	b=jMlgtAVzhhK9f7NgdSc1GAavpuxQEru05ZPXHeXAs0a8pggg5x9TjPVQOfuHS04WsgTR
+	 uwujq2AothI17CgDzM8idyWodQtE+AZe4683Xh9EtFYlzv0Z+R/+DauyqAv0wfNch+OeI
+	 vbsWwlHW7JF44eUEAmnG+1eJZeEmTu3Lk5xPdzqtaT+IYJOEvUUpZBDK4Q7MJQwXV3e6m
+	 VMJ3jhCYKqv1+VjRLv6tzqlFf75C6X5maDYKRjyfz+6KHtVA0Mn3Q6slIlcpBnALvIDLV
+	 rVYaJn4vy0WHnmanHkO5Z/SyAN3UewUfUOU/+9Gzs/UA5Q7JfZJjIF0HaZ/4zKue14w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916581;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pr30Ls4cxwP70U4siUprFdMKqJ4xQ5PzCQPYsCNJkWE=;
-	b=RVv/wnI7whSIgO1cP+QUEsV1SGiFYRBDJu1T9gvzIizrFLu2iLCSCZ6BOnCke0Z4Imqy
-	 MopyXYjEeGKSQsJSf8AK/BQqDbpq6oyc7D5kT9EUjWhh7eEV/QT4AGEQYRloyr6lnGl+L
-	 N785IiA8ypoqwEem2BgUNTxGYTv2IIO2ba7f6TffqMtr6UOSP2YWUus5rhnTmdTB2Lhug
-	 PSlKJ8ZcKdJbt3bQ5iqq20HlnVZADD/DoSoFXeFmmsRb1KVuMyQ9RgAhwSvl08//kVt98
-	 3DGTRSyA4BEx3pDeSOH0CDvG2wlsnLqCPmjw9JDxIU45UHd4vhuXt3V/vLGdTN8H6CA==
+	bh=WvmAd5DIXpBTVQgIhzMjdp5s1anP0IWElSdqO2IZDfc=;
+	b=XsVamijUPQA2Jz2jTLo5X5XAv9NylqI3AkFQSaBmMNFh1nQEdugTwyNdLcBdXRLYekNN
+	 oJFieR6NjbgQ4DvlkaY8cuEMiM6/tjs0VP0Vbk3eNzFNOi4EddtI1B+i5ba3EHMejFLDK
+	 zYUOZDTN7P4e9EOIhMHJ1NZPOw+3EcgVco50MNnMibFnxcwjOlaWCniXEXuy017MpIwDd
+	 5dpwRtTTUYVrGPDt0q8Rf960SCb5sz7wMfzSI14SZ0b/AOjo609CL4tziUGFjg8EGoVK6
+	 nJtnMxSOcGvQFotoh0zMoCQVYYG9l+nnkE84uJkWzP7DBPC9W/p9pcAYmcjSK9OyO4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khFK9lVE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXhxSNpl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9AF606A32D;
-	Thu, 10 Dec 2026 15:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624CD606A32F;
+	Thu, 10 Dec 2026 15:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khFK9lVE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28ED41F0092B;
-	Thu, 10 Dec 2026 15:29:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXhxSNpl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3781F00A07;
+	Thu, 10 Dec 2026 15:29:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916574;
-	bh=pr30Ls4cxwP70U4siUprFdMKqJ4xQ5PzCQPYsCNJkWE=;
+	s=k20260515; t=1796916581;
+	bh=WvmAd5DIXpBTVQgIhzMjdp5s1anP0IWElSdqO2IZDfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=khFK9lVEYUiyBENhI2wyJjeZdJ4KUGoBjoiwJASHmgz42yRzA4RGcMjnG5hexYMV7
-	 vOOCKpEVKC5dCbf3C6MKFznCss7Y0j/OBzO2crrYtiZD6u70u7hqXvvmrX6mt0OQtl
-	 kC8t4ABykf2Raop/S0CLU+i+ixRnCBFVwKKnDm2yKk+HEhVXRb23euLAtdFZTgDLNs
-	 ZOI012E+GDyNop4OcbxWmowSlgTpJ/TPpUvx6NpZ13wqz1sQdee4IUYISaEJ53KhCY
-	 CBPXt1C7SQyCaLSQ1Cz+Xs+1qTvlQHSEpDISdZ2dEcTvknzztPWIOTS2BJBg9X1mqN
-	 dhuZvVHZ+Q9RA==
+	b=VXhxSNplU685r5HnLDPQziLxyGYmbETVno6ToPULqyLsUxh5H68RtQa4QsjQMES/c
+	 wgHHl3cMykzAZ5dcWOZHHcAn+QetnKmGTp0/rMJFBBY/w/1llNkitOuiVjaLOPy6Mc
+	 F/nNxxSyWT3015vUClja6+lCy99cZCxFXdtSD38bwYAN9EAjxUgva+Z01immtBZ0H7
+	 YFSzmziXTwYYzPCEY4jHcFye2+7bXUUpfaYSjzGjdxu3/xu8wWDB9cdkqAvt8cE0a9
+	 UCzZNQ4JxMrS+glrjeTmbWC02EginJAOFIrSlthQvs8kpAdf2/serVrYQh+wPLO1u5
+	 9ovA08e34yjWg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Hans de Goede <hansg@kernel.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Dan Murphy <dmurphy@ti.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jeff LaBundy <jeff@labundy.com>,
 	linux-input@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 4/5] Input: drv2667 - disable haptics work across suspend and resume
-Date: Thu, 10 Dec 2026 15:28:32 +0000
-Message-ID: <20261210152859.2691009-5-lee@kernel.org>
+Subject: [PATCH v2 5/5] Input: goodix_berlin_spi - validate SPI max transfer size
+Date: Thu, 10 Dec 2026 15:28:33 +0000
+Message-ID: <20261210152859.2691009-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210152859.2691009-1-lee@kernel.org>
 References: <20261210152859.2691009-1-lee@kernel.org>
@@ -63,88 +65,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-drv2667_suspend() puts the device into standby and disables its
-regulator without stopping haptics->work.  A pending or timer-scheduled
-haptics worker can therefore execute I2C regmap transactions while the
-chip is unpowered or the I2C bus is suspended, including when the input
-device is inhibited.
+goodix_berlin_spi_probe() subtracts the SPI read and write prefix
+lengths from spi_max_transfer_size() without checking that max_size
+exceeds both prefix lengths.  A controller reporting a small maximum
+transfer size causes an unsigned size_t underflow (or zero
+max_raw_read/write), bypassing regmap transfer chunking.
 
-Call disable_work_sync() unconditionally in drv2667_suspend() before
-entering standby (re-enabling on suspend error) and call enable_work()
-unconditionally in drv2667_resume() so the disable count always remains
-balanced across suspend/resume cycles.
+Return -EINVAL if max_size is not strictly greater than both the read
+and write prefix lengths.
 
-Fixes: 1c24622572d6 ("Input: add support for the DRV2667 haptic driver")
-Closes: https://sashiko.dev/#/bug/linux-b8ddefd2-393d-487e-8c76-2dbc5ef46b64
+Fixes: 3aa182bbc5b6 ("Input: goodix-berlin - add SPI support for Goodix Berlin Touchscreen IC")
+Closes: https://sashiko.dev/#/bug/linux-a8b8e506-08b4-44c4-bf67-3c8ef31c6da7
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/input/misc/drv2667.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/input/misc/drv2667.c b/drivers/input/misc/drv2667.c
-index 18cf689d7ef7..3326aeb9874e 100644
---- a/drivers/input/misc/drv2667.c
-+++ b/drivers/input/misc/drv2667.c
-@@ -405,12 +405,15 @@ static int drv2667_suspend(struct device *dev)
+v1 => v2:
+ - Drop the match_data NULL check and only validate max_size as requested
+   by Dmitry Torokhov
+ drivers/input/touchscreen/goodix_berlin_spi.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/input/touchscreen/goodix_berlin_spi.c b/drivers/input/touchscreen/goodix_berlin_spi.c
+index 01f850f484c2..c01e37aa3d94 100644
+--- a/drivers/input/touchscreen/goodix_berlin_spi.c
++++ b/drivers/input/touchscreen/goodix_berlin_spi.c
+@@ -140,6 +140,9 @@ static int goodix_berlin_spi_probe(struct spi_device *spi)
+ 		return error;
  
- 	guard(mutex)(&haptics->input_dev->mutex);
+ 	max_size = spi_max_transfer_size(spi);
++	if (max_size <= max_t(size_t, ic_data->read_prefix_len,
++			      GOODIX_BERLIN_SPI_WRITE_PREFIX_LEN))
++		return -EINVAL;
  
-+	disable_work_sync(&haptics->work);
-+
- 	if (input_device_enabled(haptics->input_dev)) {
- 		error = regmap_update_bits(haptics->regmap, DRV2667_CTRL_2,
- 					   DRV2667_STANDBY, DRV2667_STANDBY);
- 		if (error) {
- 			dev_err(dev, "Failed to set standby mode\n");
- 			regulator_disable(haptics->regulator);
-+			enable_work(&haptics->work);
- 			return error;
- 		}
- 
-@@ -420,6 +423,7 @@ static int drv2667_suspend(struct device *dev)
- 			regmap_update_bits(haptics->regmap,
- 					   DRV2667_CTRL_2,
- 					   DRV2667_STANDBY, 0);
-+			enable_work(&haptics->work);
- 			return error;
- 		}
- 	}
-@@ -430,7 +434,7 @@ static int drv2667_suspend(struct device *dev)
- static int drv2667_resume(struct device *dev)
- {
- 	struct drv2667_data *haptics = dev_get_drvdata(dev);
--	int error;
-+	int error = 0;
- 
- 	guard(mutex)(&haptics->input_dev->mutex);
- 
-@@ -438,7 +442,7 @@ static int drv2667_resume(struct device *dev)
- 		error = regulator_enable(haptics->regulator);
- 		if (error) {
- 			dev_err(dev, "Failed to enable regulator\n");
--			return error;
-+			goto out;
- 		}
- 
- 		error = regmap_update_bits(haptics->regmap, DRV2667_CTRL_2,
-@@ -446,12 +450,13 @@ static int drv2667_resume(struct device *dev)
- 		if (error) {
- 			dev_err(dev, "Failed to unset standby mode\n");
- 			regulator_disable(haptics->regulator);
--			return error;
-+			goto out;
- 		}
--
- 	}
- 
--	return 0;
-+out:
-+	enable_work(&haptics->work);
-+	return error;
- }
- 
- static DEFINE_SIMPLE_DEV_PM_OPS(drv2667_pm_ops, drv2667_suspend, drv2667_resume);
+ 	regmap_config = goodix_berlin_spi_regmap_conf;
+ 	regmap_config.max_raw_read = max_size - ic_data->read_prefix_len;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

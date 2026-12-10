@@ -1,86 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938612;
-	b=ObKbY8Heykz0dXdHqxA9tvozTnRU8C/rpCwXC6W4BaTJ4BboL+s/PFcPdy0qtiypWo06
-	 ruvWfZdQEdkb1vPNLBTGRO7bfmipfdQrzYGTUyv3iLKUllUt/VXxDAqPhv4thk24sZxK2
-	 5jpX9XIoVG1s5/JyEaUUf1OZpwVHnbIigLZJJ8gQ/kD0U53w7XrDdN5RZE/2riYWsCQCB
-	 uR6rlGoaj8IdaDNucQOlhBJ99bn0Bqw3XzCdQ5ydmWMqlNB4kqNtds6Qx5NrylpYfQwyW
-	 B50yputrtSJP0smsnHUY4Yk6wSqT4qp3OsvYdWZIL1uI806qCeFXieJbY9LRZU7xOGA==
+	t=1796938809;
+	b=Nh+UMTWWU6yO3UJQ7GA7rnpf6O8qq9RSwJaZmJ+IjUCuP+JBLuEpYVsrntfc5PPsAysp
+	 TA/ahz5rRN33idDuFpE6ag3cSw6CBRKNrAknybS6Xuq/R+HehyI5NzNZd3Lw8jJnRYrtJ
+	 wmOUeoGrT4MWia1oS0Ze1RrpqSUjgX0NRmjhs5EbZ2d9Is49tDjyP1ElNJWVger985jK4
+	 XU7WiLnDV5nQ0Kr1UEznynhTzGXU5ftlDx0Byy8lcjZ0O/XVszC4T2wQeXfoq7pJTgD5Y
+	 D17rosHmQGkwXQEM8YnlRHVHCg1Y+N1RW2jDQZwNuRLnWJ6TGGEdp+PoOudWfG5MTOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938809;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=wlCZ2CtygHjg9KE5rd8xTMEbEVRKjPX2GZwEWkrCoFo=;
-	b=nDBG445z/qmuQrY70YYo8Pjwu9Ziakmnu30KTHkMqnwlHkgKuImmRQtMTv8MICB71XDl
-	 om73OsCS8ynky1UKKNupS7DwM7JAbI3sl7gXZM268lK4K8UCkF0nnIsKkKbI4FeJ4bs8j
-	 HemMcAVzc+j2qhyNIRRKrjuS3IZXSukvgTANYBuzWyqkjzkf8SPHGS7oZv0GezV7GkE2k
-	 rUWe8ulfQEsWHCR0D/Ph6yBSPUMXtokJflOInhjQprRd8geeVaIr04HsroE3KcmGS448W
-	 JGhsFRKxnOG18ZZJH+4FPjNHyAL2lQ5ogE8exDJVX6YTTra//lrQre9y9jMKy66705Q==
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wlHa3GZnGGIq5UACdVORy6klVLoL3rRXBHkXThyMOAI=;
+	b=DUSRDiRyrury2tj1nBqCjU1WBflmc+mRkDfE01UuUsRb0sTDmpmb3gk4bclPMv1U8dWg
+	 xET/HF1SHkR0PYmpmzLbYqBFYbJi7QosmzWx4eF1ENy6nMO1twBKhZLyMxfOsRWPYPu01
+	 GmJtWrLs81qPK31/YA5zzvlkUNLKeZBX+76lFAa1PUoPK7MINlc5jrz9isakdDrFBqPe8
+	 TK20Qz/AS8Dih5L+w1ProqCgHuZtKpS2MNzV1wZd/AcmKsRYQtAZrfnia2uRFHbCr7bpl
+	 KMDLdDhgBpWGFmlzg7r5FuZ6FTPs2ztbCKula9B3qYSy09uwudggY2XlF6jSp6VPm9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=O4tAkInl;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MLc9d297;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 805E2606A327
-	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 21:36:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 805E2606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52C3606A31D
+	for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 21:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52C3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=O4tAkInl
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so402782eec.1
-        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 13:36:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MLc9d297
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so26489eec.1
+        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 13:40:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796938611; x=1797543411; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wlCZ2CtygHjg9KE5rd8xTMEbEVRKjPX2GZwEWkrCoFo=;
-        b=O4tAkInlFF2MiEFziuSaD3XYQn8POgCvJorY7JkHhcOLL/3z1EsJErHLV34Exn3xdv
-         NZz55VdiwX8366Tq21ZngWmtD0WIiPEdLCNOyqo+0VyNYkXZ/z2fUE/qegKSuTHxkYJp
-         6e49m59ilCZO0MVpnCaNEfL8KS/JsrJ+ips9CZeRMwQejt7aIwFlpBPrMnBPP51pcRCv
-         i4Zc74FcH4g1ibNYG9BE/EoK2G6+08H0enZNhlr84q1FV9Zb93DQ1717IGs7Puyj+VaG
-         BDySpddOudStg/WyDZTG6hsOIJsSH1NhtDIgNXM0PasizIkAV3VS3bMf///dydNkYm/P
-         A9tg==
+        d=kernel.dk; s=google; t=1796938808; x=1797543608; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wlHa3GZnGGIq5UACdVORy6klVLoL3rRXBHkXThyMOAI=;
+        b=MLc9d2974kfADpy1uPvqSq17MK5AgL6XyXWlUBO/iW5xwyyT/PSUaBFeZFoTQmzZWN
+         +OBMhA2m+mNq0LRNBnsYJOrJ/xMYDXkFnlnLmT6nkPctdAMrT+IbYNOIQybtkPI8rh42
+         S6ggx+KHlz5j8/YRGKei1Hedj7r/d8WP023MPEwqboTxAT5XpLbb+ds6gu+IYEzBJghn
+         FzNuBluqHH2fV7/mWx5a6uNmbsE9w30DSZAQLDzczvPRzbsIC8/mhIO359UaTQy7g3MN
+         lrMPUyx4tX76S1ETTJ50Mpo7LQ37CAuvZUo0Xw+vXsEp9kqfXkHi+MmnwEFKBX7iHY3S
+         SmCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938611; x=1797543411;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796938808; x=1797543608;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wlCZ2CtygHjg9KE5rd8xTMEbEVRKjPX2GZwEWkrCoFo=;
-        b=KzdguY9TP3kE8ftraMXzH6A1634Z/ZSey+fcnvqYop551J7TeZM7mgmTfyaOOTu+wc
-         NcsdmZGFJbCJhzs9tSPZb36twxEhvwU6hKVbMeLRX5n+n4Mi+Tip0VSH22lL7scejunS
-         auG72uNJqwnByuIJsVwYQys7Rx3h3dg8pKLP3F1MCk4g9+AL+41xNROJRbk3YBna9oSw
-         m524YcCY4i1B6Fi232caOYcQXYrSYbX0g1Gi3IX9/0N51XAlm8PoVnFJbHlIGHsHdLla
-         en64G45vQPUHAIWMq+Ux/8KcPtRip1+yjpBgafLdZgrQNaKix1ynKVOK2+qIXZ2JiJfe
-         cAuw==
-X-Gm-Message-State: AB4q+uFDJ4RXFTTvCVlJgrtuz89WMIo+KworiyILlhspKpD7uEINKwzs
-	1WveJfHf9MYmZN+Pl3n7RFvpPONlwwwS6LLeyY2ArIAIrIGpIkLMdY5Fq5xOnY4L1UQ=
-X-Gm-Gg: AZFdTZc5zCgdiD+EfQdc9cIOSeegc8tm/SxQBLtI9xLVHh0O1jlmVbhBCKf1n2Ihd82
-	f6/lqLvLnhHa3+z4li0WYky9Ugs/8A7B9QDMmDBiVi6Ou7r59wU7h775XlwhjgLTDoKnMEhzrs1
-	Bd6oNiCva7FumriBTPn1dcyg1GAq7vdHlcU8CzOUlX3Uoa2RqVaVndcDGUlq7WIl1Vi/lP0Kn5L
-	uLv37HhNpeXiH2aB8dmMQbfDZDVzQi6GxILJ7oQsba3JARoOvnYUql2oGr9N9K1m5eHU9ueJ6xY
-	2YWt7BXo+5HRDTmkLPdVsqzXNtqkjTf66HogemHN6xOevfF7oWeKoRB+Cl0jsFEgXGCuDJRzsw2
-	ZDkMzcsYXjYT53FShg7M5K/xRwILun5uLoHKJISlezsDG3d82oGN/tycey11zkYTLe+HfUGCpnA
-	YulAZewXFNtT4391FxO1peC3wfssTHTEgfozyiRRWiiVZeEeSbqgF4j5CfTI2zy413bkLhYMrTc
-	MNRexFaZ07ukiJQ+up7YL0Ri68ZySBzVHwLAZDAWsiXrcysfUEBw+l9PHeQnv0fmPSe8btTaQm2
-	KqGjH/W1BXsTg/z3Kq2r2nM/wPTgt1nhlruq9A9UAc9uYjrMBNCu0lxEmL0LeGJoaIZaTO/zeh8
-	vGbgLeqGn+P5bMv1pkAMXQhEfyfWTXMMNKbg8nQQq0Yh/1SBq
-X-Received: by 2002:a05:7300:220f:b0:369:21a:dcca with SMTP id 5a478bee46e88-389e35bb81dmr427785eec.10.1796938610479;
-        Thu, 10 Dec 2026 13:36:50 -0800 (PST)
+        bh=wlHa3GZnGGIq5UACdVORy6klVLoL3rRXBHkXThyMOAI=;
+        b=zU+VR8uDu2UM9l+kWxCa2g4u8dP46FB5cwCWjqsavTZXEoZHlrjpKyhjirRpRMbyoA
+         9pCYSiQFKv3eWzBCDglq9rig2brZ+xi4W3ZqkcbE4+eAD9fGyEaKR8F5Je6Dz5HkSRPy
+         xCgl65edRIVP8rj52EogvFG65dtEaGVbzNJGzauKgHY6UU29ux+KHwfUbcvTwtD9q4Dj
+         hcblAxFSq6CKjtxAu0iNXpH70gG1NVOPNGX8PaSwZGjY20IkefgTbsFlPnvlvs+oSLVT
+         r9ulH/I5D+5BL/vkh+r1HkrN/CZ36pbeJB8FtVZicEj41nHQa3y3hufkWRXddFrglKnf
+         WJMg==
+X-Gm-Message-State: AB4q+uGKArB0GreWRcP8lzzhdXK7jR6e4r5b3Sf7+FUWDTOUC4mMPGvP
+	oZYPtHFzRF9BDQbmihOvLSKSof8kokKWD2ueCxzLdqXJBDMAhZV6NzXmBFQDDVSp7WG06dpDntA
+	rmhZHHOM=
+X-Gm-Gg: AZFdTZdHBzF/FrzNX0hTWZQGFVAcoMZsC9M+W47YIlQICHv5kWT9grLqDVtrseKZ4Eg
+	clF0LOjy9lXfRhwzZLEqGPJ6jkZkxrcrFRzBrRhq7c10iyrLwMJNUNfOPDwJzLVB9v5zgQftunC
+	Q4HsNmIYa1+E0QbnR/IF+/ThWxpgDzY2JpJ1yg/1KE/wwys8zxd+ftTDWHWgt67rD7B5265flZ2
+	jqv7YAZdO23Sb19YbPcL5QOk1sX/iDMCK3ugCUuibaOBWm+s5A6WvQGA5GgvGdecJKmOlU1u/54
+	i+gWBsOBj0aPktfrrtU/mBBdjbRL7ZxlFAVAO7d0oRHgvAfIa/y1KfSybwHWmwHa4+qjyjcjgHv
+	3MZWioboH+ffWDovNyHMtUQzMSrTCBM8lxupzdzxBtPR+6ivGkt0B68Ipwk8w4O5ttZLjUYOJcQ
+	KQAzeJGSA/M63XuPJl8x5LpH2eKTUBFQ5Lv3VN8HkIAlKrLHFy/+vwGsYF5AktUsFRGMWt3beSJ
+	Q4dNbacte7ru3mKrsMmJRmcMnQ9AqQK/sSKDWpBRMBhRfSxABUKtkz5zjDFM8qGFMC27x3O1Cjl
+	EKnGkcqlPTs4E7zu9NTDAWvEXbicCfcTUL7xS6XAVTsu8drW/lnwKW/jcEaE7EtWTdQy7MW8QUH
+	M17gOcUE8/Aov4/gmFQt70tZizQyiQczncXGVKdq71fO/MSF8+EHZgWUsiyXxgEQMTdso0Q==
+X-Received: by 2002:a05:7300:6417:b0:387:43db:4d9 with SMTP id 5a478bee46e88-389e3623321mr419748eec.16.1796938807602;
+        Thu, 10 Dec 2026 13:40:07 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e46a4941sm373929eec.16.2026.12.10.13.36.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e46ae440sm373512eec.20.2026.12.10.13.40.06
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 13:36:50 -0800 (PST)
-Message-ID: <1e6a7324-cd5c-4b04-b1fe-73cf0ec7c0bf@kernel.dk>
-Date: Thu, 10 Dec 2026 14:36:49 -0700
+        Thu, 10 Dec 2026 13:40:07 -0800 (PST)
+Message-ID: <5e08a137-a551-44e0-a2a3-fb4fdb891f18@kernel.dk>
+Date: Thu, 10 Dec 2026 14:40:06 -0700
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -91,56 +93,72 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/6] tty: turn the line discipline read op into a
- read_iter
+Subject: Re: [PATCH v2 3/6] tty: honor IOCB_NOWAIT like O_NONBLOCK on read and
+ write
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org,
  dmitry.torokhov@gmail.com
 References: <20261209-nowait-tty-v2-0-7a3d24c4a141@kernel.dk>
- <20261209-nowait-tty-v2-2-7a3d24c4a141@kernel.dk>
- <sashiko-outbox-260591@kernel.org>
-From: Jens Axboe <axboe@kernel.dk>
+ <20261209-nowait-tty-v2-3-7a3d24c4a141@kernel.dk>
+ <sashiko-outbox-260592@kernel.org>
 Content-Language: en-US
-In-Reply-To: <sashiko-outbox-260591@kernel.org>
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <sashiko-outbox-260592@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/10/26 1:57 AM, sashiko-bot@kernel.org wrote:
 > [Severity: Medium]
-> Won't dropping and reacquiring tty->termios_rwsem every 64 bytes cause
-> significant lock churn on streaming reads?
+> Does returning -EAGAIN here cause contended io_uring reads to spin when
+> n_tty_poll() does not check atomic_read_lock?
 
-Same answer as for v1, that's deliberate. The copy can fault, and a
-reader sitting in a page fault with termios_rwsem held holds up anyone
-that needs it for writing, and with that the input path too. An
-uncontended up_read() and down_read() pair per 64 bytes isn't a concern
-for a tty.
-
-> [Severity: Medium]
-> Does every normal read completion now call n_tty_check_unthrottle() twice
-> back-to-back?
-
-Moved the one in the loop to after the check for the read being done, so
-it's only called there now.
-
-> [Severity: High]
-> Can a concurrent input flush make old_tail == ldata->read_tail and skip
-> n_tty_kick_worker() and n_tty_check_unthrottle()?
-
-
-That's not new, a blocking read drops termios_rwsem while it waits for
-input and compares against the same snapshot, but the copies add another
-window for it. I can fix it for v3, though.
+Same as for v1. That's what a nonblocking reader gets now when
+another reader holds atomic_read_lock, poll has never known about that
+lock. The io_uring side is bounded, it ends up in io-wq after the
+retries, which is fine for a tty that has multiple readers going at
+the same time. No need to change what poll reports for that.
 
 > [Severity: Medium]
-> Should wait stay queued on tty->read_wait across intermediate
-> copy_to_iter() calls?
+> Does gating want on !time break blocking non-canonical reads with VMIN > 1
+> and VTIME > 0 under IOCB_NOWAIT?
 
-No, and I messed this up in my v1 review reply. The existing
-code takes the reader off the wait queue before any of the copies are
-done. In my current tree now, the reader is only put on the wait queue
-when it finds no input and has to wait for it, and it's taken off again
-after that.
+I'll change that to return -EAGAIN until VMIN bytes are available,
+regardless of the timer. With the timer set poll reports the tty as
+readable from the first byte, so an io_uring read retries and then ends
+up in io-wq, which does the blocking read with the timer. The selftest
+now checks that the read returns all of VMIN for that case.
+
+> [Severity: Medium]
+> Is a memory barrier missing between mutex_unlock(&ldata->atomic_read_lock)
+> and waitqueue_active(&tty->read_wait)?
+
+Don't think this can be hit at all. I'll spare you the details to avoid
+arguing with a but, will switch it to wq_has_sleeper() to shut you up.
+
+> [Severity: Medium]
+> Does this post-unlock wakeup miss pending packet-mode status changes and
+> hangup events?
+
+...which is what a contended O_NONBLOCK reader gets today, but it's easy
+enough to sort. Current version issues the wakeup for a pending packet
+mode status or a closed other end as well, and without a key, so that
+it's not just for EPOLLIN. hangup issues its own wakeup, and the reads
+don't get to n_tty after it.
+
+> [Severity: Medium]
+> Can this unconditional wake_up_interruptible_poll() cause spurious wakeups on
+> every partial read even without lock contention?
+
+It's not unconditional, it's only done if there's something left to
+read, in which case the tty is readable and that is what the waiter
+gets told. An edge triggered waiter can see that more than once for
+the same input, which is harmless.
+
+> [Severity: Medium]
+> Does returning -EAGAIN on ldisc_sem contention need matching read_wait and
+> write_wait wakeups in tty_ldisc_unlock()?
+
+I'll change it to wake both wait queues in tty_ldisc_unlock().
 
 -- 
 Jens Axboe

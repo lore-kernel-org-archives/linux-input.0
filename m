@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872213;
-	b=Nnk8Ya2jjGdN6q26Zn+126nVYa9kwje7UwtcGXwlTJV0y4CXKqERcM3ViigGeJh93lMw
-	 zlewHbCaCoKOBCSOK/GJ2NAB7zP1srlUJSDdtfXycIPlpYyCF/fkpEyZox86W+1sREYJ6
-	 jiSG2Tiu4SfmnBcMkXzRrI4m2YswudlhMtnAccWmwVsHPdMVJSPdpwLn/1eFTec/KCGJQ
-	 T+yw+NkwbkcpdY5uHj5Yv500FiKs/hdoOGktQ37Ugf1C0OR2WS9IjgGDvYW1q+cA/RQ5f
-	 43XZnM/jYTF2Ts6C/RsTBJxrLuRgtybx9FOba93b9wCQbnsA7Y/iFICg8Ouo2tVMMOg==
+	t=1796872477;
+	b=bYDXp6WCPpn8xgvIev+DW9KcJZSl47Q7gaMa7FY1PJqC/zrqy6zCMuFVWQz3+BivBcJC
+	 MHOVFDcfpVajKkdofT9/aKYDSHV7AQu8n1gyjYTjj91rsdPrsvrBVqF3YyD7SXk0Al+Xg
+	 cnpwqkovpNMdKWpVY1GRihrBz6gsxefihEMWZO+rxR4HoyQUVQ15TXVPGGQDA8gJZr4IS
+	 zLAQmBH0SSxoSn0Ab4jTg/DSX3GMbn1fuH85ZDxYY7/jZHQ7WAvg2Owa8qZKLYLgBT+Td
+	 OWa3+f2PH2gx1X69APLZ6s/ePZEiQ7+rMmtJiVGE7hgyEwcyG2W64A1cBrFwpz6cv6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872477;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RVZ2Qq8DuiMJSy/x2rAoVL9muuVq5pqZtNNLTXGYoLw=;
-	b=5UPek9RHVLTp3sLvOUIl7nYGJcSv2Q73UOiOS/QuOLIGAkSvmpzOaDSkqx7FGfEk3plq
-	 0ifbnUOEmskSSUgNz+wEwm47UAkeTNdZB1WX/y6rURNaU42zFdYIGuvQWIboI9dJDrg9c
-	 rtdPMP1+x6u7pSEwhkfO4wFmRk8nePBgKG5k2tLITf8fjRYcqgRYO14bfx4rY4M0edhlJ
-	 UAcxOV65lk8i6p5Kz3bZ0WuW2XVAC9VJYx6/GaXkONAKp4c5tqaeScTz+EuqM3f7sKGRV
-	 JdL4HK17YNRqCXcOvvVcf1K20cH2nNoxiGepNn4c3zc7TrJx0+zxTkiQEgjVvcXXgXw==
+	bh=JJvRxyUcUMamviP6Yk0/Ke/mZT+QNSnJW2ZUv3s6ruE=;
+	b=kv/thYwX5KIqyEdg4A+7BGw1QEbd7NkTZWNN03OLNBw4FeCotDImBLtl3Fd9Se+7F+OL
+	 +x7hT+m2oK5BH35PJxDnYZF4RHivqG5ULEpZPa6FSQN0agiWa3nYkYSm4vksFzunuRqaa
+	 554clihjwesZLWqU7WlWxRGNmF2tn9ZOpefdxw/Yy7lSDMMa1OSMvQnTT2S7VhxTfma5J
+	 ni7y616tvWJ9GCq+QDDdIX6EMslwk0YK4OBuqIJqeLnGFYj7PfhONoJ/TzyrqSzP42dIj
+	 sg3DlesBbKoGkmu2Z/RQWot0qWQY2uLFQUtZjZ2lz2329+D2eXe89yryxXGoUBdrtvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ito5l6rT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP0Qp0M7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77DA606A32D;
-	Thu, 10 Dec 2026 03:10:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D63B606A31A;
+	Thu, 10 Dec 2026 03:14:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ito5l6rT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DD091F00A06;
-	Thu, 10 Dec 2026 03:10:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP0Qp0M7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B4C1F0092B;
+	Thu, 10 Dec 2026 03:14:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872213;
-	bh=RVZ2Qq8DuiMJSy/x2rAoVL9muuVq5pqZtNNLTXGYoLw=;
+	s=k20260515; t=1796872476;
+	bh=JJvRxyUcUMamviP6Yk0/Ke/mZT+QNSnJW2ZUv3s6ruE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ito5l6rTQC3iHzhKFpPm8WeixMS49fEdVS++LtwamBhh580Td8/AiJZun8X+H2uv2
-	 Hjq6vWwGZwf+whYcEVT7p3cxEHZFgLooLkVFQ+ekdPtAa0ebkmXrsrR9C/kifz9+ta
-	 pqim1zts16O7zaFgBl8gLbH7VgOEWDk4OVeJGgnwNTxjoBOgrKFTgWiwarxj891aJx
-	 bE6BwEgucbmOsH13EjQF/hBvXr/gJwAi1gOZ0kEjzVO3qL9q1i8vlZSRoI+rEwF3NO
-	 ZpYEpladlMVqkINlrKG4/STMcfLk4ZW131cGJo+LAiKd0qwBUb2F9gBrIv9uf8iFPJ
-	 tsOe8ero3Tt/A==
-Message-ID: <sashiko-outbox-260047@kernel.org>
+	b=HP0Qp0M7iBfkV9lNpcSqm50ygrBgwmyj76LmZEDsbdRssX4TyJWqpWRzTPFn64vJx
+	 dDiAB+vw1E4jVSOrKeeWdMwCvmMzBgH9EdwaTThJW5Z8c31oSm8eu06CqdpH83VXLz
+	 DTlFKj4njtn4ZF8hKS3LpakAUT62S8R3DsH0zJrdwGuW/j7G7Zy6m5QE93Q4KJTuLq
+	 72F0U57Oma1ABuK7iutMxHSC+835Jwk0zRSIxLCQlSgIt36B7uR5FkSBkn4e/W4ZAq
+	 JV3PnaAN8U2Px8Dto5f6cnLQjLR3WWZgGwV0Li32aO/vbAObQiF7Q+2H9o0pwooKPz
+	 2/jzrbixYtJmQ==
+Message-ID: <sashiko-outbox-260052@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: usb: describe the Xiaomi Elish
- keyboard MCU
+Subject: Re: [PATCH 2/4] usb: misc: onboard_usb_dev: Add Xiaomi Elish
+ keyboard MCU support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jianfeng Liu" <liujianfeng1994@gmail.com>, linux-input@vger.kernel.org, linux-usb@vger.kernel.org, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261210025628.3190701-2-liujianfeng1994@gmail.com>
+In-Reply-To: <20261210025628.3190701-3-liujianfeng1994@gmail.com>
 References: <20261210025628.3190701-1-liujianfeng1994@gmail.com>
- <20261210025628.3190701-2-liujianfeng1994@gmail.com>
+ <20261210025628.3190701-3-liujianfeng1994@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,89 +61,74 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 03:10:12 +0000
+Date: Thu, 10 Dec 2026 03:14:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: usb: non-canonical ordering of interrupts and
-  pinctrl properties
-- [Low] dt-bindings: usb: AP_SOC_SLEEP_N locked to required default-only
-  pinctrl
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] usb: onboard_usb_dev: duplicate pinctrl binding on shared DT
+  node
 --
 
-commit 9f130d3fc0f3a8fd83161136f085f353ad115c81
+commit 37ced04d50a33b0d06cb39b0c643092ff15436f6
 Author: Jianfeng Liu <liujianfeng1994@gmail.com>
 
-dt-bindings: usb: describe the Xiaomi Elish keyboard MCU
+usb: misc: onboard_usb_dev: Add Xiaomi Elish keyboard MCU support
 
-This patch adds a Devicetree binding schema for the WN8031F keyboard MCU
-(usb3206,3ffc) on the Xiaomi Mi Pad 5 Pro, documenting its power supplies,
-default pinctrl state, and notification interrupt.
+This commit registers the Xiaomi Elish keyboard MCU (3206:3ffc) in
+onboard_usb_dev with its vddh and dvddh supplies so they are enabled before
+USB enumeration.
 
-> diff --git a/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-=
-mcu.yaml b/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.=
-yaml
-> new file mode 100644
-> index 0000000000000..9d675197f2887
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
-> @@ -0,0 +1,69 @@
+> diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboar=
+d_usb_dev.h
+> index ab99bf28649e0..b832f846cd62a 100644
+> --- a/drivers/usb/misc/onboard_usb_dev.h
+> +++ b/drivers/usb/misc/onboard_usb_dev.h
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: usb3206,3ffc
-> +
-> +  reg: true
-> +
-> +  vddh-supply:
-> +    description: 3.3 V supply connected to the VDDH pin.
-> +
-> +  dvddh-supply:
-> +    description: Switched 1.8 V supply connected to the DVDDH_BE1 pin.
-> +
-> +  pinctrl-names:
-> +    const: default
-> +
-> +  pinctrl-0:
-> +    description: Default state that pulls up the AP_SOC_SLEEP_N signal.
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +    description: MCU notification on KB_AP_I2C_INT_N.
+> @@ -217,6 +222,7 @@ static const struct of_device_id onboard_dev_match[] =
+=3D {
+>  	{ .compatible =3D "usb20b1,0013", .data =3D &xmos_xvf3500_data, },
+>  	{ .compatible =3D "usb2207,1808", .data =3D &rockchip_rk1808_data, },
+>  	{ .compatible =3D "usb2207,180a", .data =3D &rockchip_rk1808_data, },
+> +	{ .compatible =3D "usb3206,3ffc", .data =3D &xiaomi_elish_keyboard_data=
+, },
+>  	{ .compatible =3D "usb3431,6241", .data =3D &corechips_sl6341_data, },
+>  	{ .compatible =3D "usb3431,6341", .data =3D &corechips_sl6341_data, },
+>  	{ .compatible =3D "usb5986,1198", .data =3D &bison_intcamera_data, },
 
-[Severity: Low]
-Should interrupts be listed immediately after reg in properties?
+[Severity: High]
+Can registering usb3206,3ffc here cause duplicate pinctrl binding and a
+use-after-free on desc->mux_setting and desc->mux_owner when the device
+unbinds?
 
-DT binding conventions place interrupts after reg (as the example node
-already does) rather than after supplies and pinctrl properties.  Also,
-if pinctrl properties remain in properties and required, pinctrl-0 should
-precede pinctrl-names to match the example and scripts/dtc/dt-check-style.
+The binding added in commit "dt-bindings: usb: describe the Xiaomi Elish
+keyboard MCU" requires pinctrl-names and pinctrl-0 on the usb3206,3ffc
+node.  When the root hub probes, onboard_dev_create_pdevs() creates a
+platform device on that node, and later usb_alloc_dev() assigns the same
+of_node to udev->dev without calling dev_set_of_node_reused().
 
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - vddh-supply
-> +  - dvddh-supply
-> +  - pinctrl-names
-> +  - pinctrl-0
-> +
-> +additionalProperties: false
+Both devices therefore run pinctrl_bind_pins() on pinctrl-0.  On SM8250
+TLMM, pin_request() allows the second claim because function_is_gpio is
+true, bumping desc->mux_usecount to 2, and pinmux_enable_setting()
+overwrites desc->mux_setting with udev's pinctrl_setting.
 
-[Severity: Low]
-Should pinctrl-names and pinctrl-0 be dropped from properties and required?
+When udev unbinds first (including during onboard_dev_remove() or module
+unload), pin_free() decrements desc->mux_usecount from 2 to 1 and returns
+early without clearing desc->mux_setting, and pinctrl_free() frees udev's
+pinctrl_setting.  desc->mux_setting is left dangling, causing a
+use-after-free on later pin requests or debugfs pinmux-pins reads.
 
-dtschema already allows pinctrl-* and pinctrl-names on all device nodes.
-Constraining pinctrl-names to const: default with additionalProperties:
-false blocks standard states like sleep, and requiring them rejects
-boards where AP_SOC_SLEEP_N does not use per-device pinctrl.
+When the platform device then finishes unbinding, pinmux_disable_setting()
+sees desc->mux_setting no longer matches its setting and skips pin_free(),
+leaking desc->mux_usecount and the pin-controller module refcount.
+dt_free_map() then frees the device name string still pointed to by
+desc->mux_owner, leaving a second dangling pointer.
 
-If AP_SOC_SLEEP_N is wired as a controllable GPIO signal, describing it
-with an optional *-gpios property would avoid locking the binding ABI to
-a static default pinctrl state.
+Marking the shared USB device with dev_set_of_node_reused() or otherwise
+preventing duplicate pinctrl binding on shared onboard_usb_dev DT nodes
+would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210025628.3190=
-701-1-liujianfeng1994@gmail.com?part=3D1
+701-1-liujianfeng1994@gmail.com?part=3D2

@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796958531;
-	b=GsJR0BFO0P6HWXY2C2IrjUNQBcMzARz6fJ8HGqQUzrM0mAtQkjSNBUMAYJHKd1Xnmk5e
-	 LnM4gbT4DJL5AHFulGTR+TtddU6Bw1twHZ0KWCOpUA3zDjxfCe0k36DT/PqeJtUUV+pws
-	 o55QnNNafNneM4iKYgQGXd+AfHSSg1gw18Ut1C4AXXJlbTKt6UTvo4rNO1Yv2A/bs1qk/
-	 Tl9Pd1FBfNCnAwulF9CTIZsj3/VCFq9YN8Ml7wM/wFzi7Q/zrvMQxGdzdnG8SYJNOieym
-	 b9W9Tx60oADW1vdHf6J4P1tUsVddlyyogojG+U0usYikMkuc9xqR/uzk1iBYRoJd17g==
+	b=U8jDaclxut67EPOSQmewpzwHYC8K2CGwHVXxeQePb+CsYnlUy9qkpKD7+gKAM+UKJeMK
+	 /mKaPbyyCiLyY60DW5LHUvf4YirJUB8PLauBvY1rSgmwlZSxZAHivw0SxNeGzDLFw/vf9
+	 yGBcdzGcrX8QiAtgz8XWI+ZSDXOwbSlq1ChNP1QsSr7+PeoQDxgQi3nslIzseKW9CZswD
+	 9tXNsOrsrJO/WXgE87aqK6Ll7d3rwov2aoGcH1b6XPvg3Jy6CCy47B27MYtCrqSB3AdV2
+	 pmXeih8VJhyD5Lc8yD2F3OCV65agmIZxCiRhMXcVCjbCuOiYcUfLTFAXfnVUpE1WKeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796958531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eUpAn0PfHAbm5oICi03h40QHMA7w1N8r0iCP+UY9AAU=;
-	b=oYU0sRscHyO7DKZy6B06wkKZmhCsb/HZ3VCTyR87oXnGqyT0C9h+rEgmfCL5CViUPW8x
-	 573FguA2DycIB+fML8c+mka5+t31nVUUhrMg2Z2/Jj2sWOEN538HGghm4oGgH/TcOCI5/
-	 CSe380UA+mfMxKghB0ifCzVmQIlhquoltxlMewcOjg2uNTqHAvD8rZGPca6NmaKjOAH4O
-	 tyC5mx9l3zrBj0sNFLgyDibIHlf4wRZaHdoY+4j1MQ7cuW4dt/nogBmXuniVnTzBXINlj
-	 gyrk042rCTHXMmXtvIisqmUjjUroLIkai60XhnrJgyQyT2CO/zBsFz8eJCc63ZTQI7Q==
+	bh=FoNoBSjfiMYt/ggBQO9QywPodGvINuhayHEvAlegvgc=;
+	b=3NMK5SQ/tCSZNBE0W433sC5KdWCILqH5bv8Ivbd8ysNkNP6XlQCCg54VIFi4rDkGTSFP
+	 3aWLh7r1FU2DHOvf559lVp8eYPgY4Z7JPKqacmBn/ei0+JrDyDHJ9MfT5h4G/S11FPdSw
+	 4Cmq4JXr2XSN8nmRs5+sQ1GBfvt8hCffOOvWP4Z5c/iX6F10BpjhC98jYrPoeMNSUtsqW
+	 RPzi3Gs+56yFCLq09GXgaNfbcannWpN1cDadVDZTSk6v0ARs+2hF7M5zipRXfHRsHlooC
+	 JXi0/CdBDUU85qW//WK9nsEEQECsd5WM7diTIvAobs0YF0ObqesTKcgaskwPsMVSfng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r1MHynYe;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCerVFRF;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3610606A6A9
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3610606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F49606A69E
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F49606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r1MHynYe
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3874cf7625cso445488eec.0
-        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:08:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCerVFRF
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf36e63so649578eec.0
+        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:08:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796958530; x=1797563330; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eUpAn0PfHAbm5oICi03h40QHMA7w1N8r0iCP+UY9AAU=;
-        b=r1MHynYejIDrBlG9RVazLpb12yhuT5wXO3AQiVIoxSAjd++p69KKgUQBKmWe5bMBc3
-         Z7WZrPafala38lq001wkjkoV/uJTfNY5BVsOCwU4yaIGYZZAsstrLfGpOQovbklZclhr
-         oQnLzidOy/KWqpPQ6XrMFujOZF9wZO1lSUctQfW+lXnIRty/3IobXdVpKKFCTqypvvmI
-         Kiw3+gQZb3OrNnRbotgZbLXKAfkBRawW8jQKnKqV6q8eD3kuCf5fWbO3txKIEr7bNeTx
-         wm73uj3/mOo4iYDCvyn5I/+k63qk6qIbbgGgkWx9biei9HLGMsSgzDQxj5KxxSS5e675
-         XDBQ==
+        bh=FoNoBSjfiMYt/ggBQO9QywPodGvINuhayHEvAlegvgc=;
+        b=VCerVFRFkGO6Lq72APhYdVNDY3UGd/GhqY+ORswy5qibI+1GYEJ92vkNtYsEwrysiy
+         YhaFYsD2BbxBAm1ZrZ1bPMUrhKnIhDArrriG9c3xVuHuDpoFmZ5i3HilKVQgCBAEQ4Aw
+         K5nFjac7okyFiEFsNxwOPueyHU2Jz8qVN4WDCzWz2fIQFqZJ/NJawPAgeA6R5YzkkjX5
+         qe2rRtrWz4V1NBRNyN/tFLpgrZ2Q1fDhqgdTEJOp7qU4qY8GYxDpO2+vo52DwZV/YYUX
+         m199UMLktoFPTucsvQth/BiFPpEXObUyFvP3v6YNp4cCYpUaFxyRhNO87oQEQER1iEIp
+         AFow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796958530; x=1797563330;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eUpAn0PfHAbm5oICi03h40QHMA7w1N8r0iCP+UY9AAU=;
-        b=cKJ1jKkEl+ukxLYfKdP4r1+sDUB//gnQOj2j17iR6somiTJRd2VFoBKHY63bZvflLY
-         5EFlleC1NS9eJWWzoRsPzyH2T5oX2yhUykEI3wf1kTKFezz/DrFedh6Xt9e+8rgp7FCE
-         9heR3uT8CFnW+GTA0pNaWAibt9Uyg8CmrsVKos2HjRxoWzCOh2G6DWaBWO6Z1Tf4j207
-         jcSLyV2eymG5vnrCIThOvMreipKWtfnEkramUo4WbNtWnXXnQojK9XqQ3iU1xkpTrxac
-         VDAjZRlrVZtH2d5l8jvKr6OultFkyWN01ylI/rJoPTFejkKXokF7RyBgBG/1Cuvq1CiO
-         6Egg==
-X-Gm-Message-State: AB4q+uHz5CVzXSbtUpE8O45uWdInNDUmiewbtSJfMZ+QzxP1Fuk7VuZC
-	XSD+m+eJFTU8JkXPpQSaZhLNaFAfCPiNd5guwUi84m+t3YFn1ln9Tk6R
-X-Gm-Gg: AZFdTZfqGKTehYinYdQAnhr7zoSs0/koflrD8eGzISzy/Zwymhy3/ewQ66c9j5IYgV/
-	N51HD8HhrXZ26ZdyXMzjcgG96C+px12sr3b32nEETsr1L9pe2H4Nv3zpvB0GOHWUGHKXVGwnjec
-	JCspNOWiHGm3xPa+n0zHstARnqgObywa6uEVxcjqyDV8oX8l8PvHh93ntMXT9ShpUGq9ulTRw/I
-	dTrYcTAeWEphImgMd5KB9l0Y1D3RiNoo5/T5xIkYVyYzg+kFx7wHKtpyyuX427FkyVhhGiybI+1
-	M6GksU7bG3Mh27XTC5SqzCA17MySvqeu6TLN+fT7tvywxWaEg9g86mEgHjo7PXCUDfJCXPr2DWt
-	CUSqEB6NXwkr+0YiZT0Q5ZlpcNmsZVv3PnQex4EAJLi8pW+jIAm+iB+Q5DQuFZaQKdMGJownxKB
-	3ADvUqPsCpYli/VURZL7PXq3MWd2VMZe2JqXq2igx3spV5xCptZ22jzAs0f3j5fY0TvukJUjit7
-	qGaoG1saI4YcSNEajrrMiEbUIc3N4e7spxX1rkg88xAvLqX/vc7XaBs9YvTOW9G7RHXiu6pbX4l
-	P08aETY7V7PkGoPI2Gh0WD6d05WWfQfFYstHg9xoiMmBFwl+fIZf+7qXEhV3rHD5JXw2GSXbEbI
-	o43BtzkVbahkN74jEc+S8L+Z1ASZ/bg==
-X-Received: by 2002:a05:7300:1894:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-389e35d8795mr1064977eec.13.1796958529790;
-        Thu, 10 Dec 2026 19:08:49 -0800 (PST)
+        bh=FoNoBSjfiMYt/ggBQO9QywPodGvINuhayHEvAlegvgc=;
+        b=vUe+YrQOOvIHQ3FdKRugrjE7Ru0PxvzlJkyIieQNNNMKmKVP27gN1X5ILUD48QadBB
+         aff/Kf9gfFgKEyRW5guWbDdtomzksNhH7ji71C4R8i7hEjAlHSnEqSK5WNP0lJ1w59bs
+         Al0dCVh78CSCBNRaa1o5PZRYvZYSxEJVI1CFrhSqpY4c5bAOPBIEnp+vuHd4MPXpar/f
+         +nZEngEh++NwkzbETdHz4Xl7WFuZuVYOz2lEljcdo2GxhU0nUbYDPVAftV0h6P4AOxZY
+         N0WA65i6M2S4XLAlR2kTkSrHDIcuxqQ3vZNu65Mc1QXxWN2w+7kWB4Slre3XUuIKIjHu
+         4PXQ==
+X-Gm-Message-State: AB4q+uHOOcZsftd5FuFNSyuoFaeiO5vS32NQmlgcAAJmmcU2TYgDpz14
+	j/bF3EnD6ygC+lpzwwmHVjwRQ93DQJFnU9J6ZXXvpZxwEdw+YjSEIDNi
+X-Gm-Gg: AZFdTZc4c0kCTek+kU8s6Y4drYwFnrhk6OG6Vq3CsZr1PO/TnmnL0XbfBfXzGVMb0Lu
+	MbHom3r1ZYj6OASgGFcYk7Ebh7hc2EJmEIGGwOdIPHwxca53glD7V3q3gQB8gYd65qmPsHiIBtD
+	CFmP/SmRJd5iFARPkFUUiuwRhgFGnTvXWtzoRVal/Np/s8yE9rFy4k2muxIoY4p0a94pbZFVMKa
+	5crw/gamFPuQthnOdHd3ITDP29N23Oyg7nMbUU41APgGy0XP+N7tY8EtGxqmVycadq9q00it9jg
+	WH1lArrctrPutYp/PZiMUMzrgKEoVMjUvyMU+0BuNWFN58jqSLmjjPktaXZu7zC94WmCW4dWCho
+	oxhJ5XPT6xaXWBEFrrM9WZ5+C6OXypIxVLYpX+Rl1PpNkAOmW91KKWEAh+sWNlWQFUGw8pQk/Z+
+	UK2+J8RfudkltPffxp+IdX7sMgiC8b8AY0Ermic8No9eVb39zA6QWoXtVcY64F9pH4VbsKmJiFb
+	cIgRJBYp47wAdbIAeEAZgK1+irYtPYf58vqmsGgCW6GCnDNCugQhIZ2Jwxax9YAM0ncnAG1I9zc
+	7OjdeBOfaboyuX9ekMYoUH/RZ5fz5pkFUZ3oGlUrgw/arr4dvadYg/xza5l+sMh/iCoGeZzp2Ds
+	iRajrlrxZgugR6TZJ/RAH8RuNs9EEEg==
+X-Received: by 2002:a05:7300:220a:b0:387:1743:6bb7 with SMTP id 5a478bee46e88-389e36b2253mr1282544eec.41.1796958530352;
+        Thu, 10 Dec 2026 19:08:50 -0800 (PST)
 Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7797929sm920007eec.19.2026.12.10.19.08.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:08:49 -0800 (PST)
+        Thu, 10 Dec 2026 19:08:50 -0800 (PST)
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 To: jikos@kernel.org,
 	bentiss@kernel.org
@@ -88,9 +88,9 @@ Cc: linux-input@vger.kernel.org,
 	pgriffais@valvesoftware.com,
 	derekjohn.clark@gmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH v3 6/9] HID: hid-msi: Drain in-flight MCU traffic before suspend
-Date: Thu, 10 Dec 2026 19:08:41 -0800
-Message-ID: <20261211030844.1379480-7-derekjohn.clark@gmail.com>
+Subject: [PATCH v3 7/9] HID: hid-msi: Defer RGB updates while the MCU is suspended
+Date: Thu, 10 Dec 2026 19:08:42 -0800
+Message-ID: <20261211030844.1379480-8-derekjohn.clark@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211030844.1379480-1-derekjohn.clark@gmail.com>
 References: <20261211030844.1379480-1-derekjohn.clark@gmail.com>
@@ -105,202 +105,379 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The commit that commit_store sends goes out with no reply timeout, so the
-MCU can still owe an ACK at any moment. Suspend only cancelled its work
-items. A store issued against the suspending interface armed a command,
-waited out the full reply timeout and returned -EBUSY, the same code a
-missing reply used. A profile sequence could be cut between two reports,
-leaving the MCU working copy and the driver cache describing different
-profiles.
+An RGB update that arrives while the MCU is suspended, or still coming
+back after resume, is rejected with -EBUSY and lost. The sysfs store has
+already committed the new value, so it reports a setting the MCU never
+received.
 
-Gate commands on a suspended flag. Suspend and resume take rom_mutex
-with it, so a write sequence is indivisible with respect to the
-transition, and the delay the driver already documents for the MCU to
-come back is enforced. Commands fail until cfg_resume_fn opens the gate.
-A missing reply now reports -ETIMEDOUT, since -EBUSY means suspended.
+Track pending state with a dirty flag and a generation counter.
+claw_rgb_schedule bumps the counter and sets the flag in one frame_lock
+section. claw_apply_rgb_state samples the counter before it composes
+frames, and claw_write_rgb_state clears the flag only if the counter is
+unchanged while its frames were going out. Sampling after the frames are
+composed, or clearing the flag unconditionally, drops an update that
+arrives mid-loop, and if suspend then cancels the work item nothing
+replays it. State left dirty is replayed on resume and when setup
+finishes. A replay only arms the timer: routing it through
+claw_rgb_schedule would bump the counter and set the flag again, forcing
+one extra write pass. claw_rgb_schedule takes no mutex, so the LED path
+stays non-blocking. cfg_setup_fn skips the RGB read-back while state is
+pending, since the read would overwrite a newer change, and a resync
+restore of rgb_enabled keeps the pending user value.
 
-Drain cfg_resume before the gate closes, then set the gate before the
-remaining work items are cancelled, and release the locks before the
-cancels run. cfg_resume_fn reopens the gate, so cancelling it after the
-gate closes lets an in-flight resume undo it. commit_store holds rom_mutex
-across a commit, so cancelling first leaves a window where a store still
-reaches the MCU. claw_write_rgb_state() also holds rom_mutex, so the locks
-cannot be held across cancel_delayed_work_sync().
+The commit to flash covers the M-key mapping, the rumble intensity
+values and the RGB state. RGB is the only one of those paths that is
+queued, and the only one that spans more than one report, so a pending
+RGB write is the only state a commit can miss. commit_store reports
+-EAGAIN while state is pending. That covers a frame write that failed
+part way through a profile and a store that races the suspend transition.
 
-A cfg_setup retry cut short by the closed gate leaves the resync pending
-instead of burning an attempt. Resume reschedules setup and the retry
-budget stays whole.
-
-Suspend waits out an outstanding orphan ACK so that no reply expectation
-is carried across the transition. That wait covers an ACK the MCU gives
-straight away. A device that answers a commit only once its flash write
-finishes runs past it.
-
-Fixes: a9517958e828 ("HID: hid-msi: Add MSI Claw configuration driver")
+Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
 Cc: stable@vger.kernel.org
 Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 ---
- drivers/hid/hid-msi.c | 62 +++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 60 insertions(+), 2 deletions(-)
+ drivers/hid/hid-msi.c | 124 +++++++++++++++++++++++++++++++-----------
+ 1 file changed, 93 insertions(+), 31 deletions(-)
 
 diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index 94c9afeb0a28..b68415fe22ec 100644
+index b68415fe22ec..a8c36e7ab0bb 100644
 --- a/drivers/hid/hid-msi.c
 +++ b/drivers/hid/hid-msi.c
-@@ -346,6 +346,7 @@ struct claw_drvdata {
- 	spinlock_t cmd_lock; /* Lock for cmd data read/write */
- 	u8 waiting_cmd;
- 	int cmd_status;
-+	bool suspended;
- 	u16 bcd_device;
- 	bool resync; /* Re-read MCU state, set on resume after a device reset */
- 	u8 resync_attempts;
-@@ -581,6 +582,9 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
+@@ -377,6 +377,8 @@ struct claw_drvdata {
+ 	bool rgb_registered;
+ 	u8 rgb_frame_count;
+ 	bool rgb_enabled;
++	u32 rgb_gen; /* Bumped on every queued update, guards rgb_dirty */
++	bool rgb_dirty; /* State held by the driver that the MCU has not taken */
+ 	u8 rgb_speed;
+ 	u16 rgb_addr;
+ };
+@@ -893,6 +895,10 @@ static ssize_t commit_store(struct device *dev, struct device_attribute *attr,
+ 	if (drvdata->suspended)
+ 		return -EBUSY;
  
- 	lockdep_assert_held(&drvdata->cfg_mutex);
- 
-+	if (drvdata->suspended)
-+		return -EBUSY;
++	/* Pairs with smp_store_release from claw_rgb_schedule */
++	if (smp_load_acquire(&drvdata->rgb_dirty))
++		return -EAGAIN;
 +
- 	/* If expecting an orphan ack, hold next event until MCU has time to clear it */
- 	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
- 		orphaned = drvdata->orphan_ack_pending;
-@@ -632,7 +636,7 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 								msecs_to_jiffies(timeout));
- 
- 		dev_dbg(&hdev->dev, "Remaining timeout: %u\n", ret);
--		ret = ret > 0 ? drvdata->cmd_status : ret ?: -EBUSY;
-+		ret = ret > 0 ? drvdata->cmd_status : ret ?: -ETIMEDOUT;
- 		if (ret)
- 			goto err;
- 	}
-@@ -886,6 +890,8 @@ static ssize_t commit_store(struct device *dev, struct device_attribute *attr,
- 	flush_delayed_work(&drvdata->rgb_queue);
- 
- 	guard(mutex)(&drvdata->rom_mutex);
-+	if (drvdata->suspended)
-+		return -EBUSY;
- 
  	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NULL, 0, 0);
  	if (ret)
-@@ -957,6 +963,9 @@ static int claw_mkey_store(struct device *dev, const char *buf, u8 mkey)
+ 		return ret;
+@@ -1300,7 +1306,7 @@ static int claw_read_rgb_config(struct hid_device *hdev)
+ }
  
- set_buttons:
- 	scoped_guard(mutex, &drvdata->rom_mutex) {
-+		if (drvdata->suspended)
-+			return -EBUSY;
-+
- 		ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
+ /* Send RGB configuration to device */
+-static int claw_write_rgb_state(struct claw_drvdata *drvdata)
++static int claw_write_rgb_state(struct claw_drvdata *drvdata, u32 gen)
+ {
+ 	struct claw_rgb_report report = { {0x01, 0}, CLAW_RGB_FRAME_OFFSET, 0x00,
+ 			drvdata->rgb_frame_count, 0x09, 0, 0 };
+@@ -1333,13 +1339,25 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
+ 		/* Serialize the rgb_report and write it to MCU */
+ 		ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
  					    (u8 *)&report, sizeof(report), 25);
- 		if (ret)
-@@ -1086,6 +1095,9 @@ static ssize_t rumble_intensity_left_store(struct device *dev,
- 	report.intensity = val;
+-		if (ret)
++		if (ret) {
++			/* Pairs with smp_load_acquire from cfg_resume_fn */
++			smp_store_release(&drvdata->rgb_dirty, true);
+ 			return ret;
++		}
  
- 	guard(mutex)(&drvdata->rom_mutex);
-+	if (drvdata->suspended)
-+		return -EBUSY;
-+
- 	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
- 				    (u8 *)&report, sizeof(report), 25);
- 	if (ret)
-@@ -1151,6 +1163,9 @@ static ssize_t rumble_intensity_right_store(struct device *dev,
- 	report.intensity = val;
- 
- 	guard(mutex)(&drvdata->rom_mutex);
-+	if (drvdata->suspended)
-+		return -EBUSY;
-+
- 	ret = claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA,
- 				    (u8 *)&report, sizeof(report), 25);
- 	if (ret)
-@@ -1304,6 +1319,9 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
+ 		/* Increment the write addr by the offset for the next frame */
+ 		write_addr += CLAW_RGB_FRAME_OFFSET;
  	}
  
- 	guard(mutex)(&drvdata->rom_mutex);
-+	if (drvdata->suspended)
-+		return -EBUSY;
++	/* An update queued during the loop needs another pass, and a suspend
++	 * that cancels the work item replays a dirty flag on resume.
++	 */
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
++		if (drvdata->rgb_gen == gen)
++			/* Pairs with smp_load_acquire from cfg_resume_fn */
++			smp_store_release(&drvdata->rgb_dirty, false);
++	}
 +
- 	/* Loop through (up to) 8 pages of RGB data */
- 	for (f = 0; f < drvdata->rgb_frame_count; f++) {
- 		scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-@@ -1884,6 +1902,12 @@ static void cfg_setup_fn(struct work_struct *work)
- update_kobjects:
- 	/* Pairs with smp_store_release from cfg_resume_fn */
- 	if (smp_load_acquire(&drvdata->resync)) {
-+		/* Suspend cut this pass short; resume reschedules setup,
-+		 * so do not burn a retry on -EBUSY.
-+		 */
-+		if (READ_ONCE(drvdata->suspended))
-+			return;
-+
- 		if (drvdata->resync_attempts < CLAW_RESYNC_MAX_ATTEMPTS) {
- 			drvdata->resync_attempts++;
- 			schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(1000));
-@@ -1912,6 +1936,10 @@ static void cfg_resume_fn(struct work_struct *work)
- 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
- 	bool gp_registered, rgb_registered, resync;
+ 	return 0;
+ }
  
-+	scoped_guard(mutex, &drvdata->rom_mutex)
-+		scoped_guard(mutex, &drvdata->cfg_mutex)
-+			drvdata->suspended = false;
+@@ -1353,7 +1371,7 @@ static void claw_frame_fill_solid(struct rgb_frame *frame, struct rgb_zone zone)
+ }
+ 
+ /* Apply solid effect (1 frame, no color) */
+-static int claw_apply_disabled(struct claw_drvdata *drvdata)
++static int claw_apply_disabled(struct claw_drvdata *drvdata, u32 gen)
+ {
+ 	struct rgb_zone off = { 0x00, 0x00, 0x00};
+ 
+@@ -1362,11 +1380,11 @@ static int claw_apply_disabled(struct claw_drvdata *drvdata)
+ 		claw_frame_fill_solid(&drvdata->rgb_frames[0], off);
+ 	}
+ 
+-	return claw_write_rgb_state(drvdata);
++	return claw_write_rgb_state(drvdata, gen);
+ }
+ 
+ /* Apply solid effect (1 frame, all zones same color) */
+-static int claw_apply_monocolor(struct claw_drvdata *drvdata)
++static int claw_apply_monocolor(struct claw_drvdata *drvdata, u32 gen)
+ {
+ 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
+ 		struct rgb_zone zone = drvdata->rgb_color;
+@@ -1375,11 +1393,11 @@ static int claw_apply_monocolor(struct claw_drvdata *drvdata)
+ 		claw_frame_fill_solid(&drvdata->rgb_frames[0], zone);
+ 	}
+ 
+-	return claw_write_rgb_state(drvdata);
++	return claw_write_rgb_state(drvdata, gen);
+ }
+ 
+ /* Apply breathe effect (2 frames: color -> off) */
+-static int claw_apply_breathe(struct claw_drvdata *drvdata)
++static int claw_apply_breathe(struct claw_drvdata *drvdata, u32 gen)
+ {
+ 	static const struct rgb_zone off = { 0, 0, 0 };
+ 
+@@ -1391,11 +1409,11 @@ static int claw_apply_breathe(struct claw_drvdata *drvdata)
+ 		claw_frame_fill_solid(&drvdata->rgb_frames[1], off);
+ 	}
+ 
+-	return claw_write_rgb_state(drvdata);
++	return claw_write_rgb_state(drvdata, gen);
+ }
+ 
+ /* Apply chroma effect (6 frames: rainbow cycle, all zones sync) */
+-static int claw_apply_chroma(struct claw_drvdata *drvdata)
++static int claw_apply_chroma(struct claw_drvdata *drvdata, u32 gen)
+ {
+ 	static const struct rgb_zone colors[] = {
+ 		{255,   0,   0},  /* red     */
+@@ -1415,11 +1433,11 @@ static int claw_apply_chroma(struct claw_drvdata *drvdata)
+ 			claw_frame_fill_solid(&drvdata->rgb_frames[f], colors[f]);
+ 	}
+ 
+-	return claw_write_rgb_state(drvdata);
++	return claw_write_rgb_state(drvdata, gen);
+ }
+ 
+ /* Apply rainbow effect (4 frames: rotating colors around joysticks) */
+-static int claw_apply_rainbow(struct claw_drvdata *drvdata)
++static int claw_apply_rainbow(struct claw_drvdata *drvdata, u32 gen)
+ {
+ 	static const struct rgb_zone colors[] = {
+ 		{255,   0,   0},  /* red   */
+@@ -1442,7 +1460,7 @@ static int claw_apply_rainbow(struct claw_drvdata *drvdata)
+ 		}
+ 	}
+ 
+-	return claw_write_rgb_state(drvdata);
++	return claw_write_rgb_state(drvdata, gen);
+ }
+ 
+ /*
+@@ -1451,7 +1469,7 @@ static int claw_apply_rainbow(struct claw_drvdata *drvdata)
+  * Left joystick: ice blue -> dark -> fire red -> dark (counter-clockwise)
+  * ABXY: fire red -> dark -> ice blue -> dark
+  */
+-static int claw_apply_frostfire(struct claw_drvdata *drvdata)
++static int claw_apply_frostfire(struct claw_drvdata *drvdata, u32 gen)
+ {
+ 	static const struct rgb_zone colors[] = {
+ 		{255,   0,   0},  /* fire red */
+@@ -1474,7 +1492,7 @@ static int claw_apply_frostfire(struct claw_drvdata *drvdata)
+ 		}
+ 	}
+ 
+-	return claw_write_rgb_state(drvdata);
++	return claw_write_rgb_state(drvdata, gen);
+ }
+ 
+ /* multi_intensity_store() writes subled_info under led_access */
+@@ -1498,6 +1516,13 @@ static int claw_apply_rgb_state(struct claw_drvdata *drvdata)
+ {
+ 	enum claw_rgb_effect_index effect;
+ 	bool enabled;
++	u32 gen;
 +
++	/* Sample the generation before composing frames so an update
++	 * landing during the write keeps rgb_dirty set.
++	 */
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++		gen = drvdata->rgb_gen;
+ 
+ 	claw_rgb_snapshot_color(drvdata);
+ 
+@@ -1507,19 +1532,19 @@ static int claw_apply_rgb_state(struct claw_drvdata *drvdata)
+ 	}
+ 
+ 	if (!enabled)
+-		return claw_apply_disabled(drvdata);
++		return claw_apply_disabled(drvdata, gen);
+ 
+ 	switch (effect) {
+ 	case CLAW_RGB_EFFECT_MONOCOLOR:
+-		return claw_apply_monocolor(drvdata);
++		return claw_apply_monocolor(drvdata, gen);
+ 	case CLAW_RGB_EFFECT_BREATHE:
+-		return claw_apply_breathe(drvdata);
++		return claw_apply_breathe(drvdata, gen);
+ 	case CLAW_RGB_EFFECT_CHROMA:
+-		return claw_apply_chroma(drvdata);
++		return claw_apply_chroma(drvdata, gen);
+ 	case CLAW_RGB_EFFECT_RAINBOW:
+-		return claw_apply_rainbow(drvdata);
++		return claw_apply_rainbow(drvdata, gen);
+ 	case CLAW_RGB_EFFECT_FROSTFIRE:
+-		return claw_apply_frostfire(drvdata);
++		return claw_apply_frostfire(drvdata, gen);
+ 	default:
+ 		dev_err(&drvdata->hdev->dev, "No supported rgb_effect selected\n");
+ 		return -EINVAL;
+@@ -1542,10 +1567,24 @@ static void claw_rgb_queue_fn(struct work_struct *work)
+ 	}
+ 
+ 	ret = claw_apply_rgb_state(drvdata);
+-	if (ret)
++	if (ret && ret != -EBUSY)
+ 		dev_err(&drvdata->hdev->dev, "Failed to apply RGB state: %d\n", ret);
+ }
+ 
++static void claw_rgb_schedule(struct claw_drvdata *drvdata)
++{
++	/* One section, so no writer sees the new generation before the
++	 * dirty store.
++	 */
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
++		drvdata->rgb_gen++;
++		/* Pairs with the loads in cfg_resume_fn and cfg_setup_fn */
++		smp_store_release(&drvdata->rgb_dirty, true);
++	}
++
++	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++}
++
+ static ssize_t effect_store(struct device *dev,
+ 			    struct device_attribute *attr,
+ 			    const char *buf, size_t count)
+@@ -1572,7 +1611,7 @@ static ssize_t effect_store(struct device *dev,
+ 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
+ 		drvdata->rgb_effect = ret;
+ 
+-	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	claw_rgb_schedule(drvdata);
+ 
+ 	return count;
+ }
+@@ -1644,7 +1683,7 @@ static ssize_t enabled_store(struct device *dev,
+ 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
+ 		drvdata->rgb_enabled = val;
+ 
+-	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	claw_rgb_schedule(drvdata);
+ 
+ 	return count;
+ }
+@@ -1709,7 +1748,7 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
+ 	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
+ 		drvdata->rgb_speed = speed;
+ 
+-	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	claw_rgb_schedule(drvdata);
+ 
+ 	return count;
+ }
+@@ -1759,7 +1798,7 @@ static void claw_led_brightness_set(struct led_classdev *led_cdev,
+ 		drvdata->rgb_brightness = min_t(unsigned int, brightness,
+ 						led_cdev->max_brightness);
+ 
+-	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	claw_rgb_schedule(drvdata);
+ }
+ 
+ static struct attribute *claw_rgb_attrs[] = {
+@@ -1809,7 +1848,7 @@ static void cfg_setup_fn(struct work_struct *work)
+ 	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+ 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
+ 	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
+-	bool was_resync;
++	bool was_resync, dirty;
+ 	int ret;
+ 
+ 	/* Pairs with smp_store_release from claw_resume */
+@@ -1825,6 +1864,13 @@ static void cfg_setup_fn(struct work_struct *work)
+ 	gamepad_ready = true;
+ 
+ prep_rgb:
++	/* Pairs with smp_store_release from claw_rgb_schedule */
++	dirty = smp_load_acquire(&drvdata->rgb_dirty);
++	if (dirty) {
++		rgb_ready = true;
++		goto try_gamepad;
++	}
++
+ 	ret = claw_read_rgb_config(drvdata->hdev);
+ 	if (ret) {
+ 		dev_err(&drvdata->hdev->dev,
+@@ -1838,11 +1884,14 @@ static void cfg_setup_fn(struct work_struct *work)
+ 	if (gamepad_ready && (rgb_ready || !drvdata->rgb_addr)) {
+ 		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq context */
+ 		if (smp_load_acquire(&drvdata->resync)) {
+-			/* The MCU reloaded its ROM profile on reset. The enable flag is
+-			 * driver side only, so restore the default here.
++			/* The MCU reloaded its ROM profile on reset. The enable flag
++			 * is driver side only, so restore the default here. A queued
++			 * update holds a user value the MCU has not taken, keep it.
+ 			 */
+-			scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
+-				drvdata->rgb_enabled = true;
++			if (!dirty) {
++				scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++					drvdata->rgb_enabled = true;
++			}
+ 			drvdata->resync_attempts = 0;
+ 		}
+ 
+@@ -1923,6 +1972,13 @@ static void cfg_setup_fn(struct work_struct *work)
+ 	if (rgb_registered)
+ 		kobject_uevent(&drvdata->led_mc.led_cdev.dev->kobj, KOBJ_CHANGE);
+ 
++	/* Arming through claw_rgb_schedule here would bump the
++	 * generation and force a second pass.
++	 */
++	if (rgb_ready && smp_load_acquire(&drvdata->rgb_dirty))
++		mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
++				 msecs_to_jiffies(50));
++
+ 	if (was_resync && rgb_ready && rgb_registered) {
+ 		/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
+ 		guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
+@@ -1934,7 +1990,7 @@ static void cfg_resume_fn(struct work_struct *work)
+ {
+ 	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+ 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
+-	bool gp_registered, rgb_registered, resync;
++	bool gp_registered, rgb_registered, resync, rgb_dirty;
+ 
+ 	scoped_guard(mutex, &drvdata->rom_mutex)
+ 		scoped_guard(mutex, &drvdata->cfg_mutex)
+@@ -1943,6 +1999,9 @@ static void cfg_resume_fn(struct work_struct *work)
  	/* Pairs with smp_store_release from claw_resume in process context */
  	resync = smp_load_acquire(&drvdata->resync);
  
-@@ -2124,7 +2152,7 @@ static int claw_resume(struct hid_device *hdev, bool resync)
- 		smp_store_release(&drvdata->resync, true);
- 	}
++	/* Pairs with smp_store_release from claw_rgb_schedule */
++	rgb_dirty = smp_load_acquire(&drvdata->rgb_dirty);
++
+ 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+ 		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+ 		gp_registered = smp_load_acquire(&drvdata->gp_registered);
+@@ -1952,6 +2011,9 @@ static void cfg_resume_fn(struct work_struct *work)
  
--	/* MCU can take up to 500ms to be ready after resume */
-+	/* Give the MCU time to come back, cfg_resume_fn clears the gate */
- 	schedule_delayed_work(&drvdata->cfg_resume, msecs_to_jiffies(500));
- 	return 0;
- }
-@@ -2159,14 +2187,44 @@ static int msi_reset_resume(struct hid_device *hdev)
- static int claw_suspend(struct hid_device *hdev)
- {
- 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
-+	bool orphaned;
- 
- 	if (!drvdata)
- 		return -ENODEV;
- 
-+	/* cfg_resume_fn reopens the gate and sends no MCU traffic, so
-+	 * drain it before the close.
-+	 */
- 	cancel_delayed_work_sync(&drvdata->cfg_resume);
-+
-+	/* Close the gate before the remaining cancels.
-+	 * claw_write_rgb_state() holds rom_mutex, so the locks must be
-+	 * dropped before the cancels.
-+	 */
-+	{
-+		guard(mutex)(&drvdata->rom_mutex);
-+		guard(mutex)(&drvdata->cfg_mutex);
-+		drvdata->suspended = true;
-+	}
-+
- 	cancel_delayed_work_sync(&drvdata->cfg_setup);
- 	cancel_delayed_work_sync(&drvdata->rgb_queue);
- 
-+	guard(mutex)(&drvdata->rom_mutex);
-+	guard(mutex)(&drvdata->cfg_mutex);
-+
-+	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
-+		orphaned = drvdata->orphan_ack_pending;
-+
-+	if (orphaned) {
-+		if (!wait_for_completion_timeout(&drvdata->orphan_ack_complete,
-+						 msecs_to_jiffies(25)))
-+			dev_dbg(&hdev->dev, "Timed out waiting for orphan ACK\n");
-+
-+		scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
-+			drvdata->orphan_ack_pending = false;
-+	}
-+
- 	return 0;
+ 	if (resync || !gp_registered || !rgb_registered)
+ 		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
++	else if (rgb_dirty)
++		mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
++				 msecs_to_jiffies(50));
  }
  
+ static void claw_features_supported(struct claw_drvdata *drvdata)
 -- 
 2.56.1
 

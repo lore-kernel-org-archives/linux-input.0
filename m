@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.205
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959501;
-	b=1XVOFQe8xV5oGtgzxWAHsoh57IORZSXPc+uBs6Fiuo40w0seQ2l19XwxsHMhTKGZQzGz
-	 Px9x2CPCzmsyC6sH2hNN+xv9RRSlBhnkwq/XB8iS7XYwprqMITmLocTZtNOP8TZfnphkd
-	 DqAzsASsLqlMnjbgZVycCkICRQq3CzOPaw3qMQ7Q0m+PST4N53uLjO30ouvxEZzm7TdkF
-	 fvoI0koSQkU0gFPt2zFfbqqUnSgyaGOlbUhqrJqwF/jYp8dFUlVQgq0bbFYAloGUlEoA2
-	 DucYEynUzFJ8LzE9n8f5u84uoyuB29fD2I4dtkj5IVp3dyTzHRdhZ4a276i4R1ag2Yw==
+	t=1796959551;
+	b=dqLpdYzif9IVgqPvGh3ybaJdbefcKUaKHDnD93+Z7UcaGUtlBIyRF2o6KRVk/pPjSVnT
+	 +eOEezVIR9WcKzHuMGQE/W8IDSKkvxOU3rjkeJYNfr/a8UcpfxyIfERyBQ/sMKEUFTPyx
+	 QTQAAYxbBtUvNhx3d6ucNad+Vq/L24hNFHS6dG8MMcb1hVJI23wXExapQSoi3Op8KKXtk
+	 0u2dph7zYh5LQrLLSzXieOc3ACiylOr4Lzscr55+s+SfoUnLZ5jAJAY2Z9ZS3FkJtJIzD
+	 DUM0+svqCo2Al6hTOY5sQW5NgfLMQSMjItVtPn2ej1mee2Cx1s3X0M1VhRzVsN9b2uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959501;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cxpUn6KqKirqYGSsBrm8g9TOYofiJC9ca4LMpbiCejU=;
-	b=AJU+BbF4haCqdZw2jzcYl0huzPZ3snuaBhlUewv4vAmkNbRhZR4l+aBazzCVSkUD+BaM
-	 SXFKJoTCqW1V9jbG4wJ069LlFq+BRSX8mWFEIFyuZioFZRBXyIjHK4UPqks55BOt1fT2x
-	 RlV/U0amvkDwke+l3Jnx6EKQkkgO6KGys4jHzKQrOrb68DSwKp4PzPJrpwqtPRFT3uS52
-	 1qRV8WjKolaxMFLTMTwN8bnlFyLX64SmmzT4daBa+0lfeF22Xqz/eHL9e3rJFFBFBWKYP
-	 swrLgJyzX0VfGbxc8aSpy1CfJVKOWCnBSiqPxyZOV/AQ4EeG71cGVRBsP8uZKoelcoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959551;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/yMWQ0sBUZNBm+pbl5oRZj3rhWLB79yJ8+QWaCGJexw=;
+	b=NhlZ8W4TtNCpzybjLndj7V4tFB36gZynrn6Iwn2+ocAXOqq4kpwU1EUfXnfwkCjSAlYG
+	 uaaxMWXxj7n8XuwILAta2rt9wZ0XG6IsJk/anPP/fEsmOpEMi0KKl2gVMFONaJJf0VMgt
+	 2JuCDMS5U6wnpYo3FRYi0J/uZVjg/PAtVJXw+juxGEo4x55HZIHs1iQjkLZBDb2GPx9bL
+	 UpUFSQJmwHwz9rE+Y5fDwWhmmH+hLu7WvU01W5b27L/N31NllZpGrdxfZMJojTsD2H6cv
+	 +WXFr0SCo/4mvIhfNeWkjyeaAbsVE9Ybp3sQi0G85apB0KuTPlwyFJQpenSc2bS/9IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w1D+SdPV;
-	arc=none smtp.remote-ip=203.205.221.205
-Received: from out203-205-221-205.mail.qq.com (out203-205-221-205.mail.qq.com [203.205.221.205])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/xsGzV1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD18F606A32D;
-	Fri, 11 Dec 2026 03:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD18F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15291606A31A
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:25:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=w1D+SdPV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796959492; bh=cxpUn6KqKirqYGSsBrm8g9TOYofiJC9ca4LMpbiCejU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w1D+SdPVWkhCK9y1m+VDnfn8bu/N599a3qAm5ktwh+Ax5F/rHdzLp1/zv3lN2Oggh
-	 9ahgfyLwsyNLedn1xAsYgCutKzYtDrgtv5SYcUzCfKr5Jb90YVqdmMWz4WNOq7aCKu
-	 U1gb9RG/oyMuhuMPeP17JhPZyM1AECVWBr6n+9Qo=
-Received: from HF ([183.15.201.1])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 620234AE; Fri, 11 Dec 2026 11:24:32 +0800
-X-QQ-mid: xmsmtpt1796959487tzcnrq97g
-Message-ID: <tencent_73EF500BC6613EEEAD74BE2309B39EA67E09@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5jzpVBdqnRs+/hrAccFFR0Jv6yEQQ1uL5M3O6yHIY8+drrvz8qR
-	 OPJcbpUpYOBoLKSY63hghdpF1Q6YFGbldNfeC85WsLgDnv62k/Is2iI1/y/0JjF6i6yl2El5cCPj
-	 TFHmpF57dXoA7b0R/+K1eDrQN46IM0UTgJBGdxQDWqr0exNL2BhTCy9pA8abmUegjjeWXxtI+NPF
-	 JduTgKPiVVhCVCokbmqIYXPMd0Ra6+t3pFbjhskJSsbe5vRb6KVju18sYlEHc460Pnqr5tSaXWID
-	 25qGKzllShaEhRLsU52yzH3ASdKQDy5O76NDNsuA7dSO6FvxVwvFfmGj1LVeA91VprTYwrWaVHWP
-	 ln5Fc1e4yuqJY4MGpss3rDnYm4ZlVH+TcT2uvlDun0vBlK2R+F4DNxEHn7FFLRCC4Rdr8VLsJ+tQ
-	 YtTmPxvKCC58Ob8WwY41gvKmgPsHOZ9sTr5FPaRi/PsHQUoq++AnZWebeRmpgUoYcI9fB4Ssgu5V
-	 6AmLBbLWRgu8UzNJvCjjEQB2tNAM57bZiOdzXeJxte4SRZwfQ7f6M5zcSTVzNaCW6BF9RyjWqYzU
-	 GyLJVobOnMzkSC1CWwiohMBKz1mlBXzZZOwMTZTBV6/6NdmYFzfYNDuo5z5LDz5XzM1onzpubc/3
-	 5jebbL3Yk3nZQ9fIYxxk+R4ho9XoLad8T39JIDue10QYxIxqHLak9yt9JJCb9QfU6P+1obkLkoer
-	 EAguzqmE6PBiJEwuM20MIOt/M/R14xoH9uQml+CK2P0OyRLyFXWkEgUTCF7muHkd7NKD9uGVSVTg
-	 8hIWUN/2znsbbKyXIrFXHb1O4JsQCfuOMlnBOzI40zDzuOn4F5e9XuJEOo27o/yXKI+ZXfWV+vw7
-	 EmDPSNsas1hS8tAQEM76pX2+9QkhnytGkd7RPYCz+Em7qI+2Ov6oGoku6fNIptNYvk8YCPW6E2CE
-	 VjkAif/dPo04YsVetneep3b82zPPzGeZ/yuOfFOrj9GikB3iAgNHC26JCXw7bnJFauu9SU6cg9jT
-	 RYWyG7OXPNx7YgzOMm0W4QyP7nZWqSk2WccGs1mr7THkkTlV4lTGJfB4nXGivIaCAOF/m4aiMdBv
-	 D8e+iu
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Hefei <3066883572@qq.com>
-To: dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-fbdev@vger.kernel.org
-Cc: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	dmitry.torokhov@gmail.com,
-	lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com,
-	pavel@kernel.org,
-	griffin@kroah.com,
-	rydberg@bitmath.org,
-	deller@gmx.de,
-	3066883572@qq.com
-Subject: [PATCH v7 6/6] backlight: add VIEWE 7KF82 I2C backlight driver
-Date: Fri, 11 Dec 2026 11:24:31 +0800
-X-OQ-MSGID: <20261211032431.586-6-3066883572@qq.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261211032431.586-1-3066883572@qq.com>
-References: <tencent_C93E80ACC0BEB9083D9EE87E575073C67D09@qq.com>
- <20261211032431.586-1-3066883572@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/xsGzV1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83AA61F0092B;
+	Fri, 11 Dec 2026 03:25:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796959550;
+	bh=/yMWQ0sBUZNBm+pbl5oRZj3rhWLB79yJ8+QWaCGJexw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=a/xsGzV10RMFAb/JutksCmCZGZNhHmaSHfWGB7HDQR0xtsB4e9nl1zVkqvjMP9JBG
+	 44tXqV6JD77EPVZnQWciO5+CaLvUaVtYxjupbhkgYmOSBusIL+VCG41uWrcPlX+Vdm
+	 U/T9z16Yw7suYoUxghUwO+9KV3C+nyhY4g+K4BLLogkFd//lD35EaDevhMMoMnb5lQ
+	 4vQTDUyk0hfWfQGFScuhEpPEudMLyIgxGa6ASQHhzV//ZOPPRWE53aJVNp5zHgK6Br
+	 5KZ6UzQvE8zEUCKymGUNCKpmWVbh0zutP0b48u15a6+9oNi6IaLFXfSxA1aiBkEXz1
+	 50/pdkS7dtU6g==
+Message-ID: <sashiko-outbox-262484@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 31/44] HID: pidff: Refactor fetch_pool
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VG9tYXN6IFBha3XFgmE=?= <tomasz.pakula.oficjalny@gmail.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261211025917.2662277-32-tomasz.pakula.oficjalny@gmail.com>
+References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
+ <20261211025917.2662277-32-tomasz.pakula.oficjalny@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -103,152 +60,95 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 03:25:50 +0000
 
-Add an I2C backlight driver for the VIEWE 7KF82 module MCU at
-address 0x45, register 0x86 (brightness 0..255).
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] HID: pidff: pidff_fetch_pool() skips PID_POOL fetch without
+  SIMULTANEOUS_MAX
+- [Medium] HID: pidff: u8 truncation of max_effects in
+  hid_pidff_init_with_quirks()
+--
 
-Signed-off-by: Hefei <3066883572@qq.com>
----
- MAINTAINERS                            |  1 +
- drivers/video/backlight/Kconfig        | 11 ++++
- drivers/video/backlight/Makefile       |  1 +
- drivers/video/backlight/viewe_bl_i2c.c | 83 ++++++++++++++++++++++++++
- 4 files changed, 96 insertions(+)
- create mode 100644 drivers/video/backlight/viewe_bl_i2c.c
+commit 834d01a79076efd43d3f7e0eed68a602e84135cc
+Author: Tomasz Paku=C5=82a <tomasz.pakula.oficjalny@gmail.com>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e56c881..10e5fb6 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29594,6 +29594,7 @@ M:	Hefei <3066883572@qq.com>
- L:	dri-devel@lists.freedesktop.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
-+F:	drivers/video/backlight/viewe_bl_i2c.c
- 
- VIRT LIB
- M:	Alex Williamson <alex@shazbot.org>
-diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
-index dbf4ca2..fbf02c1 100644
---- a/drivers/video/backlight/Kconfig
-+++ b/drivers/video/backlight/Kconfig
-@@ -529,6 +529,17 @@ config BACKLIGHT_LED
- 	  If you have a LCD backlight adjustable by LED class driver, say Y
- 	  to enable this driver.
- 
-+config BACKLIGHT_VIEWE_I2C
-+	tristate "VIEWE I2C backlight"
-+	depends on I2C
-+	help
-+	  Say Y here to enable the I2C backlight driver for VIEWE DSI
-+	  modules such as 7KF82. Brightness 0..255 is written to the
-+	  panel MCU at I2C address 0x45, register 0x86.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called viewe_bl_i2c.
-+
- endif # BACKLIGHT_CLASS_DEVICE
- 
- endmenu
-diff --git a/drivers/video/backlight/Makefile b/drivers/video/backlight/Makefile
-index 3446971..d716ffe 100644
---- a/drivers/video/backlight/Makefile
-+++ b/drivers/video/backlight/Makefile
-@@ -64,3 +64,4 @@ obj-$(CONFIG_BACKLIGHT_WM831X)		+= wm831x_bl.o
- obj-$(CONFIG_BACKLIGHT_ARCXCNN) 	+= arcxcnn_bl.o
- obj-$(CONFIG_BACKLIGHT_RAVE_SP)		+= rave-sp-backlight.o
- obj-$(CONFIG_BACKLIGHT_LED)		+= led_bl.o
-+obj-$(CONFIG_BACKLIGHT_VIEWE_I2C)	+= viewe_bl_i2c.o
-diff --git a/drivers/video/backlight/viewe_bl_i2c.c b/drivers/video/backlight/viewe_bl_i2c.c
-new file mode 100644
-index 0000000..bef7ab3
---- /dev/null
-+++ b/drivers/video/backlight/viewe_bl_i2c.c
-@@ -0,0 +1,83 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 VIEWE
-+ *
-+ * I2C backlight for VIEWE 7KF82 DSI modules (MCU @0x45, register 0x86, 0..255).
-+ */
-+
-+#include <linux/backlight.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/property.h>
-+
-+#define VIEWE_BL_REG		0x86
-+#define VIEWE_BL_MAX		255
-+#define VIEWE_BL_DEFAULT	200
-+
-+static int viewe_bl_update_status(struct backlight_device *bd)
-+{
-+	struct i2c_client *client = bl_get_data(bd);
-+
-+	return i2c_smbus_write_byte_data(client, VIEWE_BL_REG,
-+					 backlight_get_brightness(bd));
-+}
-+
-+static const struct backlight_ops viewe_bl_ops = {
-+	.options = BL_CORE_SUSPENDRESUME,
-+	.update_status = viewe_bl_update_status,
-+};
-+
-+static int viewe_bl_probe(struct i2c_client *client)
-+{
-+	struct backlight_properties props = {
-+		.type = BACKLIGHT_RAW,
-+		.max_brightness = VIEWE_BL_MAX,
-+	};
-+	struct backlight_device *bd;
-+	u32 brightness = VIEWE_BL_DEFAULT;
-+	int error;
-+
-+	device_property_read_u32(&client->dev, "default-brightness", &brightness);
-+	if (brightness > VIEWE_BL_MAX)
-+		brightness = VIEWE_BL_MAX;
-+	props.brightness = brightness;
-+
-+	bd = devm_backlight_device_register(&client->dev,
-+					    dev_name(&client->dev),
-+					    &client->dev, client,
-+					    &viewe_bl_ops, &props);
-+	if (IS_ERR(bd))
-+		return PTR_ERR(bd);
-+
-+	error = backlight_update_status(bd);
-+	if (error)
-+		return error;
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id viewe_bl_of_match[] = {
-+	{ .compatible = "viewe,7kf82-backlight" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, viewe_bl_of_match);
-+
-+static const struct i2c_device_id viewe_bl_id[] = {
-+	{ .name = "7kf82-backlight" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, viewe_bl_id);
-+
-+static struct i2c_driver viewe_bl_driver = {
-+	.driver = {
-+		.name = "viewe_bl_i2c",
-+		.of_match_table = viewe_bl_of_match,
-+	},
-+	.probe = viewe_bl_probe,
-+	.id_table = viewe_bl_id,
-+};
-+module_i2c_driver(viewe_bl_driver);
-+
-+MODULE_AUTHOR("Hefei <3066883572@qq.com>");
-+MODULE_DESCRIPTION("VIEWE 7KF82 I2C backlight");
-+MODULE_LICENSE("GPL");
--- 
-2.55.0.windows.5
+HID: pidff: Refactor fetch_pool
 
+This commit converts pidff_fetch_pool() to use the pidff_check(),
+pidff_hw_get(), and pidff_get_safe() helpers and moves the
+PID_SIMULTANEOUS_MAX presence check before the retry loop.
+
+> diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidf=
+f.c
+> index ec6cb5cb7db05..c089e69ace128 100644
+> --- a/drivers/hid/usbhid/hid-pidff.c
+> +++ b/drivers/hid/usbhid/hid-pidff.c
+> @@ -930,21 +930,19 @@ static void pidff_reset(struct pidff_device *pidff)
+>   */
+>  static void pidff_fetch_pool(struct pidff_device *pidff)
+>  {
+> -	int i;
+> -	struct hid_device *hid =3D pidff->hid;
+> +	struct pidff_usage *psm =3D &pidff->pool[PID_SIMULTANEOUS_MAX];
+> =20
+> -	/* Repeat if PID_SIMULTANEOUS_MAX < 2 to make sure it's correct */
+> -	for (i =3D 0; i < 20; i++) {
+> -		hid_hw_request(hid, pidff->reports[PID_POOL], HID_REQ_GET_REPORT);
+> -		hid_hw_wait(hid);
+> +	if (!pidff_check(psm))
+> +		return;
+> =20
+> -		if (!pidff->pool[PID_SIMULTANEOUS_MAX].value)
+> -			return;
+> -		if (pidff->pool[PID_SIMULTANEOUS_MAX].value[0] >=3D 2)
+> +	/* Repeat if PID_SIMULTANEOUS_MAX < 2 to make sure it's correct */
+> +	for (int i =3D 0; i < PIDFF_FETCH_POOL_RETRIES; i++) {
+> +		pidff_hw_get(pidff, PID_POOL, true);
+
+[Severity: High]
+Does moving the pidff_check(psm) check above the loop skip fetching the
+PID_POOL report entirely when a device omits PID_SIMULTANEOUS_MAX?
+
+pidff_init_fields() parses PID_POOL non-strictly, so a device can expose
+PID_DEVICE_MANAGED_POOL or PID_RAM_POOL_SIZE without PID_SIMULTANEOUS_MAX.
+Previously, following 1f650dcec32d ("HID: pidff: Make sure to fetch pool
+before checking SIMULTANEOUS_MAX"), the report was always fetched once
+before checking PID_SIMULTANEOUS_MAX.
+
+Without that initial fetch, those field values stay zero-initialized, so
+hid_pidff_init_with_quirks() sees PID_DEVICE_MANAGED_POOL as 0 and fails
+probe with -EPERM (and logs 0 bytes for PID_RAM_POOL_SIZE).  Issuing
+pidff_hw_get(pidff, PID_POOL, true) once before returning when
+!pidff_check(psm) would preserve the initial fetch.
+
+[Severity: Medium]
+Unrelated to this patch but introduced earlier in this series by commit
+"HID: pidff: Keep track of device's max effects", can storing the
+unclamped range into u8 pidff->max_effects truncate to 0 and break probe?
+
+drivers/hid/usbhid/hid-pidff.c:hid_pidff_init_with_quirks() {
+    ...
+	pidff->max_effects =3D
+	    pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_maximum -
+	    pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_minimum +
+	    1;
+
+	pidff->max_effects =3D umin(pidff->max_effects, PID_EFFECTS_MAX);
+    ...
+}
+
+When logical_minimum is 0 and logical_maximum is 255, the span of 256
+truncates modulo 256 to 0 in u8 before umin() runs, so input_ff_create()
+rejects the device with -EINVAL.  A malformed descriptor with
+logical_maximum < logical_minimum also wraps a negative span into a
+positive value instead of failing, and extreme s32 bounds can overflow the
+signed subtraction.
+
+Computing the span in a wider signed type (such as s64), rejecting values
+<=3D 0, and clamping to PID_EFFECTS_MAX before assigning to
+pidff->max_effects avoids both the truncation and overflow.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211025917.2662=
+277-1-tomasz.pakula.oficjalny@gmail.com?part=3D31

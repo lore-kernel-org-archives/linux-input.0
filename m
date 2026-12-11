@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007406;
-	b=Owt1tyIHHRxnpLsDe2/uV/TW0zv6IxoruHHHj2NfNMxo5RACw/wXvkQRln9W4/GzLR4P
-	 wv7dgiJeghghel4rwJiEe64C5XcrDzWwjySbbRIRPJbr2abzvBm+9krs9LspNK+VdKn5n
-	 sKRDND1lZc8vs8uioWNm2AJaWHSaKOTtwI7zTQDBElaDz+1+EijO2OIploVUh2JMiFh0W
-	 E7u9kKc5kTqZxztF+fotaNS08e6w1T9VLtfCSIJLO9smfCuOtWAQ2BFmGQy57lwEGZCBK
-	 JnhjPq6WtgQalFGMxM23h5Fsriuf3+j7TQMTQUVXbLvIe4kmnKWv5vzTx+rpe1327VA==
+	t=1797007466;
+	b=J0R44LCLa4VJxY+dxHHkPWHtlve5WJsPG7XKQTaD1irwG+bCufLFwfBA9o5oY8WCd49X
+	 j+dvdb8zQSkWGnz/BkW46CsLH4xvwiy5uaFKpjDLt1Xlk5jvLBAL/SEEBvRBrDWPXnhNi
+	 9EfR5EBNPudGY1Vd3/RYsc0W2x+sOr/+KWO8RsTzXPXtsj8RlwUNmbbDVNnIS7GNYOBN1
+	 TAXbQzuqWEFJdeTMGHNshnPPKTb+K+xeiwwWYv8vwfio9KgQqOkPGP8QTX9wu/E5fuUp7
+	 7sGR4+2DDutrrIO68i2blJCDQBqQlQIQ36jq6GchU/auCW4k0nU5/EGCT79ddk0HWeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007466;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=+Jqgh2+FK1BOyslnVoXjOh7axLs/CrYwzjVj3a8SmDg=;
-	b=nLu3gQQt/zx1XP+BBcWZ7YmKduYzJzDWN0ww+xpyIS3mZZePDeaq75bitqOhpaSs6Z6E
-	 8NvaZRmX1eQMLNIjHAcwikFXFAxC7CVOj1KM9336djjxQC4de0/bliRd0OU5qIL/0SOf4
-	 WAILVpewn2y9wbJ5XKxSAdPru6nX0vqgavXwcdBbpEsDgjYitZ8P+Bz3aV9MGklQ95k/K
-	 SdQHWJtYghu3FrQFEX/2nFuGy2jxW4Fy8xOPJDdJVk6eyTiZhKZMnVNce8JmTk45fztF+
-	 PFBvzrUSehZnYSeTNMq87QDtEpcF0+1uUiAlz99bdW2P7321BDVXRh9mnYRbv3nqcrw==
+	bh=Y7IyrUMbM6R+XfKRjIoGD2W/aX9IyAsycbYv6isEtuk=;
+	b=K6aKPVZXYy3U/EKCZdiepaz6joSoVzjPdIXL9R1PmSXUT8xWzlH1meTyXgLDv++93DL2
+	 0FYDomwvdqf1PgKU+g8E3ubAbL0Ekwo0gfK8y+Dg0xBaoZtTJSujWgbmTBTkZNc5qhYVU
+	 nZd7UXWY4FO20DI7FyQ8V0HBrbnVQRbXBDirMf0Knft+D6iG/WxOasqj+HVYGP5MBS297
+	 g+UcDoFO/bmyFpbeDksm1XhebIl0+e+dTr1/EQ4rQmyNpcvjOxY9NS67fvbb3TMh/Jzhu
+	 aUGtJvlEY327P6a+GNIwyM2RZHChOSIJtmBlsx/jTE+PJApWLqLvmsRTZieI3rFGsGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3TsHjRU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d05wMdRW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455D2606A31A;
-	Fri, 11 Dec 2026 16:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78667606A325;
+	Fri, 11 Dec 2026 16:44:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3TsHjRU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 505031F01562;
-	Fri, 11 Dec 2026 16:43:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d05wMdRW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FBD81F01562;
+	Fri, 11 Dec 2026 16:44:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007405;
-	bh=+Jqgh2+FK1BOyslnVoXjOh7axLs/CrYwzjVj3a8SmDg=;
+	s=k20260515; t=1797007466;
+	bh=Y7IyrUMbM6R+XfKRjIoGD2W/aX9IyAsycbYv6isEtuk=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=m3TsHjRU7jTwkw2IUlLTxsMU/d9IYOWjn53nnCgzr7vxKJrv5YG8TBCZ7hraJdtQi
-	 7fbB7/DPXNwUajycQnMmnG7EAThXW55q5Ekn1IoJyhzY6khct3uWhBunmiAZfAjS0P
-	 9GUTJqgNKkdOrslhFP3x4YUXGCPWlIv07Sbp8INw4OjImFi6S+DeLGCTzVmmvzWJMB
-	 B5rWPCwjlHOmVi/Nll4qk1xvQiADIf0lSYklxCPx232LccmuwvL4zqj2GHefzkNxVg
-	 vBqmEDvf5dTQn8qYVewcCFtKq2GbKhxcUUuNHM55JTNbgBcP7r8CqWQeaJ9/43l2IE
-	 T5g535/V9PP+Q==
-Date: Fri, 11 Dec 2026 17:43:23 +0100 (CET)
+	b=d05wMdRWzkpiaQUouE0flygeX1NemUuOgWN8s53lu6oSY7Cvd6S1rl+4WECWV/QIA
+	 vE+og02crlFHvZEzGkDbRttEouC2y1xiDkRTEEg5kl9f1ZG3IIKjt0yYPpxZOyzbdm
+	 L54T0OiLAJ89fDHLmhTEXOR4jLVg5BAFG/IaMmv2G95nMfsrK8vPoRpwS9lmKowLzL
+	 J21bvQUolNvgC4ViJUSRzUhNPqjqetekPV3BegJe9pONfP5Ix5STOPxxGd2s+lF2rR
+	 UJVgn1cPqMY5pzAirr0GUuZASCwh47q67mTJm1DWL2myd/tUfqVbG3tGdaFSwyXKuF
+	 UOmPegYMH5b/g==
+Date: Fri, 11 Dec 2026 17:44:23 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Shirong Zhao <shxzhaosr@163.com>
-cc: linux-input@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>, 
+To: Robin Tetour <git@robtet.dev>
+cc: =?ISO-8859-15?Q?Filipe_La=EDns?= <lains@riseup.net>, 
+    Bastien Nocera <hadess@hadess.net>, 
+    Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
     linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: gembird: bound the report descriptor check by the
- pattern size
-In-Reply-To: <20261117121315.827019-1-shxzhaosr@163.com>
-Message-ID: <r85815o1-40rr-qr14-0q37-r6s5o0527640@xreary.bet>
-References: <20261117121315.827019-1-shxzhaosr@163.com>
+Subject: Re: [PATCH] HID: logitech-hidpp: Add MX Anywhere 2S over BT
+In-Reply-To: <20261117-hidpp-mx-anywhere-2s-bt-v1-1-e35f46d3c668@robtet.dev>
+Message-ID: <00573qo0-n9o3-s1no-r00o-4nq9rr862729@xreary.bet>
+References: <20261117-hidpp-mx-anywhere-2s-bt-v1-1-e35f46d3c668@robtet.dev>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,24 +61,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Tue, 17 Nov 2026, Shirong Zhao wrote:
+On Tue, 17 Nov 2026, Robin Tetour via B4 Relay wrote:
 
-> gembird_report_fixup() compares the report descriptor against the
-> 26-byte faulty pattern starting at offset GEMBIRD_START_FAULTY_RDESC
-> (8), so memcmp() reads rdesc[8,34).  The guard only requires
-> *rsize >= 31, so a device reporting a 31-33 byte descriptor triggers a
-> 1-3 byte heap out-of-bounds read.
+> From: Robin Tetour <git@robtet.dev>
 > 
-> If the adjacent heap bytes happen to match the tail of the pattern,
-> the fixup body then runs and memcpy()s the fixed pattern at offset 8
-> into a buffer sized *rsize + delta_size, overflowing it as well.
+> The MX Anywhere 2S (046d:b01a) is missing from hidpp_devices[], so
+> when connected over Bluetooth it is bound by hid-generic and its
+> HID++ features, including high-resolution scrolling, are unavailable.
 > 
-> Any descriptor that really contains the faulty pattern is at least 34
-> bytes long, so requiring GEMBIRD_START_FAULTY_RDESC +
-> sizeof(faulty pattern) does not change behaviour for real hardware.
+> Tested by adding the ID via new_id: hid-logitech-hidpp binds and
+> detects the hi-res scroll wheel.
 > 
-> Fixes: 931830aa5c25 ("HID: gembird: add new driver to fix Gembird JPD-DualForce 2")
-> Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+> Signed-off-by: Robin Tetour <git@robtet.dev>
 
 Applied, thanks.
 

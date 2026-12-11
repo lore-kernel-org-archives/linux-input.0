@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007318;
-	b=ytiK7upO3cnNTKhJfn4gr1FklRkbYRJ3sXAcAYexbFHV+AbZS1ItuyPEZjPtDFhv6a4L
-	 Rfs7Z8fKHE6KEX6zLBGyHiovtpahK9p6GXcVblReN1f2lOUHGT+kR5PT7Ch7lusNCKRHR
-	 sVTxKUgKw9nz00+QeJlXI0lhWReyFBdKZ5UHcMsuVc9TShHKk3ot5AynZ1OVU6b+lhw63
-	 ojnsFM1h5frBbLjEYb9wK2nYD0D8a+wo8wPwJu430PobdjCwnbnnEAuHqEKHkQqxw7SVx
-	 iA+5/lJc+DmbjbeTyhOBfTrgLIqJ9zDKo9wKo/+e7vloecUkH+cp/vTTvKWptqo3d4g==
+	t=1797007361;
+	b=3NDppUMtkXEzvRFnYnkVDdylkITFRAZ7X7Oy5d8nokTFJJGghIsWLQW8LmeGgM36FucZ
+	 mYnuhi3wovNsz8EIh40x773mGcUyG2NCSXKq9aFXITPC8ui9HxO7LPS0BmkeUUux6uL8M
+	 Xp3hadDYBJxoMpm4ivefRxgaTwBY3ZRcneNMyo+mPanU832MCFVktI/XacG0ch4+Ahsrs
+	 YVi54QNnFY4pcxzRcihf41WqBkVLMKMxSYeBodYnvxNTiSTbY/Ha2H+PFmtyQsjR+YIpa
+	 tMYEpBPCa+l4U/2omvyB/7mViCCM4CwU2cnDHNL6LuB98Xsf3t/ETc8c711w5T9i4jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007361;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=D5VpQjaKZONHvAQFSTCb8eK7CQ1Hmbbp+NYTwYoRihE=;
-	b=VWcuPlHI8PfY1NPkzoAUIhFrk/gg1/ksPrRTxdMRIAf8/OVfG3LYSRo1PpwGs1I+YOAE
-	 5tJ91kABXG0LLAvXzxYTWDaQihYqeR8ykhZf7sg8TePQ6e1qjGt5MR/XeZtEBORvkIBRX
-	 dDHPFuPHyNQ5DBB4HIrlo1ylgnP6+K/BuS9FV0AeTE10d8ocJ7ktY/+8FOIZuU8Qelm6e
-	 7d8mxvfEztoFNez5ac7EeB+Rot8FlpVkMu793olytHOnr+eC9dsROS68JIsL8R/cjQ5WP
-	 aX/xp1ZyFOC99r4Bh5buLqEx8a/T8pOr7DgBCB6czSBDQMeqGhn0bYuo8uJCFHO4ljQ==
+	bh=bBzmWktq+NNYf69ypFdN5nGBYnWt7idkD6gGiH9khCQ=;
+	b=aOCqCRQdymCOQgjCuGZfXOFhYqdUVHBKke9dMlSYrLNGj68B04H7khKKKl4SJ4Vg3Seh
+	 Ch0D7rUTbNLeKPqQ23wq10YZbLnJ7pfgl38btqPxDQhaqSLJGqpRJx1pRuQG5SFa8dI9H
+	 1cSN09NIJBz92nPF1xnrn0KhrVVdWvp1gn/5TUN0SVhcY3K76fkooDIhdzCrnVvb2fCV4
+	 nmAl2XLpLsvg0C3na5qlkqUddOJXmVYsf3jid/rKLfGkuhMn/xdmZlh3e0EVjScWMEVJH
+	 mV2o4LrXXK+nB2eb5ccQAlq2MK4D769UkltmxqPFGWM3Sw76Nuv4lBPM6XmxtRPghqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVceDUDA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGp4utCf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2369606A31D;
-	Fri, 11 Dec 2026 16:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E1B606A31A;
+	Fri, 11 Dec 2026 16:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVceDUDA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EABF31F01562;
-	Fri, 11 Dec 2026 16:41:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGp4utCf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16E11F01562;
+	Fri, 11 Dec 2026 16:42:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007317;
-	bh=D5VpQjaKZONHvAQFSTCb8eK7CQ1Hmbbp+NYTwYoRihE=;
+	s=k20260515; t=1797007361;
+	bh=bBzmWktq+NNYf69ypFdN5nGBYnWt7idkD6gGiH9khCQ=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=VVceDUDAuYe8kj7V7Bu124xpHo4Rr37EUXB12lu3mFF8MfAZRq51MscmQYtZ8nYru
-	 V5BJlzxLab27nnt144f749ojaf29AeVgQG+rLlr5A3oZCu87exE+ME2yGpjTFG/5O7
-	 VzgfbPSVZroCwq9Nd+rG81y4vqlcYcZuClBvbf70h4wxaewomYo4Af5RJsNBLxCLTf
-	 NhtyqUYXgU7X5bSOC+GCxdUMrtSuHe8QwG2J/6qAKhMp+8uzhcitJs0TyqSlinOL8b
-	 ONmEiQeAOMijoOVC8Uv3WgC5yBKajSAuN1df9dX6pTbVIiW0kNUY7+774mUNKJ6kIh
-	 JVYAZMIlr5sJg==
-Date: Fri, 11 Dec 2026 17:41:54 +0100 (CET)
+	b=MGp4utCf18cyoqeKlkssbOEIH13t/Nf+TePGcU7d1SzWsD2Vozlx6sOsamyHDFpod
+	 a9QaJCL3cr6+TxvFatv5a4jCB52KUNCQXwFGATC/jFwX8Yu6s45Y1pWW3xNII3S986
+	 u+NZgC6mxz80UsxVcf0TW/qJNJumIfBCQKCbvLbtwF7b7BnDNZOrJ5RwEptyqZcBk6
+	 KjM+19FB/reE7e5r4wVClWTY+dg1Aqwd9Vp88wzTheVJIjcutEwk2puRAiGatcvy9s
+	 gcnRhcwlJLEUEn/mPcSJee3DOR/9BgTgC/ljolvITYxg0HP7CsoqSLTCva5lOCZl+I
+	 Kss+Z4Zhzu+Yw==
+Date: Fri, 11 Dec 2026 17:42:38 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Sanjay Govind <sanjay.govind9@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    Rosalie Wanders <rosalie@mailbox.org>, 
-    Brenton Simpson <appsforartists@google.com>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: sony: fix RB3 Pro full report poke timer on
- 32-bit
-In-Reply-To: <20261115030505.633497-2-sanjay.govind9@gmail.com>
-Message-ID: <n9qsn414-75n1-78o3-976o-12q706259nqq@xreary.bet>
-References: <20261115030505.633497-2-sanjay.govind9@gmail.com>
+To: Ziheng Wei <zihengw03@163.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] HID: cougar: do not resurrect a zeroed shared object
+In-Reply-To: <20261115080219.910186-1-zihengw03@163.com>
+Message-ID: <018n8s7n-3q27-r550-srro-7598p8r7q82q@xreary.bet>
+References: <20261115080219.910186-1-zihengw03@163.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,28 +59,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sun, 15 Nov 2026, Sanjay Govind wrote:
+On Sun, 15 Nov 2026, Ziheng Wei wrote:
 
-> Rock Band 3 Pro instruments need a feature request before they send full
-> reports, and rb3_pro_instrument_raw_event() rate limits that request
-> with time_after(jiffies, sc->rb3_pro_poke_jiffies). sony_probe()
-> initialises rb3_pro_poke_jiffies to 0 so that the first navigation
-> report triggers the request.
+> cougar_get_shared_data() calls kref_get() on any entry it finds on
+> cougar_udev_list.  The entry itself is removed only from the kref
+> release callback, which runs after the refcount has already reached
+> zero:
 > 
-> jiffies starts at INITIAL_JIFFIES, which on 32-bit kernels is
-> -300 * HZ. time_after(jiffies, 0) is therefore false until jiffies
-> wraps five minutes after boot, so an instrument connected during that
-> time stays in navigation-only mode until then. 64-bit kernels are not
-> affected, as INITIAL_JIFFIES is positive there.
+> 	cougar_remove_shared_data()
+> 	    kref_put(&shared->kref, cougar_release_shared_data)
+> 	        /* refcount is now 0, entry still linked */
+> 	        cougar_release_shared_data()
+> 	            mutex_lock(&cougar_udev_list_lock)
+> 	            list_del(&shared->list)
+> 	            kfree(shared)
 > 
-> Initialise rb3_pro_poke_jiffies to the current jiffies instead, so the
-> request is sent as soon as navigation reports arrive after probe,
-> regardless of the jiffies value.
+> A concurrent cougar_get_shared_data() that already holds
+> cougar_udev_list_lock still finds the entry and increments a zero
+> refcount.  refcount_t reports "addition on 0; use-after-free", the
+> release callback then frees the object, and the reviving probe's devres
+> action writes into freed memory.
 > 
-> Fixes: 7245b0017d12 ("HID: sony: add support for more instruments")
-> Signed-off-by: Sanjay Govind <sanjay.govind9@gmail.com>
+> This was triggered by binding and unbinding two interfaces of the same
+> emulated (uhid) device concurrently through
+> /sys/bus/hid/drivers/cougar/{bind,unbind}.  hid_bus_type does not set
+> bus_type.need_parent_lock, so the two sysfs writes run in parallel on
+> separate CPUs.  KASAN on v7.3.1:
+> 
+> 	refcount_t: addition on 0; use-after-free.
+> 	 cougar_bind_shared_data+0x53b <- cougar_probe <- __hid_device_probe
+> 
+> 	BUG: KASAN: slab-use-after-free in cougar_remove_shared_data+0x5e
+> 	Write of size 4 at addr ffff888013723550
+> 	Allocated by task 534: cougar_bind_shared_data+0x2fb
+> 	Freed by task 176: kfree <- cougar_remove_shared_data+0xba
+> 
+> Use kref_get_unless_zero() and skip an entry that is already being
+> released, as Documentation/core-api/kref.rst describes for lookups,
+> so the probing interface allocates a fresh shared object instead of
+> resurrecting the dying one.
+> 
+> Found by LLM-assisted static analysis, then reproduced with uhid as
+> described above. Not tested with a real Cougar device.
+> 
+> Fixes: b8e759b8f6da ("HID: cougar: Add support for the Cougar 500k Gaming Keyboard")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
 
-Wow, what a corner-case. Applied, thanks.
+Applied, thanks.
 
 -- 
 Jiri Kosina

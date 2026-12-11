@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007240;
-	b=D+bHX96y7VMOlpQzD+gA0Pfs+GRAPajNtcN5bHL0/BXOnhX02VpIidKwCLxEccscW0/k
-	 qjDPPJtBNIazeogWui7Znc9y/4+VkCK4ZYD91ppY55tBjrVDnWY79Zs/u2Kopg9WL7ek/
-	 unLApQj3vMKh9LLzI3/BEvN2vFmGmcfdRxZbrFLjV53Sg75yPfFyaXZTq61DwSYfM0OBu
-	 eA/srLBBvoWZ4U+COkcjKhD0YuCvrNnC/66Hq1y1RTMmcMaZwqtQpU2/g+USWu3ZhVjaS
-	 DN5ka1kviur02BADMWgtLYAo92D1FcP7L0zl+Qge25cNbmKUGQRWxfmWs7H3+NoiaCQ==
+	t=1797007318;
+	b=ytiK7upO3cnNTKhJfn4gr1FklRkbYRJ3sXAcAYexbFHV+AbZS1ItuyPEZjPtDFhv6a4L
+	 Rfs7Z8fKHE6KEX6zLBGyHiovtpahK9p6GXcVblReN1f2lOUHGT+kR5PT7Ch7lusNCKRHR
+	 sVTxKUgKw9nz00+QeJlXI0lhWReyFBdKZ5UHcMsuVc9TShHKk3ot5AynZ1OVU6b+lhw63
+	 ojnsFM1h5frBbLjEYb9wK2nYD0D8a+wo8wPwJu430PobdjCwnbnnEAuHqEKHkQqxw7SVx
+	 iA+5/lJc+DmbjbeTyhOBfTrgLIqJ9zDKo9wKo/+e7vloecUkH+cp/vTTvKWptqo3d4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007318;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=mUKuh/PqlfczYKxcnxMQ4RsKpsbkPxwBqynfGXdkjTs=;
-	b=3Q328/aMA4d2cBTwThv/+BbVziHZOnMdDJusrCzxyFDk7abH+DNHSeEU1PnJDKXeAYjN
-	 gZ/xq9ktu4PUih6TFthhbtWy5jkiwIxy5Xv9uxB/kgUKkiCr9TgKbL2HLv+W4eyZorJzn
-	 5c7XNxsYvbgvnvir8WefcWdBpjv5dhYckWGNXyKPB6o9kswihDzrjEkL1UtXn9Fa9WIPk
-	 pexrghrm8tehC2cV+YrfZv5cYlNcK11vBLO0hHCPT7B9bVeNaqHUU90EgmOgISeoLj/Hs
-	 41mjWskBtJjg+R3GZIMjxYrV0l6XQIyng0Mr3VrQZyWFYsB3wbLSSNkjiEgyd7IdDQw==
+	bh=D5VpQjaKZONHvAQFSTCb8eK7CQ1Hmbbp+NYTwYoRihE=;
+	b=VWcuPlHI8PfY1NPkzoAUIhFrk/gg1/ksPrRTxdMRIAf8/OVfG3LYSRo1PpwGs1I+YOAE
+	 5tJ91kABXG0LLAvXzxYTWDaQihYqeR8ykhZf7sg8TePQ6e1qjGt5MR/XeZtEBORvkIBRX
+	 dDHPFuPHyNQ5DBB4HIrlo1ylgnP6+K/BuS9FV0AeTE10d8ocJ7ktY/+8FOIZuU8Qelm6e
+	 7d8mxvfEztoFNez5ac7EeB+Rot8FlpVkMu793olytHOnr+eC9dsROS68JIsL8R/cjQ5WP
+	 aX/xp1ZyFOC99r4Bh5buLqEx8a/T8pOr7DgBCB6czSBDQMeqGhn0bYuo8uJCFHO4ljQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTldjc96;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVceDUDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F98606A329;
-	Fri, 11 Dec 2026 16:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2369606A31D;
+	Fri, 11 Dec 2026 16:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTldjc96
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DFB1F01563;
-	Fri, 11 Dec 2026 16:40:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVceDUDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EABF31F01562;
+	Fri, 11 Dec 2026 16:41:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007240;
-	bh=mUKuh/PqlfczYKxcnxMQ4RsKpsbkPxwBqynfGXdkjTs=;
+	s=k20260515; t=1797007317;
+	bh=D5VpQjaKZONHvAQFSTCb8eK7CQ1Hmbbp+NYTwYoRihE=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=YTldjc96zqphk1+iHFE5eig4rfC3uvvXHagfOeZ0Nwgx4olR+LU00msIJLPscrGZW
-	 +O9c/Kwq0IEVBTDRy8swVy/uSUw20J78HhBeqKQGnXdQCZ34IMMh3I9aOE9R0g62/t
-	 DZN+e3Zt+Rs+iGoJCex8Lc8y9YOtiKUVTE5+WZt5yDkClfzY7IP5OKOGfPjhpnsSpw
-	 SBHpJH40yWXpiQWjToZqMT1nv3Heveowo3oCVWprOgVeHtgruCzVCvGx+yEAmJq2u9
-	 icSZUbmibcMGNwwC5fd/5ZhGqgNF1H1jbu+v7vmTdxsRLCwROf1NxbXAbX3mJOYHCe
-	 jDBzvx8Ey2fPA==
-Date: Fri, 11 Dec 2026 17:40:37 +0100 (CET)
+	b=VVceDUDAuYe8kj7V7Bu124xpHo4Rr37EUXB12lu3mFF8MfAZRq51MscmQYtZ8nYru
+	 V5BJlzxLab27nnt144f749ojaf29AeVgQG+rLlr5A3oZCu87exE+ME2yGpjTFG/5O7
+	 VzgfbPSVZroCwq9Nd+rG81y4vqlcYcZuClBvbf70h4wxaewomYo4Af5RJsNBLxCLTf
+	 NhtyqUYXgU7X5bSOC+GCxdUMrtSuHe8QwG2J/6qAKhMp+8uzhcitJs0TyqSlinOL8b
+	 ONmEiQeAOMijoOVC8Uv3WgC5yBKajSAuN1df9dX6pTbVIiW0kNUY7+774mUNKJ6kIh
+	 JVYAZMIlr5sJg==
+Date: Fri, 11 Dec 2026 17:41:54 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Emfox Zhou <emfox@debian.org>
-cc: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
-    Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+To: Sanjay Govind <sanjay.govind9@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, 
+    Rosalie Wanders <rosalie@mailbox.org>, 
+    Brenton Simpson <appsforartists@google.com>, linux-input@vger.kernel.org, 
     linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: intel-thc-hid: intel-thc: rewrite PRD tables on
- reset
-In-Reply-To: <20261114231733.3916070-1-emfox@debian.org>
-Message-ID: <3rs6s25s-3s9o-13p3-q64p-n5877n06p712@xreary.bet>
-References: <20261114231733.3916070-1-emfox@debian.org>
+Subject: Re: [PATCH] HID: sony: fix RB3 Pro full report poke timer on
+ 32-bit
+In-Reply-To: <20261115030505.633497-2-sanjay.govind9@gmail.com>
+Message-ID: <n9qsn414-75n1-78o3-976o-12q706259nqq@xreary.bet>
+References: <20261115030505.633497-2-sanjay.govind9@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,21 +62,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sun, 15 Nov 2026, Emfox Zhou wrote:
+On Sun, 15 Nov 2026, Sanjay Govind wrote:
 
-> RxDMA reset takes the DMA configuration down and puts it back, but leaves
-> the PRD entries as the controller wrote them. A frame that was queued and
-> not read keeps its shortened length, so the next frame runs past the end of
-> the table: the controller reports a buffer overrun, which is a transfer
-> error and leads back into the same reset, with the tables still untouched.
+> Rock Band 3 Pro instruments need a feature request before they send full
+> reports, and rb3_pro_instrument_raw_event() rate limits that request
+> with time_after(jiffies, sc->rb3_pro_poke_jiffies). sony_probe()
+> initialises rb3_pro_poke_jiffies to 0 so that the first navigation
+> report triggers the request.
 > 
-> Write the receive tables again while both engines are paused, before the
-> configuration starts them. The configuration is the wrong place for it: on
-> resume it runs with a frame that arrived before the suspend still queued.
+> jiffies starts at INITIAL_JIFFIES, which on 32-bit kernels is
+> -300 * HZ. time_after(jiffies, 0) is therefore false until jiffies
+> wraps five minutes after boot, so an instrument connected during that
+> time stays in navigation-only mode until then. 64-bit kernels are not
+> affected, as INITIAL_JIFFIES is positive there.
 > 
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
+> Initialise rb3_pro_poke_jiffies to the current jiffies instead, so the
+> request is sent as soon as navigation reports arrive after probe,
+> regardless of the jiffies value.
+> 
+> Fixes: 7245b0017d12 ("HID: sony: add support for more instruments")
+> Signed-off-by: Sanjay Govind <sanjay.govind9@gmail.com>
 
-Even, could you please (n)ack this patch? Thanks,
+Wow, what a corner-case. Applied, thanks.
 
 -- 
 Jiri Kosina

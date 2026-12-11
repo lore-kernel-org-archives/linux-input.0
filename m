@@ -1,49 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002597;
-	b=yXGmUqfF7bTKdj+ZEeVRKvcLrZSnG8GxdVIdQ3gJK3c0VKFCMnp9XuyAv/bv/hfC3GJG
-	 a1QuElTXrvcr7QivHKTSA+AeBVJOokRfvKXiub9F8bIBnBX4iT68P21+IecOEHgDvAMjd
-	 ee3u0UKqRMhF3ymha9OOdKXzxrN0AFf7nScME3AvNs+eCtTAJ0SrcPMIu64Qc24+lOZ+1
-	 NjoKAhKoptzOVPS0+ILFYVVKNTSoeATTZEjjtupLln6CkpgwOynhQTZrIZ9bw/Ipr0xFn
-	 2l+1lPx5II1Sv1wm7vhfOzdz/h8GpPK8O5rcdjNVNgNpNPSz4alz/Pqb0d+172RBymg==
+	t=1797003042;
+	b=DXj8wNWRgRHaxEjXAqliaXHFsdShhBVeCysH9zH69WveBvT8vHOxtAhzI+zoidGC0ydi
+	 16BgD+DCm3K3nO+ZAda2AdLR/9kp8HtBrM72/iLEwDMDRzGHS0BNqR5ZMFKuvvruqdrI1
+	 Xh7TSgy1+beP053zIJSDgKzJC4nBWNu45w+mjhYRVa7MS7H40wNBf++gqpJpn8njwM2OB
+	 cpp0u3nsp6YhI5RB2Caz2J60mjS2M8J3rD+Qf8IC4fe+OLrRURr27npiLDZNVqVG5UcnO
+	 XRxorSNPDJZ13V1Q45C2BhWUFWww0q2Be0TaHDv4IkKs22S+EsGdG6dySHqydWK+iKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002597;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=/UoCIbLkbVe5s4HLHdsyAOht5kuNbb+ZSxvs4FMm8gY=;
-	b=K4FLCYO8ESHjR6dfK4bWyJEHiG8URNWDEsiKHOq2rTCnbtzT+xhri2s85OUochskhIx/
-	 /HbwEaeZS69CDZT9r168lv6ihHBEozjkhUIeF3C3s0+uIMxHnryFeYLKskHrufruoTLpO
-	 LB9GkKuYU1+WE4RVInHNHTPTkccAfuu+GgV9Z7c5eNQWPpo4TyvNuUuLgQldhvws60jFu
-	 VcewU7izJMSTcRS8LuuN9Ke+HtpFI8AfaJJvryC9FzX6L4FMkfKV+GLwJ3q7xkhV6qk3E
-	 sBUiwzvnEMF6HsVw59S6yKdRBoe72a4K8B/wMWEjY37m9L5aSBm9MDoyVH7MAyo0jUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003042;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RVfg49Kj9kFU6ECPq5AzuHIi9TFnZdcq2zB1lxBbDL0=;
+	b=QYqiuZeBtFor1hnh6O8X2AQLuneCbIUaDx9Rh8ZXzbJFDZw3RT2JbXjOsWMNgK/P0KBs
+	 /uVawm0Vk4CMA2Wcbh7jXkvPLavYNMezhDzBrJRM6zlbccn+4Uc/d/NKYFc5PSwZ1xjwU
+	 5aswhEyzFZt/Lkj8HBlasFnOaZJlT/GVB61337jwpxahzXOOGX2S5Tr6xIHWHa87HLXv6
+	 B96sKtWZ+aThw50pF1n/Fr5cstQfMWot3MYaK8msQmA3Rs6Fp6hRCshEceTSiIQXtuEGz
+	 gxVKJQjHTXdc+OmI3s4vA4mnuyJBC6wv65vr8y0TFnGqJqnGjc6dTJFdMOsUMYSw6Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="VQZ/nW0j";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G0kO8/6o";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D701606A327;
-	Fri, 11 Dec 2026 15:23:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D701606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B84B606A31A;
+	Fri, 11 Dec 2026 15:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=VQZ/nW0j
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709f1f9f0;
-	Fri, 11 Dec 2026 23:23:13 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] Input: arc_ps2 - create both ports before requesting the interrupt
-Date: Fri, 11 Dec 2026 23:23:09 +0800
-Message-ID: <20261211152311.1715663-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0kO8/6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E996C1F01564;
+	Fri, 11 Dec 2026 15:30:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003042;
+	bh=RVfg49Kj9kFU6ECPq5AzuHIi9TFnZdcq2zB1lxBbDL0=;
+	h=From:To:Cc:Subject:Date;
+	b=G0kO8/6oD1KFj6YOFJqr3yozJ0MYCiZiOdARW8QDTtnkehdNTrGYM6FWBj99UsEDH
+	 pGT8yjmcCeUXoAJnij4Z2HsQD373ietvethiMvkmBRT9gasFnoQ7X/WqMQ8f3PnQqt
+	 j+q1oU5CV6RczifM4Y7h3aZExh4sGsvONpOzXTQDNnQYhqTAsRfy9MRyHc0QakLl2d
+	 02JEFSMpAUS8m0vDN80fPIyiiaThyzBLAchqCXYQ8XVB+z+m1L65EyHDFy2C1wNkyl
+	 EEDkxrVN3ragEkZxYTuZ9lBvCFjD+IkzCq273G1PsCBfM3zh8n4zxnODJbKn8Fej9e
+	 SVMM1jfg+3Euw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Anshul Dalal <anshulusr@gmail.com>,
+	Antoniu Miclaus <antoniu.miclaus@analog.com>,
+	Archana Patni <archana.patni@intel.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Cosmin Tanislav <cosmin.tanislav@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jyoti Bhayana <jbhayana@google.com>,
+	Kent Gustavsson <kent@minoris.se>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux@analog.com,
+	Marcelo Schmitt <marcelo.schmitt@analog.com>,
+	Marcus Folkesson <marcus.folkesson@gmail.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Nikhil Gautam <nikhilgtr@gmail.com>,
+	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Yasin Lee <yasin.lee.x@gmail.com>
+Subject: [PATCH 00/12] iio: Fix firmware, DMA, and HID sensor bounds issues (batch 2)
+Date: Fri, 11 Dec 2026 15:29:14 +0000
+Message-ID: <20261211153035.4095032-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -53,97 +81,75 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265b3833b03a1kunm3d946864e3d7d
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaS0tPVhkdH0MYHk8ZGEsdHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=VQZ/nW0jjQWMc9FumEfy0jAbOEAFs2djz3Ac0ZK8rOeBOZKUu2coH7kJVyorFT1o72jHc1A0Pjtq3RqNEziY0+k/CnZhnpwCEiGN2BBuOaerlJmgRN2p2FfEgokhBYGyN4FiwAxZAIsVnt8nTPBOD6lL75IQCEwW2dnhw4Kf+jw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=/UoCIbLkbVe5s4HLHdsyAOht5kuNbb+ZSxvs4FMm8gY=;
-	h=date:mime-version:subject:message-id:from;
 
-arc_ps2_probe() installs the interrupt handler before it creates the two
-serio ports. The IRQ line is enabled when devm_request_irq() returns;
-after the first port is registered, kseriod can bind a serio driver and
-arc_ps2_open() unmasks the controller's RX interrupt. An interrupt then
-makes arc_ps2_interrupt() walk both ports, including the one that has not
-been initialized yet, and dereferences port[1].status_addr and
-port[1].io, both NULL.
+These issues were reported by Sashiko.
 
-A short trace from the instrumented run:
+This second IIO batch fixes twelve firmware-parsing, DMA-buffer,
+HID sensor bounds, and driver lifecycle bugs across IIO drivers.
 
- WARNING: lib/iomap.c:45 at ioread32+0x51/0x70
- Bad IO access at port 0x0 (return inl(port))
- Call Trace:
-  <IRQ>
-  arc_ps2_interrupt+0x89/0x130 [arc_ps2]
-  __handle_irq_event_percpu
-  handle_irq_event
-  handle_simple_irq
-  irq_sim_handle_irq
-  irq_work_single
-  irq_work_run
-  sysvec_irq_work
-  </IRQ>
- BUG: KASAN: null-ptr-deref in range [0x00000000000000e8-0x00000000000000ef]
- general protection fault ... arc_ps2_interrupt+0x71/0x130 [arc_ps2]
+Cc: "Nuno Sá" <nuno.sa@analog.com>
+Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+Cc: Adrian Fluturel <fluturel.adrian@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>
+Cc: Anshul Dalal <anshulusr@gmail.com>
+Cc: Antoniu Miclaus <antoniu.miclaus@analog.com>
+Cc: Archana Patni <archana.patni@intel.com>
+Cc: Carlos Song <carlos.song@nxp.com>
+Cc: Cosmin Tanislav <cosmin.tanislav@analog.com>
+Cc: David Lechner <dlechner@baylibre.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: Jyoti Bhayana <jbhayana@google.com>
+Cc: Kent Gustavsson <kent@minoris.se>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-iio@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: linux@analog.com
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>
+Cc: Marcus Folkesson <marcus.folkesson@gmail.com>
+Cc: Michael Hennerich <Michael.Hennerich@analog.com>
+Cc: Nikhil Gautam <nikhilgtr@gmail.com>
+Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Yasin Lee <yasin.lee.x@gmail.com>
 
-Request the interrupt only after both ports have been created, and
-unregister the ports if the request fails.
+Lee Jones (12):
+  iio: proximity: hx9023s: Validate firmware size and register count
+    bounds
+  iio: proximity: hx9023s: Wait for async firmware callback on probe
+    failure or remove
+  iio: scmi: Prevent division by zero in ODR frequency conversions
+  iio: addac: ad74413r: Reject sub-ohm shunt resistor values that
+    truncate to zero
+  iio: accel: kxcjk-1013: Request IRQ after trigger setup and free
+    before teardown
+  iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
+  iio: dac: mcp4821: Use spi_write_then_read() for DMA-safe SPI writes
+  iio: adc: mcp3911: Use spi_write_then_read() for DMA-safe SPI writes
+  iio: orientation: hid-sensor-rotation: Validate raw_len before reading
+    samples
+  iio: accel: hid-sensor-accel-3d: Validate raw_len before reading
+    samples
+  iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
+  iio: pressure: hid-sensor-press: Validate raw_len before reading
+    samples
 
-Fixes: a4d6983c7a16 ("Input: arc_ps2 - switch to using managed resources")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/input/serio/arc_ps2.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ drivers/iio/accel/hid-sensor-accel-3d.c       | 29 ++++++++++++---
+ drivers/iio/accel/kxcjk-1013.c                | 26 ++++++++-----
+ drivers/iio/adc/mcp3911.c                     |  2 +-
+ drivers/iio/addac/ad74413r.c                  |  3 ++
+ drivers/iio/common/scmi_sensors/scmi_iio.c    | 13 ++++++-
+ drivers/iio/dac/mcp4821.c                     |  3 +-
+ drivers/iio/gyro/hid-sensor-gyro-3d.c         | 29 ++++++++++++---
+ drivers/iio/magnetometer/mmc5633.c            | 37 +++++++++++--------
+ drivers/iio/orientation/hid-sensor-rotation.c |  8 +++-
+ drivers/iio/pressure/hid-sensor-press.c       | 20 +++++++++-
+ drivers/iio/proximity/hx9023s.c               | 29 +++++++++++++--
+ 11 files changed, 153 insertions(+), 46 deletions(-)
 
-Tested on v7.3 (x86_64, KASAN + lockdep): with a stand-in platform device
-and an interrupt injected between the registration of the first serio port
-and the creation of the second one, the unmodified module warns on
-ioread32() at port 0x0 and then faults on the NULL port[1].io (3/3); with
-this change the interrupt is requested only after both ports exist and the
-same injection produces no warning or oops (1/1). Builds with default
-options and with W=1: no new warnings; checkpatch --strict is clean. On
-master only git am and checkpatch were run.
-
-diff --git a/drivers/input/serio/arc_ps2.c b/drivers/input/serio/arc_ps2.c
-index a19a4ab723bd..2c723d34c3a6 100644
---- a/drivers/input/serio/arc_ps2.c
-+++ b/drivers/input/serio/arc_ps2.c
-@@ -210,13 +210,6 @@ static int arc_ps2_probe(struct platform_device *pdev)
- 
- 	arc_ps2_inhibit_ports(arc_ps2);
- 
--	error = devm_request_irq(&pdev->dev, irq, arc_ps2_interrupt,
--				 0, "arc_ps2", arc_ps2);
--	if (error) {
--		dev_err(&pdev->dev, "Could not allocate IRQ\n");
--		return error;
--	}
--
- 	for (i = 0; i < ARC_PS2_PORTS; i++) {
- 		error = arc_ps2_create_port(pdev, arc_ps2, i);
- 		if (error) {
-@@ -226,6 +219,15 @@ static int arc_ps2_probe(struct platform_device *pdev)
- 		}
- 	}
- 
-+	error = devm_request_irq(&pdev->dev, irq, arc_ps2_interrupt,
-+				 0, "arc_ps2", arc_ps2);
-+	if (error) {
-+		dev_err(&pdev->dev, "Could not allocate IRQ\n");
-+		for (i = 0; i < ARC_PS2_PORTS; i++)
-+			serio_unregister_port(arc_ps2->port[i].io);
-+		return error;
-+	}
-+
- 	platform_set_drvdata(pdev, arc_ps2);
- 
- 	return 0;
 -- 
-2.43.0
+2.56.1.987.g2ec0ab4260-goog
 

@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010487;
-	b=V4h+5WESCocL9Kwak570332eouwKVQ764DLrEiElzWf5T+bvqD9H8emoEVvlujMMFJgz
-	 UmOwdaWmjF7gdS9wgp7u2og6nzNtLOCM1iV1tNHTXLxnQdUB/QUY44GiDn/mz4TlHQ0PP
-	 ol2dVKNTyaFPsWH3WOyPmCxyUVPTGxKuPXxkotC+MmNWaoeAzNV0g2ZnCYxndjs6H1oyQ
-	 SXdxjThQwCV+fknEq1AYcqXJx6GDizCvau1nFIXh53Zy4twXy2CDQbvj2XVehCZrdc8Wp
-	 Ehf0ZtVg7EPYH4cs7+xOWZY/dzAf7ATmHuv1Tkg3iRORqUfLjDrW1n9qBiEr/qQzKNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010487;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xrOVSHAygwILZBa6SSbbFFVp+7zcoGs9e6VHJPkEtBY=;
-	b=1kJn9kOZJwbGr0VPT1CXdtlb8VfPy2zBISqkJskg+Ps3orgu2aTh+UiOapFKIO4ug49K
-	 QGiqnEFF3uJBEsbv4BlKpV1hHQdlplzrx1FlwVy3ev+IsGt+5+xbfZWxhkCsoUR2NeFRk
-	 14iompe03FNH1G+vo9/1duUQME5X8Q5WLGCKM07uz0mGxoPUkOU2U5/UAHAcUe0YTF5ua
-	 fY3/cT1SRD1MBt5gMSEWElt/y+m2JElXUh8mSwQ/Lf/xIu1rKYVpGu8P42gHjMO4lss+X
-	 GuK+RKTgLV3wJlX40GVx4FkTcAj+JKfBHyr+VPdL0ew81YA20IjI/LW3JCP5KG7UZdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VW+IERFY;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797013342;
+	b=kgUDkrCtHZnp548YsjGF9F6gao/KHfc26IdgbkTwggzpzviIgjtBCJWKEXfVSPCp7KXx
+	 wmZPEvnvS1IIXBBX9LAd/FSqCte23F+4S3RZsQ7QzTMkJkXecCBLt2r+rLCjPAqncADyx
+	 OFT3Kk0Ju6cyiCj160YkT9KRivJkkG0/RtAHMCKtxuxdqvK+xNPf2xMgxnRt7gU0/AR4V
+	 mTYzSV6QismcPt5tidL4c2FU4kDmshIV3r0sTHokKKCOFNaZfQ9KeCMwY+Ny5NRsOB92w
+	 i/0RTmtITnNEBUNlq9pJmFfesIC3sF+JAkjhWWOtKdVXI20XUsyp8Eiv6BQEH5SkyKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013342;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lskfdkGAQvyYsXCFqGbOcnVROtx3zxuFwYTlBd/eYh4=;
+	b=I+StbiuxlpbSrDE+ebeCcZldHV72W+++/zsTeVNRHk+fHd77Bymyb9tSzI01AWnrxX8x
+	 UjBj8FUE0rYEiQsTUnhKry8uo0rFdw+fsJCIwrpBUgZa3MNL0r215rdXeo4L3BE3zxu28
+	 sknnUsAV+dqmKnD1/MFXdWQT3N5tEEPWknCm5NjOW2z8clQ+lUCSfA/JcdB5ep3DlVhwi
+	 wEvTZWLSPNruHnz/PMkGR1ToEaCRejN8d3MTIFBSLK2qxljdEYHVRFArHck9wFv5xCzGn
+	 ycQTTU/o65EdZfN1mIii6JzUTOc8T8JAn0oQAG7SxdolWLz3XVVzxLqQiqF3EWp1E4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=LEFCX7bu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.49
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013049.outbound.protection.outlook.com [40.93.196.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AC5606A331
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 17:34:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66AC5606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99280606A336
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 18:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99280606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VW+IERFY
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1235702c88.1
-        for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 09:34:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797010486; x=1797615286; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xrOVSHAygwILZBa6SSbbFFVp+7zcoGs9e6VHJPkEtBY=;
-        b=VW+IERFYVLmuVxEEquMR3xRQdanB3XD07Yo7eWENXO9h7cb/L1aRqCwsp1OhexdxEt
-         hhQYmWQliL4KX4Rmsp3DD2NzgJrJylGutwZ2lWcUt/wggHj6Vt6NjxBeDjzrKsFno8P4
-         YsH0SbWTaiZdBGs0ZSMmhjH4gzQIqBee62gDWH5urfhHwHqFzqPP0QrSEiGXjNVEyj2X
-         rj1zipGT4BCe6kc5czymocul7jpPWPg38zgxRkeqpeF5vmTHSkA7Tpkj6Y99Z5gLKC27
-         Pn2egaHdD4beLYt/l9oSliZxrQ/NZbW9r3e1V6zwcCQXjLJuwLpeuxduVuBRAIhxoUws
-         hSRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010486; x=1797615286;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xrOVSHAygwILZBa6SSbbFFVp+7zcoGs9e6VHJPkEtBY=;
-        b=DnnEf4g0ME6eG/+0SIo7/ESQeyovcJLSUlsnFfYaO6A5m5qdU86KpWDoYPC5a2vAVW
-         g8efpr4Ta4g+wzGrR+Rkwb5zIoQR5pQzlt5NkGSscbIr5YnLTo+u0X4+bXBXPGJIbHZT
-         /5wFBk4b+phA1ltXjBdm4RiDKzidiBxyJ24qtYlscQyVp/Hy+s6MiuB4c1XQIxBT5jA3
-         ipgjtUuLJv+LHYwxXB7UCzk871GLZTiXgSkaPA088sATJBSmghtUdPLY+kmIQhlKMnQl
-         bul40RhmblCOIduIr2kB/hkXpvd+WVhfIGLtF5e1BHs0keEVttkIu6QFlWHg8OZ/NvvO
-         nPWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQmewGDlEJxR8Tyt7Ab7h0QApNXRG17VZ9ktHMbyu9gmkFOfm4xR7IlY7onM6uFYqMfpcbjk6sbpXDvw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIIBip3F7ck4P7fCXtSEIY6ic9dpmFHj0TnWOsZWDOhsmucMyZ
-	UNwR+YocF+4yhexhd6HMHcKNKrtRXQuawiFaGluluPEJoe4b/YDwGUue
-X-Gm-Gg: AZFdTZfUxtyS6SONN0wvefNFZlbApwq2h+qfoIYh8bORRz93AohMhpUtXZ6wSNdUcaU
-	JDXNHJAdsIDdZAcLYM6URGmnQqEOtEK7CEqM+ahk7oEg5awCBN+90o2HczMezoMOv/ByoUcz2GG
-	joZipQE9Y4MguJPzhSbjHa3s/mMqdcstseeQ0k/ZcsY03wBQQkOtlyh6U6w3/VSF9HFsWU3mnRA
-	Hg7oCrhVsFH0i981zj9dx54n1CsAI8P6wdVuGLMKRkx+59brjwh6XzoJ05ENlXFHTdUEiyxyFQe
-	77jhLvwY2nkTGpdOW/TNnNtIrNL4luxgc2rPbVG0UhRjBbVb6al2IyYvgRuzWy7GMdHs0QzMq9P
-	wXxV5z54FnG/mVn99HcNrjVs/yiegMTj9bYcQKlGIzqqyKWoLpPymIi+SLEpaaRxbuYn0pbqZtz
-	8wAgrnFYcokAbNDvKqv1VXclUnx8EDs11Moh5U40uglsyMs0tUNqjTRvyQGKf+7a+Rp103DHLdg
-	qljyKgZFSE8YiIe1349tiQPVZloayNJVdcIxBQuOg8efreOWqj+BuY473B2BuEwxftPyXwnaTZh
-	IR9zMT3MTlcfcfKTDYZcDB2RRtJTiJW0p7a05rvmXBdvgQVlLFhmffTq
-X-Received: by 2002:a05:7300:6ca6:b0:386:b526:251e with SMTP id 5a478bee46e88-389e35f3bc6mr3304570eec.10.1797010486251;
-        Fri, 11 Dec 2026 09:34:46 -0800 (PST)
-Received: from archlinux.tail748631.ts.net ([182.48.213.236])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e776d06csm7880735eec.15.2026.12.11.09.34.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:34:45 -0800 (PST)
-From: Gururaj Naik <gururajnaik166@gmail.com>
-To: Basavaraj Natikar <bnatikar@amd.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=LEFCX7bu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wlv8KBxwRl4OU0VSh42cuoB+wBKyfhr0pOFbRx2FsfU1ME0fo3UrrYgjFhaw3765RlRALUV540/uHEjlpQ2nS/Juby0/Ddt92ujpnHFRO5nDy4Axo0Zyw4agjbA9kW9D3g1kxk+rHj75uEWQH7vcYY2KlXoa8ANhaylDXpoIHeAIQnq9wV1kvi754epOnF3VFdZJa+cMtd6SsWakHvhoPAEK4bj1pi7miDM7VFSq7iMxPgUAQTOMJcMKrpXMWvqcjwbA7pDnU7JDGCaE9TLBnjOGkS06/D/f6ASUls4TpWUZpk7G9bKJxXCUzgB1/WTxgfJAasvhF7Id013pdhp/yg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lskfdkGAQvyYsXCFqGbOcnVROtx3zxuFwYTlBd/eYh4=;
+ b=PJlSMhhE57+gS69yuQR8DfJNEilVB7+TCPVMY09it5SRKWhElOVQg0XPIecskkcIT47q/TmDennF1SO9i6qaKFCpINotGOE4vZgdutthuvzP4Y9Oj/mI7QsW0QaCpSYm0LGz6GvoPrmXN7CPVPSZA2M5pdCnJ5JNVa5NS+zrFUeqwNL2jf9s8xoNH3j7QR0SRvCE65SbwieYKpXpQkLmzbjnX4IonUmHYYA+u0uSgRBkHtgjiJRJRujlbkflWqVVrQGMTUTiVEjQy0XG1pFMFVw/vRT8JcqlJTYvbMut+9QYEQcNsdz4WloMMiOlDLNkWs652mocMxLvJByEGyFZrQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lskfdkGAQvyYsXCFqGbOcnVROtx3zxuFwYTlBd/eYh4=;
+ b=LEFCX7buMksedaTV1j3UvKpeCHHOgNT6saDMYrNTwsUE3knqzVGAwIoBBMwSJij1++mlJ/YII9Qa7LoHtEmeQ/az0dU/qdVKJd9vTC+QLQGCX7QbCfe9z185yaSomqmshrBknPXhh5GINz+ps3iF1KvcbO/ypYST0j0ZgpaI1do=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS0PR12MB6559.namprd12.prod.outlook.com (2603:10b6:8:d1::6) by
+ CY5PR12MB6646.namprd12.prod.outlook.com (2603:10b6:930:41::14) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.15; Fri, 11 Dec 2026 18:22:14 +0000
+Received: from DS0PR12MB6559.namprd12.prod.outlook.com
+ ([fe80::3f99:f532:cf6b:ea46]) by DS0PR12MB6559.namprd12.prod.outlook.com
+ ([fe80::3f99:f532:cf6b:ea46%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 18:22:12 +0000
+Message-ID: <93e7ad34-30f2-4ddb-9fa5-d9150acaf29b@amd.com>
+Date: Fri, 11 Dec 2026 23:52:07 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] HID: amd_sfh: Fix 32-bit DMA mask truncation on
+ Renoir MP2
+To: Gururaj Naik <gururajnaik166@gmail.com>
 Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	benjamin.tissoires@redhat.com,
-	Sandeep Singh <Sandeep.singh@amd.com>,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH 1/4] HID: amd_sfh: Fix 32-bit DMA mask truncation on Renoir MP2
-Date: Fri, 11 Dec 2026 23:04:39 +0530
-Message-ID: <20261211173439.311097-1-gururajnaik166@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <46f37649-067f-4cb9-abed-8b408f5b5fc3@amd.com>
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ benjamin.tissoires@redhat.com, Sandeep Singh <Sandeep.singh@amd.com>,
+ linux-input@vger.kernel.org
 References: <46f37649-067f-4cb9-abed-8b408f5b5fc3@amd.com>
+ <20261211173439.311097-1-gururajnaik166@gmail.com>
+Content-Language: en-US
+From: Basavaraj Natikar <bnatikar@amd.com>
+In-Reply-To: <20261211173439.311097-1-gururajnaik166@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA1PR01CA0183.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:d::6) To DS0PR12MB6559.namprd12.prod.outlook.com
+ (2603:10b6:8:d1::6)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -101,87 +99,97 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6559:EE_|CY5PR12MB6646:EE_
+X-MS-Office365-Filtering-Correlation-Id: 144c4e77-d751-4d05-4097-08df57b3ad4a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|4143699003|11063799006|261009223027099003|261021123027099003|22082099003|18002099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	1yrRQGpikr7PTrSk4YgeHoODSf+1ossgg+J6v2hyyuVWbM050vy7ptg/HhtH3CqWjND8nASfoOKiKOcFTDkmM8Z9butHv7PgtKXWap6hwlaWvrmDdsQIJAGK721CE6P4E17D/S/A0/a4db/2CyjxsIf5Px+AxjvD4UaXm9CLINQJkLsf8O5FkUu0TIuPi+JqUZ4azIlu8dZmV/uGY8kkw0mzF4oDjSSjk10+JTTKT4q5EsjNiwfv2Erd5rT1J1kFvf9jwHgXWq72iKVIfeVeJWxkhgGpLomcJT9qst9o/brwhOUVJOW4VDeIBLgyrxexpNXVn2Bf0Hg5BbKkfLsakpjzZ5YQone+FPqgaP2a+9f6+6LR7x/zaOKX2AaKyCOjsfI5iqrM3swHJElZI+ya7YYQGBAZnd1ax50bRpGKnDmkZWexxdEVjmcYU3Cs8r733Rz/tdR60fv7xh66yGe0PfB2k9MnwEb6O93DuF1PCcGawDe2uzNvM2HX4RYfyzlhBA9xwyr0eI+jtlml8vAbT3RNelE0SEgRkBqsYO8RvWN6p3woeaxFyBzrDtVO7kal2W3SvF/zshsRaeK4spdQKH3YPIb4aSkKSmoVBllqm6UMiQflad0wo4BoLG03NmUzCgkRryazUhlii+4vbSliUrxSYTqoyVh4/vAWjNj30S0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6559.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(261021123027099003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dDJvaFZBbnJLdFFFVUFKMUR6bjJ0TDJZSlkwMDREd2J1ZjdUMlFlaVFBK0kz?=
+ =?utf-8?B?UDEyYVNBRklNZTVWWVYzd202ZThXN254VlUrSXJ0aERQS3ErTjZDQW03SDI3?=
+ =?utf-8?B?TC9XdHZ0MUIzT1hpWFB5MCtseEgvODZTMERadHYxM2NVemtpRmNlZS9vdE81?=
+ =?utf-8?B?eHRuc0JPMTVJbnNqZ3h4UWtWM1JvRVluQWY0L3RiNVZpbnRRR3ZoNDEzZ1Bv?=
+ =?utf-8?B?TjlNSUlCdkwwT1BNNGszN3ZVa3oraDRncmpTdVo5L2w0S1NPQUZEdlhCcWVa?=
+ =?utf-8?B?ZXg1cmxLU08wQkJ0MFdpdTY0b0RnOHNaMjJzRUZhRnpCTmRoSEFTSmN2SDJT?=
+ =?utf-8?B?cEJwL1ZXNkF2a2JXcnl2WC8ydGphaldLQ25rV3ZqaUNyUjNQVXpkTzZjS2xy?=
+ =?utf-8?B?MG1CMHBtWnA2RGswMWF5NHBydEMvTEgzazc0R2VoSU5sVEttNmlxbDdqZnRa?=
+ =?utf-8?B?SEpnNURROTVPYUJ4bitkMThXZVRsNkRpWFB5SlZTSnVxREk0ekhnaHNkbWxs?=
+ =?utf-8?B?V0tGKzJidnovOTJzLzdTL095ajNueEJmcmZhampqOGZpYlhUSXUrZkd0WFhB?=
+ =?utf-8?B?OFVva3JONzlha3c1RUVreDBhOUp1b0lvUm1ETWVrNThWY2RLVXh1dWlGTlR1?=
+ =?utf-8?B?bGN0WnZuZ3NwNkhDTnp2VFVDUWVDeDdmK29CRkxLMlpnVFljQUUwbVRVaUFo?=
+ =?utf-8?B?a2l6eUl1cjRaZmZia29vNkk4Q1Q2b00veFU0bkpGeWMxWm82amFvRlcyQ0Mv?=
+ =?utf-8?B?Y094VWxCSnJwWm9QYTFvTU5GQ3BWRzU0djM3V0FmSDRPUkI5N2VmTnlwRGRY?=
+ =?utf-8?B?ODNQU2I5aE8xWVZzQURETkNFRlBLZi9CRC9Hems2Y0FpYUFtZVdUN1hib2RF?=
+ =?utf-8?B?T083cWw3NktYa21aelRDRldlL2c3OWwxS3p6V3RwbkpFclhOMGJ1cEtRWFRO?=
+ =?utf-8?B?M3ltaHRtbGhkTGFubGZheUZpelpXMDJtYjVCaUo1WHBZYTlVSTRxbXZZTU9V?=
+ =?utf-8?B?R041dWRJdkNNZU94enVveGI4MU16VWJrRnlPbW1uZitHaVpSSUxXU3E1K2gr?=
+ =?utf-8?B?eE0vNkRuMkg3cndLR1N2aUZBZDJUWCtMcm4zdm9taTBocEN6aDBDTXA5S3pn?=
+ =?utf-8?B?M1MrZGZOMWxRaHVzaVA3TXpKODMwVC8zUTlnVXFWeVFmdEUyNzJMNzhrdm93?=
+ =?utf-8?B?UTRSR0FDTjVKYm1wR2hNc3IxaWUxZ3dqUlY2bndrTUpGazlwb1FOa3VVeVF4?=
+ =?utf-8?B?elNwS2I2cDUranJVM05XUmsyWGdwclpDUTBKd24ycGNiOUxWdWRiSG9ENGd0?=
+ =?utf-8?B?SllQLzdnYU9tay9PWVJpdVJ0QXZ2dDJBM3J3UnVyYkdaWkVKT3o3MjhoTnRB?=
+ =?utf-8?B?eHlCYzdqM0p4aXhqV3BDRFFBOFJVc1NlNEtJdUROQ1VuU3lBRldGQ1UxMUNV?=
+ =?utf-8?B?bXB1MUNsZ1ZNc095R0IrcGc3RDVQUzBRZVJhT3AxaDZtU09wVlRNQ3VTYWdG?=
+ =?utf-8?B?SmpiYWVhekdMNGJrd2hBTjhLdDdIamo4cENmYmhKZlNDb0Judm9SbFEvSGxn?=
+ =?utf-8?B?eXlydmpvZmxWejZNMXFXVkRaNkVmSnlPbWp0U0lXYWJmQVNsV0VVUXA4NXFx?=
+ =?utf-8?B?dEQ1K3U1VERJcG52bFZLY0RSL3RzUkl2NUQrenRDTmdKQStvRDhQNWlqUTEw?=
+ =?utf-8?B?RG4wcHNFRmliZXNhWVlSK2o1eGd5UlptUFNkSERKL2tHamh0dVJ6TE1XNjdm?=
+ =?utf-8?B?MG14NGRlZ2F1Skk2VGhsNWRpcTFJYmY5Q3dVNEIyWFY3WGJ4Vnl2YTZzcmZB?=
+ =?utf-8?B?WVE0Y3UrbFY0eGFNNUdsS3UxaXBxYkxYVVdEeFI4TjVENnlrTG1JaTVMM0hT?=
+ =?utf-8?B?VTYxbUJZeTRYRmJKWTRXMVlrMG1nejB6RjdtTFdteFF1UVlaN1Q3N3JkR2Nx?=
+ =?utf-8?B?MzNYcTFsNEJzNm9hYjA5SzlIVjZ0Tm9lZzdpV0hCeEU3ajI1c0s1bm9GOVJE?=
+ =?utf-8?B?Ty9NRmZKQnZnWFdMSS9iaVdDS3B0N3k4WE42R1JkbXdibWhtTWRXWmZmd1Aw?=
+ =?utf-8?B?TkJXOTNjZ0ZYMFVGdm5yWGtsK1d6OVo2M0lFTm1EcGJ6OThrLzFDQ1NIS1Bl?=
+ =?utf-8?B?ZHF4U0FSUWU4WG1qM0dhb200TGcwc3VJbXNidTBsNGRuemdUUmVaY2tTRE9Y?=
+ =?utf-8?B?QWNiRkQ1NVZlcHhHSEtmVGdWZHRGZkFhMTFSMEEvS3RHblBsQ0JaemY1a1Fv?=
+ =?utf-8?B?R0ZuYlE5dGRqbEJPQW95OUgzeXJpRWp6VjZqeHQ2NTYzZmh3UnN6VnVtdm5R?=
+ =?utf-8?Q?kbqdYrL3ILi91j/RGS?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 144c4e77-d751-4d05-4097-08df57b3ad4a
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6559.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 18:22:12.9288
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: t1CqBi+ObXIZLBL/ukXOOLkvbYVLfafIhePkOYK+YPBIrkBpbMA7YxUB/NAKyNZB3YSVd0d6D1PQNCCfDj4/Zg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6646
 
-Hi Basavaraj,
 
-Thanks for taking a look. Note that this v1 series was superseded by a
-rebased v2 [1], where the report-routing patch was dropped (already in
-hid.git for-next via for-7.4/amd_sfh), intr_disable was converted into a
-Dell Inspiron 7405 2n1 entry in dmi_sfh_table[], and the 32-bit DMA mask
-was scoped strictly to pre-SFH1.1 hardware (mp2_ver < MP2_VER_1_1).
+On 12/11/2026 11:04 PM, Gururaj Naik wrote:
+> Hi Basavaraj,
+>
+> Thanks for taking a look. Note that this v1 series was superseded by a
+> rebased v2 [1], where the report-routing patch was dropped (already in
+> hid.git for-next via for-7.4/amd_sfh), intr_disable was converted into a
+> Dell Inspiron 7405 2n1 entry in dmi_sfh_table[], and the 32-bit DMA mask
+> was scoped strictly to pre-SFH1.1 hardware (mp2_ver < MP2_VER_1_1).
+>
+> To answer both of your questions:
+>
+> 1. Sensor behavior and dmesg logs on Dell Inspiron 7405 2n1
+>     (Ryzen 7 4700U Renoir, PCI 1022:15e4, 16 GB RAM, BIOS 1.20.0)
 
-To answer both of your questions:
+Could you please provide:
+   cat /sys/bus/pci/devices/0000:03:00.7/iommu_group/type
+   ls  /sys/bus/pci/devices/0000:03:00.7/iommu_group/devices/
 
-1. Sensor behavior and dmesg logs on Dell Inspiron 7405 2n1
-   (Ryzen 7 4700U Renoir, PCI 1022:15e4, 16 GB RAM, BIOS 1.20.0)
+And one more test to pin down the root cause: with the stock
+DMA_BIT_MASK(64) (no 32-bit change), boot with
 
-   On unmodified mainline 7.2.9-arch1-1, sensor discovery fails at boot
-   because intr_disable defaults to true and this model is not yet in
-   dmi_sfh_table[]:
+   amd_iommu=force_isolation
 
-     pci 0000:03:00.7: [1022:15e4] type 00 class 0x118000 PCIe Endpoint
-     pci 0000:03:00.7: Adding to iommu group 4
-     pcie_mp2_amd 0000:03:00.7: enabling device (0000 -> 0002)
-     pcie_mp2_amd 0000:03:00.7: Failed to discover, sensors not enabled is 0
-
-   Forcing sensors on with unmodified stock 7.2.9 amd_sfh
-   (modprobe amd_sfh sensor_mask=1 or sensor_mask=3, 64-bit DMA mask)
-   immediately triggered page-table/swap corruption within seconds:
-
-     get_swap_device: Bad swap file entry 1003a3419fffffff
-     starship: Corrupted page table at address 7fd988001280
-     PGD 15d726067 P4D 15d726067 PUD 119ead067 PMD 10fa43067 PTE 21484f4000000059
-     Oops: Bad pagetable: 000d [#1] SMP NOPTI
-
-   Enabling interrupts (intr_disable=0) while keeping DMA_BIT_MASK(64)
-   and logging the coherent DMA address passed to start_sensor_v2 showed
-   dmam_alloc_coherent() returning a >4 GiB address right before a fatal
-   MCE memory corruption fault:
-
-     amd_sfh: start_sensor_v2 sid=0 intr_disable=0 dma=0x110ff9000 cmd=0xc8001001
-     amd_sfh: irq handler fired!
-     amd_sfh: wait_response sid=0x0 expected=0x4 ret=0 resp=0x00000340 (status=0, resp=4, sid=0)
-     hid-generic 0020:1022:0001.0004: hidraw3: SENSOR HUB HID v0.00 Device [hid-amdsfh 1022:0001] on pcie_mp2_amd
-     MCE: Killing journalctl:7621 due to hardware memory corruption fault at 7f4fa7e00098
-
-   With DMA_BIT_MASK(32) and the dmi_sfh_table[] mp2_disable_intr quirk
-   (v2), all four advertised sensors enable cleanly with <4 GiB DMA
-   addresses, with no sensor failures and no memory corruption:
-
-     amd_sfh: start_sensor_v2 sid=0 intr_disable=0 dma=0x8a154000 cmd=0xc8001001
-     amd_sfh: wait_response sid=0x0 expected=0x4 ret=0 resp=0x00000340 (status=0, resp=4, sid=0)
-     amd_sfh: start_sensor_v2 sid=1 intr_disable=0 dma=0x32305000 cmd=0xc8011001
-     amd_sfh: wait_response sid=0x1 expected=0x4 ret=0 resp=0x00010340 (status=0, resp=4, sid=1)
-     amd_sfh: start_sensor_v2 sid=2 intr_disable=0 dma=0x9c548000 cmd=0xc8021001
-     amd_sfh: wait_response sid=0x2 expected=0x4 ret=0 resp=0x00020340 (status=0, resp=4, sid=2)
-     amd_sfh: start_sensor_v2 sid=15 intr_disable=0 dma=0x321ca000 cmd=0xc80f1001
-     amd_sfh: wait_response sid=0xf expected=0x4 ret=0 resp=0x000f0340 (status=0, resp=4, sid=15)
-     hid-sensor-hub 0020:1022:0001.001D: hidraw1: SENSOR HUB HID v0.00 Device [hid-amdsfh 1022:0001] on pcie_mp2_amd
-     hid-sensor-hub 0020:1022:0001.001E: hidraw4: SENSOR HUB HID v0.00 Device [hid-amdsfh 1022:0001] on pcie_mp2_amd
-     hid-sensor-hub 0020:1022:0001.001F: hidraw5: SENSOR HUB HID v0.00 Device [hid-amdsfh 1022:0001] on pcie_mp2_amd
-
-2. Why this shows up here despite other Renoir platforms working
-
-   Two details worth checking:
-   - Historically, the original 2020 driver (commit 4f567b9f8141) only
-     called pci_set_dma_mask(..., DMA_BIT_MASK(64)), which left the
-     coherent DMA mask at its 32-bit default. Coherent DMA was only
-     switched to 64 bits later in commit c45d2b54cc73 ("HID: amd_sfh:
-     Use dma_set_mask_and_coherent()"), and commit 0f2039482307 removed
-     the unreachable fallback when 64-bit succeeded.
-   - On this machine, even with default iommu: Default domain type:
-     Translated (no iommu= kernel parameter), 0000:03:00.7 shares
-     IOMMU group 4 with amdgpu (0000:03:00.0) under 0000:00:08.1,
-     and /sys/bus/pci/devices/0000:03:00.7/iommu_group/type is
-     identity. Because DMA addresses are not remapped into low IOVAs,
-     dmam_alloc_coherent() can hand MP2 a physical address above 4 GiB
-     (such as 0x110ff9000).
-
-Please review v2 [1] when you have a chance, and let me know if you'd
-like any additional register dumps or diagnostics from this system.
-
-[1] https://lore.kernel.org/linux-input/20261127044717.129941-1-gururajnaik166@gmail.com/
+and retest.
 
 Thanks,
-Gururaj
+--
+Basavaraj
+

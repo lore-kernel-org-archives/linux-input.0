@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.209.10.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021554;
-	b=m583R6PBzlpJ4bzueqO8BsqPxB8VhQs4ZRujHJaInmR8avRnr6GxC2rVt1tTEMtEJsMq
-	 BTCD4Qkn+KhlCEhTZ+7mduazcjZE0QqOVSCKtElDpzK1dUQJeaOmQwGkjed+by+Qeca9E
-	 9gWyePuTNWyX7rPS1SpIowNUfx39W2o5QL5ZEZxQBWJ0qhs5hyMMluRqTB6Ox7PIK3xnF
-	 pA4tcRZTJ2rnGXHCBukzhs++vxAdo0xzIcT6jFeV5N11ftP+TcBYNwA87mDMb+5hvO/xz
-	 ShO3J2vUgEU/PZgbbaRwZgb18qEZK5NMeAoxtBOaIkq9BG0Idtz+DFWJMAwOkwSvftA==
+	t=1797022127;
+	b=0vqYxSx5+7wY+aGp6YOI9/6CqwauqFV64JAbPuxPUe9ZSGj1bbMGaiSA3BzkCqfn+/Xm
+	 DlY1JDHTkbxN62ZwMoTZ+7DQ/a5t103FHHViIt3PT0NJQZaT899vBARVx+cqht5JD26T3
+	 U9NNY7WtMbSG7mJVj8xceBVV2IFfRspq9cbK37nCfjl3sGOl+YVfB6aDJb7t4BMcdTXVj
+	 BRNmLudHAEzaupmzvWUB4Wdvq7b5QvmItWOqtbx4unSASLiTimRKuUQsXZlvy8qh02z0i
+	 Pw0+ukU3GQ+escX1uOQ2qm0WbWo67A36+39XbzbZZPwbn4MawLRtECUYTZE2sVhG/lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021554;
-	h=DMARC-Filter:Received:x-libjamoibt:DKIM-Signature:X-Hornet-Cause:
-	 X-Hornet-Score:X-Hornet-Verdict:X-CNFS-Analysis:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=afwNO+fHdSKHuNnOVXLUtvLpKTJJjxOolfHb0omvxcY=;
-	b=OlzydNvPz4DosAImALLKttTlHuN3oRaFTP5MN2D1Bnd3MtOQPKBuW7rxT0Qd1vAPXaHl
-	 Mq9crttGAjNQsuRvjhEibu+ZIgvO9g/mqggDjSx2CRvUEaCFUcaztXoMRAMQyKlKQSNBo
-	 Toj1d7qNO2fdJPSiD0jT6MHBjGddY22E6rNaPTiC+qL5z9feXg+WL2CNT8ooJGJov+D/7
-	 tuxjJgfU5misxBYNU+vpvwKnOCqddC7F1AVRFLej/iNo89DXIhepC22CTIYfUYnDA7YXO
-	 4EU6wlpV+WaVR5OEhY5RW2hlD/UCsCK3N0bWsmg+eWhLUlFbbr1lvV7Gkus0gr7LIrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022127;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zuVodgIrdsFbRMQKjyeSQHvrZFykrKh/tIh1F2eSerA=;
+	b=b1vcnPU6JIq6bXUcUnvl2H4BrSBQ8tf5q88g+/IYwYANQXdmQ+CQ/XEM82fjHzJS0odR
+	 T2VSm3igQQIDJVD7OenWG94CUtp4Kf1rMqYfEQZMk9wq+dVo3HIJk+Z6gPbDT+cg1z3ym
+	 d2SaJ4I3r6ynyf5ZDC6OY7FSFKnyURbHxizRZhwV4EXmjUIt6KMod0Ok++D8tsl74QjlG
+	 VHpE83B6por9YeMTtfnsI+/HpeDEgUElLVGtktdwfh1rOOdqIVgVmnLckwXCfjIvIiSWX
+	 axpfVTi0cWqGbvRj0drfzlibHYjQzX8vMskdHL19DFBA4iRjBPDQLW5uzDouIgXeOoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=libero.it;
-	spf=pass smtp.mailfrom=libero.it;
-	dkim=pass header.d=libero.it header.i=@libero.it header.a=rsa-sha256 header.s=s2021 header.b=nCsJeYEm;
-	arc=none smtp.remote-ip=213.209.10.32
-Received: from libero.it (smtp-32.italiaonline.it [213.209.10.32])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVOzDIAd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F50606A33B
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 20:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F50606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=libero.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=libero.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D1D606A31A
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 20:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=libero.it header.i=@libero.it header.a=rsa-sha256 header.s=s2021 header.b=nCsJeYEm
-Received: from SteamGame ([212.24.26.3])
-	by smtp-32.iol.local with ESMTPA
-	id c7O3xcogipOX7c7OTxULhC; Fri, 11 Dec 2026 21:39:05 +0100
-x-libjamoibt: 1601
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2021;
-	t=1797021545; bh=afwNO+fHdSKHuNnOVXLUtvLpKTJJjxOolfHb0omvxcY=;
-	h=From;
-	b=nCsJeYEmnIHVt3+v8aWk1fSjKCkFgj7JeqaQ5r7b0hRod5HIPBFL6AyB+ETByF1wV
-	 nnozgTfNurU4u0ll6Za3xnUsp6YhyDGlnknMH2R6qTu9XFrWLJKULdccVSeQ4GvilC
-	 x83K/Ya7rFBDz2qTcM4PNYVZP3+cjfBM3acJRkwuFuJHP82h5L1uGhUVvzHr/VNaiD
-	 ToE1a1cj6ito1HAIgJP0egZwCyI4nTLKiD0c8pLqDu3Y3qJLvsL3P7f6IFtMFezqfZ
-	 /+itN1zFxUDjD/aXtdxPv1HUHUzetgAa3pD779xbzUORfo2FinMDBk6iNJijtrq3lI
-	 4IokyhbrJCKkw==
-X-Hornet-Cause: gggruggvucftvghtrhhoucdtuddrgeefjedrtddugdduuddtudekucdltddurdegfeeirddtvddmucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecukffvtefnkfetqffpnffkpffgpdfqfgfvnecuuegrihhlohhuthemuceftddtnecunecujfgurhephffvvefufffkofgggfestdekredtredttdenucfhrhhomheptehlvghsshgrnhgurhhoucfvuhhrnhgrthhurhhiuceorghlvghsshgrnhgurhhothhurhhnrghtuhhriheslhhisggvrhhordhitheqnecuggftrfgrthhtvghrnhepgfefvdekjedtudevgfdvhefhuedtueelffejjeehvedtvdekveehjeeggffguedvnecukfhppedvuddvrddvgedrvdeirdefnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehinhgvthepvdduvddrvdegrddviedrfedphhgvlhhopefuthgvrghmifgrmhgvpdhmrghilhhfrhhomheprghlvghsshgrnhgurhhothhurhhnrghtuhhriheslhhisggvrhhordhithdpoffvtefjohhsthepshhmthhpqdefvddrihholhdrlhhotggrlhdpmhhouggvpehsmhhtphhouhhtpdhnsggprhgtphhtthhopeeipdhgvghokffrpefkvfdprhgtphhtthhopehjihhkohhssehkvghrnhgvlhdrohhrghdprhgtphhtthhopegsvghnthhishhssehkvghrnhgvlhdrohhrghdprhgtphhtthhopehtohhmrghsiidrphgrkhhulhgrrdhofhhitghjrghlnhihsehgmhgrihhlrdgtohhmpdhrtghpthhtohepohhlvghgse
-X-Hornet-Score: 0
-X-Hornet-Verdict: clean
-X-CNFS-Analysis: v=2.4 cv=ccXiaHDM c=1 sm=1 tr=0 ts=6b1c5f69 cx=a_exe
- a=YI0wLCxogft6gwSgME9GDQ==:117 a=YI0wLCxogft6gwSgME9GDQ==:17
- a=yMpbaM4mowm44g3BuB4A:9
-From: Alessandro Turnaturi <alessandroturnaturi@libero.it>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: tomasz.pakula.oficjalny@gmail.com,
-	oleg@makarenk.ooo,
-	linux-input@vger.kernel.org,
-	Alessandro Turnaturi <alessandroturnaturi@libero.it>
-Subject: [PATCH] HID: universal-pidff: Add PXN VD10 Direct Drive wheelbase
-Date: Fri, 11 Dec 2026 21:38:02 +0100
-Message-ID: <20261211203802.814012-1-alessandroturnaturi@libero.it>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVOzDIAd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634921F01563;
+	Fri, 11 Dec 2026 20:48:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797022127;
+	bh=zuVodgIrdsFbRMQKjyeSQHvrZFykrKh/tIh1F2eSerA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NVOzDIAdi8SkrhxUqmIJphxAtH58xEHUXFDcTpmgJsVplSLOUsYWEESLJrhECU09i
+	 H0Y7+4Cbcn8+8hsrqQAinFghNF2dqQ8Bes9xb5PsFQE1YfYa0+yBd+rxN5pAEvE4Ug
+	 V4g1gD2AX7wrfbQ4JvB4c3f4NiDOjKHpT7qNvdK3koDmSZj4fKRDXmNNl8oh2yV/NX
+	 RsqUs8WcxI0VJVe9B/M6yM091X/upOkFSLiJvYu01sQCxMZpfnbbVGSEVBxoqhfktW
+	 Iv/XeyuDXRXNO7k2LeVgd6Q12GREBHjXalRpozIqJNTSWueydQfZRZuxjH5YXJXDDN
+	 RoClahGORMlWQ==
+Message-ID: <sashiko-outbox-264577@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: universal-pidff: Add PXN VD10 Direct Drive
+ wheelbase
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alessandro Turnaturi" <alessandroturnaturi@libero.it>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261211203802.814012-1-alessandroturnaturi@libero.it>
+References: <20261211203802.814012-1-alessandroturnaturi@libero.it>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -72,53 +60,50 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfDF8xSKNRx5JvJX4kn8Enbam8zbMXwfRY9dNVwhSC08+H4peJ+8LdLjPvEE1t7L2oThxCEVsd91d8O60MRY5txOWVVghueS5rRIEclx3jClhqRq4h964
- FgXGssOKHS8Ey/yECpsExvt4rUR6rR9llkFrZEg+nAHM89XuXeW6tOYN9d0knnDtp9np735nta35bWWFoPgmpBrsfNze2uqNi+GnXrGaYgTpSQi8Km0lA/t9
- 4lBMygOXH9KtePrfoTdcAq99QB+s2Oi7jeJS47yaBzC6DkupRInqJU7wJuFcnjKdSJJDU2QEZNm/zPOM8lauSbSHKj5V5LC1X1dBeZzQsSoZVBwQOJ2sLWgU
- jkAHctiG0EEJVbaFh/hDWRhBmHb2NQ==
+Date: Fri, 11 Dec 2026 20:48:46 +0000
 
-Add device ID for the PXN VD10 Direct Drive wheelbase (VID 0x36e6,
-PID 0x4003) to hid-universal-pidff so it benefits from extended button
-range (>80 buttons for rims such as PXN GT ONE).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] HID: universal-pidff: undisclosed conditional direction quirk
+  for PXN VD10
+--
 
-Note: Interfaces 01 and 02 expose vendor-specific HID reports used in
-userspace for rim RGB LEDs and telemetry keep-alive.
+commit df1f9d4a29ebc7e7236e91ab5080bc886bb12ada
+Author: Alessandro Turnaturi <alessandroturnaturi@libero.it>
 
-Tested-on: Linux 7.3.7-2-cachyos x86_64
-Signed-off-by: Alessandro Turnaturi <alessandroturnaturi@libero.it>
----
- drivers/hid/hid-ids.h             | 3 +++
- drivers/hid/hid-universal-pidff.c | 2 ++
- 2 files changed, 5 insertions(+)
+HID: universal-pidff: Add PXN VD10 Direct Drive wheelbase
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 85902527f3..9dcb14a34e 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -1246,6 +1246,9 @@
- #define USB_DEVICE_ID_PULSAR_1KHZ	0xf508
- #define USB_DEVICE_ID_PULSAR_4KHZ	0xf509
- 
-+#define USB_VENDOR_ID_PXN		0x36e6
-+#define USB_DEVICE_ID_PXN_VD10		0x4003
-+
- #define I2C_VENDOR_ID_QTEC              0x6243
- 
- #define USB_VENDOR_ID_QUANTA		0x0408
-diff --git a/drivers/hid/hid-universal-pidff.c b/drivers/hid/hid-universal-pidff.c
-index f1854cfe42..bc9a0b6d72 100644
---- a/drivers/hid/hid-universal-pidff.c
-+++ b/drivers/hid/hid-universal-pidff.c
-@@ -183,6 +183,8 @@ static const struct hid_device_id universal_pidff_devices[] = {
- 	  .driver_data = HID_PIDFF_QUIRK_PERIODIC_SINE_ONLY },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_LITE_STAR, USB_DEVICE_ID_LITE_STAR_GT987),
- 	  .driver_data = HID_PIDFF_QUIRK_PERIODIC_SINE_ONLY },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_PXN, USB_DEVICE_ID_PXN_VD10),
-+	  .driver_data = HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASETEK, USB_DEVICE_ID_ASETEK_INVICTA) },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASETEK, USB_DEVICE_ID_ASETEK_FORTE) },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASETEK, USB_DEVICE_ID_ASETEK_LA_PRIMA) },
--- 
-2.56.1
+This commit adds the USB vendor and product IDs for the PXN VD10 Direct
+Drive wheelbase to hid-ids.h and registers the device in
+hid-universal-pidff with HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION.
 
+> diff --git a/drivers/hid/hid-universal-pidff.c b/drivers/hid/hid-universa=
+l-pidff.c
+> index f1854cfe42d0d..bc9a0b6d7233b 100644
+> --- a/drivers/hid/hid-universal-pidff.c
+> +++ b/drivers/hid/hid-universal-pidff.c
+> @@ -183,6 +183,8 @@ static const struct hid_device_id universal_pidff_dev=
+ices[] =3D {
+>  	  .driver_data =3D HID_PIDFF_QUIRK_PERIODIC_SINE_ONLY },
+>  	{ HID_USB_DEVICE(USB_VENDOR_ID_LITE_STAR, USB_DEVICE_ID_LITE_STAR_GT987=
+),
+>  	  .driver_data =3D HID_PIDFF_QUIRK_PERIODIC_SINE_ONLY },
+> +	{ HID_USB_DEVICE(USB_VENDOR_ID_PXN, USB_DEVICE_ID_PXN_VD10),
+> +	  .driver_data =3D HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION },
+
+[Severity: Low]
+Does the PXN VD10 firmware require
+HID_PIDFF_QUIRK_FIX_CONDITIONAL_DIRECTION, or should the commit message
+explain why it is set?
+
+The commit message only mentions the extended button range and
+vendor-specific reports.  In pidff_set_effect_direction(), this quirk
+overrides effect->direction with PIDFF_FIXED_WHEEL_DIRECTION (0x4000)
+for conditional effects, changing behavior from hid-generic.
+
+If the wheelbase needs this quirk, it would help to note why in the
+commit message; otherwise, .driver_data can be dropped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211203802.8140=
+12-1-alessandroturnaturi@libero.it?part=3D1

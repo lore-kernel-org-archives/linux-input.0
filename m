@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959551;
-	b=dqLpdYzif9IVgqPvGh3ybaJdbefcKUaKHDnD93+Z7UcaGUtlBIyRF2o6KRVk/pPjSVnT
-	 +eOEezVIR9WcKzHuMGQE/W8IDSKkvxOU3rjkeJYNfr/a8UcpfxyIfERyBQ/sMKEUFTPyx
-	 QTQAAYxbBtUvNhx3d6ucNad+Vq/L24hNFHS6dG8MMcb1hVJI23wXExapQSoi3Op8KKXtk
-	 0u2dph7zYh5LQrLLSzXieOc3ACiylOr4Lzscr55+s+SfoUnLZ5jAJAY2Z9ZS3FkJtJIzD
-	 DUM0+svqCo2Al6hTOY5sQW5NgfLMQSMjItVtPn2ej1mee2Cx1s3X0M1VhRzVsN9b2uw==
+	t=1796959605;
+	b=oYNUPeh+y9UPYPeWatYpoMaqhsCEqsY2nnKDG7XO+W/911EGRqz+SIz46Sugeg0nVTGv
+	 0LOvh8kSDcotTIEnQ4wnuY7F2nfQLPaXqu6yTZ0jUezXmwhHFBJryLOFkuEzTGBN/M2A0
+	 x8H0Inu1QTgZgqB5KKZKfdL5faO0UYKod/rUWRLKI+aouHB/KWqPBoLKkV0RfWbInlatN
+	 1nSjlH+3AKHYMUvSlZ217uYtc39ndHAIMw7ayc0vTf3PF8wzv0aEYpl2SL1R+X9C6AjiY
+	 X9TOM/9HUwTm/EzTfb2AN4Iz6lVVF/rqV+knYcuBiqCjWmtCq6hMz+60UI+qpxFVgdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959605;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/yMWQ0sBUZNBm+pbl5oRZj3rhWLB79yJ8+QWaCGJexw=;
-	b=NhlZ8W4TtNCpzybjLndj7V4tFB36gZynrn6Iwn2+ocAXOqq4kpwU1EUfXnfwkCjSAlYG
-	 uaaxMWXxj7n8XuwILAta2rt9wZ0XG6IsJk/anPP/fEsmOpEMi0KKl2gVMFONaJJf0VMgt
-	 2JuCDMS5U6wnpYo3FRYi0J/uZVjg/PAtVJXw+juxGEo4x55HZIHs1iQjkLZBDb2GPx9bL
-	 UpUFSQJmwHwz9rE+Y5fDwWhmmH+hLu7WvU01W5b27L/N31NllZpGrdxfZMJojTsD2H6cv
-	 +WXFr0SCo/4mvIhfNeWkjyeaAbsVE9Ybp3sQi0G85apB0KuTPlwyFJQpenSc2bS/9IQ==
+	bh=TcAINdJrGO09AIvGDDVPmicUiUp0GkGUy6XlZL6GSL4=;
+	b=mXcivcjIoaYpHGCu4NqdDpa4ax3NHkZfN0WSShLpYZLfAhwqiNhsdywnMg6B9Za+Tw4O
+	 JBOcOlVz5a/j6rulB3N1YpcRVKTuv5xeU2WqJZgGpoyOLhHA896T8X9zWXCupp2HvBvDr
+	 nsyRbvzHSCEJPqapmDJfCMoI9qOy5ueBJeMPA/Y2cG88oE+ecjyalzjY1qFT75h5HxD9n
+	 8E8AhtM+k14eL4TSFGzzd6fEj3AqI9dNe92Fh48Ghe8oFcj0DdZOKb/bmz3wX0JwUFalP
+	 g/FQ8fL4dtEkOZ8L0hk4WjxH5SpX1ROwdmZq0+EBnhLomSrRWQRm9KG0Jegan103jzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/xsGzV1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtciZSh7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15291606A31A
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B2C606A31D
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:26:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/xsGzV1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83AA61F0092B;
-	Fri, 11 Dec 2026 03:25:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PtciZSh7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3465E1F0093B;
+	Fri, 11 Dec 2026 03:26:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796959550;
-	bh=/yMWQ0sBUZNBm+pbl5oRZj3rhWLB79yJ8+QWaCGJexw=;
+	s=k20260515; t=1796959605;
+	bh=TcAINdJrGO09AIvGDDVPmicUiUp0GkGUy6XlZL6GSL4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a/xsGzV10RMFAb/JutksCmCZGZNhHmaSHfWGB7HDQR0xtsB4e9nl1zVkqvjMP9JBG
-	 44tXqV6JD77EPVZnQWciO5+CaLvUaVtYxjupbhkgYmOSBusIL+VCG41uWrcPlX+Vdm
-	 U/T9z16Yw7suYoUxghUwO+9KV3C+nyhY4g+K4BLLogkFd//lD35EaDevhMMoMnb5lQ
-	 4vQTDUyk0hfWfQGFScuhEpPEudMLyIgxGa6ASQHhzV//ZOPPRWE53aJVNp5zHgK6Br
-	 5KZ6UzQvE8zEUCKymGUNCKpmWVbh0zutP0b48u15a6+9oNi6IaLFXfSxA1aiBkEXz1
-	 50/pdkS7dtU6g==
-Message-ID: <sashiko-outbox-262484@kernel.org>
+	b=PtciZSh7O9RinPjwqN/f85h9TgaLdb1zAzEgUMYlWbl8WuSbAzXbAJcLqcMGHer86
+	 RbdqE0Yf+cNyEcvXXCX8ZN/tIXBgmuf4jB9QKlmU1T7VjPxiH4vmetOGyLfhdDmk6x
+	 MgJU81/7EYHznE10NETurTj46utqBrv/JNbgO2b6PqorzI5IIYSOt+mn2cPoTRamdg
+	 BcHaamat75a1aRASw2eqMc9NNCY/0ktrYN7hnvTgLUT7jgfSQLtzuIPeCUU3JNrrBz
+	 aKP1jiEaN8F/kiHWL2RwQgWv8OFNcSzVYHFXeLJU9HxaLBtVNZLAH6WvvR01UA3fCq
+	 i0yU7lbTbqOeA==
+Message-ID: <sashiko-outbox-262505@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 31/44] HID: pidff: Refactor fetch_pool
+Subject: Re: [PATCH 35/44] HID: pidff: Support Effect Start Solo operation
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VG9tYXN6IFBha3XFgmE=?= <tomasz.pakula.oficjalny@gmail.com>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211025917.2662277-32-tomasz.pakula.oficjalny@gmail.com>
+In-Reply-To: <20261211025917.2662277-36-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
- <20261211025917.2662277-32-tomasz.pakula.oficjalny@gmail.com>
+ <20261211025917.2662277-36-tomasz.pakula.oficjalny@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,95 +60,101 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:25:50 +0000
+Date: Fri, 11 Dec 2026 03:26:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] HID: pidff: pidff_fetch_pool() skips PID_POOL fetch without
-  SIMULTANEOUS_MAX
-- [Medium] HID: pidff: u8 truncation of max_effects in
-  hid_pidff_init_with_quirks()
+- [Medium] HID: pidff: requiring Op Effect Start Solo breaks probe
+  without 0x7a
+- [Low] HID: pidff: unused solo parameter and dead code in
+  pidff_playback_pid()
 --
 
-commit 834d01a79076efd43d3f7e0eed68a602e84135cc
+commit 497389c36bb01880bf00c96c648de231a691d49f
 Author: Tomasz Paku=C5=82a <tomasz.pakula.oficjalny@gmail.com>
 
-HID: pidff: Refactor fetch_pool
+HID: pidff: Support Effect Start Solo operation
 
-This commit converts pidff_fetch_pool() to use the pidff_check(),
-pidff_hw_get(), and pidff_get_safe() helpers and moves the
-PID_SIMULTANEOUS_MAX presence check before the retry loop.
+This commit adds the Op Effect Start Solo usage (0x7a) to
+pidff_effect_operation_status and extends pidff_playback_pid() with a
+solo parameter, passing false from all existing callers.
 
 > diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidf=
 f.c
-> index ec6cb5cb7db05..c089e69ace128 100644
+> index 608c0e770acd8..2a47001b9f59e 100644
 > --- a/drivers/hid/usbhid/hid-pidff.c
 > +++ b/drivers/hid/usbhid/hid-pidff.c
-> @@ -930,21 +930,19 @@ static void pidff_reset(struct pidff_device *pidff)
->   */
->  static void pidff_fetch_pool(struct pidff_device *pidff)
->  {
-> -	int i;
-> -	struct hid_device *hid =3D pidff->hid;
-> +	struct pidff_usage *psm =3D &pidff->pool[PID_SIMULTANEOUS_MAX];
+> @@ -154,8 +154,9 @@ static const u8 pidff_effect_pid_to_ff[] =3D {
+>  static const u8 pidff_block_load_status[] =3D { 0x8c, 0x8d, 0x8e };
 > =20
-> -	/* Repeat if PID_SIMULTANEOUS_MAX < 2 to make sure it's correct */
-> -	for (i =3D 0; i < 20; i++) {
-> -		hid_hw_request(hid, pidff->reports[PID_POOL], HID_REQ_GET_REPORT);
-> -		hid_hw_wait(hid);
-> +	if (!pidff_check(psm))
-> +		return;
-> =20
-> -		if (!pidff->pool[PID_SIMULTANEOUS_MAX].value)
-> -			return;
-> -		if (pidff->pool[PID_SIMULTANEOUS_MAX].value[0] >=3D 2)
-> +	/* Repeat if PID_SIMULTANEOUS_MAX < 2 to make sure it's correct */
-> +	for (int i =3D 0; i < PIDFF_FETCH_POOL_RETRIES; i++) {
-> +		pidff_hw_get(pidff, PID_POOL, true);
-
-[Severity: High]
-Does moving the pidff_check(psm) check above the loop skip fetching the
-PID_POOL report entirely when a device omits PID_SIMULTANEOUS_MAX?
-
-pidff_init_fields() parses PID_POOL non-strictly, so a device can expose
-PID_DEVICE_MANAGED_POOL or PID_RAM_POOL_SIZE without PID_SIMULTANEOUS_MAX.
-Previously, following 1f650dcec32d ("HID: pidff: Make sure to fetch pool
-before checking SIMULTANEOUS_MAX"), the report was always fetched once
-before checking PID_SIMULTANEOUS_MAX.
-
-Without that initial fetch, those field values stay zero-initialized, so
-hid_pidff_init_with_quirks() sees PID_DEVICE_MANAGED_POOL as 0 and fails
-probe with -EPERM (and logs 0 bytes for PID_RAM_POOL_SIZE).  Issuing
-pidff_hw_get(pidff, PID_POOL, true) once before returning when
-!pidff_check(psm) would preserve the initial fetch.
+>  #define PID_EFFECT_START	0
+> -#define PID_EFFECT_STOP		1
+> -static const u8 pidff_effect_operation_status[] =3D { 0x79, 0x7b };
+> +#define PID_EFFECT_START_SOLO	1
+> +#define PID_EFFECT_STOP		2
+> +static const u8 pidff_effect_operation_status[] =3D { 0x79, 0x7a, 0x7b };
 
 [Severity: Medium]
-Unrelated to this patch but introduced earlier in this series by commit
-"HID: pidff: Keep track of device's max effects", can storing the
-unclamped range into u8 pidff->max_effects truncate to 0 and break probe?
+Can adding 0x7a to pidff_effect_operation_status regress existing PID
+devices whose report descriptor omits Op Effect Start Solo?
 
-drivers/hid/usbhid/hid-pidff.c:hid_pidff_init_with_quirks() {
+pidff_find_special_fields() requires every entry in
+pidff_effect_operation_status to be present:
+
+drivers/hid/usbhid/hid-pidff.c:pidff_find_special_fields() {
     ...
-	pidff->max_effects =3D
-	    pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_maximum -
-	    pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_minimum +
-	    1;
-
-	pidff->max_effects =3D umin(pidff->max_effects, PID_EFFECTS_MAX);
+	if (PIDFF_FIND_SPECIAL_KEYS(operation_id, effect_operation_status,
+				    effect_operation_status) !=3D
+	    ARRAY_SIZE(pidff_effect_operation_status)) {
+		hid_err(pidff->hid, "effect operation identifiers not found\n");
+		return -1;
+	}
     ...
 }
 
-When logical_minimum is 0 and logical_maximum is 255, the span of 256
-truncates modulo 256 to 0 in u8 before umin() runs, so input_ff_create()
-rejects the device with -EINVAL.  A malformed descriptor with
-logical_maximum < logical_minimum also wraps a negative span into a
-positive value instead of failing, and extreme s32 bounds can overflow the
-signed subtraction.
+With ARRAY_SIZE(pidff_effect_operation_status) growing from 2 to 3, any
+device that only exposes 0x79 and 0x7b fails pidff_find_special_fields()
+and pidff_init_fields() with -ENODEV, breaking force-feedback setup and
+failing probe completely in universal_pidff_probe().
 
-Computing the span in a wider signed type (such as s64), rejecting values
-<=3D 0, and clamping to PID_EFFECTS_MAX before assigning to
-pidff->max_effects avoids both the truncation and overflow.
+Treating PID_EFFECT_START_SOLO as optional by only requiring
+operation_id[PID_EFFECT_START] and operation_id[PID_EFFECT_STOP] to be
+non-zero (and checking operation_id[PID_EFFECT_START_SOLO] before using
+it in pidff_playback_pid()) would avoid breaking those devices.
+
+[ ... ]
+
+> @@ -1024,10 +1025,17 @@ static bool pidff_needs_playback(struct pidff_dev=
+ice *pidff, int effect_id, int
+> =20
+>  /*
+>   * Play the effect with @pid_id @n times
+> + * TODO: support infinite value for loops
+>   */
+> -static void pidff_playback_pid(struct pidff_device *pidff, int pid_id, i=
+nt n)
+> +static void pidff_playback_pid(struct pidff_device *pidff, int pid_id, i=
+nt n,
+> +			       bool solo)
+>  {
+> -	const u8 op =3D n ? PID_EFFECT_START : PID_EFFECT_STOP;
+> +	u8 op =3D PID_EFFECT_STOP;
+> +
+> +	if (n && solo)
+> +		op =3D PID_EFFECT_START_SOLO;
+> +	else if (n)
+> +		op =3D PID_EFFECT_START;
+
+[Severity: Low]
+Is the solo parameter in pidff_playback_pid() needed yet?
+
+Every caller (pidff_playback(), pidff_erase_effect(), and
+pidff_autocenter()) hardcodes solo to false, and no later patch in the
+series passes true, leaving the PID_EFFECT_START_SOLO branch dead code.
+
+It may be cleaner to defer this until the input FF API supports Effect
+Start Solo.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211025917.2662=
-277-1-tomasz.pakula.oficjalny@gmail.com?part=3D31
+277-1-tomasz.pakula.oficjalny@gmail.com?part=3D35

@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006265;
-	b=OM7tOEmtYMPMYEmO6vs0NXK4zWWnRxPBh2loV7l3V2O2e3wFK0VhWiaUo6CF2tjEENgO
-	 ++Bkb9U/6/zmCd6xf6G0DLEmQR+HX2SmOTWD3SDabW12bqODqWxXRR5IAHNX64aMcEUA1
-	 /d9RfaiqWLw2ez6F9UEp6N7mV8K7cu9C0d3Uz+J8/pL29pIHRO8MrN+rH7fNN43HAEBpw
-	 DQRhep+5ektgi6M+wropdJwVSxYt4QzfcljtZRpBWLvUQWj4Ky9B/7aBdAuQbAn+l2VCp
-	 TJl0xDbZRVZCR55zIjvr9npqUDDgQudTvEIPGD60Ski9WsDmy4z8K9+SNXajDGIKFuw==
+	t=1797007010;
+	b=SvJFdlj/LASx+jVawZQjEth90bsUOVuZmfkNvL3teGLbDDEPy2hNYY5CtfckDpuUHC6v
+	 j3l+vkXZ7f6RR+a9lEFr9O4Al+qcMBAYLwXJ36Z40aQU0xrPLTxbtd2yR1vHEq2MlXcph
+	 +6bjT6cMbPTxQzMjmzJICgUiZN9W0CSiPEmQmzHRetTHzYk+4ST4K/0IBh82NkMYd/wEu
+	 91sqo8l8dEwv2N2s6s51FnlnjzSHbW/rWFtuRSadlNdg9+FuqVcBJxk0CzZnYH2KPjYoN
+	 SJN9fg7ygE5HwGOUM9ji5fZcnw+ROZd0puR7Gifmv//YGxlsda9+XEYukKP/ew9fAWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007010;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R0lGkQHt0Blm+0O2OahqIIpW3Cf+raIwgYllQyj7ueo=;
-	b=vZzcWzLsgwC/R7GaJM2PabIK4q3iow/n4L/BtpeU3ZBqUz1txmEx5KLRRxhW/um/bgDP
-	 89tDST0fgrfEryXqAupXOA6DLUjUvUvITe5frID4SUmlA5kD2A3GUWMytHvyYfQDbzjfg
-	 xm6ctLa//AbeHngqiWK7Hd+DFQ7GKczJVCeY+shRYFcf2Cff3so2E60B/X+LqKoKQwQZT
-	 atZqpxCVOg1xjX3HQ7LZg9AyE8fwxozz7g0ZZvj5/B3eYRAx+TIjvOz1xOFjkWHJzd9Fx
-	 ghD6IyP4zMg7NrVOaHT1JdcEmxjuDiTVOb1iNynrFaVGDbVQgPKuWUlQRKIrsFiudvw==
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
+	b=2mX/KJcsFTwT12hdKHeCHdoxAfwSPjNFPNtHl2QF27oOTGOlOjsJ5zWMGEp+NDUB9ppx
+	 w+BP4a25TO6Fb46pSy4A3TioFIj7Sl8cX+jOI+48ywADG8UGJqPE5KpeaKKbkAqobk9WL
+	 yGgwoNv31uFtFEChJ8AgJen7BBL118FgvRcBygupIB9UKe9GSt3B9GFHetZIqXLvQDzvX
+	 XIFUvyG/s2jj0Uewk6fGkdsT7MCRgZ9lo1Q6Kzdtqb02DR33F04OJjANlEh4+OBkReIqP
+	 coylnz9Jx7r3YrfP2hGzqy/wZgNeiKkjwLiGQaekwaoa5ZdxSSqBZ5UTVd6+EpEPTFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq+lxMXi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E807606A31A;
-	Fri, 11 Dec 2026 16:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9169606A31A;
+	Fri, 11 Dec 2026 16:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq+lxMXi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF96D1F01562;
-	Fri, 11 Dec 2026 16:24:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA991F01562;
+	Fri, 11 Dec 2026 16:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797006265;
-	bh=R0lGkQHt0Blm+0O2OahqIIpW3Cf+raIwgYllQyj7ueo=;
+	s=k20260515; t=1797007010;
+	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=Sq+lxMXirMKD6OE2QZeU81QupbV41OK7hmBPT8h/cOmWRv30lKnUS2B8q6sx4Ghbh
-	 TuTVZHJiBA68wffltc5KDgKsjamzuQ3iJ+X38VfIoVbqEYmQBPwth8Tl2J8FDLoeUj
-	 qNdMkT/npEar1Xs00RkbkgkSw02AdYeRWq5kAvIgg/v6JX481KAGHIbjzVzPDDTLMs
-	 4r4YInkC6EXQ0ycumakcv5CjlkkEyHrddpGfO+CKbzX7k1osOeG4NIHnAIDjduAaGZ
-	 EXzTLERljII5uW+Ml3mrUox5jzqH4z664bmHdG8uoi2l63bwzYJZYAhqGgvkVpJCb9
-	 nUa6/93n02MTQ==
-Date: Fri, 11 Dec 2026 17:24:22 +0100 (CET)
+	b=TRImMTPg8y8XEzZg1PyQK+G2c3PzNphoFOKWEe8W3OwF5hGcZBSaeW4oY2Wj4ITPb
+	 lAAK1na6dt6CnFb06lzyja5udkvwVrS2CpehigmYgyQLfLK+PDjM/eFL/8tAE2s9ff
+	 Qmx2QfwvYBrkerEquiHhHJ6oUNCL6JO5gvR8XzYS9Nz8SBltkS73MgqnOFltNRS9rA
+	 vcqKjsrNCS+/zVH1y/mjVA1O4Jl2UUUSFBewY4F34XwaIa6jA9gt1MraeFpn9IYdcy
+	 x1Zwov76ILRP7vWactHw2oZGJwFLSx0IkEMrClV+AhD2ugB9gq4Dot51BtOG3sftXx
+	 gvTGVip/GNdNw==
+Date: Fri, 11 Dec 2026 17:36:47 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: =?ISO-8859-15?Q?Erik_H=E5kansson?= <erikhakan@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: steelseries: space Arctis 7 status requests
-In-Reply-To: <20261024-feature-arctis7-v1-1-583951aa6583@gmail.com>
-Message-ID: <85945779-n7oq-8rss-spo5-47r928004q72@xreary.bet>
-References: <20261024-feature-arctis7-v1-1-583951aa6583@gmail.com>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+cc: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>, 
+    Benjamin Tissoires <bentiss@kernel.org>, 
+    Joshua Leivenzon <hacker1024@users.sourceforge.net>, 
+    linux-input@vger.kernel.org, linux-pm@vger.kernel.org, 
+    Linux Next Mailing List <linux-next@vger.kernel.org>, 
+    Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: Re: linux-next: semantic conflict between the hid and pm trees
+In-Reply-To: <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
+Message-ID: <rn04po9o-4rr2-o647-841r-34rp4oo2q05n@xreary.bet>
+References: <20261120194507.593601-1-sashal@kernel.org> <20261123212630.1203859-1-sashal@kernel.org> <CAJZ5v0gAwqHNkLGkoKx=mSxeC4UuHdpY=71O3UDxBK99WshULQ@mail.gmail.com> <20261124135909.3358923-1-sashal@kernel.org>
+ <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,48 +62,34 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Type: text/plain; charset=US-ASCII
 
-On Sat, 24 Oct 2026, Erik H=E5kansson wrote:
+On Tue, 24 Nov 2026, Rafael J. Wysocki (Intel) wrote:
 
-> A user reports that the Arctis 7 (2018) frequently reports a battery
-> capacity of 3% before returning the correct value about 30 ms later,
-> causing false low-battery notifications. In the reporter's tests, this
-> occurs when the receiver is connected through a USB hub, but not when
-> connected directly to a root port.
->=20
-> The driver sends connection (0x14) and battery (0x18) requests back to
-> back. The spurious battery value, 0x03, matches the connection reply's
-> connected value, suggesting that the firmware may return stale buffer
-> contents when the requests arrive too close together.
->=20
-> Add a 10 ms sleep between the requests. Arctis Sound Manager uses the
-> same minimum spacing for this device family, citing the behaviour of
-> the proprietary SteelSeries GG software in its configuration comments.
->=20
-> The reporter tested both versions on CachyOS Linux 7.3.0 with receiver
-> 1038:12ad behind a USB hub. During separate 60-second runs, the stock
-> module produced eight false battery reports of 3%, whereas the patched
-> module did not exhibit the issue.
->=20
-> Reported and tested by a user who wishes to remain anonymous.
->=20
-> Link: https://github.com/loteran/Arctis-Sound-Manager/blob/342194fb24873b=
-343a4b38336aa14bffabfe6e09/src/arctis_sound_manager/devices/arctis_7.yaml#L=
-2-L3
-> Fixes: 7e749a797282 ("HID: steelseries: Add support for Arctis 7 (2018)")
-> Signed-off-by: Erik H=E5kansson <erikhakan@gmail.com>
-> Assisted-by: LLM
-> ---
-> Add spacing between the connection and battery requests to prevent
-> spurious low-battery reports on the Arctis 7 (2018).
+> > >I think I'll create an immutable branch with platform profile changes,
+> > >so that the hid-asus can be rebased on it.
+> > >
+> > >Will that work?
+> >
+> > Yes. Once the hid tree is on top of that branch, the two
+> > CONFIG_ACPI_PLATFORM_PROFILE checks in hid-asus.c can become
+> > CONFIG_PLATFORM_PROFILE there, and linux-next won't need a fixup.
+> 
+> Done.
+> 
+> Jiri,
+> 
+> git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
+> acpi-platform-profile
+> 
+> which is an immutable branch, can be pulled into the hid tree which
+> will allow the conflict to be resolved locally via a follow-up patch.
 
-Pretty disgusting, but what can we do once the device behaves like this.
+Now rebased and pushed out, so the conflict in -next should be gone.
 
-Thanks, applied.
+Thanks,
 
---=20
+-- 
 Jiri Kosina
 SUSE Labs
 

@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003120;
-	b=CEKTNpNvGg3c9JlWXWEibVXzwMDOivfrDmlj7gzNEg9Qss6hgxnI1MP4xKXh5VDqiIxi
-	 w6so85WpJ15ho+xb7jEz83iHgZ3Bw2s4kL5Iv1g9yTMrCyGWkrC91ZvfFkOKSQIT1tKdu
-	 TQzOfSJfU0zeA+WHi5hSS4/iMENCr4rN4VGwSZNXjor6I75CxZUHfCxzZ16vb8/kaXdqk
-	 596sDNN5sW1+rned14FSMsYENDexLL52NQ8n0QaBb1zcEnJWV9f9bdw2wxoi/ZCPhU9jg
-	 IRkz4nLniEQoHnPBF7jLuwWv415eDd7EImkYgXeOnMOTAP6KKYLA1QK+WEFo40c8LXA==
+	t=1797003128;
+	b=3ui6jVjYeNJalh/eeTVojRSSMEkMVSxShoJ6ifhE8tItj2nX7puJRUNrowY3ijiAmJoP
+	 ZitXaAlXWO/2JXF9aEfIJVubIzx7HgDtcbqeUx/jyvdvm92q+0FbHX+urT7Z6KkTyDYeu
+	 1vAw04npto8N5ZS/j96yF/If6Bsn8Du1/TNQgu0MMkLvt0OHNwWmtZu+kSUSTCLb2doPb
+	 fYAMEwmdpLMYSAC+nPq2xsXycnGOt746WPbU4tqNQYfqtZj4e59i9N71p8c244/eOTFo+
+	 xhn2LICMlJ3MyuLwtnGOZeyYsKtsSqHb4U15acMGS5vkydHySbyq5ocxZ2BSWNPr5aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003128;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=H5dAOIr/NM7lL1IPlTRFou53VD4ax4nB4zdgYUrsWkY=;
-	b=qHmrzOxIxkD08D5GxspAOh/4bleoo+4Q/nLc1mPQLbZiRAUaQS6PvdrCGx5R6+3oL/3V
-	 bmZU4JUWGzf4alN8HY00ZkOKf1ydMcqnpcHZqx85BwjEqwVd66EBsbDQPUucWFDa7HT+f
-	 lENMKz0hDsuh9+BvkxEGLO978+EFNUBEu6v0OMDT7+0hCkbMUdDkYwuGvGeBNTk369t+8
-	 bluZy+yvLNbj9X98+HYNc2Sec/44QX3WAEuXg9WkWL6+1kkVaKSzTKur5ymT04mIDG1lP
-	 ZzUGgc1iv2lb6XVmO0QOmZTHKDkJnI6Zuy5fSzEUYZFTYHL44tJ2R/XAkC09GLtF0CQ==
+	bh=IPcdVBrh0zbwVFFHzsCh+0hor7NMc/FMwNKa0eK8A6w=;
+	b=F2tJcpGAsebMaWv5/3mqbJdH40FVe2G/rXcEsl6aI4o9KtONFWIsOuJ0AVJvbWGhhNs5
+	 1lsK95/nyB2TtSDVN+MQEi7Xkg3v3x7ueCx3VSxn4yguqyZsXtX8Q5t96Ud4f+WFcZy42
+	 NkwrxXnh7t+JgRXLdcZCmrzfPIKwOnfWjY8f/0kuh6KqiWhviPqXqdgdLsoF2m3zRNGga
+	 sZhgBe4k7AhEvVm531e3gVRC4sKhpumBaMIYmZNLPlSexg0TEW4xZYsDsYZ2u6rvbAcgC
+	 lwQL495xJalpZq6zXm2AX8pM1LReJVLlEZuKsyShRyBzvyq3XkRiyY2teYDgfQotkUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgfn6dXs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NheJp6en;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C37B606A68A;
-	Fri, 11 Dec 2026 15:32:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D2CB606A32D;
+	Fri, 11 Dec 2026 15:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgfn6dXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BEA01F01562;
-	Fri, 11 Dec 2026 15:31:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NheJp6en
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A950E1F01566;
+	Fri, 11 Dec 2026 15:32:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003120;
-	bh=H5dAOIr/NM7lL1IPlTRFou53VD4ax4nB4zdgYUrsWkY=;
+	s=k20260515; t=1797003127;
+	bh=IPcdVBrh0zbwVFFHzsCh+0hor7NMc/FMwNKa0eK8A6w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fgfn6dXswjBVmWgfv3pnTvTw6EOMPrwoUiUg0HH5mqM+53SDDiP7S8rWclpvFJP9E
-	 KWjzXe28aMoIB0Y8XTJQuXgjIsiYhZNoSPP/cN0ZY2VeLO/lwcdphQlWSRopikAjV+
-	 S22CHPzZ7sl6sols+5z/2VrrCOE6JSTMAgMQIXmu3G9egKP7sq70/3rCGKSkMVlJLh
-	 sK5wwVA659Twq7cjLe2b4v9RXxJsk6cK16/d8/BP0Lq7cVq6wLbaa218h+uGV2Osey
-	 PJvRtyWnLXxeuLRzhCBFW50LN4FoWWjwHZC/CCcY1B4v5n+1jlymVoH8d2ka+B+ByI
-	 S6Tke3Cv9ARbw==
+	b=NheJp6enzDU11XLSwCqHltUtAjVfYsd5hM8kciTAP94XX1Wuj21d0FRzAzc1ernb6
+	 GhkTefYfSCHP0zXoq1r3XkpmD50UXMjqGm22jxMejiFFwqzNttT09v5QeZMHsIfqQV
+	 j/Yg5PrxFOM2xtPZjsjTW9rHZ41m7ps6IxJx2rsm4kw/kGY8HY0cId0pyKhYv0QmkG
+	 kwfNIVstMAXmgC5aUEo+PPf7Op6o0MXrun/dBMPRtQmikfn0C194cTWdI1wQ5gTW2d
+	 Fm56TSs9PjZm285EOvVwwbvSusYcAC/+SwKxVCqB9T9ufwmhJkqtENll4rNBFLqLNu
+	 Zo0J1iaZhrrJw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jiri Kosina <jikos@kernel.org>,
@@ -52,9 +52,9 @@ To: lee@kernel.org,
 	linux-iio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 10/12] iio: accel: hid-sensor-accel-3d: Validate raw_len before reading samples
-Date: Fri, 11 Dec 2026 15:29:24 +0000
-Message-ID: <20261211153035.4095032-11-lee@kernel.org>
+Subject: [PATCH 11/12] iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
+Date: Fri, 11 Dec 2026 15:29:25 +0000
+Message-ID: <20261211153035.4095032-12-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
 References: <20261211153035.4095032-1-lee@kernel.org>
@@ -69,25 +69,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-accel_3d_capture_sample() unconditionally dereferences raw_data as u32
-or int64_t without checking raw_len, causing out-of-bounds reads on
-short HID reports.
+gyro_3d_capture_sample() unconditionally dereferences raw_data as u32
+or s64 without checking raw_len, causing out-of-bounds reads on short
+HID reports.
 
-Handle 1-, 2-, and >= 4-byte axis fields (returning -EINVAL on shorter
-lengths), and require raw_len >= sizeof(int64_t) for timestamps.
+Handle 1-, 2-, and >= 4-byte angular velocity fields (returning -EINVAL
+on unsupported lengths), and require raw_len >= sizeof(s64) for timestamps.
 
-Fixes: 45fe6f7d002c ("iio: hid-sensors: Added accelerometer 3D")
-Closes: https://sashiko.dev/#/bug/linux-f15bac68-8eeb-4cc6-829f-e63822708ceb
+Fixes: c5bdbef704ba ("iio: hid-sensors: Added Gyroscope 3D")
+Closes: https://sashiko.dev/#/bug/linux-ef1197d9-893b-4f37-b000-9abb089ea4fd
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/iio/accel/hid-sensor-accel-3d.c | 29 ++++++++++++++++++++-----
+ drivers/iio/gyro/hid-sensor-gyro-3d.c | 29 ++++++++++++++++++++++-----
  1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/iio/accel/hid-sensor-accel-3d.c b/drivers/iio/accel/hid-sensor-accel-3d.c
-index 386dbbda57d4..1a88e5998c5e 100644
---- a/drivers/iio/accel/hid-sensor-accel-3d.c
-+++ b/drivers/iio/accel/hid-sensor-accel-3d.c
+diff --git a/drivers/iio/gyro/hid-sensor-gyro-3d.c b/drivers/iio/gyro/hid-sensor-gyro-3d.c
+index 6c1437578221..b6a77150a020 100644
+--- a/drivers/iio/gyro/hid-sensor-gyro-3d.c
++++ b/drivers/iio/gyro/hid-sensor-gyro-3d.c
 @@ -8,6 +8,7 @@
  #include <linux/platform_device.h>
  #include <linux/module.h>
@@ -96,12 +96,12 @@ index 386dbbda57d4..1a88e5998c5e 100644
  #include <linux/hid-sensor-hub.h>
  #include <linux/iio/iio.h>
  #include <linux/iio/buffer.h>
-@@ -254,19 +255,37 @@ static int accel_3d_capture_sample(struct hid_sensor_hub_device *hsdev,
+@@ -206,18 +207,36 @@ static int gyro_3d_capture_sample(struct hid_sensor_hub_device *hsdev,
  	switch (usage_id) {
- 	case HID_USAGE_SENSOR_ACCEL_X_AXIS:
- 	case HID_USAGE_SENSOR_ACCEL_Y_AXIS:
--	case HID_USAGE_SENSOR_ACCEL_Z_AXIS:
-+	case HID_USAGE_SENSOR_ACCEL_Z_AXIS: {
+ 	case HID_USAGE_SENSOR_ANGL_VELOCITY_X_AXIS:
+ 	case HID_USAGE_SENSOR_ANGL_VELOCITY_Y_AXIS:
+-	case HID_USAGE_SENSOR_ANGL_VELOCITY_Z_AXIS:
++	case HID_USAGE_SENSOR_ANGL_VELOCITY_Z_AXIS: {
 +		u32 sample_data;
 +
 +		switch (raw_len) {
@@ -117,22 +117,21 @@ index 386dbbda57d4..1a88e5998c5e 100644
 +			sample_data = get_unaligned_le32(raw_data);
 +			break;
 +		}
- 		offset = usage_id - HID_USAGE_SENSOR_ACCEL_X_AXIS;
- 		accel_state->scan.accel_val[CHANNEL_SCAN_INDEX_X + offset] =
--						*(u32 *)raw_data;
+ 		offset = usage_id - HID_USAGE_SENSOR_ANGL_VELOCITY_X_AXIS;
+ 		gyro_state->scan.gyro_val[CHANNEL_SCAN_INDEX_X + offset] =
+-				*(u32 *)raw_data;
 +			sample_data;
  		ret = 0;
 -	break;
 +		break;
 +	}
  	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
-+		if (raw_len < sizeof(int64_t))
++		if (raw_len < sizeof(s64))
 +			return -EINVAL;
- 		accel_state->timestamp =
- 			hid_sensor_convert_timestamp(
- 					&accel_state->common_attributes,
--					*(int64_t *)raw_data);
-+					get_unaligned_le64(raw_data));
+ 		gyro_state->timestamp =
+ 			hid_sensor_convert_timestamp(&gyro_state->common_attributes,
+-						     *(s64 *)raw_data);
++						     get_unaligned_le64(raw_data));
  		ret = 0;
 -	break;
 +		break;

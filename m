@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954208;
-	b=fEtTmnM3D0dAZNfeyWU1v6e42Ng/mWuFdXcH2TJJOmdImUbhJKtbhWXTdnfIzxGHd22d
-	 GIyHeTleSllMUhV1Dx6T9+1L2kxnaETVPgHc2CacdRghSbtZ8squsMNCHarXn6p0+OO1r
-	 c62zJMS7elM3LqieMTQnfXtf4DaBsliGkqwJGRTFl2lH7Ame3mGkdnJCrtBmegZ8VWJB9
-	 fATP7AtIJuWlQ3atZqL88Z5gEpnykJlVaiezIpUNZvOWcuK5iD+YYHGctL0xAx23OQkYV
-	 kqkYU/woIS4TNL55E1+dviOGlI6xETYgpNTrYJoY3oi/FSv8PnvqTUjy8sU0Fj23KyQ==
+	t=1796957965;
+	b=BNnyxHCPEt60E+OmcIomFBWJwVv8Wr+w3OEbf3faGCOYA2XtLJsgqLO2HMzbiJKMJg4e
+	 PbWT7M3EOiYRwwYKaKCDW33I/v/GaXYh+ifoTx474+c3cKytbJ0zZ5voulRIzGNOsurhW
+	 XcaKQyGcj38wnhMY9Ub3aKzbONQ7ZaTer+UoknAjlZnl1oLd4f29ozF2hp74Ji5yVSt/Z
+	 WcmDGjgIA30op9hCw4jTHOZ5o7Qmbra2sqp9zL/3/Z6wtsbp3J+y/uDUW8YaxMS5mtJXN
+	 EcDY7tzu7gZIW3pZ4Mf7sSkhsVOICCqfYnjNBxcUkTforD2oU+d/CZvWnvTlwtKLkkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954208;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IaMjkBi8sdX8Yt3TJ87h/KNDEdyupEGqyn83/piQ0V0=;
-	b=va+6LAlXfJ1Ay3364eqFOu10waSj2eeaj/2m0tmUOWNPPVeXJeqGR3VOZM3IYg3Lh9kf
-	 wS72ANlc+3KqD2010sSwNtyPBUAOmtuJpdQ9/tvgD7JEtDUKupsBAzUJ3slM4uHb47wGc
-	 N2Eb5MC7TzJmBW0ro/jPcfz2CHy8R/lpvjbHiTHBMSW2jAHucsNe1/81sGBxbRzo3r66G
-	 ZOUHaHflp1G5H4q0CAuMBqkaNVSRUpvaySrKAH/0DkOd/Gs81KIBWup9g+jDArTpujAx4
-	 7qpl3UDTsZSnrRBZnEYlHdm2fTxUrX2+UHVkObu/1Q2usVzDeu/12tXinK3Eb7ZriQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957965;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vYYNoDzIFHdFg56qPfvKVYtd39Z0T92zLb0iLjBMeXk=;
+	b=JQXcuJfb7Tc3+xHNSDwsF8oLEt9ylO0PBb8Z9ZQq5A02P+liyo5W4OuxroPl3uUsTgHJ
+	 Wt8k9eoaFWYv3SjHTP9/WcyFv45uKoJOMsFuz3dQ03q8GnepImrSVofvFF3/aTWn5ytLB
+	 b5n8Tgu1YsHWe8wj7/ss6z7/kj9CWGkBF1jkA9NBOfE3S3qpETYQatwiQoPbDIOZlXrKE
+	 O4fsCHzIfH7hjg1U8Q1xTQ0e/jGjLCc8x0sPMhFE/U2eRV3IXbqdSLLyV47RVXmIJrEFg
+	 yYdP5zGB21NBBB6i5BGbPoSfv3AYTLiVSqoyv7XFz7j92UoL7LW4v9HB11Ix0rN5wZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzUKWZax;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0o8n9LY8;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F359E606A31A
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 01:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13079606A31A
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 02:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13079606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QzUKWZax
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3EBA1F0092B;
-	Fri, 11 Dec 2026 01:56:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796954207;
-	bh=IaMjkBi8sdX8Yt3TJ87h/KNDEdyupEGqyn83/piQ0V0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QzUKWZax2FJu/aQxnLKWC55ptMxSmBUmLnjTdWTDym/hVnpJqWQ8CrkPPGeO0TzPp
-	 L1gMw3cXgmrFUfHR8m1MtL74XDwAwHfqnqXxiFEhZjdcfBrnGiFFfHQaZ3X+/JoNXQ
-	 XA4qwHvDbEZHGSw2kOytRhq1J4A4861fXi+0KG6WSBm6mjNZ2QTlB8zetz75Mxk7iM
-	 VmEuPpYuWu64t8CSgUFTiTslyLul5y2hd/I+HkIt3P0wpKl3jBrPfhlZHRjEY2C8zF
-	 NBjpDXIopU3NNY89+B9n8EuagH1BEUM0UlaL9QuiX/EQjODiZWxymPaRSvWBDD1cgE
-	 zmkU33ruGmatw==
-Message-ID: <sashiko-outbox-262328@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] HID: logitech-hidpp: avoid blocking suspend on
- HID++ probe queries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yupeng Jian" <jianyupeng@honor.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211013503.6008-2-jianyupeng@honor.com>
-References: <20261211013503.6008-1-jianyupeng@honor.com>
- <20261211013503.6008-2-jianyupeng@honor.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0o8n9LY8
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b86bbbe954so50805a12.0
+        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:59:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796957963; x=1797562763; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vYYNoDzIFHdFg56qPfvKVYtd39Z0T92zLb0iLjBMeXk=;
+        b=0o8n9LY8b59Ajq9Zi1TfMXwwNTafJXulEr7PEMEDbFjECP4OqscJEfNsonzuHyzUUN
+         2MqNX8vikNYstQFaY7TE78ogzn8UWsIANgJF2tGuhqyxiiC+/1XiON1if/8tre4Xjkvl
+         hPgUO55KFqVf/rE0uTHB+YEBzpzCmHTaBMgAuCXWmiJylD3sNrJtMnBLX/BhBHlUMmRT
+         BCrbTJCjNUTBQvrosXSwKoZhOronEfG4fy2IgwICj9eakLQuuoR8PuSXTjzswvWjvANe
+         R5Nr/AkkvuD6hZwVBoMQD49esIxTuFeNW6qEGkppah0wMvy0YNjlgAp3VfFpPEWEgkPX
+         rubQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796957963; x=1797562763;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vYYNoDzIFHdFg56qPfvKVYtd39Z0T92zLb0iLjBMeXk=;
+        b=hnLDzy9RSg3lVbuJJO38ttGnBzdLD5A2L2vw30+ZIzEM7aU+lLZXhhT4neFxW9OGkW
+         wBQ0HAo5UW8VjBJjuitxXM65YGCJ3KH3HvavBIQ1u6JOSVd/zah0C0b4c53g98NfplN/
+         mvZQdB6n69Il1/9y1VZK+b351barjddBAYdmSrnVzXF9ZTRAOEFbwBWGyJ8TiMxsk+/e
+         LWIAsWK75bn2wHucUhcNUzH1jWZb2eA0LkWFAtO4Wxg712CqFVV/XuTYHQIE9lARI/l2
+         H7Qtw+HxJMAJXI8zV0B48XzVL45ymEOl2XOs1DpjjESfcd7g8jMyNh3reeNKueHbS9Sd
+         QE4A==
+X-Forwarded-Encrypted: i=1; AL+hErG4p3nlkOKXQWLY3oN8DixldczuIjlSpelcp6AIBZbiZmaorMrxu54ZpzhfaF1ZuE3KVjkvlLNKWjdXTg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/K6hkJhFmGju21Otpy5MbNtpY5ogDc/dsW/yKALqcL3CVr7FU
+	XgmB3UyzTA/tCxLkqqazVU2D3SQGQ+/3RNsFNqI6bkmOaNNuXht889Y1
+X-Gm-Gg: AZFdTZcEV5K/MFZjQyfjU9ZYXI4Z2cuNeC2jsRqZlxb5HeKuzszvf3xlZ30Kmc0n9o2
+	3dmd2ky4MWBdm8JAx7MYl2OoYDcwKjYNzaCQ2w0BvQ+aTbYtpCCee4CnY36CVcoU+hItUmuJtrd
+	JtJYg1NW9GR9cDZ4tna36JcDWt3vQCQiPW1+1m/bxut2rW8vSjWN9+VRku4yhyHZCGGuiFWXaTJ
+	BlH6nPJKnaBwiwYNoYW0H4DbnTRFDzrBbVECuBIaPmo+DfPmsNph02UHPrIQq4ABs8eXZQwrAB3
+	TgdeMisLe2SsvB+NdclyhdtmFbkVJmsYoxAXCxF3i/5eVxA8wK9PJVaoF0HDA1cnm1MpC5TWn/i
+	Egwbe/D/X6/NwPZzltzHJYw2CnxuMO1xVOTpPSMPN4RKjqHQgb/ChxZnUtnrZKXgy50IiMRv1EH
+	pOcBcDBBv79/s4W5or9rqcm7tMmg/xSk/J9cBXtkW0RIsPxdo1OHuPHkJ/2G3ik3zLwVe9/utKA
+	H0Mxvcn2PM3kywb5tkqvVmWAuZc85R3DuP/Kg2y+Vwu+Nb5IYFu8rat7j0+fi+GAcQulsBl3c60
+	EAl1t5/OK6D66xpurYowpTu6prNJqR8LvaQ6j3xOHTPs+ffroR9Sg8nfTMw+llX03KQygPEMNsj
+	snKEzfzU=
+X-Received: by 2002:a17:906:ca44:b0:c51:4fd:1aef with SMTP id a640c23a62f3a-c55d10edaefmr69208866b.2.1796957963389;
+        Thu, 10 Dec 2026 18:59:23 -0800 (PST)
+Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 18:59:22 -0800 (PST)
+From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
+To: jikos@kernel.org
+Cc: oleg@makarenk.ooo,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tomasz.pakula.oficjalny@gmail.com,
+	yfzhang23@stu.pku.edu.cn,
+	me@cherr.cc,
+	info@w-valzelli.dev,
+	alessandroturnaturi@libero.it,
+	lemon.xah@gmail.com
+Subject: [PATCH 00/44] hid-pidff fixes, new devices and refactor
+Date: Fri, 11 Dec 2026 03:58:33 +0100
+Message-ID: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,265 +103,105 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 01:56:47 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [High] HID: logitech-hidpp: deferred hidpp_connect_event() runs with
-  transport closed
-- [High] HID: logitech-hidpp: raw-request suspend errors skip setting
-  init_interrupted
-- [High] HID: logitech-hidpp: pm_chain_head rwsem deadlock on HIDP
-  suspend
-- [Medium] HID: logitech-hidpp: mid-init suspend stalls probe and
-  registers partial input
-- [Medium] HID: logitech-hidpp: hibernation unhandled by wait loop and
-  hidpp_pm_notifier()
-- [Medium] HID: logitech-hidpp: unsynchronized init_interrupted race can
-  lose resume init
-- [Low] HID: logitech-hidpp: hidpp_wait_for_answer() polls at 10 Hz
-  instead of wake_up
-- [Low] HID: logitech-hidpp: __do_hidpp_send_message_sync() comment
-  misplaced on helper
-- [Low] hid: unsynchronized access to init_interrupted in
-  hidpp_wait_for_answer()
---
+Let me first apologize for the size of the series, but half of it is just
+code refactoring without changes to logic. I split code refactors into
+separate function-by-function commits so it's easier to follow and spot any
+possible issues, though after testing, there shouldn't be any.
 
-commit f382d51f3f3674620e66c49d9c475c14d6675feb
-Author: Yupeng Jian <jianyupeng@honor.com>
+I'm reposting fixes from other contributors, as they were posted when I was
+already underway with code refactoring, so I had to smartly integrate them.
+They are all front-loaded and CC'd to stable.
 
-HID: logitech-hidpp: avoid blocking suspend on HID++ probe queries
+William provided a workaround for VNM wheelbases that return an invalid
+block load report. It's a simple fix that manually captures the response,
+fixes the report ID, and reinjects it into the HID subsystem. This is gated
+by a quirk so it doesn't affect the generic path for devices not listed in
+hid-universal-pidff.
 
-This commit breaks the 5-second HID++ response wait into 100 ms slices that
-abort early when pm_suspend_in_progress() is true, and registers a PM
-notifier to reschedule hidpp->work on PM_POST_SUSPEND if initialization was
-interrupted.
+Finally, the code refactor was needed for further issue-hunting, be it
+driver bugs or issues higher up the FFB stack. I decided that all value
+assignments should be performed in just one place, which will be easier to
+follow and will lessen null pointer dereferencing.
 
-> diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-=
-hidpp.c
-> index 60fc6b86a0857..38ff12c67c355 100644
-> --- a/drivers/hid/hid-logitech-hidpp.c
-> +++ b/drivers/hid/hid-logitech-hidpp.c
+Some other common operations were made into helpers as well. All this
+enabled me to finally rewrite all pidff_set_<>_report functions to clean
+them up and make them way easier on the eyes. I found myself often having
+to "compute" what was happening with value assignments instead of focusing
+on the PID logic itself.
 
-[ ... ]
+As usual, I added some of my magic touch to some of the last functions that
+weren't blessed by me previously. In all seriousness though, I strived to
+make them easier to follow, as they compacted a lot of logic operations
+into very minimal code. Something like pidff_find_special_field was always
+a pain to understand during debug sessions, especially the
+"enforce_min" behavior.
 
-> @@ -190,6 +192,7 @@ struct hidpp_device {
->  	wait_queue_head_t wait;
->  	int very_long_report_length;
->  	bool answer_available;
-> +	bool init_interrupted;
->  	u8 protocol_major;
->  	u8 protocol_minor;
+The last change that needs acknowledging is moving all "special fields"
+to be contained in pidff_usage structs, instead of just hid_field struct
+pointers. This was done purely to align all operations on HID fields/usages
+in the driver and only use one set of helpers for everything.
 
-[Severity: Low]
-Can concurrent plain accesses to hidpp->init_interrupted cause a data race?
-hidpp_wait_for_answer() writes it under hidpp->send_mutex on non-freezable
-workqueues (such as hidpp->work, hidpp->reset_hi_res_work, and the FF
-workqueue), while hidpp_connect_event() writes it and hidpp_pm_notifier()
-reads it without holding send_mutex.  Using atomic/bitops or a shared lock
-would avoid KCSAN data races across these contexts.
+Shengzhuo Wei (2):
+  HID: pidff: fix undefined shift for infinite duration
+  HID: pidff: bound the unit exponent rescaling loop
 
-[ ... ]
+Tomasz Pakuła (38):
+  HID: pidff: Remove PERMISSIVE_CONTROL quirk
+  HID: pidff: Rename FIX_CONDITIONAL_DIRECTION quirk
+  HID: universal-pidff: Fix debug messages
+  HID: universal-pidff: Completely remove fuzz/flat
+  HID: pidff: Simplify error detection in pidff_find_effects
+  HID: pidff: Automate effect detection in pidff_find_effects
+  HID: pidff: Use bool types instead of raw ints
+  HID: pidff: List all missing required reports
+  HID: pidff: List all missing special fields
+  HID: pidff: Clean up special_field searching logic
+  HID: pidff: Add/update pidff_usage helpers
+  HID: pidff: Add quirk helpers
+  HID: pidff: Add hid hw helpers
+  HID: pidff: Keep track of device's max effects
+  HID: pidff: Add effect count helpers
+  HID: pidff: Move special fields to pidff_usage
+  HID: pidff: Refactor pidff_find_reports
+  HID: pidff: Define attack/fade max and retires
+  HID: pidff: Refactor set_effect_direction
+  HID: pidff: Refactor set_envelope_report
+  HID: pidff: Refactor set_constant_report
+  HID: pidff: Refactor set_effect_report
+  HID: pidff: Refactor set_periodic_report
+  HID: pidff: Refactor set_condition_report
+  HID: pidff: Refactor set_ramp_report and set_gain_report
+  HID: pidff: Refactor set_device_control and reset
+  HID: pidff: Refactor fetch_pool
+  HID: pidff: Refactor request_effect_upload
+  HID: pidff: Factor out request_effect_upload status check
+  HID: pidff: Refactor effect playback
+  HID: pidff: Support Effect Start Solo operation
+  HID: pidff: Refactor effect erase
+  HID: pidff: Refactor upload_effect
+  HID: pidff: Refactor autocenter
+  HID: pidff: Refactor check_autocenter
+  HID: pidff: Refactor driver init
+  HID: universal-pidff: Add support for PXN dd wheelbases
+  HID: universal-pidff: Add Turtle Beach VelocityOne Race KD3
 
-> @@ -292,6 +296,31 @@ static int __hidpp_send_report(struct hid_device *hd=
-ev,
->   * - negative error means transport error
->   * - positive value means protocol error
->   */
-> +static int hidpp_wait_for_answer(struct hidpp_device *hidpp)
+William Valzelli (3):
+  HID: pidff: Fix negative saturation scaling
+  HID: pidff: Add FIX_BLOCK_LOAD_ID quirk
+  HID: universal-pidff: Add VNM Elite wheelbase
 
-[Severity: Low]
-The block comment directly above belongs to __do_hidpp_send_message_sync()
-(and is referenced by sibling helpers), but now sits above
-hidpp_wait_for_answer(), which neither sends messages nor returns positive
-protocol errors.
+Yifan Zhang (1):
+  HID: pidff: validate effect type usage indexes
 
-> +{
-> +	unsigned long deadline =3D jiffies + 5 * HZ;
-> +
-> +	while (time_before(jiffies, deadline)) {
-> +		unsigned long now =3D jiffies;
-> +		unsigned long left;
-> +
-> +		if (time_after_eq(now, deadline))
-> +			break;
-> +		left =3D deadline - now;
-> +
-> +		if (wait_event_timeout(hidpp->wait, hidpp->answer_available,
-> +				       min_t(unsigned long, left, HZ / 10)))
-> +			return 0;
-> +
-> +		if (pm_suspend_in_progress()) {
-> +			hidpp->init_interrupted =3D true;
-> +			break;
-> +		}
-> +	}
-> +
-> +	return -ETIMEDOUT;
-> +}
+ drivers/hid/hid-ids.h             |    8 +
+ drivers/hid/hid-universal-pidff.c |   49 +-
+ drivers/hid/usbhid/hid-pidff.c    | 1179 +++++++++++++++++------------
+ drivers/hid/usbhid/hid-pidff.h    |    8 +-
+ 4 files changed, 735 insertions(+), 509 deletions(-)
 
-[Severity: Low]
-Does polling at HZ / 10 unnecessarily wake the CPU 50 times per 5-second
-timeout (150 times across the three retries in hidpp_send_message_sync())
-whenever a paired wireless device is asleep or out of range during normal
-operation?  Since a per-device PM notifier is already registered, setting a
-flag and calling wake_up(&hidpp->wait) on suspend/hibernation prepare would
-keep a single 5 * HZ wait with zero polling wakeups.
+-- 
+2.56.1
 
-[Severity: Medium]
-Does checking pm_suspend_in_progress() only after wait_event_timeout()
-expires still stall suspend when suspend starts mid-initialization?  Each
-subsequent query and retry transmits a report and sleeps 100 ms before
-noticing suspend is active.
-
-In addition, once hidpp_root_get_protocol_version() succeeds,
-hidpp_connect_event() ignores errors across the remaining queries
-(reprog controls, wireless index, device name, up to four battery queries in
-hidpp_initialize_battery(), and hires scroll) without checking
-hidpp->init_interrupted, adding seconds of suspend delay and, for
-HIDPP_QUIRK_DELAYED_INIT devices, falling through to register
-hidpp->delayed_input with incomplete metadata so the post-resume rerun skips
-re-creating it.
-
-> @@ -316,8 +345,7 @@ static int __do_hidpp_send_message_sync(struct hidpp_=
-device *hidpp,
->  		goto out;
->  	}
-> =20
-> -	if (!wait_event_timeout(hidpp->wait, hidpp->answer_available,
-> -				5*HZ)) {
-> +	if (hidpp_wait_for_answer(hidpp)) {
-
-[Severity: High]
-Does __do_hidpp_send_message_sync() skip setting hidpp->init_interrupted
-when __hidpp_send_report() fails during suspend?
-
-BLE HOGP devices do not set HIDPP_QUIRK_FORCE_OUTPUT_REPORTS and therefore
-use hid_hw_raw_request().  With commit "HID: uhid: make report-queue wait
-suspend-aware", __uhid_report_queue_and_wait() returns -EIO on suspend, so
-__hidpp_send_report() returns an error and jumps to out: before reaching
-hidpp_wait_for_answer().  Because hidpp_wait_for_answer() is the only place
-that sets init_interrupted, hidpp_pm_notifier() never reschedules
-hidpp->work after resume and those devices remain permanently uninitialized.
-
-[ ... ]
-
-> @@ -4458,6 +4486,21 @@ static struct input_dev *hidpp_allocate_input(stru=
-ct hid_device *hdev)
->  	return input_dev;
->  }
-> =20
-> +static int hidpp_pm_notifier(struct notifier_block *nb, unsigned long ac=
-tion,
-> +			     void *data)
-> +{
-> +	struct hidpp_device *hidpp =3D
-> +		container_of(nb, struct hidpp_device, pm_notifier);
-> +
-> +	if (action !=3D PM_POST_SUSPEND)
-> +		return NOTIFY_DONE;
-
-[Severity: Medium]
-Does this leave system hibernation unhandled?  pm_suspend_target_state is
-only updated in suspend_devices_and_enter(), so pm_suspend_in_progress()
-stays false during hibernation while dpm_prepare(PMSG_FREEZE) blocks in
-wait_for_device_probe() after userspace is frozen, and hidpp_pm_notifier()
-ignores PM_HIBERNATION_PREPARE, PM_POST_HIBERNATION, and PM_POST_RESTORE.
-
-> +
-> +	if (hidpp->init_interrupted)
-> +		schedule_work(&hidpp->work);
-> +
-> +	return NOTIFY_DONE;
-> +}
-
-[Severity: Medium]
-Can a race between hidpp_wait_for_answer() and hidpp_pm_notifier() lose the
-post-resume reschedule?
-
-CPU0                            CPU1
-----                            ----
-hidpp_wait_for_answer()
-  pm_suspend_in_progress()
-    -> true
-                                suspend_devices_and_enter()
-                                  pm_suspend_target_state =3D PM_SUSPEND_ON
-                                  suspend_finish()
-                                    hidpp_pm_notifier(PM_POST_SUSPEND)
-                                      if (hidpp->init_interrupted)
-                                        -> false  <-- retry lost
-  hidpp->init_interrupted =3D true
-  return -ETIMEDOUT
-
-When an asynchronous hidpp->work runs concurrently with an aborted or fast
-suspend/resume, hidpp_connect_event() aborts on -ETIMEDOUT after
-PM_POST_SUSPEND has already observed init_interrupted as false, leaving the
-device uninitialized until the next connect event.
-
-[ ... ]
-
-> @@ -4772,6 +4818,8 @@ static int hidpp_probe(struct hid_device *hdev, con=
-st struct hid_device_id *id)
-> =20
->  	/* Check for connected devices now that incoming packets will not be di=
-sabled again */
->  	hid_device_io_start(hdev);
-> +	hidpp->pm_notifier.notifier_call =3D hidpp_pm_notifier;
-> +	register_pm_notifier(&hidpp->pm_notifier);
->  	schedule_work(&hidpp->work);
->  	flush_work(&hidpp->work);
-
-[Severity: High]
-Does the deferred hidpp_connect_event() scheduled on PM_POST_SUSPEND run
-with the HID transport already closed?
-
-Right after flush_work(&hidpp->work), hidpp_probe() calls
-hid_hw_close(hdev).  When no userspace consumer has opened the device (which
-is always true while userspace is frozen during suspend, and guaranteed for
-HIDPP_QUIRK_DELAYED_INIT devices because HID_CONNECT_HIDINPUT is masked out
-until hidpp_connect_event() succeeds), ll_open_count drops to zero:
-usbhid_close() kills usbhid->urbin on USB devices without
-HID_QUIRK_ALWAYS_POLL (including G920/G923) and uhid_hid_close() sends
-UHID_CLOSE.  When hidpp_pm_notifier() later reschedules hidpp->work,
-hidpp_connect_event() clears init_interrupted without calling
-hid_hw_open(hdev), so no replies arrive and deferred initialization fails
-permanently.
-
-> @@ -4803,6 +4851,8 @@ static void hidpp_remove(struct hid_device *hdev)
-> =20
->  	sysfs_remove_group(&hdev->dev.kobj, &ps_attribute_group);
-> =20
-> +	unregister_pm_notifier(&hidpp->pm_notifier);
-> +
->  	hid_hw_stop(hdev);
->  	cancel_work_sync(&hidpp->work);
->  	cancel_work_sync(&hidpp->reset_hi_res_work);
-
-[Severity: High]
-Does calling unregister_pm_notifier() in hidpp_remove() self-deadlock on
-pm_chain_head.rwsem when suspending with a Classic Bluetooth (HIDP) Logitech
-device connected?
-
-suspend_prepare()
-  blocking_notifier_call_chain_robust(&pm_chain_head, ...)
-    down_read(&pm_chain_head.rwsem)
-    hci_suspend_notifier()
-      hci_suspend_dev() -> ... -> hci_abort_conn_sync()
-        hci_conn_failed() -> ... -> hidp_session_remove()
-          hidp_session_dev_del()
-            hid_destroy_device() -> ... -> hidpp_remove()
-              unregister_pm_notifier(&hidpp->pm_notifier)
-                down_write(&pm_chain_head.rwsem)  <-- self-deadlock
-
-A similar deadlock occurs if hidp_session_remove() runs
-cancel_work_sync(&session->dev_init) while hidpp_probe() is blocked in
-register_pm_notifier(), or via an ABBA lock inversion between
-hci_dev_lock(hdev) and pm_chain_head.rwsem if hci_disconn_complete_evt()
-tears down the HIDP session first.  Using HID driver .suspend/.resume
-callbacks or a single module-level PM notifier instead of per-device
-register/unregister in probe/remove would avoid acquiring
-pm_chain_head.rwsem during device teardown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211013503.6008=
--1-jianyupeng@honor.com?part=3D1

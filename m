@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959894;
-	b=1DHnONf3M7wucqzqbNoC4S0IpHcAAtO3hT/iJRJ+vGC/lyllLjyEWRsb+4fQ4L+UHnOs
-	 x2xFKHdbWatNGde/stHxLtNJlMMyBcW6rrxsfBzsblI9zKP/b8svu9dg+0y3RrEA8gQeQ
-	 cKZ4GdvLg/6FcH5fqb4zhROxJIVLJA/HT25nAKcfSkMVswCvNREIYVkysZaYnzlxi47/N
-	 +6gisYSzeOkJncO2BSLL8mwCTrOYdcSY3/C36XzGVtTbLJCEtDVKj8j0u7ZNqxXuna7ZE
-	 4RBJ98W7ZIKUS1anaxGNwRXV4kcUdmLgsPdoB7HyoH5CALSJK9evcr9vH7hNB9bSGJg==
+	t=1796959966;
+	b=y+qNnL4RzdiSQOCajt0djAHXVrrGFvHiRFrtGvP2qlz8nXizSNxMjzm7nH0Xg4ON2onL
+	 cGA9YvFyE7JLGFSrF2UJLIXF0gSqMlfPM/7cgq8APY/OxsT+IHy9x3F2vn+MFZ+eC3r9W
+	 2Lg9VUqn+ejB4I3lP0arZIbWp03NwuoVeqWuAcKSTpGbK8WlpLp/WcvLoanWdZtw4+rh4
+	 padWCHd1yC58HGvcOPaQA7TwzQBLmx6n5KTCBpB/UjKAfi/OPDkJOb/kaO2wjsb2yN9+k
+	 v6GKo4tUeKJ+x+sqRfJUFIw48rSd2ALYsZZgDSyKpKZ/wREXcAw7ugkLIusCgdKjkSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959966;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Onz8ySeAOV9nTGOyukQbTRwvKletZu0gOsyThIdgxDM=;
-	b=UAnEC79DKicdGdXpgH8bT8KAGx9JpIL84L8PTNPzGPhpDU14f/zcyNp/QI3Si2oIxyux
-	 yB3CJHnVEG2Wid0aX7lnA+1vVzxNHR6B6UG6PpN354vmQ/15J7QMNcttdRUslI+tD4C1P
-	 gCd+6aICcEHzdH0g21Afe8wU5jeq3DhVFcjgH9qWz75/lJFSEBtmTjNtyC/5bJJWVZ22h
-	 s8fNPSTKyE7SVy9GZJz55x1siUwfjoBln/GyzIm9JeCrIgPLoWOpJgkxq58RdOnFXpCRY
-	 QyyvRrUcBo3jU/CqL7Np26asXacuMb6A8yPCmrBDEB9+MZDRAY3F5FH9myXNqb9vHow==
+	bh=bO9JsOh9F6ywnTgElPWm82Fd4vAGvMmg8taDhuQBZfo=;
+	b=BS2LVvPtcJ4ywe/rS2qpeszGUi6kxNq1o0Uy96vt82z/FVDf1auJ9IgrcFmemUWirPUu
+	 Po9L93CfwkxETCkuC3SMQ2UEadoselEzNcQgt38FVuKyAlLGtbmGS/oIXE5gRH0WqQgXZ
+	 1pVZSfAELotovTezqhXEJSkxzk93jw4NBl5xynvSZrfPsJyvHHRzurQOztRWNAtZUguYs
+	 4YRZdeQW7fmc6ecO3USNbsggLjivIZji7/i/pJc4NbZFBYwIj+lNLmeZrZez6jsIZB5h4
+	 k+NNc9V0kXpuSs1BCsVEriHbovHLGPp2TV7wDvPvUjBRppmkNHigVX8kujPJM/S4XwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctx6lJjh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5R4LvNx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477A4606A336
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4187606A31D
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctx6lJjh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEB31F0093B;
-	Fri, 11 Dec 2026 03:31:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5R4LvNx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9785A1F0092B;
+	Fri, 11 Dec 2026 03:32:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796959894;
-	bh=Onz8ySeAOV9nTGOyukQbTRwvKletZu0gOsyThIdgxDM=;
+	s=k20260515; t=1796959965;
+	bh=bO9JsOh9F6ywnTgElPWm82Fd4vAGvMmg8taDhuQBZfo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ctx6lJjhho0N7HUoqd5MWKOyolWc7F8AxYLP5b/LNY3B08SNv8vP+dMFvSyuClCWY
-	 x/A9oC2QY7KzHIo6i9MF55lAKjVNdvYp+fhZRq/l+YW+UVSLXrRBgK65zc+AvDYNGj
-	 M/gaFLfE1H+BpFV1n9eWlrk2IZjw0dlo7df8BcPq5gqVY/K4kWPLiCfJdRgutuqOJJ
-	 HJhgoxwLgSFOt/orarrk1ajqU/7+JPn17mMygFu6qRIKBI+YRZ6uGQTZ/lmLiQQmJL
-	 0LIr/PeNV0GP9hOIvo0pHHsQe/nar0ENUFyVaVJ3+agUgUaNCpzngdIVPxGhxr4h7I
-	 y5oWBlGbUsstA==
-Message-ID: <sashiko-outbox-262518@kernel.org>
+	b=W5R4LvNxyWPY3UZ0IS7N8gC0IBxWU4qsaM9iPNXbOH7LyMORr1PM/hEkWEK7tNr5M
+	 2duYiRnwhGEe9M3vpCbbAWyDwU/jqffJEuHeok7I2eq+DmW8NWNslRjqlBXkbj8tOK
+	 18C/K2QFVDDH+QsmehGIsChoiIAcnc2pQTGiP1/OrZqTRKBsCsMWy+lM3BdPXXHncH
+	 wES9Y7P0l4g0Cc2g2sdSOAHTm9+7DqGEmsMab8PwMgGc1KaC0eSBVjapXp7dXq6wuy
+	 VpRd7RWNhOsfzE+eMlw6Q+g0+Y6ttFNW7kTL9dKulNrRlrGn2rrLNltLKrj5mFpn3e
+	 ESSRcQ6u81X1g==
+Message-ID: <sashiko-outbox-262521@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 37/44] HID: pidff: Refactor upload_effect
+Subject: Re: [PATCH 40/44] HID: pidff: Refactor driver init
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?VG9tYXN6IFBha3XFgmE=?= <tomasz.pakula.oficjalny@gmail.com>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211025917.2662277-38-tomasz.pakula.oficjalny@gmail.com>
+In-Reply-To: <20261211025917.2662277-41-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
- <20261211025917.2662277-38-tomasz.pakula.oficjalny@gmail.com>
+ <20261211025917.2662277-41-tomasz.pakula.oficjalny@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,102 +60,100 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:31:33 +0000
+Date: Fri, 11 Dec 2026 03:32:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] HID: pidff: u8 pidff->max_effects truncates range before
-  clamp
-- [Low] HID: pidff: pidff_change_effect_cnt() decrements on overflow
+- [High] HID: pidff: wrong fallback in pidff_get_safe() rejects optional
+  pool usage
+- [Medium] HID: pidff: u8 truncation of max_effects before clamping in
+  init
+- [Medium] HID: pidff: pidff_fetch_pool() skips PID_POOL fetch if
+  optional field absent
 --
 
-commit 7390d351267f9fd9c86815ce877f0640e193e5cc
+commit 623a409348ec65020759291a25fef81511dacd8c
 Author: Tomasz Paku=C5=82a <tomasz.pakula.oficjalny@gmail.com>
 
-HID: pidff: Refactor upload_effect
+HID: pidff: Refactor driver init
 
-This commit refactors pidff_upload_effect() to use the effect count and
-usage helpers and adds local pointers for the effect and block_load index.
+This commit refactors hid_pidff_init_with_quirks() to use
+pidff_reset_effect_cnt() and pidff_get_safe(), and unconditionally logs
+max_effects, max simultaneous effects, and device memory size.
 
 > diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidf=
 f.c
-> index b611e1be23ddd..980b124c8f4bd 100644
+> index 7e6c01e0a1f80..491dba00e1623 100644
 > --- a/drivers/hid/usbhid/hid-pidff.c
 > +++ b/drivers/hid/usbhid/hid-pidff.c
 
 [ ... ]
 
-> @@ -1131,18 +1133,13 @@ static int pidff_upload_effect(struct input_dev *=
-dev, struct ff_effect *new,
->  		if (error)
->  			return error;
+> @@ -1782,19 +1782,15 @@ int hid_pidff_init_with_quirks(struct hid_device =
+*hid, u32 initial_quirks)
 > =20
-> -		pidff->effect_count++;
-> -		hid_dbg(pidff->hid, "current effect count: %d", pidff->effect_count);
-> -		pidff->effect[new->id].loop_count =3D 0;
-> -		pidff->effect[new->id].pid_id =3D
-> -			pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0];
-> +		pidff_inc_effect_cnt(pidff);
-
-[Severity: Low]
-Can pidff_inc_effect_cnt() decrement pidff->effect_count instead of failing
-when the count has already reached pidff->max_effects?
-
-In pidff_change_effect_cnt(), introduced by commit "HID: pidff: Add effect
-count helpers", the else-if branch omits a !increase check:
-
-drivers/hid/usbhid/hid-pidff.c:pidff_change_effect_cnt() {
-	if (increase && pidff_get_effect_cnt(pidff) < pidff->max_effects)
-		pidff->effect_count++;
-
-	else if (pidff_get_effect_cnt(pidff))
-		pidff->effect_count--;
-
-	else {
-		hid_dbg(pidff->hid, "can't adjust effect_count!\n");
-		return false;
-	}
-	...
-}
-
-Because input_ff_create() rejects max_effects =3D=3D 0, any increment attem=
-pt at
-effect_count >=3D max_effects has a non-zero count and falls into the
-decrement branch, returning true while corrupting effect_count downward.
-
-pidff_upload_effect() also ignores the boolean return value of
-pidff_inc_effect_cnt().  Checking !increase in the else-if branch would
-prevent the inverted behavior.
+>  	pidff->max_effects =3D umin(pidff->max_effects, PID_EFFECTS_MAX);
 
 [Severity: Medium]
-Does u8 pidff->max_effects truncate the HID descriptor's effect block index
-range before clamping it to PID_EFFECTS_MAX?
+Can pidff->max_effects truncate to 0 before umin() clamps it?
 
-In hid_pidff_init_with_quirks(), introduced by commit "HID: pidff: Keep
-track of device's max effects", the signed range is stored directly into u8
-pidff->max_effects before calling umin():
+Commit "HID: pidff: Keep track of device's max effects" changed
+pidff->max_effects to u8 and assigns logical_maximum - logical_minimum + 1
+to it before this umin().  A 0..255 Effect Block Index range (count 256)
+truncates to 0, causing input_ff_create() to fail probe with -EINVAL.
 
-drivers/hid/usbhid/hid-pidff.c:hid_pidff_init_with_quirks() {
-	...
-	pidff->max_effects =3D
-	    pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_maximum -
-	    pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_minimum +
-	    1;
+Counts in 257..319 also truncate below PID_EFFECTS_MAX, and inverted ranges
+(logical_maximum < logical_minimum) wrap into positive values instead of
+failing.  Computing and validating the range in a wider type before clamping
+to PID_EFFECTS_MAX would avoid the truncation.
 
-	pidff->max_effects =3D umin(pidff->max_effects, PID_EFFECTS_MAX);
-	...
-}
+> =20
+> -	if (pidff->pool[PID_SIMULTANEOUS_MAX].value)
+> -		hid_dbg(hid, "max simultaneous effects is %d\n",
+> -			pidff->pool[PID_SIMULTANEOUS_MAX].value[0]);
+> +	hid_dbg(hid, "max effects is %d\n", pidff->max_effects);
+> +	hid_dbg(hid, "max simultaneous effects is %d\n",
+> +		pidff_get_safe(&pidff->pool[PID_SIMULTANEOUS_MAX], -1));
+> +	hid_dbg(hid, "device memory size is %d bytes\n",
+> +		pidff_get_safe(&pidff->pool[PID_RAM_POOL_SIZE], -1));
+> =20
+> -	if (pidff->pool[PID_RAM_POOL_SIZE].value)
+> -		hid_dbg(hid, "device memory size is %d bytes\n",
+> -			pidff->pool[PID_RAM_POOL_SIZE].value[0]);
 
-For a device whose PID_EFFECT_BLOCK_INDEX field is a standard 8-bit 0..255
-range (256 effects), the assignment truncates 256 to 0, causing
-input_ff_create() to fail with -EINVAL and breaking probe; a range like 257
-wraps to 1 instead of clamping to PID_EFFECTS_MAX (64).
+[Severity: Medium]
+Are PID_RAM_POOL_SIZE and PID_DEVICE_MANAGED_POOL ever fetched from hardware
+when a device omits PID_SIMULTANEOUS_MAX?
 
-Conversely, a malformed descriptor with logical_maximum < logical_minimum
-wraps to a positive u8 instead of being rejected.  Computing the range in a
-wider signed type and clamping it before storing into pidff->max_effects
-would avoid the truncation.
+Commit "HID: pidff: Refactor fetch_pool" moved the check on
+pidff->pool[PID_SIMULTANEOUS_MAX] in pidff_fetch_pool() ahead of the
+pidff_hw_get(pidff, PID_POOL, true) loop.
+
+Because PID_POOL usages are optional, a device that omits
+PID_SIMULTANEOUS_MAX never has its PID_POOL report fetched, leaving
+PID_RAM_POOL_SIZE and PID_DEVICE_MANAGED_POOL at 0 and causing probe to fail
+with -EPERM.
+
+> =20
+> -	if (pidff->pool[PID_DEVICE_MANAGED_POOL].value &&
+> -	    pidff->pool[PID_DEVICE_MANAGED_POOL].value[0] =3D=3D 0) {
+> +	if (!pidff_get_safe(&pidff->pool[PID_DEVICE_MANAGED_POOL], 0)) {
+>  		error =3D -EPERM;
+> -		hid_notice(hid,
+> -			   "device does not support device managed pool\n");
+> +		hid_notice(hid, "device does not support device managed pool\n");
+>  		goto fail;
+>  	}
+
+[Severity: High]
+Does passing 0 as the fallback here reject devices that omit the optional
+PID_DEVICE_MANAGED_POOL usage?
+
+Previously, probe only failed with -EPERM when PID_DEVICE_MANAGED_POOL was
+present and explicitly reported 0.  With a fallback of 0, a missing usage
+causes pidff_get_safe() to return 0 and abort probe with -EPERM; passing a
+non-zero fallback such as 1 would preserve the previous behavior.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211025917.2662=
-277-1-tomasz.pakula.oficjalny@gmail.com?part=3D37
+277-1-tomasz.pakula.oficjalny@gmail.com?part=3D40

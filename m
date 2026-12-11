@@ -1,58 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007010;
-	b=SvJFdlj/LASx+jVawZQjEth90bsUOVuZmfkNvL3teGLbDDEPy2hNYY5CtfckDpuUHC6v
-	 j3l+vkXZ7f6RR+a9lEFr9O4Al+qcMBAYLwXJ36Z40aQU0xrPLTxbtd2yR1vHEq2MlXcph
-	 +6bjT6cMbPTxQzMjmzJICgUiZN9W0CSiPEmQmzHRetTHzYk+4ST4K/0IBh82NkMYd/wEu
-	 91sqo8l8dEwv2N2s6s51FnlnjzSHbW/rWFtuRSadlNdg9+FuqVcBJxk0CzZnYH2KPjYoN
-	 SJN9fg7ygE5HwGOUM9ji5fZcnw+ROZd0puR7Gifmv//YGxlsda9+XEYukKP/ew9fAWw==
+	t=1797007102;
+	b=wCRUvwQ5i/suX4K4ioboMIf7AHNS/94aZUN4ec/HtOYfNGdVV9FdQfen4pO9VdQ7JJG5
+	 dEgecp+KmKh/RIaAyPXYd4AJ80Llqt8uYIBtrCgXPo0mhEhj1J21UGFyy2xerjX3XHd2d
+	 CVrFnhbLjjBjGBaZTN50jY1zFHtslLN1BqoKk91xdkh1sFYPFl7Zk/1Ztpnm0cZC5t+7o
+	 WN6O5ByWOwcuMJna7AFXluZJRkbHiaZeYSJ+TveNOWJf9Aq82ReW6fSNPM/tuqiZ3Gsjr
+	 g5F6K13XWwrYcJ93SMNBf2A0Hvbeb4lKgxFK8TLT5vrTEGbB8+DLLTzPol7JwhCe0QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007102;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
-	b=2mX/KJcsFTwT12hdKHeCHdoxAfwSPjNFPNtHl2QF27oOTGOlOjsJ5zWMGEp+NDUB9ppx
-	 w+BP4a25TO6Fb46pSy4A3TioFIj7Sl8cX+jOI+48ywADG8UGJqPE5KpeaKKbkAqobk9WL
-	 yGgwoNv31uFtFEChJ8AgJen7BBL118FgvRcBygupIB9UKe9GSt3B9GFHetZIqXLvQDzvX
-	 XIFUvyG/s2jj0Uewk6fGkdsT7MCRgZ9lo1Q6Kzdtqb02DR33F04OJjANlEh4+OBkReIqP
-	 coylnz9Jx7r3YrfP2hGzqy/wZgNeiKkjwLiGQaekwaoa5ZdxSSqBZ5UTVd6+EpEPTFA==
+	bh=rCHNF6BHPa9wj2c5BHP7ZN2AdYcgNs+mgCeuU+lc66Y=;
+	b=4u2/92h3vh5+KMu2kXul7UQH4CJqtmvRDlZujuPbWpQo0hrzmnA7KgwjhELNxZFEwWZd
+	 8loEoTbFtp0HV5epwq5v+p+vS32uGTFtMU9vM1ku8GOh9qEX9dMWvsclM2b643L8bTV3L
+	 QnzZmFKBcMedp6+c2avtxvvbFNPOyk+kNI045x5HcfgsiNTUnH2pP55WyOU40Fm36uy6j
+	 s0fEUUVrZE8jAWT6QIKwH+qcShpBc7hzfouULlmMaw+JX1lal3qCqQ6jrCOMAag0RTcxK
+	 7MDOoFNSBuV5WBI82ACXS07VDaA7HC1TrUDTENkG6N85IZMb7wr4+wE4tJ5VMfA1Bbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="buc/k71q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9169606A31A;
-	Fri, 11 Dec 2026 16:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AB0606A684;
+	Fri, 11 Dec 2026 16:38:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImMTPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA991F01562;
-	Fri, 11 Dec 2026 16:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buc/k71q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C7811F01569;
+	Fri, 11 Dec 2026 16:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007010;
-	bh=okX/2WOpJLt9baQTEJqMgKi+RBviqyH4EKusGAqppxg=;
+	s=k20260515; t=1797007102;
+	bh=rCHNF6BHPa9wj2c5BHP7ZN2AdYcgNs+mgCeuU+lc66Y=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=TRImMTPg8y8XEzZg1PyQK+G2c3PzNphoFOKWEe8W3OwF5hGcZBSaeW4oY2Wj4ITPb
-	 lAAK1na6dt6CnFb06lzyja5udkvwVrS2CpehigmYgyQLfLK+PDjM/eFL/8tAE2s9ff
-	 Qmx2QfwvYBrkerEquiHhHJ6oUNCL6JO5gvR8XzYS9Nz8SBltkS73MgqnOFltNRS9rA
-	 vcqKjsrNCS+/zVH1y/mjVA1O4Jl2UUUSFBewY4F34XwaIa6jA9gt1MraeFpn9IYdcy
-	 x1Zwov76ILRP7vWactHw2oZGJwFLSx0IkEMrClV+AhD2ugB9gq4Dot51BtOG3sftXx
-	 gvTGVip/GNdNw==
-Date: Fri, 11 Dec 2026 17:36:47 +0100 (CET)
+	b=buc/k71qQXvZFiNZZ4vCveVO7K7e4nSO9B8f2ZSoHzmuL/48Xb0tuznUbqd9Cn0i0
+	 VyjiE+h6EN7jsfMm6CebPWnlrqUGA9eAKW+09zMCHd7j4W5sasCdkaJWVMVnrU6lHr
+	 FKcHRnHUSw+wW+MBG425gc4aHF2WB3wo850WN+w5mclbxTSxO0Uyi+YDJ7knawYlVl
+	 fGbpD0jEnPWwA2v2tZfpi5hrt7vx9UsdVsXVv3GRW5IWRzB4PaC7POzHN7bU5O8JRe
+	 4H+pP7whhwiwuqB4irb5QZINQbEEoivs+CQuBVN9uh/jsV6hAGd4XabBT+iOkZPyBd
+	 jK4n8U6WpUcSQ==
+Date: Fri, 11 Dec 2026 17:38:19 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-cc: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>, 
-    Benjamin Tissoires <bentiss@kernel.org>, 
-    Joshua Leivenzon <hacker1024@users.sourceforge.net>, 
-    linux-input@vger.kernel.org, linux-pm@vger.kernel.org, 
-    Linux Next Mailing List <linux-next@vger.kernel.org>, 
-    Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: Re: linux-next: semantic conflict between the hid and pm trees
-In-Reply-To: <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
-Message-ID: <rn04po9o-4rr2-o647-841r-34rp4oo2q05n@xreary.bet>
-References: <20261120194507.593601-1-sashal@kernel.org> <20261123212630.1203859-1-sashal@kernel.org> <CAJZ5v0gAwqHNkLGkoKx=mSxeC4UuHdpY=71O3UDxBK99WshULQ@mail.gmail.com> <20261124135909.3358923-1-sashal@kernel.org>
- <CAJZ5v0iup0grrQ56mpAWPW35HP-a7mVhhqJC5WnOk-YRa7ha-A@mail.gmail.com>
+To: Haowen Tu <tuhaowen@uniontech.com>
+cc: gupt21@gmail.com, bentiss@kernel.org, linux-i2c@vger.kernel.org, 
+    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: mcp2221: Lock GPIO request preparation
+In-Reply-To: <A2AB87D20090642D+20261113015643.1435503-1-tuhaowen@uniontech.com>
+Message-ID: <028oo6s5-nnpn-7qsn-0os2-q6376p7qsr35@xreary.bet>
+References: <A2AB87D20090642D+20261113015643.1435503-1-tuhaowen@uniontech.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -64,30 +59,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Tue, 24 Nov 2026, Rafael J. Wysocki (Intel) wrote:
+On Fri, 13 Nov 2026, Haowen Tu wrote:
 
-> > >I think I'll create an immutable branch with platform profile changes,
-> > >so that the hid-asus can be rebased on it.
-> > >
-> > >Will that work?
-> >
-> > Yes. Once the hid tree is on top of that branch, the two
-> > CONFIG_ACPI_PLATFORM_PROFILE checks in hid-asus.c can become
-> > CONFIG_PLATFORM_PROFILE there, and linux-next won't need a fixup.
+> GPIO requests share txbuf and gp_idx with other GPIO operations and with
+> I2C/SMBus transfers. However, several GPIO paths modify these fields
+> before acquiring mcp->lock. A GPIO callback waiting for an ongoing
+> transfer can therefore overwrite its command buffer or change the index
+> used to interpret the response, despite the transfer holding the mutex.
 > 
-> Done.
+> Acquire the mutex before preparing GPIO get, set, direction and SRAM
+> requests, and hold it through the response wait. Also snapshot the GPIO
+> direction before releasing the mutex so another request cannot replace
+> the result before it is returned to the caller.
 > 
-> Jiri,
-> 
-> git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
-> acpi-platform-profile
-> 
-> which is an immutable branch, can be pulled into the hid tree which
-> will allow the conflict to be resolved locally via a follow-up patch.
+> Fixes: 328de1c519c5 ("HID: mcp2221: add GPIO functionality support")
+> Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
 
-Now rebased and pushed out, so the conflict in -next should be gone.
-
-Thanks,
+Applied, thanks.
 
 -- 
 Jiri Kosina

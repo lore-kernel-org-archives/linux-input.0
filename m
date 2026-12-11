@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960136;
-	b=NEEIPpq2ZqnzZvJrkLCcjjEz6rcXcxcRgrSWmbMHQfvxcv9ItHvzpXIaI8N7FchSh0tN
-	 4VbYEq63Xj96C00snNdFZBWUAdLjGcXMriyfNHcyWX6ztC2O9YPT+p0cjuARFsm2oSy/i
-	 vgPs7UrX9cptUmwDTXPDkSRRoiofvigWCsFC2zNKsYNqp4qfvH8LTh9LQsFcM4QrTTNsO
-	 017Sod/xWI1aUo87O7YpOP0uOc0BPfIHOEfoQ/JKTcAJx6ZDjjrysupEq6+kPAReB5Tlt
-	 3Gsy4oCvIzs1ONYJ473n249vPuQh6CYBXMpqMPTZda8K6Sup8sDjyCqueKfqxRqFfwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960136;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ew4ROeO5HTFSdy118AGuZendMie6IVfqvShvsPF6XyM=;
-	b=5P3pvy0gRyTGnX5xW6kDvTv4QPiWmFRFhBPPlHyX+3BFW/1ghB9seS9kUXkq5vP0dd2t
-	 /ipaynDStIPCNLzsViR6IC855cyOz5hNj45v7B5limu+d4rWGQrCMPfftzeKH28oymw7u
-	 Yny8ZvymEWpBPJXNmbBnq+zz68H3e4P0YN0XIHe6PnkVoB9DoOizLbsAw594LX66MSiOU
-	 Q6O8l/dR5ZLVCO4YPABldW4fUI2B/B/NsEAdLN4otz9WjRzkcbrJA1kkXpV9Z7Jacg6Ml
-	 mRHxFOX7Hjo/7+KDA4mZ/gg3cl/YAP2PAH9+yOaIFI+OUi4ZhzcnPGc1K9ufMG3Uy0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFMUjMYj;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796965290;
+	b=mUVVRKaCfagZT7b7sPZxtx9q/sr4Q8Ai6XDkrVPn5ToARzMtrn9p2NXUk7hBsZDciSsH
+	 D4D4SPGEaR2ddI/W6voE77kUFEuQkpBaBEm85F7C0M8GD5UdCng+BdKTr5zkUGr/1Rcqi
+	 2UVfKV138CdjxQEU4Kvl4GDvaAxzjAAt2U7NoWgFfMha9+FBFA7V/z84hBKOjjpySTvs+
+	 zsMRdotYx0QRdmoRPfNSMFJrICgtH/Su8xQw7jWVUSptJ+qtyJc+irNM4Y0ACKBk75TiS
+	 wbxAW3oBeeZ6rM1IDiRQptC+NN5tM13odGqvzDb3C0qbpG0uU8hyX83rKzVL0hCBZlg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965290;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=7z1ZCB0IrP7ERPQ2LWqkwFsmbHKTFMWw1jjsi9/o9xo=;
+	b=W1KoxPGeIL5KzugZWGfLe4Le4CCUfeORbUoR1gDpU1lGbyrNXenHP0Qi8el7Vel4I+YV
+	 v1B3nrKdxJvpqzc2klaCOjUiG5uGijxoJiuptKch+svkY96CAsg2ZHyIMYxBpsUagUxNI
+	 nkiBJRkQfnMMVFCUdUrEJzMvUYWB3uCgAJMbET9UGkDxGicn3zBIUbBjx1H/5BntKb2Vp
+	 lxbojvtl71xFBdjF2yEMc6kM9a+F3kJ0TGHFJwNFUse9sDT6xaRx7qPkDvwlS9EIzzphI
+	 xwCoHykstd0USKikSgwzjpWgAaMJxx/lGYloJ2xREVI0GfRMTQFw6IzgJ3Kk0JkMj4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=KRvPErie;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330DC606A31A
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FB4606A31D;
+	Fri, 11 Dec 2026 05:01:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFMUjMYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A4041F0093B;
-	Fri, 11 Dec 2026 03:35:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796960135;
-	bh=Ew4ROeO5HTFSdy118AGuZendMie6IVfqvShvsPF6XyM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BFMUjMYjFjzRfpghqmjiPqmVq9N/Egj+DNgYpzmslCVHvdmjEA7LJaU1LErz/cXEA
-	 EVsa/afIvAZcayIi6Zj82d/v1RvlYZj3bt3O+i9U4pItqb23iEBL+ABth+hPSog1m5
-	 QYVFJY681O8LCdgvSFkxWJBDF3IISErMvkDiBTgiDkJrZh2CXkvm2PdRox/lfSgnmN
-	 AkyhLSVSBH6GvRGTXYfitQwp4sQ4v6DeHWgw1zO83rQY1xq2TGbpR0Pu1GLFsjUIWh
-	 UwtrJnWfKD9BY0oD6qnRfE+/FvxWaCFg7WS3LQIzUW8Nu5XgVu6tI82CmcGC2xsS+q
-	 Q/sPK7puUUM1A==
-Message-ID: <sashiko-outbox-262524@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 41/44] HID: pidff: Add FIX_BLOCK_LOAD_ID quirk
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VG9tYXN6IFBha3XFgmE=?= <tomasz.pakula.oficjalny@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211025917.2662277-42-tomasz.pakula.oficjalny@gmail.com>
-References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
- <20261211025917.2662277-42-tomasz.pakula.oficjalny@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=KRvPErie
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796965290;
+	b=TEBXbOYDjQSCB/m/kUBBpclA1WmbBwKkKdGLWOdoVONBDEnPsh5PS7Ph+OhmYDht0oft
+	 kg45oxxZqoxQ8R6iMH7uP/2pgUdTPP4kjnioZ2A5Wg4Jt2TZAhPCH67jTJY2NiTl05u10
+	 TSkV4YyM+wY+rkM1kExKDio+g6oY4gziuJBDFLJ3YAkb/rKP0LKdhm/3B+gltMynlJc1M
+	 koF00OO/WAGK0XJ3Op2tOIplqM2gH035cNoPx+myRwaZciR1ms7Szh8DRBvjEKYaC5wet
+	 sFbvW2xzl1cf0PZ5wZ4rvbnEjEVFx2nrzEmtZ2P8l2n/LK4WWx8ZORXACD2EmfLERPw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796965290;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
+	bh=7z1ZCB0IrP7ERPQ2LWqkwFsmbHKTFMWw1jjsi9/o9xo=;
+	b=SVb0/GOMS7+bunrfnggLS9wZ8HdSSfh6pXOuh88123ZJbicEo++Ec+AFbodpIuuFhXZH
+	 agCPTbFcjiUBXzVEQYpVbEX1Nae8IwqZILEwL6fet6enWuwWN/5oBaP96ogql4mRQ88+u
+	 lEZ4iCk8TfWj2OP/kX2XUS01Y7E3T7ogR619UEzisuNZmsWKTML2NPs6nk5/T+N4tpW1X
+	 WO3L+0eVqxM00vxhEFgrku2nKnfENX6cxmPIzj8SR5sNRL9LWtjIWksi2KWWQ/+tMgxsJ
+	 1Ofy36lKFXa97ZRRUfIT4ro6oLlP6j22sH4W5S4H00o9ktAo8senQ8jxBBmlIXIIirw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B8B51F00A06;
+	Fri, 11 Dec 2026 05:01:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
+	t=1796965290; bh=7z1ZCB0IrP7ERPQ2LWqkwFsmbHKTFMWw1jjsi9/o9xo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=KRvPErie1gSZN4947GsQc91hlmk4e/eM/rJHFPjExinI0EDPtBzEv0uwju6bz6pE1
+	 fVKd45ZkL34u+fxU37FV43DdA4IXc63vS5/F4Zkkc0M3G92ITUp6EyXlnENQ1UBXzy
+	 Ky37cByzEMhgYREW+iqdpEXCDxTBFzZE2LDOPU4I=
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A8A6F52504;
+	Fri, 11 Dec 2026 05:01:28 +0000 (UTC)
+From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
+Date: Fri, 11 Dec 2026 13:01:26 +0800
+Subject: [PATCH RFC 1/2] Input: introduce MSC_UNICODE character events
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,159 +77,113 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:35:35 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-input-v1-1-f241b15db982@linux.dev>
+References: <20261211-input-v1-0-f241b15db982@linux.dev>
+In-Reply-To: <20261211-input-v1-0-f241b15db982@linux.dev>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Dexuan Cui <decui@microsoft.com>, 
+ Harry Cutts <hcutts@chromium.org>, 
+ Peter Hutterer <peter.hutterer@who-t.net>, linux-input@vger.kernel.org, 
+ linux-doc@vger.kernel.org, zhanjun@uniontech.com, kernel@uniontech.com, 
+ Qingyan Li <soragoto@soragoto.io>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796965287; l=3285;
+ i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
+ bh=3ztd0gN49FVK1uU0w4koyfhTceAUuBpR2EePvD09z28=;
+ b=cr2oxZm8Ftg78/eWurY3oWWBAEIyTefAlj7qQ2r+FYTqZt4+BO73mRIvQXzxG7TS9Q56Qes+F
+ KdmGQaatYBhDattKE2Zrem7Lltz+tM7hfUOClBj2oe19BGa0TgNggJQ
+X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
+ pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
+X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
+ with auth_id=712
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] HID: pidff: missing driver_input_lock in
-  pidff_fetch_block_load()
-- [Medium] HID: pidff: missing hid_hw_power() in
-  pidff_fetch_block_load()
-- [Low] HID: pidff: unnumbered report corruption in
-  pidff_fetch_block_load()
-- [Low] HID: pidff: hardcoded HID_FEATURE_REPORT in
-  pidff_fetch_block_load()
-- [Low] HID: pidff: wrong quirk macro name in pidff_fetch_block_load()
-  comment
---
+A programmable input device can already have a resolved character,
+rather than a physical key. Translating it to a keycode would depend
+on the receiving system's keymap and modifier state.
 
-commit 18ebbc5249737926b1776401af7e9745080e6355
-Author: William Valzelli <info@w-valzelli.dev>
+Introduce an input-only EV_MSC event carrying a Unicode scalar value.
+Validate the range in the input core, drop invalid values, preserve
+duplicate events and bypass the device's output event callback.
 
-HID: pidff: Add FIX_BLOCK_LOAD_ID quirk
+Document the event semantics, including the distinction between the
+input event packet boundary and string submission.
 
-This commit adds HID_PIDFF_QUIRK_FIX_BLOCK_LOAD_ID to fetch the PID Block
-Load report with hid_hw_raw_request(), restore its report ID byte, and pass
-it to hid_report_raw_event() for parsing.
+Suggested-by: Qingyan Li <soragoto@soragoto.io>
+---
+ Documentation/input/event-codes.rst    | 17 +++++++++++++++++
+ drivers/input/input.c                  | 10 +++++++++-
+ include/uapi/linux/input-event-codes.h |  1 +
+ 3 files changed, 27 insertions(+), 1 deletion(-)
 
-> diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidf=
-f.c
-> index 491dba00e1623..e994563ea26b5 100644
-> --- a/drivers/hid/usbhid/hid-pidff.c
-> +++ b/drivers/hid/usbhid/hid-pidff.c
-> @@ -946,6 +946,48 @@ static void pidff_fetch_pool(struct pidff_device *pi=
-dff)
->  		 pidff_get_safe(psm, 0));
->  }
-> =20
-> +/*
-> + * Fetch the Block Load report from the device
-> + *
-> + * With HID_PIDFF_QUIRK_FIX_BLOCK_LOAD_REPORT the report is read raw and
-> + * its report ID byte restored before it is handed to hid-core for parsi=
-ng
-> + */
+diff --git a/Documentation/input/event-codes.rst b/Documentation/input/event-codes.rst
+index 77a6c9b3956d..31ede44acc0c 100644
+--- a/Documentation/input/event-codes.rst
++++ b/Documentation/input/event-codes.rst
+@@ -299,6 +299,23 @@ A few EV_MSC codes have special meaning:
+     unknown.  If the device does not provide this information, the driver must
+     not provide it to user space.
+ 
++* MSC_UNICODE:
++
++  - Reports the submission of one Unicode scalar value, in the range
++    U+0000 to U+10FFFF excluding U+D800 to U+DFFF (surrogate code points).
++    Negative and out-of-range values and surrogate code points are
++    discarded by the input core. NUL, control characters, unassigned
++    code points and noncharacters are not reserved by this interface.
++    The value is not an encoded UTF-8 byte, UTF-16 code unit or keycode.
++  - Each event represents a separate submission, even if the same value
++    is reported consecutively. There is no release or autorepeat state.
++    Consumers interpret the value without applying a keyboard layout or
++    modifier state. The events are delivered only to input handlers,
++    not to the device's event callback.
++  - A device advertises this capability using the MSC_UNICODE bit in
++    its EV_MSC capabilities. SYN_REPORT delimits input event packets as
++    usual; it does not provide atomic submission of a string.
++
+ EV_LED
+ ------
+ 
+diff --git a/drivers/input/input.c b/drivers/input/input.c
+index 4e732519d057..fe88c43c1f7c 100644
+--- a/drivers/input/input.c
++++ b/drivers/input/input.c
+@@ -271,8 +271,16 @@ static int input_get_disposition(struct input_dev *dev,
+ 		break;
+ 
+ 	case EV_MSC:
+-		if (is_event_supported(code, dev->mscbit, MSC_MAX))
++		if (!is_event_supported(code, dev->mscbit, MSC_MAX))
++			break;
++
++		if (code == MSC_UNICODE) {
++			if (value >= 0 && value <= 0x10ffff &&
++			    (value < 0xd800 || value > 0xdfff))
++				disposition = INPUT_PASS_TO_HANDLERS;
++		} else {
+ 			disposition = INPUT_PASS_TO_ALL;
++		}
+ 
+ 		break;
+ 
+diff --git a/include/uapi/linux/input-event-codes.h b/include/uapi/linux/input-event-codes.h
+index 4217950e5d16..9e090ee5f638 100644
+--- a/include/uapi/linux/input-event-codes.h
++++ b/include/uapi/linux/input-event-codes.h
+@@ -965,6 +965,7 @@
+ #define MSC_RAW			0x03
+ #define MSC_SCAN		0x04
+ #define MSC_TIMESTAMP		0x05
++#define MSC_UNICODE		0x06
+ #define MSC_MAX			0x07
+ #define MSC_CNT			(MSC_MAX+1)
+ 
 
-[Severity: Low]
-This comment refers to HID_PIDFF_QUIRK_FIX_BLOCK_LOAD_REPORT, which does
-not exist; the macro defined by this patch is
-HID_PIDFF_QUIRK_FIX_BLOCK_LOAD_ID.
+-- 
+2.56.1
 
-> +static void pidff_fetch_block_load(struct pidff_device *pidff)
-> +{
-> +	struct hid_report *report =3D pidff->reports[PID_BLOCK_LOAD];
-> +
-> +	if (!PIDFF_QUIRK(FIX_BLOCK_LOAD_ID)) {
-> +		pidff_hw_get(pidff, PID_BLOCK_LOAD, true);
-> +		return;
-> +	}
-> +
-> +	struct hid_device *hid =3D pidff->hid;
-> +	u32 len =3D hid_report_len(report);
 
-[Severity: Low]
-Can this corrupt unnumbered Block Load reports when report->id is 0?
-
-When report->id is 0, hid_report_len() returns only the payload length
-without a report ID byte, but usbhid_get_raw_report() still reserves
-buf[0] and decrements the transfer length by one.  That truncates the
-last payload byte and shifts the remaining bytes when
-hid_report_raw_event() parses buf (or fails with -EINVAL if
-report_enum->numbered is set).
-
-Since an unnumbered report has no report ID byte to restore, guarding
-the quirk path with !report->id avoids this.
-
-> +	u8 *buf =3D hid_alloc_report_buf(report, GFP_KERNEL);
-> +
-> +	if (!buf)
-> +		return;
-> +
-> +	int ret =3D hid_hw_raw_request(hid, report->id, buf, len,
-> +				     HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-
-[Severity: Medium]
-Can hid_hw_raw_request() fail with -EHOSTUNREACH here if USB runtime PM
-autosuspends the interface?
-
-Unlike pidff_hw_get(), usbhid_get_raw_report() calls usb_control_msg()
-without acquiring a USB runtime PM reference, and hid_ctrl() already
-released the autopm reference from PID_CREATE_NEW_EFFECT before
-hid_hw_wait() returned.  If the interface autosuspends before or during
-the retry loop, every raw request fails without waking the device and
-effect uploads fail with -EIO.
-
-Wrapping the transfer in hid_hw_power(hid, PM_HINT_FULLON) and
-hid_hw_power(hid, PM_HINT_NORMAL) matches how usbhid expects callers to
-keep the interface resumed.
-
-[ ... ]
-
-> +	buf[0] =3D report->id;
-> +	hid_report_raw_event(hid, HID_FEATURE_REPORT, buf, len,
-> +			     min_t(u32, ret, len), 0);
-
-[Severity: High]
-Is it safe to call hid_report_raw_event() here without holding
-hid->driver_input_lock?
-
-pidff_fetch_block_load() runs from EVIOCSFF while holding evdev->mutex
-(and during probe after hid_device_io_start() has released
-driver_input_lock).  During USB unplug or sysfs unbind,
-hid_device_remove() can acquire driver_input_lock and unlink hid->inputs
-while hidinput_report_event() is traversing it locklessly:
-
-CPU0                                CPU1
-evdev_ioctl_handler()
-  mutex_lock(&evdev->mutex)
-  ...
-  pidff_fetch_block_load()
-    hid_report_raw_event()
-      hidinput_report_event()
-        list_for_each_entry(...)
-                                    hid_device_remove()
-                                      down(&hdev->driver_input_lock)
-                                      ...
-                                      hidinput_disconnect()
-                                        list_del(&hidinput->list)
-                                        input_unregister_device()
-                                          ... (blocks on evdev->mutex)
-        next entry -> LIST_POISON1  <-- kernel oops
-
-On multi-input devices, hidinput_disconnect() can also free earlier
-hid_input entries before blocking on evdev->mutex, causing a
-use-after-free.
-
-Without driver_input_lock, this also races with concurrent hid_irq_in()
-or hid_ctrl() report processing on shared per-field buffers
-(field->new_value[], field->value[], field->ignored) and can inject a
-mid-frame input_sync().  Calling hid_report_raw_event() directly also
-bypasses HID-BPF, debugfs report dumping, and hdrv->raw_event().
-
-Taking down(&hid->driver_input_lock) would ABBA deadlock against
-hid_device_remove() (evdev->mutex vs driver_input_lock).  Routing the
-buffer through hid_safe_input_report() like hid_ctrl() uses
-down_trylock() to avoid deadlock and lets the retry loop handle -EBUSY.
-
-[Severity: Low]
-Should both hid_hw_raw_request() and hid_report_raw_event() pass
-report->type instead of hardcoding HID_FEATURE_REPORT?
-
-hid_pidff_init_with_quirks() populates pidff->reports[] from both
-HID_OUTPUT_REPORT and HID_FEATURE_REPORT, and pidff_hw_get() uses
-report->type.  If PID_BLOCK_LOAD is an output report, hardcoding
-HID_FEATURE_REPORT queries and injects the wrong report type.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211025917.2662=
-277-1-tomasz.pakula.oficjalny@gmail.com?part=3D41

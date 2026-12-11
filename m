@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957965;
-	b=BNnyxHCPEt60E+OmcIomFBWJwVv8Wr+w3OEbf3faGCOYA2XtLJsgqLO2HMzbiJKMJg4e
-	 PbWT7M3EOiYRwwYKaKCDW33I/v/GaXYh+ifoTx474+c3cKytbJ0zZ5voulRIzGNOsurhW
-	 XcaKQyGcj38wnhMY9Ub3aKzbONQ7ZaTer+UoknAjlZnl1oLd4f29ozF2hp74Ji5yVSt/Z
-	 WcmDGjgIA30op9hCw4jTHOZ5o7Qmbra2sqp9zL/3/Z6wtsbp3J+y/uDUW8YaxMS5mtJXN
-	 EcDY7tzu7gZIW3pZ4Mf7sSkhsVOICCqfYnjNBxcUkTforD2oU+d/CZvWnvTlwtKLkkQ==
+	t=1796957966;
+	b=d9JIjyYqAHSlVvrhMkNtaGs1O88YQk1omQSQTdL5gF5WyUTpIYJFdMPhCFAPmf0bE3vW
+	 16DiK9J0HLere+ODC4g9Mx9vRThOuix86cltyqEr2VDQ0bCQ0XgSDvEUATxDHXpH2Dfp8
+	 wJ8bEpBbA9xlcvOFKvnW2kmyRa0i5oYJ9L3Jaxy3yPsYglAR/BewN3SzIFF2WVxmxGIEK
+	 Ezp/C/bhxZVhzcKie1onC1otsMaNu48PJobgvyIHbDvMoG3rSiUakaRGglkGxfoQuMoP7
+	 az/9yn6/m/5NHBa27wAlopVNEEq5mh0eyoo2blX5wlwPzGooWNNT1+/m9qHRNqqnUJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957966;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vYYNoDzIFHdFg56qPfvKVYtd39Z0T92zLb0iLjBMeXk=;
-	b=JQXcuJfb7Tc3+xHNSDwsF8oLEt9ylO0PBb8Z9ZQq5A02P+liyo5W4OuxroPl3uUsTgHJ
-	 Wt8k9eoaFWYv3SjHTP9/WcyFv45uKoJOMsFuz3dQ03q8GnepImrSVofvFF3/aTWn5ytLB
-	 b5n8Tgu1YsHWe8wj7/ss6z7/kj9CWGkBF1jkA9NBOfE3S3qpETYQatwiQoPbDIOZlXrKE
-	 O4fsCHzIfH7hjg1U8Q1xTQ0e/jGjLCc8x0sPMhFE/U2eRV3IXbqdSLLyV47RVXmIJrEFg
-	 yYdP5zGB21NBBB6i5BGbPoSfv3AYTLiVSqoyv7XFz7j92UoL7LW4v9HB11Ix0rN5wZw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tizK1/eAPM/RURu9Gr4HW/H9/qMXOl2owkFf1Jb+15g=;
+	b=HrCbuX442/q2IhxeR9yw95gCyTsdd6gy1IYwlE3qDQ7PicsqCjs5a2pFGt+tCT2vZge1
+	 uPaw8LhJ9jn/N2B0dok5UR2Bv254d8UibL6e0QoKYh151y+eu7Sow/f+foxosPpunXGYA
+	 7uClshX1ERYj25FPgODP+EE0jiJLS2iPLxuEIr8QPcpEo3DC6G+2PS2lzQElwavOMPNfO
+	 slqoi98335OoQSsUmVkL+Innx4PLRFmXyT4R/d3cRnlT3/dQU30pWVQ9U5O/NfWpiIFzX
+	 XbiLCZQeBPGnh+ErWR/uOK4MI9Dof2iuUOM+E3GSYXn2FFAXpYN9q0GSaueEeal83AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0o8n9LY8;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pr+BnXlk;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13079606A31A
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 02:59:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13079606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82881606A336
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 02:59:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82881606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0o8n9LY8
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b86bbbe954so50805a12.0
-        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:59:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pr+BnXlk
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8791443e0so51783a12.0
+        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:59:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957963; x=1797562763; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vYYNoDzIFHdFg56qPfvKVYtd39Z0T92zLb0iLjBMeXk=;
-        b=0o8n9LY8b59Ajq9Zi1TfMXwwNTafJXulEr7PEMEDbFjECP4OqscJEfNsonzuHyzUUN
-         2MqNX8vikNYstQFaY7TE78ogzn8UWsIANgJF2tGuhqyxiiC+/1XiON1if/8tre4Xjkvl
-         hPgUO55KFqVf/rE0uTHB+YEBzpzCmHTaBMgAuCXWmiJylD3sNrJtMnBLX/BhBHlUMmRT
-         BCrbTJCjNUTBQvrosXSwKoZhOronEfG4fy2IgwICj9eakLQuuoR8PuSXTjzswvWjvANe
-         R5Nr/AkkvuD6hZwVBoMQD49esIxTuFeNW6qEGkppah0wMvy0YNjlgAp3VfFpPEWEgkPX
-         rubQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957963; x=1797562763;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796957965; x=1797562765; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=vYYNoDzIFHdFg56qPfvKVYtd39Z0T92zLb0iLjBMeXk=;
-        b=hnLDzy9RSg3lVbuJJO38ttGnBzdLD5A2L2vw30+ZIzEM7aU+lLZXhhT4neFxW9OGkW
-         wBQ0HAo5UW8VjBJjuitxXM65YGCJ3KH3HvavBIQ1u6JOSVd/zah0C0b4c53g98NfplN/
-         mvZQdB6n69Il1/9y1VZK+b351barjddBAYdmSrnVzXF9ZTRAOEFbwBWGyJ8TiMxsk+/e
-         LWIAsWK75bn2wHucUhcNUzH1jWZb2eA0LkWFAtO4Wxg712CqFVV/XuTYHQIE9lARI/l2
-         H7Qtw+HxJMAJXI8zV0B48XzVL45ymEOl2XOs1DpjjESfcd7g8jMyNh3reeNKueHbS9Sd
-         QE4A==
-X-Forwarded-Encrypted: i=1; AL+hErG4p3nlkOKXQWLY3oN8DixldczuIjlSpelcp6AIBZbiZmaorMrxu54ZpzhfaF1ZuE3KVjkvlLNKWjdXTg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/K6hkJhFmGju21Otpy5MbNtpY5ogDc/dsW/yKALqcL3CVr7FU
-	XgmB3UyzTA/tCxLkqqazVU2D3SQGQ+/3RNsFNqI6bkmOaNNuXht889Y1
-X-Gm-Gg: AZFdTZcEV5K/MFZjQyfjU9ZYXI4Z2cuNeC2jsRqZlxb5HeKuzszvf3xlZ30Kmc0n9o2
-	3dmd2ky4MWBdm8JAx7MYl2OoYDcwKjYNzaCQ2w0BvQ+aTbYtpCCee4CnY36CVcoU+hItUmuJtrd
-	JtJYg1NW9GR9cDZ4tna36JcDWt3vQCQiPW1+1m/bxut2rW8vSjWN9+VRku4yhyHZCGGuiFWXaTJ
-	BlH6nPJKnaBwiwYNoYW0H4DbnTRFDzrBbVECuBIaPmo+DfPmsNph02UHPrIQq4ABs8eXZQwrAB3
-	TgdeMisLe2SsvB+NdclyhdtmFbkVJmsYoxAXCxF3i/5eVxA8wK9PJVaoF0HDA1cnm1MpC5TWn/i
-	Egwbe/D/X6/NwPZzltzHJYw2CnxuMO1xVOTpPSMPN4RKjqHQgb/ChxZnUtnrZKXgy50IiMRv1EH
-	pOcBcDBBv79/s4W5or9rqcm7tMmg/xSk/J9cBXtkW0RIsPxdo1OHuPHkJ/2G3ik3zLwVe9/utKA
-	H0Mxvcn2PM3kywb5tkqvVmWAuZc85R3DuP/Kg2y+Vwu+Nb5IYFu8rat7j0+fi+GAcQulsBl3c60
-	EAl1t5/OK6D66xpurYowpTu6prNJqR8LvaQ6j3xOHTPs+ffroR9Sg8nfTMw+llX03KQygPEMNsj
-	snKEzfzU=
-X-Received: by 2002:a17:906:ca44:b0:c51:4fd:1aef with SMTP id a640c23a62f3a-c55d10edaefmr69208866b.2.1796957963389;
-        Thu, 10 Dec 2026 18:59:23 -0800 (PST)
+        bh=tizK1/eAPM/RURu9Gr4HW/H9/qMXOl2owkFf1Jb+15g=;
+        b=Pr+BnXlkmGvWNlq01AFr1tJbtJ4RMaIWM0v/RCGy//OJnISaW6OwOH8SVRJwlvXNL3
+         QK2QYW487PwMwrV079EprUD2JbxD2cUT7FyuVoMDWTOUBjNxvxeaS2Xk12QmJ8FaulGf
+         vpKZNygWC0ZrYSWHlVEBFbV4+/tQibOcRny8UhTczneaV7H0+3DmfnZXbnZtmxcB7pJn
+         rBr3KJTzKVB+0fKJ5ZuVsC8jLqjzMlXC01gnQ5pJ7k6X/Im7zOH6+TvD3T6kFvac+1Gy
+         ONPMJQUTI+HGFbgSaskblOdeggBFbMF1IR01cpMzeDXIxUER7bjMCQ0w/AymtKit1yOi
+         lWfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796957965; x=1797562765;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tizK1/eAPM/RURu9Gr4HW/H9/qMXOl2owkFf1Jb+15g=;
+        b=F4Vwrq2Ie6Wy2sXBAs0U0RNCFuxqx3cpJihKsEYiSM/w94zLpGCLk/vF3Hea4n+zvR
+         qHaLWEbo98P0yUOMUh8PwbO54PvdU6poCR85BIpSYA2eAaV2H6eDkRQpWSzavHUKo5Kf
+         SUGHzfv/RX2lnWijk+HDHPHbjVsfbfOrOpT6VqhE8XmQm3BkV+NWij+HhMbzCN42FSNX
+         Z/UJwLEeqC8YZdbvUNJF5aPuZW3AIOyv1L56rK07VMSWdlpRhG1nnL1ikXgkn0lpT8AL
+         1Yh2EVc8mUZHDP/Fy9p0cJZ+FWHRBB07JnRSbY89U5POooE6gJy+xOpr+Gijj6nwc/rP
+         4hgA==
+X-Forwarded-Encrypted: i=1; AL+hErEQBxua4DK+LuGHk3HOZ0gYi4fDwROsTwx44wsU5pbIQXLwaWOmip0453OQyxcNUfqAjZE0LkBLtxzoag==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2HUieKWXwyUSXqcrIKy3tiu/k7+W+racSvyjkx55hkQfuvgOJ
+	H+W/hgOTou1jGODAclqOcC7m/QxfWxiFePVQGhYBuCIpox8TaWaeW8v3
+X-Gm-Gg: AZFdTZctF4bOY2uhjfGlSRHyItoGQ1mcAUYWN84aoTwCi0IHcD2THLxCkZCOWm8aQN+
+	PE08XE+sh/pMpvn7JHhw7JwuslMV+Ce24wAxeohF8garn0FviNJJe6BAUizkrgoYkTudo27cIJs
+	EZoe5NPChlPdlMIJgKgH9IaFCYwubtufV+007qvf3o05hV75oThgJjQ0VX+7dhNM4qO4HwiA77s
+	oNi2bmkNxgzTQ4Qom7jOwvD4SQY2i4wFBB09s4N1Wb/loTYQcRHSW+sSgp5d6aLxDikM2Djsph6
+	pi+wzogUuFws9EfHcvtjaF0kPWjwXwY1KRrNjD6xWEZLbVEa3Fg2k3IR+iQEHvdiNrS7Mpao0HK
+	ES87ggvpsVOQEC+tWxLNeGR7DuY9prctAjWeEC7cmuXZEljKJz69+u5FW3XPzZ524FFQx9xkP07
+	cF1d0myzJdn1I+iZ2xwTiKH26nHWYoVIaMLpEPH35QfTtH6P+2wbPg8FGvepaD+R/SZ9po2WvK2
+	/oU/IbCLJ1c+Dn68KSsB33C9WjS4WUQfRHo6+LgncSfIeuuEH5MWte8AqJMP/mX82Grx25YqIlY
+	PIp4EfWXcIdlmRHVRiWMtbKtDDViBAKp46jmrs7haY6ii19I8tCQ/E2d/CU4NLNSY9aIrPAMHx4
+	QcidmJ5+S3GPGkCNKOfcdqhqjr6B7
+X-Received: by 2002:a17:907:ea3:b0:c55:908a:76ff with SMTP id a640c23a62f3a-c55d10eb809mr81873266b.4.1796957964798;
+        Thu, 10 Dec 2026 18:59:24 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:59:22 -0800 (PST)
+        Thu, 10 Dec 2026 18:59:24 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -90,10 +91,12 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 00/44] hid-pidff fixes, new devices and refactor
-Date: Fri, 11 Dec 2026 03:58:33 +0100
-Message-ID: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 01/44] HID: pidff: validate effect type usage indexes
+Date: Fri, 11 Dec 2026 03:58:34 +0100
+Message-ID: <20261211025917.2662277-2-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
+References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -106,102 +109,60 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me first apologize for the size of the series, but half of it is just
-code refactoring without changes to logic. I split code refactors into
-separate function-by-function commits so it's easier to follow and spot any
-possible issues, though after testing, there shouldn't be any.
+From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 
-I'm reposting fixes from other contributors, as they were posted when I was
-already underway with code refactoring, so I had to smartly integrate them.
-They are all front-loaded and CC'd to stable.
+pidff_find_special_keys() records usage positions as one-based values, but
+pidff_find_effects() uses those values directly as array indexes.  The
+Create New Effect and Set Effect fields are independently allocated and
+need not have the same number of usages, so a malformed descriptor can
+make the lookup leave the Set Effect usage array.
 
-William provided a workaround for VNM wheelbases that return an invalid
-block load report. It's a simple fix that manually captures the response,
-fixes the report ID, and reinjects it into the HID subsystem. This is gated
-by a quirk so it doesn't affect the generic path for devices not listed in
-hid-universal-pidff.
+KASAN reports:
 
-Finally, the code refactor was needed for further issue-hunting, be it
-driver bugs or issues higher up the FFB stack. I decided that all value
-assignments should be performed in just one place, which will be easier to
-follow and will lessen null pointer dereferencing.
+  BUG: KASAN: slab-out-of-bounds in hid_pidff_init_with_quirks
+  Read of size 4
+  hid_pidff_init_with_quirks
+  universal_pidff_probe
+  hid_device_probe
+  uhid_device_add_worker
 
-Some other common operations were made into helpers as well. All this
-enabled me to finally rewrite all pidff_set_<>_report functions to clean
-them up and make them way easier on the eyes. I found myself often having
-to "compute" what was happening with value assignments instead of focusing
-on the PID logic itself.
+Convert the stored position back to a zero-based index and validate it
+against both fields before comparing the usages.
 
-As usual, I added some of my magic touch to some of the last functions that
-weren't blessed by me previously. In all seriousness though, I strived to
-make them easier to follow, as they compacted a lot of logic operations
-into very minimal code. Something like pidff_find_special_field was always
-a pain to understand during debug sessions, especially the
-"enforce_min" behavior.
+The reproducer is rejected without a KASAN report with this change.
 
-The last change that needs acknowledging is moving all "special fields"
-to be contained in pidff_usage structs, instead of just hid_field struct
-pointers. This was done purely to align all operations on HID fields/usages
-in the driver and only use one set of helpers for everything.
+Fixes: 224ee88fe395 ("Input: add force feedback driver for PID devices")
+Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
+Reviewed-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
+---
+ drivers/hid/usbhid/hid-pidff.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Shengzhuo Wei (2):
-  HID: pidff: fix undefined shift for infinite duration
-  HID: pidff: bound the unit exponent rescaling loop
-
-Tomasz Pakuła (38):
-  HID: pidff: Remove PERMISSIVE_CONTROL quirk
-  HID: pidff: Rename FIX_CONDITIONAL_DIRECTION quirk
-  HID: universal-pidff: Fix debug messages
-  HID: universal-pidff: Completely remove fuzz/flat
-  HID: pidff: Simplify error detection in pidff_find_effects
-  HID: pidff: Automate effect detection in pidff_find_effects
-  HID: pidff: Use bool types instead of raw ints
-  HID: pidff: List all missing required reports
-  HID: pidff: List all missing special fields
-  HID: pidff: Clean up special_field searching logic
-  HID: pidff: Add/update pidff_usage helpers
-  HID: pidff: Add quirk helpers
-  HID: pidff: Add hid hw helpers
-  HID: pidff: Keep track of device's max effects
-  HID: pidff: Add effect count helpers
-  HID: pidff: Move special fields to pidff_usage
-  HID: pidff: Refactor pidff_find_reports
-  HID: pidff: Define attack/fade max and retires
-  HID: pidff: Refactor set_effect_direction
-  HID: pidff: Refactor set_envelope_report
-  HID: pidff: Refactor set_constant_report
-  HID: pidff: Refactor set_effect_report
-  HID: pidff: Refactor set_periodic_report
-  HID: pidff: Refactor set_condition_report
-  HID: pidff: Refactor set_ramp_report and set_gain_report
-  HID: pidff: Refactor set_device_control and reset
-  HID: pidff: Refactor fetch_pool
-  HID: pidff: Refactor request_effect_upload
-  HID: pidff: Factor out request_effect_upload status check
-  HID: pidff: Refactor effect playback
-  HID: pidff: Support Effect Start Solo operation
-  HID: pidff: Refactor effect erase
-  HID: pidff: Refactor upload_effect
-  HID: pidff: Refactor autocenter
-  HID: pidff: Refactor check_autocenter
-  HID: pidff: Refactor driver init
-  HID: universal-pidff: Add support for PXN dd wheelbases
-  HID: universal-pidff: Add Turtle Beach VelocityOne Race KD3
-
-William Valzelli (3):
-  HID: pidff: Fix negative saturation scaling
-  HID: pidff: Add FIX_BLOCK_LOAD_ID quirk
-  HID: universal-pidff: Add VNM Elite wheelbase
-
-Yifan Zhang (1):
-  HID: pidff: validate effect type usage indexes
-
- drivers/hid/hid-ids.h             |    8 +
- drivers/hid/hid-universal-pidff.c |   49 +-
- drivers/hid/usbhid/hid-pidff.c    | 1179 +++++++++++++++++------------
- drivers/hid/usbhid/hid-pidff.h    |    8 +-
- 4 files changed, 735 insertions(+), 509 deletions(-)
-
+diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
+index 22951b7ecd17..5e4a937237d5 100644
+--- a/drivers/hid/usbhid/hid-pidff.c
++++ b/drivers/hid/usbhid/hid-pidff.c
+@@ -1373,9 +1373,16 @@ static int pidff_find_effects(struct pidff_device *pidff,
+ 
+ 	for (i = 0; i < ARRAY_SIZE(pidff_effect_types); i++) {
+ 		int pidff_type = pidff->type_id[i];
++		int usage_index;
+ 
+-		if (pidff->set_effect_type->usage[pidff_type].hid !=
+-		    pidff->create_new_effect_type->usage[pidff_type].hid) {
++		if (!pidff_type)
++			continue;
++
++		usage_index = pidff_type - 1;
++		if (usage_index >= pidff->set_effect_type->maxusage ||
++		    usage_index >= pidff->create_new_effect_type->maxusage ||
++		    pidff->set_effect_type->usage[usage_index].hid !=
++		    pidff->create_new_effect_type->usage[usage_index].hid) {
+ 			hid_err(pidff->hid,
+ 				"effect type number %d is invalid\n", i);
+ 			return -1;
 -- 
 2.56.1
 

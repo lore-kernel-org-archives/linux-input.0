@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007466;
-	b=J0R44LCLa4VJxY+dxHHkPWHtlve5WJsPG7XKQTaD1irwG+bCufLFwfBA9o5oY8WCd49X
-	 j+dvdb8zQSkWGnz/BkW46CsLH4xvwiy5uaFKpjDLt1Xlk5jvLBAL/SEEBvRBrDWPXnhNi
-	 9EfR5EBNPudGY1Vd3/RYsc0W2x+sOr/+KWO8RsTzXPXtsj8RlwUNmbbDVNnIS7GNYOBN1
-	 TAXbQzuqWEFJdeTMGHNshnPPKTb+K+xeiwwWYv8vwfio9KgQqOkPGP8QTX9wu/E5fuUp7
-	 7sGR4+2DDutrrIO68i2blJCDQBqQlQIQ36jq6GchU/auCW4k0nU5/EGCT79ddk0HWeQ==
+	t=1797007548;
+	b=lZt23mQYdSFvR/nkANXGYdT7sufpAnK3XNSsePGJbcCy5Wz8BuJb58ecKqsBBVJeejwe
+	 XnIcj+Oyk3fGOQ8ZZhHo636mQaKP2WxwrgbuTrwrJAzf0A3SMrNIzjjDHAa7NDl/5Zcga
+	 NOErwVlehK+jKi1z5aFh8Q+XV7XN+MnP7Dk/3uwz+3IP5OVYpKI9Zz6dlILIpqXAbUtX0
+	 dOr+W0Jd4BF40NcZBrCrPq5nfBEw+HhMBsNZV//b2VCfyXDArbyFfEMUPXR/1vHWiAZLH
+	 o4PrNwajYjLL5g9FSOYsidVCXrJ01NWwjvkon4D/5lRidj92Y2FnuAtZqYgjR+DtTGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007548;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=Y7IyrUMbM6R+XfKRjIoGD2W/aX9IyAsycbYv6isEtuk=;
-	b=K6aKPVZXYy3U/EKCZdiepaz6joSoVzjPdIXL9R1PmSXUT8xWzlH1meTyXgLDv++93DL2
-	 0FYDomwvdqf1PgKU+g8E3ubAbL0Ekwo0gfK8y+Dg0xBaoZtTJSujWgbmTBTkZNc5qhYVU
-	 nZd7UXWY4FO20DI7FyQ8V0HBrbnVQRbXBDirMf0Knft+D6iG/WxOasqj+HVYGP5MBS297
-	 g+UcDoFO/bmyFpbeDksm1XhebIl0+e+dTr1/EQ4rQmyNpcvjOxY9NS67fvbb3TMh/Jzhu
-	 aUGtJvlEY327P6a+GNIwyM2RZHChOSIJtmBlsx/jTE+PJApWLqLvmsRTZieI3rFGsGw==
+	bh=LIT9dYC5sOGNGYRMv979mAZOV+qr650MxNFVXl4qC0Y=;
+	b=OQalfWYIU3bLwrjK0ge3mTVCMZrTcNwQH5jIIaRZARW8VX8jOnKX1VAWKHNXnc57Wpyw
+	 GI44pUHywzrjuYfls0mouVsNzFiB77rXW3H6SrWfKmc9DaY8Qe/XJq773X2J8MUVzXEpC
+	 HnQpwU6+8g3hF2K0GMOnO8DltkHk9JZRMDDWdwqXoaSwcvpR6BW58OxhxVXtzq+7fGUy9
+	 0ALMLlZTr4C5TTVei/fshqrClNVGcrJxzy2qOLwL8k9cugcKRFnE6f/49OYq45GPBKVrR
+	 18egOjjIcWbYOAD78Q3e7IGZexjRUXJXh0oEWWZFkOA2OnI00sahOJQOlyKhHs1XXLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d05wMdRW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe2K6QRr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78667606A325;
-	Fri, 11 Dec 2026 16:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9108606A31A;
+	Fri, 11 Dec 2026 16:45:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d05wMdRW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FBD81F01562;
-	Fri, 11 Dec 2026 16:44:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe2K6QRr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27BB01F01562;
+	Fri, 11 Dec 2026 16:45:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007466;
-	bh=Y7IyrUMbM6R+XfKRjIoGD2W/aX9IyAsycbYv6isEtuk=;
+	s=k20260515; t=1797007548;
+	bh=LIT9dYC5sOGNGYRMv979mAZOV+qr650MxNFVXl4qC0Y=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=d05wMdRWzkpiaQUouE0flygeX1NemUuOgWN8s53lu6oSY7Cvd6S1rl+4WECWV/QIA
-	 vE+og02crlFHvZEzGkDbRttEouC2y1xiDkRTEEg5kl9f1ZG3IIKjt0yYPpxZOyzbdm
-	 L54T0OiLAJ89fDHLmhTEXOR4jLVg5BAFG/IaMmv2G95nMfsrK8vPoRpwS9lmKowLzL
-	 J21bvQUolNvgC4ViJUSRzUhNPqjqetekPV3BegJe9pONfP5Ix5STOPxxGd2s+lF2rR
-	 UJVgn1cPqMY5pzAirr0GUuZASCwh47q67mTJm1DWL2myd/tUfqVbG3tGdaFSwyXKuF
-	 UOmPegYMH5b/g==
-Date: Fri, 11 Dec 2026 17:44:23 +0100 (CET)
+	b=Oe2K6QRrcvKoFn+WXrQNykFoYMCDZUOG1FacXWJGjg/QrvP1ENcnRyL4DlSxq34DB
+	 saIvZMWPRQduDBmCWpuWxudVM0rnriTLE8W5hGJn0KVnR99RhBMqKwtBDJpDvTPhHz
+	 KdXqrYfn0usVPA3g7vZbHArQ59a4Pl3iOoOveMaKIjicMQT+erHHU6xila+0x89fQR
+	 RHnzOMQw9yIihbg0Ue5oihZfUppOy1DnmHm0Yk1FVvGcFU3Qsz0wc8JGlq6DUHmijP
+	 T197WiA1aJlHPzdWG2qnb/XISrFHkxS/VdOaCTF1UzUIKIRaaOn+U4HQtP6DS69sgp
+	 YpRsUKNBdZ2gg==
+Date: Fri, 11 Dec 2026 17:45:46 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Robin Tetour <git@robtet.dev>
-cc: =?ISO-8859-15?Q?Filipe_La=EDns?= <lains@riseup.net>, 
-    Bastien Nocera <hadess@hadess.net>, 
+To: Jason Gerecke <killertofu@gmail.com>
+cc: Aamir Ahmed <elb12345@hotmail.co.uk>, Ping Cheng <ping.cheng@wacom.com>, 
+    Jason Gerecke <jason.gerecke@wacom.com>, 
     Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
     linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: logitech-hidpp: Add MX Anywhere 2S over BT
-In-Reply-To: <20261117-hidpp-mx-anywhere-2s-bt-v1-1-e35f46d3c668@robtet.dev>
-Message-ID: <00573qo0-n9o3-s1no-r00o-4nq9rr862729@xreary.bet>
-References: <20261117-hidpp-mx-anywhere-2s-bt-v1-1-e35f46d3c668@robtet.dev>
+Subject: Re: [PATCH] HID: wacom: validate GRAPHIRE_BT report length
+In-Reply-To: <CANRwn3Rptpbh_74GaDQ9D54uAFpqUv1VVD17GQBEE+8CAtxQFg@mail.gmail.com>
+Message-ID: <q50n7s97-pqo9-25no-599p-rs4n57q556p8@xreary.bet>
+References: <AS8P251MB00012F559DCFF177B19F767BC8B42@AS8P251MB0001.EURP251.PROD.OUTLOOK.COM> <7oq0p682-ps92-9986-2rq9-q8n7n7154752@xreary.bet> <CANRwn3Rptpbh_74GaDQ9D54uAFpqUv1VVD17GQBEE+8CAtxQFg@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,20 +61,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Tue, 17 Nov 2026, Robin Tetour via B4 Relay wrote:
+On Wed, 25 Nov 2026, Jason Gerecke wrote:
 
-> From: Robin Tetour <git@robtet.dev>
+> > > wacom_graphire_irq() parses GRAPHIRE_BT reports by dereferencing
+> > > wacom->data at fixed offsets up to data[7], guarded only by the
+> > > data[0] == WACOM_REPORT_PENABLED_BT report-id check. It never consults
+> > > the report length, and wacom_wac_irq() does not pass len down for this
+> > > device type.
+> > >
+> > > A malformed, malfunctioning or spoofed Bluetooth Graphire (VID 0x056a,
+> > > PID 0x81) can send a report shorter than 8 bytes that still passes the
+> > > report-id check. The handler then reads past the received report and
+> > > forwards the bytes to userspace as ABS_X/ABS_Y/ABS_PRESSURE/ABS_MISC/
+> > > ABS_DISTANCE and battery state.
+> > >
+> > > On the Bluetooth transports the backing buffer is large and fixed (hidp
+> > > copies into input_buf[HID_MAX_BUFFER_SIZE]; uhid uses UHID_DATA_MAX), so
+> > > this reads stale in-buffer bytes rather than overrunning the allocation.
+> > > It is the same missing-length-check class already fixed in the sibling
+> > > handlers wacom_intuos_bt_irq() (commit 2f1763f62909 ("HID: wacom: fix
+> > > out-of-bounds read in wacom_intuos_bt_irq")) and
+> > > wacom_intuos_pro2_bt_irq() (commit a8e04f3f894c ("HID: wacom: validate
+> > > report length in wacom_intuos_pro2_bt_irq")); the GRAPHIRE_BT handler was
+> > > not covered by those changes. The issue was found by LLM-assisted variant
+> > > analysis of those two fixes.
+> > >
+> > > Pass the wire length to wacom_graphire_irq() and reject GRAPHIRE_BT
+> > > reports shorter than the furthest offset the parser dereferences.
+> > >
+> > > Fixes: 387142bb8fcb ("Input: wacom - handle Graphire BT tablets in wacom.ko")
+> > > Assisted-by: LLM:opus-4.8
+> > > Signed-off-by: Aamir Ahmed <elb12345@hotmail.co.uk>
+> >
+> > Ping, Jason, could you please Ack this one? Thanks.
+> >
 > 
-> The MX Anywhere 2S (046d:b01a) is missing from hidpp_devices[], so
-> when connected over Bluetooth it is bound by hid-generic and its
-> HID++ features, including high-resolution scrolling, are unavailable.
+> Thanks for catching this, Jiri. I'll ack this to get it out of your
+> hair since it seems to do the job :)
 > 
-> Tested by adding the ID via new_id: hid-logitech-hidpp binds and
-> detects the hi-res scroll wheel.
+> Aamir -- I would really appreciate a second patch that addresses the
+> *other* cases handled by this function. It looks like everything but
+> WACOM_MO should have len == WACOM_PKGLEN_PENABLED, while WACOM_MO
+> itself is supposed to have len == WACOM_PKGLEN_BBFUN.
 > 
-> Signed-off-by: Robin Tetour <git@robtet.dev>
+> Acked-by: Jason Gerecke <jason.gerecke@wacom.com>
 
-Applied, thanks.
+Appplied this one, thanks.
 
 -- 
 Jiri Kosina

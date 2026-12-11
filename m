@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007147;
-	b=o/gSJPJ7eKOG8KsRgxQpV/n7u1f027ZOeU0AxNUCgZmuJ9YrcPKhN7OMJLqYV3xGP+ht
-	 5NNieeLR70hyg+zzmRpKHHzviAhPyvSIsUUMcUVN0k9lPUhc61AqEVBbpQBwolfvQJKM0
-	 NQMIrCg1cD8wPIdFg48OZ0xWCxkiEq3p66+uVxuheqlfXFM8NQsxXnSd1HNRz7/kZ1o1C
-	 5Z9aXnxDSsx1HPiyBmlVw87nrliIo51Ih9xUUwwBjgrhHtfwjg+w4kmrTTIxNv95ygqG+
-	 kQvK52g9o7FdWw2f66Aj8QSogn01U37vpzfNLhQdey4/QIlOZ8xqVoTbbeIObF1WXxw==
+	t=1797007203;
+	b=4WI4fpxFzuldgPHd+kjKi9dKN1Gg5ULt5qKyp6kVyTWtjT7lFT8MX570PILxKvWUW++j
+	 enwjwLApXuWIe6DVPCQ61j7P0TBfRG0ETXDLw4N8CitoHC/ANkHu6zY7J98bjVPFcuvhl
+	 0eA4vUQdeqqrMyMX5gNKkm1lR/1nSCO0sZk7iXpJz84bn1Sznz2ilEKCW8AAmlAio+/pd
+	 PSxRHRYOJV+RXj4fqCHaJyzOPRZyD46mMowCNH23K+gelCHmwNb6U9ukqQE9N5yqV2/eq
+	 TZRTFv3Nll8XeMkVZGGZmDu89ULIdESeg0DXGcIuUAPJsphalx4OLnBEmY/lBFyX6Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007203;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=d7MOS8UwqrsAVqVY5IZ7qgp6Tm8dS2I19RoVxsbzLJE=;
-	b=hVNJQg+2x6EMQZbWHwcI0RyjIGRtMq61nr+2KqxxQFVW5jF7UAX9or18XS6XnKRzh/kk
-	 R6/OPiBDgXyge4KFxlEa/EffkknXe/N5jgjni/W4X0TBw/2iNXXqKJAqbwdfvFwtppmuw
-	 zWh0W7X8Pmmi6xVThz0bVGc7Bq2144dZvmsFwSXKx8HfIpS/4trCj/GcedXMGkTOjhiPd
-	 /pdrQ0LmhHFUXXpnNnlzRhHfUL/KS5puO7GkkK3wPwA1GR3xTC6t12ksV4Ved9yu8YVR5
-	 nrNoVJbnswsPPKQ8kc+e5DAZtgWN96wXeZO9Eko9kIHVyS79XOopSFjTyibt8q6XNEQ==
+	bh=B6CN/cE5KwKk2Z5sSMWbk6rwKSs7OyymYdj63wfIKNM=;
+	b=0JQr8hlnDlXNP06Lc3zcdzgJOqayl0C1uu/phNE3eoadgk7kp9jHMAdLUh66q1bvPRXa
+	 AVmQaKRy253y+964EXM2mrc3vgN94u/Lp0f6d+sn+2snTwVVzLpJf5FyiLdcjuytrnPP5
+	 mPhvDjOjY5T/bqRVAg9qtY3vAHGijAP8N/pMlVdvN5pAvBQ4o4k0gmdy3+MNJsBWCym9w
+	 ii2e5p1KLbsWLd2Ge1UQWZTki2RFGCgYrhd2RcfnjvNs7njZ1xERIxsiSL1O3xozrWxtC
+	 E0RtkFCnGUj4OgcgH5IjNU9w7RyBRluFil4jBxO19BkGzGphWiQoXYtAdLmt3QIqNMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjquMLvc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVCrVT4U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FA8606A325;
-	Fri, 11 Dec 2026 16:39:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B80606A331
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjquMLvc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AF41F0156E;
-	Fri, 11 Dec 2026 16:39:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVCrVT4U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 140C91F01569;
+	Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007147;
-	bh=d7MOS8UwqrsAVqVY5IZ7qgp6Tm8dS2I19RoVxsbzLJE=;
+	s=k20260515; t=1797007203;
+	bh=B6CN/cE5KwKk2Z5sSMWbk6rwKSs7OyymYdj63wfIKNM=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=GjquMLvcl59dUg63slLLNpUMFez5odaRgTWkKieVUIzk0+aFm0oVOkfSB+NArB10V
-	 7PyrJLH4Frw4D16AJQEpFhUMvxkc6tcsAX5YBMLf9+4Wm/t7PnlvGQ1dbRP7f55TIR
-	 Nn21W7TlrNJ1PRrxSEbM1bYjWdCjlIOtrNSQWduDUAySybcapCMvppNG3WTVYxOMeU
-	 ao0A3eQq+UcsHRXpLIrEHIt7RV/TFkEgE2tKXTNP/T1TiTRY11M5i8merGb5yOjehR
-	 nuS5Jrw+gVbQjzHf9PLo9oY1DROMT0KH6f/hjKc/CWtWAZ9GxYgqXb2YSFZusYjy4C
-	 ao9WM9Iu6dXGg==
-Date: Fri, 11 Dec 2026 17:39:04 +0100 (CET)
+	b=HVCrVT4UiclRAApw6f37yQ34+ZQ+l2DQD4Nm51o4zOgFQuS+KPgKVXFJ5BL/BqC/D
+	 KAU2t3MKr7IKLwsWdPGOzxIpNHMmbUovAfiDgFZ4l4N38K4WpDQ4/stDeCkGdbf2Hx
+	 E19ghvHlTg9tPOKDLnPPqVQqY0IjhQOlxs7cyAbNSs6DuxOzUh2mBaGlYbdsiQPjqF
+	 aM7NqCb+DKRk71bCi8fjN8XGKBgIwNCGqBA7BSc5ukk89hiA7y3fmXy3w7bXUj8zH6
+	 WdOlqm8QW5H1WIfkUfwxqgH2SwSNoGmvNSadjjdxBFcYLYH3vPnd8mf4umIdSNWn0u
+	 /Ci4EaE0igedQ==
+Date: Fri, 11 Dec 2026 17:40:01 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Haowen Tu <tuhaowen@uniontech.com>
-cc: gupt21@gmail.com, bentiss@kernel.org, linux-i2c@vger.kernel.org, 
-    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: mcp2221: Use the direction field for high GPIO
- outputs
-In-Reply-To: <0122335B0140275C+20261113065723.1514843-1-tuhaowen@uniontech.com>
-Message-ID: <12771608-21r0-851p-rp77-s223r46s2119@xreary.bet>
-References: <0122335B0140275C+20261113065723.1514843-1-tuhaowen@uniontech.com>
+To: WhiteDoor6767 <gururajnaik166@gmail.com>
+cc: linux-input@vger.kernel.org, benjamin.tissoires@redhat.com, 
+    Basavaraj.Natikar@amd.com, Sandeep.singh@amd.com
+Subject: Re: [PATCH 1/4] HID: amd_sfh: Fix 32-bit DMA mask truncation on
+ Renoir MP2
+In-Reply-To: <20261113213533.13139-1-gururajnaik166@gmail.com>
+Message-ID: <566r9577-4s1n-933o-9285-5r76s47s8s69@xreary.bet>
+References: <20261113213533.13139-1-gururajnaik166@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,25 +60,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Fri, 13 Nov 2026, Haowen Tu wrote:
+On Sat, 14 Nov 2026, WhiteDoor6767 wrote:
 
-> The GPIO_GET response handler stores the pin value in mcp->status and the
-> pin direction in mcp->gpio_dir. Consequently,
-> mcp_send_data_req_status() returns either zero or one on a successful
-> GPIO_GET request.
+> From: Gururaj Naik <gururajnaik166@gmail.com>
 > 
-> mcp_gpio_get_direction() treats any nonzero return as an error and returns
-> it directly. For a high output this returns one, which means
-> GPIO_LINE_DIRECTION_IN, instead of checking the output direction reported
-> by the device.
+> AMD Renoir MP2 Sensor Fusion Hub uses a 32-bit DMA engine. In upstream
+> kernels, calling dma_set_mask_and_coherent() with DMA_BIT_MASK(64)
+> resulted in allocations above 4GB (e.g. 0x110ff9000). The Renoir MP2
+> hardware silently truncated the upper 32 bits and performed DMA to
+> 0x10ff9000, corrupting active user/kernel memory and causing MCE
+> hardware memory corruption faults and bad swap offset panics.
 > 
-> Only return early for negative errors so both pin levels use gpio_dir to
-> determine the direction.
+> Restricting the DMA mask to DMA_BIT_MASK(32) ensures all DMA allocations
+> remain in the 32-bit physical address space, restoring stability.
 > 
-> Fixes: ca6961d8a851 ("HID: mcp2221: fix get and get_direction for gpio")
-> Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+> Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
+> ---
+>  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> index 1234567..89abcdef 100644
+> --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> @@ -298,7 +298,7 @@ static int amd_mp2_pci_probe(struct pci_dev *pdev, const struct pci_device_id *
+>  	pci_set_master(pdev);
+>  
+> -	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
+> +	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+>  	if (rc) {
+>  		dev_err(&pdev->dev, "failed to set DMA mask\n");
+>  		return rc;
 
-Applied, thanks.
+Basavaraj, any word on this series, please?
 
 -- 
 Jiri Kosina

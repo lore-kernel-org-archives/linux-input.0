@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796957969;
-	b=Qbeeb0aZljSAFsXcxRjyhPacIUfI+bNBJGAxGdVl+wpyHB1A121I9FreHfznvzyjV2I9
-	 gnKnkzULEVCPYE2mtFRf2kv8dL5FdXSc7mDGYlKK0Xt2get1JgIz6VhM17nOhBa2LEa2p
-	 pMLjUWeF8rbOJAxKRAPw5qFi/cquW8sWi0OUOeMeNz9PqMSPPZpK5PNoBmXRYpDIMzsYD
-	 bsf+kF2QAV8md8L1vqIqg4Bch1vUtRlQwF9Gy5aqa/nmDMJvW4ifTi3X6MDSI/KLEI2d9
-	 fbRO+HGTpGVAkudOUDEUd5hjjfsphL0pR5wNBvV4ImLIYGGYMb0S/xVgY2oTGLBxJFg==
+	t=1796957970;
+	b=Db+uWF5wKvNj9gKdqnZXf5vDasuW5xhhVGsTJpVYg0jDYau9JUFcYEtqPRTNLXUHdswo
+	 oQNVtR1M21JQGPuz72ro+ORwBXb/xE0PnkPRSGWTMcZ32TwERDqDVApsYetcKBNRdezZE
+	 QxBFeR0u2xkbAkPxSygBdpGIwgvwFQgTZzd4/0Vp4vDpZ5onLnFYEB/M1ROPUL07w7ksL
+	 ws5VnbaaqMTlTW93xv484BbpKdqn1a69zPqlpJ5R+Jy7TPdYZ9uMqx/5dVAqVicacyuGH
+	 RB6ix3z69lzoM0tVEC91JLZm0wcvczBTTCW52KY2NbRu1/zjuWr1IOaj4wCpRkSfM6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796957969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796957970;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NrgsYm6sDETp6zs6RhWgRiC953KqF5a1rfr79b4/3sQ=;
-	b=aoRJW/dTJ96MtPOdD/ChtruRebq4pl4G7gPxuN35kAUW6t+t0zo+d9EBVFjut9DpI4uZ
-	 eRqYGbe4WQPaSEIMJcoazNHn9s1Ol1dNJI307IF2Qo8VoAEV+dbVlHR5vzWM1KtrhM3Zn
-	 ByhlKJbdSi6jbocyirU2+XHO1M8yubjLdZeVC4Pt21wWOKeEJUtuwUNkG9rZooc4uswzx
-	 4j5VoQZi4qbCJJz6AZ4AM1TLA6E01o8V/K2SFOQuO+gw4H3PC5rMOmViCZGQ/tVMiHYSH
-	 ydQE203RqILXE4/QRQ++aWYSGE0Rat+Rt1FnEHyQqSimJtbUs3yB36tTlRrTEKCkZiA==
+	bh=w/IPF9SwGvGbw+HN8pVLLPwWK23qUob7kxPvm4r19yk=;
+	b=k9x+So1SihY/fSaKcdOSqvDqpQVlayBxg8oT8keu3wiw3mL5nPWwo9j0dJoYsOcmD0dh
+	 FPt5eHnuBnDSgEBerJjku4mrktqnX4FeMr8fKdEkxp77MHdW2970YB5OijGOmz5oSoTN8
+	 xabIzDzequ4ffMvDldAX7P10Z78bUWc4Kpwhy3YPmUQ01n1gfiXvwVRMXk4ye2M1wTyH0
+	 0funix+PUWa3hzUrs/FROjEDaytWMAK3hql9nlCJITlgdyA+QGs9HFcD+6oWOFPqf8UZT
+	 5YK0dBHxZqI17Gyb+kJfGejRjS+fWfkBlTNxBnPsn543q6OgOKpzSo4lNyZHAnsIS9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGZsQEtC;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzMiH+Ym;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49698606A33F
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 02:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49698606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EDED606A68D
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 02:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EDED606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGZsQEtC
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6ba85ac95b7so62069a12.1
-        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:59:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzMiH+Ym
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c52b17b9a08so4904366b.3
+        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:59:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957968; x=1797562768; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796957969; x=1797562769; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=NrgsYm6sDETp6zs6RhWgRiC953KqF5a1rfr79b4/3sQ=;
-        b=JGZsQEtCKs75YPcWxwheHjbhnUH9/A5LmSYgA5iwu0Ju8UTNEJ0lLsCI62qOFhScHf
-         2OXgdLdKCDunvqMvkot7JQpdNRR3eEtAx35iCcAlYijxWzbpYSNAmvHsYvliPw90DRfF
-         iWY+wPMZtvdloDqrWi4LgjOem4W2svmitYS+zXgEUQvyLnctLZad1jvtlVVYSBUHMDBX
-         6P0SyV4uRy8l6Mv9lgCYalYMyAPaH7+bkz/J1teLzy9/j47ZQaFFCHm329EEfjHb+0ub
-         q0Shg5rX99z8ezJcQcsPQGJ0VbyG6RnHvVZVwBBjCwK42Yq0CVAWk6aDWk+dIsVWF6Pe
-         SarA==
+        bh=w/IPF9SwGvGbw+HN8pVLLPwWK23qUob7kxPvm4r19yk=;
+        b=mzMiH+YmarxKBJHTbb2LF0T7VAMW2+9o01qlyrn58+iOI2NqxUgU+AVUtMUfK+a7IG
+         2SvascjF35Ho/diwt8+a8f7j4EsY0JYAqnEfaY5s/jW4xTujZcoK06XJjUYtLJs159jT
+         QuLZZxbv6262Yxa1sCrmsuwGESv6y9JKjFhKueYkpjbUXY/018nLrESNhZh4Fq/DTfU6
+         j+qXy6odEzD1V3Ei3C7Ys2MTMOg2h5hrwMYWl8TOG+1lrzjK1e9ZxQHMFYMgsvXoqZfr
+         4X8UCCCWTBEXDEBxoSer2eqMVZOtTeOQP2SsoS8ayvrsk/3s0MHSP5E9AMUKpwHzRtiJ
+         B00A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957968; x=1797562768;
+        d=1e100.net; s=20260707; t=1796957969; x=1797562769;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NrgsYm6sDETp6zs6RhWgRiC953KqF5a1rfr79b4/3sQ=;
-        b=pS339rdg8gV8ULUGJio2hBaTKeEJLXJOF9vraRgqYWoHKqxLOG5sxKQRFR+b93PrqL
-         mKk0fFWKN3NX/CLc+jF7845PaSlX7nuVWxR+fNVBXdxIAcg9THuaZ/QUVEJ+oU9QSZ1e
-         SC3jweBHLNy19GlzRAP9LKxTWxraKyefvfOKexaLBYOkUvsXwxdSzR9w/axiaaRxcrOp
-         /kOyYZw/w1Jo1PrqtuOrdA9ejr7pUG47kM5GAX70Jrwh+m8KVQ/dr3b8olaGyfNrq12p
-         fNJ5rJYeZUQ4iB9svfo7qLUh4nVzbjFdgq+dlF+iD2Ar1pBifNaC0vYE0z6vaUBJEOah
-         rvkg==
-X-Forwarded-Encrypted: i=1; AL+hErGCgNGLEVYB+nPG/V618QzMz6VLETPaL/3e/aKmzsvmBVrbg6pb+UHc9qLj/wUXVgeD2zCuLHq5N49NjA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHItLH+enGahqu/MCOthdKIcFk63rc7+jOmxUMeih7UdssJQgDs
-	shuaI+KgXcmYwUnymShbIGDdBorYGvNnCnncndTc36qLgsOxBUImqg6O
-X-Gm-Gg: AZFdTZe6j6gsPDmNd9RiZ2ZuRFPt4iGpETGv6dK4sOH+eBEmrv2KfvOJCpvKLuQ45cr
-	CkEDztz35axcet56v4DczTNHAESnNGuGyztwXfnWCb1Pdo2JrCQSfoLCUscUQQu9VVkha2pt38M
-	9WE6XTO6elPPq2rB1zkGPMvApxP+gomg+tHbW4OmDrX0fTgtwkE511Z4oCPMI2AkTJf7MNRlM56
-	flhsHqXVfhHj2w6n1zjO7T5IGyCzhIObD4RNHbf1aw8W9t3o4JodZ3UBL88Kx7OCCO2wzeNnZ0H
-	35l8VUSXGUJ+TQ82OkWGfmPF32ePbCav2KqDVn0ELWVxxTF4TIsR8BW9UH6KGoAovYS+wd+P9/l
-	3Ybais+I7EySdLZsMZ2Fo39MPR0AjrkSHj2Y7HVG51rONAc89LtBGjnCWbch9SgUcp8tL//uRb6
-	ynh3tRpIVwjNFZKFvjjH0CJZdy2ON1Fq3+hexd0sJbatdldXUhCKP+vtKPOBMoW3C4f73OZqZY0
-	d43jne2YG6VM7eFTTK37BUXrb9UVU5WUksTbkfX56QLHA1WCa3L50h2fL5dXVx8C+ae4sZ0F0sS
-	Tvkv+jZ2qoeeG4DdPT5ssXT5ZtXCFCkWhn7DLfPmZYzB6ME6Er+WSRFvbSaELUysV7TDh9dABxZ
-	bxN/aIKE=
-X-Received: by 2002:a17:907:fdc9:b0:c55:957b:a57 with SMTP id a640c23a62f3a-c55d10ad198mr77278066b.3.1796957967489;
-        Thu, 10 Dec 2026 18:59:27 -0800 (PST)
+        bh=w/IPF9SwGvGbw+HN8pVLLPwWK23qUob7kxPvm4r19yk=;
+        b=Y+lal+6lOSDPD4fdb73ngUAqPJuhbxkM6Vj5QN60fdy9wB3C0Iv2oFEd440niymdIU
+         3uf90cXoRkal9ryEtXd/WLmeybM6IRPS38oBIWd2POUCeTEjAKBpNH4+5vCxmq8VIqSf
+         ZhXwqwc3zl0EH5fbEG9dfng/Symyoze886Dosm5zuJJyiWSWue6reFlMJ6+TwOJLfIWr
+         LFHbCUnzhF4Ig2hLlorlFREL1BdUjxfgnXoGBjD0hmz4jI5pdMqPTbnA85q6/JaD93Uy
+         pY9spKjFEGU2pPSd9vu562d8bTNdph5295z0nVRxxH4OcJ1KOxxnzLBOplZL7xaNto4l
+         M3JQ==
+X-Forwarded-Encrypted: i=1; AL+hErHEmt1usMn/SRvLuRx7C5KdRhvCw7ZE3Yb1Ud7uHiUk8wdiLmguQj2X8m2Mr0F9npX7PKsCOvXRyzWbYQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBY/boZjc2SeIBgVcCbAds2PzAPXFyXjYtqQpMet95WxTBZqvb
+	iqndZldJBInOBAIEu6BcQeMax/Y1905thWu4fcxF+i808OTKA1gYyvgj
+X-Gm-Gg: AZFdTZdsgmrjMj8eWHf75r5r7ugwQC6YB4aEpPN3FtS7WDs8iqA0s6x4PktvhC2mIGu
+	D5Bn+dKRNxoj6T0PQaDML6OvHYhORTdZ+wAWONNDIrQY3s9N9rbLTtU+ekGAwoxv3vfY2CXUhha
+	eZgZ6pXdyM+eE/NezRmLkby3O7ynTIPDAtQvcBu0f5OwbM3YgHaaQv7BkJB4Pbhxzn2gP5nZJvi
+	F9iXpGKXVAINUhDM47s1RUUaylITx9BoMI00NozRbGsRY0TytATtzEJtLYJyXNznARm4YJ3ZO0F
+	SCUWvNCN8V8v/fuWDd1dFFbHXuAR+Vh2r1BNOcH6zD8j5KsTssF2HMeWFLs5Zow9lE7oPpP9Aml
+	Mun9oSpyCxkC9HqqrZkati4MQap4CLUu10ooGFaxOHRSpj/YnG95GZ7VejOkrwAKgwIVGsziKt4
+	KYDGtximKzjVT0cBI6ui7gV6LQVa8gvPAI7UUt6Wl9Idk8iZ8RQHDF4PJ2TCXP0cwr4mKOQSK3W
+	J5Cs+O6iY4narg3HUJfyXWydcgkRnkzAxxFjLGAwqQv4aEbEVuboedWH60uwmS/+vAmYfwKKoak
+	1X/JIFUfydirgNB1cDrl3ffeadO/NENi5R1DdUW2nrRRKRvrektq2Rro2ieLjR5XsjiIEX+cky3
+	VUmwCwlGG
+X-Received: by 2002:a17:907:7e66:b0:c51:356c:2657 with SMTP id a640c23a62f3a-c55d21e489bmr64963466b.3.1796957968853;
+        Thu, 10 Dec 2026 18:59:28 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.26
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:59:27 -0800 (PST)
+        Thu, 10 Dec 2026 18:59:28 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 03/44] HID: pidff: bound the unit exponent rescaling loop
-Date: Fri, 11 Dec 2026 03:58:36 +0100
-Message-ID: <20261211025917.2662277-4-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 04/44] HID: pidff: Fix negative saturation scaling
+Date: Fri, 11 Dec 2026 03:58:37 +0100
+Message-ID: <20261211025917.2662277-5-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -109,64 +109,44 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shengzhuo Wei <me@cherr.cc>
+From: William Valzelli <info@w-valzelli.dev>
 
-pidff_rescale_time() walks the device-provided unit exponent one step
-at a time, allowing extreme values to cause billions of iterations
-while ff->mutex is held. In a UHID test with an INT_MIN exponent,
-EVIOCSFF took 3.1 to 4.3 seconds to upload a finite-duration effect.
+Negative Saturation is an unsigned magnitude like Positive Saturation,
+but since the MISSING_NEG_SATURATION quirk was added it has been set
+with pidff_set_signed() on the __u16 left_saturation. Values above
+0x7FFF wrap negative, so the common full-range 0xFFFF becomes ~0, and
+values up to 0x7FFF are scaled twice as large as intended.
 
-Stop rescaling once scaled_time becomes zero, since further
-multiplication or division by 10 cannot change the result. The u32
-value becomes zero within 32 multiplications by 10, and the u16
-input within 5 divisions. This bounds the loops while preserving
-their results for all exponents, including wraparound.
+Set it with pidff_set() again, the same as Positive Saturation.
 
-Also warn during initialization if the duration field's unit exponent
-is outside the range -8 to 0. This helps identify unusual device
-descriptors without logging on every effect upload or changing the
-rescaling result.
+Seen on a VNM Elite wheelbase: with Assetto Corsa Competizione the
+device received 0 for negative and 10000 for positive saturation of the
+same effect. After this change both are 10000.
 
-Fixes: 8713107221a8 ("HID: pidff: Rescale time values to match field units")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shengzhuo Wei <me@cherr.cc>
+Fixes: d9cef0989ace ("HID: pidff: Add MISSING_NEG_SATURATION quirk")
+Signed-off-by: William Valzelli <info@w-valzelli.dev>
 Reviewed-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/usbhid/hid-pidff.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/hid/usbhid/hid-pidff.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index 856e49249936..d0638f6b5a78 100644
+index d0638f6b5a78..54ad6c8b8508 100644
 --- a/drivers/hid/usbhid/hid-pidff.c
 +++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -354,9 +354,9 @@ static u32 pidff_rescale_time(u16 time, struct hid_field *field)
- 	int exponent = field->unit_exponent;
+@@ -634,8 +634,8 @@ static void pidff_set_condition_report(struct pidff_device *pidff,
  
- 	pr_debug("time field exponent: %d\n", exponent);
--	for (; exponent < FF_TIME_EXPONENT; exponent++)
-+	for (; scaled_time && exponent < FF_TIME_EXPONENT; exponent++)
- 		scaled_time *= 10;
--	for (; exponent > FF_TIME_EXPONENT; exponent--)
-+	for (; scaled_time && exponent > FF_TIME_EXPONENT; exponent--)
- 		scaled_time /= 10;
+ 		/* Omit Negative Saturation if missing */
+ 		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_NEG_SATURATION))
+-			pidff_set_signed(&pidff->set_condition[PID_NEG_SATURATION],
+-					effect->u.condition[i].left_saturation);
++			pidff_set(&pidff->set_condition[PID_NEG_SATURATION],
++				  effect->u.condition[i].left_saturation);
  
- 	pr_debug("time calculated from %d to %d\n", time, scaled_time);
-@@ -1442,6 +1442,13 @@ static int pidff_init_fields(struct pidff_device *pidff, struct input_dev *dev)
- 		return -ENODEV;
- 	}
- 
-+	int exp = pidff->set_effect[PID_DURATION].field->unit_exponent;
-+
-+	if (exp < -8 || exp > 0)
-+		hid_warn(pidff->hid,
-+			 "duration field has unusual time unit exponent %d\n",
-+			 exp);
-+
- 	PIDFF_FIND_FIELDS(block_load, PID_BLOCK_LOAD, 0);
- 	if (!pidff->block_load[PID_EFFECT_BLOCK_INDEX].value) {
- 		hid_err(pidff->hid, "unknown pid_block_load report layout\n");
+ 		/* Omit Deadband field if missing */
+ 		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_DEADBAND))
 -- 
 2.56.1
 

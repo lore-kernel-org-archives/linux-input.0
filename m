@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796959857;
-	b=fdlIXgRu3J7SpkV3isEAwmavbAouDtKgDKxK7Wip70Fk+d7B/BrZ4yjnNSRn3vC/nu3W
-	 tjGhKBj9MzkT8TER7EGeTWUp3vpM6WRirmgLu6iyVzMtBVnPq5SfhXmymdtsP96Chiv6t
-	 k0g+ZqQEXgPNisvjsFwDwg1oWfa2qAC3RzKgXDgJIgjavcz2+5wP4zT7uki6tIYhF2zrE
-	 t2Y8UvLO136uso2NU+7wq3ZshzohyVeCxRQVFckGE30mpsL0HYfG1uf9QnUSsdlVTgUf9
-	 W52xtRrB4FcKHxbCfkX5pGn4YhEQOkCFNqRcWSICsIEo8pbgLYTIt9ETjHFD+GA/q/w==
+	t=1796959894;
+	b=1DHnONf3M7wucqzqbNoC4S0IpHcAAtO3hT/iJRJ+vGC/lyllLjyEWRsb+4fQ4L+UHnOs
+	 x2xFKHdbWatNGde/stHxLtNJlMMyBcW6rrxsfBzsblI9zKP/b8svu9dg+0y3RrEA8gQeQ
+	 cKZ4GdvLg/6FcH5fqb4zhROxJIVLJA/HT25nAKcfSkMVswCvNREIYVkysZaYnzlxi47/N
+	 +6gisYSzeOkJncO2BSLL8mwCTrOYdcSY3/C36XzGVtTbLJCEtDVKj8j0u7ZNqxXuna7ZE
+	 4RBJ98W7ZIKUS1anaxGNwRXV4kcUdmLgsPdoB7HyoH5CALSJK9evcr9vH7hNB9bSGJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959894;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WurMWB72A0mq40kknEvyeXmChzInMVe4ncoRUzSsNPY=;
-	b=iDfU+CWKl4f5fyV/mO47b8qnS0lZoF4NSIj1j2DxKn5RZ3uLmspQQkzp/OL7iCz5ApCo
-	 g2gcMQiLJ2O7Z6tCJqImIZLNB2SkFMmQaGCumhjOiPvg42LB8ULoassZ82MBdFDBL3JSR
-	 aofO+PWHzdfbWn5PdJoe0xPF+3HwOOCSKRNRFy4I3ibhYdfH/G6Wn1Yb8eH2dJxfv66lF
-	 xFwafuFoN9Vz5k7CsSPIZIDESwqJ+1y3gQv1HQTdEtIs2h7fjjWLT7ST6Ut+zbhpGPP3h
-	 kQScCtnwwma0GPG+UQh0gtNeW9T09TiYNO88wlsPtTKJddhBdRXwdXgJhZfTeNLAFEA==
+	bh=Onz8ySeAOV9nTGOyukQbTRwvKletZu0gOsyThIdgxDM=;
+	b=UAnEC79DKicdGdXpgH8bT8KAGx9JpIL84L8PTNPzGPhpDU14f/zcyNp/QI3Si2oIxyux
+	 yB3CJHnVEG2Wid0aX7lnA+1vVzxNHR6B6UG6PpN354vmQ/15J7QMNcttdRUslI+tD4C1P
+	 gCd+6aICcEHzdH0g21Afe8wU5jeq3DhVFcjgH9qWz75/lJFSEBtmTjNtyC/5bJJWVZ22h
+	 s8fNPSTKyE7SVy9GZJz55x1siUwfjoBln/GyzIm9JeCrIgPLoWOpJgkxq58RdOnFXpCRY
+	 QyyvRrUcBo3jU/CqL7Np26asXacuMb6A8yPCmrBDEB9+MZDRAY3F5FH9myXNqb9vHow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGJDQVcd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctx6lJjh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04D6606A325;
-	Fri, 11 Dec 2026 03:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477A4606A336
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGJDQVcd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110C91F0092B;
-	Fri, 11 Dec 2026 03:30:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctx6lJjh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEB31F0093B;
+	Fri, 11 Dec 2026 03:31:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796959857;
-	bh=WurMWB72A0mq40kknEvyeXmChzInMVe4ncoRUzSsNPY=;
+	s=k20260515; t=1796959894;
+	bh=Onz8ySeAOV9nTGOyukQbTRwvKletZu0gOsyThIdgxDM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YGJDQVcd7gezZPpcltv4mLdKTR2mrOd6/F5qgwwPwHqNIdsER3y/4cuawEgNHAIq7
-	 T/MZBh9xESlrXWRUDfNMrCvRnNt0YRfB6rNrOJkKNK1BV/vpGyyIse+OFG0MCdkxXE
-	 n7euHt8bhq6skjSwuHI3qRP6c78yBOS/8tM67gq9ramWUCe9SWzGiqVWTBpYGJRkPf
-	 0lNYEgmFL6oFfl8E51OrwUD1WaHQsiPIeyr/fdLqAzVnUq/kejEcJ3adWV1xkY8YZM
-	 L9G/u7SJeb5Zw2WCzXGNQgopL17O1nakpLNMxAiqbPfM26lF4L4kcDA/EoRihGTMTv
-	 T4qwgCeipCpLg==
-Message-ID: <sashiko-outbox-262516@kernel.org>
+	b=Ctx6lJjhho0N7HUoqd5MWKOyolWc7F8AxYLP5b/LNY3B08SNv8vP+dMFvSyuClCWY
+	 x/A9oC2QY7KzHIo6i9MF55lAKjVNdvYp+fhZRq/l+YW+UVSLXrRBgK65zc+AvDYNGj
+	 M/gaFLfE1H+BpFV1n9eWlrk2IZjw0dlo7df8BcPq5gqVY/K4kWPLiCfJdRgutuqOJJ
+	 HJhgoxwLgSFOt/orarrk1ajqU/7+JPn17mMygFu6qRIKBI+YRZ6uGQTZ/lmLiQQmJL
+	 0LIr/PeNV0GP9hOIvo0pHHsQe/nar0ENUFyVaVJ3+agUgUaNCpzngdIVPxGhxr4h7I
+	 y5oWBlGbUsstA==
+Message-ID: <sashiko-outbox-262518@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 9/9] Docs/ABI: Add sysfs entries for hid-msi
+Subject: Re: [PATCH 37/44] HID: pidff: Refactor upload_effect
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211030844.1379480-10-derekjohn.clark@gmail.com>
-References: <20261211030844.1379480-1-derekjohn.clark@gmail.com>
- <20261211030844.1379480-10-derekjohn.clark@gmail.com>
+To: =?utf-8?b?VG9tYXN6IFBha3XFgmE=?= <tomasz.pakula.oficjalny@gmail.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261211025917.2662277-38-tomasz.pakula.oficjalny@gmail.com>
+References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
+ <20261211025917.2662277-38-tomasz.pakula.oficjalny@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,155 +60,102 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:30:56 +0000
+Date: Fri, 11 Dec 2026 03:31:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] Docs/ABI: hid-msi rumble_intensity entries omit MCU-querying
-  read behavior
-- [Low] Docs/ABI: hid-msi RGB entries fail to scope -EAGAIN to writes
-- [Low] Docs/ABI: hid-msi gamepad entries misstate -ENODEV trigger
-  condition
-- [Low] Docs/ABI: hid-msi reset entry contradicts itself on flash
-  persistence
+- [Medium] HID: pidff: u8 pidff->max_effects truncates range before
+  clamp
+- [Low] HID: pidff: pidff_change_effect_cnt() decrements on overflow
 --
 
-commit 62856aaf769bdfcac34f8abba38f1d7135cd7215
-Author: Derek J. Clark <derekjohn.clark@gmail.com>
+commit 7390d351267f9fd9c86815ce877f0640e193e5cc
+Author: Tomasz Paku=C5=82a <tomasz.pakula.oficjalny@gmail.com>
 
-Docs/ABI: Add sysfs entries for hid-msi
+HID: pidff: Refactor upload_effect
 
-This commit documents the twelve HID device sysfs attributes and six RGB
-LED sysfs attributes exposed by hid-msi, and adds the new ABI file to the
-MSI HID DRIVER entry in MAINTAINERS.
+This commit refactors pidff_upload_effect() to use the effect count and
+usage helpers and adds local pointers for the effect and block_load index.
 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentati=
-on/ABI/testing/sysfs-driver-hid-msi
-> new file mode 100644
-> index 0000000000000..4a6f67aaf8500
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
-> @@ -0,0 +1,270 @@
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode
+> diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidf=
+f.c
+> index b611e1be23ddd..980b124c8f4bd 100644
+> --- a/drivers/hid/usbhid/hid-pidff.c
+> +++ b/drivers/hid/usbhid/hid-pidff.c
 
 [ ... ]
 
-> +		Reads query the MCU. Reads and writes return -ENODEV before
-> +		the device state is read and -EBUSY while the device is
-> +		suspended. Writes return -EAGAIN while the driver re-reads
-> +		the MCU state after a reset.
+> @@ -1131,18 +1133,13 @@ static int pidff_upload_effect(struct input_dev *=
+dev, struct ff_effect *new,
+>  		if (error)
+>  			return error;
+> =20
+> -		pidff->effect_count++;
+> -		hid_dbg(pidff->hid, "current effect count: %d", pidff->effect_count);
+> -		pidff->effect[new->id].loop_count =3D 0;
+> -		pidff->effect[new->id].pid_id =3D
+> -			pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0];
+> +		pidff_inc_effect_cnt(pidff);
 
 [Severity: Low]
-Is "before the device state is read" accurate for when -ENODEV is
-returned?
+Can pidff_inc_effect_cnt() decrement pidff->effect_count instead of failing
+when the count has already reached pidff->max_effects?
 
-In cfg_setup_fn(), the driver reads the initial gamepad state before
-calling device_add_group(), so these files do not exist before state is
-read.  The -ENODEV check tests drvdata->gp_registered, which is false
-only during registration and teardown in claw_remove().
+In pidff_change_effect_cnt(), introduced by commit "HID: pidff: Add effect
+count helpers", the else-if branch omits a !increase check:
 
-The same phrasing appears in mkeys_function, button_m1,
-rumble_intensity_left, and rumble_intensity_right.
+drivers/hid/usbhid/hid-pidff.c:pidff_change_effect_cnt() {
+	if (increase && pidff_get_effect_cnt(pidff) < pidff->max_effects)
+		pidff->effect_count++;
 
-[ ... ]
+	else if (pidff_get_effect_cnt(pidff))
+		pidff->effect_count--;
 
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_m2
+	else {
+		hid_dbg(pidff->hid, "can't adjust effect_count!\n");
+		return false;
+	}
+	...
+}
 
-[ ... ]
+Because input_ff_create() rejects max_effects =3D=3D 0, any increment attem=
+pt at
+effect_count >=3D max_effects has a non-zero count and falls into the
+decrement branch, returning true while corrupting effect_count downward.
 
-> +		See button_m1 for the accepted format and the errors returned.
+pidff_upload_effect() also ignores the boolean return value of
+pidff_inc_effect_cnt().  Checking !increase in the else-if branch would
+prevent the inverted behavior.
 
-[ ... ]
+[Severity: Medium]
+Does u8 pidff->max_effects truncate the HID descriptor's effect block index
+range before clamping it to PID_EFFECTS_MAX?
 
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_left
-> +Date:		December 2026
-> +KernelVersion:	7.3
-> +Contact:	linux-input@vger.kernel.org
-> +Description:	This controls setting the intensity of the left rumble moto=
-r.
-> +
-> +		Values are 0-100.
-> +
-> +		This attribute is only present on firmware that supports rumble.
-> +		Returns -ENODEV before the device state is read and -EBUSY while
-> +		the device is suspended.
-> +
-> +		Applies to MSI Claw line of handheld devices.
-> +
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_right
-> +Date:		December 2026
-> +KernelVersion:	7.3
-> +Contact:	linux-input@vger.kernel.org
-> +Description:	This controls setting the intensity of the right rumble mot=
-or.
-> +
-> +		Values are 0-100.
-> +
-> +		This attribute is only present on firmware that supports rumble.
-> +		Returns -ENODEV before the device state is read and -EBUSY while
-> +		the device is suspended.
+In hid_pidff_init_with_quirks(), introduced by commit "HID: pidff: Keep
+track of device's max effects", the signed range is stored directly into u8
+pidff->max_effects before calling umin():
 
-[Severity: Low]
-Should rumble_intensity_left and rumble_intensity_right note that reads
-query the MCU?
+drivers/hid/usbhid/hid-pidff.c:hid_pidff_init_with_quirks() {
+	...
+	pidff->max_effects =3D
+	    pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_maximum -
+	    pidff->block_load[PID_EFFECT_BLOCK_INDEX].field->logical_minimum +
+	    1;
 
-Both rumble_intensity_left_show() and rumble_intensity_right_show() send
-CLAW_COMMAND_TYPE_READ_PROFILE via claw_hw_output_report() on every read,
-whereas the commit message states that these entries record which files
-reach the MCU on a read.
+	pidff->max_effects =3D umin(pidff->max_effects, PID_EFFECTS_MAX);
+	...
+}
 
-Similarly, the button_m2 cross-reference only mentions the accepted format
-and errors returned from button_m1, omitting that reads also query the
-MCU.
+For a device whose PID_EFFECT_BLOCK_INDEX field is a standard 8-bit 0..255
+range (256 effects), the assignment truncates 256 to 0, causing
+input_ff_create() to fail with -EINVAL and breaking probe; a range like 257
+wraps to 1 instead of clamping to PID_EFFECTS_MAX (64).
 
-[ ... ]
-
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/reset
-> +Date:		December 2026
-> +KernelVersion:	7.3
-> +Contact:	linux-input@vger.kernel.org
-> +Description:	Resets the internal MCU to factory defaults.
-> +
-> +		Writing a true value initiates, a false value returns -EINVAL.
-> +		Returns -ENODEV before the gamepad interface is registered and
-> +		-EBUSY while the device is suspended. Settings that have not
-> +		been committed to flash are lost.
-
-[Severity: Low]
-Do "Resets the internal MCU to factory defaults" and "Settings that have
-not been committed to flash are lost" contradict each other?
-
-If CLAW_COMMAND_TYPE_RESET_DEVICE wipes flash, committed settings are lost
-too.  If it instead reboots the MCU and reloads settings saved via commit,
-it does not reset to factory defaults.  Clarifying whether flash-committed
-settings survive a reset would remove the ambiguity.
-
-[ ... ]
-
-> +What:		/sys/class/leds/msi_claw:rgb:joystick_rings/effect
-
-[ ... ]
-
-> +		Returns -ENODEV while the RGB interface is not registered and
-> +		-EAGAIN while the driver re-reads MCU state after a reset.
-> +		Reads return the value held by the driver and do not query
-> +		the MCU.
-
-[Severity: Low]
-Should the -EAGAIN error here be scoped to writes only?
-
-In drivers/hid/hid-msi.c, drvdata->resync is only checked in
-effect_store(), enabled_store(), and speed_store().  The corresponding
-show handlers return the cached driver value and never return -EAGAIN.
-
-The same unqualified wording appears in enabled and speed, unlike
-gamepad_mode and mkeys_function which explicitly limit -EAGAIN to writes.
+Conversely, a malformed descriptor with logical_maximum < logical_minimum
+wraps to a positive u8 instead of being rejected.  Computing the range in a
+wider signed type and clamping it before storing into pidff->max_effects
+would avoid the truncation.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211030844.1379=
-480-1-derekjohn.clark@gmail.com?part=3D9
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211025917.2662=
+277-1-tomasz.pakula.oficjalny@gmail.com?part=3D37

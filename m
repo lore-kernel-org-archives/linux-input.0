@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796965290;
-	b=rZQ7e8xESTjcKOi3Jjvt6sj8CmH3Q5e8DlMhquVKyEOGyAu3La3OLM38acdadxe4YEdl
-	 EmGGiy9oDbgyWDBCVyBs4TU6zfNyqf1BasHZz/9CFmNAHmeSUji15SNQLpFJYhczpzdpc
-	 9DmfVdojZ58RQpqgGgJjoA7no8rwSs2dXmpflEgzXMamkqXSBMP48U6Fq25+ozVCt6yWD
-	 Lq4j3KNGSimf9SNdco1zpc8nb0VXBwHcYzkeExH/CYbFvXnQLUV4HWRAJ1rW16CUmpDc+
-	 hrQntgKPWEfNG/KBENpaTdQAtqxE87XRnCV+JF5A5CkwNDz6Fz41WGpPWB+11SESAmg==
+	b=1+0F7yrG7fwVmHoD5QQDAwEAz3oqyTtCupSGlIu0ol03gn2MTs7AEeY6i+UiTkcuFcOH
+	 nuzPkeA8Rqsuj/pYMFT+Nw+fASKMZk6+osY9F+VG9GHSU5AhdSbQXf6K/Npw5VapmvxXx
+	 gL2PRXA+T25HonnldQo2x2o0cssLwfVdXFOVq7Dj3Jj/eZn/E+dPZ+cjCdLi9vtVT5CB0
+	 Q8ysepWzrbYvQNmFZrImXigFkGv9bWwubmZXW/vqvuImKUuhtldmohlQg0pfuJqJ5az0c
+	 e2FnFnb6aQ6HO35AT+lB34qkIDzCdanSyd9mOk9KzIuxgBJN1Mj8oTw2l+OEhxAZ8WA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796965290;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received;
-	bh=kd2iX3CyqIrm9IVHBwTfJ7kChtcVhWUnvHm9HIbWm1I=;
-	b=hya9fNLJ+VCeoym7CWWmCWRHsfOLx1cLFR9pZSildzuaqPm2MVMVh5WTTgMMfvcPWHy0
-	 qc6l8i9pUGC/oarVm4t4ID6ih1IOPDAXVgq8ewIQuf1gb26JxWYm+BlpjdcBmtma+svey
-	 wo1Rx/bORnSVa3XX/xor2eew7ysnTkLvxKrIKROI+515H2I6zamDgkZGxkjjlTaPbWUXF
-	 ekEqA65fNmnHqYX11FVlty7ajN7IYj/IKJYDmMGGg1moV7u1Bye3S4W4EjK7Ctk6/Ooke
-	 tnGk1gHGP4iJQN4bxB5tiUUrKAuk2iG3Pr85QMVFO3LIAvcV8qQb5cydVeiIvqqBusQ==
+	bh=w2KvU5/ztCakEAI8QoVhjMQbcbrcQvwEv7xhRW1MO+4=;
+	b=JiYA/3LSwTi3mGOlLg0oqNj6boLMOWIjoNrgZcUd/vd05fzsa2s6zZoduVUpk3+lGbnP
+	 dM2mEnR4SBOKmIG2qYuRzSgpwn/w5Md4oOePG7Jyxy0hMqBGjxKG9iJebk6RzeQPrrlGd
+	 49FvB//1IvAglbA0x8E2kFhIJx4fNc2u5BSE00A6X3q+ON+CmCJ1e0nbUFFIFyVj4//ta
+	 G657QCa2ikMrXHirjwFX82fGNk2XZV0wDTo5Ma2wJiHeTKxEKFJ8VOVEb7tlkWuBOPBCP
+	 vjNRUlpl2cexlOPuuW+M7r+kzIm3g637Wcx0Sr76duyiAJKFqNZy9WnmM1zKJFsA4qg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=hQYmQEk7;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=DWtYfQUZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C701E606A32F;
-	Fri, 11 Dec 2026 05:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DA0606A31A;
+	Fri, 11 Dec 2026 05:01:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=hQYmQEk7
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=DWtYfQUZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796965290;
-	b=a4nVnGOh7ILLMRW63JpKy6+CvEiV3B+NQeRLG+nY7+4ECtrvP/PMW9QCDSjgKk6SBJxL
-	 Dvmv+ZWEgTte4q4NOeHxWXVtelD0qQ3D8ZsYxxfx2V3ySYfU7c414HZXZMt6Py7z0stCm
-	 QUCOo8cHwIAuyLTKSxtviP0k9kd0mE6bZ+njFsY929ButbPbhGsGVbPb4fTOjqneECwIJ
-	 ZaPBnbMGarENKiQN7lsKbzAQLcWuxJSJfRo+UaM6CZla97hR5OOfCBIbQqvqrh/FOMYnA
-	 jXXN0JB98/GVpJbzQ/Qn4k6LuIrPKoiquzE8/XnZ7bIAnlj13rwQL4hVVAnWzhMPHAg==
+	t=1796965289;
+	b=Fctl/aYJOrKLx0aO5y5BPBTKsjxzzbkfTbYCC5ulE8OLoQEOoomCu8KoeeJVRjJ2VrdK
+	 YgqIxKY8H5nfEPYptE3OeLS894hb3bBWxuF+hPi9bsphLCEtW5szsfUcvGd5T4wULCiPi
+	 p5YpcXjZ2la8Ezd3aVPQAvJP+xvGOYHs7kGMk/fly9pwGgEjLTVYrUMQ2Pe2dX9hA6s+A
+	 zVVep1CycS43FKJFuC2P+FIhx9VeIWqJRmFXqy8QPTet9gTKYMEgbQ3kNNawnOo9viapr
+	 EHXULGEg3H5vxbIC38Sird8dY9gaHITt3aaB5D/WLXl+WM3CdHKzBEWNjULgYHNK7Qw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796965290;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=kd2iX3CyqIrm9IVHBwTfJ7kChtcVhWUnvHm9HIbWm1I=;
-	b=cIgKD0Za2u24saueilY3l9zxbv2wJRM+j/FX7UxUmMQZStyMrrchak2DSsM0ydSQdq+J
-	 YCTzBmsPjtm7NvkWkEL5U0zvOwZgcYBRBuQ7QB44K8pZAdL6ew7BaN5EchC4xT+60wsW9
-	 ubKoFWU44/Z8QlFZVudY6MV0F5QUN08Yqo0QcxO4k56PH/lo6H95jDUseHufm1f5ZOdGy
-	 Hl6mB9grLPh9pOEq2QLWrd95l6X9Vyh/lxBScqWC8aZXF1BBe1gJAonSkkV9IZ70qVGcc
-	 T4wy2xn5882ZykuitcyYpefdOgjJJ4q5Axo73dj64XASKn01mJiRZ+LdQXJcnNnH2fQ==
+	c=relaxed/relaxed; t=1796965289;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received;
+	bh=w2KvU5/ztCakEAI8QoVhjMQbcbrcQvwEv7xhRW1MO+4=;
+	b=Zjm4qzU01qwQytscHn+0Zw26kavjXesHfcyPqp14bv/5vAgDyN+W9BKVFmLuRS03SjJR
+	 BN7jlQPmiv2vFDZ5Q+8yBt1r0YPlXiVvHMTbUxAxfuq4DmcY9xs7E/kH5kEWz+X8OnZSo
+	 93DpC7lE/TXtqJaJoNvA8asjcp/STZvJOmUBWvyyTDfLAgoYyQ5YLfHj45xdNHruiQbx8
+	 htE+KI1WZNwCTR2ueF+3tsPVt8KH1RSW0SHRF4zxGFEXEGH28J64DkwqO4cbVH2iK4yVm
+	 JYb02MjVaTOB98btHp1XwwDAWo6JZKCrIAeO7eAzpma60nX4GACeg3a7yoRU1lacuQA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5B2EE1F0093B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 228EB1F00A04;
 	Fri, 11 Dec 2026 05:01:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1796965290; bh=kd2iX3CyqIrm9IVHBwTfJ7kChtcVhWUnvHm9HIbWm1I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hQYmQEk7we2JJP4c6zcUoHv6yEj9vlRTWGj01mi36fvEzbUHGgY5O7mL8BdKe3CeJ
-	 ruI7/nxHUJ32ZY94eu5nCSEB4hbEUCe5DFnOEqpEHFXKRYMlzHeiNmO2HKXEFtcXIf
-	 WDVnP3nm4IvfDOI9xx8EZPks7ihRTlyAGNjIz/rw=
+	t=1796965289; bh=w2KvU5/ztCakEAI8QoVhjMQbcbrcQvwEv7xhRW1MO+4=;
+	h=From:Subject:Date:To:Cc;
+	b=DWtYfQUZr95BCB+4EMiujKeakgTAI28SylSEDMOousHthmYL7CnWFnsTMFkkPGePw
+	 FpJenwyY8sxcLAw/HCYCX2/+rS3Sa4yNzYyfybaFZbfWDJEL3tPPinohDul6fG9f4m
+	 EjDBsRBQSc3BMoo7WH+SFAqzymV4qXtE9o/zk2RE=
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D7BEC52509;
+	by lkml.kernel.org (Postfix) with ESMTP id 75FA952505;
 	Fri, 11 Dec 2026 05:01:28 +0000 (UTC)
 From: Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
-Date: Fri, 11 Dec 2026 13:01:27 +0800
-Subject: [PATCH RFC 2/2] HID: report characters from the Unicode usage page
+Subject: [PATCH RFC 0/2] Input: add native Unicode character input events
+Date: Fri, 11 Dec 2026 13:01:25 +0800
+Message-Id: <20261211-input-v1-0-f241b15db982@linux.dev>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -79,9 +81,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-input-v1-2-f241b15db982@linux.dev>
-References: <20261211-input-v1-0-f241b15db982@linux.dev>
-In-Reply-To: <20261211-input-v1-0-f241b15db982@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQpAQBgGX0Xf2dbuKsVVeQBXOVh+/A5Lu0jJu
+ 1scZ5rmgifH5JFHFxwd7HmxAVQcoZtaO5LgPjC01KnSSgm2674JIw3JLEmzgSRCuzoa+Pw+Naq
+ yQPNLv5uZuu094L4fRsND+m4AAAA=
+X-Change-ID: 20261211-input-b0be09369fe0
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
  Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
 Cc: Jonathan Corbet <corbet@lwn.net>, 
@@ -89,139 +92,68 @@ Cc: Jonathan Corbet <corbet@lwn.net>,
  Randy Dunlap <rdunlap@infradead.org>, Dexuan Cui <decui@microsoft.com>, 
  Harry Cutts <hcutts@chromium.org>, 
  Peter Hutterer <peter.hutterer@who-t.net>, linux-input@vger.kernel.org, 
- linux-doc@vger.kernel.org, zhanjun@uniontech.com, kernel@uniontech.com
+ linux-doc@vger.kernel.org, zhanjun@uniontech.com, kernel@uniontech.com, 
+ Qingyan Li <soragoto@soragoto.io>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796965287; l=4318;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796965287; l=2163;
  i=cryolitia.pukngae@linux.dev; s=20260401; h=from:subject:message-id;
- bh=LKY857sg2Eel5jTTFaCnZjzA6IeQAAPSj2j4pegAmig=;
- b=F8JucZimbMQ25INxY6GBZSUkeRFfF+JddHyS3vbjO+QM3OOCHXsu5u2xCIQrHgnUbrNBmGQ/Q
- r1BEyt6LhQFDSaDmGE/SziBz6DBBqibJVtZ9/Ne209QnKqDbAuPjQEm
+ bh=ZB+df5vzJXPPT/mYHT5v9Y+DscKxiTNUhdRV/GVroX0=;
+ b=27W5eUVfzpwdqcMK67T3dvDFEoK+GJJveZL+Dt/vI3ox4w+Dy/aqx4WOltUkTaBSaFRO8oB8q
+ ogD2q7z91aICOMpP4ehYHngG+P/kYbCwlOHF4oueJ0mFjix8tzvEP5p
 X-Developer-Key: i=cryolitia.pukngae@linux.dev; a=ed25519;
  pk=kF6wBkp7j9167keuk8Q9RvPgMRPuHlJztbLy0vbJ3K0=
 X-Endpoint-Received: by B4 Relay for cryolitia.pukngae@linux.dev/20260401
  with auth_id=712
 
-The HID Unicode usage page maps usage IDs to UCS-2 values. Report
-these values as MSC_UNICODE instead of translating them to keycodes.
+QMK has UC(0x03b1) for entering a Greek alpha [1]. Its Linux mode
+sends Ctrl+Shift+U, the hex digits and Space by default. The keyboard
+already knows which character to send, but this requires an input
+method that understands the sequence.
 
-Start with single-selector absolute input arrays in Keyboard or Keypad
-application collections. Interpret the report as a selector into the
-declared usage list, and report only new selections. Ignore reserved
-usage ID zero and releases, and require the logical range to fit the
-existing parsed usage table.
+HID already defines a Unicode usage page (0x10) [2]. I'd like to get
+these character values through evdev. Mapping them to keycodes runs
+into the layout problem that came up in the Hyper-V clipboard text
+discussion in 2014 [3].
 
-This avoids changes to the HID parser or assumptions about how to
-interpret a stream of Unicode reports. Variable fields and larger
-arrays can be considered separately.
+The first patch adds an input-only MSC_UNICODE event. Each event is a
+Unicode scalar value, and two events with the same value are two
+character submissions. The HID page is limited to UCS-2, but I don't
+think the input ABI should be.
+
+For HID, I've only hooked up single-selector absolute arrays in
+keyboard and keypad collections with ranges that fit the existing
+usage table. A new selection generates a character, holding or
+releasing it does not. This doesn't require any HID parser changes.
+
+Does reporting characters at the input layer make sense? If so,
+would EV_MSC be the right place for this?
+
+I used OpenAI Codex to help generate the code, documentation and
+changelogs for the proposed Unicode event and minimal HID mapping.
+
+[1] https://docs.qmk.fm/features/unicode
+[2] https://www.usb.org/sites/default/files/hut1_7.pdf (section 19)
+[3] https://lkml.indiana.edu/hypermail/linux/kernel/1408.1/04313.html
+    https://lkml.iu.edu/1408.2/00989.html
+
 ---
- drivers/hid/hid-debug.c |  1 +
- drivers/hid/hid-input.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++++
- include/linux/hid.h     |  1 +
- 3 files changed, 54 insertions(+)
+Cryolitia PukNgae (2):
+      Input: introduce MSC_UNICODE character events
+      HID: report characters from the Unicode usage page
 
-diff --git a/drivers/hid/hid-debug.c b/drivers/hid/hid-debug.c
-index f44e6e708404..a350ca3daa45 100644
---- a/drivers/hid/hid-debug.c
-+++ b/drivers/hid/hid-debug.c
-@@ -3542,6 +3542,7 @@ static const char *misc[MSC_MAX + 1] = {
- 	[MSC_SERIAL] = "Serial",	[MSC_PULSELED] = "Pulseled",
- 	[MSC_GESTURE] = "Gesture",	[MSC_RAW] = "RawData",
- 	[MSC_SCAN] = "Scan",		[MSC_TIMESTAMP] = "TimeStamp",
-+	[MSC_UNICODE] = "Unicode",
- };
- 
- static const char *leds[LED_MAX + 1] = {
-diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
-index a4d3536c7af2..237fe0813bd9 100644
---- a/drivers/hid/hid-input.c
-+++ b/drivers/hid/hid-input.c
-@@ -781,6 +781,44 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
- 	case HID_UP_UNDEFINED:
- 		goto ignore;
- 
-+	case HID_UP_UNICODE:
-+		if (field->application != HID_GD_KEYBOARD &&
-+		    field->application != HID_GD_KEYPAD)
-+			goto ignore;
-+
-+		/* Only single-selector absolute input arrays for now. */
-+		if (field->report_type != HID_INPUT_REPORT ||
-+		    field->report_count != 1 ||
-+		    field->flags & (HID_MAIN_ITEM_VARIABLE |
-+				    HID_MAIN_ITEM_RELATIVE |
-+				    HID_MAIN_ITEM_BUFFERED_BYTE))
-+			goto ignore;
-+
-+		/*
-+		 * The logical range must fit the parsed usage table. In
-+		 * particular, do not map a range truncated by the parser.
-+		 */
-+		if (field->logical_minimum < 0 ||
-+		    field->logical_maximum <= field->logical_minimum ||
-+		    field->logical_maximum - field->logical_minimum >=
-+		    field->maxusage ||
-+		    usage_index > field->logical_maximum - field->logical_minimum)
-+			goto ignore;
-+
-+		/* Usage ID zero is reserved, not a character on this page. */
-+		if (!(usage->hid & HID_USAGE))
-+			goto ignore;
-+
-+		/*
-+		 * Selector zero may select a nonzero usage. Start with an
-+		 * invalid selector in this case so the first report is seen.
-+		 */
-+		if (!usage_index && !field->logical_minimum)
-+			field->value[0] = -1;
-+
-+		map_msc(MSC_UNICODE);
-+		break;
-+
- 	case HID_UP_KEYBOARD:
- 		set_bit(EV_REP, input->evbit);
- 
-@@ -1438,6 +1476,12 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
- 
- 	set_bit(usage->type, input->evbit);
- 
-+	/* Unicode usages intentionally share one input event code. */
-+	if (usage->type == EV_MSC && usage->code == MSC_UNICODE) {
-+		set_bit(usage->code, bit);
-+		return;
-+	}
-+
- 	/*
- 	 * This part is *really* controversial:
- 	 * - HID aims at being generic so we should do our best to export
-@@ -1601,6 +1645,14 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct
- 
- 	input = field->hidinput->input;
- 
-+	if (usage->type == EV_MSC && usage->code == MSC_UNICODE) {
-+		/* hid-core reports new array selections as presses. */
-+		if (value == 1)
-+			input_event(input, EV_MSC, MSC_UNICODE,
-+				    usage->hid & HID_USAGE);
-+		return;
-+	}
-+
- 	if (usage->hat_min < usage->hat_max || usage->hat_dir) {
- 		int hat_dir = usage->hat_dir;
- 		if (!hat_dir)
-diff --git a/include/linux/hid.h b/include/linux/hid.h
-index 8d17b741638c..04202bd0980b 100644
---- a/include/linux/hid.h
-+++ b/include/linux/hid.h
-@@ -158,6 +158,7 @@ struct hid_item {
- #define HID_UP_DIGITIZER	0x000d0000
- #define HID_UP_HAPTIC		0x000e0000
- #define HID_UP_PID		0x000f0000
-+#define HID_UP_UNICODE		0x00100000
- #define HID_UP_BATTERY		0x00850000
- #define HID_UP_CAMERA		0x00900000
- #define HID_UP_HPVENDOR         0xff7f0000
+ Documentation/input/event-codes.rst    | 17 +++++++++++
+ drivers/hid/hid-debug.c                |  1 +
+ drivers/hid/hid-input.c                | 52 ++++++++++++++++++++++++++++++++++
+ drivers/input/input.c                  | 10 ++++++-
+ include/linux/hid.h                    |  1 +
+ include/uapi/linux/input-event-codes.h |  1 +
+ 6 files changed, 81 insertions(+), 1 deletion(-)
+---
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+change-id: 20261211-input-b0be09369fe0
 
--- 
-2.56.1
+Best regards,
+--  
+Cryolitia PukNgae <cryolitia.pukngae@linux.dev>
 
 

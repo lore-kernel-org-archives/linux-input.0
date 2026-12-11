@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007203;
-	b=4WI4fpxFzuldgPHd+kjKi9dKN1Gg5ULt5qKyp6kVyTWtjT7lFT8MX570PILxKvWUW++j
-	 enwjwLApXuWIe6DVPCQ61j7P0TBfRG0ETXDLw4N8CitoHC/ANkHu6zY7J98bjVPFcuvhl
-	 0eA4vUQdeqqrMyMX5gNKkm1lR/1nSCO0sZk7iXpJz84bn1Sznz2ilEKCW8AAmlAio+/pd
-	 PSxRHRYOJV+RXj4fqCHaJyzOPRZyD46mMowCNH23K+gelCHmwNb6U9ukqQE9N5yqV2/eq
-	 TZRTFv3Nll8XeMkVZGGZmDu89ULIdESeg0DXGcIuUAPJsphalx4OLnBEmY/lBFyX6Tg==
+	t=1797007240;
+	b=D+bHX96y7VMOlpQzD+gA0Pfs+GRAPajNtcN5bHL0/BXOnhX02VpIidKwCLxEccscW0/k
+	 qjDPPJtBNIazeogWui7Znc9y/4+VkCK4ZYD91ppY55tBjrVDnWY79Zs/u2Kopg9WL7ek/
+	 unLApQj3vMKh9LLzI3/BEvN2vFmGmcfdRxZbrFLjV53Sg75yPfFyaXZTq61DwSYfM0OBu
+	 eA/srLBBvoWZ4U+COkcjKhD0YuCvrNnC/66Hq1y1RTMmcMaZwqtQpU2/g+USWu3ZhVjaS
+	 DN5ka1kviur02BADMWgtLYAo92D1FcP7L0zl+Qge25cNbmKUGQRWxfmWs7H3+NoiaCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007240;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=B6CN/cE5KwKk2Z5sSMWbk6rwKSs7OyymYdj63wfIKNM=;
-	b=0JQr8hlnDlXNP06Lc3zcdzgJOqayl0C1uu/phNE3eoadgk7kp9jHMAdLUh66q1bvPRXa
-	 AVmQaKRy253y+964EXM2mrc3vgN94u/Lp0f6d+sn+2snTwVVzLpJf5FyiLdcjuytrnPP5
-	 mPhvDjOjY5T/bqRVAg9qtY3vAHGijAP8N/pMlVdvN5pAvBQ4o4k0gmdy3+MNJsBWCym9w
-	 ii2e5p1KLbsWLd2Ge1UQWZTki2RFGCgYrhd2RcfnjvNs7njZ1xERIxsiSL1O3xozrWxtC
-	 E0RtkFCnGUj4OgcgH5IjNU9w7RyBRluFil4jBxO19BkGzGphWiQoXYtAdLmt3QIqNMw==
+	bh=mUKuh/PqlfczYKxcnxMQ4RsKpsbkPxwBqynfGXdkjTs=;
+	b=3Q328/aMA4d2cBTwThv/+BbVziHZOnMdDJusrCzxyFDk7abH+DNHSeEU1PnJDKXeAYjN
+	 gZ/xq9ktu4PUih6TFthhbtWy5jkiwIxy5Xv9uxB/kgUKkiCr9TgKbL2HLv+W4eyZorJzn
+	 5c7XNxsYvbgvnvir8WefcWdBpjv5dhYckWGNXyKPB6o9kswihDzrjEkL1UtXn9Fa9WIPk
+	 pexrghrm8tehC2cV+YrfZv5cYlNcK11vBLO0hHCPT7B9bVeNaqHUU90EgmOgISeoLj/Hs
+	 41mjWskBtJjg+R3GZIMjxYrV0l6XQIyng0Mr3VrQZyWFYsB3wbLSSNkjiEgyd7IdDQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVCrVT4U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTldjc96;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B80606A331
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 16:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F98606A329;
+	Fri, 11 Dec 2026 16:40:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVCrVT4U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 140C91F01569;
-	Fri, 11 Dec 2026 16:40:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTldjc96
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DFB1F01563;
+	Fri, 11 Dec 2026 16:40:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007203;
-	bh=B6CN/cE5KwKk2Z5sSMWbk6rwKSs7OyymYdj63wfIKNM=;
+	s=k20260515; t=1797007240;
+	bh=mUKuh/PqlfczYKxcnxMQ4RsKpsbkPxwBqynfGXdkjTs=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=HVCrVT4UiclRAApw6f37yQ34+ZQ+l2DQD4Nm51o4zOgFQuS+KPgKVXFJ5BL/BqC/D
-	 KAU2t3MKr7IKLwsWdPGOzxIpNHMmbUovAfiDgFZ4l4N38K4WpDQ4/stDeCkGdbf2Hx
-	 E19ghvHlTg9tPOKDLnPPqVQqY0IjhQOlxs7cyAbNSs6DuxOzUh2mBaGlYbdsiQPjqF
-	 aM7NqCb+DKRk71bCi8fjN8XGKBgIwNCGqBA7BSc5ukk89hiA7y3fmXy3w7bXUj8zH6
-	 WdOlqm8QW5H1WIfkUfwxqgH2SwSNoGmvNSadjjdxBFcYLYH3vPnd8mf4umIdSNWn0u
-	 /Ci4EaE0igedQ==
-Date: Fri, 11 Dec 2026 17:40:01 +0100 (CET)
+	b=YTldjc96zqphk1+iHFE5eig4rfC3uvvXHagfOeZ0Nwgx4olR+LU00msIJLPscrGZW
+	 +O9c/Kwq0IEVBTDRy8swVy/uSUw20J78HhBeqKQGnXdQCZ34IMMh3I9aOE9R0g62/t
+	 DZN+e3Zt+Rs+iGoJCex8Lc8y9YOtiKUVTE5+WZt5yDkClfzY7IP5OKOGfPjhpnsSpw
+	 SBHpJH40yWXpiQWjToZqMT1nv3Heveowo3oCVWprOgVeHtgruCzVCvGx+yEAmJq2u9
+	 icSZUbmibcMGNwwC5fd/5ZhGqgNF1H1jbu+v7vmTdxsRLCwROf1NxbXAbX3mJOYHCe
+	 jDBzvx8Ey2fPA==
+Date: Fri, 11 Dec 2026 17:40:37 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: WhiteDoor6767 <gururajnaik166@gmail.com>
-cc: linux-input@vger.kernel.org, benjamin.tissoires@redhat.com, 
-    Basavaraj.Natikar@amd.com, Sandeep.singh@amd.com
-Subject: Re: [PATCH 1/4] HID: amd_sfh: Fix 32-bit DMA mask truncation on
- Renoir MP2
-In-Reply-To: <20261113213533.13139-1-gururajnaik166@gmail.com>
-Message-ID: <566r9577-4s1n-933o-9285-5r76s47s8s69@xreary.bet>
-References: <20261113213533.13139-1-gururajnaik166@gmail.com>
+To: Emfox Zhou <emfox@debian.org>
+cc: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
+    Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: intel-thc-hid: intel-thc: rewrite PRD tables on
+ reset
+In-Reply-To: <20261114231733.3916070-1-emfox@debian.org>
+Message-ID: <3rs6s25s-3s9o-13p3-q64p-n5877n06p712@xreary.bet>
+References: <20261114231733.3916070-1-emfox@debian.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,39 +61,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sat, 14 Nov 2026, WhiteDoor6767 wrote:
+On Sun, 15 Nov 2026, Emfox Zhou wrote:
 
-> From: Gururaj Naik <gururajnaik166@gmail.com>
+> RxDMA reset takes the DMA configuration down and puts it back, but leaves
+> the PRD entries as the controller wrote them. A frame that was queued and
+> not read keeps its shortened length, so the next frame runs past the end of
+> the table: the controller reports a buffer overrun, which is a transfer
+> error and leads back into the same reset, with the tables still untouched.
 > 
-> AMD Renoir MP2 Sensor Fusion Hub uses a 32-bit DMA engine. In upstream
-> kernels, calling dma_set_mask_and_coherent() with DMA_BIT_MASK(64)
-> resulted in allocations above 4GB (e.g. 0x110ff9000). The Renoir MP2
-> hardware silently truncated the upper 32 bits and performed DMA to
-> 0x10ff9000, corrupting active user/kernel memory and causing MCE
-> hardware memory corruption faults and bad swap offset panics.
+> Write the receive tables again while both engines are paused, before the
+> configuration starts them. The configuration is the wrong place for it: on
+> resume it runs with a frame that arrived before the suspend still queued.
 > 
-> Restricting the DMA mask to DMA_BIT_MASK(32) ensures all DMA allocations
-> remain in the 32-bit physical address space, restoring stability.
-> 
-> Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
-> ---
->  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-> index 1234567..89abcdef 100644
-> --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-> @@ -298,7 +298,7 @@ static int amd_mp2_pci_probe(struct pci_dev *pdev, const struct pci_device_id *
->  	pci_set_master(pdev);
->  
-> -	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
-> +	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
->  	if (rc) {
->  		dev_err(&pdev->dev, "failed to set DMA mask\n");
->  		return rc;
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
 
-Basavaraj, any word on this series, please?
+Even, could you please (n)ack this patch? Thanks,
 
 -- 
 Jiri Kosina

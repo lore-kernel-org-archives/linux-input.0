@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796958000;
-	b=ZRttKpANswycuuL0bO4C0LrSjY6HT05Qyh+atjlIB/2nGH85YaaneOrLljF5hUWJDId6
-	 AwewrJHjM/2vtnfKugEXrR/N8Ens3sd5QPgu3rrU3H4N3efPh3jdC8pNt7v7K0O2MBkfD
-	 CjK1iXchisqb94SQ7k+Tnu5oj4Y1k3Y4InKc5zHpDIbYLKPaBehnnXARhkMXy5XENFsPI
-	 5tpMIvGl1tR9cClGtlQFagBoqbRdgQrznq794AEYxwtSSwXcElS9MtHy8cZUsz7S7WkJG
-	 axNjO6KYYEfofyyDpXK20DJUbwUZG6wkVWItBUlwLEQTLL7Oq0Nnu8DHAWEz6CprXzQ==
+	b=GXEsF8Qs05kkThFofCO2MdDrFl0WnH/EeP4ZpZNeV3yILHOxhQDS3lvocCpd+unlMqLB
+	 xKJjfhspz9aLNBN8f8+yqRtT9ggpoPRhJMu0jlRwfBdHfIINWrf3T4UdlhZYO9+k9AY0U
+	 LHGhrE0ykX6GQUzKSUQ+Sh5Tr2rYMOcgG8KlH6vPJJeP8/NyIBkBVV69kE7qF1c5P74jY
+	 h4rZKJD5D2t90PywZjw5gbfeDSg3jHeDhK4izs82A4oZb84206/C6LMY+6rJAMYbTwpkZ
+	 EjAt6FI7WCdvitBl0+u70RW9TAo2U3Taox5Mr+hK0XIwUpsuCgvl19eJUuZnZMpELQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796958000;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lyNZ6AGZcOBK4+FvAn2h7m18sX5lv9A11pvoBAHnGS4=;
-	b=sdUd4bl4b66kEXHSvucB6Jx6SLXscrbkuOR8pImjqvFYtkGq5ypSbm1IaqH7S5JtCRYI
-	 AnLC4MxvMxhFqVqB3eF8FUT2YVXmEHAvJc/U9aDze/tQ/7XacUazWTtFmeasQWGdrxLby
-	 WmSrbgFc24sUGXBe309Dgm8uv9p0o7Zr6z0QTT3ZbaYwEd+MtsnizlutHBVXFtZ7cJ/NI
-	 oRxM1dmkGQjkDCQEnEfoWe6ydvbMFNTQsf7VkruxVkgbZsLfP+vjyGHRW8Wac3GZ0umVV
-	 w1xzOJNkl0dnKaZ/IOxBtN3JHDS22teS7IynsnC+5F83j3/f7lQd0fD15RNmuFeOXZw==
+	bh=uW/7pQPpA4ML2qRBJix7sr4r0Q6LLwFx9vR0XaGanpE=;
+	b=BJNEL9W/Sijm3tBEh0YQDd2sUVqS+hEE0pYkXK7W9fOqPBZjXdszSyfus3B2R15KBDxX
+	 2mUV27/jJof7mm5RvL9m/wx2Ncvh8v9AQj0N66KHUNOUnN0wNIU6TbgjceyRKbXmfjuF+
+	 BB+tgv+4ruO3Hya8Tg8nCKiSf+uG/+CxhAlBS2zB4avJZJh4ZOrlnykGHKPAn6l7uE6PP
+	 eFhnnRYA0v0ITNuO+oWcswN5jVYKNiz3r/nBU7qPBt5rU4poRXPUvezWt99TopcdKhxgd
+	 VOQeq344V88y9AgkePEnB81AW6KtT9xLpXS6SdR/oGrReOHVlcMmphIbqZWo0HJKAdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKzaaUO3;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LeM8xnGR;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5624C60A5BCE
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 03:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5624C60A5BCE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F7E60A383B
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 02:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6F7E60A383B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKzaaUO3
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5572e41ef7so5847866b.0
-        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 19:00:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LeM8xnGR
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6ba85ac95b7so62145a12.1
+        for <linux-input@vger.kernel.org>; Thu, 10 Dec 2026 18:59:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796957999; x=1797562799; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796957998; x=1797562798; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=lyNZ6AGZcOBK4+FvAn2h7m18sX5lv9A11pvoBAHnGS4=;
-        b=VKzaaUO3W3Sam2rGNGXWnBQNPWZjNnLQ9CvKyCLhTq9Gq0XW58g8tlIx5feQvAhtBg
-         Aa1aWrDHYaCkKrVdd1XninZnrV/NwTCFbtRxn2UDGgy0IO9YZHEsOIWQnMLtBoGBWMbX
-         iOHEu8ZgVtXVSYBoqdNAxM5MQRC8NXwLQZla69mhdpBaPR/n1p9G5B+7Egr5FjtAIKRg
-         TOcNLdtmRM8Ty7qHlnvo4pBEcLY9PuGi3/o+CC/dvLq93rnl0HZVBYRCWCKDCVJ6PsL+
-         WH/uz8j/UWdUNAm1CwTf9tg+/wAhh0N6y3cFgxGk/zAY5k6YRBh3MaFwDqkV/CawbKsH
-         xrkA==
+        bh=uW/7pQPpA4ML2qRBJix7sr4r0Q6LLwFx9vR0XaGanpE=;
+        b=LeM8xnGREvPQfObgya83gfhmX9+3R50GcxfLslN5iIcqfPL+gfdWdVJXTeyJmEgs/8
+         aX7bpdms+9bRm+zoPy0xzUo04TcaXR81K/nn8v4t49eLYZQr3y9CPpHmXZlLtYwD6mRj
+         9baazSxFI/+SC1xlYB/s7oEuA3xX2QNyCUbv6HdT8qJXELTsLgz5pGXUz6AMjKwL7wPD
+         RKyNNdeJX7yD+Guh/a3cShlvqfT8GBz2cSxE8qxD8dhC3dE6J+tcoWdU7NRmidSCDY+5
+         ydFWHDoWP3npGnzRyjAk40O9tzjuJGLOdVb+kBhH23he78SCBqtUXAquhzbzPBeCZNi1
+         vHgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796957999; x=1797562799;
+        d=1e100.net; s=20260707; t=1796957998; x=1797562798;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lyNZ6AGZcOBK4+FvAn2h7m18sX5lv9A11pvoBAHnGS4=;
-        b=V/YI8qpdHqKpdfUL2ZJixvjZ9rF3B9FZyWQd5Uhk19m270+A7/WXuBOcFySYVvopsH
-         w1WcNrb4b4HZKtao6SZhIKsD8nmEKMSSOEm15Wx6G10o87YE2g324K9wFul/VFHfz9yy
-         m7frgKn+OlHA52mTiVBceBJM3j5hD4ZzzeuyBPvnE0mRbM+4bk9hZdhh9iGNpoQHxkue
-         Wn8iGYXx315VFSQ0BQcfDGrk3pTGqM5gZnJoN54xuviTAN/sK8EXZBPTBBf0KCO3Apnn
-         eL0i6GS3OhSoPM2GxUXM4FqlGvVKS1UQQAgpx8b545II2vpqiM8zdw32RF3tiEJrQRQC
-         Gwrg==
-X-Forwarded-Encrypted: i=1; AL+hErHGawlWm8W86Deo1jf0a7IJUmyJfvgjZFQtz1TDYHS6U5mXtvIn1fNFzb03ptmoS+FtK0l3tXtUzA3Eaw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEv+U+vonc5L3lZTspo34Gtr4E5FWdsZAxRKzw6RJgBjO4qbe+i
-	YyTtvq0n9367mS0F/H+rwXMzAeDsT8gXivO1ho7oHhKwJrkebNXANh6D
-X-Gm-Gg: AZFdTZePLwQx60Bh+x7mfYCY2HeIu7zYhnpqgxa07XQjBeT8PmUE8FpiRvUm0NL8tKX
-	XJlkvhCfSRmfHd9XvSmA7PbRA+NWVBk5Q8hgfn6zQT9EVlorpdBgPDqJlGPlHLIjYxEOqo5y/O3
-	MB0xQheEm/HqKuTsAUytu9K/Et+62vHKFyQx501VTlMbq1WfzsQixzWGbJHWPvV9sPj1f6nLR42
-	tGHYlHWe0sgyNQ4jFC1jORwvNoYvnvMKol3svKZZzomvlkaVBqE2FXOmGYFFiSdy7yLdOGvdtEz
-	7fWpUvfpn4WNiwPSHmsR7EL7nC/qUY+m7vj9c6DCJsketT79eXRpz0b98cLBzoqyKQwXE0BSLE+
-	gaa1Q70DDd7A6tq5sdtl5QUMp3kY7ryZwP+em/wSWf+/6wgsX4g0hcOq/cCdpE4GQSd6vpjNajj
-	NoT5ip7o4qSW/LJcVE8/Daf4i/WGwyPmwKI9j+dWPHJ5AFmcEE8/b6Rlc2TmKhDVIBI7IJ2kSi4
-	KLUiq2gcXJ0Ci3RRQ/jT6WYxnhWMvQxneKNZP4napx0VNp/OqBBfV9OfgXRclzGpSepq//LQgSi
-	ZFOdMvkpTmCMjvmiQxoe6KIhCHDDKYzEJcBcjKrt9+esdrhuPqXJ1DzC0MA8D6bS28K4DxWuiEB
-	mzBClg0s=
-X-Received: by 2002:a17:906:b749:b0:c40:5ee3:8694 with SMTP id a640c23a62f3a-c55d2205a45mr49543066b.4.1796957998787;
-        Thu, 10 Dec 2026 18:59:58 -0800 (PST)
+        bh=uW/7pQPpA4ML2qRBJix7sr4r0Q6LLwFx9vR0XaGanpE=;
+        b=EHraRU6bIIgsCboAYR4fYQZ5hMdfrRAzKuNz0Yn/46rKSJmtujSwSKfCZuwrISuFbN
+         n1nKHCmew6fwjCQjWqaCVLPQdA6LCTyy8YrR87PH5iflGp+b8S4HIk2jn8y0dVYtSPa9
+         Y4mEvwQcCcIyhod5rr83WDPxMoaxSzh5++NmOfs/U8m9mpB+Axofz5wtj5+Jmt51id5p
+         LSEwAFGf+7pp+wVVplbrzEuojxGxlJWna/wjo4m5/hrsmA62weONXcDwaCGxurUcpf4J
+         QIOt46pxnBp7Z+cPt+MGHjVkRGsyppYM3IsRWsi099I4OcVdSKqYyTQB7nO5G0la1G1D
+         /z5g==
+X-Forwarded-Encrypted: i=1; AL+hErHHNXEzPzrGXnzKIhoQRvS34wnkPVMdBI6R1P/ioqnS48ISvtCjDsKf3GKA5TdE9h/hG9ExUQkbhXA0PA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEi46zsDP9/usCMoeGW3p8Kg//RcfhbHt2m0Iq50E23DuALKns8
+	aeDWdi2+bAKWUmjGG/gkEG/4K3gxe9nTCzpWgz5d9icgfkiktuD7Djxd
+X-Gm-Gg: AZFdTZfWMXLfP6oTcj0jWGkxps8l19xi13xWIB488jhqwmzLRwp4IUfaTYhXNL+/hI6
+	z0P9N/U0hQ+iIKYZyQCMUW4o6Wz+FY/RjBK/cnatWQE8ck4wMmthS6UlR4g2Cq9kO7fdkJOlXQi
+	O+HUeSIuddKSV0nugTvxc6aG+mLG5QNJgdARCqIIh6QkS3aiDYBJMh2mC5O8yWxKZmwyYfjAdLu
+	MAQWBrPod69wnSlwQUYUqSk2ql4npsgPhc6pxW4zOOWIzlqNtIp/zF0ZPq/qk+A65VC+Wjqrhmx
+	EyAsYJdUVvQrRg1Y3AeW2bjhCR0FgYvWf24qT3ap61L0rSXFRA3ekA20mqDCYniptiZNfUvH/gP
+	OIjk3MllDSNStuXTlLOrPkFzNrDTUAxoSOTv9FN2CXiDhXRBFdprUMmqRWVeGbgLRKtC68QfAay
+	h0y6JfhFCuw3ddLnEuXtMwpqvjYkyPcUEBWr62xbhEaHxhqA+dTXa2az+4eYjwPZ3BCdb36zt3V
+	hlidT1W+0+HSDwxxuopi1Noo5Jg/cP0oKgsKtfb2d8qWAgGTWBBrFsVXCNRfe4NgqpGmmBwUTE0
+	HT69JPE9V12bcVcWUk+6IJ7GcnutIe3rxkGX3+X0Ouio+jdVeuYHiXrDk4CnNDJwtkE6qbI1Y7P
+	M545YUbsLn3PpGwp1jMaITcdARpKw
+X-Received: by 2002:a17:907:fdc9:b0:c55:957b:a57 with SMTP id a640c23a62f3a-c55d10ad198mr77340266b.3.1796957997919;
+        Thu, 10 Dec 2026 18:59:57 -0800 (PST)
 Received: from laptok.lan (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.58
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d0aa4e47sm36767766b.49.2026.12.10.18.59.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:59:58 -0800 (PST)
+        Thu, 10 Dec 2026 18:59:57 -0800 (PST)
 From: =?UTF-8?q?Tomasz=20Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
 To: jikos@kernel.org
 Cc: oleg@makarenk.ooo,
@@ -91,9 +91,9 @@ Cc: oleg@makarenk.ooo,
 	info@w-valzelli.dev,
 	alessandroturnaturi@libero.it,
 	lemon.xah@gmail.com
-Subject: [PATCH 29/44] HID: pidff: Refactor set_ramp_report and set_gain_report
-Date: Fri, 11 Dec 2026 03:59:02 +0100
-Message-ID: <20261211025917.2662277-30-tomasz.pakula.oficjalny@gmail.com>
+Subject: [PATCH 28/44] HID: pidff: Refactor set_condition_report
+Date: Fri, 11 Dec 2026 03:59:01 +0100
+Message-ID: <20261211025917.2662277-29-tomasz.pakula.oficjalny@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
 References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
@@ -110,61 +110,105 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Use helpers to clean up the code. No functional changes.
-
-Small functions so I did them both in one go.
+Quirks helper nicely explains what previously was in the comments.
 
 Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 ---
- drivers/hid/usbhid/hid-pidff.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ drivers/hid/usbhid/hid-pidff.c | 63 ++++++++++++++--------------------
+ 1 file changed, 25 insertions(+), 38 deletions(-)
 
 diff --git a/drivers/hid/usbhid/hid-pidff.c b/drivers/hid/usbhid/hid-pidff.c
-index 84c1f7f53471..6c88a89863d6 100644
+index a508e26a601a..84c1f7f53471 100644
 --- a/drivers/hid/usbhid/hid-pidff.c
 +++ b/drivers/hid/usbhid/hid-pidff.c
-@@ -847,14 +847,13 @@ static bool pidff_needs_set_condition(struct ff_effect *effect,
- static void pidff_set_ramp_report(struct pidff_device *pidff,
- 				  struct ff_effect *effect)
+@@ -791,43 +791,30 @@ static bool pidff_needs_set_periodic(struct ff_effect *effect,
+ static void pidff_set_condition_report(struct pidff_device *pidff,
+ 				       struct ff_effect *effect)
  {
--	pidff->set_ramp[PID_EFFECT_BLOCK_INDEX].value[0] =
+-	int i, max_axis;
+-
+ 	/* Devices missing Parameter Block Offset can only have one axis */
+-	max_axis = pidff->quirks & HID_PIDFF_QUIRK_MISSING_PBO ? 1 : 2;
++	int max_axis = PIDFF_QUIRK(MISSING_PBO) ? 1 : 2;
++	struct pidff_usage *sc = pidff->set_condition;
+ 
+-	pidff->set_condition[PID_EFFECT_BLOCK_INDEX].value[0] =
 -		pidff->block_load[PID_EFFECT_BLOCK_INDEX].value[0];
--	pidff_set_signed(&pidff->set_ramp[PID_RAMP_START],
--			 effect->u.ramp.start_level);
--	pidff_set_signed(&pidff->set_ramp[PID_RAMP_END],
--			 effect->u.ramp.end_level);
--	hid_hw_request(pidff->hid, pidff->reports[PID_SET_RAMP],
--		       HID_REQ_SET_REPORT);
-+	struct pidff_usage *sr = pidff->set_ramp;
-+
-+	pidff_copy_effect_block_index(pidff, sr);
-+	pidff_set_signed(&sr[PID_RAMP_START], effect->u.ramp.start_level);
-+	pidff_set_signed(&sr[PID_RAMP_END], effect->u.ramp.end_level);
-+
-+	pidff_hw_set(pidff, PID_SET_RAMP, false);
++	pidff_copy_effect_block_index(pidff, sc);
+ 
+-	for (i = 0; i < max_axis; i++) {
+-		/* Omit Parameter Block Offset if missing */
+-		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_PBO))
+-			pidff->set_condition[PID_PARAM_BLOCK_OFFSET].value[0] = i;
++	for (int i = 0; i < max_axis; i++) {
++		struct ff_condition_effect *c = &effect->u.condition[i];
+ 
+-		pidff_set_signed(&pidff->set_condition[PID_CP_OFFSET],
+-				 effect->u.condition[i].center);
+-		pidff_set_signed(&pidff->set_condition[PID_POS_COEFFICIENT],
+-				 effect->u.condition[i].right_coeff);
+-		pidff_set_scaled(&pidff->set_condition[PID_POS_SATURATION],
+-			  effect->u.condition[i].right_saturation);
++		PIDFF_SET_IF_EXISTS(PBO, pidff_set_signed,
++				    &sc[PID_PARAM_BLOCK_OFFSET], i);
+ 
+-		/* Omit Negative Coefficient if missing */
+-		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_NEG_COEFFICIENT))
+-			pidff_set_signed(&pidff->set_condition[PID_NEG_COEFFICIENT],
+-					effect->u.condition[i].left_coeff);
++		pidff_set_signed(&sc[PID_CP_OFFSET], c->center);
++		pidff_set_signed(&sc[PID_POS_COEFFICIENT], c->right_coeff);
++		pidff_set_scaled(&sc[PID_POS_SATURATION], c->right_saturation);
+ 
+-		/* Omit Negative Saturation if missing */
+-		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_NEG_SATURATION))
+-			pidff_set(&pidff->set_condition[PID_NEG_SATURATION],
+-				  effect->u.condition[i].left_saturation);
++		PIDFF_SET_IF_EXISTS(NEG_COEFFICIENT, pidff_set_signed,
++				    &sc[PID_NEG_COEFFICIENT], c->left_coeff);
++		PIDFF_SET_IF_EXISTS(NEG_SATURATION, pidff_set_scaled,
++				    &sc[PID_NEG_SATURATION], c->left_saturation);
++		PIDFF_SET_IF_EXISTS(DEADBAND, pidff_set,
++				    &sc[PID_DEADBAND], c->deadband);
+ 
+-		/* Omit Deadband field if missing */
+-		if (!(pidff->quirks & HID_PIDFF_QUIRK_MISSING_DEADBAND))
+-			pidff_set_scaled(&pidff->set_condition[PID_DEADBAND],
+-				effect->u.condition[i].deadband);
+-
+-		hid_hw_request(pidff->hid, pidff->reports[PID_SET_CONDITION],
+-			       HID_REQ_SET_REPORT);
++		pidff_hw_set(pidff, PID_SET_CONDITION, false);
+ 	}
  }
  
- /*
-@@ -863,7 +862,7 @@ static void pidff_set_ramp_report(struct pidff_device *pidff,
- static bool pidff_needs_set_ramp(struct ff_effect *effect, struct ff_effect *old)
+@@ -837,21 +824,21 @@ static void pidff_set_condition_report(struct pidff_device *pidff,
+ static bool pidff_needs_set_condition(struct ff_effect *effect,
+ 				      struct ff_effect *old)
  {
- 	return effect->u.ramp.start_level != old->u.ramp.start_level ||
--	       effect->u.ramp.end_level != old->u.ramp.end_level;
-+	       effect->u.ramp.end_level   != old->u.ramp.end_level;
- }
+-	bool ret = false;
++	bool need = false;
  
- /*
-@@ -871,12 +870,11 @@ static bool pidff_needs_set_ramp(struct ff_effect *effect, struct ff_effect *old
-  */
- static void pidff_set_gain_report(struct pidff_device *pidff, u16 gain)
- {
--	if (!pidff->device_gain[PID_DEVICE_GAIN_FIELD].field)
-+	if (!pidff_check(&pidff->device_gain[PID_DEVICE_GAIN_FIELD]))
- 		return;
+ 	for (int i = 0; i < 2; i++) {
+ 		struct ff_condition_effect *cond = &effect->u.condition[i];
+ 		struct ff_condition_effect *old_cond = &old->u.condition[i];
  
- 	pidff_set_scaled(&pidff->device_gain[PID_DEVICE_GAIN_FIELD], gain);
--	hid_hw_request(pidff->hid, pidff->reports[PID_DEVICE_GAIN],
--		       HID_REQ_SET_REPORT);
-+	pidff_hw_set(pidff, PID_DEVICE_GAIN, false);
+-		ret |= cond->center != old_cond->center ||
+-		       cond->right_coeff != old_cond->right_coeff ||
+-		       cond->left_coeff != old_cond->left_coeff ||
+-		       cond->right_saturation != old_cond->right_saturation ||
+-		       cond->left_saturation != old_cond->left_saturation ||
+-		       cond->deadband != old_cond->deadband;
++		need |= cond->center != old_cond->center ||
++			cond->deadband != old_cond->deadband ||
++			cond->left_coeff != old_cond->left_coeff ||
++			cond->right_coeff != old_cond->right_coeff ||
++			cond->left_saturation != old_cond->left_saturation ||
++			cond->right_saturation != old_cond->right_saturation;
+ 	}
+ 
+-	return ret;
++	return need;
  }
  
  /*

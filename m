@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007102;
-	b=wCRUvwQ5i/suX4K4ioboMIf7AHNS/94aZUN4ec/HtOYfNGdVV9FdQfen4pO9VdQ7JJG5
-	 dEgecp+KmKh/RIaAyPXYd4AJ80Llqt8uYIBtrCgXPo0mhEhj1J21UGFyy2xerjX3XHd2d
-	 CVrFnhbLjjBjGBaZTN50jY1zFHtslLN1BqoKk91xdkh1sFYPFl7Zk/1Ztpnm0cZC5t+7o
-	 WN6O5ByWOwcuMJna7AFXluZJRkbHiaZeYSJ+TveNOWJf9Aq82ReW6fSNPM/tuqiZ3Gsjr
-	 g5F6K13XWwrYcJ93SMNBf2A0Hvbeb4lKgxFK8TLT5vrTEGbB8+DLLTzPol7JwhCe0QQ==
+	t=1797007147;
+	b=o/gSJPJ7eKOG8KsRgxQpV/n7u1f027ZOeU0AxNUCgZmuJ9YrcPKhN7OMJLqYV3xGP+ht
+	 5NNieeLR70hyg+zzmRpKHHzviAhPyvSIsUUMcUVN0k9lPUhc61AqEVBbpQBwolfvQJKM0
+	 NQMIrCg1cD8wPIdFg48OZ0xWCxkiEq3p66+uVxuheqlfXFM8NQsxXnSd1HNRz7/kZ1o1C
+	 5Z9aXnxDSsx1HPiyBmlVw87nrliIo51Ih9xUUwwBjgrhHtfwjg+w4kmrTTIxNv95ygqG+
+	 kQvK52g9o7FdWw2f66Aj8QSogn01U37vpzfNLhQdey4/QIlOZ8xqVoTbbeIObF1WXxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007147;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=rCHNF6BHPa9wj2c5BHP7ZN2AdYcgNs+mgCeuU+lc66Y=;
-	b=4u2/92h3vh5+KMu2kXul7UQH4CJqtmvRDlZujuPbWpQo0hrzmnA7KgwjhELNxZFEwWZd
-	 8loEoTbFtp0HV5epwq5v+p+vS32uGTFtMU9vM1ku8GOh9qEX9dMWvsclM2b643L8bTV3L
-	 QnzZmFKBcMedp6+c2avtxvvbFNPOyk+kNI045x5HcfgsiNTUnH2pP55WyOU40Fm36uy6j
-	 s0fEUUVrZE8jAWT6QIKwH+qcShpBc7hzfouULlmMaw+JX1lal3qCqQ6jrCOMAag0RTcxK
-	 7MDOoFNSBuV5WBI82ACXS07VDaA7HC1TrUDTENkG6N85IZMb7wr4+wE4tJ5VMfA1Bbw==
+	bh=d7MOS8UwqrsAVqVY5IZ7qgp6Tm8dS2I19RoVxsbzLJE=;
+	b=hVNJQg+2x6EMQZbWHwcI0RyjIGRtMq61nr+2KqxxQFVW5jF7UAX9or18XS6XnKRzh/kk
+	 R6/OPiBDgXyge4KFxlEa/EffkknXe/N5jgjni/W4X0TBw/2iNXXqKJAqbwdfvFwtppmuw
+	 zWh0W7X8Pmmi6xVThz0bVGc7Bq2144dZvmsFwSXKx8HfIpS/4trCj/GcedXMGkTOjhiPd
+	 /pdrQ0LmhHFUXXpnNnlzRhHfUL/KS5puO7GkkK3wPwA1GR3xTC6t12ksV4Ved9yu8YVR5
+	 nrNoVJbnswsPPKQ8kc+e5DAZtgWN96wXeZO9Eko9kIHVyS79XOopSFjTyibt8q6XNEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="buc/k71q";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjquMLvc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AB0606A684;
-	Fri, 11 Dec 2026 16:38:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FA8606A325;
+	Fri, 11 Dec 2026 16:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buc/k71q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C7811F01569;
-	Fri, 11 Dec 2026 16:38:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjquMLvc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AF41F0156E;
+	Fri, 11 Dec 2026 16:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007102;
-	bh=rCHNF6BHPa9wj2c5BHP7ZN2AdYcgNs+mgCeuU+lc66Y=;
+	s=k20260515; t=1797007147;
+	bh=d7MOS8UwqrsAVqVY5IZ7qgp6Tm8dS2I19RoVxsbzLJE=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=buc/k71qQXvZFiNZZ4vCveVO7K7e4nSO9B8f2ZSoHzmuL/48Xb0tuznUbqd9Cn0i0
-	 VyjiE+h6EN7jsfMm6CebPWnlrqUGA9eAKW+09zMCHd7j4W5sasCdkaJWVMVnrU6lHr
-	 FKcHRnHUSw+wW+MBG425gc4aHF2WB3wo850WN+w5mclbxTSxO0Uyi+YDJ7knawYlVl
-	 fGbpD0jEnPWwA2v2tZfpi5hrt7vx9UsdVsXVv3GRW5IWRzB4PaC7POzHN7bU5O8JRe
-	 4H+pP7whhwiwuqB4irb5QZINQbEEoivs+CQuBVN9uh/jsV6hAGd4XabBT+iOkZPyBd
-	 jK4n8U6WpUcSQ==
-Date: Fri, 11 Dec 2026 17:38:19 +0100 (CET)
+	b=GjquMLvcl59dUg63slLLNpUMFez5odaRgTWkKieVUIzk0+aFm0oVOkfSB+NArB10V
+	 7PyrJLH4Frw4D16AJQEpFhUMvxkc6tcsAX5YBMLf9+4Wm/t7PnlvGQ1dbRP7f55TIR
+	 Nn21W7TlrNJ1PRrxSEbM1bYjWdCjlIOtrNSQWduDUAySybcapCMvppNG3WTVYxOMeU
+	 ao0A3eQq+UcsHRXpLIrEHIt7RV/TFkEgE2tKXTNP/T1TiTRY11M5i8merGb5yOjehR
+	 nuS5Jrw+gVbQjzHf9PLo9oY1DROMT0KH6f/hjKc/CWtWAZ9GxYgqXb2YSFZusYjy4C
+	 ao9WM9Iu6dXGg==
+Date: Fri, 11 Dec 2026 17:39:04 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
 To: Haowen Tu <tuhaowen@uniontech.com>
 cc: gupt21@gmail.com, bentiss@kernel.org, linux-i2c@vger.kernel.org, 
     linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: mcp2221: Lock GPIO request preparation
-In-Reply-To: <A2AB87D20090642D+20261113015643.1435503-1-tuhaowen@uniontech.com>
-Message-ID: <028oo6s5-nnpn-7qsn-0os2-q6376p7qsr35@xreary.bet>
-References: <A2AB87D20090642D+20261113015643.1435503-1-tuhaowen@uniontech.com>
+Subject: Re: [PATCH] HID: mcp2221: Use the direction field for high GPIO
+ outputs
+In-Reply-To: <0122335B0140275C+20261113065723.1514843-1-tuhaowen@uniontech.com>
+Message-ID: <12771608-21r0-851p-rp77-s223r46s2119@xreary.bet>
+References: <0122335B0140275C+20261113065723.1514843-1-tuhaowen@uniontech.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,18 +62,20 @@ Content-Type: text/plain; charset=US-ASCII
 
 On Fri, 13 Nov 2026, Haowen Tu wrote:
 
-> GPIO requests share txbuf and gp_idx with other GPIO operations and with
-> I2C/SMBus transfers. However, several GPIO paths modify these fields
-> before acquiring mcp->lock. A GPIO callback waiting for an ongoing
-> transfer can therefore overwrite its command buffer or change the index
-> used to interpret the response, despite the transfer holding the mutex.
+> The GPIO_GET response handler stores the pin value in mcp->status and the
+> pin direction in mcp->gpio_dir. Consequently,
+> mcp_send_data_req_status() returns either zero or one on a successful
+> GPIO_GET request.
 > 
-> Acquire the mutex before preparing GPIO get, set, direction and SRAM
-> requests, and hold it through the response wait. Also snapshot the GPIO
-> direction before releasing the mutex so another request cannot replace
-> the result before it is returned to the caller.
+> mcp_gpio_get_direction() treats any nonzero return as an error and returns
+> it directly. For a high output this returns one, which means
+> GPIO_LINE_DIRECTION_IN, instead of checking the output direction reported
+> by the device.
 > 
-> Fixes: 328de1c519c5 ("HID: mcp2221: add GPIO functionality support")
+> Only return early for negative errors so both pin levels use gpio_dir to
+> determine the direction.
+> 
+> Fixes: ca6961d8a851 ("HID: mcp2221: fix get and get_direction for gpio")
 > Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
 
 Applied, thanks.

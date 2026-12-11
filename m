@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.70.206.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796952959;
-	b=31jmLMRW3CTM+FpGBG6NSGNPQhDmT6W8r4zKudLHZ3/FgvEaxSeqJSXofx5xaR2qOg9F
-	 tBquj5Z1AFStUZ04uwmemSboP9pFTGSiJl/QtsxqgSmERWppOuVLheEtSWLSA/hJlQ3Xq
-	 mwKBKvSiLvR2m6wHG741nTUEd1jLyFU8TX0BoY75mBfJ8xlQvSAKQcSFAgCvGU7BWGJo6
-	 vgEGLl3HY23onFUOtjzlVgHNs7sVNFMF85FBa7O3rYaon2VExanny2bEMI0Gpy+nUaXOO
-	 Xj4cTZJ0CZwlUDHMpvKQfDeWrmgJSKeOsJSiPz2B74GpWnvjNxS9bFVVxYn4Gc4Nbvg==
+	t=1796953740;
+	b=P/8fXqmqZ4NaAi+rArh8IZMRyFd08InEAb/OmMvRl6pRwc56h4F22wYUnLR44JwGRTFi
+	 tRcAAOhUqxstWGfMERaFOGbgwV76THi7bojIMj2CxQKTDqUxEWVq+pxKdVbaeXWk9gAaI
+	 mOqTJNRjPlzdJ9RpWg+ezJCWfjbO62UHsfNJpQsdLj4Z1L2ZFbr3CGC9N5C1n1K4dOngl
+	 NxPGBEw1Z8LzH2bpigpsKLFiWzZ6zVEEGcOBnTqkUJPEuBM8Qyy1aoLj9hV437KMfugi3
+	 JlclX/44bOAH7kwZDMt7+HGSTT4ny07Chknq1vdGZq7W3QBuKjkeoIEyhXlXUYC5nhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796952959;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=w8EYUsQN2G5a6Z1TU8738GKGgQ/CJKw+9gCuxjsXLIU=;
-	b=NIunewj8h0IQtmMz7rG5mpwMs4FNc80vqtHZE8bBkf+TyM/y2ScuVqWsbADsX5Ee5rCJ
-	 ZUNgsQ4A7Q9dtCzkO24Lila6rNuxWphyytkYcDWMasfW4SF7qQrSQNl2sKVaA0vT+XT3B
-	 w7C7NtemCmpEcTw5D4hKLgNxG0FtpI5SaeXJi5Lh3F9S5v/OTOpoFQcAyLtV3C2/Y31Z9
-	 OlU/zGbGXCufmYG4Jqf5kMBoLfUEAOsVnk3vPVnH/P1umRmZ2qFBK5LocYeywt5XRZ61J
-	 MA98PnCL6/ZkMapY1BpOBXgPF5MZx2j9cqEojKv2VtoJrj36m+ubYcV4s22bGHfy5ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953740;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=W/cz2lLhD/6bK6cCpELc+xdUW1MctxCHYu6ONKFb8qE=;
+	b=t9VeV5sPkBuTeMG9gpkj5dF5730613XMKpmtkkSLmulUvYR1gpL5Ro9Uc3DX2XhlQ2ZD
+	 EmSpfS/128928Yq/wOakFDEo/gE7E41E363aHP3wH+I/ATbyIZC7aLaU6iAUFQHqK+miM
+	 L3up0NulbscvodusuGMe5zdoHRyc5Vsj7VAFG1n+AaIy7kOV31B3PJ+b51Ccb9ss6dv0f
+	 SuGkvqxW9cUdK+kVQ24nh+QOvqvzjWlsiGATnvmh9kMIhdJIZFu0cUqIvBWodOvI+mGyK
+	 eX2wDsL7iPLkbgE9z6KaY4LGfmf7zMAHb9HwsjhhVGGJWc28uhdX6lr8huqyuLorFMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=honor.com;
-	spf=pass smtp.mailfrom=honor.com;
-	dkim=pass header.d=honor.com header.i=@honor.com header.a=rsa-sha256 header.s=dkim header.b=knVvorSh;
-	arc=none smtp.remote-ip=81.70.206.69
-Received: from mta20.hihonor.com (mta20.hihonor.com [81.70.206.69])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igpyWZY8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D92606A325;
-	Fri, 11 Dec 2026 01:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8D92606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=honor.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=honor.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB3AB606A31A
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 01:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=honor.com header.i=@honor.com header.a=rsa-sha256 header.s=dkim header.b=knVvorSh
-dkim-signature: v=1; a=rsa-sha256; d=honor.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=To:From;
-	bh=w8EYUsQN2G5a6Z1TU8738GKGgQ/CJKw+9gCuxjsXLIU=;
-	b=knVvorShWOVRqQbNS3KOP+IOd9e1LwLQeCxQGnHI69v2Pe9a0b6BMjkYNPJnBCRJV3CrJphsA
-	L55hzJ0vSFzoFDg+GMbwsvhh00ZTRuuHF+6BfA+3B6ASG8uMLbDcTjDy3L1sd6tKG8P5OmY8qwr
-	jsIvSXO+/TEde4j8j+4lRY8=
-Received: from TW001.hihonor.com (unknown [10.77.229.151])
-	by mta20.hihonor.com (SkyGuard) with ESMTPS id 4jlsbT0hvGzYmGYX;
-	Fri, 11 Dec 2026 09:35:49 +0800 (CST)
-Received: from TA007.hihonor.com (10.77.205.64) by TW001.hihonor.com
- (10.77.229.151) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 11 Dec
- 2026 09:35:48 +0800
-Received: from DESKTOP-DVNRNT3.hihonor.com (10.163.20.60) by TA007.hihonor.com
- (10.77.205.64) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 11 Dec
- 2026 09:35:41 +0800
-From: Yupeng Jian <jianyupeng@honor.com>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
-	David Rheinsberg <david@readahead.eu>
-CC: =?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>, Bastien Nocera
-	<hadess@hadess.net>, <linux-input@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Yupeng Jian <jianyupeng@honor.com>,
-	<lihaitao10@honor.com>
-Subject: [PATCH 0/2] HID: make HID++/uhid probe wait suspend-aware
-Date: Fri, 11 Dec 2026 09:35:00 +0800
-Message-ID: <20261211013503.6008-1-jianyupeng@honor.com>
-X-Mailer: git-send-email 2.44.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igpyWZY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AA631F00A04;
+	Fri, 11 Dec 2026 01:49:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796953740;
+	bh=W/cz2lLhD/6bK6cCpELc+xdUW1MctxCHYu6ONKFb8qE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=igpyWZY8tBJdgjkMBlSMHqE79h6S20AnPXC0QxBgQZzfANxGwo6OwWRrwuhGs4jYY
+	 hegLl0HjYuv42oy2hFNHqCOZ10ZDLcdVvv3f0Qsx6/ZdGPfipMQWCLK5/AblHQVQmT
+	 lmQr0HoWjHVfJamglk/4stT8Ap5SXbNroZlVQxVjayuVxbZMCSOdOQn1SY8s4yeda4
+	 IsJ4/GEdegyT0TfXlt/v6oo9ts9y6AyKPk0ThUaRVpJP8rc3/XJybT9fm9Z3omGJ57
+	 O0VgS95btcKWEUqHg/Vb5z8Uhaug18h54+RiETXibcWHnNydEd5wcT9rZqR3K3zvED
+	 8dFebqiIjcb+w==
+Message-ID: <sashiko-outbox-262318@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] HID: uhid: make report-queue wait suspend-aware
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yupeng Jian" <jianyupeng@honor.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261211013503.6008-3-jianyupeng@honor.com>
+References: <20261211013503.6008-1-jianyupeng@honor.com>
+ <20261211013503.6008-3-jianyupeng@honor.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -72,55 +60,125 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TW004-1.hihonor.com (10.77.232.85) To TA007.hihonor.com
- (10.77.205.64)
+Date: Fri, 11 Dec 2026 01:48:59 +0000
 
-When a Logitech Bluetooth HID device (BLE HOGP) reconnects, the
-hid-logitech-hidpp .probe runs a sequence of synchronous HID++ queries
-(protocol version, device name, battery, ...). Each query waits up to
-5 seconds for a reply. If the system suspends within the short window
-after the reconnect, the userspace that answers these queries (the
-Bluetooth stack, via /dev/uhid) is already frozen and can never reply,
-so the probe blocks and suspend cannot complete: dpm_prepare() ->
-wait_for_device_probe() is stalled, and systems with a suspend-timeout
-enforcement can reboot.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] HID: uhid: __uhid_report_queue_and_wait() misses hibernation
+- [Medium] HID: uhid: __uhid_report_queue_and_wait() queues stale events
+  in suspend
+- [Medium] HID: uhid: suspend -EIO bypasses hidpp init_interrupted and
+  triggers retries
+- [Low] HID: uhid: 10 Hz polling in __uhid_report_queue_and_wait() adds
+  timer wakeups
+- [Low] HID: uhid: deadline - jiffies underflow in
+  __uhid_report_queue_and_wait()
+--
 
-There are two layers of blocking, depending on the device:
+commit 081ee566117e6bdb609dbd7777f2dafa8c019e41
+Author: Yupeng Jian <jianyupeng@honor.com>
 
-- hid-logitech-hidpp devices with HIDPP_QUIRK_FORCE_OUTPUT_REPORTS block
-  in hidpp->wait inside __do_hidpp_send_message_sync().
-- Other Bluetooth HID devices (no FORCE_OUTPUT_REPORTS quirk, e.g. the
-  Logitech M720) take the raw-request path; their blocking point is one
-  layer deeper, in uhid __uhid_report_queue_and_wait().
+HID: uhid: make report-queue wait suspend-aware
 
-Patch 1 makes the hidpp wait suspend-aware (wait in short slices and
-bail out as soon as a suspend is in progress, rescheduling the
-initialization after resume). Patch 2 does the same for the uhid report
-queue so the raw-request path is covered as well. Both keep the existing
-5s timeout for normal operation and only react quickly during suspend;
-the cost is that queries issued during suspend fail fast, and device
-initialization is deferred to the next connect event or to resume.
+This commit replaces the single 5-second wait in
+__uhid_report_queue_and_wait() with a loop that waits in 100 ms slices
+and aborts early when pm_suspend_in_progress() is true.
 
-Validation was done on a device that reproduced the stall reliably:
-before the fix it hit the suspend-timeout 2/2 times under a fixed
-reconnect-then-freeze test, and after the fix 5 consecutive runs showed
-no stall. Failed queries are degraded fast and initialization is
-completed afterwards, so no functionality is lost.
+> diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
+> index 37b60c3aaf66a..1f5ff220994d8 100644
+> --- a/drivers/hid/uhid.c
+> +++ b/drivers/hid/uhid.c
 
-Yupeng Jian
+[ ... ]
 
-Yupeng Jian (2):
-  HID: logitech-hidpp: avoid blocking suspend on HID++ probe queries
-  HID: uhid: make report-queue wait suspend-aware
+> @@ -193,9 +195,19 @@ static int __uhid_report_queue_and_wait(struct uhid_=
+device *uhid,
+>  	uhid_queue(uhid, ev);
+>  	spin_unlock_irqrestore(&uhid->qlock, flags);
 
- drivers/hid/hid-logitech-hidpp.c | 54 ++++++++++++++++++++++++++++++--
- drivers/hid/uhid.c               | 16 ++++++++--
- 2 files changed, 66 insertions(+), 4 deletions(-)
+[Severity: Medium]
+Should this check for suspend before queueing ev and entering the wait loop?
 
+By the time pm_suspend_in_progress() becomes true, suspend_freeze_processes=
+()
+has already frozen userspace, so the peer cannot read uhid->outq or reply.
 
-base-commit: a83d4fffab6637a48137b9d988f39ec7e12336cd
--- 
-2.44.0.windows.1
+Multi-report callers such as mt_set_modes() still enqueue an event into the
+32-entry uhid->outq ring and sleep 100 ms per report, adding suspend latency
+and leaving aborted commands to run after resume.
 
+Checking for suspend before uhid_queue() and calling kfree(ev) would fail
+immediately without polluting uhid->outq.
+
+> -	ret =3D wait_event_interruptible_timeout(uhid->report_wait,
+> +	deadline =3D jiffies + 5 * HZ;
+> +	do {
+> +		unsigned long left =3D deadline - jiffies;
+> +
+> +		ret =3D wait_event_interruptible_timeout(uhid->report_wait,
+>  				!uhid->report_running || !READ_ONCE(uhid->running),
+> -				5 * HZ);
+> +				min_t(unsigned long, left, HZ / 10));
+
+[Severity: Low]
+Can deadline - jiffies underflow here?
+
+jiffies is read once in the trailing time_before() check and again when
+computing left.  If jiffies advances past deadline between those reads, left
+wraps to a large unsigned long and min_t(unsigned long, left, HZ / 10) slee=
+ps
+for an extra 100 ms past the 5-second timeout.
+
+Sampling now =3D jiffies once per iteration and breaking on
+time_after_eq(now, deadline), as hidpp_wait_for_answer() does in commit
+"HID: logitech-hidpp: avoid blocking suspend on HID++ probe queries", avoids
+the underflow.
+
+[Severity: Low]
+Does polling at HZ / 10 add unnecessary timer wakeups outside suspend?
+
+During normal operation, a slow or timing-out report now triggers up to 50
+wakeups at 100 ms intervals instead of one 5-second wait, even when
+CONFIG_SUSPEND is disabled.  A PM notifier waking uhid->report_wait on sleep
+entry would avoid periodic wakeups outside suspend.
+
+> +		if (ret)
+> +			break;
+> +		if (pm_suspend_in_progress())
+> +			break;
+> +	} while (time_before(jiffies, deadline));
+
+[Severity: Medium]
+Does pm_suspend_in_progress() miss hibernation?
+
+pm_suspend_in_progress() only checks pm_suspend_target_state, which stays
+PM_SUSPEND_ON during hibernation.  In hibernate(), freeze_processes() freez=
+es
+userspace before hibernation_snapshot() -> dpm_prepare(PMSG_FREEZE) ->
+wait_for_device_probe(), so hibernation still stalls for 5s per report.
+
+Registering a PM notifier for suspend and hibernation prepare/post events to
+set a flag and wake uhid->report_wait would cover both sleep paths without
+polling.
+
+>  	if (!ret || !READ_ONCE(uhid->running) || uhid->report_running)
+>  		ret =3D -EIO;
+
+[Severity: Medium]
+Does returning -EIO on suspend break the post-resume re-initialization added
+for Logitech HID++ devices in commit "HID: logitech-hidpp: avoid blocking
+suspend on HID++ probe queries"?
+
+For HID++ devices without HIDPP_QUIRK_FORCE_OUTPUT_REPORTS (including BLE
+devices), __hidpp_send_report() calls hid_hw_raw_request() and maps -EIO to
+-1.  __do_hidpp_send_message_sync() then zeroes response and jumps to out,
+skipping hidpp_wait_for_answer() where hidpp->init_interrupted is set.
+
+Because response->report_id is zero, hidpp_send_message_sync() retries three
+times during suspend, and after resume hidpp_pm_notifier() sees
+hidpp->init_interrupted as false and never reschedules hidpp->work, leaving
+the device uninitialized.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211013503.6008=
+-1-jianyupeng@honor.com?part=3D2

@@ -1,77 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003042;
-	b=DXj8wNWRgRHaxEjXAqliaXHFsdShhBVeCysH9zH69WveBvT8vHOxtAhzI+zoidGC0ydi
-	 16BgD+DCm3K3nO+ZAda2AdLR/9kp8HtBrM72/iLEwDMDRzGHS0BNqR5ZMFKuvvruqdrI1
-	 Xh7TSgy1+beP053zIJSDgKzJC4nBWNu45w+mjhYRVa7MS7H40wNBf++gqpJpn8njwM2OB
-	 cpp0u3nsp6YhI5RB2Caz2J60mjS2M8J3rD+Qf8IC4fe+OLrRURr27npiLDZNVqVG5UcnO
-	 XRxorSNPDJZ13V1Q45C2BhWUFWww0q2Be0TaHDv4IkKs22S+EsGdG6dySHqydWK+iKQ==
+	t=1797003113;
+	b=zCoJ0/4C711JhQIWSdKttqVYKjpi6nO4oNpSY+is1pni2tUcJT9NW0WM4poPWc2jsYiG
+	 VYANLPgefiTghI6gI4K4YIaYjuvDkfhkfOnqPeMyn4zkXyi99uPDbjs4vTH0nFZ5H0K55
+	 gHFpe2dXc2JgZLWyErjqcfH+h8oag1Y9PILcZlDjDqpw5/ASI3M6vNCvlSIPhSgBjt0X0
+	 Zc5+vTcot/gz9KDjyIL1RPdgNZncGRYbHC7slP+ZAXN0j3BcqMFLHToY/sQHEnxItqj/W
+	 C2Qp09fSMs7KoC5Xr3oXfNRzVoIu9PClPd0kj093AGeJcLbCQzsaGtAeEslIRQM3KAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003113;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RVfg49Kj9kFU6ECPq5AzuHIi9TFnZdcq2zB1lxBbDL0=;
-	b=QYqiuZeBtFor1hnh6O8X2AQLuneCbIUaDx9Rh8ZXzbJFDZw3RT2JbXjOsWMNgK/P0KBs
-	 /uVawm0Vk4CMA2Wcbh7jXkvPLavYNMezhDzBrJRM6zlbccn+4Uc/d/NKYFc5PSwZ1xjwU
-	 5aswhEyzFZt/Lkj8HBlasFnOaZJlT/GVB61337jwpxahzXOOGX2S5Tr6xIHWHa87HLXv6
-	 B96sKtWZ+aThw50pF1n/Fr5cstQfMWot3MYaK8msQmA3Rs6Fp6hRCshEceTSiIQXtuEGz
-	 gxVKJQjHTXdc+OmI3s4vA4mnuyJBC6wv65vr8y0TFnGqJqnGjc6dTJFdMOsUMYSw6Bg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mfH/Kmb/Y0n6HRhs/Auinun6IRlh5wDqagUZvLxd6M0=;
+	b=Oev18wtE+dKfqm9QeFO56H01qSbS9fSA6+NqJrKFkY8fr+6SjVrWSfu8LkZYzxRXa9VK
+	 nOktIplHvkGmdzr/AMtrXp3Icexa4sa7dBiTPoxyGzUPb4UirbEeUgsQFWH91h+D9Nov7
+	 daM4S62GbgO+OjGwSf7ygNYoU3xVwJSj/G8aJ/Feq3TW979Bzfy4HU7OZh/0y2uH6jJO+
+	 yPDSmAMAw6yas6xj9defGU4xn8IythEqMA3jHQEPQghfWw5ZreraPn4fcGsE4pHdSxO7I
+	 uOQvenZ1W3bZydoj+rxsOvpSYAyiay/1rGj8h3EsaFdp2Mz8vryYfpRexfZjArpYXSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G0kO8/6o";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPlZwIxX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B84B606A31A;
-	Fri, 11 Dec 2026 15:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBE2606A325;
+	Fri, 11 Dec 2026 15:31:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0kO8/6o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E996C1F01564;
-	Fri, 11 Dec 2026 15:30:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPlZwIxX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117271F01564;
+	Fri, 11 Dec 2026 15:31:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797003042;
-	bh=RVfg49Kj9kFU6ECPq5AzuHIi9TFnZdcq2zB1lxBbDL0=;
-	h=From:To:Cc:Subject:Date;
-	b=G0kO8/6oD1KFj6YOFJqr3yozJ0MYCiZiOdARW8QDTtnkehdNTrGYM6FWBj99UsEDH
-	 pGT8yjmcCeUXoAJnij4Z2HsQD373ietvethiMvkmBRT9gasFnoQ7X/WqMQ8f3PnQqt
-	 j+q1oU5CV6RczifM4Y7h3aZExh4sGsvONpOzXTQDNnQYhqTAsRfy9MRyHc0QakLl2d
-	 02JEFSMpAUS8m0vDN80fPIyiiaThyzBLAchqCXYQ8XVB+z+m1L65EyHDFy2C1wNkyl
-	 EEDkxrVN3ragEkZxYTuZ9lBvCFjD+IkzCq273G1PsCBfM3zh8n4zxnODJbKn8Fej9e
-	 SVMM1jfg+3Euw==
+	s=k20260515; t=1797003112;
+	bh=mfH/Kmb/Y0n6HRhs/Auinun6IRlh5wDqagUZvLxd6M0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BPlZwIxXI22qdK/zgDojG8EzW3szs9Rvz79F67u/42qVPQPFk3+RQUAdSUVR4BVzB
+	 KleXnkbFmp4mzpSUqG/59S7G+ODm/bAjJAJ0wLwAXmMJa2FPgS6Eun8JkesJaMpWuM
+	 ATdABMLsAKZHS0zvuEa43ohd2cf91YrFCgRk0k1uc5VvaUhKp4CzxYNAk2t/L9nk+d
+	 EhDYh9lHAVngzmSEvLbHoteobPJAfXDyakWsi8T87LpDjB56OKHsl5FTHwtFx1Qbmy
+	 iW3bHrU/zEGtvOhYJZbv/lx2xKJtJ0ph7VJvx7RBqddpW2A2Y+6u5lvmV4C8bDRxsR
+	 eWzs4pBuy1w6w==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Adrian Fluturel <fluturel.adrian@gmail.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Anshul Dalal <anshulusr@gmail.com>,
-	Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	Archana Patni <archana.patni@intel.com>,
-	Carlos Song <carlos.song@nxp.com>,
-	Cosmin Tanislav <cosmin.tanislav@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Frank Li <Frank.Li@nxp.com>,
+To: lee@kernel.org,
 	Jiri Kosina <jikos@kernel.org>,
 	Jonathan Cameron <jic23@kernel.org>,
-	Jyoti Bhayana <jbhayana@google.com>,
-	Kent Gustavsson <kent@minoris.se>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux@analog.com,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Marcus Folkesson <marcus.folkesson@gmail.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Nikhil Gautam <nikhilgtr@gmail.com>,
-	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
 	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Yasin Lee <yasin.lee.x@gmail.com>
-Subject: [PATCH 00/12] iio: Fix firmware, DMA, and HID sensor bounds issues (batch 2)
-Date: Fri, 11 Dec 2026 15:29:14 +0000
-Message-ID: <20261211153035.4095032-1-lee@kernel.org>
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 09/12] iio: orientation: hid-sensor-rotation: Validate raw_len before reading samples
+Date: Fri, 11 Dec 2026 15:29:23 +0000
+Message-ID: <20261211153035.4095032-10-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211153035.4095032-1-lee@kernel.org>
+References: <20261211153035.4095032-1-lee@kernel.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -81,75 +66,55 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+dev_rot_capture_sample() copies sizeof(rot_state->scan.sampled_vals)
+bytes (16 bytes) whenever raw_len / 4 != sizeof(s16) and reads an s64
+timestamp without checking raw_len.  Short HID reports cause
+out-of-bounds reads from raw_data.
 
-This second IIO batch fixes twelve firmware-parsing, DMA-buffer,
-HID sensor bounds, and driver lifecycle bugs across IIO drivers.
+Require raw_len == 4 * sizeof(s16) for 16-bit quaternions,
+raw_len >= sizeof(rot_state->scan.sampled_vals) for 32-bit quaternions,
+and raw_len >= sizeof(s64) for timestamps.
 
-Cc: "Nuno Sá" <nuno.sa@analog.com>
-Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
-Cc: Adrian Fluturel <fluturel.adrian@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>
-Cc: Anshul Dalal <anshulusr@gmail.com>
-Cc: Antoniu Miclaus <antoniu.miclaus@analog.com>
-Cc: Archana Patni <archana.patni@intel.com>
-Cc: Carlos Song <carlos.song@nxp.com>
-Cc: Cosmin Tanislav <cosmin.tanislav@analog.com>
-Cc: David Lechner <dlechner@baylibre.com>
-Cc: Frank Li <Frank.Li@nxp.com>
-Cc: Jiri Kosina <jikos@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>
-Cc: Jyoti Bhayana <jbhayana@google.com>
-Cc: Kent Gustavsson <kent@minoris.se>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: linux-iio@vger.kernel.org
-Cc: linux-input@vger.kernel.org
-Cc: linux@analog.com
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: Marcus Folkesson <marcus.folkesson@gmail.com>
-Cc: Michael Hennerich <Michael.Hennerich@analog.com>
-Cc: Nikhil Gautam <nikhilgtr@gmail.com>
-Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: Yasin Lee <yasin.lee.x@gmail.com>
+Fixes: fc18dddc0625 ("iio: hid-sensors: Added device rotation support")
+Closes: https://sashiko.dev/#/bug/linux-1a533bfe-fff9-45fc-9eb0-d59ed7931c9e
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/iio/orientation/hid-sensor-rotation.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Lee Jones (12):
-  iio: proximity: hx9023s: Validate firmware size and register count
-    bounds
-  iio: proximity: hx9023s: Wait for async firmware callback on probe
-    failure or remove
-  iio: scmi: Prevent division by zero in ODR frequency conversions
-  iio: addac: ad74413r: Reject sub-ohm shunt resistor values that
-    truncate to zero
-  iio: accel: kxcjk-1013: Request IRQ after trigger setup and free
-    before teardown
-  iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
-  iio: dac: mcp4821: Use spi_write_then_read() for DMA-safe SPI writes
-  iio: adc: mcp3911: Use spi_write_then_read() for DMA-safe SPI writes
-  iio: orientation: hid-sensor-rotation: Validate raw_len before reading
-    samples
-  iio: accel: hid-sensor-accel-3d: Validate raw_len before reading
-    samples
-  iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
-  iio: pressure: hid-sensor-press: Validate raw_len before reading
-    samples
-
- drivers/iio/accel/hid-sensor-accel-3d.c       | 29 ++++++++++++---
- drivers/iio/accel/kxcjk-1013.c                | 26 ++++++++-----
- drivers/iio/adc/mcp3911.c                     |  2 +-
- drivers/iio/addac/ad74413r.c                  |  3 ++
- drivers/iio/common/scmi_sensors/scmi_iio.c    | 13 ++++++-
- drivers/iio/dac/mcp4821.c                     |  3 +-
- drivers/iio/gyro/hid-sensor-gyro-3d.c         | 29 ++++++++++++---
- drivers/iio/magnetometer/mmc5633.c            | 37 +++++++++++--------
- drivers/iio/orientation/hid-sensor-rotation.c |  8 +++-
- drivers/iio/pressure/hid-sensor-press.c       | 20 +++++++++-
- drivers/iio/proximity/hx9023s.c               | 29 +++++++++++++--
- 11 files changed, 153 insertions(+), 46 deletions(-)
-
+diff --git a/drivers/iio/orientation/hid-sensor-rotation.c b/drivers/iio/orientation/hid-sensor-rotation.c
+index 269ae2e6c095..594fcd7d6770 100644
+--- a/drivers/iio/orientation/hid-sensor-rotation.c
++++ b/drivers/iio/orientation/hid-sensor-rotation.c
+@@ -248,19 +248,23 @@ static int dev_rot_capture_sample(struct hid_sensor_hub_device *hsdev,
+ 	struct dev_rot_state *rot_state = iio_priv(indio_dev);
+ 
+ 	if (usage_id == HID_USAGE_SENSOR_ORIENT_QUATERNION) {
+-		if (raw_len / 4 == sizeof(s16)) {
++		if (raw_len == 4 * sizeof(s16)) {
+ 			rot_state->scan.sampled_vals[0] = ((s16 *)raw_data)[0];
+ 			rot_state->scan.sampled_vals[1] = ((s16 *)raw_data)[1];
+ 			rot_state->scan.sampled_vals[2] = ((s16 *)raw_data)[2];
+ 			rot_state->scan.sampled_vals[3] = ((s16 *)raw_data)[3];
+-		} else {
++		} else if (raw_len >= sizeof(rot_state->scan.sampled_vals)) {
+ 			memcpy(&rot_state->scan.sampled_vals, raw_data,
+ 			       sizeof(rot_state->scan.sampled_vals));
++		} else {
++			return -EINVAL;
+ 		}
+ 
+ 		dev_dbg(&indio_dev->dev, "Recd Quat len:%zu::%zu\n", raw_len,
+ 			sizeof(rot_state->scan.sampled_vals));
+ 	} else if (usage_id == HID_USAGE_SENSOR_TIME_TIMESTAMP) {
++		if (raw_len < sizeof(s64))
++			return -EINVAL;
+ 		rot_state->timestamp = hid_sensor_convert_timestamp(&rot_state->common_attributes,
+ 								    *(s64 *)raw_data);
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

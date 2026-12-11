@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.70.160.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951686;
-	b=jCd0oI4afXr9DnqqsqclRuTscOXU39BTSSZL3viI1AGPJmCO/nQN9XLiQQdq7110FtSU
-	 +BY4F+7/vTYLLjfyYZ54xOHOcSrN2IrLobTrxFKx1AE9o5ztHG+qNMr2aHjHMHEFQUlVw
-	 UhleOdG3qXauTSbb+132gGo7+V/tmYxH4I9kDVaWMRsxxPw9jvw8ry+/k1a6AhprKCy+E
-	 +c89IZQjanTrN4+WplZpIQ+QcvKgrfvBcpqv0ebSA5Ny8VLrqVhTKwBdgDcf0qxA9se0f
-	 pry0R844aQK0SH8Zzd0k1i95a4pBgLnH68JOIlxSmLP9dVzA9qmgoxJs4FW1R/OVNNw==
+	t=1796952958;
+	b=3AGvyuz28A8ooALbqyZdp4rCBGshrmddgUxfDrbMnjXyY/wLIdKVCNp9bpuRPPkip65O
+	 gj4ybzNr4rJW/+m7vMgUZTzdfvFv47z1FuUEq5yvmAQKDgBijjN/LCsRcMpQBPhAOJ0y9
+	 /go+B2/inJBhBhq1UdEwqeyoEJSlWVqj9lmDgzBuaxNUWkXgtnWur/FwN6ms57lYf2/3G
+	 SSYJ6HZkjz6Lh7VRq5p9AJ9DFyKU96dYMVMmKs8ua0pacRHnbBXOXqcwflieu4/Hz5rpb
+	 /H0Svu+uPNZFZRpwmFlEw6kqBLrVkTkyhC6gtzKJc8zuooV01HnoJxtl7Q0E3+PVa/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951686;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sXkPvC6zw6raiZi6phLihoAw/TBdFdkTr+x98ZUsRwA=;
-	b=eb84f4iRiAboqQBjuBuf7NlmjpunWqx0c8znQtQF/3DR4E+WkWg1dbktkoMm3Zq+mkxB
-	 oHKcZ4HU1WxVhXIuOjVL+zY3aY1+KW1KS9nlgVEHAhYcdh2t9zTjMYNPrW06u2VJ+faNm
-	 W7xtACGly+dmUUsM3vc7cijvRgbPQfT3yorl7Tmf1KKN/ZOsc+EeUEptRZ7XzDd1r+y8n
-	 41GLjBCxUgLvQLJesSir/6LIpdbAZ+dXxb/utktF+cXteKqdHJPR1kHMYV1V/HKAHX4zP
-	 IXgcFhOxdad9Uos8cTa4uvngKParj78fp4y3GJ1EeYq0J6pwojBxuEr3NkVhG9ky8mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796952958;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=htajJ8BKVj6xNmz/V37JJTgBSaG6qG82JfXpI9S9Kwc=;
+	b=hHlupwxwbcdJ7A5yPAIFcxxS74vR0rY3id9vYqmiZkHtU7jF1glAipl0IPbCF+h7gkn4
+	 YqoxZzSo5QoQZ9lj0F9WG1XBaAOYD0BmZcQ1dBaN4Zc1nNVEFN/E1Lo1XbZzftm8SNmI2
+	 fDSJmpTAHpCn2jwtJZVLgUFjUFqJdoVdeTETWSy1n+hqc14EpV3hWqshjy2KIcK1njbNo
+	 O7vVYypRSYj3oSOOLW9aMIUFjkqsOJlG/Jh5do8y/lD6tr2S+j4sbJAvYUMw3p6OkF89q
+	 SOUQPiv50E9YTlQl5+BhRQ6MaqKWj/g6WPDmuFP62j2pZZQM73Nilrw2q6SfrlHwj5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqrHkArT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=honor.com;
+	spf=pass smtp.mailfrom=honor.com;
+	dkim=pass header.d=honor.com header.i=@honor.com header.a=rsa-sha256 header.s=dkim header.b=ajaFYc+7;
+	arc=none smtp.remote-ip=81.70.160.142
+Received: from mta21.hihonor.com (mta21.hihonor.com [81.70.160.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D198606A31A
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 01:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57671606A31A;
+	Fri, 11 Dec 2026 01:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57671606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=honor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=honor.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqrHkArT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CE631F0092B;
-	Fri, 11 Dec 2026 01:14:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796951686;
-	bh=sXkPvC6zw6raiZi6phLihoAw/TBdFdkTr+x98ZUsRwA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YqrHkArTnY/BCYqA1iOw0pathc8lE9qOiYQwsdq4cSCbjLlXhOebExEYUU0d5LUdE
-	 Y75yla7coYtdS+flsCHDHw65Rm/CcBEEbf2u+vzJX1J2JVvWpMWnoqpGPLEFzA9JOk
-	 S+VDKwfLp6LeYezhtA/KEZI7tYKReZgeEB4+wygLItm19N++8NKMnqP/SklOjv9Ifc
-	 tSXhvdyOCsvd0ii9e8deLR0JlCTsNrMgXrTq6GPuU470kSHPL5+9HAc65/pGovPvoe
-	 CdaOwVP2kgXrmzUkpa7GUAzbtmwRRCrWFkFmSWfNGeQRuTUJph3zOC0ECbdhsKzTcx
-	 g6/j8u/W0qYcQ==
-Message-ID: <sashiko-outbox-262291@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/6] HID: hid-lenovo-go-s: Re-queue setup on a resume
- without a reset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211005908.1162868-5-derekjohn.clark@gmail.com>
-References: <20261211005908.1162868-1-derekjohn.clark@gmail.com>
- <20261211005908.1162868-5-derekjohn.clark@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=honor.com header.i=@honor.com header.a=rsa-sha256 header.s=dkim header.b=ajaFYc+7
+dkim-signature: v=1; a=rsa-sha256; d=honor.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=To:From;
+	bh=htajJ8BKVj6xNmz/V37JJTgBSaG6qG82JfXpI9S9Kwc=;
+	b=ajaFYc+7t+VOHx3r0DXNZyWNKDkZd+XzXLsH8iryrwcPVaIeZMCAzSmTiC+4FILf6hrdUGYdr
+	y+G8G+6rs3uAIOWGVLHcHWwzu9ua8yZzRg232KA46RU9RBLWMRD3tIe8g2mGoWfvpi44HLNV3u8
+	Q9FfncWcQYn4aduXZJ8FBYo=
+Received: from TW001.hihonor.com (unknown [10.77.229.151])
+	by mta21.hihonor.com (SkyGuard) with ESMTPS id 4jlsbT2kqwzYlKNF;
+	Fri, 11 Dec 2026 09:35:49 +0800 (CST)
+Received: from TA007.hihonor.com (10.77.205.64) by TW001.hihonor.com
+ (10.77.229.151) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 11 Dec
+ 2026 09:35:49 +0800
+Received: from DESKTOP-DVNRNT3.hihonor.com (10.163.20.60) by TA007.hihonor.com
+ (10.77.205.64) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 11 Dec
+ 2026 09:35:42 +0800
+From: Yupeng Jian <jianyupeng@honor.com>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	David Rheinsberg <david@readahead.eu>
+CC: =?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>, Bastien Nocera
+	<hadess@hadess.net>, <linux-input@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Yupeng Jian <jianyupeng@honor.com>,
+	<lihaitao10@honor.com>
+Subject: [PATCH 2/2] HID: uhid: make report-queue wait suspend-aware
+Date: Fri, 11 Dec 2026 09:35:02 +0800
+Message-ID: <20261211013503.6008-3-jianyupeng@honor.com>
+X-Mailer: git-send-email 2.44.0.windows.1
+In-Reply-To: <20261211013503.6008-1-jianyupeng@honor.com>
+References: <20261211013503.6008-1-jianyupeng@honor.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,130 +74,71 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 01:14:45 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TW004-1.hihonor.com (10.77.232.85) To TA007.hihonor.com
+ (10.77.205.64)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] HID: hid-lenovo-go-s: TOCTOU race in
-  hid_gos_cfg_reset_resume()
---
+uhid_hid_get_report() and uhid_hid_set_report() wait synchronously in
+__uhid_report_queue_and_wait() for a reply from the userspace driver,
+with a hard 5s timeout. For Bluetooth HID (BLE HOGP) the peer is the
+userspace BT stack; once suspend starts, that userspace is frozen and
+can never deliver the reply. A driver probe issued right before suspend
+then blocks here for the full 5s per report, stalling
+dpm_prepare()->wait_for_device_probe() and holding up system suspend.
 
-commit daafa2666b354fc59e7356fd7db50fefa04b7ca0
-Author: Derek J. Clark <derekjohn.clark@gmail.com>
+Wait in short slices and return as soon as a suspend is in progress, so
+the caller fails fast instead of blocking suspend. The total timeout is
+unchanged (5s) during normal operation; only the suspend path reacts
+quickly.
 
-HID: hid-lenovo-go-s: Re-queue setup on a resume without a reset
+Signed-off-by: Yupeng Jian <jianyupeng@honor.com>
+---
+ drivers/hid/uhid.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-This commit adds a .resume callback to re-queue gos_cfg_setup when
-registration has not completed, and refactors hid_gos_cfg_reset_resume()
-to share that check via hid_gos_cfg_resume().
+diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
+index 37b60c3..1f5ff22 100644
+--- a/drivers/hid/uhid.c
++++ b/drivers/hid/uhid.c
+@@ -20,6 +20,7 @@
+ #include <linux/poll.h>
+ #include <linux/sched.h>
+ #include <linux/spinlock.h>
++#include <linux/suspend.h>
+ #include <linux/uhid.h>
+ #include <linux/wait.h>
+ 
+@@ -184,6 +185,7 @@ static int __uhid_report_queue_and_wait(struct uhid_device *uhid,
+ 					__u32 *report_id)
+ {
+ 	unsigned long flags;
++	unsigned long deadline;
+ 	int ret;
+ 
+ 	spin_lock_irqsave(&uhid->qlock, flags);
+@@ -193,9 +195,19 @@ static int __uhid_report_queue_and_wait(struct uhid_device *uhid,
+ 	uhid_queue(uhid, ev);
+ 	spin_unlock_irqrestore(&uhid->qlock, flags);
+ 
+-	ret = wait_event_interruptible_timeout(uhid->report_wait,
++	deadline = jiffies + 5 * HZ;
++	do {
++		unsigned long left = deadline - jiffies;
++
++		ret = wait_event_interruptible_timeout(uhid->report_wait,
+ 				!uhid->report_running || !READ_ONCE(uhid->running),
+-				5 * HZ);
++				min_t(unsigned long, left, HZ / 10));
++		if (ret)
++			break;
++		if (pm_suspend_in_progress())
++			break;
++	} while (time_before(jiffies, deadline));
++
+ 	if (!ret || !READ_ONCE(uhid->running) || uhid->report_running)
+ 		ret = -EIO;
+ 	else if (ret < 0)
+-- 
+2.44.0.windows.1
 
-> diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-> index 890b37b783b2d..80b5db72fce68 100644
-> --- a/drivers/hid/hid-lenovo-go-s.c
-> +++ b/drivers/hid/hid-lenovo-go-s.c
-> @@ -1675,31 +1675,49 @@ static void hid_gos_cfg_remove(struct hid_device =
-*hdev)
->  	hid_set_drvdata(hdev, NULL);
->  }
-> =20
-> -static int hid_gos_cfg_reset_resume(struct hid_device *hdev)
-> +static bool cfg_registered(struct gos_cfg_drvdata *drvdata)
-> +{
-> +	/* Pairs with smp_store_release from gos_cfg_setup */
-> +	if (!smp_load_acquire(&drvdata->gp_registered))
-> +		return false;
-> +	/* Pairs with smp_store_release from gos_cfg_setup */
-> +	return smp_load_acquire(&drvdata->rgb_registered);
-> +}
-> +
-> +static int hid_gos_cfg_resume(struct hid_device *hdev)
->  {
->  	struct gos_cfg_drvdata *drvdata =3D hid_get_drvdata(hdev);
-> -	bool gp_registered, rgb_registered;
-> -	u8 os_mode;
-> -	int ret;
-> =20
->  	if (!drvdata)
->  		return -ENODEV;
-> =20
-> -	os_mode =3D drvdata->os_mode;
-> -/* Pairs with smp_store_release from gos_cfg_setup */
-> -	gp_registered =3D smp_load_acquire(&drvdata->gp_registered);
-> -/* Pairs with smp_store_release from gos_cfg_setup */
-> -	rgb_registered =3D smp_load_acquire(&drvdata->rgb_registered);
-> -	if (!gp_registered || !rgb_registered) {
-> -		ret =3D schedule_delayed_work(&drvdata->gos_cfg_setup, msecs_to_jiffie=
-s(2));
-> -		if (!ret) {
-> -			dev_err(&hdev->dev, "Failed to schedule startup delayed work\n");
-> -			return -ENODEV;
-> -		}
-> -
-> +	if (cfg_registered(drvdata))
->  		return 0;
-> +
-> +	if (!schedule_delayed_work(&drvdata->gos_cfg_setup, msecs_to_jiffies(2)=
-)) {
-> +		dev_err(&hdev->dev, "Failed to schedule startup delayed work\n");
-> +		return -ENODEV;
->  	}
-> =20
-> +	return 0;
-> +}
-> +
-> +static int hid_gos_cfg_reset_resume(struct hid_device *hdev)
-> +{
-> +	struct gos_cfg_drvdata *drvdata =3D hid_get_drvdata(hdev);
-> +	u8 os_mode;
-> +	int ret;
-> +
-> +	ret =3D hid_gos_cfg_resume(hdev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The setup work was re-queued, so the MCU is not configured yet. */
-> +	if (!cfg_registered(drvdata))
-> +		return 0;
-> +
-> +	os_mode =3D drvdata->os_mode;
-> +
->  	ret =3D mcu_property_out(drvdata->hdev, SET_GAMEPAD_CFG,
->  			       FEATURE_OS_MODE, &os_mode, 1);
->  	if (ret < 0)
-
-[Severity: Medium]
-Can hid_gos_cfg_reset_resume() race with gos_cfg_setup and fall through into
-OS-mode restoration?
-
-hid_reset_resume() restarts USB HID I/O via hid_post_reset() before invoking
-hid_driver_reset_resume().  Because hid_gos_cfg_resume() returns 0 both when
-registration is complete and when it schedules gos_cfg_setup, preemption
-before the second cfg_registered() check lets cfg_setup() finish first:
-
-CPU0                              CPU1 (kworker)
-hid_gos_cfg_reset_resume()
-  hid_gos_cfg_resume()
-    cfg_registered() -> false
-    schedule_delayed_work(...)
-                                  cfg_setup()
-                                    ...
-                                    gp_registered =3D true
-                                    rgb_registered =3D true
-                                    kobject_uevent(..., KOBJ_CHANGE)
-  cfg_registered() -> true
-  mcu_property_out(...)           <-- falls through to OS-mode restore
-
-On a runtime reset-resume, userspace can react to cfg_setup()'s KOBJ_CHANGE
-uevent and write os_mode via gamepad_property_store(), which updates the MCU
-without updating drvdata->os_mode.  Falling through then overwrites that
-setting with stale drvdata->os_mode and emits a duplicate KOBJ_CHANGE ueven=
-t.
-
-Checking !drvdata and !cfg_registered(drvdata) in hid_gos_cfg_reset_resume()
-and returning hid_gos_cfg_resume(hdev) directly when unregistered would avo=
-id
-re-sampling after queueing the work.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211005908.1162=
-868-1-derekjohn.clark@gmail.com?part=3D4

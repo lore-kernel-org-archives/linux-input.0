@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008283;
-	b=BU8Q6Aq/TJpkmQGj/PYcPhJY55RgfCsY3nPQEItrrr7I82D/6egb5ipzJ0/0OX2uB3Uy
-	 y0oKfZ8rYqq2yZRSz/Ao/1ejOLALz7MQbvzds2tdAhZ9cRt6f6Acyv3GkT8seKxHNGCyX
-	 qMJrtMasFNiFJQ6ayaRcENOZBx8BDkIzIWpML8HrD9HcZ2CghxdcuuCE9WabWyyYQ/3il
-	 T+i2uw7UyEZcUeVCDukUwHv/hcM6+ngQ5IgYgWGpO/h+T2CQYejvlq5TILcGeUbzOs2fO
-	 bGwbJehsXFjxRuZiFlkNf3wOFnwxF6p3AnI9GBnODXHLdlDvq+dPy8+U8nofZYgDjeA==
+	t=1797008711;
+	b=OREKe7oIT+IvLvBUHnsjqPmNthO/Sp/JdZXkMEs5QMKDTp5kD2/C7SbfbMu0SCC6EMu9
+	 L+9H0hFiIaXwyiNcFStjYeluJy4qUaPTtlqyItmM0P/y7cutwszlp7RZRBjPGLvi6Qvup
+	 leoOxiego4Ax65bUnFxQUzH+/E5sKeanAMDIDz8ZyuW3NIkwh0f3tcEPsO2yajk6i4PpX
+	 SMbDuH4E2+ULmGtft3bxSBnIyPHBG2dHW9aDqrY42mTjlSFSBOOYl0VWzwfeS0tkHzO3f
+	 tyeDhUxSbgCSpF0zpU46EzBwN4vD8OhBsH1/Dn470Y5nmm5vFwkYqVONBZjbsGAObVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008283;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Disposition-Notification-To:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=XI9RSL5EBHmrdOM+rHSKAvQONy3YQlc6X2604SLH4ms=;
-	b=NwmlNHjVKBSxla2xrQuBa0oPzP39qR9A6yA7do9vwjc+/6idS6EXhb/N6IY08bi2f/6Z
-	 g1099Wnh3QuyqN8AFewMwihMvJyIIMR7GizsE338UOnX51Lx0zyHtucSqWWsRBTGTl4fM
-	 4IlHg2gU1OcHuZIE9a5T4O2Z4gnk0PFpQJKd7grJfO9Yzk3sb1FqjxJjKf8Lf6937uO4y
-	 6pmzDLoSOXVXFaZCRGPfRhXLcADxS17wsfGXVgaa44hLwseo9ROARAXTTe99redrwKTBQ
-	 q4rlfzaRKWFzl5+/c/uKwIdXNbJflmwupxzgqF2V5b2HBNzZNZrOFb/cRPOvX9fD8bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008711;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Bd+GaoLnXg7PdR5BzQ8SfJDYM9y2I8nDne+usI7HEDI=;
+	b=5pKTe9JuAvRH+sPY0LQayk2RpXb4O8h3VnQd/Hthhwn2zfkgRClMiAihZ2i9DmfkRP5U
+	 eIB+/RdzgNBEiQ3VJcWT5t6k1/vN8RBOLOZR/6pa1KzZaijHaytEWtwOTcc9JlB3Y1KiC
+	 3recidAxq2drhqA2OwRObF8mC4vVis9icIMI4WQIPbe8hmzXvZielNych0czed2KRTR8f
+	 mXsitfuY6NTm+g1gO+uLjp8tz26i/PyOoSZ7IvAFxBd6lS3nNv9Ip8Sy51QB4J+gO4uo2
+	 Q9jSc9W8+Z+8puAaGZ+DA0OOsmb3F7fCNTFstNAc7BUMjQvg7VjWFOlUe6epqL+T5Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TfdLt499;
-	arc=none smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqNk7Ra+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D29606A331
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 16:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74D29606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77835606A327;
+	Fri, 11 Dec 2026 17:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TfdLt499
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c09dbe96b1so106857e87.3
-        for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 08:58:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797008282; x=1797613082; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :disposition-notification-to:references:in-reply-to:date:cc:to:from
-         :subject:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XI9RSL5EBHmrdOM+rHSKAvQONy3YQlc6X2604SLH4ms=;
-        b=TfdLt4996Tw44+Q5G8FlVGutCXIf5zEmFu/98i0P4nEDBvROA0c5IKSyHJmuJdgxKE
-         bKFEmpaZRa0EpZ0RrxR9C9K9b85UxmIUE03h0I1+7MIH04iQld/8xS3gUQiGkQzA14b6
-         HY4GwbhdtRtnLD38pFbtiAFKkNBuXVyr28vn1fZdzNSoVO9X0O5Y0neiGaM1ohnXp0M0
-         esp3uYbNdXc1seyl9qAn+0Lyc3gAKArg7BNEbcxuC7CQX3l+CAzXmjr91Tx5YYOC7EFd
-         gdD0lR8/olFRxbraK2A49mdpS/ccuctV9+sdS3rfbgzds1I6POiwyEArrUsuUuvC8edY
-         zDig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797008282; x=1797613082;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :disposition-notification-to:references:in-reply-to:date:cc:to:from
-         :subject:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XI9RSL5EBHmrdOM+rHSKAvQONy3YQlc6X2604SLH4ms=;
-        b=zsBjlJ3eW5AyPgw21lzVgnvDdgwIP7Jt7SGIRoOMeJO8HtbgdLZT1+UH2luWK1b2PH
-         +OzS44Iq9u1b5aVvPfWGC8isC7eRZTyImdYqXc5fxMhgNpn8XpMktxZdP5Dxg5rPfe0N
-         6feG3P87Bi7+fX8ZGvaY/A3ukZyONIw0oKMQCbglNrMnOch0pQXpUy0FjrNZ7LQGMIxa
-         ++ThQFiIt+DzGWz+yguz/9nyROrhesaOMxUM8eNyZw1r8fwdwJdHSODcfoH8CwypeBAr
-         kDf2o1TsrBVxPUJjU1LWltCN+bWwyGrA5HeDRwNFSiPkJMzjncGDwJATM0HUIcPsuWuM
-         DUmA==
-X-Forwarded-Encrypted: i=1; AL+hErEfa5l5NkENs1a0alvB/D2zNGysX08sCFlqhpT5nR8qDFHmkn20zB2uOSAWgUdhKh+rwz3J85KHEj0eoQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFA0P1z7VTlo5Rq4LkRvkflKbm+R3nj5skVITKIIr2UgSpwirK0
-	wP2+3SKr44nuGJohom8CKCeH6GVLW3FjO/Ysg/tsuSIS/HR3pXNl7Pcgwc6Qww==
-X-Gm-Gg: AZFdTZeD8VWLGApRvqLKiHUYUmVAV3T1v0pct4wqzmlXNx+vnaI4LsOtgFwdcsFncC5
-	5LMkis+ZjHrzGZ0xNODXPa+UqyiHu4xZpfz9wCce+nH7IVVkqusOI9Lt5lcJsDXjUWmBtzNLFov
-	oq0SSvu4rdjxjaKaLDLbWvzVX/o6G7mWAIWQPqKdKhWhvEnDRju8RWwOcp2XFAxeBsH7ndEDZtR
-	OVq/QeAwi0J9JFJXwVPHM3PrBmcpflpbRaSL7jA7nEn29RSEiM57/ExAbQf8ENGfn9f0mUrxzCE
-	j4JU52zHzwNdIom171sXCrUzKZvXk+eqLRFe+rZwofzlNlCfMYz/5LWiNDUGpYRdjtHg464VS0f
-	GuBD3PK9MYYi/pi8wxU/hpXJH5jOrViN38NqPgSags1PIA9jh1Ini9oUb+2iCBc+jI5f8Daic4a
-	v3HJU68wQwYOyuCDs/AhM1Wv7PvWUeDKljNv8Q6ml5yEjPh2Nl4X2vyyv7qRIsVm8XvlCqIWF7x
-	2SuMpImmJK6+qnnOG/zGbKr4qVPHJENSViDF5HYOOasY0bvgQwhOY89x2b+lmj8cKSPjxakrs+t
-	kZfLxMsPuanBZ7hnIvphZ/cUeEJFOsLhtVO736+e5IDBvlB3xLJXA/b3cBF1k27kjfpBx1C+9YT
-	TVGA3af/UT7o7PQ==
-X-Received: by 2002:a05:6512:224d:b0:5bf:a48b:7827 with SMTP id 2adb3069b0e04-5c5125039d8mr4683e87.2.1797008281350;
-        Fri, 11 Dec 2026 08:58:01 -0800 (PST)
-Received: from [192.168.1.239] (87-205-5-123.static.ip.netia.com.pl. [87.205.5.123])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c504a2004asm650127e87.37.2026.12.11.08.58.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:58:01 -0800 (PST)
-Message-ID: <f14e3330c941a78ca5046bb91977a038446a9196.camel@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqNk7Ra+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3161F01562;
+	Fri, 11 Dec 2026 17:05:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797008711;
+	bh=Bd+GaoLnXg7PdR5BzQ8SfJDYM9y2I8nDne+usI7HEDI=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=HqNk7Ra+Wz0RlelWj5S29/bVmoi2swo+jRma6oApBPCXe5wvWilN/ZunZ6BHvuj4k
+	 7IVgXOZKJ61wCCMkF2QzQFhK2a6EIs/5xka5pGNWRQBV1iH1Ou5nGeK1yPnTa+LC+c
+	 vdtEv5/F6OypPoN5Mh4rQbsiP06aSQL/gRpOPJrXsfb0sfWXgdf9Xp4MFK6XKrq8yf
+	 aLdnd1i+jTnGp9iU4RxlDTtHFtk7/Da+v1T++FvdMPFlkvoIWgGUWJxgmKx0zW9h+p
+	 j6QPM1zE3/JJp5DS+MhhpfXz5a411sWKHYJBrg7pYiu0BQBUwdzku+1M3qbtb/0KY3
+	 DJtc6Mebq/SQw==
+Date: Fri, 11 Dec 2026 18:05:08 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: =?ISO-8859-2?Q?Tomasz_Paku=B3a?= <tomasz.pakula.oficjalny@gmail.com>
+cc: oleg@makarenk.ooo, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org, yfzhang23@stu.pku.edu.cn, me@cherr.cc, 
+    info@w-valzelli.dev, alessandroturnaturi@libero.it, lemon.xah@gmail.com
 Subject: Re: [PATCH 00/44] hid-pidff fixes, new devices and refactor
-From: Tomasz =?UTF-8?Q?Paku=C5=82a?= <tomasz.pakula.oficjalny@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>
-Cc: oleg@makarenk.ooo, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, yfzhang23@stu.pku.edu.cn, me@cherr.cc, 
-	info@w-valzelli.dev, alessandroturnaturi@libero.it, lemon.xah@gmail.com
-Date: Fri, 11 Dec 2026 17:57:54 +0100
-In-Reply-To: <289n8p77-n648-3988-0s7n-01n3749sr2p7@xreary.bet>
-References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com>
-	 <289n8p77-n648-3988-0s7n-01n3749sr2p7@xreary.bet>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+In-Reply-To: <f14e3330c941a78ca5046bb91977a038446a9196.camel@gmail.com>
+Message-ID: <r39qs9qq-5q13-2rr7-6n2s-8s8r953s54o6@xreary.bet>
+References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com> <289n8p77-n648-3988-0s7n-01n3749sr2p7@xreary.bet> <f14e3330c941a78ca5046bb91977a038446a9196.camel@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -105,32 +59,43 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-On Fri, 2026-12-11 at 17:49 +0100, Jiri Kosina wrote:
-> On Fri, 11 Dec 2026, Tomasz Paku=C5=82a wrote:
->=20
-> > Let me first apologize for the size of the series, but half of it is ju=
-st
-> > code refactoring without changes to logic. I split code refactors into
-> > separate function-by-function commits so it's easier to follow and spot=
- any
-> > possible issues, though after testing, there shouldn't be any.
->=20
-> It'd indeed make it easier if this wasn't such a huge code dump, but in=
-=20
-> this case specifically, you are the maintainer of this, so I could have=
-=20
-> just pulled this via your (potential) tree, and also, given all the=20
-> incoming LLM-generated patchfloods left and right, this is a drop in the=
-=20
-> ocean.
->=20
-> Applied, thanks.
+On Fri, 11 Dec 2026, Tomasz Paku=C5=82a wrote:
 
-Thank you, but I'm a bit surprised. Sashiko discovered quite a few
-issues which I'll have to address. I honestly got a bit carried away
-with reordering the patches and created some uncompilable commits (at
-least not with -Werror).
+> > > Let me first apologize for the size of the series, but half of it is =
+just
+> > > code refactoring without changes to logic. I split code refactors int=
+o
+> > > separate function-by-function commits so it's easier to follow and sp=
+ot any
+> > > possible issues, though after testing, there shouldn't be any.
+> >=20
+> > It'd indeed make it easier if this wasn't such a huge code dump, but in=
+=20
+> > this case specifically, you are the maintainer of this, so I could have=
+=20
+> > just pulled this via your (potential) tree, and also, given all the=20
+> > incoming LLM-generated patchfloods left and right, this is a drop in th=
+e=20
+> > ocean.
+> >=20
+> > Applied, thanks.
+>=20
+> Thank you, but I'm a bit surprised. Sashiko discovered quite a few
+> issues which I'll have to address. I honestly got a bit carried away
+> with reordering the patches and created some uncompilable commits (at
+> least not with -Werror).
 
-I'm now looking at running sashiko locally to catch these mistakes
-earlier. Sorry for the trouble (like always).
+Ah, I merged the patches before having received the Sashiko responses.
+
+> I'm now looking at running sashiko locally to catch these mistakes
+> earlier. Sorry for the trouble (like always).
+
+Thanks for the heads-up. I will just drop the branch for now.
+
+--=20
+Jiri Kosina
+SUSE Labs
+

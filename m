@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008711;
-	b=OREKe7oIT+IvLvBUHnsjqPmNthO/Sp/JdZXkMEs5QMKDTp5kD2/C7SbfbMu0SCC6EMu9
-	 L+9H0hFiIaXwyiNcFStjYeluJy4qUaPTtlqyItmM0P/y7cutwszlp7RZRBjPGLvi6Qvup
-	 leoOxiego4Ax65bUnFxQUzH+/E5sKeanAMDIDz8ZyuW3NIkwh0f3tcEPsO2yajk6i4PpX
-	 SMbDuH4E2+ULmGtft3bxSBnIyPHBG2dHW9aDqrY42mTjlSFSBOOYl0VWzwfeS0tkHzO3f
-	 tyeDhUxSbgCSpF0zpU46EzBwN4vD8OhBsH1/Dn470Y5nmm5vFwkYqVONBZjbsGAObVw==
+	t=1797009330;
+	b=ZdhzUsDWXoo+7ed2FHaRW70K3xwARvyyn1CJKc7qPoLj6hbKBSwipdvO8+R/J75gLoTM
+	 VWrqHH99eBXKlCxAm3bwI8HvWNdE7iOBFpB28qL194kw38w06m/jatMO6wF5l97ovdueO
+	 Ld1+lq0QL7U/gXtIn6QYUeU1ATuvrCw/pRrB7bkXBLmNTzuxZnKMVI/MTukTVEc2XYkq1
+	 g+IWmTKd1KhM+64hVhSroZualGQh0DD6haTd1KF9il7dzumlhOx4qPZY9FTlDdcAKzA8p
+	 RoYt03jpjE6m0bhoXvLzJLvAKnJRCasKqkED4X3SU5JkkkqWhZKK+gOjR8eOEawUWuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009330;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Bd+GaoLnXg7PdR5BzQ8SfJDYM9y2I8nDne+usI7HEDI=;
-	b=5pKTe9JuAvRH+sPY0LQayk2RpXb4O8h3VnQd/Hthhwn2zfkgRClMiAihZ2i9DmfkRP5U
-	 eIB+/RdzgNBEiQ3VJcWT5t6k1/vN8RBOLOZR/6pa1KzZaijHaytEWtwOTcc9JlB3Y1KiC
-	 3recidAxq2drhqA2OwRObF8mC4vVis9icIMI4WQIPbe8hmzXvZielNych0czed2KRTR8f
-	 mXsitfuY6NTm+g1gO+uLjp8tz26i/PyOoSZ7IvAFxBd6lS3nNv9Ip8Sy51QB4J+gO4uo2
-	 Q9jSc9W8+Z+8puAaGZ+DA0OOsmb3F7fCNTFstNAc7BUMjQvg7VjWFOlUe6epqL+T5Ow==
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=n6bYd81C/Rvni94wLW8AdjW/Adjklnew0ZVWPeh2CEQ=;
+	b=bl24Q45pNk1ZEiOGMsWgMPSKcpRUE627GsJ7iP6ssWfTUiUFf236mfx+pi90KRl+mr11
+	 f5k4oxtYh8uZ1ueTyPOotdbIo62vmlSxe/Ri3Gx+x3WFxF2T45ZlK/v7+5DQgJea9v39s
+	 lw8H+daORQXaLBAOl3fk2Foear2wu9GTkP+WtjDXr0l7MyUIS9thVJkD2DWEDQSQftkRX
+	 gVrDvLDxQBYxCv9SPh9REqTSQW8lrAbv78Qrtpe5WL4vk6ZQ6hzZqMXrRqkMop97nzVWd
+	 lT1q3H0qf0u0JJfshpLQYcIhKgeffIbOCRuVfSVkO9lvUUoctgsj+hQMd7SD5gzXEfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqNk7Ra+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuVlVo7M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77835606A327;
-	Fri, 11 Dec 2026 17:05:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B7E606A31D
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 17:15:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqNk7Ra+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3161F01562;
-	Fri, 11 Dec 2026 17:05:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZuVlVo7M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6F7F1F01569;
+	Fri, 11 Dec 2026 17:15:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008711;
-	bh=Bd+GaoLnXg7PdR5BzQ8SfJDYM9y2I8nDne+usI7HEDI=;
+	s=k20260515; t=1797009330;
+	bh=n6bYd81C/Rvni94wLW8AdjW/Adjklnew0ZVWPeh2CEQ=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=HqNk7Ra+Wz0RlelWj5S29/bVmoi2swo+jRma6oApBPCXe5wvWilN/ZunZ6BHvuj4k
-	 7IVgXOZKJ61wCCMkF2QzQFhK2a6EIs/5xka5pGNWRQBV1iH1Ou5nGeK1yPnTa+LC+c
-	 vdtEv5/F6OypPoN5Mh4rQbsiP06aSQL/gRpOPJrXsfb0sfWXgdf9Xp4MFK6XKrq8yf
-	 aLdnd1i+jTnGp9iU4RxlDTtHFtk7/Da+v1T++FvdMPFlkvoIWgGUWJxgmKx0zW9h+p
-	 j6QPM1zE3/JJp5DS+MhhpfXz5a411sWKHYJBrg7pYiu0BQBUwdzku+1M3qbtb/0KY3
-	 DJtc6Mebq/SQw==
-Date: Fri, 11 Dec 2026 18:05:08 +0100 (CET)
+	b=ZuVlVo7MzPshKHk9Ds4FAkl2cho3/N5f+7iKdmGT2p3KXZnjWWRcTeqHutRorvJVb
+	 bkod7za5NKXU+LQkUn1jsAC7rMbHlxwZtyXFitH739CX0KmQBvSHJKVjPXXaIR1xrh
+	 HGVUd9Tz0v1tUt9QKP0s7Sy7KRBnW5DhPtCM3G0KpY5TfLfVFKcyTj83EbDVVPnFno
+	 OpIUqd5Eh+a120kMFh9QY1uN9PQ4Smi6nW/0s1S8IXldzUWF6IqfNQesjtJnTVlvI1
+	 DBTOowR4LKyn7VpEo9XaTlWFkCCG/Y0/f7GfRTMEnliCG1Uy/oCwZoYIcUhEWJVY7/
+	 8aHZj1pZSNy0w==
+Date: Fri, 11 Dec 2026 18:15:27 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: =?ISO-8859-2?Q?Tomasz_Paku=B3a?= <tomasz.pakula.oficjalny@gmail.com>
-cc: oleg@makarenk.ooo, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org, yfzhang23@stu.pku.edu.cn, me@cherr.cc, 
-    info@w-valzelli.dev, alessandroturnaturi@libero.it, lemon.xah@gmail.com
-Subject: Re: [PATCH 00/44] hid-pidff fixes, new devices and refactor
-In-Reply-To: <f14e3330c941a78ca5046bb91977a038446a9196.camel@gmail.com>
-Message-ID: <r39qs9qq-5q13-2rr7-6n2s-8s8r953s54o6@xreary.bet>
-References: <20261211025917.2662277-1-tomasz.pakula.oficjalny@gmail.com> <289n8p77-n648-3988-0s7n-01n3749sr2p7@xreary.bet> <f14e3330c941a78ca5046bb91977a038446a9196.camel@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>
+cc: Benjamin Tissoires <bentiss@kernel.org>, 
+    David Rheinsberg <david@readahead.eu>, linux-input@vger.kernel.org
+Subject: Re: [PATCH 0/2] HID: uhid, hidraw: convert to iter based
+ read/write
+In-Reply-To: <20261207-nowait-hid-v1-0-78bec4a8b6c2@kernel.dk>
+Message-ID: <98s04n7o-95o8-n55q-s39r-4oorq87np9n5@xreary.bet>
+References: <20261207-nowait-hid-v1-0-78bec4a8b6c2@kernel.dk>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,43 +58,24 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Type: text/plain; charset=US-ASCII
 
-On Fri, 11 Dec 2026, Tomasz Paku=C5=82a wrote:
+On Mon, 7 Dec 2026, Jens Axboe wrote:
 
-> > > Let me first apologize for the size of the series, but half of it is =
-just
-> > > code refactoring without changes to logic. I split code refactors int=
-o
-> > > separate function-by-function commits so it's easier to follow and sp=
-ot any
-> > > possible issues, though after testing, there shouldn't be any.
-> >=20
-> > It'd indeed make it easier if this wasn't such a huge code dump, but in=
-=20
-> > this case specifically, you are the maintainer of this, so I could have=
-=20
-> > just pulled this via your (potential) tree, and also, given all the=20
-> > incoming LLM-generated patchfloods left and right, this is a drop in th=
-e=20
-> > ocean.
-> >=20
-> > Applied, thanks.
->=20
-> Thank you, but I'm a bit surprised. Sashiko discovered quite a few
-> issues which I'll have to address. I honestly got a bit carried away
-> with reordering the patches and created some uncompilable commits (at
-> least not with -Werror).
+> Hi,
+> 
+> uhid and hidraw use ->read and ->write, which can't be told about
+> IOCB_NOWAIT, so io_uring has to hand IO on them to io-wq. Convert uhid
+> reads and writes and hidraw reads to iter based ops, treat IOCB_NOWAIT
+> like O_NONBLOCK when waiting, and set FMODE_NOWAIT on open.
+> 
+> UHID_DESTROY waits for device teardown and fails with -EAGAIN for
+> IOCB_NOWAIT. hidraw writes are synchronous to the device and stay on
+> ->write.
 
-Ah, I merged the patches before having received the Sashiko responses.
+Applied, thanks.
 
-> I'm now looking at running sashiko locally to catch these mistakes
-> earlier. Sorry for the trouble (like always).
-
-Thanks for the heads-up. I will just drop the branch for now.
-
---=20
+-- 
 Jiri Kosina
 SUSE Labs
 

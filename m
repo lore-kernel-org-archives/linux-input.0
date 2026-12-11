@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988588;
-	b=J3N1D+SWwcZENnRybcSZjBut+uCDe7Y8VcfV7LAssfRaIfbAKQ8gQ/B8OuX31s1nQK/o
-	 Y1KYiYpssrZpqdNXyvkc7OO84C7QmxosgwCeKGIGgfhJVf6NOGFFhtO0W61VCDWi4E3jY
-	 YdgAFtEIDSAUzOCMfF1ZGq/6bW4b8cBlmr8QulErB01ft0CdsqZIkzypPL5tdGD0Q2c2Y
-	 FLrih0lb3Tf1kzUzftDsbrrt7HtxrMFfHREeDmsURffMAbEwUgYxAoUrtz4E2KIpJemtr
-	 UALuzs7m1SKudgzMqDsZWuCC9zLxZruZ2nrQXhTcTcENs+MYG2BI9D9odZ9fGk3DARg==
+	t=1796989625;
+	b=rjVsgilVtAOoe7DgOD56+4RF4aZzJDA6a0yhh4eXoCm3QV6Agvpdl8Bf6oEwNpHcDuWV
+	 vJ1Hf7q09IpmzMdqEIVfv1d7+/JS3dV2/oI1BKxqmblWmLHmgwqouxTkxUjAa82FYYBuK
+	 n5YtvJzh3Eu74ACnYrYhBarVP37f+/KAPyzgpFF6zPGBrFzFAlPkUjgKFU5ZoD2EvppFE
+	 6SPNaXVjix5+BjRfitqptilG3ouGgh2n0QLb6It0kvh9waZ1BBVBhrgAFDm1WD4vGxUsA
+	 uJE0kNr58QD73BxL9GhUVC+qyTY5++INIwbQaOsTA0jfs2I3Q4zJLLdEFFhh3PTVhgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989625;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GNxq0AYohMqSoYhEbm+PCTWWRgJCRmHJK4CsFrqzVlc=;
-	b=QcU5L889uWcpiDHqtI9hEM4dwhxUwb9zZtV7VJpl1Kmsuw0wWdNikpAPZWRwMlRNbK+z
-	 qllc6xlej91tj/bGx3zc1CGBJziloKrnABuBNAqW9jTkq40S0P6h26k1+JY/IZjdjtLLI
-	 m/gQ1ebrlkyxQobzkFEcghQZjbSSr9H8C4HFD9BMI9fDZEmwYac1d7hZo8DfjmPSPPfew
-	 1eeqWHqWKaI+WOWsZAhq3bcnWEapTKn0uFyaNNejYzmXVoOPlJDEASXG1Xs4DLH5UrQXI
-	 wxF/xRFzyxqsECGks4XkJFgrZKSbPpZxenNx5rUknuJilAtzdTHQ0A7Bn97xLA2gu8A==
+	bh=yMmqPsGo9aLrTeiRlgUSoC6HtcvKvqVA/a5Qt2Tz5NI=;
+	b=y9VZhirxXPqEIKOwuxte3HmwbjVPlR01tFzX7bvqr1ZaALq+koxHe4+zaPtYbU2ilCrS
+	 If38xP2QV8R+Q5qVFwIULDv1v0nzhH+hPhxOEs+EknApASU0datrAy4/scy1sKH4R1VwF
+	 t9sAdfaWhkiE7uMpnbG4mvub/l4I1Y4dkp6m8Qkn5Y5CH36EiRb0/nUX0Oel8TDq3Gdlb
+	 c2P+SNxCDFyUcgTfi85S2qDbUik+iHsx3I/M3tczpIvvVAIDEP4qzHwvoQBGMCBeJMe8B
+	 6c8B/OMN3/BPWJzN5ga40CC1z46EFMXl3sH0G0HpkYmHc1loW2DnN2+e5Q5HwfVhEhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="idI/9rV1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0yKp5ip;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F020606A31A
-	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 11:29:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDF0606A32D
+	for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 11:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idI/9rV1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99C8D1F00A04;
-	Fri, 11 Dec 2026 11:29:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0yKp5ip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09AED1F0093B;
+	Fri, 11 Dec 2026 11:47:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796988587;
-	bh=GNxq0AYohMqSoYhEbm+PCTWWRgJCRmHJK4CsFrqzVlc=;
+	s=k20260515; t=1796989625;
+	bh=yMmqPsGo9aLrTeiRlgUSoC6HtcvKvqVA/a5Qt2Tz5NI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=idI/9rV1kjllw4QNBok2YHxLhuaYLlRFxP2uDlLxGenuSNhpBxPZmI5CfR9OnEVek
-	 kIuwrHBXoR/TR8PDW+dUmAo3BrggDtN2SIcXpK/WW5GzzOLoARCdgLzt9e7zhk7xnj
-	 bU0EjKQa4pGD9qn3YP3iBXZ60RsLR7GNUCHP9tuDHNYzEtRSN9nU583cyYQzv49Qdy
-	 kKyoeYSvCq2B0hIntln1PQ0nBHv53IsjGcCuFmVKaDWDqOBVmAIttfz8CdensSWgyC
-	 6vZkPW0Lrpx/1JboIKcPJ+YF/peItyB9x53H4z+aLKI+ZfZGaNlhzHoPyoo5WUm8zr
-	 sjOcxfaV2JXzQ==
-Message-ID: <sashiko-outbox-263271@kernel.org>
+	b=Q0yKp5ipUC+3IT9x5o+k8zHCJXf+k12Uc05Ov39PBoUhevNKLejMuB2hGJNl7YOEn
+	 1hzhayODaHQwXTNmg2e4LEJZmB1eChAuOm+RKFYVbYkbgkPSyDEo5F2DQiq45WC1GW
+	 D2pIgmrBpUysmxLXuGV5honIKYm1Jev0+/jkWBNkgI4o0ePeKfr9ztMY+LJRXivXou
+	 L1aq9f1njhdRMImIPads1xIRlJ4FhiswzM58VY4FPfmVh6S3mLKWOKvFnolniRwqNz
+	 zymeQxf6VrMDqI1hHOGRkoC1r8dYMFae6nxP8ckHbtxri0W82ryrvsNOwyYX6Z1gg2
+	 a8SB05qMQxMeQ==
+Message-ID: <sashiko-outbox-263299@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 5/6] HID: intel-thc-hid: intel-ipts: Handle system
- sleep
+Subject: Re: [PATCH v12 6/6] HID: intel-thc-hid: intel-ipts: Document the
+ IPTS mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Emfox Zhou" <emfox@debian.org>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261211091726.724817-5-emfox@debian.org>
+In-Reply-To: <20261211091726.724817-6-emfox@debian.org>
 References: <cover.1796968819.git.emfox@debian.org>
- <20261211091726.724817-5-emfox@debian.org>
+ <20261211091726.724817-6-emfox@debian.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,219 +61,269 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:29:47 +0000
+Date: Fri, 11 Dec 2026 11:47:04 +0000
 
 Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] HID: intel-ipts: thc_ipts_stop() skips quiesce after
-  touch_set failure
-- [Medium] HID: intel-ipts: unlocked resume buffer reallocation races
-  HID requests
-- [Medium] HID: intel-ipts: resume flag reset races with
-  thc_ipts_get_feature()
-- [Medium] HID: intel-ipts: thc_ipts_start() enables IRQs before setting
-  THC_IPTS_UP
-- [Medium] HID: intel-ipts: heap overflow in thc_ipts_buf_alloc() on
-  resume
-- [Medium] HID: intel-ipts: skip hid_driver_suspend() and
-  hid_driver_reset_resume()
+- [Medium] HID: intel-ipts: heap overflow when max_rx grows within 4 KB
+  page on resume
+- [Medium] HID: intel-ipts: port left unquiesced if thc_ipts_touch_set()
+  fails
+- [Medium] HID: intel-ipts: THC_IPTS_UP write can clobber
+  failed-recovery state
+- [Medium] HID: intel-ipts: tx_in_flight race leaves IRQ masked in
+  thc_ipts_send()
+- [Medium] HID: intel-ipts: thc_ipts_recover() clears flags before
+  unmasking IRQ
+- [Medium] HID: intel-ipts: unlocked realloc in thc_ipts_buf_alloc() and
+  early load
 --
 
-commit 4415c00fa0f76396a85359eb618ac83c7e96426f
+commit 987276ff1041391d8c56c0f0a374259a6db362d3
 Author: Emfox Zhou <emfox@debian.org>
 
-HID: intel-thc-hid: intel-ipts: Handle system sleep
+HID: intel-thc-hid: intel-ipts: Document the IPTS mode
 
-This commit adds system sleep and hibernation PM callbacks to intel-ipts,
-stopping the port on suspend and restarting it on resume while keeping the
-HID device registered.
+This commit documents the IPTS mode of the Intel Touch Host Controller,
+covering the configuration block, frame layout, data window, enabling order,
+and driver structure.
+
+> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c b/drive=
+rs/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+> new file mode 100644
+> index 0000000000000..462ef8d67b7a2
+> --- /dev/null
+> +++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+> @@ -0,0 +1,435 @@
+
+[ ... ]
+
+> +int thc_ipts_send(struct thc_ipts *idev, u32 code, const void *data,
+> +		  size_t len, unsigned int *seq)
+> +{
+> +	size_t padded =3D round_up(len, 4);
+> +	u8 *frame =3D idev->tx_frame;
+> +	int ret;
+
+[Severity: Medium]
+Can thc_ipts_send() write through a freed or NULL idev->tx_frame across
+resume reallocation?
+
+The HID device stays registered across suspend and resume, so non-freezable
+kernel workers such as hidinput_led_worker() can still call thc_ipts_send()
+while thc_ipts_resume() runs thc_ipts_buf_alloc() -> thc_ipts_buf_free()
+without holding idev->tx_lock:
+
+CPU0 (hidinput_led_worker)        CPU1 (thc_ipts_resume)
+thc_ipts_send()
+  frame =3D idev->tx_frame
+                                  thc_ipts_start() -> thc_ipts_buf_alloc()
+                                    thc_ipts_buf_free(idev)
+                                    ... reallocates tx_frame ...
+                                    idev->state =3D THC_IPTS_UP
+  mutex_lock(&idev->tx_lock)
+  put_unaligned_le32(..., frame)  <-- use-after-free
+
+A similar race affects idev->feature in thc_ipts_get_feature():
+thc_ipts_stop() neither acquires idev->feature_lock nor clears
+idev->feature_done, and thc_ipts_buf_alloc() frees idev->feature without
+holding idev->feature_lock, allowing a concurrent worker such as
+power_supply_changed_work() -> hidinput_query_battery_capacity() to read
+freed memory or dereference NULL in memcpy(buf, idev->feature, len).
+
+Loading idev->tx_frame after acquiring idev->tx_lock, holding tx_lock and
+feature_lock around buffer reallocation, and clearing feature_done in
+thc_ipts_stop() would close both windows.
+
+[ ... ]
+
+> +	guard(mutex)(&idev->tx_lock);
+> +
+> +	if (READ_ONCE(idev->stopping))
+> +		return -ESHUTDOWN;
+> +	/* A reset is queued or running: the write would only time out. */
+> +	if (READ_ONCE(idev->recover_pending) || READ_ONCE(idev->recovering))
+> +		return -EAGAIN;
+> +	/* No engine to write into: waiting for a reset would not help. */
+> +	if (READ_ONCE(idev->state) < THC_IPTS_DMA)
+> +		return -ENODEV;
+> +	if (THC_IPTS_TX_HDR_SIZE + padded > idev->max_tx)
+> +		return -EMSGSIZE;
+> +
+> +	put_unaligned_le32(code, frame);
+> +	put_unaligned_le32((u32)len, frame + 4);
+> +	memset(frame + THC_IPTS_TX_HDR_SIZE, 0, padded);
+> +	if (len && data)
+> +		memcpy(frame + THC_IPTS_TX_HDR_SIZE, data, len);
+> +
+> +	/*
+> +	 * The handler thread delivers the completion of this write, so mark the
+> +	 * wait: a reset that is queued while it runs has to leave the line open
+> +	 * until the completion has arrived.
+> +	 */
+> +	WRITE_ONCE(idev->tx_in_flight, true);
+> +	ret =3D thc_dma_write(idev->thc, frame, THC_IPTS_TX_HDR_SIZE + padded);
+> +	WRITE_ONCE(idev->tx_in_flight, false);
+
+[Severity: Medium]
+Can setting idev->tx_in_flight after checking stopping and recover_pending
+leave thc_dma_write() waiting on a masked interrupt?
+
+CPU0 (thc_ipts_send)              CPU1 (thc_ipts_thread)
+mutex_lock(&idev->tx_lock)
+check stopping / recover_pending
+                                  thc_interrupt_enable(thc, false)
+                                  thc_ipts_request_recover()
+                                    recover_pending =3D true
+                                  reads tx_in_flight =3D=3D false
+                                  skips thc_interrupt_enable(thc, true)
+tx_in_flight =3D true
+thc_dma_write()                   <-- waits 1s on masked IRQ
+
+Because thc_dma_write() relies on thc_ipts_thread() to wake
+write_complete_wait, CPU0 stalls for the 1-second timeout while holding
+idev->tx_lock (blocking any waiting thc_ipts_recover() or thc_ipts_stop()).
+When called from thc_ipts_get_feature(), that -ETIMEDOUT also sets
+idev->feature_off =3D true, permanently disabling feature reports until the
+port restarts.
+
+Publishing tx_in_flight before checking stopping and recover_pending, with
+paired smp_mb() barriers on both sides, would prevent this race.
+
+[ ... ]
+
+> +	ret =3D thc_interrupt_quiesce(idev->thc, false);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D thc_ipts_touch_set(idev, true);
+> +	if (ret)
+> +		return ret;
+> +	WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
+
+[Severity: Medium]
+Does a failure in thc_ipts_touch_set() leave the THC port unquiesced?
+
+When thc_ipts_touch_set() fails, thc_ipts_start() returns while idev->state
+is still THC_IPTS_RESET.  Both callers unwind via thc_ipts_stop(), which
+gates thc_interrupt_quiesce(idev->thc, true) on READ_ONCE(idev->state) >=3D
+THC_IPTS_CONFIG, so the port is never re-quiesced during teardown.
 
 > diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hi=
 d/intel-thc-hid/intel-ipts/pci-ipts.c
-> index 271b12bbbe7fd..5f4e9f384baf6 100644
-> --- a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+> new file mode 100644
+> index 0000000000000..5f4e9f384baf6
+> --- /dev/null
 > +++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-> @@ -499,6 +499,61 @@ static void thc_ipts_remove(struct pci_dev *pci)
->  	pci_clear_master(pci);
->  }
-> =20
-> +static int thc_ipts_suspend(struct device *dev)
+> @@ -0,0 +1,580 @@
+
+[ ... ]
+
+> +static int thc_ipts_buf_alloc(struct thc_ipts *idev)
 > +{
-> +	struct thc_ipts *idev =3D dev_get_drvdata(dev);
+> +	size_t rx =3D round_up(idev->max_rx, SZ_4K);
 > +
-> +	/*
-> +	 * Only the port goes down; the HID device stays registered, so the
-> +	 * hidraw node survives.
-> +	 */
-> +	thc_ipts_stop(idev);
+> +	if (idev->rx_frame) {
+> +		if (rx <=3D idev->buf_rx && idev->max_tx <=3D idev->buf_tx)
+> +			return 0;
 > +
-> +	return 0;
+> +		/*
+> +		 * Not expected across a resume, but a larger frame must not be
+> +		 * dropped into a smaller buffer: the port is quiesced here, so
+> +		 * the buffers can be replaced.
+> +		 */
+> +		dev_warn(idev->dev,
+> +			 "controller reports larger buffers, reallocating\n");
+> +		thc_ipts_buf_free(idev);
+> +	}
+> +
+> +	idev->rx_frame =3D kmalloc(rx, GFP_KERNEL);
+> +	idev->tx_frame =3D kmalloc(idev->max_tx, GFP_KERNEL);
+> +	idev->desc =3D kmalloc(idev->max_rx, GFP_KERNEL);
+> +	idev->feature =3D kmalloc(idev->max_rx, GFP_KERNEL);
+
+[Severity: Medium]
+Can idev->feature and idev->desc overflow on resume when idev->max_rx grows
+within the same 4 KB page?
+
+idev->buf_rx stores the 4 KB-rounded rx size, whereas idev->desc and
+idev->feature are allocated with the unrounded idev->max_rx.  If max_rx
+grows from, say, 2048 to 3072 across suspend/resume while buf_rx is 4096,
+rx <=3D idev->buf_rx succeeds and reallocation is skipped (contradicting
+section 7.6 of Documentation/hid/intel-thc-hid.rst), after which
+thc_ipts_feature() and thc_ipts_descriptor() clamp against the new
+idev->max_rx and memcpy() past the end of the smaller slab buffer.
+
+Allocating idev->desc and idev->feature with rx bytes avoids the overflow.
+
+[ ... ]
+
+> +	/* Clear the queued flag before the running one. */
+> +	WRITE_ONCE(idev->recover_seq, READ_ONCE(idev->recover_seq) + 1);
+> +	WRITE_ONCE(idev->recover_pending, false);
+> +	WRITE_ONCE(idev->recovering, false);
+> +
+> +	/* A request waiting out the reset is looking at that flag. */
+> +	wake_up(&idev->wq);
+> +
+> +	if (!READ_ONCE(idev->stopping))
+> +		thc_interrupt_enable(idev->thc, true);
 > +}
 
 [Severity: Medium]
-Should thc_ipts_suspend() call hid_driver_suspend() and thc_ipts_resume()
-call hid_driver_reset_resume() when keeping idev->hid registered across a
-hardware reset?
+Can clearing recover_pending and recovering before unmasking the interrupt
+leave a write stalled or unmask a newly queued error interrupt?
 
-hid_bus_type has no PM callbacks of its own, so bound HID drivers only learn
-about system sleep and controller resets when the transport driver invokes
-those helpers.  Because thc_ipts_hid_add() registers a generic BUS_PCI HID
-device using the controller's vendor/product IDs and report descriptor,
-drivers such as hid-multitouch or wacom can bind; without
-hid_driver_reset_resume(), mt_reset_resume() never runs after resume to
-release stuck multitouch slots or restore device modes.
+CPU0 (thc_ipts_recover)    CPU1 (thc_ipts_send)     CPU2 (thc_ipts_stop)
+recover_pending =3D false
+recovering =3D false
+wake_up(&idev->wq)
+                           mutex_lock(&tx_lock)
+                           thc_dma_write()
+                                                    stopping =3D true
+                                                    mutex_lock(&tx_lock)
+sees stopping =3D=3D true
+skips interrupt_enable     <-- IRQ stays masked;
+                               CPU1 & CPU2 stall 1s
 
-> +
-> +static int thc_ipts_resume(struct device *dev)
-> +{
-> +	struct thc_ipts *idev =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	/*
-> +	 * A restore brings the global enable back while the port is down: mask
-> +	 * before starting; the HID device stays registered.
-> +	 */
-> +	thc_interrupt_enable(idev->thc, false);
-> +
-> +	ret =3D thc_ipts_start(idev);
+When CPU1 is thc_ipts_get_feature(), that timeout also sets feature_off =3D
+true and shuts off the feature channel until restart.
 
-[Severity: Medium]
-Can thc_ipts_buf_alloc() overflow idev->feature or idev->desc on resume if
-the controller reports a larger max_rx within the same 4 KiB page?
+Separately, if a shared INTx interrupt triggers a new transfer error
+between clearing recovering and calling thc_interrupt_enable(),
+thc_ipts_thread() sets recover_pending =3D true and leaves the level-trigge=
+red
+line masked, only for this thc_ipts_recover() to unmask it without checking
+recover_pending.
 
-On probe, thc_ipts_buf_alloc() rounds idev->max_rx up to SZ_4K for
-idev->rx_frame and stores that rounded size in idev->buf_rx, but allocates
-idev->desc and idev->feature with the unrounded idev->max_rx:
+[ ... ]
 
-drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c:thc_ipts_buf_alloc() {
-	size_t rx =3D round_up(idev->max_rx, SZ_4K);
-
-	if (idev->rx_frame) {
-		if (rx <=3D idev->buf_rx && idev->max_tx <=3D idev->buf_tx)
-			return 0;
-    ...
-	idev->desc =3D kmalloc(idev->max_rx, GFP_KERNEL);
-	idev->feature =3D kmalloc(idev->max_rx, GFP_KERNEL);
-    ...
-	idev->buf_rx =3D rx;
-}
-
-On resume, thc_ipts_start() updates idev->max_rx from idev->cfg before
-calling thc_ipts_dma_start() -> thc_ipts_buf_alloc().  If max_rx grows
-without crossing the 4 KiB boundary (for example from 2048 to 4096 bytes),
-the reuse check returns early without reallocating, and thc_ipts_feature()
-copies up to the new idev->max_rx into the smaller idev->feature buffer,
-causing a slab heap out-of-bounds write.  Allocating idev->desc and
-idev->feature with size rx, or tracking their unrounded size, would avoid
-this.
-
-[Severity: Medium]
-Can thc_ipts_buf_alloc() free idev->tx_frame and idev->feature while a
-concurrent HID request is still using them?
-
-Keeping idev->hid registered across sleep allows non-freezable callers such
-as hidinput_led_worker() on system_wq to invoke thc_ipts_send() during
-resume.  thc_ipts_send() reads idev->tx_frame before acquiring idev->tx_loc=
-k,
-while thc_ipts_buf_alloc() frees and reallocates the buffers without holding
-idev->tx_lock or idev->feature_lock:
-
-CPU0 (resume)                       CPU1 (hidinput_led_worker)
-thc_ipts_resume()                   thc_ipts_send()
-  thc_ipts_start()                    frame =3D idev->tx_frame;
-    ...                               mutex_lock(&idev->tx_lock);
-    thc_ipts_buf_alloc()
-      thc_ipts_buf_free()
-        kfree(idev->tx_frame);
-      idev->tx_frame =3D kmalloc(...);
-    idev->state =3D THC_IPTS_UP;
-                                      put_unaligned_le32(..., frame);
-                                        <-- use-after-free
-
-The same missing synchronization affects idev->feature: a concurrent
-thc_ipts_get_feature() copying from idev->feature under idev->feature_lock
-can hit a use-after-free or NULL pointer dereference when
-thc_ipts_buf_alloc() replaces it.  Reading idev->tx_frame after taking
-idev->tx_lock and holding tx_lock and feature_lock around buffer replacement
-would close both races.
-
-[Severity: Medium]
-Can thc_ipts_start() clearing idev->stopping and idev->feature_off without
-idev->feature_lock permanently disable feature reports?
-
-thc_ipts_stop() sets idev->stopping =3D true and wakes idev->wq, but does n=
-ot
-increment idev->recover_seq or synchronize with idev->feature_lock.  On
-resume (for example after an aborted suspend), thc_ipts_start() immediately
-clears idev->stopping and idev->feature_off:
-
-CPU0 (suspend / resume)             CPU1 (thc_ipts_get_feature)
-                                    wait_event_timeout(&idev->wq, ...)
-thc_ipts_stop()
-  idev->stopping =3D true;
-  wake_up(&idev->wq);
-thc_ipts_start()
-  idev->stopping =3D false;
-  idev->feature_off =3D false;
-                                    mutex_lock(&idev->feature_lock);
-                                    /* !feature_done, stopping =3D=3D false=
- */
-                                    ret =3D -ETIMEDOUT;
-                                    idev->feature_off =3D true;
-                                      <-- channel stays shut
-
-Because stopping is already false and recover_seq did not advance,
-thc_ipts_get_feature() treats the suspend-dropped reply as a timeout and
-sets idev->feature_off =3D true, making all subsequent feature queries fail
-with -EIO until the next sleep cycle.  In addition, the unlocked
-WRITE_ONCE(idev->feature_off, false) in thc_ipts_start() has a data race
-with the plain idev->feature_off read under idev->feature_lock in
-thc_ipts_get_feature().
-
-[Severity: Medium]
-Can enabling interrupts before setting THC_IPTS_UP in thc_ipts_start()
-clobber a failed recovery state on resume?
-
-On resume idev->hid is already non-NULL, so thc_ipts_start() publishes
-THC_IPTS_DMA, calls thc_interrupt_enable(idev->thc, true), and only then
-writes idev->state =3D THC_IPTS_UP:
-
-CPU0 (resume)                       CPU1 (irq / recover_work)
-thc_ipts_start()
-  idev->state =3D THC_IPTS_DMA;
-  thc_interrupt_enable(..., true);
-                                    thc_ipts_thread()
-                                      thc_ipts_request_recover()
-                                    thc_ipts_recover()
-                                      thc_rxdma_reset() fails
-                                      idev->state =3D THC_IPTS_CONFIG;
-  if (READ_ONCE(idev->hid))
-    idev->state =3D THC_IPTS_UP;
-      <-- overwrites THC_IPTS_CONFIG
-
-Once THC_IPTS_CONFIG is overwritten back to THC_IPTS_UP, later
-thc_ipts_send() calls submit writes to a masked engine and stall until
-timeout instead of failing with -ENODEV, and a shared IRQ causes
-thc_ipts_thread() to unmask the failed engine.  A shared IRQ arriving
-between setting THC_IPTS_DMA and calling thc_interrupt_enable(..., true) can
-also schedule thc_ipts_recover() only for thc_ipts_start() to unmask
-interrupts concurrently with thc_rxdma_reset().
-
-> +	if (ret)
+> +	/* The descriptor handshake needs the port, so the device goes last. */
+> +	ret =3D thc_ipts_hid_add(idev);
+> +	if (ret) {
 > +		thc_ipts_stop(idev);
+> +		thc_ipts_buf_free(idev);
+> +		devm_free_irq(idev->dev, idev->irq, idev);
+> +		return ret;
+> +	}
+> +	WRITE_ONCE(idev->state, THC_IPTS_UP);
 
 [Severity: Medium]
-Does thc_ipts_stop() skip re-quiescing the THC port if
-thc_ipts_touch_set(idev, true) fails inside thc_ipts_start()?
+Can this unconditional write to THC_IPTS_UP clobber a THC_IPTS_CONFIG
+downgrade from a failed thc_ipts_recover()?
 
-thc_ipts_start() calls thc_interrupt_quiesce(idev->thc, false) before
-thc_ipts_touch_set(idev, true), and only advances idev->state from
-THC_IPTS_RESET to THC_IPTS_CONFIG after thc_ipts_touch_set() succeeds.  When
-thc_ipts_touch_set() fails, the unwind call to thc_ipts_stop() guards
-thc_interrupt_quiesce(idev->thc, true) with READ_ONCE(idev->state) >=3D
-THC_IPTS_CONFIG, leaving the port unquiesced while moving idev->state to
-THC_IPTS_DOWN.
+Interrupts are already enabled when thc_ipts_hid_add() runs.  If a transfer
+error occurs and thc_rxdma_reset() fails inside thc_ipts_recover(), the
+worker sets idev->state to THC_IPTS_CONFIG and leaves interrupts masked,
+only for thc_ipts_probe() to overwrite idev->state with THC_IPTS_UP (the
+same race exists in thc_ipts_start(), which enables interrupts before
+writing THC_IPTS_UP on resume).
+
+With state back at THC_IPTS_UP, later thc_ipts_send() calls hang until
+timeout instead of failing with -ENODEV, and any shared INTx interrupt
+passes thc_ipts_hardirq() and causes thc_ipts_thread() to unmask the broken
+engine.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796968819.gi=
-t.emfox@debian.org?part=3D5
+t.emfox@debian.org?part=3D6

@@ -1,72 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797106299;
-	b=I+vh93dkAQWPmDF+nTlJwGNsRPibIZDHPP0BjaZnPIpkCPVwgyN95wEZp5wYQPXZsxbh
-	 WzzrtlqV2fl6gXvAkqmOk3OXWZs9nmJVwhfszLtSHGgqd30H4fT5jJTfexJfYTvCbuFU9
-	 Q1871NUtEgMt7XfsdFHxPc/UfNceSulfZvIIs/dh5RXW50fxLhCU7OBeixulItmx3iDK1
-	 BnGWErsTwP8z4cONl/Yga1kbbvb73jEvjd5uIf6xAjbGWYFMEr2n2vscuzCPATpaabJrQ
-	 P8cJXq1WQ3CR6o+rPyetlPM5HvYDuK7PMNf0xSOe+h3Eh63Pi2ywNkChYIWBxrL3O/A==
+	t=1797108799;
+	b=rohF07OKt+j7ftiY479OaEaF5BlVgPEo0P/U1useQLvmEr6C+gLaokoWKPoFk8UVQDLl
+	 +csjt0HLbVTykniWiYT7ZXQCHGAhvq1c/WsFUQvPKedbLmLPS/sir+1Z5cifsV57aAK1P
+	 E18afT7mW/kYOEBfNCOGeJZ+jhzou8wrj5dwDgRbde1UmIgwPYb+JTt3DdUCmMGfmzhpf
+	 M97C3lclOPkkcAfHmJ5rwYkTrIIpO5AFG2TV0ng0CCH6YDYFIji7fFQ+qgJERjih1qgZ2
+	 dvzIFHr3+VFTU24D4Dq3UOtuBWVrX4zfxrtpe9NCivAoaEK0GOx4x5FE4fQvZ30jMZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797106299;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=h73prjCqdbnFvJHAmZJCY/t2PXCMYQ7GSmZrue5ILfU=;
-	b=niO+BkaorDnPMRLSzYpuKfPYcmdG5S9T3JOz4/MFK9ubmLJ9U1pVR4azKqtx48AvC/SP
-	 RHwoCdar48P3zv2EdUtj53pjg6jAmloi1Se958TacigAFDPnBZbro8mzXYYVq1mOoGh0i
-	 0ni472quKqXgjRdY//RiRmyj1PwwonldhscOa+Br5tbgJhvtkGG+flUu1iBHz0WxNUcj7
-	 SdcbN5o8jcUa/THALCptjStuNs4iuQjrPcvGubGekwfq64Fqqeg37EZKc8ZX0E41p4A5a
-	 KVbFCy0N8+87JWF53WgIwjuhIwrP8NXUXjrWktl4A2UGEsSuDOhtnXjEEh/8dS/iQYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108799;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oly3wv8QPdG/Q7BAMqjiO1lIFLdQNVeGLN6PzJN6VcU=;
+	b=De9Vg6Vd0W3jxaSBGESeB0sw6ry9RBgnJ2ZaEfOJpgXlCRwXLhQOqBTB5mPSjTRihFZt
+	 0zYWj3TNy2UNOJlXjo6utrHvvTrXdjaYcOSjONhtAfC7CsQqwxTXg2a6FP6aM06qjKoRF
+	 a/CUVRePFy8C6avAYO/l3phdIQPGOlEhAUyQI8gHjD+ewjohwh2WzDFVebznT4GmlN61O
+	 rwBSlBrKjCAHfWxagKTOKaEOA7dFUDFLWGHfTXudhCJTcpzkqnCIpo4ZfyrXl6qpb+aGB
+	 MVc+Fatn4N3+BKSI9u1+z0mkngLLeTBnH1jaA6iAgSj/Z5ArL/7Z0kuc21bNT2IFTNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="Yyz/z/EO";
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9L8TAgX;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE5E9606A31A
-	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 20:11:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE5E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F15F606A31D
+	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 20:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F15F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Yyz/z/EO
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id cSKCxe89GV16IcTRRxV8Fo; Sat, 12 Dec 2026 20:11:37 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cTRRxJDlpdTimcTRRx2KEK; Sat, 12 Dec 2026 20:11:37 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b1daa79
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=8u7tZLbfe8Qi9xcGcoAA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=h73prjCqdbnFvJHAmZJCY/t2PXCMYQ7GSmZrue5ILfU=; b=Yyz/z/EOt6jd
-	jfp3gZWuhzDYmgSs0Gamt01rwvkBbzJ1gVonq1dXpBiTUgxLEtOJ+yQyhZ+CvktGR0j2Mzc3VQr2y
-	Y/kewyzm6UJ9HobDXvvLKA6zkUgtkXxx+c5z5xsCtI4JvDtY2vGAbB3u9fmXsCS6HwSYzn0EfByfY
-	Ne5X+veRjHC3VuvhQaodgeFvwz/Psuxa/66sdC/K9edvGy4UP3gEevOMb1WVtlEOq7LAsHRLAPU82
-	+tebenQ4LkmaKI3o/eO+GhWMxMgmMvIp+XmwOAcAx15VzcjB/bqoxxpqnJX9Yetw0YGCFyD+PPMNJ
-	IJVrRAPRueists9s+gw5LQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42598)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcTRQ-00000002dCH-3FaM;
-	Sun, 13 Dec 2026 01:41:36 +0530
-Message-ID: <fbed396e-a5b5-4b16-aefd-8aa50046f132@roeck-us.net>
-Date: Sat, 12 Dec 2026 12:11:35 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9L8TAgX
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so12014775e9.1
+        for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 12:53:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797108797; x=1797713597; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oly3wv8QPdG/Q7BAMqjiO1lIFLdQNVeGLN6PzJN6VcU=;
+        b=f9L8TAgXJKF979SeMHY63GV08ZHxVpBW1j8AIQhMJDZwO3Vsu/O3jgzFIBLFVGSghD
+         QTWxxzcsw52rgOZSuq0U+0+BO8JctQVP49jCbSRIG3ePKqKUB5GsiEt0sh0G6XZdb3Pm
+         t9oDDOrQXzmZn0oG+4f5yScs2yKX2BO1phWMI/J9V7hfdNmv8hIOJvV9eUiJK5knXFhJ
+         ufFMTfufPC0cG/7phPRfs5Vx02dh8AWFmWiuf5vgQFwZNN0JXZssCSYmZpRB6AwM4ibE
+         uMVOHsd3N6TXCew+VJreD6dIdFZUtaeQcVWYOIcZifdE1PtmvaFQ1kMgMfDCZlU14QsL
+         epqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797108797; x=1797713597;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oly3wv8QPdG/Q7BAMqjiO1lIFLdQNVeGLN6PzJN6VcU=;
+        b=UUVlufL8kYyYgLJ0Ef3hVo0V8+VsHdK0tkPMt+4beY82UqvQGThqJgPgfS5JA8H3AL
+         yhNd8mWVoU3UWrmx2Op9xlO76c8NNpDRGLje8mPjTxKwqofmRSSynC3wXrGggfy6cXrR
+         2TtZzCBs7xJu8NyryYozmWw9QdbanxWMD1G+g7aT1PSa6BLNW0f3c5Pfl1LtIHudMf7F
+         XSv9+SZ3pXDJG4rMzmBcdOu25oF+yGjf8PVQgruitUtgKXR8esv6aIbcDHR5vNwTzvnZ
+         nLz3klgyDIFxVM6uUlL8nFZPJtn1TknYzo5JMJ2aokL+HERIX3rdOIDQ4u+tLgPCzW1n
+         S/cw==
+X-Forwarded-Encrypted: i=1; AL+hErGb5Ml7ltVMCvbSItHQjbZuNlP2i1IiAVqyU29LVOpE8NKZrVlB8MPXBYRUxtkV2RhPM7n0MIu5Ej3fog==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+yXWmip0lfgqzcPHeW/R1VYxxL+6lTPEU8iEOBSZF3UgYzLfIW
+	X4B2M28gn9k/Mq0p6WqmcLTZEZug+912kmBWBcDFMuKfhAHuIQLnUhZd
+X-Gm-Gg: AZFdTZcZ7mldrWx78SzV5sK6MC9dR5hzLpQLMW+8/QfbIi+CkeYK0tv2GwOC5lbyKGs
+	mgW/ift4Gf3b9zdE366up6cYaaXtlzU4rno/lk3vFi+X8P3zdj//hwpr0Oy43DhSjCZrIAF4KY7
+	YLT3CI+R0tIjEDhLge/2OYIMHqYuFEerigggEDPS4VR8cD3LFjHRsCYf2or16QUZROq+AvbQxkm
+	c0VoOGzvVU6DT1AtNNGASBIY7nrxekSWOLmjGCeaLXVgLxiH9vjB+aPLiMiuxoepiQi8eNXFqD4
+	8JLTOEDNgmJ7YpXusFzUzt3m5PC24ehPa2R7O+jAPalvDsl+wQaO7nopCqn14QuPvNJTAHkjImi
+	IMAqOEv1AU8NNLi6uS8jSrI5z2XyGa3GstYfXzCzWQTVXd+CJVoyClJ2EsbQHMvfvbwDx0nT8s0
+	6zXn5yanWq3pjY3U+zxwStn3F7ZDjZZnOt9/V6tNYfncBstg3XiBzTL9Lzour4KfibZGppOWMOl
+	MMkbXMIsdcHbHLuApeguxumo/CIpZkkQ24Ne2VgsimXMTL3L8libkKk/qXmNjvgBT6H+QHDyBsT
+	/dCVrKNjQmQCSeBzzWIJuFf+qxoNs7bUNmBzJWAjRi/+LEHzHq3TtfzmOZilqCYrYXahtmZ6X+Z
+	HnhtF4T4FmwiPWOb70tB1dztiaLzGztONZH/2CMXPQTDGP8Z0DH8003tbbeatxU8wh03G
+X-Received: by 2002:a05:600c:870c:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bc34d87280mr48881935e9.35.1797108796719;
+        Sat, 12 Dec 2026 12:53:16 -0800 (PST)
+Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0df60sm69509725e9.0.2026.12.12.12.53.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 12:53:16 -0800 (PST)
+From: David Melikidze <mezigore@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Mario Limonciello <superm1@kernel.org>,
+	linux-input@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] HID: acer-ec: Add Acer Predator Atlas 8 EC driver
+Date: Sat, 12 Dec 2026 20:53:07 +0000
+Message-ID: <20261212205307.35307-1-mezigore@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -76,197 +98,422 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] hwmon: (acer-aspire14-ec) Add platform profile support
-To: sashiko-reviews@lists.linux.dev, Ethan Jimmy <duhxu0@gmail.com>,
- linux-hwmon@vger.kernel.org
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-References: <20261212191400.6926-1-duhxu0@gmail.com>
- <sashiko-outbox-265957@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-265957@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcTRQ-00000002dCH-3FaM
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:42598
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFlx+vNwXiFEonv1LuRs8eYMY+U1Rp+2s7LA4T1CjaYnWJ4x+Vl9shQQA/P0mD6KDyrFtTmgyC0lLUmlPz9Olk+kHBtDrNvwcFk3HzuRuyBoIvQmd3Zp
- llT0v0GIBkF8CvorgPEF2czhIulLLsUs2w0bC5FNfZ75DXuFNs7wnxrITsSaAsz84BVAMrfvS1UbmFmLmNXAGdnOu8ZessecvdRjJgt2SEnsN3f2WaPDTGdX
+Content-Transfer-Encoding: 8bit
 
-On 12/12/26 11:23, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] hwmon: acer-aspire14-ec registers platform_profile directly in
->    drivers/hwmon/
-> - [Low] hwmon: unconditional depends on ACPI narrows acer-aspire14-ec
->    COMPILE_TEST
-> --
-> 
-> commit 875996e69dad10eac5ea77e4067bb6344e38755e
-> Author: Ethan Jimmy <duhxu0@gmail.com>
-> 
-> hwmon: (acer-aspire14-ec) Add platform profile support
-> 
-> This commit adds ACPI platform profile support (quiet, balanced, and
-> performance modes) to the acer-aspire14-ec driver, sharing a common HID
-> exchange helper serialized with the hwmon lock.
-> 
->> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
->> index cd1478ada259c..287f8dcb24653 100644
->> --- a/drivers/hwmon/Kconfig
->> +++ b/drivers/hwmon/Kconfig
->> @@ -68,11 +68,13 @@ config SENSORS_ABITUGURU3
->>   	  will be called abituguru3.
->>   
->>   config SENSORS_ACER_ASPIRE14_EC
->> -	tristate "Acer Aspire 14 AI EC fan sensor"
->> +	tristate "Acer Aspire 14 AI EC fan sensor and performance profile"
->>   	depends on HID
->>   	depends on X86 || COMPILE_TEST
->>   	depends on DMI || COMPILE_TEST
->>   	depends on I2C_HID_ACPI || I2C_HID_OF || COMPILE_TEST
->> +	depends on ACPI
->> +	select ACPI_PLATFORM_PROFILE
-> 
-> [Severity: Low]
-> Does the unconditional depends on ACPI break COMPILE_TEST builds on
-> non-ACPI architectures and CONFIG_ACPI=n configurations?
-> 
-> The preceding lines allow non-x86 and non-ACPI build testing and list
-> I2C_HID_OF, which becomes unreachable without CONFIG_ACPI.  Gating
-> platform profile support on CONFIG_ACPI_PLATFORM_PROFILE (or splitting it
-> into an auxiliary driver) would preserve non-ACPI build coverage.
-> 
+The Acer Predator Atlas 8 handheld (PA08-I51) has an embedded controller
+connected as an I2C HID device (ACPI 1025174B). Acer's Windows software
+selects the firmware performance modes (Turbo, Balanced, Quiet) through
+vendor feature report 0xa0: the host sets the report with a request and
+gets it back with the reply. Each mode makes the firmware program its own
+CPU package power limits.
 
-ACPI_PLATFORM_PROFILE is a selected option, so a dependency won't work.
-At the same time, platform_profile_register() does not provide a dummy,
-so the dependency is hard.
+Add a HID driver that exposes these modes as a platform profile with the
+choices quiet, balanced and performance. low-power is accepted as a
+hidden choice, so the legacy platform_profile interface still offers it
+next to the Intel SoC power slider, whose choices are low-power, balanced
+and performance. The firmware's manual mode, used only by the Windows
+software, is reported as custom.
 
-The real problem is that the code is supposed to work with ACPI disabled,
-so the above is not acceptable. I would suggest to use something like
+The EC's input devices and hidraw stay as they are with hid-generic; the
+EC also answers other queries over the same report, such as its
+temperature and fan speed sensors.
 
-	select ACPI_PLATFORM_PROFILE if ACPI
+Tested on a PA08-I51 (BIOS V1.05): the driver binds with the EC's input
+devices (keyboard, radio control) and hidraw as with hid-generic; each
+profile reaches the EC and reads back, and the firmware sets PL1/PL2 to
+30/45 W (quiet), 35/65 W (balanced) and 40/65 W (performance); low-power
+set through the legacy interface reads back as low-power for both
+handlers and is kept across s2idle; unbinding hands the device back to
+hid-generic.
 
-and add IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE) around
-platform_profile_register() and platform_profile_remove()
-in the driver (and make sure that it builds with CONFIG_ACPI=n).
+This patch was prepared with an LLM coding assistant (opencode with
+Claude Opus 5.5); I reviewed it and tested it on the device.
 
-On a higher level, though: This is a HID driver. What does it
-have to do with ACPI in the first place ? The dependency on ACPI
-seems to be random just because [for whatever reason] platform
-profile support is restricted to systems with ACPI enabled. The
-actual platform profile support in drivers/acpi/platform_profile.c
-does not use ACPI at all and should, at least theoretically, work
-just fine without it.
+Signed-off-by: David Melikidze <mezigore@gmail.com>
+---
+Changes in v2:
+- Select PLATFORM_PROFILE instead of ACPI_PLATFORM_PROFILE and drop the
+  ACPI dependency: the symbol is renamed by "platform profile: Extract
+  the core from ACPI" (pm tree, in linux-next), and the driver uses no
+  ACPI API. (Sashiko)
+- Start the device like hid-generic (HID_QUIRK_INPUT_PER_APP,
+  HID_CONNECT_DEFAULT). v1 connected only hidraw, which dropped the EC's
+  input devices (a keyboard and a radio control device) while the driver
+  was bound, and failed to bind without hidraw. (Sashiko, for the hidraw
+  part)
+- Drop re-selecting the mode on probe. The reason given in v1 was wrong:
+  the fans stayed idle on my unit because its EC was in a stuck state.
+  After an EC reset the firmware's automatic fan control works normally
+  after boot without any mode being selected. Without it the driver keeps
+  no EC state, so there is nothing to restore after resume or
+  hibernation. (Sashiko)
+- Check that a reply belongs to its request: the reply to a set command
+  has 0xff at byte 5, the reply to a get command has the mode there. In
+  testing the EC always replied at once, also with no delay between the
+  request and reading the reply, so stale replies were not seen. (Sashiko)
+- Do not sleep after the last failed retry. (Sashiko)
+- Based on next-20261211, where it is built and linked; tested on the
+  device with the same source on 7.3.
 
-Maybe I am missing something, but this dependency on ACPI needs
-to be explained in the commit message and in the driver.
+v1: https://lore.kernel.org/r/20261212152702.12135-1-mezigore@gmail.com
 
-> [ ... ]
-> 
->> diff --git a/drivers/hwmon/acer-aspire14-ec.c b/drivers/hwmon/acer-aspire14-ec.c
->> index 58a60f1c6d4d9..1fe2bb8703307 100644
->> --- a/drivers/hwmon/acer-aspire14-ec.c
->> +++ b/drivers/hwmon/acer-aspire14-ec.c
-> 
-> [ ... ]
-> 
->> @@ -187,18 +282,30 @@ static int acer_aspire14_probe(struct hid_device *hdev,
->>   	else
->>   		hid_dbg(hdev, "initial fan speed %ld RPM\n", rpm);
->>   
->> -	hwmon_dev =
->> +	data->hwmon_dev =
->>   		hwmon_device_register_with_info(&hdev->dev, "aspire14_ec", data,
->>   						&acer_aspire14_chip_info, NULL);
->> -	if (IS_ERR(hwmon_dev)) {
->> -		ret = PTR_ERR(hwmon_dev);
->> -		hid_warn(hdev, "failed to register hwmon: %pe\n", hwmon_dev);
->> +	if (IS_ERR(data->hwmon_dev)) {
->> +		ret = PTR_ERR(data->hwmon_dev);
->> +		hid_warn(hdev, "failed to register hwmon: %pe\n",
->> +			 data->hwmon_dev);
->>   		goto stop;
->>   	}
->> -	data->hwmon_dev = hwmon_dev;
->> +
->> +	data->ppdev = platform_profile_register(&hdev->dev, "acer-aspire14-ec",
->> +						data,
->> +						&acer_aspire14_profile_ops);
-> 
-> [Severity: Low]
-> Should the platform profile handler be split out into an auxiliary device
-> driver under drivers/platform/x86/ instead of registering it directly in
-> drivers/hwmon/?
-> 
-> Hwmon policy is to delegate secondary non-hwmon functions to auxiliary
-> drivers in their own subsystem directory (as drivers/hwmon/ltc4283.c does
-> for GPIO).  This would be the only driver in drivers/hwmon/ calling
-> platform_profile_register(), bypassing platform-driver-x86 review.
-> 
+ MAINTAINERS               |   6 +
+ drivers/hid/Kconfig       |  11 ++
+ drivers/hid/Makefile      |   1 +
+ drivers/hid/hid-acer-ec.c | 278 ++++++++++++++++++++++++++++++++++++++
+ drivers/hid/hid-ids.h     |   3 +
+ 5 files changed, 299 insertions(+)
+ create mode 100644 drivers/hid/hid-acer-ec.c
 
-I am ok with that in this case; an auxiliary driver would not add much if
-any value since the profile functions are not really device functions.
-
-Thanks,
-Guenter
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a6474e59d..9030f66ce 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -288,6 +288,12 @@ S:	Maintained
+ W:	http://piie.net/?section=acerhdf
+ F:	drivers/platform/x86/acerhdf.c
+ 
++ACER PREDATOR ATLAS 8 EC DRIVER
++M:	David Melikidze <mezigore@gmail.com>
++L:	linux-input@vger.kernel.org
++S:	Maintained
++F:	drivers/hid/hid-acer-ec.c
++
+ ACER WMI LAPTOP EXTRAS
+ M:	"Lee, Chun-Yi" <jlee@suse.com>
+ L:	platform-driver-x86@vger.kernel.org
+diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+index 7c4c47afb..f804127fa 100644
+--- a/drivers/hid/Kconfig
++++ b/drivers/hid/Kconfig
+@@ -122,6 +122,17 @@ config HID_ACCUTOUCH
+ 
+ 	  Say Y here if you have a Accutouch 2216 touch controller.
+ 
++config HID_ACER_EC
++	tristate "Acer Predator Atlas 8 embedded controller"
++	select PLATFORM_PROFILE
++	help
++	  Support for the embedded controller of the Acer Predator Atlas 8
++	  handheld, connected as an I2C HID device. It exposes the firmware's
++	  performance modes as a platform profile.
++
++	  To compile this driver as a module, choose M here: the module will
++	  be called hid-acer-ec.
++
+ config HID_ACRUX
+ 	tristate "ACRUX game controller support"
+ 	help
+diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
+index 895919dcb..e80776d24 100644
+--- a/drivers/hid/Makefile
++++ b/drivers/hid/Makefile
+@@ -26,6 +26,7 @@ hid-wiimote-$(CONFIG_DEBUG_FS)	+= hid-wiimote-debug.o
+ 
+ obj-$(CONFIG_HID_A4TECH)	+= hid-a4tech.o
+ obj-$(CONFIG_HID_ACCUTOUCH)	+= hid-accutouch.o
++obj-$(CONFIG_HID_ACER_EC)	+= hid-acer-ec.o
+ obj-$(CONFIG_HID_ALPS)		+= hid-alps.o
+ obj-$(CONFIG_HID_ACRUX)		+= hid-axff.o
+ obj-$(CONFIG_HID_APPLE)		+= hid-apple.o
+diff --git a/drivers/hid/hid-acer-ec.c b/drivers/hid/hid-acer-ec.c
+new file mode 100644
+index 000000000..7707e31cb
+--- /dev/null
++++ b/drivers/hid/hid-acer-ec.c
+@@ -0,0 +1,278 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * HID driver for the embedded controller of the Acer Predator Atlas 8
++ *
++ * The EC is an I2C HID device that takes commands through feature report 0xa0:
++ * the host sets the report with a request and gets it back with the reply.
++ * This driver exposes the firmware's performance modes as a platform profile.
++ *
++ * Copyright (c) 2026 David Melikidze <mezigore@gmail.com>
++ */
++
++#include <linux/cleanup.h>
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/hid.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/platform_profile.h>
++#include <linux/slab.h>
++
++#include "hid-ids.h"
++
++#define ACER_EC_REPORT_ID	0xa0
++#define ACER_EC_REPORT_SIZE	65
++#define ACER_EC_REQUEST		0xa0
++#define ACER_EC_REPLY		0xe0
++#define ACER_EC_RETRIES		3
++
++#define ACER_EC_CMD_MODE	0x01
++#define ACER_EC_MODE_SET	0x01
++#define ACER_EC_MODE_GET	0x02
++
++enum acer_ec_mode {
++	ACER_EC_MODE_TURBO	= 0,
++	ACER_EC_MODE_BALANCED	= 1,
++	ACER_EC_MODE_QUIET	= 2,
++	ACER_EC_MODE_MANUAL	= 3,
++};
++
++struct acer_ec {
++	struct hid_device *hdev;
++	struct device *ppdev;
++	struct mutex lock;	/* serialises request/reply pairs */
++	u8 *buf;
++	enum platform_profile_option profile;	/* last profile requested */
++};
++
++/*
++ * Request: <id> 00 a0 <cmd> <args...>, reply: <id> 00 e0 <cmd> 00 <data...>.
++ * Unused reply bytes read 0xff, so the reply to a set command has 0xff at
++ * byte 5 and the reply to a get command has data there. Check that the reply
++ * belongs to the request and retry if it does not.
++ */
++static int acer_ec_query(struct acer_ec *ec, const u8 *req, size_t len,
++			 bool data)
++{
++	bool has_data;
++	int ret, i;
++
++	lockdep_assert_held(&ec->lock);
++
++	for (i = 0; i < ACER_EC_RETRIES; i++) {
++		memset(ec->buf, 0, ACER_EC_REPORT_SIZE);
++		ec->buf[0] = ACER_EC_REPORT_ID;
++		ec->buf[2] = ACER_EC_REQUEST;
++		memcpy(&ec->buf[3], req, len);
++		ret = hid_hw_raw_request(ec->hdev, ACER_EC_REPORT_ID, ec->buf,
++					 ACER_EC_REPORT_SIZE, HID_FEATURE_REPORT,
++					 HID_REQ_SET_REPORT);
++		if (ret < 0)
++			return ret;
++
++		msleep(30);
++
++		memset(ec->buf, 0, ACER_EC_REPORT_SIZE);
++		ec->buf[0] = ACER_EC_REPORT_ID;
++		ret = hid_hw_raw_request(ec->hdev, ACER_EC_REPORT_ID, ec->buf,
++					 ACER_EC_REPORT_SIZE, HID_FEATURE_REPORT,
++					 HID_REQ_GET_REPORT);
++		if (ret < 0)
++			return ret;
++
++		has_data = ec->buf[5] != 0xff;
++		if (ret >= 6 && ec->buf[2] == ACER_EC_REPLY &&
++		    ec->buf[3] == req[0] && has_data == data)
++			return 0;
++
++		if (i + 1 < ACER_EC_RETRIES)
++			msleep(100);
++	}
++
++	return -EIO;
++}
++
++static int acer_ec_get_mode(struct acer_ec *ec, u8 *mode)
++{
++	static const u8 req[] = { ACER_EC_CMD_MODE, 0x00, ACER_EC_MODE_GET };
++	int ret;
++
++	ret = acer_ec_query(ec, req, sizeof(req), true);
++	if (ret)
++		return ret;
++
++	*mode = ec->buf[5];
++	return 0;
++}
++
++static int acer_ec_set_mode(struct acer_ec *ec, u8 mode)
++{
++	const u8 req[] = { ACER_EC_CMD_MODE, 0x00, ACER_EC_MODE_SET, mode };
++
++	return acer_ec_query(ec, req, sizeof(req), false);
++}
++
++static int acer_ec_profile_to_mode(enum platform_profile_option profile)
++{
++	switch (profile) {
++	case PLATFORM_PROFILE_LOW_POWER:
++	case PLATFORM_PROFILE_QUIET:
++		return ACER_EC_MODE_QUIET;
++	case PLATFORM_PROFILE_BALANCED:
++		return ACER_EC_MODE_BALANCED;
++	case PLATFORM_PROFILE_PERFORMANCE:
++		return ACER_EC_MODE_TURBO;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int acer_ec_profile_probe(void *drvdata, unsigned long *choices)
++{
++	set_bit(PLATFORM_PROFILE_QUIET, choices);
++	set_bit(PLATFORM_PROFILE_BALANCED, choices);
++	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
++
++	return 0;
++}
++
++/* Keep "low-power" available when combined with the Intel SoC power slider */
++static int acer_ec_profile_hidden_choices(void *drvdata, unsigned long *choices)
++{
++	set_bit(PLATFORM_PROFILE_LOW_POWER, choices);
++
++	return 0;
++}
++
++static int acer_ec_profile_get(struct device *dev,
++			       enum platform_profile_option *profile)
++{
++	struct acer_ec *ec = dev_get_drvdata(dev);
++	u8 mode;
++	int ret;
++
++	scoped_guard(mutex, &ec->lock) {
++		ret = acer_ec_get_mode(ec, &mode);
++		if (ret)
++			return ret;
++	}
++
++	/* Report a hidden choice back as long as the EC is still in its mode */
++	if (acer_ec_profile_to_mode(ec->profile) == mode) {
++		*profile = ec->profile;
++		return 0;
++	}
++
++	switch (mode) {
++	case ACER_EC_MODE_TURBO:
++		*profile = PLATFORM_PROFILE_PERFORMANCE;
++		break;
++	case ACER_EC_MODE_BALANCED:
++		*profile = PLATFORM_PROFILE_BALANCED;
++		break;
++	case ACER_EC_MODE_QUIET:
++		*profile = PLATFORM_PROFILE_QUIET;
++		break;
++	case ACER_EC_MODE_MANUAL:
++		*profile = PLATFORM_PROFILE_CUSTOM;
++		break;
++	default:
++		return -EIO;
++	}
++
++	return 0;
++}
++
++static int acer_ec_profile_set(struct device *dev,
++			       enum platform_profile_option profile)
++{
++	struct acer_ec *ec = dev_get_drvdata(dev);
++	int mode, ret;
++
++	mode = acer_ec_profile_to_mode(profile);
++	if (mode < 0)
++		return mode;
++
++	guard(mutex)(&ec->lock);
++	ret = acer_ec_set_mode(ec, mode);
++	if (ret)
++		return ret;
++
++	ec->profile = profile;
++	return 0;
++}
++
++static const struct platform_profile_ops acer_ec_profile_ops = {
++	.probe = acer_ec_profile_probe,
++	.hidden_choices = acer_ec_profile_hidden_choices,
++	.profile_get = acer_ec_profile_get,
++	.profile_set = acer_ec_profile_set,
++};
++
++static int acer_ec_probe(struct hid_device *hdev, const struct hid_device_id *id)
++{
++	struct acer_ec *ec;
++	int ret;
++
++	ec = devm_kzalloc(&hdev->dev, sizeof(*ec), GFP_KERNEL);
++	if (!ec)
++		return -ENOMEM;
++
++	ec->buf = devm_kzalloc(&hdev->dev, ACER_EC_REPORT_SIZE, GFP_KERNEL);
++	if (!ec->buf)
++		return -ENOMEM;
++
++	ret = devm_mutex_init(&hdev->dev, &ec->lock);
++	if (ret)
++		return ret;
++
++	ec->hdev = hdev;
++	ec->profile = PLATFORM_PROFILE_LAST;
++	hid_set_drvdata(hdev, ec);
++
++	/* Keep the EC's input devices as hid-generic creates them */
++	hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
++
++	ret = hid_parse(hdev);
++	if (ret)
++		return ret;
++
++	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
++	if (ret)
++		return ret;
++
++	ec->ppdev = platform_profile_register(&hdev->dev, "acer-ec", ec,
++					      &acer_ec_profile_ops);
++	if (IS_ERR(ec->ppdev)) {
++		hid_hw_stop(hdev);
++		return PTR_ERR(ec->ppdev);
++	}
++
++	return 0;
++}
++
++static void acer_ec_remove(struct hid_device *hdev)
++{
++	struct acer_ec *ec = hid_get_drvdata(hdev);
++
++	platform_profile_remove(ec->ppdev);
++	hid_hw_stop(hdev);
++}
++
++static const struct hid_device_id acer_ec_devices[] = {
++	{ HID_I2C_DEVICE(I2C_VENDOR_ID_ACER, I2C_DEVICE_ID_ACER_ATLAS_8_EC) },
++	{ }
++};
++MODULE_DEVICE_TABLE(hid, acer_ec_devices);
++
++static struct hid_driver acer_ec_driver = {
++	.name = "acer-ec",
++	.id_table = acer_ec_devices,
++	.probe = acer_ec_probe,
++	.remove = acer_ec_remove,
++};
++module_hid_driver(acer_ec_driver);
++
++MODULE_AUTHOR("David Melikidze <mezigore@gmail.com>");
++MODULE_DESCRIPTION("HID driver for the Acer Predator Atlas 8 embedded controller");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 13793fa1a..da0934440 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -39,6 +39,9 @@
+ #define USB_DEVICE_ID_ACECAD_FLAIR	0x0004
+ #define USB_DEVICE_ID_ACECAD_302	0x0008
+ 
++#define I2C_VENDOR_ID_ACER		0x1025
++#define I2C_DEVICE_ID_ACER_ATLAS_8_EC	0x174b
++
+ #define USB_VENDOR_ID_ACRUX		0x1a34
+ 
+ #define USB_VENDOR_ID_ACTIONSTAR	0x2101
+-- 
+2.56.1
 

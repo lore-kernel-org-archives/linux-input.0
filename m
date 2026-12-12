@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797068984;
-	b=gjF/fZz88mwMd/qA4Fydlk4cfWzeCZizj/YRXI3jDgtft3gJJmOsNeV7kbq11IqURlcT
-	 ZrUTrqsBiDFnECsKkvesyzD8sMjO1ZxZElQYR9OQN3ulyYTumFpLnupDhGpXUQ02Wlfhb
-	 v3Frk4FywoK7Yq+zjDzoxiuVcPYf2BeB33nP7RX24RfmDo6j9/725ZWeRbuvMPKiRZQ0e
-	 YJwSDdEhgfJFNk774gNUJyn9Djw0MGTN4EyMCJSEWpzAv/oXttSAFY3apCHexmVpX5eLD
-	 9Z/um2MkEFkWm2MlRgrZ4KSUf9MxVGplJ+dZM2rOv8hbV8i/xa+RqMJjd00HRvVS3ZA==
+	t=1797069101;
+	b=V67Z8U3WoJb08eultDBaCqRkMXLTz7KJUMI/z+XVtaK80I/2tIZGrFt+F4YnVWsxtH0C
+	 BUkRkFOEDInzr58xIu2M4XGzgKlpBCO0qTORgylJV6lnJRvOv1YNGgzsoY9JAwbzcmDN/
+	 jijgSO2LzBMb98IolihCBN4zdz7M19pEAu1yjlL+HH3RXWJY31lwNQ8Jv6i2YRf86paLq
+	 0lvo6h8ef/F0HVZRYVIwgEgLoW6IzFjJF5YhAAdaG2dBnd+NnbM9hOficyWIS1QOyb/dd
+	 2ty6dZITKFzkYLOJCnOwvcVIZB5IJ6iJ0AWh4Q+mRHRZE8zyJCjuMcs//1+bh5OTWnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797068984;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ICw0YwRU7dQe/nySq8zYFSNUnBh+i3DdXFnS6o3q958=;
-	b=j6hEBEVBlY1J8407eMyxtj5ChnQUQEmM6FSt4Dorvmvf9BlJ4E9LjXiVPuyeMhh5gcEt
-	 K0CXAQIRpx+ETo4q0PL0a67n8MTjJqS/phBQbpoI1ecZjmbhRVtUl7jJdFIse1oxdPw9P
-	 mH13775qL2RbLZTI8nrfe0z7qzDFykMpJ8ylVfr5YEIThn6R2CbzVIyWUjocm+M0M5AIv
-	 27mrR8x635P2xNYydU9XLqC/JP1h/kCsv/DvCrQO9JtXbGWLUuy2tRwaQqwSAKBe+wy6i
-	 DMYxTGQWJQnuacLPeHX767nC1CanWT2Oy7U3Q0PqYzJMWXUc+uX6L8WvRTuO4MWb7vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069101;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=l1dZT8IrQmmUjaq1VsrD8D0JxAoX/r7r41L8x+kK4co=;
+	b=J/kaxbLLfSoII+r68hz9r+GvuayZ4Rh8UaiHkmRFh8AoRb3tXR0sc+SrL2SbmM0m9gHN
+	 32A21+Yvp/ccPnvv8eMYOkSqzPyOkgYMNqud1XR/jbVnbwsktlrpVT9Fghsr0HMLByuyt
+	 /4CwPpE3w6jVsxJvg5fTT99HG+L+1HVmDqfGJRXrvmSoFlC6flaR83bqUlNBUmszG0ppt
+	 1G3XK1mYjbArCqsSymvR/7ZAksHfAwC/MYtNDlllZQeGAz89QJVQ5IMQDNz8xslEXF7Gj
+	 IjXZhDoP/secG7bIwKFchGOOIB4mYB/V/qdkzCJ+jzEyGEM0Tvk/0Py8Y/cBF4uKsrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSFDVHgm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V9jL0aM9;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C55606A329
-	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 09:49:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E57606A31A
+	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 09:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E57606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSFDVHgm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E5811F00936;
-	Sat, 12 Dec 2026 09:49:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797068984;
-	bh=ICw0YwRU7dQe/nySq8zYFSNUnBh+i3DdXFnS6o3q958=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kSFDVHgm4JvETdnW24EzsC44fPhZIW3FRJWZDp5wPqOcY7bWRMZhThVny6QfWwH+a
-	 Z1PHXo8KRceisg1VFaNEzeSJxF+Guhfxm1oqEo/tDmlbVfv5zByI0doeZ6mbnnD93e
-	 vOs+CAx+sRcJ2fpBE9RGmOSRSmwxrMexYWR2CHARNMx8IF5lZ1n75rDoEObwgs8Upt
-	 8ZOcjvv6pLhT01RQsu520YYER3cgvhAGDPNobmic2JF3oQ6tj7Mo8N2oyU0H94er8/
-	 v6b0e8haGKeqopN+zjYfEnkrhnKNB4/I9JMn3gFYlxXQQ1zQtBqKJgCf4D7wlPBTLy
-	 iPhUmHm+zEJ0g==
-Message-ID: <sashiko-outbox-265319@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: appletouch: cancel work before disconnecting the
- device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hao Jiang" <haojiang@stu.pku.edu.cn>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212093045.2754188-1-haojiang@stu.pku.edu.cn>
-References: <20261212093045.2754188-1-haojiang@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V9jL0aM9
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b8b7bc139fso626488a91.0
+        for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 01:51:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797069100; x=1797673900; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l1dZT8IrQmmUjaq1VsrD8D0JxAoX/r7r41L8x+kK4co=;
+        b=V9jL0aM9P0yfXrsEgcrcgjvlKyfLUE0dJIihrd2LFtoYB9hJGI3s6veMlFT3+dcl1a
+         kNEv75mO7BJ3Lc1REytfpcZKL7fvb9L7E7utzDDAI9Q6xZolGk7Rw3WdtfB5xVw/HHk+
+         fx9kxVJosfkj+z9sT7Sh4fmq1EBJbWfpBJp+VSickbWAcEzVyQgajgXT6T5sYp/Tdv4r
+         l6RUOhVL4K3LyTDi0F0LcYfDX86uHZ80nPNigYWrt/POLrn0pt4RmQRHOHRZXXKHBz5a
+         uQGkR7TBsmkFAQfaRImo0LoYJUDMREcancvrEHswklRoWVxzFqR0L7cuiH+dauQWNIk+
+         qjgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797069100; x=1797673900;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=l1dZT8IrQmmUjaq1VsrD8D0JxAoX/r7r41L8x+kK4co=;
+        b=MrGitfcOPP0GJHPI8WsSPak/DeG8Emt6OGXIkKlT9XuQ8V2LmZoBn7Tl5G08oVPRkx
+         dBDTBM2CtGO0p5OrnYxkMlXSwOSccGZCeQV7H+/UxphEh6EWHX7hUSD4buKvP/Kr7UiJ
+         bzpCH+f3BuZm91G8ulF89vZV5HbQNns69kWYuWBx2h3CU6fyJry9g43sCd47JPVcfZys
+         f5SF27yV+QcSpKeDhwbhCmrCGlszuLUh3RD/uBtuaNfsIiERWxQji0CJlDKnD+z1nsg9
+         0UJYjw4HymGKFfp2mMStWv+bTMIhXtjIKT+Qtr1TKpwR1yIRA2KpZkRPUnvkDgBQfGQq
+         MspA==
+X-Forwarded-Encrypted: i=1; AL+hErEPUP7MU958xWpJ85UTAX2SwVHPQt5+3AyA9oJ7kgs+aMidnTiLz4gk1OTWBFAGvma3eJL7x9trqcYr0w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYsH5Vcm7FIe9yQWxlYHpwzAp6dskoV7NEbOKtRFDKKvhY0pSk
+	Vs1Q2B3wc6936iSn9rE2nREEqKI4fU3kIbiSwf8gTccUlElkyXhOpluN
+X-Gm-Gg: AZFdTZde7G4x7h60ScC9wxp1GUGPM6/VlJCknFD0uFbpeJ0jYkfGwon/69+gX9V8xyU
+	0goa+brcfKusNR0wxVAVLLE9AeyJhhHBZ9J/GiwDsxT82PlvoHuqwBegueDlMuOrVqGOPhKTqPR
+	aCvl/lXJEJT/0TX3JlkdF1S8kMWSldmusCiAX8YLARb5LIU71q1uxKPlzsJfKwT7O0RP7N117Zp
+	33UREcriEyMC36KrOn+0NFjq9E5CCia71pd+ahVzdl64hKCgosSCtLYewQwf6c+PGsBiOTfiCzK
+	V3gwoXKGiYnL2O3esumS8rI0vc64UCY4tQF20ypo6RssGVQ6NFdlIjOnfwQsX3YwOfFiwqvaVmg
+	JduJC8QEyCThH/htshbJ4wuZSnPas5rbdZH1gJYltpju4VlHrzZoMwzgO3CrZq7hTEw+huEKxyJ
+	UzE7pzvto+Cu2dViMlWa/+q6L6qhUIe9xSTAotRkMUeIcM4lC2qFu2z0f4vwtzadXbfCL5eO+u+
+	s5zxuXPCtDuGKA6uJuys+HKskgoBTa+5mlGv9wE47p6+L1RmB153BHVWpmnrKjkHA0zmNVHEC1I
+	ZGGVjBCGGWT1fOJ1oS4a4Q8Ngj2ZRrULsnI=
+X-Received: by 2002:a17:90b:2245:b0:3b8:a6a8:e89a with SMTP id 98e67ed59e1d1-3b8e06bd60cmr992062a91.36.1797069100092;
+        Sat, 12 Dec 2026 01:51:40 -0800 (PST)
+Received: from home ([2001:4453:4d5:b100:f056:db0b:2daa:2ed5])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b926ca34sm4630872a91.1.2026.12.12.01.51.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 01:51:39 -0800 (PST)
+From: John Carlo Austria <johncarlo.b.austria@gmail.com>
+To: Edward <1971701189a@gmail.com>
+Cc: Christos Komis <ckkomis@gmail.com>,
+	linux-input@vger.kernel.org,
+	Jonathan Frederick <doublej472@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: Re: [PATCH] Input: xpad - detect protocol for GameSir 3537:1004
+Date: Sat, 12 Dec 2026 17:50:15 +0800
+Message-ID: <20261212095059.29617-1-johncarlo.b.austria@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <9dad6bc2-d520-449b-a5cd-9b80004146f2@gmail.com>
+References: <20261209003950.23093-1-ckkomis@gmail.com> <9dad6bc2-d520-449b-a5cd-9b80004146f2@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,102 +99,37 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:49:43 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] Input: appletouch: cancel_work_sync() before unregister races
-  with atp_open()
-- [Low] Input: appletouch: Fixes trailer cites f7214ff4e824 instead of
-  5a6eb676d3bc
-- [Low] Input: appletouch: commit message misstates atp_close()
-  normal-path safety
---
+Hi Edward and Christos,
 
-commit 7ad47eb559671cda174193c92d95b47d25ec0069
-Author: Hao Jiang <haojiang@stu.pku.edu.cn>
+Thanks for offering to test the T4 Kaleid, Edward. Could you confirm
+the interface class, subclass and protocol in XInput mode and check
+whether the D-pad, triggers and sticks behave as they do on stock xpad?
 
-Input: appletouch: cancel work before disconnecting the device
+I hit this on a G7 Pro receiver (bcdDevice 1.53) after a cold boot
+with the controller docked. On wake it stayed at 3537:1004 with
+interface 0 advertising ff:47:d0. On CachyOS 7.3.8 EAC, xpad reported
+a T4 Kaleid and I got no button presses. A separate ten-second usbmon
+capture in that state counted 2,009 36-byte reports starting with 0x20.
+Input worked twice with a local GIP fix on standard CachyOS 7.3.8.
+I haven't run the December 9 patch on hardware.
 
-This commit adds cancel_work_sync(&dev->work) to atp_disconnect() after
-usb_kill_urb() so that struct atp is not freed while atp_reinit() is
-running.
+I checked the mapping concern raised earlier in this thread. In a
+userspace harness built with GCC and Clang, I compared the probe logic
+before and after the December 9 change (xpad.c blob 2afa7001f8912).
+For 3537:1004 with either ff:5d:01 or ff:47:d0 the decoder selection
+looked right. With sticks_to_null=1, though, the patch also set
+MAP_STICKS_TO_NULL on both devices. Stock xpad left the mapping at
+zero. The other two unknown-pad mapping options also took effect.
 
-> On the normal close path this cannot happen: input_unregister_device() ma=
-kes
-> the input core call atp_close() through input_close_device(), and atp_clo=
-se()
-> does usb_kill_urb() followed by cancel_work_sync().  That call is skipped=
- when
-> the input device is inhibited, so with dev->inhibited set the teardown fr=
-ees
-> struct atp while the work item is still active.
+Would it make sense to apply those options only when the lookup
+reaches the end of the device table? I also tried a protocol-specific
+entry before the existing T4 fallback locally. That kept the mapping
+unchanged for all eight combinations of the three options.
 
-[Severity: Low]
-Is this description of why dev->work remains active accurate?
+I used Codex to help analyze the captures, write the local changes
+and tests, and draft this reply.
 
-input_inhibit_device() already calls atp_close() when inhibiting an open
-device.  The work item can still become active again on both the
-inhibited and normal close paths because atp_close() races with a running
-atp_reinit().
-
-While atp_geyser_init() runs, dev->urb is unsubmitted, so usb_kill_urb()
-in atp_close() returns immediately and atp_reinit() resubmits dev->urb on
-the still enabled endpoint.  In atp_disconnect(), that order works only
-because usb_unbind_interface() already disabled the endpoints.
-
-[ ... ]
-
-> Fixes: f7214ff4e824 ("[PATCH] USB: add apple usb touchpad driver")
-
-[Severity: Low]
-Should this cite 5a6eb676d3bc ("Input: appletouch - improve powersaving
-for Geyser3 devices") instead?  The original driver in f7214ff4e824
-("[PATCH] USB: add apple usb touchpad driver") predates dev->work and
-atp_reinit().
-
-> diff --git a/drivers/input/mouse/appletouch.c b/drivers/input/mouse/apple=
-touch.c
-> index eebeb57515e1c..e88034c1f3e02 100644
-> --- a/drivers/input/mouse/appletouch.c
-> +++ b/drivers/input/mouse/appletouch.c
-> @@ -934,6 +934,7 @@ static void atp_disconnect(struct usb_interface *ifac=
-e)
->  	usb_set_intfdata(iface, NULL);
->  	if (dev) {
->  		usb_kill_urb(dev->urb);
-> +		cancel_work_sync(&dev->work);
->  		input_unregister_device(dev->input);
->  		usb_free_coherent(dev->udev, dev->info->datalen,
->  				  dev->data, dev->urb->transfer_dma);
-
-[Severity: Medium]
-Can calling cancel_work_sync(&dev->work) before
-input_unregister_device(dev->input) race with atp_open() and submit
-dev->urb concurrently from two contexts?
-
-While atp_disconnect() waits in cancel_work_sync(), dev->input->going_away
-is still false for up to 10 seconds as atp_geyser_init() finishes its
-control transfers:
-
-CPU0                  kworker                  CPU1
-atp_disconnect()      atp_reinit()
-  usb_kill_urb()        atp_geyser_init()
-  cancel_work_sync()      (blocks up to 10 s)
-                                               input_open_device()
-                                                 atp_open()
-                        usb_submit_urb(...)      usb_submit_urb(...)
-                                               <-- concurrent URB submit
-
-Although usb_unbind_interface() disabled the interrupt endpoint,
-ep->enabled is not checked until urb_enqueue().  Before failing with
--ENOENT, both calls race on urb->transfer_flags and map_urb_for_dma(),
-risking DMA mapping leaks or double dma_unmap_single() calls.
-
-Calling input_unregister_device(dev->input) before
-cancel_work_sync(&dev->work) sets going_away immediately and closes this
-window while keeping dev valid for atp_reinit().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212093045.2754=
-188-1-haojiang@stu.pku.edu.cn?part=3D1
+Thanks,
+John Carlo

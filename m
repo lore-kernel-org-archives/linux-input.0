@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797099812;
-	b=WjCHG3AIMST1WZ6qPn4GlqP0xF5DLWk0nX3KwA0867gTpd61VxN+GlmWyrguXpwGJCmA
-	 NmvOSPsaZKCg7BqVq+HxlD9jMnjB2TT6JJWrPSZrR8/0GgS9TERP9fuDRWuJnwH+CVIqJ
-	 TVyOh1TP2p36vgVOzsTOdV1u4Z6V9Q8RvR1X1GOoh033Cib/vaQ+r1pz0CUKwc3jD58rX
-	 NSR5qplJVA0cq4XLn2xfY9h9tND5jEGfx8KLSf2Mnr0EPk8iLnqfNMVuK2UP9bsg3zDLh
-	 1dJr0aCBDHgZ8MyTBYeHUO4RJ0CCh9hv/xXGeC2bMXGwhkN5th8RdGKLjaOjnWrv5vw==
+	b=aTOF6+cHaYOdGBzyJ48mjOpJzyrAj6mGVWmw1JUMhwsR/U4aO5wkawkJV8/ouk7PD7R6
+	 2IVY5jDKfduhx0VkDQnORI7crHNM7ttc22+sX5LwxT6tZZwCjXDtCn4OM9Ovke2fIrVAi
+	 xWAts3AFShEa5Fmc/93b9JM/ArwcHZ9pDMRKPGn7pxPrj+CmtzQbTofXSNVQQfv4iUq1v
+	 AJbCsMpLbCHGVJndjEtRX54bSTsywqeFuw8MGA2B4UQzaLayIGY7miTgb42/nlfY2vQgg
+	 jUuCFjv8st/mLZGLPxfhqf1siZzMbJ6xLUrhvG7CbVvhiQaNW0fYw4YwYxv/5ptAuYQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797099812;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
-	b=2yrquNa8qsv2VWZEEaU5DPnLSxhMw5OpVlakM9M+XmaK+rYc68vrwPnBUS36D5C4+i/F
-	 tfmrJgX8oG0m7QxqdrhYosvvR9GVPOSIzR1tkfc2AR0zGA0lwoDuQxCfQoBsRsgcEIMxM
-	 dSc6cYgyDLsqxlCMGhmMV15O5+nj7UbzyT1MaF5oyUyLwJxGaqaQQSx/7bg2udqPa+bGR
-	 /nT5rR9pb+3RNJFl85wTmsvQXgnvYHaZkHA/c3zDdqnl2VA1xyrL5jgqw/pqe07bb41pv
-	 hDhb+OLKFYz0e76sTfdmZWJaHtXZSgh015OyXSZHpzh2jwPQhS9T29ZdIOguCIHnWEQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vor7Ol5wi+LCEQwt/p3epmuTXWaPs/7F6z5r/fyc/S0=;
+	b=KamYemGuyTth2Q7eFqzHcB3NiXeCEserpwU1cbijYHXOrwjbxkaWvZqpr+SxD10Qyd+M
+	 F3AIMz9CCFtRcddV6sY6zD1jeb6fvUgMpt9WWyl9/BUMvhPrwtCvjjA3RMsiMsG/l6kDb
+	 RoEQOsa6GHdwdjemTeF3EWf2XloaKLmDmanWONNicmz+maIunCnBqtI+LDIf7KIcTs81e
+	 9p1PF6xnkmnsjQ/jFx/CivmcOYfO0JfmAIxFWhOTRj91MiqCtxzFFyDN98oJhsrMv8TFA
+	 6azt0BBpvA1iy99b3NqWjYbsccBDhRhabxKWEZ4Bavuodf/+7V6VrZWmgf2YKFvweoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDotncfo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgDGRjvR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FE0606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989A6606A32C;
 	Sat, 12 Dec 2026 18:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDotncfo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgDGRjvR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797099812;
-	b=OKD0cCoet5VZaIdlwxqiIejN1RzQNARezzNtiP/il8VbvadGltutJ56cXzEptX04gYVZ
-	 0OZfyQM2rIdbfFMRjy3W0WCZ8i9ZsiFuhB5+gqcKWYNGNQYtveaoh/vcLPH399k17P8R1
-	 l1F1XJLgKuGv7fLoJXrvK1AmQfhHKC4mxtpGMcjb1Bt622mOUj9UWhj+nyljc0hVVK1Fy
-	 mJIFWS0wlCZyrajiEG0N4d9e/wQjNwFbWWzv9h1kHj0spkODQ5UcIZZVIsujFWUWAlCrk
-	 9hzCw6NH0FNmVyzuDm1VY2ez4E8dMTEDzRdYlNa7jf22cgsM7tNG8qrP2LfidtG810Q==
+	b=TXpwcPdQ2XzMDUBgZYK8St4p8QM68w5hW7iYhVlxUw6siRu7rCaSL7oMnd9U/Z+eubOA
+	 8HHcgbMLQla4qyIcj+DsSINc9rc6WzzuPXOXqlNxmDWKSiKLIDmHi4HvVXt0cNba/1z7j
+	 G3cGimEezzv5r0aY8qLXJxcf/0UqbqwTDigc8Cpc1iU1XlnB/CDrca2iSEZlOiaVDzeO6
+	 3Gu8+BfpUwuBzfzVyXlOt/JdMLfAfmAu68dNpdK6Y3cyub+NPLUqsJIY7FMxXgm2kQ5Rt
+	 3pfRTGbEC/TgfHKH+NZSKm3BtZIBXWB15MwtyvDygespIrqqWAgJV8TXEYSE3JVOceA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797099812;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
-	b=3L0EFW+r9h3A2Gyax2SQhwervdRyoYNnQpy+6qq++LqdvBpEFJgYHekNBd417kaq7F1m
-	 kCkqfm149XPhfwD02y69MBB+bUeTwpzbtAYqqn1dtbekv4pZB2jH+UD/EzK7TGSNq878I
-	 d4QW3pzjRfIInqNTocms5YpjU+hd8R+C4CckcS3oq05P1geBYaT6AA0EE+CcP4TsgeMip
-	 PQmnxtz2gfbgoy0NefO0KwWZVA6kNxRtnR2XBXJlS5yewI/54QSEHnciTfNZsBnmjwBEY
-	 tK0M539qSxCCk3B3COqG7g91eLNIlf7dPErPqxs4x+C6a0KZ2W7ue3EeSqGEu/+g7OQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vor7Ol5wi+LCEQwt/p3epmuTXWaPs/7F6z5r/fyc/S0=;
+	b=1VdPjTAGUUZieu/0Vz76yWkKZF0tW66Q001/XvtHs52UYKdVv5iHU+CAYMiyoLG84ipj
+	 xu+9b5udc+RnthaGqBSqsMCb1rPN8ph1oKWs9Pk8ZRFuOT7r/iT/B1bx+Q9OSQ9xqerp4
+	 XpA6mrdbSrtSNLGeywRriU8F9bitAwwINALKY53LuKsdwwxzN/qngFvAU17w19qwgrgHk
+	 01eOyYrpA1P4ewxAr91lOu7Orl+gt5CvmvWd2UNdjfxDnIhypsEnlyYgns0gnD2i0bXbP
+	 oHW6jvAzOwQZAK6Vpr33XsaNn1swMc6k3OuHp1bh/+Wjbfu4QcIgvQ08MCu9eLA/3+w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 67A5D1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9FF441F01564;
 	Sat, 12 Dec 2026 18:23:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797099811;
-	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=NDotncfooGApc00j4v4hZ+Z6ten51JszfkBCR4pyrkisvooxdyrCmvHkGKXTonadX
-	 pRjZYpNfOOEZoktbyAFnGF2V5T7Q09jIqoRRK4gK0v2upSXdKAdv7XCY5FM2eMxFuq
-	 9Sy/uQrMZ07E0IEdX4M21cq5YiuUewkKz9rZim6sUXrKQ/e2F2Xue+NOJ8ug8W+OHy
-	 tx/lvMFQ+J+fi3KAlPGtmfiTwn8bitD2w9deHQnIvbAJUdIQZ6S04xdY0pFXdSN1O1
-	 mjXgYiF1e1/91NEdSIvcJqg+8dntwsG/3Pbd3x+WyZSgFJz7uZgdyiqV48lzQMx+CU
-	 2WtDEAGH2yDCA==
+	s=k20260515; t=1797099812;
+	bh=vor7Ol5wi+LCEQwt/p3epmuTXWaPs/7F6z5r/fyc/S0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QgDGRjvRy2yDKmy72xv3zRPQHkuxEBWlz/XAVHzkQSOLAKTtAAlhoSQ//nF4TewZS
+	 t6mWowMC6OZvvGrw9FyJBCh4chHr1PmMbhoVeaa1bY9a0wHyXXheAWMzkigGNmA5lS
+	 8BebUEl6LZ+PW3AY/yJfTZIqigUEJqta2kmbM4rsKIo1ZwMtOIs3lLmvtjfs+WB38m
+	 /jfJ6k5KNzRPE55ijYorXctV0yGMAhYKYlsq6ua0v3Mhh00buBY1GwWSyYFbQWl46O
+	 ICxz4ZznOOrdifLrZcVRqmpTfR1XSqCZaVt8fXoVMwOUyZei/6E/l8Q6YYcGuHqSBx
+	 XuFjYi0PtqwQg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B6CA452FF6;
-	Sat, 12 Dec 2026 18:23:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2C46A52FEB;
+	Sat, 12 Dec 2026 18:23:31 +0000 (UTC)
 From: Marco Mattiolo via B4 Relay <devnull+marco.mattiolo.runbox.com@kernel.org>
-Subject: [PATCH v2 0/5] Introduce Samsung S6SY761 (Google Pixel 3 XL)
- touchscreen.
-Date: Sat, 12 Dec 2026 19:23:16 +0100
-Message-Id: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
+Date: Sat, 12 Dec 2026 19:23:17 +0100
+Subject: [PATCH v2 1/5] dt-bindings: input: touchscreen: samsung,s6sy761:
+ Introduce reset and mode-switch GPIOs
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQrCMBBFr1KyNpKktaIr7yFF0nFiIpjITFoqJ
- Xe3rQdw+eD992fBSAFZnKtZEI6BQ4oLmF0lwNv4QBnuCwujTKuNaiRQYvY2g7/lNIBnIMQo28b
- Wtjm42jgtlvGb0IVpC1+7H/PQPxHyWlsNHzgn+mzPo169vyejlkqe3LF1Tiu0vb7QEPs07SG9R
- FdK+QK36i2XzwAAAA==
-X-Change-ID: 20261204-crosshatch_touchscreen-64a3a45f32f1
+Message-Id: <20261212-crosshatch_touchscreen-v2-1-fddfb2c4ab62@runbox.com>
+References: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
+In-Reply-To: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
@@ -98,67 +94,64 @@ To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
- Marco Mattiolo <marco.mattiolo@runbox.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+ Marco Mattiolo <marco.mattiolo@runbox.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1731;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1030;
  i=marco.mattiolo@runbox.com; h=from:subject:message-id;
- bh=1d0gqRZqRU57wA4KiUNjwQeEkF0fKABSN8pdhRo8a4o=;
- b=owEBbQKS/ZANAwAKAXOPlyqe18XHAcsmYgBrHZEfJxWC5Df01rmZR1gDj/8y1vdfupgTybSqZ
- qkwYFFC+fWJAjMEAAEKAB0WIQQa0L7o5CIZYebcNTFzj5cqntfFxwUCax2RHwAKCRBzj5cqntfF
- xz5mD/9GcIPoStzdiHT6bRfbvBJWnXZTINmQdg0MneAyTIf3s63pwiVtFJCDkP/TpjSPh11Sv71
- do/DZmJiVz41Ypu7fw0OcWcKVVCDe6Y7oW/pirN8NIph4ZDhNqo6LEUyStwPreU1ndaRrPMW7dw
- mjZpQuoeXk0dnmsxKmCQ2diH5tjj982ggHQqWrWcqse2FGwIGoQGlI1SOLvhm+BWQItnw/6xUkV
- yzY+KX8w+/qemml1pI/XDW/J7mxxaVwpXlXchiZtbc5wil0Zik/LScO/G8qjTLYEKEAULulxe0D
- Gc8ExsLjESgcEP/7OzlSV+mV6uQLLQ57r2MDl++DZe5SaYHNlai0lL+C7t0NF9egL+VrnxPp5+p
- mJ9rLu2ilc9AIrPDufj1HqYgHzW2oktFN7bP0CpzI3hGPjyjwTFx+h/ugbwoYh58aQn6lhrPA9f
- JaZjWnhlFUHXMvqDnU+SJHdgJZcCUW3hk37loMJIZqf1/fsUa/76OaxQXhwQN1LI62KFSDtqBNj
- 0oLAGKXUtUbyYGtuTTSrTvy4y1fee2hEtdRNTdQodeztP+AYmQcWsNAVyAHnlnfLp903hT31BZW
- aiGhXq8BxcYCeWK3Q8ug22lfUgzcKAV/fjxXtLhARX5AJRJG4GVF/W0lxZHA9BT7aJsewuKOA5T
- JgGyUebpLwPCrGQ==
+ bh=IB/tagEcc1He8rJ2Ovhwgs7tnYIS5U+W/JEy8EFwIfo=;
+ b=owEBbQKS/ZANAwAKAXOPlyqe18XHAcsmYgBrHZEf59kg6ulB7BPPN0fvEiu7s8Pn2Q6exSlQR
+ zGHS4LM3pqJAjMEAAEKAB0WIQQa0L7o5CIZYebcNTFzj5cqntfFxwUCax2RHwAKCRBzj5cqntfF
+ x+Y8EACU0/PXXfjJDXajA3Xc/UEE3+nf8s2BDjomfL06Sj3/WH0G5hWjJnFvSu6upqp6wOicxsQ
+ eQOhlAxWzWMm6JBzKvfGRebvyfpx8TynQ3D0gg5NGV75dD2LC4hfIF++2KjUZBTe5NOHPtf+qGm
+ qD+NBGJaQNWXvRVJ7FYQ0x2Rg9GqUtTaagD+OVle6lyYjGTHlgYSZcO1rFv7j0OdxdobW071LGg
+ WLWTh4WJWfusEF/M+iJAdUiHgGOyHywxEHRf0Rab3JBiw13wBkEVlk0M2SBnYQ66N0R7l59RS2U
+ WtN7qGKG6tOdh6KENla7WeijLX5Wbx0XG4PtX0xR92xhesWTzr1fu1PFzwYlLEvyS8hsgdtEnQv
+ +c7bmHUtrXpH+MIYv4a4IaHukoHj7CKpp/3PQXvkf1PNIG2R8Tt139es9lylBFb5ifMTGNMTyF2
+ bzjcM+YpQB2bzMU/QeJ/a6tDsVKrxeBY2LFXbBXZTkZFGBA4fL0MnfuS/uMqsDYVyEf1HwB0Umc
+ DLHcqRbkwuu8uD2nVUyunOgF6PQp/1HN5qSPn2E4m14po+dzGpMIdgz+P6IxHoQwjN4mzdsuug5
+ tnSqG/q8rmTpiYudZ7wmThwvl1N/YBMcfzz+wena+8gUNB3ULH6k9aRwJOGfxqLAyoaw3pSKWER
+ M5QzZD/3IYpuumw==
 X-Developer-Key: i=marco.mattiolo@runbox.com; a=openpgp;
  fpr=1AD0BEE8E4221961E6DC3531738F972A9ED7C5C7
 X-Endpoint-Received: by B4 Relay for marco.mattiolo@runbox.com/default with
  auth_id=1746
 X-Original-From: Marco Mattiolo <marco.mattiolo@runbox.com>
 Reply-To: marco.mattiolo@runbox.com
+Content-Transfer-Encoding: 7bit
 
-Includes refactoring of the existing S6SY761 driver to support
-reset and mode-switch pins. S6SY761 driver is already used by
-the Galaxy S9 (Korea version, sdm845-samsung-starqltechn) and
-a few others.
+From: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-Applied and built on top of sdm845-next-20261120, successfully tested
-on the relevant Google Pixel 3 XL (google-crosshatch) device.
+Pixel 3 XL (google-crosshatch) features this touchscreen using reset and
+mode-switch GPIO pins.
 
 Suggested-by: David Heidelberg <david@ixit.cz>
 Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
 ---
-Changes in v2:
-- dt-bindings: rephrase mode-switch-gpios description for clarity
-- sdm845-google-blueline.dts: drop blueline's touchscreen node included by mistake
-- sdm845-google-crosshatch.dts: relocate i2c2 stanza to where it alphabetically belong
-- Link to v1: https://patch.msgid.link/20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com
+ .../devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml   | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-Marco Mattiolo (5):
-      dt-bindings: input: touchscreen: samsung,s6sy761: Introduce reset and mode-switch GPIOs
-      Input: s6sy761 - Add optional reset GPIO support
-      Input: s6sy761 - Add mode-switch support
-      arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch pin
-      arm64: dts: qcom: sdm845-google-crosshatch: Add touchscreen support
+diff --git a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+index 1ffd17af3c53f..0754195a1a7dd 100644
+--- a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
++++ b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761.yaml
+@@ -25,6 +25,15 @@ properties:
+   avdd-supply: true
+   vdd-supply: true
+ 
++  reset-gpios:
++    description: Reset GPIO (active-low)
++    maxItems: 1
++
++  mode-switch-gpios:
++    description:
++      Switch between touchscreen SLPI and AP mode.
++    maxItems: 1
++
+ unevaluatedProperties: false
+ 
+ required:
 
- .../input/touchscreen/samsung,s6sy761.yaml         |  9 +++++++
- arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi | 31 ++++++++++++++--------
- .../boot/dts/qcom/sdm845-google-crosshatch.dts     | 22 +++++++++++++++
- drivers/input/touchscreen/s6sy761.c                | 22 +++++++++++++++
- 4 files changed, 73 insertions(+), 11 deletions(-)
----
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
-change-id: 20261204-crosshatch_touchscreen-64a3a45f32f1
-
-Best regards,
---  
-Marco Mattiolo <marco.mattiolo@runbox.com>
+-- 
+2.53.0
 
 

@@ -1,79 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797062668;
-	b=xRp6t51nZrXKCk/OzTeVjI/bkiNZPHQDJIAaIl9j9d+RiBgkRGGF0lrFBhT+DB3igmCn
-	 537Y8DkdXBPiNlb9DRAJQjv4jDVk5JEWIl89FmMJClgFTFBToMqf5PtjeTzPgL4nrtJlH
-	 WlQsmVZ88mQY44wT/N+MFUa5xpnvsN3Er8kwJZFVYmVAO0p0yOubmwHKcTYls6FYzkLJc
-	 lJ1QOIhN900dNvbgRYEcS8UJcMZQUf5oXA/O5h2NV5JX6ULIwlaEDN7ZjmK3XkPq3RAV/
-	 UWO0ql9t/5KbtifEFkATmMLtFHZZ+QIUyOl9YVK/dyhMrjds47e7ftCe6xBRtxoxTKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062668;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aNZLelx04wf6oYJJjh5VOWRTWB9K52dHWy5lETLsKWU=;
-	b=P1c/cWhZAyglSLO6SiRTJQZd7pM32C+aT7S4PrTsceJSA6d7+9zXpKMwsN6ChjxDxX4c
-	 bze97tuY/xi+Y2TFr3optJ865MPxnL3ezF5OorNWrbxv3KENKXH1wZGRkb0mW3zSqKAuj
-	 CsRuDOHFuQetSd3gS7r60lxY5LySKPe8Q0pViN4TsDTshGQVZGExPEpQs7+11JGUwza37
-	 h4znYmVAG5X6AToWbSvA1nb5oxGaiqpLLEsleR/sluo1qR3J0KytySVjx43aSjyIOZKVb
-	 Bkx4jj3KBzBEk1ho62P0qBHjVayWORY4oVqJSFbir4jM0E/CheJjBkDBnAS4L0DBXsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px3qDLCB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A56606A31A
-	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 08:04:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px3qDLCB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797062668;
-	b=lNQ7p4UZ04E1KOtgUaAh6Qn4sZwNst9jjMsOvD+MDSoi9Z2xL5UwszaFNQ16bdWoD/kx
-	 50XlKihCsT7kx49q4ux4QnhHEdhxcoceIa2clqOEel/WQ5r+Zlc5QBTZ9KgYxKNtSKlkB
-	 xE/1903MqT1jE1Usk3hL/F9pERPkVDaDowOoVs5B6umzMaXjh7/4k3/4sAxX/JwaJ8Gsj
-	 lLdQjLqT7oB2TKLdNwn3Es6pNF6CLTmPpJ64AlRRttf6u5EWEDbsrvJApYOUKBz13Fo6o
-	 lGu+88Qa3U1Xpv6w2ZNjuij148KO6tg76MwhETqXsb6FSaFqwyB2W3qpUBNpgXmDIxg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797062668;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aNZLelx04wf6oYJJjh5VOWRTWB9K52dHWy5lETLsKWU=;
-	b=xdBb51QQzSoaCwoyf4zAZqdF3l+nrtWRsvsD5o6IHkRHRu36WIqsb1il0iphUEIdfKyJ
-	 Kwg6DSD74CCjsLI9PjRC1bCZKqzoRZnniqnkrzh5wVM5G2Uu/Le5b8pcbGhZkiSYM5Qxe
-	 RvYebJSCCRQqhDcGHlFhamfL2VtwuyE7H2W6aJxI/fdbYiw5AeatGck874faND2QTLGvZ
-	 NEE6ZSxOMxktYqWqj4+ctxKQ4ZyYEWwtP/GA9zx3y/oy80BQeC6zebcFKkqibphGIb1zC
-	 yOh/1ldydH0/Xio73I93iLWfp7cMQu1ti9ASygglU2n0Tn8ylSbjlWfNuBp700q8yHQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797067844;
+	b=sEUxcYlgM8Vm9hYZraRxD40jFpirl2ghbr0d71PsfqPpE10on0i67rozdSXj3o0/SBH5
+	 oWCBfmDOLc31DptIBYHGdSkYguvPoHEn3KFQ80FeC/DNfyEOcCwkrFXagHn4BZdR6vsXn
+	 fwt4SMHaYbeXGon17/ADQI1mjA1bO0cTb+bXX4BhreMCyajrB0/iiHNh7hSFyWxJOl+MZ
+	 qTOAWWV0CDIbggL/+o6KNSOC2Vmb1JxzqDv6+MZOh3s37E8h3InqMYB6Q1rhJU09MOemD
+	 Zar/iB2TkaaI4LEPgxToOyrDRpB6vEdy5QpYy7i3Xe3kDy1Akjvp4XW6LEP7bEP0npQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067844;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=/cTKggOan0c/4NcFL58fFnKjNBIf7tn5QTayYoB3We4=;
+	b=Vpp+LWrNzWWWYP+vv8MiRMefVrd6SbfCs+7coTCkK/tiuOBdxzhkaDONmhi7UmVYVQ/p
+	 lA0wWNqQy3xz1LF6N3G8at6hzQsVyRMg8j9OOmGk+fmnIOcszoT3/HPi2tlZXVGPzch9s
+	 WoqO3UoLx5nvsmY8Q+tzynIaXzJHSAFa9mMqdPreqjjLGk3lTYdTrpSEpDfSW0GBSO7yh
+	 x90sT001C22B8lM/bSswGE4vM4EgW1sSmUSgYyZYbTOKcqstccWkYvlkjfHY6aXzzjZZF
+	 DDWes6uTsW/0pgqUnDxYvVnzNSK/REgVg+XxYJDMHwakoHsTUDq3WTtSzjMPqkWcDig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HUZFSgaZ;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E261F1F00936;
-	Sat, 12 Dec 2026 08:04:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797062668;
-	bh=aNZLelx04wf6oYJJjh5VOWRTWB9K52dHWy5lETLsKWU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Px3qDLCBICwcByaamoD8+XYTDMpB+xS94TQM6M7WMa/Lgso48I4R3RnLRxaKwfYUv
-	 fGm4JfcPKuphTq14MNGQGeiB+2V1XFzHzI4CMmqJ6r7PrFwcFz30OcN5fV0dWXJTsA
-	 4/yWdvlQczXjhzlPRyt88geZ4WhResRE6Fk77JnakaV1r6ujO4kxAVpOQAuVgeUdNT
-	 9V/bdeS5JX6lsdB7dPPCJ1e/qPy+wVS4nkceIAGfdxzdv0J8E/u/1K49jscX6iPYXS
-	 4YqR6aXfFL7Jy0y7qf4X0qtjN/s2PN8stc5KyK5xPYWQMxpTsXw3iUZxgK2681ti17
-	 c9wcgicfR6tGQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3C3CB52D2C;
-	Sat, 12 Dec 2026 08:04:27 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 16:04:27 +0800
-Subject: [PATCH] HID: intel-ish-hid: ipc: Copy only buffer_length bytes in
- _ishtp_read()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A9A606A31A;
+	Sat, 12 Dec 2026 09:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A9A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HUZFSgaZ
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9835f;
+	Sat, 12 Dec 2026 17:30:40 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Input: max8997-haptic: cancel work before releasing resources
+Date: Sat, 12 Dec 2026 17:30:39 +0800
+Message-Id: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,85 +55,88 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-ishtp-read-tail-v1-1-4429d7a746a6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAoAHWsC/2WMTQoCMQxGrzJkbWBa1IJXERdpJmMjUoemijDM3
- W116fJ9P28Fk6JicBpWKPJS00du4HYDcKJ8FdSpMfjRH50fA6qlumARmrCS3jEeAgdHfmbZQ3s
- tRWZ9f43ny4/tGW/CtWv6IpIJxkKZU4/+hK2GbfsA+fRta5oAAAA=
-X-Change-ID: 20261207-ishtp-read-tail-b57c71a2fce4
-To: Jiri Kosina <jikos@kernel.org>, 
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: Benjamin Tissoires <bentiss@kernel.org>, 
- Maoyi Xie <maoyixie.tju@gmail.com>, linux-input@vger.kernel.org, 
- Zhang Lixu <lixu.zhang@intel.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797062666; l=1845;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=lOO4ozBvQax0bCH6aIA6E1O8zlhFWUrm0HdqxXkqj9Y=;
- b=Rzc2/hI2bTF0upTo4+CnKAKD5ZYTw1v07AeYskgTDSIbP/ggiPITm83JZt6xWDLlbqwyw5Yh7
- I0xx6/W0oX7BaZSqVd+juVscr5lQyerYn/1w4Y7LDrlz+Xkw9NSYlb+
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa269971b8a03a1kunmfd7e920a1112b4
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSx5KVktCTk9PQ0wZTkwZT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=HUZFSgaZ0Oz1LkYTu5x/5QJ8evXZG1wR7mIjkItdhw0oRv9guJkiK4c0qzRV2siSHc1K24UpGSbcWaSxAE1vBnLvlBUN7e5VY51ga6WUbL2HNkwfHGZ7VZBUsA0+p4k7iCJ+FkU8xj8AhHgKl2SOVAKnOTKBbTpxbzlnYeoE9I8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=/cTKggOan0c/4NcFL58fFnKjNBIf7tn5QTayYoB3We4=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+max8997_haptic_remove() unregisters the input device, puts the regulator and
+frees the chip without cancelling chip->work first.  chip->work is normally
+cancelled by max8997_haptic_close(), which the input core calls when the last
+user closes the device.  If the input device was inhibited before the platform
+device is unbound, input_close_device() skips dev->close() entirely, so that
+cancel_work_sync() never runs.  A work item queued earlier by the ff-memless
+timer can still be running inside max8997_write_reg() when the chip and the
+regulator reference are released; when it resumes, it calls
+max8997_haptic_enable() and uses the freed regulator, which is a
+use-after-free.
 
-_ishtp_read() copies a fragment from the IPC registers in 32-bit words.
-If the length is not a multiple of 4, the last store writes up to 3
-bytes past buffer_length.
+The report below was captured on 7.4-rc6 with a synthetic MAX8997 MFD device
+model.  debugobjects reports that the work_struct was freed while active, and
+the KASAN stack names max8997_haptic_play_effect_work as the user of the freed
+regulator and max8997_haptic_remove() as the free path.
 
-recv_ishtp_cl_msg() checks only that a client fragment fits in its
-receive buffer. A fragment that reaches the end of the buffer can then
-write past it. This only happens if the buffer size or an earlier
-fragment length is not a multiple of 4.
+Call cancel_work_sync(&chip->work) after input_unregister_device() and before
+regulator_put() and kfree(chip).  input_unregister_device() removes the only
+source of new work items: evdev_cleanup() flushes the force-feedback effects
+through input_flush_device(), and input_ff_destroy() shuts the ff-memless
+timer down synchronously, so the cancel only has to wait for work queued
+before the unregistration.  The call cannot deadlock: the remove path does
+not hold chip->mutex, and the work item never re-queues itself.  On the
+normal close path the extra cancel is a no-op.
 
-Copy the last partial word with memcpy(), as mei_me_read_slots() does.
-
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under AddressSanitizer. Not tested on
-hardware.
-
-Fixes: ae02e5d40d5f ("HID: intel-ish-hid: ipc layer")
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+Fixes: 104594b01ce7 ("Input: add driver support for MAX8997-haptic")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 ---
-I used an LLM to help write the harness and this patch.
----
- drivers/hid/intel-ish-hid/ipc/ipc.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa, CONFIG_KASAN=y,
+CONFIG_DEBUG_OBJECTS=y, CONFIG_DEBUG_SHIRQ=y) with a synthetic MAX8997 MFD
+device model: without this change the use-after-free reproduces 3/3 times;
+with it the same sequence produces no KASAN report and no debugobjects
+warning (2/2 runs).  The same test makes a pre-existing teardown gap visible:
+because dev->close() is skipped, max8997_haptic_disable() never runs and
+regulator_put() warns with enable_count != 0 (drivers/regulator/core.c:2678).
+That is a separate issue on the inhibited-unbind path, not something this
+minimal change can address.  A reproducer is available privately on request.
 
-diff --git a/drivers/hid/intel-ish-hid/ipc/ipc.c b/drivers/hid/intel-ish-hid/ipc/ipc.c
-index 1b2b0e05f7b7..67e5802c7a84 100644
---- a/drivers/hid/intel-ish-hid/ipc/ipc.c
-+++ b/drivers/hid/intel-ish-hid/ipc/ipc.c
-@@ -252,9 +252,16 @@ static int _ishtp_read(struct ishtp_device *dev, unsigned char *buffer,
- 	uint32_t	msg_offs;
- 
- 	msg_offs = IPC_REG_ISH2HOST_MSG + sizeof(struct ishtp_msg_hdr);
--	for (i = 0; i < buffer_length; i += sizeof(uint32_t))
-+	for (i = 0; i + sizeof(uint32_t) <= buffer_length;
-+	     i += sizeof(uint32_t))
- 		*r_buf++ = ish_reg_read(dev, msg_offs + i);
- 
-+	if (i < buffer_length) {
-+		u32 tail = ish_reg_read(dev, msg_offs + i);
-+
-+		memcpy(r_buf, &tail, buffer_length - i);
-+	}
-+
- 	return 0;
- }
- 
+[   15.981804] ODEBUG: free active (active state 0) object: 00000000ae7829de object type: work_struct hint: max8997_haptic_play_effect_work+0x0/0x360 [max8997_haptic]
+[   16.960344] BUG: KASAN: slab-use-after-free in regulator_enable+0x82/0xf0
+[   16.960365] Read of size 8 at addr ffff88800b883b90 by task kworker/1:1/42
+[   16.960423] Workqueue: events max8997_haptic_play_effect_work [max8997_haptic]
+...
+[   16.960601]  regulator_enable+0x82/0xf0
+[   16.960691]  max8997_haptic_play_effect_work+0x2b5/0x360 [max8997_haptic]
+[   16.960774]  process_one_work+0x5a2/0xcf0
+...
+[   16.961049] Allocated by task 82:
+[   16.961109]  create_regulator+0x82/0x250
+[   16.961135]  max8997_haptic_probe+0x28e/0x4a0 [max8997_haptic]
+...
+[   16.961332] Freed by task 107:
+[   16.961396]  _regulator_put.part.0+0x46/0xa0
+[   16.961409]  regulator_put+0x2c/0x40
+[   16.961420]  max8997_haptic_remove+0x3f/0x80 [max8997_haptic]
+[   16.961446]  unbind_store+0xac/0xb0
 
----
-base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
-change-id: 20261207-ishtp-read-tail-b57c71a2fce4
-
-Best regards,
+ drivers/input/misc/max8997_haptic.c |    1 +
+ 1 file changed, 1 insertion(+)
+diff --git a/drivers/input/misc/max8997_haptic.c b/drivers/input/misc/max8997_haptic.c
+--- a/drivers/input/misc/max8997_haptic.c
++++ b/drivers/input/misc/max8997_haptic.c
+@@ -349,6 +349,7 @@
+ 	struct max8997_haptic *chip = platform_get_drvdata(pdev);
+ 
+ 	input_unregister_device(chip->input_dev);
++	cancel_work_sync(&chip->work);
+ 	regulator_put(chip->regulator);
+ 
+ 	if (chip->mode == MAX8997_EXTERNAL_MODE)
 -- 
-Maoyi Xie <maoyixie.tju@gmail.com>
-
-
+2.34.1

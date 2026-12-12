@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047626;
-	b=TY9HOrUI5HhuyN9MNxPTaAJbpwMLAUQqAhWH4lBXYkN9pTmKAeov639cU6268mWW/P/g
-	 Q91iGgzyQAH7FAWwA/hVAf6R9W67bhAE3CviHW/AD1fHhoqME5oVzKGhfVKsW9G3ZK0U/
-	 BUrrDszjy+kJABgNfe2NgdJe/Y5E9loU7fc+A+PO80S7ibGpx3/1C72if8V1hxFR9Btjc
-	 iY2Ny5OgOeZ7kUZFRWNY4CmX3A5EIcgp6O+kmsoXlPwBHmypvJIAbpNYCjRK52EfLQunn
-	 eoItVXM/m8por+dpjiF3RyJ6jxBW0q4smjV25xcQtS1RDFhqmpB2kN7YBoiRfW6ZRmg==
+	t=1797047962;
+	b=nxOnCXm0tv9/bObQLesmp+ZfxPXAlgyWou3rtRORBQ/zWF/6j5LslhMmbc0Xc+BM7+Wn
+	 xmGM2fLcjvuGDZh03aJMJahh/3zd2D57Pg4oEDekhK0kWYf2hXzEDi0A/0M95WYqwMt8G
+	 m+/Sy10YZ0uJn6f25nSQmbH9sO+FRNVGWmlpGlxFzz1g6zaIN26/IDnbYTizk9hBhw6gt
+	 DklV+fdSf5gAV0Lxp8T9TzkY5d/Oluq23YGU/rJ6gUluztnkeco1hnn8wOHgRFukz6L4H
+	 CF5+ZneQ5d97oKd+9Z7BDLGfrqWqzawoj7XY/S2uzKCREKA4HSohNEnMMQ+qsJRQy/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047962;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZPMv9GzT0uCTBM3PEn+rFkldfvmoe5pAT24Ij5ZIo8Q=;
-	b=dwLxEg1r9z1hCv8ksVEKWNa/lSM3i5cvpAXFg2M8dml7gGF7crAURvJD8eM4WlBvqe/d
-	 mcu9oIT2xQh4jRlxXF5c7OW6kLVwRKhn1G8Uopj86/ukqV82FPeVJuZH7Xuk5skZJPBVP
-	 bgPx/3556p1+xWlUiodHePSsmn0n8viNGY9nItJ2l5q4ZUGPEOP4qj2VX66IjOuLmippz
-	 B4vh8p1E2UzfCAEz5RY+hraFnYkTEx2zjLmlQTb/THC3qD6FrM1Z3tXAMOEFzmceCKgQ6
-	 W8adUx7WoBjGwwrqijLwhDt08ZtMcSq3ZOkzFwTGfuv3UPXScYCFW892zS7xWZO0+vQ==
+	bh=GsmKdByh0XKIBScXmwMxaNKfu2NkSKIzJ0Ijz4w22Ow=;
+	b=0y9co8w31rqvpM0qbGSAQrv9GU3gYyf3XD2PJVVoEqMtNX5SqvPCyz0wS0noLwctnRN0
+	 fBwncs7lJQliin8st9r2OPGvvOJIeyED8yU55fjwDc7lO/Z/NRQtv8jFZacOxhvXAQB/A
+	 rRu2SWCrYSHcxURqyAgT3Ds9+p2Ib/ijR6y2LYTPCf8DwX5olVfkjX+fPfO3sYafxTZfQ
+	 eos/9k2PFG/+yZ5ppPH3bzo0gL+A2pSnM+Dtr0Kx3QfqRUFz6LqBnYygyGMjLUOzKMatn
+	 CJa/yB9wYwY/tHAgY/FCcP1EvXxQekWGq14TxkEdWLYbjmIijBoarJ4BVL560qyq6nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSfsWZmj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oq+r9WkN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAC0606A334;
-	Sat, 12 Dec 2026 03:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7353F606A31A;
+	Sat, 12 Dec 2026 03:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSfsWZmj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7BC1F01567;
-	Sat, 12 Dec 2026 03:53:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oq+r9WkN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D92B91F00936;
+	Sat, 12 Dec 2026 03:59:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797047626;
-	bh=ZPMv9GzT0uCTBM3PEn+rFkldfvmoe5pAT24Ij5ZIo8Q=;
+	s=k20260515; t=1797047962;
+	bh=GsmKdByh0XKIBScXmwMxaNKfu2NkSKIzJ0Ijz4w22Ow=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bSfsWZmj8uYOYiYkuquARm1TL1eCMCUFPBltzrr8v7rnnWobrIPAK/zNxT5Bl+Xyy
-	 6cf1Beyv+bEKrQyJ9sJfx61OpOFvK4CVwk4kVDANsKwvLIP27eCW+BIAvBNOu81Kzj
-	 fJQls0XW8ctABVQ6tCMa0zFCLpRiXAwEe/ltrpmBCS7eJ+A+3QVherye3CoON8rrZL
-	 3JKNVjvIXNMMZG+lTRRQv51DgqsrBcRsTA/l2nosRaEpXflM/Cmsf3ZcgIQrvbmAoT
-	 pHxo7F3fvBBdyM0QSDimr5b/8SUhLfySYkC7hV1EHpx/QJTy9UuCOGXewWWgATi6sx
-	 5/aOq1c5SCi7Q==
-Message-ID: <sashiko-outbox-264961@kernel.org>
+	b=Oq+r9WkNb+Ir2chMO6FNOQv1XyhCUMnrGYk+x3FsGcCdBLtiLIfa5zBnDhoU3Q4h4
+	 SEGwIoiyuEYwehmsMGzSNtUcxYlIc8M4sibh7+XVhgzCvTqQ8y2TLNeikvs3Z6B8Ix
+	 oBMFD4rMXWDcSvIm5wlqUFxwYc2NOC4Dq+3z4XCkMYfTKjr3dSUJCtm+fPzZMv6TMM
+	 qTRcoqd2UIla5VAnpFSeDs0bLUVELpSKsKuM12IG2Gjt3HGJAgw4wvsQ1r6+mQiBsb
+	 F/rumLVcr9nqmpJLMQQYebWgwm7ExFbd5PdiAwjmCzdZvk7ihpQvdw3K/p+z060ttj
+	 5mgjq2Wtt/8bA==
+Message-ID: <sashiko-outbox-264974@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 3/6] drm/panel: add LG SW43103 panel driver
+Subject: Re: [PATCH v7 6/6] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm)
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Abdur Rofik" <rofikcoga@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212033807.32422-4-rofikcoga@gmail.com>
+In-Reply-To: <20261212033807.32422-7-rofikcoga@gmail.com>
 References: <20261212033807.32422-1-rofikcoga@gmail.com>
- <20261212033807.32422-4-rofikcoga@gmail.com>
+ <20261212033807.32422-7-rofikcoga@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,209 +61,145 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 03:53:45 +0000
+Date: Sat, 12 Dec 2026 03:59:21 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/panel: sw43103_disable() error return leaves
-  panel->enabled stuck true
-- [Medium] drm/panel: unsynchronized backlight updates race with sw43103
-  lifecycle
-- [Medium] drm/panel: sw43103: unsynchronized prepared flag races
-  backlight updates
-- [Medium] drm/panel: lg-sw43103: drm_panel_add() called before DSC
-  initialization
+- [Medium] arm64: dts: qcom: timelm: missing mdp_vsync TE pinctrl for
+  cmd-mode panel
+- [Medium] arm64: dts: qcom: simple-framebuffer omits display clocks and
+  power-domains
+- [Low] arm64: dts: qcom: use generic regulator-* node names for fixed
+  regulators
+- [Low] arm64: dts: qcom: bias-pull-up without output-low on active-high
+  WLAN_EN
 --
 
-commit b073831edc9efe69ccf086eac39c86e038716d17
+commit 4d54a44f4cfe77f7c1a6897eba23c3b905c997a4
 Author: Abdur Rofik <rofikcoga@gmail.com>
 
-drm/panel: add LG SW43103 panel driver
+arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
 
-This commit adds a MIPI DSI DRM panel driver for the LG SW43103 1080x2460
-AMOLED panel with power and reset sequencing, DCS backlight control, and
-DSC configuration.
+This commit adds the initial device tree for the SM8250-based LG V60 ThinQ
+5G smartphone and hooks it into the Qualcomm arm64 dts Makefile.
 
-> diff --git a/drivers/gpu/drm/panel/panel-lg-sw43103.c b/drivers/gpu/drm/p=
-anel/panel-lg-sw43103.c
+> diff --git a/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts b/arch/arm64/b=
+oot/dts/qcom/sm8250-lg-timelm.dts
 > new file mode 100644
-> index 0000000000000..3197e292f6269
+> index 0000000000000..8d49c82f7f8b0
 > --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-lg-sw43103.c
+> +++ b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
+> @@ -0,0 +1,829 @@
 
 [ ... ]
 
-> +static int sw43103_disable(struct drm_panel *panel)
-> +{
-> +	struct sw43103_panel *sw43103 =3D to_panel_info(panel);
-> +	struct mipi_dsi_multi_context ctx =3D { .dsi =3D sw43103->link };
-> +
-> +	/* Display Off (0x28) */
-> +	mipi_dsi_dcs_set_display_off_multi(&ctx);
-> +	mipi_dsi_msleep(&ctx, 20);
-> +
-> +	/* Sleep In (0x10) */
-> +	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
-> +	mipi_dsi_msleep(&ctx, 80);
-> +
-> +	return ctx.accum_err;
-> +}
+> +		framebuffer@9c000000 {
+> +			compatible =3D "simple-framebuffer";
+> +			reg =3D <0x0 0x9c000000 0x0 (1080 * 2460 * 4)>;
+> +			width =3D <1080>;
+> +			height =3D <2460>;
+> +			stride =3D <(1080 * 4)>;
+> +			format =3D "a8r8g8b8";
+> +		};
 
 [Severity: Medium]
-Can returning a negative ctx.accum_err here leave panel->enabled stuck
-true?
+Should framebuffer@9c000000 specify the display clocks and power-domains?
 
-In drm_panel_disable(), a negative return from panel->funcs->disable()
-skips clearing panel->enabled, while the disable chain still calls
-drm_panel_unprepare() to power off the panel.  On every subsequent enable,
-drm_panel_enable() sees panel->enabled still true and returns early without
-calling sw43103_enable() or backlight_enable(), leaving the display black.
+Without them, simpledrm leaves the bootloader-enabled display resources
+unreferenced.  With gcc-sm8250 built-in and DRM_MSM modular,
+clk_disable_unused() gates gcc_disp_hf_axi_clk and gcc_disp_sf_axi_clk at
+late_initcall_sync (and mdss_gdsc/MDSS clocks if dispcc-sm8250 is built-in).
 
-Since the mipi_dsi_dcs_*_multi() helpers already log transfer failures with
-dev_err(), returning 0 here avoids getting wedged on a transient DSI error.
+That blanks or freezes simple-framebuffer output until the native MSM DRM
+driver takes over, or permanently when booting without it.  See
+sm8250-sony-xperia-edo.dtsi for the SM8250 display clocks and MDSS_GDSC
+power-domain properties.
 
 [ ... ]
 
-> +static int sw43103_backlight_update_status(struct backlight_device *bl)
-> +{
-> +	struct sw43103_panel *ctx =3D bl_get_data(bl);
-> +	struct mipi_dsi_device *dsi =3D ctx->link;
-> +	u16 brightness =3D backlight_get_brightness(bl);
-> +	u8 ctrl =3D 0x2c;
-> +	int ret;
+> +	vreg_s6c_0p88: smpc6-regulator {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vreg_s6c_0p88";
+> +		regulator-min-microvolt =3D <880000>;
+> +		regulator-max-microvolt =3D <880000>;
+> +		regulator-always-on;
+> +	};
 > +
-> +	if (!ctx->prepared)
-> +		return 0;
-> +
-> +	ret =3D mipi_dsi_dcs_write(dsi, MIPI_DCS_WRITE_CONTROL_DISPLAY, &ctrl, =
-sizeof(ctrl));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return mipi_dsi_dcs_set_display_brightness_large(dsi, brightness);
-> +}
+> +	vph_pwr: vph-pwr-regulator {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vph_pwr";
+> +		regulator-min-microvolt =3D <3700000>;
+> +		regulator-max-microvolt =3D <3700000>;
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +	};
 
-[Severity: Medium]
-Can concurrent sysfs backlight writes race with panel power-off here?
+[Severity: Low]
+Can these fixed-regulator nodes use generic regulator-* names, such as
+regulator-s6c-0p88 and regulator-vph-pwr?
 
-CPU0                                CPU1
-brightness_store()                  drm_atomic_helper_disable()
-  sw43103_backlight_update_status()
-    if (!ctx->prepared) /* false */
-                                      sw43103_unprepare()
-                                        sw43103->prepared =3D false
-                                        gpiod_set_value_cansleep(reset, 1)
-                                        regulator_bulk_disable(...)
-                                      msm_dsi_host_power_off()
-                                        dsi_ctrl_disable(...)
-                                        link_clk_disable(...)
-    mipi_dsi_dcs_write(...)
-      dsi_host_transfer()  <-- transfer to powered-off panel and host
-
-ctx->prepared is accessed with no mutex shared between the backlight
-callback and the DRM panel lifecycle callbacks.  On the MSM DSI host,
-dsi_host_transfer() checks msm_host->power_on without dev_mutex while
-msm_dsi_host_power_off() disables the controller and clocks before clearing
-power_on, so a racing transfer can hit an unclocked DSI controller.
-
-sw43103_disable() also sleeps 100 ms during Display Off and Sleep In while
-ctx->prepared remains true, allowing DCS brightness writes to interleave
-with sleep entry.  In addition, sw43103_program() toggles MIPI_DSI_MODE_LPM
-in sw43103->link->mode_flags without locking, creating a data race with
-concurrent backlight transfers reading dsi->mode_flags.
-
-Protecting ctx->prepared, mode_flags updates, and DSI backlight transfers
-with a mutex in struct sw43103_panel (gating backlight writes on the panel
-being awake) avoids these races.
+Documentation/devicetree/bindings/regulator/fixed-regulator.yaml marks
+node names outside the regulator-* pattern as deprecated, and
+regulator-ts-vcl/regulator-ts-vdd above already follow that convention.
 
 [ ... ]
 
-> +	ret =3D sw43103_add(ctx);
-> +	if (ret < 0)
-> +		return ret;
+> +&mdss_dsi0 {
+> +	vdda-supply =3D <&vreg_l9a_1p2>;
+> +	status =3D "okay";
 > +
-> +	/* The panel works only in DSC mode. Set DSC params. */
-> +	ctx->dsc.dsc_version_major =3D 1;
-> +	ctx->dsc.dsc_version_minor =3D 1;
+> +	panel@0 {
+> +		compatible =3D "lg,sw43103";
+> +		reg =3D <0>;
 > +
-> +	/* slice_count * slice_width =3D=3D 2 * 540 =3D 1080 */
-> +	ctx->dsc.pic_width =3D 1080;
-> +	ctx->dsc.pic_height =3D 2460;
-> +	ctx->dsc.slice_height =3D 60;
-> +	ctx->dsc.slice_width =3D 540;
-> +	ctx->dsc.slice_count =3D 2;
-> +	ctx->dsc.slice_chunk_size =3D 540;
-> +	ctx->dsc.bits_per_component =3D 8;
-> +	ctx->dsc.bits_per_pixel =3D 8 << 4;
-> +	ctx->dsc.block_pred_enable =3D true;
+> +		vddi-supply =3D <&vreg_l14a_1p8>;
+> +		vpnl-supply =3D <&vreg_l11c_3p0>;
 > +
-> +	dsi->dsc =3D &ctx->dsc;
+> +		reset-gpios =3D <&tlmm 75 GPIO_ACTIVE_LOW>;
+> +		enable-gpios =3D <&pm8150l_gpios 4 GPIO_ACTIVE_HIGH>;
+> +
+> +		port {
+> +			panel_in: endpoint {
+> +				remote-endpoint =3D <&mdss_dsi0_out>;
+> +			};
+> +		};
+> +	};
+> +};
 
 [Severity: Medium]
-Can sw43103_program() dereference a NULL sw43103->link->dsc if the panel is
-prepared right after sw43103_add()?
+Is panel@0 missing a TLMM pinctrl state for the mdp_vsync TE pin?
 
-sw43103_add() calls drm_panel_add(&ctx->base), publishing the panel and its
-embedded drm_bridge before ctx->dsc is populated and dsi->dsc is assigned.
-On DSI hosts that resolve the panel bridge independently of
-mipi_dsi_attach() (such as nwl-dsi or mcde_dsi), sw43103_prepare() ->
-sw43103_program() can pass a NULL sw43103->link->dsc to
-drm_dsc_pps_payload_pack(), causing a NULL pointer dereference.
+panel-lg-sw43103.c runs in DSI command mode and enables VBLANK TE output,
+while dpu_encoder_phys_cmd_tearcheck_config() expects external hardware TE
+sync.  Because mdp_vsync is an alternate TLMM function on SM8250, nothing
+muxes it without a DT pinctrl state.
 
-Initializing ctx->dsc and assigning dsi->dsc =3D &ctx->dsc before calling
-drm_panel_add() closes this window.
+If the bootloader does not leave that pin pre-muxed, TE pulses never reach
+DPU INTF_TEAR, causing tearcheck to fall back to 2 * vtotal wraparound
+(halving refresh rate with tearing) or commit timeouts.  Attach an
+mdp_vsync pinctrl state to panel@0 (plus qcom,te-source if non-default).
 
 [ ... ]
 
-> +static void sw43103_remove(struct mipi_dsi_device *dsi)
-> +{
-> +	struct sw43103_panel *ctx =3D mipi_dsi_get_drvdata(dsi);
-> +	int ret;
-> +
-> +	ret =3D mipi_dsi_detach(dsi);
-> +	if (ret < 0)
-> +		dev_err(&dsi->dev, "failed to detach from DSI host: %d\n", ret);
-> +
-> +	drm_panel_remove(&ctx->base);
-> +}
+> +	wlan_en_state: wlan-enable-state {
+> +		pins =3D "gpio20";
+> +		function =3D "gpio";
+> +		drive-strength =3D <16>;
+> +		bias-pull-up;
+> +	};
 
-[Severity: Medium]
-Can an in-flight backlight update dereference freed DSI host buffers during
-sw43103_remove()?
+[Severity: Low]
+Will bias-pull-up without output-low assert active-high WLAN_EN prematurely?
 
-CPU0                                CPU1
-sw43103_remove()                    brightness_store()
-  mipi_dsi_detach(dsi)                sw43103_backlight_update_status()
-    ...                                 if (!ctx->prepared) /* false */
-    drm_panel_disable()                 dsi_host_transfer()
-      sw43103_disable() /* 100 ms */      if (!msm_host->power_on) /* ok */
-    sw43103_unprepare()
-      sw43103->prepared =3D false
-    dsi_unbind()
-      msm_dsi_tx_buf_free()
-        tx_gem_obj =3D NULL
-                                          mutex_lock(&msm_host->cmd_mutex)
-                                          dsi_tx_buf_get_6g()
-                                            msm_gem_get_vaddr(tx_gem_obj)
-                                            <-- NULL pointer dereference
+really_probe() applies wlan_en_state via pinctrl_bind_pins() before
+pwrseq_qcom_wcn_probe() requests wlan-enable with GPIOD_OUT_LOW.  If gpio20
+starts as an input, enabling MSM_PULL_UP pulls WLAN_EN high before the
+QCA6390 supplies are sequenced on, and leaves it high across probe deferral.
 
-Because sw43103_backlight_init() uses devm_backlight_device_register(), the
-backlight sysfs device remains registered until devres_release_all() runs
-after sw43103_remove() returns.  During mipi_dsi_detach(),
-msm_dsi_tx_buf_free() frees and clears msm_host->tx_gem_obj without holding
-cmd_mutex, so a racing transfer that passed the unlocked checks crashes in
-msm_gem_get_vaddr().
-
-On DSI hosts whose detach callback does not synchronously call
-drm_panel_unprepare(), ctx->prepared also stays true after
-mipi_dsi_detach() and drm_panel_remove() until devres unregisters the
-backlight.
-
-Since drm_panel_disable() still uses panel->backlight during detach,
-clearing ctx->prepared under a mutex shared with
-sw43103_backlight_update_status() in sw43103_unprepare() and
-sw43103_remove() drains in-flight transfers before detaching.
+Once pwrseq_qcom_wcn_probe() drives gpio20 low, msm_gpio_direction_output()
+also leaves pull_bit set against the low output.  Using bias-disable (as in
+bt_en_state) or adding output-low avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212033807.3242=
-2-1-rofikcoga@gmail.com?part=3D3
+2-1-rofikcoga@gmail.com?part=3D6

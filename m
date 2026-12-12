@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069965;
-	b=Y/D+oTT7oUT7SGmVewImxdZMT+6VvVsfPZwKYrLjAnibuI91kuagKNMv6d4RK9vZfeYu
-	 jmcVDLt76EhdubgDiVIuhShW55olj+b+IDog3SeD3WqDIs3sd0aSK/dtost1OuvBN68yj
-	 dzR7FU51x0s6rWxy68JxaxrWnAuGebuS76bfyXPUf5FeHJgteQHQ4P3FOMOgL+cgUs3hj
-	 piyiGt31i6ttq/leDz+JbrYyGNODEwMjJ9qEkrRENRcFLfrzUIGpMtVzc/9t+4BQtp7B/
-	 /UmNBF8mhAJfKF4OnHc8QS4P6ytgbfDRIlwOs6iRJgVGsHrirC/pZMnZ6xWyw4m9yqg==
+	t=1797069970;
+	b=thqjoN5EoSICrNdX9ceZQl4Ft+vBiNw5dOOI74GODQ42hY3drdGFDLJCeJeegMWvjO0R
+	 O7CiXgLv1QcP/gRWmL1sSlD2TrwusPJL/wSu6ssE6s5WaiWOKUwDLb6fmoCKu9mwQQkRC
+	 ufMAtSbxC7lIEp33h4MwvoMdgZI7Bw8n7pWbJlgyeCffNAnN3leEtnDkvHzIBXiREyr6g
+	 VYxuNEn57dzG8RtGlnpgpuwH5k412h+eRJcf+jSGTE0CmRYX3AHc4uWN22qkNtZjKvSMf
+	 PL+2uPqdF/bAbB8srY0IKJsCeMUXgWRh/dB3J96fkaloopkgOF1hqWKJN6LvSMAeZ5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069970;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jI9Mg4ntAjmF8JkAIJSiOU8m3ni+nwRTn/kejIQO2OA=;
-	b=P76vbxbZaHCfJBx513O/33GeCGBNUPeutoVFHePZJcCeaoqH+riZYFoslyJjHS9Z9rmR
-	 p45qXqXRPR69sEJut+FquSHCr9UEXqlTw9rpigviDbdMyh4rs+htAi7zmjSAe1h/WEgBg
-	 FE1z1sHhhkSki8KiuGti16FobPheloy1z4+o0tJRKJYWheNSAB3N/MC/XQbrb1OJR0RRD
-	 GqJg0Z2Zig7ZYOgNBEam0JGUwH2hZGwqHaeecNIbfxJWZzgD69mEU8xd+XebKxc4KYu/3
-	 XhgLkWzv/+7ee+Q8NDY/rxOrlRF1wyZLAN9KRhhvqvQThPkeFulq3zUJonYDodGKSAA==
+	bh=0Q1Qbse84knp1i4nOxmvuJU3vaYePugO9ZKK/OSaZcU=;
+	b=ufs2Zd3ioCDPM2u2xQlPxUrkfPhhtxVbWE79f6hZiplXa4fEv4FMXJ7bvREEF/16bn/t
+	 JTudyIIMv0opxQks7oPcD4/uP1PYHSECWPUyZVH+ziFXYkR5MqVqcpqaC3wvpigVNOcsj
+	 ABZkrQjnPCVwW71s6o7goaBFr529ls5w3fLvRJc+zKdl3k5RspfWoefFWAZJPTEU2+kZd
+	 pWChE6qezKy1E0Yuro/M+R0uEvqpf2F6N/RqSI6CRyeQqcvKKHJoE3prtJx0hruwySQUD
+	 Gl2Rdh3QtKWnl4Nal4hKCvRILxK11GQuoAHRSmiTjv9RYsrhNfsgATaEg1WxwRd5+1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPHy4O56;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fF+FE+0o;
+	arc=none smtp.remote-ip=74.125.229.4
+Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B90606A31D
-	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 10:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39B90606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80198606A31D
+	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 10:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80198606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPHy4O56
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38753d0732aso604778eec.1
-        for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 02:06:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fF+FE+0o
+Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so481829eec.0
+        for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 02:06:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797069963; x=1797674763; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797069969; x=1797674769; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jI9Mg4ntAjmF8JkAIJSiOU8m3ni+nwRTn/kejIQO2OA=;
-        b=vPHy4O56QNsSnnt86jVjzrXkFxY//ZYdkxEnT4W4Kfav5J6U46DXLFcx3y6IbP+mU2
-         5nDZKtXeYpVD7kXsXNPW+VhPKIzpxxLMGh5JVm0XED6GdrsDh2JFmTGveuKwEWYJViho
-         onUbJR2/HaX444CXx89j5nKLnirQeD0kmsT/P8O146OOpTn0sTduKe/rwQ21tugbQD9R
-         a7TGPSaFuZ29tBaT8pGR9et0oG3jxqFfOwHJqW5ltpYt/ifb4a+pTI5kn+LNRhVxxnjX
-         7r5mnq90xkDayclg19ONESmqsneFqNrneisKG6tg4stKtru2iXwfaasrWrg4H0AEr8vc
-         xvbg==
+        bh=0Q1Qbse84knp1i4nOxmvuJU3vaYePugO9ZKK/OSaZcU=;
+        b=fF+FE+0oqKkpVbW8VgjIJckU/HWYsfPb+e/EPQ2hG2mkkkBz+GjQ01DuPID8SCkgTo
+         2nwnnhad6GLWgwHh8qbmKc9WItZN+JszToo6l+B1P/5WmfXgSW2G5YXS0CXqSv1CVTHf
+         aIzMGZmPF/wuoDC0nzqvnUvb1iLB2BJsLg2A3ZRwn1veOi0MsNaUzhfNbCueorEE5Djo
+         VgB9TgnjJwffxmIyMLciZriyJIKAGrNzBBJbJVQXyfKnOxfhscfw1QprLvQsy1jH6wGN
+         9DZsW7tysd0lgcywIWFVoJ8uYhqLcyCrN0FSwiypvfUet1f2qH6sO0IamENhjMUhmKaW
+         1yOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797069963; x=1797674763;
+        d=1e100.net; s=20260707; t=1797069969; x=1797674769;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jI9Mg4ntAjmF8JkAIJSiOU8m3ni+nwRTn/kejIQO2OA=;
-        b=Q3/GAh/EKe9PDdButafD42xxDSUW6b66NJTFEZEOIhZ9WQC4sxfvaaChaY9I4TufGe
-         LrL7magKnAOFz5FkuDQJZbkiGdfFkCiTfBaaZZ6tDXARWQj///9H/VGmrto0z9+jmCNR
-         iAtvMFs6GryEi9JrRjcVsqW8Dl98W0tOdcwvGueG+MYeiumhMtcxcPXEBhJz0pKyRnYh
-         L5qxnLkiC1WXb+2cgutQYGkR57cfHbB3w6v6xpEcXcO1Aq/M3xHw2my3Q4QHJz0JrtrN
-         AS9U/y3eiHTXFy+q/ldXbUKX9bI9kI65lg5hFfsOMH9Fs5KyrLDNIOA0QpV0QHbLxSXQ
-         wOnQ==
-X-Forwarded-Encrypted: i=1; AL+hErFDWbXdqDY9l30ugFWuwM7fllT8zHT/oLQ+Ali183SLSgwApnazMBUpmKA+xAI/3eRdJvbo4YNskx9h7A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGesZ5RsEbZFuv/T19f2jazCe8/xoNwmPQA1yPZaOnLNchv7F3G
-	g87ZnnRDzCALj5Iwr6PJLIkl/0LjylGwpgqDsSLxFUXIWIJMsRp7RtSQ
-X-Gm-Gg: AZFdTZcErqNSYcaVoHl3PVpeGZTsIYzHVNT9PSLmEzc1SAERFGwKluvuYd1f0WhFoGZ
-	pV6XtNbEdPT4ZH3YheqG2B1mIdMBvbRBm+HxHb+UrWORuo7DquNNJhskIIJsSkVgwPq5XVI1CA5
-	yRfVrICpE0SoiRNqqhtITz5gzPP5qUhfDFWjH4BBVJVmHLjdW5jGZmF8ERAL6Ezl6pnl22ICsXP
-	mxpWoe4iD3wN8JCxD21UvJWAECMr5t3ZC0V266eFsJYl0/Q7qMsRM/mYEeac1ditKn2rZiXZ13u
-	U7Q9FXviSf90sV1mUYcHjNOpVIY125kURCd2VvqAsH2/gtTMVTfRsutmN2ZGvg9iT+r5RGeMYdC
-	xPHBHdcL+JG77AUYA8zKRTxX6ZravrrgnYQaGfkBQyCHoN4k90mnUW15PNsbn+fGAWehU84CBkh
-	V/xFx7OEbQb7uskBtBoUH/1bh8ydqVSX8aFsUz0776k2ZOOK2NHWBh2NeKOKkiHfRLCqxqjBjb3
-	b10DSCqy2AH9kimKFUNsTzeaoJIcNy6pOhGQ5cqEk+74B9npjDmeBlsBBXgy3NQ9xL40lbw9t6a
-	TPnuycg48FhhWatEnt13bej4mBLPhwBDbMwyxQ7jnfyIp0a4xG2x1MNBFyRPu1qaWMdsIs76XF5
-	V3gd34e4GjDh/3YoyaXp+0cvE3kyoM5Ixe2JUyEm7EHrafrQv809Sg8t7sRSZgHQ2mpp+m3pldj
-	ONCbmBmmp1X/8ac5HUvTA=
-X-Received: by 2002:a05:7300:2d07:b0:369:5583:bf4c with SMTP id 5a478bee46e88-389fc953678mr519072eec.28.1797069963200;
-        Sat, 12 Dec 2026 02:06:03 -0800 (PST)
+        bh=0Q1Qbse84knp1i4nOxmvuJU3vaYePugO9ZKK/OSaZcU=;
+        b=V+0e5iadiurmAgXGs3TScmJcvemNW3aQBpD2cAEGCI9J8e3sVLdyHiovXPUcieqv/S
+         2lYVbIBSfYKl/StmNXfBIdBNR+iV4VVo8boOEPPzN1s1DhiRB0zgvagfLvrOP4NhWElU
+         ysFN/ExAoooRzYUpkBdvNfT+AX1CpUy7Acoome+I7Pe6El/27tr3xk2snYmaufcn3brt
+         ESETaCLc8DIL3SeiqCYNUgtXkIwyd4qJIpB86FuBAGRN3U4aYTdk5i2apifd3WNc5MrL
+         4OWSQsDl/MTgiP2WgjnZ0M0V+0E7VxcWu8auqWhmVFFTElwds6U6Dq4LSkYqA0FfZcbL
+         2eLg==
+X-Forwarded-Encrypted: i=1; AL+hErGEOktrCWRHJG7ysanstWd0EbedlufTljBV6viAw6z4N6xilT0uRq0pz6N3vtgST1fX+H6dDNO4yEckkQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5utyk1PA7GRJHKMoUHfUxXcoHof9CiwY7thJGZ9YeGw07hptC
+	AwS1AjXNo/o/Nd9T3R+pSNQXmy49I0L/p4hYmYN0lSojJg6e+2Oh8oZW
+X-Gm-Gg: AZFdTZc1x0Y9FA6Vv2OumVIfGcwa3/xY2yWolNt0f1Zr9Jl5Qeg3yNdCW8AA55RnONT
+	gOztsSyr+7S7dlS5MFdFFdKkbaNcy5lbRrmgJXZzf4CvotNmFb9xieiYbyxejkdRF88NXpb/cpb
+	O+BtJvv5OG22mhDoUVe+X17ABveJbYRKoIV/6+AIKT1g7eQevWYxw01Qu9IW8DLS/0EbIXQZymz
+	qTZ4n8g6IWTWvZQNg/ay/W1enTmKS0xRZ96qcu06zNsK1ZrxmaHj1lVAbSIWEozyKlIeKs/s7e6
+	vw9qQIxAAXhVU9yHIDzaX+ZYFaaZv3hAV8w3wnx4Atw7BU7y8XdtPrMA4n24jir4Y9TirEBzD9Q
+	aYYsuY0MIHo3WpmOHOP06eSGvCiW5jS8Dydn5w8yiq5DGJ53U5wBdoLW6OfPbE7Nr/2kIBtPu0n
+	NNaM0GHl5+n/Ksl2TAq4oQgXky6rM9JmsJP2GFK8e3mi9yhR0jC+e3q8WZqxOozCWNleVmeaxPX
+	SJSFzl0dzS4DB1FqRLFF47mzaFiivHKKPZN8SFJxPttKl1TzxrdEfaHfr+LnUYfOGbOJpd1gQiS
+	4xo19TqL3fJKgZ/xbj2UiWZ6VAPzfM80Qif7yYdOgO1/VGtyjotr/70sdiOUDQeKY+aHUGYmAQq
+	XsGZa9BS12Rhgh9mVXXkR0sl/f3hURPYQzuh58fN58qHiq6PwMqSz+3vyTZTtXM9FJ6FIOK9TdE
+	hB7wOTpPIDHK3WfQ0mxZc=
+X-Received: by 2002:a05:7301:6787:b0:386:b823:d6c0 with SMTP id 5a478bee46e88-389fc806b71mr473867eec.4.1797069968640;
+        Sat, 12 Dec 2026 02:06:08 -0800 (PST)
 Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.01
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068289sm4555744c88.1.2026.12.12.02.06.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:06:02 -0800 (PST)
+        Sat, 12 Dec 2026 02:06:08 -0800 (PST)
 From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 To: Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
@@ -129,9 +129,9 @@ Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 19/30] ALSA: msnd-classic: remove gameport support
-Date: Sat, 12 Dec 2026 02:02:24 -0800
-Message-ID: <20261212100235.42454-20-enelsonmoore@gmail.com>
+Subject: [PATCH 20/30] ALSA: riptide: remove gameport support
+Date: Sat, 12 Dec 2026 02:02:25 -0800
+Message-ID: <20261212100235.42454-21-enelsonmoore@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
@@ -154,145 +154,248 @@ a modern controller. Furthermore, gameport to USB adapters are
 available which do not require specialized drivers.
 
 As part of removing gameport support entirely from the kernel, remove
-it from the msnd-classic sound driver. (The msnd-classic driver uses
-the same source file as msnd-pinnacle, with a macro used to
-differentiate them.)
-
-Also remove a stale reference to manual configuration of the Linux
-MPU-401 driver, which is no longer necessary.
-
-Code related to gameport configuration remains inside the shell archive
-Documentation/sound/cards/multisound.sh because removing it would
-require regenerating the archive, and that is not worth the effort for
-such old hardware.
+it from the riptide sound driver.
 
 Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 ---
- Documentation/sound/alsa-configuration.rst |  2 --
- Documentation/sound/cards/multisound.sh    | 28 +++++-----------------
- sound/isa/msnd/msnd_pinnacle.c             | 16 -------------
- 3 files changed, 6 insertions(+), 40 deletions(-)
+ Documentation/sound/alsa-configuration.rst |   2 -
+ sound/pci/riptide/riptide.c                | 136 +--------------------
+ 2 files changed, 2 insertions(+), 136 deletions(-)
 
 diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index 1c075b89c208..44f98d1abd72 100644
+index 44f98d1abd72..9290b8c451fc 100644
 --- a/Documentation/sound/alsa-configuration.rst
 +++ b/Documentation/sound/alsa-configuration.rst
-@@ -1568,8 +1568,6 @@ ide_io1
-     IDE port #1
- ide_irq
-     IDE irq#
--joystick_io
--    Joystick I/O port
+@@ -1874,8 +1874,6 @@ Module snd-riptide
  
- The driver requires firmware files ``turtlebeach/msndinit.bin`` and
- ``turtlebeach/msndperm.bin`` in the proper firmware directory.
-diff --git a/Documentation/sound/cards/multisound.sh b/Documentation/sound/cards/multisound.sh
-index a915a1affcde..e6afcb16bc3d 100755
---- a/Documentation/sound/cards/multisound.sh
-+++ b/Documentation/sound/cards/multisound.sh
-@@ -76,10 +76,10 @@
- #  The Pinnacle and Fiji cards have an extra config port, either
- #  0x250, 0x260 or 0x270.  This port can be disabled to have the card
- #  configured strictly through PnP, however you lose the ability to
--#  access the IDE controller and joystick devices on this card when
--#  using PnP.  The included pinnaclecfg program in this shell archive
--#  can be used to configure the card in non-PnP mode, and in PnP mode
--#  you can use isapnptools.  These are described briefly here.
-+#  access the IDE controller on this card when using PnP.  The included
-+#  pinnaclecfg program in this shell archive can be used to configure
-+#  the card in non-PnP mode, and in PnP mode you can use isapnptools.
-+#  These are described briefly here.
- #
- #  pinnaclecfg is not required; you can use the snd-msnd-pinnacle module
- #  to fully configure the card as well.  However, pinnaclecfg can be
-@@ -128,7 +128,7 @@
- #
- #  The second way is by running the card in non-PnP mode.  This
- #  actually has some advantages in that you can access some other
--#  devices on the card, such as the joystick and IDE controller.  To
-+#  devices on the card, such as the IDE controller.  To
- #  configure the card, unpack this shell archive and build the
- #  pinnaclecfg program.  Using this program, you can assign the
- #  resource values to the card's devices, or disable the devices.  As
-@@ -197,18 +197,6 @@
- #  insmod snd
- #  insmod mpu401 io=0x330 irq=9
- #
--# * To setup the joystick port on the Pinnacle in non-PnP mode (though
--#   you have to find the actual Linux joystick driver elsewhere), you
--#   can use pinnaclecfg:
--#
--#   pinnaclecfg 0x250 joystick 0x200
--#
--#  -- OR you can configure this using snd-msnd-pinnacle with the following:
--#
--#  modprobe snd
--#  insmod snd-msnd-lib
--#  insmod snd-msnd-pinnacle cfg=0x250 io=0x290 irq=5 mem=0xd0000 joystick_io=0x200
--#
- #
- #  snd-msnd-classic, snd-msnd-pinnacle Required Options
- #  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-@@ -267,17 +255,13 @@
- #
- #  When the Pinnacle is in non-PnP mode, you can use the following
- #  options to configure particular devices.  If a full specification
--#  for a device is not given, then the device is not configured.  Note
--#  that you still must use a Linux driver for any of these devices
--#  once their resources are setup (such as the Linux joystick driver,
--#  or the MPU401 driver from OSS for the Kurzweil synth).
-+#  for a device is not given, then the device is not configured.
- #
- #  mpu_io               I/O port of MPU (on-board Kurzweil synth)
- #  mpu_irq              IRQ of MPU (on-board Kurzweil synth)
- #  ide_io0		First I/O port of IDE controller
- #  ide_io1		Second I/O port of IDE controller
- #  ide_irq		IRQ IDE controller
--#  joystick_io          I/O port of joystick
- #
- #
- #  Obtaining and Creating Firmware Files
-diff --git a/sound/isa/msnd/msnd_pinnacle.c b/sound/isa/msnd/msnd_pinnacle.c
-index eac6e22362cc..55840ebe44a8 100644
---- a/sound/isa/msnd/msnd_pinnacle.c
-+++ b/sound/isa/msnd/msnd_pinnacle.c
-@@ -732,7 +732,6 @@ static long ide_io0[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;
- static long ide_io1[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;
- static int ide_irq[SNDRV_CARDS] = SNDRV_DEFAULT_IRQ;
+ Module for Conexant Riptide chip
  
--static long joystick_io[SNDRV_CARDS] = SNDRV_DEFAULT_PORT;
- /* If we have the digital daugherboard... */
- static int digital[SNDRV_CARDS];
+-joystick_port
+-    Joystick port # (default: 0x200)
+ mpu_port
+     MPU401 port # (default: 0x330)
+ opl3_port
+diff --git a/sound/pci/riptide/riptide.c b/sound/pci/riptide/riptide.c
+index 0d9110558ce4..eaebb7e52ea7 100644
+--- a/sound/pci/riptide/riptide.c
++++ b/sound/pci/riptide/riptide.c
+@@ -81,7 +81,6 @@
+ #include <linux/pci.h>
+ #include <linux/slab.h>
+ #include <linux/wait.h>
+-#include <linux/gameport.h>
+ #include <linux/device.h>
+ #include <linux/firmware.h>
+ #include <linux/kernel.h>
+@@ -97,10 +96,6 @@
+ #include <sound/opl3.h>
+ #include <sound/initval.h>
  
-@@ -774,7 +773,6 @@ module_param_hw_array(mpu_irq, int, irq, NULL, 0444);
- module_param_hw_array(ide_io0, long, ioport, NULL, 0444);
- module_param_hw_array(ide_io1, long, ioport, NULL, 0444);
- module_param_hw_array(ide_irq, int, irq, NULL, 0444);
--module_param_hw_array(joystick_io, long, ioport, NULL, 0444);
- #endif
- 
- 
-@@ -953,20 +951,6 @@ static int snd_msnd_isa_probe(struct device *pdev, unsigned int idx)
- 		if (err)
- 			return err;
- 	}
+-#if IS_REACHABLE(CONFIG_GAMEPORT)
+-#define SUPPORT_JOYSTICK 1
+-#endif
 -
--	/* Joystick */
--	if (joystick_io[idx] != SNDRV_AUTO_PORT) {
--		dev_info(pdev, LOGNAME
--		       ": Configuring joystick to I/O 0x%lx\n",
--		       joystick_io[idx]);
--		err = snd_msnd_write_cfg_logical(chip, cfg[idx], 3,
--						 joystick_io[idx], 0,
--						 0, 0);
+ MODULE_AUTHOR("Peter Gruber <nokos@gmx.net>");
+ MODULE_DESCRIPTION("riptide");
+ MODULE_LICENSE("GPL");
+@@ -110,9 +105,6 @@ static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;
+ static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;
+ static bool enable[SNDRV_CARDS] = SNDRV_DEFAULT_ENABLE;
+ 
+-#ifdef SUPPORT_JOYSTICK
+-static int joystick_port[SNDRV_CARDS] = { [0 ... (SNDRV_CARDS - 1)] = 0x200 };
+-#endif
+ static int mpu_port[SNDRV_CARDS] = { [0 ... (SNDRV_CARDS - 1)] = 0x330 };
+ static int opl3_port[SNDRV_CARDS] = { [0 ... (SNDRV_CARDS - 1)] = 0x388 };
+ 
+@@ -122,10 +114,6 @@ module_param_array(id, charp, NULL, 0444);
+ MODULE_PARM_DESC(id, "ID string for Riptide soundcard.");
+ module_param_array(enable, bool, NULL, 0444);
+ MODULE_PARM_DESC(enable, "Enable Riptide soundcard.");
+-#ifdef SUPPORT_JOYSTICK
+-module_param_hw_array(joystick_port, int, ioport, NULL, 0444);
+-MODULE_PARM_DESC(joystick_port, "Joystick port # for Riptide soundcard.");
+-#endif
+ module_param_hw_array(mpu_port, int, ioport, NULL, 0444);
+ MODULE_PARM_DESC(mpu_port, "MPU401 port # for Riptide driver.");
+ module_param_hw_array(opl3_port, int, ioport, NULL, 0444);
+@@ -436,9 +424,6 @@ struct snd_riptide {
+ 	unsigned long port;
+ 	unsigned short mpuaddr;
+ 	unsigned short opladdr;
+-#ifdef SUPPORT_JOYSTICK
+-	unsigned short gameaddr;
+-#endif
+ 	struct resource *res_port;
+ 
+ 	unsigned short device_id;
+@@ -500,16 +485,6 @@ static const struct pci_device_id snd_riptide_ids[] = {
+ 	{0,},
+ };
+ 
+-#ifdef SUPPORT_JOYSTICK
+-static const struct pci_device_id snd_riptide_joystick_ids[] = {
+-	{ PCI_DEVICE(0x127a, 0x4312) },
+-	{ PCI_DEVICE(0x127a, 0x4322) },
+-	{ PCI_DEVICE(0x127a, 0x4332) },
+-	{ PCI_DEVICE(0x127a, 0x4342) },
+-	{0,},
+-};
+-#endif
 -
--		if (err)
--			return err;
+ MODULE_DEVICE_TABLE(pci, snd_riptide_ids);
+ 
+ /*
+@@ -1963,62 +1938,6 @@ static int snd_riptide_mixer(struct snd_riptide *chip)
+ 	return err;
+ }
+ 
+-#ifdef SUPPORT_JOYSTICK
+-
+-static int
+-snd_riptide_joystick_probe(struct pci_dev *pci, const struct pci_device_id *id)
+-{
+-	static int dev;
+-	struct gameport *gameport;
+-	int ret;
+-
+-	if (dev >= SNDRV_CARDS)
+-		return -ENODEV;
+-
+-	if (!enable[dev]) {
+-		ret = -ENOENT;
+-		goto inc_dev;
 -	}
 -
- #endif /* MSND_CLASSIC */
+-	if (!joystick_port[dev]) {
+-		ret = 0;
+-		goto inc_dev;
+-	}
+-
+-	gameport = gameport_allocate_port();
+-	if (!gameport) {
+-		ret = -ENOMEM;
+-		goto inc_dev;
+-	}
+-	if (!request_region(joystick_port[dev], 8, "Riptide gameport")) {
+-		dev_err(&pci->dev,
+-			"Riptide: cannot grab gameport 0x%x\n",
+-			joystick_port[dev]);
+-		gameport_free_port(gameport);
+-		ret = -EBUSY;
+-		goto inc_dev;
+-	}
+-
+-	gameport->io = joystick_port[dev];
+-	gameport_register_port(gameport);
+-	pci_set_drvdata(pci, gameport);
+-
+-	ret = 0;
+-inc_dev:
+-	dev++;
+-	return ret;
+-}
+-
+-static void snd_riptide_joystick_remove(struct pci_dev *pci)
+-{
+-	struct gameport *gameport = pci_get_drvdata(pci);
+-	if (gameport) {
+-		release_region(gameport->io, 8);
+-		gameport_unregister_port(gameport);
+-	}
+-}
+-#endif
+-
+ static int
+ snd_card_riptide_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
+ {
+@@ -2053,10 +1972,6 @@ snd_card_riptide_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
+ 	val = LEGACY_ENABLE_ALL;
+ 	if (opl3_port[dev])
+ 		val |= LEGACY_ENABLE_FM;
+-#ifdef SUPPORT_JOYSTICK
+-	if (joystick_port[dev])
+-		val |= LEGACY_ENABLE_GAMEPORT;
+-#endif
+ 	if (mpu_port[dev])
+ 		val |= LEGACY_ENABLE_MPU_INT | LEGACY_ENABLE_MPU;
+ 	val |= (chip->irq << 4) & 0xf0;
+@@ -2091,27 +2006,13 @@ snd_card_riptide_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
+ 					 "Riptide: Can't Allocate OPL3-HWDEP\n");
+ 		}
+ 	}
+-#ifdef SUPPORT_JOYSTICK
+-	if (joystick_port[dev]) {
+-		val = joystick_port[dev];
+-		pci_write_config_word(chip->pci, PCI_EXT_Game_Base, val);
+-		chip->gameaddr = val;
+-	}
+-#endif
  
- 	set_default_audio_parameters(chip);
+ 	strscpy(card->driver, "RIPTIDE");
+ 	strscpy(card->shortname, "Riptide");
+-#ifdef SUPPORT_JOYSTICK
+-	scnprintf(card->longname, sizeof(card->longname),
+-		  "%s at 0x%lx, irq %i mpu 0x%x opl3 0x%x gameport 0x%x",
+-		  card->shortname, chip->port, chip->irq, chip->mpuaddr,
+-		  chip->opladdr, chip->gameaddr);
+-#else
+ 	scnprintf(card->longname, sizeof(card->longname),
+ 		  "%s at 0x%lx, irq %i mpu 0x%x opl3 0x%x",
+ 		  card->shortname, chip->port, chip->irq, chip->mpuaddr,
+ 		  chip->opladdr);
+-#endif
+ 	snd_riptide_proc_init(chip);
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+@@ -2122,7 +2023,7 @@ snd_card_riptide_probe(struct pci_dev *pci, const struct pci_device_id *pci_id)
+ 	return 0;
+ }
+ 
+-static struct pci_driver driver = {
++static struct pci_driver riptide_driver = {
+ 	.name = KBUILD_MODNAME,
+ 	.id_table = snd_riptide_ids,
+ 	.probe = snd_card_riptide_probe,
+@@ -2131,37 +2032,4 @@ static struct pci_driver driver = {
+ 	},
+ };
+ 
+-#ifdef SUPPORT_JOYSTICK
+-static struct pci_driver joystick_driver = {
+-	.name = KBUILD_MODNAME "-joystick",
+-	.id_table = snd_riptide_joystick_ids,
+-	.probe = snd_riptide_joystick_probe,
+-	.remove = snd_riptide_joystick_remove,
+-};
+-#endif
+-
+-static int __init alsa_card_riptide_init(void)
+-{
+-	int err;
+-	err = pci_register_driver(&driver);
+-	if (err < 0)
+-		return err;
+-#if defined(SUPPORT_JOYSTICK)
+-	err = pci_register_driver(&joystick_driver);
+-	/* On failure unregister formerly registered audio driver */
+-	if (err < 0)
+-		pci_unregister_driver(&driver);
+-#endif
+-	return err;
+-}
+-
+-static void __exit alsa_card_riptide_exit(void)
+-{
+-	pci_unregister_driver(&driver);
+-#if defined(SUPPORT_JOYSTICK)
+-	pci_unregister_driver(&joystick_driver);
+-#endif
+-}
+-
+-module_init(alsa_card_riptide_init);
+-module_exit(alsa_card_riptide_exit);
++module_pci_driver(riptide_driver);
 -- 
 2.43.0
 

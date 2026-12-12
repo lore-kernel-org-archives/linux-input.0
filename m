@@ -1,89 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099478;
-	b=A13Gcq1RRKiAVhofQ9Eh57hlinQHjfDbx9F9cjng2zHwzbIkIQAiAhV3zhQkYRmkcU4j
-	 tEPKnjYT5sKsf2O0mUSD1ui6lYXZdrnwy5R1ybHAIg5vWWgd7vq3bI2FhVJVjWlxGb4qa
-	 2qogAxxDFXYFzsRrUCBWPITcuHNDzsdRJq7qzKfkCtQjTO7iUPli6xi82KkBVLVhgVKLL
-	 Qgt/Uoe7y7PzyM6hfijI4osVeD8EGMGthLA5KbMkdfqoC4WBNmGlGzYSdeDL5MIUwS+6A
-	 ovXGuEYRv737GORtqS9ub91tKcT7xhuZJzcjq6bBgQ0jX5ZWPEDYdXEMcqs2jjslCew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PA0+qQHFCCbZknYhwep4r5/729JpI08raoW7AfQfcOo=;
-	b=zVj0oiQ8wlOMntfxHsl1IUcZiYjm+c/+CDdvu9Sg7pGy3LwjaEhPMzuFIRgYeyhgI1UW
-	 W43mN0QTiyCYJ36PTb6eR6NkYMN4dBH+0Hj8sLK6MDsQlzmxZ5KZwXSzUmSu8lHE+cRvS
-	 lN452Qu/DKT4fzNMfDBtqSZ1oCw9R1b9aiHWJb2R0LCTb9u8BqKB/3ogIQ2TqRsXV9jDt
-	 rHNo+CFLcXim9ECl7Nl29Giyv7di2gHH9xzp0DKJTqU/zNO4KVFzPSNY8IYX1lCNuOg4e
-	 Q7Gljbn2B4wF5RY+LT5ELFFTAfvuFQET9HXkXkj1jZVQ3NdqnumMyKTjrX4b2OsMfEQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmxMQp9F;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797099812;
+	b=WjCHG3AIMST1WZ6qPn4GlqP0xF5DLWk0nX3KwA0867gTpd61VxN+GlmWyrguXpwGJCmA
+	 NmvOSPsaZKCg7BqVq+HxlD9jMnjB2TT6JJWrPSZrR8/0GgS9TERP9fuDRWuJnwH+CVIqJ
+	 TVyOh1TP2p36vgVOzsTOdV1u4Z6V9Q8RvR1X1GOoh033Cib/vaQ+r1pz0CUKwc3jD58rX
+	 NSR5qplJVA0cq4XLn2xfY9h9tND5jEGfx8KLSf2Mnr0EPk8iLnqfNMVuK2UP9bsg3zDLh
+	 1dJr0aCBDHgZ8MyTBYeHUO4RJ0CCh9hv/xXGeC2bMXGwhkN5th8RdGKLjaOjnWrv5vw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099812;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
+	b=2yrquNa8qsv2VWZEEaU5DPnLSxhMw5OpVlakM9M+XmaK+rYc68vrwPnBUS36D5C4+i/F
+	 tfmrJgX8oG0m7QxqdrhYosvvR9GVPOSIzR1tkfc2AR0zGA0lwoDuQxCfQoBsRsgcEIMxM
+	 dSc6cYgyDLsqxlCMGhmMV15O5+nj7UbzyT1MaF5oyUyLwJxGaqaQQSx/7bg2udqPa+bGR
+	 /nT5rR9pb+3RNJFl85wTmsvQXgnvYHaZkHA/c3zDdqnl2VA1xyrL5jgqw/pqe07bb41pv
+	 hDhb+OLKFYz0e76sTfdmZWJaHtXZSgh015OyXSZHpzh2jwPQhS9T29ZdIOguCIHnWEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDotncfo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31FE0606A31D;
+	Sat, 12 Dec 2026 18:23:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDotncfo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797099812;
+	b=OKD0cCoet5VZaIdlwxqiIejN1RzQNARezzNtiP/il8VbvadGltutJ56cXzEptX04gYVZ
+	 0OZfyQM2rIdbfFMRjy3W0WCZ8i9ZsiFuhB5+gqcKWYNGNQYtveaoh/vcLPH399k17P8R1
+	 l1F1XJLgKuGv7fLoJXrvK1AmQfhHKC4mxtpGMcjb1Bt622mOUj9UWhj+nyljc0hVVK1Fy
+	 mJIFWS0wlCZyrajiEG0N4d9e/wQjNwFbWWzv9h1kHj0spkODQ5UcIZZVIsujFWUWAlCrk
+	 9hzCw6NH0FNmVyzuDm1VY2ez4E8dMTEDzRdYlNa7jf22cgsM7tNG8qrP2LfidtG810Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797099812;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
+	b=3L0EFW+r9h3A2Gyax2SQhwervdRyoYNnQpy+6qq++LqdvBpEFJgYHekNBd417kaq7F1m
+	 kCkqfm149XPhfwD02y69MBB+bUeTwpzbtAYqqn1dtbekv4pZB2jH+UD/EzK7TGSNq878I
+	 d4QW3pzjRfIInqNTocms5YpjU+hd8R+C4CckcS3oq05P1geBYaT6AA0EE+CcP4TsgeMip
+	 PQmnxtz2gfbgoy0NefO0KwWZVA6kNxRtnR2XBXJlS5yewI/54QSEHnciTfNZsBnmjwBEY
+	 tK0M539qSxCCk3B3COqG7g91eLNIlf7dPErPqxs4x+C6a0KZ2W7ue3EeSqGEu/+g7OQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7269606A31A
-	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 18:17:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7269606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmxMQp9F
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so871302a91.1
-        for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 10:17:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797099477; x=1797704277; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PA0+qQHFCCbZknYhwep4r5/729JpI08raoW7AfQfcOo=;
-        b=hmxMQp9FpZG3xKKCsVISPWpRvXGiY4EA3nHPOxIEg+sjtJFGJPR6Eg6TPzHOiZpSNX
-         Ighl92FAEzj8juQdY4jwN6Teo8D23mn2Fcjj4YNM3fiXZ650eVR6GkcTx0SIyPr55BKR
-         3CDV2O5hG8zujNSMf9GslEGHh/JekZ0XDrAZku1Xw6lvMzFFIX3e6kIvbF8FarJoFwo6
-         a29IV+4uWhiA90fnaTZsVifySQS8psAcjoK4awhm4g7X3Dhy7egpwaEKZt+n/CjMZP4D
-         ndUU7IiMVK3wVo2dqAlI/1zxjp+ExxJrnNcTZ/Pt35HlYwvMck/t7xhXsc4zsMo0s0bj
-         Mifg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797099477; x=1797704277;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PA0+qQHFCCbZknYhwep4r5/729JpI08raoW7AfQfcOo=;
-        b=t5CNzqRx7ebtYH6V+dJEfE7+WALgHJOkC7JahSFVndjkEtf9gxf41wOnIhYbcxjFTy
-         ROXh0IZne7fQIrHN2iE/VnzgzIyWjHzR/BbuA/7QWTHYLRPLeeoHSVLil9CJ4C97Sd1k
-         im7l0rPb1mBcqYgn5YJ0kzRXR/lKnlJrFrWDH+0/DVXhG2YobYNaRkT54YV+SOOUVyjr
-         hjqEj+OekzVMjxqyy8YDsy5DvIsmSSk0B5OdbAqMM/TLL//jR0STU5tLrakB70Q19eSe
-         +UiCYBBi0OJl6aOisAzEezFLA1A6Upfr3tJMCQeFm9/LGDRhnsgTPfNXeS3Sw2vVbL92
-         cExA==
-X-Forwarded-Encrypted: i=1; AL+hErGawFe/49Ug0PgZFW1ehVjCAaMcd75zqxoUQmYJfI2nEzDZLsgZ7fRnR6lu/Ayh5SwXcqc3VW6JzDH0jQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfcz8wRGLn66tx1gFGqVx/Hq+8A3YKY6bcCys4UI8upWmbYU8n
-	8z759ODpc+hRyKyYeRUrV0GldB0oyvcTFuFRTRn9EFhQ4oEVsxyRjGAW
-X-Gm-Gg: AZFdTZcYilQa1B0rXJo+82C/btkhSSuJ6OIaUIFHeEXuKvB25wRPVBk1uYujY0sZwIa
-	Zjgoz2dz7AODn7mRu9vY/G0bPqdDpVaPM2/eeqGBcSCU9CRqjv2lyoEf/9AO7mf+EmJC3go593U
-	xmcG4c6sJh3/oKjBYmOS9N7MjlWFF42u61YwW/+WjHbqlYX93//bZOJYGuJJtWPW+zkM1IMtSWE
-	rVsSQLht584s96MQKp18PIKAHMv9hVEmZ/S5Sp6fvhE4CoplwAKGZhb+uW2eQisdjfF2DFtdGM8
-	7g1Ldq+CHRVYTG77SgNQv1ZoXo9c7Sp+enJcvvkp0OvDuCRIm+X80E/ZFlkPyuxhddPWSIPHq1h
-	aBcQQ54RYOwVWbKm0Phte5gpMUU5SDXbJbVlMPjvJWaPcazrc495SBycBUM6WHPAe2xBy4Tmwjm
-	K27AXpj6sGyaw9vtIZ5UZTcxxNQ8aUcoXtyN65XokmPLBeUnn/yO5gLsOYpB6vJrvPomB84cN/K
-	Ez83eqnk06E7ITHULsowqvlmI3UM20s3fDUoj1j81FdnNdutTN0uRyoAqklXG3/S5RIjImgmDlb
-	AdntKwisAnEX9Qw2bvenFV3lr6ahNwLjhF+mlJEhHIZ1475hdfAogBfU15mTgJmnbrZqNmBiY4w
-	3UELVo/vIrdm7xg==
-X-Received: by 2002:a17:90b:1dd1:b0:3ac:9599:a689 with SMTP id 98e67ed59e1d1-3b8e06c60d1mr1598123a91.34.1797099477002;
-        Sat, 12 Dec 2026 10:17:57 -0800 (PST)
-Received: from [198.18.0.1] (ec2-18-178-30-16.ap-northeast-1.compute.amazonaws.com. [18.178.30.16])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b2d61598sm6634545ad.6.2026.12.12.10.17.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 12 Dec 2026 10:17:56 -0800 (PST)
-Message-ID: <98bdc327-68a7-4e8f-9ab4-5f838e04a398@gmail.com>
-Date: Sun, 13 Dec 2026 02:17:53 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 67A5D1F00936;
+	Sat, 12 Dec 2026 18:23:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797099811;
+	bh=cn3O43OfveLD3cYZO/+eSXjaH/flVeCbXzYb3dWG/LI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NDotncfooGApc00j4v4hZ+Z6ten51JszfkBCR4pyrkisvooxdyrCmvHkGKXTonadX
+	 pRjZYpNfOOEZoktbyAFnGF2V5T7Q09jIqoRRK4gK0v2upSXdKAdv7XCY5FM2eMxFuq
+	 9Sy/uQrMZ07E0IEdX4M21cq5YiuUewkKz9rZim6sUXrKQ/e2F2Xue+NOJ8ug8W+OHy
+	 tx/lvMFQ+J+fi3KAlPGtmfiTwn8bitD2w9deHQnIvbAJUdIQZ6S04xdY0pFXdSN1O1
+	 mjXgYiF1e1/91NEdSIvcJqg+8dntwsG/3Pbd3x+WyZSgFJz7uZgdyiqV48lzQMx+CU
+	 2WtDEAGH2yDCA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B6CA452FF6;
+	Sat, 12 Dec 2026 18:23:30 +0000 (UTC)
+From: Marco Mattiolo via B4 Relay <devnull+marco.mattiolo.runbox.com@kernel.org>
+Subject: [PATCH v2 0/5] Introduce Samsung S6SY761 (Google Pixel 3 XL)
+ touchscreen.
+Date: Sat, 12 Dec 2026 19:23:16 +0100
+Message-Id: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -93,50 +84,81 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Input: xpad - detect protocol for GameSir 3537:1004
-To: John Carlo Austria <johncarlo.b.austria@gmail.com>
-Cc: Christos Komis <ckkomis@gmail.com>, linux-input@vger.kernel.org,
- Jonathan Frederick <doublej472@gmail.com>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-References: <20261209003950.23093-1-ckkomis@gmail.com>
- <9dad6bc2-d520-449b-a5cd-9b80004146f2@gmail.com>
- <20261212095059.29617-1-johncarlo.b.austria@gmail.com>
-Content-Language: en-US
-From: Edward <1971701189a@gmail.com>
-In-Reply-To: <20261212095059.29617-1-johncarlo.b.austria@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQrCMBBFr1KyNpKktaIr7yFF0nFiIpjITFoqJ
+ Xe3rQdw+eD992fBSAFZnKtZEI6BQ4oLmF0lwNv4QBnuCwujTKuNaiRQYvY2g7/lNIBnIMQo28b
+ Wtjm42jgtlvGb0IVpC1+7H/PQPxHyWlsNHzgn+mzPo169vyejlkqe3LF1Tiu0vb7QEPs07SG9R
+ FdK+QK36i2XzwAAAA==
+X-Change-ID: 20261204-crosshatch_touchscreen-64a3a45f32f1
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ Marco Mattiolo <marco.mattiolo@runbox.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1731;
+ i=marco.mattiolo@runbox.com; h=from:subject:message-id;
+ bh=1d0gqRZqRU57wA4KiUNjwQeEkF0fKABSN8pdhRo8a4o=;
+ b=owEBbQKS/ZANAwAKAXOPlyqe18XHAcsmYgBrHZEfJxWC5Df01rmZR1gDj/8y1vdfupgTybSqZ
+ qkwYFFC+fWJAjMEAAEKAB0WIQQa0L7o5CIZYebcNTFzj5cqntfFxwUCax2RHwAKCRBzj5cqntfF
+ xz5mD/9GcIPoStzdiHT6bRfbvBJWnXZTINmQdg0MneAyTIf3s63pwiVtFJCDkP/TpjSPh11Sv71
+ do/DZmJiVz41Ypu7fw0OcWcKVVCDe6Y7oW/pirN8NIph4ZDhNqo6LEUyStwPreU1ndaRrPMW7dw
+ mjZpQuoeXk0dnmsxKmCQ2diH5tjj982ggHQqWrWcqse2FGwIGoQGlI1SOLvhm+BWQItnw/6xUkV
+ yzY+KX8w+/qemml1pI/XDW/J7mxxaVwpXlXchiZtbc5wil0Zik/LScO/G8qjTLYEKEAULulxe0D
+ Gc8ExsLjESgcEP/7OzlSV+mV6uQLLQ57r2MDl++DZe5SaYHNlai0lL+C7t0NF9egL+VrnxPp5+p
+ mJ9rLu2ilc9AIrPDufj1HqYgHzW2oktFN7bP0CpzI3hGPjyjwTFx+h/ugbwoYh58aQn6lhrPA9f
+ JaZjWnhlFUHXMvqDnU+SJHdgJZcCUW3hk37loMJIZqf1/fsUa/76OaxQXhwQN1LI62KFSDtqBNj
+ 0oLAGKXUtUbyYGtuTTSrTvy4y1fee2hEtdRNTdQodeztP+AYmQcWsNAVyAHnlnfLp903hT31BZW
+ aiGhXq8BxcYCeWK3Q8ug22lfUgzcKAV/fjxXtLhARX5AJRJG4GVF/W0lxZHA9BT7aJsewuKOA5T
+ JgGyUebpLwPCrGQ==
+X-Developer-Key: i=marco.mattiolo@runbox.com; a=openpgp;
+ fpr=1AD0BEE8E4221961E6DC3531738F972A9ED7C5C7
+X-Endpoint-Received: by B4 Relay for marco.mattiolo@runbox.com/default with
+ auth_id=1746
+X-Original-From: Marco Mattiolo <marco.mattiolo@runbox.com>
+Reply-To: marco.mattiolo@runbox.com
 
-Hi John Carlo and Christos,
+Includes refactoring of the existing S6SY761 driver to support
+reset and mode-switch pins. S6SY761 driver is already used by
+the Galaxy S9 (Korea version, sdm845-samsung-starqltechn) and
+a few others.
 
-I've tested the December 9 patch on Arch Linux (7.3.7-arch1-1).
+Applied and built on top of sdm845-next-20261120, successfully tested
+on the relevant Google Pixel 3 XL (google-crosshatch) device.
 
-I can confirm the following USB interface descriptors:
+Suggested-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
+---
+Changes in v2:
+- dt-bindings: rephrase mode-switch-gpios description for clarity
+- sdm845-google-blueline.dts: drop blueline's touchscreen node included by mistake
+- sdm845-google-crosshatch.dts: relocate i2c2 stanza to where it alphabetically belong
+- Link to v1: https://patch.msgid.link/20261204-crosshatch_touchscreen-v1-0-9f76ff10eab1@runbox.com
 
-GameSir T4 Kaleid (3537:1004, bcdDevice 1.46):
-bInterfaceClass: 0xff
-bInterfaceSubClass: 0x5d
-bInterfaceProtocol: 0x01
+---
+Marco Mattiolo (5):
+      dt-bindings: input: touchscreen: samsung,s6sy761: Introduce reset and mode-switch GPIOs
+      Input: s6sy761 - Add optional reset GPIO support
+      Input: s6sy761 - Add mode-switch support
+      arm64: dts: qcom: sdm845-google: Group touchscreen pins, add mode-switch pin
+      arm64: dts: qcom: sdm845-google-crosshatch: Add touchscreen support
 
-GameSir G7 Pro (3537:1004, bcdDevice 1.57):
-bInterfaceClass: 0xff
-bInterfaceSubClass: 0x47
-bInterfaceProtocol: 0xd0
+ .../input/touchscreen/samsung,s6sy761.yaml         |  9 +++++++
+ arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi | 31 ++++++++++++++--------
+ .../boot/dts/qcom/sdm845-google-crosshatch.dts     | 22 +++++++++++++++
+ drivers/input/touchscreen/s6sy761.c                | 22 +++++++++++++++
+ 4 files changed, 73 insertions(+), 11 deletions(-)
+---
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+change-id: 20261204-crosshatch_touchscreen-64a3a45f32f1
 
-With the default module parameters, all buttons, D-pad, analog
-sticks and triggers work correctly on the T4 Kaleid with the
-patched driver. Both strong and weak rumble effects also work
-correctly when tested with fftest.
+Best regards,
+--  
+Marco Mattiolo <marco.mattiolo@runbox.com>
 
-I can also confirm the mapping regression reported by John Carlo.
-With sticks_to_null=1, both analog sticks stop reporting input
-with the patched driver, while the other inputs remain functional.
-With the same parameter on stock xpad, both analog sticks work
-normally.
-
-I have not tested the other two non-default mapping options.
-
-Thanks,
-Edward
 

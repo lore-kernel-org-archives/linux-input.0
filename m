@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797060688;
-	b=r0NjQJUfC5R8pLcpdwqc5qZTHAmKWPQVDe9fUeQ3yXF+UBOFYnKGx8EFY4aNLjQMlunR
-	 essWh0d7S75p+6+5vM+HqvswG7J8HGz/kQebGTjwwwMW6PdCTqIQd86H7ozsdrkMVbFnn
-	 xCszMl5I8qH3Z7xrLlTTuMDf2R/EvYSh46SbJDE9x8AzcC5NsJMAlFtl9P93LH+7ahC6M
-	 lIQAbJDwXZGwFZs/3QLiHiHTnabpAbwfcttUjitfFNHVFEcHUfZVD2T+foiRD3ogvKpT5
-	 X8R3xKd0uuSGi2KWZEYut/yS5/Cg06AOVlTTDJ6qxkVdaT76hGZfJYFRFicIAiKrH/w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797060688;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZbmPavSYFTmPTCjK965Zrkj7F4KzubnNW4rd6lbwaOI=;
-	b=i9g/9AggGyjiI3Ja//GAghfzeW37oowEIiUAlpRyP3DnkBWYAX53SJXASWJkotZjD1X+
-	 S3Hkfmap0rwfXDKxASI1qO3SPqTndC863YdCaDVhH2bWfX1PaGxGW6VvpGuDtUUZ/XJJu
-	 GkbQBeU0e6s3d1YFfg1Chm1i0iyLn4tWH2VCB5sHPooS/baliePGo6Zx4yLELIbF3txaj
-	 9JJTh+hRKPZXZe2liRS+PL8SDszkqwY2J2BNHcBJ1waQwuc9xmuXW9iWEznDtP64e6TrB
-	 CifdL6mVUKghYlkFuzPBN7vsG9SEyI8PHpKjlhTICNP7/b0iwF88IEIFoZMGAZl2JFw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R97UlP2m;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797062668;
+	b=xRp6t51nZrXKCk/OzTeVjI/bkiNZPHQDJIAaIl9j9d+RiBgkRGGF0lrFBhT+DB3igmCn
+	 537Y8DkdXBPiNlb9DRAJQjv4jDVk5JEWIl89FmMJClgFTFBToMqf5PtjeTzPgL4nrtJlH
+	 WlQsmVZ88mQY44wT/N+MFUa5xpnvsN3Er8kwJZFVYmVAO0p0yOubmwHKcTYls6FYzkLJc
+	 lJ1QOIhN900dNvbgRYEcS8UJcMZQUf5oXA/O5h2NV5JX6ULIwlaEDN7ZjmK3XkPq3RAV/
+	 UWO0ql9t/5KbtifEFkATmMLtFHZZ+QIUyOl9YVK/dyhMrjds47e7ftCe6xBRtxoxTKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797062668;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aNZLelx04wf6oYJJjh5VOWRTWB9K52dHWy5lETLsKWU=;
+	b=P1c/cWhZAyglSLO6SiRTJQZd7pM32C+aT7S4PrTsceJSA6d7+9zXpKMwsN6ChjxDxX4c
+	 bze97tuY/xi+Y2TFr3optJ865MPxnL3ezF5OorNWrbxv3KENKXH1wZGRkb0mW3zSqKAuj
+	 CsRuDOHFuQetSd3gS7r60lxY5LySKPe8Q0pViN4TsDTshGQVZGExPEpQs7+11JGUwza37
+	 h4znYmVAG5X6AToWbSvA1nb5oxGaiqpLLEsleR/sluo1qR3J0KytySVjx43aSjyIOZKVb
+	 Bkx4jj3KBzBEk1ho62P0qBHjVayWORY4oVqJSFbir4jM0E/CheJjBkDBnAS4L0DBXsA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px3qDLCB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A56606A31A
+	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 08:04:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Px3qDLCB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797062668;
+	b=lNQ7p4UZ04E1KOtgUaAh6Qn4sZwNst9jjMsOvD+MDSoi9Z2xL5UwszaFNQ16bdWoD/kx
+	 50XlKihCsT7kx49q4ux4QnhHEdhxcoceIa2clqOEel/WQ5r+Zlc5QBTZ9KgYxKNtSKlkB
+	 xE/1903MqT1jE1Usk3hL/F9pERPkVDaDowOoVs5B6umzMaXjh7/4k3/4sAxX/JwaJ8Gsj
+	 lLdQjLqT7oB2TKLdNwn3Es6pNF6CLTmPpJ64AlRRttf6u5EWEDbsrvJApYOUKBz13Fo6o
+	 lGu+88Qa3U1Xpv6w2ZNjuij148KO6tg76MwhETqXsb6FSaFqwyB2W3qpUBNpgXmDIxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797062668;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aNZLelx04wf6oYJJjh5VOWRTWB9K52dHWy5lETLsKWU=;
+	b=xdBb51QQzSoaCwoyf4zAZqdF3l+nrtWRsvsD5o6IHkRHRu36WIqsb1il0iphUEIdfKyJ
+	 Kwg6DSD74CCjsLI9PjRC1bCZKqzoRZnniqnkrzh5wVM5G2Uu/Le5b8pcbGhZkiSYM5Qxe
+	 RvYebJSCCRQqhDcGHlFhamfL2VtwuyE7H2W6aJxI/fdbYiw5AeatGck874faND2QTLGvZ
+	 NEE6ZSxOMxktYqWqj4+ctxKQ4ZyYEWwtP/GA9zx3y/oy80BQeC6zebcFKkqibphGIb1zC
+	 yOh/1ldydH0/Xio73I93iLWfp7cMQu1ti9ASygglU2n0Tn8ylSbjlWfNuBp700q8yHQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26553606A31A
-	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 07:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26553606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R97UlP2m
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf36e63so2490133eec.0
-        for <linux-input@vger.kernel.org>; Fri, 11 Dec 2026 23:31:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797060687; x=1797665487; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZbmPavSYFTmPTCjK965Zrkj7F4KzubnNW4rd6lbwaOI=;
-        b=R97UlP2mhCmTnSLw4AoXqVKrT+Z8yWcMHaqytD9q3uAgwzLbpI8gOUgLvRtIL1JXcA
-         cae71vwO8oOpruszVBOV9Hy+rBHtATFDq1lAg9eEz9QMw5XfkwaT6a6SL8w1ZRA9NjAy
-         4OiMnJIbJIHgPkZ6fPasrO3/ssJK8QmrDsBu6UJPTv4SO29oGl8BEpOFHu4tD4FKc5So
-         EjkNxgzP7ceIL+8zNP/i4LFnDQ1mU+TDvvbEjRJdyXyEjJ2//kLqMk2SpCOLwTvfsFD4
-         EuZ0id7/cpDBAYGpHoJUq0FAKycMvRCCRiJ3Ajjhke0ypiE39ZbGqI4A2Jxgz2dowfMs
-         CgAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797060687; x=1797665487;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZbmPavSYFTmPTCjK965Zrkj7F4KzubnNW4rd6lbwaOI=;
-        b=sTEJjIj0m3acc7udYNjcKNw6JgjDZKotGcgOb3d/nPnY3FP/MhTPZ29I5yJDo3K2ul
-         8c1yNnaBToD4cO1NXHB8/peZ1eubs049RPGqlf9VHiArwtgsHNod2Fe6Tx8oSyDyFBXF
-         WOr8GtpHuyi+zTV5NQsbwpWuwpOqi98aNzpuKYJG4XrBIRylUx+b/4LBE4GH2f9FhiOs
-         UPiIG2hQqMsWbC7bDyBG3nmeFTgtXkIle3fcj/hep0k1aOdS1DyOmGh5FCKWUuI5bDdg
-         0YGwMZQCXmqVP+fabY2rDnoHhoPLUOaNp1kbSKXSdHigPL7UNyDyKl1DBfyu3DmO5Cfc
-         ZaHA==
-X-Forwarded-Encrypted: i=1; AL+hErEQcGJQcAx7E3hGiQH9h6BoOVcDDmgu10yBX7hNtZ1/x4Fk1f4XYVixoJDTgL55fdKjUQQog6FdWcU/Fw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jcDsh1mwgCS6IHuNxZinsKXmB7LwE1LzAbRuvyvLaZZPvjuvF
-	GJraXW7dDEHGHkI4qTCC4OjR3lSDMZ7DNprnf8T39x1Fd8rkBMi4NCTB7rbDrg==
-X-Gm-Gg: AZFdTZfRJzS6vox9V3i4YdOk192KcQ6iPqQ0OnK7ijrZ3ct6Tj4qym6t7yoiRJg8YUw
-	ou87oDPK/P26WFbEQUf3bPdrOoUQ5BP2TUJP/C/wh2Bb/HiRBAz78tw8pts/JyM0H38rxeuyjAj
-	iBRpikRVpLeQlr+ZBBdNOc9P72yBPDPANkg91vB3nfcsR/H+I/bPwiJ0P/pgSiOg/+DNjoZ/SF+
-	Z1hLlvHaFLkpLGEL/1LktZGmQjEdGqJLUVJPjGyXYR4QqPVt5+s2Bfd3mixG91WWk1f7oIoAHI+
-	/rP1OqSNGYPwJTI8qjsQ3/cVCX9vqGEEYQH6nGTVFC/MqDSBpBcR8I0sUCs6xsb+Na9kn7LGK5+
-	vCPOuzLOaD8nVGhH0sKZPWzdAwAUQ6TPmKp7WjfEEZgO0gmyoS/fHcD7AhvjyDVPOOghlPpfjB+
-	5KwVAkbVd5phYkmCRDP5xFbT/etDcrExMjTghvRYx2ykE9nUYba+IgyxrQciCDJVUvvKra3tTb4
-	C1hb9tjruaJq3nVQOQyqxQt36SkfU52wITVxmew6nqJ4f8Bhzfu3rqMCeZsUB8zjZY//7tLINH7
-	7NYFwSPXiEfaRXo9LLzjnBf6546pJMrlCSN+xmPgFKizZ196ISnUb5if
-X-Received: by 2002:a05:7300:3b1a:b0:386:b494:8642 with SMTP id 5a478bee46e88-389fc90a273mr196897eec.13.1797060687152;
-        Fri, 11 Dec 2026 23:31:27 -0800 (PST)
-Received: from archlinux.tail748631.ts.net ([182.48.213.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76abdf4sm7774401eec.14.2026.12.11.23.31.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 23:31:26 -0800 (PST)
-From: Gururaj Naik <gururajnaik166@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Basavaraj Natikar <bnatikar@amd.com>
-Cc: Basavaraj Natikar <basavaraj.natikar@amd.com>,
-	Sandeep Singh <Sandeep.singh@amd.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] HID: amd_sfh: Add DMI quirk for Dell Inspiron 7405 2-in-1
-Date: Sat, 12 Dec 2026 13:01:09 +0530
-Message-ID: <20261212073109.16992-3-gururajnaik166@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261212073109.16992-1-gururajnaik166@gmail.com>
-References: <20261212073109.16992-1-gururajnaik166@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E261F1F00936;
+	Sat, 12 Dec 2026 08:04:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797062668;
+	bh=aNZLelx04wf6oYJJjh5VOWRTWB9K52dHWy5lETLsKWU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Px3qDLCBICwcByaamoD8+XYTDMpB+xS94TQM6M7WMa/Lgso48I4R3RnLRxaKwfYUv
+	 fGm4JfcPKuphTq14MNGQGeiB+2V1XFzHzI4CMmqJ6r7PrFwcFz30OcN5fV0dWXJTsA
+	 4/yWdvlQczXjhzlPRyt88geZ4WhResRE6Fk77JnakaV1r6ujO4kxAVpOQAuVgeUdNT
+	 9V/bdeS5JX6lsdB7dPPCJ1e/qPy+wVS4nkceIAGfdxzdv0J8E/u/1K49jscX6iPYXS
+	 4YqR6aXfFL7Jy0y7qf4X0qtjN/s2PN8stc5KyK5xPYWQMxpTsXw3iUZxgK2681ti17
+	 c9wcgicfR6tGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3C3CB52D2C;
+	Sat, 12 Dec 2026 08:04:27 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 16:04:27 +0800
+Subject: [PATCH] HID: intel-ish-hid: ipc: Copy only buffer_length bytes in
+ _ishtp_read()
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -102,45 +83,85 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-ishtp-read-tail-v1-1-4429d7a746a6@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAoAHWsC/2WMTQoCMQxGrzJkbWBa1IJXERdpJmMjUoemijDM3
+ W116fJ9P28Fk6JicBpWKPJS00du4HYDcKJ8FdSpMfjRH50fA6qlumARmrCS3jEeAgdHfmbZQ3s
+ tRWZ9f43ny4/tGW/CtWv6IpIJxkKZU4/+hK2GbfsA+fRta5oAAAA=
+X-Change-ID: 20261207-ishtp-read-tail-b57c71a2fce4
+To: Jiri Kosina <jikos@kernel.org>, 
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Benjamin Tissoires <bentiss@kernel.org>, 
+ Maoyi Xie <maoyixie.tju@gmail.com>, linux-input@vger.kernel.org, 
+ Zhang Lixu <lixu.zhang@intel.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797062666; l=1845;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=lOO4ozBvQax0bCH6aIA6E1O8zlhFWUrm0HdqxXkqj9Y=;
+ b=Rzc2/hI2bTF0upTo4+CnKAKD5ZYTw1v07AeYskgTDSIbP/ggiPITm83JZt6xWDLlbqwyw5Yh7
+ I0xx6/W0oX7BaZSqVd+juVscr5lQyerYn/1w4Y7LDrlz+Xkw9NSYlb+
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On the Dell Inspiron 7405 2-in-1 (Ryzen 7 4700U, BIOS 1.20.0), the MP2
-firmware does not respond to sensor enable commands when intr_disable
-is true, causing sensor discovery to fail with:
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-  pcie_mp2_amd 0000:03:00.7: Failed to discover, sensors not enabled is 0
+_ishtp_read() copies a fragment from the IPC registers in 32-bit words.
+If the length is not a multiple of 4, the last store writes up to 3
+bytes past buffer_length.
 
-This matches the behavior seen on the HP ProBook x360 435 G7 and ASUS
-VivoBook Flip 14 models in dmi_sfh_table[]. Add a DMI entry for the Dell
-Inspiron 7405 2n1 calling mp2_disable_intr so interrupts remain enabled
-for MP2 commands, enabling the accelerometer, gyroscope, magnetometer,
-and operating-mode sensors.
+recv_ishtp_cl_msg() checks only that a client fragment fits in its
+receive buffer. A fragment that reaches the end of the buffer can then
+write past it. This only happens if the buffer size or an earlier
+fragment length is not a multiple of 4.
 
-Fixes: b300667b33b2 ("HID: amd_sfh: Disable the interrupt for all command")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
+Copy the last partial word with memcpy(), as mei_me_read_slots() does.
+
+Found with a CodeQL-based static analysis tool that we are developing.
+Reproduced in a userspace harness under AddressSanitizer. Not tested on
+hardware.
+
+Fixes: ae02e5d40d5f ("HID: intel-ish-hid: ipc layer")
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
- drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+I used an LLM to help write the harness and this patch.
+---
+ drivers/hid/intel-ish-hid/ipc/ipc.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-index 25a5210..875f414 100644
---- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-+++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-@@ -335,6 +335,13 @@ static const struct dmi_system_id dmi_sfh_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "VivoBook_ASUSLaptop TP420IA"),
- 		},
- 	},
-+	{
-+		.callback = mp2_disable_intr,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Inspiron 7405 2n1"),
-+		},
-+	},
- 	{}
- };
+diff --git a/drivers/hid/intel-ish-hid/ipc/ipc.c b/drivers/hid/intel-ish-hid/ipc/ipc.c
+index 1b2b0e05f7b7..67e5802c7a84 100644
+--- a/drivers/hid/intel-ish-hid/ipc/ipc.c
++++ b/drivers/hid/intel-ish-hid/ipc/ipc.c
+@@ -252,9 +252,16 @@ static int _ishtp_read(struct ishtp_device *dev, unsigned char *buffer,
+ 	uint32_t	msg_offs;
  
+ 	msg_offs = IPC_REG_ISH2HOST_MSG + sizeof(struct ishtp_msg_hdr);
+-	for (i = 0; i < buffer_length; i += sizeof(uint32_t))
++	for (i = 0; i + sizeof(uint32_t) <= buffer_length;
++	     i += sizeof(uint32_t))
+ 		*r_buf++ = ish_reg_read(dev, msg_offs + i);
+ 
++	if (i < buffer_length) {
++		u32 tail = ish_reg_read(dev, msg_offs + i);
++
++		memcpy(r_buf, &tail, buffer_length - i);
++	}
++
+ 	return 0;
+ }
+ 
+
+---
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+change-id: 20261207-ishtp-read-tail-b57c71a2fce4
+
+Best regards,
 -- 
-2.56.0
+Maoyi Xie <maoyixie.tju@gmail.com>
+
 

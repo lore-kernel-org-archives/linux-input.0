@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087831;
-	b=Ng4Mx+QmqvAmQ/tr0lKGqTXZuat7HhQ4fQDSS79oN4ZQhPuun6oJYFNiPDRHTnOlZknO
-	 QFmBTB6w2GsixGHcIRgA55/fv/Jwtq0/XVyxHJjUiQA3GVTvTIdYdJeQxCvuGSJp5buyv
-	 1QrkhLyiPXXQ/l+mFW/IIRMLqn82/IGYwlUYrS4+Vs0OB3iXr3XIPg2VPYyoXC/xGdrnl
-	 jQKKqO1SwyTPRbWUKRTHn0B8pOkBq9q1G8n/p/KZU0IeS1lwFRGnVkscvtlbqzMspLK9g
-	 Xno/2vfFHyCVDm2U7f+IVyfm9dvp4tC/egTu4WfY+0gdPic2wOtWVFoYX+FSZn3xtXA==
+	t=1797087951;
+	b=hoI0V4fRX7VLunw01TM+w6Kn6FNX0oPlg/LQL6HaFfgV1yT1lfuifPZzRSZHwM+qtTk4
+	 5vOmggkW785Xq9M7nH5IwJFkofcHFbEVjKxRQTixlkRfhHkHsn7gg9Od2wVqvMv9PKSS4
+	 9nq33SfRue5tA442de7o1buGZA+7UrttuPkzfSx2gPPSa1nC/ZMYtNBAZBs3AAxOuvKFX
+	 hKt1SRtaJmdB5uk03eO+JruscfQLy9vWc/P8Gbj+pMEZSoUFrt689Rx/+6TkHCsZrjyqD
+	 qSoleVms2VE71om1LFl5qKRxby9o/g42V5T2U3zN8j6l5dkUnZ48E+kq5Arlt/HQxfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087951;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
 	bh=w45JK94zw6Gv9B/b7jjQbR3dofyjC6TZt9oJEi4Y4sU=;
-	b=vYB4aNCGNW47BCaiwUuOEQxbInInrs4FmxV/ZNj/LqwJdCHVuL9zRZIy26pJa/UPe4eM
-	 rcGXFkDxx5xIbdT40GBQTYs+VtuC8K4cm9Alz9oFJQk0w8G4LVbF2RH4JGuiuBzz8jru+
-	 7yn7uLi+IvDyU9ayd7ccxJtGrl3iNMl2r7x+QpwL0c4A8KQz0jbnD5gxT7JOzwbi37JK4
-	 xWyxqiNQpfa/7BIKa+6i55DOWZaIP7RA0YZI4dkoPOGvzMflLFHAOos5211pNuwqg2Dka
-	 6+stpSEDleDLqqTqUQmVNWivWoqemQ2U4JQEf6WBKMy4Gz5mP2qP1TuTfgPRY5p5SxA==
+	b=WAdVVfZo99Tr3Tv4TFiutGzoYQ6ezpv/tzZsw4lfqDYOZqs3PxpY8DkjdSRkvwuFT0Av
+	 1vv/7/UdLsIwSVrAb7FsrVAJzaw/6Oj6Qs00FOe9GLcU5VYpxhpDVy4RBhQaw1ARKWw2S
+	 blCT8886QnP3/V+N68ICYEbVL9613bJSuVzx4AVAGhdcwW4YQCVIuMOK4zEYKuQNyTXZf
+	 fudrFpzi190Z3SkxiQuSB/0KGprXJyX5Tz5kp1mFwjk/D7HZxpLY8bmW+TrHNpZA3DNzP
+	 bJ1ccmv7L/w/PoKH1RcPePrB6tCBsRFx8DfyPsyq0KZET7kYn2rJrw+LwH49c4jm4vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gf5SL6n6;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a4H+UsQQ;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB550606A325;
-	Sat, 12 Dec 2026 15:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB550606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7C8606A685;
+	Sat, 12 Dec 2026 15:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B7C8606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Gf5SL6n6
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a4H+UsQQ
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06b537;
-	Sat, 12 Dec 2026 23:03:45 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b06f4be;
+	Sat, 12 Dec 2026 23:05:45 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: "Derek J. Clark" <derekjohn.clark@gmail.com>,
 	Mark Pearson <mpearson-lenovo@squebb.ca>,
@@ -45,8 +45,8 @@ Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
 Subject: [PATCH] HID: hid-lenovo-go: initialize LED pointer and completion before sysfs
-Date: Sat, 12 Dec 2026 23:03:43 +0800
-Message-ID: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 23:05:45 +0800
+Message-ID: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -58,14 +58,14 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26ac80fc103a1kunm7feb5a9a120f59
+X-HM-Tid: 0aa26ac9e3f003a1kunm3326a7ec1210ab
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSE5LVkIaHUxKTEJJS0hDGlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHk5MVkhDSEhMQ0lDQk4aTVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Gf5SL6n61v7v13PGgJ6fWtD4LNi7hBGB74z1qBdXPqomLPpEiPCgrNsMVyYllRtMWa0dQBxO1R80xNuAEc3XxVvwkr7kWGTVzISHYeRZhvgqVDjvqVxeqpA4MHxXOBxn/Htut7n8mOtjWviheVD6kj74fvudIktsYygr6WdOIXs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	b=a4H+UsQQh3UJuW6/smqJeXZCcfB59rVMSgOdZEScY71cK8UMflLhH2YTauBBkRWHVQZn0U9+Y59GwweST/zBqHTUpPBZXZoJIpYdKVhZBM2UVPtbCrf1axJajyDX42WIm4wP/IIIR4dFBefTvYob4RjoRFcuCSJgZo0JmBt4p5s=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
 	bh=w45JK94zw6Gv9B/b7jjQbR3dofyjC6TZt9oJEi4Y4sU=;
 	h=date:mime-version:subject:message-id:from;
 

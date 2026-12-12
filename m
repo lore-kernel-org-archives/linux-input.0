@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797100308;
-	b=plPEbM/05fR+c3WkqxzIrLKh5he+CATS9SIwEtz5mFmrRJ7hCdxTcoZ432XaESDhmBhA
-	 TUUIanpwFwgxVSQkZmVhArevHAMJheJTXFEyyajO4LJEPXKj7f8moYu4yXQfUVGbN4q+V
-	 6ZrLb3weKid3NEHtgQLwxgP6XV4yCDZz7L4JqQD77DCJBOuMXUe0SvCC0Ts+qCbDQiG6i
-	 a4ajcwgP70SmANMBnzvMnET+/2F4lJokEqgZmnfLCCltoU1pFlZ1rUfJWqNlCR1dgTeGR
-	 VGLuWcSqbNv/RMsOhMlxrSIqmND5d6XU9gwrAuNpN2amqXNt5nwv3VuQ/khuYVRldoA==
+	t=1797100461;
+	b=bI37DZOopTFtSyw611KV5LdgfImD5tRLAuhT5pylbvnxiIXRn9IY1LS+iPdcD8pSZU41
+	 q2ZmqgL99jPGqZB+m47jeKEo1/Kj9pHu1LztTUoMvFxROmqqQitjc991q4nijMZB66H4/
+	 sFueZaemexuvz9xL8iW5kbKk/N/5Y60LW3uXwdk3n2sKk9fX6qsbEASDjWg0Tm1u8J5B1
+	 149QLtP9X5Hw6s7T0zsdV6EaQxhJQLnFEIHGSb27H5EVr+znfHk9q/1EQDBFmSV+HJByB
+	 rWxrvTT6pd4py/pbjtKNJWsvjtvJM7B6Vr3AzNkssBJCEt8IwxsWxnk8xzzesY+WagA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797100308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797100461;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=31zp1ym4qhyjjdKPPnKSehwlJGxh5HkCy+KSaHPaEWI=;
-	b=NVc72tvbSjfJJLF34lmbLHxMI7Q9qsy5cWSwGh6z36i3EPreZ4+aJJyBMi2FpqiQwnbc
-	 Qm+YHbcqRIn1NtFF2c83fpS5AGTPop4RM5qvl9R/QteQyhzDmv9UImr+fnKwjjEeZRE2j
-	 xXnwepfnS9W5I7nvQr5hM7KQNS5NM8POtMUBWhaEWigUr/jg5KF61bA8GvjI9oM9VqyPu
-	 qMZOjh18j1EzRkaAlg2Txx4AAoY8fisHkqVhctFIrOEzMgtvJnEKHg2tkAGeJ/5yGxLaN
-	 0IwD3FR3swB509NNb6z7HwzxarAfYiNMGKQNY3Hv5rWCgR+iPtrDkUHH0uPHt8wJpUg==
+	bh=9hwP7iLg5Yo4Ii0XphtEtlYaiZagpotug4+Mvp5D9Uo=;
+	b=S4Hr4fP+hOOvQB4Pv2rWVXQId8BQdop0lgwHypzIxqC9BbhgBt7pzjx7d3IaJa+wCG5q
+	 TDuwGoLMeRxohGPjbe8rTy7chX5+/HiQhRmer/p1re2lgsWVXYAVy035Ix96kjbqHdkgA
+	 ckk835+G2epRBgS26TpeF2RMRBjCHPJ9b1RJL655R6oA3qXNUnkWSA24iFsSNr3xx9P50
+	 /9ZCFvcipEJAEPYei8zEe6igpcLVWTMPG8TvTK/fU2jvt/ixbNp3ZGiuNgtsTZEKc9VHe
+	 ELdp83GP1oXoGUGhGX8IuKkNedawB3pwz+mLq31nOepwpENTh6uD/6QYvn+aR8Ufrvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LmDd8W/r";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB+hit3m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DFA606A31A;
-	Sat, 12 Dec 2026 18:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBDF8606A31A;
+	Sat, 12 Dec 2026 18:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmDd8W/r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1040E1F01562;
-	Sat, 12 Dec 2026 18:31:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB+hit3m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F11D1F01562;
+	Sat, 12 Dec 2026 18:34:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797100308;
-	bh=31zp1ym4qhyjjdKPPnKSehwlJGxh5HkCy+KSaHPaEWI=;
+	s=k20260515; t=1797100461;
+	bh=9hwP7iLg5Yo4Ii0XphtEtlYaiZagpotug4+Mvp5D9Uo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LmDd8W/rgDCT505eXrkhr0CKbQY+FTUTqg0ynzGCWCeouengt9TWJTlJtHJMBf4hX
-	 BSRdyLbzrmRwzWwdezkR4pwY0VEj1i/F7iI6k2y3+3XPnDQuGY26iDO70yGwbBGJwf
-	 mqQLmIdfNTZeQtKoHkX0a0SOu/PGXNj7tjHYGzheYe2dVd5ShuJ5Tfk9hDHRR8mmE3
-	 LBOmqcKKrsMMD3iwYUNlngf++RVuCCszm0hYPtK0pFoGC3/VZQDRHU45b/mNQaNQqR
-	 C0OWESBEQr5uuClSmXzcCA2Z4Cr7s67oJTedAw8HaMrevRTZ3+OHZ0YaZvl7l3rjLu
-	 eA8jjLpiIUBQg==
-Message-ID: <sashiko-outbox-265893@kernel.org>
+	b=LB+hit3mdTrmREV0DdLEnH+ESsweLaEPvtRK0V25dKg6z1hAxHsUzkwWqwzPboeaa
+	 +ygDiZ25hqXTHtiZBElsgAMQ1GYa55BggYCMBvi3KPkXw66QGxdYIkKk69+5v1fXpH
+	 VPAiHmJk8DG9VJXIEzvCCBwi9b2c3P8cTIGkyrHYJk34kpHNqKzQ0Q/EMj3lyJIXmF
+	 J/N1D2c0x/V4QSfMxwA6nLc5uHvK+taoDqOvlm6rgc+Fq3rvGR2EARLX7DmHXCLZ8p
+	 +lGjbUJoV9fnW9Rj/9/TF79QH6sLGj4tjVWGusssK/tIMIIopi7OeP3mZC4hIsB0oF
+	 O6dmgPRL7jxaw==
+Message-ID: <sashiko-outbox-265895@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/5] dt-bindings: input: touchscreen:
- samsung,s6sy761: Introduce reset and mode-switch GPIOs
+Subject: Re: [PATCH v2 5/5] arm64: dts: qcom: sdm845-google-crosshatch: Add
+ touchscreen support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marco Mattiolo" <marco.mattiolo@runbox.com>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212-crosshatch_touchscreen-v2-1-fddfb2c4ab62@runbox.com>
+In-Reply-To: <20261212-crosshatch_touchscreen-v2-5-fddfb2c4ab62@runbox.com>
 References: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
- <20261212-crosshatch_touchscreen-v2-1-fddfb2c4ab62@runbox.com>
+ <20261212-crosshatch_touchscreen-v2-5-fddfb2c4ab62@runbox.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,74 +61,99 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 18:31:47 +0000
+Date: Sat, 12 Dec 2026 18:34:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: samsung,s6sy761: board I2C bus switch modeled in
-  slave binding
-- [Low] dt-bindings: samsung,s6sy761: mode-switch-gpios active state
-  unspecified
+- [Medium] Input: s6sy761: s6sy761_power_on() leaves reset GPIO
+  deasserted on error
+- [Low] arm64: dts: qcom: board-level I2C switch modeled on s6sy761 node
 --
 
-commit cae7a129455a745c7e0ef8580e52f1d3c6e0cb8e
+commit 3a873fecdef5b8bd5baeb046b748874c008697ba
 Author: Marco Mattiolo <marco.mattiolo@runbox.com>
 
-dt-bindings: input: touchscreen: samsung,s6sy761: Introduce reset and mode-=
-switch GPIOs
+arm64: dts: qcom: sdm845-google-crosshatch: Add touchscreen support
 
-This commit adds optional reset-gpios and mode-switch-gpios properties to
-the Samsung S6SY761 touchscreen controller devicetree binding.
+This commit enables I2C2 on Google Pixel 3 XL and adds the Samsung
+S6SY761 touchscreen node with its supplies, interrupt, reset, and
+mode-switch GPIOs.
 
-> diff --git a/Documentation/devicetree/bindings/input/touchscreen/samsung,=
-s6sy761.yaml b/Documentation/devicetree/bindings/input/touchscreen/samsung,=
-s6sy761.yaml
-> index 1ffd17af3c53f..0754195a1a7dd 100644
-> --- a/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761=
-.yaml
-> +++ b/Documentation/devicetree/bindings/input/touchscreen/samsung,s6sy761=
-.yaml
-> @@ -25,6 +25,15 @@ properties:
->    avdd-supply: true
->    vdd-supply: true
->=20
-> +  reset-gpios:
-> +    description: Reset GPIO (active-low)
-> +    maxItems: 1
+> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts b/arch=
+/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+> index 3b788757b7303..17b09df49998d 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-crosshatch.dts
+> @@ -21,6 +21,28 @@ &framebuffer0 {
+>  	stride =3D <(1440 * 4)>;
+>  };
+> =20
+> +&i2c2 {
+> +	clock-frequency =3D <400000>;
 > +
-> +  mode-switch-gpios:
-> +    description:
-> +      Switch between touchscreen SLPI and AP mode.
-> +    maxItems: 1
+> +	status =3D "okay";
+> +
+> +	touchscreen@48 {
+> +		compatible =3D "samsung,s6sy761";
+> +		reg =3D <0x48>;
+> +
+> +		interrupts-extended =3D <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
+> +
+> +		pinctrl-0 =3D <&touchscreen_default>;
+> +		pinctrl-names =3D "default";
+> +
+> +		reset-gpios =3D <&tlmm 99 GPIO_ACTIVE_LOW>;
 
 [Severity: Medium]
-As reported by Dmitry Torokhov on v1 [1], does mode-switch-gpios belong
-in the Samsung S6SY761 touchscreen controller binding?
+Does enabling reset-gpios here expose an unbalanced error unwind in
+s6sy761_power_on()?
 
-The GPIO controls an external board-level I2C bus switch between the AP
-and SLPI rather than a pin on the touchscreen IC.  Adding it to slave
-schemas duplicates permanent DT ABI for a board quirk across unrelated
-touchscreen bindings such as st,stmfts.yaml and samsung,s6sy761.yaml.
+In drivers/input/touchscreen/s6sy761.c, s6sy761_power_on() deasserts
+sdata->reset_gpio after enabling the regulators, then jumps to
+err_disable_regulators if any subsequent I2C boot check fails:
 
-Modeling this via pinctrl (as sdm670-google-common.dtsi does with
-ts-switch-pins) or at the I2C bus level with i2c-mux-gpio.yaml would
-avoid polluting touchscreen slave bindings.
+drivers/input/touchscreen/s6sy761.c:s6sy761_power_on() {
+    ...
+	/* release the optional reset line, then wait for the boot */
+	gpiod_set_value_cansleep(sdata->reset_gpio, 0);
+	msleep(140);
+    ...
+err_disable_regulators:
+	regulator_bulk_disable(ARRAY_SIZE(sdata->regulators),
+			       sdata->regulators);
+	return ret;
+}
+
+Because err_disable_regulators disables the supplies without first
+re-asserting sdata->reset_gpio, and s6sy761_power_off() returns early
+when sdata->powered_up is false, a failed probe or resume leaves
+active-low GPIO 99 driven high while vdd and avdd are off.
+
+This risks back-powering the controller through its reset pin and leaves
+no reset release transition on a later s6sy761_resume().  Re-asserting
+sdata->reset_gpio before regulator_bulk_disable() in
+err_disable_regulators would match s6sy761_power_off().
+
+> +		mode-switch-gpios =3D <&tlmm 136 GPIO_ACTIVE_HIGH>;
 
 [Severity: Low]
-Does the mode-switch-gpios description specify which mode the asserted
-state selects?
+Should mode-switch-gpios belong on the samsung,s6sy761 node rather than
+the bus or TLMM level?
 
-The description only says "Switch between touchscreen SLPI and AP mode.",
-so it is ambiguous whether the logical active state selects AP mode or
-SLPI mode.  Future DTS authors could invert GPIO_ACTIVE_HIGH and
-GPIO_ACTIVE_LOW and route the touchscreen I2C bus to SLPI instead of AP.
+GPIO 136 controls an external AP/SLPI I2C bus switch shared by
+sdm845-google-common.dtsi across both Pixel 3 (ST FTS on i2c2) and
+Pixel 3 XL, and s6sy761_probe() only asserts it once without storing the
+descriptor.
 
-In drivers/input/touchscreen/stmfts.c, stmfts5_setup_input() requests
-mode-switch with GPIOD_OUT_HIGH to select AP mode, so the description
-should state that asserting the GPIO selects AP mode.
+Encoding board-level bus routing in the samsung,s6sy761 binding leaks
+board topology into a generic controller ABI and ties GPIO ownership to
+driver probe lifetime.  It also prevents sharing the switch with Pixel 3
+without duplicating a non-IC property into other touchscreen bindings.
 
-[1] https://lore.kernel.org/r/axNsBVyU9JV0I6I3@google.com
+Handling this at the bus or TLMM level instead (for example with
+output-high in switch-pins, as sdm670-google-common.dtsi does for
+ts-switch-pins) would avoid extending controller bindings.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-crosshatch=
-_touchscreen-v2-0-fddfb2c4ab62@runbox.com?part=3D1
+_touchscreen-v2-0-fddfb2c4ab62@runbox.com?part=3D5

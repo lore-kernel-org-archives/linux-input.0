@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113696;
-	b=xa7r1vm0jZnzeMizFkcQFuw5XyE/mcxXSIOIMic+l77dM0kp1UT72TCujUG/zV0CWYwZ
-	 l1uG+VZQH4M/WU2+inPs4yENcrJCmTucmE8FrTKdeVgV/OX+J025vNHcekVwcr7SqL+Oy
-	 2xWixOxyotROmK+7ZemeIJp/9wZOYVwJsv5e3+MoE1vT0ddHARTZgpbn95g53XB0I83JA
-	 Ml0CIRkZ/O4OJKz82mHVWm17iMPwMhwDYY/dRPAkCqKGbVdyODRQo0cKMdms1Biv9qX53
-	 cWcwyNVnQAzKWWV1XfjOY9uZfBDjOuvtYqKohbuMzcN9jY+xR26HR4IOmBqQ+q85BCw==
+	t=1797113754;
+	b=EvLK916ksc+Muu2A14dmjBUvVhQClKzGUclaipLhOWhUvLj6kuS9wZ61b0Z3+cilzjUs
+	 hO6EnWZTCym/rRxjRd1cVIabQmgrJowddZoShFHA+Xnti6Im5Wy+BtSpZfSnl/vt5QnIQ
+	 gTMogqW/YRsgOuDcIwW1trJNmhadQfnlXhyX54PoOV046Z0ga5jE2k4EBvKX6GbIeBrbz
+	 vJPGc/4xUXLC/OU2WvJBAy8rqd4MLWl0mnw2Weg2GEFU+v98+amGQkaA4G3Le/x06IUWC
+	 rgRdohFIp0icFGqCcT6TQE7ZwfJDlFTICCiP4/YfpHZ7IGnuLwUTz5Rw/aBZ8c1+ZEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797113754;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KfSWSQPut0O7Jh+x/Ctd7Omx/Xf9Zi/Xmjdp1uu71HU=;
-	b=Q1IQtR90MpsGlHMdYhTd2kw+Za1XGH++8ts/q8y5BbDPMd20WTQutCWMl46Z2rofSoRl
-	 MCQtVLzLFQMwidu/yuX/oZ/LaE/IMqcdYIY4HsGhir1yfc56KLuebVdOuZsDKueziAeEr
-	 txCvUNLiIfZuHpjMqB8dMZD4yQMt9x0Z7ftOW6eRHioaUIXD7I98+RiKB2RQB8SNciCAF
-	 CCUvw0hxPyyboiY8WD67sBVPUdiDyJ5lSS7jYoosFnnZGiOJzfG77a3Yz5/jHEYFriMgF
-	 h/IvFIK7MTnL5GuVPQ5kpcUA0qL46Y6C1BINiVJznrkVLLU0wlxrlh/tOfSkUzpcyAg==
+	bh=hswByJTfSh4b3Y8jpdgukmjjVmPa326HXiJo18W1ceg=;
+	b=O9tVaDnUn8rUH/D54Sq7Wzpi+TJ4P31ABdnNNDpGWjInbxHezRjPmKSFGgqUIKTdxfjE
+	 7yd9eFaGNPIFPiOBwKZ7d0upp1/i7lHBffhw6FPpq/84lmiJo4Aek8SCrtWnYwvgCoyCX
+	 CzJcBo1qYESl+4pbMLEgiVf89r8StMIwT9SR6Dp5fYKwP6RHIigvA9y1JZanyiZ4GJO59
+	 rLYKVMutDvPkqVqaiz2XiDcH7RPtv6cPNHj4LIjmtj3BeFFYoLAhsCew6JVLPkgoBJsqt
+	 leaYb6peVSxkX9ezZQrDm8661KiaY96/AuTa7itFwdAaEQQCew36Wj8KeyQllYeZkGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9FVmMSN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUNsAREX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF1B606A31A;
-	Sat, 12 Dec 2026 22:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A4C606A32D;
+	Sat, 12 Dec 2026 22:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9FVmMSN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60061F00936;
-	Sat, 12 Dec 2026 22:14:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUNsAREX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6DC1F00936;
+	Sat, 12 Dec 2026 22:15:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797113696;
-	bh=KfSWSQPut0O7Jh+x/Ctd7Omx/Xf9Zi/Xmjdp1uu71HU=;
+	s=k20260515; t=1797113754;
+	bh=hswByJTfSh4b3Y8jpdgukmjjVmPa326HXiJo18W1ceg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N9FVmMSNoCgif8TOpPGOz/GQTg0Yci24o+/1smtAhPkbB3CfF9GFdzsr0t42tB1w9
-	 KgSQUYllyZBxQ3Gsyd8YgoK/npA78UBBSpi4tMu8gQLlQn5Af8EEaNhNnKu+eKGjix
-	 LLWGeKJPG3Jepnm3MG5JWUGmeNtZri4lNvgsqXsRVOZ8eGtn/UjKuSFuvjPw/fadod
-	 CcEiYU6C3mza6hmG33S1/m5hpi3Qr2LZ77B2+noOi/ofJBb+BrjN9BuFclZKZMwcP/
-	 pXGRzN1SXiYY451kk7wePTmCS2GWERFDde/eBvDVV1/JX7Ptm200lS3h0Ahp9h/YeT
-	 1ezlWoGosyqQg==
-Message-ID: <sashiko-outbox-266071@kernel.org>
+	b=OUNsAREX59DoXlZgetsr9/MbPqRScZc1RosAqcLgusrsoDuL1z4S115QHIyquD0CS
+	 zQw2679Z0z5kgx3LTJvR6LNXHc+2tZ/sSDfcpxfnP4WD2YDzGn/18ktZ91fWef7AtT
+	 YMSEZiiaoaXNxYVrmfcGbZldhua401OCZvNmj7EP6FIP5vdUbc5DVY8jWlXPVbmIr7
+	 UKOnbQTcm6S/o76qRRHOu6n+RjMxzN3j/349qX0rwh9i+/6IsZ+ZjBTzwJZtMn4S+k
+	 Kvn9MMMG7NVz7MY+d0u7NB4BufuYshaJPGuV8q5BfeymNzYjBsL1P+QiUGOK8YDtWr
+	 pHwyMKUSvw7Jw==
+Message-ID: <sashiko-outbox-266073@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 07/16] HID: ft260: uart: enable flow control
+Subject: Re: [PATCH v5 01/16] HID: ft260: add serial driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michael Zaidman" <michael.zaidman@gmail.com>
 Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212220222.26874-8-michael.zaidman@gmail.com>
+In-Reply-To: <20261212220222.26874-2-michael.zaidman@gmail.com>
 References: <20261212220222.26874-1-michael.zaidman@gmail.com>
- <20261212220222.26874-8-michael.zaidman@gmail.com>
+ <20261212220222.26874-2-michael.zaidman@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,139 +60,127 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 22:14:55 +0000
+Date: Sat, 12 Dec 2026 22:15:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] HID: ft260: ft260_uart_transmit_chars() drops TX FIFO on 5s
-  flow-control pause
-- [Medium] HID: ft260: ft260_uart_change_speed() mishandles
-  IXON/IXOFF/IXANY flow control
-- [Medium] HID: ft260: missing throttle/unthrottle drops RX data under
-  flow control
-- [Low] HID: ft260: ft260_uart_change_speed() omits
-  FT260_SET_UART_XON_XOFF setup
-- [Low] HID: ft260: CRTSCTS remuxes GPIO B/E without checking active
-  GPIO consumers
-- [Low] HID: ft260: ft260_uart_change_speed() mutates wakeup state
-  before report set
+- [Medium] HID: ft260: ft260_uart_change_speed() ignores CMSPAR without
+  clearing it
+- [Medium] HID: ft260: missing hid_hw_power() in UART paths breaks USB
+  autosuspend
+- [Low] HID: ft260: unconditional TTY dependency drops CONFIG_TTY=3Dn I2C
+  support
 --
 
-commit e06fa7eaa2a07b30787737244fab8e79eb2446fb
-Author: Michael Zaidman <michael.zaidman@gmail.com>
+commit 47358cce880875c9c0bf10ce640c563899017cb2
+Author: Christina Quast <contact@christina-quast.de>
 
-HID: ft260: uart: enable flow control
+HID: ft260: add serial driver
 
-This commit removes the unconditional override to
-FT260_UART_CFG_FLOW_CTRL_NONE in ft260_uart_change_speed() and configures
-the FT260 UART for RTS/CTS or XON/XOFF flow control based on termios flags.
+This commit adds a TTY serial driver (/dev/ttyFTx) to the FT260 USB HID
+driver, supporting UART configuration and data transfer alongside the
+existing I2C host bridge.
+
+> diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+> index 2481bc01c435b..670bce481c427 100644
+> --- a/drivers/hid/Kconfig
+> +++ b/drivers/hid/Kconfig
+> @@ -386,12 +386,12 @@ config HID_EZKEY
+>  	Support for Ezkey BTC 8193 keyboard.
+> =20
+>  config HID_FT260
+> -	tristate "FTDI FT260 USB HID to I2C host support"
+> -	depends on USB_HID && HIDRAW && I2C
+> +	tristate "FTDI FT260 USB HID to I2C/UART host support"
+> +	depends on USB_HID && HIDRAW && I2C && TTY
+
+[Severity: Low]
+Does adding an unconditional TTY dependency break existing CONFIG_TTY=3Dn
+builds that only need the FT260 I2C host bridge?  Guarding the UART code
+behind IS_ENABLED(CONFIG_TTY) or a separate Kconfig option would preserve
+existing I2C-only configurations.
 
 > diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-> index 7c3245a76b895..412efa4ca84b9 100644
+> index 64c9c940db46e..9f8ccb75f4faf 100644
 > --- a/drivers/hid/hid-ft260.c
 > +++ b/drivers/hid/hid-ft260.c
-> @@ -1860,8 +1860,12 @@ static int ft260_uart_change_speed(struct ft260_de=
-vice *port,
-> =20
->  	if (termios->c_cflag & CRTSCTS)
->  		req.flow_ctrl =3D FT260_UART_CFG_FLOW_CTRL_RTS_CTS;
-
-[Severity: Low]
-Can enabling CRTSCTS silently take over GPIO B (RTS) and GPIO E (CTS) while
-they are actively requested by a GPIO consumer?
-
-When FT260_UART_CFG_FLOW_CTRL_RTS_CTS is set, ft260_gpio_en_update() clears
-FT260_GPIO_B and FT260_GPIO_E from dev->gpio_en without checking
-gpiochip_is_requested().  Active gpiolib consumers on those pins then fail
-with -EINVAL in ft260_gpio_set() or -EIO in ft260_gpio_direction_set().
-
-> +	else if (termios->c_iflag & (IXON | IXOFF))
-> +		req.flow_ctrl =3D FT260_UART_CFG_FLOW_CTRL_XON_XOFF;
-
-[Severity: Medium]
-Does enabling FT260_UART_CFG_FLOW_CTRL_XON_XOFF whenever either IXON or
-IXOFF is set misbehave with default and unidirectional termios settings?
-
-ft260_driver_init() copies init_termios from tty_std_termios, which has IXON
-set and IXOFF clear.  Routine tcsetattr() calls (such as changing the baud
-rate) therefore enable bidirectional hardware XON/XOFF, causing the FT260 to
-inject XOFF/XON bytes onto TX when its RX FIFO fills with IXOFF disabled.
-
-Similarly, setting IXOFF without IXON makes the hardware swallow incoming
-0x11/0x13 bytes and halt TX.  Hardware XON/XOFF also cannot implement IXANY,
-and when CRTSCTS takes precedence, the unsupported IXON/IXOFF bits remain
-set in termios->c_iflag.
-
-[Severity: Low]
-Should this path also configure the XON/XOFF characters via
-FT260_SET_UART_XON_XOFF (or restrict hardware mode to the default 0x11/0x13
-bytes)?
-
-FT260_SET_UART_XON_XOFF is defined in this driver but never sent, so custom
-termios->c_cc[VSTART] and VSTOP values (or _POSIX_VDISABLE) are silently
-ignored while the chip keeps using its previous or default characters.
 
 [ ... ]
 
-> @@ -1869,9 +1873,6 @@ static int ft260_uart_change_speed(struct ft260_dev=
-ice *port,
->  		  req.data_bit, req.parity,
->  		  req.stop_bit, req.breaking);
-> =20
-> -	req.flow_ctrl =3D FT260_UART_CFG_FLOW_CTRL_NONE;
-> -	req.breaking =3D FT260_UART_CFG_BREAKING_NO;
+> +static int ft260_uart_change_speed(struct ft260_device *port,
+> +				   struct ktermios *termios,
+> +				    struct ktermios *old)
+> +{
 
-[Severity: High]
-Will a flow-control pause longer than 5 seconds silently discard queued TX
-data in ft260_uart_transmit_chars()?
+[ ... ]
 
-When a peer holds CTS inactive or sends XOFF, the FT260 stops draining its
-TX buffer and NAKs USB Interrupt-OUT transfers.  ft260_uart_transmit_chars()
-calls ft260_hid_output_report() -> usbhid_output_report(), which runs
-usb_interrupt_msg() with the hardcoded 5-second USB_CTRL_SET_TIMEOUT:
-
-drivers/hid/hid-ft260.c:ft260_uart_transmit_chars() {
-    ...
-	ret =3D ft260_hid_output_report(hdev, (u8 *)rep, len + 2);
-	if (ret < 0) {
-		/* Nothing sends the rest, and tcdrain() waits */
-		spin_lock_irqsave(&port->xmit_fifo_lock, flags);
-		kfifo_reset(&port->port.xmit_fifo);
-		spin_unlock_irqrestore(&port->xmit_fifo_lock, flags);
-		break;
-	}
-    ...
-}
-
-After 5 seconds, -ETIMEDOUT drops both the popped 60-byte report and
-everything remaining in port->port.xmit_fifo without reporting an error to
-userspace, then calls tty_wakeup() so writers keep enqueueing data.
+> +	if (termios->c_cflag & PARENB) {
+> +		req.parity =3D (termios->c_cflag & PARODD) ?
+> +			FT260_UART_CFG_PAR_ODD : FT260_UART_CFG_PAR_EVEN;
+> +	} else {
+> +		req.parity =3D FT260_UART_CFG_PAR_NO;
+> +	}
 
 [Severity: Medium]
-Can RX data still be dropped silently under RTS/CTS or XON/XOFF flow control
-when userspace reads slower than the peer transmits?
+Should ft260_uart_change_speed() handle CMSPAR or clear it from
+termios->c_cflag?
 
-ft260_uart_ops has no .throttle or .unthrottle callbacks, and hid_hw_open()
-keeps usbhid polling the Interrupt-IN endpoint continuously.
+When userspace requests mark or space parity with PARENB | CMSPAR, this
+programs odd or even parity on the FT260 while leaving CMSPAR set in
+tty->termios, violating the set_termios contract and causing a framing
+mismatch.  The driver already defines FT260_UART_CFG_PAR_HIGH and
+FT260_UART_CFG_PAR_LOW, so it could map CMSPAR to those or clear the bit.
 
-When the TTY buffer fills, tty_throttle_safe() cannot pause USB polling, so
-the FT260 RX FIFO keeps draining and never deasserts RTS or sends XOFF while
-ft260_uart_receive_chars() drops bytes that fail tty_insert_flip_string().
+[ ... ]
 
-> =20
->  	ret =3D ft260_hid_feature_report_set(hdev, (u8 *)&req, sizeof(req));
->  	if (ret < 0)
->  		hid_err(hdev, "failed to change termios: %d\n", ret);
+> +static void ft260_uart_shutdown(struct tty_port *tport)
+> +{
+> +	struct ft260_device *port =3D
+> +		container_of(tport, struct ft260_device, port);
+> +
+> +	port->reschedule_work =3D false;
+> +}
+> +
+> +static int ft260_uart_activate(struct tty_port *tport, struct tty_struct=
+ *tty)
+> +{
+> +	struct ft260_device *port =3D
+> +		container_of(tport, struct ft260_device, port);
+> +
+> +	/*
+> +	 * Set the TTY IO error marker - we will only clear this
+> +	 * once we have successfully opened the port.
+> +	 */
+> +	set_bit(TTY_IO_ERROR, &tty->flags);
+> +
+> +	spin_lock(&port->write_lock);
+> +	kfifo_reset(&port->xmit_fifo);
+> +	spin_unlock(&port->write_lock);
+> +
+> +	ft260_uart_change_speed(port, &tty->termios, NULL);
+> +	clear_bit(TTY_IO_ERROR, &tty->flags);
+> +
+> +	if (port->reschedule_work) {
+> +		mod_timer(&port->wakeup_timer, jiffies +
+> +			  msecs_to_jiffies(FT260_WAKEUP_NEEDED_AFTER_MS));
+> +	}
+> +
+> +	return 0;
+> +}
 
-[Severity: Low]
-Does ft260_uart_change_speed() leave wakeup state and termios out of sync
-with hardware if ft260_hid_feature_report_set() fails?
+[Severity: Medium]
+Should ft260_uart_activate() acquire hid_hw_power(port->hdev,
+PM_HINT_FULLON) and ft260_uart_shutdown() release it with PM_HINT_NORMAL?
 
-ft260_uart_wakeup_workaraund_enable() and mod_timer() run before the feature
-report is sent and are never rolled back on error.  ft260_uart_set_termios()
-also passes NULL instead of old_termios and discards the error, leaving
-port->reschedule_work, wakeup_timer, and tty->termios out of sync.
+usbhid_open() drops its autopm reference before returning, so when USB
+runtime autosuspend is enabled the interface can suspend while the port is
+open or idle.  hid_suspend() then stops the interrupt IN URB (dropping
+incoming RX data) and usb_suspend_both() clears udev->can_submit, causing
+later UART control and output transfers to fail with -EHOSTUNREACH.
+
+The I2C and SMBus paths in ft260_i2c_xfer() and ft260_smbus_xfer() already
+use hid_hw_power() to keep the interface awake across transfers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212220222.2687=
-4-1-michael.zaidman@gmail.com?part=3D7
+4-1-michael.zaidman@gmail.com?part=3D1

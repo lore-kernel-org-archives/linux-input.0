@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071754;
-	b=NpeTsyXnfJlV+Vs4kpRmsOwvDba4Q/2Xe4DOuaywnBTAVXjPrkQQ1uWTEkvET0Aty/5a
-	 u4O9PWwik/EGUZ8AvQCePWRPKsMfisFx1ftSxYBpfJaVYsV/gEsbw7IJs3f2kWRw8yKh/
-	 ATChOvdDaqeknd76tCqIwYiazCzgbQEn1WLxhpStLC18DPdxEk51HLdMwS4UCSZb6b98P
-	 5vKTd+qzw2RWoNhafDASm+Y88QZqQmdcbuyEM9xclaHdtaHxQOms7wCtTrZrKSVTih8t/
-	 FffyPOq7mZhE6AF4z3LYzi/t7nGCJkj0TpH47Ras10Omfj4coZc0MIJnFDhl7G3ijEw==
+	t=1797071853;
+	b=K9GwKK5pzTuaNOU6seugVOP/7mUsnt5Dzo6xWKhAcVazatnJtSv5hEBbFpG1Br314DzG
+	 b/44orz3fCmNysvh+fllYfQrhHtlirL8HtPgMk6dDyUiD+VkrCMh2NbqsYn5Qw2whcDeH
+	 j9chkJ8mRZaOsfs6H7oT6MnILXwmaz1rgEGaBJKOz44oWQ85dYGoiX41lCe+mXKxRcV7J
+	 NjM+gXit2nM8WJkr+/A4pcsxzeG/jz8o1/x2mmrAMOxIIOPN9w8LuUA3y6BngaR/Nn9eP
+	 ZL9T5KSaQ6S/aCvzdpH/F7wFWfPm6zk0J+y2D19jaEbt5JClIaWYgmWm4UjEYXvXLcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071853;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XgBXhfwMDw3BGn2ARFO2Zv8PwPVX3bxJvPmPRWzuDqA=;
-	b=lQW9d9xRA0I5HwS+TvcM4D4r3UiMt7ZXbaZxfVh+03dLy5gvjZP+UkA049miSV+S2I5w
-	 KiETGyT1qIcLBJPa3rLWpoXTZjb5/r4AB4q/jkLgtnHs6l6vxSTeY5gYihigF7M0kMu8v
-	 v1FXsa3KBaayuZIOoAYX+xcAH60XueVNsr7u1up+WYWT+2xPQgWtBTVdlQlaIGRHEt/SK
-	 lwHm298bIbllIQd8BvW8XzdXGHwMC940yeCY17v4y1Z4GaiShnHpxBv4HbyZHRieM9vMZ
-	 Lf32IUhd2E/h3tTKgYz7IPFVrFNP9RUb3lBcNW/lNLjF6bXQhz0FV5IPgxVQ6bvcOPg==
+	bh=pnQM08LdiU5nhvwdAs1pXhgWtXaPwiN1kApmL5swGvQ=;
+	b=NmVc3ruS6NcTguxnUu+c3WAnFJEISH0lzbUL+kWeV3Z4cwhhFeGaYI7uQGurT10hNvRQ
+	 +b+34FpsDaeoAuk2L4JmMJ60ERFWN33qIiZvOwwTWm1M74QT0u/9sZ3oXsrcs6jq5WCGM
+	 L0E9C4ackfsco9XcF52jXg69hiDu/GPyXlWVdZuoxupgRadwU835OmHHcA7TAR1EnDaoB
+	 TH4CDwEd/VCGD031iMC1AIft1xiLH2ULpftNo3N3XAZIC3Z7+Y55AeAtIqbGhYP8koPxK
+	 4ibY6ZXF6OZoas6J2IVBHu89XANDzIgTqCtj4nxphEzQw4+UGHfK9aLRyfCVj2/mvAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b/FhFdad";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsAWyleh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B66606A31A;
-	Sat, 12 Dec 2026 10:35:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D34D9606A31D;
+	Sat, 12 Dec 2026 10:37:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/FhFdad
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AA8B1F00936;
-	Sat, 12 Dec 2026 10:35:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsAWyleh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FFB31F00936;
+	Sat, 12 Dec 2026 10:37:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797071753;
-	bh=XgBXhfwMDw3BGn2ARFO2Zv8PwPVX3bxJvPmPRWzuDqA=;
+	s=k20260515; t=1797071853;
+	bh=pnQM08LdiU5nhvwdAs1pXhgWtXaPwiN1kApmL5swGvQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b/FhFdad5zKUbCGaJty04cFzU1+URDPSEqhH/1cViJybFf3aQfNRzD1ukanjUsd4z
-	 YwfZmds8/70zUnHXHYDl28ZycMnN60uYMFqiy3oAS1dWMJyDVlDWzxGlDIBMmG8L8P
-	 QjnNULdFQf7YvpgmlrfJ40kidqmENh0lOJ0nwrKPLzNkkH1BpPxoTGLJbk6cILQhp+
-	 bWO4PmVK9ygf7uh7Cl/yJHjaktMcviWTmixyJou/sgg7gmuoK2hGuhkOuxC6j3rW0/
-	 Y4Zn4PNcjAlC+WNXncWuSC50OW4D8dQP20Oc3F/6b54YMDlyF+zTdwT6x5FVcbt/BQ
-	 rgCUzbx9vtMXw==
-Message-ID: <sashiko-outbox-265396@kernel.org>
+	b=AsAWyleh00db3jbWOw7ySTTWFj6AMqkn8EdTbGPVPZ+EsaU6mrD9Z/RSoRvprqIVp
+	 5NJaIYTN6YHFYxJ8ndoy4EFyWjyjL4HkvpPFwgzsbjhwSqRocA+QiO7SwkvPqBH2F2
+	 azwg6jsO+xVACf2BXIcFEAaot8henCL/WisxpDjWM5L8vbC+umyLXZkJ7x+zVDxQ+j
+	 43eBx6plqtGLTrEwXQU2GwwXK97aTXMNvhdW7fC05yu1ubKgN+wolxVBf6PlD8KhtL
+	 djawru6WlK8Rz/2znnLAJgm8TuFygcw6a3AXNmfa3CLm6GLpiC2n2Wz931UQZudRoF
+	 MQONC/6ms8eAA==
+Message-ID: <sashiko-outbox-265406@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/30] ALSA: als4000: remove gameport support
+Subject: Re: [PATCH 05/30] ALSA: azt3328: remove gameport support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ethan Nelson-Moore" <enelsonmoore@gmail.com>, linux-input@vger.kernel.org, linux-sound@vger.kernel.org
 Cc: dmitry.torokhov@gmail.com
-In-Reply-To: <20261212100235.42454-4-enelsonmoore@gmail.com>
+In-Reply-To: <20261212100235.42454-6-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
- <20261212100235.42454-4-enelsonmoore@gmail.com>
+ <20261212100235.42454-6-enelsonmoore@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,85 +60,102 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 10:35:52 +0000
+Date: Sat, 12 Dec 2026 10:37:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] ALSA: als4000: unused write-only pci field in struct
-  snd_card_als4000
-- [Low] ALSA: als4000: dead always-zero parameters in
-  snd_als4000_set_addr()
+- [Medium] ALSA: azt3328: probe drops gameport hardware disablement and
+  6AH masking
+- [Medium] ALSA: azt3328: snd_azf3328_interrupt() claims IRQ_GAMEPORT
+  without acking it
 --
 
-commit 62ef913abcbc374b84049adc7eefa97b99f7ce96
+commit 2f5f8ca1231868b98eb0403f5398de28fcd09bf3
 Author: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
-ALSA: als4000: remove gameport support
+ALSA: azt3328: remove gameport support
 
-This commit removes legacy gameport/joystick support, the joystick_port
-module parameter, and its documentation from the als4000 sound driver.
+This commit removes gameport driver support from the azt3328 sound
+driver along with its Kconfig and documentation references.
 
-> diff --git a/sound/pci/als4000.c b/sound/pci/als4000.c
-> index 12bb868fb9ce6..6d3c5d75fe706 100644
-> --- a/sound/pci/als4000.c
-> +++ b/sound/pci/als4000.c
+> diff --git a/sound/pci/azt3328.c b/sound/pci/azt3328.c
+> index 8cf94c41a54cc..9dfc7da7a21be 100644
+> --- a/sound/pci/azt3328.c
+> +++ b/sound/pci/azt3328.c
 
 [ ... ]
 
-> @@ -86,19 +77,12 @@ module_param_array(id, charp, NULL, 0444);
->  MODULE_PARM_DESC(id, "ID string for ALS4000 soundcard.");
->  module_param_array(enable, bool, NULL, 0444);
->  MODULE_PARM_DESC(enable, "Enable ALS4000 soundcard.");
-> -#ifdef SUPPORT_JOYSTICK
-> -module_param_hw_array(joystick_port, int, ioport, NULL, 0444);
-> -MODULE_PARM_DESC(joystick_port, "Joystick port address for ALS4000 sound=
-card. (0 =3D disabled)");
-> -#endif
+> @@ -1611,224 +1573,6 @@ snd_azf3328_pcm_pointer(struct snd_pcm_substream =
+*substream
+
+[ ... ]
+
+> -	/* DISABLE legacy address: we don't need it! */
+> -	snd_azf3328_gameport_legacy_address_enable(chip, 0);
+> -
+> -	snd_azf3328_gameport_set_counter_frequency(chip,
+> -				GAME_HWCFG_ADC_COUNTER_FREQ_1_200);
+> -	snd_azf3328_gameport_axis_circuit_enable(chip, 0);
+> -
+> -	gameport_register_port(chip->gameport);
+> -
+> -	return 0;
+> -}
+> -
+> -static void
+> -snd_azf3328_gameport_free(struct snd_azf3328 *chip)
+> -{
+> -	if (chip->gameport) {
+> -		gameport_unregister_port(chip->gameport);
+> -		chip->gameport =3D NULL;
+> -	}
+> -	snd_azf3328_gameport_irq_enable(chip, 0);
+> -}
+
+[Severity: Medium]
+Does dropping snd_azf3328_gameport() and snd_azf3328_gameport_free()
+leave the gameport hardware active?
+
+Because IDX_IO_6AH is write-only and chip->shadow_reg_ctrl_6AH starts at
+0, every snd_azf3328_ctrl_enable_codecs() call now writes
+IO_6A_SOMETHING2_GAMEPORT as 0, keeping the unused gameport axis circuit
+powered on (adding power draw and analog noise).
+
+In addition, legacy port 0x200 decoding, the ADC counter frequency, and
+GAME_HWCFG_IRQ_ENABLE in IDX_GAME_HWCONFIG are never cleared, and
+suspend/resume still preserves chip->game_io across power cycles.
+
+Quiescing IDX_GAME_HWCONFIG and masking IO_6A_SOMETHING2_GAMEPORT in
+snd_azf3328_create() would keep the unused block disabled.
+
+[ ... ]
+
+> @@ -1914,7 +1658,7 @@ snd_azf3328_interrupt(int irq, void *dev_id)
+>  		snd_azf3328_pcm_interrupt(chip, chip->codecs, status);
 > =20
->  struct snd_card_als4000 {
->  	/* most frequent access first */
->  	unsigned long iobase;
->  	struct pci_dev *pci;
->  	struct snd_sb *chip;
-> -#ifdef SUPPORT_JOYSTICK
-> -	struct gameport *gameport;
-> -#endif
->  };
+>  	if (status & IRQ_GAMEPORT)
+> -		snd_azf3328_gameport_interrupt(chip);
+> +		dev_warn(chip->card->dev, "huh, game port IRQ occurred!?\n");
+> =20
+>  	/* MPU401 has less critical IRQ requirements
+>  	 * than timer and playback/recording, right? */
 
-[Severity: Low]
-Can the pci field in struct snd_card_als4000 be removed as well?  With
-snd_als4000_create_gameport() gone, snd_card_als4000_probe() still stores
-acard->pci =3D pci, but nothing in sound/pci/als4000.c reads it anymore.
+[Severity: Medium]
+Can this cause an infinite interrupt storm if IRQ_GAMEPORT fires?
 
-[ ... ]
+snd_azf3328_interrupt() still includes IRQ_GAMEPORT in its handled status
+mask and returns IRQ_HANDLED, but no longer acknowledges the hardware by
+reading IDX_GAME_AXIS_VALUE or clearing GAME_HWCFG_IRQ_ENABLE.
 
-> @@ -678,8 +662,7 @@ static int snd_als4000_pcm(struct snd_sb *chip, int d=
-evice)
->  static void snd_als4000_set_addr(unsigned long iobase,
->  					unsigned int sb_io,
->  					unsigned int mpu_io,
-> -					unsigned int opl_io,
-> -					unsigned int game_io)
-> +					unsigned int opl_io)
->  {
->  	u32 cfg1 =3D 0;
->  	u32 cfg2 =3D 0;
-> @@ -688,8 +671,6 @@ static void snd_als4000_set_addr(unsigned long iobase,
->  		cfg2 |=3D (mpu_io | 1) << 16;
->  	if (sb_io > 0)
->  		cfg2 |=3D (sb_io | 1);
-> -	if (game_io > 0)
-> -		cfg1 |=3D (game_io | 1) << 16;
->  	if (opl_io > 0)
->  		cfg1 |=3D (opl_io | 1);
->  	snd_als4k_gcr_write_addr(iobase, ALS4K_GCRA8_LEGACY_CFG1, cfg1);
+If a warm reboot leaves GAME_HWCFG_IRQ_ENABLE set, the level-triggered
+PCI interrupt will stay asserted, flooding the log with unratelimited
+warnings and preventing note_interrupt() from disabling the stuck IRQ
+line.
 
-[Severity: Low]
-Can snd_als4000_set_addr() be simplified now that its only remaining caller
-in snd_card_als4000_probe() passes 0 for sb_io, mpu_io, and opl_io?  All
-three parameters and their conditional branches are now dead code, and the
-helper only writes 0 to ALS4K_GCRA8_LEGACY_CFG1 and ALS4K_GCRA9_LEGACY_CFG2.
+Removing IRQ_GAMEPORT from the claimed mask so IRQ_NONE is returned (or
+masking GAME_HWCFG_IRQ_ENABLE and acking IDX_GAME_AXIS_VALUE) would avoid
+locking up the CPU.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212100235.4245=
-4-1-enelsonmoore@gmail.com?part=3D3
+4-1-enelsonmoore@gmail.com?part=3D5

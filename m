@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071853;
-	b=K9GwKK5pzTuaNOU6seugVOP/7mUsnt5Dzo6xWKhAcVazatnJtSv5hEBbFpG1Br314DzG
-	 b/44orz3fCmNysvh+fllYfQrhHtlirL8HtPgMk6dDyUiD+VkrCMh2NbqsYn5Qw2whcDeH
-	 j9chkJ8mRZaOsfs6H7oT6MnILXwmaz1rgEGaBJKOz44oWQ85dYGoiX41lCe+mXKxRcV7J
-	 NjM+gXit2nM8WJkr+/A4pcsxzeG/jz8o1/x2mmrAMOxIIOPN9w8LuUA3y6BngaR/Nn9eP
-	 ZL9T5KSaQ6S/aCvzdpH/F7wFWfPm6zk0J+y2D19jaEbt5JClIaWYgmWm4UjEYXvXLcg==
+	t=1797071901;
+	b=CL4k6rLcA7QRAHYZyaawLCmMnX2X6SCtQ0AysdPZOBhvLQm/9HW+ffSUZGoORE7J4gr7
+	 QR2HxkMMyitDU6aIacR8Dobo4u1QIUI8gzOe+O90zRlv7T2776QCDYEuN/nCjVS/lTZXP
+	 3kz0JHKe1n5aJrekJ01rjzvd+NmvkDMgFA0Z/INGm05NN6L415UPxY6N05muR1vvA/I+/
+	 PvhlmV8puVS6T6uNsJ22BciIxs8XGnbeNr9twQil6ZswxxhgOiV75nEo4F0dULlHgJ/R5
+	 y3Dd/CBTqzK/Mu9OzhGfcFPw7VZWy8TDYiRktSn8ubQ4mN3V0GjyyDvnebdukFXwnKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071901;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pnQM08LdiU5nhvwdAs1pXhgWtXaPwiN1kApmL5swGvQ=;
-	b=NmVc3ruS6NcTguxnUu+c3WAnFJEISH0lzbUL+kWeV3Z4cwhhFeGaYI7uQGurT10hNvRQ
-	 +b+34FpsDaeoAuk2L4JmMJ60ERFWN33qIiZvOwwTWm1M74QT0u/9sZ3oXsrcs6jq5WCGM
-	 L0E9C4ackfsco9XcF52jXg69hiDu/GPyXlWVdZuoxupgRadwU835OmHHcA7TAR1EnDaoB
-	 TH4CDwEd/VCGD031iMC1AIft1xiLH2ULpftNo3N3XAZIC3Z7+Y55AeAtIqbGhYP8koPxK
-	 4ibY6ZXF6OZoas6J2IVBHu89XANDzIgTqCtj4nxphEzQw4+UGHfK9aLRyfCVj2/mvAw==
+	bh=a8+OZiC6BuQ4UeFylz0ZSzUvx41G9vZlClje/3uPXDs=;
+	b=aEDBWtGSyi82kGov7zaFlzCBp3ybpyKJUuTeibYs9kQ5xhmyKRkjae18O82zxzORpDpF
+	 KUFox8Xsfq+fhPdo4RCN/nr9HC8pTSjd7Hcf8NxDfgKgCQ5tIjA0j3cEb04m1cGB2RCoN
+	 fnFLRzGddeqgR1Im4GaKse+nFPYq+2oNz4G1wz6tJ9SpzFmO0hnQPe9xNAKDNZVUCETAm
+	 KMJnwYQWUxknFGRbDEOevVLUqHatGDdWMWPEVyTnARKq1OCaZYUKpzjB0j7mkZILEG7c9
+	 V7p7gn70bNMhBBwBYqpj3KWm4mz9BuK9TtEURr5Fcuv93FtWF28ZndyTdP726U/1tQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsAWyleh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoQvAbRn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D34D9606A31D;
-	Sat, 12 Dec 2026 10:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F141C606A31A;
+	Sat, 12 Dec 2026 10:38:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsAWyleh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FFB31F00936;
-	Sat, 12 Dec 2026 10:37:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoQvAbRn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 719F61F00936;
+	Sat, 12 Dec 2026 10:38:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797071853;
-	bh=pnQM08LdiU5nhvwdAs1pXhgWtXaPwiN1kApmL5swGvQ=;
+	s=k20260515; t=1797071900;
+	bh=a8+OZiC6BuQ4UeFylz0ZSzUvx41G9vZlClje/3uPXDs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AsAWyleh00db3jbWOw7ySTTWFj6AMqkn8EdTbGPVPZ+EsaU6mrD9Z/RSoRvprqIVp
-	 5NJaIYTN6YHFYxJ8ndoy4EFyWjyjL4HkvpPFwgzsbjhwSqRocA+QiO7SwkvPqBH2F2
-	 azwg6jsO+xVACf2BXIcFEAaot8henCL/WisxpDjWM5L8vbC+umyLXZkJ7x+zVDxQ+j
-	 43eBx6plqtGLTrEwXQU2GwwXK97aTXMNvhdW7fC05yu1ubKgN+wolxVBf6PlD8KhtL
-	 djawru6WlK8Rz/2znnLAJgm8TuFygcw6a3AXNmfa3CLm6GLpiC2n2Wz931UQZudRoF
-	 MQONC/6ms8eAA==
-Message-ID: <sashiko-outbox-265406@kernel.org>
+	b=aoQvAbRnY+HE2kQ/zhyv+ebLZtGaJ9ItZ7pmWMg3H+E2bf/C8ljwmzxMxlSQrCb0n
+	 yK7F0UxNlM8mS4P00lUoZx2R5a5S0Pdz1L1dRai8XN3VzPv1AnU2rFy3FUkPKPjFO1
+	 4bjLE4H2b5xi0cUnrWuVjHt9webj9/2KdldCz44+SnsRMQE5EC7VJb3mRZI2xfHizJ
+	 MoBfWfx7MBFjGkkoy+phH208RQ5CJbgk8RT4hng2kxLrzUy/WMa89Cl1fPCYYrI4Zn
+	 Qt8GX0MFqKCpTTaKehZEhBgywBJmdBrHpCfHWsId5rGXut9cDRpAeaBr1bVAkSb1m+
+	 qlkSjUeLS6y1Q==
+Message-ID: <sashiko-outbox-265409@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/30] ALSA: azt3328: remove gameport support
+Subject: Re: [PATCH 17/30] ALSA: gus: remove gameport support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ethan Nelson-Moore" <enelsonmoore@gmail.com>, linux-input@vger.kernel.org, linux-sound@vger.kernel.org
 Cc: dmitry.torokhov@gmail.com
-In-Reply-To: <20261212100235.42454-6-enelsonmoore@gmail.com>
+In-Reply-To: <20261212100235.42454-18-enelsonmoore@gmail.com>
 References: <20261212100235.42454-1-enelsonmoore@gmail.com>
- <20261212100235.42454-6-enelsonmoore@gmail.com>
+ <20261212100235.42454-18-enelsonmoore@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,102 +60,90 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 10:37:32 +0000
+Date: Sat, 12 Dec 2026 10:38:20 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] ALSA: azt3328: probe drops gameport hardware disablement and
-  6AH masking
-- [Medium] ALSA: azt3328: snd_azf3328_interrupt() claims IRQ_GAMEPORT
-  without acking it
+- [Low] ALSA: gus: unused dev parameter in snd_gusmax_init() and
+  snd_interwave_init()
+- [Low] ALSA: gus: unused sound/control.h include left in gus_main.c
 --
 
-commit 2f5f8ca1231868b98eb0403f5398de28fcd09bf3
+commit 10a72d2fd85f83bb5c6cae27c081173b3fdee349
 Author: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
-ALSA: azt3328: remove gameport support
+ALSA: gus: remove gameport support
 
-This commit removes gameport driver support from the azt3328 sound
-driver along with its Kconfig and documentation references.
-
-> diff --git a/sound/pci/azt3328.c b/sound/pci/azt3328.c
-> index 8cf94c41a54cc..9dfc7da7a21be 100644
-> --- a/sound/pci/azt3328.c
-> +++ b/sound/pci/azt3328.c
+This commit removes the joystick DAC control, module parameters, and
+documentation for gameport support from the GUS sound drivers while
+keeping the default register write during GF1 hardware start.
 
 [ ... ]
 
-> @@ -1611,224 +1573,6 @@ snd_azf3328_pcm_pointer(struct snd_pcm_substream =
-*substream
-
+> diff --git a/sound/isa/gus/gus_main.c b/sound/isa/gus/gus_main.c
+> index 6adf8b698e2bc..b8b98f72c7bbb 100644
+> --- a/sound/isa/gus/gus_main.c
+> +++ b/sound/isa/gus/gus_main.c
+> @@ -22,55 +22,6 @@ MODULE_LICENSE("GPL");
+> =20
+>  static int snd_gus_init_dma_irq(struct snd_gus_card * gus, int latches);
+> =20
 [ ... ]
-
-> -	/* DISABLE legacy address: we don't need it! */
-> -	snd_azf3328_gameport_legacy_address_enable(chip, 0);
+> -static const struct snd_kcontrol_new snd_gus_joystick_control =3D {
+> -	.iface =3D SNDRV_CTL_ELEM_IFACE_CARD,
+> -	.name =3D "Joystick Speed",
+> -	.info =3D snd_gus_joystick_info,
+> -	.get =3D snd_gus_joystick_get,
+> -	.put =3D snd_gus_joystick_put
+> -};
 > -
-> -	snd_azf3328_gameport_set_counter_frequency(chip,
-> -				GAME_HWCFG_ADC_COUNTER_FREQ_1_200);
-> -	snd_azf3328_gameport_axis_circuit_enable(chip, 0);
-> -
-> -	gameport_register_port(chip->gameport);
-> -
-> -	return 0;
-> -}
-> -
-> -static void
-> -snd_azf3328_gameport_free(struct snd_azf3328 *chip)
+> -static void snd_gus_init_control(struct snd_gus_card *gus)
 > -{
-> -	if (chip->gameport) {
-> -		gameport_unregister_port(chip->gameport);
-> -		chip->gameport =3D NULL;
-> -	}
-> -	snd_azf3328_gameport_irq_enable(chip, 0);
+> -	if (!gus->ace_flag)
+> -		snd_ctl_add(gus->card, snd_ctl_new1(&snd_gus_joystick_control, gus));
 > -}
 
-[Severity: Medium]
-Does dropping snd_azf3328_gameport() and snd_azf3328_gameport_free()
-leave the gameport hardware active?
-
-Because IDX_IO_6AH is write-only and chip->shadow_reg_ctrl_6AH starts at
-0, every snd_azf3328_ctrl_enable_codecs() call now writes
-IO_6A_SOMETHING2_GAMEPORT as 0, keeping the unused gameport axis circuit
-powered on (adding power draw and analog noise).
-
-In addition, legacy port 0x200 decoding, the ADC counter frequency, and
-GAME_HWCFG_IRQ_ENABLE in IDX_GAME_HWCONFIG are never cleared, and
-suspend/resume still preserves chip->game_io across power cycles.
-
-Quiescing IDX_GAME_HWCONFIG and masking IO_6A_SOMETHING2_GAMEPORT in
-snd_azf3328_create() would keep the unused block disabled.
+[Severity: Low]
+Can #include <sound/control.h> also be removed from gus_main.c?  With the
+Joystick Speed control removed, no kcontrol declarations from that header
+are used in this file anymore.
 
 [ ... ]
 
-> @@ -1914,7 +1658,7 @@ snd_azf3328_interrupt(int irq, void *dev_id)
->  		snd_azf3328_pcm_interrupt(chip, chip->codecs, status);
-> =20
->  	if (status & IRQ_GAMEPORT)
-> -		snd_azf3328_gameport_interrupt(chip);
-> +		dev_warn(chip->card->dev, "huh, game port IRQ occurred!?\n");
-> =20
->  	/* MPU401 has less critical IRQ requirements
->  	 * than timer and playback/recording, right? */
+> diff --git a/sound/isa/gus/gusmax.c b/sound/isa/gus/gusmax.c
+> index f1fd7ff2121de..c006a84cb4d2d 100644
+> --- a/sound/isa/gus/gusmax.c
+> +++ b/sound/isa/gus/gusmax.c
+[ ... ]
+> @@ -113,7 +109,6 @@ static void snd_gusmax_init(int dev, struct snd_card =
+*card,
+>  {
+>  	gus->equal_irq =3D 1;
+>  	gus->codec_flag =3D 1;
+> -	gus->joystick_dac =3D joystick_dac[dev];
+>  	/* init control register */
+>  	gus->max_cntrl_val =3D (gus->gf1.port >> 4) & 0x0f;
+>  	if (gus->gf1.dma1 > 3)
+> diff --git a/sound/isa/gus/interwave.c b/sound/isa/gus/interwave.c
+> index 115f900fa0638..69fb3b1208fce 100644
+> --- a/sound/isa/gus/interwave.c
+> +++ b/sound/isa/gus/interwave.c
+[ ... ]
+> @@ -491,7 +487,6 @@ static void snd_interwave_init(int dev, struct snd_gu=
+s_card *gus)
+>  	gus->codec_flag =3D 1;
+>  	gus->interwave =3D 1;
+>  	gus->max_flag =3D 1;
+> -	gus->joystick_dac =3D joystick_dac[dev];
+>  }
 
-[Severity: Medium]
-Can this cause an infinite interrupt storm if IRQ_GAMEPORT fires?
-
-snd_azf3328_interrupt() still includes IRQ_GAMEPORT in its handled status
-mask and returns IRQ_HANDLED, but no longer acknowledges the hardware by
-reading IDX_GAME_AXIS_VALUE or clearing GAME_HWCFG_IRQ_ENABLE.
-
-If a warm reboot leaves GAME_HWCFG_IRQ_ENABLE set, the level-triggered
-PCI interrupt will stay asserted, flooding the log with unratelimited
-warnings and preventing note_interrupt() from disabling the stuck IRQ
-line.
-
-Removing IRQ_GAMEPORT from the claimed mask so IRQ_NONE is returned (or
-masking GAME_HWCFG_IRQ_ENABLE and acking IDX_GAME_AXIS_VALUE) would avoid
-locking up the CPU.
+[Severity: Low]
+Does removing the joystick_dac assignment leave the dev parameter unused in
+both snd_gusmax_init() and snd_interwave_init()?  Under W=3D3 builds this
+triggers -Wunused-parameter warnings, and each static helper has only a
+single caller so dev (along with the already-unused card parameter in
+snd_gusmax_init()) can be dropped.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212100235.4245=
-4-1-enelsonmoore@gmail.com?part=3D5
+4-1-enelsonmoore@gmail.com?part=3D17

@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074861;
-	b=jpMFmPHtQJ3Q/RapWYujhagN3vor2HC1OVYiPt7zr0fmOKrY0OgYdokJO+d3DwqbwtoM
-	 Pf1i5wascTIYMQQU8ciiQfPQAoAsvwLkacel2Qq0eIvfn1EqzTITKvU27IyMngZpNgbsn
-	 8hi8lwuts6jtq/IMpZ1O9XHgJnpMjqhs+/FMERZICpcYzJcziccSE2Is6EtNGx+NyjFKB
-	 CZBuhHeCk/INwmHXWcbB2Bh5Uf7AcARdszohdd2Fuvt5AMnLYRy3vNeQ5c+vrDGiV+jIS
-	 Yl9zil5qn3PF29PynUrvGXhOAdx9CKw2/pveL5HrFmv+g3178esj0qweLwiIfqaAmQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074861;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BKKpzjl7zUgU9l9fmLCEiKv991KWT7l3fT/XexhcKBc=;
-	b=qFDRacbo5ENhMpKfPzr+5VP8SJHinhrzOP6EFnGqQ2SVDjAdpNWJlTIha/+QoN7JTUEm
-	 LS9Pq1cMI684sNjOduIUQozK2klD+RFSiaZIPsWV+Fj/bn8f9zKzN+zjLCyWK7E+7GD71
-	 o8nFt5QtXnsCKNG0K7lJeZsv0i+4NETpdgfwrcGAfJI5KdfXAxUow1+c3t/7L73iJr/GK
-	 GEYt3TwYxVJKXCj9SVssFgajeAZP0xMqhy7NCxV6hrQO7xUEDnDNuAcXpjkR1xbI9zmHP
-	 MYgJZn+b8dxVmb/8OHFAsbtzWM6keTWUs++PAAupRRg1RM90gw1UR5kCIpXkQ97Sydw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O49Nwo/T";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797077070;
+	b=pHKDNlTOwrSLNPDklFKZgw9nAxnxTcg6Mh3/Q3OyFycz1A2aiS042KPd/g49hCDy3B0O
+	 T76SvLvvodxaP6KAASsTKjbSnwgcFUkSWwoU89EufqwfFiINyM7VbJc01rSQSsNGdEJHo
+	 9kCX6RjQ/dR8SFGSiJkxCW5OHANZn9Os55stAMFd3ydQoksd/BYGO/vXJtI9EpXEGXnHX
+	 EtVvShv8fmGlIHbCmcQCGKj8bsgcwtxWkSj4XXeL0lAuQWHRBae+CXWiyUHhDrJLiwLqa
+	 NbLVdnBTU9R5hn+zB6p3Afg5xRZC28A52TvH5WgIoKGyPYvAaIs2NfMWysRj5g+1tIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797077070;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=RQ3hmUJs9aTQxrahwfs+kab4ve1Wlt91SljniH/ZMbU=;
+	b=akWCQdW6TqYaFkeTHQsMS9fcSeULWqrv8lP1PzQwD511vH2PrQgNWZTmqxZFv5ifgNL4
+	 PTt0CBk77DHEr+8gwmJlN/J0iiRwl3KzVD1Ll5PnpOPAvzLtJs5v4cSJdZA1aUUhzBFMY
+	 zt08ra7FHWsIsMU766O67snXQaZ6O8vhwilpqNP8EDvWhR5DT6bziy3iL6XTsryWodIHA
+	 tHlSI1l09ahIiARugbHLbsscETSDIqAw3LBg7mCUpuXJd/jwmOnYrcPzS9zxVbBZLFmGB
+	 LKx+aiOKL0iibZqYOkASMvOOlRhkY16RLTTUpqU4M/JesJjjSveQtEQooKn2TF1blgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbrnuVWe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA031606A31D;
-	Sat, 12 Dec 2026 11:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1845C606A31A
+	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 12:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O49Nwo/T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E841F00936;
-	Sat, 12 Dec 2026 11:27:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbrnuVWe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797077069;
+	b=vPE2BVasCOv3rpdf7RX8MPXzhJFpnolhkcOPSD90Mx+b1lK5yhaWqqwkRx1PCxJs6wvi
+	 7yQgKdIxkwH5J6hA9qg03uEWxdFIUVVGdXZKy8DeSwFRLBUiX4uTwF3mB4ZBpV6laMSV3
+	 zYNEA/mRYMzAjiF8A2l5brUYObmzEi1WAdfsuTMkDj4oO7WZGhrFtnI8m5MiYuHnWxLV8
+	 jYPv/Uhnk+wPPbM8gBmRJD82AlxBbxKq5wZfRgzl3y2KM/m/CK2siba/WbtAdIOnCBV9P
+	 3zykGhMXSwBJqUy2Jsjsaa6bps16VX2dr14I0/8nhk1j5JWtjpKohptgPgsOkhpEivg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797077069;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=RQ3hmUJs9aTQxrahwfs+kab4ve1Wlt91SljniH/ZMbU=;
+	b=imsZUpcMj4Qw/MYz/ozbW2FmOb5LoOTQfZ3x2rp3ZJ+VMXXJShYlA+xXZLrUoTOO0vei
+	 mc+VMVK0DuKdhIzA5u8uL9QUCGh6Kc4gHS3xZMmzbqXKhP4KAxpczuTQDLK9qhUYuwzvO
+	 fnW562WYm0bCAbEzA8BsPd/ocT9Eau6d4k34AhIYsqRHu+M974xcr0ygWuKBrDMUtALRf
+	 y/kAIZrtsRK/52/kVytTnajl1j1W7tVx2sddXOwLg1IRvsVfTEG9sm1v4dSLtsdQDhrSB
+	 Q8UNO8yZss7TmFAaMD+mXdNMLyuUKsIfbu417KhA/A5yFoTAFs4XwMQ31WXI2B3z8Cg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1ECAD1F00936;
+	Sat, 12 Dec 2026 12:04:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797074861;
-	bh=BKKpzjl7zUgU9l9fmLCEiKv991KWT7l3fT/XexhcKBc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O49Nwo/TBxLC6Qiju7V3m1Eezh07w4/bFBpQqJMg+2KrhOth6ZXbkC+Wpkyq1UeYd
-	 OVvopHS0YEywW4dtbQuNa6V71VxPBQ0sAp6sFU1FIu9684O0AIwonW38XsKrJ32GCA
-	 Fj7owhf72xG6FR947El0Jk1xFZkiMeP5VsW+7sbDgk3EPPOpBooIPif+SLm6OOehSm
-	 lmdxp10mavM+g1DTISavgtkW7pF3u1OI0SwwN3BGxy2vov+7KmgCSwoFlOVUMzctoF
-	 a922rommdechbUjOcrOL4iSCp5P3vPQk5Gupm0jxSNwwRPNEulP3LJwJKg+Z0SE/Kw
-	 Ansdq5CKGaduA==
-Message-ID: <sashiko-outbox-265478@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: ps2-gpio - Defer serio interrupt delivery
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-rt-devel@lists.linux.dev, dmitry.torokhov@gmail.com, linux-kernel@vger.kernel.org
-In-Reply-To: <20261212110917.99844-1-shanshanzhang711@gmail.com>
-References: <20261212110917.99844-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797077069;
+	bh=RQ3hmUJs9aTQxrahwfs+kab4ve1Wlt91SljniH/ZMbU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=DbrnuVWe3XMJbJGa1Ynq8SjxnxJ/gTfHMBct7ctIyvT9ONDpvROJRVtZz+f/Mhiyp
+	 /y3tZOYtSLa2HAKsuAGUxqKBaLOvlg6LUF9Hwm28j0YUQa7XaGDiAxNxB0cMMkX8ea
+	 c03HemJR5lGXOMgbAMWohLA5MNH5HRymRC+WB8K6ED3H6zH9QSzjoy8nXspQQBj1Ck
+	 /xPpeUBh0bRJfcGvmM+h+XiP+p30sfxTWyRZqXZGLvIJOUtjlBs9GEMUop9GXlhpx4
+	 s0+3hMbmvfuejfVB+92aA6nAHfBxUnGAqQ+zbcAXZpUCxOATtOCDRLzZghOWxwaiQU
+	 I8+yMi6ai937g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6B9D952E3F;
+	Sat, 12 Dec 2026 12:04:28 +0000 (UTC)
+From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
+Subject: [PATCH 0/3] HID: hyperx: add HyperX Cloud Stinger Core Wireless +
+ 7.1 support
+Date: Sat, 12 Dec 2026 20:04:25 +0800
+Message-Id: <20261212-hid-hyperx-stinger-v1-0-f8a97dee9508@proton.me>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,167 +84,66 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 11:27:40 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAyF4atI1gaaUQrjVcSFjrGTLlQSWywyd
+ 3esyw/e+w8wVmGDpjhA+Ssmy5xBZQEh9vOLUcZscA/3JEcOo4wYfyvrjrZJHihSVdPgiX2oe8j
+ HVXmS/R9tu9v2Gd4ctqsEKZ1wLcaKdgAAAA==
+X-Change-ID: 20261212-hid-hyperx-stinger-1341b91e9c4a
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Benjamin Blume <benjaminblume@posteo.de>
+Cc: linux-input@vger.kernel.org, Veltos-Core <veltoscore@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797077067; l=1698;
+ i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
+ bh=qVOjNlpHZ5Hf2ehYP+OAibuzJ1aQ8wHSSwQI1I4ZVq4=;
+ b=OyVKBmLdTopnAoWvfGohPHth0zQCAgN2wP9uR7Y2Hv67MlLnKL93plJK0MwLuQ+Gfx507H+xn
+ 0nqG0Q2WO8JCJMiZAtuMG/rEI1j7X+h9AgnM+646RKccAFgRu+O8u26
+X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
+ pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
+X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
+ auth_id=1796
+X-Original-From: Veltos-Core <veltoscore@proton.me>
+Reply-To: veltoscore@proton.me
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] Input: ps2-gpio: unreset RX kfifo leaks stale bytes and wedges
-  on overflow
-- [Medium] Input: ps2-gpio: workqueue delivery breaks in_task() in
-  ps2_gpio_write()
-- [Medium] input: ps2_gpio_rx_queue() uses 16-entry FIFO on
-  normal-priority workqueue
---
+This series adds support for the Kingston HyperX Cloud Stinger Core
+Wireless + 7.1 headset (0951:170b) to hid-hyperx.
 
-commit b83159f6dea3f871bd66454abaa16d3876cc035b
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+Patch 1/3 prepares hid-hyperx for multiple device types by factoring out
+the shared KEY_MICMUTE emission helper and adding device-type dispatch
+with no functional change for the existing QuadCast 2 microphone.
 
-Input: ps2-gpio - Defer serio interrupt delivery
+Patch 2/3 adds basic support for 0951:170b: vendor flip-to-mute reports
+(Report ID 0x65, bit 2) mapped to KEY_MICMUTE, asynchronous wireless
+link reports (Report ID 0x64) wired to usb_set_wireless_status(), and
+filtering for firmware power-off mute and power-on Consumer Control
+glitches.
 
-This commit buffers completed RX byte/flag pairs from the hardirq handler
-into a kfifo protected by a raw spinlock and defers serio_interrupt()
-delivery to a workqueue item.
+Patch 3/3 adds POWER_SUPPLY_TYPE_BATTERY reporting via Report ID 0xff
+feature polling while the headset is connected, along with CONFIG_PM
+suspend/resume support.
 
-> diff --git a/drivers/input/serio/ps2-gpio.c b/drivers/input/serio/ps2-gpi=
-o.c
-> index eae491dda5b0f..a8225615d5bad 100644
-> --- a/drivers/input/serio/ps2-gpio.c
-> +++ b/drivers/input/serio/ps2-gpio.c
+Tested on live 0951:170b hardware (Linux 7.3, x86_64): verified sysfs
+power_supply reporting (capacity, voltage_now, online/offline
+transitions), UPower integration, and PipeWire KEY_MICMUTE toggling.
 
-[ ... ]
+Signed-off-by: Veltos-Core <veltoscore@proton.me>
+---
+Veltos-Core (3):
+      HID: hyperx: prepare driver for additional HyperX audio devices
+      HID: hyperx: add HyperX Cloud Stinger Core Wireless + 7.1 mute and link status
+      HID: hyperx: add battery reporting for Cloud Stinger Core Wireless + 7.1
 
-> @@ -110,6 +122,7 @@ static void ps2_gpio_close(struct serio *serio)
-> =20
->  	flush_delayed_work(&drvdata->tx.work);
->  	disable_irq(drvdata->irq);
-> +	cancel_work_sync(&drvdata->rx.work);
->  }
+ drivers/hid/Kconfig      |  12 +-
+ drivers/hid/hid-hyperx.c | 666 ++++++++++++++++++++++++++++++++++++++++++++---
+ drivers/hid/hid-ids.h    |   3 +
+ 3 files changed, 642 insertions(+), 39 deletions(-)
+---
+base-commit: 563171caffa85d56de59fdf2141d41c1087df0a9
+change-id: 20261212-hid-hyperx-stinger-1341b91e9c4a
 
-[Severity: High]
-Can cancelling drvdata->rx.work without resetting drvdata->rx.events leave
-stale bytes in the FIFO or permanently wedge RX after reopen?
+Best regards,
+--  
+Veltos-Core <veltoscore@proton.me>
 
-If a pending rx.work is cancelled during ps2_gpio_close(), any unread events
-stay in drvdata->rx.events across ps2_gpio_open() and are delivered ahead of
-fresh bytes to the next serio driver session, corrupting PS/2 probe or
-command responses.
 
-If all 16 slots are full when rx.work is cancelled, every byte arriving aft=
-er
-ps2_gpio_open() fails kfifo_put() in ps2_gpio_rx_queue() and returns before
-schedule_work(&drvdata->rx.work).  Nothing else drains the FIFO or schedules
-rx.work, so RX delivery stays wedged until the device is reprobed.
-
-Note also that the commit message says ps2_gpio_close() waits for queued
-delivery, whereas cancel_work_sync() cancels unstarted queued work.  Calling
-kfifo_reset(&drvdata->rx.events) after cancel_work_sync() (or before
-enable_irq() in ps2_gpio_open()) and scheduling rx.work on overflow would
-avoid both issues.
-
-[ ... ]
-
-> @@ -159,6 +172,49 @@ static void ps2_gpio_tx_work_fn(struct work_struct *=
-work)
->  	gpiod_direction_input(drvdata->gpio_clk);
->  }
-> =20
-> +static void ps2_gpio_rx_work_fn(struct work_struct *work)
-> +{
-> +	struct ps2_gpio_data *drvdata =3D container_of(work,
-> +						     struct ps2_gpio_data,
-> +						     rx.work);
-> +	struct ps2_gpio_rx_event event;
-> +	unsigned long irqflags;
-> +	bool have_event;
-> +
-> +	do {
-> +		raw_spin_lock_irqsave(&drvdata->rx.lock, irqflags);
-> +		have_event =3D kfifo_get(&drvdata->rx.events, &event);
-> +		raw_spin_unlock_irqrestore(&drvdata->rx.lock, irqflags);
-> +
-> +		if (!have_event)
-> +			break;
-> +
-> +		serio_interrupt(drvdata->serio, event.byte, event.flags);
-> +	} while (have_event);
-> +}
-
-[Severity: Medium]
-Does calling serio_interrupt() from a kworker break the in_task() check in
-ps2_gpio_write()?
-
-serio_interrupt() holds serio->lock via spin_lock_irqsave() while calling
-serio->drv->interrupt(), but in a workqueue thread in_task() remains true.
-When a bound driver calls serio_write() from its interrupt callback (for
-example, atkbd_handle_frame_error() sending ATKBD_CMD_RESEND),
-ps2_gpio_write() now enters its sleeping branch:
-
-drivers/input/serio/ps2-gpio.c:ps2_gpio_write() {
-	...
-	if (in_task()) {
-		guard(mutex)(&drvdata->tx.mutex);
-
-		__ps2_gpio_write(serio, val);
-		if (!wait_for_completion_timeout(&drvdata->tx.complete,
-						 msecs_to_jiffies(10000)))
-			ret =3D SERIO_TIMEOUT;
-	} else {
-	...
-}
-
-On non-PREEMPT_RT kernels this sleeps in atomic context with local IRQs
-disabled (and can deadlock if the GPIO IRQ is routed to the same CPU); on
-PREEMPT_RT it acquires a sleeping mutex and waits for completion while
-holding a spinlock_t.
-
-During ps2_gpio_close(), because flush_delayed_work(&drvdata->tx.work) and
-disable_irq() run before cancel_work_sync(&drvdata->rx.work), such a write
-from rx.work also stalls close for 10 seconds and re-schedules tx.work after
-it was flushed.
-
-> +
-> +static void ps2_gpio_rx_queue(struct ps2_gpio_data *drvdata,
-> +			      unsigned char byte, unsigned int flags)
-> +{
-> +	struct ps2_gpio_rx_event event =3D {
-> +		.byte =3D byte,
-> +		.flags =3D flags,
-> +	};
-> +	unsigned long irqflags;
-> +	bool queued;
-> +
-> +	raw_spin_lock_irqsave(&drvdata->rx.lock, irqflags);
-> +	queued =3D kfifo_put(&drvdata->rx.events, event);
-> +	raw_spin_unlock_irqrestore(&drvdata->rx.lock, irqflags);
-> +
-> +	if (!queued) {
-> +		dev_err(drvdata->dev, "RX: event queue overflow\n");
-> +		return;
-> +	}
-> +
-> +	schedule_work(&drvdata->rx.work);
-> +}
-
-[Severity: Medium]
-Will a 16-entry FIFO drained on system_percpu_wq overflow under RT or CPU
-load?
-
-At the 16.7 kHz maximum PS/2 clock rate, PS2_GPIO_RX_FIFO_SIZE (16 entries)
-holds only about 10.5 ms of continuous RX data (about 20 ms for a 200 Hz
-4-byte mouse).  Because schedule_work() queues onto normal-priority per-CPU
-system_percpu_wq, any SCHED_FIFO task or threaded IRQ on the IRQ CPU can
-preempt the worker long enough to drop bytes and desynchronize multi-byte
-PS/2 streams.
-
-On overflow, the un-ratelimited dev_err() also runs in the IRQF_NO_THREAD
-hardirq handler on every dropped byte without halting the PS/2 clock,
-risking violation of the 60-100 us inter-bit timing budget.
-
-Using a larger FIFO with a SCHED_FIFO threaded IRQ handler (via
-devm_request_threaded_irq() with IRQF_NO_THREAD and IRQ_WAKE_THREAD) and a
-ratelimited error message would avoid premature drops and hardirq log storm=
-s.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212110917.9984=
-4-1-shanshanzhang711@gmail.com?part=3D1

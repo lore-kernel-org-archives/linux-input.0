@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797040004;
-	b=Yq4WhEuHavXQ7D+jWQs1/t9u+163fY3xY/BnAPSfl+CnLyVshWW+YR8de8bfGA/sKbKz
-	 13IXzHdByEHAMO6IFoBr2okqkH0nwLaNqpVtq8WAH34nvOBu74LUbOnjx7XeuMovQF0gO
-	 I9BNPtgCcPtvT4AQ9PNN1C/EQkYv2PGmua+SErgRi3HIqjkq4ktqeNdZ6tUsSKSzoRdcq
-	 girOtHcDUqmgyTrB0Ct07Ix9WT5yIbYhBSM+wK9laMvuQLyI/STMk3jPbV6HT7OBcT1OU
-	 m1nnUCxHrwJH3SDohJxNC9zhjGsN1B/xcWZoS1uQUWpDYQAqEoupprLi/kJgkHVCOWA==
+	t=1797040163;
+	b=YRXQ8eyw7vrc5I7H96SJiNNRr4+7mSq9WAXpn2OaRderklI+8qrZnKfmwTcvt3lkHJwI
+	 B8qK4V4HliJRuehYwErmiJWMJBymUO+BLQxAeXfrKF1RP4ztF+NSYawgnhyu+lfFk6bhL
+	 awSqyxara1M87tifG7tii90qcDv7ep5z0X6wp14Dl7d2w7sJe7ceeLI3CwDgR9vNHWeoY
+	 /sGOtA8QcWvfvQUEIp58a1nvb1E8Uz4oi8sGJBkj+osPKsmdUIpPMBD9yBR4at3pMBGlQ
+	 E6ZTkKpTogzsSb41tQpoaG3SRXg/HZONF8/Kr6M+gsk1MhjJHby5gahde38X/o/sdUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797040004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797040163;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BjXywqQt94DEBY5EsOdpO0omc78tYcNG2Hn7pt8M9U0=;
-	b=U9imwYBcfdqXauAKo0yA3UwE/0yg81Pen12wN2bgZg0hy6gWU0KNKL7ytN95sQOaaeUl
-	 sg+WoIMYaKB+YG+QS8e/Dhbp9N9W0HSgZ4C6CtfryyIzcwoemNUQKwgbwuu7UMMkgUoQJ
-	 oXolVTKZx14xF1oCsKesUDaNCEZ8IzoC6xaTVFdGbXjYNH09B03zufC4lbMxBwtQT7qTJ
-	 XoJCisRvYs4nXUm8Zr8SfMaeP8T/MWrLcEBe2vIrGhlnCS+jktJtJ09nHj7vUT247O+0Z
-	 oAexlmvliHiL3IbFW7ZZ8mwOsmr8J+K1Y8J3m8yDx28a6kw3XPFBclC4rV02xpQ5Vug==
+	bh=hHFeQ0dUkQnOc3v8W6u9r8LWK6swRmKFwbe8m5THnbo=;
+	b=VkWpIz25gCVKZ1MyZEMFXFmxtJHS13A/lI7mC39/LjkUEscMwXdnTRF8msbRt5s+PyQw
+	 ht+e8R4/JBRfnWCWy3dj/hh5n/5jQk1PX2vFAcbHFlBZ+/Vt0JDrG+zwLeXrEucevk3Yd
+	 STJ84sUgRlfVygkvYOIaOqyVnLDTRMFGN/yUNbCqm2LS1o03rE5Wl+8e7wGi7eiEd1i+G
+	 1Pa7BM+T6w0HoiMwoRI7ZGd/XcVxS5GoBgc9mxaItrpwm3VYrJeEW6vamjLBCDooZ0w55
+	 0G7xvWCsVh2/7X+72JfvtfRJdqsEJpe5jB6J0xNWP8uToMWiYj0V4g9Wb8VVxsFoQrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhAVLnQq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRTsecKc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC130606A31D;
-	Sat, 12 Dec 2026 01:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABE8606A31A;
+	Sat, 12 Dec 2026 01:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhAVLnQq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B41211F01562;
-	Sat, 12 Dec 2026 01:46:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRTsecKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7D01F00936;
+	Sat, 12 Dec 2026 01:49:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797040004;
-	bh=BjXywqQt94DEBY5EsOdpO0omc78tYcNG2Hn7pt8M9U0=;
+	s=k20260515; t=1797040162;
+	bh=hHFeQ0dUkQnOc3v8W6u9r8LWK6swRmKFwbe8m5THnbo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZhAVLnQq33H/uRKDr/gT+oYBxiG0smrqUyPQhTqguAf/wRv4vGsUkeqvq0WbqY+Oj
-	 sDcTS10iK+Hvzx3dQ6CL1qy18PbF7ml34g33Cj+WkoXc+yn38euj6S+oZvKxuwUuvy
-	 EeV1mu6XY4MnEYWczNwdFZOU1/t0HN7OFleCoimzZE50u4UrpK3T5iBOxw2CVdN4su
-	 DyF7KtZMI64vEZQFwNf07rVYxhaRKuVJ2WIip3/N1psdtFrueucFjALvzi6zuEURbx
-	 IKgKd726LlWN8e0+82TP4k0dqWcXn2VaEhfXiqQ4Me3YxZ2MQ/XZVirs6W+bnJFcIB
-	 Jhwrvi8g7Eb/A==
-Date: Sat, 12 Dec 2026 01:46:35 +0000
+	b=IRTsecKcAhTMFlr7puHVhH+QKjbYM+By/EWZ0txPWBJy6fPpiK82qqbKDkm8fOgVU
+	 P7AQIAZ3KTwr6/t9ApVTeZ05aCZ06QdAadhI3wIN7aVjzipFTb4TQAwC8C5lkW7mVb
+	 9dEUULY7O/P8/aoxAZoafCd0iKqRqKSc5GnEfZ65vaq+zVSL9drO/Bdzj5hICP/x0x
+	 jDCo7+ma7+ZwZnHoLncZ169s4GuGKz36Oh/g5BYcWn6YfNvp2wvUbdfjQjCWfvSepw
+	 OW6G4zP6gn8cNOLx+8bTwlnhqXlNVtQBbVGoGw98Z+nShJLK0bTIirQiD9/AwKUJNW
+	 IVkdZjsYe0yRA==
+Date: Sat, 12 Dec 2026 01:49:19 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Lee Jones <lee@kernel.org>, Jiri Kosina <jikos@kernel.org>, Srinivas
- Pandruvada <srinivas.pandruvada@linux.intel.com>, David Lechner
- <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Sanjay Chitroda
- <sanjayembeddedse@gmail.com>, Archana Patni <archana.patni@intel.com>,
+To: Lee Jones <lee@kernel.org>
+Cc: Jiri Kosina <jikos@kernel.org>, Srinivas Pandruvada
+ <srinivas.pandruvada@linux.intel.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Sanjay Chitroda <sanjayembeddedse@gmail.com>,
  linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 12/12] iio: pressure: hid-sensor-press: Validate raw_len
+Subject: Re: [PATCH 11/12] iio: gyro: hid-sensor-gyro-3d: Validate raw_len
  before reading samples
-Message-ID: <20261212014635.38d77341@jic23-hlaptop>
-In-Reply-To: <20261211165423.563747b9f8ccea91@analog.com>
+Message-ID: <20261212014919.5ebeb6d0@jic23-hlaptop>
+In-Reply-To: <20261211153035.4095032-12-lee@kernel.org>
 References: <20261211153035.4095032-1-lee@kernel.org>
-	<20261211153035.4095032-13-lee@kernel.org>
-	<20261211165423.563747b9f8ccea91@analog.com>
+	<20261211153035.4095032-12-lee@kernel.org>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -66,89 +65,86 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 16:54:23 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+On Fri, 11 Dec 2026 15:29:25 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-> On Fri, 11 Dec 2026 15:29:26 +0000, Lee Jones wrote:
-> > press_capture_sample() unconditionally dereferences raw_data as u32 or
-> > s64 without checking raw_len, causing out-of-bounds reads on short HID
-> > reports.
-> >
-> > Handle 1-, 2-, and >=3D 4-byte pressure fields (returning -EINVAL on
-> > unsupported lengths), and require raw_len >=3D sizeof(s64) for timestam=
-ps.
-> >
-> > Fixes: f64a799b8a49 ("iio: hid-sensors: Added Pressure Sensor driver")
-> > Closes: https://sashiko.dev/#/bug/linux-47e5af2a-d772-46e3-a9ec-eef6a3b=
-60420
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++++++++++--
-> >  1 file changed, 18 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/iio/pressure/hid-sensor-press.c b/drivers/iio/pres=
-sure/hid-sensor-press.c
-> > index 8b41e1461993..e15dfda34cfa 100644
-> > --- a/drivers/iio/pressure/hid-sensor-press.c
-> > +++ b/drivers/iio/pressure/hid-sensor-press.c
-> > @@ -8,6 +8,7 @@
-> >  #include <linux/platform_device.h>
-> >  #include <linux/module.h>
-> >  #include <linux/slab.h>
-> > +#include <linux/unaligned.h>
-> >  #include <linux/hid-sensor-hub.h>
-> >  #include <linux/iio/iio.h>
-> >  #include <linux/iio/buffer.h>
-> > @@ -181,12 +182,27 @@ static int press_capture_sample(struct hid_sensor=
-_hub_device *hsdev,
-> > =20
-> >  	switch (usage_id) {
-> >  	case HID_USAGE_SENSOR_ATMOSPHERIC_PRESSURE:
-> > -		press_state->scan.press_data =3D *(u32 *)raw_data;
-> > +		switch (raw_len) {
-> > +		case 1:
-> > +			press_state->scan.press_data =3D *(u8 *)raw_data;
-> > +			break;
-> > +		case 2:
-> > +			press_state->scan.press_data =3D get_unaligned_le16(raw_data);
-> > +			break;
-> > +		default:
-> > +			if (raw_len < sizeof(u32)) =20
->=20
-> Can it actually be bigger than u32? WOndering if (raw_len !=3D  sizeof(u3=
-2)) is more correct.
-
-or just follow the approach used for the others.
-
+> gyro_3d_capture_sample() unconditionally dereferences raw_data as u32
+> or s64 without checking raw_len, causing out-of-bounds reads on short
+> HID reports.
+> 
+> Handle 1-, 2-, and >= 4-byte angular velocity fields (returning -EINVAL
+> on unsupported lengths), and require raw_len >= sizeof(s64) for timestamps.
+> 
+> Fixes: c5bdbef704ba ("iio: hid-sensors: Added Gyroscope 3D")
+> Closes: https://sashiko.dev/#/bug/linux-ef1197d9-893b-4f37-b000-9abb089ea4fd
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/iio/gyro/hid-sensor-gyro-3d.c | 29 ++++++++++++++++++++++-----
+>  1 file changed, 24 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/iio/gyro/hid-sensor-gyro-3d.c b/drivers/iio/gyro/hid-sensor-gyro-3d.c
+> index 6c1437578221..b6a77150a020 100644
+> --- a/drivers/iio/gyro/hid-sensor-gyro-3d.c
+> +++ b/drivers/iio/gyro/hid-sensor-gyro-3d.c
+> @@ -8,6 +8,7 @@
+>  #include <linux/platform_device.h>
+>  #include <linux/module.h>
+>  #include <linux/slab.h>
+> +#include <linux/unaligned.h>
+>  #include <linux/hid-sensor-hub.h>
+>  #include <linux/iio/iio.h>
+>  #include <linux/iio/buffer.h>
+> @@ -206,18 +207,36 @@ static int gyro_3d_capture_sample(struct hid_sensor_hub_device *hsdev,
+>  	switch (usage_id) {
+>  	case HID_USAGE_SENSOR_ANGL_VELOCITY_X_AXIS:
+>  	case HID_USAGE_SENSOR_ANGL_VELOCITY_Y_AXIS:
+> -	case HID_USAGE_SENSOR_ANGL_VELOCITY_Z_AXIS:
+> +	case HID_USAGE_SENSOR_ANGL_VELOCITY_Z_AXIS: {
+> +		u32 sample_data;
+> +
+> +		switch (raw_len) {
+> +		case 1:
+> +			sample_data = *(u8 *)raw_data;
+> +			break;
+> +		case 2:
+> +			sample_data = get_unaligned_le16(raw_data);
+> +			break;
+> +		default:
+Similar to patch 12 comment. 
 		case 4:
-			pre...
-			break;
 
 		default:
 			return -EIVNAL;
+seems more consistent to me.
 
->=20
-> > +				return -EINVAL;
-> > +			press_state->scan.press_data =3D get_unaligned_le32(raw_data);
-> > +			break;
-> > +		}
-> >  		ret =3D 0;
-> >  		break;
-> >  	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
-> > +		if (raw_len < sizeof(s64))
-> > +			return -EINVAL;
-> >  		press_state->timestamp =3D hid_sensor_convert_timestamp(
-> > -			&press_state->common_attributes, *(s64 *)raw_data);
-> > +			&press_state->common_attributes,
-> > +			get_unaligned_le64(raw_data));
-> >  		break;
-> >  	default:
-> >  		break;
-> > --=20
-> > 2.56.1.987.g2ec0ab4260-goog =20
->=20
+> +			if (raw_len < sizeof(u32))
+> +				return -EINVAL;
+> +			sample_data = get_unaligned_le32(raw_data);
+> +			break;
+> +		}
+>  		offset = usage_id - HID_USAGE_SENSOR_ANGL_VELOCITY_X_AXIS;
+>  		gyro_state->scan.gyro_val[CHANNEL_SCAN_INDEX_X + offset] =
+> -				*(u32 *)raw_data;
+> +			sample_data;
+>  		ret = 0;
+> -	break;
+> +		break;
+> +	}
+>  	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
+> +		if (raw_len < sizeof(s64))
+> +			return -EINVAL;
+>  		gyro_state->timestamp =
+>  			hid_sensor_convert_timestamp(&gyro_state->common_attributes,
+> -						     *(s64 *)raw_data);
+> +						     get_unaligned_le64(raw_data));
+>  		ret = 0;
+> -	break;
+> +		break;
+>  	default:
+>  		break;
+>  	}
 

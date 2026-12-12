@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797113894;
-	b=OdOrNMR7E54Z3M0pfbRM5JNLEuyRlGpLtVgGT3eQ4DMFkqAuZ97365Tc2aySAav2C4re
-	 7NfcDY+VDA4ZFPxXmfkZ3iCeHGS5MvbhTQ+By8hgn8aNgCESevuGLKTXdun1zIthopKgL
-	 buf949nA5X3N7InZdseUwBSSEtySuzeiarD/a+PBNTfguNl3cMYPA/S8BR28FGPw6aR04
-	 h2rirB8LY7uxgOL39qCQBmC80hu1dMUHMx+H3S4uyBPo2OnxvR+KccrrWRAiI4hV7eqZf
-	 p5JDMdM5zPv8hWtymTbYGHudnqmayFJyoNXKXaRXpPZUV97MeofhBmJEIUktGnDhz9w==
+	t=1797114013;
+	b=5pzP9DgS8yYFTJGfABR0kQ+vCQCc5lq/CfKsh2n1kuj2mb0+aXSX3y07eOyhlOy/fgZT
+	 mqTAasX7gGziAFyUXR5SEmxAIFkqAaiAmU8YzCv2zsssIxz02ll5v30dsnszOozgPIZzt
+	 Z5wdO8jcryxpeZun2Rj1NtS5m075xGjlCwGDvM2ZFq5MUuhy63uMAf5+vMvsdOKpz46Ku
+	 +U6uDDNaOXDc/yCDXyOdk2gXmjndYbYmF5/IQmRc6ecgOeeCAFNPfPv7uXRaRpCwk+MSs
+	 uR5QsFCWRwr9dOBxjoVAq4BvEA9lXkDhC5qxtBjxC9y/puKiF+rk03ZX0VX9Q55Eocw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797113894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797114013;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KXDoAD13M8b36IO/aHkHfc8hxqStLC8raYEI1jyYwyc=;
-	b=IDelu+joKaQ2BWEFuS0kvU1lWwzcTtSH4OvTCyeVTHDVsF/6Mt01Xrgh6zXlQgMgdMOd
-	 BXfZ9+kt8Ub4tjxj1Bld6tj00vEvtpY+NDodDwlaPEQaAQVcC0iecDMRTivHRQoNMhq/v
-	 hPo9Kb8uuiDSONgXvr1PW14N1mBzGDH4yQWwV+dwGFaIRDiOJuFbMfNt/B7/G0w5WK/We
-	 FpOZ7+bYHOfsxJ24JbYVtHeT4a7IMe1f4Su0i4iaZMc3U87OReNkQ86TAaYR4r0z1jg42
-	 XBGns6LM8mSaHILr4ENRD5anla7z+5V8YgS0U1voNpW3eSDWk3SDImp4zOBRzuP3dtw==
+	bh=V4CoXj+VQ5vUrByAPJK05S679U2SdtDj2t2HueX9ma8=;
+	b=aHdOBCD+5GL2K8agjHIpG93qesUzy7nXYjwOuMSk3EEDV2R4oK/p2953WrQlSyL74vfQ
+	 0FRPGYHLmBDcq0XM6IkKTZ5u1PR1BivQyGHtSIOD27O4W0kbQA4lPtbARS/OOWJv4iXz2
+	 pzszno0v6rJgmHteS4vE5UgYKFZT83X+yUPtAKtHqb+7QygKmHAw5mBfeLF7cuhewdAdH
+	 w5xaXOgvqGk/rtDWz1SgC2k3/kEBD5ku53f6rXnKKun5OxY+eZMair8EcFqU597stst59
+	 s13+wFLykfZ+SBy91h3xP0jtcAASwPDV7W8Dw4JPqdcxisvpCbXCnUDYqirA5q+70tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hxx6VHAf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsP7HaDa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4E2606A31A;
-	Sat, 12 Dec 2026 22:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8511606A31A;
+	Sat, 12 Dec 2026 22:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hxx6VHAf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7569A1F00936;
-	Sat, 12 Dec 2026 22:18:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsP7HaDa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708341F00936;
+	Sat, 12 Dec 2026 22:20:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797113894;
-	bh=KXDoAD13M8b36IO/aHkHfc8hxqStLC8raYEI1jyYwyc=;
+	s=k20260515; t=1797114013;
+	bh=V4CoXj+VQ5vUrByAPJK05S679U2SdtDj2t2HueX9ma8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hxx6VHAfhSIbT0y1LHcKWV6HQw2OvPsd+ZI9dMcVloUit0Z3iQC35Hnm4vyq5yDGf
-	 mQuTBlbULrsnGHsBshswKuI3jGQokVFILG8OMVqRBFKp5Q0nh4h7adEcTTUiTIXLD2
-	 1Ei8ulCNDpc2MGRVtTg5Q+kgWt4IrEgL7dQx9Kgl8kHMJeWeM2dDfqfur3JrDF2Gkj
-	 OC00aqqiaSU0U9PJ1IS7eKQJZbxIBbxpnXpKKCzM6+STdxIZIEr73g28XqN2jX8jnk
-	 FvOBBoqjznmZQ2a767qB5+7zFZ7AoHx5IH1CvmJRgL2qYDpwX/YQ8OC+JnYdG1l4v3
-	 bMRkV/T/NT+aA==
-Message-ID: <sashiko-outbox-266077@kernel.org>
+	b=hsP7HaDa3LzTs6aStPEqAu8815xSAOho4wZqob/4Cd+HjTdSobNiHwgdKNGXP2yZJ
+	 X9Vsdd8SVsBirV3BdpDjdPe+/+Av/acto8n/dQ2ev7G4yEMtlhPB4J1GEpIHvtdipv
+	 ecj6xxDCm0UyqHXMpGioBVuSYRs80mxWCVu6lom9kWjziCAG/w/vmgvNLLjrry/gP3
+	 tkKlnlPKbaiWDC6NqZ1aEF12NdCOJqeO+GmW4tTGkkIIYjXvf9l92BXc3MfWMUrIEO
+	 tBJ666MKdLZ3RHZjRIs/tS9I+pZS42YGfk4loFT79hXWXkra61z1HFYE/viuhCdaN0
+	 XjbtquW8+q8Cg==
+Message-ID: <sashiko-outbox-266080@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 08/16] HID: ft260: uart: add modem pins control via
- ioctl
+Subject: Re: [PATCH v5 12/16] HID: ft260: i2c: abort in-flight transfers
+ with STOP before reset
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michael Zaidman" <michael.zaidman@gmail.com>
 Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212220222.26874-9-michael.zaidman@gmail.com>
+In-Reply-To: <20261212220222.26874-13-michael.zaidman@gmail.com>
 References: <20261212220222.26874-1-michael.zaidman@gmail.com>
- <20261212220222.26874-9-michael.zaidman@gmail.com>
+ <20261212220222.26874-13-michael.zaidman@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,176 +61,112 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 22:18:14 +0000
+Date: Sat, 12 Dec 2026 22:20:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] HID: ft260: moving sysfs attrs to UART breaks I2C ABI, routing,
-  and locking
-- [Medium] HID: ft260: ft260_uart_tiocmset() bypasses gpiolib ownership
-  and direction
-- [Low] HID: ft260: commit message claim on ft260_get_interface_type()
-  errno is wrong
-- [Low] HID: ft260: ft260_gpio_output_cfg() duplicates
-  ft260_gpio_direction_set()
+- [Medium] HID: ft260: ft260_i2c_abort() resets on EP0 before Interrupt
+  OUT STOP completes
+- [Low] HID: ft260: missing Fixes trailers for reset-without-STOP bug
+  fix
 --
 
-commit d5e63c0aba714a9c83b260e6050e3cf142a4936a
+commit 946233de4902c2cc9ec4ad8d804cfefa5ec1bfb9
 Author: Michael Zaidman <michael.zaidman@gmail.com>
 
-HID: ft260: uart: add modem pins control via ioctl
-
-This commit adds TIOCMGET and TIOCMSET support to the FT260 UART driver so
-userspace can read and drive the modem control lines when their pins are in
-GPIO mode.  It also moves gpiochip and sysfs attribute setup to the UART
-interface whenever the chip mode includes UART.
-
-> Keep the errno from ft260_get_interface_type(), so that a failed
-> status read does not let probe succeed after the teardown.
+> HID: ft260: i2c: abort in-flight transfers with STOP before reset
+>
+> A transfer that ends without STOP leaves the FT260 I2C controller
+> with BUS_BUSY set. I2C reset (AN_394 section 4.4.15) restarts the
+> master but, with the driver still bound, status stays 0x60
+> (CTRL_IDLE | BUS_BUSY) even when SCL and SDA are pulled up. The
+> next START then fails with 0x72 (arbitration lost + error) and
+> further resets do not recover; only a USB replug did.
+>
+> Add ft260_i2c_abort(): a STOP-only write (flag 0x04, zero payload)
+> then FT260_SET_I2C_RESET. Use it wherever the host tears down an
+> open transaction:
+>
+>   - read wait timeout
+>   - read status check failure after the HID report arrived
+>   - write status poll failure after the report was sent
+>   - SMBus block read with an invalid count (count phase has no STOP)
+>
+> Leave ft260_i2c_reset() alone for HID output failure (the request
+> may never have reached the controller), sysfs i2c_reset, and probe.
+>
+> Tested on a UMFT260EV1A with a 24LC512 at 0x51. Five 1 ms read
+> timeouts each followed by STOP+reset left bus_status 0x20; raising
+> the timeout to 25 ms on the same loaded module then read 16 bytes
+> successfully.
+>
+> This matters more with the 25/75 ms completion timeout from
+> "HID: ft260: i2c: reduce driver module loading time", which makes
+> read timeouts more likely than mainline's 5000 ms wait.
+>
+> Signed-off-by: Michael Zaidman <michael.zaidman@gmail.com>
 
 [Severity: Low]
-Is this paragraph still accurate?  In the parent commit, ft260_probe()
-already checked ret <=3D FT260_IFACE_NONE and jumped to err_hid_close, so t=
-his
-patch only moves the dev->iface_type =3D ret assignment without changing er=
-rno
-handling.
+This fixes a bug where resetting without STOP leaves BUS_BUSY stuck on
+open transfer teardown.  Should this include:
+
+  Fixes: 6a82582d9fa4 ("HID: ft260: add usb hid to i2c host bridge driver")
+  Fixes: 2d68d67151eb ("HID: ft260: fix SMBus block read protocol handling")
 
 > diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-> index 412efa4ca84b9..36b921b8deca2 100644
+> index 8a623efee649e..597ab6fe21a57 100644
 > --- a/drivers/hid/hid-ft260.c
 > +++ b/drivers/hid/hid-ft260.c
-
-[ ... ]
-
-> @@ -1073,8 +1085,27 @@ static void ft260_gpio_en_update(struct hid_device=
- *hdev, u8 req, u8 value)
-
-[ ... ]
-
-> +static void ft260_gpio_output_cfg(struct ft260_gpio_state *gpio,
-> +				  u32 offset, int value)
-> +{
-> +	if (offset < FT260_GPIO_0_5_COUNT) {
-> +		gpio->dirs |=3D BIT(offset);
-> +		if (value)
-> +			gpio->vals |=3D BIT(offset);
-> +		else
-> +			gpio->vals &=3D ~BIT(offset);
-> +	} else {
-> +		offset =3D offset - FT260_GPIO_0_5_COUNT;
-> +		gpio->ex_dirs |=3D BIT(offset);
-> +		if (value)
-> +			gpio->ex_vals |=3D BIT(offset);
-> +		else
-> +			gpio->ex_vals &=3D ~BIT(offset);
-> +	}
+> @@ -593,6 +593,33 @@ static int ft260_i2c_reset(struct hid_device *hdev)
+>  	return ret;
 >  }
-
-[Severity: Low]
-Could ft260_gpio_direction_set() reuse ft260_gpio_output_cfg() for its
-FT260_GPIO_DIR_OUTPUT branch instead of duplicating the same dirs/vals and
-ex_dirs/ex_vals bit logic?
-
-[ ... ]
-
-> +static int ft260_uart_tiocmset(struct tty_struct *tty,
-> +			       unsigned int set, unsigned int clear)
+> =20
+> +static int ft260_hid_output_report(struct hid_device *hdev, u8 *data,
+> +				   size_t len);
+> +
+> +/*
+> + * STOP with no START and no payload. Used by ft260_i2c_abort() when
+> + * tearing down an in-flight transfer: I2C reset alone can leave
+> + * BUS_BUSY set even when SCL/SDA are idle, and the next START then
+> + * fails with arbitration lost.
+> + */
+> +static int ft260_i2c_stop(struct hid_device *hdev, u8 addr)
 > +{
-
-[ ... ]
-
-> +	if (set & TIOCM_RTS)
-> +		ft260_gpio_output_cfg(&rep.gpio, FT260_GPIO_UART_RTS, 0);
-> +	if (set & TIOCM_DTR)
-> +		ft260_gpio_output_cfg(&rep.gpio, FT260_GPIO_UART_DTR, 0);
-> +	if (clear & TIOCM_RTS)
-> +		ft260_gpio_output_cfg(&rep.gpio, FT260_GPIO_UART_RTS, 1);
-> +	if (clear & TIOCM_DTR)
-> +		ft260_gpio_output_cfg(&rep.gpio, FT260_GPIO_UART_DTR, 1);
+> +	u8 buf[4] =3D {
+> +		FT260_I2C_REPORT_MIN,
+> +		addr,
+> +		FT260_FLAG_STOP,
+> +		0,
+> +	};
 > +
-> +	ft260_dbg("dirs %#02x vals %#02x ex_dirs %#02x ex_vals %#02x\n",
-> +		  rep.gpio.dirs, rep.gpio.vals,
-> +		  rep.gpio.ex_dirs, rep.gpio.ex_vals);
+> +	return ft260_hid_output_report(hdev, buf, sizeof(buf));
+> +}
 > +
-> +	ret =3D ft260_hid_feature_report_set(hdev, (u8 *)&rep, sizeof(rep));
+> +static int ft260_i2c_abort(struct hid_device *hdev, u8 addr)
+> +{
+> +	ft260_i2c_stop(hdev, addr);
+> +	return ft260_i2c_reset(hdev);
+> +}
 
 [Severity: Medium]
-Can ft260_uart_tiocmset() hijack GPIOB (RTS) and GPIOF (DTR) from an active
-gpiolib consumer?
+Can ft260_i2c_reset() execute before the STOP from ft260_i2c_stop()
+finishes on the I2C bus?
 
-ft260_gpio_init() exposes all 14 pins through dev->gc without reserving
-offsets 7 and 11, and ft260_uart_tiocmset() writes ex_dirs and ex_vals via
-raw FT260_GPIO reports without consulting gpiolib.  If a GPIO consumer owns
-one of those lines as an input, a TIOCMSET ioctl silently switches the pin
-to output (risking electrical contention) and leaves gpiolib's cached
-GPIOD_FLAG_IS_OUT flag out of sync with the hardware.
+ft260_i2c_stop() sends the 4-byte report on the USB Interrupt OUT pipe
+(ft260_hid_output_report() -> usbhid_output_report()), which returns as
+soon as the packet is ACKed rather than when STOP finishes on SCL/SDA.
+ft260_i2c_reset() then sends FT260_SET_I2C_RESET on Control EP0.
 
-Acquiring the modem lines through gpiolib (for example with
-gpiochip_request_own_desc()) would prevent conflicting ownership.
+On a read timeout while the controller is still clocking bytes or waiting
+on clock stretching, the EP0 reset can beat STOP and leave BUS_BUSY set,
+wedging subsequent transfers until USB replug.  Ignoring the return value
+of ft260_i2c_stop() also proceeds to a bare reset if the report fails.
 
-[ ... ]
-
-> @@ -2139,14 +2284,16 @@ static int ft260_i2c_probe(struct ft260_device *d=
-ev,
->  		return ret;
->  	}
-> =20
-> -	ret =3D ft260_gpio_init(dev, cfg);
-> -	if (ret)
-> -		goto err_i2c_free;
-> +	if (cfg->chip_mode =3D=3D FT260_MODE_I2C) {
-> +		ret =3D ft260_gpio_init(dev, cfg);
-> +		if (ret)
-> +			goto err_i2c_free;
-> =20
-> -	ret =3D sysfs_create_group(&hdev->dev.kobj, &ft260_attr_group);
-> -	if (ret < 0) {
-> -		hid_err(hdev, "failed to create sysfs attrs\n");
-> -		goto err_gpio_remove;
-> +		ret =3D sysfs_create_group(&hdev->dev.kobj, &ft260_attr_group);
-> +		if (ret < 0) {
-> +			hid_err(hdev, "failed to create sysfs attrs\n");
-> +			goto err_gpio_remove;
-> +		}
->  	}
-> =20
->  	return 0;
-> @@ -2196,7 +2343,8 @@ static int ft260_uart_probe(struct ft260_device *de=
-v,
-> =20
->  	cfg->uart_mode =3D FT260_UART_CFG_FLOW_CTRL_NONE;
-> =20
-> -	if (dev->iface_id =3D=3D 0) {
-> +	if (dev->chip_mode & FT260_MODE_UART ||
-> +	    dev->chip_mode =3D=3D FT260_MODE_ALL) {
->  		ret =3D ft260_gpio_init(dev, cfg);
->  		if (ret)
->  			goto err_hid_report;
-
-[Severity: High]
-Does moving ft260_attr_group from USB interface 0 (I2C) to interface 1
-(UART) in FT260_MODE_ALL and FT260_MODE_BOTH break the existing sysfs ABI
-and I2C locking?
-
-All ten sysfs attributes have lived on interface 0 since commit 6a82582d9fa4
-("HID: ft260: add usb hid to i2c host bridge driver"), so removing them from
-interface 0 breaks existing userspace scripts and udev rules in dual-mode
-configurations.  In this patch, reading the clock attribute also sends
-FT260_I2C_STATUS (0xC0) to interface 1 via usbhid_get_raw_report() instead
-of interface 0.
-
-Because interface 0 and interface 1 allocate separate struct ft260_device
-instances, FT260_ATTR_STORE now locks the UART device's dev->lock while
-ft260_i2c_xfer() and ft260_smbus_xfer() lock the I2C device's dev->lock,
-allowing concurrent sysfs writes (i2c_enable, clock_ctl, i2c_reset) to race
-with active I2C and SMBus transfers.
-
-Later commit "HID: ft260: group sysfs attrs per HID interface" moves
-hid_over_i2c_en, i2c_reset, and clock back to interface 0, but leaves the
-other seven attributes relocated to interface 1 and leaves i2c_enable and
-clock_ctl unsynchronized with the I2C device's dev->lock.
+Later in the series, commit "HID: ft260: i2c: recover a bus held by a
+slave" adds a post-reset i2c_recover_bus() fallback if BUS_BUSY stays set,
+but still omits waiting for STOP, which can trigger unnecessary GPIO
+recovery.  Polling ft260_xfer_status() before reset would order them.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212220222.2687=
-4-1-michael.zaidman@gmail.com?part=3D8
+4-1-michael.zaidman@gmail.com?part=3D12

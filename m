@@ -1,15 +1,15 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.29
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.69
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797037987;
-	b=FJazGJH7di/6qcdoVkX9kImM4AbQ58dFW8vNVpiRGuM5Q3ayefdQtV1O3GuweWuEzUEh
-	 jQdaviAIwbHfzzUsYEUbukQAdC2Jc3zBpRyE/5fRGti+7CmMFKTCvKZKrFsyd/98Mvkab
-	 BVDJRwYfiE5o7WV1WJFgc4HyOSsQ+1K/8gYw1Tt2nmazQRGiGZxQIdJ6D2hBwgELdchmv
-	 EzT2jXVN7w4FE3RmoyuRQkjvuptSGaFjM193qaLVXSwk8H/I4fgLTlcZXR4o09hzEwAYr
-	 seN8qXADQY4gWYtSTk53OljvTB1AfAciuk5B4/VD6STN6rwMg/qDmYBvN4JbMmlMScQ==
+	t=1797038330;
+	b=vl0iWB3TnoyjpA4TMkpTA9AOesuaCt8hFxCronjm4qnIMRrz0QNuzh050wc97JZNH3Bb
+	 z3F9Vk6NcBGCFMrujPYxFtgPqxqD7JIlnLW/jwc7gbf5xuIzv0MpJuwSXRq4oWdwY8Asf
+	 XrrSBYdpv8hzE0p3iIkfWB0fVzXpjEcmRRSU3OIhU/ts4q8VTRng9jTSYDMV7Ot4VYec0
+	 NOK3gtrCg7m0phGL5lcS+NgMBvyOxnpUHSAX64+EEwUv4ChD5HG2zzypIN8+OvaZGVIsw
+	 RB445vbx/SkvNJhVGkTgGADrfRTRQPI66oLAczEslPFM7OWYqzfRA3mUkD6RvnKGcpg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038330;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
@@ -24,73 +24,72 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GLiy3OQYhpMVmZArm76uzNACF4VBoJiHomlvJSe+uNs=;
-	b=3Z/ymC4TKFg5Qzu2Q+Ddg62YDvVtTm3BHdboIle8LGceZ5RuVANJcRxwNeW6hYQ0tzlW
-	 CMGpUZwTBVkMk3lEkVMzh453H1Q3tEUsfh5QBeyFAN/zNiWBt3//FEftZzWx0jks8jDF1
-	 VXFNbn+J3Cb3PW3FhuGAn5s2DAFxR5OwnBTJI+3I8vvL2KFMShB54yzX2LQoLR4whhAs3
-	 ocOKOAlbcKJK4hYqCVrsroxRCEr1zr0E+8fQlZfkz890FvdydQDaXSI0enmygPw+S00e9
-	 qbAP/z6Qq0rUVw8X+acM8Jl7l9XVGqeyQnVm5EHC5mxKyiEzisJaJZh/R5wv4K8CudA==
+	bh=Gp89PvQE/hyOuFPgyUPvnlJume76cHT8CS2NwTeLfus=;
+	b=CLCh/w2BClzLQ5kh/iE73Z4mXAahpP/lI8CqDrQl7d2l5VTZKUhiyQWgTYxZMvd+Csyg
+	 VVru/EL8J43FPRhm8dOJmFOzyQ9l0lzSVx/QnF8CdLlOSCfj+DtOS0k4f5zlpe9VcWazc
+	 4lgoCGHPNMUU4r9Nsjf+u9WJCbs+XIqng9ZlfU1hFw/SRUgBNi6Gg2y/yK4O6DNqvHv8C
+	 nXcn1fKwSCNY4sXPzF/my/fEOMxVb5M+gZxv7h5v5+Ry1KeSceEv5Mg1AZMbktumbJDtL
+	 fbP/QWLhF8UrbMg8xT1JptypWNKhwd6O0/OW0O8/z67LtNyZLtl+P6GpWbPY7NQrnfQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DhqparFg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.29
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012029.outbound.protection.outlook.com [52.101.48.29])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xk91WF+N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.69
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010069.outbound.protection.outlook.com [52.101.85.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D975606A31A
-	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 01:13:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D975606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213E4606A31A;
+	Sat, 12 Dec 2026 01:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213E4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DhqparFg
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xk91WF+N
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=grNLC/Wq63ecrQWkrn0iZww/EBiPANI9YV4SElcjBcn0Cvjw/1tkfMAgM6/PSTKTZ9W6MhKPgA42DZVEcUEfFp1ckGmWSp1OV5lAgKjD/fVE479E0/ysC03RrqtV5SdndVNWugAmsfc7fglK6W7fiz3xVvWp2HN2kTG3wrOH1nVIFfBTQcQibrrf1c70UJRFT0qMPYNdjLarCvYPM8E+4Q8W+vd7VxHV5BQiPuKprYr48MEdncVjpHi0j+9L4a9uMmaBnF71hBT+WqvFwNkPFCtR9Gs9g4i+o9bq67sO5KlPzi8MSWi536FptWA1euQ/TRVpPSD6noactPszWcedxw==
+ b=nB3w4N5BBaxly0SzTlq2OfONvCWLoBVWBOYw0gpuElSekdxbEOj1FTRzzlmMqF8I7oiCvxbaV/Syg72m1+Xhjvy6XyY+kgXYvNpY3mo4R8f1cLJTxr36rt7V9Kpu7t+bsVMCEWJyQjlgij87Zvh0DUQcijf5txESc/BizVrcIHric1xBJ9bnReQJjm/QNipbOFY6nTSrmbcOWLZUe7BPMNfVt0EThnCmpY+7+vjzMqHs/aBPYks14KqvTQ19pIG+JjAdCNB5qbDKwN1+kv9BdQoUmL9TCzyJRv9FRSL+BDP9tzF4OElh5Xw6fcN62GPHW9GRR8ZJiu7woI0gq1PV+w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GLiy3OQYhpMVmZArm76uzNACF4VBoJiHomlvJSe+uNs=;
- b=PO76/N6cR/uESAylKevbqNo0Ud3hABrdNstgPwZzOxpDcDKUAMmI/p+wIKeifx/+xxd6Bbkd8w2YbgqTKH2EUg0VcTr9OE+lPQs1coMQgS5xYxGGeT54+NrnUJwt+eZunRU19LgFjgbfy3K5hPhAyfn6e3nZdSMudgfeE+lngLvoRbemfJWHFZkkSe8zi+p0by6r1Gl29ipzJ1bupN31cT74zeD7b6vbT3wOkKXOnrbU8eE8igtpvjKGwAnU4q023d+LFldU4uTEI4T2ANpY/qbamwsq9Xpjwewy+1w5JxjuSasJPsFAizSNDQX+oGQROKiXFmgjoJFUHEAuuLgJGw==
+ bh=Gp89PvQE/hyOuFPgyUPvnlJume76cHT8CS2NwTeLfus=;
+ b=aDP+KErcgV0f3BiOnlLJPkaOOPB3fBwFDemCNsj+hYDcrKhG6nKEajq6qo4977E8paZLd6mpZTiAAf7RzfjnNTkJUzArVyGwZOsdLk9Yuw+DrvBgwIFJtYO51404ukHhsPIWs3fnVpHWP5uyUN49tglKCsfKurBeiS8O65D7tVIYlUWIS86O7JcxJ6iZR6Ue9CQu9MbdnFDdn3Nq2yg4s6l4RJieGYa4hsvkPxwKy4KTvbMDftsQUyushqN2SWnvIGgyafjQTOf2mwWlE/lTZDAsLKQm/CCEagw23wFiDAjsmA6VMWQAlxgwE12+zM3lqr49z3wMDvp6cToRYXp6QQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GLiy3OQYhpMVmZArm76uzNACF4VBoJiHomlvJSe+uNs=;
- b=DhqparFgIanv0QbFZX01k3eZ+w9J/ruIWNSZhOp+pYGtLiwmnGVgup+SMGBo95J0L9sdxsZhBVuqNtnNj4q/wveF3I/XHqnrIeeYHyKeh6FJ/nMrvOGeOUjztwXBf4xM6LcU4vMy62Fle8INJHo1kEY8rFq2fwG5jJ/6Kxkk0bc=
+ bh=Gp89PvQE/hyOuFPgyUPvnlJume76cHT8CS2NwTeLfus=;
+ b=xk91WF+NhV4PWwFBdc6KhqCRz51B+yDRP5xl6zNUhc0MGjPyE+oCDMQkFQXHaL0DJ9mhO9XF+miVi4cRBQzCf7UGHH9eFOAukopcWNa9QLvrdqroLClXPHAxGLeQX70P1U0PQk5FycxxPRozDjeP7Yfntr4PXZkHT/GIJ3KIGuY=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from CY5PR12MB6550.namprd12.prod.outlook.com (2603:10b6:930:42::6)
- by CH2PR12MB4053.namprd12.prod.outlook.com (2603:10b6:610:7c::10) with
+ by SA1PR12MB9469.namprd12.prod.outlook.com (2603:10b6:806:45a::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sat, 12 Dec
- 2026 01:12:58 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sat, 12 Dec
+ 2026 01:18:46 +0000
 Received: from CY5PR12MB6550.namprd12.prod.outlook.com
  ([fe80::b0a5:664e:bd0f:3f14]) by CY5PR12MB6550.namprd12.prod.outlook.com
  ([fe80::b0a5:664e:bd0f:3f14%6]) with mapi id 15.21.0688.015; Sat, 12 Dec 2026
- 01:12:57 +0000
-Message-ID: <9a3ef11e-d5f4-41fc-9346-10a1b9d97b97@amd.com>
-Date: Sat, 12 Dec 2026 06:42:45 +0530
+ 01:18:46 +0000
+Message-ID: <400e2b8e-fe41-496c-83f4-2fa7f2149990@amd.com>
+Date: Sat, 12 Dec 2026 06:48:40 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] HID: amd_sfh: Fix 32-bit DMA mask truncation on
- Renoir MP2
-From: Basavaraj Natikar <bnatikar@amd.com>
-To: Gururaj Naik <gururajnaik166@gmail.com>
-Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- benjamin.tissoires@redhat.com, Sandeep Singh <Sandeep.singh@amd.com>,
- linux-input@vger.kernel.org
-References: <93e7ad34-30f2-4ddb-9fa5-d9150acaf29b@amd.com>
- <20261211193323.4488-1-gururajnaik166@gmail.com>
- <02e1a911-6e96-42e7-8291-757703458a8f@amd.com>
+Subject: Re: [PATCH v2 1/2] HID: amd_sfh: Limit DMA mask to 32 bits on
+ pre-SFH1.1 MP2
+To: Gururaj Naik <gururajnaik166@gmail.com>, Jiri Kosina <jikos@kernel.org>,
+ Benjamin Tissoires <bentiss@kernel.org>,
+ Basavaraj Natikar <basavaraj.natikar@amd.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261127044717.129941-1-gururajnaik166@gmail.com>
+ <20261127044717.129941-2-gururajnaik166@gmail.com>
 Content-Language: en-US
-In-Reply-To: <02e1a911-6e96-42e7-8291-757703458a8f@amd.com>
+From: Basavaraj Natikar <bnatikar@amd.com>
+In-Reply-To: <20261127044717.129941-2-gururajnaik166@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5PR01CA0297.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:21b::10) To DS0PR12MB6559.namprd12.prod.outlook.com
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0296.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:21b::7) To DS0PR12MB6559.namprd12.prod.outlook.com
  (2603:10b6:8:d1::6)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -102,161 +101,136 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6550:EE_|CH2PR12MB4053:EE_
-X-MS-Office365-Filtering-Correlation-Id: 25062010-f664-4ffc-5ee8-08df57ed0e1f
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6550:EE_|SA1PR12MB9469:EE_
+X-MS-Office365-Filtering-Correlation-Id: 74703f45-8071-4453-bde2-08df57edde14
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|4143699003|11063799006|5023799004|261009223027099003|3023799007|13003099007|18002099003|22082099003|10067099003|261102123227099003|261028144727099003|56012099006|261026121527099003|261021121427099003|261026140227099003|261021123027099003|261022105027099003|261022115727099003|261022113327099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261028144727099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261102123227099003|4143699003|11063799006|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	5+8sQbmLpQNvPrqpfVMbVEQeg3buxgRH85fY+IRdMP9lu/QpCvlw/t2rSF+fe75wvhrx1YVGI0PT0YVBqjG6KiwBZIVabG9N6Rn/N/HmUXaFffQHzF/3Beb36Qjn3qf8eajYBmq2i5RqlR3sfxS5wydHA+0a6uez5Ux6DqIdZSmHopqKbBgbWmk+LEqqyO/M6V5EyFxTi43e+9yul2dp43w0KiXIH6Lrme0momASBEpg1pwj1k9tyNTfqk/OKUAhKykjdH4EoXvDt0OMa9nS2R/Mjm05tgChSjDqelVMPbUkrmTSQXAeC4R7WSWpgcxCE/s9XWA4YtXjOPIhmhuU9GFug10fxgOwxPIq2zN0MTqtHAL45yWKqLHEYLrTzGKwNJOS/bWT44QT/N4uDGGZn0i64mKxmRfzsnfOUPSKMFejc/1VnzdfwXH97oeiGSkBehxuac37CHhup9/GOIOzgx9QAtn89Ob0qULYbi/ZngCvnl9WTk+EJWw9UxwCsjGbcwn8dIuCBvzRwgcintpqMZ+QfF8HUM+VzkLPQ83US+WAfK0ALDHsFazEWNEpybAQQIr56wqawrXK7L6ODR6U3ey15BKn6eB3qh0tNtsut40=
+	Aub6lxYo74CfFTqotqCLsQn5jJtXXtFvb1e0ZdkY2+orAdM/GZCMTCRnAHnxG8dCF8VMxUxA8hjHmuwb88wqM+wZKYxnnY+cPnihQYV1j4aL9gAOCyeWIWZQySoB/JbAZykaKxd0aT41O8vFUJNmoxfkcsrMigh3EuQuveL8Fco40ev6mrDNfNz20E5qUujk5siHN0xGdy62I/dGzv3Oouy+kgg3ckF2TGcjkYTsIOCbaenJiNNetWIN5LNkVLpvSekwxPETmUoDX/3FTXMkKa4cBB6oNvFfiGot/NvdWH5zXm4w/8h7G39u/Jh8qRpwmLYN0tJZq4nyNJLx6CLAtMMQm1pz2a2HyheJpwVfLcOMZJXs7yrtj+5GvilBkYwTY3AyLD2SS5z0pBR62uQ/6ZbwvMelr2XKmTRJzxAbOGzLrMK4xnr4av9gh2lC1RRccTmwC2xy2NEbZZftUS6IC/wSsDeB5CfsUbyTsIhC7BL10dBYfNjZ8ozGRwsniODb5tUow4lIHIWNnOpHYIMswvxtKFqlZSSb7uyV/Vp5m5qUZUjctI0aO9VSxvXP7r+sjBstq35X1VJZxZzXdGIc1yTcYcmPf54Omgr/jGtbV6VLoz0LSn5gnaK3Sn/0VBe0Z9xN2vhqHHsXOs36dQCrqUU1I+fJ6SutTGZO58ILFz4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6550.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(5023799004)(261009223027099003)(3023799007)(13003099007)(18002099003)(22082099003)(10067099003)(261102123227099003)(261028144727099003)(56012099006)(261026121527099003)(261021121427099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022115727099003)(261022113327099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6550.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261028144727099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261102123227099003)(4143699003)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?U05jMVF3NmJVcE9ZTjEvQlEyeVRET2lrcEV3MmVueXA1NDBFTzRxYWJYTit5?=
- =?utf-8?B?TkozeFNLSFlsWWxFbEZYdlp6TlR2QVBuN2NuMkkvaFB3ajJGd3FmMDJDVEgx?=
- =?utf-8?B?VnZET0JFa29kUHJmdmdWc29vR0swUEQrNnl1MTF0cVB2UmQycHByTmtoZVUy?=
- =?utf-8?B?VEVMZFMwNDRjbGduWlEzK2hENiswM0hRR09Ld3JCOG85SVdwdlFGV1NvK0RF?=
- =?utf-8?B?bm5Kd2hLTXFlSTNlS2MwL1c2R28rcmxzMGE5NjVEa3R5VFA4dzMvcVRnb0NP?=
- =?utf-8?B?T3pTOHg4REFmbERCZ016UW1tNjVXelFlZjV0UFQ2czU5QzZCZHNlMk1ES0lW?=
- =?utf-8?B?WXBlYlQ1WUJlQkZyQWZyMy9KM2ZvME5weVBncllQK3dvUFFZY1hCNHdZYmd5?=
- =?utf-8?B?YVlHYVJjMG5GNFBBaExic2RnM05jMEpaditKcVdtaGs0QXR6NEI5WnJSTHN1?=
- =?utf-8?B?TklIMjNIVUZGb3ppR3drZ0pHWVlCZmV2Vm9rNnZMbFhRbVh6L1FHVEhaOUR2?=
- =?utf-8?B?M1ZmcEtJZXV5WTdOektnT0J3Rzlpbm1acktiTWNqQzVLYkZuK0xEdHlRQWxX?=
- =?utf-8?B?Yks2cTV6aGNXUzVZbTgxcTZlMFFqaUJiWTVYWHBqR2xDTTFNaWpNcUNZVlF1?=
- =?utf-8?B?MXlRbXhNdnZjcm1PY2U2RWlmT091QUN5SUtaTzM1bVdaM1UzN2o2VU1xNFlL?=
- =?utf-8?B?SU5mRHgxQVozaGdYZVRzRTNMSG1oaS9NSjVCV2IzYzY2cE5EalgzUWI5WHdB?=
- =?utf-8?B?SDBoZmxLWU1Zc2kzb2V0V29helhPMnZaeGRIdDlvdmU2NXl6emVwNFlhUzNp?=
- =?utf-8?B?MmtlSTF5bno3WlVqRmZ4b0IxMnJKZklsUjM0Zkl6aUd1ZWQxeWg4TC83bCti?=
- =?utf-8?B?RFZMS3ovNktmaHVncmo5TE9GZUtveGYxUFE2bWxPcTlWTTNPY2RSUlFSc0Jr?=
- =?utf-8?B?bWVLRklFbkhtS2dPRkNDazlmY1lkeHZiLzQ3cnFTcUN0VXg5anZ1RU1tYmt6?=
- =?utf-8?B?QlJJakw0eGxoSStpaFduQXdmWCtnbjljTUZMcWp0OG84MDRXNTVma1hSSlNi?=
- =?utf-8?B?eXdzMEFSOXptemdsUWlKeDViVS9oNkoxZkFQc1NTUHZZdmVCZENlblpsSktj?=
- =?utf-8?B?TlIvcDhEWjVwNTljWlVPMUZPekFWSXREcEtSSjloT2NOcEpPZFNWc3hER3hx?=
- =?utf-8?B?dlFKUldRdlJFbmh0WWQ0RlNpQjlsdExrcXJMcEJxbk5EbENZOXRjdWFJdFhM?=
- =?utf-8?B?eVFkSm5La1dORzJiNzhCNGRITGdoSWZycVNnc2IyNnpKeHkwdEpJTGhGYVkx?=
- =?utf-8?B?ZElOWTdYdUtRUCtFeDU2NFZUL2ROTjRBSS95UVhEbC9VMXFVak12SloyMWlB?=
- =?utf-8?B?R3Vwc0tqQUYzK29tSmFWNUhVQVFLVXFpbk9YZmQ3amdWSGV2d2RQNEoxeXVD?=
- =?utf-8?B?YW9pM1VhMlA2OXYrRHVIaEowRGpLVHlZQlNnMnhVSXV3SFJkKzB6aGcyRVo2?=
- =?utf-8?B?NEtEcDFvUFpMSE5QRWZZSWZuUW9ha1Z1MFNVcXpVMzNrZHYxYjdUS2pWT0Vl?=
- =?utf-8?B?SFpva0Y1OVFraHlFcDZCMGNycDgxaWpMRUhRY3NYc09XRmN3NiszOUsxampD?=
- =?utf-8?B?QW15dklMc09UeUFpR0lIcTRERGpEYW91cDN5VWlhY3grRjdHWHFTYUhuU2pR?=
- =?utf-8?B?RTJoaFpZQ3E2djZnQ0srRXExMnlMREZWdjFZRG9NclArZTg4UlkrRmdkdE8r?=
- =?utf-8?B?ejFMNFA3bm50MUJ3YnpyT1EwSVdObjRVVmVFMm9FOVNkVGprV1BOVzl6MU11?=
- =?utf-8?B?WCtqVC9xcTg0Q2padHBCZEhPeDNSSjQ0azRibTBjUFN4Z2k5UnJEYXhEVWlL?=
- =?utf-8?B?Z1dqelkrUkhzVlFXK3lIR09sMFdFcDZnR0xNRlZYc1lNTW9BLy9OMWlTSGh0?=
- =?utf-8?B?a2xxWDh2Y3d5TGVCak9nZWU2a2lLWnRsL1BpT25TU1dCZi9SMkR5VnFPNEpR?=
- =?utf-8?B?NEY4Y2tPbVE5M3RIOWdBZTlyMFhGRUZVdFZwbDUrVG03VUcrNWRGWlRuNHNk?=
- =?utf-8?B?c2ltbUlsY1ZxSkZDbkdDTlVEU0lGdkNCY1B3akZpK1ZBcng1Q3FjQ0VlLzRQ?=
- =?utf-8?B?dVFLSkdrdy9laXZUQUxaOVBVOHhvcGdDaXlIUHh5VG4vajhMUXEwcCtKSGta?=
- =?utf-8?B?ZkxibmpxemI5RkVHWEEzcUNzM2hYZ0t3empabFc3OG9USWZXSVBYcUdRUjNC?=
- =?utf-8?B?WmJRTFlETStaK0NvWmJKa3JTOWZYenhZY1ZTU0F5SHFQNnV5bk5PV1VpL0hF?=
- =?utf-8?Q?2OVdQ8NxKh7DTUB6vU?=
+	=?utf-8?B?My9wakdDcWIvRlJrUGhQV3kzYnJraS81QW53c3ovQVJrbkkyejMzVjJLQVln?=
+ =?utf-8?B?VUhuL0tEK09KT2JyWXJZWTVIdTFiOVhnaFJqVnE0N2NGckhhS0F4dU03SFpD?=
+ =?utf-8?B?YmQwNnBZS0FuN0srZmJ6R2tOSWFkTDViQTFLS0F1VS9ZMFVzNml5K1FoZ0Rh?=
+ =?utf-8?B?S3JIYURwOCtQdEIzYjdhblRHclJBMXczakZiME1lVlBxQzc2YzZUbHIwL25F?=
+ =?utf-8?B?dFJOV2tQaDZ4R2I0NUJ4bENWdDFDWXYxbEkyRG0zdmhpbFN1ckQvZ2NJZExM?=
+ =?utf-8?B?YWdLcjFLaTJvZ1NaY0JuY21tUzB5SnJkQmwzZ00xY01NUG5NUWVzMlF1NUNU?=
+ =?utf-8?B?Z0lrUEdtWlJYQ3FrdXV5bDM3MXBldkhHVFIvQmtUY1FVSmE3N3ZWSER2b0xZ?=
+ =?utf-8?B?R01uQjFOVXY0SEswdm44cHJ6a0Q0NUJVYkp3bGtmZU91SStEVk5RN0Q3ei9H?=
+ =?utf-8?B?RlYvc2VGRE5wZ1F1b1B0Sm96SFZ0RFZUZVlHcUJvV09vekNJVkkzZDE4LzVy?=
+ =?utf-8?B?Y3B1WnBmTWQ4bVZYa2F2NHpBUFlQQ3pLSDhhNWNhQ2dQM1hpVVU4VlR4NnRX?=
+ =?utf-8?B?ZERvejRxQzg3QXc3MlR3WWcrb2JsRE5kc2ZxUk5LUmtqTXVFMUJSOEJiMVhS?=
+ =?utf-8?B?TVFhUUhMd1RQRml4UGlyNlZZNERVQStRQTZETnBkMHl2Wm83U0tlbUwzUUxN?=
+ =?utf-8?B?WGY1ZjFiaC9RSW82ZkppV05Dd0FZU1pIODIvdWU1OGkvT2pEcWY3cFc0UlRU?=
+ =?utf-8?B?enNVTlNnMmxoU0pyWW5lSFVxNzhJaGJ2bVhZU1hRWEtlWGxYSndScWFXT0Fy?=
+ =?utf-8?B?TzZkWW5VWUdlUEV2dkMrZVE4RW92cnJidE0ybitTY2J6ZkV0Ymc0NTEzWGt2?=
+ =?utf-8?B?Z3BtMXl3TGpnallqVTVoaHRoekpibFJOWjVqNGdObHdkSDNQTllYaXllelY3?=
+ =?utf-8?B?S3h0Q094MW5OVWFQV1ZXVW12aFloZnl3Q3gxT2M4M2lnL3FNV0krK0FzQW1r?=
+ =?utf-8?B?bEplODk2MzY3MCt3dFNiV3cwSkxUSVRjalZjcHhLaWZlWTFGdDZadmg3U3N3?=
+ =?utf-8?B?Y3NhOUtRZlQzNXhHVWZacDNCRndvUzY0Z3FNaVhCVjFvNHRFOFc1ZTNXNXov?=
+ =?utf-8?B?K283R1NqdWpySGp5SEpsbkd5L1l5Z2hQbkZzT2Nkck8zc25vOEVTWDVEenZ3?=
+ =?utf-8?B?Sm1NL0RpSXRvZWFGbkMwMzFnQmlxNTd1dGdKc3UvcExybTdlcTMvRzVOMzJR?=
+ =?utf-8?B?bU10L3RKQlcwNy8xbFhpdXduNVl4R3ArcHQvRFBCdEExOVl6YndRKzc4M0l4?=
+ =?utf-8?B?WlJEd2s5OFNISW9YaWJFNW45TEdnQ0Z1bTZJN3RRVmZkNW1xdkw4U0JPMUlQ?=
+ =?utf-8?B?VlRsK1JsdnRubjhnM1NFRDI0VUsvUDZWYkxiVlNPU25acmxGSDNvbE9XM2JX?=
+ =?utf-8?B?ck85WUd2bTZpNEdzYzQvdkZmNVFiMlhUc05hQmdiRHdscGtvSFdnbndpbDRB?=
+ =?utf-8?B?WWNRTk91ODhxZ0c1b29uWGFqWmNaUG55ajBlVDFNRHBYRmpvTHF0cVlXaTdS?=
+ =?utf-8?B?bXE3L0JsQldpQWwveFRFY2F1OVBZWm44dTJ0UHB3TUZKbU5tbk4xNnUrc3Zn?=
+ =?utf-8?B?THZzMzV3UldxQThxTzE1MWxFYjNjYmk0L2dQb2VZUzdrN3c4bUdrd1RwV3E0?=
+ =?utf-8?B?Qk1rKzZGLytxUnVOVitpK1QrdnVvR3FQRXhqeVd5N0lhT1hvRnFHZUJ5UUlP?=
+ =?utf-8?B?VXViTFRIYzJOcDRjQmhvenV6aGxqTmZZbktXRHpmdFpOMkNqVkh2SU5NZmpT?=
+ =?utf-8?B?M2JMOFFCeXcyenNnTlN6dkZzNjhrWjlBWGNJUHgyYkUzTVVhemtWc1JIRTNO?=
+ =?utf-8?B?WmtMeDdRNCs1OFBBeHViNUsrZ0xJd2tjNElmZzFXd3BkU050UzhjMFJoMWhq?=
+ =?utf-8?B?WW5pcXFpOElwcGh6djJDMW41QzE0dXRRK0Q2N09idUpLYU5LdHRnQUY0MzJl?=
+ =?utf-8?B?Y2w3Z3hKNHppTUtFNWtCRk1WbkkxK0VvWkVuS2hlVFZLYyt6a3pkVUN0TnJq?=
+ =?utf-8?B?b2JjcTBna1ZGaVZpcHY3K0k3UjdhV0VBQ0RLR2pvRlVxVFdxbWRUNjRER3hx?=
+ =?utf-8?B?RUovTnZ5NkZDZStWSWlPMHBHYU5Ud3orTkxmTU90bmR1am5icGxyVlpyLzRP?=
+ =?utf-8?B?aU9LNWs0c2E0NjVaNVZQOTR5ZitDRjBkNUJaNWV1OHF1WTJLNll2RVRRM0Vi?=
+ =?utf-8?B?UTZWNU8xbkswTmJITitUZmNWeFp1NXduUHhIUXhna3VnUDRHL3ErQURvNEFW?=
+ =?utf-8?Q?ZfJ0juybuNSS23+P1l?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 25062010-f664-4ffc-5ee8-08df57ed0e1f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 74703f45-8071-4453-bde2-08df57edde14
 X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6559.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 01:12:57.2375
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 01:18:46.3766
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2p6oW59gS74fyzp0udS4Iq5FpVI0MtPXtzUBuDjSLvuYzP74MpyEHae7PZzrV8aXs0WMjptgUDhKdJUSO2lc+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4053
+X-MS-Exchange-CrossTenant-UserPrincipalName: PvBvmrSKajxiuq0/P3b12LyieyjrLcsqfty5NhVrmO7tIg8+C4s6LdVIUjDrGo2avpxxKixIMeCYJY/+or7QQA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB9469
 
 
 
-On 12/12/2026 6:25 AM, Basavaraj Natikar wrote:
+On 11/27/2026 10:17 AM, Gururaj Naik wrote:
+> [You don't often get email from gururajnaik166@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 > 
+> Commit c45d2b54cc73 ("HID: amd_sfh: Use dma_set_mask_and_coherent()")
+> switched from dma_set_mask() to dma_set_mask_and_coherent() with a
+> 64-bit mask, allowing dmam_alloc_coherent() to return sensor DMA
+> buffers above 4 GiB.
 > 
-> On 12/12/2026 1:03 AM, Gururaj Naik wrote:
->> Hi Basavaraj,
->>
->> Here are the sysfs outputs on a normal boot (no iommu= kernel parameter):
->>
->>   $ cat /sys/bus/pci/devices/0000:03:00.7/iommu_group/type
->>   identity
->>
->>   $ ls /sys/bus/pci/devices/0000:03:00.7/iommu_group/devices/
->>   0000:00:08.0  0000:03:00.0  0000:03:00.2  0000:03:00.4  0000:03:00.6
->>   0000:00:08.1  0000:03:00.1  0000:03:00.3  0000:03:00.5  0000:03:00.7
->>
->> And here is the test with amd_iommu=force_isolation and stock
->> DMA_BIT_MASK(64) (keeping only the Dell Inspiron 7405 dmi_sfh_table[]
->> quirk):
->>
->>   $ cat /proc/cmdline
->>   root=PARTUUID=3a94ae24-85f6-4b9d-bb5d-5de7eb9a8faa zswap.enabled=0 rootflags=subvol=@ rw rootfstype=btrfs amd_iommu=force_isolation
->>
->>   $ cat /sys/bus/pci/devices/0000:03:00.7/iommu_group/type
->>   DMA-FQ
->>
->>   $ ls /sys/bus/pci/devices/0000:03:00.7/iommu_group/devices/
->>   0000:00:08.0  0000:03:00.0  0000:03:00.2  0000:03:00.4  0000:03:00.6
->>   0000:00:08.1  0000:03:00.1  0000:03:00.3  0000:03:00.5  0000:03:00.7
->>
->>   $ cat /sys/bus/pci/devices/0000:03:00.7/dma_mask_bits /sys/bus/pci/devices/0000:03:00.7/consistent_dma_mask_bits
->>   64
->>   64
->>
->> With DMA-FQ active, dmam_alloc_coherent() allocated IOVAs below 4 GiB
->> and all four sensors enabled cleanly and streamed via IIO with zero
->> IO_PAGE_FAULTs and zero memory corruption / MCEs:
->>
->>   amd_sfh: start_sensor_v2 sid=0 intr_disable=0 dma=0xfff93000 cmd=0xc8001001
->>   amd_sfh: wait_response sid=0x0 expected=0x4 ret=0 resp=0x00000340 (status=0, resp=4, sid=0)
->>   amd_sfh: start_sensor_v2 sid=1 intr_disable=0 dma=0xfff94000 cmd=0xc8011001
->>   amd_sfh: wait_response sid=0x1 expected=0x4 ret=0 resp=0x00010340 (status=0, resp=4, sid=1)
->>   amd_sfh: start_sensor_v2 sid=2 intr_disable=0 dma=0xfff95000 cmd=0xc8021001
->>   amd_sfh: wait_response sid=0x2 expected=0x4 ret=0 resp=0x00020340 (status=0, resp=4, sid=2)
->>   amd_sfh: start_sensor_v2 sid=15 intr_disable=0 dma=0xfff96000 cmd=0xc80f1001
->>   amd_sfh: wait_response sid=0xf expected=0x4 ret=0 resp=0x000f0340 (status=0, resp=4, sid=15)
->>   hid-sensor-hub 0020:1022:0001.0007: hidraw1: SENSOR HUB HID v0.00 Device [hid-amdsfh 1022:0001] on pcie_mp2_amd
->>   hid-sensor-hub 0020:1022:0001.0008: hidraw2: SENSOR HUB HID v0.00 Device [hid-amdsfh 1022:0001] on pcie_mp2_amd
->>   hid-sensor-hub 0020:1022:0001.0009: hidraw3: SENSOR HUB HID v0.00 Device [hid-amdsfh 1022:0001] on pcie_mp2_amd
->>
->>   /sys/bus/iio/devices/iio:device0/name:accel_3d
->>   /sys/bus/iio/devices/iio:device0/in_accel_x_raw:0
->>   /sys/bus/iio/devices/iio:device0/in_accel_y_raw:-9
->>   /sys/bus/iio/devices/iio:device0/in_accel_z_raw:-4
->>   /sys/bus/iio/devices/iio:device1/name:gyro_3d
->>   /sys/bus/iio/devices/iio:device2/name:magn_3d
->>   /sys/bus/iio/devices/iio:device2/in_magn_x_raw:-81
->>   /sys/bus/iio/devices/iio:device2/in_magn_y_raw:-15
->>   /sys/bus/iio/devices/iio:device2/in_magn_z_raw:-82
->>
->> So this pins it down: when group 4 defaults to identity alongside amdgpu
->> (the default upstream boot without amd_iommu=force_isolation),
->> DMA_BIT_MASK(64) passes untranslated physical addresses above 4 GiB
->> (0x110ff9000) and corrupts RAM; when isolated in DMA-FQ, the IOMMU
->> allocates <4 GiB IOVAs (0xfff93000..0xfff96000) and everything works.
->>
->> Since normal users boot without amd_iommu=force_isolation, how would you
->> prefer to address this for v2 -- keeping DMA_BIT_MASK(32) for
->> pre-SFH1.1 MP2, or scoping the 32-bit mask another way?
-> Hi Gururaj,
+> On a Dell Inspiron 7405 2n1 (Ryzen 7 4700U Renoir, PCI ID 1022:15e4),
+> enabling sensors with a coherent DMA buffer above 4 GiB (e.g.
+> 0x110ff9000) causes MCE hardware memory corruption faults in active
+> memory. Limiting the DMA mask to DMA_BIT_MASK(32) ensures buffers are
+> allocated below 4 GiB and eliminates the MCE faults.
 > 
-> Thanks for the detailed testing — the identity vs 
-> MA-FQ comparison confirms the root cause is the
-> passthrough domain handing MP2 physical >4 GiB addresses, not the MP2 generation.
+> Set the 32-bit DMA mask only for pre-SFH1.1 MP2 devices (mp2_ver <
+> MP2_VER_1_1), leaving 64-bit DMA unchanged for SFH 1.1 and newer.
+
+Please change subject to 'Restrict DMA to 32 bits' and commit message accordingly
+
 > 
-> I've posted a patch scoping the 32-bit mask to the identity/no-IOMMU case: 
+> Fixes: c45d2b54cc73 ("HID: amd_sfh: Use dma_set_mask_and_coherent()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
+> ---
+>  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
 > 
-> https://lore.kernel.org/all/5609de9c-66a3-4c01-af8e-c24e6da18b43@amd.com/
+> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> index 1d129f30b48a..fafba3ec9ced 100644
+> --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> @@ -484,7 +484,11 @@ static int amd_mp2_pci_probe(struct pci_dev *pdev, const struct pci_device_id *i
 > 
-> Please drop the DMA-mask change and send just the Dell Inspiron 7405
-> intr_disable DMI quirk as a standalone patch.
-> 
-> Thanks for root-causing this.
-> 
-> Thanks,
-> --
-> Basavaraj
-> 
-looks like https://lore.kernel.org/all/5609de9c-66a3-4c01-af8e-c24e6da18b43@amd.com/ 
-doesnt work ignore this . We will work on your v2 patch.
+>         privdata->mmio = pcim_iomap_table(pdev)[2];
+>         pci_set_master(pdev);
+> -       rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
+> +
+> +       privdata->mp2_ver = (enum amd_mp2_version)id->driver_data;
+> +       rc = dma_set_mask_and_coherent(&pdev->dev,
+> +                                      privdata->mp2_ver >= MP2_VER_1_1 ?
+> +                                      DMA_BIT_MASK(64) : DMA_BIT_MASK(32));
+Could you please change this to just 
+
+rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+if (rc) {
+	dev_err(&pdev->dev, "failed to set DMA mask\n");
+	return rc;   
+}
+
 
 Thanks,
 --
-Basavaraj 
+Basavaraj
+>         if (rc) {
+>                 dev_err(&pdev->dev, "failed to set DMA mask\n");
+>                 return rc;
+> @@ -498,7 +502,6 @@ static int amd_mp2_pci_probe(struct pci_dev *pdev, const struct pci_device_id *i
+>         if (rc)
+>                 return rc;
+> 
+> -       privdata->mp2_ver = (enum amd_mp2_version)id->driver_data;
+>         if (privdata->mp2_ver >= MP2_VER_1_1) {
+>                 privdata->sfh1_1_ops = &sfh1_1_ops;
+>                 if (boot_cpu_data.x86 >= 0x1A)
+> --
+> 2.56.0
+> 
+

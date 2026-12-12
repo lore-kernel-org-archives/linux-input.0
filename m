@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797112966;
-	b=JVtoVEdKxqT57nVJrXNfQkbT1kzwsB/UokIxlau0SvsuT4l5LeJvoUYLBCiNc6hBSwHo
-	 ubtIZSe0Hnnwx/Kjxrk277Cjxxe00wXitTwTSHauPt1D+d39n1rQcyNdoEcazT035vaVH
-	 Hf87/G4STbxOkBr70FehpisF9TBv+8RyZA81xd9Z8UzXgZKggrvo8ZmIUsNCksvGYz4WV
-	 vYwzAv4D+ECaQOai8d6/ZX5wM4eEy461ACb5ry3fhqhWWwviJ7vuyPbalxT/aCbwIwLzA
-	 n2VbHAZa1YCExRTNq6uYsvG9tcyMaC6DXVuw3kXdL+7SNv1HeH3BaC9/kYsgdu+guIQ==
+	t=1797112969;
+	b=d7T0w/UzXIRHYQx2/HR8AM5Y4qO3ftUI0ZGN4TdaZkXG1z+eNoVdp8EjD8ibOkch/qHW
+	 FBrO5cXkTSAGnMTRAxoqS+gnJUvBZK5CxdJanoP6UTmFkQYbt8uTVP0TvhyGw7zX+as55
+	 oe1sqBXHO1mDfk36EAr9pEdypJ1t1xOoHtQRAzvkWCd//ThgpN1vCvbyODwF3ciiJ4Jbr
+	 bBwxX7HS4UvQcir4DLGdZQB9bwe2BznRdPoOK3hz2l94cY2rp+NXOx1TOxgLU6CEE53Rw
+	 Y0Myzc3PHKNEEIQRR6KjuAJ9umql5Wgmxfd78aaxg/8ey17VlQ+UEXe5X1xseWEiSIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797112966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797112969;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TpOh71P0sxxJNqrjnLpJimffUZs+xVs2bpFELXEcYTY=;
-	b=bzHbSMj0TgFW3omoBfkDj1CyjHgd4k6Szy5alBbz4VvolV3ZpwWiMEESzMT5HQOkqAxa
-	 buQrRl05D5m3TjuRhYDGgtfGZySJCmuevS7bTIJ8nsEjZuQc1BVMCZTNZoQsSEH0aRdGa
-	 Jtj57f5vTO5b/IV/y6YMGspjXZhR37KwK9z0DHso1svld/FWjrBBgwS1aZyweUTB8bYlb
-	 2PSh/wfbcn9Wane6/urf1PdmBdfiB80ZNiO/Qw464VF+ubz5qC0AbaH0DztwcxkT+/eVm
-	 3MrK+gZ56ma1n4OZxWqn9m+6kmiZyWNpj+n57HhokMknVzIvUDxOThrf7hUzaPu6ULQ==
+	bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
+	b=OBwXp/WuAOy2RvKgeg0VqnsZioeLNjduzgSzjGNyW7rciUWuWw27NqwKbR1usAtdA0L8
+	 VGZjbNpvNWXwKURrWDnpoIDw2PoKkEo+3otQrG08FUTNZ9me1RcIWh+K7DXD2Q1bEsvER
+	 EKsPBqufDDa6eeopErWw45Yt4K5/gfr+znBhJWY/g3x1g2/ibh2A4vIPq25gIw3O9LAlV
+	 LUjMP9okRMwtXeBBpWFIlijHcoSRVXHmIISJfOPo390DvES/oAsiYUvEJjtctexczpsub
+	 82XnR5iwaZGwaNfxQA93xZ+EmVOUMPQEGrtdT9CJJjZWBv+uJXExcHTqnKKZzp51rtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6t5pSLr;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pa+DnBGp;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF87606A69C
-	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 22:02:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF87606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453E9606A68B
+	for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 22:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 453E9606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6t5pSLr
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e3b22e971so897291f8f.0
-        for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 14:02:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pa+DnBGp
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc28257948so18701455e9.3
+        for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 14:02:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797112965; x=1797717765; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797112967; x=1797717767; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TpOh71P0sxxJNqrjnLpJimffUZs+xVs2bpFELXEcYTY=;
-        b=Y6t5pSLrgEheccOjrqWYjW6sQYT5+GB/qU8efH/anrKfd8D7QyloOn+e3BVXFCWpjy
-         21JZRDJFfKUUjo5sevI2mYJPI+bXQ/IdVSkfbVZ45+b83RR5fHJnnwddc/yoWaS6nMiq
-         xreIYPN5AwRJNt08QhTyQLSt7bX9CU4x+cGWuc7uk57mbosexnpNa7qy+r+SrTyObidi
-         8k6JgToxFqUzdZtmx1noGNptt5YbTtsUGeq2JR6Kv64Cl08hhovKY7UWJDCMCOVsIduS
-         /j2Q+Rwq2NLBmIQ1aXX5W++JPlupGNVEu4c3JFmSfquiMyIpW2cZEBDy3Q6CGJ1cFxJB
-         3+fw==
+        bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
+        b=Pa+DnBGpg3lVMpgW5zMDaz41u50bIB8Y8rbF1brMf8jkzvjlT4YLkzjiBbjPc76aDA
+         iSMyfJ2MlyJUyUwCiaNV5JHlDBszU3JI2eSNUFtzGL5PfXeaxs1oZx5X54nfb2aNzcCR
+         80/1kzy111chQd9jznyUVqn1nxSDG/IO/BqD+38pWXnBit6Z+40ok8fu2L3pScPalUt3
+         9iYJB9vKt8Y+sCTbEfIlv6qKh2HI75pTm+10R6Vwn0Sm9sCPGh/aVXR3Ee96A4fZqpAD
+         OqW/0IEsIOIkr0WQJ4vQv01TLBx06j8orO5UUb6u2shUl8dqwKG+JplvIj2VAOmIAtDl
+         nFrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112965; x=1797717765;
+        d=1e100.net; s=20260707; t=1797112967; x=1797717767;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TpOh71P0sxxJNqrjnLpJimffUZs+xVs2bpFELXEcYTY=;
-        b=dC9S55tNU4enIH3HBOCkwobIHqQlJnxE4hOtrh2+6HlQ8syUZS6M5XkWpHYb/4JGcD
-         pBeTw9GQpE/2A7f0BEN4OW7jZS3oY+/spLZZanq+kuN7s5fyHUdbkKSXk5+qQ/tz8ujy
-         XLPUM31nOGHA5ZJKaK3PpAP5nOmf1nf/j0+lL6X8RmYC/aLNYgaf6LYALOPc6z1xHBbn
-         VwRYwfn76/cs5/Uz11sJgAbLu+OLKpdAQUmk+nABDFjDPXPP18TBAixBPv9NiowE/wPJ
-         IuGvJc7n0A0f+U2lE1DDBqZv5noIFXHmARwxtbvAf9YIggBvJO5h3KtvBj9lvSC3aBzz
-         CQUw==
-X-Forwarded-Encrypted: i=1; AL+hErE6+OxfU/EmtW7sHpr77MzYozeWp3oOpmnJy0hFzDkdnEIgsJumfR1SysxSkxqNcIT7RB32g8rD4YNDBg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPj3obLj2SvF/1iJzWlG9cVK31pzcdBiwupRkZBVThu7sa5zIJ
-	K638Cv24kOTKWcA7PX3URcHIYXK/ylEowy2eSw+8HQFsckPSF3chmXzAl4BdgBmy
-X-Gm-Gg: AZFdTZeQZDjcybE0ai0Wq3C8tO7Wfiuh/43MRFz8OUqjY825/H+LSQfNZCr5mQHeZHl
-	FMoBM4J2ikKGYsJiU0V0NsTKqN9yW++gy+25nYtFOuRHJJT9ylhaU/KF1nOkd0LEn/LLkwxA4ps
-	I3kDIq6OJ4y+ZTTTNDzi+1DSEU2zdgD9G+G6bBBwBAGW7ixGHmiXa7MIjgix23mKn2ibcP73SsR
-	ee2MG5VftZqtOjjk3znG0SakpWRevn52LkLxSmKOK5HeTQCMsA4pWcWAW/vIja5vypFEsJ+9OWh
-	rt/VWB6U5c6BvyUthT28p0YsGm5WlJnJFTyCrpAa0pN/76jftzdFblChPFvJB6XaRKAPP6S7C7H
-	wYcLupfIqKADitJ1QhYRwcXAd6IW41DPLjW5WdiGkIeA4FQBH056ygGJsJjKSEOwKVu086tMq1e
-	glhb5HpaHYaIFUJaKOM2hi+/FAIXFFCQeY1ZvEJwZCdpslH8wEutUA5ObTbZlwkv0kos/gpH1pO
-	arm9LUx5mP7fSwMWG7q5Lvy6mAr6134aSbiYJcJvP2vbiFptWiMAfRnbT3qCSUN/8DV/NWhyVV/
-	h+vBhG0YYEpwUhP5TDwBjfM2+ZLl8h/FIGbHwbkWpGKncNBysoWsFvmiDs3ZUBUH6kB2cm0=
-X-Received: by 2002:a05:6000:45c7:b0:4aa:2bf2:4d98 with SMTP id ffacd0b85a97d-4e4e7428e1bmr3315121f8f.29.1797112964599;
-        Sat, 12 Dec 2026 14:02:44 -0800 (PST)
+        bh=0e2Cb37sgMDOJTevOMsrLKapJyEluBO3TXvyweDv4LQ=;
+        b=oJr3RN3+pKcrMfxWkIkS/XsHwqpGN2GHE3Bu2M8d9/QI3MauEwobo65OlU75rldqdv
+         kLxM9XIJ269njX34FOVaRBgr7/feeGstAxlyJSu7CzHMEiWPnp9viHI8jhpRwYmtV9Bc
+         71xC+dWgkyv6x/zwTVG2Bi4J1Ykiq+II5hGfocbbHwiWQQ8RMDTcRMRi+A0LI8lDkcrx
+         UcsXfdzWwUIqIEOsLup4+jAAq2vV4J2LEBN7f4K1m2g2+Ixaz1MW6OW9fLPNAYM79F5n
+         NcR0qjynTcMDqjZ9ZG4gem5sCmQWkvOsjTYIF/6SaEG0LRHKs+TLFBnT21OwCH+nCVVK
+         LU4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGb9ZnGrdqngGGr0NBgGMrgSoY6YIMe8VD/bjldL9CX9R7oep2BmLHt447zrMpZyQ1Sivc4p+LlNn+EfQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aJ+y6TXRSz2t1xp8ijkn9OH/PE6EQkAoFvO6trdHSQJgAq6hQ
+	llfQpINwU08LfAe6xc17fv2hQVgnjdKjXH3dIDpcBAoyW15uaBwolop6
+X-Gm-Gg: AZFdTZdZOdqXg3IjDB67keK+UbeX1uY0CclrRfyCRgY3LOV9bO8ke7zRESQajg5plWD
+	3QJq3NpZ0cbxVngseXzkNTSpq4ZFebbuYqcLw3yvRFnY+6XFyxeRXKgHGfXFUfFYN327dXehnDn
+	owJZI4ib2lBnKP8/W7A3JSM3Fr5esTCr5Q3nTlPeM4EWHr6Ryi3oKAi97O4BVN4InPCei+CFcNU
+	GO1q+2guAennri8yWsEutYgmoKkR91jnHdwtINvbMm8d73O5xnyzI8EQLxDLzQ2fWV/Usdzc3Oa
+	+4wpDEtb5jOyonLXK6ZKO9XsEE/Xx6K80q8vdewcGOTDNHnw92Hx269NpTaGeA97Ja1DqAdtRLO
+	YJZFOVXj5xbluz6GuZJ+CR5iyHrPSbfgEB+KNfQ0tlyjwpBPou19mdHXSc6HGWwvSShqkXPiSQ7
+	xtyEkLSYE0+Q4cUJJJJhj6waLute4Dkfk6cK4hy3vVR90Fo3AwGoOWurTWEpsxtOsOYRj/nUaMs
+	ivyCH/y6Ba5/5qQGwYZYVh6vnxSZA+tfZXWl2JFv9yJkl+3Bddv5jqKiSBXArLLPnGLfH4/AvBW
+	NvQZhIgsatjFsTdU7J9tQFTmK4bYD9BsnOqO7Y59JfaV5/mmQg==
+X-Received: by 2002:a05:600c:1989:b0:4bc:1525:74a7 with SMTP id 5b1f17b1804b1-4bc3507fd98mr46240945e9.35.1797112966581;
+        Sat, 12 Dec 2026 14:02:46 -0800 (PST)
 Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.42
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:02:44 -0800 (PST)
+        Sat, 12 Dec 2026 14:02:46 -0800 (PST)
 From: Michael Zaidman <michael.zaidman@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
@@ -96,9 +96,9 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Michael Zaidman <michael.zaidman@gmail.com>
-Subject: [PATCH v5 06/16] HID: ft260: i2c: reduce bus errors and transfer traces print severity
-Date: Sun, 13 Dec 2026 00:02:12 +0200
-Message-ID: <20261212220222.26874-7-michael.zaidman@gmail.com>
+Subject: [PATCH v5 07/16] HID: ft260: uart: enable flow control
+Date: Sun, 13 Dec 2026 00:02:13 +0200
+Message-ID: <20261212220222.26874-8-michael.zaidman@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212220222.26874-1-michael.zaidman@gmail.com>
 References: <20261212220222.26874-1-michael.zaidman@gmail.com>
@@ -113,110 +113,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver logged errors when the FT260 reported an I2C bus error or
-when ft260_i2c_write / ft260_smbus_write failed after such a status.
-That was meant to flag unexpected failures, but bus scans (i2cdetect,
-HWMON discovery, transceiver monitoring, and similar) hit missing
-devices routinely and should not fill dmesg with lines such as:
+The FT260 is a full-speed USB device. Interrupt transfers poll at 1 ms
+with a 64-byte max packet size, so the theoretical UART payload ceiling
+is about 60 kB/s (~600 kbaud in 8N1). The chip advertises baud rates
+above 1M and small transfers can work there, but large transfers are not
+reliable above 460800 baud without flow control.
 
-  ft260 0003:0403:6030.0001: ft260_i2c_write: failed with -5
+Stop forcing FT260_UART_CFG_FLOW_CTRL_NONE after termios setup. Honor
+CRTSCTS (RTS/CTS) and IXON/IXOFF (XON/XOFF) when configuring the UART.
 
-Keep returning -EIO, but print those via ft260_dbg. Still use hid_err in
-ft260_hid_output_report_check_status for actual HID/USB transport
-failures, which are genuine errors. Its text becomes "failed with %d",
-the same as in the write paths.
-
-ft260_i2c_write_read() printed the read offset and the lengths of each
-write-read transfer with pr_info(). Print this trace via ft260_dbg too.
-
-Drop the extra __func__ from the new ft260_dbg calls; the helper
-already prints the function name.
+Tested at 1500000 baud both directions against an FT2232H with XON/XOFF
+and with RTS/CTS (~2.9 MB transfers, no data corruption).
 
 Signed-off-by: Michael Zaidman <michael.zaidman@gmail.com>
-
 ---
-v2:
-Fix for the issue reported by Sashiko: the write-path messages
-printed the function name twice, because ft260_dbg() already prints it.
-
-v5:
-The pr_info() to ft260_dbg() change of the transfer trace in
-ft260_i2c_write_read() moved here from patch 1 (suggested by Jiri
-Slaby). The transport error in ft260_hid_output_report_check_status()
-keeps hid_err(); its text becomes "failed with %d". The subject names
-the trace too, because the trace is not a bus error.
----
- drivers/hid/hid-ft260.c | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ drivers/hid/hid-ft260.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-index 3faf2ce7f681..7c3245a76b89 100644
+index 7c3245a76b89..412efa4ca84b 100644
 --- a/drivers/hid/hid-ft260.c
 +++ b/drivers/hid/hid-ft260.c
-@@ -555,7 +555,7 @@ static int ft260_xfer_status(struct ft260_device *dev, u8 bus_busy)
- 	 * to 1, bit 1 is also set to 1.
- 	 */
- 	if (report.bus_status & FT260_I2C_STATUS_ERROR) {
--		hid_err(hdev, "i2c bus error: %#02x\n", report.bus_status);
-+		ft260_dbg("i2c bus error: %#02x\n", report.bus_status);
- 		return -EIO;
- 	}
+@@ -1860,8 +1860,12 @@ static int ft260_uart_change_speed(struct ft260_device *port,
  
-@@ -589,8 +589,7 @@ static int ft260_hid_output_report_check_status(struct ft260_device *dev,
+ 	if (termios->c_cflag & CRTSCTS)
+ 		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_RTS_CTS;
++	else if (termios->c_iflag & (IXON | IXOFF))
++		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_XON_XOFF;
+ 	else
+-		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_OFF;
++		req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_NONE;
++
++	req.breaking = FT260_UART_CFG_BREAKING_NO;
  
- 	ret = ft260_hid_output_report(hdev, data, len);
- 	if (ret < 0) {
--		hid_err(hdev, "%s: failed to start transfer, ret %d\n",
--			__func__, ret);
-+		hid_err(hdev, "%s: failed with %d\n", __func__, ret);
- 		ft260_i2c_reset(hdev);
- 		return ret;
- 	}
-@@ -630,7 +629,6 @@ static int ft260_i2c_write(struct ft260_device *dev, u8 addr, u8 *data,
- 			   int len, u8 flag)
- {
- 	int ret, wr_len, idx = 0;
--	struct hid_device *hdev = dev->hdev;
- 	struct ft260_i2c_write_request_report *rep =
- 		(struct ft260_i2c_write_request_report *)dev->i2c_wr_buf;
+ 	ft260_dbg("configured termios: flow control: %d, baudrate: %d, ",
+ 		  req.flow_ctrl, baud);
+@@ -1869,9 +1873,6 @@ static int ft260_uart_change_speed(struct ft260_device *port,
+ 		  req.data_bit, req.parity,
+ 		  req.stop_bit, req.breaking);
  
-@@ -661,7 +659,7 @@ static int ft260_i2c_write(struct ft260_device *dev, u8 addr, u8 *data,
- 		ret = ft260_hid_output_report_check_status(dev, (u8 *)rep,
- 							   wr_len + 4);
- 		if (ret < 0) {
--			hid_err(hdev, "%s: failed with %d\n", __func__, ret);
-+			ft260_dbg("failed with %d\n", ret);
- 			return ret;
- 		}
- 
-@@ -677,7 +675,7 @@ static int ft260_i2c_write(struct ft260_device *dev, u8 addr, u8 *data,
- static int ft260_smbus_write(struct ft260_device *dev, u8 addr, u8 cmd,
- 			     u8 *data, u8 data_len, u8 flag)
- {
--	int ret = 0;
-+	int ret;
- 	int len = 4;
- 
- 	struct ft260_i2c_write_request_report *rep =
-@@ -702,7 +700,7 @@ static int ft260_smbus_write(struct ft260_device *dev, u8 addr, u8 cmd,
- 
- 	ret = ft260_hid_output_report_check_status(dev, (u8 *)rep, len);
+-	req.flow_ctrl = FT260_UART_CFG_FLOW_CTRL_NONE;
+-	req.breaking = FT260_UART_CFG_BREAKING_NO;
+-
+ 	ret = ft260_hid_feature_report_set(hdev, (u8 *)&req, sizeof(req));
  	if (ret < 0)
--		hid_err(dev->hdev, "%s: failed with %d\n", __func__, ret);
-+		ft260_dbg("failed with %d\n", ret);
- 
- 	return ret;
- }
-@@ -823,8 +821,7 @@ static int ft260_i2c_write_read(struct ft260_device *dev, struct i2c_msg *msgs)
- 		else
- 			read_off = *msgs[0].buf;
- 
--		pr_info("%s: off %#x rlen %d wlen %d\n", __func__,
--			read_off, rd_len, wr_len);
-+		ft260_dbg("off %#x rlen %d wlen %d\n", read_off, rd_len, wr_len);
- 	}
- 
- 	ret = ft260_i2c_write(dev, addr, msgs[0].buf, wr_len,
+ 		hid_err(hdev, "failed to change termios: %d\n", ret);
 -- 
 2.43.0
 

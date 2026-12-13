@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198327;
-	b=MMKl0+jMjQMpKy8fiSoxHGGc6CojuuiZcluT1QaOpt9CTJoHYovzouJ5eHVVAax9WUzS
-	 Zov6bUUK7O0kHLmKDBkicahEa449pUDBMFnA+aiSI901otW5CjW9T/wTud3VWFvR4J+TX
-	 mAJUH0C7ws8N24PqC+TfnUvN/+Cslki0JQ5FQMsNkb3qYfSuEi6WVUs7kQeH6Ts7GzGJ+
-	 RUSNlF2CF12japDHxrznxgrbjnvO6hnvh8HsayE0xNamy7Pb5cZsoJ+ESuqOKRqRYuDeI
-	 izBds2JZjPO9R/PJGixNccVCHXQlBKgIkuprbVyRexS+DnXpwOj4GfZoAxyKyGq7Rvw==
+	t=1797198384;
+	b=m9whOm2MhIcrxRdh9hwv8RqtMA9ToTcJhK7kcTdpJfhbJ/yuM9TeafbYJjLJ+9Ipwas5
+	 lvRKgCM1IiOmMiEvvcO52/J0B0wk5yxQQhwHe8Fu3+3z3uDn1RXVllYbAzkHj5kOwZaFO
+	 0VVhzEqZxlijHhakHWMEt6N+CRdx3obixM2swnnQUDe8Z5LZgZyvnr44w8bsDGOdTHn+g
+	 ucqFLDLZOTSXuBtjZROuskHL3O+TrDOQeO79qzKZW1N5oGoAAuh5F+omXEwtVw3I+nqJT
+	 HuWJ9i3bkFCaH+Ur/KaHd6qx4SO4SL2rzUMCqniKm+w7ZKaZm2giJabEH7/EYPgT8bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198384;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Lq6jJKpbrJ1bAEi3U7gd1zauB2jA2UypCVEv2LiWUZs=;
-	b=4r7KzyFSBV96Cr0hd+Yy30vd1MpdUTgjXFirDnPhf4QR4hZb0fvLlS66hCXvpK/W+hDV
-	 cUu72hlltb+xgSAxpkTzfLKwG40DfelQjePQhTF5g+atktptG63V7z9rXn/i6aiEqyoiL
-	 xKoKslfQvY22WP0T/+xBu6Rlb1BSV7WxJf6GILrkDfVFzlvcxJ5KVBGP3Fu+vj2TamrB0
-	 TZ4YfopcgouAqztlphBdXLKaz2ijxcJ0jeLaZjVhK89sDv9yggATiGPN6Czqom6Yb6tgq
-	 AeOTOttx84NA2YyVl3xN/Cf17akFikoaLiGh+szv5uHOQpuliJu3O88b0Cpv1m/WOJQ==
+	bh=wIko4hg4/LAvsJ1tSD6n/KPTP8YI9eAPJz43SW6N9Gs=;
+	b=GCT9tEdlwjgQ+4sShfXOuF9KtlVgq+lLXB+M1inYKwrUQzdoiiFtDPbLjRrUwBUvKuwy
+	 Y48OKlGo0m+0396zo2VUqCXL2jK3+ruXPfsz1DFzdCd23R2brCOroV0iSOqNflOstxjh8
+	 n0mt/TpHSZIwwRqsEfi4EspbOZlHv5sWPVDBDm+uvqczxmo2OZSs/PC66yJraO3a0Q1CY
+	 +ipSZh3Y/DH5lGE0LnkfW4GuqzVOwElW9ZPe9UsK5de/lkAhJKEHE0g6P9kGl/paH7YPq
+	 fF6Al5Gjky5vjKXzwQUDYvCt0K6nY8NSDityqtuKxLf0qcZrrIUj3uOGju+9+//B7yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5K4Qavl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CsAF54JK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F4FA606A31D
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:45:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F82606A31D
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c5K4Qavl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F1B61F01562;
-	Sun, 13 Dec 2026 21:45:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CsAF54JK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25A71F00936;
+	Sun, 13 Dec 2026 21:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198327;
-	bh=Lq6jJKpbrJ1bAEi3U7gd1zauB2jA2UypCVEv2LiWUZs=;
+	s=k20260515; t=1797198384;
+	bh=wIko4hg4/LAvsJ1tSD6n/KPTP8YI9eAPJz43SW6N9Gs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c5K4QavlDsoHGx8H1L38+HaNjrbrFVib/IOU/l4wpZNzOFaQvafENDEC1fJh5sGgq
-	 +PZBBzMGu/2288tLCyKdcyzx2qPr/SvDpRNsgKUUVw3bh1vyMmvA7ecoN9g1tWK2v8
-	 ZKEI/bOfsd3+pETSqyv/j1+BYyIuLcjGjMJxdCx5lfYlHKwds6l2e3M+4i8H4rBpml
-	 +m7TMmEOz/MVD254W/FKxOAyiXEndwk92LNdqLcE5EHV3tBli7SUM+Fe1I+feS6Q7c
-	 ABBDxPrN3wNtb/DCqWTIaGPArd1p+StYIJZv8p0C5vVPP+HCtn7PPjwZRHMzPJEPfm
-	 KgJoGIx7xVkJA==
-Message-ID: <sashiko-outbox-267318@kernel.org>
+	b=CsAF54JKKlxmlOmD091Infm/ImGlZh7I4zWlibXy3ELJQHqSmCwvipQNMFyVRWm9y
+	 xxYK85yOKjhjWhBGBVyVV4pavQk46YNQNgIKvaADfh0+MmT2EZNvjrJ2+NKPq5UufZ
+	 kkwUE2APidJk4e9K/ci+AbuDtDIxdoh1EWrxuI+6lgT0N25GMSAY+ye3DISRRxPOB7
+	 ZoiH2v7pUx7V+5hX9RVViXPIQQCfrTcu1KZ4gwFYh389CxFlX7qySLj/MUl9tY7IjB
+	 cnVNDy2gpfjpSBZrGJeIHhSlryOoqGLOIFewWCWp9JXipzWirBMit5GD0pD+FsgSk1
+	 +Rw+BRqFQ1XFQ==
+Message-ID: <sashiko-outbox-267320@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 04/20] HID: asus: add support for ROG Ally handhelds
+Subject: Re: [PATCH v18 02/20] HID: asus: size feature reports from the HID
+ report descriptor
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213212922.68817-5-denis.benato@linux.dev>
+In-Reply-To: <20261213212922.68817-3-denis.benato@linux.dev>
 References: <20261213212922.68817-1-denis.benato@linux.dev>
- <20261213212922.68817-5-denis.benato@linux.dev>
+ <20261213212922.68817-3-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,265 +61,186 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:45:26 +0000
+Date: Sun, 13 Dec 2026 21:46:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] HID: asus: runtime PM self-deadlock in
-  hid_asus_ally_reset_resume()
-- [Medium] HID: asus: missing input_dev->phys setup in
-  ally_x_alloc_input_dev()
-- [Medium] HID: asus: ignored hid_asus_ally_raw_event() return
-  duplicates vendor keys
-- [Medium] HID: asus: asus_reset_resume() omits scheduling
-  intf->resume_work
-- [Medium] HID: asus: wrong report type/interface for FF off in
-  hid_asus_ally_init()
-- [Low] HID: asus: commit message contradicts conditional build and AC
-  long-press code
-- [Low] HID: asus: unhandled cad_state 5 in handle_ctrl_alt_del() skips
-  case 0
+- [Medium] HID: asus: report type mismatch in asus_has_report_id() and
+  asus_report_len()
+- [Low] HID: asus: redundant kzalloc() in asus_kbd_init() and
+  asus_kbd_get_functions()
 --
 
-commit 76661ad9922f366c6e1dd920a7777111f78a1533
+commit deb5c3d066683326cbc3c95548ac3530709d471e
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: add support for ROG Ally handhelds
+HID: asus: size feature reports from the HID report descriptor
 
-This commit adds HID support for ASUS ROG Ally and Ally X handhelds in
-hid-asus, including command locking via cmd_lock, ready-state probing,
-vendor key handling, Ctrl+Alt+Del remapping, and a dedicated Ally X
-gamepad input device.
-
->     - extend functionality of hid-asus if driver is enabled
->     - initialise the device to a "ready" state
->     - implement Ally X input mapping
->     - emit a single proper event for AC button long press
-
-[Severity: Low]
-Are these two bullet points accurate for this patch?
-
-The patch modifies only drivers/hid/hid-asus.c with no Kconfig or Makefile
-changes, so the ROG Ally code is compiled unconditionally rather than
-controlled by a separate driver option.  Also, handle_ctrl_alt_del()
-collapses the left-button Ctrl+Alt+Del sequence into F20, whereas
-ally_vendor_keys() still emits two separate events for AC long press
-(KEY_F17) and AC long release (KEY_F18).
+This commit derives feature report transfer lengths from the HID report
+descriptor via asus_report_len(), zero-pads short writes in
+asus_kbd_set_report(), and adds asus_kbd_get_report() for descriptor-sized
+reads.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index edbc0080b5195..0625cc7bc8988 100644
+> index e41874df54003..3d425d619cb66 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> +	case 4:
-> +		if (data[HID_INPUT_MODIFIER_OFFSET] =3D=3D 0x00 &&
-> +		    data[HID_INPUT_RESERVED_OFFSET] =3D=3D 0x00 &&
-> +		    data[HID_INPUT_KEY_OFFSET] =3D=3D HID_INPUT_KEY_DELETE) {
-> +			intf->cad_state =3D 5;
-> +			data[HID_INPUT_KEY_OFFSET] =3D 0x00;
-> +			return true;
-> +		}
-> +		break;
-> +	}
-> +	intf->cad_state =3D 0;
-> +	return false;
+> @@ -629,41 +628,124 @@ static int asus_raw_event(struct hid_device *hdev,
+
+[ ... ]
+
+> +static size_t asus_report_len(struct hid_device *hdev, u8 report_id)
+> +{
+> +	struct hid_report *report;
+> +
+> +	report =3D asus_find_report(hdev, HID_FEATURE_REPORT, report_id);
+> +
+> +	return report ? hid_report_len(report) : 0;
 > +}
+> +
+>  static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, s=
+ize_t buf_size)
+>  {
+> +	size_t hw_len;
+>  	int ret;
+> -	struct hid_report *report;
+> +
+> +	if (!buf || !buf_size)
+> +		return -EINVAL;
+> +
+> +	hw_len =3D asus_report_len(hdev, buf[0]);
+> +
+> +	/* The payload (including the report ID) must fit the device report. */
+> +	if (!hw_len || buf_size > hw_len)
+> +		return -EINVAL;
+> =20
+>  	/*
+> -	 * Do not send more than the declared size of the report, report ID
+> +	 * Send a number of bytes exactly the declared size of the report, repo=
+rt ID
+>  	 * included. Sizes differ between devices: most ROG keyboards declare
+>  	 * 64 bytes and the XG Mobile 300, while the Zenbook Duo keyboards, like
+>  	 * the touchpads, declare 16 for report 0x5a, the size of the handshake,
+>  	 * and do not answer the 64 byte writes sized for the ROG keyboards.
+>  	 */
+> -	report =3D hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[buf[0]];
+> -	if (report)
+> -		buf_size =3D min_t(size_t, buf_size, hid_report_len(report));
+
+[Severity: Medium]
+Does rejecting missing feature reports here conflict with
+asus_has_report_id(), which still matches HID_INPUT_REPORT and
+HID_OUTPUT_REPORT?
+
+All callers of asus_has_report_id() gate feature-report paths. On devices
+such as the T90CHI keyboard dock, which declares report 0x5a only as an
+Input report (see abfb9b9b80ae ("HID: asus: Fix up Zenbook Duo report
+descriptors")), asus_has_report_id() returns true while asus_report_len()
+returns 0.
+
+Previously, b41665c64ab0 ("HID: asus: Do not send feature reports larger
+than declared") fell back to sending buf_size bytes when no
+HID_FEATURE_REPORT was declared. Now asus_initialize_reports() fails with
+-EINVAL and logs warnings on every probe and reset_resume, and any device
+whose firmware accepts feature transfers without declaring a
+HID_FEATURE_REPORT item regresses.
+
+On XG Mobile interfaces that declare 0x5a without a 0x5e feature report,
+this also causes asus_probe() to abort via err_stop_hw when
+asus_xgm_init() fails, though a later patch in the series changes
+asus_xgm_init() to warn and return 0 instead. Should asus_has_report_id()
+check only HID_FEATURE_REPORT, or should asus_kbd_set_report() keep the
+fallback?
+
+[ ... ]
+
+> @@ -681,19 +768,20 @@ static int asus_kbd_init(struct hid_device *hdev, u=
+8 report_id)
+>  		return ret;
+>  	}
+> =20
+> -	u8 *readbuf __free(kfree) =3D kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERN=
+EL);
+> +	u8 *readbuf __free(kfree) =3D kzalloc(hw_len, GFP_KERNEL);
+>  	if (!readbuf)
+>  		return -ENOMEM;
+> =20
+> -	ret =3D hid_hw_raw_request(hdev, report_id, readbuf,
+> -				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
+> -				 HID_REQ_GET_REPORT);
+> +	ret =3D asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
+>  	if (ret < 0) {
+>  		hid_warn(hdev, "Asus handshake %02x failed to receive ack: %d\n",
+>  			 report_id, ret);
+> -	} else if (memcmp(readbuf, buf, sizeof(buf)) !=3D 0) {
+> -		hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n",
+> -			 report_id, FEATURE_KBD_REPORT_SIZE, readbuf);
+> +	} else {
+> +		cmp_len =3D min_t(size_t, sizeof(buf), hw_len);
+> +		if (memcmp(readbuf, buf, cmp_len) !=3D 0) {
+> +			hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n=
+",
+> +				 report_id, (int)cmp_len, readbuf);
+> +		}
+>  	}
+> =20
+>  	/*
+> @@ -708,31 +796,34 @@ static int asus_kbd_get_functions(struct hid_device=
+ *hdev,
+>  				  u8 report_id)
+>  {
+>  	const u8 buf[] =3D { report_id, 0x05, 0x20, 0x31, 0x00, 0x08 };
+> -	u8 *readbuf;
+> +	size_t hw_len =3D asus_report_len(hdev, report_id);
+>  	int ret;
+> =20
+> +	/*
+> +	 * Function flags are at byte 6. A shorter report does not
+> +	 * contain that byte.
+> +	 */
+> +	if (hw_len < 7)
+> +		return -EINVAL;
+> +
+>  	ret =3D asus_kbd_set_report(hdev, buf, sizeof(buf));
+>  	if (ret < 0) {
+>  		hid_err(hdev, "Asus failed to send configuration command: %d\n", ret);
+>  		return ret;
+>  	}
+> =20
+> -	readbuf =3D kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERNEL);
+> +	u8 *readbuf __free(kfree) =3D kzalloc(hw_len, GFP_KERNEL);
+>  	if (!readbuf)
+>  		return -ENOMEM;
+> =20
+> -	ret =3D hid_hw_raw_request(hdev, report_id, readbuf,
+> -				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
+> -				 HID_REQ_GET_REPORT);
+> +	ret =3D asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
+>  	if (ret < 0) {
+>  		hid_err(hdev, "Asus failed to request functions: %d\n", ret);
+> -		kfree(readbuf);
+>  		return ret;
+>  	}
+> =20
+>  	*kbd_func =3D readbuf[6];
 
 [Severity: Low]
-Should case 4 reset intf->cad_state to 0 instead of 5?
+Do asus_kbd_init() and asus_kbd_get_functions() still need to heap-allocate
+readbuf?
 
-The switch in handle_ctrl_alt_del() only handles states 0 through 4, so the
-next report within 100 ms falls through and returns false without testing
-case 0.  If a new Ctrl+Alt+Del sequence starts in that window without an
-intervening release report, the raw sequence leaks to userspace.
+asus_kbd_get_report() already allocates a DMA-safe hw_len-byte bounce
+buffer and copies min(buf_size, hw_len) bytes into the caller's buffer.
+Using small stack buffers (u8 readbuf[sizeof(buf)] in asus_kbd_init() and
+u8 readbuf[7] in asus_kbd_get_functions()) would avoid the second kzalloc()
+and its -ENOMEM path.
 
-[ ... ]
-
-> +static struct input_dev *ally_x_alloc_input_dev(struct hid_device *hdev,
-> +						struct ally_intf *intf)
-> +{
-> +	struct input_dev *input_dev =3D input_allocate_device();
-> +
-> +	if (!input_dev)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	input_dev->dev.parent =3D &hdev->dev;
-> +	input_dev->id.bustype =3D hdev->bus;
-> +	input_dev->id.vendor =3D hdev->vendor;
-> +	input_dev->id.product =3D hdev->product;
-> +	input_dev->id.version =3D hdev->version;
-> +	input_dev->uniq =3D hdev->uniq;
-> +	input_dev->name =3D "ASUS ROG Ally X Gamepad";
-
-[Severity: Medium]
-Should ally_x_alloc_input_dev() also set input_dev->phys =3D hdev->phys?
-
-Leaving phys NULL causes EVIOCGPHYS to fail with -ENOENT and leaves the
-sysfs phys attribute empty, unlike the generic hid-input gamepad node that
-asus_input_mapping() suppresses.  Userspace tools like udev or SDL that
-match the evdev node back to its HID interface cannot correlate it.
-
-[ ... ]
-
-> +static int hid_asus_ally_init(struct hid_device *hdev)
-> +{
-> +	int ret;
-> +
-> +	/*
-> +	 * Only the Ally X gets a gamepad node whose rumble is driven by this
-> +	 * driver; on the first-gen Ally xpad handles rumble, so there is no
-> +	 * force-feedback output report to silence. Failure at this point is
-> +	 * non-critical. The packet goes to this interface.
-> +	 */
-> +	if (hdev->product =3D=3D USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X) {
-> +		ret =3D ally_gamepad_send_packet(hdev, ally_force_feedback_off,
-> +					       sizeof(ally_force_feedback_off));
-> +		if (ret < 0)
-> +			hid_err(hdev, "Ally failed to init force-feedback off: %d\n", ret);
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Is hid_asus_ally_init() sending ally_force_feedback_off with the wrong
-report type and on the wrong interface?
-
-hid_asus_ally_init() only runs on the configuration endpoint
-(HID_ALLY_INTF_CFG_IN), and ally_gamepad_send_packet() routes through
-asus_kbd_set_report_locked(), which looks up report 0x0D as a
-HID_FEATURE_REPORT via asus_report_len().
-
-ally_force_feedback_off is a HID_OUTPUT_REPORT for the Ally X gamepad
-interface (HID_ALLY_X_INTF_IN), and mcu_request_version() notes that
-reading report 0x0D's length is unreliable.  This either fails with -EINVAL
-or sends a feature report to the wrong interface instead of stopping rumble.
-
-[ ... ]
-
-> +static int hid_asus_ally_reset_resume(struct hid_device *hdev, struct al=
-ly_intf *intf)
-> +{
-> +	int ep;
-> +
-> +	/*
-> +	 * The extensions failed to probe and the device is operating as a
-> +	 * generic HID device: do not fail the resume because of that.
-> +	 */
-> +	if (!intf)
-> +		return 0;
-> +
-> +	ep =3D ally_get_endpoint_address(hdev);
-> +	if (ep !=3D HID_ALLY_INTF_CFG_IN)
-> +		return 0;
-> +
-> +	return hid_asus_ally_init(hdev);
-> +}
-
-[Severity: High]
-Can calling hid_asus_ally_init() from hid_asus_ally_reset_resume() deadlock
-in runtime PM on ROG Ally X?
-
-On Ally X, hid_asus_ally_init() sends ally_force_feedback_off through
-asus_kbd_set_report(), which calls hid_hw_power(hdev, PM_HINT_FULLON) while
-the parent USB device is still in RPM_RESUMING:
-
-rpm_resume(&udev->dev, 0)         [sets runtime_status =3D RPM_RESUMING]
-  usb_runtime_resume()
-    usb_resume_both()
-      ...
-        hid_reset_resume()
-          asus_reset_resume()
-            hid_asus_ally_reset_resume()
-              hid_asus_ally_init()
-                asus_kbd_set_report()
-                  hid_hw_power(hdev, PM_HINT_FULLON)
-                    usb_autopm_get_interface()
-                      rpm_resume(&intf->dev, RPM_GET_PUT)
-                        rpm_resume(&udev->dev, 0)  <-- sleeps forever
-
-Because udev->dev is already RPM_RESUMING, rpm_resume() waits in
-TASK_UNINTERRUPTIBLE for its own resume callback to finish, wedging the
-resume thread.  On system resume where runtime PM is still disabled on
-intf->dev, pm_runtime_resume_and_get() fails with -EACCES instead.
-
-Using the locked report helper without hid_hw_power(), as asus_kbd_init()
-and asus_start_multitouch() do, avoids taking a runtime PM reference during
-reset-resume.
-
-[ ... ]
-
-> @@ -677,6 +1540,19 @@ static int asus_raw_event(struct hid_device *hdev,
->  	if (drvdata->quirks & QUIRK_MEDION_E1239T)
->  		return asus_e1239t_event(drvdata, data, size);
-> =20
-> +	if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
-> +		/*
-> +		 * Don't return -1 here: hid-core would drop the report before
-> +		 * hidraw sees it. The generic gamepad node is suppressed in
-> +		 * asus_input_mapping() instead. The RCU read lock keeps the
-> +		 * interface alive if this races with asus_remove().
-> +		 */
-> +		rcu_read_lock();
-> +		intf =3D rcu_dereference(drvdata->ally);
-> +		hid_asus_ally_raw_event(hdev, intf, data, size);
-> +		rcu_read_unlock();
-> +	}
-
-[Severity: Medium]
-Does discarding the return value of hid_asus_ally_raw_event() cause vendor
-button reports to be processed twice?
-
-ally_vendor_keys() reports KEY_PROG1 and KEY_F16..KEY_F18 directly on
-intf->input and returns true assuming hid-core will not see those codes.
-Because asus_raw_event() returns 0 and asus_input_mapping() still maps
-usages 0x38, 0x93, and 0xa6..0xa8, hid-core processes the same report again.
-
-This emits duplicate SYN_REPORT and MSC_SCAN events on every vendor button
-press and desynchronizes hid-core's field state from ally_vendor_keys() and
-ally_release_vendor_keys().
-
-Suppressing those usages in asus_input_mapping() for Ally devices while
-still registering their key capabilities, as QUIRK_MEDION_E1239T does,
-would avoid double reporting without blocking hidraw.
-
-[ ... ]
-
-> @@ -1675,6 +2609,22 @@ static int __maybe_unused asus_reset_resume(struct=
- hid_device *hdev)
->  	if (drvdata->tp)
->  		return asus_start_multitouch(hdev);
-> =20
-> +	if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
-> +		/*
-> +		 * hid_asus_ally_reset_resume() only NULL-tests the interface,
-> +		 * it never dereferences it: rcu_access_pointer() suffices and
-> +		 * does not need an RCU read-side section, which would be
-> +		 * illegal here anyway as the reset resume sleeps in the raw
-> +		 * request it sends to the device.
-> +		 */
-> +		ret =3D hid_asus_ally_reset_resume(hdev,
-> +						 rcu_access_pointer(drvdata->ally));
-> +		if (ret) {
-> +			hid_err(hdev, "Failed to resume ROG Ally HID extensions: %d\n", ret);
-> +			return ret;
-> +		}
-> +	}
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Should asus_reset_resume() also schedule intf->resume_work to release
-vendor keys?
-
-On USB reset-resume, usb_resume_interface() and hid_reset_resume() invoke
-only asus_reset_resume() and never asus_resume().  Without scheduling
-intf->resume_work here, vendor buttons can remain stuck pressed after a
-suspend/resume cycle that resets the USB device.
+Also, in asus_kbd_init(), cmp_len =3D min_t(size_t, sizeof(buf), hw_len) is
+redundant because asus_kbd_set_report() already rejects calls where
+sizeof(buf) > hw_len.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213212922.6881=
-7-1-denis.benato@linux.dev?part=3D4
+7-1-denis.benato@linux.dev?part=3D2

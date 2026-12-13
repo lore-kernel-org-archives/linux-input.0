@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181793;
-	b=umsBVML8DY7orQuq+qxWNbFlvWewUG71BJ8SNNPxMXCGGsyvaGp8VfocwgRLrisINDPd
-	 V5gojgFC3yx3mLlJs8z08ATgGsA0CpEuWp1KOYN98Nf5ddA/MDAdlD4xvXAnBeLH1cOeU
-	 i2XQMt2NOaoxw2L1UfxSpMqL8Vgx8eczW7a4830iBCNc7Innpd1G8KZlwzMJA8axr77fR
-	 ioCWG65GjoJ4t39XwGOADbEb0VOR3V/84INFqVu2L6HX3nE+7iJQXkKq37gMzmRQSVydo
-	 8bcfF/OhlXgNc8TZGzuKJjE4u+oOBC6zpYlfzL5bwyFXOWBdNTa+iqsKN/PAeKdjG2Q==
+	t=1797181800;
+	b=z3HUWqHFHK0yuQKf7/uJiEWGvH17rwQAEL9RlX2ahK7ZTqJmu5mNSo6qLngIhMCsrI6e
+	 8uxev7YQVyxXev6rQIkRAtGFXDN+NW1jSZi+hZyL6ZAk3ZwM5tYgUar/up+BsHhfKdWxU
+	 RUVcP/TZ9H00VStPEMfd9+CWKN0M7GXVv1ltO2B+5BYGYf3GviymndmcW4ho5B3i5O8aK
+	 guWhYBbnrArH35Lie3P4lcj96KqcumRFw5jREVw1/P97EdpwQ8H2iwSWhfDtXVnHb2dLH
+	 ar9XLRUYGgUqBXyjB7VYhYOQbM//KYkmxBUccK88hAjri3n8hyWGJxZM8RuOyRhqj5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181800;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5+/h9v+lpqa3nNtd5Ya6M2Fcz0zIByH2eZ7nxmucX40=;
-	b=mkOcLb/01X3UvPFPQ80HNpH4XeMWyhSzTyloJvj1/6OZUwvfvd5MospHMvRnCMMqoMKZ
-	 5e+ohxEaSQG8Dhh0RZepJdclSKRkBnDUMWb3fQyO50UogZn3m/nyYxzUv3uuddnhX0wpw
-	 ALX8QFReZj33o0vypn0nKXYLqL67rhrfcGQoAkAWCBJlKr7GuWQagZ+B2rkl0PRHNbj6r
-	 uoJHiFX62CyW6q8UWsWxCI2SnQYJ+LNor02RluCRkPpVvLrdZDXdoLztLyH/FkaRABidj
-	 5nLOsYA5uf3vo0DUvenztACbc+7isPFV2wmjRrPUWNqLGBCR4/lt7fT0cSQjCR+6mkA==
+	bh=uwntQ8eLXCWyY79IY+hpkWbvNmsuy5V/ID+wq36AZMA=;
+	b=ImFY9K76sDoG5nz/may3IFxAjTxHY8aNs+jf7IBu4y2mWZFBbMR3YytUYFmmtwlk3Cdl
+	 QDaXCaSD9WUx1y0g3dkR3+0v2zO3oomVlGHU2XYncOCofMfOmVYCz34vfSm9AUnuaRAOF
+	 MDiZszlSsDRKM9b1b9w4wLoCEO7tqNJzUEKZdPH9hv7LF+S1rid9GqfjRDi6mLawjjElz
+	 497slXIO0FDIw5aAK+L7JWtDce3dKGcB96TOb7zrzM1rbcGC0upK1BFS6RwHWEpWPucQD
+	 Ym6YhUlal+DbpBuZ8kpteKSmXGdS+4vfPlTBnLlR3mc/c/ibCEth53wPpa3RndpOgzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVHAZEZl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFFVGnyN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3812A606A31D;
-	Sun, 13 Dec 2026 17:09:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AEB606A31D;
+	Sun, 13 Dec 2026 17:09:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVHAZEZl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F8A1F01563;
-	Sun, 13 Dec 2026 17:09:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFFVGnyN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 796301F00936;
+	Sun, 13 Dec 2026 17:09:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181793;
-	bh=5+/h9v+lpqa3nNtd5Ya6M2Fcz0zIByH2eZ7nxmucX40=;
+	s=k20260515; t=1797181799;
+	bh=uwntQ8eLXCWyY79IY+hpkWbvNmsuy5V/ID+wq36AZMA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IVHAZEZlzcngC54OI+DojxiWJsS2RoZ/43mOLVQPYclm0vicoyOlDYsNhf3Hlm9Lp
-	 25ntH66kxzPpNldW0YyNtoQHpCFbfJrOkfZi9MPlK04hmvFIjGSuL4FIkv15JrMwQp
-	 BEBCTOq/pPutE65pA0AhqktX8M21MEym9EhbDxHtwyw1ai1I3I+uWCLamrxTzWJmYe
-	 aWWOYhYI3585IBcfpWTQqaDzwy1WJ+6YVfVEzf4pgiPXYS0dJ9ir/8WQwekRdg9yCv
-	 OyKe28OtBkvF6zC8C5TH3ef8a7P2jcBMKL/DPMNO2l83+FyjTSTRSbKUSC90Rjbocr
-	 m+50Bk+8LLa7Q==
+	b=fFFVGnyNKPXhGNWzxBjXaL25yOVQkUx7/A5iH07E2JMAUSsR8V5C+s6nQh0urDqb/
+	 gm8r6w7nkbp+z5XGENhgtpDUxtLOx4gU0uBTb9qKl4oQqNff4jxR2V5znysRNzNkbh
+	 3mJa3YvMRMDti5mndnkiqT8vjXS9Tl5sZ+rz4I8VjOlsLAieZW9SetqXp6e2pzRRqP
+	 YxADahaVcomTK5b98kODf3WeZL4Xe3NTrK/1Rr5QX2/Y7gHwbFBo8LcCcDDX84MIQf
+	 AUa9TPbTH6iKTgXXJDgNJzAEef7VclOv0iHQmcyFt6Vf24Fg8XR2ZaRJSEYRO6eayC
+	 nj8hGus9jK59w==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Stefan Achatz <erazor_de@users.sourceforge.net>,
 	Jiri Kosina <jikos@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
 	Benjamin Tissoires <bentiss@kernel.org>,
-	Zhang Lixu <lixu.zhang@intel.com>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org
+	linux-input@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read teardown under data->lock
-Date: Sun, 13 Dec 2026 17:08:12 +0000
-Message-ID: <20261213170910.3500930-5-lee@kernel.org>
+Subject: [PATCH v3 5/9] HID: roccat: pyra: Resolve USB device from parent in actual_profile
+Date: Sun, 13 Dec 2026 17:08:13 +0000
+Message-ID: <20261213170910.3500930-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213170910.3500930-1-lee@kernel.org>
 References: <20261213170910.3500930-1-lee@kernel.org>
@@ -68,25 +64,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sensor_hub_input_attr_read_values() and
-sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
-data->lock, sleep in wait_for_completion_interruptible_timeout(), and
-then clear hsdev->pending.status and consume or free
-hsdev->pending.raw_data without acquiring data->lock.  When a wait is
-interrupted by a signal or times out while sensor_hub_raw_event() holds
-the same spinlock, sensor_hub_raw_event() can memcpy() into the
-caller's popped stack buffer in sensor_hub_input_attr_read_values() or
-race with kfree() and leak kmemdup() allocations in
-sensor_hub_input_attr_get_raw_value().
+pyra_sysfs_show_actual_profile() is a sysfs attribute callback on the
+roccat pyra class device, whose parent is the HID device and
+grandparent is the USB interface.  While it resolves pyra via
+dev->parent->parent, it passes dev directly to to_usb_interface(),
+casting the HID device to a USB device and passing the corrupted
+pointer into roccat_common2_receive() and usb_control_msg().
 
-Hold data->lock when clearing hsdev->pending.status and detaching
-hsdev->pending.raw_data in both helpers, and clear
-hsdev->pending.status in sensor_hub_raw_event() when completing the
-request so only the first matching report is consumed.
+Walk up to dev->parent->parent first, matching
+pyra_sysfs_show_firmware_version().
 
-Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
-Fixes: f784fcea4506 ("HID: sensor-hub: Add sensor_hub_input_attr_read_values() for multi-byte reads")
-Closes: https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
+Fixes: be34380ef818 ("HID: roccat: cleanup of pyra module")
+Closes: https://sashiko.dev/#/bug/linux-070d5d7b-29ab-4451-90bf-175ada0a81e9
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -94,94 +83,31 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v2 => v3:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/hid/hid-sensor-hub.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
+ drivers/hid/hid-roccat-pyra.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 9b91b957d912..da89e7bc7b8b 100644
---- a/drivers/hid/hid-sensor-hub.c
-+++ b/drivers/hid/hid-sensor-hub.c
-@@ -345,6 +345,9 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
- 	long cycles;
- 	int ret;
+diff --git a/drivers/hid/hid-roccat-pyra.c b/drivers/hid/hid-roccat-pyra.c
+index 44c2b416f2db..b3dde2998850 100644
+--- a/drivers/hid/hid-roccat-pyra.c
++++ b/drivers/hid/hid-roccat-pyra.c
+@@ -290,11 +290,14 @@ static DEVICE_ATTR(actual_cpi, 0440, pyra_sysfs_show_actual_cpi, NULL);
+ static ssize_t pyra_sysfs_show_actual_profile(struct device *dev,
+ 		struct device_attribute *attr, char *buf)
+ {
+-	struct pyra_device *pyra =
+-			hid_get_drvdata(dev_get_drvdata(dev->parent->parent));
+-	struct usb_device *usb_dev = interface_to_usbdev(to_usb_interface(dev));
++	struct pyra_device *pyra;
++	struct usb_device *usb_dev;
+ 	struct pyra_settings settings;
  
-+	if (flag == SENSOR_HUB_SYNC && (!buffer || !buffer_size))
-+		return -EINVAL;
++	dev = dev->parent->parent;
++	pyra = hid_get_drvdata(dev_get_drvdata(dev));
++	usb_dev = interface_to_usbdev(to_usb_interface(dev));
 +
- 	report = sensor_hub_report(report_id, hsdev->hdev, HID_INPUT_REPORT);
- 	if (!report)
- 		return -EINVAL;
-@@ -374,7 +377,10 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
- 		else if (cycles < 0)
- 			ret = cycles;
- 
-+		spin_lock_irqsave(&data->lock, flags);
- 		hsdev->pending.status = false;
-+		hsdev->pending.raw_data = NULL;
-+		spin_unlock_irqrestore(&data->lock, flags);
- 	}
- 	mutex_unlock(hsdev->mutex_ptr);
- 
-@@ -414,29 +420,36 @@ int sensor_hub_input_attr_get_raw_value(struct hid_sensor_hub_device *hsdev,
- 	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
- 	mutex_unlock(&data->mutex);
- 	if (flag == SENSOR_HUB_SYNC) {
-+		u8 *raw_data;
-+
- 		wait_for_completion_interruptible_timeout(
- 						&hsdev->pending.ready, HZ*5);
--		switch (hsdev->pending.raw_size) {
-+		spin_lock_irqsave(&data->lock, flags);
-+		raw_data = hsdev->pending.raw_data;
-+		switch (raw_data ? hsdev->pending.raw_size : 0) {
- 		case 1:
- 			if (is_signed)
--				ret_val = *(s8 *)hsdev->pending.raw_data;
-+				ret_val = *(s8 *)raw_data;
- 			else
--				ret_val = *(u8 *)hsdev->pending.raw_data;
-+				ret_val = *(u8 *)raw_data;
- 			break;
- 		case 2:
- 			if (is_signed)
--				ret_val = *(s16 *)hsdev->pending.raw_data;
-+				ret_val = *(s16 *)raw_data;
- 			else
--				ret_val = *(u16 *)hsdev->pending.raw_data;
-+				ret_val = *(u16 *)raw_data;
- 			break;
- 		case 4:
--			ret_val = *(u32 *)hsdev->pending.raw_data;
-+			ret_val = *(u32 *)raw_data;
- 			break;
- 		default:
- 			ret_val = 0;
- 		}
--		kfree(hsdev->pending.raw_data);
-+		hsdev->pending.raw_data = NULL;
-+		hsdev->pending.raw_size = 0;
- 		hsdev->pending.status = false;
-+		spin_unlock_irqrestore(&data->lock, flags);
-+		kfree(raw_data);
- 	}
- 	mutex_unlock(hsdev->mutex_ptr);
- 
-@@ -625,6 +638,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
- 					hsdev->pending.index += copy_size;
- 					if (hsdev->pending.index >= hsdev->pending.max_raw_size) {
- 						hsdev->pending.raw_size = hsdev->pending.index;
-+						hsdev->pending.status = false;
- 						complete(&hsdev->pending.ready);
- 					}
- 				}
-@@ -634,6 +648,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
- 					hsdev->pending.raw_size = sz;
- 				else
- 					hsdev->pending.raw_size = 0;
-+				hsdev->pending.status = false;
- 				complete(&hsdev->pending.ready);
- 			}
- 		}
+ 	mutex_lock(&pyra->pyra_lock);
+ 	roccat_common2_receive(usb_dev, PYRA_COMMAND_SETTINGS,
+ 			&settings, PYRA_SIZE_SETTINGS);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

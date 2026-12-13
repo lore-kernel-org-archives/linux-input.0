@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198497;
-	b=1BYFboyOXGBSMSktvcr0YEVQukMFGBvefrGtwCUckF8VAWX2617K6rO7IZNEs7cIjn8I
-	 Ka1X75SrT28GbCa+JOzYROehpktNJwZ3vlSZInst6Wty1j+bnnFZKcWu5SK7VXuKlBICX
-	 g4HlGG4kIVccFqzTE+/8n4L7g5iuhiQK1a7+9O2DY6Yqi1zS6DA8Jup5YaHQFULOLcGr9
-	 KsPuQMLmvVWO4DNgtvAmQ2otrDmPM65/IlqIkhKVj/l3UdIVeGIgp+yg6zOsO++Na96IK
-	 WI22Fubj4JhHpbWT6svmzpyNoE1aRsLxJ/qgpqIavBPABRdFUshyTBwZy00oOaCZ1cQ==
+	t=1797198571;
+	b=AIRW4kvuBJmTYvBkxCQz/QAdpovEu1e7RqynmpY/TAOmJo6K20hmyMg60usclXzogOmr
+	 Qt3HJFuMLCxe+BKOH+JC89kz+o5Jvc9FGSbXT94GX/8nT5s6f6clCzXRV5oyIIqohPE2y
+	 we3YPjvB5BOv4DUTP097jRGufE5Zy6b0ffLrl/2JmoeE4eKpZRyUbWnsATN6D/7UfGg8Y
+	 SSEyyCtQCrbAWvrGfUzDmawrntvlECxuPAIR8Tnnkrhfw1je8XnO0sZYrWJ+jI57h3bp0
+	 YdBjTA5f36FW+VJs7VRkoyooGO22OgBO4pTgVBh5WKTO5nDEdhkRJbIYPIEVlZswV/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198571;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Fgu0t9Y3uVDAwTTNhPPiPFw2I45USvOfRsINypKGK6U=;
-	b=UmPFY4KiVt2coQAzV8xUmLddoeVj39p0WfY2dSke2hR9Y3uw08uRmJDZ7Rddf++DJeuW
-	 9uUqsyOWOV/RVbYw4PKtGYI2MZSh+rOwJDzyvFjtHpHxC/j3BVkSL0by4WEX8Mgs5IYvE
-	 DLzDuJ0rkz7knJ5eZuOwIWHEdJTXCx8ZXMez356o07BU4+HbB9ZQnZnWUrzDgblYZmaoD
-	 1zEB7E3mAYdVY3Yc7lAnKP7JjME/5UmRPwdpx5LQsiCljUjnhdfs4EuRRwu6+pbJJIZkB
-	 VGFxzqJid9GG1oQrlqSe+byvaZii04g+xNqo6IWyVlziE6fUw/oIMl1thuZc5xtoQNA==
+	bh=FcXpQIUDOmpNeh2h6kYoVQxtm3p78sbCpyohtUZJQcY=;
+	b=e3r7tAU3Xx3Fr/Fzak8aVyHMnsrU8rPb3Sc2g0X7lAgZDGax/3ItNhx32qsbwzcSUrQr
+	 8RU0cTkPRhfEKBMja6uWU57wYMJxXH68rClatK7A/lf+5ePYwrzVu7I8Sv409/BNqU6DV
+	 J+SUEXg58RDZuOkSwtx4hi0tT0vkWsMCypmG08VKejy0VopKxyzv/WQ67eZEW93UDSr0j
+	 YfKGj/dYdEx25Ef7T3QR6XR0TNSaHfyxcEacFrokvzXB653+SZPjZJYqiFvLsVUEZl69T
+	 mQPAkoYx7HVabP9Dx4HetD7lQhoY8ZVCzkkmdT9OHm0DwnI+deZ7x8I0yt7xdYQDJlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upfh9Ok9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWiwvow+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6E3606A31D
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07ADB606A31D
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upfh9Ok9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1744D1F00936;
-	Sun, 13 Dec 2026 21:48:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWiwvow+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9B321F00936;
+	Sun, 13 Dec 2026 21:49:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198497;
-	bh=Fgu0t9Y3uVDAwTTNhPPiPFw2I45USvOfRsINypKGK6U=;
+	s=k20260515; t=1797198570;
+	bh=FcXpQIUDOmpNeh2h6kYoVQxtm3p78sbCpyohtUZJQcY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Upfh9Ok9PdHkaSK0eW1ob3o+VfyHm6BWfN3c9rwqpS05RJgK6kQhFlMtYVdXJcdiK
-	 gDZt9x0HoFiJKzPRGVsI7/iH0x5oWlmUK2MMyY5ERNJDr/nql5xArSJ2+/a1dNC/qB
-	 Wczv+ySvei0ecMCN/0M8XWdPQSaRR3wOBRiaRMCd6C5nLLEFWXp7erU4Dlh5+OGorN
-	 tiXhcGFsRUc+KvlFVCgdVqNh04Z3sSiFGhzFzzpQFfQNG8GgYYi1KR279hCKS2cqUb
-	 ghXb2GsOB9iH/5kMNkiGHvAEItKgAic0w5Iq3H7xkxYpzEY3HJ+z1pFjbVdqvfwL0E
-	 99CBzCToSGIpw==
-Message-ID: <sashiko-outbox-267324@kernel.org>
+	b=EWiwvow+NDrPINJW0IRdrwKid09Q0zoq9keg5MmKvHed/js+cdhNAgCfzMd3KKp5y
+	 bqh2Aebgfbrmi8jeQiuQ2cXQJ0SLyHQLzzpA6UHuqP5niQqVHEvVuE2pNVuuPu2hPt
+	 os74NyTtU+to4uVqoCidAthgnhLszx+uA+lPE9AvGKKvxo87nesglvjD6Y4yv9IUzQ
+	 6Rq6n8hVdDtiouCWWkuu/1y8lkCEn/IJs11cDgsbgqVaclnQSgRi/emCWANe7xTdHD
+	 NvQp5vtBe4fNhMp3NeKcw4iqjOCyhJQni9dL3sFvM/j08djqzobEkYnUgCV1B6ncNN
+	 NXD4TqCN0uJww==
+Message-ID: <sashiko-outbox-267325@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 14/20] HID: asus: add support for btn remapping
+Subject: Re: [PATCH v18 16/20] HID: asus: expose XG Mobile identity and
+ firmware information
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213212922.68817-15-denis.benato@linux.dev>
+In-Reply-To: <20261213212922.68817-17-denis.benato@linux.dev>
 References: <20261213212922.68817-1-denis.benato@linux.dev>
- <20261213212922.68817-15-denis.benato@linux.dev>
+ <20261213212922.68817-17-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,276 +61,184 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:48:16 +0000
+Date: Sun, 13 Dec 2026 21:49:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] HID: asus: hid_hw_power() in ally reset_resume self-deadlocks
-  runtime PM
-- [Medium] HID: asus: incomplete single-pair rollback in
-  button_remap_store()
-- [Low] HID: asus: unlocked read of turbo_support in
-  ally_create_button_attributes()
-- [Low] HID: asus: undisclosed writable macro sysfs ABI in commit
-  message
-- [Low] HID: asus: unnecessary heap allocations for remap and macro
-  sysfs attrs
-- [Low] HID: asus: apply button mappings after gamepad mode failure in
-  ally init
+- [Low] HID: asus: unbalanced sysfs_remove_group() on asus_xgm_init()
+  create error
+- [Low] HID: asus: asus_xgm_get_version() ignores short-read length from
+  asus_xgm_query()
+- [Low] HID: asus: asus_xgm_tlv_str() scans binary prefix and aborts on
+  first false match
 --
 
-commit 428806a14ebdbe5eeb4baf2161e4f722157b9a08
+commit f8261ec48476dd5c925ae02788af66bf92f9f9f2
 Author: Denis Benato <denis.benato@linux.dev>
 
-> HID: asus: add support for btn remapping
->
-> Add support for buttons remapping: the ability to assign different
-> button events to each one of the physical button on the device.
->
-> Each button exposes a remap_available sysfs attribute listing the
-> valid remap target names for the current gamepad mode: M1 and M2
-> can be remapped to anything at any time, while other buttons may
-> only be remapped to gamepad codes in gamepad mode and keyboard,
-> mouse and media codes in desktop mode.
->
-> When the gamepad mode is changed the firmware automatically restores
-> its internal defaults, so the software cache is refreshed to reflect
-> the hardware state.
->
-> Co-developed-by: Luke Jones <luke@ljones.dev>
-> Signed-off-by: Luke Jones <luke@ljones.dev>
-> Signed-off-by: Denis Benato <denis.benato@linux.dev>
-> Signed-off-by: Jonathan LoBue <jlobue10@gmail.com>
+HID: asus: expose XG Mobile identity and firmware information
 
-[Severity: Low]
-Should the commit message also describe the new writable macro sysfs
-attribute?
-
-Each button directory exposes a macro file alongside remap and
-remap_available, and gamepad_mode_store() resets and notifies it on mode
-changes.  Unlike remap, ally_remap_code_valid() accepts any code for
-macro regardless of gamepad_mode.
+This commit queries the XG Mobile firmware version and generation at probe
+time and exposes the station identity and version fields as read-only sysfs
+attributes on the HID device.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 1b013562aff09..9808cc3599d48 100644
+> index b9e8552770cd8..5c1e68e399b35 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> @@ -1035,12 +1040,215 @@ struct ally_turbo_config {
->  	struct ally_btn_turbo_params btn_m1;
->  };
+> @@ -5329,6 +5338,153 @@ static bool asus_xgm_is_supported_model(const str=
+uct asus_xgm_info *info)
+>  	return false;
+>  }
 > =20
-> +struct button_remap_attr {
-> +	struct device_attribute dev_attr;
-> +	enum ally_button_id button_id;
-> +	bool is_macro;
-> +};
+> +/**
+> + * asus_xgm_tlv_str() - Extract a "tag, length, data" field
+> + * @dst: destination buffer
+> + * @dst_len: size of @dst, including the trailing NUL
+> + * @buf: answer of a version query
+> + * @len: size of @buf
+> + * @tag: three-character tag to look for
+> + *
+> + * Return: 0 on success, -ENOENT if @tag is missing or its data does not
+> + * fit in @dst.
+> + */
+> +static int asus_xgm_tlv_str(char *dst, size_t dst_len, const u8 *buf,
+> +			    size_t len, const char *tag)
+> +{
+> +	const u8 *p =3D buf + ASUS_XGM_RESP_PAYLOAD;
+> +	const u8 *end =3D buf + len;
+> +	u8 n;
 > +
-> +#define to_button_remap_attr(x) container_of(x, struct button_remap_attr=
-, dev_attr)
+> +	/*
+> +	 * The payload starts with a binary prefix and then the fields.
+> +	 * The station pads between fields with 0xff, so the tag is sought
+> +	 * at every byte rather than walked as a packed list.
+> +	 */
+> +	while (p + ASUS_XGM_TLV_HDR_LEN <=3D end) {
+> +		if (!memcmp(p, tag, ASUS_XGM_TLV_TAG_LEN)) {
+> +			n =3D p[ASUS_XGM_TLV_TAG_LEN];
 > +
->  struct ally_btn_sysfs_entry {
->  	struct attribute_group group;
-> -	struct attribute *attrs[5];
-> +	struct attribute *attrs[8];
->  	enum ally_button_id btn;
->  	struct device_attribute attr_turbo_period;
->  	struct device_attribute attr_toggle_period;
-> +	struct button_remap_attr *remap_attr;
-> +	struct button_remap_attr *macro_attr;
-> +	struct device_attribute attr_remap_available;
-> +};
-
-[Severity: Low]
-Can remap_attr and macro_attr be embedded directly in struct
-ally_btn_sysfs_entry instead of being allocated separately?
-
-This isn't a bug, but entries is already allocated as an array of
-ALLY_BTN_MAX elements and embeds the sibling device_attribute fields by
-value.  Embedding remap_attr and macro_attr removes 32 kzalloc_obj()
-calls per probe, button_remap_attr_create(), the OOM unwind path, and
-both kfree() loops in ally_create_button_attributes() and
-ally_remove_button_attributes().
-
-[ ... ]
-
-> +			/*
-> +			 * Send mapping to device with the caveat that first
-> +			 * generation devices require individual button pair updates.
-> +			 */
-> +			if (ally_prefs.is_ally_x) {
-> +				ret =3D ally_set_button_mapping(hdev, pair);
-> +				if (ret < 0) {
-> +					*target_map =3D old_code;
-> +					hid_err(hdev, "Failed to set button mapping: %d\n", ret);
-> +				}
-> +			} else {
-> +				mode_map =3D &ally_prefs.button_mappings;
-> +				for (i =3D 0; i < ARRAY_SIZE(mode_map->button_pairs); i++) {
-> +					mode_map->button_pairs[i].pair_index =3D i + 1;
-> +					ret =3D ally_set_button_mapping(hdev,
-> +								      &mode_map->button_pairs[i]);
-> +					if (ret < 0)
-> +						break;
-> +				}
+> +			if (n >=3D dst_len ||
+> +			    end - (p + ASUS_XGM_TLV_HDR_LEN) < n)
+> +				return -ENOENT;
 > +
-> +				if (ret < 0) {
-> +					*target_map =3D old_code;
-> +
-> +					/*
-> +					 * Pairs are pushed one at a time. This pair
-> +					 * already reached the hardware when a later
-> +					 * pair is the one that failed: push it again
-> +					 * to recover the mapping presented to the user.
-> +					 */
-> +					if (i > pair_idx - 1)
-> +						ally_set_button_mapping(hdev, pair);
-> +
-> +					hid_err(hdev, "Failed to set button mapping: %d\n", ret);
-> +				}
-> +			}
-
-[Severity: Medium]
-Does the first-generation error path leave the MCU mapping table
-incomplete or out of sync with ally_prefs.button_mappings?
-
-On first-generation devices (!ally_prefs.is_ally_x), the forward path
-pushes all 9 pairs sequentially, yet on a mid-loop failure the rollback
-only re-sends the single modified pair when i > pair_idx - 1 (and skips
-recovery altogether when 0 < i <=3D pair_idx - 1).  Re-pushing all 9 pairs
-via ally_apply_button_mappings(hdev) would keep the hardware consistent
-with the 9-pair update requirement.
-
-The rollback ally_set_button_mapping() call also discards its return
-value, so a second transfer failure silently leaves the MCU with the new
-mapping while the cache reverts to old_code.  Finally, the comment above
-the if/else says first-generation devices require individual pair
-updates, which is the opposite of what the two branches do.
-
-[ ... ]
-
-> @@ -2499,11 +3306,11 @@ static void ally_btn_turbo_init_attrs(struct ally=
-_btn_sysfs_entry *entry)
-> =20
->  static struct ally_btn_sysfs_entry *ally_create_button_attributes(struct=
- hid_device *hdev)
->  {
-> +	size_t entries_attr_index;
->  	int i, ret =3D 0;
-> =20
->  	scoped_guard(mutex, &ally_prefs.lock)
-> -		if (!ally_prefs.turbo_support)
-> -			return NULL;
-> +		entries_attr_index =3D ally_prefs.turbo_support ? 4 : 0;
-> =20
->  	struct ally_btn_sysfs_entry *entries __free(kfree) =3D kzalloc_objs(*en=
-tries, ALLY_BTN_MAX);
->  	if (!entries)
-> @@ -2512,13 +3319,33 @@ static struct ally_btn_sysfs_entry *ally_create_b=
-utton_attributes(struct hid_dev
->  	for (i =3D 0; i < ALLY_BTN_MAX; i++) {
->  		entries[i].btn =3D i;
-> =20
-> -		if (!ally_btn_param(i)) {
-> -			hid_err(hdev, "Invalid button id %d for turbo attributes\n", i);
-> -			ret =3D -EINVAL;
-> +		if (ally_prefs.turbo_support) {
-> +			if (!ally_btn_param(i)) {
-> +				hid_err(hdev, "Invalid button id %d for turbo attributes\n", i);
-> +				ret =3D -EINVAL;
-> +				break;
-> +			}
-> +
-> +			ally_btn_turbo_init_attrs(&entries[i]);
+> +			memcpy(dst, p + ASUS_XGM_TLV_HDR_LEN, n);
+> +			dst[n] =3D '\0';
+> +			return 0;
 > +		}
 > +
-> +		entries[i].remap_attr =3D button_remap_attr_create(i, false);
-> +		entries[i].macro_attr =3D button_remap_attr_create(i, true);
-> +		if (!entries[i].remap_attr || !entries[i].macro_attr) {
-> +			ret =3D -ENOMEM;
->  			break;
->  		}
-> =20
-> -		ally_btn_turbo_init_attrs(&entries[i]);
-> +		sysfs_attr_init(&entries[i].attr_remap_available.attr);
-> +		entries[i].attr_remap_available.attr.name =3D "remap_available";
-> +		entries[i].attr_remap_available.attr.mode =3D 0444;
-> +		entries[i].attr_remap_available.show =3D btn_remap_available_show;
+> +		p++;
+> +	}
 > +
-> +		entries[i].attrs[entries_attr_index + 0] =3D &entries[i].remap_attr->d=
-ev_attr.attr;
-> +		entries[i].attrs[entries_attr_index + 1] =3D &entries[i].macro_attr->d=
-ev_attr.attr;
-> +		entries[i].attrs[entries_attr_index + 2] =3D &entries[i].attr_remap_av=
-ailable.attr;
-> +		entries[i].attrs[entries_attr_index + 3] =3D NULL;
+> +	return -ENOENT;
+> +}
 
 [Severity: Low]
-Can this unlocked read of ally_prefs.turbo_support race with
-ally_detect_capabilities() and go out of sync with entries_attr_index?
+Can asus_xgm_tlv_str() miss the real TLV entry if the 8-byte binary prefix
+or an earlier field happens to contain the 3-byte tag?
 
-ally_detect_capabilities() updates ally_prefs.turbo_support under
-ally_prefs.lock during probe.  If it changes from true to false between
-the scoped_guard() and the loop, entries_attr_index is 4 while
-ally_btn_turbo_init_attrs() is skipped, leaving attrs[0..3] NULL so
-sysfs_create_group() creates empty button directories (and the opposite
-transition overwrites the turbo attributes at attrs[0..3]).  Saving
-turbo_support to a local variable inside the scoped_guard(), or testing
-entries_attr_index !=3D 0, avoids both the data race and the mismatch.
+The scan starts at buf + ASUS_XGM_RESP_PAYLOAD inside the 8-byte binary
+prefix, and when a 3-byte match fails the length check it returns -ENOENT
+immediately instead of advancing p and continuing.  Starting past the
+8-byte prefix and continuing on an invalid length avoids false misses.
+
+Also, when fewer than ASUS_XGM_TLV_HDR_LEN bytes remain, the loop condition
+p + ASUS_XGM_TLV_HDR_LEN <=3D end forms a pointer past end; checking
+end - p >=3D ASUS_XGM_TLV_HDR_LEN avoids out-of-bounds pointer arithmetic.
 
 [ ... ]
 
-> @@ -3049,6 +3885,9 @@ static int hid_asus_ally_init(struct hid_device *hd=
-ev)
->  			if (ret < 0)
->  				hid_warn(hdev, "Failed to restore turbo parameters: %d\n", ret);
->  		}
+> +static int asus_xgm_get_version(struct hid_device *hdev,
+> +				struct asus_xgm_info *info)
+> +{
+> +	size_t len =3D asus_report_len(hdev, FEATURE_KBD_LED_REPORT_ID2);
+> +	int ret;
 > +
-> +		if (ally_prefs.initialized)
-> +			ally_apply_button_mappings(hdev);
->  	}
-> =20
->  	hid_hw_power(hdev, PM_HINT_NORMAL);
+> +	if (!len)
+> +		return -EINVAL;
+> +
+> +	u8 *buf __free(kfree) =3D kzalloc(len, GFP_KERNEL);
+> +	if (!buf)
+> +		return -ENOMEM;
+> +
+> +	ret =3D asus_xgm_query(hdev, ASUS_XGM_QUERY_VERSION, buf, len);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (len <=3D ASUS_XGM_RESP_HDR_LEN ||
+> +	    buf[ASUS_XGM_RESP_OPCODE] !=3D ASUS_XGM_CMD_QUERY ||
+> +	    buf[ASUS_XGM_RESP_SUBCMD] !=3D ASUS_XGM_QUERY_VERSION)
+> +		return -ENODEV;
+> +
+> +	asus_xgm_tlv_str(info->generation, sizeof(info->generation),
+> +			 buf, len, ASUS_XGM_TAG_GENERATION);
+> +	asus_xgm_tlv_str(info->firmware_version, sizeof(info->firmware_version),
+> +			 buf, len, ASUS_XGM_TAG_FIRMWARE);
+> +
+> +	return 0;
+> +}
 
 [Severity: Low]
-Should ally_apply_button_mappings() be skipped when
-ally_set_gamepad_mode() fails?
+Should asus_xgm_get_version() validate the header and TLV bounds against
+the byte count returned by asus_xgm_query() instead of len?
 
-Button mappings are mode-specific, so if ally_set_gamepad_mode() fails
-during reset-resume while the cached mode is keyboard mode, calling
-ally_apply_button_mappings() unconditionally pushes desktop mappings to a
-controller that stayed in its reset default mode.
+asus_kbd_get_report_locked() returns the actual transfer length from
+hid_hw_raw_request() while zero-padding the rest of buf.  On a short read,
+checking len lets a truncated response pass the header and TLV length
+checks and exposes zero-padded strings in dmesg and sysfs instead of
+rejecting them.  Using min_t(size_t, ret, len) bounds parsing to the bytes
+actually received.
 
-[Severity: High]
-Does calling hid_hw_power(hdev, PM_HINT_FULLON) on the
-hid_asus_ally_reset_resume() path self-deadlock runtime PM?
+[ ... ]
 
-When runtime autosuspend is enabled on the USB device and a runtime
-reset-resume runs, udev->dev is already in RPM_RESUMING while intf->dev
-is still RPM_SUSPENDED:
+> @@ -5645,9 +5801,29 @@ static int asus_xgm_init(struct hid_device *hdev, =
+struct asus_drvdata *drvdata)
+> =20
+>  	drvdata->xgm_info =3D info;
+> =20
+> +	ret =3D asus_xgm_get_version(hdev, info);
+> +	if (ret < 0)
+> +		hid_warn(hdev, "Failed to query XG Mobile version: %d\n", ret);
+> +	else
+> +		hid_info(hdev, "XG Mobile: firmware %s, generation %s\n",
+> +			 info->firmware_version, info->generation);
+> +
+> +	/*
+> +	 * The attribute group is not devm-managed: a creation failure is
+> +	 * fatal and unwound through asus_xgm_init_err, while on the unbind
+> +	 * path the removal is gated on xgm_info exactly like the creation.
+> +	 */
+> +	ret =3D sysfs_create_group(&hdev->dev.kobj, &asus_xgm_attr_group);
+> +	if (ret) {
+> +		hid_err(hdev, "Failed to create XG Mobile attributes: %d\n", ret);
+> +		goto asus_xgm_init_err;
+> +	}
 
-rpm_resume(&udev->dev, 0)
-  udev->dev.power.runtime_status =3D RPM_RESUMING
-  usb_runtime_resume() -> usb_resume_both() -> ...
-    hid_asus_ally_reset_resume()
-      hid_asus_ally_init()
-        ally_apply_button_mappings() -> ... -> asus_kbd_set_report()
-          hid_hw_power(hdev, PM_HINT_FULLON)
-            usbhid_power() -> usb_autopm_get_interface()
-              rpm_resume(&intf->dev, RPM_GET_PUT)
-                rpm_resume(&udev->dev, 0)  <-- blocks forever on wait_queue
+[ ... ]
 
-Because parent udev->dev is RPM_RESUMING rather than RPM_ACTIVE,
-rpm_resume(&intf->dev, RPM_GET_PUT) cannot take the no_callbacks fast
-path and calls rpm_resume(&udev->dev, 0), which sleeps uninterruptibly on
-udev->dev.power.wait_queue and wedges the device until reboot.  The same
-hid_hw_power(hdev, PM_HINT_FULLON) call is also reached directly from
-hid_asus_ally_reset_resume(), ally_gamepad_check_ready(), and
-hid_asus_ally_init() itself; the reset-resume path and its restore
-helpers need a no-PM report path that does not call hid_hw_power().
+> @@ -5680,6 +5856,8 @@ static int asus_xgm_init(struct hid_device *hdev, s=
+truct asus_drvdata *drvdata)
+> =20
+>  	return 0;
+>  asus_xgm_init_err:
+> +	sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
+> +	drvdata->xgm_info =3D NULL;
+>  	drvdata->xgm_led =3D NULL;
+>  	return ret;
+>  }
+
+[Severity: Low]
+Does the sysfs_create_group() error path call sysfs_remove_group() on a
+group that was never created?
+
+sysfs_create_group() already cleans up any partially created files on
+error, and sysfs_remove_group() expects the group to have been created
+first.  Jumping past sysfs_remove_group() (or clearing drvdata->xgm_info
+and returning directly) avoids the unbalanced removal.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213212922.6881=
-7-1-denis.benato@linux.dev?part=3D14
+7-1-denis.benato@linux.dev?part=3D16

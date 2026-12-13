@@ -1,57 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178004;
-	b=k+/FlPeOAHF3f/W9uFKYcO47rMXNufhjzzL8zAorSSCZXlvfu2vMT+tx3rl1LsZ9MnGj
-	 NEFs8nTUHzsvtdGC8c6fZ56xYkMaxVREqDPs4civ0LLY0MqQxo1NIvBBtWZ6/9WDxeKUA
-	 788xw0Un6C69rhQMHRPAiplhVb3XMF+nsXFFXaf4AJ6ETy3L5Znwsdh5z87KKH1F6ECQ/
-	 q1Slp797wsd3riAp95jt2u5E1lBk6H5Rg1v6nnSp/APgDD1CHwxmKrJ/TVDvGdlJCJ8G5
-	 EB5qkbDrjruZBJkFoPRNAiyaw4SpWWJCPKY/MhjS5YeV80FTLrRnwqwIRf2rJLGEFvA==
+	t=1797181759;
+	b=yzHPdPzSB42/tAPjkMN6mZDYwrfdmZyoArHt3rk3aahZ5fv5rSvvk2M8qfu7av8P2ZpY
+	 6bPSn7sV4gv/0WxnHU1BjDWeyr3zweMc8jFKUZfdLc8D9sV+EDhsxSW1LR/cq+fhoFwRV
+	 WsyH1dSmtWK7pR3q0D5f7lxbOiBnHNU7VHFxdubdCyeo1QN0gDeuD7V37uDo2StH+Tzzx
+	 VsD3VlpB6AiYHeKNnIPbEx9Q9zw0vtUt7VG9vdfACO3Z9CJ/uPk/8S5iQEOUdVKpLQv1o
+	 CWjdVxzdCHYmLrEtqSSYkt1/qeKqRPDYTFu+FV6k2AnLQvAX5eo3B/UivbmSCV4HnJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178004;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=L8Z+VKhL0olXVKHtXBUAmRPK56UZqOscYRQPMdMfOww=;
-	b=q/kghyUopBE3tZlSJT+gXdjnOmXtjPZ3mGPC7dz1xoPqmt/ce2xh4YiHz/eIbuYULCdy
-	 5EJjMR9/6lQ2vBX9F+48tWmuc9tsxiJBmCfCBx9TI+3OY7E4t62uvtmQPEQu4aWZcmrXD
-	 2Jg8z5ntriKn6cFVnRS95wPLjEssvCvNXuH/DYr0+DOA1skpsE08ZsuI8ButDu6LQ3ob2
-	 sgx+1b3sNLLO9MGDG+D5b9IbyoBNwpHUk1TaiBrycYy97jt/fRAcrKVecLZ4Xt3flroZv
-	 DnUajkAmOt9c+2XrVLTju2VtAQNc0mYSSdY8EY8jaBtetN0W+LdHg+RCxSiKpn+kcRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181759;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3dBhXQ3wHNCNEa/hQ39e6KhG56gp3vdYHWBm6e7b8ok=;
+	b=hczFCumWZp8r6A2kl3q/WyEJVHQhbONHPdiUdBHmoTOYzxu+UJljzy6MQ4D9XXsBCaw7
+	 L9UEXxzBpPOfSiJ3xzmXKoiBeMcmmJ5ZevXUYxM/PtHMZX0OXJ5/OXzYfp0QhS0amlemD
+	 304FpTBd6VE2vkHgeYTnXcy007tRTvSA/r3KZZtGExHjNt1yVqXAW2+LY1gXkOAmfhESv
+	 p/F0DY5lxSb/ZY0ngDggaNLo1eCg0r2eNM3zuY9HdMH14LYdpm8bs8pfKFABze20xR3ir
+	 nkb+QXjwIcYXY/Vq4jE+7ZNUR0e+g1QjhPvm3BUZ5qMo9VhpbW4Tw8rkgb/Kmy4pzrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5q0wO+t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34o0k6i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54AF5606A31D
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 16:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D56606A31D;
+	Sun, 13 Dec 2026 17:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5q0wO+t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04D21F00936;
-	Sun, 13 Dec 2026 16:06:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34o0k6i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FB3D1F00936;
+	Sun, 13 Dec 2026 17:09:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178004;
-	bh=L8Z+VKhL0olXVKHtXBUAmRPK56UZqOscYRQPMdMfOww=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g5q0wO+tSCk2/dVmUlPhaHEUtBUmirugQPVAz64OYwyvSie+4KkTZzi8Q3zPe/sBb
-	 JO8pVZU5ylxrOvB54jMFpX+Hf2sUN5okIHJGVbzmxdBHfeepLO8eMRQN+99gGFxSbf
-	 FjVv6LFcP7WTv373+bmGO0tZAJi5dM59U2+4cx9mwlvtscNLzVXGW52LpMyj1ok7Cm
-	 y3RqvRCfT8sWoaaG+utmseeVZP0UEaCG2tVoKCfNThFs78oBYt09UORCDLXWGu0VcQ
-	 5QXhxsxFLHW4D+6VJYEZL0kZdBC4sM4Ib1YYC8PZEp0LOmpAsmA9jO6wJJJ0VJLX6/
-	 niO3lat7icA4w==
-Message-ID: <sashiko-outbox-266927@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] iio: pressure: hid-sensor-press: Validate
- raw_len before reading samples
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-input@vger.kernel.org
-Cc: dmitry.torokhov@gmail.com
-In-Reply-To: <20261213155700.3055130-4-lee@kernel.org>
-References: <20261213155700.3055130-1-lee@kernel.org>
- <20261213155700.3055130-4-lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797181758;
+	bh=3dBhXQ3wHNCNEa/hQ39e6KhG56gp3vdYHWBm6e7b8ok=;
+	h=From:To:Cc:Subject:Date;
+	b=m34o0k6i+uzrjTNAilBQTGnkrWQDffiMe4I13KmfpGkzAPXMV0r1YJEgyznzvOVb5
+	 k1WRBPxa5AP6TMvOhLIBQE0wAYqsIB1TAwUWCsIZQPOb/8C5kDYCEkQwl7eSBwJpVB
+	 V0R+yzjvII2EPAHCd/jcC/pzSy+kQz9ae9BAW2gcVQS8VNlQ1Z1LZgFlyz4ANRO+bl
+	 Chp+q72cHNYXhqAUTri4nvSmRZ6W4O7OTzIqJMYY6UZVo2i69mA/7kKDXUp+D6KVgn
+	 nk2t7FfayJglIZmegVOQGkMRHWjAkz+ZqBZUqfQA9IaCov80+n7FsgMk4+ZBMId7s6
+	 CroHyFYWgHDjw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	bpf@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Barnab=C3=A1s=20P=C5=91cze?= <pobrn@protonmail.com>,
+	=?UTF-8?q?Beno=C3=AEt=20Sevens?= <bsevens@google.com>,
+	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
+	"He, Bo" <bo.he@intel.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	"Zhang, Jun" <jun.zhang@intel.com>,
+	Andreas Gal <gal@cs.uni-magdeburg.de>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bastien Nocera <hadess@hadess.net>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Charles Wang <charles.goodix@gmail.com>,
+	Dexuan Cui <decui@microsoft.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Jiangshan Yi <yijiangshan@kylinos.cn>,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	linux-hyperv@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Lopez Casado <nlopezcasad@logitech.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	message to <vojtech@ucw.cz>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Michael Haboustak <mike-@cinci.rr.com>,
+	Pan Chuang <panchuang@vivo.com>,
+	Rishi Gupta <gupt21@gmail.com>,
+	Roderick Colenbrander <roderick.colenbrander@sony.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Stefan Achatz <erazor_de@users.sourceforge.net>,
+	Vojtech Pavlik <vojtech@suse.cz>,
+	Wei Liu <wei.liu@kernel.org>,
+	Zhang Lixu <lixu.zhang@intel.com>
+Subject: [PATCH v3 0/9] HID: Fix locking, lifetime, and packet validation bugs
+Date: Sun, 13 Dec 2026 17:08:08 +0000
+Message-ID: <20261213170910.3500930-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,96 +91,96 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 16:06:43 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] iio: hid-sensor-press: rejected raw_len still pushes zero/stale
-  buffer samples
-- [Low] iio: hid-sensor-press: missing Fixes tag for timestamp channel
-  commit
---
+These issues were reported by Sashiko.
 
-commit c6fb527216626838c680ffc045a876575e60cd4c
-Author: Lee Jones <lee@kernel.org>
+This series addresses nine Critical and High severity reports across HID
+core and HID drivers, rebased onto linux-next.  The fixes cover
+driver_input_lock protection in hid_check_keys_pressed() and
+HID_KEYS_PRESSED cleanup in usbhid, rxbuf/raw_event synchronisation in
+mcp2221 and logitech-hidpp, synchronous read teardown in hid-sensor-hub,
+USB device resolution in roccat-pyra, VMBus packet bounds validation in
+hid-hyperv, SPI package size validation in hid-goodix-spi, raw report
+descriptor locking in hid-debug, and DualSense output worker teardown in
+hid-playstation.
 
-> iio: pressure: hid-sensor-press: Validate raw_len before reading samples
->
-> press_capture_sample() unconditionally dereferences raw_data as u32 or
-> s64 without checking raw_len, causing out-of-bounds reads on short HID
-> reports.
->
-> Handle 1-, 2-, and 4-byte pressure fields explicitly (returning -EINVAL
-> on unsupported lengths), and require raw_len =3D=3D sizeof(s64) for
-> timestamps.
->
-> Fixes: f64a799b8a49 ("iio: hid-sensors: Added Pressure Sensor driver")
-> Closes: https://sashiko.dev/#/bug/linux-47e5af2a-d772-46e3-a9ec-eef6a3b60=
-420
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+v2 => v3:
+ - Rebase onto latest linux-next
+ - Drop hid-wacom mode-change patch (requires deeper locking rework to
+   avoid racing hidraw_disconnect() without driver_input_lock)
+ - hid-core (patch 1): return -EBUSY on down_trylock() contention, leave
+   HID_KEYS_PRESSED unchanged on -EBUSY in hid_irq_in(), and clear
+   HID_KEYS_PRESSED on usbhid_close() / usbhid_stop()
+ - hid-hyperv (patch 6): log rate-limited errors (pr_err_ratelimited())
+   when packet or report bounds checks fail per Michael Kelley (smoke
+   tested on Hyper-V); drop Hamza Mahfooz's v1 Reviewed-by following the
+   code change
 
-[Severity: Low]
-This patch also fixes the unchecked timestamp read in the
-HID_USAGE_SENSOR_TIME_TIMESTAMP branch.  Should it also include:
+v1 => v2:
+ - Rebase onto latest linux-next and fold v1 review tags
 
-  Fixes: 3304d2b69a36 ("iio: hid-sensor-press: Add timestamp channel")
+Cc: "Barnabás Pőcze" <pobrn@protonmail.com>
+Cc: "Benoît Sevens" <bsevens@google.com>
+Cc: "Filipe Laíns" <lains@riseup.net>
+Cc: "He, Bo" <bo.he@intel.com>
+Cc: "K. Y. Srinivasan" <kys@microsoft.com>
+Cc: "Zhang, Jun" <jun.zhang@intel.com>
+Cc: Andreas Gal <gal@cs.uni-magdeburg.de>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Bastien Nocera <hadess@hadess.net>
+Cc: Benjamin Tissoires <bentiss@kernel.org>
+Cc: bpf@vger.kernel.org
+Cc: Charles Wang <charles.goodix@gmail.com>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Jiangshan Yi <yijiangshan@kylinos.cn>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-hyperv@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-iio@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: Lopez Casado <nlopezcasad@logitech.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: message to <vojtech@ucw.cz>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>
+Cc: Michael Haboustak <mike-@cinci.rr.com>
+Cc: Pan Chuang <panchuang@vivo.com>
+Cc: Rishi Gupta <gupt21@gmail.com>
+Cc: Roderick Colenbrander <roderick.colenbrander@sony.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Stefan Achatz <erazor_de@users.sourceforge.net>
+Cc: Vojtech Pavlik <vojtech@suse.cz>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Zhang Lixu <lixu.zhang@intel.com>
 
-> diff --git a/drivers/iio/pressure/hid-sensor-press.c b/drivers/iio/pressu=
-re/hid-sensor-press.c
-> index 8b41e14619933..2df8275e04325 100644
-> --- a/drivers/iio/pressure/hid-sensor-press.c
-> +++ b/drivers/iio/pressure/hid-sensor-press.c
+Lee Jones (9):
+  HID: core: Protect hid->inputs traversal in hid_check_keys_pressed()
+  HID: mcp2221: Synchronise rxbuf access against raw_event callback
+  HID: logitech-hidpp: Synchronise send_receive_buf against raw events
+  HID: sensor-hub: Serialise synchronous read teardown under data->lock
+  HID: roccat: pyra: Resolve USB device from parent in actual_profile
+  HID: hyperv: Validate VMBus packet and payload bounds on receive
+  HID: hid-goodix-spi: Validate package sizes in goodix_hid_irq()
+  HID: debug: Hold driver_input_lock while dumping raw report descriptor
+  HID: playstation: Cancel DualSense output worker on create failure
 
-[ ... ]
+ drivers/hid/hid-core.c           | 16 ++++++---
+ drivers/hid/hid-debug.c          | 12 ++++---
+ drivers/hid/hid-goodix-spi.c     | 34 +++++++++++++------
+ drivers/hid/hid-hyperv.c         | 21 ++++++++++++
+ drivers/hid/hid-logitech-hidpp.c | 58 +++++++++++++++++++++-----------
+ drivers/hid/hid-mcp2221.c        | 47 ++++++++++++++------------
+ drivers/hid/hid-playstation.c    |  1 +
+ drivers/hid/hid-roccat-pyra.c    |  9 +++--
+ drivers/hid/hid-sensor-hub.c     | 29 ++++++++++++----
+ drivers/hid/usbhid/hid-core.c    |  7 ++--
+ 10 files changed, 162 insertions(+), 72 deletions(-)
 
-> @@ -181,12 +182,27 @@ static int press_capture_sample(struct hid_sensor_h=
-ub_device *hsdev,
-> =20
->  	switch (usage_id) {
->  	case HID_USAGE_SENSOR_ATMOSPHERIC_PRESSURE:
-> -		press_state->scan.press_data =3D *(u32 *)raw_data;
-> +		switch (raw_len) {
-> +		case 1:
-> +			press_state->scan.press_data =3D *(u8 *)raw_data;
-> +			break;
-> +		case 2:
-> +			press_state->scan.press_data =3D get_unaligned_le16(raw_data);
-> +			break;
-> +		case 4:
-> +			press_state->scan.press_data =3D get_unaligned_le32(raw_data);
-> +			break;
-> +		default:
-> +			return -EINVAL;
-> +		}
->  		ret =3D 0;
->  		break;
->  	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
-> +		if (raw_len !=3D sizeof(s64))
-> +			return -EINVAL;
->  		press_state->timestamp =3D hid_sensor_convert_timestamp(
-> -			&press_state->common_attributes, *(s64 *)raw_data);
-> +			&press_state->common_attributes,
-> +			get_unaligned_le64(raw_data));
->  		break;
->  	default:
->  		break;
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-[Severity: Low]
-When press_capture_sample() returns -EINVAL for an unsupported raw_len,
-does press_proc_event() still push zeroed or stale press_state->scan data
-to the IIO buffer?
-
-sensor_hub_raw_event() ignores the return value of capture_sample() and
-unconditionally invokes send_event().  Because press_proc_event() only
-checks data_ready, a rejected sample still reaches
-iio_push_to_buffers_with_ts() with whatever was left in press_state->scan.
-
-press_parse_report() also does not check that st->press_attr.size is 1, 2,
-or 4 at probe time, so a descriptor with an unsupported width (such as 3
-bytes) registers and emits zeroed readings.  Validating st->press_attr.size
-at probe or tracking whether a valid sample was captured would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213155700.3055=
-130-1-lee@kernel.org?part=3D3

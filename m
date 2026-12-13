@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797150862;
-	b=aKntT24MRbkOt5RZzySIwCEbXppWISOOJbUSt0d9zpUIAHskvqjWg/qu28SI3EsQv7ph
-	 qpqC+FFf5qH1Vtq5rE8PxNZ4F2FfCk+Ka9Ovf7lQM3Q3jgib4znS/iPINlZSAdlKyYO36
-	 llhGxQ3irgBTJL7jlrcHmVWBuavagcqESO/os+rAH3/iZZp6TOl2C4JkNPOWAB+q+B++1
-	 ZFW5g3IyB5vpoA3XHOx1fqpfIpJJ4ExQD1brwV081ZdDYq1rGgM9kFN8QYOdOZuRtw9MJ
-	 cq72wgf7/YIt3fpOxnbVy7xKd2WvPvtiB70rHwLtqduuk4JWrbBvTvJoI4GWXnAiXDQ==
+	b=kClnUm9L7javnlSo5sZIj6vXqbwdMZAUMUlpzTZl1dt0/Yl/EFwres0npgzgrK0WJ/nQ
+	 Mxy6eOoWyKlihZLJhT3XtJ3dDqIcD+yXr4fpggVPtAVOVkz2dGSLBtEeuzba+mt2KjPhl
+	 qIHpmABWbx8yB8jnWzwSkJ12SQJmHdcqUPXBPDZxmn2bAwg5b6TUMwa+/U4i5l0wkNyyK
+	 xRrvJtpUwh0JjHUZRb7R39aLmuwz77DvBKdmaOvRrfxZEL8NS4O4lVssxHB8Ufd4Km06O
+	 av2/E7gioLb1U6sYCFxnBQZhtK91CsApxeauoIVv80l2U3u5TV5gx3qmCDTW4aUJj0Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797150862;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I5hYcd5nPx8qptTsyNmwOm3J2Iy09E4t7NO8t1cQNsc=;
-	b=GFbNlDpAOM+zvAn42qWnqQ0Sis4Xh5PZk3XBulnc8uq21DqE5tZuEKELIMuWHH8qFiwR
-	 V4UEoayEf1D6k+xMK3ijU28VhIlIhKKt8foUYIOVIlbW8g/KZlYAXBpX0dOhZgxuynOtH
-	 6TQmrn8tQTSAUQYA1h+X96MvjYMvb4sSjH5r7Mgkw//tDUvgv2hjrjszxcKCXkKVExixP
-	 dCViNpa3VFDLlxxMp1zlnJzsHk/Fjj+oldIGRSAiBxwspM5UoyS34XuBOM0vKeK21PwsI
-	 A0k4grpqLe/LqxAT2rpktJDYGimB41ymCFaDLSD84DBCOXjcvbgx5sANh/hr+7+lHLw==
+	bh=2SwFxMSCeHIWCFd4y3cop0dECvcJqL/gjz1oS5+OMNI=;
+	b=Pqan85wHUvlkt03E+Oo/0icBoWM5mg+9VjCBlTJTw4hyaRlo+Z+gXqGCsgr7D+h8eK9E
+	 OLrsJ0Bvy6/D2kqmYoIlJE6yJZyWzPyaVZzLPWOlNEHdKZPfkEo2hgp79XSrgkz0roJjV
+	 5nYFuOxkqc6snYY+rpYoL2pDvYgMv85c9y674ZuOojJjVu8Ew03GtMl0DRFrnZmc9GqfX
+	 glbLlvu+f7t+G18BCo7D1vt5GtwdsgAfWH7BmZmPEajZ72mi+8Ca+Hj2vQ3G4xgSrgM+j
+	 rlcx69+0y0r4xXjTydPaN9RZxWDEqP967ay+5APS7v7Wio7zOHFFAgPLnm7Tunm37lg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTEbmk7q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFQaXfLu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E89D606A331;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8522C6077901;
 	Sun, 13 Dec 2026 08:34:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTEbmk7q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BFQaXfLu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150861;
-	b=W5xCoZmFo41jGGu0kn1jc4sXAASMP1rTxA7T/6g+w+uKkWgYOP3GdwHwJ/rlZxoI2Igr
-	 mNGojfLIa18g7lIDAMiaGCzA61rrnYFbufEX3Hn8Wp3N9oLS3x4pk7A25LLzms1hK6emT
-	 65wKmfmyX/233zGC/EsUO+fFlJhPDj/0gTDuyCsqhWc+DwZ+2oyHENFapcHHCnS288beF
-	 gq0SXNtCqIYo45QQn1JE6evkKtyZzledhiMDOte37oFbTSOgDweimf2w6FeDFzVO/DpdO
-	 6Fdl5qk8CAE+jBuHEB2G1AIUdAVkfwdrI3LEQVszvYMslw60fy8kmaW6HuCAxvHaOAA==
+	t=1797150862;
+	b=egF/RXWhAxz2nsivTZ4YHrKsqrVWpC68yiVIohdwO97f58ildN6R/k4klOCt98zAk22v
+	 mrz3HxMtEGZ6ILfuh/tEW/PaAnt6Q2OTvhOTfrwNjXmeGvI7WKPqYsycv2iWzjgyy1Yv6
+	 QJTL6nFT9fS4VXIpS7hxaaGGZ1XtSuuG9HEqzvMiswRg8C9X17ivJh3t62WsO6J5BR369
+	 L3TZflzx1KLJdBkiEKKs6FkfptQRx7nQvYd8WVu1RtZByeSbRSe63O+ar1l+6PVwt+08L
+	 +5BOMYylSrCqNrj1V2JvZ06ys6DQr+JXZ4y+mCOeHSIF6l9dd/cJz8TJICis2YQd6Gg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150861;
+	c=relaxed/relaxed; t=1797150862;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I5hYcd5nPx8qptTsyNmwOm3J2Iy09E4t7NO8t1cQNsc=;
-	b=FkgBJgHSZSFYPzYvXpoM9ps6OZ2f7gww1OK9uUxf0m7X41dmSrnBIhjgMZsd5j9It9wx
-	 yTnn+OQph4xUh9b/7iK9fhf2sfOY8wc62KPjBZWfM0VEcEL5i7QY/c++guw6Bl/6Vhom3
-	 2slZLJYzufDosttfw+WVm3i3zPe2DHgSvMyjLumtJ5ZG48UQjG8f9CKLsmsneQ+Y0XCfm
-	 Vkw1vcqXOH9y2o+IqnpkVNQovPlAQugPTe6Q8Ihjm4dDpIyFCEYrsW27MMRUn+JkXl5Sj
-	 Z7+nzV1Pxk3p/f8hhwxYDw43dz2tbX9xn7zI7RDbyLFE4bd5nEb5zHbS0iLduHn1JqQ==
+	bh=2SwFxMSCeHIWCFd4y3cop0dECvcJqL/gjz1oS5+OMNI=;
+	b=ueKBCI0mpK107mvq4q/kdnCkbR4sBqjHEFuqY1zPGZgKiD4B3jCcwckfBF5bVxK+ztnv
+	 Oh5dqJU8ZBoXvH6/Fkaa6rYc2egnvDi5X84xfyyjmr3CJO3Qu64+qIjWHUazDq4oR7Xiv
+	 3mM8UX7BZbN7ECvoSjf+oAUFwMzJsMtyNbk79yX4kjthKW3x7S7y0PtOn6BXVczq6Yh14
+	 II7sVv4MIpNNgqw9Vy2ZMPwk0uGZHspjOTiyelziAgmasTzr3/eSvr5JecZIC/utV1SKv
+	 ZhXD8NLCYW6LdsEbVKkTtuQCj5Z9NFwwl9JO+G+TTYu9JgS1yIqbFZgTlq4YcXNq7Bg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D1FA51F01566;
-	Sun, 13 Dec 2026 08:34:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1028B1F01569;
+	Sun, 13 Dec 2026 08:34:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150861;
-	bh=I5hYcd5nPx8qptTsyNmwOm3J2Iy09E4t7NO8t1cQNsc=;
+	s=k20260515; t=1797150862;
+	bh=2SwFxMSCeHIWCFd4y3cop0dECvcJqL/gjz1oS5+OMNI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RTEbmk7qZ+pmSFCBWc+3CPdtVmlzTP/BZqQIX6PW+DaTHPx+kOE3ridm+m5vWlT/e
-	 qlW0bAh0TmMoObM1+AegKhK0OC3xL1CmX2bcaJWqpxs6IW+ew1sOiekwiDJarhmNG8
-	 KpCxTbrwKuxYqho/3tD/WS672YFPXc3z5Oym2iuqmKFIanC+QQcJIwnzuQuE7xQCKU
-	 9Z+s960wMw+jdGAk3cpT8Z5t9w1U77RE8TVl1BIkLrC05lOjYqgpAwMG6czUwEGMhl
-	 DRumHmIdAIFdSz2xSTL3rI0zq0UqjCFvG4P/7u1DRNH74UOQpWreT+LOx8yyiOOq4g
-	 FTRe+SFoTUTAQ==
+	b=BFQaXfLu+4xDUtt67PSdJLVAoOHt5qBlWdwIm8qNmzX34DoiTQJgwNfnHVJmc4Kfd
+	 C24jIC/OZbUFGiSF2cqV8EFcQK2usu40WlBKrGgBRGojvXEO/hE9A0wAsNkJ6EpVyt
+	 f4i1Pw48VeiMxAbYyXy553J3jG0nS7g6roYv+/nrQykRFNbbHQilzJ91Pt6Vm8KDxO
+	 lV9dmqfN19+xKKJp5qyK2zUIT6Q1ZshbT9i60ak5bYuNQElfs7XT1dDUt9d72fGhX7
+	 nvopnyW8M1dYSqFXx4+LMCC6k2ZGcQEZFPVgbHWaX3EWE1285EPM22H6TOrameHUna
+	 CFm1+RmUJw9Rg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5F66253350;
+	by lkml.kernel.org (Postfix) with ESMTP id 9226F5334C;
 	Sun, 13 Dec 2026 08:34:20 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:04:19 +0530
-Subject: [PATCH 1/3] dt-bindings: input: mediatek,pmic-keys: Add MT6363
+Date: Sun, 13 Dec 2026 14:04:20 +0530
+Subject: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by the
+ interrupt
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
+Message-Id: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
 References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
 In-Reply-To: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
@@ -97,11 +98,11 @@ Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
  linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150858; l=1918;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150858; l=1599;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=oAI3qEmNjzsToh0eJoX0nyjUn6vg7VpoiVRy0gLmfEo=;
- b=XcP371LRhu1U1v3eLYDmrSFrBl344v8jAPWw0hXT14P3RYIhmAc3HCn4RMkfSB0ixnBStMDQN
- uoXWtfd6Zm3A8ar6XvkMbQC/w5r1CzynnviihEi7qy8UWoU1Q0kO4KT
+ bh=2qgfb/up7q3jxQpMeiff6R42qLPLYEwYo7XVu6lQ+xM=;
+ b=DG8ZqrUn89f4z3W0IRcVdDaAc6t71Yxi0QmZ6YIYHi7z059HKku0Iy8exIidjGn9wTH3IAqzK
+ bnAbxrjIcc+DvmHhsCiJOnQP9RSnNu2/4fu5zp9GxpW4/JSARB97VXd
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -112,67 +113,47 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add the keys of the MT6363 SPMI PMIC. Their press and release interrupts
-come from the interrupt controller of the PMIC and, unlike on the MT6397
-family, are described in the keys node.
+With separate press and release interrupts, the interrupt already says
+what happened. The debounced status read back may have changed again by
+the time the threaded handler runs, which is likely on a slow bus such
+as SPMI, and a quick press is then reported as two releases or two
+presses.
+
+Use the interrupt when there is a release interrupt.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../bindings/input/mediatek,pmic-keys.yaml         | 28 ++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ drivers/input/keyboard/mtk-pmic-keys.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-index 140a862ecfbe..920f6510fb2a 100644
---- a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-+++ b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-@@ -11,6 +11,21 @@ maintainers:
+diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
+index 6f14318f3b87..401e7143185e 100644
+--- a/drivers/input/keyboard/mtk-pmic-keys.c
++++ b/drivers/input/keyboard/mtk-pmic-keys.c
+@@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread(int irq, void *data)
+ 	struct mtk_pmic_keys_info *info = data;
+ 	u32 key_deb, pressed;
  
- allOf:
-   - $ref: input.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          const: mediatek,mt6363-keys
-+    then:
-+      description:
-+        The interrupts of the MT6363 keys come from the interrupt controller
-+        of the SPMI PMIC, and are given in the keys node.
-+      required:
-+        - interrupts
-+        - interrupt-names
-+    else:
-+      properties:
-+        interrupts: false
-+        interrupt-names: false
+-	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+-
+-	key_deb &= info->regs->deb_mask;
+-
+-	pressed = !key_deb;
++	/*
++	 * With separate press and release interrupts the interrupt tells
++	 * what happened; the debounced status may already have changed again
++	 * by the time a slow bus (SPMI) gets to read it.
++	 */
++	if (info->irq_r > 0) {
++		pressed = irq == info->irq;
++	} else {
++		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
++		key_deb &= info->regs->deb_mask;
++		pressed = !key_deb;
++	}
  
- description: |
-   There are two key functions provided by MT6397, MT6323 and other MediaTek
-@@ -31,12 +46,25 @@ properties:
-           - mediatek,mt6357-keys
-           - mediatek,mt6358-keys
-           - mediatek,mt6359-keys
-+          - mediatek,mt6363-keys
-           - mediatek,mt6397-keys
-       - items:
-           - enum:
-               - mediatek,mt6365-keys
-           - const: mediatek,mt6359-keys
- 
-+  interrupts:
-+    minItems: 2
-+    maxItems: 4
-+
-+  interrupt-names:
-+    minItems: 2
-+    items:
-+      - const: powerkey
-+      - const: powerkey_r
-+      - const: homekey
-+      - const: homekey_r
-+
-   power-off-time-sec: true
- 
-   mediatek,long-press-mode:
+ 	input_report_key(info->keys->input_dev, info->keycode, pressed);
+ 	input_sync(info->keys->input_dev);
 
 -- 
 2.56.1

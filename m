@@ -1,65 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797136501;
-	b=J+uO0zXo001Ic1OpEGLzz057V9SgR0SeEZPfJSw1gHZtKwopcHMl3FNMNUOrTAg63VMp
-	 X4wYvaYw6gfSAdswco8gPJ7me/e/K2LMazpIMHKcvv5lTtB48SEOqY0UQQbToSAWznJBx
-	 z1wL7oQ8MYNQmnTh5Kt2QuLSf/2FZub6mf56G4p76eHjHIJKgG3CqB3Kh+rqNveQT/ZKZ
-	 ThreTkqqB2l50Na12/bBITSP79nPfsXF7n+QxK1XFFVtVVAeDFxLGz+Kwvw3YRehcg4Kn
-	 jkAA18VaM1IgM3BREfzW1hEHVbmEqXNCN+icqQL2+ZPYt84AzZL0h5vSBsbmtw/JGZQ==
+	t=1797142266;
+	b=2p9bYktEjZBlvZdso0oPar46VaK2g8dWRY5i5jMHK2l46TOxDgrR0DNvaHNMrMs6p7sE
+	 HORtBGL7C6W83wy+nboY8g4HKEa8i8PgcA3eruplZNKJ0PGT23lUcIy7Z7Pmtsq9IhJfc
+	 T+tGWaXmLQzXf3CxHx9k9yYTeKWeZWUKbps1iPwPZm7Rsx5NEXCf4yY3yO0ufsCS/z3kP
+	 W3M8/fVrKUeX930IfG5JGIhXpApggFJnZuCocyGQZMox9mlim1CMu4GG4Mlt86fsAADEP
+	 0mA0yAp+EkFbWI+kwcUKCNK/OQKkUYUdb94wkOFq76ixq9RGCIjFdnDXthAZ8UMSKjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797136501;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-JNJ:X-Apple-Category-Label;
-	bh=oNJGmByt3wMSh9mDzl7sUL+83S89L1An+M31sGXYWLI=;
-	b=geesfY2BMuh5RRfmdEoeohKw1K+Yi9SMNLaFiJi5Eq+Gg0SqIyDqGIjGaZvsx+IW1mUt
-	 G8XzKn0ZbKzoF7PRHPQZC01IDV2IXSclCcpj/0wPq+Y+JUW0ALGWQbHBDCCwAaETHXPn7
-	 yJBX6pYk+madwW53V+5k7nn0KmLZRKUVPhEm/H7uzWjLRhZFm+3MiGZQAS75d+JlsQ0Is
-	 MU2R3hwQIy48GDEYP03C6+zglV+stPhqNQMFd6enybVhs3ycZfbLBlcmtiVwFocLOqinH
-	 05pgK26h/FQUPQi0K49SAXQ8qEkGlzhoc19H0bPc04lFEv5CK1HeFeIqUNYb4mxNhIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797142266;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+	b=GUZSVSCqyZ/DSt8T+V/sguf9p+W8QmJTA/NBqJGHXWISmEFiACBITDti9J9zdhyYn47I
+	 R8ONj6NPpknVuy5+VeAyLww+0TJ5+DthczDdGCP601oNF4PXDHAs+OvsHe1eqYGW0loGv
+	 AEqemxaAgWwyRHUTgwJ4arvWirK7vjMxW4r2DgQdYMrB4rfTpHGp85KE5mAZclmTyahc/
+	 OjNX3l+rVLMMFfM5F3Sx6GNOGP8oeylYd0wgGjwcLet2qBYMcne6RJ65YLekA4/O/srEe
+	 dBWHm422Kzm6RCavDtnkPHqrpGpjEtip6xxqw9PARJLCEB8Vaa01WP2Wao+qyHR8D5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wakhQyUR;
-	arc=none smtp.remote-ip=57.103.72.221
-Received: from outbound.ms.icloud.com (ms-2003k-snip4-11.eps.apple.com [57.103.72.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBN3mMCp;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CCF606A31D
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 04:35:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CCF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4554606A327
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 06:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4554606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wakhQyUR
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-10-percent-0 (Postfix) with ESMTPS id AA6301800104;
-	Sun, 13 Dec 2026 04:34:57 +0000 (UTC)
-X-ICL-RepId: 01a26dae-bbdb-749a-acf6-6b3f1f5dd465
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797136500; x=1828672500; bh=oNJGmByt3wMSh9mDzl7sUL+83S89L1An+M31sGXYWLI=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=wakhQyURLb3E6//pf54+Un3eu50kw22vKeuopmdgBJkQMEMFTGESLeYKP9hS437oCkTgPt++C7B9c8lCFflXtxaAz4DLCSHNygPmAoQq46TTwl9zyLvxhnLRtZHamLz8KL7L8X1QPEQXHYAysbZCajyK0ssAMdYKuj/QKjRbqgq1FkTqfSmK5bCxKbM6MJjSJrHile0aD3Jf3swMgYMGcz3usDCMUlNiK+NB+WtLp4s7gv6uYpLwS5K7nGYbOS3hb8OlA6IAQoW/qeHicSWWqOlotTQ35M0KYixNGZ9Z5rTqHz0oLOxfNSuLRcFM4w5IM8MNGHV3JpE1yS8v5Rzs6Q==
-Received: from komputa (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-10-percent-0 (Postfix) with ESMTPSA id 9DAD918000D8;
-	Sun, 13 Dec 2026 04:34:56 +0000 (UTC)
-From: Cristian Mazzotta <cmmazzo@icloud.com>
-To: i@rong.moe
-Cc: aczubak@google.com,
-	bentiss@kernel.org,
-	dmitry.torokhov@gmail.com,
-	aer@tuxedocomputers.com,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rydberg@bitmath.org,
-	cmmazzo@icloud.com
-Subject: Re: On the hid-lamparray design
-Date: Sat, 12 Dec 2026 22:34:55 -0600
-Message-ID: <20261213043455.24946-1-cmmazzo@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <585f579f-7bd8-455d-a5a0-d0a800ca298a@tuxedocomputers.com>
-References: <585f579f-7bd8-455d-a5a0-d0a800ca298a@tuxedocomputers.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBN3mMCp
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso2415125eec.0
+        for <linux-input@vger.kernel.org>; Sat, 12 Dec 2026 22:11:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797142265; x=1797747065; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+        b=xBN3mMCpGh294+0X47Mdo0xONF+boqQbWBqg1xCOmiHdMUyLT5zGgGxC8jq8BsSLYo
+         YryeOvN2/DxndcfoSdzZeOZuuZ2dNnfe0pgGqEDNA+gvKi+t6t+Pp81uFcPhCZzmzvc7
+         sb29puQx7pCISFJwXUiVitTetNh7ZumGoj0fH7eQkPsVGpd1TbVNEPZkcgx4BK4UdVaQ
+         pDO0rVTVvFhDT8sYcfOiN+0XT6eD/hRtpZ5eWDst3a1V0ilHDXRa7er3heZOA7Ld+uiR
+         2/ueiZM6fA0OiM6Fbz8npUs/Hz8evOtZHCF4VztTHqhLfBEnH9xrf188ZtBdN04RvnzE
+         JxeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797142265; x=1797747065;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/7rLCGzxZAEWnKDDGdjuwEg4CS0WCfbi6uret2fbG0g=;
+        b=LUSiVp8BEKJ6xzb6KRPDf98GWh/kx0aTq/L48Nb6NyQ4YkjL6hCLt8wSnmu7wQFA4U
+         UYZSDYWxNatX4E7SbejjLbSXA4vGAObRgdDzJlfTNl86LzS+HMiDUA4oUHUOmAgzbjNK
+         F+Yu8wEpqJUMT2tFFieVL+cLNOyXW2562G6wz4P4ksAkUMyGEJM2yPsJG4LggPN+tKNP
+         mD+cFms/QlGX1ZSCejePaVgrijI+TkDcjwaS3/CFSh2qoJAxWWNQKdqpchErq+vTOJ8d
+         v0AvWiJpnp1BV3CUkdpx3Vbjxr5y/Ta0tgMUpeOFKooqjAmXO42IY9ttJUzk3FzRKAv4
+         jh2g==
+X-Forwarded-Encrypted: i=1; AL+hErENR0F/DSqq4+K/0DeT2w/ldfQ6Yjl6CcKLoUMX0hmO4cZhlNZJhWR6nbAFTy6EYCPHu1k0ATUp6Tt4ag==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7ErE379H5mQxfWvZWbg2m95K1c2LdBNOpSW8Mp8sDEcguou+7
+	b8fIqcsTBQbHz4Ix/atXf8X32K6fwMxhXUsOh7UwE5qFmUHh0T5qOGOW
+X-Gm-Gg: AZFdTZeysaDGQT6CQsl+DMkcX4S+ihHTHUqHkpPsAwIbY5sfbdD+6yul0SMDqXe34f2
+	1D0ZlcRjGdLh8TXSqZx9iD55Bb2njxmyXXTjY3GA9oiytfJeU79u1ZxT+vrvRuhj2tTmZBEoZnf
+	ET0L2Qtzevw9K3+3JWGxi3BfVDUOghS04ctpcBAiu2xWBZaxv0ovwOP5uUr9Bg771qixdqoRU/k
+	rjIxCqm5xZwALZ5CFxj1A04KmrSNjdC/BGVU0TJjKUg+V/9TvxMImF9iY40D/cff76pSkGRWxX5
+	Xn+SRi/1+OvQCDFUrV30tMB0Tlg9dRc7Vycom3nZ4z4OZ2LjVmZ8Zm2Z8lRQt1rv5lwxE8Q5q7S
+	jFp2ICeibz4Kh9MShesc58fETyp+Nah1gSXSpIz8oNaQt6ojqu5W8/n4HEBwZKgKXS5vHKK1nRX
+	k018bdPvbdoFap1ZwphHlexmCU7d+8XHe53mLRRE5ssMWiBrgmnTiCA1RzRk0tShAEMXHpeirbS
+	tVIGuMGuGLCUmG/bvQ62/Oez+U118YBhAIbxqrV97nCe0d3tjI0aAcI/p+S1/Kk6OkosmeX6TXv
+	hUUFaDNrZ1CQ0mu+hzXlnllSP6m05UbI+L/KeDTwPwTVGhu+cZ40Ea5at8PSX6nf3nAPMkA=
+X-Received: by 2002:a05:7300:2215:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-389fc98155amr3236643eec.31.1797142264730;
+        Sat, 12 Dec 2026 22:11:04 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:97f2:a752:4e34:f621])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770695csm14592975eec.23.2026.12.12.22.11.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:11:04 -0800 (PST)
+Date: Sat, 12 Dec 2026 22:11:00 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>, 
+	Takashi Iwai <tiwai@suse.de>, Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>, 
+	=?utf-8?Q?C=C3=A1ssio?= Gabriel <cassiogabrielcontato@gmail.com>, Jude Gyimah <jude.gyimah87@gmail.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, "Borislav Petkov (AMD)" <bp@alien8.de>, 
+	Arnd Bergmann <arnd@arndb.de>, Hemanth Selam <hemanth.selam@gmail.com>, 
+	Zhao Dongdong <zhaodongdong@kylinos.cn>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-sound@vger.kernel.org, linux-mips@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, cocci@inria.fr, linux-parisc@vger.kernel.org, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Julia Lawall <Julia.Lawall@inria.fr>, Nicolas Palix <nicolas.palix@imag.fr>, 
+	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, Linus Walleij <linusw@kernel.org>
+Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
+ framework
+Message-ID: <ax4xZnu0cN5CBRJk@google.com>
+References: <20261212100235.42454-1-enelsonmoore@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,84 +116,50 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAxOCBTYWx0ZWRfXwi/YzeZ9XWpy
- NCdY3eH2dCl/l9FMrTtf26Gfn0LMMUTHo6WeX4s7UZQ/9zuym6kXNHUfiR0rq+pRJsU1iZHdn6C
- EM1FATcixo0MQFMVnGeOBeLQIOc/xSw=
-X-Authority-Info-Out: v=2.4 cv=FsmQbGrq c=1 sm=1 tr=0 ts=6b1e2072
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22
- a=5dLkQmbtQYkJk1E8iZFh:22 a=ixEOcjB4NmNDb7hDGzsA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAxOCBTYWx0ZWRfXz5O+Fn6yFxWl
- /lHg8QKxwD7KOj+3mqtGRhFOBOQHGqsjry9Nw/Y2AnTlXguAxaXkPeoJqQXmvoyIGmAGBeAFaRb
- iH/2UCp8CDjEC9idrEDJlH7QB80QTo77gF/BE4wvVXhLV9BIhgEZ79QX2GkuB7zj6HrcOqRJCP4
- SATQGtCgKXfwIQeseTqAfanU9OKOmpE0qYjv5WG4FAkYNWdEqcW0iXjI7yiRAnIaS13I8Li5ze/
- vx0no6ZXhdqKxEZPHdD0jQ0Zodhd5sw/1UWUrIY/CYBxXgEPGUzcLzwPIega8yLCHdPMODJukby
- w+cUHEnwwGoAYluGLPxKDRLpeU9D5A3E9GZnA9U4obrVtqEoWd1Ks8J9xtXqEY=
-X-Proofpoint-GUID: 5bOhB_oCFKF8LEanDfpysHeIYtWqDEpy
-X-Proofpoint-ORIG-GUID: 5bOhB_oCFKF8LEanDfpysHeIYtWqDEpy
-X-JNJ: AAAAAAAByWZ4vbPQsLkzQMb3EKAAtEj74JlQ6fewl1T2N9eiZ2b/78DBp0FXkkS/ag04eG
- 9Gqpgnl98b4aqbXrddBvswrfmugVcbSjjWBLsxP0rzF7X1ExY07uz+dfbywzVslCtFa9uq
- yqTIRWlboRcZ+R89koJIGVOuAazxjSBZObtfKnfWt0mrB1DMFBa7zNuQNQ6mQDRE6zxqko
- gae8oTpIQYVqvvl0ANGjt5e5mvZnGo7f9hgpbdVnJ5fMJN8CszzOHalmet6uuccQ33OuW/
- MpydtVEed5nap9ad8ClFigH+2dNQAFrILk6tg6bvn7UqK5RXI4HC/jfkWp70dAUGxWa2UK
- BNRb3pz0wiV56cJIpjzbSq2PtQS4OhdDZiI59YfwnUD9MwlH8MQ/ogCtsbPzZwRGWuvS04
- B1RDLkpLtNMGQ/rLx37PUY2O0MsVgMNHeAs9u7729bZ/0eGxizlCOf1qYCn4VrrXQAIwVI
- h0tQozLvuc6Y4y6BXZJZbq482qFC4cibYF6VHYpgOTkD8jn2NMqzE2oVmAoY3kKvUD65JF
- eaFsTeUNEN3PWqALynFdcJCAiUFO9P8nA4fnpxiKERX+KKgz7sHOWDTafaOXRaKLrJyaOu
- 0FMUzoJ63BrWdHYzwa1NjpJEhkIfihQyrY/pqdAfFuGwrEhcloSpaVshO2NgTxx/18ezzi
- fKxuBaFyAyf/ZV2iU5+pKNlNJ1Jn2k2Dn6/xPgghjZ3GTsU5HoCpS3RqTGHxCq+Rxas5U4
- lYohH4dbvTmQmlDYiMZVlfZsiF9ExZbaz2jBDmmvoFYfa1X0gEEojwv/2KPQxGEzNJh8y2
- SOQBKEb4HOrU/BsCxtXc7jJCkGIMn1vh2DMpeSkRixC1Poxt0Z68V6rEAIyix5Ib+P9kOE
- DennTaPbNweJQy7dl+ZLCzgRjopJYTAW0ufWuUjdTCQOTaDpnro8sy2RBm6l0CGZnZVtBF
- UEK/yXd6KZK7k4ubGrGzfytLUKncCA7M6YVj1S3YOChy8/1Z2jV9Hssi7QDlRWEuZnbLwj
- VsXaVb8vyXSXsB6WT4f4xUUc2RuAOOLjLyjD2O1hzQGLWpxvjkSSFWvtRXhgdDH0qnqKPM
- D7wSNGcC/fzK4Q21ik+g+uchil0JaIK73KvhH9RSABqI0gAptVkVkGlNXVSi0DZQrWGvob
- 7HAn+22uOpYOKVgzJq+yDLef/foHj6wElDC2vJbVuO9sP8eNdfLroTxJ2CubJGwjmFkrBc
- bfzhuwnRF/avJ56VhZaYcemr3n08+JBWdIK7rTulN2SJ9EhZs2H0ngWQ
-X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212100235.42454-1-enelsonmoore@gmail.com>
 
-Hi Rong,
+Hi Ethan,
 
-In Aaron's series, I initially said I'd look at the concerns regarding
-my work, and I did briefly. However I think I should bring some input
-on your series too.
+On Sat, Dec 12, 2026 at 02:02:05AM -0800, Ethan Nelson-Moore wrote:
+> The gameport is an ISA-era analog controller/joystick port which last
+> appeared on sound cards in the early 2000s. Its analog nature causes
+> issues with accuracy and calibration which were bothersome even in its
+> heyday, and it is unlikely that many people are choosing to use it over
+> a modern controller. Furthermore, gameport to USB adapters are
+> available which do not require specialized drivers.
 
-I believe the overall setup with your series is superior, though I'm
-not a maintainer and have very little experience with HID. When looking
-at this however, I don't think this approach for LampArray devices will
-work on all devices. To be specific, if the plugin discovers LampArray
-reports with hid-input, it will fail to find my ENE controller because it
-doesn't have an input application; hidinput_connect() returns at
-IS_INPUT_APPLICATION before report_features() runs, and the plugin never
-sees it.
+This is not about availability of converters, nobody is choosing an old
+ISA card for their modern computer. It is what is available in an old
+box that one might want to play with.
 
-Here's my dmesg log for my ENE controller (on Aaron's v7)
+> 
+> Numerous sound drivers contain gameport support code, and the kernel
+> also contains input drivers for many gameport joysticks.
 
-    [    5.405682] hid-generic 0018:0CF2:5130.0008: hidraw7: I2C HID v1.00 Device [ENEK5130:00 0CF2:5130] on i2c-ENEK5130:00
-    [    5.410468] hid-generic 0018:0CF2:5130.0008: LampArray device registered
+Unless you are removing sound drivers as well I do not see the reason to
+only remove gameport.
 
-When compared to my keyboard:
+> There are also
+> a few standalone gameport drivers that are not coupled to a sound
+> driver. This adds up to almost 10,000 lines of code that likely sees
+> almost no use in the real world.
 
-    [    1.360788] input: ACER Keyboard as /devices/pci0000:00/0000:00:14.0/usb3/3-6/3-6:1.0/0003:05AF:767A.0001/input/input3
-    [    1.427518] hid-generic 0003:05AF:767A.0001: input,hiddev96,hidraw0: USB HID v1.10 Keyboard [ACER Keyboard] on usb-0000:00:14.0-6/input0
-    [    1.428889] hid-generic 0003:05AF:767A.0001: LampArray device registered
+That is likely true but we usually keep such old drivers anyways and
+remove them when either there were extremely limited number of devices
+or maintaining becomes significant burden.
 
-This isn't a one-off case either. I'd assume it'd be the same with
-motherboard RGB headers, I2C controllers, and alike -- the ASUS Prime
-B650-Plus that was reported to work on Aaron's v6 might be affected
-by this too. My ENE controller also has 2 zones on it, which is likely
-similar to many of these affected devices, and I have a local fork of
-Tim's v4 with support for multi-zone devices so I can help add support
-for that.
+> 
+> Reduce future maintenance workload and eliminate this dead weight by
+> removing all gameport drivers, documentation, and support code from the
+> kernel.
 
-If we build off of this framework, I think we should figure out how the
-plugin should attach to a device with no input applications. I'd be very
-happy to work on it once we decide on the best path, or otherwise test
-if you already have something. I believe this framework would also make
-it natural to add multi-zone support, and maybe other advanced features
-in the future, so I'd be really excited to work on this.
+So far the maintenance was very minimal. Maybe we should tell the agents
+to avoid looking for security issues in those drivers and we can leave
+them alone for few more years.
 
-Best,
-Cristian Mazzotta
+Thanks.
+
+-- 
+Dmitry

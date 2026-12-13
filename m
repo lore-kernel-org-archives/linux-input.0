@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181771;
-	b=h9VbKKSMvsYP2JQZWVC1r0L+bwegRlHGkNEmr646hfNJnZwgNvrFYsoKRugcESLAQrNs
-	 /KG1dPf8O9/bXG+AZ81/yHg+nhf9xhLdQgdNF9D+IRyBEOeeBmwxnQkkB8iuv0440FxB+
-	 JRaJ9owaEluEPzDPK0ZzOtbto/s2aQiRn8MqdwIhpzsI+8TVFpSXWNg2JDKn0YVeEqD5b
-	 OEuqOZ3kjFvm8nuD3nveJfloyw01V+aJhM4slYW8qGSPPcDAFtevXLnTA/nRXIyIx52pb
-	 jgEW0LqBqqEHEIKoG8CHTQ5QRPpkRt/dbzJFPPYZYR8Zkb+QmJ+fLiLAyXHbl/x70iA==
+	t=1797181778;
+	b=io0KR1zNz+dDyw03V9brDxCP4YoP9dbqFnd3OI/SJ1vZj+aQckvTOmTb6Zw3H7ZqG+Zt
+	 lT+ZNuQq/dknRpARg3Cy3QWhHZO764KHUueR2lKx3kmt46+ZITgGIp2ed7gmqEsobocO5
+	 Krfz6rtl65xAlluTaHKV8qM9I4VO5VqZofRgOXXTvuOGRPOXvYQTlfJKKR2/E1QXxeIvM
+	 nPoyWzz6p2y3sEvk1gGxQ2ZmaCqpSA6nR3EdxTUEt6RIw49fkGOXtI2Q3G+LGTzFBFtbY
+	 s4eSl1o/4HMZjp1aHgBYYuw9ceMj8aXVUjEi9OzgiICsZFMZW0rjMFsTnR3Hz7L6ZBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181778;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1co87jwL2Aw9ThDZRGmd2hA8Z+RFUZ6OpphU6E9mLzI=;
-	b=dpzzX3uUl19RYYJVbR8nsdhYbzCITkzloS5M04hyNWZbUjsEv3fLDhhwTWbdOo1uVhJJ
-	 XCEcgtyCVyJDFdb9wy1wuFyn0jo/kf61v8ujKtVIKWxG/ZoJp8gyqoH/zfScxfuUQP7pP
-	 qK8SdCv+VEZZEeB6fYTjdy2+Cyz0DXmccJnwvWixH91cPvx2kfTRSGHtsyhD75z9Rshu+
-	 pWrA7S9K+JsKzjNV2z0V6x24VO6u0hIzW6/5/I/yDNCaBtQqbio/4dlcWFY9DLhER0tP/
-	 eWA2p4lLHXKi4Jqi9HmsABTz5vNpMa8yq90ADdRVvwEIGGEvKuVL7c0B7ud9qZLdY2Q==
+	bh=qz/+shQGZRIkUJjoNZ0exdpJ/+v98a/z+8f9nnStrFo=;
+	b=oJ2rOJpkOckJHD5sDgIKTsn/ktucGuWD5pR1IdOKKwRLV2jnELuLs7gH9ZJPno+lHT7u
+	 1bCLC2UF4oN6p3HU5ryYshhJHcQvkrYLyZvfpWYigo8wnX+bAuKD4Ncg5EjKedR32OKe3
+	 kc4UaoqWu7fXNeZz0Hu/12mm1qyGoO07ENigVoF42RxOAcJnVFNLzIKlBVRc20eU0QJky
+	 Y7wgCuyjQj/o10+xLhXMehdaLwX9PpWuL4ss/JGTU9ZUcA6w7CP1gIJk3lqzDoWPU3Rat
+	 Rc1QCZOiHIAf6So1Y+kr2opIydLaqEOBQaNzftrnawoNDIyKYWulX+mmDeR9d1dHRYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Woguasqz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JLKa/66l";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C199D606A334;
-	Sun, 13 Dec 2026 17:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C3D606A32E;
+	Sun, 13 Dec 2026 17:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Woguasqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 797D41F01567;
-	Sun, 13 Dec 2026 17:09:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLKa/66l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0771F01562;
+	Sun, 13 Dec 2026 17:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181771;
-	bh=1co87jwL2Aw9ThDZRGmd2hA8Z+RFUZ6OpphU6E9mLzI=;
+	s=k20260515; t=1797181778;
+	bh=qz/+shQGZRIkUJjoNZ0exdpJ/+v98a/z+8f9nnStrFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Woguasqzdlutm34k3jnVxxBkXzS+5skr1WI1fuOROs9thTiygbgbQKhd0aVRJHUL+
-	 FHD5Ot6RWzB3Zo9kpW0U+WQ/s+lFXYdz8+0uqqsYocX3XwUD2wAtG6jLKjjyx/xe9m
-	 ZqJF4KkOja/E5GHUKXltd5MNi7hle9gWkknwoYgn90KBM+kEszO8EHQ7qJ4l0hYhxw
-	 HqevW5WsZwMFkPDJkZTU8DYjpnL+JzZq07gUFZ6nTP4+RyTDxxG4+qN/nzmDjD4R+v
-	 mQ5pKzqZBoCQA02oJa3C24r187gZcTDApPOjoAzYLWtQxR6jS7mN8wRfnxkGum+zhR
-	 Pr+MyeuVPqczQ==
+	b=JLKa/66l4ZNumDv5QPOyszUnDUltXGQ1pCrGyBE/WLUB0bhDx6SBLLoOuQMmFA6tD
+	 cHNNZtKM1PkiU0KuS4pRy1fJDgXBgKHcEMwb3MbnydL+ql3AFvsBZHDd0vENAhDRFO
+	 tmWd8vWb7LkFU42yd+Dw5lMLDKyjGRiQoIXPMJCoELvA9g+NBj+y1dd/ikkMyOQt8R
+	 t+Cm2AmX3ZPZNK4lTCnTAg+XraON0HHE0XPBhPyW061Iftuq+OH6gY0wcxPc9OE/u2
+	 m0VKsdSKtiLWPzoJmGRb7eB4XDAC4SGtfTW/tl7ewabivrcA+9mBf3qTYKhlrIx8n8
+	 IwkalfrrAP+cA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Rishi Gupta <gupt21@gmail.com>,
 	Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Vojtech Pavlik <vojtech@suse.cz>,
-	Michael Haboustak <mike-@cinci.rr.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	linux-input@vger.kernel.org,
-	linux-usb@vger.kernel.org
+	Jiangshan Yi <yijiangshan@kylinos.cn>,
+	linux-i2c@vger.kernel.org,
+	linux-input@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/9] HID: core: Protect hid->inputs traversal in hid_check_keys_pressed()
-Date: Sun, 13 Dec 2026 17:08:09 +0000
-Message-ID: <20261213170910.3500930-2-lee@kernel.org>
+Subject: [PATCH v3 2/9] HID: mcp2221: Synchronise rxbuf access against raw_event callback
+Date: Sun, 13 Dec 2026 17:08:10 +0000
+Message-ID: <20261213170910.3500930-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213170910.3500930-1-lee@kernel.org>
 References: <20261213170910.3500930-1-lee@kernel.org>
@@ -68,106 +66,152 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hid_check_keys_pressed() is invoked from USB HID interrupt URB
-completion in softirq context without holding hid->driver_input_lock.
-During driver unbind or device removal, hid_device_remove() holds
-hid->driver_input_lock and calls hid_hw_stop() -> hid_disconnect() ->
-hidinput_disconnect(), which unlinks and frees hid_input entries from
-hid->inputs before hid->claimed clears HID_CLAIMED_INPUT and before the
-low-level transport stops interrupt URBs when another user such as
-hidraw keeps the device open, leading to a use-after-free.
+mcp2221_probe() enables incoming reports via hid_device_io_start(), so
+mcp2221_raw_event() runs concurrently in interrupt context without
+holding mcp->lock.  mcp_i2c_smbus_read() points mcp->rxbuf at caller
+buffers, including stack-allocated SMBus data in mcp_smbus_xfer(), and
+clears mcp->rxbuf at exit without synchronisation against
+mcp2221_raw_event().  If a transfer times out while mcp2221_raw_event()
+has already loaded mcp->rxbuf, memcpy() writes up to 60 bytes into the
+caller's destroyed stack frame or freed buffer.  In addition,
+mcp->rxbuf was published before initialising mcp->rxbuf_idx to zero.
 
-Guard hid_check_keys_pressed() with down_trylock() on
-hid->driver_input_lock, returning -EBUSY on contention.  Update
-hid_irq_in() to leave HID_KEYS_PRESSED unchanged on -EBUSY (so
-transient contention neither drops a held-key state nor latches
-HID_KEYS_PRESSED during unbind), and clear HID_KEYS_PRESSED after
-killing the input URB in usbhid_close() and usbhid_stop() so runtime
-autosuspend is never left permanently blocked.
+Introduce a spinlock to serialise mcp->rxbuf, mcp->rxbuf_size, and
+mcp->rxbuf_idx setup and teardown in mcp_i2c_smbus_read() against
+MCP2221_I2C_GET_DATA handling in mcp2221_raw_event().
 
-Fixes: c4c259bcc27c ("HID: consolidate connect and disconnect into core code")
-Closes: https://sashiko.dev/#/bug/linux-bf47a448-239f-4b68-ac24-60b8b6baf724
+Fixes: 67a95c21463d ("HID: mcp2221: add usb to i2c-smbus host bridge")
+Fixes: db2333f88729 ("HID: mcp2221: clear rxbuf after I2C/SMBus transfer completes")
+Closes: https://sashiko.dev/#/bug/linux-4983b628-f605-439f-95bb-87560531ec95
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Return -EBUSY instead of 0 when down_trylock() fails
- - Leave HID_KEYS_PRESSED unchanged on -EBUSY in hid_irq_in() and clear
-   it after killing urbin in usbhid_close() and usbhid_stop()
+ - Rebase onto latest linux-next (no functional change)
 
- drivers/hid/hid-core.c        | 16 ++++++++++++----
- drivers/hid/usbhid/hid-core.c |  7 +++++--
- 2 files changed, 17 insertions(+), 6 deletions(-)
+ drivers/hid/hid-mcp2221.c | 47 ++++++++++++++++++++++-----------------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-index ceff3c80d996..2ffa0fd2c0dc 100644
---- a/drivers/hid/hid-core.c
-+++ b/drivers/hid/hid-core.c
-@@ -3221,18 +3221,26 @@ EXPORT_SYMBOL_GPL(hid_unregister_driver);
- int hid_check_keys_pressed(struct hid_device *hid)
+diff --git a/drivers/hid/hid-mcp2221.c b/drivers/hid/hid-mcp2221.c
+index 43e0f85d4020..e49b9ebb4d54 100644
+--- a/drivers/hid/hid-mcp2221.c
++++ b/drivers/hid/hid-mcp2221.c
+@@ -19,6 +19,7 @@
+ #include <linux/iio/iio.h>
+ #include <linux/minmax.h>
+ #include <linux/moduleparam.h>
++#include <linux/spinlock.h>
+ #include "hid-ids.h"
+ 
+ static bool gpio_mode_enforce;
+@@ -124,6 +125,7 @@ struct mcp2221 {
+ 	struct mutex lock;
+ 	struct completion wait_in_report;
+ 	struct delayed_work init_work;
++	spinlock_t rxbuf_lock; /* protects rxbuf, rxbuf_size, and rxbuf_idx */
+ 	u8 *rxbuf;
+ 	u8 txbuf[64];
+ 	int rxbuf_idx;
+@@ -320,6 +322,7 @@ static int mcp_i2c_smbus_read(struct mcp2221 *mcp,
+ 				struct i2c_msg *msg, int type, u16 smbus_addr,
+ 				u8 smbus_len, u8 *smbus_buf)
  {
- 	struct hid_input *hidinput;
-+	int ret = 0;
- 	int i;
- 
-+	if (down_trylock(&hid->driver_input_lock))
-+		return -EBUSY;
-+
- 	if (!(hid->claimed & HID_CLAIMED_INPUT))
--		return 0;
-+		goto out;
- 
- 	list_for_each_entry(hidinput, &hid->inputs, list) {
- 		for (i = 0; i < BITS_TO_LONGS(KEY_MAX); i++)
--			if (hidinput->input->key[i])
--				return 1;
-+			if (hidinput->input->key[i]) {
-+				ret = 1;
-+				goto out;
-+			}
++	unsigned long flags;
+ 	int ret;
+ 	u16 total_len;
+ 	int retries = 0;
+@@ -330,22 +333,22 @@ static int mcp_i2c_smbus_read(struct mcp2221 *mcp,
+ 		mcp->txbuf[2] = msg->len >> 8;
+ 		mcp->txbuf[3] = (u8)(msg->addr << 1);
+ 		total_len = msg->len;
+-		mcp->rxbuf = msg->buf;
+-		mcp->rxbuf_size = msg->len;
+ 	} else {
+ 		mcp->txbuf[1] = smbus_len;
+ 		mcp->txbuf[2] = 0;
+ 		mcp->txbuf[3] = (u8)(smbus_addr << 1);
+ 		total_len = smbus_len;
+-		mcp->rxbuf = smbus_buf;
+-		mcp->rxbuf_size = smbus_len;
  	}
  
--	return 0;
-+out:
-+	up(&hid->driver_input_lock);
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(hid_check_keys_pressed);
+ 	ret = mcp_send_data_req_status(mcp, mcp->txbuf, 4);
+ 	if (ret)
+-		goto out;
++		return ret;
  
-diff --git a/drivers/hid/usbhid/hid-core.c b/drivers/hid/usbhid/hid-core.c
-index 45c3fa13ca82..a8f4cb22f3a0 100644
---- a/drivers/hid/usbhid/hid-core.c
-+++ b/drivers/hid/usbhid/hid-core.c
-@@ -291,9 +291,10 @@ static void hid_irq_in(struct urb *urb)
- 			 * because most keyboards don't wake up when
- 			 * a key is released
- 			 */
--			if (hid_check_keys_pressed(hid))
-+			status = hid_check_keys_pressed(hid);
-+			if (status > 0)
- 				set_bit(HID_KEYS_PRESSED, &usbhid->iofl);
--			else
-+			else if (status == 0)
- 				clear_bit(HID_KEYS_PRESSED, &usbhid->iofl);
++	spin_lock_irqsave(&mcp->rxbuf_lock, flags);
++	mcp->rxbuf = msg ? msg->buf : smbus_buf;
++	mcp->rxbuf_size = total_len;
+ 	mcp->rxbuf_idx = 0;
++	spin_unlock_irqrestore(&mcp->rxbuf_lock, flags);
+ 
+ 	do {
+ 		/* Wait for the data to be read by the device */
+@@ -370,14 +373,17 @@ static int mcp_i2c_smbus_read(struct mcp2221 *mcp,
+ 		} else {
+ 			retries = 0;
  		}
- 		break;
-@@ -764,6 +765,7 @@ static void usbhid_close(struct hid_device *hid)
- 	if (!(hid->quirks & HID_QUIRK_ALWAYS_POLL)) {
- 		hid_cancel_delayed_stuff(usbhid);
- 		usb_kill_urb(usbhid->urbin);
-+		clear_bit(HID_KEYS_PRESSED, &usbhid->iofl);
- 		usbhid->intf->needs_remote_wakeup = 0;
+-	} while (mcp->rxbuf_idx < total_len);
++	} while (READ_ONCE(mcp->rxbuf_idx) < total_len);
+ 
+ 	usleep_range(980, 1000);
+ 	ret = mcp_chk_last_cmd_status_free_bus(mcp);
+ 
+ out:
++	spin_lock_irqsave(&mcp->rxbuf_lock, flags);
+ 	mcp->rxbuf = NULL;
+ 	mcp->rxbuf_size = 0;
++	mcp->rxbuf_idx = 0;
++	spin_unlock_irqrestore(&mcp->rxbuf_lock, flags);
+ 
+ 	return ret;
+ }
+@@ -925,22 +931,20 @@ static int mcp2221_raw_event(struct hid_device *hdev,
+ 			}
+ 			if (data[2] == MCP2221_I2C_READ_COMPL ||
+ 			    data[2] == MCP2221_I2C_READ_PARTIAL) {
+-				if (!mcp->rxbuf || mcp->rxbuf_idx < 0 || data[3] > 60) {
+-					mcp->status = -EINVAL;
+-					break;
+-				}
+-				if (mcp->rxbuf_idx + data[3] > mcp->rxbuf_size) {
+-					mcp->status = -EINVAL;
+-					break;
+-				}
+-				if (4 + data[3] > size) {
+-					mcp->status = -EINVAL;
+-					break;
+-				}
++				unsigned long flags;
++
++				spin_lock_irqsave(&mcp->rxbuf_lock, flags);
+ 				buf = mcp->rxbuf;
+-				memcpy(&buf[mcp->rxbuf_idx], &data[4], data[3]);
+-				mcp->rxbuf_idx = mcp->rxbuf_idx + data[3];
+-				mcp->status = 0;
++				if (!buf || mcp->rxbuf_idx < 0 || data[3] > 60 ||
++				    mcp->rxbuf_idx + data[3] > mcp->rxbuf_size ||
++				    4 + data[3] > size) {
++					mcp->status = -EINVAL;
++				} else {
++					memcpy(&buf[mcp->rxbuf_idx], &data[4], data[3]);
++					WRITE_ONCE(mcp->rxbuf_idx, mcp->rxbuf_idx + data[3]);
++					mcp->status = 0;
++				}
++				spin_unlock_irqrestore(&mcp->rxbuf_lock, flags);
+ 				break;
+ 			}
+ 			mcp->status = -EIO;
+@@ -1283,6 +1287,7 @@ static int mcp2221_probe(struct hid_device *hdev,
  	}
  
-@@ -1266,6 +1268,7 @@ static void usbhid_stop(struct hid_device *hid)
- 	usb_kill_urb(usbhid->urbctrl);
- 
- 	hid_cancel_delayed_stuff(usbhid);
-+	clear_bit(HID_KEYS_PRESSED, &usbhid->iofl);
- 
- 	hid->claimed = 0;
- 
+ 	mutex_init(&mcp->lock);
++	spin_lock_init(&mcp->rxbuf_lock);
+ 	init_completion(&mcp->wait_in_report);
+ 	hid_set_drvdata(hdev, mcp);
+ 	mcp->hdev = hdev;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

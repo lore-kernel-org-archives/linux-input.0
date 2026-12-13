@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797114620;
-	b=glhG1s6Y/R/YmkVS1frt/tNKmChAaAPGXhUBXXUflAxRcxFMovWPrSfHztTVXfDUnf1n
-	 blG1O8N1awDMcoKmxjGPJE0pYRiu/jTX8x/e2L5awVCxdcAAR2nGfEoW2hk4kRs0ZLLnp
-	 hiby5v2GK0WFwS0lQnASF+OD80ZRMFbV8YVy9KAADFrjMCzhYZCqg707Kq7D6zOPTvU56
-	 FdZ6Lwwg+zHTU+H2HJt3R1XHlYg3InfVhmN82nUVj2TJKjv2H3CBKDcsY7iZ8cHwZV1zT
-	 cl4pNLKJWW0tndNtcHiGeHaP2CuS+rYmSopmudgsBwaSo2Y/A/ERN4gd3jJx/SF2tFg==
+	t=1797125505;
+	b=4IdvJthAdoeh4++NC3KUqYJF2GqHnLwjNrkf6d13iuD9q3oXATLACZUFLdNUZuq2jewJ
+	 IQgUGn0uYhQjZrWxG+zNGOKzg1jG5RoYnj2dtx8MRq652cmd+FqTLYKi/2F/1iv4yj8o3
+	 pflAmc2W2V6V8bFJUNMzZ3BpwLzuK6nk3Dnp6TDYKhW2MOMumzy+6fz+g/xkMSFF0qM3H
+	 uuNvgp+2pLQYxUlQ4FiWkafRG7TXGyHGKqkP/VcZbnyB08v4MWZWyxkoJdjtId9A+dDw2
+	 7owLIGcvP6sZOwU3G9Dvq/PIBgRtuqa7YDzTmGZjBI4NkDfvaY9kW64LAmFaIpIXWtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797114620;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pbrwqIorf6IRtwOA1/Ewx5UtXAYj+oW8w6vFAHcGp68=;
-	b=URAAYc686EbIFAEZP/J65ungElXi1Sxq/OAPkesQ371rMrclt/NCFyYOpMxLcnRlBHj2
-	 /REEQQ6kYN5BFbRxx6mw9lUW567tT0MQn1RlFYFerFX7F8xUaPMOMBsHJAEYyW9cDq5h7
-	 g9D2vQT1yC/q7R2XD+rFq9HrMvmvJRdW14mA5bUB1VXROj4akHuOlns1p2uoDmEB4W2Ux
-	 Z8wTVuFB9BxjYSLhsnLBGfj9SItUt5Z8R/UzUVyB2TJAgf37e5HIDyETXM93Wh0ZeNCFg
-	 iuiY+7n0ht9x/gaErRtVfowHV4NFdXUumDbKpAeIqIMUPhjfnm26Nsg9L0JEiEGYTNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797125505;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=Dxw6IGjg4uqnBUCtpCqqzG4DdPsD3p9ATiwxfxy8TBA=;
+	b=IISUwcoFqynBIGN2vo14AhLOZw30eoSMdZxNavZwg4rty2oXrYHTEjmckc3MOBnmwjUP
+	 MsXnUcBzIiPH6KM4hXu1NzE+l+VCHnS3S39sQoCT65+31ujbQWthI0CYMz+ABR2dRviI/
+	 jApXF5ryvb3WgttDBL0th0w1ImHBcKTokOp5aP7H4vxg3XAO5W3E9e9N9e7J8gzMBAiMC
+	 ZVRzjtN4zKGcTvb79SUCUR6J1PvrVzA29f/cqa0+V84KFF3A5H88ZSSfQ22vn0jbUOSUh
+	 4S8d+QhPAks5UodywpLWhrzEiwjy53j2TLAE3iuTqGvlxC8fwzYYguEBn+AiAnMTyng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPDroYEj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=matias.me;
+	spf=pass smtp.mailfrom=matias.me;
+	dkim=pass header.d=matias.me header.i=@matias.me header.a=rsa-sha256 header.s=sig1 header.b=xEMZyeE3;
+	arc=none smtp.remote-ip=57.103.91.43
+Received: from outbound.ci.icloud.com (ci-2001e-snip4-11.eps.apple.com [57.103.91.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312E1606A325;
-	Sat, 12 Dec 2026 22:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF67606A325
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 01:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF67606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=matias.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matias.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPDroYEj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C94DF1F00936;
-	Sat, 12 Dec 2026 22:30:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797114620;
-	bh=pbrwqIorf6IRtwOA1/Ewx5UtXAYj+oW8w6vFAHcGp68=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kPDroYEjSMfxR2dawpi/ywfQvC2CRhKLcDeWwqxqgfaNqsXBRKFlkmHv/pFMvL1qX
-	 /8u9rLM3VypLNpm+FAGpGQ1tBdnDWCynLLf5mabIPXRuDTFMsGeFSTRdhwrzoagUPQ
-	 P76HLstjBQyOJXunjvQInWJ5A4eo3Vg4VQTFBBhJzGaBYZwc3Xsk/OfL5sSzejZZ2Z
-	 sywHOntCSl7/cj81AyHFQUKuIjWkbvdZXRECucwmmQ3TORURmwArZ45D+GR5ebj3h1
-	 Dm5rJQbX84dU9GWDR6DXnSFsKZotYZu6RFQjkWMqr1UwFU0Mw44ZUhmybCbLF8TDYX
-	 yGEN8VBW/OGFg==
-Message-ID: <sashiko-outbox-266090@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 11/16] HID: ft260: workaround for TN_189 errata
- endpoint STALL after enumeration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Zaidman" <michael.zaidman@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261212220222.26874-12-michael.zaidman@gmail.com>
-References: <20261212220222.26874-1-michael.zaidman@gmail.com>
- <20261212220222.26874-12-michael.zaidman@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=matias.me header.i=@matias.me header.a=rsa-sha256 header.s=sig1 header.b=xEMZyeE3
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPS id A3FE618001B7;
+	Sun, 13 Dec 2026 01:31:41 +0000 (UTC)
+X-ICL-RepId: 01a26d06-f2b1-74c5-af7e-565c7c2fabc7
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=matias.me; s=sig1; t=1797125502; x=1828661502; bh=Dxw6IGjg4uqnBUCtpCqqzG4DdPsD3p9ATiwxfxy8TBA=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=xEMZyeE3YLw6v+WY9RweiaJZuC0TFlMg+R9fERQAHiSCoOgH05240bZh0jvQ+oC5XfOti38SvRDi2QuMZxLEOjxYCqW/6YJiM7ZYS/kvx2UV4NwqXiVK0BHxdYTmMXLXdDQCJGMDPXbsi3cEN2pDdHKbs+RqDSJKQe83d+bjQhnQT/GUWBuKPYluZ6C73mQrlu/noaUa+RMF86gbQpJqqEP0BYryY1JG0x+ppDNhtCraZ+1gXmmQOpT2sBIRce3rTBikWrzksS59js/Iq8KqbRVxg1gctMmGCCW7UYJ7q8vZPklVghg2sI0eQsFWvaDuaA89hMiKxW0xsyCsQs4EdQ==
+mail-alias-created-date: 1705102286191
+Received: from localhost.localdomain (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPSA id 1296D180015B;
+	Sun, 13 Dec 2026 01:31:38 +0000 (UTC)
+From: =?UTF-8?q?Mat=C3=ADas=20Mart=C3=ADnez?= <hello@matias.me>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antheas Kapenekakis <lkml@antheas.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	"Derek J . Clark" <derekjohn.clark@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Armin Wolf <W_Armin@gmx.de>
+Subject: [PATCH v7] HID: ayaneo: Add AYANEO 3 detachable controller driver MIME-Version: 1.0 Content-Type: text/plain; charset=UTF-8 Content-Transfer-Encoding: 8bit
+Date: Sat, 12 Dec 2026 22:31:35 -0300
+Message-ID: <20261213013135.42873-1-hello@matias.me>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,326 +68,1183 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 22:30:19 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAwNSBTYWx0ZWRfX1QJ+Rgw3EDsV
+ ARQABE0XSJPxRvESNL3w5JYWW4khlHamls6eVPel0vTbOM+Q8fwOEHxX8DNcnePT2w+5/D/rM+N
+ 9e5/vddXcSU9yBhbIXtFBU12Bz2DEMw=
+X-Proofpoint-GUID: BXYV_SZk9u8DLBLdN4yYaP7hWlBqcJDD
+X-Authority-Info-Out: v=2.4 cv=e+ST2qp/ c=1 sm=1 tr=0 ts=6b1df57e
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22 a=097KKwwrKN4cL0VgThEZ:22
+ a=VwQbUJbxAAAA:8 a=oKWskjvWRiluUD3ZU1sA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: BXYV_SZk9u8DLBLdN4yYaP7hWlBqcJDD
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAwNSBTYWx0ZWRfXwDFocTDjCRPI
+ JIXLL6nJDrUYXloRBaZTbHgQfHioQNHXE8y3PKyfrl6tDV3+nLc18oh6/cs2cTbavsV8wqst+Ry
+ a+7F6kDXIFN4z7YV105nDyzujdwWdqVnequq2TJ7+yGQXBFTI13xj4na4G9ko249f9jNwOygVMp
+ q6zv9KiupT+IlLVCV0pQBBJ/iRCC9kE2GnTfy5YBXC+1w+KgfVAF+B4SAm9wYKXy6CDE5t9D5e6
+ 3fHp4VbV2/08r/0snvJOEdpKDifg00Rhsq/COrXgeBOhlbVWqlR5wMw+QHmG0D/NqeEYnMLpNrt
+ 1QwIaIW04senmfCB/6QCYTznSDtEhcioWZzusmp6SzIiAkQdpJMNKcjcgS9O48=
+X-JNJ: AAAAAAABra4Ahx+YLhdeO4HLajkGcQzJyYvK/ZmjIi5tVTuucsHAOOUD6GRfzm3IelTbuM
+ EDkHpp/y7nmUf4vwf5eY3lp7jGLM9lrow148/vwF5FyfIR4lAVhfXQ5lM/m2frGPjUzplx
+ IVPsDQtTYw8jZP3+BVObX1Fib1rFnkmVA6tr4bY1XQ692Z0oz9y/aS+RLMubLlVr23CWQU
+ GlHAjDBXggt3zZTAN0ZX9ffANOn6lQdSQpw9pA/VLdQoB3zfHNjD7zc1qeLLBM65uwqefQ
+ iNa4fFnQ5Ki0aZ/ZLqzKUem8W4xnkfgUVGkUM8RR9Fp/jRuT1C+OqvTR40k2vkhduJ27sU
+ 4+Zx1wn824+piWi57U6Gfc1yby3Io8kbtDUFyuhG41aBhtpC8xE8UiVzvpHjo9lXQ9G+yP
+ +yXYsUjFrJwEkshksOcw6kRWMjGtF6s5rpZ43DUpaHmuTx5+terU07nB3HfFRNvdyLKMWh
+ /wAOljX7TMoYwXUqD8zvjhwWdSezoJQUSjvAoZOtXvCfbhdsqGc009OD2qM4QBQPp01kbE
+ I3NpGeN2OcFjFdHhQOmxsDMFUizdlspqdQMdBeQSHdQIWDOLvz0dIkqpV18tKwRTV2y5sT
+ pvTiT2/qJEjWGKA2u+V5f6tFqs7KA9ESQyIo00iC5acESxKipE1iObZ/5RjKv58xl0IkUk
+ Lps6MVv0KlGCzOgfT0Hk7ln/5CpSDd89yNrnvUZeSryPXs6mseemwACIrRBxw02B3eGxX8
+ rmZRo05lI2R2RBEnTQ7uKPgetzAYILywisgZ0RBOPew4PLJ9J9gWmVHO9MlAHGk4uxr87i
+ wJy20wF835m9g9uft8L8ZBRql7hEs1EZy/8hJyAqloURxBZ91153nRVEaP1AUKwx1WJ9mV
+ FWwO3hglAKQjNg0GaYamRPJpILAD3reinzcAX5ayMr6h+MtV5TcDto9f7A7PkAGBSCeiKF
+ Q+4Y4AI0pwrUX3HOkarcYTXj/lHeTUf00Nt6tedsA84JjfgFOc71uRi5t5+d/BuMBRDKUx
+ W3xTbFXPv/Y8ZWIjHZSm8zH4JcnRXzOyxAN99dVOCs0vIZiB8H/nc2zl+5E4AYi+O3KF/X
+ b35B+V0mHvsjE+WUnMNPOsJQtnb1+zoFeSikTmGp3Y0h8RzyKIkF5hJcL0MAVp4oeiygAd
+ mEVsgeFjqqatpncuf/rUKq3C+YUniF7B2ebTH8UORHkQo9QcbpFbfw/3Tz35rMpAZezASB
+ ZcNgdfi40+1oDPE/ZF2elsZFfMlOHvCLSjSrPY76fQO7mkGm9x20NcKuaJjT22SMKgJqZZ
+ 3JQqNYAZePUnFMNvAL5s5Gh/wbiOgyQD80xipjYdh/ZNIwvdyBfU3rCU55t8AVns0kgrmf
+ M1+k5kclnE+50B8hgGmK0htIQrV4gACLa3Hm4pKGCeH4S2ZY3LF6aFyaq2rXORMW1/R4Hp
+ 0K4SxwxQ==
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [Medium] HID: ft260: insufficient reset lock timeout in
-  ft260_reset_and_rebind()
-- [Medium] HID: ft260: swallowed -ENOMEM in ft260_check_intr_ep_health()
-- [Medium] HID: ft260: uncapped zero-backoff reset loop on ordered
-  ft260_reset_wq
-- [Medium] HID: ft260: 100 ms stall per healthy interface in
-  ft260_check_intr_ep_health()
-- [Medium] HID: ft260: ft260_reset_and_rebind() aborts recovery on
-  autosuspended device
-- [Medium] HID: ft260: ft260_reset_wq lacks WQ_FREEZABLE and races with
-  suspend
-- [Low] HID: ft260: ignored -ENOMEM from ft260_schedule_reset() in
-  ft260_probe()
-- [Low] HID: ft260: ft260_reset_and_rebind() forcibly binds all USB
-  interfaces
-- [Low] HID: ft260: interrupt IN URB race when hid_hw_start() precedes
-  health check
---
+The AYANEO 3 handheld has a detachable controller with swappable
+modules ("Magic Modules"). The controller exposes three USB HID
+interfaces behind 1c4f:0002 (a generic SigmaMicro VID/PID): a gamepad,
+a keyboard for the extra buttons, and a vendor interface accepting
+65-byte commands.
 
-commit 482318886ba04af66e53555a9949f22bee2db006
-Author: Michael Zaidman <michael.zaidman@gmail.com>
+Add a driver claiming every interface of the shared ID. Interfaces
+other than the AYANEO 3 vendor interface are started as transparent
+generic devices, with reset_resume mirrored from hid-generic:
+hid-generic yields any device that another driver's id table matches,
+so refusing those probes would leave the input interfaces driverless
+when the driver is present at boot.
 
-HID: ft260: workaround for TN_189 errata endpoint STALL after enumeration
+On the vendor interface the driver provides module identification
+(module_left/module_right sysfs attributes), software eject of the
+modules (eject sysfs attribute, blocking until the firmware confirms
+the release handshake and a minimum settle time has passed), a
+configuration reset (reset), rumble strength selection
+(rumble_intensity), and RGB control of the joystick rings as a
+multicolor LED class device ("<device name>:rgb:joystick_rings";
+userspace such as InputPlumber matches the function suffix). The
+firmware's fixed-tempo effects are exposed through the LED effect
+attribute (monocolor, breathe, rainbow), matching the attribute names
+established by hid-lenovo-go.
 
-This commit adds a workaround for FTDI errata TN_189 by probing the
-interrupt IN endpoint and device responsiveness during ft260_probe(),
-then unbinding, resetting, and rebinding the USB device on a dedicated
-workqueue when a stalled or unresponsive state is detected.
+This complements the ayaneo-ec platform driver, which exposes module
+attach state and controller power. A full physical eject is performed
+by writing to eject and then cutting power through ayaneo-ec's
+controller_power attribute; that orchestration is deliberately left
+to userspace.
 
-Link: https://ftdichip.com/wp-content/uploads/2026/05/TN_189-FT260-Errata-T=
-echnical-Note.pdf
+The protocol was reverse engineered in the Handheld Daemon project by
+Antheas Kapenekakis. Tested on an AYANEO 3: module identification,
+RGB solid, breathing and rainbow at several brightness levels, rumble
+level selection, gamepad and keyboard input through the transparent
+interfaces, a full eject/reinsert/repower cycle with the re-enumerated
+interfaces binding cleanly, and repeated driver unbinds under a
+concurrent brightness-write load.
 
-> diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-> index 6a16221c0b4a6..8a623efee649e 100644
-> --- a/drivers/hid/hid-ft260.c
-> +++ b/drivers/hid/hid-ft260.c
+Signed-off-by: Matías Martínez <hello@matias.me>
+---
+Changes in v7:
+- Rebase on current hid.git for-next; the MAINTAINERS context had
+  moved. No functional change from v6.
 
-[ ... ]
+Changes in v6 (from Ilpo Järvinen's review unless noted):
+- Migrate the mutex_intr acquisitions from scoped_cond_guard() to the
+  ACQUIRE()/ACQUIRE_ERR() cleanup macros.
+- Pack the vibration field with FIELD_PREP() and a named mask, name the
+  checksum start offset, and return the sum from ayaneo_checksum().
+- Use ARRAY_SIZE() and U8_MAX for the literal counts and 255s, and min()
+  for the open-coded clamps.
+- Add explicit includes for array_size.h, bitfield.h, container_of.h and
+  minmax.h.
+- Reverse-xmas-tree the eject_store declarations, rename the effect_store
+  locals, and reflow two wrapped lines.
+- Fix a jiffies underflow in eject_store: the minimum-settle wait read
+  jiffies twice, so a tick crossing the deadline between the reads could
+  wrap the subtraction into a multi-year sleep. Read it once. [sashiko-bot]
 
-> @@ -2418,15 +2485,307 @@ static int ft260_uart_probe(struct ft260_device =
-*dev,
+No functional change beyond the jiffies fix. Rebuilt and smoke-tested on
+an AYANEO 3 (7.3.3 kernel): load, module identification, rumble and
+effect writes, LED. Thanks to Ilpo for the review.
 
-[ ... ]
+Notes
+-----
+eject scope: a write-only eject attribute that drives a firmware release
+handshake follows existing practice. greybus exposes the same on its
+detachable modules (drivers/greybus/module.c, DEVICE_ATTR_WO), and ACPI
+uses an eject attribute for ejectable hardware
+(drivers/acpi/device_sysfs.c). This driver only performs the firmware
+handshake and leaves the power cut to userspace through ayaneo-ec. If the
+HID maintainers would prefer eject left entirely to userspace, the
+module-identification and LED parts stand on their own.
 
-> +static void ft260_reset_and_rebind(struct work_struct *ws)
-> +{
+effect/effect_index are documented in this driver's own ABI file, as
+sysfs-driver-hid-lenovo-go and -go-s already document the same per-device
+LED attributes. A follow-up could consolidate the three into one shared
+description, but it crosses into the hid-lenovo-go maintainers' files.
 
-[ ... ]
+The id_table matches the generic SigmaMicro 1c4f:0002 (shared with
+unrelated keyboards, see hid-quirks.c) because the AYANEO 3 controller
+presents under that ID; the non-vendor interfaces are started
+transparently so they are not stranded.
 
-> +	for (attempt =3D 0; attempt < 10; attempt++) {
-> +		ret =3D usb_lock_device_for_reset(usbdev, NULL);
-> +		if (ret >=3D 0)
-> +			break;
-> +		if (ret =3D=3D -ENODEV || ret =3D=3D -EHOSTUNREACH) {
-> +			dev_dbg(&usbif->dev,
-> +				"device gone before reset (%d), abort\n", ret);
-> +			ft260_chip_reset_done(rw->chip);
-> +			goto out;
-> +		}
-> +		/* -EBUSY: someone else holds the lock; retry. */
-> +	}
+On a surprise disconnect the final LED-off write during unregister can
+log a benign -ENODEV; setting LED_HW_PLUGGABLE would silence it, left as
+a follow-up.
 
-[Severity: Medium]
-Should -EHOSTUNREACH from usb_lock_device_for_reset() really abort recovery
-as if the device were disconnected?
+checkpatch flags the -ENOSYS check in ayaneo_send() as a misuse; it is
+the standard hid_hw_output_report() fallback.
 
-usb_lock_device_for_reset() returns -EHOSTUNREACH specifically when
-udev->state =3D=3D USB_STATE_SUSPENDED.  Because usbhid sets
-.supports_autosuspend =3D 1 and stays bound with no open HID client after
-ft260_probe() returns -ENODEV, a device with USB autosuspend enabled can
-suspend before ft260_reset_and_rebind() runs, stranding the stalled chip in
-an unusable state.  Resuming and pinning runtime PM on usbdev before
-locking for reset would prevent this.
+v3: https://lore.kernel.org/linux-input/20260917160722.89391-1-hello@matias.me/
+v4: https://lore.kernel.org/linux-input/20260925061941.75121-1-hello@matias.me/
+v5: https://lore.kernel.org/linux-input/20261113212729.15925-1-hello@matias.me/
 
-> +	if (ret < 0) {
-> +		dev_err(&usbif->dev,
-> +			"failed to acquire USB device lock for reset after %d attempts: %d\n",
-> +			attempt, ret);
-> +		ft260_chip_reset_done(rw->chip);
-> +		goto out;
-> +	}
+v6: https://lore.kernel.org/linux-input/20261113232228.17553-1-hello@matias.me/
 
-[Severity: Medium]
-Is the 10-attempt retry budget (~10 seconds) enough when control transfers
-stop responding during enumeration?
+ .../ABI/testing/sysfs-driver-hid-ayaneo       |  75 ++
+ MAINTAINERS                                   |   7 +
+ drivers/hid/Kconfig                           |  17 +
+ drivers/hid/Makefile                          |   1 +
+ drivers/hid/hid-ayaneo.c                      | 881 ++++++++++++++++++
+ 5 files changed, 981 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-hid-ayaneo
+ create mode 100644 drivers/hid/hid-ayaneo.c
 
-usb_set_configuration() holds the usbdev lock across both interfaces.
-After interface 0 fails fast in ft260_probe() and queues the reset,
-usb_set_configuration() moves on to interface 1, where usbhid_probe() runs
-blocking control transfers before ft260_probe() is reached: usb_string() on
-iSerialNumber (up to 10 seconds if non-zero), then hid_add_device() ->
-usbhid_parse(), which runs hid_set_idle() (5 seconds) and
-hid_get_class_descriptor() (4 retries x 5 seconds).
+diff --git a/Documentation/ABI/testing/sysfs-driver-hid-ayaneo b/Documentation/ABI/testing/sysfs-driver-hid-ayaneo
+new file mode 100644
+index 000000000..525b08277
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-driver-hid-ayaneo
+@@ -0,0 +1,75 @@
++What:		/sys/bus/hid/drivers/hid-ayaneo/<dev>/module_left
++What:		/sys/bus/hid/drivers/hid-ayaneo/<dev>/module_right
++Date:		September 2026
++KernelVersion:	7.4
++Contact:	Matías Martínez <hello@matias.me>
++Description:
++		Reports the type of the module currently inserted in the
++		left/right slot of the AYANEO 3 detachable controller, as
++		the raw identifier reported by the controller firmware in
++		hexadecimal (e.g. "0x04"). Bits 0-5 encode the module
++		type, bit 6 indicates the module is inserted rotated.
++
++		Reading these attributes queries the controller and can
++		take up to a second.
++
++What:		/sys/bus/hid/drivers/hid-ayaneo/<dev>/eject
++Date:		September 2026
++KernelVersion:	7.4
++Contact:	Matías Martínez <hello@matias.me>
++Description:
++		Write-only. Writing "left", "right" or "both" asks the
++		controller firmware to release the corresponding
++		module(s). The write blocks until the firmware confirms
++		the release handshake (typically a few seconds). The
++		module is physically released once controller power is
++		subsequently cut through the ayaneo-ec platform driver's
++		controller_power attribute. That final step is left to
++		userspace.
++
++What:		/sys/bus/hid/drivers/hid-ayaneo/<dev>/reset
++Date:		September 2026
++KernelVersion:	7.4
++Contact:	Matías Martínez <hello@matias.me>
++Description:
++		Write-only. Writing "1" asks the controller firmware to
++		perform a quick reset of the controller configuration.
++
++What:		/sys/bus/hid/drivers/hid-ayaneo/<dev>/rumble_intensity
++Date:		September 2026
++KernelVersion:	7.4
++Contact:	Matías Martínez <hello@matias.me>
++Description:
++		Controls the vibration strength of the AYANEO 3 controller
++		rumble motors. Reading returns the selected level. Supported
++		writes are the values listed by rumble_intensity_index.
++		Defaults to "medium", matching the firmware default.
++
++What:		/sys/bus/hid/drivers/hid-ayaneo/<dev>/rumble_intensity_index
++Date:		September 2026
++KernelVersion:	7.4
++Contact:	Matías Martínez <hello@matias.me>
++Description:
++		Read-only. Space-separated list of the supported
++		rumble_intensity values: "off low medium high".
++
++What:		/sys/class/leds/<dev>:rgb:joystick_rings/effect
++Date:		September 2026
++KernelVersion:	7.4
++Contact:	Matías Martínez <hello@matias.me>
++Description:
++		Controls the firmware LED effect of the joystick rings.
++
++		Values are "monocolor", "breathe" or "rainbow", as listed
++		by the effect_index attribute. "rainbow" is a
++		firmware-timed colour cycle whose hue and tempo are fixed
++		by the firmware: brightness scales its amplitude and the
++		multi_intensity values are ignored while it is selected.
++
++What:		/sys/class/leds/<dev>:rgb:joystick_rings/effect_index
++Date:		September 2026
++KernelVersion:	7.4
++Contact:	Matías Martínez <hello@matias.me>
++Description:
++		Read-only. Space-separated list of the supported effect
++		values: "monocolor breathe rainbow".
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a5b2219bf..00ef904a3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4661,6 +4661,13 @@ F:	Documentation/devicetree/bindings/hwmon/axiado,ax3000-tsadc.yaml
+ F:	Documentation/hwmon/axiado-tsadc.rst
+ F:	drivers/hwmon/axiado-tsadc.c
+ 
++AYANEO 3 CONTROLLER HID DRIVER
++M:	Matías Martínez <hello@matias.me>
++L:	linux-input@vger.kernel.org
++S:	Maintained
++F:	Documentation/ABI/testing/sysfs-driver-hid-ayaneo
++F:	drivers/hid/hid-ayaneo.c
++
+ AYANEO PLATFORM EC DRIVER
+ M:	Antheas Kapenekakis <lkml@antheas.dev>
+ L:	platform-driver-x86@vger.kernel.org
+diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+index 51d313681..d97d6fb16 100644
+--- a/drivers/hid/Kconfig
++++ b/drivers/hid/Kconfig
+@@ -205,6 +205,23 @@ config HID_AUREAL
+ 	help
+ 	Support for Aureal Cy se W-01RN Remote Controller and other Aureal derived remotes.
+ 
++config HID_AYANEO
++	tristate "AYANEO 3 detachable controller support"
++	depends on USB_HID
++	depends on DMI
++	depends on LEDS_CLASS_MULTICOLOR
++	help
++	  Provides support for the detachable controller ("Magic Modules")
++	  of the AYANEO 3 handheld: module identification, software eject
++	  and RGB control of the joystick rings. Complements the ayaneo-ec
++	  platform driver, which handles module attach state and controller
++	  power.
++
++	  Say Y or M here if you have an AYANEO 3.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called hid-ayaneo.
++
+ config HID_BELKIN
+ 	tristate "Belkin Flip KVM and Wireless keyboard"
+ 	help
+diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
+index 2257eb2ee..9573ccb24 100644
+--- a/drivers/hid/Makefile
++++ b/drivers/hid/Makefile
+@@ -35,6 +35,7 @@ obj-$(CONFIG_HID_APPLETB_KBD)	+= hid-appletb-kbd.o
+ obj-$(CONFIG_HID_CREATIVE_SB0540)	+= hid-creative-sb0540.o
+ obj-$(CONFIG_HID_ASUS)		+= hid-asus.o
+ obj-$(CONFIG_HID_AUREAL)	+= hid-aureal.o
++obj-$(CONFIG_HID_AYANEO)	+= hid-ayaneo.o
+ obj-$(CONFIG_HID_BELKIN)	+= hid-belkin.o
+ obj-$(CONFIG_HID_BETOP_FF)	+= hid-betopff.o
+ obj-$(CONFIG_HID_BIGBEN_FF)	+= hid-bigbenff.o
+diff --git a/drivers/hid/hid-ayaneo.c b/drivers/hid/hid-ayaneo.c
+new file mode 100644
+index 000000000..abb754a2a
+--- /dev/null
++++ b/drivers/hid/hid-ayaneo.c
+@@ -0,0 +1,881 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * HID driver for the AYANEO 3 detachable controller ("Magic Modules").
++ *
++ * The AYANEO 3 controller exposes three USB HID interfaces behind
++ * VID 0x1c4f PID 0x0002 (a generic SigmaMicro ID): a gamepad, a
++ * keyboard for the extra buttons, and a vendor interface (application
++ * usage 0xff000001) accepting 65-byte commands.
++ *
++ * On the vendor interface the driver provides module identification,
++ * software eject, RGB control of the joystick rings (as a multicolor
++ * LED class device), rumble intensity and configuration reset. Other
++ * interfaces are started as transparent generic devices.
++ *
++ * It complements the ayaneo-ec platform driver, which exposes module
++ * attach state and controller power. A full eject is: write to this
++ * driver's "eject" attribute, then power the controller off through
++ * ayaneo-ec's controller_power once the eject completes.
++ *
++ * The protocol was reverse engineered in the Handheld Daemon project by
++ * Antheas Kapenekakis.
++ *
++ * Command format (65 bytes, unnumbered report):
++ *   [0]   report id (0)
++ *   [1:3] little-endian sum of bytes 7..64
++ *   [3]   command
++ *   [4]   subcommand
++ *   [5:]  payload
++ * The device replies with a 64-byte report echoing the subcommand at
++ * byte 3.
++ *
++ * Copyright (C) 2026 Matías Martínez <hello@matias.me>
++ */
++
++#include <linux/array_size.h>
++#include <linux/bitfield.h>
++#include <linux/build_bug.h>
++#include <linux/cleanup.h>
++#include <linux/completion.h>
++#include <linux/container_of.h>
++#include <linux/delay.h>
++#include <linux/dmi.h>
++#include <linux/hid.h>
++#include <linux/led-class-multicolor.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/spinlock.h>
++#include <linux/sysfs.h>
++#include <linux/unaligned.h>
++#include <linux/workqueue.h>
++
++#include "hid-ids.h"
++
++#define AYA3_REPORT_SIZE	65
++#define AYA3_RESP_SIZE		64
++#define AYA3_CHECKSUM_STARTOFFSET	7
++
++/*
++ * Empirical timings, inherited from Handheld Daemon's implementation of
++ * this protocol and validated on hardware: the device answers within
++ * 300ms or not at all, needs about half a second to settle after a
++ * reset before accepting new configuration, and completes an eject
++ * handshake within a few seconds. A minimum settle also separates the
++ * eject command from the power cut (AYA_MIN_EJECT in Handheld Daemon).
++ */
++#define AYA3_CMD_TIMEOUT_MS	300
++#define AYA3_CMD_ATTEMPTS	3
++#define AYA3_RESET_SETTLE_MS	500
++#define AYA3_EJECT_POLL_MS	400
++#define AYA3_EJECT_POLLS	20
++#define AYA3_EJECT_MIN_MS	3000
++
++/* Subcommands (byte 4). Byte 3 is 0x00 except for the config command. */
++#define AYA3_SUBCMD_CHECK	0x08
++#define AYA3_CMD_CONFIG		0x21
++#define AYA3_SUBCMD_CONFIG	0x09
++
++/* Bits that stay set in the eject status byte after an eject completes */
++#define AYA3_EJECT_DONE_MASK	0x11
++
++/* Application usage of the vendor interface's first collection */
++#define AYA3_APP_USAGE		(HID_UP_MSVENDOR | 0x0001)
++
++/* Config command eject/reset field */
++#define AYA3_EJECT_LEFT		0x07
++#define AYA3_EJECT_RIGHT	0x70
++#define AYA3_RESET		0x88
++
++/* Config command RGB modes */
++#define AYA3_RGB_SOLID		0x01
++#define AYA3_RGB_PULSE		0x02
++#define AYA3_RGB_RAINBOW	0x03
++#define AYA3_RGB_OFF		0xff
++
++/* Config command vibration levels, stored in the high nibble */
++#define AYA3_VIBRATION_MASK	GENMASK(7, 4)
++enum aya3_vibration {
++	AYA3_VIBRATION_LOW	= 0x1,
++	AYA3_VIBRATION_MEDIUM	= 0x2,
++	AYA3_VIBRATION_HIGH	= 0x3,
++	AYA3_VIBRATION_OFF	= 0x4,
++};
++
++/* Firmware LED effects selectable through the LED "effect" attribute */
++enum aya3_effect {
++	AYA3_EFFECT_MONOCOLOR,
++	AYA3_EFFECT_BREATHE,
++	AYA3_EFFECT_RAINBOW,
++};
++
++static const char * const ayaneo_effect_names[] = {
++	[AYA3_EFFECT_MONOCOLOR]	= "monocolor",
++	[AYA3_EFFECT_BREATHE]	= "breathe",
++	[AYA3_EFFECT_RAINBOW]	= "rainbow",
++};
++
++struct aya3_rgb {
++	u8 mode;
++	u8 r;
++	u8 g;
++	u8 b;
++} __packed;
++
++/* csum is the little-endian sum of bytes 7..64; unk* fields are zero. */
++struct aya3_config {
++	u8 report_id;
++	__le16 csum;
++	u8 cmd;
++	u8 subcmd;
++	u8 unk5[3];
++	struct aya3_rgb right;
++	struct aya3_rgb left;
++	u8 unk16[4];
++	u8 eject;
++	u8 unk21;
++	u8 sensitivity[2];
++	u8 vibration;
++	u8 unk25[7];
++	u8 magic;
++	u8 unk33[32];
++} __packed;
++static_assert(sizeof(struct aya3_config) == AYA3_REPORT_SIZE);
++
++/* Replies echo the subcommand they answer at byte 3 */
++struct aya3_resp {
++	u8 unk0[3];
++	u8 subcmd;
++	u8 unk4[15];
++	u8 eject_status;
++	u8 unk20[12];
++	u8 module_left;
++	u8 module_right;
++	u8 unk34[30];
++} __packed;
++static_assert(sizeof(struct aya3_resp) == AYA3_RESP_SIZE);
++
++struct ayaneo {
++	struct hid_device *hdev;
++	/* DMA-safe command buffer; guarded by lock */
++	u8 *xfer;
++	/* Serializes commands and cached-config access */
++	struct mutex lock;
++	/* Protects the reply-matching state shared with raw_event */
++	spinlock_t resp_lock;
++	struct completion resp_done;
++	struct aya3_resp resp;
++	u8 resp_expect;
++	bool resp_pending;
++
++	/* No traffic is sent unless userspace asks; persists across resets. */
++	bool configured;
++
++	u8 rgb[3];
++	u8 brightness;
++	u8 effect;
++	u8 vibration;
++
++	struct led_classdev_mc mcled;
++	struct mc_subled subleds[3];
++};
++
++static int ayaneo_send(struct ayaneo *aya)
++{
++	int ret;
++
++	ret = hid_hw_output_report(aya->hdev, aya->xfer, AYA3_REPORT_SIZE);
++	if (ret == -ENOSYS)
++		ret = hid_hw_raw_request(aya->hdev, aya->xfer[0], aya->xfer,
++					 AYA3_REPORT_SIZE, HID_OUTPUT_REPORT,
++					 HID_REQ_SET_REPORT);
++	if (ret < 0)
++		return ret;
++	return 0;
++}
++
++/**
++ * ayaneo_cmd() - send the command in aya->xfer and wait for the reply
++ * @aya: driver data with the fully built 65-byte command in @aya->xfer
++ * @resp: destination for the reply, or NULL to discard it
++ * @attempts: how many times to send before giving up
++ *
++ * The device echoes the subcommand byte of the command it is answering,
++ * which ayaneo_raw_event() uses to match replies. Unanswered commands are
++ * retried up to @attempts times.
++ *
++ * Context: process context. The caller must hold @aya->lock, which
++ *          protects @aya->xfer and the reply state.
++ * Return: 0 on success, -ETIMEDOUT if every attempt went unanswered, or
++ *         a negative errno if sending failed.
++ */
++static int ayaneo_cmd(struct ayaneo *aya, struct aya3_resp *resp, int attempts)
++{
++	int attempt, ret;
++
++	lockdep_assert_held(&aya->lock);
++
++	for (attempt = 0; attempt < attempts; attempt++) {
++		scoped_guard(spinlock_irqsave, &aya->resp_lock) {
++			reinit_completion(&aya->resp_done);
++			aya->resp_expect = aya->xfer[4];
++			aya->resp_pending = true;
++		}
++
++		ret = ayaneo_send(aya);
++		if (ret) {
++			scoped_guard(spinlock_irqsave, &aya->resp_lock)
++				aya->resp_pending = false;
++			return ret;
++		}
++
++		if (wait_for_completion_timeout(&aya->resp_done,
++						msecs_to_jiffies(AYA3_CMD_TIMEOUT_MS))) {
++			/*
++			 * raw_event clears resp_pending before completing, so
++			 * nothing else writes aya->resp: the copy is safe unlocked.
++			 */
++			if (resp)
++				memcpy(resp, &aya->resp, sizeof(*resp));
++			return 0;
++		}
++	}
++	scoped_guard(spinlock_irqsave, &aya->resp_lock)
++		aya->resp_pending = false;
++	return -ETIMEDOUT;
++}
++
++static u16 ayaneo_checksum(const u8 *buf)
++{
++	u16 sum = 0;
++	int i;
++
++	for (i = AYA3_CHECKSUM_STARTOFFSET; i < AYA3_REPORT_SIZE; i++)
++		sum += buf[i];
++	return sum;
++}
++
++static int ayaneo_check(struct ayaneo *aya, struct aya3_resp *resp,
++			int attempts)
++{
++	memset(aya->xfer, 0, AYA3_REPORT_SIZE);
++	aya->xfer[4] = AYA3_SUBCMD_CHECK;
++	return ayaneo_cmd(aya, resp, attempts);
++}
++
++/*
++ * The config command sets RGB, vibration and the eject/reset field at
++ * once. It can also carry joystick sensitivity; those bytes are left
++ * zero so the firmware setting is not clobbered on every RGB update.
++ */
++static int ayaneo_send_config(struct ayaneo *aya, u8 eject)
++{
++	static const struct aya3_config template = {
++		.cmd = AYA3_CMD_CONFIG,
++		.subcmd = AYA3_SUBCMD_CONFIG,
++		.magic = 0x01,
++	};
++	struct aya3_config *cfg = (struct aya3_config *)aya->xfer;
++	u8 mode = AYA3_RGB_OFF;
++	int ret;
++
++	if (aya->effect == AYA3_EFFECT_RAINBOW) {
++		if (aya->brightness)
++			mode = AYA3_RGB_RAINBOW;
++	} else if (aya->rgb[0] || aya->rgb[1] || aya->rgb[2]) {
++		mode = aya->effect == AYA3_EFFECT_BREATHE ?
++			AYA3_RGB_PULSE : AYA3_RGB_SOLID;
++	}
++
++	*cfg = template;
++	cfg->right.mode = mode;
++	if (mode == AYA3_RGB_RAINBOW) {
++		/*
++		 * The firmware generates hue and tempo itself. The RGB
++		 * payload only scales the amplitude. Handheld Daemon
++		 * derives it as HSV(275, 100, brightness), which is
++		 * (7/12 * v, 0, v) in RGB.
++		 */
++		cfg->right.r = aya->brightness * 7 / 12;
++		cfg->right.g = 0;
++		cfg->right.b = aya->brightness;
++	} else {
++		cfg->right.r = aya->rgb[0];
++		cfg->right.g = aya->rgb[1];
++		cfg->right.b = aya->rgb[2];
++	}
++	cfg->left = cfg->right;
++	cfg->eject = eject;
++	cfg->vibration = FIELD_PREP(AYA3_VIBRATION_MASK, aya->vibration);
++	put_unaligned_le16(ayaneo_checksum(aya->xfer), aya->xfer + 1);
++
++	ret = ayaneo_cmd(aya, NULL, AYA3_CMD_ATTEMPTS);
++	if (!ret)
++		aya->configured = true;
++	return ret;
++}
++
++static int ayaneo_raw_event(struct hid_device *hdev, struct hid_report *report,
++			    u8 *data, int size)
++{
++	struct ayaneo *aya = hid_get_drvdata(hdev);
++	const struct aya3_resp *resp = (const struct aya3_resp *)data;
++
++	/* Transparent interfaces have no driver data */
++	if (!aya)
++		return 0;
++
++	guard(spinlock_irqsave)(&aya->resp_lock);
++
++	if (!aya->resp_pending || size < AYA3_RESP_SIZE)
++		return 0;
++	/*
++	 * Replies carry no sequence number, only the subcommand echo. A
++	 * late reply to a timed-out command can thus complete a newer
++	 * command with the same subcommand. Such replies are snapshots
++	 * of the same query milliseconds apart, so this is harmless.
++	 * Replies to a different subcommand are dropped here.
++	 */
++	if (resp->subcmd != aya->resp_expect)
++		return 0;
++
++	memcpy(&aya->resp, data, sizeof(aya->resp));
++	aya->resp_pending = false;
++	complete(&aya->resp_done);
++	return 0;
++}
++
++static ssize_t ayaneo_module_show(struct device *dev, char *buf, bool right)
++{
++	struct ayaneo *aya = dev_get_drvdata(dev);
++	struct aya3_resp resp;
++	int ret;
++
++	ACQUIRE(mutex_intr, lock)(&aya->lock);
++	ret = ACQUIRE_ERR(mutex_intr, &lock);
++	if (ret)
++		return ret;
++
++	ret = ayaneo_check(aya, &resp, AYA3_CMD_ATTEMPTS);
++	if (ret)
++		return ret;
++
++	return sysfs_emit(buf, "0x%02x\n",
++			  right ? resp.module_right : resp.module_left);
++}
++
++static ssize_t module_left_show(struct device *dev,
++				struct device_attribute *attr, char *buf)
++{
++	return ayaneo_module_show(dev, buf, false);
++}
++static DEVICE_ATTR_RO(module_left);
++
++static ssize_t module_right_show(struct device *dev,
++				 struct device_attribute *attr, char *buf)
++{
++	return ayaneo_module_show(dev, buf, true);
++}
++static DEVICE_ATTR_RO(module_right);
++
++static ssize_t eject_store(struct device *dev, struct device_attribute *attr,
++			   const char *buf, size_t count)
++{
++	struct ayaneo *aya = dev_get_drvdata(dev);
++	unsigned long deadline;
++	struct aya3_resp resp;
++	int ret, err, i;
++	u8 eject;
++
++	if (sysfs_streq(buf, "left"))
++		eject = AYA3_EJECT_LEFT;
++	else if (sysfs_streq(buf, "right"))
++		eject = AYA3_EJECT_RIGHT;
++	else if (sysfs_streq(buf, "both"))
++		eject = AYA3_EJECT_LEFT | AYA3_EJECT_RIGHT;
++	else
++		return -EINVAL;
++
++	ACQUIRE(mutex_intr, lock)(&aya->lock);
++	ret = ACQUIRE_ERR(mutex_intr, &lock);
++	if (ret)
++		return ret;
++
++	deadline = jiffies + msecs_to_jiffies(AYA3_EJECT_MIN_MS);
++
++	ret = ayaneo_send_config(aya, eject);
++	if (ret)
++		return ret;
++
++	/*
++	 * Wait for the firmware to report the eject as done: no bits outside
++	 * AYA3_EJECT_DONE_MASK set, matching Handheld Daemon's verification.
++	 * The in-progress state is reported from the first poll, and the
++	 * minimum-time floor below guards the power-cut step regardless.
++	 */
++	ret = -ETIMEDOUT;
++	for (i = 0; i < AYA3_EJECT_POLLS; i++) {
++		if (msleep_interruptible(AYA3_EJECT_POLL_MS)) {
++			ret = -EINTR;
++			break;
++		}
++		err = ayaneo_check(aya, &resp, 1);
++		if (err == -ETIMEDOUT)
++			continue;	/* busy mid-eject, keep polling */
++		if (err) {
++			ret = err;
++			break;
++		}
++		if (!(resp.eject_status & ~AYA3_EJECT_DONE_MASK)) {
++			ret = 0;
++			break;
++		}
++	}
++
++	/*
++	 * The firmware wants a minimum time between the eject command and the
++	 * power cut that follows this write.
++	 */
++	if (!ret) {
++		unsigned long now = jiffies;
++
++		if (time_before(now, deadline) &&
++		    msleep_interruptible(jiffies_to_msecs(deadline - now)))
++			ret = -EINTR;
++	}
++
++	return ret ? ret : count;
++}
++static DEVICE_ATTR_WO(eject);
++
++static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
++			   const char *buf, size_t count)
++{
++	struct ayaneo *aya = dev_get_drvdata(dev);
++	bool value;
++	int ret;
++
++	ret = kstrtobool(buf, &value);
++	if (ret)
++		return ret;
++	if (!value)
++		return count;
++
++	ACQUIRE(mutex_intr, lock)(&aya->lock);
++	ret = ACQUIRE_ERR(mutex_intr, &lock);
++	if (ret)
++		return ret;
++
++	ret = ayaneo_send_config(aya, AYA3_RESET);
++	if (ret)
++		return ret;
++	msleep(AYA3_RESET_SETTLE_MS);
++	ret = ayaneo_send_config(aya, 0);
++	return ret ? ret : count;
++}
++static DEVICE_ATTR_WO(reset);
++
++/*
++ * Rumble intensity names, index-aligned with the wire values through
++ * ayaneo_rumble_levels below.
++ */
++static const char * const ayaneo_rumble_names[] = {
++	"off", "low", "medium", "high",
++};
++
++static const u8 ayaneo_rumble_levels[] = {
++	AYA3_VIBRATION_OFF,
++	AYA3_VIBRATION_LOW,
++	AYA3_VIBRATION_MEDIUM,
++	AYA3_VIBRATION_HIGH,
++};
++
++static ssize_t rumble_intensity_show(struct device *dev,
++				     struct device_attribute *attr, char *buf)
++{
++	struct ayaneo *aya = dev_get_drvdata(dev);
++	u8 level;
++	int i;
++
++	/*
++	 * Single-byte snapshot; writers serialize on aya->lock, and a
++	 * racing update is harmless, while taking the mutex here would
++	 * block trivial reads behind a multi-second eject.
++	 */
++	level = READ_ONCE(aya->vibration);
++
++	for (i = 0; i < ARRAY_SIZE(ayaneo_rumble_levels); i++) {
++		if (ayaneo_rumble_levels[i] == level)
++			return sysfs_emit(buf, "%s\n", ayaneo_rumble_names[i]);
++	}
++	return -EINVAL;
++}
++
++static ssize_t rumble_intensity_store(struct device *dev,
++				      struct device_attribute *attr,
++				      const char *buf, size_t count)
++{
++	struct ayaneo *aya = dev_get_drvdata(dev);
++	u8 previous;
++	int ret;
++
++	ret = sysfs_match_string(ayaneo_rumble_names, buf);
++	if (ret < 0)
++		return ret;
++
++	ACQUIRE(mutex_intr, lock)(&aya->lock);
++	if (ACQUIRE_ERR(mutex_intr, &lock))
++		return -EINTR;
++
++	previous = aya->vibration;
++	aya->vibration = ayaneo_rumble_levels[ret];
++	ret = ayaneo_send_config(aya, 0);
++	if (ret) {
++		aya->vibration = previous;
++		return ret;
++	}
++	return count;
++}
++static DEVICE_ATTR_RW(rumble_intensity);
++
++static ssize_t rumble_intensity_index_show(struct device *dev,
++					   struct device_attribute *attr,
++					   char *buf)
++{
++	ssize_t count = 0;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(ayaneo_rumble_names); i++)
++		count += sysfs_emit_at(buf, count, "%s ", ayaneo_rumble_names[i]);
++
++	if (count)
++		buf[count - 1] = '\n';
++
++	return count;
++}
++static DEVICE_ATTR_RO(rumble_intensity_index);
++
++static struct attribute *ayaneo_attrs[] = {
++	&dev_attr_module_left.attr,
++	&dev_attr_module_right.attr,
++	&dev_attr_eject.attr,
++	&dev_attr_reset.attr,
++	&dev_attr_rumble_intensity.attr,
++	&dev_attr_rumble_intensity_index.attr,
++	NULL
++};
++
++static const struct attribute_group ayaneo_group = {
++	.attrs = ayaneo_attrs,
++};
++
++static int ayaneo_led_set(struct led_classdev *cdev, enum led_brightness value)
++{
++	struct led_classdev_mc *mc = lcdev_to_mccdev(cdev);
++	struct ayaneo *aya = container_of(mc, struct ayaneo, mcled);
++	int ret, i;
++
++	ACQUIRE(mutex_intr, lock)(&aya->lock);
++	ret = ACQUIRE_ERR(mutex_intr, &lock);
++	if (ret)
++		return ret;
++
++	led_mc_calc_color_components(mc, value);
++	aya->brightness = min(value, U8_MAX);
++	for (i = 0; i < ARRAY_SIZE(aya->subleds); i++)
++		aya->rgb[i] = min(aya->subleds[i].brightness, U8_MAX);
++
++	ret = ayaneo_send_config(aya, 0);
++	if (ret)
++		hid_err(aya->hdev, "failed to update RGB config: %d\n", ret);
++	return ret;
++}
++
++static ssize_t effect_show(struct device *dev, struct device_attribute *attr,
++			   char *buf)
++{
++	struct led_classdev *cdev = dev_get_drvdata(dev);
++	struct ayaneo *aya = container_of(lcdev_to_mccdev(cdev),
++					  struct ayaneo, mcled);
++	u8 effect;
++
++	/*
++	 * Single-byte snapshot; writers serialize on aya->lock, and a
++	 * racing update is harmless, while taking the mutex here would
++	 * block trivial reads behind a multi-second eject.
++	 */
++	effect = READ_ONCE(aya->effect);
++
++	return sysfs_emit(buf, "%s\n", ayaneo_effect_names[effect]);
++}
++
++static ssize_t effect_store(struct device *dev, struct device_attribute *attr,
++			    const char *buf, size_t count)
++{
++	struct led_classdev *cdev = dev_get_drvdata(dev);
++	struct ayaneo *aya = container_of(lcdev_to_mccdev(cdev),
++					  struct ayaneo, mcled);
++	int val, ret;
++	u8 old_val;
++
++	val = sysfs_match_string(ayaneo_effect_names, buf);
++	if (val < 0)
++		return val;
++
++	ACQUIRE(mutex_intr, lock)(&aya->lock);
++	ret = ACQUIRE_ERR(mutex_intr, &lock);
++	if (ret)
++		return ret;
++
++	old_val = aya->effect;
++	if (old_val == val)
++		return count;
++	aya->effect = val;
++	ret = ayaneo_send_config(aya, 0);
++	if (ret) {
++		aya->effect = old_val;
++		return ret;
++	}
++	return count;
++}
++static DEVICE_ATTR_RW(effect);
++
++static ssize_t effect_index_show(struct device *dev,
++				 struct device_attribute *attr, char *buf)
++{
++	ssize_t count = 0;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(ayaneo_effect_names); i++)
++		count += sysfs_emit_at(buf, count, "%s ", ayaneo_effect_names[i]);
++
++	if (count)
++		buf[count - 1] = '\n';
++
++	return count;
++}
++static DEVICE_ATTR_RO(effect_index);
++
++static struct attribute *ayaneo_led_attrs[] = {
++	&dev_attr_effect.attr,
++	&dev_attr_effect_index.attr,
++	NULL
++};
++
++static const struct attribute_group ayaneo_led_group = {
++	.attrs = ayaneo_led_attrs,
++};
++
++/*
++ * The final LED write issued by the unregister needs its reply; callers
++ * keep IO working (probe leaves it started, remove re-enables it).
++ */
++static void ayaneo_unregister_led(struct ayaneo *aya)
++{
++	led_classdev_multicolor_unregister(&aya->mcled);
++	flush_work(&aya->mcled.led_cdev.set_brightness_work);
++}
++
++static int ayaneo_register_led(struct ayaneo *aya)
++{
++	struct led_classdev *cdev = &aya->mcled.led_cdev;
++	int ret, i;
++
++	aya->subleds[0].color_index = LED_COLOR_ID_RED;
++	aya->subleds[1].color_index = LED_COLOR_ID_GREEN;
++	aya->subleds[2].color_index = LED_COLOR_ID_BLUE;
++	/*
++	 * Full intensity by default so brightness writes produce light
++	 * before userspace sets multi_intensity (querying the firmware
++	 * for its value would break the no-probe-traffic policy).
++	 */
++	for (i = 0; i < ARRAY_SIZE(aya->subleds); i++)
++		aya->subleds[i].intensity = U8_MAX;
++	aya->mcled.subled_info = aya->subleds;
++	aya->mcled.num_colors = 3;
++
++	cdev->name = devm_kasprintf(&aya->hdev->dev, GFP_KERNEL,
++				    "%s:rgb:joystick_rings",
++				    dev_name(&aya->hdev->dev));
++	if (!cdev->name)
++		return -ENOMEM;
++	cdev->color = LED_COLOR_ID_RGB;
++	cdev->brightness = 0;
++	cdev->max_brightness = U8_MAX;
++	cdev->brightness_set_blocking = ayaneo_led_set;
++
++	/*
++	 * Not devm: the LED must be unregistered before hid_hw_stop(), or a
++	 * racing brightness write could reach a torn-down transport.
++	 */
++	ret = led_classdev_multicolor_register(&aya->hdev->dev, &aya->mcled);
++	if (ret)
++		return ret;
++
++	/*
++	 * The multicolor class adds its own groups at registration, so the
++	 * effect attributes are added after and tied to the LED device.
++	 */
++	ret = devm_device_add_group(cdev->dev, &ayaneo_led_group);
++	if (ret)
++		ayaneo_unregister_led(aya);
++	return ret;
++}
++
++static const struct dmi_system_id ayaneo_dmi_table[] = {
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
++			DMI_MATCH(DMI_BOARD_NAME, "AYANEO 3"),
++		},
++	},
++	{}
++};
++
++static int ayaneo_probe(struct hid_device *hdev, const struct hid_device_id *id)
++{
++	struct ayaneo *aya;
++	int ret;
++
++	ret = hid_parse(hdev);
++	if (ret)
++		return ret;
++
++	/*
++	 * The VID/PID is a generic SigmaMicro ID shared by the gamepad,
++	 * keyboard and vendor interfaces, and by unrelated devices on
++	 * other machines. Refusing those probes would strand them, as
++	 * hid-generic yields any device that another driver's id table
++	 * matches. Everything that is not the AYANEO 3 vendor interface
++	 * is therefore started as a transparent generic device, exactly
++	 * as hid-generic would have started it.
++	 */
++	if (!dmi_check_system(ayaneo_dmi_table) || !hid_is_usb(hdev) ||
++	    !hdev->maxcollection ||
++	    hdev->collection->type != HID_COLLECTION_APPLICATION ||
++	    hdev->collection->usage != AYA3_APP_USAGE) {
++		hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
++		return hid_hw_start(hdev, HID_CONNECT_DEFAULT);
++	}
++
++	aya = devm_kzalloc(&hdev->dev, sizeof(*aya), GFP_KERNEL);
++	if (!aya)
++		return -ENOMEM;
++
++	aya->xfer = devm_kzalloc(&hdev->dev, AYA3_REPORT_SIZE, GFP_KERNEL);
++	if (!aya->xfer)
++		return -ENOMEM;
++
++	aya->hdev = hdev;
++	aya->vibration = AYA3_VIBRATION_MEDIUM;
++	init_completion(&aya->resp_done);
++	spin_lock_init(&aya->resp_lock);
++	ret = devm_mutex_init(&hdev->dev, &aya->lock);
++	if (ret)
++		return ret;
++	hid_set_drvdata(hdev, aya);
++
++	ret = hid_hw_start(hdev, HID_CONNECT_HIDRAW);
++	if (ret)
++		return ret;
++
++	ret = hid_hw_open(hdev);
++	if (ret)
++		goto err_stop;
++
++	/*
++	 * Report delivery is off during probe by default, but the LED and
++	 * attributes go live below and their first commands need replies, so
++	 * leave IO started.
++	 */
++	hid_device_io_start(hdev);
++
++	ret = ayaneo_register_led(aya);
++	if (ret)
++		goto err_close;
++
++	ret = sysfs_create_group(&hdev->dev.kobj, &ayaneo_group);
++	if (ret)
++		goto err_led;
++
++	return 0;
++
++err_led:
++	ayaneo_unregister_led(aya);
++err_close:
++	hid_hw_close(hdev);
++err_stop:
++	hid_hw_stop(hdev);
++	return ret;
++}
++
++static void ayaneo_remove(struct hid_device *hdev)
++{
++	struct ayaneo *aya = hid_get_drvdata(hdev);
++
++	if (!aya) {
++		hid_hw_stop(hdev);
++		return;
++	}
++
++	/*
++	 * The HID core stops report delivery before remove, but the final
++	 * LED write and the group removal's in-flight attribute callers
++	 * still need replies. Re-enable IO for the teardown writes.
++	 */
++	hid_device_io_start(hdev);
++	sysfs_remove_group(&hdev->dev.kobj, &ayaneo_group);
++	led_classdev_multicolor_unregister(&aya->mcled);
++	/*
++	 * A brightness store racing the unregister can requeue
++	 * set_brightness_work after led_classdev_unregister()'s flush, so
++	 * flush it again before stopping IO, while the transport is up.
++	 */
++	flush_work(&aya->mcled.led_cdev.set_brightness_work);
++	hid_device_io_stop(hdev);
++	hid_hw_close(hdev);
++	hid_hw_stop(hdev);
++}
++
++static int ayaneo_reset_resume(struct hid_device *hdev)
++{
++	struct ayaneo *aya = hid_get_drvdata(hdev);
++	int ret;
++
++	/* Transparent interfaces: mirror hid-generic's reset_resume */
++	if (!aya) {
++		if (hdev->claimed & HID_CLAIMED_INPUT)
++			hidinput_reset_resume(hdev);
++		return 0;
++	}
++
++	ACQUIRE(mutex_intr, lock)(&aya->lock);
++	ret = ACQUIRE_ERR(mutex_intr, &lock);
++	if (ret)
++		return ret;
++
++	if (aya->configured)
++		return ayaneo_send_config(aya, 0);
++	return 0;
++}
++
++static const struct hid_device_id ayaneo_devices[] = {
++	{ HID_USB_DEVICE(USB_VENDOR_ID_SIGMA_MICRO,
++			 USB_DEVICE_ID_SIGMA_MICRO_KEYBOARD) },
++	{}
++};
++MODULE_DEVICE_TABLE(hid, ayaneo_devices);
++
++static struct hid_driver ayaneo_driver = {
++	.name = "hid-ayaneo",
++	.id_table = ayaneo_devices,
++	.probe = ayaneo_probe,
++	.remove = ayaneo_remove,
++	.raw_event = ayaneo_raw_event,
++	.reset_resume = ayaneo_reset_resume,
++};
++module_hid_driver(ayaneo_driver);
++
++MODULE_AUTHOR("Matías Martínez <hello@matias.me>");
++MODULE_DESCRIPTION("AYANEO 3 detachable controller driver");
++MODULE_LICENSE("GPL");
 
-As a result, hub_event() can hold the usbdev lock for 25 to 35 seconds.
-ft260_reset_and_rebind() then gives up with -EBUSY and clears
-reset_pending, while interface 1 fails inside usbhid_probe() without ever
-invoking ft260_probe(), leaving the device unrecovered until replugged.
+base-commit: 563171caffa85d56de59fdf2141d41c1087df0a9
+-- 
+2.54.0 (Apple Git-157)
 
-[ ... ]
-
-> +	actconfig =3D usbdev->actconfig;
-> +	for (i =3D 0; actconfig && i < actconfig->desc.bNumInterfaces; i++) {
-> +		struct usb_interface *intf =3D actconfig->interface[i];
-> +
-> +		if (intf && intf->dev.driver)
-> +			device_release_driver(&intf->dev);
-> +	}
-
-[ ... ]
-
-> +	actconfig =3D usbdev->actconfig;
-> +	for (i =3D 0; actconfig && i < actconfig->desc.bNumInterfaces; i++) {
-> +		struct usb_interface *intf =3D actconfig->interface[i];
-> +
-> +		if (!intf)
-> +			continue;
-> +		ret =3D device_attach(&intf->dev);
-> +		if (ret < 0)
-> +			dev_err(&intf->dev,
-> +				"failed to rebind USB interface: %d\n", ret);
-> +	}
-
-[Severity: Low]
-Can this rebind loop attach drivers to USB interfaces that were
-intentionally left unbound?
-
-The pre-reset loop unbinds interfaces with a driver without recording which
-ones were bound, and the post-reset loop calls device_attach() on every
-interface in actconfig.  Unlike device_initial_probe(), device_attach()
-does not check drivers_autoprobe, so it overrides drivers_autoprobe=3D0 or a
-manually unbound sibling interface.  Recording which interfaces were
-actually unbound before usb_reset_device() and rebinding only those matches
-USB core's rebind_marked_interfaces() behavior.
-
-[ ... ]
-
-> +static int ft260_schedule_reset(struct usb_interface *usbif)
-> +{
-
-[ ... ]
-
-> +	INIT_WORK(&rw->work, ft260_reset_and_rebind);
-> +	queue_work(ft260_reset_wq, &rw->work);
-
-[Severity: Medium]
-What happens if an FT260 chip fails to recover across consecutive resets?
-
-ft260_reset_and_rebind() clears reset_pending before device_attach(), which
-synchronously probes the interfaces again and immediately re-queues work
-with no backoff delay and no retry cap.  On a persistently faulty chip or
-port, this spins in an infinite loop of USB port resets, udev unbind/rebind
-uevents, and non-ratelimited hid_warn() messages from
-ft260_check_intr_ep_health() and ft260_check_dev_responsive().
-
-In addition, because ft260_reset_wq is allocated with
-alloc_ordered_workqueue(), a single worker serializes all chips
-system-wide, so one stuck or looping chip polling
-usb_lock_device_for_reset() for up to 10 seconds head-of-line blocks
-recovery of other attached FT260 chips even though reset_pending already
-serializes per chip.  Using a concurrent unbound workqueue, delayed_work
-backoff, and ratelimited warnings would avoid both issues.
-
-[ ... ]
-
-> +static int ft260_check_intr_ep_health(struct hid_device *hdev)
-> +{
-
-[ ... ]
-
-> +	pipe =3D usb_rcvintpipe(usbdev, ep->bEndpointAddress);
-> +	ret =3D usb_interrupt_msg(usbdev, pipe, buf, FT260_REPORT_MAX_LEN,
-> +				&actual_length, 100);
-> +	kfree(buf);
-
-[Severity: Medium]
-Does this 100 ms timeout add an unconditional 100 ms stall to every healthy
-interface probe?
-
-On a freshly enumerated healthy FT260, an idle I2C or UART interface has no
-pending interrupt IN report and continuously NAKs IN tokens, so
-usb_start_wait_urb() sleeps for the full 100 ms before returning
--ETIMEDOUT.  Because usb_set_configuration() probes interfaces sequentially
-under the usbdev lock on usb_hub_wq, every healthy dual-interface chip
-incurs a 200 ms blocking stall during enumeration and module load.  A
-STALLed full-speed interrupt endpoint returns -EPIPE on the first IN token
-within ep->bInterval, so scaling the timeout to ep->bInterval would avoid
-most of this delay.
-
-> +	if (ret =3D=3D -EPIPE) {
-> +		hid_warn(hdev,
-> +			 "interrupt IN ep %#x halted (TN_189 errata), scheduling USB reset an=
-d rebind\n",
-> +			 ep->bEndpointAddress);
-> +		return -ENODEV;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does ft260_check_intr_ep_health() swallow -ENOMEM from usb_interrupt_msg()?
-
-usb_interrupt_msg() delegates to usb_bulk_msg(), which allocates a URB with
-usb_alloc_urb() and returns -ENOMEM on failure before any transfer reaches
-the wire.  Unlike ft260_check_dev_responsive(), this helper only checks for
--EPIPE and returns 0 on all other negative errors, letting ft260_probe()
-bind a potentially halted interface under memory pressure instead of
-failing with -ENOMEM.
-
-[ ... ]
-
-> @@ -2442,18 +2801,51 @@ static int ft260_probe(struct hid_device *hdev, c=
-onst struct hid_device_id *id)
-
-[ ... ]
-
->  	ret =3D hid_hw_start(hdev, 0);
->  	if (ret) {
->  		hid_err(hdev, "failed to start HID HW\n");
-> -		goto hid_fail;
-> +		goto err_probe_end;
->  	}
-> =20
-> +	/*
-> +	 * TN_189 errata workaround: bail out fast on a broken device so
-> +	 * that hub_event releases the device lock quickly, allowing the
-> +	 * scheduled reset work to acquire it and recover the device.
-> +	 */
-> +	ret =3D ft260_check_intr_ep_health(hdev);
-
-[Severity: Low]
-Can ft260_check_intr_ep_health() still race with usbhid's interrupt IN URB
-when hid_hw_start() runs first?
-
-When HID_QUIRK_ALWAYS_POLL is configured (for example via usbhid.quirks),
-usbhid_start() already calls hid_start_in() to submit usbhid->urbin during
-hid_hw_start().  On a stalled endpoint, usbhid->urbin completes with -EPIPE
-and schedules hid_reset() -> usb_clear_halt() concurrently with the URB
-from usb_interrupt_msg(), violating usb_clear_halt()'s requirement that
-endpoint URBs be unlinked first.  Neither health check depends on
-hid_hw_start(), so moving them before hid_hw_start() avoids the race.
-
-> +	if (ret =3D=3D -ENODEV) {
-> +		ft260_schedule_reset(usbif);
-> +		goto err_hid_stop;
-> +	}
-> +	if (ret)
-> +		goto err_hid_stop;
-> +
-> +	ret =3D ft260_check_dev_responsive(hdev);
-> +	if (ret =3D=3D -ENODEV) {
-> +		ft260_schedule_reset(usbif);
-> +		goto err_hid_stop;
-> +	}
-
-[Severity: Low]
-Is the -ENOMEM return value from ft260_schedule_reset() intentionally
-ignored at both call sites?
-
-If kmalloc_obj(*rw, GFP_KERNEL) fails inside ft260_schedule_reset(), no
-reset work is queued, ft260_probe() returns -ENODEV, and nothing is logged
-to contradict the earlier hid_warn() stating that a reset was scheduled,
-leaving the stalled device unrecovered.  Propagating or logging the failure
-(or embedding the work_struct in struct ft260_chip) avoids silently
-dropping it.
-
-[ ... ]
-
-> @@ -2645,6 +3044,12 @@ static int __init ft260_driver_init(void)
->  		goto err_reg_driver;
->  	}
-> =20
-> +	ft260_reset_wq =3D alloc_ordered_workqueue("hid-ft260-reset", 0);
-> +	if (!ft260_reset_wq) {
-> +		ret =3D -ENOMEM;
-> +		goto err_reg_driver_unreg;
-> +	}
-
-[Severity: Medium]
-Should ft260_reset_wq be allocated with WQ_FREEZABLE, and should the rebind
-loop guard against suspend preparation?
-
-Without WQ_FREEZABLE, freeze_kernel_threads() does not freeze or drain
-ft260_reset_wq before dpm_prepare() sets defer_all_probes =3D true and marks
-devices is_prepared.  Because usb_dev_prepare() leaves usbdev->state as
-USB_STATE_CONFIGURED, ft260_reset_and_rebind() can still lock and reset the
-device and call device_attach(&intf->dev) while suspend is in progress:
-
-suspend                           ft260_reset_wq
-freeze_kernel_threads()
-  (skips ft260_reset_wq)
-dpm_prepare()
-  device_block_probing()
-  dev->power.is_prepared =3D true
-                                  ft260_reset_and_rebind()
-                                    usb_lock_device_for_reset()
-                                    device_release_driver(&intf->dev)
-                                    usb_reset_device(usbdev)
-                                    device_attach(&intf->dev)
-                                      really_probe() -> -EPROBE_DEFER
-                                      driver_deferred_probe_add()
-...
-dpm_complete()
-  device_unblock_probing()
-    deferred_probe_work_func()
-      bus_probe_device(&intf->dev)  <-- probes without parent usbdev lock
-
-device_attach() then logs -EPROBE_DEFER (-517) and puts the interface on
-deferred_probe_pending_list; on resume, deferred_probe_work_func() probes
-usb_probe_interface() without holding the parent usbdev lock
-(usb_bus_type.need_parent_lock =3D true), allowing races with
-usb_disconnect(), usb_reset_device(), or usb_suspend().  Allocating the
-workqueue with WQ_FREEZABLE and checking !intf->dev.power.is_prepared (as
-usb_rebind_intf() does) prevents this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212220222.2687=
-4-1-michael.zaidman@gmail.com?part=3D11

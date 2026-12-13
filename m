@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797151815;
-	b=QAJWkKU66gRCEIlrhp9YrOabdRitGC/ZzsVP5wVg7RBsFNLTwUvwUQPhUnr/RZFU4LMB
-	 TElvCNJdOIrXARTbO3myej+6b9n9zxlfzNQCpx/VJ1+p8UiKjkGNGICTcfnw+GKqBpWCg
-	 xirFmwcO05so6y3/zzLpD5ulUu6eap3mALf5uH6dVP7slpnuowSI1gU11t24K9esDHp8i
-	 9rDGVdABccGJpAdXL8Q+qfsOlyyyXQc71lQc2neKTgT++Ma5SYkZYoygQzHLka/Gx8gNC
-	 xqddl51FiC+0B8ahB54b1h9KZr/CWjPi7mZVhmAdQDY5q1F1dAZaHY1xreN+gpwJAEQ==
+	t=1797152391;
+	b=snFCrcOeZmZPmAfexYghScbbo4kWyY6NWWSWhSoZPWb/ZHQWTBsFsbl0cTKGvGrjHtG8
+	 NH1I99UT2m/N3hJCxRwAW1X+YCZrhR9rX4p9uP6MGMG9Hnuq+owLqzQbbsQE9p7POfFe7
+	 U3etpT0ZSezrDF5kR9Br0I7IY5pFanXTm6V6JYSodjoB2qPS27tlDeHTXZZuMMTamM8jX
+	 Egq1ft0c28WPgdbPb65OzVBUUEsbo5hQ6A2tTNkc/drDFd5hRRnnNtmpWBOx/tcEvbEZp
+	 Cl8/W3Vuu6dal6ybCbPcn7e+sN27H5ASM5j4Ft6wRgmBFDYt1gKn3mHCU+u930WQezQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797151815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797152391;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aE/S186F63jFO9jqLOWOlWbiGfqNKjSCd4i/5LHFI8M=;
-	b=ta/zrKxmhzOdgeAaNtQHMX2eLBwP2wjbtgHGHoimmhjJ1autgOQstgkYr/5OP+bMPCGM
-	 Z1H/GFlz1EffkzstZ39bDhxd01L8Xrk/WlfArRW9DpwrmIUQj6hTywY6ynzkTGcCnD3cL
-	 q9LbpjlRGHD0Pyx1QnmBtB3xVd/w4Y5vH5x7ALv/mmvQpLNBFFDcIsuLhrweVUjds2/+1
-	 OfHaSErN/+inBBULGyLjhxyptAsf7+3//psG9FX0P/u99pApX+3mheRXlhJKEPyrFR28t
-	 j14Ym5cvPFfh3KhFIxkfabi3+YrBOXrNSTGqM/HVzRHm5TWZ8OcSUYuobvDLVM81iTA==
+	bh=TZNHrIUHdKNLSySkoBTl43CqHsV+6p20s8ljJ+/bzmg=;
+	b=dEugFI9Gych9w6W822HmYHNzh3yXXhz/RMhrNN2FllVosIal0+7qTUe4xVSW8lElBbeM
+	 uKrkFtzUdGWgTQIkEc2nNGmUz1AiHpoYMuwGqnA+1XgAfcxjiAJ2d8ZZTPiL8ukeqRHCl
+	 h9T705UyjbmJfbLN+eeRSPlu3YSoCZ+8yTFiSGTLs9evSohZrQij5JIwae2un5vS7c3DE
+	 b/t83tRXk1+4bjuXwAK5ruWb6VS+/bmkHxZ8rJIgeUd+KpYg60TuJm20AGzpyxUtBLVHR
+	 AeDBk+wBAt6/KR+Y52nwPrH7ThQuYOHu82y4ZiAq1LKFgHtcXl1JSv9Tzq3YAFJ46OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpWg1mO6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASrvCjA5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86C2606A32E;
-	Sun, 13 Dec 2026 08:50:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3D8606A327;
+	Sun, 13 Dec 2026 08:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpWg1mO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761321F01562;
-	Sun, 13 Dec 2026 08:50:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASrvCjA5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5AC1F00936;
+	Sun, 13 Dec 2026 08:59:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797151815;
-	bh=aE/S186F63jFO9jqLOWOlWbiGfqNKjSCd4i/5LHFI8M=;
+	s=k20260515; t=1797152390;
+	bh=TZNHrIUHdKNLSySkoBTl43CqHsV+6p20s8ljJ+/bzmg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cpWg1mO6PXSQSgbX9FZfnfgLOajm9hqqrSQfMg0o1F0ux9LiH1xXpG4VI3K95KD6d
-	 i4LjwC4tn0qlxk0aks/96Zzr9MeHT27azZYgn9ZLAPOzKPcDl67OMDdoeIUAf/7FlH
-	 M6W3PKg20t8B9rlA1VjT3dlH95NSCbffVdqJjJ7fNF3Y2eCf6QpdXzJn2p7KxrIFM4
-	 oZb8hNPi5jgrQ7bdE2CUmdn1/OqJ0n/7krwK8cc3GoT3WFpQQAxlMfzy/A+X8oC5qK
-	 7FJbO1agZfb0/r9eVvDpEoFHM5B4aWneuIQRRcjsd1Fu4sNa4oAi40Lyh77YtINqPP
-	 V8ZHcO9hjlz/A==
-Message-ID: <sashiko-outbox-266484@kernel.org>
+	b=ASrvCjA5KvfPSZ7sitM1bvFjA4XWDX3Hehp/UA4jUcfvXwPUDoQ1TTI5QlDMihSrF
+	 lOtwatlt46xiKrdGKM/1vAsRkNC/P674ysyFK2euVxEXW5q2zByAgzxAlqRWe2Ctep
+	 kzo15iaMllAPdPwMSfuXXTPWLJaCsOjipsILdLIWBTHDPN0CP/mHB9icVRmjWeF4WU
+	 Ejan/uvkRZEKUNBQ3eKbXcIcT8H5eyACzkVIZkKqYHx7R0DRZnY9RquHq9kBtWdRwT
+	 M1q20C5ClD/3VD9Laubo3MyytuNI7ToLHopsqDjYetdQ3TtgmcJCF9Vyxlt8RWMcal
+	 F8+cOSB27HlQg==
+Message-ID: <sashiko-outbox-266508@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: input: mediatek,pmic-keys: Add MT6363
+Subject: Re: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by
+ the interrupt
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
+In-Reply-To: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
 References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
- <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
+ <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,92 +61,99 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:50:15 +0000
+Date: Sun, 13 Dec 2026 08:59:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: input: MT6363 keys duplicates and allows
-  child-node interrupts
-- [Low] dt-bindings: input: MT6363 keys allows unpaired 3-interrupt
-  configuration
+- [Medium] input: mtk-pmic-keys: IRQ order inversion desyncs key state
+- [Low] input: mtk-pmic-keys: missing Fixes trailer for commit
+  994673dc6657
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] Input: mtk-pmic-keys: missing key_release_irq in mt6357_regs
+  [1]
 --
 
-commit bae42fb087c70d67f7d9318fe987eb2d47458d6f
+commit 9b2979936f90b57d8540011188f21563f35c7eb8
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-dt-bindings: input: mediatek,pmic-keys: Add MT6363
-
-This commit adds the mediatek,mt6363-keys compatible to the MediaTek PMIC
-keys binding and requires interrupts and interrupt-names on the parent keys
-node for MT6363.
-
-> diff --git a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.y=
-aml b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> index 140a862ecfbeb..920f6510fb2af 100644
-> --- a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> +++ b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> @@ -11,6 +11,21 @@ maintainers:
-> =20
->  allOf:
->    - $ref: input.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: mediatek,mt6363-keys
-> +    then:
-> +      description:
-> +        The interrupts of the MT6363 keys come from the interrupt contro=
-ller
-> +        of the SPMI PMIC, and are given in the keys node.
-> +      required:
-> +        - interrupts
-> +        - interrupt-names
-> +    else:
-> +      properties:
-> +        interrupts: false
-> +        interrupt-names: false
-
-[Severity: Medium]
-Should mediatek,mt6363-keys forbid interrupts and interrupt-names on the
-child key subnodes, or reuse the existing child-node binding instead?
-
-patternProperties already defines the same four interrupt names on each chi=
-ld
-key node.  Without disallowing them in the then branch, an MT6363 node pass=
-es
-dtbs_check with interrupts in both places, while mtk_pmic_keys_probe() reads
-IRQs only from the parent device and ignores child-node interrupts.
-
-If parent-node interrupts are intentional for MT6363, setting interrupts:
-false and interrupt-names: false under patternProperties in the then branch
-would prevent conflicting definitions.
-
-[ ... ]
-
-> +  interrupts:
-> +    minItems: 2
-> +    maxItems: 4
-> +
-> +  interrupt-names:
-> +    minItems: 2
-> +    items:
-> +      - const: powerkey
-> +      - const: powerkey_r
-> +      - const: homekey
-> +      - const: homekey_r
+> Input: mtk-pmic-keys - Tell press from release by the interrupt
+>
+> With separate press and release interrupts, the interrupt already says
+> what happened. The debounced status read back may have changed again by
+> the time the threaded handler runs, which is likely on a slow bus such
+> as SPMI, and a quick press is then reported as two releases or two
+> presses.
+>
+> Use the interrupt when there is a release interrupt.
+>
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
 [Severity: Low]
-Can interrupts and interrupt-names accept an unpaired 3-interrupt list here?
+This fixes a bug in handling separate press and release interrupts.
+Should this include:
 
-With minItems: 2 and maxItems: 4, a node listing powerkey, powerkey_r, and
-homekey without homekey_r passes dtbs_check, even though MT6363 keys have
-paired press and release interrupts and mtk_pmic_keys_probe() fails probe if
-the release IRQ is missing for a configured key.
+  Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
 
-Using oneOf for the 2-item and 4-item cases (or fixing all 4 entries) would
-reject the 3-interrupt case.  Note also that fixing powerkey and powerkey_r
-as the first two items prevents describing a homekey-only board setup.
+> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keybo=
+ard/mtk-pmic-keys.c
+> index 6f14318f3b87c..401e7143185ea 100644
+> --- a/drivers/input/keyboard/mtk-pmic-keys.c
+> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
+> @@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread=
+(int irq, void *data)
+>  	struct mtk_pmic_keys_info *info =3D data;
+>  	u32 key_deb, pressed;
+> =20
+> -	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+> -
+> -	key_deb &=3D info->regs->deb_mask;
+> -
+> -	pressed =3D !key_deb;
+> +	/*
+> +	 * With separate press and release interrupts the interrupt tells
+> +	 * what happened; the debounced status may already have changed again
+> +	 * by the time a slow bus (SPMI) gets to read it.
+> +	 */
+> +	if (info->irq_r > 0) {
+> +		pressed =3D irq =3D=3D info->irq;
+> +	} else {
+> +		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+> +		key_deb &=3D info->regs->deb_mask;
+> +		pressed =3D !key_deb;
+> +	}
+> =20
+>  	input_report_key(info->keys->input_dev, info->keycode, pressed);
+>  	input_sync(info->keys->input_dev);
+
+[Severity: Medium]
+Can trusting irq =3D=3D info->irq leave the input key state stuck released
+while the button is physically held?
+
+On MT6358 and MT6359, press interrupts sit at lower bit positions than
+release interrupts in PSC_TOP_INT_STATUS0, and mt6358_irq_sp_handler()
+dispatches all latched bits in ascending bit order via __ffs(status)
+before clearing them.
+
+If a held key is released and quickly re-pressed before sta_reg is read,
+both bits are latched.  The press handler runs first (dropped by
+input_get_disposition() because dev->key is already set) and the release
+handler runs second, reporting a release to userspace while the key
+remains held.  Previously, reading deb_reg converged to the live button
+state.
+
+[Severity: High]
+This problem wasn't introduced by this patch, but mt6357_regs omits
+key_release_irq [1] even though the MT6357 PMIC uses separate
+release interrupts ("powerkey_r" and "homekey_r", enabled via
+intsel_mask 0x5 and 0xa).
+
+Because mtk_pmic_keys_probe() skips fetching those interrupts and
+mtk_pmic_key_setup() never registers handlers for them, the power and
+home keys remain stuck in the pressed state once pressed.
+
+[1] https://sashiko.dev/#/bug/linux-6e61819c-d4e0-418a-8f85-2415af3114a4
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-keys=
--v1-0-1ba26a95e838@yahoo.com?part=3D1
+-v1-0-1ba26a95e838@yahoo.com?part=3D2

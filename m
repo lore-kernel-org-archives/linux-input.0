@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181786;
-	b=L7uo/3axfAkaC/4USflzqbzeoFThQejXcQWBnm9jGNsjOIQ909grMB7B4Lb7pNvAeA4M
-	 eg55NOX3pptelnkTVr6+ZLAoUUM/gsdN7+03FHx2qkCmgldxK2OTVp0rqoDWYNrvt+KR6
-	 wkdIDjmuRsy0Fs/Q+FmInBKyY29Rdtt9LMi3P4riKa/KctRNtZnXeRUQLFBEZ9ONkDAUj
-	 ijwr5j3uFObwka23zPJoSy/FohoSKNVq2ps8ofjVuIYEkw5ayW4s/kO5Xpi0sGxlkTjxW
-	 aiPqSCkHZygRzjmx/e8Rxk/UnPFTcJdTXCcJsVm6zXxLp5U+BTB/Ww4SNx6VKvUkLsA==
+	t=1797181793;
+	b=umsBVML8DY7orQuq+qxWNbFlvWewUG71BJ8SNNPxMXCGGsyvaGp8VfocwgRLrisINDPd
+	 V5gojgFC3yx3mLlJs8z08ATgGsA0CpEuWp1KOYN98Nf5ddA/MDAdlD4xvXAnBeLH1cOeU
+	 i2XQMt2NOaoxw2L1UfxSpMqL8Vgx8eczW7a4830iBCNc7Innpd1G8KZlwzMJA8axr77fR
+	 ioCWG65GjoJ4t39XwGOADbEb0VOR3V/84INFqVu2L6HX3nE+7iJQXkKq37gMzmRQSVydo
+	 8bcfF/OhlXgNc8TZGzuKJjE4u+oOBC6zpYlfzL5bwyFXOWBdNTa+iqsKN/PAeKdjG2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181793;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FWeuSr8TGgMMp35fhuJqGpi7WE+LHrFZ9h9k8IQob7Y=;
-	b=gpG9Oji/ZNiHBwBCVq3fbVUb6StMahjMPBmxAHZE9namkzQWBIcR0qZjVKYfvb+NcytB
-	 6wNOfCpR88jcHaT1gUkwRPa41xGsvc1MtbLxPvTknWEsot0EMEhDgoGJw1KEQs2199Tqi
-	 SW7G3mBVwWvUB30MDt1z29NjMKaEvhEEiA7Eru/76tm8r1jvwi2v5kKM5P3G1lHK/ZQMA
-	 BVwmOICU6xMr5hWZ8hHEvqXnk5JiJaAyI2dAgluijsnm9k+0OhuihMejJh5FxLBTFEbVk
-	 XAqDIRptlS71SUL91WyF3wRK/9GQuG/VClmBzejjkH335P39gnDbcqBLMkdWIwn6ckQ==
+	bh=5+/h9v+lpqa3nNtd5Ya6M2Fcz0zIByH2eZ7nxmucX40=;
+	b=mkOcLb/01X3UvPFPQ80HNpH4XeMWyhSzTyloJvj1/6OZUwvfvd5MospHMvRnCMMqoMKZ
+	 5e+ohxEaSQG8Dhh0RZepJdclSKRkBnDUMWb3fQyO50UogZn3m/nyYxzUv3uuddnhX0wpw
+	 ALX8QFReZj33o0vypn0nKXYLqL67rhrfcGQoAkAWCBJlKr7GuWQagZ+B2rkl0PRHNbj6r
+	 uoJHiFX62CyW6q8UWsWxCI2SnQYJ+LNor02RluCRkPpVvLrdZDXdoLztLyH/FkaRABidj
+	 5nLOsYA5uf3vo0DUvenztACbc+7isPFV2wmjRrPUWNqLGBCR4/lt7fT0cSQjCR+6mkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUmkFhRq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVHAZEZl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E88A606A31D;
-	Sun, 13 Dec 2026 17:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3812A606A31D;
+	Sun, 13 Dec 2026 17:09:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TUmkFhRq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1129F1F00936;
-	Sun, 13 Dec 2026 17:09:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVHAZEZl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F8A1F01563;
+	Sun, 13 Dec 2026 17:09:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181785;
-	bh=FWeuSr8TGgMMp35fhuJqGpi7WE+LHrFZ9h9k8IQob7Y=;
+	s=k20260515; t=1797181793;
+	bh=5+/h9v+lpqa3nNtd5Ya6M2Fcz0zIByH2eZ7nxmucX40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TUmkFhRqz15mhgtRwH4ZlID7SzAJ7LLULCOn0aXJD23cO0MtYi9uJFhByKOyYk229
-	 t6vYqHpFccby9yY04UxTZ9MFYvOP3JjF3/XKfwG6a4S35ad0hzpVcqEZmrX/DSS4+8
-	 3F6KvUCuSFOGF4t1yzXc7Zc7naxfWWoI5AvZz3idtajxnkTgcA50LNbxKOmf2era7c
-	 9+pA5CR69BA0xovDi9RFrFsDB7b8RJMbX44vQqSr6q1dEw5aX3OiWFOIPiE0cw8J4e
-	 81YbBar2wg0cDTq27f1iRL6r5cr4bBvScp34RkdKWjBlFNr8MLaf/nJUJWAKOt+Ddz
-	 DBif8L8ISTRxA==
+	b=IVHAZEZlzcngC54OI+DojxiWJsS2RoZ/43mOLVQPYclm0vicoyOlDYsNhf3Hlm9Lp
+	 25ntH66kxzPpNldW0YyNtoQHpCFbfJrOkfZi9MPlK04hmvFIjGSuL4FIkv15JrMwQp
+	 BEBCTOq/pPutE65pA0AhqktX8M21MEym9EhbDxHtwyw1ai1I3I+uWCLamrxTzWJmYe
+	 aWWOYhYI3585IBcfpWTQqaDzwy1WJ+6YVfVEzf4pgiPXYS0dJ9ir/8WQwekRdg9yCv
+	 OyKe28OtBkvF6zC8C5TH3ef8a7P2jcBMKL/DPMNO2l83+FyjTSTRSbKUSC90Rjbocr
+	 m+50Bk+8LLa7Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
-	Bastien Nocera <hadess@hadess.net>,
 	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
 	Benjamin Tissoires <bentiss@kernel.org>,
-	Lopez Casado <nlopezcasad@logitech.com>,
-	=?UTF-8?q?Beno=C3=AEt=20Sevens?= <bsevens@google.com>,
-	linux-input@vger.kernel.org
+	Zhang Lixu <lixu.zhang@intel.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 3/9] HID: logitech-hidpp: Synchronise send_receive_buf against raw events
-Date: Sun, 13 Dec 2026 17:08:11 +0000
-Message-ID: <20261213170910.3500930-4-lee@kernel.org>
+Subject: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read teardown under data->lock
+Date: Sun, 13 Dec 2026 17:08:12 +0000
+Message-ID: <20261213170910.3500930-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213170910.3500930-1-lee@kernel.org>
 References: <20261213170910.3500930-1-lee@kernel.org>
@@ -67,26 +68,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__do_hidpp_send_message_sync() stores a pointer to the caller's
-stack-allocated response buffer in hidpp->send_receive_buf while
-holding hidpp->send_mutex, whereas hidpp_raw_hidpp_event() runs in
-interrupt context without holding hidpp->send_mutex.  Clearing
-hidpp->send_receive_buf before releasing hidpp->send_mutex is
-insufficient: if hidpp_raw_hidpp_event() loads hidpp->send_receive_buf
-just before wait_event_timeout() expires and the caller returns,
-writing *answer = *report corrupts up to 64 bytes of the popped kernel
-stack frame.  Furthermore, hidpp->send_receive_buf was published before
-initialising *response = *message, and error paths zeroed *response
-while hidpp->send_receive_buf remained visible.
+sensor_hub_input_attr_read_values() and
+sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
+data->lock, sleep in wait_for_completion_interruptible_timeout(), and
+then clear hsdev->pending.status and consume or free
+hsdev->pending.raw_data without acquiring data->lock.  When a wait is
+interrupted by a signal or times out while sensor_hub_raw_event() holds
+the same spinlock, sensor_hub_raw_event() can memcpy() into the
+caller's popped stack buffer in sensor_hub_input_attr_read_values() or
+race with kfree() and leak kmemdup() allocations in
+sensor_hub_input_attr_get_raw_value().
 
-Protect hidpp->send_receive_buf and hidpp->answer_available with a
-spinlock across setup, completion, and teardown so that
-hidpp_raw_hidpp_event() cannot access the response buffer once
-__do_hidpp_send_message_sync() finishes.
+Hold data->lock when clearing hsdev->pending.status and detaching
+hsdev->pending.raw_data in both helpers, and clear
+hsdev->pending.status in sensor_hub_raw_event() when completing the
+request so only the first matching report is consumed.
 
-Fixes: 2f31c5252910 ("HID: Introduce hidpp, a module to handle Logitech hid++ devices")
-Fixes: e2aaf2d3ad92 ("HID: logitech-hidpp: fix race condition when accessing stale stack pointer")
-Closes: https://sashiko.dev/#/bug/linux-fed46492-e564-402a-b7b3-8a761e52e5e7
+Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+Fixes: f784fcea4506 ("HID: sensor-hub: Add sensor_hub_input_attr_read_values() for multi-byte reads")
+Closes: https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -94,154 +94,94 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v2 => v3:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/hid/hid-logitech-hidpp.c | 58 +++++++++++++++++++++-----------
- 1 file changed, 38 insertions(+), 20 deletions(-)
+ drivers/hid/hid-sensor-hub.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index a170aaf635b0..7860508a94b9 100644
---- a/drivers/hid/hid-logitech-hidpp.c
-+++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -18,6 +18,7 @@
- #include <linux/slab.h>
- #include <linux/sched.h>
- #include <linux/sched/clock.h>
-+#include <linux/spinlock.h>
- #include <linux/kfifo.h>
- #include <linux/input/mt.h>
- #include <linux/workqueue.h>
-@@ -185,6 +186,8 @@ struct hidpp_device {
- 	struct hid_device *hid_dev;
- 	struct input_dev *input;
- 	struct mutex send_mutex;
-+	/* protects send_receive_buf and answer_available */
-+	spinlock_t send_receive_lock;
- 	void *send_receive_buf;
- 	char *name;		/* will never be NULL and should not be freed */
- 	wait_queue_head_t wait;
-@@ -296,39 +299,44 @@ static int __do_hidpp_send_message_sync(struct hidpp_device *hidpp,
- 	struct hidpp_report *message,
- 	struct hidpp_report *response)
- {
-+	unsigned long flags;
+diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+index 9b91b957d912..da89e7bc7b8b 100644
+--- a/drivers/hid/hid-sensor-hub.c
++++ b/drivers/hid/hid-sensor-hub.c
+@@ -345,6 +345,9 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
+ 	long cycles;
  	int ret;
  
- 	__must_hold(&hidpp->send_mutex);
- 
--	hidpp->send_receive_buf = response;
--	hidpp->answer_available = false;
--
- 	/*
- 	 * So that we can later validate the answer when it arrives
- 	 * in hidpp_raw_event
- 	 */
- 	*response = *message;
- 
-+	spin_lock_irqsave(&hidpp->send_receive_lock, flags);
-+	hidpp->send_receive_buf = response;
-+	hidpp->answer_available = false;
-+	spin_unlock_irqrestore(&hidpp->send_receive_lock, flags);
++	if (flag == SENSOR_HUB_SYNC && (!buffer || !buffer_size))
++		return -EINVAL;
 +
- 	ret = __hidpp_send_report(hidpp->hid_dev, message);
- 	if (ret) {
- 		dbg_hid("__hidpp_send_report returned err: %d\n", ret);
--		memset(response, 0, sizeof(struct hidpp_report));
--		goto out;
-+		goto err_zero;
- 	}
+ 	report = sensor_hub_report(report_id, hsdev->hdev, HID_INPUT_REPORT);
+ 	if (!report)
+ 		return -EINVAL;
+@@ -374,7 +377,10 @@ int sensor_hub_input_attr_read_values(struct hid_sensor_hub_device *hsdev,
+ 		else if (cycles < 0)
+ 			ret = cycles;
  
--	if (!wait_event_timeout(hidpp->wait, hidpp->answer_available,
--				5*HZ)) {
-+	if (!wait_event_timeout(hidpp->wait,
-+				READ_ONCE(hidpp->answer_available), 5 * HZ)) {
- 		dbg_hid("%s:timeout waiting for response\n", __func__);
--		memset(response, 0, sizeof(struct hidpp_report));
- 		ret = -ETIMEDOUT;
--		goto out;
-+		goto err_zero;
++		spin_lock_irqsave(&data->lock, flags);
+ 		hsdev->pending.status = false;
++		hsdev->pending.raw_data = NULL;
++		spin_unlock_irqrestore(&data->lock, flags);
  	}
+ 	mutex_unlock(hsdev->mutex_ptr);
  
-+	spin_lock_irqsave(&hidpp->send_receive_lock, flags);
-+	hidpp->send_receive_buf = NULL;
-+	spin_unlock_irqrestore(&hidpp->send_receive_lock, flags);
+@@ -414,29 +420,36 @@ int sensor_hub_input_attr_get_raw_value(struct hid_sensor_hub_device *hsdev,
+ 	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
+ 	mutex_unlock(&data->mutex);
+ 	if (flag == SENSOR_HUB_SYNC) {
++		u8 *raw_data;
 +
- 	if (response->report_id == REPORT_ID_HIDPP_SHORT &&
- 	    response->rap.sub_id == HIDPP_ERROR) {
- 		ret = response->rap.params[1];
- 		dbg_hid("%s:got hidpp error %02X\n", __func__, ret);
--		goto out;
-+		return ret;
- 	}
- 
- 	if ((response->report_id == REPORT_ID_HIDPP_LONG ||
-@@ -336,13 +344,16 @@ static int __do_hidpp_send_message_sync(struct hidpp_device *hidpp,
- 	    response->fap.feature_index == HIDPP20_ERROR) {
- 		ret = response->fap.params[1];
- 		dbg_hid("%s:got hidpp 2.0 error %02X\n", __func__, ret);
--		goto out;
-+		return ret;
- 	}
- 
--	ret = 0;
-+	return 0;
- 
--out:
-+err_zero:
-+	spin_lock_irqsave(&hidpp->send_receive_lock, flags);
- 	hidpp->send_receive_buf = NULL;
-+	spin_unlock_irqrestore(&hidpp->send_receive_lock, flags);
-+	memset(response, 0, sizeof(struct hidpp_report));
- 	return ret;
- }
- 
-@@ -4125,27 +4136,33 @@ static int hidpp_raw_hidpp_event(struct hidpp_device *hidpp, u8 *data,
- 	 * previously sent command.
- 	 */
- 	if (unlikely(mutex_is_locked(&hidpp->send_mutex))) {
-+		unsigned long flags;
-+		bool matched = false;
-+
-+		spin_lock_irqsave(&hidpp->send_receive_lock, flags);
- 		question = hidpp->send_receive_buf;
- 		answer = hidpp->send_receive_buf;
- 
--		if (!question)
--			return 0;
--
- 		/*
- 		 * Check for a correct hidpp20 answer or the corresponding
- 		 * error
- 		 */
--		if (hidpp_match_answer(question, report) ||
--				hidpp_match_error(question, report)) {
-+		if (question && (hidpp_match_answer(question, report) ||
-+				 hidpp_match_error(question, report))) {
- 			*answer = *report;
--			hidpp->answer_available = true;
-+			hidpp->send_receive_buf = NULL;
-+			WRITE_ONCE(hidpp->answer_available, true);
-+			matched = true;
-+		}
-+		spin_unlock_irqrestore(&hidpp->send_receive_lock, flags);
-+
-+		if (matched) {
- 			wake_up(&hidpp->wait);
- 			/*
- 			 * This was an answer to a command that this driver sent
- 			 * We return 1 to hid-core to avoid forwarding the
- 			 * command upstream as it has been treated by the driver
- 			 */
--
- 			return 1;
+ 		wait_for_completion_interruptible_timeout(
+ 						&hsdev->pending.ready, HZ*5);
+-		switch (hsdev->pending.raw_size) {
++		spin_lock_irqsave(&data->lock, flags);
++		raw_data = hsdev->pending.raw_data;
++		switch (raw_data ? hsdev->pending.raw_size : 0) {
+ 		case 1:
+ 			if (is_signed)
+-				ret_val = *(s8 *)hsdev->pending.raw_data;
++				ret_val = *(s8 *)raw_data;
+ 			else
+-				ret_val = *(u8 *)hsdev->pending.raw_data;
++				ret_val = *(u8 *)raw_data;
+ 			break;
+ 		case 2:
+ 			if (is_signed)
+-				ret_val = *(s16 *)hsdev->pending.raw_data;
++				ret_val = *(s16 *)raw_data;
+ 			else
+-				ret_val = *(u16 *)hsdev->pending.raw_data;
++				ret_val = *(u16 *)raw_data;
+ 			break;
+ 		case 4:
+-			ret_val = *(u32 *)hsdev->pending.raw_data;
++			ret_val = *(u32 *)raw_data;
+ 			break;
+ 		default:
+ 			ret_val = 0;
  		}
+-		kfree(hsdev->pending.raw_data);
++		hsdev->pending.raw_data = NULL;
++		hsdev->pending.raw_size = 0;
+ 		hsdev->pending.status = false;
++		spin_unlock_irqrestore(&data->lock, flags);
++		kfree(raw_data);
  	}
-@@ -4724,6 +4741,7 @@ static int hidpp_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	INIT_WORK(&hidpp->work, hidpp_connect_event);
- 	INIT_WORK(&hidpp->reset_hi_res_work, hidpp_reset_hi_res_handler);
- 	mutex_init(&hidpp->send_mutex);
-+	spin_lock_init(&hidpp->send_receive_lock);
- 	init_waitqueue_head(&hidpp->wait);
+ 	mutex_unlock(hsdev->mutex_ptr);
  
- 	/* indicates we are handling the battery properties in the kernel */
+@@ -625,6 +638,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 					hsdev->pending.index += copy_size;
+ 					if (hsdev->pending.index >= hsdev->pending.max_raw_size) {
+ 						hsdev->pending.raw_size = hsdev->pending.index;
++						hsdev->pending.status = false;
+ 						complete(&hsdev->pending.ready);
+ 					}
+ 				}
+@@ -634,6 +648,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 					hsdev->pending.raw_size = sz;
+ 				else
+ 					hsdev->pending.raw_size = 0;
++				hsdev->pending.status = false;
+ 				complete(&hsdev->pending.ready);
+ 			}
+ 		}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

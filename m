@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797170976;
-	b=XLHJFIYlLZyaBSdQvxDkFkqHZ64h31J889RoPXdsCZm730RhpmAWIw5SgpR3qZsMazaS
-	 IjGtCtdu/e6HA1JLi3ycIJxDBDtpMt4YHjI7pCOOtmErZ+lQbUZ1m4c8JE8pKOdlM/W1A
-	 zJ/zyCi4dBBB8uDQciNOyjNCORqJU5CGVUnme6H9WLpfekQkmfhg8dIpFSd4dT/98A2X0
-	 MDclhCO7k6Z/3E4IjjBrKxVMgZKfzWMbFVdMyTdGvVsqj4sgddK36S7FVNR5pauuirDcE
-	 ZFl4d/ippkhDpStUNEA8qR7jCNuWVza6la33MWRPIkiEQUfXuY9zdS4VRZTLAJjzJ5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797170976;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QHc2bmL8sPm/JxMP2OA+8AFdPE53uJOnpzAbHgbTWi0=;
-	b=G1gswGolSzq4n/afPp5TJkgoCoeh6+6gvPHMd2iWin7UETB/shf2rzNsCdrtgLhYG5Kt
-	 ku8Ot7FOrTUWRB989iLRffkvmTzWgSusKe0wHzSc3eo71Rwqu3zD4ICaiUsjHW6yx835A
-	 B9gR8665y3TlvLyqBqgbMrjHJy+oqPDZFdIJ4UgLxtXWSfkZvQxZt42XVvxjw5rYIWRTv
-	 rDrBnw5WtgqnhTxCvyXPQlXrx37SPcgnexgUt8JjYcTqqAnnemB3KfFqdqwVI5Vk6qQzz
-	 DBL9wWQtomlhTMvuknKiVs5j8lxaA90VBKjQP8TG2YpIuhmUBEBIVBtEYTbdZbxfBiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="DF9epN/8";
-	arc=none smtp.remote-ip=95.215.58.173
-Received: from mta1.migadu.com (out-173.mta1.migadu.com [95.215.58.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797171389;
+	b=l9yHXAIyGPvnjHr3uIjtzVRm2ptlr6MzQUSVxs4GrIF0fBaJR5fMuJOi0lW+0gv/nzQW
+	 NlcdiYOMOBkkS82Rq8C69BV8OyB899c3q4zjYfmkcKkR7UPSndkIyx7Rl0HQfVU+G22iV
+	 lC0YLB+sUCbj/dGihhslLY0GrYDTNNYwaCl+tJar9nNR3F7ZajIJgHPbYhe74qQNWvOVG
+	 jPx3eXV7F4gcaCSbXm2XomNanD4ndEMb6qeVuw1yjFJvqVmK3NJmEiElYGWg+6ocGPrjt
+	 pFZvFDhAICOwnL+/dizfit5MgvpnNwhR10/FhZu8H8XPYwAAJ/iJ45Hgu/6TyAZH6CA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171389;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bv53mg5lTLDZSP8B8HnN2J8bOW2zLfP8CodEuHx1WNU=;
+	b=A3PMiHI0q2OOtaHx2xtvvhaYezNNtVb44gJwk9TfCywMfy3BgstuK5ShFq4olNzN1Puu
+	 TE8mg2KXHnAp+TX6j2EKYLSqlx3IJqKauFeQKid3rYca6Hu7hVAcTKSM3itl2InKFlzFS
+	 4Cdr6/sZccb9sOAM++h7X0a/927ZrHcHD6w5imGOlGKFnVoXYL4dOfIkNoofsayd5cpYP
+	 RMNv9hzU1OcpL/H/GdoOlQFJxZy36jwbmBF53b9419KfVbtCWjYihzuNT4b/av7WRmttI
+	 ivvNdUG/gft6W3uMOk+vcSuBTdyGqg1xOyFbolWuEbsbwfhbrNYJFv24xiyPvaqT4vA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=296EDL7i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.3
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010003.outbound.protection.outlook.com [40.93.198.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F36606A329
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 14:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F36606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF99606A31D;
+	Sun, 13 Dec 2026 14:16:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF99606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DF9epN/8
-X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fgHvnlctQH9OLyL5mJ6iLkuCSo6e8/beoiwl0QW9mtA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797170972; v=1; x=1797775772;
- b=DF9epN/8a+RhG/guZSTmCC/XrUTI6nIurcOJ/LcnycLEn19vkwy5nlJLPfG8o2KdmSNIsg7r
- UqNVybFAgrdaPT+Bj8gBJhYDFwABGafAqhS7TKE21kjv6bP3WcVQHZPc2ENmRKjiidp091A25iK
- QQaj/8p4NFrlAIaO35DfSA0Q=
-X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 31270d2248d666de;
-	Sun, 13 Dec 2026 14:09:32 +0000
-X-Mizu-Trace-ID: 31270d2248d666de
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <cb9a03c2-645e-4eb1-b4d4-4509446f0415@linux.dev>
-Date: Sun, 13 Dec 2026 15:09:27 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=296EDL7i
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BOTxz4oxd6cUXCZYB1e/h99wdHu3MsQ5AGiwS3vUEKWVDaoYppY7NxhvZmehh4i9kTqnxdojYQ3FNg/+PBSP+JtHFg9YmuQWIAnsbLlUXl9hoZUEa9scKfOW8K3S5XkQ5DzT46M515srkdCIauMx3jL76kjr44csUfjBtSJ9WdcsRp46Th6B0e4aSAu8jgJ5CDTt5t3/fZc05nkmnKckmtof29ve3CryroRd6Qy13dTxqnHUBXnAwYR87OAvdAV0YSY0HAZaSokoyEg38iA5jc/12E16p0WxpI7etXR0MoKZEz5ku+WriIDhdbAK36GMp/hB10SgzHs+n+FWCuWANg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bv53mg5lTLDZSP8B8HnN2J8bOW2zLfP8CodEuHx1WNU=;
+ b=G+w6p61PeZY4B2euffZBcPzFmfZxXa91QLIJzhrBTDxl8M3QU6ZVdzANg4XG1eafdUMcgrikDjVQr69UyXc54kNk5ScyObcyG08nq5f7G/kBJX/HnB/JsnZlDUtxi+Gv2/D/i/OKbK1/spYnBmLK0YS6hUMR7cPYnFaatbXY8iSSdYdFzQC0q/Po81T6Q3K9sWsN8Yxx/xodVRaPiptFXf1cBbGp/k/1DKvvmG8XwEVKvUqk4Z8H1jSF0VjPFWy1PPPQCDfaB6vT1WKomBUTET6ZFz29wlLd9NI5/pzPPXV719PUZu8dvD+KXvmhnKQmkDul1NtrghWzTm3YDirj8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bv53mg5lTLDZSP8B8HnN2J8bOW2zLfP8CodEuHx1WNU=;
+ b=296EDL7ie5B5KpAmgitjE5ca9nMwSo89uzAG0Yq0qPrpxsNgLHbtqov7/MQxjz8dkYatGDEjKVe1K8LYCN/YcYKlN+8NVOn7Od+JK+wTlfdzutjXFqFIAMPI08NS1+BFlSplV5eyWyu4RJbvB88pVXvj77RiWRA5PhFXXELDZQM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6550.namprd12.prod.outlook.com (2603:10b6:930:42::6)
+ by SJ0PR12MB8613.namprd12.prod.outlook.com (2603:10b6:a03:44d::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 14:16:25 +0000
+Received: from CY5PR12MB6550.namprd12.prod.outlook.com
+ ([fe80::b0a5:664e:bd0f:3f14]) by CY5PR12MB6550.namprd12.prod.outlook.com
+ ([fe80::b0a5:664e:bd0f:3f14%6]) with mapi id 15.21.0688.015; Sun, 13 Dec 2026
+ 14:16:25 +0000
+Message-ID: <2fcdf411-85ec-4284-9b60-65a2c62ae3fa@amd.com>
+Date: Sun, 13 Dec 2026 19:46:18 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] HID: amd_sfh: Restrict DMA to 32 bits
+To: Gururaj Naik <gururajnaik166@gmail.com>, Jiri Kosina <jikos@kernel.org>,
+ Benjamin Tissoires <bentiss@kernel.org>
+Cc: Basavaraj Natikar <basavaraj.natikar@amd.com>,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261212073109.16992-1-gururajnaik166@gmail.com>
+ <20261212073109.16992-2-gururajnaik166@gmail.com>
+Content-Language: en-US
+From: Basavaraj Natikar <bnatikar@amd.com>
+In-Reply-To: <20261212073109.16992-2-gururajnaik166@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA0PR01CA0090.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:ae::19) To DS0PR12MB6559.namprd12.prod.outlook.com
+ (2603:10b6:8:d1::6)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,752 +99,115 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] HID: flydigi: add driver for Apex 5
-To: Mirian Shilakadze <mirian@msh.ge>, Jiri Kosina <jikos@kernel.org>,
- Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Adolfo Rodrigues <adolfotregosa@gmail.com>,
- Wankey Cheng <chengwq@flydigi.com>
-References: <20261213040946.80995-1-mirian@msh.ge>
- <20261213040946.80995-2-mirian@msh.ge>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261213040946.80995-2-mirian@msh.ge>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6550:EE_|SJ0PR12MB8613:EE_
+X-MS-Office365-Filtering-Correlation-Id: a392ca2a-5d04-4916-d933-08df5923ab60
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|56012099006|5023799004|4143699003|261009223027099003|6133799003|18002099003|22082099003|261021135927099003|261102123227099003|261026140227099003|261028144727099003|261021121427099003|261026121527099003|261022105027099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	7qUV1ApnIP6vHFJbT3foQEkeM9qXrezxyWPbGpQGj6DAHB2bh4M6f1Wc5/NH+GiAlOlO1/iOYJCRTfVAkcntK02pX59sASIcI//mRHWe6Dl9CM9eYg1hFqLy75g664jPxkwE/2n/bD1jTybZcdg2gYukN7ftvNJZ3CSphSIDE5r1tiVhEXHqTDMKly69SN82/XUCVAPMno/GyiynGtvWigFxJhf8mvcCGfbk5NWTB9aNMLr7K+nZeWRxiOhpLkaDUFfVjwvtzv0eV+SoRKxpQHfzPiwfrBZzkxWiRzafp2Ioy+SZCmF6M3I63XhoL7SSgtlCtAm3eSrHpnLOyJZmRS5cfk8WRWWoOOXIjZrUuRMyCkwULxKLwNn7ucIZHyjwXmKF/PrxhsjBI/mDAczvIlBLwPeF7u8M4r+YhEhwgblDpKcmGNURGTcZWRaL26g56U9FcJWLE+8PJ2/Gvs/3bpcMHXOK5HRPabBA8W4aP7ODkMBlTvfTWpkTfRVCJwuXiK9l18rC/c9GcizRhKxtoyNru58NxIWDku6vZob8KkTdy0Od+1j89rQT7p2ti/9jkHqHJEFQXIzvRXCNw6C1s/AWlUced6NcFN8nkJrhqXnXucK/NivINdgWlsm+wqJtquZf9xK5oV0+hsa3Ed8KSc3O+4R+ya2AYUW8FUEQhHo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6550.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(56012099006)(5023799004)(4143699003)(261009223027099003)(6133799003)(18002099003)(22082099003)(261021135927099003)(261102123227099003)(261026140227099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WDQ4cGV5ZnlBOFVSekhxdlFkZjBhSndGTTc3Y3pzcjNXNXpRVjZ6L3l3Y1ZO?=
+ =?utf-8?B?MUU2U0NQRnUvYlpVVGZBWTVWc0dDVEN2Mll0WUFGUjNMTUliZS9UTzJkZFpj?=
+ =?utf-8?B?R0xBTjZ4c1RmKzgxZkVwaGdYQ050aXppM0JreGVyVXBTUUxtdFl4YWV2enRB?=
+ =?utf-8?B?ME41UXRUZDZ2MEFsZDEzcVc5WVBqRTJyWjE3R2JIZDlPUTArMHk5blpPdXdU?=
+ =?utf-8?B?SmdWUEliMi9SY00yZGwwdkhldmsvcjNiaDlRcUY3bG81U1Q0TXkxa1IzY0hq?=
+ =?utf-8?B?NTJvV1R5aXVwYWFLOFBnbG1MWnJISExYVDJVZFI2Rllrd1RJMTl2RUZKcWcx?=
+ =?utf-8?B?VVJmTVpEUGVSTWZhN2gyQ1dXOXp3VHYvVktOZDlud1dzaFpjZHNqcWg5K1ho?=
+ =?utf-8?B?U0JnNmFRdTBLcUk3dGtTZ09oRVF1L3VVZ0ZPQ1ZvcWZhUXUvRjVtbjdnSDRW?=
+ =?utf-8?B?Ry9qVncrTkc4MmlmRXJjbEpMNWlocnNFMEdTbk1neCtFT21BN21SUG01RE9R?=
+ =?utf-8?B?ME13WUFVbllmOVg1YzBIZWVVQVUvYkVUMVovaXl5SGpPQ1cvWHB1OG5hdXJJ?=
+ =?utf-8?B?aERnZCsvck1DeDB2eExIazRzdmhiZmdSNGdXYnU2SGxTRW9WSUkraG02Ky9q?=
+ =?utf-8?B?VWFKTDhJYUhPbG1sbFcwN0QzbndJOEhoQWVlSE0wZE44b3FUZnpwOTN3cy95?=
+ =?utf-8?B?RWNuRGsxREVWODZKcjlwNFI0NEdaK0xXZGhZNCtscU9BdmltVmJRbzZBS2FP?=
+ =?utf-8?B?ZE1qWlQ2c2xVM0I0OWxJRHlsdkpPRXlKamVobVZlWU5rSUhtUEowZXBabmVR?=
+ =?utf-8?B?bFJPMDdqb2l5VlF2SnR2OTdSUmU0bkRUenRaclR0Z0p4OXphdHVaUHZxbm1H?=
+ =?utf-8?B?bndtOUlpbUFuMFNMQzhjbFRGUDAvMmJwOS9CYUpoTkJnTUIwbzNaV2hscVJt?=
+ =?utf-8?B?U2RTM1ZtNWFGUXlhdysxWGQvL2l0UnNiTkpzQXJTZU1hbVhncmhMdVZaWkFU?=
+ =?utf-8?B?MUIzek5EL2wwWTBQcENISlNxZzBNVWtHdGVoMW5XNExTVE9lQ2M5R3U5UVVP?=
+ =?utf-8?B?RFhHLzUwNU51SFlBUEpCRlZYbGlTYjdGN2VaZUc3MFhBcTJ1a0VKTzByTWlJ?=
+ =?utf-8?B?OFJPOE1TL3AyRzM5NDR3Wk1WeTJObm0wZzZveU5GVFJLMjNYazMwTEpjc1RJ?=
+ =?utf-8?B?SnVFVmJtM1BySVVJcXptbnUyRkNUcWxYbmY1MnhUVXVPR1VwV1RPTmYrOVdn?=
+ =?utf-8?B?dk5qeUhUVGljQ0FTenljWmlUbmFUZ1FEU0tvbmFxeFpYTVZNakoydlJlMTZD?=
+ =?utf-8?B?ZEJZK2R1K24zM1hXQXUrcGhoVE1wZGc0RGhKemVxMlFlT3ZwQXJjRzNqY2Ra?=
+ =?utf-8?B?Q0tCSGoyYUxvSUpRbklrME5qOHVnWHhqV2dVYUJFS3VLZjBsQlpFQUJTUW5Y?=
+ =?utf-8?B?TWlqb0hYanZSOW5ZeXJQVzNzNThZbm5ZdzUzanJRTzhobnJOZDhUWkJMNlVq?=
+ =?utf-8?B?R3EwV2hJdzB5dGF4cGVtTXFyT25oT2FBRUV4UTdQdytNd2EvU2FNY0tpdmxB?=
+ =?utf-8?B?TDdQekRvOGgvWkxNSncybGliRnRiV09wdHZEd21tMEo0WUpFemRBTUZUWXBY?=
+ =?utf-8?B?YVZISXRVWlRLb3FUVWg1N3FST3NTWHh1N0JTZVRvVjkyNnZSMFVNRjlXRnJQ?=
+ =?utf-8?B?QlA5b2E0c1hxZnVCb0d1RDlHT2dDWVlWcFNRMFNRZHFVMEVuOWhQKzNMMnlH?=
+ =?utf-8?B?U0lPN28xYktOUWNDMzRkVXk5MDJYNXlLU2JtNU9ZczFvOEFIKzlPV2ExTGtV?=
+ =?utf-8?B?NkVqbFV5QVUzeEtKOEowRkNlbDkyTk1YTU5EWTRKUWZpd0ZMdkFSYUlrOENm?=
+ =?utf-8?B?cnRWN2JRZDdBcVlTWlhZY3ozU0FyY3BLUHV4bC9WdWc0YWFQVnZ1bGlnLys5?=
+ =?utf-8?B?dldYVVlFdER4Y2lObWdRbS9wL2djV0krZnVCbW5jNHJEWnZIbmZxcTRpSFF2?=
+ =?utf-8?B?NmxEMjJJMGNGclZmVzJOaFJMVUViM2tMaVFlT01pNDk5UEF1eG5NbUJycUhZ?=
+ =?utf-8?B?SzdhOXk2czhRTzVTNHVabTVEWXlKK0xuMWg1Y3J5eXJCZUNwU2RLRVJyNFhU?=
+ =?utf-8?B?RnRQR083OS92dDNud2xSM0t0aUd2b0RxNVZTZnRxOG1NaVErZzU0V3Z2enN0?=
+ =?utf-8?B?Q2FUMnFNTUlGMy81WGpnNnZ6RDlwc3NJZ25nYlQ3d0Rwa2lYNEJNeVdXYTJV?=
+ =?utf-8?B?NzRpRFlBV1p0dm11cEVtdHRWWkhJb0g5K1dUSzYrWVYyMEdoMUs2MCtCaU1B?=
+ =?utf-8?Q?ObWw+G4VbI1+wQmX4w?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a392ca2a-5d04-4916-d933-08df5923ab60
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6559.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 14:16:25.0972
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: if+UgUwRgrdx1/2bF67WmhHriuc6ugvafNhWtClphq9GAICNkLeQqM+HtE37cdmVxTUR7Sls3nKXQPJsmyMgAw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB8613
 
 
-On 12/13/26 05:08, Mirian Shilakadze wrote:
-> Flydigi Apex 5 is a gaming controller that connects over a 2.4 GHz USB
-> dongle, a USB cable or Bluetooth. This driver supports the USB connections
-> (dongle and cable). Over Bluetooth the controller presents itself as a
-> different device (Microsoft 045e:02e0). Over USB, its gamepad input is
-> handled by xpad, but battery status is only available through a vendor
-> HID interface.
->
-> The controller has 3 USB interfaces:
->
-> - interface 0: an XInput gamepad interface, handled by xpad.
-> - interface 1: HID interface with keyboard and mouse collections, used
->   for keyboard/mouse emulation.
-> - interface 2: the vendor HID interface.
->
-> The vendor HID has two top-level collections. The driver only uses the
-> one with usage page 0xffa0. It carries a simple request/reply protocol.
-> The request form is 5a a5, command, length, payload and 8-bit checksum.
-> The reply form is 5a a5, command, packet count, packet index and payload.
-> Apex 5 replies carry no checksum.
->
-> The info command (0x01) requests the controller's state. Byte 11 of its
-> reply holds the battery status in the high nibble and the level in the
-> low nibble. The level range depends on the protocol generation of the
-> firmware: 0-5 on the old generation, 0-10 on the new one. The version
-> command (0x07) tells them apart. The new generation replies with a
-> single packet, the old one does not know the command and echoes the
-> request back. The Apex 5 (firmware 7.0.4.5) echoes it.
->
-> Add a driver that binds to the Apex 5 and registers a power supply for
-> it. Send 0x07 every 1.5 sec until the generation is known, then request
-> the info right away. Repeat it every 1.5 sec while the capacity reads 0,
-> and every 30 sec otherwise. Parse the replies in raw_event and ignore
-> all other frames. Do not acquire the device or change any setting, so
-> Steam/SDL keep working over hidraw and through xpad. Pass the
-> keyboard/mouse interface through unchanged, as hid-generic does.
->
-> The protocol details used here were captured with usbmon while the
-> vendor's configuration app was running in a VM and checked against
-> SDL's Flydigi support and the vendor's web configuration tool. The
-> battery level range per protocol generation was confirmed by a Flydigi
-> engineer.
 
-Hi Mirian!
-
-Good to see you have reached an agreement on what it's best to do
-to make the best out of this hardware!
-
-> Suggested-by: Adolfo Rodrigues <adolfotregosa@gmail.com>
-> Signed-off-by: Mirian Shilakadze <mirian@msh.ge>
+On 12/12/2026 1:01 PM, Gururaj Naik wrote:
+> Commit c45d2b54cc73 ("HID: amd_sfh: Use dma_set_mask_and_coherent()")
+> switched from dma_set_mask() to dma_set_mask_and_coherent() with a
+> 64-bit mask, allowing dmam_alloc_coherent() to allocate sensor DMA
+> buffers above 4 GiB. Previously, the driver left the coherent DMA mask
+> at its 32-bit default.
+> 
+> On platforms where the SFH PCI function operates in an identity
+> (passthrough) IOMMU domain (for example when sharing an IOMMU group with
+> amdgpu, as on the Dell Inspiron 7405 2n1 with Ryzen 7 4700U and PCI ID
+> 1022:15e4) or without an IOMMU, dmam_alloc_coherent() can return physical
+> addresses above 4 GiB (e.g. 0x110ff9000). MP2 fails to address buffers
+> above 4 GiB correctly and corrupts memory, triggering MCE hardware
+> memory corruption faults and bad swap entry panics.
+> 
+> Even in a translated IOMMU domain, a 64-bit mask can still allow IOVA
+> allocations above 4 GiB (for example with iommu.forcedac). Since the
+> sensor DMA buffers are small and gain nothing from >4 GiB addressing,
+> restrict DMA unconditionally to DMA_BIT_MASK(32).
+> 
+> Fixes: c45d2b54cc73 ("HID: amd_sfh: Use dma_set_mask_and_coherent()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gururaj Naik <gururajnaik166@gmail.com>
 > ---
->  MAINTAINERS               |   6 +
->  drivers/hid/Kconfig       |  12 +
->  drivers/hid/Makefile      |   1 +
->  drivers/hid/hid-flydigi.c | 553 ++++++++++++++++++++++++++++++++++++++
->  drivers/hid/hid-ids.h     |   3 +
->  5 files changed, 575 insertions(+)
->  create mode 100644 drivers/hid/hid-flydigi.c
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index a5b2219bf..e511bb0bd 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -11872,6 +11872,12 @@ F:	include/uapi/linux/hid*
->  F:	samples/hid/
->  F:	tools/testing/selftests/hid/
+>  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> index a0a7cfa..25a5210 100644
+> --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> @@ -484,7 +484,7 @@ static int amd_mp2_pci_probe(struct pci_dev *pdev, const struct pci_device_id *i
 >  
-> +HID FLYDIGI DRIVER
-> +M:	Mirian Shilakadze <mirian@msh.ge>
-> +L:	linux-input@vger.kernel.org
-> +S:	Maintained
-> +F:	drivers/hid/hid-flydigi.c
-> +
->  HID HP DRIVER
->  M:	Sofia Schneider <sofia@schn.dev>
->  L:	linux-input@vger.kernel.org
-> diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-> index 51d313681..7a70624a3 100644
-> --- a/drivers/hid/Kconfig
-> +++ b/drivers/hid/Kconfig
-> @@ -385,6 +385,18 @@ config HID_EZKEY
->  	help
->  	Support for Ezkey BTC 8193 keyboard.
->  
-> +config HID_FLYDIGI
-> +	tristate "Flydigi gaming controller"
-> +	depends on USB_HID
-> +	select POWER_SUPPLY
-> +	help
-> +	  Provides battery support for Flydigi Apex 5 controllers over their
-> +	  USB dongle or a USB cable. The battery is exposed as a power supply.
-> +	  Gamepad input itself is handled by the xpad driver.
-> +
-> +	  To compile this driver as a module, choose M here: the module
-> +	  will be called hid-flydigi.
-> +
->  config HID_FT260
->  	tristate "FTDI FT260 USB HID to I2C host support"
->  	depends on USB_HID && HIDRAW && I2C
-> diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-> index 2257eb2ee..556bd599d 100644
-> --- a/drivers/hid/Makefile
-> +++ b/drivers/hid/Makefile
-> @@ -52,6 +52,7 @@ obj-$(CONFIG_HID_ELECOM)	+= hid-elecom.o
->  obj-$(CONFIG_HID_ELO)		+= hid-elo.o
->  obj-$(CONFIG_HID_EVISION)	+= hid-evision.o
->  obj-$(CONFIG_HID_EZKEY)		+= hid-ezkey.o
-> +obj-$(CONFIG_HID_FLYDIGI)	+= hid-flydigi.o
->  obj-$(CONFIG_HID_FT260)		+= hid-ft260.o
->  obj-$(CONFIG_HID_GEMBIRD)	+= hid-gembird.o
->  obj-$(CONFIG_HID_GFRM)		+= hid-gfrm.o
-> diff --git a/drivers/hid/hid-flydigi.c b/drivers/hid/hid-flydigi.c
-> new file mode 100644
-> index 000000000..687170ff4
-> --- /dev/null
-> +++ b/drivers/hid/hid-flydigi.c
-> @@ -0,0 +1,553 @@
-> +// SPDX-License-Identifier: GPL-2.0-or-later
-> +/*
-> + * HID driver for Flydigi gaming controllers.
-> + *
-> + * Copyright (c) 2026 Mirian Shilakadze <mirian@msh.ge>
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/bug.h>
-> +#include <linux/device.h>
-> +#include <linux/hid.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/module.h>
-> +#include <linux/power_supply.h>
-> +#include <linux/slab.h>
-> +#include <linux/spinlock.h>
-> +#include <linux/string.h>
-> +#include <linux/workqueue.h>
-> +
-> +#include "hid-ids.h"
-> +
-> +#define FLYDIGI_HID_USAGE_PAGE	0xffa00000
-> +
-> +#define FLYDIGI_MAGIC1	0x5a
-> +#define FLYDIGI_MAGIC2	0xa5
-> +
-> +/*
-> + * Battery status and level are in the battery byte of the info reply,
-> + * high nibble is status, low nibble is level.
-> + */
-> +#define FLYDIGI_BATTERY_LEVEL	GENMASK(3, 0)
-> +#define FLYDIGI_BATTERY_STATUS	GENMASK(7, 4)
-> +
-> +#define FLYDIGI_BATTERY_MAX_LEVEL_OLD_PROTO	5
-> +#define FLYDIGI_BATTERY_MAX_LEVEL_NEW_PROTO	10
-> +
-> +#define FLYDIGI_LONG_REQ_INTERVAL_MS	30000
-> +#define FLYDIGI_SHORT_REQ_INTERVAL_MS	1500
-> +
-> +#define FLYDIGI_REQ_HDR_SIZE		4
-> +#define FLYDIGI_REQ_FRAME_BUF_SIZE	32
-> +#define FLYDIGI_REQ_MAX_PAYLOAD_SIZE	\
-> +	(FLYDIGI_REQ_FRAME_BUF_SIZE - (FLYDIGI_REQ_HDR_SIZE + 1))
-> +
-> +#define FLYDIGI_REPLY_HDR_SIZE	5
-> +
-> +#define FLYDIGI_CMD_INFO	0x01
-> +#define FLYDIGI_CMD_VERSION	0x07
-> +
-> +struct flydigi_drvdata {
-> +	struct hid_device *hdev;
+>  	privdata->mmio = pcim_iomap_table(pdev)[2];
+>  	pci_set_master(pdev);
+> -	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
+> +	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+>  	if (rc) {
+>  		dev_err(&pdev->dev, "failed to set DMA mask\n");
+>  		return rc;
 
-I would add an empty line here
+Acked-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
 
-> +	/*
-> +	 * Protects battery_capacity, battery_status, battery_present and
-> +	 * battery_max_level.
-> +	 */
-> +	spinlock_t lock;
-> +
-> +	struct hid_report *report_in, *report_out;
-> +
-> +	struct power_supply_desc battery_desc;
-> +	struct power_supply *battery;
-> +	u8 battery_capacity;
-> +	u8 battery_max_level;
-> +	bool battery_present;
-> +	int battery_status;
-> +
-> +	struct delayed_work work;
-> +};
-> +
-> +static u8 flydigi_calc_checksum(const u8 *data, size_t len)
-> +{
-> +	u8 result = 0;
-> +	size_t i;
-> +
-> +	for (i = 0; i < len; i++)
-> +		result += data[i];
-> +
-> +	return result;
-> +}
-> +
-> +static int flydigi_send_report(struct flydigi_drvdata *drvdata, const u8 *frame,
-> +			       size_t frame_len)
-> +{
-> +	struct hid_report *report_out = drvdata->report_out;
-> +	u32 report_len = hid_report_len(report_out);
-
-I don't see where report_len changes, if it doesn't make it const.
-
-> +	u8 *buf;
-
-If you use __free(kfree) you avoid this line and the burden of manually
-calling kfree().
-
-> +	int ret;
-> +
-> +	/*
-> +	 * hid_report_len does not count the report id slot for
-> +	 * unnumbered reports.
-> +	 */
-> +	if (report_out->id == 0)
-> +		report_len++;
-> +
-> +	if (frame_len >= report_len)
-> +		return -EINVAL;
-> +
-> +	buf = hid_alloc_report_buf(report_out, GFP_KERNEL);
-> +	if (!buf)
-> +		return -ENOMEM;
-> +
-> +	buf[0] = report_out->id;
-> +	memcpy(&buf[1], frame, frame_len);
-> +
-> +	ret = hid_hw_output_report(drvdata->hdev, buf, report_len);
-> +	kfree(buf);
-> +
-> +	if (ret < 0)
-> +		return ret;
-> +	if ((u32)ret != report_len)
-> +		return -EIO;
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Frame of the requests this driver sends:
-> + *
-> + * Offset | Meaning
-> + * -------+---------------------------------------------
-> + *  0     | FLYDIGI_MAGIC1
-> + *  1     | FLYDIGI_MAGIC2
-> + *  2     | Command of the request, one of FLYDIGI_CMD_*
-> + *  3     | Length: p + 2 (the length of the body)
-> + *  4     | Payload, p bytes, may be empty (p = 0)
-> + *  4 + p | Checksum: 8-bit sum of the body
-> + *
-> + *  body   = the command, length and payload
-> + *  header = bytes 0-3
-> + *
-> + * The rest of the report is zero.
-> + */
-
-I think this comment should become a proper kernel-doc comment.
-
-> +static int flydigi_send_cmd(struct flydigi_drvdata *drvdata, u8 cmd,
-> +			    const u8 *payload, size_t payload_len)
-> +{
-> +	u8 frame[FLYDIGI_REQ_FRAME_BUF_SIZE] = {};
-> +	size_t frame_len;
-> +	size_t body_len;
-> +
-> +	if (WARN_ON_ONCE(payload_len > FLYDIGI_REQ_MAX_PAYLOAD_SIZE))
-> +		return -EINVAL;
-> +
-> +	body_len = payload_len + 2;
-> +
-> +	frame[0] = FLYDIGI_MAGIC1;
-> +	frame[1] = FLYDIGI_MAGIC2;
-> +	frame[2] = cmd;
-> +	frame[3] = body_len;
-> +	frame_len = FLYDIGI_REQ_HDR_SIZE;
-> +
-> +	if (payload_len > 0) {
-> +		memcpy(&frame[frame_len], payload, payload_len);
-> +		frame_len += payload_len;
-> +	}
-> +
-> +	frame[frame_len] = flydigi_calc_checksum(&frame[2], body_len);
-> +	frame_len++;
-> +
-> +	return flydigi_send_report(drvdata, frame, frame_len);
-> +}
-> +
-> +static bool flydigi_is_single_packet(const u8 *frame)
-> +{
-> +	return frame[3] == 1 && frame[4] == 0;
-
-frame[3], frame[2], frame[1] only speaks when you know the
-packet structure, I think it would be more readable to use
-defines for those indexes.
-
-> +}
-> +
-> +static void flydigi_handle_info_reply(struct flydigi_drvdata *drvdata,
-> +				      const u8 *frame, int frame_len)
-> +{
-> +	u8 battery, battery_level, battery_max_level, battery_capacity;
-> +	int battery_status;
-> +	unsigned long flags;
-
-Reverse x-mas tree order (swap flags and status lines).
-
-> +	bool changed;
-> +
-> +	/* Info reply fits in one packet. */
-> +	if (!flydigi_is_single_packet(frame))
-> +		return;
-> +
-> +	/* Battery status and level are in byte 11. */
-> +	if (frame_len <= 11)
-> +		return;
-> +	battery = frame[11];
-> +
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	battery_max_level = drvdata->battery_max_level;
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +	if (!battery_max_level)
-> +		return;
-> +
-> +	battery_level = FIELD_GET(FLYDIGI_BATTERY_LEVEL, battery);
-> +	if (battery_level > battery_max_level) {
-> +		hid_warn_once(drvdata->hdev,
-> +			      "unexpected battery level %u (max %u), ignoring reply\n",
-> +			      battery_level, battery_max_level);
-> +		return;
-> +	}
-> +	battery_capacity = battery_level * 100 / battery_max_level;
-> +
-> +	switch (FIELD_GET(FLYDIGI_BATTERY_STATUS, battery)) {
-> +	case 0:
-> +		battery_status = POWER_SUPPLY_STATUS_DISCHARGING;
-> +		break;
-> +	case 1:
-> +		battery_status = POWER_SUPPLY_STATUS_CHARGING;
-> +		break;
-> +	case 2:
-> +		battery_status = POWER_SUPPLY_STATUS_FULL;
-> +		battery_capacity = 100;
-> +		break;
-> +	default:
-> +		battery_status = POWER_SUPPLY_STATUS_UNKNOWN;
-> +		break;
-> +	}
-> +
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	changed = !drvdata->battery_present ||
-> +		  drvdata->battery_capacity != battery_capacity ||
-> +		  drvdata->battery_status != battery_status;
-> +	drvdata->battery_capacity = battery_capacity;
-> +	drvdata->battery_status = battery_status;
-> +	drvdata->battery_present = true;
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +
-> +	/*
-> +	 * drvdata->battery is set before hid_device_io_start(), so it is always
-> +	 * set here.
-> +	 */
-> +	if (changed) {
-> +		power_supply_changed(drvdata->battery);
-> +		hid_dbg(drvdata->hdev, "battery: status=%d capacity=%u\n",
-> +			battery_status, battery_capacity);
-> +	}
-> +}
-> +
-> +static bool flydigi_is_version_echo(const u8 *frame)
-> +{
-> +	return frame[3] == 2 &&
-> +	       frame[4] == flydigi_calc_checksum(&frame[2], 2);
-> +}
-> +
-> +static void flydigi_handle_version_reply(struct flydigi_drvdata *drvdata,
-> +					 const u8 *frame)
-> +{
-> +	unsigned long flags;
-> +	u8 battery_max_level;
-> +
-
-Reverse x-mas tree here too.
-
-> +	/*
-> +	 * The old protocol echoes back the request. The new protocol replies
-> +	 * with a single packet.
-> +	 */
-> +	if (flydigi_is_single_packet(frame))
-> +		battery_max_level = FLYDIGI_BATTERY_MAX_LEVEL_NEW_PROTO;
-> +	else if (flydigi_is_version_echo(frame))
-> +		battery_max_level = FLYDIGI_BATTERY_MAX_LEVEL_OLD_PROTO;
-> +	else
-> +		return;
-> +
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	if (!drvdata->battery_max_level) {
-> +		drvdata->battery_max_level = battery_max_level;
-> +		mod_delayed_work(system_dfl_wq, &drvdata->work, 0);
-> +	}
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +}
-> +
-> +/*
-> + * Frame of the replies this driver parses:
-> + *
-> + * Offset | Meaning
-> + * -------+-------------------------------------------------------------
-> + *  0     | FLYDIGI_MAGIC1
-> + *  1     | FLYDIGI_MAGIC2
-> + *  2     | Command of the reply, normally the command of the request it
-> + *        | answers
-> + *  3     | Number of packets in the reply
-> + *  4     | Index of the current packet, starting at 0
-> + *  5-end | Payload, length depends on the command
-> + *
-> + *  header = bytes 0-4
-> + *
-> + * An unknown command is echoed back as the request frame. Depending on the
-> + * model, the last byte of the report can hold a checksum. The driver does
-> + * not check it.
-> + */
-
-As the other one this should probably be a proper kerneldoc comment.
-
-> +static int flydigi_raw_event(struct hid_device *hdev, struct hid_report *report,
-> +			     u8 *data, int size)
-> +{
-> +	struct flydigi_drvdata *drvdata;
-
-You should initialize drvdata here.
-
-> +	const u8 *frame;
-> +	int frame_len;
-> +
-> +	drvdata = hid_get_drvdata(hdev);
-> +	if (!drvdata)
-> +		return 0;
-> +
-> +	if (report != drvdata->report_in)
-> +		return 0;
-> +
-> +	if (report->id > 0) {
-> +		frame = &data[1];
-> +		frame_len = size - 1;
-> +	} else {
-> +		frame = data;
-> +		frame_len = size;
-> +	}
-> +
-> +	if (frame_len < FLYDIGI_REPLY_HDR_SIZE)
-> +		return 0;
-> +	if (frame[0] != FLYDIGI_MAGIC1 || frame[1] != FLYDIGI_MAGIC2)
-> +		return 0;
-> +
-> +	switch (frame[2]) {
-> +	case FLYDIGI_CMD_INFO:
-> +		flydigi_handle_info_reply(drvdata, frame, frame_len);
-> +		break;
-> +	case FLYDIGI_CMD_VERSION:
-> +		flydigi_handle_version_reply(drvdata, frame);
-> +		break;
-> +	default:
-> +		break;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static struct hid_report *flydigi_find_report(struct hid_device *hdev,
-> +					      enum hid_report_type report_type)
-> +{
-> +	struct hid_report_enum *report_enum = &hdev->report_enum[report_type];
-> +	struct hid_report *report;
-> +
-> +	list_for_each_entry(report, &report_enum->report_list, list) {
-> +		unsigned int usage_page = report->application & HID_USAGE_PAGE;
-> +
-> +		if (usage_page != FLYDIGI_HID_USAGE_PAGE)
-> +			continue;
-
-Empty line would make this more readable
-
-> +		return report;
-> +	}
-> +
-> +	return NULL;
-> +}
-> +
-> +static int flydigi_battery_get_property(struct power_supply *psy,
-> +					enum power_supply_property psp,
-> +					union power_supply_propval *val)
-> +{
-> +	struct flydigi_drvdata *drvdata = power_supply_get_drvdata(psy);
-> +	unsigned long flags;
-> +	int ret = 0;
-> +	u8 battery_capacity;
-> +	bool battery_present;
-> +	int battery_status;
-> +
-
-Reverse xmas tree here too.
-
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	battery_capacity = drvdata->battery_capacity;
-> +	battery_status = drvdata->battery_status;
-> +	battery_present = drvdata->battery_present;
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +
-> +	switch (psp) {
-> +	case POWER_SUPPLY_PROP_SCOPE:
-> +		val->intval = POWER_SUPPLY_SCOPE_DEVICE;
-> +		break;
-> +	case POWER_SUPPLY_PROP_STATUS:
-> +		val->intval = battery_status;
-> +		break;
-> +	case POWER_SUPPLY_PROP_PRESENT:
-> +		val->intval = battery_present;
-> +		break;
-> +	case POWER_SUPPLY_PROP_CAPACITY:
-> +		val->intval = battery_capacity;
-> +		break;
-> +	case POWER_SUPPLY_PROP_MODEL_NAME:
-> +		val->strval = drvdata->hdev->name;
-> +		break;
-> +	default:
-> +		ret = -EINVAL;
-> +	}
-> +
-> +	return ret;
-> +}
-> +
-> +static const enum power_supply_property flydigi_battery_props[] = {
-> +	POWER_SUPPLY_PROP_SCOPE,
-> +	POWER_SUPPLY_PROP_STATUS,
-> +	POWER_SUPPLY_PROP_PRESENT,
-> +	POWER_SUPPLY_PROP_CAPACITY,
-> +	POWER_SUPPLY_PROP_MODEL_NAME,
-> +};
-> +
-> +static int flydigi_register_battery(struct flydigi_drvdata *drvdata)
-> +{
-> +	struct power_supply_config battery_cfg = { .drv_data = drvdata };
-> +	char *name = devm_kasprintf(&drvdata->hdev->dev, GFP_KERNEL,
-> +				    "flydigi-%s-battery",
-> +				    dev_name(&drvdata->hdev->dev));
-> +	int ret;
-> +
-> +	if (!name)
-> +		return -ENOMEM;
-> +
-> +	drvdata->battery_desc.name = name;
-> +	drvdata->battery_desc.type = POWER_SUPPLY_TYPE_BATTERY;
-> +	drvdata->battery_desc.properties = flydigi_battery_props;
-> +	drvdata->battery_desc.num_properties = ARRAY_SIZE(flydigi_battery_props);
-> +	drvdata->battery_desc.get_property = flydigi_battery_get_property;
-> +
-> +	drvdata->battery = devm_power_supply_register(&drvdata->hdev->dev,
-> +						      &drvdata->battery_desc,
-> +						      &battery_cfg);
-> +	if (IS_ERR(drvdata->battery)) {
-> +		ret = PTR_ERR(drvdata->battery);
-> +		hid_err(drvdata->hdev, "failed to register battery: %d\n", ret);
-> +		drvdata->battery = NULL;
-> +		return ret;
-> +	}
-> +
-> +	ret = power_supply_powers(drvdata->battery, &drvdata->hdev->dev);
-> +	if (ret < 0)
-> +		hid_warn(drvdata->hdev,
-> +			 "failed to create battery powers link: %d\n", ret);
-> +
-> +	return 0;
-> +}
-> +
-> +static void flydigi_request_work(struct work_struct *work)
-> +{
-> +	struct flydigi_drvdata *drvdata =
-> +		container_of(work, struct flydigi_drvdata, work.work);
-> +	int ret;
-> +	u8 battery_max_level, battery_capacity, cmd;
-> +	unsigned long delay_ms, flags;
-
-Reverse xmas tree.
-
-> +
-> +	spin_lock_irqsave(&drvdata->lock, flags);
-> +	battery_max_level = drvdata->battery_max_level;
-> +	battery_capacity = drvdata->battery_capacity;
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-> +
-> +	cmd = battery_max_level ? FLYDIGI_CMD_INFO : FLYDIGI_CMD_VERSION;
-> +
-> +	/*
-> +	 * Ask again soon while the protocol generation is unknown or the
-> +	 * capacity is 0.
-> +	 */
-> +	delay_ms = (!battery_capacity || !battery_max_level) ?
-> +		FLYDIGI_SHORT_REQ_INTERVAL_MS :
-> +		FLYDIGI_LONG_REQ_INTERVAL_MS;
-> +
-> +	ret = flydigi_send_cmd(drvdata, cmd, NULL, 0);
-> +	if (ret)
-> +		hid_dbg(drvdata->hdev, "failed to send cmd 0x%02x: %d\n",
-> +			cmd, ret);
-> +
-> +	queue_delayed_work(system_dfl_wq, &drvdata->work,
-> +			   msecs_to_jiffies(delay_ms));
-> +}
-> +
-> +static int flydigi_probe(struct hid_device *hdev,
-> +			 const struct hid_device_id *id)
-> +{
-> +	struct flydigi_drvdata *drvdata;
-> +	struct hid_report *report_in, *report_out;
-> +	int ret;
-> +
-> +	/* Match hid-generic. */
-> +	hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
-> +
-> +	ret = hid_parse(hdev);
-> +	if (ret < 0) {
-> +		hid_err(hdev, "parse failed: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	report_in = flydigi_find_report(hdev, HID_INPUT_REPORT);
-> +	report_out = flydigi_find_report(hdev, HID_OUTPUT_REPORT);
-> +	if (!report_in || !report_out)
-> +		return hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-> +
-> +	drvdata = devm_kzalloc(&hdev->dev, sizeof(*drvdata), GFP_KERNEL);
-> +	if (!drvdata)
-> +		return -ENOMEM;
-> +
-> +	drvdata->hdev = hdev;
-> +	drvdata->report_in = report_in;
-> +	drvdata->report_out = report_out;
-> +	drvdata->battery_status = POWER_SUPPLY_STATUS_UNKNOWN;
-> +	spin_lock_init(&drvdata->lock);
-> +	INIT_DELAYED_WORK(&drvdata->work, flydigi_request_work);
-> +
-> +	hid_set_drvdata(hdev, drvdata);
-> +
-> +	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-> +	if (ret < 0) {
-> +		hid_err(hdev, "failed to hw start: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = hid_hw_open(hdev);
-> +	if (ret < 0) {
-> +		hid_err(hdev, "failed to hw open: %d\n", ret);
-> +		goto err_stop;
-> +	}
-> +
-> +	ret = flydigi_register_battery(drvdata);
-> +	if (ret < 0)
-> +		goto err_close;
-> +
-> +	hid_device_io_start(hdev);
-> +	queue_delayed_work(system_dfl_wq, &drvdata->work, 0);
-> +
-> +	return 0;
-> +err_close:
-> +	hid_hw_close(hdev);
-> +err_stop:
-> +	hid_hw_stop(hdev);
-> +	return ret;
-> +}
-> +
-> +static void flydigi_remove(struct hid_device *hdev)
-> +{
-> +	struct flydigi_drvdata *drvdata = hid_get_drvdata(hdev);
-> +
-> +	if (!drvdata) {
-> +		hid_hw_stop(hdev);
-> +		return;
-> +	}
-> +
-> +	disable_delayed_work_sync(&drvdata->work);
-> +
-> +	hid_hw_close(hdev);
-> +	hid_hw_stop(hdev);
-> +}
-> +
-> +static const struct hid_device_id flydigi_devices[] = {
-> +	{ HID_USB_DEVICE(USB_VENDOR_ID_FLYDIGI, USB_DEVICE_ID_FLYDIGI_APEX5) },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(hid, flydigi_devices);
-> +
-> +static struct hid_driver flydigi_driver = {
-> +	.name = "flydigi",
-> +	.id_table = flydigi_devices,
-> +	.probe = flydigi_probe,
-> +	.remove = flydigi_remove,
-> +	.raw_event = flydigi_raw_event,
-> +};
-> +module_hid_driver(flydigi_driver);
-> +
-> +MODULE_AUTHOR("Mirian Shilakadze <mirian@msh.ge>");
-> +MODULE_DESCRIPTION("HID driver for Flydigi gaming controllers");
-> +MODULE_LICENSE("GPL");
-> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-> index f84166707..761a6bb6b 100644
-> --- a/drivers/hid/hid-ids.h
-> +++ b/drivers/hid/hid-ids.h
-> @@ -537,6 +537,9 @@
->  #define USB_VENDOR_ID_FLATFROG		0x25b5
->  #define USB_DEVICE_ID_MULTITOUCH_3200	0x0002
->  
-> +#define USB_VENDOR_ID_FLYDIGI		0x37d7
-> +#define USB_DEVICE_ID_FLYDIGI_APEX5	0x2501
-> +
->  #define USB_VENDOR_ID_FUTABA            0x0547
->  #define USB_DEVICE_ID_LED_DISPLAY       0x7000
->  
-
-Other than that the driver looks good to me.
-
-Thank you for taking care of this!
-
-Best regards,
-Denis Benato
-
+Thanks,
+--
+Basavaraj

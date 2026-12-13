@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198613;
-	b=3Ip/R7+07k20xaOkoIzl4jeOS2Ks6QzFTPVH2942bOLi8B0/mKM3bASwSRb0i6vi4tmZ
-	 CKjXFn+4jbSOx754eaFoyofjH4xGMzepyemfxLEfxXPhZ3W2MfH0OQcD746s9uEDwLJL5
-	 0Dh1ASrpmoee1v0FJlq9855nkVbjK8qpKR11EbbSsr2NlDEc/+489oesgjx8H0Ak2qzcC
-	 YCv2bwYhtOJBFa8kUnRoraQOY4j7PO/ky5ysoiN49S/pNPa1DuUWi5jwiDzoEEZ00o1mN
-	 YDFKII4QJPgvI7yo0e0UVQTjOnxXUJ/anBVXQcVVNIm+63oYkRH4pwtS6OvHF916rGQ==
+	t=1797198867;
+	b=FRJR3pi44pafx6novf6X83LsXsjYP6Xc+4ntSqxGeikj19jxUgQs6hbMkRgpHs+c1Ozq
+	 aqiKsJUysGoh+Nuz+ctzKiZrSSO1LRcdZXqmTbZ6vqEnkBA4OQWCE6vbE1PzkmWXUMCfx
+	 mCAR0Og/pkgXjmc4lO+sUJi/+ki7Iz1h5M2RmDkLpuquY5IIE9ClgfBf9oggrOASaibtv
+	 F/9waMfV1MdHmOX8HBsle2HCva5rPt++/USpHycH6fOyJxzDdbHOsEzW0OE7xURRtyKmw
+	 1eKmVWjAYFtjho0egR6W+6OpiundLfKXwe9AU7PstXgN4k9Z2NuZHLZbV1Dr2yPL/fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198867;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=F1oq2cZxsHnGF3B9lQb4G/zVVb1Pz2FjR4bMveGYogk=;
-	b=KLEUyUbZtVk8sXKR+v7dhWIuIKXKDeTG6jftYt9P+IC2/TMeajyu/Chyji8kZ0D25/Yq
-	 01kmpw9syLVnt2oMfr5b7Uz4p16DSKElO+OELISl9WqA1yrSe1AbnLhGLqRWIhDwp8IBN
-	 gGh+BAWhXbZwxbhoU7lennZDW7OAov5OQVvK0/Sg5bpHT93vB5VrY+ZIxigpRIL3Uln22
-	 a3Jb7FE4w2kUZscTy63v3nHtt/hCuFpNnIFBl7hCrl1gYa7Dy2D7v1+RQiGfy8MNxGsKM
-	 tl6dMKGWTboagasFSzq5ku2aF0QsRtG7tC4kzGrXMSZItLNwv14N48Jy2ft4EfnNFBA==
+	bh=k96L+3UmbI9e9xiF9Ktbsng3dGvXIcKsWOfPbYh+8fg=;
+	b=rFg6Epxyn5j5TzRkUYbbTfzPl9/efYTQM8BtDot3Sl8dmuGosILXTRdJK3f4HlEmNJYo
+	 KcH8QX9X30uLUgARNsAloAJIS8XqH8fvKTAqoNFmrkP/o3xSsAA9CvxPCRrzZlaj+FTt+
+	 NqqaapKw3AQ9zC6sH+L1nKBiqTmg9sDyTu+56Ky8bfow036XBwCmp4G1xm8tfGeScS2t/
+	 6RJDN2VwmHQQjn8j+MNhWP9hjUR/w8KfgvVhcJWRecq1L1kwXV17FWXWT/4XLFc+XZ0AY
+	 lUhoafvKocdCGIoh+4//c0nqHo+PDVFZ/pK+etcRxGzK0AmS8hm+GSc28RObd1hHkJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWr+RR+c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTcsqmxF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EDB606A31D
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35302606A31D
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWr+RR+c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927AC1F00936;
-	Sun, 13 Dec 2026 21:50:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTcsqmxF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C9B1F00936;
+	Sun, 13 Dec 2026 21:54:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797198613;
-	bh=F1oq2cZxsHnGF3B9lQb4G/zVVb1Pz2FjR4bMveGYogk=;
+	s=k20260515; t=1797198866;
+	bh=k96L+3UmbI9e9xiF9Ktbsng3dGvXIcKsWOfPbYh+8fg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LWr+RR+cuPIIpytQ3ZGdoDrg1+Z/TZfqxO4WaqCxwcceMFtewB9S7/uc2Sqzpocny
-	 b3kqoUbsHGvVGHTxSDjIpXF5b8fd1en+b7Pd9en7EBxbylCwXv6XsKMy3yXL/psIDT
-	 bqLKOxmSQolvbPMBnL1DEFs2TBz1+OFUMaDU1QsGIJy2oYpiFBN0nH+BDdfrp+YuRE
-	 TugsQVbCjgQTxKy418n/VWXdGFcjC8oyrfRmMhdwBneESbWAgl9NTX9rTpkeI8/i3r
-	 5rDgpIAYDc0e/QaYVHMgsl22+GvsUesTDHKLXNHn8uSRD9ogrr0DA08IsosXWLqM4S
-	 ja1OiI8EF6jXw==
-Message-ID: <sashiko-outbox-267326@kernel.org>
+	b=kTcsqmxFMwbF2zRixreELKrmhIG2XErAHc6o0PPmdzog5MUHTojyGVbNfiiNCgu7H
+	 7fcHs3j+MHdjWRWfJvJ2LsV/6lSoP92Li6uEfZl/WhV80b80mZA10Sa2Qc1kuEsl91
+	 V5re41rwqyhy+SJvZwwtWR7von7g+9G7S7f1KLxQBKrbf+XpjIvmIVXor5In8MEII9
+	 OyB/dIrvjQJV++iS68bBwcGb8UywSN8gr6CGQjfZOHyf0WsgitDnhElgfrC4NJiDh+
+	 vRGXzXcGNiUCGHKWbfAYvJUVymC57E2Nq29MKPVesV53Ji8SB40LSpcfhh9L6A4A1a
+	 4McNx6q4/wyIQ==
+Message-ID: <sashiko-outbox-267330@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 15/20] HID: asus: identify XG Mobile stations and
- bind the LED to the reported model
+Subject: Re: [PATCH v18 19/20] platform/x86: asus-armoury: pick the eGPU
+ activation from the reported GPU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213212922.68817-16-denis.benato@linux.dev>
+In-Reply-To: <20261213212922.68817-20-denis.benato@linux.dev>
 References: <20261213212922.68817-1-denis.benato@linux.dev>
- <20261213212922.68817-16-denis.benato@linux.dev>
+ <20261213212922.68817-20-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,269 +61,231 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 21:50:11 +0000
+Date: Sun, 13 Dec 2026 21:54:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] HID: asus: asus_xgm_init() breaks LED sysfs ABI and risks name
-  truncation
-- [Medium] HID: asus: incomplete transfer and return validation in XG
-  Mobile query
-- [Medium] HID: asus: asus_xgm_init() stalls probe retrying permanent
-  errors
-- [Low] HID: asus: unsanitized info->model in asus_xgm_init() LED name
-  and logs
-- [Low] HID: asus: missing devm_kfree() on early return 0 in
-  asus_xgm_init()
-- [Low] HID: asus: asus_xgm_get_identity() retains stale info fields
-  across retries
-- [Low] HID: asus: unanchored strnstr() in asus_xgm_take_field()
-  misparses tags
+- [High] platform/x86: asus-armoury: egpu_enable ABI break and silent
+  NVIDIA fallback
+- [Medium] HID: asus: asus_xgm_get_version() checks descriptor len, not
+  received ret
+- [Medium] platform/x86: asus-armoury: TOCTOU race sends wrong eGPU
+  vendor activation
+- [Low] platform/x86: asus-armoury: egpu_enable_current_value_show()
+  maps bad DSTS bits
 --
 
-commit 0a8c59400ccd0be443c4c5afff00ecb36fdf3555
+commit fe62e4d676a1cef4b4b81f77d8657358aa32a6a2
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: identify XG Mobile stations and bind the LED to the reported mod=
-el
+platform/x86: asus-armoury: pick the eGPU activation from the reported GPU
 
-This commit queries XG Mobile stations over vendor feature report 0x5E at
-probe time to parse their identity string, restricts LED registration to
-GC31, GC32, and GC33 models, and includes the reported model in the LED
-classdev name.
+This commit reads the XG Mobile PCI vendor ID in hid-asus, exposes it via
+asus-wmi, and changes asus-armoury's egpu_enable attribute from a 0..3 enum
+to a boolean that selects the vendor-specific WMI activation value
+automatically.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 9808cc3599d48..b9e8552770cd8 100644
+> index 5c1e68e399b35..db13c12c89f3a 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> @@ -5127,6 +5159,176 @@ static int asus_battery_probe(struct hid_device *=
-hdev)
->  	return ret;
->  }
+> @@ -5415,6 +5430,18 @@ static int asus_xgm_get_version(struct hid_device =
+*hdev,
+>  	asus_xgm_tlv_str(info->firmware_version, sizeof(info->firmware_version),
+>  			 buf, len, ASUS_XGM_TAG_FIRMWARE);
 > =20
-> +/**
-> + * asus_xgm_query() - Run a query command against an XG Mobile station
-> + * @hdev: HID device
-> + * @subcmd: query sub-command
-> + * @buf: buffer to store the answer in
-> + * @buf_size: size of @buf
-> + *
-> + * Windows re-sends the "ASUS Tech.Inc." unlock before every command
-> + * burst, so do the same.
-> + *
-> + * Return: 0 on success, negative errno on failure.
-> + */
-> +static int asus_xgm_query(struct hid_device *hdev, u8 subcmd,
-> +			  u8 *buf, size_t buf_size)
-> +{
-> +	const u8 unlock[] =3D {
-> +		FEATURE_KBD_LED_REPORT_ID2,
-> +		'A', 'S', 'U', 'S', ' ', 'T', 'e', 'c', 'h', '.', 'I', 'n', 'c', '.'
-> +	};
-> +	const u8 cmd[] =3D { FEATURE_KBD_LED_REPORT_ID2, ASUS_XGM_CMD_QUERY, su=
-bcmd };
-> +	int ret;
-> +
-> +	ret =3D hid_hw_power(hdev, PM_HINT_FULLON);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	scoped_guard(mutex, asus_cmd_lock(hdev)) {
-> +		ret =3D asus_kbd_set_report_locked(hdev, unlock, sizeof(unlock));
-> +		if (ret >=3D 0)
-> +			ret =3D asus_kbd_set_report_locked(hdev, cmd, sizeof(cmd));
-> +		if (ret >=3D 0)
-> +			ret =3D asus_kbd_get_report_locked(hdev, FEATURE_KBD_LED_REPORT_ID2,
-> +							buf, buf_size);
-> +	}
-> +
-> +	hid_hw_power(hdev, PM_HINT_NORMAL);
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can partial USB HID transfers be silently accepted as valid responses here?
-
-Both asus_kbd_set_report_locked() calls only check ret >=3D 0, so a short
-SET_REPORT proceeds to GET_REPORT instead of failing with -EIO as
-asus_xgm_led_set() does.  asus_xgm_query() also returns the positive byte
-count from asus_kbd_get_report_locked(), contradicting its 0 return doc.
-
-In asus_xgm_get_identity(), that returned byte count is ignored in favor of
-the descriptor length len, so a short GET_REPORT read truncated mid-model
-can be accepted instead of retried.  buf[ASUS_XGM_RESP_REPORT_ID] is also
-never checked against FEATURE_KBD_LED_REPORT_ID2.
-
-[ ... ]
-
-> +static void asus_xgm_info_assign(char *dst, size_t dst_len,
-> +				 const char *src, size_t src_len)
-> +{
-> +	const char *sep =3D strnchr(src, src_len, ';');
-> +	size_t n =3D sep ? (size_t)(sep - src) : src_len;
-> +
-> +	if (n >=3D dst_len)
-> +		n =3D dst_len - 1;
-> +
-> +	memcpy(dst, src, n);
-> +	dst[n] =3D '\0';
-> +}
-
-[Severity: Low]
-Should device-supplied identity bytes be sanitized before storing them?
-
-asus_xgm_info_assign() copies any non-NUL, non-semicolon bytes verbatim, and
-asus_xgm_is_supported_model() only checks the 4-byte family prefix.  Control
-characters, whitespace, or extra colons from a non-conforming device would
-land in kernel logs and the /sys/class/leds/ name.
-
-[ ... ]
-
-> +static void asus_xgm_take_field(char *dst, size_t dst_len,
-> +				const char *identity, size_t identity_len,
-> +				const char *tag)
-> +{
-> +	size_t tag_len =3D strlen(tag);
-> +	const char *found =3D strnstr(identity, tag, identity_len);
-> +	size_t value_off;
-> +
-> +	if (!found)
-> +		return;
-> +
-> +	value_off =3D (found - identity) + tag_len;
-> +	if (value_off > identity_len)
-> +		return;
-> +
-> +	asus_xgm_info_assign(dst, dst_len, identity + value_off,
-> +			     identity_len - value_off);
-> +}
-
-[Severity: Low]
-Can strnstr() match a tag substring inside an earlier field value or tag
-name?
-
-Because the match is not anchored to the start of identity or a preceding
-';', a payload such as "MB:FOO_SN:BAR;SN:REAL;" extracts the wrong value and
-could misidentify a station.  Checking that found =3D=3D identity or
-found[-1] =3D=3D ';' (and continuing the search if not) avoids this.
-
-[ ... ]
-
-> +	asus_xgm_take_field(info->mainboard, sizeof(info->mainboard),
-> +			    payload, payload_len, ASUS_XGM_TAG_MAINBOARD);
-> +	asus_xgm_take_field(info->serial, sizeof(info->serial),
-> +			    payload, payload_len, ASUS_XGM_TAG_SERIAL);
-> +	asus_xgm_take_field(info->model, sizeof(info->model),
-> +			    payload, payload_len, ASUS_XGM_TAG_MODEL);
-> +	asus_xgm_take_field(info->part_number, sizeof(info->part_number),
-> +			    payload, payload_len, ASUS_XGM_TAG_PART);
-> +
-> +	if (!info->model[0])
-> +		return -ENODEV;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Does asus_xgm_get_identity() leave stale fields in info across retries?
-
-asus_xgm_init() reuses the same info buffer across attempts, and
-asus_xgm_take_field() leaves dst untouched when a tag is absent.  Optional
-fields from a failed attempt that lacked PRO: will survive into a later
-retry that omits them; zeroing *info at entry would prevent that.
-
-[ ... ]
-
-> @@ -5406,14 +5608,49 @@ static void asus_initialize_reports(struct hid_de=
-vice *hdev)
-> =20
->  static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *d=
-rvdata)
->  {
-> +	struct asus_xgm_info *info;
->  	const char *name;
-> -	int ret;
-> +	int attempt, ret;
-> +
-> +	info =3D devm_kzalloc(&hdev->dev, sizeof(*info), GFP_KERNEL);
-> +	if (!info)
-> +		return -ENOMEM;
-> +
 > +	/*
-> +	 * The station reports its identity through the query protocol: the
-> +	 * reported model decides whether the LED interface is registered.
-> +	 * The LED name is that model, then the bus identity. One missed
-> +	 * transfer used to leave that LED unregistered, so try three times
-> +	 * and wait a second between attempts.
+> +	 * The IDs are stored high byte first. On a captured GC33Y the
+> +	 * payload begins 10 de 27 17 21 fb 10 43: NVIDIA 0x10de, device
+> +	 * 0x2717, 0x21fb and ASUS 0x1043.
 > +	 */
-> +	for (attempt =3D 0; attempt < 3; attempt++) {
-> +		ret =3D asus_xgm_get_identity(hdev, info);
-> +		if (!ret)
-> +			break;
-> +		if (attempt < 2)
-> +			ssleep(1);
-> +	}
-> +	if (ret < 0) {
-> +		hid_warn(hdev, "Failed to query XG Mobile identity: %d\n", ret);
-> +		return 0;
-> +	}
+> +	if (len < ASUS_XGM_RESP_PAYLOAD + ASUS_XGM_PCI_ID_LEN)
+> +		return -ENODATA;
+> +
+> +	for (int i =3D 0; i < ASUS_XGM_PCI_ID_COUNT; i++)
+> +		info->pci_id[i] =3D get_unaligned_be16(buf + ASUS_XGM_RESP_PAYLOAD +
+> +						     i * sizeof(u16));
+> +
+>  	return 0;
+>  }
 
 [Severity: Medium]
-Should this retry loop bail out immediately on permanent errors instead of
-sleeping in synchronous USB probe?
+Should this check the received byte count in ret instead of the static HID
+descriptor size len?
 
-asus_probe() runs synchronously on hub_wq while holding USB hub and port
-locks, and each attempt runs up to three USB control transfers plus
-uninterruptible ssleep(1).  Retrying -EINVAL, -ENOMEM, or disconnect stalls
-sibling ports on the same hub.
-
-The ret < 0 check also turns -ENOMEM from asus_xgm_get_identity() into
-return 0, inconsistent with the devm_kzalloc() checks in this function.
+asus_kbd_get_report_locked() returns the actual transfer length on a short
+read while zero-padding the rest of buf.  If a short transfer of 3 to 10
+bytes carries a valid header, checking len bypasses -ENODATA and decodes
+zeroed or truncated bytes into info->pci_id[], causing asus-armoury to
+silently fall back to NVIDIA activation (0x0001) on AMD or Intel stations.
+Validating min_t(size_t, ret, len) would reject short reads.
 
 [ ... ]
 
-> +	if (!asus_xgm_is_supported_model(info)) {
-> +		hid_warn(hdev, "Unsupported XG Mobile model %s\n", info->model);
-> +		return 0;
+> diff --git a/drivers/platform/asus/asus-armoury.c b/drivers/platform/asus=
+/asus-armoury.c
+> index a9926c94eea41..544426f2f4d59 100644
+> --- a/drivers/platform/asus/asus-armoury.c
+> +++ b/drivers/platform/asus/asus-armoury.c
+
+[ ... ]
+
+> @@ -565,13 +567,28 @@ static bool dgpu_disable_group_visible(struct kobje=
+ct *kobj)
+>  ASUS_WMI_SHOW_INT(dgpu_disable_current_value, asus_armoury.dgpu_disable_=
+dev_id);
+>  ASUS_ATTR_GROUP_BOOL(dgpu_disable, "dgpu_disable", "Disable the dGPU");
+> =20
+> -/* Values map for eGPU activation requests. */
+> -static u32 egpu_status_map[] =3D {
+> -	[0] =3D 0x00000000U,
+> -	[1] =3D 0x00000001U,
+> -	[2] =3D 0x00000101U,
+> -	[3] =3D 0x00000201U,
+> -};
+> +/*
+> + * egpu_default_enable_value() - Activation value for the connected stat=
+ion
+> + *
+> + * The eGPU switch activation value selects the vendor of the external
+> + * GPU: 0x0001 activates NVIDIA, 0x0101 AMD and 0x0201 Intel. Pick the
+> + * value matching the GPU vendor reported for the connected station,
+> + * and fall back to NVIDIA when no vendor has been reported. The caller
+> + * holds egpu_mutex. asus_wmi_egpu_vendor() takes egpu_vendor_lock.
+> + *
+> + * Return: the activation value for the reported GPU vendor
+> + */
+> +static u32 egpu_default_enable_value(void)
+> +{
+> +	switch (asus_wmi_egpu_vendor()) {
+> +	case PCI_VENDOR_ID_ATI:
+> +		return 0x0101;
+> +	case PCI_VENDOR_ID_INTEL:
+> +		return 0x0201;
+> +	default:
+> +		return 0x0001;
 > +	}
-
-[Severity: Low]
-Do both early return 0 paths in asus_xgm_init() leave info allocated until
-device removal?
-
-Because asus_xgm_init() returns 0, asus_probe() succeeds and keeps hdev
-bound, so the devm_kzalloc() buffer is pinned for the lifetime of the device
-without being referenced.  Calling devm_kfree(&hdev->dev, info) on these
-paths, or allocating after validation succeeds, would avoid retaining it.
-
-[ ... ]
-
-> -	name =3D devm_kasprintf(&hdev->dev, GFP_KERNEL, "asus:xgm-%s:led",
-> +	name =3D devm_kasprintf(&hdev->dev, GFP_KERNEL, "asus:xgm-%s-%s:led",
-> +			      info->model,
->  			      strlen(hdev->uniq) ? hdev->uniq : dev_name(&hdev->dev));
+> +}
+> =20
+>  /*
+>   * armoury_pci_rescan() - Performs a PCI rescan
+> @@ -605,11 +622,17 @@ static ssize_t egpu_enable_current_value_store(stru=
+ct kobject *kobj, struct kobj
+>  	if (err)
+>  		return err;
+> =20
+> -	if (requested >=3D ARRAY_SIZE(egpu_status_map))
+> +	if (requested > 1)
+>  		return -EINVAL;
+> -	enable =3D egpu_status_map[requested];
 
 [Severity: High]
-Does renaming the LED class device break the existing /sys/class/leds/ ABI
-and risk truncating the name?
+Does narrowing egpu_enable from 0;1;2;3 to 0;1 break the existing sysfs ABI
+while causing AMD and Intel stations to silently receive the NVIDIA
+activation value (0x0001)?
 
-Commit e16927855d82 ("HID: asus: add support for xgm led") already exposes
-this LED as asus:xgm-<uniq>:led.  Inserting info->model changes that
-user-visible path and goes against Documentation/leds/leds-class.rst, which
-deprecates embedding product names in LED device names.
+Since commit f99eb098090e ("platform/x86: asus-armoury: move existing tunin=
+gs
+to asus-armoury module"), egpu_enable has accepted 2 (AMD) and 3 (Intel).
+Rejecting requested > 1 with -EINVAL breaks any userspace that writes those
+values and removes the only manual override.
 
-Adding up to 31 bytes of model name also leaves only 49 bytes before
-LED_MAX_NAME_SIZE (64), where led_classdev_next_name() silently truncates
-the bus identifier and trailing :led suffix via strscpy().
+With manual selection gone, egpu_default_enable_value() sends 0x0001
+whenever asus_wmi_egpu_vendor() returns 0, even though a wrong activation
+value must not be sent.  The reported vendor stays 0 when CONFIG_HID_ASUS is
+not built or bound (CONFIG_ASUS_ARMOURY does not depend on it), when an AMD
+or Intel station falls outside the two USB product IDs and GC31/GC32/GC33
+model filter in hid-asus, or when the single unretried
+asus_xgm_get_version() query fails.
 
-Gating registration on the 0xCE 0x01 query and GC31/GC32/GC33 allowlist also
-drops the LED interface for any station on these PIDs that does not answer
-or reports another model.
+> =20
+>  	scoped_guard(mutex, &asus_armoury.egpu_mutex) {
+> +		/*
+> +		 * 0 deactivates the eGPU. 1 activates it with the value for
+> +		 * the GPU reported for the connected station. Read that
+> +		 * vendor in this section.
+> +		 */
+> +		enable =3D requested ? egpu_default_enable_value() : 0;
+> +
+>  		/* Ensure the eGPU is connected before attempting to activate it. */
+>  		if (enable) {
+>  			err =3D armoury_get_devstate(NULL, &result, ASUS_WMI_DEVID_EGPU_CONNE=
+CTED);
+
+[Severity: Medium]
+Can a race with asynchronous HID probing or removal cause
+egpu_enable_current_value_store() to send the wrong vendor activation code?
+
+egpu_mutex only serializes armoury sysfs accesses, not hid-asus probe or
+remove, and egpu_vendor_lock is dropped as soon as asus_wmi_egpu_vendor()
+returns.  On attach or boot, ASUS_WMI_DEVID_EGPU_CONNECTED can already
+report 1 while asus_xgm_init() is still running HID queries and ssleep(1)
+retries:
+
+CPU0 (sysfs store)                    CPU1 (USB HID probe)
+                                      asus_probe() -> asus_xgm_init()
+                                        asus_xgm_get_identity()
+                                        ssleep(1) ...
+egpu_enable_current_value_store()
+  lock(&egpu_mutex)
+  egpu_default_enable_value()
+    asus_wmi_egpu_vendor() -> 0
+  armoury_get_devstate(CONNECTED)
+  armoury_set_devstate(0x0001)
+    <-- wrong vendor sent
+                                        asus_xgm_get_version()
+                                        asus_wmi_egpu_set_vendor(0x1002)
+
+An activation write in that window sends 0x0001 (NVIDIA) to an AMD or Intel
+station.  Likewise, a concurrent asus_remove() or rebind can clear or change
+the vendor after egpu_default_enable_value() reads it and before
+armoury_set_devstate() runs.
+
+> @@ -688,7 +711,7 @@ static ssize_t egpu_enable_current_value_store(struct=
+ kobject *kobj, struct kobj
+>  static ssize_t egpu_enable_current_value_show(struct kobject *kobj, stru=
+ct kobj_attribute *attr,
+>  						char *buf)
+>  {
+> -	int i, err;
+> +	int err;
+>  	u32 status;
+> =20
+>  	scoped_guard(mutex, &asus_armoury.egpu_mutex) {
+> @@ -697,18 +720,7 @@ static ssize_t egpu_enable_current_value_show(struct=
+ kobject *kobj, struct kobj_
+>  			return err;
+>  	}
+> =20
+> -	for (i =3D 0; i < ARRAY_SIZE(egpu_status_map); i++) {
+> -		if (egpu_status_map[i] =3D=3D status)
+> -			return sysfs_emit(buf, "%u\n", i);
+> -	}
+> -
+> -	return -EIO;
+> -}
+> -
+> -static ssize_t egpu_enable_possible_values_show(struct kobject *kobj, st=
+ruct kobj_attribute *attr,
+> -						char *buf)
+> -{
+> -	return armoury_attr_enum_list(buf, ARRAY_SIZE(egpu_status_map));
+> +	return sysfs_emit(buf, "%u\n", status !=3D 0);
+>  }
+
+[Severity: Low]
+Can returning status !=3D 0 here misreport unexpected WMI DSTS bits as an
+enabled eGPU?
+
+armoury_get_devstate() clears only ASUS_WMI_DSTS_PRESENCE_BIT, leaving
+ASUS_WMI_DSTS_UNKNOWN_BIT and upper DSTS flag bits intact.  Whereas the old
+lookup returned -EIO on unexpected values and asus_wmi_get_devstate_bits()
+rejects ASUS_WMI_DSTS_UNKNOWN_BIT and masks with ASUS_WMI_DSTS_STATUS_BIT,
+this treats any non-zero bit pattern as 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213212922.6881=
-7-1-denis.benato@linux.dev?part=3D15
+7-1-denis.benato@linux.dev?part=3D19

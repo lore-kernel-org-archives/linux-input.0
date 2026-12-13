@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.107
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197423;
-	b=idEipKsCsile1iR1aY8b1C7cykgfitR5dqQRJL3oEhuMrQmwrk2q2jm7bRXJDcG0RglY
-	 0l7mz6Urt4eUz1cyYnc3d+3UvNFJzzkaTBMJ7dWCWCyN+Fbw4dLsTbzch8brBpjsDEM/r
-	 T5k4nmWYe+2IDJid9EbJmxAyW12Tpns+jWWarQGQuIy56Q+Ty1W2wLZ2dJoCwn6zjYZj7
-	 3WOba8U/I77gU+5qcFhd7JA7pUxcUIJ63oxtSNO4hjwxhj5dexM8Mb7Wgtakn/R/aYGEN
-	 kRwCzd6weuOT5wnEqE2YHaPLchbKlHTcQcD1Wk2+rX89zeok9yDcj//kGwsiovl5FyQ==
+	t=1797197443;
+	b=4Jp2CbM5WzNnsXFuzpxbNlF6rpX5wSJSFvBKNY0gvzBzXOusRORVR8llmYkT4OU0FAR1
+	 82+EqLqIaHm09im8sdjJGEutVKNd5tE0ckrUETmcEMP6OU7IXxGwEk59zET5WDlWpNh0q
+	 4DZ5YVmntCwP7fspZ/pVAqxYHF0MmndGc7l9ImqcvcOwJ01mIMBEoxbsDsCp0gM9mcS8Z
+	 YlJTizpGX7eAVMXHJv+vUFQT+f35NszQV8i8F930zBnY/4JvopjhOqMxI8eUzcLUOlXLp
+	 cgLTRlzqdFInVqkmBdAi+0XIk/4P/QqeWCEQVoym3tHhrgy3hLm6pdMPc9iRvT/1TxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197443;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gxc1O/IrSzA0ZBAxGSkHNev7+DO88ESpjBA/745lot8=;
-	b=oC8wnktL4uebDuHR49VE2TN/0RsKIt08t854BcLkGcWOKZtxasFqaRgOr3V0gK/WHnGR
-	 G3OHH6Y3IYPdoUri212sr0G5UpmoZ/yTWd6RKcG8SQu+4knAeRxTLjHOEv5yhdWJ/Z6g4
-	 0cvbSwWXI8GfkN3ytdnH5ShxR6nelCY7Y97XzV6ZbG7s0sn6aEcZ04nJqkA0aZYjxd9GE
-	 1aqj/Hg9QJ/v50GYo4QKkkjX0hgz1kd4VXnFKGDokl5j2+GP0j2VBvs8sUkjaFDw1+WHg
-	 JVFZY2ZSh4NRKyrJtVBz37bxaX2w46RrPL4jWW1ouX1vr8AR5yizSVKdRHHgFIO7MnQ==
+	bh=vy5mpBxXAME0XSLJ0DAhQm5DESY7II9Lufrg94F1FN4=;
+	b=uH0okQzor8NE+m0Tcvm9hcNUDc5nZk3itIRqOoghsyl5KtK/yYjaNOGQkvieS0G9RaSK
+	 DM4oWMbltll3SC9D8ZVHCCR1Wc0u9d2pDaNodCEWSTIVUEeFfHf6B27MjfXta/6lEZkjg
+	 3kWNKVAb1nm04g5K7Xa6V55IJcGr8xVTffjvn3yvlKdv5WYklaO4VaV4T2qXAuDFX8XWp
+	 ME6uPJyIVtU3JHsYpj4J2FLfMJnyny26I6Vhq++pguWutMYw2E6FM8Y5UZAk+lj0IXELi
+	 Z7bOnrzK6dkQKxuX2Br9aiiLtIZFc7xS/COCjjYhWvQqluF+tFVQMC1/+CAYK2xk2Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=osRhfsR9;
-	arc=none smtp.remote-ip=91.218.175.178
-Received: from mta0.migadu.com (out-178.mta0.migadu.com [91.218.175.178])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hv5gpa1i;
+	arc=none smtp.remote-ip=95.215.58.107
+Received: from mta1.migadu.com (out-107.mta1.migadu.com [95.215.58.107])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758D960A2602
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 758D960A2602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19811606A68A
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:30:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19811606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=osRhfsR9
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hv5gpa1i
 X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xjYeWvN0yA9r0bljBcsMh+pq7nf1KQ/syQfV3aKQR3o=;
+DKIM-Signature: a=rsa-sha256; bh=fVRtM9cgg/AnM7JgWycd8xbcN8MDOMtZAPeKFXhYX3M=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797197420; v=1; x=1797802220;
- b=osRhfsR9o7SZWOp6xolGRcj7vDbuj9CZXS1cwJl0QTvuACfj/U5A0FV6aJ4s3tw1vogC/okq
- zY5eTP1sujrW5DS+N/H1dzVfx/ZOdrYEFJa9Fk5xob72ZNCTRPiqoHhpPVIzu1bRe8wm6OTyiRL
- oBTLBkBaA6pY2WuhFNS8zbGE=
+ t=1797197441; v=1; x=1797802241;
+ b=Hv5gpa1ittqtZbAxTY7OBJgIJIR5R66TCi5S6QzuxRwIghhpcpEWhvY/6JqT4s7jXUJbzZ8n
+ d6z9otWIE0c8OLNGc7U5TDmylmDfzAE9fFqX9nlkem6ReiNEGx0vhfgP8zqg4frw/4SZjomzkW9
+ JRLpAYxxF1VIic+Wt39F9JEM=
 X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e5ac17907e89f56c;
-	Sun, 13 Dec 2026 21:30:20 +0000
-X-Mizu-Trace-ID: e5ac17907e89f56c
+Received: by smtp.migadu.com with ESMTPS id ec51d3dc6acfd13c;
+	Sun, 13 Dec 2026 21:30:28 +0000
+X-Mizu-Trace-ID: ec51d3dc6acfd13c
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v18 18/20] HID: asus: document ROG Ally sysfs attributes
-Date: Sun, 13 Dec 2026 21:29:20 +0000
-Message-ID: <20261213212922.68817-19-denis.benato@linux.dev>
+Subject: [PATCH v18 19/20] platform/x86: asus-armoury: pick the eGPU activation from the reported GPU
+Date: Sun, 13 Dec 2026 21:29:21 +0000
+Message-ID: <20261213212922.68817-20-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261213212922.68817-1-denis.benato@linux.dev>
 References: <20261213212922.68817-1-denis.benato@linux.dev>
@@ -85,426 +85,316 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver publishes the gamepad configuration of the ROG Ally
-handhelds through sysfs: the controller emulation and the
-operating mode, the per-motor vibration strength, the per-axis
-joystick calibration (dead zone, outer threshold, anti-dead
-zone and response curve), the trigger activation ranges, and
-the per-button mapping, macro and turbo settings.
+The egpu_enable attribute used to take four values. The WMI method
+returned 1 for every one of them, so that return never said which
+activation had been used. The extra values stayed while the right
+choice was still unknown. It is known now: 0x0001 is NVIDIA, 0x0101
+is AMD and 0x0201 is Intel, and a wrong value must not be sent. The
+tools that drive this attribute only write 1, so the AMD and Intel
+values were unused unless someone requested them by hand.
 
-Document each file: where it is created, what a read returns,
-which values a write accepts, and the error returned when the
-controller lacks the capability.
+Writing 0 turns the eGPU off and writing 1 turns it on. The value
+sent for 1 is the one that matches the GPU vendor of the connected
+station, or NVIDIA when no vendor has been reported.
+
+hid-asus reads that vendor from the station version query and reports
+it through asus-wmi. Removing the station stores 0, which restores
+the default. One mutex serializes the report. The connector is
+proprietary, so only one XG Mobile can be attached, and one vendor
+word is the whole state. The armoury store reads it while holding
+egpu_mutex, in the same section as the WMI call.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- .../ABI/testing/sysfs-driver-hid-asus         | 396 ++++++++++++++++++
- 1 file changed, 396 insertions(+)
+ drivers/hid/hid-asus.c                     | 38 +++++++++++++-
+ drivers/platform/asus/asus-armoury.c       | 58 +++++++++++++---------
+ drivers/platform/asus/asus-wmi.c           | 43 ++++++++++++++++
+ include/linux/platform_data/x86/asus-wmi.h | 11 ++++
+ 4 files changed, 125 insertions(+), 25 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-hid-asus b/Documentation/ABI/testing/sysfs-driver-hid-asus
-index 30e0d17d4cec..8a11a4b1944a 100644
---- a/Documentation/ABI/testing/sysfs-driver-hid-asus
-+++ b/Documentation/ABI/testing/sysfs-driver-hid-asus
-@@ -93,3 +93,399 @@ Description:
+diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+index 5c1e68e399b3..db13c12c89f3 100644
+--- a/drivers/hid/hid-asus.c
++++ b/drivers/hid/hid-asus.c
+@@ -91,6 +91,20 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define ASUS_XGM_TLV_TAG_LEN	3
+ #define ASUS_XGM_TLV_HDR_LEN	(ASUS_XGM_TLV_TAG_LEN + 1)
  
- 		Access: Read only
- 		Valid values: a single line of text
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/xbox_controller
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Enable or disable the Xbox controller emulation of the
-+		gamepad.
-+
-+		The file is created on the configuration interface of a
-+		bound ASUS ROG Ally or ROG Ally X controller. A read
-+		returns 1 when the emulation is enabled and 0 when it
-+		is disabled; the emulation is enabled by default.
-+
-+		Reading and writing return -EOPNOTSUPP when the
-+		controller does not report the capability.
-+
-+		Access: Read/Write
-+		Valid values: 0, 1
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/gamepad_mode
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Operating mode of the gamepad. In "gamepad" mode the
-+		buttons report gamepad codes, in "desktop" mode they
-+		report keyboard, mouse and media codes. The default
-+		mode is gamepad.
-+
-+		The file is created on the configuration interface of a
-+		bound ASUS ROG Ally or ROG Ally X controller. A switch
-+		asks the controller to change mode and resets the
-+		recorded button mappings to the firmware defaults of
-+		the new mode, so the remap, macro and remap_available
-+		files report those defaults afterwards.
-+
-+		Access: Read/Write
-+		Valid values: "gamepad", "desktop"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/gamepad_mode_index
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		List of the operating modes the gamepad_mode file
-+		accepts, space separated.
-+
-+		The file is created on the configuration interface of a
-+		bound ASUS ROG Ally or ROG Ally X controller.
-+
-+		Access: Read only
-+		Valid values: "gamepad desktop"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_vibration/intensity
-+		/sys/bus/hid/drivers/asus/<dev>/right_vibration/intensity
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Strength of the left or the right rumble motor, in
-+		percent of the maximum intensity. The controller does
-+		not keep the strength across a reset: the driver sends
-+		the recorded values again when it re-initializes the
-+		controller.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller. Both
-+		motors default to 100 and a write is rejected when the
-+		value is above 100.
-+
-+		Access: Read/Write
-+		Valid values: an unsigned number 0..100
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_vibration/intensity_range
-+		/sys/bus/hid/drivers/asus/<dev>/right_vibration/intensity_range
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Range of the values the sibling intensity file accepts.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller.
-+
-+		Access: Read only
-+		Valid values: "0 100"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_joystick_axis/inner_threshold
-+		/sys/bus/hid/drivers/asus/<dev>/right_joystick_axis/inner_threshold
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Size of the inner dead zone of the joystick, in percent
-+		of the axis range. The default is 10.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller. Reading
-+		and writing return -EOPNOTSUPP when the controller does
-+		not report user calibration support.
-+
-+		Access: Read/Write
-+		Valid values: an unsigned number 0..50
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_joystick_axis/outer_threshold
-+		/sys/bus/hid/drivers/asus/<dev>/right_joystick_axis/outer_threshold
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Outer threshold of the joystick, in percent of the axis
-+		range: at and beyond this deflection the joystick
-+		reports full deflection. The default is 90.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller. Reading
-+		and writing return -EOPNOTSUPP when the controller does
-+		not report user calibration support.
-+
-+		Access: Read/Write
-+		Valid values: an unsigned number 70..100
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_joystick_axis/inner_threshold_range
-+		/sys/bus/hid/drivers/asus/<dev>/right_joystick_axis/inner_threshold_range
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Range of the values the sibling inner_threshold file
-+		accepts.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller.
-+
-+		Access: Read only
-+		Valid values: "0 50"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_joystick_axis/outer_threshold_range
-+		/sys/bus/hid/drivers/asus/<dev>/right_joystick_axis/outer_threshold_range
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Range of the values the sibling outer_threshold file
-+		accepts.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller.
-+
-+		Access: Read only
-+		Valid values: "70 100"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_joystick_axis/anti_deadzone
-+		/sys/bus/hid/drivers/asus/<dev>/right_joystick_axis/anti_deadzone
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Anti-dead zone of the joystick, in percent of the axis
-+		range: the deflection the controller applies to
-+		counteract the inner dead zone. The default is 0.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller. Reading
-+		and writing return -EOPNOTSUPP when the controller does
-+		not report anti-dead zone support.
-+
-+		Access: Read/Write
-+		Valid values: an unsigned number 0..100
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_joystick_axis/anti_deadzone_range
-+		/sys/bus/hid/drivers/asus/<dev>/right_joystick_axis/anti_deadzone_range
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Range of the values the sibling anti_deadzone file
-+		accepts.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller.
-+
-+		Access: Read only
-+		Valid values: "0 100"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_joystick_axis/response_curve
-+		/sys/bus/hid/drivers/asus/<dev>/right_joystick_axis/response_curve
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Response curve of the joystick, as four points. Each
-+		point is a pair: a move percentage, the deflection at
-+		which the point is placed, and a response percentage,
-+		applied from that point on.
-+
-+		The values are ordered "move_1 resp_1 move_2 resp_2
-+		move_3 resp_3 move_4 resp_4". move_N is the joystick
-+		deflection percentage at which curve point N is placed
-+		(0-100, each move_N must be greater than the previous
-+		one). resp_N is the response percentage applied from
-+		point N on (0-100).
-+
-+		The write is all-or-nothing: it is rejected when any
-+		value is out of range or the move percentages are not
-+		strictly increasing, and the recorded curve is left
-+		untouched. The default is the linear curve
-+		"0 0 33 33 66 66 100 100".
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller. Reading
-+		and writing return -EOPNOTSUPP when the controller does
-+		not report response curve support.
-+
-+		Access: Read/Write
-+		Valid values: eight unsigned numbers 0..100, the move
-+		ones strictly increasing
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_joystick_axis/response_curve_index
-+		/sys/bus/hid/drivers/asus/<dev>/right_joystick_axis/response_curve_index
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Explanation of the format of the sibling response_curve
-+		file.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller.
-+
-+		Access: Read only
-+		Valid values: a single line of text
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_trigger/range_lower_limit
-+		/sys/bus/hid/drivers/asus/<dev>/right_trigger/range_lower_limit
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Lower limit of the analog trigger activation range, in
-+		percent of the trigger travel: below this deflection
-+		the trigger reports zero. The default is 0.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller. Reading
-+		and writing return -EOPNOTSUPP when the controller does
-+		not report user calibration support.
-+
-+		Access: Read/Write
-+		Valid values: an unsigned number 0..50
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_trigger/range_upper_limit
-+		/sys/bus/hid/drivers/asus/<dev>/right_trigger/range_upper_limit
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Upper limit of the analog trigger activation range, in
-+		percent of the trigger travel: at and beyond this
-+		deflection the trigger reports full deflection. The
-+		default is 100.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller. Reading
-+		and writing return -EOPNOTSUPP when the controller does
-+		not report user calibration support.
-+
-+		Access: Read/Write
-+		Valid values: an unsigned number 70..100
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_trigger/range_lower_limit_range
-+		/sys/bus/hid/drivers/asus/<dev>/right_trigger/range_lower_limit_range
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Range of the values the sibling range_lower_limit file
-+		accepts.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller.
-+
-+		Access: Read only
-+		Valid values: "0 50"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/left_trigger/range_upper_limit_range
-+		/sys/bus/hid/drivers/asus/<dev>/right_trigger/range_upper_limit_range
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Range of the values the sibling range_upper_limit file
-+		accepts.
-+
-+		The files are created on the configuration interface of
-+		a bound ASUS ROG Ally or ROG Ally X controller.
-+
-+		Access: Read only
-+		Valid values: "70 100"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/<btn>/remap
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Target the button is remapped to, by name. A write
-+		sends the mapping to the controller and is rejected
-+		when the name is unknown or not valid for the button
-+		in the current mode; the recorded mapping is restored
-+		when the controller rejects it.
-+
-+		"NONE" is always valid. In "gamepad" mode only gamepad
-+		codes are valid, in "desktop" mode only keyboard,
-+		mouse and media codes are; btn_m1 and btn_m2 accept
-+		every code.
-+
-+		The file is created in one directory per button of the
-+		configuration interface of a bound ASUS ROG Ally or
-+		ROG Ally X controller. <btn> is one of: btn_a, btn_b,
-+		btn_x, btn_y, btn_lb, btn_rb, dpad_up, dpad_down,
-+		dpad_left, dpad_right, btn_l3, btn_r3, btn_menu,
-+		btn_view, btn_m1 and btn_m2.
-+
-+		Access: Read/Write
-+		Valid values: one name from the sibling
-+		remap_available file
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/<btn>/macro
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Macro target of the button, by name. The macro target
-+		is not restricted by the controller mode: every name
-+		the controller knows is valid for every button.
-+
-+		The file is created in the <btn> directories listed
-+		for the remap file.
-+
-+		Access: Read/Write
-+		Valid values: one name; the btn_m1 and btn_m2
-+		remap_available files list them all
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/<btn>/remap_available
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Names the remap file of this button accepts in the
-+		current mode, space separated. The btn_m1 and btn_m2
-+		files list every known name in every mode.
-+
-+		The file is created in the <btn> directories listed
-+		for the remap file.
-+
-+		Access: Read only
-+		Valid values: a single line of text
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/<btn>/turbo_period
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Repeat period of the turbo function of the button, in
-+		firmware units: while turbo is on, the button is
-+		automatically pressed again at this period. The period
-+		0, the default, disables the function.
-+
-+		The file is created in the <btn> directories listed
-+		for the remap file, only when the controller reports
-+		turbo support.
-+
-+		Access: Read/Write
-+		Valid values: an unsigned number 0..20
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/<btn>/toggle_period
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Toggle period of the turbo function of the button, in
-+		firmware units.
-+
-+		The file is created in the <btn> directories listed
-+		for the remap file, only when the controller reports
-+		turbo support.
-+
-+		Access: Read/Write
-+		Valid values: an unsigned number 0..255
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/<btn>/turbo_period_range
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Range of the values the sibling turbo_period file
-+		accepts.
-+
-+		The file is created in the <btn> directories listed
-+		for the remap file, only when the controller reports
-+		turbo support.
-+
-+		Access: Read only
-+		Valid values: "0 20"
-+
-+What:		/sys/bus/hid/drivers/asus/<dev>/<btn>/toggle_period_range
-+Date:		October 2026
-+Contact:	linux-input@vger.kernel.org
-+Description:
-+		Range of the values the sibling toggle_period file
-+		accepts.
-+
-+		The file is created in the <btn> directories listed
-+		for the remap file, only when the controller reports
-+		turbo support.
-+
-+		Access: Read only
-+		Valid values: "0 255"
++/*
++ * Four PCI IDs at the start of the version payload, high byte first:
++ * vendor, device, then the two subsystem IDs.
++ */
++enum {
++	ASUS_XGM_PCI_VENDOR,
++	ASUS_XGM_PCI_DEVICE,
++	ASUS_XGM_PCI_SUBSYS0,
++	ASUS_XGM_PCI_SUBSYS1,
++	ASUS_XGM_PCI_ID_COUNT,
++};
++
++#define ASUS_XGM_PCI_ID_LEN	(ASUS_XGM_PCI_ID_COUNT * sizeof(u16))
++
+ /*
+  * Every station answer echoes the report id, the opcode and the
+  * subcommand, then the payload.
+@@ -259,6 +273,7 @@ struct asus_xgm_info {
+ 	char part_number[ASUS_XGM_INFO_LEN];
+ 	char firmware_version[ASUS_XGM_INFO_LEN];
+ 	char generation[ASUS_XGM_INFO_LEN];
++	u16 pci_id[ASUS_XGM_PCI_ID_COUNT];
+ };
+ 
+ struct asus_touchpad_info {
+@@ -5415,6 +5430,18 @@ static int asus_xgm_get_version(struct hid_device *hdev,
+ 	asus_xgm_tlv_str(info->firmware_version, sizeof(info->firmware_version),
+ 			 buf, len, ASUS_XGM_TAG_FIRMWARE);
+ 
++	/*
++	 * The IDs are stored high byte first. On a captured GC33Y the
++	 * payload begins 10 de 27 17 21 fb 10 43: NVIDIA 0x10de, device
++	 * 0x2717, 0x21fb and ASUS 0x1043.
++	 */
++	if (len < ASUS_XGM_RESP_PAYLOAD + ASUS_XGM_PCI_ID_LEN)
++		return -ENODATA;
++
++	for (int i = 0; i < ASUS_XGM_PCI_ID_COUNT; i++)
++		info->pci_id[i] = get_unaligned_be16(buf + ASUS_XGM_RESP_PAYLOAD +
++						     i * sizeof(u16));
++
+ 	return 0;
+ }
+ 
+@@ -5808,6 +5835,8 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
+ 		hid_info(hdev, "XG Mobile: firmware %s, generation %s\n",
+ 			 info->firmware_version, info->generation);
+ 
++	asus_wmi_egpu_set_vendor(info->pci_id[ASUS_XGM_PCI_VENDOR]);
++
+ 	/*
+ 	 * The attribute group is not devm-managed: a creation failure is
+ 	 * fatal and unwound through asus_xgm_init_err, while on the unbind
+@@ -5856,6 +5885,7 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
+ 
+ 	return 0;
+ asus_xgm_init_err:
++	asus_wmi_egpu_set_vendor(0);
+ 	sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
+ 	drvdata->xgm_info = NULL;
+ 	drvdata->xgm_led = NULL;
+@@ -6100,8 +6130,10 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 	if (drvdata->listener.brightness_set)
+ 		asus_hid_unregister_listener(&drvdata->listener);
+ 
+-	if (drvdata->xgm_info)
++	if (drvdata->xgm_info) {
++		asus_wmi_egpu_set_vendor(0);
+ 		sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
++	}
+ 
+ 	if (drvdata->xgm_led)
+ 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+@@ -6127,8 +6159,10 @@ static void asus_remove(struct hid_device *hdev)
+ 	if (drvdata->listener.brightness_set)
+ 		asus_hid_unregister_listener(&drvdata->listener);
+ 
+-	if (drvdata->xgm_info)
++	if (drvdata->xgm_info) {
++		asus_wmi_egpu_set_vendor(0);
+ 		sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
++	}
+ 
+ 	if (drvdata->xgm_led)
+ 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+diff --git a/drivers/platform/asus/asus-armoury.c b/drivers/platform/asus/asus-armoury.c
+index a9926c94eea4..544426f2f4d5 100644
+--- a/drivers/platform/asus/asus-armoury.c
++++ b/drivers/platform/asus/asus-armoury.c
+@@ -86,6 +86,8 @@ struct asus_armoury_priv {
+ 	 * sequences and dGPU connection status:
+ 	 * do not allow concurrent changes or changes
+ 	 * before a reboot if dGPU got disabled.
++	 * The activation section reads the reported GPU vendor here.
++	 * That word is covered by egpu_vendor_lock in asus-wmi.
+ 	 */
+ 	struct mutex egpu_mutex;
+ 
+@@ -565,13 +567,28 @@ static bool dgpu_disable_group_visible(struct kobject *kobj)
+ ASUS_WMI_SHOW_INT(dgpu_disable_current_value, asus_armoury.dgpu_disable_dev_id);
+ ASUS_ATTR_GROUP_BOOL(dgpu_disable, "dgpu_disable", "Disable the dGPU");
+ 
+-/* Values map for eGPU activation requests. */
+-static u32 egpu_status_map[] = {
+-	[0] = 0x00000000U,
+-	[1] = 0x00000001U,
+-	[2] = 0x00000101U,
+-	[3] = 0x00000201U,
+-};
++/*
++ * egpu_default_enable_value() - Activation value for the connected station
++ *
++ * The eGPU switch activation value selects the vendor of the external
++ * GPU: 0x0001 activates NVIDIA, 0x0101 AMD and 0x0201 Intel. Pick the
++ * value matching the GPU vendor reported for the connected station,
++ * and fall back to NVIDIA when no vendor has been reported. The caller
++ * holds egpu_mutex. asus_wmi_egpu_vendor() takes egpu_vendor_lock.
++ *
++ * Return: the activation value for the reported GPU vendor
++ */
++static u32 egpu_default_enable_value(void)
++{
++	switch (asus_wmi_egpu_vendor()) {
++	case PCI_VENDOR_ID_ATI:
++		return 0x0101;
++	case PCI_VENDOR_ID_INTEL:
++		return 0x0201;
++	default:
++		return 0x0001;
++	}
++}
+ 
+ /*
+  * armoury_pci_rescan() - Performs a PCI rescan
+@@ -605,11 +622,17 @@ static ssize_t egpu_enable_current_value_store(struct kobject *kobj, struct kobj
+ 	if (err)
+ 		return err;
+ 
+-	if (requested >= ARRAY_SIZE(egpu_status_map))
++	if (requested > 1)
+ 		return -EINVAL;
+-	enable = egpu_status_map[requested];
+ 
+ 	scoped_guard(mutex, &asus_armoury.egpu_mutex) {
++		/*
++		 * 0 deactivates the eGPU. 1 activates it with the value for
++		 * the GPU reported for the connected station. Read that
++		 * vendor in this section.
++		 */
++		enable = requested ? egpu_default_enable_value() : 0;
++
+ 		/* Ensure the eGPU is connected before attempting to activate it. */
+ 		if (enable) {
+ 			err = armoury_get_devstate(NULL, &result, ASUS_WMI_DEVID_EGPU_CONNECTED);
+@@ -688,7 +711,7 @@ static ssize_t egpu_enable_current_value_store(struct kobject *kobj, struct kobj
+ static ssize_t egpu_enable_current_value_show(struct kobject *kobj, struct kobj_attribute *attr,
+ 						char *buf)
+ {
+-	int i, err;
++	int err;
+ 	u32 status;
+ 
+ 	scoped_guard(mutex, &asus_armoury.egpu_mutex) {
+@@ -697,18 +720,7 @@ static ssize_t egpu_enable_current_value_show(struct kobject *kobj, struct kobj_
+ 			return err;
+ 	}
+ 
+-	for (i = 0; i < ARRAY_SIZE(egpu_status_map); i++) {
+-		if (egpu_status_map[i] == status)
+-			return sysfs_emit(buf, "%u\n", i);
+-	}
+-
+-	return -EIO;
+-}
+-
+-static ssize_t egpu_enable_possible_values_show(struct kobject *kobj, struct kobj_attribute *attr,
+-						char *buf)
+-{
+-	return armoury_attr_enum_list(buf, ARRAY_SIZE(egpu_status_map));
++	return sysfs_emit(buf, "%u\n", status != 0);
+ }
+ 
+ static bool egpu_enable_group_visible(struct kobject *kobj)
+@@ -716,7 +728,7 @@ static bool egpu_enable_group_visible(struct kobject *kobj)
+ 	return armoury_has_devstate(ASUS_WMI_DEVID_EGPU);
+ }
+ 
+-ASUS_ATTR_GROUP_ENUM(egpu_enable, "egpu_enable", "Enable the eGPU (also disables dGPU)");
++ASUS_ATTR_GROUP_BOOL(egpu_enable, "egpu_enable", "Enable the eGPU (also disables dGPU)");
+ 
+ /* Device memory available to APU */
+ 
+diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+index 4e860ea98e65..f67380f38a3c 100644
+--- a/drivers/platform/asus/asus-wmi.c
++++ b/drivers/platform/asus/asus-wmi.c
+@@ -893,6 +893,49 @@ static DEVICE_ATTR_RW(dgpu_disable);
+ #endif /* IS_ENABLED(CONFIG_ASUS_WMI_DEPRECATED_ATTRS) */
+ 
+ /* eGPU ********************************************************************/
++
++/*
++ * One XG Mobile can be attached: the connector is proprietary, so
++ * this word is the whole report. 0 means the station is gone and
++ * the next activation uses the default value. egpu_vendor_lock
++ * covers the word. The armoury store holds egpu_mutex and then
++ * calls the getter, which takes this lock. The setter does not
++ * take egpu_mutex.
++ */
++static DEFINE_MUTEX(egpu_vendor_lock);
++static u16 egpu_gpu_vendor;
++
++/**
++ * asus_wmi_egpu_set_vendor() - Report the vendor of the external GPU
++ * @vendor: PCI vendor ID, or 0 when the station is removed
++ *
++ * Pass 0 when the station is removed. That restores the default
++ * activation value. egpu_vendor_lock serializes this with
++ * asus_wmi_egpu_vendor().
++ */
++void asus_wmi_egpu_set_vendor(u16 vendor)
++{
++	guard(mutex)(&egpu_vendor_lock);
++	egpu_gpu_vendor = vendor;
++}
++EXPORT_SYMBOL_NS_GPL(asus_wmi_egpu_set_vendor, "ASUS_WMI");
++
++/**
++ * asus_wmi_egpu_vendor() - Vendor of the external GPU
++ *
++ * Takes egpu_vendor_lock for the copy and releases it before
++ * returning. The armoury store calls this while holding egpu_mutex.
++ *
++ * Return: the PCI vendor ID last reported with
++ * asus_wmi_egpu_set_vendor(), or 0 when no station is known.
++ */
++u16 asus_wmi_egpu_vendor(void)
++{
++	guard(mutex)(&egpu_vendor_lock);
++	return egpu_gpu_vendor;
++}
++EXPORT_SYMBOL_NS_GPL(asus_wmi_egpu_vendor, "ASUS_WMI");
++
+ #if IS_ENABLED(CONFIG_ASUS_WMI_DEPRECATED_ATTRS)
+ static ssize_t egpu_enable_show(struct device *dev,
+ 				   struct device_attribute *attr, char *buf)
+diff --git a/include/linux/platform_data/x86/asus-wmi.h b/include/linux/platform_data/x86/asus-wmi.h
+index c4eec69db787..95378b99fccb 100644
+--- a/include/linux/platform_data/x86/asus-wmi.h
++++ b/include/linux/platform_data/x86/asus-wmi.h
+@@ -210,6 +210,8 @@ int asus_hid_register_listener(struct asus_hid_listener *cdev);
+ void asus_hid_unregister_listener(struct asus_hid_listener *cdev);
+ int asus_hid_event(enum asus_hid_event event);
+ bool asus_wmi_custom_fan_curve_is_enabled(void);
++void asus_wmi_egpu_set_vendor(u16 vendor);
++u16 asus_wmi_egpu_vendor(void);
+ #else
+ static inline void set_ally_mcu_hack(enum asus_ally_mcu_hack status)
+ {
+@@ -245,6 +247,15 @@ static inline bool asus_wmi_custom_fan_curve_is_enabled(void)
+ {
+ 	return false;
+ }
++
++static inline void asus_wmi_egpu_set_vendor(u16 vendor)
++{
++}
++
++static inline u16 asus_wmi_egpu_vendor(void)
++{
++	return 0;
++}
+ #endif
+ 
+ #endif	/* __PLATFORM_DATA_X86_ASUS_WMI_H */
 -- 
 2.47.3
 

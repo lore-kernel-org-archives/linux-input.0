@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797149291;
-	b=sHI1+O6mmw7vzIBseuwkfqwofPUs1roccX0lvn5vvtqPYBy9D8IViYV7PgHOf9EclYW0
-	 vB1yALRlqaQKaTDu6kNIRJnfK3L9yZGcQEtZMXQx8VAaYCxHnDmY+8wAeCj1/jfBrtg0L
-	 OwHa+I92GLSvJvFu7ypmVT1A3JcmVIfC3E6JYRF2+wetWhGGTCD2Ssns8MFUuzvbVSXZO
-	 nWekO4/L1JvjDJMHD50CNfNTakDnjQYzHhPznMAIvc2810Fah++0hn373b0iccUhMHgCR
-	 sTsb1T5JDNEa6qtlJNvBGzPxllM8YQUP+KrWx9yImbfgBn3HlXRX/MMSrT1L1a7o9Zw==
+	t=1797150699;
+	b=RbG8aZNXGw1etG/CKSOGn8KWi9yBSdjdi2Y/YndaqLgaJwIwJmGTfXW4vrj+Gn5/Tlti
+	 ndleCqnUy/qBUC4AzSKkwEC3V+xA0POlY3i8xakebitDjtpQLOrC93SZp0FwHuVQ62xke
+	 AclhrUjz7OXBzDPIWcu1dZ7tTbfVzEqTaDZGFjgwQU/+mxiLQJbvkfV1DZD/EXj5Ud6eA
+	 /oovPEnaF8xmCmZKx6T/gybkkAf5GTHmUAgrC8OK4bjlQGCaZJjb+io0v+zUksXaR3QGg
+	 ZjGaEdyejIT6JVvoSyMGEElATHJ5TYS4k5mtmvCjvpKBpO/3C+FFgYTAJoGMMZAa7eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797149291;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JMuAT7tfvRF6CEdjQ+5tgO/Zt7maT0S2+9UI7hwrzJw=;
-	b=BYGLhSD1qFioFmGP0cnxvo8haUdQcUmY2FTgdwoAkrsM8MySc7pp2vVNJWy+OXK3CRqi
-	 CRSLOSD5IXdio5rCUSyqlA369hJMAtlVUKhV8ppcdlrFl6A16z3H3QIQXxDiiUShhKBDd
-	 xu/HwWrx3hdBRooD43DsL+vM5Ge6O3/wTz54IQFC4ux5CzJGXyzMH5AYHh/JzPdrknOAy
-	 6OHyQ3tAnBFHhQqoi61plbu1x2tHP6wA2+WWYBQ5XdapjKipTpaJkvqDVPNznoHQaF7zS
-	 ceVus5QeG1DZpb+qOyeubVEXDAWqsjIIHoa649XUMvmQCpWjULuvTbUf31iyxWPxCqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:From:Date:Subject:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=kbg2l3U9jbi7YqgT6oXoMOTjMMVkU26ripcSWdr4l0E=;
+	b=SHwr9LO8noAfRIUq8+vfygwVo8HBaHGoH8V8bcpUwsyFl1DRMQvO5f0F9Vy7ozWyPSfV
+	 2cFLjohdBpdfqR2FeB2vle617lkN7rreHUWf8tSZTHTcO1xvWi6nYsMol3Y+vnOBzCMED
+	 +lTrok+b5+joyN1jSlYx/5zRvhwrvXBsrdeid2ttiWRYt4ov4hpg0W0EamL3tusEv82IR
+	 q7vxhuQGfF/5Q7moMcPQcG8N9Tu4AOT7jlU6yVZYL9xc7fd5AVsbbPDi0URxd3prh99kj
+	 xhtHFzMuEqRd+DL1XWNb2GAcrHmdfSW5Go0XkuXg4/bCu1+gtaRAByiYQb4z7/Mrtig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaffa1Jd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9GtlhFn;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C8A606A31D
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 08:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315A8606A31D
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 08:31:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 315A8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaffa1Jd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D6D1F00936;
-	Sun, 13 Dec 2026 08:08:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797149290;
-	bh=JMuAT7tfvRF6CEdjQ+5tgO/Zt7maT0S2+9UI7hwrzJw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jaffa1Jd5wQMoAI+fdfLgyI8IjgZ3lJdqHVCYNck/SIfeGU7kxTUu3XEpOldlXPOp
-	 SQm7ehs8xuxI7jih759gMrafJNtAfXz4T/hhXV2623e6xSR8BQkWm5Pp5V0EdrSHvk
-	 qXC3LYDe6XHRvw9ZKcA1L/hIZqNxiGc/IzDpNcctylBuljwMRWnulFR3BLyjXridfB
-	 v38TvK60m4OGcGtPybyc9Dr1FgbsOJXOf2FsmleksDmdu+H7Rch+bo9ASQBVo29CIQ
-	 lJCUTVUhMyl+LLzudFTMQn44DoP9TfYctCDQM5p4yZbKWXAYFbYTbGr9Mf90vJnXUI
-	 lZnLVqcFyfNDw==
-Message-ID: <sashiko-outbox-266418@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] HID: hp: Pause polling across suspend and resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sofia Schneider" <sofia@schn.dev>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213075115.553207-4-sofia@schn.dev>
-References: <20261213075115.553207-1-sofia@schn.dev>
- <20261213075115.553207-4-sofia@schn.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N9GtlhFn
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c51a145899so605167e87.1
+        for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 00:31:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797150697; x=1797755497; darn=vger.kernel.org;
+        h=cc:to:subject:date:from:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kbg2l3U9jbi7YqgT6oXoMOTjMMVkU26ripcSWdr4l0E=;
+        b=N9GtlhFnzrZBfCMvLosOZ0w5asrZZfH5QpEKEJHLdbiR0TWGzecYhTIaBCKNtG1GhI
+         EG04GdyMT5biGglUcsJvZyAC8BukTwnilkXjL5oFl9z2jUtzekqzS+4JZDgDivcddI29
+         TCxr89o/sQjRi+ySSBdERojtxsElzOex8HHcrM2NDYTuOUydvyW/i6HcZCijKgxbSOuF
+         SFgViiBDwFv2QPqmEKkWHWjwmftRtvTH12qbUckT1A/OOGewEKNUYfKWYZ2ftJBCyhRX
+         I2ial2ndsLsWCqn0J+qov/0TD0ZKyP4+y0PBP1dv5ztCH8pudVNX8G3lPsX+0nTk6XWL
+         WD3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797150697; x=1797755497;
+        h=cc:to:subject:date:from:message-id:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kbg2l3U9jbi7YqgT6oXoMOTjMMVkU26ripcSWdr4l0E=;
+        b=m1fmRka2BqksIgKvfq8KhdqOjEofVg3VV52m741Vp14/cz0bo4ATuOpO1CgzrnqwRn
+         HLJbZgbKtlw4SJe7xY6uM3WgQYKVvOPi+6Ar+vXFeuTK6b9u7aysLN87/aBIOtRwmh8b
+         /la6/Dc2ZqoOA2DX1bHWgSLwYedzg2jmOpJ6KhiIfIKRgc5BrNqKH29Di9LIjlmXnRiO
+         1CIHWfY9ZUx++nACqwDixI0ETa9yC/0xSfhcuuzKyz1x7Low6jlZBt6YAyOfgTVp/3Ig
+         vtllfee4MmmFJWBomJU5q5JJ+LLKUlntAW2YQmYkiYSzX+pcvDvNbLX2u/OO2yu+LIn6
+         BMTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNTcrpO4nYP6qvdkruGTp16eZ4i3PCaSCpebNSiDVbusxGP66CGwBd0VzE2Ib58UUzWSxDe2Np+KPNnQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgl1iXMXwprNzRiFQYEmiPgQ2JArapxHK8qd2bmfJvDCUtYGMl
+	ogqLJumAZl2pYOFux8/PCX9hsd4j+73+z71+ITuZUTX3H0VIu/nCqISrKlju9AWkJ9U=
+X-Gm-Gg: AZFdTZdmgVUpDP/sIa39+xq+COK1o5gIpy3zviV3FynC778KuxDvdy3UUdOLTEBY2Ss
+	F5Avm0VybeMgWG7Op0KRwcq7QzMYDdBjSWkcZc+yqgGbrQu98U0twqZ4MsxDS6a51V8UM9XEhoJ
+	jf/P9YJah1vbHgdnXs4UqWoE5uQpvmYZGM7o+/Ky7S9/lRh/CHNALJPPWkPaRaP2ggpRyH3Xe+L
+	27YB+WDwjWt/ipKQWTWfC0Ezr6jPiq1l6PJICFEHPdnIfGG6/NV/ntxZWcqDEKR19tJSBKsx0IT
+	KWX29w2dms5/QK1eSyRIpNHJEnGunvU/WbDMxN5jjhpNnx0E9dsXVV+l6mmS2u18pc35kghsCQk
+	BM7uANW//iMiHMAOEuOuRTIz81MVHzmKErWReK3AZ1zpxSYkr9W+ZVevazauH8/2B71u+Ef3smA
+	9PePkqG6ECGpgWIsmxeRywdy/hFdmASM2Sp5sebenmkzRTAZHoCWjwrmQXoWHXn9DBoQcqXtnPH
+	dK+PU18ryJCzIIj6lifuIVv7DZYQ5GBJrqcorZQ7JvKHH/5+UkBXjUNTPBfsvIyN4UCNQxFEYxm
+	TeFYOiNSwAUcA8zHuYxn2N9hXj4hbTsphc1dUDWsTiuHH0TLQqC5bXU=
+X-Received: by 2002:a05:6512:3f06:b0:5c3:6228:46a0 with SMTP id 2adb3069b0e04-5c5122e8b1bmr846100e87.1.1797150697050;
+        Sun, 13 Dec 2026 00:31:37 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c51afefe18sm519721e87.64.2026.12.13.00.31.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 00:31:36 -0800 (PST)
+Message-ID: <cover.1797149811.git.filipp.dunsky@gmail.com>
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+Date: Sun, 13 Dec 2026 11:16:51 +0300
+Subject: [PATCH 0/2] Input: sx8654 - fix capability checks and pen state across close
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: =?utf-8?q?S=C3=A9bastien_Szymanski?= <sebastien.szymanski@armadeus.com>,
+    linux-input@vger.kernel.org
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150638; l=1558;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=tpmn8FySIIbRFwwPVbE7B3UqVhcME4DnesTceU2+8YE=;
+ b=HatCBUJDmzkht+NI0+ONFxZBaVjyeXHPeTh5sG4djwL5/MFQTL7iV8mtfP3EVYdT18vPK636i
+ epQ1MFPP5ftAOixMTuPTJYYAW9y6f/1vlIRhig4r43FKrhTZ2vrLbQc
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,145 +98,42 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:08:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] HID: hp: UAF of drvdata in hp_suspend()/hp_resume() racing
-  with unbind
-- [Medium] HID: hp: NULL or uninit poll_work access when PM races with
-  hp_probe()
-- [Medium] HID: hp: UAF of drvdata on hp_probe() failure after
-  hp_resume() queues work
-- [Medium] HID: hp: hp_resume() during hid_hw_open() drops initial poll
-  responses
---
+The first patch checks the transfers used by the driver. The second
+clears a pending BTN_TOUCH on the last close so the input core can
+report the next press after reopen.
 
-commit 2e7924088226c8d1a4a2aeceb2389a738a5d2163
-Author: Sofia Schneider <sofia@schn.dev>
+I tested the driver in a Linux 7.3.8 guest with a simulated I2C
+adapter and interrupts. With two evdev clients, I closed one during
+a press, verified that the other still saw the key down, and closed
+the last client before releasing the pen. In a separate test, a
+second press at the same coordinates produced only a release before
+the fix. With the fix I received the press and the release, even when
+the manual mode command failed on close.
 
-HID: hp: Pause polling across suspend and resume
+The tests covered all four device IDs and seven adapter capability
+masks. I also compiled the driver for ARM. On the Almond+ I checked
+normal input with the local kernel. The last-close test was confined
+to the guest.
 
-This commit adds suspend, resume, and reset_resume callbacks to cancel
-and reschedule poll_work across power management transitions, and switches
-hp_remove() to disable_delayed_work_sync() and disable_work_sync().
+Both patches apply to input/for-linus. Patch 2 touches the same close
+path as my pending SX8650 shutdown patch [1]. If you take these fixes
+first, I can rebase the shutdown patch on top. I tested the combined
+close path in the guest as well.
 
-> diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
-> index 01733e5c95edb..72f2a250a6700 100644
-> --- a/drivers/hid/hid-hp.c
-> +++ b/drivers/hid/hid-hp.c
+The SX8650 startup timing issue is separate.
 
-[ ... ]
+[1] https://lore.kernel.org/linux-input/20261207-sx8650-quiesce-v2-1-cf14bdf64b3b@gmail.com/
 
-> @@ -373,12 +374,12 @@ static void hp_remove(struct hid_device *hdev)
->  	struct power_supply *ps;
->  	unsigned long flags;
-> =20
-> -	cancel_delayed_work_sync(&drvdata->poll_work);
-> +	disable_delayed_work_sync(&drvdata->poll_work);
+Thanks,
+Fil
 
-[Severity: Medium]
-Can hp_suspend() or hp_resume() still use-after-free drvdata during
-driver unbind?
+Fil Dunsky (2):
+  Input: sx8654 - check the I2C operations used by the touchscreen
+  Input: sx8654 - release a pending touch on close
 
-disable_delayed_work_sync() only prevents re-queuing while drvdata is
-allocated.  hid_driver_suspend() and hid_driver_resume() run without
-hdev->driver_input_lock or device_lock(&hdev->dev), and
-hid_device_remove() frees drvdata before clearing hdev->driver:
+ drivers/input/touchscreen/sx8654.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-CPU0                              CPU1
-hid_device_remove()               usb_runtime_resume()
-  hp_remove()                       ...
-    disable_delayed_work_sync()     hid_driver_resume()
-  devres_release_group()              if (hdev->driver && ...)
-    kfree(drvdata)                    hp_resume()
-                                        schedule_delayed_work(
-                                          &drvdata->poll_work, 0)
-                                          <-- use-after-free
-  hdev->driver =3D NULL
 
-A concurrent USB runtime PM transition on the parent USB interface can
-therefore mutate drvdata->poll_work after drvdata is freed.
-
-[ ... ]
-
-> @@ -389,6 +390,24 @@ static void hp_remove(struct hid_device *hdev)
->  		power_supply_unregister(ps);
->  }
-> =20
-> +static int hp_suspend(struct hid_device *hdev, pm_message_t message)
-> +{
-> +	struct hp_headset_device *drvdata =3D hid_get_drvdata(hdev);
-> +
-> +	cancel_delayed_work_sync(&drvdata->poll_work);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can hp_suspend() or hp_resume() dereference a NULL drvdata or an
-uninitialized poll_work if USB PM races with hp_probe()?
-
-__hid_device_probe() sets hdev->driver before calling hp_probe(), and
-HID PM callbacks do not hold hdev->driver_input_lock or
-device_lock(&hdev->dev):
-
-CPU0                              CPU1
-__hid_device_probe()              usb_runtime_suspend()
-  hdev->driver =3D hdrv               ...
-  hp_probe()                        hid_driver_suspend()
-                                      hp_suspend()
-                                        drvdata =3D hid_get_drvdata()
-                                        cancel_delayed_work_sync(
-                                          &drvdata->poll_work)
-                                          <-- NULL dereference
-    hid_set_drvdata(hdev, drvdata)
-    INIT_DELAYED_WORK(&drvdata->poll_work, ...)
-
-Before hid_set_drvdata() runs, drvdata is NULL and causes a NULL pointer
-dereference.  Between hid_set_drvdata() and INIT_DELAYED_WORK(),
-hp_suspend() or hp_resume() operates on a zeroed, uninitialized
-delayed_work, corrupting workqueue or timer state.
-
-> +
-> +static int hp_resume(struct hid_device *hdev)
-> +{
-> +	struct hp_headset_device *drvdata =3D hid_get_drvdata(hdev);
-> +
-> +	schedule_delayed_work(&drvdata->poll_work, 0);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can hp_resume() leave poll_work queued on a freed drvdata if hp_probe()
-fails?
-
-When probing an autosuspended USB interface, hp_probe() -> hid_hw_open()
--> usbhid_open() calls usb_autopm_get_interface(), which synchronously
-invokes hid_resume() -> hp_resume() and schedules drvdata->poll_work.
-
-If usbhid_open() then fails (for instance, hid_start_in() returns
--ENOSPC), hp_probe()'s error path only cancels battery_work and never
-cancels poll_work.  __hid_device_probe() then frees drvdata via
-devres_release_group(), causing a use-after-free when poll_work runs.
-
-[Severity: Medium]
-Does scheduling poll_work here cause initial poll responses to be dropped
-when hp_probe() runs on an autosuspended interface?
-
-Inside hp_probe() -> hid_hw_open() -> usbhid_open(),
-usb_autopm_get_interface() synchronously calls hp_resume() before
-usbhid_open() sets HID_RESUME_RUNNING and sleeps for 50 ms.
-
-hp_headset_poll_work() runs during that window, sends the initial poll
-commands, and re-arms poll_work for HYPERX_POLL_INTERVAL_MS (2 minutes).
-
-Responses arriving while HID_RESUME_RUNNING is set are silently dropped by
-hid_irq_in(), and the later schedule_delayed_work() in hp_probe() becomes
-a no-op, delaying headset status and battery registration by 2 minutes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213075115.5532=
-07-1-sofia@schn.dev?part=3D3
+base-commit: 8d10f234c04e86a30d75ce3d965a6c339cb88dd4

@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197451;
-	b=u7yX2ijln9n4IpLfNtfmGqEt3u2NuDbszFKR/AW7/fLFLVnA/lSSQcFzBzembrXr9tSL
-	 7D37+tyEOY/jm8RtawPf/Cxai1m5BtCOGUXvoEUbb4ovDX2cZrza7K2GsszQhw7KqjqX8
-	 4h1T3ndOwEGT0nPxD7OcIiiJngbaeH49AQGfEgtf6BZ50sMSQ3uNqXcG8GrlQd71r4LgE
-	 FPeBoOpBxfYnmuSzGXxpXWLAPKTaJKCocvGKtSSjbqOEQp8d249PjU+iH88XZnRQe3TvY
-	 Em6Tvgad8pA8KnyQAoQRUV5n4aICEGOuP5S7+tN1C4NFoS/Fd5BlF7LbNgrHwd5N1PQ==
+	t=1797197813;
+	b=yn191iQUvFEX2wwKs9796W2I7BViyoIVUFMcWXr22TbLPmZ/OI/1JsgSKZUJ/tN63DWX
+	 baFLpFc4VLFjrPSMSWuUx5I5/A5sON5SJnPkXSZh5cHqZoUgCpQZKaGIydQrFVwSpTep9
+	 xEwHkUFM9w9C61sbctNE5zm16auraB6ictTkutvJwbyAj3sEr4Bp/VUiRT6xcgM8BM0NU
+	 t4xTn2bjYA6u0SB2G5IfKaYA8A9/DLNOLWm7DudhUSjxFFyCxi/0tRscSof8V2kQlJF3V
+	 dsiV5EpPZooQahoRhn4ilhXqVXBUp2PYc7myx2nE1BvFyy9eYO0BOEIAVqVzTE+AbYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197451;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3kqw8VCZUhSxvCkDuKK85aoyKI4gMAONz4L+YTLhmVE=;
-	b=iEH0zT/fAJ0I+FunEko7IT+GqzgB1GKPPzm4wNrZ0BbTJkSCrVhVGutHcuYoXPbeiKY+
-	 JWJwZow6h8WsB+tyg/SZwh4qbn24pbUfLDe/seLn5TO8zZ8dkZi15CCHDGUtjBzHf4b4W
-	 0dmQ1ccbUpJX9/OOjrKaFd4Yk1jtnIsF8+iHyqkBZbmrANmxZ6ZIUUQ8ZFe+BFcKHMNWT
-	 e7IriR6AvintH0kmdCEuWhNP9yaKSq+MqIc7/5pLSgr/QBwbnDkBnvMZd8dstA3/gbo6D
-	 PfyoAcL5WIAcZpG0QRPfsllJwjoASMdzrk4qjwgfGrhnOOC35HheYMv9AqgyX+CEhwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197813;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fXtYRoksGHR8h4thE3lOoUS5ycGPWN94GP+Ivtvtb4A=;
+	b=42IJrvfJinJadODaQlw5hpE3DIMUBdK4s1gAJoYvlr1b7vLfyzJ5uoyRpjvFBAHVYllN
+	 dOt732qy9T+3jRSvedj8pRSM8/qYxeORcuf76hIneb0o+ABFsPuGDuUYVVxg50snWoGRM
+	 5hL6JtRMdoh/uSNMAjLZANa0pVn/6R9nYD9omcOLWj0UWTI4w772mJKmgryJcxiRjFHqw
+	 rXtr8WrvDxFJjhFF2ML/+eraDl2GGeZeqGuN9RBRwEuHdQ9pxQd+GFDf0nKaRDM6TiHo+
+	 ZjQQjwlrNtd/uirKxDhHepm+wOn21dNE7AfayB6892NIVbiHQdzkhez4FjBSMqcxaZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g7sKs87p;
-	arc=none smtp.remote-ip=91.218.175.191
-Received: from mta0.migadu.com (out-191.mta0.migadu.com [91.218.175.191])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czMALKlO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01418606A336
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:30:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01418606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3E0606A31D
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g7sKs87p
-X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Yk6Rlf6dKkXDOlQrGamaNQHiLjRIBOjRwSUemPq/mj8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797197448; v=1; x=1797802248;
- b=g7sKs87pGHFp4xFkwiel5INK1P5/5jIb/SklUpI1+CasM21VTdvomJj1U24SmLRW/gd5x1s9
- b16UqRQKUc2Eay2OuHykQh5SFyPbjLHEmIt3yolDoxXX1Pslj8bz3bLZ+ZGAykufRPw/dK6dXiZ
- cYGad0JYD4NpTGqcfILaGbGw=
-X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 482be601adf537ca;
-	Sun, 13 Dec 2026 21:30:48 +0000
-X-Mizu-Trace-ID: 482be601adf537ca
-X-Migadu-Flow: FLOW_OUT
-From: Denis Benato <denis.benato@linux.dev>
-To: linux-kernel@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	"Benjamin Tissoires" <bentiss@kernel.org>,
-	"Jiri Kosina" <jikos@kernel.org>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
-	"Denis Benato" <benato.denis96@gmail.com>,
-	"Jonathan LoBue" <jlobue10@gmail.com>,
-	"Khamunetri Clark" <khamunetriclark@gmail.com>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
-	"Nathan Chancellor" <nathan@kernel.org>,
-	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
-	"Ivan Levchenko" <me@livan.pro>,
-	"Corentin Chary" <corentin.chary@gmail.com>,
-	"Hans de Goede" <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v18 20/20] MAINTAINERS: add maintainer for the ASUS HID driver
-Date: Sun, 13 Dec 2026 21:29:22 +0000
-Message-ID: <20261213212922.68817-21-denis.benato@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261213212922.68817-1-denis.benato@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=czMALKlO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683221F00936;
+	Sun, 13 Dec 2026 21:36:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797197813;
+	bh=fXtYRoksGHR8h4thE3lOoUS5ycGPWN94GP+Ivtvtb4A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=czMALKlOgqimnPrHyCG9fQkwu8UZ2gT59UD6/tN48E/4pgolEZyeOBp5ni1UeAeFG
+	 HXCJiv5bTqofjPXJjKsoiUEcJZ+wLQRucvV6V+tEniKxfCuEMULUGK/mkcytYy0viI
+	 9bQkG5SC2/VBF4TRJTYdtofuJBqcANfFHztCJ+CGYULkPlsCh9y/CjkJA5vRVtAAKt
+	 m5rWRh6nCdHZ3EpWzWpK90w8h+JPCCBuie2KdwDxyIsPkhgwC68TycaJl/rqAaen18
+	 QqoX8mWG7sB0MReoIoSWKLzOpZ5AOlwzZ8r3yYqIJotUwFORmv0hSI9wqgkQ1nMK2x
+	 Wsg1ceyTgbzOg==
+Message-ID: <sashiko-outbox-267293@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v18 03/20] HID: asus: move functions above
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Denis Benato" <denis.benato@linux.dev>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261213212922.68817-4-denis.benato@linux.dev>
 References: <20261213212922.68817-1-denis.benato@linux.dev>
+ <20261213212922.68817-4-denis.benato@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,37 +60,85 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 21:36:53 +0000
 
-I already maintain the ASUS drivers in platform/x86, know these
-devices well, have contributed in reviewing and bugfixing and have a
-lot more work pending so I volunteer on helping making this driver
-better: give hid-asus.c and its sysfs ABI file a dedicated entry
-and list me as its maintainer.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: asus: code-move commit silently changes
+  asus_kbd_get_report() return
+--
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+commit 2f9f160c364a6dcf69174246b44cdb57c641e67e
+Author: Denis Benato <denis.benato@linux.dev>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index a6474e59d1e5..6b42d7738684 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4311,6 +4311,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	drivers/hwmon/asus-ec-sensors.c
- 
-+ASUS HID DRIVER
-+M:	Denis Benato <denis.benato@linux.dev>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-hid-asus
-+F:	drivers/hid/hid-asus.c
-+
- ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
- M:	Corentin Chary <corentin.chary@gmail.com>
- M:	Luke D. Jones <luke@ljones.dev>
--- 
-2.47.3
+HID: asus: move functions above
 
+This commit moves asus_find_report(), asus_report_len(),
+asus_kbd_set_report(), and asus_kbd_get_report() earlier in
+drivers/hid/hid-asus.c to avoid forward declarations.
+
+> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+> index 3d425d619cb66..edbc0080b5195 100644
+> --- a/drivers/hid/hid-asus.c
+> +++ b/drivers/hid/hid-asus.c
+> @@ -182,6 +182,124 @@ struct asus_drvdata {
+
+[ ... ]
+
+> +/**
+> + * asus_kbd_get_report() - Read a report sized from the descriptor
+> + * @hdev: HID device
+> + * @report_id: report ID to read
+> + * @buf: buffer to store the report in
+> + * @buf_size: size of @buf
+> + *
+> + * The transfer is performed at the exact report size the device declares
+> + * for @report_id. The device may answer with a short read, and only the
+> + * bytes that fit in @buf are copied into it.
+> + *
+> + * Return: count of data transferred, negative if error.
+> + */
+> +static int asus_kbd_get_report(struct hid_device *hdev, u8 report_id,
+> +			       u8 *buf, size_t buf_size)
+> +{
+> +	size_t hw_len =3D asus_report_len(hdev, report_id);
+> +	int ret;
+> +
+> +	if (!hw_len)
+> +		return -EINVAL;
+> +
+> +	u8 *dmabuf __free(kfree) =3D kzalloc(hw_len, GFP_KERNEL);
+> +	if (!dmabuf)
+> +		return -ENOMEM;
+> +
+> +	ret =3D hid_hw_raw_request(hdev, report_id, dmabuf, hw_len,
+> +				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	/* The device may return less than requested (short read). */
+> +	memcpy(buf, dmabuf, min(buf_size, hw_len));
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Was the return-value change in asus_kbd_get_report() intentional in this
+code-move patch?
+
+The commit message describes only moving static functions above their
+callers, yet the moved copy changes asus_kbd_get_report() and its
+kernel-doc from returning 0 on success to returning ret, the byte count
+from hid_hw_raw_request().
+
+Because asus_kbd_get_functions() returns that value directly, its success
+return value also changes from 0 to a positive byte count.  When buf_size
+is smaller than hw_len, asus_kbd_get_report() copies only buf_size bytes
+into buf while returning the raw transfer count, which can exceed buf_size.
+
+Keeping the original return 0 here and splitting the return-value change
+into a separate commit would keep this move purely mechanical.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213212922.6881=
+7-1-denis.benato@linux.dev?part=3D3

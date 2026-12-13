@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797197383;
-	b=trET8b7qNAGBC5PsbkrLkVNMlaXaxEXK/hlfmMVBtFn1FR3yVTKxauv2O2mHv1eCbC5n
-	 BKxQ71+5CNZVrTSd+wemWMgiN3QvofW5BaUpRG24RyeB2CoHMJMTQF41rkZnnGCGiSvVI
-	 Amp3IZuFIR+wbk1/eIVErjpseSqKNX7KYow5TULV143NyafdzmbgaIsdaRwGB6AJJl9Vb
-	 qCwK3FIK2m1u5aXCGOdeVVJgkdryDJX9sRGiTVe8reCK9/vnHCvLa5TUUOCS4GhZMsLmp
-	 Qw1robQRuDFJchzmnS2pmG/db9VrbnfcChcVg38ubDazXYrH+aA5MXdwXBPCvf0rgOw==
+	t=1797197387;
+	b=Z8LORovNCjfGw/mpUiZfSne7thjtNMpj3m6QD62P14k6Am6KZhvIugbG+GV8hp25lg6j
+	 xFUYr9Wmrx6CrqsouCt4ivd49bXUWJRl90PnNLE8v+5MnhbnIRXqp1B2r+0xypsm6r0W7
+	 tUV62Pt7eHRu2XOe8CYx+EPt/xA7HeFO7EdtSqpT/iunrDNUQy3zvhpJe7wiYx3kRJfsC
+	 C5fYSO+O7TyE3TmZxLDWZB8g7w3f9mv0H70Zj32OVVzENKK6dMJ/0GbAu7AyUgRBAAmZ9
+	 idjY4QH79jQM3kloPurGfKZD1CvtArBCwN0eM/g6NtUOi02Y50z/OfR5Db42Xpeovzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797197383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797197387;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=P66yKaSGHNaH7nh9Ek0wh2/UsZywfhHE8Y7x6Epxyss=;
-	b=ElYB2sM0XPQYXXQYpl1BVUC9ldEflyVK+dhb18Ypg5MgZxVzay1PVPM19ZYlqrpjmdCt
-	 6CIHRYUtnpOgBdCY4I4sdmXEDfMKvOkB63JJdylPX5B7HNquJR8lz3Cf16Y+NVD1sw6lz
-	 98wcHgbE2P+TofRkgvTpuwdSemrsMl0OvTM3UNfq74HrI6tsMMXMt1Yp3fFE00dEBLgaN
-	 7P5yCa2eqSqj58UeHdq2S3W33E3zwoJdjkuYKxsPir7STgxXzLL+xR3xjnl0zS4IJSaTS
-	 sQM2BwiSMDUz5HLy0xS6/DoLutz4UN4KVOK526tF8d4uRzqCWqckLyva04q0LWmReWQ==
+	bh=w1u4zQKX31irhPFnR9kXM0fin6IZTNftvMk+zZaWdiA=;
+	b=vQxSISowflMQR+6BN4rqnzqYg6EpcKmPzy/koGB1ezmwJ4SxLL1/kDIyQ+kokCzjEo1T
+	 gdlDvEu8lBGX5oE9plfN9nNHN7EyROiIJ1TM3GUQB4GO1JHYyxORxgbPs/4K9VdFtpgjG
+	 MXxqeG+3cfV0+ZSUjjPjnC8TqMCO1IYaq6fxpEmNzbOR97kK77dftK5Nsn0R80q7LgetF
+	 puSMOgIoLCvldsALKUq6/hav5tRe5sUl+EHnyG7jB7XHahA6Jji8QC/EaI1ZBDvGNx1ag
+	 y+SVk97ocwz+w6tAHhrjdoN3OnRHu/LI/CMOqNuXwqljAMyFzB6iwd8Mo7KrAk7JKWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aFm7fj5u;
-	arc=none smtp.remote-ip=95.215.58.17
-Received: from mta1.migadu.com (out-17.mta1.migadu.com [95.215.58.17])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kr9bujjP;
+	arc=none smtp.remote-ip=95.215.58.23
+Received: from mta1.migadu.com (out-23.mta1.migadu.com [95.215.58.23])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353BA606A68C
-	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:29:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 353BA606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D459B606A33C
+	for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 21:29:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D459B606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aFm7fj5u
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kr9bujjP
 X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=V+s3/hItiB2mwFLgzridG4s4QWBAJzB+/IoqiBpaZvw=;
+DKIM-Signature: a=rsa-sha256; bh=3G296T+E+MncBeFCXnMHuZEgCZuEqETNDy6cOQaczic=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797197379; v=1; x=1797802179;
- b=aFm7fj5ubAgJP3gUaZIWt4TKFJMy6kFclOjBYnqQkqLaznMnTkjfA99R1vAvfGL7ktgzdXds
- O5ZUDgriS/RGqwmq4MwooC1Jw2W0quPEVkHVoxiNLcY0OSWK4t1oFKuK4TAMirbkcMN/qKqUZsH
- oeiF527b+wfmicF5Bc+JpZVs=
+ t=1797197384; v=1; x=1797802184;
+ b=Kr9bujjPF4KVa5b1d0EYoxlNXBVwDTTB9K9JTi0aAXYt8PWuyezgFw98tl7as0F6/L+uVugs
+ YydS2eVBA37pUkLqARFTGkDRVSvh0Fe2yjOAPTciGP8iCj/s7+atjeQrKZTrW7jylWvfdJxPuYm
+ l7Qm8o31UeGVdSO2X9TThNys=
 X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 552ca47c0484a361;
-	Sun, 13 Dec 2026 21:29:39 +0000
-X-Mizu-Trace-ID: 552ca47c0484a361
+Received: by smtp.migadu.com with ESMTPS id 7e6a67442f1389e6;
+	Sun, 13 Dec 2026 21:29:44 +0000
+X-Mizu-Trace-ID: 7e6a67442f1389e6
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v18 04/20] HID: asus: add support for ROG Ally handhelds
-Date: Sun, 13 Dec 2026 21:29:06 +0000
-Message-ID: <20261213212922.68817-5-denis.benato@linux.dev>
+Subject: [PATCH v18 05/20] HID: asus: add gamepad configuration
+Date: Sun, 13 Dec 2026 21:29:07 +0000
+Message-ID: <20261213212922.68817-6-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261213212922.68817-1-denis.benato@linux.dev>
 References: <20261213212922.68817-1-denis.benato@linux.dev>
@@ -85,538 +85,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Implement the core functionality for ASUS handhelds:
-- extend functionality of hid-asus if driver is enabled
-- initialise the device to a "ready" state
-- implement Ally X input mapping
-- emit a single proper event for AC button long press
+Add the base configuration structures for the gamepad configuration,
+detect capabilities and initialize the device in a known state.
 
-Each interface keeps its own state and reports on its own evdev.
+The configuration interface exposes xbox_controller. Reading it
+reports whether the handheld is presenting an Xbox gamepad, and
+writing it switches that mode.
 
-In order to properly implement the ROG ally core code new
-synchronization must be added to avoid interleaving commands:
-do so while also modernizing older code such as
-asus_start_multitouch().
+hid_asus_ally_reset_resume() now waits for the gamepad MCU to report
+ready and returns that error. A reset resume can fail with -ENODEV
+where it previously always succeeded.
 
-Signed-off-by: Khamunetri Clark <khamunetriclark@gmail.com>
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
-Signed-off-by: Matthew Schwartz <matthew.schwartz@linux.dev>
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Jonathan LoBue <jlobue10@gmail.com>
 ---
- drivers/hid/hid-asus.c | 1068 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 1024 insertions(+), 44 deletions(-)
+ drivers/hid/hid-asus.c | 391 +++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 380 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index edbc0080b519..0625cc7bc898 100644
+index 0625cc7bc898..06b660c38576 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -22,17 +22,26 @@
- 
- #include <linux/acpi.h>
- #include <linux/cleanup.h>
-+#include <linux/compiler_attributes.h>
- #include <linux/container_of.h>
- #include <linux/dmi.h>
-+#include <linux/err.h>
+@@ -28,6 +28,7 @@
+ #include <linux/err.h>
  #include <linux/hid.h>
-+#include <linux/jiffies.h>
-+#include <linux/list.h>
+ #include <linux/jiffies.h>
++#include <linux/kstrtox.h>
+ #include <linux/list.h>
  #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/platform_data/x86/asus-wmi.h>
- #include <linux/input/mt.h>
- #include <linux/usb.h> /* For to_usb_interface for T100 touchpad intf check */
- #include <linux/power_supply.h>
+ #include <linux/mutex.h>
+@@ -38,6 +39,7 @@
  #include <linux/platform_profile.h>
-+#include <linux/rcupdate.h>
-+#include <linux/stddef.h>
+ #include <linux/rcupdate.h>
+ #include <linux/stddef.h>
++#include <linux/sysfs.h>
  #include <linux/leds.h>
-+#include <linux/lockdep.h>
+ #include <linux/lockdep.h>
  #include <linux/types.h>
-+#include <linux/unaligned.h>
+@@ -80,6 +82,11 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
  
- #include "hid-ids.h"
+ #define HID_ALLY_READY_MAX_TRIES 6
  
-@@ -40,6 +49,9 @@ MODULE_AUTHOR("Yusuke Fujimaki <usk.fujimaki@gmail.com>");
- MODULE_AUTHOR("Brendan McGrath <redmcg@redmandi.dyndns.org>");
- MODULE_AUTHOR("Victor Vlasenko <victor.vlasenko@sysgears.com>");
- MODULE_AUTHOR("Frederik Wenigwieser <frederik.wenigwieser@gmail.com>");
-+MODULE_AUTHOR("Denis Benato <denis.benato@linux.dev>");
-+MODULE_AUTHOR("Luke Jones <luke@ljones.dev>");
-+MODULE_AUTHOR("Khamunetri Clark <khamunetriclark@gmail.com>");
- MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- 
- #define T100_TPAD_INTF 2
-@@ -57,6 +69,30 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- #define ROG_ALLY_X_MIN_MCU 313
- #define ROG_ALLY_MIN_MCU 319
- 
-+#define HID_ALLY_INTF_KEYBOARD_IN 0x81
-+#define HID_ALLY_INTF_CFG_IN 0x83
-+#define HID_ALLY_X_INTF_IN 0x87
++#define ASUS_ALLY_XBOX_CONTROLLER_ENABLE 0x01
++#define ASUS_ALLY_XBOX_CONTROLLER_DISABLE 0x00
 +
-+#define HID_ALLY_GET_REPORT_ID 0x0D
-+#define HID_ALLY_FEATURE_CODE_PAGE 0xD1
++#define ASUS_ALLY_CAPABILITY_SUPPORTED 0x01
 +
-+#define HID_ALLY_X_INPUT_REPORT 0x0B
-+
-+#define HID_ALLY_READY_MAX_TRIES 6
-+
-+#define HID_INPUT_KEY_DELETE 0x4c
-+#define HID_INPUT_KEY_F20 0x6f
-+#define HID_INPUT_LCTRL_MODIFIER 0x01
-+#define HID_INPUT_LALT_MODIFIER 0x04
-+#define HID_INPUT_LCTRL_LALT (HID_INPUT_LCTRL_MODIFIER | HID_INPUT_LALT_MODIFIER)
-+
-+#define HID_INPUT_REPORT_ID_OFFSET 0
-+#define HID_INPUT_MODIFIER_OFFSET 1
-+#define HID_INPUT_RESERVED_OFFSET 2
-+#define HID_INPUT_KEY_OFFSET 3
-+
-+#define ASUS_HID_INPUT_KBD_REPORT_ID 0x01
-+
- /* Spurious HID codes sent by QUIRK_ROG_NKEY_KEYBOARD devices */
- #define ASUS_SPURIOUS_CODE_0XEA 0xea
- #define ASUS_SPURIOUS_CODE_0XEC 0xec
-@@ -163,13 +199,40 @@ struct asus_touchpad_info {
- 	int report_size;
- };
- 
-+struct ally_intf {
-+	struct hid_device *hdev;
-+	/* HID-core evdev of this interface. Reports for it land here. */
-+	struct input_dev *input;
-+	/* Private gamepad node for report 0x0B. NULL on the other interfaces. */
-+	struct input_dev *gamepad;
-+	u8 cad_state;
-+	unsigned long cad_last_event_time;
-+	struct delayed_work resume_work;
-+	/* Deferred free through ally_free(): keeps the memory valid for RCU
-+	 * readers that loaded drvdata->ally before the teardown unpublished
-+	 * it (see hid_asus_ally_terminate()).
-+	 */
-+	struct rcu_head rcu;
-+};
-+
- struct asus_drvdata {
- 	unsigned long quirks;
- 	struct hid_device *hdev;
+ #define HID_INPUT_KEY_DELETE 0x4c
+ #define HID_INPUT_KEY_F20 0x6f
+ #define HID_INPUT_LCTRL_MODIFIER 0x01
+@@ -208,6 +215,13 @@ struct ally_intf {
+ 	u8 cad_state;
+ 	unsigned long cad_last_event_time;
+ 	struct delayed_work resume_work;
 +	/*
-+	 * Serializes command exchanges on the vendor feature reports.
-+	 * A write (e.g. a deferred keyboard backlight update from the
-+	 * worker) must not interleave between the SET_REPORT and
-+	 * GET_REPORT of a request/response pair, or the GET reads the
-+	 * response of the wrong report. Leaf lock, sleepable only: never
-+	 * taken from the atomic raw_event/event entry points, which only
-+	 * enqueue work.
++	 * Sysfs groups hang off this interface's hdev. Numbers live in
++	 * ally_prefs so a re-probe can restore them; ownership of the
++	 * attributes is per device.
 +	 */
-+	struct mutex cmd_lock;
- 	struct input_dev *input;
++	bool sysfs_live;
++	bool cal_sysfs_live;
+ 	/* Deferred free through ally_free(): keeps the memory valid for RCU
+ 	 * readers that loaded drvdata->ally before the teardown unpublished
+ 	 * it (see hid_asus_ally_terminate()).
+@@ -232,7 +246,7 @@ struct asus_drvdata {
  	struct input_dev *tp_kbd_input;
  	struct asus_worker *worker;
  	unsigned int kbd_backlight_brightness;
-+	struct ally_intf *ally;
+-	struct ally_intf *ally;
++	struct ally_intf __rcu *ally;
  	const struct asus_touchpad_info *tp;
  	struct power_supply *battery;
  	struct power_supply_desc battery_desc;
-@@ -182,6 +245,11 @@ struct asus_drvdata {
- 	struct asus_xgm_led *xgm_led;
- };
- 
-+static struct mutex *asus_cmd_lock(struct hid_device *hdev)
-+{
-+	return &((struct asus_drvdata *)hid_get_drvdata(hdev))->cmd_lock;
-+}
-+
- /**
-  * asus_find_report() - Find a report of the given type by its ID
-  * @hdev: HID device
-@@ -220,10 +288,23 @@ static size_t asus_report_len(struct hid_device *hdev, u8 report_id)
- 	return report ? hid_report_len(report) : 0;
+@@ -876,6 +890,307 @@ static int ally_get_endpoint_address(struct hid_device *hdev)
+ 	return ep->desc.bEndpointAddress;
  }
  
--static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
-+/**
-+ * asus_kbd_set_report_locked() - Send a feature report without PM handling
-+ * @hdev: HID device
-+ * @buf: buffer containing the report data, report ID first
-+ * @buf_size: size of @buf
-+ *
-+ * Locked variant of asus_kbd_set_report() for command exchanges: the
-+ * caller must hold asus_cmd_lock(hdev) across the whole exchange so no
-+ * other report write can interleave with the paired GET_REPORT.
-+ *
-+ * Return: count of data transferred, negative errno on failure.
-+ */
-+static int asus_kbd_set_report_locked(struct hid_device *hdev, const u8 *buf, size_t buf_size)
- {
- 	size_t hw_len;
--	int ret;
-+
-+	lockdep_assert_held(asus_cmd_lock(hdev));
- 
- 	if (!buf || !buf_size)
- 		return -EINVAL;
-@@ -247,24 +328,34 @@ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t bu
- 
- 	memcpy(dmabuf, buf, buf_size);
- 
--	/* The device may be runtime suspended, e.g. for a deferred backlight change */
--	ret = hid_hw_power(hdev, PM_HINT_FULLON);
--	if (ret < 0)
--		return ret;
--
- 	/*
- 	 * The report ID should be set from the incoming buffer due to LED and
- 	 * key interfaces having different pages. Short payloads are zero-padded
- 	 * to the exact report size the hardware expects for this report ID.
- 	 */
--	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, hw_len, HID_FEATURE_REPORT,
-+	return hid_hw_raw_request(hdev, buf[0], dmabuf, hw_len, HID_FEATURE_REPORT,
- 				 HID_REQ_SET_REPORT);
-+}
-+
-+static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
-+{
-+	int ret;
-+
-+	/* The device may be runtime suspended, e.g. for a deferred backlight change */
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-+	if (ret < 0)
-+		return ret;
-+
-+	scoped_guard(mutex, asus_cmd_lock(hdev))
-+		ret = asus_kbd_set_report_locked(hdev, buf, buf_size);
-+
- 	hid_hw_power(hdev, PM_HINT_NORMAL);
-+
- 	return ret;
- }
- 
- /**
-- * asus_kbd_get_report() - Read a report sized from the descriptor
-+ * asus_kbd_get_report_locked() - Read a report sized from the descriptor
-  * @hdev: HID device
-  * @report_id: report ID to read
-  * @buf: buffer to store the report in
-@@ -274,14 +365,20 @@ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t bu
-  * for @report_id. The device may answer with a short read, and only the
-  * bytes that fit in @buf are copied into it.
-  *
-+ * Locked variant for command exchanges: the caller must hold
-+ * asus_cmd_lock(hdev) across the whole exchange so no other report write
-+ * can interleave between the SET_REPORT and this GET_REPORT.
-+ *
-  * Return: count of data transferred, negative if error.
-  */
--static int asus_kbd_get_report(struct hid_device *hdev, u8 report_id,
--			       u8 *buf, size_t buf_size)
-+static int asus_kbd_get_report_locked(struct hid_device *hdev, u8 report_id,
-+				       u8 *buf, size_t buf_size)
- {
- 	size_t hw_len = asus_report_len(hdev, report_id);
- 	int ret;
- 
-+	lockdep_assert_held(asus_cmd_lock(hdev));
-+
- 	if (!hw_len)
- 		return -EINVAL;
- 
-@@ -360,12 +457,777 @@ static const struct asus_touchpad_info medion_e1239t_tp = {
- 	.report_size = 32 /* 2 byte header + 5 * 5 + 5 byte footer */,
- };
- 
-+enum ally_command_codes {
-+	CMD_SET_GAMEPAD_MODE            = 0x01,
-+	CMD_SET_MAPPING                 = 0x02,
-+	CMD_SET_JOYSTICK_MAPPING        = 0x03,
-+	CMD_SET_JOYSTICK_DEADZONE       = 0x04,
-+	CMD_SET_TRIGGER_RANGE           = 0x05,
-+	CMD_SET_VIBRATION_INTENSITY     = 0x06,
-+	CMD_LED_CONTROL                 = 0x08,
-+	CMD_CHECK_READY                 = 0x0A,
-+	CMD_SET_XBOX_CONTROLLER         = 0x0B,
-+	CMD_CHECK_XBOX_SUPPORT          = 0x0C,
-+	CMD_USER_CAL_DATA               = 0x0D,
-+	CMD_CHECK_USER_CAL_SUPPORT      = 0x0E,
-+	CMD_SET_TURBO_PARAMS            = 0x0F,
-+	CMD_CHECK_TURBO_SUPPORT         = 0x10,
-+	CMD_CHECK_RESP_CURVE_SUPPORT    = 0x12,
-+	CMD_SET_RESP_CURVE              = 0x13,
-+	CMD_CHECK_DIR_TO_BTN_SUPPORT    = 0x14,
-+	CMD_SET_GYRO_PARAMS             = 0x15,
-+	CMD_CHECK_GYRO_TO_JOYSTICK      = 0x16,
-+	CMD_CHECK_ANTI_DEADZONE         = 0x17,
-+	CMD_SET_ANTI_DEADZONE           = 0x18,
-+};
-+
-+static const u8 ally_force_feedback_off[] = {
-+	0x0D, 0x0F, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x00, 0xEB
-+};
-+
 +/*
-+ * Each Ally interface owns its own ally_intf. A report is delivered on the
-+ * evdev of the interface that received it. Nothing here points at another
-+ * interface.
++ * Settings that must survive the controller powering off and coming back.
++ * No device or input pointers live here: every transfer uses the interface
++ * that is bound right now.
++ *
++ * One set for the machine is by design. The Ally controller is
++ * part of the PC, so two ROG Ally HID devices are not bound at
++ * once. The only way to see a second one is to emulate it with
++ * uhid, but that would get rejected by the driver meaning that
++ * this struct can be used on a per-machine basis.
 + */
-+static void ally_release_vendor_keys(struct input_dev *input)
-+{
-+	if (!input)
-+		return;
-+
-+	input_report_key(input, KEY_F16, 0);
-+	input_report_key(input, KEY_F17, 0);
-+	input_report_key(input, KEY_F18, 0);
-+	input_report_key(input, KEY_PROG1, 0);
-+	input_sync(input);
-+}
-+
-+static void ally_resume_work_fn(struct work_struct *work)
-+{
-+	struct ally_intf *intf = container_of(work, struct ally_intf,
-+					      resume_work.work);
-+
++static struct ally_prefs {
 +	/*
-+	 * Force release vendor buttons to prevent stuck keys on resume
-+	 * (workaround for Ally X USB re-probing during suspend/resume).
++	 * Guards every field below, including across the feature report.
++	 * Lock order: take the hid_hw_power() PM reference before this lock,
++	 * never while holding it - hid_hw_power(FULLON) can synchronously
++	 * runtime-resume the interface and the resume path
++	 * (hid_asus_ally_reset_resume()) takes this lock, which would
++	 * self-deadlock. Inside this lock only cmd_lock may be taken.
 +	 */
-+	ally_release_vendor_keys(intf->input);
-+}
++	struct mutex lock;
 +
-+static void ally_quiesce(struct ally_intf *intf)
-+{
-+	if (!intf)
-+		return;
++	bool initialized;
 +
-+	/*
-+	 * Disable so a concurrent asus_resume() cannot re-queue after the
-+	 * cancel. The disabled state is sticky: a late schedule_delayed_work()
-+	 * from a reader that loaded drvdata->ally before it was cleared is a
-+	 * no-op, and the accesses it makes on the intf stay valid thanks to
-+	 * the kfree_rcu() in ally_free(). drvdata->ally is cleared before
-+	 * this runs.
-+	 */
-+	disable_delayed_work_sync(&intf->resume_work);
-+}
++	bool is_ally_x;
++	bool xbox_controller_support;
++	bool user_cal_support;
++	bool turbo_support;
++	bool resp_curve_support;
++	bool dir_to_btn_support;
++	bool gyro_support;
++	bool anti_deadzone_support;
 +
-+static void ally_unregister_gamepad(struct ally_intf *intf)
-+{
-+	if (!intf || !intf->gamepad)
-+		return;
-+
-+	input_unregister_device(intf->gamepad);
-+	intf->gamepad = NULL;
-+}
-+
-+static void ally_free(struct ally_intf *intf)
-+{
-+	/*
-+	 * Readers (asus_raw_event(), asus_resume()) may have loaded
-+	 * drvdata->ally with rcu_dereference() while it was still published
-+	 * and still be inside their RCU read-side critical sections: defer
-+	 * the free to a grace period so they cannot observe freed memory.
-+	 * The work has been canceled and disabled by ally_quiesce() already,
-+	 * so nothing can touch intf after the grace period ends. NULL is a
-+	 * no-op.
-+	 */
-+	kfree_rcu(intf, rcu);
-+}
++	bool xbox_controller_enabled;
++	u8 gamepad_mode;
++} ally_prefs = {
++	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
++};
 +
 +/**
-+ * handle_ctrl_alt_del() - detect a left button long press
-+ * @intf: ally interface holding the sequence state
-+ * @data: raw report buffer, rewritten in place when the sequence matches
-+ * @size: length of @data in bytes
++ * ally_check_capability() - Check if a specific capability is supported
++ * @hdev: HID device to query
++ * @check_cmd: capability command code
 + *
-+ * The Ally left button emits a sequence of ctrl+alt+del events. Capture that
-+ * and emit only a single code for that single event by rewriting @data in
-+ * place. The return value tells the caller whether ally processing of this
-+ * report should stop.
-+ *
-+ * Return: true when this step was recognized and @data was rewritten, so the
-+ * caller stops and the generic parser consumes the rewritten report. false
-+ * when @data was left unchanged and ally processing should continue.
++ * Return: 1 if the capability is supported, 0 if not, negative on error.
 + */
-+static bool handle_ctrl_alt_del(struct ally_intf *intf, u8 *data, int size)
++static int ally_check_capability(struct hid_device *hdev,
++				  enum ally_command_codes check_cmd)
 +{
-+	bool time_is_past = time_after(jiffies,
-+				       intf->cad_last_event_time + msecs_to_jiffies(100));
++	const u8 payload[] = {};
++	size_t buf_len;
++	int ret;
 +
-+	if (size < 4 || data[HID_INPUT_REPORT_ID_OFFSET] != ASUS_HID_INPUT_KBD_REPORT_ID)
-+		return false;
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, check_cmd, payload,
++					       sizeof(payload), &buf_len);
 +
-+	if (intf->cad_state > 0 && time_is_past)
-+		intf->cad_state = 0;
-+
-+	intf->cad_last_event_time = jiffies;
-+	switch (intf->cad_state) {
-+	case 0:
-+		if (data[HID_INPUT_MODIFIER_OFFSET] == HID_INPUT_LCTRL_MODIFIER &&
-+		    data[HID_INPUT_RESERVED_OFFSET] == 0x00 &&
-+		    data[HID_INPUT_KEY_OFFSET] == 0x00) {
-+			intf->cad_state = 1;
-+			data[HID_INPUT_MODIFIER_OFFSET] = 0x00;
-+			return true;
-+		}
-+		break;
-+	case 1:
-+		if (data[HID_INPUT_MODIFIER_OFFSET] == HID_INPUT_LCTRL_LALT &&
-+		    data[HID_INPUT_RESERVED_OFFSET] == 0x00 &&
-+		    data[HID_INPUT_KEY_OFFSET] == 0x00) {
-+			intf->cad_state = 2;
-+			data[HID_INPUT_MODIFIER_OFFSET] = 0x00;
-+			return true;
-+		}
-+		break;
-+	case 2:
-+		if (data[HID_INPUT_MODIFIER_OFFSET] == HID_INPUT_LCTRL_LALT &&
-+		    data[HID_INPUT_RESERVED_OFFSET] == 0x00 &&
-+		    data[HID_INPUT_KEY_OFFSET] == HID_INPUT_KEY_DELETE) {
-+			intf->cad_state = 3;
-+			data[HID_INPUT_MODIFIER_OFFSET] = 0x00;
-+			data[HID_INPUT_KEY_OFFSET] = HID_INPUT_KEY_F20;
-+			return true;
-+		}
-+		break;
-+	case 3:
-+		if (data[HID_INPUT_MODIFIER_OFFSET] == HID_INPUT_LALT_MODIFIER &&
-+		    data[HID_INPUT_RESERVED_OFFSET] == 0x00 &&
-+		    data[HID_INPUT_KEY_OFFSET] == HID_INPUT_KEY_DELETE) {
-+			intf->cad_state = 4;
-+			data[HID_INPUT_MODIFIER_OFFSET] = 0x00;
-+			data[HID_INPUT_KEY_OFFSET] = 0x00;
-+			return true;
-+		}
-+		break;
-+	case 4:
-+		if (data[HID_INPUT_MODIFIER_OFFSET] == 0x00 &&
-+		    data[HID_INPUT_RESERVED_OFFSET] == 0x00 &&
-+		    data[HID_INPUT_KEY_OFFSET] == HID_INPUT_KEY_DELETE) {
-+			intf->cad_state = 5;
-+			data[HID_INPUT_KEY_OFFSET] = 0x00;
-+			return true;
-+		}
-+		break;
-+	}
-+	intf->cad_state = 0;
-+	return false;
-+}
-+
-+/**
-+ * ally_vendor_keys() - Report a vendor button on this interface's evdev
-+ * @input: HID-core input device of the interface that received the report
-+ * @data: raw report buffer
-+ * @size: length of @data in bytes
-+ *
-+ * Handles report 0x5A. A vendor key is reported down while @data[1] matches
-+ * its code. @data[1] == 0 releases every known vendor key (and must reach
-+ * hid-core). Any other code is ignored here and left to hid-core and the
-+ * later filters. The same decode is used for every Ally interface.
-+ *
-+ * Return: true if @data[1] is one of the vendor codes, false otherwise.
-+ */
-+static bool ally_vendor_keys(struct input_dev *input, const u8 *data, int size)
-+{
-+	bool is_vendor;
-+
-+	if (size < 2 || data[0] != FEATURE_KBD_REPORT_ID)
-+		return false;
-+
-+	is_vendor = data[1] == 0x38 || data[1] == 0xA6 ||
-+		    data[1] == 0xA7 || data[1] == 0xA8 ||
-+		    data[1] == 0x93;
-+
-+	/* Neither a vendor press nor a release: leave it to the other handlers. */
-+	if (!is_vendor && data[1] != 0)
-+		return false;
-+
-+	if (input) {
-+		/*
-+		 * Either AC short press on a ROG Ally or AC short
-+		 * release on a ROG Ally X.
-+		 */
-+		input_report_key(input, KEY_PROG1,
-+				 data[1] == 0x38 || data[1] == 0x93);
-+
-+		/* CC short press & release */
-+		input_report_key(input, KEY_F16, data[1] == 0xA6);
-+
-+		/* AC long press */
-+		input_report_key(input, KEY_F17, data[1] == 0xA7);
-+
-+		/* AC long release */
-+		input_report_key(input, KEY_F18, data[1] == 0xA8);
-+
-+		input_sync(input);
++	if (!buf) {
++		hid_err(hdev, "Failed to allocate buffer for capability check.\n");
++		return -ENOMEM;
 +	}
 +
-+	/*
-+	 * Only the vendor codes are consumed. They are reported on this
-+	 * interface's evdev above, so hid-core never sees them pressed. Note
-+	 * that 0xA8 ("AC long release") is itself a usage the firmware sends,
-+	 * not the report that clears one. Everything else, including the 0x00
-+	 * report that clears a held usage, must still reach hid-core: it can
-+	 * only release the usages it saw pressed if it sees the report that
-+	 * clears them.
-+	 */
-+	return is_vendor;
++	if (buf_len < 5) {
++		hid_err(hdev, "Capability check response too short.\n");
++		return -EINVAL;
++	}
++
++	ret = ally_gamepad_send_receive_packet(hdev, buf, buf_len);
++	if (ret < 0) {
++		hid_err(hdev, "Failed to check capability 0x%02x: %d\n", check_cmd, ret);
++		return ret;
++	}
++
++	return buf[1] == HID_ALLY_FEATURE_CODE_PAGE && buf[2] == check_cmd &&
++	       buf[4] == ASUS_ALLY_CAPABILITY_SUPPORTED;
 +}
 +
- static const u8 asus_report_id_init[] = {
- 	FEATURE_KBD_REPORT_ID,
- 	FEATURE_KBD_LED_REPORT_ID1,
- 	FEATURE_KBD_LED_REPORT_ID2
- };
- 
-+static int ally_dev_set_report(struct hid_device *hdev, const u8 *buf, size_t len)
-+{
-+	return asus_kbd_set_report(hdev, buf, len);
-+}
-+
-+/**
-+ * ally_dev_get_report_locked() - Read the response of an ROG Ally command
-+ * @hdev: HID device
-+ * @out: buffer to store the response in
-+ * @len: length of @out
-+ *
-+ * Second half of an ROG Ally command exchange: the caller must hold
-+ * asus_cmd_lock(hdev) across the SET+GET pair.
-+ *
-+ * Return: count of data transferred, negative errno on failure.
-+ */
-+static int ally_dev_get_report_locked(struct hid_device *hdev, u8 *out, size_t len)
-+{
-+	lockdep_assert_held(asus_cmd_lock(hdev));
-+
-+	return hid_hw_raw_request(hdev, HID_ALLY_GET_REPORT_ID, out, len,
-+				  HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-+}
-+
-+/**
-+ * ally_gamepad_send_packet() - Send a raw packet to the gamepad device
-+ * @hdev: HID device
-+ * @buf: buffer containing the packet data
-+ * @len: length of data to send
-+ *
-+ * Return: count of data transferred, negative if error.
-+ */
-+static int ally_gamepad_send_packet(struct hid_device *hdev, const u8 *buf, size_t len)
-+{
-+	return ally_dev_set_report(hdev, buf, len);
-+}
-+
-+/**
-+ * ally_gamepad_send_receive_packet() - Send a packet and receive the response
-+ * @hdev: HID device
-+ * @buf: buffer containing the packet data to send and receive response in
-+ * @len: length of buffer
-+ *
-+ * Return: positive count of data transferred on success, negative errno on failure.
-+ */
-+static int ally_gamepad_send_receive_packet(struct hid_device *hdev,
-+					    u8 *buf, size_t len)
++static int ally_detect_capabilities(struct hid_device *hdev)
 +{
 +	int ret;
 +
@@ -624,834 +247,345 @@ index edbc0080b519..0625cc7bc898 100644
 +	if (ret < 0)
 +		return ret;
 +
-+	/*
-+	 * Hold cmd_lock across the whole SET+GET pair: a concurrent feature
-+	 * report write (e.g. a deferred backlight update) between the two
-+	 * requests would make the GET read the response of the wrong report.
-+	 */
-+	scoped_guard(mutex, asus_cmd_lock(hdev)) {
-+		ret = asus_kbd_set_report_locked(hdev, buf, len);
-+		if (ret >= 0) {
-+			memset(buf, 0, len);
-+			ret = ally_dev_get_report_locked(hdev, buf, len);
-+		}
++	scoped_guard(mutex, &ally_prefs.lock) {
++		ally_prefs.is_ally_x = (hdev->product == USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X);
++
++		do {
++			ret = ally_check_capability(hdev, CMD_CHECK_XBOX_SUPPORT);
++			if (ret < 0)
++				break;
++			ally_prefs.xbox_controller_support = ret;
++
++			ret = ally_check_capability(hdev, CMD_CHECK_USER_CAL_SUPPORT);
++			if (ret < 0)
++				break;
++			ally_prefs.user_cal_support = ret;
++
++			ret = ally_check_capability(hdev, CMD_CHECK_TURBO_SUPPORT);
++			if (ret < 0)
++				break;
++			ally_prefs.turbo_support = ret;
++
++			ret = ally_check_capability(hdev, CMD_CHECK_RESP_CURVE_SUPPORT);
++			if (ret < 0)
++				break;
++			ally_prefs.resp_curve_support = ret;
++
++			ret = ally_check_capability(hdev, CMD_CHECK_DIR_TO_BTN_SUPPORT);
++			if (ret < 0)
++				break;
++			ally_prefs.dir_to_btn_support = ret;
++
++			ret = ally_check_capability(hdev, CMD_CHECK_GYRO_TO_JOYSTICK);
++			if (ret < 0)
++				break;
++			ally_prefs.gyro_support = ret;
++
++			ret = ally_check_capability(hdev, CMD_CHECK_ANTI_DEADZONE);
++			if (ret < 0)
++				break;
++			ally_prefs.anti_deadzone_support = ret;
++		} while (0);
 +	}
 +
 +	hid_hw_power(hdev, PM_HINT_NORMAL);
++
++	/* The loop leaves the last capability answer (0/1) in ret: only a
++	 * negative value is an error.
++	 */
++	if (ret >= 0)
++		ret = 0;
 +
 +	return ret;
 +}
 +
 +/**
-+ * ally_alloc_cmd() - Construct a command buffer for the gamepad
-+ * @hdev: HID device the command is built for
-+ * @cmd: Command code to send
-+ * @payload: Optional payload data to include in the command
-+ * @payload_size: Size of the payload data
-+ * @size: Where to store the length of the allocated buffer
++ * ally_set_xbox_controller() - Enable or disable Xbox controller mode
++ * @hdev: HID device on which the command packet is sent
++ * @enabled: true to enable Xbox controller mode, false to disable it
 + *
-+ * The buffer is sized after the feature report the device declares for
-+ * the gamepad commands, and it is the caller responsibility to free the
-+ * buffer using kfree().
++ * Builds a %CMD_SET_XBOX_CONTROLLER packet and sends it to the device. On
++ * success, the new state is stored in ally_prefs.xbox_controller_enabled.
 + *
-+ * Return: the newly allocated buffer containing the command, or NULL on
-+ * allocation failure or if the payload would not fit in the report.
++ * Context: Caller must hold ally_prefs.lock.
++ *
++ * Return: 0 on success, -%EOPNOTSUPP if Xbox controller mode is not
++ * supported, -%ENOMEM if the command buffer allocation fails, or a negative
++ * errno from ally_gamepad_send_packet() if sending the packet fails.
 + */
-+static u8 *ally_alloc_cmd(struct hid_device *hdev, u8 cmd, const u8 *payload,
-+			  u8 payload_size, size_t *size)
++static int ally_set_xbox_controller(struct hid_device *hdev, bool enabled)
 +{
-+	size_t hw_len = asus_report_len(hdev, FEATURE_KBD_REPORT_ID);
-+	u8 *hidbuf;
-+
-+	/*
-+	 * The payload is written after the 4-byte command header:
-+	 * reject one that would spill past the end of the report.
-+	 */
-+	if (hw_len < 4 || payload_size > hw_len - 4)
-+		return NULL;
-+
-+	hidbuf = kzalloc(hw_len, GFP_KERNEL);
-+	if (!hidbuf)
-+		return NULL;
-+
-+	hidbuf[0] = FEATURE_KBD_REPORT_ID;
-+	hidbuf[1] = HID_ALLY_FEATURE_CODE_PAGE;
-+	hidbuf[2] = cmd;
-+	hidbuf[3] = payload_size;
-+
-+	if (payload_size > 0 && payload)
-+		memcpy(&hidbuf[4], payload, payload_size);
-+
-+	*size = hw_len;
-+
-+	return hidbuf;
-+}
-+
-+/**
-+ * ally_gamepad_check_ready() - Wait for the gamepad MCU to report ready
-+ * @hdev: HID device
-+ *
-+ * This should be called before any remapping attempts, and on driver
-+ * init/resume, after the asus handshake has been performed on the
-+ * configuration endpoint.
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int ally_gamepad_check_ready(struct hid_device *hdev)
-+{
-+	const u8 payload[] = { 0x00 };
++	const u8 payload[] = { enabled ?
++				ASUS_ALLY_XBOX_CONTROLLER_ENABLE :
++				ASUS_ALLY_XBOX_CONTROLLER_DISABLE };
 +	size_t buf_len;
 +	int ret;
 +
-+	for (int i = 0; i < HID_ALLY_READY_MAX_TRIES; i++) {
-+		u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_CHECK_READY,
-+						       payload, sizeof(payload),
-+						       &buf_len);
-+		if (!buf)
-+			return -ENOMEM;
++	if (!ally_prefs.xbox_controller_support)
++		return -EOPNOTSUPP;
 +
-+		ret = ally_gamepad_send_receive_packet(hdev, buf, buf_len);
-+		if (ret < 0)
-+			hid_dbg(hdev, "ROG Ally check %d/%d failed: %d\n", i,
-+				HID_ALLY_READY_MAX_TRIES, ret);
-+		else if (buf[2] == CMD_CHECK_READY)
-+			return 0;
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_XBOX_CONTROLLER,
++					       payload, sizeof(payload),
++					       &buf_len);
 +
-+		/* Back off on a bus error as well as on a not-ready answer. */
-+		usleep_range(1000, 2000);
++	if (!buf)
++		return -ENOMEM;
++
++	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
++	if (ret < 0) {
++		hid_err(hdev, "Failed to set Xbox controller mode: %d\n", ret);
++		return ret;
 +	}
 +
-+	hid_err(hdev, "ROG Ally never responded with a ready\n");
-+	return -ENODEV;
++	ally_prefs.xbox_controller_enabled = enabled;
++	return 0;
 +}
 +
-+static int ally_get_endpoint_address(struct hid_device *hdev)
++static ssize_t xbox_controller_show(struct device *dev,
++				    struct device_attribute *attr, char *buf)
 +{
-+	struct usb_host_endpoint *ep;
-+	struct usb_interface *intf;
++	guard(mutex)(&ally_prefs.lock);
 +
-+	if (!hid_is_usb(hdev))
-+		return -ENODEV;
++	if (!ally_prefs.xbox_controller_support)
++		return -EOPNOTSUPP;
 +
-+	intf = to_usb_interface(hdev->dev.parent);
-+	if (!intf || !intf->cur_altsetting)
-+		return -ENODEV;
-+
-+	if (intf->cur_altsetting->desc.bNumEndpoints == 0)
-+		return -ENODEV;
-+
-+	ep = intf->cur_altsetting->endpoint;
-+	if (!ep)
-+		return -ENODEV;
-+
-+	return ep->desc.bEndpointAddress;
++	return sysfs_emit(buf, "%d\n", ally_prefs.xbox_controller_enabled ? 1 : 0);
 +}
 +
-+struct ally_x_input_report {
-+	__le16 x, y;
-+	__le16 rx, ry;
-+	__le16 z, rz;
-+	u8 buttons[3];
-+} __packed;
++static ssize_t xbox_controller_store(struct device *dev,
++				     struct device_attribute *attr,
++				     const char *buf, size_t count)
++{
++	struct hid_device *hdev = to_hid_device(dev);
++	bool enabled;
++	int ret;
 +
-+/* The hatswitch outputs integers, we use them to index this X|Y pair */
-+static const int hat_values[][2] = {
-+	{ 0, 0 }, { 0, -1 }, { 1, -1 }, { 1, 0 },   { 1, 1 },
-+	{ 0, 1 }, { -1, 1 }, { -1, 0 }, { -1, -1 },
++	ret = kstrtobool(buf, &enabled);
++	if (ret)
++		return ret;
++
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
++	if (ret < 0)
++		return ret;
++
++	scoped_guard(mutex, &ally_prefs.lock) {
++		if (!ally_prefs.xbox_controller_support)
++			ret = -EOPNOTSUPP;
++		else
++			ret = ally_set_xbox_controller(hdev, enabled);
++	}
++
++	hid_hw_power(hdev, PM_HINT_NORMAL);
++
++	if (ret < 0)
++		return ret;
++
++	sysfs_notify(&dev->kobj, NULL, "xbox_controller");
++
++	return count;
++}
++
++static DEVICE_ATTR_RW(xbox_controller);
++
++static struct attribute *ally_config_attrs[] = {
++	&dev_attr_xbox_controller.attr,
++	NULL
 +};
 +
-+/**
-+ * ally_x_raw_event() - Parse and report an Ally X gamepad input report
-+ * @input: input device to report the events on
-+ * @data: raw report buffer
-+ * @size: length of @data in bytes
-+ *
-+ * Return: true if the event was handled, otherwise false.
-+ */
-+static bool ally_x_raw_event(struct input_dev *input, u8 *data, int size)
++static const struct attribute_group ally_attr_groups[] = {
++	{
++		.attrs = ally_config_attrs,
++	},
++};
++
++static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
 +{
-+	struct ally_x_input_report *in_report;
-+	u16 x, y, rx, ry, z, rz;
-+	u8 byte;
++	int ret, i;
 +
-+	if (!input)
-+		return false;
-+
-+	if (size < 1)
-+		return false;
-+
-+	if (data[0] != HID_ALLY_X_INPUT_REPORT)
-+		return false;
-+
-+	/*
-+	 * hid-core only guarantees size >= 1 and does not zero-pad short
-+	 * reports before ->raw_event, so a truncated transfer would leave the
-+	 * payload below pointing at stale DMA buffer contents.
-+	 *
-+	 * Return true to avoid avoiding the stale data being processed as
-+	 * valid input.
-+	 */
-+	if (size < 1 + sizeof(*in_report))
-+		return true;
-+
-+	in_report = (struct ally_x_input_report *)&data[1];
-+
-+	/* USB HID payloads are little-endian: convert them explicitly. */
-+	x = get_unaligned_le16(&in_report->x);
-+	y = get_unaligned_le16(&in_report->y);
-+	rx = get_unaligned_le16(&in_report->rx);
-+	ry = get_unaligned_le16(&in_report->ry);
-+	z = get_unaligned_le16(&in_report->z);
-+	rz = get_unaligned_le16(&in_report->rz);
-+
-+	input_report_abs(input, ABS_X, x - 32768);
-+	input_report_abs(input, ABS_Y, y - 32768);
-+	input_report_abs(input, ABS_RX, rx - 32768);
-+	input_report_abs(input, ABS_RY, ry - 32768);
-+	input_report_abs(input, ABS_Z, z);
-+	input_report_abs(input, ABS_RZ, rz);
-+
-+	byte = in_report->buttons[0];
-+	input_report_key(input, BTN_A, byte & BIT(0));
-+	input_report_key(input, BTN_B, byte & BIT(1));
-+	input_report_key(input, BTN_X, byte & BIT(2));
-+	input_report_key(input, BTN_Y, byte & BIT(3));
-+	input_report_key(input, BTN_TL, byte & BIT(4));
-+	input_report_key(input, BTN_TR, byte & BIT(5));
-+	input_report_key(input, BTN_SELECT, byte & BIT(6));
-+	input_report_key(input, BTN_START, byte & BIT(7));
-+
-+	byte = in_report->buttons[1];
-+	input_report_key(input, BTN_THUMBL, byte & BIT(0));
-+	input_report_key(input, BTN_THUMBR, byte & BIT(1));
-+	input_report_key(input, BTN_MODE, byte & BIT(2));
-+
-+	/*
-+	 * The hatswitch byte is device-controlled; treat anything the table
-+	 * does not cover as centred rather than indexing out of bounds.
-+	 */
-+	byte = in_report->buttons[2];
-+	if (byte >= ARRAY_SIZE(hat_values))
-+		byte = 0;
-+	input_report_abs(input, ABS_HAT0X, hat_values[byte][0]);
-+	input_report_abs(input, ABS_HAT0Y, hat_values[byte][1]);
-+
-+	input_sync(input);
-+
-+	return true;
-+}
-+
-+static int ally_x_input_open(struct input_dev *dev)
-+{
-+	struct ally_intf *intf = input_get_drvdata(dev);
-+
-+	return hid_hw_open(intf->hdev);
-+}
-+
-+static void ally_x_input_close(struct input_dev *dev)
-+{
-+	struct ally_intf *intf = input_get_drvdata(dev);
-+
-+	hid_hw_close(intf->hdev);
-+}
-+
-+static struct input_dev *ally_x_alloc_input_dev(struct hid_device *hdev,
-+						struct ally_intf *intf)
-+{
-+	struct input_dev *input_dev = input_allocate_device();
-+
-+	if (!input_dev)
-+		return ERR_PTR(-ENOMEM);
-+
-+	input_dev->dev.parent = &hdev->dev;
-+	input_dev->id.bustype = hdev->bus;
-+	input_dev->id.vendor = hdev->vendor;
-+	input_dev->id.product = hdev->product;
-+	input_dev->id.version = hdev->version;
-+	input_dev->uniq = hdev->uniq;
-+	input_dev->name = "ASUS ROG Ally X Gamepad";
-+
-+	input_set_drvdata(input_dev, intf);
-+	/*
-+	 * Let the input core hold the hardware open while the device node
-+	 * is in use: without these the interface could be runtime-suspended
-+	 * and drop events.
-+	 */
-+	input_dev->open = ally_x_input_open;
-+	input_dev->close = ally_x_input_close;
-+
-+	return input_dev;
-+}
-+
-+static int ally_x_setup_input(struct hid_device *hdev, struct ally_intf *intf)
-+{
-+	struct input_dev *input = ally_x_alloc_input_dev(hdev, intf);
-+	int ret;
-+
-+	if (IS_ERR(input))
-+		return PTR_ERR(input);
-+
-+	input_set_abs_params(input, ABS_X, -32768, 32767, 0, 0);
-+	input_set_abs_params(input, ABS_Y, -32768, 32767, 0, 0);
-+	input_set_abs_params(input, ABS_RX, -32768, 32767, 0, 0);
-+	input_set_abs_params(input, ABS_RY, -32768, 32767, 0, 0);
-+	input_set_abs_params(input, ABS_Z, 0, 1023, 0, 0);
-+	input_set_abs_params(input, ABS_RZ, 0, 1023, 0, 0);
-+	input_set_abs_params(input, ABS_HAT0X, -1, 1, 0, 0);
-+	input_set_abs_params(input, ABS_HAT0Y, -1, 1, 0, 0);
-+	input_set_capability(input, EV_KEY, BTN_A);
-+	input_set_capability(input, EV_KEY, BTN_B);
-+	input_set_capability(input, EV_KEY, BTN_X);
-+	input_set_capability(input, EV_KEY, BTN_Y);
-+	input_set_capability(input, EV_KEY, BTN_TL);
-+	input_set_capability(input, EV_KEY, BTN_TR);
-+	input_set_capability(input, EV_KEY, BTN_SELECT);
-+	input_set_capability(input, EV_KEY, BTN_START);
-+	input_set_capability(input, EV_KEY, BTN_MODE);
-+	input_set_capability(input, EV_KEY, BTN_THUMBL);
-+	input_set_capability(input, EV_KEY, BTN_THUMBR);
-+
-+	ret = input_register_device(input);
++	ret = ally_detect_capabilities(hdev);
 +	if (ret) {
-+		hid_err(hdev, "Failed to register Ally X gamepad device: %d\n", ret);
-+		input_free_device(input);
++		hid_err(hdev, "Failed to detect capabilities: %d\n", ret);
 +		return ret;
 +	}
 +
-+	intf->gamepad = input;
-+	return 0;
-+}
-+
-+static int hid_asus_ally_init(struct hid_device *hdev)
-+{
-+	int ret;
-+
-+	/*
-+	 * Only the Ally X gets a gamepad node whose rumble is driven by this
-+	 * driver; on the first-gen Ally xpad handles rumble, so there is no
-+	 * force-feedback output report to silence. Failure at this point is
-+	 * non-critical. The packet goes to this interface.
-+	 */
-+	if (hdev->product == USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X) {
-+		ret = ally_gamepad_send_packet(hdev, ally_force_feedback_off,
-+					       sizeof(ally_force_feedback_off));
-+		if (ret < 0)
-+			hid_err(hdev, "Ally failed to init force-feedback off: %d\n", ret);
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * hid_asus_ally_raw_event() - Route raw reports from one Ally interface
-+ * @hdev: HID device the report arrived on
-+ * @intf: that interface's ally state
-+ * @data: raw report buffer
-+ * @size: length of @data in bytes
-+ *
-+ * Called from the raw_event callback, which may run in atomic context.
-+ * Only this interface's own input devices are used.
-+ *
-+ * Return: true if the event was handled, otherwise false.
-+ */
-+static bool hid_asus_ally_raw_event(struct hid_device *hdev, struct ally_intf *intf,
-+				    u8 *data, int size)
-+{
-+	if (!intf)
-+		return false;
-+
-+	if (ally_vendor_keys(intf->input, data, size))
-+		return true;
-+
-+	switch (ally_get_endpoint_address(hdev)) {
-+	case HID_ALLY_X_INTF_IN:
-+		return ally_x_raw_event(intf->gamepad, data, size);
-+	case HID_ALLY_INTF_KEYBOARD_IN:
-+		if (handle_ctrl_alt_del(intf, data, size))
-+			return false;
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return false;
-+}
-+
-+static struct input_dev *ally_interface_input(struct hid_device *hdev)
-+{
-+	struct hid_input *hidinput;
-+
-+	if (list_empty(&hdev->inputs))
-+		return NULL;
-+
-+	hidinput = list_first_entry(&hdev->inputs, struct hid_input, list);
-+	return hidinput->input;
-+}
-+
-+/**
-+ * hid_asus_ally_probe() - Initialize the ROG Ally HID extension
-+ * @hdev: HID device
-+ *
-+ * The Ally code is a plugin of the Asus HID driver: one ally_intf per
-+ * bound interface, freed by the caller after hid_hw_stop(). Interfaces
-+ * do not share device pointers, so a second interface cannot evict the
-+ * first.
-+ *
-+ * Return: an ally_intf pointer on success, NULL when this endpoint has no
-+ * Ally role, or an ERR_PTR on failure. On failure the function frees
-+ * anything it allocated.
-+ */
-+static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
-+{
-+	int ret, ep = ally_get_endpoint_address(hdev);
-+
-+	if (ep < 0)
-+		return ERR_PTR(ep);
-+
-+	if (ep != HID_ALLY_INTF_CFG_IN && ep != HID_ALLY_X_INTF_IN &&
-+	    ep != HID_ALLY_INTF_KEYBOARD_IN)
-+		return NULL;
-+
-+	struct ally_intf *intf __free(kfree) = kzalloc_obj(*intf);
-+
-+	if (!intf)
-+		return ERR_PTR(-ENOMEM);
-+
-+	intf->hdev = hdev;
-+	intf->input = ally_interface_input(hdev);
-+	INIT_DELAYED_WORK(&intf->resume_work, ally_resume_work_fn);
-+
-+	switch (ep) {
-+	case HID_ALLY_INTF_CFG_IN:
-+		/*
-+		 * This function assumes the asus-specific initialization
-+		 * to have been performed already at this point.
-+		 */
-+		ret = ally_gamepad_check_ready(hdev);
-+		if (ret < 0) {
-+			hid_err(hdev, "ROG Ally device is not ready: %d\n", ret);
-+			return ERR_PTR(ret);
++	scoped_guard(mutex, &ally_prefs.lock) {
++		if (!ally_prefs.initialized) {
++			ally_prefs.gamepad_mode = 0x01;
++			ally_prefs.xbox_controller_enabled = true;
++			ally_prefs.initialized = true;
 +		}
 +
-+		hid_asus_ally_init(hdev);
-+		break;
-+	case HID_ALLY_X_INTF_IN:
-+		ret = ally_x_setup_input(hdev, intf);
++		if (intf->sysfs_live)
++			return 0;
++	}
++
++	/*
++	 * Create and remove sysfs groups without ally_prefs.lock. Attribute
++	 * methods take that lock while holding a kernfs active reference;
++	 * removing a group drains those references, so locking here would
++	 * invert the order and deadlock.
++	 */
++	for (i = 0; i < ARRAY_SIZE(ally_attr_groups); i++) {
++		ret = sysfs_create_group(&hdev->dev.kobj, &ally_attr_groups[i]);
 +		if (ret) {
-+			hid_err(hdev, "Failed to create Ally X gamepad device.\n");
-+			return ERR_PTR(ret);
-+		}
-+		break;
-+	case HID_ALLY_INTF_KEYBOARD_IN:
-+		break;
-+	default:
-+		return NULL;
-+	}
-+
-+	return no_free_ptr(intf);
-+}
-+
-+static int hid_asus_ally_reset_resume(struct hid_device *hdev, struct ally_intf *intf)
-+{
-+	int ep;
-+
-+	/*
-+	 * The extensions failed to probe and the device is operating as a
-+	 * generic HID device: do not fail the resume because of that.
-+	 */
-+	if (!intf)
-+		return 0;
-+
-+	ep = ally_get_endpoint_address(hdev);
-+	if (ep != HID_ALLY_INTF_CFG_IN)
-+		return 0;
-+
-+	return hid_asus_ally_init(hdev);
-+}
-+
-+static struct ally_intf *hid_asus_ally_terminate(struct asus_drvdata *drvdata)
-+{
-+	/*
-+	 * Pairs with rcu_assign_pointer() in asus_probe(): ensures the
-+	 * ally_intf fields set before publication (input, gamepad,
-+	 * resume_work) are visible before we quiesce and free it.
-+	 *
-+	 * asus_probe() and asus_remove() are the only writers and are
-+	 * serialized by the device lock, so this is a plain read.
-+	 */
-+	struct ally_intf *ally = rcu_dereference_protected(drvdata->ally, true);
-+
-+	if (!ally)
-+		return NULL;
-+
-+	/*
-+	 * Unpublish first so no rcu_dereference() reader can pick @ally up
-+	 * past this point. Readers that already loaded it are given a full
-+	 * grace period to drop out before ally_free() frees the memory, and
-+	 * quiescing the work makes any schedule_delayed_work() they were
-+	 * about to perform a no-op.
-+	 */
-+	rcu_assign_pointer(drvdata->ally, NULL);
-+
-+	ally_quiesce(ally);
-+	ally_unregister_gamepad(ally);
-+
-+	return ally;
-+}
-+
- /*
-  * Send events to asus-wmi driver for handling special keys
-  */
-@@ -661,6 +1523,7 @@ static int asus_raw_event(struct hid_device *hdev,
- 		struct hid_report *report, u8 *data, int size)
- {
- 	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
-+	struct ally_intf *intf;
- 	int ret;
- 
- 	if (size < 2) {
-@@ -677,6 +1540,19 @@ static int asus_raw_event(struct hid_device *hdev,
- 	if (drvdata->quirks & QUIRK_MEDION_E1239T)
- 		return asus_e1239t_event(drvdata, data, size);
- 
-+	if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
-+		/*
-+		 * Don't return -1 here: hid-core would drop the report before
-+		 * hidraw sees it. The generic gamepad node is suppressed in
-+		 * asus_input_mapping() instead. The RCU read lock keeps the
-+		 * interface alive if this races with asus_remove().
-+		 */
-+		rcu_read_lock();
-+		intf = rcu_dereference(drvdata->ally);
-+		hid_asus_ally_raw_event(hdev, intf, data, size);
-+		rcu_read_unlock();
-+	}
-+
- 	/*
- 	 * Skip these report ID, the device emits a continuous stream associated
- 	 * with the AURA mode it is in which looks like an 'echo'.
-@@ -761,7 +1637,10 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
- 	if (!hw_len)
- 		return -EINVAL;
- 
--	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
-+	/* The handshake SET+GET must be atomic against other report writes. */
-+	guard(mutex)(asus_cmd_lock(hdev));
-+
-+	ret = asus_kbd_set_report_locked(hdev, buf, sizeof(buf));
- 	if (ret < 0) {
- 		hid_err(hdev, "Asus handshake %02x failed to send: %d\n",
- 			report_id, ret);
-@@ -772,7 +1651,7 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
- 	if (!readbuf)
- 		return -ENOMEM;
- 
--	ret = asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
-+	ret = asus_kbd_get_report_locked(hdev, report_id, readbuf, hw_len);
- 	if (ret < 0) {
- 		hid_warn(hdev, "Asus handshake %02x failed to receive ack: %d\n",
- 			 report_id, ret);
-@@ -806,23 +1685,31 @@ static int asus_kbd_get_functions(struct hid_device *hdev,
- 	if (hw_len < 7)
- 		return -EINVAL;
- 
--	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
--	if (ret < 0) {
--		hid_err(hdev, "Asus failed to send configuration command: %d\n", ret);
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-+	if (ret < 0)
- 		return ret;
--	}
--
--	u8 *readbuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
--	if (!readbuf)
--		return -ENOMEM;
- 
--	ret = asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
--	if (ret < 0) {
--		hid_err(hdev, "Asus failed to request functions: %d\n", ret);
--		return ret;
-+	/* The configuration SET+GET must be atomic against other report writes. */
-+	scoped_guard(mutex, asus_cmd_lock(hdev)) {
-+		ret = asus_kbd_set_report_locked(hdev, buf, sizeof(buf));
-+		if (ret < 0) {
-+			hid_err(hdev, "Asus failed to send configuration command: %d\n", ret);
-+		} else {
-+			u8 *readbuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
-+			if (!readbuf) {
-+				ret = -ENOMEM;
-+			} else {
-+				ret = asus_kbd_get_report_locked(hdev, report_id, readbuf, hw_len);
-+				if (ret < 0)
-+					hid_err(hdev,
-+						     "Asus failed to request functions: %d\n", ret);
-+				else
-+					*kbd_func = readbuf[6];
-+			}
-+		}
- 	}
- 
--	*kbd_func = readbuf[6];
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
- 
- 	return ret;
- }
-@@ -837,12 +1724,20 @@ static int asus_kbd_disable_oobe(struct hid_device *hdev)
- 	};
- 	int ret;
- 
--	for (size_t i = 0; i < ARRAY_SIZE(init); i++) {
--		ret = asus_kbd_set_report(hdev, init[i], sizeof(init[i]));
--		if (ret < 0)
--			return ret;
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-+	if (ret < 0)
-+		return ret;
-+
-+	scoped_guard(mutex, asus_cmd_lock(hdev)) {
-+		for (size_t i = 0; i < ARRAY_SIZE(init) && ret >= 0; i++)
-+			ret = asus_kbd_set_report_locked(hdev, init[i], sizeof(init[i]));
- 	}
- 
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
-+
-+	if (ret < 0)
-+		return ret;
-+
- 	hid_info(hdev, "Disabled OOBE for keyboard\n");
- 	return 0;
- }
-@@ -950,6 +1845,12 @@ static void asus_work(struct work_struct *work)
- 	if (!action)
- 		return;
- 
-+	/*
-+	 * The feature report writes below go through asus_kbd_set_report(),
-+	 * which takes cmd_lock per write: a write can never interleave
-+	 * inside a request/response exchange, and the lock is not held
-+	 * longer than the transfer itself.
-+	 */
- 	switch (action->type) {
- 	case BRIGHTNESS_SET:
- 		asus_kbd_set_brightness(worker->hdev, action->data.brightness);
-@@ -1079,17 +1980,26 @@ static int mcu_request_version(struct hid_device *hdev)
- 	if (!response)
- 		return -ENOMEM;
- 
--	ret = asus_kbd_set_report(hdev, request, sizeof(request));
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
- 	if (ret < 0)
- 		return ret;
- 
--	/*
--	 * The ROG Ally MCU reuses the same buffer length for all
--	 * feature reports, moreover attempting to read the length
--	 * of FEATURE_REPORT_ID is unreliable.
--	 */
--	ret = hid_hw_raw_request(hdev, FEATURE_REPORT_ID, response, hw_len,
--				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-+	/* The version SET+GET must be atomic against other report writes. */
-+	scoped_guard(mutex, asus_cmd_lock(hdev)) {
-+		ret = asus_kbd_set_report_locked(hdev, request, sizeof(request));
-+		if (ret >= 0) {
-+			/*
-+			 * The ROG Ally MCU reuses the same buffer length for all
-+			 * feature reports, moreover attempting to read the length
-+			 * of FEATURE_REPORT_ID is unreliable.
-+			 */
-+			ret = hid_hw_raw_request(hdev, FEATURE_REPORT_ID, response, hw_len,
-+						 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-+		}
-+	}
-+
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
-+
- 	if (ret < 0)
- 		return ret;
- 
-@@ -1439,6 +2349,16 @@ static int asus_input_mapping(struct hid_device *hdev,
- 		return -1;
- 	}
- 
-+	/*
-+	 * The Ally X gamepad is exposed through the dedicated input device
-+	 * registered by ally_x_setup_input() and fed from raw_event(). Don't
-+	 * let hid-input build a second, generic gamepad from the same report.
-+	 */
-+	if ((drvdata->quirks & QUIRK_ROG_ALLY_XPAD) &&
-+	    field->report->id == HID_ALLY_X_INPUT_REPORT &&
-+	    ally_get_endpoint_address(hdev) == HID_ALLY_X_INTF_IN)
-+		return -1;
-+
- 	/*
- 	 * Ignore a bunch of bogus collections in the T100CHI descriptor.
- 	 * This avoids a bunch of non-functional hid_input devices getting
-@@ -1475,6 +2395,7 @@ static int asus_input_mapping(struct hid_device *hdev,
- 		case 0x5f: asus_map_key_clear(KEY_PROG2);	break; /* S-shaped programmable key */
- 		case 0x6b: asus_map_key_clear(KEY_F21);		break; /* ASUS touchpad toggle */
- 		case 0x38: asus_map_key_clear(KEY_PROG1);	break; /* ROG key */
-+		case 0x93: asus_map_key_clear(KEY_PROG1);	break; /* ROG Ally X AC button */
- 		case 0xba: asus_map_key_clear(KEY_PROG2);	break; /* Fn+C ASUS Splendid */
- 		case 0x5c: asus_map_key_clear(KEY_PROG3);	break; /* Fn+Space Power4Gear */
- 		case 0x99: asus_map_key_clear(KEY_PROG4);	break; /* Fn+F5 "fan" symbol */
-@@ -1564,18 +2485,17 @@ static int asus_start_multitouch(struct hid_device *hdev)
- 	static const unsigned char buf[] = {
- 		FEATURE_REPORT_ID, 0x00, 0x03, 0x01, 0x00
- 	};
--	unsigned char *dmabuf = kmemdup(buf, sizeof(buf), GFP_KERNEL);
- 
-+	u8 *dmabuf __free(kfree) = kmemdup(buf, sizeof(buf), GFP_KERNEL);
- 	if (!dmabuf) {
- 		ret = -ENOMEM;
- 		hid_err(hdev, "Asus failed to alloc dma buf: %d\n", ret);
- 		return ret;
- 	}
- 
--	ret = hid_hw_raw_request(hdev, dmabuf[0], dmabuf, sizeof(buf),
--					HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
--
--	kfree(dmabuf);
-+	scoped_guard(mutex, asus_cmd_lock(hdev))
-+		ret = hid_hw_raw_request(hdev, dmabuf[0], dmabuf, sizeof(buf),
-+					 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
- 
- 	if (ret != sizeof(buf)) {
- 		hid_err(hdev, "Asus failed to start multitouch: %d\n", ret);
-@@ -1653,6 +2573,7 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
- static int __maybe_unused asus_resume(struct hid_device *hdev)
- {
- 	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
-+	struct ally_intf *intf;
- 
- 	/*
- 	 * If we have a backlight listener registered, restore the previous state,
-@@ -1662,12 +2583,25 @@ static int __maybe_unused asus_resume(struct hid_device *hdev)
- 	if (drvdata->listener.brightness_set)
- 		asus_kbd_backlight_set(&drvdata->listener, drvdata->kbd_backlight_brightness);
- 
-+	/*
-+	 * Published with rcu_assign_pointer() after the fields are set. The
-+	 * RCU read-side lock keeps @intf alive even if the resume races with
-+	 * the teardown in asus_remove(): a work that got quiesced in the
-+	 * meantime is disabled and schedule_delayed_work() just drops it.
-+	 */
-+	rcu_read_lock();
-+	intf = rcu_dereference(drvdata->ally);
-+	if (intf)
-+		schedule_delayed_work(&intf->resume_work, msecs_to_jiffies(500));
-+	rcu_read_unlock();
-+
- 	return 0;
- }
- 
- static int __maybe_unused asus_reset_resume(struct hid_device *hdev)
- {
- 	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
-+	int ret;
- 
- 	if (!drvdata->tp)
- 		asus_initialize_reports(hdev);
-@@ -1675,6 +2609,22 @@ static int __maybe_unused asus_reset_resume(struct hid_device *hdev)
- 	if (drvdata->tp)
- 		return asus_start_multitouch(hdev);
- 
-+	if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
-+		/*
-+		 * hid_asus_ally_reset_resume() only NULL-tests the interface,
-+		 * it never dereferences it: rcu_access_pointer() suffices and
-+		 * does not need an RCU read-side section, which would be
-+		 * illegal here anyway as the reset resume sleeps in the raw
-+		 * request it sends to the device.
-+		 */
-+		ret = hid_asus_ally_reset_resume(hdev,
-+						 rcu_access_pointer(drvdata->ally));
-+		if (ret) {
-+			hid_err(hdev, "Failed to resume ROG Ally HID extensions: %d\n", ret);
++			hid_err(hdev, "Failed to create Ally sysfs group '%s': %d\n",
++				ally_attr_groups[i].name ?: "", ret);
++			while (i--)
++				sysfs_remove_group(&hdev->dev.kobj, &ally_attr_groups[i]);
 +			return ret;
 +		}
 +	}
 +
++	scoped_guard(mutex, &ally_prefs.lock) {
++		intf->sysfs_live = true;
++	}
++
++	return 0;
++}
++
++static void ally_sysfs_remove(struct hid_device *hdev, struct ally_intf *intf)
++{
++	int i;
++
++	if (!intf)
++		return;
++
++	if (ally_get_endpoint_address(hdev) != HID_ALLY_INTF_CFG_IN)
++		return;
++
++	scoped_guard(mutex, &ally_prefs.lock) {
++		if (!intf->sysfs_live)
++			return;
++
++		intf->sysfs_live = false;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(ally_attr_groups); i++)
++		sysfs_remove_group(&hdev->dev.kobj, &ally_attr_groups[i]);
++}
++
+ struct ally_x_input_report {
+ 	__le16 x, y;
+ 	__le16 rx, ry;
+@@ -1055,19 +1370,39 @@ static int hid_asus_ally_init(struct hid_device *hdev)
+ {
+ 	int ret;
+ 
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
++	if (ret < 0)
++		return ret;
++
+ 	/*
+-	 * Only the Ally X gets a gamepad node whose rumble is driven by this
+-	 * driver; on the first-gen Ally xpad handles rumble, so there is no
+-	 * force-feedback output report to silence. Failure at this point is
+-	 * non-critical. The packet goes to this interface.
++	 * The sysfs attributes are already live when this runs: hold the
++	 * lock across both feature report transfers so they cannot
++	 * interleave with the set report of xbox_controller_store().
+ 	 */
+-	if (hdev->product == USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X) {
+-		ret = ally_gamepad_send_packet(hdev, ally_force_feedback_off,
+-					       sizeof(ally_force_feedback_off));
+-		if (ret < 0)
+-			hid_err(hdev, "Ally failed to init force-feedback off: %d\n", ret);
++	scoped_guard(mutex, &ally_prefs.lock) {
++		/*
++		 * Only the Ally X gets a gamepad node whose rumble is driven by
++		 * this driver; on the first-gen Ally xpad handles rumble, so
++		 * there is no force-feedback output report to silence. Failure
++		 * at this point is non-critical. The packet goes to this
++		 * interface.
++		 */
++		if (hdev->product == USB_DEVICE_ID_ASUSTEK_ROG_NKEY_ALLY_X) {
++			ret = ally_gamepad_send_packet(hdev, ally_force_feedback_off,
++						       sizeof(ally_force_feedback_off));
++			if (ret < 0)
++				hid_err(hdev, "Ally failed to init force-feedback off: %d\n", ret);
++		}
++
++		if (ally_prefs.initialized && ally_prefs.xbox_controller_support) {
++			ret = ally_set_xbox_controller(hdev, ally_prefs.xbox_controller_enabled);
++			if (ret < 0)
++				hid_warn(hdev, "Failed to apply Xbox controller mode: %d\n", ret);
++		}
+ 	}
+ 
++	hid_hw_power(hdev, PM_HINT_NORMAL);
++
  	return 0;
  }
  
-@@ -1682,6 +2632,7 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- {
- 	struct hid_report_enum *rep_enum;
- 	struct asus_drvdata *drvdata;
-+	struct ally_intf *ally;
- 	struct hid_report *rep;
- 	bool is_vendor = false;
- 	unsigned int connect_mask;
-@@ -1691,6 +2642,8 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	if (drvdata == NULL)
- 		return -ENOMEM;
- 
-+	mutex_init(&drvdata->cmd_lock);
-+
- 	hid_set_drvdata(hdev, drvdata);
- 
- 	drvdata->quirks = id->driver_data;
-@@ -1808,12 +2761,22 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+@@ -1155,6 +1490,9 @@ static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
+ 		/*
+ 		 * This function assumes the asus-specific initialization
+ 		 * to have been performed already at this point.
++		 *
++		 * The sysfs group does not exist yet, so this handshake
++		 * cannot race xbox_controller_store(): no lock needed.
+ 		 */
+ 		ret = ally_gamepad_check_ready(hdev);
+ 		if (ret < 0) {
+@@ -1162,6 +1500,12 @@ static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
+ 			return ERR_PTR(ret);
  		}
- 	}
  
--	/* Laptops keyboard backlight is always at 0x5a */
-+	/* Laptops keyboard backlight is always FEATURE_KBD_REPORT_ID */
- 	if (is_vendor && (drvdata->quirks & QUIRK_USE_KBD_BACKLIGHT) &&
- 	    (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID)) &&
- 		(asus_kbd_register_leds(hdev)))
- 		hid_warn(hdev, "Failed to initialize backlight.\n");
- 
-+	if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
-+		ally = hid_asus_ally_probe(hdev);
-+		if (IS_ERR(ally))
-+			hid_err(hdev, "Failed to initialize ROG Ally HID extensions: %ld\n",
-+				PTR_ERR(ally));
-+		else
-+			/* Readers take this with rcu_dereference(). */
-+			rcu_assign_pointer(drvdata->ally, ally);
-+	}
++		ret = ally_prefs_setup(hdev, intf);
++		if (ret < 0) {
++			hid_err(hdev, "Failed to create Ally cfg: %d\n", ret);
++			return ERR_PTR(ret);
++		}
 +
- 	/*
- 	 * For ROG and Zenbook Duo keyboards, skip rename for consistency and
- 	 * ->input check as some devices do not have inputs.
-@@ -1848,6 +2811,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	if (drvdata->xgm_led)
- 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+ 		hid_asus_ally_init(hdev);
+ 		break;
+ 	case HID_ALLY_X_INTF_IN:
+@@ -1182,7 +1526,7 @@ static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
  
-+	if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
-+		ally = hid_asus_ally_terminate(drvdata);
-+		asus_worker_stop(drvdata->worker);
-+		hid_hw_stop(hdev);
-+		ally_free(ally);
+ static int hid_asus_ally_reset_resume(struct hid_device *hdev, struct ally_intf *intf)
+ {
+-	int ep;
++	int ep, ret;
+ 
+ 	/*
+ 	 * The extensions failed to probe and the device is operating as a
+@@ -1195,6 +1539,30 @@ static int hid_asus_ally_reset_resume(struct hid_device *hdev, struct ally_intf
+ 	if (ep != HID_ALLY_INTF_CFG_IN)
+ 		return 0;
+ 
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
++	if (ret < 0)
++		return ret;
++
++	/*
++	 * The sysfs attributes stay live across suspend: hold the lock while
++	 * running the ready handshake so xbox_controller_store() cannot
++	 * interleave its set report between the check-ready set and get
++	 * report, or send a command before the MCU is ready. Release before
++	 * hid_asus_ally_init(): it takes the lock itself and re-applies the
++	 * stored configuration, so a store landing in between is applied
++	 * against an MCU that already passed the ready check and is then
++	 * restored by the init itself.
++	 */
++	scoped_guard(mutex, &ally_prefs.lock)
++		ret = ally_gamepad_check_ready(hdev);
++
++	hid_hw_power(hdev, PM_HINT_NORMAL);
++
++	if (ret < 0) {
++		hid_err(hdev, "ROG Ally device is not ready: %d\n", ret);
 +		return ret;
 +	}
 +
- 	asus_worker_stop(drvdata->worker);
- 	hid_hw_stop(hdev);
- 	return ret;
-@@ -1856,6 +2827,7 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- static void asus_remove(struct hid_device *hdev)
- {
- 	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
-+	struct ally_intf *ally;
+ 	return hid_asus_ally_init(hdev);
+ }
  
- 	if (drvdata->listener.brightness_set)
- 		asus_hid_unregister_listener(&drvdata->listener);
-@@ -1863,6 +2835,14 @@ static void asus_remove(struct hid_device *hdev)
- 	if (drvdata->xgm_led)
- 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+@@ -1224,6 +1592,7 @@ static struct ally_intf *hid_asus_ally_terminate(struct asus_drvdata *drvdata)
  
-+	if (drvdata->quirks & QUIRK_ROG_ALLY_XPAD) {
-+		ally = hid_asus_ally_terminate(drvdata);
-+		asus_worker_stop(drvdata->worker);
-+		hid_hw_stop(hdev);
-+		ally_free(ally);
-+		return;
-+	}
-+
- 	asus_worker_stop(drvdata->worker);
- 	hid_hw_stop(hdev);
+ 	ally_quiesce(ally);
+ 	ally_unregister_gamepad(ally);
++	ally_sysfs_remove(drvdata->hdev, ally);
+ 
+ 	return ally;
  }
 -- 
 2.47.3

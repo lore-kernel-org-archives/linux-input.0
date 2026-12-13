@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152391;
-	b=snFCrcOeZmZPmAfexYghScbbo4kWyY6NWWSWhSoZPWb/ZHQWTBsFsbl0cTKGvGrjHtG8
-	 NH1I99UT2m/N3hJCxRwAW1X+YCZrhR9rX4p9uP6MGMG9Hnuq+owLqzQbbsQE9p7POfFe7
-	 U3etpT0ZSezrDF5kR9Br0I7IY5pFanXTm6V6JYSodjoB2qPS27tlDeHTXZZuMMTamM8jX
-	 Egq1ft0c28WPgdbPb65OzVBUUEsbo5hQ6A2tTNkc/drDFd5hRRnnNtmpWBOx/tcEvbEZp
-	 Cl8/W3Vuu6dal6ybCbPcn7e+sN27H5ASM5j4Ft6wRgmBFDYt1gKn3mHCU+u930WQezQ==
+	t=1797153811;
+	b=ecUqa1ff0svqtAeNAHhsJqCGwpiLcu4MDTdv32h1DUVg6o6NFV3E2M+S/zA5RxISqjHk
+	 ehx2yBT7vWf1Oioj2vl2o6UAcV460bMO4sMTcyck5ttl/cw8aWVMjPJakWOuUKv4BlIGM
+	 Lj/NTS8/UhgwPbSh+IXjAIhUT7a7B2J75OZFxW6yLcOJ8WbCR9SrQs2E45X3Udp3eVw1k
+	 BxwPmuXXbzFPgrXdp62bjql+WYGLko6+zANQwm+u1CJ8AoAv4WJS5TB8zVep8N4lDuFJB
+	 eorTotPmHEb0IMjmqhDCVZKMFcgdUspGNLcjmUqLMP+LZ2aisLxTV8NBZLjBu6ddBcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797153811;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TZNHrIUHdKNLSySkoBTl43CqHsV+6p20s8ljJ+/bzmg=;
-	b=dEugFI9Gych9w6W822HmYHNzh3yXXhz/RMhrNN2FllVosIal0+7qTUe4xVSW8lElBbeM
-	 uKrkFtzUdGWgTQIkEc2nNGmUz1AiHpoYMuwGqnA+1XgAfcxjiAJ2d8ZZTPiL8ukeqRHCl
-	 h9T705UyjbmJfbLN+eeRSPlu3YSoCZ+8yTFiSGTLs9evSohZrQij5JIwae2un5vS7c3DE
-	 b/t83tRXk1+4bjuXwAK5ruWb6VS+/bmkHxZ8rJIgeUd+KpYg60TuJm20AGzpyxUtBLVHR
-	 AeDBk+wBAt6/KR+Y52nwPrH7ThQuYOHu82y4ZiAq1LKFgHtcXl1JSv9Tzq3YAFJ46OA==
+	bh=eBekhl3hjaPQTZzeYspPS65ZGLToPwdmCn34tHvCz1I=;
+	b=al1CRuRXWhzj6UdKy4cEK5FSSMWH+7vp8bTOy3Nn2UjOtbsM0HaRN662qihDrcInLHQ3
+	 uSKKk+LFq+uSVh4qOZgggxIFwEDzekkhLHse4bJA0fMSVLCzzPFo23D2HooiPSAtX2U56
+	 a72pg9chaBVT66/uQ8S2gqS8wb+aQxEPF1ppol5cmmjmfXLeJsFFmv5XMI7k7nRscojrn
+	 qpYERA8ULe0e/YEfxchAI1X0kP2ATYQ5b4aVfC8j8D7JN9fkNlPMObhETH6HQkFj2gQOJ
+	 RsFEVMh+nMMF/pr95wVVv+iOQYx+V4xPQBVKY7A0Mm8NUkrR2R0g1EMF+7U92JTr66Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASrvCjA5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUvRHfbr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3D8606A327;
-	Sun, 13 Dec 2026 08:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E766606A31D;
+	Sun, 13 Dec 2026 09:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASrvCjA5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B5AC1F00936;
-	Sun, 13 Dec 2026 08:59:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUvRHfbr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A6A81F00936;
+	Sun, 13 Dec 2026 09:23:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797152390;
-	bh=TZNHrIUHdKNLSySkoBTl43CqHsV+6p20s8ljJ+/bzmg=;
+	s=k20260515; t=1797153811;
+	bh=eBekhl3hjaPQTZzeYspPS65ZGLToPwdmCn34tHvCz1I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ASrvCjA5KvfPSZ7sitM1bvFjA4XWDX3Hehp/UA4jUcfvXwPUDoQ1TTI5QlDMihSrF
-	 lOtwatlt46xiKrdGKM/1vAsRkNC/P674ysyFK2euVxEXW5q2zByAgzxAlqRWe2Ctep
-	 kzo15iaMllAPdPwMSfuXXTPWLJaCsOjipsILdLIWBTHDPN0CP/mHB9icVRmjWeF4WU
-	 Ejan/uvkRZEKUNBQ3eKbXcIcT8H5eyACzkVIZkKqYHx7R0DRZnY9RquHq9kBtWdRwT
-	 M1q20C5ClD/3VD9Laubo3MyytuNI7ToLHopsqDjYetdQ3TtgmcJCF9Vyxlt8RWMcal
-	 F8+cOSB27HlQg==
-Message-ID: <sashiko-outbox-266508@kernel.org>
+	b=RUvRHfbrpvd2niDvDYSUK3l73vVCl5mjx4L6+F6N7CUEc2fR3doU7KWCwG2pCi4/q
+	 cDVTpd9AUvWEoe1LFd9M8/Mn8Q6OP5zW4BEcr+KmaTiMPKLdwwoNZQMrxhvyLOF+EP
+	 OzdL6B9LNwsEy+alIRlCqEPf5BFbjLa2UcAGJnDWT2+c2yRKwPF6ZjmevhlFLuYV99
+	 gG73iOtAUxEiWMQ6TsdiabhgfnFyOMBTAJ8j1/1/QpSMe5LzJN4chhplO490oX/+NC
+	 e6pc5gUPHPRNWyqkUpL3k1TLItPXsY7mv/RYuSv2lMB2Dokin+kXrq/5kmfDhsSPnj
+	 k1MsJIqw3Sj3A==
+Message-ID: <sashiko-outbox-266548@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by
- the interrupt
+Subject: Re: [PATCH 3/3] Input: mtk-pmic-keys - Add MT6363
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
+In-Reply-To: <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
 References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com>
- <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
+ <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,99 +60,125 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 08:59:50 +0000
+Date: Sun, 13 Dec 2026 09:23:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] input: mtk-pmic-keys: IRQ order inversion desyncs key state
-- [Low] input: mtk-pmic-keys: missing Fixes trailer for commit
-  994673dc6657
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] Input: mtk-pmic-keys: missing key_release_irq in mt6357_regs
-  [1]
+- [Medium] input: mtk-pmic-keys: unguarded regmap_update_bits() on zero
+  intsel_reg
+- [Medium] input: mtk-pmic-keys: Kconfig depends on MFD_MT6397, blocking
+  MT6363 SPMI
+- [Low] input: mtk-pmic-keys: IRQF_TRIGGER_HIGH overrides DT IRQ flags
+  on MT6363
 --
 
-commit 9b2979936f90b57d8540011188f21563f35c7eb8
+commit 7d2af280980da30d6e985a1bb067769ac8dad5c2
 Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-> Input: mtk-pmic-keys - Tell press from release by the interrupt
->
-> With separate press and release interrupts, the interrupt already says
-> what happened. The debounced status read back may have changed again by
-> the time the threaded handler runs, which is likely on a slow bus such
-> as SPMI, and a quick press is then reported as two releases or two
-> presses.
->
-> Use the interrupt when there is a release interrupt.
->
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Input: mtk-pmic-keys - Add MT6363
 
-[Severity: Low]
-This fixes a bug in handling separate press and release interrupts.
-Should this include:
-
-  Fixes: 994673dc6657 ("Input: mtk-pmic-keys - add support for MT6358")
+This commit adds support for the MT6363 SPMI PMIC power and home keys,
+fetching the regmap from the parent device and skipping long-press reset
+configuration when pmic_rst_reg is unset.
 
 > diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keybo=
 ard/mtk-pmic-keys.c
-> index 6f14318f3b87c..401e7143185ea 100644
+> index 401e7143185ea..a2541851cb19e 100644
 > --- a/drivers/input/keyboard/mtk-pmic-keys.c
 > +++ b/drivers/input/keyboard/mtk-pmic-keys.c
-> @@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread=
-(int irq, void *data)
->  	struct mtk_pmic_keys_info *info =3D data;
->  	u32 key_deb, pressed;
+
+[ ... ]
+
+> @@ -134,6 +135,23 @@ static const struct mtk_pmic_regs mt6359_regs =3D {
+>  	.key_release_irq =3D true,
+>  };
 > =20
-> -	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
-> -
-> -	key_deb &=3D info->regs->deb_mask;
-> -
-> -	pressed =3D !key_deb;
-> +	/*
-> +	 * With separate press and release interrupts the interrupt tells
-> +	 * what happened; the debounced status may already have changed again
-> +	 * by the time a slow bus (SPMI) gets to read it.
-> +	 */
-> +	if (info->irq_r > 0) {
-> +		pressed =3D irq =3D=3D info->irq;
-> +	} else {
-> +		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
-> +		key_deb &=3D info->regs->deb_mask;
-> +		pressed =3D !key_deb;
-> +	}
-> =20
->  	input_report_key(info->keys->input_dev, info->keycode, pressed);
->  	input_sync(info->keys->input_dev);
+> +/*
+> + * MT6363 (SPMI): long-press reset is configured by the bootloader in
+> + * STRUP_CON11/12 and left alone (pmic_rst_reg =3D 0).
+> + */
+> +#define MT6363_TOPSTATUS		0x1e
+> +
+> +static const struct mtk_pmic_regs mt6363_regs =3D {
+> +	.keys_regs[MTK_PMIC_PWRKEY_INDEX] =3D
+> +		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
+> +				   0x2, 0, 0, 0),
+> +	.keys_regs[MTK_PMIC_HOMEKEY_INDEX] =3D
+> +		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
+> +				   0x8, 0, 0, 0),
+> +	.key_release_irq =3D true,
+> +	.parent_regmap =3D true,
+> +};
+> +
 
 [Severity: Medium]
-Can trusting irq =3D=3D info->irq leave the input key state stuck released
-while the button is physically held?
+Can leaving intsel_reg and intsel_mask as 0 here cause an unintended
+register 0x0 access during MT6363 probe?
 
-On MT6358 and MT6359, press interrupts sit at lower bit positions than
-release interrupts in PSC_TOP_INT_STATUS0, and mt6358_irq_sp_handler()
-dispatches all latched bits in ascending bit order via __ffs(status)
-before clearing them.
+mtk_pmic_key_setup() unconditionally calls regmap_update_bits() with
+info->regs->intsel_reg and info->regs->intsel_mask and aborts probe on
+error.  _regmap_update_bits() does not short-circuit when mask is 0, so it
+reads register 0x0 and fails probe with -EIO if register 0x0 is not
+readable in the parent regmap (or attempts a write if force_write_field is
+set).
 
-If a held key is released and quickly re-pressed before sta_reg is read,
-both bits are latched.  The press handler runs first (dropped by
-input_get_disposition() because dev->key is already set) and the release
-handler runs second, reporting a release to userspace while the key
-remains held.  Previously, reading deb_reg converged to the live button
-state.
+Guarding the regmap_update_bits() call in mtk_pmic_key_setup() with
+info->regs->intsel_mask would avoid this, matching the pmic_rst_reg check
+added to mtk_pmic_keys_lp_reset_setup().
 
-[Severity: High]
-This problem wasn't introduced by this patch, but mt6357_regs omits
-key_release_irq [1] even though the MT6357 PMIC uses separate
-release interrupts ("powerkey_r" and "homekey_r", enabled via
-intsel_mask 0x5 and 0xa).
+[ ... ]
 
-Because mtk_pmic_keys_probe() skips fetching those interrupts and
-mtk_pmic_key_setup() never registers handlers for them, the power and
-home keys remain stuck in the pressed state once pressed.
+> @@ -306,6 +327,9 @@ static DEFINE_SIMPLE_DEV_PM_OPS(mtk_pmic_keys_pm_ops,=
+ mtk_pmic_keys_suspend,
+> =20
+>  static const struct of_device_id of_mtk_pmic_keys_match_tbl[] =3D {
+>  	{
+> +		.compatible =3D "mediatek,mt6363-keys",
+> +		.data =3D &mt6363_regs,
+> +	}, {
+>  		.compatible =3D "mediatek,mt6397-keys",
+>  		.data =3D &mt6397_regs,
+>  	}, {
 
-[1] https://sashiko.dev/#/bug/linux-6e61819c-d4e0-418a-8f85-2415af3114a4
+[Severity: Low]
+Does hardcoding IRQF_TRIGGER_HIGH in mtk_pmic_key_setup() override the
+Device Tree interrupt trigger flags for mediatek,mt6363-keys?
+
+Both devm_request_threaded_irq() calls in mtk_pmic_key_setup() pass
+IRQF_ONESHOT | IRQF_TRIGGER_HIGH.  __setup_irq() only preserves the
+trigger type from Device Tree when no IRQF_TRIGGER_* flag is specified, so
+if the MT6363 SPMI irqchip implements irq_set_type and DT uses another
+trigger type, this programs the wrong trigger or fails probe.
+
+Passing only IRQF_ONESHOT (as drivers/regulator/mt6363-regulator.c does)
+would let the firmware-provided trigger type take effect.
+
+[ ... ]
+
+> @@ -348,8 +372,13 @@ static int mtk_pmic_keys_probe(struct platform_devic=
+e *pdev)
+>  		return -ENOMEM;
+> =20
+>  	keys->dev =3D &pdev->dev;
+> -	keys->regmap =3D pmic_chip->regmap;
+>  	mtk_pmic_regs =3D of_id->data;
+> +	if (mtk_pmic_regs->parent_regmap)
+> +		keys->regmap =3D dev_get_regmap(pdev->dev.parent, NULL);
+> +	else
+> +		keys->regmap =3D pmic_chip->regmap;
+> +	if (!keys->regmap)
+> +		return -ENODEV;
+
+[Severity: Medium]
+Should KEYBOARD_MTK_PMIC in drivers/input/keyboard/Kconfig also allow
+selection on SPMI systems without MFD_MT6397?
+
+KEYBOARD_MTK_PMIC currently depends on MFD_MT6397 || COMPILE_TEST, which
+prevents enabling MT6363 keys on SPMI-only platforms unless the unrelated
+MFD_MT6397 driver is enabled.  Widening the dependency (for example to
+MFD_MT6397 || SPMI || COMPILE_TEST) and ensuring REGMAP is selected would
+allow MT6363 SPMI configurations to build and use dev_get_regmap().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-aries-keys=
--v1-0-1ba26a95e838@yahoo.com?part=3D2
+-v1-0-1ba26a95e838@yahoo.com?part=3D3

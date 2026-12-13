@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181828;
-	b=uKZd/6xsT8NGrUUsmR7D8cbZYdcOiz6zFUpEyxLOVSxLUojzMytYJmck4l0zT7pzMojA
-	 Vzb0V+6mvbkDCf+Ji4PBfqlLg5bD+hXwHXcpxvAPxpMZOmrbfdDaIQtEWefAaRMQWKiv+
-	 3KXP+0JE2wzKTf8w8u6yDw7OCiqRJNKcDRYBLeOrEhhmL1OmLQpkHdK8PMZ6r88lIutqb
-	 ajSFOuRnj+HYosNWxnVJOK5qjitVDETd6s/lMC94P/y+2EzSYun44Xc9ULtwTkfTFI1Ci
-	 MzieEMcpUzJWvG4+8m/HTIoSanM1xT0cpyX+ofvKsDspn0gwIqdT45E+J991TpohonA==
+	t=1797181892;
+	b=QwA5fksNTcU3HSuyyESMzub9FioXjuTO2lDQV/ysoxjTevx8B0+9j+defeP+/7V6sNjG
+	 fzVS2oJL5gmVH9SPXxupbTmCEkIgyHFkqg3MjJO7OohCUaor/fCTOwmkxfouncCy6ZJNE
+	 jv2viLIL0fgieGW16UF0uWB/prCCPNTeAMQkR4/TpEPFNB5Boxt0CpAj/IVqMOhPXZjzA
+	 T/CygTP6KMGC3WGqE6zz75/PriE156Qqh+4L4WbJX3SNrs2aWMKYyKfXXVtcbpE1CWtkV
+	 wYBArjDPAh7bnlXWyfPMPs+VxMreIgs2AeUcUzSZuQmwgS750IMd28iscghy539mmoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181828;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bzpnYu7l9sH1dxgFYXWQytr2QJd86z6fspgqpwqdriE=;
-	b=QZloYsQZc0e+FoGtgLq5Vb+B8GUgBpRFY0LwSkPM87UrWzIJ0qJB//s+JptcI6X2pFVg
-	 OzFBn0UQ7zxTfz+8Ad/Be/M6Oz2XW9T4YpuBjkDvw2QKN2jcIwJmd7wVNuvEWDyRMf4EA
-	 CnMfQvwYIsVD+oSuyu9zc33QlxeTDHHlIFbrHZvGZnKQThF8TU/MDokF1B52q0rPc8kv7
-	 DwM/YgPUfzfncBc2D0qOA7NvcmIkQKl5V3dbCzgx3mNGxySebYvU/bigXd1vTSir9THwG
-	 9Xik+sSU0pcnq/VtBNUUHSK3e5/cUwAn+NMRvR87AC7EcSxUZe67RxF54iTeJyvWpmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181892;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=/OUWV/DARNzJLrtE/C+qJPfrtOwd9WBp3bmDoWZmiWE=;
+	b=tZF0Tl5eC7D9KssefG7o+fHyy6w5SoHlVm8ju93qPtf7ASM3hXhmTx8PDc7DQ945VOzO
+	 ZtAxn5CG/T1RnY7CgSwOVqUU7TnSlAjR7HqTv1BJCLImR7G8c9omKy8K0ilNK2gDvmZPW
+	 yDTzO51iOEfxfypk1ik5K9GNEsh54mHt7CGsmYOGLwt0DJMQGpaDreF2uD83UquxfGg7h
+	 cvFZ5ErBZ4lFbNjnU+kJSwFULJAco0JMvQfWYsME0YyXUJzqv1d08NHlDQmUyC3yCWphy
+	 GM4j6Qir7RuhSqBiVSLEP0GTAWpDcmkvhNm+K8Uqo2wx1PzsI3fST0ebT16oq4kbp+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADdvj9nS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by1bH6IZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A955B606A33C;
-	Sun, 13 Dec 2026 17:10:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993F2606A31D;
+	Sun, 13 Dec 2026 17:11:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADdvj9nS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290E71F01566;
-	Sun, 13 Dec 2026 17:10:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=by1bH6IZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736D41F00936;
+	Sun, 13 Dec 2026 17:11:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181828;
-	bh=bzpnYu7l9sH1dxgFYXWQytr2QJd86z6fspgqpwqdriE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ADdvj9nSjFgvd5i+AmNKcKOCNHTdbwwbeorrum0XKfOXN9vPIGt2s9tWD76Uhsvq7
-	 rdpiWiLkHMC/tnUMxZPXiXMhlI8L9vAU1eAU9LZvMfkFk5a6SYvIChBQ9DMd/3Q0Es
-	 mdcnxJW94iUvVreNupPm8HaaLEyk61Z5sos26BSynDlc5w3TeXkUqPHJV+K5Gz/z3d
-	 uUa61CWS0QSzgQIcjg1NLUCTxBe5dYiq4z/IFS1npzf2ZmGLvOUNrB2jPq69jpifXj
-	 Yjj69WzTXE9jgQoB8UxDsmvYMToE2hAOxelVfZCCzMBi6NFIDoxQNoclz0RbRqSp6+
-	 9LZViYpLOjpzg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Roderick Colenbrander <roderick.colenbrander@sony.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	=?UTF-8?q?Barnab=C3=A1s=20P=C5=91cze?= <pobrn@protonmail.com>,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 9/9] HID: playstation: Cancel DualSense output worker on create failure
-Date: Sun, 13 Dec 2026 17:08:17 +0000
-Message-ID: <20261213170910.3500930-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261213170910.3500930-1-lee@kernel.org>
-References: <20261213170910.3500930-1-lee@kernel.org>
+	s=k20260515; t=1797181892;
+	bh=/OUWV/DARNzJLrtE/C+qJPfrtOwd9WBp3bmDoWZmiWE=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=by1bH6IZwKh/ArDBqdTlfSNxqFGo52D5JfsJr1C/0QRIZW69yyB+Fb8RocTkphEaU
+	 3Bsxk3ABMGI31+wCqFIFuWSqhSbjQ/IkS5eaZGcJgA+izA9/lLVNo5/5PPSyDjMRTX
+	 Cm0lHsLMVPcZXsh0YbndZPzyxKbfJT+Jp+J9MamFYgtanN+X2t+YhPgNyELl1obnJy
+	 fEAWoiU1RGf9fGQO9A3Xsol/lXisC/3jd3U0BZxmrFL9IHIA3o2CZKchNb704wCoHx
+	 Nw+FirlzSgaTlaXCdAIu7hY2/PjPPDWqQYSfJBzGHiZe+JFXS14mpMDfmhRdiLCDng
+	 G5oB0ukhqBYtA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 68FAE3808236;
+	Sun, 13 Dec 2026 17:11:32 +0000 (UTC)
+Subject: Re: [git pull] Input updates for v7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <ax5J7SOBViuHckrS@google.com>
+References: <ax5J7SOBViuHckrS@google.com>
+X-PR-Tracked-List-Id: <linux-input.vger.kernel.org>
+X-PR-Tracked-Message-Id: <ax5J7SOBViuHckrS@google.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git tags/input-for-v7.4-rc6
+X-PR-Tracked-Commit-Id: 8d10f234c04e86a30d75ce3d965a6c339cb88dd4
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: ee7f1a0b2eb3589f4d35f49c492af03362f90fff
+Message-Id: <179718189135.1906277.6234804303266644152.pr-tracker-bot@kernel.org>
+Date: Sun, 13 Dec 2026 17:11:31 +0000
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, linux-input@vger.kernel.org
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,43 +67,16 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-dualsense_create() schedules ds->output_worker via
-dualsense_set_lightbar() before registering player LEDs and assigning a
-player ID.  If either step fails, the error path returns without
-cancelling ds->output_worker, leaving queued or running work accessing
-ds after devres frees it in hid_device_probe().
+The pull request you sent on Sat, 12 Dec 2026 23:32:03 -0800:
 
-Call dualsense_remove() in the dualsense_create() error path to disable
-further scheduling and cancel ds->output_worker synchronously.
+> git://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git tags/input-for-v7.4-rc6
 
-Fixes: 949aaccda019 ("HID: playstation: add DualSense player LED support.")
-Fixes: 182934a1e93b ("HID: playstation: stop DualSense output work on remove.")
-Closes: https://sashiko.dev/#/bug/linux-b657d8df-afc1-429c-9bf5-b2583501dedd
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/ee7f1a0b2eb3589f4d35f49c492af03362f90fff
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+Thank you!
 
- drivers/hid/hid-playstation.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/hid/hid-playstation.c b/drivers/hid/hid-playstation.c
-index 09c9728cecc1..5b713e858cfa 100644
---- a/drivers/hid/hid-playstation.c
-+++ b/drivers/hid/hid-playstation.c
-@@ -1921,6 +1921,7 @@ static struct ps_device *dualsense_create(struct hid_device *hdev)
- 	return &ds->base;
- 
- err:
-+	dualsense_remove(ps_dev);
- 	ps_devices_list_remove(ps_dev);
- 	return ERR_PTR(ret);
- }
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html

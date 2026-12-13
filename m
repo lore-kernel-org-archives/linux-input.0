@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797177283;
-	b=AICDYmS/tmKprq0DRZQWt8Box2Ikp9uw94m2rZOY70efARqEkSXb1Kdu8vvecxU4OV9i
-	 gaBlyJid6yTs4AINDrcCnyyiJJYsHrtrCMLWhlMNJ4L0lbhRlOgm3dgAkLmzPomdHMNXx
-	 TPLVmk3B0CDb6F62ohsm63NsgaMo+Fp4d56ARRhOKBtHTUwHYBS95yjOPVPWXiU0sn84H
-	 GVjCcuZFUNQ07ZDRSExqzv7Iw/9HMFgUwWCiZo5HTqrotUsiuPEKrfzgm5cxb0GyrTZ/W
-	 +tXAWo+d3ru7R9Q+Ss62gKZnCUQ6O8kg/wIG8oA2DIcCOU3wVnHfMnAkIHrHsm9GtrQ==
+	t=1797177426;
+	b=2buCSwqx2MjWQmbv5+eDwCtWaycgBioXpYv9nGucnjn71avGNYaO2Wg1APHrvCug5sEn
+	 rk+PmC2A98ZRdHeiiS4ChuPbqIjdCeuDmLa1IQqxiMtMuZAEQ9DRm0+3roBstxkE57BdG
+	 yFbFxNTvLChPjla9nsfrP6a3AUUCDd9Jnvn2BwL3F6CfPYH390ZRWEkWO/sxkKgNCQLud
+	 fZ2jFo9x7JGqA520LYkTMKO6AyG5sRIPifcepL/orPaTmBdPAOfem7s75djkBYujRIFwt
+	 dhLfIgINfZuSfeI8RUJhsaIEv2DDusk5s6uBf/gfgc7RsSWzfVJ7LHOsTa2wnQl9mCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797177283;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8HhXQut5f9emH4T1AOh1Sq1xc7S6uh+76wBC5FxTEtc=;
-	b=SBmQoVr/daEILJoGTC2s4M7MXzl4jWq8c4XSxIWyPO9vXvzatWuBVPU046MT49PkHtRk
-	 lDwBKUqSqNk87GN6r2NoCcNdYseNgSqulgZWLYaHIipmq2l8wKgmlMp8HfS6bAZ2Ws+3k
-	 tSmD6JbMCtjTOFexAf0ycA2cA/ni6nWR3qWQuE7fhzC+6mVuiSAZ5Y0E9fkFHN3nUtqgX
-	 fzw0vcgRngUSU7y3WdXrG8EXCuTVpoIoj9dIcZhZwWqWsGWyvgnwQBeGyF53qUw+Dq3q0
-	 fE4CSmqzDoW7GiBK05gLmUgmfpWxbEE1DJseDVQG2VOmqrs3M0Gqv555jsWbktg78BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177426;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=X8Pbv7l/pd6jqyVm6aqGOlzz1ja3J71TGPSn771Ih44=;
+	b=xDkKh342/Co79cwROgVzl+m2DfipcQKqFjfi2mtU93bDrv92BM0+IoVNBE7DxZ27bx60
+	 KoSqheebjAq6p1yM53gVg+jxklmR3c3dTUYS7NEB0oHWtw5WR0r9+h+0Q9EfMyU6OCsOX
+	 DhXRaCPuc99ffpHLXTdTkG6WIOS80vU4/mg4EKMWbfe0cyCfHrqIn8PSPkUvCPDksN9Oz
+	 paCGInVmTj4Ewq8Bg5/r/yZCi02Zwnz1Dox+5jiR+dmVDQh5n5yHtBu+Kg0Y4CBIVKM+i
+	 ZTBBfPQ6qcDcVmW3IUD3UF1WUcXc6KkChQXCnaEsvtwKxQNtNHouqV4hblxeTVu4d2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1MW0sa5;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F54Dst6o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5793C606A327;
-	Sun, 13 Dec 2026 15:54:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5793C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D8F606A31D;
+	Sun, 13 Dec 2026 15:57:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1MW0sa5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797177282; x=1828713282;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8HhXQut5f9emH4T1AOh1Sq1xc7S6uh+76wBC5FxTEtc=;
-  b=O1MW0sa5d/z+qf5TpHKxmpitPqFoig8BCPDeL1zhUne7wDAfyPpxNQ7S
-   XGgvPRkirb+kTid0ZWmQdkSiBettf37BmoiB/QlnaHhjb4NMiuOkuBctR
-   j22U+PattDKlLKNdVUFXXw2W0q2o3w2XHtx655M2MwKsZxpvTwotAw3vc
-   xZZKZNJJxlPKUvtKJuB6q8MhH0q1eGgmNAhP+jvqSn64suxDcmCXqE1sl
-   9R/Rij68A1gCkSw6674TgRWv2bnF75vHpZhdcCvVdJ3w0E+aTmwQkB4aC
-   wjUD4eVemcHz3MRyN13P53dHX7rLSmuRXAL/pakXCDuvlObcwXrluwfPL
-   Q==;
-X-CSE-ConnectionGUID: kc/hhzD+RseJbD4e2PMDrQ==
-X-CSE-MsgGUID: saPPpnVITSWTyU4sN94f3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6081871"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6081871"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 07:54:41 -0800
-X-CSE-ConnectionGUID: vNo2AjY/ReKkjBtlTR4cXQ==
-X-CSE-MsgGUID: l0Hy9VqjTxK1mPh+SwvJoQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18047308"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa012.fm.intel.com with ESMTP; 13 Dec 2026 07:54:38 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcluF-00000000EwF-1w7e;
-	Sun, 13 Dec 2026 15:54:35 +0000
-Date: Sun, 13 Dec 2026 23:53:40 +0800
-From: kernel test robot <lkp@intel.com>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
-	Vincent Huang <vincent.huang@tw.synaptics.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, Shujath Mohd <shujath@outlook.in>
-Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4: Support drm_panel_follower
-Message-ID: <20261213235002.Dtyz8HoM-lkp@intel.com>
-References: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F54Dst6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B6F1F00936;
+	Sun, 13 Dec 2026 15:57:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797177425;
+	bh=X8Pbv7l/pd6jqyVm6aqGOlzz1ja3J71TGPSn771Ih44=;
+	h=From:To:Cc:Subject:Date;
+	b=F54Dst6obt99ion+XnN/6EAfzMyXc50YobJSRv99bDWskQ+jC/ZDz22Hxf9B3Yovj
+	 RURcMxLprduMQjzXAjmluu8wz2Hj4G9Uq9MXhPAbyOJvMBcTiCz4DsNrOM/UvvLyeb
+	 PkRTo9eYkklVKIKk28gVmvC3OjhBvm1mjI5zqY++bXpyee1qHDKS2B/+ffY+nI85jp
+	 9zVBHYQ2S0MS219RyA6Wkp74Rb4vOL3YN+Aub38dhbRXZgB+d/Ifrb+CR8EaH0U7fV
+	 xUDq00LXTfUJxRYt/0pbZr87/pLUJqXyV6/5lMmHKknzu4iqrLmkxsTZEGcM3TW1CX
+	 8OkbYBd2GDH1A==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Adrian Fluturel <fluturel.adrian@gmail.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Archana Patni <archana.patni@intel.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Ye Xiang <xiang.ye@intel.com>
+Subject: [PATCH v2 0/3] iio: Fix I3C DMA buffer alignment and HID sensor sample length checks
+Date: Sun, 13 Dec 2026 15:56:32 +0000
+Message-ID: <20261213155700.3055130-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -92,35 +69,57 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Konrad,
+These issues were reported by Sashiko.
 
-kernel test robot noticed the following build warnings:
+This follow-up v2 series covers the three remaining patches from the
+earlier 12-patch IIO batch (batch 2) that required changes after review:
+DMA-safe I3C transfer buffers in mmc5633, and HID sensor raw_len
+validation in hid-sensor-gyro-3d and hid-sensor-press.  Patches 1, 2, 4,
+7, and 8 have already been applied, patch 5 (kxcjk-1013) has been
+dropped as a confirmed false positive, and patches 3, 9, and 10 await
+driver-owner feedback.
 
-[auto build test WARNING on 9506959bd8b31926e29de94eb4edadf4ff2b1653]
+v1 => v2:
+ - Rebase onto latest linux-next
+ - Drop already-applied patches (hx9023s, ad74413r, mcp4821, mcp3911),
+   confirmed false positive (kxcjk-1013), and patches awaiting driver
+   owners (scmi, hid-sensor-rotation, hid-sensor-accel-3d)
+ - mmc5633: place __aligned(IIO_DMA_MINALIGN) only on the first DMA
+   buffer at the end of struct mmc5633_data per Nuno Sa
+ - hid-sensor-gyro-3d, hid-sensor-press: handle 4-byte samples via an
+   explicit case 4: with default: return -EINVAL, and require
+   raw_len == sizeof(s64) for timestamps per Jonathan Cameron
+ - hid-sensor-gyro-3d: add Fixes tag for the timestamp channel commit
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Konrad-Dybcio/dt-bindings-input-syna-rmi4-Allow-panel-property/20261209-180146
-base:   9506959bd8b31926e29de94eb4edadf4ff2b1653
-patch link:    https://lore.kernel.org/r/20261209-topic-rmi4_panel_follower-v2-2-726a9bfd2041%40oss.qualcomm.com
-patch subject: [PATCH v2 2/3] Input: synaptics-rmi4: Support drm_panel_follower
-config: x86_64-rhel-9.4-ltp (https://download.01.org/0day-ci/archive/20261213/20261213235002.Dtyz8HoM-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213235002.Dtyz8HoM-lkp@intel.com/reproduce)
+Cc: "Nuno Sá" <nuno.sa@analog.com>
+Cc: Adrian Fluturel <fluturel.adrian@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>
+Cc: Archana Patni <archana.patni@intel.com>
+Cc: Carlos Song <carlos.song@nxp.com>
+Cc: David Lechner <dlechner@baylibre.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Ye Xiang <xiang.ye@intel.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261213235002.Dtyz8HoM-lkp@intel.com/
+Lee Jones (3):
+  iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
+  iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
+  iio: pressure: hid-sensor-press: Validate raw_len before reading
+    samples
 
-All warnings (new ones prefixed by >>):
-
->> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'panel_follower' not described in 'rmi_i2c_xport'
->> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'powered' not described in 'rmi_i2c_xport'
->> Warning: drivers/input/rmi4/rmi_i2c.c:46 struct member 'transport_registered' not described in 'rmi_i2c_xport'
+ drivers/iio/gyro/hid-sensor-gyro-3d.c   | 29 +++++++++++++++----
+ drivers/iio/magnetometer/mmc5633.c      | 38 ++++++++++++++-----------
+ drivers/iio/pressure/hid-sensor-press.c | 20 +++++++++++--
+ 3 files changed, 64 insertions(+), 23 deletions(-)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1.987.g2ec0ab4260-goog
+

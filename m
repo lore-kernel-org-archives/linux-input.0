@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181814;
-	b=5nGV511TTZFVXSrnw2Z71wCl8AI8wyBFHXa57y+zD7HG2Fs/H6n5Cv13KyICLH6G19+L
-	 7/D01SQgdDpTM6gg2fzDDrIFY03RbjeGymw9NxT+M2uJ17Peokm7sOvDcapiKaiNIKJ+E
-	 YPU0Ccl60MMgn3W4TcbgONZlNM2Ijl47kdXtnGMS7/lehgAp+kA/BZs9VARO4MZ+b+02b
-	 YdDa+iJFEraE/QvzuqwmOsWU6cFmlm2HLFV+p9zul9ejSGsXOF6R6gHkmjVGlgu1DfLzQ
-	 mLiEBb9mAoTovB+ixMOfRgQi6h8/7ZbUt0j48JLietOnxrKLtlrpW8Gc0GBx8trOvQQ==
+	t=1797181821;
+	b=rZJZwCzHiAygSLFRlKalj3bDcG3xj7wVlo0vkxHUVBB7nv/C16yUy68ot3DXKVMM5f20
+	 DljLQTihmMm+Wig6ajC3NX2O68zWgUrzJxPTvT0VZdK5TWWKZ1F7gf4Y6LYg23fRnYVV3
+	 L/nXOIqw/7RQgBGFJuowookADXBhdVItWPGkqMep0iBhQSSRLxgEVtMcolI3c26GJlzNj
+	 jgA4TdcXwOkrVqI6KhF+FPswfP4pQBzrVg51QT/0EcYbs7/61/Nodmq9F19+G1vgqCN0j
+	 ols7kYcp0OohvYNb5rkEL36W9PLrJOGgNdVpZH5JFFDsVTiFoENNMXRIuJcmq/gaaOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181821;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=z04+MmMO2HXaplYs5DJKlaFLLP+ZEJSlYdwe0yUAx9U=;
-	b=LR6dfqJrC7QAe/4tF58my5rjwixOg8Wi7fiAhIyOks+U2v1NeLCGWjkyk9RWDWGNmPPs
-	 xm6XJMOaISezVdNLSv5+MZPFZr2T0gxRsO13MkAfyZvgLougiR2AQDdL05Iq8TLcHchQ4
-	 ToMiuNcqmyjeBtLQTZGkNVh2s+rbNmsj+1oF8wVi+sVVkQqaWm3GBnwZlKnK6XdIpLIlX
-	 PIayGT9bGrzIvKGvNlAUZE6XSrW0uE9LaAp0rtKVuIiIGrb75n6T+7xX3eQSyefURQjhk
-	 g7X7MmWoa5jTaWETrqEOUnzZb2sY1GJbJtBFAGlpfyoGe50DNNGC8NV2i75R3BGXGIg==
+	bh=H05I5Bd/ogDSgMKaH/vCvsLqQThAfr3X27C0TqVjaVE=;
+	b=lIM/CruDzoqGjOihX3VX7lSg/+KyH9JNkl/egbBReyZUlSWuoMQCpVaYjP2/vUHYBciz
+	 +lrhrIkn8hTgUgFXnOL/Zkv6+wZhdjlaD9QafEVRa/Uwz2ToH0Y7R+u87/j7gTGQYIeuv
+	 zR+J2NrC2ZJhtnZIF0t3AP7QtDH+VDJdxLbL9e4892aqT0rL5jOapdDXcCdrsFHoW0U77
+	 hSNO+1RrT48uHANNSCKGB871/Eexi2Cxqapuj/Si+6HlzRa6QYcyPYbFF2FfLyhpcJ4pH
+	 X97xPbKtUiZuSe91398v8SoVCO+yoRbbKvSp3ER/cFSLwdCg7kVOFJYCaxWr7X7QJ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ilBqZKzr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbgPPV8s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883EC606A32F;
-	Sun, 13 Dec 2026 17:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC314606A32C;
+	Sun, 13 Dec 2026 17:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ilBqZKzr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0ED61F01569;
-	Sun, 13 Dec 2026 17:10:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbgPPV8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B7B1F00936;
+	Sun, 13 Dec 2026 17:10:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181814;
-	bh=z04+MmMO2HXaplYs5DJKlaFLLP+ZEJSlYdwe0yUAx9U=;
+	s=k20260515; t=1797181821;
+	bh=H05I5Bd/ogDSgMKaH/vCvsLqQThAfr3X27C0TqVjaVE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ilBqZKzrPubT2/OJtmx545In350Xsq3cTV0+hkciDFItEx0so84CDDfNkp+/hx3B4
-	 ApNGB/w3sPO0FO2SP2Jy5PNrvUJbxAqNIoV+j10ijnXhhqL5GHIKLmzxtirHPNIxST
-	 5i8IFlU2BO4M8q5+agFZeFQPsGEQavKsgxkYIRlPLZyL01NRS0As18G3lJZnt4WyPN
-	 ZhBYZZsBXim32fXvlWXoun9J15o0VQqR8PdnQxI8976jciSug5qoBzkNGQpo6cgL76
-	 IR3PvYuZlncOqh/HMkJKc2aYBRg+9bK5+aXV4i0legb7zD+pz5L9stLxaXggcMKDX+
-	 gHf+AC7mxNuGg==
+	b=NbgPPV8sc9NBIWyRicCwY02jq5arZMSwSGtDFsU+PIc35+STBFMVPlNXsB67pgb5R
+	 FzzEUCrcWX3Lxjylo6d4HVgGXksECWMKHx+G+e9iWq5r3e42qhT8OL+gtXUvBTtkMI
+	 eSxembNLn2ZJ72lDSFvj+r9tdVa4ReENpjmRSCN+t8esRgcayYGc3uK3eR2rhkvkJ5
+	 e/GNnnCu+R+IFzMKodBobFsd21OGEilbiXOzwAFLwBtqSuIG8lpFzRynzZdEnvXQK8
+	 Arfcs/cDmtOeRZ+g88gbgsFBX6B0pAOVcf0QZr9bUzNeyK5s4jWqMLvWyly12UtgFe
+	 wjTjMZkQqflTw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>,
-	Pan Chuang <panchuang@vivo.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Charles Wang <charles.goodix@gmail.com>,
-	linux-input@vger.kernel.org
+	Andreas Gal <gal@cs.uni-magdeburg.de>,
+	Vojtech Pavlik <vojtech@ucw.cz>,
+	"Zhang, Jun" <jun.zhang@intel.com>,
+	"He, Bo" <bo.he@intel.com>,
+	linux-input@vger.kernel.org,
+	bpf@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 7/9] HID: hid-goodix-spi: Validate package sizes in goodix_hid_irq()
-Date: Sun, 13 Dec 2026 17:08:15 +0000
-Message-ID: <20261213170910.3500930-8-lee@kernel.org>
+Subject: [PATCH v3 8/9] HID: debug: Hold driver_input_lock while dumping raw report descriptor
+Date: Sun, 13 Dec 2026 17:08:16 +0000
+Message-ID: <20261213170910.3500930-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213170910.3500930-1-lee@kernel.org>
 References: <20261213170910.3500930-1-lee@kernel.org>
@@ -66,23 +68,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-goodix_hid_irq() reads incoming SPI reports into the 95-byte
-ts->event_buf heap buffer.  For the coordinate package, pkg->size is
-only checked against the 2-byte minimum header size with no upper bound
-check against GOODIX_HID_COOR_PKG_LEN (84 bytes), allowing an
-out-of-bounds read of up to 65533 bytes via hid_input_report().  For
-the trailing attachment package, neither the minimum header size nor
-the remaining report byte count is checked, allowing both a 32-bit
-unsigned length underflow when pkg->size < 2 and an out-of-bounds read
-past ts->event_buf.
+hid_debug_rdesc_show() reads hdev->rdesc and hdev->rsize and formats
+the raw report descriptor before acquiring hdev->driver_input_lock.
+When a HID driver with report_fixup() unbinds or HID-BPF reprobes the
+device, hid_device_remove() and __hid_device_probe() free hdev->rdesc
+and hdev->bpf_rdesc under hdev->driver_input_lock while the debugfs
+entry remains accessible, causing a use-after-free in
+hid_debug_rdesc_show().
 
-Validate that the coordinate package size does not exceed
-GOODIX_HID_COOR_PKG_LEN, that the remaining report bytes hold a full
-package header before reading the attachment, and that the attachment
-package size lies within [GOODIX_HID_PKG_LEN_SIZE, rem_size].
+Acquire hdev->driver_input_lock at the start of hid_debug_rdesc_show()
+before reading hdev->rdesc and hdev->rsize.
 
-Fixes: 75e16c8ce283 ("HID: hid-goodix: Add Goodix HID-over-SPI driver")
-Closes: https://sashiko.dev/#/bug/linux-07f163f5-b48d-4fd5-addc-ba577c30fc6e
+Fixes: cef0d4948cb0 ("HID: debug: fix race condition with between rdesc_show() and device removal")
+Closes: https://sashiko.dev/#/bug/linux-31c0bbf2-e4e7-41e6-ab3b-0d17dfe45389
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -90,82 +88,41 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v2 => v3:
  - Rebase onto latest linux-next (no functional change)
 
- drivers/hid/hid-goodix-spi.c | 34 ++++++++++++++++++++++++----------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+ drivers/hid/hid-debug.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/hid/hid-goodix-spi.c b/drivers/hid/hid-goodix-spi.c
-index a2c6b92f74ee..c8c158a74235 100644
---- a/drivers/hid/hid-goodix-spi.c
-+++ b/drivers/hid/hid-goodix-spi.c
-@@ -574,7 +574,7 @@ static irqreturn_t goodix_hid_irq(int irq, void *data)
- 	struct goodix_ts_data *ts = data;
- 	struct goodix_hid_report_event *event;
- 	struct goodix_hid_report_package *pkg;
--	u16 report_size;
-+	u16 report_size, pkg_size, rem_size;
+diff --git a/drivers/hid/hid-debug.c b/drivers/hid/hid-debug.c
+index f44e6e708404..56207dea4aa7 100644
+--- a/drivers/hid/hid-debug.c
++++ b/drivers/hid/hid-debug.c
+@@ -3654,10 +3654,15 @@ static void hid_dump_input_mapping(struct hid_device *hid, struct seq_file *f)
+ static int hid_debug_rdesc_show(struct seq_file *f, void *p)
+ {
+ 	struct hid_device *hdev = f->private;
+-	const __u8 *rdesc = hdev->rdesc;
+-	unsigned rsize = hdev->rsize;
++	const __u8 *rdesc;
++	unsigned int rsize;
+ 	int i;
  
- 	if (!test_bit(GOODIX_HID_STARTED, &ts->flags))
- 		return IRQ_HANDLED;
-@@ -600,13 +600,15 @@ static irqreturn_t goodix_hid_irq(int irq, void *data)
- 		return IRQ_HANDLED;
- 
- 	pkg = (struct goodix_hid_report_package *)event->data;
--	if (le16_to_cpu(pkg->size) < GOODIX_HID_PKG_LEN_SIZE) {
--		dev_err(ts->dev, "invalid coordinate event package size, %d",
--			le16_to_cpu(pkg->size));
-+	pkg_size = le16_to_cpu(pkg->size);
-+	if (pkg_size < GOODIX_HID_PKG_LEN_SIZE ||
-+	    pkg_size > GOODIX_HID_COOR_PKG_LEN) {
-+		dev_err(ts->dev, "invalid coordinate event package size, %u\n",
-+			pkg_size);
- 		return IRQ_HANDLED;
- 	}
- 	hid_input_report(ts->hid, HID_INPUT_REPORT, pkg->data,
--			 le16_to_cpu(pkg->size) - GOODIX_HID_PKG_LEN_SIZE, 1);
-+			 pkg_size - GOODIX_HID_PKG_LEN_SIZE, 1);
- 
- 	report_size = le16_to_cpu(event->hdr.size);
- 	/* Check if there are other packages */
-@@ -614,22 +616,34 @@ static irqreturn_t goodix_hid_irq(int irq, void *data)
- 		return IRQ_HANDLED;
- 
- 	if (report_size >= ts->hid_max_event_sz) {
--		dev_err(ts->dev, "package size exceed limit %d vs %d",
-+		dev_err(ts->dev, "package size exceed limit %d vs %d\n",
- 			report_size, ts->hid_max_event_sz);
- 		return IRQ_HANDLED;
- 	}
- 
-+	rem_size = report_size - GOODIX_HID_COOR_PKG_LEN;
-+	if (rem_size < GOODIX_HID_PKG_LEN_SIZE) {
-+		dev_err(ts->dev, "invalid attachment data length, %u\n", rem_size);
-+		return IRQ_HANDLED;
-+	}
++	if (down_interruptible(&hdev->driver_input_lock))
++		return 0;
 +
- 	/* Read the package behind the coordinate data */
- 	pkg = goodix_get_event_report(ts, ts->hid_report_addr + sizeof(*event),
--				      ts->event_buf,
--				      report_size - GOODIX_HID_COOR_PKG_LEN);
-+				      ts->event_buf, rem_size);
- 	if (!pkg) {
--		dev_err(ts->dev, "failed read attachment data content");
-+		dev_err(ts->dev, "failed read attachment data content\n");
-+		return IRQ_HANDLED;
-+	}
-+
-+	pkg_size = le16_to_cpu(pkg->size);
-+	if (pkg_size < GOODIX_HID_PKG_LEN_SIZE || pkg_size > rem_size) {
-+		dev_err(ts->dev, "invalid attachment package size, %u vs %u\n",
-+			pkg_size, rem_size);
- 		return IRQ_HANDLED;
- 	}
++	rdesc = hdev->rdesc;
++	rsize = hdev->rsize;
+ 	if (!rdesc) {
+ 		rdesc = hdev->dev_rdesc;
+ 		rsize = hdev->dev_rsize;
+@@ -3669,9 +3674,6 @@ static int hid_debug_rdesc_show(struct seq_file *f, void *p)
+ 	seq_printf(f, "\n\n");
  
- 	hid_input_report(ts->hid, HID_INPUT_REPORT, pkg->data,
--			 le16_to_cpu(pkg->size) - GOODIX_HID_PKG_LEN_SIZE, 1);
-+			 pkg_size - GOODIX_HID_PKG_LEN_SIZE, 1);
- 
- 	return IRQ_HANDLED;
- }
+ 	/* dump parsed data and input mappings */
+-	if (down_interruptible(&hdev->driver_input_lock))
+-		return 0;
+-
+ 	hid_dump_device(hdev, f);
+ 	seq_printf(f, "\n");
+ 	hid_dump_input_mapping(hdev, f);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 

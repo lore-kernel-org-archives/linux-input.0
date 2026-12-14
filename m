@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279121;
-	b=xQHY9DLnWoC+cOGUVn5bFP4y3DCOc4aN1FWC0NkjleFltCAK5EslIoAm0PumBh2OvDEc
-	 CZG6AZQz8HwFlMrKxzODjzIZ1UNB3lTNgxq4o5xpyaXSenvSOC1HkVOCm4dkOmUY3HwoV
-	 YzTYbwgsFtWKwkPI5v8s+GjYxI8tOwo6KNxENl/nPBpei6HbmKOB+alwhquq+YgndfShE
-	 JP7zQ5vF1Dbaz6aGENyG7toX67toKhA5hoX6HFr7EXkhSF+gHyrwCsPe03IcVYpSoRecr
-	 maMSIT/3xdMsJEwvKD7BETdk9V8jGhPlTscdZJ/SXOA3IJRl0P1bq95W2l7+FATmOaQ==
+	t=1797279513;
+	b=ZN+/ykEtSzFpKm/MFMxhebsA7ST6d6IJnvFo4PriqQPHmvp0/BtraZT+OAciec/20aSi
+	 3JpMsNggWEAkbXjtDbpC2k1LqBmNcOO1EcmT9hEyNG2PWmmYybiLbRawttswPSpICHjus
+	 nB5mw4TbgC84NwvNQogkdzAKfMSJ+5fx0KqBCjOf1eUqYh18L2tGgspCqWkd0gSiAhULV
+	 WAITvI34yq2MkymBX3BJJE4bG/Rc3XZO94t4MaF+E/JennA/ctMH/vxtZW5sD8WHaUTFj
+	 Bvchzr+xTe/TvsE5aE2dK+2fpkYUy6cLIivo60diGu60h+XsciDSP7RfFQHGCX8uVTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797279513;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=p8jEbRbDqMSRWe8pZCteqSxssfqTbdLur076Ah9xpHw=;
-	b=xLZDLKDIzz43MmzW0dWpUxJp0Vxm/5HDpuExk8QhksMo9S5TB7vaaB42ncqFvYeR3zwk
-	 duR4RRQl/KijCxoY5KzdwcXLplO5PbAfYyzHJqq/UN1itapGlqWKVwVe8GwnASakgvatx
-	 vnqhhxshZ716nwoC69QdoQ5Zssh6hNOhgSPbGcbA7wZpCRj+xuRyQyJWjCc4ccoP99anF
-	 EB2AcWlLNvk3HeSdhxoPs6PZ5HdRdJoAEplNXuVN43/pk+FWfNAiAGvHhrpwXuWfVEP+z
-	 rDgRnJeqqoAIu8MOy5DY3vepYdJ5zTPWP/Ryo1NdbOdW+TZaqzOwYLON/M2YFD76BJA==
+	bh=i43dPgCZhII4q3qheObDzSbb4G1w/ywQLIO911+wfYw=;
+	b=alCD1BZvehbP8NMmjIWwBAuQ4ERkp5zwFu/MlIFYzkHBruapO7mWTqF1ksRSCYI+rSa6
+	 s43MiiZmZItiHLu5njAu9nKuQRk//JbGdtb0ffUtA49N9SZyCH3JxnbepwhQMN9/TrKAP
+	 zJQH53Y6DYT5Nuhe4IzOz0X0eUQeq4KXo8Y01hNbsUAsjE8vSp00vd4JNy1GMBIfMQyfe
+	 xJMDb0HbDOM3/0CuHre8kYlWL7vzkfI78UuVFfzBmnhtGPZ+HQ4S25QtDOgkaErcAXQbp
+	 lDgszW8Os915KtzQWyvAYihxPkhRbsd9u2E5Mj0eXMQ4DS2Q68aQ8/kalLn+aWgVOrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X363WKsb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fl+vB9H+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF5F7606A324;
-	Mon, 14 Dec 2026 20:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84413606A329;
+	Mon, 14 Dec 2026 20:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X363WKsb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 218961F00936;
-	Mon, 14 Dec 2026 20:12:00 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fl+vB9H+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D941F01564;
+	Mon, 14 Dec 2026 20:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279121;
-	bh=p8jEbRbDqMSRWe8pZCteqSxssfqTbdLur076Ah9xpHw=;
+	s=k20260515; t=1797279513;
+	bh=i43dPgCZhII4q3qheObDzSbb4G1w/ywQLIO911+wfYw=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=X363WKsbiC9+FkrdsEvUeMZ4a1sE0E7Jhni8oS3YUHCz3xaaQkkzscAPC9ycPG6bP
-	 NoztL5DzO9nkYJcAmz8Sd8McC2jvAZxijwukKp9LoCqH4drmgp1KxsCCphSdpxK1ID
-	 si6XH+jHuPkxQV55yDL2FfCwST8P9rxdIdJPszMSHzNXfzf52y//8oQ2/NpKci7eeF
-	 ymyMXA1bkavCVOW3aHAkvgFqVrCymqBnsVYTT4xVRsL6vyyov940FkncSE6J/eJ0oY
-	 XQlKNZ8HdHjggH9i3F/jSa7bFWvT2WIayZ1XkO5utLz9mG3WVQPZDBMvRdPUVqEyJU
-	 7WFkhZCIBKyUw==
-Date: Mon, 14 Dec 2026 21:11:59 +0100 (CET)
+	b=Fl+vB9H+C+TNZBrl9BYzim84HXVyOsRJkt7+uVUE8Ph9mLQ7qbnZveJLEu88HjunD
+	 8TmlWW0cvwZRzYJql6GRvFfZiVhr0fHPi6N+jcYmIpntCiaqNSOI+obPIPLllOzwbS
+	 UsE7FPTYigDggNPHHwFBsRqOYbE1yD8l47UhVxeU/Z7nURY0lB7QaHWUd/0jTxUsep
+	 LB0MVkCfR6L9qjhSWbLIZUez2W3JPH2a/lGxyu8B1xbmo6KHD/GM5fR/sPQ+Qiw/fj
+	 7q1HOK/NPePt9IdiIk6af72OJ1ID514lClOP4mSx1cL3Bib+KEpnfRu79pEAW9Qx40
+	 8tx8A0jv0wQvw==
+Date: Mon, 14 Dec 2026 21:18:30 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    "Pierre-Loup A . Griffais" <pgriffais@valvesoftware.com>, 
-    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    kernel@lists.opengamingcollective.org
-Subject: Re: [PATCH 0/6] HID: hid-lenovo-go-s: suspend, resume and RGB LED
- fixes
-In-Reply-To: <20261211005908.1162868-1-derekjohn.clark@gmail.com>
-Message-ID: <5n4qs7rr-9374-927p-7p54-p11nqs378r09@xreary.bet>
-References: <20261211005908.1162868-1-derekjohn.clark@gmail.com>
+To: Jinmo Yang <jinmo44.yang@gmail.com>
+cc: ping.cheng@wacom.com, jason.gerecke@wacom.com, bentiss@kernel.org, 
+    dmitry.torokhov@gmail.com, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 0/6] HID: wacom: guard against NULL input devices on
+ successful probe
+In-Reply-To: <cover.1795405057.git.jinmo44.yang@gmail.com>
+Message-ID: <0os851on-onon-43ro-8p2q-059oqsnqq92o@xreary.bet>
+References: <cover.1795405057.git.jinmo44.yang@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,37 +61,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Thu, 10 Dec 2026, Derek J. Clark wrote:
+On Mon, 23 Nov 2026, Jinmo Yang wrote:
 
-> The driver configures the gamepad by querying the MCU after probe and then
-> registers the configuration attributes and the multicolor LED. Several paths
-> around that setup and around power management leave the device half configured
-> or still reachable after teardown, and the brightness callback can be reached
-> from a context that must not sleep. This series closes those gaps and corrects
-> the reply handling that costs a needless timeout. All six patches are fixes,
-> each with a Fixes tag and a Cc stable line.
+> When wacom_setup_{pen,touch,pad}_input_capabilities() returns -ENODEV,
+> the corresponding input pointer is set to NULL but probe still succeeds.
+> Subsequent irq handlers dereference those pointers unconditionally,
+> causing NULL-pointer dereferences reachable from a spoofed HID device.
 > 
->   - Patch 1: Stop and close the device when the configuration probe fails.
->   - Patch 2: Mark a reply as stray only when the wait expired or was interrupted.
->   - Patch 3: Cancel the setup work on suspend rather than disable it, so it can
->     be queued again.
->   - Patch 4: Queue the setup work again on a resume that leaves the interface
->     unreset.
->   - Patch 5: Register the RGB LED callback as a blocking brightness op and close
->     its gate before the transport is stopped.
->   - Patch 6: Retry the MCU queries when setup fails, with a delay that grows on
->     each attempt.
+> This series adds per-function NULL guards across all affected handlers.
 > 
-> Derek J. Clark (6):
->   HID: hid-lenovo-go-s: Stop and close device on probe failure
->   HID: hid-lenovo-go-s: Mark an orphan reply only when the wait expired
->   HID: hid-lenovo-go-s: Keep cfg_setup re-queueable across suspend
->   HID: hid-lenovo-go-s: Re-queue setup on a resume without a reset
->   HID: hid-lenovo-go-s: Use brightness_set_blocking for the RGB LED
->   HID: hid-lenovo-go-s: Retry the device query when setup fails
+> v4 was generated against a tree that predates commit 2f985de0afbe
+> ("HID: wacom: fix wacom_intuos_irq NULL pen_input deref"), so patch 3/6
+> no longer applied and was dropped.  This respin is against
+> hid.git#for-7.4/upstream-fixes (10bc1d627c29).
+> 
+> Jason's Reviewed-by from v4 is carried on the five patches that are
+> unchanged.  It is not carried on 3/6, which was reworked.
+> 
+> Changes in v5:
+>   - Rebased onto hid.git#for-7.4/upstream-fixes (Jiri).
+>   - Reworked 3/6.  Commit 2f985de0afbe removed the 'input' local and the
+>     dev_dbg(input->dev.parent, ...) deref from wacom_intuos_irq(), so the
+>     pen_input guard there now exists solely to protect
+>     wacom_intuos_inout() and wacom_intuos_general(), which are its only
+>     callers.  The guard therefore reads wacom_wac->pen_input and uses the
+>     struct wacom that 2f985de0afbe made a local, and it now sits below
+>     the pad block rather than at the top of the function, so a device
+>     with a valid pad but no pen keeps reporting pad events.
+>   - No functional change to 1/6, 2/6, 4/6, 5/6 or 6/6.
 
-I believe the races that Sashiko pointed out are valid, so I will postpone 
-this series for now.
+Applied to hid.git#for-7.4/upstream-fixes, thanks.
+
+Please make sure that you don't add extra lines in between the SOB area. I 
+had to fix that up manually so that it's properly parsed.
 
 Thanks,
 

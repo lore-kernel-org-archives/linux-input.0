@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258836;
-	b=K2lR6T2F4MVC7syqcaPfzRbBWPZNCrHmBmZDtU3bipU8U0ZQOCvBX4lvFnxsD8FD2sur
-	 gGfaqDDwb8139npmR6fnrZCYRYjRbjdiZxFduaF4LjJE2sKNSl7OdEB0WWSbHvZPLvEut
-	 7zxXnjknlrhwfSrw4ULNhRunx7lWRi2MYILejxaclhDYzKxWCRCLHBeGud2LM807L2uQD
-	 8o9OnplXTtQt05fjeHT+zraRO3idUx7dFnGUAUUN4k8JpZTaqiEnehgFbKSAgM2iTygyO
-	 JMsJRDN8byMrxrf9k8End4L4wab+7UQRbN4+qQ0kBeQ7y4npGSSl4fHn03Ip9q9BT6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258836;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yZBbED9OR3QFR2fN77KyqCnQb1cd2QoyQHci8gYM49k=;
-	b=5RBStMKkqi/hxSKYt0XXe87ndQA6ZFZVbQCdc2QrvBGHfmQF6kmzYjyKYPx9ENzEHiNF
-	 /YDvygsqZPOc29N51JsSjSZBut+B+CBIS6RHziURnuGGNnv3K2WVU/iXSStB4KVM08vpy
-	 9oJQ9yzaprU10yDOaEY5VkaUIffqn6YBMav3NcreD1cS16XTdNjuQPzDMhnJxw9m0vB5l
-	 UuA67m1uR9Pc/yAfBEnp5GWB+fVFX+EMdD/IxRItuwPPi70nIELiSKQ1HP/3iBH6IG94Q
-	 AgfRCP38MnP6hFWeF4FCYvKJJC1pIxnFgeoq6g73QGAqlUbvY2dkjUZOxTIEKwRt+zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZCDlsf6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797259943;
+	b=aFJr/O/VwaKVvYzZh9YnzNHTcMOcTRJIyqT++nrC8BDLp/wANT08DgUaSh+BRfJcoQDd
+	 LSYyhQPcRn2y/Q37wJeqSyn8jh82vlBoZw+xH6qC6WvpDMJev8qDL0ED/MkL41bFT3ZKu
+	 nSuvJA6Pg4/M5mOUB+L64KuClWlRuIasfrLlTglAOdyZZojiGUvfXq6SjePclzv9s3Vy+
+	 dKUVLb5hBLg3wWZLjMnL8OoIFCUF/BhcaaCsjXV/ULPEjjoxHbtCDJDznBed8LjH+zTaz
+	 bZL/iWQtUalMSVdzLEyAxObFAdsSqWySHTVKNUyXe8AFsON1R9EBJ8LHa96Vd6GSmew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259943;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=6TklVzQrL/eHRqqWZdRKEufs8vlDdDk9WnEab06uokw=;
+	b=dyfYOiWmPne3CtYMsbTomJ7FOK8mq0NBFsacMi3EgmvG/ZvNzdtv3D8QvECs0RHll+xK
+	 GfppB4TyaJb/WVCR03PDmYs0c6wxFy4CZ85XsMQGLjR7HLYwMJJRQYsfaaNZ+oaxUoSCE
+	 bg74jPGgbFIcnZpZifXp0CYRXpP7DcmTL72d+yAEz6XyASC+l036FYekADBUHzci44wAC
+	 JUea+IEfHYWIH6RgG+gMwLMaKUULbLspVdqVDi2IsGLmQnuxdWsJmEIlN4xGIYoJ3TlQl
+	 YdkjkwLBmDbznxqzp0Madn3UQFHGFTvxulron3Cnu5RviCM4N4jZfQZ4Oej0HGeEB/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ommer.net;
+	spf=fail smtp.mailfrom=ommer.net;
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=j6PBwdEI;
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=tIDT3sjU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.83
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.83])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B91606A31D;
-	Mon, 14 Dec 2026 14:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D98606AD97;
+	Mon, 14 Dec 2026 14:52:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D98606AD97
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ommer.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=ommer.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZCDlsf6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D771F00936;
-	Mon, 14 Dec 2026 14:33:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797258835;
-	bh=yZBbED9OR3QFR2fN77KyqCnQb1cd2QoyQHci8gYM49k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BZCDlsf6f45KXziScCDPLtEtW+qJ19gWW2p3YAiCB74TmZyZi8ZXw0ruMnKpCIwY8
-	 nR6CjDkpROtONy32D6Kb9piEj3GN7FgOX47iDiDaJvgkluyFtmtw/c0dYTl/XpYjqc
-	 tYyY+U/PA7ZpAuePjPwi4rApJ/nh8C0RdqFsUxK7ytEGumdzhaKIIT0rchqDAsCg+Z
-	 Vm3BuNG+xm/ytBN44tzaa+uboPtHWldUjzuekKrbcaiGLwUUy9OvqZevr1dyFM4Rrz
-	 L5xQK12ZUcRgoRhIx77ab5xLM3kIim+RFzkTzkMco9t+97TFCylNn/3p5si9+I8AZi
-	 tNeCzGcBCAZYA==
-Message-ID: <sashiko-outbox-268703@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 RESEND 2/3] Input: aw86224 - add driver for Awinic
- AW86224
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gergo Koteles" <soyer@irl.hu>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
-References: <cover.1797256849.git.soyer@irl.hu>
- <376da0046854828608e85c15b19d003629b57a7c.1797256849.git.soyer@irl.hu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ommer.net header.i=@ommer.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=j6PBwdEI;
+	dkim=pass header.d=ommer.net header.i=@ommer.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=tIDT3sjU
+ARC-Seal: i=1; a=rsa-sha256; t=1797259934; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=j+U1m25dJN1yDqgQtZqS9OkDwpuCPDNj8MDVzJMw0S4RhCB60Wrc+QQvQFKvVrfw1X
+    bJ+mpJk9iNN/qFvtPY9uSxPMgGLUuui+TzhygtD/WsiQY76LXhfRRIlM6XiP2eOyMybD
+    momLrdwadPGy6sJhBjPSCWY/RHdrjQHl9y/CAlZr9egiKV7POOrjcahInazNpG6JZb7S
+    qXJLQhbn2dARv2jelZo3KvfcNSYaEm2fP5pjv8LtnVgqbeUx+MS3rC97HGmbbrsS/ZzF
+    z0RZNkUvfp5PioGYuh9mdmOf3DNemnHLNyvfiZMkGARiMh6almZxbkzmgMs+L4APrXbe
+    TwyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797259934;
+    s=strato-dkim-0002; d=strato.com;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=6TklVzQrL/eHRqqWZdRKEufs8vlDdDk9WnEab06uokw=;
+    b=eMvhWMuKh11grLeTJDpMtVxg5eFIGYYiZrEb1jMz5Pl44Oyptnenou/XPeQ40iUyb8
+    3U77TRCsFr8u14I9DN6FSTrx6i/R5mDRYByQtRdl/kLBeFwGijT4NT9UJiJ2OmNpFoFu
+    /NlEFTDBYJrwotCORS33l78sAqqGQZu4ntSs4XwD5DNEQUsXK0dkeWAQMepW3Jq8zs9P
+    DuMeLpkW+3tyeC6lIaB6TvpPalwwwm1Htt28r8m4Mzd+d6ieUtKgJY3uJq2EtqbAAFMw
+    s7tgEExOgd+wAF4aH0LeDuPWzG9B9QPUeO7YkbAIE/yHeKn5KCt3QNPe7y3PuCQnj8By
+    5lfg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797259934;
+    s=strato-dkim-0002; d=ommer.net;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=6TklVzQrL/eHRqqWZdRKEufs8vlDdDk9WnEab06uokw=;
+    b=j6PBwdEI1MT2fpN2HQisGSvXR6LQ41x08nQHKuEabgImVosJHkPADSkOy/EhFg2zFC
+    FIjT5zoxgXBIo7X14NiFHBli+cScaDk1OKPO9UOGsfCOUtm938LaauG3THFLtUy9URRu
+    lSXnlE7CDrdI9+Q5d+zA4YsIbMpEAzvZRwnDAqC+KJ0vDMQwfSEIuibYbRgqc2gJ4P9N
+    oMpkq3sy07/kuJto+y20kaOyOxNoQOPALuOngwb3Oo+Tht/ylHTQmzjmia4XRDzN0zy4
+    vTinzvT7ELLOKEF6hng8ecxZursQlzPZpxSuvVsf1mJbuXc3PE9cn3X+nfYPdZOLMeV8
+    0taw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797259934;
+    s=strato-dkim-0003; d=ommer.net;
+    h=References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Cc:Date:
+    From:Subject:Sender;
+    bh=6TklVzQrL/eHRqqWZdRKEufs8vlDdDk9WnEab06uokw=;
+    b=tIDT3sjUKWLeEGI76Vqy3QHuM/2yI3bj/Gi0YjEVSxtXSxsKmHiH+Dvl3HIOdgp/W2
+    KpBdJjcKZrsfrIcQOjBw==
+X-RZG-AUTH: ":JGkKZ0mIdPJLfj3rk5MOrv6kH/tvwFubxUqMvsWOyVXJkOABZnPqvKUss3I8QV91KLjBa47ZlsRjeCgMjo/lM7i3mRhdRA=="
+Received: from localhost.localdomain
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id n2f42d2BEEqEPyC
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Mon, 14 Dec 2026 15:52:14 +0100 (CET)
+From: Henri Ommer <henri@ommer.net>
+To: dmitry.torokhov@gmail.com,
+	job@noorman.info
+Cc: Frank.Li@nxp.com,
+	conor+dt@kernel.org,
+	krzk+dt@kernel.org,
+	robh@kernel.org,
+	linux-input@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Henri Ommer <henri@ommer.net>
+Subject: [PATCH v4 2/3] input: himax_hx83112b: Make reset optional
+Date: Mon, 14 Dec 2026 15:52:06 +0100
+Message-ID: <20261214145207.7626-3-henri@ommer.net>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214145207.7626-1-henri@ommer.net>
+References: <20261214145207.7626-1-henri@ommer.net>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,335 +110,41 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:33:54 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] Input: aw86224: use-after-free of haptics in play_work on
-  device unbind
-- [Medium] Input: aw86224: REGCACHE_MAPLE omits volatile regs and elides
-  RAM mode write
-- [Medium] Input: aw86224: aw86224_resume() omits hardware and SRAM
-  re-init on restore
-- [Medium] Input: aw86224: race between aw86224_close() and play_work on
-  haptics->running
-- [Medium] Input: aw86224: aw86224_suspend() does not disable
-  client->irq
-- [Medium] Input: aw86224: aw86224_irq() returns IRQ_HANDLED on empty
-  status and floods
-- [Low] Input: aw86224: aw86224_suspend() ignores aw86224_stop() errors
-- [Low] Input: aw86224: data race and TOCTOU on haptics->level in
-  play_work
---
+Some versions of Himax touchscreen chips do not have a reset GPIO. The
+vendor driver only resets these chips for firmware flashes (which aren't
+implemented in this driver) so resets can be skipped.
 
-commit d2ca28451efe604589a767f1151445e0e97723ea
-Author: Gergo Koteles <soyer@irl.hu>
+Signed-off-by: Henri Ommer <henri@ommer.net>
+---
+ drivers/input/touchscreen/himax_hx83112b.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Input: aw86224 - add driver for Awinic AW86224
+diff --git a/drivers/input/touchscreen/himax_hx83112b.c b/drivers/input/touchscreen/himax_hx83112b.c
+index 345ece27fe74..edf651976f2e 100644
+--- a/drivers/input/touchscreen/himax_hx83112b.c
++++ b/drivers/input/touchscreen/himax_hx83112b.c
+@@ -132,6 +132,9 @@ static int himax_bus_read(struct himax_ts_data *ts, u32 address, void *dst,
+ 
+ static void himax_reset(struct himax_ts_data *ts)
+ {
++	if (!ts->gpiod_rst)
++		return;
++
+ 	gpiod_set_value_cansleep(ts->gpiod_rst, 1);
+ 
+ 	/* Delay copied from downstream driver */
+@@ -349,7 +352,7 @@ static int himax_probe(struct i2c_client *client)
+ 		return error;
+ 	}
+ 
+-	ts->gpiod_rst = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	ts->gpiod_rst = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+ 	error = PTR_ERR_OR_ZERO(ts->gpiod_rst);
+ 	if (error) {
+ 		dev_err(dev, "Failed to get reset GPIO: %d\n", error);
+-- 
+2.56.1
 
-This commit adds an I2C input force-feedback driver for the Awinic AW86224
-LRA haptic controller using RAM playback mode.
-
-> diff --git a/drivers/input/misc/aw86224.c b/drivers/input/misc/aw86224.c
-> new file mode 100644
-> index 0000000000000..a98775ab1899f
-> --- /dev/null
-> +++ b/drivers/input/misc/aw86224.c
-
-[ ... ]
-
-> +static const struct regmap_range aw86224_volatile_registers[] =3D {
-> +	regmap_reg_range(AW86224_SYSINT_REG, AW86224_SYSINT_REG),
-> +	regmap_reg_range(AW86224_GLBRD5_REG, AW86224_GLBRD5_REG),
-> +	regmap_reg_range(AW86224_RAMDATA_REG, AW86224_RAMDATA_REG),
-> +};
-> +
-> +static const struct regmap_access_table aw86224_volatile_table =3D {
-> +	.yes_ranges =3D aw86224_volatile_registers,
-> +	.n_yes_ranges =3D ARRAY_SIZE(aw86224_volatile_registers),
-> +};
-> +
-> +static const struct reg_default aw86224_regmap_defs[] =3D {
-> +	{ AW86224_PLAYCFG2_REG,		0x80 },
-> +	{ AW86224_PLAYCFG3_REG,		0x04 },
-> +	{ AW86224_PLAYCFG4_REG,		0x00 },
-> +	{ AW86224_WAVCFG9_REG,		0x00 },
-> +	{ AW86224_RAMADDRH_REG,		0x00 },
-> +	{ AW86224_RAMADDRL_REG,		0x00 },
-> +	{ AW86224_SYSCTRL1_REG,		0x04 },
-> +	{ AW86224_SYSCTRL2_REG,		0x28 },
-> +	{ AW86224_SYSCTRL7_REG,		0x14 },
-> +};
-> +
-> +static const struct regmap_config aw86224_regmap_config =3D {
-> +	.reg_bits =3D 8,
-> +	.val_bits =3D 8,
-> +	.max_register =3D 0x80,
-> +	.cache_type =3D REGCACHE_MAPLE,
-> +	.reg_defaults =3D aw86224_regmap_defs,
-> +	.num_reg_defaults =3D ARRAY_SIZE(aw86224_regmap_defs),
-> +	.volatile_table =3D &aw86224_volatile_table,
-> +};
-
-[Severity: Medium]
-Does pre-populating AW86224_PLAYCFG3_REG with 0x04 in aw86224_regmap_defs
-cause aw86224_play_mode(AW86224_RAM_MODE) to skip writing PLAYCFG3 in
-hardware?
-
-Because bits 1:0 of 0x04 are already AW86224_PLAYCFG3_PLAY_MODE_RAM (0),
-regmap_update_bits() reads 0x04 from REGCACHE_MAPLE, computes tmp =3D=3D or=
-ig,
-and elides the I2C write completely without ever reading or updating the
-chip register.
-
-In addition, self-clearing reset/trigger registers (AW86224_RSTCFG_REG and
-AW86224_PLAYCFG4_REG) and auto-incrementing SRAM pointer registers
-(AW86224_RAMADDRH_REG and AW86224_RAMADDRL_REG) are missing from
-aw86224_volatile_registers, so REGCACHE_MAPLE retains stale values such as
-AW86224_RSTCFG_SOFTRST (0xaa) and stale GO/STOP or SRAM address values.
-
-Finally, because _regmap_write() updates the cache before the bus transfer,
-a transient I2C write error in aw86224_play_mode(AW86224_STANDBY_MODE)
-leaves AW86224_SYSCTRL2_STANDBY set in cache, causing later non-forced
-regmap_set_bits() calls to skip asserting standby in hardware.
-
-[ ... ]
-
-> +static int aw86224_haptics_play(struct input_dev *dev, void *data, struc=
-t ff_effect *effect)
-> +{
-> +	struct aw86224_data *haptics =3D input_get_drvdata(dev);
-> +	int level;
-> +
-> +	level =3D effect->u.rumble.strong_magnitude;
-> +	if (!level)
-> +		level =3D effect->u.rumble.weak_magnitude;
-> +
-> +	haptics->level =3D level;
-> +
-> +	schedule_work(&haptics->play_work);
-> +
-> +	return 0;
-> +}
-> +
-> +static int aw86224_update_gain(struct aw86224_data *haptics)
-> +{
-> +	return regmap_write(haptics->regmap,
-> +			    AW86224_PLAYCFG2_REG,
-> +			    haptics->level * AW86224_PLAYCFG2_GAIN_MAX / USHRT_MAX);
-> +}
-
-[ ... ]
-
-> +static void aw86224_close(struct input_dev *input)
-> +{
-> +	struct aw86224_data *haptics =3D input_get_drvdata(input);
-> +	struct device *dev =3D &haptics->client->dev;
-> +	int err;
-> +
-> +	cancel_work_sync(&haptics->play_work);
-> +
-> +	err =3D aw86224_stop(haptics);
-> +	if (err)
-> +		dev_err(dev, "Failed to close the Driver: %d\n", err);
-> +}
-
-[Severity: Medium]
-Can aw86224_close() race with aw86224_haptics_play_work() on
-haptics->running and the play/stop register sequences?
-
-input_inhibit_device() calls dev->close() while dev->users is still
-non-zero and without stopping ml->timer, and ml_effect_timer() invokes
-aw86224_haptics_play() under dev->event_lock rather than dev->mutex:
-
-CPU0                              CPU1 (<softirq> / kworker)
-input_inhibit_device()
-  aw86224_close()
-    cancel_work_sync(&play_work)
-                                  ml_effect_timer()
-                                    aw86224_haptics_play()
-                                      schedule_work(&play_work)
-    aw86224_stop()
-      regmap_write(..., STOP)     aw86224_haptics_play_work()
-      aw86224_wait_enter_standby()  aw86224_play_sine()
-                                      regmap_write(..., GO)
-      haptics->running =3D false        haptics->running =3D true  <-- race
-
-Because regmap->mutex only serializes individual transfers, the two
-multi-register sequences interleave, which can make
-aw86224_wait_enter_standby() time out or leave the actuator vibrating
-after aw86224_close() returns.
-
-> +static void aw86224_haptics_play_work(struct work_struct *work)
-> +{
-> +	struct aw86224_data *haptics =3D
-> +		container_of(work, struct aw86224_data, play_work);
-> +	struct device *dev =3D &haptics->client->dev;
-> +	int err;
-> +
-> +	if (haptics->level)
-> +		if (!haptics->running)
-> +			err =3D aw86224_play_sine(haptics);
-> +		else
-> +			err =3D aw86224_update_gain(haptics);
-> +	else
-> +		err =3D aw86224_stop(haptics);
-> +
-> +	if (err)
-> +		dev_err(dev, "Failed to execute work command: %d\n", err);
-> +}
-
-[Severity: Low]
-Is there a data race and TOCTOU on haptics->level between
-aw86224_haptics_play() and aw86224_haptics_play_work()?
-
-aw86224_haptics_play() writes haptics->level under input_dev->event_lock,
-while aw86224_haptics_play_work() and aw86224_update_gain() perform plain
-unlocked reads.  If a concurrent stop sets haptics->level to 0 during the
-sleeping I2C transfers in aw86224_play_sine(), aw86224_update_gain() writes
-zero gain and aw86224_play_sine() still triggers AW86224_PLAYCFG4_GO.
-
-Snapshotting haptics->level once into a local u16 at the start of
-aw86224_haptics_play_work() (using READ_ONCE()/WRITE_ONCE() or under
-input_dev->event_lock) and passing it to aw86224_play_sine() and
-aw86224_update_gain() avoids both issues.
-
-[ ... ]
-
-> +static irqreturn_t aw86224_irq(int irq, void *data)
-> +{
-> +	struct aw86224_data *haptics =3D data;
-> +	struct device *dev =3D &haptics->client->dev;
-> +	unsigned int reg_val;
-> +	int err;
-> +
-> +	err =3D regmap_read(haptics->regmap, AW86224_SYSINT_REG, &reg_val);
-> +	if (err) {
-> +		dev_err(dev, "Failed to read SYSINT register: %d\n", err);
-> +		return IRQ_NONE;
-> +	}
-> +
-> +	if (reg_val & AW86224_SYSINT_UVLI)
-> +		dev_err(dev, "Received an Under Voltage Lock Out interrupt\n");
-> +	if (reg_val & AW86224_SYSINT_OCDI)
-> +		dev_err(dev, "Received an Over Current interrupt\n");
-> +	if (reg_val & AW86224_SYSINT_OTI)
-> +		dev_err(dev, "Received an Over Temperature interrupt\n");
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Medium]
-Should aw86224_irq() return IRQ_NONE when no interrupt status bits are set
-in reg_val?
-
-Returning IRQ_HANDLED unconditionally advances desc->threads_handled in
-note_interrupt(), defeating the spurious-IRQ detector if the interrupt line
-gets stuck.  In addition, using dev_err_ratelimited() instead of dev_err()
-here avoids flooding dmesg and stalling consoles during repeated faults or
-I2C errors.
-
-[ ... ]
-
-> +	INIT_WORK(&haptics->play_work, aw86224_haptics_play_work);
-
-[Severity: High]
-Can unbinding the device cause a use-after-free of haptics and
-haptics->regmap in aw86224_haptics_play_work()?
-
-If userspace has an active FF effect on an inhibited input device when the
-driver is unbound, evdev_cleanup() schedules play_work via
-input_flush_device() and then skips aw86224_close() because dev->inhibited
-is true:
-
-CPU0                                CPU1 (kworker)
-devm_input_device_unregister()
-  __input_unregister_device()
-    evdev_cleanup()
-      input_flush_device()
-        aw86224_haptics_play()
-          schedule_work(&play_work)
-      input_close_device()
-        /* skips aw86224_close() */
-devm_regmap_release()
-devm_kfree(haptics)
-                                    aw86224_haptics_play_work()
-                                      haptics->regmap  <-- use-after-free
-
-Initializing play_work with devm_work_autocancel() before
-input_register_device() cancels it in devres LIFO order right after
-__input_unregister_device() shuts down ml->timer and before regmap and
-haptics are freed.
-
-[ ... ]
-
-> +static int aw86224_suspend(struct device *dev)
-> +{
-> +	struct aw86224_data *haptics =3D dev_get_drvdata(dev);
-> +
-> +	if (haptics->suspend)
-> +		return 0;
-> +
-> +	disable_work_sync(&haptics->play_work);
-> +	aw86224_stop(haptics);
-
-[Severity: Low]
-Should aw86224_suspend() check the return value of aw86224_stop()?
-
-If stopping playback fails during suspend, the error is silently dropped
-(and a fallback aw86224_play_mode() failure is not logged), haptics->running
-stays true, and the actuator can keep vibrating into suspend.  If
-aw86224_suspend() propagates the error, it will also need to call
-enable_work(&haptics->play_work) on the error path.
-
-Separately, haptics->suspend appears redundant because
-DEFINE_SIMPLE_DEV_PM_OPS pairs suspend and resume and nothing else checks
-it.
-
-> +	haptics->suspend =3D true;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should aw86224_suspend() disable client->irq (and aw86224_resume()
-re-enable it)?
-
-Child .suspend() callbacks run before the parent I2C adapter's .suspend(),
-whereas suspend_device_irqs() runs later in dpm_suspend_noirq().  On
-adapters that call i2c_mark_adapter_suspended() in .suspend(), an interrupt
-arriving in that window runs aw86224_irq() -> regmap_read() and triggers
-dev_WARN("Transfer while suspended") and -ESHUTDOWN in
-__i2c_check_suspended().
-
-> +static int aw86224_resume(struct device *dev)
-> +{
-> +	struct aw86224_data *haptics =3D dev_get_drvdata(dev);
-> +
-> +	if (!haptics->suspend)
-> +		return 0;
-> +
-> +	haptics->suspend =3D false;
-> +	enable_work(&haptics->play_work);
-> +
-> +	return 0;
-> +}
-> +
-> +static DEFINE_SIMPLE_DEV_PM_OPS(aw86224_pm_ops,
-> +				aw86224_suspend,
-> +				aw86224_resume);
-
-[Severity: Medium]
-Does aw86224_resume() need to re-initialize the chip registers, reload the
-SRAM waveform, and resync the regmap cache on restore?
-
-DEFINE_SIMPLE_DEV_PM_OPS wires .restore to aw86224_resume().  After
-hibernation or any power-gated suspend, volatile chip SRAM loses the
-uploaded waveform and hardware registers reset to power-on defaults (losing
-AW86224_SYSINTM_REG and AW86224_SYSCTRL7_GAIN_BYPASS), while REGCACHE_MAPLE
-retains pre-suspend values so later regmap_update_bits() calls such as
-AW86224_WAVCFG9_REG are skipped and playback reads uninitialized SRAM.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797256849.gi=
-t.soyer@irl.hu?part=3D2

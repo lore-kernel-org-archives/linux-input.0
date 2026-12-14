@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284597;
-	b=K/+cVIRNEgtX1d2BZxoTM9BI+zdla50J+7a/xqiqhN8Snwg0l0w0+m9hgH4WZRpmtWy+
-	 oM/CDWt+gVKF77tez66EhVULk/wXPyGPf8RGbTzXoCZ7K5stic+4gG0gUSPxl8lt0S3xh
-	 oHDGL9qQ3XgtaVtK1qmt71vaUCalxXPbekT+WbuARs3W063DPgDN1AUyTnns3iduwZY1l
-	 OASWdOgL72qhLY1ORsauVqUfJ6XDVDnRAgr6Yh46xLi2ZifkXuP1vJEIgXreHQ0eX5coB
-	 F9yXglZOFkO2vaqNH561TwHV28soWE4nTMqBTjMsearpaQQzZ9dxF7aOlo7iemBHkLA==
+	t=1797284849;
+	b=WT2FLdiVBk3JI1eT9YnGaP+4pDC/hpwjvJcO4MxurSE2b+1/hr2PU6kXG2kBIIlasP/g
+	 KP1EPBHhjgalvG2DOTdQWul8K0xm0wesJ0ZC3QI2GT1m5rb0tn6ADR8tnC0lQcz8+wCvO
+	 6wn2vyRwM3nTczbBr/XK3FNRfliWxEaDTJ4zzWEx5ZiMwnsHavVhP+h0erAmNUwVUxeBm
+	 QWyDFYFfiF/O4iugRG8OEuG5zjR1CB0JmQX/G2TNfSmnsHGU7UzA94gQYeopnDlhpbnuy
+	 n2yeWk0AkUP+sAoc/C79+t2Hxa4G5VS+zraXhKty7kPgWy9a+kiYtLkGvIBSw7Ufcrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284849;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=Wsvjp1bmNw5KkNR5Fa5zTxwuq7Vh7sHyjx6Xuca+w6w=;
-	b=HzRb9IQN/lA0J4h2s7GnK5ZVHR3ZsV+uV0Zx2GnpWxoln8vcYefzdd/nrtf3NYTv9H5t
-	 lyHmA7fFfZOHuWbIj+O1+Sht4YgKy7C7kCq+tecqDVw/H6px1jlqLasr5EPzmQQA56/Eu
-	 +rsb9e0WXK7bGKpO1KW+xb1bnH011nV8q8Tlpv52IIkdgo2+8cwPEShn3502caOGKmXFl
-	 jy2HlByrTD+CbQVgQanXysVQTif5pX84Z7oST776nkHY8A9MYdwCV5DdStcgQiiYETrOY
-	 gtCzinaq0jKORzsT5KeroqU8Df+xK+hCk29nxdtSX/bZaAGtXwzQrih+mnpcBT7RdgA==
+	bh=C5tM8Kd31R8vpY8z6YMoC0sTAc/L+dolvtoTyP+IbxM=;
+	b=sj5z4neIm4Eydwhgz1QCa96q2QJxttfiMUUUbWt5tqme8rFTeTnOx+JKBlmM+vU8RCqc
+	 7EMkc4prJyWYxML//0M9PxJB1b6O9Dd4LScznv1TIccYBEH1eq0nhvbqCWM8SuCPb6GPi
+	 Zd+jdWJ7vcYqCcvEXEsyw0ROTn8/Y8R+J4InTdZ04EUO+49pwyGN4SsbRauK0uiEYxf4n
+	 JfvF62bhFCTdiEt4Tj+k9dh6IdPBf4gtAkCXaPbf5Z2ZKCzXLDdi//GhOn2TaEbNzF+aB
+	 mxFo9DiTjNugY2AakUaBRVcTowDyoIF4F+qsYeGrg+jL/es6VCiLPmPZuzn7UUdXC8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbpWaXbH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIQnAzVU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202B7606A331;
-	Mon, 14 Dec 2026 21:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D34F606A31D;
+	Mon, 14 Dec 2026 21:47:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbpWaXbH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291941F00936;
-	Mon, 14 Dec 2026 21:43:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIQnAzVU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1021F00936;
+	Mon, 14 Dec 2026 21:47:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284596;
-	bh=Wsvjp1bmNw5KkNR5Fa5zTxwuq7Vh7sHyjx6Xuca+w6w=;
+	s=k20260515; t=1797284848;
+	bh=C5tM8Kd31R8vpY8z6YMoC0sTAc/L+dolvtoTyP+IbxM=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=gbpWaXbHD97I3bIDemqXXVD5/r4sL92j1belSOjrTUHVWWKtMIQhLvQ8j+CkbQ/vc
-	 /ZUNPK6NKAs10JzIEP7GYGQl0MJX/lmld9icz7sOtE4nbG3wnfyDwvDB2YCgMULdSU
-	 sPJC6Iuo5FG5PsNTM51THsWWb35qEYwgrC5BM5HsZW74t3Y5Ro+GasP9R4hJL9dWdg
-	 XET6211WzpkIe+1YMgIgb5ApRSv3Lf8UTLvi9TdAIoJMTJp7m1Zu4d6p+1vlTDODrR
-	 bQ2vff8sZaxmxCYZrqkJolD6b85OnNcENI8Xsoy/bv32T/3OszS2x5hs5JI/I6XYFF
-	 xPVofXXR7FvgA==
-Date: Mon, 14 Dec 2026 22:43:13 +0100 (CET)
+	b=lIQnAzVU12P2oz/BOlaB4YbCJ1paVHZuiiamUrlV4TKVVFlaNjDfhywu7vp68kdsL
+	 RIz8ni3Czm9EbRhJ0YxjDK0SC6axJtWz5OWKWKSmJR07I93xLNxXNJEgXFXkHX/SnY
+	 Y2X44bLkVkyv7qNfTQMWMHeMc7L1QYk6Uovvci8KSbY4e6MB1hym3RYfY5gf9fZMYp
+	 SmPnSf+vZ4n1lRP0TBGe4/Gsb12TpVSWD48g1vNRU3CgJSha61VfWJ0DSVG5MmmERE
+	 NqCHhuxELwQOSv0GWHLbjwTioGAeC2UR1dWg+JX4q/hgzSVO1pt1VCpr+B6iD0zWj1
+	 tugqG5I6rz58A==
+Date: Mon, 14 Dec 2026 22:47:26 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Felix Plamper <felix@plamper.org>
-cc: linux-input@vger.kernel.org, regressions@leemhuis.info, bentiss@kernel.org, 
-    edouglas7358@gmail.com, hadess@hadess.net, regressions@lists.linux.dev, 
-    bluearch@t-online.de, erikhakan@gmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH] HID: logitech-hidpp: map Signature M650 side buttons to
- BTN_SIDE/BTN_EXTRA
-In-Reply-To: <010201a25a0e840e-04673503-7183-48df-b9dd-cdef0c557843-000000@eu-west-1.amazonses.com>
-Message-ID: <pq6p1883-rq3r-8rr3-3q2q-6snn3r866607@xreary.bet>
-References: <80698ae4-fc25-4813-9bd7-ad423a2ddcf8@leemhuis.info> <010201a25a0e840e-04673503-7183-48df-b9dd-cdef0c557843-000000@eu-west-1.amazonses.com>
+To: Gururaj Naik <gururajnaik166@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, 
+    Basavaraj Natikar <bnatikar@amd.com>, 
+    Basavaraj Natikar <basavaraj.natikar@amd.com>, 
+    Sandeep Singh <Sandeep.singh@amd.com>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] HID: amd_sfh: Restrict DMA to 32 bits and add
+ Dell Inspiron 7405 quirk
+In-Reply-To: <20261212073109.16992-1-gururajnaik166@gmail.com>
+Message-ID: <94no8077-r8nr-r693-rp6p-s9s349ooq8s7@xreary.bet>
+References: <20261212073109.16992-1-gururajnaik166@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,25 +63,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Wed, 9 Dec 2026, Felix Plamper wrote:
+On Sat, 12 Dec 2026, Gururaj Naik wrote:
 
-> Diverting the Signature M650 side buttons via HID++ 2.0 mapped controls
-> 0x0053 and 0x0056 to BTN_BACK and BTN_FORWARD instead of BTN_SIDE and
-> BTN_EXTRA, breaking standard Back/Forward navigation in Wayland
-> compositors, GTK, and browsers.
+> This two-patch series fixes 64-bit DMA corruption in amd_sfh and enables
+> working sensors on the Dell Inspiron 7405 2-in-1 (AMD Ryzen 7 4700U
+> Renoir, PCI ID 1022:15e4 rev 00, BIOS 1.20.0):
 > 
-> Map them to BTN_SIDE and BTN_EXTRA to =
-> match standard mouse button
-> behavior and USB dongle behavior while =
-> preserving press/release timing.
+> 1. Restrict coherent and streaming DMA unconditionally to 32 bits
+>    (DMA_BIT_MASK(32)) in amd_mp2_pci_probe(), avoiding >4 GiB allocations
+>    and memory corruption in identity/no-IOMMU or forcedac configurations.
+> 2. Add a dmi_sfh_table[] quirk for "Dell Inc." / "Inspiron 7405 2n1"
+>    calling mp2_disable_intr so MP2 firmware acknowledges sensor commands.
 > 
-> Fixes: 81a2f7801c11 ("HID: =
-> logitech-hidpp: enable reprogrammable buttons on Signature M650")
-> Reported-by: Felix Plamper <felix@plamper.org>
-> Closes: https://lore.kernel.=
-> org/r/74ce70a8-8faf-4bf0-8967-e5b4a4418ced@plamper.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Felix Plamper <felix@plamper.org>
+> Both patches are based on hid.git for-next (commit 563171caffa8).
+> Validated on Arch Linux kernel 7.2.9 using an out-of-tree build with
+> these changes: all four advertised sensors (accel_3d, gyro_3d, magn_3d,
+> and op_idx) enable with DMA addresses below 4 GiB and stream cleanly via
+> IIO with no MCE or memory corruption faults.
+> 
+> Changes in v3:
+> - Rebased onto hid.git for-next (commit 563171caffa8).
+> - Per Basavaraj Natikar's review, changed Patch 1 subject to "Restrict
+>   DMA to 32 bits", removed the mp2_ver >= MP2_VER_1_1 conditional so
+>   DMA_BIT_MASK(32) applies unconditionally, and updated the commit
+>   message to reflect the identity vs. translated IOMMU findings.
+> 
+> Changes in v2:
+> - Dropped the HID report routing fix already queued via for-7.4/amd_sfh.
+> - Replaced the global intr_disable = false change with a targeted DMI
+>   quirk in dmi_sfh_table[].
+> - Added Fixes tags and corrected patch formatting.
+> 
+> Link: https://lore.kernel.org/linux-input/20261127044717.129941-1-gururajnaik166@gmail.com/ [v2]
+> Link: https://lore.kernel.org/linux-input/20261113213533.13139-1-gururajnaik166@gmail.com/ [v1]
+> 
+> Gururaj Naik (2):
+>   HID: amd_sfh: Restrict DMA to 32 bits
+>   HID: amd_sfh: Add DMI quirk for Dell Inspiron 7405 2-in-1
 
 Applied, thanks.
 

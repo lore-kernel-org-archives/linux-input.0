@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284449;
-	b=I0FiGlReOB6m7CQ0zoJ7xB+B5mIoxS+n6ipGMDEIQc02ttpkcYpeidgzO6jRL13Bvhhf
-	 oxxwX09ycqbAzSfvca6sZ6ize05GPkQWdOYx6ONUgDsRadBC9zQfxMeH2qB3igpRCd2Ti
-	 M6ZmkBDKKJ6qjZB6VybWsrDSbtgFMUnPH9uGo2BWNW9SA8Gv3iE6l3wb1AeSqAzVNAoYL
-	 LugmpSVGgZv1NXzDxtEbnEeY/8bfpoFH7KwhFiKPQc82XV6r4RoaTKaO5glV7j5DPuLD6
-	 MQZ9VAuGcia/dTDTJiC/4WOcfVlufdCzCYy3l6824Mp2YSoE+466G5X+BoK9eD1/V+g==
+	t=1797284597;
+	b=K/+cVIRNEgtX1d2BZxoTM9BI+zdla50J+7a/xqiqhN8Snwg0l0w0+m9hgH4WZRpmtWy+
+	 oM/CDWt+gVKF77tez66EhVULk/wXPyGPf8RGbTzXoCZ7K5stic+4gG0gUSPxl8lt0S3xh
+	 oHDGL9qQ3XgtaVtK1qmt71vaUCalxXPbekT+WbuARs3W063DPgDN1AUyTnns3iduwZY1l
+	 OASWdOgL72qhLY1ORsauVqUfJ6XDVDnRAgr6Yh46xLi2ZifkXuP1vJEIgXreHQ0eX5coB
+	 F9yXglZOFkO2vaqNH561TwHV28soWE4nTMqBTjMsearpaQQzZ9dxF7aOlo7iemBHkLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284597;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uLvz3GKJT2i5fd82txajQteNfTmDLFTPjKyWHkxt41Q=;
-	b=lRLd0dwgUPZS0fT+L/+3UdRKCYaWfaVIPVoDMkSDIaLmgYkVkUJK7hzn/42RYMF2lxWD
-	 0f5zRZegfUh+YUEjn04GYj6S+w67g1BLZvutJcMRCsoHtOGYcwnS+X788t7djvYGUev05
-	 u7K5vkVPLi6svoiKGOad+4yOWPQ2cFcad3cfwv3AsQIWv3SO5ZViy+7RdjvewlioR7faT
-	 njKlNRAMc2D6WBoK+RM7tGpxFzszTB/yFwfVaMFquwY/Z8Ihb482A9XzYU6anCwFNEnnt
-	 VI+JVTgdWkhmAX7vA8OU1ZzvLpNRL0dZR8MIijpR6w2P09dNh7lyCD4IJJ/PLioCVnw==
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=Wsvjp1bmNw5KkNR5Fa5zTxwuq7Vh7sHyjx6Xuca+w6w=;
+	b=HzRb9IQN/lA0J4h2s7GnK5ZVHR3ZsV+uV0Zx2GnpWxoln8vcYefzdd/nrtf3NYTv9H5t
+	 lyHmA7fFfZOHuWbIj+O1+Sht4YgKy7C7kCq+tecqDVw/H6px1jlqLasr5EPzmQQA56/Eu
+	 +rsb9e0WXK7bGKpO1KW+xb1bnH011nV8q8Tlpv52IIkdgo2+8cwPEShn3502caOGKmXFl
+	 jy2HlByrTD+CbQVgQanXysVQTif5pX84Z7oST776nkHY8A9MYdwCV5DdStcgQiiYETrOY
+	 gtCzinaq0jKORzsT5KeroqU8Df+xK+hCk29nxdtSX/bZaAGtXwzQrih+mnpcBT7RdgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjxMAl25;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbpWaXbH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03233606A68C;
-	Mon, 14 Dec 2026 21:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202B7606A331;
+	Mon, 14 Dec 2026 21:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjxMAl25
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EE81F01566;
-	Mon, 14 Dec 2026 21:40:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbpWaXbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291941F00936;
+	Mon, 14 Dec 2026 21:43:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284448;
-	bh=uLvz3GKJT2i5fd82txajQteNfTmDLFTPjKyWHkxt41Q=;
+	s=k20260515; t=1797284596;
+	bh=Wsvjp1bmNw5KkNR5Fa5zTxwuq7Vh7sHyjx6Xuca+w6w=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=NjxMAl252D3ymFafOpU8ptf0FdNsHdkBQvsVjqv+oj4D2y52EH/hSl6wjRH7kyulr
-	 Q1EKuTZbQv1EAStxMUpZLWuKWKqOt8ERj0F7fly172VnI2HqQyQeDHDVpVAaTpeeNv
-	 yjABW0dRkCHrB8c8G3cijxLBG8U98EAMxs9QrvxPYEoTmqNEKZ31mF71KvbEJE4pxF
-	 Oa1detSG21TGbCf2TbnLSrfwiPaiR1l2l1aGpjmlfYb2by5NhNp63ylyNBhfxAlF3x
-	 HIxIvlxeDcUvUrdNOZjz64SU463jg67DndTKa3zOBxKDiExT94Dbe2JiCFtsqBTe/u
-	 OdZxRqUBvZW0w==
-Date: Mon, 14 Dec 2026 22:40:46 +0100 (CET)
+	b=gbpWaXbHD97I3bIDemqXXVD5/r4sL92j1belSOjrTUHVWWKtMIQhLvQ8j+CkbQ/vc
+	 /ZUNPK6NKAs10JzIEP7GYGQl0MJX/lmld9icz7sOtE4nbG3wnfyDwvDB2YCgMULdSU
+	 sPJC6Iuo5FG5PsNTM51THsWWb35qEYwgrC5BM5HsZW74t3Y5Ro+GasP9R4hJL9dWdg
+	 XET6211WzpkIe+1YMgIgb5ApRSv3Lf8UTLvi9TdAIoJMTJp7m1Zu4d6p+1vlTDODrR
+	 bQ2vff8sZaxmxCYZrqkJolD6b85OnNcENI8Xsoy/bv32T/3OszS2x5hs5JI/I6XYFF
+	 xPVofXXR7FvgA==
+Date: Mon, 14 Dec 2026 22:43:13 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: =?ISO-8859-15?Q?Yannick_M=FCller?= <mail@ynnk.dev>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    linux-usb@vger.kernel.org
-Subject: Re: [PATCH] HID: usbhid: drop pending output reports in
- usbhid_stop()
-In-Reply-To: <20261127084612.222563-1-mail@ynnk.dev>
-Message-ID: <5q39o7s1-r621-or89-6r14-n98r0n8s71q1@xreary.bet>
-References: <20261127084612.222563-1-mail@ynnk.dev>
+To: Felix Plamper <felix@plamper.org>
+cc: linux-input@vger.kernel.org, regressions@leemhuis.info, bentiss@kernel.org, 
+    edouglas7358@gmail.com, hadess@hadess.net, regressions@lists.linux.dev, 
+    bluearch@t-online.de, erikhakan@gmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH] HID: logitech-hidpp: map Signature M650 side buttons to
+ BTN_SIDE/BTN_EXTRA
+In-Reply-To: <010201a25a0e840e-04673503-7183-48df-b9dd-cdef0c557843-000000@eu-west-1.amazonses.com>
+Message-ID: <pq6p1883-rq3r-8rr3-3q2q-6snn3r866607@xreary.bet>
+References: <80698ae4-fc25-4813-9bd7-ad423a2ddcf8@leemhuis.info> <010201a25a0e840e-04673503-7183-48df-b9dd-cdef0c557843-000000@eu-west-1.amazonses.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,39 +59,31 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Type: text/plain; charset=US-ASCII
 
-On Fri, 27 Nov 2026, Yannick M=FCller wrote:
+On Wed, 9 Dec 2026, Felix Plamper wrote:
 
-> Each entry of the queue (usbhid->out[]) points to the
-> struct hid_report it was built from. The queue lives in struct
-> usbhid_device, which exists as long as usbhid is bound to the USB
-> interface. The reports only live as long as one HID driver binding:
-> hid_device_remove() frees them with hid_close_report() right after the
-> driver has stopped the device.
->=20
-> usbhid_stop() empties the control queue but not the output queue, and
-> usbhid_start() does not reset it. Output reports that are still queued
-> when the HID driver is unbound, for example because the device has not
-> completed its interrupt-OUT transfers, therefore survive a rebind. The
-> first output report after the next usbhid_start() restarts the queue at
-> the old tail. hid_submit_out() then reads the stale report which
-> at this point has already been freed resulting in a use-after-free.
->=20
-> Drain the output queue in usbhid_stop() along with the control queue.
-> Make hid_irq_out() leave outtail alone when the queue is already empty,
-> so that the completion of the URB killed right afterwards cannot move
-> outtail past outhead.
->=20
-> Fixes: a7197c2e4120 ("HID: Handle driver-specific device descriptor in co=
-re")
+> Diverting the Signature M650 side buttons via HID++ 2.0 mapped controls
+> 0x0053 and 0x0056 to BTN_BACK and BTN_FORWARD instead of BTN_SIDE and
+> BTN_EXTRA, breaking standard Back/Forward navigation in Wayland
+> compositors, GTK, and browsers.
+> 
+> Map them to BTN_SIDE and BTN_EXTRA to =
+> match standard mouse button
+> behavior and USB dongle behavior while =
+> preserving press/release timing.
+> 
+> Fixes: 81a2f7801c11 ("HID: =
+> logitech-hidpp: enable reprogrammable buttons on Signature M650")
+> Reported-by: Felix Plamper <felix@plamper.org>
+> Closes: https://lore.kernel.=
+> org/r/74ce70a8-8faf-4bf0-8967-e5b4a4418ced@plamper.com
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Yannick M=FCller <mail@ynnk.dev>
+> Signed-off-by: Felix Plamper <felix@plamper.org>
 
 Applied, thanks.
 
---=20
+-- 
 Jiri Kosina
 SUSE Labs
 

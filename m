@@ -1,97 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797219053;
-	b=46SpQmeOhfZzTL/df9hUnw3MUp4VmVcHcg2SKA7oOzELiEroIvJZFAAMu/u47lRbyqkp
-	 VmHMPf4yggf99vxenLLxBrcu6ufuaHO0uUg15jhA2Kw17zEkaFpF0mthWXqP7iEhULVaF
-	 4FCVFYknv/GS1HUioCURpZDvtxQut8m85vKWUguU8KzKqHnB+6NkR3GTQCPnVzm/y6+Ud
-	 H8E4kTstpcrgG8evm7AbBnTgEmikjEeGBs1EOuiqW3m4YSBMbC6yK0fKejk3XoTfn7RNO
-	 /GrmYrRXzVQz7y0pzFUsuDKITPBhJUA/676M1uRWv7LaMGCi+L6Pe6qGK9V8+Jh28MA==
+	t=1797221821;
+	b=gwSRBmaF8r5/gPI3pnrUt6RUstH9dyJ7LxRUKIeybEs9OJ34SykEff1EKmTUogIr212h
+	 EOoqqN7eNlA8pFGDG7/uO6J7T2BSUZDu7uyxpuUsO6bJKnBUbpfhQOtwBsck3eo65vqoj
+	 BPk6HxmVEkEAAsmUNCnhZatk38UpAXlaZHMYhI3Cw0TQBVjr1xy59a5QmsyRBNlHhCBjJ
+	 OATxC8GF8U4vFbkxJ8QfZSzB48l1BNG8T/nlulF47Rl/OdS79JRwbsQFeKzd6c+atSRCU
+	 7AYH1plVqlk0VqLRgM/k5au3GhjFiJ2qIBjWVzPHDvbb4agt4JwNb1/fW+N+W1QDVkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221821;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=/RWYoRKKKUAbSoIMVIysxVJFoG6OMH6gbqNU9bMDfzw=;
-	b=2kv4RQOi5KQh05eYICrBkuznrFTuJSJ2l+ukBsjlGlk+wXPE2afJyMtgj+KyQAqhS6K9
-	 b1SwIibiZEWBPN2IqWUJg6P25uGpkwQ9NU4VFtk4re3xVxLwX1pm79Vye3exrNij8uN+m
-	 3OKIbNRBgsm1KVhcPnFyr/KA158NDNEKvPA5Lt5o9/lhSlQ5SrKTWBHVuHYvpJGArPjsH
-	 bMhw10pvW6UWqQjTgdnTDn7gLQVHf1KueDFpXgLnisMXjJXmZEwYi2Qc0/9f2BIEXJnHG
-	 MhQaOzoIxEBE7mukfXmf+6xRLJe7uHNlJUbQypdtJfxyEuZ+pMpEyt2eu+GBAKsknFA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=KODJU+nldOd+uUkPmJZO08iSoxzI0eT2ngRF/tZ1IZg=;
+	b=GYeeUIXy9w2MZpqDWrhEl9rkg2mabimqlbNQU9QpdBPXcMQvd7mfJb/6zwhLmrEDuX2w
+	 UvVOX9BvzeM9+SlnaBNFkyNCz1C/3v8T7Qh9fBr1z1a/1qzRBv8yB2MWfEG+UvZ8ev9dB
+	 AG5V/Jc1Z6teeOg6A+c2G7XmUw3tj5+ZT1nzaXFIZLwV1pI3MtomqJl3xv3AJ8j6BBnW5
+	 Do2xTo3zCXauJcyEfV7vGARxKjZ3TcpYZ1X3aWVGmrwIjvqqwh7T5rkmw4BoPJhiMpyJo
+	 qDXxEsw1sh1pCJWGDJ1ByVP891mxTV9o3WMETxOTEVYa25mazUJ+iK+xr+KgmyqsMHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9gB+spg;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IdidZeSo;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24654606A330
-	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 03:30:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24654606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7978E606A327
+	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 04:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7978E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d9gB+spg
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38692f62b22so4980438eec.0
-        for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 19:30:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IdidZeSo
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-861598e3f88so3857092a34.3
+        for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 20:17:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797219052; x=1797823852; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/RWYoRKKKUAbSoIMVIysxVJFoG6OMH6gbqNU9bMDfzw=;
-        b=d9gB+spgGty6JeaOk+WjljbvAyylaWcKCkBhoC4hUofTFm2ZVhLwzwQkSVTPcG9OxW
-         K70fQQja8upvrix4qvyO/2q6lUK6eBsIXU+8oE/lmsCZBDGCfXdQEYSyQO+LNBch/O5M
-         1XdkKh7JS9nKInmwbaBDlulM+ZTLLAEgRstUt6D7CbYSCEjrQpJHTbPcI9mtqZhS62fL
-         3Uc1Bb3KVF9Z3et3PR47GtN0e0FNk+NmEjohHyXhPcaA2a1ihO0y9qyYQAh5VdhrQNDi
-         eQMK+Ov+afvcFYWK2asNZLcCj12hT0235mSzzxV0Maw2/pRkmWjiI84m4y7dq5UN8nde
-         2rfQ==
+        d=google.com; s=20260707; t=1797221820; x=1797826620; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KODJU+nldOd+uUkPmJZO08iSoxzI0eT2ngRF/tZ1IZg=;
+        b=IdidZeSoYDNBRSq8G2eUQFnA+jtJe/kWfQ7yHEnEicZ8sYjzst032B5oCR0z4A+v8y
+         jO0/8pr+xKt0rU5gLFWnOgfpMCpZzKfRPRmr43mB3+UArMO6esYI9+UdB6WFf4b4Q/Kd
+         grXZU32XLgekff1ZnEh4ZCXtFg/QHn0PXlI7UdCA31B3r8g6eiZLLUqug+R9vc2sZqVM
+         UAa2E6aw+Zm11+f4j2myKvQx5hiIStKRy6Xxn8XNZD1lHW4l9/71mzfzeQlaHWCWw79h
+         aBGl8TZqfO7aJTIB/VXvbSYO2HBF+oWOvbECDB/hsv9BzxO9T80gzxfn8h+/5Uf2kkxe
+         7N3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797219052; x=1797823852;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/RWYoRKKKUAbSoIMVIysxVJFoG6OMH6gbqNU9bMDfzw=;
-        b=rZGBj3NR4eDvOsmNC7nwqCgJwSBUWY1DB0Wcg9NLpPRNMZ4lsM8lbGIPz7MdoTjCyX
-         BADDfh5PEOMXi91dpJZqLTqrykm7nu/U3lu+Dy61D22CEvFSszMfI3O6xO8ZM3xl9HiC
-         M3lPfgIxvA5LzZFkfOZwINY2PJmFgPYLEtBmYyRhaH13udDu2ULmbZGznXmuWXHNaKrr
-         Q3WcqDYY2tR6KmR+2BTTo4OU2ngt4rI0px4+HJggezxzbNTdfSDmblz80qhKYvwcMFvy
-         qG0JBjLL5Xn90fq/6Zcqe04yZdhgrwmkso+fBFsbxvqZdKd5sYmCODu/OWxjiPVcN9sL
-         lXdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGnGMmVwQf9MyBb78pDhn1uRBI8+1iq3yz0xw1HPDK19vHis0FB7sTK41tvE3c6p95bD3mgMkw3CoqJIQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG78OJH4rwpSXSIlBxrMp6qME20R02eE2uZa29hwPcNKpMDPbhC
-	G0U0fhmp0+6bbfrjv0e/g4/U3vZMCmgH2b0wUbdTOSwwJjX3lLOXpsQu
-X-Gm-Gg: AZFdTZdXkQVYlmLzScLpMhqhESn33TFpWVIyhvEy1I35ASfNRIRW2baOW+8MdcnVe2E
-	gY1srYvO1lUFkeF6g0qc1kyBIySmY52Li5ctMARrK1gj2IXQQDvp2ufcLSaDWMrJtdvs40VuPei
-	qCOdp4q4903YoXtU50e/obTN3+UbQODZlsCanHD+A5NRXKcqH9Er1eQFpVPsdAhhrFhazVu8W8h
-	SS6nw4thSCwGTn6Td6oSmrXFfT1JJicUUYdOfozgNfUPPfeOpMIdqm6ifEJ28GuVZDpgITAcuzJ
-	jogwtbH92mcLSNbaYuaS/Y6cN99iKMJduyjn1Eq/YzM5Hx6Bj81wQGMtX1ncdzCklSKR1yQ0JqH
-	CZGxmOsE3SDgt6SZzMwjxJmVicV5WsFoaiI8dUP1RaCdl5RYcEGuAorPCkJlJ/pFGiew3g/dqNj
-	xVpeUC5UQJqXua7c8uLO6TODC/fDrMzyW6/c81RnksFB5pzDenuJrPvJ+pa5NoYm7lH8XescKPu
-	+ry6PgbDTdDXFsei1hkPgWJZ6PUUhX1dsIWc06FsBynjyWLQqk5c6Tlq50XUTWDsNF0TMoQCczq
-	OZp1+AQ9kf0vZW4c3DJLVwGoWDuNhxi7/xqbNkV/qH6F5FlB/vm+Dgrx9ktcveVy1aRP
-X-Received: by 2002:a05:7300:cd91:b0:362:fa87:2aa6 with SMTP id 5a478bee46e88-389f5f906b8mr6992745eec.0.1797219052189;
-        Sun, 13 Dec 2026 19:30:52 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f6b3385bsm24535467eec.0.2026.12.13.19.30.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:30:51 -0800 (PST)
-Date: Sun, 13 Dec 2026 19:30:50 -0800
-Message-ID: <369d682f9cbadb0fce61958073eccd75@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Henri Ommer <henri@ommer.net>
-Cc: job@noorman.info,
-	Frank.Li@nxp.com,
-	linux-input@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] dt-bindings: touchscreen: trivial-touch: Add hx83102d
-In-Reply-To: <20261201195456.12571-4-henri@ommer.net>
-References: <20261201195456.12571-1-henri@ommer.net> <20261201195456.12571-4-henri@ommer.net>
+        d=1e100.net; s=20260707; t=1797221820; x=1797826620;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KODJU+nldOd+uUkPmJZO08iSoxzI0eT2ngRF/tZ1IZg=;
+        b=PAPPyEjk7cWj6L+0GgTY2EdtXUqS03zHLVoltRKko4V18HdvxvE2AKMXYv3bn+fx7t
+         UhuK0FB1oHbXNAgAcQPI0vG8O34TvzKE8uFzaZPzEBDeQfNtrMUz84a61P/B93JNfwrT
+         vwpg23qBala2wr4OdgUA1ttmU4XZiRPU2OjZXYG32YEnWQSSLz3jml6ZkR1K8ZO0FGfA
+         cx64SKOQzssNajUmMAP6m3Sqt4PxeRY6jQ7x+79CPIrj1itHtAao/pkF04BBLK/LqYAj
+         kC0cOdT9MmQyvTQAiCuc7lRt6H4xb7Df84o+To0dyUKSv9WVK9+TQo0mDUzJkWuAJkFR
+         HzQQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtSQFcumMrmaUDRYOWVOnDYYdKuT5M5q1CcvZcrAEmP+ATw/qjXPNeLC6evglXtz5C5EK/Ksr83zN2gQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8F6X8HCV3Delg8wImmi0T9nKdSEUPnoEcLjT65qReAXiTTBPzy
+	3RZOcZ8e1bZAHQYPcsaEYtolkyBuUPTblHGqmouXEeo9qheOyKzzW5m7YO9pZkktW2ipQ9e6q/w
+	HYA8Df66koQ==
+X-Received: from oaoc15.prod.google.com ([2002:a05:6870:b28f:b0:4ad:bde3:7f14])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:221a:b0:71a:fdba:b5c
+ with SMTP id 006d021491bc7-71c623deed6mr5512090eaf.53.1797221820238; Sun, 13
+ Dec 2026 20:17:00 -0800 (PST)
+Date: Sun, 13 Dec 2026 20:16:58 -0800
+In-Reply-To: <1f216dd5f65171e22d76c3659a548885@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -100,47 +78,43 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Mime-Version: 1.0
+References: <20261210144727.1265192-1-li.richking@gmail.com> <1f216dd5f65171e22d76c3659a548885@gmail.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214041658.816781-1-irogers@google.com>
+Subject: Re: [PATCH] fixp-arith: Keep the 16-bit negative peak in range
+From: Ian Rogers <irogers@google.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, liruijian <li.richking@gmail.com>
+Cc: akpm@linux-foundation.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 01, 2026 at 08:54:56PM +0100, Henri Ommer wrote:
-> Adds the Himax hx83102d touchscreen chip compatible string.
-> The hx83102d is mostly software-compatible with the hx83112b.
+On Sun, Dec 13, 2026 at 5:39 PM Dmitry Torokhov
+<dmitry.torokhov@gmail.com> wrote:
 >
-> Signed-off-by: Henri Ommer <henri@ommer.net>
+> Arithmetic right shift rounds negative numbers toward negative infinity,
+> so it biases every negative angle by -1, not just the -90 degree peak.
+> Using signed division fixp_sin32(degrees) / 0x10000 instead keeps
+> fixp_sin16() symmetric within [-0x7fff, 0x7fff] and avoids pulling
+> <linux/minmax.h> into fixp-arith.h. Since the divisor is a constant
+> power of two, the compiler turns it into a shift-with-bias, so it is
+> just as cheap as clamping with max().
 
-When sending v4, please put the dt-bindings patch first in the series
-and CC the DT maintainers and devicetree@vger.kernel.org (using
-scripts/get_maintainer.pl) so we can get a DT ack on it.
+Thanks for digging further into fixp-arith.h and for the review, Dmitry!
++1 to fixing this in include/linux/fixp-arith.h using
+fixp_sin32(degrees) / 0x10000.
 
-> ---
->  .../devicetree/bindings/input/touchscreen/trivial-touch.yaml  | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/Documentation/devicetree/bindings/input/touchscreen/trivial-touch.yaml b/Documentation/devicetree/bindings/input/touchscreen/trivial-touch.yaml
-> index 6316a8d32f39..d0ee79ba096d 100644
-> --- a/Documentation/devicetree/bindings/input/touchscreen/trivial-touch.yaml
-> +++ b/Documentation/devicetree/bindings/input/touchscreen/trivial-touch.yaml
-> @@ -16,9 +16,9 @@ properties:
->        - azoteq,iqs550
->        - azoteq,iqs572
->        - azoteq,iqs525
-> -      # Himax hx83100a touchscreen controller
-> +      # The Himax hx83100a, hx83102d and hx83112b touchscreen controllers
->        - himax,hx83100a
-> -      # Himax hx83112b touchscreen controller
-> +      - himax,hx83102d
->        - himax,hx83112b
->        # Hynitron cstxxx series touchscreen controller
->        - hynitron,cst340
+FWIW, beyond eliminating the -1 negative-angle asymmetry across all
+non-zero entries in sin_table[] (every sin_table[1..90] entry has
+non-zero low 16 bits), keeping fixp_sin16() within [-0x7fff, 0x7fff]
+also prevents a 16-bit signed wraparound in
+drivers/hid/hid-logitech-hidpp.c:hidpp_ff_upload_effect(): for
+FF_CONSTANT and FF_RAMP when level is -32768 (S16_MIN) and direction
+maps to 270 degrees (0xc000), (-32768 * -32768) >> 15 produces +32768
+(0x8000), which wraps back to -32768 in the 16-bit params[6..7]/
+params[8..9] fields. With -32767 it stays +32767 (0x7fff).
 
-Please leave the existing comments alone and just add the entry for
-hx83102d to avoid unnecessary conflicts with other pending Himax
-patches.
+Happy to review v2 once you respin with Dmitry's suggestions.
 
-Thanks.
-
--- 
-Dmitry
+Thanks,
+Ian

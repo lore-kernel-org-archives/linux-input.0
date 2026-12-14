@@ -1,57 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797286127;
-	b=WpKrQERJ+yzAmDVuT9JsOexRcmIVqSUobxkL38vX7DtFJ2kpmORPF9dDSKtnsH3Em6rx
-	 DYaDfulc4PNVU/IrfWVjGnBXcrNBf5VpVQwlp+9qItgUzyguf/Fe9AXAhiCrl7KquG9tw
-	 tZ8Mk0BlmhTJoTdpIyqun726rbsjDS9SYG7f4ebI0sWdDURzWfsWwh5AGuxo/J7rfAtSM
-	 xihW3McXzM3rr6qG7qQ0ngb9QwT5OHT/+/T+gd95vx9K2yNjEebRJisO9ZyVqAf1Vgcx0
-	 gmLwDNNeoYlT1XkRP2Q9nechPYCy8dTcVgphuy4mXmP/i+5ijeIzo+8FSDYFt0+vw9w==
+	t=1797286538;
+	b=ie6cPJSzAasQCp35YezRRRzV/dAvB9quENENAfazQAF2K3ttcVFAvH/kG5tgWkZ72EHb
+	 D2arAE8eEP/iEJNRZwsQnHcn1NofeS4dQRHdLj5Mb6tBLNejmYgyy/ePq4BSg6VKKSMRU
+	 88ziNYbu/4EEYUqfPRup9b7ySuPJDzRM2PJi0s252jXw1htHe4xI5bp5hlceNYRaUeQo2
+	 +7t9fRDzWYuslNXVibCxzKG6uwx9w9hdYKMuFH02O+6u/TN9K9/D7HPbCCWuzMR1h+tmv
+	 AfODxbOSoWHSxPNR4gGdtYiAww+RiLM3oPQUQ3+qNmTvqwFXfUhNSrizT79YWS5AkYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286127;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LMxTZ5KbmGy8Ze1VclFBuJysPqEri5DH5aD4xH1P9UU=;
-	b=m+X47cTtU3xFjrriRtgH9ghQI4ueZfW4zXOhWHVnUDwhwc6HlGeAV4GhiA1CXVtSRW9M
-	 k7zBhxWTBq7YMaaWWZ/+A0XufqconSHTcEv/mO8ZdYuugB61JdfGj89dL6zgdE2/t4t4X
-	 XGJ17i8utr24Ue7kyvhGN9LWq9797N/M50UA+oLKnfpIjtasPQTPeTcKcmTZ+8zyHmFSa
-	 6QKQ2Nqbzc5tgug3AHAkk7T4fhdZ/PB6MAhxO7nNY3MQgIa9GVlqrzY5SPTanx5zOvBg0
-	 8vEHW5EWyYjoHA1XAa6Hzi+BlF5UQeuKKiMymQLoJJL4KXsfHsK3KKcNaD/CL2zRvag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286538;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=ssGo0bQwEAF6K30qTSkUV+VIhvau4bSfcegeVRftBzE=;
+	b=VO/VHif9ncjqrfyt2S/zq1lVHAfB5dp3bPhQh05cLY4ucwO/Ntme4TSAnWJXd3LXpwqt
+	 yHrbPCcKF3Y1vS6pNQthSwcgfPoJap6pQfi1Icj/h2h8guBJh6xfa7J78t1Ut0lnuasgh
+	 zW48Vd+PmQ8ad+L6KXEHwsjU5XUZnzgusC1u0LL+k3o7Est7Ei/yY6JvfIIJ1+UXd294e
+	 +KdqJEMxgTdN4GC6pTp/nSDp9BNDH3Z328oJ5akORB7Z7z5mFPleAMmlcYyWfVlp/kfUW
+	 HpfI+Hqjq+x0IhE6fsAlswSU0Co4rEUNd0ir3OCGfmlu45x6EpJ89AdEPdh+QJBrdhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQYswUkZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=oCXi9GAu;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB696606A31D
-	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 22:08:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7C1606A31D;
+	Mon, 14 Dec 2026 22:15:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C7C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQYswUkZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CEF71F00936;
-	Mon, 14 Dec 2026 22:08:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797286127;
-	bh=LMxTZ5KbmGy8Ze1VclFBuJysPqEri5DH5aD4xH1P9UU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iQYswUkZ1wV47tdGK3HbEUH2LP6EqGuhZhCsRi46Ln2Z2fBLLhkzXd3L9bB+2ymzc
-	 RtFx0Q6LmmQuWoqOHveUkhR0J0HB3mXRw/7AqDLKpgxv+l02lC1oxYKwdweueslBv4
-	 m2neCgwpYEyFmd+9pfdMe4/rb/VvVa11xzrkaGIcddZCGm7mvmO5xla459K8fldqBs
-	 yLUVc57GARMzI9+98s+YKRm5QJoZRGJLxIFs6FeumFceE4FIC4DqSgRdmeQvd1aZtl
-	 2SgN4hXgdOScN2FkVU9WzLKsKdNih0cgiWl6AWNU92fVK3wV1aN0qu1S4bkTpfnDKX
-	 ntfZ2O00sZP+g==
-Message-ID: <sashiko-outbox-269523@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] HID: asus: Add the keyboard backlight of the
- Zenbook A14
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandru Marc Serdeliuc" <serdeliuk@yahoo.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261214-b4-hid-asus-a14-v2-2-515a167c5295@yahoo.com>
-References: <20261214-b4-hid-asus-a14-v2-0-515a167c5295@yahoo.com>
- <20261214-b4-hid-asus-a14-v2-2-515a167c5295@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=oCXi9GAu
+Received: from [192.168.0.21] (ip-095-090-243-030.vkd79.pools.vodafone-ip.de [95.90.243.30])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 143CF4C5E4F565;
+	Mon, 14 Dec 2026 23:15:14 +0100 (CET)
+Message-ID: <482c6c50-3b02-4566-b5d6-0d87d49fc0d4@molgen.mpg.de>
+Date: Mon, 14 Dec 2026 23:15:09 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,233 +51,115 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 22:08:46 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/5] Input: s6sy761 - add support for ST FTS1BA90A
+To: Nizat Mikayilli <nacht@dxdmail.cc>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, David Heidelberg <david@ixit.cz>
+References: <20261108-b4-s6sy761-fts1ba90a-v1-0-999b3cfaf82d@dxdmail.cc>
+ <20261108-b4-s6sy761-fts1ba90a-v1-5-999b3cfaf82d@dxdmail.cc>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <20261108-b4-s6sy761-fts1ba90a-v1-5-999b3cfaf82d@dxdmail.cc>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1797286514; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=ssGo0bQwEAF6K30qTSkUV+VIhvau4bSfcegeVRftBzE=; 
+	b=oCXi9GAuu3baaBl8wTpTEx8ZtVPboMbtOokdQEV/MD05FOxmFkmjk+iWjtt+F6h20t0SeaPg7my5
+	1ZG1pVx2+gHxzXj7GhHbYro5ZRP9qO7J3EkVIyOEXHoTUTVzlqmEb8WcsjhKKCF8aZ+S4bTpA3Hl9i
+	uYpm2vJphbTB4jZj+geDbe3UW38+4CBcWC3U0KIVq9DO2xaQ0DXGZ8J+clxED2Wzr4pdfzdC4V12UW
+	/0Dh12OL2+/OHR9262Tc2CYgM3j1ut12tdb9Dhvs5LZ9QAOQv0De/j00IlZyu9J6qOSINhCv1CbAJg
+	XrT0xw7jibBMB8a/fOYuPsL3EC7ZZXSQ==
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] HID: asus: asus_kbd_led_next() races with pending
-  set_brightness_work
-- [Medium] HID: asus: unflushed asus_work() races with LED and i2c-hid
-  suspend
-- [Medium] HID: asus: unbounded GFP_ATOMIC queueing in
-  asus_kbd_led_cycle()
-- [Medium] HID: asus: led_classdev_unregister() writes to powered-down
-  i2c-hid
-- [Low] HID: asus: stale cached brightness on led_set_brightness_sync()
-  failure
-- [Low] HID: asus: asus_kbd_led_next() fails with -EBUSY during software
-  blink
-- [Low] HID: asus: dead devm allocation retained on asus_kbd_led_init()
-  error
---
+Dear Nizat,
 
-commit b0154240e5498c6a3be4db9a4171ab20512e6992
-Author: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 
-HID: asus: Add the keyboard backlight of the Zenbook A14
+Thank you for the series. The Samsung Galaxy Tab A 10.1 (2019, SM-T510, 
+Exynos 7885) has an FTS1BA90A too (I2C, 0x49, rails switched by two 
+GPIOs), so I ran your v1 on it, on top of next-20261202. Two findings.
 
-This commit registers an LED class device in hid-asus for the Zenbook A14
-keyboard backlight and cycles its brightness level in the driver worker when
-Fn+F4 is pressed.
+1.  Probe after a cold power-up fails
 
-> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 6ee0f75cd531d..15d9d624c2862 100644
-> --- a/drivers/hid/hid-asus.c
-> +++ b/drivers/hid/hid-asus.c
+The probe at boot works (device ID 0x3936, panel 1199x1919), but only 
+because the bootloader leaves the rails on. After an unbind, the next 
+probe fails with -ENXIO and no message; system resume takes the same 
+path, as s6sy761_suspend() switches the rails off.
 
-[ ... ]
+With the rails switched by hand and the chip polled over I2C: unpowered 
+it NACKs, it answers within 10 ms, and it queues its boot complete event 
+(`49 00 10 00 00 00 00 00`) 10 to 20 ms after the rails come up. 
+fts1ba90a_boot() writes the system reset 0.2 ms after 
+regulator_bulk_enable(), which the chip NACKs. Samsung’s driver for the 
+tablet waits for that event first after powering the chip 
+(fts_reinit()); doing the same made three of three probes after an 
+unbind work (event after about 30 ms). Retrying the reset write instead 
+hung the transfer for 5 s. What I used:
 
-> @@ -463,6 +471,23 @@ static int asus_platform_profile_cycle(struct asus_d=
-rvdata *drvdata)
->  	return 0;
->  }
-> =20
-> +static int asus_kbd_led_cycle(struct asus_drvdata *drvdata)
-> +{
-> +	struct asus_work_action *action;
-> +
-> +	action =3D kzalloc_obj(struct asus_work_action, GFP_ATOMIC);
-> +	if (!action)
-> +		return -ENOMEM;
-> +
-> +	action->type =3D KBD_LED_CYCLE;
-> +	INIT_LIST_HEAD(&action->node);
-> +
-> +	guard(spinlock_irqsave)(&drvdata->worker->lock);
-> +	asus_worker_schedule(drvdata->worker, action);
-> +
-> +	return 0;
-> +}
+     @@ static int fts1ba90a_boot(struct s6sy761_data *sdata)
+         static const u8 system_reset[] = { 0xfa, 0x20, 0x00, 0x00, 
+0x24, 0x81 };
+         int ret;
 
-[Severity: Medium]
-Can repeated KEY_KBDILLUMTOGGLE reports grow drvdata->worker->actions witho=
-ut
-bound here?
+     +   /*
+     +    * After its rails come up, the chip starts on its own: it does not
+     +    * answer right away and reports the end of its start with the boot
+     +    * complete event. Wait for that before resetting it.
+     +    */
+     +   if (sdata->cold_start)
+     +           read_poll_timeout(s6sy761_boot_complete, ret, !ret,
+     +                             5 * USEC_PER_MSEC, 300 * 
+USEC_PER_MSEC, true,
+     +                             sdata);
+     +
+         ret = i2c_master_send(sdata->client, system_reset,
+     @@ static int s6sy761_power_on(struct s6sy761_data *sdata)
+         int ret;
 
-asus_kbd_led_cycle() allocates a GFP_ATOMIC action on every event, whereas
-asus_work() drains only one action per run while blocking on cdev->led_acce=
-ss
-and hid_hw_raw_request().  If a device repeats the key while held, this can
-consume GFP_ATOMIC memory and build up a backlog of feature reports.
-asus_platform_profile_cycle() just above avoids this by checking
-worker->actions under worker->lock and skipping allocation when an action of
-the same type is already queued.
 
-[ ... ]
+     +   sdata->cold_start =
+     + 
+regulator_is_enabled(sdata->regulators[S6SY761_REGULATOR_VDD].consumer) 
+<= 0 ||
+     + 
+regulator_is_enabled(sdata->regulators[S6SY761_REGULATOR_AVDD].consumer) 
+<= 0;
+     +
 
-> +static void asus_kbd_led_next(struct asus_kbd_led *led)
-> +{
-> +	struct led_classdev *cdev =3D &led->cdev;
-> +	unsigned int level;
-> +
-> +	guard(mutex)(&cdev->led_access);
-> +
-> +	level =3D (cdev->brightness + 1) % (cdev->max_brightness + 1);
-> +	if (!led_set_brightness_sync(cdev, level))
-> +		led_classdev_notify_brightness_hw_changed(cdev, level);
-> +}
+(plus `bool cold_start;` in struct s6sy761_data). Feel free to fold it 
+into your patch, or I send it on top of v2.
 
-[Severity: Medium]
-Can asus_kbd_led_next() race with a pending set_brightness_work item and
-leave the hardware backlight out of sync with cdev->brightness?
+2.  This firmware streams 8-byte events
 
-brightness_store() queues set_brightness_work on leds_wq and releases
-cdev->led_access before the work runs, and set_brightness_delayed() runs
-without taking led_access:
+Samsung’s driver for the SM-T510 (stm_fts1ba90a, FTS_EVENT_SIZE 8) reads 
+8-byte events, and the chip agrees: enabling the scan queues two echoes, 
+`43 05 01 00 00 00 00 01` (one left) and `43 01 a0 00 01 00 00 00`. With 
+event_size 16, READ_ONE_EVENT returns both back to back, and 
+READ_ALL_EVENT then reads zeros, so every second event is lost; with 8 
+both arrive one by one. Firmware version (0x24): `00 27 00 17 15 05 05 
+05`, touch function 0x0061.
 
-CPU0 (sysfs / leds_wq)                CPU1 (system_wq)
-brightness_store(0)
-  lock(&cdev->led_access)
-  led_set_brightness(..., 0)
-    queue set_brightness_work
-  unlock(&cdev->led_access)
-                                      asus_kbd_led_next()
-                                        lock(&cdev->led_access)
-                                        led_set_brightness_sync(..., 1)
-                                        notify_brightness_hw_changed(...)
-                                        unlock(&cdev->led_access)
-set_brightness_delayed()
-  asus_kbd_led_set(..., 0)  <-- overwrites hw with stale level
+So the event size belongs to the firmware, not to the chip. Could you 
+check on the Tab S9 what a 16-byte READ_ONE_EVENT returns when two 
+events are queued (for example right after enabling the scan), and what 
+0x24 reads? If the Tab S9 firmware also turns out to stream 8 bytes, one 
+compatible would do; otherwise the driver needs a way to tell them apart 
+(a second compatible, or the firmware version, if it differs 
+systematically). I have not found a reliable way to detect the size from 
+the events alone.
 
-Because led_set_brightness_sync() does not flush set_brightness_work, the
-delayed write overwrites the hardware back to the older level while sysfs a=
-nd
-userspace see the new one.  Flushing cdev->set_brightness_work under
-cdev->led_access before calling led_set_brightness_sync() would serialize
-these updates.
+Touch coordinates themselves are not tested yet (that needs someone at 
+the tablet); I’ll report back with a Tested-by once they are.
 
-[Severity: Low]
-Does cdev->brightness stay at the failed target level if
-led_set_brightness_sync() returns a transfer error?
 
-led_set_brightness_sync() updates cdev->brightness before calling
-asus_kbd_led_set() and does not restore it on error.  Since the backlight
-level cannot be read back from the EC, sysfs then reports the failed level
-while the hardware and brightness_hw_changed remain at the previous one, and
-the next Fn+F4 press skips past it.
+Kind regards,
 
-[Severity: Low]
-Will Fn+F4 silently stop working if a blinking LED trigger is attached to
-asus::kbd_backlight?
+Paul
 
-led_set_brightness_sync() returns -EBUSY whenever blink_delay_on or
-blink_delay_off is non-zero, and asus_kbd_led_next() neither stops software
-blinking nor handles that error.
 
-[ ... ]
-
-> +static int asus_kbd_led_init(struct hid_device *hdev, struct asus_drvdat=
-a *drvdata)
-> +{
-> +	struct asus_kbd_led *led;
-> +	int ret;
-> +
-> +	led =3D devm_kzalloc_obj(&hdev->dev, *led);
-> +	if (!led)
-> +		return -ENOMEM;
-> +
-> +	led->hdev =3D hdev;
-> +	led->cdev.name =3D "asus::kbd_backlight";
-> +	led->cdev.brightness =3D ASUS_EV_MAX_BRIGHTNESS;
-> +	led->cdev.max_brightness =3D ASUS_EV_MAX_BRIGHTNESS;
-> +	led->cdev.brightness_set_blocking =3D asus_kbd_led_set;
-> +	led->cdev.flags =3D LED_CORE_SUSPENDRESUME | LED_BRIGHT_HW_CHANGED;
-> +
-> +	ret =3D asus_kbd_led_enable(hdev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The level cannot be read back, start with a known one */
-> +	ret =3D asus_kbd_led_set(&led->cdev, led->cdev.brightness);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D led_classdev_register(&hdev->dev, &led->cdev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	drvdata->kbd_led =3D led;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should the error paths in asus_kbd_led_init() free led with devm_kfree()?
-
-asus_probe() treats a failure from asus_kbd_led_init() as non-fatal and sti=
-ll
-returns 0, so the unused struct asus_kbd_led stays on the device's devres
-list until the driver is unbound.
-
-[Severity: Medium]
-Can an in-flight KBD_LED_CYCLE work item race with LED and i2c-hid suspend?
-
-led_classdev_suspend() sets LED_SUSPENDED without holding led_access and
-flushes only set_brightness_work, not drvdata->worker->work.  Because
-asus_driver has no .suspend callback to flush drvdata->worker, i2c-hid can
-put the controller to sleep and power it down while asus_work() is still
-running:
-
-CPU0 (system_wq)                      CPU1 (suspend)
-asus_kbd_led_next()
-  led_set_brightness_sync()
-    checks LED_SUSPENDED (false)
-                                      led_classdev_suspend()
-                                        flags |=3D LED_SUSPENDED
-                                        led_set_brightness_nopm(..., 0)
-                                        flush_work(&set_brightness_work)
-                                      i2c_hid_core_suspend()
-                                        i2c_hid_set_power(SLEEP)
-                                        i2c_hid_core_power_down()
-    asus_kbd_led_set()
-      hid_hw_raw_request()  <-- writes to powered-down device
-
-If Fn+F4 is pressed as suspend starts, asus_kbd_led_set() can turn the
-backlight back on after LED suspend or send an I2C SET_REPORT to a sleeping
-or powered-down controller.
-
-[ ... ]
-
-> @@ -1777,6 +1898,8 @@ static void asus_remove(struct hid_device *hdev)
->  		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
-> =20
->  	asus_worker_stop(drvdata->worker);
-> +	if (drvdata->kbd_led)
-> +		led_classdev_unregister(&drvdata->kbd_led->cdev);
->  	hid_hw_stop(hdev);
->  }
-
-[Severity: Medium]
-Does led_classdev_unregister() here send a HID SET_REPORT after i2c-hid has
-already powered down the controller?
-
-In i2c_hid_core_remove(), i2c_hid_core_suspend(ihid, true) puts the device
-into I2C_HID_PWR_SLEEP, disables its IRQ, and powers it down before
-hid_destroy_device() calls asus_remove().  Since neither
-LED_RETAIN_AT_SHUTDOWN nor LED_SUSPENDED is set on kbd_led->cdev,
-led_classdev_unregister() synchronously sets brightness to LED_OFF via
-hid_hw_raw_request() against the powered-down I2C-HID device.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-hid-asu=
-s-a14-v2-0-515a167c5295@yahoo.com?part=3D2
+PS: claude-opus-5.5 assisted drafting the reply.

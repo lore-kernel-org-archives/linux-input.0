@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.85.9.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254977;
-	b=vS5BVRzvOtu+/mNLeNLRiRolLRdSV53Q8Mz81kmm2kQN5KWr99wjcc0oWFPiOAvP8oEq
-	 QrJo3CY8XjrMaOvvLV5zggzt/N/rLEMpR2Jdm8hxDtD6vhGUeu2bPkUQknYvLBFzr1NX6
-	 0eOpYWzQL0z2a+FPskEFcqmvuKYbyQWDZcy3ZMy2Ljha2JVnSLxea3CsWBrKgazHX2YHY
-	 IWRQw8+Qm5hMANAay4PCpzgSHKFYoPj68eV5CWllqhU1HPYj22m7rA7vQ/mKBI5yQnjpU
-	 nW67BKmlulTMnO/0kwiDeXPosKO4Njni5wi4pkFvW/lpCiT6qOY5mHbXK5NkyVXKtkA==
+	t=1797257894;
+	b=uhRpLd9JhAc9XWvZ31BisGsyrWNmJ/kuYM4VfyTbc8XQ3QBl73wVf1rCJMzzo0EFJ3tR
+	 5pbg1HD3K0qYzuoe5Sa1yww4MAczOPGY5tUe7UdjMAXsWCjtqB3LRD2FcK76mxb4x8z+Q
+	 3kSD9JE6PEH6WOPTW5pmCX/ixHyFxpKOI+r//rFpZKWm3XlHLuVf4zUbI8ov92QpO9X2d
+	 eu9OHhthpMXY7f27saD5ZgX4pRzC8Jmd0hYtL3vbODcdFifjjvJbapYaHDev6aj5G1dYl
+	 85gb+obo07j0d6WuCfpRRN+kGS4Wx9PIjXY7DNVuJtagW58fOnVbBvrCC75LF6RzeUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254977;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cd0OxoO+OHnUrGQ41s0+LWV9xGDXSqf5tGSsiWRzcRo=;
-	b=JPe4XuDqF5+Lj6VMq1yFE7ZnO3Pt1kJVCc6oq2j1G3welnpUzYdr5XNRFFLdlPaNBn6G
-	 VS1SNPG+GEzT8DcIQ3G+lE5AyI5OXe6R90H0QVEqFQA4EwmlIT1JUKUky92F4/CoLjgy1
-	 KZ9OiCaxtiGtQhiJNNcw4Q2KwQaljHEtOW5B1YyL9XdT38YZ/mGdfEwBNZgNhxvJOGhu+
-	 Rk4W3bpyskJCkr+hgtvxiC7pVgFJhVNvsCZHQUCcjhlytCaCxNtMISUuRyC2DxS7xBdFl
-	 tZCwlXeDjvAwuaXwAA/gq2JPt4W4X/EedBseHl8r/230j9haH7/pfwXkTmG2hUgX8Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257894;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mime-Autoconverted;
+	bh=H39+s0+q49TIr6TV2U4mAfCz5o4nIFAIpP78mSBc0Xw=;
+	b=NgqZww8smSi6/n7tDXIfzq+o8g38XrqB4j/7qyMF3zgPdpDR7CXuZamo3h1iSES0Hd8l
+	 qZCVbpeMLJ+COPkBazMkI/D+mc6L4m/ydEau5EhhWPjVzZhKK3eUnve1XQRYxisa/qicy
+	 BgVCVZjITmdW4RBC8ySTTK1ryOyUZ7yqj04MA46YFcyRQ9Tp4KFHeM1010vepm6GvwtoK
+	 6mXEYvQN+HJjYMzHH4WaoOVyQF/NfF16YD3DStIWzxjzyXektN8ieNiIf4kBADzrgKuhv
+	 L8vv8eI9h76scE4jckRzXZ8HH3AVSFGqlTvcgsvRg5J5p5ofPhiAzm2ZqPfUs4FhvTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rHgDYX1p;
-	arc=none smtp.remote-ip=109.224.244.26
-Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
+	dmarc=pass header.from=irl.hu;
+	spf=pass smtp.mailfrom=irl.hu;
+	arc=none smtp.remote-ip=95.85.9.111
+Received: from irl.hu (irl.hu [95.85.9.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C243B606A327
-	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 13:29:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C243B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=rHgDYX1p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797254974; x=1797514174;
-	bh=cd0OxoO+OHnUrGQ41s0+LWV9xGDXSqf5tGSsiWRzcRo=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=rHgDYX1pcoI8czaHHofrwMxnq2d4agcFymH3BGhiGzSsO9z1YovavKpCDm2IiDAvw
-	 455JbQbjMqQdUw3j8EW2oXp2qJ52EV93NjBBld+FrhW9ZBenC3nhWUac6jJ+14AzXP
-	 5IzfP/CxLzaEql/c6TjFn+O/QEIJc4XK4/QbJk5Y2/Is6/f9YoCVtwgLbAS9AGSCVJ
-	 jcUINiGIxNYw6q5UjaLs15l7Iokk/oGSLIlMw8yHcmabE48OPf2gSjXnWf9aFk/cUG
-	 Qcfq28hsoAWvzULMilIb0YhS99ajl272L57eyzMweYOFOFEyDIR4vlUWOunUgN4pNy
-	 zrOBfgkV8njjQ==
-Date: Mon, 14 Dec 2026 13:29:28 +0000
-To: "srinivas.pandruvada@linux.intel.com" <srinivas.pandruvada@linux.intel.com>
-From: contectforbusiness@proton.me
-Cc: "jikos@kernel.org" <jikos@kernel.org>, "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in probe
-Message-ID: <pWLer51gGhfHin9fsN57ZMkUr4FStnHJdJ7DWOQYXDhaFuodn1_AJ5Et1_NhZ0mKgNcB3dT0TvpYq0zWYI9YG6NuW3xolbtAPK-MTc1vC9A=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 351bbc886cf845d5c6af4d565593b49bebf97503
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 15DC5606A682;
+	Mon, 14 Dec 2026 14:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15DC5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=irl.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=irl.hu
+Received: from fedori.lan (51b68ac1.dsl.pool.telekom.hu [::ffff:81.182.138.193])
+  (AUTH: PLAIN soyer@irl.hu, SSL: TLS1.3,256bits,ECDHE_RSA_AES_256_GCM_SHA384)
+  by irl.hu with ESMTPSA
+  id 00000000000A0087.000000006B1FFA9D.0001E91F; Mon, 14 Dec 2026 15:18:05 +0100
+From: Gergo Koteles <soyer@irl.hu>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+  Rob Herring <robh@kernel.org>,
+  Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>,
+  Bjorn Andersson <andersson@kernel.org>,
+  Konrad Dybcio <konradybcio@kernel.org>,
+  Arnd Bergmann <arnd@arndb.de>, Gergo Koteles <soyer@irl.hu>,
+  Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+  phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
+Subject: [PATCH v3 RESEND 0/3] AW86224 haptic driver
+Date: Mon, 14 Dec 2026 15:17:39 +0100
+Message-ID: <cover.1797256849.git.soyer@irl.hu>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,68 +58,50 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
+X-Mime-Autoconverted: from 8bit to 7bit by courier 1.0
 
-ish_probe() maps BAR 0 with pcim_iomap_regions() intohw->mem_addr and later=
- accesses it with raw readl()/
-writel() via ish_reg_read()/ish_reg_write(); the first
-access during probe init is readl() of IPC_REG_HOST_COMM.
-If BAR 0 is an I/O port BAR, pci_iomap() returns a port
-cookie rather than an MMIO mapping, and readl()
-dereferences that tiny cookie instead of issuing port I/O,
-faulting in probe.
+Hi,
 
-Normal PCI ID matching never binds this driver to such a
-device, but driver_override can force it: the dummy
-override id gives ent->driver_data =3D=3D 0, which merely
-selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
-BAR type is never validated, so probe still proceeds.
+This series enables the haptics of the Motorola Edge 30.
 
-Reject the device with -ENODEV unless BAR 0 is
-IORESOURCE_MEM, checked after pcim_enable_device() and
-before pci_set_master() and before the BAR is mapped,
-well before pci_alloc_irq_vectors() and any raw register
-access. This mirrors the existing validation in
-xillybus_pcie and the analogous ioat fix (ioat/xillybus
-pattern), which place the same check between enabling the
-device and mapping its BAR.
+The first patch adds the binding documentation for the AW86224, which is 
+compatible with the AW86927 haptic driver.
 
-No Fixes tag: this driver never validated the BAR type, and
-no introducing commit is claimed. No syzbot report exists for
-this driver; this is a proactive fix for the same pattern.
+The second one contains the driver. The AW86224 differs from the AW86927 
+in many respects, so writing a new driver seemed the simpler approach.
 
-Testing: reproduced in QEMU (GitHub Actions run
-https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
-force-binding intel_ish_ipc via driver_override to the
-ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
-page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
-the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
-0x38); with this patch the probe rejects the device with
--ENODEV and no fault. checkpatch --strict: 0 errors;
-git apply --check clean. Harness:
-https://github.com/thisisforlearn/kproof
+The third one enables it in the sm7325-motorola-dubai-common DTS.
 
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
----
-=C2=A0drivers/hid/intel-ish-hid/ipc/pci-ish.c | 5 +++++
-=C2=A01 file changed, 5 insertions(+)
+I removed Enrico from the v2 recipient list because his email address is
+not working.
 
-diff --git a/drivers/hid/intel-ish-hid/ipc/pci-ish.c b/drivers/hid/intel-is=
-h-hid/ipc/pci-ish.c
-index e7196e4..031bc5d 100644
---- a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-+++ b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-@@ -196,6 +196,11 @@ static int ish_probe(struct pci_dev *pdev, const struc=
-t pci_device_id *ent)
-=C2=A0 return ret;
-=C2=A0 }
+Sashiko found a bug in the 3rd patch, which was fixed in v3.
 
-+ if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
-+ dev_err(dev, "ISH: BAR 0 is not IORESOURCE_MEM\n");
-+ return -ENODEV;
-+ }
-+
-=C2=A0 /* set PCI host mastering */
-=C2=A0 pci_set_master(pdev);
+Link to v3:
+https://lore.kernel.org/all/cover.1793308351.git.soyer@irl.hu/
+
+Link to v2:
+https://lore.kernel.org/all/cover.1793218514.git.soyer@irl.hu/
+
+Link to v1:
+https://lore.kernel.org/all/cover.1793135056.git.soyer@irl.hu/
+
+Gergo Koteles (3):
+  dt-bindings: input: Add compatibility for Awinic AW86224
+  Input: aw86224 - add driver for Awinic AW86224
+  arm64: dts: qcom: sm7325-motorola-dubai: Add vibrator support
+
+ .../bindings/input/awinic,aw86927.yaml        |   4 +-
+ .../qcom/sm7325-motorola-dubai-common.dtsi    |  11 +
+ drivers/input/misc/Kconfig                    |  12 +
+ drivers/input/misc/Makefile                   |   1 +
+ drivers/input/misc/aw86224.c                  | 582 ++++++++++++++++++
+ 5 files changed, 609 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/input/misc/aw86224.c
+
+-- 
+2.56.1
+

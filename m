@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280532;
-	b=5NvCuslFLC8qHzxydZBcYlgwmkRYIGo+BmFfTrjHKUL1X1AVB1EvJOR81H/lkJwV3Dzv
-	 SH8U1h5LawcPo0idLUG2+ajHXkDnK5rRFQJC4QlgT2JDsKd9/RdTleWokUgeNawYC3MU4
-	 KgB7a2xXztzakK2jUk3+pmilEIsKbbKsRMXlHzzTLEoVycixg/EUViUWtZQB7IjnU4xi0
-	 NE0tShsOOZ35RA67gVMBgV+1qQyepPOGnwM1GYYYEiGVl49bmcG+vPiYOrvfkZ1amOGSn
-	 4fTH777GoEsZ4ulq80Ejr0oQ2G8gv+2VgVvoG2c9WbiP1BcDVoR61Pl1dqcMVRWgAuw==
+	t=1797280604;
+	b=eCjc6/aDVl16Rku/SDNBnNM/JDYeULwtsTLzLZ1vQ247TPlvZiW71PXgYhjoKBcY5gyZ
+	 BSSGX/+9CH/Ks5YUPtncwLkbEcwIKj3FGibSjXENBuJwEfNyfbSUABVdeiTUPUEteElDj
+	 LU6xYPFzwODJ6D+amwf540GnGGY7iB0j3If/WTvjYhYcBdMZcFtM6uDKpt8qB0ft4CbJW
+	 halPNqxi5lkMtGeUqRd2aVovx41PTxlhvYtOVhT33A9txfAmP/tp6f2xFkyjcF8jXgT3K
+	 Pu0d+QOIIxisxrV+99J5JS/KL9mvzxmOILfbqR6cOYbroKWzZhRwvmbTArrLjDwnNUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280604;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=gviTIRhafLVtph0ETcuMPQVihO1+xFQi+ZNU9uFvzuk=;
-	b=4eXvrBPZIpAA5UTaRSVa++9+3asUizbkTOaXfnYeMuqfTRYcu3l3MVPlzLPH5LmP/1Q4
-	 z5a968LuRyGGNhjZLRdPFWMNl+yTJwNlsMemLSfsjEUncI0UhRCqMKi4e8JoBtutuq8oO
-	 jPN7bj5jpZ1QoJ4sLHaeR7FRF7CXra1Zm3CGyX3i+l9HIAXBhe3Kb0rTI9VqgJBDdST1r
-	 nwxNK7AWk6Hopgv2rpPujJp+1AHkzHaWWYVu5W016KvVgpESuh8JSQUVtTNbDBy0A2xdt
-	 B7yfUQ20nMpLYtRI0A0nwn9ix6blw6Zs6ZTiqjhqeEw0aUUqwbjLrNZH7v99onKkg9Q==
+	bh=v3XGdLr94MTIxriPYBoQShcprdLhnxZnravZwSZt9c8=;
+	b=sf3fHN/VX3A7nyr212poM76zm/wpoc5UVicmQNEVd7sMkaYEz7PZPxdGnqy+gEs5zTU9
+	 XsQYz7QD6O9af5TgCiphisf3MxGKS2zCXBWUqPeRtMYKClo/ZIYZNqHNqh3b6mFcQo4zo
+	 Pmgp9YQUOCNBXfmebzZOj+K9a/5KMwrzn1vsds/tNOnkEhEcFAF0MrOF7kg7bBzPxpfmR
+	 JsHfVCNQ/jWLTOFbIogavZa0DpcdVhoiwdbuXsx+xFvx4TqEU1bPK28yFSyhZUAJdlo2f
+	 CJMSaPIt9QuB4MkADu8Q6OstKR/HvbGpimR30hUN4u/J0skt3Q/5nqlSlXHXR3MGhlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONwJ5V60;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooYpoUY+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29B6606A31D;
-	Mon, 14 Dec 2026 20:35:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B0D0606A31D;
+	Mon, 14 Dec 2026 20:36:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONwJ5V60
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C061F01564;
-	Mon, 14 Dec 2026 20:35:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooYpoUY+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B646B1F01564;
+	Mon, 14 Dec 2026 20:36:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280532;
-	bh=gviTIRhafLVtph0ETcuMPQVihO1+xFQi+ZNU9uFvzuk=;
+	s=k20260515; t=1797280604;
+	bh=v3XGdLr94MTIxriPYBoQShcprdLhnxZnravZwSZt9c8=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=ONwJ5V60vgJUSpsmMGGC/qCCOM81IqTPWW6vCBU4Qn7RHxbBTn8gGGpqObOYRGS/M
-	 RQMNvnYtvcprWz1f+gnZ3fECn0XfND1O/0q3SYW1w1U6+1srFmH3+MjV2N8EnL3kgw
-	 88PwCnuLvYMJV9GUdUQDXcyc50zuQGJLz2sI83n+lmt5TrB5yiriyeC01ODoWGwbgn
-	 0zzIGuJOw+3xVA0tAxsPaYfJfgOLaDUg3EYX6DC65omk6rAPMRKDGT1RujtvRZIBLV
-	 nd0J3SapMiw/bkFpQ1T9VnQNZ0Z1CvzHfPHHF3DGajH1p43T5Lpbed2BG0k3dBIj7J
-	 H8Bq44y+xMLJQ==
-Date: Mon, 14 Dec 2026 21:35:29 +0100 (CET)
+	b=ooYpoUY+FfZ9NKb6w7JQ6WmwHQR7ErG4VbI/w9qEveyx+1PoPuGBwJDzWOeEf5LsC
+	 sC+5OjP+auatKXNf2T0ctFJg0MPabfcEQSpzHHvOvdKNdxT5M4fZyH8dD/mALtm0JJ
+	 dw7M1t2dVoCu9eaXx2H5KrrBb3Ez1tvX00dg9UXTqXz65DH31rG0xC36iBtnaJcDoN
+	 o6xNR3QZItAmNtX3sOWqPaZoiMkYog1RwekJ9+5v453Tc7RoTmax6pH0CYe2xeQgde
+	 owRdeizhbPssx9Y2Ps9mZm/M447meFLf64euqOo/O9aNebVdVq/mSLrOjKf4/cr9Mp
+	 lPAh3tT3zBcJw==
+Date: Mon, 14 Dec 2026 21:36:41 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Matti Paksula <matti.paksula@gmail.com>
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>, gregkh@linuxfoundation.org
 cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: multitouch: handle empty feature report response
- in mt_get_feature()
-In-Reply-To: <20261206100347.6-1-matti.paksula@gmail.com>
-Message-ID: <oo86o694-s156-4028-22o0-75ro62518770@xreary.bet>
-References: <20261206100347.6-1-matti.paksula@gmail.com>
+    kernel@lists.opengamingcollective.org, linux-usb@vger.kernel.org, 
+    pgriffais@valvesoftware.com
+Subject: Re: [PATCH v3 8/9] USB: core: quirks: Add RESET_RESUME quirk for
+ MSI Claw
+In-Reply-To: <20261211030844.1379480-9-derekjohn.clark@gmail.com>
+Message-ID: <r51s51q6-7691-sr98-4173-84n4p40o14q5@xreary.bet>
+References: <20261211030844.1379480-1-derekjohn.clark@gmail.com> <20261211030844.1379480-9-derekjohn.clark@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,35 +61,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sun, 6 Dec 2026, Matti Paksula wrote:
+On Thu, 10 Dec 2026, Derek J. Clark wrote:
 
-> When a transport returns 0 bytes for a GET_REPORT feature request (for
-> example, i2c_hid_get_report() returns 0 on an empty response where
-> ret_count <= sizeof(__le16)), hid_hw_raw_request() succeeds without
-> writing any bytes into the zero-initialized buffer allocated by
-> hid_alloc_report_buf().
+> The Claw does not come back after a system resume and rebinding the HID
+> driver does not recover it. Resetting the usb_device does, so add
+> USB_QUIRK_RESET_RESUME for the four product IDs.
 > 
-> mt_get_feature() only checked for ret < 0, so ret == 0 fell through into
-> the report ID validation check and compared report->id against the
-> unwritten buf[0] (0), producing a spurious error:
+> The quirk is device-wide. In xinput mode xpad holds a vendor-specific
+> interface with no reset_resume, so the core unbinds and rebinds it on
+> each resume and runtime suspend is refused.
 > 
->   hid-multitouch 0018:2C2F:0035.0002: Returned feature report did not match the request
+> Tested on a Claw A8 with usbcore.quirks=0db0:1902:b before the entry
+> went into the table.
 > 
-> This reproduces on every boot on a Lenovo ThinkPad X1 Carbon Gen 14 with
-> a Sensel haptic touchpad (SNSL0035:00, 2C2F:0035), where fetching the
-> Win8 certification blob (feature report ID 7, usage 0xff0000c5) returns
-> 0 bytes. For an unnumbered report (report->id == 0), falling through on
-> ret == 0 would also feed an unwritten zeroed buffer to
-> hid_report_raw_event().
-> 
-> Skip the report ID check and raw event dispatch when ret == 0.
-> 
-> Link: https://lore.kernel.org/r/CABE=HBmmH_88d7CVhehXUV-DCCNM=Fepqw_s7i67xtA_AVFm8w@mail.gmail.com
-> Fixes: e716edafedad ("HID: multitouch: Check to ensure report responses match the request")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
+> Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 
-Applied, thanks.
+Greg,
+
+can you please Ack this one so that I can take it with the rest of the 
+series via HID tree?
+
+Thanks,
 
 -- 
 Jiri Kosina

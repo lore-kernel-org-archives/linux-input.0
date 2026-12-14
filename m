@@ -1,60 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280216;
-	b=znqMTbETFaA7vyTDMQ+7G//KwcIJIegRbjGnNxwXaFLUA1kVrtsxTqvRi11Ma64G5bfV
-	 KM0LDsbvhrd4+JZyKjyvLg4N5TXtvfHc2+SvDQquMKV8uBIgipm8RFFaWegld6hoZ/X3R
-	 +MAaExXzqhWoHFrgOh2WuFmOdthACsCyAnzFMT/6fL9cnYCRAfx7r0ziNur/Me4ToVf3C
-	 rbRO37NK7m6z6BsWUkoMBdNVxZGdYccai/3L6kz9B4CqzAxj8DXxYm0JJyalfY9k2FZLR
-	 6HSSWbsCRazvehPSIhNPHdpogM0W9rJhkVDt/BU3cUn+SF8osbI9sOxEM6rT1DlLC0w==
+	t=1797280532;
+	b=5NvCuslFLC8qHzxydZBcYlgwmkRYIGo+BmFfTrjHKUL1X1AVB1EvJOR81H/lkJwV3Dzv
+	 SH8U1h5LawcPo0idLUG2+ajHXkDnK5rRFQJC4QlgT2JDsKd9/RdTleWokUgeNawYC3MU4
+	 KgB7a2xXztzakK2jUk3+pmilEIsKbbKsRMXlHzzTLEoVycixg/EUViUWtZQB7IjnU4xi0
+	 NE0tShsOOZ35RA67gVMBgV+1qQyepPOGnwM1GYYYEiGVl49bmcG+vPiYOrvfkZ1amOGSn
+	 4fTH777GoEsZ4ulq80Ejr0oQ2G8gv+2VgVvoG2c9WbiP1BcDVoR61Pl1dqcMVRWgAuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280532;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=PcjXwu+kGS6g4XjYNdgdQ5yXOTlQ3bfFLEEYv8A/9jU=;
-	b=V2EECHqqYDkddZi2pO/9dcBNqqdGnuH4wsTylD0jFoxErk7v9abQO0w6Ezfe3puujMfr
-	 oJLyX4YPpEYnOy3En0VID2Ox6KFOcVp2Wgrtz5omDNiSdhIZKys9XPYJpfWNfbA/RdrQE
-	 40hL58KvSoZnZhtGOMZdKeaN288UrogtYB75+qVZJ3zMYfxktviMl7q6Yc3P19Bbk50YO
-	 hVHT6jqktHqc7hLDe9usCGRJEYtwdJwF9alfghhvUTiyv6L+n/Q+oH9ct6BUC29IkM7km
-	 FSETOhLFqYpz4e88LbWx6pFdCGpgWtl1/nPQ4ksxOSNsEpoq6hhkyTWfRKvxb69N72w==
+	bh=gviTIRhafLVtph0ETcuMPQVihO1+xFQi+ZNU9uFvzuk=;
+	b=4eXvrBPZIpAA5UTaRSVa++9+3asUizbkTOaXfnYeMuqfTRYcu3l3MVPlzLPH5LmP/1Q4
+	 z5a968LuRyGGNhjZLRdPFWMNl+yTJwNlsMemLSfsjEUncI0UhRCqMKi4e8JoBtutuq8oO
+	 jPN7bj5jpZ1QoJ4sLHaeR7FRF7CXra1Zm3CGyX3i+l9HIAXBhe3Kb0rTI9VqgJBDdST1r
+	 nwxNK7AWk6Hopgv2rpPujJp+1AHkzHaWWYVu5W016KvVgpESuh8JSQUVtTNbDBy0A2xdt
+	 B7yfUQ20nMpLYtRI0A0nwn9ix6blw6Zs6ZTiqjhqeEw0aUUqwbjLrNZH7v99onKkg9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Uiz0U3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONwJ5V60;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFC1606A334;
-	Mon, 14 Dec 2026 20:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29B6606A31D;
+	Mon, 14 Dec 2026 20:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0Uiz0U3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6D301F01564;
-	Mon, 14 Dec 2026 20:30:15 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONwJ5V60
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C061F01564;
+	Mon, 14 Dec 2026 20:35:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797280216;
-	bh=PcjXwu+kGS6g4XjYNdgdQ5yXOTlQ3bfFLEEYv8A/9jU=;
+	s=k20260515; t=1797280532;
+	bh=gviTIRhafLVtph0ETcuMPQVihO1+xFQi+ZNU9uFvzuk=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=B0Uiz0U3IrKw3pkeQ2n3l+9/0YrpCnDSO/CAV+zG1sDP9PZ6AcEVP6Z+h/k/Kc6CA
-	 7ea40iWX6TGGKDwVzPwrWp1cDGTeISgI+ImGUKqQTA0/eXXbOWcDJ6n3ArnhfwlEiF
-	 KDEijwGhukqpOMI7Y0fYdQ85SkQD7gxgq8ppz8ceLjHv626E57/XzV0BRP0+1lAHFL
-	 uzCyz1TX3kOBBoyuYGC1v1wgotZkVeVPIFsyqmaxYCXijZdVk9jq/VNV46zCHxJlhk
-	 xg7jgg/hfe4IGdBc5oCBRxPzxsE20hwzWkwogPK+5DUyDFUuSwNSfnjnpQsAgdJSAK
-	 oM9UV3YLVmrlA==
-Date: Mon, 14 Dec 2026 21:30:13 +0100 (CET)
+	b=ONwJ5V60vgJUSpsmMGGC/qCCOM81IqTPWW6vCBU4Qn7RHxbBTn8gGGpqObOYRGS/M
+	 RQMNvnYtvcprWz1f+gnZ3fECn0XfND1O/0q3SYW1w1U6+1srFmH3+MjV2N8EnL3kgw
+	 88PwCnuLvYMJV9GUdUQDXcyc50zuQGJLz2sI83n+lmt5TrB5yiriyeC01ODoWGwbgn
+	 0zzIGuJOw+3xVA0tAxsPaYfJfgOLaDUg3EYX6DC65omk6rAPMRKDGT1RujtvRZIBLV
+	 nd0J3SapMiw/bkFpQ1T9VnQNZ0Z1CvzHfPHHF3DGajH1p43T5Lpbed2BG0k3dBIj7J
+	 H8Bq44y+xMLJQ==
+Date: Mon, 14 Dec 2026 21:35:29 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Ayaan Mirza Baig <ayaanmirzabaig85@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
-    Jonathan Cameron <jic23@kernel.org>, Zhang Lixu <lixu.zhang@intel.com>, 
-    Zheng Shuhao <viennaoffh@gmail.com>, 
-    Arnav Kapoor <kapoorarnav43@gmail.com>, Lee Jones <lee@kernel.org>, 
-    Heiko Stuebner <heiko@sntech.de>, linux-input@vger.kernel.org, 
-    linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    syzbot+fb951970a334aaff00ba@syzkaller.appspotmail.com
-Subject: Re: [PATCH v4] HID: hid-sensor-hub: avoid lock inversion in
- sensor_hub_remove()
-In-Reply-To: <20261123145505.1295929-1-ayaanmirzabaig85@gmail.com>
-Message-ID: <4nq17r77-q619-5683-s281-56o4ps6q6362@xreary.bet>
-References: <20261123145505.1295929-1-ayaanmirzabaig85@gmail.com>
+To: Matti Paksula <matti.paksula@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: multitouch: handle empty feature report response
+ in mt_get_feature()
+In-Reply-To: <20261206100347.6-1-matti.paksula@gmail.com>
+Message-ID: <oo86o694-s156-4028-22o0-75ro62518770@xreary.bet>
+References: <20261206100347.6-1-matti.paksula@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -66,27 +60,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Mon, 23 Nov 2026, Ayaan Mirza Baig wrote:
+On Sun, 6 Dec 2026, Matti Paksula wrote:
 
-> In sensor_hub_remove(), spin_lock_irqsave(&data->lock, flags) is held
-> while calling device_for_each_child(), which iterates child devices via
-> klist_next() and acquires the driver core's &k->k_lock.
+> When a transport returns 0 bytes for a GET_REPORT feature request (for
+> example, i2c_hid_get_report() returns 0 on an empty response where
+> ret_count <= sizeof(__le16)), hid_hw_raw_request() succeeds without
+> writing any bytes into the zero-initialized buffer allocated by
+> hid_alloc_report_buf().
 > 
-> Because &data->lock is acquired in softirq context by
-> sensor_hub_raw_event() while &k->k_lock is acquired elsewhere with
-> softirqs enabled, nesting &k->k_lock under &data->lock triggers a
-> SOFTIRQ-safe -> SOFTIRQ-unsafe lockdep warning and risks an ABBA
-> deadlock between process context and softirq context.
+> mt_get_feature() only checked for ret < 0, so ret == 0 fell through into
+> the report ID validation check and compared report->id against the
+> unwritten buf[0] (0), producing a spurious error:
 > 
-> Move spin_lock_irqsave()/spin_unlock_irqrestore() into
-> sensor_hub_finalize_pending_fn() and pass data through
-> device_for_each_child(), so &data->lock is only held while inspecting
-> and completing each child's pending state after klist_next() releases
-> &k->k_lock.
+>   hid-multitouch 0018:2C2F:0035.0002: Returned feature report did not match the request
 > 
-> Reported-by: syzbot+fb951970a334aaff00ba@syzkaller.appspotmail.com
-> Closes: https://lore.kernel.org/all/6afddf21.a11fe2ad.1b4426.0003.GAE@google.com/T/
-> Signed-off-by: Ayaan Mirza Baig <ayaanmirzabaig85@gmail.com>
+> This reproduces on every boot on a Lenovo ThinkPad X1 Carbon Gen 14 with
+> a Sensel haptic touchpad (SNSL0035:00, 2C2F:0035), where fetching the
+> Win8 certification blob (feature report ID 7, usage 0xff0000c5) returns
+> 0 bytes. For an unnumbered report (report->id == 0), falling through on
+> ret == 0 would also feed an unwritten zeroed buffer to
+> hid_report_raw_event().
+> 
+> Skip the report ID check and raw event dispatch when ret == 0.
+> 
+> Link: https://lore.kernel.org/r/CABE=HBmmH_88d7CVhehXUV-DCCNM=Fepqw_s7i67xtA_AVFm8w@mail.gmail.com
+> Fixes: e716edafedad ("HID: multitouch: Check to ensure report responses match the request")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Matti Paksula <matti.paksula@gmail.com>
 
 Applied, thanks.
 

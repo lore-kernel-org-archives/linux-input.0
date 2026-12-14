@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269937;
-	b=c2ks9vlikWYVvFlzsaD9RlDadbvoWddXxC+CWZBe5A+iLPUu40FtNHNdImFNnPx+oudL
-	 LmAPnPkeIQfNrAFksI6x9kIPdoDa8psBJ77Zt03G2jmftTDl3tJR2Z6ktZxbB4JYzw+9u
-	 JolYQAv5nBxfKFIMzuBamnDYGJemqXqao1wjrPwQQVz2b4yKfbBG/XuTZ421Q6rJpuXvp
-	 bwMw7VTJKIm+0bTAEtZVdXu9BvWSnf2BvUAumVskl30k91P+SuZwUEUbKm2JQmzSwDIcd
-	 yvdY5zubUuZPT0+XlFks9MXSXAZTGC+6htRQawDIu+IIGjpJzgBHO3P2uYZeMMof6lQ==
+	t=1797275408;
+	b=qN4XH2nWp1ngGiyf+KTluT4eGXyQz4MPqU/i9e+4yin/lFJmjZ+3y09UQBo4rpUC2cYU
+	 UStklxlkEWDX1CMwUl4YZzh6U+Oxsi7evOuSuKezr+b3vMvO2pHjflcZlnc7CFE0yx8BT
+	 WtQ9+HSRkLzyw/YWpncZygRQxISb8FwbZnRFofr+QH5Z/FR8hFTFlAQK/mHDHLlThy8eH
+	 Qx0hYEznnp4ms6lX/+uv8MA+97UvfOM2PRlGe92QojpGBo7SCZpyqyIWiin9S5r5JfdMA
+	 ZBYJIzX/HBd7vNQOXFTEarYjAapJw5iLAHxm6FrB15iKIqRFHFlNsgZXntXU1lEwhUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269937;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=MQCfRtdZhFy9aYPCPedrKlGf+rVdrzd39cDq1Pkqo9M=;
-	b=DCmUchlEWsQLE5KJQPXmYFCSPVLIG7LM90dZ2C1C+NFK/hmHY5+QOLtZd+iMl5Zw2MMW
-	 Skv+sxfffGguzCyJtSklC2rHDaVeTG/k/CNWkF/gIacMkn5kZEH/hQZ2zF9cBSWEuVmS2
-	 pJc9+FQ+4OgRTIyT5LSFZYi85J48bN4upxDlhTjuMlqL2BNvWoupSo3e/Sdj2VlHe6mZK
-	 24E+RoNjts83qrkMloCfaMzuk4Y5cVP8rl5kBAV86gujP48LLL2hjNw6yWgqc7kc7+fLH
-	 JVoV0QaKdR8jZwQvjK69GjSthuYnwC1TahB/D0RuEstPzyE92/3SNjL1DgSp2/nCFnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275408;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Content-Disposition;
+	bh=tGFFGF0XpdrNZlFWRCHqw1bi46NarROsyT7cNXeRcJg=;
+	b=sFysCmYvzi54rNyshaJQvH9+OxF4c4D1Fz1GuES7FS4mvUwgAGEJ1a6LTrKG/ZWMM7vc
+	 sdUgGJVI52WvmZrxHZXqXwuibhiQuDFMGfgomfVHQ3hYydqCYsfaiveeHjQVqe+7K/IJv
+	 GrKxgemwYHYj2LhPXYGrVevTVxz8Kg9MQ0EN7zB8As0/SLHkN/y5iUjFsnmEZoqyYmfDN
+	 QesblxDQgtzRZfyGqBI8EawszTz+6Ro7hbFZ1l8DsT8VU6c/LY95bplCpm6N7EE5Pooi2
+	 NqG2UiJhTpIYiOyZNcM2sgGpTJti7aOn7PM8pS2l9HMWguYO6XQiqlBElbCWQAyNVGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2btiwdb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gZ+LMuP/";
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21BFD606A31D;
-	Mon, 14 Dec 2026 17:38:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0607B606A31D
+	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 19:10:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0607B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2btiwdb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE4E1F00936;
-	Mon, 14 Dec 2026 17:38:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269936;
-	bh=MQCfRtdZhFy9aYPCPedrKlGf+rVdrzd39cDq1Pkqo9M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D2btiwdb+DxUtSIYihvnh5oSLKrvvFgMcnhXLPdTDwjlADci5Qoe5zJeT+SMM44XZ
-	 ZPPkE4UapZNZIkgawjUUl+jgi5Z1GxOOrUJmUxmu6HcgujaZ0hoR9epdL0p0RRgKNn
-	 GKZRDB81pemXc9WJmKPEVSuUXhMFge+CfgLvRV/rSc/2FJwUS9z/Y7tmb8wtC9EswJ
-	 370z7l3JzQPkOUFeg+svy7AIXLQ+A0H493uGAiAh9e+sqrnh0+ZvoFsyTGN28PbN0H
-	 qUcWIyaj1QiaPYURo9Rd2VnLuAgDITTyA7UcTYHQNpTQFo+rD8p+qD3fEUztMiUaNJ
-	 63xAL9NkQ3Lqw==
-Date: Mon, 14 Dec 2026 17:38:51 +0000
-From: Lee Jones <lee@kernel.org>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Zhang Lixu <lixu.zhang@intel.com>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read
- teardown under data->lock
-Message-ID: <20261214173851.GQ4353@kernel.org>
-References: <20261213170910.3500930-1-lee@kernel.org>
- <20261213170910.3500930-5-lee@kernel.org>
- <52832655a045258239cf69d8572bb5d22f3911bb.camel@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gZ+LMuP/
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386c336eab8so478403eec.0
+        for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 11:10:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797275407; x=1797880207; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tGFFGF0XpdrNZlFWRCHqw1bi46NarROsyT7cNXeRcJg=;
+        b=gZ+LMuP/CvdvbGr1+4AhmkroRuM/l7BVipskNNdEqrHRe+36CrR9bkzcUG0goJtnGw
+         EZEVnqPdxNoN4759SQUgch8BroQGMDHSJFfzmr32fi8+1GuFo1Wew+NQa20raygSluek
+         O8dN8+Rk1xs7bP8gZicC06ctAAJSzOXaxiV7CaOq26DcQlZEGXaQgoeqkH6FaNgDVIcc
+         8LiETPjPETgcka3HfMI/dchUlB8/2fv4lWgxJdfnFXIqcXiXnVQjLOBiqDiB2X0eS6gK
+         /tRTgYHHDywiX3pEeofkG13J5qmcvyF6UbBwksmOzLKsGEh9T6LmOnsZ+6Hgttx6c8bn
+         f4tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797275407; x=1797880207;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tGFFGF0XpdrNZlFWRCHqw1bi46NarROsyT7cNXeRcJg=;
+        b=DP5NZiApbEn9cFpdKnv9zcTcIHb+Brx1o2BiV/QECWsHvN/U84PXSCEjSIM28O5HaY
+         6kF2oTZyppp115XS/Lony/PrOLKdXdI1tmWJ2clYCefPK6vkn2kunO8HTtx6CZu3DkD+
+         FFg6VqDErlPwWN6BsUxooOZeEVlusMeE6nKVVeGouEhDLzlJBJfA3uiCiYhhZB2lPWsu
+         gbCtVes3o2sCtawUxrS7PCTzoVZ2q+WwVNLjKIo8guCoNSdjcVsIVWrzUHiNordK1bM0
+         VUfDC/LR+0QazQLt674gzTTeY4Hun33+aKcPlnIlOyI1zQkBME8laNciexXDrwj52ERS
+         qDBQ==
+X-Gm-Message-State: AB4q+uGVSiEJGkKw9Bjue1pnXufOgSA7rzdHCLxJL6ipBMgx4uzbnSPx
+	yhGRFVrghO0oAILL1JgJWWnQkFzfpIpVrDhRPbUM1eDzOUEWmKeK0BJb/ndaiQ==
+X-Gm-Gg: AZFdTZfXBQRi8b0YuxZzNglKpVhnywGpuFL8tFaj4u9J3boo/COUu0ae4DFbTtBmP34
+	o0C09xRGpL2JFWmYeiu0//ySd4TaRlhAowRf1i1nUKcj8gr+I2+GhQpjKSZb5ipdnTKZETimdHT
+	9Iu7pRq4P4fVT3tQJZ2DKjBllRBsIY/I9BGX/KUk7QGSAVdN23CvtjDbUs8Q0HoX/7eIglkd4qc
+	8DQDU5ibw2TReORIfqgGB4Vq0XEPNEYl7CkjRXfzMHQwxN5OkVI9Gfxsry8CFqA6KDQIa3JLg52
+	p3Dc7CbQTXJzW9cCV21wAgdNriCAGjenpHtmSDeEEnF9qYCfWoMybBMXbswyrvyEfZnVXcHloXj
+	FDhOm+s8k2vdTGVtssph5+nCg04hLtjmq8DNrq4yGjbStzi3qkpZAV+Yv2b2PmX3O9/SE5O/3YV
+	Fa8w69vCgC100pxjr+vJY/nWHPdBWAI2C/exErl2YHHVf5WQYhu9pZYJKl5GvXWPMsyyRoT0F0L
+	Sw0SriP0moODm0GofOfi+a05BQvdGb37wPoODArbUld45vstmpfCoC8T2W1VGSMQHULYkbFyUki
+	nQfKUSSD30DU6JseJ+4vJwsyA9l17hMfmAMdlDUqa9EC9Hrtdjz/p0ZfXxTCcPmOrC45Hg==
+X-Received: by 2002:a05:693c:41d0:10b0:386:b076:a940 with SMTP id 5a478bee46e88-38a373720damr767555eec.26.1797275406884;
+        Mon, 14 Dec 2026 11:10:06 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:e2be:b9fa:5707:e0df])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7736b59sm29114445eec.29.2026.12.14.11.10.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 11:10:06 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:10:05 -0800
+Message-ID: <e1e437a68928e656f0cb1a34d174d5d2@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: xbtom <cucumber@salad.best>
+Cc: linux-input@vger.kernel.org
+Subject: Re: [PATCH] Input: i8042 - add quirks for MECHREVO Yilong15Pro GM5HG7A
+In-Reply-To: <20261214-mechrevo-gm5hg7a-v1-1-edd2b6b1a1a2@salad.best>
+References: <20261214-mechrevo-gm5hg7a-v1-1-edd2b6b1a1a2@salad.best>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -64,47 +95,43 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <52832655a045258239cf69d8572bb5d22f3911bb.camel@linux.intel.com>
 
-On Mon, 14 Dec 2026, Srinivas Pandruvada wrote:
+Hi,
 
-> On Sun, 2026-12-13 at 17:08 +0000, Lee Jones wrote:
-> > sensor_hub_input_attr_read_values() and
-> > sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
-> > data->lock, sleep in wait_for_completion_interruptible_timeout(), and
-> > then clear hsdev->pending.status and consume or free
-> > hsdev->pending.raw_data without acquiring data->lock.  When a wait is
-> > interrupted by a signal or times out while sensor_hub_raw_event()
-> > holds
-> > the same spinlock, sensor_hub_raw_event() can memcpy() into the
-> > caller's popped stack buffer in sensor_hub_input_attr_read_values()
-> > or
-> > race with kfree() and leak kmemdup() allocations in
-> > sensor_hub_input_attr_get_raw_value().
-> > 
-> > Hold data->lock when clearing hsdev->pending.status and detaching
-> > hsdev->pending.raw_data in both helpers, and clear
-> > hsdev->pending.status in sensor_hub_raw_event() when completing the
-> > request so only the first matching report is consumed.
-> > 
-> > Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
-> > Fixes: f784fcea4506 ("HID: sensor-hub: Add
-> > sensor_hub_input_attr_read_values() for multi-byte reads")
-> > Closes:
-> > https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> 
-> I already Acked this patch before. I think this is simple rebase.
+On Mon, Dec 14, 2026 at 05:36:03PM +0800, xbtom via B4 Relay wrote:
+> From: xbtom <cucumber@salad.best>
+>
+> The MECHREVO Yilong15Pro Series GM5HG7A laptop (Tongfang GM5HGxx
+> chassis) experiences an unresponsive internal PS/2 keyboard after
+> resuming from s2idle suspend, reporting:
+>
+>   atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
+>   atkbd serio0: Failed to enable keyboard on isa0060/serio0
+>
+> It is not matched by the existing "GMxHGxx" entry because its BIOS
+> reports "GM5HG7A" as DMI_BOARD_NAME. Testing showed that i8042.reset=1
+> alone is insufficient; all four quirks (NOMUX, RESET_ALWAYS, NOLOOP,
+> and NOPNP) are required to keep the keyboard working after resume.
 
-Yes, I dropped the ball in a few places in the regard.
+Did you test the quirks individually or in smaller combinations, or only
+i8042.reset=1 alone vs all four together? On s2idle resume i8042 does
+not reset the controller, and i8042.nopnp skips ACPI/PNP handling and
+can also cause i8042 to probe an unused AUX port. Could you please
+narrow down the minimal set of quirks actually required on this machine?
 
-b4 should apply them by itself.
+>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: xbtom <cucumber@salad.best>
 
-If not, I'd be happy to [RESEND] with them applied.
+We can not accept anonymous or pseudonymous contributions. Please follow
+the Developer's Certificate of Origin rules in
+Documentation/process/submitting-patches.rst and use a real name in both
+From: and Signed-off-by:.
+
+Thanks.
 
 -- 
-Lee Jones
+Dmitry

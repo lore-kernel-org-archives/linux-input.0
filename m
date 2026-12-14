@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797240987;
-	b=vXTC90u2FZ0riVBSatAUSCPtAP8/km0GfHL12mmXXyl/p+Dyoe8z9lMefjfXkSUi7DJh
-	 3g1uEnKWOKOBK8+11z9QpLiE9Msu1kxDWWSnDzO4ae05IT/2bItzdu5nXWUkDnftNEGFb
-	 f1FLMR1vKFH4KakhuuHOxF5bpcOqOd1obbnlMleKMl0y8DtpGBIOh719REcd1NKHI3hh7
-	 ky2AsjsjeDkXWMTEG0PiOz5YeOfrHUvE5yK/8lzg/eA1kRY4h5IBl5QxjGXH6ztz3HsZB
-	 ex4IYIYSXFXe2653TxKNxyPexfycfYfbyPvGgYb63htq6AJNWOntniS3cUBonhWTiGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240987;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DAkebFWFnO4NdxaiQnorxQLdR3vD8LE6OrpZUuWhM1E=;
-	b=Az9qw/2SWfoSKt+nRCCu5dT7qrW1UW+Qkr+UK7pY0n1r9oNLs2z8JNAKO80qQBLdmiNM
-	 vG7X2Bnga/VsWNal6KA45wwklKEUN7MsSOn4Fdml29y9fpGNGQAYrne8Ut4daCZ1G/+8I
-	 BAT7pFoGKgydKzJwIb5SubHkewl+ZUTxUsIKvF471ZQj/c4r7lypa96mTs0YkhqoYe/XW
-	 AnaM9dW7pHI0wEpSphK9xSghnDEBS9NbOU65v62S2pZWJFEZWKtf7StBu/05mUCaqeIRS
-	 A4QgXBU2k5+IZZdDPZEQN65hxHeDfN2j2AS42JpJx5TTIi7Tm8B65HAZEoimEJQztMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0BhqE97;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797243116;
+	b=D+hFWdSSB0B+V+S5vgf2N3CTvu34fIzigJ+nwFqPzkZmJR7vUx+UvT5hGN0TF+U1eXYZ
+	 fToVv0uhRY9NqPriezkUklBQsUBtzoBNFoqlOyQQQYHNcpg4q4gqn2b/78MQC+CzULeVM
+	 q4ttgksYdsJkN3pzCFKFVdpoKNQVEc8yihyxpBrijNJltDlDWupiykD/bcyf8vhVxz8tZ
+	 cY94znMSfawF4Mvz+BI/CqFeP8pTJRiwoVbngJfOsQRcsr8DjJ2Tkxx+yHLNl4m1AbWX4
+	 Xp6kaGpm+N3nmVlhMipM2EdOkHzInEAirLarfMgUxVMDzr/Ptz8c6FH39s47XbBbi+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243116;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6Nh/8Bf6W/4Nxi7LuZElUBc2Pbiwu6d9tRGba+Ip9aM=;
+	b=Mc8E3vI5zqHfFYLIjBynUO59f1xxKn0qoQgdeSB0RWGkZQOwS5CU3cFp0VlfyGzTh4MO
+	 ZiAW9Gm6I7654Va0vUquu1O/KztToNud0MnltPCHPUvNEcfGz6wk7WEkxbsu3CeIM6ctI
+	 0YDYDnyCJAQ/ioZajCiTszai8Y739m7F5paxQxqaECe0dQ180K7m0NNutvjdcTgPh3eN7
+	 N9IGf2oNN5rk0DHGVZKFe2zARPPuJtjQfp666DebSIxiAaHioGe8RI+EbJ6yTleoxMCUy
+	 EpRHdJA1TFD+vGqvLIN83dSJDyT5tn7LuI3fR2uGz9b4JJ49qXF3ArkmCvflP9t+vcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZXoJwCb;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C108606A334;
-	Mon, 14 Dec 2026 09:36:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C6F7606A31D;
+	Mon, 14 Dec 2026 10:11:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0BhqE97
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797240986;
-	b=e9y8k9wdjq2/sHAmKa2YcascWLD10wz/mJ2nxJ2zvOvjxqwY1IUx21hDApzLmVWisvb8
-	 1IitM8ewtK+WFzjIVtVT9P5JWSI+epmub4IML5q2Z6eHbV1aMmiVNNfOh+jUa2tiNaQgd
-	 0Qkn8ANu36e9/jVvHDE+Y3J2+eogJlKkGFvWCuCcNwUfaATRyLbuw81uYkVnc7T2Pt/CV
-	 ZNMb8yZvMu5V8uFK8qn3FtB38s1wAgfAHljBHZOfcIy6U39UprEdPu1ow9+Ybp2oXZ0Hx
-	 089hW09DzFQEdWpWxOxo3FEK6ZAU2DPP3GOXnHwLLx4DbIP19aOTQa7ivdN08ltQTqg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797240986;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DAkebFWFnO4NdxaiQnorxQLdR3vD8LE6OrpZUuWhM1E=;
-	b=mW755OeR0seTxMu1jHfzETB56UeGfYhBLZkZbpodIA0vll15licqC2u10gZN93d6aoNT
-	 uPVQ0jMB8dQA0l0tGDNCRjbxYCs4vn7ypc8TA0TENBXoevzISAkcAyqO027NduwF1rn/i
-	 uE5k1FdFXBTQ0XN+QjPOolZ3snHm57UeNEBUQwilZARzEpAfYpkyrfbEsUte98uLzgNYR
-	 TMGsySTXQzEfitOw1l9uLuVPtvD27kZKIKh8X5WqPqDzBx6YJkAqu4BpxmO+I9hh2/E4Q
-	 SueFuT3QW12T6qk5+hjAkolqo9DTviTnJF55fF/lPHCBnyZSoN0x2rhoUwWBIIaLjyQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6E9651F01566;
-	Mon, 14 Dec 2026 09:36:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZXoJwCb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216091F00936;
+	Mon, 14 Dec 2026 10:11:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240986;
-	bh=DAkebFWFnO4NdxaiQnorxQLdR3vD8LE6OrpZUuWhM1E=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=B0BhqE97Z+OPZ5RtGAYsvqZmPS/N7eQYS8/HZG6a5pg5yapiGgKPZTOOVeg9RwSwi
-	 pO4mYVjGTi07EGjk6pMVeyn1zng5iq9AF9aJg5d2LGdavYfVoweWGas0qNmYunGhi2
-	 tXBu1Hat/uXO0m8vtWpfh/DeM/TJhfVrd7wLLIEHZrRxEpf3KRORt8gjGqiyJvzOXy
-	 ZDD20qEYsSz6BWY2KVxiZBLc/xuAfzPiklTalzE1neVNIXW4WvHz6SQCH/342V3LO5
-	 0fQEceq0SBGnIQV2jjmLHATXduI/DWsK8ffeKUTjYtEDsBB0mCZ5NQUgsaiBOlGLQk
-	 gsG9Ac8ndEw8w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C24E653AB4;
-	Mon, 14 Dec 2026 09:36:25 +0000 (UTC)
-From: xbtom via B4 Relay <devnull+cucumber.salad.best@kernel.org>
-Date: Mon, 14 Dec 2026 17:36:03 +0800
-Subject: [PATCH] Input: i8042 - add quirks for MECHREVO Yilong15Pro GM5HG7A
+	s=k20260515; t=1797243116;
+	bh=6Nh/8Bf6W/4Nxi7LuZElUBc2Pbiwu6d9tRGba+Ip9aM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LZXoJwCbCo4EnocEhRWd3xEUnPb/NqNSkq7yepv+z72J2L9iAarndiJT+W9KWD4aj
+	 nOdQcR81Fc3Hx985kXOUjNmlM2OomJNo0JORIZ2VC8o0pnuSfnWr1UtcEANWI4CsBi
+	 +BOG6izBdzf2M+BCkyQqiaQUp0kEM3iwdOaI9g78GW9X5tUBhUxdsaJUbDSvm4yGDQ
+	 0vtCuNDNMWVJzE4PVIJieYFPnFiR1uriQ8cxyLsUReo6Bq9CkrsTx+u7biH6Z/bshF
+	 Co4JqGXHPXvQFj+/5K/GsITIDXcd6kYeHGzXx7548Y3/tkRU/MVZm9lYpXeehBy1sX
+	 B44lEV12OJvkA==
+Date: Mon, 14 Dec 2026 11:11:52 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Hefei <3066883572@qq.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	linux-fbdev@vger.kernel.org, neil.armstrong@linaro.org, jesszhan0024@gmail.com, 
+	airlied@gmail.com, simona@ffwll.ch, maarten.lankhorst@linux.intel.com, 
+	mripard@kernel.org, tzimmermann@suse.de, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, danielt@kernel.org, 
+	jingoohan1@gmail.com, pavel@kernel.org, griffin@kroah.com, rydberg@bitmath.org, 
+	deller@gmx.de
+Subject: Re: [PATCH v7 1/6] dt-bindings: display: add VIEWE 7KF82 JD9365TX
+ panel
+Message-ID: <20261214-big-sage-hyrax-bccb71@quoll>
+References: <tencent_C93E80ACC0BEB9083D9EE87E575073C67D09@qq.com>
+ <tencent_5EA1FB93D66F246AD178C1479FD5E6771F06@qq.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -82,74 +64,46 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-mechrevo-gm5hg7a-v1-1-edd2b6b1a1a2@salad.best>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MT3dzU5Aygwnzd9FzTjHTzRF3LxDSDZCPT5KQkcyMloLaCotS0zAq
- wkdGxEH5xaVJWanIJyByl2loALlkWjXQAAAA=
-X-Change-ID: 20261214-mechrevo-gm5hg7a-9af0c25cbb72
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, stable@vger.kernel.org, 
- xbtom <cucumber@salad.best>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797240982; l=1624;
- i=cucumber@salad.best; s=20261214; h=from:subject:message-id;
- bh=tL1t+/VWWRj44xwzOBiya4eLc6Bl/kEi2EV+ANt1SxA=;
- b=jnPqbLpNxNAN8YBJSG0cqne/jWvh1x9+xV88nbdbyd0paeOELRpxAGe4DUyk/pABL0r4qS4HU
- AEB6xbAhzzEBBe+gLFKHLChTf3fQt6MTYSkxgE8/uTDJT1v/nVka6Dw
-X-Developer-Key: i=cucumber@salad.best; a=ed25519;
- pk=wmL+1yTeHzEssrS8V/vcw2BjIcXQd2bphy2nHlK8c6I=
-X-Endpoint-Received: by B4 Relay for cucumber@salad.best/20261214 with
- auth_id=1872
-X-Original-From: xbtom <cucumber@salad.best>
-Reply-To: cucumber@salad.best
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <tencent_5EA1FB93D66F246AD178C1479FD5E6771F06@qq.com>
 
-From: xbtom <cucumber@salad.best>
+On Fri, Dec 11, 2026 at 11:24:26AM +0800, Hefei wrote:
+> Add the device tree binding for the VIEWE 7KF82 720x1280 Jadard
+> JD9365TX MIPI-DSI panel, and register the viewe vendor prefix.
 
-The MECHREVO Yilong15Pro Series GM5HG7A laptop (Tongfang GM5HGxx
-chassis) experiences an unresponsive internal PS/2 keyboard after
-resuming from s2idle suspend, reporting:
+Do not attach (thread) your patchsets to some other threads (unrelated
+or older versions). This buries them deep in the mailbox and might
+interfere with applying entire sets. See also:
+https://elixir.bootlin.com/linux/v6.16-rc2/source/Documentation/process/submitting-patches.rst#L830
 
-  atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
-  atkbd serio0: Failed to enable keyboard on isa0060/serio0
+> 
+> Signed-off-by: Hefei <3066883572@qq.com>
 
-It is not matched by the existing "GMxHGxx" entry because its BIOS
-reports "GM5HG7A" as DMI_BOARD_NAME. Testing showed that i8042.reset=1
-alone is insufficient; all four quirks (NOMUX, RESET_ALWAYS, NOLOOP,
-and NOPNP) are required to keep the keyboard working after resume.
+...
 
-Cc: stable@vger.kernel.org
-Signed-off-by: xbtom <cucumber@salad.best>
----
- drivers/input/serio/i8042-acpipnpio.h | 7 +++++++
- 1 file changed, 7 insertions(+)
+> +  vdd-supply:
+> +    description: Panel VDD supply, usually 3.3V
+> +
+> +  iovcc-supply:
+> +    description: Panel IO voltage supply, usually 3.3V
+> +
+> +  reset-gpios: true
+> +  backlight: true
+> +  rotation: true
+> +  port: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - vdd-supply
+> +  - iovcc-supply
+> +  - port
 
-diff --git a/drivers/input/serio/i8042-acpipnpio.h b/drivers/input/serio/i8042-acpipnpio.h
-index 1b1c5d4ac..6ac9e19bc 100644
---- a/drivers/input/serio/i8042-acpipnpio.h
-+++ b/drivers/input/serio/i8042-acpipnpio.h
-@@ -1183,6 +1183,13 @@ static const struct dmi_system_id i8042_dmi_quirk_table[] __initconst = {
- 		.driver_data = (void *)(SERIO_QUIRK_NOMUX | SERIO_QUIRK_RESET_ALWAYS |
- 					SERIO_QUIRK_NOLOOP | SERIO_QUIRK_NOPNP)
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_NAME, "GM5HG7A"),
-+		},
-+		.driver_data = (void *)(SERIO_QUIRK_NOMUX | SERIO_QUIRK_RESET_ALWAYS |
-+					SERIO_QUIRK_NOLOOP | SERIO_QUIRK_NOPNP)
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_NAME, "XxHP4NAx"),
+If this is DSI only panel, then port should not be required.
 
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261214-mechrevo-gm5hg7a-9af0c25cbb72
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
---  
-xbtom <cucumber@salad.best>
-
+Krzysztof
 

@@ -1,43 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.139.208
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249936;
-	b=IaNx/vjUPc7ANEx1ycZjkLa027wQx5JcGbBsSxYZR/q6Kl29NG6E+zNcrqg6wmRJMLAU
-	 mqwl4jrGjKcTDi0F00FSaDXdAdaKVBYmOMpJAW6QvV6tmCLAWRG8sYss/PM96+ntTmc/z
-	 V4v7mWdy9PTy6liktd/lNDvQn1JDEMZxMKTTNYDiFki653zBr+eN4wdEFXn74XhyarG2w
-	 FBFrWrohhuEBA7qD2L6VlOn5a1jA7A35U50k847uvAsmbOdTkECI+9xWwT70aFdreDZIk
-	 CmWM1pfMck/dpTTtr6T6FRC7QUjrkboPynzkZ1BwyAy1MGan5kgjt6NIcrxWsBktXVQ==
+	t=1797251587;
+	b=ibNF0yHH5RlGM5QPOyloyQMRI+WVsp/mOowTmGNu0sJRI6b1/J4AkyXlabsHjImtcrMg
+	 LXgkszQenHfrnPiIs5RBWZwHoMiVQo4zbjcZgeH6QzYNju2aSAbhjVqQPPtskLdvD16ib
+	 u3GpoCddWAjkqkhQx0NjQl+QnqOrNi9oR32L2/2L/VFLXn3vVanA+cBNd2JSEGUOeF9dK
+	 5CNZcb78bnPxKd812/wFiFS7QGjFD1JT1B1qu4ay/jRwUq2C08nRP4FL6X//gPeUYZ3bF
+	 NSh6ZZ4sUzC10ikvuuh0XkJGDrM0xkZUK9dgHO6UONO5h/9sRg87QF5kudBDuncb0pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249936;
-	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=+S1/+e9eB3u9VitGjf+LxZPWQImNNHIGJIxojASDZzI=;
-	b=flLiSS/wfK4m86yvP4ffIdKU3OAZJdM0E4sy3rEe6u0lH/YkOl+XFRp5ZWdpAtKDo9BI
-	 Of4qpWx5M4u7lXC6nVjc/dpiwWZETMG2tqUOyvly7Rh3Dpl6Q+fHLxK2ybgzef0wZALwj
-	 6oY01jc0ONFdCnBcx0+wz87O61gBCKeCzYCt/RnmIADFzob6WNai2OpSSju2CwR602J0f
-	 RvATN51LDEIiVZu81k922eS1A5UhSKch+wGZRb92284Tqmon3pU4WhJt/E11jveCQMFqj
-	 GS+GriZ+c2W8WyoSI4vDqMdRWnZgrdAot65e7oQuTlS0ONPzYcUPgXFDOmdhup5GKLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251587;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=qNfWQErDhy1wgwuVpF9A4bFP114TEZ5jmzyhWeoqR9c=;
+	b=JLN4QNCvZjrbm/tuVrn2CymFkeNwmxkCxA5OcCEOY0YoweqbR9SVHVaiLRXPs0jwm8zn
+	 Smr/APlKtGVVEhrhxPZwIXABcWoFCMPQ7fELujYbkWnQc+GrDv4Hncqr8a+M2rJ7Pt5MJ
+	 vQy/7bh9m6FqGkeARxgjtUzYOB/omnCbbCG4VDi1A7cvgMeh3pjQdsDeAVnm9fm0ZuUMY
+	 B2DsQwbF/bLkMxtCnVk8O1Sr93zGrjcZN2pNXO5eaD4nFQkPzZByeZFl1qA+5bOCvRW9u
+	 6k6W1HXpP6QYqOiqUM35IPyxUhuLL5l/Hi/EPYeCvkcaN9oQDnb98DIZ539YBZVbUGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M4Zau2rW;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=axos-project.com;
+	spf=pass smtp.mailfrom=axos-project.com;
+	arc=none smtp.remote-ip=87.98.139.208
+Received: from 16.mo582.mail-out.ovh.net (16.mo582.mail-out.ovh.net [87.98.139.208])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E268B606A327;
-	Mon, 14 Dec 2026 12:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E268B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M4Zau2rW
-Received: from smtpclient.apple (unknown [223.104.41.144])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70db365c1;
-	Mon, 14 Dec 2026 20:05:29 +0800 (GMT+08:00)
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81E2606A31D
+	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 12:33:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A81E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
+Received: from director8.ghost.mail-out.ovh.net (unknown [10.110.43.150])
+	by mo582.mail-out.ovh.net (Postfix) with ESMTP id 4jp02L6NV9z5xCf
+	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 12:32:58 +0000 (UTC)
+Received: from ghost-submission-7ccd8bbbb6-fwrcm (unknown [10.110.178.59])
+	by director8.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 6AD32C0DE8;
+	Mon, 14 Dec 2026 12:32:58 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.109])
+	by ghost-submission-7ccd8bbbb6-fwrcm with ESMTPSA
+	id XJfsDfrhH2u5KzUA9To6vQ
+	(envelope-from <ardox@axos-project.com>); Mon, 14 Dec 2026 12:32:58 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-109S0032556fe6e-ef57-4769-9449-22775aae72d4,
+                    EC41BADA061CB7C1022A73FD914CFC8E104BB868) smtp.auth=ardox@axos-project.com
+X-OVh-ClientIp:185.13.180.223
+From: Adrian Arjoca <ardox@axos-project.com>
+To: jic23@kernel.org
+Cc: ardox@axos-project.com,
+	bentiss@kernel.org,
+	jikos@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	srinivas.pandruvada@linux.intel.com
+Subject: Re: [PATCH v2 3/4] iio: light: hid-sensor-prox: Validate logical bounds and handle signedness
+Date: Mon, 14 Dec 2026 13:32:49 +0100
+Message-ID: <20261214123249.48423-1-ardox@axos-project.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213184806.39863534@jic23-hlaptop>
+References: <20261213184806.39863534@jic23-hlaptop>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -46,179 +67,70 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and completion
- before sysfs
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <20261214-cinnamon-gorilla-of-champagne-3d6d1b@quoll>
-Date: Mon, 14 Dec 2026 20:05:18 +0800
-Cc: Benjamin Tissoires <bentiss@kernel.org>,
- Mark Pearson <mpearson-lenovo@squebb.ca>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>,
- stable@vger.kernel.org,
- Jiri Kosina <jikos@kernel.org>,
- linux-kernel@vger.kernel.org,
- linux-input@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <869EE421-313F-468D-8F14-869776F61816@stu.pku.edu.cn>
-References: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
- <20261214-cinnamon-gorilla-of-champagne-3d6d1b@quoll>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa274718f3203a1kunm86c40cf619ef99
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSkpMVh1DQ0keGEgdS0MfH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVU9KVUpPT1lXWRYaDxIVHRRZQVlPS0hVQkJJTk
-	tVSktLVUpCS0JZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=M4Zau2rWNNuPS6RZO/ymjAuZ2oiTLEDFL7sgj/PfkEhpENlHqjcY+vWxJ36wEDobRxcbpg1pGsTABQDeSzwuOvDFKrPqmMbI7WdF5DEcqP7kR9fvladBwLgtyc55wrOdue7jSL7d5NK4+eyL5YQzGqIFK8Cc5QKKSGUanUWVHXY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=+S1/+e9eB3u9VitGjf+LxZPWQImNNHIGJIxojASDZzI=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 16283327406006790741
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTGIV01KA/tcuqXMsTq+DM7ZhmSaBWP125RWQmbWSu5j1m2wBDqXVxvHo8496zJwwjhfkc2g16JU7ozXonQof3OvXDFFWsGqW1+SV84JkeWt+ssEnCLJZEd3Act84h3OVHRomJtau2GC9viNmDM7MLvEYLp/VVYs7QJHFYut6NSF/aauhjO6UAO017Q+51h0aR9f9/qP42hpZSIB1Ozwc+OlM0aeo4s+ZpGKoB2aszVUzx9rs0kIJhd1oLi/CcufRD1w3ISZxnd9yvFQqgyPsWd0CGQeeOYVW4iYrrBIaUr/CqyeRh8AnLvtQk/6+bxz4YpB6DoyKcfKqm8cMh2AjFA7Bw4rZ1KUeaHIbo1JxHNlc/zpvW/ClPcpuAKLBkfK4s0g4vttL4NhFxh6xt1rOpmCyysrJzN3A2Ow5MbSA+0aA+C7SySCzlBSisMampihXzwINQGcIuCgPJvbqyNizqTeAdPXfNH0Ig8GTONjEorap12fnWVgeglV6CWbzmFF2LHSC+oR3VAih81Fuu0UsKS3wgnXD9TwAaHH0oCNIPxMn5ttZAUjmGWCS0Fl6XmYPpL5iRUyPfohjZJQQRW+KheedC9hwnMPc1CPjgXkeYi3jwDwww1nHb2WBJEiTMIwsnUgEfG3n/cnasHo3gGpQJvogqOqE4eGLYWXPmdWebRfRw
+DKIM-Signature: a=rsa-sha256; bh=qNfWQErDhy1wgwuVpF9A4bFP114TEZ5jmzyhWeoqR9c=;
+ c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
+ t=1797251578; v=1;
+ b=nsssyvB2KRQtaGp2jjcoFR4xPqVcAZoHK8KS+XsFpZlUJPlQaFHQcFJbUsx3ecPM7fKmbjfx
+ CG8lZvpBLpd6ThhpcrroVTQSYRD7J7XH6EoFpGSHUbVVAouM50kaK+xqGnymYn3xZRGBxdnMsVy
+ k3Me4Pu7kMtQgtk7adPUKFZid/SC2sF6BJzW9pqD6Za+Z58SQNvXtpEWuMwdsw95XUmn42MRZiV
+ HVdHjxx4LTadXaq1tL0KJMEKNAY91KDpmpswwfzhmlnGOzp6Jm0Foi0sT9HfjudeuOTKoKQuu2m
+ ec0E7Y5/8yPrcgWcsgYL4o544juRo+F19ahsYQr3ydBvw==
 
+On Sun, Dec 13, 2026 at 18:48:06 +0000 Jonathan Cameron wrote:
+> > Proximity and human presence sensors can report out-of-range NullState
+> > sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
+> > is uninitialized, and may declare either signed or unsigned logical
+> > ranges.
+>
+> Makes me curious as to what they return if the sensor has full range of
+> the storage. E.g 8 bit or 16 bit?  Do they just not return the maximum
+> value except under this condition?
 
+Per the HID specification, fields with the NullState flag intentionally
+narrow their declared logical range (e.g. 0..1 on an 8-bit field so 0xFF
+is out of range, or 0..65534 on a 16-bit field so 0xFFFF is out of range)
+specifically to leave room for out-of-range null sentinels. If a sensor
+declares the full storage range (0..255 or 0..65535), every possible value
+is within [logical_minimum..logical_maximum], so prox_value_in_range()
+always returns true and leaves the reading untouched.
 
-> On Dec 14, 2026, at 17:07, Krzysztof Kozlowski <krzk@kernel.org> =
-wrote:
->=20
->=20
-> On Sat, 12 Dec 2026 23:03:43 +0800, Yuanfu Xie wrote:
->> hid_go_cfg_probe() creates the gamepad configuration attribute group,
->> registers the multicolor LED class device and adds the RGB attribute
->> group before drvdata.led_cdev is assigned and
->> drvdata.send_cmd_complete is initialized. The sysfs files and the LED
->> device are usable as soon as the registration calls return, so a
->> process that reads a top-level attribute or writes the LED brightness
->> in that window reaches the driver callbacks with the fields not set =
-up.
->>=20
->> hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
->> lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN =
-the
->> read is reported at offsetof(struct led_classdev_mc, subled_info), =
-and
->> the callback then oopses. mcu_property_out() waits on the all-zero
->> drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
->> CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
->> prev is NULL." and a BUG in lib/list_debug.c; without the list checks
->> it faults in list_add_tail().
->>=20
->> Assign drvdata.led_cdev and initialize the completion before the =
-first
->> registration. Both only reference the static go_cdev_rgb object and =
-the
->> global drvdata, so nothing else depends on their old position, and =
-the
->> error paths still return directly as before.
->>=20
->> Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series =
-HID Driver")
->> Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control =
-interface")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
->> ---
->>=20
->> Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
->> DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using =
-dummy_hcd
->> with a configfs f_hid
->> gadget that presents the gamepad interface. An environment stub sets
->> the IN endpoint address the driver expects and answers
->> hid_hw_output_report() the way the device would; a kprobe holds
->> led_classdev_register_ext() in the publish window for 3 s while a
->> process on the second CPU reads product_version and writes the LED
->> brightness.
->>=20
->> - unmodified driver: 5/5 runs with both triggers inside the window;
->>  the read reports spinlock bad magic, "list_add corruption. prev is
->>  NULL." and "kernel BUG at lib/list_debug.c:25" with
->>  __wait_for_common <- mcu_property_out <- version_product_mcu_show,
->>  and the write reports "BUG: KASAN: null-ptr-deref in
->>  hid_go_brightness_set" (8-byte read at 0x2c8,
->>  offsetof(struct led_classdev_mc, subled_info)).
->>=20
->> - with this patch applied: no report in 3/3 runs; in the two runs =
-that
->>  repeated the completion trigger with the matching fixed module, both
->>  triggers completed inside the window (the product_version read
->>  returns 0, so mcu_property_out() went through the wait; the
->>  brightness write succeeds).
->>=20
->> The module builds with no new warnings before and after the patch
->> (default and W=3D1, x86_64). checkpatch --strict is clean. On =
-v7.4-rc6
->> (292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
->> patch applies.
->>=20
->> A reproducer is available privately on request.
->>=20
->> drivers/hid/hid-lenovo-go.c | 6 ++----
->> 1 file changed, 2 insertions(+), 4 deletions(-)
->>=20
->=20
-> You sent multiple independent patches, to multiple independent
-> subsystems. The amount of these patches clearly suggest this was
-> AI generated and most likely not tested.
->=20
-> More importantly, you sent all this work without properly organizing
-> relevant patches into patchsets. This makes reviewing difficult
-> and might cause multiple reviewers to address the same issue.
-> Replying to the entire set is impossible and requires handling each
-> patch independently, instead of applying or discarding the set.
-> Maintainers also won't see the bigger picture of your work. Quite
-> worrying.
->=20
-> Please read kernel documentation BEFORE posting more work. It will
-> explain you how to identify subsystems, how to organize your work per
-> subsystem (so a patchset grouping multiple patches with a short cover
-> letter), how to document the issue discovery method and what was
-> or was not tested.
->=20
-> It looks like you are doing the same approach as infamous last try =
-from vulab.
-> To remind: some maintainers marked everything from vulab as spam. =
-Lesson to
-> learn for you (my expectation was that you should NOT repeat known and =
-obvious
-> mistakes, but clearly doing any homework before posting thousands of =
-emails is
-> too much to ask).
->=20
-> Best regards,
-> Krzysztof
+> > Validate raw readings against [logical_minimum..logical_maximum] in both
+> > prox_read_raw() and prox_capture_sample(), reporting 0 to IIO read_raw
+> > and buffered samples when an out-of-range NullState sentinel is
+> > encountered. Respect attribute signedness and alignment using
+> > get_unaligned_le*(), set the IIO scan_type format accordingly, and add
+> > HID_USAGE_SENSOR_HUMAN_PROXIMITY to prox_sensitivity_addresses.
+>
+> What does 0 mean if it isn't an out of range thing?  I assume
+> zero distance, so touching the sensor?  Superficially seems like
+> lack of reading maybe wants to represented as a max value (within
+> the expected range) in the buffer.
+>
+> IIO generally doesn't carry status meta data because it would require
+> significantly more storage. As such we don't have a great answer for
+> corners like this.
+>
+> We could define a convention for read_raw though of returning
+> -ERANGE to indicate out of range values. That would need documentation
+> and might trip up existing user space.
 
-Hi Krzysztof,
+Good point. For HID_USAGE_SENSOR_HUMAN_PRESENCE (boolean 0/1) and
+HID_USAGE_SENSOR_HUMAN_ATTENTION, reporting 0 for no target makes sense.
+For HID_USAGE_SENSOR_HUMAN_PROXIMITY (distance), 0 is indeed misleading
+since it implies a target touching the sensor.
 
-To avoid adding further noise to the lists, I am replying once here to
-your feedback across these threads.
+Would clamping out-of-range NullState readings to attr->logical_maximum
+for HID_USAGE_SENSOR_HUMAN_PROXIMITY (and 0 for HUMAN_PRESENCE /
+HUMAN_ATTENTION) in both prox_capture_sample() and prox_read_raw() be
+acceptable? That avoids breaking existing userspace with -ERANGE while
+keeping the distance reading semantically consistent ("out of range /
+max distance").
 
-Thank you for the candid feedback, and I apologize for the disruption
-and review burden caused by sending many standalone patches across
-subsystems in a short time.
-
-I will stop posting new patches right away and re-read the kernel
-documentation on organizing related patches into a series per subsystem
-with a cover letter, and on documenting the discovery method and testing
-status, before sending anything further.
-
-To be transparent about how this work was done and tested:
-- The issues were found via static analysis of probe/init ordering
-  (with automated tooling assistance), followed by manual code review.
-- For drivers that could be exercised in QEMU with a debug kernel, we
-  reproduced the window dynamically and verified the patches in QEMU
-  only, without real hardware testing.
-- For drivers without a QEMU model (including vt8500lcdfb and
-  exynos5422-dmc), the patches were compile-tested only and were not
-  runtime- or hardware-tested.
-
-That limitation should have been stated more clearly upfront, and
-related patches should have been grouped into a series per subsystem
-rather than sent individually.
-
-If you prefer to drop these patches for now, I understand and will
-follow the proper process going forward.
-
-Best regards,
-Yuanfu Xie
-
+Thanks,
+Adrian

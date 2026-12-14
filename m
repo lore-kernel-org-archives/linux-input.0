@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212273;
-	b=zxIYiZsT9SmkeXsPfApd0QGBVzp8Ot9NDtVQ6DUYUsDZmnkqf+C1zmPU9rCtyyQqMu/S
-	 W705BbdA/8GehacY3Mhk8twxxpNujreb3UsNYZFmVFrHhl3q7l6FUMXRn/mxA1IMo5SgU
-	 yRNWunBqZggtrzRO6TlKhEI/404NDsnr0m9X2KsTjK+ZddLQRbOCqayF90pXEpofEkyYt
-	 bKGbQgnCL08/jgjY8kq+Goe2M2C61IYkgim4TA/4CO+0oamcxObptm+9lDAkcIS8rQBvW
-	 ZNqdDHcYudIKitfo2Tco6jbYQWQbZi2p/ePYFq4zRrLrUj1mgsJhYCkecc2nNKjPlrQ==
+	t=1797212362;
+	b=q4fjaZjLnL+zPpJ9dC6PKVFc65qSyEMp6CZqS3e0olHDjqcvczNvjR0F32a244TFhdiA
+	 kL+1FroDXWigUI+arc9+S2X8cQ7kHPaNkX2Cy1bUw1LiJkJV4ZrJkz7awXpUyBSpQ3YbL
+	 LRxeck++op4tWG7RyF1VGrE3WcZN9v8DFNzDKAscZJ0PCiV7fXyef7HnloNcwAOl8j0r4
+	 tvTktTUKE/yW2tCK27h1YAJReD/TkQL3/jhqeM5kG8WC2pNIMXkmYCc7Bgd2p7oMICrIf
+	 lcRhMcXmuMrWG4vTWBX/ojt1u/agKXdbe3kDw87qj2LXWHy7I+lVKtZw3YRv/QyRVvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212362;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Xo+LiqqxB23tFvOt8Y1ruCND5AW+Rr2fVlsQNO2YNYk=;
-	b=sRxtMUBpE7nBYgC/YPKuiDqNNW2SKZUqZIUHpKsQdusUd78zdJdTz9QfyT1tFAYFKojw
-	 xNgfQw/mFfQHHEJnS0EfwR1lvt+XEOsV4UMnLNM67yNZjxEtcs0TsKscUG9HZOkGwHxfZ
-	 74nP2BVDSPDqSOhsF5F8iCHhCvcmfnIqyA/3rT5epXSEkKa/OfHnVwDA3m5RfL2Hw/H8x
-	 vVtfQ6a9PgsknjuKodLC1WBdAZFnzmZ7/e0TvqFy5HqIewbWQ85XM0h/J7UBhHBgYL1NK
-	 +ZNoYIrVj4zFh4oAOpHY6IpwPplUOMvnXA+FQacbHKaqey4zaR1DU/ko/VybT2VsAWw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=WZWK3JQD+cpgorlXEPDxgG7uNjRV4hpXDPG2pKAKgkg=;
+	b=5XgaFx06GAFzQEJiKzP3enFsiQntV2N+MxLom6/d8FR83lE9EXgVPC1ibKIVekK77oLw
+	 xLW/hNt2XhkQ9QnV3y0HecBCOWj9MS0VNuAByphePxjyyN9htVnJ540zhqes+zTKsdtAq
+	 VKsqrMvR0ReivTGwmHbsPJdL8nJyfTDP4AKJAHhgxYMBaoieBW13lWDAIHn8A+P7WBQ4u
+	 vwFuCwoWh4/JjHUKCTQl5omn2cuphfgksRsDWxyNDn3vOoHAxjyfLxZE9PcU1aBNxaWLb
+	 f7ikcla2ZxYmXzu7R8yDf4dt81x8o7aCppYHHyP+ixhYaTttgC7o72flMSYf/mijrkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSjSHDok;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QJKGyIQ7;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F219606A327
-	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 01:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F219606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524C0606A31D
+	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 01:39:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524C0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSjSHDok
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1aefd1bf74aso1825884c88.1
-        for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 17:37:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QJKGyIQ7
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5df1f13so1731719c88.0
+        for <linux-input@vger.kernel.org>; Sun, 13 Dec 2026 17:39:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797212272; x=1797817072; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Xo+LiqqxB23tFvOt8Y1ruCND5AW+Rr2fVlsQNO2YNYk=;
-        b=CSjSHDokmzb1mxat2OGfgaFTIq5HaIGImUxJ5QhIugNF8+tAsYgymhznB3quh+V0tB
-         XRIGk7r25M5b7KmwjiSU9ZY+i4E1+JzdX0t6XsAa+/N8vOZbF/JCbiskB1BKwPsRFIy7
-         i9ZyFdShJ7klUCscOmXKcKoZENMYHflkZ8I7GfCD9+uLF2Gujjp4mm6vAzlIOsPv+HgV
-         YB8YwpUeVL12kj4AzfK+UK6B+D4HAUUneEXEay34iQGDh+he7v6M0fS0DIT3fwjPb2mR
-         nkUq+lYqAlPIvtT1bZQ/hpIuqUT/CCgmMHpxZMNcO0OaExaKx3byL+eVNlrRg23dafe+
-         UkNw==
+        d=gmail.com; s=20260707; t=1797212361; x=1797817161; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WZWK3JQD+cpgorlXEPDxgG7uNjRV4hpXDPG2pKAKgkg=;
+        b=QJKGyIQ7wYgqKU56y6YUV+VWu1c5M+eFxO6I02Kw+D1fG5Xd8ZvxgSh4E3voMZFyvX
+         z6mz6Wwvl6BG0WzmL/gtNWHJYEL9o2v+N3sTq2AFdudIcx15+C02RyBRmhUCBCahGmBY
+         MWRy9TUoTJWCSi30OTQVP9d4WpMCk+XK+czRX/v6u2AXzjtTSyyng9YDdjzh8GKC34uM
+         JBHq+3jXXoIF9sOz9MoPNMqV8ke7qRQ9rdPET8nVFoxULIjOGB2+EHm76ZvdH0xXCWGr
+         /Fd3H+URZCvCPTY81nRaRu3ZySWJEf/gdPkbgf01wVjd2bkWH1Aj9FiyGaUr91zTh7RV
+         64eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797212272; x=1797817072;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Xo+LiqqxB23tFvOt8Y1ruCND5AW+Rr2fVlsQNO2YNYk=;
-        b=U/YQ86pwIk+0pbsDLk8QrvDZRmD4vR4Y9rPIJO47GfnH5nCvpPRQ3jPJGLHzedya60
-         6Z9qxVuBHdXaSk4FyCiVDMP1byeo1K99OofwrEF7P4E1WVsmIXO95ecT2qlGadP8r3Zs
-         sJ+iX3AN4lEkZ3lzMb5/JSNnK6wDt/R3ur7GX7/oEXWIz3hLfH7sQaBlxsgPHPIdYcPU
-         KSKFqaPRsGROCV9JQpqO+dm7Hoa54UEtx93wLFerSbJoV19gOgsCF70urDimrDsUvNY6
-         lJXL99L9D3e0nnFbXntF/Y5a1fCcePoGQpAW/K9xuC569aRl5lIU2ZYNNeSwmdJzfEDj
-         nOCg==
-X-Gm-Message-State: APuU4Z9b+OpjnEFalw5yqCxNdCEMsZDZTzLgJYw1sJOwRaNUX10B3LeE
-	JvhVb0jQ3ZRfOIBqOD2WbcJrrok3s6KPQYtFxitswxxMsnB7HMwQKGGq
-X-Gm-Gg: AZFdTZcLSPBwAm98lExvLddzyY3r+m0b8y5QueFKnw1WwDu8BIf0tA8cyRRo+6FTn/j
-	Nt9J9UqsozJreLfJZhCb9IAGUGDdcUitfIlzy07mNlPDSv4C6sxrflEinHKphEYDb0UdEuagZiN
-	/wHRHFep/rQpk3gAAx9RtkHFy/ifeS0HmdyOYA4/FOhmBbso6MN3OJ/02L7TfggivnntuEuxo+h
-	QPY7nmovODP2jtkSoR5OkGyIdPYHIh/viEYXpxTR0ngy8IMc64eqi1QdkhLszrw3EWT3/DZpXkN
-	7WE1XwEt2S9mI/zCQRP0MKKb1sX45lKXBvMthmZqApnnOgVI/0O3Fcq02U4FV2C+Cc4TWNaRnXO
-	PDZhaOBzA7lbZkd8KQ/4Q9+uHDXfpmxLo6dVDAL19CtYD0yWIrHc/M58o+BtJZuCDLR1dkmmuAe
-	Yfw+fkeYmMvRiZVaVSAlwnfcAbezdaKyoaGb0KH2azG0fWg9TIY1NLM9Hx85P3kw7NlWZShjJKl
-	BSDzBUtjKSFRuxHo80o97w85TX7Cz67Y/jIajLcdUthTt+4zCOOGO4IQvNtu5r7dDedShRosv+q
-	L02ZqCe072VfAjhn8yTgSht7J50zujgye+h7ixGAEaY0849643A8wcKwWU4WkJFPDmYDNXRbE8Z
-	IXN0OOlILHAIL+Es=
-X-Received: by 2002:a05:701a:cc41:10b0:13c:f65c:d5b5 with SMTP id a92af1059eb24-1b6210e8464mr4465045c88.3.1797212271998;
-        Sun, 13 Dec 2026 17:37:51 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm1877229c88.12.2026.12.13.17.37.50
+        d=1e100.net; s=20260707; t=1797212361; x=1797817161;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=WZWK3JQD+cpgorlXEPDxgG7uNjRV4hpXDPG2pKAKgkg=;
+        b=TBEeHyO0/rDf9F+vEKpejAoyYbWadRtDd2E1pxjB43vAw5ldzUSZCDwWluV+KvADhW
+         geml0LzZo8tRrcKcPvMIsrVBFSreAoZ1St1y1uUzF/nsdBhp8s/FwswigjG5OxVHYVPT
+         HKzYDhLFx6A372uveur4Um+ufWvxjvoalysBSLoL1N89uegiBW9NEL1/i3cAZa0Pgw2/
+         JIHEibVgfhNDEB0ws79729B2qYMWu8XowQ0jqhOoIYDqFpyt/cUxe4hGlPXXHGP+O5RB
+         EjrPnOBogw8v6fNWUBEVz1Z7fSGw4em1BtmH/IE5V2YCpV7zJRj5soBAnyW6OzPjTsY9
+         ZcxQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmjduW3C91MNwD1hjr1S23ijvOxrjSLub9CL+YUPb2E/4N7gPM7OBzHjWpAwgUUmt4lOuKpPB/mT15Gg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzzoi8u8xq8b0M/J4/xu7bM7vVuCJxTDWe7oXya/O3NKoQEozf
+	tJAMguJGrJMzIwgt3qiskOCqdGDsmDDta8EYCeEMAKYYJAwPtJti1OEy
+X-Gm-Gg: AZFdTZey1pxrsxzuevC/b8bkAhu6BJOfwfkGgtP5G7lyLB2Z9v+eMfggtmk7HjIzFQ0
+	LbP/r9OoYf5zb8TN6nvKSf40eolJ8ziAKoQU8xvthWkzVYEwvpQT5y1VWtk14v1GwZOsgrkflLd
+	2IU11mYMF5fFbXMhGZV/LN660k1tpnXtbhn19/apo1GZfqYVnf1dau0LVs5iFQQkunI6GAaUhjN
+	3KW7r/2/rNHdcFJF6P9QTWZcBfMzg0Sy9/wAdH2bM22tHade1d3MDyD+kWvCwQXO46WAG8a+w0F
+	gRvu28qAdqYj1/+/ViaSrPvD3hU/I2FMr/JQFyMzZtaGpqZWWOKAA+OvQBetvHVmY1p+ClDcTRc
+	zeFNiGIVWUBRGqxbQo7QdsGwl1kcvhdrFVaQbqAHHKd3UL+7HRajrIiNsc7od92ifpWRyWCGo32
+	TIZHLmhIWJGeRYEyBu6zqNPZYg93HSOcuIf7BtDr4Jj5QK/jg+FyOVs2kRb3KI+2ZwWUzkQ9qa2
+	vPU/+Wzf/doX5SLvuLnPFH+A7Ak8gfQMk3rBJLo2JahH10klbeV+hBxB0m8hbx2k/OsK1hgjikF
+	vhs7rK3LgXSKbdwhwKF3QyIFvPdfeHn0lr4Fmfv33NrohLWOtIwcb2J07hUQKhOWMkcQAw==
+X-Received: by 2002:a05:7300:1486:b0:376:b957:bfb with SMTP id 5a478bee46e88-389f63ca450mr6765146eec.17.1797212361285;
+        Sun, 13 Dec 2026 17:39:21 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:e33:288b:2849:11bf])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm18336308c88.15.2026.12.13.17.39.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 17:37:50 -0800 (PST)
-Date: Sun, 13 Dec 2026 17:37:48 -0800
+        Sun, 13 Dec 2026 17:39:20 -0800 (PST)
+Date: Sun, 13 Dec 2026 17:39:19 -0800
+Message-ID: <1f216dd5f65171e22d76c3659a548885@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>
-Subject: Re: [PATCH] Input: ff-memless - fix 180-degree force inversion from
- s16 negation overflow
-Message-ID: <ax9ISnDluovJ_0Vv@google.com>
-References: <20261119170443.1513294-1-irogers@google.com>
+To: liruijian <li.richking@gmail.com>
+Cc: akpm@linux-foundation.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] fixp-arith: Keep the 16-bit negative peak in range
+In-Reply-To: <20261210144727.1265192-1-li.richking@gmail.com>
+References: <20261210144727.1265192-1-li.richking@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -98,34 +102,52 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20261119170443.1513294-1-irogers@google.com>
 
-On Thu, Nov 19, 2026 at 09:04:43AM -0800, Ian Rogers wrote:
-> In ml_combine_effects(), constant-force Y component calculation negates
-> fixp_cos16(i) and passes it to fixp_mult(s16 a, s16 b):
-> 
->   y = fixp_mult(-fixp_cos16(i), level) * gain / 0xffff;
-> 
-> At i = 180 degrees (direction ~ 0x8000), fixp_cos32(180) is -0x7fffffff,
-> and arithmetic right shift by 16 in fixp_cos16(180) produces -0x8000
-> (-32768). Negating -32768 in 32-bit int yields +32768, which overflows
-> fixp_mult()'s s16 parameter a back to -32768, inverting the Y force from
-> full positive (+127) to full negative (-127) right at 180 degrees.
-> 
-> Widen fixp_mult()'s parameters and return type from s16 to int so
-> +32768 scales cleanly to +0x100 without truncation overflow.
-> 
-> Found by enabling Clang's -Wimplicit-int-conversion-on-negation on an
-> x86_64 allyesconfig build, with AI coding assistant help to audit the
-> warning and prepare the fix. Verified with a standalone C test sweeping
-> 0..360 degrees and Clang build; not runtime-tested on force-feedback
-> hardware.
-> 
-> Fixes: 559addc25b00 ("[media] fixp-arith: replace sin/cos table by a better precision one")
-> Signed-off-by: Ian Rogers <irogers@google.com>
+Hi,
 
-Applied, thank you.
+On Thu, Dec 10, 2026 at 10:47:27PM +0800, liruijian wrote:
+> Limit the shifted sine to -32767 and use the same conversion for
+> cosine. This preserves the existing rounding at all other integer
+> angles. Cover both negative peaks, positive peaks, zeros and angles
+> beside the negative sine peak with KUnit.
+
+Please drop the KUnit test; adding a new Kconfig option and test module
+for a one-line inline helper is overkill.
+
+> Signed-off-by: liruijian <li.richking@gmail.com>
+
+Could you please update your git config user.name to use standard
+spacing and capitalization (such as "Li Ruijian") for From and
+Signed-off-by? A single lowercase word is easy to mistake for a handle.
+
+> diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
+> index 4d4f4a7d4749..c42087698192 100644
+> --- a/include/linux/fixp-arith.h
+> +++ b/include/linux/fixp-arith.h
+> @@ -86,8 +87,12 @@ static inline s32 fixp_sin32(int degrees)
+>   * The returned value ranges from -0x7fff to 0x7fff
+>   */
+>  
+> -#define fixp_sin16(v) (fixp_sin32(v) >> 16)
+> -#define fixp_cos16(v) (fixp_cos32(v) >> 16)
+> +static inline s32 fixp_sin16(int degrees)
+> +{
+> +	return max(fixp_sin32(degrees) >> 16, -0x7fff);
+> +}
+> +
+> +#define fixp_cos16(v) fixp_sin16((v) + 90)
+
+Arithmetic right shift rounds negative numbers toward negative infinity,
+so it biases every negative angle by -1, not just the -90 degree peak.
+Using signed division fixp_sin32(degrees) / 0x10000 instead keeps
+fixp_sin16() symmetric within [-0x7fff, 0x7fff] and avoids pulling
+<linux/minmax.h> into fixp-arith.h. Since the divisor is a constant
+power of two, the compiler turns it into a shift-with-bias, so it is
+just as cheap as clamping with max().
+
+Thanks.
 
 -- 
 Dmitry

@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284340;
-	b=0a8GqJTQCHS4J8jGQEvg6HLzii2YS8KE1SH65+iW6X3bVF+jrObp6OBqLPmeg8zSdP5a
-	 BqZc3DicbZvGZAOy8reQGriDU3ydmzc2mXPkkHwYYAkU2eRm3T0QMWDKsUa8sQ/KQeJhJ
-	 qK4+j/nk6uqTMclvxys0QO4gPagykeLQeK1z2/1V4m7y20JpubjviqgTjQ/YtqmLZC6g/
-	 WaTUxKR1/6BIxmenD2kgAM5NWB4euY6+UCWBYwWe7gT7Xbtpo1HUT3uynqJp7RqF2B4kS
-	 wAq5fXE/+hkiIAdsJ0wGFschgPz1l1CJ7HM/RzlzqorLKw4HTFHbDFZNa4/UK7CTD9Q==
+	t=1797284449;
+	b=I0FiGlReOB6m7CQ0zoJ7xB+B5mIoxS+n6ipGMDEIQc02ttpkcYpeidgzO6jRL13Bvhhf
+	 oxxwX09ycqbAzSfvca6sZ6ize05GPkQWdOYx6ONUgDsRadBC9zQfxMeH2qB3igpRCd2Ti
+	 M6ZmkBDKKJ6qjZB6VybWsrDSbtgFMUnPH9uGo2BWNW9SA8Gv3iE6l3wb1AeSqAzVNAoYL
+	 LugmpSVGgZv1NXzDxtEbnEeY/8bfpoFH7KwhFiKPQc82XV6r4RoaTKaO5glV7j5DPuLD6
+	 MQZ9VAuGcia/dTDTJiC/4WOcfVlufdCzCYy3l6824Mp2YSoE+466G5X+BoK9eD1/V+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284449;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=iWZPWL3CrP2ZXzsQWKvjlSrN+tV7qkQgQ8cui/UyjEw=;
-	b=L+g7FcEN2LeArAxZ9DrBVkWHu1eKt5wYe+EGd4dWlMcRtIXfVENOvA7BZm1qeHwR88jc
-	 B10bErbRmwuMmbKMr45wq/wIEXx1+wWlRi6wpQswmK3qZ7U2OOG1hLPpQNLZ6IY6AXRB7
-	 ahgDiFK67XslHqImyfTHE7eQnnzeAy6bTdkan18IjVA/H/fDCE7qqsxYmAGdjSSDaianJ
-	 QYWRMPI18tcl8psgwhrmWOrdFVwJv3O81KqPzeoeUn5Cekq70q/1wzRmsBs8JcmmTn8aI
-	 SmoJdQM4M/nGE4sXer0u6oTEsJhj+V+SPisTUEiACTKwjXUwQlXNtoOq3IjOUyoRJKQ==
+	 Message-ID:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uLvz3GKJT2i5fd82txajQteNfTmDLFTPjKyWHkxt41Q=;
+	b=lRLd0dwgUPZS0fT+L/+3UdRKCYaWfaVIPVoDMkSDIaLmgYkVkUJK7hzn/42RYMF2lxWD
+	 0f5zRZegfUh+YUEjn04GYj6S+w67g1BLZvutJcMRCsoHtOGYcwnS+X788t7djvYGUev05
+	 u7K5vkVPLi6svoiKGOad+4yOWPQ2cFcad3cfwv3AsQIWv3SO5ZViy+7RdjvewlioR7faT
+	 njKlNRAMc2D6WBoK+RM7tGpxFzszTB/yFwfVaMFquwY/Z8Ihb482A9XzYU6anCwFNEnnt
+	 VI+JVTgdWkhmAX7vA8OU1ZzvLpNRL0dZR8MIijpR6w2P09dNh7lyCD4IJJ/PLioCVnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OLwr/MXD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjxMAl25;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25493606A697
-	for <linux-input@vger.kernel.org>; Mon, 14 Dec 2026 21:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03233606A68C;
+	Mon, 14 Dec 2026 21:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLwr/MXD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206191F01567;
-	Mon, 14 Dec 2026 21:38:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjxMAl25
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25EE81F01566;
+	Mon, 14 Dec 2026 21:40:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284339;
-	bh=iWZPWL3CrP2ZXzsQWKvjlSrN+tV7qkQgQ8cui/UyjEw=;
+	s=k20260515; t=1797284448;
+	bh=uLvz3GKJT2i5fd82txajQteNfTmDLFTPjKyWHkxt41Q=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=OLwr/MXD+fw5rhrBZKHqvDRL/930cN0yLRELmHHuX5uBzZJpEMd9fN42KEF6m+vG2
-	 CYLm9k7kN6HeIXf1yEAEu0uqcZR5JhuDIx91PSUwzLhvXHHrRgb9LRBpmBymhR7TEx
-	 XqPZLiaN1Uf5HiQMzLoKyUmYI3xfBeFAJ1IwGIi3PT/v3R1gQ3dDX+IlIth+l+dRlk
-	 UNN6lbF0Rt3rW0YPQXIAQ7c6RdFhkO+vpT/ul4ckkrYPOKA8/lhbiIzKQxLUOtjMSv
-	 zQQ4Ck0f08mp91rcFyveJUalrykMX50K4cQS+TSBGYXmdrrn3CWJNunGTxFuwQMD3s
-	 tLkXtjusXhVJg==
-Date: Mon, 14 Dec 2026 22:38:56 +0100 (CET)
+	b=NjxMAl252D3ymFafOpU8ptf0FdNsHdkBQvsVjqv+oj4D2y52EH/hSl6wjRH7kyulr
+	 Q1EKuTZbQv1EAStxMUpZLWuKWKqOt8ERj0F7fly172VnI2HqQyQeDHDVpVAaTpeeNv
+	 yjABW0dRkCHrB8c8G3cijxLBG8U98EAMxs9QrvxPYEoTmqNEKZ31mF71KvbEJE4pxF
+	 Oa1detSG21TGbCf2TbnLSrfwiPaiR1l2l1aGpjmlfYb2by5NhNp63ylyNBhfxAlF3x
+	 HIxIvlxeDcUvUrdNOZjz64SU463jg67DndTKa3zOBxKDiExT94Dbe2JiCFtsqBTe/u
+	 OdZxRqUBvZW0w==
+Date: Mon, 14 Dec 2026 22:40:46 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Matteo Bruni <mbruni@codeweavers.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, 
-    David Rheinsberg <david@readahead.eu>, linux-input@vger.kernel.org
-Subject: Re: [PATCH 2/2] samples: uhid: use a non-zero version
-In-Reply-To: <20261126153925.9488-2-mbruni@codeweavers.com>
-Message-ID: <7pq39sp6-p3q1-1r47-qnor-o0p47q46319r@xreary.bet>
-References: <20261126153925.9488-1-mbruni@codeweavers.com> <20261126153925.9488-2-mbruni@codeweavers.com>
+To: =?ISO-8859-15?Q?Yannick_M=FCller?= <mail@ynnk.dev>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-usb@vger.kernel.org
+Subject: Re: [PATCH] HID: usbhid: drop pending output reports in
+ usbhid_stop()
+In-Reply-To: <20261127084612.222563-1-mail@ynnk.dev>
+Message-ID: <5q39o7s1-r621-or89-6r14-n98r0n8s71q1@xreary.bet>
+References: <20261127084612.222563-1-mail@ynnk.dev>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -57,32 +59,39 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-On Thu, 26 Nov 2026, Matteo Bruni wrote:
+On Fri, 27 Nov 2026, Yannick M=FCller wrote:
 
-> Signed-off-by: Matteo Bruni <mbruni@codeweavers.com>
-> ---
->  samples/uhid/uhid-example.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/samples/uhid/uhid-example.c b/samples/uhid/uhid-example.c
-> index 015cb06a2..1aa5667ed 100644
-> --- a/samples/uhid/uhid-example.c
-> +++ b/samples/uhid/uhid-example.c
-> @@ -185,7 +185,7 @@ static int create(int fd)
->  	ev.u.create.bus = BUS_USB;
->  	ev.u.create.vendor = 0x15d9;
->  	ev.u.create.product = 0x0a37;
-> -	ev.u.create.version = 0;
-> +	ev.u.create.version = 0x100;
->  	ev.u.create.country = 0;
+> Each entry of the queue (usbhid->out[]) points to the
+> struct hid_report it was built from. The queue lives in struct
+> usbhid_device, which exists as long as usbhid is bound to the USB
+> interface. The reports only live as long as one HID driver binding:
+> hid_device_remove() frees them with hid_close_report() right after the
+> driver has stopped the device.
+>=20
+> usbhid_stop() empties the control queue but not the output queue, and
+> usbhid_start() does not reset it. Output reports that are still queued
+> when the HID driver is unbound, for example because the device has not
+> completed its interrupt-OUT transfers, therefore survive a rebind. The
+> first output report after the next usbhid_start() restarts the queue at
+> the old tail. hid_submit_out() then reads the stale report which
+> at this point has already been freed resulting in a use-after-free.
+>=20
+> Drain the output queue in usbhid_stop() along with the control queue.
+> Make hid_irq_out() leave outtail alone when the queue is already empty,
+> so that the completion of the URB killed right afterwards cannot move
+> outtail past outhead.
+>=20
+> Fixes: a7197c2e4120 ("HID: Handle driver-specific device descriptor in co=
+re")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yannick M=FCller <mail@ynnk.dev>
 
-Sashiko is right, this needs at least some minimal changelog.
+Applied, thanks.
 
-Please fix that and resubmit v2 of the series, thanks!
-
--- 
+--=20
 Jiri Kosina
 SUSE Labs
 

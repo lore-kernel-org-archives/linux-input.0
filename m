@@ -1,80 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262354;
-	b=1MaMVXDXzUYcTV88S/er32HjYzb6cQjfe+RS13iYL9om+6pev0xtAk60HUBto+z6G3yx
-	 2aJ5vgXP8rnApRUi6bzYtMDB8tVzvAttN87Png0IiQgjt+n+UHqBb+DZWuHst3+FTw3GO
-	 3t2tyyLlwqgYZq+Z7ZAyD9gKRUaktKnavBJ/dbvdXZNgIHIac+GqA7PjMNYgb/qPoPU5j
-	 0xRkA24E6IVOXII0+NjBD4C1StObUrY6hKoU1R6YbliFqVxHbQO9qiXh218lscaw96odC
-	 w8w7+7mAnblkZviMpeGLu/ihr3/uykJbeutpCgvLCB2acamIMgcpbs+KmnFOfd2WQlw==
+	t=1797262676;
+	b=GiAyb+PjyvWo2/ph3P4k31HIM8XEgWPIFguVzxDPg2f21krwPkNkkKWTNlYdOPnCW/DX
+	 rhE1/4iDLGbs7vgvm0OsyacCbM3Uqhe2RGfuk7XGYg+RvFpj6OTkuGKSU14kCCyn5hMUH
+	 WlyxSuxfw2PFljo+Wc23VbW5gGWJpCRqXDBIfyf2M059BujQgjNC1DNErh1u5UmvVxvvA
+	 i9EySXOSfwWfvCLZIOcVag0/ukZKLkvxT8jr4mdyrmX5hjhoz8m/Mi/rJmricepsjy+N5
+	 8vxpffCIVVbE1CNxmfjYJ/WtjxzLpm7Y5wMxPlb9FTREclUtev7Dbj0HA0JBBVWbWYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262676;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
 	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=D+tqiSc7YWQJaKd6+Dr1C6n9oh5PRH/W2D0gYD7T32A=;
-	b=cCqykfTUYMSh6dHEqD1WBrUn9ah992LJzu8QgQ5Xrv3FLw91bzGbtOGQcfr6s2LFOMRq
-	 Ct7Fkd8SFPxB/phu8iZWYCKHOkhNRnRB63QWemtDTSqY9HAwBwC0wjLtQAQkoSJVJ9rMv
-	 b+quIPio6ZijM9fIe3+mE0QzwODjNwGznQylQT7CbmXBZvTdWhEKvev/m2Fodfp9yhXrl
-	 nGW1SLDP0oTbMkE/PgYcHFP/NXBvij5VMDY5Wy4NVXHvizDsBqX04oqtB8ZRRxK339KRG
-	 B/G7UkJ/uuK4+53bVmdshrC9JJwvCEiB93d1fcZOcZC+eAP+YmEZCx6aUBQoAORslCw==
+	bh=KPxaCo+nntuz5tm1Z+/y4VVA39S5Jpj+jTf/yvWXJBk=;
+	b=nRcuPp4wau7UgEplUSpQDwXxC6IWd0q6P07/eZvzMekTGQGW2Jwg2Gms880Aq2F24r+b
+	 rZ7ykMkAHkA3Cu8fGyAZ4XV6R25NLxDha4bDjOijeDhd5jRK0j7oza+8ZIe0VFOqUd6Kv
+	 81bjA6Qb+kg8tUvS9Xbp62+OqCBypTu459rd/4WiZMhSZ2OIj5c+qHRrFDtBCCDQjtFOX
+	 0i6LmkPpAvDecGHC5Dd4uafAucvGwjDQIh48mnaPs5aSztNYjs0Gndn7InE43rqqvr5Q/
+	 8JoijiYh1nrKqHxQNv7fqJxxKDX4Qj72t2qN8yZkeB58lSKbkVnyLvhvPyWxq1URQKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxzCiqwO;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ReU+5QQn;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBD1606A31D;
-	Mon, 14 Dec 2026 15:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBD1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 709D2606A327;
+	Mon, 14 Dec 2026 15:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 709D2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxzCiqwO
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ReU+5QQn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797262354; x=1828798354;
+  t=1797262676; x=1828798676;
   h=message-id:subject:from:to:cc:date:in-reply-to:
    references:content-transfer-encoding:mime-version;
-  bh=D+tqiSc7YWQJaKd6+Dr1C6n9oh5PRH/W2D0gYD7T32A=;
-  b=BxzCiqwOCOeqaxw8tTppRjBm5e1yBCYCNUHno/V0Byd4ypNlAVCL1jyU
-   qNDejq/yGPWuCcvDYYp+XdTNjXrC38haRCGI1w56g+A4OAlT5W/WX97iC
-   mSNVhE23jomqBZysUcf5oOsZt5dZpsTk4kw8onyz1uxFkUe+RfhQwH9ez
-   VDpuvpLA9LOzmSHqMubRaUnnWAz2eh/4Xr/1PAozx8ptjlfzIV4AGQc02
-   e1b5EalXYnynsuTU9Qnqdnq4EnqESs/9+s0x4rKV4XkoQebbSdHtQTNC0
-   XzvhkgqGQwDAOJ7/TjWriFoidVH96I2VAo0dTsAhEN8NXTAPkojC0Fn1d
-   Q==;
-X-CSE-ConnectionGUID: 5SS7OVloTA+a2rt0fYXhpw==
-X-CSE-MsgGUID: cWHnkKeKTfKq6gO8KWE7cQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6204512"
+  bh=KPxaCo+nntuz5tm1Z+/y4VVA39S5Jpj+jTf/yvWXJBk=;
+  b=ReU+5QQnsNe+Po4TzBK7fFGWcPDt82iqs271li5xb+at1WMME9boZBOf
+   p59XLNLqR0PjiGbBbWBxYyr/nQRHBXTH5zlbJMvkH7uodmylh122Rdjz+
+   mlWvr3/seTolasprvo9ysF0X8mrfpHfKqJcTZ/9A+c8WXqBaC4PDsQ4Bq
+   dWs68v8Yg5FICiPUkTkEOKXy7HrmiWlwsq2LAgi+XWXuw8hsyIl2FyFfd
+   sbW0yjRgLuRPykz7k9ToT7yJFi0BV/e2Q6hZwoJULZ94geu5qlLsow6H7
+   moV19UDhTB8DTJB0ofkK0RPnemtAo4Mg67jL5ajirejbR+hiVsdcpAF8A
+   w==;
+X-CSE-ConnectionGUID: cPG+hMnaTT6hHiAiKJDuGg==
+X-CSE-MsgGUID: nrH9WIi1QM+YUlQYkdVScA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6409934"
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="6204512"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:32:33 -0800
-X-CSE-ConnectionGUID: Qto6DRFnTV6bbd9cHdpnbA==
-X-CSE-MsgGUID: VtknPtyoTLS4NWou2BqIuA==
+   d="scan'208";a="6409934"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:37:56 -0800
+X-CSE-ConnectionGUID: GA0P7ybQSienpbolWIa3zQ==
+X-CSE-MsgGUID: wlLaWC69RlyNxQtdtgkA1Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
-   d="scan'208";a="17282520"
+   d="scan'208";a="16701384"
 Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.221.239]) ([10.124.221.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:32:32 -0800
-Message-ID: <52832655a045258239cf69d8572bb5d22f3911bb.camel@linux.intel.com>
-Subject: Re: [PATCH v3 4/9] HID: sensor-hub: Serialise synchronous read
- teardown under data->lock
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 07:37:55 -0800
+Message-ID: <ec907068d46c52efd2dde52c7fa88daca60f7157.camel@linux.intel.com>
+Subject: Re: [PATCH] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in
+ probe
 From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Lee Jones <lee@kernel.org>, Jiri Kosina <jikos@kernel.org>, Jonathan
- Cameron <jic23@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, Zhang
- Lixu	 <lixu.zhang@intel.com>, Andy Shevchenko
- <andriy.shevchenko@intel.com>, 	linux-input@vger.kernel.org,
- linux-iio@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 14 Dec 2026 07:32:31 -0800
-In-Reply-To: <20261213170910.3500930-5-lee@kernel.org>
-References: <20261213170910.3500930-1-lee@kernel.org>
-	 <20261213170910.3500930-5-lee@kernel.org>
+To: contectforbusiness@proton.me
+Cc: "jikos@kernel.org" <jikos@kernel.org>, "linux-input@vger.kernel.org"
+	 <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	 <linux-kernel@vger.kernel.org>
+Date: Mon, 14 Dec 2026 07:37:54 -0800
+In-Reply-To: <pWLer51gGhfHin9fsN57ZMkUr4FStnHJdJ7DWOQYXDhaFuodn1_AJ5Et1_NhZ0mKgNcB3dT0TvpYq0zWYI9YG6NuW3xolbtAPK-MTc1vC9A=@proton.me>
+References: 
+	<pWLer51gGhfHin9fsN57ZMkUr4FStnHJdJ7DWOQYXDhaFuodn1_AJ5Et1_NhZ0mKgNcB3dT0TvpYq0zWYI9YG6NuW3xolbtAPK-MTc1vC9A=@proton.me>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -88,148 +86,71 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Sun, 2026-12-13 at 17:08 +0000, Lee Jones wrote:
-> sensor_hub_input_attr_read_values() and
-> sensor_hub_input_attr_get_raw_value() set hsdev->pending.status under
-> data->lock, sleep in wait_for_completion_interruptible_timeout(), and
-> then clear hsdev->pending.status and consume or free
-> hsdev->pending.raw_data without acquiring data->lock.=C2=A0 When a wait i=
-s
-> interrupted by a signal or times out while sensor_hub_raw_event()
-> holds
-> the same spinlock, sensor_hub_raw_event() can memcpy() into the
-> caller's popped stack buffer in sensor_hub_input_attr_read_values()
-> or
-> race with kfree() and leak kmemdup() allocations in
-> sensor_hub_input_attr_get_raw_value().
+On Mon, 2026-12-14 at 13:29 +0000, contectforbusiness@proton.me wrote:
+> ish_probe() maps BAR 0 with pcim_iomap_regions() intohw->mem_addr and
+> later accesses it with raw readl()/
+> writel() via ish_reg_read()/ish_reg_write(); the first
+> access during probe init is readl() of IPC_REG_HOST_COMM.
+> If BAR 0 is an I/O port BAR, pci_iomap() returns a port
+> cookie rather than an MMIO mapping, and readl()
+> dereferences that tiny cookie instead of issuing port I/O,
+> faulting in probe.
 >=20
-> Hold data->lock when clearing hsdev->pending.status and detaching
-> hsdev->pending.raw_data in both helpers, and clear
-> hsdev->pending.status in sensor_hub_raw_event() when completing the
-> request so only the first matching report is consumed.
+> Normal PCI ID matching never binds this driver to such a
+> device, but driver_override can force it: the dummy
+> override id gives ent->driver_data =3D=3D 0, which merely
+> selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
+> BAR type is never validated, so probe still proceeds.
 >=20
-> Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
-> Fixes: f784fcea4506 ("HID: sensor-hub: Add
-> sensor_hub_input_attr_read_values() for multi-byte reads")
-> Closes:
-> https://sashiko.dev/#/bug/linux-5bd5ea7c-72f9-4f22-ae1d-00915390f085
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> Reject the device with -ENODEV unless BAR 0 is
+> IORESOURCE_MEM, checked after pcim_enable_device() and
+> before pci_set_master() and before the BAR is mapped,
+> well before pci_alloc_irq_vectors() and any raw register
+> access. This mirrors the existing validation in
+> xillybus_pcie and the analogous ioat fix (ioat/xillybus
+> pattern), which place the same check between enabling the
+> device and mapping its BAR.
+>=20
+> No Fixes tag: this driver never validated the BAR type, and
+> no introducing commit is claimed. No syzbot report exists for
+> this driver; this is a proactive fix for the same pattern.
+>=20
+> Testing: reproduced in QEMU (GitHub Actions run
+> https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
+> force-binding intel_ish_ipc via driver_override to the
+> ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
+> page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
+> the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
+> 0x38); with this patch the probe rejects the device with
+> -ENODEV and no fault. checkpatch --strict: 0 errors;
+> git apply --check clean. Harness:
+> https://github.com/thisisforlearn/kproof
+>=20
+> Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
 
-I already Acked this patch before. I think this is simple rebase.
+Run  ./scripts/checkpatch.pl before sending patch.
 
 Thanks,
 Srinivas
 
-=20
 > ---
+> =C2=A0drivers/hid/intel-ish-hid/ipc/pci-ish.c | 5 +++++
+> =C2=A01 file changed, 5 insertions(+)
 >=20
-> v2 =3D> v3:
-> =C2=A0- Rebase onto latest linux-next (no functional change)
+> diff --git a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
+> b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
+> index e7196e4..031bc5d 100644
+> --- a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
+> +++ b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
+> @@ -196,6 +196,11 @@ static int ish_probe(struct pci_dev *pdev, const
+> struct pci_device_id *ent)
+> =C2=A0 return ret;
+> =C2=A0 }
 >=20
-> =C2=A0drivers/hid/hid-sensor-hub.c | 29 ++++++++++++++++++++++-------
-> =C2=A01 file changed, 22 insertions(+), 7 deletions(-)
->=20
-> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
-> hub.c
-> index 9b91b957d912..da89e7bc7b8b 100644
-> --- a/drivers/hid/hid-sensor-hub.c
-> +++ b/drivers/hid/hid-sensor-hub.c
-> @@ -345,6 +345,9 @@ int sensor_hub_input_attr_read_values(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0	long cycles;
-> =C2=A0	int ret;
-> =C2=A0
-> +	if (flag =3D=3D SENSOR_HUB_SYNC && (!buffer || !buffer_size))
-> +		return -EINVAL;
+> + if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
+> + dev_err(dev, "ISH: BAR 0 is not IORESOURCE_MEM\n");
+> + return -ENODEV;
+> + }
 > +
-> =C2=A0	report =3D sensor_hub_report(report_id, hsdev->hdev,
-> HID_INPUT_REPORT);
-> =C2=A0	if (!report)
-> =C2=A0		return -EINVAL;
-> @@ -374,7 +377,10 @@ int sensor_hub_input_attr_read_values(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0		else if (cycles < 0)
-> =C2=A0			ret =3D cycles;
-> =C2=A0
-> +		spin_lock_irqsave(&data->lock, flags);
-> =C2=A0		hsdev->pending.status =3D false;
-> +		hsdev->pending.raw_data =3D NULL;
-> +		spin_unlock_irqrestore(&data->lock, flags);
-> =C2=A0	}
-> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
-> =C2=A0
-> @@ -414,29 +420,36 @@ int sensor_hub_input_attr_get_raw_value(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0	hid_hw_request(hsdev->hdev, report, HID_REQ_GET_REPORT);
-> =C2=A0	mutex_unlock(&data->mutex);
-> =C2=A0	if (flag =3D=3D SENSOR_HUB_SYNC) {
-> +		u8 *raw_data;
-> +
-> =C2=A0		wait_for_completion_interruptible_timeout(
-> =C2=A0						&hsdev-
-> >pending.ready, HZ*5);
-> -		switch (hsdev->pending.raw_size) {
-> +		spin_lock_irqsave(&data->lock, flags);
-> +		raw_data =3D hsdev->pending.raw_data;
-> +		switch (raw_data ? hsdev->pending.raw_size : 0) {
-> =C2=A0		case 1:
-> =C2=A0			if (is_signed)
-> -				ret_val =3D *(s8 *)hsdev-
-> >pending.raw_data;
-> +				ret_val =3D *(s8 *)raw_data;
-> =C2=A0			else
-> -				ret_val =3D *(u8 *)hsdev-
-> >pending.raw_data;
-> +				ret_val =3D *(u8 *)raw_data;
-> =C2=A0			break;
-> =C2=A0		case 2:
-> =C2=A0			if (is_signed)
-> -				ret_val =3D *(s16 *)hsdev-
-> >pending.raw_data;
-> +				ret_val =3D *(s16 *)raw_data;
-> =C2=A0			else
-> -				ret_val =3D *(u16 *)hsdev-
-> >pending.raw_data;
-> +				ret_val =3D *(u16 *)raw_data;
-> =C2=A0			break;
-> =C2=A0		case 4:
-> -			ret_val =3D *(u32 *)hsdev->pending.raw_data;
-> +			ret_val =3D *(u32 *)raw_data;
-> =C2=A0			break;
-> =C2=A0		default:
-> =C2=A0			ret_val =3D 0;
-> =C2=A0		}
-> -		kfree(hsdev->pending.raw_data);
-> +		hsdev->pending.raw_data =3D NULL;
-> +		hsdev->pending.raw_size =3D 0;
-> =C2=A0		hsdev->pending.status =3D false;
-> +		spin_unlock_irqrestore(&data->lock, flags);
-> +		kfree(raw_data);
-> =C2=A0	}
-> =C2=A0	mutex_unlock(hsdev->mutex_ptr);
-> =C2=A0
-> @@ -625,6 +638,7 @@ static int sensor_hub_raw_event(struct hid_device
-> *hdev,
-> =C2=A0					hsdev->pending.index +=3D
-> copy_size;
-> =C2=A0					if (hsdev->pending.index >=3D
-> hsdev->pending.max_raw_size) {
-> =C2=A0						hsdev-
-> >pending.raw_size =3D hsdev->pending.index;
-> +						hsdev-
-> >pending.status =3D false;
-> =C2=A0						complete(&hsdev-
-> >pending.ready);
-> =C2=A0					}
-> =C2=A0				}
-> @@ -634,6 +648,7 @@ static int sensor_hub_raw_event(struct hid_device
-> *hdev,
-> =C2=A0					hsdev->pending.raw_size =3D
-> sz;
-> =C2=A0				else
-> =C2=A0					hsdev->pending.raw_size =3D 0;
-> +				hsdev->pending.status =3D false;
-> =C2=A0				complete(&hsdev->pending.ready);
-> =C2=A0			}
-> =C2=A0		}
+> =C2=A0 /* set PCI host mastering */
+> =C2=A0 pci_set_master(pdev);

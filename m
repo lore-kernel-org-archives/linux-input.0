@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239277;
-	b=n/aHjd80L3MZrO8uZx28jX6xvVzqvdN8uy/bf911iO1zgZBUF9Y0wcv6uYtdjnT50Rhy
-	 7sEbnbqh2xy8EEWkDM4g3NJN34QiigaGRNTiTRCzReUrT+A0uVN4obQWB/9NcglNhoE4+
-	 AaQw3FOp18ABe+K4QIrRHusdHnj/pDt83lYD/9Ip7hpSHYyBQn8VCHXSrkeOqZ8YXOuQk
-	 8MnAU8ZGhmkkv7zAd0Gm6ObaizapY0abpO83B6DwDtwab8eIQ6NM/+xTMPc16PPc5WlLC
-	 Ygiqbchd7n+3qun5d3rCEANySqd+ik7TKKZDEbZv8pX5+SIxWLVr/pxUQKybZHsrD0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
-	b=JFtY6T2fS8H6L/0jzydVs+Fi5rRV8aqkPbmv2Q//G25wb43r0Mz78Wv1rw1Z+v4xxV7n
-	 FQjl96Ghy5Py2k2geLSG3Bi1A1x2aSOed28WfxKu5iTGsk8xXm3fOZQeMeuLSPbIIOR0J
-	 oIH+Tvw2qa+bhPDxmST1GrWji9YMVRB1qJAFn6EBBdbssyLL9Sy/WrETkf2xrRo3d/WBc
-	 9K1V8ctYT6FNUV791FXK4ZvCOmm+qCgyPG536QUGE736TxMTkS0Wl7zQCAZvTUp/jBroc
-	 dfHwuzBFbaP5oi/dA1v9O2cyKTekwXSi2KYOPGSYDuZVSHglcsEe0/4N/+U/pN3Bg3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797240987;
+	b=vXTC90u2FZ0riVBSatAUSCPtAP8/km0GfHL12mmXXyl/p+Dyoe8z9lMefjfXkSUi7DJh
+	 3g1uEnKWOKOBK8+11z9QpLiE9Msu1kxDWWSnDzO4ae05IT/2bItzdu5nXWUkDnftNEGFb
+	 f1FLMR1vKFH4KakhuuHOxF5bpcOqOd1obbnlMleKMl0y8DtpGBIOh719REcd1NKHI3hh7
+	 ky2AsjsjeDkXWMTEG0PiOz5YeOfrHUvE5yK/8lzg/eA1kRY4h5IBl5QxjGXH6ztz3HsZB
+	 ex4IYIYSXFXe2653TxKNxyPexfycfYfbyPvGgYb63htq6AJNWOntniS3cUBonhWTiGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240987;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DAkebFWFnO4NdxaiQnorxQLdR3vD8LE6OrpZUuWhM1E=;
+	b=Az9qw/2SWfoSKt+nRCCu5dT7qrW1UW+Qkr+UK7pY0n1r9oNLs2z8JNAKO80qQBLdmiNM
+	 vG7X2Bnga/VsWNal6KA45wwklKEUN7MsSOn4Fdml29y9fpGNGQAYrne8Ut4daCZ1G/+8I
+	 BAT7pFoGKgydKzJwIb5SubHkewl+ZUTxUsIKvF471ZQj/c4r7lypa96mTs0YkhqoYe/XW
+	 AnaM9dW7pHI0wEpSphK9xSghnDEBS9NbOU65v62S2pZWJFEZWKtf7StBu/05mUCaqeIRS
+	 A4QgXBU2k5+IZZdDPZEQN65hxHeDfN2j2AS42JpJx5TTIi7Tm8B65HAZEoimEJQztMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0BhqE97;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5242606A6BC;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C108606A334;
+	Mon, 14 Dec 2026 09:36:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1141F01829;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0BhqE97
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797240986;
+	b=e9y8k9wdjq2/sHAmKa2YcascWLD10wz/mJ2nxJ2zvOvjxqwY1IUx21hDApzLmVWisvb8
+	 1IitM8ewtK+WFzjIVtVT9P5JWSI+epmub4IML5q2Z6eHbV1aMmiVNNfOh+jUa2tiNaQgd
+	 0Qkn8ANu36e9/jVvHDE+Y3J2+eogJlKkGFvWCuCcNwUfaATRyLbuw81uYkVnc7T2Pt/CV
+	 ZNMb8yZvMu5V8uFK8qn3FtB38s1wAgfAHljBHZOfcIy6U39UprEdPu1ow9+Ybp2oXZ0Hx
+	 089hW09DzFQEdWpWxOxo3FEK6ZAU2DPP3GOXnHwLLx4DbIP19aOTQa7ivdN08ltQTqg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797240986;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DAkebFWFnO4NdxaiQnorxQLdR3vD8LE6OrpZUuWhM1E=;
+	b=mW755OeR0seTxMu1jHfzETB56UeGfYhBLZkZbpodIA0vll15licqC2u10gZN93d6aoNT
+	 uPVQ0jMB8dQA0l0tGDNCRjbxYCs4vn7ypc8TA0TENBXoevzISAkcAyqO027NduwF1rn/i
+	 uE5k1FdFXBTQ0XN+QjPOolZ3snHm57UeNEBUQwilZARzEpAfYpkyrfbEsUte98uLzgNYR
+	 TMGsySTXQzEfitOw1l9uLuVPtvD27kZKIKh8X5WqPqDzBx6YJkAqu4BpxmO+I9hh2/E4Q
+	 SueFuT3QW12T6qk5+hjAkolqo9DTviTnJF55fF/lPHCBnyZSoN0x2rhoUwWBIIaLjyQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E9651F01566;
+	Mon, 14 Dec 2026 09:36:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C7fPOpiCyJC0xOCeVMmRVu2OJzy/J6PLDGQkgrLhqTjT7fvWmqQLLpvLRyyG6B56/
-	 +D1tNRvLxfUbu0Pk+tLXnuV4gn36LR8TxmIu3ZxLxrT31W4wxu+VlaClGl4325MZpu
-	 6jpFnOhWfkJLeKg4xHy4WABB6cn9jwewNTRkeT1/lCsYgKtgNVQx9LVkfeZxIin7ph
-	 fhCDsMX4lOLLyVgehLTacI1YYwu3UKKOntLfbufvIyHiT5aA7B41xwckFa/8d2k2yG
-	 s1hSNghSd4Pvi/6w8T3wfWtcdjak8oe85lyNdnHV5IeB06WIvyXGCTT3MzrrHE2wXS
-	 O/51dicXOvJMA==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	linux-kernel@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, stable@vger.kernel.org, linux-input@vger.kernel.org, 
-	Benjamin Tissoires <bentiss@kernel.org>
-Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and
- completion before sysfs
-Message-ID: <20261214-loud-delightful-monkey-3a1b0b@quoll>
-References: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
+	s=k20260515; t=1797240986;
+	bh=DAkebFWFnO4NdxaiQnorxQLdR3vD8LE6OrpZUuWhM1E=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=B0BhqE97Z+OPZ5RtGAYsvqZmPS/N7eQYS8/HZG6a5pg5yapiGgKPZTOOVeg9RwSwi
+	 pO4mYVjGTi07EGjk6pMVeyn1zng5iq9AF9aJg5d2LGdavYfVoweWGas0qNmYunGhi2
+	 tXBu1Hat/uXO0m8vtWpfh/DeM/TJhfVrd7wLLIEHZrRxEpf3KRORt8gjGqiyJvzOXy
+	 ZDD20qEYsSz6BWY2KVxiZBLc/xuAfzPiklTalzE1neVNIXW4WvHz6SQCH/342V3LO5
+	 0fQEceq0SBGnIQV2jjmLHATXduI/DWsK8ffeKUTjYtEDsBB0mCZ5NQUgsaiBOlGLQk
+	 gsG9Ac8ndEw8w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C24E653AB4;
+	Mon, 14 Dec 2026 09:36:25 +0000 (UTC)
+From: xbtom via B4 Relay <devnull+cucumber.salad.best@kernel.org>
+Date: Mon, 14 Dec 2026 17:36:03 +0800
+Subject: [PATCH] Input: i8042 - add quirks for MECHREVO Yilong15Pro GM5HG7A
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,102 +82,74 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-mechrevo-gm5hg7a-v1-1-edd2b6b1a1a2@salad.best>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0MT3dzU5Aygwnzd9FzTjHTzRF3LxDSDZCPT5KQkcyMloLaCotS0zAq
+ wkdGxEH5xaVJWanIJyByl2loALlkWjXQAAAA=
+X-Change-ID: 20261214-mechrevo-gm5hg7a-9af0c25cbb72
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, stable@vger.kernel.org, 
+ xbtom <cucumber@salad.best>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797240982; l=1624;
+ i=cucumber@salad.best; s=20261214; h=from:subject:message-id;
+ bh=tL1t+/VWWRj44xwzOBiya4eLc6Bl/kEi2EV+ANt1SxA=;
+ b=jnPqbLpNxNAN8YBJSG0cqne/jWvh1x9+xV88nbdbyd0paeOELRpxAGe4DUyk/pABL0r4qS4HU
+ AEB6xbAhzzEBBe+gLFKHLChTf3fQt6MTYSkxgE8/uTDJT1v/nVka6Dw
+X-Developer-Key: i=cucumber@salad.best; a=ed25519;
+ pk=wmL+1yTeHzEssrS8V/vcw2BjIcXQd2bphy2nHlK8c6I=
+X-Endpoint-Received: by B4 Relay for cucumber@salad.best/20261214 with
+ auth_id=1872
+X-Original-From: xbtom <cucumber@salad.best>
+Reply-To: cucumber@salad.best
+Content-Transfer-Encoding: 7bit
 
+From: xbtom <cucumber@salad.best>
 
-On Sat, 12 Dec 2026 23:05:45 +0800, Yuanfu Xie wrote:
-> hid_go_cfg_probe() creates the gamepad configuration attribute group,
-> registers the multicolor LED class device and adds the RGB attribute
-> group before drvdata.led_cdev is assigned and
-> drvdata.send_cmd_complete is initialized. The sysfs files and the LED
-> device are usable as soon as the registration calls return, so a
-> process that reads a top-level attribute or writes the LED brightness
-> in that window reaches the driver callbacks with the fields not set up.
-> 
-> hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
-> lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN the
-> read is reported at offsetof(struct led_classdev_mc, subled_info), and
-> the callback then oopses. mcu_property_out() waits on the all-zero
-> drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
-> CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
-> prev is NULL." and a BUG in lib/list_debug.c; without the list checks
-> it faults in list_add_tail().
-> 
-> Assign drvdata.led_cdev and initialize the completion before the first
-> registration. Both only reference the static go_cdev_rgb object and the
-> global drvdata, so nothing else depends on their old position, and the
-> error paths still return directly as before.
-> 
-> Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series HID Driver")
-> Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control interface")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> 
-> Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
-> DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using dummy_hcd
-> with a configfs f_hid
-> gadget that presents the gamepad interface. An environment stub sets
-> the IN endpoint address the driver expects and answers
-> hid_hw_output_report() the way the device would; a kprobe holds
-> led_classdev_register_ext() in the publish window for 3 s while a
-> process on the second CPU reads product_version and writes the LED
-> brightness.
-> 
-> - unmodified driver: 5/5 runs with both triggers inside the window;
->   the read reports spinlock bad magic, "list_add corruption. prev is
->   NULL." and "kernel BUG at lib/list_debug.c:25" with
->   __wait_for_common <- mcu_property_out <- version_product_mcu_show,
->   and the write reports "BUG: KASAN: null-ptr-deref in
->   hid_go_brightness_set" (8-byte read at 0x2c8,
->   offsetof(struct led_classdev_mc, subled_info)).
-> 
-> - with this patch applied: no report in 3/3 runs; in the two runs that
->   repeated the completion trigger with the matching fixed module, both
->   triggers completed inside the window (the product_version read
->   returns 0, so mcu_property_out() went through the wait; the
->   brightness write succeeds).
-> 
-> The module builds with no new warnings before and after the patch
-> (default and W=1, x86_64). checkpatch --strict is clean. On v7.4-rc6
-> (292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
-> patch applies.
-> 
-> A reproducer is available privately on request.
-> 
->  drivers/hid/hid-lenovo-go.c | 6 ++----
->  1 file changed, 2 insertions(+), 4 deletions(-)
-> 
+The MECHREVO Yilong15Pro Series GM5HG7A laptop (Tongfang GM5HGxx
+chassis) experiences an unresponsive internal PS/2 keyboard after
+resuming from s2idle suspend, reporting:
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
+  atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
+  atkbd serio0: Failed to enable keyboard on isa0060/serio0
 
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
+It is not matched by the existing "GMxHGxx" entry because its BIOS
+reports "GM5HG7A" as DMI_BOARD_NAME. Testing showed that i8042.reset=1
+alone is insufficient; all four quirks (NOMUX, RESET_ALWAYS, NOLOOP,
+and NOPNP) are required to keep the keyboard working after resume.
 
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
+Cc: stable@vger.kernel.org
+Signed-off-by: xbtom <cucumber@salad.best>
+---
+ drivers/input/serio/i8042-acpipnpio.h | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
+diff --git a/drivers/input/serio/i8042-acpipnpio.h b/drivers/input/serio/i8042-acpipnpio.h
+index 1b1c5d4ac..6ac9e19bc 100644
+--- a/drivers/input/serio/i8042-acpipnpio.h
++++ b/drivers/input/serio/i8042-acpipnpio.h
+@@ -1183,6 +1183,13 @@ static const struct dmi_system_id i8042_dmi_quirk_table[] __initconst = {
+ 		.driver_data = (void *)(SERIO_QUIRK_NOMUX | SERIO_QUIRK_RESET_ALWAYS |
+ 					SERIO_QUIRK_NOLOOP | SERIO_QUIRK_NOPNP)
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "GM5HG7A"),
++		},
++		.driver_data = (void *)(SERIO_QUIRK_NOMUX | SERIO_QUIRK_RESET_ALWAYS |
++					SERIO_QUIRK_NOLOOP | SERIO_QUIRK_NOPNP)
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "XxHP4NAx"),
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261214-mechrevo-gm5hg7a-9af0c25cbb72
 
 Best regards,
-Krzysztof
-
-
+--  
+xbtom <cucumber@salad.best>
 
 

@@ -1,112 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246571;
-	b=ePP9DS0BniJ1+o6gsCQE0ua+wSkfF3NYFlg9N+/5/0QuSZ/Va5l/j5S+FZnvAvwf3rla
-	 y2wHB53WlLXskUsPxsnNHeJ/oHBIJndftTo5WZqHcnzOCUtw/cJbiOX/k8bWpjBhT8LkH
-	 lZ7Z2/2JlvH5CBE8lPPs9WBuuHUUUk1dQH7VlVETajvBEwMGJf2L5J1j075wX8vjH4mrW
-	 CNVO5ZEkV1/JLT1nNLmNvCCD7/7m/a6D8Au2TFSXbpg7fAkSvYguT6TFEExo7BWPOWddv
-	 chRAPxofNK5TBPt4agw8nMCy4y18oMppC5Biu+mBDZLwjp7leRCA14dEmNRy4hdCChA==
+	t=1797249936;
+	b=IaNx/vjUPc7ANEx1ycZjkLa027wQx5JcGbBsSxYZR/q6Kl29NG6E+zNcrqg6wmRJMLAU
+	 mqwl4jrGjKcTDi0F00FSaDXdAdaKVBYmOMpJAW6QvV6tmCLAWRG8sYss/PM96+ntTmc/z
+	 V4v7mWdy9PTy6liktd/lNDvQn1JDEMZxMKTTNYDiFki653zBr+eN4wdEFXn74XhyarG2w
+	 FBFrWrohhuEBA7qD2L6VlOn5a1jA7A35U50k847uvAsmbOdTkECI+9xWwT70aFdreDZIk
+	 CmWM1pfMck/dpTTtr6T6FRC7QUjrkboPynzkZ1BwyAy1MGan5kgjt6NIcrxWsBktXVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246571;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
-	b=ZDpNDa4/EkfSgEtKqnTmpjzRbUdIo66FhHdCC9hQFpOwRxA6ppaJK+m9PiDs9C/LJGBe
-	 3Iz60mN2nvmNFvT3mx2BxYGFGI5sLBRmnXPY7GssBRnCcYRwX9k6NPW4yT565HCxzu3+V
-	 D7wj3+Lr9ExSBvJfzTkkoCkUTFp38AYiivtO3AV8DoRYUWmnxbQA7C1X2TYJHms0Tev/0
-	 MD3FjX5IhibdZPHTdlZT4wOZwRZGW96vbXkfPzsnLhR2maWH+blFzsm7R3ilT2NMZDPH7
-	 j/98AHexzOzH8yF1U84tNcxQ9TNibunPH+YhXDh76zSIVROugkGTTDIIVVX+VAX4Zig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249936;
+	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=+S1/+e9eB3u9VitGjf+LxZPWQImNNHIGJIxojASDZzI=;
+	b=flLiSS/wfK4m86yvP4ffIdKU3OAZJdM0E4sy3rEe6u0lH/YkOl+XFRp5ZWdpAtKDo9BI
+	 Of4qpWx5M4u7lXC6nVjc/dpiwWZETMG2tqUOyvly7Rh3Dpl6Q+fHLxK2ybgzef0wZALwj
+	 6oY01jc0ONFdCnBcx0+wz87O61gBCKeCzYCt/RnmIADFzob6WNai2OpSSju2CwR602J0f
+	 RvATN51LDEIiVZu81k922eS1A5UhSKch+wGZRb92284Tqmon3pU4WhJt/E11jveCQMFqj
+	 GS+GriZ+c2W8WyoSI4vDqMdRWnZgrdAot65e7oQuTlS0ONPzYcUPgXFDOmdhup5GKLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O9FPc2bV;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M4Zau2rW;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECF2606A6B6;
-	Mon, 14 Dec 2026 11:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BECF2606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E268B606A327;
+	Mon, 14 Dec 2026 12:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E268B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O9FPc2bV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797246571; x=1828782571;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=i9X2d62EBu3pn/dwXPjO9sJRilN8s03VSmmGdGOC3u4=;
-  b=O9FPc2bVQ8pZ5Bg6tkkPP3SKJ5OnYuDxyMsQuN12iYf9Grii7MTVyICi
-   TYo0wsfinwMyrfkwepBSbzg+UXZzZjXdaHkFJqsiWAw7ZfT+4hBep8W4E
-   2ayvD38mDY08B2JEpJWmepFzo7AdekZCmm381h4nyP+WEH8xTIX5Kf3Ch
-   vWm5o38ZwvmgmpjnQLVJoOKNygSRo82jxhUibQ8R5YJrn2QL5orfPymXD
-   sCQEdLeGYpCx6Em1xC/Gn3yphcfAvnWJxL8+xRXR4oHMn5GgNObZm6Bib
-   GvdSzdNwgEO0/adg9NCt8ITx/NfY5mJIfsIqcykNfMOCzTi8NruzgOqaa
-   A==;
-X-CSE-ConnectionGUID: ajmpJmFNSXSYPz3dSLrimA==
-X-CSE-MsgGUID: KAFnZGzIRAG54wwUmOOrQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282609"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6282609"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:29 -0800
-X-CSE-ConnectionGUID: IezxYk9wSvmrZwoAS63rAw==
-X-CSE-MsgGUID: qzhyNcHaQiapFZJsDfMcKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18332901"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 03:09:20 -0800
-Date: Mon, 14 Dec 2026 13:09:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew@lunn.ch>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Pengpeng Hou <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>,
-	Len Bao <len.bao@gmx.us>, Ruoyu Wang <ruoyuw560@gmail.com>,
-	=?iso-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Zhao Dongdong <zhaodongdong@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>, linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org, linux-sound@vger.kernel.org,
-	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	cocci@inria.fr, linux-parisc@vger.kernel.org,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Julia Lawall <Julia.Lawall@inria.fr>,
-	Nicolas Palix <nicolas.palix@imag.fr>,
-	Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>
-Subject: Re: [PATCH 00/30] ALSA, Input: Remove obsolete gameport drivers and
- framework
-Message-ID: <ax_OXWKbQ1Shu9C6@ashevche-desk.local>
-References: <20261212100235.42454-1-enelsonmoore@gmail.com>
- <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=M4Zau2rW
+Received: from smtpclient.apple (unknown [223.104.41.144])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70db365c1;
+	Mon, 14 Dec 2026 20:05:29 +0800 (GMT+08:00)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -115,44 +46,179 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jLnKsVYxCqiFr9pPkbHub0Z5fdfK29K-ypMPf78289HmNg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and completion
+ before sysfs
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261214-cinnamon-gorilla-of-champagne-3d6d1b@quoll>
+Date: Mon, 14 Dec 2026 20:05:18 +0800
+Cc: Benjamin Tissoires <bentiss@kernel.org>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ stable@vger.kernel.org,
+ Jiri Kosina <jikos@kernel.org>,
+ linux-kernel@vger.kernel.org,
+ linux-input@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <869EE421-313F-468D-8F14-869776F61816@stu.pku.edu.cn>
+References: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
+ <20261214-cinnamon-gorilla-of-champagne-3d6d1b@quoll>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa274718f3203a1kunm86c40cf619ef99
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSkpMVh1DQ0keGEgdS0MfH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVU9KVUpPT1lXWRYaDxIVHRRZQVlPS0hVQkJJTk
+	tVSktLVUpCS0JZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=M4Zau2rWNNuPS6RZO/ymjAuZ2oiTLEDFL7sgj/PfkEhpENlHqjcY+vWxJ36wEDobRxcbpg1pGsTABQDeSzwuOvDFKrPqmMbI7WdF5DEcqP7kR9fvladBwLgtyc55wrOdue7jSL7d5NK4+eyL5YQzGqIFK8Cc5QKKSGUanUWVHXY=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=+S1/+e9eB3u9VitGjf+LxZPWQImNNHIGJIxojASDZzI=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sun, Dec 13, 2026 at 06:49:52PM +0100, Linus Walleij wrote:
-> On Sat, Dec 12, 2026 at 11:03 AM Ethan Nelson-Moore
-> <enelsonmoore@gmail.com> wrote:
-> 
-> > The gameport is an ISA-era analog controller/joystick port which last
-> > appeared on sound cards in the early 2000s. Its analog nature causes
-> > issues with accuracy and calibration which were bothersome even in its
-> > heyday, and it is unlikely that many people are choosing to use it over
-> > a modern controller. Furthermore, gameport to USB adapters are
-> > available which do not require specialized drivers.
-> 
-> I have one of those USB adapters that I used with a Wingman Extreme
-> joystick for MAME.
-> 
-> It *still* requires very tiresome calibration every time I use it...
-> 
-> So the above seems to give the impression that a USB adapter
-> solves some problems related to "analog" joysticks, they don't
-> really, the only problem they solve is to make it a HID USB
-> device class problem.
-> 
-> But that is indeed nicer than trying to use a gameport.
 
-FWIW, I have under my table my nice Intel HX Pentium-I Dual CPU machine which
-has among others floppy drive and game port :-) And yes, I just was lucky to
-buy 256Mb of RAM before the AI rush started, so I'm able to boot a new kernels
-on it.
 
--- 
-With Best Regards,
-Andy Shevchenko
+> On Dec 14, 2026, at 17:07, Krzysztof Kozlowski <krzk@kernel.org> =
+wrote:
+>=20
+>=20
+> On Sat, 12 Dec 2026 23:03:43 +0800, Yuanfu Xie wrote:
+>> hid_go_cfg_probe() creates the gamepad configuration attribute group,
+>> registers the multicolor LED class device and adds the RGB attribute
+>> group before drvdata.led_cdev is assigned and
+>> drvdata.send_cmd_complete is initialized. The sysfs files and the LED
+>> device are usable as soon as the registration calls return, so a
+>> process that reads a top-level attribute or writes the LED brightness
+>> in that window reaches the driver callbacks with the fields not set =
+up.
+>>=20
+>> hid_go_brightness_set() passes drvdata.led_cdev, still NULL, through
+>> lcdev_to_mccdev() and dereferences mc_cdev->subled_info; with KASAN =
+the
+>> read is reported at offsetof(struct led_classdev_mc, subled_info), =
+and
+>> the callback then oopses. mcu_property_out() waits on the all-zero
+>> drvdata.send_cmd_complete: with CONFIG_DEBUG_LIST and
+>> CONFIG_BUG_ON_DATA_CORRUPTION the wait ends in "list_add corruption.
+>> prev is NULL." and a BUG in lib/list_debug.c; without the list checks
+>> it faults in list_add_tail().
+>>=20
+>> Assign drvdata.led_cdev and initialize the completion before the =
+first
+>> registration. Both only reference the static go_cdev_rgb object and =
+the
+>> global drvdata, so nothing else depends on their old position, and =
+the
+>> error paths still return directly as before.
+>>=20
+>> Fixes: d69ccfcbc955 ("HID: hid-lenovo-go: Add Lenovo Legion Go Series =
+HID Driver")
+>> Fixes: 325262fa1d2e ("HID: hid-lenovo-go: Add RGB LED control =
+interface")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+>> ---
+>>=20
+>> Tested in an x86_64 QEMU guest on a v7.3 kernel with KASAN, lockdep,
+>> DEBUG_LIST, DEBUG_SPINLOCK and BUG_ON_DATA_CORRUPTION, using =
+dummy_hcd
+>> with a configfs f_hid
+>> gadget that presents the gamepad interface. An environment stub sets
+>> the IN endpoint address the driver expects and answers
+>> hid_hw_output_report() the way the device would; a kprobe holds
+>> led_classdev_register_ext() in the publish window for 3 s while a
+>> process on the second CPU reads product_version and writes the LED
+>> brightness.
+>>=20
+>> - unmodified driver: 5/5 runs with both triggers inside the window;
+>>  the read reports spinlock bad magic, "list_add corruption. prev is
+>>  NULL." and "kernel BUG at lib/list_debug.c:25" with
+>>  __wait_for_common <- mcu_property_out <- version_product_mcu_show,
+>>  and the write reports "BUG: KASAN: null-ptr-deref in
+>>  hid_go_brightness_set" (8-byte read at 0x2c8,
+>>  offsetof(struct led_classdev_mc, subled_info)).
+>>=20
+>> - with this patch applied: no report in 3/3 runs; in the two runs =
+that
+>>  repeated the completion trigger with the matching fixed module, both
+>>  triggers completed inside the window (the product_version read
+>>  returns 0, so mcu_property_out() went through the wait; the
+>>  brightness write succeeds).
+>>=20
+>> The module builds with no new warnings before and after the patch
+>> (default and W=3D1, x86_64). checkpatch --strict is clean. On =
+v7.4-rc6
+>> (292ac9b693fa) and master b3b75d4f18c4 the order is unchanged and the
+>> patch applies.
+>>=20
+>> A reproducer is available privately on request.
+>>=20
+>> drivers/hid/hid-lenovo-go.c | 6 ++----
+>> 1 file changed, 2 insertions(+), 4 deletions(-)
+>>=20
+>=20
+> You sent multiple independent patches, to multiple independent
+> subsystems. The amount of these patches clearly suggest this was
+> AI generated and most likely not tested.
+>=20
+> More importantly, you sent all this work without properly organizing
+> relevant patches into patchsets. This makes reviewing difficult
+> and might cause multiple reviewers to address the same issue.
+> Replying to the entire set is impossible and requires handling each
+> patch independently, instead of applying or discarding the set.
+> Maintainers also won't see the bigger picture of your work. Quite
+> worrying.
+>=20
+> Please read kernel documentation BEFORE posting more work. It will
+> explain you how to identify subsystems, how to organize your work per
+> subsystem (so a patchset grouping multiple patches with a short cover
+> letter), how to document the issue discovery method and what was
+> or was not tested.
+>=20
+> It looks like you are doing the same approach as infamous last try =
+from vulab.
+> To remind: some maintainers marked everything from vulab as spam. =
+Lesson to
+> learn for you (my expectation was that you should NOT repeat known and =
+obvious
+> mistakes, but clearly doing any homework before posting thousands of =
+emails is
+> too much to ask).
+>=20
+> Best regards,
+> Krzysztof
 
+Hi Krzysztof,
+
+To avoid adding further noise to the lists, I am replying once here to
+your feedback across these threads.
+
+Thank you for the candid feedback, and I apologize for the disruption
+and review burden caused by sending many standalone patches across
+subsystems in a short time.
+
+I will stop posting new patches right away and re-read the kernel
+documentation on organizing related patches into a series per subsystem
+with a cover letter, and on documenting the discovery method and testing
+status, before sending anything further.
+
+To be transparent about how this work was done and tested:
+- The issues were found via static analysis of probe/init ordering
+  (with automated tooling assistance), followed by manual code review.
+- For drivers that could be exercised in QEMU with a debug kernel, we
+  reproduced the window dynamically and verified the patches in QEMU
+  only, without real hardware testing.
+- For drivers without a QEMU model (including vt8500lcdfb and
+  exynos5422-dmc), the patches were compile-tested only and were not
+  runtime- or hardware-tested.
+
+That limitation should have been stated more clearly upfront, and
+related patches should have been grouped into a series per subsystem
+rather than sent individually.
+
+If you prefer to drop these patches for now, I understand and will
+follow the proper process going forward.
+
+Best regards,
+Yuanfu Xie
 

@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239274;
-	b=RBm78NC8grMC3//LrfdiqDn0aYR0gVy7A+Iq5wtKCEHkRvvEq1aB7BmUVOQPtariWTvu
-	 PU+s4rzgLUl86+88LZCZQcbfJeSOsbYeU+97m5ttfoZVYZAPot6Y7mUt3b7QNeNOc3Ir8
-	 fZtEZDh71BMbb0bcR41DQrGT0iIFdPlfEN6ELFPW7MeuaCiu5bmBdwJPRcEyAQ+9J8t7E
-	 NxITj/vDZRTlP2eDwgmsLDuqpuSbM7++3KxeEMnYUD1eQsM1zScayQ7DAFACMron5Vd2k
-	 xSfYQBPiZPzIihuy39qivEm4k2JfXDSTNQkwZYo2kLLQpVd+HpjTl08r4Sm9PZ793BA==
+	b=mXk6VYkfql0yxa766zxAby/mlPvOevu0yab5FCT4rw1dCxqKM51uROwz8zQ+Me0FAwOw
+	 fuYM+HrtIzLytd1Qm/rYGRYiYQ1x/FWmau/Swn2nvx1SQq1FN3gi5MbJp8fxFk+IwUHox
+	 M7jt/o+aI5yIj0l9/Pol2pWqKQZMdY9rqjrSeand3pHRJgVbG+9zoFxnnuJ5pQtU1/yzz
+	 4E8Jn+LSAJnb0Ga4A9h0K/GujI97QHJbH0BOxgXs+uNIcXBZdBygGCcikvaRohQpEAAcA
+	 KnQXSiK2yFqtR/bPlyUv/nNBIGLawnWOHb6JTwxDf8xoirHUtfPrPdHX4k5DLVS0gRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239274;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F+iqd0HH8fWFys+2LP5w7Wkx2b6EXDxmJ4lAED07Zd0=;
-	b=RUIgjbVBgCzC4OtktF7coVAGPhVfA6iU+TxwCTXleX8n6/lZUWwv+Ue4zBZjbGYWYmOS
-	 Ro31gGfImOeeewACPQYh7jGZTrcxpoAubWTNESLppSylZktIF7BbnuGYZZ7OZfAzDagut
-	 JWx3IeNyacuu2sKTqVVbySREF//YLL9EMCBmrNLtaUYOYvRCB+/ZE8pmwhoU9QKb95umu
-	 woVQDDYiGRuegy8xLTYWDvOBcETEx0TY4UTUWFAf/iRAVQjwrsYwoBnkpkLZO+WtZgVM2
-	 2NxxTdH73vMUifBHRfxF0XXcZPwsZSh8plSHQ6gvlHmsDP4rUWTzX1pQ8gGzc4PFFlA==
+	bh=6Xr/mlaYEVnuEb9mgQfm3DK4Fl0dd17cKV/FvJCADEI=;
+	b=uPd2cAoU5CxPCrlESLhYGyrJqVEdOP+sY0A/Ft7gggnerho4lOx+s9gRA23u/a3bKlpf
+	 LjXvz0e/Hb6d3/0t2YAEtAB0aoMLdBLnwCmZnmygrvU9sy0yzVExGPoEURardXQAk7a0h
+	 fBiwD2RxKLsOE6/S3xuT8VyXR0bIdQQRNYSD6555phEBZ4PVTv7QOODNpNzqFsmWSu0E4
+	 ItGhdejMPlC8ubQkHJQn5QgCFz6ACTj7Z7UAa31onX/eaJi15kjh8xqJnFsblZQVog410
+	 rekKCWyq/qUSXKaNw1k5OQh2fgZIG9EI6+QLi/yvc0ctN/NY5OKMkM1UmudI09P9GHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+bK+NUp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z25VExte;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FCA760A6F5B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86E2606DF07;
 	Mon, 14 Dec 2026 09:07:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+bK+NUp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B0E1F01D67;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z25VExte
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1191F01D63;
 	Mon, 14 Dec 2026 09:07:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239274;
-	bh=F+iqd0HH8fWFys+2LP5w7Wkx2b6EXDxmJ4lAED07Zd0=;
+	bh=6Xr/mlaYEVnuEb9mgQfm3DK4Fl0dd17cKV/FvJCADEI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S+bK+NUpWBcLJ9UNUcUCz/ekytr3hVc/UFGyTer1NHzsi99Rno+/0YpnNGgg2Bdjz
-	 SawNJcn9Fb8Kuy0Q61scoCxXti8100ZgbC2fevPWw92vanERCrgAK+b4JCe2UQxmfx
-	 629IXJTtGyDIMhGYThEYvfO8YsMEvkzQQdya43vwkDPtj57TvRlyX2VoGbi4xR1h7e
-	 elAVRq+oDLtbDd56SlW+A4jKr0pC018RC2e1zfP6ApOOTsAI0AmmU5YSXfAfpwlYB9
-	 Vi/35eqgvuw6f//bUTMyJxHJR9Xhw3tb7a2W8CJxDOLV4dZDf2leD4qctCMUEnDuUx
-	 ZFYoSIuvJ5UZw==
-Date: Mon, 14 Dec 2026 10:07:51 +0100
+	b=Z25VExteg8hosdfPk9okVYGRorV/N9JPQGOkF8QKZZh2tINSYrzEmVPY6RUvuOczf
+	 C28T7waURuYugeioNt4DvwL5/fPym2KJMW5p336p1+ZwkYZjRyfZaZHQrhSQTZZZUL
+	 KfIKTXFJlKkUDXZyKQEDCEIwdVSgJqlbbwhZfryoxvCru4DWUltLXVKtE69Nt6T06A
+	 yMN2hOlYqDY9ax0zTM95OW4ue+W2p9gZM43O7Doe6KThH3sT1i5WiM84uaFLqt7yyb
+	 ovkfWCOmp6dFYltlrQ/CWXSON4wK+aZsHcWr5WHGrdG4oJWVsQ4OgpziP3unywTml6
+	 1woMapUMrQq+w==
+Date: Mon, 14 Dec 2026 10:07:52 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: Re: [PATCH] Input: max8997-haptic: cancel work before releasing
- resources
-Message-ID: <20261214-inescapable-rustling-aardvark-f73b65@quoll>
-References: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] Input: appletouch: cancel work after
+ input_unregister_device
+Message-ID: <20261214-valiant-smoky-lorikeet-05f61f@quoll>
+References: <20261212093045.2754188-1-haojiang@stu.pku.edu.cn>
+ <20261213141845.3543691-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,70 +60,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261213141845.3543691-1-haojiang@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 17:30:39 +0800, Hao Jiang wrote:
-> max8997_haptic_remove() unregisters the input device, puts the regulator and
-> frees the chip without cancelling chip->work first.  chip->work is normally
-> cancelled by max8997_haptic_close(), which the input core calls when the last
-> user closes the device.  If the input device was inhibited before the platform
-> device is unbound, input_close_device() skips dev->close() entirely, so that
-> cancel_work_sync() never runs.  A work item queued earlier by the ff-memless
-> timer can still be running inside max8997_write_reg() when the chip and the
-> regulator reference are released; when it resumes, it calls
-> max8997_haptic_enable() and uses the freed regulator, which is a
-> use-after-free.
+On Sun, 13 Dec 2026 22:18:45 +0800, Hao Jiang wrote:
+> atp_disconnect() kills the URB, unregisters the input device and then
+> frees the coherent buffer, the URB and struct atp without cancelling
+> dev->work. atp_complete_geyser_3_4() queues that work item after ten
+> consecutive idle packets; atp_reinit() runs atp_geyser_init(), which sends
+> two class control requests with a 5 s timeout each, and then re-submits
+> the URB. If the interface is unbound while the work item is still inside
+> one of those control transfers, the teardown frees struct atp underneath
+> it; when the transfer finally times out, atp_geyser_init() dereferences
+> dev->intf for its error message and atp_reinit() re-submits the already
+> freed dev->urb.
 > 
-> The report below was captured on 7.4-rc6 with a synthetic MAX8997 MFD device
-> model.  debugobjects reports that the work_struct was freed while active, and
-> the KASAN stack names max8997_haptic_play_effect_work as the user of the freed
-> regulator and max8997_haptic_remove() as the free path.
+> atp_close() is called through input_unregister_device() when the input
+> device was open and not inhibited, and its usb_kill_urb() +
+> cancel_work_sync() pair keeps struct atp alive until the work item
+> returns; that is why the use-after-free is only seen when dev->inhibited
+> is set and the close callback is skipped. atp_close() is not a complete
+> barrier either - usb_kill_urb() runs before cancel_work_sync(), so a
+> running atp_reinit() can re-submit the URB after the kill - but that is a
+> pre-existing issue in the close path and does not free the object under
+> the work item.
 > 
-> Call cancel_work_sync(&chip->work) after input_unregister_device() and before
-> regulator_put() and kfree(chip).  input_unregister_device() removes the only
-> source of new work items: evdev_cleanup() flushes the force-feedback effects
-> through input_flush_device(), and input_ff_destroy() shuts the ff-memless
-> timer down synchronously, so the cancel only has to wait for work queued
-> before the unregistration.  The call cannot deadlock: the remove path does
-> not hold chip->mutex, and the work item never re-queues itself.  On the
-> normal close path the extra cancel is a no-op.
+> Call cancel_work_sync() after input_unregister_device() and before struct
+> atp is freed. usb_unbind_interface() disables the interface endpoints
+> before calling ->disconnect(), so the re-submission attempted by
+> atp_reinit() fails with -ENOENT and cannot leave an active URB behind.
+> input_unregister_device() only unregisters the input device: dev->intf,
+> dev->urb and struct atp stay valid until atp_disconnect() returns, and
+> atp_reinit() does not use dev->input, so waiting for the work item after
+> the input device is gone is safe. Unregistering first also sets
+> dev->going_away before the wait, which makes a concurrent atp_open() fail
+> instead of submitting the URB while atp_reinit() is still running;
+> cancelling before input_unregister_device() would leave that window open
+> for the whole length of the 5 s control transfer.
 > 
-> Fixes: 104594b01ce7 ("Input: add driver support for MAX8997-haptic")
+> The added call cannot deadlock: atp_disconnect() does not hold the input
+> device mutex, and atp_reinit() takes neither that mutex nor any lock held
+> by atp_disconnect().
+> 
+> Fixes: 5a6eb676d3bc ("Input: appletouch - improve powersaving for Geyser3 devices")
 > Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 > ---
+> Changes in v2:
+>  - Move cancel_work_sync() after input_unregister_device().  While waiting
+>    for a running atp_reinit(), the input device was still registered and
+>    dev->going_away was still clear, so a concurrent atp_open() could submit
+>    dev->urb at the same time atp_reinit() re-submitted it.  Unregistering
+>    first closes that window.
+>  - Describe the normal close path accurately: atp_close() itself uses the
+>    same usb_kill_urb()/cancel_work_sync() order and can race with a running
+>    atp_reinit(); it only guarantees that struct atp is not freed under the
+>    work item.
+>  - Point Fixes: at 5a6eb676d3bc, which introduced dev->work and atp_reinit();
+>    f7214ff4e824 (the original driver) has no work item.
+> 
 > Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa, CONFIG_KASAN=y,
-> CONFIG_DEBUG_OBJECTS=y, CONFIG_DEBUG_SHIRQ=y) with a synthetic MAX8997 MFD
-> device model: without this change the use-after-free reproduces 3/3 times;
-> with it the same sequence produces no KASAN report and no debugobjects
-> warning (2/2 runs).  The same test makes a pre-existing teardown gap visible:
-> because dev->close() is skipped, max8997_haptic_disable() never runs and
-> regulator_put() warns with enable_count != 0 (drivers/regulator/core.c:2678).
-> That is a separate issue on the inhibited-unbind path, not something this
-> minimal change can address.  A reproducer is available privately on request.
+> CONFIG_DEBUG_OBJECTS=y, CONFIG_DEBUG_OBJECTS_WORK=y, CONFIG_DEBUG_SHIRQ=y)
+> with a synthetic USB device model (dummy_hcd plus raw-gadget, Geyser 3 IDs)
+> and the patched module built out of tree.  Without the change the
+> use-after-free reproduces 3/3 times.  With this version the same sequence
+> produces no KASAN report and no WARN in 2/2 runs; the log shows the unbind
+> blocking in cancel_work_sync() until the running atp_reinit() returns from
+> the stalled control transfer and fails its re-submission with -ENOENT, which
+> is the expected new ordering.  The concurrent atp_open() window that the
+> reordering closes is not sampled dynamically; it is reviewed only.  A
+> reproducer is available privately on request.
 > 
-> [   15.981804] ODEBUG: free active (active state 0) object: 00000000ae7829de object type: work_struct hint: max8997_haptic_play_effect_work+0x0/0x360 [max8997_haptic]
-> [   16.960344] BUG: KASAN: slab-use-after-free in regulator_enable+0x82/0xf0
-> [   16.960365] Read of size 8 at addr ffff88800b883b90 by task kworker/1:1/42
-> [   16.960423] Workqueue: events max8997_haptic_play_effect_work [max8997_haptic]
-> ...
-> [   16.960601]  regulator_enable+0x82/0xf0
-> [   16.960691]  max8997_haptic_play_effect_work+0x2b5/0x360 [max8997_haptic]
-> [   16.960774]  process_one_work+0x5a2/0xcf0
-> ...
-> [   16.961049] Allocated by task 82:
-> [   16.961109]  create_regulator+0x82/0x250
-> [   16.961135]  max8997_haptic_probe+0x28e/0x4a0 [max8997_haptic]
-> ...
-> [   16.961332] Freed by task 107:
-> [   16.961396]  _regulator_put.part.0+0x46/0xa0
-> [   16.961409]  regulator_put+0x2c/0x40
-> [   16.961420]  max8997_haptic_remove+0x3f/0x80 [max8997_haptic]
-> [   16.961446]  unbind_store+0xac/0xb0
+> [   16.767847] BUG: KASAN: slab-use-after-free in atp_geyser_init+0xe7/0x230 [appletouch]
+> [   16.767940] Workqueue: events atp_reinit [appletouch]
+> [   16.768094]  atp_reinit+0x23/0x90 [appletouch]
+> [   16.768655] Freed by task 73:
+> [   16.768704]  atp_disconnect+0xdf/0x100 [appletouch]
+> [   16.769382] URB 00000000b1a370d9 submitted while active
+> [   16.865644] usb 1-1:1.0: atp_reinit: usb_submit_urb failed with error -16
 > 
->  drivers/input/misc/max8997_haptic.c |    1 +
+> drivers/input/mouse/appletouch.c |    1 +
 >  1 file changed, 1 insertion(+)
+> 
 
 You sent multiple independent patches, to multiple independent
 subsystems. The amount of these patches clearly suggest this was

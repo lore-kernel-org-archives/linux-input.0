@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239278;
-	b=AAIdhlgdkG2NgWS7KT0IceWpMQB9FZmL0HKCopl4+hztCSep8gyjnncelzpZUMsN/AYH
-	 zqZj/gqku3xKstAgvLfw3gJ6fQU7bIV5u2jMqSy63GQlN67Y02Ff0TfmU+nh/Ng4jir7x
-	 GDDUESeQb40bDFDQw+6/5UlxbudtUitSo4SyV3bW/pDJ3Vu7wWurYV6ItnQM8ibpLuBpo
-	 rDZB2ttRAHE+Qab7+8nL4ahJJzRYj8qBlgw5Rf6GpG7ABBbJubm+rtS9xkyyWdjlBfPty
-	 HICYhiSKx1Ilr+vm9T46NWpEcOJwy/z5DCZj/aZQrBWZeEYlnBikBCWV3mrEztspqtA==
+	t=1797239277;
+	b=n/aHjd80L3MZrO8uZx28jX6xvVzqvdN8uy/bf911iO1zgZBUF9Y0wcv6uYtdjnT50Rhy
+	 7sEbnbqh2xy8EEWkDM4g3NJN34QiigaGRNTiTRCzReUrT+A0uVN4obQWB/9NcglNhoE4+
+	 AaQw3FOp18ABe+K4QIrRHusdHnj/pDt83lYD/9Ip7hpSHYyBQn8VCHXSrkeOqZ8YXOuQk
+	 8MnAU8ZGhmkkv7zAd0Gm6ObaizapY0abpO83B6DwDtwab8eIQ6NM/+xTMPc16PPc5WlLC
+	 Ygiqbchd7n+3qun5d3rCEANySqd+ik7TKKZDEbZv8pX5+SIxWLVr/pxUQKybZHsrD0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4ruPY5s342N6UnQB8wJ8b3qux0mW9cMrBavFSJ9k6Zo=;
-	b=32S39aLJ/wuCgEGhHj7Mwvlx7BZ9BXaA+/3k09eX2Ir0MEUVjN+K+sogQXAAAuzPlUx3
-	 GX9X/QgzPhMdsPrU5EYn9TTmrd12fZ9BBraORQgEYtuzSD39Fo31GgpERrRs+e0rb7e11
-	 yvDUs0wsE+sNtrlVcXuotWwcgYnTALrRqdh1NxKhUXl7PaK7f8nvJDB+ORyPdtR5dTX/h
-	 AgHmcQS5mCtST96ze+5oGe4uClCz7dRIRaXP91gjR9qlpjaEQBvLxQ+KFYoa63gYrDC6s
-	 ZXfYXJST9Bb6ckXrODCsi7CEizHIYd1rRtHFLQPX8CEVeAodxWkzp+F8GGirNESLHfw==
+	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
+	b=JFtY6T2fS8H6L/0jzydVs+Fi5rRV8aqkPbmv2Q//G25wb43r0Mz78Wv1rw1Z+v4xxV7n
+	 FQjl96Ghy5Py2k2geLSG3Bi1A1x2aSOed28WfxKu5iTGsk8xXm3fOZQeMeuLSPbIIOR0J
+	 oIH+Tvw2qa+bhPDxmST1GrWji9YMVRB1qJAFn6EBBdbssyLL9Sy/WrETkf2xrRo3d/WBc
+	 9K1V8ctYT6FNUV791FXK4ZvCOmm+qCgyPG536QUGE736TxMTkS0Wl7zQCAZvTUp/jBroc
+	 dfHwuzBFbaP5oi/dA1v9O2cyKTekwXSi2KYOPGSYDuZVSHglcsEe0/4N/+U/pN3Bg3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvME+a0x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A35E5606DD8B;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvME+a0x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2AB11F01D7A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5242606A6BC;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7fPOpiC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1141F01829;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=4ruPY5s342N6UnQB8wJ8b3qux0mW9cMrBavFSJ9k6Zo=;
+	s=k20260515; t=1797239277;
+	bh=IBLq2RHkWXpzADkw3QuhD7yd6ckUvaNHeraaBAnLh0E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VvME+a0xuMkiiKUJnIdTj2vN1A+2DFbjajpz65VBJp341741je3MD16jw88BKoI52
-	 912oKpB1vyM2sFfuXdH5iqzy/EdjL75hhEZcCDP/MY26Jz0EewWgqH/9jhLj6roSXY
-	 9gdFAlGmTt2NPj3jMl3KFeWU2tSJu3/QcjJ0f6dmi8rehBbFh9SeF+AcIOqr6mL9Jv
-	 /zBwKxdtax2NYD0oDHswsWoCOnISIl8Ch7NbUY8zLTLJ0UkPjz5XxK1bXSfsCGaY6F
-	 nmiOzBmW1lyXTXhwWI4+BP9xyirKqoAZEi7v0RXTyFg/mRRwczMNSmChZ1ctN97rKo
-	 fWugnpm+4mBuQ==
+	b=C7fPOpiCyJC0xOCeVMmRVu2OJzy/J6PLDGQkgrLhqTjT7fvWmqQLLpvLRyyG6B56/
+	 +D1tNRvLxfUbu0Pk+tLXnuV4gn36LR8TxmIu3ZxLxrT31W4wxu+VlaClGl4325MZpu
+	 6jpFnOhWfkJLeKg4xHy4WABB6cn9jwewNTRkeT1/lCsYgKtgNVQx9LVkfeZxIin7ph
+	 fhCDsMX4lOLLyVgehLTacI1YYwu3UKKOntLfbufvIyHiT5aA7B41xwckFa/8d2k2yG
+	 s1hSNghSd4Pvi/6w8T3wfWtcdjak8oe85lyNdnHV5IeB06WIvyXGCTT3MzrrHE2wXS
+	 O/51dicXOvJMA==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Benjamin Tissoires <bentiss@kernel.org>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	stable@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-input@vger.kernel.org
+Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	linux-kernel@vger.kernel.org, Jiri Kosina <jikos@kernel.org>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, stable@vger.kernel.org, linux-input@vger.kernel.org, 
+	Benjamin Tissoires <bentiss@kernel.org>
 Subject: Re: [PATCH] HID: hid-lenovo-go: initialize LED pointer and
  completion before sysfs
-Message-ID: <20261214-cinnamon-gorilla-of-champagne-3d6d1b@quoll>
-References: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-loud-delightful-monkey-3a1b0b@quoll>
+References: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,10 +61,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150344.3844351-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150545.3854034-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:03:43 +0800, Yuanfu Xie wrote:
+On Sat, 12 Dec 2026 23:05:45 +0800, Yuanfu Xie wrote:
 > hid_go_cfg_probe() creates the gamepad configuration attribute group,
 > registers the multicolor LED class device and adds the RGB attribute
 > group before drvdata.led_cdev is assigned and

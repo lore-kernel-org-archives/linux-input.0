@@ -1,71 +1,173 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298831;
-	b=N+nzrsP/TVMxPLtp37oLsEr4gVHCkTuWvH7lUKrYbpdAjFp5yFAI6Zf+ZWGCl5jZBaGH
-	 iIjV6hBhu2M+EpfYjwPsLAK1yBRi1LYUPdzFhFJhUVWIHNivNsY/Ubyb0lbao2peUMmaL
-	 jHnjZOWIyXGVrldJMsOoRXMwTGBFS9bEG75tl1HuGt1+Evyk2/vfE5yoY+b+NR5c+MYfC
-	 pRwyzsH9emm1mkTrT/3yqdM5jNdWG5ycE7/qhqqyy6vSU9aJS4UtQtf+acOvUbtkZH0oj
-	 UjTYpjOIdqx610+35BCsFFpxQFMTAWHE8PxzmZhT7uKZS1Y6l4AXK7RdP1O9Bi4eLfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298831;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=ivKmLKWtQSuDQo0LfGNudbhMXcTVgeIXhBQON0GfRFM=;
-	b=IcLAetlRMvotQGtb3wlAaq3PhktG4y48R8PWTIbFbdOJFYDt4GDV4hcIeRPpNOriwJcJ
-	 7bxCjAOTA5OIsfhVYpbr/4qlMXG4sMFm9t8CvM+A/wgQ9oyyPMgsWwlqO366fHfXOEn16
-	 FOiQ6Fa5i/5JFB3T5xTyRrj0OabOG7N18pU7S9RuYOo7Nz4oz9EJwlw6FZ0JPln1/YpJ4
-	 +dpYYye/xQeGNA8CR9NYqJ8H80UiXWFmMHGqIt++0CIHk+Mg1YkNdWrCdKJsjWJkGdxp8
-	 U38MOPGOh4lXdMAWpP6x8v2iOT2ciJuV15OnWW/O7g2CMudOFYdacHwPoBIdhBdAiuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Pb1LDTPc;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797300333;
+	b=gmpSWBGr1FULaukTza+RyLz8VR7RxSFoKea6eNFGb/iWeO20bNowlCNU2MrzC3+gQtHh
+	 9y1Vj9LsmBIhqHz8+zlpE3vJd/Te9JqHykrSNPHvcznL9CkmfAvGoxKa6RjYbS1yfXWxh
+	 W/n5P/IGz0uD8DhAhfdl653Fip4/FWuud3PR5ScCGbMk7WXPOVrHvt9qWpiJgZREANlLA
+	 ZKHIyWvF9XiMmcs0ijCgXvQOwy6QHoe3ROZiZ9Rw2+dYFTQ44uHsKM0XsvBD7PUbqssnz
+	 34GhYBr1lyOTSUhmH5diGMfX+7gqa/T9UJMDClVGkz6IkikDshLxsWN+bf+ejMOdoFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300333;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=iA63PHO5enUpFOabIxfI5LqW3Gz+WTWGRV7jjENMNYw=;
+	b=N8Z5+9HKaLCwA6grjce8NI9b51UBNbk4B7EATqg4H/uOEj9siIunuhzWsSI0tjyL4e92
+	 k2Nkl7vf5qxBSV1lkEXlxha2Y72Xgrts0wEgXWbdIqOU+9GWhQsonTlfmSIxdkI2pB5wP
+	 QFjWj32FRn6OSjZXXdyj+a+jV35se3GYVUn04fT3kutFDJHoGdVIdolBzuUw7SMxY1+2K
+	 ogs60B6DKaV4xy1wb1CGr95KkLhXPRkkmONjAvHksi6t+z60TGLMH0ngvtaT8j1wUCdyU
+	 +3AtWoOKkkVwh0rhIW2uVjO/7P3zoiiHxPs5ECwP3i8TAV1gF2y2wwLbXtQM8AJh4Hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dHCTorsL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA2A606A31D
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 01:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA2A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4895B606A31D;
+	Tue, 15 Dec 2026 02:05:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4895B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Pb1LDTPc
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id dGL7xxc0Pyb4YdHWixkqFX; Tue, 15 Dec 2026 01:40:24 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dHWhxij6YYsqSdHWhxCMfi; Tue, 15 Dec 2026 01:40:23 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b209a87
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=UqCG9HQmAAAA:8
- a=O5vCkt-R7NY1GjMfexMA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=ivKmLKWtQSuDQo0LfGNudbhMXcTVgeIXhBQON0GfRFM=; b=Pb1LDTPcO1XV
-	Bytph2iFhybrya/L0iuh4GABZf1imYnnVrFVln5rVkj4t4yrL7dwv2+oNguEwKdr7JuLX68Qsih4r
-	pvBV44ihIQ7W8afsbCsne6qXWN4MAWrKFSkROHFPoiobhQUqpwhRWtcKeC0fjL8tbmk2RV/GWa4Gq
-	6R9tpYgHC5f1vmD6BSEpJrz2jRDyu4HwLcl5/8f9rtPLjebW05MwSQK9WfOIgd0fz6TvdIBZ6sxGD
-	zlxCi4kmX4v9Bsxb7B74X1A1EfjTTne6WBClO7p+RWVqvFqTfMr2Vfot17KhyJcY7ycw/mx0fUwj0
-	sw1hwWuFPD4QxrXAdInSDQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51856)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdHWh-00000002HHp-0YoW;
-	Tue, 15 Dec 2026 07:10:23 +0530
-Message-ID: <96652241-4113-4cb9-b373-9afda15da115@roeck-us.net>
-Date: Mon, 14 Dec 2026 17:40:21 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dHCTorsL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797300332; x=1828836332;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=iA63PHO5enUpFOabIxfI5LqW3Gz+WTWGRV7jjENMNYw=;
+  b=dHCTorsLnhHh/xS0Ce/UJQAMp5uuSJ1gTMyoNVyW3/uZnHLP//rxB+k7
+   wJi6SGhEuTFw3P05J3/Sr3DZVQYnd547cxeAxkYdR4wBefrrwn4zAe9eP
+   z+znc5P1hCWwEPyTlh/pCAzsBpNEvIoxffz/ZZEm5yWeUotHnTrfVNL1I
+   9eRQanHk38i/adYygga00W4COeBqMcEocw8M/1rQ5jza9hucxVbkGmx+u
+   /v1sWRALwPhaTn/GI+0JnhkMQklevc0KJZeL4WmRu5zDtU4KEt5DPhOg9
+   SNM9B1j4TbKzf3TVAm8LsUS/l7cf1PsI5O2+iVSuk6SObd3sCWgXD/9Cf
+   g==;
+X-CSE-ConnectionGUID: hPybwSypRGStZdHg0aRW+w==
+X-CSE-MsgGUID: yMAvjKo/RoS95r/g/TWXvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6291028"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="6291028"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 18:05:31 -0800
+X-CSE-ConnectionGUID: czMOF8EPR/SKDrj7FWYPfw==
+X-CSE-MsgGUID: y5OfkL+oSbCdzobykJjLoA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="18470089"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 18:05:31 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 18:05:31 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 18:05:31 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.37) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 18:05:30 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KYCfAUYzl9Fp6peogqM9cQemUHYf+9PoWOaJn+kJ9ccS5ahMB78uAhCtQhReEbVwDrIUkPwkD6EwEc/c8RfDvZbsGqX3YbOm+GBW0T83N85RmnS6PwhXehhHGsktU8IixlVwG/vN1PMwN+s/y67td4IxGxeQqDVm3tqWb/5q1PxxVdK9cfl+6gMJs5J6thv08mUOm4kFbuMPYNgZMQ2kmlRus372qRVORtcZ9MbxDju+a2mYXYY4HIfsyPe9Bc3pKF131+iQAQluPvmFGa83G6/WAO6OlUQd0OgK1Xfdfp1yBzE9ZOnlH5vwWStrw3ehWPCExy0XkLIt9CA0bugbXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=iA63PHO5enUpFOabIxfI5LqW3Gz+WTWGRV7jjENMNYw=;
+ b=xOXFss+kEHzs2xpiff5ScXeINRrrgGAcJ7iYko7A3PclmzmKiCE1OhvM2tgW5ZttOrDkxnOlxGmAo5YgQUx2pQ4gdLHGBLMqVwMODTXMdk3HlesNrqV7FIwAj168jfZNcR60TYYcBUIOqg9X41/Cv6eu0RygqSvO1b4PfaSEf/lxLQkNrUIBF284zxHSs6vy66ykqFAjJP0JiOoqfy6yJqWAJb4RDQ7e6BE9eP1buafwm6FVyCo9Oyk4ukTiwDwlK01msPZrYm6b6DxMZF5iWCU0Ib1YNdSYedAFmSM0UnQmYGkGjuxj7fMODOpVoduxPs/eZCrYbTHi5sU7E/TG+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SJ0PR11MB7704.namprd11.prod.outlook.com (2603:10b6:a03:4e7::5)
+ by DM4PR11MB6312.namprd11.prod.outlook.com (2603:10b6:8:a5::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
+ 2026 02:05:27 +0000
+Received: from SJ0PR11MB7704.namprd11.prod.outlook.com
+ ([fe80::a8b5:7722:c11b:63c5]) by SJ0PR11MB7704.namprd11.prod.outlook.com
+ ([fe80::a8b5:7722:c11b:63c5%6]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
+ 02:05:27 +0000
+From: "Xu, Even" <even.xu@intel.com>
+To: Emfox Zhou <emfox@debian.org>, "Sun, Xinpeng" <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH] HID: intel-thc-hid: intel-thc: rewrite PRD tables on
+ reset
+Thread-Topic: [PATCH] HID: intel-thc-hid: intel-thc: rewrite PRD tables on
+ reset
+Thread-Index: AQHddI59hDLeKik1ek2QpAEwc2YDH7ddiDIQ
+Date: Tue, 15 Dec 2026 02:05:26 +0000
+Message-ID: <SJ0PR11MB770477B1F95249AEBB3CCCA5F45F2@SJ0PR11MB7704.namprd11.prod.outlook.com>
+References: <20261114231733.3916070-1-emfox@debian.org>
+In-Reply-To: <20261114231733.3916070-1-emfox@debian.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ0PR11MB7704:EE_|DM4PR11MB6312:EE_
+x-ms-office365-filtering-correlation-id: c7946d27-a193-4e94-72fa-08df5a4fe32f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|56012099006|11063799006|6133799003|38070700021|18002099003|22082099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+x-microsoft-antispam-message-info: lHTBZumHwW0SZAp/R7ipSLZciUKQG8pSgZ8eRwI4XyhIZHrtPAW6ebxsesvGw/6MEdgbzVRILVn3pYSVWvabgWUXjdi3a46/EEr1znRsKQA+jBntapLGix6GWEOyD7pi4qq/4pHtkfqQWIonrNfDbUgYnqnVivG2V1Pnady6csyjMgEl/VOH+scEv87K1BXTywTk8KamtMfYflP8v3LjrGuukoEmyUcTVE0U251dFDXBcKm9NbulQQIqVSqCe/FUCA1L5eR73qMZXaiPv/2Dl+LsahI0o+sgbpfP1cOK+vds3rHN75Ny810Iqaue6B3xM6XkaKFXhj1/vc12GX13LWoRs5eOmfO+eWbR8rx3X8U9gPyQ56c10/N5qCDWWcqYjW2sc6JK71WalPHyKf5wBGqnWyZ17EF5OWOizJzXSK2l2xsaM8LYrodtPzB1Vw2ujoids9LVtIxSUoGhXsxBJSjfqn4gux2vu97h1+3P4w5+S0CtOnNqmjF+Bfw3m1McycAUbZOLzogzxFEIA6n6rh0C4eJZotE2OeROvS1ShGegrxaAMNspTDaCLyPD+hSIpXqPJ+2rf+F7yrTIeXQF5cU7CEKQSQDuWCJ83Fw23hvtr+edA9kozTFBmR9bQ4woFhmITk6MfUJuVDNHr5J3nXhjQBkwvoPy5nGXgu/fvlKvW/Y+OqVvld4d9O73+CAcrGC+G9a/IXNiZBJj4YlrjrtDh7dlzEJ1LMoA0jK18CE=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(38070700021)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?EuAY9zG0a3vIQEJRrPT27XccbqcgwqVl9/XbxSLnu0irRZ3nphvd3MYTAJlY?=
+ =?us-ascii?Q?ddmXwJMKta+mKMUL/1YYaMigxXhVRb8eWzCXEZ0TQiCoDqsOUnSZsO2fPp+T?=
+ =?us-ascii?Q?VMJZEn8M0887XIzFXRXyE3CAIkV2VU1VyFx0/5BY7mdXZlQsOQlD/0VufkF2?=
+ =?us-ascii?Q?GFw3xSDbwL8iNnUXtoTt2MfAfBP6c+14ITHKvU5fvAYt8PT9IZtnzy9LM04V?=
+ =?us-ascii?Q?+c6VYZnquH7bAAZEFGwut2BXAdtdwpAMw3jS/5vgkRUlNZEx0e9cH0cWtAjs?=
+ =?us-ascii?Q?0cnoJbtTzExpNvHTGLn9j2mBVvZMy0rH7lVJsw4tGAPmjEdiVpW5PGAaW4tU?=
+ =?us-ascii?Q?uF6IfeVaCYAhiHvJP8Oaw7vtk8HRXMZMqkqmUKx0W4BSz5QGPthOahfWcQCY?=
+ =?us-ascii?Q?vZB9vxcBsgyOxNuUsR0ubSTpb18lH4fzFy5W4Vq2iyPxylWvI1Bq0eLwvQrt?=
+ =?us-ascii?Q?Suf82/tfSKr9601S5IVYKPyG8JyOSmsCRxqus9mW+gwAXzYFTyeL5sYcHCb8?=
+ =?us-ascii?Q?+dmfilWvuKiuN9+Pler8YXy2cf4YxvMygP0mHivlQpW38gUiATsRLlKCa0nS?=
+ =?us-ascii?Q?d34DeAadm0jItfBdzUG0xjDMG1PtzvlHNnhkZ1ojFzep8nNcngx6PQ40xl7E?=
+ =?us-ascii?Q?Q0pPZBwKP9OeDG+1XAxkLZYZjTH5fDvxQViDns7z4ZfRrnz1AgAlBr2KhNdh?=
+ =?us-ascii?Q?h8XIKNfcovaN+zM0pirOmL108B/ub8PuGcsdRD/q9Uy/6hpvlqPIyK9AonIl?=
+ =?us-ascii?Q?liswEvkTE/HgotWhwQ8N7v6Fpp0lPWfaNoFtmt9Z6N0Hrjb2QTR/6037islV?=
+ =?us-ascii?Q?0gO1I1KG4dqp3c5SFHN1fQnKOOxwADTd1hF4n0VrTmvG4dyKDyhyzuEdILTM?=
+ =?us-ascii?Q?KEVWMJAIhOowFK8SgIxvsOZQfMi4f7a3tiC1Z6XBGaXdFov0H6ikLPtc+b6H?=
+ =?us-ascii?Q?LWtB38B7b5M6k85T5jhsRNtGWM7dLEvze53+HggHw+R1C8MuiqN/FutoPw+5?=
+ =?us-ascii?Q?R+mDPxMtPETEdxioNxCY7wtgOSyd7J1nKDe19W4iVwwcpvykLz+VnNbJvcbi?=
+ =?us-ascii?Q?8GmD6jDH5VXaQEJom5BlpI82m8Ek7t9jpmmWoLf36Ywzqopn5E8GhfJJjEji?=
+ =?us-ascii?Q?LMY+Uwe8wFeZAqWKfaGCrO/r0yLOc8Ty69nU1CJjwFwIEmj5md1pMd/ezTGk?=
+ =?us-ascii?Q?vouA7BA1UL00tOeV6jU6Qr9hel0JCvfdKYKj2LUL/UL0sXn+8PmCsgZAV5z+?=
+ =?us-ascii?Q?h2VkrTKorVaamMWVHYHnexwJ0a1jQS0Upl7MuWTsKm17JTOuPzurPnV+Wr5k?=
+ =?us-ascii?Q?11tB7ARexasXCMhd9+mxptCXpDJV4MS2tbdGVD1qJ5Y+96k7ZsuS/mh/x77E?=
+ =?us-ascii?Q?airqo7x9Ura8sAU0Ajd5KalVqsY+Py2GLf2swvULZnAij2GNKWD2cNuRiUWP?=
+ =?us-ascii?Q?sTHob3VhSs2amSCylfnrkvuwTp+QY+BEsL3tZAYiT/xX2Ntj5/mx2vkGFir9?=
+ =?us-ascii?Q?wpOGY3EjbBi1NgGgw4juZbDP0H7Itvpj8iDGV8B4ww6OPmrc5enlwERGdnS8?=
+ =?us-ascii?Q?3nX751fegSa8V45+7l6wpgDueASbuBPt2DpP3BBgQFwpg9XbQnHW42tdlju4?=
+ =?us-ascii?Q?JhedX/5Pe344NU9liQdyvyMJpo/hVx1TV8Ah33nDYvBqNbZTih8vhrqSW04r?=
+ =?us-ascii?Q?Qa8QozLQeDEKTJ1QIRKbDp9nqSe4rNOzwUOJqhp2Wyd3cMxA?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -75,154 +177,90 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/10] hid: increase the init priority of the HID bus
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Aleksa Savic <savicaleksa83@gmail.com>, Jack Doan <me@jackdoan.com>,
- Marius Zachmann <mail@mariuszachmann.de>,
- Wilken Gottwalt <wilken.gottwalt@posteo.net>,
- Jonas Malaco <jonas@protocubo.io>
-Cc: linux-input@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
- <SN1PR12MB252881A984AC427E1245DBF8A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <SN1PR12MB252881A984AC427E1245DBF8A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdHWh-00000002HHp-0YoW
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51856
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLqfaYrlab+336mam3UHbqeuDO1Iqnot9z+XYfCpe64NN7VMjei0JzNa450ee5KCijsh+4tbRocuNzIvSMzUpA4y/l5haKXgLPkdBcbawE+eSLTanfo2
- Li6G4EylmGxWKJuKULjCigDxU0vlD17YM4zuaGd/PK5JZiWzb7qNJ7ZLM7IFtB5GgO4r3fFwIOC/lPFKFSt4TZrXOyIx7kww5smxKLMX6GIVIl5Ku2bH+79C
+X-Exchange-RoutingPolicyChecked: NEo/SEmY2JrbyK3yU0AOyLgorr1QIJV0sCaOtqpzkLxrU+pfhC/gtSNN1efSxCHdgJX4Ld0+MmT2MPA7lYCJwRso76YxkBEX02xeQix5+6rztvte25lm4WMZy8vwid2GOgeaRzr/zq5Cv+0Ujmg/AAicLAUtHX4oveetsVZR5f93vkB9vkcP+l9F4y/VkmidFAIZdH3K4ah8pvVy7kiuCrZYwA67xLEApiTD8BgXFSMynnFzj77BlrSCZodi85lllkQAbPrHwsswtvPNK33CnYPlIFOwmOBlgLegQ5N56o3KqmS//m7vZxyKWQihdSrbmxddBNcRULNsAObhsfXmMw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB7704.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c7946d27-a193-4e94-72fa-08df5a4fe32f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 02:05:26.9947
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: fFRvfR+zNZRkPwunMuLwQWRtVtFNYMvRKGmFd5CETXGr5Ik0F8z2l/am0tmFGLqxQRhriLNxcw3rlSywqnI9Cg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB6312
+X-OriginatorOrg: intel.com
 
-On 12/14/26 16:52, Victor Chernyakin wrote:
-> In hid/hid-core.c, the HID bus is currently initialized with
-> module_init(hid_init), which translates into the "device_initcall"
-> init priority. This is the same init priority as a driver gets when
-> it uses module_hid_driver(). This means that, when built into
-> the kernel, the only thing ensuring the HID bus is initialized before
-> any HID driver that needs it is link order.
-> 
-> This isn't a problem for drivers in hid/, but there are also HID
-> drivers in hwmon/, and hwmon is linked before HID in drivers/Makefile.
-> This means any hwmon drivers that use module_hid_driver() fail to
-> initialize at boot time.
-> 
-> To work around this, hwmon drivers avoid module_hid_driver() and
-> instead use this pattern:
-> 
-> 	static int __init foo_init(void)
-> 	{
-> 		return hid_register_driver(&foo_driver);
-> 	}
-> 
-> 	static void __exit foo_exit(void)
-> 	{
-> 		hid_unregister_driver(&foo_driver);
-> 	}
-> 
-> 	late_initcall(foo_init); /* Lower priority than device_initcall */
-> 	module_exit(foo_exit);
-> 
-> (Actually, one driver (arctic_fan_controller.c) does currently use
-> module_hid_driver(), and that's a bug.)
-> 
-> This pattern is verbose and nonobvious. Make it unnecessary
-> by bumping up the init priority of the HID bus.
-> 
-> Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+
+
+> -----Original Message-----
+> From: Emfox Zhou <emfox@debian.org>
+> Sent: Sunday, November 15, 2026 7:18 AM
+> To: Xu, Even <even.xu@intel.com>; Sun, Xinpeng <xinpeng.sun@intel.com>; J=
+iri
+> Kosina <jikos@kernel.org>; Benjamin Tissoires <bentiss@kernel.org>
+> Cc: linux-input@vger.kernel.org; linux-kernel@vger.kernel.org
+> Subject: [PATCH] HID: intel-thc-hid: intel-thc: rewrite PRD tables on res=
+et
+>=20
+> RxDMA reset takes the DMA configuration down and puts it back, but leaves=
+ the
+> PRD entries as the controller wrote them. A frame that was queued and not=
+ read
+> keeps its shortened length, so the next frame runs past the end of the ta=
+ble: the
+> controller reports a buffer overrun, which is a transfer error and leads =
+back into
+> the same reset, with the tables still untouched.
+
+Good catch!
+
+>=20
+> Write the receive tables again while both engines are paused, before the
+> configuration starts them. The configuration is the wrong place for it: o=
+n resume it
+> runs with a frame that arrived before the suspend still queued.
+>=20
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
 > ---
-> 
-> An alternate solution would be to just put HID before hwmon
-> in drivers/Makefile, but that seems less future-proof.
-> 
+>  drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>=20
+> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/driver=
+s/hid/intel-
+> thc-hid/intel-thc/intel-thc-dma.c
+> index c80ef8c20..28a1aa97b 100644
+> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
+> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
+> @@ -211,6 +211,9 @@ static void thc_copy_sgls_to_prd(struct thc_device *d=
+ev,
+> {
+>  	unsigned int i;
+>=20
+> +	if (!config->is_enabled)
+> +		return;
+> +
+>  	memset(config->prd_tbls, 0, array_size(PRD_TABLE_SIZE, config-
+> >prd_tbl_num));
+>=20
+>  	for (i =3D 0; i < config->prd_tbl_num; i++) @@ -598,6 +601,10 @@ int
+> thc_rxdma_reset(struct thc_device *dev)
+>=20
+>  	thc_dma_unconfigure(dev);
+>=20
+> +	/* Still paused: the configuration starts the receive engine again. */
+> +	thc_copy_sgls_to_prd(dev, &dev->dma_ctx-
+> >dma_config[THC_RXDMA1]);
+> +	thc_copy_sgls_to_prd(dev, &dev->dma_ctx-
+> >dma_config[THC_RXDMA2]);
+> +
+>  	ret =3D thc_dma_configure(dev);
+>  	if (ret) {
+>  		dev_err(dev->dev, "Re-config DMA failed during RxDMA
+> reset\n");
 
-That would be fragile.
+Thanks for the patch!
 
-Thanks,
-Guenter
+Reviewed-by: Even Xu <even.xu@intel.com>
 
-> To test, I compiled with HID and a hwmon driver built into the kernel,
-> and got the expected "Driver was unable to register with bus_type 'hid'
-> because the bus was not initialized" error in dmesg. Then I applied this
-> patch, rebuilt, and the error was gone.
-> 
-> ---
->   drivers/hid/hid-core.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-> index a3ff0514f9cd..828d3812b764 100644
-> --- a/drivers/hid/hid-core.c
-> +++ b/drivers/hid/hid-core.c
-> @@ -3280,7 +3280,7 @@ static void __exit hid_exit(void)
->   	hid_quirks_exit(HID_BUS_ANY);
->   }
->   
-> -module_init(hid_init);
-> +subsys_initcall(hid_init);
->   module_exit(hid_exit);
->   
->   MODULE_AUTHOR("Andreas Gal");
-
+>=20
+> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb

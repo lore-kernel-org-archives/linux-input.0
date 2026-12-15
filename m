@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378814;
-	b=Tc1CgYqQNJHucPeM4/OnUDdGOBVFrhQDCld7/S4++82VBEWk61tPEJ5SpuxH+cnvO/rj
-	 voktaDOYJY442NaoRl+lkMjfZkebZ64Q55oNCifSVSa40/UEuW4nB8SEfPjQtiG38dNIR
-	 LXVbP+bL+EytkQ0FUvFJuHwQClBQkPxapmiQEBTmTQJFpu/UiA/Kb7T8/niMGBZDQ/PEl
-	 IaXC+LPgwvGgTv1TU6myPkDXOG5Qv2/Br68yEwxIBP99FVXFN4nX8aTeS7LfVKpzZ22LL
-	 8vW1bDe7jL7LCME+uZ4wkhdoYRFb2nW3qAqlQ7/mWR1AZ5e41yXdawAAraBgY3d4GqQ==
+	t=1797378863;
+	b=fvW7y9HikhfO45597jYOGob6eyh5iXnyf9m748g6onqMrP7H4mDUSq8Ms0K7RCEC+dG2
+	 BBwm0hcK7ASxYF4NK5mlp0oSXq6gAm+5DHzuCKB9fhRg3KZlDjETq2MjqQ14728oMMJJI
+	 BnrwzZw+g0XLtMIXRYxWnjsMqqWVOHfaP7W3r4bhztbDk7xMI2CK9iHUHtpiG6kEjWpUs
+	 R0U5IspjUtevVm6UVGrdFlTWeNaRhhXLzSe6BmfqL1Q2ECRIcYE8fjYt+QRYgnyDAjDWS
+	 5STqthp7DlylaIGo4HVfdSsRj1x3GI9e85/SILUOpZK/oKm5PSw9rYV5Ono3otv7Zlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378814;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EImfRuU/y3o1tsQ5690ExkeXnZiYNnxQowUz5LwAbEI=;
-	b=Fjj6F6DCqg4K85HmMd7xKaQvrG6CGoOubFtMVnIMQoV9y0YFewzVXXrVSdRZrozl5I7Z
-	 x//Jys+xX+nTGwnNCzVCPQyEvu7V3XYPh0Wki5oGC/Z/5rje6diKmdNPQ1SrickctOY+b
-	 3olJuQ3JqyTYgtnUs06dTgy+dvHI8QIlsZSmDI6eNxYxt8c89J4+LYB7DwtEkIikMtNV0
-	 kpcbDwNKSPsOyGmWwPL+rKRqJ6n8xgs9Pz4aanws5vOJbzZhpK+twRfk+bxB/6WwAqRO2
-	 0x3NotbxkMknxQSvPoDZ2Hg8AGENmGhJYVAzYKu0Trk+4ugz7ZVaUDfmwbTBTL+uSnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378863;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-JNJ:
+	 X-Apple-Category-Label;
+	bh=D3p7PaPiir2W/rHKPXGmSgtAUyv8L8kKilKDcExSDRA=;
+	b=Q7+Q1qrQWeBc/rW+covBb42uvbZI7Ao0ccycOPKQuszPlPlWy3CC5tSe8yfGO+Ed7X6I
+	 /MlL0zDMUpOzNb3LV4iI+04Ry7PkSmgeSQNvOw4QXL4D9eIIc1YvqM3SF6Osnnu/H6Uv3
+	 hjSIDGjOAi1YIFfXWne8zioJ+I+QFPalYDn9Ja4IykPytnIgynkEHXxp+2B/e72894vTG
+	 uaoF1NIwNmy1rr37hMm88W8huVSH291EHhXFIpgBs74DGd+AOqEvq+wrPRTkLs+2s4270
+	 IxCaiT+vKnHsjp9FoJkuqMV7QntfAb6YOXciRSWuM50w9q1y9MHzDaobMOeJfUD/FVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiWQNVJg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fYhbyHBY;
+	arc=none smtp.remote-ip=57.103.78.203
+Received: from outbound.st.icloud.com (st-2004f-snip4-2.eps.apple.com [57.103.78.203])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B13606A31D;
-	Tue, 15 Dec 2026 23:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F916606A31D
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 23:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F916606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiWQNVJg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2F81F00936;
-	Tue, 15 Dec 2026 23:53:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797378813;
-	bh=EImfRuU/y3o1tsQ5690ExkeXnZiYNnxQowUz5LwAbEI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kiWQNVJgt/9An+SWJWAWGpGrGk3tO3rJxJv5AgCB+OY0DH+mdHtaLmhk9SpUi9rDk
-	 XfmOj1UXBwYgWEvamM1P/ThNS5IxCnFTBkWAkSmqoDCGt08ng0pFrgRHwYAUVNdHUF
-	 mB9JOzOCQF0BTSEjlU9kik3ew+GmZK1DW5I8MAAAUnvo/qSlWev368OU3SGsYOalRy
-	 mrGkKa3Ck8Cx/tawCPQSDIF2OR5gOwc16uyEWdKGcVs1MEI/2Y1bSeDtpRb58c2AWt
-	 MfD4fJ763gF7izBZAjRyNu/cuSGtkE65DxmbNFas6JNvOOgqBLmRNZUznV601tLGEH
-	 G6NRq1qrw7/Gw==
-Message-ID: <sashiko-outbox-271640@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/6] HID: hid-lenovo-go-s: Keep cfg_setup
- re-queueable across suspend
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261215233634.1433248-4-derekjohn.clark@gmail.com>
-References: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
- <20261215233634.1433248-4-derekjohn.clark@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fYhbyHBY
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-6 (Postfix) with ESMTPS id 11AA418005EB;
+	Tue, 15 Dec 2026 23:54:19 +0000 (UTC)
+X-ICL-RepId: 01a27c20-e3db-7830-8caa-ccc6f29ee24e
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797378862; x=1828914862; bh=D3p7PaPiir2W/rHKPXGmSgtAUyv8L8kKilKDcExSDRA=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=fYhbyHBYW1WXo2dzPzTJqAhOoGpcq5OLAP81u6O/ADnJIZFMS57LSSy2rbp0abl1fHMKHzJIsSeDdtLSyyfz48WSuHFMRGAhCzWW4ZgTI5qLPw97iCPEo1ZskHnGg3cleB3v3riobvjSZCJjBozMyZfI2hJcrYe5RkyRrQdKHGO85cY9YyZMj8mnumTwaENQOpvM55nXWeGPK+Mz0GWOAhKSTmcJBKC4sMZbvT83+ZQxtZQlAgxqgJrM/94Otip0+Bx6xhc/pT4Nw09KN5ZSfOa6Ppx9nJCA8RQKG2mnaix0jjSkE4MthaVNpgUGs4RLAMPsmfSH/VSTwtSlzT/NYA==
+Received: from komputa (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-6 (Postfix) with ESMTPSA id CFFB118005FC;
+	Tue, 15 Dec 2026 23:54:18 +0000 (UTC)
+From: Cristian Mazzotta <cmmazzo@icloud.com>
+To: i@rong.moe
+Cc: aczubak@google.com,
+	aer@tuxedocomputers.com,
+	bentiss@kernel.org,
+	ciro.pedrini@gmail.com,
+	cmmazzo@icloud.com,
+	dmitry.torokhov@gmail.com,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rydberg@bitmath.org
+Subject: Re: On the hid-lamparray design
+Date: Tue, 15 Dec 2026 17:54:17 -0600
+Message-ID: <20261215235417.10116-1-cmmazzo@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <e2b475b209db1673d51da3b86b249443ff6a7684.camel@rong.moe>
+References: <e2b475b209db1673d51da3b86b249443ff6a7684.camel@rong.moe>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,78 +71,82 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:53:33 +0000
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: Kw564JUatTkjMgwdkIQElkWp4u9Pr17n
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5NSBTYWx0ZWRfXxiz5YrWbL3VB
+ MdYs4CLnIQNBGd2FkTJjIecDWXcuzj2ikXr4xzs6DYZm/YsmysoOQPi9jExEWgpZfpUQT0nO1Se
+ pxYtM6gf1aFzz+j2EPjNfkU9c1xABXOzqgAkkmvJr2F4q/T2l7LeZK3p7FSaNubrGy6Df08nPrI
+ KouAKoVQobruRCk/3qDLj5HrT5Fv9MRdoSqVLQ3uzOxahd6jabdbOhqNKZnnJQJyUqJskfTAt/Y
+ Fe5idRwbKI7Q6Lm7iugwN9hZoCxSQQn9k9ShkH7U3kau24nBpspQctRPSpLpz3QMnwS2LjVshzz
+ DNJyg1f4DpApc8dQy8f130pOz46MiDpAlyjm22iyGXPOboU2/0uweT939wFOZo=
+X-Proofpoint-ORIG-GUID: Kw564JUatTkjMgwdkIQElkWp4u9Pr17n
+X-Authority-Info-Out: v=2.4 cv=S4lMU4sP c=1 sm=1 tr=0 ts=6b21d32d
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
+ a=M9Sav1zvfn_GK7Wt-FcF:22 a=bC-a23v3AAAA:8 a=daMFw9xkCSoqZpxIXPEA:9
+ a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5NSBTYWx0ZWRfX445PZexBzQVN
+ wPaWNOrpYLSe86UhlKR/7t6aou5fSalhlLECjRERlBTWn7/SL1ugKGV07R4etJb7n4IwyR8xJe1
+ LJlSLAYJO11N2gtiA/aqpaR1wM0Rhj8=
+X-JNJ: AAAAAAAB5Q9hKntiFoKsMWjPQ/D9Nujq5nqj4aRiDWvCfNXG4xlvafAvc6PIQHMhbTMHeL
+ dOjGF3TmSfQJTgKvXrxtHOg+Nnm487amXivrjp7shW48Q5321HyhTHOrcx3BDLyCbrRox2
+ 5z0DZCWlW08x9h8nSnRhywtx/MHAeae2Xvs0RyUn81eLptbaRHva6BvJvZMqR1S0lTnqX1
+ DKrzOOyPr/GySwuMwjOKXjwD5K2lD4vwTfN7jDvbuhryGIdubzHFB516Qtv1UACDqWDcr1
+ rEe1NBic1OBC9mSn7Ym5if8En1xugi5PqAOO7/Cd+KDao3+09KDb5qSc+2QfVyYfgAlJOi
+ jq/ZDzWSktDjpbn/3U6iM5jRrtiSIwz9w8r7HD9NPynmajkIMXF6zAGzRKIvKI/PMWpOFR
+ /Askx+f4Gx1eVV/Mchd+JHAYb+/RJjjJEY60sa8yadqz6/Jx/itRDs+PAOMIOzq5u/4X4Y
+ XO1tILUSJkV4hr3i0MbDhHVftoRmCGk/mp15eQ36kIZlNN+dvxWjvzgp7+l71kO3HY0nN4
+ /NDQlmQwrTtcEP/AqKR+yi+ztuBglWsapEF1IsBParvGAcDYgx40VH3qeZYhpf/KpIZ7FS
+ dwv6Ich+l1qSd3IeBm9mAQihYIC5J/gyLcMJhYJmpMFK5vDTh9ntcMZo0BsBBltgO4lkQ7
+ 5RL8yWSqe7Ir3LgpgJfm9lwqchcT5dOloGRyJF09DVDzo0TPpJ9Y1mZY4CEpKWepxiK7PA
+ 4VFxN3QriRyZTX+H83ZG4yB16R5v0CgcmWFcDQZh3GYkAKCf9Tth3SNEBBOxByJgJGJiWA
+ hZYxTm+i2ZlnjPfh4528eP4dpR1h7eK+rYESXsvSxvHgfPdxh/Wqrxzdra55A4c2QLEnor
+ 08YEzT8JIqXPReHS5HO+7BMrPzSMUqou4EdaVUNrhkCj8gvrNkXJqZoJcZ7RlKuXafQ+Yl
+ RY8di3x6vChvNZxjS6nFZiNb7dfKyOdI0iRkOcyVd17vlqLnTeZJQZNno88mM4G3q7ygyp
+ u2cRjSuosC27Hu7u99xZYnzrx0fMEQ/4scY5/C9vWuuWYEw1lmTffFrCR1jRRWD0EVeNZv
+ hpcnicJ4HwQHtkUrBN1nPvsxzq8glFu7RoZPKouVRnRGWBas+UabDdwj37JJ2Z+d++YvmU
+ jlrG3Lg5fjpfHZFjmHP/UPMUlOZjzrg4agopEj5voLGhJbItUMtYmDev3Lu1BNvrpCZaUI
+ jVEwmaxnlz6ph0HoFqR8a5xWkJX1M0F7XW6i7g+m1t+vvw0rkuTeXMKKe0SiW23JWmWJ7O
+ HeafmnwFZkyQbgviIxDCcPTKddn5Gf0Rs6mDwI5XZ9T1PG0jmBGEEsOg==
+X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] HID: hid-lenovo-go-s: missing Fixes tag for 8f456881ba40 in
-  cfg_setup()
-- [Low] hid: hid-lenovo-go-s: cfg_setup() rollback leaves stale led_cdev
-  state
---
+Hi Rong,
 
-commit f7eaec1d0f04c35e9770ea0e524ad6162734616b
-Author: Derek J. Clark <derekjohn.clark@gmail.com>
+On Wed, 16 Dec 2026 02:04:52 +0800, Rong Zhang wrote:
+> Thanks a lot. If you are interested in working on this together I will
+> happily add your Co-developed-by wherever your contributions are
+> significant.
 
-> HID: hid-lenovo-go-s: Keep cfg_setup re-queueable across suspend
->
-> hid_gos_cfg_suspend() calls disable_delayed_work_sync() on gos_cfg_setup,
-> and the driver never re-enables it. Every later attempt to queue the
-> work item fails, so hid_gos_cfg_reset_resume() fails the resume with
-> -ENODEV when setup had not finished before a suspend, and the
-> configuration attributes and the RGB LED never come back.
->
-> Cancel the work item instead of disabling it. Teardown in
-> hid_gos_cfg_remove() keeps disable_delayed_work_sync() because that work
-> item is never queued again.
->
-> A re-queued setup can reach the RGB path with the classdev already
-> registered and the attribute group missing. It would register the
-> classdev a second time, corrupting the led list and re-initializing
-> live locks. Unregister the classdev when devm_device_add_group()
-> fails so the next attempt registers fresh.
->
-> Fixes: e69b64d3d75eb10177f75d3d4947e032cb46eeb9 ("HID: hid-lenovo-go-s: A=
-dd suspend function and gate access under bool.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+I'd be happy to!
 
-[Severity: Low]
-The cfg_setup() rollback fixes partial RGB registration introduced by
-8f456881ba40 ("HID: hid-lenovo-go-s: Move attribute init to after device
-query").  Should this also include:
+> Actually I am thinking about introducing a generic helper for
+> GET_REPORT() in my hid-plugin series, see
+> https://msgid.link/67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe
 
-  Fixes: 8f456881ba40 ("HID: hid-lenovo-go-s: Move attribute init to after =
-device query")
+That would cover my keyboard too -- assuming it sends the exact report
+length like mt_get_feature() does. It might also be a useful data point
+for that discussion. Besides the probe contract issue, the
+hid_hw_request() path actually fails on real hardware under usbhid
+because of the wLength rounding. I hit the same LampCount=0 on Aaron's
+v5 as well. I can post the usbmon trace on that thread if you think it
+would help.
 
-> diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-> index cbcd3c7622b52..53974522783c1 100644
-> --- a/drivers/hid/hid-lenovo-go-s.c
-> +++ b/drivers/hid/hid-lenovo-go-s.c
-> @@ -1606,6 +1606,9 @@ static void cfg_setup(struct work_struct *work)
->  	if (ret) {
->  		dev_err(&drvdata->hdev->dev,
->  			"Failed to create RGB configuration attributes: %i\n", ret);
-> +		/* Roll the classdev back so a re-queued setup registers it fresh. */
-> +		devm_led_classdev_multicolor_unregister(&drvdata->hdev->dev,
-> +							&drvdata->led_mc);
->  		goto update_kobjects;
->  	}
+> I'd prefer to reduce MAX_LAMP_COUNT and initialize
+> collected_lamps with `= {}'.
 
-[Severity: Low]
-Does unregistering drvdata->led_mc here leave stale state in led_cdev if
-cfg_setup() runs again?
+Sounds good, I'll redo it that way.
 
-led_classdev_unregister() calls led_set_brightness(led_cdev, LED_OFF),
-overwriting led_cdev.brightness from the 0x50 set in hid_gos_cfg_probe()
-to 0.  Without brightness_get, re-registration keeps it at 0, so writing
-multi_intensity turns the LEDs off.
+> - We need a wrapper between {hid_device,hid-plugin} and per-application
+> hid-lamparray devices.
 
-led_classdev_unregister() also sets LED_UNREGISTERING in led_cdev.flags
-(never cleared on re-register) and leaves led_cdev.dev non-NULL.
-Clearing LED_UNREGISTERING, resetting led_cdev.dev to NULL, and restoring
-led_cdev.brightness to 0x50 before re-registering would keep it clean.
+I'll start with the hid-core hook, since I need it before I can test
+anything on the ENE controller. After that, I'd like to work on the
+wrapper. Do you have a struct shape in mind? I was thinking the plugin
+priv becoming a per-hdev container that holds a list of the existing
+per-collection hid_lamparray structs, keyed by the application's index
+in hdev->collection[], but I'd rather match whatever you're planning
+before I write much of it.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215233634.1433=
-248-1-derekjohn.clark@gmail.com?part=3D3
+Thanks,
+Cristian

@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.34
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797310329;
-	b=CF2bGxE6PlehGGo1fhgxKkxTOpe96TAwO3H0+cHUmoZp8XcuBsWR6/djLNJbG0fT4GO5
-	 WY7T0R93so082CDDpKU0prF3xvyj+hU0/swZrlBT56uQ82+BOQlhjpIh9LCdU0shjpg1u
-	 V2OL8BEEatR5aadd8Z8C7re7fXUP40CTg/KqQIayjKInFZwW9i96TSLkN/LEGOrPyhLHc
-	 OZRSDH31F7iWQxEISFA82H8vYAwiq+iO4zl0hzvpLrm9qhmKt2YjItoKL5xHHF4Nac8ZQ
-	 HbDU5vbvX1jIGl+DTZEhczhV2Ikk/6lUHXSngZDlmFk0Pif42AKC7R8+1bRMKqIgFdw==
+	t=1797310435;
+	b=MuK665nl35pQLCTvphKh+WV/q6L6Laf5MJUoQ5krIh96BvIDGp7yFb1nzk2TG1ph7BEX
+	 F9ezkzGsHxmd22sySaIa1WAmRFc9XyptQzAT6iqntPaIztuv4QOd1kFtRks2BNjKyPVwG
+	 SnfE5QxzuC8Qfc+XSiokAuH0p9+fZToJiQJZQ8buVetzRFhYTMsH/c6qbjSgPx0bbkres
+	 ONLyhkHwoOMeEzhComN5AhCOHM7SGRSwn7v2jKoTUMMsHhdvmDCTPsNxDaPON5jHAqzkM
+	 74ocQxwXsdSMverbRwmdUnc0cEWW3uCrA632CI9MOvK2b+sNZhMF0eZTZ3XQzvrJgLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310435;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
 	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
@@ -25,129 +25,144 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:
 	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Brgto/NEHHDcIixvtf+mmqkcXJfINUjtPio8qzona00=;
-	b=B9EM8DnGHMKiTmTW3dAQiuxs8E5XUn1Q3caF6t74CTd6KrtPVwrMaVKQExua5Rw7GFuq
-	 yDTXU0CUI6p/geO1wDq7NGiVVk1C9yFtyscAznFJCDUwdfb23SVxfPhM3uNFOioNOLngi
-	 Gch+wwW2Qqvj1QBkBXFCfFxt0x4dV/Hqa/f1GkttOiNG4aqzLpdVWvGaBdtjT2ifYLrlt
-	 5iFRq7t5cgk/HSU634KbFZaT66hjQwRyOIsha4ptf7iHDY1a+OtbGUUWBioKzoDairFHo
-	 ojKOjDYbXpbeqVQil3zRoIWilEWR8qhzmK3BwkFlJZd0ryH0yrCvYT1jMb0xenBZEyg==
+	bh=ES/t0dG/hzKVn7aT9g7MFc2ClUQBhdU37r7mS/xteaA=;
+	b=y9FXzolR79CtkijZYqbmzAxFBekLaqupLefbPtv+0leOfosslUznDXgecpdHL8XH3g+K
+	 4RIi1+3MfMpJ9+rfM0eqs1ASTHSRP1iJcc/LVtm4f/Up7iGG1QhiSthuuWCfkPTLsNJmk
+	 DXpN6tpff+Xgvzt/hPI1/3mBRYSvRuAXD8WhqZAhcSVn/skQde/og7ow70tXnnUB2jDmQ
+	 ViGNgS8z7Oolk0fV/ahln16YWr5kqgrTfcxlmDCSUOVFg8abY8wR9+NwA+hMzpBr/mW4H
+	 Yq0y/OKBeJ9NuoWTzhOV9PUNpvJYlGs7DKw4LSBXfDCXIED0+GrAR+qH1K4FLMtGPQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=outlook.com;
 	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=NtpAjQqP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.58
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazolkn19012058.outbound.protection.outlook.com [52.103.2.58])
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JWS2aJ6S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.10.34
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azolkn19010034.outbound.protection.outlook.com [52.103.10.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA396606A31D;
-	Tue, 15 Dec 2026 04:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA396606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA84606A31D;
+	Tue, 15 Dec 2026 04:53:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA84606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=NtpAjQqP
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=JWS2aJ6S
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QbG8Dm2qcGb0L9NLX0PeeN5cbrfeJdRWCo/Ulv7qM2UBM9hoj8jXJ8kAlIp5m4T7H1ey+f71ay+YutqyeC+U/jhgIaykNgCDXMw5TyYwxhO/qygKIaxKxZwNPlXS5gBE5mg2YgdcRPRB8F14QkiyXHdjUcn2QojVmcXgvG0PplWV6XgbpRgQaccRHwYmgtyIOPW89kotwKjRO33bSq7Z5Q6tihkIw/ej7STShR5mpQfqz5LqGfjsr44gwHfbNZIf7L8+p8iPXMFdoXwSRW1WWHITuKwaocAPKY2Zjp3NG7k9CJ3+6PcXTzDd7uKVq0KBWi57u/JiBusmMmVw7T4FRg==
+ b=KBNSDWS5ruo+LhV2sMREVxCGy12u4spxUL2VO/ec26b1OjC0u+xGWtQPVWWVfPlJjTNqLEUjaX3oKTPhQaunGrN0aeGwyQuPWESdeA2Z7b2t/GWIcjBAhbnWeuI6FrggYW8ECfdMcd5sDoCLmsXSMZIEyQZLF5mpfCp5owmBbONXrDFGuGzlZscqiHg16/PsyT4NrL0o+bTvW+866GOBfvoMPViOiH7TpbjoZpgh3WWwdivYlc648FBlyyA1snKZJu8pp33S97tvAeBi77kQEEuRiY1yZoToz+VmlTcU2s3yVKI4V3iYo0JAsYwLsrh+nzatwAdxdlEv2kBufhprUg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Brgto/NEHHDcIixvtf+mmqkcXJfINUjtPio8qzona00=;
- b=h8iVn21WY3X3rcKKJXyX6tVa9B9q1+EuXZ/D6Q+letzzgi5rgAOZKqUSRwwW8Yi+Ij+EGhRvwtmRoeFQU/+S06U13JMp4hu33syN07VZcPaCES3qYJInC6Au01Dd+xgVBbcv3D9bFsqOr307Ulq7BeL2yjVB8mpwlotB8+E4YVzNjQ7J53NyFsBwhink0D4ahcVypxzgVlP9d9mUfU9RQm+x1zxyl7XWRazN4CSUNLX7Y1d4P0RfbowqshTCiAZuCJZBNq+V3vXNBlWAVVYWwh6XcZbqGWm+1G01hte9iBje37R8SRIcdd4BRx8o6fM3te2uMLoKhw0AjLaLl88+rg==
+ bh=ES/t0dG/hzKVn7aT9g7MFc2ClUQBhdU37r7mS/xteaA=;
+ b=MVlQsfEH/XUbFiIQJT3Jj0cKaWWg57GK/p0xzAPk0QrCb4YvHO7eY/oSS4x2wb/1PUekYy6+6RMkKkewKS+AZpVZpsAqgbhp6KP50hZCbTQgGEt2Sg5pbO/wRLUhiy9JByvlTURo6+G11fFKHJXWUb4I4xe+W0Pd3GA4uwQYLCTSi0NE4sGRwxeyDelWYjwOXVDsrJzVi2n7xmZn3R/rxy5eC94rMI0BbvC/wRXaE84/rp0nWBAtfsCMUIpHS/vTQfLZTyl32n/Daw0iuo0q3hU31nkONpXnCgEqCGaDqHtKNec1jA76QI88F8A2tQHCD5Fmo1C98vmwiAaSAvyyKw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Brgto/NEHHDcIixvtf+mmqkcXJfINUjtPio8qzona00=;
- b=NtpAjQqPXqJVbY5zcYFct3aYSzWgBB1eOgBvQ0zbQf9KZik33Me1ukfqdbV8a7T+PYV3Noaym8guTmAiuBJPV918XWMraRst1ajanI7Blh4MBtNz6IfhbpSbtSAH+DgNwuOVm6sTt5wHMj49+fym94W0k8UqgYcomEVl5oE7p+nh9rbrjrf/Qnv74PYZ8fU/CdOgcetPjNzybkH3/BOV4q6qQEDFiB9JAXaJJCq5Iuio8Mpg305eQ81MAZctw91qSzLzhKO12N0OgqOklDWYI40njxGEnKB4ESOkFlY76W+bkG7yDDapWEy3Zlt4cSTryUsJNgcdlmaP8UGCWePBhQ==
+ bh=ES/t0dG/hzKVn7aT9g7MFc2ClUQBhdU37r7mS/xteaA=;
+ b=JWS2aJ6SchfS2nkqzFgioRhtk2LPNAyCCtnTjbSocfkh7a733fjMEL8HDa5JTIalzgA/Nk0PYvsfbVHD//mio5gmap/CWuE793gMkL3FYHZAdP6ajX5R9hNCs3oHiLZC3/XwDGnaxeEthQM6wHkhkJQLgYMvZwGXut4YJ7EtGyGitK9vN80F7OusY5S9wE8URiCzOfbNt0JVlRIKJhi2H27hN5cAf5/f6l5DZMf9uIVd3mrWbagLZZFDocaFMehAz2YMhJnw97F9ZmGC7QvD1cXM3yKLwB7sASukq1dPZSvUqEWBt6NBjU9qAnaxKsbIoiMcEipYtXZet01kbFK6LA==
 Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
  by DSAPR02MB414637.namprd02.prod.outlook.com (2603:10b6:8:518::16) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 04:52:07 +0000
+ 2026 04:53:52 +0000
 Received: from MN2PR02MB6863.namprd02.prod.outlook.com
  ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
  ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 04:52:06 +0000
+ 04:53:52 +0000
 From: Michael Kelley <mhklinux@outlook.com>
-To: Lee Jones <lee@kernel.org>, Haiyang Zhang <haiyangz@microsoft.com>, Wei
- Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, Jiri Kosina
-	<jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, Michael
- Bommarito <michael.bommarito@gmail.com>, "K. Y. Srinivasan"
-	<kys@microsoft.com>, "linux-hyperv@vger.kernel.org"
-	<linux-hyperv@vger.kernel.org>, "linux-input@vger.kernel.org"
-	<linux-input@vger.kernel.org>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH v3 6/9] HID: hyperv: Validate VMBus packet and payload
- bounds on receive
-Thread-Topic: [PATCH v3 6/9] HID: hyperv: Validate VMBus packet and payload
- bounds on receive
-Thread-Index: AQKm4s1ouYDTiyO5Sx0bE93SCcNnzwMmv6NhtbGkBLA=
-Date: Tue, 15 Dec 2026 04:52:06 +0000
+To: Jiri Kosina <jikos@kernel.org>, Lee Jones <lee@kernel.org>
+CC: "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	=?iso-8859-2?Q?Barnab=E1s_P=F5cze?= <pobrn@protonmail.com>,
+	=?iso-8859-2?Q?Beno=EEt_Sevens?= <bsevens@google.com>,
+	=?iso-8859-2?Q?Filipe_La=EDns?= <lains@riseup.net>, "He, Bo"
+	<bo.he@intel.com>, "K. Y. Srinivasan" <kys@microsoft.com>, "Zhang, Jun"
+	<jun.zhang@intel.com>, "vojtech@ucw.cz" <vojtech@ucw.cz>, Andreas Gal
+	<gal@cs.uni-magdeburg.de>, Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bastien Nocera <hadess@hadess.net>, Benjamin Tissoires <bentiss@kernel.org>,
+	Charles Wang <charles.goodix@gmail.com>, Dexuan Cui <decui@microsoft.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Haiyang Zhang
+	<haiyangz@microsoft.com>, Jason Gerecke <jason.gerecke@wacom.com>, Jiangshan
+ Yi <yijiangshan@kylinos.cn>, Jonathan Cameron <jic23@kernel.org>,
+	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
+	"linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+	"linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
+	"linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, Lopez Casado
+	<nlopezcasad@logitech.com>, Marcel Holtmann <marcel@holtmann.org>, Michael
+ Bommarito <michael.bommarito@gmail.com>, Michael Haboustak
+	<mike-@cinci.rr.com>, Ping Cheng <ping.cheng@wacom.com>, Rishi Gupta
+	<gupt21@gmail.com>, Roderick Colenbrander <roderick.colenbrander@sony.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Stefan Achatz
+	<erazor_de@users.sourceforge.net>, Vojtech Pavlik <vojtech@suse.cz>, Wei Liu
+	<wei.liu@kernel.org>, Zhang Lixu <lixu.zhang@intel.com>
+Subject: RE: [RESEND v2 00/10] HID: Fix race conditions, UAFs, and bounds bugs
+Thread-Topic: [RESEND v2 00/10] HID: Fix race conditions, UAFs, and bounds
+ bugs
+Thread-Index: AQJjQU478XLUJxXCGEdY8Ld8+nPP3AHaxEBrtkNFekA=
+Date: Tue, 15 Dec 2026 04:53:52 +0000
 Message-ID:
- <MN2PR02MB6863AE19060578FDD187F896D45F2@MN2PR02MB6863.namprd02.prod.outlook.com>
-References: <20261213170910.3500930-1-lee@kernel.org>
- <20261213170910.3500930-7-lee@kernel.org>
-In-Reply-To: <20261213170910.3500930-7-lee@kernel.org>
+ <MN2PR02MB6863980ED9AD96808E768043D45F2@MN2PR02MB6863.namprd02.prod.outlook.com>
+References: <20261210201714.3623433-1-lee@kernel.org>
+ <6no0r010-5794-467p-n4r9-08p1459q8o75@xreary.bet>
+In-Reply-To: <6no0r010-5794-467p-n4r9-08p1459q8o75@xreary.bet>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|DSAPR02MB414637:EE_
-x-ms-office365-filtering-correlation-id: 0c4127bb-2f5e-47bc-37b1-08df5a672b5b
+x-ms-office365-filtering-correlation-id: 13c000bf-f686-4454-cb40-08df5a676a84
 x-microsoft-antispam:
- BCL:0;ARA:14566002|12121999013|15080799012|41001999006|37011999003|24021099003|25010399006|51005399006|19110799012|8060799015|8062599012|31061999003|13091999003|1141799003|4302099013|440099028|3412199025|102099032|1602099012|10035399007|40105399003;
+ BCL:0;ARA:14566002|15080799012|37011999003|4140399003|24021099003|25010399006|19110799012|8060799015|8062599012|31061999003|16041099003|13091999003|4302099013|440099028|3412199025|102099032|1602099012|41105399003|10035399007|53005399003|40105399003;
 x-microsoft-antispam-message-info:
- =?us-ascii?Q?z8ELN9vRAWg2KqXDiqiyy0Pvq65MRoGMxYGVCzj0sh2o0wIs6CNT0hgl5ax+?=
- =?us-ascii?Q?0EW+MV+dueWddmpchmZadUGD35A9MKxlSnFiNtc9Ig7bF9AcszNBgrbDkBBB?=
- =?us-ascii?Q?fQfVHYIXLHUEdkVZhb83vx5K4tzHtdmiCpqjMuRmESt2lNiwbJIePvrEJcj4?=
- =?us-ascii?Q?vX1lHOUGTCTSiuoDBum0CidhPyyxTZPG6XYbweujTjv/FNpg4EuPppkfHn1S?=
- =?us-ascii?Q?Wymb21m/9jqtNrX8dYk1s/WFdUEN3VfA/BJfclh/FV2w5MGbFZ7tOlwRQwFa?=
- =?us-ascii?Q?TsGVoH3hI5LaaoY2o/0Y9UdtesOlqeteVG4MvjqHzXmiBUMCrQcMYKZrYMCg?=
- =?us-ascii?Q?Bcyf4yTwryKXF7+U0/LkVGvlAfhzLXd8sMDBOnAMOIjAoPDNeS89tGwZBrUl?=
- =?us-ascii?Q?Ux1cHZD0cbBkIVoLGaAzp0tFpGbEq/eIoADATroc1QAkp+oZUAWGWQJVHAic?=
- =?us-ascii?Q?OXzbAysuTVdeE54xXc/DyCBC6YZsiH6vMsTSnmUiQOsxnTWBAQYluWkQe+CJ?=
- =?us-ascii?Q?dp0kxPSFV95hB1otyBdoP8tPiMwomETl3COMY0YnvjPZ+ffzAxe9boMt8bl/?=
- =?us-ascii?Q?kFrmIAcrs5nRQRyQ9vmwZVv7kB67cV8YYTl+FmH+qefB8BM0zOy6joJZWaAs?=
- =?us-ascii?Q?jfao9KTailpR1iDf7qZ2tx/BOy7j6NSoRhIgAADVt0TAKH0q/PVbgMV7Emyc?=
- =?us-ascii?Q?gET7hSvPLbwKYSgyivpFM0Ma67Wl4508GJ/G/OnsVNWif3PoNhUUnUdwzjYm?=
- =?us-ascii?Q?17PBszBs5wKHN1LSKN+NLFa0lrZFfcfIsXcd4vI12di6u8lfG4WXvREK2J1w?=
- =?us-ascii?Q?PtyJfsMdz0dfiLjJV+TeyXdPVkeWFkatZgcBMGtAcCt0Scbz/bBx4t/TmcUJ?=
- =?us-ascii?Q?Gf+TSnTS7Nh6Zr8n9KahM1ys+kxTvJgn6/o0brRO3xDiOLj6O8Fz8uNCZatS?=
- =?us-ascii?Q?78uqRtvlBwWtwaZLAs9C6mKkwgNGBn6/Ne7xGUmN59rC05FQ4vS9hIqy3DK9?=
- =?us-ascii?Q?vIPn7Gj0CXagAebaHfH1uyEVChuvKdis33b5IMr9FOjKpEJlwRaYGQV5TVo7?=
- =?us-ascii?Q?BJ/8EbEkuAcxrQMhlCTDc8Wy178OEW01FrCyALxzpf9TjiceyE0bIkP0aOIm?=
- =?us-ascii?Q?GRYH0GRAlmEh?=
+ =?iso-8859-2?Q?lWELEBfKthwb5+SCRtZQFho8o8pud60JNcxML9SrFSYg3uio4Up5pW00Pf?=
+ =?iso-8859-2?Q?1LEA4y0cOwYIu5erWqLGty5AcaY9u6PVeRzWIRyre9BOJJde+9st2Tbe+w?=
+ =?iso-8859-2?Q?CUkqS0KxJLN3o2TOCNlVXs0BovXELOYLDkCJConMZNFBlIiTECuX58FH4S?=
+ =?iso-8859-2?Q?27Q+6cpUB6cikx4JbDkNw9xDys52E93YVEgOaDCiY/bcY2cqQqbi3ae87f?=
+ =?iso-8859-2?Q?6w9J3PGO8uq8cXzgNE52HYkTyUPGRwUfCkNzPORNyjKIUyhsp2+oMjPK04?=
+ =?iso-8859-2?Q?gNuivD1TUW/B1IoiMItA4Ok8+ny6tfz777XWM0Gdnfq6ezFk5fqAa7ybHf?=
+ =?iso-8859-2?Q?iO+DS2so3Ne62GwIVT/dLisL4TUHKhe3tlBbJH/u9luyjTX9hOyCncagJc?=
+ =?iso-8859-2?Q?6YDvFAJWXa8m47ktQZqDjgv0XGDbL+bfBJbvS+RWX14CH0TOU+EsC2heUr?=
+ =?iso-8859-2?Q?MfxUWWvw9urYuzt4iOevEGnOtpnXmImIqrRB2bqmaJWL55cBkX3CkIR2y4?=
+ =?iso-8859-2?Q?NZvp8hDVkbAmb4KXYO8WqB9sRs+mDLHue99Egf6SBq5GROjfJ4ED7JVGbK?=
+ =?iso-8859-2?Q?uRBKW+rYlIRBH15DYUKaKX7Dqtgwda9+O/CQtIXwnraReiIEmpcny4V/g5?=
+ =?iso-8859-2?Q?0r8jNbE2ndK/MsAQGMqWnKWUxMtLJzcUkWKx/m4la9Nke4URGWN4DjMKRs?=
+ =?iso-8859-2?Q?0GjKkPF1MHTVW7HnHKXVAz/1NBRfwO1Vi1CFiw3vkCJoNIOWrghka8s4G3?=
+ =?iso-8859-2?Q?ZwqswX3aH7GT+Pr9GJbnGqI9s16WGDON0t6ffaI0FYhLCqKjyzLBVPyCMT?=
+ =?iso-8859-2?Q?8e+WQ9mBIWQmRVy0bS8gpLjkldf6aRCVLDEN73i262wfYUBKF1bjpFDR5E?=
+ =?iso-8859-2?Q?UlasIxtr11aZ8NKeBp+INfBtGVXq16bkXozUB75id2p894k52eN+GjJKTF?=
+ =?iso-8859-2?Q?wHGu6UpzRD1QvU1R2r6joPrhb/VSKtt304K3w2jg59Xg1b5v42k8+ocVW6?=
+ =?iso-8859-2?Q?UFrPX3ZHFeyoH3plR7f/ifD3ZlfwB/s19UHSqZtg+mx1n0yGy/C7aZxgMj?=
+ =?iso-8859-2?Q?wQ9LGWTlGo76AGCDsT5E5VdQYtlNv9yYOaOQt6rr/8shIyKraUuFeV99Uk?=
+ =?iso-8859-2?Q?dVXpCucJUTY0DG6GXlBQqhrZW8W+8=3D?=
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?aAH6U1x/Hh2V1i9hsWPuJvStbt4Wcu8hRd7WxiP0Jgif4vGGSyApxTyTfbUX?=
- =?us-ascii?Q?vUzXDKxK8d9Z6OFhHPrEb2K+OQjDosd1iVMsz2NM9H7/l4ozZx/tBzzB96lw?=
- =?us-ascii?Q?GKztgYzFaA80lhTxFT/y+0Rp5c4wAGKCYy44KTt9sIx4A6DOZfyvGbctNpxI?=
- =?us-ascii?Q?zlJaYYAnl8unra0X4wTdffYbGCmrEuGFgz5NYcufEHTnCDMSyi6/uqbfRfu+?=
- =?us-ascii?Q?1UNUdWnqVOk6MGE1KZrObN5s7AEtc30LGO7kEvT7r2yfG/O6k/qXaCBxfgF/?=
- =?us-ascii?Q?JqWYJ1iDBX8gpG0wJSNabkzw57TMyMlo0xgIABej7doBnEvkQ9iegGypaS/4?=
- =?us-ascii?Q?WscH6umKk37BWnR/uj2QecoeEyyHkfcH/04vm3UyxqqaJNHh9mVHChJ9pQCL?=
- =?us-ascii?Q?qGreXvawOCWPEXNljvcnJKJdfOPDsG5XKtB4PvG/jKmY8i4mVfgD0+2FeewS?=
- =?us-ascii?Q?wPY+YBv0FgMUHJNbhGbhHw/fa6SDmBvaTo6QKs6gWFDEunWUX61Av2MdoChG?=
- =?us-ascii?Q?rCyFy6N2x3mTq95+f3rUpA/IoSekusa5MHf5v8Y4gnKqWUh4AHJl9dF3Hu5X?=
- =?us-ascii?Q?0+esAGnWp687FCD6AxyJbrEzkczZWbmkteL5otr0gmSS5aNz84YTpwqleRCg?=
- =?us-ascii?Q?hDsL8dMtQLcWSC6MTA1ylStF5L8qDqqmGblqD3TQwgtPUd04ZbznLzV0Qfgo?=
- =?us-ascii?Q?tLffFirKMthKaZv9MrphYQf5HiVv2yldTvJ7kueJArdNHaMDEZ3E/yC7NK/g?=
- =?us-ascii?Q?L0LhZJid3S49oUJ7/yQefZIm2P4YlfVd2Q6izF2D/01doZ8MXtJTkQqMlddS?=
- =?us-ascii?Q?YiQpisz6qqvcd4+zbfl9T6MV/5FQBYvvcABNik8VV7cv4wV5VznlnvlSssqT?=
- =?us-ascii?Q?6YeUlVhcyBlQJqrNEqr0Mj6v0Gy7iqHXyUpzqysS1AtfMQKVOUcxshTP7XAJ?=
- =?us-ascii?Q?bQaOOBRBYL2yLbeO8G0NGhFGOEOYtzZBVghRerJGcroIt9J49Uv6yuqy+aB0?=
- =?us-ascii?Q?dkcVOdxLOtS0q1MtTzYfYylExZP/qzlYCb0BuPvTvCc2dslbU108b8hynaUj?=
- =?us-ascii?Q?hlJe+EdRNT9tuCCvaHgQEvc9SrXBr+qF7FPENRDMqcVAVSeXQtxhVpElT0h+?=
- =?us-ascii?Q?n9cYifZtC4z3tWHo4SXIbX5lDpHqgevTz0xdjvyfm5XntrxUDtJvuHfMIAC2?=
- =?us-ascii?Q?VCM0/RtL15kcYHi3EivYdACqp0unU6qOTfGJ0hWrNZYa6buliZeJ0OrKrx/c?=
- =?us-ascii?Q?pA/b2P3c9koQIDMtXuwKNCr+4FL8+EywGw+yoMz7Wn0rrBeHX+Et+Ugxdqp1?=
- =?us-ascii?Q?EU0zMSb9OYzz4MgvqaFqF2myA8YR29tLueQHOkXFmZrjvs1q4eSQs+gIR30u?=
- =?us-ascii?Q?Ka/yMbY=3D?=
-Content-Type: text/plain; charset="us-ascii"
+ =?iso-8859-2?Q?BjUCCB+Wt3wNDCkyfivLfgoSUSmqNEanRSO7xWu/LoHy8TW2usfHP0mjpD?=
+ =?iso-8859-2?Q?zHOFCFIc1yFjqyIUUpxcDZB6QaxVoGO13kYCgZHAbXbTLqV4+QY2FWdl8f?=
+ =?iso-8859-2?Q?Ok4+JXtcFV4UtWvKTIgYipblZZPdnYWjbQej6kdw7FT8ymmm264d6OhFUn?=
+ =?iso-8859-2?Q?jK9UpVcUDCFbnXylSmmyU88z1IZhsYRdJcPBHSHHjbxurFq5OTIN1J6gbb?=
+ =?iso-8859-2?Q?L2xgkbhXY4cTIRRvZ1RzQ4M4W7/22LXbggEv9fD6b9SKVyDpDVtLGmh7vt?=
+ =?iso-8859-2?Q?kb8PTDC/De99uJ83lmb5U3zcYPdXtxNFJ5VjY4r6SKk1LlfiipWZU+ROuq?=
+ =?iso-8859-2?Q?Mia5cd+pdi4d9JpsUFHbambNlqarzPj8zGbWOquU68Tcjz6Vzlc5V3ljqz?=
+ =?iso-8859-2?Q?i1rl8BgX7XFkjFJ6VC8sYRA5UlzU1R5hRab5js6ZhcIw102hNeEpX4yrlb?=
+ =?iso-8859-2?Q?HDPhIy1l0aelxi6VQs7JbPrXzftPrZ+5Oz65RG9V8Fv1Ji/+myTW4M5GiG?=
+ =?iso-8859-2?Q?iz3jE0L6Xi5/zfVALR0qvXWBZ12nfLbPQJsO8MVxM4Dlmp6qTTgekRtfEW?=
+ =?iso-8859-2?Q?f152NNiwa41BXrpQ+fg3IGtlIGVjVxXCTAKqFh8WvmmSr2pVcUsdnYNwwg?=
+ =?iso-8859-2?Q?mxwdRtIRHYhblIuEEh4+B5MFUzb3LYrzkwAevAHxqQGtOgb2aOl4IdPWbY?=
+ =?iso-8859-2?Q?+QosOPF9k0PKZzHnN5gF7ft3zf82rbFnaPyH3tpaViSGGFc13DbK3pAiQZ?=
+ =?iso-8859-2?Q?tR2P5djZim+c4MBtjGimtmnm8M1ujb3BO1D8Ab64HAPn8t5GNZEuKkPI5z?=
+ =?iso-8859-2?Q?h4XDS5TJZIFXlcnFHIivpLXTQviyU2lp2IB70RA6TY6nm3t8/DFK/FI07p?=
+ =?iso-8859-2?Q?U7pye0Ov70iP8f+fgc6QKlK+TX71/v6ymaXaLu0Qp/UV5dILsqnTMz5CER?=
+ =?iso-8859-2?Q?rOkO56zhbRAb+cTSdMQo5OdbvNAjxRN0GiRjMYWYjeE+0Y/xGMoPIgWiVg?=
+ =?iso-8859-2?Q?tuNrGqeb+yTiDS5pn63Xw7vER9OlpazBRg62rbtcgHeLaxTXRLKz+ZaoyK?=
+ =?iso-8859-2?Q?mvYg1PrS2uXtKEG59sHV5N0eGbM5M8EMT9Gf/6QyZjFvE7adeWX8hf0nxt?=
+ =?iso-8859-2?Q?8LrBfAe5NfGmaQ6z7ZvoO2Kl7PWqBAxLcL6I0NX8ITSovvgH8W8PkE9adB?=
+ =?iso-8859-2?Q?EY2uq5FUJxxIGEAOwrjyUIc1AClnMjiXxjWSkEoJHkJNToJr/Q5bh8uLDB?=
+ =?iso-8859-2?Q?iu6d1O3HzzlkvCBzyW7irZf/pgMcJ7XH8FoBzU3y9RBjmeXpoZOG2gndvJ?=
+ =?iso-8859-2?Q?3CppYGXxX9YQJIRBjjKtjGdXNd+Bi0gy6kT1Doxn71dnvuT35zLk+oTW7u?=
+ =?iso-8859-2?Q?e1PXaUxXJXLf+co156TPRw1mWyr/koQ3PNgSsGuPqNS6IuceaaFNQ=3D?=
+Content-Type: text/plain; charset="iso-8859-2"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -162,102 +177,41 @@ X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0c4127bb-2f5e-47bc-37b1-08df5a672b5b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 04:52:06.4816
+X-MS-Exchange-CrossTenant-Network-Message-Id: 13c000bf-f686-4454-cb40-08df5a676a84
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 04:53:52.4580
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSAPR02MB414637
 
-From: Lee Jones <lee@kernel.org> Sent: Sunday, December 13, 2026 9:08 AM
+From: Jiri Kosina <jikos@kernel.org> Sent: Monday, December 14, 2026 12:10 =
+PM
 >=20
-> mousevsc_on_receive() dereferences pipe_msg and hid_msg_hdr without
-> verifying hv_pkt_datalen(packet), passes the untrusted pipe_msg->size
-> to mousevsc_on_receive_device_info() without checking that the VMBus
-> packet actually contains pipe_msg->size bytes, and copies up to
-> sizeof(input_dev->input_buf) (16 KiB) from input_report->buffer in
-> SYNTH_HID_INPUT_REPORT without checking input_report->header.size
-> against the received packet buffer.
+> On Thu, 10 Dec 2026, Lee Jones wrote:
 >=20
-> Validate that hv_pkt_datalen(packet) covers the pipe and SynthHID
-> headers, that pipe_msg->size fits within the received VMBus packet, and
-> that input_report->header.size fits within pipe_msg->size, logging a
-> rate-limited error if any bounds check fails.
+> > These issues were reported by Sashiko.
+> >
+> > Resending v2 after two weeks on the list, rebased cleanly onto
+> > linux-next with all previously collected Reviewed-by and Tested-by tags
+> > preserved.
 >=20
-> Fixes: b95f5bcb811e ("HID: Move the hid-hyperv driver out of staging")
-> Fixes: 934b7778aa7b ("HID: hyperv: validate initial device info bounds")
-> Closes: https://sashiko.dev/#/bug/linux-03d64dd2-820e-44e2-ba9e-b4a70f1e5=
-5ec
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+> Now in hid.git#for-7.4/upstream-fixes, thanks.
 
-Thanks for adding the error logging.
+At least for Patch 6 of the series, which is for the Hyper-V HID,=20
+hid.git#for-7.4/upstream-fixes has v2 of Lee's patch series, not
+the v3 that he posted yesterday (Sunday) morning U.S. Pacific
+time.  See [1]. The v3 version of Patch 6 has some additional
+changes that I requested, and Lee's version notes indicate
+changes in Patch 1 of the series as well.
 
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Michael
 
-> ---
+[1] https://lore.kernel.org/lkml/20261213170910.3500930-1-lee@kernel.org/
+
 >=20
-> v2 =3D> v3:
->  - Add pr_err_ratelimited() logging on all three bounds-check failure
->    paths per Michael Kelley
->  - Drop Hamza Mahfooz's v1 Reviewed-by following the code change
->=20
->  drivers/hid/hid-hyperv.c | 21 +++++++++++++++++++++
->  1 file changed, 21 insertions(+)
->=20
-> diff --git a/drivers/hid/hid-hyperv.c b/drivers/hid/hid-hyperv.c
-> index cfc061dbdd24..2867c600de2f 100644
-> --- a/drivers/hid/hid-hyperv.c
-> +++ b/drivers/hid/hid-hyperv.c
-> @@ -272,14 +272,27 @@ static void mousevsc_on_receive(struct hv_device *d=
-evice,
->  	struct synthhid_msg_hdr *hid_msg_hdr;
->  	struct mousevsc_dev *input_dev =3D hv_get_drvdata(device);
->  	struct synthhid_input_report *input_report;
-> +	u32 pkt_len =3D hv_pkt_datalen(packet);
->  	size_t len;
->=20
-> +	if (pkt_len < sizeof(struct pipe_prt_msg) + sizeof(struct synthhid_msg_=
-hdr)) {
-> +		pr_err_ratelimited("HID packet too small: %u\n", pkt_len);
-> +		return;
-> +	}
-> +
->  	pipe_msg =3D (struct pipe_prt_msg *)((unsigned long)packet +
->  						(packet->offset8 << 3));
->=20
->  	if (pipe_msg->type !=3D PIPE_MESSAGE_DATA)
->  		return;
->=20
-> +	if (pipe_msg->size < sizeof(struct synthhid_msg_hdr) ||
-> +	    pipe_msg->size > pkt_len - sizeof(struct pipe_prt_msg)) {
-> +		pr_err_ratelimited("Invalid HID pipe message size: %u (pkt_len %u)\n",
-> +				   pipe_msg->size, pkt_len);
-> +		return;
-> +	}
-> +
->  	hid_msg_hdr =3D (struct synthhid_msg_hdr *)pipe_msg->data;
->=20
->  	switch (hid_msg_hdr->type) {
-> @@ -317,6 +330,14 @@ static void mousevsc_on_receive(struct hv_device *de=
-vice,
->  		if (!input_dev->init_complete)
->  			break;
->=20
-> +		if (input_report->header.size >
-> +		    pipe_msg->size - sizeof(*input_report)) {
-> +			pr_err_ratelimited("Invalid HID input report size: %u (pipe size
-> %u)\n",
-> +					   input_report->header.size,
-> +					   pipe_msg->size);
-> +			break;
-> +		}
-> +
->  		len =3D min(input_report->header.size,
->  			  (u32)sizeof(input_dev->input_buf));
->  		memcpy(input_dev->input_buf, input_report->buffer, len);
 > --
-> 2.56.1.987.g2ec0ab4260-goog
+> Jiri Kosina
+> SUSE Labs
 >=20
 

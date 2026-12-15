@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797311431;
-	b=gHvULMbaBRuykAlaqGTooLb19/Cmtywe5QGVi6JrOXZtsvOWsQxtzYSZxwEUDapq6j+U
-	 Qk3klvjg5npX0SWNcJOWK/VgRAtmuQJBr+4JnY28C3fWvt6WMpJByr8cRUyHW/m0ao8YZ
-	 sorWg+rL0Kyge+9ddR93dKTupz94KEO/rH1UCvMEfLRey1+H5cd3bCP985AjGH0+kF4Hj
-	 KZG3m1egPUWlFu44zLq06DJhLiemzAX7O60NZ9Vdvhh0MRmsNKZeBl/u6uKoJsGZ+ZAf/
-	 tSQ3ihsuYcoB6I6gKiCKpw4EAhw+duxD0O0wvBUIPMVki8cACerULDUoQpFiH1/v5fg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311431;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bqUBZWP6zc5rUOrPKM0SWnKQg5JeJ3HxWSjuq9ESmKA=;
-	b=oIRDZpD3vxDSnvnUDkt7tnJs8NqbS+NgA34G3E8yWQazgykvwTEAUkXCPJ1ylIc0qhSd
-	 r4cyGm+rYfW3Xeowdmq+NRAosHN2S8wQp7owbKDS3ZjZRsNqkLGHh3onmb0cwpJ3Xoybl
-	 teqh8ptiiwyd6gYWbJpLZqmFuh5DxgXGP76Sg6ThNBwKdiiP+eT6m8SCAEY8i3NfVIKFA
-	 MWrapI1day0OAbU9BjewVOCn4k/tarFEeKn0tuT4Am2cGSJXWerkYOsGwY878xJ8q5oxJ
-	 OVKTlDe3j08gXP98edk2i9ywb7AWf5VjUGOdzrftL+zwp6ooQY6+gi3J62joGhIVm1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvRnlVOR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797316530;
+	b=q1rfR+DJehKvIgwIFOJj1ezQzq1YyzwoDi4puEZ2tyAHH7eMGwasce0LXg44O7c4skJu
+	 7FMDYm1sglpo1Xkzkqj+nxjnO+o+2P/gC9S6b40cNlsdjHGVcIaHmXCl5XoupUySeMCKl
+	 4CU46IZ+uRddV9/6YcxDPEebrFLF5856DMp/hpPmBnJRPW14li0LCY+c47tAWrphjTlqO
+	 j4Oc5Uj4XeMzLP3oDn8lOvxJ5hERusJp1CkHvX7uwB25s/v7XvkxAEN/cNFM1AzlyH04M
+	 VwD5WIeoWvxsVzRKqhKbHrgW9T29+xUZjixS/jSLZCp3TmYEqYsYDfLnD4+uT7tDNXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316530;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=MKTL+nY/ZYAW9nCVwPkWD1ehGjgA0NHPR7kHTntECWY=;
+	b=URaLudyeTtqW1EpWRlca69AkAwTIiiWBJOl9/mzgce5cD8HnO89gYo+dzHYatm3aRsti
+	 YPV5b1bwcJT8tqt0+qnImkLh9xGG5w/Mge2UCUaphrzcnLxQTKu3kJFBNrOWF6cv5OyeR
+	 eik/PBiTv7G4MX98vBdejtWylIr7zsdgYXjLig6oXuTbswbeI1DnYXCrUHRdoIiuJeKCz
+	 1Npoprw1kKcYUL/zgbNg8pxIEAiQ3Upl6wK2pjsWqx4xNp9aI7u0z3OgPZSejmST/IuOk
+	 +TfIk1d7S5KsFeMyi33uUe31TdG2Fb4EiaKV9B7ElqZL+0aNIgQ+y8AkWM+duoM3CGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXj1J3ZI;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D3A606A31F;
-	Tue, 15 Dec 2026 05:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2ADB606A31D;
+	Tue, 15 Dec 2026 06:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvRnlVOR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797311430;
-	b=wo+1KbLva6A8OzYcZrXUWDPhqZEL8eSQ/jBwV/W6AVZlPpbDjsU3mEZEzStX8abUtlEU
-	 w66YVyiz0DP8H5uocx/zPAIUFD0zcsn0qcjomElLVVt/IjxfJXzie5szvZWbzOcqFcFqM
-	 y8g4PhHCFeZ86/tKKgHyGTx26zQK48ZFDhrA5CzVelWBgRojbJJV08LqevmnmtyirtvN/
-	 hT1X0SGGwWBxFFQNoKn+TtcqfkHwNCeCdbjNsCWQdFlL0KA2lNuQvH5sWA5ux9nOh3802
-	 VaMtoEWRSaNkGOFqoLYelEnKFTP1XolqOoiMHJo4SUGc6yVXdwhAIl6/yRQgMAAunKQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797311430;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bqUBZWP6zc5rUOrPKM0SWnKQg5JeJ3HxWSjuq9ESmKA=;
-	b=gpf57FwnX5W7soioDqf8Z7vTRr9BXR7AMV4L+qvB/ucWQ25qY/+OmweuetujmxzGAo3e
-	 sV1tkP+bia21UOYab2azycZgPWoC+fRAdlkD6/z5wX4fTWDo6cRVycgL9zTC1szAK2qSm
-	 5gWHbng5BEUMN9zy7CmGLjk6svfh+fdqUJbcHACeSd+HqpOlAg7YSvlRHPWOiJ3FB1ZAc
-	 rZBOLZxJXYToxaTEBCbNRs59CzFnewoD7PCFR08oGdhprArxyVANdfACm/Kj2pym66fyn
-	 HFgUOprUPPHaQPAZSnxXdmdVRXlfCvsQgdMeo7Ksz0p1ZDMUAbHNlTIRq4MUw43ylUA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5BFBE1F01564;
-	Tue, 15 Dec 2026 05:10:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXj1J3ZI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21C631F01564;
+	Tue, 15 Dec 2026 06:35:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797311430;
-	bh=bqUBZWP6zc5rUOrPKM0SWnKQg5JeJ3HxWSjuq9ESmKA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CvRnlVOR/AghzIEIJ6vkRC6q/u3vKHW9/m8KLzgSgEaNkYr30WQQhZWnjJHq2NK1N
-	 jRhpC/ulhoPBNFzMTtDCWPGAwqmxT8MKTDQupIDsfamaXnH4aqnbcWahA4tXC7NRWE
-	 CFyYx4pwM2G0i42IbzV5koi90dj2TgYBaquWvTx8RryupS7Hg2dTkeQ5k4TX8yVoq+
-	 V/+mZgqjPsxHopnZZ98ceTVLq4enGKznRWCRPGOOZtmPq43IaFUORB+uIvRTBFVBKv
-	 LCKlnnd03q2aY2//Gn2HiRtEpDOlplxi56/p9FJ8XYl7Kp54k+DYtW5qvSUvOgAWhb
-	 PIxuXl+26Nchw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5CD553F8E;
-	Tue, 15 Dec 2026 05:10:29 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 13:10:30 +0800
-Subject: [PATCH] Input: silead - read the whole touch report
+	s=k20260515; t=1797316530;
+	bh=MKTL+nY/ZYAW9nCVwPkWD1ehGjgA0NHPR7kHTntECWY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iXj1J3ZIh318pabmF0GxXL1FFBgrY0Ui7kT+TnHKviqyQB0ZN+pFa1Zg7HVBG7sXm
+	 h3DATqBbFWD+UGJw6uQN6kG4R74eSJ42ZOcoEeIkao02C6FWAxxSREPzaguR6RUgXt
+	 O7Zfld2RabFr3UvQ8RSn4mU9yHMCqqhgQYjXSCxk0F+gyOhNz4jwF6eK2SW+kkmyDj
+	 r2IeB87DMKe8H+l6kXQ0K1MxQcn/73AFspRcWYiyoaz8DZFxiMRrUjS5jPrGO/JadU
+	 4l3M1feLUnfCvnYpBL7vMinYl/GnSIZ4QRVFLtGVqXQGr5fvQu0g+pA7E2vv+bgdHe
+	 JOQnPidHHf+Cw==
+Message-ID: <sashiko-outbox-270062@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/6] tty: turn the line discipline read op into a
+ read_iter
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jens Axboe" <axboe@kernel.dk>
+Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261214-nowait-tty-v3-2-cdb54db6d94f@kernel.dk>
+References: <20261214-nowait-tty-v3-0-cdb54db6d94f@kernel.dk>
+ <20261214-nowait-tty-v3-2-cdb54db6d94f@kernel.dk>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -82,99 +61,153 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-silead-touch-report-v1-1-dda48792bd47@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMXLIGsC/22MQQrCMBBFr1Jm7YCp1VCvIi6SdDQjkpSZVITSu
- 5vo1uX7vP9WUBImhXO3gtCLlXOqYHYdhOjSnZCnytDv+5PpzQGVn+QmLHkJEYXmLAWHoxmcHY2
- 3o4X6nIVu/P5WL9cf6+IfFEpLNcM7JfTiUoht+hdtCmzbB7YDtruiAAAA
-X-Change-ID: 20261213-silead-touch-report-4514a791b797
-To: Hans de Goede <hansg@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-input@vger.kernel.org, 
- Maoyi Xie <maoyixie.tju@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797311429; l=2364;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=TNTw1lKzogC9ycINYXpGgIqw5ZJHMr+pLHPTuxuBJXo=;
- b=nYBezKoUv2pE0M10nBhizGsHeqGXMHm78Y94ap3I9fyR6N+Azdtt9vbhBUZrMovloEFXd3M3T
- Lj9mksnLYJcCqSZtxYAbWoPrdi7uunCspN6Eccx3YV0XCjymtWMsZ6i
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 06:35:29 +0000
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] tty: n_tty_read() can miss PTY packet-mode status wakeups
+- [Medium] tty: n_tty_read() cycles termios_rwsem every 64 bytes on
+  multi-chunk reads
+--
 
-A touch with eight or more fingers makes the driver report touches 8
-to 10 from stack bytes that the I2C read never filled. With
-CONFIG_INIT_STACK_ALL_ZERO they appear at one corner of the screen
-instead of the real fingers.
+commit 731888d0bbd770dfa53d9262f505645d04e9f9c8
+Author: Jens Axboe <axboe@kernel.dk>
 
-i2c_smbus_read_i2c_block_data() reads at most I2C_SMBUS_BLOCK_MAX (32)
-bytes of the 44-byte report, and the driver ignores the returned
-count. Touch 8 starts at byte 32.
+tty: turn the line discipline read op into a read_iter
 
-Read the whole report with i2c_transfer(). The bus transfer is the
-same but 12 bytes longer. The vendor gslx680 driver also reads all 44
-bytes at once. The probe already requires I2C_FUNC_I2C.
+This commit converts the tty_ldisc_ops read() callback to take a struct
+iov_iter directly instead of a 64-byte kernel bounce buffer with a cookie
+and offset, moving the bounce-buffer loop into n_tty_read().
 
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under MemorySanitizer. Not tested on
-hardware.
+> diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
+> index 0279ad5f0db9a..e4b43a555fba5 100644
+> --- a/drivers/tty/n_tty.c
+> +++ b/drivers/tty/n_tty.c
 
-Fixes: 3197704cae5e ("Input: add driver for Silead touchscreens")
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-I used an LLM to help write the harness and this patch.
----
- drivers/input/touchscreen/silead.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+[ ... ]
 
-diff --git a/drivers/input/touchscreen/silead.c b/drivers/input/touchscreen/silead.c
-index bf3e42be49e7..ea9da3fc3ed3 100644
---- a/drivers/input/touchscreen/silead.c
-+++ b/drivers/input/touchscreen/silead.c
-@@ -245,12 +245,27 @@ static void silead_ts_read_data(struct i2c_client *client)
- 	struct input_dev *input = data->input;
- 	struct device *dev = &client->dev;
- 	u8 *bufp, buf[SILEAD_TS_DATA_LEN];
-+	u8 reg = SILEAD_REG_DATA;
-+	struct i2c_msg msgs[] = {
-+		{
-+			.addr = client->addr,
-+			.len = 1,
-+			.buf = &reg,
-+		},
-+		{
-+			.addr = client->addr,
-+			.flags = I2C_M_RD,
-+			.len = SILEAD_TS_DATA_LEN,
-+			.buf = buf,
-+		},
-+	};
- 	int touch_nr, softbutton, error, i;
- 	bool softbutton_pressed = false;
- 
--	error = i2c_smbus_read_i2c_block_data(client, SILEAD_REG_DATA,
--					      SILEAD_TS_DATA_LEN, buf);
--	if (error < 0) {
-+	/* An SMBus block read stops at 32 of the 44 bytes */
-+	error = i2c_transfer(client->adapter, msgs, ARRAY_SIZE(msgs));
-+	if (error != ARRAY_SIZE(msgs)) {
-+		error = error < 0 ? error : -EIO;
- 		dev_err(dev, "Data read error %d\n", error);
- 		return;
- 	}
+> @@ -2229,14 +2197,34 @@ static ssize_t n_tty_read(struct tty_struct *tty,=
+ struct kiocb *iocb, u8 *kbuf,
+>  	}
+> =20
+>  	packet =3D tty->ctrl.packet;
+> -	old_tail =3D ldata->read_tail;
+> +	for (;;) {
+> +		if (!nr) {
+> +			size_t n =3D kb - kbuf, c;
+> +
+> +			if (copied + n =3D=3D count)
+> +				break;
+> +
+> +			/*
+> +			 * The kernel buffer is full but the read isn't, hand
+> +			 * it over first. atomic_read_lock stays held, so the
+> +			 * read still returns contiguous data.
+> +			 */
+> +			up_read(&tty->termios_rwsem);
+> +			c =3D copy_to_iter(kbuf, n, to);
+> +			down_read(&tty->termios_rwsem);
+> +			copied +=3D c;
+> +			kb =3D kbuf;
+> +			if (c !=3D n) {
+> +				retval =3D -EFAULT;
+> +				break;
+> +			}
+> +			nr =3D min(count - copied, sizeof(kbuf));
+> +		}
 
----
-base-commit: 4d9765c05ced135d791044b37822c17e99acfc69
-change-id: 20261213-silead-touch-report-4514a791b797
+[Severity: Medium]
+Does cycling tty->termios_rwsem on every 64-byte kbuf chunk regress
+streaming read performance?
 
-Best regards,
--- 
-Maoyi Xie <maoyixie.tju@gmail.com>
+Previously n_tty_read() held termios_rwsem across all continuation chunks,
+taking one down_read()/up_read() pair per read.  With the 64-byte stack
+buffer, a 4096-byte read now executes 64 down_read()/up_read() pairs.
 
+During streaming pty/tty reads, flush_to_ldisc() ->
+n_tty_receive_buf_common() on another CPU also acquires termios_rwsem for
+read (and TIOCINQ in n_tty_ioctl() takes it for write), so mutating the
+rwsem every 64 bytes bounces its cacheline across CPUs.  Using a larger
+bounce buffer for multi-chunk reads would keep copy_to_iter() outside
+termios_rwsem while amortizing the lock churn.
 
+> =20
+>  		/* First test for status change. */
+>  		if (packet && tty->link->ctrl.pktstatus) {
+>  			u8 cs;
+> -			if (kb !=3D kbuf)
+> +			if (copied || kb !=3D kbuf)
+>  				break;
+>  			scoped_guard(spinlock_irq, &tty->link->ctrl.lock) {
+>  				cs =3D tty->link->ctrl.pktstatus;
+> @@ -2248,70 +2236,98 @@ static ssize_t n_tty_read(struct tty_struct *tty,=
+ struct kiocb *iocb, u8 *kbuf,
+>  		}
+> =20
+>  		if (!input_available_p(tty, 0)) {
+> +			/*
+> +			 * The input was flushed while termios_rwsem was
+> +			 * dropped for the copy above. Don't wait for more if
+> +			 * what was handed over already satisfies the read.
+> +			 */
+> +			if (copied && copied >=3D minimum)
+> +				break;
+>  			up_read(&tty->termios_rwsem);
+>  			tty_buffer_flush_work(tty->port);
+>  			down_read(&tty->termios_rwsem);
+> +			/*
+> +			 * Only be on the wait queue for the wait, and not
+> +			 * while copying to userspace.
+> +			 */
+> +			add_wait_queue(&tty->read_wait, &wait);
+>  			if (!input_available_p(tty, 0)) {
+>  				int ret =3D n_tty_wait_for_input(tty, iocb, &wait,
+>  							       &timeout);
+> +				remove_wait_queue(&tty->read_wait, &wait);
+>  				if (ret <=3D 0) {
+>  					retval =3D ret;
+>  					break;
+>  				}
+>  				continue;
+>  			}
+> +			remove_wait_queue(&tty->read_wait, &wait);
+>  		}
+
+[Severity: High]
+Can n_tty_read() miss a pty packet-mode status wakeup now that
+add_wait_queue() happens after the pktstatus check?
+
+Previously the reader was added to tty->read_wait before entering the
+loop.  Now pktstatus is checked while not on read_wait, and the reader
+drops termios_rwsem and calls tty_buffer_flush_work() before queuing
+wait:
+
+CPU0 (pty master)                 CPU1 (pty slave)
+n_tty_read()
+  if (packet && ...->pktstatus)
+  if (!input_available_p(tty, 0))
+    up_read(&tty->termios_rwsem)
+    tty_buffer_flush_work(...)
+                                  pty_flush_buffer()
+                                    tty->ctrl.pktstatus |=3D TIOCPKT_FLUSHW=
+RITE
+                                    wake_up_interruptible(&to->read_wait)
+    down_read(&tty->termios_rwsem)
+    add_wait_queue(&tty->read_wait, &wait)
+    if (!input_available_p(tty, 0))
+      n_tty_wait_for_input(...)
+        wait_woken(...)  <-- sleeps forever
+
+Slave-side packet status updates (such as pty_flush_buffer() or
+n_tty_packet_mode_flush()) only set pktstatus and wake master->read_wait
+without adding data to read_buf.  Because only input_available_p() is
+rechecked after add_wait_queue(), a blocking master reader can hang
+indefinitely with a status byte pending, or a non-blocking reader can
+return -EAGAIN.
+
+Rechecking packet && tty->link->ctrl.pktstatus after add_wait_queue() and
+continuing the loop if set closes this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-nowait-tty=
+-v3-0-cdb54db6d94f@kernel.dk?part=3D2

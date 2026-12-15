@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797358227;
-	b=Aihy6TNWcND28vYHU0+LXjApAWei4yUqIPwIDXJ5g4uhRHh74L1wkOpR33sflo2dg3jI
-	 4MJ5T3l+ygDyzr67u90PYG5XhUpOh342AiGNvNfFG0mR1EYDJd8NsPdLjnPvHp1uRtnqm
-	 xC4doYBGjVkSCuRmqKurDv98lh2rb4Jjl1g+L9a4qFafRFr+vOVbdGIdgZ7qQ3DjpiaZ5
-	 DpFdO4AlOzaLO679PhpUQOQom82ygc8PInNXCStqPpozIC1+F+Y3yDQZwsOezcYiR8QhF
-	 bjvc40Dlbx3OuQbomb9NER4v6Rb3LiygUvztS3cdeQQh3dlm+7Lni7AeDSu2QXTB1Ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358227;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=PmC+2cyqH7w3S7N2N5GAcKHS0Hhg6IsexQlI9zMmbGE=;
-	b=GFQA6ByldeNzzxeec4ke0ELUrBLrLOAJ/q+CQMZfAY+Aih8THx5hcfbfeulJ4c9TfsHL
-	 AJdK1yAkY9S3BaVWEbnQA8JY3Zct4bPtD9YwZdTz9kqto50JqLUUyHSHkgPsc0nGxPTtW
-	 cM7Y1GpqBgitDchSA4vwS1IzxIkU3tIqHktctN1Wa93YNz4NWG9KvhKmw/8IT5xMtJ6eP
-	 njM8iTVYFi3UsBFMm1xk3inpW7Ad2hCPQ3+XADdwDYCMGNaIAicw8fKtUKWXCT2qwApE3
-	 Qs2DMH21FabEZJcNZ3q06wlZF3QvSCsZKZMmUHwim+n6bdZ9vW/3OEwR2e+xqsAFZsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=cXNiGcsS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797358375;
+	b=0eh4ZEczsu4PB8HsGtpIQ9Us2+XPI4Lo6EfBtXFA6nQW21B23i8yVyh5XYKFS9FkiDc8
+	 cLNGXso530SzcV05/ggURmodTK9JVVRccmCqW8X9uuchTVyUwpZjnG/nJFPPGxQ+yF1UE
+	 e7jnkVtUZpSYZBpFtnNH6ChKC5cSeewuy25mr4GqBZ1MqmfiQ38/gM8Pz7lg+e1AQimVy
+	 0wDMRuphlR54JmO6gm+Ibq73j7nYW9SCj96NKNnLmhMJ+saUezoUq6Y1NPCiHUMDJD3cV
+	 Cw0TvtVjk9bk3S6SH/t2IjGX1tghWuwam/2NRmGBmpFS6M65PcLLmTp+3qIX+xZjNrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358375;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JqNbBheKaR0OAa/BkJQp+IvABIr63nBwA9ny4+wM4Ss=;
+	b=yMScBdtp6uRXN+/s/l8JAwuivouhIa/Rc2VSb4S9zibdgH0MbJ+gbxvc6ZEM7QpJ93Gx
+	 owCHsGfGZFl8boNwhOBnq6qaca/8OEyrjj/uFJGv4ahHg0zbxCD6UbwZqjnZ1q1Qfe2+x
+	 pZxY09q/D1v7/B9DO7K/yV0jVfKoNnWKKuqjbAw4FStCn/Ls7Fb1H53K1ExfBV4DWETvQ
+	 KEEYZwo/q6XmQUfzuUMee4EdomAs1jGapTRaSpi2O2yFb0f8sOgLhqJRIJHypfrwSwbl8
+	 a+9Zt7YWtz1WvGFJqtTpasZUypL0lZgpTtfg+j6yXhOifIlzh2lFK+mRbiIHqi0NBzw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+5oDbs7;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7D4606A31D;
-	Tue, 15 Dec 2026 18:10:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F2F606A31F
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 18:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F2F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=cXNiGcsS
-ARC-Seal: i=1; a=rsa-sha256; t=1797358201; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=CQa6oHR1GsywmFX09gWK6KIH7ta+og1Iqgj9g5Hkvi7MhW4hG2bzwt9Cb3iHlGCeQ3bizFGfp6PR/549i6pueU8ppV1seuaBgSkryX4cPX6scNuiWp+KmfkReBZ+G7T0WOGJOVpVCOnD2NuDkpR5MDNq/BYQmig+ncqWnhH8Lk8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797358201; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=PmC+2cyqH7w3S7N2N5GAcKHS0Hhg6IsexQlI9zMmbGE=; 
-	b=O8nnuYvK+IesuZoo+weUbQXS960C9nXLt/ZtdwOI/WTm9Pf9Xg558wdWs1OOJsfaJCjbVApFYa1rnnuoe9wjQt2wRppxZIjnavJKR1k04c6y60OVYsVJIOajOC5A12XthpjmCcInJ9BQlY0l02H3J6IlUhm5ngYkUVPnpvS9VHY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=cXNiGcsStaTb7dHvxpMcBUNyTXcg3QHianAH90UR3gJ/GGs6WHjukf0dzFyWwj5xHHOo8o5R3LEegPbvJW1RxQgQO6O4g79k89gx4w447E8PRyZKiJAUeBV3979nbhKNOXBUesBUwCGv2pCEccocUtrmLmPqS+hhOICEYXIJ3FbLUghq7ndrx8/zqowG5J64tZNqt1yZS9guftp6XIK9iqr0TojBtgEGOECBWlRUEw9oDb8bbyov4GcilYD9eTQCbgFFZpYCY9/cbI47ht2x/EoeOOdx9E3ph7vLvBH6cDiZC4gzDdNJ8mVTt7yj3ImT+MdTs/KcpJ70yxmIjMXPqA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=PmC+2cyqH7w3S7N2N5GAcKHS0Hhg6IsexQlI9zMmbGE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797358198868670.7463167829444;
-	Tue, 15 Dec 2026 10:09:58 -0800 (PST)
-Message-ID: <e2b475b209db1673d51da3b86b249443ff6a7684.camel@rong.moe>
-Subject: Re: On the hid-lamparray design
-From: Rong Zhang <i@rong.moe>
-To: Cristian Mazzotta <cmmazzo@icloud.com>
-Cc: aczubak@google.com, aer@tuxedocomputers.com, bentiss@kernel.org, 
-	ciro.pedrini@gmail.com, dmitry.torokhov@gmail.com, jikos@kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- rydberg@bitmath.org
-In-Reply-To: <20261215170123.35860-1-cmmazzo@icloud.com>
-References: <071db323b22febc8f47119dca345a8400e1d2ddd.camel@rong.moe>
-	 <20261215170123.35860-1-cmmazzo@icloud.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 16 Dec 2026 02:04:52 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+5oDbs7
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386ab9ab619so1701581eec.1
+        for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 10:12:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797358374; x=1797963174; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JqNbBheKaR0OAa/BkJQp+IvABIr63nBwA9ny4+wM4Ss=;
+        b=T+5oDbs7cjmkjhUOwzG/I0Cr0MVhl8EO5wvBGVi1RZMtUVt3UO8CQnazCWiaaYFdAu
+         lDcN9Py2HOLl6y+1ryu5QUD7fiUrLGYUevr6f497Ka8wgPvTeGXxpgwNYwsr6m3XlJrE
+         AoqNnJuJNgDAAeG/rcS8Mh4jwLyUHnhm1ZLe5S/SBBqUh7b1FOatoQVas2TnqLBNdz4Z
+         EnpgQV6Ky7XqvxLN0CZY5xiPNNm2HON0KyRxoMWfpvM09sii/S0L1raZW3BijFKOk2N8
+         eHBrKL05VBPQONd69+GwAy/L2Ku23f5IF3t33lr/HaDG0UfPRXYlgl3YgZ7QDs5zsTBN
+         K17g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797358374; x=1797963174;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JqNbBheKaR0OAa/BkJQp+IvABIr63nBwA9ny4+wM4Ss=;
+        b=gopovoWM7AcJv5M8/AllbkYbUh3u6TK7MSM/IB+8LQfnnY3pbHvhdyX75vx2j++CJS
+         0pvqvgdlpUnkikRnlqijh+e6Q4ZM9tbKA9/9R+iu+mJPzc0GGh/nQtkrI8iUYJvuP/p5
+         I4WjfRfVlG9uNwPo961XiYM/5IbXMTLqDG0Ehn4RZiw9hna+p6qX24HfEBM2klGhmqtN
+         MovNwZlHJGXFclrYP2N9XfY48F1ogyPkG7O/qBM9jILKj8lKWF7xn7Mu3KjhG/ohF2zE
+         PH8TnIEUJafSJ0ni2E4DHKntcbYSWI3uGHOcVDyZbGw6tWKvg9Xuo9SDRwGyHwtds81h
+         u9xg==
+X-Gm-Message-State: AB4q+uHsXNzzwCbo5TIeDnKLTAm9fpj3nxMc2DHZ3v+Jd86vpNjvE141
+	S/sMyI3UTvuTUqN0KuimgUiDundtBYK9WTXPb/UIA2Co+/MUFEbHAItp
+X-Gm-Gg: AZFdTZcCpXR6Gh2xefaZTse9KiQ4EcyBT2k4+pJkMapfdCRSCjCKXPGKi8r8QNNZ/SQ
+	GozKYntZ36Olp9yEROl8Ox1AgfA4YhJAiN1SeBxgpYhgWlRVlPMBMjNLTG8sXEiA/8JW2/WgbW7
+	tfWrczy5aeBN6TNxNYRsKRor9KyrTCns2tLSFImbhMp7q4vyxGINsYVKM/vbrZL9dVIIJg3rXeV
+	kdHKpOuogBbKu+YIGbou4OoadHSe/S2xkoYgnbR7f8YfgCMawA6kFaORXGRqugI05EslmYl0fOC
+	SyYDxbVngEvSbrBViXfcbtLnrn+mE7n4cQfjNWRGNYpyDP5QPkkFZHqXVJD4ZLE23MzgzZTju1Q
+	/ROExw7PSO8f+Ni3nCi4ragKb19GLdyAg75CMh47Dz0nceWl7gpbCOEPF7saAl4sdAhJwTV13uV
+	93L84c7A7YuO18K18WCzuOk60DsEKcTblDlnJUhkFdi6SO2+C2yURQKTplPl+vDeV2rdtL8bsom
+	yVnJQ4MoyL7GDR3BsimvM2jiltnrF+2ZjSQJjY6sEk6o0TD/J3zfOH0/sxWQxA1HLkDp7mO5xCD
+	lVC+amqLdoMkF95+tDL3s2UI3GDGX8AFd8JkAzViOfeOZT1TCI2Hu1fnZ8WEQ+6Z/MWi+Q3VexF
+	xkVkZbnEMVov3QC3mx1Q5XZfz0g6aMQ==
+X-Received: by 2002:a05:7023:e4a:20b0:1b6:1fd3:dece with SMTP id a92af1059eb24-1b857c0654dmr248907c88.7.1797358374010;
+        Tue, 15 Dec 2026 10:12:54 -0800 (PST)
+Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm5156393c88.3.2026.12.15.10.12.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:12:53 -0800 (PST)
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: jikos@kernel.org,
+	bentiss@kernel.org
+Cc: linux-input@vger.kernel.org,
+	kernel@lists.opengamingcollective.org,
+	linux-usb@vger.kernel.org,
+	pgriffais@valvesoftware.com,
+	derekjohn.clark@gmail.com
+Subject: [PATCH v4 0/9] MSI Claw suspend, resume and ROM commit fixes
+Date: Tue, 15 Dec 2026 10:12:42 -0800
+Message-ID: <20261215181251.742256-1-derekjohn.clark@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -70,132 +97,147 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Cristian,
+The Claw's configuration driver talks to the MCU over a single control
+interface with one command outstanding at a time. Suspend and resume break
+that assumption in three places:
+  - A resume that resets the device leaves the driver holding state the
+    MCU has thrown away.
+  - A reply can still be in flight when we suspend, and a store issued
+    against the suspending interface waits its full timeout before it
+    fails.
+  - An RGB write issued while suspended is dropped after the driver has
+    already stored the new value, so sysfs reports a setting the MCU never
+    received.
 
-Thanks for testing it.
+On top of that, three other issues exist:
+  - Four write paths end with SYNC_TO_ROM, which wears on the internal
+    flash for changes that only need to live in the MCU's working copy.
+  - The RGB family reads and writes its state with the wrong lock or no
+    lock at all.
+  - The RGB work item sits on the deprecated system_wq.
 
-On Tue, 2026-12-15 at 11:01 -0600, Cristian Mazzotta wrote:
-> Hi Rong,
->=20
-> On Mon, 14 Dec 2026 03:20:46 +0800, Rong Zhang wrote:
-> > It's not a big deal, as we can extend IS_INPUT_APPLICATION() ;-)
->=20
-> Thanks for publishing the branch. I tested it on my PT14-52T, and I
-> got the keyboard to work after two small fixes, but the ENE controller
-> still doesn't come up, even with IS_INPUT_APPLICATION() extended. The
-> fixes are here if you want to squash them in:
-> https://github.com/BoiledEggs18/linux/commits/lamparray-pt14-fixes
->=20
-> The keyboard was failing with "Invalid Lamp Count: 0". This is because
-> usbhid rounds GET_REPORT's wLength to the max packet size (23 -> 64),
-> and firmware stalls on anything that isn't the exact size.=C2=A0
->=20
+This series fixes the above problems in 9 patches:
 
-Ouch, that hurts! The device is quirky.
+Patch 1: Queue the RGB work item on system_dfl_wq
+Patch 2: Protect the RGB state with frame_lock
+Patch 3: Keep RGB state in driver memory
+Patch 4: Track queued RGB state with a dirty flag and generation
+Patch 5: Add a commit attribute for MCU settings
+Patch 6: Re-init on reset during resume
+Patch 7: Drain in-flight MCU traffic before suspend
+Patch 8: Defer RGB updates while the MCU is suspended
+Patch 9: Add sysfs entries for hid-msi
 
-Actually I am thinking about introducing a generic helper for
-GET_REPORT() in my hid-plugin series, see
-https://msgid.link/67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe
+This revision was built and run on an MSI Claw 8 AI+ and on an MSI Claw
+A8, on hid for-next and 7.3.5-valve1, using test-hid-msi.sh. Every commit
+here compiles and the series passes checkpatch --strict.
 
-> It happens
-> in hidraw too; HIDIOCGFEATURE works with a 23-byte buffer and gets
-> EPIPE with 64. So the first commit reads the attribute reports with
-> hid_hw_raw_request() instead, which replaces the hid_device_io_start()/
-> stop() pair. After that, all 81 lamps show up and work. The second
-> commit just moves the collected_lamps bitmap off the stack since it
-> was tripping -Wframe-larger-than at ~8 KiB.
+This series applies to hid for-next as it stands. Kenhou Iijima's guard
+against delayed 0x06 ACKs [1] touches the same command paths and is at v6;
+it needs a small context refresh to sit on this series, which I raised on
+his thread. Ana Veto raises a uevent when the MCU changes the mode by
+itself [2], and stacks behind both.
 
-In the last minute I decided to increase the limit to U16_MAX. Perhaps
-it's a horrible decision...
+This series kept returning to the same two problems across v1 through v3:
 
-I really don't want to unnecessarily introduce a temporary slab
-allocation. I'd prefer to reduce MAX_LAMP_COUNT and initialize
-collected_lamps with `=3D {}'.
+1. An RGB write that raced suspend, a reset, or a commit could be
+accepted and then never reach the MCU, so sysfs reported a setting the
+device never got.
+2. A ROM commit could fire while an RGB update was in flight and write
+half-updated state to flash.
 
->=20
-> For the ENE controller, I added HID_LAI_LAMP_ARRAY to
-> IS_INPUT_APPLICATION() and binded it again. It gets further, but the
-> device has no input or oupt reports, so hidinput_connect() ends up with
-> no inputs, unwinds through hidinput_disconnect(),=C2=A0
->=20
+Each earlier revision fixed one surface and left the other open. This
+revision fixes both, but accepts some best-effort limitations:
+  - A failed RGB write is retried a bounded number of times and then given
+    up on, so a stalled MCU cannot spin forever.
+  - Commit returns -EAGAIN while such a write is still pending.
+  - An RGB update in flight delays and inbound commit or suspend for about
+    200 ms to avoid committing while frames are being composed.
+  - Fully serializing RGB state is not possible due to the lock order
+    required by the LED core.
 
-That's indeed a legit reason not to use hid-input.
+LLM Disclosure: I used a local LLM agent for this series. It worked
+interactively from my instructions. I used it to discover and validate the
+bugs, to brainstorm options for resolving them, and to fold the review
+findings against the previous version into these commits.
 
-> and the LampArray gets
-> torn down right after it registers:
->=20
->     lamparray1: Lamp Array Attributes: count=3D1, kind=3D5
->     lamparray1: Lamp #0 Attributes: r=3D255, g=3D255, b=3D255, i=3D255, p=
-rogrammable=3D1
->     lamparray1: Array Control: autonomous=3D1
->     lamparray1: MCLED classdev #0 registered
->     leds lamparray1-scene:rgb:lamp0: Setting an LED's brightness failed (=
--19)
->     lamparray1: Array Control: autonomous=3D1
->     hidraw7: I2C HID v1.00 Device [ENEK5130:00 0CF2:5130] on i2c-ENEK5130=
-:00
->=20
-> Since LampArray is feature-only, what do you think about hooking it
-> from hid_connect()/hid_disconnect() in hid-core instead of from
-> hid-input? I can help write it if it sounds reasonable.
->=20
-> Another thing I noticed with the device:
->=20
-> It has two LampArray collections (report IDs 1-6 and 7-12),=C2=A0
->=20
+---
+v4:
+ - The USB reset-resume quirk was merged into usb-next [3], so it is
+   dropped from this series.
+ - An RGB write now sets a pending flag and a generation counter when the
+   value is stored, so a write that races suspend, a reset, or a commit
+   is replayed instead of lost, and a commit that races a queued update
+   is refused.
+ - The commit attribute now lands before the suspend deferral, so the
+   pending check exists from the moment the attribute does.
+ - A failed RGB write is retried a bounded number of times and then given
+   up on instead of spinning or being dropped.
+ - All reads of the suspend flag are marked, and the ABI entries now
+   match the errors the driver actually returns.
+v3: https://lore.kernel.org/all/20261211030844.1379480-1-derekjohn.clark@gmail.com/
+ - Disable the RGB work item when draining it in claw_remove, so an
+   in-flight LED core callback cannot re-arm the timer after the drain.
+ - Clamp the brightness the LED core hands to the driver, and add the
+   Fixes tag the brightness change was missing.
+ - Refuse RGB stores with -EAGAIN during a resync, clear the pending
+   profile flag when an RGB read fails, publish the re-synced profile to
+   the LED class, and keep a pending user value for rgb_enabled.
+ - Sample the RGB generation before frames are composed, set the pending
+   flag in the same lock section as the counter, and stop replay paths
+   from forcing an extra write pass.
+ - Emit the change uevent once a re-sync finishes instead of on every
+   retry, and do not burn a retry when suspend closes the gate.
+ - Drain cfg_resume before the suspend gate closes so an in-flight
+   resume cannot reopen it.
+ - Correct the ABI entries: -EINVAL instead of unsupported on reads,
+   -EAGAIN on writes only, true or false values for reset and commit,
+   the (not set) read sentinel, the full button mapping value list, and
+   the errors and cached reads of the RGB attributes.
+v2: https://lore.kernel.org/all/cover.1796595081.git.derekjohn.clark@gmail.com/
+ - Rename apply to commit.
+ - Keep the requested RGB state in driver memory instead of reading it
+   back from the LED class.
+ - Drop the brightness_set_blocking change.
+ - Retry a failed resync three times and refuse mode writes while one is
+   running.
+ - Serialize the RGB read against writes under rom_mutex.
+ - Restore rgb_enabled after a reset.
+ - Close the suspend gate before the work items are cancelled.
+ - Track pending RGB updates with a generation counter and refuse a
+   commit while one is queued.
+ - Return -EAGAIN from the commit file and the two mode attributes when
+   the MCU cannot take the write.
+ - Document every attribute the driver exposes and add an F: line to
+   MAINTAINERS.
+v1: https://lore.kernel.org/all/20261204001846.3801336-1-derekjohn.clark@gmail.com/
 
-What? This is really quirky and weird.
+[1] https://lore.kernel.org/all/20261211082859.97967-1-kenhou@kenhou.net/
+[2] https://lore.kernel.org/all/20261214020148.29140-1-green.koala2979@fastmail.com/
+[3] https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git/commit/?h=usb-next&id=ba41ab8822cfdd9a9ee1c4e5772a7c4ea5cfc4bd
 
-> and the
-> second one gets dropped with 58 "Ignoring duplicated report" warnings
-> (one per usage, printed in decimal).=C2=A0How do you want to handle more
-> than one array per device?=C2=A0
->=20
 
-What I can think of now:
+Derek J. Clark (9):
+  HID: hid-msi: Queue the RGB work item on system_dfl_wq
+  HID: hid-msi: Protect the RGB state with frame_lock
+  HID: hid-msi: Keep RGB state in driver memory
+  HID: hid-msi: Track queued RGB state with a dirty flag and generation
+  HID: hid-msi: Add a commit attribute for MCU settings
+  HID: hid-msi: Re-init on reset during resume
+  HID: hid-msi: Drain in-flight MCU traffic before suspend
+  HID: hid-msi: Defer RGB updates while the MCU is suspended
+  Docs/ABI: Add sysfs entries for hid-msi
 
-- We should be able to distinguish reports from multiple applications of
-the same usage ID by scanning and matching hid_device.collection[] and
-hid_report.field[].usage.collection_index.
+ .../ABI/testing/sysfs-driver-hid-msi          | 286 ++++++++
+ MAINTAINERS                                   |   1 +
+ drivers/hid/hid-msi.c                         | 638 ++++++++++++++----
+ 3 files changed, 800 insertions(+), 125 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-driver-hid-msi
 
-- We need a wrapper between {hid_device,hid-plugin} and per-application
-hid-lamparray devices.
 
-> Multi-zone keyboards will hit the same thing.
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+-- 
+2.56.1
 
-I supposed any devices, even multi-zone ones, shouldn't have taken this
-approach anyway, but perhaps they just overfit the Windows driver and
-utilize the hack to display the device as multiple dynamic lighting
-devices, sigh...=20
-
->=20
-> I also noticed a few things in the snoop path while reading it that
-> I haven't tested yet: the range update clamps idx_end to lamp_count
-> instead of lamp_count - 1, the snoop path uses the multi/range/control
-> reports without checking they exist, and the array control error message
-> says "Range Update". There's also no suspend handling yet.=C2=A0
->=20
-
-Because these changes were written quite casually (that's also why some
-commit messages are empty).
-
-I finished the original implementation several months ago, but later I
-redesigned many things. I just couldn't find enough time to seriously
-polish them ;)
-
-> I'll send
-> fixes for those once I've actually tested them.
-
-Thanks a lot. If you are interested in working on this together I will
-happily add your Co-developed-by wherever your contributions are
-significant.
-
-Thanks,
-Rong
-
->=20
-> Thanks,
-> Cristian Mazzotta

@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359517;
-	b=hlk5P/sneRNAM2KzToQ7hITAGX8PbvuaFEMO8baDf7g/iAKgTg5CJvcn8X9MubS8Fvol
-	 9/SeY0enUDD94elDz206oV9jH1tztvSSkuB2YxptngycZcbjlYCtdtCs5Y0RLPXwUbUck
-	 xHGQXuu0DY/oMdRGZeoDQcc6Ao1t/MoslJNiec69L49BhbiflSYxgRzvFYSWslN4N8Zix
-	 JdLhNbXpesH7A6PQRz1XpZIfkRn/6lcxd4CWy9/x4oTTAcc9+stLhVvima3wYypBk2LVl
-	 Y+2sPTI2u5+MToUC46eK3l4W2ektElXGSVT3x6cx3c+iyxxMki0kYO6r8k9aRF2GBfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359517;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3AgwqZ2JEFkXJEu7cpW+JzuV6mYFV9DjDPZOpOAWnRc=;
-	b=m9MrghMD2nZZ1zZzkUk6VaWBeyNTxQe+xVgX4w5wVF2eeZRH3tDzfvyl0Vqe6+s9q3Nr
-	 qv4av8eKjyRc+2zQAXZC4pv68z2BRu+FG0Xn9IHJQycWSSc7QMq+O3oD2nrJKR5C9pzlr
-	 q3OcTHByDpi+OzHBkTsY3O1lY0Lw0eCek63h7GG+m2kJG5mwW3ZkOpmW8Dz3A3mPgqJnC
-	 ApWKB/uA93K7EneOxLkHlliBA/4vpE5c2arkk5NGmgXoIqtxr7haT4nKa4JHLI1j6caEz
-	 YEOWQx40RfFvcbBF8Xfr3+4pjkUNWHHSKBW+MLfV4dysMA54/dz31/sy9rqYYIjfSeQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nYu3c/rN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797362173;
+	b=Ey5IL85pd4sz6C4YsUH6R302Bm6NjvYwicJQ7QQa9NXU+i1FMOLueZgscjZchBqI6HDC
+	 yspDlEiTI9HPsMijftVXBhsWMnGzGN7kz3UzsdQ/MOvtyIBtkxndBN9hT328La5Z+8MgP
+	 OCsAEM0MkW8e+ZfsGLyIda49yf8RnxCM9Cmu0M49t8o4C1MljBq4scmk+LQOW+TQqRtko
+	 dSE1+z/Aa6Ufy/sJRrkn65YVppwjuHUvY0GSU+UEgbewRlyuKhzGrs2yyQ4e3fybUjCT0
+	 vmlxo2Ky6v23wWDwdbwSDedQN5De9/CXtL+GT6oFB5ckPXS+csfeRiJO4NjL+jFLTcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362173;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lvtEa4RQdmlMR0swv4UC0rnquqH5VSMCyHysuU6RMog=;
+	b=FQpjkKZTnPdLShk2F/E+mvs8v7/uH9ErbyRWtipuuiEI/h9TcELEtIvzYB0jPEY3b5CG
+	 /tBka5ojlrhn7YltT24/g+UN2D2WFPz8OqvAhIpPq4Vs4FRl7vM8p7GjE0sISowIxhZo0
+	 aEnZ2aey6wjfM5AOqhzxz9mBv4R35L9x0V3a4KgDUNP3M7qWMnMA5Ci7D/ZmyAuve854+
+	 ECnhmDYyXtWJunwtJhoiQUDuqLOhk+NkXi05mnuwBqde2KWFERp12pgmkDuft8Z6o57i0
+	 r4BDY/AsiCk9qUWBQig3LB++EHDSglAV0vV8YLkv4E1kPMw4QcV62MspDEnI7VEGXXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PX5h/YgK";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33134606A697;
-	Tue, 15 Dec 2026 18:31:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9F7606A321
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 19:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E9F7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYu3c/rN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9894D1F00936;
-	Tue, 15 Dec 2026 18:31:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359516;
-	bh=3AgwqZ2JEFkXJEu7cpW+JzuV6mYFV9DjDPZOpOAWnRc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nYu3c/rN0PC7EAYO0Rea5LPHHHim9yrZnmR1B+/6ZQ0j/NUWYm2fdEkv3IRHBUzJj
-	 pDAbSB4TB0NkLVHBzXs36dEltk0D4lJS9V5MwuvVhM++KaVc+E5cDOY4S+EXG2Pyw4
-	 tIpVssamDy/DmGLg8XXhRYpiaM18pqiRHtZrz38+NzmZ043Pxev/FJHjHx/+G03/w/
-	 nkbQUU5wLeSCXZSmyiJ1sqc/hkQH2Or/fHuWQwJLTTRRGidwieAOuGu7dtrJaZ//1h
-	 ssBcwLXkl99E6MpZrNTRHbjTf+Clf06xxAhStQHRDxavep1tgF+x1EcQtDjdzDh/BF
-	 aFyvfnjdg9yJw==
-Message-ID: <sashiko-outbox-271240@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 9/9] Docs/ABI: Add sysfs entries for hid-msi
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261215181251.742256-10-derekjohn.clark@gmail.com>
-References: <20261215181251.742256-1-derekjohn.clark@gmail.com>
- <20261215181251.742256-10-derekjohn.clark@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PX5h/YgK
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f4f5bf835dso8611855ad.1
+        for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 11:16:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797362173; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CWH+6f8X4Whxj8e697fsw+Ai2S+msIZZyN2A/6AqdI3+yYrlUfZ3hUnnhbe8q4XGZf
+         BDnxRHYI0wCAQdbN7jCMYUlmWIo5VLOwgUye04VBcLm1CpdDm+Od9eivob7+EF5Pd+gA
+         bCN2VvE/OADN2W0ML6xr4Bfye1tJQwEhZcCknvJm3dXIWdPdgaE8rnPcVOOgYP6FUrdB
+         4+re31Xe8MEtC/S6jlNwZ/51DqBFKtCq0Cv7hWxAtIT24d4TOyu8cRh/Lfv1C+7cOkZ5
+         ifACD/xSXVRgTJ5rIDQOTQMsOIlXWI1eKUWNHz6p6Ak8TXKdhf41By4+x4G6efKVZTIk
+         P4Cw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=lvtEa4RQdmlMR0swv4UC0rnquqH5VSMCyHysuU6RMog=;
+        fh=rxUhguJeJ6ofLFmXd+yPDTCHonN18QmaXvpK/EIVNoE=;
+        b=DAqgcd39yvvyE0sjUarTbl1xglfI2cr7zavpAohIBNfN8WCFgNCa9sdy6+JIc1Hv+x
+         8ZI78EbLqIlIjuqJJxCmM6K52ivbuJdMHyABf9Px8+m3ROz7rEV6wlB7AsXKHTrvqSD2
+         cyZPEVXUKzw8gLz8kIaglb8104kf36dOE4DsRVG+XmD2BXfZ81xRDTvRtRlw0GlLi+/b
+         dzDAgIsqULGzq9k9Ce5YbYPJyJHbFAw7fmkHuGyakquW00rT6SX+pr4CV0YqL8d5EwuG
+         EBgO0APwwlqCYi8Xawi30wB33sQqFKyeezNRedWHV0xeITeOay4+X6+11+zuOkMGAVS5
+         dXPw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797362173; x=1797966973; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lvtEa4RQdmlMR0swv4UC0rnquqH5VSMCyHysuU6RMog=;
+        b=PX5h/YgKAmAkm5Q6zR7Pp4nczH+6pfEAWQouGLCovty/qkgSbblWLdlCOLKNZ5h5Lx
+         BFSfvhGTtXQ6OVmLLE98rzJKTMjJ0ELx699qJsi3FW8s8C9EAM5BVc3UAv4ZtNLddrqD
+         1wFRWUQGpecA2uO7Zukow4lCZpiCLQ6cJ3qcNdhQpZzZGobs3vCeNgtHTYIDeykdp2Bn
+         fo5E2+P2tsw8A7Hrlbs5AtRS/kVEugMjHDk5HyQ27QCciWlUitcMeqDgNFOJ9A1y0zjW
+         tl/dglqrv24I/y9Ifx5qycU2orI+1Wxwm6RiMYb2TmWQ4PPjr0zA9hBH5/cCIjOKDcSs
+         WUQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797362173; x=1797966973;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lvtEa4RQdmlMR0swv4UC0rnquqH5VSMCyHysuU6RMog=;
+        b=a3za5DWOMhukbmPMieB4N6lveAZMCKsQm/r1av3B0bhorGYoANaGC6AVP6P1uFOMd9
+         tNUcwoipYCYgwUj82HSuRPsWxnrxBOUkvI+feUC3/yzfCRBUspCSjkW1t1lHO6BP/oLz
+         LPBTfmdRDjLsJ2wRTTkeX9I3p6fYiXRy45M/peCIAh4+QzXxZCfjR+OQI54SwE1GiPvZ
+         /Kdb5PoOji+plmB+23zl3p6kTDt0tmzgtD+shEvrMZnimNT1Bi69+S8H2TxLIdNKOQjC
+         BH/KrgCYqBgGWT0IMrgczYZUInqg7GIfOn0IhOlkGHzmbamokFZ+4h9cSBFWiKLDnzQ2
+         wKMQ==
+X-Forwarded-Encrypted: i=1; AL+hErH80pWdoyVsihCbHhGS3N2V6hIA6Lm5zC9PO2Qhtw3UBrO3szwY8Je6ImI0cPH2arzkDSRCH9b6TDVqWw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZKWz1dW428EJhZTP4Yxo4udm87jARmGhHZu3FzEeBuEUDM5Mb
+	DZPiSxgbi69C19U0CKE9KgOC0ohGAkZ2zZx03K+TvJm5vYchZgIch360KBRk23Xqn9NuyRU4qiL
+	Fnkxqij6YowU1cydt/YQ3uRkWSz8VopLzgBj+i78=
+X-Gm-Gg: AZFdTZcfvZhGrwOEor+7KkBTlPZlfW8CB299R/ihOhnZkceRkiVeBLpLRT9NmKUTXBJ
+	3VD4+FigFBq1nEwM6ZtFnL/iPFmuEWo94QD1fuHCLUdP3mBiuqxEBpNAzWWIKnNxkCKP/BBlqOU
+	gdcah07u5WhtWV+yOZgBD+jrHe7is8TQt7KvuzSxjSQrJuVbOejWJ1pJEIXNuwCIN+dDsdk4FYl
+	E639NxVHUzvVGcWrTJCe+gM0rDhfpyXRHDNUy+Qd1+pvYcHGhcfUF4y+LlIeaz4WSIXZJJtBdMX
+	WBpQ+bY7gPMJSbfoJ8S+cmFj3/jYKgSRx8yVGW9xe/ykLVS2MO9h5vkx958C/hv4PUVia43Q3Vb
+	v7UayCGd1q1L8zzI13nEbDD1kqr+UO501SpYE504aLvdP9x85PAVsBKJ5/cdvrCDDqNOz0A==
+X-Received: by 2002:a17:902:d509:b0:2f4:9806:6213 with SMTP id
+ d9443c01a7336-2f51f1b1afamr2529995ad.8.1797362172347; Tue, 15 Dec 2026
+ 11:16:12 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,177 +104,108 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:31:56 +0000
+References: <f8889b684bd17ba939427d1b83861850@gmail.com> <010601a278d390c4-9e9da017-daf3-44da-b113-6dd26814334e-000000@ap-northeast-1.amazonses.com>
+In-Reply-To: <010601a278d390c4-9e9da017-daf3-44da-b113-6dd26814334e-000000@ap-northeast-1.amazonses.com>
+From: Curcble Forceps <mqf080@gmail.com>
+Date: Tue, 15 Dec 2026 20:16:00 +0100
+X-Gm-Features: Aa3M54p5wABGfIZ9nLsrEvHpamotUCccDRgFyjYRBFrCklrmd_ETTSmjrLu1kiw
+Message-ID: <CAP2PDzOKxjVfLKfd=kePqLqwyoscESvLrCvb6Dow4oBC2u=WCQ@mail.gmail.com>
+Subject: Re: [BUG] MECHREVO Yilong15Pro (GM5HG7A): keyboard dead after s2idle
+To: Tom Song <cucumber@salad.best>
+Cc: platform-driver-x86@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-pm@vger.kernel.org, Shyam-sundar.S-k@amd.com, mario.limonciello@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Low] Docs/ABI: hid-msi RGB entries fail to scope -EAGAIN to writes
-- [Low] Docs/ABI: hid-msi rumble and button_m2 entries omit MCU read
-  behavior
-- [Low] Docs/ABI: hid-msi reset entry contradicts itself on flash
-  persistence
-- [Low] Docs/ABI: hid-msi commit entry misstates RGB writes and omits
-  enabled
-- [Low] Docs/ABI: hid-msi gamepad entries misstate -ENODEV trigger
-  condition
---
+Hi Tom,
 
-commit 5b715032c8b433edf3052cf5868c092c3dce10c3
-Author: Derek J. Clark <derekjohn.clark@gmail.com>
+Thanks for the follow-up and for pointing me to amd_pmc.delay_suspend=3D1.
 
-Docs/ABI: Add sysfs entries for hid-msi
+I tested it on my machine (MECHREVO Yilong15Pro Series GM5HG7A, kernel
+7.3.8-arch1-1, BIOS N.1.09MRO19) and it resolves the dead keyboard issue
+here as well:
 
-This commit adds sysfs ABI documentation for the twelve HID device
-attributes and six RGB LED attributes exposed by hid-msi, and adds the new
-file to the MSI HID DRIVER entry in MAINTAINERS.
+1. Runtime test (writing 1 to /sys/module/amd_pmc/parameters/delay_suspend)=
+:
+   6/6 consecutive s2idle cycles resumed with a working keyboard and zero
+   atkbd errors (previously ~60% of resumes failed).
 
-> diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentati=
-on/ABI/testing/sysfs-driver-hid-msi
-> new file mode 100644
-> index 0000000000000..2f399c2421b7a
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
-> @@ -0,0 +1,286 @@
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode
+2. Clean cmdline + cold EC reset (power-off, all i8042.* and atkbd.*
+   parameters removed, booting with amd_pmc.delay_suspend=3D1 alone):
+   4/4 consecutive s2idle cycles resumed with a working keyboard
+   immediately and zero `Failed to enable keyboard` messages.
 
-[ ... ]
+Like on your N.1.10MRO28 BIOS, `atkbd serio0: Failed to deactivate
+keyboard on isa0060/serio0` still appears occasionally (3 of the 4
+cold-boot cycles), and I also saw one `Spurious ACK on isa0060/serio0`
+on one cycle, but neither affected keyboard input.
 
-> +		Reads query the MCU. Reads and writes return -ENODEV before
-> +		the device state is read and -EBUSY while the device is
-> +		suspended. Writes return -EAGAIN while the driver re-reads
-> +		the MCU state after a reset.
+Here is the full line logged by amd_pmc for platform-driver-x86
+reference:
 
-[Severity: Low]
-Can gamepad_mode actually return -ENODEV before the device state is read?
+  amd_pmc AMDI0009:00: Delaying suspend by 2.5s because
+delay_suspend=3D1. If this solves problems on your machine, please
+report this whole line to: platform-driver-x86@vger.kernel.org so it
+can be automatically detected as affected in the future. System
+Vendor: "MECHREVO" Product Name: "Yilong15Pro Series GM5HG7A" Product
+Family: "HPT" Board Vendor: "MECHREVO" Board Name: "GM5HG7A"
 
-cfg_setup_fn() reads the initial gamepad state before adding
-claw_gamepad_attr_group, so the sysfs files do not exist before that.
-The handlers check drvdata->gp_registered, returning -ENODEV only while
-the gamepad interface is not registered (during setup or claw_remove()).
+That confirms `need_suspend_delay` in `amd_pmc` works across both
+N.1.09MRO19 and N.1.10MRO28 for this DMI.
 
-The same phrasing appears in mkeys_function, button_m1,
-rumble_intensity_left, and rumble_intensity_right.
+Best regards,
+Qingfei Meng
 
-[ ... ]
 
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_m2
-
-[ ... ]
-
-> +		See button_m1 for the accepted format and the errors returned.
-
-[ ... ]
-
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_left
-> +Date:		December 2026
-> +KernelVersion:	7.3
-> +Contact:	linux-input@vger.kernel.org
-> +Description:	This controls setting the intensity of the left rumble moto=
-r.
-> +
-> +		Values are 0-100.
-> +
-> +		This attribute is only present on firmware that supports rumble.
-> +		Returns -ENODEV before the device state is read and -EBUSY while
-> +		the device is suspended.
-> +
-> +		Applies to MSI Claw line of handheld devices.
-> +
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_right
-> +Date:		December 2026
-> +KernelVersion:	7.3
-> +Contact:	linux-input@vger.kernel.org
-> +Description:	This controls setting the intensity of the right rumble mot=
-or.
-> +
-> +		Values are 0-100.
-> +
-> +		This attribute is only present on firmware that supports rumble.
-> +		Returns -ENODEV before the device state is read and -EBUSY while
-> +		the device is suspended.
-
-[Severity: Low]
-Should button_m2, rumble_intensity_left, and rumble_intensity_right also
-note that reads query the MCU?
-
-The commit message says these entries record which files reach the MCU on
-a read, and every other readable attribute does so.
-rumble_intensity_left_show(), rumble_intensity_right_show(), and
-button_m2_show() -> claw_mkey_show() all query the MCU on read.
-
-The rumble entries omit this, and button_m2 only refers to button_m1 for
-the accepted format and errors returned.
-
-[ ... ]
-
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/reset
-> +Date:		December 2026
-> +KernelVersion:	7.3
-> +Contact:	linux-input@vger.kernel.org
-> +Description:	Resets the internal MCU to factory defaults.
-> +
-> +		Writing a true value initiates, a false value returns -EINVAL.
-> +		Returns -ENODEV before the gamepad interface is registered and
-> +		-EBUSY while the device is suspended. Settings that have not
-> +		been committed to flash are lost.
-
-[Severity: Low]
-Does reset restore factory defaults or keep settings committed to flash?
-
-The first line says it resets the MCU to factory defaults, which would
-wipe flash, while the next paragraph says only settings not committed to
-flash are lost.  Both sentences should agree on whether committed settings
-survive a reset.
-
-[ ... ]
-
-> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
-m>/<hid-bus>:<vendor-id>:<product-id>.<num>/commit
-
-[ ... ]
-
-> +		The settings covered are the M button mappings, the rumble
-> +		intensities, and the RGB effect, color, brightness and speed.
-> +		Writes to those attributes reach the working copy at once, and
-> +		only this attribute makes them survive an MCU power loss.
-
-[Severity: Low]
-Do writes to the RGB attributes reach the MCU working copy at once?
-
-effect_store(), enabled_store(), speed_store(), and
-claw_led_brightness_set() queue delayed work on drvdata->rgb_queue (and
-defer across suspend) rather than writing synchronously, which also
-conflicts with the -EAGAIN note below and the RGB entries.
-
-The list of covered settings also omits enabled: disabling RGB writes an
-all-off frame via claw_apply_disabled() into the working copy, which
-commit then persists to flash.
-
-[ ... ]
-
-> +What:		/sys/class/leds/msi_claw:rgb:joystick_rings/effect
-
-[ ... ]
-
-> +		Returns -ENODEV while the RGB interface is not registered and
-> +		-EAGAIN while the driver re-reads MCU state after a reset.
-> +		Reads return the value held by the driver and do not query
-> +		the MCU.
-
-[Severity: Low]
-Can reads of effect, enabled, or speed return -EAGAIN during a post-reset
-resync?
-
-Only effect_store(), enabled_store(), and speed_store() check
-drvdata->resync.  The show handlers only check drvdata->rgb_registered and
-return the cached value, so -EAGAIN should be scoped to writes in the
-effect, enabled, and speed entries, as in gamepad_mode and mkeys_function.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215181251.7422=
-56-1-derekjohn.clark@gmail.com?part=3D9
+Tom Song <cucumber@salad.best> =E4=BA=8E2026=E5=B9=B412=E6=9C=8815=E6=97=A5=
+=E5=91=A8=E4=BA=8C 09:31=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On 12/11/26 03:16, mqf080@gmail.com wrote:
+> > Summary
+> > -------
+> > On the MECHREVO Yilong15Pro Series (GM5HG7A), the internal PS/2 keyboar=
+d
+> > is dead after roughly 60% of s2idle resumes (10 of the 16 complete
+> > cycles in the retained journal).
+> >
+> > [...]
+>
+> Hi Qingfei,
+>
+> I have the same laptop (MECHREVO Yilong15Pro Series GM5HG7A, running
+> Fedora Kinoite with kernel 7.3.8 and BIOS N.1.10MRO28) and ran into
+> the exact same dead keyboard issue after s2idle resume.
+>
+> When testing on my machine after cold EC power resets (and waking via
+> lid or an external device):
+> - Trying i8042 quirks (reset/nomux/nopnp/noloop) did not stop the
+>   `atkbd serio0: Failed to deactivate/enable keyboard on isa0060/serio0`
+>   and `Spurious ACK` errors in dmesg.
+> - Booting with `amd_pmc.delay_suspend=3D1` alone (with all i8042.*
+>   parameters removed) completely eliminated the unresponsive keyboard,
+>   `Failed to enable keyboard`, and `Spurious ACK` on resume, leaving
+>   only occasional `Failed to deactivate keyboard` messages without
+>   affecting input. It has also been working smoothly in daily use
+>   since then.
+>
+> Could you check if booting with `amd_pmc.delay_suspend=3D1` (or writing
+> `1` to /sys/module/amd_pmc/parameters/delay_suspend) also resolves the
+> issue on your N.1.09MRO19 BIOS?
+>
+> For reference on the platform-driver-x86 / amd_pmc side, the DMI
+> fields reported on this machine are:
+>   System Vendor: "MECHREVO"
+>   Product Name: "Yilong15Pro Series GM5HG7A"
+>   Product Family: "HPT"
+>   Board Vendor: "MECHREVO"
+>   Board Name: "GM5HG7A"
+>
+> (I also posted these findings when withdrawing an earlier i8042 quirk
+> patch on linux-input [1].)
+>
+> [1]
+> https://lore.kernel.org/all/010601a2773fcdc0-9c9ad012-019f-4aa3-a163-bf65=
+5c4ce612-000000@ap-northeast-1.amazonses.com/
+>
+> Best regards,
+> Tom

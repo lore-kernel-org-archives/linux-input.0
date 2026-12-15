@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359512;
-	b=lK0YFi8gqfUIHPwj5CSvIOz/Y9U/CZS9DmstpRhgWkCxb9hJmc3bR1tfjG81A/BCpyuY
-	 F9lkKooOy56QU4BkBdD3hRD3QSyAecdsHjbHb9pbsTi9C7fswp1jWMNeQbW4AmFy4upBG
-	 sSf2o4T51my6XJErQDYlj82cBR1mwbzyVDpueCl9yDzytM5Nl2ebnNBbCqzGEQTXBYcxw
-	 h1Q2I4pqb4pIlB9Xea18i5fL340ZR4Z9PUdEyRDdnOSYQl3a31dELf3yn2Z+mjGCD5vr+
-	 4YVzgd6k1JoQFDIScuktv5UNBH6TGGGJ33i7fEaqaau1606Nau+1dvPu/5YlWDFnCKg==
+	t=1797359517;
+	b=hlk5P/sneRNAM2KzToQ7hITAGX8PbvuaFEMO8baDf7g/iAKgTg5CJvcn8X9MubS8Fvol
+	 9/SeY0enUDD94elDz206oV9jH1tztvSSkuB2YxptngycZcbjlYCtdtCs5Y0RLPXwUbUck
+	 xHGQXuu0DY/oMdRGZeoDQcc6Ao1t/MoslJNiec69L49BhbiflSYxgRzvFYSWslN4N8Zix
+	 JdLhNbXpesH7A6PQRz1XpZIfkRn/6lcxd4CWy9/x4oTTAcc9+stLhVvima3wYypBk2LVl
+	 Y+2sPTI2u5+MToUC46eK3l4W2ektElXGSVT3x6cx3c+iyxxMki0kYO6r8k9aRF2GBfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359512;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UWl1ltLuhbxiJJOg0PNq1fD2WGLtL3c9ITuzvMk/a5I=;
-	b=LQ8GsVy1rXPpiaCqCjoX4RO4bpxdp0ZwOLWch7bqS4jJCZyYh3bVztcsl+I6425iPp5Y
-	 pfhBFddXvfqTy/N7LMDjMfu0E4KpSVVqGarWRUDxaDJ6/3jPtaCiLWsYkA+VT8+jvWqhq
-	 dTkL3LwtsZ7YcyVZSI1RL5+PJ29JbwS1e+By5Mejh8OsfJzerQYp4nSbnkc6aBoMCs40W
-	 j1vpFtSl+qkqE+kfUW7M//ykDAp/gIUa195OMXpYlX+3vR3tUGnKmP2U4oEVHrX1j6xxt
-	 AZKLPsDbT8SDIL223l6BsOsSChTGa+IsUHDHMOKrpSSNJVRcmH7GSN08+GBFY5SE1Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359517;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3AgwqZ2JEFkXJEu7cpW+JzuV6mYFV9DjDPZOpOAWnRc=;
+	b=m9MrghMD2nZZ1zZzkUk6VaWBeyNTxQe+xVgX4w5wVF2eeZRH3tDzfvyl0Vqe6+s9q3Nr
+	 qv4av8eKjyRc+2zQAXZC4pv68z2BRu+FG0Xn9IHJQycWSSc7QMq+O3oD2nrJKR5C9pzlr
+	 q3OcTHByDpi+OzHBkTsY3O1lY0Lw0eCek63h7GG+m2kJG5mwW3ZkOpmW8Dz3A3mPgqJnC
+	 ApWKB/uA93K7EneOxLkHlliBA/4vpE5c2arkk5NGmgXoIqtxr7haT4nKa4JHLI1j6caEz
+	 YEOWQx40RfFvcbBF8Xfr3+4pjkUNWHHSKBW+MLfV4dysMA54/dz31/sy9rqYYIjfSeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R0VIOJNC;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nYu3c/rN";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B829E606A685
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 18:31:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B829E606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33134606A697;
+	Tue, 15 Dec 2026 18:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R0VIOJNC
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d60183f9so1136362c88.1
-        for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 10:31:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797359511; x=1797964311; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UWl1ltLuhbxiJJOg0PNq1fD2WGLtL3c9ITuzvMk/a5I=;
-        b=R0VIOJNCIaIR95KgzCQH2Ef99TFCZYcE1f6L5Xy2BmIQ9Uh5JXiFciM4wWsjksUbo1
-         Js0q71CUW1Gx0vHTzyv4B/0I1Kx4TLPqHo94eWlIwtanUBn/RvSENTmlU5h66QeYR9mm
-         pa9Vvfb+r+gvhrWweDn5PvXeOxugodcviqh7dTOZMx/k8VczDXu36iy0Ly8taPUHhQ7Y
-         DpVoyaQshvQZHsoXzInaCyXlgDQn6k6Lew/FbevSNkslYS7HNp5WV2Vv0yggQhobtpEn
-         9Q/beyeNAQkf6AemdiYQhI+swsumyxCUr4n//FaU3AQ5XHxk9GvWiJuoT25fTbR93Fvd
-         cgWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797359511; x=1797964311;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UWl1ltLuhbxiJJOg0PNq1fD2WGLtL3c9ITuzvMk/a5I=;
-        b=a+sJ1FuCbMhJ419lj8/6OZ3gXFuHBJT9kuP3PTA6mXJt3m72gRTowoYur0tOI0SFWH
-         ISRFgcudTgKu0Qnuwehomt5BBi4pOBXeYxoihgeQs4ggOnznRVaDZJEGugTFdLpqPd1x
-         +MNgwdnp8FzDxBJ+Vx0BPTvLrKt7xe675Tiivgx5jZtEYAeFE5rf6dgNXmwflOtIY4xK
-         2LGcbL0vOQPzJhEjiEp5komXgvEghN1BkxW2UQlslT5YM4kT+4BJsWhvHFkiI0qVMsW/
-         dzcPpsF37bhWqtjJoz/bm8x3iTLZZGN00F3v2PF8o5EnQ7eBf8Kioe2kbsXSRaJ9Vfgw
-         413w==
-X-Gm-Message-State: AB4q+uGarN16Eyz5DVUKCziDflGbYy+DPOTdzTUQZjNG1x8T9DPc9QuD
-	s0swD/ZyX5LGx68yTjfPGbkBg0nQ+pnt2iid2L7NDXqT+KIU2Cq+CSI8
-X-Gm-Gg: AZFdTZfItiu2T2kwzDDmuUVi8w59bhdGfIAncZKPqb7oUaiCZHi3n6DIGv4Ysm5ABUT
-	CksjubeS2JuYyZVtw4k/7zjQMillmlMRbX8fhhW1dag2I1FhlDlXz3DhxWRCRpJAbCoBs/46WLo
-	QjuOklnwGjdNOcDoAgrVLZMbTs4aKYasuGlUJr82L6Ku6SG7oc/CS9CJsJFoK0qWwLVKFHvelBA
-	4C5UaHMwBP6mW4r30sDKYOhEow+bpd2c0MPrfyHNqzblcNIwc5lnZQeo56rgg7c4mbDaKCZ398l
-	GbRTGjnwAab5D0Nm2vcXeHBVq9dkNnWFqbXRxeXUAS2dIsmkLnOVo0PXn5b9AkFQbwe9UzVC4Pg
-	dUhGCq90x9wqYVV7GkYF6wcyVqzSZvbtR0EVoDy+q44MkcD8pifUVTuuciQJmGZIKPDn48+TxY2
-	gjr/CPWMo9QOdhXN6FzbN0ne8FcKP0kBtt/KuSkD4clWDOLhU0QRJ+/OHsP2tgrYDx3tnDUFoft
-	4lFOTI1mX50Iv2n+sS5gmPq7ooJF3OQF/xZbSu30u9JEvMPU2ZMwuz/Hk3NDjGuRb6Up8GzSb0W
-	XoBXO0kRoYvVkocumP1wFUJPIo9r/2i4L5SxJdJfMnv60h/wsDyeLkZkXnELlogoBHnvAEamHQ9
-	J26ffjPwo8uYjg5kFLorRI0+hMO7bJg==
-X-Received: by 2002:a05:7023:e61:10b0:1b6:1eb8:cba6 with SMTP id a92af1059eb24-1b858f4d709mr305856c88.15.1797359510565;
-        Tue, 15 Dec 2026 10:31:50 -0800 (PST)
-Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm5448253c88.13.2026.12.15.10.31.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:31:50 -0800 (PST)
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: Ana Veto <green.koala2979@fastmail.com>
-Cc: linux-input@vger.kernel.org,
-	Jiri Kosina <jikos@kernel.org>,
-	kenhou@kenhou.net
-Subject: Re: [PATCH v6] HID: hid-msi: Send a uevent when the MCU changes the mode by itself
-Date: Tue, 15 Dec 2026 10:31:40 -0800
-Message-ID: <20261215183142.777920-1-derekjohn.clark@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214020148.29140-1-green.koala2979@fastmail.com>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYu3c/rN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9894D1F00936;
+	Tue, 15 Dec 2026 18:31:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797359516;
+	bh=3AgwqZ2JEFkXJEu7cpW+JzuV6mYFV9DjDPZOpOAWnRc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nYu3c/rN0PC7EAYO0Rea5LPHHHim9yrZnmR1B+/6ZQ0j/NUWYm2fdEkv3IRHBUzJj
+	 pDAbSB4TB0NkLVHBzXs36dEltk0D4lJS9V5MwuvVhM++KaVc+E5cDOY4S+EXG2Pyw4
+	 tIpVssamDy/DmGLg8XXhRYpiaM18pqiRHtZrz38+NzmZ043Pxev/FJHjHx/+G03/w/
+	 nkbQUU5wLeSCXZSmyiJ1sqc/hkQH2Or/fHuWQwJLTTRRGidwieAOuGu7dtrJaZ//1h
+	 ssBcwLXkl99E6MpZrNTRHbjTf+Clf06xxAhStQHRDxavep1tgF+x1EcQtDjdzDh/BF
+	 aFyvfnjdg9yJw==
+Message-ID: <sashiko-outbox-271240@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 9/9] Docs/ABI: Add sysfs entries for hid-msi
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261215181251.742256-10-derekjohn.clark@gmail.com>
+References: <20261215181251.742256-1-derekjohn.clark@gmail.com>
+ <20261215181251.742256-10-derekjohn.clark@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -98,20 +60,177 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 18:31:56 +0000
 
-Hi Ana,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Low] Docs/ABI: hid-msi RGB entries fail to scope -EAGAIN to writes
+- [Low] Docs/ABI: hid-msi rumble and button_m2 entries omit MCU read
+  behavior
+- [Low] Docs/ABI: hid-msi reset entry contradicts itself on flash
+  persistence
+- [Low] Docs/ABI: hid-msi commit entry misstates RGB writes and omits
+  enabled
+- [Low] Docs/ABI: hid-msi gamepad entries misstate -ENODEV trigger
+  condition
+--
 
-I posted v4 of my suspend, resume and ROM commit series:
-https://lore.kernel.org/linux-input/20261215181251.742256-1-derekjohn.clark@gmail.com/
-I've asked Kenhou to rebase his ACK guard as v7 on top of it. Please wait
-on his v7, then rebase on top of it. That should be the final order for
-Jiri when merging.
+commit 5b715032c8b433edf3052cf5868c092c3dce10c3
+Author: Derek J. Clark <derekjohn.clark@gmail.com>
 
-One hunk of your v6 moves against my v4: in claw_remove() the commit
-attribute group removal now sits between the registered-flag clears and
-the gamepad group removal, so anchor the cancel_delayed_work_sync() for
-the mode_event after that block.
+Docs/ABI: Add sysfs entries for hid-msi
 
-Thanks,
-Derek
+This commit adds sysfs ABI documentation for the twelve HID device
+attributes and six RGB LED attributes exposed by hid-msi, and adds the new
+file to the MSI HID DRIVER entry in MAINTAINERS.
+
+> diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentati=
+on/ABI/testing/sysfs-driver-hid-msi
+> new file mode 100644
+> index 0000000000000..2f399c2421b7a
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
+> @@ -0,0 +1,286 @@
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode
+
+[ ... ]
+
+> +		Reads query the MCU. Reads and writes return -ENODEV before
+> +		the device state is read and -EBUSY while the device is
+> +		suspended. Writes return -EAGAIN while the driver re-reads
+> +		the MCU state after a reset.
+
+[Severity: Low]
+Can gamepad_mode actually return -ENODEV before the device state is read?
+
+cfg_setup_fn() reads the initial gamepad state before adding
+claw_gamepad_attr_group, so the sysfs files do not exist before that.
+The handlers check drvdata->gp_registered, returning -ENODEV only while
+the gamepad interface is not registered (during setup or claw_remove()).
+
+The same phrasing appears in mkeys_function, button_m1,
+rumble_intensity_left, and rumble_intensity_right.
+
+[ ... ]
+
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/button_m2
+
+[ ... ]
+
+> +		See button_m1 for the accepted format and the errors returned.
+
+[ ... ]
+
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_left
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	This controls setting the intensity of the left rumble moto=
+r.
+> +
+> +		Values are 0-100.
+> +
+> +		This attribute is only present on firmware that supports rumble.
+> +		Returns -ENODEV before the device state is read and -EBUSY while
+> +		the device is suspended.
+> +
+> +		Applies to MSI Claw line of handheld devices.
+> +
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/rumble_intensity_right
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	This controls setting the intensity of the right rumble mot=
+or.
+> +
+> +		Values are 0-100.
+> +
+> +		This attribute is only present on firmware that supports rumble.
+> +		Returns -ENODEV before the device state is read and -EBUSY while
+> +		the device is suspended.
+
+[Severity: Low]
+Should button_m2, rumble_intensity_left, and rumble_intensity_right also
+note that reads query the MCU?
+
+The commit message says these entries record which files reach the MCU on
+a read, and every other readable attribute does so.
+rumble_intensity_left_show(), rumble_intensity_right_show(), and
+button_m2_show() -> claw_mkey_show() all query the MCU on read.
+
+The rumble entries omit this, and button_m2 only refers to button_m1 for
+the accepted format and errors returned.
+
+[ ... ]
+
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/reset
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	Resets the internal MCU to factory defaults.
+> +
+> +		Writing a true value initiates, a false value returns -EINVAL.
+> +		Returns -ENODEV before the gamepad interface is registered and
+> +		-EBUSY while the device is suspended. Settings that have not
+> +		been committed to flash are lost.
+
+[Severity: Low]
+Does reset restore factory defaults or keep settings committed to flash?
+
+The first line says it resets the MCU to factory defaults, which would
+wipe flash, while the next paragraph says only settings not committed to
+flash are lost.  Both sentences should agree on whether committed settings
+survive a reset.
+
+[ ... ]
+
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/commit
+
+[ ... ]
+
+> +		The settings covered are the M button mappings, the rumble
+> +		intensities, and the RGB effect, color, brightness and speed.
+> +		Writes to those attributes reach the working copy at once, and
+> +		only this attribute makes them survive an MCU power loss.
+
+[Severity: Low]
+Do writes to the RGB attributes reach the MCU working copy at once?
+
+effect_store(), enabled_store(), speed_store(), and
+claw_led_brightness_set() queue delayed work on drvdata->rgb_queue (and
+defer across suspend) rather than writing synchronously, which also
+conflicts with the -EAGAIN note below and the RGB entries.
+
+The list of covered settings also omits enabled: disabling RGB writes an
+all-off frame via claw_apply_disabled() into the working copy, which
+commit then persists to flash.
+
+[ ... ]
+
+> +What:		/sys/class/leds/msi_claw:rgb:joystick_rings/effect
+
+[ ... ]
+
+> +		Returns -ENODEV while the RGB interface is not registered and
+> +		-EAGAIN while the driver re-reads MCU state after a reset.
+> +		Reads return the value held by the driver and do not query
+> +		the MCU.
+
+[Severity: Low]
+Can reads of effect, enabled, or speed return -EAGAIN during a post-reset
+resync?
+
+Only effect_store(), enabled_store(), and speed_store() check
+drvdata->resync.  The show handlers only check drvdata->rgb_registered and
+return the cached value, so -EAGAIN should be scoped to writes in the
+effect, enabled, and speed entries, as in gamepad_mode and mkeys_function.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215181251.7422=
+56-1-derekjohn.clark@gmail.com?part=3D9

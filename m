@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321226;
-	b=Fo/dtN6kMGOxeOCGx5G2oWrjB20lJ1cLw4D2/BFsnbDd98Cmn0QUDw9CUt48e9+dQVfW
-	 alsdbIISWWpeqoTK+uC3iyDOL8U1UEc3lM60yR39mC4iIHKimaQYWpaCaX/p2Bfa6P17/
-	 6FALvnFcJpswOgnUdG3QwBbjlcDw8uFrThys+kwQXbaUrpJGIslSEjAqYr6ASvNxOLDfW
-	 89spr7J04Gc3ysjfERojHuJxtgdmAIEWOWpleUKArg1nrQqXWYoWHqEVJMbXltL7mHd9K
-	 YlzSe/CX3WZaCMVs5I8aMZ4upUPjqpQqQhw0dqdfwIf0cCojrkyPiAsnB/eMDxYLTqg==
+	t=1797321761;
+	b=tkpDpw6zUiGd4+C4bTrvtovbuUFrzjXKCWg2QDzz8y3Z8f6TYG+opLR92pMYv+bfeL0M
+	 EhzxSk5ekjw1ieQcRuEoO3S75rihPaxLDrBuIPcgBQ8ITYcaqcyF44IfHs9AQ5xOGOltu
+	 xAmE7uHxl6WPmU3EoK3QM8zqa13Rk/UvwBDEsIRhuYqtsGKOsysJGwmjctMfKIy0Tu6VQ
+	 4EoxgYqSRcIgqVt4RdL/4tSAWCERDpgmGC+irbdFvmVLwuciXYfjaV+gw/bLyDbGy4T+1
+	 Tr7TTaIde0aLLWyUCvNwkgjDehiyx8aWgsNDoHECTcdbjfE92/JtgCT7OeZITBq64VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321226;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yMiy5vk1CuKmlIhblA0niD9LngQdu2te65N3qAdRCYc=;
-	b=mKwt72i9M5xuMGxZO1rBTa2LaHSXHipiTjykwTy/Z7y4aElEY5ok9b5F0Rhj+tSp1ixh
-	 GSkcacdhAcr32SNZlxjsLcG1ArxV2BFQvUL+nw4FI7Hjp7YD/WmWKFuQwOdPI4fX8rbmg
-	 MmWW+pt2wWV6412V2FmzvNB98IWqwsqGMYbxZkMc+aPZ/iSXhZ1llMff+2ioEE7u4cwe3
-	 kCgTJYhMIauKP6F89bV0jPtcr9AsnGs8ERYbOQJE45j3RZzy+eAath+xzeV9K758+i8kv
-	 nqhYdtk/Q1irYsESY8PoVKz0WM8fen6IlQnZigl9H2ckb4rcskyqfX90qCkILtzK9/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321761;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/45ayqJity7/XklYbzSZon676sZa4o0bIhSj0uEwUl8=;
+	b=ADj9Md/+CHhesx1tmyaIVAeDqOAbFtn1v6gmlswz+u+EUvq9wbIKNXp97GA/AxpHju/i
+	 AOgNZ506S2wOprf6rOY+ukSHi29qWTJlIKcLUZCCvqbcN5avCvLHbYRWiRht7FsKUalsQ
+	 7dNwsdk375YuvNWXW+wOwQHWrD1sURUfRSCCRXiaCs2P26HWgFtMQVZJkiPbHZnk6nmVD
+	 7hNjkGy6JQbgya2ASrgvOoDDbPQYvdT5pPd/2ujluvjs7FoLvddz9osV4s2kFacTsYLOd
+	 5Kr8U+BsSkhxS3NOjF0GTsf0k3Ts3H7NSkKhezlQY55WoX+hGuFeBq9q47zb/zYHiZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="zO0d/bhu";
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6WlFtjd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D3C606A31D
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 07:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14D3C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D246F606A31D
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 08:02:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=zO0d/bhu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797321222; x=1797580422;
-	bh=yMiy5vk1CuKmlIhblA0niD9LngQdu2te65N3qAdRCYc=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=zO0d/bhu6dvnsS6ZFEpErPJbWk6IOhLwcbt91ugcb3D3wn2B5covhJ9xlrNmHbMKJ
-	 ZJ+vH/TaOgTTeijoyoWqlenjGq1kJknkTaN1TxdDWJAOPROn0nbnxU6wupDF5gEIzT
-	 WY0yzYLQY6TcUIKFzcNBo92ke9gu9h+PLz+KOU180KC1PvJ8m3fndOiBdFpsOdw3KQ
-	 Ekh5SJ5BLnPPwb4ERv+OARcxi0BugoBsczZv66b3u4mOFKcqq5zA5ZVMnNfew+KvQa
-	 ItlQ7Y46fspDsn2SWXwb/DJxkYcmEL5qs9sIURTGxlTO0dlc2OdCenAOWKgvH3DIFu
-	 nu7UQDu1tTYJQ==
-Date: Tue, 15 Dec 2026 07:53:39 +0000
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-From: Vaibhav Agarwal <nekosite@proton.me>
-Cc: Jiri Kosina <jikos@kernel.org>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, contectforbusiness@proton.me
-Subject: [PATCH] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in probe
-Message-ID: <20261215075325.1404-1-nekosite@proton.me>
-Feedback-ID: 226871521:user:proton
-X-Pm-Message-ID: c6f2df9823237880e8039521cd008546938890af
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6WlFtjd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F191F00936;
+	Tue, 15 Dec 2026 08:02:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797321761;
+	bh=/45ayqJity7/XklYbzSZon676sZa4o0bIhSj0uEwUl8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I6WlFtjdvc3XMZ1PbO19sdrovBz0nsfyatED3TmrHIvnI4a9hm8VpWBNe7PQ+8noO
+	 8dwkpRpR/Lge0sGLk35828G/HS1jiRFgVqhqrwOB6RO21FtuLfy+q66hNINCjP+g+k
+	 EhKOqvlQ46JV+JSZRAxi0MYRK0g07PfiRavY+THhTilBhZm/h6lE0/cuKxU2DvkF4i
+	 mBf46LwrFtfCmvvODVrZ+t6FayKQBknamjf0SPdh/7guDtAaMXsuEDyT3Z/KEsHsiX
+	 /0j32KaXGiVQuTxT9Jlp96Vj4sbL9PIoH8SuORk1flFNaptvsfGHOGS5EaK/H4f2lN
+	 DfaTJf23EH+vA==
+Message-ID: <sashiko-outbox-270156@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in
+ probe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vaibhav Agarwal" <nekosite@proton.me>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261215075325.1404-1-nekosite@proton.me>
+References: <20261215075325.1404-1-nekosite@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,71 +60,70 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 08:02:40 +0000
 
-From: Vaibhav Agarwal <contectforbusiness@proton.me>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] HID: intel-ish-hid: missing Fixes trailer for BAR 0 validation
+  fix
+--
 
-ish_probe() maps BAR 0 with pcim_iomap_regions() into
-hw->mem_addr and later accesses it with raw readl()/
-writel() via ish_reg_read()/ish_reg_write(); the first
-access during probe init is readl() of IPC_REG_HOST_COMM.
-If BAR 0 is an I/O port BAR, pci_iomap() returns a port
-cookie rather than an MMIO mapping, and readl()
-dereferences that tiny cookie instead of issuing port I/O,
-faulting in probe.
+commit 94b4713389fab7dcb1bd56b497d44a4aa3e83f27
+Author: Vaibhav Agarwal <contectforbusiness@proton.me>
 
-Normal PCI ID matching never binds this driver to such a
-device, but driver_override can force it: the dummy
-override id gives ent->driver_data =3D=3D 0, which merely
-selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
-BAR type is never validated, so probe still proceeds.
+> HID: intel-ish-hid: ipc: reject non-memory BAR 0 in probe
+>
+> ish_probe() maps BAR 0 with pcim_iomap_regions() into
+> hw->mem_addr and later accesses it with raw readl()/
+> writel() via ish_reg_read()/ish_reg_write(); the first
+> access during probe init is readl() of IPC_REG_HOST_COMM.
+> If BAR 0 is an I/O port BAR, pci_iomap() returns a port
+> cookie rather than an MMIO mapping, and readl()
+> dereferences that tiny cookie instead of issuing port I/O,
+> faulting in probe.
+>
+> Normal PCI ID matching never binds this driver to such a
+> device, but driver_override can force it: the dummy
+> override id gives ent->driver_data =3D=3D 0, which merely
+> selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
+> BAR type is never validated, so probe still proceeds.
+>
+> Reject the device with -ENODEV unless BAR 0 is
+> IORESOURCE_MEM, checked after pcim_enable_device() and
+> before pci_set_master() and before the BAR is mapped,
+> well before pci_alloc_irq_vectors() and any raw register
+> access. This mirrors the existing validation in
+> xillybus_pcie and the analogous ioat fix (ioat/xillybus
+> pattern), which place the same check between enabling the
+> device and mapping its BAR.
+>
+> No Fixes tag: this driver never validated the BAR type, and
+> no introducing commit is claimed. No syzbot report exists for
+> this driver; this is a proactive fix for the same pattern.
+>
+> Testing: reproduced in QEMU (GitHub Actions run
+> https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
+> force-binding intel_ish_ipc via driver_override to the
+> ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
+> page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
+> the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
+> 0x38); with this patch the probe rejects the device with
+> -ENODEV and no fault. checkpatch --strict: 0 errors;
+> git apply --check clean. Harness:
+> https://github.com/thisisforlearn/kproof
+>
+> Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
 
-Reject the device with -ENODEV unless BAR 0 is
-IORESOURCE_MEM, checked after pcim_enable_device() and
-before pci_set_master() and before the BAR is mapped,
-well before pci_alloc_irq_vectors() and any raw register
-access. This mirrors the existing validation in
-xillybus_pcie and the analogous ioat fix (ioat/xillybus
-pattern), which place the same check between enabling the
-device and mapping its BAR.
+[Severity: Low]
+This fixes a page fault in ish_probe() present since commit ae02e5d40d5f
+("HID: intel-ish-hid: ipc layer") added the driver without checking
+IORESOURCE_MEM on BAR 0.  Longstanding missing checks are attributed to the
+introducing commit so stable trees can track the fix.
 
-No Fixes tag: this driver never validated the BAR type, and
-no introducing commit is claimed. No syzbot report exists for
-this driver; this is a proactive fix for the same pattern.
+Should this include:
 
-Testing: reproduced in QEMU (GitHub Actions run
-https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
-force-binding intel_ish_ipc via driver_override to the
-ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
-page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
-the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
-0x38); with this patch the probe rejects the device with
--ENODEV and no fault. checkpatch --strict: 0 errors;
-git apply --check clean. Harness:
-https://github.com/thisisforlearn/kproof
+  Fixes: ae02e5d40d5f ("HID: intel-ish-hid: ipc layer")
 
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
----
- drivers/hid/intel-ish-hid/ipc/pci-ish.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/hid/intel-ish-hid/ipc/pci-ish.c b/drivers/hid/intel-is=
-h-hid/ipc/pci-ish.c
-index e7196e4..031bc5d 100644
---- a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-+++ b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-@@ -196,6 +196,11 @@ static int ish_probe(struct pci_dev *pdev, const struc=
-t pci_device_id *ent)
- =09=09return ret;
- =09}
-=20
-+=09if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
-+=09=09dev_err(dev, "ISH: BAR 0 is not IORESOURCE_MEM\n");
-+=09=09return -ENODEV;
-+=09}
-+
- =09/* set PCI host mastering */
- =09pci_set_master(pdev);
-=20
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215075325.1404=
+-1-nekosite@proton.me?part=3D1

@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304073;
-	b=cTZgOS484NaPvPxW2DPgqDwwnojKwmCHLubk5757HXgVRrHQ/kLDrhZO4eShddtADF0p
-	 eWSGQLUD3NPNmjwhFQvySD3c+gSUnHrOdeAMszxTxq0zMAt9G55IjF5ei853mCgvUYAl3
-	 hHli+f5Npe9K+7P3/3zn/q8mNEuu9cFOUN18XBwdxYIerjO3PtB4/gBOQLlxRiRNdhCxL
-	 qzhCmg3jpxo1sumqz7Aqz0fCfobkm8/wNNeq8ohwQ85CIIMQuplrRPLCEYxVG1wVXvRtL
-	 eKj8wkmVTgBl67DU5Gfo2ERQaITXNuRyZkgWaq6j928wwx41HqKAkflFosNMWXAXlqw==
+	t=1797304090;
+	b=MJPN72DFqRTgXb/ZKnYmAHnfPFcjE/9X762yn/TU2s1r2gJsvYvvBbU0N0bWYAxSmHZs
+	 bgMIo1xyEAYVThFdPsuWj6snts/HEOE9O/OEFD9PkclDj0aqWcrDkdtqcGTVAsGCX7quh
+	 m2wAYmDyvnTFBIwVzNQgvbnSJojclCVlkuPKzmYGQrABGuHPW3obbxbwtnXog1eEcd6Kg
+	 HYh7jjBnS3IpO3zA+kkzi810e0rmwqpor6dilygALGyJkFErLmoF5YDAVFsXsO+ougQUz
+	 w0MRpdfLa1Gi2Aoi804cd7EDQzaw7tqowg8hMVMJZVM9Npql+9ka7c59yOJWYAoyBig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304090;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dqeSskyIXqYLy/ZarmD0FznDcGqVbix18/4ZWdwi5X0=;
-	b=p9YArjuA7HIstXt0rMWpGh0k/j5M064lA3OQOiHOhA2EL4zMcxl/wIl4vJOmCKORrdtl
-	 AqTiBvC8O7TcdqSep4M3x8+lVSZcdvbFN15ACTu6hRKcug613gK37N/WlaFUB4Jvydgaf
-	 s9MzwUIgJ493q1sLcUiCpEZ0R8HO9OJG+d7/J8N8lgGtGAiRHmLE7IwgqU4S+Jn11bgaD
-	 kkXqihvLdRYYC+sSYmrdQdt3WsuoQlJU5/A93M6MJbDceSssiMvVnelnBgvJTvjZ3s4Qs
-	 57BRzknK76v/eH9fChdPwh/QaBDSj7Iw69Dbr2Js+EbaOtiOtiVxplamEU+dox/gKlg==
+	bh=zqy4ba3+kob1/C6Z1Fe5NA77g9s8RB5qcKguvQpvcIc=;
+	b=sksydUSSR7bkGvP6ujCERWXcLGuexPO3I96v2GV5ZbawLjD2M1Hgb4d5EoSQwOs5Y5ND
+	 yD8y5AADcuVlQcKVEe0qACsUgtijjJ/lTfub+EHpIrjd/T6EA+J/fQIiI7XCjru84R9qF
+	 WC0OOBkg60TbOcF3WtddJZDrX/msabvWSNxM3FyluAJaNPEBbB5O/Raxdvzbt0321aWmI
+	 qx3m1PsFBpbGQ5U+d2JHbjmFznXO1i/saaWrcbP3AdEkOWcUTRHnMucaHD6LP3Jusox1D
+	 VrmHjtBrX77Gb7q1dSmcVL6GCvb3nwv6pxItPS8MhrhShpl49uYwBu65o2zDPDj0IZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQfn3JDA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRjy6if7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B02606A322
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9E8606A31D
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQfn3JDA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9338D1F01567;
-	Tue, 15 Dec 2026 03:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRjy6if7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1F951F00936;
+	Tue, 15 Dec 2026 03:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797304073;
-	bh=dqeSskyIXqYLy/ZarmD0FznDcGqVbix18/4ZWdwi5X0=;
+	s=k20260515; t=1797304089;
+	bh=zqy4ba3+kob1/C6Z1Fe5NA77g9s8RB5qcKguvQpvcIc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FQfn3JDAHtmd7G0ZK0rnmuF13PPfVdGyEFsgEBRsRsDIsO5TNiijDeGB2tTuXX4bv
-	 S8l7nlZesnpW8MeAF5u5sIbjmr9V2uRQoR23mNbYes5qIZTf2+V47G75Ydj87XVZG9
-	 wvVur+aJDAjrGjaroM6+PvESOziOhKx10Y8EnmxB/H0fwM6qaQ9EWudN6jIkItwFjy
-	 L9Kv8ojF7OK+ESKjXfI3PPQvfmwEzXcOQiosYEDtbiYH+mx/ANcKGzAc02+7nsdXrx
-	 iN4amgwKbPKsZdcei7ouqSiINaxvPLmCuveFSbPq9rBNBHKIcc9FvzpBlOOVuwW2I0
-	 PHjr4vMr0n2qg==
-Message-ID: <sashiko-outbox-269901@kernel.org>
+	b=mRjy6if7QkJNe4n6kCtAb5AJDMmLxFSBTIw1tsOKjK3IneJlX6iHNQejCF8l/eaBX
+	 EOidulppFVfXYBBJaShJ+dIHmatnkS1HUGiVnyHt3wzIIgQBr0bLFgrtM+MA83dlkQ
+	 D2aaEDesLGMLKl1uUi4Vk8lLFn5PnAdjldndnpPV81qBfn+izbQ1FqCjnuq5w6ak7+
+	 6E26daF54hlnSgrP37s3z72tgcdQTphJOuDsQNw2ySOiE6ytxViwuHquTFfgTGcLew
+	 vUhycHzlqRCJ0VSAYB0ex5wscX9zVmKlXbK6XxI7vGWIBw9gdisuq1xTuqvXu6pKz0
+	 m4xAPMAQsbaLQ==
+Message-ID: <sashiko-outbox-269902@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 11/20] HID: asus: add support to force feedback
+Subject: Re: [PATCH v19 01/20] HID: asus: size feature reports from the HID
+ report descriptor
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261215025046.275202-12-denis.benato@linux.dev>
+In-Reply-To: <20261215025046.275202-2-denis.benato@linux.dev>
 References: <20261215025046.275202-1-denis.benato@linux.dev>
- <20261215025046.275202-12-denis.benato@linux.dev>
+ <20261215025046.275202-2-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,166 +61,127 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:07:53 +0000
+Date: Tue, 15 Dec 2026 03:08:09 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] HID: asus: missing suspend quiesce and normal resume FF sync
-- [Medium] HID: asus: UAF dereferencing drvdata->ally in
-  hid_asus_ally_reset_resume()
-- [Medium] HID: asus: ally_ff_work_fn() snapshots packet before
-  hid_hw_power()
+- [Medium] HID: asus: report type mismatch in asus_has_report_id() and
+  asus_report_len()
+- [Low] HID: asus: redundant kzalloc() and dead min_t() clamp in
+  asus_kbd_init()
 --
 
-commit caa1178b19a247dd8a8b8cda36d79dc1efaa2964
+commit 06b825670c4b47d940bb2d55975d1567c02f38f6
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: add support to force feedback
+HID: asus: size feature reports from the HID report descriptor
 
-This commit adds memless FF_RUMBLE force-feedback support for the ROG Ally
-X gamepad interface using a workqueue to send vendor output reports, along
-with probe, reset-resume, and teardown handling.
+This commit introduces asus_report_len() and asus_kbd_get_report() to size
+feature report transfers from the HID report descriptor instead of hardcoded
+lengths, and updates asus_kbd_set_report() to zero-pad short payloads to the
+declared report size.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 3069a4e1f5c63..a9dc12a6412de 100644
+> index e41874df54003..c5faffbccf0be 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> +static void ally_ff_work_fn(struct work_struct *work)
+> +static size_t asus_report_len(struct hid_device *hdev, u8 report_id)
 > +{
-> +	struct ally_intf *intf =3D container_of(work, struct ally_intf, ff.work=
-);
-> +	struct ally_ff_report report;
-> +	bool update =3D false;
-> +	int ret;
+> +	struct hid_report *report;
 > +
-> +	scoped_guard(spinlock_irqsave, &intf->ff.lock) {
-> +		if (!intf->ff.update)
-> +			break;
+> +	report =3D asus_find_report(hdev, HID_FEATURE_REPORT, report_id);
 > +
-> +		report =3D intf->ff.packet;
-> +		intf->ff.update =3D false;
-> +		update =3D true;
-> +	}
+> +	return report ? hid_report_len(report) : 0;
+> +}
 > +
-> +	if (!update)
-> +		return;
+>  static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, s=
+ize_t buf_size)
+>  {
+> +	size_t hw_len;
+>  	int ret;
+> -	struct hid_report *report;
 > +
-> +	/* Output reports take no runtime PM reference: resume the device first=
-. */
-> +	ret =3D hid_hw_power(intf->hdev, PM_HINT_FULLON);
-> +	if (ret < 0) {
-> +		hid_err(intf->hdev, "Failed to send force-feedback: %d\n", ret);
-> +		return;
-> +	}
+> +	if (!buf || !buf_size)
+> +		return -EINVAL;
 > +
-> +	ret =3D ally_ff_output(intf->hdev, &report, sizeof(report));
+> +	hw_len =3D asus_report_len(hdev, buf[0]);
 > +
-> +	hid_hw_power(intf->hdev, PM_HINT_NORMAL);
+> +	/* The payload (including the report ID) must fit the device report. */
+> +	if (!hw_len || buf_size > hw_len)
+> +		return -EINVAL;
 
 [Severity: Medium]
-Can snapshotting intf->ff.packet before hid_hw_power(PM_HINT_FULLON) allow
-a stale rumble report to override hid_asus_ally_reset_resume() and leave
-the motors stuck on?
+Can this cause a regression on devices that declare report 0x5a, 0x5d, or
+0x5e only as an Input or Output report rather than a Feature report?
 
-hid_asus_ally_reset_resume() clears intf->ff.update and calls
-ally_ff_off(), but it cannot cancel a packet already copied onto the stack
-in ally_ff_work_fn().  If a stop-rumble request arrives while
-hid_hw_power() is resuming the device, reset-resume wipes out that newer
-update as well:
+Since commit 62fc76876294 ("HID: asus: Do not send feature reports larger
+than declared"), asus_kbd_set_report() fell back to buf_size when no feature
+report existed and capped longer payloads.  Now asus_report_len() returns 0
+for missing feature reports, causing callers to fail immediately with -EINV=
+AL.
 
-CPU0 (kworker)                    CPU1
-ally_ff_work_fn()
-  lock(&intf->ff.lock)
-  report =3D intf->ff.packet (on)
-  intf->ff.update =3D false
-  unlock(&intf->ff.lock)
-  hid_hw_power(..., PM_HINT_FULLON)
-                                  ally_ff_play() (stop: 0)
-                                    intf->ff.packet =3D 0
-                                    intf->ff.update =3D true
-                                    schedule_work(&intf->ff.work)
-    hid_asus_ally_reset_resume()
-      intf->ff.update =3D false     <-- drops stop update
-      ally_ff_off()
-  ally_ff_output(&report)         <-- sends stale non-zero report
+Meanwhile asus_has_report_id() still matches Input and Output reports even
+though its callers only gate feature-report paths.  On the ASUS T90CHI dock,
+where report 0x5a is an Input-only item, asus_initialize_reports() now logs
+-EINVAL warnings on every probe and reset_resume.
 
-When the rescheduled work runs next, intf->ff.update is false so the stop
-packet is never sent and the motors keep vibrating.  Acquiring
-hid_hw_power(PM_HINT_FULLON) before taking intf->ff.lock to read
-intf->ff.update and snapshot intf->ff.packet (dropping PM_HINT_NORMAL if
-there is nothing to send) would close this race.
+Similarly, an XG Mobile interface declaring 0x5a without a 0x5e feature
+report now fails asus_probe() via err_stop_hw.
+
+Commit "HID: asus: add support for ROG Ally handhelds" later adds a !hw_len
+fallback in the report helpers, but asus_kbd_init(), asus_kbd_get_functions=
+(),
+and mcu_request_version() still return -EINVAL when asus_report_len() is 0
+and asus_xgm_led_set() still checks ret against asus_report_len().
 
 [ ... ]
 
-> @@ -2635,6 +2792,23 @@ static int hid_asus_ally_reset_resume(struct hid_d=
-evice *hdev, struct ally_intf
->  		return 0;
+> @@ -681,19 +768,20 @@ static int asus_kbd_init(struct hid_device *hdev, u=
+8 report_id)
+>  		return ret;
+>  	}
 > =20
->  	ep =3D ally_get_endpoint_address(hdev);
-> +	if (ep =3D=3D HID_ALLY_X_INTF_IN) {
-> +		/*
-> +		 * Drop a pending rumble update so the off report cannot race
-> +		 * with it and leave the motors on across resume. No PM
-> +		 * reference and no cancel_work_sync() here: reset-resume can
-> +		 * run inside ff.work's own runtime PM get, and cancelling the
-> +		 * work from there would deadlock.
-> +		 */
-> +		scoped_guard(spinlock_irqsave, &intf->ff.lock)
-> +			intf->ff.update =3D false;
+> -	u8 *readbuf __free(kfree) =3D kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERN=
+EL);
+> +	u8 *readbuf __free(kfree) =3D kzalloc(hw_len, GFP_KERNEL);
+>  	if (!readbuf)
+>  		return -ENOMEM;
+> =20
+> -	ret =3D hid_hw_raw_request(hdev, report_id, readbuf,
+> -				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
+> -				 HID_REQ_GET_REPORT);
+> +	ret =3D asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
+>  	if (ret < 0) {
+>  		hid_warn(hdev, "Asus handshake %02x failed to receive ack: %d\n",
+>  			 report_id, ret);
+> -	} else if (memcmp(readbuf, buf, sizeof(buf)) !=3D 0) {
+> -		hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n",
+> -			 report_id, FEATURE_KBD_REPORT_SIZE, readbuf);
+> +	} else {
+> +		cmp_len =3D min_t(size_t, sizeof(buf), hw_len);
+> +		if (memcmp(readbuf, buf, cmp_len) !=3D 0) {
+> +			hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n=
+",
+> +				 report_id, (int)cmp_len, readbuf);
+> +		}
+>  	}
 
-[Severity: Medium]
-Can dereferencing intf->ff.lock here cause a use-after-free?
+[Severity: Low]
+Does asus_kbd_init() still need to heap-allocate readbuf or clamp cmp_len
+with min_t()?
 
-asus_reset_resume() loads drvdata->ally with rcu_access_pointer() and no
-rcu_read_lock(), relying on a comment that hid_asus_ally_reset_resume()
-never dereferences intf.  hid_driver_reset_resume() does not hold
-device_lock(&hdev->dev) or hdev->driver_input_lock, so a concurrent HID
-driver unbind can unpublish and free intf while reset-resume is running:
+asus_kbd_get_report() already allocates its own hw_len-byte DMA bounce
+buffer and copies min(buf_size, hw_len) bytes into the caller buffer, while
+asus_kbd_init() only inspects sizeof(buf) (16) bytes.  Using a stack buffer
+u8 readbuf[sizeof(buf)] avoids the extra kzalloc() and -ENOMEM path.
 
-CPU0                              CPU1
-asus_reset_resume()
-  intf =3D rcu_access_pointer(...)
-  hid_asus_ally_reset_resume()
-                                  asus_remove()
-                                    hid_asus_ally_terminate()
-                                      rcu_assign_pointer(..., NULL)
-                                    ally_free()
-                                      kfree_rcu(intf, rcu)
-                                  <RCU grace period completes>
-    spin_lock_irqsave(
-      &intf->ff.lock)             <-- use-after-free
-
-The HID_ALLY_INTF_CFG_IN path below also dereferences intf when it
-schedules &intf->resume_work after sleeping in
-ally_gamepad_check_ready_locked().  Taking rcu_read_lock() around the
-non-sleeping dereferences (re-reading drvdata->ally with rcu_dereference()
-each time) would keep intf valid across the access.
-
-> +
-> +		ret =3D ally_ff_off(hdev);
-> +		if (ret < 0)
-> +			hid_warn(hdev, "Failed to disable force-feedback: %d\n", ret);
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Does force feedback stay active across suspend and non-reset resume?
-
-asus_driver defines no .suspend callback, and input_dev_suspend() does not
-stop EV_FF effects or ff-memless timers.  Because ally_ff_work_fn() drops
-PM_HINT_NORMAL right after sending a long-running rumble packet, runtime
-autosuspend or system suspend can leave the motors vibrating and allow an
-unquiesced ally_ff_work_fn() to submit output reports while the USB
-interface is suspending or suspended.
-
-On non-reset resume, asus_resume() schedules ally_resume_work_fn(), which
-also does not silence or reconcile force feedback on HID_ALLY_X_INTF_IN.
-Adding a .suspend callback that quiesces intf->ff.work and silences the
-motors (and re-enabling intf->ff.live on resume) would handle both paths.
+Also, asus_kbd_set_report() already rejects buf_size > hw_len with -EINVAL,
+so hw_len >=3D sizeof(buf) is guaranteed here and cmp_len is always sizeof(=
+buf).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215025046.2752=
-02-1-denis.benato@linux.dev?part=3D11
+02-1-denis.benato@linux.dev?part=3D1

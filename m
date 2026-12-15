@@ -1,97 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797295994;
-	b=TX4OpdzKGwKWpF0e6AoeqpWAu3wGA6MPRpEjSwS2L+fHJCtjezuFleBoFP3+x6zhqopX
-	 dCfsSpaUW+ivu6FEX7ojtn+FY9gFmBULg96Mkpu5iJByT3SG5qrc8zD8+dFZ9QfDXLg16
-	 s6gQonkcZyNrJlasaNZ+C2fOVrnv2voWoThCmk/PS0u2yJt19+Z5gZe2HrWmgMg0EIdzA
-	 83sWZXlWcIIdtJhXUOAeO9JpICMj2ylPSCTSEoQJlCOu+4tepGZKrnB16I6IU0mRRYVuF
-	 4fR0fmMy6Tz5YYaxnzAWJYQMn8HXbMzdAf7QMHcZuXJXzYYs7fy8XaSd35uh30jzg/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295994;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Hyx+Kz2R7QHzQiltm/Wp2P4oC0xCxJHXkWITbxEnpMM=;
-	b=eaiPjRpdXp/miGN9+maHq/VEvi0rTWXx/D5Q693UspSs8EIGcSsuGsn2INBdgTlbKR9o
-	 WVzhx1GemkV5idAb6TXN6cd8+JYQ3pqEVuZN8lkSc15kMdrDDoMnNseuAfJ+MKcKIR9q6
-	 A5psd0NovYegBAgBMwD+dyrrhzZJfqFnDtgs9q0vDlLZLx3fTchehYWzqsqQ3lP2f5IxC
-	 m6FgLnGs2zLij8EbzlI3TOJO58cBSDfkk5pU4etUKx8KmLs2we0cz4mnFkWVjPxSstRXM
-	 MXpMYw5qTiElY+590tBtl7uYNReOIVXDCyNs9EFIQFr9QuIYJOGfed7XeiSz/u6tIUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=kcDnPaIB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.8
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19012008.outbound.protection.outlook.com [52.103.23.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797297001;
+	b=4L6F3tNzcmgTGpsNrhnvPW1JWhb320anra325AJuc837UXjhYThmgeiXa7+ZhVtLFoMW
+	 nhiWA0Mo+x8HWKwTXUSM6eFqdRxLzCxjYAPjL9C9bIkTCSeoKuRm7rdNiSl4a+f0cWVzV
+	 bGY4Tciz6eIBgIzSJ/JOOtWT+W+y4XbmqwtWXbE9xxUYBb5/058sndXLIZ/M5phFLtR0J
+	 wqPdi0riEguJpyMI3GbWFYk30t0unWefFrabXum9HYV6tcfFii3VEZ4hX/jPUB/Zzcjfn
+	 w1Q+TjTFCEvZHD7YZV09HGSOEOopUdtjxUQB6uZt3GRlffBFhA5lU5M0OYlMlt4UsCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297001;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Content-Language:
+	 In-Reply-To:User-Agent:From:To:Cc:Subject:Message-ID:
+	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=InqX8QPhqO3YU4dMhyt1nyaCgm5c/k9eprv2NTG6A30=;
+	b=1n3zcOw6uNeP3WE+GUw12e+4ck1WDrdDDN0Ii64s6AqZeXoj5clS5vIVHT3OQBtUA91L
+	 xsxFDrUt2YE8PeOW9/E0tTDrylv0eQsmo5fafFGrB225N6EYxOeoubBWcAUrDzWnKdiqf
+	 hey8EmMPFL4C7881QuRDu51SsMcdnKGWTLU4l1RanNboDTOxgGY4XjJBozI7etjsdq+hK
+	 uqxlSLnEjO8+szmUSpw6mmRRlwd2L7zUX2fzAo0RJIbzX0MWJQlf8dVCBO6Qhs5TQzaE6
+	 zXvh0bXqtERp4CuvyJTkIi2Z3+DHmWPedqA3pvjb2ROO3c1R54SGneeWrUaa1pk7QPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=salad.best;
+	spf=pass smtp.mailfrom=rsend.salad.best;
+	dkim=pass header.d=salad.best header.i=@salad.best header.a=rsa-sha256 header.s=resend header.b=gqjBc+jp;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Yv6GFWY+;
+	arc=none smtp.remote-ip=23.251.234.55
+Received: from e234-55.smtp-out.ap-northeast-1.amazonses.com (e234-55.smtp-out.ap-northeast-1.amazonses.com [23.251.234.55])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02354606A6AE;
-	Tue, 15 Dec 2026 00:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02354606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A697606A322
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 01:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A697606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=salad.best
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.salad.best
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=kcDnPaIB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AKbsXdJGluvCf+pMWGR4hlorpEy1IrbUQInjzcbZduDkA7RB2ttC0d+aIj3g9rWnw8WsPq9/ApYwLkPuohKiLn/GjqzCGjx16OFqjHltBxTpQuvS1jZxT+PqHWO8E/Z1r2PtWvhtTeMRWGxm6z8mvgsHuVh1o/l8z0LUnLli0CWu7eCzCsimJdQpb11JgenuQhV//6KPbO3Jw7diOx9RrcWlBwKX3JXz806WjVL+3vlM/u6j50FcoKukte8SC6eV6/OJcHZSHV95BTd7j8qo0wO1bBx76yAjrZJskMvS2/AG7Cgarci93v/2PHJsly1DWoF+/fi2QkbWT1masv08Qw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Hyx+Kz2R7QHzQiltm/Wp2P4oC0xCxJHXkWITbxEnpMM=;
- b=mrr1Ot7Y10BN/0njhgRy8gDCaZkPgtS3yw5Y/roFMHhxcMJNcNlYIvHlaId/CXPE57vvj78GiP7+VZq+gMMdmTPLwZjfP/huHH2SkR2cfr4c3Koxtv5nQn9VKpVlzX2dxGOP/z3LK3SfxBR7LlJx4jmzzjaNxs7WyXQWiXlnMLMFg8oh1JQeBxiXoJDexrm3f+2PYGjeNugcdvtxdY5ULlTITnO+/C1YVhaL0pVdcTtJdTxDpmPUJXBhd89HC5MoWPjEoXOwH7vBSUmof3uKPNAVDvmqVh8NUzXrkE/PoGANdkU/AcGLRF5am2dieHzNqLI3Jll/ATeVYdSi13Bz+w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Hyx+Kz2R7QHzQiltm/Wp2P4oC0xCxJHXkWITbxEnpMM=;
- b=kcDnPaIBu24xTFsQIpnP4xjKXYNeHoqVZOd65Ae1KQRmEv7FnDpMaxGJBM7SKzM1AHI1FWCcgqDKX8jfgc3IktDRSqKxN1tjCOvrWRL+5tYxFzJlNFkL2Ft/gSLMC0Qsjsv2JiyPgX6RZMEaNdBjYVWFJi5RZXu0nok1LCI94RYIdz4/5usCw/IinNHNjV86L/eAW9wHXoWD1nKBF4mdH+G0VFt6Rg07YKNZ0oK+deEo/T4+5LE/Ue0CPmYpsoaqKJ0IOnNFk74k6x6AgYzzkrpIdcOkkKCEAOOFcM9JSn8kHtU2BEQNYRWfaibBe3Fa8RQ7DLNwEknELn0bvBjt5A==
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
- by IA4PR12MB957498.namprd12.prod.outlook.com (2603:10b6:207:100::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 00:53:12 +0000
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.018; Tue, 15 Dec 2026
- 00:53:12 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: Jonas Malaco <jonas@protocubo.io>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Subject: [PATCH 07/10] hwmon: nzxt-kraken2: remove initialization order workaround
-Date: Mon, 14 Dec 2026 18:52:28 -0600
-Message-ID:
- <SN1PR12MB25280C8A84F53027CADC9F4FA55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-References: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH0PR08CA0004.namprd08.prod.outlook.com
- (2603:10b6:610:33::9) To SN1PR12MB2528.namprd12.prod.outlook.com
- (2603:10b6:802:28::33)
-X-Microsoft-Original-Message-ID:
- <20261215005236.14062-8-chernyakin.victor.j@outlook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=salad.best header.i=@salad.best header.a=rsa-sha256 header.s=resend header.b=gqjBc+jp;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Yv6GFWY+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=salad.best; t=1797297000;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=3Q5ua3AurQt8+H4KnQrklGe5LCRcIRJbqGxJ3Swy6YM=;
+	b=gqjBc+jpmumWD35RToP9VWNVw7s+UjqIpEv7VMq6TkxfBXUQLWcA045c34zz6NnE
+	ML0kTKcdmPv8uSK0gjzvPD9BhWnILmnIh3FGsgkVFTz31hZULE94DbyTDG/QJR4fRO/
+	xsMJ6QZRJsvPNNNCDK/V3APKvyuZ7ZEKAjsfPE+I=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797297000;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=3Q5ua3AurQt8+H4KnQrklGe5LCRcIRJbqGxJ3Swy6YM=;
+	b=Yv6GFWY+jzrOCPqdk0VjJtUfIH42UIWre3jL1o/0HhJh1M5P++OHPqPYI8w0zX7L
+	+OK1ZMBR9zv1qvp57JoOCdve+JpXgNTq4D6TFrpCvvR0bAQpXReVmw/rJYOlQUPX00d
+	ALopjygi6Wi7FyKEwpPcsx0rFRoPeAxiw95Tmnqo=
+Content-Language: en-US
+In-Reply-To: <e1e437a68928e656f0cb1a34d174d5d2@gmail.com>
+User-Agent: Mozilla Thunderbird
+From: Tom Song <cucumber@salad.best>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org
+Subject: Re: [PATCH] Input: i8042 - add quirks for MECHREVO Yilong15Pro
+ GM5HG7A
+Message-ID: <010601a2773fcdc0-9c9ad012-019f-4aa3-a163-bf655c4ce612-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 01:09:59 +0000
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -101,109 +70,70 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|IA4PR12MB957498:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3d984a58-ab0b-487d-fe87-08df5a45cb17
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|16051099003|24021099003|51005399006|4140399003|25010399006|24121999003|22091999003|8060799015|41001999006|5072599009|260925184616899003|19110799012|15080799012|23021999003|40105399003|26121999007|261111164911599008|440099028|3412199025|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?gMTntySG8PUUbP4yOgz6eosIsX3lISMntq2gEN+sz2lf1uwvTWICnj2yW6VG?=
- =?us-ascii?Q?lQWxvxYeaTYY7/zIYNJH8sb3KyIDzbZto6nmmriTJmyUQLhSUxxWLrXa1YUZ?=
- =?us-ascii?Q?tV6M0iZ4wkxrtHSdLMnT/liHhXvmJRLARgNhiGiK2de1UN8TIFgBtkXGsXms?=
- =?us-ascii?Q?CChkqY8g/+hAdI/oR7HGrDo0bmoVxiilHcZ1LTwmmzADn6Pg8Fy7f8+KTl2c?=
- =?us-ascii?Q?Ft10okjYld8Ywb6Tlxj4rmwFpV/cPA9LOM9wCmORPo/DDx0/TWODDNmCWOrS?=
- =?us-ascii?Q?CuDxcg/XKpRHvwpbQKJfUko+Dy2VgZBpuexCeRXQQ9XvtEIp2GxSBTbLfxcI?=
- =?us-ascii?Q?lxQuLt4Ulz2UdWKVffuJb1qfwkFmNVd93+ZtEsEwPRrq3UjKMfRLdzFVSzkw?=
- =?us-ascii?Q?y//8tienAoIDpMtg+OnfU4Q/0Z+HauU8sTQDi5gjTg+07dD+uejuxsPeFJyt?=
- =?us-ascii?Q?v01T3DC2SsePeSxc857D5hP5oIXsnPNaVitT7OiZB05rAEyZ3eactpToxbEF?=
- =?us-ascii?Q?BWZhVQ4zyAFlHsHZNxOvi1LvU8Yfn8Ek2pad/eH77ipMGCH6ddxQzqgP1RyE?=
- =?us-ascii?Q?j0HgcTa91DE79ELMHlreRY/Jcwj5SfNxipAgEcDb+nk19f0Rp2Bpx1+kAMeb?=
- =?us-ascii?Q?C8V6r7lSIZDc4PoiPNNuw6BAgalKj8QiyoiVujMxoXEFihBzkigq2KkJsRpo?=
- =?us-ascii?Q?QCKHQQG8CgVVQwIgQfSy/dRa0a4NjYWjFNjinzf34sO8giF2VMws13s5Z0s0?=
- =?us-ascii?Q?A/fxIDY4ANDZHGFn/zwUdY+0Q5hYIMVabiykPsl0KO2AaKYVMgCdv4eLvPpr?=
- =?us-ascii?Q?BriHz03qdjfc2LkvqoDInTC6i767gukgApa+YxisQ2tiprwrHyW9otosAMed?=
- =?us-ascii?Q?IEzA2fcMQ8j/MEGXX9konb1D0NWwrXWSQtDHAI71S4lM1xBj7jz4cKXr18mo?=
- =?us-ascii?Q?wT1vJXlTXrcFgHXmOIYzw8+/rAhN7xIhLe2UQ9YyJ61m5Yd7l0Y1O+FYJ+lY?=
- =?us-ascii?Q?YdJMD/2Ys3uNkU5mu+9dmyjqiV8UZu3z5F0KSM4MmLtH2U0NWDmznHAnywua?=
- =?us-ascii?Q?vXP31rgF1EYTQbtNsqX4YyY//AafSGQaZmknt1UcZ8dVEOyBywajXTUVZte0?=
- =?us-ascii?Q?xl3lGcmQONMy?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?sHIXEd7eMRjsTQqPkw5AgG5GARXoVysxY3U3n96s53YP7qIQARdhjA75bmOR?=
- =?us-ascii?Q?sqLuuAWJWkM3/qVpHcvaKNWzURTsZCv6zZInPFj91USlvJFg20OeLj0qa3yY?=
- =?us-ascii?Q?oEfvFS3arsxALdev1vdlU+BJIyxSrTXm2BY/B93PKdBxqZfs4MDDIXVSNB4E?=
- =?us-ascii?Q?1Q3FR+2f5jBUIP2Y63sQnOosAAHJh7YxYIEAZMuAODavxy97I5oXe5BCeKOB?=
- =?us-ascii?Q?Nqq789pIJlhEoJdeFvcoR9CxzSzx96+6rBvMUpBzSDYDAwaJLaDbC045c14K?=
- =?us-ascii?Q?qZQgG0Mf21bVg8stOun/mOT2L2J/bS2jGgZFrFTZA4fLRaeouBgXNscHCn7T?=
- =?us-ascii?Q?1135ZRVrIxawTL8cfa5SAEEvy/3QxgWiHL+dW3ryYT03F1WLEfloHg+ZW2wZ?=
- =?us-ascii?Q?riW99eqAefCUiYHh5MbHOfXrdZDQO1pp42j/xREpx2gQi9me8XxhiYjcssas?=
- =?us-ascii?Q?M83NupGyQEpQ/bcHYnfv9XnTvDygZtz0OhT75Eta2mY+gZE0fZK8UCsePZf0?=
- =?us-ascii?Q?7sU/3XIvV/qigZDUPTqXSg1gqlh2guZ/0STlnrPm+1hp8ghwGDRILKn1uXEU?=
- =?us-ascii?Q?9koeQG37ZLk4j8X4aXTqzi2m5BR6UcdCPBM7bpt5KRoaVRirN53BAMGPOfUt?=
- =?us-ascii?Q?nJTFDobWu63ueu+JYC+ZK8rrIgrPbi2ySZ9/9CknQm4DsedyIQaoVeI5NSwP?=
- =?us-ascii?Q?BYbmgQ3Bwzo6Z0D83xIJaR9Z1lGtLbQB1aJCSkKfJrVpezKaOoaKmihHoWUI?=
- =?us-ascii?Q?RmrAHAR+tihBLvIqYH9C+jmk35Vwz4yGJ+phScjS7KC+TWdEG+ko1jn93TVw?=
- =?us-ascii?Q?hG1q2mzGcfjd8ZGls7cCXxSqcxLaDScn0fVSxCm08bgwMyGTrNTc0R1VM5cq?=
- =?us-ascii?Q?MI6cIboGn8p+hnCTxW44QNEm+WOaXf5P58ErkABdcRi6aUJ4WCewo+sfoZ65?=
- =?us-ascii?Q?y9kbxiJk78h96auPXg6NRDsTHms2ZXy8KXH0uBuUfJxFQhgBBRLPGnVUI0+1?=
- =?us-ascii?Q?+dGUaX3gNP17xDHkenRwJPifhu/4OUuGVn0UrWYLXgks2Qd3/DjNzWAaW1X5?=
- =?us-ascii?Q?QNClxZd8jwp4BGkfLtba/BkLtu5JvgFHK6BA5+0AqLYerMXkCLHVlye7MnSc?=
- =?us-ascii?Q?ePrWQ23xCFubbeeuVHMzTNy7QjSx5WEGyHKtp5FfTSF6cjKXybGebCHLn15Z?=
- =?us-ascii?Q?rgx/k/e7HLUvwxKp+DqnZp+mhOuUBRkoFZlyhjtYajlDg/DFSZcrfEQrXpdl?=
- =?us-ascii?Q?+8miG+2R3Fy1BaJRH917PRvdEk/4K0biju4IIt9/bL6PWQoGhZmHadeoCHte?=
- =?us-ascii?Q?jegXQRbn3jvI/IqMNd0oecj2XA+F2Od7yrDu31PnqF46CkyP77cpUOdnkBDp?=
- =?us-ascii?Q?e5VJb6+SOofVHIB9eXJpZ7rdXDSXyjpaX8K5nBZRJwo/e00FAw=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d984a58-ab0b-487d-fe87-08df5a45cb17
-X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 00:53:11.9429
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB957498
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.vkppJ9x5t2DuvdSH5ZXzANjr8AljdeBDpPuU9wM/nt7FZz0nJMqQ6CETtip9Jp2JB27nxEXwCxjs9N5jemIFowxwtEXGTBTzJOsGDpRL3CD+GBiG04VNk/Zw2zit5T+KZ+vVlOvqe2e7MPeudozrRkGEc465m/xb1Z9URKXy4AHOJgQBVVXJaafCB/FNurbr:1.ap-northeast-1.TOS0vxEE3Ar6ai29fkp2i/jb+l2iigajCGeLfF7S3sk=:AmazonSES
+X-SES-Outgoing: 2026.12.15-23.251.234.55
 
-This driver avoided using module_hid_driver() so that, when
-built into the kernel, it wouldn't be initialized before the
-HID bus has been registered. The init priority of the HID bus
-has now been increased, making this workaround unnecessary.
+On 2026/12/15 03:10, Dmitry Torokhov wrote:
+> Hi,
+> 
+> On Mon, Dec 14, 2026 at 05:36:03PM +0800, xbtom via B4 Relay wrote:
+>> From: xbtom <cucumber@salad.best>
+>>
+>> The MECHREVO Yilong15Pro Series GM5HG7A laptop (Tongfang GM5HGxx
+>> chassis) experiences an unresponsive internal PS/2 keyboard after
+>> resuming from s2idle suspend, reporting:
+>>
+>>    atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
+>>    atkbd serio0: Failed to enable keyboard on isa0060/serio0
+>>
+>> It is not matched by the existing "GMxHGxx" entry because its BIOS
+>> reports "GM5HG7A" as DMI_BOARD_NAME. Testing showed that i8042.reset=1
+>> alone is insufficient; all four quirks (NOMUX, RESET_ALWAYS, NOLOOP,
+>> and NOPNP) are required to keep the keyboard working after resume.
+> 
+> Did you test the quirks individually or in smaller combinations, or only
+> i8042.reset=1 alone vs all four together? On s2idle resume i8042 does
+> not reset the controller, and i8042.nopnp skips ACPI/PNP handling and
+> can also cause i8042 to probe an unused AUX port. Could you please
+> narrow down the minimal set of quirks actually required on this machine?
+> 
+>>
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: xbtom <cucumber@salad.best>
+> 
+> We can not accept anonymous or pseudonymous contributions. Please follow
+> the Developer's Certificate of Origin rules in
+> Documentation/process/submitting-patches.rst and use a real name in both
+> From: and Signed-off-by:.
+> 
+> Thanks.
 
-Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
----
- drivers/hwmon/nzxt-kraken2.c | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+Hi Dmitry,
 
-diff --git a/drivers/hwmon/nzxt-kraken2.c b/drivers/hwmon/nzxt-kraken2.c
-index 034698232758..8813d7d0131f 100644
---- a/drivers/hwmon/nzxt-kraken2.c
-+++ b/drivers/hwmon/nzxt-kraken2.c
-@@ -205,22 +205,7 @@ static struct hid_driver kraken2_driver = {
- 	.remove = kraken2_remove,
- 	.raw_event = kraken2_raw_event,
- };
--
--static int __init kraken2_init(void)
--{
--	return hid_register_driver(&kraken2_driver);
--}
--
--static void __exit kraken2_exit(void)
--{
--	hid_unregister_driver(&kraken2_driver);
--}
--
--/*
-- * When compiled into the kernel, initialize after the hid bus.
-- */
--late_initcall(kraken2_init);
--module_exit(kraken2_exit);
-+module_hid_driver(kraken2_driver);
- 
- MODULE_LICENSE("GPL");
- MODULE_AUTHOR("Jonas Malaco <jonas@protocubo.io>");
--- 
-2.53.0
+Thank you for the review and for pushing me to test more carefully.
 
+While trying to narrow down the minimal i8042 quirk set (especially
+when waking via the lid or an external device instead of the internal
+keyboard), I inspected dmesg more closely with all four i8042
+parameters enabled after a cold EC power reset. Even with all four
+enabled, although the keyboard still worked after resume, dmesg still
+showed "Failed to deactivate keyboard", "Failed to enable keyboard", and
+"Spurious ACK" on resume (along with probing an unused
+AUX port due to i8042.nopnp). Testing smaller subsets also continued
+to hit resume failures.
+
+On the other hand, testing amd_pmc.delay_suspend=1 (both on top of
+those parameters and on its own with all i8042 quirks removed after
+another cold EC reset) completely eliminated "Failed to enable
+keyboard", "Spurious ACK", and the unresponsive keyboard. With only
+amd_pmc.delay_suspend=1 enabled, it only occasionally leaves a
+"Failed to deactivate keyboard" message without affecting input.
+
+It looks like the underlying issue is on the amd_pmc / EC side rather
+than i8042. I am withdrawing this i8042 patch and will follow up with
+platform-driver-x86 regarding delay_suspend. Thank you also for
+clarifying the real-name DCO requirement for future submissions.
+
+Best regards,
+Tom Song

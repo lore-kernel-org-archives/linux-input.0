@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797332767;
-	b=wmVRyeWm1LST88dlxcF5rrggBxPuYwwleXTIUFGcRgvdbnlh239n739JBOIq5ZdSA9Yh
-	 inBBqDc5GMn81UHHUwdm/U9DKTHzxWYg4lLO0yKr8chzuNNiQ9cVQaBPaU12/v72Cv7nC
-	 0uWtnUm0o59Q2ZX62twGHLu3pg5hgogFseRolJyV5E0Z0HwPnlKIxJuXUrjb+Boph85nr
-	 1bT3viRbrtzffARc6rpmcZAz0Bt+c1Q9HwJfujelt566Kk33UmF1zKRJX3qWEu+DlKaRX
-	 2UF6ZiDTol8NJXT3q8sHB7Zn96miT5z11tAQaGoLu3jWdUGc7QOHZfX6BAhqj10ya2w==
+	b=2ivZoKd6LdMaC7ZDd80MHlLrx7uAU1WTNDvrO/XyqgkVdS58ylkt3jrLpvQweq9r97PB
+	 wKRs/IRaiJeoEF9R3WCKj3J+LhTUTeYhPL0IEVk8W8H5fTNDuSroWABEnF/DzsYyxvTtL
+	 55v7kj/Bx+ePnY3MKhafY9/2Moq6ocO491lz3dbqhcXD8r9k55drQD0QNMazG29mf9JiG
+	 ckDamBc70uJ1GPq1qG7QlYnGPgHyY0OVfQ+UWquMHm8cIKq2lGVqWFhl1PtBVtbJpUUOY
+	 RFwkfphVU2soSfNzCAPSuZ9fI8UM/nrQ84QPuORJwTgq0TaLKuL5RivQYMk8Vk1PZ2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797332767;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
@@ -13,82 +13,82 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:X-Developer-Signature:X-Developer-Key:
 	 Content-Transfer-Encoding;
-	bh=bqhFnDOnMJIj6OOVZ4HwWZ8wlpJPSVFLVMQnEoHRopo=;
-	b=FcDUrbfzTQYlN+6zBFzneElavn9/Xr+NrqLEJXEFT7RUG1T+taDKm5iZkXDULUCZFPUz
-	 IaemqWnWmhde7JfeFJfzFVAgo1n9yxnbE7AXYnNyq55yTE3Rrov+fZU4C553LZcsH1jm7
-	 TzO1yEOqg6YBq+VPfu208QZ1ibBd01cRrQAtZP1Q2jKHdn1P91zMqUuo/Jzbr6nTH/7Jt
-	 m8umcz99C2Oj8jPHJB8BUnOwl+2SuxL4mfC2vNklT1w1qf2+lv6zCHDYhqda9FBisIYld
-	 t2T7UDh1LlTMUV7kGivCFL4RiOB9lV65WNKA6BMVZeA7cYrnYW3+eIjbHJS/BdXovNA==
+	bh=HuyER6zzRDHto3lVtB9XwIByBAouJSgNs1PhNy04mv0=;
+	b=DOebO8fLBz3N4cejo5czJVK0/NmUgKGe+hqxM5n28ZmDA/Liu0pFk3TNhsmhrxCHubto
+	 e0/2q/4MPW1xX8sr7cVBK83FDQ5k9GHlMEWwfNbJeJ/Ki8GqhsJRNKrcurj4pP+IDzTAI
+	 rUtv1aJeKYThKufaisVpIYmXP6e7m+Wgf+gog88WZyshdR0CuJbDt7b/qyQD6hFjI1e8Z
+	 k9YQ6cvUbku664Bs6tOMH3zIBFgPfIimCbGpxDAyWK0FALY5jv1eOIeFg5yE0hfKgF+oj
+	 AAXExlHTQE6SK5UfWTb/Mlp6UUUd9HZxxOK9Zz5fgV+Ez1jj8q8ZzCsnS/kGRh2Jj9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VZnd5ft0;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=a49Nqxwn;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250EF606A68B
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 11:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 250EF606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A53606A693
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 11:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A53606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VZnd5ft0
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5588e01920so175141366b.0
-        for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:06:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=a49Nqxwn
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c413d329b5so746157a12.0
+        for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:06:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797332760; x=1797937560; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797332763; x=1797937563; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=bqhFnDOnMJIj6OOVZ4HwWZ8wlpJPSVFLVMQnEoHRopo=;
-        b=VZnd5ft07z9yTWSb5G3t9DD/SbFJyfZkKJE0ILq9DkWhzaYrF6E5Q/DHYmji/TiDbP
-         1gjejnhjS5wiS+BMqClL1NPRgcf9YLp1HZDM9K7qj9s8OHw3nj6vCd9IS2P44JnUhGvx
-         VjJ8AxURVBaJvWqtcgfsP5lO3IxASNW+8YBf+1zoIuvcm/JZaPG7Kh1Uq/iEPIaT9kPH
-         TWj6QveqPI/mAdXPVxp0DOeHGHhJ+5KPOyowMCcJTYvdBlVlPl1jICQD97y3blF4u9Bx
-         UyAO2F1IlFnauH58Kh0Jl2gQ3kGsZqMQpoMVJ0pif+IoJEezZz8TDh2e5OSeOUqtt+sp
-         8mRw==
+        bh=HuyER6zzRDHto3lVtB9XwIByBAouJSgNs1PhNy04mv0=;
+        b=a49NqxwnK1QTnv/ghzQ/X7fBfWum4rXby0q/nwkwH8ipXH8RCmFt0mo0DF2YG+ktIJ
+         kOfPKlPtbk4THGrXiniE38D6jPjJFhSTE917oblBmmAXQt3JARnusuoX9dk23+Rdm0ZC
+         xkMWG5pLGjG5v6/k/t18DNDaZO95A7y3BOAZ/e3mQMGF0VAHhK3h3rZYdAhirng22dGs
+         cNjsAGuA+NCnEBt5zLQJtiYUix6dywDG1gSEWGSkLpujmftTJD1AsUfkU11H1uoOtN6M
+         Ffc+aJ88Dv+hHBTUcLLbYocS44DJOAUYQuUoGAct8xPZTiLRSIoj7xYjBx2n7e8HK2NO
+         Vivw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797332760; x=1797937560;
+        d=1e100.net; s=20260707; t=1797332763; x=1797937563;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bqhFnDOnMJIj6OOVZ4HwWZ8wlpJPSVFLVMQnEoHRopo=;
-        b=vadqTLz4xgcSMdKN8D19LKUNnd+qWzbe3EwXvYV4WKwJ/MCnaTi+YsxHLo4JwkU5xi
-         u018A035fYdnMgkC1MZmEXcl3/zS+IRGGRrRlYX5c83lgMrW3lj/kHhxYjMEQEAOnopM
-         NHOcTHjj5hRMtvgT8IFpy1S9DEhGGs2JHRBueYCEX4+LXlXpDUeiB2GHx2RtE4GajOx7
-         lX+Cf8A5veLhgDWViuFbQIX8sGhtb0imZj/7+EoI4rw8lrlyQ4YICbiJtlWzc1UMGiZS
-         fJ4ByUZw4MVLDSXDUO+kZnCVIxEBMgQX3GwcVdZHmm1ULa+g1cIoLOjmtQUW8gIbhx1I
-         9hXw==
-X-Gm-Message-State: APuU4Z/OP6ScgDeNXZlluNbOriBQEaLXO3K3BdJgiP1udQkffKN+YiWK
-	UKjO7flGq8l7XzdmuijmcnDajf6dPt9foIGnZzVrnK+Z8sk0C/6q2Rpqxizydesywyw=
-X-Gm-Gg: AZFdTZcqFxG+WKhPr1Z9xydZ9V7emrTwLzcL6YRmiVKEL54kOXTVHBLxNSj8+nXxAGj
-	R8P53YkroM97stJE4vayLQKZYU1UtJ2A3wHOzB8/l8gDNnddLxjcPHDBIEZS2Ds9OnXKzEotqeB
-	UfW3XN7IZm5DMEqlygJxSX++HW2xbVw57riRjLUays0Ri7yxX4W/6+U6dnz/MaZdU6w9yFv9Z+1
-	qraNUXkFxoRUYvLfUx8L0Lg9SHY2MuS55l9HP4Pfznj6+nbDoC2tOpUZF2dj4vRLKypvI4+2LpJ
-	u7bLsfzhEf+wClGS+rFlwOw2TsQ0+mQvNP+I6mK75lfk3ED72HtXcaEJVZ70VxHQytRp6pP9vg2
-	kdHXS+b5g4Y88HcqWGRPgHeLCU0+O1rJcBCMr19HUzt049VNkQJfpIpeFvUhJau0sz3amlwTA3X
-	k4HrXxMBIyh5Ma3o2WTcwifo73x/HBoH7GBWZ8ujwFdfu+X5rd8x3dbS+QmA0/aJ8H2ydSR9VoP
-	FxR8NMr/ZcvaOLpe1Ri6SMLHROFPab9VNv6D4JH11AH+7bIKjXE0dteXdhC+4x8PxDNzxizoUet
-	94+4YzBa6wgrFs778qD5gCNdsDJWUqvqESDybFV99hW5pPslp1sIb7kgmST43NzlcHw4dsUEIE8
-	Zd1/0cli9OrYELQF5PAfWqjk1tYw1jEgryytUeA==
-X-Received: by 2002:a17:907:800e:b0:c55:88ad:b5 with SMTP id a640c23a62f3a-c564b36ea43mr116969866b.19.1797332760473;
-        Tue, 15 Dec 2026 03:06:00 -0800 (PST)
+        bh=HuyER6zzRDHto3lVtB9XwIByBAouJSgNs1PhNy04mv0=;
+        b=1i6/AAUJhVuk//RCHCBGTUD/j5f9HDpXMsUJ80xRRYmQ7y5RnaxOMYsKh/zA6wetkO
+         vgji4dgb0/BEq341bQpH2ptb4jDPiTXqoDLV0DP+BmBDlgCU0DPv5IciBG/CJiG5PgmX
+         vMzZZ+SEpYqNMhiBMCjFwGUQBCFkloiETVV+OP3lr5KCWbj5pSCl7r3oaXvlmQxl5i3r
+         PtRKUlFeyuakZo0icjSkbLTBPGco8PRrhuhPMHpTI8qKtBxLFu3Db4K3fTA2Q8u+TGJ0
+         OrkRdp+kZJOS3dHqE4DHqiKXsX4Nv+PABnF5FZZ6ZzAhpwGdz1rWMvS90Vv4/SX7qmSG
+         Bj+w==
+X-Gm-Message-State: AB4q+uHueu8MmSvRjV/EX7uwzDGoVUtuFvaJxQv3CnzPRRRnXuXlUM7p
+	BURLf2H7LYmScERao0sgrs5viOiNCkpcxUjG558X3LQm1vRSdiQ1o7bAjw8EbkceYME=
+X-Gm-Gg: AZFdTZclGAHjaOaVLT7JdV1GYQcPHiDCs4JLodFvJofBlF+o8aulC9bem48UPZ80qLZ
+	o782EGzXb3LguxObiJ0A0dJqyQAD4B63TIoMQA8bRhhQ60EFc+cnFhPjv5fzG0RDQOjYm8qaq1k
+	Bte/xgrC2+yVulBtuyoFh47cXOEkSugmietEoH0qcViUXiZhm9Fq0P2tqtn7U8/cXcHN6Mi2z9h
+	j4R12v+/qK8s0HGor+BZY60kzjHtfj4xbIPAGlCgOevs7IWEGbCGSWYWNyF+ILWc4z/aWe3/Nkp
+	erAk8O2BXfHK0rV2gNaVuZ3QoyF4JK0m/HBo6YJoban57v+WroooTYQ6JxR6rxyqW3zTo+2KKlK
+	zRgbb0dX9CBAfFR/FOS0WoD4PrAmQmCE2hofGJE4Hr8IWKnUQpBdxMIbzXiEoHBGWZXv4/OjPi+
+	nJShmmll9+Gx0zBfR0RzQC5OlZdk3t5ogWVPwVP+8HOznWbNej6Ljn0894CkNZQoNEWAtu6/zkH
+	LCZj0fud50nlCY7Kybs0N00EFCPZnaSMPIar+5ogyL11cmH4s+awK96jeNP4kgjzXIPBoFwibfH
+	qHdpXuLD2brGcXhJrnFav0MUP5A4gv0C03qXTqSoTbbP6MF3m7T0Bz2aaxAs9TCMbPMSfNJnEYh
+	b0r+JUZttYPTnYN5NGpQqTS8jmbkiRExTJfIDukc=
+X-Received: by 2002:a05:6402:1ed0:b0:6c2:4473:e249 with SMTP id 4fb4d7f45d1cf-6c7f9adacb6mr1242287a12.14.1797332763284;
+        Tue, 15 Dec 2026 03:06:03 -0800 (PST)
 Received: from localhost (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edc69f4sm3018116f8f.34.2026.12.15.03.05.59
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95ae5fbabsm2980835f8f.1.2026.12.15.03.06.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:06:00 -0800 (PST)
+        Tue, 15 Dec 2026 03:06:02 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
 Cc: linux-input@vger.kernel.org,
 	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
 	"Christian A. Ehrhardt" <lk@c--e.de>
-Subject: [PATCH v2 6/9] HID: steelseries: Benefit from pointer typed driver_data in hid_device_id
-Date: Tue, 15 Dec 2026 12:05:07 +0100
-Message-ID:  <dba2ab86c3d749917735dcb3d286ff74c85c7916.1797330265.git.u.kleine-koenig@baylibre.com>
+Subject: [PATCH v2 7/9] HID: tmff: Benefit from pointer typed driver_data in hid_device_id
+Date: Tue, 15 Dec 2026 12:05:08 +0100
+Message-ID:  <7ab3d4fa8c6c714510c42852c602614489d8ed0e.1797330265.git.u.kleine-koenig@baylibre.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797330265.git.u.kleine-koenig@baylibre.com>
 References: <cover.1797330265.git.u.kleine-koenig@baylibre.com>
@@ -102,122 +102,77 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5228; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=u31yf4Iuk3UXtGVmAo+vrTif+WuKWCnEPGPcrpb35sY=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrIR7vcQzujt0T3MTjopTCcMXw2M7aER9dMersf 6Qs3wugs76JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayEe7wAKCRCPgPtYfRL+ Tjp/B/9o2PDuoVdCIUCwkZaebDG1UBw0cWkSvWNGjumJjWeov5N6CVTVF8k8hvqq7Z6NO2E3YdK /seJb8/O/Uo9raqYvXRwtAIaNJ9tARxe6WoTpOemZIUJh/HeuQC4Fz2HpDHrJrDzK+NBsCmH8bI Eu1CKLbjbO7ELmPNMinHVZNmQ8S2hgqt390gUcC+tu/x+/B8zbpSp23sakuKMNmZhqEvcR7HFLI RzbZKElZoIU1oMwCOi4gxiDDBfMmlWZdh6ymmpyxlAhA9E8V34DVxbJNwBB39a5EgPEN4zAS/5v 2vo7T5+hIsKPh42qz50ZYYedSw9V6q15oJmtWePT4GnAJ4to
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2972; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=z/spmRgbs32f2eh0I+CMbVS9ko+1M4K9FOjAxRGq1M0=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrIR701r1zmHwFsfJo3v8RpfLKP1zwQacXBBcLc umGQySTmNiJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayEe9AAKCRCPgPtYfRL+ Tlk0CACKLGANi9dFA4otH+uB745AN737aNCA98cq103/ppTtyWfE65fpD4h+JzeEfP2fDpIoiSY HzVDRk7MEiqzkRaRugkA28VJ5Uey/G40SjYzjiKbW1q4kwv9PR0TrMBaDF3JyYTQJOK9/ef+0TS GJ+TA70JvenaoEtBwbW9AouaRABcr2i94dvN+IJ3wGVfMX4Ak4mcVqWP92GbCshwicQlXxqXQIZ VlXrI5MjrSeMhEK39F1+g7U3uJ8TiDvklqEArzIj+ZKiXyZf9kPvgXjvftkNIiSP/ff0o2F8Djr qJl/kv3v/nRMJ3z43iIwgiWRi3QAlCCSliQbQWA40c8ZXhGP
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
 With using .driver_data_ptr instead of .driver_data several explicit
 casts can be dropped. Do that. Note that with
 
-	const struct steelseries_device_info *info = id->driver_data_ptr;
+	ff_bits = id->driver_data_ptr;
 
 instead of
 
-	const struct steelseries_device_info *info =
-		(const struct steelseries_device_info *)id->driver_data;
+	ff_bits = (void *)id->driver_data;
 
-the constness of .driver_data_ptr is checked by the compiler without the
-explicit cast.
+the constness of .driver_data_ptr is kept and if ff_bits were not a
+pointer to const data, this would result in a compiler warning.
 
 Reviewed-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/hid/hid-steelseries-arctis.c | 41 ++++++++++++++--------------
- 1 file changed, 20 insertions(+), 21 deletions(-)
+ drivers/hid/hid-tmff.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/hid/hid-steelseries-arctis.c b/drivers/hid/hid-steelseries-arctis.c
-index e1cf1b6951c1..edada441ec7f 100644
---- a/drivers/hid/hid-steelseries-arctis.c
-+++ b/drivers/hid/hid-steelseries-arctis.c
-@@ -544,8 +544,7 @@ steelseries_get_sibling_sd(struct hid_device *hdev, int interface_num)
- static int steelseries_arctis_probe(struct hid_device *hdev,
- 				    const struct hid_device_id *id)
- {
--	const struct steelseries_device_info *info =
--		(const struct steelseries_device_info *)id->driver_data;
-+	const struct steelseries_device_info *info = id->driver_data_ptr;
- 	struct steelseries_device *sd;
- 	struct usb_interface *intf;
- 	u8 interface_num;
-@@ -751,59 +750,59 @@ static int steelseries_arctis_raw_event(struct hid_device *hdev,
- static const struct hid_device_id steelseries_arctis_devices[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_1_X),
--	  .driver_data = (unsigned long)&arctis_1_info },
-+	  .driver_data_ptr = &arctis_1_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_7_2018),
--	  .driver_data = (unsigned long)&arctis_7_2018_info },
-+	  .driver_data_ptr = &arctis_7_2018_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_9),
--	  .driver_data = (unsigned long)&arctis_9_info },
-+	  .driver_data_ptr = &arctis_9_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_5_X),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7),
--	  .driver_data = (unsigned long)&arctis_nova_7_info },
-+	  .driver_data_ptr = &arctis_nova_7_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_X),
--	  .driver_data = (unsigned long)&arctis_nova_7_info },
-+	  .driver_data_ptr = &arctis_nova_7_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_X_2),
--	  .driver_data = (unsigned long)&arctis_nova_7_info },
-+	  .driver_data_ptr = &arctis_nova_7_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_DIABLO),
--	  .driver_data = (unsigned long)&arctis_nova_7_info },
-+	  .driver_data_ptr = &arctis_nova_7_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_WOW),
--	  .driver_data = (unsigned long)&arctis_nova_7_info },
-+	  .driver_data_ptr = &arctis_nova_7_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_2026),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_P_2026),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_X_2026),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_DIABLO_2026),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_GEN2),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_X_GEN2),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_X_GEN2_2),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_NOVA_7_X_GEN2_3),
--	  .driver_data = (unsigned long)&arctis_nova_info },
-+	  .driver_data_ptr = &arctis_nova_info },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_STEELSERIES,
- 			 USB_DEVICE_ID_STEELSERIES_ARCTIS_PRO_WIRELESS),
--	  .driver_data = (unsigned long)&arctis_pro_wireless_info },
--	{}
-+	  .driver_data_ptr = &arctis_pro_wireless_info },
-+	{ }
- };
- MODULE_DEVICE_TABLE(hid, steelseries_arctis_devices);
+diff --git a/drivers/hid/hid-tmff.c b/drivers/hid/hid-tmff.c
+index 303769b07628..795d23cd6290 100644
+--- a/drivers/hid/hid-tmff.c
++++ b/drivers/hid/hid-tmff.c
+@@ -134,7 +134,7 @@ static int tm_input_configured(struct hid_device *hid, struct hid_input *hidinpu
+ 	if (!id)
+ 		return -ENODEV;
  
+-	ff_bits = (void *)id->driver_data;
++	ff_bits = id->driver_data_ptr;
+ 
+ 	tmff = kzalloc_obj(struct tmff_device);
+ 	if (!tmff)
+@@ -217,25 +217,25 @@ static inline int tm_input_configured(struct hid_device *hid,
+ 
+ static const struct hid_device_id tm_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb300),
+-		.driver_data = (unsigned long)ff_rumble },
++		.driver_data_ptr = ff_rumble },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb304),   /* FireStorm Dual Power 2 (and 3) */
+-		.driver_data = (unsigned long)ff_rumble },
++		.driver_data_ptr = ff_rumble },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, THRUSTMASTER_DEVICE_ID_2_IN_1_DT),   /* Dual Trigger 2-in-1 */
+-		.driver_data = (unsigned long)ff_rumble },
++		.driver_data_ptr = ff_rumble },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb323),   /* Dual Trigger 3-in-1 (PC Mode) */
+-		.driver_data = (unsigned long)ff_rumble },
++		.driver_data_ptr = ff_rumble },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb324),   /* Dual Trigger 3-in-1 (PS3 Mode) */
+-		.driver_data = (unsigned long)ff_rumble },
++		.driver_data_ptr = ff_rumble },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb605),   /* NASCAR PRO FF2 Wheel */
+-		.driver_data = (unsigned long)ff_joystick },
++		.driver_data_ptr = ff_joystick },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb651),	/* FGT Rumble Force Wheel */
+-		.driver_data = (unsigned long)ff_rumble },
++		.driver_data_ptr = ff_rumble },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb653),	/* RGT Force Feedback CLUTCH Raging Wheel */
+-		.driver_data = (unsigned long)ff_joystick },
++		.driver_data_ptr = ff_joystick },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb654),	/* FGT Force Feedback Wheel */
+-		.driver_data = (unsigned long)ff_joystick },
++		.driver_data_ptr = ff_joystick },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_THRUSTMASTER, 0xb65a),	/* F430 Force Feedback Wheel */
+-		.driver_data = (unsigned long)ff_joystick },
++		.driver_data_ptr = ff_joystick },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(hid, tm_devices);
 -- 
 2.53.0
 

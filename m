@@ -1,173 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797300333;
-	b=gmpSWBGr1FULaukTza+RyLz8VR7RxSFoKea6eNFGb/iWeO20bNowlCNU2MrzC3+gQtHh
-	 9y1Vj9LsmBIhqHz8+zlpE3vJd/Te9JqHykrSNPHvcznL9CkmfAvGoxKa6RjYbS1yfXWxh
-	 W/n5P/IGz0uD8DhAhfdl653Fip4/FWuud3PR5ScCGbMk7WXPOVrHvt9qWpiJgZREANlLA
-	 ZKHIyWvF9XiMmcs0ijCgXvQOwy6QHoe3ROZiZ9Rw2+dYFTQ44uHsKM0XsvBD7PUbqssnz
-	 34GhYBr1lyOTSUhmH5diGMfX+7gqa/T9UJMDClVGkz6IkikDshLxsWN+bf+ejMOdoFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300333;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=iA63PHO5enUpFOabIxfI5LqW3Gz+WTWGRV7jjENMNYw=;
-	b=N8Z5+9HKaLCwA6grjce8NI9b51UBNbk4B7EATqg4H/uOEj9siIunuhzWsSI0tjyL4e92
-	 k2Nkl7vf5qxBSV1lkEXlxha2Y72Xgrts0wEgXWbdIqOU+9GWhQsonTlfmSIxdkI2pB5wP
-	 QFjWj32FRn6OSjZXXdyj+a+jV35se3GYVUn04fT3kutFDJHoGdVIdolBzuUw7SMxY1+2K
-	 ogs60B6DKaV4xy1wb1CGr95KkLhXPRkkmONjAvHksi6t+z60TGLMH0ngvtaT8j1wUCdyU
-	 +3AtWoOKkkVwh0rhIW2uVjO/7P3zoiiHxPs5ECwP3i8TAV1gF2y2wwLbXtQM8AJh4Hw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dHCTorsL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797303053;
+	b=sVObLXKtwzT3KEtI7V+IVigtJrfo1cF9lWhSx+EtA257XOfrji3ZHLSXOnjEnuUyJQn0
+	 mK9YmBUIkku8nAnQ2HnV8QI5pnv5JCC2HGDtbw3DCgXneiB9b8FvmX7Xvk5jFHe8G+C94
+	 RW3C37TE5KvOFthDHAhlQCDP4HBwuqFCXXUhDRmna4HqrBhJNvJHE9+rLxR+ALmaRJuvb
+	 jgs0djjmAipZoveHc3+lWh056WQuEn34cmE4U8w0lG7kv8t4IHPcXTKpElVcpM7oo1eXf
+	 8MW2DLB7e+EP7cLosoRjfNUMnQ6x9x9+wG8KNUeWzdqtXlIIFds/l9pg4gl6AefeBkg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303053;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zSb6C5gK9kQGwJpSb9u11qtXqo++oPbwLnKuhtVFqfQ=;
+	b=aeg4R3vpDJg9cBTvO6OjO0FdzVtVRCCyfRj+rwf0phIqnWVTjIlmFc8QVG6x2Ts3eKht
+	 9obHMmBzYjGNKzjRmkmI0m2ZqQsPMl2fe+fMI2mFI6YPVtiAHUsU2ocWk/3fNTpY3zBGu
+	 H/FVEowAyKfIGtn/EG0SjV8lCcreK2/rPK1CLZXEGkvegJoSP3TN/YT0z+J+reUDcRMzS
+	 dSdYKSJVx3261AKcn8SFq87h6Xfl35Ca9x95UoTKIuhFTCtevMKdL7gSAe74X7c1eleuv
+	 OK8j6ssbnAJQxbq5mXrbaNN7Z8K5PJDK1qzIwXemlUcemcSXIusVaTw4XiB24+DgmTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mZHym6GS;
+	arc=none smtp.remote-ip=95.215.58.131
+Received: from mta1.migadu.com (out-131.mta1.migadu.com [95.215.58.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4895B606A31D;
-	Tue, 15 Dec 2026 02:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4895B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15D3606A324
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 02:50:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15D3606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dHCTorsL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797300332; x=1828836332;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=iA63PHO5enUpFOabIxfI5LqW3Gz+WTWGRV7jjENMNYw=;
-  b=dHCTorsLnhHh/xS0Ce/UJQAMp5uuSJ1gTMyoNVyW3/uZnHLP//rxB+k7
-   wJi6SGhEuTFw3P05J3/Sr3DZVQYnd547cxeAxkYdR4wBefrrwn4zAe9eP
-   z+znc5P1hCWwEPyTlh/pCAzsBpNEvIoxffz/ZZEm5yWeUotHnTrfVNL1I
-   9eRQanHk38i/adYygga00W4COeBqMcEocw8M/1rQ5jza9hucxVbkGmx+u
-   /v1sWRALwPhaTn/GI+0JnhkMQklevc0KJZeL4WmRu5zDtU4KEt5DPhOg9
-   SNM9B1j4TbKzf3TVAm8LsUS/l7cf1PsI5O2+iVSuk6SObd3sCWgXD/9Cf
-   g==;
-X-CSE-ConnectionGUID: hPybwSypRGStZdHg0aRW+w==
-X-CSE-MsgGUID: yMAvjKo/RoS95r/g/TWXvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6291028"
-X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="6291028"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 18:05:31 -0800
-X-CSE-ConnectionGUID: czMOF8EPR/SKDrj7FWYPfw==
-X-CSE-MsgGUID: y5OfkL+oSbCdzobykJjLoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="18470089"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 18:05:31 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 18:05:31 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 18:05:31 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.37) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 18:05:30 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KYCfAUYzl9Fp6peogqM9cQemUHYf+9PoWOaJn+kJ9ccS5ahMB78uAhCtQhReEbVwDrIUkPwkD6EwEc/c8RfDvZbsGqX3YbOm+GBW0T83N85RmnS6PwhXehhHGsktU8IixlVwG/vN1PMwN+s/y67td4IxGxeQqDVm3tqWb/5q1PxxVdK9cfl+6gMJs5J6thv08mUOm4kFbuMPYNgZMQ2kmlRus372qRVORtcZ9MbxDju+a2mYXYY4HIfsyPe9Bc3pKF131+iQAQluPvmFGa83G6/WAO6OlUQd0OgK1Xfdfp1yBzE9ZOnlH5vwWStrw3ehWPCExy0XkLIt9CA0bugbXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iA63PHO5enUpFOabIxfI5LqW3Gz+WTWGRV7jjENMNYw=;
- b=xOXFss+kEHzs2xpiff5ScXeINRrrgGAcJ7iYko7A3PclmzmKiCE1OhvM2tgW5ZttOrDkxnOlxGmAo5YgQUx2pQ4gdLHGBLMqVwMODTXMdk3HlesNrqV7FIwAj168jfZNcR60TYYcBUIOqg9X41/Cv6eu0RygqSvO1b4PfaSEf/lxLQkNrUIBF284zxHSs6vy66ykqFAjJP0JiOoqfy6yJqWAJb4RDQ7e6BE9eP1buafwm6FVyCo9Oyk4ukTiwDwlK01msPZrYm6b6DxMZF5iWCU0Ib1YNdSYedAFmSM0UnQmYGkGjuxj7fMODOpVoduxPs/eZCrYbTHi5sU7E/TG+w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from SJ0PR11MB7704.namprd11.prod.outlook.com (2603:10b6:a03:4e7::5)
- by DM4PR11MB6312.namprd11.prod.outlook.com (2603:10b6:8:a5::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 02:05:27 +0000
-Received: from SJ0PR11MB7704.namprd11.prod.outlook.com
- ([fe80::a8b5:7722:c11b:63c5]) by SJ0PR11MB7704.namprd11.prod.outlook.com
- ([fe80::a8b5:7722:c11b:63c5%6]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
- 02:05:27 +0000
-From: "Xu, Even" <even.xu@intel.com>
-To: Emfox Zhou <emfox@debian.org>, "Sun, Xinpeng" <xinpeng.sun@intel.com>,
-	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH] HID: intel-thc-hid: intel-thc: rewrite PRD tables on
- reset
-Thread-Topic: [PATCH] HID: intel-thc-hid: intel-thc: rewrite PRD tables on
- reset
-Thread-Index: AQHddI59hDLeKik1ek2QpAEwc2YDH7ddiDIQ
-Date: Tue, 15 Dec 2026 02:05:26 +0000
-Message-ID: <SJ0PR11MB770477B1F95249AEBB3CCCA5F45F2@SJ0PR11MB7704.namprd11.prod.outlook.com>
-References: <20261114231733.3916070-1-emfox@debian.org>
-In-Reply-To: <20261114231733.3916070-1-emfox@debian.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SJ0PR11MB7704:EE_|DM4PR11MB6312:EE_
-x-ms-office365-filtering-correlation-id: c7946d27-a193-4e94-72fa-08df5a4fe32f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|56012099006|11063799006|6133799003|38070700021|18002099003|22082099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
-x-microsoft-antispam-message-info: lHTBZumHwW0SZAp/R7ipSLZciUKQG8pSgZ8eRwI4XyhIZHrtPAW6ebxsesvGw/6MEdgbzVRILVn3pYSVWvabgWUXjdi3a46/EEr1znRsKQA+jBntapLGix6GWEOyD7pi4qq/4pHtkfqQWIonrNfDbUgYnqnVivG2V1Pnady6csyjMgEl/VOH+scEv87K1BXTywTk8KamtMfYflP8v3LjrGuukoEmyUcTVE0U251dFDXBcKm9NbulQQIqVSqCe/FUCA1L5eR73qMZXaiPv/2Dl+LsahI0o+sgbpfP1cOK+vds3rHN75Ny810Iqaue6B3xM6XkaKFXhj1/vc12GX13LWoRs5eOmfO+eWbR8rx3X8U9gPyQ56c10/N5qCDWWcqYjW2sc6JK71WalPHyKf5wBGqnWyZ17EF5OWOizJzXSK2l2xsaM8LYrodtPzB1Vw2ujoids9LVtIxSUoGhXsxBJSjfqn4gux2vu97h1+3P4w5+S0CtOnNqmjF+Bfw3m1McycAUbZOLzogzxFEIA6n6rh0C4eJZotE2OeROvS1ShGegrxaAMNspTDaCLyPD+hSIpXqPJ+2rf+F7yrTIeXQF5cU7CEKQSQDuWCJ83Fw23hvtr+edA9kozTFBmR9bQ4woFhmITk6MfUJuVDNHr5J3nXhjQBkwvoPy5nGXgu/fvlKvW/Y+OqVvld4d9O73+CAcrGC+G9a/IXNiZBJj4YlrjrtDh7dlzEJ1LMoA0jK18CE=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(38070700021)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?EuAY9zG0a3vIQEJRrPT27XccbqcgwqVl9/XbxSLnu0irRZ3nphvd3MYTAJlY?=
- =?us-ascii?Q?ddmXwJMKta+mKMUL/1YYaMigxXhVRb8eWzCXEZ0TQiCoDqsOUnSZsO2fPp+T?=
- =?us-ascii?Q?VMJZEn8M0887XIzFXRXyE3CAIkV2VU1VyFx0/5BY7mdXZlQsOQlD/0VufkF2?=
- =?us-ascii?Q?GFw3xSDbwL8iNnUXtoTt2MfAfBP6c+14ITHKvU5fvAYt8PT9IZtnzy9LM04V?=
- =?us-ascii?Q?+c6VYZnquH7bAAZEFGwut2BXAdtdwpAMw3jS/5vgkRUlNZEx0e9cH0cWtAjs?=
- =?us-ascii?Q?0cnoJbtTzExpNvHTGLn9j2mBVvZMy0rH7lVJsw4tGAPmjEdiVpW5PGAaW4tU?=
- =?us-ascii?Q?uF6IfeVaCYAhiHvJP8Oaw7vtk8HRXMZMqkqmUKx0W4BSz5QGPthOahfWcQCY?=
- =?us-ascii?Q?vZB9vxcBsgyOxNuUsR0ubSTpb18lH4fzFy5W4Vq2iyPxylWvI1Bq0eLwvQrt?=
- =?us-ascii?Q?Suf82/tfSKr9601S5IVYKPyG8JyOSmsCRxqus9mW+gwAXzYFTyeL5sYcHCb8?=
- =?us-ascii?Q?+dmfilWvuKiuN9+Pler8YXy2cf4YxvMygP0mHivlQpW38gUiATsRLlKCa0nS?=
- =?us-ascii?Q?d34DeAadm0jItfBdzUG0xjDMG1PtzvlHNnhkZ1ojFzep8nNcngx6PQ40xl7E?=
- =?us-ascii?Q?Q0pPZBwKP9OeDG+1XAxkLZYZjTH5fDvxQViDns7z4ZfRrnz1AgAlBr2KhNdh?=
- =?us-ascii?Q?h8XIKNfcovaN+zM0pirOmL108B/ub8PuGcsdRD/q9Uy/6hpvlqPIyK9AonIl?=
- =?us-ascii?Q?liswEvkTE/HgotWhwQ8N7v6Fpp0lPWfaNoFtmt9Z6N0Hrjb2QTR/6037islV?=
- =?us-ascii?Q?0gO1I1KG4dqp3c5SFHN1fQnKOOxwADTd1hF4n0VrTmvG4dyKDyhyzuEdILTM?=
- =?us-ascii?Q?KEVWMJAIhOowFK8SgIxvsOZQfMi4f7a3tiC1Z6XBGaXdFov0H6ikLPtc+b6H?=
- =?us-ascii?Q?LWtB38B7b5M6k85T5jhsRNtGWM7dLEvze53+HggHw+R1C8MuiqN/FutoPw+5?=
- =?us-ascii?Q?R+mDPxMtPETEdxioNxCY7wtgOSyd7J1nKDe19W4iVwwcpvykLz+VnNbJvcbi?=
- =?us-ascii?Q?8GmD6jDH5VXaQEJom5BlpI82m8Ek7t9jpmmWoLf36Ywzqopn5E8GhfJJjEji?=
- =?us-ascii?Q?LMY+Uwe8wFeZAqWKfaGCrO/r0yLOc8Ty69nU1CJjwFwIEmj5md1pMd/ezTGk?=
- =?us-ascii?Q?vouA7BA1UL00tOeV6jU6Qr9hel0JCvfdKYKj2LUL/UL0sXn+8PmCsgZAV5z+?=
- =?us-ascii?Q?h2VkrTKorVaamMWVHYHnexwJ0a1jQS0Upl7MuWTsKm17JTOuPzurPnV+Wr5k?=
- =?us-ascii?Q?11tB7ARexasXCMhd9+mxptCXpDJV4MS2tbdGVD1qJ5Y+96k7ZsuS/mh/x77E?=
- =?us-ascii?Q?airqo7x9Ura8sAU0Ajd5KalVqsY+Py2GLf2swvULZnAij2GNKWD2cNuRiUWP?=
- =?us-ascii?Q?sTHob3VhSs2amSCylfnrkvuwTp+QY+BEsL3tZAYiT/xX2Ntj5/mx2vkGFir9?=
- =?us-ascii?Q?wpOGY3EjbBi1NgGgw4juZbDP0H7Itvpj8iDGV8B4ww6OPmrc5enlwERGdnS8?=
- =?us-ascii?Q?3nX751fegSa8V45+7l6wpgDueASbuBPt2DpP3BBgQFwpg9XbQnHW42tdlju4?=
- =?us-ascii?Q?JhedX/5Pe344NU9liQdyvyMJpo/hVx1TV8Ah33nDYvBqNbZTih8vhrqSW04r?=
- =?us-ascii?Q?Qa8QozLQeDEKTJ1QIRKbDp9nqSe4rNOzwUOJqhp2Wyd3cMxA?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mZHym6GS
+X-Envelope-To: linux-input@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bW+SSEtUy8t90b/bEZTleXoEIVf42F/ZvUmX76SGQcE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797303051; v=1; x=1797907851;
+ b=mZHym6GSiL1N/LRIOpaKJRbIrLXT5DDSJ2x7kvGZfXz/9E1YGrzc3yB3rM2jTLDXz8Mycjy8
+ q0iSSmf7EvzBu9sM0JZif+1SuXOLDZ9okRlUk2SYD8KqZPFOivHj3c8EotZuIF5oRQZ+B+kAW+i
+ 0a4ePc9/OT1u7H290U0tCg5s=
+X-Envelope-To: linux-input@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id feb28598c1350cb4;
+	Tue, 15 Dec 2026 02:50:50 +0000
+X-Mizu-Trace-ID: feb28598c1350cb4
+X-Migadu-Flow: FLOW_OUT
+From: Denis Benato <denis.benato@linux.dev>
+To: linux-kernel@vger.kernel.org
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	kernel@lists.opengamingcollective.org,
+	"Benjamin Tissoires" <bentiss@kernel.org>,
+	"Jiri Kosina" <jikos@kernel.org>,
+	"Luke D . Jones" <luke@ljones.dev>,
+	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
+	"Denis Benato" <benato.denis96@gmail.com>,
+	"Jonathan LoBue" <jlobue10@gmail.com>,
+	"Khamunetri Clark" <khamunetriclark@gmail.com>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
+	"Nathan Chancellor" <nathan@kernel.org>,
+	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
+	"Ivan Levchenko" <me@livan.pro>,
+	"Corentin Chary" <corentin.chary@gmail.com>,
+	"Hans de Goede" <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Denis Benato <denis.benato@linux.dev>
+Subject: [PATCH v19 01/20] HID: asus: size feature reports from the HID report descriptor
+Date: Tue, 15 Dec 2026 02:50:27 +0000
+Message-ID: <20261215025046.275202-2-denis.benato@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261215025046.275202-1-denis.benato@linux.dev>
+References: <20261215025046.275202-1-denis.benato@linux.dev>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -177,90 +83,409 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: NEo/SEmY2JrbyK3yU0AOyLgorr1QIJV0sCaOtqpzkLxrU+pfhC/gtSNN1efSxCHdgJX4Ld0+MmT2MPA7lYCJwRso76YxkBEX02xeQix5+6rztvte25lm4WMZy8vwid2GOgeaRzr/zq5Cv+0Ujmg/AAicLAUtHX4oveetsVZR5f93vkB9vkcP+l9F4y/VkmidFAIZdH3K4ah8pvVy7kiuCrZYwA67xLEApiTD8BgXFSMynnFzj77BlrSCZodi85lllkQAbPrHwsswtvPNK33CnYPlIFOwmOBlgLegQ5N56o3KqmS//m7vZxyKWQihdSrbmxddBNcRULNsAObhsfXmMw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB7704.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c7946d27-a193-4e94-72fa-08df5a4fe32f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 02:05:26.9947
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: fFRvfR+zNZRkPwunMuLwQWRtVtFNYMvRKGmFd5CETXGr5Ik0F8z2l/am0tmFGLqxQRhriLNxcw3rlSywqnI9Cg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB6312
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+The ASUS vendor protocol uses the same feature report IDs across very
+different devices: on N-KEY keyboards and ROG Ally report 0x5A/0x5E are
+64-byte reports, while on XG Mobile stations report 0x5E is a 300-byte
+report. The driver currently hardcodes transfer lengths (16 bytes for
+the handshake, FEATURE_KBD_REPORT_SIZE for reads, ROG_XGM_REPORT_SIZE
+for the XG Mobile LED, ROG_ALLY_REPORT_SIZE for the MCU version read),
+which mismatches what the hardware expects and would break if a new
+device used yet another size for the same report ID.
 
+Derive the transfer length of every feature report from the HID report
+descriptor of the device at hand:
 
-> -----Original Message-----
-> From: Emfox Zhou <emfox@debian.org>
-> Sent: Sunday, November 15, 2026 7:18 AM
-> To: Xu, Even <even.xu@intel.com>; Sun, Xinpeng <xinpeng.sun@intel.com>; J=
-iri
-> Kosina <jikos@kernel.org>; Benjamin Tissoires <bentiss@kernel.org>
-> Cc: linux-input@vger.kernel.org; linux-kernel@vger.kernel.org
-> Subject: [PATCH] HID: intel-thc-hid: intel-thc: rewrite PRD tables on res=
-et
->=20
-> RxDMA reset takes the DMA configuration down and puts it back, but leaves=
- the
-> PRD entries as the controller wrote them. A frame that was queued and not=
- read
-> keeps its shortened length, so the next frame runs past the end of the ta=
-ble: the
-> controller reports a buffer overrun, which is a transfer error and leads =
-back into
-> the same reset, with the tables still untouched.
+- add asus_report_len(), which resolves a report ID to its struct
+  hid_report and returns hid_report_len();
+- asus_kbd_set_report() now zero-pads short payloads to the exact
+  report size and rejects payloads that do not fit the report;
+- add asus_kbd_get_report() and use it from asus_kbd_init() and
+  asus_kbd_get_functions() so reads are sized per report as well;
+- asus_xgm_led_set() sends a minimal payload and checks the transfer
+  result against the descriptor length instead of the hardcoded
+  ROG_XGM_REPORT_SIZE, which is removed along with the fixed-size
+  buffers in asus_kbd_set_fn_lock() and asus_kbd_set_brightness();
+- mcu_request_version() sizes the 0x0d response from the descriptor
+  and names the keyboard feature report FEATURE_KBD_REPORT_ID.
+  ROG_ALLY_REPORT_SIZE has no remaining user and is removed.
 
-Good catch!
+Captured USB traffic of the same commands issued by Windows shows they
+are always written at the full report length, which this change now
+matches.
 
->=20
-> Write the receive tables again while both engines are paused, before the
-> configuration starts them. The configuration is the wrong place for it: o=
-n resume it
-> runs with a frame that arrived before the suspend still queued.
->=20
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
-> ---
->  drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c | 7 +++++++
->  1 file changed, 7 insertions(+)
->=20
-> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/driver=
-s/hid/intel-
-> thc-hid/intel-thc/intel-thc-dma.c
-> index c80ef8c20..28a1aa97b 100644
-> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-> @@ -211,6 +211,9 @@ static void thc_copy_sgls_to_prd(struct thc_device *d=
-ev,
-> {
->  	unsigned int i;
->=20
-> +	if (!config->is_enabled)
-> +		return;
-> +
->  	memset(config->prd_tbls, 0, array_size(PRD_TABLE_SIZE, config-
-> >prd_tbl_num));
->=20
->  	for (i =3D 0; i < config->prd_tbl_num; i++) @@ -598,6 +601,10 @@ int
-> thc_rxdma_reset(struct thc_device *dev)
->=20
->  	thc_dma_unconfigure(dev);
->=20
-> +	/* Still paused: the configuration starts the receive engine again. */
-> +	thc_copy_sgls_to_prd(dev, &dev->dma_ctx-
-> >dma_config[THC_RXDMA1]);
-> +	thc_copy_sgls_to_prd(dev, &dev->dma_ctx-
-> >dma_config[THC_RXDMA2]);
-> +
->  	ret =3D thc_dma_configure(dev);
->  	if (ret) {
->  		dev_err(dev->dev, "Re-config DMA failed during RxDMA
-> reset\n");
+Tested-by: Rebecca Mara Müller <rebecca.mara@posteo.de> # UX8407AA
+Signed-off-by: Denis Benato <denis.benato@linux.dev>
+---
+ drivers/hid/hid-asus.c | 203 ++++++++++++++++++++++++++++++-----------
+ 1 file changed, 152 insertions(+), 51 deletions(-)
 
-Thanks for the patch!
+diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+index e41874df5400..c5faffbccf0b 100644
+--- a/drivers/hid/hid-asus.c
++++ b/drivers/hid/hid-asus.c
+@@ -22,6 +22,7 @@
+ 
+ #include <linux/acpi.h>
+ #include <linux/cleanup.h>
++#include <linux/container_of.h>
+ #include <linux/dmi.h>
+ #include <linux/hid.h>
+ #include <linux/module.h>
+@@ -31,6 +32,7 @@
+ #include <linux/power_supply.h>
+ #include <linux/platform_profile.h>
+ #include <linux/leds.h>
++#include <linux/types.h>
+ 
+ #include "hid-ids.h"
+ 
+@@ -52,9 +54,6 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define FEATURE_KBD_LED_REPORT_ID1 0x5d
+ #define FEATURE_KBD_LED_REPORT_ID2 0x5e
+ 
+-#define ROG_XGM_REPORT_SIZE 300
+-
+-#define ROG_ALLY_REPORT_SIZE 64
+ #define ROG_ALLY_X_MIN_MCU 313
+ #define ROG_ALLY_MIN_MCU 319
+ 
+@@ -629,41 +628,124 @@ static int asus_raw_event(struct hid_device *hdev,
+ 	return 0;
+ }
+ 
++/**
++ * asus_find_report() - Find a report of the given type by its ID
++ * @hdev: HID device
++ * @type: report type (HID_INPUT_REPORT, HID_OUTPUT_REPORT or
++ * HID_FEATURE_REPORT)
++ * @report_id: report ID to look for
++ *
++ * Return: the report with the given ID, or NULL if the device does not
++ * declare such a report.
++ */
++static struct hid_report *asus_find_report(struct hid_device *hdev,
++					   unsigned int type, u8 report_id)
++{
++	return hdev->report_enum[type].report_id_hash[report_id];
++}
++
++/**
++ * asus_report_len() - Length of a feature report for the device
++ * @hdev: HID device
++ * @report_id: report ID of the feature report
++ *
++ * The same ASUS report ID can have different sizes depending on the device:
++ * report 0x5E is a 64-byte report on laptops but a 300-byte report on XG
++ * Mobile stations. Always size transfers from the report descriptor of the
++ * device at hand instead of hardcoding lengths.
++ *
++ * Return: the length of the feature report in bytes, or 0 if the device
++ * does not declare the report.
++ */
++static size_t asus_report_len(struct hid_device *hdev, u8 report_id)
++{
++	struct hid_report *report;
++
++	report = asus_find_report(hdev, HID_FEATURE_REPORT, report_id);
++
++	return report ? hid_report_len(report) : 0;
++}
++
+ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
+ {
++	size_t hw_len;
+ 	int ret;
+-	struct hid_report *report;
++
++	if (!buf || !buf_size)
++		return -EINVAL;
++
++	hw_len = asus_report_len(hdev, buf[0]);
++
++	/* The payload (including the report ID) must fit the device report. */
++	if (!hw_len || buf_size > hw_len)
++		return -EINVAL;
+ 
+ 	/*
+-	 * Do not send more than the declared size of the report, report ID
++	 * Send a number of bytes exactly the declared size of the report, report ID
+ 	 * included. Sizes differ between devices: most ROG keyboards declare
+ 	 * 64 bytes and the XG Mobile 300, while the Zenbook Duo keyboards, like
+ 	 * the touchpads, declare 16 for report 0x5a, the size of the handshake,
+ 	 * and do not answer the 64 byte writes sized for the ROG keyboards.
+ 	 */
+-	report = hdev->report_enum[HID_FEATURE_REPORT].report_id_hash[buf[0]];
+-	if (report)
+-		buf_size = min_t(size_t, buf_size, hid_report_len(report));
+-
+-	u8 *dmabuf __free(kfree) = kmemdup(buf, buf_size, GFP_KERNEL);
++	u8 *dmabuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
+ 	if (!dmabuf)
+ 		return -ENOMEM;
+ 
++	memcpy(dmabuf, buf, buf_size);
++
+ 	/* The device may be runtime suspended, e.g. for a deferred backlight change */
+ 	ret = hid_hw_power(hdev, PM_HINT_FULLON);
+ 	if (ret < 0)
+ 		return ret;
+ 
+ 	/*
+-	 * The report ID should be set from the incoming buffer due to LED and key
+-	 * interfaces having different pages
++	 * The report ID should be set from the incoming buffer due to LED and
++	 * key interfaces having different pages. Short payloads are zero-padded
++	 * to the exact report size the hardware expects for this report ID.
+ 	 */
+-	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
++	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, hw_len, HID_FEATURE_REPORT,
+ 				 HID_REQ_SET_REPORT);
+ 	hid_hw_power(hdev, PM_HINT_NORMAL);
+ 	return ret;
+ }
+ 
++/**
++ * asus_kbd_get_report() - Read a report sized from the descriptor
++ * @hdev: HID device
++ * @report_id: report ID to read
++ * @buf: buffer to store the report in
++ * @buf_size: size of @buf
++ *
++ * The transfer is performed at the exact report size the device declares
++ * for @report_id. The device may answer with a short read, and only the
++ * bytes that fit in @buf are copied into it.
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++static int asus_kbd_get_report(struct hid_device *hdev, u8 report_id,
++			       u8 *buf, size_t buf_size)
++{
++	size_t hw_len = asus_report_len(hdev, report_id);
++	int ret;
++
++	if (!hw_len)
++		return -EINVAL;
++
++	u8 *dmabuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
++	if (!dmabuf)
++		return -ENOMEM;
++
++	ret = hid_hw_raw_request(hdev, report_id, dmabuf, hw_len,
++				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
++	if (ret < 0)
++		return ret;
++
++	/* The device may return less than requested (short read). */
++	memcpy(buf, dmabuf, min(buf_size, hw_len));
++
++	return 0;
++}
++
+ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ {
+ 	/*
+@@ -672,8 +754,13 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ 	 */
+ 	const u8 buf[] = { report_id, 0x41, 0x53, 0x55, 0x53, 0x20, 0x54,
+ 		     0x65, 0x63, 0x68, 0x2e, 0x49, 0x6e, 0x63, 0x2e, 0x00 };
++	size_t hw_len = asus_report_len(hdev, report_id);
++	size_t cmp_len;
+ 	int ret;
+ 
++	if (!hw_len)
++		return -EINVAL;
++
+ 	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
+ 	if (ret < 0) {
+ 		hid_err(hdev, "Asus handshake %02x failed to send: %d\n",
+@@ -681,19 +768,20 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ 		return ret;
+ 	}
+ 
+-	u8 *readbuf __free(kfree) = kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERNEL);
++	u8 *readbuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
+ 	if (!readbuf)
+ 		return -ENOMEM;
+ 
+-	ret = hid_hw_raw_request(hdev, report_id, readbuf,
+-				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
+-				 HID_REQ_GET_REPORT);
++	ret = asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
+ 	if (ret < 0) {
+ 		hid_warn(hdev, "Asus handshake %02x failed to receive ack: %d\n",
+ 			 report_id, ret);
+-	} else if (memcmp(readbuf, buf, sizeof(buf)) != 0) {
+-		hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n",
+-			 report_id, FEATURE_KBD_REPORT_SIZE, readbuf);
++	} else {
++		cmp_len = min_t(size_t, sizeof(buf), hw_len);
++		if (memcmp(readbuf, buf, cmp_len) != 0) {
++			hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n",
++				 report_id, (int)cmp_len, readbuf);
++		}
+ 	}
+ 
+ 	/*
+@@ -708,31 +796,42 @@ static int asus_kbd_get_functions(struct hid_device *hdev,
+ 				  u8 report_id)
+ {
+ 	const u8 buf[] = { report_id, 0x05, 0x20, 0x31, 0x00, 0x08 };
+-	u8 *readbuf;
++	size_t hw_len = asus_report_len(hdev, report_id);
+ 	int ret;
+ 
++	/*
++	 * Function flags are at byte 6. A shorter report does not
++	 * contain that byte.
++	 */
++	if (hw_len < 7)
++		return -EINVAL;
++
+ 	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
+ 	if (ret < 0) {
+ 		hid_err(hdev, "Asus failed to send configuration command: %d\n", ret);
+ 		return ret;
+ 	}
+ 
+-	readbuf = kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERNEL);
++	u8 *readbuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
+ 	if (!readbuf)
+ 		return -ENOMEM;
+ 
+-	ret = hid_hw_raw_request(hdev, report_id, readbuf,
+-				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
+-				 HID_REQ_GET_REPORT);
++	ret = asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
+ 	if (ret < 0) {
+ 		hid_err(hdev, "Asus failed to request functions: %d\n", ret);
+-		kfree(readbuf);
+ 		return ret;
+ 	}
+ 
+ 	*kbd_func = readbuf[6];
+ 
+-	kfree(readbuf);
++	/*
++	 * The ROG Ally returns more capability bytes after the flags byte
++	 * (e.g. 02 23 02 01 00 04 00 14 10 on a 0b05:1abe); keep the raw
++	 * answer in the log for reverse-engineering.
++	 */
++	if (ret > 7)
++		hid_dbg(hdev, "kbd functions response: %*ph\n", ret, readbuf);
++
+ 	return ret;
+ }
+ 
+@@ -758,7 +857,7 @@ static int asus_kbd_disable_oobe(struct hid_device *hdev)
+ 
+ static void asus_kbd_set_fn_lock(struct hid_device *hdev, bool enabled)
+ {
+-	const u8 buf[FEATURE_KBD_REPORT_SIZE] = { FEATURE_KBD_REPORT_ID, 0xd0, 0x4e, !!enabled };
++	const u8 buf[] = { FEATURE_KBD_REPORT_ID, 0xd0, 0x4e, !!enabled };
+ 	int ret;
+ 
+ 	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
+@@ -768,7 +867,7 @@ static void asus_kbd_set_fn_lock(struct hid_device *hdev, bool enabled)
+ 
+ static void asus_kbd_set_brightness(struct hid_device *hdev, u8 brightness)
+ {
+-	const u8 buf[FEATURE_KBD_REPORT_SIZE] = {
++	const u8 buf[] = {
+ 		FEATURE_KBD_REPORT_ID, 0xba, 0xc5, 0xc4, brightness
+ 	};
+ 	int ret;
+@@ -976,10 +1075,15 @@ static int mcu_parse_version_string(const u8 *response, size_t response_size)
+ 
+ static int mcu_request_version(struct hid_device *hdev)
+ {
+-	u8 *response __free(kfree) = kzalloc(ROG_ALLY_REPORT_SIZE, GFP_KERNEL);
+-	const u8 request[] = { 0x5a, 0x05, 0x03, 0x31, 0x00, 0x20 };
++	size_t hw_len = asus_report_len(hdev, FEATURE_KBD_REPORT_ID);
++	const u8 request[] = { FEATURE_KBD_REPORT_ID, 0x05, 0x03, 0x31, 0x00, 0x20 };
+ 	int ret;
+ 
++	if (!hw_len)
++		return -EINVAL;
++
++	u8 *response __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
++
+ 	if (!response)
+ 		return -ENOMEM;
+ 
+@@ -987,17 +1091,21 @@ static int mcu_request_version(struct hid_device *hdev)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = hid_hw_raw_request(hdev, FEATURE_REPORT_ID, response,
+-				ROG_ALLY_REPORT_SIZE, HID_FEATURE_REPORT,
+-				HID_REQ_GET_REPORT);
++	/*
++	 * The ROG Ally MCU reuses the same buffer length for all
++	 * feature reports, moreover attempting to read the length
++	 * of FEATURE_REPORT_ID is unreliable.
++	 */
++	ret = hid_hw_raw_request(hdev, FEATURE_REPORT_ID, response, hw_len,
++				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = mcu_parse_version_string(response, ROG_ALLY_REPORT_SIZE);
++	ret = mcu_parse_version_string(response, hw_len);
+ 	if (ret < 0) {
+ 		pr_err("Failed to parse MCU version: %d\n", ret);
+ 		print_hex_dump(KERN_ERR, "MCU: ", DUMP_PREFIX_NONE,
+-			      16, 1, response, ROG_ALLY_REPORT_SIZE, false);
++			       16, 1, response, hw_len, false);
+ 	}
+ 
+ 	return ret;
+@@ -1034,17 +1142,12 @@ static void validate_mcu_fw_version(struct hid_device *hdev, int idProduct)
+ 
+ static bool asus_has_report_id(struct hid_device *hdev, u16 report_id)
+ {
+-	struct hid_report *report;
+-	int t;
++	if (report_id >= HID_MAX_IDS)
++		return false;
+ 
+-	for (t = HID_INPUT_REPORT; t <= HID_FEATURE_REPORT; t++) {
+-		list_for_each_entry(report, &hdev->report_enum[t].report_list, list) {
+-			if (report->id == report_id)
+-				return true;
+-		}
+-	}
+-
+-	return false;
++	return asus_find_report(hdev, HID_INPUT_REPORT, report_id) ||
++	       asus_find_report(hdev, HID_OUTPUT_REPORT, report_id) ||
++	       asus_find_report(hdev, HID_FEATURE_REPORT, report_id);
+ }
+ 
+ static int asus_kbd_register_leds(struct hid_device *hdev)
+@@ -1247,17 +1350,15 @@ static int asus_battery_probe(struct hid_device *hdev)
+ 
+ static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness value)
+ {
+-	const u8 buf[ROG_XGM_REPORT_SIZE] = {
+-		FEATURE_KBD_LED_REPORT_ID2, 0xC5, (value) ? 0x50 : 0x00
+-	};
++	const u8 buf[] = { FEATURE_KBD_LED_REPORT_ID2, 0xC5, (value) ? 0x50 : 0x00 };
+ 	struct asus_xgm_led *xgm = container_of(led_cdev, struct asus_xgm_led, cdev);
+ 	int ret;
+ 
+-	ret = asus_kbd_set_report(xgm->hdev, buf, ROG_XGM_REPORT_SIZE);
++	ret = asus_kbd_set_report(xgm->hdev, buf, sizeof(buf));
+ 	if (ret < 0) {
+ 		hid_err(xgm->hdev, "Unable to set XG mobile led state: %d\n", ret);
+ 		return ret;
+-	} else if (ret != ROG_XGM_REPORT_SIZE) {
++	} else if (ret != (int)asus_report_len(xgm->hdev, FEATURE_KBD_LED_REPORT_ID2)) {
+ 		hid_err(xgm->hdev, "Unexpected partial transfer to XG mobile: %d\n", ret);
+ 		return -EIO;
+ 	}
+-- 
+2.47.3
 
-Reviewed-by: Even Xu <even.xu@intel.com>
-
->=20
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb

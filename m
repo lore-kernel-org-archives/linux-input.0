@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304023;
-	b=VxusSteAFq0JRTgWkQUsKetRR6hBcmaDI4gcO7TcRH7R4iToJ3kgqxOnTX2EXy2KVuji
-	 pYvvEFZ51rUrbwfCF9eAFlxg2N5Uro7hbj1OJjKjgbetwJo+pUQNRkeXL+/Jyc2ybH0AC
-	 z/mU14goW2tbtv05FkTRmWWrel5tqLDqNvRtzoZZ71xjK90DglGUH+gcntyV0CkFPY9Bl
-	 HGjvTeN8yql9o3A3N3nbfD2PI90WgeBIY3lbOib8qU9DRn5U6MFSxpID1xCRIQFnlJ5JV
-	 /JAbdiclKvNLS7SWfC+551L9Z9k6bcSFs9aAYPigXP0FxFa4UVLMjPaIgMJaRilABOA==
+	t=1797304030;
+	b=iOa3yYPaoATqHqfB7Q0XcAOPkey4C7o8YFJMfWicNescpqp+ApLDaH6Oj7gxXJ2Xbgxb
+	 c1iwMldkYos3nFqNouCX2ewKmXboENBvo2i7L6qK2p5wIpFaDl4GT/+hv55coBiuEzZSr
+	 n4RTVN4lB/fYYxPhv12O+PPVbxx1A8tclBc4FZ/WdWbczklYD8DvjgjDslhukh7zyzLnn
+	 tFmYOL61a9nwNZxel+QgJlaSLO4NI8ethk3Qq2C/Vwir+Bwr+pRPQ73b7a9kSDI9ro1f0
+	 /YTs5kAvfQicuqiygiFwm0FjqVYFQ8y1rm12RgZvqJrlzXQFwr7UEuxqX+lL+gICn5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304030;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1ii1Iu+R3j6AjsouQyv6netOstZH/cR3SiB8+mL6qNw=;
-	b=sAfl2+XshcZUNCncEIeS2NHol0sIVO7GM2JQT3wdTrb5ckt1h5gD4zWgOFh2LaRLGoZN
-	 6vo+8HW1g3jPANHT2N5gslmd2VUS2GwnDQm7QI1CYhi8kPEdlnkN9PUqY3XduGfD9zeLw
-	 axT3j0Vc6r37M/PJD3K6goOAEIxerFQC1lapUGfN/x3Np4TGVOHdkCnHvzhblIGANdfqm
-	 XVmU2HfnH5+rfMpT9SLum8ujVjRkM07h5KcT800CtUeMIfFjYuCFVEMYAT36BI7xhXOlO
-	 gMRL7itfIxRhH0O96AOK1HWPzCwtjb/de29ANRvF+sxAmbo0IlUuOIgianCGrwoSo8Q==
+	bh=oE802fPtK1KlhmrH6HrB/JJV6WACj2gs4UxYlyDMPy8=;
+	b=Qr3lZiHLAVqzRqxtufJlLCboXRTegfdiJ0HILq8Z3r2pbOoPuimjFIfkuwAOyk0Xx19v
+	 En5EQ0ix+tGdd/ICHBYKWtmp8/mIzCl9t6Be2PvDyXKWmW7bLk4p0zH8kIY50rvPrnq/+
+	 SGLJNExE9QDw1a/IlrH8TAXVobyKZRcPF0xrC2vn+Od/eQ6IF5pPRAoT/MVhTBB4Gvrbv
+	 dfFhMhB2J1lUAw8bnkf4vvniKaFC5OHusbfwRAqCL0pqHFZ3lVhDZKPBWFfWOsRgChGXH
+	 guwnw04jk7HaDNCNT9ubWqBiat0ocjTHjoKMoP/3LW6dkffzRS/XGPEpeshsdcjn4qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gav0pmhX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGCCQlYF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C97606A31D
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A959606A31D
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:07:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gav0pmhX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1FF1F01564;
-	Tue, 15 Dec 2026 03:07:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGCCQlYF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EAFE1F00936;
+	Tue, 15 Dec 2026 03:07:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797304022;
-	bh=1ii1Iu+R3j6AjsouQyv6netOstZH/cR3SiB8+mL6qNw=;
+	s=k20260515; t=1797304029;
+	bh=oE802fPtK1KlhmrH6HrB/JJV6WACj2gs4UxYlyDMPy8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gav0pmhXg6mdo/ozikRKkDD8aA816RxZ7/RvWEb72q7W40Z3Kx+Is2jOjEjxYflEm
-	 jPNSDCiBefvjrEmQ195h3Sl+HhklQN6I8LYkuQKs6KK7NUp7jhsP9ft0dn9GGh5u1W
-	 dT7dhJZR5826M8Gnwn7aSgcJzf1nl4cwE8HU8DreB47y9mbkjbiNbXgp8efq2NayxZ
-	 7n5LhsqhVsYKTCjw5IREaQn/8XQc/hy6qpow+U8DsY0bINI4sVngvUtl8TPzeDWpDl
-	 jUWNQK4PxO4GU3Q74I6qeQxJcHDVCyWGEwaRAOa2SOn+j4k7YQNe1xN4UgxhMxXsVP
-	 D0IjjCBqsG/JQ==
-Message-ID: <sashiko-outbox-269895@kernel.org>
+	b=KGCCQlYFyCJgrGFLSvJAUe/NGfaafDbbhnXrkZdj0dS2ABO/0mWMw51AG5Dl/M/6q
+	 S0mbEzvHraqozF77gAT/GIRVXiD1uralI41ja4MGf7JtStCAAMJ3HYnSJSpQsCc9m0
+	 V+nrTOuB0yFpJzttYsVjqOqnIh0mqyvhHlPzfy18NPH/vmAjHlExwbqY3ogX6erz5p
+	 JkaF7he0HqqNpCTO+h9qeBHGouCHeqB7sbGyALn6vq/hhimJhOOlmMlMPF8deRqOoi
+	 UCMJPvhQ3KyRK8uv6I376h7rxFj1+WfbiGNBZu0YNzQc90exMaC9DQ4m4AkJDQNLrk
+	 1+Wfji3OnC4hA==
+Message-ID: <sashiko-outbox-269896@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 05/20] HID: asus: add gamepad configuration
+Subject: Re: [PATCH v19 15/20] HID: asus: identify XG Mobile stations and
+ bind the LED to the reported model
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261215025046.275202-6-denis.benato@linux.dev>
+In-Reply-To: <20261215025046.275202-16-denis.benato@linux.dev>
 References: <20261215025046.275202-1-denis.benato@linux.dev>
- <20261215025046.275202-6-denis.benato@linux.dev>
+ <20261215025046.275202-16-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,233 +61,114 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:07:02 +0000
+Date: Tue, 15 Dec 2026 03:07:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] HID: asus: 0-delay resume_work re-enters usb_runtime_resume()
-  during resume
-- [Medium] HID: asus: UAF from unprotected rcu_access_pointer() deref in
-  reset_resume
-- [Medium] HID: asus: shared resume_work causes runtime PM wakeup loop
-  and extra I/O
-- [Low] HID: asus: hid_hw_power() called under ally_prefs.lock breaks
-  lock order
+- [Medium] HID: asus: asus_xgm_init() stalls probe retrying permanent
+  errors
+- [Low] HID: asus: commit message and doc contradict LED name in
+  asus_xgm_init()
+- [Low] HID: asus: unfreed devm_kzalloc() info on early return in
+  asus_xgm_init()
 --
 
-commit 51fdfce7bd7583dc15c58a948c4d48b1394b7a50
+commit 0d88218fb12f3a2daead32dd86c2ac83f1617797
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: add gamepad configuration
+HID: asus: identify XG Mobile stations and bind the LED to the reported mod=
+el
 
-This commit adds ROG Ally gamepad capability detection, persistent
-configuration state with an xbox_controller sysfs attribute, and a ready
-check with deferred configuration restore on reset-resume.
+This commit queries the XG Mobile station identity over vendor report
+0x5e at probe time and registers the LED interface only for supported
+models (GC31, GC32 and GC33).
+
+> Run this query at probe time to initialize the LED interface only on
+> supported models (GC31, GC32 and GC33). The LED name is the model
+> followed by the bus identity (asus:xgm-<model>-<uniq>:led).
+
+[Severity: Low]
+Does this match the implementation in asus_xgm_init()?  The code keeps
+the existing asus:xgm-<uniq>:led name to preserve ABI, without including
+the model.
+
+The kernel-doc comment for asus_xgm_info_assign() also still says the
+parsed fields end up in the LED name.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index aa91c27246012..c6889b0fe2fa5 100644
+> index 757a353677b12..2e0ba2de50995 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> @@ -510,11 +524,25 @@ static void ally_release_vendor_keys(struct input_d=
-ev *input)
->  	input_sync(input);
->  }
+> @@ -5532,13 +5749,47 @@ static void asus_initialize_reports(struct hid_de=
+vice *hdev)
 > =20
-> +static int ally_get_endpoint_address(struct hid_device *hdev);
-> +static int hid_asus_ally_init(struct hid_device *hdev);
-> +
->  static void ally_resume_work_fn(struct work_struct *work)
+>  static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *d=
+rvdata)
 >  {
->  	struct ally_intf *intf =3D container_of(work, struct ally_intf,
->  					      resume_work.work);
-> =20
-> +	/*
-> +	 * On the configuration interface re-apply the stored configuration.
-> +	 * hid_asus_ally_reset_resume() only ran the ready handshake: it cannot
-> +	 * send the configuration commands itself because reset-resume runs
-> +	 * while the parent USB device is still RPM_RESUMING, where taking a
-> +	 * runtime PM reference would deadlock. This work runs in process
-> +	 * context, where runtime PM is safe.
-> +	 */
-> +	if (ally_get_endpoint_address(intf->hdev) =3D=3D HID_ALLY_INTF_CFG_IN)
-> +		hid_asus_ally_init(intf->hdev);
+> +	struct asus_xgm_info *info;
+>  	const char *name;
+> -	int ret;
+> +	int attempt, ret;
 > +
->  	/*
->  	 * Force release vendor buttons to prevent stuck keys on resume
->  	 * (workaround for Ally X USB re-probing during suspend/resume).
+> +	info =3D devm_kzalloc(&hdev->dev, sizeof(*info), GFP_KERNEL);
+> +	if (!info)
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * The station reports its identity through the query protocol: the
+> +	 * reported model decides whether the LED interface is registered.
+> +	 * One missed transfer used to leave that LED unregistered, so try
+> +	 * three times and wait a second between attempts.
+> +	 */
+> +	for (attempt =3D 0; attempt < 3; attempt++) {
+> +		ret =3D asus_xgm_get_identity(hdev, info);
+> +		if (!ret)
+> +			break;
+> +		if (attempt < 2)
+> +			ssleep(1);
+> +	}
+> +	if (ret < 0) {
+> +		hid_warn(hdev, "Failed to query XG Mobile identity: %d\n", ret);
+> +		return 0;
+> +	}
 
 [Severity: Medium]
-Can sharing intf->resume_work between normal resume and reset-resume
-cause a continuous runtime PM wakeup loop?
+Should this loop abort immediately on non-transient errors instead of
+retrying across ssleep(1)?
 
-asus_resume() schedules intf->resume_work with a 500 ms delay on every
-normal and runtime autosuspend resume, and asus_driver has no .suspend
-callback to cancel it.  When autosuspend_delay_ms is under 500 ms, the
-device autosuspends before the work fires; ally_resume_work_fn() then
-calls hid_asus_ally_init() -> hid_hw_power(PM_HINT_FULLON), which
-synchronously runtime-resumes the device and re-arms resume_work via
-asus_resume(), repeating every 500 ms and draining battery.  Even with
-longer delays, every normal runtime resume unnecessarily re-sends the
-configuration feature reports.
+asus_xgm_get_identity() can return permanent failures such as -EINVAL
+when feature report 0x5e is missing, -ENOMEM on allocation failure, or
+USB disconnect errors.  Because neither asus_driver nor usbhid sets
+PROBE_PREFER_ASYNCHRONOUS, this runs synchronously during USB hub
+enumeration, where up to three attempts (each doing three USB control
+transfers with a 5 s timeout) and two uninterruptible ssleep(1) calls
+stall USB hub probing and sibling peripherals.
 
-ally_resume_work_fn() also ignores any error returned by
-hid_asus_ally_init().  Separating reset-resume configuration restore from
-the normal resume key-release work (or applying it directly without
-runtime PM during reset-resume) would avoid both problems.
+Also, returning 0 on ret < 0 swallows -ENOMEM from
+asus_xgm_get_identity(), unlike the -ENOMEM returns for the allocations
+in this function.
 
-[ ... ]
-
-> @@ -884,6 +958,313 @@ static int ally_get_endpoint_address(struct hid_dev=
-ice *hdev)
->  	return ep->desc.bEndpointAddress;
->  }
-> =20
-> +static struct ally_prefs {
-> +	/*
-> +	 * Guards every field below, including across the feature report.
-> +	 * Lock order: take the hid_hw_power() PM reference before this lock,
-> +	 * never while holding it - hid_hw_power(FULLON) can synchronously
-> +	 * runtime-resume the interface and the resume path
-> +	 * (hid_asus_ally_reset_resume()) takes this lock, which would
-> +	 * self-deadlock. Inside this lock only cmd_lock may be taken.
-> +	 */
-> +	struct mutex lock;
-
-[ ... ]
-
-> +static int ally_check_capability(struct hid_device *hdev,
-> +				  enum ally_command_codes check_cmd)
-> +{
-
-[ ... ]
-
-> +	ret =3D ally_gamepad_send_receive_packet(hdev, buf, buf_len);
-
-[ ... ]
-
-> +static int ally_set_xbox_controller(struct hid_device *hdev, bool enable=
-d)
-> +{
-
-[ ... ]
-
-> +	ret =3D ally_gamepad_send_packet(hdev, buf, buf_len);
+> +	hid_info(hdev, "XG Mobile: model %s, serial %s\n",
+> +		 info->model, info->serial);
+> +
+> +	if (!asus_xgm_is_supported_model(info)) {
+> +		hid_warn(hdev, "Unsupported XG Mobile model %s\n", info->model);
+> +		return 0;
+> +	}
 
 [Severity: Low]
-Do ally_check_capability() and ally_set_xbox_controller() violate the
-lock-ordering rule documented on ally_prefs.lock?
+Does this leave the devm_kzalloc() allocation for info alive until
+device removal when either early return 0 path is taken?
 
-Both functions run under ally_prefs.lock, yet ally_check_capability()
-calls ally_gamepad_send_receive_packet() and ally_set_xbox_controller()
-calls ally_gamepad_send_packet() -> ally_dev_set_report() ->
-asus_kbd_set_report(), both of which call hid_hw_power().  Current
-callers already hold an outer PM_HINT_FULLON reference so this does not
-deadlock today, but it adds redundant PM transitions and creates a
-self-deadlock trap for any future caller that does not hold an outer PM
-reference.  Using ally_gamepad_send_receive_packet_locked() and a no-PM
-set-report helper under ally_prefs.lock would keep the lock order intact.
-
-[ ... ]
-
-> @@ -1189,7 +1607,32 @@ static int hid_asus_ally_reset_resume(struct hid_d=
-evice *hdev, struct ally_intf
->  	if (ep !=3D HID_ALLY_INTF_CFG_IN)
->  		return 0;
-> =20
-> -	return hid_asus_ally_init(hdev);
-> +	/*
-> +	 * The sysfs attributes stay live across suspend: hold the lock while
-> +	 * running the ready handshake so xbox_controller_store() cannot
-> +	 * interleave its set report between the check-ready set and get
-> +	 * report, or send a command before the MCU is ready.
-> +	 *
-> +	 * Use the no-PM locked handshake: reset-resume runs while the parent
-> +	 * USB device is still RPM_RESUMING, so taking a runtime PM reference
-> +	 * here with hid_hw_power() would deadlock the resume thread.
-> +	 */
-> +	scoped_guard(mutex, &ally_prefs.lock)
-> +		ret =3D ally_gamepad_check_ready_locked(hdev);
-> +
-> +	if (ret < 0) {
-> +		hid_err(hdev, "ROG Ally device is not ready: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	/*
-> +	 * Re-applying the stored configuration needs runtime PM, so defer it
-> +	 * to the resume work, which runs in process context where taking a
-> +	 * PM reference is safe.
-> +	 */
-> +	schedule_delayed_work(&intf->resume_work, 0);
-> +
-> +	return 0;
->  }
-
-[Severity: High]
-Can scheduling resume_work with a 0 delay from hid_asus_ally_reset_resume()
-re-enter usb_resume_both() concurrently during system resume?
-
-When the ROG Ally USB device was runtime-suspended before system sleep,
-dpm_resume_early() re-enables runtime PM while udev's runtime_status is
-still RPM_SUSPENDED.  usb_resume() then runs usb_resume_both() before
-calling pm_runtime_set_active().  If the kworker runs while
-usb_resume_both() is still resuming the remaining interfaces:
-
-dpm_resume (CPU0)                  kworker (CPU1)
-usb_resume()
-  usb_resume_both(udev, PMSG_RESUME)
-    udev->reset_resume =3D 1
-    usb_resume_interface(cfg_intf)
-      hid_asus_ally_reset_resume()
-        schedule_delayed_work(..., 0)
-                                   ally_resume_work_fn()
-                                     hid_asus_ally_init()
-                                       hid_hw_power(PM_HINT_FULLON)
-                                         rpm_resume(&udev->dev, 0)
-                                           usb_runtime_resume()
-                                             usb_resume_both()  <-- re-entry
-                                             udev->reset_resume =3D 0
-    usb_resume_interface(next_intf)  <-- sees reset_resume =3D=3D 0
-
-Because usb_runtime_resume() does not hold device_lock(&udev->dev), both
-threads run usb_resume_both() concurrently on the same usb_device, and
-the autoresume thread can clear udev->reset_resume before the system
-resume loop reaches the remaining interfaces.  Since the device is
-already powered during reset-resume, applying the stored configuration
-directly with a no-PM helper would avoid scheduling resume_work.
-
-[Severity: Medium]
-Can schedule_delayed_work(&intf->resume_work, 0) cause a use-after-free
-on intf when racing with driver unbind?
-
-asus_reset_resume() loads drvdata->ally with rcu_access_pointer() outside
-rcu_read_lock(), relying on hid_asus_ally_reset_resume() never
-dereferencing intf.  Because hid_driver_reset_resume() does not hold
-device_lock(&hdev->dev) or hdev->driver_input_lock, a concurrent HID
-driver unbind can free intf while hid_asus_ally_reset_resume() sleeps in
-ally_gamepad_check_ready_locked():
-
-CPU0                               CPU1
-hid_driver_reset_resume()
-  asus_reset_resume()
-    rcu_access_pointer(drvdata->ally)
-    hid_asus_ally_reset_resume()
-      ally_gamepad_check_ready_locked()
-        (sleeps in USB transfer)
-                                   hid_device_remove()
-                                     asus_remove()
-                                       hid_asus_ally_terminate()
-                                       ally_free() -> kfree_rcu(intf)
-                                   (RCU grace period elapses, intf freed)
-      schedule_delayed_work(&intf->resume_work, 0)  <-- use-after-free
-
-Reloading drvdata->ally with rcu_dereference() inside rcu_read_lock()
-around schedule_delayed_work(), as asus_resume() does, would keep intf
-alive for the dereference.
+Because asus_xgm_init() returns 0, asus_probe() succeeds and keeps the
+device bound, so info stays attached to the device's devres list unused
+until unbind.  Freeing it with devm_kfree() on those paths, or
+allocating it only after the identity check succeeds, would avoid
+keeping the unused allocation around.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215025046.2752=
-02-1-denis.benato@linux.dev?part=3D5
+02-1-denis.benato@linux.dev?part=3D15

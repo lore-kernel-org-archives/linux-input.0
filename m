@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303070;
-	b=Nd16xdSrl7IPeXh5At8CQShOFkE6NaZuS+lDi6OiGlyIP/ph+XF7s+pcRmNgdptk2eP4
-	 EXxqQW/M5Q5wAnxYEdT7kEz2rtBaEdvSkRhlxm2DHTdXp5ih1heKLV0RwsBtm9FS1VVgR
-	 HQVVsVjtT5O1cwFHGPDnUpQrDZ6cuyfI00hsLZdfU9uWoMks9zXM/tRM7sSQ743VRp70Z
-	 mm2XKebwtMmg4ppruIU/1zic22DzaUvR78s2bz+4Zwzjbsa5EkSonR7y2aQtx7ewRGFq0
-	 +YuSW+kMk/34BcDUNW98mFHMZJyy6mUjaPmnVZkVOcmCZ6MEfxffHUb8C1GobbDcBWg==
+	t=1797303072;
+	b=bfwN1lzsDSIFzjC0oYGoUps9a23YLlK6KMCXQ/2VFP5RVCX8X4m84dezDLOFsmVbsZfF
+	 G1ICl85ehfj+bQthiCEKKmrYKPsBm2igYACKUrpjSBK9oQjmwWabXRy0jWRlLkp9p/TPW
+	 qtBLA+E2YDZ968VyiVodhGD91PjnjgfbNsMFTn+zTAftCHFiGucJ2QsWg3JjOmbnTW5fS
+	 kZVq5w7FySFbBlP/arFqzABX9PxFBA4Ac76UtxSTJDbSnTHcWrY8/7jViAKmowrC/s6GN
+	 KvA1o4rWxUhcE7nYDRjGwBJNyw/y9utyObnLl845O/S7Vt/PPUnXJhzRa7nYUOKZ78Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303072;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iPjspYwKmNgyc6lNcBYZJka4Kvu8Bb+AK4UYCcofnnw=;
-	b=mrfjprc+830Tv+Qp6rj9iKwrmqJvQuf56DAMV7ZFI+F1TcAAB2mbK8p6Gi9cejEXP/T6
-	 tNyz6hJfh7e6gIgGmVoWIdD2T3cFUdeXPx/2mykYuvrLw18Y4EH0xE3LlGEv40e9N1X9c
-	 Cyza1nMIeSKcqILzwnUpD4YraSJaIuFkrWrQBH9Xn7AMM6GBUyVaqxIylN5vbZGcjg49o
-	 jDldjRDmqjUUjuojyQxRlDigZAXJCCb6cwskRScVbiiVwe6wWe2ZphlPbhJz7VZW2ylMO
-	 SN6KRYUDpo+LD3TPm89OX56sRoxtmMgI4NqKXcyU6+xJwfFI7bvVhTacYoL5IB/16XQ==
+	bh=UUsYj9UAL9iPsZnx5m8pJfxk8NeOB3zvOLauQOqDNeA=;
+	b=oURAPZX9fIa8XDoyZwPYANa7PLIzsGj84gi8BARvME+NEtWNZqXCQa23j9naXDlCfpA/
+	 wIpdMzXWKbErSF2JSkLUlveur1Kqb/6LG3Ko8E+5Eamp+qHzAujNfDwZuORicePOM382v
+	 UssHwQmHHFjuZnlxCI1yzf3ta+XbPFaNd4yqKArr109HgzSfuQzgoijkkmkjN1lndAi76
+	 7y7hGLT5F3furphB2IfFq14ybtljsf+Bsb39irwdW8KzXFlpPvI1Mx5ieHVbz+r/ut5PT
+	 iByrc4Iz8+QtJc5Ntjk6Ke1KbVJuBjOAd64PA9M/12wCjRztwl0gn52XW3RXwx9Oxjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bSS4VqZ1;
-	arc=none smtp.remote-ip=95.215.58.190
-Received: from mta1.migadu.com (out-190.mta1.migadu.com [95.215.58.190])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k2D19aao;
+	arc=none smtp.remote-ip=95.215.58.198
+Received: from mta1.migadu.com (out-198.mta1.migadu.com [95.215.58.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED0B606A6A2
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 02:51:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED0B606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC3A606A6AF
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 02:51:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC3A606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bSS4VqZ1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k2D19aao
 X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7LrP51aHrQAYmJB5Y+o0Lp171ZlAX0q3Ij7as2kHy+8=;
+DKIM-Signature: a=rsa-sha256; bh=12jHqaoSWnxq/Pq/ktQZLn9WDBz9w39g7rBaiEVjTxs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797303067; v=1; x=1797907867;
- b=bSS4VqZ1beV/CIRZdysG+1cplSfJ/vNTm+dFoXA5DcF2TAwQymlf0DCWEDmqizVGzcm0aaGt
- 4CWpuX8a2LmmzP9kVxLUZwO3b/L3hqfrYYyP/UPESVTlwap2vqoPB4MbVI3rit44qXL7e299wxX
- gUktXrivrAPcpRvjGEe/bEo0=
+ t=1797303070; v=1; x=1797907870;
+ b=k2D19aaoJN0k5+2fp4Ey/7dRthwvn5GjIaTWqRjDyAiILKb1a58ITgFBl0QZ1/rgBbMoI202
+ ia/LJBuNAfReE7xPMY2E8FxoEYSRl7zHq7aKFSM5lS42gFaOQng8Nlhw1PQwi+17WcUO1kbwima
+ 89jHJ5TE8tTh7w9iJ0CBAv5Y=
 X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e2415e8180f41af1;
-	Tue, 15 Dec 2026 02:51:05 +0000
-X-Mizu-Trace-ID: e2415e8180f41af1
+Received: by smtp.migadu.com with ESMTPS id fd4fafb22c44b35e;
+	Tue, 15 Dec 2026 02:51:08 +0000
+X-Mizu-Trace-ID: fd4fafb22c44b35e
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v19 11/20] HID: asus: add support to force feedback
-Date: Tue, 15 Dec 2026 02:50:37 +0000
-Message-ID: <20261215025046.275202-12-denis.benato@linux.dev>
+Subject: [PATCH v19 12/20] HID: asus: add support for gamepad mode
+Date: Tue, 15 Dec 2026 02:50:38 +0000
+Message-ID: <20261215025046.275202-13-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261215025046.275202-1-denis.benato@linux.dev>
 References: <20261215025046.275202-1-denis.benato@linux.dev>
@@ -85,288 +85,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Unlike ROG ally the X version and following ones uses DInput protocol
-and the force feedback needs to be implemented as its protocol is
-vendor-specific, therefore add support for FF_RUMBLE with magnitude
-scaling on a work-queue based approach to avoid using possibly
-sleeping calls in atomic context.
+ROG Ally devices can emulate either a mouse+keyboard (desktop mode)
+or an gamepad device (xbox360 controller in ROG ally and a custom
+DInput device on newer models): add support for switching the current
+controller mode via the gamepad_mode sysfs property.
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
-Signed-off-by: Khamunetri Clark <khamunetriclark@gmail.com>
+Also list available models with gamepad_mode_index to align with
+other handheld drivers.
+
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
+Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- drivers/hid/Kconfig    |   1 +
- drivers/hid/hid-asus.c | 175 +++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 176 insertions(+)
+ drivers/hid/hid-asus.c | 137 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 136 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index 7c4c47afba92..f6aaebbba420 100644
---- a/drivers/hid/Kconfig
-+++ b/drivers/hid/Kconfig
-@@ -189,6 +189,7 @@ config HID_ASUS
- 	depends on USB_HID
- 	depends on LEDS_CLASS
- 	depends on ASUS_WMI || ASUS_WMI=n
-+	select INPUT_FF_MEMLESS
- 	select POWER_SUPPLY
- 	help
- 	Support for Asus notebook built-in keyboard and touchpad via i2c, and
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 3069a4e1f5c6..a9dc12a6412d 100644
+index a9dc12a6412d..70bd433e2521 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -22,6 +22,7 @@
- 
- #include <linux/acpi.h>
- #include <linux/cleanup.h>
-+#include <linux/compiler.h>
- #include <linux/compiler_attributes.h>
- #include <linux/container_of.h>
- #include <linux/ctype.h>
-@@ -30,6 +31,7 @@
- #include <linux/hid.h>
- #include <linux/jiffies.h>
- #include <linux/kstrtox.h>
-+#include <linux/limits.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -224,6 +226,23 @@ struct asus_touchpad_info {
- 	int report_size;
- };
- 
-+/* Output report 0x0D on the gamepad interface. */
-+struct ally_ff_data {
-+	u8 enable;
-+	u8 magnitude_left;
-+	u8 magnitude_right;
-+	u8 magnitude_strong;
-+	u8 magnitude_weak;
-+	u8 pulse_sustain_10ms;
-+	u8 pulse_release_10ms;
-+	u8 loop_count;
-+} __packed;
-+
-+struct ally_ff_report {
-+	u8 report_id;
-+	struct ally_ff_data ff;
-+} __packed;
-+
- struct ally_intf {
- 	struct hid_device *hdev;
- 	/* HID-core evdev of this interface. Reports for it land here. */
-@@ -240,6 +259,14 @@ struct ally_intf {
- 	 */
- 	bool sysfs_live;
- 	bool cal_sysfs_live;
-+	struct {
-+		/* Guards live, update, and packet. */
-+		spinlock_t lock;
-+		bool live;
-+		bool update;
-+		struct ally_ff_report packet;
-+		struct work_struct work;
-+	} ff;
- 	/* Deferred free through ally_free(): keeps the memory valid for RCU
- 	 * readers that loaded drvdata->ally before the teardown unpublished
- 	 * it (see hid_asus_ally_terminate()).
-@@ -521,10 +548,15 @@ enum ally_command_codes {
+@@ -548,6 +548,20 @@ enum ally_command_codes {
  	CMD_SET_ANTI_DEADZONE           = 0x18,
  };
  
-+/* Rumble magnitudes use the hardware's 0..100 intensity range. */
-+#define ALLY_FF_MAX_INTENSITY 100
++enum ally_gamepad_mode_index {
++	ALLY_GAMEPAD_MODE_GAMEPAD = 0x01,
++	ALLY_GAMEPAD_MODE_KEYBOARD = 0x02,
++};
 +
- static const u8 ally_force_feedback_off[] = {
- 	0x0D, 0x0F, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x00, 0xEB
- };
- 
-+static_assert(sizeof(struct ally_ff_report) == sizeof(ally_force_feedback_off));
++static const char *const ally_gamepad_mode_text[] = {
++	"gamepad", "desktop"
++};
 +
- /*
-  * Each Ally interface owns its own ally_intf. A report is delivered on the
-  * evdev of the interface that received it. Nothing here points at another
-@@ -2375,6 +2407,104 @@ static struct input_dev *ally_x_alloc_input_dev(struct hid_device *hdev,
- 	return input_dev;
- }
++static const u8 ally_gamepad_mode_value[] = {
++	ALLY_GAMEPAD_MODE_GAMEPAD,
++	ALLY_GAMEPAD_MODE_KEYBOARD
++};
++
+ /* Rumble magnitudes use the hardware's 0..100 intensity range. */
+ #define ALLY_FF_MAX_INTENSITY 100
  
-+static int ally_ff_output(struct hid_device *hdev, const void *buf, size_t len)
+@@ -1610,6 +1624,119 @@ static struct device_attribute dev_attr_right_joystick_outer_threshold =
+ static struct device_attribute dev_attr_right_joystick_outer_threshold_range =
+ 	__ATTR(outer_threshold_range, 0444, right_joystick_outer_threshold_range_show, NULL);
+ 
++/**
++ * ally_set_gamepad_mode() - Set the gamepad operating mode
++ * @hdev: HID device the command packet is sent on
++ * @mode: %ALLY_GAMEPAD_MODE_GAMEPAD or %ALLY_GAMEPAD_MODE_KEYBOARD
++ *
++ * Context: Caller holds ally_prefs.lock.
++ * Return: 0 on success, negative errno on failure.
++ */
++static int ally_set_gamepad_mode(struct hid_device *hdev, u8 mode)
 +{
-+	u8 *dmabuf __free(kfree) = kmemdup(buf, len, GFP_KERNEL);
++	const u8 payload[] = { mode };
++	size_t buf_len;
++	int ret;
 +
-+	if (!dmabuf)
++	if (mode < ALLY_GAMEPAD_MODE_GAMEPAD || mode > ALLY_GAMEPAD_MODE_KEYBOARD) {
++		hid_err(hdev, "Invalid gamepad mode: %u\n", mode);
++		return -EINVAL;
++	}
++
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_GAMEPAD_MODE,
++					       payload, sizeof(payload),
++					       &buf_len);
++	if (!buf)
 +		return -ENOMEM;
 +
-+	return hid_hw_output_report(hdev, dmabuf, len);
-+}
-+
-+static int ally_ff_off(struct hid_device *hdev)
-+{
-+	return ally_ff_output(hdev, ally_force_feedback_off,
-+			      sizeof(ally_force_feedback_off));
-+}
-+
-+static void ally_ff_work_fn(struct work_struct *work)
-+{
-+	struct ally_intf *intf = container_of(work, struct ally_intf, ff.work);
-+	struct ally_ff_report report;
-+	bool update = false;
-+	int ret;
-+
-+	scoped_guard(spinlock_irqsave, &intf->ff.lock) {
-+		if (!intf->ff.update)
-+			break;
-+
-+		report = intf->ff.packet;
-+		intf->ff.update = false;
-+		update = true;
-+	}
-+
-+	if (!update)
-+		return;
-+
-+	/* Output reports take no runtime PM reference: resume the device first. */
-+	ret = hid_hw_power(intf->hdev, PM_HINT_FULLON);
++	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
 +	if (ret < 0) {
-+		hid_err(intf->hdev, "Failed to send force-feedback: %d\n", ret);
-+		return;
-+	}
-+
-+	ret = ally_ff_output(intf->hdev, &report, sizeof(report));
-+
-+	hid_hw_power(intf->hdev, PM_HINT_NORMAL);
-+
-+	if (ret < 0)
-+		hid_err(intf->hdev, "Failed to send force-feedback: %d\n", ret);
-+}
-+
-+static int ally_ff_play(struct input_dev *idev, void *data, struct ff_effect *effect)
-+{
-+	struct ally_intf *intf = input_get_drvdata(idev);
-+
-+	if (effect->type != FF_RUMBLE)
-+		return 0;
-+
-+	guard(spinlock_irqsave)(&intf->ff.lock);
-+
-+	if (!intf->ff.live)
-+		return 0;
-+
-+	intf->ff.packet.ff.magnitude_strong =
-+		effect->u.rumble.strong_magnitude * ALLY_FF_MAX_INTENSITY / U16_MAX;
-+	intf->ff.packet.ff.magnitude_weak =
-+		effect->u.rumble.weak_magnitude * ALLY_FF_MAX_INTENSITY / U16_MAX;
-+	intf->ff.update = true;
-+	schedule_work(&intf->ff.work);
-+	return 0;
-+}
-+
-+static void ally_ff_quiesce(struct ally_intf *intf)
-+{
-+	int ret;
-+
-+	if (!intf || !intf->gamepad)
-+		return;
-+
-+	scoped_guard(spinlock_irqsave, &intf->ff.lock)
-+		intf->ff.live = false;
-+
-+	cancel_work_sync(&intf->ff.work);
-+
-+	/* Output reports take no runtime PM reference: resume the device first. */
-+	ret = hid_hw_power(intf->hdev, PM_HINT_FULLON);
-+	if (ret < 0) {
-+		hid_warn(intf->hdev, "Failed to stop force-feedback: %d\n", ret);
-+		return;
-+	}
-+
-+	ret = ally_ff_off(intf->hdev);
-+
-+	hid_hw_power(intf->hdev, PM_HINT_NORMAL);
-+
-+	if (ret < 0)
-+		hid_warn(intf->hdev, "Failed to stop force-feedback\n");
-+}
-+
- static int ally_x_setup_input(struct hid_device *hdev, struct ally_intf *intf)
- {
- 	struct input_dev *input = ally_x_alloc_input_dev(hdev, intf);
-@@ -2403,8 +2533,24 @@ static int ally_x_setup_input(struct hid_device *hdev, struct ally_intf *intf)
- 	input_set_capability(input, EV_KEY, BTN_THUMBL);
- 	input_set_capability(input, EV_KEY, BTN_THUMBR);
- 
-+	spin_lock_init(&intf->ff.lock);
-+	INIT_WORK(&intf->ff.work, ally_ff_work_fn);
-+	memcpy(&intf->ff.packet, ally_force_feedback_off, sizeof(intf->ff.packet));
-+	intf->ff.update = false;
-+	intf->ff.live = false;
-+
-+	input_set_capability(input, EV_FF, FF_RUMBLE);
-+	ret = input_ff_create_memless(input, NULL, ally_ff_play);
-+	if (ret) {
-+		hid_err(hdev, "Failed to create force-feedback: %d\n", ret);
-+		input_free_device(input);
++		hid_err(hdev, "Failed to set gamepad mode: %d\n", ret);
 +		return ret;
 +	}
 +
-+	intf->ff.live = true;
- 	ret = input_register_device(input);
- 	if (ret) {
-+		intf->ff.live = false;
- 		hid_err(hdev, "Failed to register Ally X gamepad device: %d\n", ret);
- 		input_free_device(input);
- 		return ret;
-@@ -2608,6 +2754,17 @@ static struct ally_intf *hid_asus_ally_probe(struct hid_device *hdev)
- 			hid_warn(hdev, "Failed to apply stored Ally configuration: %d\n", ret);
- 		break;
- 	case HID_ALLY_X_INTF_IN:
-+		/*
-+		 * This is the interface that owns the rumble output report.
-+		 * Silence it before the gamepad is registered: once the evdev
-+		 * node is live an early userspace rumble request could race
-+		 * with the initial silence report and be silently cancelled.
-+		 * Failure to silence it is not fatal.
-+		 */
-+		ret = ally_ff_off(hdev);
-+		if (ret < 0)
-+			hid_warn(hdev, "Failed to disable force-feedback: %d\n", ret);
++	return 0;
++}
 +
- 		ret = ally_x_setup_input(hdev, intf);
- 		if (ret) {
- 			hid_err(hdev, "Failed to create Ally X gamepad device.\n");
-@@ -2635,6 +2792,23 @@ static int hid_asus_ally_reset_resume(struct hid_device *hdev, struct ally_intf
- 		return 0;
- 
- 	ep = ally_get_endpoint_address(hdev);
-+	if (ep == HID_ALLY_X_INTF_IN) {
-+		/*
-+		 * Drop a pending rumble update so the off report cannot race
-+		 * with it and leave the motors on across resume. No PM
-+		 * reference and no cancel_work_sync() here: reset-resume can
-+		 * run inside ff.work's own runtime PM get, and cancelling the
-+		 * work from there would deadlock.
-+		 */
-+		scoped_guard(spinlock_irqsave, &intf->ff.lock)
-+			intf->ff.update = false;
++static ssize_t gamepad_mode_show(struct device *dev, struct device_attribute *attr,
++				 char *buf)
++{
++	u8 mode_byte;
++	int i;
 +
-+		ret = ally_ff_off(hdev);
-+		if (ret < 0)
-+			hid_warn(hdev, "Failed to disable force-feedback: %d\n", ret);
-+		return 0;
++	guard(mutex)(&ally_prefs.lock);
++
++	mode_byte = ally_prefs.gamepad_mode;
++	for (i = 0; i < ARRAY_SIZE(ally_gamepad_mode_value); i++) {
++		if (ally_gamepad_mode_value[i] == mode_byte)
++			return sysfs_emit(buf, "%s\n", ally_gamepad_mode_text[i]);
 +	}
 +
- 	if (ep != HID_ALLY_INTF_CFG_IN)
- 		return 0;
++	/*
++	 * The recorded mode only comes from the table above: an unknown
++	 * byte means memory corruption, not a userspace-visible value.
++	 */
++	return -EIO;
++}
++
++static ssize_t gamepad_mode_store(struct device *dev, struct device_attribute *attr,
++				  const char *buf, size_t count)
++{
++	struct hid_device *hdev = to_hid_device(dev);
++	u8 mode_byte;
++	int mode, ret;
++
++	mode = sysfs_match_string(ally_gamepad_mode_text, buf);
++	if (mode < 0)
++		return mode;
++
++	/* The text index maps to the byte the MCU accepts. */
++	mode_byte = ally_gamepad_mode_value[mode];
++
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
++	if (ret < 0)
++		return ret;
++
++	scoped_guard(mutex, &ally_prefs.lock) {
++		ret = ally_set_gamepad_mode(hdev, mode_byte);
++		if (ret >= 0)
++			ally_prefs.gamepad_mode = mode_byte;
++	}
++
++	hid_hw_power(hdev, PM_HINT_NORMAL);
++
++	if (ret < 0)
++		return ret;
++
++	hid_dbg(hdev, "Set gamepad mode to %s\n", ally_gamepad_mode_text[mode]);
++	sysfs_notify(&dev->kobj, NULL, "gamepad_mode");
++
++	return count;
++}
++
++static ssize_t gamepad_mode_index_show(struct device *dev,
++					   struct device_attribute *attr, char *buf)
++{
++	ssize_t len = 0;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(ally_gamepad_mode_text); i++) {
++		if (!ally_gamepad_mode_text[i] || ally_gamepad_mode_text[i][0] == '\0')
++			continue;
++
++		len += sysfs_emit_at(buf, len, "%s ", ally_gamepad_mode_text[i]);
++	}
++
++	/* Replace the last space with a newline. */
++	if (len > 0)
++		buf[len - 1] = '\n';
++
++	return len;
++}
++
++static DEVICE_ATTR_RW(gamepad_mode);
++static DEVICE_ATTR_RO(gamepad_mode_index);
++
+ /**
+  * ally_set_anti_deadzone() - Send the joystick anti-deadzone values to the device
+  * @hdev: HID device the packet is sent on
+@@ -2148,6 +2275,8 @@ static const struct attribute_group *const ally_cal_attr_groups[] = {
  
-@@ -2691,6 +2865,7 @@ static struct ally_intf *hid_asus_ally_terminate(struct asus_drvdata *drvdata)
- 	rcu_assign_pointer(drvdata->ally, NULL);
+ static struct attribute *ally_config_attrs[] = {
+ 	&dev_attr_xbox_controller.attr,
++	&dev_attr_gamepad_mode.attr,
++	&dev_attr_gamepad_mode_index.attr,
+ 	NULL
+ };
  
- 	ally_quiesce(ally);
-+	ally_ff_quiesce(ally);
- 	ally_unregister_gamepad(ally);
- 	ally_sysfs_remove(drvdata->hdev, ally);
+@@ -2183,7 +2312,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
  
+ 	scoped_guard(mutex, &ally_prefs.lock) {
+ 		if (!ally_prefs.initialized) {
+-			ally_prefs.gamepad_mode = 0x01;
++			ally_prefs.gamepad_mode = ALLY_GAMEPAD_MODE_GAMEPAD;
+ 			ally_prefs.xbox_controller_enabled = true;
+ 			ally_prefs.initialized = true;
+ 		}
+@@ -2637,6 +2766,12 @@ static int hid_asus_ally_init(struct hid_device *hdev)
+ 			if (ret < 0)
+ 				hid_warn(hdev, "Failed to restore right response curve: %d\n", ret);
+ 		}
++
++		if (ally_prefs.initialized) {
++			ret = ally_set_gamepad_mode(hdev, ally_prefs.gamepad_mode);
++			if (ret < 0)
++				hid_warn(hdev, "Failed to restore gamepad mode: %d\n", ret);
++		}
+ 	}
+ 
+ 	hid_hw_power(hdev, PM_HINT_NORMAL);
 -- 
 2.47.3
 

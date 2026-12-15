@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.65.250
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347858;
-	b=451TR2RSZdvtmKFvmDgpQ1oQTfWGVOmZHeiXMSgnN+S4VLDv8CCVhx9WIpIhNHL4w1es
-	 +GVWf6kjM8FFNjNlVXVqVHUdqEjdDr2n8rV8qIlLJjZhK1o3Gn3/tK8SdWLGFVhOm4H1C
-	 qOZMua11rmmeIcXhEJ1Bxzzva5vc/+/iNqFk5w4kN46wI5xe86wMUfYVKrwp0bs82kHHV
-	 ZJrgZUIB5bRdppAjR9EHOqeTmAclhy8iqjHBnEN7GZgSf+4GX9VDQqqumf3p/QDHvFybb
-	 mviOKa4gZrVAKOz+M0OQlxEtsog+TXHJ0niq1wOxEkRN0g8/VGqSt666jg6yWfTqpjg==
+	t=1797354090;
+	b=h6j8I7BROhDsHVbZypW+vZ1wJ/EBV3kPlfblmigMd0EfV1XH1Hnfp3HhsT5mQV6NFNMZ
+	 BMpTmLKp2/eB0hVpfzlU/oSd6suzVRb1KU5LFfA7qYQ8qR3GySrzUnAxfUc3C1LiSUAiI
+	 oZyhjD8iZFcQoXR2pvj1sJFYXWMb4Nd+21oLxfoA9xs8vZvYg/fshIXps8GOj2lCbVWr0
+	 dna4Cmjm25EV8P03JuTHdr6i+pKQEP4bGo4z0HC74VoWSCNxtEQr/eW2tYh9k+rZHbrDJ
+	 KRMa6/usF1twDw6q/bTsyKtE/cL6EFUOGmSZi+aXticQGvdzGyo2qaXu93vocvTRewQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347858;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6MSpHYW2RBrLpbmXDho3w9YK5nu096TCs6D50mPwOQE=;
-	b=F0OCW4et0rtCEFNXXlUAkpzRpjef5t5c+Vcpf1WOy40vJvu30J34FfojcCKXhWBrChBc
-	 HD7xZFmsMgtFw77EhgSXbfbQwJmc6XQXkVspZyvx7DIgBo50/AKbDBfhkDruPs9KF54jd
-	 SdAz2alY24hf81ilUW4cjZykZVEQt4A3MYu/mG//jV4zFxGe0m2erQ0a36Vw+IKXJktLD
-	 eAY0duPrpj66WcWGcef7nMat/xsblnvMDSfk20v6w7BV7AGHM7LC9g6PU/jB/5qf/PPXO
-	 wAo8WbygK3wYDc7cVUiCDcuRCrFf/E9NuzRxP6f2t5GevApVrZ74Ma3ieVl2mvBsNjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354090;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ:X-Apple-Category-Label;
+	bh=du8rnFebGE3Z8718DkyOXpkGOhaKaolKlu2cQgJSwfc=;
+	b=1uXWDCSQ4603hmsFDwzWuT4z7xZzBVdOjvroYPPKW9zoNRCEJQBNmmTpHv/gVt62oh5F
+	 VQy9prHM3lq3fGjBeCWHXc6hCmzCI34bQ0GH0Sk73T3q+NiNQgrZGhPBXWfxCW+YTw17X
+	 gjT0Zg5NxtpcJ/k2oh7+EzxW3/yRAVZdrFAq0fHO1WHV+k2gPRAzut0mdyktE5U6e2Lia
+	 p2TJL76L6mgSHWwNkbsypSisMhcizCcCJbH2j85EfufT00YavDEgCnhkw1uEb+zCn7Wd1
+	 FJgs0X+5fhaMRkgpQ5hbrXTqxRLMzZoHdWWgW+NoKVySlcPl5l3orGZSHOD0gLBCR5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBI1SzIA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=hFV6DyJ2;
+	arc=none smtp.remote-ip=57.103.65.250
+Received: from outbound.pv.icloud.com (pv-2004f-snip4-10.eps.apple.com [57.103.65.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8545C606A321
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 15:17:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EE2606A31D
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 17:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EE2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBI1SzIA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE99C1F01564;
-	Tue, 15 Dec 2026 15:17:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347858;
-	bh=6MSpHYW2RBrLpbmXDho3w9YK5nu096TCs6D50mPwOQE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KBI1SzIAvzWq5pi6/iIlPPobh7QnG8HbWiIIZfOc3O56j8g1M0tUSJDyCRrE3KvA0
-	 RnL6nzC9UantvslOwPQjtP8+e9eKaarzDy7Vj8VsNW7g4nY29KsOxZA4S2hwS1pTGF
-	 /huaNOWS9SzjHSuXJe687d2eUaINE+klXwlt4iLXOOYerZ3t54vOo8yavVTmSUBlgh
-	 brPsRs06mgyjqj5VaTZDsEwsGdDw3jUI+wMeJKg6nwaalZevrM4qmG1Gd1L9zAWCqz
-	 FAFBeJNQRqemPNghZ+GJ0KQfvsE/5roN5QIBzKr/+n9iwLaTj5SOdBDtgVUaV+4UDf
-	 yKyDgiWQFqoWA==
-Message-ID: <sashiko-outbox-270928@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: hidraw: wake sleeping readers on HIDIOCREVOKE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiri Kosina" <jikos@kernel.org>, linux-input@vger.kernel.org
-Cc: dmitry.torokhov@gmail.com
-In-Reply-To: <so9q5764-6425-6762-pqn4-8pp670nr9899@xreary.bet>
-References: <so9q5764-6425-6762-pqn4-8pp670nr9899@xreary.bet>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=hFV6DyJ2
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-10-percent-0 (Postfix) with ESMTPS id 4463518075C2;
+	Tue, 15 Dec 2026 17:01:26 +0000 (UTC)
+X-ICL-RepId: 01a27aa6-df12-7ba8-9d11-a1618f173d94
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797354089; x=1828890089; bh=du8rnFebGE3Z8718DkyOXpkGOhaKaolKlu2cQgJSwfc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=hFV6DyJ2J06j4mlmcdo9tm9+uO98d2TLzQoq1UTYj0AQz9pQAYw/z/UUR6P3VLWkw0ybAVaHzRZFy4YXDeF9P/p8S2CV44mt9aF6FWhH9wRXqPcl5loVUJ8TTBZ4k6rgbI5qzAUY6w09znyDa3zZCvQ75ccMJ5c6hLOFbVjyaaJ4sp1xf7cOhl0tJTIit5iKivVpkXPmmzrF99oQop1OcgRkhdnu7+Iuf3EdqwtGb0rGrBAtrQgWXN/ZI6LzTfP7nWT+QW4sRsX749/KhQGxQ5BkxuTbgKo2YZRBVDrt6GbIeXOfVaGylgXmzqcLMzGaplB2128OfZEpTxuAVTkp5g==
+Received: from komputa (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-10-percent-0 (Postfix) with ESMTPSA id 81DB818075EF;
+	Tue, 15 Dec 2026 17:01:24 +0000 (UTC)
+From: Cristian Mazzotta <cmmazzo@icloud.com>
+To: i@rong.moe
+Cc: aczubak@google.com,
+	aer@tuxedocomputers.com,
+	bentiss@kernel.org,
+	ciro.pedrini@gmail.com,
+	cmmazzo@icloud.com,
+	dmitry.torokhov@gmail.com,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rydberg@bitmath.org
+Subject: Re: On the hid-lamparray design
+Date: Tue, 15 Dec 2026 11:01:23 -0600
+Message-ID: <20261215170123.35860-1-cmmazzo@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <071db323b22febc8f47119dca345a8400e1d2ddd.camel@rong.moe>
+References: <071db323b22febc8f47119dca345a8400e1d2ddd.camel@rong.moe>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,72 +70,97 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:17:36 +0000
+Content-Transfer-Encoding: 8bit
+X-Authority-Info-Out: v=2.4 cv=SKjXx+vH c=1 sm=1 tr=0 ts=6b217267
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
+ a=0NB-3GSlFr1h2OzbEROb:22 a=NEAV23lmAAAA:8 a=vCvq732Bi2OKnoYuf3UA:9
+X-Proofpoint-ORIG-GUID: qW44JYuOq4zIII2hLKVuX8VzxrMXVEhI
+X-Proofpoint-GUID: qW44JYuOq4zIII2hLKVuX8VzxrMXVEhI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NyBTYWx0ZWRfX/ywPIV6LcXgs
+ /hh9Db+ReKWY/WOBMrc41XPhz2Op2p8S+FHj4so1psJWFw67ZaMU+H+HWvDpeb9BaqXDFuubaMT
+ b9NsN7jekPLr8wCmxpc/Dtfp+AKWlvQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NyBTYWx0ZWRfX5xlmslLCbWyb
+ OLC8brnunPIIsBMV3Rvny+GnuCf+CEo3gtu5VTebD9U2YyXoQjZKribP0P79ThgKSp8CzNdppYn
+ 7MjW3lmJwHit+JkFcHqsmdbrclyBXSwKyXdiBTLEP4h8yWOdjf9rz86CgKokEt3VVq9PPQJ0L7D
+ SHQJixAlcEwPMNNv7OgCBsimiy3aXhsC9dwZmz5wwLsI8Hu1i26DB4Nwao8Rcn4BnaLyp4nyzrU
+ a166LTR3CUUPh8rBrNUGMJ7LV8gMKLS57FLdDU8l6k+omzNnsnsgZt62RwaWX2piaTC6vgrLRJL
+ 7uNIeeF7KQEbjOFzusZ7+eghjT/me/Jg9qA6br+KrXjzttAkLVwZW8PCVWWnbQ=
+X-JNJ: AAAAAAABKLRSk7KJirkiq9scEEDM7ui3Zg5z2nEyb7MOEzk9y+PfunE+k+AbzviUhVn+Jj
+ /tsjug2E78gzKBRSwJ407NFXdUwgUDabt9b6KehDcsbcxuwKzOXZIZMh9La05qSvDtgU8V
+ KM4s5WtjN9SvWYodCAMbvlgciiovV71AzSU1cpprwjPY2S6UR1k6u3iU3zT0mhNxIbFpKk
+ 9vfXqF79FcxK1yPaiZzmZ8g1u905BKYpD6RFpBMSPKwb5+2N3Y9OhtEpYmxt1fx7E8G9x7
+ JgnArz+YfQjHDBEcEhRbaM4F1WjKMAeWYz9plsxI9zcPKCXiDy/W6H6BiFnyMxR4SObMYT
+ +714w/FKbIwtxOLt35eJrPd6qPLHo7yEJaBk+RmYg7oLDDQ/8mee/nekcbKIvrmBsBc+8F
+ 3HrpTbZpaTJ5WppPYVyoLfRu/zRKX76WiWLgtC+yd2soVRYLjTpowOYy2+kY1uU2vOvDGP
+ tgcf6AF3aupV79cprMSQpTL5sI8bN7wzC3QjmiNx/7MYnqSjeF8hIec7++StfDNndEKZkl
+ H+v5OFlIBT1A3pJBTF2VPX/1JpfVcQbAIeBG22QrraZy/JDFVuaWf3WgpXeBnzlRYIAE+d
+ PqUVmNbb2JOtffCRtKHNCXOqqP9R8Ai1IUvltiulfGSHPq/PlmddRW1pEoTh4okGjhRoqm
+ VK+ScU+sEXm/Un2o1rItacvVUP5wF2C85/1xZBQU4fin4GY9GcoS+8HHUTV+ZRzFn4/s3t
+ xwy1mzSbDgFC6kEn4LClhQmaMsBELvUNGnyiIpO85iWzeOXJAl10XIWyps93WkpChCM4Hr
+ MO1nEwUN0eTvBrDCdqwDmpyqtHHZlpl+wXB+oa+bl+/vDi1B4r4hfzy2bRguIX9hS9lxhx
+ nPtOumggsoxNq+DPDAktr8G1ogMP1R0D+7LZBXo+gJNlGiFpsrmjdzcT7GExpim06mU1l4
+ ggSF3yRERavgSbAQq7SPX9PwXiAMMo3tk9Bs7ydL69lWPCNjt0Wf0lKUxtKWPqX4AW4OXX
+ GBaRWVijKuuE0SD/wi5o7Ve2qwIsHCXOquAVbARxu2+2P6SA6suMrXcJTdgD7Gbsu4Nsip
+ +yTOhuLdWHKG7UDmINH1ZKzVNbKQW3+01WAx7xmSfZl08HJFvz5dhlqp5MIUCfPyCWNFOL
+ C2TPu7pjjQEx2MK9U73ZbHcO5tPYbyOpRLrlM8DRvLIinrDAKb9sRG8ZfM3JVfoC5hxOVp
+ mq/9drmQ3+DJklfTokB8LkEORGJWYjvvae2oDMY7c6rf0fMmkzWQBtRZVF4Uud9PqWojNh
+ RiQXGQm+ftELa844cxpMb9maU=
+X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] hid: hidraw: hidraw_read_report() never checks revoked in wait
-  or read loops
-- [Medium] hid: hidraw: wake_up_interruptible() in hidraw_revoke() skips
-  EPOLLEXCLUSIVE
---
+Hi Rong,
 
-commit b0aa9f67702a4de8a5a781f3a3b8095ba1e56947
-Author: Jiri Kosina <jikos@kernel.org>
+On Mon, 14 Dec 2026 03:20:46 +0800, Rong Zhang wrote:
+> It's not a big deal, as we can extend IS_INPUT_APPLICATION() ;-)
 
-HID: hidraw: wake sleeping readers on HIDIOCREVOKE
+Thanks for publishing the branch. I tested it on my PT14-52T, and I
+got the keyboard to work after two small fixes, but the ENE controller
+still doesn't come up, even with IS_INPUT_APPLICATION() extended. The
+fixes are here if you want to squash them in:
+https://github.com/BoiledEggs18/linux/commits/lamparray-pt14-fixes
 
-This commit converts list->revoked accesses in hidraw_is_revoked() and
-hidraw_revoke() to READ_ONCE()/WRITE_ONCE() and wakes list->hidraw->wait
-in hidraw_revoke().
+The keyboard was failing with "Invalid Lamp Count: 0". This is because
+usbhid rounds GET_REPORT's wLength to the max packet size (23 -> 64),
+and firmware stalls on anything that isn't the exact size. It happens
+in hidraw too; HIDIOCGFEATURE works with a 23-byte buffer and gets
+EPIPE with 64. So the first commit reads the attribute reports with
+hid_hw_raw_request() instead, which replaces the hid_device_io_start()/
+stop() pair. After that, all 81 lamps show up and work. The second
+commit just moves the collected_lamps bitmap off the stack since it
+was tripping -Wframe-larger-than at ~8 KiB.
 
-> Wake the device wait queue when revoking, and make the wait loop return
-> -ENODEV once the list is revoked.
+For the ENE controller, I added HID_LAI_LAMP_ARRAY to
+IS_INPUT_APPLICATION() and binded it again. It gets further, but the
+device has no input or oupt reports, so hidinput_connect() ends up with
+no inputs, unwinds through hidinput_disconnect(), and the LampArray gets
+torn down right after it registers:
 
-[Severity: High]
-Was the hidraw_read_report() change dropped from this patch?
+    lamparray1: Lamp Array Attributes: count=1, kind=5
+    lamparray1: Lamp #0 Attributes: r=255, g=255, b=255, i=255, programmable=1
+    lamparray1: Array Control: autonomous=1
+    lamparray1: MCLED classdev #0 registered
+    leds lamparray1-scene:rgb:lamp0: Setting an LED's brightness failed (-19)
+    lamparray1: Array Control: autonomous=1
+    hidraw7: I2C HID v1.00 Device [ENEK5130:00 0CF2:5130] on i2c-ENEK5130:00
 
-The wait loop in hidraw_read_report() still only checks signal_pending()
-and !list->hidraw->exist.  A sleeping reader woken by hidraw_revoke()
-re-enters schedule() and stays blocked indefinitely because
-hidraw_report_event() skips revoked lists.
+Since LampArray is feature-only, what do you think about hooking it
+from hid_connect()/hid_disconnect() in hid-core instead of from
+hid-input? I can help write it if it sounds reasonable.
 
-Because hidraw_is_revoked() is only checked before taking
-list->read_mutex, a concurrent HIDIOCREVOKE can also miss add_wait_queue(),
-make an empty non-blocking read return -EAGAIN instead of -ENODEV, or let
-queued readers copy buffered reports after HIDIOCREVOKE returns 0.
+Another thing I noticed with the device:
 
-> diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
-> index 1202848bf3719..aef5aa3f69f84 100644
-> --- a/drivers/hid/hidraw.c
-> +++ b/drivers/hid/hidraw.c
+It has two LampArray collections (report IDs 1-6 and 7-12), and the
+second one gets dropped with 58 "Ignoring duplicated report" warnings
+(one per usage, printed in decimal). How do you want to handle more
+than one array per device? Multi-zone keyboards will hit the same thing.
 
-[ ... ]
+I also noticed a few things in the snoop path while reading it that
+I haven't tested yet: the range update clamps idx_end to lamp_count
+instead of lamp_count - 1, the snoop path uses the multi/range/control
+reports without checking they exist, and the array control error message
+says "Range Update". There's also no suspend handling yet. I'll send
+fixes for those once I've actually tested them.
 
-> @@ -426,7 +426,10 @@ static int hidraw_release(struct inode * inode, stru=
-ct file * file)
-> =20
->  static int hidraw_revoke(struct hidraw_list *list)
->  {
-> -	list->revoked =3D true;
-> +	WRITE_ONCE(list->revoked, true);
-> +
-> +	/* kick readers and pollers sleeping on this device */
-> +	wake_up_interruptible(&list->hidraw->wait);
-
-[Severity: Medium]
-Can wake_up_interruptible() skip an EPOLLEXCLUSIVE waiter on the revoked fd?
-
-list->hidraw->wait is shared across all open fds on the device, and
-wake_up_interruptible() passes nr_exclusive =3D 1 with key =3D NULL.  If
-another fd has an EPOLLEXCLUSIVE epoll or io_uring waiter queued ahead of
-the revoked fd's waiter, its callback returns non-zero for key =3D NULL.
-
-__wake_up_common() then sets poll_woken and skips the remaining
-WQ_FLAG_POLL_EXCLUSIVE waiters, leaving the revoked fd's poller asleep
-instead of observing EPOLLERR | EPOLLHUP.  Using
-wake_up_interruptible_all() avoids this by passing nr_exclusive =3D 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/so9q5764-6425-6762-=
-pqn4-8pp670nr9899@xreary.bet?part=3D1
+Thanks,
+Cristian Mazzotta

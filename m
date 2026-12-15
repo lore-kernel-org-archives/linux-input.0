@@ -1,109 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326282;
-	b=NfrCHaTFRUqiIksxC5uOmJMNHbUkArm/Hoqv/gq7DYiFWsAdloVT46eL290/eYikEfY7
-	 Yh44kBmCk6xTFuvzioUmZqYRJkTIAOVmeERcLSmdpM2CbY7XSddp4fUKDJtD3qhtsLnSG
-	 469+zVWGsq46zORsWJ5cdtceZE+vuYGYsJ9bpDHVX/oQgbhfkag0J7fJYIXuxXxELa8bh
-	 EyOa5rsrSbG2lYu8FAL1fF8ILBuayxrEF18ccj1vKHI0kArmnZe6QR14vnjzIM1bOI3Q0
-	 +jFImgSJhO2wjVUiRg8SAqSiI8BA7lAor/lpMXtZ8OGdx8bZg7wBFSBhEGuBH+UiyLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326282;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IBmO/gHIm02zAMrIeFCp56blcYCLC/M279XY7I9GB6g=;
-	b=IvqvYR0UCgl2PuW09P9Nl3t7ficVxEjnxL2zicb6j88/4gB9pp1WUVeDwN88Hln7pWt7
-	 HXpK7HCAAtZZCtF3pQzEZA7daefHJ0TE4lm0IEIlmgLlh3UffbNWyuqzUeNdXNBq9D6FO
-	 bOnvsxSWfanQdiD7a8eK4/GAhDIowx72f+D7A3LOcUCfx8FJQFmyp7WRpS7vlag4Rbd/6
-	 f1A9SkfLkl/RbEOkDEfPSqc0ZAySUXb2ZNOczopakVJuAM3/fFWXNcvDNvcA7HobkzAyZ
-	 XUNKE6WLI87IVPc1hc2XJrP7WKozzEdmlwvs265tAbMul2JhBPhWS76j8nXdEdF2XVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PNV7QvzP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QAg7Hite;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797328609;
+	b=tyFlFnhIDJtHOH16HSIfZruhUjmU8vdQLK1TUTu2IqS1AGApTOWEzz8OFRpGsl/PYElh
+	 LVORQefqZA2ST4LCT60lY4Es8xNfrKAFoadcN/pyv6lyBNcKz1otM86BQklVt+3Ydd//R
+	 0n/YTv+rrv461r0W129fJIx67l7vKAdSwyVRpWAexIca4sKE1po7awuWY0RIyWtsjMuTx
+	 qwugf0Yo4bZSvQjGzBITpWzGKGrbSUaKm6/Prjk4grPXA1ruQzjDV4WgFhNiWDow9i+7T
+	 KHOyhI+sr6dGaLWafkOIlfvovFe8crQzZWUS+JRrIzsLYkJDB3ySV+/iMUWtCta08tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328609;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HwPyOSG5pjlRuEm7JFbTjQK8gnqY5YSlfexwcSdS9ao=;
+	b=YMjalrf8MIMR4C9ukSQVveNsDlLdylTYfqG+gY+jUZJM3pm0iOXCNXcVVmdeeCzCC/hQ
+	 7O2L4lkPx34biyQZsVEGJ9gyjOK+erhgQsAmawoONaCOpRRFIPM10JBdZNeUYIYRNo9ih
+	 Ek6D8syWXta3peuPaKIDvDh8gFyr/rkn1Yf7nDM8YHDzjfaD43ZAJqzK59JvdXD8Lu8N6
+	 2Gn4tUhAYlhn/nZyuRNYXUnMpIj50FQF2Wii+lbGMXhqtA2I59ckNnERIVpKc1l8L39oQ
+	 nDno8Wo0rZJM7pk8w99px4YJBsnjrepCV7BY0K+bfkiImARVxUMX4w7c/7FYDP0SOOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TzTdHcak;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.28
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011028.outbound.protection.outlook.com [52.101.52.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB467606A682
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 09:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB467606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C12B606A32C;
+	Tue, 15 Dec 2026 09:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C12B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PNV7QvzP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QAg7Hite
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF7U2TE2433937
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 09:18:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	IBmO/gHIm02zAMrIeFCp56blcYCLC/M279XY7I9GB6g=; b=PNV7QvzPMlbkN8BA
-	N+XkaNKL+rAR9AHbhWx6zHqvYLUYBMtRK5tQUqAPfL3BNQcA/0PuUtXmUzSyBRQs
-	cN5AopwvKt1tTQ4Lpl2Wye5I6FokMTdNCbRz/m8LmEQF+f+t08rHUEQqBnPmNrJR
-	ZRflvY3bJSh3JPQwGPHbjmGK888/WNiLnK9KDDXWZqXWCKn3rdFEeNSdUnIXKl2D
-	38D/Ts8ljAy/a5DQznK0AUiVisJ1TBtATPu1x3styhq3tIuPXt8+A5yhn9JNxQUl
-	LqQHas7EI/dBj7HHnfm6+h+AFzcyXESAfA8kQvNYrxuP5B7fBXO+fYHmBpgH/6P7
-	dmzN7A==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e0f1a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 09:18:00 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55ea8072fc6so405281cf.2
-        for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 01:18:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797326279; x=1797931079; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IBmO/gHIm02zAMrIeFCp56blcYCLC/M279XY7I9GB6g=;
-        b=QAg7Hitet5ASBMOcbiyz1yNr6KNIG3pda5WA8Z/g/7CFs7b2HLxtOtPzqvTspIBc+h
-         Ek3zZl9ZNWuuymZE96ZoL+DxXNdQenIXdbMwhVcQyzQNRfnAOQRD6hnRVMlChodfspKU
-         sik+NY/yB4J6BGmssmKMwaRYX3mGTuDKYVpTo3Wwl2QD9/lGeJzy7ZfcVaSvEgd3LdoN
-         dXH+XI7wxyFTBPXJMTnJ/M4xzqPvJRAbfq272xqewebZARRw1DVDHDluVp3Y/DRaL0Xu
-         zHFIf9zrwOCxl4ueFSmX+ccstKwdxO58eJFnvbMfm7TXk8LnTRV6kwgoNP/JRx0I8icO
-         J1yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797326279; x=1797931079;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IBmO/gHIm02zAMrIeFCp56blcYCLC/M279XY7I9GB6g=;
-        b=NvLiX7LSXnsikXewJDcto8nyPlJTd2K4SHb/tABJHgdpw3OblPYQ1WOV5tYqmrPaYo
-         bKvBdyVfe/nrGjx/kMSjqnX72fB9oWExKfIdAh73NTzm7eWr0ZNN4pyhwCaApq6orOxQ
-         4sLkysFfWIe6qpOHY8o+rhPkgZerzD8u+DFH9dyj37EtitlYQhJ6o8Y+xK5nily2VIOU
-         cuL1+ZQ6KwZGtg2p/jIjJtRA9ieQ1U9di/b2Iu7n/vI5uQee42RcVoYG7PZ3++bcxqyh
-         lWSJXx2rQgtqNYETVEq3cAp0gwUD+lx+LdXuMsIKY++V3ejRR6o958mYp2SbBK3zR2wk
-         ntOw==
-X-Gm-Message-State: APuU4Z+LSox2/N09Vxcaib03ePjTglBDhX1h1PKp6NtuGHSWi9f0nRKK
-	imfRYQdUyhEO/tq+1hLa+v5LvIaQJ7Alt44WhisBS3VREz1b0oUFWZNySy1L1RhTSkHfcESLI3A
-	2HyxF+sFuPJjsSOwq9TCOlQuA1klqFa4F0ICVQy5ksrHJY2T1j3i6ANHpbfhLbdmFrw==
-X-Gm-Gg: AZFdTZfszMmbXGa93OdE1kH575ywkZhJ7LLw9kA+DJjzo1hSJQXR5su+dCN7heWUksz
-	rDwECod713YYEw9fWpVDwva4TrEfbMwVXnCUR85LMfF5PvKPttBWTc4SmsTdXAjd3oaT7LO0bzJ
-	oQA2Pj79hsv+1zcGABliP7ODeS1GxFdqJCPLABAz5CugROAFAVNJwIaBBvlP2WHTvmWtrgZRCuN
-	e50BUXutBA/TTZtxfXplySmIJEavPz1Edagp/akfL0IMD9eh1wOueaFm7qgIz5mrxBQi80c1wtZ
-	LiBCjrRSKnvjo0Pym3mf3ESW2bWKIBHExkRDQrdr6dVTd1olPMsVIuWkUZQ3mNXN8LN0n1xutBP
-	JoVoIb7tyjSghIYxZahn4ZBbDvHUk5Opk1aG2tpUk40qNoHUWf/pybMuUGVcrtkLQN9ciJ3A=
-X-Received: by 2002:a05:622a:a1a:b0:538:40e2:ba55 with SMTP id d75a77b69052e-55e9fb7b48bmr259303781cf.0.1797326278864;
-        Tue, 15 Dec 2026 01:17:58 -0800 (PST)
-X-Received: by 2002:a05:622a:a1a:b0:538:40e2:ba55 with SMTP id d75a77b69052e-55e9fb7b48bmr259303371cf.0.1797326278248;
-        Tue, 15 Dec 2026 01:17:58 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ed40sm35420266b.38.2026.12.15.01.17.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 01:17:57 -0800 (PST)
-Message-ID: <c77b1a72-ef21-4b8d-9f8c-e1ba91dbca54@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 10:17:55 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TzTdHcak
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=M24ebZwxYOwja620RxJ25rxRxGTU9ksBJndAR09qWdfIOVGQEik2bvxUEmA/op9pCgALuSj8EtxbBtY/BIwT13gK7QnWiMohvb0Gh2r2a4BTwoRlgI9v6OFKFPAIAaWn9Hx9Z8TSttCEFJQsokln4HnmBKvqSf69pzOegdHh5zfUHoNYbpm6iqziKEKPRFhCj9nJDHytd1N6w/N2WG3mBrenKQOW9eFPpx6Yq9sqvET8mR6/JU1UXVLajxtsKcnd0BSY5RE5m6Gd0FM0TfFujzLdSheaYaKJ3QPs9MwRS9/WlkeTdOPjdh9LBsym7mWI6wMc+/tHVfLIr90xEcsbkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HwPyOSG5pjlRuEm7JFbTjQK8gnqY5YSlfexwcSdS9ao=;
+ b=Z1SnUZAD/DCxstxBKQLZsJimSmRcikBzJ3OFVF5JjxRDnv77PCdGo95WTXVkuQ9/tXT9z9I0WRkgEPImz6e9R1Mi+r655VJQ/N80XZqIlM426lmp1mH2NNf+Eu99kO5LSay7hpRyxpaBduaem/9wUA5Qshn3K71mC0YvO6x6aNjxZsgScgbTHyh/D5wP+wYi3Pv8acLhoEszTyNcLzDAaxpA/oZnFsM0xcxrqLP8E9CoNuRxLIVIJr2rEAkSzk3vL9QCgqU02Hud5Qjzw/OP9qCAfe+oHQ4dlFQEO8vRCjWjA+5u0ufec//cDRHWGQNGEFKPDE1ROfcuRHCfSMHeyQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HwPyOSG5pjlRuEm7JFbTjQK8gnqY5YSlfexwcSdS9ao=;
+ b=TzTdHcakXi482mvecEOQfQoecmO4fYgvtEgga/ppsshwZ22Ioa/qhnGyig6MtctsflOgWvutKtxpkDiIbeo0ocjq4F1CbH7jt2UEfU4p/X+2wvnKZGlGRx+5eRq5rb54qZmjx9nfKUvljBJhDy+0kJS8T+5zWxr7I14jrnYvNOqUX3zs69Tcys45fnS528LIxMZFPhico+YtC/zeM65geljGokKPjVIPMYzdfgTBa02Dk/e75TEuZ/QF+8NyDsyrFzWu90RpvOYxGqaZRQItbtCRX/wzaqZhNVtO0n9yw9cunhSymz3c33dFTB+bqtUJ+VKVDW8jom3MXEQGitqhUQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by CY8PR12MB7681.namprd12.prod.outlook.com (2603:10b6:930:84::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 09:56:45 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 09:56:45 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	David Lee <david.lee@trailofbits.com>,
+	Rong Zhang <i@rong.moe>,
+	James Ye <jye836@gmail.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
+	linux-input@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/5] leds: Refuse sysfs writes and trigger attach during LED unregistration
+Date: Tue, 15 Dec 2026 10:56:34 +0100
+Message-ID: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TLZP290CA0010.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:9::9)
+ To PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -113,63 +110,178 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/5] arm64: dts: qcom: sdm845-google-crosshatch: Add
- touchscreen support
-To: marco.mattiolo@runbox.com, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, David Heidelberg <david@ixit.cz>
-References: <20261212-crosshatch_touchscreen-v2-0-fddfb2c4ab62@runbox.com>
- <20261212-crosshatch_touchscreen-v2-5-fddfb2c4ab62@runbox.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261212-crosshatch_touchscreen-v2-5-fddfb2c4ab62@runbox.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNiBTYWx0ZWRfX9uqAQXBk8XU8
- Ntnb7ee2iBk4pNasiqnpQqLqNFssyWp+ZWU64Iu9F+8wX5kb/XRDu1hfUk9ULuRgUzXaZJIPDW2
- LOz0FHw6FLVEZJxcg5cfgaqIt4QaIh0=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b2105c8 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=7DrQrguiAAAA:8 a=EUspDBNiAAAA:8 a=p4HHUup9k92wg9ds5yoA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22 a=5p0t1moz68ydotlU2Z85:22
-X-Proofpoint-ORIG-GUID: X1zBJxpGNaEu9m5ljF4uFp7QKXe1h-Tm
-X-Proofpoint-GUID: X1zBJxpGNaEu9m5ljF4uFp7QKXe1h-Tm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNiBTYWx0ZWRfX5o1PLtbHStuE
- 8OLgjr3BmQPtX0/A00uJJDx5c62SAi9d2Zeq8Jui1vDhuQculm+q3hzXM6SNxgT1teNZCTjkqhy
- oF3gUv1bk4FQfgOVSacQMmb2GBLnU86kOzEO2wx0L5IPgkelvq5IBcSx/UlzFLOMt925VINQUsb
- H2ta/iiLLt7yGn7IgvkrUngo9eZ7WsHHzQoiL/ul3v7JYk/mpC1ibYf/o524Lg9kb3hZWuL6uMf
- 4/XdWv11+rOCEG9A9r/iJNpIAX/eNLaS+C16dsFbyMQamXu77pHtIVsanAbi3MfARDkdtCetU23
- psATxWS7Z42YYgff5ezEhLQdtjnSji7Dy5iqgKqDof1986ORk+EuoV03oxtOR0AMhRoSlrGJf1l
- CSOfwrshfabFVkiAdU6EGPg4WJPAII/U7JaF/Mo3rS3KQfhLKdvNcADF1Rw861E1QMQBCYQY8rB
- OhW1XmvEb+EogT2andQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150036
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CY8PR12MB7681:EE_
+X-MS-Office365-Filtering-Correlation-Id: b471249f-41ee-4200-958b-08df5a91ba7f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|18002099003|261028144727099003|10067099003|261026140227099003|261009223027099003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|6133799003|56012099006|11063799006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	Fb2yGa0htPlbXhXwVmSPbQD9aiuGzUe2KeiHgbkXbqjO5YUZOl2C7wOg6P0MB1mxu32FLhRCejMiPRUjdYddFtCY7xZ2zkUGLDflf6wK5y/hOlbmgztHTgU7RcHKOCWCFRE3z6V033GpidrGIIpCuLiNLSY9iN21ZgsMfvTa+l0C64nnLoKWna6OCD0w5MwrStR9NdQE85h20ddNSIOHb23X0latyAeho7FiO2pWOMgP4jQd79PfY1vfIzLGYXwNLuA0pW+SLRWbyF3vQIcayMihv4SoBKMo5855Bf3Ul6OsfulzR1UyU/S1vCGhMWbzCQk36e59Ghe6hR1KoiXAEQBwVajzePgx3l+SE2/qhbJN6Q6v5cAS/jXsBfZXFXhhpeZYQRIN6/hqhM423kc9aXCEEG1UhK1KAlG5Ahof8nrX9U/axOkiV5H4S7Cvur7GX4a+KOjIZrB8fzdHpMpC8MCtot3jxXo2gdtsprypAMj8fWgtJaJZD705QI4JCLklzquR3m1fCk7zM0ZATluuNGnm/kvjLLd/SscYDgP5Vhv4Ya4ll+SQmK0J6n5BlqQ5+CwYNpgfCsGR9wO9S16ElzewmCi+DMYaM9BB/IQUIrlqM66+kpzMZao4PFXv5IsFuiNGgCu2rKPtXs0jSxjjKzUVi2lDr38Zr0y4FoEl04I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(18002099003)(261028144727099003)(10067099003)(261026140227099003)(261009223027099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?bHe0t6IOKho2DhADMNoGu2MQ7AEoe7itEmkYWPhkKIakP4xIGD/hNY1kd61/?=
+ =?us-ascii?Q?+s9Wk3dCmr3igVrJG7z6B5ccpNhINd8l+qaEHK8WjOed38enAISGs9/nNcJv?=
+ =?us-ascii?Q?Bl5v3TpglHQITWT7zPaNc76xMdc3coGsatAlHWWF5W0c6RpS+WxmUonUFEoj?=
+ =?us-ascii?Q?hBHoDbIgjQRRzCYncSDuzielOSbPHte/6UxiMtAC1s1E4/kd/ONxoknkVC97?=
+ =?us-ascii?Q?1F0KfiwDFNfbWtzpYfol36J+Ep8nrfIurZj/Y1PE4rKmOD6PLwL35sN/FxPo?=
+ =?us-ascii?Q?UJW/dT8JNeTvQdxh4LFuZRH/tTWZtfHLXzr1mC3xVfV3PdNLYEJO7Fn1OjKB?=
+ =?us-ascii?Q?zDaRLV7olxCjTMFmEnnENUCi5I1h9pK5byW7vmDlVSbkWaFdwXnDQ/O56blb?=
+ =?us-ascii?Q?W39xu4418Hjm1m9bn2KNdXL1BVMq2MZvX6MRr+kzDUr6xDcfAC0jq9wDzPPt?=
+ =?us-ascii?Q?j8Rhy7WoSGy1YLBynhIZWa2Xpic7S8dyU7MlqCkSjZjfGidDLC5yPvOWlXLd?=
+ =?us-ascii?Q?M49ut08Ma0w9m9XsY2w/ToR8HZui3uWXe6x2wyH1SvCAcQdMXf64v8BNZce9?=
+ =?us-ascii?Q?08S7h2wjIr4TS7dE90JgOfL63KhFjgynqzcoYr3thp7a1/0pmw11a5I88VDA?=
+ =?us-ascii?Q?+OxvjsqSPFDSWjrx0LgFgVSCmj1LR06UqzO7olbyskHS68BkuA5Qz+mA4Lpz?=
+ =?us-ascii?Q?QPTmH9FfqD1togIaTscshUAaNOylsDYgHQitw4Kr1z+wMA+jlhzl9IlVZ+7n?=
+ =?us-ascii?Q?OVbgaN22AVnAO7sfojEi6QPE4eISo7XTskxGtY+TpbOePHbwQJxEIjXtx/UL?=
+ =?us-ascii?Q?/R58rgZS0ODlttkTbIOPEv1z5ZAv09uSvlujCufM38HmEUh5q7u/XQegWPro?=
+ =?us-ascii?Q?Gw4F3jCdA6vxkq2i/tcXZ/JPA8aFtXwBB9EeRL3I2T+Fb8BQs42wLe5NE70a?=
+ =?us-ascii?Q?MP3smBzTOuGc+bCOZgjOiWU+atiF0DC18rbaTREVg2QfuLMcSxZJvH2FSAuO?=
+ =?us-ascii?Q?rqaPGGdjUZa0sl1C9hliOiR4Hcoj3tb5ZvKLvXThwWVTM1DbQymWOKL2gd8n?=
+ =?us-ascii?Q?xwjJkZtdzGQqS/pTX+Qzv5BJCBMqFsAFog8DQmdu4Wgr903X1fF9MheEgVAd?=
+ =?us-ascii?Q?YTtktpkSnTVXEgV6KLYqNpJJVUz9zyIbmwfDFNvISI5mrivLKZ4rWcFck45O?=
+ =?us-ascii?Q?mF/2RteS1SuFEvnRTo5hjg+ue0wUTyokPz548GuI8u/v98kBmp8pXpIsTr3T?=
+ =?us-ascii?Q?CzQxeiv7BeqO9MCrPuLJu8zUG+besVeiD8Ia0FiB63DbuNbFPgmKwUQhu9Os?=
+ =?us-ascii?Q?As7O2OpDqsBdxdKgRpYIv3GoXOPtfLkVC6JXNIG0/rC64FPDho1enkZ9weW5?=
+ =?us-ascii?Q?M3bTKzgs2fx/NTFEWrmyLgTcbOFLCe0pxjRu4KnBitondt0G/mAQc1rERuRc?=
+ =?us-ascii?Q?QRcFLXXDU+jL6n9AiP2LjESmUUzRPp7cIMAM+JojNt5KVnsaL5/4Nky6vaFp?=
+ =?us-ascii?Q?dbOYEDE9BZWO1Ghayqjj4RKGspVZNvPlsgNPYRqPuc/mlIKCZ2wolOgv2dIR?=
+ =?us-ascii?Q?16G299OmkR6tSPH1eDg2u8J82c0akZ3tV4OHXiVRwsH0hrbH9mNEeSo0Vps5?=
+ =?us-ascii?Q?s10WGHQX9Hx4rxO2/aptrGKY2fDJccyJ3ZPg7/laI4SVufk/f6g3bNldMzd0?=
+ =?us-ascii?Q?go1R2dJGIyQX/roiC9NU0DMDYpYfwsELPw4bqQGE6hI4X1dl5JxOEIem+qLf?=
+ =?us-ascii?Q?x/mxtZ4Opw=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b471249f-41ee-4200-958b-08df5a91ba7f
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:56:45.7074
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Xmnc1CxPiX81o0Pn8AYYJqCsJJS7vNw6YvRQwr/HIuGpontT2J7+3jDjKGBlQ1jN81pUmqY69qtQn3orKZScPQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7681
 
-On 12/12/26 7:23 PM, Marco Mattiolo via B4 Relay wrote:
-> From: Marco Mattiolo <marco.mattiolo@runbox.com>
-> 
-> Add support for the Samsung S6SY761X touchscreen controller connected
-> on I2C bus.
-> 
-> Suggested-by: David Heidelberg <david@ixit.cz>
-> Signed-off-by: Marco Mattiolo <marco.mattiolo@runbox.com>
-> ---
+A driver whose LEDs use brightness_set_blocking() can be unbound while
+user space writes the LED's brightness or trigger.
+led_classdev_unregister() flushes set_brightness_work, but sysfs files
+stay writable until device_unregister(). A brightness write in between
+leaves the work queued against the freed LED (a KASAN use-after-free since
+v6.13); a trigger write attaches a trigger that nothing detaches.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+This follows up on David Lee's patch [1] and its Sashiko review.
+Patch 1 sets LED_UNREGISTERING first thing in led_classdev_unregister()
+and makes led_sysfs_is_disabled() report it, so the existing store checks
+refuse such writes. It does not use LED_SYSFS_DISABLE, which
+v4l2_flash_close() clears. Patch 2 refuses to attach a trigger to an LED
+being unregistered and skips it when matching default triggers; Rong
+Zhang's hardware control series had the refusal [2]. Patch 4 adds the
+missing check to multi_intensity_store().
 
-Konrad
+Patches 3 and 5 are from Rong Zhang's multicolor series [5], in the
+order he proposed [6]: patch 4 goes on top of his guard() conversion
+(patch 3), so it is written once.
+
+James Ye's patch [3] moves LED_UNREGISTERING before the trigger removal,
+so the LED_OFF written there does not log "Setting an LED's brightness
+failed" when a pluggable LED's setter returns -ENODEV; patch 1 has that
+effect too.
+hid-lg-g15 and the asus-wmi keyboard backlight, which ignore writes once
+the flag is set, now also skip that LED_OFF.
+
+Left as they are, both older: led_classdev_suspend() and
+led_classdev_resume() change the flags without a lock (patch 1 takes
+led_access and trigger_lock) and can lose LED_UNREGISTERING if they
+overlap teardown; led_classdev_unregister() takes the LED off leds_list
+after device_unregister().
+
+Tested in QEMU (x86_64, 4 CPUs, KASAN, lockdep) on for-leds-next
+0e99ba6ce299: no kernel report in 300 iterations of a bind/unbind loop on
+test drivers under brightness, trigger or multi_intensity writers, or while
+a default trigger's module was loaded and unloaded. Without the series, the
+same tree logged 724 KASAN reports in 300 iterations under brightness
+writers, at least 2773 in the module case (log cut), at least 1587 under
+trigger writers (log cut) and at least 3131 under multi_intensity
+writers (log cut).
+With the series and GPIO LEDs on a sleeping GPIO chip, 2966 brightness
+and 3027 trigger writes failed with -EBUSY during unregistration.
+
+For stable: patch 1 fixes the trigger write in every tree and the
+brightness write from v6.13, patch 2 in every tree and patch 4 from v5.9;
+patch 2 needs patch 1, patch 4 needs patch 3, and patch 1 for its
+unregistration case. Trees up to v7.4 have no led_classdev_init(), so
+there patch 1 needs its context adjusted, and patch 2 must wait for that
+backport. On the stable branches I checked, patches 3 and 4 apply in
+order and patch 2 applies from 6.12.y. Patch 5 is not for stable.
+
+Prepared with Claude, which helped find the bugs, write the reproducer
+and draft patches 1, 2 and 4; I reviewed every change and ran the tests
+above.
+
+[1] https://lore.kernel.org/linux-leds/20260709101210.104975-1-david.lee@trailofbits.com/
+[2] https://lore.kernel.org/linux-leds/20260821-leds-trigger-hw-changed-v5-8-3e00d6c4a936@rong.moe/
+[3] https://lore.kernel.org/linux-leds/20260503072643.2774762-7-jye836@gmail.com/
+[4] https://lore.kernel.org/linux-leds/20261128135954.186682-1-W_Armin@gmx.de/
+[5] https://lore.kernel.org/r/20261208-mcled-brightness-get-v1-0-d21cdff48269@rong.moe
+[6] https://lore.kernel.org/r/875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe
+[7] https://lore.kernel.org/r/9964ccaf406885e99e2a90d7e7f7ca412c299e9b.camel@rong.moe
+[8] https://lore.kernel.org/r/20261211000300.2073871-3-aambrozewicz@nvidia.com
+
+---
+Changes in v3:
+- Rebased on for-leds-next 0e99ba6ce299, which has Armin Wolf's series
+  [4]; test counts from a rerun there.
+- Patch 1: clear LED_UNREGISTERING in led_classdev_init(), next to
+  work_flags = 0, where [4] moved the registration setup; otherwise
+  unchanged, so Rong Zhang's Reviewed-by is kept.
+- Patch 1: stable note "<= 7.4" (was "<= 7.3"); patch 2: its dependency
+  note names trees without led_classdev_init() (was "before v7.4"), and
+  its stable note says where the check goes before 6.9.
+- Patch 5: the <linux/sysfs.h> include and its sentence dropped, since
+  [4] added it (97893d4e6f5a); noted above my Signed-off-by.
+- Patch 6 dropped, at Rong Zhang's request [7].
+- Patches 3 and 4: stable tags kept; guard(mutex) is in the 5.10, 5.15
+  and 6.1 stable trees [8].
+- Link to v2: https://lore.kernel.org/r/20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com
+
+Changes in v2:
+- Rebased on for-leds-next 6881bcee6db3; test counts from a rerun there.
+- Patch 1: Fixes: 14b5d6dd40b3, not c3bc9956ec52, for the trigger write
+  (Sashiko).
+- Patch 1: scoped_guard() and guard() for the flag (Rong Zhang).
+- Patch 2 (was 3/3): skip an LED being unregistered in
+  led_match_default_trigger() and drop the LED_INIT_DEFAULT_TRIGGER
+  clear (Sashiko, Rong Zhang).
+- Patch 2: stable note for trees before 6.9.
+- Patch 4 (was 2/3): a plain return under patch 3's guard() (Rong Zhang).
+- Patches 3, 5 and 6: Rong Zhang's series [5] added in his order [6];
+  patch 6 reduced to led_update_brightness() under led_access, without
+  Fixes: (Rong Zhang).
+- Patches 1, 2 and 4: say which tool found each bug.
+- Patches 1 and 4: Rong Zhang's Reviewed-by.
+- Link to v1: https://lore.kernel.org/r/20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com
+
+---
+Adrian Ambrozewicz (3):
+  leds: class: Refuse sysfs writes once unregistration has started
+  leds: trigger: Do not attach a trigger to an LED being unregistered
+  leds: multicolor: Refuse multi_intensity writes while sysfs is
+    disabled
+
+Rong Zhang (2):
+  leds: multicolor: Adopt guard() for mutex
+  leds: multicolor: Adopt sysfs_emit_at() everywhere
+
+ drivers/leds/led-class-multicolor.c | 46 +++++++++++------------------
+ drivers/leds/led-class.c            | 14 +++++++--
+ drivers/leds/led-triggers.c         |  8 +++++
+ include/linux/leds.h                |  5 ++--
+ 4 files changed, 41 insertions(+), 32 deletions(-)
+
+
+base-commit: 0e99ba6ce299a80dee3bc03c5f1789ae3aacfca0
+--
+2.43.0

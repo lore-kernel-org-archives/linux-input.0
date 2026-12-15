@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378758;
-	b=YCbPTszWHTIiRbXv9S5WuxDJYkohwDASIffiJ8fcfK67Zwp/8irAfdfhADPlKitDHts6
-	 JID/BCRYtaVTMAkp4bgZss65Af5cuJRUf4mbXiPAQlYknyKxjOQPvsQtQbau9FGpx2WG/
-	 hctqm0i/wNTJJGersxe18PFqhhVWm2dPELS/E6uS+JTSrrizJmo3UlJqBWjWpszK3nHX/
-	 pnGpO4O/2+xdjVhrO2jTfxyCpyTVRrXYOZPTXn0HgZq4TC+a9BWs8+FIdR1giGKPY3Y9L
-	 LqL3gTY8rc49bcpGKXGDAd2kH5/msDXAy87kwjdoJWJO3hfVI5ECU2TyHaV2uifVY3Q==
+	t=1797378814;
+	b=Tc1CgYqQNJHucPeM4/OnUDdGOBVFrhQDCld7/S4++82VBEWk61tPEJ5SpuxH+cnvO/rj
+	 voktaDOYJY442NaoRl+lkMjfZkebZ64Q55oNCifSVSa40/UEuW4nB8SEfPjQtiG38dNIR
+	 LXVbP+bL+EytkQ0FUvFJuHwQClBQkPxapmiQEBTmTQJFpu/UiA/Kb7T8/niMGBZDQ/PEl
+	 IaXC+LPgwvGgTv1TU6myPkDXOG5Qv2/Br68yEwxIBP99FVXFN4nX8aTeS7LfVKpzZ22LL
+	 8vW1bDe7jL7LCME+uZ4wkhdoYRFb2nW3qAqlQ7/mWR1AZ5e41yXdawAAraBgY3d4GqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378758;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=vYp/aw0HcBmYlIuGnoIv/yr66Y7MUTv/ygMCUAAbeg4=;
-	b=uxid/NHLcl+eCr7q3R+4Ru9YGs0P/6345B40rBYuN9U3gj/nQPaW6RbN2EsiNgk7sq6y
-	 0eflcG3wr2eJWBXv5vDnGcyg5NNqPBtA2/9Cjqnyb7zW0g/9QZgQA1cUg19zHbjWoVApj
-	 QUHVtRBvvUYHVjEcFCzkPJ9nTzzmTFNwCLBscEOoDi9re+kkgRp02U+bCUk1ti5zFlfep
-	 z9+aG7efPo/w+5Ty67y5yXPVQ9Yo9Cyln+oyQd4aaqcvs4aX0mI0fyneQyzRrYHB8biME
-	 hsSiUVQfuNkUQ6reQpMLTq4BTt5W6NFLq40MFQ3YGEifBuirOBbqakx37pIqzHaXzqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378814;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=EImfRuU/y3o1tsQ5690ExkeXnZiYNnxQowUz5LwAbEI=;
+	b=Fjj6F6DCqg4K85HmMd7xKaQvrG6CGoOubFtMVnIMQoV9y0YFewzVXXrVSdRZrozl5I7Z
+	 x//Jys+xX+nTGwnNCzVCPQyEvu7V3XYPh0Wki5oGC/Z/5rje6diKmdNPQ1SrickctOY+b
+	 3olJuQ3JqyTYgtnUs06dTgy+dvHI8QIlsZSmDI6eNxYxt8c89J4+LYB7DwtEkIikMtNV0
+	 kpcbDwNKSPsOyGmWwPL+rKRqJ6n8xgs9Pz4aanws5vOJbzZhpK+twRfk+bxB/6WwAqRO2
+	 0x3NotbxkMknxQSvPoDZ2Hg8AGENmGhJYVAzYKu0Trk+4ugz7ZVaUDfmwbTBTL+uSnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9Tm3wyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiWQNVJg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C249606A31D;
-	Tue, 15 Dec 2026 23:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B13606A31D;
+	Tue, 15 Dec 2026 23:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9Tm3wyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959D51F00936;
-	Tue, 15 Dec 2026 23:52:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiWQNVJg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2F81F00936;
+	Tue, 15 Dec 2026 23:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797378758;
-	bh=vYp/aw0HcBmYlIuGnoIv/yr66Y7MUTv/ygMCUAAbeg4=;
-	h=Date:From:To:cc:Subject;
-	b=O9Tm3wyYEJg0W15QUF9ZNp8QvCgJ+swf52/irycyzfJeSa8qshdVD6HdZrEvhr8b9
-	 Ti3MmBXxhkEJhheKaxv+M63dt2b6qUySel3HWKfDlAg4Vndz7dvtogNIAvhXgcL5Xx
-	 I7X7PuxGKpzFvgulGLz50nDtkQoXGUOqNghtwpZa2JjbFK540lw997uKAQCnpVHFgS
-	 W3F1FgAIs96aoV2QpaxshUmnguZwjuD32V+HFr4D1ELULRTTWLXe9a64NWyFz9kjVU
-	 EWt1KrLxh+8HrEskOaDGCNk67fDDXm9k6i8Nsgedrq/98ceiEOSLDtxPDyI6zCBJ7S
-	 MGFpAaaQviuxA==
-Date: Wed, 16 Dec 2026 00:52:34 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: linux-input@vger.kernel.org
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org, 
-    Peter Hutterer <peter.hutterer@who-t.net>
-Subject: [PATCH v2] HID: hidraw: wake sleeping readers on HIDIOCREVOKE
-Message-ID: <25qonq47-7rn2-r101-91n8-s2n76o811492@xreary.bet>
+	s=k20260515; t=1797378813;
+	bh=EImfRuU/y3o1tsQ5690ExkeXnZiYNnxQowUz5LwAbEI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kiWQNVJgt/9An+SWJWAWGpGrGk3tO3rJxJv5AgCB+OY0DH+mdHtaLmhk9SpUi9rDk
+	 XfmOj1UXBwYgWEvamM1P/ThNS5IxCnFTBkWAkSmqoDCGt08ng0pFrgRHwYAUVNdHUF
+	 mB9JOzOCQF0BTSEjlU9kik3ew+GmZK1DW5I8MAAAUnvo/qSlWev368OU3SGsYOalRy
+	 mrGkKa3Ck8Cx/tawCPQSDIF2OR5gOwc16uyEWdKGcVs1MEI/2Y1bSeDtpRb58c2AWt
+	 MfD4fJ763gF7izBZAjRyNu/cuSGtkE65DxmbNFas6JNvOOgqBLmRNZUznV601tLGEH
+	 G6NRq1qrw7/Gw==
+Message-ID: <sashiko-outbox-271640@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/6] HID: hid-lenovo-go-s: Keep cfg_setup
+ re-queueable across suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261215233634.1433248-4-derekjohn.clark@gmail.com>
+References: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
+ <20261215233634.1433248-4-derekjohn.clark@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -55,104 +61,78 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Date: Tue, 15 Dec 2026 23:53:33 +0000
 
-From: Jiri Kosina <jkosina@suse.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] HID: hid-lenovo-go-s: missing Fixes tag for 8f456881ba40 in
+  cfg_setup()
+- [Low] hid: hid-lenovo-go-s: cfg_setup() rollback leaves stale led_cdev
+  state
+--
 
-hidraw_revoke() only sets list->revoked. A reader already asleep in 
-hidraw_read_report() is not woken, and its wait loop never looks at the 
-revoked flag, so it re-enters schedule() after any wakeup. 
-hidraw_report_event() skips revoked lists, so such a reader never gets 
-data either and stays blocked until a signal arrives or the device goes 
-away. poll() waiters likewise are not woken to observe EPOLLERR | 
-EPOLLHUP.
+commit f7eaec1d0f04c35e9770ea0e524ad6162734616b
+Author: Derek J. Clark <derekjohn.clark@gmail.com>
 
-The revoked flag is also only checked before read_mutex is taken, so a 
-concurrent HIDIOCREVOKE can be missed: an empty non-blocking read returns 
--EAGAIN instead of -ENODEV, and readers queued on read_mutex can still 
-copy buffered reports after HIDIOCREVOKE has returned 0.
+> HID: hid-lenovo-go-s: Keep cfg_setup re-queueable across suspend
+>
+> hid_gos_cfg_suspend() calls disable_delayed_work_sync() on gos_cfg_setup,
+> and the driver never re-enables it. Every later attempt to queue the
+> work item fails, so hid_gos_cfg_reset_resume() fails the resume with
+> -ENODEV when setup had not finished before a suspend, and the
+> configuration attributes and the RGB LED never come back.
+>
+> Cancel the work item instead of disabling it. Teardown in
+> hid_gos_cfg_remove() keeps disable_delayed_work_sync() because that work
+> item is never queued again.
+>
+> A re-queued setup can reach the RGB path with the classdev already
+> registered and the attribute group missing. It would register the
+> classdev a second time, corrupting the led list and re-initializing
+> live locks. Unregister the classdev when devm_device_add_group()
+> fails so the next attempt registers fresh.
+>
+> Fixes: e69b64d3d75eb10177f75d3d4947e032cb46eeb9 ("HID: hid-lenovo-go-s: A=
+dd suspend function and gate access under bool.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 
-Check the flag after taking read_mutex on every pass and in the wait loop 
-(which runs after add_wait_queue() and set_current_state(), so a wakeup 
-cannot be lost), and make hidraw_revoke() set the flag under read_mutex 
-and then wake every waiter on the device wait queue. 
+[Severity: Low]
+The cfg_setup() rollback fixes partial RGB registration introduced by
+8f456881ba40 ("HID: hid-lenovo-go-s: Move attribute init to after device
+query").  Should this also include:
 
-The flag is also read locklessly by hidraw_poll() and 
-hidraw_report_event(), so use READ_ONCE()/WRITE_ONCE().
+  Fixes: 8f456881ba40 ("HID: hid-lenovo-go-s: Move attribute init to after =
+device query")
 
-Use wake_up_interruptible_all(), as the waitqueue is shared by all open 
-files for the given device, and plain wakeup would stop after processing 
-the first EPOLLEXCLUSIVE waiter.
+> diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
+> index cbcd3c7622b52..53974522783c1 100644
+> --- a/drivers/hid/hid-lenovo-go-s.c
+> +++ b/drivers/hid/hid-lenovo-go-s.c
+> @@ -1606,6 +1606,9 @@ static void cfg_setup(struct work_struct *work)
+>  	if (ret) {
+>  		dev_err(&drvdata->hdev->dev,
+>  			"Failed to create RGB configuration attributes: %i\n", ret);
+> +		/* Roll the classdev back so a re-queued setup registers it fresh. */
+> +		devm_led_classdev_multicolor_unregister(&drvdata->hdev->dev,
+> +							&drvdata->led_mc);
+>  		goto update_kobjects;
+>  	}
 
-Fixes: b31c9d9dc343 ("HID: hidraw: add HIDIOCREVOKE ioctl")
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
----
- drivers/hid/hidraw.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+[Severity: Low]
+Does unregistering drvdata->led_mc here leave stale state in led_cdev if
+cfg_setup() runs again?
 
-v1 -> v2:
+led_classdev_unregister() calls led_set_brightness(led_cdev, LED_OFF),
+overwriting led_cdev.brightness from the 0x50 set in hid_gos_cfg_probe()
+to 0.  Without brightness_get, re-registration keeps it at 0, so writing
+multi_intensity turns the LEDs off.
 
-- use wake_up_interruptible_all() (spotted by Sashiko)
-- fix a case in hidraw_read_report() that could lead to lost wakeup 
-  (spotted by Sashiko)
+led_classdev_unregister() also sets LED_UNREGISTERING in led_cdev.flags
+(never cleared on re-register) and leaves led_cdev.dev non-NULL.
+Clearing LED_UNREGISTERING, resetting led_cdev.dev to NULL, and restoring
+led_cdev.brightness to 0x50 before re-registering would keep it clean.
 
-diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
-index 8615a6a387df..5a42151f127c 100644
---- a/drivers/hid/hidraw.c
-+++ b/drivers/hid/hidraw.c
-@@ -41,7 +41,7 @@ static DECLARE_RWSEM(minors_rwsem);
- 
- static inline bool hidraw_is_revoked(struct hidraw_list *list)
- {
--	return list->revoked;
-+	return READ_ONCE(list->revoked);
- }
- 
- static ssize_t hidraw_read_report(struct kiocb *iocb, struct iov_iter *to)
-@@ -62,6 +62,11 @@ static ssize_t hidraw_read_report(struct kiocb *iocb, struct iov_iter *to)
- 	mutex_lock(&list->read_mutex);
- 
- 	while (ret == 0) {
-+		/* revoke takes read_mutex, so nothing is copied once it returned */
-+		if (hidraw_is_revoked(list)) {
-+			ret = -ENODEV;
-+			goto out;
-+		}
- 		/* nothing to wait for, so no signal check either */
- 		if (list->head == list->tail && nonblock) {
- 			ret = list->hidraw->exist ? -EAGAIN : -EIO;
-@@ -76,6 +81,10 @@ static ssize_t hidraw_read_report(struct kiocb *iocb, struct iov_iter *to)
- 					ret = -ERESTARTSYS;
- 					break;
- 				}
-+				if (hidraw_is_revoked(list)) {
-+					ret = -ENODEV;
-+					break;
-+				}
- 				if (!list->hidraw->exist) {
- 					ret = -EIO;
- 					break;
-@@ -435,7 +444,17 @@ static int hidraw_release(struct inode * inode, struct file * file)
- 
- static int hidraw_revoke(struct hidraw_list *list)
- {
--	list->revoked = true;
-+	/*
-+	 * Take read_mutex so that a reader which already passed its revoked
-+	 * check has finished copying before we return. Sleeping readers drop
-+	 * the mutex while they wait, so this cannot deadlock against them.
-+	 */
-+	mutex_lock(&list->read_mutex);
-+	WRITE_ONCE(list->revoked, true);
-+	mutex_unlock(&list->read_mutex);
-+
-+	/* kick readers and pollers sleeping on this device */
-+	wake_up_interruptible_all(&list->hidraw->wait);
- 
- 	return 0;
- }
-
--- 
-Jiri Kosina
-SUSE Labs
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215233634.1433=
+248-1-derekjohn.clark@gmail.com?part=3D3

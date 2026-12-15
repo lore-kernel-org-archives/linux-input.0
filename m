@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303805;
-	b=xZMlDa8JNd1HLr+M8M1yIxFp/GweI/Dh3gT03ffrM3XeqXUA8RYahL+ro0gOlo8rJV2y
-	 Uh+WC8pr7Rk/TeCjyGumaUq5oufFEC2OIJu0UEIy0uu5LS1c2hyusoUPAd8oheV8VgMyh
-	 uFIOeHQphU0ZeDaYsDEMICf4iK1EBfVPOhkApIrXetrp5gl1B8dxW/+bH9Zi/Jx1K6ImF
-	 P2qYFKD3JUM1uK2rXKhiN0uQsULoc8S1RThumaKItjCBftSvIuvjt3zlBVVTZMMAKBOSO
-	 vPOE/Pe+RrMB11CzMn3devmgc4WOd+m/A1Cr2cQQRQfyJ4OmP6wBxi/KJvz6geeZi5w==
+	t=1797303841;
+	b=1lj7BudrCWkxP5HTUb0RoqiChSfHUacGWypij7wulccwo4Z8q9ku4kGgpSbbEAs7h7pX
+	 I5Preq6PTOijNIbGySc+hCI7cpRZgLnMv3QegoKisxSBkXjxucLok2I9tz+lG2a+yBlMm
+	 je3JPYZPu9G6Q+INdOUab+1+nQw1043F5JjPLOPc49sDe7b90KXNniXSRRafnI57GFNB6
+	 i0dES2eF5RGJN0eAY5wufPMwhply3PTOq1VTRS4nEDZ8oI1PMchoyxjyqnUv+TMxa8W+H
+	 8QW0pQtrAUOBiOTGkJzKA4ORxLoqpfV7V9tOqNGhdzmop64lavcmhGkj3DQXcs+q7eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303841;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pm7PhIGiaEYxxV3xlZM+hujvY/IfX42CoQqdE2uSo5g=;
-	b=J40XI28xYP1SoltJJROkcokEoOixNUaZSa6uHVB083MPrd0wpfsWyK5t9OadGOpsMCeS
-	 iiiyuUqlbhBPFonu4zwef4Lpc1Iq6jP/Ib1HuIPWJWnZIFbKMsjKp2l8F1UBKoAekNF0u
-	 qwUe5C0Omfg1AP/gjT1+B0bGAwyFcMAOI7jykkS84Wz0XO90s7ZTDxp2MYQWUb487AkjG
-	 6ULFufGZAgmL/C1Ap2RDowJIV2Iobv3jgQKT4hZlyjtGuiUeI1TM12+6AkNUZHfnpqVOx
-	 p49L5J5KoAp+MwwraiZnN/n5jhloETSED9pMo7jqbsBQX61BxL6OegU7cREYO12KxHA==
+	bh=XHQ/QVlMsGNCgDOAExxbPwoVK+BorXkUjSMpCjBT/4E=;
+	b=J0mvIqi1HUVoduE0fFRHfNUm1dvBDskfhumYr2MHZ6jl9CgCJDo9GGXN1c5H3arZ8MQV
+	 EZjsGZVG+9Y/cKnoVrO9xfRY5zz/P1PH4Gd3E9nXB7Aesb1gWZALpHh75PQYEhK9v9JgT
+	 O/AU2v9Zdz6uOOb5ozlJS3vw0BG7iQ9qPKluAEu8jMbCkeDh86Lz/SMGw29+umK8dE2bL
+	 EYy78XJgL1xvNasOy6fnAa3N324nuMJM0IKWxi4MvuycyATGdZeZ6gVEJghEhX/1YHzky
+	 6mgfVdFYoQgo5siu/2IBdIUDVCPhXIMDklN5U3ZrPswTdL9yRl9s+k5StnbMBgaFbNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5yX304w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrbTPsZu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5145A606A31D
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7184C606A31D
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5yX304w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8F81F00936;
-	Tue, 15 Dec 2026 03:03:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrbTPsZu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AD21F01564;
+	Tue, 15 Dec 2026 03:04:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303805;
-	bh=pm7PhIGiaEYxxV3xlZM+hujvY/IfX42CoQqdE2uSo5g=;
+	s=k20260515; t=1797303841;
+	bh=XHQ/QVlMsGNCgDOAExxbPwoVK+BorXkUjSMpCjBT/4E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N5yX304wo0c79MJLjOPodWAhdpcH0wWlFVEB5IFdj9VVW+JritNYW4/D5r6vaxqCd
-	 nWli2O+i8pQBSHGUKS0U6zmxW7gT+CDZOYCMpDlE/oepzIEtJvTTw5CUC0mL4CLH06
-	 vLvzXb2bf4CTMVMfBlfyqJrzs5mzZawdUIuJrkoYXoX8/6vtWJTDxvQDSdqtK7Je0q
-	 9gufI0C1FwEBkUuutLqeY4G8UuXVUVS6hZOq6yOL7760yYMPzak65EKniQzJOcCJnK
-	 FyhvjF0VlVNcMv5hDndSvk8+1p4u+5M57JDi3LxYoCl3Md+x6sbgK4khRix5yIVVuf
-	 MHKESPN6fEEPA==
-Message-ID: <sashiko-outbox-269878@kernel.org>
+	b=LrbTPsZu8ZrS6HTcXju4igPmibTGV3/wgVnl3y3zlDm/Jrq2Tr/WmCWBFLG+WYfZM
+	 7QxQkefS4o3sSzeiMTqWv1SnUx961HMXcCuT/UJLt/d2klZ446CsFmc4r4nxwN7gEQ
+	 PWkUOx52lDWOL2+ahT8TgkecNpVI+UrIXUQOL1EDRJbUThV0grh/sEapDWxMm2A23N
+	 icp7VcW9DXCjasGxqBq+569ahd+/Yqr3aIGSesWVLCyIeLbX4sHla2MoUvev1E3qGI
+	 6jwRr3XFf7o7VTks3PZJvUEPoDVSTTWbbun2VHGvRBzywXM4LNOx4fzru+nTvA5ESQ
+	 I3cbx37431EBg==
+Message-ID: <sashiko-outbox-269881@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 07/20] HID: asus: add joysticks inner and outer
- range configuration
+Subject: Re: [PATCH v19 10/20] HID: asus: add support for response curve
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261215025046.275202-8-denis.benato@linux.dev>
+In-Reply-To: <20261215025046.275202-11-denis.benato@linux.dev>
 References: <20261215025046.275202-1-denis.benato@linux.dev>
- <20261215025046.275202-8-denis.benato@linux.dev>
+ <20261215025046.275202-11-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,85 +60,77 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:03:24 +0000
+Date: Tue, 15 Dec 2026 03:04:00 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] HID: asus: coarse cal_live gating exposes unsupported threshold
-  sysfs files
-- [Low] HID: asus: ally_joystick_defaults() unconditionally programs
-  10/90 on probe
+- [Medium] HID: asus: ally_set_joystick_resp_curve() sends 0-based
+  joystick selector
+- [Low] HID: asus: enum ally_joystick_side duplicates enum ally_joystick
 --
 
-commit 5ddae47d642afc385d2615729055058bfd97297c
+commit fa8ee4e234f8952e7e76f57e15d1f4c869e21a59
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: add joysticks inner and outer range configuration
+HID: asus: add support for response curve
 
-This commit adds sysfs attributes under left_joystick_axis and
-right_joystick_axis to configure ROG Ally joystick inner deadzone and
-outer threshold values, and applies them during device initialization.
+This patch adds sysfs attributes for configuring the left and right
+joystick response curves on ROG Ally devices and restores the cached
+curves on probe and resume.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 168df03429323..55e5e44945b7e 100644
+> index 8d4403fbdb3ca..3069a4e1f5c63 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> +static void ally_joystick_defaults(void)
-> +{
-> +	guard(mutex)(&ally_prefs.lock);
-> +
-> +	if (ally_prefs.initialized)
-> +		return;
-> +
-> +	ally_prefs.left_deadzone =3D 10;
-> +	ally_prefs.left_outer_threshold =3D 90;
-> +	ally_prefs.right_deadzone =3D 10;
-> +	ally_prefs.right_outer_threshold =3D 90;
-> +}
+> @@ -1709,6 +1725,248 @@ static struct device_attribute dev_attr_right_joy=
+stick_anti_deadzone =3D
+>  static struct device_attribute dev_attr_right_joystick_anti_deadzone_ran=
+ge =3D
+>  	__ATTR(anti_deadzone_range, 0444, right_joystick_anti_deadzone_range_sh=
+ow, NULL);
+> =20
+> +enum ally_joystick_side {
+> +	JOYSTICK_LEFT =3D 0,
+> +	JOYSTICK_RIGHT,
+> +};
 
 [Severity: Low]
-Should ally_joystick_defaults() use 10 and 90 instead of neutral 0 and 100
-bounds?
-
-hid_asus_ally_init() sends these values to the hardware on every probe and
-resume when user_cal_support is true, clipping 20% of the nominal joystick
-range even when userspace never touches sysfs.  If these non-neutral
-defaults are intentional, the commit message should document them.
+Can this reuse enum ally_joystick (ALLY_LEFT_JOYSTICK,
+ALLY_RIGHT_JOYSTICK) already defined earlier in drivers/hid/hid-asus.c
+to index ally_anti_deadzones[]?  enum ally_joystick_side duplicates that
+two-element 0/1 enum for indexing ally_resp_curves[].
 
 [ ... ]
 
-> @@ -1403,7 +1642,32 @@ static int ally_prefs_setup(struct hid_device *hde=
-v, struct ally_intf *intf)
->  		}
->  	}
-> =20
-> +	scoped_guard(mutex, &ally_prefs.lock)
-> +		cal_live =3D ally_prefs.user_cal_support ||
-> +			ally_prefs.anti_deadzone_support ||
-> +			ally_prefs.resp_curve_support;
-> +
-> +	/* Skip the calibration groups when the capability is missing. */
-> +	if (cal_live) {
-> +		for (; cal_n < ARRAY_SIZE(ally_cal_attr_groups); cal_n++) {
-> +			ret =3D sysfs_create_group(&hdev->dev.kobj,
-> +						ally_cal_attr_groups[cal_n]);
+> +static int ally_set_joystick_resp_curve(struct hid_device *hdev,
+> +					enum ally_joystick_side side,
+> +					struct ally_joystick_resp_curve *curve)
+> +{
+> +	const u8 payload[] =3D {
+> +		side,
+> +		curve->entry_1.move, curve->entry_1.resp,
+> +		curve->entry_2.move, curve->entry_2.resp,
+> +		curve->entry_3.move, curve->entry_3.resp,
+> +		curve->entry_4.move, curve->entry_4.resp
+> +	};
 
-[Severity: Low]
-Can this expose non-functional threshold attributes when a device reports
-anti_deadzone_support or resp_curve_support without user_cal_support?
+[Severity: Medium]
+Should payload[0] in CMD_SET_RESP_CURVE use 1-based joystick selectors
+(0x01 for left, 0x02 for right) instead of passing the 0-based
+ally_joystick_side value directly?
 
-Neither joystick axis group defines an is_visible callback, so all four
-threshold attributes are created whenever cal_live is true.  Without
-user_cal_support, inner_threshold and outer_threshold fail with
--EOPNOTSUPP while their _range siblings still report 0 50 and 70 100.
+JOYSTICK_LEFT is 0 and JOYSTICK_RIGHT is 1 so the enum can index
+ally_resp_curves[], while other ROG Ally 0xD1 MCU selectors are 1-based.
+If the MCU expects 0x01 and 0x02, JOYSTICK_LEFT sends an invalid
+selector (0x00) and JOYSTICK_RIGHT (0x01) programs the left stick.
 
-Gating these groups on user_cal_support, or adding an is_visible callback
-to hide attributes whose capability is absent, would keep sysfs consistent
-with the device capabilities.
+This affects both sysfs writes and restore in hid_asus_ally_init().
+Mapping the side enum explicitly to the wire byte would decouple C array
+indexing from the hardware protocol.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215025046.2752=
-02-1-denis.benato@linux.dev?part=3D7
+02-1-denis.benato@linux.dev?part=3D10

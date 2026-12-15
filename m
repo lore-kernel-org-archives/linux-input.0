@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304030;
-	b=iOa3yYPaoATqHqfB7Q0XcAOPkey4C7o8YFJMfWicNescpqp+ApLDaH6Oj7gxXJ2Xbgxb
-	 c1iwMldkYos3nFqNouCX2ewKmXboENBvo2i7L6qK2p5wIpFaDl4GT/+hv55coBiuEzZSr
-	 n4RTVN4lB/fYYxPhv12O+PPVbxx1A8tclBc4FZ/WdWbczklYD8DvjgjDslhukh7zyzLnn
-	 tFmYOL61a9nwNZxel+QgJlaSLO4NI8ethk3Qq2C/Vwir+Bwr+pRPQ73b7a9kSDI9ro1f0
-	 /YTs5kAvfQicuqiygiFwm0FjqVYFQ8y1rm12RgZvqJrlzXQFwr7UEuxqX+lL+gICn5g==
+	t=1797304050;
+	b=h7+Uh5xuDhHPrKKSoT5FZ+LkSrYecmHqPuX/dVAL2m+jBO7tHI9ve+u279640ImrwZ+e
+	 fw/ayVlDCXBVOJbXw08UzYQ5KOtxPiSCW1teXg6UgybOPUMGW2dFMUDaPHOV6pbJ85QJL
+	 WNYe0+hUEmoyAAetwdzIVDgyXxWMtyD5gPS95ehK8x3GgGUG6CKVGzq5hImlbMALAYroD
+	 g6Wy3dCXyMN7NcwYFcu9JhijszDoYoaXPd+SNSJmVOxL403VIiW3iArvvmzsPBlHxwp+p
+	 Z+rgQIDTWojain4SyH7GVH0TcszMKWmbgd3hLnpb9WrLnLBkRF/Y9Ug7fVTLuK9m6sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304030;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oE802fPtK1KlhmrH6HrB/JJV6WACj2gs4UxYlyDMPy8=;
-	b=Qr3lZiHLAVqzRqxtufJlLCboXRTegfdiJ0HILq8Z3r2pbOoPuimjFIfkuwAOyk0Xx19v
-	 En5EQ0ix+tGdd/ICHBYKWtmp8/mIzCl9t6Be2PvDyXKWmW7bLk4p0zH8kIY50rvPrnq/+
-	 SGLJNExE9QDw1a/IlrH8TAXVobyKZRcPF0xrC2vn+Od/eQ6IF5pPRAoT/MVhTBB4Gvrbv
-	 dfFhMhB2J1lUAw8bnkf4vvniKaFC5OHusbfwRAqCL0pqHFZ3lVhDZKPBWFfWOsRgChGXH
-	 guwnw04jk7HaDNCNT9ubWqBiat0ocjTHjoKMoP/3LW6dkffzRS/XGPEpeshsdcjn4qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304050;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GMh+p4ZlkwHnYwiE/OUM+JqqBKSfc3XP+dzdQd/Bv/M=;
+	b=UXF4yDY20SUnuEKbxvEt2P/bL8niMGbE+Hqz+ZwYdrIpmvCQ2ffrPcWeQe7Fv1qrx/M8
+	 EIsmyeLn64ba0olPuKgtcvWlshTs0FyZ4kDn2WXgMSYESVbP9XTipzZMzTRoPpDfT47Cl
+	 N5nL6rsAborCbfhxc5e/2Lwbcv5pfvmW5+d7vZWhuI91pZyFqkZ8jjRV7NOq9Hy1500L8
+	 CSnjcpnwIvse4wx5GhJV/44zgo7DxjJtDSJ43bk7DR+05zfzkY28qMDX7CZfp6ia5wkHw
+	 I/Z3dwO09omJrWhi0Q0Y+SjPlhmY9NeTbEo40lhfcwzffgzMUhGxWHSvz4QkNcNLOQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGCCQlYF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="MXNxB/H8";
+	arc=none smtp.remote-ip=91.218.175.22
+Received: from mta0.migadu.com (out-22.mta0.migadu.com [91.218.175.22])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A959606A31D
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:07:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC93606A31D
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 03:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAC93606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGCCQlYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EAFE1F00936;
-	Tue, 15 Dec 2026 03:07:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797304029;
-	bh=oE802fPtK1KlhmrH6HrB/JJV6WACj2gs4UxYlyDMPy8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KGCCQlYFyCJgrGFLSvJAUe/NGfaafDbbhnXrkZdj0dS2ABO/0mWMw51AG5Dl/M/6q
-	 S0mbEzvHraqozF77gAT/GIRVXiD1uralI41ja4MGf7JtStCAAMJ3HYnSJSpQsCc9m0
-	 V+nrTOuB0yFpJzttYsVjqOqnIh0mqyvhHlPzfy18NPH/vmAjHlExwbqY3ogX6erz5p
-	 JkaF7he0HqqNpCTO+h9qeBHGouCHeqB7sbGyALn6vq/hhimJhOOlmMlMPF8deRqOoi
-	 UCMJPvhQ3KyRK8uv6I376h7rxFj1+WfbiGNBZu0YNzQc90exMaC9DQ4m4AkJDQNLrk
-	 1+Wfji3OnC4hA==
-Message-ID: <sashiko-outbox-269896@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 15/20] HID: asus: identify XG Mobile stations and
- bind the LED to the reported model
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Denis Benato" <denis.benato@linux.dev>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261215025046.275202-16-denis.benato@linux.dev>
-References: <20261215025046.275202-1-denis.benato@linux.dev>
- <20261215025046.275202-16-denis.benato@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MXNxB/H8
+X-Envelope-To: linux-input@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=z8AQR6oFDuZANFQ8im1nK3QikHg9yc5jno45dU5OE7c=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797304047; v=1; x=1797908847;
+ b=MXNxB/H8EmFEvKGQV05YqQEjTNZ+XzQ3khzSJhhOjOQ1Kt57bEHLYk9UY4xYWzqVoJwRDYu5
+ 0/JEJt42l+1COKS9uZhAhkWxvukqD+P1pSgcG/PTvgtx3HbpKgWae3KXoNL26sTREnKF7puYFsf
+ 2q8ShztnxBASFLbD8JIoGLVw=
+X-Envelope-To: linux-input@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c26687ff20e17e01;
+	Tue, 15 Dec 2026 03:07:27 +0000
+X-Mizu-Trace-ID: c26687ff20e17e01
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d29a5225-b530-42a2-8d14-1432d4829004@linux.dev>
+Date: Tue, 15 Dec 2026 04:07:21 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,114 +58,84 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:07:07 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v19 10/20] HID: asus: add support for response curve
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+References: <20261215025046.275202-1-denis.benato@linux.dev>
+ <20261215025046.275202-11-denis.benato@linux.dev>
+ <sashiko-outbox-269881@kernel.org>
+Content-Language: en-US
+From: Denis Benato <denis.benato@linux.dev>
+In-Reply-To: <sashiko-outbox-269881@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] HID: asus: asus_xgm_init() stalls probe retrying permanent
-  errors
-- [Low] HID: asus: commit message and doc contradict LED name in
-  asus_xgm_init()
-- [Low] HID: asus: unfreed devm_kzalloc() info on early return in
-  asus_xgm_init()
---
 
-commit 0d88218fb12f3a2daead32dd86c2ac83f1617797
-Author: Denis Benato <denis.benato@linux.dev>
+On 12/15/26 04:04, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] HID: asus: ally_set_joystick_resp_curve() sends 0-based
+>   joystick selector
+> - [Low] HID: asus: enum ally_joystick_side duplicates enum ally_joystick
+> --
+>
+> commit fa8ee4e234f8952e7e76f57e15d1f4c869e21a59
+> Author: Denis Benato <denis.benato@linux.dev>
+>
+> HID: asus: add support for response curve
+>
+> This patch adds sysfs attributes for configuring the left and right
+> joystick response curves on ROG Ally devices and restores the cached
+> curves on probe and resume.
+>
+>> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+>> index 8d4403fbdb3ca..3069a4e1f5c63 100644
+>> --- a/drivers/hid/hid-asus.c
+>> +++ b/drivers/hid/hid-asus.c
+> [ ... ]
+>
+>> @@ -1709,6 +1725,248 @@ static struct device_attribute dev_attr_right_joystick_anti_deadzone =
+>>  static struct device_attribute dev_attr_right_joystick_anti_deadzone_range =
+>>  	__ATTR(anti_deadzone_range, 0444, right_joystick_anti_deadzone_range_show, NULL);
+>>  
+>> +enum ally_joystick_side {
+>> +	JOYSTICK_LEFT = 0,
+>> +	JOYSTICK_RIGHT,
+>> +};
+> [Severity: Low]
+> Can this reuse enum ally_joystick (ALLY_LEFT_JOYSTICK,
+> ALLY_RIGHT_JOYSTICK) already defined earlier in drivers/hid/hid-asus.c
+> to index ally_anti_deadzones[]?  enum ally_joystick_side duplicates that
+> two-element 0/1 enum for indexing ally_resp_curves[].
+>
+> [ ... ]
+>
+>> +static int ally_set_joystick_resp_curve(struct hid_device *hdev,
+>> +					enum ally_joystick_side side,
+>> +					struct ally_joystick_resp_curve *curve)
+>> +{
+>> +	const u8 payload[] = {
+>> +		side,
+>> +		curve->entry_1.move, curve->entry_1.resp,
+>> +		curve->entry_2.move, curve->entry_2.resp,
+>> +		curve->entry_3.move, curve->entry_3.resp,
+>> +		curve->entry_4.move, curve->entry_4.resp
+>> +	};
+> [Severity: Medium]
+> Should payload[0] in CMD_SET_RESP_CURVE use 1-based joystick selectors
+> (0x01 for left, 0x02 for right) instead of passing the 0-based
+> ally_joystick_side value directly?
+>
+> JOYSTICK_LEFT is 0 and JOYSTICK_RIGHT is 1 so the enum can index
+> ally_resp_curves[], while other ROG Ally 0xD1 MCU selectors are 1-based.
+> If the MCU expects 0x01 and 0x02, JOYSTICK_LEFT sends an invalid
+> selector (0x00) and JOYSTICK_RIGHT (0x01) programs the left stick.
+>
+> This affects both sysfs writes and restore in hid_asus_ally_init().
+> Mapping the side enum explicitly to the wire byte would decouple C array
+> indexing from the hardware protocol.
+No. This comment is wrong.
 
-HID: asus: identify XG Mobile stations and bind the LED to the reported mod=
-el
-
-This commit queries the XG Mobile station identity over vendor report
-0x5e at probe time and registers the LED interface only for supported
-models (GC31, GC32 and GC33).
-
-> Run this query at probe time to initialize the LED interface only on
-> supported models (GC31, GC32 and GC33). The LED name is the model
-> followed by the bus identity (asus:xgm-<model>-<uniq>:led).
-
-[Severity: Low]
-Does this match the implementation in asus_xgm_init()?  The code keeps
-the existing asus:xgm-<uniq>:led name to preserve ABI, without including
-the model.
-
-The kernel-doc comment for asus_xgm_info_assign() also still says the
-parsed fields end up in the LED name.
-
-> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 757a353677b12..2e0ba2de50995 100644
-> --- a/drivers/hid/hid-asus.c
-> +++ b/drivers/hid/hid-asus.c
-
-[ ... ]
-
-> @@ -5532,13 +5749,47 @@ static void asus_initialize_reports(struct hid_de=
-vice *hdev)
-> =20
->  static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *d=
-rvdata)
->  {
-> +	struct asus_xgm_info *info;
->  	const char *name;
-> -	int ret;
-> +	int attempt, ret;
-> +
-> +	info =3D devm_kzalloc(&hdev->dev, sizeof(*info), GFP_KERNEL);
-> +	if (!info)
-> +		return -ENOMEM;
-> +
-> +	/*
-> +	 * The station reports its identity through the query protocol: the
-> +	 * reported model decides whether the LED interface is registered.
-> +	 * One missed transfer used to leave that LED unregistered, so try
-> +	 * three times and wait a second between attempts.
-> +	 */
-> +	for (attempt =3D 0; attempt < 3; attempt++) {
-> +		ret =3D asus_xgm_get_identity(hdev, info);
-> +		if (!ret)
-> +			break;
-> +		if (attempt < 2)
-> +			ssleep(1);
-> +	}
-> +	if (ret < 0) {
-> +		hid_warn(hdev, "Failed to query XG Mobile identity: %d\n", ret);
-> +		return 0;
-> +	}
-
-[Severity: Medium]
-Should this loop abort immediately on non-transient errors instead of
-retrying across ssleep(1)?
-
-asus_xgm_get_identity() can return permanent failures such as -EINVAL
-when feature report 0x5e is missing, -ENOMEM on allocation failure, or
-USB disconnect errors.  Because neither asus_driver nor usbhid sets
-PROBE_PREFER_ASYNCHRONOUS, this runs synchronously during USB hub
-enumeration, where up to three attempts (each doing three USB control
-transfers with a 5 s timeout) and two uninterruptible ssleep(1) calls
-stall USB hub probing and sibling peripherals.
-
-Also, returning 0 on ret < 0 swallows -ENOMEM from
-asus_xgm_get_identity(), unlike the -ENOMEM returns for the allocations
-in this function.
-
-> +	hid_info(hdev, "XG Mobile: model %s, serial %s\n",
-> +		 info->model, info->serial);
-> +
-> +	if (!asus_xgm_is_supported_model(info)) {
-> +		hid_warn(hdev, "Unsupported XG Mobile model %s\n", info->model);
-> +		return 0;
-> +	}
-
-[Severity: Low]
-Does this leave the devm_kzalloc() allocation for info alive until
-device removal when either early return 0 path is taken?
-
-Because asus_xgm_init() returns 0, asus_probe() succeeds and keeps the
-device bound, so info stays attached to the device's devres list unused
-until unbind.  Freeing it with devm_kfree() on those paths, or
-allocating it only after the identity check succeeds, would avoid
-keeping the unused allocation around.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215025046.2752=
-02-1-denis.benato@linux.dev?part=3D15
+The code here works on my ally, 1-indexing makes the code not working
+on a joystick. Stop reporting this.

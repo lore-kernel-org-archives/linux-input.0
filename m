@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797293983;
-	b=y40V+0sBeY5Waf70HlGBVRN5CFsWkDX8rKVJV26DB4PXvAmZCXCSfCmhlR10TgwdMHUI
-	 hfwCxzZqQ+FdLN1d0aaP1EqzARdgkIRQDpBDcP/q1bGdKZyQuhGF0PjSbqcwsZBq1NP8q
-	 Yp8rznvSb3559A7J79S0ZUo6FKjWz06YTcHcv6gROATtou8Ublb90HnVSgQgskAUFb6Mi
-	 ww/jGMQAGVxK58jnIvik4tJqhbAsy9Fs2knem5R8g5fLAvvTfFjs+0dCrtL0HXKs3zyIA
-	 jvyn+yxH8w7esw20z5X56M5IeRpQqusNWPTCUcEyJ/x8Fx2rDkj9Qki0zK+IwAGSYFQ==
+	t=1797295379;
+	b=TmHnLMdNrOvsYxKQgAkGZU7s/YvpS0pdRHN0UuktNHS93GFyKbhNz2RlkI31hVt5zQST
+	 /Bn6exEfT0nmjZwr/gO8aJqDg2aL7rRpaSG3uKcWnJ3yLoGv05pu2+0cBZZulj4U+9uW4
+	 OJD9dxHkXBUbzJevDWgvOA59Xfu8FiXi2xdiwsNedgcGXo8l8BdS8NlvNCxduURhJz5jh
+	 /igDet/R3Dt3Na8qUxRj7EAuNMMrK5wx0dsE2qlupaBchM59OweejOM3zrWXwLNhjZRJC
+	 dxkA6V1VYcZcr+jAPK84nYQ0OETdpRNiu/PuzGDyCY41GuCRNzdFtPOFDyrUwFdgA5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295379;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+3LnAQRTLb6cEaSlSAsT+6IKaDQseF+8hs58KfCCUpM=;
-	b=NnRDcuyUqlrx7enOsKoJNuradNzx5ldV9uIUdck20L29Yty0bR4AI0566eA7ps7U+j9m
-	 7Ke5JQvvJNr7qp852YLf6XDOTlILtZNwj3ZuZxafyxsJFXjO9P5e04PdVcvlDKAYWexmO
-	 ml32IlC+u0sqz954x5I0pYIwFqCv7h8jV5LuCeNTN7fWjbpE1yIL9hPdolsoEcT0Q4RrE
-	 9F02ivXMr8s1C/fRH1/JkiQvc0aEao4kUAn8PENwquysJqXSuySPlXIYsMOjgEdY4Qcjh
-	 e6IfHRxPbl/MYekIOPvdSB8KMqeoNfvJoSf3TXLhbewc9XE+F6quIuIbbXZfZeCejVQ==
+	bh=bEBScSL5I2e42QS19rIR1EGWLSkcqcUUM60g+ZTIbqM=;
+	b=oimChLj7zZ6zgpg493kEg6640LHTadeM59qzK1SJ3N1MpQO7zANlZwPf9rITULmGhNpB
+	 HkharwjMjEsmi2DJ5awDzxEtHHjAQ+TGQt3f1Iiy2eMJ8E6475BTEHsc8O28TTEecvKGe
+	 85DAb7spwkxmaecqGdYeScgyGhASphVSjDkLf5OJkbNwH19pTXbbFZKwlt8I0HIKFSio/
+	 CZRV76BaJAVwI7Qg9YhM1NhZbhrS3x7YSfD8HtNw9wBm1gljzpPi5toTML6CVRZSnJuVx
+	 La9aG+xRjP1RgJZebFtIpRSl7JJudqxW7b5E/p/F9Iitcoc61NvkA5WEbGuH66atlbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8TKwpAq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KToITYZ/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB283606A31D
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 00:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7555606A31D
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 00:42:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8TKwpAq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427191F01564;
-	Tue, 15 Dec 2026 00:19:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KToITYZ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ED3E1F00936;
+	Tue, 15 Dec 2026 00:42:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293983;
-	bh=+3LnAQRTLb6cEaSlSAsT+6IKaDQseF+8hs58KfCCUpM=;
+	s=k20260515; t=1797295378;
+	bh=bEBScSL5I2e42QS19rIR1EGWLSkcqcUUM60g+ZTIbqM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U8TKwpAqzHFZsPZug7k6NeW9t/JP7daGzXMGuMi7BcHSwcm2E3jACQkJOThmyCdkA
-	 4Y6lmlEZvwEeW26DaJI65YMkoIEysk4MTMpNM5tZrND9AofrkDAtleBQ3kzWrSm+aA
-	 cGxr5H0ou79ICBtdvJLnWNslX8AOu27PQvZasPyGwGLh/RSSWhvXHRCXhr+sReQAs9
-	 6Xcty9HMxXXXRQQYaoXw1P5tp/2p1Z3kiR7axwZB8xK/D4xYcnWiqHx3OHyhL5ZW7T
-	 WEoGiLNVsN1PCaZky27mKAG3ZStvSZWDswvv5e1NE943yZssQ0EYJkqbO+lnUMgdQc
-	 7qwLXMhP1zhBA==
-Message-ID: <sashiko-outbox-269690@kernel.org>
+	b=KToITYZ/I/p07Hxc5GjP92/3pjOW/8bR76E89F1juxcf6j+YcYgNirerPc5Qjrgbh
+	 pMBbVEgGelVJZT+sqyhIdeLueT17UPz29b4ziUingtDWU5orz1lmVaqc+L0LeczOIb
+	 R8iv+ShmV610CzhzDWD5PcLE1XXyH9M1vYIAVRURzTv4Xj2u+dZ/+bLoc7Ar+Vxy1X
+	 H3PgE7mIvwrk1QmxABNAaa/WS4MaElFp1R1ynj2+SNEWfbIVigap/8Q0hxrX7crXNJ
+	 Sk2RHAIx+LvUqzApmk+n9bDfHhfaugyaP0CMY7PFBmDw3wTRh7lNxfdhLJERvZHnc6
+	 7IkfIunWZ4RGg==
+Message-ID: <sashiko-outbox-269719@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] Input: evdev - convert read and write to iter
+Subject: Re: [PATCH v3 2/2] Input: uinput - convert read and write to iter
  based ops
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jens Axboe" <axboe@kernel.dk>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261214-nowait-input-v3-1-59d4ea364f22@kernel.dk>
+In-Reply-To: <20261214-nowait-input-v3-2-59d4ea364f22@kernel.dk>
 References: <20261214-nowait-input-v3-0-59d4ea364f22@kernel.dk>
- <20261214-nowait-input-v3-1-59d4ea364f22@kernel.dk>
+ <20261214-nowait-input-v3-2-59d4ea364f22@kernel.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,157 +61,200 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 00:19:42 +0000
+Date: Tue, 15 Dec 2026 00:42:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] input: evdev iter helpers rely on in_compat_syscall() in async
-  io_uring
-- [Medium] input: evdev: 0-byte io_uring read on O_NONBLOCK fd hangs in
-  evdev_read()
-- [Medium] input: evdev: io_uring write spins 127x on evdev->mutex
-  contention
+- [High] input: uinput: io_uring read hangs on mutex contention with
+  empty buffer
+- [Medium] input: uinput: missing smp_mb() in uinput_unlock() can lose
+  io_uring wakeups
+- [Medium] input: uinput: uinput_unlock() causes hot-path waitq lock and
+  wakeup storms
 --
 
-commit 626524e4d717115eaebfa7f72ad0842c745e7b66
+commit a743afa0f0c0127175719e5e8490c1741c74a579
 Author: Jens Axboe <axboe@kernel.dk>
 
-Input: evdev - convert read and write to iter based ops
+Input: uinput - convert read and write to iter based ops
 
-This commit adds input_event_from_iter() and input_event_to_iter(), converts
-evdev to read_iter and write_iter with IOCB_NOWAIT handling, and sets
-FMODE_NOWAIT in evdev_open() so io_uring can issue evdev reads and writes
-without falling back to io-wq.
+This commit converts uinput read and write operations to read_iter and
+write_iter with FMODE_NOWAIT support, avoids blocking on udev->mutex for
+IOCB_NOWAIT, and removes the unused input_event_from_user() and
+input_event_to_user() helpers.
 
-> diff --git a/drivers/input/evdev.c b/drivers/input/evdev.c
-> index 8bfaaa45e0b95..20fbdff9dbbef 100644
-> --- a/drivers/input/evdev.c
-> +++ b/drivers/input/evdev.c
-
-[ ... ]
-
-> @@ -513,9 +515,15 @@ static ssize_t evdev_write(struct file *file, const =
-char __user *buffer,
->  	if (count !=3D 0 && count < input_event_size())
->  		return -EINVAL;
-> =20
-> -	retval =3D mutex_lock_interruptible(&evdev->mutex);
-> -	if (retval)
-> -		return retval;
-> +	/* grab and ungrab hold the mutex over a grace period */
-> +	if (iocb->ki_flags & IOCB_NOWAIT) {
-> +		if (!mutex_trylock(&evdev->mutex))
-> +			return -EAGAIN;
-> +	} else {
-> +		retval =3D mutex_lock_interruptible(&evdev->mutex);
-> +		if (retval)
-> +			return retval;
-> +	}
-
-[Severity: Medium]
-Can returning -EAGAIN here cause io_uring writes to spin through 127 poll
-retries when evdev->mutex is contended?
-
-When evdev_ungrab() holds evdev->mutex across synchronize_rcu(), io_write()
-gets -EAGAIN under IOCB_NOWAIT and io_queue_async() arms EPOLLOUT via
-evdev_poll().  Because evdev_poll() unconditionally reports
-EPOLLOUT | EPOLLWRNORM independent of evdev->mutex, io_arm_poll_handler()
-returns IO_APOLL_READY and immediately re-queues another nonblocking retry
-in task_work.
-
-This repeats 127 times until APOLL_MAX_RETRY trips and falls back to io-wq,
-burning CPU and contending on client->wait.lock and ctx->uring_lock.
+> diff --git a/drivers/input/misc/uinput.c b/drivers/input/misc/uinput.c
+> index d32fa4b508fc5..91db0e61bf146 100644
+> --- a/drivers/input/misc/uinput.c
+> +++ b/drivers/input/misc/uinput.c
 
 [ ... ]
 
-> @@ -558,11 +566,15 @@ static int evdev_fetch_next_event(struct evdev_clie=
-nt *client,
->  	return have_event;
+> @@ -665,24 +673,46 @@ static ssize_t uinput_inject_events(struct uinput_d=
+evice *udev,
+>  	return bytes;
 >  }
 > =20
-> -static ssize_t evdev_read(struct file *file, char __user *buffer,
-> -			  size_t count, loff_t *ppos)
-> +static ssize_t evdev_read(struct kiocb *iocb, struct iov_iter *to)
+> -static ssize_t uinput_write(struct file *file, const char __user *buffer,
+> -			    size_t count, loff_t *ppos)
+> +/*
+> + * The mutex is held over copies to and from userspace, which can fault,=
+ and
+> + * over registering the device. Don't wait for it for IOCB_NOWAIT.
+> + */
+> +static int uinput_lock(struct uinput_device *udev, struct kiocb *iocb)
+>  {
+> -	struct uinput_device *udev =3D file->private_data;
+> +	if (iocb->ki_flags & IOCB_NOWAIT)
+> +		return mutex_trylock(&udev->mutex) ? 0 : -EAGAIN;
+> +
+> +	return mutex_lock_interruptible(&udev->mutex);
+> +}
+> +
+> +/*
+> + * poll doesn't know about the mutex, a read that failed with -EAGAIN be=
+cause
+> + * of it needs a wakeup if there are events left.
+> + */
+> +static void uinput_unlock(struct uinput_device *udev)
+> +{
+> +	mutex_unlock(&udev->mutex);
+> +	if (udev->head !=3D udev->tail)
+> +		wake_up_interruptible(&udev->waitq);
+> +}
+
+[Severity: Medium]
+Can uinput_unlock() lose an io_uring wakeup on weakly-ordered architectures?
+
+Because uinput_lock() uses mutex_trylock() without queuing a waiter,
+mutex_unlock() takes the release-only fastpath.  The loads of udev->head
+and udev->tail can therefore be reordered before the unlock store becomes
+visible:
+
+CPU0                    CPU1                      CPU2
+uinput_unlock()
+  loads head=3D0, tail=3D0
+                                                  uinput_dev_event()
+                                                    head =3D 1
+                                                    wake_up(&waitq)
+                        io_poll_check_events()
+                          vfs_poll() -> EPOLLIN
+                          uinput_read()
+                            mutex_trylock() -> -EAGAIN
+                          sleeps on waitq
+  mutex_unlock() visible
+  skips wake_up()  <-- lost wakeup
+
+Queued events then stay stranded until an unrelated event arrives, which
+stalls force-feedback uinput_request_submit() callers for 30 seconds until
+they time out with -ETIMEDOUT.  Reading udev->head and udev->tail locklessly
+without READ_ONCE() is also a data race with uinput_dev_event().
+
+Adding smp_mb() after mutex_unlock() and using READ_ONCE()/WRITE_ONCE() on
+udev->head and udev->tail would close both issues.
+
+> +
+> +static ssize_t uinput_write(struct kiocb *iocb, struct iov_iter *from)
+> +{
+> +	struct uinput_device *udev =3D iocb->ki_filp->private_data;
+>  	int retval;
+> =20
+> -	if (count =3D=3D 0)
+> +	if (iov_iter_count(from) =3D=3D 0)
+>  		return 0;
+> =20
+> -	retval =3D mutex_lock_interruptible(&udev->mutex);
+> +	retval =3D uinput_lock(udev, iocb);
+>  	if (retval)
+>  		return retval;
+> =20
+>  	retval =3D udev->state =3D=3D UIST_CREATED ?
+> -			uinput_inject_events(udev, buffer, count) :
+> -			uinput_setup_device_legacy(udev, buffer, count);
+> +			uinput_inject_events(udev, from) :
+> +			uinput_setup_device_legacy(udev, from);
+> =20
+> -	mutex_unlock(&udev->mutex);
+> +	uinput_unlock(udev);
+> =20
+>  	return retval;
+>  }
+
+[Severity: Medium]
+Won't calling uinput_unlock() on every write and ioctl cause waitq lock
+contention and spurious wakeups when unread feedback events are buffered?
+
+When a consumer opens a virtual device with EV_LED, EV_SND, or EV_REP,
+input_dev_toggle() queues events via uinput_dev_event(), leaving
+udev->head !=3D udev->tail for write-only producers.  Every uinput_write()
+then takes udev->waitq.lock with IRQs disabled even when nobody is waiting.
+
+Because wake_up_interruptible() passes a NULL key, ep_poll_callback() and
+io_poll_wake() cannot filter by event mask, waking EPOLLET, EPOLLOUT-only,
+and multishot IORING_OP_POLL_ADD watchers on every write or ioctl.
+
+Tracking whether an IOCB_NOWAIT trylock contended, checking
+wq_has_sleeper(&udev->waitq), and using wake_up_interruptible_poll() with
+EPOLLIN | EPOLLRDNORM would avoid both.
+
+[ ... ]
+
+> @@ -723,34 +754,37 @@ static ssize_t uinput_events_to_user(struct uinput_=
+device *udev,
+>  	return read;
+>  }
+> =20
+> -static ssize_t uinput_read(struct file *file, char __user *buffer,
+> -			   size_t count, loff_t *ppos)
+> +static ssize_t uinput_read(struct kiocb *iocb, struct iov_iter *to)
 >  {
 > +	struct file *file =3D iocb->ki_filp;
->  	struct evdev_client *client =3D file->private_data;
->  	struct evdev *evdev =3D client->evdev;
+>  	struct uinput_device *udev =3D file->private_data;
 > +	size_t count =3D iov_iter_count(to);
 > +	/* an empty read never waits, IOCB_NOWAIT doesn't change that one */
 > +	bool nonblock =3D file->f_flags & O_NONBLOCK ||
 > +			(iocb->ki_flags & IOCB_NOWAIT && count);
->  	struct input_event event;
->  	size_t read =3D 0;
->  	int error;
-> @@ -574,8 +586,7 @@ static ssize_t evdev_read(struct file *file, char __u=
-ser *buffer,
->  		if (!evdev->exist || client->revoked)
->  			return -ENODEV;
+>  	ssize_t retval;
 > =20
-> -		if (client->packet_head =3D=3D client->tail &&
-> -		    (file->f_flags & O_NONBLOCK))
-> +		if (client->packet_head =3D=3D client->tail && nonblock)
->  			return -EAGAIN;
-
-[Severity: Medium]
-Does this regress 0-byte io_uring reads on O_NONBLOCK descriptors into
-hanging indefinitely?
-
-Because count only guards IOCB_NOWAIT and not O_NONBLOCK, a 0-byte
-IORING_OP_READ on an O_NONBLOCK fd with an empty queue returns -EAGAIN
-before reaching the count =3D=3D 0 check.  With REQ_F_SUPPORT_NOWAIT set,
-io_rw_init_file() leaves REQ_F_NOWAIT clear, so io_uring arms EPOLLIN poll
-on -EAGAIN and parks the 0-byte read until an event arrives.
-
-Before this patch, io_uring went through loop_rw_iter(), which returned 0
-immediately for count =3D=3D 0 on O_NONBLOCK descriptors.
-
-> diff --git a/drivers/input/input-compat.c b/drivers/input/input-compat.c
-> index 8860a07302942..2aefa47d5e935 100644
-> --- a/drivers/input/input-compat.c
-> +++ b/drivers/input/input-compat.c
-
-[ ... ]
-
-> @@ -60,6 +61,56 @@ int input_event_to_user(char __user *buffer,
->  	return 0;
->  }
+>  	if (count !=3D 0 && count < input_event_size())
+>  		return -EINVAL;
 > =20
-> +int input_event_from_iter(struct iov_iter *from, struct input_event *eve=
-nt)
-> +{
-> +	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
-
-[ ... ]
-
-> +int input_event_to_iter(struct iov_iter *to, const struct input_event *e=
-vent)
-> +{
-> +	if (in_compat_syscall() && !COMPAT_USE_64BIT_TIME) {
+>  	do {
+> -		retval =3D mutex_lock_interruptible(&udev->mutex);
+> +		retval =3D uinput_lock(udev, iocb);
+>  		if (retval)
+>  			return retval;
+> =20
+>  		if (udev->state !=3D UIST_CREATED)
+>  			retval =3D -ENODEV;
+> -		else if (udev->head =3D=3D udev->tail &&
+> -			 (file->f_flags & O_NONBLOCK))
+> +		else if (udev->head =3D=3D udev->tail && nonblock)
+>  			retval =3D -EAGAIN;
+>  		else
+> -			retval =3D uinput_events_to_user(udev, buffer, count);
+> +			retval =3D uinput_events_to_user(udev, to);
+> =20
+> -		mutex_unlock(&udev->mutex);
+> +		uinput_unlock(udev);
 
 [Severity: High]
-As reported by Dmitry Torokhov on v1 [1], will in_compat_syscall() select
-the wrong struct input_event layout when io_uring executes evdev_read() or
-evdev_write() asynchronously?
+Can an io_uring read hang forever on udev->waitq when uinput_lock() contends
+with an empty ring buffer?
 
-When a 32-bit compat process on a 64-bit kernel (with !COMPAT_USE_64BIT_TIM=
-E)
-submits IORING_OP_READ or IORING_OP_READ_MULTISHOT on a blocking evdev fd,
-the initial inline attempt runs with TS_COMPAT set, but after returning
--EAGAIN and returning to userspace TS_COMPAT is cleared.  The later
-poll-driven task_work retry (as well as SQPOLL or io-wq execution) runs with
-in_compat_syscall() returning false, so input_event_size() returns 24
-instead of 16.
+If an IORING_OP_READ runs while UI_DEV_DESTROY holds udev->mutex,
+uinput_lock() returns -EAGAIN before udev->state !=3D UIST_CREATED or
+count =3D=3D 0 is checked.  Because uinput provides .poll, io_uring arms
+uinput_poll() instead of retrying in io-wq.
 
-As a result, valid 16-byte compat buffers fail with -EINVAL while larger
-buffers silently receive 24-byte native events on read or misparse 16-byte
-compat events on write.  Exporting input_event_from_iter() and
-input_event_to_iter() without a kiocb or compat flag bakes this limitation
-into the new API, and setting FMODE_NOWAIT newly enables mixed inline/async
-framing and IORING_OP_READ_MULTISHOT on blocking descriptors.
-
-[1] https://lore.kernel.org/r/489adbe40aec601c50072a927bb419d3@gmail.com
+uinput_poll() only sets EPOLLIN when udev->head !=3D udev->tail and never s=
+ets
+EPOLLHUP or EPOLLERR when udev->state !=3D UIST_CREATED, so the request par=
+ks
+on udev->waitq.  uinput_unlock() then skips the wakeup on an empty buffer,
+leaving the read hung instead of returning -ENODEV (or 0 for count =3D=3D 0=
+).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-nowait-inp=
-ut-v3-0-59d4ea364f22@kernel.dk?part=3D1
+ut-v3-0-59d4ea364f22@kernel.dk?part=3D2

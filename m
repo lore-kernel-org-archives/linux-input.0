@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797293067;
-	b=inFHcOP6nk4gYvy8WRUhKHmve8FYggepugY71ybNernF0HCwyPKVOND5vI0naVc35t5d
-	 3Ju4akdFhs36Bh5qSxRNSF1NYFkI28LRpAC5Ztj+WT2XaAEK8wf2orMhrilK+KbdajG+H
-	 qK0i8nF25AFzP02ejDDZhPEauHyGAGXlrnRgluichPT5V8B2NEMevqGiylyqa2PAtY0RT
-	 MINDUED7Q6z5LOO09jZL6KKOxm9YlTNCVZaKSolgU+hSA3JX61rcZe4IzjJqvyOU+2czR
-	 ru45FdQ1rWcFbhOQdkbX4EglA9cOh5ewEbE5SwAXeO+ZeS72yA7+7yOzqHeX6PWDdrA==
+	t=1797293289;
+	b=46Pjl2OnU3nNaeBt15ZrXn3Ew0t1lJdgbUYgcyINyQ1bvIVfPD24jSjAf4Tf/gNhom8s
+	 HR3PoyG9FsoT6xEu7Nu7ke7tpJGbAlo7DZdz+3lyq5+HMserY6Crx4Y6V5b2/RLJk6aGw
+	 jU3REXVfTgiwmf7ZuvkUFDnxrv8Ev7gBJ0kmya1dtj7TOEIK33DxbedbyHVK5SbDpDisH
+	 u2dyHwr6g6l2l23JypfpL/1z0mFI+pubNjgVge2XwdvZVr9y9yNZuyXLN01Ol2AKu9T4B
+	 uMHwajCI8r8YozWOV1xuCDp+VU0kf5Vf+AgeN7FmHVuIZ+cxxNrS9NpGOU97+k6RWmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797293289;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yPtjItmmCk7IySy7MBx6Kkvt5eUJNljrSis6MWHMPoc=;
-	b=svfPJAcogBuXqty8zTRVrEXZxYPRwFjkNU+1Hh9oZ97zUIcSL3LMv4XCv+3IUGDK9wo+
-	 RrEYKEZRaps1pUp77q+t6wJWGyF0mDM27JTmsF5Js+j49b7SClqx8MKMFPXza2sey7He1
-	 WjNC1jVxJYHed2f8QxJp/wqUPXeP7qAdHORxoV28p6XbCZQ3SeM9U70mgjLma0lxvtHmY
-	 iqvxEvWJ7AwXYguAQpZyHLqv6X/DZaPkB/wU71A96Ik3Ge7QFINHfqNZguRK5Fg6L3nnA
-	 unaN5emzjplofVmi8KcXLlyq/Tiw5AFFK76dDO9YgPYL+qF+Nhh3Svv8GGTdvodjNaA==
+	bh=35NTtmBdAC8knBC1ifWGWIpUqgNmZ7U8pfPmsvlOzM8=;
+	b=MTuTXHAODl0IGo60K9RL+MxwI/REj6FB+IuCtHNWAL9JQ/NzX+6PNVQEHAfZt61P+cnR
+	 Q31qFpVJ9XV5ndjGQ9Q0bLyWxFzUH3uL0/zCOpTwgJ3pAOZZ81//QEpj3+i1kXAoxMoxL
+	 83A3dDx0xrP4MjJV62oJYudKcop91Q/Agx2dsrLY3HZQzTYxGMrzQ9+mQvafZwznB1zU7
+	 Ei2O5HJ6LEXrBoiu8C32J/iNlN4ltvhJbSjLwv1N5bGpeq3FdGaDqlPPxlgaDIFQ+Q90M
+	 azy92ZBkFzpREKhiO/0plHrY9xsQr1BVP5qVKrPz1VBWty1Oi3vuQDk+56GZnmJoDIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEOsAJGu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbCDvg70;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2287E606A31D
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 00:04:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2445606A332
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 00:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TEOsAJGu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31491F00936;
-	Tue, 15 Dec 2026 00:04:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbCDvg70
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27E4E1F01565;
+	Tue, 15 Dec 2026 00:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293067;
-	bh=yPtjItmmCk7IySy7MBx6Kkvt5eUJNljrSis6MWHMPoc=;
+	s=k20260515; t=1797293289;
+	bh=35NTtmBdAC8knBC1ifWGWIpUqgNmZ7U8pfPmsvlOzM8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TEOsAJGuy0hiyx8a0VlKSxryOMRjWDm2Bpg877uwLiTi6rB2JNx5l7utya1BsFNa7
-	 KWC/N+cscVg28yk0ni/QCXgiDaTzbJ889/FbY/Mvq4rU5AtWfyNU0rDCwRZ47oQELE
-	 Hvq4PEtMF7JRUuBJcDDTqIz6jA1pN5TCgcOEVwdrQm1FvV2y/llUTsX9002ksWI7Dn
-	 7KZgkXkU6FW79vrTpCg9HoT5n8sg8kJeiNmDhxCqipmvdXt3fEcfMgGA3roqORf+Ny
-	 l/rZy3XqBHUjCZP+zaIYY4WIZ77ZBI9oxvdz1LBYU2+pcCjJGr9UuTr17r4DB/CrVB
-	 UpMmjNR4BI5UQ==
-Message-ID: <sashiko-outbox-269668@kernel.org>
+	b=MbCDvg70WpBMxghhdblLs3h5L/pQ4qOExMUf6eYm0XrMAzOkxrPktaYJXmNGMTY6v
+	 ZdvQn/crhkh0H48dzDMlEAxRJtFI0BnAb8qEH+/qH+bI6J7oOFVGs1BxJ//gCfnmUo
+	 BFiyFhOvQ8yJVJ4w89GLByt7rlbhY6LXyf4t7LE2aBHi3Jwbe8+42ANcPbeGzm99GY
+	 DJhOo8merB0ACzSVyukYxI5M7sAiPIYeB+n/i17ecenqClTAcxAtg3tb5NHC1sZ8mW
+	 +VWNK+HPm742HrYdzqdn+KIMpP9bevoDtHvuyOWumga81+ik8Mb2CYWS2o24shlDo/
+	 yo4hswMh3P4NQ==
+Message-ID: <sashiko-outbox-269674@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] HID: uhid: wake readers when devlock is dropped
- with events left
+Subject: Re: [PATCH 4/4] HID: hidraw: don't wait for read_mutex for
+ IOCB_NOWAIT
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jens Axboe" <axboe@kernel.dk>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261214-nowait-hid-fixes-v1-3-a27ed949ab58@kernel.dk>
+In-Reply-To: <20261214-nowait-hid-fixes-v1-4-a27ed949ab58@kernel.dk>
 References: <20261214-nowait-hid-fixes-v1-0-a27ed949ab58@kernel.dk>
- <20261214-nowait-hid-fixes-v1-3-a27ed949ab58@kernel.dk>
+ <20261214-nowait-hid-fixes-v1-4-a27ed949ab58@kernel.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,132 +61,141 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 00:04:26 +0000
+Date: Tue, 15 Dec 2026 00:08:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] HID: uhid: missing smp_mb() and READ_ONCE() after unlock in
-  uhid_unlock()
-- [Medium] HID: uhid: unconditional wake_up in uhid_unlock() adds
-  lock/wakeup overhead
-- [Low] HID: uhid: unconverted mutex_unlock() on retry path in
-  uhid_read_event()
-- [Low] HID: uhid: untyped wakeup in uhid_unlock() can starve
-  EPOLLEXCLUSIVE readers
+- [Medium] HID: hidraw: wake_up_interruptible() starves EPOLLEXCLUSIVE
+  waiters
+- [Medium] HID: hidraw: missing disconnect check on read_mutex unlock
+  wakeup
+- [Medium] HID: hidraw: missing smp_mb() and READ_ONCE() after
+  mutex_unlock()
+- [Medium] HID: hidraw: unconditional shared waitqueue wakeup causes
+  cross-fd storms
+- [Medium] HID: hidraw: hidraw_poll() reports EPOLLIN while read_mutex
+  is held
 --
 
-commit 4b67d97abcb6b820b29b94130e9b0cb305fda99b
+commit 4c3211b7cd7b74012703f60ee72cffd4360c556e
 Author: Jens Axboe <axboe@kernel.dk>
 
-HID: uhid: wake readers when devlock is dropped with events left
+HID: hidraw: don't wait for read_mutex for IOCB_NOWAIT
 
-This commit adds a uhid_unlock() helper that wakes uhid->waitq when
-releasing uhid->devlock with events remaining in the queue, and uses it in
-uhid_read_event() and uhid_write_event().
+This commit changes hidraw_read_report() to trylock list->read_mutex
+when IOCB_NOWAIT is set, returning -EAGAIN if the mutex is held, and
+wakes &list->hidraw->wait on unlock when unread reports remain.
 
-> diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
-> index 0fba94aa75a53..febff6b4ba465 100644
-> --- a/drivers/hid/uhid.c
-> +++ b/drivers/hid/uhid.c
-> @@ -681,6 +681,14 @@ static int uhid_lock(struct uhid_device *uhid, struc=
-t kiocb *iocb)
->  	return mutex_lock_interruptible(&uhid->devlock);
->  }
+> diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
+> index b0084a255adff..309bfd9b132d2 100644
+> --- a/drivers/hid/hidraw.c
+> +++ b/drivers/hid/hidraw.c
+> @@ -59,7 +59,11 @@ static ssize_t hidraw_read_report(struct kiocb *iocb, =
+struct iov_iter *to)
+>  	if (!count)
+>  		return 0;
 > =20
-> +/* wake readers that failed the trylock, poll can't see devlock */
-> +static void uhid_unlock(struct uhid_device *uhid)
-> +{
-> +	mutex_unlock(&uhid->devlock);
-> +	if (uhid->head !=3D uhid->tail)
-> +		wake_up_interruptible(&uhid->waitq);
-> +}
+> -	mutex_lock(&list->read_mutex);
+> +	/* held over the copy to userspace, which can fault */
+> +	if (!(iocb->ki_flags & IOCB_NOWAIT))
+> +		mutex_lock(&list->read_mutex);
+> +	else if (!mutex_trylock(&list->read_mutex))
+> +		return -EAGAIN;
 
 [Severity: Medium]
-Can Store-Load reordering after mutex_unlock(&uhid->devlock) cause
-uhid_unlock() to observe a stale uhid->head =3D=3D uhid->tail and skip the
-wakeup?
+Can hidraw_poll() still report EPOLLIN while another reader holds
+list->read_mutex across copy_to_iter()?
 
-mutex_unlock() uses release-only semantics on the uncontended path, and a
-failing mutex_trylock() in uhid_lock() only performs a relaxed read of
-lock->owner.  On weakly ordered architectures, the plain load of uhid->head
-in uhid_unlock() can be reordered before the release store clearing
-devlock->owner becomes visible:
+list->tail is only advanced after copy_to_iter() finishes, so
+hidraw_poll() keeps returning EPOLLIN throughout a page fault.  A
+contended oneshot io_uring IORING_OP_READ gets -EAGAIN, arms poll, and
+sees EPOLLIN in __io_arm_poll_handler(), reissuing instead of sleeping.
 
-CPU0 (uhid_unlock)      CPU1 (uhid_queue)       CPU2 (IOCB_NOWAIT read)
-load uhid->head =3D=3D 0
-                        uhid->outq[0] =3D ev
-                        uhid->head =3D 1
-                        wake_up_interruptible()
-                                                wakes, sees head !=3D tail
-                                                mutex_trylock() -> -EAGAIN
-                                                back to waiting on waitq
-mutex_unlock(&devlock)
-head =3D=3D 0, skips wake  <-- CPU2 stalls
-
-Because uhid_queue() updates uhid->head without devlock, the plain unlocked
-loads of uhid->head and uhid->tail are also a data race.  Adding an explicit
-smp_mb() after mutex_unlock() with READ_ONCE() (paired with WRITE_ONCE() on
-updates), or checking under uhid->qlock, would close this window.
-
-[Severity: Low]
-Can wake_up_interruptible(&uhid->waitq) starve an EPOLLEXCLUSIVE reader when
-an EPOLLEXCLUSIVE EPOLLOUT-only waiter is queued ahead of it?
-
-wake_up_interruptible() passes key =3D NULL with nr_exclusive =3D 1.  In
-ep_poll_callback(), a NULL key bypasses event-mask filtering and sets
-ewake =3D 1 for any EPOLLEXCLUSIVE entry, so __wake_up_common() stops after
-waking an EPOLLOUT waiter and leaves an EPOLLEXCLUSIVE | EPOLLET | EPOLLIN
-reader behind it stalled.  Using wake_up_interruptible_poll(&uhid->waitq,
-EPOLLIN | EPOLLRDNORM) lets ep_poll_callback() and io_poll_wake() skip
-non-matching waiters.
-
-[Severity: Medium]
-Will calling wake_up_interruptible(&uhid->waitq) unconditionally in
-uhid_unlock() add spinlock and spurious wakeup overhead on uncontended reads
-and writes?
-
-Whenever uhid->head !=3D uhid->tail, every non-final event in a multi-event
-read burst and every UHID_INPUT/UHID_INPUT2 write now enters
-__wake_up_common_lock() and acquires uhid->waitq.lock with interrupts
-disabled, even when no IOCB_NOWAIT mutex_trylock() ever failed.  When the fd
-is registered in epoll, ep_poll_callback() also takes ep->lock and re-links
-the entry onto ep->rdllist, causing unnecessary epoll_wait() wakeups after
-the queue is drained.  Tracking whether a trylock actually failed and waking
-only when contended would avoid penalizing the uncontended path.
+That causes 128 poll and task_work retry cycles (APOLL_MAX_RETRY) before
+falling back to io-wq, and makes level-triggered poll() or epoll_wait()
+callers using RWF_NOWAIT busy-spin until the fault completes.
 
 [ ... ]
 
-> @@ -761,7 +769,7 @@ static ssize_t uhid_read_event(struct kiocb *iocb, st=
-ruct iov_iter *to)
->  		}
+> @@ -111,6 +115,9 @@ static ssize_t hidraw_read_report(struct kiocb *iocb,=
+ struct iov_iter *to)
 >  	}
-> =20
-> -	mutex_unlock(&uhid->devlock);
-> +	uhid_unlock(uhid);
->  	return ret ? ret : len;
+>  out:
+>  	mutex_unlock(&list->read_mutex);
+> +	/* wake readers that failed the trylock, poll can't see the mutex */
+> +	if (list->head !=3D list->tail)
+> +		wake_up_interruptible(&list->hidraw->wait);
+>  	return ret;
 >  }
 
-[Severity: Low]
-Should the empty-queue retry path earlier in uhid_read_event() also call
-uhid_unlock(uhid) instead of raw mutex_unlock(&uhid->devlock)?
+[Severity: Medium]
+Does wake_up_interruptible(&list->hidraw->wait) starve EPOLLEXCLUSIVE
+waiters on this fd when another fd on the same device is idle?
 
-drivers/hid/uhid.c:uhid_read_event() {
-	...
-	if (uhid->head =3D=3D uhid->tail) {
-		mutex_unlock(&uhid->devlock);
-		goto try_again;
-	} else {
-	...
-}
+All open hidraw_list instances on the same minor share &hidraw->wait.
+Because wake_up_interruptible() passes nr_exclusive =3D 1 and key =3D NULL,
+ep_poll_callback() on an idle fd queued ahead of this one treats
+pollflags =3D=3D 0 as a match and consumes the sole exclusive wakeup.
 
-If uhid_queue() enqueues an event after the uhid->head =3D=3D uhid->tail ch=
-eck
-while an IOCB_NOWAIT reader fails mutex_trylock() against this holder, the
-raw unlock skips uhid_unlock().  On weakly ordered architectures, a
-non-blocking caller jumping to try_again can also observe stale
-uhid->head =3D=3D uhid->tail and return -EAGAIN, leaving the other reader
-stalled.
+An EPOLLEXCLUSIVE | EPOLLET reader on this fd that failed the trylock
+then stalls until another hardware report arrives, even though unread
+reports remain.  Using wake_up_interruptible_all() or a per-hidraw_list
+waitqueue would avoid cross-fd exclusive wakeup theft.
+
+[Severity: Medium]
+What happens if the device disconnects while list->read_mutex is held on
+the last buffered report?
+
+drop_ref() sets hidraw->exist =3D 0 and sends a single wakeup on
+&hidraw->wait.  An edge-triggered IOCB_NOWAIT reader (such as
+IORING_OP_READ_MULTISHOT) woken there fails mutex_trylock() before
+!list->hidraw->exist is checked, returns -EAGAIN, and goes back to sleep.
+
+When the holder finishes copying that last report, list->head =3D=3D list->=
+tail
+so no wakeup is sent on unlock, and the reader hangs permanently instead
+of completing with -EIO.  Checking list->head !=3D list->tail ||
+!list->hidraw->exist before waking would cover disconnect as well.
+
+[Severity: Medium]
+Is a memory barrier needed between mutex_unlock(&list->read_mutex) and
+checking list->head !=3D list->tail?
+
+__mutex_unlock_fast() only provides release semantics, so on weakly
+ordered architectures the load of list->head can be reordered before the
+unlock store:
+
+CPU0                              CPU1
+hidraw_read_report()              hidraw_report_event()
+  load list->head (stale =3D=3D tail)   list->head =3D next
+                                    wake_up_interruptible(&dev->wait)
+                                  hidraw_read_report(IOCB_NOWAIT)
+                                    mutex_trylock(&list->read_mutex)
+                                    -> fails, returns -EAGAIN, sleeps
+  mutex_unlock(&list->read_mutex)
+  /* skips wakeup: head =3D=3D tail */  <-- missed wakeup
+
+CPU1 then stalls with an unread report queued.  Separately, reading
+list->tail unlocked races with another reader updating list->tail (and
+list->head with hidraw_report_event()).
+
+Adding smp_mb() after mutex_unlock() and using READ_ONCE()/WRITE_ONCE()
+on list->head and list->tail would fix both the reordering and the data
+race.
+
+[Severity: Medium]
+Should this wakeup be gated so uncontended reads do not wake every other
+fd on the device?
+
+Every exit with unread reports left calls wake_up_interruptible() on the
+shared &list->hidraw->wait, even when no reader failed mutex_trylock().
+When one fd drains queued reports (for example via readv()), each report
+takes the IRQ-disabling waitqueue spinlock and wakes all idle fds.
+
+Gating the wakeup on a per-list flag set on trylock failure, or using a
+per-hidraw_list waitqueue, would avoid that contention and the cross-fd
+wakeup storm.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-nowait-hid=
--fixes-v1-0-a27ed949ab58@kernel.dk?part=3D3
+-fixes-v1-0-a27ed949ab58@kernel.dk?part=3D4

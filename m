@@ -1,63 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797363364;
-	b=tEuZ5v6lqOaiMT91Ztn0qt6cI2GVSLUev3VhEW/poho6x5W6njJl5KI3SIFDd8oc56nd
-	 7758tdr3e47fwqTibf/0V9/wns9nURD0lf034vDTb+ktmx0mS0mX+6/fz3PiiFyZW0uQF
-	 9s/VwLoEpf8O89pO7UOQfbPdTCqeMx+o/V33Fr5rh6qFZUAwbEf/K56qCcFW8+Kro93b9
-	 AIwpsjtrg+DGy+x7Wq9J7fuPPEY0/IojYFYnkzTCdG9GKpAFu/Y5A25LFQjvPs5zPbVkZ
-	 rC1RIK/wM1QCOrnr62fMphit6Ic3VQ6fNv/VOF9uTEsww8z/k6XrDJC1DwEFLIHT22w==
+	b=R1O8sW91QDo/vw5YlDz4ZTrQuvFFbgvnXJhlxrQObKuPavasQhZyjffLy3hnduH29Kj4
+	 POd1myXf3UprfMUUKY2Ecj16S7iWNpduv7C0HeHdtQ33AN/IhHclvnkze/zo+MwZ8VxCO
+	 77xarDhULoV9d69Yr6e1/GqDVOuFJi0qEMU0mBdA+hkpTKYlwnx/yd/4sl5aFseIMRnlG
+	 A/UL8Ky6B7u+nj+UXrbGQnXSBUI3lIAhH8oxpoAC2G8F2F/ohkVGZN0Bg36dbQtkVdALD
+	 5p4QtB1KxO8CYRfVjZixDyveyeBdbqUypiPXof5wGXEyk7FY5/nxDYvu53kZcZBgTHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797363364;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
-	bh=6cUVwMxfMiTk+Z0H61uspgvDIAGv8k+LBWesoGmKlTg=;
-	b=kUlaGXRFDrtICwFv8fzJdNjpyQqT8U+pQ+/97gWgTlNw5523WEZJjDSYCXbSImkAe2T9
-	 tG/USvR+6Kl6d70Z1/qnzFcI79yUlZU1bUgY78BuwGs0hpB7VsnfNAPY1ji1ucKi09Rcl
-	 2Ou/YECy0sEy3NwH8RwftKPwo33TGzEQLH7LmMn4SthcjB624HkqRBNfIN5DJmYuKawts
-	 G0ht/QQuSgb0i+jFJRjcU+9pAAEYfeorrDsnyK47buoWHpCfDZqF/8iD9+GSwG1X3Wlut
-	 BkjBCIVxRl3pBzad4uf4xOYSilANPyrpIjPHH110Gat2d07bwiypG9JnDmVY/VYIrLg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=Q2j2Hewbz5B4tIcMBrqz/+slc4kqDstDNy8GHh1rgUs=;
+	b=DfkaVM+T2Ay+dqTyEb4QAKNwJU3qedeeTNWApHRkYH8+LsuZURoZP3fZuKJMq01irbyj
+	 b52d5cqoSCocHkGbPIh3M/AqJAIsrkmrogltO5+BtktYrygJ+rnhkjEY092ebBeFmLOkJ
+	 R7S3yCOl7YrlRDdxHXpD6BSlaXcWXQlPaj2Z+cvphPKwlD5TXYO8FSstoRawBUpRScaKr
+	 xX/js8XtIJfP2H0Th9HyMnhjupVW1oN1yDk61M98pTJm70sa/xl/i22aXthZV6TFuFf8V
+	 gC6953Cugc9hV8r7iicf852hwGCSVIkPtpqWXYRZuigMkV5bLxETPzyJDUVKzsfYawA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=schn.dev;
 	spf=pass smtp.mailfrom=em1293540.schn.dev;
-	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=cWwLm2Dw;
+	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=jsyp1BCi;
 	arc=none smtp.remote-ip=158.120.83.102
 Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B83A606A31D
-	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 19:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B83A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6890F606A31F
+	for <linux-input@vger.kernel.org>; Tue, 15 Dec 2026 19:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6890F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=cWwLm2Dw
+	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=jsyp1BCi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
- i=@schn.dev; q=dns/txt; s=s1293540; t=1797363356; h=from : subject :
+ i=@schn.dev; q=dns/txt; s=s1293540; t=1797363357; h=from : subject :
  to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=6cUVwMxfMiTk+Z0H61uspgvDIAGv8k+LBWesoGmKlTg=;
- b=cWwLm2Dwj72OKDR/8xxY5YoY8FosBSHVQPU11sEZQyLLYmXt54yXK88p5crgi19TZgiVn
- Y5REIN3xjiuJH+A8R4HTAKtuPTFTdVCLLra4wj5WJ0pqcj9gpB1vkkDTwhVES/VU7iIOYy0
- idfPIRFVrdeqheokfpfKcFlyWDChLh0O2QLHNJ+8AAntLWfA/F1z3sPAMhg+ZpWWv/NhNOo
- io7wX5Y59gSru1kxntL17Ul3L9AKkJWao/GEqs1I8F3b6ud8fQypvBtBbrsOWgkxVfadv3O
- UwZND1wz6wKowL80W64X22qX/x6Ihi7YhWEX/k6LWhV3RjQePtUxPgjwmRXw==
+ bh=Q2j2Hewbz5B4tIcMBrqz/+slc4kqDstDNy8GHh1rgUs=;
+ b=jsyp1BCigOIB05O+FFConsvXZAxR981LQoF0nDEchLVr9Oeb5MO3wqP0leABmq+Q2wwTL
+ wYtXO1W/zOSyVygKbVHeO5dVpHGJlh/tNDPPSPDF0Qa6Z08xZZ5oj1XGaOc7zXL5whaYyjW
+ 9EH34zUbHn0X9i7TK18GDvu14JGtxuAIoEx3C1ATxpDAuqxnubeU/1xQoXjNR+IeSDWMHoL
+ al90diP6CnJZxF9GHYyyi3jK1M7UCac6dLF/MgNiEgWuhIC1bHc7QGCnr4FQyTiV4e/Uojf
+ 75fEeP0fvxeSks9vEOTU8CvsMvA7/l5NDw+RXW+HGhUIxnZ9KRmJkhxe8lhw==
 Received: from [10.47.251.38] (helo=desktop-sofia.tail6da7e8.ts.net)
 	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
 	(Exim 4.100.3)
 	(envelope-from <sofia@schn.dev>)
-	id 1xdYJT-4o5NDgrvgcK-fPOb;
-	Tue, 15 Dec 2026 19:35:52 +0000
+	id 1xdYJW-4o5NDgrvgcK-eiB2;
+	Tue, 15 Dec 2026 19:35:55 +0000
 From: Sofia Schneider <sofia@schn.dev>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
 Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Sofia Schneider <sofia@schn.dev>
-Subject: [PATCH v2 0/3] HID: hp: Battery naming, validation, and suspend/resume fixes
-Date: Tue, 15 Dec 2026 16:35:43 -0300
-Message-ID: <20261215193546.134076-1-sofia@schn.dev>
+Subject: [PATCH v2 1/3] HID: hp: Use hdev->id for battery power supply name
+Date: Tue, 15 Dec 2026 16:35:44 -0300
+Message-ID: <20261215193546.134076-2-sofia@schn.dev>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215193546.134076-1-sofia@schn.dev>
+References: <20261215193546.134076-1-sofia@schn.dev>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,47 +72,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1293540m:1293540aeMqBQq:1293540sq4AwncGwO
-X-smtpcorp-track: QQKf83hyha1L.h2J_RTd5rpj7.l7PbbwD9p90
+Feedback-ID: 1293540m:1293540aeMqBQq:1293540shbydajoa4
+X-smtpcorp-track: pDJx2GCl6OI9.qOtNSzgnfK1k.wZH9UA5PW_y
 
-This series addresses three issues in the hid-hp driver on top of
-hid/for-7.5/hp:
+The HyperX Cloud III Wireless dongle reports a hardcoded all-zero
+serial number ("0000000000000000") in hdev->uniq. Using hdev->uniq in
+the power supply name would cause a sysfs filename collision (-EEXIST)
+if more than one dongle were connected at the same time.
 
-1. Use hdev->id instead of hdev->uniq for the battery power_supply name,
-   since the HyperX Cloud III Wireless dongle reports a hardcoded
-   all-zero serial number ("0000000000000000").
-2. Ignore out-of-range (> 100) battery level reports.
-3. Pause periodic polling across suspend/resume and disable work items
-   on removal to avoid failed raw requests during suspend and races
-   with concurrent resume/reset_resume during unbind.
+Use hdev->id instead, which is guaranteed to be unique per hid_device.
 
-Tested on a HyperX Cloud III Wireless headset across system
-suspend/resume cycles.
+Fixes: cdda4107e527 ("HID: hp: Add support for HyperX headset devices")
+Assisted-by: LLM
+Signed-off-by: Sofia Schneider <sofia@schn.dev>
+---
+ drivers/hid/hid-hp.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-v1 -> v2:
-- Patches 1 and 2 are unchanged.
-- Patch 3: Address Sashiko AI review feedback on probe/PM races by
-  calling hid_set_drvdata() after hid_hw_open() succeeds and checking
-  for NULL drvdata in hp_suspend() and hp_resume().
-- Patch 3: Regarding Sashiko's remaining report about hp_suspend() /
-  hp_resume() racing with devres_release_group() in hid_device_remove(),
-  I am still fairly new to kernel development so I may be mistaken, but
-  from looking at hid-core.c and other devm-based HID drivers it seems
-  like serializing HID PM callbacks against driver removal would be
-  better addressed in hid-core rather than in individual drivers. Please
-  let me know if I misunderstood and this should be handled differently
-  in hid-hp.
-
-v1: https://lore.kernel.org/linux-input/20261213075115.553207-1-sofia@schn.dev/
-
-Sofia Schneider (3):
-  HID: hp: Use hdev->id for battery power supply name
-  HID: hp: Ignore out-of-range battery level reports
-  HID: hp: Pause polling across suspend and resume
-
- drivers/hid/hid-hp.c | 43 +++++++++++++++++++++++++++++++++++++------
- 1 file changed, 37 insertions(+), 6 deletions(-)
-
+diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
+index 723e4bbf9f29..70ab2cc341b4 100644
+--- a/drivers/hid/hid-hp.c
++++ b/drivers/hid/hid-hp.c
+@@ -286,9 +286,8 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 	drvdata->battery_desc.num_properties = ARRAY_SIZE(hp_headset_battery_props);
+ 	drvdata->battery_desc.get_property = hp_headset_battery_get_property;
+ 	drvdata->battery_desc.name = devm_kasprintf(&hdev->dev, GFP_KERNEL,
+-						    "hp_headset_battery_%s",
+-						    strlen(hdev->uniq) ?
+-						    hdev->uniq : dev_name(&hdev->dev));
++						    "hp_headset_battery_%d",
++						    hdev->id);
+ 	if (!drvdata->battery_desc.name)
+ 		return -ENOMEM;
+ 
 -- 
 2.56.1
 

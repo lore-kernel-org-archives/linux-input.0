@@ -1,52 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407126;
-	b=ZsWLrjaA1nxsgqRFB2kc850frkFRC0RpuC43LCFSXwu7bC+W1UFkKSA7aWlc2v3EKrqO
-	 R+F4jyCwJZMQTZ+MDk5X+C27k0Rur7eArORGyIchMpWqrH4cvJ8G3O6EuA18NRTYmMtzj
-	 9rnLd/FkZCmR8T/zYtZS2gKDGXl7/UHuJb0ZV0/NLEUC0n7nVg9NNs7MSie5h82a6luSU
-	 wSWRciJ0xGNXuomjexI6um0es9j0z9T2aWCvyMLoTK4rQxIWyYamuiv4JkMjwLtbYjJ/b
-	 8NLeAxa92yVr8rlQ3JyDR8q5kNNelHMMgshNqQjBhHmSDUyKmfdc84Sg0rdYGLUr/rw==
+	t=1797408252;
+	b=2wG93g9N6v0Rq/yTJYaVp1ZhIknOWbWDXddAulTu3AKrItKfNu7S4p+7ILDNOOQyK+oU
+	 Kp5DH8kesp9CAV2MhBNd7lS9yMdS6+5QfQJK8rxsLVctwUjnQtgN+c+xMJNpD3Yu4k+Xs
+	 W4zdUUP/SlEIxIkls0VbptiOnEev6AmmTJTwBFrHbX3jvpEJbB+XGPOmDweDFelBOFnNY
+	 lZpQ9w77geARnB+DN4chQQ86q6lPINzt5KSs139Sn9UOV0z3ahOfNhkDC3xp/QRrWrIOe
+	 MShiJvwFlCq+CD646Xk00X+w8qtGSFg1Z5IYtKySFYhe3FJVODyUglqaUWnAc5dHBNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407126;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Dujz07QiTmzoKfBWPAuD0doxmHzxavf/mmE3iiqNklA=;
-	b=C77X+v6uI2KpKKDvjDIBXQjVGkNPPJWkO78dN0nzEPLOlVTmZ5K1iBPh6GNYqhWmkXL9
-	 WQr4vAlIsHUEdjBMdeRk7to/cUpkyxrEoYThTauOqEzQfJw8jNxIY8LQQ39EZHEuHaQHB
-	 yC+639Ojysut2bFGBeyguKRNgofPdr4iZyHd6uFCABFO6mL7O9hi45Tqgg9BiJ119NVUM
-	 dlAGwRtwHy+A36YI2RzHsj9Ogmgr+XNqZLKImLB5sVPDW7Jl0k/7S1oSGaVjp+ZJmHotm
-	 l9eO/PcZjtxYMVrphP2cLaak2VvYrmJjHW0E7tUiIGd4oc/0jfFKP2LtUf8gIuFv2jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408252;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GiupTwCdANvHg7jW6g8z0TQ9cVIedof4GN4YtzHx7Bs=;
+	b=mZBeHnMh62dgtFGXJCvqfOr2lM2JcHO4X8yH67ts5j0yo42EPX+ZSmpYLONJ5Ngc9vw1
+	 niZGt7JW36G99Y/l0qGU7GKtwFvEBA+gi+1daszROwemlo71NslwUJU9aYHs8qGReA21d
+	 DszNlajGoH0vngjk16/yTuR9CLCSjIBTJ8VMJun+qdjKaGXkzS1PlgZp2GdfJLVZ2IjlO
+	 X0bjw55oQ6PALEZGAF2JIYi5ndlKU4c6Fewn9JkeyEP1VNIyOKrsv70/HzlRQUlFCH9Wv
+	 AuqFYVQUEHoIWN4/6kvjVORGIGMYYkPrWkFMe7KGlO5ximccjklYU3/H1XuT9YpKU/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vq12y7XU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Q8ilMm2e;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31B4606A320;
-	Wed, 16 Dec 2026 07:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E586260A3831;
+	Wed, 16 Dec 2026 08:04:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E586260A3831
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vq12y7XU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9B81F01569;
-	Wed, 16 Dec 2026 07:45:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797407126;
-	bh=Dujz07QiTmzoKfBWPAuD0doxmHzxavf/mmE3iiqNklA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=vq12y7XUbqIlwS2tuXbB1Zp2UV96sVxs4lhGUT50yhpgiuPDAH2ZylIVg+Izg8MDV
-	 f7+jcOShySH/WdByfTAwi6uhPybLxjYTHnIf1cvRWXpIKeBHXDoUsvEFUrkpUuAcLj
-	 u6P1nTobp5aBvjHmzWM33eX+rZ5c2zG4pVj985Ik=
-Date: Wed, 16 Dec 2026 08:45:16 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Zixun LI <admin@hifiphile.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	linux-serial@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
-Message-ID: <2026121639-surrender-nimbly-dc51@gregkh>
-References: <CA+GyqeZdUb0DVrXG5EA_A7kEK49f2jf8emX3tv4oyR6SPF3RPQ@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Q8ilMm2e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797408241; bh=GiupTwCdANvHg7jW6g8z0TQ9cVIedof4GN4YtzHx7Bs=;
+	h=From:To:Cc:Subject:Date;
+	b=Q8ilMm2e4cGxHFxSdEODkRmFlSASipk2Gvd20ZEDduYpogq79OzLpKaMgKvHH0cs3
+	 J+ZEM0LLIbRLcOhV2NV+fPIXgbnVl5MnrnP+rMy2iH8KGS742YWZPTw+mBAO0tLvOb
+	 4j8wgjMUPrMAqnOngoF03XWEIZvvKoaPSUaRibs4=
+Received: from HF ([183.15.201.1])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id F810AB2; Wed, 16 Dec 2026 16:03:56 +0800
+X-QQ-mid: xmsmtpt1797408236tsqjsibkw
+Message-ID: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
+X-QQ-XMAILINFO: MJ0+tmJFGEX8F3sma4s67jrFVTN+FQPUDY8+ZAIVgeuVSfhzYLUnEHBIg3cm+P
+	 4QOB5MsaPNFMeId1rrT/wIy7P9SZf/TLOf61FPneIEzH6+jcgLwiF9I2QpXaiPN4zoaDhoP+v8R2
+	 QRC2tohB7D/xoShZ6R4pKQ18VLrguU6TDFdx1G/9qn/fp04Q22B1aMN+R30Hv6Lvl/Ii4GOgs3bQ
+	 3C+YuJ86rsS7QKHebamnA5B5v0Q+WjOX7vw5tH+EHWfruyb6SHlg8WmOql15E+HhLxtAY05dfs/U
+	 3oiHl5s6wTYctYMtvUmJRiAqaO0Do6aJKqhVd0uILmTx944vQ21J1qnL4TXqaDSeiG191lxvG3dv
+	 cPS79Ydyr0GhHochZDMFDXtKKqR1scNKOILhJg8I1WSGMCFO6VShEbU+Sa3dQ2v20Wo1Pd7bDQsH
+	 RegGWXjRFhsv81lecn6EdWJvB2pFcnYdLEdMpWVCEAxhkcZ+GfM4IpD3zzwDgEXWhBpFUNypy/VP
+	 SqBFnI5d/QEHJK9Hohc1VlThmTxINqFSX6YQxB61R1yRgyx7hlAEg/yCtdhgYNckoIjBMGzGLfd0
+	 ejXYbGLmeI1MNi3kFYLmbPC3TcVK4hQR58P7ECI55qeuZt+mgexixTkrYrlwymcM6cq1v/icMhK7
+	 bfWbeFe67YocvABYyy+CItizlDTY0wX3ZYinJRN8UDjWBqxg6eNBOZaTx3Bv6Nz7N8IGmTB2cPJK
+	 N1/FHG6cd0bzRQ81iIgBB7QSx2DIvbkG4yuvteC9Mgnt82jUeUz4G5Q9+zryO4Pgw0Xz9vxRYVE3
+	 tQ/eF5JyPRJ3PJCFOGODeT6Dkm5NJC+bGcK5dMI3U0F6CdeQ4ARN8lZBEpzDffwB6sktsicwcfTp
+	 c9apV1d7485kUyDB4wNAdN9zvdACze9AUgdbm7dtRMELuyV+L7/pjiduWPZY17hVvXEMTQSA1t1/
+	 D1H5/Qa0OrNKOlimpOg8XboHygWBcVSgCyvwfOtZ2J1CW7KLE29qHstNhUt5LIHpslaJNIGGn9V0
+	 rWVr/Uo4jrql/Q8D+IJSCwu7KD+0NWVygIzn/HN3o1MwJRWswp
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Hefei <3066883572@qq.com>
+To: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-fbdev@vger.kernel.org
+Cc: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dmitry.torokhov@gmail.com,
+	lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com,
+	pavel@kernel.org,
+	griffin@kroah.com,
+	rydberg@bitmath.org,
+	deller@gmx.de,
+	3066883572@qq.com
+Subject: [PATCH v8 0/6] Add VIEWE 7" JD9365TX MIPI-DSI panel support
+Date: Wed, 16 Dec 2026 16:03:56 +0800
+X-OQ-MSGID: <20261216080356.772-1-3066883572@qq.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -56,49 +98,63 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+GyqeZdUb0DVrXG5EA_A7kEK49f2jf8emX3tv4oyR6SPF3RPQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 03:53:29PM +0100, Zixun LI wrote:
-> Hi,
-> 
-> With CONFIG_INPUT_LEDS and CONFIG_LEDS_TRIGGERS enabled, kbd_start()
-> sets the lock LEDs of every keyboard to the lock state of the
-> foreground VT, not only the LEDs of the keyboard it is called for. The
-> input core calls it when a keyboard is opened, when it is uninhibited,
-> and when a process that grabbed it (EVIOCGRAB) releases it. So
-> connecting any keyboard, or ending a grab on any keyboard, rewrites the
-> LEDs of all the others.
+Hi,
 
-Is this a new bug, or has this always been this way?
+This series adds support for the VIEWE 7KF82 7" 720x1280 in-cell
+MIPI-DSI panel based on Jadard JD9365TX (2-lane video mode), plus the
+I2C touchscreen and I2C backlight MCU on the same FPC.
 
-> This breaks the LEDs under a Wayland compositor. The compositor owns
-> the VT and drives the LEDs itself from its own keyboard state, which
-> usually differs from the VT's: NumLock is OFF on the VT by default but
-> often ON in the session. When kbd_start() runs, the other keyboards'
-> LEDs switch to the VT state, and the compositor does not write them
-> again because its own state has not changed. Those keyboards then show
-> NumLock OFF while NumLock is ON. Users press NumLock to "fix" the LED,
-> and that turns NumLock OFF. This happens often in practice: remote desktop
-> tools create a uinput keyboard per connection, and barcode scanner
-> applications grab and release their scanner.
+The programming model is not the same as panel-jadard-jd9365da-h3.c:
+page select is 0xDE, unlock is 0xDF, and the lane setting is 0xCC.
 
-How does this work properly under x.org?  Odds are someone would have
-seen this by now here, right?  What is different to cause this?
+Tested on Raspberry Pi 4 and Raspberry Pi 5. The dtoverlay is not part
+of this series:
+  https://github.com/raspberrypi/linux/pull/7633
 
-> Reproduced on Debian 13, kernel 6.12.121+deb13-amd64
+Changes in v8:
+- panel binding: do not require port (Krzysztof)
+- touchscreen and backlight bindings: drop '|' on description
+  (Krzysztof)
 
-That's a very old kernel, can you test the latest version?
+v7: https://lore.kernel.org/all/20261214-big-sage-hyrax-bccb71@quoll/
 
-> (CONFIG_INPUT_LEDS=y, CONFIG_LEDS_TRIGGERS=y; every input*::numlock LED
-> has [kbd-numlock] as its active trigger), with KDE Plasma 6.3 (KWin,
-> Wayland). I have not run mainline; I read the code involved in
-> mainline 741be8d29b7e (after v7.4-rc7), and it is unchanged.
+Thanks,
+Hefei
 
-Still, testing the latest would be good.  That way you can send a patch
-to resolve this issue on that tree if it is still present there.
+Hefei (6):
+  dt-bindings: display: add VIEWE 7KF82 JD9365TX panel
+  dt-bindings: input: add Jadard JD9365TX touchscreen
+  dt-bindings: backlight: add VIEWE 7KF82 I2C backlight
+  drm/panel: add VIEWE JD9365TX 7 inch DSI panel
+  Input: add Jadard JD9365TX in-cell touchscreen driver
+  backlight: add VIEWE 7KF82 I2C backlight driver
 
-thanks,
+ .../bindings/display/panel/viewe,7kf82.yaml   |  66 ++++
+ .../input/touchscreen/jadard,jd9365tx.yaml    |  63 +++
+ .../leds/backlight/viewe,7kf82-backlight.yaml |  46 +++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |  21 +
+ drivers/gpu/drm/panel/Kconfig                 |  11 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ drivers/gpu/drm/panel/panel-viewe-jd9365tx.c  | 359 ++++++++++++++++++
+ drivers/input/touchscreen/Kconfig             |  12 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/jadard_jd9365tx.c   | 352 +++++++++++++++++
+ drivers/video/backlight/Kconfig               |  11 +
+ drivers/video/backlight/Makefile              |   1 +
+ drivers/video/backlight/viewe_bl_i2c.c        |  83 ++++
+ 14 files changed, 1029 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+ create mode 100644 Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
+ create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
+ create mode 100644 drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
+ create mode 100644 drivers/input/touchscreen/jadard_jd9365tx.c
+ create mode 100644 drivers/video/backlight/viewe_bl_i2c.c
 
-greg k-h
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.55.0.windows.5
+

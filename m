@@ -1,71 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411825;
-	b=CnXOuZC3T7m41AP95yDwZCxU+ETZN7lC/M57bXTIrcTApXq0U+O9HaB35+D+hkEl03az
-	 3ojYfwqK74J4n/nDA1lhFZ5SKznoOEqLJ0ZHBuzTZ6+m2+WL2UFdz/gytT4QYrxbFCTYd
-	 AcfZxGzPKPWz+wlHmhSJDU/sSGKIIupyrw+5ZznXK3iCUNjJZPCbaxIazak75v0wDFZMh
-	 VTzi6sAltTdfjZjoD1D6dwFIXlW9aOn1ExmiBCufZVHxXWVJWIccibP8Cj6XQO1+dG9ax
-	 ICOyS01FVx8VZKQJI9kf/dAd8Nmc0ILWvepa5fFakJM4pQidzp/Ts/mlIKJ6rTUFKhA==
+	t=1797413289;
+	b=CGAk5BC5O0Pe69DoqJauOIoq1SHxqi3lRLIDWIvsTJuM4c4YVI2lIwA1SW8ixCsVBjj2
+	 uspeSUcCUkACMRfRZnnZABefA6XFldlYir9AdKCVOwOLo/Eywtp2UVC70LlCet/sRMQ6n
+	 wyQTNHsPwf+wdq9wTAPsm7JI3nVvFUwRrdszVr9UOg8pjX+g/L/e6EletSZ6pl1Qv5eWG
+	 OFIKaipMeaCVluCaB08hUKmG1/soiULpwzodMsGxtbCgSg9ekC7NWfo8UZUHOttEBdXj7
+	 WklWMX7DJBTTLKApa3woCzxg7AT1677Z0POuAmkqA/0WOb861DHM4nsS2mQEG2HYtyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411825;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gEUXSKtWbznS0ojGeW+1/apOYAeF1sSQLvACJkwJGYk=;
-	b=wIfxVDvskdR3YVeszMmfY1pDKJADobl4Py4U/ScAgvpTpKvIlo+nxJFzdVeed9zn3FrE
-	 anD2ZMK8tmWBRplGQLdHXOStzPFJI+mmmfUrm8vukqtbTCwigPvmEy1e+zUD/cNS8ggx2
-	 W0975jzdtvQ4i6rrRNzMW58OB/SvgfRo9NtdX+PO2yhHcTlESZRWjEPvn5ZVltQIaUhsV
-	 W7Vk0BKtLouGXm7afnNMQhGx9WiSeJhbp8FQ/7CYo18RuXYDTaYdt2W1ZaPgopj9yXnQt
-	 2X1u+zWqhLxdi84s7Af7Cn16o/khgtwqVnZObffusOyEqGBJzAuR/2dItdPQAsPmkAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413289;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QH8ubDIUNUS8oXH1Ch8mLt8uzNB2bD1TMjqnGp5MKDE=;
+	b=F2XuUi8djTual4Pz8y7wRkY8dj8Qlee7HI3A+1UmYkDXfFQ3zhqCOs3e4cVvrC6dFJkX
+	 rEl9LtVugB8aN1HCNWWJHzvlFamyN9DDkdf57fIhhBqKCpVvmod0YSCF4uhjuAuojLqVK
+	 C5d0xW0BawxjkU7Rcm15n+TSottY1EagMcseYh4JhGv9ppLeZ8CJLchU1WpPlpir+7UtT
+	 Gh6yCIQHNZicp51jK2P3xgsb4MNCz2jCVmJrHLqlXpPaUmBSmUE7eborQFlrqimUQ7Awk
+	 Ou+GbEP5bqigyOk5wUXo5290Ds36y8kaFiySiiMp3MUW95/Z1at9kcjPFtMnJ4cp7rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeqoQWv5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wbcjl62osbdm3ggtqsgxwkxhai.protonmail2 header.b=W+Gaqen8;
+	arc=none smtp.remote-ip=185.70.43.166
+Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500BB606A31F;
-	Wed, 16 Dec 2026 09:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6619D606A31F;
+	Wed, 16 Dec 2026 09:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6619D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeqoQWv5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 085AE1F00936;
-	Wed, 16 Dec 2026 09:03:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411825;
-	bh=gEUXSKtWbznS0ojGeW+1/apOYAeF1sSQLvACJkwJGYk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WeqoQWv5H82DZc1/I7ZA7FUpVmRUyQQY0Mijh4mjG7ZEy7mutucXMyDSYqjHDcS6u
-	 Hmc47QpG6q+iJxwdfqqgOS7pSHpbptbfeW+y5fW3OePADa+Ue0T0TLzkEIYXxzJQnp
-	 y7w8mtfs+YOxSmjgXiRhKwoAKgeRJ92/sY1WCgoe3y7BEmMfJRMtZ6fC4gXLxltYMD
-	 XFilS6+1BbNPvO6he3papmOgtj3hPvi4rgBX+q+K8+mXPC8sMNWWR4xyxlFCqz70ES
-	 5eDqOnSgrNIebdspdukV7c/3UHZmHo7T0iWYjyAVivoTIujy/elrGFhZhbZmwe+u7w
-	 bcVPE7bbAR6Bg==
-Date: Wed, 16 Dec 2026 09:03:38 +0000
-From: Lee Jones <lee@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: David Heidelberg <david@ixit.cz>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
- PMI8998 haptics child node
-Message-ID: <20261216090338.GF87716@kernel.org>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
- <20261207-proud-valiant-mamba-12ef61@quoll>
- <20261215172315.GB87716@kernel.org>
- <fd82b37c-a58d-468c-91df-87a7992cb47d@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wbcjl62osbdm3ggtqsgxwkxhai.protonmail2 header.b=W+Gaqen8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=wbcjl62osbdm3ggtqsgxwkxhai.protonmail2; t=1797413285;
+	x=1797672485; bh=QH8ubDIUNUS8oXH1Ch8mLt8uzNB2bD1TMjqnGp5MKDE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=W+Gaqen8RRMblu1/row/cP3KPzo9VRiDmXyW/aup5eWC8OdKeaivH6RXcEZop2Z08
+	 fp4tlX1seXkAxrqmcY/iNMjy9h9GkhD09P7NlelYvnEK7DL8cWaPUqQrV+gG6RYjr3
+	 rZYvv2kZGhZkUQu5iM5C+Bbzw7s5HC81Jkd0UoJmE9D8/Czi/3P4PObk9zHco5PZIy
+	 gNpWio/iQxuIIy6E32Mblq2KzrE7olXgfaNZqQMTMPwzx5buhdCE2JBARU3gOSv5ar
+	 4on7mPESlbaqa+asz3zwlo7KpljVu9zVw81UBbzbfMSO6KCJm1iQc5UJ3DzP07xbPx
+	 q+cjtz59Txc/A==
+Date: Wed, 16 Dec 2026 09:27:57 +0000
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+From: Vaibhav Agarwal <nekosite@proton.me>
+Cc: Jiri Kosina <jikos@kernel.org>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, contectforbusiness@proton.me
+Subject: [PATCH v2] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in probe
+Message-ID: <20261216092746.1616-1-nekosite@proton.me>
+In-Reply-To: <20261215075325.1404-1-nekosite@proton.me>
+References: <20261215075325.1404-1-nekosite@proton.me>
+Feedback-ID: 226871521:user:proton
+X-Pm-Message-ID: d02e6ef21beda67e0180c26c8cd6c57d5f41d4d0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -75,32 +64,72 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fd82b37c-a58d-468c-91df-87a7992cb47d@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 16 Dec 2026, Krzysztof Kozlowski wrote:
+From: Vaibhav Agarwal <contectforbusiness@proton.me>
 
-> On 15/12/2026 18:23, Lee Jones wrote:
-> > On Mon, 07 Dec 2026, Krzysztof Kozlowski wrote:
-> > 
-> >> On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
-> >>> The haptics child node currently validates only against the
-> >>> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
-> >>> which describes the older haptics module in PMI8998 with a different
-> >>> register layout.
-> >>>
-> >>> Signed-off-by: David Heidelberg <david@ixit.cz>
-> >>
-> >> Probably the Same comment as before - this depends on the previous patch
-> >> so your cover letter, or better this changelog, must clearly state that.
-> > 
-> > So am I taking this yet, or holding out for something?
-> > 
-> 
-> I think you should not take it, but this should wait.
+ish_probe() maps BAR 0 with pcim_iomap_regions() into
+hw->mem_addr and later accesses it with raw readl()/
+writel() via ish_reg_read()/ish_reg_write(); the first
+access during probe init is readl() of IPC_REG_HOST_COMM.
+If BAR 0 is an I/O port BAR, pci_iomap() returns a port
+cookie rather than an MMIO mapping, and readl()
+dereferences that tiny cookie instead of issuing port I/O,
+faulting in probe.
 
-Thanks.
+Normal PCI ID matching never binds this driver to such a
+device, but driver_override can force it: the dummy
+override id gives ent->driver_data =3D=3D 0, which merely
+selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
+BAR type is never validated, so probe still proceeds.
 
--- 
-Lee Jones
+Reject the device with -ENODEV unless BAR 0 is
+IORESOURCE_MEM, checked after pcim_enable_device() and
+before pci_set_master() and before the BAR is mapped,
+well before pci_alloc_irq_vectors() and any raw register
+access. This mirrors the existing validation in
+xillybus_pcie and the analogous ioat fix (ioat/xillybus
+pattern), which place the same check between enabling the
+device and mapping its BAR.
+
+No Fixes tag: this driver never validated the BAR type, and
+no introducing commit is claimed. No syzbot report exists for
+this driver; this is a proactive fix for the same pattern.
+
+Testing: reproduced in QEMU (GitHub Actions run
+https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
+force-binding intel_ish_ipc via driver_override to the
+ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
+page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
+the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
+0x38); with this patch the probe rejects the device with
+-ENODEV and no fault. checkpatch --strict: 0 errors;
+git apply --check clean. Harness:
+https://github.com/thisisforlearn/kproof
+
+Fixes: ae02e5d40d5f ("HID: intel-ish-hid: ipc layer")
+Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+---
+ drivers/hid/intel-ish-hid/ipc/pci-ish.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/hid/intel-ish-hid/ipc/pci-ish.c b/drivers/hid/intel-is=
+h-hid/ipc/pci-ish.c
+index e7196e4..031bc5d 100644
+--- a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
++++ b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
+@@ -196,6 +196,11 @@ static int ish_probe(struct pci_dev *pdev, const struc=
+t pci_device_id *ent)
+ =09=09return ret;
+ =09}
+=20
++=09if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
++=09=09dev_err(dev, "ISH: BAR 0 is not IORESOURCE_MEM\n");
++=09=09return -ENODEV;
++=09}
++
+ =09/* set PCI host mastering */
+ =09pci_set_master(pdev);
+=20
+

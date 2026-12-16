@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440154;
-	b=EgLzysumNH88K4rJbk5rYWlNC/6mFUPSyOQFqIIm+qCYz899Us6MZ85J7EBP/bJ4uJa3
-	 6/tKr2G/PxqTujTSf30LVy4ZZYvgrt973LRCBYmfE2+9JoXd2BRq2g9bQNdkAbzKKnYo+
-	 NWRydbBZvuGZBRkXnUPbMy9FCU/Z6q3H9fc+H0i9tgYJyfkW5Mk8t6TX2nn3zF/9X8TS4
-	 bh2c2pvMP6jVBKtiYipVmx2uJWe+M8AbhisbTBsVzfyA0rxgFPvDrlaMqUGJcUpO7BJ+m
-	 YzzV5dD/LJDLzGnxBd8TP8eX8oV9uQFCYth9I1zHaN7wypOfUT0hRfvZCbjJQPdWy/g==
+	t=1797440158;
+	b=yVSKq3MclPlB5D9UC1SztWSb2dpcXdPNo8wgiuRRAAnF4JBlG0N6mn6bzkbiXDvZ2CVZ
+	 wJoEYTZ/ePkEbSYuX2P48CODRgk0++kWx/6aJc84SvTZ4E+iijFvoRlkR2S61qyAwYz0i
+	 fUWbBeKOtxOA+nkyv1o36o7tNDQKCGTFdK5y9WWXyeEyxJPx+nAC6gBxSGbgZ+InqpAZn
+	 UrH3Nm4yiEjTIN6R5QZv8FsOKWH+rbsJRvgSCdQMklL5Rq+U4fye8oOhevpeGk12xlZqn
+	 S5dLs/Uod9Mpd/wUYhdB8fS+q2/i2O7r+fWJqNw4gs/d4uI7wVOEaJaZpGaqr8pLL4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440158;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=nB5li0bL+EJpaY45hJlCLVnL0iVGwmPT96n3vb0fRdU=;
-	b=BlxZrt2CsJXA049PMeh827aQzogELfYCyGLWcXg0eLfPQ2ZGhfGA6rlTdoXy+GmXOCI1
-	 a1oTrEtKpa+yOyVGPhozd0oyPHzXM4jSyFvCXQ1aftXSPExHIHhej/NGZSKcBo8pL+EnT
-	 KjPdh+mfwU2dHmI34IUYqcz+w3OAHwZw8cixmRnjmDWWkD5OZQDfFXWSGzjzcwt8w3LY9
-	 Ye4b6erkVvM3xLYikwdPdZg4V4LYqy9ZDSMf0kaaMxhP7y3uGwbpKGepHnV/oUnjeAM1Q
-	 VbCdcQXnskMbL7WP0RhIlyXj5UlmaGA4quCS3ezWQw8jmJWyYir7gplq2OTe0w2vuvA==
+	bh=T82KAllVp+QZ5b8Kn/AuutiQFrhRqyP5dQk+lQ/Y+8E=;
+	b=kZP8jQSEvKlaaV7fAFtQ5BwMbW6jRK13RISRuQJadRVNeCviSNMKIIlJNwAbcbTHK2fv
+	 MXtNLowb5vQA4tl+++dln3wNiLcTW9gu74N3fM1T439nRaEXI9mC1lkEFBOVlCGkOqUvZ
+	 /PGJZzzNSNcMjMzc9MBDoZGQM7Z+Tf01IbV3gDZy62yNAfV/So6SMvwfCf3SrW6fxpBiY
+	 fr76uNgQOOIp31idOPDhVG0ETl4s52pZSU+R4y1jM6BzzU6b539CopYGvVSoRVRnTrypk
+	 8B7/7axWYSU0nQ8mdTOkw9P259NJ0gtJrr04jQX/9FYWSJRUArZLA163y7ZwieifZ+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVs1MHZ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IC5MiKgi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A523606A331;
-	Wed, 16 Dec 2026 16:55:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D270C606A322;
+	Wed, 16 Dec 2026 16:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVs1MHZ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C79B1F0156A;
-	Wed, 16 Dec 2026 16:55:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IC5MiKgi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE491F00936;
+	Wed, 16 Dec 2026 16:55:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440154;
-	bh=nB5li0bL+EJpaY45hJlCLVnL0iVGwmPT96n3vb0fRdU=;
+	s=k20260515; t=1797440158;
+	bh=T82KAllVp+QZ5b8Kn/AuutiQFrhRqyP5dQk+lQ/Y+8E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NVs1MHZ1S9bfesNHw1tZte1QH6YEa/Dxsggm6ppYz1TSRvku2jUTZ6Yx7NDLa2eEr
-	 uE+D18PqK46zlOj0yHUIkIMSGZxNEx/wv4uuqnZQWyMKyA5j3QGpPHewSNVgMQmyCG
-	 lg9kk8Yi6xbUBgE6j2DLLhUbhK+9Co0Ei29jgeyZ1RZEnHWIIDtPavNhFqtLoFN9pK
-	 1fFyL0vnv0janar2at9wXa2fmJ8MMy+q6IMYXPPCklfzTxy45DODuueugxBV1bubVd
-	 nHe2NcxoTp/OO7qIXRAka5fS3I9SD1I/fUbx2A/+lkAsevEd5gdsib/oUTih6dheL/
-	 smObrfStUxc3g==
+	b=IC5MiKginFWmQ9sU5ccsl7Tbe6a3eG4c203AQ4PjD8UvIlhdYD8KMhfc7rkSJvZ5k
+	 sGxtBTJoOoKD16W1zphouVKvJuRqXNhPkFQWk9nAdbAEx9utCltrV37nsaSDJn+ZnZ
+	 t6whJphvMvRjrehJHWJtLvHAbJto9m4ehP6XD3eyyK9QVYD4Pu1fzx74dM+zzD/pw2
+	 Uk7Kw47mZY0WE/eqmFgUjxbcuvyM2UbK50ssVilNCcK/gSKVZuOMexMtDnqEJE7rLU
+	 YGrBJd5KcWQYabDGwtAtGqzPF8ZEPHQtzULlyTg/OKQAWBBd3PPI0HXawFgNchT9ha
+	 xfkQLIeiIOhCQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH v2 01/19] wifi: mac80211_hwsim: lock device for manual driver binding
-Date: Wed, 16 Dec 2026 18:55:21 +0200
-Message-ID: <20261216-usb-fixes-v2-1-a9e33604eecc@nvidia.com>
+Subject: [PATCH v2 03/19] USB: Lock interfaces during manual driver binding
+Date: Wed, 16 Dec 2026 18:55:23 +0200
+Message-ID: <20261216-usb-fixes-v2-3-a9e33604eecc@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
@@ -97,30 +97,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-The documented API contract for device_bind_driver() requires the device
-lock. mac80211_hwsim uses it for a newly created class device with no bus,
-so no automatic driver-core path can bind the device concurrently and the
-missing lock was safe.
+Driver core requires the claimed interface's device lock during binding.
+The parent USB device lock alone does not satisfy this requirement.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/net/wireless/virtual/mac80211_hwsim_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/bluetooth/btusb_main.c |  2 --
+ drivers/usb/core/driver.c      | 15 ++++++++++-----
+ 2 files changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index 49ec2948c68a..0ff5e97fcb91 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -5769,7 +5769,9 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
- 		goto failed_drvdata;
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 935db139176b..fe538dffbfa5 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -3026,10 +3026,8 @@ static int btusb_mtk_claim_iso_intf(struct btusb_data *data)
+ 	if (err)
+ 		goto put_interface;
+ 
+-	device_lock(&btmtk_data->isopkt_intf->dev);
+ 	err = usb_driver_claim_interface(&btusb_driver,
+ 					 btmtk_data->isopkt_intf, data);
+-	device_unlock(&btmtk_data->isopkt_intf->dev);
+ 	if (err) {
+ 		/* MT7663 and MT7668 leave interface 2 to Wi-Fi. */
+ 		bt_dev_err(data->hdev, "Failed to claim iso interface: %d", err);
+diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
+index d3a61ebc6afb..e1de348cc0ca 100644
+--- a/drivers/usb/core/driver.c
++++ b/drivers/usb/core/driver.c
+@@ -540,9 +540,8 @@ static void usb_shutdown_interface(struct device *dev)
+  * No device driver should directly modify internal usb_interface or
+  * usb_device structure members.
+  *
+- * Callers must own the device lock, so driver probe() entries don't need
+- * extra locking, but other call contexts may need to explicitly claim that
+- * lock.
++ * Callers must hold the parent USB device lock, but not the claimed
++ * interface's device lock.
+  *
+  * Return: 0 on success.
+  */
+@@ -559,9 +558,13 @@ int usb_driver_claim_interface(struct usb_driver *driver,
+ 	if (dev->driver)
+ 		return -EBUSY;
+ 
++	device_lock(dev);
++
+ 	/* reject claim if interface is not authorized */
+-	if (!iface->authorized)
+-		return -ENODEV;
++	if (!iface->authorized) {
++		retval = -ENODEV;
++		goto unlock;
++	}
+ 
+ 	dev->driver = &driver->driver;
+ 	usb_set_intfdata(iface, data);
+@@ -602,6 +605,8 @@ int usb_driver_claim_interface(struct usb_driver *driver,
+ 		pm_runtime_set_suspended(dev);
  	}
- 	data->dev->driver = &mac80211_hwsim_driver.driver;
-+	device_lock(data->dev);
- 	err = device_bind_driver(data->dev);
-+	device_unlock(data->dev);
- 	if (err != 0) {
- 		pr_debug("mac80211_hwsim: device_bind_driver failed (%d)\n",
- 		       err);
+ 
++unlock:
++	device_unlock(dev);
+ 	return retval;
+ }
+ EXPORT_SYMBOL_GPL(usb_driver_claim_interface);
 
 -- 
 2.56.1

@@ -1,73 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418250;
-	b=w9/B5I4avPwIMet3SiqsOMM1DvtvN+E9NVP4h6s4McYBu0ORoiNEVWE1vnO4F9kZ1mVM
-	 Df12SbytVOLwIxgSgjaI4RlHGqFOYmTuhVn6uwf0GI0BhWTj6gZiak8NslyUOsRff3Rzq
-	 NyDgy4GN9Tsd8WgV9U2g1yxkt7uHIT8L6u9RbxS54xd8fi9EKAWTDJSdWERVnS81csQJn
-	 /w+Vw8COkZY9GMGu9dkrMnM/ESHsbTogY9ZLf+NiC27oLOaLjWAX6wyYAIwsf5JsftGc6
-	 Gjqcwa5sBk0tIreb8vXJIEasHo4PimXnt+nV6vW2aqXVpIah7AjdlqfAbHXcdoERGpA==
+	t=1797420395;
+	b=flC6ga8ffVmYsYjKndARfPO6VtDHNUdg9G3RnOdASnP/sMihJVlE/ixCzIIUnApBVRcL
+	 YNzLR8UWqHq3x0B78DKpsZKPND6LYsqUfaaG8v0Bpfp+w7gRCxtdAG+48+TVgba1eSH+0
+	 6INCiXfsV7ROFS0GvMEWw9wX2eiFTMW98rtPW00de4nM+js1RK+6g4uDBZ7KTCs2BmXVc
+	 AKpX2EbhkajqW41S/GJb4rwC4fhQBWuC03jMFwsJ86azgvd/5sZyFbJjYs5v1Ud0uA4/N
+	 ma5pIveFBkQ5dFUWvvu9W+9otPiOdWmtGLXS3lOJfn0Qy6LvkuGJE4ROCGu7ZcwWU7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418250;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YZnJfs0Mt4/kTrtTCDpZHB5LkXkR6wTnS3Lrr9hde/o=;
-	b=RSoIrA5lBS2cY38+OQ+4Bg4NeHRppr2pPn/tGA21lECRg9Sv6gES13zpIAIrCwqT4wwM
-	 EAaF64vWZ2tgycJ3K94H9hFvGx2r+7nEDO7EKunOyBAwL6HwnR+r1gLuncQS+1wS6En6p
-	 mkMoUoqJYWHGkLskANmTVaUbnNx9hm5xoJBdOR3jp7e7XVmQvMjwfaQQ1bGE5P01v2uOg
-	 ZTEQJE6gltQGszZwuBxcb+6/dfiFc8AtPC5FR7boKmcihXU2GxVdmYGDPhto/wH7kMfLb
-	 xAofSMC9blii66FAiiPFKm1NuUxGU+18Bf95jbGGbmas7kgUoUVlZA02tE5Jp45WdEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420395;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=GmCGzBLc9jZp6bnE6wwBUZLzf1nAJAb9m7f+G5e0r3s=;
+	b=me7tXH1kugcQSNl7evtI3g6MTBbS1OYpUnyV9/hIty2CQdEn1gRP77CMouw76Yie4zxJ
+	 ew4eEQ6GgkksP6CrAQpSREWlmLxvwYU7GTKnCK0y4RdHhtusc3tUHd8AgmXk2RoMtPc76
+	 Szo2xcly5dUz8xdYu903IJXo9q+MUsDAAKbYRUx5rALzjEj0MuogUz6YX7coW4zrP7fOJ
+	 BPGInlUf2QeD6GjTLoPImSQHzhzs2p76b+i8vvMTjq2qugmRDigDKu2F5iY88vRKWayAR
+	 1uhLV5Or9Xs+l7ByR2q3724TFlrXGXlaazHiZAHURaH8QV6hem/OokGB3Qq19Q9WM7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=o8F+OkJs;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OojmmTcb;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7ebm9M5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C36606A32E
-	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 10:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8C36606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56DCA606A326;
+	Wed, 16 Dec 2026 11:26:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=o8F+OkJs;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OojmmTcb
-Date: Wed, 16 Dec 2026 11:50:46 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797418248;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YZnJfs0Mt4/kTrtTCDpZHB5LkXkR6wTnS3Lrr9hde/o=;
-	b=o8F+OkJs/9Yw1MwKvZUSLV4STisUD4zNt2eOgqe2awP8qBrI5qo0b4/fJhfa/oPfhGI6Vm
-	TBsbNS3oERVbjt4F1lEl5aik5dQruzV96oL/ipOXzuNI4aXrIO3EGYX1PdX9PRWnH4Fa6+
-	Q7t3eBkrZ8sSSrCjrlnW2W2dWnQZ/d5pH2lVg0oJ2BEn4GALRkNLcEO4Tti8zpsvBDk58R
-	4iMHtWweoM4h88uQwiRs8DmBlF8PgqBv0p2DgAo1DdhjWsX1YN3jrKsTEZS0HcDD2fAma9
-	+nI6/J11i8npAFz0uGwyMXKr6OyxRXOxV5WahimmEbm8WhZ8/NaGvaIcjFyYJw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797418248;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YZnJfs0Mt4/kTrtTCDpZHB5LkXkR6wTnS3Lrr9hde/o=;
-	b=OojmmTcbTuZP1FuMu9fMT7oXEmnN12Rsj6zthOQvXSyQv773WeyBGJdRI98RV5tstSZrbL
-	rqNVlmrbhMGCRtCw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Danilo Krummrich <danilokrummrich@dk-develop.de>,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	linux-input@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH] Input: ps2-gpio - Defer serio interrupt delivery
-Message-ID: <20261216105046.QKt48ym3@linutronix.de>
-References: <20261212110917.99844-1-shanshanzhang711@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7ebm9M5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828871F01568;
+	Wed, 16 Dec 2026 11:26:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797420395;
+	bh=GmCGzBLc9jZp6bnE6wwBUZLzf1nAJAb9m7f+G5e0r3s=;
+	h=Date:From:To:cc:Subject;
+	b=e7ebm9M5gxXHm0FBv5O5Lvx3vSQJt+PG5wSX8gxZqgWI+3b7zNiZ+4Fzp0NzFfPXQ
+	 ve3jdd8uvYo0+F0AaQD6/62+6NjdloDWmBmZ+hzzn4ZuNfQk8atFzgY7WSbZZHu2hN
+	 Wbb9GcbRkyh6X3LgRninsjHTMQsiXFLGah3uskD10z/0/9YoGf8+JFFjeauXhi0Yp1
+	 +knpbaurUVX7pPhChhDgJbgmqtaLKk43vUAKAGNbncbsKGdSOuHNAX/kilrq5XIr1B
+	 LyeIl8UmX7RTrdc521FE4oLgQj+v/gTVwxLtqmtOl4M7zC/yDeoFxjKY/LOlXaYO8W
+	 Z0s9pExJNJICw==
+Date: Wed, 16 Dec 2026 12:26:32 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: linux-input@vger.kernel.org
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org, 
+    Peter Hutterer <peter.hutterer@who-t.net>
+Subject: [PATCH v3] HID: hidraw: wake sleeping readers on HIDIOCREVOKE
+Message-ID: <s623qqs2-75o7-88o9-5450-840opn82q559@xreary.bet>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -77,40 +55,135 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212110917.99844-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
 
-On 2026-12-12 19:09:17 [+0800], ShanShanZhang wrote:
-> The PS/2 GPIO bit-banging driver requests its IRQ with IRQF_NO_THREAD to
-> keep sampling the clock and data lines in hardirq context.  After a
-> complete RX byte, ps2_gpio_irq_rx() immediately calls serio_interrupt().
-> That helper takes serio->lock, which is a sleeping spinlock_t on
-> PREEMPT_RT, and invokes the bound serio driver callback while holding
-> it.  Such a callback can continue into the input core; for example, an
-> AT keyboard reaches ps2_interrupt() -> atkbd_receive_byte() ->
-> input_event(), and input_event() takes input_dev->event_lock, which is
-> also a sleeping spinlock_t on PREEMPT_RT.  Therefore converting
-> serio->lock to a raw spinlock is not a safe driver-local fix.
-> 
-> Store completed RX byte/flag pairs in a small FIFO protected by a short
-> raw_spinlock_t critical section, and schedule the serio delivery into a
-> workqueue.  The workqueue drains events in order and calls
-> serio_interrupt() from task context.  GPIO sampling and protocol timing
-> remain in the hardirq handler, while only downstream serio delivery is
-> deferred.  ps2_gpio_close() waits for queued delivery after disabling
-> the IRQ so a port cannot unregister while the worker is running.
-> 
-> Fixes: 9ee0a0558819 ("Input: PS/2 gpio bit banging driver for serio bus")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+From: Jiri Kosina <jkosina@suse.com>
 
-How about dropping that IRQF_NO_THREAD instead?
-It does not look time sensitive to me. If there is a delay in
-PS2_ACK_BIT between write and the timestamp then we already have a delay
-and don't redo things due to PS2_CLK_MIN_INTERVAL_US.
-Also not sure why t_irq_now is not a local variable.
+hidraw_revoke() only sets list->revoked. A reader already asleep in 
+hidraw_read_report() is not woken, and its wait loop never looks at the 
+revoked flag, so it re-enters schedule() after any wakeup. 
+hidraw_report_event() skips revoked lists, so such a reader never gets 
+data either and stays blocked until a signal arrives or the device goes 
+away. poll() waiters likewise are not woken to observe EPOLLERR | 
+EPOLLHUP.
 
-That disable_irq_nosync() from outside of the IRQ handler does not look
-right.
+The revoked flag is also only checked before read_mutex is taken, so a 
+concurrent HIDIOCREVOKE can be missed: an empty non-blocking read returns 
+-EAGAIN instead of -ENODEV, and readers queued on read_mutex can still 
+copy buffered reports after HIDIOCREVOKE has returned.
 
-Sebastian
+Check the flag under read_mutex before dequeuing every report, including 
+after the reader has slept and a report has arrived in the meantime, and 
+in the wait loop (which runs after add_wait_queue() and 
+set_current_state(), so a wakeup cannot be lost). Make hidraw_revoke() 
+wake every waiter on the device wait queue after setting the flag.
+
+hidraw_revoke() deliberately does not take read_mutex: a reader holds it 
+across copy_to_iter(), which userspace can stall indefinitely (e.g. via 
+userfaultfd), and HIDIOCREVOKE runs under minors_rwsem, so waiting for the 
+mutex would let an unprivileged reader block open/release/connect/ 
+disconnect of all hidraw devices. Only a report a reader had already 
+dequeued before the revoke can thus still be returned.
+
+The flag is also read locklessly by hidraw_poll() and 
+hidraw_report_event(), so use READ_ONCE()/WRITE_ONCE().
+
+Use wake_up_interruptible_all(), as the waitqueue is shared by all open 
+files for the given device, and plain wakeup would stop after processing 
+the first EPOLLEXCLUSIVE waiter.
+
+Fixes: b31c9d9dc343 ("HID: hidraw: add HIDIOCREVOKE ioctl")
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
+---
+
+v2 -> v3:
+
+- fix for situation when hidraw_read_report() could still copy a report 
+  after HIDIOCREVOKE returned 0 (spotted by Sashiko)
+- fix for a situation when a reader holds read_mutex across 
+  copy_to_iter(), and userspace can stall that indefinitely with 
+  userfaultfd or FUSE (spotted by Sashiko)
+
+v1 -> v2:
+
+- use wake_up_interruptible_all() (spotted by Sashiko)
+- fix a case in hidraw_read_report() that could lead to lost wakeup 
+  (spotted by Sashiko)
+
+
+ drivers/hid/hidraw.c | 28 +++++++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
+index 8615a6a387df..bb3e97e90196 100644
+--- a/drivers/hid/hidraw.c
++++ b/drivers/hid/hidraw.c
+@@ -41,7 +41,7 @@ static DECLARE_RWSEM(minors_rwsem);
+ 
+ static inline bool hidraw_is_revoked(struct hidraw_list *list)
+ {
+-	return list->revoked;
++	return READ_ONCE(list->revoked);
+ }
+ 
+ static ssize_t hidraw_read_report(struct kiocb *iocb, struct iov_iter *to)
+@@ -62,6 +62,11 @@ static ssize_t hidraw_read_report(struct kiocb *iocb, struct iov_iter *to)
+ 	mutex_lock(&list->read_mutex);
+ 
+ 	while (ret == 0) {
++		/* checked on every pass, including after sleeping below */
++		if (hidraw_is_revoked(list)) {
++			ret = -ENODEV;
++			goto out;
++		}
+ 		/* nothing to wait for, so no signal check either */
+ 		if (list->head == list->tail && nonblock) {
+ 			ret = list->hidraw->exist ? -EAGAIN : -EIO;
+@@ -76,6 +81,10 @@ static ssize_t hidraw_read_report(struct kiocb *iocb, struct iov_iter *to)
+ 					ret = -ERESTARTSYS;
+ 					break;
+ 				}
++				if (hidraw_is_revoked(list)) {
++					ret = -ENODEV;
++					break;
++				}
+ 				if (!list->hidraw->exist) {
+ 					ret = -EIO;
+ 					break;
+@@ -89,10 +98,10 @@ static ssize_t hidraw_read_report(struct kiocb *iocb, struct iov_iter *to)
+ 
+ 			set_current_state(TASK_RUNNING);
+ 			remove_wait_queue(&list->hidraw->wait, &wait);
+-		}
+ 
+-		if (ret)
+-			goto out;
++			/* re-check revoked before copying a report that just arrived */
++			continue;
++		}
+ 
+ 		len = list->buffer[list->tail].len > count ?
+ 			count : list->buffer[list->tail].len;
+@@ -435,7 +444,16 @@ static int hidraw_release(struct inode * inode, struct file * file)
+ 
+ static int hidraw_revoke(struct hidraw_list *list)
+ {
+-	list->revoked = true;
++	/*
++	 * Don't take read_mutex here: a reader holds it across copy_to_iter(),
++	 * which userspace can stall indefinitely, and we run under minors_rwsem.
++	 * Readers check the flag under read_mutex before dequeuing each report,
++	 * so only a report already being copied out can still be returned.
++	 */
++	WRITE_ONCE(list->revoked, true);
++
++	/* kick readers and pollers sleeping on this device */
++	wake_up_interruptible_all(&list->hidraw->wait);
+ 
+ 	return 0;
+ }
+
+-- 
+Jiri Kosina
+SUSE Labs
+

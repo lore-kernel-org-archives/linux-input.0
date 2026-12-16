@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797408383;
-	b=Y5kdYz38/HAfR8Tsea673bv8mz+muCSWE60Z1RbZrVT508m+2LMNrWizJxg1G66Q0MBN
-	 G8JnnFtdhw559rxInv7rm4+DfEiJ0aDju0Iog5CZRKK6tS95zVpGuk5/cIPjxU34uTGQO
-	 BPR/XRFXV7nYdtdOkTt0ywT8ldY5dfbpkUPVbqn82j3sJchrmjcnm/pmwelk4CrhpE0uA
-	 d+AvZsKWwJ4Hb1InQkuqEUxFy9trYSvCSTbeg9HntMRX+bVNbdJ0z97ptpMFu523kbDYh
-	 JkKdlOZ4mJvqgWUtNGtYV8Uk4++aWfvrSLHh4yK/0SYqd0QySbOPqqNI1Uk0W8k3lGA==
+	b=Fw1EENfHmE8SrXwyyF1WX5LzxAZZnLum60tKZdE7QU7ZGzrPs+/mpF3d39mwX9Ao1yjw
+	 qGRflF0quNgDhc4OM+VRoYvT9WzH9qIzIQWn4ZBl/2k3Ju+nlFZSCXgeIzrOIFc7GEHbt
+	 ghaYggVOrvBie7Z0ZbnLoyBRwx6GzkSPfzmOiJi8YskZJesi+X5ukLF2w3xZS8RKv8shh
+	 eyJbTGFQhToK1iBdvD/MFvJxx5jpN6alLIjr7sdInXLiz0D3kyVxporNmON3H0YI91Qr2
+	 K8XLgSuLFG5KV7Y+tUSUrGDI0goK9VFGqp5ez0WfuRol+65wywt/mqy8lA6rPJzHpgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797408383;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uE4yBLTk35tjKU9Zn9pyWt7JEVNqCp+IB46coXkpUFM=;
-	b=1qTqdpN1UOZ1sU0sTN+QrNxJgzNYinIkecAw05SLeBvz5LK2vLtulzG2q6pYYMAHKh8D
-	 2V7fEa04HJH73hybEaUKImLz7xur0myHsaCf5wVcGl7FfiPbLTMH7KrEF4rt172R770Ir
-	 f/2mA8SGfOHxTUq7fv540Om0wKPjhHMBnIJX4ABo8QxdktFFIyctp9YjctwNniH4BmfUC
-	 bols7Mr++87MTZiLMQ6ER1inrwSiqkZ8+6yCDY/9aDZejjlb1Jc+FIEoL6dq5G7779avo
-	 RxzUBS7C1UW4Z3tk42W1k0UU79xoQUZC5Lw+RB+H88fqJHv9QMGN9YyhvDrDKJrBRMA==
+	bh=PkMKBYL4Dwzw9K0umDiQw0IZLkAxJeeRc1GH96Jt7QY=;
+	b=e2s/B+pG4n91VpYn3zdJ0ifwpCLWObOWE8PBMicgpNKl9W4UC6yrQR0n/wd/1gwCc4mS
+	 7olmToCB/3SF3fkaz6nZfjXf58tziSc6s9xRiUh7ZFD0K1GMAyCli65995BZHRwbhuaHh
+	 FME6qxE4JqYpzoJMOikeZYkDp2qoMmCDeIAGLhLbqdorucU8qF3frzUaBYbr6/xD2qPug
+	 J9Gotnsprkn7JOCBtbpaH370flnPAirC4c9kWHVW14jtX0bJJWi0lAea0QWk+ETchOy7X
+	 CsUGPxlzcB8sjZJuk3UGzrkwZTQRwA+tT8iRWUO1XC3FVEpdBlvtQ6Ez+Jt4eSG5TRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Fjpep1el;
-	arc=none smtp.remote-ip=203.205.221.190
-Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ewSTmQ1C;
+	arc=none smtp.remote-ip=203.205.221.164
+Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com [203.205.221.164])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BD1606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F98606A338;
 	Wed, 16 Dec 2026 08:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64BD1606A333
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F98606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Fjpep1el
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ewSTmQ1C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797408379; bh=uE4yBLTk35tjKU9Zn9pyWt7JEVNqCp+IB46coXkpUFM=;
+	t=1797408374; bh=PkMKBYL4Dwzw9K0umDiQw0IZLkAxJeeRc1GH96Jt7QY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fjpep1el9qXsj/yu1A8jp7YEB5WtAnjpL4drF45lSdZ1xOacwJeg2rsa2a/C7+Tac
-	 JDq1irS/zlGhTbwh9t+BG7lC3MbZq94K/HLMwD8DWES2KA6/NNE0HyjtUpe8TjF787
-	 kZnoz9IBv2Hryd9oX1aR5K+7x4o/swklpRmYDqas=
+	b=ewSTmQ1CyP/cJNJ4jIqV5Mh2aTfxCz+yj4Us9TQRh+APlatqXOjM8T7JZ+NuTeX9O
+	 sTwFI9kMXedGEEP8X0XuUKo88/78aLzavIFr6AHjUbTOzE7PjtWQFEPKfkqe4kq8z9
+	 Lz4DGnATcvZ/r6VTraZ7X1SVz4ssyXU9ueJhQfjQ=
 Received: from HF ([183.15.201.1])
 	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
 	id 184A8ADC; Wed, 16 Dec 2026 16:06:04 +0800
-X-QQ-mid: xmsmtpt1797408375t4jvxd36p
-Message-ID: <tencent_A2E9571CB57A1CEE83CD4AFF7B9590F3C905@qq.com>
-X-QQ-XMAILINFO: Nr4sKL92GIu+GkpkL5PQgzhg0xiTA1p7sUs6yNHuc9vDHrYkQwvy+AmmnPYxE9
-	 kTEmS1uNtacIzmZhqjQqS6Llt4fG4BDbkjCz4GDyZGzXlC+dGSn/Ih69Ke4XRBG5GhKjEGw/itda
-	 gZ+nExEr39Dke0p5zxMBWi+vSP8oyhFvRJ+BArSIecSVlsP02/4BKwavEeAw96jHfGNsc695tNr1
-	 Je7l8zzV9GFgJjJ3iK8NO6cLbHPJCQ/ap6al39UCK3S9xLIRZUFSqOBDYFIsoKqLbrQ3nIVbEsYh
-	 yIdnwOy3TuOHX8/TgX7Q4suVOuZgceOkv9OkhaRxSSQubUwSX4Hcq5Wlu68TzqXjnITLTOvCmR29
-	 OA8fTbDjA96cbUfDuw1pOyTVfYgxfWpI3yKrMFoT1YWShS/VwWf2sJSKKSdjex0qiK7tjo8f3ZsX
-	 qq/eJSa0HJmSAH5mD/xDeFLIvwsIIf+T9zYrXiGRlWG3SDV808QYmckbm9036je1JAkr5R9pIxnJ
-	 TOYq4/VWg4GPZvwNXzqeqL5OdDwKwElPeeDCzD4yVXeS4RAXogCfbJasMgM6jtJmSqGtbFamhRzN
-	 5GLUNXQgnhTXg3ki6aHTTzaOGyda6faYVAlHnrS9slPF1+j8SkyFEgO3B5HdYjHEOh5jK0x4jTp2
-	 s+FKJSv/OPJTLhMSa9q7wJc8eLqMeWyIv42G0dNaDRc2DJCKUz/t6ufFPacwNXC1AmVYZMehPynW
-	 jc6/HXUZN7WsQc7nVHkIg+H5mLBJpC54goX32MjJe9ZyqCeyUFWA/ObueBbxdZbyXh3Ss1KjpYRM
-	 wrbAKbfxIkWNQfZJ59gVTIzwaCvACzuJ8nuoM0qBhm/AJY8MzUtKAluPXMJVts7lYMqWD+1kZN4+
-	 CcAir0uIJj6vubGg/1wGJngu9o1bNioINARHyFPZYLOO3I+YjILJZ5IToMh5PNb9HsIKSvAM6qt9
-	 abFIWHEE9hspbzBne1OiRdpcd1b6+MLDu9/haOpb+tzB5tLnemKHlUe5onUn95hkrKdWdZbbijOP
-	 ROftK2SCs+0RCVQHv90cRYcYKnpnVubaq+WR8ke3McjbV9+frV/Dxw1ooz9j8aO/yxvqKtiOvqZu
-	 VIFGK7o5+Gq44/+liTLTPG4CVJNNq9uXInJjao
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-mid: xmsmtpt1797408370tcklpcvjs
+Message-ID: <tencent_8E2CC2AF27DF5F1AD4EB719B0F6CABE4EF07@qq.com>
+X-QQ-XMAILINFO: MXzpxT/vcbSg46dyBnqi3wbvNombmyQxgNnTGVc5DspjwHH1A+ehiJCroqI2Yd
+	 QOZmqdXcB7qSlrsyWtARzKoKOZxSSTWRh5K1y5SrL16n3FbEVogggShrabVOXUC+82tm627MU8hs
+	 6v3xTzVBEk1kpCQLlESkIQrpwslEYWd/hsqyNxXw5hCTUHNkHTF2uEHzWq0t77AxBzS4/RpXciHR
+	 YBtgA6/XmcU505XuRX6jZBQoSLtTVSyUxb1neR+DYtEt9WnKd/wYHr1iDX7Zu21iWuRGykmfOsVJ
+	 aeNVB9A1KPgXkHOd1J5AmA9PLYrcmF/pwfdbjTQnAPxII391dHXiXtxhJWuO55mO45llQ02F+jC7
+	 cu/BiGkDH3A2iZ7Npa6Oi09+ORA0ttPlqvoxhuq1Lx5qQyda5389gp1fkxtKsx+rpo45ZWX+9SpW
+	 3FlebVAmSXF2Wco0vhbR5KfacO3u7gSD2njwQbqkw8H4lX1VW456Pg7xomQvX/VBWPMTxvd7bqPQ
+	 VtwB3z1oVugAQF5cu3GbpcW7xDL05R6c4VcZXhKOOCXyqUzR/myDrVii4Nqan7eq5QOu3YcspWdB
+	 oakfPRv2TxYK3hN4zEK9Yju/xe9QVzNZFf0tVKLazn1ZuzlZo4RFbuLFxwD8JmGHiAizNUkF3KZa
+	 4G7Oc2z1t+kHUXnZ03rfD9FHGeMj/nd3LYQAnJ4o+8evEPnPxhkXOyLgOf5jyA/xCbW9YetmPUhO
+	 kQevntI0vXNrrmWum9Urr8G1ITtiSnOmC2m/lShhGHm0cFYXt0WYpdNakTd1C1cABMiZ4IEVS27v
+	 iAeAV+O0iVyzucTEwvSCzYw/+1Ztgrh52KCcj4+Zkxt/bjP6eZncmdrzFUBD8BqkpP9g2TmBHtbX
+	 q3pmNIu75rsXEk0WThG0a+Nao7FwwSRcenIqIY73oiQ0pg+pe7tbSKLoILKJ44n0d6gG/SviVd2Z
+	 /MPbsFplvdoGpQ/nHZAwIhxyQzBT6WGv/lUkZgFrU/tbmrKBAuRgYWtF/37frF5USprboi0y+C9k
+	 rBNXjmstmR5PgPKp/HJs24Plcou4ZSZPbH3h2xudZIshPk/ELLKPdwsamvlHUmEfH9/V8c8lV+Ip
+	 GudDHDG8wCsfH6CsvBVkSxhd6A4IGnSnlOlZHw39Os9hcJHzX9r71MRj8ic45lprnwvYZm
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
 From: Hefei <3066883572@qq.com>
 To: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
@@ -86,10 +86,11 @@ Cc: neil.armstrong@linaro.org,
 	griffin@kroah.com,
 	rydberg@bitmath.org,
 	deller@gmx.de,
-	3066883572@qq.com
-Subject: [PATCH v8 5/6] Input: add Jadard JD9365TX in-cell touchscreen driver
-Date: Wed, 16 Dec 2026 16:06:03 +0800
-X-OQ-MSGID: <20261216080604.1798-5-3066883572@qq.com>
+	3066883572@qq.com,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v8 3/6] dt-bindings: backlight: add VIEWE 7KF82 I2C backlight
+Date: Wed, 16 Dec 2026 16:06:01 +0800
+X-OQ-MSGID: <20261216080604.1798-3-3066883572@qq.com>
 X-Mailer: git-send-email 2.55.0.windows.5
 In-Reply-To: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
 References: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
@@ -104,424 +105,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a polling I2C driver for the JD9365TX in-cell touch controller.
-Typical module FPCs expose I2C only, so the driver polls coordinate
-SRAM after opening the controller backdoor.
+Document the I2C backlight MCU on the VIEWE 7KF82 module
+(address 0x45, register 0x86, brightness 0..255).
 
 Signed-off-by: Hefei <3066883572@qq.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- MAINTAINERS                                 |   1 +
- drivers/input/touchscreen/Kconfig           |  12 +
- drivers/input/touchscreen/Makefile          |   1 +
- drivers/input/touchscreen/jadard_jd9365tx.c | 352 ++++++++++++++++++++
- 4 files changed, 366 insertions(+)
- create mode 100644 drivers/input/touchscreen/jadard_jd9365tx.c
+ .../leds/backlight/viewe,7kf82-backlight.yaml | 46 +++++++++++++++++++
+ MAINTAINERS                                   |  6 +++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
 
+diff --git a/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml b/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
+new file mode 100644
+index 0000000..a39e984
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
+@@ -0,0 +1,46 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/backlight/viewe,7kf82-backlight.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: VIEWE 7KF82 I2C panel backlight
++
++maintainers:
++  - Hefei <3066883572@qq.com>
++
++description:
++  I2C backlight MCU used on the VIEWE 7KF82 DSI module. Protocol is device
++  address 0x45, register 0x86, brightness 0..255. A discrete MCU part number
++  is not exposed on the FPC silk; the binding is therefore keyed to the
++  module.
++
++allOf:
++  - $ref: common.yaml#
++
++properties:
++  compatible:
++    const: viewe,7kf82-backlight
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        backlight@45 {
++            compatible = "viewe,7kf82-backlight";
++            reg = <0x45>;
++            default-brightness = <200>;
++        };
++    };
++...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index fcfe563..e56c881 100644
+index 335f80b..56135e1 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -14322,6 +14322,7 @@ M:	Hefei <3066883572@qq.com>
- L:	linux-input@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
-+F:	drivers/input/touchscreen/jadard_jd9365tx.c
+@@ -29587,6 +29587,12 @@ W:	https://linuxtv.org
+ T:	git git://linuxtv.org/media.git
+ F:	drivers/media/test-drivers/vimc/*
  
- JOURNALLING FLASH FILE SYSTEM V2 (JFFS2)
- M:	David Woodhouse <dwmw2@infradead.org>
-diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9b9ae8a..3061aee 100644
---- a/drivers/input/touchscreen/Kconfig
-+++ b/drivers/input/touchscreen/Kconfig
-@@ -527,6 +527,18 @@ config TOUCHSCREEN_IPROC
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called bcm_iproc_tsc.
- 
-+config TOUCHSCREEN_JADARD_JD9365TX
-+	tristate "Jadard JD9365TX in-cell touchscreen"
-+	depends on I2C
-+	help
-+	  Say Y here if you have a Jadard JD9365TX in-cell touchscreen.
-+	  The driver polls over I2C when no interrupt line is wired.
-+
-+	  If unsure, say N.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called jadard_jd9365tx.
-+
- config TOUCHSCREEN_S6SY761
- 	tristate "Samsung S6SY761 Touchscreen driver"
- 	depends on I2C
-diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
-index bfd9de8..0e1581f 100644
---- a/drivers/input/touchscreen/Makefile
-+++ b/drivers/input/touchscreen/Makefile
-@@ -58,6 +58,7 @@ obj-$(CONFIG_TOUCHSCREEN_IMAGIS)	+= imagis.o
- obj-$(CONFIG_TOUCHSCREEN_IMX6UL_TSC)	+= imx6ul_tsc.o
- obj-$(CONFIG_TOUCHSCREEN_INEXIO)	+= inexio.o
- obj-$(CONFIG_TOUCHSCREEN_IPROC)		+= bcm_iproc_tsc.o
-+obj-$(CONFIG_TOUCHSCREEN_JADARD_JD9365TX) += jadard_jd9365tx.o
- obj-$(CONFIG_TOUCHSCREEN_LPC32XX)	+= lpc32xx_ts.o
- obj-$(CONFIG_TOUCHSCREEN_MAX11801)	+= max11801_ts.o
- obj-$(CONFIG_TOUCHSCREEN_MXS_LRADC)     += mxs-lradc-ts.o
-diff --git a/drivers/input/touchscreen/jadard_jd9365tx.c b/drivers/input/touchscreen/jadard_jd9365tx.c
-new file mode 100644
-index 0000000..1f89364
---- /dev/null
-+++ b/drivers/input/touchscreen/jadard_jd9365tx.c
-@@ -0,0 +1,352 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 VIEWE
-+ *
-+ * Jadard JD9365TX in-cell touchscreen (I2C @0x68, polling).
-+ * Typical DSI FPC has no interrupt line.
-+ */
-+
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/input.h>
-+#include <linux/input/mt.h>
-+#include <linux/input/touchscreen.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/slab.h>
-+#include <linux/unaligned.h>
-+
-+#define JD_CHIP_ID			0x9084
-+#define JD_CHIP_ID_ALT			0x9032
-+#define JD_SOC_CHIP_ID2			0x40008076
-+#define JD_ERAM_BASE			0x20011000
-+#define JD_SECTION_READY_VAL		0xA55A
-+#define JD_MAX_DSRAM_NUM		25
-+#define JD_ESRAM_COORD_IDX		1
-+#define JD_ESRAM_SECTION_NUM		6
-+#define JD_DEFAULT_COORD_ADDR		0x20011120
-+#define JD_TOUCH_DATA_SIZE		78
-+#define JD_REPORT_MIN_SIZE		53
-+#define JD_FINGER_DATA_SIZE		5
-+#define JD_FINGER_NUM_ADDR		0
-+#define JD_TOUCH_COORD_INFO_ADDR	3
-+#define JD_MAX_POINTS			10
-+#define JD_DEFAULT_POLL_MS		16
-+
-+struct jadard_tp {
-+	struct i2c_client *client;
-+	struct input_dev *input;
-+	struct touchscreen_properties prop;
-+	struct gpio_desc *reset;
-+	u32 coord_addr;
-+	u16 touch_data_size;
-+	u16 max_points;
-+	unsigned int poll_interval_ms;
-+};
-+
-+static int jd_bus_write(struct i2c_client *client, const u8 *cmd, u8 cmd_len,
-+			const u8 *data, u16 data_len)
-+{
-+	u8 buf[64];
-+	struct i2c_msg msg;
-+	int ret;
-+
-+	if (cmd_len + data_len > sizeof(buf))
-+		return -EINVAL;
-+
-+	memcpy(buf, cmd, cmd_len);
-+	if (data_len)
-+		memcpy(buf + cmd_len, data, data_len);
-+
-+	msg.addr = client->addr;
-+	msg.flags = 0;
-+	msg.len = cmd_len + data_len;
-+	msg.buf = buf;
-+
-+	ret = i2c_transfer(client->adapter, &msg, 1);
-+	return ret == 1 ? 0 : (ret < 0 ? ret : -EIO);
-+}
-+
-+static int jd_bus_read(struct i2c_client *client, const u8 *cmd, u8 cmd_len,
-+		       u8 *data, u16 data_len)
-+{
-+	struct i2c_msg msg[2];
-+	int ret;
-+
-+	msg[0].addr = client->addr;
-+	msg[0].flags = 0;
-+	msg[0].len = cmd_len;
-+	msg[0].buf = (u8 *)cmd;
-+	msg[1].addr = client->addr;
-+	msg[1].flags = I2C_M_RD;
-+	msg[1].len = data_len;
-+	msg[1].buf = data;
-+
-+	ret = i2c_transfer(client->adapter, msg, 2);
-+	return ret == 2 ? 0 : (ret < 0 ? ret : -EIO);
-+}
-+
-+static int jd_enter_backdoor(struct i2c_client *client)
-+{
-+	const u8 cmd[5] = { 0xF2, 0xAA, 0xF0, 0x0F, 0x55 };
-+	const u8 data = 0x68;
-+
-+	return jd_bus_write(client, cmd, sizeof(cmd), &data, 1);
-+}
-+
-+static int jd_read_reg(struct i2c_client *client, u32 addr, u8 *rdata, u16 rlen)
-+{
-+	u8 cmd[6];
-+
-+	cmd[0] = 0xF3;
-+	cmd[1] = (addr >> 24) & 0xFF;
-+	cmd[2] = (addr >> 16) & 0xFF;
-+	cmd[3] = (addr >> 8) & 0xFF;
-+	cmd[4] = addr & 0xFF;
-+	cmd[5] = 0x03;
-+
-+	return jd_bus_read(client, cmd, sizeof(cmd), rdata, rlen);
-+}
-+
-+static int jd_get_chip_id(struct i2c_client *client, u16 *id)
-+{
-+	u8 rbuf[2];
-+	int ret;
-+
-+	ret = jd_read_reg(client, JD_SOC_CHIP_ID2, rbuf, sizeof(rbuf));
-+	if (ret)
-+		return ret;
-+
-+	*id = (u16)((rbuf[1] << 8) | rbuf[0]);
-+	return 0;
-+}
-+
-+static bool jd_section_ready(struct i2c_client *client)
-+{
-+	u8 rbuf[2];
-+	unsigned int waited = 0;
-+
-+	do {
-+		usleep_range(2000, 3000);
-+		if (jd_read_reg(client, JD_ERAM_BASE, rbuf, sizeof(rbuf)))
-+			return false;
-+		waited += 2;
-+		if (((rbuf[1] << 8) | rbuf[0]) == JD_SECTION_READY_VAL)
-+			return true;
-+	} while (waited < 100);
-+
-+	return false;
-+}
-+
-+static int jd_resolve_coord_addr(struct jadard_tp *ts)
-+{
-+	u32 esram_num_addr = JD_ERAM_BASE + 4 + JD_MAX_DSRAM_NUM * 8;
-+	u32 esram_sec_addr = esram_num_addr + 4;
-+	u8 buf[JD_ESRAM_SECTION_NUM * 8];
-+	u32 addr, len;
-+	int ret;
-+
-+	ret = jd_read_reg(ts->client, esram_sec_addr, buf, sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	addr = get_unaligned_le32(&buf[JD_ESRAM_COORD_IDX * 8]);
-+	len = get_unaligned_le32(&buf[JD_ESRAM_COORD_IDX * 8 + 4]);
-+
-+	if (len < JD_REPORT_MIN_SIZE || len > JD_TOUCH_DATA_SIZE ||
-+	    addr < JD_ERAM_BASE ||
-+	    addr > JD_ERAM_BASE + 0x1000 - len)
-+		return -EINVAL;
-+
-+	ts->coord_addr = addr;
-+	ts->touch_data_size = (u16)len;
-+	return 0;
-+}
-+
-+static int jd_hw_init(struct jadard_tp *ts)
-+{
-+	u16 chip_id = 0;
-+	int ret;
-+
-+	ret = jd_enter_backdoor(ts->client);
-+	if (ret)
-+		return ret;
-+
-+	ret = jd_get_chip_id(ts->client, &chip_id);
-+	if (ret)
-+		return ret;
-+
-+	if (chip_id != JD_CHIP_ID && chip_id != JD_CHIP_ID_ALT)
-+		return -ENODEV;
-+
-+	if (jd_section_ready(ts->client) && !jd_resolve_coord_addr(ts))
-+		return 0;
-+
-+	ts->coord_addr = JD_DEFAULT_COORD_ADDR;
-+	ts->touch_data_size = JD_TOUCH_DATA_SIZE;
-+	return 0;
-+}
-+
-+static void jd_report_touches(struct jadard_tp *ts, const u8 *buf)
-+{
-+	u8 finger_num = buf[JD_FINGER_NUM_ADDR];
-+	unsigned int i;
-+
-+	/* Discard obviously invalid headers instead of clamping to max. */
-+	if (finger_num > ts->max_points)
-+		return;
-+
-+	for (i = 0; i < ts->max_points; i++) {
-+		const u8 *c = buf + JD_TOUCH_COORD_INFO_ADDR +
-+			      i * JD_FINGER_DATA_SIZE;
-+		u16 x = get_unaligned_be16(c);
-+		u16 y = get_unaligned_be16(c + 2);
-+		u8 w = c[4];
-+		bool down;
-+
-+		/*
-+		 * Slots are fixed; inactive contacts report 0xFFFF/0xFFFF.
-+		 * Do not gate on finger_num, or a lower slot lift drops a
-+		 * still-active higher slot.
-+		 */
-+		down = x != 0xFFFF && y != 0xFFFF &&
-+		       x <= ts->prop.max_x && y <= ts->prop.max_y;
-+
-+		input_mt_slot(ts->input, i);
-+		input_mt_report_slot_state(ts->input, MT_TOOL_FINGER, down);
-+
-+		if (down) {
-+			touchscreen_report_pos(ts->input, &ts->prop, x, y, true);
-+			input_report_abs(ts->input, ABS_MT_TOUCH_MAJOR, w);
-+		}
-+	}
-+
-+	input_mt_sync_frame(ts->input);
-+	input_sync(ts->input);
-+}
-+
-+static void jd_poll(struct input_dev *input)
-+{
-+	struct jadard_tp *ts = input_get_drvdata(input);
-+	u8 buf[JD_TOUCH_DATA_SIZE];
-+	int ret;
-+
-+	ret = jd_read_reg(ts->client, ts->coord_addr, buf, ts->touch_data_size);
-+	if (ret) {
-+		/* Panel/power cycle drops backdoor mode; re-open it. */
-+		if (jd_hw_init(ts))
-+			return;
-+		ret = jd_read_reg(ts->client, ts->coord_addr, buf,
-+				  ts->touch_data_size);
-+		if (ret)
-+			return;
-+	}
-+
-+	jd_report_touches(ts, buf);
-+}
-+
-+static int jadard_tp_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct jadard_tp *ts;
-+	struct input_dev *input;
-+	static const char * const supplies[] = { "vdd", "iovcc" };
-+	u32 val;
-+	int error;
-+
-+	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-+	if (!ts)
-+		return -ENOMEM;
-+
-+	ts->client = client;
-+	ts->max_points = JD_MAX_POINTS;
-+	ts->poll_interval_ms = JD_DEFAULT_POLL_MS;
-+	ts->touch_data_size = JD_TOUCH_DATA_SIZE;
-+	ts->coord_addr = JD_DEFAULT_COORD_ADDR;
-+
-+	error = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(supplies),
-+					       supplies);
-+	if (error)
-+		return error;
-+
-+	ts->reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-+	if (IS_ERR(ts->reset))
-+		return PTR_ERR(ts->reset);
-+
-+	if (ts->reset) {
-+		gpiod_set_value_cansleep(ts->reset, 1);
-+		usleep_range(10000, 11000);
-+		gpiod_set_value_cansleep(ts->reset, 0);
-+		usleep_range(20000, 21000);
-+	}
-+
-+	error = jd_hw_init(ts);
-+	if (error)
-+		return error;
-+
-+	if (!device_property_read_u32(dev, "poll-interval", &val) &&
-+	    val >= 8 && val <= 100)
-+		ts->poll_interval_ms = val;
-+
-+	input = devm_input_allocate_device(dev);
-+	if (!input)
-+		return -ENOMEM;
-+
-+	input->name = "Jadard JD9365TX Touchscreen";
-+	input->id.bustype = BUS_I2C;
-+
-+	input_set_abs_params(input, ABS_MT_POSITION_X, 0, 719, 0, 0);
-+	input_set_abs_params(input, ABS_MT_POSITION_Y, 0, 1279, 0, 0);
-+	input_set_abs_params(input, ABS_MT_TOUCH_MAJOR, 0, 255, 0, 0);
-+
-+	touchscreen_parse_properties(input, true, &ts->prop);
-+
-+	error = input_mt_init_slots(input, ts->max_points, INPUT_MT_DIRECT);
-+	if (error)
-+		return error;
-+
-+	input_set_drvdata(input, ts);
-+	ts->input = input;
-+	i2c_set_clientdata(client, ts);
-+
-+	error = input_setup_polling(input, jd_poll);
-+	if (error)
-+		return error;
-+
-+	input_set_poll_interval(input, ts->poll_interval_ms);
-+
-+	error = input_register_device(input);
-+	if (error)
-+		return error;
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id jadard_tp_of_match[] = {
-+	{ .compatible = "jadard,jd9365tx" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, jadard_tp_of_match);
-+
-+static const struct i2c_device_id jadard_tp_id[] = {
-+	{ .name = "jd9365tx" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, jadard_tp_id);
-+
-+static struct i2c_driver jadard_tp_driver = {
-+	.driver = {
-+		.name = "jadard-tp-jd9365tx",
-+		.of_match_table = jadard_tp_of_match,
-+	},
-+	.probe = jadard_tp_probe,
-+	.id_table = jadard_tp_id,
-+};
-+module_i2c_driver(jadard_tp_driver);
-+
-+MODULE_AUTHOR("Hefei <3066883572@qq.com>");
-+MODULE_DESCRIPTION("Jadard JD9365TX in-cell touchscreen");
-+MODULE_LICENSE("GPL");
++VIEWE I2C BACKLIGHT DRIVER
++M:	Hefei <3066883572@qq.com>
++L:	dri-devel@lists.freedesktop.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
++
+ VIRT LIB
+ M:	Alex Williamson <alex@shazbot.org>
+ M:	Paolo Bonzini <pbonzini@redhat.com>
 -- 
 2.55.0.windows.5
 

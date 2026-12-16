@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434067;
-	b=s5paKOnD53rpFoifV8FSKD0LEShxHNHNMRSHeosp2rRFb8Jm1t8bgv719ozf/ImIHBhY
-	 FW6CCMdljoivrdwvRMl01+sjNiAWRIZnRU03ojmvZTSKPl+FD8tjKYMkNi/nxI6PskI7Q
-	 96T/er2fXLDagO5H+BoWdF3hJ+W1SdP/4mgIIU4Ufa6MfKMgpkLE0BfXFgJuTb6o7XqMl
-	 H85QKnk1ygx3umLqzfMqVhbvIwUsJ4LOIcpxmw+YOK0K1+o+pAp70wCIiS6iVxL6dJHla
-	 KsBQvquQKhsdewuPFiUTQdq/3mRrkS4R4jyXxVx+oY7dxUfjxuJWpLwrp+9St7fpyaQ==
+	t=1797434088;
+	b=5U1xroeoi+Y+GDKzHiGf+HpEWIR9k6cZhwyDlokibvzXFIjbhoJKLK6eMIPzKl9T1h/k
+	 VM5dfpmbGw4WOcHZBBI0alGcGK/GhFI2TjEgKmZxN5grfDoC7H5vUprr5+D3Ie1zDVke6
+	 ugS6ohgjwqKi7KsmCigVjn4bnaJ9ZZsO7Jk8FVwP2y9bpr4base4/6tYOlGjPox8WOo3u
+	 tSnmuHD9GTTyvAP3bXw9Fut84pAOu0DP5kg5ROmoY48qcNWIucwmvqLb/X6zyoLvZrnkh
+	 RSrEWQOWdUWdyCKdtfJOdpWmHGv+MBTjr85WYG3o7Ll0ot+EBwh3CqLGMXWmezspTKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434088;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=k1NUh7b03kY+/PMpxFED4bRC1sYqop72+TK7SfR+Ptk=;
-	b=XQTtXcsEhyY0vl9hgNgznysw20XSm2L8u7DBvfbaMnUxJH921AvCix4DdcnqyTJB1uBz
-	 hJUuQFEk0khMwQGiN4BmIs+jeXvuQulqqOqVpEhDPflGNu5G2aGiewPpCw5mz1hqJ1kT8
-	 UzqgAPegr9mMFbzVLjqKgyGzt4tZza20ga347Y8h8v2qdVr+CkANNKpnD16sk3qR1cStX
-	 g8trI9+hDY0nSss28qPINHcyIKBPPGAmYsXSbVZHDJKxPR7K94RFleY+armxK+j5Hfk4B
-	 /FYRqd10lPVcKc5vhy7Uf8rENbX9qEtSyvoRC35O1Ys5Pc44P2dTI/4XZ/RPn/ly/PA==
+	bh=UXIXjNSyjryK5K6nrlf25reTMojqLTwOzB6hdpT7Oak=;
+	b=m5HEahSpOx4eVlMQgp6EJBo8/cEABs3tbOdYh72THf04aV14ATQW8TCQ9W0k0i34llot
+	 AZ0WnV3MufGPRcjoE4NzjtMZ/mP1yolRwRlLwa8AgnhTrJNI/fAYZXUSBgoDD4PBPLR5B
+	 L5AZtNJok2qlVE9jb+1XOlBVUVv+YN6FMduA3HYw4IALO8z4vrRzF9kcKw8CITsEfN2eV
+	 NLY5cBFXLKokjUKFaqBkN+4qMWiXFc1cvVHj2nxN+e/PprXwPU98HOdr/QAU1nSUs2geb
+	 UY0P4Hi6BXXYJm5+tC02QPd4mvbXx5CzSU/2XLJDzmsFvhdHu5rUtaTLwp7+H2FkEYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4kUSzD0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vv5mZAR/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D12606A31D;
-	Wed, 16 Dec 2026 15:14:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A95B606A31D;
+	Wed, 16 Dec 2026 15:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4kUSzD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15D361F01562;
-	Wed, 16 Dec 2026 15:14:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vv5mZAR/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 664431F00936;
+	Wed, 16 Dec 2026 15:14:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434066;
-	bh=k1NUh7b03kY+/PMpxFED4bRC1sYqop72+TK7SfR+Ptk=;
+	s=k20260515; t=1797434088;
+	bh=UXIXjNSyjryK5K6nrlf25reTMojqLTwOzB6hdpT7Oak=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=H4kUSzD0oIxqgzXuy8NacVrjrf5hF/kDBQu5YGqg+UHpUJDwRro+6yVZonBv+xD5o
-	 u0mFalUuHBNX6D6nXzJK3MgpxZCqPyXwnlZvjb4PUVVwPDo5mTGJtipwTFJwzuDP6P
-	 R/4aQ+m/WbfwaUcUy7A0VbBhhq7XgmvhPSLkU0jyf5JyCnwSJUesdZvqVLWtUkFbqn
-	 r6I+OgXOV2CKZi0hw2SEVZDlX5xjGKbJyBNWL05TFerB74PWNzgRHIEKVcBv3OSJYb
-	 HBMY+je79MZ6znjqUPoBeiHTH3yopMHRq23sCwMR/10ZmaDwGML+vVDEiUECSnbMry
-	 N1VS0DbX9NtOA==
-Date: Wed, 16 Dec 2026 16:14:23 +0100 (CET)
+	b=Vv5mZAR/5OAzcXNSPdYPSIRewoeWDDzJ86MBNoxWCeZz5SBAcN7QVphtEwcMol6yv
+	 RuuKbANOdiyxRDcS3+dW2LOY4kstqOIO96DSyZ6Ka3ErwCVJPdhYLLOtorHANxLUG1
+	 7q4hMT0abBloAYhs7t4N7aDAnCbFtIatdWSmt7O1bhipkGlFkePbq2mFZpFPiwWV/K
+	 XJr49cW7su4jTSHxx36k0IHUugFo14TppPw7MOaPfxCNRxrWrQ0sui1vfjXBC/5B07
+	 v3axTOEKy0fg9rDVHTVbnDcGzLqg/5+AXfIgc++ED4CsfmJrpzKWgffty4usLphEoC
+	 CO49OU0l9wRRQ==
+Date: Wed, 16 Dec 2026 16:14:45 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
 To: linux-input@vger.kernel.org
-cc: linux-kernel@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>, 
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org, 
     Peter Hutterer <peter.hutterer@who-t.net>
-Subject: Re: [PATCH] HID: hidraw: allow fasync removal on a revoked file
-In-Reply-To: <09s521n3-s59n-83rs-p7s1-15p28r6q27s2@xreary.bet>
-Message-ID: <q28nsp5r-58ns-6or6-1o89-183s52q37nq3@xreary.bet>
-References: <09s521n3-s59n-83rs-p7s1-15p28r6q27s2@xreary.bet>
+Subject: Re: [PATCH v3] HID: hidraw: wake sleeping readers on HIDIOCREVOKE
+In-Reply-To: <s623qqs2-75o7-88o9-5450-840opn82q559@xreary.bet>
+Message-ID: <2n51sssp-qpso-5n34-nnp5-1np64r3205n1@xreary.bet>
+References: <s623qqs2-75o7-88o9-5450-840opn82q559@xreary.bet>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,20 +59,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Tue, 15 Dec 2026, Jiri Kosina wrote:
+On Wed, 16 Dec 2026, Jiri Kosina wrote:
 
 > From: Jiri Kosina <jkosina@suse.com>
 > 
-> hidraw_fasync() returns -ENODEV for a revoked list regardless of @on. The 
-> VFS calls ->fasync(-1, file, 0) from __fput() to unlink the fasync_struct, 
-> so if a file with FASYNC enabled is revoked and then closed, the unlink is 
-> skipped, the fasync_struct is leaked, and the list that anchors it is 
-> freed by hidraw_release().
+> hidraw_revoke() only sets list->revoked. A reader already asleep in 
+> hidraw_read_report() is not woken, and its wait loop never looks at the 
+> revoked flag, so it re-enters schedule() after any wakeup. 
+> hidraw_report_event() skips revoked lists, so such a reader never gets 
+> data either and stays blocked until a signal arrives or the device goes 
+> away. poll() waiters likewise are not woken to observe EPOLLERR | 
+> EPOLLHUP.
 > 
-> Only refuse new registrations on a revoked file; always allow removal.
+> The revoked flag is also only checked before read_mutex is taken, so a 
+> concurrent HIDIOCREVOKE can be missed: an empty non-blocking read returns 
+> -EAGAIN instead of -ENODEV, and readers queued on read_mutex can still 
+> copy buffered reports after HIDIOCREVOKE has returned.
+> 
+> Check the flag under read_mutex before dequeuing every report, including 
+> after the reader has slept and a report has arrived in the meantime, and 
+> in the wait loop (which runs after add_wait_queue() and 
+> set_current_state(), so a wakeup cannot be lost). Make hidraw_revoke() 
+> wake every waiter on the device wait queue after setting the flag.
+> 
+> hidraw_revoke() deliberately does not take read_mutex: a reader holds it 
+> across copy_to_iter(), which userspace can stall indefinitely (e.g. via 
+> userfaultfd), and HIDIOCREVOKE runs under minors_rwsem, so waiting for the 
+> mutex would let an unprivileged reader block open/release/connect/ 
+> disconnect of all hidraw devices. Only a report a reader had already 
+> dequeued before the revoke can thus still be returned.
+> 
+> The flag is also read locklessly by hidraw_poll() and 
+> hidraw_report_event(), so use READ_ONCE()/WRITE_ONCE().
+> 
+> Use wake_up_interruptible_all(), as the waitqueue is shared by all open 
+> files for the given device, and plain wakeup would stop after processing 
+> the first EPOLLEXCLUSIVE waiter.
 > 
 > Fixes: b31c9d9dc343 ("HID: hidraw: add HIDIOCREVOKE ioctl")
 > Signed-off-by: Jiri Kosina <jkosina@suse.com>
+> ---
+> 
+> v2 -> v3:
+> 
+> - fix for situation when hidraw_read_report() could still copy a report 
+>   after HIDIOCREVOKE returned 0 (spotted by Sashiko)
+> - fix for a situation when a reader holds read_mutex across 
+>   copy_to_iter(), and userspace can stall that indefinitely with 
+>   userfaultfd or FUSE (spotted by Sashiko)
+> 
+> v1 -> v2:
+> 
+> - use wake_up_interruptible_all() (spotted by Sashiko)
+> - fix a case in hidraw_read_report() that could lead to lost wakeup 
+>   (spotted by Sashiko)
 
 Applied.
 

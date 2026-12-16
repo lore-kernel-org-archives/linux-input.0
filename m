@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440204;
-	b=v7FtBFxyPb3CWe8o/QbYql+uETNycqg3Eo0w2Oi5GkRKNQN6rmPO9rdAmR8TuS8sWl/C
-	 J7K5NFRgTD5NHEiWt+xETR+5J0l73GjlE1iabMRE1Eyw6b9xPYqEvtWMRF19IWFWrkePb
-	 kBVnVoJmYqfM+wpHY5Mz+DOwZYLSOseZo5lww7KNffKLWFfXyjrQ3bdhmeA0jk7dgnfPN
-	 6bbc6zN8GAgGl3rCQKoo7PX2lrwhzi7zh/QV/TCo6ubWFYEk1TjgQ6JTxYw9F57LyA9md
-	 UU0BhasRqyCe+lieUUNMBo+Yhp+c+ITg/4aFOh81/gCsezL5dWUlD2yT03gqKEOcxlg==
+	t=1797440212;
+	b=flBO4cKwYDZrJaypEWahr/MV6+WCm6DyCbw+JthR9Uo6BJnFrnULZhIZETR2W/fs33Kp
+	 z6ImT/fDvXm0lBaa0wNQjywrp/l32IatTXcxYod3s0UNaPvuTSu7QlEbQVxHhjo+ts+0f
+	 3KLmd1llSyVLwkqO/sksDZ3SFKq6ZrUk/14tO6Bbgr6HZ+r/2Bvi6r61asGfyS6L3pDLr
+	 ofAJ+8hfxf2jS2jJe1BrgKIwh+bGdG6MCJMAHJAhAp02rhUAFaoT3mAIJjfx4Jtj8Cnf0
+	 /Y4OM2poaV76zd8+5Aoo/mob7RqJewtFEJCfPrkqJHsunmNIBtyJdnskAwye6A7hZUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440212;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=ZKJ5ReCk0cQwXMZMPUrJmvQy1eRQa8mvgRfHO711X/Y=;
-	b=Np8lS3ZgtAfiHmdn71rBOfs+Kw/m4QjWg+4fsz3290krfL8kpt7vOsCdmyhbnErL3P5w
-	 FjZE64SPaLT3ul5CUl2QHmhgiXvfjNc6zjHef2uSJctCgNKBW9O4rb23wBBS1ZIn5mk7r
-	 L2pebFSe5aX7MOBjb/XBr7o2vpWpDKSkAdU6UvCEY7QOUKmOaSmjqauLxOggEiWsoPnMO
-	 nrOLGRlA63h/obR3Rvx2Utiob0jgkuh2Pl75hyZdOX924we3ohk66JN+8sq7QmEwIZ8cQ
-	 1RZSG09T6YJ3QGvBlMGNZUf+hq2ZcxaAjcG1/ZZ1H7JjqkMpGyyryKihHpF70q3EXWQ==
+	bh=GX3k/yvLLpPBUvCdBQg7fAxkT9P4BE3TrARoKLvsmNk=;
+	b=Q9S8evxH/ZD/PIGq+b5orG/1rFvq/JpuAEOiO0elFurM3j41+ebxUjP3m+lfpsc+T+ee
+	 5V9//92Ud0N6I/wjdy7tFfogRxKHSqcDG03a1pwdZfvvrkpoTX8V81ueEJR3Sq91quahH
+	 SzqHFhqeFZo40r6DjBBhQ7nZ2Fzv34lJt4MpRHTnsjii0PWgVZvzNvLQF5uvLRc2Ds3z9
+	 JGhz6p90ks/oyQ2AYCnPwcxAF9pxNhifSkIPVsGsDWzjptnFHf/ga9WS7XA7r8FCpA3lH
+	 AN+axkvWTjWsM6cJH5yIzbvTA/jrGZ7x493b5AGypdZrsJNHQvkA4ZqHFZlqvtbgtZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkWoNihS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXANFWZY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC7D606A324;
-	Wed, 16 Dec 2026 16:56:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45AC60A2617;
+	Wed, 16 Dec 2026 16:56:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkWoNihS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E59E1F00936;
-	Wed, 16 Dec 2026 16:56:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXANFWZY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6141F01562;
+	Wed, 16 Dec 2026 16:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440204;
-	bh=ZKJ5ReCk0cQwXMZMPUrJmvQy1eRQa8mvgRfHO711X/Y=;
+	s=k20260515; t=1797440212;
+	bh=GX3k/yvLLpPBUvCdBQg7fAxkT9P4BE3TrARoKLvsmNk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LkWoNihS1IJA0YIARm815wfDusiHoL7zU7XG/eV4R2yAcBDLmD0dcZXN1MwReaIno
-	 L04AsBegqv+w0dAlw244oM8C33My2xNhzDCCbGgzG5QRHben7gL4t8lb+rko3o29UT
-	 isskhlF6CUowyOQBOhuk3uLNBGC0KAQ16XDiqUu0z8nL2YUyDXkLF3rUrKn4SrV5yw
-	 /stU7YjhlWJli7fueWngoAKfQtApOc3S0r088NJ2kxhHqLUBl+E4VQpkt1BKGZs+95
-	 pPNENeW7+k28GOlpGufEhVaX2EPWDe1tSHpoBkGiZWNwJx6Rd+CookbQZxQT6jhzR5
-	 LkhE/uybBL9Eg==
+	b=BXANFWZYdcoNYnzCdTuEHXFtkdRKoP7BcBHO0i4OePq7MbClWQnyeQHdIzawlY1LM
+	 WBJ6gey7FXXJsIdBCxqn7TsLbm10tcOfg+6P08whgEmkq7udm51nb+Ubr7N+OoH7ex
+	 5GZM7VDPjfuLkr98m+anPn70X4pZlWYsj2ibcKGpqiVUlgPgR2kVMdj84+u1GJ93Hf
+	 nsQir4MHJj+xx7cgFxe+MuxrQTNhZByNio3PhVJ/9gTMRVYN1R/+ZnehLhnz3KeCpD
+	 PQPT5g3xddCqhCQb1Fw9hfEFcI9YPURZeMPpC6uaqgOb90Rfgcmr7QwRBF3AI+D3oG
+	 KqZLezqOlzGAg==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH v2 15/19] driver core: Report deferred probes through sysfs drivers_probe
-Date: Wed, 16 Dec 2026 18:55:35 +0200
-Message-ID: <20261216-usb-fixes-v2-15-a9e33604eecc@nvidia.com>
+Subject: [PATCH v2 12/19] USB: Unwind interface claims after registration or binding failure
+Date: Wed, 16 Dec 2026 18:55:32 +0200
+Message-ID: <20261216-usb-fixes-v2-12-a9e33604eecc@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
@@ -97,84 +97,114 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-commit b8c5cec23d5c ("Driver core: udev triggered device-<>driver
-binding") introduced the concept of "Systems who want to control the
-driver binding with udev" can use the drivers_probe sysfs to trigger a
-driver bind based on the kernel's match list.
+A successful USB-audio control probe can claim unregistered playback and
+capture interfaces. If playback registration fails, releasing its claim
+alone leaves the card active, its disconnect callback returns immediately.
 
-If attaching the driver is deferred before its probe callback runs,
-userspace sees EINVAL and cannot tell it should try again, maybe after
-loading other drivers.
+usb_set_configuration()
+  device_add(control)
+    usb_audio_probe()
+      snd_usb_create_streams()
+        snd_usb_create_stream(playback)
+          usb_driver_claim_interface(playback)
+        snd_usb_create_stream(capture)
+          usb_driver_claim_interface(capture)
+  device_add(playback) [fails]
 
-Map that deferral to EAGAIN and add missed documentation for the
-drivers_probe sysfs. A deferral requested by the probe callback itself
-is still not reported.
+Configuration removal skips unregistered claims. Binding failure can
+clear dev->driver without disconnecting the claimant, and disabled
+autoprobe leaves the claim unbound.
 
-Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
+Release every claim that driver core left unbound, remove the
+configuration if sibling claims remain, and disconnect unpublished
+claims before freeing interfaces or dropping the module reference. A
+bound claim is on the driver's device list, so unload waits for its
+disconnect.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 86d30741e480f ("[PATCH] USB: Usbcore: Don't try to delete unregistered interfaces")
+Fixes: c6a46696f97ff ("driver core: don't fail attaching the device if it cannot be bound")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- Documentation/ABI/testing/sysfs-bus-drivers-probe | 14 ++++++++++++++
- MAINTAINERS                                       |  1 +
- drivers/base/bus.c                                |  9 +++++++--
- 3 files changed, 22 insertions(+), 2 deletions(-)
+ drivers/usb/core/message.c | 41 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-drivers-probe b/Documentation/ABI/testing/sysfs-bus-drivers-probe
-new file mode 100644
-index 000000000000..ed8828e55d6b
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-bus-drivers-probe
-@@ -0,0 +1,14 @@
-+What:		/sys/bus/.../drivers_probe
-+Date:		February 2007
-+Contact:	driver-core@lists.linux.dev
-+Description:
-+		(WO) Writing a device name requests driver attachment on this
-+		bus, even when drivers_autoprobe is disabled. A successful
-+		write does not guarantee that a driver bound. The driver link
-+		can appear before probe completes; a bind uevent signals
-+		successful binding.
-+
-+		EAGAIN means attachment was deferred before the driver's probe
-+		callback, for example while a supplier or the device itself
-+		is not ready. ENODEV means the device was not found. Other
-+		attachment errors return EINVAL.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 44540a1eb2b8..12dce8e0e9ed 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8151,6 +8151,7 @@ M:	Johan Hovold <johan@kernel.org>
- L:	driver-core@lists.linux.dev
- S:	Supported
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
-+F:	Documentation/ABI/testing/sysfs-bus-drivers-probe
- F:	Documentation/core-api/kobject.rst
- F:	Documentation/driver-api/driver-model/
- F:	drivers/base/
-diff --git a/drivers/base/bus.c b/drivers/base/bus.c
-index 396097fdb316..ecff32c3704b 100644
---- a/drivers/base/bus.c
-+++ b/drivers/base/bus.c
-@@ -310,13 +310,18 @@ static ssize_t drivers_probe_store(const struct bus_type *bus,
- 				   const char *buf, size_t count)
- {
- 	struct device *dev;
--	int err = -EINVAL;
-+	int err;
+diff --git a/drivers/usb/core/message.c b/drivers/usb/core/message.c
+index cfb4cbdbe76f..e7a23e406f8a 100644
+--- a/drivers/usb/core/message.c
++++ b/drivers/usb/core/message.c
+@@ -1489,6 +1489,9 @@ void usb_disable_device(struct usb_device *dev, int skip_ep0)
+ 			device_del(&interface->dev);
+ 		}
  
- 	dev = bus_find_device_by_name(bus, NULL, buf);
- 	if (!dev)
- 		return -ENODEV;
--	if (bus_rescan_devices_helper(dev, NULL) == 0)
-+	err = bus_rescan_devices_helper(dev, NULL);
-+	if (!err)
- 		err = count;
-+	else if (err == -EPROBE_DEFER)
-+		err = -EAGAIN;
-+	else
-+		err = -EINVAL;
- 	put_device(dev);
- 	return err;
++		for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++)
++			usb_release_unregistered_interface(dev->actconfig->interface[i]);
++
+ 		/* Now that the interfaces are unbound, nobody should
+ 		 * try to access them.
+ 		 */
+@@ -2020,6 +2023,25 @@ int usb_set_wireless_status(struct usb_interface *iface,
  }
+ EXPORT_SYMBOL_GPL(usb_set_wireless_status);
+ 
++static bool usb_has_claimant(struct usb_device *dev,
++			     const struct device_driver *claimant)
++{
++	struct usb_host_config *config = dev->actconfig;
++	int i;
++
++	for (i = 0; i < config->desc.bNumInterfaces; i++) {
++		struct device *intf = &config->interface[i]->dev;
++		bool claimed;
++
++		device_lock(intf);
++		claimed = intf->driver == claimant;
++		device_unlock(intf);
++		if (claimed)
++			return true;
++	}
++	return false;
++}
++
+ /*
+  * usb_set_configuration - Makes a particular device setting be current
+  * @dev: the device whose configuration is being updated
+@@ -2270,6 +2292,7 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
+ 	 */
+ 	for (i = 0; i < nintf; ++i) {
+ 		struct usb_interface *intf = cp->interface[i];
++		struct device_driver *claimant;
+ 		struct module *claim_owner;
+ 
+ 		if (intf->dev.of_node &&
+@@ -2285,10 +2308,26 @@ int usb_set_configuration(struct usb_device *dev, int configuration)
+ 			intf->cur_altsetting->desc.bInterfaceNumber);
+ 		device_enable_async_suspend(&intf->dev);
+ 		device_lock(&intf->dev);
++		claimant = intf->dev.driver;
+ 		claim_owner = xchg(&intf->claim_owner, NULL);
+ 		device_unlock(&intf->dev);
+ 		ret = device_add(&intf->dev);
+-		module_put(claim_owner);
++		if (claimant &&
++		    usb_driver_release_refused_claim(intf, claimant)) {
++			bool unconfigure = usb_has_claimant(dev, claimant);
++
++			get_device(&intf->dev);
++			if (unconfigure)
++				usb_set_configuration(dev, -1);
++			module_put(claim_owner);
++			put_device(&intf->dev);
++			if (unconfigure) {
++				usb_autosuspend_device(dev);
++				return ret ? ret : -ENODEV;
++			}
++		} else {
++			module_put(claim_owner);
++		}
+ 		if (ret != 0) {
+ 			device_lock(&intf->dev);
+ 			intf->unregistering = 1;
 
 -- 
 2.56.1

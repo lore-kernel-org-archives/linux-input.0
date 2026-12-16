@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797392766;
-	b=QsA8SaK3ZtLqgzZOCVeMkyk1SQln1byjW1MRMqgKHU4VpPdwHJZzqNEYK7G1zIIfHMkn
-	 zQIW0SKujfqiBr/8FtAPcq6WR3E2MQetJdPYegshBQQRf0d4PNYFWSFmvDr+g6jDMvOEx
-	 JRbEwgU+fY4eRzlI+yCFI43wj/NCz+lmvCEwmR2TkeqVWc8nY63NE5ifmJ8+B6pZmtO8e
-	 UZHQQ+V7IhWzHsQq94Rzjh740X5Q1kyIOocIYq1nCMNTIxlPgeZQ1h4DLelheI1YncZZO
-	 2G1e/DvfwLfGjgEENvFNp2IZg8zWuxgE4LM+DPT6kYa1OyiiexsfOytNhDODzw4jG3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392766;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bLNE6eF8ajiUx4+5DZO2KOiOu08B66tabzrLaLQ/RJk=;
-	b=NZTvvMCbae/vHooBCPdulPqVF2NMleSv+E5RGkNqY5nWdhKSTbkJbwhLcCHpbEDwZEIY
-	 15csnVVHCMW/mGsk/mUaAYQOoeDpC6f1yUwo4F7eseKdQnGit+rOcOXmwF04X3ofEbJcP
-	 rAhhrlefoKK+hBotse/4qdSAawBMAoIiZNQpPZk3AZeI7araCOcQIK6IdO9/6/c9KmdKR
-	 Zn8+lN+b1BtzHLbK6VCRcB2i2KSt5s96iIa/4Lxi7eOpzlnDG4gCk0C3U9h4lYFmk9VXV
-	 ojS02/k3wpdpe6/xVKyl57Ikx7C9BvxLBc2RSL1FJrtppCkl8hQGwAKKjDsl3cjrxcg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnUthxcL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797393621;
+	b=hfpFlixAJWj3OUNsnoCanqh4DNieDBps6Yk6cp58SF+iXewpVG1tqWyE2Hfn1k/t1xVm
+	 3ExhsReq9Y8DneA64qk9HhSexbrI6/hHD4mzcG3cF/MwyHuYn/iPYAqg8IBRi7XbsQX6S
+	 gNMMQWTjwIzkJQebivU4VP4BXGklmFTtENjJH3SCIcFArOrt0DsKLEXT8VKTlyOkrPa2O
+	 +UvjJ/A5lVKoIF1av2GyOcNYb6n6nnn8t8zbq0mw0jt98TjlOWbnKu0ADOfktAYiM39D6
+	 bKgtxdCw2LWLH7O+thiX3kaJcxuC7x4cB1lkPPCrqX2O1+z/wX+JIJIItQ1iHJmqRMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393621;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=A851dF7WrlUt8KM8tbwOWAuQjJmL4l+0Ag1BzMewykQ=;
+	b=0AYMXl+x8K1B418QHPzq2dAAsH+6TvN4oy4bsvPyGPqrdDzkt3g2ywUcUe33uXN3ICBd
+	 DyVlXz6SYY7MjfTXvZXaO8u7te1pvy0MVNUtUfq5G2Miaaue8GaVLhF52I8rrNr1o7xRc
+	 CZHwQdFSYij4IrvvuzZJYnNTnGs6r/PQ81H9bw0jRld28EHftyF24VZ1JszBzKBFBwTuU
+	 c/cNlVvOjs47BlxBxFJ+kGysm8r5KRIiLuqM3GAZYtFbzogDYDrMAqFSGf9jTKDdDVhTs
+	 xqeVWBHjYhniQQTYU+1RWYMQ2Gg+gwFnMnkaEJjcYulUsR5f+NyL/hupCovisxQodVg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9oeUJdz;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 457E8606A31F
-	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 03:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2CD606A338
+	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 04:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lnUthxcL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797392765;
-	b=VupLRHFKcB+MwHOPVZDKAXTsXyZL96jhCVXAFn1LEzKXvG5Cr/ZgU4WJt4ZUmCdlLyRE
-	 GT8E1MziLoHOtQBsFoSPFG2HQmdBKPg1bt7nqaQJI+zoIZSYusThMJLr9HWHwt3FSKlYV
-	 ApbFuZQ1C/fe/FM0T/2NXUL2afhXcUv8ETTxV/vTasGikHDUFovDjGpNW2a1aHxzXBza5
-	 jQDbj5R+YdSV76EfHFKW95Wet7tLWBw1OsTq+rc3VpFniWQDG2wtqe+GSHsf/auCBmSMW
-	 DpWo/9mtiZvvJkHDQhx1hYt5SVqCR0t40t0GZAKKq2y43E/QzHFXsxz16GElwQQXbjw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797392765;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bLNE6eF8ajiUx4+5DZO2KOiOu08B66tabzrLaLQ/RJk=;
-	b=RbpulelqTo68ErWLnlATsTu0gRUrB2YrUx7OZhTPm1H5ClDhtrEyk1Fp7oCLFnLls2c6
-	 NW74zGipQoXGAmKwNHJyY4aiV6Fax3kNBZnD9eZjIR+jFqpBvM2MGVWwTopbHSaNZRLxH
-	 0viptaBOlVvwwuO6bGjE7gGf+Xae6OYqweh8vlZxfOG2YrT4MCW4gCGiGrom1USW94nwD
-	 qeNtMnFJ2huHqitPFI7jfNq73WJDTUVAAmVwaz2lZ1iArhu+QjUQG2tqUU5+gJWm7PxtH
-	 9IXp2HPZlMBoX6Zu5viBRNnNjxy8P+h63jDqfd073mf+qdQId9OkDSrYsPBM2DvHfHw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 649A01F01567;
-	Wed, 16 Dec 2026 03:46:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9oeUJdz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802D71F01562;
+	Wed, 16 Dec 2026 04:00:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392765;
-	bh=bLNE6eF8ajiUx4+5DZO2KOiOu08B66tabzrLaLQ/RJk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lnUthxcLAlZdu/0pSiFeTDU775ooacR/v8Cr/xMR1d+NW6eiJCWabMlXU+YzaOQYb
-	 5lduFcn92ilGaZI2SnmCEs5wklXCzff1CLWsHEU6sB7edVvO1mizA/oe0mdKxQyUsR
-	 x12iqNW0D9Qi4Z55EaB1BlioVyQ6mNrwVX00BQjiXj2TQ+TWCTFa8tBBvVQtMGRuWv
-	 MFgui+SFeoPn43zx5BniJ+B+Vkz9BN+NPfvIUTDGrTtu6PSdsGhG2O2QDkio3c+WSl
-	 3ARo2umhS5u0JDkU8R3nbDMIYtjGgVMNNko74+J/AIE4SJB8ZFJ1yv+PlnZdtLuruB
-	 mXWKDsuEe815w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E81F3544C2;
-	Wed, 16 Dec 2026 03:46:03 +0000 (UTC)
-From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
-Date: Wed, 16 Dec 2026 11:46:04 +0800
-Subject: [PATCH v3 3/3] HID: hyperx: add battery reporting for Cloud
+	s=k20260515; t=1797393621;
+	bh=A851dF7WrlUt8KM8tbwOWAuQjJmL4l+0Ag1BzMewykQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I9oeUJdzdHXRJ0qM8EPO4BFmbhc3ANB14PRfe3oVwjuid6W3UsiZtfE7znLKuMFvh
+	 UOgELXblTKKxdB2fYG3TmaC4EMrXNXo2WR84SbOHHxfpTpNG2pN4dPYI3aX530TqGt
+	 v3Dqt8s+dvcJ+/jL7cukWk1oXFJ281Gybs6ZyBHlpRoYqp+O/OTEAiNBCrv9g3NFpn
+	 wlBePXK2VTD9+JT8zZm3qvM3Jfz4i5f423zp2u0T813SIy64jIGqYV46rA/xZ4E8ql
+	 VFdwK4A37bhnhpJrJTVT0PXKMPTOwGSMwMD0vW1Z7kD0mNwYqmo19s7v5dvGRWfTty
+	 oWDm02N53Z9ew==
+Message-ID: <sashiko-outbox-272024@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/3] HID: hyperx: add battery reporting for Cloud
  Stinger Core Wireless + 7.1
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Veltos-Core <veltoscore@proton.me>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261216-hid-hyperx-stinger-v3-3-bcf874e06a1d@proton.me>
+References: <20261216-hid-hyperx-stinger-v3-0-bcf874e06a1d@proton.me>
+ <20261216-hid-hyperx-stinger-v3-3-bcf874e06a1d@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,764 +61,165 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-hid-hyperx-stinger-v3-3-bcf874e06a1d@proton.me>
-References: <20261216-hid-hyperx-stinger-v3-0-bcf874e06a1d@proton.me>
-In-Reply-To: <20261216-hid-hyperx-stinger-v3-0-bcf874e06a1d@proton.me>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Benjamin Blume <benjaminblume@posteo.de>
-Cc: linux-input@vger.kernel.org, Veltos-Core <veltoscore@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797392762; l=24280;
- i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
- bh=nvmrGL/u7b5rtUS6zTP7V3j4L2F+LT748xGxc6S15Ts=;
- b=+RSfU0vdaz5DP2rgD/QjJM/dKmR8pzAPRlkHgPtFJr6WLGSouewFAeQaKSy7nopORgdBbvLBD
- qoNACRBDnAJAv+vGwaeFCt2rLOjuBK2OHqeD/rHF3kNehDmAqgK1c7a
-X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
- pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
-X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
- auth_id=1796
-X-Original-From: Veltos-Core <veltoscore@proton.me>
-Reply-To: veltoscore@proton.me
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 04:00:21 +0000
 
-From: Veltos-Core <veltoscore@proton.me>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] HID: hyperx: exhausted discovery_retries blocks runtime
+  autosuspend
+- [Medium] HID: hyperx: raw_event race after hyperx_suspend() stalls PM
+  state
+- [Low] HID: hyperx: stale miss_count and 60s poll_delay on retry error
+- [Low] HID: hyperx: autosuspend abort drops initial battery discovery
+  work
+--
 
-Register a POWER_SUPPLY_TYPE_BATTERY device for the Kingston HyperX
-Cloud Stinger Core Wireless + 7.1 headset (0951:170b) exposing capacity,
-voltage_now, charging status, capacity_level, and online state:
+commit ef22f8d457e5e30f6286b5e0a884f66e14147278
+Author: Veltos-Core <veltoscore@proton.me>
 
-- Poll the dongle via SET_FEATURE/GET_FEATURE on Report ID 0xff every
-  60s only while the headset is connected, waking immediately on
-  asynchronous Report ID 0x64 connect events and using a 2-miss retry
-  hysteresis to avoid flapping on transient 2.4 GHz glitches.
-- Synchronize battery_work() against concurrent power events and PM/remove
-  transitions using a power_gen counter, cancelling battery_work on
-  power-off, and rechecking removed/suspended before GET_REPORT and before
-  updating wireless/power_supply state.
-- Keep drvdata->connected synchronized with battery_valid on 0x64 events
-  while suspended (deferring notifications via power_notify_pending), and
-  bound discovery retries on transient non-ENODEV probe/resume errors.
-- Clear and cancel pending mute work on poll-detected disconnect.
-- Track battery_valid so capacity, capacity_level, status, and
-  voltage_now report UNKNOWN/-ENODATA between POWER_ON and the first
-  valid non-zero (or CHG_FULL) 0xff reading instead of exposing a
-  spurious 0% / CRITICAL state.
-- Share teardown cleanup between hyperx_probe() hid_hw_open() failure
-  and hyperx_remove() so pending work is cancelled before drvdata is
-  released.
-- Add CONFIG_PM suspend/resume/reset_resume callbacks to stop polling
-  during suspend, recheck pending mute/power transitions after
-  cancel_delayed_work_sync(), reset retry counters across suspend/resume,
-  return -EBUSY on runtime autosuspend during active debounce/retry, and
-  preserve mute reports arriving across resume.
-- Select POWER_SUPPLY in Kconfig for HID_HYPERX.
+HID: hyperx: add battery reporting for Cloud Stinger Core Wireless + 7.1
 
-Signed-off-by: Veltos-Core <veltoscore@proton.me>
----
- drivers/hid/Kconfig      |   5 +-
- drivers/hid/hid-hyperx.c | 540 ++++++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 534 insertions(+), 11 deletions(-)
+This commit registers a power_supply battery device for the Kingston HyperX
+Cloud Stinger Core Wireless + 7.1 headset, polling battery state via HID
+feature reports and adding PM suspend/resume callbacks to manage the polling
+and debounce workqueues.
 
-diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index 8f449f4d4..c793ad0c0 100644
---- a/drivers/hid/Kconfig
-+++ b/drivers/hid/Kconfig
-@@ -436,12 +436,13 @@ config HOLTEK_FF
- config HID_HYPERX
- 	tristate "HyperX audio devices"
- 	depends on USB_HID
-+	select POWER_SUPPLY
- 	help
- 	  Support for HyperX USB microphones and wireless headsets.
- 
- 	  Handles vendor-defined mute state reports that hid-input cannot map
--	  to KEY_MICMUTE, as well as wireless connection reporting for
--	  supported wireless headsets.
-+	  to KEY_MICMUTE, as well as battery and wireless connection reporting
-+	  for supported wireless headsets.
- 
- 	  Supported devices:
- 	  - HyperX QuadCast 2
-diff --git a/drivers/hid/hid-hyperx.c b/drivers/hid/hid-hyperx.c
-index 57732507d..ad45c70a7 100644
---- a/drivers/hid/hid-hyperx.c
-+++ b/drivers/hid/hid-hyperx.c
-@@ -5,17 +5,23 @@
-  *  Supported devices:
-  *  - HyperX QuadCast 2 microphone (03f0:07b4): tap-to-mute button
-  *  - Kingston HyperX Cloud Stinger Core Wireless + 7.1 (0951:170b):
-- *    flip-to-mute microphone status and wireless connection status
-+ *    flip-to-mute microphone status, wireless connection status, and battery
-  *
-  *  Copyright (c) 2026 Benjamin Blume <benjaminblume@posteo.de>
-  *  Copyright (c) 2026 Veltos-Core <veltoscore@proton.me>
-  */
- 
-+#include <linux/build_bug.h>
-+#include <linux/delay.h>
- #include <linux/hid.h>
- #include <linux/input.h>
- #include <linux/jiffies.h>
- #include <linux/module.h>
-+#include <linux/pm.h>
-+#include <linux/power_supply.h>
-+#include <linux/slab.h>
- #include <linux/spinlock.h>
-+#include <linux/unaligned.h>
- #include <linux/usb.h>
- #include <linux/workqueue.h>
- 
-@@ -36,7 +42,28 @@
- 
- #define HYPERX_STINGER_REPORT_MUTE	0x65
- #define HYPERX_STINGER_MUTE_BIT		BIT(2)
-+
-+#define HYPERX_STINGER_REPORT_FEATURE	0xff
-+#define HYPERX_STINGER_FEATURE_LEN	64
-+#define HYPERX_STINGER_RESP_MARKER_2	0x05
-+#define HYPERX_STINGER_RESP_MARKER_3	0xfe
-+#define HYPERX_STINGER_RESP_BATTERY	0x0c
-+#define HYPERX_STINGER_RESP_BATTERY_LEN	0x12
-+#define HYPERX_STINGER_RESP_NO_REPLY	0x01
-+#define HYPERX_STINGER_RESP_MIN_LEN	13
-+
-+#define HYPERX_STINGER_CHG_DISCHARGING	0x03
-+#define HYPERX_STINGER_CHG_CHARGING	0x05
-+#define HYPERX_STINGER_CHG_FULL		0x06
-+
-+#define HYPERX_STINGER_POLL_INTERVAL_MS	60000
-+#define HYPERX_STINGER_WAKE_DELAY_MS	1000
- #define HYPERX_STINGER_MUTE_DELAY_MS	700
-+#define HYPERX_STINGER_RETRY_DELAY_MS	2000
-+#define HYPERX_STINGER_PROBE_DELAY_MS	200
-+#define HYPERX_STINGER_REPLY_DELAY_MS	100
-+#define HYPERX_STINGER_MAX_MISSES	2
-+#define HYPERX_STINGER_DISCOVERY_TRIES	2
- 
- enum hyperx_device_type {
- 	HYPERX_QUADCAST_2,
-@@ -48,17 +75,80 @@ struct hyperx_drvdata {
- 	enum hyperx_device_type type;
- 	struct input_dev *input;
- 
--	spinlock_t lock; /* Protects connection, mute state, and lifecycle */
-+	spinlock_t lock; /* Protects connection, mute, battery, and lifecycle */
- 	bool removed;
--	bool connected;
-+	bool suspended;
- 
- 	bool muted;
- 	bool have_mute_state;
- 	bool mute_pending;
- 	unsigned long mute_deadline;
- 	struct delayed_work mute_work;
-+
-+	/* Wireless headset battery state */
-+	struct delayed_work battery_work;
-+	struct power_supply_desc battery_desc;
-+	struct power_supply *battery;
-+	unsigned int power_gen;
-+	bool connected;
-+	bool battery_valid;
-+	bool power_notify_pending;
-+	u8 miss_count;
-+	u8 discovery_retries;
-+	u8 charge_status;
-+	u16 voltage_mv;
-+	u8 capacity;
- };
- 
-+/* Battery voltage lookup tables in mV (0% to 100% in 10% steps) */
-+static const u16 hyperx_stinger_mv_charging[] = {
-+	3400, 3831, 3871, 3916, 3930, 3946, 3967, 4000, 4050, 4090, 4130
-+};
-+
-+static const u16 hyperx_stinger_mv_discharging[] = {
-+	3517, 3651, 3700, 3738, 3763, 3785, 3838, 3905, 3954, 4042, 4121
-+};
-+
-+static u8 hyperx_stinger_mv_to_capacity(u16 mv, bool charging)
-+{
-+	const u16 *table = charging ? hyperx_stinger_mv_charging :
-+				      hyperx_stinger_mv_discharging;
-+	const size_t n = ARRAY_SIZE(hyperx_stinger_mv_discharging);
-+	size_t i;
-+
-+	BUILD_BUG_ON(ARRAY_SIZE(hyperx_stinger_mv_charging) !=
-+		     ARRAY_SIZE(hyperx_stinger_mv_discharging));
-+
-+	if (mv <= table[0])
-+		return 0;
-+	if (mv >= table[n - 1])
-+		return 100;
-+
-+	for (i = 0; i < n - 1; i++) {
-+		if (mv < table[i + 1]) {
-+			u32 span = table[i + 1] - table[i];
-+			u32 delta = mv - table[i];
-+
-+			return i * 10 + (delta * 10) / span;
-+		}
-+	}
-+
-+	return 100;
-+}
-+
-+static int hyperx_capacity_to_level(bool valid, u8 capacity)
-+{
-+	if (!valid)
-+		return POWER_SUPPLY_CAPACITY_LEVEL_UNKNOWN;
-+	if (capacity >= 95)
-+		return POWER_SUPPLY_CAPACITY_LEVEL_FULL;
-+	if (capacity > 20)
-+		return POWER_SUPPLY_CAPACITY_LEVEL_NORMAL;
-+	if (capacity > 5)
-+		return POWER_SUPPLY_CAPACITY_LEVEL_LOW;
-+	return POWER_SUPPLY_CAPACITY_LEVEL_CRITICAL;
-+}
-+
- static void hyperx_set_wireless_status(struct hid_device *hdev, bool connected)
- {
- 	struct usb_interface *intf;
-@@ -95,6 +185,295 @@ static void hyperx_emit_micmute(struct hyperx_drvdata *drvdata, bool muted)
- 	input_sync(drvdata->input);
- }
- 
-+static void hyperx_stinger_battery_work(struct work_struct *work)
-+{
-+	struct hyperx_drvdata *drvdata =
-+		container_of(work, struct hyperx_drvdata, battery_work.work);
-+	/* Vendor feature request header to query headset battery state */
-+	static const u8 req_hdr[] = {
-+		HYPERX_STINGER_REPORT_FEATURE,
-+		0x07, 0x00, 0xfd, 0x04, 0x0c,
-+		0xf1, 0x02, 0x01, 0x04, 0xf0, 0x0c
-+	};
-+	struct hid_device *hdev = drvdata->hdev;
-+	unsigned long poll_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_POLL_INTERVAL_MS);
-+	unsigned long retry_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_RETRY_DELAY_MS);
-+	bool old_connected, new_connected = false;
-+	bool old_valid, valid_sample = false;
-+	u8 old_status, new_status = 0;
-+	u8 old_cap, new_cap = 0;
-+	u16 new_mv = 0;
-+	bool no_reply = false;
-+	bool changed;
-+	unsigned int gen;
-+	unsigned long flags;
-+	u8 *buf;
-+	int ret;
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (drvdata->removed || drvdata->suspended) {
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+		return;
-+	}
-+	gen = drvdata->power_gen;
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	buf = kzalloc(HYPERX_STINGER_FEATURE_LEN, GFP_KERNEL);
-+	if (!buf)
-+		goto out_resched;
-+
-+	memcpy(buf, req_hdr, sizeof(req_hdr));
-+	ret = hid_hw_raw_request(hdev, HYPERX_STINGER_REPORT_FEATURE, buf,
-+				 HYPERX_STINGER_FEATURE_LEN,
-+				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-+	if (ret < 0) {
-+		hid_dbg(hdev, "Failed to send battery request: %d\n", ret);
-+		if (ret == -ENODEV)
-+			goto out_free;
-+		goto out_resched;
-+	}
-+
-+	msleep(HYPERX_STINGER_REPLY_DELAY_MS);
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (drvdata->removed || drvdata->suspended ||
-+	    gen != drvdata->power_gen) {
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+		goto out_free;
-+	}
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	memset(buf, 0, HYPERX_STINGER_FEATURE_LEN);
-+	buf[0] = HYPERX_STINGER_REPORT_FEATURE;
-+	ret = hid_hw_raw_request(hdev, HYPERX_STINGER_REPORT_FEATURE, buf,
-+				 HYPERX_STINGER_FEATURE_LEN,
-+				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-+	if (ret < HYPERX_STINGER_RESP_MIN_LEN) {
-+		hid_dbg(hdev, "Failed to read battery response: %d\n", ret);
-+		if (ret == -ENODEV)
-+			goto out_free;
-+		goto out_resched;
-+	}
-+
-+	if (buf[1] == HYPERX_STINGER_RESP_BATTERY_LEN &&
-+	    buf[2] == HYPERX_STINGER_RESP_MARKER_2 &&
-+	    buf[3] == HYPERX_STINGER_RESP_MARKER_3 &&
-+	    buf[4] == HYPERX_STINGER_RESP_BATTERY) {
-+		bool charging;
-+
-+		new_connected = true;
-+		new_status = buf[9];
-+		new_mv = get_unaligned_le16(&buf[11]);
-+		valid_sample = (new_status == HYPERX_STINGER_CHG_FULL ||
-+				new_mv > 0);
-+		charging = (new_status == HYPERX_STINGER_CHG_CHARGING ||
-+			    new_status == HYPERX_STINGER_CHG_FULL);
-+		if (new_status == HYPERX_STINGER_CHG_FULL)
-+			new_cap = 100;
-+		else if (valid_sample)
-+			new_cap = hyperx_stinger_mv_to_capacity(new_mv,
-+								charging);
-+	} else if (buf[1] == HYPERX_STINGER_RESP_NO_REPLY && buf[2] == 0x00) {
-+		no_reply = true;
-+	} else {
-+		goto out_resched;
-+	}
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (drvdata->removed || drvdata->suspended ||
-+	    gen != drvdata->power_gen) {
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+		goto out_free;
-+	}
-+
-+	drvdata->discovery_retries = 0;
-+
-+	if (no_reply) {
-+		if (drvdata->connected &&
-+		    ++drvdata->miss_count < HYPERX_STINGER_MAX_MISSES) {
-+			if (drvdata->battery)
-+				schedule_delayed_work(&drvdata->battery_work,
-+						      retry_delay);
-+			spin_unlock_irqrestore(&drvdata->lock, flags);
-+			goto out_free;
-+		}
-+		drvdata->miss_count = 0;
-+		new_connected = false;
-+	} else {
-+		drvdata->miss_count = 0;
-+	}
-+
-+	if (!new_connected) {
-+		drvdata->mute_pending = false;
-+		cancel_delayed_work(&drvdata->mute_work);
-+	}
-+
-+	old_connected = drvdata->connected;
-+	old_valid = drvdata->battery_valid;
-+	old_status = drvdata->charge_status;
-+	old_cap = drvdata->capacity;
-+
-+	drvdata->connected = new_connected;
-+	drvdata->battery_valid = new_connected && valid_sample;
-+	if (drvdata->battery_valid) {
-+		drvdata->charge_status = new_status;
-+		drvdata->voltage_mv = new_mv;
-+		drvdata->capacity = new_cap;
-+	}
-+
-+	changed = (old_connected != new_connected) ||
-+		  (old_valid != drvdata->battery_valid) ||
-+		  (drvdata->battery_valid &&
-+		   (old_status != new_status || old_cap != new_cap));
-+	drvdata->power_notify_pending = false;
-+	if (old_connected != new_connected)
-+		hyperx_set_wireless_status(hdev, new_connected);
-+	if (changed && drvdata->battery)
-+		power_supply_changed(drvdata->battery);
-+	if (drvdata->battery && new_connected)
-+		schedule_delayed_work(&drvdata->battery_work,
-+				      valid_sample ? poll_delay : retry_delay);
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	goto out_free;
-+
-+out_resched:
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (!drvdata->removed && !drvdata->suspended &&
-+	    drvdata->battery && gen == drvdata->power_gen) {
-+		if (drvdata->connected)
-+			schedule_delayed_work(&drvdata->battery_work,
-+					      poll_delay);
-+		else if (drvdata->discovery_retries++ <
-+			 HYPERX_STINGER_DISCOVERY_TRIES)
-+			schedule_delayed_work(&drvdata->battery_work,
-+					      retry_delay);
-+	}
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+out_free:
-+	kfree(buf);
-+}
-+
-+static int hyperx_battery_get_property(struct power_supply *psy,
-+				       enum power_supply_property psp,
-+				       union power_supply_propval *val)
-+{
-+	struct hyperx_drvdata *drvdata = power_supply_get_drvdata(psy);
-+	unsigned long flags;
-+	bool connected, valid;
-+	u8 charge_status;
-+	u16 voltage_mv;
-+	u8 capacity;
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	connected = drvdata->connected;
-+	valid = connected && drvdata->battery_valid;
-+	charge_status = drvdata->charge_status;
-+	voltage_mv = drvdata->voltage_mv;
-+	capacity = drvdata->capacity;
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_MODEL_NAME:
-+		val->strval = drvdata->hdev->name;
-+		break;
-+	case POWER_SUPPLY_PROP_MANUFACTURER:
-+		val->strval = "Kingston";
-+		break;
-+	case POWER_SUPPLY_PROP_PRESENT:
-+		val->intval = 1;
-+		break;
-+	case POWER_SUPPLY_PROP_ONLINE:
-+		val->intval = connected ? 1 : 0;
-+		break;
-+	case POWER_SUPPLY_PROP_STATUS:
-+		if (!valid)
-+			val->intval = POWER_SUPPLY_STATUS_UNKNOWN;
-+		else if (charge_status == HYPERX_STINGER_CHG_FULL)
-+			val->intval = POWER_SUPPLY_STATUS_FULL;
-+		else if (charge_status == HYPERX_STINGER_CHG_CHARGING)
-+			val->intval = POWER_SUPPLY_STATUS_CHARGING;
-+		else if (charge_status == HYPERX_STINGER_CHG_DISCHARGING)
-+			val->intval = POWER_SUPPLY_STATUS_DISCHARGING;
-+		else
-+			val->intval = POWER_SUPPLY_STATUS_UNKNOWN;
-+		break;
-+	case POWER_SUPPLY_PROP_SCOPE:
-+		val->intval = POWER_SUPPLY_SCOPE_DEVICE;
-+		break;
-+	case POWER_SUPPLY_PROP_CAPACITY:
-+		if (!valid)
-+			return -ENODATA;
-+		val->intval = capacity;
-+		break;
-+	case POWER_SUPPLY_PROP_CAPACITY_LEVEL:
-+		val->intval = hyperx_capacity_to_level(valid, capacity);
-+		break;
-+	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
-+		if (!valid || !voltage_mv)
-+			return -ENODATA;
-+		val->intval = (int)voltage_mv * 1000;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static enum power_supply_property hyperx_battery_props[] = {
-+	POWER_SUPPLY_PROP_MODEL_NAME,
-+	POWER_SUPPLY_PROP_MANUFACTURER,
-+	POWER_SUPPLY_PROP_PRESENT,
-+	POWER_SUPPLY_PROP_ONLINE,
-+	POWER_SUPPLY_PROP_STATUS,
-+	POWER_SUPPLY_PROP_SCOPE,
-+	POWER_SUPPLY_PROP_CAPACITY,
-+	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
-+	POWER_SUPPLY_PROP_VOLTAGE_NOW,
-+};
-+
-+static int hyperx_battery_register(struct hyperx_drvdata *drvdata)
-+{
-+	struct power_supply_config cfg = { .drv_data = drvdata };
-+	struct hid_device *hdev = drvdata->hdev;
-+	struct power_supply *battery;
-+	unsigned long flags;
-+	int ret;
-+
-+	drvdata->battery_desc.type = POWER_SUPPLY_TYPE_BATTERY;
-+	drvdata->battery_desc.properties = hyperx_battery_props;
-+	drvdata->battery_desc.num_properties = ARRAY_SIZE(hyperx_battery_props);
-+	drvdata->battery_desc.get_property = hyperx_battery_get_property;
-+	drvdata->battery_desc.name =
-+		devm_kasprintf(&hdev->dev, GFP_KERNEL, "hyperx_battery_%s",
-+			       dev_name(&hdev->dev));
-+	if (!drvdata->battery_desc.name)
-+		return -ENOMEM;
-+
-+	battery = power_supply_register(&hdev->dev, &drvdata->battery_desc,
-+					&cfg);
-+	if (IS_ERR(battery)) {
-+		hid_err(hdev, "Failed to register battery: %ld\n",
-+			PTR_ERR(battery));
-+		return PTR_ERR(battery);
-+	}
-+
-+	ret = power_supply_powers(battery, &hdev->dev);
-+	if (ret) {
-+		power_supply_unregister(battery);
-+		return ret;
-+	}
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	drvdata->battery = battery;
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	return 0;
-+}
-+
- static void hyperx_stinger_mute_work(struct work_struct *work)
- {
- 	struct hyperx_drvdata *drvdata =
-@@ -102,7 +481,7 @@ static void hyperx_stinger_mute_work(struct work_struct *work)
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&drvdata->lock, flags);
--	if (drvdata->mute_pending && !drvdata->removed &&
-+	if (drvdata->mute_pending && !drvdata->removed && !drvdata->suspended &&
- 	    !time_before(jiffies, drvdata->mute_deadline)) {
- 		drvdata->mute_pending = false;
- 		hyperx_emit_micmute(drvdata, true);
-@@ -112,14 +491,20 @@ static void hyperx_stinger_mute_work(struct work_struct *work)
- 
- static void hyperx_stinger_teardown(struct hyperx_drvdata *drvdata)
- {
-+	struct power_supply *battery;
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&drvdata->lock, flags);
- 	drvdata->removed = true;
- 	drvdata->mute_pending = false;
-+	battery = drvdata->battery;
-+	drvdata->battery = NULL;
- 	spin_unlock_irqrestore(&drvdata->lock, flags);
- 
- 	cancel_delayed_work_sync(&drvdata->mute_work);
-+	cancel_delayed_work_sync(&drvdata->battery_work);
-+	if (battery)
-+		power_supply_unregister(battery);
- }
- 
- static int hyperx_input_configured(struct hid_device *hdev,
-@@ -143,6 +528,8 @@ static int hyperx_input_configured(struct hid_device *hdev,
- static int hyperx_stinger_raw_event(struct hyperx_drvdata *drvdata,
- 				    u8 *data, int size)
- {
-+	unsigned long wake_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_WAKE_DELAY_MS);
- 	unsigned long mute_delay =
- 		msecs_to_jiffies(HYPERX_STINGER_MUTE_DELAY_MS);
- 	unsigned long flags;
-@@ -182,9 +569,10 @@ static int hyperx_stinger_raw_event(struct hyperx_drvdata *drvdata,
- 			    (!drvdata->have_mute_state || !drvdata->muted)) {
- 				drvdata->mute_pending = true;
- 				drvdata->mute_deadline = jiffies + mute_delay;
--				mod_delayed_work(system_percpu_wq,
--						 &drvdata->mute_work,
--						 mute_delay);
-+				if (!drvdata->suspended)
-+					mod_delayed_work(system_percpu_wq,
-+							 &drvdata->mute_work,
-+							 mute_delay);
- 			}
- 		} else if (drvdata->mute_pending) {
- 			drvdata->mute_pending = false;
-@@ -211,15 +599,30 @@ static int hyperx_stinger_raw_event(struct hyperx_drvdata *drvdata,
- 			spin_unlock_irqrestore(&drvdata->lock, flags);
- 			return 0;
- 		}
-+		drvdata->power_gen++;
-+		drvdata->miss_count = 0;
-+		drvdata->discovery_retries = 0;
- 		if (!new_connected) {
- 			drvdata->mute_pending = false;
- 			cancel_delayed_work(&drvdata->mute_work);
-+			drvdata->battery_valid = false;
-+			cancel_delayed_work(&drvdata->battery_work);
- 		}
- 		if (drvdata->connected != new_connected) {
- 			drvdata->connected = new_connected;
--			hyperx_set_wireless_status(drvdata->hdev,
--						   new_connected);
-+			if (drvdata->suspended) {
-+				drvdata->power_notify_pending = true;
-+			} else {
-+				drvdata->power_notify_pending = false;
-+				hyperx_set_wireless_status(drvdata->hdev,
-+							   new_connected);
-+				if (drvdata->battery)
-+					power_supply_changed(drvdata->battery);
-+			}
- 		}
-+		if (!drvdata->suspended && drvdata->battery && new_connected)
-+			mod_delayed_work(system_percpu_wq,
-+					 &drvdata->battery_work, wake_delay);
- 		spin_unlock_irqrestore(&drvdata->lock, flags);
- 	}
- 
-@@ -255,6 +658,7 @@ static int hyperx_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	drvdata->type = id->driver_data;
- 	spin_lock_init(&drvdata->lock);
- 	INIT_DELAYED_WORK(&drvdata->mute_work, hyperx_stinger_mute_work);
-+	INIT_DELAYED_WORK(&drvdata->battery_work, hyperx_stinger_battery_work);
- 	hid_set_drvdata(hdev, drvdata);
- 
- 	ret = hid_parse(hdev);
-@@ -266,6 +670,10 @@ static int hyperx_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		return ret;
- 
- 	if (drvdata->type == HYPERX_STINGER_CORE_WL) {
-+		unsigned long probe_delay =
-+			msecs_to_jiffies(HYPERX_STINGER_PROBE_DELAY_MS);
-+		unsigned long flags;
-+
- 		ret = hid_hw_open(hdev);
- 		if (ret) {
- 			hyperx_stinger_teardown(drvdata);
-@@ -274,6 +682,18 @@ static int hyperx_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		}
- 
- 		hyperx_set_wireless_status(hdev, false);
-+
-+		ret = hyperx_battery_register(drvdata);
-+		if (ret)
-+			hid_warn(hdev, "Battery reporting unavailable: %d\n",
-+				 ret);
-+
-+		spin_lock_irqsave(&drvdata->lock, flags);
-+		if (!drvdata->removed && !drvdata->suspended &&
-+		    drvdata->battery)
-+			schedule_delayed_work(&drvdata->battery_work,
-+					      probe_delay);
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
- 	}
- 
- 	return 0;
-@@ -291,6 +711,103 @@ static void hyperx_remove(struct hid_device *hdev)
- 	hid_hw_stop(hdev);
- }
- 
-+#ifdef CONFIG_PM
-+/* Caller must hold drvdata->lock. */
-+static void hyperx_stinger_resume_locked(struct hyperx_drvdata *drvdata,
-+					 unsigned long battery_delay,
-+					 bool force_battery)
-+{
-+	drvdata->suspended = false;
-+	if (drvdata->removed)
-+		return;
-+
-+	if (drvdata->power_notify_pending) {
-+		drvdata->power_notify_pending = false;
-+		hyperx_set_wireless_status(drvdata->hdev, drvdata->connected);
-+		if (drvdata->battery)
-+			power_supply_changed(drvdata->battery);
-+	}
-+
-+	if (drvdata->mute_pending) {
-+		unsigned long delay =
-+			time_before(jiffies, drvdata->mute_deadline) ?
-+			drvdata->mute_deadline - jiffies : 0;
-+
-+		mod_delayed_work(system_percpu_wq, &drvdata->mute_work, delay);
-+	}
-+
-+	if (drvdata->battery &&
-+	    (force_battery || drvdata->connected ||
-+	     drvdata->discovery_retries))
-+		mod_delayed_work(system_percpu_wq, &drvdata->battery_work,
-+				 battery_delay);
-+}
-+
-+static int hyperx_suspend(struct hid_device *hdev, pm_message_t message)
-+{
-+	struct hyperx_drvdata *drvdata = hid_get_drvdata(hdev);
-+	unsigned long poll_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_POLL_INTERVAL_MS);
-+	unsigned long wake_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_WAKE_DELAY_MS);
-+	unsigned long flags;
-+
-+	if (drvdata->type == HYPERX_STINGER_CORE_WL) {
-+		spin_lock_irqsave(&drvdata->lock, flags);
-+		if (PMSG_IS_AUTO(message) &&
-+		    (drvdata->mute_pending || drvdata->miss_count ||
-+		     drvdata->discovery_retries ||
-+		     drvdata->power_notify_pending)) {
-+			spin_unlock_irqrestore(&drvdata->lock, flags);
-+			return -EBUSY;
-+		}
-+		drvdata->suspended = true;
-+		drvdata->mute_pending = false;
-+		drvdata->miss_count = 0;
-+		drvdata->discovery_retries = 0;
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+		cancel_delayed_work_sync(&drvdata->mute_work);
-+		cancel_delayed_work_sync(&drvdata->battery_work);
-+
-+		spin_lock_irqsave(&drvdata->lock, flags);
-+		if (PMSG_IS_AUTO(message) &&
-+		    (drvdata->mute_pending || drvdata->power_notify_pending)) {
-+			unsigned long delay =
-+				(drvdata->power_notify_pending &&
-+				 drvdata->connected) ? wake_delay : poll_delay;
-+
-+			hyperx_stinger_resume_locked(drvdata, delay, false);
-+			spin_unlock_irqrestore(&drvdata->lock, flags);
-+			return -EBUSY;
-+		}
-+		if (!PMSG_IS_AUTO(message))
-+			drvdata->mute_pending = false;
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+	}
-+
-+	return 0;
-+}
-+
-+static int hyperx_resume(struct hid_device *hdev)
-+{
-+	struct hyperx_drvdata *drvdata = hid_get_drvdata(hdev);
-+	unsigned long wake_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_WAKE_DELAY_MS);
-+	unsigned long flags;
-+
-+	if (drvdata->type == HYPERX_STINGER_CORE_WL) {
-+		spin_lock_irqsave(&drvdata->lock, flags);
-+		drvdata->miss_count = 0;
-+		drvdata->discovery_retries = 0;
-+		hyperx_stinger_resume_locked(drvdata, wake_delay, true);
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+	}
-+
-+	return 0;
-+}
-+#endif
-+
- static const struct hid_device_id hyperx_devices[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_HP,
- 			 USB_PRODUCT_ID_HP_HYPERX_QUADCAST_2),
-@@ -309,6 +826,11 @@ static struct hid_driver hyperx_driver = {
- 	.remove			= hyperx_remove,
- 	.input_configured	= hyperx_input_configured,
- 	.raw_event		= hyperx_raw_event,
-+#ifdef CONFIG_PM
-+	.suspend		= hyperx_suspend,
-+	.resume			= hyperx_resume,
-+	.reset_resume		= hyperx_resume,
-+#endif
- };
- module_hid_driver(hyperx_driver);
- 
+> diff --git a/drivers/hid/hid-hyperx.c b/drivers/hid/hid-hyperx.c
+> index 57732507d3f78..ad45c70a78846 100644
+> --- a/drivers/hid/hid-hyperx.c
+> +++ b/drivers/hid/hid-hyperx.c
 
--- 
-2.56.1
+[ ... ]
 
+> +out_resched:
+> +	spin_lock_irqsave(&drvdata->lock, flags);
+> +	if (!drvdata->removed && !drvdata->suspended &&
+> +	    drvdata->battery && gen =3D=3D drvdata->power_gen) {
+> +		if (drvdata->connected)
+> +			schedule_delayed_work(&drvdata->battery_work,
+> +					      poll_delay);
 
+[Severity: Low]
+Can this leave drvdata->miss_count non-zero across a full 60-second
+poll_delay?
+
+When a NO_REPLY increments miss_count to 1 and schedules a 2-second retry, a
+transient non-ENODEV error on that retry jumps here and reschedules with
+poll_delay without clearing miss_count.  That causes hyperx_suspend() to
+reject USB runtime autosuspend with -EBUSY for 60 seconds, delays disconnect
+confirmation, and lets a single isolated NO_REPLY a minute later falsely ma=
+rk
+the headset disconnected.
+
+Similarly, if drvdata->connected is true while battery_valid is still false,
+falling back to poll_delay delays the first valid battery reading by 60
+seconds.
+
+> +		else if (drvdata->discovery_retries++ <
+> +			 HYPERX_STINGER_DISCOVERY_TRIES)
+> +			schedule_delayed_work(&drvdata->battery_work,
+> +					      retry_delay);
+> +	}
+
+[Severity: Medium]
+Does this leave drvdata->discovery_retries non-zero once retries are
+exhausted, permanently blocking runtime autosuspend?
+
+On the third consecutive failure while disconnected, the comparison against
+HYPERX_STINGER_DISCOVERY_TRIES (2) is false so battery_work is not
+rescheduled, yet the post-increment still sets discovery_retries to 3.  With
+no work left to clear it, every subsequent hyperx_suspend(hdev,
+PMSG_AUTO_SUSPEND) returns -EBUSY on the discovery_retries check, and
+usb_runtime_suspend() keeps calling usb_mark_last_busy() and retrying
+autosuspend indefinitely until an asynchronous Report ID 0x64 power event or
+a system suspend occurs.
+
+Incrementing discovery_retries only when scheduling a retry and resetting it
+to 0 when retries are exhausted would avoid the stale counter.
+
+[ ... ]
+
+> +		cancel_delayed_work_sync(&drvdata->mute_work);
+> +		cancel_delayed_work_sync(&drvdata->battery_work);
+> +
+> +		spin_lock_irqsave(&drvdata->lock, flags);
+> +		if (PMSG_IS_AUTO(message) &&
+> +		    (drvdata->mute_pending || drvdata->power_notify_pending)) {
+> +			unsigned long delay =3D
+> +				(drvdata->power_notify_pending &&
+> +				 drvdata->connected) ? wake_delay : poll_delay;
+> +
+> +			hyperx_stinger_resume_locked(drvdata, delay, false);
+> +			spin_unlock_irqrestore(&drvdata->lock, flags);
+> +			return -EBUSY;
+> +		}
+
+[Severity: Low]
+Can aborting runtime autosuspend here permanently drop the initial battery
+discovery poll?
+
+If runtime autosuspend runs after probe or resume while the initial discove=
+ry
+battery_work is pending or executing (with connected false and
+discovery_retries 0), cancel_delayed_work_sync() stops it.  If a muted Repo=
+rt
+ID 0x65 arrives while that wait blocks, this branch calls
+hyperx_stinger_resume_locked() with force_battery false and returns -EBUSY.
+Because force_battery, connected, and discovery_retries are all false/0,
+battery_work is not rescheduled, and usbhid's hid_suspend() does not call
+hyperx_resume() after a failed driver suspend, leaving an already-on headset
+reported as disconnected until a power cycle or system suspend.
+
+If drvdata->connected is already true while battery_valid is still false,
+this abort path also selects poll_delay instead of wake_delay or retry_dela=
+y,
+delaying the first valid battery reading by 60 seconds.
+
+> +		if (!PMSG_IS_AUTO(message))
+> +			drvdata->mute_pending =3D false;
+> +		spin_unlock_irqrestore(&drvdata->lock, flags);
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can a report arriving between hyperx_suspend() returning 0 and usbhid
+stopping the interrupt IN URB stall deferred PM notifications or leak a sta=
+le
+mute event across system suspend?
+
+CPU0                                  <softirq / hid_irq_in>
+hid_suspend()
+  hid_driver_suspend()
+    hyperx_suspend()
+      drvdata->suspended =3D true
+      cancel_delayed_work_sync(...)
+      return 0
+                                      hyperx_stinger_raw_event()
+                                        sees drvdata->suspended =3D=3D true
+                                        drvdata->power_notify_pending =3D t=
+rue
+                                          <-- no notify, no resume
+  hid_cease_io()
+
+In drivers/hid/usbhid/hid-core.c, hid_suspend() calls hid_driver_suspend()
+(and usbhid_wait_io() on system suspend) before hid_cease_io() kills
+usbhid->urbin, so hid_irq_in() can still invoke hyperx_stinger_raw_event()
+after hyperx_suspend() returns 0.
+
+On runtime autosuspend, a Report ID 0x64 or 0x65 arriving in that window
+latches power_notify_pending or mute_pending without sending notifications,
+scheduling work, or requesting a runtime resume.  Vendor reports do not set
+HID_KEYS_PRESSED, so the dongle finishes autosuspending with wireless_statu=
+s,
+power_supply updates, or KEY_MICMUTE stalled indefinitely.
+
+On system suspend, a muted Report ID 0x65 (including the firmware's spurious
+pre-shutdown mute) arriving in that same window re-sets mute_pending after
+hyperx_suspend() cleared it, causing hyperx_resume() to schedule mute_work
+with delay 0 and emit a stale KEY_MICMUTE.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-hid-hyperx=
+-stinger-v3-0-bcf874e06a1d@proton.me?part=3D3

@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434892;
-	b=qFF7049tNfjXL+jfTImicoG/0wapxVa81HrY83z45F0OHxuJ/Z9vMwFT1f340VOo8U08
-	 nvnmxzrljgtJMZxv6+c/pr3kF3UbMBMoyZLXVU13YwOAXILCNNLxUCmUlbQPAhRiBNIft
-	 W/WgM2zG7FU8vX02RB+wIunKpFlTAzr0+ePmXtBIxrx2Ql/VSvVSEdqyeq1W+PxsAC7Dn
-	 Msy8BFzLLEC16Ju4vEoOU/ssKqaS5h+J+95R/kUbqcQTPM3MHre5kcpeviJ1AUGpk9kB2
-	 AuK6T1PXhG5F6rxsiTTbm9PeAjWUtJRf4tKC8U+aj8UaF68zuh6YiEz/WI6SSIbY18g==
+	t=1797434971;
+	b=17+gIT4VyXnLLtkkys/xzr6KjLVl+XTJQ7z+9l4yALMCB2cvni0TwR0ZsbTApz9SbXX7
+	 CmgoNyBnGzXogJhRuahhMSA0paslGj9MNmf5r5KMs7wRp0T7o3A1CqKtq8em2JVkWMQ9t
+	 +dpqu2smkMaebgcpYsAnp6qKHW3KgPa7DpwMY1uj0VYkV+Nz7eAmBFD8px9E3XNWnfLoe
+	 rb06OlQqTAfcpKQkqhHiiGFJkyspajfSi1TqduHcGupRJW1E2AMlnM2k6978zCGv0SPZz
+	 QjtAUONN1Qkb42JjDSarD/LLy8jH6d241USmvsTyBxUhhmcqlkf44/JOIu86VTDjAOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434971;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:Message-ID:
 	 MIME-Version:Content-Type;
-	bh=GuRwXkwDnzs0E+dpZexC2QHcZku41U5ugOeapFlrdtQ=;
-	b=HzTw0o+z4NYZ7QzZThBa/PUMrOgqlHlkjf5bup4HiBp2ho0xyhAuYc69ygH8zYMEXrMR
-	 jDdayRj5kumEccVBub/kWzqoZwyOes1dYk1hvd40nJVe+VTC9oonsXL5ssKxMeNJ4k4uU
-	 WlT2fPlgzi1yOntZ6f0w6qqpwniYmEmaSfUgA7sKX7cncNh8gXWD8saT8n6c+l/c8sNwJ
-	 7AW/zJVKfgraxq97sxzZjLc1rlIcFxvOyyBXd3a5f+PICPlA/ECdrvT+eSQBRss60709n
-	 FKgTVl9rPBBUTyOSS4YEkb7XkZMGvIzH2AIGoFxD9MjaPyVuZykR132q7n9vIFuicTA==
+	bh=deUZ/rkI1E8AAR8S2cMZ/xZDpdXd3IGCDbNiYr+PBKk=;
+	b=b6Fiyr7LKcBDZcAYFPhKjDJr4LpgE3H5yk/IKRIbZMBPGhuqQRs37s32FLsr6KlUdlwo
+	 kd8UR72TgmuuXaUFZQ6u0ogmLHhI1TtnTDUkwVf6Ss1goCu4s1qDkxiM3Swl8nhNedVLD
+	 rvMsPJN3MlItXq201v0iJrc7lUmupdvy9Zm1YqsiZVNUXgWv0M/lvXbmkZInQq/lGr8Lz
+	 Kura2ila6K/iUSs0SOTrSbuqdxBxm23bPVGVtRYwHKinqtS3OTDJzyAMVwuQC2bni/Q09
+	 7PqkN1c+5wLH8/rGh55yLdyY+ThC/mAGZEbzym6s8UiQ09JL+1UdLOsCbF/Mcizy+vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrJbPZyS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aihm3kzy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED256606A320;
-	Wed, 16 Dec 2026 15:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A26B606A320;
+	Wed, 16 Dec 2026 15:29:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrJbPZyS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DD091F00936;
-	Wed, 16 Dec 2026 15:28:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aihm3kzy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C446E1F00936;
+	Wed, 16 Dec 2026 15:29:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434891;
-	bh=GuRwXkwDnzs0E+dpZexC2QHcZku41U5ugOeapFlrdtQ=;
+	s=k20260515; t=1797434971;
+	bh=deUZ/rkI1E8AAR8S2cMZ/xZDpdXd3IGCDbNiYr+PBKk=;
 	h=Date:From:To:cc:Subject;
-	b=ZrJbPZySa/ec8p1dfXqmEmhGoynYd7Q5RP+iP6auuG14Z3zgYM38tqQyH+k937a1m
-	 Nnc2PP5hMSzt1t3N0+nX/oCBRzKk1DOW3RUuFafayx99BBgg0R/VcIVD5FouZFMZH+
-	 w7QeT8Y1bc/6QgZG08pO9EY/IUo8GDghRhtQiguv6GHRO5jbqSHLP2M3No35Oytqw9
-	 AFH32drVlL/KiMGpE8pm3cuTC2bBs24mpVEAmBWuXYyctehRaJ26qDuFX15WJiikuW
-	 JupWEjipDUBQ4E+M/PeLYpWDwRItVndyGdC9p8eT5YRRvP82wQdoQyY+B52IHlbLBg
-	 K+7q+/tDHb52g==
-Date: Wed, 16 Dec 2026 16:28:09 +0100 (CET)
+	b=Aihm3kzy3JqXGyVQ51CGZ9UXIwQwNfd0STQTQRk9GBY5HCXlHif7abCG7GHRznhnd
+	 enYsD9k1F3vLudbTRHuxFQL/wnNts8m3M1VKebidlWfirNOTqgWi+NW0Nswj4Jy9GL
+	 xCHDayrZWADiM/YvWsWU2Q+lbqqF1cYs2vVx9eycTj6dvB3tdMZJzllIKDwyufr8Oo
+	 aPE+blec9ENOsYfBVC2lYssoel3Jb/4YmQ5gr3nkyciMqIdijHMAdpd4eM7DjjHVxY
+	 5yhPM3jNzyGubHKmfl9NuVwjXjENrQ9PIHUUzvveLnBe99O9Cy7KZH4uLkBaR5Yiaq
+	 kaHR6F3vS3z7g==
+Date: Wed, 16 Dec 2026 16:29:28 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
 To: linux-input@vger.kernel.org
 cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org
-Subject: [PATCH] HID: hidraw: fix hidraw_instance() race with disconnect
-Message-ID: <r72s23r6-2pss-r286-338p-4p4r529n8057@xreary.bet>
+Subject: [PATCH] HID: hidraw: zero the buffer used by hidraw_get_report()
+Message-ID: <q60nrp7n-553q-oo66-6sp0-3856rs5o3p1o@xreary.bet>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,53 +58,35 @@ Content-Type: text/plain; charset=US-ASCII
 
 From: Jiri Kosina <jkosina@suse.com>
 
-hidraw_instance() reads hdev->hidraw twice, once for the NULL check and 
-once to dereference it, without any protection.
+The bounce buffer is allocated with kmalloc() and is then copied back to 
+userspace for the length reported by the transport's raw_request() 
+callback, clamped to the requested count.
 
-A concurrent hidraw_disconnect() can clear the pointer in between, which 
-turns the dereference into a NULL pointer dereference, or can drop the 
-last reference so that drop_ref() frees the object while it is being read.
+If a transport reports more bytes than it actually wrote into the buffer,
+or leaves part of it untouched, uninitialized kernel heap contents are
+copied to userspace.
 
-Load the pointer once with READ_ONCE() and do the access inside an RCU
-read-side critical section. drop_ref() frees via kfree_rcu(), so the RCU
-grace period keeps the object alive for the duration of the access. This
-matches how hidraw_report_event() already reads hid->hidraw.
+Use kzalloc() so that no stale heap data can ever be exposed.
 
-Fixes: ede179fbd571 ("HID: hidraw: Introduce hidraw_instance() helper")
+Fixes: b4dbde9da8ec ("HID: Add Support for Setting and Getting Feature Reports from hidraw")
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 ---
- drivers/hid/hidraw.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/hid/hidraw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
-index 1a2ba9f81f31..8892fbe4d9dd 100644
+index 8892fbe4d9dd..65a9fb66a414 100644
 --- a/drivers/hid/hidraw.c
 +++ b/drivers/hid/hidraw.c
-@@ -773,10 +773,21 @@ void hidraw_disconnect(struct hid_device *hid)
-  */
- int hidraw_instance(const struct hid_device *hdev)
- {
--	if ((hdev->claimed & HID_CLAIMED_HIDRAW) && hdev->hidraw)
--		return ((struct hidraw *)hdev->hidraw)->minor;
-+	struct hidraw *hidraw;
-+	int minor = -ENODEV;
-+
-+	/*
-+	 * hidraw_disconnect() can clear hdev->hidraw and free the object
-+	 * concurrently: load the pointer once and stay in an RCU read-side
-+	 * section so it cannot go away under us.
-+	 */
-+	rcu_read_lock();
-+	hidraw = READ_ONCE(hdev->hidraw);
-+	if ((hdev->claimed & HID_CLAIMED_HIDRAW) && hidraw)
-+		minor = hidraw->minor;
-+	rcu_read_unlock();
+@@ -280,7 +280,7 @@ static ssize_t hidraw_get_report(struct file *file, char __user *buffer, size_t
+ 		goto out;
+ 	}
  
--	return -ENODEV;
-+	return minor;
- }
- EXPORT_SYMBOL_GPL(hidraw_instance);
-
+-	buf = kmalloc(count, GFP_KERNEL);
++	buf = kzalloc(count, GFP_KERNEL);
+ 	if (!buf) {
+ 		ret = -ENOMEM;
+ 		goto out;
 -- 
 Jiri Kosina
 SUSE Labs

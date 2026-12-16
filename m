@@ -1,98 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417923;
-	b=C1qqiCxk6B5sjw8HITkjoyUJE3hJ2/NLDbqODHiz/fYIXvexKwVQXNkcSvJYXEDgvgch
-	 dIng1bsyWk5T6b2cEyW5Ut884gzKlpRgLgew92D2RTDicJLeyFNxRgYoZ4W+pG1GRIq5h
-	 qp3gYDYISFV7vMsYw/MH6frikbI1tsJo6NuKzQ59JAlNSLOmMRkrkl3COemF6pWPlyMZU
-	 kyqVq6jADtLYoDt/Jprzt8Jdt5B/sLopOI414xDaDfIeKnwIUq87IhOYu4y59lxhsgF87
-	 c+wCseAF9HgVjfjqpr4lyIgrZDNjh6pTffvmq+KLlIbwPy2zVjM1mZhIAJwCUZw8bhg==
+	t=1797418033;
+	b=nglnlLUYBZiICyKbC/2tAD88k3K2M1HInXy3DYZxOKJll5a931wrHF0xVTqpi7YO6sKX
+	 9cAOa1bV8q8hZ0nT2Kk3zzOcZ9anuwPGH2ncupr+ILP0YPh+fT/CCnroCkHR726070F/Q
+	 gEP1b6XfkFRhmZKUgQQpCACHP/LUk+myG7W2tUyPl1IkUczafOicn8viJmTjZI7fDgjPm
+	 YXgYuCAE5x0EjtREPfpDDfy9a0Ejw+QXjPziJQFxD9n0Ud9o0c+owgUaxQKnA51+fw+L1
+	 wf2OPI5SCK0dsrD8zyznG6MkRbWgYG+y9xfXGOhW+NFguByZ+PU0Zx+Kb20tOZNfg+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418033;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=44Luxs+nSYnaLLgE3+UH0P2De0d4rqUNLml/Leu2Y2o=;
-	b=gSAILLPs3EpyYsAAhMQDcwRPi4Z8lF37hQSPVd6t55o+yrRRPA9Ly90cwWGiiEXw9fwH
-	 Kt+FUS46OB/U+/50DSbj12RJuauFwk36/Ab/8feRPyqj4gxSbICxoY083y6ew4ue/fbr2
-	 iqVng1gMtF7ofkfOz5jUS24dFWzdSMpj7XoC7eI1KZUoItOGGNjr0+gkCpeuZTTj5Git2
-	 qs81iNPYitkkHgWhxHr3zHuKQl4VhnjSG7SGonsJiHyK7PJeBofuoqsUIs9Jv0yIgiZsf
-	 wkt2Z1BWT+w6JnxkTYI4YZ7OXPPi4wwrMrEyRkJGpbjbfGlFpNQQt2w2mqOK7vF11oA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Hz2Dcn5C1JFZEr7K4bs3m5PktYZR7WXmFivwqzQtrb8=;
+	b=q4d3mE7PFx2+qU8IID249qvyZR1Gm7w8wEoz+RuxKDEGrB0vatqpuAI4VzB5IYID9s+3
+	 1bLek4rA01wKtdUGEebZ642bXMkczQ5CdxLB1TabQZ7tn9zi6WYoba6AnVH+b6s35z/Fc
+	 BhL2r30FUgv+uOng0GxNnxzrFsS5WDsyIrnG0ryQFAYmTBwLjWsNPWipnqDGegnV7VaEb
+	 iqVO4H8d6Q8HoKs2q+/cEP3vUG26L1/HgJQgLlR/UVA0TMDpHBiBrrHXcPuXOcygRm1gl
+	 GtExvEhblj4+oodKvQUJjUdfrabQMFNBYps30Yf6kBQgl3HgSDDJCGOMbDrll/dWE/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kenhou.net;
-	spf=none smtp.mailfrom=kenhou.net;
-	dkim=pass header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X00C2wni;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iZDc4zd3;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59154606A33E
-	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 10:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59154606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kenhou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kenhou.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B57606A321
+	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 10:47:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B57606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X00C2wni
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3873d290514so263915eec.1
-        for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 02:45:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iZDc4zd3
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1490678f8f.1
+        for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 02:47:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kenhou-net.20260707.gappssmtp.com; s=20260707; t=1797417922; x=1798022722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=baylibre.com; s=google; t=1797418031; x=1798022831; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=44Luxs+nSYnaLLgE3+UH0P2De0d4rqUNLml/Leu2Y2o=;
-        b=X00C2wniYhu7LH5+JhE4xVVgBmngv9U+mrZ+FAQ0eM4djZHtMuHiwE0aT5SM7QWahA
-         bJamMO0LVLfJ1Zt68onn14LMPNl5N1O9gjLb1xR81Rhv7TG4L5twoi0z2c+z3waInNCq
-         j0Vq8FFnVkbz9CdrCDRZstJfsFBDHuPWQozBDv5sKGmRAhySykLy4gQu3R/K9+T6RCmm
-         nGM+upiu1c93VJPNBNMs69WzLCKM5S6aZo15yaSfBnmezyQ4xgQGvZ7JT3FDotZiWnNc
-         74viqoiQ1BUVB8stu32AknUDnsWbIY87mX2mV4s2THszgWy8xBICKQYzoQx1mX0MNUbk
-         oHFw==
+        bh=Hz2Dcn5C1JFZEr7K4bs3m5PktYZR7WXmFivwqzQtrb8=;
+        b=iZDc4zd3vKDZmNG8W2bdbzsuKQVN0p9DSHkZXA6bEZ3zPpzW8sol33ahBmpEYuZpq9
+         VpQLGug0rE8Re98KT/f0cazGPXXgf2GQ+V/SSckozrQQpSfX2Xe8qJVQqEaMN58vxb41
+         PjYBb6h9mr10VDqwk0V4zAnddW9gATCP/VHVmDbDEIPLBXPUl9Cl/aLvOwX3oZs3nhvO
+         lO+Y5G1TktMAf+Tbg8A64nZ956Zri1SDHqPi5YCrD1fpVbuGxYyUFoelir4yzEYLq215
+         btCB/c6SjuiqCWk2pkk/YQr0fqjkGuaCKET5iwoJgoRZZTZPEoo6rUJ5BrYkfMBN+1+d
+         zZ4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417922; x=1798022722;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797418031; x=1798022831;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=44Luxs+nSYnaLLgE3+UH0P2De0d4rqUNLml/Leu2Y2o=;
-        b=gQPTPxszPJ5YICO/5LX0u+FTpKSKVzmmvmcMaR9QvV6HNsf7Zrh/SXumuojJ+SkHNl
-         wfZ235WC/Qyb3yVRvIDAdWKx5v3t9qZ9oD9EoQe173ZVg6+5ugaAHPA3kugyXZtQjF+b
-         owYQ+oqGhMqIJhZzmjTVtXubfVOYWqZ4n0S/PwoFojlXv1ItcY+OAW3hdARkr8DmdhrM
-         vz0Km+FGBFdtMIlC0z5alRINqBZZvqE59v3e0qme2fByrg2/KivjCeGXNdYCxKQ8Zk2G
-         vk1P1tN98TK46uRsbTCbycO/WHXwHuj5KkoFInZYiRosEHf/TaF9rVtL8xPDFonA7fVO
-         cHSA==
-X-Forwarded-Encrypted: i=1; AL+hErGrjEuPOyzAk2mia/bXYQnC/HMhuzXKmkuJM6PXqlAjcq2fJk7n98uiJJ8SZ87kVchDjFACX5VINKqOYA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJXQbIyMluW06pHycSeeWmmRTJiQhfSmNGO+TUeVRYGUpHSAbB
-	pd3q5uLDITVxrM+exRZrysIWenEuBbBWwAEbDKFW5/OGBci1wkFWmlqgayqtTYYmQl9LC7pbZGl
-	A9W9MvKlI6g==
-X-Gm-Gg: AZFdTZcI7BR3sC+RdQU9RszZ4xvQJm4C1S+0skYq1ZIGFxr0mmiGHkLwJnO01ie/s+J
-	QRrbz60tLxXG+7+s6n1ejLXbTSO3gJbquDCwxJUL5NanBL+hsalDokKuK89B8SqiMOY21iRXQ4t
-	JL6jDd1L29MT3GO34Ey745jfpqZlBOSGEh2aUw8qbcgn3X2+qeE4vZq5ei3nGYGQ4bLMOmdtX9S
-	HokE2gfKtLnMaJLCXUPr8fjHqIvKqG+Rl2orucAqOGBsiP8EZi79FlREJwRkPOx7O+Wlu7Jmoj6
-	Mm3rQMJMyT5jJB2DFcczxzyGPPkHSGjsYmYEPRO4KIjzrQinLeZ+4rwil9sLDa+v7r6MB7sdgaJ
-	D8VRejy+UhgI7gKGuCG06lUBcNlIJ1v3BNmLj6SdXs5Y/yu2F+Fh3e8yamgGiOoTYqXal3nxriF
-	OvyqVeSnbdfiLF6LEdyf/soto58H2rsVP77saW5Zu25n/yR4KJvSIFqTE4tpHAQikFsV1Y6tlh8
-	xAZ7gltbkyLE3k6qpxiZowDwcgwOM7/juackPNGHtnyRqK0mz+xqND/BmQvyjMaltyN73qgBo1f
-	O7B3WWdkwqlCNI/m0iLKN1ho31Kwtch3m7awaVb7oKqNZr6ych3M2gMWpaGauU0QWSPGoTCEKF4
-	5j1RHzL0u+XWzIfbmIArvOqpXt/y2leQI/qMulbNrOVoy6/TLtg==
-X-Received: by 2002:a05:7301:7105:b0:38a:43c0:9a5a with SMTP id 5a478bee46e88-38a542fdb61mr3030810eec.2.1797417922284;
-        Wed, 16 Dec 2026 02:45:22 -0800 (PST)
-Received: from z790m.tailf09bb7.ts.net ([2400:4051:e0c3:e700:2b7a:319b:62ac:ce07])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ca5a3sm10737282eec.4.2026.12.16.02.45.20
+        bh=Hz2Dcn5C1JFZEr7K4bs3m5PktYZR7WXmFivwqzQtrb8=;
+        b=zbCVDR9nnRC82xjKAbpXg7RPDioNdnpz7O92kAr4asjqm42r5Gr6sI7leg1M/FrGZE
+         LHva5bxWu07Rmge0yG0RXD/wZ99TLX7rwvzALAoR4K9pRQCRXlSUEtMNIE3BsVnvkbzt
+         y5wkbEAgz7hYsT1GTLM+JHgNAy/zO0fb+2w4EcR2dWnP559Bt+fCVQDZHESoXfUmn5ym
+         YKuPKSN1rvnHARX9HJjXYbuUtUl2WieNRolmw6Q4pks8NeGgQ/wOebquuNrr2QeNxAQI
+         LHVj7RaeWcaSpaxOYlofyw0lwivsdAthTixHA5saxyGsyvKWhMIoPG/yE7rgYWkOUr3o
+         o6bA==
+X-Forwarded-Encrypted: i=1; AL+hErEzJNMIgKHmKgKgBJtWIxoxTkfkD6hplMMSnXv6j4JHc9jzxitD05sCt21S1wUgJEDpE9pkwXtftHe0XQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQtX3AfCHVkZtI69GwpmLDg3xK1v/4qdc3ILjSZZcfTce8V0vF
+	+OS11TnZnq/JoXi7otEmFVMPr4wx+JkfXAjkrJy+A7bzuOqYjNgOqZ/mt2OjA0GxoDoC7XBcyPV
+	aleenN0I=
+X-Gm-Gg: AZFdTZc9Je84voOwW+KGxXxLf7XkxPqRkKkGgeQWQEP8+ctXm9bGo4UFFccys+H2ZCS
+	LikrHNYgoFc0GwwRn+Vep27rF0fnLAZyzBiq6qBbWp6iRSyGyZvWF+kcsmESDd4tVkkTELXCWUI
+	u72PplX5Wvy0Mh8d/6AEKNX/p//5S6EcyV8B+ZEhS7YI24JElQkEyhhW19izCr887VaSKl2nF6z
+	w86ESAxDc2R1RT1WfGciJIQo7uJ3htFm5W3f+KZvCvQBnejgmjTl3k/632PQEQRyAlT7q2Bwnq2
+	nKD4ETMQI1ew42HMiVZWUqHxxFfQ4e6bWsCGPC8tfUXtgmMAsT+iQTzCyse5nVkAzOYmBDtjCv1
+	CYG4mcjwsULKOm7lmJ8FSuxF8awc5Wmq/MHgzBG6z0GMe+mgCMB7/pQbEr6RqjbsRfQzuhXjfL7
+	CDIBB0zcjtHQtK/GSF+RykQ+gEdj8p0QC/ngy2Zaxqz1Enua8yYrOcPIpoi+eGM+iScisM/6boo
+	1ZEVlV+Yn0OlOmJAMwYPsvK79WFqSzwk5wxmtoRMLxC9t2hmtKiqEGQCC40rKk6Gd3/li0Ca3io
+	+TB2l0Dlsu21ru1SU/heB8VDz4RppUooNp72E0sERY5auenDhDHwXSINJRypB5Zfy8DKApslSub
+	gAjX7kmivPJm2FtuRnXy2DyR5AdCPiuh1kLusDQ==
+X-Received: by 2002:a05:600c:8715:b0:4bc:8888:bef8 with SMTP id 5b1f17b1804b1-4bd936cfb62mr32602405e9.35.1797418030726;
+        Wed, 16 Dec 2026 02:47:10 -0800 (PST)
+Received: from localhost (p200300f65f125a0899534a4ad1e99e51.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:9953:4a4a:d1e9:9e51])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9286e05esm35532595e9.1.2026.12.16.02.47.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:45:21 -0800 (PST)
-From: Kenhou Iijima <kenhou@kenhou.net>
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: Jiri Kosina <jikos@kernel.org>,
-	Ana Veto <green.koala2979@fastmail.com>,
-	Denis Benato <denis.benato@linux.dev>,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH v6] HID: hid-msi: Guard against delayed 0x06 MCU ACKs
-Date: Wed, 16 Dec 2026 19:45:19 +0900
-Message-ID: <20261216104519.1032985-1-kenhou@kenhou.net>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215182941.774873-1-derekjohn.clark@gmail.com>
-References: <20261211082859.97967-1-kenhou@kenhou.net> <20261215182941.774873-1-derekjohn.clark@gmail.com>
+        Wed, 16 Dec 2026 02:47:09 -0800 (PST)
+Date: Wed, 16 Dec 2026 11:47:06 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Cc: Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, Ping Cheng <pinglinux@gmail.com>
+Subject: Re: [PATCH] HID: hid-core: sanitize user input in 'new_id_store'
+Message-ID: <ayJrYZZx5dsrZp2A@monoceros>
+References: <20261125-acpi-sanitizer-v1-1-44b4aa8c538e@thegoodpenguin.co.uk>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -102,19 +98,109 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7dlafbc3zc2jqhlr"
+Content-Disposition: inline
+In-Reply-To: <20261125-acpi-sanitizer-v1-1-44b4aa8c538e@thegoodpenguin.co.uk>
 
-Hi Derek,
 
-I have the v7 rebase ready on top of your v4 series with the two hunks
-adjusted as you described.
+--7dlafbc3zc2jqhlr
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] HID: hid-core: sanitize user input in 'new_id_store'
+MIME-Version: 1.0
 
-Since the kernel test robot already flagged the unused update_kobjects
-label in v4 5/9 (which breaks CONFIG_WERROR=y builds here as well), I
-wanted to check before posting: are you planning to roll a v5 of your
-series? If so, I'm happy to wait and rebase v7 onto v5 so Ana only has
-to rebase once; otherwise I can send v7 on top of v4 right away.
+On Wed, Nov 25, 2026 at 02:05:36PM +0000, Pawel Zalewski wrote:
+> Only accept 'driver_data' values that match an existing 'id_table' entry
+> within the driver. This makes the field mandatory if the 'id_table' is
+> defined in the HID module and disallows overriding pre-defined values
+> within the driver module with arbitrary entries from the command line.
+> This could lead to invalid access as 'driver_data' can be a pointer, hence
+> the user input needs to be sanitized.
 
-Thanks,
-Kenhou
+Also if driver_data isn't a pointer (but an array index) an unexpected
+value can result in bogous memory accesses.
+
+> Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+> ---
+> This patch was originally part of the series that tidied up the usage of=
+=20
+> driver_data [1] - however that did not go anywhere. I think out of the =
+=20
+> whole series this patch is the most important as it patches up a potentia=
+l=20
+> invalid memory access in the HID subsystem (as driver_data can be a =20
+> pointer).
+>=20
+> [1] https://lore.kernel.org/linux-input/20260727-mod-devicetable-hid_devi=
+ce_id-v3-0-980896ca283e@thegoodpenguin.co.uk/
+> ---
+>  drivers/hid/hid-core.c | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+>=20
+> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+> index 4a47deb9d833..4de6a0476d30 100644
+> --- a/drivers/hid/hid-core.c
+> +++ b/drivers/hid/hid-core.c
+> @@ -2666,6 +2666,8 @@ static ssize_t new_id_store(struct device_driver *d=
+rv, const char *buf,
+>  		size_t count)
+>  {
+>  	struct hid_driver *hdrv =3D to_hid_driver(drv);
+> +	const struct hid_device_id *ids =3D hdrv->id_table;
+> +
+>  	struct hid_dynid *dynid;
+>  	__u32 bus, vendor, product;
+>  	unsigned long driver_data =3D 0;
+> @@ -2676,6 +2678,22 @@ static ssize_t new_id_store(struct device_driver *=
+drv, const char *buf,
+>  	if (ret < 3)
+>  		return -EINVAL;
+> =20
+> +	/* Only accept driver_data values that match an
+> +	 * existing id_table entry
+> +	 */
+
+drivers/hid isn't doing netdev-style comments, so I'd put `/*` on a line
+for itself.
+
+> +	if (ids) {
+> +		ret =3D -EINVAL;
+> +		while (ids->bus) {
+> +			if (driver_data =3D=3D ids->driver_data) {
+> +				ret =3D 0;
+> +				break;
+> +			}
+> +			ids++;
+> +		}
+> +		if (ret)	/* No match */
+> +			return ret;
+> +	}
+> +
+>  	dynid =3D kzalloc_obj(*dynid);
+>  	if (!dynid)
+>  		return -ENOMEM;
+>=20
+
+Otherwise looks like the right thing to do.
+
+Best regards
+Uwe
+
+--7dlafbc3zc2jqhlr
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsibCgACgkQj4D7WH0S
+/k45BQf/S9bRKiU4jZMyJbPPjGr2Xu7gJGuVeyxnxXkDoU81l/icXcjQAbKdQh3X
+kY8hE5GTrM43mpBmeetf+BujUa5Bzk34SX9JOaPItIHeIqR0cjejQ+LKhneKYABb
+Ie5o+bRHKfGdAijwdrt561PfGNcSwobWSdGS4n4qJ8avt9dXygyvO0t7mwjsXwO+
+MhXPgApaGKTVywKHgtphLQU3rfDI2/RA/G0Z2oX+wyhnFL24uBa1Iuxah8IwbjB+
+5Dm2ng38NzwWSMMlMostlDBqBE1sflvf9lRV3qMvVnrpELZOUK+/GmWl4rz6oSTC
+iLu1dcRN6smeDZ//FD7/6EWhuOx2+w==
+=IVC9
+-----END PGP SIGNATURE-----
+
+--7dlafbc3zc2jqhlr--

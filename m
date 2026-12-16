@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440762;
-	b=SrKfNJ5DMBuc+KYZIcqzqz9Rdl4V99Edm/FyvqU7OW7+hjYoVK/HbfrGUpv6op/ezUEO
-	 BnWpoISg4RIfr5cX+YHFvWH/RNNDQpa+GjmMOsImZpHUD+BVQ4WU3QPEvm22k2V4YOyK9
-	 /sp2L3Vo9kUb6bmryTdaOpQz6othoDpXsFaMFIBsGNtrDy9W/YGb1+HNyZ4i2IruDbk4P
-	 AcGQ3+8KhKNGCH7+vo0WhVrY7CotKe5XohH9MB0bv0xgzONqPhlxQio+oX6XpgwbI7jlT
-	 Y2r5HtNcB9j57Aoyud/n9NHvqVk+VbDqO3hXRqzJPvMzwedr7WNlJXzpo16quCxw6Bw==
+	t=1797440779;
+	b=wb8MBuxJClSmyeZpEPSfZUqrZkBnBdtNPbNi2ui4vAVkSU8dLDqTrrkgHVSkW776qHF3
+	 lsX6/alRuxyX5ImgIpnlSQDxdXBHdxRhoapf8JwJ14yGdCGsjh6HkKSBsWxO11QREhbzp
+	 yMClmbUS9DMqcK0tYuXE+jfJC3rKHz7pMrrcx+KSsZkzr6Mqk31zzixmX68GEk1gvJLwu
+	 sBxafYZdcJgDIaCWoIMWnbL03HUvu6nqFe17kKsWJDeFTFqFb/pEMvYO75DP6lpGVrpch
+	 j5RVLM+nIpinEIcFaa1liL+Zd20PjSuOSR3e+EZ7c4TS6P/v+UypVGKS2zH4FtnGoLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440762;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PUBzQEblvYhBXAqy2ZmFpuKHuUd6GV8gt+kO9Pbop2M=;
-	b=sI+i8/bvu7C0/FC9Fts+2Bj5Ih4mUurXWRB4J5YRfkWK1podOwDacDLt4wL22Qae+wNK
-	 m2CoEQey7J6Lhz76IZlPsx/WyFUXIQJcblGMcItKXxdNXqaxSeIIeLrng4iE6teqWzXqQ
-	 O8KXFnm9tHhySg/J6smnniWtXzTUCQ7ZmU93ToziE/06/qLQwbh71xHDA9IkSVb1kuzZn
-	 qdH4vzC1TxVEYtRwAkTjJ2SgbAPJhwDGv965AQycj6r9I3WtH3ZGexWU1jNI8GmSmwP46
-	 JALk8A+bg0VMuwcDYbeor6+Bk+/cNsB+b2OyaLy+8Ui6s7ZxoAABDSZiT0SlqaPFnwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440779;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=knECQROIPOiDuMnUP5PLwIgpEe3hTbG3HEauu292dK0=;
+	b=BE22equy9qsCb8ZpfrZeXwSzEMBRW1F4ZtghSDYipl0iv7UaGEqfv4ZYM9ZVtshnsxB7
+	 waTZFJzzwQZsdKGLab1po7YZuVBAEvl6SUz8XuXvcKjx07bXJw5wnImpnB5slicwhTwlF
+	 afQi/MnrBtbRK9najzSRBgtnBkSkAQhcm1lnm4V55vtm0k3QoNlVCThmVyM5lydJdJDtx
+	 lQKSexGrI9QspN4diJXUW2GJYi/YflMTXrjzsFL6XeRIIT/52bcplB2X5yHit4oJoL5Il
+	 +GxMkRDuxC65/JEkK0FT0rLOykdkVOXL2SMW6BkWTGamE88FexVnd0r0ePojlKfisrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9oeF7u3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUkj2VVi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB060606A32E;
-	Wed, 16 Dec 2026 17:06:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC4F606A329;
+	Wed, 16 Dec 2026 17:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9oeF7u3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 798181F01562;
-	Wed, 16 Dec 2026 17:05:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUkj2VVi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61991F01562;
+	Wed, 16 Dec 2026 17:06:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440762;
-	bh=PUBzQEblvYhBXAqy2ZmFpuKHuUd6GV8gt+kO9Pbop2M=;
-	h=From:To:Cc:Subject:Date;
-	b=X9oeF7u3cDrhWjSHJv6LwyVr6Lqzqqyf7IYU6msrzx61CBAQbXj4JuTleXjqPdYoI
-	 vCj26kphVbRim539+n9E2KURHPO2Kpkj1tHy6K7nagsNZ0ttlHPCqBPxjGHM4Ial5/
-	 vw2o4O+REtn1XEgrK1O1WzmcsHqdjBEGpqGRlyAkq/UFc1H3Qqp7Lyyvugn8iqNQDs
-	 v7MN9j9mh3SoDJLp4dCb3e2udrNIAVWxs0sRzvzGieISRCBhc/ihzka3VqclwvzNz2
-	 nkW3WIiB/Kr/u20NEmhCImu/nVdiSppgUWnHNtBU704J5USMPSJZtSa6/nW0Zv78l6
-	 mFR+FzyWZtn8Q==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Adrian Fluturel <fluturel.adrian@gmail.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Archana Patni <archana.patni@intel.com>,
-	Carlos Song <carlos.song@nxp.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Ye Xiang <xiang.ye@intel.com>
-Subject: [PATCH v3 0/3] iio: Fix I3C DMA buffer alignment and HID sensor sample length checks
-Date: Wed, 16 Dec 2026 17:05:33 +0000
-Message-ID: <20261216170556.2647145-1-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+	s=k20260515; t=1797440779;
+	bh=knECQROIPOiDuMnUP5PLwIgpEe3hTbG3HEauu292dK0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OUkj2VVigqnEJSQrAd3Fjw08IKKJ09LENxONHOCPXzr5ityS6NKNlo9GbR2udariK
+	 wuR8+kBLedkaDc/qNvgE1mE7ZikeRlNC5F7RRYI5ksnueFNjN76iLNBFrVb17dJY0P
+	 NdJITKuc8bFQ8IwetWTD5VD/QNjyDM8iEGAMkUK4SlQEI+gx/LMgI+mT+jqMJBE2BX
+	 IhhB6WOKANAPWqBAMNGogjW/n4rJ2WSCPmRGkBQ9rj+dKgpVusRUIRyiJnogFaJqw/
+	 K0mqPcC9KZBqtYSNm1Ys4iV1kR+KxVLjoNX3tlGGRUJ2pFvDIKW3k7R66ErMeUJ9+9
+	 VZ4/+ZQqtnMRA==
+Message-ID: <sashiko-outbox-273562@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 04/19] USB: serial: Register USB drivers with their
+ owning module
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Leon Romanovsky" <leon@kernel.org>
+Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,61 +61,48 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 17:06:18 +0000
 
-These issues were reported by Sashiko.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] USB: serial: Fixes trailer cites 68e24113457e instead of
+  765e0ba62613
+--
 
-This v3 updates the three remaining patches from IIO batch 2 following
-review feedback from Andy Shevchenko and Acked-by tags from Srinivas
-Pandruvada.
+commit 8918284ecc45e1370800262dc03dd63936239704
+Author: Leon Romanovsky <leon@kernel.org>
 
-v2 => v3:
- - Rebase onto latest linux-next
- - mmc5633 (patch 1): use guard(mutex) scoped to case IIO_CHAN_INFO_RAW
-   per Andy Shevchenko
- - hid-sensor-gyro-3d (patch 2): fold Acked-by from Srinivas Pandruvada
- - hid-sensor-press (patch 3): add missing Fixes tag for the timestamp
-   channel commit and fold Acked-by from Srinivas Pandruvada
+> USB: serial: Register USB drivers with their owning module
+>
+> The USB-serial core allocates each USB driver on behalf of its serial
+> module, which deregisters and frees it during module exit. Registering
+> through usb_register() instead identifies the USB-serial core as its
+> owner, so a module reference does not retain the driver's allocation.
+>
+> Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver(=
+).
+> Keep the module name separate from the USB driver name so built-in drivers
+> also link to the correct module.
+>
+> Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_=
+drivers()")
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-v1 => v2:
- - Rebase onto latest linux-next
- - Drop already-applied patches (hx9023s, ad74413r, mcp4821, mcp3911),
-   confirmed false positive (kxcjk-1013), and patches awaiting driver
-   owners (scmi, hid-sensor-rotation, hid-sensor-accel-3d)
- - mmc5633: place __aligned(IIO_DMA_MINALIGN) only on the first DMA
-   buffer at the end of struct mmc5633_data per Nuno Sa
- - hid-sensor-gyro-3d, hid-sensor-press: handle 4-byte samples via an
-   explicit case 4: with default: return -EINVAL, and require
-   raw_len == sizeof(s64) for timestamps per Jonathan Cameron
- - hid-sensor-gyro-3d: add Fixes tag for the timestamp channel commit
+[Severity: Low]
+Should the Fixes tag cite 765e0ba62613 ("usb-serial: new API for driver
+registration") instead?
 
-Cc: "Nuno Sá" <nuno.sa@analog.com>
-Cc: Adrian Fluturel <fluturel.adrian@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>
-Cc: Archana Patni <archana.patni@intel.com>
-Cc: Carlos Song <carlos.song@nxp.com>
-Cc: David Lechner <dlechner@baylibre.com>
-Cc: Frank Li <Frank.Li@nxp.com>
-Cc: Jiri Kosina <jikos@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org
-Cc: linux-input@vger.kernel.org
-Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: Ye Xiang <xiang.ye@intel.com>
+68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()=
+")
+only switched udriver to a dynamic allocation and left usb_register(udriver)
+unchanged.
 
-Lee Jones (3):
-  iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
-  iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
-  iio: pressure: hid-sensor-press: Validate raw_len before reading
-    samples
+Calling usb_register(udriver) from usb-serial.c was introduced by
+765e0ba62613 ("usb-serial: new API for driver registration"), which is when
+udriver started recording usbserial as its owner and mod_name:
 
- drivers/iio/gyro/hid-sensor-gyro-3d.c   | 29 ++++++++++++++---
- drivers/iio/magnetometer/mmc5633.c      | 42 ++++++++++++++-----------
- drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++--
- 3 files changed, 66 insertions(+), 25 deletions(-)
+  Fixes: 765e0ba62613 ("usb-serial: new API for driver registration")
 
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-usb-fixes-=
+v2-0-a9e33604eecc@nvidia.com?part=3D4

@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440790;
-	b=xlEMMhkv/PXI+LIrwBEeT1hRQKRsc/vTb5jX6+tT+s4TIha2JvCqgOQuq0OwKxwkf0+C
-	 pGd1vGxAvll279qTw9xhTRxV5ohG1v013Xwe6KOidrO1NeGYWStOogunneLAzJWLH/Ffh
-	 H+kMRt9kSKDr+mYqS+8RWX/evzudC3HXJmFtEcAPQAT50zLLtcjVKXwaRi6ZbJXHBOfsx
-	 Q7pjxxiEtRSZDhXAGWxBZcIRXrGIz7aNdGVH7F8vOo1PqQ5DCjHBcS3gR7zfvUkSIs9hl
-	 7Gw6L1/RNE6C3CX160g7cVFf6W3gvFwBjg46TkPWiDAoIL0zsVU5vY/Ju3TC0QOddBQ==
+	t=1797440893;
+	b=dGeVo7Egts7Fvpjr4aTtG2JQzy8gdd05CP/6e4nQ0CEebyKK2GMSp6FEwxcP1dWsGYcO
+	 wtmhA1PJ0zpCoGALhj3Bp8LY4YHU4E5swD9S86ATcl7s1vJs5rjKwIYXJcp2owNfMJLxJ
+	 khBbHVIabARnGMdbVTr4lwHWNUezrm5/h/fa4JfO7Rz2YgJSGaLp2E091RpXzgICbZrbI
+	 f3tlZ+BqZAupPZy87TyUeRcTLGmVhaRsitUIcF2o1pjja65NvIQSI0VSk4bMBZiAsXUhx
+	 oO0B7kTeeTy7IIGmBtfXX5LCvPOtG/N+7GWw0khlDP91ry0coaz7BEkMFxJK1vP4PLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440790;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3X/3n9B1mJHMyw9lKtDetyJzbpKB+8PcKo+j3sByErU=;
-	b=nmiwqxHayF8jq10ijBnM+/2SwumvE0Seh/WP9gwoE/fow0pJanpIGGCulGePnHjOibu/
-	 EgtEcfk2WTOC5Wf1TNIVF8E49f2usMblDaZXXVH7jPWQ909/Y8v5yBswmzyPFg02MaJvh
-	 XtH07NZKbaSFiBnwvYDgff62IMYeCY7AHf1LndD0WtIioyePl7T6wik2RTlQpLDuYm48g
-	 MvkMM6k0PhzjAfWZHXrqiXYMK227ABuaRFpgmHiLrizbqlxzR9N6zKyFSy+N4/Ui5sgXP
-	 RDLRvnZQRiXvUL9cTYYsFT+hUlPXyjuXcfXvZ8NFaHs3GJFPYKnMRonH85F9tz9GGFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440893;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kES8ge869T5WwWHqP3x4gpzlmGQnlMylXLVEFedr2w4=;
+	b=u6IDV8giCCapigL7S0/0y00glGfABWZcitwhoAJfEriusABjD8Jr4Iasl9VAhUBU/KVe
+	 zbjY8dOVUSdS8ZwJqo49GVrCxBcOYA1GJWDKR11SJ3hB5eo4/tOGerihnzRl7W8xaOmTI
+	 Nh7cLinKdAIKPug185aygR87ZupyiM5dkUCcmlXxZZL/Mbak11to711NEH8ZZu3iwJuJD
+	 hrwyi4dfPD5kWbPH9q2kzf+Mo8dpwFq3A9gYxi6shpD4zcLaPmLcTzQ7meh4kLUt/S05u
+	 gTH20GSwfTrdyo7tctpEkxwd5ac1TVCcTrEyPsU7xQCiD6waRdeL7eILvmAwwVbHAjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5r9MkZl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJ+a2Z5J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C299606A31D;
-	Wed, 16 Dec 2026 17:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691EE606A324;
+	Wed, 16 Dec 2026 17:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5r9MkZl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04CEE1F00936;
-	Wed, 16 Dec 2026 17:06:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJ+a2Z5J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E6D1F00936;
+	Wed, 16 Dec 2026 17:08:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440790;
-	bh=3X/3n9B1mJHMyw9lKtDetyJzbpKB+8PcKo+j3sByErU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k5r9MkZl+/ia3j10vs/PWVwcJLv3dLcnRYmEPeO26D3cWdHUYghcEBPLIJxbHQtFu
-	 BacsNhdMk+VRlBBqOWCy4kbqxCBAsZJpFSCAMUtLKGtCS6w2SN6kn6oNkXdSMznZK1
-	 7h+EkTk3RIpQafE93oRsDL7x/Tp3T5EWbPTPaeGw8y7TQaqxjSi45Bqruegrxbf2VA
-	 jchwSCzbH7bwT621vHBd0L6ISVOJKTR/mX65jc1myJUwx6ViTnCSaoCCzpodr6Fsu1
-	 tKBE6Gw8rmfRYeyUJ96k3EVFU5TqbxXHBEYLEPEPMNshGn3YcwZhgwiFA64VNTHJNo
-	 1Q6RApBTSNriQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jiri Kosina <jikos@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
-	Archana Patni <archana.patni@intel.com>,
-	Ye Xiang <xiang.ye@intel.com>,
-	linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/3] iio: pressure: hid-sensor-press: Validate raw_len before reading samples
-Date: Wed, 16 Dec 2026 17:05:36 +0000
-Message-ID: <20261216170556.2647145-4-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216170556.2647145-1-lee@kernel.org>
-References: <20261216170556.2647145-1-lee@kernel.org>
+	s=k20260515; t=1797440893;
+	bh=kES8ge869T5WwWHqP3x4gpzlmGQnlMylXLVEFedr2w4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CJ+a2Z5JtUmQMg4uvvSoVBhskjOtYjv7dor4mBsm7L6MOcFAoHHZIxCzUx9qKzfva
+	 bl6SntwOucBC15+ZZFSN53ispYG7avKy2AENlDZWS+jU7ycMzTzygYlXlPumSJSO1P
+	 i57t1aLTol+mfHqPmNI3XUqwpqiaP2sk6pEX4krVnoys2JyVOg9VxkB37kq3yO8ueZ
+	 BZMt7bxXERGcmMvvZpADAohaBL1Iop/yL2GUZKBPqNR0jQn9aHQcbK+cpfQ1Hu6v7X
+	 khgZLpLOjZXXxMQznIXdrCxnB6pepgGGeG7IRi9Ygx2g+ObJmb+zVIHPOJvCAwsWhk
+	 8l0CwCDyI5AUA==
+Message-ID: <sashiko-outbox-273566@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 06/19] USB: Reject usbfs connect requests for
+ unregistered interfaces
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Leon Romanovsky" <leon@kernel.org>
+Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261216-usb-fixes-v2-6-a9e33604eecc@nvidia.com>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-6-a9e33604eecc@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,78 +61,50 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 17:08:12 +0000
 
-press_capture_sample() unconditionally dereferences raw_data as u32 or
-s64 without checking raw_len, causing out-of-bounds reads on short HID
-reports.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] USB: Fixes trailer cites unrelated commit ef0ff68351be
+--
 
-Handle 1-, 2-, and 4-byte pressure fields explicitly (returning -EINVAL
-on unsupported lengths), and require raw_len == sizeof(s64) for
-timestamps.
+commit 288c4814ae8c14b38cbec009a68fd40a8da8565f
+Author: Leon Romanovsky <leon@kernel.org>
 
-Fixes: f64a799b8a49 ("iio: hid-sensors: Added Pressure Sensor driver")
-Fixes: 3304d2b69a36 ("iio: hid-sensor-press: Add timestamp channel")
-Closes: https://sashiko.dev/#/bug/linux-47e5af2a-d772-46e3-a9ec-eef6a3b60420
-Cc: stable@vger.kernel.org
-Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+> USB: Reject usbfs connect requests for unregistered interfaces
+>
+> USB core does not register DT-disabled interfaces, and an interface whose
+> registration failed stays in the active configuration. USBDEVFS_CONNECT
+> still asks driver core to attach a driver to such an interface:
+>
+> proc_ioctl()
+>   device_attach()
+>     __device_attach()
+>
+> The interface has no driver-core private data, so the request
+> dereferences a NULL pointer.
+>
+> Return -ENODEV for an unregistered interface. An interface claimed by a
+> sibling driver keeps reporting -EBUSY.
+>
+> Fixes: ef0ff68351be ("driver core: Probe devices asynchronously instead o=
+f the driver")
+> Fixes: 654888327e9f ("driver core: Avoid binding drivers to dead devices")
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-v2 => v3:
- - Add Fixes tag for commit 3304d2b69a36 ("iio: hid-sensor-press: Add timestamp channel")
- - Fold Acked-by from Srinivas Pandruvada
- - Rebase onto latest linux-next (no functional change)
+[Severity: Low]
+Is the first Fixes tag accurate?  Commit ef0ff68351be ("driver core: Probe
+devices asynchronously instead of the driver") only changed async driver
+probing in bus_add_driver() and __driver_attach(), and did not touch
+proc_ioctl(), device_attach(), or __device_attach().
 
-v1 => v2:
- - Use an explicit case 4: with default: return -EINVAL and require
-   raw_len == sizeof(s64) for timestamps, per Jonathan Cameron
+The unguarded device_attach() call in proc_ioctl() comes from 885e97478bf9
+("USB: repair USBDEVFS_CONNECT ioctl"), and DT-disabled interfaces were
+skipped during registration in 01fdf179f4b0 ("usb: core: skip interfaces
+disabled in devicetree").  Should the first Fixes tag be replaced with:
 
- drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+  Fixes: 885e97478bf9 ("USB: repair USBDEVFS_CONNECT ioctl")
 
-diff --git a/drivers/iio/pressure/hid-sensor-press.c b/drivers/iio/pressure/hid-sensor-press.c
-index 8b41e1461993..2df8275e0432 100644
---- a/drivers/iio/pressure/hid-sensor-press.c
-+++ b/drivers/iio/pressure/hid-sensor-press.c
-@@ -8,6 +8,7 @@
- #include <linux/platform_device.h>
- #include <linux/module.h>
- #include <linux/slab.h>
-+#include <linux/unaligned.h>
- #include <linux/hid-sensor-hub.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/buffer.h>
-@@ -181,12 +182,27 @@ static int press_capture_sample(struct hid_sensor_hub_device *hsdev,
- 
- 	switch (usage_id) {
- 	case HID_USAGE_SENSOR_ATMOSPHERIC_PRESSURE:
--		press_state->scan.press_data = *(u32 *)raw_data;
-+		switch (raw_len) {
-+		case 1:
-+			press_state->scan.press_data = *(u8 *)raw_data;
-+			break;
-+		case 2:
-+			press_state->scan.press_data = get_unaligned_le16(raw_data);
-+			break;
-+		case 4:
-+			press_state->scan.press_data = get_unaligned_le32(raw_data);
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
- 		ret = 0;
- 		break;
- 	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
-+		if (raw_len != sizeof(s64))
-+			return -EINVAL;
- 		press_state->timestamp = hid_sensor_convert_timestamp(
--			&press_state->common_attributes, *(s64 *)raw_data);
-+			&press_state->common_attributes,
-+			get_unaligned_le64(raw_data));
- 		break;
- 	default:
- 		break;
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-usb-fixes-=
+v2-0-a9e33604eecc@nvidia.com?part=3D6

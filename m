@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410501;
-	b=EDwgAp4zXRu7CircrJrDwEQGSYBTGpSWcE5tixts3N0qyGOK4xWe5VfnqVUy/vQsl5NR
-	 1ymVVSZqV/UU565Q+OhOvvvUHIdK3uNWf8lKfFushpVzwyiPIwaMdt3zL6osB0OR4djme
-	 XnBfYGWoweZ0u4tvSrOgexeRKYSQBt0OHd+aYaxZTWgBM2yQO28kVfCyA26x4Qen+l+Zg
-	 3K1xP8PzXiCag5XOweAjpMU8FuHU/BzDdmL7Txc3v4RPACiW78/9pS7bf5Yw0xzfdk9rs
-	 PuK11+Wz/he+o68OvM61X3Dyh1/6+cfT+gmhgs5bC95uJnYwC7nyfg49Z5gt6aSoKCA==
+	t=1797411236;
+	b=wXsZrCNmGxvvMUjHMReGtajcyVOMp3vfKHobIqmaNcccfdqeHzrddvm+RY9TEhp+G4iJ
+	 29OFXU8SwtHFtkhJ7m3n5YM9S9d34ZeBbAACUMSIAWDyux3+xeot8n868JDovtWySmWur
+	 RlcdBs154O6A+u61D/mJ+brFI4fAyZeinEhCgQwV28smyUsc2YPB40cRwdV/sp8gMf29u
+	 Lom0SSMs/BsEHIOB1z9jRxK1eC3P4WanKXFJNK6/2M0aVKVpfiqFWPsKlEqqjqfBpoD9s
+	 12M2yf3vqVuAk6HWvnYXrEBcsPVcYq5ui82AE1N3dlGE+YxD1WVUK1VmFcBWNRKb95Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411236;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aIUzBqoTur22iRUv+D+Dy5bcI5VRk+2aQ1EQhFdK7V0=;
-	b=BtEGNZpUAonJVOjb3z8ZHWsDPCN8AuXhJf9UIFC0SXVTxeBrG55jwc1Sbcwdj1tstImn
-	 ZsVFXZlJueEHkRxG9t69uzv/dFCHJumy10ejcI4hNHNsPFLPfmZpM0m7Jpj5R//3YVZSj
-	 LtADmWHqhcqlV0SpezRuaGqtALQnBbeBdpw6wximS4CkbuwtttVpdb4yNTb2FZJleMLY/
-	 LfM5hS7e6yvEMxMt5JmUccv4YNUEX9fTR/DrGAj8hVTTT5jmd3LIwTMZk95SbutQKNPuL
-	 +N+8S50JlxH/GPXKcbz8qbEHHI5wJJr1/b9XG4N1TE+ZcajnA+ZugJto88z9lzcEbHA==
+	bh=So/vgctFbP/0FvavtjoPS68gw4EGIp+ubR1UfZUJ2mQ=;
+	b=Y9ctdmwjDs0zVyJ6y63R2RZbko/Y1itNV1K549Y03XWLeT5R8eboPvdiknvv1jpCpbxh
+	 juA5Uyz7pEcT7xCbpxrcQENGK/2pKHcLxMrStOq7xgHO0znMuehxz0OgIpn8Ug6y/SI0z
+	 y2A8FTee5QaouFoTqh7iASGT7/6a6j1+dh5jvGrtZVM2ukSmveEk7Wppy5YBJ/QrilQEI
+	 urkVnqRPSrEx7kcm3K2sHrqih5/b1EGH1HzOQS00Zg0eW5qlvyPssaHy4Oq4WU5oBYbxT
+	 9znD5RUOnPhcAP3mfEcM6fVCylStrCq5ybtqsATcjd/P8cdDCkm2dmXnsJ2TxkpB/oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Knr3ZocV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3VcR54A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2676606A31F;
-	Wed, 16 Dec 2026 08:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC09606A31F;
+	Wed, 16 Dec 2026 08:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Knr3ZocV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1951F01562;
-	Wed, 16 Dec 2026 08:41:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3VcR54A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E981F00936;
+	Wed, 16 Dec 2026 08:53:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410501;
-	bh=aIUzBqoTur22iRUv+D+Dy5bcI5VRk+2aQ1EQhFdK7V0=;
+	s=k20260515; t=1797411236;
+	bh=So/vgctFbP/0FvavtjoPS68gw4EGIp+ubR1UfZUJ2mQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Knr3ZocVmoM+uEOGU6jlk9KfFf5ZtpfyNGCzWMbS1vg6MZdGSzbvTPhog2ENJO3K8
-	 w/dEwrLc/rQ5ylMYwArPYGv6S0tG60+EH6Li8bC4ZGsxMUsA6v9qrQj2aC3n9qacoC
-	 GF37fvEvVDTiCqYWMxeOBfM2USa2D2x52Uier2igd2dabeGYN7X1Ez6cFbE35sf2Ax
-	 KiOzcUnjo9HEPr0OcLSvLV/7nQqw1+Cp5j7uzHDcBpdK2Qqt7MZVaDUkRDoI4g+1QO
-	 x3Huw5/NsX1g8Bz5KDCFZHKkIt1bNcDcm3R2wTYoD8N1nM5Dy3pX3iV4nycdjC2bgQ
-	 xmiBuBtt8gv1g==
-Message-ID: <sashiko-outbox-272537@kernel.org>
+	b=k3VcR54AJ/rUNwD7U0ZNYIkW3UR3eVqZs7Nazr8YzzvNnrII1Co5We66Zq+oXsNUR
+	 28OTnKEphfwyzLwpT9KNP9q4unF7rAVbO8hEYBUUGJRy16pdY1ShYZkgPOIr9/vBXl
+	 y7Axbh2vj04rKGA5NgXixzzNGRqo1fh1GVDNKlxksjEG6K4ZJDTr6Imj5yUQ8ZzDXC
+	 SOKWyMyYfIpBnAqeCC407yqqgm59HILi26AlJU43le4Q1LXrK6fC7BDcZJ+3Dmim8p
+	 5mmsBqenCPHfD5ql3aW8ma2GgD2jmCI2KDZY541iHcs6F5LFXgYmSV8uUpVrdsRtor
+	 TugFMJSrUNjzQ==
+Message-ID: <sashiko-outbox-272574@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 5/6] Input: add Jadard JD9365TX in-cell touchscreen
- driver
+Subject: Re: [PATCH v8 6/6] backlight: add VIEWE 7KF82 I2C backlight driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: Hefei <3066883572@qq.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-input@vger.kernel.org, linux-leds@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <tencent_A2E9571CB57A1CEE83CD4AFF7B9590F3C905@qq.com>
+In-Reply-To: <tencent_DD1F84AD4F79BF76A81DE34D1FDE5657DF08@qq.com>
 References: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
- <tencent_A2E9571CB57A1CEE83CD4AFF7B9590F3C905@qq.com>
+ <tencent_DD1F84AD4F79BF76A81DE34D1FDE5657DF08@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,348 +60,105 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:41:40 +0000
+Date: Wed, 16 Dec 2026 08:53:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] input: jadard: zero frames emit 10 phantom touches in
-  jd_report_touches()
-- [Medium] input: jadard: permanent regulator enable blocks shared rail
-  power-off
-- [Medium] Input: jd_hw_init() clobbers resolved coord_addr on recovery
-  failure
-- [Medium] Input: asymmetric reset GPIO and regulator teardown in
-  jadard_tp_probe()
-- [Medium] Input: unbounded synchronous jd_hw_init() retries in
-  jd_poll() stall workqueue
-- [Medium] Input: power-on order, missing POR delay, and reset glitch in
-  jadard_tp_probe()
-- [Low] input: jadard: jd_poll() leaves active touches stuck on
-  I2C/power failure
-- [Low] input: jadard: jadard_tp_probe() silently drops valid
-  poll-interval
-- [Low] MAINTAINERS: JADARD JD9365TX entry is out of alphabetical order
-- [Low] Input: naming conventions, manual endianness, and unused code in
-  jadard_jd9365tx
-- [Low] Input: missing min and max sysfs poll interval bounds in
-  jadard_tp_probe()
-- [Low] Input: Kconfig claims IRQ mode fallback while driver
-  unconditionally polls
+- [Medium] backlight: viewe_bl_i2c does not disable backlight on driver
+  unbind
+- [Low] backlight: viewe_bl_probe() registers device before initial I2C
+  write
+- [Low] backlight: viewe_bl_probe() omits i2c_check_functionality()
+  check
 --
 
-commit 2f48a544ec43ec33bd4273f5c4438295aaa5fcdf
+commit dfd2939fd56a39bce154cdaa40037889a1e07002
 Author: Hefei <3066883572@qq.com>
 
-Input: add Jadard JD9365TX in-cell touchscreen driver
+backlight: add VIEWE 7KF82 I2C backlight driver
 
-This commit adds a polling I2C touchscreen driver for the Jadard JD9365TX
-in-cell controller, along with Kconfig, Makefile, and MAINTAINERS entries.
+This commit adds an I2C backlight driver for the VIEWE 7KF82 DSI module,
+writing brightness values 0..255 to register 0x86 of the panel MCU at
+address 0x45.
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index fcfe563623703..e56c8811f9873 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -14322,6 +14322,7 @@ M:	Hefei <3066883572@qq.com>
->  L:	linux-input@vger.kernel.org
->  S:	Maintained
->  F:	Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.y=
-aml
-> +F:	drivers/input/touchscreen/jadard_jd9365tx.c
-> =20
->  JOURNALLING FLASH FILE SYSTEM V2 (JFFS2)
-
-[Severity: Low]
-This isn't a bug, but the JADARD JD9365TX TOUCHSCREEN DRIVER section is out
-of alphabetical order in MAINTAINERS.  It sits after JAILHOUSE, JFS, and JME
-instead of before JAILHOUSE HYPERVISOR INTERFACE.
-
-> diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscree=
-n/Kconfig
-> index 9b9ae8ac3f7fd..3061aee366f91 100644
-> --- a/drivers/input/touchscreen/Kconfig
-> +++ b/drivers/input/touchscreen/Kconfig
-> @@ -527,6 +527,18 @@ config TOUCHSCREEN_IPROC
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called bcm_iproc_tsc.
-> =20
-> +config TOUCHSCREEN_JADARD_JD9365TX
-> +	tristate "Jadard JD9365TX in-cell touchscreen"
-> +	depends on I2C
-> +	help
-> +	  Say Y here if you have a Jadard JD9365TX in-cell touchscreen.
-> +	  The driver polls over I2C when no interrupt line is wired.
-
-[Severity: Low]
-Does the Kconfig help text match the driver implementation?
-
-jadard_tp_probe() never inspects client->irq and always sets up polling via
-input_setup_polling(), even on boards that wire the optional interrupt GPIO
-documented in jadard,jd9365tx.yaml.  Either support interrupt mode when
-client->irq is present or state that the driver always polls over I2C.
-
-> diff --git a/drivers/input/touchscreen/jadard_jd9365tx.c b/drivers/input/=
-touchscreen/jadard_jd9365tx.c
+> diff --git a/drivers/video/backlight/viewe_bl_i2c.c b/drivers/video/backl=
+ight/viewe_bl_i2c.c
 > new file mode 100644
-> index 0000000000000..1f8936459d9cb
+> index 0000000000000..bef7ab3e0415d
 > --- /dev/null
-> +++ b/drivers/input/touchscreen/jadard_jd9365tx.c
+> +++ b/drivers/video/backlight/viewe_bl_i2c.c
+> @@ -0,0 +1,83 @@
 
 [ ... ]
 
-> +static int jd_get_chip_id(struct i2c_client *client, u16 *id)
+> +static int viewe_bl_probe(struct i2c_client *client)
 > +{
-> +	u8 rbuf[2];
-> +	int ret;
-> +
-> +	ret =3D jd_read_reg(client, JD_SOC_CHIP_ID2, rbuf, sizeof(rbuf));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*id =3D (u16)((rbuf[1] << 8) | rbuf[0]);
-> +	return 0;
-> +}
-
-[Severity: Low]
-A few minor convention and cleanup items across this file:
-
-Input subsystem convention prefers naming error-only variables "error" or
-"err" (as jadard_tp_probe() does), while jd_get_chip_id(),
-jd_resolve_coord_addr(), jd_hw_init(), and jd_poll() use "ret".
-
-This file already includes linux/unaligned.h, so jd_read_reg() can use
-put_unaligned_be32() and jd_get_chip_id() and jd_section_ready() can use
-get_unaligned_le16() instead of manual byte shifts.
-
-Finally, struct jadard_tp stores reset and poll_interval_ms even though they
-are only used inside jadard_tp_probe(), i2c_set_clientdata() is never read,
-and the linux/of.h and linux/slab.h includes are unused.
-
-[ ... ]
-
-> +	if (jd_section_ready(ts->client) && !jd_resolve_coord_addr(ts))
-> +		return 0;
-> +
-> +	ts->coord_addr =3D JD_DEFAULT_COORD_ADDR;
-> +	ts->touch_data_size =3D JD_TOUCH_DATA_SIZE;
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can jd_hw_init() permanently clobber a previously resolved ts->coord_addr
-during runtime recovery?
-
-Inside jd_section_ready(), a single transient I2C read error aborts the
-wait loop and returns false.  jd_hw_init() then overwrites ts->coord_addr
-and ts->touch_data_size with JD_DEFAULT_COORD_ADDR and returns 0.
-
-Because 0x20011120 is readable ERAM once the backdoor is open, jd_poll()'s
-retry read succeeds and never retries jd_hw_init().  On firmware whose
-coordinate table is not at JD_DEFAULT_COORD_ADDR, touch input is lost or
-corrupted until driver reload.
-
-[ ... ]
-
-> +static void jd_report_touches(struct jadard_tp *ts, const u8 *buf)
-> +{
-> +	u8 finger_num =3D buf[JD_FINGER_NUM_ADDR];
-> +	unsigned int i;
-> +
-> +	/* Discard obviously invalid headers instead of clamping to max. */
-> +	if (finger_num > ts->max_points)
-> +		return;
-> +
-> +	for (i =3D 0; i < ts->max_points; i++) {
-> +		const u8 *c =3D buf + JD_TOUCH_COORD_INFO_ADDR +
-> +			      i * JD_FINGER_DATA_SIZE;
-> +		u16 x =3D get_unaligned_be16(c);
-> +		u16 y =3D get_unaligned_be16(c + 2);
-> +		u8 w =3D c[4];
-> +		bool down;
-> +
-> +		/*
-> +		 * Slots are fixed; inactive contacts report 0xFFFF/0xFFFF.
-> +		 * Do not gate on finger_num, or a lower slot lift drops a
-> +		 * still-active higher slot.
-> +		 */
-> +		down =3D x !=3D 0xFFFF && y !=3D 0xFFFF &&
-> +		       x <=3D ts->prop.max_x && y <=3D ts->prop.max_y;
-
-[Severity: Medium]
-Will an all-zero coordinate buffer emit 10 phantom touches at (0, 0)?
-
-When jd_hw_init() falls back to JD_DEFAULT_COORD_ADDR before ERAM is
-initialized with 0xFFFF sentinels, buf reads back as all zeroes.
-finger_num =3D=3D 0 passes the header check, and down evaluates to true for=
- all
-10 slots because 0 !=3D 0xFFFF and 0 <=3D max_x/max_y.
-
-Gating down on finger_num > 0 avoids phantom contacts on zero-filled frames
-while still releasing lifted lower slots when higher slots remain active.
-
-[ ... ]
-
-> +static void jd_poll(struct input_dev *input)
-> +{
-> +	struct jadard_tp *ts =3D input_get_drvdata(input);
-> +	u8 buf[JD_TOUCH_DATA_SIZE];
-> +	int ret;
-> +
-> +	ret =3D jd_read_reg(ts->client, ts->coord_addr, buf, ts->touch_data_siz=
-e);
-> +	if (ret) {
-> +		/* Panel/power cycle drops backdoor mode; re-open it. */
-> +		if (jd_hw_init(ts))
-> +			return;
-> +		ret =3D jd_read_reg(ts->client, ts->coord_addr, buf,
-> +				  ts->touch_data_size);
-> +		if (ret)
-> +			return;
-> +	}
-> +
-> +	jd_report_touches(ts, buf);
-> +}
-
-[Severity: Medium]
-Can repeated jd_hw_init() retries in jd_poll() flood the I2C bus and stall
-system_freezable_wq?
-
-When the display panel is blanked or I2C fails persistently while userspace
-keeps the input device open, jd_poll() runs jd_hw_init() synchronously every
-16 ms with no backoff or rate limit.  If backdoor entry and chip-ID succeed
-while ERAM is not ready, jd_section_ready() sleeps up to 100-150 ms across
-50 I2C reads on each poll.
-
-Because input_open_device() runs poller->poll() under input->mutex and close
-or sysfs poll updates wait in cancel_delayed_work_sync() under input->mutex,
-these stalls also block input lifecycle operations.
-
-[Severity: Low]
-Does jd_poll() leave active touches stuck down when I2C fails?
-
-If the panel enters sleep or asserts reset while a finger is down,
-jd_hw_init() or the retry read fails and jd_poll() returns early without
-releasing active MT slots.  Those contacts stay pressed in userspace until
-the controller responds again.
-
-[ ... ]
-
-> +static int jadard_tp_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev =3D &client->dev;
-> +	struct jadard_tp *ts;
-> +	struct input_dev *input;
-> +	static const char * const supplies[] =3D { "vdd", "iovcc" };
-> +	u32 val;
+> +	struct backlight_properties props =3D {
+> +		.type =3D BACKLIGHT_RAW,
+> +		.max_brightness =3D VIEWE_BL_MAX,
+> +	};
+> +	struct backlight_device *bd;
+> +	u32 brightness =3D VIEWE_BL_DEFAULT;
 > +	int error;
-> +
-> +	ts =3D devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-> +	if (!ts)
-> +		return -ENOMEM;
-> +
-> +	ts->client =3D client;
-> +	ts->max_points =3D JD_MAX_POINTS;
-> +	ts->poll_interval_ms =3D JD_DEFAULT_POLL_MS;
-> +	ts->touch_data_size =3D JD_TOUCH_DATA_SIZE;
-> +	ts->coord_addr =3D JD_DEFAULT_COORD_ADDR;
-> +
-> +	error =3D devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(supplies),
-> +					       supplies);
-> +	if (error)
-> +		return error;
-> +
-> +	ts->reset =3D devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-> +	if (IS_ERR(ts->reset))
-> +		return PTR_ERR(ts->reset);
-> +
-> +	if (ts->reset) {
-> +		gpiod_set_value_cansleep(ts->reset, 1);
-> +		usleep_range(10000, 11000);
-> +		gpiod_set_value_cansleep(ts->reset, 0);
-> +		usleep_range(20000, 21000);
-> +	}
-> +
-> +	error =3D jd_hw_init(ts);
-> +	if (error)
-> +		return error;
-
-[Severity: Medium]
-Is the power-on and reset sequence safe when the touch driver powers cold
-rails?
-
-When reset-gpios is omitted (the common FPC case), jd_hw_init() runs
-immediately after enabling the regulators with no power-on stabilization
-delay, whereas the companion panel-viewe-jd9365tx.c waits msleep(150).
-
-Also, supplies[] enables vdd before iovcc (opposite to
-panel-viewe-jd9365tx.c and panel-jadard-jd9365da-h3.c, which enable
-iovcc/vccio first), and requesting reset with GPIOD_OUT_LOW before setting
-it to 1 briefly glitches an already-asserted reset line deasserted.
-
-[Severity: Medium]
-Does probe failure or driver unbind leave the reset GPIO deasserted while
-vdd and iovcc are powered down?
-
-There is no devm cleanup action to assert ts->reset before
-devm_regulator_bulk_disable() disables the supplies, so LIFO devres
-teardown leaves reset driven deasserted (electrically HIGH for active-low
-reset) while powering off the chip, risking back-powering the IC.
-
-Requesting reset-gpios before enabling supplies also avoids power-cycling
-the regulators on -EPROBE_DEFER, and explicit regulator enable/disable
-allows reverse-order power-down (devm_regulator_bulk_disable() disables in
-forward order).
-
-> +	if (!device_property_read_u32(dev, "poll-interval", &val) &&
-> +	    val >=3D 8 && val <=3D 100)
-> +		ts->poll_interval_ms =3D val;
 
 [Severity: Low]
-Should out-of-range DT poll-interval values be warned about or rejected
-rather than silently dropped?
+Should viewe_bl_probe() check i2c_check_functionality(client->adapter,
+I2C_FUNC_SMBUS_WRITE_BYTE_DATA) and return -EOPNOTSUPP before registering
+the backlight?
 
-jadard,jd9365tx.yaml inherits the unconstrained uint32 poll-interval
-property from input.yaml, so a board specifying a value below 8 ms or above
-100 ms silently falls back to 16 ms with no diagnostic.
+__i2c_smbus_xfer() does not check adapter->algo->functionality(), so on an
+adapter without SMBus write-byte-data support this registers the backlight
+device and sends an unsupported transfer (such as a block-data write on
+i2c-amd-asf-plat) instead of failing early.
 
 [ ... ]
 
-> +	error =3D input_setup_polling(input, jd_poll);
+> +	bd =3D devm_backlight_device_register(&client->dev,
+> +					    dev_name(&client->dev),
+> +					    &client->dev, client,
+> +					    &viewe_bl_ops, &props);
+> +	if (IS_ERR(bd))
+> +		return PTR_ERR(bd);
+> +
+> +	error =3D backlight_update_status(bd);
 > +	if (error)
 > +		return error;
 > +
-> +	input_set_poll_interval(input, ts->poll_interval_ms);
+> +	return 0;
+> +}
 
 [Severity: Low]
-Should jadard_tp_probe() also call input_set_min_poll_interval() and
-input_set_max_poll_interval()?
+Can registering the backlight device before the initial I2C write leave a
+consumer holding a dead backlight_device?
 
-Without them, input_dev_poller_finalize() leaves poll_interval_min at 0
-(allowing root to set a 1 ms poll interval via sysfs that saturates the I2C
-bus) and caps poll_interval_max at the initial poll_interval_ms, rejecting
-slower intervals up to 100 ms.
+devm_backlight_device_register() publishes bd on backlight_class and sysfs
+before backlight_update_status() tests the MCU.  If a consumer looks up bd
+while the I2C write is in flight and that write fails, devm unregisters bd
+and clears bd->ops to NULL, so later updates fail with -ENOENT.
+
+Writing the initial brightness via i2c_smbus_write_byte_data() before
+devm_backlight_device_register() would avoid both this window and sysfs
+churn on probe failure.
 
 [ ... ]
 
-> +static struct i2c_driver jadard_tp_driver =3D {
+> +static struct i2c_driver viewe_bl_driver =3D {
 > +	.driver =3D {
-> +		.name =3D "jadard-tp-jd9365tx",
-> +		.of_match_table =3D jadard_tp_of_match,
+> +		.name =3D "viewe_bl_i2c",
+> +		.of_match_table =3D viewe_bl_of_match,
 > +	},
-> +	.probe =3D jadard_tp_probe,
-> +	.id_table =3D jadard_tp_id,
+> +	.probe =3D viewe_bl_probe,
+> +	.id_table =3D viewe_bl_id,
 > +};
 
 [Severity: Medium]
-Does holding vdd and iovcc permanently enabled prevent shared panel rails
-from powering off during display blanking and system suspend?
+Does unbinding or unloading viewe_bl_i2c leave the panel backlight stuck on?
 
-jadard_tp_probe() enables vdd and iovcc via devm_regulator_bulk_get_enable()
-and jadard_tp_driver provides no PM sleep callbacks or open/close regulator
-gating.  On boards where the in-cell touch controller shares vdd and iovcc
-with the JD9365TX DSI panel, regulator_disable() in
-panel-viewe-jd9365tx.c:jd9365tx_unprepare() can never drop the regulator
-use count to zero while this driver is bound.
+viewe_bl_probe() turns the backlight on via backlight_update_status(), but
+viewe_bl_driver has no .remove callback or devm cleanup action.  On unbind,
+backlight_device_unregister() clears bd->ops without disabling the hardware,
+leaving the panel illuminated at its last brightness level.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9D9FD0E629E=
-BB713B56F5CE163C12AFFDB05@qq.com?part=3D5
+BB713B56F5CE163C12AFFDB05@qq.com?part=3D6

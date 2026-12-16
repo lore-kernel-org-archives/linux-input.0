@@ -1,87 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440221;
-	b=RlkxXBd5wk+Azy2GC6al0CZk4Jq6nMTKGWrjghSwKbFmdc72htwZxLQn6n0W5GZUC94u
-	 VevErbqlVRz0kSejvRMRRRE9BlJO7wQltEUcVt93ig06JqOJ6lstIr127LiPrd/aLoJg5
-	 dWh3yyIVPyVxIvlBFA2KmjuDzc8juj2seBLCdZUsInPVB0VouZNKfyNtZjhwIjOdVmnz8
-	 2e5PtmbbUiV0zZfaTOg1vVRha5O7yT00SOB/WwWOfbNmeyWRGBSfsaXZX3SjJ9+YbKjKQ
-	 fgeOfUg2XtZQ/0WVdLQSE6/srcvlKIiaZ4d4zDZj3/krgQ2gzCD43hel2JpFd/mm0Ag==
+	t=1797440752;
+	b=K8QIF2/r6VqptR75yHIjX+V8sowX2WG7U5gmqto0zu9jVOH2OQILJebggNAD3E/c+6Xj
+	 ZWsqpAG0YhDnL6qIuYcRxWwmQboatHbj7xGoB7pvXiA9kpQzB5R8rIenHERew4bBVU1dl
+	 6oRPdrlvi0/vizS4RuAfWi+QjbspKDfFie8xH4Hmheh8ovvt6ZHGGWdK8oPUZYJ9dhExt
+	 QbivDcEWfAdBDW2ggCKI97PBf2ikPVWoGAt4NI18m5Jx00QUffFToBkEdT6XV4+Wcp/vr
+	 t6mP9BTJjcXgNRRakDXmmkGA+Csjl2oCBVy85s+NrVT+ymde1s6pvvFiawBwDOYnWGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440221;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
-	b=45pInlu23VrKKtV26azy6PnQCgyaJpDM6ibeKD0EEOcIDJm2unm/Y7eJ9mb6e8r9e8J6
-	 I4KUs53p0ECLouua6gLkYhf5jju8wqYqP5IEKKEh3OsrMBHmS65F/uhFk3wzHNw8QefFA
-	 Ei4az1VvX+in4DF9cU4mJ4uKkxlKSgBfqm8jRNCE3hdvF2BaFKt2rR0RPUg7Uy7O6/V54
-	 dj32mHXVBVD1dnJWGzOlAsBa35zAXToqVMsOCXdNphE9QGqR6Ve74N5XiWZD0Nqf7FfwJ
-	 jGJkJtDoqGy5P9dFA01RP4+2b5zYtfH5/Yjci9LZkIo4EDHFYd3tLCRFmYatuP9i02w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440752;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KZGDm22X5CHB+DfPTFC4xJw+q7R8zfn1Nz/cyUORhuk=;
+	b=ObcZSMvujzt3HwsJyR/tstOhBt72DzCHllz6hyrG9QDDPO3M6/AlqioXuYyAJ4EjAXuM
+	 f7kfy0zqJrI+3DztKsOv5pZqxVUaGsDGdQ/+NlftiKdRDYJeSXypKgY6BM+fzwr2i6zdE
+	 +CpKpGLAKsDJQ8bj5tWACtKbahRXPz7oqS3ka1HRA2ybWcrMx52n53v/rC/CLULnc4bmd
+	 y+JpB++hPXEGSlRLjRzCX2wagKSEyYS/6lEwh6aqfgseUFvLGsQiGqs6Zt/BS1QTARYSb
+	 A+1VD6qj1jA/DOu6tbUM+XW4G2EBdnUJyLe4dSrtGhmDbCqoxXH5OmcEQx7gSPlkrWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ho+xHVzT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQVI0pz0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A9C606A324;
-	Wed, 16 Dec 2026 16:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43A5606A31D;
+	Wed, 16 Dec 2026 17:05:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ho+xHVzT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0FF1F01562;
-	Wed, 16 Dec 2026 16:56:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQVI0pz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393AA1F01565;
+	Wed, 16 Dec 2026 17:05:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440220;
-	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ho+xHVzTXTajqO2dfwmSw5BBEfgAEYz8B0YaPp1Y1akg5g0QkoCbwtiwSOYXdxcoX
-	 A5VW8kOiAeo+svBCCXYbhPwgPmFZdTsCqZ0Co5zM7YvXDXIkQkrlzU8UTVxaTCOE+H
-	 Vwcdq9bBXwnTSb2dw1rDaT5fYQz8pF/+3KvfEkXz+ege12nR8UQBAsRwvk/pjQET4a
-	 6tTMRfDNbza5coTJSGbj9KUfsR3LwOyM2/ICeE30dJeqCEmDw2RmoI7RK1tV+in8TF
-	 LOi3yVr2iCGHEci3qbHDZQePpWr0Q6/vYbFfcy2+vFgoPFXVcoEHIaehwgNzvx2Z9W
-	 t+0ncYjy7rrPg==
-From: Leon Romanovsky <leon@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH v2 17/19] Input: gameport - use the compatibility driver attachment API
-Date: Wed, 16 Dec 2026 18:55:37 +0200
-Message-ID: <20261216-usb-fixes-v2-17-a9e33604eecc@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+	s=k20260515; t=1797440752;
+	bh=KZGDm22X5CHB+DfPTFC4xJw+q7R8zfn1Nz/cyUORhuk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nQVI0pz0XWciZKy9u57zYfmRhFBy8WAeKj5NzI3Rs4oNRGmG+skQFs/GX/2hv8qsy
+	 0Jnhe6qwUzbuWEuLFAM3SmGsXrp5X+pmGK4QIiQBN0EL8d9XEytiLiY8+P9hxbu5C4
+	 vIgyptIQgqW8mWNAq5L3sVVZ/bmW68gzMQLBI9zSkBOHVqRM57OmWnDOPY4R9ZRBP8
+	 xQ4afX0yrHoDrc1Ljnkze+7++Ze/tG7oLizbQzItX2MbuRkIBG2llz/sQccSLAVS+c
+	 jLrU4tTMN+MUunzYhBa7xVOy1Zh8LwB8O5UHLc/+dmSNHK2sXUl91f0UQZsNs9czSO
+	 GcMBw+f5yOtJQ==
+Message-ID: <sashiko-outbox-273561@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 01/19] wifi: mac80211_hwsim: lock device for manual
+ driver binding
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Leon Romanovsky" <leon@kernel.org>
+Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261216-usb-fixes-v2-1-a9e33604eecc@nvidia.com>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-1-a9e33604eecc@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -91,64 +61,66 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 17:05:51 +0000
 
-From: Leon Romanovsky <leonro@nvidia.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] wifi: mac80211_hwsim: assign data->dev->driver under
+  device_lock()
+--
 
-Manual gameport binding calls the driver's connect callback without the
-device lock, allowing it to race with generic sysfs probing. Normal
-probing would run CONFIG_DEBUG_TEST_DRIVER_REMOVE under gameport_mutex;
-a disconnect callback that unregisters a child port would then deadlock
-trying to acquire the same mutex.
+commit 7882af740b30bfe97386006a3ded3d9f8fda5544
+Author: Leon Romanovsky <leon@kernel.org>
 
-Use device_driver_attach_unrestricted() to centralize binding and failure
-cleanup without the debug removal cycle. Take the device lock with
-device_trylock() to serialize attachment with generic probing. Return
--EBUSY on contention because waiting while holding gameport_mutex could
-deadlock with probe cleanup that needs it.
+wifi: mac80211_hwsim: lock device for manual driver binding
 
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
----
- drivers/input/gameport/gameport.c | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+This commit wraps the device_bind_driver() call in
+mac80211_hwsim_new_radio() with device_lock() and device_unlock().
 
-diff --git a/drivers/input/gameport/gameport.c b/drivers/input/gameport/gameport.c
-index 9707b155bc94..88b1a3464bf3 100644
---- a/drivers/input/gameport/gameport.c
-+++ b/drivers/input/gameport/gameport.c
-@@ -216,24 +216,12 @@ static int gameport_bind_driver(struct gameport *gameport, struct gameport_drive
- {
- 	int error;
- 
--	gameport->dev.driver = &drv->driver;
--	if (drv->connect(gameport, drv)) {
--		gameport->dev.driver = NULL;
--		return -ENODEV;
--	}
-+	if (!device_trylock(&gameport->dev))
-+		return -EBUSY;
- 
--	error = device_bind_driver(&gameport->dev);
--	if (error) {
--		dev_warn(&gameport->dev,
--			 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
--			gameport->phys, gameport->name,
--			drv->description, error);
--		drv->disconnect(gameport);
--		gameport->dev.driver = NULL;
--		return error;
--	}
--
--	return 0;
-+	error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
-+	device_unlock(&gameport->dev);
-+	return error;
- }
- 
- static void gameport_find_driver(struct gameport *gameport)
+> diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers=
+/net/wireless/virtual/mac80211_hwsim_main.c
+> index 49ec2948c68ab..0ff5e97fcb916 100644
+> --- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+> +++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+> @@ -5769,7 +5769,9 @@ static int mac80211_hwsim_new_radio(struct genl_inf=
+o *info,
+>  		goto failed_drvdata;
+>  	}
+>  	data->dev->driver =3D &mac80211_hwsim_driver.driver;
+> +	device_lock(data->dev);
+>  	err =3D device_bind_driver(data->dev);
+> +	device_unlock(data->dev);
+>  	if (err !=3D 0) {
+>  		pr_debug("mac80211_hwsim: device_bind_driver failed (%d)\n",
+>  		       err);
 
--- 
-2.56.1
+[Severity: Low]
+Should device_lock(data->dev) be acquired before assigning
+data->dev->driver?
 
+device_create() has already published data->dev into devices_kset, so a
+concurrent device_shutdown() can lock data->dev and read dev->driver
+while this unlocked store runs:
+
+CPU0                                  CPU1
+mac80211_hwsim_new_radio()
+  device_create(...)
+                                      device_shutdown()
+                                        device_lock(dev)
+  data->dev->driver =3D ...;              if (dev->driver && ...) <-- data =
+race
+  device_lock(data->dev)
+
+That creates a data race against device_shutdown() and also leaves the
+store without WRITE_ONCE() for lockless READ_ONCE() readers such as
+dev_driver_string().
+
+In addition, if device_bind_driver() fails, data->dev->driver remains
+set after device_unlock(data->dev), whereas driver-core callers like
+__device_attach() clear dev->driver under device_lock().  Moving
+device_lock(data->dev) before WRITE_ONCE(data->dev->driver, ...), and
+clearing it on bind failure before unlocking, avoids both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-usb-fixes-=
+v2-0-a9e33604eecc@nvidia.com?part=3D1

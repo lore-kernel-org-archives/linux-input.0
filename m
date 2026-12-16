@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440197;
-	b=0ZPtXMqGEytvMN55VsXeReRJUKUQzZO7IA+brlC7lH/CLfeNDN1D7WO5ioALelXOefPE
-	 ashUUpMaDRdbvdp1qfWGZeX2bOphLKT3RMlxIbEVTzT64qHZmlMvkmdxYTxTSb2QCg9cX
-	 K3iqxDdHxn6gAWzxQN3M1W+ISAg+oXpu31Cqyg5q0mE6Wu6WJ7L2tYLk/HdCAq+4HKaOd
-	 OuBa4TbyyoP9B7t+eZxdD2SPy2nJM/qYGzqfVtozqIzGDpJ3YSwAjPcZhUTgwKnExTz6t
-	 wjUMKKoZCp/kLZghYNMDk0oVdFrOaNMtHmWokc5EWvjfEkqGTS0q6YtXN5jJr4E1wcw==
+	t=1797440201;
+	b=JKQkPgADVgbW57ymRBxwR4peGA/H44wNnErSLP2G+k6aPpjWah5zuBkGzqBVBvSLpyhI
+	 Ohso35yrL4wk3Tql6xnMwK+NjirkdHJ3hhxgj5VmrhlApa/0Rjk2wp9saS1p2pwJDLorl
+	 OwpKM7H0h4IllJV+xZwHuY1g6xHR9I4pE8DXkpxoyw2pbo4yQLbPMkhytq2T4D+nH7IfL
+	 LKb4ORvKRPZryFANhtlRp173IKOXLuThXrTF+qUY2NeSC4SFs8jxWKIyqx8ay+Ft52VK/
+	 LlpYBrw/KHTBi21Npx2RHTYkYb3vwGIhWOpa6ay/v1VPSEcIu1Mn3/fUNeWNdHNbyzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440201;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=GMZkvQvuRm2foY15tai88L8bD05lS7NeKm3V5iYMmUg=;
-	b=xSOMF7rJPXRwzRdSvqKX7QMZLoHCu/RY+719ljDW2UDkpCBh+LwNJBsekUweLNNgOWbS
-	 Zcwmu+nHu9mENkRpju1rcugncUVD9e6jlLNYr/5Fzq3v9HOPpZZQ3l0P5tliDj/fPZK90
-	 X5wnB1J8c8cB0v/5Osb0t6nobdnfAl8Gy0FteguNd7OPHp4nSk7gGPkGPS8NAmY4hTOXG
-	 8gqqoxKCMSm82RylE6kRRntXB+UInCNhNAyAvBHjnYPphmiskiXnr3PYGPzAwLHPsMXa8
-	 8NguP0P/QXRwSbQKrDVpZOz9wZArcq75LQraB6UK9PMrhixv/yl7MlZ0irfWa/I+y+Q==
+	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
+	b=sNLk1xJj5zc/0bG1F203uldjA+tLyBbZUh9A9gVcdHNEFPvagi0TC82KaqNGrL+ZknkT
+	 oJSX7U6W4XA+VAF1GQbpluyWnOip7TpdYFfKuRXpUU3t/eWO9BGCCnc0rGr0j8th32YjW
+	 r2kMkG87OWrypH8mOP72NZWk9SfWGlmdiAd5eQ/3Jj+Wd4Uk5cVaAAN9vWdpzoDa7aCeg
+	 +MLueCqpOnA4v8kU288lLReMRROaHDY+KUSNkLnv4b8UaHrWboF0A5xDjYant8xEgB757
+	 FcdcccF3AwVuNDq04wKo9bUovTuU/0+gI5mbpfM5odCQvyr6xWNLYMvod7PuovJ2EFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nVoNJePl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwKxKSBE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E22D9606A322;
-	Wed, 16 Dec 2026 16:56:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AA0606A333;
+	Wed, 16 Dec 2026 16:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nVoNJePl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37A21F0156D;
-	Wed, 16 Dec 2026 16:56:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YwKxKSBE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E0B1F0156D;
+	Wed, 16 Dec 2026 16:56:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440196;
-	bh=GMZkvQvuRm2foY15tai88L8bD05lS7NeKm3V5iYMmUg=;
+	s=k20260515; t=1797440200;
+	bh=/dyempvKqC2hLw40tgyobjuxSjvbz/vnpIvLlXpMnQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nVoNJePls/gPOIzv4ERv3ca5n8nJ3gMyBsPubNArosb5wvOnHIK/XmCZvcdFtSung
-	 XM9++Wsi2mYRWPvVydDhARBCbOy0dJQhAJ/1FLRG3/0yyIcuObZ4eZElx8FNQxPzqQ
-	 hiLLr6RseTpj921Fkj7cpOqSofWpeB+DKucfhlqTkP9eWTlDI825uuKH+ZyxwL+7pb
-	 dVcDlBCdYFzPKZDINES3s8xM/x7EnOmZNqWGAGLERy/WgbOIfwnM3dCzVhkvhGnRko
-	 R3Isa7awfNxyTJgJIeUVywcxle2thLu5NPHaSYkHHtOaE4VInMDbUXaLfVUXcNEQR9
-	 fxtjguKqvFg0A==
+	b=YwKxKSBEw5U96iZW35LVwY98kggcbjveHWLmdk3Y2+3Ssw3YgIjKsn1TuyxrX5OFN
+	 2h87dSIXE+q6wedLZEBKLK0qmD2jbWpnZN1d9+DjT0RuRoB9BptP7ZpHOsbTtLkBka
+	 B7bBadBJlv5XAQDP9C9cescA00iKyc9JDuUcovMl99agWDEV1f3EqZvUMhtqUuXae0
+	 H2Z6R6XhjJIe2Ht3ufaDgD7hPTMh7hCflYerwwANa0ybxKdgRNpWb/tLk1aHUCWgzi
+	 UyoXk3l1dd6wzlatH7LBGhvAOt//JEPbA/WRACV9zFjQjGHZ/rmFmFXRrCPA6P7QxL
+	 OI4X6M3IahsAQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH v2 13/19] PNP: Attach card devices through the driver core
-Date: Wed, 16 Dec 2026 18:55:33 +0200
-Message-ID: <20261216-usb-fixes-v2-13-a9e33604eecc@nvidia.com>
+Subject: [PATCH v2 14/19] cdx: Propagate DMA configuration errors
+Date: Wed, 16 Dec 2026 18:55:34 +0200
+Message-ID: <20261216-usb-fixes-v2-14-a9e33604eecc@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
@@ -97,64 +97,32 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-pnp_request_card_device() calls the PnP bus probe directly, bypassing
-the driver core's supplier checks and power management setup. If
-device_bind_driver() then fails to create the sysfs links, the device
-remains attached and may stay active, but the caller receives NULL and
-cannot release it.
+CDX reports successful DMA configuration when firmware setup defers or
+default-domain acquisition fails. Driver probing can then proceed without
+the required DMA setup or IOMMU ownership.
 
-Use device_driver_attach() for synchronous probing with the driver
-core's setup and error handling. Preserve the card link until binding
-completes, so probe cleanup and CONFIG_DEBUG_TEST_DRIVER_REMOVE cannot
-clear or free a link still owned by the enclosing card probe.
+Return the configuration result so driver core stops or defers probing
+instead of allowing a driver to use a rejected domain.
 
-Fixes: bfc7ee207078 ("[PATCH] PNP: handle sysfs errors")
+Fixes: 2959ab247061 ("cdx: add the cdx bus driver")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/pnp/card.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/cdx/cdx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pnp/card.c b/drivers/pnp/card.c
-index df5e3d3cbf6c..9aaaa03d5ffa 100644
---- a/drivers/pnp/card.c
-+++ b/drivers/pnp/card.c
-@@ -52,13 +52,17 @@ static const struct pnp_card_device_id *match_card(struct pnp_card_driver *drv,
+diff --git a/drivers/cdx/cdx.c b/drivers/cdx/cdx.c
+index a118a89a7779..0a030bf52269 100644
+--- a/drivers/cdx/cdx.c
++++ b/drivers/cdx/cdx.c
+@@ -367,7 +367,7 @@ static int cdx_dma_configure(struct device *dev)
+ 			arch_teardown_dma_ops(dev);
+ 	}
  
- static void card_remove(struct pnp_dev *dev)
- {
--	dev->card_link = NULL;
-+	if (device_is_bound(&dev->dev))
-+		dev->card_link = NULL;
+-	return 0;
++	return ret;
  }
  
- static void card_remove_first(struct pnp_dev *dev)
- {
- 	struct pnp_card_driver *drv = to_pnp_card_driver(dev->driver);
- 
-+	/* The card probe still owns its link until this device is bound. */
-+	if (!device_is_bound(&dev->dev))
-+		return;
- 	if (!dev->card || !drv)
- 		return;
- 	if (drv->remove)
-@@ -331,16 +335,12 @@ struct pnp_dev *pnp_request_card_device(struct pnp_card_link *clink,
- 
- found:
- 	dev->card_link = clink;
--	dev->dev.driver = &drv->link.driver;
--	if (pnp_bus_type.probe(&dev->dev))
--		goto err_out;
--	if (device_bind_driver(&dev->dev))
-+	if (device_driver_attach(&drv->link.driver, &dev->dev))
- 		goto err_out;
- 
- 	return dev;
- 
- err_out:
--	dev->dev.driver = NULL;
- 	dev->card_link = NULL;
- 	return NULL;
- }
+ static void cdx_dma_cleanup(struct device *dev)
 
 -- 
 2.56.1

@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441254;
-	b=tcBgiCLPIwt6XYGd6tXbnhcoUDfxV+E+p1b/VOowdltNt2zT2jw/mBeP44wLPVmKjx5M
-	 61ZpIYRd7Xj0fOLvv++L21CcAE12/QNFmKgsOYHo1bz4ddV2yapGlct3WelZAWxbINSxX
-	 pZ4hTE3m8YQjYxZFVmBBWbrwlVEDvfNnia7cLGkYnjNqtFBvlprFkRQiuTwdD5vLVsTfq
-	 Z4dkYimCgRKLP/AAiPEwT2copPvq0sArA79LGdInT5J1kUhEHQIfOVitQcA95NBEjiFn7
-	 hsIN71aladmvH4nNn/LNyZAygq3XyZ2u+bkYw6KSve2fQRMwumYZPdEvjzjonnBm1KQ==
+	t=1797441378;
+	b=AgMm6foWrsgePLs4nyAfrSpTqoZ9S/ge9e+rA0rqnUNjDtIFhQSaHHQs7MPGSlG0iV2n
+	 KPxz86ODlzXs/lqqvN8tOqjqr4CbmBVGqPSgCYeC0vYuKLIs+IIV9c3jNMhFmkgR15dNR
+	 wqd1ZQKpJMtnT/XbcBDYlLSiZfNCVe5KcyB+vfP8Rz+CxWgrl53eV9PT/Yvi2SwDhGctT
+	 E9LICNUJ7UHEobrzJxyCk328snDdAmkz04lJWFSJhk/aL5gyu7cj4JdwAdQ+SI4xsrrLN
+	 ayyqYcO2dfQ0L+kmCwYqSQqzmnDNT7x6NyzPejyHnZ/8fbNzY/TJCQiYkXCzIkXZcjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441378;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ic9cMNGXklPatNd0C9VBdj2H7tc1a7P9AGmYGBKPqBU=;
-	b=iD7cnK+tGaQzMrruMmahgIXDhV+weSgkXHz1NuvQdGJ0cv5FUgskd94tWVQmaeFRhfUr
-	 paIy3ChY1Kucx2EH36xHX6pHoKy+/IQzbe+Yxu/NTJW2GxX0ora+g835v5PBx7sFq8YfY
-	 YbRbqmXxLyWGkhpaEj4jCEj0uuuxXaJErMgcZOQ0RoEN/VICch+90jF7VE4lTU42lMoSd
-	 DJ7Oz4PtrKmWmQyhxuyR5PVdj5gDSA4OXCBNIH8pMEm9oan/WrUHSuuf9wJOwlRthqoWt
-	 gOoV6YxTiPRUNXiIBVpoybVzYEAGYQ3hBcrga89oIcwlGf2HDgR5SeHwhihhl+LzLZw==
+	bh=fWEggbmiwnfp7BDK35xWRwY0LjkRB6yteTjP+wxWUaA=;
+	b=RU8DF/osJ1QgS/wYH5y0YwBeKnBxCkU8yOTfKieItzUoPo0UF7GXfs1mkp2r+Nx7abyf
+	 r0Xh8Gdjup+vVl0SNw9zeyxyZCBp5uV6XwLtxJR4lHNQJqsG1JFmrhoqUxNFhTnQf7dwe
+	 BaoiEt0ojq73NzkRbZHamPgvqoQElCRf7laGTqIm2aN1kIJP51jARRFfAbyClgZwaBGA6
+	 M0PSxA80VfHEMYsO2WXZicuZM9oJSmVMQPGKrMWk0jVrO/D5nEqfwWCaQ6YXioazqvRFl
+	 wZgHzbk4ravSIkX81np9PWgaAnOq/XvUXtVYrkjtlLf4OPlb637HRQzKjCnP3YVJ43A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArKk9Si2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klPCDgWy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4914606A31D
-	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 17:14:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C34606A320;
+	Wed, 16 Dec 2026 17:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArKk9Si2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82A581F01562;
-	Wed, 16 Dec 2026 17:14:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klPCDgWy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1F801F00936;
+	Wed, 16 Dec 2026 17:16:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797441254;
-	bh=ic9cMNGXklPatNd0C9VBdj2H7tc1a7P9AGmYGBKPqBU=;
+	s=k20260515; t=1797441378;
+	bh=fWEggbmiwnfp7BDK35xWRwY0LjkRB6yteTjP+wxWUaA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ArKk9Si2Dcn9F6BDmVoYFL55yc848gE68XH+4f7rbowfeW3uAdwK38uIgg1XkCV4W
-	 31+FNeC9eKiF6LrVtsFkG5PL64Lrmpl5dpTsBxESs+e0xXygm8SzSIcIE81TgVheem
-	 LyTGMgxoX/jV+WLbHkeGFWPK+M9IU0RDBmKfM+uuR4Rf32x0g8jVUswSmmLs5e0qZR
-	 ec5Zmc6CYKAA8B0ao4onLxSM1+uFvAUQdCjt4TuFhTOMf6Vs2jXwMWD0O5aX6+hirH
-	 kV6xSUJfgkn1qD1q/QYn58Nhkj07VDRI9jIc2/uo87xsSeMKzWzknc68crAVTxYMuk
-	 5LF/tz+89a5kg==
-Message-ID: <sashiko-outbox-273583@kernel.org>
+	b=klPCDgWyDYuIA3ew0mU+jUDlGvGfMEKUiZdropqkY4oGdYQrI+JtjNigz8B7LUpas
+	 +FWju+vSWMO1zaQjWLBNdAGD64Rid5nz3Nld6JQeZb9eACgrHFhP/i4dh3ChI3a5Bm
+	 hZRBQ1mXPx+M4H6wPiSKz3eTG8ypzNkBPUaBtK04y8UhnY3TaSjw7hWlarUg3ekqc3
+	 7iCrH6tZRq3pCfgU5Ntz8qTVsgvuzt8tfxPLAaJxla4Ko6mNEL2uH3ZXy9C0QmNUWy
+	 AKf0CEUso2MuEOqskb+qrD32mBaLFTT+WonJmBQ/zRb1ua2nz+HpPSUzHLtoG1Wt/N
+	 LoS6wY+95eNNg==
+Message-ID: <sashiko-outbox-273585@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] iio: pressure: hid-sensor-press: Validate
- raw_len before reading samples
+Subject: Re: [PATCH v2 02/19] Bluetooth: btusb: Fix MediaTek ISO claim
+ locking
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-input@vger.kernel.org
-Cc: dmitry.torokhov@gmail.com
-In-Reply-To: <20261216170556.2647145-4-lee@kernel.org>
-References: <20261216170556.2647145-1-lee@kernel.org>
- <20261216170556.2647145-4-lee@kernel.org>
+To: "Leon Romanovsky" <leon@kernel.org>
+Cc: linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261216-usb-fixes-v2-2-a9e33604eecc@nvidia.com>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-2-a9e33604eecc@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,74 +61,86 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:14:14 +0000
+Date: Wed, 16 Dec 2026 17:16:17 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] iio: hid-sensor-press: rejected raw_len still pushes stale
-  buffer samples
+- [Medium] Bluetooth: btusb: 5x retry of usb_lock_device_for_reset()
+  stalls disconnect
 --
 
-commit 4873da32fd7a3d5a5179afa3fb76a7b3f7f70f77
-Author: Lee Jones <lee@kernel.org>
+commit 545f89ddb057e83e1921e44c5fe3d819d778e307
+Author: Leon Romanovsky <leon@kernel.org>
 
-iio: pressure: hid-sensor-press: Validate raw_len before reading samples
+Bluetooth: btusb: Fix MediaTek ISO claim locking
 
-This commit validates raw_len in press_capture_sample() before reading
-pressure and timestamp samples, handling 1-, 2-, and 4-byte pressure
-fields and 8-byte timestamps with unaligned little-endian helpers.
+This commit resumes the USB interface and acquires the parent device lock
+with bounded retries before claiming the MediaTek ISO interface in
+btusb_mtk_claim_iso_intf(), propagating resume and lock failures to
+btusb_mtk_setup().
 
-> diff --git a/drivers/iio/pressure/hid-sensor-press.c b/drivers/iio/pressu=
-re/hid-sensor-press.c
-> index 8b41e14619933..2df8275e04325 100644
-> --- a/drivers/iio/pressure/hid-sensor-press.c
-> +++ b/drivers/iio/pressure/hid-sensor-press.c
+> diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_mai=
+n.c
+> index 95398e2ca098e..935db139176be 100644
+> --- a/drivers/bluetooth/btusb_main.c
+> +++ b/drivers/bluetooth/btusb_main.c
+> @@ -2995,40 +2995,54 @@ static int btusb_recv_event_realtek(struct hci_de=
+v *hdev, struct sk_buff *skb)
+>  	return hci_recv_frame(hdev, skb);
+>  }
+> =20
+> -static void btusb_mtk_claim_iso_intf(struct btusb_data *data)
+> +#define BTUSB_MTK_ISO_LOCK_TRIES	5
+> +static int btusb_mtk_claim_iso_intf(struct btusb_data *data)
 
 [ ... ]
 
-> @@ -181,12 +182,27 @@ static int press_capture_sample(struct hid_sensor_h=
-ub_device *hsdev,
-> =20
->  	switch (usage_id) {
->  	case HID_USAGE_SENSOR_ATMOSPHERIC_PRESSURE:
-> -		press_state->scan.press_data =3D *(u32 *)raw_data;
-> +		switch (raw_len) {
-> +		case 1:
-> +			press_state->scan.press_data =3D *(u8 *)raw_data;
+> +	/* Disconnect may hold the parent lock while waiting for this work. */
+> +	for (i =3D 0; i < BTUSB_MTK_ISO_LOCK_TRIES; i++) {
+> +		err =3D usb_lock_device_for_reset(data->udev, data->intf);
+> +		if (err !=3D -EBUSY)
 > +			break;
-> +		case 2:
-> +			press_state->scan.press_data =3D get_unaligned_le16(raw_data);
-> +			break;
-> +		case 4:
-> +			press_state->scan.press_data =3D get_unaligned_le32(raw_data);
-> +			break;
-> +		default:
-> +			return -EINVAL;
-> +		}
->  		ret =3D 0;
->  		break;
->  	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
-> +		if (raw_len !=3D sizeof(s64))
-> +			return -EINVAL;
->  		press_state->timestamp =3D hid_sensor_convert_timestamp(
-> -			&press_state->common_attributes, *(s64 *)raw_data);
-> +			&press_state->common_attributes,
-> +			get_unaligned_le64(raw_data));
->  		break;
+> +	}
+> +	if (err)
+> +		goto put_interface;
 
-[Severity: Low]
-Can press_proc_event() still push zeroed or stale samples to the IIO
-buffer when press_capture_sample() returns -EINVAL?
+[Severity: Medium]
+Can this retry loop turn a disconnect into a 5-second stall when teardown
+starts from data->isoc?
 
-sensor_hub_raw_event() ignores the return value of
-callback->capture_sample() and still calls press_proc_event().  For an
-unsupported width such as a 3-byte pressure field (accepted by
-press_parse_report()), press_proc_event() still pushes zero or stale data.
+usb_lock_device_for_reset() already polls for a full second (HZ) before
+returning -EBUSY, and only exits early when udev->state changes or the
+passed interface (data->intf) begins unbinding.
 
-Validating st->press_attr.size in press_parse_report(), or tracking
-whether a valid sample was captured before pushing in press_proc_event(),
-would avoid emitting stale samples.
+On rmmod btusb, driver_detach() unbinds data->isoc before data->intf while
+holding data->udev->dev.mutex.  usb_unbind_interface() only marks
+data->isoc->condition as USB_INTERFACE_UNBINDING, so data->intf remains
+USB_INTERFACE_BOUND while btusb_disconnect() waits for btusb_mtk_setup():
+
+rmmod btusb                       hci_power_on work
+-----------                       -----------------
+driver_detach(data->isoc)
+  lock(&udev->dev.mutex)
+  isoc->condition =3D UNBINDING
+  btusb_disconnect(data->isoc)
+    hci_unregister_dev(hdev)
+      set HCI_UNREGISTER
+      disable_work_sync(power_on)
+                                  btusb_mtk_setup()
+                                    btusb_mtk_claim_iso_intf()
+                                      usb_lock_device_for_reset(
+                                        udev, data->intf)
+                                      <-- retries 5x, 1s each (-EBUSY)
+
+Because the loop retries -EBUSY five times without checking HCI_UNREGISTER,
+all five attempts time out, stalling btusb_disconnect() and holding
+data->udev->dev.mutex (blocking sibling interfaces such as Wi-Fi on
+MediaTek combo chips) for 5 seconds.
+
+Dropping the retry loop since usb_lock_device_for_reset() already waits a
+second, or checking hci_dev_test_flag(data->hdev, HCI_UNREGISTER) before
+retrying, would avoid multiplying the timeout.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216170556.2647=
-145-1-lee@kernel.org?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-usb-fixes-=
+v2-0-a9e33604eecc@nvidia.com?part=3D2

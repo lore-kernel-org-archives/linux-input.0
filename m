@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447944;
-	b=1VD/VmIQIM9Ip7JFMhDjVNgq3tCDBOlno6gg8evtkMxlHT9M1anE2La9uVhXkAydOd4U
-	 NEwLAi58JHL2UVkbd3cr4KZxiOBMx1AAQ/0ZumJrH5rD3Rfc099r0bg26t48qsMp2XDh2
-	 nJdxfmKjB7R7STYb/PaBLF3JujAJp3KQAptmy04g9MOs2P1jed0D0BMcF0izFje0vlbDb
-	 fyGtvJ2YVa/obrVNSR5taXt24addmm0Wq7WQxpm+mrli/qG887BwlEH7h2t7oOCd/XmBt
-	 nR26ku74tsIBynwm3pMo/JAL6RkNbP5pGF7qSPz3rEgtULg1XzmTI1M6WArKxAgahJw==
+	t=1797450670;
+	b=qkaMkQXRKpi1XVWWocPzuhiyn0Au5EzXjelClTAuxTZLZzZ91sCaAMR3dQpIbSBgsMLu
+	 XnOyinslREOZ8hrbj19Ikb4gRsG2hFyJbnHbD9XUMxcrFjHNgN7Sk/2oz7h33RKhTiX0k
+	 cJ/zl4qhR9FLkbEQaVL9mR6pXz6x01KIRBq+lsinGMosH8+kxsgMhWFHMX+24M2M0aJvg
+	 5u7otrxe0Mu4x4QwuJKFZ5yzfPQ8Gpgf7HVmzoSCp5tTWbbQ2rBc3oC+uBhrijq3Ew1jt
+	 M4AdKEHwITn2rxkSNU4sVe+Pm9quxwmzDmRigASw7F9FmOkSG4HaJqM/o/wFHHwrNkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447944;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FzzxzfoPOcYcOp4vor05/ZhJCTBDjw5fFLURpqqyOCo=;
-	b=tqplfZGfhoTGGMil35rERWJQbflMDhc08GJGVeZ4qSpZX6clu/THRbpA/9C7QJ0BrvoP
-	 ia/eVOxCEGW5WQYm90b3dy97rrUD/GpLcuYxMeyRnMg//vmrQj1UTtzTXKDDNzbqKOgSc
-	 6tQFEPj4sqBd+j2FcDX3rVO4isti+tYxww/p81NW98aBGZ9hQMDJamN9H+1kqMBrSnoZr
-	 tzDX08vqQXZiAvJwoD1iNnuW+3Qj2n7T50GeXRaOuMQtc7sammohUryjwfqV3Y9OFPUAy
-	 mcNLC2r1CkWWiQHFkH+SgKWouL3L9kityR3nU29o1YHcooU3yINj1XD/Wh97wAPFcbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450670;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=bDgGfjuS0wvGWYCAIb+BR+L5gXP/8x9kjPbEApywx1M=;
+	b=q0lZyuRfi5FlYEADmkFQC7bxBNd1TMwx3WjQxEugrTg0Irclaq81+mrkZ0E7M89+lx9u
+	 9REuDw7oHB5nHP4LmzK5PUjZJ1Comq+AVw1M/uezU+9OIQ6lOsjdv+KF+8lLnbiVRJX2A
+	 RLW7aQtQFHLSf/mnCxeVM5xUlArT/Hs4MzzC5OCS6Fl7l+oOkCtpxrHqqtGtaEHWu0og0
+	 R1WH+D6jcx8/nCfUXG8sOM0uStRnW/xDHRTp0hIY5ZPWjFoCtRX8rCTGLDmcdeViUBCk2
+	 IEjyCB28Yh6YA6787cVN/owp5Sw9lYlx1a41Nz9BCt30sctshW03Znt4bgjNJt5layQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4weVaTu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSQJgy9S;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC07606A31D;
-	Wed, 16 Dec 2026 19:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42B3606A31D
+	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 19:51:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42B3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g4weVaTu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1158E1F00936;
-	Wed, 16 Dec 2026 19:05:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447944;
-	bh=FzzxzfoPOcYcOp4vor05/ZhJCTBDjw5fFLURpqqyOCo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g4weVaTuSkSY+Vgwv/jnrpQ/hqAStz0pBiLtNkEYMecbg5LIJEw8dcvhqawGmbyUA
-	 DpXE9UPyg80Zq9TUVHEqp005xqIKTSPGyjyykRfoDRRxpB8of6hC5NEY+XwMEenkh+
-	 1oNi+CZ54iTH/4Xw8ZdMVvHqoEuc7tUtT3g920owzWtK91SeTFN47hU61PVT609qzP
-	 GD69Xbr9AmqEr2haq3YceJa/9vgrHp3NyplCi4cGdayvNa2j5uFZ8wriuX7IF3dCqp
-	 r2FMC+lY+ezQ1rJWjECl3jr6D73BwJYmOJ7i/grMCG5IPGd+hL28ggyVTDEqpEi2lE
-	 YS4L7eRyyhmZg==
-Message-ID: <sashiko-outbox-273699@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/6] HID: hid-lenovo-go-s: Use
- brightness_set_blocking for the RGB LED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261216185036.4054918-6-derekjohn.clark@gmail.com>
-References: <20261216185036.4054918-1-derekjohn.clark@gmail.com>
- <20261216185036.4054918-6-derekjohn.clark@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QSQJgy9S
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33fb4680717so5873908eec.1
+        for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 11:51:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797450669; x=1798055469; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bDgGfjuS0wvGWYCAIb+BR+L5gXP/8x9kjPbEApywx1M=;
+        b=QSQJgy9S7qVUjCjzDNwbvi1JiEK5x+pedtN6QZ5B5oU5kyrJiw53m2ueRqxmGOQZUg
+         Msqgdrnz9CEFxzpV/r+gG6pBvQeGMSYqJ9QgCueG5miZAheGoq5Y1BL+TUnU/zE4jPB/
+         gSdkvpuV6+M7TbtjVI0o3gJXkBcPZuaBQYLduqX+cIa5pStSfn6PYdJFfi61RVi8+EtN
+         tAExKHlgDCWmgZI2SYuefLUCBhZlWbisDxJyCB6D1vyWSa4GhyBy3y11GqvHZT9cbL5u
+         7U04smQc75u7yRMdTYCo1whBVFqKTN6wdCpLAFIrXvMfjoaJyRH2v6Pk4SP+YfBoAp6f
+         i2wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797450669; x=1798055469;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bDgGfjuS0wvGWYCAIb+BR+L5gXP/8x9kjPbEApywx1M=;
+        b=l7nefpuGixXEL5HWHQgz5QJhMWnVaqTTXOnseLQXpUPqfN8aaN/6v76c9bHheFXUQ5
+         5q1x7bwACZRbm4gkLPcxqPxZeZU2AYpjdzyV5IIziPwmvIfBvmciaox7pJj/UQ4OV1Nc
+         kYyBnqreJ4d60mnNUc2Fv7rriVaytYyNZ7+DgsswcMatMSCY4FQE93wt0TgPkTbaLOMg
+         uKbB6iYORYFY6hFAO5V7XNMIpHuMLafMntVsV4z+f+5JFrIDEw8+ZKGpT6q5Xe+3vHY4
+         1nMoGpjMdv27L0V2U4lgVvdM+C8tOobiLzLIStwrHneNtxQ0LRxOMnFJhJNtIr1UNHLb
+         yjMw==
+X-Forwarded-Encrypted: i=1; AL+hErGu6CocD3daBid+pI/spCNaCjFoXOkgdvTzv0daMWyqoAH27Fc2Ole/ZWQwM4xbN8bG/eqghTx9Z7d85g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5SB+Jc30vT3HDMh6m/JnxxvAHlAm5+fn3Aa1g9JmvOgjEBPhr
+	L2D7xNvf3w3bv8wWMCdOiCX4pT3M660cMXcuoVNCGgBM8MNtJD403X5i
+X-Gm-Gg: AZFdTZdP6/Aavd5mMfeaqRSX7DiyiSe+QgSiigVWrUXG4POl9cOXj3SWL0fpsbTnGty
+	9L8XA4s3nnXrp5AWn02WoeN48g6CtuFZVxLVfICsa5Fg19d8r0hGdl5Cop3Z6JKZxX23qIomuSN
+	hZJ2vBK9ajbQbCnpAj5RBr80MdWdyb8tDqZDSIqKhgDL152V3AfsV2Sp0VG8euS81eguz1WWksz
+	DbH5Sbq/Ylu7FyY8n+H/MpUgGcHLBOVMV8fLYpIL253nr9cPbd+CzShcUca+Rh7NzfZnOIHmPPJ
+	A3qk+nfBJt/i8zSCqE4/UHxMxfS8z9NAHPcI5s9ZF+laFHNCX63TtRGgacwJvx5pKaz5x9i8vlv
+	lGzx7qTz+qtDlf0qyFlIBeMVesLHPuKWl1DQbvzdUcRP3a5GJveQjIukUl9ynDFkUwaJJfAWQdV
+	JM4g1VEnHr9qXuV3SArUWsiDJskTTLjDymkuJrvwY1N1V97JXEU2tDH0WH4JOFStX/isy2pZbvw
+	YTxYfVd+HDL3SwbGs5uz9uQxiBVLY3hx/ONvB1B1gWGFXN1QY5NIg4miAoJtwsP4xBieDhj9x30
+	xIYRqn1sxAmTinM5msqpO1rJErU4Q+OgFEbawuaAoRwwCY2tu3Vl0MMOnzHW34tve/3u2gA0aqk
+	z8L2YIMK/+RNINuvG
+X-Received: by 2002:a05:7300:6c84:b0:387:48ee:d9e with SMTP id 5a478bee46e88-38a5760809emr4446776eec.6.1797450668715;
+        Wed, 16 Dec 2026 11:51:08 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:aebb:3d9a:cefc:f825])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5e9da03bsm4591234eec.3.2026.12.16.11.51.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 11:51:08 -0800 (PST)
+Date: Wed, 16 Dec 2026 11:51:05 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Shirong Zhao <shxzhaosr@163.com>
+Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH v2] input: misc: max7360-rotary: reject a zero step count
+Message-ID: <ayLrpvcyi-Y0hlAL@google.com>
+References: <20261207082905.18-1-shxzhaosr@163.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,233 +97,31 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 19:05:43 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207082905.18-1-shxzhaosr@163.com>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] HID: hid-lenovo-go-s: rgb_cfg_lock misses color, profile, and
-  event writers
-- [Medium] HID: hid-lenovo-go-s: brightness_set_blocking() breaks LED
-  suspend/resume
-- [Medium] HID: hid-lenovo-go-s: suspended gate breaks USB runtime
-  autosuspend
-- [Medium] HID: hid-lenovo-go-s: cfg_setup() error rollback skips
-  set_brightness flush
-- [Medium] HID: hid-lenovo-go-s: async brightness write races on
-  led_cdev->brightness
-- [Low] HID: hid-lenovo-go-s: direct flush of private
-  led_cdev.set_brightness_work
---
+On Mon, Dec 07, 2026 at 04:29:05PM +0800, Shirong Zhao wrote:
+> max7360_rotary->steps is only defaulted when reading the device-tree
+> property "rotary-encoder,steps" fails.  An explicit value of 0 makes the
+> read succeed while leaving steps 0:
+> 
+> 	pos += steps % maxval;            // maxval == steps == 0
+> 	pos = (pos + maxval) % maxval;
+> 
+> Both statements then divide by zero, and input_set_abs_params() is also
+> called with a range of 0..0, which advertises an empty absolute axis.
+> The property describes the number of steps in a full turnaround, so zero
+> cannot be a meaningful value.
+> 
+> Reject an explicit zero and fail the probe instead of silently replacing
+> it with the default, so a broken device tree is reported rather than
+> papered over.
+> 
+> Fixes: 229c15e9a69c ("input: misc: Add support for MAX7360 rotary")
+> Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 
-commit 7e8783ecb3f1ef78972e266fb1e105a7333dd35d
-Author: Derek J. Clark <derekjohn.clark@gmail.com>
+Applied, thank you.
 
-HID: hid-lenovo-go-s: Use brightness_set_blocking for the RGB LED
-
-This commit switches the RGB LED callback to brightness_set_blocking,
-enables LED_CORE_SUSPENDRESUME, adds rgb_cfg_lock around RGB profile
-writes, gates MCU commands while suspended, and unregisters and flushes
-the LED before closing the HID transport.
-
-> diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-> index da9d89f863dfc..a197fdd45ada7 100644
-> --- a/drivers/hid/hid-lenovo-go-s.c
-> +++ b/drivers/hid/hid-lenovo-go-s.c
-
-[ ... ]
-
-> @@ -1255,8 +1265,8 @@ static ssize_t rgb_profile_range_show(struct device=
- *dev,
->  	return sysfs_emit(buf, "1-3\n");
->  }
-> =20
-> -static void hid_gos_brightness_set(struct led_classdev *led_cdev,
-> -				   enum led_brightness brightness)
-> +static int hid_gos_brightness_set_blocking(struct led_classdev *led_cdev,
-> +					   enum led_brightness brightness)
-
-[ ... ]
-
-> +	scoped_guard(mutex, &drvdata->rgb_cfg_lock) {
-> +		index =3D drvdata->rgb_profile + 2;
-> +		u8 rgb_profile[6] =3D { drvdata->rgb_effect,
-> +				      led_mc->subled_info[0].intensity,
-> +				      led_mc->subled_info[1].intensity,
-> +				      led_mc->subled_info[2].intensity,
-> +				      brightness,
-> +				      drvdata->rgb_speed };
-> +
-> +		ret =3D rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profile, 6=
-);
-
-[Severity: Medium]
-Can hid_gos_brightness_set_blocking() still read a half-updated RGB tuple
-despite holding rgb_cfg_lock?
-
-multi_intensity_store() in drivers/leds/led-class-multicolor.c updates
-subled_info[0..2].intensity in a loop under led_cdev->led_access and never
-takes rgb_cfg_lock.  Because led_set_brightness() now queues
-set_brightness_work and returns immediately, a concurrent
-multi_intensity_store() can modify subled_info[] mid-loop while this
-worker (or rgb_effect_store() / rgb_speed_store()) composes rgb_profile[],
-sending a torn color triple to the MCU.
-
-rgb_profile_store() also updates drvdata->rgb_profile without
-rgb_cfg_lock, and hid_gos_light_event() overwrites all RGB tuple fields
-from USB URB completion without any lock shared with rgb_cfg_lock, which
-can send a write to the wrong profile or compose stale tuple fields.
-
-> +		switch (ret) {
-> +		case -ENODEV: /* during switch to IAP -ENODEV is expected */
-> +		case -ENOSYS: /* during rmmod -ENOSYS is expected */
-> +			dev_dbg(led_cdev->dev, "Failed to write RGB profile: %i\n",
-> +				ret);
-> +			return 0;
-> +		default:
-> +			if (!ret)
-> +				led_cdev->brightness =3D brightness;
-> +			return ret;
-> +		}
->  	}
->  }
-
-[Severity: Medium]
-Can assigning led_cdev->brightness here clobber a newer brightness update?
-
-led_set_brightness_nosleep() already updates led_cdev->brightness before
-queueing set_brightness_work and releasing led_access.  Because this
-callback runs asynchronously without led_access, a newer store can update
-led_cdev->brightness while an older write is waiting on the MCU:
-
-CPU0                              kworker (leds_wq)
-brightness_store(50)
-  led_set_brightness_nosleep(50)
-    led_cdev->brightness =3D 50
-    queue set_brightness_work
-                                  set_brightness_delayed()
-                                    hid_gos_brightness_set_blocking(50)
-                                      rgb_cfg_call(...)
-brightness_store(100)
-  led_set_brightness_nosleep(100)
-    led_cdev->brightness =3D 100
-    queue set_brightness_work
-                                      led_cdev->brightness =3D 50  <-- stale
-
-brightness_show() then reports the stale value, and subsequent
-rgb_effect_store(), rgb_speed_store(), or multi_intensity_store() calls
-re-program that stale brightness to the MCU.
-
-[ ... ]
-
-> @@ -1638,13 +1646,15 @@ static int hid_gos_cfg_probe(struct hid_device *h=
-dev,
-
-[ ... ]
-
-> -	drvdata->led_mc.led_cdev.brightness_set =3D hid_gos_brightness_set;
-> +	drvdata->led_mc.led_cdev.brightness_set_blocking =3D hid_gos_brightness=
-_set_blocking;
-> +	drvdata->led_mc.led_cdev.flags |=3D LED_CORE_SUSPENDRESUME;
-
-[Severity: Medium]
-Does enabling LED_CORE_SUSPENDRESUME leave the RGB LEDs off after every
-system resume?
-
-On system suspend, led_classdev_suspend() calls
-led_set_brightness_nopm(led_cdev, 0) specifically without modifying
-led_cdev->brightness so led_classdev_resume() can restore it later.
-Because hid_gos_brightness_set_blocking() overwrites
-led_cdev->brightness =3D brightness on success, suspend clobbers
-led_cdev->brightness to 0, and resume then programs 0 instead of the
-pre-suspend brightness.  Dropping the led_cdev->brightness assignment in
-the callback avoids both this and the race above.
-
-[ ... ]
-
-> @@ -1673,6 +1683,13 @@ static void hid_gos_cfg_remove(struct hid_device *=
-hdev)
-> =20
->  	disable_delayed_work_sync(&drvdata->gos_cfg_setup);
->  	sysfs_remove_groups(&hdev->dev.kobj, top_level_attr_groups);
-> +	/* Drain queued LED work while the transport is still open. */
-> +	if (smp_load_acquire(&drvdata->rgb_registered)) {
-> +		/* Pairs with smp_load_acquire in hid_gos_brightness_set_blocking */
-> +		smp_store_release(&drvdata->rgb_registered, false);
-> +		devm_led_classdev_multicolor_unregister(&hdev->dev, &drvdata->led_mc);
-> +		flush_work(&drvdata->led_mc.led_cdev.set_brightness_work);
-
-[Severity: Low]
-Should this driver reach directly into the LED core's private
-set_brightness_work field?
-
-No other driver outside drivers/leds/ accesses set_brightness_work.  Since
-the re-queue window exists in led_classdev_unregister() between
-flush_work() and device_unregister(), fixing the flush order in
-drivers/leds/led-class.c would cover all blocking LED drivers without
-exposing LED core internals here.
-
-> +	}
->  	hid_hw_close(hdev);
->  	hid_hw_stop(hdev);
->  	hid_set_drvdata(hdev, NULL);
-
-[Severity: Medium]
-Can cfg_setup() error rollback leave set_brightness_work queued past
-drvdata free?
-
-In cfg_setup(), devm_led_classdev_multicolor_register() exposes brightness
-and multi_intensity in sysfs before devm_device_add_group() runs.  If
-devm_device_add_group() fails, cfg_setup() calls
-devm_led_classdev_multicolor_unregister() without flushing
-set_brightness_work afterward and leaves rgb_registered false:
-
-CPU0                              CPU1
-cfg_setup()
-  devm_device_add_group() fails
-  led_classdev_unregister()
-    flush_work(set_brightness_work)
-                                  brightness_store()
-                                    queue set_brightness_work
-    device_unregister()
-hid_gos_cfg_remove()
-  rgb_registered is false (skips flush)
-  devres frees drvdata
-                                  set_brightness_delayed()
-                                    deref drvdata  <-- use-after-free
-
-If hid_gos_cfg_resume() instead re-schedules cfg_setup() before removal,
-re-registering the LED also calls INIT_WORK() on the still-queued work
-item.
-
-[ ... ]
-
-> @@ -1829,6 +1852,8 @@ static int hid_gos_cfg_suspend(struct hid_device *h=
-dev)
->  	if (!drvdata)
->  		return -ENODEV;
-> =20
-> +	scoped_guard(mutex, &drvdata->cfg_mutex)
-> +		drvdata->suspended =3D true;
->  	cancel_delayed_work_sync(&drvdata->gos_cfg_setup);
-> =20
->  	return 0;
-
-[Severity: Medium]
-Does setting drvdata->suspended unconditionally break USB runtime
-autosuspend?
-
-usbhid enables supports_autosuspend and calls hid_gos_suspend() ->
-hid_gos_cfg_suspend() on PMSG_AUTO_SUSPEND without distinguishing it from
-system sleep.  Because leds_class_dev_pm_ops uses SIMPLE_DEV_PM_OPS,
-runtime autosuspend does not run led_classdev_suspend() or stop software
-blinking, yet mcu_property_out() immediately rejects every call with
--EBUSY instead of waking the USB interface via hid_hw_power().
-
-While runtime-autosuspended, all sysfs config accesses, LED brightness
-updates, software blink ticks, and even led_classdev_suspend() on a
-subsequent system sleep fail with -EBUSY, spamming the kernel log with
-LED brightness errors.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216185036.4054=
-918-1-derekjohn.clark@gmail.com?part=3D5
+-- 
+Dmitry

@@ -1,81 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.164
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438588;
-	b=CzszAsGaVX2780xQ3tzkm0MWqQQx4yj8XxdRbIylyYhZxkhPR1Zg2D/G3EU3+oSS0lCV
-	 usgd0ccW7a/yJyEbtTFcSw6duzd0EaEvejwXIAtH3Y8wVTXkk7s6ETISNdoNxFoHztA2q
-	 yZ27oPkEhxUzPXLv8USrxKlR+XPv01nrBaxpSYlN3rW9Nm8vWAbIvI0zCHx2hUBu8c5Di
-	 0d6Z1W+PaNX9SAlqyNNUoWEI9U4V5C6TnWuhGTvQWx+GVXGGSkrMNACvTj98wBvHQzvCw
-	 DWY83qe8MBPwdWqWoxINLno15fb5rLCddSQXiJ7zwT+Pzcn46uyGpNRVEAup+pVwf4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438588;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ejqz0KnNLoCOI1vkJk81po/PwZNzep7eCjjnEg5HB84=;
-	b=b//5RuS6OBnW3XkHPnPEI9y8ow5PvKKoD9t/3kn6MzI1aummwfGbfDc5qPIrnmHRZIIi
-	 B4K35GrgXIse7AJsI1Pb0ygCglnNSenG0QPq2Dx41b+JBqIdI8mCigCLsV70L/slr2jGF
-	 bBlSOKY4jPHq4Knf9KomsVx8jflHxwUUttVRtzcT6O7aiwBcBdq5MjreqjH1Fh5ovl3+B
-	 Roc/Kb+64oTycgpaY7+y8BkzgLraZ/kCuQXjFZO3PPC/4T2T42Ok+sPkTvIjMWl0tNbL/
-	 oyvWa5GAj8n2qDNzvRmh6zxr65kXtjYEvkUDRHJA4UN/2hpcaM0bh3UqUB1nXFFd2IA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lW2WJB4K;
-	arc=none smtp.remote-ip=95.215.58.164
-Received: from mta1.migadu.com (out-164.mta1.migadu.com [95.215.58.164])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797439207;
+	b=O9qzPU1y4lYfDY6p80qhIWx49rm1BuLnwiQsDfGuPfkvzNMUlhxtTtSdlVvbgF5ef72Z
+	 FZRswhQZDHfaj4f4uFPZy1f9Tb/tH1LOzrYLasVF/qyEt9lNxCMj538Y62mNx7EIDGpuU
+	 gpU/XJuv5CryRj9Bv3yas/x1DL/Bha9Uq96NdIToKoARam67pflNGR7F448wb4k+WAlVt
+	 SOgSgzZ6d94u1z6WUZiO72oKAE5D0MOP9uRNxTbMsDm1eHVmzVEYO16fk6sdLTt2GBYU9
+	 oxuPHzdWRSqYAOJXyurvS3uAUwQZtVMCeOI4uOcaWU81NX43L+Bog+bE3TNHuhJLRCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439207;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=;
+	b=tlG1oPpZTH9s8l7zMtvwgXnL2dNBnJjxZy71eMm+zmitifQ9BnOSWHP18wR/4bpCkOie
+	 zZjl9rZga2UrGVMWtP2ZNlunFiJG0YKjr5+gqgtNOxTMtnN6tW/QgcEA9/Zcwt0IpggC5
+	 py9xNvl4Yjmue9IT7kltIizRhWx+804aWWSoTHhqM0deapGwWsY2L0jZlsXh4wacgjsV2
+	 6qXt+HBVqwou2Cs1eE40SAumcEavbFFQvplRIbwzkdAFCqqAj2fFtfBHQwRpKEybzL383
+	 KBKcvL9hFWPZJvnW4r78POEl6UYXT9NjpzogOkwg1aHW9oB0v9oiqmaRPZTaoNrICwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PGXHLYU4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5D9606A327
-	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 16:29:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB5D9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB41606A31D;
+	Wed, 16 Dec 2026 16:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lW2WJB4K
-X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ejqz0KnNLoCOI1vkJk81po/PwZNzep7eCjjnEg5HB84=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797438586; v=1; x=1798043386;
- b=lW2WJB4KnYPNsdIW5OrfZgyvgfujQ2Aa1XoISD0M5wj5jA+WQew6N2w+/T8Cbb0dZtsl7kEE
- epEP0Qdx19kqJXWzxVbPrbD7etYtbiZd2rYLJzcp6aKrw3be7XlVgpVJZyztliPfQgd2O+cuiVH
- eN5Ts6hTOAe+Oy3GK7sIpnzg=
-X-Envelope-To: linux-input@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 96a5d85bdc325305;
-	Wed, 16 Dec 2026 16:29:45 +0000
-X-Mizu-Trace-ID: 96a5d85bdc325305
-X-Migadu-Flow: FLOW_OUT
-From: Andrea Cervesato <andrea.cervesato@linux.dev>
-To: aambrozewicz@nvidia.com
-Cc: lee@kernel.org,
-	pavel@kernel.org,
-	i@rong.moe,
-	jye836@gmail.com,
-	W_Armin@gmx.de,
-	david.lee@trailofbits.com,
-	dominik.czarnota@trailofbits.com,
-	griffin@kroah.com,
-	hansg@kernel.org,
-	jikos@kernel.org,
-	bentiss@kernel.org,
-	corentin.chary@gmail.com,
-	luke@ljones.dev,
-	denis.benato@linux.dev,
-	ilpo.jarvinen@linux.intel.com,
-	linux-leds@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/5] leds: trigger: Do not attach a trigger to an LED being unregistered
-Date: Wed, 16 Dec 2026 17:29:43 +0100
-Message-ID: <20261216162943.174482-1-andrea.cervesato@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
-References: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PGXHLYU4
+ARC-Seal: i=1; a=rsa-sha256; t=1797439180; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=jsfI9BTFu5DPw+B6BBCDnFtSUyR7yVIIzxXZj1y/XmjUHpxLeTnVjcTl00nl87fsASI8YWzw90G0tfotati2Wlqp9BjjworXcJwNRk5NihlHxW0iGpPGW7gd/bM7ulfyc2LVpOHTcNjhUfgJ9pSNsnkwsaMLoqaGuBnKDCXC6co=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797439180; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=; 
+	b=XiQYZLWOjGbLIFpTpZJSpvIepEg9XMR5uap86AhkPTFclmZQ8rzMU048f9dClsbg5feNqVh+HXRhv/A1PdmM0fgiLr6byHCPiyvJOCQg8APNIjJeSexcWXGfvX9KC2QFq33mpYsjMuHMLOq/I+xx+PQZnhbCW12sWwKVJ4ahDkI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=PGXHLYU47R4XJZNGV7zU+WrV2MmxswgVDEa1N7+uG37Cei2YLh+vC6EdcGc/DhnGIcHKfDpGObZLvMOFUTNZu9Plx84EtNvvTtKJ5ZuoXWlMbyrb4opqirPcjT7y1logM6Ioz6WGIikdpPJGkJ5WP5aVOtOGXL1iPp2UCU88Ff/669yLjQlPeoTvA8uJVOb4fgm+OwhpaptY3wEHKIf9mKfguS64HNgXRAcysYhEyzA0FGBm2A1Y+GcnkKn7NAoLa7cGSbX5o8NDabDudou3Eeuhkg8Pcb7F1k13pyHlad/yOzFmONCthq5C+iqJAR0HrWjK+HZDDDgQSJiarOSnPg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797439176779808.1755888796471;
+	Wed, 16 Dec 2026 08:39:36 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -85,17 +56,55 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 2/5] leds: trigger: Do not attach a trigger to an
+ LED being unregistered
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ David Lee <david.lee@trailofbits.com>, Rong Zhang <i@rong.moe>, 
+ James Ye <jye836@gmail.com>, Armin Wolf <W_Armin@gmx.de>, 
+ Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>, 
+ linux-input@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ linux-leds@vger.kernel.org, sashiko-reviews@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+References: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
+ <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+Date: Thu, 17 Dec 2026 00:39:24 +0800
+Message-Id: <179743916473.769291.4173192690376603419.b4-review@b4>
+X-Mailer: b4 0.17-dev-a1972
+X-ZohoMailClient: External
 
-On Tue, Dec 15, 2026 at 10:56:36AM +0100, Adrian Ambrozewicz wrote:
+Hi Adrian,
+
+Thanks for working on this.
+
+On Tue, 15 Dec 2026 10:56:36 +0100, Adrian Ambrozewicz <aambrozewicz@nvidia.com> wrote:
 > Registering a trigger can attach it to an LED on leds_list with a
 > matching default. led_classdev_unregister() removes the LED's trigger
 > before taking it off leds_list, so a trigger registered in between stays
 > attached to the freed LED.
+> 
+> Refuse a non-NULL trigger in __led_trigger_set() with -ENODEV once
+> LED_UNREGISTERING is set. Callers hold trigger_lock, under which
+> led_classdev_unregister() sets the flag before removing the trigger, so
+> an earlier attach is removed there and a later one refused. Skip an LED
+> being unregistered in led_match_default_trigger() too, so
+> led_trigger_register() does not write its flags while
+> led_classdev_unregister() reads them unlocked.
+> 
+> [...]
 
-I hit the same race independently with a small test module.
+Reviewed-by: Rong Zhang <i@rong.moe>
 
-With the whole v3 series applied on for-leds-next 0e99ba6ce299 the
-trigger is no longer attached and no KASAN report is seen.
+-- 
+Thanks,
+Rong
 
-Tested-by: Andrea Cervesato <andrea.cervesato@linux.dev>

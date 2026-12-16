@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445787;
-	b=kKkvqs772YnvX2FWkhrb99iLtb10ynlPdarO+yLzcdOnVuc4rMPBBvjjetka/u/fq7K0
-	 kOXal7ax9q/869wnwi2aBY0NZ+wqdFJbayHeAuqfXngsk75r9jM3mlkqNJGmoEDqG8Yxj
-	 650HsNobjwW4+hfQ/EuV5V0eU5TDRf5JZDvfdDAQPwyg9XNkMLcORdIH+wJvRBij0lCuP
-	 kSjC1dE7egTrhPxEQZAFEPlAdAOZHraeKswb/qb7FgXx0HH+J797zGuvEmPGK0rPr2qKn
-	 c6jV9M/PTKT9LRLVLtcvodvIG7f/9Q4VdGKT9MFCPJshgFglIwhPT8M2LuRucP+7QMA==
+	t=1797447041;
+	b=Q0A9Z6S6z+t8ZpQ32i1mBEXNabzCz4TEetFA8qb3HZ847HaSYZbchp0K++/dP1HTFRMM
+	 UbIeXHSr+YtgzDVP9S/cSJxu3GMCDCucVIfUW3/OoYnbudMQEStbvti4vzm+WnYf/SPSw
+	 7pBgA/sGJyKOpk5cKrVwo3PMWqRaofWvcS/NFqLqXxlgBRkBkSDZcoqdVWQ0eyE9pTsj6
+	 zPxvyX0u7yr/orIy7L/BTv+dzLOaXess+SvyywSTh1fbD/LHIsoEHlwFhOeztCOwT4LAH
+	 OZxdbxe7Yqa+ecuVas7z3Lnuys0Zvq2Pohi7CIDCXbhHU3m5GISBaJ/ArMkTDAC8TKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445787;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2YoyD/xJi5IdQhxqNWppD/7UjUXNh3lCuH4mpmVD77g=;
-	b=Epbx2ABJlvLe+EPJVhrefK66GAAsnnNlAhN3lZwTXa1MN7r0SlpaB8V7U5Iv5S8Uu1do
-	 MiOv/FSA9xWo8SbKGKfdNwqGQnAKttfF95smOFWt1wM1tiXyR1N8PAbat1fj+3ZNCk2fM
-	 M+C8Evp4jj2kxd+iv0mNF1OwrR0nbFhdpWbtJenMlH/4RCsXpstFvPZEvGt8Qw3Gm+Uta
-	 V/7xX8D9Riyvl9IFw9grIIg+m46zQY41saF8mL0gAsORIKAh15/O1nRJ2SGCmnpc68tMe
-	 nVBrMY32N2DJZCSbjpC/Gsek/7b08gf7EYch0RCERdQeQpLII/LV++phn8EsbpkK8Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447041;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gIrmrL7ehyKem0LaxOxwnM+rKOAO7aFpssxLKYUtJ6A=;
+	b=gkvPP5mOBwVAjb2EWutXH6zBNJGa7b2k/47RQqUhMBwLTkzC2Fns2bD3ipT7uC8ZIo73
+	 Eqp2Mq8dAUXsafDYSz4P/4MEovIoHBjqA+pWWBiACQWCuxFIUjY+totG6MwtV/qzKygm+
+	 bsMBuYFoRg5TuWoK8Xj2NnSh4jl/2vB3niAjhSScZeDPhA06SestKaC8P2+pn3oHCB6Ip
+	 gDTgNtjsk1sXQOIo5XYGlg3rS7KZ5LEhz1XbO3DhCTHpch7IruFintVyyhsTo0Teru9SG
+	 RLJdMA7WRxpzmFQH+AQ0v99J2SbdA+yFVvqBYhbBiDpDjTq3bcZ4sxZBruEi+dShAow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YM1qDc1R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNQhIuYn;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 679AB606A31D;
-	Wed, 16 Dec 2026 18:29:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04FBD606A321
+	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 18:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04FBD606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YM1qDc1R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE3481F00936;
-	Wed, 16 Dec 2026 18:29:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445787;
-	bh=2YoyD/xJi5IdQhxqNWppD/7UjUXNh3lCuH4mpmVD77g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YM1qDc1R2WvmuQtMZcPXZiNbL5X4jsk09T8J/mu4WKLuhospEQmNoK8qr1a7U6FkZ
-	 tS1XR3O8rFU+9ubVeHxIugIl+ppEfX8EKNz9qfcXcSngxXWqoqgRQ+Yk+TFa/e3qhs
-	 puwSTJKETrc3H7A9g/IoOKx53TMdcAX7czjduWPk=
-Date: Wed, 16 Dec 2026 17:25:03 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Zixun LI <admin@hifiphile.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	linux-serial@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] vt: keyboard: only set the LEDs of the keyboard being
- started
-Message-ID: <2026121645-exterior-gents-8e58@gregkh>
-References: <2026121639-surrender-nimbly-dc51@gregkh>
- <20261216161551.1120431-1-admin@hifiphile.com>
- <20261216161551.1120431-2-admin@hifiphile.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNQhIuYn
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b546061d58so5438309c88.1
+        for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 10:50:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797447040; x=1798051840; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gIrmrL7ehyKem0LaxOxwnM+rKOAO7aFpssxLKYUtJ6A=;
+        b=GNQhIuYnQ67XiiINfM5MB2vtCAPBmb8CP2i7y5tnU89cF+rfD3TaRZ9NjBbs3WVQ4Y
+         6EEeJ2Cf6nitolfL9zBCItEffod5eKgJ5NZnHIt37uqPFgJV4dD3QSqJrNjGYcezFmFA
+         68E3JVC1FnCQ3M2XzC4OpV/9mojTIs0uUuzLEYFam5aUEXrjjykD+TrF5ypbQwmjrWg3
+         HkY3E9x+zIuJJlRjkWts4P1+1RgzQCFDPogyBXCt0ZFHFakX4PsDZqqscfHiL4DSAa9X
+         DStte/8qFAQNhGFt2KT39uOX/AAVbYo1xWvbmUEkwucqKfSTnkfxuBZSE4biHPvfsTdq
+         6rgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797447040; x=1798051840;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gIrmrL7ehyKem0LaxOxwnM+rKOAO7aFpssxLKYUtJ6A=;
+        b=QEURAp7BvSOEKj0hT/t1q/ULgWqFvi1cclY2VsoAgeAh1T3GHCf00jxOCttLCzDcos
+         FCIemekpzrQUkveXpq9ifuhj5WUPOvVxvbp4TNuNBsfCtrTjsfHn4MBPHIptg+Hschhb
+         E7E86RCa4C+yt3Z+yzPsOsTwTeoLd/YYjok9ewlSDt8wtlE3Sf4iy/pX0UtOxSWYjxah
+         oc2rHyqANPsLCk4GzwvADRSGlKUGUmU0W802w4umfs7dAEVAGlACvfEuL5TQgYBp8jtM
+         pE1roVmhoJrYKqdCJNGV3ALGtegDnq3R8OPpzhH0FLXMbMi5hYgtiU+YXM1lJ6Bq9xci
+         byQg==
+X-Gm-Message-State: AB4q+uFcHfRX4hCGBlb2lY+nTbVqKy/NQu2cYDOdal0tQG147I2EcPBM
+	Ae2TJh0v/k+f8G6RJ4fvW105Ws/yCXf6tM5ponMd7gtrjJT/5Wh1ZId9
+X-Gm-Gg: AZFdTZdbS1q4oc6pazRyLTI0N1cPMgShe9QhEH2RahSFwKtE8gxW1eP70gvmKSedce9
+	l1trpBpz1Fh7KEmxu/LthYNBQ8KCTmv6zDnmL6OGNCyO+m0mQar3z3U5mqlsa5O9tvnCorHcUxe
+	4HEg8jBjY+8yXB/xeGDZmWsRE97CbmAT7YdadY96gnG+HH9/1j+BX5A9DgaYgTgZPqPIhW2aILf
+	yR3cHder10PCID4j2E8FoWT+LuOFMir8lwIEcj7v6nwDSybhOVFrl3fMLiM4nKm6NNprRjUGnCa
+	TPw3yGGWPX0APZlwIFOeHdZR0un38a/123XwUVImgpz+3wjM4ptIgrFxCYJA2B8s8heTYEkdVlM
+	n4iSObdXvLgLStY28ck/BSmrCuHZ3BcwKexNIJy9dOk4AEqNwrP9V4r53TAP+OvpoShat05ci6b
+	jNYHhE5B2fdLMMfHWxzYuF6SL1NOLpcyHbCj/zMUKKNRX+CtYbZSVtKifM5mtk/zNad7C5GIIpt
+	D7F1W2G/S//D+x5WZxjEzskPGkFKpy499HfrDbDmPHyH/KJDbItfCWnrK4V8VJMETBGK5L9ZS4T
+	XNMMbV2cqtSC7bWE4UNPkOrO4um3anlljq39/zKHAELR5XYRuvJzxZyU+ZOgwdEg9yFW4BLm0eP
+	PT909lSx+kcCSFwzR9/Ff2glJJiOn+2ejjiqKHMJagWUohjvX+7I=
+X-Received: by 2002:a05:7300:e78c:b0:386:a520:1029 with SMTP id 5a478bee46e88-38a575fa8ffmr4452974eec.9.1797447039734;
+        Wed, 16 Dec 2026 10:50:39 -0800 (PST)
+Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm8686567eec.19.2026.12.16.10.50.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 10:50:39 -0800 (PST)
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: jikos@kernel.org,
+	bentiss@kernel.org
+Cc: linux-input@vger.kernel.org,
+	kernel@lists.opengamingcollective.org,
+	linux-usb@vger.kernel.org,
+	pgriffais@valvesoftware.com,
+	derekjohn.clark@gmail.com
+Subject: [PATCH v3 0/6] HID: hid-lenovo-go-s: suspend, resume and RGB LED fixes
+Date: Wed, 16 Dec 2026 10:50:30 -0800
+Message-ID: <20261216185036.4054918-1-derekjohn.clark@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,95 +97,78 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216161551.1120431-2-admin@hifiphile.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 05:15:51PM +0100, Zixun LI wrote:
-> kbd_start() is called by the input core when a keyboard is connected,
-> uninhibited, or released by a process that grabbed it, to set that
-> keyboard's LEDs to the VT state. Before commit 5235552273e6
-> ("tty/vt/keyboard: define LED triggers for VT LED states") it did so for
-> that keyboard only. Since that commit, with CONFIG_INPUT_LEDS and
-> CONFIG_LEDS_TRIGGERS, kbd_update_leds_helper() ignores its handle and
-> fires the kbd-* LED triggers, so the LEDs of every keyboard are set to
-> the VT state.
-> 
-> This breaks the LEDs under a display server (X.org or a Wayland
-> compositor), which drives the LEDs itself. When its lock state differs
-> from the VT's, typically NumLock on in the session and off on the VT,
-> connecting a keyboard or ending a grab on one turns the NumLock LED of
-> every other keyboard off while NumLock stays on. The display server does
-> not write the LEDs again until its own state changes.
-> 
-> Set only the LEDs whose class device belongs to the started input
-> device, walking the triggers' LED lists as led_trigger_event() does.
-> kbd_led_trigger_activate() still sets a keyboard's LEDs when they attach
-> to a trigger, and kbd_propagate_led_state() still updates every keyboard
-> when the VT state changes.
-> 
-> Fixes: 5235552273e6 ("tty/vt/keyboard: define LED triggers for VT LED states")
+The driver configures the gamepad by querying the MCU after probe and
+then registers the configuration attributes and the multicolor LED.
+Several paths around that setup and around power management leave the
+device half configured or still reachable after teardown, and the
+brightness callback can be reached from a context that must not sleep.
+This series closes those gaps and corrects the reply handling that costs
+a needless timeout. All six patches are fixes, each with a Fixes tag and
+a Cc stable line.
 
-A 10 year old issue, isn't really a regression :)
+  - Patch 1: Stop and close the device when the configuration probe
+    fails.
+  - Patch 2: Mark a reply as stray only when the wait expired or was
+    interrupted.
+  - Patch 3: Cancel the setup work on suspend rather than disable it, so
+    it can be queued again.
+  - Patch 4: Queue the setup work again on a resume that leaves the
+    interface unreset.
+  - Patch 5: Register the RGB LED callback as a blocking brightness op
+    and close its gate before the transport is stopped.
+  - Patch 6: Retry the MCU queries when setup fails, with a delay that
+    grows on each attempt.
 
-> Cc: stable@vger.kernel.org
-> Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
-> Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> Cc: Lee Jones <lee@kernel.org>
-> Cc: Pavel Machek <pavel@kernel.org>
-> Signed-off-by: Zixun LI <admin@hifiphile.com>
-> ---
-> Tested on the base commit below in QEMU, with uinput keyboards A, B and
-> C, the VT NumLock off and on, and A's NumLock LED set to the opposite of
-> the VT's (test program in the reply to the bug report):
-> 
->                           before          after
->   grab release on B       A rewritten     A kept, B = VT
->   keyboard C connected    A rewritten     A kept, C = VT
->   VT NumLock toggled      A, C follow     A, C follow
-> 
-> Also tested with Xorg 21.1.26 (xf86-input-libinput) driving A.
-> 
->  drivers/tty/vt/keyboard.c | 28 ++++++++++++++++++++++++++--
->  1 file changed, 26 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-> index 51d6d4251..d3a847d22 100644
-> --- a/drivers/tty/vt/keyboard.c
-> +++ b/drivers/tty/vt/keyboard.c
-> @@ -1133,12 +1133,36 @@ static void kbd_propagate_led_state(unsigned int old_state,
->  	}
->  }
->  
-> +/*
-> + * Set the LEDs of the keyboard behind @handle, and only those: the LEDs of
-> + * the other keyboards may be driven by someone else (a display server) and
-> + * must not be reset to the VT state when this one is started.
-> + */
->  static int kbd_update_leds_helper(struct input_handle *handle, void *data)
->  {
->  	unsigned int led_state = *(unsigned int *)data;
-> +	struct kbd_led_trigger *trigger;
-> +	struct led_classdev *led_cdev;
-> +	int i;
->  
-> -	if (test_bit(EV_LED, handle->dev->evbit))
-> -		kbd_propagate_led_state(~led_state, led_state);
-> +	if (!test_bit(EV_LED, handle->dev->evbit))
-> +		return 0;
-> +
-> +	rcu_read_lock();
+Derek J. Clark (6):
+  HID: hid-lenovo-go-s: Stop and close device on probe failure
+  HID: hid-lenovo-go-s: Mark an orphan reply only when the wait expired
+  HID: hid-lenovo-go-s: Keep cfg_setup re-queueable across suspend
+  HID: hid-lenovo-go-s: Re-queue setup on a resume without a reset
+  HID: hid-lenovo-go-s: Use brightness_set_blocking for the RGB LED
+  HID: hid-lenovo-go-s: Retry the device query when setup fails
 
-Why this lock?
+ drivers/hid/hid-lenovo-go-s.c | 272 ++++++++++++++++++++++++++++--------------
+ 1 file changed, 181 insertions(+), 91 deletions(-)
 
-> +	for (i = 0; i < ARRAY_SIZE(kbd_led_triggers); i++) {
-> +		trigger = &kbd_led_triggers[i];
-> +
-> +		list_for_each_entry_rcu(led_cdev, &trigger->trigger.led_cdevs,
-> +					trig_list) {
 
-why rcu?  For an LED?  Are you sure?
+base-commit: 52a657c482cab1c8054ed1ed5acdfe5f7200bda3
+---
+v3:
+ - Initialize the default brightness and clear LED_UNREGISTERING before
+   registration so a re-registered LED does not stay dark.
+ - Add the Fixes line for the move of attribute init after the device
+   query.
+ - Compose and write the RGB profile under a driver-owned rgb_cfg_lock
+   instead of led_access.
+ - Skip led_access in the callback because the LED core flushes the
+   blocking work while holding it.
+ - Suspend and drain the queued brightness work through the core with
+   LED_CORE_SUSPENDRESUME. The LED now goes off at suspend and comes back
+   at resume, the core's own semantics.
+ - Check the suspended gate under cfg_mutex so an in-flight write drains
+   before suspend returns.
+ - Return -ETIMEDOUT when an ack times out and keep -EBUSY for the
+   suspended gate.
+ - Flush the brightness work once more after the class device is
+   unregistered.
+v2:
+ - Clear the driver data pointer when the configuration probe fails.
+ - Report the interface as ready only when the probe succeeded.
+ - Unregister the LED class device when devm_device_add_group() fails.
+ - Check the configuration state once before queueing setup on resume.
+ - Drop the schedule_delayed_work() check when queueing setup.
+ - Gate every MCU write while suspended, not only brightness writes.
+ - Drain queued LED work before the transport is stopped.
+ - Unregister the LED class device before the transport is closed.
+ - Guard the unregister and the suspend drain on the registered flag.
+ - Hold led_access while an RGB profile is composed and written.
+ - Clamp brightness above the maximum and publish the applied value.
+ - Clear the suspended flag once on a resume that resets the device.
+ - Clear the setup attempt count on resume.
+v1: https://lore.kernel.org/all/20261211005908.1162868-1-derekjohn.clark@gmail.com/
 
-thanks,
+-- 
+2.56.1
 
-greg k-h

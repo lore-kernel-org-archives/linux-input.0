@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422544;
-	b=5NoYsKSlAYir/NpUtq1eDr+yFSyer60R6CNq8Gqz3btc3wxo7skSP8isoVB+4R7EqNXI
-	 4yEIvPv+SErsytqFrPriDauoQVi4+emilhQ/W1F2bZS9KdAkK4Pw1hkHt4OSU4/rJPDGV
-	 /VyKBaubIyQ4Grb4WoIYB3AkKuVUIIvTTJ00Zsfz/TpxCEk3wlA1C/ItSb7boQNyyrBm0
-	 ysDwwILK+hjZGiLiV6XxngROlQJG3dnFNQPVHfiRWUrFm+rNQBnLrNeqZCmVFBx7iNiPr
-	 sdaHe07eIIBZBynr8KHd1E0LoFJ2tXfSDQwFRiG/Cr0t5SiyVRPts4s7ihQ7UceK+VA==
+	t=1797426614;
+	b=wauDeC8IjLV9GlcYYdyPx/VZd4xOF+Pl8uFPcGXq/uoO7FrIY9rmho8i7bZxdUEYxSxZ
+	 A+O+M6jaOjiQapj2XIiCspH/Jb8QcNAzh1KtZbnWH1eBLEgMsM3JOOiFCczdIEQQE9Ls3
+	 AJSdY3W9AS9f+b3izrC1l9qat0stH7ZxI8MV1Kc/AzNi6k8TdJeh5LWtIudHZlFtZLaQ8
+	 WWNEoFcdEZ28J9RnriB1TyI8qMBClhPXbENprffcGRMz68bMlbA55yTITa21WLt2vD4KI
+	 CeUCGrILIY3Xz1FlpejBFqK2ZQgCeF1hXR0yUPpEgIPI31+0bhVJzEMInCJszcgD6Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422544;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zEBPVzafOL7Jr1eEzDjNV9vmRKmQ9jMvvHIL7yDt+lE=;
-	b=qlmwl4Py0nF+9oQpF5GIuYh+WKO45LrHK5AIIx0Ka/MlFMQqoj5T0excrfA8ujVLEfYb
-	 nXbwwz5+syea02XEGBynLEd/VEf2JM9XHN416b7O+YxlK/r9UKf6YwNOTRet+JGVXDoyP
-	 DZWSIxNHoAD6ZsJmiHs6DIzdZ3WEZ/GlAoN0KClGeqJMiDyEL25i92Spy3YcIfBUTBcG7
-	 8LYeYrKkVbTiacL6Ri7EypyGfJgDC5HHyt/qiRgnIsXdoXOp+43vuyE46Pg8OIRvHFJer
-	 myHuiF/ZE5dZ5kCijNbyaDOKEAUinuQSe4h4f8YKHHMaOf3OHnRkLfVc0gER2r099zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426614;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dbfYWhGmbuEWhMeEpNH5mgA6LHc9ZiS9bhSrThAPXOc=;
+	b=rxX3YptrqRTw4QAOBG7+bAILCXz2AOJTeLj5LFzmykuSH90+IUx57fXaJTLRHLe5SGtQ
+	 yo+9Mk+GqP+EnklM04rAuhJ5JJPqfINIhEphEzjSaFWOhEjezNa1w9b+xQfsPvrp4oWjQ
+	 3jXaaK7PaZyxvLxUk6bRki4XJ4RDbVQPUJYUJ3zztky9kdoEZgIY+h8Jm1tFArgNa+T/F
+	 VAqAtFNrDgGpWetGVsGwq0DAukMX8UoqBSsEO7EWrKFQpH457r9+8y4JPU9NI0R3NUHg8
+	 enUPWax3V18oINb3sQGLtpYrKvIaSXbAfyauDZsdIfTq4RNU/ReU1wP6eMnDcCblvKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qdc7xuKh;
-	arc=none smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QX6HtQB5;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E370606A336
-	for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 12:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E370606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B365606A31D;
+	Wed, 16 Dec 2026 13:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B365606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qdc7xuKh
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b8ae479cfdso15303601fa.1
-        for <linux-input@vger.kernel.org>; Wed, 16 Dec 2026 04:02:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QX6HtQB5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797422542; x=1798027342; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zEBPVzafOL7Jr1eEzDjNV9vmRKmQ9jMvvHIL7yDt+lE=;
-        b=qdc7xuKh/OJMIto+tdEdiCRZs70ojfyXMvcgXfG5RNO3RD7Vfy7bZ+4EVKdglxDAZT
-         Ro7SB3BSJSWOb5deeQwyBzGiX/9F1wjrxrSpHj+VgNNp4hfMjo4slgrCy4V1+q7xftm5
-         6T1Xv/Dlum1Cpfrg28xBCNmSX602vEV79Ofb9NxhrR2A6rYIq+GpjzVdaUBhu6OL4Gc4
-         YB8pfnAnLGyMt3XJdp5HQ1/T3ztd5KV5q32Q69BI0iJq1Id8ZxKPk6nFlAmn4NNbUEnx
-         hB8yww323VGxBgZVJXvOSwejf43dl0r0FqoVUorOLz3NtwA7n+cwP7kjcwAhmI4DP7Et
-         MSHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797422542; x=1798027342;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zEBPVzafOL7Jr1eEzDjNV9vmRKmQ9jMvvHIL7yDt+lE=;
-        b=pzCEr8G9XaZxJzF49nvGnhQ2T4HRuKJ4jsL/2jNiX/LmGowAziLmal/FkdEWS+E3JJ
-         /nAL2tn04MNVm85btF7qHIla8v8vddzuHx8JS0WOxrifpZNtVXMRtjByjdO6k69MuA1O
-         CXNNMm4bXFZnyLJcC66ZYPcg+5006RjxyYa2Dz5aA+r1726MEhIq7ga12ZGR51+ceBAE
-         I/l+GPGxzZBNfGtdAGgu/UeS9Wz41UG7qhmzNF0Bdk0vyKDCe1MtbbgfyJ/Hax7TRFOM
-         gRlIswxBLl8ctqtd5lrY0465Yr/I3Kt8fgWw6UU0pTXQidm89qst5oXgk0T2yMRYl1b+
-         IzDw==
-X-Forwarded-Encrypted: i=1; AL+hErEc3xVRR1E3AzWnpMLmUw/O5lFW4X15759FxpyMS4X86Kwr88+j7o5dHxwPN9+2smjT2MLNUfzki4Oy9w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuJzdoLpcYJGh5cHJLrXlPip3JPXj3G+0jwb3vZuDDJROT/e/f
-	Hw0ydEaP7LlNmFeMTJh0zQ5X+weaZ+SdZQusROxAc1iei1OCKZ4HS8Kd
-X-Gm-Gg: AZFdTZeyfHRK1Kg+S8s8NfAuCFKfQRZYLOyWZ0RGvAWIEvjIvCdFPpGxm6gj2CivIAD
-	RBP2endM1Shk8eZs8P6QY4lNaMPR1L20e8V9YU6Z6OYtdT4gSqCqF4+OdEeQt4M9HKFa3VJKmnZ
-	Ts49ct68/vk2NHz47duW4zaRnt5u6RTOfLZcYnGvhvwYC7mKncFQdGq48Ju9SS17KkrITugu3po
-	1thIh518mvGZC4rj48IQFXZTyWFp+QOKn3KjXI394vx0WgERqVy6HP1gWSmXyhbmUJUrfUosMw3
-	GT5kvkqZIbCukk5Lb/DNoPu6Y//IuddFXkmwGxd/yLamaGHxkzP1YAV+IVTJVz0OtU12X5abg3g
-	dIae+wpdcxts99gIwzjTvWp9dhZTFJxo4Ggd8cAY66Ry6gtyGF/92iSqhmtdhKMUB3AIY8bbeRt
-	TardD9LC/8lW/MeXNf+dOanebDeu5uLBotrCJmj2Hf/cIREmiUnspEqoIalJRG8yVsc1/vVB+wE
-	OFeodAqpRnWC03Hel7EvjFJyE1uyP9sIn82NsLcYJ1DHHLdpgWrGwceKIEKTn74EIUzN0UpcKGA
-	oh3Q5ER/k0WfJ3byIGUe8egsnww=
-X-Received: by 2002:a05:6512:3b83:b0:5c5:53ff:d809 with SMTP id 2adb3069b0e04-5c553ffd962mr152560e87.28.1797422541784;
-        Wed, 16 Dec 2026 04:02:21 -0800 (PST)
-Received: from mbp16 ([79.112.76.191])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm5247965f8f.35.2026.12.16.04.02.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:02:21 -0800 (PST)
-From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: =?UTF-8?q?Jose=20Villase=C3=B1or=20Montfort?= <pepemontfort@gmail.com>,
-	Alec Hall <signshop.alec@gmail.com>,
-	=?UTF-8?q?Jos=C3=A9=20Exp=C3=B3sito?= <jose.exposito89@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] HID: magicmouse: avoid NULL deref in raw_event without an input device
-Date: Wed, 16 Dec 2026 13:02:11 +0100
-Message-ID: <20261216120211.549467-1-igallaecus@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797426614; x=1828962614;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dbfYWhGmbuEWhMeEpNH5mgA6LHc9ZiS9bhSrThAPXOc=;
+  b=QX6HtQB5OwkqPEI7vVM7xxy4Z33VcwZBa0aWBq5CBJ9blKgbBajR12WQ
+   7okIrpQNlWHjoigktCn2ebC1lFS0UK54XRR3O863S3q/kwTkzVtjFQ3LD
+   5s6ZlYvqBCjehA9QOJw1EiZJjFbzdLB8LvmHOqQDlIKIxxixHC7/iGEaq
+   SU9pq6LA9ZSCfJJwYAsdKi/fwIdd2GbIdgC2mR2O0MONoFxb0ROeLzHPm
+   hSNARMgSC4My1dIzmHnH8Y+iF57P9ld/bGdluiFsIIUnGShq23AsZiJD8
+   k9z0GCZfF4rZSrmopi9r9IKk5CELYQMD+jbL1EcFFO4AeR8W5eXnOBDaQ
+   g==;
+X-CSE-ConnectionGUID: v6FHt7dsQu+iujDGkOmF2w==
+X-CSE-MsgGUID: jGVpUQOGQEm5vvHbP7xAdw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6416494"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6416494"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:10:13 -0800
+X-CSE-ConnectionGUID: dds3WPtsSnq5K/TfvHa2Vw==
+X-CSE-MsgGUID: 41ITB098SCm1kVpouahJvg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19063834"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 05:08:37 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdokD-00000000LAh-3X4a;
+	Wed, 16 Dec 2026 13:08:33 +0000
+Date: Wed, 16 Dec 2026 21:08:13 +0800
+From: kernel test robot <lkp@intel.com>
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>, jikos@kernel.org,
+	bentiss@kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-input@vger.kernel.org, kernel@lists.opengamingcollective.org,
+	linux-usb@vger.kernel.org, pgriffais@valvesoftware.com,
+	derekjohn.clark@gmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH v4 5/9] HID: hid-msi: Add a commit attribute for MCU
+ settings
+Message-ID: <20261216210153.HjZRsIlx-lkp@intel.com>
+References: <20261215181251.742256-6-derekjohn.clark@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -99,152 +86,161 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215181251.742256-6-derekjohn.clark@gmail.com>
 
-From: Jose Villaseñor Montfort <pepemontfort@gmail.com>
+Hi Derek,
 
-__magicmouse_raw_event() dereferences msc->input (input->id.product, and
-through magicmouse_emit_touch() and magicmouse_emit_buttons()) without
-checking it for NULL. msc->input is only set by ->input_mapping when
-hid-input creates an input device, and magicmouse_probe() clears it
-again when the HID core did not claim one.
+kernel test robot noticed the following build warnings:
 
-magicmouse_probe() has an "input not registered" check that fails the
-probe when msc->input is NULL, but the USB Magic Mouse 2 / Magic
-Trackpad 2 path returns 0 before reaching it. Real hardware ends up in
-that state: a USB Magic Trackpad 2 exposes four HID interfaces and only
-the first two register an input, and a USB-C Magic Trackpad (05ac:0324)
-exposes three with the same split. The remaining interfaces are
-vendor-defined, are claimed as hiddev/hidraw only, and stay bound to
-this driver with msc->input == NULL.
+[auto build test WARNING on 47d0d5ce3cfca63a04eabcbeef7086d06240ff97]
 
-->raw_event is called for every incoming report whose report ID is
-declared in the descriptor, before hid_report_raw_event() and regardless
-of HID_CLAIMED_INPUT. A report in that state with one of the IDs the
-driver parses (0x02, 0x12, 0x28, 0x29, 0x31, or a 0xf7 double report
-wrapping them) that passes the size checks dereferences a NULL pointer.
-A device that binds this driver by presenting an Apple USB VID/PID, with
-a report descriptor that does not produce an input device, reaches it
-with a single report. Emulated with uhid (BUS_USB, 05ac:0265, one
-vendor-defined collection declaring report 0x02, then a 12-byte report
-0x02):
+url:    https://github.com/intel-lab-lkp/linux/commits/Derek-J-Clark/HID-hid-msi-Queue-the-RGB-work-item-on-system_dfl_wq/20261215-101243
+base:   47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+patch link:    https://lore.kernel.org/r/20261215181251.742256-6-derekjohn.clark%40gmail.com
+patch subject: [PATCH v4 5/9] HID: hid-msi: Add a commit attribute for MCU settings
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216210153.HjZRsIlx-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216210153.HjZRsIlx-lkp@intel.com/reproduce)
 
-  KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
-  RIP: 0010:__magicmouse_raw_event.isra.0+0x1f1/0xf20
-  Call Trace:
-   __hid_input_report.constprop.0
-   uhid_char_write
-   vfs_write
-   ksys_write
-   do_syscall_64
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216210153.HjZRsIlx-lkp@intel.com/
 
-The ->event half of the same problem was fixed by commit 5b66b65cfd6f
-("HID: magicmouse: fix null pointer dereference in magicmouse_event()").
+All warnings (new ones prefixed by >>):
 
-Bail out of ->raw_event when msc->input is NULL and leave the report to
-the generic HID paths, which is what those interfaces get today.
-Rejecting the bind in magicmouse_probe() instead would unbind interfaces
-that a healthy device legitimately exposes and drop their hidraw nodes.
+>> drivers/hid/hid-msi.c:1939:1: warning: unused label 'update_kobjects' [-Wunused-label]
+    1939 | update_kobjects:
+         | ^~~~~~~~~~~~~~~~
+   1 warning generated.
 
-Fixes: 0b91b4e4dae6 ("HID: magicmouse: Report battery level over USB")
-Suggested-by: Alec Hall <signshop.alec@gmail.com>
-Link: https://lore.kernel.org/linux-input/20260714102540.3EB2E1F000E9@smtp.kernel.org/
-Link: https://lore.kernel.org/linux-input/20260728072554.47069-1-signshop.alec@gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Jose Villaseñor Montfort <pepemontfort@gmail.com>
-Reviewed-by: Alec Hall <signshop.alec@gmail.com>
-Tested-by: Alec Hall <signshop.alec@gmail.com>
-[ignacio: rebased onto __magicmouse_raw_event(), dropped the ->event
- hunk already fixed by 5b66b65cfd6f, reworded the changelog accordingly]
-Signed-off-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com>
----
-This is a resend of José's v2, which collected Reviewed-by and Tested-by
-from Alec but was not applied:
 
-  v2: https://lore.kernel.org/all/20260728184059.688513-1-pepemontfort@gmail.com/
-  v1: https://lore.kernel.org/linux-input/20260715195853.1302765-1-pepemontfort@gmail.com/
+vim +/update_kobjects +1939 drivers/hid/hid-msi.c
 
-What went in since v2, all in for-7.4/upstream-fixes:
-- db8d634128d2 ("HID: magicmouse: prevent unbounded recursion in
-  magicmouse_raw_event()") moved the body into __magicmouse_raw_event().
-- 0af3b8970568 ("HID: magicmouse: do not keep a stale msc->input if no
-  input is claimed") sets msc->input to NULL when the core claimed no
-  input. As José explained in the v2 thread, it relies on the NULL checks
-  this patch adds; on its own it turns a dangling pointer into a NULL one.
-- 5b66b65cfd6f ("HID: magicmouse: fix null pointer dereference in
-  magicmouse_event()") added the guard to ->event (syzbot report), which
-  was the other half of v2.
-- 348597b22005 ("HID: magicmouse: disable the multitouch work on
-  removal"), unrelated, touches the same file.
+0e2aa35846f9ec Derek J. Clark 2026-12-15  1832  
+a9517958e82842 Derek J. Clark 2026-07-20  1833  static void cfg_setup_fn(struct work_struct *work)
+a9517958e82842 Derek J. Clark 2026-07-20  1834  {
+a9517958e82842 Derek J. Clark 2026-07-20  1835  	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
+a9517958e82842 Derek J. Clark 2026-07-20  1836  	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1837  	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1838  	bool commit_registered;
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1839  	bool dirty;
+a9517958e82842 Derek J. Clark 2026-07-20  1840  	int ret;
+a9517958e82842 Derek J. Clark 2026-07-20  1841  
+a9517958e82842 Derek J. Clark 2026-07-20  1842  	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
+a9517958e82842 Derek J. Clark 2026-07-20  1843  				    NULL, 0, 25);
+a9517958e82842 Derek J. Clark 2026-07-20  1844  	if (ret) {
+a9517958e82842 Derek J. Clark 2026-07-20  1845  		dev_err(&drvdata->hdev->dev,
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1846  			"Failed to read gamepad mode: %d\n", ret);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1847  		goto prep_rgb;
+a9517958e82842 Derek J. Clark 2026-07-20  1848  	}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1849  	gamepad_ready = true;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1850  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1851  prep_rgb:
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1852  	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1853  	dirty = smp_load_acquire(&drvdata->rgb_dirty);
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1854  	if (dirty) {
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1855  		rgb_ready = true;
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1856  		goto try_gamepad;
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1857  	}
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1858  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1859  	ret = claw_read_rgb_config(drvdata->hdev);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1860  	if (ret) {
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1861  		dev_err(&drvdata->hdev->dev,
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1862  			"Failed to read RGB config: %d\n", ret);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1863  		goto try_gamepad;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1864  	}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1865  	rgb_ready = true;
+a9517958e82842 Derek J. Clark 2026-07-20  1866  
+a9517958e82842 Derek J. Clark 2026-07-20  1867  	/* Add sysfs attributes after we get the device state */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1868  try_gamepad:
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1869  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1870  		/* Pairs with smp_store_release from below */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1871  		gp_registered = smp_load_acquire(&drvdata->gp_registered);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1872  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1873  	if (!gp_registered && gamepad_ready) {
+a9517958e82842 Derek J. Clark 2026-07-20  1874  		ret = device_add_group(&drvdata->hdev->dev, &claw_gamepad_attr_group);
+a9517958e82842 Derek J. Clark 2026-07-20  1875  		if (ret) {
+a9517958e82842 Derek J. Clark 2026-07-20  1876  			dev_err(&drvdata->hdev->dev,
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1877  				"Failed to create gamepad attrs: %d\n", ret);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1878  			goto try_rgb;
+a9517958e82842 Derek J. Clark 2026-07-20  1879  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1880  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1881  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+a9517958e82842 Derek J. Clark 2026-07-20  1882  			/* Pairs with smp_load_acquire in attribute show/store functions */
+a9517958e82842 Derek J. Clark 2026-07-20  1883  			smp_store_release(&drvdata->gp_registered, true);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1884  			gp_registered = true;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1885  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1886  	}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1887  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1888  try_rgb:
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1889  	/* Add and enable RGB interface once we have the device state */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1890  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1891  		/* Pairs with smp_store_release from below */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1892  		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1893  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1894  	if (!rgb_registered && rgb_ready) {
+0e2aa35846f9ec Derek J. Clark 2026-12-15  1895  		claw_rgb_seed_led_state(drvdata);
+0e2aa35846f9ec Derek J. Clark 2026-12-15  1896  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1897  		ret = led_classdev_multicolor_register(&drvdata->hdev->dev,
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1898  						       &drvdata->led_mc);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1899  		if (ret) {
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1900  			dev_err(&drvdata->hdev->dev, "Failed to create led device: %d\n", ret);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1901  			goto try_commit;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1902  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1903  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1904  		ret = device_add_group(drvdata->led_mc.led_cdev.dev, &claw_rgb_attr_group);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1905  		if (ret) {
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1906  			dev_err(&drvdata->hdev->dev, "Failed to create RGB attrs: %d\n", ret);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1907  			led_classdev_multicolor_unregister(&drvdata->led_mc);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1908  			goto try_commit;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1909  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1910  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1911  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1912  			/* Pairs with smp_load_acquire in attribute show/store functions */
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1913  			smp_store_release(&drvdata->rgb_registered, true);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1914  			rgb_registered = true;
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1915  		}
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1916  	}
+a9517958e82842 Derek J. Clark 2026-07-20  1917  
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1918  	/* The commit attribute serves whichever interface registered */
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1919  try_commit:
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1920  	if (gp_registered || rgb_registered) {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1921  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1922  			/* Pairs with smp_store_release from below */
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1923  			commit_registered = smp_load_acquire(&drvdata->commit_registered);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1924  
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1925  		if (!commit_registered) {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1926  			ret = device_add_group(&drvdata->hdev->dev, &claw_commit_attr_group);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1927  			if (ret) {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1928  				dev_err(&drvdata->hdev->dev,
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1929  					"Failed to create commit attr: %d\n", ret);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1930  			} else {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1931  				scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1932  					/* Pairs with the loads in cfg_setup_fn and claw_remove */
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1933  					smp_store_release(&drvdata->commit_registered, true);
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1934  				}
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1935  			}
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1936  		}
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1937  	}
+8af6dcb9d47bbe Derek J. Clark 2026-12-15  1938  
+f27e2e3c80edb2 Derek J. Clark 2026-07-20 @1939  update_kobjects:
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1940  	if (gp_registered)
+a9517958e82842 Derek J. Clark 2026-07-20  1941  		kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1942  	if (rgb_registered)
+f27e2e3c80edb2 Derek J. Clark 2026-07-20  1943  		kobject_uevent(&drvdata->led_mc.led_cdev.dev->kobj, KOBJ_CHANGE);
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1944  
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1945  	/* Arming through claw_rgb_schedule_locked here would bump the
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1946  	 * generation and force a second pass.
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1947  	 */
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1948  	if (rgb_ready && smp_load_acquire(&drvdata->rgb_dirty))
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1949  		mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
+0bd4f3908b0c9a Derek J. Clark 2026-12-15  1950  				 msecs_to_jiffies(50));
+a9517958e82842 Derek J. Clark 2026-07-20  1951  }
+a9517958e82842 Derek J. Clark 2026-07-20  1952  
 
-The ->raw_event half is still missing in for-7.4/upstream-fixes and in
-for-next as of today.
-
-Changes in v3:
-- Rebased onto for-7.4/upstream-fixes. The guard sits in
-  __magicmouse_raw_event(), above the size check; code and comment are
-  unchanged from v2.
-- Dropped the magicmouse_event() hunk, already fixed by 5b66b65cfd6f.
-- Changelog limited to ->raw_event, with the oops from the reproducer
-  below. No other code change.
-
-José: I am resending this with your authorship and Signed-off-by
-because it looked ready and stalled. If you would rather send it
-yourself, or want anything changed, say so and I will step back.
-
-Alec: I kept your Reviewed-by and Tested-by because the guard is the
-same code, in the same place, that you tested on top of the recursion
-fix (__magicmouse_raw_event(), above the size check). The ->event hunk
-you also tested is gone because it is already upstream. If you would
-rather re-review or re-test v3, tell me and I will drop the tags.
-
-Testing done for v3 (not on real hardware):
-- QEMU/KVM guest (virtme-ng), kernel built from for-7.4/upstream-fixes
-  (base below) with KASAN, HID_MAGICMOUSE=y, UHID=y, HIDRAW=y.
-- uhid device on BUS_USB as 05ac:0265 (Magic Trackpad 2) with a single
-  vendor-defined application collection declaring report 0x02, so no
-  input device is created and the driver stays bound through the early
-  return in magicmouse_probe(); then one 12-byte report 0x02. Same with
-  05ac:0269 (Magic Mouse 2), report 0x12, 8 bytes.
-- Without the patch: the KASAN null-ptr-deref quoted above in
-  __magicmouse_raw_event(), for both IDs.
-- With the patch: no splat, the device stays bound to hid-magicmouse,
-  and each report is read back intact from its hidraw node.
-- The real-hardware testing is Alec's on v2 (Magic Trackpad 2,
-  05ac:0265, USB and Bluetooth, on 7.1.5 with the recursion fix applied),
-  not repeated on this base.
-
-The uhid/QEMU reproducer was prepared with an AI coding assistant. I
-have read the patch and understand what it does.
-
-Stable: in trees without db8d634128d2 the same two-line guard goes into
-magicmouse_raw_event() instead.
-
- drivers/hid/hid-magicmouse.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/hid/hid-magicmouse.c b/drivers/hid/hid-magicmouse.c
-index 0448cb2d0711..5073458d695c 100644
---- a/drivers/hid/hid-magicmouse.c
-+++ b/drivers/hid/hid-magicmouse.c
-@@ -390,6 +390,14 @@ static int __magicmouse_raw_event(struct hid_device *hdev,
- 	struct input_dev *input = msc->input;
- 	int x = 0, y = 0, ii, clicks = 0, npoints;
- 
-+	/*
-+	 * This driver also binds interfaces that hid-input does not create an
-+	 * input device for, so msc->input can legitimately be NULL here. Leave
-+	 * their reports to the generic HID paths instead of dereferencing it.
-+	 */
-+	if (!input)
-+		return 0;
-+
- 	/* Protect against zero sized recursive calls from DOUBLE_REPORT_ID */
- 	if (size < 1)
- 		return 0;
-
-base-commit: ef8cb92017fa37aa882a1f02394b8b2e88a5ac4a
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki

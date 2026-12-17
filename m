@@ -1,76 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504278;
-	b=oypJyGEyrYpJLko6DgU1cP2SnJUvo84TlQpnRMuN0aCrWl9Jw86I8vTtBEgeTr4secGV
-	 jN25efzk6YpjyctNNnix0I+Ba2N3pndDZNS3SXS/2BRSWL5lw9y22UekVF+E61C3GRNiJ
-	 ZPyKxVl8khlWTTWci7grSUJr7WIm06l+Ud8l5e3PFi33RAatg3d1L/10GYuHOF9kSQ6ZB
-	 8qBm0cpWh2hfenZG8Im1xKecumUwKanBECQY3Ua+8hvj6ubQZoA7w6GS3GaB5x12sQT7b
-	 7DOVzT/1R8HpuFEEKqkpOEnMWLDWZjw4CRvQ44naVDm5nmMFzLP8etqVZ7rdMBowLwQ==
+	t=1797507596;
+	b=qB8FqBp4r1sh2s+HuaEwzjfpRv2NbXo2ZX3073emj0Q0eQAslBydTcpy13nWRjjBRSuU
+	 uhCYZQR30P0EH14jKqjw35ELFYnB9PVWKJFEPe+SaMIGGQMvV5vt3U/2gcNP+lk/RT8WC
+	 nAqlA7N4905uTfhSKc9ZzvUEmsEuTwZ6pMW8sAOeHLwioF/FTMZByXReZDOTdwFf02nKs
+	 hCPcYykHjTrjSes+V1lNMLtTE95Mws0FfGHgYWpOb0ShMwC1+GZC8C9Y2tAR2cVAoac2n
+	 Pntwa6PHfd8dICXSd2og9tQWykxsffnxQDRZF4FhIMfcBKPHAibVMXd8156dPq9ydoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504278;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MCTtRRLMJnIfir02Fmc0qLNbfHesYAgRX9Q9LISIDPA=;
-	b=ToD3sXzHMpUZ3baOBL4b54FojSZFtYDXqxJ8COyE29y4JCvh67Ml1xj8ApshAfQVrE9l
-	 t5ToscgfQYOUXO3ru7FTJeT34ETftrjwTcA4LhqL0dIMRvUo7TEcnCAancFIeGHfJgp0L
-	 ryQvJ9QGJoKIrhzJRdkhA/ts4VzW86UdxoQQzrbXy3wtkVlCS3HO+rUFa2Amgz2/VnY9T
-	 bW4iesAdR8u2nyXIKujIkv591notTL20YbCUxRSi41byk59VT2rP4dpCE7wUj/LEJmKBd
-	 F6ENANYjtOLCBaXeizjllKtivyztts9HO0Ra1K8qagVRWtPzfe0y11WXCfMpN/ogSMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507596;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ygnLR1XxZLJaPfNLMWIBVMoytT/Cb0u68XieyCzEepo=;
+	b=Xv2ifYhbZryZsbkSiUnm7qLa8wpYmB5ZvEMnFkExjcjief5YRZb1VcyBrKLdIX9ZnXQD
+	 Iib06DF8/ptPyfcwhlORIc2d/LSY73TymXFyZPKGr+SLxXSXID2j/CSbI34N7Rj4FuXiC
+	 UwH3WQz8nALpJJ89F+/DGV+fyqUyAjQWuNHZQ2b43Wky0O5ypRokFbsEHOUOwFckAQTQn
+	 QzfOwJGG1z7oiS+5UB838Es63WVBLTfPldpWFpGI/kapMUKk99Q1OFzEkTTIldJkZqBxK
+	 a1/z9NtUR8EivzlGW07YjEoS/WSwpe2J3QpzQPI2/DHhzbR8RcJyMDevtSwtz3O13UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wSgw5k/Y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i54vz23m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650CE60A2626;
-	Thu, 17 Dec 2026 10:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86123606A31D;
+	Thu, 17 Dec 2026 11:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wSgw5k/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7797B1F01570;
-	Thu, 17 Dec 2026 10:44:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797504278;
-	bh=MCTtRRLMJnIfir02Fmc0qLNbfHesYAgRX9Q9LISIDPA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=wSgw5k/Y2Pp+EUMejXal0S3812U+XfYca46ABIF2P957NaOKJluqYTRL32eSeez/R
-	 6gtZEvFQf1BZsBo9w0HO3OLEeXSBoSuzItamkgSBF6rPscdBpQAYQJr8yzfsgA7PsL
-	 tTa+udPOGLA5wLRPQFvytPDeiNZtTF4fujQcELNQ=
-Date: Thu, 17 Dec 2026 11:44:17 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
-Message-ID: <2026121701-random-unwrapped-2f0a@gregkh>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <2026121743-estimator-selected-a209@gregkh>
- <20261217093727.GO32164@unreal>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i54vz23m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04261F00936;
+	Thu, 17 Dec 2026 11:39:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507596;
+	bh=ygnLR1XxZLJaPfNLMWIBVMoytT/Cb0u68XieyCzEepo=;
+	h=From:Subject:Date:To:Cc;
+	b=i54vz23mglWDeaBjQeAGs215yKZAAP9MvWhyFqFfFZlsJyxaDvvRnO/30aOo8ulYe
+	 XZVr7+zewwtQPSS7FRDdRTj1S4EebTu4lgEZky7Q0W+NWz6JQhMKqgrKdGzpy2P7Pf
+	 6j2nK3MEi56iHLA3Cn7O6RYAVIz9HZLmLDVnD9YoQHzfssbehozP029gzhDQN0PZ2j
+	 JSODveW3MUOatvZ93f2C1vRb4trbkC9Eh8Vii0R94QrgomNB1b+azmKbTSYpSXWtkr
+	 j3c7o1S1l/x/hRcrSWzoZLkPWMk2tPkxGSgWr/Pl41hvzeMKQWc2pNfnBggy1hhAtO
+	 Sj3+l+RuJmBmA==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Subject: [PATCH v3 0/3] drm_panel_follower support for RMI4
+Date: Thu, 17 Dec 2026 12:39:47 +0100
+Message-Id: <20261217-topic-rmi4_panel_follower-v3-0-8e5d1067ebdd@oss.qualcomm.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -80,50 +53,88 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217093727.GO32164@unreal>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NUQvCIBRG/0r4nEPvhrWe+h8RQ502Y5tLNyvG/
+ nu6oKeIXi4c+O45M/LKGeXRYTMjp4LxxvYR8u0GyYb3F4VNHRkBAUZKSvFoByOx60xRDbxXbaV
+ t29q7cpjxfa4FIaTkDMX/wSltHqv7dH6zn8RVyTEJ06IxfrTuucYDTbt/OoFigiUVIDWVtWBwt
+ N5nt4m30nZdFg9KuQAfIQVS/hJCFO6A8VLoGkhBvwiXZXkBvOa/aSwBAAA=
+X-Change-ID: 20260911-topic-rmi4_panel_follower-6a83fb0009a6
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
+ Vincent Huang <vincent.huang@tw.synaptics.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Shujath Mohd <shujath@outlook.in>, Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797507590; l=2245;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=T3o6ScjxTAnGsc3odri+rxVoUZ1p+0ec/nwW+7byfv0=;
+ b=96BRwOPMDZcDU49tRmeNUk0R95JHLPA+ko2wYEbIXGDPhS3Xc7ORFuxnB3Riig6EjgQfY0nUv
+ L2l0tlYJo2VBy1SgzKrZN8ZZKjLNCHW4tPPvtFQj0Lzy2Pi9KkKw66u
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-On Thu, Dec 17, 2026 at 11:37:27AM +0200, Leon Romanovsky wrote:
-> On Thu, Dec 17, 2026 at 10:27:10AM +0100, Greg Kroah-Hartman wrote:
-> > On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
-> > > This is subset of the fixes collected and two changes
-> > > during development of driver trust functionality in
-> > > driver core [1].
-> > 
-> > Ok, I took 13 of these patches:
-> > 
-> > f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
-> > 1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
-> > ddd257237420 USB: Add helpers to release unpublished interface claims
-> > 63d12322789a USB: Pin modules for unregistered interface claims
-> > caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
-> > 7f4755776330 USB: Reject claims after interface registration failure
-> > b7dcea1144fc USB: Release interface claims according to binding state
-> > 9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
-> > aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
-> > b88bb9ec35ce USB: serial: Register USB drivers with their owning module
-> > 7dc5d8849a38 USB: Lock interfaces during manual driver binding
-> > f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
-> > fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
-> > 
-> > into my usb-testing branch for now.  Given the lateness of the
-> > development cycle, odds are a tagged branch isn't needed, let's just get
-> > these into 7.5-rc1 and then you can build the rest of the work on top of
-> > that (and take the remaining patches through the driver core tree then.)
-> 
-> Thanks, Greg.
-> 
-> Could you please consider taking these two patches as well?
->       driver core: Report deferred probes through sysfs drivers_probe
->       driver core: Add a compatibility API for manual driver attachment
-> 
-> It will allow me to send phy (for netdev CI) and input patches separately
-> in next cycle.
+RMI4 is often implemented on in-cell panels which require tight power
+sequencing. The kernel way to approach that is the panel_follower API.
 
-I've responded to the second patch above for why I don't think that's a
-good idea.
+This series adds that in the RMI4 driver and wires it up on a
+Snapdragon 845-based Sony Xperia XZ2, also resolving the DT warnings
+stemming from the current hack.
 
-thanks,
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+---
+Changes in v3:
+- Fix up some lifetime issues (Sashiko, local LLM)
+- Fix kerneldoc warning
+- Fix build warning on x86 (intel robot)
+- Rebase on next-20261216
+- Pick up tags
+- Link to v2: https://patch.msgid.link/20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com
 
-greg k-h
+Changes in v2:
+- Prevent a concurrent userspace access to an unpowered device
+  (Sashiko)
+- Pick up tags
+- Drop Assisted-by (deprecated)
+- Rebase atop next-20261208 (nop)
+- Link to v1: https://patch.msgid.link/20260911-topic-rmi4_panel_follower-v1-0-c1b2cf1cdb62@oss.qualcomm.com
+
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: "Jason A. Donenfeld" <Jason@zx2c4.com>
+To: Matthias Schiffer <matthias.schiffer@ew.tq-group.com>
+To: Vincent Huang <vincent.huang@tw.synaptics.com>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+
+---
+Konrad Dybcio (3):
+      dt-bindings: input: syna,rmi4: Allow 'panel' property
+      Input: synaptics-rmi4: Support drm_panel_follower
+      arm64: dts: qcom: sdm845-tama: Declare touchscreen as a panel follower
+
+ .../devicetree/bindings/input/syna,rmi4.yaml       |   4 +
+ .../boot/dts/qcom/sdm845-sony-xperia-tama.dtsi     |   8 +-
+ drivers/input/rmi4/Kconfig                         |   1 +
+ drivers/input/rmi4/rmi_i2c.c                       | 212 ++++++++++++++++++---
+ 4 files changed, 188 insertions(+), 37 deletions(-)
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+change-id: 20260911-topic-rmi4_panel_follower-6a83fb0009a6
+
+Best regards,
+--  
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+

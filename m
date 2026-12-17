@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797474892;
-	b=sRiuPAeYzyT+fPOLU8vhjFuWEAi/7fNiLerLgZzIXCuQjEm+5o65MibjJWhFd0cmSRXt
-	 ha1MsG94MRtjEWVsBCRjkPLO1K9+YFsh2NPh39P+X5XCeVeObnqEMVWO4Vz4OfjtPqqjT
-	 y2ehmuuWRshObVeyA32KCvU70YGQvup0/hd623wCAT+h9bfXWxR9GC5pvMwxMECU+FBHA
-	 voyWu3NGMu3DvCw+SDwD4/GNDmyK9WDdfkEuKs36fcxFYZw27YNWTgYpQpJaJhgz/KCSl
-	 iCoIetue/VlwlfRY4f+U8My3m0azhYLDTx/7rCz5v/+v0gElXm+0gi8WfgHdzqsjblQ==
+	t=1797475302;
+	b=mHqiESuYcon4JAf9IyDuZcEhmc0oviGZh+8XdhT0oLyNRuQUnfAN4jcnBafSZtsY4A+Y
+	 b0B2Z806NHzX2dZNC487b/rAFLKoF3b2ZflshVa/Ck/ne6ZflHsqdv4qlJe7upeTDqgkR
+	 nQHdrMEKgYjhQKHvkww2wRVONKAHTfDPoUcA1FghI6C2fzv9kWH6K//Rl4C3KAnjj+tQt
+	 y1huq2s+RoFJv8j9b9BYXTxcrs1Hdps5Uk8KbdU8iLmw503UiW2DIYrp+wixyPLWq/KRU
+	 MCbhWkOmJ+tSbfTRV/tj2/4ImxbxU5v6jbnQ+D3gMOZS+jmCMvbYNj+YGaIOT/SXMVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797474892;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AmQbWmKVTw5NlTqKCeU2ibIQHlaZ3tmI7Jo3PYXv92E=;
-	b=PNFlUEAbGOpg1XPbF7uo8IcZEf80bnYdEEcl4+BVh/q59X8qbgx8FsXYruQVokEBlWyn
-	 oVXhtUATD4FQz2jQNuTERIP0Y5PPEyJYpl0Or9OB4onvmbdPzJKRDEK+143DbeqDzqbgN
-	 +KO6VFkczRV/TCIAeERNVz/6vgA+K6cteU6QAaCK2af1G8WvDdd6q3gxekCkIvuq1jZMK
-	 e5RrkGSbFicTpjKjYpZIg6Ga2PsKLnUPNOQA85Tcbb01TKU3WS3ycv9BGslFDjGvI84QI
-	 fdM3NX9PwAyAqd4h9d07GjOQajX/gD+Bqicqbrr1lYOgrBS54eadbhR8HXn2nsnLj0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797475302;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=s00CWVX0TjHPd9UwUo7wbQ570h7jwDikrWUQqN+zp4Q=;
+	b=M9zjtb40ywiDAaVFNmgedNPm6hFYoafrZQjp0FeFtOosMXuvTgnH8gyPLOVR8I86ia7u
+	 woOCHPBow9ux5rQP9OUT1r2xmt3r4Zxps5ugY84lohuHD9mNvR4G5YqgtSgdZXZa/mi5A
+	 mBYqUzwQtRa2upikriySJYRN0gJNcXwCv0OLOX48ra3GXvVj7ECyQEYHk1q1T9vuwW7+T
+	 hakT1iOweq6V80J2JLZeGXW4qtSHy9xz5oJdsD4s4+thCgR67ZMH6b718SJvcKpG3gckJ
+	 0HLBMUEojlRYW5TahnQX3bGzG2/q1lATubbCvYnw2RAvHppgd1tQTzwCp/TJQroBW0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="W/vhOjwK";
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlO3GpWX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C2C606A320;
-	Thu, 17 Dec 2026 02:34:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C2C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4234E606A31D
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 02:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W/vhOjwK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797474892; x=1829010892;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=AmQbWmKVTw5NlTqKCeU2ibIQHlaZ3tmI7Jo3PYXv92E=;
-  b=W/vhOjwKlZAjIGGZ4gfQEthyrdx8R/AxIuQ1F9eud9SgHyvnJLFEyXVE
-   ydSVidBVMXAtlCTdNcG6sX7YioIRd9+UpxaKXN7GMXJ5gTFnBhyIlAKCl
-   gGTgRpEZ3v5nHyfbwpbkUVa1rx7nkGrqNn9YDPvYpI3Jc3z6PK5MF1CGn
-   EDTQ1Dyq58oq1jv2G+By84UTvloB6cfdawOFrKG8s+0LQCc/lttrS4s2x
-   jzfP+p1ljL8QQQaR8ULgY6UlgH/P3XJvxdtKmB1KoAknFRUwIHtMqMhNN
-   L/B5CAjN+I2xuu0g2vr8TmHK1+4DXnF3ji3MJpQZu02MJKokjgrhB3AJU
-   A==;
-X-CSE-ConnectionGUID: K6sBTmYvRSuZWuSE/tPUwA==
-X-CSE-MsgGUID: SxDz7qulTn+hJyWhNmnYQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6607644"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6607644"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 18:34:52 -0800
-X-CSE-ConnectionGUID: FRlgVkpHQ8yXjMF1MxY1vw==
-X-CSE-MsgGUID: iYSpvtofQE+RWs5lm9evug==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17495084"
-Received: from shsensorbuild.sh.intel.com ([10.239.132.194])
-  by fmviesa004.fm.intel.com with ESMTP; 16 Dec 2026 18:34:50 -0800
-From: Even Xu <even.xu@intel.com>
-To: bentiss@kernel.org,
-	jikos@kernel.org
-Cc: srinivas.pandruvada@linux.intel.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Even Xu <even.xu@intel.com>
-Subject: [PATCH 2/2] HID: Intel-thc-hid: Defer probe until the wake GPIO is ready
-Date: Thu, 17 Dec 2026 10:36:09 +0800
-Message-ID: <20261217023610.1419268-3-even.xu@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217023610.1419268-1-even.xu@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlO3GpWX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6EBC1F00936;
+	Thu, 17 Dec 2026 02:41:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797475301;
+	bh=s00CWVX0TjHPd9UwUo7wbQ570h7jwDikrWUQqN+zp4Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LlO3GpWXaAVer8m0fqBFX55fXt1JIhs4jMh+vrhcbxo1HkadXEZ+4sdFLcC5f4Rsq
+	 RAk3gxXlIO9NrtO5R9/QJ/jRHGiOwnkUbiULmBUwx+i+cTJrDsXFZG69SIzwrjjKJv
+	 ENh9e0LHGtgA5NIk1X9iND/ZTjiY/60GutW8gUstdXbYkCMAUy2eFOUnyycEN2Gn7/
+	 Rb3aSROL1OdgIdYix+kF1X6MeCu/fyxqYIsNJPdMzdDkOJFrfUh6BN7aXayzT42teP
+	 AaP+UY800eTG6ID0kNjY3LfAB6cN7PNwhLR+DFb2LecdtMBeMkZb+w/mWo/p9pR5wx
+	 eNAS3jDfqSGYw==
+Message-ID: <sashiko-outbox-274374@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] HID: Intel-thc-hid: Intel-thc: Change
+ thc_wot_config() to return -EPROBE_DEFER
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Even Xu" <even.xu@intel.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261217023610.1419268-2-even.xu@intel.com>
 References: <20261217023610.1419268-1-even.xu@intel.com>
+ <20261217023610.1419268-2-even.xu@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,87 +61,36 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 02:41:41 +0000
 
-Handle -EPROBE_DEFER in QuickSPI and QuickI2C probe paths in case GPIO
-controller is not ready so the driver core can retry probing after the
-controller becomes ready.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] HID: intel-thc: missing Fixes trailer for commit dcb2ccb93095
+--
 
-Signed-off-by: Even Xu <even.xu@intel.com>
----
- .../hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c    | 10 ++++++----
- .../hid/intel-thc-hid/intel-quickspi/pci-quickspi.c    | 10 ++++++----
- 2 files changed, 12 insertions(+), 8 deletions(-)
+commit 886a7305d352e57fd07b0a233c72e2a0b0e88a78
+Author: Even Xu <even.xu@intel.com>
 
-diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-index 29319b6227f3..44cd908dcff1 100644
---- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-+++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-@@ -431,14 +431,16 @@ static struct quicki2c_device *quicki2c_dev_init(struct pci_dev *pdev, void __io
- 	if (ret)
- 		return ERR_PTR(ret);
- 
-+	ret = thc_wot_config(qcdev->thc_hw, &quicki2c_gpios[0]);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
- 	thc_int_trigger_type_select(qcdev->thc_hw, false);
- 
- 	thc_interrupt_config(qcdev->thc_hw);
- 
- 	thc_interrupt_enable(qcdev->thc_hw, true);
- 
--	thc_wot_config(qcdev->thc_hw, &quicki2c_gpios[0]);
--
- 	qcdev->state = QUICKI2C_INITED;
- 
- 	return qcdev;
-@@ -690,8 +692,8 @@ static int quicki2c_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 
- 	qcdev = quicki2c_dev_init(pdev, mem_addr, ddata);
- 	if (IS_ERR(qcdev)) {
--		dev_err_once(&pdev->dev, "QuickI2C device init failed\n");
--		ret = PTR_ERR(qcdev);
-+		ret = dev_err_probe(&pdev->dev, PTR_ERR(qcdev),
-+				    "QuickI2C device init failed\n");
- 		goto disable_pci_device;
- 	}
- 
-diff --git a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-index ec974d549a92..818755d389a0 100644
---- a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-+++ b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-@@ -437,6 +437,10 @@ static struct quickspi_device *quickspi_dev_init(struct pci_dev *pdev, void __io
- 		return ERR_PTR(ret);
- 	}
- 
-+	ret = thc_wot_config(qsdev->thc_hw, &quickspi_gpios[0]);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
- 	thc_ltr_config(qsdev->thc_hw,
- 		       qsdev->active_ltr_val,
- 		       qsdev->low_power_ltr_val);
-@@ -445,8 +449,6 @@ static struct quickspi_device *quickspi_dev_init(struct pci_dev *pdev, void __io
- 
- 	thc_interrupt_enable(qsdev->thc_hw, true);
- 
--	thc_wot_config(qsdev->thc_hw, &quickspi_gpios[0]);
--
- 	qsdev->state = QUICKSPI_INITIATED;
- 
- 	return qsdev;
-@@ -638,8 +640,8 @@ static int quickspi_probe(struct pci_dev *pdev,
- 
- 	qsdev = quickspi_dev_init(pdev, mem_addr, id);
- 	if (IS_ERR(qsdev)) {
--		dev_err(&pdev->dev, "QuickSPI device init failed\n");
--		ret = PTR_ERR(qsdev);
-+		ret = dev_err_probe(&pdev->dev, PTR_ERR(qsdev),
-+				    "QuickSPI device init failed\n");
- 		goto disable_pci_device;
- 	}
- 
--- 
-2.43.0
+> HID: Intel-thc-hid: Intel-thc: Change thc_wot_config() to return -EPROBE_=
+DEFER
+>
+> thc_wot_config() currently treats all wake GPIO lookup errors as
+> non-fatal. If the GPIO controller is not ready, this causes wake-on-touch
+> to remain unavailable even after the controller becomes ready.
+>
+> Change thc_wot_config() to return an int and propagate -EPROBE_DEFER
+> so the caller can retry probing. Keep other errors non-fatal and warn
+> that wake-on-touch is unavailable,
+>
+> Signed-off-by: Even Xu <even.xu@intel.com>
 
+[Severity: Low]
+This fixes a bug in wake-on-touch probing where -EPROBE_DEFER from
+acpi_dev_gpio_irq_wake_get_by() was swallowed.  Should this include:
+
+  Fixes: dcb2ccb93095 ("HID: Intel-thc-hid: Intel-thc: Add Wake-on-Touch su=
+pport")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217023610.1419=
+268-1-even.xu@intel.com?part=3D1

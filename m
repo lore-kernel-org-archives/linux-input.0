@@ -1,44 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499676;
-	b=1+qOqpRli2sw7QHidLzNJII5iQnuHY1f35aQ1JofVMZC+4FDFzqhsC16QuY8M0r3nCyk
-	 wbUPpKVgU00C/gmmfyVqd2WS5NmzE8zLHA9yDpLTYd6OCilrpPaXssSa/wPU84PkHOKPN
-	 k232BQTSkqi5ysCB4qjThE6iDyGLEZGJCPyD6S6h4kzD5iGGmUEovBDEimjqvNbcQGtNV
-	 JWrJtlY0/BcbVGNPlMisACT32P3tS52SaUSTqT79+FxsCwZwvAJMfLRNoHNkbn0tJL2ju
-	 KAC4HYXEa7K5FcDf3hCjptq69y7r4vbNaKe8NNI2SPUoYJzgKOW359pTDFiuaQunbnw==
+	t=1797500253;
+	b=I++3uS+/G/bSptZygka1vzQoJ7EU7B3Cr2IzPwA0L5YbgwsrAdrStwDO5bTpc3RRYjxi
+	 cVzV70ZvVDvPZMk7/dENwvxdRd92DX5ijERhjei8pST5O3xp0OC637utb+1dKs6c50UVy
+	 4qlwvIJ3j5E4IBFCVuKk24PaYf/yEddynmOMo3+/C02f0SscLGBBAGwE0OjXVlci2iD89
+	 kidNywMc/LvS9C0QAw2OEi1FcKaS3v1LwVmvb2SHPoWHlnpYChdwsHXrm/bBlvJM1Eakk
+	 PSHF2/4R9x/hXFkts6f9hwytsueJ9jthdpV34Qn36N+zI/Efi7Lf7HX1YRAMoZVgYhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500253;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qg38ELIuAHNlPhtHjhTWkiMJ5Db2O4UfgYIN+vtmA1Q=;
-	b=NpWRVYnhjnbM1LJG9fXXHeHnfZoCTA4FEDtrLHh+hv5P0iwqlIxFjaTCIT1t9kEaSB1R
-	 kid/AmO+ngtVCy9UKKDYKCRUJi+Tce8YG0E6tU+0/WmkItBZ3Ue73p1TDTMROerGHOnzk
-	 vggTwPeVNKQJBDBNXkBIY8pewy6QlJiavwL/4nITgLmvmruHZ66iW+BADEmaIqmKFN1W9
-	 8h2uNbgt0GzrEMmQSGGeHyu1MNClnrpR9PLHhYgb0ben8zUVw9fe8txM6VIFSsD6a/lXG
-	 QnhbM/MCwjlwuKg4WFlJRmG4YXhLNa8vPcpYXrdqx76x9UzBO5+3YwEUSl85y9rAfHQ==
+	bh=cQOHkG2F/I0sugIqvKyPh5d40ifKPva3wlppUL9HMOQ=;
+	b=k9dixBeCO0jofxlhYOTmarebyqzaR37+tOH00AX3iC6WbDyX3lUxBoMA0siaHWAlauUH
+	 4DoWfCKlWMeFoE5RmwzZ6AEjuwoWjtbaGmK7k2k+CwGGqoBzhS4P26bvxAVjz5QTUIQOu
+	 K9G/LvA6+0JENT7ItAX3xF/e9tvLCsfCs4aMnv85ynjseM1H85U9r3PXFQRqyQQ0feENY
+	 JT/W0riQdg+2r4BtIq9uxHofHgz1Il+/gTQpVikFB+pV2Ts6UiVY9dwDtPW0B7lQowlVW
+	 +tptFg4enBHqR+pFZqMGgoECPn14FK9zReXzVcof89vUjh0InmP8gN5xwboVyhTaTgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIfDCLkO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHlZ8TfP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF04606A329;
-	Thu, 17 Dec 2026 09:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E082E606A31D;
+	Thu, 17 Dec 2026 09:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIfDCLkO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E8C1F00936;
-	Thu, 17 Dec 2026 09:27:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797499676;
-	bh=qg38ELIuAHNlPhtHjhTWkiMJ5Db2O4UfgYIN+vtmA1Q=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHlZ8TfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2861F00936;
+	Thu, 17 Dec 2026 09:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797500252;
+	bh=cQOHkG2F/I0sugIqvKyPh5d40ifKPva3wlppUL9HMOQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cIfDCLkOPgu3bWEuxeNlsJW1ZvVNqrDPnrJlnN0/h9qIIsCBDRf935yeo2BIFLd6j
-	 J9b02CMHzwnBD8cYl4O7NaZgdluzSF9QZYSjVJmdLwjubulbJ6VKGq/zJYJ0OGouMK
-	 gyT6FqYlOotWEm3ymmXaMyjP3d3slyxycelUq2wo=
-Date: Thu, 17 Dec 2026 10:27:10 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
+	b=cHlZ8TfPqtbUkweNFYv6Zn8zW6XJRox3dRUMn5AR1AilpSN/lHa3Mc+l1ZfV7zv3W
+	 PMLtI9IlRdG5Qqzzk7g7j8IeavfKKBYD8ZupeNabsRnJmFpRf2gCTlDsAlvF0elof4
+	 Nlbz52YnJLHiB7GPJ8iD2UT+xUh1DVB8duVejv3ktKJqzj7+AONB++cKOLsZwHUXPf
+	 km4ISYO2Vl71AV0OGneBiW2UBFGdU3aN53mTQMlBXgB+RjV+cJtL8PosZTRuCIcADm
+	 ZGUzD/+1UnXMzGbrUaweL/3CFyhzf4go96i10KKHgQ3u6gGqErhraPOfoJSTYHVr5u
+	 rXTr3kC8eDO4w==
+Date: Thu, 17 Dec 2026 11:37:27 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
@@ -67,8 +70,9 @@ Cc: Johannes Berg <johannes@sipsolutions.net>,
 	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
 	Takashi Iwai <tiwai@suse.de>
 Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
-Message-ID: <2026121743-estimator-selected-a209@gregkh>
+Message-ID: <20261217093727.GO32164@unreal>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <2026121743-estimator-selected-a209@gregkh>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -80,34 +84,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+In-Reply-To: <2026121743-estimator-selected-a209@gregkh>
 
-On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
-> This is subset of the fixes collected and two changes
-> during development of driver trust functionality in
-> driver core [1].
+On Thu, Dec 17, 2026 at 10:27:10AM +0100, Greg Kroah-Hartman wrote:
+> On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
+> > This is subset of the fixes collected and two changes
+> > during development of driver trust functionality in
+> > driver core [1].
+> 
+> Ok, I took 13 of these patches:
+> 
+> f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
+> 1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
+> ddd257237420 USB: Add helpers to release unpublished interface claims
+> 63d12322789a USB: Pin modules for unregistered interface claims
+> caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
+> 7f4755776330 USB: Reject claims after interface registration failure
+> b7dcea1144fc USB: Release interface claims according to binding state
+> 9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
+> aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
+> b88bb9ec35ce USB: serial: Register USB drivers with their owning module
+> 7dc5d8849a38 USB: Lock interfaces during manual driver binding
+> f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
+> fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
+> 
+> into my usb-testing branch for now.  Given the lateness of the
+> development cycle, odds are a tagged branch isn't needed, let's just get
+> these into 7.5-rc1 and then you can build the rest of the work on top of
+> that (and take the remaining patches through the driver core tree then.)
 
-Ok, I took 13 of these patches:
+Thanks, Greg.
 
-f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
-1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
-ddd257237420 USB: Add helpers to release unpublished interface claims
-63d12322789a USB: Pin modules for unregistered interface claims
-caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
-7f4755776330 USB: Reject claims after interface registration failure
-b7dcea1144fc USB: Release interface claims according to binding state
-9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
-aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
-b88bb9ec35ce USB: serial: Register USB drivers with their owning module
-7dc5d8849a38 USB: Lock interfaces during manual driver binding
-f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
-fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
+Could you please consider taking these two patches as well?
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
 
-into my usb-testing branch for now.  Given the lateness of the
-development cycle, odds are a tagged branch isn't needed, let's just get
-these into 7.5-rc1 and then you can build the rest of the work on top of
-that (and take the remaining patches through the driver core tree then.)
+It will allow me to send phy (for netdev CI) and input patches separately
+in next cycle.
 
-thanks,
+Thanks
 
-greg k-h
+> 
+> thanks,
+> 
+> greg k-h

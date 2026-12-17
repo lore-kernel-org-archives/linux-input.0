@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489690;
-	b=jeSomRN/Irb5DGn8UAmygiW7RX+1zwwpywq9rBmqozBz6JD2qdZLkztP0GslAOxE6oA/
-	 2oaJZzTqmbtqDOO6qTtWIRU0LOVMBF3Qm1U39xgZzK0vJpRqT0cpXAtKfPsZFBVmMKxfy
-	 w8pnDmSQ7IG81d0/idVALD1ifcHsDy8rRdPY3jxI95mEKQ+be4nMcR8WA37aOODXGCBgm
-	 +rH7gKiMNI9gLQzAAzUsC8pIOJYQFvszM2AnEEZ3IaSDEtoWkOqoPEBq2w6PhrfaxOHZ1
-	 d8NuAfbwP1FO8ahTjqLj2tsRavBu9JEASlotlbe1wKwlYWBjyxgge5TIREcc2whgmMg==
+	t=1797490500;
+	b=hBxOL/oPtPpjMuUtER9VMnQZmX1s2ivCAqhfxd0Y8BFK7f9Wg+Xuw6Lk56qhPojqP6N6
+	 9kMTJJHG5xJI8ZRAPaRj6kPQA39r34YCFrwRd3yFJ4KgT9TghhzEEQ2GBZaqtcJTVEigT
+	 L+p6CECyEAbsmbo14l8JpwMIMVLRMtRjUD/bRqsBaoOQG/yV1qbyrmA1JSfbi6ydFqn0m
+	 1/Y7wUJLVQC15u36YdnHdY6TaPzXy545vewU4iSGSFhTBCTXG1Xdb/dBGxIkMMX5icxsS
+	 4+/E1za+1J8PMoZDgwkMt7/5RJTogcb8sFi4uDZcAWhK4ICK09gD8gi/Dv4/dAVvqFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489690;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=y7akyM9oSSbAjFCt+H+0C8JTKOJb2borekfdEwewzCA=;
-	b=DblLX30fvZfn/Z08TxCczk6esRo4uZUsi6JeoTWTYFIO1TqQ49fT9QlfOac9EC1/EpKa
-	 l09aRMa9yjSAJoJdg7REYR6trlqpadSK9irjnpBbp0CvXAFJPNXdHibqXMoU7+S0zmi6W
-	 a/5pvlRBFhCQS7IcbI5c8q25tskuQjVDtE+2SnuqIbG6w9cj3vXMI4LBLgqt2oWNIJff+
-	 PROtAvkIWLLZHtbhFXsY9fwTLTNk62FgnT1PPIFbkEAUdLGLX/WmwlNJlmfnKFfUpmkNx
-	 rzgzGHvqsPXyHIrfnoBJMwd263WdzXZxJfOw0+uPJJaNySnvDB7tF4CB0kfydm5HIXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490500;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ctIMbyWpcD7/ioQfj+ywXsSlmcQ20OPvvbvovUjU/kE=;
+	b=aN39R4Nb2LZi2LkXUapBATlHI04WfwRv2/Jb7pKZj0dO5vZ+78rDXSHQUMMIjqi7DOX/
+	 sy2GN9abmeDUVzWoXmgT8/IVvVArBeuGQilf9gAuSCk0OkhvHLexYDpldEdBjYx/5pwdk
+	 WGyjKWlgRggPV3StoxZQC3fY9GCluzNQftVzmRsWaIatyQtjOV3qHT81pZX5XU2rhkjwD
+	 efC7Tundg1WB3ulCmhxDJAfKD4meiZWNA2QNeag7mbTCoPJwLoP8Zibw22FMDdF4uLdex
+	 zwYEFlGiaKyXVJC36dXZ9I57cTKgbCkhWKThmo6RC5F9o8FEuJLH9FMKXelwFXZKfKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hamza.sh;
-	spf=pass smtp.mailfrom=hamza.sh;
-	dkim=pass header.d=hamza.sh header.i=@hamza.sh header.a=rsa-sha256 header.s=protonmail3 header.b=LXgcA2i+;
-	arc=none smtp.remote-ip=185.70.43.23
-Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+rnBGqe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59BD6606A31D
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 06:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59BD6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hamza.sh
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hamza.sh
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96485606A327
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 06:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hamza.sh header.i=@hamza.sh header.a=rsa-sha256 header.s=protonmail3 header.b=LXgcA2i+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hamza.sh;
-	s=protonmail3; t=1797489686; x=1797748886;
-	bh=y7akyM9oSSbAjFCt+H+0C8JTKOJb2borekfdEwewzCA=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=LXgcA2i+B8JJqcX1FfS0o+jNTTIDAnrj0XPOC5apXU13ncy/Yb6q1Tay2TV7YlX4y
-	 D4CuWOEty8k1N/Ub9fcDzAf6mKZGQJuMXX3BA+Iz18emshxPCB6j+kSbkf2odC/0JK
-	 JTz4lrZ9i0gdZo+BSdhQcyzKXlpeGoqHyCGYRpn3hiaNZ8TUQ2NNJZ/gYFonY5wAsd
-	 z6jCLTJD/LK2SJbu7CFlPAwuVKHl6FK3xnmIPZnHio2J6+6txiduaqk62zzaefgPiZ
-	 X8rGbLi+WC/fkDmLUD6Ivtpkpqns1oJbICENBIsRwfr3MhOzo2MScH9HB0SQt9C6Up
-	 OT5A6IFar40Xw==
-Date: Thu, 17 Dec 2026 06:41:18 +0000
-To: jikos@kernel.org, bentiss@kernel.org
-From: Hamza Ali <git@hamza.sh>
-Cc: hansg@kernel.org, lains@riseup.net, linux-input@vger.kernel.org
-Subject: [PATCH] HID: logitech-dj: Always re-enable notifications when retrying the query
-Message-ID: <20261217064058.718508-1-git@hamza.sh>
-Feedback-ID: 242281391:user:proton
-X-Pm-Message-ID: b98b3cd6858deb5c9fdeaa7e57066b22fb8463d3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+rnBGqe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9CB1F00936;
+	Thu, 17 Dec 2026 06:54:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797490500;
+	bh=ctIMbyWpcD7/ioQfj+ywXsSlmcQ20OPvvbvovUjU/kE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=C+rnBGqesMLK0pK/v9qVQS1dqH1wVFeN+PzwxWqeru2IDJsdkkwddAdlYKLLY3KU9
+	 sJZoIP0qC5Mf2nfG0sAWKwSN9x1UWmyP5wnqUmpK/8RJPoK5zUW0n05vWMHcuR0xw6
+	 O94mNJ7RgOnOsHGz2KwpZ5UaXolSSuM7VXUPWJKulBbghObfK0p+o4FIs/TzHoxyfi
+	 Wm3H7lQptGnRuWR+Hx6kf7j7OHHt5ZVNoUzdtLvprRNDiB9wYjibsZT7u2pzIhB02D
+	 M9LJf5gkN9l7H1cKJs9iagfQqc1joNDbj3oOhzJKejdX7mNFHgZPrjsGIM3B2U9tGA
+	 8eOUrxYd3NdBQ==
+Message-ID: <sashiko-outbox-274635@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: logitech-dj: Always re-enable notifications when
+ retrying the query
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hamza Ali" <git@hamza.sh>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261217064058.718508-1-git@hamza.sh>
+References: <20261217064058.718508-1-git@hamza.sh>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,65 +60,86 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 06:54:59 +0000
 
-dj_mode only means the request to enable notifications did not fail, not
-that the receiver acted on it. Behind a KVM the receiver can accept it
-and still keep its notification flags cleared. The query done by the
-unknown report retry then gets no "device connected" answer and the
-paired mouse is never announced.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: logitech-dj: delayedwork_callback() widens rate-limit
+  bypass window
+--
 
-Always enable the notifications again before querying.
+commit a6a528328efbf05cb53834bbbbdcbd6a2e198e1d
+Author: Hamza Ali <git@hamza.sh>
 
-On a Lightspeed receiver (046d:c539) in that state, HID++ register 0x00
-read 00 00 00 while register 0x02 reported one connected device, and
-writing 00 09 00 to register 0x00 made it announce the mouse right away.
+HID: logitech-dj: Always re-enable notifications when retrying the query
 
-Signed-off-by: Hamza Ali <git@hamza.sh>
----
- drivers/hid/hid-logitech-dj.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+This commit unconditionally calls logi_dj_recv_switch_to_dj_mode() before
+logi_dj_recv_query_paired_devices() when handling WORKITEM_TYPE_UNKNOWN in
+delayedwork_callback(), so receiver notifications are re-enabled even when
+djrcv_dev->dj_mode is already set.
 
-diff --git a/drivers/hid/hid-logitech-dj.c b/drivers/hid/hid-logitech-dj.c
-index bfba7e9b7ec..f7201ca7956 100644
---- a/drivers/hid/hid-logitech-dj.c
-+++ b/drivers/hid/hid-logitech-dj.c
-@@ -931,9 +931,13 @@ static void delayedwork_callback(struct work_struct *w=
-ork)
- =09=09logi_dj_recv_destroy_djhid_device(djrcv_dev, &workitem);
- =09=09break;
- =09case WORKITEM_TYPE_UNKNOWN:
--=09=09if (!djrcv_dev->dj_mode)
--=09=09=09logi_dj_recv_switch_to_dj_mode(djrcv_dev, 0);
--
-+=09=09/*
-+=09=09 * dj_mode only means the write was sent without error.
-+=09=09 * Behind a KVM the receiver's notification flags were found
-+=09=09 * cleared anyway, so the query below produced no
-+=09=09 * device-connected reports.
-+=09=09 */
-+=09=09logi_dj_recv_switch_to_dj_mode(djrcv_dev, 0);
- =09=09logi_dj_recv_query_paired_devices(djrcv_dev);
- =09=09break;
- =09case WORKITEM_TYPE_EMPTY:
-@@ -950,8 +954,8 @@ static void delayedwork_callback(struct work_struct *wo=
-rk)
-  * 1) hid-core discards all packets coming from a device during probe().
-  * 2) if the receiver is plugged into a KVM switch then the pairing report=
-s
-  * are only forwarded to it if the focus is on this PC.
-- * This function deals with this by re-asking the receiver for the list of
-- * connected devices in the delayed work callback.
-+ * This function deals with this by re-enabling notifications and re-askin=
-g
-+ * the receiver for the list of connected devices in the delayed work call=
-back.
-  * This function MUST be called with djrcv->lock held.
-  */
- static void logi_dj_recv_queue_unknown_work(struct dj_receiver_dev *djrcv_=
-dev)
+> diff --git a/drivers/hid/hid-logitech-dj.c b/drivers/hid/hid-logitech-dj.c
+> index bfba7e9b7ec9e..f7201ca795692 100644
+> --- a/drivers/hid/hid-logitech-dj.c
+> +++ b/drivers/hid/hid-logitech-dj.c
+> @@ -931,9 +931,13 @@ static void delayedwork_callback(struct work_struct =
+*work)
+>  		logi_dj_recv_destroy_djhid_device(djrcv_dev, &workitem);
+>  		break;
+>  	case WORKITEM_TYPE_UNKNOWN:
+> -		if (!djrcv_dev->dj_mode)
+> -			logi_dj_recv_switch_to_dj_mode(djrcv_dev, 0);
+> -
+> +		/*
+> +		 * dj_mode only means the write was sent without error.
+> +		 * Behind a KVM the receiver's notification flags were found
+> +		 * cleared anyway, so the query below produced no
+> +		 * device-connected reports.
+> +		 */
+> +		logi_dj_recv_switch_to_dj_mode(djrcv_dev, 0);
+>  		logi_dj_recv_query_paired_devices(djrcv_dev);
+>  		break;
+
+[Severity: Medium]
+Can calling logi_dj_recv_switch_to_dj_mode() unconditionally here widen the
+window for incoming reports to saturate djrcv_dev->notif_fifo and bypass
+the 2/sec query rate limit?
+
+Previously, when djrcv_dev->dj_mode was already set, delayedwork_callback()
+entered logi_dj_recv_query_paired_devices() directly and updated
+djrcv_dev->last_query =3D jiffies before issuing USB traffic.  Now
+logi_dj_recv_switch_to_dj_mode() runs first, blocking in
+hid_hw_raw_request() (and msleep(50) on recvr_type_dj) while last_query
+remains stale.
+
+Because logi_dj_recv_queue_unknown_work() only checks last_query without
+updating it, unhandled reports from moving a paired mouse repeatedly pass
+the rate limit and fill all 8 slots of notif_fifo:
+
+kworker                             <softirq>
+delayedwork_callback()
+  logi_dj_recv_switch_to_dj_mode()
+    msleep(50) / hid_hw_raw_request()
+                                    logi_dj_recv_queue_unknown_work()
+                                      time_before(..., last_query + HZ/2)
+                                      kfifo_in(notif_fifo, ...)  (x8)
+                                    logi_hidpp_recv_queue_notif()
+                                      kfifo_in(notif_fifo, ...) <-- dropped
+  logi_dj_recv_query_paired_devices()
+    last_query =3D jiffies
+
+Once notif_fifo is full, kfifo_in() silently drops genuine device-paired
+and device-connected notifications because its callers ignore the return
+value, breaking enumeration in the KVM recovery path.  In addition,
+delayedwork_callback() re-schedules itself for every queued duplicate
+without re-checking last_query, running up to 8 back-to-back blocking
+switch-and-query cycles on system_wq.
+
+Updating djrcv_dev->last_query =3D jiffies inside
+logi_dj_recv_queue_unknown_work() under djrcv_dev->lock (and synchronizing
+the write in logi_dj_recv_query_paired_devices() with djrcv_dev->lock)
+would close this window and avoid the unsynchronized access to last_query.
+
 --=20
-2.56.1
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217064058.7185=
+08-1-git@hamza.sh?part=3D1

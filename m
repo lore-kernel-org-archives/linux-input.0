@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797541046;
-	b=a3+1YQz/r49bKzgISBnh3hYMlUWdoEjizRsHwD5n2MQH/Bm7ZgzgsAGbjYIWxKYvt48U
-	 UEXouF6CXvlByJ7uNiJL1e63eCi3tklXdAulDPsVmZLuROC6rSUI1LWn/N54JkpdX5K/M
-	 qsEbSADFutOOr2YSgd8xSLVkKeNF5kJ40yJn0tky5cIglTaBOuY1PxJszn47DDK0bNMf4
-	 sV6HpzeEWdJPKQoIJUDdp7RKKE75rjMPBKNLRORKQh8f1SU6AvehngJQrr+oqwbZQH2jw
-	 ZphClzx57mE2Q0pVEK/puzqS5ZOugaYiYn3dZLEzD9FXCH7DSeuHYyqGONjVMCLpt5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=W+GPtyUsph/nzPzJR/BgPpchOG96cc4tejMa4p15sHs=;
-	b=qSau1cf49ffZTVX66Q+YN0mtDKrTwMCO9DqoEHmMG5E183Wre5HhO7FOxyJ+yTbpVQKJ
-	 5Ay3Ws/+2je+KKHdM3fJeh1L284U+338LlRm+luRaslYYLw08BpIpt8/Mrkotxw17fhh+
-	 kig7Fol4C+9zZQIsIDKyNTAKIEIlVM5j4ml3DgKObIqD1OpvYLXufE8Du+ieifovnfuy5
-	 Ka+8PBlzoLk7ZyMb3620UKcaFvk29pBW9MNFU1Qr04Y/a73aJ27tcCsMmCZAyrC0peWEr
-	 prYfCLVVVqtQd+Sku+bUXF44YbzRCaeFMb7SgZPFyimeVPOru9KYlPn+87NNqcwYUzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqfKkXgO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797544686;
+	b=lbmQZUtd2Qt2c9JVm9wMCPwUIMmrtwE1+aWYAjauSB+sX9JdnN4mZ1SkFOCdezIg5vbA
+	 jIhLosww5vnKJgVIvgYdHLVss/zvIEYySr/fmyXUnWUTdzFhtdidomuKx4wVhuE3Impx5
+	 PWzqJWXFdGvnHNj66uM7LvYzsKNAredkqATBu6zwj/otFxGKA6a6UA0iJhSbmsc6LZDBF
+	 8VfPO6kyIrOBlZ/RZ6IZwrjP0LYtgNeEkiD4oOssEBuf3qpi3VoKz9Qnf+18gVkydjPDo
+	 xiGQi6UOMqQ8aI0PXDqTUzuiyX4u9akaWRSO+n4vqL0qt9ELe4gvR1I7a8thPaapLvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544686;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=TQ6yljqTx4lcIiZJrMV1186SRWYBJYJdxODFAAUnKgg=;
+	b=JggiixWrBIzLbvFo0KuWd2HFDx5HGUZggsd0o5HVaODGVJXKgavo4yLe00+R5CxiSrVE
+	 pecuFiOphRFyqtFTryGdkod8utHLkXf9ZrhHRywDU+1/nLZhgEOXGgAqODw9OkuPHxmsa
+	 W8nND4Xbwy7VsIocIZKm3bZNEnwNqacapKUaqhkUsvwrQeHyo3x3gnl/rESd2XhRw8eM+
+	 MTEIVJKLGfIcw3b5/UwTZ1iJoLsSDX8cl5kYZqoOMfJnjlWyZdlhkF/KcMf1xZfzO47wR
+	 tdSvqVbBf8v0YeOubzoM0S7IKNFC6sAb0UlhmqfbqaOZbBT7KDLECmvlo2acWcHdIKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=schn.dev;
+	spf=pass smtp.mailfrom=em1293540.schn.dev;
+	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=gy1SMTEm;
+	arc=none smtp.remote-ip=158.120.83.102
+Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CAB6606A329
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 20:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CAB6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F3B606A323
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 21:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F3B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqfKkXgO
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f03f3631b2so6446825ad.2
-        for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 12:57:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797541046; cv=none;
-        d=google.com; s=arc-20260327;
-        b=InJ2+MoOZ7fpYUIQIKJzbjRjn3F18Ci60dUbJMAU3tlWsR6uMU/KXYZKgUO4CDIeaX
-         u+CSNOtfh6DArn+n1JHWynpaK9OpuSaDZNnbBSPoyAEdcNr8fqfiKiSo99s7stx1oMz7
-         8rPmC8Rzb+aAUSY1LZJQx2q26WW7AeSmQeiZFj+A53ZeprlTlDXr3jgPnxZMBmrG24Ef
-         xOfQtoaytB1o5y6UTDg7RXZPwrHNQ6E/sVj3coxwV/onYYOiCSt7Bs3BLtyrzm/ICHIR
-         cdymr9DpeL0e+hb5+EZgUVdtGvywWXrQo5qdzl8/wAI8rwcSo4e6bW0xPwtgZuOPvwkm
-         QtrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=W+GPtyUsph/nzPzJR/BgPpchOG96cc4tejMa4p15sHs=;
-        fh=8UqwcyHgxE4bpWAE2B1911QXVSIhGxNb0Rx3ubF60nE=;
-        b=dPGTkQpMEPIRB5xMSLxC4bkWPMNIA36cahCadjQrK5L/RtwydTu0+NvZe/FZF0CER8
-         uQhMOadtiqJCAzHDLtpZJuKbcR/p4QI+MbpOfiwmMInmcofC/sh0XWCGI9GEB5BZFEQa
-         9NSSm9jdc8mExFUaEigQeFs2mdRZsVHkOVfxK47qmTRldBvaMy5bfPkipU6ucvhUWkz8
-         0+yfCHyrjXca/fIUabK8ujmuXeQvQqHUFEVVCzHbo9Bi5/vYYNpyzFSwvy2I25fFvaW+
-         wuXou5Xhc62SiprPUC3NzkgwMDb++c1WgzXAsh2JzmE+uncqrJeo1aZPHiGnqYqda50a
-         E6mw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541046; x=1798145846; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=W+GPtyUsph/nzPzJR/BgPpchOG96cc4tejMa4p15sHs=;
-        b=JqfKkXgOEc4TNy0WcqCW0DlLhjoZsNrszILnLVGybBd4SRbeP8zpcczBomgYpmioqY
-         xWQm39b9LRn+HiiznGyYylC3+oG0XY7U42d15Ye6K73s1bUljls/kiOE8Z8vE3kc4HYk
-         r/H9H0yXVwxjRT632bTBpx7mrqJ4GyGZ3kTwYbZAZ6K1FOqCuTKjIewAAYxMOZY70tI1
-         alhVBi+E75P1sX8vd5gZPAnF4X4YXisi+gIiCeyWwW25LNMn30EytmtMufCjgYAgOvGl
-         w3FtwlrLwF0a5UXRiZ6unxsa8Ku+TpeVZ+KvVulblvnI8EWRqN1u0eqWlGpbDZvIV/A6
-         UZjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541046; x=1798145846;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W+GPtyUsph/nzPzJR/BgPpchOG96cc4tejMa4p15sHs=;
-        b=K3RTpiytCTekKowsYwgXIPeIPzQxHobTr5MqGjpLNZElko7vdYC8WxNcYp72Y+K6Sz
-         uM/8rPdAxVdXECex3/0vQQTFEuuKRJfIzQbOKM1pkBxJvXIJzk0LQGxJ/E9Zl3k5OAbt
-         Kcf+8ZnG7QXLsGIhPDCiLFRJ67M7zkPbRP+Flhq/eBsx0aDMKII5dym1TSa68JfyFvyx
-         ylMM5gQ6X5OohVY0JfzDuepFdS73YzwHHmBJYxv6rbDCDGoENr52sXLAoF0sHDzBBTPd
-         YCIBn2SeBehXOl5mg7zldiVXI/dgEeJ3dqlb050HRSe4cNaA+gGduosRh5gQ9u8q4TQR
-         QbiA==
-X-Forwarded-Encrypted: i=1; AL+hErETE+eA0D8wlcvgymm/fhOn2IcwngKL89uCvKXpURmrYd3Fpck7EHZsE2NsONqVcykCNx8i32ZGRSNW4Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWxBJ0SDRpNYVkaSDHY9U6suGErbch3PQSmD682Hxs/FXcAnzn
-	pVZJEHNEafThDJ5AodU/UxDd9aa4YU5sR1nWdXueS0WfQNC2vnp1D5szLSb96qX8CCcVBFz9V0P
-	jWMXO3AuBR6/nHkdau/aAiw1Q3UKFQoE=
-X-Gm-Gg: AZFdTZe1DPDYHnGDj9f+OddnDpyHDgNra4N4eTpYOWn7ufsfZg001JucDyza10z3E1x
-	7613OJ0d8ISQFFSdB6BiA3cJnln8jRx7wBL/DoOGelV9ulrtdMlpuNGrNIwEdkgLy6aZZvPoaYd
-	c/CWnNgH1D6Qd5SXBbynC0qOsHB1wBJj1EeFrKkcV9B63UPCpEogeFf4MVeGPomwolka8tl4To0
-	yJg1N28JR2YFEcL3WnNEZgLFIKMlrT/mHkKaK6LJZ4MqkuJ+XFGL6b5bijEKxtNKde6b0mJC4m0
-	vAlSkCR3LcVEJmj5TJ8S853VP8kXWMKFCa435zkF4ThW7CuAEm1FXngUTSRP0TreQo6ioOSPxB+
-	28WQb+xI1hr77QvxRsFwBAbqPHjPVKCQm0Kqjl+hAHX67h9pXdvjTiQ+IzButT2+zpArFeeu65G
-	r0Eg+GFrdNlzUU364=
-X-Received: by 2002:a17:90b:1642:b0:3ac:ea3b:f28b with SMTP id
- 98e67ed59e1d1-3b96fe6fc30mr2334826a91.24.1797541045561; Thu, 17 Dec 2026
- 12:57:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=gy1SMTEm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
+ i=@schn.dev; q=dns/txt; s=s1293540; t=1797544684; h=from : subject :
+ to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=TQ6yljqTx4lcIiZJrMV1186SRWYBJYJdxODFAAUnKgg=;
+ b=gy1SMTEmaVsKiTAyRPSSBIfRFkEVnbxRpcUEbbkPCKsNAnROgPHZKWLnYqJc4BYYym//J
+ afBbU6V5KheoOjYRloZSpulGwRrpS5EyA2emmh+eDYFe0pMQSyQSWhYp8wxIAkHfx+LkG2+
+ tZpvs+JIzX1eilvZw48Cv8+h9+kDml+ZSNLYw7itXbVKKWDSsa6wzfCvf7/YDL7SdOAyx+M
+ F2mRpKKVxf/5l0Vb+68WmUT9gyYWJqohRS0YOUiD0gJT7quoHYd6MTvyCA9w4ReCssrL9Jb
+ oKmSyoVZ/VL9fopRqZ7M7T22QAlzYKnkVNnR6PQI6ht5QPnWS4xyEzBl6HOQ==
+Received: from [10.47.251.38] (helo=desktop-sofia.tail6da7e8.ts.net)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+	(Exim 4.100.3)
+	(envelope-from <sofia@schn.dev>)
+	id 1xeJUA-FnQW0hPymoy-JSjl;
+	Thu, 17 Dec 2026 21:58:02 +0000
+From: Sofia Schneider <sofia@schn.dev>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sofia Schneider <sofia@schn.dev>
+Subject: [PATCH v3 3/3] HID: hp: Pause polling across suspend and resume
+Date: Thu, 17 Dec 2026 18:57:52 -0300
+Message-ID: <20261217215752.707057-4-sofia@schn.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217215752.707057-1-sofia@schn.dev>
+References: <20261217215752.707057-1-sofia@schn.dev>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -105,75 +70,140 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAP2PDzOKxjVfLKfd=kePqLqwyoscESvLrCvb6Dow4oBC2u=WCQ@mail.gmail.com>
- <010601a27c1c7395-b4d7ee28-0c7d-4554-9ff7-2ef60477e189-000000@ap-northeast-1.amazonses.com>
-In-Reply-To: <010601a27c1c7395-b4d7ee28-0c7d-4554-9ff7-2ef60477e189-000000@ap-northeast-1.amazonses.com>
-From: Curcble Forceps <mqf080@gmail.com>
-Date: Thu, 17 Dec 2026 21:57:12 +0100
-X-Gm-Features: Aa3M54oa5loOLBGfaTyegYdw9ufaWyK4XnVFVhUXvpOo-Gu7Wqmxu9qffJv62EU
-Message-ID: <CAP2PDzMNgtLLHRswrsLYHKvyHjKg4OPxRNgweJYtq5FCzT+TyA@mail.gmail.com>
-Subject: Re: [BUG] MECHREVO Yilong15Pro (GM5HG7A): keyboard dead after s2idle
-To: Tom Song <cucumber@salad.best>
-Cc: platform-driver-x86@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Shyam-sundar.S-k@amd.com, mario.limonciello@amd.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1293540m:1293540aeMqBQq:1293540swFMiHydPr
+X-smtpcorp-track: ImC_g1e0mcfW.8Q50V1qU63Co.jI3QGQEG3AI
 
-Hi Tom,
+Cancel poll_work on suspend and reschedule a poll on resume/reset_resume
+so polling does not run while the device is suspended and headset state
+is refreshed upon wake.
 
-Please feel free to go ahead and prepare/send the patch -- combining
-`spurious_8042` and `need_suspend_delay` into a single `quirk_entry`
-makes complete sense.
+Also switch hp_remove() to disable_delayed_work_sync() and
+disable_work_sync() so a concurrent resume/reset_resume during unbind
+cannot re-queue work after teardown.
 
-You can use `Qingfei Meng` with this email address for the `Reported-by:`
-tag (rather than the display name on the From header). Once the patch is
-posted, I'll be glad to test it and follow up with a `Tested-by:`.
+Fixes: cdda4107e527 ("HID: hp: Add support for HyperX headset devices")
+Assisted-by: LLM
+Signed-off-by: Sofia Schneider <sofia@schn.dev>
+---
+v2 -> v3:
+- Guard hp_raw_event() with if (!drvdata) return 0; so reports arriving
+  during hid_hw_start() via hid_pidff_init() cannot dereference a NULL
+  drvdata before hid_set_drvdata() runs (reported by Sashiko AI review).
 
-As an extra data point from daily use since my last message: I'm now at
-33/33 consecutive s2idle cycles over two days across two boots with
-`amd_pmc.delay_suspend=3D1`, with zero unresponsive keyboards and zero
-`Failed to enable keyboard` errors (just occasional non-fatal
-`Failed to deactivate keyboard` lines, none affecting input).
+v1 -> v2:
+- Move hid_set_drvdata() after hid_hw_open() in hp_probe() and add
+  NULL drvdata checks in hp_suspend() and hp_resume() to address the
+  probe/PM race findings reported by Sashiko AI review.
+- Note on Sashiko's remaining finding (hp_suspend()/hp_resume() racing
+  with devres_release_group() in hid_device_remove()): I am still new
+  to kernel development and could be wrong here, but from checking
+  hid-core.c and other devm-based HID drivers it looks like serializing
+  HID PM callbacks against driver unbind would be better fixed in
+  hid-core. Happy to rework this in hid-hp if there is a better way.
 
-Best regards,
-Qingfei Meng
+v1: https://lore.kernel.org/linux-input/20261213075115.553207-1-sofia@schn.dev/
+v2: https://lore.kernel.org/linux-input/20261215193546.134076-1-sofia@schn.dev/
 
-Tom Song <cucumber@salad.best> =E4=BA=8E2026=E5=B9=B412=E6=9C=8816=E6=97=A5=
-=E5=91=A8=E4=B8=89 00:49=E5=86=99=E9=81=93=EF=BC=9A
->
-> On 12/16/26 03:16, Curcble Forceps wrote:
-> > Hi Tom,
-> >
-> > Thanks for the follow-up and for pointing me to amd_pmc.delay_suspend=
-=3D1.
-> >
-> > I tested it on my machine (MECHREVO Yilong15Pro Series GM5HG7A, kernel
-> > 7.3.8-arch1-1, BIOS N.1.09MRO19) and it resolves the dead keyboard issu=
-e
-> > here as well:
-> [...]
-> > That confirms `need_suspend_delay` in `amd_pmc` works across both
-> > N.1.09MRO19 and N.1.10MRO28 for this DMI.
-> >
-> > Best regards,
-> > Qingfei Meng
->
-> Hi Qingfei,
->
-> Thank you for running those thorough tests on N.1.09MRO19 so quickly!
-> That gives clear confirmation across both BIOS versions.
->
-> Looking at `drivers/platform/x86/amd/pmc/pmc-quirks.c`, "MECHREVO
-> Yilong15Pro Series GM5HG7A" already has an entry using
-> `quirk_spurious_8042`, so instead of adding a second DMI entry, we'll
-> want a combined `quirk_entry` with both `spurious_8042 =3D true` and
-> `need_suspend_delay =3D true`.
->
-> If you don't already have a patch in the works (and if the amd_pmc /
-> pdx86 maintainers agree with this approach), I'd be happy to prepare
-> and send it with your `Reported-by` and `Closes` tags. Once it's
-> posted, a `Tested-by` on the patch would be very welcome. Or please let
-> me know if you'd prefer to submit it yourself.
->
-> Best regards,
-> Tom
+ drivers/hid/hid-hp.c | 38 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 35 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
+index 01733e5c95ed..4140f0c2c849 100644
+--- a/drivers/hid/hid-hp.c
++++ b/drivers/hid/hid-hp.c
+@@ -9,6 +9,7 @@
+ 
+ #include <linux/hid.h>
+ #include <linux/module.h>
++#include <linux/pm.h>
+ #include <linux/power_supply.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+@@ -282,7 +283,6 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 	drvdata->is_charging = false;
+ 	drvdata->battery_level = 100;
+ 	spin_lock_init(&drvdata->lock);
+-	hid_set_drvdata(hdev, drvdata);
+ 
+ 	drvdata->battery_desc.type = POWER_SUPPLY_TYPE_BATTERY;
+ 	drvdata->battery_desc.properties = hp_headset_battery_props;
+@@ -317,6 +317,8 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		goto err_stop_hw;
+ 	}
+ 
++	hid_set_drvdata(hdev, drvdata);
++
+ 	schedule_delayed_work(&drvdata->poll_work, 0);
+ 
+ 	return 0;
+@@ -341,6 +343,9 @@ static int hp_raw_event(struct hid_device *hdev, struct hid_report *report, u8 *
+ {
+ 	struct hp_headset_device *drvdata = hid_get_drvdata(hdev);
+ 
++	if (!drvdata)
++		return 0;
++
+ 	if (size < 5 || data[0] != HYPERX_REPORT_ID)
+ 		return 0;
+ 
+@@ -373,12 +378,12 @@ static void hp_remove(struct hid_device *hdev)
+ 	struct power_supply *ps;
+ 	unsigned long flags;
+ 
+-	cancel_delayed_work_sync(&drvdata->poll_work);
++	disable_delayed_work_sync(&drvdata->poll_work);
+ 
+ 	hid_hw_close(hdev);
+ 	hid_hw_stop(hdev);
+ 
+-	cancel_work_sync(&drvdata->battery_work);
++	disable_work_sync(&drvdata->battery_work);
+ 
+ 	spin_lock_irqsave(&drvdata->lock, flags);
+ 	ps = drvdata->battery;
+@@ -389,6 +394,30 @@ static void hp_remove(struct hid_device *hdev)
+ 		power_supply_unregister(ps);
+ }
+ 
++static int hp_suspend(struct hid_device *hdev, pm_message_t message)
++{
++	struct hp_headset_device *drvdata = hid_get_drvdata(hdev);
++
++	if (!drvdata)
++		return 0;
++
++	cancel_delayed_work_sync(&drvdata->poll_work);
++
++	return 0;
++}
++
++static int hp_resume(struct hid_device *hdev)
++{
++	struct hp_headset_device *drvdata = hid_get_drvdata(hdev);
++
++	if (!drvdata)
++		return 0;
++
++	schedule_delayed_work(&drvdata->poll_work, 0);
++
++	return 0;
++}
++
+ static const struct hid_device_id hp_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS) },
+ 	{}
+@@ -401,6 +430,9 @@ static struct hid_driver hp_driver = {
+ 	.probe = hp_probe,
+ 	.raw_event = hp_raw_event,
+ 	.remove = hp_remove,
++	.suspend = pm_ptr(hp_suspend),
++	.resume = pm_ptr(hp_resume),
++	.reset_resume = pm_ptr(hp_resume),
+ };
+ module_hid_driver(hp_driver);
+ 
+-- 
+2.56.1
+

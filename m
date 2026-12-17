@@ -1,55 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527264;
-	b=Pzu2cQSfX0iObvt5fayc/ozKYzOjX+KpQHdycnbE4bEs8/qfoEXbBObQFSgubX4euBnK
-	 sHLxrBvqlflJdJ0CprUYD/2sQnFVeQtwBGyNaOr//oxHYYR5Vh+i5lgY+u4Xq8sd4iaNX
-	 RRcQkUB7DDEjTapK6LEdUd8zBOfpPq958Cr+EhF6HW9K80cccqKqrKIIIWYqDhYcrSjaH
-	 fpaQbhyQyOW9zGqeRmgo/OlsCEz9dWPRIck2j+pQtbwJ0a6uwqdtYp6qIESJ3yE00com4
-	 1QxUr/k5ga2lj7zR06G90iTiafEB4rzv3zQqRn+HK0sxkTlXlyGcYAFtrFkGjBusx/Q==
+	t=1797527718;
+	b=N2aQJhr48iWgEqvz8TE50YXRrHtTDFGhdrE03FgzEvEaLpIrrPtW+qXnm7iCmv1NEkrG
+	 mib4z1Z75gnqxvVY/u+EtJW7CrWlB4e/acKx7c3aXdmJJV3pJHxwQrAYndCVR1lHuzCAm
+	 pZSV7yI+1NpL9fXpELIFlzWAlzc0De2Nc3kQx2f78rQBUElJQXEU8zLhoC2zO9XfgOUey
+	 sktKuLNTBviinkbDBVqQfh2Yltb1FsraC4Lcs4mqcnRRW6WK7t9hSFq45NGfpfXuN670L
+	 nLb4MMb1kNN5hDIoTYeBDzHNm+82C+TtOkfPltqIRuHzOCX1wesKKJLYytB6sh6yScw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527264;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=K36oy7OSyWtOLAeUl8RjbawppcEgM2qfeBgkMoIEsNA=;
-	b=44+aKsHDaAAKG6POZvyqtNkwjZRGK6imSHI/XCq/Vd135i2CD5FJygPWHRDPrqu745+y
-	 FFTWkXku0dlatDMISSIaDS6l3gMNC3FdxwYV+1iKj1C+4zvDDMy/J4bqV/2J6bK8jqbuc
-	 2+DOLRX0tW/PBDDOsXdlV2XulaHHfqa4mbZo1x5pZU9V6V3WSpaOl514UpNM/J83lh+ih
-	 uWu/6vXP5AL101g7VusSgVC0qHRTgB9DIDk/vXTuojjLZwbhw+QNPqzlztA4HOGXBSfwA
-	 Licd9QA66BU4/+f4bKsvfoCvlIRVfTePkUbskOUik0rjxY6ePOK5IuLdRxfg9jd1chA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527718;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RULkSh/VjjXK2DVi/CpXdFtk6alSpDxE5TVfIPlyBsk=;
+	b=sdCPmysSO3n+tT0NEBp0np2camnWbK4rTaBSdfdtBBsAOG1xbX3R0IOTYx88ZKPZel2k
+	 DtxLnbTI3gTz9x7qBbFaPCrfbCkBmhnWJbp0mt5jqQjfUeWduBmRh6sfnD39r8tVjxjbI
+	 5lRyXY96rq+Xpon456JlrZ4VHpHUGcYOV7gkWhr68RxtFf9j3BNC/+6vFOV9zbUW9LH/D
+	 GkPbC++sBR8FsXC9uIWYNeCL7PomfjEmJZpbOopd4kBseiC5c3ISZ291Vj93oyRb/rpb6
+	 Q4MZ7HNZcsREpPHI3DCZ069MjrIbMcuoLg2CjiL7b9VKyTwhR1JkPdChc3pMvKrzBBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZWEdTAM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPD1xNrf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EFE606A6AA
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 17:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2ACA606A697;
+	Thu, 17 Dec 2026 17:15:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZWEdTAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7688A1F000DB;
-	Thu, 17 Dec 2026 17:07:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPD1xNrf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3DD1F000D9;
+	Thu, 17 Dec 2026 17:15:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527263;
-	bh=K36oy7OSyWtOLAeUl8RjbawppcEgM2qfeBgkMoIEsNA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MZWEdTAMUOzof0ebsfJ/yGDJGk7n/jecAcOjRnFhHOyGNXxnOV+jLafqlqDUjOE/j
-	 UHCS2yhMztM/SJRpVb0uQPqqau9seQ2fG1yKjNYeeS7VqGGgIlRajn7HZqYLi/+VsE
-	 W184UXoFVnaoA5abbsIJfriFc2MKRqbHZoksiZBpEoOsygqAnNqvJ1d9Rg7k7kJYRo
-	 ikSsG6e8usGN4XlLUcGqTiLqyacTwCmuvInEVXcYnru1pAnS8IHFGdh1HX5SuK+aRd
-	 j7gIq79n3bJa3fL8EEsmI57l1460bsKKcvcddprgtUEO/2wYxOGcPvJc32+/qLsCeL
-	 BQ6Dr/dOxp9AQ==
-Message-ID: <sashiko-outbox-275734@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] HID: core: include product version in the uevent
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Matteo Bruni" <mbruni@codeweavers.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261217165320.7357-1-mbruni@codeweavers.com>
-References: <20261217165320.7357-1-mbruni@codeweavers.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797527718;
+	bh=RULkSh/VjjXK2DVi/CpXdFtk6alSpDxE5TVfIPlyBsk=;
+	h=From:To:Cc:Subject:Date;
+	b=XPD1xNrfGiX5oFK93nK55qqhSPNlWDnyMQGWb5KlVjUn0HjHmaRJifjt7MQYNbwap
+	 L1GzztXrSimMptX6KOtfZl9q9G9IuqgRF4cd2+ODXqgHUHObI3c2+T3si6VTg32o3s
+	 3PkwHkbPkTAs3dAkkmhenHuND703+20Ux3PuUlo6kon/90uBmbLqH1hcTtMMRDQC4u
+	 mgUUE/RSv9yHX1fLRadTiSpUL1UHVdu1h5zPBgenN0HbSm1WtxNa4XYL8N9qLRLbMs
+	 S60EzgV96kQ7+N+w0rBLe1kyswhTT1xXKOU8CT3X4Fvyz8ce4p6MJ8PWrGJtpBJGSn
+	 HdENCl2nm6EMQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>,
+	Adam Buchbinder <adam.buchbinder@gmail.com>,
+	Christoph Fritz <chf.fritz@googlemail.com>,
+	Dan Murphy <dmurphy@ti.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Dominic Cerquetti <binary1230@yahoo.com>,
+	Elliot Tester <elliotctester@gmail.com>,
+	Franz Lehner <franz@caos.at>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ivan Hawkes <blackhawk@ivanhawkes.com>,
+	Jan Kratochvil <honza@jikos.cz>,
+	Jeff LaBundy <jeff@labundy.com>,
+	linux-input@vger.kernel.org,
+	Marko Friedemann <mfr@bmx-chemnitz.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Oliver Schwartz <Oliver.Schwartz@gmx.de>,
+	Pavel Rojtberg <rojtberg@gmail.com>,
+	Steven Toth <steve@toth.demon.co.uk>
+Subject: [PATCH v3 0/5] Input: Fix work teardown, suspend, and SPI bounds bugs (batch 2)
+Date: Thu, 17 Dec 2026 17:14:41 +0000
+Message-ID: <20261217171512.3330867-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,115 +75,70 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:07:43 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] HID: hid_uevent() exposes HID spec version as PRODUCT, not
-  device version
-- [Medium] HID: unprefixed PRODUCT uevent in hid_uevent() collides with
-  USB and input
-- [Low] HID: hid_uevent() adds redundant PRODUCT UAPI despite sysfs
-  id/version
-- [Low] HID: hid_uevent() emits unpatched hdev->version in KOBJ_ADD
-  before probe
-- [Low] HID: unmarked read of hdev->version in hid_uevent() races with
-  probe writes
---
+These issues were reported by Sashiko.
 
-commit 4e996804359b97938a14d60a5ea3f125698a74ce
-Author: Matteo Bruni <mbruni@codeweavers.com>
+This v3 series reworks aw86927 unbind cleanup and drv2667 suspend/resume
+work handling following static-analysis review, rebased onto latest
+linux-next.
 
-HID: core: include product version in the uevent
+v2 => v3:
+ - Rebase onto latest linux-next
+ - aw86927 (patch 2): replace devm_work_autocancel() with a devres
+   action registered before input_register_device() so play_work is
+   cancelled and aw86927_stop() halts playback after ff-memless teardown
+   while regmap and driver data are still valid
+ - drv2667 (patch 4): track haptics->work_disabled so resume error paths
+   keep work disabled without unbalancing later cycles, keep regulator
+   enabled on failed standby write in suspend, clear DRV2667_GO on
+   standby, and re-schedule work via READ_ONCE(haptics->magnitude)
 
-This commit adds a PRODUCT uevent variable in hid_uevent() containing the
-bus, vendor, product, and version fields of struct hid_device.
+v1 => v2:
+ - Drop the two already-applied patches (v1 05/10 and 06/10), the two
+   ADI driver patches superseded by Dmitry's rework, and the
+   goodix_berlin_i2c NULL match_data check per Dmitry Torokhov
+ - Trim goodix_berlin_spi (patch 5) to only validate max_size as
+   requested by Dmitry Torokhov
+ - Switch xpad (patch 1) from cancel_work_sync() to flush_work()
+ - Rebase onto linux-next
 
-> Currently userspace can't recover the device version for UHID devices
-> via the udev API.
+Cc: "Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>
+Cc: Adam Buchbinder <adam.buchbinder@gmail.com>
+Cc: Christoph Fritz <chf.fritz@googlemail.com>
+Cc: Dan Murphy <dmurphy@ti.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Dominic Cerquetti <binary1230@yahoo.com>
+Cc: Elliot Tester <elliotctester@gmail.com>
+Cc: Franz Lehner <franz@caos.at>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: Hans de Goede <hansg@kernel.org>
+Cc: Ivan Hawkes <blackhawk@ivanhawkes.com>
+Cc: Jan Kratochvil <honza@jikos.cz>
+Cc: Jeff LaBundy <jeff@labundy.com>
+Cc: linux-input@vger.kernel.org
+Cc: Marko Friedemann <mfr@bmx-chemnitz.de>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Oliver Schwartz <Oliver.Schwartz@gmx.de>
+Cc: Pavel Rojtberg <rojtberg@gmail.com>
+Cc: Steven Toth <steve@toth.demon.co.uk>
 
-[Severity: Low]
-Can userspace already read hdev->version via the udev API?  Commit
-cdf826a94e0f ("HID: core: Expose id attributes in sysfs") exposes
-id/version on all hid_bus_type devices (including UHID), readable via
-udev_device_get_sysattr_value() or matched with ATTR{id/version}.
+Lee Jones (5):
+  Input: xpad - flush presence work on xpad360w_start_input() failure
+  Input: aw86927 - cancel play work and stop playback on unbind
+  Input: drv2665 - disable haptics work across suspend and resume
+  Input: drv2667 - disable haptics work across suspend and resume
+  Input: goodix_berlin_spi - validate SPI max transfer size
 
-If the existing sysfs attribute is insufficient, the commit message should
-explain why before adding a new permanent uevent key.
+ drivers/input/joystick/xpad.c                 |  6 ++-
+ drivers/input/misc/aw86927.c                  | 14 ++++++
+ drivers/input/misc/drv2665.c                  | 15 ++++--
+ drivers/input/misc/drv2667.c                  | 47 +++++++++++++++----
+ drivers/input/touchscreen/goodix_berlin_spi.c |  3 ++
+ 5 files changed, 71 insertions(+), 14 deletions(-)
 
-> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-> index 32b3c11a7ce60..962af1d9a4bc8 100644
-> --- a/drivers/hid/hid-core.c
-> +++ b/drivers/hid/hid-core.c
-> @@ -3003,6 +3003,10 @@ static int hid_uevent(const struct device *dev, st=
-ruct kobj_uevent_env *env)
->  			return -ENOMEM;
->  	}
-> =20
-> +	if (add_uevent_var(env, "PRODUCT=3D%x/%x/%x/%x",
-> +			   hdev->bus, hdev->vendor, hdev->product, hdev->version))
-> +		return -ENOMEM;
-> +
->  	return 0;
->  }
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-[Severity: Medium]
-Does hdev->version actually hold the hardware product version for USB and
-I2C-HID devices?  Although usbhid_probe() initially stores bcdDevice in
-hid->version, hid_add_device() calls usbhid_parse() before device_add(),
-and usbhid_parse() overwrites it with the HID spec version hdesc->bcdHID.
-
-Similarly, __i2c_hid_core_probe() sets hid->version to the I2C-HID spec
-version ihid->hdesc.bcdVersion (always 0x0100) rather than wVersionID.
-Exporting hdev->version as PRODUCT would lock in a permanent UAPI whose
-fourth field reports a protocol spec version instead of the device version.
-
-[Severity: Medium]
-Will an unprefixed PRODUCT key on SUBSYSTEM=3Dhid collide with parent USB
-and child input uevents?  All existing HID uevent keys use a HID_ prefix,
-and for USB HID devices hidraw_connect() places the hid device directly
-between hidraw and the parent usb_interface.
-
-Userspace walking ancestors from hidraw for USB's 3-field PRODUCT
-(idVendor/idProduct/bcdDevice) will now hit the hid node's 4-field PRODUCT
-first, and udev rules matching 4-field ENV{PRODUCT} without filtering on
-SUBSYSTEM=3D=3D"input" will now also match SUBSYSTEM=3D=3D"hid".
-
-If a uevent key is needed, a HID_-prefixed name such as HID_VERSION would
-avoid colliding with USB and input PRODUCT keys.
-
-[Severity: Low]
-Is hdev->version finalized when hid_uevent() runs for KOBJ_ADD?
-hid_add_device() calls device_add(), which emits KOBJ_ADD before
-bus_probe_device() binds the HID driver.
-
-Drivers such as joycon_probe(), dualsense_create(), dualshock4_create(),
-and sony_probe() patch hdev->version |=3D 0x8000 during probe.  As a result,
-ACTION=3D=3Dadd emits the unpatched version in PRODUCT while ACTION=3D=3Dbi=
-nd and
-subsequent sysfs reads report the patched version.
-
-[Severity: Low]
-Can this unlocked read of hdev->version race with driver probe writes?
-device_add() creates the sysfs uevent attribute before bus_probe_device()
-runs probe, and uevent_show() calls hid_uevent() without holding
-device_lock():
-
-CPU0                              CPU1
-device_add()
-  device_create_file(..., uevent)
-  kobject_uevent(..., KOBJ_ADD)
-                                  uevent_show()
-  bus_probe_device()                dev_uevent()
-    joycon_probe()                    hid_uevent()
-      hdev->version |=3D 0x8000;          add_uevent_var(..., hdev->version)
-                                          <-- data race
-
-This triggers a KCSAN data-race report with probe-time hdev->version
-updates in hid-nintendo, hid-playstation, and hid-sony.  Annotating the
-read with READ_ONCE() and the probe-time writes with WRITE_ONCE() avoids
-the data race without taking device_lock() inside hid_uevent().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217165320.7357=
--1-mbruni@codeweavers.com?part=3D1

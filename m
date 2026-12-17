@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797493511;
-	b=OX3463aDQFthh2Jnp9pdf7XBYpam9Wat+iHk54DP4AChwbXNuzgLXskGptOwRCzAWc0j
-	 d6Wb0cDUR9dAj5z6P8sPnTJdXCIsr2+CSgtSB+ufwIPKukfMlP3JZmECCIvaZmdtXLBXI
-	 GprYwpogPj4j2VooNYROLI4X6J0L2o29oTa+G3uvVB7vB4Xr/4LlC4OoPozOqwMVko93f
-	 eZMJV0ealtvtFHFFKd9Ir2akQcg2Lr3bm5/nvrOIE0uK0GPMvXduoKvAKZZV4IduHsS4A
-	 JKgIv9NJMk+D6RDpQ59I0iObUA68RCZ1Gqz9yh0SS1LJdXr2xo0G1Jr5GmmT4ri73eA==
+	t=1797498291;
+	b=zXupZbckSikB//tw0qpIudZYsazK3/GlUnI+jKmdZG7fdSjWOaq5srUT6kekJ3fs1EmI
+	 Gmnq3ysNDfVkdfSoP3yaOl1d+HoKrp+GuIJZ+ywZcE4XZKpmkDyUDoIV5GgV0VrWxwm5G
+	 Ltd7KDC0gwVaCLPrkgnhvwT3O4sY8JZFrnbsX/Xn6OALIskjWYU5bF70S+sZH08HbQBVZ
+	 7wy8dh2JNHHuXm8kNecqt6TlF/LzLYj0lqQuLB4ZmF4F7N3Nm05c/1pfz2tyMgwD+xHHF
+	 ApIxsOBgEBhZmM5JpCrxCI+kOCMMuJwFxr1bGkz8DxW53ZCg1CjOqM+SjXfrd5CgqWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493511;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=dUbqUPjP5mK9sbe4UVfXgKrSFbJ2M5/+5u9Ftx5RL8s=;
-	b=f1W1S0r/Co8KXJ3QhErLE8OQ3t4okURvIsb7hKJ9/AD9BTG1osealTQgYFP1ddwwcSht
-	 ZWd3ms5pHVYRS7zBaaVrb3M5c1cNr5eKVmP1hbnq9nx3ECoKehCgkkL6x477XT0kwRsrS
-	 eQ0F9pR7MMaWG2c+aq4eGVyT4PCITAUI/IUyh8pgOJncvfOVdYCzWGFbX76W3I3SsYHVn
-	 XO/P18OrdMiKsKMMJwH+IxR9DhseukdSei7NsrYElNTy+fmqV37R6XSTwZA2R+xzqizRr
-	 5omx+iOxf+s0VZpl8sJR8+Rs9BvUdiba0REr3EgISvEDVhPaFFEuY80GhxscNICIOSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rOg623/whVXj9X5SZlNyWCXFYUMrwG1d6c/WaieuiD4=;
+	b=VIq5Q1F41vZ+PxmuwaznAHVrzLRUamVZDUSMvtS/+uDcHUjokFwYmtvv+FtpMHgDXZlZ
+	 Ozdw9fGSA7cu5e660x7x5mR27c+AmyG8E+2A5YjOvoMeDGrNi/T4NSVk+BM4rrNGxviKN
+	 AJQBbLO1OS/5tYp+VzjWDEqUkYcKIFBVqRDKqOMz1nZEIEB7lJa99Leyy5CaI/0t3wULs
+	 ukNA5JT1l3FSeEkMC3i+RKZ3nf1NjQH0Ho3JLA3AkpGXQMETqlntyDUVoHttSGBDBhLek
+	 yeljV/u5lg8j5AiTQD9s4QKODoMKf/2TKwGoAULXcIldultgHeBPGkpiBjbVO7LSWHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJWLemvT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EB7606A32D
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 07:45:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJWLemvT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797493511;
-	b=18Fyv6o7IqpOnkRVj6Q/DyiwPQNrF8nZkPfpau6Mp/dBdeU9sI2Ld3i/pijCuSpwWI93
-	 6SOqKIsemLNF0EakSbvo+928zeKQWbDycL0kyY7BhS1W2KzTLVr5rHw85kVxfLpLgmCAR
-	 UcgP4Pj3hFfMQE0jDT1Dtfgswcg3xpMdGwEX2rXqEz6fpF1+0RR6AG0pVgE1Pq0e7Bs/J
-	 eiq1pvCSJ2yzR4YZKY3BRL/FA0wj3pFoYQJK0Z7Db+sA/rbP8s34f3+oagcw0WWgJs5ry
-	 FbuM5bWBsllisxaFKxISK0N3GAhh+1ofARMQ1ArZxbrWOM6Gn2YzTdFASXNB4u5BefA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797493511;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=dUbqUPjP5mK9sbe4UVfXgKrSFbJ2M5/+5u9Ftx5RL8s=;
-	b=IScJpESAQ1vhk3E5+ygWoSM9WiiPKqKQJxVffeQbnzQzRN7tNtsW81TPWJwcbkClqr7k
-	 2if9VK/O+jsoLWr4ig21ZeWoiRkgiwaNnrXnbZ26JyhjlCXD5iA/hT8UXwsO1eHx2uFL1
-	 MAvQ7uCqzeEqEZYL9hp+bHTf8O6NAMHdBxto52yAtIg9K5nx0NyQZsRWRPmwjYKlD6FO0
-	 UadJdtP4x+SZRzsyxFSTAXwbGK6khqA0eiyymDdKDCMQRkicmRq+J0CuikNn5e5lOx16h
-	 Fhi7xYYl5/Wu2fygQfWyDw2p2++1UgMiF5vCTPOgUXxK7u2yeWLLaNp62ixd54ik31w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=hifiphile.com;
+	spf=pass smtp.mailfrom=hifiphile.com;
+	dkim=pass header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=dG66ejel;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BAB541F01564;
-	Thu, 17 Dec 2026 07:45:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493511;
-	bh=dUbqUPjP5mK9sbe4UVfXgKrSFbJ2M5/+5u9Ftx5RL8s=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=ZJWLemvT6dj8PbmmkQfKwdAO8/52DMxjMOf50tN2E3B/HG0xnY6tndgaqTedIbfMx
-	 CZE5wRavlVV+rN0W4BlChkkyvgVqqtthMCatz10lyqZyyVGduZKnjJI8WmxXHir8B6
-	 7CJP8jQxvXgbbuKLNr4CSEwOEdM0BbOb+yi1BhwmwWdVh7wSgaoLOEEzcHgMx58FWx
-	 zqYu5lhRjzRKXVz4EoLaX3voXYDAa9INQrm1MIFbhDCj/JGLAcauUNQwyizuCLaqt4
-	 QKb62Z6hAG1ZhsgElArj7/hHK4dUBELfW6QTZNj4zT/pDTSQcygRGisXfFCagKLmdW
-	 GbOjKJ8NZ71gw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4B03754ADE;
-	Thu, 17 Dec 2026 07:45:10 +0000 (UTC)
-From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
-To: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, Qianyou Wu <qianywu@gmail.com>
-Subject: [PATCH RESEND] HID: intel-thc-hid: Fix runtime PM usage count
- underflow
-Date: Thu, 17 Dec 2026 15:45:00 +0800
-Message-Id: <20261217-hid-intel-thc-pm-resend-1-1797493497@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B47606A329
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 09:04:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B47606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hifiphile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hifiphile.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=dG66ejel
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b2069b8551so4841811fa.1
+        for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 01:04:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797498289; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gHLJnF4yMfNrNbd/y08+NcIImv1Wse4zDlJ0umacHNpgrGjljQraT5PoJiLpYXYCcC
+         jSPvN3dgpyvMZembzVq7ho0ZcBMcOfEgpSBtjdavV8++rkK6FI+Jv3j5EFVGfswpSdt6
+         ODO8PqlkGfntZsrCrh6cTDqg6gRS8IduHpIgx/i8apff2czh9p4Sh+8LODv1sDlVn+CI
+         tdThmRNEacIjPl40K7AgXA4HMAaF92Sdlcd2CZa7QbMb/JYErP+rnDq/80cixS2cnQnT
+         h3td17VymgsPegxDKRFfzEvRPbKglTRbFzEzM4pEEMuzhqY5HT/fHkh7x1yNi6kjOoO0
+         7mYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rOg623/whVXj9X5SZlNyWCXFYUMrwG1d6c/WaieuiD4=;
+        fh=RX9JfGHeXeqr1MfGzyg2uy/nLq9Lbz9uL4cHBbwH5no=;
+        b=tDkGncLalW18n3UjQfylXh5T1nij7h7KmCeLgcFGd3yhJLAUDWfjbVI874JJVkW/2u
+         CdwosOQ+lkbz1TgME8IFiu63L6X0HH4lbjc9ClsTSPvSBV5XCi/CvHRPOG2PQqERdD7y
+         +WDJNFs7B6sHGcPXyQrQqrKugSvKhxz4TnAYYjUXoKnOYMgjudwOBQz4nkbycERZ7TsO
+         PZEVALIM3quTjW1Ta0OCs61ubzVfZQ8uwgreF7Sw0fjh3OUAjS0CSVJyyw+uc3/tCvi8
+         XA8RdCFJ0FMoCJx8sn10IAmCrWihW42tX6itrO1OYxGql5KSpKOFYewA2iLL+7m+8/+y
+         rM9g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hifiphile.com; s=google; t=1797498289; x=1798103089; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rOg623/whVXj9X5SZlNyWCXFYUMrwG1d6c/WaieuiD4=;
+        b=dG66ejelMLcvBnwNGtbSzm865Ss/qO3gFHfcZNx4sPaeh+o39z0Wl3NsmUlkuv7vIK
+         o4TsbZn4dZ37HAuFRTQNpdivEMtBUVjNOsEqmYtRHxSLawkofjBnr0ahQiiFYJDqw5OS
+         9JC9zdi+/zLoihGAxSpN0hTwFllXTsxKoDuLL/EGEVQkwoufzU996QaVuRGt6MT3jn6D
+         gInL372x6UhUzqpMd8URUV8S2S3N3Vij0jFT9ZbiuBRVNcYW3Vc2+Z5de60sZqMEmKzj
+         tA+rHlJYwPgXG+I8P+WxrSH4Hv6hzXzApLyFifT8SXNsg+8a7N7aX1HdJYRp9qPAJU0k
+         Iq7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498289; x=1798103089;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rOg623/whVXj9X5SZlNyWCXFYUMrwG1d6c/WaieuiD4=;
+        b=GO0sDhDvQvySagjJg999XNjbdo7Rv2RV1uaS+ZFyHu2Fa7bHlpfjveiWEeEZQXyjSt
+         SjOEoPgAQCYlI3X3U+Jt+82ncVp8YYTlNXbYXJkvrl1snrfdEmT2S0VZjsH5NUTsSH+D
+         WLTo8yIhZxF/DTmgXWxLIFflm5UwMeOAqY4QY2BCUqpMtzAO5hgfjtXKoUUr3Be5yJ2D
+         HOfMJy/ZOQXDEzCKhP8fnW58WKx20PUEgTAQWB6kczqSGLfk2nV0NDqx2lSpgGxTQvSR
+         qpQ4CtVGmHbowLGZLdfbzs5FGEseUx19caF8spzBdyuXL63jgWeZZgv86Ikld/SSLwcF
+         M2jw==
+X-Forwarded-Encrypted: i=1; AL+hErFl0F4l/UPCOn9Mg09A3wQmJsUpCO+KjnIlyCGHXixFKA0uJ4cmCWuVpYm76byWx3RlGjw+BwLImuAX2Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnoGpYCdyD3WC2jx5r5R9/5UzHtlSY7QdvowPCQonBOZZvvDoA
+	baQUS4mFLeHhoQOgCBQj5JIdIT8Nn9ql1wuHnqsBULbF8+Dr+Lcxw5bGd8WmEG37okxjAFkSAVp
+	xeX6mGueK5xBRiDNd1NQzS2N8FVr7hAaTgHzXGBM8og==
+X-Gm-Gg: AZFdTZccj1L64xGXKD4y8bIpqvaRH//PBiqqJKP2YnORHp9rpYQzB8pVIMa2QKhoORf
+	jyEv3o7BcBVnBJF6T6Lpx/jYnQwmqV6+iukV5BepVj3SrqS2W8xRIalGIpIULbyPwKd5Xj1zymZ
+	09/2LSOOqX/MwLCvxMAooRqLOrjiW8hUdOGxEXydbj5FOpMPuvTYxzvdaUhuI24+Mi0eeMeBaRH
+	Sochk2r24/OUMggAvQTQh7foeHLTu6ZEFfrmeRmt/ddxKtNVjWnXR7WH/LmF/WAtGXEhs6GkRe+
+	ennA2n2Ejmbjy+vDYOqVZd0JiIlXklPGMBf3WONwCVrKdYN7+CheABYWET/FVyc2ksHpBC9U2W9
+	4XPqeq+LIauC4bkiImv7LOyaO/wmnckqxCCEGGTyEMhLwJoPCMdC6pk5MDQ==
+X-Received: by 2002:a05:651c:a1b2:b0:3b0:1d19:699a with SMTP id
+ 38308e7fff4ca-3bba60de88cmr2879241fa.21.1797498287191; Thu, 17 Dec 2026
+ 01:04:47 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -88,85 +104,35 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493510; l=3077;
- i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
- bh=oqdFtNGFk8DYsS/NAcwtglpe9YkaJ4RR3khm4ZWJJwk=;
- b=Lfz5bpnZf4i834mJIPdqgHxtKD55bs3pefKoSlzuL5k1JEpjwm5jSxQXGGL2lx54fTwe7M5iu
- TXcHwtWzfiWDgqXc770E+I4pp3COpMghoW3ElxsQ5WosFpo8he7NAdG
-X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
- pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
-X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
- auth_id=1905
-X-Original-From: Qianyou Wu <qianywu@gmail.com>
-Reply-To: qianywu@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <2026121639-surrender-nimbly-dc51@gregkh> <20261216161551.1120431-1-admin@hifiphile.com>
+ <ayK-cabdeW4cXc6n@google.com> <ayLBOfO01IvIcyfv@google.com> <2af4ce31dc8fabe50d7ce1c6c363a14a@gmail.com>
+In-Reply-To: <2af4ce31dc8fabe50d7ce1c6c363a14a@gmail.com>
+From: Zixun LI <admin@hifiphile.com>
+Date: Thu, 17 Dec 2026 10:04:36 +0100
+X-Gm-Features: Aa3M54q-5v19pTsuKE1O9u9XqJigjZEEzQuC5C9EWJrNGY5QBWGbNzd3i6MPWYE
+Message-ID: <CA+GyqeY7GaS-teamGNV=9BGW3OSfKN3atMgrNQ47-6F994yGCQ@mail.gmail.com>
+Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Samuel Thibault <samuel.thibault@ens-lyon.org>, Lee Jones <lee@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, linux-serial@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Qianyou Wu <qianywu@gmail.com>
+On Thu, Dec 17, 2026 at 7:05=E2=80=AFAM Dmitry Torokhov
+<dmitry.torokhov@gmail.com> wrote:
+>
+> On Wed, Dec 16, 2026 at 08:55:31AM -0800, Dmitry Torokhov wrote:
+> > What we might need however is to suppress setting LED state when in
+> > K_OFF mode so we do not disturb other parties.
+>
+> I put together a patch below following this approach instead of scoping
+> kbd_start() to a single device.
+>
 
-During PCI initialization, pci_pm_init() calls pm_runtime_forbid(),
-which sets runtime_auto = false and increments power.usage_count to 1.
-local_pci_probe() then calls pm_runtime_get_sync(), bringing usage_count
-to 2 before invoking the driver probe routine.
+Thank you, I'm also prototyping a patch based on your K_OFF recommendation,
+at a glance it looks like yours. I'll test your patch and report back.
 
-Both quicki2c_probe() and quickspi_probe() currently call both
-pm_runtime_put_noidle() and pm_runtime_put_autosuspend() at the end of
-probe, decrementing usage_count twice (2 -> 1 -> 0) while runtime_auto
-is still false. When userspace later enables runtime PM by writing
-"auto" to power/control, pm_runtime_allow() decrements usage_count
-again (0 -> -1), triggering:
-
-  intel_quicki2c 0000:00:10.0: Runtime PM usage count underflow!
-
-This also leaves usage_count unbalanced against quicki2c_remove() and
-quickspi_remove(), which only call pm_runtime_get_noresume() once.
-
-Remove the redundant pm_runtime_put_noidle() calls in quicki2c_probe()
-and quickspi_probe(), leaving pm_runtime_put_autosuspend() (which
-already calls pm_runtime_mark_last_busy() and drops the single probe
-reference).
-
-Fixes: 5f420e8215c6 ("HID: intel-thc-hid: intel-quicki2c: Add PM implementation")
-Fixes: 6912aaf3fd24 ("HID: intel-thc-hid: intel-quickspi: Add PM implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Qianyou Wu <qianywu@gmail.com>
-Reviewed-by: Even Xu <even.xu@intel.com>
----
-
-Resending cleanly via b4 web submission (the previous copy sent via Gmail API
-hard-wrapped long diff header lines, breaking git am), carrying over Even Xu's
-Reviewed-by tag. No code changes.
-
- drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c | 1 -
- drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c | 1 -
- 2 files changed, 2 deletions(-)
-
-diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-index 29319b6..2f57214 100644
---- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-+++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-@@ -756,7 +756,6 @@ static int quicki2c_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	/* Enable runtime power management */
- 	pm_runtime_use_autosuspend(qcdev->dev);
- 	pm_runtime_set_autosuspend_delay(qcdev->dev, DEFAULT_AUTO_SUSPEND_DELAY_MS);
--	pm_runtime_put_noidle(qcdev->dev);
- 	pm_runtime_put_autosuspend(qcdev->dev);
- 
- 	dev_dbg(&pdev->dev, "QuickI2C probe success\n");
-diff --git a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-index ec974d5..52398a9 100644
---- a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-+++ b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-@@ -688,7 +688,6 @@ static int quickspi_probe(struct pci_dev *pdev,
- 	/* Enable runtime power management */
- 	pm_runtime_use_autosuspend(qsdev->dev);
- 	pm_runtime_set_autosuspend_delay(qsdev->dev, DEFAULT_AUTO_SUSPEND_DELAY_MS);
--	pm_runtime_put_noidle(qsdev->dev);
- 	pm_runtime_put_autosuspend(qsdev->dev);
- 
- 	dev_dbg(&pdev->dev, "QuickSPI probe success\n");
--- 
-2.56.1
-
-
-
+Zixun

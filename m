@@ -1,57 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501626;
-	b=4syAyqEKcEGK6SugzHUuS15zVkdGs5ydgAh9pns6Su6jSa7nrp4F8yfDNumDNuaBAMJc
-	 qJQ86NhkODTfIZ7m4n5q2aGf60g3ZzZZMGOPGie05AkXZOy8Vlu/OvjlngadG0oZkjU6J
-	 35BrLS0z8I3G7Af0GbxJVwhgzgspn9J69eFMfgSUnM2JAN9f7rSoj3iI+KsdxRKlyFZli
-	 FQkOiolTi0nsBWQSQcTxxBOUnC7N4HBhpiSUPFIPHADJDNPHQwlGwVyHQdJHLwk6PscZK
-	 9SX82riT2qKwwJs2vrSquKMkthidLFSTaSpeYRJd9gPtXnLU1G24v+EDAaL59q9a7rA==
+	t=1797504270;
+	b=ExhVYfX/84SYLxqVvjUD8ZKVMP8jinnJcofJVF3ryGuni4xQDYWyZvCGYUpSWXTTF8dw
+	 Hpji1d2tzfLLa2kzc1DYSO3PSzHpOEE97gGWB2r7wn4vbq/XTvyMOG6Jfv4S7uCUI++BL
+	 i1j/CH9irTl8hW/B2PlLM/1K2962dm+fyVzsKbavfSRBClhJYuAiQGYV8/kwB5KgdN3SD
+	 j6gFei2JiEEn9aM45xAeLjqGontaq25FaWsBK/UOwVIJslypDEH57q1efN8vuXfASQF1g
+	 iIFUp6ws1f1XLZUk6bguTwtCCTof4ShL0SCg3H5YF0+O/THArUTXiIiraF3AHORy1pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501626;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Gsv+lzGJoCxYutwsiXxeN5n5jvQ6z2xHD49cMj3i/QY=;
-	b=gXQQMjz8GUw9j6qyYU0Y9QylDUZFGyq5/nWeFZ9Hq6TFMPpb1x1EilkdId5f7LmiRDyp
-	 8AvDFwQ7vvZX7BWRGWuxW14dIsvw60DZwH0h4XOVq8lFxc0jYxyIzdHP5OxnnlR6UA4I6
-	 xSkYtp3kGkXc88hFtZA7BrJ5x0gUcYOZGov9JIWwYXdJI19ouBBegZaZENAz/LFMJcTeW
-	 iJlYpVdoNbZRid+4urMu+FVTE+nnpD7pKay1V+1aCDh4l/B2ONWRu1yY/89q/TzxE2qAp
-	 I2S7Bn2tGVZ21fv28/V/eUTnGuVQypixalTFM/y3nZaR2/HvAgfdiIFKcxA8KdOQcgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504270;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=z+/SAaLgaOTGkeA+r0Q38Fwhv9RJIGRtvB9GcObEs/M=;
+	b=RauZ4XBVpRXu+DnBnszrqE6oE7pUkq9qfGTzZiHtk73vWiN47jBmnnQtuw2MYlpNuij1
+	 54xgX1luxVIUjgwCyWwwuU2DvyGGFn5WCYAlHtXEjn5r/eDaNrh0U4DA/a1s9nklu7hD7
+	 Nvau0IF++oxPtaXapgIgFWcxUDaqXKzreiFLjYw9+sNJ9dbvExWBU+l6JbG+npTivyEQz
+	 WlpDV8q4zfZCzPlPjS4h7n+Df++2vy6FtjYoKSo/yPTDkL7FYWFZeCVrezXsQ9ly3kgXP
+	 A1jfH7krWn7KcN0cMZ6QwUMHQW822OW10APtlCTnuIABvKyHGz/TheNGeg/WT4KcDyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faKYs0tj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5p9a+ac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E36606A682
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 10:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA1C606A333;
+	Thu, 17 Dec 2026 10:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faKYs0tj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65B091F01566;
-	Thu, 17 Dec 2026 10:00:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797501625;
-	bh=Gsv+lzGJoCxYutwsiXxeN5n5jvQ6z2xHD49cMj3i/QY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=faKYs0tjN7VCdZh1LeQ2C8YDythnN8bsqP/uFSEaAscihBnvIZv6dDYUMwCNuGc8/
-	 E5q26YGrbO4V73ZGchCyWQN0RwkELWRdeg/h6J8ifBhCGpv9JOSHNh9OB9fte9NPUX
-	 JfsJeGvCKBdWNTtm7ZkNHiK07krtAU81zjSanSQ7mEjnIxNb5PycXK75Q3SG18tvNY
-	 ufC7aaJXIbe73qs8SFEVgXhT0DYR+3/8H0+yCvx5ZHJ8MTiwFFGNIOK8WJhEu1z8Hy
-	 B95SEY03IWQyWRYEcP5mCCbHzPDh/VrM1VracY5agODg1CkY+tTjwlu86OXLdP5FK4
-	 /PEw0MzjjvJ3w==
-Message-ID: <sashiko-outbox-274948@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/3] HID: hyperx: add battery reporting for Cloud
- Stinger Core Wireless + 7.1
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Veltos-Core <veltoscore@proton.me>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261217-hid-hyperx-stinger-v4-3-35f3fdac561e@proton.me>
-References: <20261217-hid-hyperx-stinger-v4-0-35f3fdac561e@proton.me>
- <20261217-hid-hyperx-stinger-v4-3-35f3fdac561e@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5p9a+ac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224D91F00936;
+	Thu, 17 Dec 2026 10:44:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797504269;
+	bh=z+/SAaLgaOTGkeA+r0Q38Fwhv9RJIGRtvB9GcObEs/M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=p5p9a+acsqt0WaF4pPlCpZjTbbEsylXwF1HZkUidpW+TDcaOmbztZo7b0Mw6mVjKe
+	 J7+ifqQSsVB5ekoKwNxE2vb94nd6Sb4EY9X8re7b/HYBreJ/kV3rWHahraM/Ts4ZTo
+	 IUGEavRYvenEXDhQKMgiNJwgLDq4/wN3HTJq+bxE=
+Date: Thu, 17 Dec 2026 11:36:35 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Leon Romanovsky <leon@kernel.org>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 04/19] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <2026121704-handmade-blunderer-96ba@gregkh>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+ <ayOuBBTcI6lHeOFy@hovoldconsulting.com>
+ <2026121733-smooth-enclosure-b9cf@gregkh>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,153 +82,32 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:00:25 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121733-smooth-enclosure-b9cf@gregkh>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] HID: hyperx: autosuspend cancels unvalidated battery polls
-- [Medium] HID: hyperx: hyperx_suspend() drops mute on -EBUSY rollback
-- [Medium] HID: hyperx: unbounded 2s battery polling on zero-voltage
-  sample
---
+On Thu, Dec 17, 2026 at 11:33:25AM +0100, Greg Kroah-Hartman wrote:
+> On Thu, Dec 17, 2026 at 10:40:20AM +0100, Johan Hovold wrote:
+> > On Wed, Dec 16, 2026 at 06:55:24PM +0200, Leon Romanovsky wrote:
+> > > From: Leon Romanovsky <leonro@nvidia.com>
+> > > 
+> > > The USB-serial core allocates each USB driver on behalf of its serial
+> > > module, which deregisters and frees it during module exit. Registering
+> > > through usb_register() instead identifies the USB-serial core as its
+> > > owner, so a module reference does not retain the driver's allocation.
+> > > 
+> > > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > > Keep the module name separate from the USB driver name so built-in drivers
+> > > also link to the correct module.
+> > 
+> > I'd still prefer a mention somewhere that this is not an issue today as
+> > nothing takes a reference to the usb driver owner currently.
+> 
+> Yeah, and nothing should as it's kind of pointless here.  Which makes me
+> wonder why it's needed at all?  What did I miss here?
 
-commit 663e500d611c734f369cdc809b60b39583e5daad
-Author: Veltos-Core <veltoscore@proton.me>
+Ok, I see why it's here now, so it makes sense, but anything attempting
+to do module reference counting is going to be crazy, let me look at the
+later patches for that...
 
-HID: hyperx: add battery reporting for Cloud Stinger Core Wireless + 7.1
-
-This commit registers a power_supply battery device for the Kingston HyperX
-Cloud Stinger Core Wireless + 7.1 headset, polling battery state over vendor
-feature report 0xff and adding CONFIG_PM suspend/resume callbacks.
-
-> diff --git a/drivers/hid/hid-hyperx.c b/drivers/hid/hid-hyperx.c
-> index 57732507d3f78..4c5b9ebb28185 100644
-> --- a/drivers/hid/hid-hyperx.c
-> +++ b/drivers/hid/hid-hyperx.c
-
-[ ... ]
-
-> @@ -95,6 +201,313 @@ static void hyperx_emit_micmute(struct hyperx_drvdat=
-a *drvdata, bool muted)
->  	input_sync(drvdata->input);
->  }
-> =20
-> +static void hyperx_stinger_battery_work(struct work_struct *work)
-> +{
-
-[ ... ]
-
-> +	drvdata->discovery_retries =3D 0;
-> +	drvdata->discovery_pending =3D false;
-
-[ ... ]
-
-> +	if (drvdata->battery && new_connected)
-> +		schedule_delayed_work(&drvdata->battery_work,
-> +				      valid_sample ? poll_delay : retry_delay);
-> +	spin_unlock_irqrestore(&drvdata->lock, flags);
-
-[Severity: Medium]
-Can a zero-voltage battery response trap hyperx_stinger_battery_work() in an
-unbounded 2-second polling loop?
-
-When a connected headset replies with new_mv =3D=3D 0 and a non-FULL status,
-valid_sample is false.  This path clears discovery_retries and always
-reschedules with retry_delay, never backing off to poll_delay the way
-out_resched does after HYPERX_STINGER_DISCOVERY_TRIES.
-
-While the dongle remains active, this repeats USB control transfers and RF
-queries every 2 seconds instead of every 60 seconds.
-
-[ ... ]
-
-> @@ -291,6 +757,129 @@ static void hyperx_remove(struct hid_device *hdev)
->  	hid_hw_stop(hdev);
->  }
-> =20
-> +#ifdef CONFIG_PM
-> +/* Caller must hold drvdata->lock. */
-> +static void hyperx_stinger_resume_locked(struct hyperx_drvdata *drvdata,
-> +					 unsigned long battery_delay,
-> +					 bool force_battery)
-> +{
-
-[ ... ]
-
-> +	if (drvdata->mute_pending) {
-> +		s64 elapsed_ms =3D ktime_ms_delta(ktime_get_boottime(),
-> +						drvdata->mute_stamp);
-> +
-> +		if (elapsed_ms >=3D HYPERX_STINGER_MUTE_DELAY_MS) {
-> +			drvdata->mute_pending =3D false;
-> +		} else {
-
-[Severity: Medium]
-Can hyperx_suspend() silently drop a confirmed mute event when aborting
-runtime autosuspend with -EBUSY?
-
-usbhid's hid_suspend() calls the driver's suspend callback before
-hid_cease_io(), so the interrupt IN URB stays active during
-cancel_delayed_work_sync(&drvdata->battery_work).  If a control transfer in
-battery_work stalls long enough for 700 ms to pass after a mute report:
-
-kworker (autosuspend)             <softirq> (IN URB)
-hyperx_suspend()
-  drvdata->suspended =3D true
-  cancel_delayed_work_sync(&battery_work)
-                                  hyperx_stinger_raw_event(MUTE)
-                                    drvdata->mute_pending =3D true
-                                    drvdata->mute_stamp =3D now
-                                    /* suspended: mute_work not queued */
-  ... (>=3D 700 ms later) ...
-  hyperx_stinger_resume_locked()
-    elapsed_ms >=3D 700
-    drvdata->mute_pending =3D false  <-- KEY_MICMUTE dropped
-
-Expiring mute_pending makes sense after a real suspend where I/O stopped and
-POWER_OFF could have been missed, but on the -EBUSY rollback path the IN URB
-never stopped.  Dropping mute_pending here leaves userspace microphone mute
-state out of sync with the headset.
-
-[ ... ]
-
-> +static int hyperx_suspend(struct hid_device *hdev, pm_message_t message)
-> +{
-
-[ ... ]
-
-> +	if (drvdata->type =3D=3D HYPERX_STINGER_CORE_WL) {
-> +		spin_lock_irqsave(&drvdata->lock, flags);
-> +		if (PMSG_IS_AUTO(message) &&
-> +		    (drvdata->mute_pending || drvdata->miss_count ||
-> +		     drvdata->discovery_retries ||
-> +		     drvdata->discovery_pending ||
-> +		     drvdata->power_notify_pending)) {
-> +			spin_unlock_irqrestore(&drvdata->lock, flags);
-> +			return -EBUSY;
-> +		}
-
-[Severity: Medium]
-Can runtime autosuspend cancel an initial or retry battery poll before a
-valid reading is obtained?
-
-This guard does not block autosuspend when drvdata->connected &&
-!drvdata->battery_valid.  When an initial poll returns a zero-voltage sample
-(valid_sample =3D=3D false), hyperx_stinger_battery_work() clears
-discovery_retries and discovery_pending before scheduling a 2000 ms retry.
-
-Because usbhid's raw request helpers call usb_control_msg() without updating
-USB runtime PM last_busy, the default 2000 ms autosuspend timer expires
-before that retry runs, so hyperx_suspend() returns 0 and cancels
-battery_work.
-
-The same gap exists after POWER_ON in hyperx_stinger_raw_event() and on the
--EBUSY rollback path.  Once cancelled, the power_supply stays stuck reporti=
-ng
-ONLINE=3D1 with STATUS=3DUnknown and -ENODATA for capacity and voltage unti=
-l an
-unrelated event wakes the dongle.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-hid-hyperx=
--stinger-v4-0-35f3fdac561e@proton.me?part=3D3
+greg k-h

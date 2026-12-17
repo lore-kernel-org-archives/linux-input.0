@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513831;
-	b=zqtRu9XnsQKEEfTI3Bj76rTzgbFpc4gsAjB90VMk0hOQDnC/IkA9GqxjIOovvoaLFgjT
-	 AQ62LbigC+2EERGM6GMxYqtv2KRkjFgK1e7FZtFfjRy/CDZDg+M42SsuUWXlkc2TmYl6D
-	 9wyN2JyFfLyJ/QouePyDTQWrFO8H8iz6WyPrcobNrqJmOkcD//c8vevIxtZT86hqgL12w
-	 UADhrBzyiMLT99xrR6xSPFqVnKgdC7cLNxe8Zp+7/wRa6vOEzieF3bfqpTx/oWbOHjQ9h
-	 wah5H9obSFSs47h3WYipnI5NyEuwgjNDIGQxOAnexhkMPT7nnNPV0a93TfDoLdZsG/Q==
+	t=1797514399;
+	b=WtmiKyvqUKQzKOsDa1k1npJC39gYxFI9iwLTfdY+4cgqvxqlbIijfg4FRGnRjYxB8waV
+	 wvOO8uHvvZTa8Ytit+LG9xpNRaUAoNS473cYP6L1A3is9K8YETBYFobV/kzlwULNqBhuJ
+	 Dp8XBDvBrGP0kMVtL1C6wrSnzCAf8Sh1YKlebUUNOc/pDqjfqYFUIjAoQ854slfgWyUnK
+	 +/nGDr2zfecAmT+dcgo+8vJY5udJNw8RYqOmJkJf6nBjBnxQWw9OY6O7wX1bZROYjE8Hl
+	 midSQwdqyB8jGM4wDXsGcTYrXb/dPc0qSOq2MVHLkF5rJdBsDI7l8gGC07kVdGBxRUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514399;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=i2AHXAVXz8D7dAgjvw8xUIGwO0bDUvXnJn4/ZRrKCO8=;
-	b=k885tfmHrhgOA6ym54M25Vdw3jwdxA8K4s/MMA16RUV9H2DPMk2lGHYG9lCkMme/F9Hi
-	 MlbpN+2ray7PLEaSWXgLms+Cv9AdMLjpOOeVqRQZjhOcnE/ywlsjUdhIb5j211ZmB92Wt
-	 WWKUX11AbpH4RvN9Ib0y8RCdL0PUnbhazUyz4p6qJFQPkM4v0WR0czAQslhg7o95sIh5F
-	 B/+OwovqyaLw7QiqvLk6AvuafMSkxNPw5a5pYhqQdH9xcKSDmmytk738BM/9NxdIhCCr6
-	 NsdB8tF+kYerKUcO4gMtq23GmfNlqKj5XlPNfzh7XnJhqVZRy4WdC6qXAsUcE6H93Qw==
+	bh=0F70sH8uwrfnBKyK8WpVWqejSS7s3114nH3mEoTvUdk=;
+	b=uhkqBJlZhUMajWfJi29/nMeP7ee1kxpM2/NE/AhMAHTrSLQcJz3gUSOiCtGyauW+f0OJ
+	 thBXDVXRiIB5v66z6Ch/xrDMu0CP2/xnJQNR+Z3wQXQqo5Z/sjTei6k2NQhNyavaqK0O4
+	 7bUwFxUnmRR7uOApu3loZNxHVcDiZa1i50ZR+3FTBs4BN8uRQp93eLYBQkusxNqBZHZX0
+	 wJr+QR0/ojnPZ65Y+l0rys1ylzCsqPEoUf6vuWEtYOctE6fDX5EK2wqdYUzWkRXx/CnJ/
+	 bVlqG1I+JZcEvzPUFER75poDh9iLEXEF5IIt/A/VGbDz+lydZ4zldfnWsOPZa9Ryx5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbaHitcJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZxOmI/Sx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C781606A31D
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 13:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7646606A323
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 13:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbaHitcJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB821F00936;
-	Thu, 17 Dec 2026 13:23:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxOmI/Sx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB911F01568;
+	Thu, 17 Dec 2026 13:33:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513830;
-	bh=i2AHXAVXz8D7dAgjvw8xUIGwO0bDUvXnJn4/ZRrKCO8=;
+	s=k20260515; t=1797514399;
+	bh=0F70sH8uwrfnBKyK8WpVWqejSS7s3114nH3mEoTvUdk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CbaHitcJKWmjVJfYriesn9oKH3+4nst+a74Ei+pTzzF5NNbR0rtFqyRzIG6EGl0xg
-	 m2hsYoDp3Bc0Ej8Jf55CCFfzOSndnBUyOAKP6T7Fo9Kiul6U7O7UhrPTguuVYI37u8
-	 zdcH6EMeY9Pye+ChgR091ZuYM4gbQqX4WFhIDNdZoZFwLW77cyVvGR1YQBh9PiTJKV
-	 lJ+ue7SfzwDe25XmMncKju/wjN4kQd6BUWKLLG04YaewMQ1jV3Zf1c9d6NfXhQye8v
-	 lapJH/GJ7hVx6xEsYRmMiIJ+6MPMBNyINpiCE2JjLn80/LITAJ6jofasa5nJL9Kwf2
-	 pNQjKOM5bdAGA==
-Message-ID: <sashiko-outbox-275348@kernel.org>
+	b=ZxOmI/SxGnQJ9czIzjPHfIzlF41xeoVh8wGZhMclIzjj9Mkud66m6mk+I71gDNBRb
+	 gXnyEXb+KozcVveGy/PmsUU7uxoTnTQ9ZH9wbOPRx3DEBsZmhPm85O9UX7xl/2/C5Z
+	 a0nncThCisdH3YkKLOPpJXrUMftHTkMaflvEQTD9LIwJ1kvKojB3NeFFTeZIEPSd5x
+	 P3pSwKiWauo5va3EQSJgG0VnH0guushkrbfhN0SCwRZYGHtjSYFmDl0C6WoAyvRtqN
+	 e5pLG460a3JYH1GjPOjePnpoRvWfdfHVMEsvVsP0JguJWYQipL34juQ8OH1/JiWsyk
+	 2rfJjLA0gZtLg==
+Message-ID: <sashiko-outbox-275368@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 1/2] HID: intel-thc-hid: intel-thc: Restore PRD
- tables after DMA reset
+Subject: Re: [PATCH v9 2/2] HID: intel-thc-hid: quickspi, quicki2c: Skip
+ empty DMA reads
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Emfox Zhou" <emfox@debian.org>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261217130443.11-2-emfox@debian.org>
+In-Reply-To: <20261217130443.11-3-emfox@debian.org>
 References: <20261217130443.11-1-emfox@debian.org>
- <20261217130443.11-2-emfox@debian.org>
+ <20261217130443.11-3-emfox@debian.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,203 +61,76 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:23:50 +0000
+Date: Thu, 17 Dec 2026 13:33:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] HID: intel-thc: SWDMA unwind rebuilds active RxDMA PRDs or
-  strands RxDMA2
-- [Medium] HID: intel-thc: unlocked dma_config->state checks and TOCTOU
-  in start path
-- [Medium] HID: intel-thc: unlocked thc_dma_allocate() rollback races
-  PRD rebuild
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] HID: intel-thc-hid: unlocked plain state read in
+  thc_rxdma_read_safe()
 --
 
-commit 16ed6738ba050129a5858f83de917cb61425e25c
+commit 3d08a29b5c0d6b3aff5d6d46d1cd0696d7387478
 Author: Emfox Zhou <emfox@debian.org>
 
-HID: intel-thc-hid: intel-thc: Restore PRD tables after DMA reset
+HID: intel-thc-hid: quickspi, quicki2c: Skip empty DMA reads
 
-This commit rebuilds receive PRD tables during DMA configuration and
-around SWDMA transfers, adds a PRD mutex to serialize ring reads against
-table rebuilds and resets, and tracks per-channel DMA state so reads only
-proceed while a channel is started.
+This commit skips processing the RxDMA input buffer in the QuickI2C and
+QuickSPI interrupt handlers when thc_rxdma_read_safe() succeeds with a
+zero-byte length.
 
-> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/driver=
-s/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-> index ff5d145b45b0e..58ed07488c935 100644
-> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-
-[ ... ]
-
-> @@ -30,10 +30,20 @@ static void dma_set_start_bit(struct thc_device *dev,
->  			      struct thc_dma_configuration *dma_config)
->  {
->  	u32 ctrl, mask, mbits, data, offset;
-> +	bool is_rx;
+> diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c b/dr=
+ivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> index 387a2d643a0e2..a91a3bb762319 100644
+> --- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> +++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> @@ -301,6 +301,9 @@ static int handle_input_report(struct quicki2c_device=
+ *qcdev)
+>  		if (ret)
+>  			return ret;
 > =20
-> -	if (!dma_config->is_enabled)
-> +	if (dma_config->state =3D=3D THC_DMA_NONE)
->  		return;
-> =20
-> +	/*
-> +	 * Arm and publish under the lock the read path takes: a ring that was
-> +	 * just rewound still reads as non-empty, so a reader in between would
-> +	 * copy an entry the engine never wrote. TxDMA reads no ring.
-> +	 */
-> +	is_rx =3D dma_config->dma_channel !=3D THC_TXDMA;
-> +	if (is_rx)
-> +		mutex_lock(&dev->dma_ctx->prd_lock);
-
-[ ... ]
-
-> @@ -92,6 +102,17 @@ static void dma_set_start_bit(struct thc_device *dev,
->  	default:
->  		break;
->  	}
+> +		if (!report_len)
+> +			continue;
 > +
-> +	if (is_rx) {
-> +		/*
-> +		 * The mutex orders the flag, not the write to the device:
-> +		 * read the register back so the arming lands first.
-> +		 */
-> +		regmap_read(dev->thc_regmap, dma_config->dma_cntrl, &ctrl);
-> +
-> +		WRITE_ONCE(dma_config->state, THC_DMA_STARTED);
-> +		mutex_unlock(&dev->dma_ctx->prd_lock);
-> +	}
->  }
+>  		if (!pkt->len) {
+>  			if (qcdev->state =3D=3D QUICKI2C_RESETING) {
+>  				qcdev->reset_ack =3D true;
 
-[Severity: Medium]
-Can dma_set_start_bit() re-arm DMA on freed PRD tables and publish
-THC_DMA_STARTED after thc_dma_release() has torn down the channel?
+[Severity: Low]
+Does the unlocked plain read of dma_config->state in thc_rxdma_read_safe()
+cause a KCSAN data race?
 
-quicki2c_shutdown() and quicki2c_poweroff() call quicki2c_dma_deinit()
-while the HID device is still registered and without holding thc_bus_lock:
+Earlier in this series, commit "HID: intel-thc-hid: intel-thc: Restore PRD
+tables after DMA reset" replaced is_enabled with dma_config->state and now
+updates it at runtime with WRITE_ONCE() under dev->dma_ctx->prd_lock, while
+thc_rxdma_read_safe() still reads it without READ_ONCE() or the lock:
 
-CPU0                              CPU1
-thc_swdma_read_safe()             quicki2c_shutdown()
-  dma_set_start_bit()               quicki2c_dma_deinit()
-    state =3D=3D THC_DMA_NONE (false)     thc_dma_unconfigure()
-                                      thc_dma_release()
-                                        lock(&prd_lock)
-                                        release_dma_buffers()
-                                          state =3D THC_DMA_NONE
-                                        unlock(&prd_lock)
-    lock(&prd_lock)
-    write START bit                <-- arms DMA with PRD base 0
-    state =3D THC_DMA_STARTED
-    unlock(&prd_lock)
+drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c:thc_rxdma_read_safe() {
+    ...
+	if (dma_config->state =3D=3D THC_DMA_NONE) {
+		dev_err_once(dev->dev, "The DMA channel %d is not enabled", dma_channel);
+		return -EINVAL;
+	}
+    ...
+}
 
-Because dma_set_start_bit() checks dma_config->state before acquiring
-prd_lock and never rechecks it under the lock, a concurrent SWDMA read can
-start hardware DMA with cleared PRD registers and overwrite THC_DMA_NONE.
+When the threaded IRQ handler runs concurrently with an SWDMA transfer that
+pauses or restarts THC_RXDMA2, the plain load races with the WRITE_ONCE()
+update:
 
-Separately, replacing the write-once is_enabled flag with runtime-mutated
-dma_config->state introduces unlocked plain loads in thc_rxdma_read_safe(),
-thc_swdma_read_safe(), dma_set_start_bit(), dma_set_prd_base_addr(),
-dma_set_prd_control(), and thc_dma_write(), causing data races against
-WRITE_ONCE() updates under prd_lock during normal runtime.
+CPU0                            CPU1
+handle_input_report()           quicki2c_get_report()
+  thc_rxdma_read_safe()           thc_swdma_read_safe()
+                                    ...
+                                      lock(&dma_ctx->prd_lock)
+                                      thc_wait_for_dma_pause()
+                                        WRITE_ONCE(...state, THC_DMA_ENABLE=
+D)
+    if (dma_config->state =3D=3D    <-- data race
+        THC_DMA_NONE)
 
-Checking state (and prd_tbls) under prd_lock in dma_set_start_bit() and
-using READ_ONCE() or prd_lock for the other state checks would address
-both issues.
-
-[ ... ]
-
-> @@ -484,13 +537,15 @@ int thc_dma_configure(struct thc_device *dev)
->  	struct thc_dma_context *dma_ctx =3D dev->dma_ctx;
->  	int chan;
-> =20
-> -	thc_reset_dma_settings(dev);
-> -
->  	if (!dma_ctx) {
->  		dev_err_once(dev->dev, "Cannot do DMA configure because DMA context is=
- NULL\n");
->  		return -EINVAL;
->  	}
-> =20
-> +	thc_reset_dma_settings(dev);
-> +
-> +	thc_rebuild_rx_prd(dev);
-
-[Severity: Medium]
-Could thc_rebuild_rx_prd() dereference freed or NULL config->sgls[]
-entries or write to freed config->prd_tbls while racing with
-thc_dma_allocate()?
-
-In quickspi_probe(), reset_tic() unquiesces interrupts and sets
-qsdev->state to QUICKSPI_RESET before quickspi_dma_init() runs.  If a
-hardware error interrupt schedules recover_work while thc_dma_allocate()
-is setting up or rolling back channels without prd_lock:
-
-CPU0                              CPU1 (recover_work)
-quickspi_dma_init()               try_recover()
-  thc_dma_set_max_packet_sizes()    thc_rxdma_reset()
-  thc_dma_allocate()                  thc_dma_configure()
-    setup_dma_buffers(RXDMA2)           thc_rebuild_rx_prd()
-    setup_dma_buffers(TXDMA) fails        thc_copy_sgls_to_prd()
-    release_dma_buffers(RXDMA2)             lock(&prd_lock)
-      sgl_free(sgls[i])                     state !=3D NONE && prd_tbls
-      sgls[i] =3D NULL
-      dma_free_coherent(prd_tbls)           memset(prd_tbls, 0, ...)
-                                              <-- use-after-free
-      state =3D THC_DMA_NONE
-
-Unlike thc_dma_release(), the release_bufs path in thc_dma_allocate()
-calls release_dma_buffers() without holding prd_lock, and
-release_dma_buffers() leaves sgls_nent[i] non-zero while freeing sgls[i]
-and prd_tbls before setting state to THC_DMA_NONE.  Taking prd_lock around
-buffer publication in setup_dma_buffers() and the release_bufs rollback
-would prevent thc_copy_sgls_to_prd() from racing with teardown.
-
-[ ... ]
-
-> @@ -803,11 +884,16 @@ static int thc_swdma_read_start(struct thc_device *=
-dev, void *write_buff,
->  	if (ret)
->  		return ret;
-> =20
-> -	if (thc_wait_for_dma_pause(dev, THC_RXDMA1) || thc_wait_for_dma_pause(d=
-ev, THC_RXDMA2))
-> +	if (thc_wait_for_dma_pause(dev, THC_RXDMA1) ||
-> +	    thc_wait_for_dma_pause(dev, THC_RXDMA2) ||
-> +	    thc_wait_for_dma_pause(dev, THC_SWDMA))
->  		return -EIO;
-
-[ ... ]
-
-> @@ -892,6 +978,8 @@ static int thc_swdma_read_completion(struct thc_devic=
-e *dev)
-> =20
->  	thc_reset_dma_settings(dev);
-> =20
-> +	thc_rebuild_rx_prd(dev);
-> +
->  	dma_set_start_bit(dev, &dev->dma_ctx->dma_config[THC_RXDMA2]);
-
-[Severity: Medium]
-Does thc_swdma_read_completion() zero live RxDMA PRD tables or leave
-THC_RXDMA2 and device interrupts stopped when thc_swdma_read_start()
-fails?
-
-thc_swdma_read_safe() unconditionally jumps to thc_swdma_read_completion()
-on any error from thc_swdma_read_start().  If thc_interrupt_quiesce() or
-thc_wait_for_dma_pause() on THC_RXDMA1/THC_RXDMA2 fails,
-thc_swdma_read_completion() only polls THC_SWDMA (which is idle), clears
-the START bits in thc_reset_dma_settings() without waiting for
-THC_M_PRT_READ_DMA_INT_STS_ACTIVE to clear, and calls
-thc_rebuild_rx_prd(), zeroing coherent PRD tables while RxDMA may still be
-fetching descriptors.
-
-Conversely, if the new thc_wait_for_dma_pause(dev, THC_SWDMA) check times
-out in thc_swdma_read_start(), interrupts are already quiesced and
-THC_RXDMA2 has been paused to THC_DMA_ENABLED.  thc_swdma_read_completion()
-then returns early on the same SWDMA pause timeout before restarting
-THC_RXDMA2 or unquiescing interrupts (and on a transfer timeout before
-restoring rx_max_size_en/rx_int_delay_en), stranding touch input.
+Using READ_ONCE(dma_config->state) or moving the THC_DMA_NONE check under
+prd_lock would avoid the data race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217130443.11-1=
--emfox@debian.org?part=3D1
+-emfox@debian.org?part=3D2

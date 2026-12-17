@@ -1,82 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518783;
-	b=4TLQbs6q6VK9cD/L872QpTbWwLC5XEIj/QDvgJdqARdrJSmLPK/ySVAq+X+FaYuKDnjA
-	 vAJzFTMZXMs5Kxr0fKisgRJeGAdtcFbD1Z48mQNfWhhxXTgnQqZZO1xaVpVmXaOoVtLVY
-	 Sg3tZQ8LeNVmKoh3PplIdybEIXQzDAAPfBBj2eomcJQ0HuD5EDP4ltOqFj7IRXEdeZs8p
-	 ihlflfWGYpwpzbqoO+xZXJj9cM0mhIW8C2h6x58mFhzEiK7Kl1v4MJnTwqKR10S3wQpW4
-	 VBysvQW6mSkiQ4VHwg5OVJjuJTMiEDZ6DSAY0uRy1/kX9I5InUDSNrsEhVoZbS4KJ0g==
+	t=1797518790;
+	b=NhwUeRl7nLkFvuhevfP8z++Ly1FEHhnjiUnKDkZjpw5VZVOOFg3ocdTtM0grqHNY2ort
+	 Ok6WO6oSpdaA7v70lbIoE2ejagZevL1QsmORNG5BJGhofJ3Bdj6oeIJBm+qJiOWRhHQ53
+	 ueWpt/blF03hINMKQgdDvGzmGHaWObPvwtnGb3dSTlsMqS55wwk56jvYI9yZf0zpQjLqh
+	 nJQbF6a3IJlnDjKW6YRRAgQqM7pLfZ5QfEjRCxJLUXQvGQJ0MptHgVuiIu4TpNUHDv1W3
+	 tJmKnjkE/Rg9bmsXRs5mWoRUtVi9Ezwg+FPXJu4UflKkc+REGyR6i2rwuy9UOzxWy4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518783;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
-	b=oC/IB28mSKbmUA7LjTSHEdGYCIaF+BjlIb3A7bLe3GiEop7QtiESsRbrM7qq+6Q+UXAW
-	 eKsKWFXOdmXJF8cWVTIgyGba9Hds1dcH1b7/+pDAtalfwPAD5DMet9lIf75LxV9OlWLJg
-	 WkY57aC3/NC0gqdoMyj4lBhDciqox6uF4/LmnILWnZ+WPYSjAC7W2tm+SnyhKVZKw5ytV
-	 I5TQIdlNoLsaVr51oVFGwabMnUc99xL4G3Jtndkw6SSDrQRMwjGyGshS+mHiJdO1e14iL
-	 VJkWifcQyNyHdIRb1CLIyJrQhI//o7ei9IXztz2MR2PNZ8dF/xq2Sv+jzaiyY+GAv4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518790;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=/P2s7Z6z3MFIAmmRQL/jtIDovAH3waQXgiM/nXqCosI=;
+	b=0qlopTSKbDEFiK8bAflVyOkyICnBGDfP3bfH1fw5QdWLZnpjM3Eq7dBrvBrdUolpUxFc
+	 O/Lzgzffww9bNZ1XTok3sbnX5I2vnj86mSMBLV1m2yW3O2mCA989rPsuWBMy4Vz+x1np8
+	 gjAaWb50XxP5Zlkzg9+D/Ri6KkvQ8HBHm8fcymALVBcfcRx2xgb5dQK/Szeps6+h9JC7e
+	 If9uv0i5/WdwYgJaVruP/3SWCEY0t5VHcb0sLHwXBo4HDX2lVLfAfFE49inzfDlTHEHiE
+	 Yzr0v1LAa0RHgxXzOn0UzRxFYGXXHUAjoKhxKqyBh/6IardUwqFDzALyqCFaWa2Kw5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lTibxVJc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E98606A31D;
-	Thu, 17 Dec 2026 14:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 862E0606A32C;
+	Thu, 17 Dec 2026 14:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49241F00936;
-	Thu, 17 Dec 2026 14:46:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lTibxVJc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849021F00936;
+	Thu, 17 Dec 2026 14:46:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518782;
-	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GbJn4B0oyvmjP42c4u+zT8WSk9l/B4N16Jdn0vU0WUQD/BJ8DdETe/Dd/KV3V0+wu
-	 Are8EPTI4GaOGZRbik2mo+foK/HyziwFmiqLA5lF7k2VN6eqkzrQTzgJC7LpTDs2mb
-	 eM0zZ94Mw/TtU1EO2QZ7EeqL7FU9ruF9oowrIRweIX8dRbPDT3RVGD0fcvtA1HWcrz
-	 sfV491Jv+hTS1XjDCCTWQshKiQhEAFyzGWspTHlhpLwpp0LB5MYeKuXXseo/UaoYxj
-	 bSSzTK2/BM1gkmL8fAOBYI0pl6wpkrZ5/dpJAqofcm2AfZ3pfOqPJRliBeo0Myzaz1
-	 nY6bQBUvcaVzg==
-Date: Thu, 17 Dec 2026 16:46:18 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <20261217144618.GB32164@unreal>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
- <2026121705-math-reptilian-ef20@gregkh>
- <20261217114236.GR32164@unreal>
- <2026121707-cotton-shopping-d28e@gregkh>
+	s=k20260515; t=1797518790;
+	bh=/P2s7Z6z3MFIAmmRQL/jtIDovAH3waQXgiM/nXqCosI=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=lTibxVJcfJR4PTpZ4s2t4YGXHm2E+F14b6EmkZvjB548JwKWSPBZBWL63EHxxZzUu
+	 GTWzH+uaU8Dr7ZJtE+IlQFP94/T3pZukMn8ia/wSgcHkudluDfWUiUee7ms71BLZTz
+	 PDcgTjpA832vGpGwYJ5ODhIzjXJwmucqmWTRgl1tQZvuq/MswrrbIQuija91xO3QsU
+	 xZFKzHi/1fefSsPSQdyZNBvK+b+ogzIiou3OtOgv7uNerfPQeo9u818wB+/FvDPYJc
+	 jWnepxVh9XNrmoREcaT+fOatAQH1anQMPeaybfWTR2PCjaomWgZ3m5UMfhZOpZSUNf
+	 MhjLEMPTG67vQ==
+Date: Thu, 17 Dec 2026 15:46:27 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Even Xu <even.xu@intel.com>
+cc: bentiss@kernel.org, srinivas.pandruvada@linux.intel.com, 
+    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+    Rui Zhang <rui1.zhang@intel.com>
+Subject: Re: [PATCH] HID: Intel-thc-hid: Intel-quicki2c: Fix non-functional
+ touch after S3/S4 resume
+In-Reply-To: <20261217025048.1432963-1-even.xu@intel.com>
+Message-ID: <42pn76r4-q143-6qq4-54o7-p7qn373n8pn2@xreary.bet>
+References: <20261217025048.1432963-1-even.xu@intel.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -86,81 +59,20 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026121707-cotton-shopping-d28e@gregkh>
+Content-Type: text/plain; charset=US-ASCII
 
-On Thu, Dec 17, 2026 at 03:13:24PM +0100, Greg Kroah-Hartman wrote:
-> On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
-> > On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
-> > > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> > > > From: Leon Romanovsky <leonro@nvidia.com>
-> > > > 
-> > > > Manual attachment can race normal probing and removal, releasing another
-> > > > probe's resources. Callers cannot always acquire the device mutex under
-> > > > subsystem locks.
-> > > > 
-> > > > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > > > attachment, removal and deletion. Trylock it to reject competing
-> > > > transactions. Supplier-status reads must avoid sysfs lock inversion and
-> > > > private-state access after registration failure.
-> > > > 
-> > > > This compatibility API must not be used in any new code: it prevents use
-> > > > of the device trust authorization infrastructure. New code must use
-> > > > device_driver_attach().
-> > > 
-> > > I'm loath to add a compat function that will end up being used in
-> > > places, as we will get new users and we should not have multiple ways of
-> > > doing the same thing.  Why not just move all existing users of this to
-> > > device_driver_attach() instead, preventing the need for this at all?
-> > 
-> > I tried that approach, moving to a generic, common interface, in v1, but
-> > the maintainers responsible for the code objected.
-> > 
-> > My proposal to change the input:serio code:
-> > https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
-> > And the response:
-> > https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
-> > 
-> > My proposal to change the PHY code:
-> > https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
-> > And the response:
-> > https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
-> > 
-> > I'm not in a position to overrule their decision, but I'm happy to proceed :).
-> > If you ask me to use a single interface, device_driver_attach(), and
-> > convert them, I will do so. However, I need to know that someone will merge
-> > the changes.
+On Thu, 17 Dec 2026, Even Xu wrote:
+
+> Explicitly call the _RST ACPI method to reset the touch device after
+> S3/S4 resume. This ensures the touch device is properly reinitialized
+> and restores touch functionality.
 > 
-> Ok, the maintainers are right there, those are "tricky" things.
-> 
-> So, for your "compat" api, mark it as such, only export it under a
-> namespace that is horrid (i.e.
-> "DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
-> or something like that, and then I'll be glad to consider it :)
+> Signed-off-by: Even Xu <even.xu@intel.com>
+> Tested-by: Rui Zhang <rui1.zhang@intel.com>
 
-I expect all code to be reviewed and/or written by AI at some point,
-so I added the following lines to the kernel-doc section to flag any new user:
+Applied, thanks.
 
-+ * This compatibility API must not be used in any new code. It prevents
-+ * devices from using the device trust authorization infrastructure.
-+ * New code must use device_driver_attach().
-https://lore.kernel.org/all/20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com/
+-- 
+Jiri Kosina
+SUSE Labs
 
-However, let's be more precise and use
-EXPORT_SYMBOL_NS_GPL() instead of EXPORT_SYMBOL_GPL() limited to three
-users:
-➜  kernel git:(b4/device-trust-core) git grep device_driver_attach_unrestricted
-...
-drivers/input/gameport/gameport.c:      error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
-drivers/input/serio/serio.c:    error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
-drivers/net/phy/phy_device.c:           err = device_driver_attach_unrestricted(drv, d);
-...
-
-Thanks
-
-> 
-> thanks,
-> 
-> greg k-h

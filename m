@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504270;
-	b=ExhVYfX/84SYLxqVvjUD8ZKVMP8jinnJcofJVF3ryGuni4xQDYWyZvCGYUpSWXTTF8dw
-	 Hpji1d2tzfLLa2kzc1DYSO3PSzHpOEE97gGWB2r7wn4vbq/XTvyMOG6Jfv4S7uCUI++BL
-	 i1j/CH9irTl8hW/B2PlLM/1K2962dm+fyVzsKbavfSRBClhJYuAiQGYV8/kwB5KgdN3SD
-	 j6gFei2JiEEn9aM45xAeLjqGontaq25FaWsBK/UOwVIJslypDEH57q1efN8vuXfASQF1g
-	 iIFUp6ws1f1XLZUk6bguTwtCCTof4ShL0SCg3H5YF0+O/THArUTXiIiraF3AHORy1pQ==
+	t=1797504275;
+	b=KzKWFOUarnk9e3ZQjIsJfcbXS/bIE/pnKiMd3mavwvvfd4H9g9FMtxV4LXPoTvgJ5VGj
+	 6D3mLLp2pytP7SLjCOvRghGV/xbedCZrtW4hy7OxuAdW5Jor54p9/VyOrfwnJiLghh9da
+	 orMEA3AyOM9nOxheU8WRRobLC/wjRs/Ak66vhWn1vDes58yWU5IcRBF0LO5fYL28JXoWq
+	 iHFCsXBYCc3AJilv5F3ZhV9W96dEa+ok1c2EN5hn6RK7jSavx2/dmDV1wUWpdlHv9z75G
+	 vlbU6D1CyxzmX8WWytKFddOAZD5V9wCOj/lJ+4GXxtGtclHw/XU+ZlJib8/vtd9soeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z+/SAaLgaOTGkeA+r0Q38Fwhv9RJIGRtvB9GcObEs/M=;
-	b=RauZ4XBVpRXu+DnBnszrqE6oE7pUkq9qfGTzZiHtk73vWiN47jBmnnQtuw2MYlpNuij1
-	 54xgX1luxVIUjgwCyWwwuU2DvyGGFn5WCYAlHtXEjn5r/eDaNrh0U4DA/a1s9nklu7hD7
-	 Nvau0IF++oxPtaXapgIgFWcxUDaqXKzreiFLjYw9+sNJ9dbvExWBU+l6JbG+npTivyEQz
-	 WlpDV8q4zfZCzPlPjS4h7n+Df++2vy6FtjYoKSo/yPTDkL7FYWFZeCVrezXsQ9ly3kgXP
-	 A1jfH7krWn7KcN0cMZ6QwUMHQW822OW10APtlCTnuIABvKyHGz/TheNGeg/WT4KcDyg==
+	bh=G541RvswvF/wHQ7AulMoJi3uTty/67VN27u99M4Pce0=;
+	b=0nmSpOsPODYkNgQJcR9uDb1ecwqRWqlWobl+2Nh4pIBQOqUCYMyge52U+H0ubCJDkMsO
+	 WVUyC2s1j1c6kogAxzRrRAaem4cpv6JAEfHlGWwn7YT1K5hHMX7BsC8jjZ6R85f3JzGkM
+	 xXKtIrvjazpa3YyO5BtMF4c8ubg0i6qz7c05lo7Lt0W1r047qY/XR4Lzvdcoirx5WAmFN
+	 J2ARtn+AHZKKtFrWQ8qgfEhlkE45maUtmdiPs1VqklEML8Cz2eRb53asCYunY8D9dg16u
+	 TtS7IFK+pwgR0111ziATcz/kOpDPKNjuQraF83fP7Z7SqHPaIegc5vza7aITjvt81QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5p9a+ac;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jI7SWSv6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA1C606A333;
-	Thu, 17 Dec 2026 10:44:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7B2606A6BB;
+	Thu, 17 Dec 2026 10:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5p9a+ac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224D91F00936;
-	Thu, 17 Dec 2026 10:44:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jI7SWSv6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC0D91F01803;
+	Thu, 17 Dec 2026 10:44:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797504269;
-	bh=z+/SAaLgaOTGkeA+r0Q38Fwhv9RJIGRtvB9GcObEs/M=;
+	s=korg; t=1797504275;
+	bh=G541RvswvF/wHQ7AulMoJi3uTty/67VN27u99M4Pce0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=p5p9a+acsqt0WaF4pPlCpZjTbbEsylXwF1HZkUidpW+TDcaOmbztZo7b0Mw6mVjKe
-	 J7+ifqQSsVB5ekoKwNxE2vb94nd6Sb4EY9X8re7b/HYBreJ/kV3rWHahraM/Ts4ZTo
-	 IUGEavRYvenEXDhQKMgiNJwgLDq4/wN3HTJq+bxE=
-Date: Thu, 17 Dec 2026 11:36:35 +0100
+	b=jI7SWSv6dtYDOWSuI6/FOl7zSfqKp/6Hai9R1wID5TTd2yMQ7WHkOnZl6Om0OkCI0
+	 zlBYD0Cl6fosqSWmZUHhjm2GpkNfG1tCX0yFhTo+bJt8Nfk8Y4iRO3lf6OkAZmKPOp
+	 qlclGnv+rimXnyp8g88qIG6z4DTZgq5OLSMxIEy0=
+Date: Thu, 17 Dec 2026 11:44:00 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Johan Hovold <johan@kernel.org>
-Cc: Leon Romanovsky <leon@kernel.org>,
-	Johannes Berg <johannes@sipsolutions.net>,
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
 	Bart Van Assche <bvanassche@acm.org>,
@@ -66,13 +65,11 @@ Cc: Leon Romanovsky <leon@kernel.org>,
 	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
 	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 04/19] USB: serial: Register USB drivers with their
- owning module
-Message-ID: <2026121704-handmade-blunderer-96ba@gregkh>
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <2026121705-math-reptilian-ef20@gregkh>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
- <ayOuBBTcI6lHeOFy@hovoldconsulting.com>
- <2026121733-smooth-enclosure-b9cf@gregkh>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,30 +81,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2026121733-smooth-enclosure-b9cf@gregkh>
+In-Reply-To: <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
 
-On Thu, Dec 17, 2026 at 11:33:25AM +0100, Greg Kroah-Hartman wrote:
-> On Thu, Dec 17, 2026 at 10:40:20AM +0100, Johan Hovold wrote:
-> > On Wed, Dec 16, 2026 at 06:55:24PM +0200, Leon Romanovsky wrote:
-> > > From: Leon Romanovsky <leonro@nvidia.com>
-> > > 
-> > > The USB-serial core allocates each USB driver on behalf of its serial
-> > > module, which deregisters and frees it during module exit. Registering
-> > > through usb_register() instead identifies the USB-serial core as its
-> > > owner, so a module reference does not retain the driver's allocation.
-> > > 
-> > > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-> > > Keep the module name separate from the USB driver name so built-in drivers
-> > > also link to the correct module.
-> > 
-> > I'd still prefer a mention somewhere that this is not an issue today as
-> > nothing takes a reference to the usb driver owner currently.
+On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> Yeah, and nothing should as it's kind of pointless here.  Which makes me
-> wonder why it's needed at all?  What did I miss here?
+> Manual attachment can race normal probing and removal, releasing another
+> probe's resources. Callers cannot always acquire the device mutex under
+> subsystem locks.
+> 
+> Add device_driver_attach_unrestricted() with a binding mutex shared by
+> attachment, removal and deletion. Trylock it to reject competing
+> transactions. Supplier-status reads must avoid sysfs lock inversion and
+> private-state access after registration failure.
+> 
+> This compatibility API must not be used in any new code: it prevents use
+> of the device trust authorization infrastructure. New code must use
+> device_driver_attach().
 
-Ok, I see why it's here now, so it makes sense, but anything attempting
-to do module reference counting is going to be crazy, let me look at the
-later patches for that...
+I'm loath to add a compat function that will end up being used in
+places, as we will get new users and we should not have multiple ways of
+doing the same thing.  Why not just move all existing users of this to
+device_driver_attach() instead, preventing the need for this at all?
+
+thanks,
 
 greg k-h

@@ -1,122 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526405;
-	b=ZayjFQV75s7FPJgHsyihGNat6DqOHNW4JVLkaerW/cbCs4Ejgz+3q0wJRynqOMQpKQ9e
-	 1wwPpBL+PsjDjd+dvhkw/23dT4EVaSe8wVOhmLM6vtgBH2H/sWIQTETXtaQwok6ah8EcH
-	 De43hrhyG4/5koZ4IjCDQ+Kn1cHqhBlt6OYf1V6qIDepX6PwYUuQZSXtVECkzHIGBfo5u
-	 Nwn8cJ6wtLrdAa05bDmqFUHuXKb53ByK8SgRIAHIiFLP3wXgS4qaZD4PDTZOglbg/2eob
-	 +xk4+lxohkAt3l+lo7QMjz/0tOBJk4fbxiG4bldZoTteW+rKK4TT/AaZbLdfV7F0Euw==
+	t=1797527264;
+	b=Pzu2cQSfX0iObvt5fayc/ozKYzOjX+KpQHdycnbE4bEs8/qfoEXbBObQFSgubX4euBnK
+	 sHLxrBvqlflJdJ0CprUYD/2sQnFVeQtwBGyNaOr//oxHYYR5Vh+i5lgY+u4Xq8sd4iaNX
+	 RRcQkUB7DDEjTapK6LEdUd8zBOfpPq958Cr+EhF6HW9K80cccqKqrKIIIWYqDhYcrSjaH
+	 fpaQbhyQyOW9zGqeRmgo/OlsCEz9dWPRIck2j+pQtbwJ0a6uwqdtYp6qIESJ3yE00com4
+	 1QxUr/k5ga2lj7zR06G90iTiafEB4rzv3zQqRn+HK0sxkTlXlyGcYAFtrFkGjBusx/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526405;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=ApRO1ggb1FEzPi7yxD6xo9lgKjCNVQW8KSMyS1dOW5M=;
-	b=1BY8pSgxgTaB/J0/9VMFu/T7wtRuD5SZ3/DpIsQyEU5EuS3gbL9FUsCiPTyLCUiAy0Rq
-	 W93mzT5Y9cVkaUjFfx11pIOXtk4fFnFgMvqh5Vao7IbW3aSbWhk1yGAz9zIeI5g0am6Ix
-	 nuZw4XD/EV/OrDPg/Y17GmNbL8Xp2Ah3EGju7c06u9oZNhh9WnaJR56+y4vVaUbfw2Vzu
-	 ZOfsa12VX1HJ5/hFQfb+clX0uxbdiZKE0EXfLa9TVMqq8tJfBxFmsa77HKkfVING9rEPz
-	 Vi20wZ02Y50YGaccPjn5nk4bRHzZUeCK6WzPUQhTjWX6sRo+VN7rlDJC08/Bz9lq6QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527264;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=K36oy7OSyWtOLAeUl8RjbawppcEgM2qfeBgkMoIEsNA=;
+	b=44+aKsHDaAAKG6POZvyqtNkwjZRGK6imSHI/XCq/Vd135i2CD5FJygPWHRDPrqu745+y
+	 FFTWkXku0dlatDMISSIaDS6l3gMNC3FdxwYV+1iKj1C+4zvDDMy/J4bqV/2J6bK8jqbuc
+	 2+DOLRX0tW/PBDDOsXdlV2XulaHHfqa4mbZo1x5pZU9V6V3WSpaOl514UpNM/J83lh+ih
+	 uWu/6vXP5AL101g7VusSgVC0qHRTgB9DIDk/vXTuojjLZwbhw+QNPqzlztA4HOGXBSfwA
+	 Licd9QA66BU4/+f4bKsvfoCvlIRVfTePkUbskOUik0rjxY6ePOK5IuLdRxfg9jd1chA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeweavers.com;
-	spf=pass smtp.mailfrom=codeweavers.com;
-	dkim=pass header.d=codeweavers.com header.i=@codeweavers.com header.a=rsa-sha256 header.s=fm3 header.b=SZaD4g9S;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="zm3AX/eB";
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZWEdTAM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19739606A31D
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 16:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19739606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codeweavers.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeweavers.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EFE606A6AA
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 17:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codeweavers.com header.i=@codeweavers.com header.a=rsa-sha256 header.s=fm3 header.b=SZaD4g9S;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zm3AX/eB
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id 610E0EC0291
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 11:53:24 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 11:53:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=codeweavers.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1797526404; x=
-	1797612804; bh=ApRO1ggb1FEzPi7yxD6xo9lgKjCNVQW8KSMyS1dOW5M=; b=S
-	ZaD4g9SfvxHKMH2Zuhrgq3f0Tz6gu8m5II9ixwB8NOHLdb28Bfr/998SAWCawOMH
-	mSErsWN2Y0Sfd6dPHjdlGnZBb2cCyuLDiA6jKV859+UTcTrbri+BKymasSGWGxaG
-	t+o8vVyEbWncR6czM39MZed6dcpR4k1FeMp4xuI6TfJ04H2tPkoNiuKm082BIDhT
-	FdY5X8mlDSzvoi4nLyCdXMARfS5Lma+PONuBozlG6az2NcTqvkgyYaf65ZnVDKtk
-	aKnjecL85GXZQ50NSUVusbHRHxKoZuz8UCRvosoGoxAuMngBVKueSQEOzQGJna6L
-	WlHiPp4PQyXGgG9frQc+w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797526404; x=1797612804; bh=A
-	pRO1ggb1FEzPi7yxD6xo9lgKjCNVQW8KSMyS1dOW5M=; b=zm3AX/eBK9A3Hcxm7
-	h1HSkoWrOck9JVIcK7QNRrUqckpIz2zT66qg0195us8sO+wHCDA2RKPuWJS0yxAN
-	iyXnXAaJ/uE1m22IhMT5y4/QVYDexPvVOwocD7vgQzUPXtwnfLxfsY8Y0DUu0aq8
-	T+wT8O5rnrMnvCFNDd2Vp0asfh49HLZixElEMKfIXEJkSX9P/MjPYL1pbPl16A6f
-	s3FQF86zpMv4oIAjiCVnL7qg6D/fVVDUi+byoRFYgcIHwk1iv6xXBKqct5YhwYUj
-	RbO/P9V4uMaTNQyXBCSnjHnHKHvrzEhrBeWc2rTl5dFNt9dO7ZotOB/Zig0lMP4c
-	CwOMg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=codeweavers.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797526404; d=codeweavers.com;
-	mf=PG1icnVuaUBjb2Rld2VhdmVycy5jb20+;
-	rt=PGxpbnV4LWlucHV0QHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:fPxjaEUrBdLAWhYeDGdNUKQkzQJRAsVEfGDUFFqV7G71m+C
-	hVvDRyFR8B3PcPlJVD8O0aui3O+QO0GWtpfqCiOXPY3aGWazGslZAyApNjoDMsKy
-	E7sii4U7YUHGR4L+DJeYXRyqtJUxGZzkzeFF4IKWRW9uTHC76kqAotVSKA/ZqBU3
-	X5S/+VVRHM5nPLRvOHC72B7w850sh9lu3OSmXpGA8MfNX/lkQPa194e5baSwJV46
-	A7esbiujHX+cpcFQSj8sjjI4BK1lybEqfnLDLmxDreQIJYnJbTiuZ5u63sbrsfrz
-	ta/oI4jJaHFw7JySolK9zibwW50IGL2t/KYRuUw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:F8mLkcptT9PO6UhVCSugKg9wn0TKn24h8DtDlNoxaVw=:4QDWTBxuxTvcEmEAs7tzEDgsuNipagKpa31uCxDJEjQ=;
-X-ME-Sender: <xms:hBMkaz1wEwBnHJY5LBfTFy1N8Cih-6gdHGtYAp-fzNgJ9tYHbiVDNA>
-    <xme:hBMka5FYiEDaaO9tr93Y39XkBoh0ld-mUm_YisMM6NOoi6OC11LAs1YDu3eo2vhwl
-    i1pK4o5zGsEy0NARfE_n8G34Ywp61dymKKCw49X6HlgIc2f8HLWM6w>
-X-ME-Received: <xmr:hBMka44JNstLFJCerUfmdQcbADyOWjFabjBlljTXB7OX7Efnx1YbRRqkm8Zu2aqqPQ>
-X-ME-Proxy-Cause: dmFkZTEJiUDWPumNkfWj4up1o1NNj0vSp9SrHRfi8hDmIb4UaWL3CLxJSQSrp9vYoaLl7f
-    m0mAQ9BKhVc4urdANsmPxUGeXYxrJfBcUHcQAxhmBqDNOWyvTpinWsp+ZvxzL4jy9c98jC
-    +kyLoo9f8bxpgvXfEeKnEjf/4wphxGWJt4bnpwfbtRAqf7S2w/H6Gji+QpSqnUZzZ/X86f
-    9DBOStIkI4UtgTNkQ0Ytz/+en0rROaqhqGNMSKkp5EZWRCGAMn3yT6cZawyg0WjGi/9aLk
-    ppJw16ezil/dxVrq/6xGUvU/xaahwnjuJd4seEJ7xwbMCtDBjtrvWjr7aOV78Rpd1L51AX
-    RB99NfgT288NuWfN+02RupZUSQhKZL1o9Svrhcgt1f2lEyuPbLD5IX0WGg7sJwhaIE8gCZ
-    C1RlfDgGGiIjZoJrwskFTRyn6109DJdfx1KfPfA3SF5uu4cp4g7ylnORcfFWYh6GxAra1V
-    tundgN8It1PXC/6X2yvPpBsWW7o8j4nKIDBZ1ls4eds5SAxdmwoNazCFoJ+12LfSuIrjP/
-    WhO5U4eLnXbaRuQAi83DUbXSlyuy70XJ+V/rD/g5Gjzv3EQrjMHUNcEdQvncNQ143R+QU5
-    01qf+dGvOls46yfQwrYOdTW9TOC6E1PlTr4v8qqi55Myu7gMCb8A90tqbfgA
-X-ME-Proxy: <xmx:hBMka3uzn975-Wcd56LPcncvjGywtYt2YYTc9tb5HJbSLxZ5itpWqQ>
-    <xmx:hBMkax4j5RHWOGwTaGkaxvcqmkqRwPFfywCes136fNxoBnpjFbO1ag>
-    <xmx:hBMka6U1Wy7r5e095AdZpdRhPNtY-V54h1UsHcvR89V5Iif6-OwzQA>
-    <xmx:hBMka78oD8Fh4G6Kg0YTNlJ4uylMvMoyUKIpNpbriUaPnf6YsS8m3g>
-    <xmx:hBMka7XkFRXVtZpOZT-mFj1nMxlBA2wXdSL3IbV22ASVRaMnksOuupbF>
-Feedback-ID: i09464b71:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 11:53:23 -0500 (EST)
-From: Matteo Bruni <mbruni@codeweavers.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	David Rheinsberg <david@readahead.eu>
-Cc: linux-input@vger.kernel.org
-Subject: [PATCH v2 2/2] samples: uhid: pick a non-zero version
-Date: Thu, 17 Dec 2026 17:53:20 +0100
-Message-ID: <20261217165320.7357-2-mbruni@codeweavers.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZWEdTAM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7688A1F000DB;
+	Thu, 17 Dec 2026 17:07:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797527263;
+	bh=K36oy7OSyWtOLAeUl8RjbawppcEgM2qfeBgkMoIEsNA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MZWEdTAMUOzof0ebsfJ/yGDJGk7n/jecAcOjRnFhHOyGNXxnOV+jLafqlqDUjOE/j
+	 UHCS2yhMztM/SJRpVb0uQPqqau9seQ2fG1yKjNYeeS7VqGGgIlRajn7HZqYLi/+VsE
+	 W184UXoFVnaoA5abbsIJfriFc2MKRqbHZoksiZBpEoOsygqAnNqvJ1d9Rg7k7kJYRo
+	 ikSsG6e8usGN4XlLUcGqTiLqyacTwCmuvInEVXcYnru1pAnS8IHFGdh1HX5SuK+aRd
+	 j7gIq79n3bJa3fL8EEsmI57l1460bsKKcvcddprgtUEO/2wYxOGcPvJc32+/qLsCeL
+	 BQ6Dr/dOxp9AQ==
+Message-ID: <sashiko-outbox-275734@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] HID: core: include product version in the uevent
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Matteo Bruni" <mbruni@codeweavers.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
 In-Reply-To: <20261217165320.7357-1-mbruni@codeweavers.com>
 References: <20261217165320.7357-1-mbruni@codeweavers.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -126,31 +59,115 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 17:07:43 +0000
 
-Just to show that it's correctly reported both by uevent and
-id/version /sys/ pseudofiles.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] HID: hid_uevent() exposes HID spec version as PRODUCT, not
+  device version
+- [Medium] HID: unprefixed PRODUCT uevent in hid_uevent() collides with
+  USB and input
+- [Low] HID: hid_uevent() adds redundant PRODUCT UAPI despite sysfs
+  id/version
+- [Low] HID: hid_uevent() emits unpatched hdev->version in KOBJ_ADD
+  before probe
+- [Low] HID: unmarked read of hdev->version in hid_uevent() races with
+  probe writes
+--
 
-Signed-off-by: Matteo Bruni <mbruni@codeweavers.com>
----
-v2: Added a commit message.
----
- samples/uhid/uhid-example.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 4e996804359b97938a14d60a5ea3f125698a74ce
+Author: Matteo Bruni <mbruni@codeweavers.com>
 
-diff --git a/samples/uhid/uhid-example.c b/samples/uhid/uhid-example.c
-index 015cb06a241e..1aa5667ed52b 100644
---- a/samples/uhid/uhid-example.c
-+++ b/samples/uhid/uhid-example.c
-@@ -185,7 +185,7 @@ static int create(int fd)
- 	ev.u.create.bus = BUS_USB;
- 	ev.u.create.vendor = 0x15d9;
- 	ev.u.create.product = 0x0a37;
--	ev.u.create.version = 0;
-+	ev.u.create.version = 0x100;
- 	ev.u.create.country = 0;
- 
- 	return uhid_write(fd, &ev);
--- 
-2.53.0
+HID: core: include product version in the uevent
 
+This commit adds a PRODUCT uevent variable in hid_uevent() containing the
+bus, vendor, product, and version fields of struct hid_device.
+
+> Currently userspace can't recover the device version for UHID devices
+> via the udev API.
+
+[Severity: Low]
+Can userspace already read hdev->version via the udev API?  Commit
+cdf826a94e0f ("HID: core: Expose id attributes in sysfs") exposes
+id/version on all hid_bus_type devices (including UHID), readable via
+udev_device_get_sysattr_value() or matched with ATTR{id/version}.
+
+If the existing sysfs attribute is insufficient, the commit message should
+explain why before adding a new permanent uevent key.
+
+> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+> index 32b3c11a7ce60..962af1d9a4bc8 100644
+> --- a/drivers/hid/hid-core.c
+> +++ b/drivers/hid/hid-core.c
+> @@ -3003,6 +3003,10 @@ static int hid_uevent(const struct device *dev, st=
+ruct kobj_uevent_env *env)
+>  			return -ENOMEM;
+>  	}
+> =20
+> +	if (add_uevent_var(env, "PRODUCT=3D%x/%x/%x/%x",
+> +			   hdev->bus, hdev->vendor, hdev->product, hdev->version))
+> +		return -ENOMEM;
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Does hdev->version actually hold the hardware product version for USB and
+I2C-HID devices?  Although usbhid_probe() initially stores bcdDevice in
+hid->version, hid_add_device() calls usbhid_parse() before device_add(),
+and usbhid_parse() overwrites it with the HID spec version hdesc->bcdHID.
+
+Similarly, __i2c_hid_core_probe() sets hid->version to the I2C-HID spec
+version ihid->hdesc.bcdVersion (always 0x0100) rather than wVersionID.
+Exporting hdev->version as PRODUCT would lock in a permanent UAPI whose
+fourth field reports a protocol spec version instead of the device version.
+
+[Severity: Medium]
+Will an unprefixed PRODUCT key on SUBSYSTEM=3Dhid collide with parent USB
+and child input uevents?  All existing HID uevent keys use a HID_ prefix,
+and for USB HID devices hidraw_connect() places the hid device directly
+between hidraw and the parent usb_interface.
+
+Userspace walking ancestors from hidraw for USB's 3-field PRODUCT
+(idVendor/idProduct/bcdDevice) will now hit the hid node's 4-field PRODUCT
+first, and udev rules matching 4-field ENV{PRODUCT} without filtering on
+SUBSYSTEM=3D=3D"input" will now also match SUBSYSTEM=3D=3D"hid".
+
+If a uevent key is needed, a HID_-prefixed name such as HID_VERSION would
+avoid colliding with USB and input PRODUCT keys.
+
+[Severity: Low]
+Is hdev->version finalized when hid_uevent() runs for KOBJ_ADD?
+hid_add_device() calls device_add(), which emits KOBJ_ADD before
+bus_probe_device() binds the HID driver.
+
+Drivers such as joycon_probe(), dualsense_create(), dualshock4_create(),
+and sony_probe() patch hdev->version |=3D 0x8000 during probe.  As a result,
+ACTION=3D=3Dadd emits the unpatched version in PRODUCT while ACTION=3D=3Dbi=
+nd and
+subsequent sysfs reads report the patched version.
+
+[Severity: Low]
+Can this unlocked read of hdev->version race with driver probe writes?
+device_add() creates the sysfs uevent attribute before bus_probe_device()
+runs probe, and uevent_show() calls hid_uevent() without holding
+device_lock():
+
+CPU0                              CPU1
+device_add()
+  device_create_file(..., uevent)
+  kobject_uevent(..., KOBJ_ADD)
+                                  uevent_show()
+  bus_probe_device()                dev_uevent()
+    joycon_probe()                    hid_uevent()
+      hdev->version |=3D 0x8000;          add_uevent_var(..., hdev->version)
+                                          <-- data race
+
+This triggers a KCSAN data-race report with probe-time hdev->version
+updates in hid-nintendo, hid-playstation, and hid-sony.  Annotating the
+read with READ_ONCE() and the probe-time writes with WRITE_ONCE() avoids
+the data race without taking device_lock() inside hid_uevent().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217165320.7357=
+-1-mbruni@codeweavers.com?part=3D1

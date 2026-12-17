@@ -1,56 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490500;
-	b=hBxOL/oPtPpjMuUtER9VMnQZmX1s2ivCAqhfxd0Y8BFK7f9Wg+Xuw6Lk56qhPojqP6N6
-	 9kMTJJHG5xJI8ZRAPaRj6kPQA39r34YCFrwRd3yFJ4KgT9TghhzEEQ2GBZaqtcJTVEigT
-	 L+p6CECyEAbsmbo14l8JpwMIMVLRMtRjUD/bRqsBaoOQG/yV1qbyrmA1JSfbi6ydFqn0m
-	 1/Y7wUJLVQC15u36YdnHdY6TaPzXy545vewU4iSGSFhTBCTXG1Xdb/dBGxIkMMX5icxsS
-	 4+/E1za+1J8PMoZDgwkMt7/5RJTogcb8sFi4uDZcAWhK4ICK09gD8gi/Dv4/dAVvqFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490500;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ctIMbyWpcD7/ioQfj+ywXsSlmcQ20OPvvbvovUjU/kE=;
-	b=aN39R4Nb2LZi2LkXUapBATlHI04WfwRv2/Jb7pKZj0dO5vZ+78rDXSHQUMMIjqi7DOX/
-	 sy2GN9abmeDUVzWoXmgT8/IVvVArBeuGQilf9gAuSCk0OkhvHLexYDpldEdBjYx/5pwdk
-	 WGyjKWlgRggPV3StoxZQC3fY9GCluzNQftVzmRsWaIatyQtjOV3qHT81pZX5XU2rhkjwD
-	 efC7Tundg1WB3ulCmhxDJAfKD4meiZWNA2QNeag7mbTCoPJwLoP8Zibw22FMDdF4uLdex
-	 zwYEFlGiaKyXVJC36dXZ9I57cTKgbCkhWKThmo6RC5F9o8FEuJLH9FMKXelwFXZKfKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+rnBGqe;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797493511;
+	b=OX3463aDQFthh2Jnp9pdf7XBYpam9Wat+iHk54DP4AChwbXNuzgLXskGptOwRCzAWc0j
+	 d6Wb0cDUR9dAj5z6P8sPnTJdXCIsr2+CSgtSB+ufwIPKukfMlP3JZmECCIvaZmdtXLBXI
+	 GprYwpogPj4j2VooNYROLI4X6J0L2o29oTa+G3uvVB7vB4Xr/4LlC4OoPozOqwMVko93f
+	 eZMJV0ealtvtFHFFKd9Ir2akQcg2Lr3bm5/nvrOIE0uK0GPMvXduoKvAKZZV4IduHsS4A
+	 JKgIv9NJMk+D6RDpQ59I0iObUA68RCZ1Gqz9yh0SS1LJdXr2xo0G1Jr5GmmT4ri73eA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493511;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=dUbqUPjP5mK9sbe4UVfXgKrSFbJ2M5/+5u9Ftx5RL8s=;
+	b=f1W1S0r/Co8KXJ3QhErLE8OQ3t4okURvIsb7hKJ9/AD9BTG1osealTQgYFP1ddwwcSht
+	 ZWd3ms5pHVYRS7zBaaVrb3M5c1cNr5eKVmP1hbnq9nx3ECoKehCgkkL6x477XT0kwRsrS
+	 eQ0F9pR7MMaWG2c+aq4eGVyT4PCITAUI/IUyh8pgOJncvfOVdYCzWGFbX76W3I3SsYHVn
+	 XO/P18OrdMiKsKMMJwH+IxR9DhseukdSei7NsrYElNTy+fmqV37R6XSTwZA2R+xzqizRr
+	 5omx+iOxf+s0VZpl8sJR8+Rs9BvUdiba0REr3EgISvEDVhPaFFEuY80GhxscNICIOSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJWLemvT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96485606A327
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 06:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EB7606A32D
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 07:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+rnBGqe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9CB1F00936;
-	Thu, 17 Dec 2026 06:54:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJWLemvT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797493511;
+	b=18Fyv6o7IqpOnkRVj6Q/DyiwPQNrF8nZkPfpau6Mp/dBdeU9sI2Ld3i/pijCuSpwWI93
+	 6SOqKIsemLNF0EakSbvo+928zeKQWbDycL0kyY7BhS1W2KzTLVr5rHw85kVxfLpLgmCAR
+	 UcgP4Pj3hFfMQE0jDT1Dtfgswcg3xpMdGwEX2rXqEz6fpF1+0RR6AG0pVgE1Pq0e7Bs/J
+	 eiq1pvCSJ2yzR4YZKY3BRL/FA0wj3pFoYQJK0Z7Db+sA/rbP8s34f3+oagcw0WWgJs5ry
+	 FbuM5bWBsllisxaFKxISK0N3GAhh+1ofARMQ1ArZxbrWOM6Gn2YzTdFASXNB4u5BefA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797493511;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=dUbqUPjP5mK9sbe4UVfXgKrSFbJ2M5/+5u9Ftx5RL8s=;
+	b=IScJpESAQ1vhk3E5+ygWoSM9WiiPKqKQJxVffeQbnzQzRN7tNtsW81TPWJwcbkClqr7k
+	 2if9VK/O+jsoLWr4ig21ZeWoiRkgiwaNnrXnbZ26JyhjlCXD5iA/hT8UXwsO1eHx2uFL1
+	 MAvQ7uCqzeEqEZYL9hp+bHTf8O6NAMHdBxto52yAtIg9K5nx0NyQZsRWRPmwjYKlD6FO0
+	 UadJdtP4x+SZRzsyxFSTAXwbGK6khqA0eiyymDdKDCMQRkicmRq+J0CuikNn5e5lOx16h
+	 Fhi7xYYl5/Wu2fygQfWyDw2p2++1UgMiF5vCTPOgUXxK7u2yeWLLaNp62ixd54ik31w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BAB541F01564;
+	Thu, 17 Dec 2026 07:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797490500;
-	bh=ctIMbyWpcD7/ioQfj+ywXsSlmcQ20OPvvbvovUjU/kE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C+rnBGqesMLK0pK/v9qVQS1dqH1wVFeN+PzwxWqeru2IDJsdkkwddAdlYKLLY3KU9
-	 sJZoIP0qC5Mf2nfG0sAWKwSN9x1UWmyP5wnqUmpK/8RJPoK5zUW0n05vWMHcuR0xw6
-	 O94mNJ7RgOnOsHGz2KwpZ5UaXolSSuM7VXUPWJKulBbghObfK0p+o4FIs/TzHoxyfi
-	 Wm3H7lQptGnRuWR+Hx6kf7j7OHHt5ZVNoUzdtLvprRNDiB9wYjibsZT7u2pzIhB02D
-	 M9LJf5gkN9l7H1cKJs9iagfQqc1joNDbj3oOhzJKejdX7mNFHgZPrjsGIM3B2U9tGA
-	 8eOUrxYd3NdBQ==
-Message-ID: <sashiko-outbox-274635@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: logitech-dj: Always re-enable notifications when
- retrying the query
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hamza Ali" <git@hamza.sh>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261217064058.718508-1-git@hamza.sh>
-References: <20261217064058.718508-1-git@hamza.sh>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797493511;
+	bh=dUbqUPjP5mK9sbe4UVfXgKrSFbJ2M5/+5u9Ftx5RL8s=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=ZJWLemvT6dj8PbmmkQfKwdAO8/52DMxjMOf50tN2E3B/HG0xnY6tndgaqTedIbfMx
+	 CZE5wRavlVV+rN0W4BlChkkyvgVqqtthMCatz10lyqZyyVGduZKnjJI8WmxXHir8B6
+	 7CJP8jQxvXgbbuKLNr4CSEwOEdM0BbOb+yi1BhwmwWdVh7wSgaoLOEEzcHgMx58FWx
+	 zqYu5lhRjzRKXVz4EoLaX3voXYDAa9INQrm1MIFbhDCj/JGLAcauUNQwyizuCLaqt4
+	 QKb62Z6hAG1ZhsgElArj7/hHK4dUBELfW6QTZNj4zT/pDTSQcygRGisXfFCagKLmdW
+	 GbOjKJ8NZ71gw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4B03754ADE;
+	Thu, 17 Dec 2026 07:45:10 +0000 (UTC)
+From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
+To: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org, Qianyou Wu <qianywu@gmail.com>
+Subject: [PATCH RESEND] HID: intel-thc-hid: Fix runtime PM usage count
+ underflow
+Date: Thu, 17 Dec 2026 15:45:00 +0800
+Message-Id: <20261217-hid-intel-thc-pm-resend-1-1797493497@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,86 +88,85 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:54:59 +0000
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493510; l=3077;
+ i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
+ bh=oqdFtNGFk8DYsS/NAcwtglpe9YkaJ4RR3khm4ZWJJwk=;
+ b=Lfz5bpnZf4i834mJIPdqgHxtKD55bs3pefKoSlzuL5k1JEpjwm5jSxQXGGL2lx54fTwe7M5iu
+ TXcHwtWzfiWDgqXc770E+I4pp3COpMghoW3ElxsQ5WosFpo8he7NAdG
+X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
+ pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
+X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
+ auth_id=1905
+X-Original-From: Qianyou Wu <qianywu@gmail.com>
+Reply-To: qianywu@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] HID: logitech-dj: delayedwork_callback() widens rate-limit
-  bypass window
---
+From: Qianyou Wu <qianywu@gmail.com>
 
-commit a6a528328efbf05cb53834bbbbdcbd6a2e198e1d
-Author: Hamza Ali <git@hamza.sh>
+During PCI initialization, pci_pm_init() calls pm_runtime_forbid(),
+which sets runtime_auto = false and increments power.usage_count to 1.
+local_pci_probe() then calls pm_runtime_get_sync(), bringing usage_count
+to 2 before invoking the driver probe routine.
 
-HID: logitech-dj: Always re-enable notifications when retrying the query
+Both quicki2c_probe() and quickspi_probe() currently call both
+pm_runtime_put_noidle() and pm_runtime_put_autosuspend() at the end of
+probe, decrementing usage_count twice (2 -> 1 -> 0) while runtime_auto
+is still false. When userspace later enables runtime PM by writing
+"auto" to power/control, pm_runtime_allow() decrements usage_count
+again (0 -> -1), triggering:
 
-This commit unconditionally calls logi_dj_recv_switch_to_dj_mode() before
-logi_dj_recv_query_paired_devices() when handling WORKITEM_TYPE_UNKNOWN in
-delayedwork_callback(), so receiver notifications are re-enabled even when
-djrcv_dev->dj_mode is already set.
+  intel_quicki2c 0000:00:10.0: Runtime PM usage count underflow!
 
-> diff --git a/drivers/hid/hid-logitech-dj.c b/drivers/hid/hid-logitech-dj.c
-> index bfba7e9b7ec9e..f7201ca795692 100644
-> --- a/drivers/hid/hid-logitech-dj.c
-> +++ b/drivers/hid/hid-logitech-dj.c
-> @@ -931,9 +931,13 @@ static void delayedwork_callback(struct work_struct =
-*work)
->  		logi_dj_recv_destroy_djhid_device(djrcv_dev, &workitem);
->  		break;
->  	case WORKITEM_TYPE_UNKNOWN:
-> -		if (!djrcv_dev->dj_mode)
-> -			logi_dj_recv_switch_to_dj_mode(djrcv_dev, 0);
-> -
-> +		/*
-> +		 * dj_mode only means the write was sent without error.
-> +		 * Behind a KVM the receiver's notification flags were found
-> +		 * cleared anyway, so the query below produced no
-> +		 * device-connected reports.
-> +		 */
-> +		logi_dj_recv_switch_to_dj_mode(djrcv_dev, 0);
->  		logi_dj_recv_query_paired_devices(djrcv_dev);
->  		break;
+This also leaves usage_count unbalanced against quicki2c_remove() and
+quickspi_remove(), which only call pm_runtime_get_noresume() once.
 
-[Severity: Medium]
-Can calling logi_dj_recv_switch_to_dj_mode() unconditionally here widen the
-window for incoming reports to saturate djrcv_dev->notif_fifo and bypass
-the 2/sec query rate limit?
+Remove the redundant pm_runtime_put_noidle() calls in quicki2c_probe()
+and quickspi_probe(), leaving pm_runtime_put_autosuspend() (which
+already calls pm_runtime_mark_last_busy() and drops the single probe
+reference).
 
-Previously, when djrcv_dev->dj_mode was already set, delayedwork_callback()
-entered logi_dj_recv_query_paired_devices() directly and updated
-djrcv_dev->last_query =3D jiffies before issuing USB traffic.  Now
-logi_dj_recv_switch_to_dj_mode() runs first, blocking in
-hid_hw_raw_request() (and msleep(50) on recvr_type_dj) while last_query
-remains stale.
+Fixes: 5f420e8215c6 ("HID: intel-thc-hid: intel-quicki2c: Add PM implementation")
+Fixes: 6912aaf3fd24 ("HID: intel-thc-hid: intel-quickspi: Add PM implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Qianyou Wu <qianywu@gmail.com>
+Reviewed-by: Even Xu <even.xu@intel.com>
+---
 
-Because logi_dj_recv_queue_unknown_work() only checks last_query without
-updating it, unhandled reports from moving a paired mouse repeatedly pass
-the rate limit and fill all 8 slots of notif_fifo:
+Resending cleanly via b4 web submission (the previous copy sent via Gmail API
+hard-wrapped long diff header lines, breaking git am), carrying over Even Xu's
+Reviewed-by tag. No code changes.
 
-kworker                             <softirq>
-delayedwork_callback()
-  logi_dj_recv_switch_to_dj_mode()
-    msleep(50) / hid_hw_raw_request()
-                                    logi_dj_recv_queue_unknown_work()
-                                      time_before(..., last_query + HZ/2)
-                                      kfifo_in(notif_fifo, ...)  (x8)
-                                    logi_hidpp_recv_queue_notif()
-                                      kfifo_in(notif_fifo, ...) <-- dropped
-  logi_dj_recv_query_paired_devices()
-    last_query =3D jiffies
+ drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c | 1 -
+ drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c | 1 -
+ 2 files changed, 2 deletions(-)
 
-Once notif_fifo is full, kfifo_in() silently drops genuine device-paired
-and device-connected notifications because its callers ignore the return
-value, breaking enumeration in the KVM recovery path.  In addition,
-delayedwork_callback() re-schedules itself for every queued duplicate
-without re-checking last_query, running up to 8 back-to-back blocking
-switch-and-query cycles on system_wq.
+diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+index 29319b6..2f57214 100644
+--- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
++++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+@@ -756,7 +756,6 @@ static int quicki2c_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	/* Enable runtime power management */
+ 	pm_runtime_use_autosuspend(qcdev->dev);
+ 	pm_runtime_set_autosuspend_delay(qcdev->dev, DEFAULT_AUTO_SUSPEND_DELAY_MS);
+-	pm_runtime_put_noidle(qcdev->dev);
+ 	pm_runtime_put_autosuspend(qcdev->dev);
+ 
+ 	dev_dbg(&pdev->dev, "QuickI2C probe success\n");
+diff --git a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+index ec974d5..52398a9 100644
+--- a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
++++ b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+@@ -688,7 +688,6 @@ static int quickspi_probe(struct pci_dev *pdev,
+ 	/* Enable runtime power management */
+ 	pm_runtime_use_autosuspend(qsdev->dev);
+ 	pm_runtime_set_autosuspend_delay(qsdev->dev, DEFAULT_AUTO_SUSPEND_DELAY_MS);
+-	pm_runtime_put_noidle(qsdev->dev);
+ 	pm_runtime_put_autosuspend(qsdev->dev);
+ 
+ 	dev_dbg(&pdev->dev, "QuickSPI probe success\n");
+-- 
+2.56.1
 
-Updating djrcv_dev->last_query =3D jiffies inside
-logi_dj_recv_queue_unknown_work() under djrcv_dev->lock (and synchronizing
-the write in logi_dj_recv_query_paired_devices() with djrcv_dev->lock)
-would close this window and avoid the unsynchronized access to last_query.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217064058.7185=
-08-1-git@hamza.sh?part=3D1
+

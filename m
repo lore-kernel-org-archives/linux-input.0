@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519044;
-	b=T2RPEgIONIJ5ou0NocVrKwiG1DyVbM4yQ+i6VRxo6Ny8ZKPp7m09MlBrFSs3SBHpEE1o
-	 GMD4vxOmI6lwa8fSohOaBetWfDeMrGnCaAgZGfa/qeSeTaXx0MIkYXA17plWO9xSMJglk
-	 Xq1u9IeVg8tLE50+c+Wh2eGGpsxAQJOpZwK9HUUM40crKScXPlUq1LHz9gsdi0WZqDCOy
-	 TfGfNkO0Kk4kxkw9weHSGZt+2tH5ol/JreuluLR6+7e77MDW+PaSkZmLqJm+FG3IcjpZ5
-	 yDf/xOL/RcP6XuoJFOVVYaiAIlhC26jHALXF57/SJhGhlAsqkGMOXt6UFLmAuZjkvFQ==
+	t=1797519108;
+	b=4dnF5cVietiaJwPwS35FTxV2PWpu19I+SZVaF6159f8tFKTO0KpLj+4PFfHliKcL8PYm
+	 TVYfd9dff2bqMtFtQXBlJn5xGiILE4oKMOe0oL7/MZHi26v8VGBYrtVK8Ue4q4StzQ59h
+	 NwHuHbacK7JdzIz3iJAc2PNjcv1K78US8mtZ6lKPu7hLfbffI9zHjtGFm7MxSzUaGXN8U
+	 ElgjUHr2fRMEqhxxj7xMsPrV9r6gmXKsqSOi0dyVNA92rcC0ANkO9OI4eDAz2DI+YGha8
+	 cAV9MRRmppTL3pWBCCrkihdpoFnB1P8Oz74pJHc460tzjxEu5nlT0i4wSPGJrjY1oxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519108;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=sn68WLha9MoNouPktbRBfjRReVihbD5wb5vLjXWmDVs=;
-	b=dN7bJ+u/bAdnorDp5WtWFtJ2NDF6vZZqCHSlA4y6i9cBIhstvROFwNciZGVIu/mRimrW
-	 cxBsg3DwBvE79O8UfxQgn57Z6yNLj+9jbSPCgokXbzQG5/6kTeMDhEOVRtXJEJr82QI+N
-	 fUKJJW9rJJwRdYc/TQ+5fdqHS9qY4SHyTv3ztO6UurNkL4Yoi6hPst7XjXFZzLGuw+uOa
-	 43nyC4xN17/2XmPWnT+Q8+Jvk5eI+pyO8eRHcDmwxT0clpdOp9b9lyLr1rmvHAiWLilST
-	 vqG7d5DZFS+9GLHXXd9IYaaKeEfI0OzRdFViRbMCIM/vK2HwV1WLoJ5DJo3/tzXa2hg==
+	bh=/YQKDmvoG6CZGnrypKLyl7G27u+OhikRYp/KNG70u/4=;
+	b=ls4nEgyq1VlEagvyu8IiQl5IEmGo/j4qlShS6/2bEZ5auAvASkxWs5NZjdfWTg/Q+Azs
+	 WNBjGWGmq+gC0VX3vEH7OZf4lssf6BEoumuC0L6hL+G7Qi483cZOXBt6DqbpgYMUEPNLa
+	 6h+cSeByNKgIqeYwVcR0EW2gGzBxzl/hrUC2r825g2QZxu1A6nZw35+w5D/h56gYE0jPP
+	 7QUVpGmC1t+lCIwdI+MDDZKAdQMZ339/XRLfRRPcZUV3OnO1QTJCRUTNKiQ+wCMAV4nHj
+	 58JujlySVWtyd4poHszgffwTnMHzmByM+FF8Y9QedinJGF21m07CTl0rTj1gXrwptAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKv7h7XA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chJVERMY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3EF606A31D
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 14:50:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2E0606A31D
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 14:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKv7h7XA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0DC01F00936;
-	Thu, 17 Dec 2026 14:50:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chJVERMY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4333B1F00936;
+	Thu, 17 Dec 2026 14:51:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797519044;
-	bh=sn68WLha9MoNouPktbRBfjRReVihbD5wb5vLjXWmDVs=;
+	s=k20260515; t=1797519107;
+	bh=/YQKDmvoG6CZGnrypKLyl7G27u+OhikRYp/KNG70u/4=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=aKv7h7XAvhntVnIViiDP+520HgiRZj/HJASsHzrStkDgY/9RAfyLJKX2dnhQsCLZS
-	 iP+L5mO0y1kEz8z9EoBWza8GfBT2ZWtKqOgZ+mwkHnWJxOdIl2bs2oW1ukLmkxwtlH
-	 uFTTBpMimnD/4UJ9L0czfudKIMDGlb+KKng25IVurpReU7JGlsdZMUMnxAth2GNZ85
-	 /p1iDmSS5OF3XZP4669nX7dXBAlqZH2+FbpbkL61WPy80huk2kHw/y2+nRftocv64y
-	 3D7++WpM94j6ut8Ec7xPCDu53fobi+F7jHJYIkg9NpU/JBjNsg4/LOm1D7AgC5/XIE
-	 VeqwW3jwXZ/PA==
-Date: Thu, 17 Dec 2026 15:50:41 +0100 (CET)
+	b=chJVERMYp0HkxzorK+go1liRVTk6LxMLTVndi8AdkGN+8T5keNwqhIs4MSM66uTal
+	 FdbWjMya2puNQoPHaQC/NY7L9WjUP9UyplvQsoiXNo+O1pGMaE7TdLKc+5ZY3crok6
+	 YQasDHC2Z5RVSA+rnVhYt+9CQJBk9qWksFrz1ejM8PtNSdmaOm1pKIBzxZZHE0/m+G
+	 VVrDrIo0gSo2asgUMwpS1p3Y0vUxZCegozPZSiz1nInqoBQ/RofdZHxL/pFHhrhm0I
+	 X+zzi6Fzkix6cq0t+trluQfzZduJeXRFvi4AXKhSmUJdYEEYzjKfxXhzNYeo5ac/wi
+	 xeX2yoR4rzWkg==
+Date: Thu, 17 Dec 2026 15:51:45 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Hamza Ali <git@hamza.sh>
-cc: bentiss@kernel.org, hansg@kernel.org, lains@riseup.net, 
-    linux-input@vger.kernel.org
-Subject: Re: [PATCH] HID: logitech-dj: Always re-enable notifications when
- retrying the query
-In-Reply-To: <20261217064058.718508-1-git@hamza.sh>
-Message-ID: <044nq9r8-1o1p-55rs-700q-o64o44s0q7r7@xreary.bet>
-References: <20261217064058.718508-1-git@hamza.sh>
+To: Qianyou Wu <qianywu@gmail.com>
+cc: Even Xu <even.xu@intel.com>, Xinpeng Sun <xinpeng.sun@intel.com>, 
+    Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org
+Subject: Re: [PATCH RESEND] HID: intel-thc-hid: Fix runtime PM usage count
+ underflow
+In-Reply-To: <20261217-hid-intel-thc-pm-resend-1-1797493497@gmail.com>
+Message-ID: <54qs8471-3573-r142-2n2p-861n046q8qq5@xreary.bet>
+References: <20261217-hid-intel-thc-pm-resend-1-1797493497@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,21 +60,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Thu, 17 Dec 2026, Hamza Ali wrote:
+On Thu, 17 Dec 2026, Qianyou Wu via B4 Relay wrote:
 
-> dj_mode only means the request to enable notifications did not fail, not
-> that the receiver acted on it. Behind a KVM the receiver can accept it
-> and still keep its notification flags cleared. The query done by the
-> unknown report retry then gets no "device connected" answer and the
-> paired mouse is never announced.
+> From: Qianyou Wu <qianywu@gmail.com>
 > 
-> Always enable the notifications again before querying.
+> During PCI initialization, pci_pm_init() calls pm_runtime_forbid(),
+> which sets runtime_auto = false and increments power.usage_count to 1.
+> local_pci_probe() then calls pm_runtime_get_sync(), bringing usage_count
+> to 2 before invoking the driver probe routine.
 > 
-> On a Lightspeed receiver (046d:c539) in that state, HID++ register 0x00
-> read 00 00 00 while register 0x02 reported one connected device, and
-> writing 00 09 00 to register 0x00 made it announce the mouse right away.
+> Both quicki2c_probe() and quickspi_probe() currently call both
+> pm_runtime_put_noidle() and pm_runtime_put_autosuspend() at the end of
+> probe, decrementing usage_count twice (2 -> 1 -> 0) while runtime_auto
+> is still false. When userspace later enables runtime PM by writing
+> "auto" to power/control, pm_runtime_allow() decrements usage_count
+> again (0 -> -1), triggering:
 > 
-> Signed-off-by: Hamza Ali <git@hamza.sh>
+>   intel_quicki2c 0000:00:10.0: Runtime PM usage count underflow!
+> 
+> This also leaves usage_count unbalanced against quicki2c_remove() and
+> quickspi_remove(), which only call pm_runtime_get_noresume() once.
+> 
+> Remove the redundant pm_runtime_put_noidle() calls in quicki2c_probe()
+> and quickspi_probe(), leaving pm_runtime_put_autosuspend() (which
+> already calls pm_runtime_mark_last_busy() and drops the single probe
+> reference).
+> 
+> Fixes: 5f420e8215c6 ("HID: intel-thc-hid: intel-quicki2c: Add PM implementation")
+> Fixes: 6912aaf3fd24 ("HID: intel-thc-hid: intel-quickspi: Add PM implementation")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Qianyou Wu <qianywu@gmail.com>
+> Reviewed-by: Even Xu <even.xu@intel.com>
 
 Applied, thanks.
 

@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518790;
-	b=NhwUeRl7nLkFvuhevfP8z++Ly1FEHhnjiUnKDkZjpw5VZVOOFg3ocdTtM0grqHNY2ort
-	 Ok6WO6oSpdaA7v70lbIoE2ejagZevL1QsmORNG5BJGhofJ3Bdj6oeIJBm+qJiOWRhHQ53
-	 ueWpt/blF03hINMKQgdDvGzmGHaWObPvwtnGb3dSTlsMqS55wwk56jvYI9yZf0zpQjLqh
-	 nJQbF6a3IJlnDjKW6YRRAgQqM7pLfZ5QfEjRCxJLUXQvGQJ0MptHgVuiIu4TpNUHDv1W3
-	 tJmKnjkE/Rg9bmsXRs5mWoRUtVi9Ezwg+FPXJu4UflKkc+REGyR6i2rwuy9UOzxWy4Q==
+	t=1797519044;
+	b=T2RPEgIONIJ5ou0NocVrKwiG1DyVbM4yQ+i6VRxo6Ny8ZKPp7m09MlBrFSs3SBHpEE1o
+	 GMD4vxOmI6lwa8fSohOaBetWfDeMrGnCaAgZGfa/qeSeTaXx0MIkYXA17plWO9xSMJglk
+	 Xq1u9IeVg8tLE50+c+Wh2eGGpsxAQJOpZwK9HUUM40crKScXPlUq1LHz9gsdi0WZqDCOy
+	 TfGfNkO0Kk4kxkw9weHSGZt+2tH5ol/JreuluLR6+7e77MDW+PaSkZmLqJm+FG3IcjpZ5
+	 yDf/xOL/RcP6XuoJFOVVYaiAIlhC26jHALXF57/SJhGhlAsqkGMOXt6UFLmAuZjkvFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519044;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=/P2s7Z6z3MFIAmmRQL/jtIDovAH3waQXgiM/nXqCosI=;
-	b=0qlopTSKbDEFiK8bAflVyOkyICnBGDfP3bfH1fw5QdWLZnpjM3Eq7dBrvBrdUolpUxFc
-	 O/Lzgzffww9bNZ1XTok3sbnX5I2vnj86mSMBLV1m2yW3O2mCA989rPsuWBMy4Vz+x1np8
-	 gjAaWb50XxP5Zlkzg9+D/Ri6KkvQ8HBHm8fcymALVBcfcRx2xgb5dQK/Szeps6+h9JC7e
-	 If9uv0i5/WdwYgJaVruP/3SWCEY0t5VHcb0sLHwXBo4HDX2lVLfAfFE49inzfDlTHEHiE
-	 Yzr0v1LAa0RHgxXzOn0UzRxFYGXXHUAjoKhxKqyBh/6IardUwqFDzALyqCFaWa2Kw5g==
+	bh=sn68WLha9MoNouPktbRBfjRReVihbD5wb5vLjXWmDVs=;
+	b=dN7bJ+u/bAdnorDp5WtWFtJ2NDF6vZZqCHSlA4y6i9cBIhstvROFwNciZGVIu/mRimrW
+	 cxBsg3DwBvE79O8UfxQgn57Z6yNLj+9jbSPCgokXbzQG5/6kTeMDhEOVRtXJEJr82QI+N
+	 fUKJJW9rJJwRdYc/TQ+5fdqHS9qY4SHyTv3ztO6UurNkL4Yoi6hPst7XjXFZzLGuw+uOa
+	 43nyC4xN17/2XmPWnT+Q8+Jvk5eI+pyO8eRHcDmwxT0clpdOp9b9lyLr1rmvHAiWLilST
+	 vqG7d5DZFS+9GLHXXd9IYaaKeEfI0OzRdFViRbMCIM/vK2HwV1WLoJ5DJo3/tzXa2hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lTibxVJc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKv7h7XA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 862E0606A32C;
-	Thu, 17 Dec 2026 14:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3EF606A31D
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 14:50:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lTibxVJc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 849021F00936;
-	Thu, 17 Dec 2026 14:46:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKv7h7XA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0DC01F00936;
+	Thu, 17 Dec 2026 14:50:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518790;
-	bh=/P2s7Z6z3MFIAmmRQL/jtIDovAH3waQXgiM/nXqCosI=;
+	s=k20260515; t=1797519044;
+	bh=sn68WLha9MoNouPktbRBfjRReVihbD5wb5vLjXWmDVs=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=lTibxVJcfJR4PTpZ4s2t4YGXHm2E+F14b6EmkZvjB548JwKWSPBZBWL63EHxxZzUu
-	 GTWzH+uaU8Dr7ZJtE+IlQFP94/T3pZukMn8ia/wSgcHkudluDfWUiUee7ms71BLZTz
-	 PDcgTjpA832vGpGwYJ5ODhIzjXJwmucqmWTRgl1tQZvuq/MswrrbIQuija91xO3QsU
-	 xZFKzHi/1fefSsPSQdyZNBvK+b+ogzIiou3OtOgv7uNerfPQeo9u818wB+/FvDPYJc
-	 jWnepxVh9XNrmoREcaT+fOatAQH1anQMPeaybfWTR2PCjaomWgZ3m5UMfhZOpZSUNf
-	 MhjLEMPTG67vQ==
-Date: Thu, 17 Dec 2026 15:46:27 +0100 (CET)
+	b=aKv7h7XAvhntVnIViiDP+520HgiRZj/HJASsHzrStkDgY/9RAfyLJKX2dnhQsCLZS
+	 iP+L5mO0y1kEz8z9EoBWza8GfBT2ZWtKqOgZ+mwkHnWJxOdIl2bs2oW1ukLmkxwtlH
+	 uFTTBpMimnD/4UJ9L0czfudKIMDGlb+KKng25IVurpReU7JGlsdZMUMnxAth2GNZ85
+	 /p1iDmSS5OF3XZP4669nX7dXBAlqZH2+FbpbkL61WPy80huk2kHw/y2+nRftocv64y
+	 3D7++WpM94j6ut8Ec7xPCDu53fobi+F7jHJYIkg9NpU/JBjNsg4/LOm1D7AgC5/XIE
+	 VeqwW3jwXZ/PA==
+Date: Thu, 17 Dec 2026 15:50:41 +0100 (CET)
 From: Jiri Kosina <jikos@kernel.org>
-To: Even Xu <even.xu@intel.com>
-cc: bentiss@kernel.org, srinivas.pandruvada@linux.intel.com, 
-    linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    Rui Zhang <rui1.zhang@intel.com>
-Subject: Re: [PATCH] HID: Intel-thc-hid: Intel-quicki2c: Fix non-functional
- touch after S3/S4 resume
-In-Reply-To: <20261217025048.1432963-1-even.xu@intel.com>
-Message-ID: <42pn76r4-q143-6qq4-54o7-p7qn373n8pn2@xreary.bet>
-References: <20261217025048.1432963-1-even.xu@intel.com>
+To: Hamza Ali <git@hamza.sh>
+cc: bentiss@kernel.org, hansg@kernel.org, lains@riseup.net, 
+    linux-input@vger.kernel.org
+Subject: Re: [PATCH] HID: logitech-dj: Always re-enable notifications when
+ retrying the query
+In-Reply-To: <20261217064058.718508-1-git@hamza.sh>
+Message-ID: <044nq9r8-1o1p-55rs-700q-o64o44s0q7r7@xreary.bet>
+References: <20261217064058.718508-1-git@hamza.sh>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,14 +60,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Thu, 17 Dec 2026, Even Xu wrote:
+On Thu, 17 Dec 2026, Hamza Ali wrote:
 
-> Explicitly call the _RST ACPI method to reset the touch device after
-> S3/S4 resume. This ensures the touch device is properly reinitialized
-> and restores touch functionality.
+> dj_mode only means the request to enable notifications did not fail, not
+> that the receiver acted on it. Behind a KVM the receiver can accept it
+> and still keep its notification flags cleared. The query done by the
+> unknown report retry then gets no "device connected" answer and the
+> paired mouse is never announced.
 > 
-> Signed-off-by: Even Xu <even.xu@intel.com>
-> Tested-by: Rui Zhang <rui1.zhang@intel.com>
+> Always enable the notifications again before querying.
+> 
+> On a Lightspeed receiver (046d:c539) in that state, HID++ register 0x00
+> read 00 00 00 while register 0x02 reported one connected device, and
+> writing 00 09 00 to register 0x00 made it announce the mouse right away.
+> 
+> Signed-off-by: Hamza Ali <git@hamza.sh>
 
 Applied, thanks.
 

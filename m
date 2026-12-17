@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512705;
-	b=WZ8yjsV2erO3MspnWd3nW0jgQTphgEpYtn2Y0C+q3e8+jW+5mkU++CrQBMLwKM5xcpp+
-	 Gz930US6Qose8d+2/3I7OgB0f/8beeGVWgQrt8P8U64yjaXKAN6eIz8mpMj4xKVIdoaSx
-	 EQ/aIimKUtbLEk7w2asPMwylgw+2f6T5tBMGkmxNuAZJxVa33SH4lTrsTAgxNbwLDVxbV
-	 Tuq4U6Ly3zRXvH94OK7/BfgimOd/WSoqS8Xk1yb2BLs383ZYaXQCPLQuqpfpTKfZDX75j
-	 i9XdvOi8zWwPymtM6w2QVhj/yDAPV6GTHI4ddROe4toV8D1bkL8VQ91CKxotPwKUDcQ==
+	t=1797512706;
+	b=28+63cVYmRAcbSeuhf71v5UED+ZiKltGfhLPwJpvwjn032c0fwfy+0xFrgB4NbuAEu1h
+	 vtkTSoryzX6Y57lhmzzNwW5rUECRDk28vl1g0JIwrzWE4+08UP/XBqq12IaUbWAcvJMK0
+	 zKO2FitF00+dIpq3iXkmLTrgSaGlc/8CJPis1oLlSoZfwOGfaLj9nVheaZg0vxB/9HUPq
+	 lSEtSaaP5Ehge6iE2/STNl3EQsuVp9/TNiPnd8CporP0/4C4PppVN2KLONET7IUSi2ZUU
+	 LL5fgrHWk2hWMxJ4Dgqk4eqOrKr86WSlzKf0iOiUvtZdDOXd4yci8azb6wpGBVaugXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512706;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Debian-User;
-	bh=MNthOYm1/Dd9BINd30F0vhICIXmbXINUgl0q2b5Cs+w=;
-	b=vAb6m+DilmpbweF9haCUSykz2EuKb4VerUssY/z0RVXJGEYRMhCJp1fiiw2lltacka3B
-	 165uLNvZ9JUUzKniYfiTrUs00LsLLVNT5yV3j9hpjm0jVrDyXKUMkCzXNCMWZFoo96UtN
-	 ALmL9YH+c+ty4ehY62RaPLUxjd4kYdgBhJQJmGSiLIZa5C94La2a1d/0wnWIOBgQbwr7f
-	 bKlODljheb8NI6S8Jg0hE0nVZOt33LqfqUUfkarUdvmRxoX1r6aDTWeVv6f4VS/JM+zAq
-	 sYKxcljrjJ/Nb6BPmShSnuk5Qh/ls5IQ85gKkrbVcagVL8p26B/HRfSCF/UXo8e32yA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=1Bwpzx4N4T6aAwCnbaAgoB2MNsiCOimbmI6pm2ncYxA=;
+	b=Vyx4QU8SwA9nN90WznWOxlXqK22o3HRObTCt/mYi2BziWAOIPSUl70fqGfDqdAoPuhdB
+	 mKwkb0GBIEJpwFy7w/xSH8CYr3m/VHOwyntYUxck3Ka63PgHoiS2SWU0a4qE9+FuQy6bV
+	 9YREKBuzECFopfXy+djGoA8RoqlNnzU2ceOxsEZmFaKP7ztM+6TE2QZzHQhj8JNXBsTe9
+	 61HftlCppmGUFh5N/9TVevY3fqeMGQQK4wvuLwEjWO+pEneFFWNRQF8XRGBDmbMP3GgQN
+	 Oq3DhajQ6Yw79SxJCCiHIh9WY4KlCa5VqxfNYT5WVmJLeQU1o/vnkcOM1Y1qLKZUasw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=debian.org;
 	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=MTLeoUMp;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=rVRiKTgs;
 	arc=none smtp.remote-ip=82.195.75.108
 Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8005D606A323;
-	Thu, 17 Dec 2026 13:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8005D606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D54606A334;
+	Thu, 17 Dec 2026 13:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D54606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=MTLeoUMp
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=rVRiKTgs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
 	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=MNthOYm1/Dd9BINd30F0vhICIXmbXINUgl0q2b5Cs+w=; b=MTLeoUMpR3nzQ7PJjrFPAlB0AD
-	09VecQ4ykOjjIMeBdN6Dv7e4LIY4nipJVy1vswZ4TRt5ALIEaEtNbF2d0rRM0vRF5Ufp/Iv9hRNNj
-	6rqvQp3JN9JPysntUxFb6PS9gSNyqRdLB1pSpxyiB4wwrOxSDXyYlCgM2ztrQNoImes2VE1sv/MT6
-	yGGOcwUWvyOdQC882JwVFoyrii2x/xB4w8j0E7e9Xsv+HR1/s2WmTKeqG2KGofyNJ3vQxVP7AA7m3
-	0lic+7oRaUBRdhy1hrDsM1EGQtPA31YyZ279w507JihglfDYjQiIz+/GiN5gu+c40n2yGflIbgv/I
-	99XMig3Q==;
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=1Bwpzx4N4T6aAwCnbaAgoB2MNsiCOimbmI6pm2ncYxA=; b=rVRiKTgsJchi4KOX03wX64bNhN
+	bboyTcK8NvSX6+u9FyTZd0xb0itWwMTakV1C7FNLmXlWV5/0JKNaGN4JLGO/L06/XyvSj1h5dpByf
+	agptpmnMnhtoXYoGz7nL5crxbLIhBFpkSxO4Lj4jeixWMYzSDKDj8BTmEiWywvsHFfsSGjw/ILDAK
+	IHhMH1w6T1lO2jruQf38yhNoPNyo1yu7Bxd/+uJmS3dnwg5YnSqGgMcJsYtOZrpzWl/qHf3GHpf8X
+	ltabg2zN/BjPvYZDlCZ5jOYXy4W0B0kzH/UtQO82jKoiGtN5KlIXoPIVyKJvrDklAzYpfd3W+byXN
+	drcjF2SQ==;
 Received: from authenticated-user
 	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.96)
 	(envelope-from <emfox@debian.org>)
-	id 1xeBA9-0061vm-34;
-	Thu, 17 Dec 2026 13:04:51 +0000
+	id 1xeBAL-0061vx-0z;
+	Thu, 17 Dec 2026 13:05:01 +0000
 From: Emfox Zhou <emfox@debian.org>
 To: Even Xu <even.xu@intel.com>,
 	Xinpeng Sun <xinpeng.sun@intel.com>,
@@ -56,10 +56,12 @@ To: Even Xu <even.xu@intel.com>,
 	Benjamin Tissoires <bentiss@kernel.org>
 Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 0/2] HID: intel-thc-hid: PRD tables after DMA reset
-Date: Thu, 17 Dec 2026 21:04:41 +0800
-Message-ID: <20261217130443.11-1-emfox@debian.org>
+Subject: [PATCH v9 2/2] HID: intel-thc-hid: quickspi, quicki2c: Skip empty DMA reads
+Date: Thu, 17 Dec 2026 21:04:43 +0800
+Message-ID: <20261217130443.11-3-emfox@debian.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261217130443.11-1-emfox@debian.org>
+References: <20261217130443.11-1-emfox@debian.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -72,33 +74,51 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Debian-User: emfox
 
-A DMA reset rewinds the receive ring pointers without restoring the PRD
-entries.  The driver rebuilds the receive PRD tables before the engine
-that reads them is started, and protects ring reads from table rebuilds,
-engine start and stop, pointer resets and buffer release with a PRD
-mutex.  The second patch skips an empty DMA read so QuickSPI and QuickI2C
-do not process a stale buffer.
+thc_rxdma_read_safe() can return success without reading a frame,
+reporting a length of zero. Both interrupt handlers currently process
+the buffer even in this case.
 
+QuickSPI rejects the stale buffer as an invalid frame length, while
+QuickI2C interprets the previous frame again and may resend its
+report.
+
+Skip buffer processing when the DMA read length is zero. This still
+allows QuickI2C to handle a reset acknowledgment: its protocol length
+field is zero, but the DMA read contains a frame.
+
+Fixes: 4138f21115ae ("HID: intel-thc-hid: intel-quickspi: Complete THC QuickSPI driver")
+Fixes: 66b59bfce6d9 ("HID: intel-thc-hid: intel-quicki2c: Complete THC QuickI2C driver")
+Signed-off-by: Emfox Zhou <emfox@debian.org>
 ---
+ drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c | 3 +++
+ drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c | 3 +++
+ 2 files changed, 6 insertions(+)
 
-Changes in v9:
- - Rebased on v7 onto for-7.5/intel-thc.
- - Replaced is_enabled/is_started with enum dma_state and renamed
-   reads_ring to is_rx.
-
-Link to v7:
-https://lore.kernel.org/r/20261117105427.319242-1-emfox@debian.org/
-
-
-Emfox Zhou (2):
-  HID: intel-thc-hid: intel-thc: Restore PRD tables after DMA reset
-  HID: intel-thc-hid: quickspi, quicki2c: Skip empty DMA reads
-
- .../intel-quicki2c/pci-quicki2c.c             |   3 +
- .../intel-quickspi/pci-quickspi.c             |   3 +
- .../intel-thc-hid/intel-thc/intel-thc-dma.c   | 116 +++++++++++++++---
- .../intel-thc-hid/intel-thc/intel-thc-dma.h   |  15 ++-
- 4 files changed, 122 insertions(+), 15 deletions(-)
-
-
-base-commit: 4f048c56c2697000105a75c28b918ae76f11fcef
+diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+index 387a2d643..a91a3bb76 100644
+--- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
++++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+@@ -301,6 +301,9 @@ static int handle_input_report(struct quicki2c_device *qcdev)
+ 		if (ret)
+ 			return ret;
+ 
++		if (!report_len)
++			continue;
++
+ 		if (!pkt->len) {
+ 			if (qcdev->state == QUICKI2C_RESETING) {
+ 				qcdev->reset_ack = true;
+diff --git a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+index 636c8dd79..f7e6fc7f6 100644
+--- a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
++++ b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+@@ -335,6 +335,9 @@ static irqreturn_t quickspi_irq_thread_handler(int irq, void *dev_id)
+ 				goto end;
+ 			}
+ 
++			if (!input_len)
++				continue;
++
+ 			quickspi_handle_input_data(qsdev, input_len);
+ 		}
+ 	}

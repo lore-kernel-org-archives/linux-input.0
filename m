@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544686;
-	b=sm/3uenL1LH0Wi9OmXanS929VP5B/B3T7B61Hw9I1tJ1ZOZN0w7VNfXaPKZBeTO4UALU
-	 N9DZjjHYmIoh+4VbWZLSr/G2X1m26zaNqwZpdf8K8Ns32ZYebS8tOdGHcxh6fliqL3o0i
-	 ityxr6mwQ1JItEnaoDiDLZrtgOFGqtirLisc1ZYofVyPUTlcBGPpMkrKHilrG0KyWlg4o
-	 WR550ZgF3U2tIBEQoyPfQgrKMQ9P/++aLvD3Hw6CyjTmxMSSWMLre5lxHiyk/79uX95Bg
-	 GD+988D/2sQAE1xqxXa1VfUT0FtDqWdB7n7Dq1QNznXpJGXZc70pPGOSc1tiQYYbo7g==
+	t=1797545382;
+	b=E3EBD+OSimF5Xso+I7fNA2neOmwYmhN64ECpMTeaNvvram0qjomwfbM2MF9QwSa6yIdS
+	 5yurTLyUL1HuZf1IiIdEw2TCGV8Y1Btgtwl1NyPB9/oLTA8Gl3hPMbdZAyGgke3apzQzS
+	 JYVRubiv+P2SO3SDck20oIRNH4jO4ehB77dsF9L/ReU3Wz50gb0sY1XRDQjDq43QszSIB
+	 KyZAeAITw+sAFIR5m5MoUuv/gM7j3SCyY1+AhFstVYTgwBe5vJWrDolGOy29gjDDGRaNr
+	 yuXMK+WDGf5GSvWVS6ZGvBMsUFldg8VgG6QB9i+Ly68wQxGhliCyUCaRbvTDtvFNzpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544686;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=Q2j2Hewbz5B4tIcMBrqz/+slc4kqDstDNy8GHh1rgUs=;
-	b=uJ4u2FK+ueTr6awkmHg6RLtskvozmEpO2fNGS9FqIt12vOJ/OTsNQzoK5A8HZWb08afx
-	 KdscQcsbsxI9mii6pylcE6ij5osVsZ2IElmdrFu7zuyv07fk44MGC7Od5vwKV3NJaFbc7
-	 YQFrupymACtsn53mStkjjADboYED0hbkcVy0Be1zKPcIQBsHjlIqka5eE/PrbudMcTrI9
-	 cK7cv4MSfc942V48zOC25klJ9nB36vjeXQkpTyGKIs8zMws6AM7F2q3OiHEnVbgKGkMSm
-	 Yfhs59vVr4ZLmeiIDYR54lUsm2kQw4lrooc45rUFcwQNaCro4hVUjmX3xSOhOsRVMFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545382;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JUCIOf39JUi1X/vp3CL3+P39d1Azq4IWBpEKZK7GUYk=;
+	b=rmqkHohLhGPqqs2Cj0AguvPOJltp+O1BSrNIF3cpqVE7/YcVKHHPrTKILGCw5n0vSfhn
+	 xZEQoHeNPYYkwPqQ7pu5wfeqYMw2/B/0zB5OoplwkjC4Vbw+ucb5F7z3K38k7sOZqh3DL
+	 CHVLOcxOEJ5J5MpiAR8AR/cCWGs5RMtYQNmaRJy5T8qjYcpTjn53O9qoGxj/0Q62boVKm
+	 tN4Su4lgc0V89OsjdFPAxsb3WHXA1GJ7WQnw0rAoKLqMpqM8/y9YKVjSkIteiisaZPa8k
+	 NlUyqKV+W8jMtsrquFF9L+Yje1AIn9miOMZfpZBArUm5BrDbFHtvExMgaknr/CyQ4xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schn.dev;
-	spf=pass smtp.mailfrom=em1293540.schn.dev;
-	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=Dp6dRqhI;
-	arc=none smtp.remote-ip=158.120.83.102
-Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1Krplvh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6213A606A336
-	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 21:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6213A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833A1606A31D
+	for <linux-input@vger.kernel.org>; Thu, 17 Dec 2026 22:09:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=Dp6dRqhI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
- i=@schn.dev; q=dns/txt; s=s1293540; t=1797544682; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=Q2j2Hewbz5B4tIcMBrqz/+slc4kqDstDNy8GHh1rgUs=;
- b=Dp6dRqhIg55X0d/mQUYr+LhED0IDLfX2qhvDaA2/qiQk9ROETw3QxAFKr4e1puaU5/FqQ
- 9h/GBYhZlBBYPmvTNwLIrUlBzRSSC5GqKcCX7vdGjuCD3D7EPG3n6M9btCI06T9BEVJTXQG
- NbWwQF2wPJaf9iYJfy/9Gw3aFHJ81OndFDYLl48uRMaYeVVA/3ykesZQO+zJ7Fz+yLlb2Lt
- APpYwdxhN382r7HxZh4ZL+saweDOBl9yfb2uD/2K2Ma9ujLbH0f3vPyF//0+rinTDp9g0PZ
- YK+rUybYK7N1xTTQoTiBvVKxwwQ8u/egT7T/13XCa6f9WPR5bXfP9If7NgDA==
-Received: from [10.47.251.38] (helo=desktop-sofia.tail6da7e8.ts.net)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <sofia@schn.dev>)
-	id 1xeJU6-FnQW0hPymoy-Kplr;
-	Thu, 17 Dec 2026 21:57:59 +0000
-From: Sofia Schneider <sofia@schn.dev>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sofia Schneider <sofia@schn.dev>
-Subject: [PATCH v3 1/3] HID: hp: Use hdev->id for battery power supply name
-Date: Thu, 17 Dec 2026 18:57:50 -0300
-Message-ID: <20261217215752.707057-2-sofia@schn.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217215752.707057-1-sofia@schn.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1Krplvh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 444F21F000D9;
+	Thu, 17 Dec 2026 22:09:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797545382;
+	bh=JUCIOf39JUi1X/vp3CL3+P39d1Azq4IWBpEKZK7GUYk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W1Krplvhja14B2gdA0F8Od/dDNil/vDpecUDEJVsYgabwwIb5npmdBC11GG93mTcN
+	 P/fAElwwaBwvz9Ee3PmGkwWaoLGNJIdkzohUjxgh6Zbczby1ulOBg9psZsZA/bNk/G
+	 G1Y1fiep/nLAq5IzGY1kWdAnX3pR3/GYu4bhJAYRx27RMk2yNzV64gMNRG0geq1YCh
+	 r4jS/mdu8XAbjhYqh+m46d0ex58JLZCx9dIwtxhrwMDXGZom2xOwqhgNFpifUv0ViN
+	 OxiJ/I+JIlUd/YKlfHt7QF2YNmCtkg79vT45R9Ko7cQZ4W0hSL+UC/pXqgMnalT2/x
+	 xPKt7fOwb0gRw==
+Message-ID: <sashiko-outbox-276314@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/3] HID: hp: Pause polling across suspend and resume
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sofia Schneider" <sofia@schn.dev>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261217215752.707057-4-sofia@schn.dev>
 References: <20261217215752.707057-1-sofia@schn.dev>
+ <20261217215752.707057-4-sofia@schn.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -70,41 +60,179 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1293540m:1293540aeMqBQq:1293540sSObLEDwju
-X-smtpcorp-track: EvVsv-kZ4x7y.4cRUIJmsUSmp.m5o_Iwb8qrv
+Date: Thu, 17 Dec 2026 22:09:41 +0000
 
-The HyperX Cloud III Wireless dongle reports a hardcoded all-zero
-serial number ("0000000000000000") in hdev->uniq. Using hdev->uniq in
-the power supply name would cause a sysfs filename collision (-EEXIST)
-if more than one dongle were connected at the same time.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] HID: hp: UAF of drvdata in hp_suspend() and hp_resume()
+  racing with unbind
+- [Medium] HID: hp: race between hp_probe() and hp_suspend() schedules
+  poll_work
+- [Medium] HID: hp: hp_resume() queues poll_work before parent HID
+  device resumes
+--
 
-Use hdev->id instead, which is guaranteed to be unique per hid_device.
+commit 3efe1a796259a2255eb5328e809d6f74d72f8eca
+Author: Sofia Schneider <sofia@schn.dev>
 
-Fixes: cdda4107e527 ("HID: hp: Add support for HyperX headset devices")
-Assisted-by: LLM
-Signed-off-by: Sofia Schneider <sofia@schn.dev>
----
- drivers/hid/hid-hp.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+HID: hp: Pause polling across suspend and resume
 
-diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
-index 723e4bbf9f29..70ab2cc341b4 100644
---- a/drivers/hid/hid-hp.c
-+++ b/drivers/hid/hid-hp.c
-@@ -286,9 +286,8 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	drvdata->battery_desc.num_properties = ARRAY_SIZE(hp_headset_battery_props);
- 	drvdata->battery_desc.get_property = hp_headset_battery_get_property;
- 	drvdata->battery_desc.name = devm_kasprintf(&hdev->dev, GFP_KERNEL,
--						    "hp_headset_battery_%s",
--						    strlen(hdev->uniq) ?
--						    hdev->uniq : dev_name(&hdev->dev));
-+						    "hp_headset_battery_%d",
-+						    hdev->id);
- 	if (!drvdata->battery_desc.name)
- 		return -ENOMEM;
- 
--- 
-2.56.1
+This commit adds suspend, resume, and reset_resume callbacks to hid-hp to
+cancel poll_work during suspend and reschedule it on resume, moves
+hid_set_drvdata() after hid_hw_open(), and switches hp_remove() to
+disable_delayed_work_sync() and disable_work_sync().
 
+> diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
+> index 01733e5c95edb..4140f0c2c849b 100644
+> --- a/drivers/hid/hid-hp.c
+> +++ b/drivers/hid/hid-hp.c
+
+[ ... ]
+
+> @@ -317,6 +317,8 @@ static int hp_probe(struct hid_device *hdev, const st=
+ruct hid_device_id *id)
+>  		goto err_stop_hw;
+>  	}
+> =20
+> +	hid_set_drvdata(hdev, drvdata);
+> +
+>  	schedule_delayed_work(&drvdata->poll_work, 0);
+> =20
+>  	return 0;
+
+[Severity: Medium]
+Can hp_probe() still schedule poll_work after a concurrent hp_suspend() has
+already run?
+
+__hid_device_probe() publishes hdev->driver before calling hp_probe(), and
+hid_driver_suspend() invokes hp_suspend() without holding
+hdev->driver_input_lock or device_lock(&hdev->dev).  Inside hp_probe(),
+hid_hw_open() calls usbhid_open(), which drops its runtime PM reference via
+usb_autopm_put_interface() and then sleeps for 50 ms, leaving a window for
+USB autosuspend or system suspend to run concurrently:
+
+CPU0 (hp_probe)                   CPU1 (USB suspend)
+__hid_device_probe()
+  hdev->driver =3D hdrv
+hp_probe()
+  hid_hw_open()
+    usbhid_open()
+      usb_autopm_put_interface()
+      msleep(50)
+                                  hid_driver_suspend()
+                                    hp_suspend()
+                                      drvdata =3D=3D NULL -> return 0
+  hid_set_drvdata(hdev, drvdata)
+  schedule_delayed_work(&drvdata->poll_work, 0)  <-- polls while suspended
+
+The same thing happens if hp_suspend() runs between hid_set_drvdata() and
+schedule_delayed_work(), since cancel_delayed_work_sync() sees an unqueued
+work item and does not prevent hp_probe() from queueing it next.  poll_work
+then runs while the device is suspended, logging failing hid_hw_raw_request=
+()
+calls every two minutes until resume.
+
+Tracking suspended state under a lock or using disable_delayed_work_sync()
+in hp_suspend() and enable_delayed_work() in hp_resume() would close both
+windows.
+
+[ ... ]
+
+> @@ -373,12 +378,12 @@ static void hp_remove(struct hid_device *hdev)
+>  	struct power_supply *ps;
+>  	unsigned long flags;
+> =20
+> -	cancel_delayed_work_sync(&drvdata->poll_work);
+> +	disable_delayed_work_sync(&drvdata->poll_work);
+> =20
+>  	hid_hw_close(hdev);
+>  	hid_hw_stop(hdev);
+> =20
+> -	cancel_work_sync(&drvdata->battery_work);
+> +	disable_work_sync(&drvdata->battery_work);
+> =20
+>  	spin_lock_irqsave(&drvdata->lock, flags);
+>  	ps =3D drvdata->battery;
+> @@ -389,6 +394,30 @@ static void hp_remove(struct hid_device *hdev)
+>  		power_supply_unregister(ps);
+>  }
+> =20
+> +static int hp_suspend(struct hid_device *hdev, pm_message_t message)
+> +{
+> +	struct hp_headset_device *drvdata =3D hid_get_drvdata(hdev);
+> +
+> +	if (!drvdata)
+> +		return 0;
+> +
+> +	cancel_delayed_work_sync(&drvdata->poll_work);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can hp_suspend() and hp_resume() trigger a use-after-free on drvdata when
+racing with driver unbind or module unload?
+
+Because hid_allocate_device() leaves hdev->dev.type NULL, unbinding the HID
+driver locks only &hdev->dev and not the parent USB interface, while USB PM
+callbacks call hid_driver_suspend() and hid_driver_resume() without
+hdev->driver_input_lock or device_lock(&hdev->dev).  In hid_device_remove(),
+devres_release_group() frees the devm-allocated drvdata before hdev->driver
+is set to NULL and before device_unbind_cleanup() clears dev->driver_data:
+
+CPU0 (unbind / rmmod)             CPU1 (USB PM)
+hid_device_remove()
+  hp_remove()
+    disable_delayed_work_sync(...)
+                                  hid_driver_resume()
+                                    hp_resume()
+                                      drvdata =3D hid_get_drvdata(hdev)
+  devres_release_group()
+    kfree(drvdata)
+                                      schedule_delayed_work(
+                                        &drvdata->poll_work, 0)
+                                        <-- use-after-free
+  hdev->driver =3D NULL
+
+A PM callback entering between devres_release_group() and hdev->driver =3D =
+NULL
+also reads the dangling non-NULL drvdata pointer and operates on
+&drvdata->poll_work in freed slab memory.  Disabling poll_work in hp_remove=
+()
+only prevents queueing while drvdata is still live and does not prevent
+slab or workqueue memory corruption once drvdata is freed.
+
+> +
+> +static int hp_resume(struct hid_device *hdev)
+> +{
+> +	struct hp_headset_device *drvdata =3D hid_get_drvdata(hdev);
+> +
+> +	if (!drvdata)
+> +		return 0;
+> +
+> +	schedule_delayed_work(&drvdata->poll_work, 0);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can queueing poll_work immediately in hp_resume() cause
+power_supply_register() to add a child device while hdev->dev is still
+suspended?
+
+During system resume, usb_resume_both() invokes hid_resume() or
+hid_reset_resume(), which calls hid_restart_io() and hp_resume() before
+device_resume(&hdev->dev) has cleared hdev->dev.power.is_prepared.  Because
+schedule_delayed_work() uses the non-freezable system_percpu_wq, poll_work
+can run immediately; if the headset powered on while the host was suspended,
+the reply triggers hp_headset_battery_work() -> power_supply_register() ->
+device_pm_add() on &hdev->dev while hdev->dev.power.is_prepared is still
+set, logging a "parent should not be sleeping" warning and adding the new
+child to dpm_list under a still-suspended parent.
+
+Queueing poll_work and battery_work on system_freezable_wq would defer them
+until system resume finishes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217215752.7070=
+57-1-sofia@schn.dev?part=3D3

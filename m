@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504275;
-	b=KzKWFOUarnk9e3ZQjIsJfcbXS/bIE/pnKiMd3mavwvvfd4H9g9FMtxV4LXPoTvgJ5VGj
-	 6D3mLLp2pytP7SLjCOvRghGV/xbedCZrtW4hy7OxuAdW5Jor54p9/VyOrfwnJiLghh9da
-	 orMEA3AyOM9nOxheU8WRRobLC/wjRs/Ak66vhWn1vDes58yWU5IcRBF0LO5fYL28JXoWq
-	 iHFCsXBYCc3AJilv5F3ZhV9W96dEa+ok1c2EN5hn6RK7jSavx2/dmDV1wUWpdlHv9z75G
-	 vlbU6D1CyxzmX8WWytKFddOAZD5V9wCOj/lJ+4GXxtGtclHw/XU+ZlJib8/vtd9soeA==
+	t=1797504267;
+	b=4vGrcRbz1JGxS21wfqbhu9UYUGjdOKfN5cG+IY0upu1zhK8hkR0lmPTpLnfm+RwcpH+w
+	 Vmnb57qD6sI63vE506yoL8DA6K7tDijuOudn29CHTya78vKKi/w/bFaim9w2JKD79bqKH
+	 +PheImCnqCKPhD5v3ZwcTYhqrJYkulW1ZLciMUNo0FhgF/fE1L3j15IH+FBhe+7BGLqKi
+	 ZSPxFACRl0q/nacqP1WvbGcze0XuSzuAOmL641lHplIzi+WkHek0qdqiDcE36l0yDXnNC
+	 jLMMv1UL/Ek1uJQPLiTBKnkZRkv3wE5TwIh9Iu0yLPiIPAp74ymHthH6WxHB9+tPP1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504267;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G541RvswvF/wHQ7AulMoJi3uTty/67VN27u99M4Pce0=;
-	b=0nmSpOsPODYkNgQJcR9uDb1ecwqRWqlWobl+2Nh4pIBQOqUCYMyge52U+H0ubCJDkMsO
-	 WVUyC2s1j1c6kogAxzRrRAaem4cpv6JAEfHlGWwn7YT1K5hHMX7BsC8jjZ6R85f3JzGkM
-	 xXKtIrvjazpa3YyO5BtMF4c8ubg0i6qz7c05lo7Lt0W1r047qY/XR4Lzvdcoirx5WAmFN
-	 J2ARtn+AHZKKtFrWQ8qgfEhlkE45maUtmdiPs1VqklEML8Cz2eRb53asCYunY8D9dg16u
-	 TtS7IFK+pwgR0111ziATcz/kOpDPKNjuQraF83fP7Z7SqHPaIegc5vza7aITjvt81QQ==
+	bh=Q448ShcuIOC7v2BeSfQKQlV6KYk45xmfyLAjYnlwNEQ=;
+	b=w7Ny2HvU8/JOGeDTti+Z+11I54JkhHPv90oE2km+9qbql//V/eqGu7QB4I6Ft/51Q/ep
+	 06LMcts7g6/V7gbtavLLdgkb8gL7xM/hbYTzm2y+zI2X+WOOY5jsMFRF3qPL91rHzbXwf
+	 T7dZIJ51hIWmrvCVos4s+HcXTiq6tJQcfC87I4mjX71mx3k5uFixXlDpMYELYDvNktmdp
+	 B2sVeiqZMwTCapaMvvUGrVyeLIxdCk2SVrFvmlf1cBQi0SyZKhBfZHwFRQ+dP+Ung1iRP
+	 sWPQsS7ncpHmLjRmnHF7597e3O6xBKao5aXQU+mfizpo+rbs2+XNf7Gp5/bbwIRwS/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jI7SWSv6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7ULAZiS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7B2606A6BB;
-	Thu, 17 Dec 2026 10:44:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B589606A32D;
+	Thu, 17 Dec 2026 10:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jI7SWSv6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC0D91F01803;
-	Thu, 17 Dec 2026 10:44:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7ULAZiS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF1B1F00936;
+	Thu, 17 Dec 2026 10:44:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797504275;
-	bh=G541RvswvF/wHQ7AulMoJi3uTty/67VN27u99M4Pce0=;
+	s=korg; t=1797504267;
+	bh=Q448ShcuIOC7v2BeSfQKQlV6KYk45xmfyLAjYnlwNEQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jI7SWSv6dtYDOWSuI6/FOl7zSfqKp/6Hai9R1wID5TTd2yMQ7WHkOnZl6Om0OkCI0
-	 zlBYD0Cl6fosqSWmZUHhjm2GpkNfG1tCX0yFhTo+bJt8Nfk8Y4iRO3lf6OkAZmKPOp
-	 qlclGnv+rimXnyp8g88qIG6z4DTZgq5OLSMxIEy0=
-Date: Thu, 17 Dec 2026 11:44:00 +0100
+	b=I7ULAZiSQqF+6UPq9pUX6hFAXAuo24P97SIu0I7UvRoU8hIB6enSAdG+srUT76gur
+	 QHhrGvb7Q1A/mEBIpWKMeXDVFxYxZigLq4L5F5vt8dskhiuLYQ4gfR3tnw8bxH67i9
+	 cltFRRQuupNXCwoPhtSeeGSXjP+9K3e4oNxpsLkk=
+Date: Thu, 17 Dec 2026 11:33:25 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
+To: Johan Hovold <johan@kernel.org>
+Cc: Leon Romanovsky <leon@kernel.org>,
+	Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
 	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Dan Williams <djbw@kernel.org>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
 	Bart Van Assche <bvanassche@acm.org>,
@@ -65,11 +66,12 @@ Cc: Johannes Berg <johannes@sipsolutions.net>,
 	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
 	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <2026121705-math-reptilian-ef20@gregkh>
+Subject: Re: [PATCH v2 04/19] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <2026121733-smooth-enclosure-b9cf@gregkh>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
+ <ayOuBBTcI6lHeOFy@hovoldconsulting.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -81,28 +83,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+In-Reply-To: <ayOuBBTcI6lHeOFy@hovoldconsulting.com>
 
-On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> From: Leon Romanovsky <leonro@nvidia.com>
+On Thu, Dec 17, 2026 at 10:40:20AM +0100, Johan Hovold wrote:
+> On Wed, Dec 16, 2026 at 06:55:24PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > The USB-serial core allocates each USB driver on behalf of its serial
+> > module, which deregisters and frees it during module exit. Registering
+> > through usb_register() instead identifies the USB-serial core as its
+> > owner, so a module reference does not retain the driver's allocation.
+> > 
+> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > Keep the module name separate from the USB driver name so built-in drivers
+> > also link to the correct module.
 > 
-> Manual attachment can race normal probing and removal, releasing another
-> probe's resources. Callers cannot always acquire the device mutex under
-> subsystem locks.
-> 
-> Add device_driver_attach_unrestricted() with a binding mutex shared by
-> attachment, removal and deletion. Trylock it to reject competing
-> transactions. Supplier-status reads must avoid sysfs lock inversion and
-> private-state access after registration failure.
-> 
-> This compatibility API must not be used in any new code: it prevents use
-> of the device trust authorization infrastructure. New code must use
-> device_driver_attach().
+> I'd still prefer a mention somewhere that this is not an issue today as
+> nothing takes a reference to the usb driver owner currently.
 
-I'm loath to add a compat function that will end up being used in
-places, as we will get new users and we should not have multiple ways of
-doing the same thing.  Why not just move all existing users of this to
-device_driver_attach() instead, preventing the need for this at all?
+Yeah, and nothing should as it's kind of pointless here.  Which makes me
+wonder why it's needed at all?  What did I miss here?
+
+> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> 
+> But since Greg has already picked these and the change itself is fine:
+
+I'll drop the fixes line, and add:
+
+> Acked-by: Johan Hovold <johan@kernel.org>
+
+But let me go look at these again...
 
 thanks,
 

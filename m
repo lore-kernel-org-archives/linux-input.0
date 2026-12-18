@@ -1,73 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582600;
-	b=4UGsxnW1ig7NCFILx7Jnk5hXliJtzs2v+czBqGD2UF728XAAsGeS+saec8mRI+guV8hQ
-	 qoDzOYtA5nGbc1ev5GJpSW8oDmlH9MTdHcTud4KakwDqK+qq+mYL+QJgVdJ/dgzqTBZx7
-	 n9ITFEY+AUU/G63YXe2tQ96mmVuo6NCcResW3u/jvbuCHrErKUdKoYuSo+6EAGM8c3Zlr
-	 DFyfnsniVptS34Lrzsv0dBNFhsrXlW8bNJNF2XvNtD3fmUI1gLN/pRYHSMMxQOuUUMdUg
-	 AS+LVzDQYy88KXpYn5qTfeWXC4bEC6EKyXKD6ZJNaww+GQoQyyXiB+tiymmG/+HwJNw==
+	t=1797587539;
+	b=zWSVy6gQdAtYoqaYlbam6BZqprgdF9ON59ebcLs5MljBdhl9GPYcjGCltEiia3svRof3
+	 vhKFQJAz1iHCCRluptnVEHWZz4wkVX3Np1L9qJLZDbi6K3V6BZBSGrsgBIkQ8+c1FA7+l
+	 Pn/0TIUa/c5rSiUqqGEIpGABupKQu7MzKmw8uVXyUG8QQp3jPy6qkGCJ7d6PmgUt+RYaQ
+	 z0ICcJNPnSqy7fH6+PjN0CQwe0CkRBZDrLCw7XdVPzqROyFELGQACdbmtX5kQ4wEl3fOT
+	 oH5hmj+aTp9du7NTrkkCU3i1LqHxwDMxwyuVXeK01XYacCuVthqM/nVzSVv0omlIVPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582600;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=8a+3M060atJF2whl7hivg/Z2C/TpkpaI9GF+beVeDMM=;
-	b=FTKDjZZW8zmQ9EMjvHJkQIC6z7+aa9Qv5cJIVxPWaL3XVlMH46CqiE8M2arywtKDr6w8
-	 OcrVdXubGo9liEqrLwcZXxcDKrVgDgN9IbSgn/6nvzzAF0CTdd6UZxnWFZ67oSkKkf57G
-	 B1qBe0p8XA8CsDMARnLiOBqm2KtvuCZcLrQP8Mty1/Q8TvMfDL5WzjqtAOJPNfkM89hbi
-	 W6NaWfj9AyG8mc/XLDnxNue85rv1vFp8P98PRzd4ADQSqgRQq84SsWtvJ1fbasjCJhee5
-	 R5HrcXgn1p8CPF1CIlWJvyMA0grvqWgc66YN1Rzyxxl7goqi594f6m+jN+SVxSXaKEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ViqgagK4fKEIqYBnXEzsTETUnwPfJ3+OrLHomTJjkUw=;
+	b=XwKLUIWJ7cx2Bbr5JFNk6LOct5J+acBafkbRrZHMAZNkift/LJZMwnr4fKDX/0FCJeVw
+	 JiRVxXfLGBO7230bJKKq+/RdzCiMi0EdFQzQc3UwaPo+Epz6M6W3Y/LgeCfOTA5sjzuPf
+	 2kRrmguj/nQmGqhD4c6+BgKjq/QgPWmcPONnoBH/t084OFev7nOfX5VdPAoSkAAXshoqt
+	 cnzQY/IWTRQovzPQraa5r4p6VNELpCT5/h5Ks4xnOBL6ZVGqBbiVeFbTs6ZK+5iEgCIVj
+	 lelxH0gSga+zoXToY6gWTDt/ovtol1wScDeDU8r7xi1zr3I8wUVOJIOYrRZTU225crQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hNKuosVA;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yve5Z8Z1;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74244606A32E;
-	Fri, 18 Dec 2026 08:29:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74244606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49791606A32D
+	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 09:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49791606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hNKuosVA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797582599; x=1829118599;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=XVas+ieyEFxnrf0xj3FvNGI1F/dcuXmdpCpQP3zE5As=;
-  b=hNKuosVAxQ16dt8IybD3J/TeGt7erHkIHA/5G1xbTXjFSt3u7fgz75EG
-   D1nJoZMjVixggUTNCowM5uSxqnVeadqM4Zr/FefWBiFLrgfEg/dE7XM6q
-   NYs/W38x7xVdepeIvhnDKDXS8JYGlOJGq3/9VuAutwU+XBgZJotAEW/oh
-   iHrZE3BPpYI7s6wQwATyaXNTNQ1bsU4wM/viYVeFCGIvZs8U72pHX40wn
-   rp/ax9R+Unl7luHBIdrKlnp1u3jBm5kYPFWBUVbDzEBg8+FVFkL+EZGdJ
-   10vayKc3Q9KcUbkRwld1arI7lwKjArFgogb6e1LrwJ07yhfE+akzn/47O
-   w==;
-X-CSE-ConnectionGUID: 3VJ/USo1TPiihjffzY+u7A==
-X-CSE-MsgGUID: EEy/XOiQRRyJ5uhfYb+7Ag==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="183507"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="183507"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:29:58 -0800
-X-CSE-ConnectionGUID: 5KqOXCKFQ5KQaMHl8nBXeA==
-X-CSE-MsgGUID: fV0zy1+uTn+dDweXPMfbBg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19569440"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:29:56 -0800
-Date: Fri, 18 Dec 2026 16:29:52 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-input@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: [ardb:x86-saferet-intr-fixup-v2] [x86]  cfdd485427:
- stress-ng.sigsegv.ops_per_sec 2.4% regression
-Message-ID: <20261218161028.39b0e7ae-lkp@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yve5Z8Z1
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ec07a5ecf1so180200f8f.1
+        for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 01:52:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797587538; x=1798192338; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ViqgagK4fKEIqYBnXEzsTETUnwPfJ3+OrLHomTJjkUw=;
+        b=yve5Z8Z1wdGmGhBxf5xEHZox6J9Icn+Of7GCjwdhzWDkPTC8KBwm0fVxCXhuyw2WpA
+         ApL0KNcYkXZ+V/PPOH+SiXcQklq5/YSstT19IZ7nnWFUeAvX/A1OHh03jA+Xh7wBUCDy
+         7DL+FV8MS/Bw+6P0h9+oHrI2k9LLd8w4gj/fJLB5xEONBDO/S9OfiaFVDs797fYGp/Xk
+         J4Os+kOoW/QvbOzxy/kFNbsKhQ/dGrnIr+pU8Kc6ySnzRkEMq5yWPzMsGfVw5D7tROAU
+         ttAPGLIfPnqMMw8bY/Rv+mBNTGulnI87oNbsWFokmL9KvccBXcSr8NmBsvOa29g7exFr
+         AV8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797587538; x=1798192338;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ViqgagK4fKEIqYBnXEzsTETUnwPfJ3+OrLHomTJjkUw=;
+        b=cmf4CN8qgUNZBbt70dlqsnAc7g9wlQYfRv9i5B8ICSWh1HBu3QKwb3oqNSMfTcynWZ
+         7FpJQDIrh/PMLwXt72hN2o9R/Cd3eBOmEiYZlfy/8ok49kg+DB1e+TcuR2ar9xBQ7PRB
+         GM5ljYyH505KVM+byLaqwKJrlsLtE5rqi52Bj5mpvlB9xWrJLvVO2+HmAgjZLghwvM/W
+         y+0Hl01aL6lg8OdYtzmyhZzQYprQ1aJXCIy+kWfYVG8qrJcAELoiz4RBPLbRuvxflcH6
+         Lyh9tENXJq5ELCX//4Rq+Su6aF/5kNZKAmApZSyMwvuLUwM72IPOwMHsoo17fPEcUe2r
+         zCKA==
+X-Forwarded-Encrypted: i=1; AL+hErFZk40CrZmxZ1rCNkHKyZ9/vRAgILkQamuJ7zVErGoWinhAYVPr/qAj6MJlHLhct9rcXg49/jP82ivisQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+GOlrlBHcJCIpv6muv5DQyrAxyvyCZUo4b5748qQG2Tw7GujL
+	TI0nM+Ivt1AC1vpupe5SR84+D0axEV9DN4zdHNRtjMGfGQLSrjVwHQ+d84HGvA==
+X-Gm-Gg: AZFdTZfU/Nk8hPAbRN2XNxgdv/IMpsaDtlipbzy9VDQ8M1ob92CBN4IO9MBojR4gfjA
+	va/rpRx31K1U0Od6HeVwC7n0xlrWamobbJFjStmsiiiSNT0jX7fHs9KKOxY6UuTOvYSltqS0TT1
+	XUKz1lj/C9UfeH6thXfEEsiHz0dOVdhMoFlPrmVf+AFtl1dpEMP7Omb1RK8K0BuLwR2vP2Ke4g1
+	buegAbJjjFs/cflmNOPAZX8bMGGiD43dcQi4RBD5KnB6o/WDzN3ApDrX9upvevp19yA7Dw8swJW
+	BD8rhBWjVvF8L7K5vmmR9Zbxw6yY/sUTKpLkWbXuUEsvjMjhbNauZtaLr3+BJNqgfahnMj0IzGg
+	4yRTZoZfEMOLzd9fZ5T61fDObYC+6hal883kp7ip7Bp8XOVDCYP1KERQpqPqMIlp61cLlDNnvbi
+	XQzGygAWjnOC3BljgVLEi5E/MaSmpv5LvxpvkabwiCI53Gxv8oulGnvvSUMxy8lBc0Pa5VCGL+V
+	Qw+VSxqlXbrYUuMt2IPkN5t9+dxuejFnT8uDW4XgRUUbZrXtuO3URrWfq/iSTQU85TlplJCYPHm
+	kJRGXhZGa90St/hlD+/O+5qmlE8RLFmlnfRoXbYeF7imFUgaePnVBFTG5SEiSctc5wAqCLjBPpl
+	mY1BXo/c7w4JfqN3x5ak+VPmT3/2HHoVqY4rlhDSC
+X-Received: by 2002:a05:6000:29cd:b0:4e5:b38:b722 with SMTP id ffacd0b85a97d-4ec1d5af221mr5887841f8f.4.1797587537478;
+        Fri, 18 Dec 2026 01:52:17 -0800 (PST)
+Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm13540954f8f.25.2026.12.18.01.52.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:52:17 -0800 (PST)
+From: Thomas Fourier <fourier.thomas@gmail.com>
+To: 
+Cc: Thomas Fourier <fourier.thomas@gmail.com>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Adam Thomson <Adam.Thomson.Opensource@diasemi.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-input@vger.kernel.org (open list:INPUT (KEYBOARD, MOUSE, JOYSTICK, TOUCHSCREEN)...)
+Subject: [PATCH] Input: da9055_onkey - free the right IRQ on remove
+Date: Fri, 18 Dec 2026 10:52:09 +0100
+Message-ID: <20261218095211.58689-1-fourier.thomas@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -77,65 +99,34 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+The probe function requests the IRQ returned by
+platform_get_irq_byname(), but da9055_onkey_remove() still passes it to
+regmap_irq_get_virq(). This reads out of the bounds of the regmap IRQ
+table and the handler is not freed. The data used by the IRQ handler
+is freed leading to a possible use after free in da9055_onkey_irq().
 
-Hello,
+Drop the remaining call to regmap_irq_get_virq().
 
-kernel test robot noticed a 2.4% regression of stress-ng.sigsegv.ops_per_sec on:
+Fixes: 06491e84f0f9 ("Input: da9055_onkey - remove use of regmap_irq_get_virq()")
+Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+---
+ drivers/input/misc/da9055_onkey.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-
-commit: cfdd48542788faf0feeb5b347dba34d900cd6fcf ("x86: Use PIE codegen for the 64-bit KASLR kernel") https://git.kernel.org/cgit/linux/kernel/git/ardb/linux.git x86-saferet-intr-fixup-v2
-
-testcase: stress-ng
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 256G memory
-parameters:
-
-	nr_threads: 100%
-	testtime: 60s
-	test: sigsegv
-	cpufreq_governor: performance
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261218161028.39b0e7ae-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261218/20261218161028.39b0e7ae-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
-  gcc-14/performance/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-spr-r02/sigsegv/stress-ng/60s
-
-commit: 
-  5d49846256 ("x86: Suppress all GOT indirections when PIE codegen is enabled")
-  cfdd485427 ("x86: Use PIE codegen for the 64-bit KASLR kernel")
-
-5d49846256548cfa cfdd48542788faf0feeb5b347db
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
- 4.397e+08            -2.4%  4.292e+08        stress-ng.sigsegv.ops
-   7346921            -2.4%    7173484        stress-ng.sigsegv.ops_per_sec
-    227.58           +12.9%     256.87        stress-ng.time.user_time
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
+diff --git a/drivers/input/misc/da9055_onkey.c b/drivers/input/misc/da9055_onkey.c
+index e2cc101e4c12..66fec5183d9b 100644
+--- a/drivers/input/misc/da9055_onkey.c
++++ b/drivers/input/misc/da9055_onkey.c
+@@ -137,7 +137,6 @@ static void da9055_onkey_remove(struct platform_device *pdev)
+ 	struct da9055_onkey *onkey = platform_get_drvdata(pdev);
+ 	int irq = platform_get_irq_byname(pdev, "ONKEY");
+ 
+-	irq = regmap_irq_get_virq(onkey->da9055->irq_data, irq);
+ 	free_irq(irq, onkey);
+ 	cancel_delayed_work_sync(&onkey->work);
+ 	input_unregister_device(onkey->input);
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
 

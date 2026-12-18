@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604203;
-	b=z8E7/nQ8NpnAZkdQCk4+SVIWxRVcby1gb8UclzImzsmgCrTs/lEQJQdCiqBWfzQY7iUs
-	 g4MM0ZFnZoN0yeVIN4744nS5hLVTYkoT4MI3bcAMkfp7BthqNovJLEKruqFHqlEBB5zQt
-	 2NFAWSPsDMwhFM9cSmxygRe7zY+/ckayb4I+KlSQ7vAr1yOVk10c8DdGUZ3lqz7mXxmL5
-	 LGpkah9xs1FrIynuxQy7aD/VwUzNp/Iv5xpQqsT2pMqDioNQ30ka6HZLF/Fz2UntOQSQT
-	 Zttp6vNAtre/QbckJ2wSKvJc+kYIeF3BRydOztpeDDoSA8Y5C+Ha2HbMyqVMU7y5W8g==
+	t=1797604244;
+	b=o5dD431YydFfjG/I1G/vY9vYC/as7cqIhr/uioyeSg1lZvjPToybN1MiZslmaGJ1oacm
+	 r9nQK5rMc8NKNL4W+0pA651lfWj+JnUiOPgRDob+puzixr6mMUrPnVdS+5PjykfsuHMFM
+	 5BmyiqFA4szrxzopU2JEsf9+8nB4JI+uWcdkqBHYhUNH5YEnyGX4EfkuMizre714cSkr5
+	 5J3UiC2PEy7KLJXok/FJGuBjsd6LeQOZttDCkIeWu4blr/GiEe4xunIlO98ffLvcEEnON
+	 X635V78O7JgkX3FRVy8TsCalV81C6cENcdV2uzvXfOXREOLoQZGDTPTreonfULjZ+aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604244;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0THZQdng5erC3p6FYvQmoPH0kvTZU8nq/s9JSY7bBgQ=;
-	b=5fTLcL4lNvaMRH2Gsr+7fjO4Dl4ylQ+exU4pWFzqyB2pWetY7v7IohszGTfLIZiUBIio
-	 0DUf23ljz3sNx1phe7gc9brAxVBIYszkCOVelcMlOec6D3P+QMNQR4+7i+mcD2Q+WqVB3
-	 o5zmkDeMkiJDtgIzzfp78N65Qg3KJSTttvkf2vxyHNKmdFKTBCL1XpifUlr6KvFU/7OP7
-	 7HjuI37uypcbg2B+poBvGDTySd/FiV9pueN7h6OgVG9Fky8G8TbQ0aCw+3943oeeq7SnI
-	 j9FEnquyuvqMdpXzi2ufjRNq4UjArpiUES4NWvjRi1xFL8zBCkK4E/SB7oyoLBvx1Fw==
+	bh=SJmzRSEQg92rmqvQghwS89CNtywHb4mEF8O9liZ6uB8=;
+	b=AR8ZcU08ZDSJA54Oeqn/TrWsxkQ9oXKOmspxYznwXuj1mG9vMPFUprOr9+Bd/jQZAlaD
+	 SqwPv5xh7sT22hpTTuxYSFvhf3xQ3pTc4aioEugHFjspJcwjgqq1Xf98oi8z3OcCQJGfw
+	 a556cNxzOxPeYUe1zasrfVAYuenVzN81t5h1sx3jQEoJYWfojRlGXCKmBEEoyIWL1/2kv
+	 /6s2WT5fka/cat5ltUc884XuBN/99/gJnQNbAYKdsHWjQW1XYoIU0RqlnvvhODD1YLCl7
+	 h3Wa9xHjMA5x8MEriqgSXWWF3kDUmWDsAro0tUc+cFX5bwAGtDM5pvpZDx7eBYvZo9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us2zj+3N;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjTM8A+V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07289606A32D
-	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 14:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F54606A339
+	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 14:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us2zj+3N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E691F000DB;
-	Fri, 18 Dec 2026 14:30:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjTM8A+V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1964B1F000E8;
+	Fri, 18 Dec 2026 14:30:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797604202;
-	bh=0THZQdng5erC3p6FYvQmoPH0kvTZU8nq/s9JSY7bBgQ=;
+	s=k20260515; t=1797604244;
+	bh=SJmzRSEQg92rmqvQghwS89CNtywHb4mEF8O9liZ6uB8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Us2zj+3NHb1Q7TCr0tEbpCqV9vS+luystZ822nYrZhp5M7ITohZQGE9GglLEP0Xm2
-	 1ZLc0Tv2Qw1z4sxaArZ3MQdxRpQ9Wt8zPHijX4K+oCKXRcVPWdJTzaiavTkilYOqBq
-	 TQC+6RaH+n2rAtOGOsLxIoAAFoukAgXmB6ofk00uICdlnK37zeKo2p2kAcDxghz4Ag
-	 k2WtXaMm6iJJcqk5iAomwZts0bQB1z2mBv9vS1sPjT0B6zv1oqoZOVyIwN+pzhFhuc
-	 BapnmCzX83LuhxmloH9iHnVd+Dgrm+3JPBSVvuK28O7eKvRnlMapHRvbJHRIUYJk41
-	 qncxtnyaLrI6w==
-Message-ID: <sashiko-outbox-277931@kernel.org>
+	b=DjTM8A+Vy++AFCS3o7Ux6Q3ZnOeZ/EHnndld9c4144yC72kE9rqtxw1XzL0BrJrWo
+	 wiWNon3APIp1Rgpywm1ah8W1NlQwMHUoRqp7AgENdHv9Mg0wMUYj02fH1prcykLC9E
+	 U7XS6c9pyy0buTF8kZ8xMpyov/3f0Ph0N+vfuBZQN/8JpFCI8z7/X1z7bUD2nkmv5v
+	 Qe7JzpOBosbmIdGfPdVUfhWI0xiogPxEN3tC6dxAqNn3uNR2T8SYxa7BUJv967EmVF
+	 DmbVMrbO/U5Mu2aZSpjyL3eBKbbXDTwK88WS5olLpq1dT/iRSAN5m0j86frWBKA0c6
+	 GEAVwPN7W534g==
+Message-ID: <sashiko-outbox-277935@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v20 05/20] HID: asus: add gamepad configuration
+Subject: Re: [PATCH v20 14/20] HID: asus: add support for btn remapping
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Denis Benato" <denis.benato@linux.dev>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261218141159.123734-6-denis.benato@linux.dev>
+In-Reply-To: <20261218141159.123734-15-denis.benato@linux.dev>
 References: <20261218141159.123734-1-denis.benato@linux.dev>
- <20261218141159.123734-6-denis.benato@linux.dev>
+ <20261218141159.123734-15-denis.benato@linux.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,193 +60,176 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:30:02 +0000
+Date: Fri, 18 Dec 2026 14:30:43 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] HID: asus: 0-delay resume_work races USB runtime PM during
-  reset-resume
-- [Medium] HID: asus: unsynchronized access to ally_intf.resume_init
-- [Low] HID: asus: ally_resume_work_fn() ignores hid_asus_ally_init()
-  error
-- [Low] HID: asus: ally_set_xbox_controller() calls hid_hw_power() under
-  lock
+- [Medium] HID: asus: incomplete single-pair rollback in
+  button_remap_store()
+- [Low] HID: asus: undisclosed writable macro sysfs ABI in commit
+  message
+- [Low] HID: asus: unnecessary heap allocations for remap and macro
+  sysfs attrs
+- [Low] HID: asus: apply button mappings after gamepad mode failure in
+  ally init
 --
 
-commit 4af54d29513708ce7c5aea0b76cff9a57f48de77
+commit 2f4241a8a909a1b1aad7383a985f873f8b29d8ac
 Author: Denis Benato <denis.benato@linux.dev>
 
-HID: asus: add gamepad configuration
+> HID: asus: add support for btn remapping
+>
+> Add support for buttons remapping: the ability to assign different
+> button events to each one of the physical button on the device.
+>
+> Each button exposes a remap_available sysfs attribute listing the
+> valid remap target names for the current gamepad mode: M1 and M2
+> can be remapped to anything at any time, while other buttons may
+> only be remapped to gamepad codes in gamepad mode and keyboard,
+> mouse and media codes in desktop mode.
+>
+> When the gamepad mode is changed the firmware automatically restores
+> its internal defaults, so the software cache is refreshed to reflect
+> the hardware state.
+>
+> Co-developed-by: Luke Jones <luke@ljones.dev>
+> Signed-off-by: Luke Jones <luke@ljones.dev>
+> Signed-off-by: Denis Benato <denis.benato@linux.dev>
+> Signed-off-by: Jonathan LoBue <jlobue10@gmail.com>
 
-Add gamepad capability detection, persistent preferences storage, and the
-xbox_controller sysfs attribute for ROG Ally devices.  Wait for the MCU to
-report ready in hid_asus_ally_reset_resume() and defer re-applying stored
-settings to ally_resume_work_fn().
+[Severity: Low]
+Should the commit message also mention the new writable macro sysfs
+attribute?
+
+ally_create_button_attributes() creates a 0644 macro file in each of the
+16 button directories, ally_remap_code_valid() accepts any code for it
+regardless of gamepad_mode, and gamepad_mode_store() resets and notifies
+it alongside remap and remap_available.  Although commit "HID: asus:
+document ROG Ally sysfs attributes" later documents the macro attribute,
+this commit introduces the new userspace ABI without disclosing it.
 
 > diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 0bafb9e6151df..01d15dccbb13e 100644
+> index d412f067b324d..6d3f0ae179dd9 100644
 > --- a/drivers/hid/hid-asus.c
 > +++ b/drivers/hid/hid-asus.c
 
 [ ... ]
 
-> @@ -514,11 +530,30 @@ static void ally_release_vendor_keys(struct input_d=
-ev *input)
->  	input_sync(input);
->  }
+> @@ -1090,12 +1095,215 @@ struct ally_turbo_config {
+>  	struct ally_btn_turbo_params btn_m1;
+>  };
 > =20
-> +static int ally_get_endpoint_address(struct hid_device *hdev);
-> +static int hid_asus_ally_init(struct hid_device *hdev);
+> +struct button_remap_attr {
+> +	struct device_attribute dev_attr;
+> +	enum ally_button_id button_id;
+> +	bool is_macro;
+> +};
 > +
->  static void ally_resume_work_fn(struct work_struct *work)
->  {
->  	struct ally_intf *intf =3D container_of(work, struct ally_intf,
->  					      resume_work.work);
-> =20
-> +	/*
-> +	 * On a reset-resume of the configuration interface, re-apply the
-> +	 * stored configuration. hid_asus_ally_reset_resume() only ran the
-> +	 * ready handshake: it cannot send the commands itself because
-> +	 * reset-resume runs while the parent USB device is still
-> +	 * RPM_RESUMING, where taking a runtime PM reference would deadlock.
-> +	 * This work runs in process context, where PM is safe. Normal resumes
-> +	 * leave resume_init clear, so they only release stuck keys and never
-> +	 * wake the device just to re-send the configuration.
-> +	 */
-> +	if (ally_get_endpoint_address(intf->hdev) =3D=3D HID_ALLY_INTF_CFG_IN &&
-> +	    intf->resume_init) {
-> +		intf->resume_init =3D false;
-> +		hid_asus_ally_init(intf->hdev);
-> +	}
+> +#define to_button_remap_attr(x) container_of(x, struct button_remap_attr=
+, dev_attr)
+> +
+>  struct ally_btn_sysfs_entry {
+>  	struct attribute_group group;
+> -	struct attribute *attrs[5];
+> +	struct attribute *attrs[8];
+>  	enum ally_button_id btn;
+>  	struct device_attribute attr_turbo_period;
+>  	struct device_attribute attr_toggle_period;
+> +	struct button_remap_attr *remap_attr;
+> +	struct button_remap_attr *macro_attr;
+> +	struct device_attribute attr_remap_available;
+> +};
 
 [Severity: Low]
-Should ally_resume_work_fn() check the return value of hid_asus_ally_init()?
+Why are remap_attr and macro_attr heap-allocated separately instead of
+being embedded directly in struct ally_btn_sysfs_entry?
 
-If hid_hw_power(hdev, PM_HINT_FULLON) fails, hid_asus_ally_init() returns
-the error without logging.  Unlike hid_asus_ally_probe(), this caller clears
-intf->resume_init and discards the return value, silently leaving the
-hardware out of sync with the live sysfs attributes.
+Both attributes are always created for every entry and share the exact
+lifetime of the entries array, just like attr_turbo_period,
+attr_toggle_period, and attr_remap_available.  Embedding them by value
+avoids 32 per-probe kzalloc_obj() calls, button_remap_attr_create(), and
+the extra kfree() loops in ally_create_button_attributes() and
+ally_remove_button_attributes().
 
 [ ... ]
 
-> +static int ally_set_xbox_controller(struct hid_device *hdev, bool enable=
-d)
-> +{
-> +	const u8 payload[] =3D { enabled ?
-> +				ASUS_ALLY_XBOX_CONTROLLER_ENABLE :
-> +				ASUS_ALLY_XBOX_CONTROLLER_DISABLE };
-> +	size_t buf_len;
-> +	int ret;
+> +			/*
+> +			 * Send mapping to device with the caveat that first
+> +			 * generation devices require individual button pair updates.
+> +			 */
+> +			if (ally_prefs.is_ally_x) {
+> +				ret =3D ally_set_button_mapping(hdev, pair);
+> +				if (ret < 0) {
+> +					*target_map =3D old_code;
+> +					hid_err(hdev, "Failed to set button mapping: %d\n", ret);
+> +				}
+> +			} else {
+> +				mode_map =3D &ally_prefs.button_mappings;
+> +				for (i =3D 0; i < ARRAY_SIZE(mode_map->button_pairs); i++) {
+> +					mode_map->button_pairs[i].pair_index =3D i + 1;
+> +					ret =3D ally_set_button_mapping(hdev,
+> +								      &mode_map->button_pairs[i]);
+> +					if (ret < 0)
+> +						break;
+> +				}
 > +
-> +	if (!ally_prefs.xbox_controller_support)
-> +		return -EOPNOTSUPP;
+> +				if (ret < 0) {
+> +					*target_map =3D old_code;
 > +
-> +	u8 *buf __free(kfree) =3D ally_alloc_cmd(hdev, CMD_SET_XBOX_CONTROLLER,
-> +					       payload, sizeof(payload),
-> +					       &buf_len);
+> +					/*
+> +					 * Pairs are pushed one at a time. This pair
+> +					 * already reached the hardware when a later
+> +					 * pair is the one that failed: push it again
+> +					 * to recover the mapping presented to the user.
+> +					 */
+> +					if (i > pair_idx - 1)
+> +						ally_set_button_mapping(hdev, pair);
 > +
-> +	if (!buf)
-> +		return -ENOMEM;
-> +
-> +	ret =3D ally_gamepad_send_packet(hdev, buf, buf_len);
-
-[Severity: Low]
-Does calling ally_gamepad_send_packet() here violate the lock ordering
-documented on ally_prefs.lock?
-
-ally_set_xbox_controller() runs with ally_prefs.lock held, but
-ally_gamepad_send_packet() -> ally_dev_set_report() -> asus_kbd_set_report()
-calls hid_hw_power(hdev, PM_HINT_FULLON).  All current callers already hold
-an outer runtime PM reference so this does not deadlock today, but any
-future caller without one would self-deadlock if runtime resume invokes
-hid_asus_ally_reset_resume().  A no-PM locked helper that only takes
-asus_cmd_lock(hdev) and calls asus_kbd_set_report_locked() would match
-ally_check_capability().
-
-[ ... ]
-
-> +	rcu_read_lock();
-> +	intf =3D rcu_dereference(drvdata->ally);
-> +	if (intf)
-> +		intf->resume_init =3D true;
-> +	rcu_read_unlock();
-> +
-> +	return 0;
->  }
+> +					hid_err(hdev, "Failed to set button mapping: %d\n", ret);
+> +				}
+> +			}
 
 [Severity: Medium]
-Can this plain write to intf->resume_init race with ally_resume_work_fn()?
+Does this rollback leave the MCU button mapping table incomplete or out
+of sync with ally_prefs.button_mappings on first-generation devices?
 
-intf->resume_init is a plain bool written under rcu_read_lock() here and
-read and cleared without synchronization in ally_resume_work_fn().  Because
-resume_work is queued with a 500 ms delay in asus_resume() and is not
-cancelled on suspend, it can already be pending or running when
-hid_asus_ally_reset_resume() runs.
+When a USB transfer fails mid-loop in the !ally_prefs.is_ally_x branch,
+the recovery path only re-sends the single modified pair (and skips
+recovery entirely when 0 < i <=3D pair_idx - 1), instead of re-pushing all
+9 pairs via ally_apply_button_mappings().
 
-If resume_work is already pending on the 500 ms timer,
-schedule_delayed_work(&intf->resume_work, 0) in asus_reset_resume() returns
-false without ordering the store against the work function, so
-ally_resume_work_fn() can read a stale false value and skip
-hid_asus_ally_init().  Concurrent execution also races the plain store
-against the non-atomic check-and-clear in ally_resume_work_fn().
-
-Using atomic bitops (set_bit() and test_and_clear_bit()) or a spinlock with
-mod_delayed_work() would serialize the flag and ensure the restore runs.
+In addition, the return value of the rollback ally_set_button_mapping()
+call is ignored, so a failed recovery transfer silently leaves the MCU
+with the new mapping while the cache reverts to old_code.  The comment
+above if (ally_prefs.is_ally_x) also contradicts the branches: Ally X
+sends a single pair, whereas first-generation devices send all 9 pairs.
 
 [ ... ]
 
->  		ret =3D hid_asus_ally_reset_resume(hdev, drvdata);
->  		if (ret) {
->  			hid_err(hdev, "Failed to resume ROG Ally HID extensions: %d\n", ret);
->  			return ret;
+> @@ -3116,6 +3955,9 @@ static int hid_asus_ally_init(struct hid_device *hd=
+ev)
+>  			if (ret < 0)
+>  				hid_warn(hdev, "Failed to restore turbo parameters: %d\n", ret);
 >  		}
 > +
-> +		rcu_read_lock();
-> +		intf =3D rcu_dereference(drvdata->ally);
-> +		if (intf)
-> +			schedule_delayed_work(&intf->resume_work, 0);
-> +		rcu_read_unlock();
+> +		if (ally_prefs.initialized)
+> +			ally_apply_button_mappings(hdev);
 >  	}
+> =20
+>  	hid_hw_power(hdev, PM_HINT_NORMAL);
 
-[Severity: High]
-Can scheduling resume_work with zero delay here race USB runtime PM during
-system resume?
+[Severity: Low]
+Can hid_asus_ally_init() push button mappings for the wrong mode if
+ally_set_gamepad_mode() fails?
 
-When the ROG Ally USB device was runtime-suspended before system sleep,
-dpm_resume_early() re-enables runtime PM on udev while its runtime_status is
-still RPM_SUSPENDED.  usb_resume() then runs usb_resume_both() before
-calling pm_runtime_set_active(&udev->dev), so ally_resume_work_fn() can run
-mid-resume and call hid_hw_power(hdev, PM_HINT_FULLON):
-
-CPU0 (system resume)           CPU1 (kworker)
-usb_resume(udev)
-  usb_resume_both(..., RESUME)
-    udev->reset_resume =3D 1
-    usb_resume_interface(cfg)
-      asus_reset_resume()
-        schedule_delayed_work()
-                               ally_resume_work_fn()
-                                 hid_asus_ally_init()
-                                   hid_hw_power(FULLON)
-                                     rpm_resume(&udev->dev)
-                                       usb_runtime_resume()
-                                         usb_resume_both() <-- re-entry
-                                           udev->reset_resume =3D 0
-    usb_resume_interface(next)
-  pm_runtime_set_active(udev)
-
-When intf->dev did not use direct_complete, this re-enters usb_resume_both()
-without device_lock(&udev->dev), overlapping usb_resume_device() and
-usb_resume_interface() across the composite device and clearing
-udev->reset_resume while later interfaces are still resuming.  If intf->dev
-took direct_complete, rpm_resume() instead fails with -EACCES because
-runtime PM is still disabled on intf->dev, leaving the stored configuration
-unapplied.
-
-Because the USB device is already active during reset-resume, applying the
-stored settings directly in hid_asus_ally_reset_resume() with a no-PM locked
-helper would avoid calling hid_hw_power() from resume_work.
+Earlier in hid_asus_ally_init(), a failed ally_set_gamepad_mode() only
+logs a warning and does not prevent ally_apply_button_mappings() from
+running.  On reset-resume when the cached mode differs from the MCU
+default, a transient failure on CMD_SET_GAMEPAD_MODE would push mappings
+for a mode the controller failed to enter; gating
+ally_apply_button_mappings() on ally_set_gamepad_mode() succeeding avoids
+that mismatch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218141159.1237=
-34-1-denis.benato@linux.dev?part=3D5
+34-1-denis.benato@linux.dev?part=3D14

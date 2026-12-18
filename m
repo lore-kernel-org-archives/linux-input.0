@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629068;
-	b=X9WhywTYo7UQp8pQrQfa6ot2Sb8B5Jl8/duIRrgfo8MdYQnkewzAEC6Csb8vtcCCJ1i1
-	 TgclLq+30JyXMkRhJUYJvhDM2B4tejmtY1OrKFagVNGHlbO1d4X7krn9F30FE+JSUNySL
-	 rb2QSLEpDx2di/5feDEkdjJgbl6cap33iPtg5rlY2UnFF34ty/dRUlVfnIiFOFgnhEzPF
-	 84lLrEsEoLLapozQCoVTeT96WgwJYzg+iGKciUhybe2wyaFaVyP4na1PlkzEF9jMjb/7/
-	 Joa5KePH6O9tYZWBy/f4JhmZwUUz1CrV0lVTca8T/etb9IiMRsFS37sNvpgxt48+Ong==
+	t=1797629649;
+	b=PbciGENQyNyVmZyMZiIYU6NgOh/1bkviue4kAYkcq7mBb61SLoVIm55Q8+4a+TqzGi1b
+	 uhHODxEN8lfTnlEJRB+B0O3byJXnzZr6qGSuTYKARxZOLuBczsOF+j4Rs/R/5YNZIzvMa
+	 3Rl9YKUFKWrpkqFgr9ujE1ZUBkVDgavZuwvtpVdA+A35xYkCA4bdbNR/7YMzVxD1aBIGY
+	 LN1EYikW1D0n5+6g4YQNrL2TQE/12zKuG6TulJ2BD/pA3jcOn8Elgq8A+lrLYDaG8qCO/
+	 /652pbLh+wuvtwMFpTdMwzgcGJmb6E8AuYW7Tu6GojtkOJYmNJXeg9tjgBsaYBFMiVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629068;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=r/y9ru8ljdBUAjJeZ+kMDrMoG12izBa1EXqmPs421SU=;
-	b=gmQk+BdLLNosWXFSYuV3FR5/Lyr0VXGRVrLsATax2DoUwDH+27raETCauMOG9XzIqTTg
-	 ZQ4m+TpXwbvFeO01SHnL3jos0dTN/HxGayegHVdKoRa/9JdjSVNw4lVr6l04znqDTZozz
-	 o0Meapsh2tREVoDEgXd6vSrCUdw7Gw/XBqWhIPgL3UmeOR7tpW8u0r/ZZPBjy0svNNf8o
-	 euzaZ6rKh/q43Xj8UWyZGey2f0pKyPnuEZKBa0tHn5ZDUPlUeQZi5TLrVXV2GKWsiV4BO
-	 ad/btVkJ4C/pMEUSVJmTCFPt/Wx7roof6rSLtJqcH1Mb4dRhDrm88NiiPeLj816hZow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629649;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tiZFsVaXJnZlxAv8E8/KB7qVdi0letBjdQ6a51puev4=;
+	b=zg2FcgVyPhho6cfsDGK1t519N/BQC64db+7RE9Zxws0rjlfstgyk6iHn5NWnZrPHxNPP
+	 0W/ocaBaMPDNXKa2DAJHMfdyPHywdqXcWge0+O655sX9NV6rMQ6MZCi1V23i1hIgiPEdp
+	 F0uWzXLOTK0VOJSot3+tJEkN2d1q8EL8YO4UXV3QWKYI86X8VQIjnNmcy27mSfGkRUdat
+	 1hYP7+Qwn8qPKz4AF5umoIN+rCJawW1+PnSepsP6eVHiyfaICudP3OWv7d7P7DhrKpAsy
+	 74pLt+rc1rnAyXJZt6AIakhVkqqoHR2HOfNx0ydo8FxmptrLsz/GK7Cg8ZSpspHrcGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seobrien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rdlm1Cpf;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsEAR6e5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216A0606A32D
-	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 21:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 216A0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seobrien.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CA5606A32D
+	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 21:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rdlm1Cpf
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921db6a9009so44009056d6.3
-        for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 13:24:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797629067; x=1798233867; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r/y9ru8ljdBUAjJeZ+kMDrMoG12izBa1EXqmPs421SU=;
-        b=Rdlm1CpfsHROKTwl63KjNifr3apkRRUlaVrYsCRAfn/yKOVz2Rilq4G872GG4r3rrH
-         tk5Xmrv/6khF3dgdJ6i2YumbkhL7Eu/zJ5Y94eX/Xboq4Rvmg+f08WS97gjuTrY7Kngp
-         Kiltm9Cm/GyNH7NYB32vMW+Yl+Qc9Jmt1ZHpe6VlsTTuWjw+WafrbSIZ014wqSuuHby6
-         uVeulZTuwiqN9+p7Kj63n6XYg1sgOnprjZaBBEjh/QdzKmmckc6QG+DLPxQb7d9VHZO6
-         Sx0sDpCKzXZxIoVTOUoTPS9YFithJXyFyVHrGX39BLOb2+73yXpbzIAiXcMew/p3KFyA
-         pdJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797629067; x=1798233867;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r/y9ru8ljdBUAjJeZ+kMDrMoG12izBa1EXqmPs421SU=;
-        b=DAx5SXOWjAJjdgsztVJ1u+gcxMWW3MQaO+++Vd8728uN94QWcfMroDSoo8oYDVrrWV
-         Pvpi/683l959wSQaoG0c0MK1gpk4muB0L/lG8lyrbugsJdcupISzOIQQtKQY3ZSCGYPZ
-         RCv2+n4Pa6lMCScpOI0XkHNC5upcKEUvYwiwHLbntD3O0kqXA4Qz2vJwct+sfStwPD6i
-         XxdYUmka97HpAk3mb4N9aaJuRVDdOOkxamMTe+pM6BC/NeV4xorVUmUtzEoriqxLLS3Q
-         h33LBGSYRIXGnUx/AScKMRJdVGX5yTTtcck6s9hdXLlcUwbaGzq5gsnndspzQC4h7L2g
-         L06A==
-X-Forwarded-Encrypted: i=1; AL+hErGnqPonMmtbDP2pO2kRq7G0tN+HhO9Ez8JRPNZBG/WxFiHcvEApJzw646nVMT0DNkJneKXstlf7GwznxA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFaBPFEBvCKj6WjH9WT5B2kq8iPumPUxebD9Gs4G0gGSgR29Wo/
-	REen0x75hU7UQEc4Jj5IuGe9khS7LzF4qEa04iQ+goXomRgzZTsFhrZTsnedpVi0qa63LKZLXqq
-	mTs0XrkXLCiCz8A==
-X-Received: from qvbiv11.prod.google.com ([2002:ad4:5ceb:0:b0:924:2cd3:93f])
- (user=seobrien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:4105:b0:924:219a:2753 with SMTP id 6a1803df08f44-9246044a6e4mr64169426d6.15.1797629066941;
- Fri, 18 Dec 2026 13:24:26 -0800 (PST)
-Date: Fri, 18 Dec 2026 21:24:11 +0000
-In-Reply-To: <20261218212411.2729790-1-seobrien@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsEAR6e5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0061F000D9;
+	Fri, 18 Dec 2026 21:34:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797629649;
+	bh=tiZFsVaXJnZlxAv8E8/KB7qVdi0letBjdQ6a51puev4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jsEAR6e5jLQCdXxAcv08hPXMdWU4GryTjoBnNXfNUgsfqFMUhzKf7kqeo/7YjFOO9
+	 Lf19DxE+W0+Ximc7mrpwC1TA55JCo9b7ZSXmhzYl8zPOdj7EK8DQaU+bkawUeCC980
+	 M4Bb4iIKSuGJotDU5iti2Wgf4ksZPCNHvdJeL3oeiqaZ3kcOkC0icnaJcdvKwrYwXp
+	 9hpyKA/N6umqHzZAdbYJjM12bvT3y4X383DZ5UDM2DzLQ7ndwVc+4DAoy8dRIa25lN
+	 RL+qaKUC54AWAge8LNRlke1oxlbEkl7OBxYn3JGgIWhoo92rgfrJ3s2SRW9Qk3ZBzy
+	 JTMKVRFGfpkyg==
+Message-ID: <sashiko-outbox-278696@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] HID: haptic: restore autonomous mode on init
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?U2VhbiBPJ0JyaWVu?= <seobrien@google.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261218212411.2729790-3-seobrien@google.com>
+References: <20261218212411.2729790-1-seobrien@google.com>
+ <20261218212411.2729790-3-seobrien@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -78,58 +59,64 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261218212411.2729790-1-seobrien@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218212411.2729790-3-seobrien@google.com>
-Subject: [PATCH 2/2] HID: haptic: restore autonomous mode on init
-From: "Sean O'Brien" <seobrien@google.com>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: Angela Czubak <aczubak@google.com>, Jonathan Denose <jdenose@google.com>, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, "Sean O'Brien" <seobrien@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Fri, 18 Dec 2026 21:34:08 +0000
 
-Some haptic touchpads persist host-controlled mode across reboots. If
-such a device was previously put into host-controlled mode (Auto Trigger
-set to WAVEFORM_STOP), hid_haptic_feature_mapping() caches
-HID_HAPTIC_ORDINAL_WAVEFORMSTOP as default_auto_trigger at probe time,
-preventing switch_mode(..., HID_HAPTIC_MODE_DEVICE) from restoring
-autonomous click haptics. Even without a userspace FF_HAPTIC session,
-the touchpad remains stuck in host-controlled mode until Auto Trigger is
-explicitly written back.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: haptic: unconditional switch_mode() clobbers Auto
+  Trigger on failed GET
+--
 
-When default_auto_trigger is initialized to WAVEFORM_STOP and the device
-advertises a WAVEFORM_PRESS ordinal in its Waveform List, fall back to
-press_ordinal. Then call switch_mode(..., HID_HAPTIC_MODE_DEVICE) in
-hid_haptic_init() so the hardware starts in autonomous mode matching the
-driver's initial mode.
+commit fd0363a91547aab3f9e1973a20567cf543e9dc66
+Author: Sean O'Brien <seobrien@google.com>
 
-Fixes: ff66b8eebbab ("HID: haptic: add hid_haptic_switch_mode")
-Signed-off-by: Sean O'Brien <seobrien@google.com>
----
- drivers/hid/hid-haptic.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+HID: haptic: restore autonomous mode on init
 
-diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index 9497ecc8361af..4d2791a155aee 100644
---- a/drivers/hid/hid-haptic.c
-+++ b/drivers/hid/hid-haptic.c
-@@ -456,6 +456,15 @@ int hid_haptic_init(struct hid_device *hdev,
- 	for (r = 0; r < haptic->auto_trigger_report->maxfield; r++)
- 		parse_auto_trigger_field(haptic, haptic->auto_trigger_report->field[r]);
- 
-+	if (haptic->default_auto_trigger == HID_HAPTIC_ORDINAL_WAVEFORMSTOP &&
-+	    haptic->press_ordinal) {
-+		dev_warn(&hdev->dev,
-+			 "Auto trigger initialized to WAVEFORM_STOP, falling back to WAVEFORM_PRESS (%u)\n",
-+			 haptic->press_ordinal);
-+		haptic->default_auto_trigger = haptic->press_ordinal;
-+	}
-+	switch_mode(hdev, haptic, HID_HAPTIC_MODE_DEVICE);
-+
- 	haptic->input_dev = dev;
- 	haptic->manual_trigger_report_len =
- 		hid_report_len(haptic->manual_trigger_report);
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+This commit falls back to press_ordinal when default_auto_trigger is
+HID_HAPTIC_ORDINAL_WAVEFORMSTOP and calls switch_mode() during
+hid_haptic_init() to put the device into autonomous mode.
 
+> diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+> index 9497ecc8361af..4d2791a155aee 100644
+> --- a/drivers/hid/hid-haptic.c
+> +++ b/drivers/hid/hid-haptic.c
+> @@ -456,6 +456,15 @@ int hid_haptic_init(struct hid_device *hdev,
+>  	for (r =3D 0; r < haptic->auto_trigger_report->maxfield; r++)
+>  		parse_auto_trigger_field(haptic, haptic->auto_trigger_report->field[r]=
+);
+> =20
+> +	if (haptic->default_auto_trigger =3D=3D HID_HAPTIC_ORDINAL_WAVEFORMSTOP=
+ &&
+> +	    haptic->press_ordinal) {
+> +		dev_warn(&hdev->dev,
+> +			 "Auto trigger initialized to WAVEFORM_STOP, falling back to WAVEFORM=
+_PRESS (%u)\n",
+> +			 haptic->press_ordinal);
+> +		haptic->default_auto_trigger =3D haptic->press_ordinal;
+> +	}
+> +	switch_mode(hdev, haptic, HID_HAPTIC_MODE_DEVICE);
+
+[Severity: Medium]
+Can calling switch_mode() unconditionally here overwrite the hardware Auto
+Trigger feature report with zeros if the initial HID_REQ_GET_REPORT failed =
+or
+was skipped?
+
+hid_haptic_feature_mapping() queries auto_trigger_report via void
+hid_hw_request(), so failures go unnoticed.  With HID_QUIRK_NOGET (set by
+usbhid_parse() for boot-protocol mouse interfaces), __usbhid_submit_report()
+silently drops HID_REQ_GET_REPORT while still sending HID_REQ_SET_REPORT.
+
+When that read is skipped or fails, default_auto_trigger stays 0 (invalid,
+since haptic ordinals start at 1) and all other auto_trigger_report fields
+remain zeroed.  Previously hid_haptic_init() left firmware state untouched;
+now switch_mode() sends that zeroed report, breaking click haptics on probe.
+
+Moving switch_mode() inside the fallback branch, or guarding it on a non-ze=
+ro
+default_auto_trigger, would avoid clobbering unread feature reports.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218212411.2729=
+790-1-seobrien@google.com?part=3D2

@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.188
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603171;
-	b=iK0MlUK956p4ejLCYYqcIbFvoZbImW972AzTPjiG4fTrMbpHFzKpTUSL+P5NvtqnTkZf
-	 cHV66a1RdWBJJeoU9BBzxYUtVX9c+ykZIhBD8KynsGP+ibWyfg4Iu+DT3EeUvGWb5oRiy
-	 bShtRzJQ+nnMBPhkAVqrottHj5P7mwDFOZ/nhJvxdWuCBynP5XJ8N5cDMulYzeNQkVMal
-	 7iZmzpiGARUbleAyFPrqp2MAZA5BNioXNx+CIsIQsr+J9MAfsf/49Iy82Wu8rqIyDw92j
-	 s5b9vweUAlXLXDRUuYSL5JGtW64uY2CjqUwQrDf0gZ06V1p/gezvt4DowIh8K+rE+oQ==
+	t=1797603178;
+	b=3IzkDIwpG2PvI28bUq+zx9OjHG+ctTuQACvvmKSQ6PRPiM0vDBfZ1KA/Zg0Mraqygsvz
+	 wle7tikMiZrJfrWeuTxl17yE7tS4femX1nLggOTsZ09+mlxpXdhOC+5m/eVMpALnyppzA
+	 dEEnC7KNISdSwlA4xEM+YGPcxVaaI/IWS8o3Kz7/3FJfavSxafHMlhPnOqQJkS0vLuPdm
+	 mVaB4wfsGLhq3By2vb1njqfdF+GOZSlyLB1LkHFnYOlsXUrPC25hPXe1VjbOwewOvugYi
+	 tm2BlmlQHFL0l/nkvHOdEEdEcsPLJTK0E93r6doED9j6BEKmn0ZxnFjJePDk6N/vQRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603178;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=a3FJYgYgVgLwJqzviZHUD0g7BB0oVtqMZCzcKokJQnQ=;
-	b=rbzTTC5shnAEBsnRXZiIb8AnCRAiHIznym62ts00J8r91c6Gj5LoJ0vhV4cQ7lYXpgoE
-	 eXN3eQQsFcBaiMPlX2N7k9HCFekLN6XphJxNDJlM2r0qkxTKVWm/O8syBxDijCthHC7/5
-	 qlX+9Kob5kJ3lw+rNUbqsPAmhIzk9FYkkjWFmePHyhBBAnIU2ZEhie2VmQEP8j52dG5A8
-	 Z6oxGTfqhNQqP6RSvd2pnhSj1gqNajaTe1ADIWyJ8JgTb30eJFr84qwpNUu4mXceTf7hh
-	 FbGIB0chm1Wz0ZDhjDz/v0He3y4inXEDsLPAcslL50YiRRs9P36wbLkxp2Ck85JH84g==
+	bh=qcLDS7BTh3XUPGZefivIDzVoJAMkWGzBNG/EG2TCOXA=;
+	b=U5oL16mQQg6qwDdOKvt5toZZYU8U4iBOYfam35W/OsfaTz2ovZHefdUHPLiQFh3VxA2z
+	 60PnlC4OPiJ4S3HV12wSCQ8IW0U1lgAanHo69S0sCfpSNpi2WDdxGxMdqCICrdLuOSiSX
+	 qcq2J3nqrev/EdfZvkiYw2l0uUI6LqA2DTxIc12oyFUindB3X/Jhgo6oHJJmqcwD8oqmJ
+	 4C2HZtAbu1/NIKLaKD+N0eB70qgPk28VE0ldpHHAK644wCamMek82UJoTfA4V2LBNPvF2
+	 QAit2l+UECErzAheaxfXkEaLRsj+zG+YMxqcqGuJKcFLYlhATgSkIyiIZvFaN53/dKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tdigv5Q1;
-	arc=none smtp.remote-ip=95.215.58.108
-Received: from mta1.migadu.com (out-108.mta1.migadu.com [95.215.58.108])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mIep0t9k;
+	arc=none smtp.remote-ip=91.218.175.188
+Received: from mta0.migadu.com (out-188.mta0.migadu.com [91.218.175.188])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E60606A33B
-	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 14:12:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E60606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5445606A334
+	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 14:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5445606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tdigv5Q1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mIep0t9k
 X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jKiPjWYdJLSltMqO1RnGWpv3IhkXU73ZifJeV3koUX0=;
+DKIM-Signature: a=rsa-sha256; bh=KTdIj3Pnzpge4JeRux318TqjIzDxAkLjDuhtQ6GBwFE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797603168; v=1; x=1798207968;
- b=tdigv5Q1viTGMLii30DZbhTEc7ajscggkp8fy/qnBGWuEn606Lxn3JA12j2V78uMKcqT2o9u
- 1+7wDv7bJUuv2P8JKXilUjgjeX59gnewYOjPkO8myyJojZjYdqIVsI2XQ828Nr3RWOptvuWNFZX
- vz6DpX1wzT9zDElCw3NasnYM=
+ t=1797603175; v=1; x=1798207975;
+ b=mIep0t9k9R92fMoTPJ8BKDJQqGThZw+1t1UIg04Ym+ihWYPBsDhl4Xnh+AW7RB7N+eC88Cto
+ cZ14XfoMWev5NIL6SdqoxVRSqBqgq0/yhYocYgmJMgubNvLShOWFk5cQsTuxp66UxChNlSJotT2
+ paClmCynb06tIrMNr2QbLzXg=
 X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e61896279cd61b0;
-	Fri, 18 Dec 2026 14:12:48 +0000
-X-Mizu-Trace-ID: 9e61896279cd61b0
+Received: by smtp.migadu.com with ESMTPS id 16301ac017fbc89e;
+	Fri, 18 Dec 2026 14:12:55 +0000
+X-Mizu-Trace-ID: 16301ac017fbc89e
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v20 10/20] HID: asus: add support for response curve
-Date: Fri, 18 Dec 2026 14:11:49 +0000
-Message-ID: <20261218141159.123734-11-denis.benato@linux.dev>
+Subject: [PATCH v20 12/20] HID: asus: add support for gamepad mode
+Date: Fri, 18 Dec 2026 14:11:51 +0000
+Message-ID: <20261218141159.123734-13-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218141159.123734-1-denis.benato@linux.dev>
 References: <20261218141159.123734-1-denis.benato@linux.dev>
@@ -85,254 +85,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ROG ally devices allows configuring the response curve of both joysticks,
-therefore add the ability of userspace to modify the response curve by
-exposing relevant sysfs attributes.
+ROG Ally devices can emulate either a mouse+keyboard (desktop mode)
+or an gamepad device (xbox360 controller in ROG ally and a custom
+DInput device on newer models): add support for switching the current
+controller mode via the gamepad_mode sysfs property.
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
+Also list available models with gamepad_mode_index to align with
+other handheld drivers.
+
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
+Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- drivers/hid/hid-asus.c | 280 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 280 insertions(+)
+ drivers/hid/hid-asus.c | 137 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 136 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index d695b3a87299..f85badd0be53 100644
+index 7b2d239cf972..c4f702cf0062 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -24,6 +24,7 @@
- #include <linux/cleanup.h>
- #include <linux/compiler_attributes.h>
- #include <linux/container_of.h>
-+#include <linux/ctype.h>
- #include <linux/dmi.h>
- #include <linux/err.h>
- #include <linux/hid.h>
-@@ -962,6 +963,18 @@ static int ally_get_endpoint_address(struct hid_device *hdev)
- 	return ep->desc.bEndpointAddress;
- }
- 
-+struct ally_joystick_resp_curve_param {
-+	u8 move;
-+	u8 resp;
-+} __packed;
-+
-+struct ally_joystick_resp_curve {
-+	struct ally_joystick_resp_curve_param entry_1;
-+	struct ally_joystick_resp_curve_param entry_2;
-+	struct ally_joystick_resp_curve_param entry_3;
-+	struct ally_joystick_resp_curve_param entry_4;
-+} __packed;
-+
- /*
-  * Settings that must survive the controller powering off and coming back.
-  * No device or input pointers live here: every transfer uses the interface
-@@ -1013,6 +1026,9 @@ static struct ally_prefs {
- 
- 	u8 left_anti_deadzone;
- 	u8 right_anti_deadzone;
-+
-+	struct ally_joystick_resp_curve left_curve;
-+	struct ally_joystick_resp_curve right_curve;
- } ally_prefs = {
- 	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
+@@ -554,6 +554,20 @@ enum ally_command_codes {
+ 	CMD_SET_ANTI_DEADZONE           = 0x18,
  };
-@@ -1697,6 +1713,248 @@ static struct device_attribute dev_attr_right_joystick_anti_deadzone =
- static struct device_attribute dev_attr_right_joystick_anti_deadzone_range =
- 	__ATTR(anti_deadzone_range, 0444, right_joystick_anti_deadzone_range_show, NULL);
  
-+enum ally_joystick_side {
-+	JOYSTICK_LEFT = 0,
-+	JOYSTICK_RIGHT,
++enum ally_gamepad_mode_index {
++	ALLY_GAMEPAD_MODE_GAMEPAD = 0x01,
++	ALLY_GAMEPAD_MODE_KEYBOARD = 0x02,
 +};
 +
++static const char *const ally_gamepad_mode_text[] = {
++	"gamepad", "desktop"
++};
++
++static const u8 ally_gamepad_mode_value[] = {
++	ALLY_GAMEPAD_MODE_GAMEPAD,
++	ALLY_GAMEPAD_MODE_KEYBOARD
++};
++
+ /* Rumble magnitudes use the hardware's 0..100 intensity range. */
+ #define ALLY_FF_MAX_INTENSITY 100
+ 
+@@ -1598,6 +1612,119 @@ static struct device_attribute dev_attr_right_joystick_outer_threshold =
+ static struct device_attribute dev_attr_right_joystick_outer_threshold_range =
+ 	__ATTR(outer_threshold_range, 0444, right_joystick_outer_threshold_range_show, NULL);
+ 
 +/**
-+ * ally_set_joystick_resp_curve() - Set a joystick response curve
++ * ally_set_gamepad_mode() - Set the gamepad operating mode
 + * @hdev: HID device the command packet is sent on
-+ * @side: joystick to program, %JOYSTICK_LEFT or %JOYSTICK_RIGHT
-+ * @curve: response curve to apply
++ * @mode: %ALLY_GAMEPAD_MODE_GAMEPAD or %ALLY_GAMEPAD_MODE_KEYBOARD
 + *
 + * Context: Caller holds ally_prefs.lock.
 + * Return: 0 on success, negative errno on failure.
 + */
-+static int ally_set_joystick_resp_curve(struct hid_device *hdev,
-+					enum ally_joystick_side side,
-+					struct ally_joystick_resp_curve *curve)
++static int ally_set_gamepad_mode(struct hid_device *hdev, u8 mode)
 +{
-+	const u8 payload[] = {
-+		side,
-+		curve->entry_1.move, curve->entry_1.resp,
-+		curve->entry_2.move, curve->entry_2.resp,
-+		curve->entry_3.move, curve->entry_3.resp,
-+		curve->entry_4.move, curve->entry_4.resp
-+	};
++	const u8 payload[] = { mode };
 +	size_t buf_len;
 +	int ret;
 +
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_RESP_CURVE, payload,
-+						sizeof(payload), &buf_len);
++	if (mode < ALLY_GAMEPAD_MODE_GAMEPAD || mode > ALLY_GAMEPAD_MODE_KEYBOARD) {
++		hid_err(hdev, "Invalid gamepad mode: %u\n", mode);
++		return -EINVAL;
++	}
 +
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_GAMEPAD_MODE,
++					       payload, sizeof(payload),
++					       &buf_len);
 +	if (!buf)
 +		return -ENOMEM;
 +
 +	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
-+
-+	/*
-+	 * Previous function returns the number of bytes sent, or a negative error code.
-+	 * From this function I only need either success or the failure.
-+	 */
-+	return ret < 0 ? ret : 0;
-+}
-+
-+static bool ally_resp_curve_is_valid(const struct ally_joystick_resp_curve *curve)
-+{
-+	return curve->entry_1.move < curve->entry_2.move &&
-+		curve->entry_2.move < curve->entry_3.move &&
-+		curve->entry_3.move < curve->entry_4.move;
-+}
-+
-+/* Linear curve. */
-+static const struct ally_joystick_resp_curve ally_linear_curve = {
-+	.entry_1 = { .move = 0,   .resp = 0 },
-+	.entry_2 = { .move = 33,  .resp = 33 },
-+	.entry_3 = { .move = 66,  .resp = 66 },
-+	.entry_4 = { .move = 100, .resp = 100 },
-+};
-+
-+static void ally_curve_defaults(void)
-+{
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	if (ally_prefs.initialized)
-+		return;
-+
-+	ally_prefs.left_curve = ally_linear_curve;
-+	ally_prefs.right_curve = ally_linear_curve;
-+}
-+
-+/* Indexed by enum ally_joystick_side */
-+static struct ally_joystick_resp_curve * const ally_resp_curves[] = {
-+	[JOYSTICK_LEFT]  = &ally_prefs.left_curve,
-+	[JOYSTICK_RIGHT] = &ally_prefs.right_curve,
-+};
-+
-+static ssize_t response_curve_show(enum ally_joystick_side side, char *buf)
-+{
-+	const struct ally_joystick_resp_curve *curve = ally_resp_curves[side];
-+
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	if (!ally_prefs.resp_curve_support)
-+		return -EOPNOTSUPP;
-+
-+	return sysfs_emit(buf, "%u %u %u %u %u %u %u %u\n",
-+				curve->entry_1.move, curve->entry_1.resp,
-+				curve->entry_2.move, curve->entry_2.resp,
-+				curve->entry_3.move, curve->entry_3.resp,
-+				curve->entry_4.move, curve->entry_4.resp);
-+}
-+
-+/**
-+ * ally_parse_u8_token() - Parse one decimal u8 from a sysfs write
-+ * @buf: write buffer
-+ * @count: number of bytes in @buf
-+ * @pos: offset in @buf to start scanning at; on success it is advanced to
-+ *       the first byte after the token
-+ * @val: where the parsed value is stored; only written on success
-+ *
-+ * Skips leading whitespace, then parses an optional '+' followed by one or
-+ * more decimal digits. The token, sign included, may be at most 15 characters
-+ * long and its value must fit in a u8. The token must be followed by
-+ * whitespace or by the end of the buffer: "0+0" is one malformed token,
-+ * not two valid ones.
-+ *
-+ * The scan is bounded by @count, not by a terminating NUL, so an embedded NUL
-+ * is a byte in the write, not the end of the buffer.
-+ *
-+ * Return: 0 on success, -%EINVAL if there is no number at @pos, the token is
-+ * too long, not properly terminated, or the value does not fit in a u8.
-+ * On failure @pos is left at an unspecified offset.
-+ */
-+static int ally_parse_u8_token(const char *buf, size_t count, size_t *pos, u8 *val)
-+{
-+	char token[16];
-+	size_t n = 0;
-+
-+	while (*pos < count && isspace((unsigned char)buf[*pos]))
-+		(*pos)++;
-+
-+	if (*pos < count && buf[*pos] == '+')
-+		token[n++] = buf[(*pos)++];
-+
-+	if (*pos >= count || !isdigit((unsigned char)buf[*pos]))
-+		return -EINVAL;
-+
-+	while (*pos < count && isdigit((unsigned char)buf[*pos])) {
-+		if (n >= sizeof(token) - 1)
-+			return -EINVAL;
-+		token[n++] = buf[(*pos)++];
++	if (ret < 0) {
++		hid_err(hdev, "Failed to set gamepad mode: %d\n", ret);
++		return ret;
 +	}
 +
-+	/* Enforce whitespace separation between tokens. */
-+	if (*pos < count && !isspace((unsigned char)buf[*pos]))
-+		return -EINVAL;
-+
-+	token[n] = '\0';
-+
-+	return kstrtou8(token, 10, val) ? -EINVAL : 0;
++	return 0;
 +}
 +
-+static ssize_t response_curve_store(struct device *dev,
-+				    enum ally_joystick_side side,
-+					const char *group, const char *buf,
-+					size_t count)
++static ssize_t gamepad_mode_show(struct device *dev, struct device_attribute *attr,
++				 char *buf)
++{
++	u8 mode_byte;
++	int i;
++
++	guard(mutex)(&ally_prefs.lock);
++
++	mode_byte = ally_prefs.gamepad_mode;
++	for (i = 0; i < ARRAY_SIZE(ally_gamepad_mode_value); i++) {
++		if (ally_gamepad_mode_value[i] == mode_byte)
++			return sysfs_emit(buf, "%s\n", ally_gamepad_mode_text[i]);
++	}
++
++	/*
++	 * The recorded mode only comes from the table above: an unknown
++	 * byte means memory corruption, not a userspace-visible value.
++	 */
++	return -EIO;
++}
++
++static ssize_t gamepad_mode_store(struct device *dev, struct device_attribute *attr,
++				  const char *buf, size_t count)
 +{
 +	struct hid_device *hdev = to_hid_device(dev);
-+	struct ally_joystick_resp_curve curve;
-+	size_t pos = 0;
-+	int ret, i;
-+	u8 v[8];
++	u8 mode_byte;
++	int mode, ret;
 +
-+	/*
-+	 * Parse and validate the whole curve before taking the lock: a
-+	 * write is all-or-nothing and a rejected one must leave the
-+	 * recorded curve untouched.
-+	 */
-+	for (i = 0; i < ARRAY_SIZE(v); i++) {
-+		ret = ally_parse_u8_token(buf, count, &pos, &v[i]);
-+		if (ret || v[i] > 100)
-+			return -EINVAL;
-+	}
++	mode = sysfs_match_string(ally_gamepad_mode_text, buf);
++	if (mode < 0)
++		return mode;
 +
-+	for (; pos < count; pos++)
-+		if (!isspace((unsigned char)buf[pos]))
-+			return -EINVAL;
-+
-+	curve = (struct ally_joystick_resp_curve) {
-+		.entry_1 = { .move = v[0], .resp = v[1] },
-+		.entry_2 = { .move = v[2], .resp = v[3] },
-+		.entry_3 = { .move = v[4], .resp = v[5] },
-+		.entry_4 = { .move = v[6], .resp = v[7] },
-+	};
-+
-+	if (!ally_resp_curve_is_valid(&curve))
-+		return -EINVAL;
++	/* The text index maps to the byte the MCU accepts. */
++	mode_byte = ally_gamepad_mode_value[mode];
 +
 +	ret = hid_hw_power(hdev, PM_HINT_FULLON);
 +	if (ret < 0)
 +		return ret;
 +
 +	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!ally_prefs.resp_curve_support) {
-+			ret = -EOPNOTSUPP;
-+		} else {
-+			ret = ally_set_joystick_resp_curve(hdev, side, &curve);
-+			if (ret < 0)
-+				hid_err(hdev, "Failed to set joystick response curve: %d\n",
-+					ret);
-+			else
-+				*ally_resp_curves[side] = curve;
-+		}
++		ret = ally_set_gamepad_mode(hdev, mode_byte);
++		if (ret >= 0)
++			ally_prefs.gamepad_mode = mode_byte;
 +	}
 +
 +	hid_hw_power(hdev, PM_HINT_NORMAL);
@@ -340,98 +213,65 @@ index d695b3a87299..f85badd0be53 100644
 +	if (ret < 0)
 +		return ret;
 +
-+	sysfs_notify(&dev->kobj, group, "response_curve");
++	hid_dbg(hdev, "Set gamepad mode to %s\n", ally_gamepad_mode_text[mode]);
++	sysfs_notify(&dev->kobj, NULL, "gamepad_mode");
 +
 +	return count;
 +}
 +
-+/* Generates <side>_response_curve_{show,store}. */
-+#define ALLY_RESP_CURVE_FUNCS(side, SIDE)						\
-+static ssize_t side##_response_curve_show(struct device *dev,				\
-+						struct device_attribute *attr,		\
-+						char *buf)					\
-+{											\
-+	return response_curve_show(JOYSTICK_##SIDE, buf);				\
-+}											\
-+											\
-+static ssize_t side##_response_curve_store(struct device *dev,				\
-+						struct device_attribute *attr,		\
-+						const char *buf, size_t count)		\
-+{											\
-+	return response_curve_store(dev, JOYSTICK_##SIDE,				\
-+					#side "_joystick_axis", buf, count);		\
-+}
-+
-+ALLY_RESP_CURVE_FUNCS(left, LEFT)
-+ALLY_RESP_CURVE_FUNCS(right, RIGHT)
-+
-+static ssize_t response_curve_index_show(struct device *dev,
-+					 struct device_attribute *attr, char *buf)
++static ssize_t gamepad_mode_index_show(struct device *dev,
++				       struct device_attribute *attr, char *buf)
 +{
-+	return sysfs_emit(buf,
-+			  "move_1 resp_1 move_2 resp_2 move_3 resp_3 move_4 resp_4\n");
++	ssize_t len = 0;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(ally_gamepad_mode_text); i++) {
++		if (!ally_gamepad_mode_text[i] || ally_gamepad_mode_text[i][0] == '\0')
++			continue;
++
++		len += sysfs_emit_at(buf, len, "%s ", ally_gamepad_mode_text[i]);
++	}
++
++	/* Replace the last space with a newline. */
++	if (len > 0)
++		buf[len - 1] = '\n';
++
++	return len;
 +}
 +
-+static struct device_attribute dev_attr_left_response_curve =
-+	__ATTR(response_curve, 0644, left_response_curve_show,
-+	       left_response_curve_store);
-+static struct device_attribute dev_attr_right_response_curve =
-+	__ATTR(response_curve, 0644, right_response_curve_show,
-+	       right_response_curve_store);
-+static struct device_attribute dev_attr_left_response_curve_index =
-+	__ATTR(response_curve_index, 0444, response_curve_index_show, NULL);
-+static struct device_attribute dev_attr_right_response_curve_index =
-+	__ATTR(response_curve_index, 0444, response_curve_index_show, NULL);
++static DEVICE_ATTR_RW(gamepad_mode);
++static DEVICE_ATTR_RO(gamepad_mode_index);
 +
- static struct attribute *left_joystick_axis_attrs[] = {
- 	&dev_attr_left_joystick_inner_threshold.attr,
- 	&dev_attr_left_joystick_outer_threshold.attr,
-@@ -1704,6 +1962,8 @@ static struct attribute *left_joystick_axis_attrs[] = {
- 	&dev_attr_left_joystick_outer_threshold_range.attr,
- 	&dev_attr_left_joystick_anti_deadzone.attr,
- 	&dev_attr_left_joystick_anti_deadzone_range.attr,
-+	&dev_attr_left_response_curve.attr,
-+	&dev_attr_left_response_curve_index.attr,
+ /**
+  * ally_set_anti_deadzone() - Send the joystick anti-deadzone values to the device
+  * @hdev: HID device the packet is sent on
+@@ -2136,6 +2263,8 @@ static const struct attribute_group *const ally_cal_attr_groups[] = {
+ 
+ static struct attribute *ally_config_attrs[] = {
+ 	&dev_attr_xbox_controller.attr,
++	&dev_attr_gamepad_mode.attr,
++	&dev_attr_gamepad_mode_index.attr,
  	NULL
  };
  
-@@ -1714,6 +1974,8 @@ static struct attribute *right_joystick_axis_attrs[] = {
- 	&dev_attr_right_joystick_outer_threshold_range.attr,
- 	&dev_attr_right_joystick_anti_deadzone.attr,
- 	&dev_attr_right_joystick_anti_deadzone_range.attr,
-+	&dev_attr_right_response_curve.attr,
-+	&dev_attr_right_response_curve_index.attr,
- 	NULL
- };
- 
-@@ -1873,6 +2135,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
- 	ally_vibration_defaults();
- 	ally_joystick_defaults();
- 	ally_trigger_defaults();
-+	ally_curve_defaults();
+@@ -2171,7 +2300,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
  
  	scoped_guard(mutex, &ally_prefs.lock) {
  		if (!ally_prefs.initialized) {
-@@ -2199,6 +2462,23 @@ static int hid_asus_ally_init(struct hid_device *hdev)
+-			ally_prefs.gamepad_mode = 0x01;
++			ally_prefs.gamepad_mode = ALLY_GAMEPAD_MODE_GAMEPAD;
+ 			ally_prefs.xbox_controller_enabled = true;
+ 			ally_prefs.initialized = true;
+ 		}
+@@ -2617,6 +2746,12 @@ static int hid_asus_ally_init(struct hid_device *hdev)
  			if (ret < 0)
- 				hid_warn(hdev, "Failed to restore anti-deadzone: %d\n", ret);
+ 				hid_warn(hdev, "Failed to restore right response curve: %d\n", ret);
  		}
 +
-+		/*
-+		 * The MCU does not keep the response curve across a reset.
-+		 * A sysfs write validates the curve before it is recorded, so the
-+		 * cache always holds one the controller accepted.
-+		 */
-+		if (ally_prefs.initialized && ally_prefs.resp_curve_support) {
-+			ret = ally_set_joystick_resp_curve(hdev, JOYSTICK_LEFT,
-+							   &ally_prefs.left_curve);
++		if (ally_prefs.initialized) {
++			ret = ally_set_gamepad_mode(hdev, ally_prefs.gamepad_mode);
 +			if (ret < 0)
-+				hid_warn(hdev, "Failed to restore left response curve: %d\n", ret);
-+
-+			ret = ally_set_joystick_resp_curve(hdev, JOYSTICK_RIGHT,
-+							   &ally_prefs.right_curve);
-+			if (ret < 0)
-+				hid_warn(hdev, "Failed to restore right response curve: %d\n", ret);
++				hid_warn(hdev, "Failed to restore gamepad mode: %d\n", ret);
 +		}
  	}
  

@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629649;
-	b=PbciGENQyNyVmZyMZiIYU6NgOh/1bkviue4kAYkcq7mBb61SLoVIm55Q8+4a+TqzGi1b
-	 uhHODxEN8lfTnlEJRB+B0O3byJXnzZr6qGSuTYKARxZOLuBczsOF+j4Rs/R/5YNZIzvMa
-	 3Rl9YKUFKWrpkqFgr9ujE1ZUBkVDgavZuwvtpVdA+A35xYkCA4bdbNR/7YMzVxD1aBIGY
-	 LN1EYikW1D0n5+6g4YQNrL2TQE/12zKuG6TulJ2BD/pA3jcOn8Elgq8A+lrLYDaG8qCO/
-	 /652pbLh+wuvtwMFpTdMwzgcGJmb6E8AuYW7Tu6GojtkOJYmNJXeg9tjgBsaYBFMiVA==
+	t=1797630260;
+	b=DWVyHru7TIQlbNJnB1zK0lHqVYQRkXQRYd0rJ2EZjRqhn14P5YuL5eITio9r4GNuiPyo
+	 deHKfqg/9oUIepF4ffNLe31xo/7D1TqYR7soqIZhiJ5mD9XXtiX4mXadvl7sww2ytJcoF
+	 52efMsqQUfrG3fhjV845pK3HPRWGwHVp5COC2NwAckQVlhJG7bmNg5mMZ4pmT/TQo9QdT
+	 c4RJExzLRCBP3L+G78RcuK8mKARQXbji0A9zphWen4AZGDH3ldErv7rMZmTh86spoZPMX
+	 CL2u5j4d9oWFUQmBmJ3KrRvUCioEgthw8ffL+MbcwXgI5RoOt2KnSCFarLZpZJV6/eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629649;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tiZFsVaXJnZlxAv8E8/KB7qVdi0letBjdQ6a51puev4=;
-	b=zg2FcgVyPhho6cfsDGK1t519N/BQC64db+7RE9Zxws0rjlfstgyk6iHn5NWnZrPHxNPP
-	 0W/ocaBaMPDNXKa2DAJHMfdyPHywdqXcWge0+O655sX9NV6rMQ6MZCi1V23i1hIgiPEdp
-	 F0uWzXLOTK0VOJSot3+tJEkN2d1q8EL8YO4UXV3QWKYI86X8VQIjnNmcy27mSfGkRUdat
-	 1hYP7+Qwn8qPKz4AF5umoIN+rCJawW1+PnSepsP6eVHiyfaICudP3OWv7d7P7DhrKpAsy
-	 74pLt+rc1rnAyXJZt6AIakhVkqqoHR2HOfNx0ydo8FxmptrLsz/GK7Cg8ZSpspHrcGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630260;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=uYgDBfVC2Lgj1sKzX8qKPnsFUp7kXjL5DDU5sKP4d88=;
+	b=HLEBhqHcF5GE7xQdBEbQzk8ov/ASTcuDr6dt0ykx3RBWqFtO68EKut+o035ca2EMnAE/
+	 H611guisdd4JJlFhAouJFn4nNMLkqYU5UgazI+u1h/tMnhdzb5RZ40UxtQ+1Gp8EM3lnO
+	 c/3ceOnTty5sebc33W4QJPmyNcWVQWTe+BwsvdQXEybnCKhF5ui8yxKhH3yhKb0gbJYHA
+	 f6xVl4Cl6iec3JuAb9/9wCPQIO22s6SfUKmkBauZtYyxUrPuU8biGJNwjeCRhEINnpz5X
+	 Ng44N668AbdERg1YB9m2iLCOHIYIA3G5FKU7LSacXCUVF/08De8FtJjQ6YKTlnF/uWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsEAR6e5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="RbX46/I6";
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CA5606A32D
-	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 21:34:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC609606A32D
+	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 21:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC609606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsEAR6e5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0061F000D9;
-	Fri, 18 Dec 2026 21:34:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797629649;
-	bh=tiZFsVaXJnZlxAv8E8/KB7qVdi0letBjdQ6a51puev4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jsEAR6e5jLQCdXxAcv08hPXMdWU4GryTjoBnNXfNUgsfqFMUhzKf7kqeo/7YjFOO9
-	 Lf19DxE+W0+Ximc7mrpwC1TA55JCo9b7ZSXmhzYl8zPOdj7EK8DQaU+bkawUeCC980
-	 M4Bb4iIKSuGJotDU5iti2Wgf4ksZPCNHvdJeL3oeiqaZ3kcOkC0icnaJcdvKwrYwXp
-	 9hpyKA/N6umqHzZAdbYJjM12bvT3y4X383DZ5UDM2DzLQ7ndwVc+4DAoy8dRIa25lN
-	 RL+qaKUC54AWAge8LNRlke1oxlbEkl7OBxYn3JGgIWhoo92rgfrJ3s2SRW9Qk3ZBzy
-	 JTMKVRFGfpkyg==
-Message-ID: <sashiko-outbox-278696@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] HID: haptic: restore autonomous mode on init
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?U2VhbiBPJ0JyaWVu?= <seobrien@google.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261218212411.2729790-3-seobrien@google.com>
-References: <20261218212411.2729790-1-seobrien@google.com>
- <20261218212411.2729790-3-seobrien@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RbX46/I6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=uY
+	gDBfVC2Lgj1sKzX8qKPnsFUp7kXjL5DDU5sKP4d88=; b=RbX46/I6Oxg91I5ZTc
+	0sCmWMWrvAwg2UCaca2XeqzCgv5PfoRl6pidRFcJTur/8Ess1qDkswUijC9zbYpC
+	ejrDH8xBNHLMwwdyzlUmox2LjWQNKeTGbKTgVxrDf+0NvDklnvy5wveLZflAFNyp
+	wOwkRm4j9sT+kF+Q2C52+pvWQ=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wC3UzchqSVrXf7IPg--.27805S2;
+	Sat, 19 Dec 2026 05:44:01 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: jikos@kernel.org
+Cc: bentiss@kernel.org,
+	linux-input@vger.kernel.org
+Subject: [PATCH] HID: core: limit aggregate field allocations
+Date: Fri, 18 Dec 2026 21:44:00 +0000
+Message-Id: <20261218214400.560109-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,63 +59,120 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 21:34:08 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wC3UzchqSVrXf7IPg--.27805S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWw4UJF4xtw4rWrWrtw4DXFb_yoWrWr1fpF
+	WkG3ZxKrW5tFZF9r15Jr1UAFyYgw4xJFyUZry7K34a9Fnxtr1kG3929ry5XrWqvr48KFyD
+	Gr1UX39xCayjvw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UHnQbUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8gKWpGslqSJIkQAA3e
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] HID: haptic: unconditional switch_mode() clobbers Auto
-  Trigger on failed GET
---
+The HID parser limits descriptor size, report size, and fields per report,
+but it does not bound the aggregate memory consumed by field allocations.
+A descriptor can repeat large usage and value arrays across report IDs while
+keeping each individual report within HID_MAX_BUFFER_SIZE.
 
-commit fd0363a91547aab3f9e1973a20567cf543e9dc66
-Author: Sean O'Brien <seobrien@google.com>
+A 3583-byte descriptor with 255 report IDs and three 10,920-entry Feature
+fields per report consumes about 383 MiB of unreclaimable slab on a 2-GiB
+x86-64 guest while the UHID device is registered. USB HID devices use the
+same parser.
 
-HID: haptic: restore autonomous mode on init
+Track the allocator-rounded size of each field allocation and reject the
+descriptor once the total exceeds 16 MiB. hid_open_report() already unwinds
+fields allocated before a parse error.
 
-This commit falls back to press_ordinal when default_auto_trigger is
-HID_HAPTIC_ORDINAL_WAVEFORMSTOP and calls switch_mode() during
-hid_haptic_init() to put the device into autonomous mode.
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested: x86-64 QEMU/KVM; oversized descriptor rejected; Report Count 16 and
+256 controls accepted; bzImage build; checkpatch.
+Reproduction material: https://gist.github.com/shaos26/fc1438aa055d6b3843a2d60f720775ca
 
-> diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-> index 9497ecc8361af..4d2791a155aee 100644
-> --- a/drivers/hid/hid-haptic.c
-> +++ b/drivers/hid/hid-haptic.c
-> @@ -456,6 +456,15 @@ int hid_haptic_init(struct hid_device *hdev,
->  	for (r =3D 0; r < haptic->auto_trigger_report->maxfield; r++)
->  		parse_auto_trigger_field(haptic, haptic->auto_trigger_report->field[r]=
-);
-> =20
-> +	if (haptic->default_auto_trigger =3D=3D HID_HAPTIC_ORDINAL_WAVEFORMSTOP=
- &&
-> +	    haptic->press_ordinal) {
-> +		dev_warn(&hdev->dev,
-> +			 "Auto trigger initialized to WAVEFORM_STOP, falling back to WAVEFORM=
-_PRESS (%u)\n",
-> +			 haptic->press_ordinal);
-> +		haptic->default_auto_trigger =3D haptic->press_ordinal;
-> +	}
-> +	switch_mode(hdev, haptic, HID_HAPTIC_MODE_DEVICE);
+ drivers/hid/hid-core.c | 28 +++++++++++++++++++++++-----
+ include/linux/hid.h    |  2 ++
+ 2 files changed, 25 insertions(+), 5 deletions(-)
 
-[Severity: Medium]
-Can calling switch_mode() unconditionally here overwrite the hardware Auto
-Trigger feature report with zeros if the initial HID_REQ_GET_REPORT failed =
-or
-was skipped?
+diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+index 4a47deb9d833f..5ff5d6fd6f213 100644
+--- a/drivers/hid/hid-core.c
++++ b/drivers/hid/hid-core.c
+@@ -14,6 +14,7 @@
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/module.h>
++#include <linux/err.h>
+ #include <linux/slab.h>
+ #include <linux/init.h>
+ #include <linux/kernel.h>
+@@ -41,6 +42,9 @@
+ 
+ #define DRIVER_DESC "HID core driver"
+ 
++/* Bound the memory expansion caused by Report Count across all fields. */
++#define HID_MAX_FIELD_MEMORY (16 * 1024 * 1024)
++
+ static int hid_ignore_special_drivers = 0;
+ module_param_named(ignore_special_drivers, hid_ignore_special_drivers, int, 0600);
+ MODULE_PARM_DESC(ignore_special_drivers, "Ignore any special drivers and handle all devices by generic driver");
+@@ -121,21 +125,33 @@ EXPORT_SYMBOL_GPL(hid_register_report);
+  * Register a new field for this report.
+  */
+ 
+-static struct hid_field *hid_register_field(struct hid_report *report, unsigned usages)
++static struct hid_field *hid_register_field(struct hid_parser *parser,
++					    struct hid_report *report,
++					    unsigned int usages)
+ {
+ 	struct hid_field *field;
++	size_t size, alloc_size;
+ 
+ 	if (report->maxfield == HID_MAX_FIELDS) {
+ 		hid_err(report->device, "too many fields in report\n");
+ 		return NULL;
+ 	}
+ 
+-	field = kvzalloc((sizeof(struct hid_field) +
+-			  usages * sizeof(struct hid_usage) +
+-			  3 * usages * sizeof(unsigned int)), GFP_KERNEL);
++	size = sizeof(*field) + usages * sizeof(struct hid_usage) +
++	       3 * usages * sizeof(unsigned int);
++	alloc_size = kmalloc_size_roundup(size);
++
++	if (alloc_size > HID_MAX_FIELD_MEMORY - parser->field_memory) {
++		hid_err(report->device,
++			"report descriptor exceeds field memory limit\n");
++		return ERR_PTR(-E2BIG);
++	}
++
++	field = kvzalloc(size, GFP_KERNEL);
+ 	if (!field)
+ 		return NULL;
+ 
++	parser->field_memory += alloc_size;
+ 	field->index = report->maxfield++;
+ 	report->field[field->index] = field;
+ 	field->usage = (struct hid_usage *)(field + 1);
+@@ -337,7 +353,9 @@ static int hid_add_field(struct hid_parser *parser, unsigned report_type, unsign
+ 	usages = max_t(unsigned, parser->local.usage_index,
+ 				 parser->global.report_count);
+ 
+-	field = hid_register_field(report, usages);
++	field = hid_register_field(parser, report, usages);
++	if (IS_ERR(field))
++		return PTR_ERR(field);
+ 	if (!field)
+ 		return 0;
+ 
+diff --git a/include/linux/hid.h b/include/linux/hid.h
+index 8d17b741638c9..759c8c0a133e4 100644
+--- a/include/linux/hid.h
++++ b/include/linux/hid.h
+@@ -795,6 +795,8 @@ struct hid_parser {
+ 	unsigned int          collection_stack_size;
+ 	struct hid_device    *device;
+ 	unsigned int          scan_flags;
++	/* Total memory used by allocated fields. */
++	size_t                field_memory;
+ };
+ 
+ struct hid_class_descriptor {
 
-hid_haptic_feature_mapping() queries auto_trigger_report via void
-hid_hw_request(), so failures go unnoticed.  With HID_QUIRK_NOGET (set by
-usbhid_parse() for boot-protocol mouse interfaces), __usbhid_submit_report()
-silently drops HID_REQ_GET_REPORT while still sending HID_REQ_SET_REPORT.
-
-When that read is skipped or fails, default_auto_trigger stays 0 (invalid,
-since haptic ordinals start at 1) and all other auto_trigger_report fields
-remain zeroed.  Previously hid_haptic_init() left firmware state untouched;
-now switch_mode() sends that zeroed report, breaking click haptics on probe.
-
-Moving switch_mode() inside the fallback branch, or guarding it on a non-ze=
-ro
-default_auto_trigger, would avoid clobbering unread feature reports.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218212411.2729=
-790-1-seobrien@google.com?part=3D2

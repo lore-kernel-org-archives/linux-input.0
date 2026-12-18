@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797562860;
-	b=WU+Ttj/LcBcJXypPwu/pFH4ro/VzUmLs22wS6uERNq8PxTXoao0oTv5yLdiMVXBmiClx
-	 3Ia0OJnXIqOMR4tQOjZab2g1H0a99fbvY2cyu6D1GNN6pRDFJTpS74bSKlx/1u3wJTQwS
-	 qmxQ1F4Cviy7cbgJk6M8UzRaUhL/n5E6/5dWo4h39S1c1ecc7UzVNZA7/qwWecSUEnN6F
-	 UWniNSHNu8L+ARNU4sRfeIAx3xWKjwOjxQcG9Jg7g/dcTtzJGhCykMae6KhPHyXnVp/m5
-	 vVhpnoZ10wZWv6K5uGiSiTFCUrFU/JlPtTg6S3BgDb5x3rGXcrrjwfKC/4uymW3FrWw==
+	t=1797562863;
+	b=a1FfakeGumFev3E/ZzisYy+zOOEZ167+FgUh98L9NVBhch39+Baxqh/KiBRF52oi5kJt
+	 vNYnDMkL6UJ/N2DwcmOJWr8AQp6QybmObbmqgI9ErcMiVXlHhaH1dm/VCR8ui8qMxwH0F
+	 jpbUwVe9uugfPX/TEs2crthFm8MVzp1WCDImWyspeFL3HEsTH+WCSBgeYN7lPRauQ1aw8
+	 votzOnLRPqY1KKcV4m28572hzF9s41HcKSmf4JtwJ4RxWA2ZKr6jiXG1MkZ4xwzQ4mF0c
+	 1o5co8O8A1VJD0x3FJEdMHK9Xn34OoSsW2q6iZ3LHDSgtHIcuBzpGb9SSSLldgfMC7Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562863;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
@@ -29,73 +29,73 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=/U08JWKmCWPyp2ATvqgBzmX7zH/E5L7k5QO3fZbpbxk=;
-	b=uKbMcJhIWCBWN42yI/rLRyZgUNyNc+nrC73cvpJZaTyLBuDbAdDxkGZDTyGChqNsRKkw
-	 tqQjZinapxERmUEw66sIA7nQkM7vVl5StveueLhyj0zwx+3mw//DAoTyXV91I7fDQa27c
-	 ywsDZDjd/0wOomn7m2hZERIBIZ0ZHHxPTfijEhRm4Dh9zT0GXmAG3e/ZL0MZ6DiAF1kPS
-	 EUK5FYTp3xpRhac3PSpgWbpRUvXJcuOoxwAVKjxtUSyI7TrVNCtlY30EFJxi89uuHs8u9
-	 AUfkKtkIHsm/9A5Qzuh453TIum7UZo/X29XPIjWoDIK5IjNPpqGDSuCwE2H38ksccGQ==
+	bh=796MAbCxdG0obRlSDKx7MEcsyq6R+3os+GaJbw1m6lA=;
+	b=EM/9kxaPeBJ4hpwAJ1vb/+h8xn0BgzIgQ6KwQN6gKFK+dlymblbA60tCdXoLV1Or9XSY
+	 aJjHpdi7I7nnC37RkATjX9lNSKTM9Q2F1NvA+pefG3TqnNczSa2P6yHD15uHOh6lid2aB
+	 cBxUoY+JFykTjWOUJdbo7886xF/D/AiTJWLkX0B8yTsPaD2eCH4KSnQq8wctQewFinPB+
+	 ZGfXKYTMdjFqJ1k5ZBc+V/SyHIS0ww17NNuQmxPpf4SrNB1gggon8n+MErVIagGm7ctvl
+	 JojiRxXNaZLejUT4v6fameof/puS2I2ytGxp9TV/UuPiBeZEKrXdzXHCfY+gBcakSEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="iS+lQh/W";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EJNYo+xH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A3C606A31D;
-	Fri, 18 Dec 2026 03:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4A3C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3B5606A32D;
+	Fri, 18 Dec 2026 03:01:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA3B5606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iS+lQh/W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EJNYo+xH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797562859; x=1829098859;
+  t=1797562864; x=1829098864;
   h=from:to:cc:subject:date:message-id:references:
    in-reply-to:content-transfer-encoding:mime-version;
-  bh=/U08JWKmCWPyp2ATvqgBzmX7zH/E5L7k5QO3fZbpbxk=;
-  b=iS+lQh/WOUnQQClv9zENypHmvhNWIMRro4G6W60vDj8akz7CQIW/XIPU
-   8wyjT4gFUqmsyZ3OgBStRGz93dBrMfXJ7rUSZbjsmqS+qvwVXrKn7ozmY
-   lmLXaqJsdEJupnbq/MKCwl4RiXhi6pJ6ZGPw71js8+N9Al1uCmZu7eJ/n
-   Ij+pcKKPEsWbjnM2/gtIhAE3dT+dGRnMKHzdEptKoBFlZVyLpHO9VlGT7
-   9E1YwP6J8GezWjH/8iOVFkKpaK+AUo8F3mqd3rYimWEXXO1MDkHGfxt+5
-   Ku56syXdVXS5tLsvtUK4OHff6L3iOTnv+Xp+y/5Hc4zNT5L6R01T6xf2q
+  bh=WztEQsv9dO94xi4QUIBXW0D1NODa+8v1kWUF+kp+DE4=;
+  b=EJNYo+xH85Rd4ZXM4npocmxWnIREP0Vi45CDAkA1wpDZ7Vv82b9oHt+5
+   AdWA5C57hRFqZ03/ZCcoDFg8OEEgaaxZmOzMW94A3JZibBHiQVszCJXbJ
+   xx9EA0EFELs6kzoYEVgE1j+q9IW79R10xFIQJ9hGl+YdSX1AZgh1Zq9Cn
+   dBBq+NGyUXyHjf5lFFww8ab+R3UeDFrWmDrWLylM8AGUg0/2RS5paIGzM
+   sczWtJGGi+v92VvTh330Jj5lQ8rDBoG+xdn7p87WwgSQYR8tPL1AZ/3yz
+   qBiLWydFATo0C467vir2eLhfuuICxgJ2/PLcTkq6/PirOi4e1wd7kKEnq
    g==;
-X-CSE-ConnectionGUID: SfxxCRMDRJaeucJROLdMsw==
-X-CSE-MsgGUID: eQLwnoVBQYOBBZJG2O06kQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6579852"
+X-CSE-ConnectionGUID: lR20E3VtRreGnNhC6NxWKA==
+X-CSE-MsgGUID: Ix9+23LjSFSNCtjH/5p3Uw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="180306"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6579852"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:00:58 -0800
-X-CSE-ConnectionGUID: 42WYRXJ3TaWNJ6hr8rzd7g==
-X-CSE-MsgGUID: yUlKeWEcRhyXqAc33mLPOQ==
+   d="scan'208";a="180306"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:01:03 -0800
+X-CSE-ConnectionGUID: 4T0hdiY+Tr6H5M5eFHwVIA==
+X-CSE-MsgGUID: 84fFT1yeROi7eIIQJkkDVQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18390480"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:00:59 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+   d="scan'208";a="19827213"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:01:02 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 19:00:57 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ 15.2.2562.58; Thu, 17 Dec 2026 19:01:01 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 19:00:57 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.8) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 19:01:01 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.63) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 19:00:57 -0800
+ 15.2.2562.58; Thu, 17 Dec 2026 19:01:01 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M/K+BftQBVMVbaN4PSdEdottynX+MSRohFfivAujmrbJzZKL3mfv3RzYpBHmzObiU6vZPwweRyQao3BelEoQDkFlNH0oPLAO8u40WF1gUXxQ3biPzUaQ/Tj809SzdTVJTHLde5i0VLsoOuf6tH1RTpF8+y808cIMyU+Yset7Klg5DiT78v6MTAPC1RlnE/YXlDTK3XVHkvBMfnl61Q7X4KZzm79wwPEm90AY4xsbnRgUSlUZDDZq4kgCG4LXPfVcVK7h4TQ/gOMe0mAX/ley6flqWoGoEuqCNslUBz5PESfHUXgEwb3VrtFOaYoUBjle+/cuBAOAGaNMpEfElG6lZg==
+ b=XboLRLPEFpkHcx9EvDFeNIEiV1+7Gcz6Fyxr91AnZ8t0GY8/y9m6BQCeJ6NSPLrDqNnqedAI/NPAwQsa9q5Dam+Gz26iQ0A6VXfgipeWK5Kgu5DK02EdhLHbLTu+vCf6AdMwURJnhxVMFxJuKPYu1BR6qpafYoPClJA1HS5z2lr1jg8T7wiKoxqvZvr45vaT4d7KYVFyloXwFEBWVKWa9oM5tQjlRMQOWBP2qFkUqj8gKKm0O0IDhzh28uqbsYuZoJPirrEI7z+AXgG/mXOf+EZntmOy/ImB1i0CupuBxuqt9NV5ZjRbickAeyxJd2S6y4crZW3mk8y48xHkVDe/rw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/U08JWKmCWPyp2ATvqgBzmX7zH/E5L7k5QO3fZbpbxk=;
- b=LYOfK7HqBWuHKKDqNx6AoNMKZLT+1bsh9L9XFTVLf4uAVndd5llKeIYPW+hDQVVYRIGk9bPivklh9y/1Z7Wexlo16hQ5ILAlDHZEozbEWBBDJd/6nR5syVOI4e1dkYLXcdM0YBa5EdU9cESdMr92+GlGfrOJtfdwKVRFmZBCaMGQi6H87K36j5qEA0eKqOSz5Q0tljB0hgfNbsQIW0sfGKboVr9JCJ64RpJZNbtjp39yJ2OuVop5/6HUp5cvhPCQpAcyFCGpu8OADhJbd6JPYufA2mJKu46EjPZ8X0cVt5d0Z4ZcJqyCS/K0pJOxMVzzp5Hq46lFRBRQM1vaTG1tuA==
+ bh=796MAbCxdG0obRlSDKx7MEcsyq6R+3os+GaJbw1m6lA=;
+ b=WZXHAF9iWLshGZtC2qAV8BLyr7wWuSmRWlOFKA4nwX5bPRjJzOaYcQz6syrNzwP+QMMLqMUZ3D4p1pzwLvDy6eP3RP2DoW0ku/dFra3ePSBFt+WQmwQQsiIpb3j7Awvi74+6yGfzhM0hvVDGbd1AWUSjYKwLan04b5sgZTSvmdOFcO82IP3XUnN230SdWsRnS8rCHHSRUHU4O3s8mKsZkAB6h01IEb5DJp/fkowtDdstMBFYF2IpZXsfH/ZfW2wTPlYMeTKMcgiWA/ouhvqkp97F4l4XhQBdoboeerDKY5vMhSNzBOlp6PZx+YWWGUBdfXNZNGi0o9tb9x9JJOI0TA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -103,26 +103,26 @@ Received: from SJ0PR11MB7704.namprd11.prod.outlook.com (2603:10b6:a03:4e7::5)
  by SN7PR11MB7640.namprd11.prod.outlook.com (2603:10b6:806:341::19) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Fri, 18 Dec
- 2026 03:00:53 +0000
+ 2026 03:00:57 +0000
 Received: from SJ0PR11MB7704.namprd11.prod.outlook.com
  ([fe80::a8b5:7722:c11b:63c5]) by SJ0PR11MB7704.namprd11.prod.outlook.com
  ([fe80::a8b5:7722:c11b:63c5%6]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
- 03:00:52 +0000
+ 03:00:57 +0000
 From: "Xu, Even" <even.xu@intel.com>
 To: Emfox Zhou <emfox@debian.org>, "Sun, Xinpeng" <xinpeng.sun@intel.com>,
 	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
 CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
 	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v9 1/2] HID: intel-thc-hid: intel-thc: Restore PRD tables
- after DMA reset
-Thread-Topic: [PATCH v9 1/2] HID: intel-thc-hid: intel-thc: Restore PRD tables
- after DMA reset
-Thread-Index: AQHdjidC0b9InzIuHkClopg5U0/HEbdiF6Nw
-Date: Fri, 18 Dec 2026 03:00:52 +0000
-Message-ID: <SJ0PR11MB77040830FA0F19CE0957D747F45C2@SJ0PR11MB7704.namprd11.prod.outlook.com>
+Subject: RE: [PATCH v9 2/2] HID: intel-thc-hid: quickspi, quicki2c: Skip empty
+ DMA reads
+Thread-Topic: [PATCH v9 2/2] HID: intel-thc-hid: quickspi, quicki2c: Skip
+ empty DMA reads
+Thread-Index: AQHdjidE8krQ22NZpEKeztH4+ccjC7diGApA
+Date: Fri, 18 Dec 2026 03:00:57 +0000
+Message-ID: <SJ0PR11MB7704CC8B084AD2BC7FF8B683F45C2@SJ0PR11MB7704.namprd11.prod.outlook.com>
 References: <20261217130443.11-1-emfox@debian.org>
- <20261217130443.11-2-emfox@debian.org>
-In-Reply-To: <20261217130443.11-2-emfox@debian.org>
+ <20261217130443.11-3-emfox@debian.org>
+In-Reply-To: <20261217130443.11-3-emfox@debian.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -131,42 +131,42 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: SJ0PR11MB7704:EE_|SN7PR11MB7640:EE_
-x-ms-office365-filtering-correlation-id: 822937eb-4d0b-432f-da63-08df5cb320cd
+x-ms-office365-filtering-correlation-id: f0581477-61c0-45ee-ba4d-08df5cb32366
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|56012099006|5023799004|11063799006|4143699003|261009223027099003|6133799003|38070700021|18002099003|22082099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info: uYoDG8js4rvJmuzpwrbaF5xzfWF1V2xERWZvcWqVWCLnejS3IDa0z+nteWfHfH+Rz7djiI93YAv18ilxLKmxCP4POwM9QKM08kAIxCOnWb3HDOkQTOkQIXOjN0zI4edWOkbwDXCfqa9YVvKcDuZpiSS8NKHHOSYCnI6redBe/6X+iiwMshGCULLybBYdz/JYPIJy6bDieCdQP4KamBQiUaDcfrxPP7MrSR9omdssbPAfw+aF6/llQxIVAezV1wpczZ2VciC5/UNN9M1scaBZUrskHK984kCNNAXO6cTPUlTewvwIfHDls6guKC05BQyofojUHxlBaKY6X0BUpGvNaKAkJhTCSfKMHEKMI34jUL0AwGC2WDESXTnNPaZXnmB8tl+cYhrGJluUF+rkPOqz3KXXUlldfyETvqDYEzzlNvaR4JWOFeERqt1l0WfK6KPS2+dXSII3ARd53XJ/lzhdTSF8gdcrFpntEQzgHNG7IcgnqL5YZNGlAQAgNtGapblcEkthLGyKtvMaRNVSN6cnr5r7/zd2tadb92KsBf1p1Yt4lUe3POgf2fM/T8NgQ19JjazZuq04A2i4b9kY2dWrqtD7wT6jRUZd5oT82aFrBszvRA7srYy1aT+eFqWBS/Mg8GfzKBahRoyEnbKpNXeedtJsK9ZtTMyHQ366q0sdhRRPVV3kTVKP+A7GnTUmZVYpyHesYPfW0uj1p846eLvtieGHB3pNqlPi1V4dHwZLsFo=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(56012099006)(5023799004)(11063799006)(4143699003)(261009223027099003)(6133799003)(38070700021)(18002099003)(22082099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|56012099006|11063799006|4143699003|261009223027099003|3023799007|38070700021|18002099003|22082099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info: 1+izD7ZXSR04LO/+T8bm7XrszLWaybL7sJKDZZWIG2pfeRTkysyYUAsrXbLKGqweb4IW6/5xWS0Aa7gWu6kZShjIGFUD+xcwQm+saf3yQU0kis/eHomUWOUey6IN7rYgQkW+Yvp1ck7QYhxyu1NUbFtDX01UqjU4viYz1w8eZwY1yGH8m5m/vhrqWr0GW71/1J+1p5ble8dg41tdpN5uQVpo1aytae4w3yAyWZ6PyOCJ8egYga9l18LlJ4LXFKhRyfRYwRT2iLGK/8gjvCbR52jco5vs+TJ7wHtXeaqB2RSih78W2Ucsi6Gz0QlKSTJIxkrwWuAbLxpKKebJYfxvtqooI1IzKfTeqKntC9tgWQ7DACr0QHZbKCVrV5NMFiHTlJtCtjMvnYd5vNPvlWQWZ86vKMIe2ISCcIwEnGTDQuMkqHjkwPkE+ORr2cj5JPt7dkqWZIgdmxROEaZ2X1+xvHmPi8IuiShOtlnnlTaeT2oQzv9Wi9W6vBKjDBHts3LSXQHQ/AhaGAtbOh+szI0xhuT6Bkxv2pgZ3BqrJ/lvqUQtagkfOS+vPEAmBKsP9PkrAZN8ziUO1aF4ry4XSM/Vqxcs5EebY9HTpzTinOhMUhKKHILLi59cqLCGkvhEJkTSbItL9txWJZqdMgt5cUWcqhpT9lOGg452RPbuyjuzRPQXGqUOXVDqyjp9hfEWMvOT7iEf49C7VUnz+/0I7eG5c32U0H1KNBy1T+/tCAdFg0Y=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB7704.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(56012099006)(11063799006)(4143699003)(261009223027099003)(3023799007)(38070700021)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?PKxB1IvixXYR4J+eRpsUEg1MVZTWBV0ehEwW/b+4lN7xEJfJH3536a1kf7q8?=
- =?us-ascii?Q?q8rrSPxuxF/k4k+haZXJ9MTSCvBjQaj0Qv98sqzR6ly/zO9BWPqqCUeZh2Al?=
- =?us-ascii?Q?qBj4d+ZYKjql5uDhq1s/ZqD5vkXVp1NfWBsw4MuyqktoDol0dlimOwquMmcq?=
- =?us-ascii?Q?xVaaAiZDpYhodDy5wtAONF+HA+gBzuuzCOleWHKYdRq6L9wIDy5Q1vOx+iEl?=
- =?us-ascii?Q?ovlAAvccWuCnRchtvc4sMXjwhGQAvxqeGyeYIP7kRY/GOq32LzDGoQiyk6yy?=
- =?us-ascii?Q?yjo/KrC5nFxSMP8zEfKOvD49+YilmyzDneh6hfmJGFF8TvC6IQ1l1EnR4uZC?=
- =?us-ascii?Q?x5pjAK1ibZTnn48hSBIdtGSyRC+nO7jfjnPZJNoKXQP3qnlMX6d3IiCtIkby?=
- =?us-ascii?Q?Zm/GvuQBcxHbEIlL8t9UyLp1Jg5wgDFVHI0lmg0AHG+VFv3CagBMHC1NOKi0?=
- =?us-ascii?Q?o7p1K9G/wghrcl0zk2R+4QXW6rz8fg9MQTr2oVNQJKWc9xmghAxtEckFkYwl?=
- =?us-ascii?Q?GkAQA34wJQjmvmFmKnb22V9zRapHMuHh9DubajrzA+X6IMCjFHaurHERU/tV?=
- =?us-ascii?Q?cEP9LDoV9ZXCh+cOb5VNhc8eJny+1Lr9GBQP+wLF14OJ91323Kb6B4qpb2h3?=
- =?us-ascii?Q?eI0yL4e3lwsHTpdSt0llgE/79jt2hLLRXLVMAcBTMfuXtLPj7AqqJx2zPEqN?=
- =?us-ascii?Q?uTT3m26W8OdpNK5lD4ANvojXo6aQ1bhCpSGitFGVGTuVO7trFSHv62D2LTh8?=
- =?us-ascii?Q?GMO9a5AJW+Euf7E9YyqBfCRDORvwoQbomjTfBt67t2b/2iV1K3TxFr22+1ZR?=
- =?us-ascii?Q?7eTYPjVzziqsHAOIEO0VsnVIHWPlrurNEkY5IxZvcXtNqhAZkSCFRcNkryEE?=
- =?us-ascii?Q?COHKvN3hVOdDSSKOL1k+KCGaj3OvOY4JXBMK2/9qLy8y/HOVWNj6PgxxoTsm?=
- =?us-ascii?Q?/Ssb/VAE4crS3VgRe4+5ueqN7Hw0y8XsGfHQE8nbqmO6GibA6omKVDOZQ2rJ?=
- =?us-ascii?Q?oF430TSm3EYshr5y+MZXeCD43xqr7im0TO92Y3JpRJVXgK/+A/7dDw4v4ClU?=
- =?us-ascii?Q?nhK0XE7xmuzvixMzJqJGU9e6qsTA1FA76tL+Dq6elFRMR9V+AzQqywbP6HoV?=
- =?us-ascii?Q?7D6bOACt0q6LBD37FL2H5uEoAbMsjhWGyy+IhhBW89qA9oeML4CrxFQp3EsJ?=
- =?us-ascii?Q?etTQJm0t82D11rk6LJ8UXd7gmm1J9MFpC7jp9v0OQ5Ms8oV2xmCyl7d3eQDk?=
- =?us-ascii?Q?GA19Y0GCJUw7jlpNvSutSr0WYJPECDpDIWSFYXhUFfupM6r2bWzEoW+yQfUd?=
- =?us-ascii?Q?Oy1gP35qu3U3+ujp5SAJQhfxTVN2GI78xxPHSTlc0dij6CWKqY7wlqp3U7DC?=
- =?us-ascii?Q?pAGfodwP1IAcPz1zk2WIxSGdkGaNtEg+xiU+haUEm5VmSCwiMv0VY8jk7oLZ?=
- =?us-ascii?Q?js+kOn4QoKwvFmHLRmUoZ95vRUq7bXRtPhDkXBZjn1sy9g6Rw1Dz2NOfa+Sz?=
- =?us-ascii?Q?BIPV22xGtX4TaEzv1Lb8YUX8UL55ggv0e7Wp68jWFOFIHkVscwusQKM6UYCX?=
- =?us-ascii?Q?xFDe5aNjYCK7q7hdKKKa6mONws/y++zowBxCXAMiy6ay0TjmtemYic9u2NKu?=
- =?us-ascii?Q?y1C2MhNlOUyJzbUjqOJJ937zfUtdW5IABqbjGhJDQzJNSyMmGYJ8M4EFGZze?=
- =?us-ascii?Q?7Ha/XdFfrS3/UXwhVFCyAa9J3wiY5DBLiZXv1az37wUN3v4N?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?4d8mf4Vxy9HqZsFPR+1UZcPFH8Ryr89BlJqpb0+7NbnqyZafcCUqT3ZtmZNy?=
+ =?us-ascii?Q?DZ8H5YNHBebbb6LC2qT0tY8QSBekHuTH3RGHur+/WVYyv2ZyMMVMWE4UgKOp?=
+ =?us-ascii?Q?HkxXt3em5G2vdthMKS5cuTa02dHQQRvZ/BnAvNWCfg6KJI6nmEEfyjfVmEMh?=
+ =?us-ascii?Q?QsvVHEYjc2AQJMKRmVyqc7Or2581p1I5qC/Qr2bVqWXK+Fam0NicLrI0AaIl?=
+ =?us-ascii?Q?EbZ18mb09MBJWeAh65kDf2IaNMRcwJ0A84AbgwsGaft0QWKUiLx3oszHk0sH?=
+ =?us-ascii?Q?TJgU9SF/UzdtC2MzlCT3hNUdyKWjml0B4aGx2I8GXbUIsbmZUSVNKEum2O2a?=
+ =?us-ascii?Q?2DKEwN6imYP5YFEFige4GpNsUXxbmpzRfgJYpoC+4sPu9zbLW72XU17ehWdD?=
+ =?us-ascii?Q?SloRwiJW8nwnYFun6fdSIvwSK3jYDq0xDWoGdFqaAtglJiWTllnTugUG+6Ls?=
+ =?us-ascii?Q?DGQ1R/IuPvP3fkck0UbMDaeMkbBNwuhV3+2O+iHQv/hHIUbRckxYXQ11BGCi?=
+ =?us-ascii?Q?7O4zqM1C6kEcjnOo05wWINe+RdDWYmNrrrf3vvt61jGM3KF6CeEWuyTGdz2c?=
+ =?us-ascii?Q?TtO+KeqbRM/c8KNqgbW67CLSObE3LVH1ABI6xOMSpt0ItmRJYc4T5dtR9Jgu?=
+ =?us-ascii?Q?fgvaed+2oSB4jptwyoHPRO/HIAxhk2FyLNz4YMaEJUZ5uu7lBi1jpr7bb/iH?=
+ =?us-ascii?Q?pvDi0vLScYTTM02Unkky0ddiKnauucJzhQJ/W0wgbnViYUDdvxqzl36Vv4+W?=
+ =?us-ascii?Q?V9xjlq+nNYiDKojyrS62oXuGp+ZDmkkj5LXsiKuCVnE3+ruZr8MJUY6EeBTT?=
+ =?us-ascii?Q?Zt8Bm/L1uD/lBQ8y6syZ5j5SCfryEe+n1KHLZrp7bvUqlTlwbigbbk1j33bl?=
+ =?us-ascii?Q?K+9VzEgGjRFDvweSHHmLuHv+fE0/meDPcNTqKp/2szuOLpcW2eJ2VNT8EJvZ?=
+ =?us-ascii?Q?sCrSlJd9utCGLXrxhb4F8WESUK+qtEP3yEl8tI580pnD47cEvSRTzqfzsrjj?=
+ =?us-ascii?Q?iczdfwPQxS1IGqif0rl1McBw+11IO/zf0Mhb7LXsF8LnQmgZPhYq/jwY34Ut?=
+ =?us-ascii?Q?7pB7UgCJnkYBJGctwTvEmuyktNUtovfmJtC0H0l5bn60TfG91iYUEgu2pAd7?=
+ =?us-ascii?Q?/gv+zj26vZqKnphS2ULdqrHwiAGI/awis4rSRp2TY4jW3jiJDooigIk/8a4M?=
+ =?us-ascii?Q?e8vZoadhh57eHsbrTzDi2kCO88DPWq+ifbMc/FgZY9LZxPJQByVPzEs5taHw?=
+ =?us-ascii?Q?uok+bm7ypVao+pqJEaL6EyJXgvM3hgUgi2ugSyGPjgrGCfUnboskdXY/cmL9?=
+ =?us-ascii?Q?e/eKxnJ79GxsP+BgC3VQm3A4bjD5B1gJNXh9bcFsv+HwPQaq9n5LkBsHHJxt?=
+ =?us-ascii?Q?Z0ZF/h6Uly59lR5tw0vHuUvU1ymhbe2WAcjMo6qwLZYLl8HdpIMoTBIjX99x?=
+ =?us-ascii?Q?rd3IqqpuKm3kKijgVrNNVWyr6ZwRwHxLo0CEKJ46EnKAO+Vlm7ivpsKOLrsJ?=
+ =?us-ascii?Q?10j8x1Me7c50xliDjv4vsHvEdH6EGoVpRXvCXRPEegkxPHKo1yWT7Kfk6e+l?=
+ =?us-ascii?Q?uh++CxtOLMQuf42UCGjHCLsL1UTcG71w+an+8PK0GLrkxmVptZN4repJqE41?=
+ =?us-ascii?Q?pjYPhsixP7jmBWqcIV4UaTkzuItkcq6y8a8qVA81aGAQR4cd+9OGUG4BMczW?=
+ =?us-ascii?Q?czIAXlY4IiJGgjS0neSmh+vSQYRSLT7/nKAJKZ14kV8pbINE?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -178,16 +178,16 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: S6Wv7qk5xns0hJ0ddVgedIzuZFgnJrT0e6qgf2QO184E3XB7e4qlOHpbz5H4pLdlYsUtSfxA0omDcwKPjuOmnCIZ2wtMJLQkldcC+jDg2R6H03hOq4SLPlVqxafkgz7YHG1zroqU4iQJpfeu3nkENjtAyNdXbuvhDtdDq8L4dyjOKSmr8rlebufFyy7le8lcXIdZ3AyB9Ee5yo0uRhyl4oupKipZRAVon1OH8qdgwJrHQSm7j3b2fE7YNQH+fiBkpEi8/v0Gh2GPJ4/8CL78Grti3dnoU8icXsbvqZwh0vInnbjVqIf2hdEvlEKXLxTIow/fBCIytxJFrWQ+dZrLKQ==
+X-Exchange-RoutingPolicyChecked: MiubM8T7gTh9LqkxybsyGoc62nICxc0kMAGlEImyQzDHPltnw6iu+GG2VtIe3fdQu2xs1IWMB6ZOC+exhIauOeoYRJV+YxYBoJI07M7G9IucBEUhWN9a1Liknk8E78C/TTo6YizSHkjaJYhPXppM4dbMwdBsY7y8FUoMdKcfC6Ckx3EfZZD0kBzFrbz5uuh6tbUASvf/Y9WaWY3h45gQoRN3fsoTfmRYRDG1ENBikiyDwUKDrIcceL2K6hqqFiOnZe0oZ41D0IeT/KNasL+GfcFTYRNVSwSKRPlj3r/jWhWBOpMH9IIvqdx61EOlS7hxr2n6dQMJFPopQYV4yThWbw==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB7704.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 822937eb-4d0b-432f-da63-08df5cb320cd
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 03:00:52.8549
+X-MS-Exchange-CrossTenant-Network-Message-Id: f0581477-61c0-45ee-ba4d-08df5cb32366
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 03:00:57.2566
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: C33VEOr5DYhNX4ZZYkKXBTKM2Bw+JyCQuvUhJ9uob9HUP3pkRdVhb+l8EnR+kMFjgvUi7lnlquCp9BQJYVoXXw==
+X-MS-Exchange-CrossTenant-userprincipalname: akXCWgB3ChmYWNr9S1aJd/S9wjZXYyZc3nlFXsiZTzM4vygcnH+wFP2PHlZ+e+NOKjfrEKnyooAMghIKasGCGA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB7640
 X-OriginatorOrg: intel.com
 
@@ -200,453 +200,72 @@ X-OriginatorOrg: intel.com
 iri
 > Kosina <jikos@kernel.org>; Benjamin Tissoires <bentiss@kernel.org>
 > Cc: linux-input@vger.kernel.org; linux-kernel@vger.kernel.org
-> Subject: [PATCH v9 1/2] HID: intel-thc-hid: intel-thc: Restore PRD tables=
- after
-> DMA reset
+> Subject: [PATCH v9 2/2] HID: intel-thc-hid: quickspi, quicki2c: Skip empt=
+y DMA
+> reads
 >=20
-> The controller updates receive PRD entries with the actual frame length a=
-nd
-> marks the last entry of each frame. The driver restores the entries to th=
-eir
-> original capacity before the engine reads them again.
+> thc_rxdma_read_safe() can return success without reading a frame, reporti=
+ng a
+> length of zero. Both interrupt handlers currently process the buffer even=
+ in this
+> case.
 >=20
-> A DMA reset rewinds the ring pointers without restoring the PRD entries. =
-If a
-> queued frame was not read, its entries remain shortened.
-> A later frame may then exceed the available capacity, causing a buffer ov=
-errun
-> and another DMA reset. Since the reset leaves the entries unchanged, the =
-error
-> can repeat.
+> QuickSPI rejects the stale buffer as an invalid frame length, while Quick=
+I2C
+> interprets the previous frame again and may resend its report.
 >=20
-> Rebuild the receive PRD tables before restarting DMA so that each entry a=
-gain
-> describes the full buffer capacity.
+> Skip buffer processing when the DMA read length is zero. This still allow=
+s
+> QuickI2C to handle a reset acknowledgment: its protocol length field is z=
+ero, but
+> the DMA read contains a frame.
 >=20
-> Specifically, rebuild the RxDMA tables during DMA configuration and when =
-an
-> SWDMA transfer completes. Before starting SWDMA, wait for that engine to =
-stop
-> and rebuild its table as well. Skip disabled channels and channels whose =
-tables
-> have been released.
->=20
-> The threaded interrupt handler can read the ring while the tables or DMA
-> pointers are being reset. Add a PRD mutex to protect ring reads against t=
-able
-> rebuilds, engine start and stop, pointer resets and buffer release. When =
-both
-> locks are held, take the PRD mutex inside the bus lock.
->=20
-> After a pointer reset, the ring can appear non-empty even though no new f=
-rame
-> has been written. Track each channel as THC_DMA_NONE, THC_DMA_ENABLED,
-> or THC_DMA_STARTED, and allow ring reads only while it is THC_DMA_STARTED=
-.
-> Update and check the state under the PRD mutex, and read back the control
-> register before publishing THC_DMA_STARTED.
->=20
-> Fixes: a688404b2e20 ("HID: intel-thc-hid: intel-thc: Add THC DMA interfac=
-es")
+> Fixes: 4138f21115ae ("HID: intel-thc-hid: intel-quickspi: Complete THC Qu=
+ickSPI
+> driver")
+> Fixes: 66b59bfce6d9 ("HID: intel-thc-hid: intel-quicki2c: Complete THC Qu=
+ickI2C
+> driver")
 > Signed-off-by: Emfox Zhou <emfox@debian.org>
 > ---
->  .../intel-thc-hid/intel-thc/intel-thc-dma.c   | 116 +++++++++++++++---
->  .../intel-thc-hid/intel-thc/intel-thc-dma.h   |  15 ++-
->  2 files changed, 116 insertions(+), 15 deletions(-)
+>  drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c | 3 +++  drivers=
+/hid/intel-
+> thc-hid/intel-quickspi/pci-quickspi.c | 3 +++
+>  2 files changed, 6 insertions(+)
 >=20
-> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/driver=
-s/hid/intel-
-> thc-hid/intel-thc/intel-thc-dma.c
-> index ff5d145b4..58ed07488 100644
-> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-> @@ -16,7 +16,7 @@ static void dma_set_prd_base_addr(struct thc_device *de=
-v,
-> u64 physical_addr,  {
->  	u32 addr_high, addr_low;
+> diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> index 387a2d643..a91a3bb76 100644
+> --- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> +++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
+> @@ -301,6 +301,9 @@ static int handle_input_report(struct quicki2c_device
+> *qcdev)
+>  		if (ret)
+>  			return ret;
 >=20
-> -	if (!dma_config->is_enabled)
-> +	if (dma_config->state =3D=3D THC_DMA_NONE)
->  		return;
->=20
->  	addr_high =3D upper_32_bits(physical_addr); @@ -30,10 +30,20 @@ static
-> void dma_set_start_bit(struct thc_device *dev,
->  			      struct thc_dma_configuration *dma_config)  {
->  	u32 ctrl, mask, mbits, data, offset;
-> +	bool is_rx;
->=20
-> -	if (!dma_config->is_enabled)
-> +	if (dma_config->state =3D=3D THC_DMA_NONE)
->  		return;
->=20
-> +	/*
-> +	 * Arm and publish under the lock the read path takes: a ring that was
-> +	 * just rewound still reads as non-empty, so a reader in between would
-> +	 * copy an entry the engine never wrote. TxDMA reads no ring.
-> +	 */
-> +	is_rx =3D dma_config->dma_channel !=3D THC_TXDMA;
-> +	if (is_rx)
-> +		mutex_lock(&dev->dma_ctx->prd_lock);
+> +		if (!report_len)
+> +			continue;
 > +
->  	switch (dma_config->dma_channel) {
->  	case THC_RXDMA1:
->  	case THC_RXDMA2:
-> @@ -92,6 +102,17 @@ static void dma_set_start_bit(struct thc_device *dev,
->  	default:
->  		break;
+>  		if (!pkt->len) {
+>  			if (qcdev->state =3D=3D QUICKI2C_RESETING) {
+>  				qcdev->reset_ack =3D true;
+> diff --git a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+> b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+> index 636c8dd79..f7e6fc7f6 100644
+> --- a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+> +++ b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
+> @@ -335,6 +335,9 @@ static irqreturn_t quickspi_irq_thread_handler(int ir=
+q,
+> void *dev_id)
+>  				goto end;
+>  			}
+>=20
+> +			if (!input_len)
+> +				continue;
+> +
+>  			quickspi_handle_input_data(qsdev, input_len);
+>  		}
 >  	}
-> +
-> +	if (is_rx) {
-> +		/*
-> +		 * The mutex orders the flag, not the write to the device:
-> +		 * read the register back so the arming lands first.
-> +		 */
-> +		regmap_read(dev->thc_regmap, dma_config->dma_cntrl, &ctrl);
-> +
-> +		WRITE_ONCE(dma_config->state, THC_DMA_STARTED);
-> +		mutex_unlock(&dev->dma_ctx->prd_lock);
-> +	}
->  }
->=20
->  static void dma_set_prd_control(struct thc_device *dev, u8 entry_count, =
-u8
-> cb_depth, @@ -99,7 +120,7 @@ static void dma_set_prd_control(struct
-> thc_device *dev, u8 entry_count, u8 cb_de  {
->  	u32 ctrl, mask;
->=20
-> -	if (!dma_config->is_enabled)
-> +	if (dma_config->state =3D=3D THC_DMA_NONE)
->  		return;
->=20
->  	if (dma_config->dma_channel =3D=3D THC_TXDMA) { @@ -119,7 +140,7 @@
-> static void dma_clear_prd_control(struct thc_device *dev,  {
->  	u32 mask;
->=20
-> -	if (!dma_config->is_enabled)
-> +	if (dma_config->state =3D=3D THC_DMA_NONE)
->  		return;
->=20
->  	if (dma_config->dma_channel =3D=3D THC_TXDMA) @@ -179,7 +200,8 @@
-> static void dma_set_max_packet_size(struct thc_device *dev, size_t size, =
- {
->  	if (size) {
->  		dma_config->max_packet_size =3D ALIGN(size, SZ_4K);
-> -		dma_config->is_enabled =3D true;
-> +		if (dma_config->state =3D=3D THC_DMA_NONE)
-> +			WRITE_ONCE(dma_config->state,
-> THC_DMA_ENABLED);
->  	}
->  }
->=20
-> @@ -211,12 +233,27 @@ static void thc_copy_sgls_to_prd(struct thc_device
-> *dev,  {
->  	unsigned int i;
->=20
-> +	guard(mutex)(&dev->dma_ctx->prd_lock);
-> +
-> +	if (config->state =3D=3D THC_DMA_NONE || !config->prd_tbls)
-> +		return;
-> +
->  	memset(config->prd_tbls, 0, array_size(PRD_TABLE_SIZE, config-
-> >prd_tbl_num));
->=20
->  	for (i =3D 0; i < config->prd_tbl_num; i++)
->  		thc_copy_one_sgl_to_prd(dev, config, i);  }
->=20
-> +/*
-> + * A frame that is never read leaves its entry short, and the engine
-> +reads
-> + * the table again on every start: put the capacity back.
-> + */
-> +static void thc_rebuild_rx_prd(struct thc_device *dev) {
-> +	thc_copy_sgls_to_prd(dev, &dev->dma_ctx-
-> >dma_config[THC_RXDMA1]);
-> +	thc_copy_sgls_to_prd(dev, &dev->dma_ctx-
-> >dma_config[THC_RXDMA2]);
-> +}
-> +
->  static int setup_dma_buffers(struct thc_device *dev,
->  			     struct thc_dma_configuration *config,
->  			     enum dma_data_direction dir)
-> @@ -228,7 +265,7 @@ static int setup_dma_buffers(struct thc_device *dev,
->  	size_t buf_sz;
->  	int count;
->=20
-> -	if (!config->is_enabled)
-> +	if (config->state =3D=3D THC_DMA_NONE)
->  		return 0;
->=20
->  	memset(config->sgls, 0, sizeof(config->sgls)); @@ -266,6 +303,17 @@
-> static int setup_dma_buffers(struct thc_device *dev,
->=20
->  static void thc_reset_dma_settings(struct thc_device *dev)  {
-> +	struct thc_dma_context *dma_ctx =3D dev->dma_ctx;
-> +	int chan;
-> +
-> +	guard(mutex)(&dma_ctx->prd_lock);
-> +
-> +	/* The rewind below discards the queue, so no read may start. */
-> +	for (chan =3D 0; chan < MAX_THC_DMA_CHANNEL; chan++) {
-> +		if (READ_ONCE(dma_ctx->dma_config[chan].state) =3D=3D
-> THC_DMA_STARTED)
-> +			WRITE_ONCE(dma_ctx->dma_config[chan].state,
-> THC_DMA_ENABLED);
-> +	}
-> +
->  	/* Stop all DMA channels and reset DMA read pointers */
->  	regmap_write_bits(dev->thc_regmap,
-> THC_M_PRT_READ_DMA_CNTRL_1_OFFSET,
->  			  THC_M_PRT_READ_DMA_CNTRL_START, 0); @@ -
-> 293,7 +341,7 @@ static void release_dma_buffers(struct thc_device *dev,
->  	size_t prd_tbls_size =3D array_size(PRD_TABLE_SIZE, config->prd_tbl_num=
-);
->  	unsigned int i;
->=20
-> -	if (!config->is_enabled)
-> +	if (config->state =3D=3D THC_DMA_NONE)
->  		return;
->=20
->  	for (i =3D 0; i < config->prd_tbl_num; i++) { @@ -316,6 +364,8 @@ stati=
-c
-> void release_dma_buffers(struct thc_device *dev,
->  		config->prd_tbls =3D NULL;
->  		config->prd_tbls_dma_handle =3D 0;
->  	}
-> +
-> +	WRITE_ONCE(config->state, THC_DMA_NONE);
->  }
->=20
->  struct thc_dma_context *thc_dma_init(struct thc_device *dev) @@ -327,6
-> +377,7 @@ struct thc_dma_context *thc_dma_init(struct thc_device *dev)
->  		return NULL;
->=20
->  	dev->dma_ctx =3D dma_ctx;
-> +	mutex_init(&dma_ctx->prd_lock);
->=20
->  	dma_ctx->dma_config[THC_RXDMA1].dma_channel =3D THC_RXDMA1;
->  	dma_ctx->dma_config[THC_RXDMA2].dma_channel =3D THC_RXDMA2;
-> @@ -441,6 +492,8 @@ void thc_dma_release(struct thc_device *dev)  {
->  	int chan;
->=20
-> +	guard(mutex)(&dev->dma_ctx->prd_lock);
-> +
->  	for (chan =3D 0; chan < MAX_THC_DMA_CHANNEL; chan++)
->  		release_dma_buffers(dev, &dev->dma_ctx-
-> >dma_config[chan]);  } @@ -484,13 +537,15 @@ int thc_dma_configure(struct
-> thc_device *dev)
->  	struct thc_dma_context *dma_ctx =3D dev->dma_ctx;
->  	int chan;
->=20
-> -	thc_reset_dma_settings(dev);
-> -
->  	if (!dma_ctx) {
->  		dev_err_once(dev->dev, "Cannot do DMA configure because
-> DMA context is NULL\n");
->  		return -EINVAL;
->  	}
->=20
-> +	thc_reset_dma_settings(dev);
-> +
-> +	thc_rebuild_rx_prd(dev);
-> +
->  	for (chan =3D 0; chan < MAX_THC_DMA_CHANNEL; chan++) {
->  		dma_set_prd_base_addr(dev,
->  				      dma_ctx-
-> >dma_config[chan].prd_tbls_dma_handle,
-> @@ -519,7 +574,12 @@ void thc_dma_unconfigure(struct thc_device *dev)  {
->  	int chan;
->=20
-> +	guard(mutex)(&dev->dma_ctx->prd_lock);
-> +
->  	for (chan =3D 0; chan < MAX_THC_DMA_CHANNEL; chan++) {
-> +		if (READ_ONCE(dev->dma_ctx->dma_config[chan].state) =3D=3D
-> THC_DMA_STARTED)
-> +			WRITE_ONCE(dev->dma_ctx->dma_config[chan].state,
-> +				   THC_DMA_ENABLED);
->  		dma_set_prd_base_addr(dev, 0, &dev->dma_ctx-
-> >dma_config[chan]);
->  		dma_clear_prd_control(dev, &dev->dma_ctx-
-> >dma_config[chan]);
->  	}
-> @@ -541,7 +601,16 @@ static int thc_wait_for_dma_pause(struct thc_device
-> *dev, enum thc_dma_channel c
->  			((channel =3D=3D THC_RXDMA2) ?
-> THC_M_PRT_READ_DMA_CNTRL_2_OFFSET :
->=20
-> THC_M_PRT_READ_DMA_CNTRL_SW_OFFSET);
->=20
-> -	regmap_write_bits(dev->thc_regmap, ctrl_reg,
-> THC_M_PRT_READ_DMA_CNTRL_START, 0);
-> +	{
-> +		guard(mutex)(&dev->dma_ctx->prd_lock);
-> +
-> +		if (READ_ONCE(dev->dma_ctx->dma_config[channel].state) =3D=3D
-> +		    THC_DMA_STARTED)
-> +			WRITE_ONCE(dev->dma_ctx-
-> >dma_config[channel].state,
-> +				   THC_DMA_ENABLED);
-> +		regmap_write_bits(dev->thc_regmap, ctrl_reg,
-> +				  THC_M_PRT_READ_DMA_CNTRL_START, 0);
-> +	}
->=20
->  	sts_reg =3D (channel =3D=3D THC_RXDMA1) ?
-> THC_M_PRT_READ_DMA_INT_STS_1_OFFSET :
->  			((channel =3D=3D THC_RXDMA2) ?
-> THC_M_PRT_READ_DMA_INT_STS_2_OFFSET :
-> @@ -695,6 +764,18 @@ static int thc_dma_read(struct thc_device *dev,
->=20
->  	*read_len =3D 0;
->=20
-> +	guard(mutex)(&dev->dma_ctx->prd_lock);
-> +
-> +	/*
-> +	 * Nothing in the ring is ours until the engine is started: after a
-> +	 * reset the pointers alone say nothing about what was written.
-> +	 */
-> +	if (READ_ONCE(read_config->state) !=3D THC_DMA_STARTED) {
-> +		if (read_finished)
-> +			*read_finished =3D 1;
-> +		return 0;
-> +	}
-> +
->  	if (!is_dma_buf_empty(dev, read_config, &read_ptr, &write_ptr)) {
->  		prd_table_index =3D write_ptr & THC_POINTER_MASK;
->=20
-> @@ -750,7 +831,7 @@ int thc_rxdma_read_safe(struct thc_device *dev, enum
-> thc_dma_channel dma_channel
->=20
->  	dma_config =3D &dev->dma_ctx->dma_config[dma_channel];
->=20
-> -	if (!dma_config->is_enabled) {
-> +	if (dma_config->state =3D=3D THC_DMA_NONE) {
->  		dev_err_once(dev->dev, "The DMA channel %d is not enabled",
-> dma_channel);
->  		return -EINVAL;
->  	}
-> @@ -803,11 +884,16 @@ static int thc_swdma_read_start(struct thc_device
-> *dev, void *write_buff,
->  	if (ret)
->  		return ret;
->=20
-> -	if (thc_wait_for_dma_pause(dev, THC_RXDMA1) ||
-> thc_wait_for_dma_pause(dev, THC_RXDMA2))
-> +	if (thc_wait_for_dma_pause(dev, THC_RXDMA1) ||
-> +	    thc_wait_for_dma_pause(dev, THC_RXDMA2) ||
-> +	    thc_wait_for_dma_pause(dev, THC_SWDMA))
->  		return -EIO;
->=20
->  	thc_reset_dma_settings(dev);
->=20
-> +	/* A transfer that timed out left its frame length in the entry. */
-> +	thc_copy_sgls_to_prd(dev, &dev->dma_ctx-
-> >dma_config[THC_SWDMA]);
-> +
->  	/*
->  	 * Max input size control feature is only available for RxDMA, it must =
-keep
-> disabled
->  	 * during SWDMA operation, and restore to previous state after SWDMA
-> is done.
-> @@ -892,6 +978,8 @@ static int thc_swdma_read_completion(struct thc_devic=
-e
-> *dev)
->=20
->  	thc_reset_dma_settings(dev);
->=20
-> +	thc_rebuild_rx_prd(dev);
-> +
->  	dma_set_start_bit(dev, &dev->dma_ctx->dma_config[THC_RXDMA2]);
->=20
->  	ret =3D thc_interrupt_quiesce(dev, false); @@ -921,7 +1009,7 @@ int
-> thc_swdma_read_safe(struct thc_device *dev, void *write_buff, size_t writ=
-e_l  {
->  	int ret;
->=20
-> -	if (!(&dev->dma_ctx->dma_config[THC_SWDMA])->is_enabled) {
-> +	if (dev->dma_ctx->dma_config[THC_SWDMA].state =3D=3D
-> THC_DMA_NONE) {
->  		dev_err_once(dev->dev, "The SWDMA channel is not enabled");
->  		return -EINVAL;
->  	}
-> @@ -1072,7 +1160,7 @@ int thc_dma_write(struct thc_device *dev, void
-> *buffer, size_t buf_len)
->  	u32 sts, ctrl;
->  	int ret;
->=20
-> -	if (!(&dev->dma_ctx->dma_config[THC_TXDMA])->is_enabled) {
-> +	if (dev->dma_ctx->dma_config[THC_TXDMA].state =3D=3D THC_DMA_NONE)
-> {
->  		dev_err_once(dev->dev, "The TxDMA channel is not enabled\n");
->  		return -EINVAL;
->  	}
-> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.h b/driver=
-s/hid/intel-
-> thc-hid/intel-thc/intel-thc-dma.h
-> index f6152b420..b7c4cb898 100644
-> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.h
-> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.h
-> @@ -6,6 +6,7 @@
->=20
->  #include <linux/bits.h>
->  #include <linux/dma-mapping.h>
-> +#include <linux/mutex.h>
->  #include <linux/sizes.h>
->  #include <linux/time64.h>
->  #include <linux/types.h>
-> @@ -84,11 +85,18 @@ struct thc_prd_table {
->=20
->  #define PRD_TABLE_SIZE	sizeof(struct thc_prd_table)
->=20
-> +enum dma_state {
-> +	THC_DMA_NONE =3D 0,
-> +	THC_DMA_ENABLED,
-> +	THC_DMA_STARTED,
-> +};
 
-It's better to use thc_dma_state name to avoid confliction with other commo=
-n DMA name.
-Others are fine.
 Reviewed-by: Even Xu <even.xu@intel.com>
 
-> +
->  /**
->   * struct thc_dma_configuration - THC DMA configure
->   * @dma_channel: DMA channel for current DMA configuration
->   * @prd_tbls_dma_handle: DMA buffer handle
->   * @dir: Direction of DMA for this config
-> + * @state: DMA channel state: none, enabled, or started
->   * @prd_tbls: PRD tables for current DMA
->   * @sgls: Array of pointers to scatter-gather lists
->   * @sgls_nent_pages: Number of pages per scatter-gather list @@ -104,7 +=
-112,7
-> @@ struct thc_dma_configuration {
->  	enum thc_dma_channel dma_channel;
->  	dma_addr_t prd_tbls_dma_handle;
->  	enum dma_data_direction dir;
-> -	bool is_enabled;
-> +	enum dma_state state;
->=20
->  	struct thc_prd_table *prd_tbls;
->  	struct scatterlist *sgls[PRD_TABLES_NUM]; @@ -123,6 +131,8 @@
-> struct thc_dma_configuration {
->   * struct thc_dma_context - THC DMA context
->   * @thc_dma_configuration: Array of all THC Channel configures
->   * @use_write_interrupts: Indicate TxDMA using interrupt or polling
-> + * @prd_lock: Keeps the DMA read path off the tables while they are
-> + *            rebuilt, armed, stopped or released
->   * @rx_max_size_en: Temp flag to indicate THC I2C Rx max input size cont=
-rol
-> feature
->   *                  enabled or not, only be used during SWDMA operation.
->   * @rx_int_delay_en: Temp flag to indicate THC I2C Rx interrupt delay fe=
-ature
-> @@ -132,6 +142,9 @@ struct thc_dma_context {
->  	struct thc_dma_configuration dma_config[MAX_THC_DMA_CHANNEL];
->  	u8 use_write_interrupts;
->=20
-> +	/* Taken inside the bus lock, never the other way round. */
-> +	struct mutex prd_lock;
-> +
->  	bool rx_max_size_en;
->  	bool rx_int_delay_en;
->  };

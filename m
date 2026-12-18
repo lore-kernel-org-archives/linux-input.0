@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603203;
-	b=FqiuNhTKG2ftcU5AuhKcxqylGdxzI9WSQ/ym4H6JkF5qg6BpfNt/f2SNwnScdrtfO0CU
-	 OUxcQTCuZ4A83cpQ2RnJpv2vy1jg9VsqyJdye0VizWP0aUpmKPPje0njpd+tg3ph2QNq6
-	 OhZyIo4TPpeiZdj7Vcx6oqqY4PXNUaFiqFsqyZlPFvZls9i2Cq72MoPJ8ZxJP1NjmSGPQ
-	 1toR8pVlZVFmiPkRj4veOI386IAzPnFHP8N4HAPLIR9HwHuempTlb+0MSt0o40tSwAySt
-	 tH7BuvV7CWYzn4InF2xWxniftyFd4kog2IgKN3DRR7bkzhvMxPiM420edk6MOTjceYA==
+	t=1797603693;
+	b=cfy1wyDkYkE/mWz7CzgTjLtVbfFzWhjejN5FAFAZSAMNmEvFNK9FF2GMAhrSVdZSptkM
+	 NDmemJXoySNV8tphtQlgeh5sHBVq9Itd3qPc0sL0cWTTLwG6Ty+unDkMAqSGEwnhEiJiw
+	 j8Fhh9RzkHre81WIhPR9btMBqrCjwwQuW1SiS1aqk35uEeGnuq+4q49+qqxY44Rw9PeWi
+	 WztKTc8f1hmQ0ve8AgOeqOji9Qw8wZiBdppMUB9xGa5IsEKYuguSI5d+GNaY/ZOBn9Gtm
+	 qWG/Dv2lkjDEF8bqIkUL871IvS1fq9M9cU9D9xhjt6eN/luD3HC7P0INUHxHJtf8GmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603203;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2+27kkFouEPfgsaIVBmVoA2ZCuoOdLTEhAMO8FehEmE=;
-	b=ZGdXULEe+oaAVimHDsW366sje92Fkn7+ij26l+YCbkvS3D7M7JxvNs9bta/lan2fkpqK
-	 lL9ak90JJau54rwXkr7NVzDXIolye6IcAOARc2CwoQCz1rbysavmDuhv4bWTnsgcT/VFM
-	 FIhffgMb+XZ6gqfh4Xf2C0XrhBaJq0akPJnujFosuZX7lzdlilPvu8lbqpVGNHikqx5eL
-	 k2HtUNKV+9VmfgYinN1+Rrz0v25BacFzl8Uitcqxg/m0S6WvYvtZ5X5zmaRKMk15QQDlQ
-	 Hcq8a5YkACWUt11s251MtSTa/CxirWFjLPaw4rrMkQaPQoat0R94pkSMMdpplL0o1sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603693;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=AngvRqgR6Somoobd/QJB1+Ni8yL1XSIXUBjR3oh48P0=;
+	b=fmB+dTuIRcf7E/lPrunEqD8v62WLhRgK40Dx/d/7M/qmRuYLw3ANnfHMGgrjuraSyzK3
+	 T/JyDBCALnc+DtWE4K70yVGCwSz+9ejiCnNuQ0YUDGoJbbJ+by/IonqIPSck3EJ3Ro3w6
+	 OoQxnLSZf1Xffs+ATCR+mC3L9DlJCs1ZNDy9myhHirAI9oYxONrG9C1rXwf46S1l7ual3
+	 GRHDUq393Sq1CjD1/5oYAdpCLtMwa5eUpijHMQPBJH12/ULIGtJguAfEHXz3IK8/kcZx0
+	 +dAD6dUrVLjnT0iXPS3GIRKkF0UYCwFKhGQPljNx/6mN2b2nWzgl/x40QHCkOAGyaQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ONVcSuW0;
-	arc=none smtp.remote-ip=95.215.58.175
-Received: from mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVaYIpux;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9542606A339
-	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 14:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9542606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCC8606A336
+	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 14:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ONVcSuW0
-X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6aLpVG5DJfcCtkQo0YMG2D42IrCh20zpZziGVPiFwc0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797603201; v=1; x=1798208001;
- b=ONVcSuW0xPKalJbES4G87/trd4BeTW8XQohliKS2T4DBDsr3GbMirVOLy1FoGRWmr/9v4mc9
- nOd0xtNkxx57gEFz1QIMv+/7FzaBbQ/hWi9KxdHQ2be4lJmNNgWyLcPEc3piZaUn0J98Gd3hAPk
- f8BuDP//qSjdFOYZ5h9pM+44=
-X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c0cc84115d4bd52;
-	Fri, 18 Dec 2026 14:13:20 +0000
-X-Mizu-Trace-ID: 3c0cc84115d4bd52
-X-Migadu-Flow: FLOW_OUT
-From: Denis Benato <denis.benato@linux.dev>
-To: linux-kernel@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	"Benjamin Tissoires" <bentiss@kernel.org>,
-	"Jiri Kosina" <jikos@kernel.org>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
-	"Denis Benato" <benato.denis96@gmail.com>,
-	"Jonathan LoBue" <jlobue10@gmail.com>,
-	"Khamunetri Clark" <khamunetriclark@gmail.com>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
-	"Nathan Chancellor" <nathan@kernel.org>,
-	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
-	"Ivan Levchenko" <me@livan.pro>,
-	"Corentin Chary" <corentin.chary@gmail.com>,
-	"Hans de Goede" <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v20 20/20] MAINTAINERS: add maintainer for the ASUS HID driver
-Date: Fri, 18 Dec 2026 14:11:59 +0000
-Message-ID: <20261218141159.123734-21-denis.benato@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218141159.123734-1-denis.benato@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVaYIpux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36AA21F000DD;
+	Fri, 18 Dec 2026 14:21:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797603693;
+	bh=AngvRqgR6Somoobd/QJB1+Ni8yL1XSIXUBjR3oh48P0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IVaYIpux3Uve0Z/11yGxFSMGMUwAmtvb9j/bHHmEzdVWQ1XGcJvOPAZyvd5XaM6MU
+	 Trge2Vh9M66Gsfm0mvK5R9xvgyRiFqG93rZv026y8tF2zLNnTZKbok8H7igMUp5HLn
+	 DJTa+KHnoCfJh+Va4GEEg8x3CA6NZyWm1UxpIo1ynrK3VWsgFfVgARHKyPRXWzR8UN
+	 hPmJNmyA0nvvYIAug11YXdzPZOx75+fiAypHdDCeE01LKvhh9Ot6CCjd9PrnYOFTLV
+	 4sAyAJviBoL2mBcbm+ZeBePRjqil9TfF3lctDvvauQMo6yfryCZZMsf9jHm0ADrgu/
+	 LP8DDcGNAbeHg==
+Message-ID: <sashiko-outbox-277899@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v20 03/20] HID: asus: map vendor hotkeys through a macro
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Denis Benato" <denis.benato@linux.dev>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261218141159.123734-4-denis.benato@linux.dev>
 References: <20261218141159.123734-1-denis.benato@linux.dev>
+ <20261218141159.123734-4-denis.benato@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,37 +60,59 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 14:21:32 +0000
 
-I already maintain the ASUS drivers in platform/x86, know these
-devices well, have contributed in reviewing and bugfixing and have a
-lot more work pending so I volunteer on helping making this driver
-better: give hid-asus.c and its sysfs ABI file a dedicated entry
-and list me as its maintainer.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] HID: asus: ASUS_MAP_KEY() hides switch control flow and implicit
+  locals
+--
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+commit d476d6ec68a6bf7127ca51ea11b425f35c158814
+Author: Denis Benato <denis.benato@linux.dev>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 08f70fe7acaa..e7535258a60e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4329,6 +4329,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	drivers/hwmon/asus-ec-sensors.c
- 
-+ASUS HID DRIVER
-+M:	Denis Benato <denis.benato@linux.dev>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-hid-asus
-+F:	drivers/hid/hid-asus.c
-+
- ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
- M:	Corentin Chary <corentin.chary@gmail.com>
- M:	Luke D. Jones <luke@ljones.dev>
--- 
-2.47.3
+HID: asus: map vendor hotkeys through a macro
 
+This commit introduces the ASUS_MAP_KEY() macro and converts the
+HID_UP_ASUSVENDOR and HID_UP_MSVENDOR switch statements in
+asus_input_mapping() to use it.
+
+> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+> index ebe67ad4c185a..9d47b2aca5d65 100644
+> --- a/drivers/hid/hid-asus.c
+> +++ b/drivers/hid/hid-asus.c
+> @@ -1433,6 +1433,16 @@ static int asus_input_configured(struct hid_device=
+ *hdev, struct hid_input *hi)
+> =20
+>  #define asus_map_key_clear(c)	hid_map_usage_clear(hi, usage, bit, \
+>  						    max, EV_KEY, (c))
+> +
+> +/*
+> + * Generate one switch arm per key. This keeps every case on its own lin=
+e,
+> + * which is what checkpatch.pl requires (no trailing statements) and what
+> + * modern kernel style expects; a new key is a single ASUS_MAP_KEY() ent=
+ry.
+> + */
+> +#define ASUS_MAP_KEY(usage_id, key) \
+> +	case usage_id: \
+> +		asus_map_key_clear(key); \
+> +		break
+
+[Severity: Low]
+Does ASUS_MAP_KEY() go against kernel coding style rather than conforming
+to it?
+
+Documentation/process/coding-style.rst advises against macros that affect
+control flow or depend on magic local variable names.  ASUS_MAP_KEY() hides
+case/break control flow and, via asus_map_key_clear(), implicitly captures
+hi, usage, bit, and max from asus_input_mapping().
+
+A small lookup helper returning the keycode with single-line "case ...:
+return ...;" arms (which checkpatch.pl permits) followed by a direct
+hid_map_usage_clear() call would keep control flow explicit and eliminate
+both macros.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218141159.1237=
+34-1-denis.benato@linux.dev?part=3D3

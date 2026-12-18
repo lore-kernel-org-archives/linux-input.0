@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572590;
-	b=NYzQ30/+FirpQ3eTo4zGq2bjc9BYFUt71imcB2+gZg3ZN+NeaeOLUIpkzg1o/JRhMpD8
-	 joV8su6nsjH3y1Fbmq2cdiSePhfhYe+fPtYhJ4J+P0qL84BMwBaHZnHCyO5pLYSpGXvJP
-	 LGAuCDco/MbPwu8xFqtljYRtg5UmvlfZ3SxxoDfaP08qs03wXYLkd6SJzRDYn2wJKUm4N
-	 sibnepFvJoLN6do5ziYRsU24rB8BJ8H7uA9oSyGQ7cER3ibj0dP27yf9CoA0DT3sAP5C2
-	 1UjOc7KlQUGdTMCqSkJyyrY8wO9e3ATRdN/xFaVYAsJJSU8JKAJ45AXLe//872PZ6SA==
+	t=1797572629;
+	b=RG0E/lsdZfUDJDmIHNrxmtipJZ++elw/3i+9+bTMPA1Hq3pwrBtZmreU6cDgu/4f76ar
+	 33ufnExytKGwhft8JYpRRI2iJk4F75ZcXsBXjK78dYBFWU22qaGQsxCEnJw3f+6FMz7lF
+	 +XuFb4toxcJXPW3d0Bls7Sg47wwb+fbOm2XmqhRZp1hZ+Kj9g2eIcRgD6kuogAuRMF2rJ
+	 pYEhOGve9DDyJyCpKKLLY5lK3xZLddhDWy5dnGH4zoBv5qnfO1EfEs8xkFbhpOTFhVwlq
+	 E403RRywZ0h01HHyGuAcTDyvT4JmzW0/dfl7vgcdqtWMfpET/idjljz5v7BWEDCM/RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572629;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wVcFLNLwVT5DrskjWG4kg6hmN/FXsX636TpUrizvvtA=;
-	b=bcD1HzHDSjU2fSnZ++xdfd/tqfhIf2TEK/xtQoblMfjuRXk7hziVpWnfnVZ0Yz3yHy4M
-	 XnatusOPsReTjVuImp+UOWU4g2gUyW5PaAYUejlPMBPluxyDAsOmJRQCMfxnof84NYXrl
-	 0Dth5MSqRihv2vgDhC0AwAuStX9vYoWctRY4MMY9JkwgaxNngfewwESkAcGOVQbOCpKpz
-	 jnE6bvIbu4TE0G59mFWFSgF4HkaO1JQzhnugFzBNI3sDbLH2yNeJHXGNMCwod3LoVxBGC
-	 lxakPDbFRpd/nuhb5AVCF4GPQJQepRcDrnkLqV0reaIR9N5S0e2qQeaRVu/Y0FFLfBw==
+	bh=q3rwbAI0QAbSH9IAYcw856K7WKjfKLcTyxyrLcPppn0=;
+	b=zn5YmDGafmzePBZMhwh6s5Oz9DLsga3PLg8Fxy7zEaoOF7NGj7w7CmneOxCj38Q8iact
+	 X15wIqbZ1voV1xT44DZoPaNu2RNcofRUAV8lM5CPcR+DixwXuUw+o2fD53SjJTFt8mnu6
+	 AF8NbpIqnciWqhlkp76PM/ngrS5EOgosXIcDozLvIr/ZqIExoHKim5kqIXmeYtJkgOYi6
+	 kvl60XDbzivF++fpkxpoxRMa6CVj4DT7OA0gIKKnHkyW7Sepc6B3hggZ0CtmWNIGGEnmy
+	 I0qX179/7eb32R7EYB1sUvyZ5B9moXQV/qvAcyAW/bntqu6reW3b94immT9eB9fedCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jw/7PIIM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3eYDCgH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E1E606A333;
-	Fri, 18 Dec 2026 05:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB26C606A32C;
+	Fri, 18 Dec 2026 05:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw/7PIIM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7B4A1F000D9;
-	Fri, 18 Dec 2026 05:43:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3eYDCgH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241301F000DA;
+	Fri, 18 Dec 2026 05:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572589;
-	bh=wVcFLNLwVT5DrskjWG4kg6hmN/FXsX636TpUrizvvtA=;
+	s=k20260515; t=1797572629;
+	bh=q3rwbAI0QAbSH9IAYcw856K7WKjfKLcTyxyrLcPppn0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Jw/7PIIM3vkWRFNEPUtQr2z2xnjOYnoT6S7qBQmimjnIJihXsY6Sil2Kns972EB2X
-	 Trhe6rcBb/qtOf4egpETfrCHWvdKVnUzphra4W0LMLq4CE7oWzuSGgxZgbV4+z9mJa
-	 kX/lX3Vnog/eQ8nZLUseTKtKYT08fBxIUwAu5+wPgtnEjMjHVzJF28LATUmbvnCxHQ
-	 NhRxQudG62B9w7fxoW9JtdU2guyQ80rTXuLXBt4O40xcUUjZoBoo75O7mDiMUpIpbc
-	 a/t3Ov3gprX5Lvkw8EuPuPlBNBYQO6Eo1KrZALDtkmhwF/Q3AirYEv74WKeVpp/W55
-	 AvemZMlcj/yMw==
-Message-ID: <sashiko-outbox-276778@kernel.org>
+	b=H3eYDCgHYKeyz2xAgQtUkztUNjGOPtfVGUemVqLfDP5l4194EfjnGM0cf3T/+U7E5
+	 zzeWF/YTOMyxNCUXjnSQ/m4XLoTgfMnlKTa0v+CdMRq2AGBO2ag3qirNbjnOW/hcx7
+	 54HL5HrKcDkZmPeMv0eR3kZfM0nkdYk6/b60Pq80uCN7gOR/YSOOYzojEX8IOGdZjr
+	 iz5zflhFuz9akuQROZwJQIGdTBZk9pqnoofwNID/LSpiVzPnsRjRMVvan7yld7kKg9
+	 PgnUuJJvIVRKGWhsD1DgBWVE1emxan11ZSZDQmmByAJJjkn+omF8kj+j1gC65uIVxF
+	 bvKpDBDSx2bXw==
+Message-ID: <sashiko-outbox-276779@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/9] HID: hid-msi: Keep RGB state in driver memory
+Subject: Re: [PATCH v5 7/9] HID: hid-msi: Drain in-flight MCU traffic before
+ suspend
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261218052854.3224704-3-derekjohn.clark@gmail.com>
+In-Reply-To: <20261218052854.3224704-7-derekjohn.clark@gmail.com>
 References: <20261215181251.742256-1-derekjohn.clark@gmail.com>
  <cover.1797555152.git.derekjohn.clark@gmail.com>
- <20261218052854.3224704-3-derekjohn.clark@gmail.com>
+ <20261218052854.3224704-7-derekjohn.clark@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,107 +62,105 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 05:43:09 +0000
+Date: Fri, 18 Dec 2026 05:43:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] HID: hid-msi: cfg_setup_fn() overwrites RGB state without
-  republishing
-- [Low] HID: hid-msi: failed RGB attr rollback clobbers brightness or
-  leaves LED dead
+- [Low] HID: hid-msi: spurious dev_err in cfg_setup_fn() when racing
+  suspend
+- [Low] HID: hid-msi: TOCTOU resync check outside rom_mutex in
+  commit_store()
 --
 
-commit 36b5d3043d2ffb7345b26befb548334223e710e1
+commit 436a678d552f70b177f479f7afb9d45b2bdc291e
 Author: Derek J. Clark <derekjohn.clark@gmail.com>
 
-HID: hid-msi: Keep RGB state in driver memory
+HID: hid-msi: Drain in-flight MCU traffic before suspend
 
-This patch keeps driver-side copies of RGB brightness and color under
-frame_lock, snapshots subled intensities under led_access before composing
-frames, publishes initial MCU state before LED registration, and disables
-rgb_queue before unregistering the LED device in claw_remove().
+This commit gates MCU commands on a suspended flag protected by rom_mutex
+and cfg_mutex, drains resume work and pending orphan ACKs before suspend,
+and changes command reply timeouts from -EBUSY to -ETIMEDOUT.
 
 > diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-> index af44e066b8df0..50c33ae6fe2cc 100644
+> index 4e28e57858848..248b3a7232947 100644
 > --- a/drivers/hid/hid-msi.c
 > +++ b/drivers/hid/hid-msi.c
 
 [ ... ]
 
-> @@ -1679,16 +1696,15 @@ static ssize_t speed_range_show(struct device *de=
-v,
->  static DEVICE_ATTR_RO(speed_range);
+> @@ -899,6 +903,8 @@ static ssize_t commit_store(struct device *dev, struc=
+t device_attribute *attr,
+>  	flush_delayed_work(&drvdata->rgb_queue);
 > =20
->  static void claw_led_brightness_set(struct led_classdev *led_cdev,
-> -				    enum led_brightness _brightness)
-> +				    enum led_brightness brightness)
->  {
->  	struct led_classdev_mc *led_mc =3D container_of(led_cdev, struct led_cl=
-assdev_mc, led_cdev);
->  	struct claw_drvdata *drvdata =3D container_of(led_mc, struct claw_drvda=
-ta, led_mc);
+>  	guard(mutex)(&drvdata->rom_mutex);
+> +	if (READ_ONCE(drvdata->suspended))
+> +		return -EBUSY;
 > =20
-> -	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
-> -		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq =
-context */
-> -		if (!smp_load_acquire(&drvdata->rgb_registered))
-> -			return;
-> -	}
-> +	/* LED core blink teardown hands over an unclamped value */
-> +	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
-> +		drvdata->rgb_brightness =3D min_t(unsigned int, brightness,
-> +						led_cdev->max_brightness);
-> =20
->  	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(5=
-0));
->  }
+>  	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
+>  	if (smp_load_acquire(&drvdata->rgb_dirty))
 
 [Severity: Low]
-Can removing the rgb_registered check here clobber drvdata->rgb_brightness
-and queue an unintended RGB write if cfg_setup_fn() rolls back?
+Can commit_store() still send CLAW_COMMAND_TYPE_SYNC_TO_ROM while
+drvdata->resync is true?
 
-If device_add_group() fails in cfg_setup_fn(), the unwind calls
-led_classdev_multicolor_unregister(), which invokes
-led_set_brightness(led_cdev, LED_OFF) because LED_RETAIN_AT_SHUTDOWN is
-not set.  That runs claw_led_brightness_set() with brightness 0,
-overwriting drvdata->rgb_brightness and arming rgb_queue.
+drvdata->resync is only checked before flush_delayed_work() and outside
+rom_mutex.  Because cfg_resume_fn() clears drvdata->suspended 500 ms
+before cfg_setup_fn() runs and clears drvdata->resync, a stalled
+commit_store() can pass the suspended check under rom_mutex and issue a
+premature flash write instead of returning -EAGAIN:
 
-In commit "HID: hid-msi: Track queued RGB state with a dirty flag and
-sequence counter", claw_led_brightness_set() guards against this by
-returning early when LED_UNREGISTERING is set.  However, neither
-led_classdev_unregister(), led_classdev_register_ext(), nor cfg_setup_fn()
-ever clears LED_UNREGISTERING, so if a later cfg_setup_fn() retry succeeds,
-LED_UNREGISTERING stays set and claw_led_brightness_set() silently drops
-all future brightness and color updates.  Clearing LED_UNREGISTERING before
-re-registering avoids leaving the LED dead.
+CPU0                              CPU1
+commit_store()
+  resync =3D=3D false
+  flush_delayed_work(...)
+                                  claw_suspend()
+                                    suspended =3D true
+                                  claw_resume(hdev, true)
+                                    resync =3D true
+                                  cfg_resume_fn()
+                                    suspended =3D false
+  guard(mutex)(&rom_mutex)
+  suspended =3D=3D false
+  claw_hw_output_report(...)  <-- SYNC_TO_ROM while resync is true
+
+Re-checking smp_load_acquire(&drvdata->resync) under rom_mutex alongside
+drvdata->suspended would close this window.
 
 [ ... ]
 
-> @@ -1775,6 +1804,8 @@ static void cfg_setup_fn(struct work_struct *work)
->  		rgb_registered =3D smp_load_acquire(&drvdata->rgb_registered);
+> @@ -2283,14 +2313,37 @@ static int msi_reset_resume(struct hid_device *hd=
+ev)
+>  static int claw_suspend(struct hid_device *hdev)
+>  {
+>  	struct claw_drvdata *drvdata =3D hid_get_drvdata(hdev);
+> +	bool orphaned;
 > =20
->  	if (!rgb_registered && rgb_ready) {
-> +		claw_rgb_publish(drvdata);
+>  	if (!drvdata)
+>  		return -ENODEV;
+> =20
+>  	cancel_delayed_work_sync(&drvdata->cfg_resume);
 > +
->  		ret =3D led_classdev_multicolor_register(&drvdata->hdev->dev,
->  						       &drvdata->led_mc);
->  		if (ret) {
+> +	{
+> +		guard(mutex)(&drvdata->rom_mutex);
+> +		guard(mutex)(&drvdata->cfg_mutex);
+> +		WRITE_ONCE(drvdata->suspended, true);
+> +	}
+> +
+>  	cancel_delayed_work_sync(&drvdata->cfg_setup);
+>  	cancel_delayed_work_sync(&drvdata->rgb_queue);
 
 [Severity: Low]
-Can drvdata->rgb_brightness and led_cdev.brightness diverge when
-cfg_setup_fn() re-runs after RGB is already registered?
+Will setting drvdata->suspended before cancelling cfg_setup cause
+cfg_setup_fn() to log spurious dev_err() messages during a normal
+suspend?
 
-If gamepad registration fails on probe while RGB registration succeeds,
-cfg_resume_fn() reschedules cfg_setup_fn() on resume.  cfg_setup_fn()
-unconditionally calls claw_read_rgb_config(), whose claw_profile_event()
-now overwrites drvdata->rgb_brightness and drvdata->rgb_color without
-updating led_mc.  Because rgb_registered is already true,
-claw_rgb_publish() is skipped, leaving brightness_show() reporting the old
-value while subsequent effect, enabled, or speed changes send the MCU-read
-drvdata->rgb_brightness.  Skipping claw_read_rgb_config() when RGB is
-already registered (or republishing under led_access) keeps both copies in
-sync.
+If cfg_setup_fn() is already running when claw_suspend() sets
+drvdata->suspended, its calls to claw_hw_output_report() and
+claw_read_rgb_config() fail with -EBUSY and unconditionally log
+"Failed to read gamepad mode: -16" and "Failed to read RGB config: -16".
+Skipping dev_err() when ret =3D=3D -EBUSY (or checking drvdata->suspended)
+would avoid false error logs on suspend.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797555152.gi=
-t.derekjohn.clark@gmail.com?part=3D3
+t.derekjohn.clark@gmail.com?part=3D7

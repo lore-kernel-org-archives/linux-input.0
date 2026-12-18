@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572706;
-	b=M0454f2FWpq2oS+hmHJJnPQZSgwINSF26j7WOeCrUERpS7ByrbPY7AaHAgxe05ePVL7w
-	 OEyith6IXXHIGZdSJ73tOVZtT9jqbvb52Jf5Sj66PRhkORZcJOJmXCgibh+SlBNnPoFMW
-	 7EgqJA2rJ4W7nHM8EJJ9cAIHWMVs/MUpDqw9+NnFh9+RXeNRfYMzGzuu1ZgQdrEHRQRmv
-	 YWCOzNCRk7DKwstQNPnlngCBGLb5lDHNhxHs0WhvvQ43FUdvGO2EC0+Ce+WyloweogjrJ
-	 hSWknSsohAuuqZR86uhuQADl491xE29/TOw9t7E7cZxVAgCslXppHjKznuimvpp5B3Q==
+	t=1797572743;
+	b=vZFlM9C1DvH9vDh92UbyXfB3HcqJTmrTOOJt0rd8PL8pWZFi9o2n8gfTgcFuACTzFFzT
+	 juXQxliu6BRYyCi8s9pdP/Yk5mWkevLSjxZr3H3HBg3g/Aet6Vzn5Z3d4COklxbWw2Ees
+	 Nmd6/enWGVjFPRkatffcaFJJ0aaTnrMREVOuYlcDAac1dDLnrB1//hAt5iRLNOrj1wWko
+	 3Ixzs98u2I0QiBDuy6JWMd8wAKTsVGYAAM7lqJA7VfQOcLgEyrmTY8N1c2dJYb/u8Lu9i
+	 ZwE/9DmRXz4hYbPIOiFnTLjaH98t/nmK2aO0Psz9t3hzp+FrK1U6mHhG/ZqO+8OmGzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572743;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=carm0xYgIwlAjD3Ld2nZ9ULpIwAX2uWS4zLWERmJV9E=;
-	b=HKuAGZhKPbZLDpsHvBYlzQcjE4bVyrltRX6VZYI6v2m/tUc9Fvc+OfRdYOn+IZ8yzJ8/
-	 tVGk10NV/A1w3TAIBqbx8QrbiGL34mS5LO3Tsvah7oy9vArE2WyoHkpLa596imfPuPV1M
-	 O1MP/jB+VS4gT9QLHg5cdw46IBr/++1c7EvwnQo4jAxSrILpmttZ++mC8agP5D57AIqu6
-	 gVLlcYtANRfVsw1sU90N6BFyJjTrTeikDbEgyLDFB/z1HOSZHomiiCAap2RXSfK7FdUQF
-	 lTYTX8Ry7M/nlUFmWp92jrcyl6tIwH6vy1yo0mF+rM4/ccJD9R84K0nWcuxpadE7Vww==
+	bh=ZtlYDmg1squ58oFyaZiZtpKShKLkIOVz7xV+bWyJKjc=;
+	b=VoB62UpFw94sPQsFEzIFpYXQd6X1Lqj0Edhrwc2RMiYRj5YkpZUq3cKqRP3O/cHi+bO+
+	 V0o10hh0SRIhynIxtAVQHHKTShBIs5pMzZDgQvPUkbPAxxIHIXwGXezWmZy0R8REZeovB
+	 CFaPXJMc+iOAhMrugVCIsiRysulltyhDfVAlR1hqf21QXW6E6twlUmNGnTaodfb8CVvi1
+	 nflWUssctsY+5jtJV5REf9rGSYo2XKDhjnLwEu6oYHmaL638+Fy3mMJPmchVyCH4KDkOW
+	 goW4jWjdsKD3JfUZ9T971WkPJ4n/FrazqHADVxfuctSt+WfWlOoC474YSz7RISo+7sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIPavG86;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBKyS7WH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5AB606A32E;
-	Fri, 18 Dec 2026 05:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045FD606A688;
+	Fri, 18 Dec 2026 05:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIPavG86
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 780A41F000D9;
-	Fri, 18 Dec 2026 05:45:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBKyS7WH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73AC91F000E4;
+	Fri, 18 Dec 2026 05:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572705;
-	bh=carm0xYgIwlAjD3Ld2nZ9ULpIwAX2uWS4zLWERmJV9E=;
+	s=k20260515; t=1797572742;
+	bh=ZtlYDmg1squ58oFyaZiZtpKShKLkIOVz7xV+bWyJKjc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eIPavG86v3icU6+bDQBgnbUmDcfokyrbtznPrSN5y4VyK1Uf/guSAUATN3yiVbR3l
-	 TCToo0UOJNA5BavsmmQ5bkE4VWKUy/ek9xj0v32Tgvv88T8vadQnhZIdgYanS9YooA
-	 KWvFu7OQhEzJtDqAvDQAFWywV0q7ssZUI1SfFM/hmeJrMgK+cLty3KvDTbc7JsqMKV
-	 iBAFTDCos5gxlRqRdIMYFrDkFdea8TRHMgdvQmqM9bZULa2pk0z2of/nzTdCRFdkE9
-	 iJcz424N13aRokLlNnZ/Ug8/TTs5WhusUak7lrF1pU0Bqv0jLWacf7+So5aHA9BYVI
-	 QcWoNZufrUAIQ==
-Message-ID: <sashiko-outbox-276782@kernel.org>
+	b=JBKyS7WHU5jFSCmjageCGvriUHUpQDwLfAPsXqIRJQt2ckmZX56g7f0BqneRQqi6b
+	 vpafYcoOcQUN2LdLIQ7wPT14OisTAiMTLRs7QiO/qElbS2rj4GbH/XCFD0wGGRka12
+	 JYi+G2NIyCq1FhhItNLEVEtNSKPeuXnNiJCsTrKXnm51i/jWX3MgT1fS5ZH2sXWPzW
+	 O1CUg4iuDdRC0WS97VyvS8dTL8vPTVDCNtV2Ymldu2i9a1lXZLpHdNWvXuUCxkdM1S
+	 ur0uI9m2HRdW11X4S5sIpRfwjo8bHCj5GJb2Vq026wYbybITbUoBjyIUQncemPYuXu
+	 8EJpEoh0ptLAg==
+Message-ID: <sashiko-outbox-276783@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 6/9] HID: hid-msi: Re-init on reset during resume
+Subject: Re: [PATCH v5 9/9] Docs/ABI: Add sysfs entries for hid-msi
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Derek J. Clark" <derekjohn.clark@gmail.com>
 Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261218052854.3224704-6-derekjohn.clark@gmail.com>
+In-Reply-To: <20261218052854.3224704-9-derekjohn.clark@gmail.com>
 References: <20261215181251.742256-1-derekjohn.clark@gmail.com>
  <cover.1797555152.git.derekjohn.clark@gmail.com>
- <20261218052854.3224704-6-derekjohn.clark@gmail.com>
+ <20261218052854.3224704-9-derekjohn.clark@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,189 +61,114 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 05:45:05 +0000
+Date: Fri, 18 Dec 2026 05:45:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] HID: hid-msi: claw_led_brightness_set() bypasses resync and
-  ROM re-read
-- [Medium] HID: hid-msi: cfg_setup_fn() resets committed RGB effect on
-  reset-resume
-- [Low] HID: hid-msi: TOCTOU race on resync in commit_store() outside
-  rom_mutex
-- [Low] HID: hid-msi: partial RGB resync failure leaves LED class state
-  stale
-- [Low] HID: hid-msi: cfg_setup_fn() runs four resync attempts instead
-  of three
+- [Low] Docs/ABI: hid-msi gamepad_mode/mkeys_function return -EINVAL,
+  not unsupported
+- [Low] Docs/ABI: hid-msi reset entry contradicts itself on factory
+  reset vs flash
+- [Low] Docs/ABI: hid-msi commit entry falsely states RGB writes reach
+  MCU at once
 --
 
-commit a4848b14c783667ab1adeed4df98ed561bb0b1fb
+commit dcf2ff63a147b451f3873982baf810c9daf8af3b
 Author: Derek J. Clark <derekjohn.clark@gmail.com>
 
-HID: hid-msi: Re-init on reset during resume
+Docs/ABI: Add sysfs entries for hid-msi
 
-This patch adds a .reset_resume callback to hid-msi that sets a resync
-flag and re-reads the gamepad and RGB state from the MCU, rejecting sysfs
-stores with -EAGAIN until the re-read finishes or exhausts retries.
+This commit adds sysfs ABI documentation for the hid-msi driver's HID
+and RGB LED attributes and registers the new file in MAINTAINERS.
 
-> diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-> index 0086108a80d9b..4e28e57858848 100644
-> --- a/drivers/hid/hid-msi.c
-> +++ b/drivers/hid/hid-msi.c
-
-[ ... ]
-
-> @@ -884,6 +892,10 @@ static ssize_t commit_store(struct device *dev, stru=
-ct device_attribute *attr,
->  	if (!val)
->  		return -EINVAL;
-> =20
-> +	/* Pairs with smp_store_release in cfg_setup_fn and claw_resume */
-> +	if (smp_load_acquire(&drvdata->resync))
-> +		return -EAGAIN;
+> diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentati=
+on/ABI/testing/sysfs-driver-hid-msi
+> new file mode 100644
+> index 0000000000000..b045699c5551d
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
+> @@ -0,0 +1,293 @@
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/gamepad_mode
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	This controls the operating mode of the gamepad interface.
 > +
->  	flush_delayed_work(&drvdata->rgb_queue);
-> =20
->  	guard(mutex)(&drvdata->rom_mutex);
+> +		Values are xinput, dinput or desktop. A value the driver has no
+> +		name for reads back as "unsupported".
 
 [Severity: Low]
-Can commit_store() still send CLAW_COMMAND_TYPE_SYNC_TO_ROM during an
-active resync?
+Can gamepad_mode (and mkeys_function below) actually read back as
+"unsupported"?
 
-drvdata->resync is checked before sleeping in flush_delayed_work() and
-before taking rom_mutex, and claw_resume() sets drvdata->resync without
-holding rom_mutex.  Because usbhid sets .supports_autosuspend =3D 1, runtime
-suspend and hid_reset_resume() can interleave with commit_store():
+gamepad_mode_show() and mkeys_function_show() query the MCU via
+claw_hw_output_report() and return any error immediately.  When the MCU
+reports an unrecognized value, claw_gamepad_mode_event() rejects it with
+-EINVAL before updating drvdata:
 
-CPU0                                CPU1
-commit_store()
-  smp_load_acquire(&drvdata->resync) -> false
-  flush_delayed_work(&drvdata->rgb_queue)
-                                    msi_reset_resume() -> claw_resume()
-                                      smp_store_release(&drvdata->resync, t=
-rue)
-  guard(mutex)(&drvdata->rom_mutex)
-  claw_hw_output_report(..., SYNC_TO_ROM, ...)  <-- flashes during resync
+drivers/hid/hid-msi.c:claw_gamepad_mode_event() {
+	...
+	if (cmd_rep->data[0] >=3D ARRAY_SIZE(claw_gamepad_mode_text) ||
+	    !claw_gamepad_mode_text[cmd_rep->data[0]] ||
+	    cmd_rep->data[1] >=3D ARRAY_SIZE(claw_mkeys_function_text))
+		return -EINVAL;
+	...
+}
 
-Re-checking drvdata->resync after acquiring rom_mutex would close this
-window so commit_store() returns -EAGAIN instead of flashing post-reset
-or partially re-synced MCU RAM to ROM.
+Reads therefore fail with -EINVAL instead of reaching the "unsupported"
+branch.  Should both entries document -EINVAL rather than "unsupported"?
 
 [ ... ]
 
-> @@ -1720,6 +1747,10 @@ static ssize_t speed_store(struct device *dev, str=
-uct device_attribute *attr,
->  	speed =3D 20 - val;
-> =20
->  	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
-> +		/* Pairs with smp_store_release in cfg_setup_fn and claw_resume */
-> +		if (smp_load_acquire(&drvdata->resync))
-> +			return -EAGAIN;
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/reset
+> +Date:		December 2026
+> +KernelVersion:	7.3
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	Resets the internal MCU to factory defaults.
 > +
->  		drvdata->rgb_speed =3D speed;
->  		claw_rgb_schedule_locked(drvdata);
->  	}
-
-[Severity: Medium]
-Should claw_led_brightness_set() also gate on drvdata->resync?
-
-brightness and multi_intensity sysfs writes (as well as LED triggers)
-call claw_led_brightness_set(), which updates drvdata->rgb_brightness,
-sets drvdata->rgb_dirty via claw_rgb_schedule_locked(), and arms
-drvdata->rgb_queue without checking drvdata->resync.  In this patch,
-claw_rgb_queue_fn() also omits a resync check and pushes stale pre-reset
-RGB state to the waking MCU 50 ms later.
-
-Even after later patches in this series (commit "HID: hid-msi: Drain
-in-flight MCU traffic before suspend" and commit "HID: hid-msi: Defer RGB
-updates while the MCU is suspended") gate the RGB write path on
-drvdata->resync, leaving rgb_dirty set causes cfg_setup_fn() to skip
-claw_read_rgb_config() and the rgb_enabled/rgb_effect reset.  Once resync
-clears, rgb_queue then pushes stale pre-suspend RGB state onto the reset
-MCU.
-
-[ ... ]
-
-> @@ -1854,6 +1890,21 @@ static void cfg_setup_fn(struct work_struct *work)
-> =20
->  	/* Add sysfs attributes after we get the device state */
->  try_gamepad:
-> +	if (rgb_ready || !drvdata->rgb_addr) {
-> +		/* Pairs with smp_load_acquire from cfg_resume_fn in system_percpu_wq =
-context */
-> +		if (smp_load_acquire(&drvdata->resync)) {
-> +			if (!dirty) {
-> +				scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
-> +					drvdata->rgb_enabled =3D true;
-> +					drvdata->rgb_effect =3D CLAW_RGB_EFFECT_MONOCOLOR;
-> +				}
-> +			}
-> +		}
-> +
-> +		if (gamepad_ready)
-> +			clear_resync =3D true;
-> +	}
-
-[Severity: Medium]
-Does setting drvdata->rgb_effect to CLAW_RGB_EFFECT_MONOCOLOR here discard
-a non-monocolor effect committed to MCU flash?
-
-When a user commits an animation such as breathe or rainbow via
-commit_store(), the MCU reloads that animation from flash on reset-resume.
-Overwriting drvdata->rgb_effect with CLAW_RGB_EFFECT_MONOCOLOR makes
-effect_show() report monocolor and causes the next brightness or speed
-update to run claw_apply_rgb_state() with CLAW_RGB_EFFECT_MONOCOLOR,
-replacing the committed animation on the MCU with solid monocolor.
-
-[ ... ]
-
-> @@ -1926,6 +1977,27 @@ static void cfg_setup_fn(struct work_struct *work)
->  		}
->  	}
-> =20
-> +	/* Pairs with smp_store_release from cfg_resume_fn */
-> +	if (smp_load_acquire(&drvdata->resync) && !clear_resync) {
-> +		if (drvdata->resync_attempts < CLAW_RESYNC_MAX_ATTEMPTS) {
-> +			drvdata->resync_attempts++;
-> +			schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(1000));
-> +			return;
-> +		}
-> +		dev_err(&drvdata->hdev->dev, "Giving up on MCU state re-sync\n");
-> +		clear_resync =3D true;
-> +	}
+> +		Writing a true value initiates, a false value returns -EINVAL.
+> +		Returns -ENODEV before the gamepad interface is registered and
+> +		-EBUSY while the device is suspended. The MCU reloads the
+> +		profile stored in flash, so settings that were never written
+> +		with commit are lost.
 
 [Severity: Low]
-Does this allow four resync attempts instead of CLAW_RESYNC_MAX_ATTEMPTS
-(3)?
+Does reset restore factory defaults or reload the profile saved in flash?
 
-claw_resume() initializes drvdata->resync_attempts to 0, so checking
-before incrementing schedules three retries after the initial failure.
-Incrementing before comparing (or renaming the constant and field to
-reflect retries) would match the limit name.
+These two sentences contradict each other: resetting to factory defaults
+wipes committed flash settings, while reloading the flash profile keeps
+them and only drops uncommitted changes.  Userspace callers cannot tell
+from this description whether committed settings survive a reset.
 
-> +
-> +	if (was_resync && rgb_ready && rgb_registered) {
-> +		/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
-> +		guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
-> +		claw_rgb_publish(drvdata);
-> +	}
+[ ... ]
+
+> +What:		/sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface nu=
+m>/<hid-bus>:<vendor-id>:<product-id>.<num>/commit
+> +Date:		December 2026
+> +KernelVersion:	7.5
+> +Contact:	linux-input@vger.kernel.org
+> +Description:	Copies the working copy of the MCU settings into flash.
+
+[ ... ]
+
+> +		The settings covered are the M button mappings, the rumble
+> +		intensities, and the RGB effect, color, brightness and speed.
+> +		Writes to those attributes reach the working copy at once, and
+> +		only this attribute makes them survive an MCU power loss. The
+> +		enabled attribute is driver state with no matching field in the
+> +		MCU, so it is not covered on its own, and disabling RGB reaches
+> +		the MCU as an all-off frame that a commit does store.
 
 [Severity: Low]
-Can partial resync failures leave led_cdev.brightness and subled_info[]
-out of sync with drvdata?
+Do writes to the RGB attributes reach the MCU working copy at once?
 
-If CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE fails on an earlier attempt while
-claw_read_rgb_config() succeeds, the retry returns before calling
-claw_rgb_publish(); if claw_read_rgb_config() then fails on the final
-attempt, rgb_ready is false and claw_rgb_publish() is skipped.  Likewise,
-on the final attempt, claw_profile_event() updates drvdata->rgb_speed,
-rgb_brightness, and rgb_color on frame 0, so a failure on frames 1..7
-leaves rgb_ready false and skips claw_rgb_publish().
-
-In both cases drvdata holds the post-reset MCU values while the LED class
-state retains stale pre-reset values, which a subsequent RGB attribute
-write will snapshot back onto the MCU.
+effect_store(), enabled_store(), speed_store(), and
+claw_led_brightness_set() queue delayed work on drvdata->rgb_queue
+instead of writing immediately.  This contradicts both the RGB entries
+below and the -EAGAIN note in this entry for pending RGB updates.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797555152.gi=
-t.derekjohn.clark@gmail.com?part=3D6
+t.derekjohn.clark@gmail.com?part=3D9

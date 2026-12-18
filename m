@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612276;
-	b=nlFGXbP0Zh+aiYECqSXqMuSaUgpfNlpBlcva/mnJa3geAcn+mG7gO9FCrZzzZX6cX4FW
-	 Hz+/hbMSgslqcI1zKuGs4S5ztRfaZVHvDjpGT7IGkkAHn4xqGxyELCergVXCNL6N8VPzW
-	 9k8Zlfo+WSI4NJ7DBVUVTt1Sbd8E0jajejLjo+ct/MgHoOVmVQFj2NI4sg85pMQ7fKrWT
-	 1/YK4YUYWYuQ8cGE3+wTVCLoPGjzXM8Y2d3NC6koe/eM0MC6wnRQbYH3fooWv/IaZ0S+S
-	 dn2V1XCvs2NY0fD/Gh9MlwhASWGFMMuyB062/vxE5zaJaiH0HZ7s/0kgzRiB1pi8MfQ==
+	t=1797613038;
+	b=tDkS43rgslMm+gkEnuMy+Iwadajnc8qlTOnuSprrwcddhE1TgCH9e9jh5EguB+wcnDam
+	 YlsoTUuTJ+WJzeYxiA8cTmKKVp/ZFQFB7VHlgaxWoA0ZKX17de1rBwcy0EcacOLfrFVct
+	 mtaXPwuWL3lecE4R16GARbsW7O0LxpNUrq53wp14CG8WflCqFFJSHaQ/zgQoRPx5+0nT0
+	 Ue9QYIWCqbZg4HJIbmKqXfteYK8CE6zBTX2fXIioasSQaDPGuctTnhz2+lfGg/0l+6yV1
+	 uVE1ZsVNKEDzQmg4Z+UKDVpPSa5qKIx1BlAO5DIYWfMlLYTc88xA0heWJHgmcZ07VbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612276;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=bWjNjxGfxAc/IDapBcyOs/JF3aVzsgaqrA90p9SJr3k=;
-	b=N0KhIZyzyedRl7jWJLDBeKzSbngVYfzwnsvYPM02F6GfYUQr0R2YRACjoB6iVOKzV2Bp
-	 /vjnhrZ70xtFTbQQT5TGNbZv3mGgB4Jn3iPFdfUd5ptriUm6RaLujOA5dLUK0bFd+wb4f
-	 0UKmDq0hQtPP170obD736r+4GazsLbGPGuTvk1lG4IAS62Gf5yzpRyvyiwg2qNM6lyRvB
-	 Gs7KkEplwCr1RCBL+h9iCH7g/MTocG/EJNqBA9zS8ID9pRcct3lbgWrRdRDN3LWMWHbab
-	 +gFj7+f1d158JYnPBGSxFbrYZx+j1KWl0cY/lFadih6uRN6mE40MyWRZT39W2Eduzmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613038;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vFuwKo5HO7+UwrZEbvQUssY5YRCdazAxRezKsSW6S8Q=;
+	b=4abkGlCN1iazKqOy/5Uw+FFe/3MyEBIoMWivbx/NrCBWgW648gsLvuvLf/9Y4PgkgsA5
+	 nGWt9p7gnbK96MSwEiTKi0q8Eam831uID7bedk9zL5RXWCiQ5j7vbT5178ujQEJrYtTTJ
+	 vXLO9pghLTKDQcSHi1RYdiejGrXbGiRSWXow4b10yxBeR2xSrmQZZSyb2A9teUahW3MPr
+	 o+ovmV4cgY0eT4JHMhAOV0FSl9adfiHYe6glAociiCQJvTYiVUd4tOYTo4seghJeHknkI
+	 eedoj55aAJtyiJqhSuwCii29cVaMp2p75KJzllKiBmtrxgKdgDCL2Fy43pXXLCH8U4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=APcyLFct;
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzq40mfP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107D3606A32D
-	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 16:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 107D3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B2A606A339
+	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 16:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=APcyLFct
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797612269; bh=bWjNjxGfxAc/IDapBcyOs/JF3aVzsgaqrA90p9SJr3k=;
-	h=From:To:Cc:Subject:Date;
-	b=APcyLFctBubqgDjaqaKDaxAm3LrVBlEthsh0KXmGO4JZhRoSK5BwJ6EWWQw9bfWae
-	 24rMvYP8R8vOUJkScvCSivRRU4UuF0JGzjY/xGxWbWbnKA6XwKwzmwYRMJlUebW0Go
-	 FCeuGexPy+RTt2dI3GQKbcebmwfULbjJIgL2KwJo=
-Received: from szdytom-matebook.sustech.edu.cn ([2001:da8:201d:1103::2a8])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id B1B2E8E9; Sat, 19 Dec 2026 00:44:27 +0800
-X-QQ-mid: xmsmtpt1797612267tqp1rrn63
-Message-ID: <tencent_C659B931FA85DADE3E2B2D33F310B0489406@qq.com>
-X-QQ-XMAILINFO: M+0iS3SE83ai8aRS26aKGGD/vreZrS+4JYyTR+4c1F7aS1rsHMHkI7/NcgTxuH
-	 Df8wlo69h1D8Wuj+St5+FqdYrmx2+nagb7gw8tGOAlXk8ykGJrOkPHFlAQ9+D+d0w6YeLA+vodX9
-	 yfWGG5MIuQxoPc6rf3KEhgeYX9F6OGWxjJaLz+d4Oh1bOJRpRB14k83urvaVm6WEJi7hcOTBy2IT
-	 afqjF7liHeNIL++01wjE5WN55DZelZ2wdNkZEmD/CHlu3KGQAnI+z9fspefZvXQIMxfVWnFBmgZb
-	 WOUK5VcLuPd9MXj2hNqL72oUTr6+a1XN1IOqSc8zlQH5Gc/x9tQQIYRo/Y5pgF4mW66e+iXIEsYH
-	 9Z/2kPg7e8GFn2LAmTYh2OxdKnHfcxS0z7BXM84xuPNyz8KYSha1txy+yrRBZsiaE4dfJGID35Um
-	 Pj/gUxm83uNIb86XLwfmIbEfOS8i6noB/8TzAoed4ZBYl6NZ1pkBLR6XywP4Ultn7iPoyV5HFsBQ
-	 +o3ktFxIAEPlTEhOShTmainZIQbhbqEAvVZiwCF0xESj77ACz/SYRRA1Ee8f6k/QUHWridcr3Qwv
-	 sb0/a1GGF6M2LIOq67p/DZ4MdIyE95m1wqUftLvwSUje3ezl7wvCa8iZ2jz4Yo88oULwuzHNA6TL
-	 KwMPgMrSCFLzv9CaklzLqTkf4svZS0fs8ELqG/Vl1QrkXGW0VWlVhNK3s6T2g9qTb3Yvj05fTsxi
-	 +JsPQQLqOtHC0CS2hw/UZfSpuJ2KV9vFlS8vbaywZxdsTgdYms3gJ8IB4jOS6TEcvhHpX6P5E3tU
-	 J+hEuJM0oj6r87CaJNF8rCTN3m79j0ZS05YjdnqFJu0F8GkvG6qq0agGsPcf5qCteZOKEKjtfv7g
-	 imq5aK2RSuwZcEIvTXu0DSm5H5VVAnKa2eb0lCGWV0PXkRsg7rT3Q8UOJu4SwR/EJ0NMWI8gVApG
-	 Y191O70gcw/fOJulL6tg3yJyh3RgWryowQXLP2z8Ofo2IGGcdUcwjctxnCNEKZSpM7Vug+IlXnM7
-	 yeOrEq/rYv1kHAoP15W8yBLLV7KEKoicHX5AUkF/i5PGbioyXDoCpbsHkgvps=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Shi Lecun <szdytom@qq.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org
-Subject: [PATCH] HID: i2c-hid: wake the FTSC1000 touchscreen on first open
-Date: Sat, 19 Dec 2026 00:44:27 +0800
-X-OQ-MSGID: <20261218164427.18680-1-szdytom@qq.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzq40mfP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2335F1F000E7;
+	Fri, 18 Dec 2026 16:57:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797613038;
+	bh=vFuwKo5HO7+UwrZEbvQUssY5YRCdazAxRezKsSW6S8Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dzq40mfPOY4P1S0Dsyrby0SPQh2uRQxT15IDr/DLt0NstjPf8ATJgsJ/WYEqlagJA
+	 zyMsNFNO2caSzqQ+2oBELndzvR3kYfJ3R1Vf2S6unxQyh/xpMC9NZFnBqOn4EASo/Y
+	 CTPImabdRNe5IslCWQDdG1Psbpgm9JaqYc/77BqfdG+cLdQxJwQuYWaXeizjFhGWbI
+	 YwENaFHNofoAORX3ADNesn7FTxiGPxxwleMthiUMHD5cG1tVdHk7JVPrCNEYoB5d8T
+	 W7cUacRDlcUxoVZ7FOMwCVAXHTF3cwg1ZmNLbE98XKe8/rxGgJAcM6V0sPd+SYMDDH
+	 46yxoUfaImRqQ==
+Message-ID: <sashiko-outbox-278232@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: i2c-hid: wake the FTSC1000 touchscreen on first
+ open
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shi Lecun" <szdytom@qq.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <tencent_C659B931FA85DADE3E2B2D33F310B0489406@qq.com>
+References: <tencent_C659B931FA85DADE3E2B2D33F310B0489406@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -76,124 +60,187 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 16:57:17 +0000
 
-On the HUAWEI MateBook 14 Linux Edition (DMI product name FLMH-XX),
-the FTSC1000 touchscreen (2808:5662) acknowledges the initial HID reset
-and registers its input devices, but touching the screen after a reboot
-generates no interrupts. Another HID reset elicits a reset completion
-interrupt without restoring touch input.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] HID: i2c-hid: first-open quirk in i2c_hid_open() can fire
+  during probe
+- [Medium] HID: i2c-hid: discarded PWR_SLEEP error in i2c_hid_open()
+  blocks retry
+- [Medium] HID: i2c-hid: i2c_hid_open() sets I2C_HID_STARTED before
+  power cycle
+- [Medium] HID: i2c-hid: i2c_hid_open() power cycle races with suspend
+  and remove
+- [Medium] HID: i2c-hid: FTSC1000 sleep-on-open quirk not re-run after
+  PM restore/D3cold
+- [Low] HID: i2c-hid: i2c_hid_get_report() bypasses reset_lock during
+  i2c_hid_open()
+--
 
-Another MateBook 14 owner reported the same symptoms with the same
-device ID and restored touch input by reloading hid_multitouch and
-i2c_hid_acpi.
+commit 1200a75f29749239346fa7af14b457a05c1ff42a
+Author: Shi Lecun <szdytom@qq.com>
 
-Sending SET_POWER SLEEP followed by SET_POWER ON restores touch input
-without rebinding the device. The same sequence immediately after
-hid_add_device() did not work. In a working boot, a udev worker first
-opened the device about 425 ms after the last feature request.
+HID: i2c-hid: wake the FTSC1000 touchscreen on first open
 
-Add a quirk for 2808:5662 to send the two commands on first open, with
-the tested 100 ms interval between them. Serialize the sequence with
-resets and avoid repeating it on subsequent opens. If waking the device
-fails, return the error and allow the next open to retry.
+This commit adds a quirk for the FTSC1000 touchscreen (2808:5662) to
+send I2C_HID_PWR_SLEEP, wait 100 ms, and send I2C_HID_PWR_ON the first
+time the HID device is opened.
 
-I used OpenAI Codex to help diagnose the issue, instrument the driver
-and draft the patch. I tested the touchscreen and reviewed the change.
+Link: https://discussion.fedoraproject.org/t/fedora-42-on-huawei-matebook-g=
+t-14-touchscreen-didnt-work/154765/2
 
-Link: https://discussion.fedoraproject.org/t/fedora-42-on-huawei-matebook-gt-14-touchscreen-didnt-work/154765/2
-Signed-off-by: Shi Lecun <szdytom@qq.com>
----
-I tested this on a HUAWEI MateBook 14 Linux Edition (FLMH-XX) with
-BIOS 1.20 and Arch Linux 7.3.7-arch1-1. Touch worked at the login screen
-with the instrumented driver and after a reboot with the patch below
-applied to 7.3.7 without instrumentation. GET_REPORT for features 5 and
-12 returned -EIO on both working and failing boots.
+> diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c=
+-hid-core.c
+> index 896ce29e7647e..275dc4f2c3e4e 100644
+> --- a/drivers/hid/i2c-hid/i2c-hid-core.c
+> +++ b/drivers/hid/i2c-hid/i2c-hid-core.c
 
-The sleep and wake sequence took about 169 ms on first open, including
-the driver's existing wakeup delay. I have not measured the minimum
-sleep interval or tested whether a delay alone after probe would suffice.
+[ ... ]
 
-I based this patch on v7.4-rc7 and compiled i2c-hid-core.o with W=1
-on both v7.4-rc7 and hid/for-next (05d8c8475bbb).
+> @@ -850,6 +854,29 @@ static int i2c_hid_open(struct hid_device *hid)
+>  	struct i2c_hid *ihid =3D i2c_get_clientdata(client);
+> =20
+>  	set_bit(I2C_HID_STARTED, &ihid->flags);
 
- drivers/hid/hid-ids.h              |  3 +++
- drivers/hid/i2c-hid/i2c-hid-core.c | 27 +++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
+[Severity: Medium]
+Should I2C_HID_STARTED be set after the power cycle succeeds rather than
+before?
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 85902527f3cd..af6b1d7b36c2 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -526,6 +526,9 @@
- #define USB_VENDOR_ID_FLATFROG		0x25b5
- #define USB_DEVICE_ID_MULTITOUCH_3200	0x0002
- 
-+#define I2C_VENDOR_ID_FTSC		0x2808
-+#define I2C_PRODUCT_ID_FTSC_5662	0x5662
-+
- #define USB_VENDOR_ID_FUTABA            0x0547
- #define USB_DEVICE_ID_LED_DISPLAY       0x7000
- 
-diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
-index 896ce29e7647..275dc4f2c3e4 100644
---- a/drivers/hid/i2c-hid/i2c-hid-core.c
-+++ b/drivers/hid/i2c-hid/i2c-hid-core.c
-@@ -52,6 +52,7 @@
- #define I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND	BIT(5)
- #define I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME BIT(6)
- #define I2C_HID_QUIRK_RE_POWER_ON		BIT(7)
-+#define I2C_HID_QUIRK_SLEEP_ON_FIRST_OPEN	BIT(8)
- 
- /* Command opcodes */
- #define I2C_HID_OPCODE_RESET			0x01
-@@ -66,6 +67,7 @@
- /* flags */
- #define I2C_HID_STARTED		0
- #define I2C_HID_RESET_PENDING	1
-+#define I2C_HID_FIRST_OPEN_DONE	2
- 
- #define I2C_HID_PWR_ON		0x00
- #define I2C_HID_PWR_SLEEP	0x01
-@@ -155,6 +157,8 @@ static const struct i2c_hid_quirks {
- 		 I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME },
- 	{ I2C_VENDOR_ID_BLTP, I2C_PRODUCT_ID_BLTP7853,
- 		I2C_HID_QUIRK_NO_IRQ_AFTER_RESET },
-+	{ I2C_VENDOR_ID_FTSC, I2C_PRODUCT_ID_FTSC_5662,
-+		I2C_HID_QUIRK_SLEEP_ON_FIRST_OPEN },
- 	{ 0, 0 }
- };
- 
-@@ -850,6 +854,29 @@ static int i2c_hid_open(struct hid_device *hid)
- 	struct i2c_hid *ihid = i2c_get_clientdata(client);
- 
- 	set_bit(I2C_HID_STARTED, &ihid->flags);
-+
-+	/*
-+	 * FTSC1000 acknowledges RESET but may not report touches after
-+	 * boot. Sending SLEEP and ON immediately after hid_add_device()
-+	 * does not help. Do it once when input reporting starts instead.
-+	 */
-+	if ((ihid->quirks & I2C_HID_QUIRK_SLEEP_ON_FIRST_OPEN) &&
-+	    !test_and_set_bit(I2C_HID_FIRST_OPEN_DONE, &ihid->flags)) {
-+		int ret;
-+
-+		guard(mutex)(&ihid->reset_lock);
-+
-+		if (!i2c_hid_set_power(ihid, I2C_HID_PWR_SLEEP))
-+			msleep(100);
-+
-+		ret = i2c_hid_set_power(ihid, I2C_HID_PWR_ON);
-+		if (ret) {
-+			clear_bit(I2C_HID_FIRST_OPEN_DONE, &ihid->flags);
-+			clear_bit(I2C_HID_STARTED, &ihid->flags);
-+			return ret;
-+		}
-+	}
-+
- 	return 0;
- }
- 
+client->irq is already enabled, and i2c_hid_get_input() checks
+I2C_HID_STARTED without holding ihid->reset_lock or hdev->ll_open_lock:
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+CPU0                              IRQ thread
+i2c_hid_open()
+  set_bit(I2C_HID_STARTED, ...)
+  i2c_hid_set_power(PWR_SLEEP)
+  msleep(100)
+                                  i2c_hid_irq() -> i2c_hid_get_input()
+                                    test_bit(I2C_HID_STARTED, ...)
+                                    pm_wakeup_event(...)
+                                    hid_safe_input_report()  <-- early
+  i2c_hid_set_power(PWR_ON) -> err
+  clear_bit(I2C_HID_STARTED, ...)
 
+That allows input reports and wakeup events to be delivered before open
+completes or even when I2C_HID_PWR_ON fails.  Setting I2C_HID_STARTED
+after the quirk block avoids this and removes the need to clear it on
+error.
+
+> +
+> +	/*
+> +	 * FTSC1000 acknowledges RESET but may not report touches after
+> +	 * boot. Sending SLEEP and ON immediately after hid_add_device()
+> +	 * does not help. Do it once when input reporting starts instead.
+> +	 */
+> +	if ((ihid->quirks & I2C_HID_QUIRK_SLEEP_ON_FIRST_OPEN) &&
+> +	    !test_and_set_bit(I2C_HID_FIRST_OPEN_DONE, &ihid->flags)) {
+
+[Severity: Medium]
+Can this one-shot workaround fire synchronously during probe before
+feature requests or any settle delay have completed?
+
+In hid_add_device() -> mt_probe(), hid_hw_start(hdev, HID_CONNECT_DEFAULT)
+registers input devices before mt_set_modes() runs.  When /dev/input/mice
+is open under CONFIG_INPUT_MOUSEDEV, mousedev_ids[] matches touchscreens
+(BTN_TOUCH, ABS_X | ABS_Y), so input_register_device() synchronously calls
+mousedev_connect() -> mixdev_add_device() -> input_open_device() ->
+hid_hw_open() -> i2c_hid_open().
+
+The sleep/wake sequence then runs even earlier than the known-failing
+placement after hid_add_device(), permanently sets
+I2C_HID_FIRST_OPEN_DONE, and leaves touch input non-functional until
+module reload or reboot.
+
+[Severity: Medium]
+Does I2C_HID_FIRST_OPEN_DONE prevent the workaround from running again
+after a cold power-on during S4 hibernate restore or S3 D3cold resume?
+
+i2c_hid_core_pm_restore() and i2c_hid_core_resume() only send
+I2C_HID_PWR_ON without a preceding I2C_HID_PWR_SLEEP and 100 ms delay,
+and I2C_HID_FIRST_OPEN_DONE is never cleared once set.  Because display
+servers typically keep the input device open across suspend/hibernate,
+touch input may stay silent after resume or restore until the driver is
+reloaded.
+
+> +		int ret;
+> +
+> +		guard(mutex)(&ihid->reset_lock);
+
+[Severity: Medium]
+Can this power cycle race with i2c_hid_core_suspend(),
+i2c_hid_core_remove(), or panel-follower suspend/resume?
+
+i2c_hid_open() holds only ihid->reset_lock across the 100 ms sleep,
+while i2c_hid_core_suspend() and i2c_hid_core_resume() (without
+I2C_HID_QUIRK_RESET_ON_RESUME) do not acquire ihid->reset_lock.  Because
+i2c_hid_core_remove() suspends and powers down the hardware before
+hid_destroy_device() tears down input and hidraw nodes:
+
+CPU0                              CPU1
+i2c_hid_open()
+  lock(&ihid->reset_lock)
+  i2c_hid_set_power(PWR_SLEEP)
+  msleep(100)
+                                  i2c_hid_core_remove()
+                                    i2c_hid_core_suspend(ihid, true)
+                                      i2c_hid_set_power(PWR_SLEEP)
+                                      disable_irq(...)
+                                      i2c_hid_core_power_down(ihid)
+  i2c_hid_set_power(PWR_ON)  <-- sent after suspend/power_down
+
+This can send I2C_HID_PWR_ON after suspend or removal has put the device
+to sleep or powered it off, leaving the controller awake after removal
+or issuing I2C transfers while power is disabled.
+
+[Severity: Low]
+Can i2c_hid_get_report() transmit a GET_REPORT while i2c_hid_open() holds
+the controller in I2C_HID_PWR_SLEEP?
+
+Unlike i2c_hid_output_raw_report(), i2c_hid_get_raw_report() ->
+i2c_hid_get_report() only takes ihid->cmd_lock, which is released during
+msleep(100) and the 60 ms delay in i2c_hid_set_power():
+
+CPU0                              CPU1
+i2c_hid_open()
+  lock(&ihid->reset_lock)
+  i2c_hid_set_power(PWR_SLEEP)
+  msleep(100)
+                                  hid_bpf_hw_request()
+                                    i2c_hid_get_raw_report()
+                                      i2c_hid_get_report()
+                                        lock(&ihid->cmd_lock)
+                                        GET_REPORT  <-- during sleep
+  i2c_hid_set_power(PWR_ON)
+
+An open-independent caller such as HID-BPF can issue GET_REPORT while the
+device is asleep, causing spurious I2C errors or disturbing the wakeup
+sequence.  Acquiring ihid->reset_lock in i2c_hid_get_raw_report() to
+match i2c_hid_output_raw_report() would serialize them.
+
+> +
+> +		if (!i2c_hid_set_power(ihid, I2C_HID_PWR_SLEEP))
+> +			msleep(100);
+> +
+> +		ret =3D i2c_hid_set_power(ihid, I2C_HID_PWR_ON);
+> +		if (ret) {
+> +			clear_bit(I2C_HID_FIRST_OPEN_DONE, &ihid->flags);
+> +			clear_bit(I2C_HID_STARTED, &ihid->flags);
+> +			return ret;
+> +		}
+> +	}
+
+[Severity: Medium]
+If i2c_hid_set_power(ihid, I2C_HID_PWR_SLEEP) fails with a transient I2C
+error, doesn't discarding its return value prevent the next open from
+retrying?
+
+When I2C_HID_PWR_SLEEP fails, msleep(100) is skipped and I2C_HID_PWR_ON
+is likely to succeed since the controller never entered sleep.
+I2C_HID_FIRST_OPEN_DONE then stays permanently set and i2c_hid_open()
+returns 0 without ever completing the sleep/wake cycle, leaving touch
+input broken until driver reload or reboot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_C659B931FA8=
+5DADE3E2B2D33F310B0489406@qq.com?part=3D1

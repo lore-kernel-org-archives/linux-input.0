@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587539;
-	b=zWSVy6gQdAtYoqaYlbam6BZqprgdF9ON59ebcLs5MljBdhl9GPYcjGCltEiia3svRof3
-	 vhKFQJAz1iHCCRluptnVEHWZz4wkVX3Np1L9qJLZDbi6K3V6BZBSGrsgBIkQ8+c1FA7+l
-	 Pn/0TIUa/c5rSiUqqGEIpGABupKQu7MzKmw8uVXyUG8QQp3jPy6qkGCJ7d6PmgUt+RYaQ
-	 z0ICcJNPnSqy7fH6+PjN0CQwe0CkRBZDrLCw7XdVPzqROyFELGQACdbmtX5kQ4wEl3fOT
-	 oH5hmj+aTp9du7NTrkkCU3i1LqHxwDMxwyuVXeK01XYacCuVthqM/nVzSVv0omlIVPw==
+	t=1797592908;
+	b=frFwdtjpOICxeMVhDz1M2LUzFoyhbPJJwfIBfEUQ4SMp7MUAh/UCQ4+l6I+uTPH2d2mi
+	 lrBxfsICgB5nu75szf1KGsbhECoDB1z4vcEHFJnSrj+e0oOSYJWQSFOEfXYyumWnL39pu
+	 Qgha8hgvc9lz7HBYFCdu7AoHuXItGwfNdpBS0PT6Luqn07wI4y0aDG+thvu24Ce3CJw+0
+	 yLHsgoGRNxhqWPSJSJ7v54bqpIhybt9qekzl9tEEO8O3W6mOvvBa8kvB3quAb7Q+fEXIB
+	 GprSmNKr0BXNh4yDRpoYYlmzXdSG8bbhh+vl7m2Br76WPh3SfrArKGcN2JXt3bHjTWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592908;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ViqgagK4fKEIqYBnXEzsTETUnwPfJ3+OrLHomTJjkUw=;
-	b=XwKLUIWJ7cx2Bbr5JFNk6LOct5J+acBafkbRrZHMAZNkift/LJZMwnr4fKDX/0FCJeVw
-	 JiRVxXfLGBO7230bJKKq+/RdzCiMi0EdFQzQc3UwaPo+Epz6M6W3Y/LgeCfOTA5sjzuPf
-	 2kRrmguj/nQmGqhD4c6+BgKjq/QgPWmcPONnoBH/t084OFev7nOfX5VdPAoSkAAXshoqt
-	 cnzQY/IWTRQovzPQraa5r4p6VNELpCT5/h5Ks4xnOBL6ZVGqBbiVeFbTs6ZK+5iEgCIVj
-	 lelxH0gSga+zoXToY6gWTDt/ovtol1wScDeDU8r7xi1zr3I8wUVOJIOYrRZTU225crQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6A4O/rQBwY3Gsz3AWSK7Dxg1nA/6/n2dHkv1tSRCngc=;
+	b=2+maJgGEb5Wt0xxXE4bsAcAqdKMcHprpkRyoX3rbDEu9m9bDyFNoqhZ60dQnj05auWLU
+	 RKHZNRiOdiTG1YAn0jscpVt3OeHg9TBf0y5TrpT7HoGrqNzEYtySjBtwPKFGrP32HIQcZ
+	 zb6jbEDMf0WHjzRhP+Jekml6/emLsoLw89Ne0ENOQWVj3mpeMob3OPP311TDcH55TaQJ2
+	 8EuAg3rPaM8mp3aVNpfFmlq0zeYyFLXDvum9abdEyI5nxW0R9PGMxqf/HoMeoQKUKxLGd
+	 WfLLISzIcz2hPZDw10rMNGOuL+nhgw49NuxJqwNBWEFPPBuJdGj2fdQzSt0ifiW02Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yve5Z8Z1;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="u65l/3UA";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49791606A32D
-	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 09:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49791606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C718606A32F
+	for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 11:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C718606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yve5Z8Z1
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ec07a5ecf1so180200f8f.1
-        for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 01:52:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u65l/3UA
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so4621405e9.0
+        for <linux-input@vger.kernel.org>; Fri, 18 Dec 2026 03:21:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797587538; x=1798192338; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ViqgagK4fKEIqYBnXEzsTETUnwPfJ3+OrLHomTJjkUw=;
-        b=yve5Z8Z1wdGmGhBxf5xEHZox6J9Icn+Of7GCjwdhzWDkPTC8KBwm0fVxCXhuyw2WpA
-         ApL0KNcYkXZ+V/PPOH+SiXcQklq5/YSstT19IZ7nnWFUeAvX/A1OHh03jA+Xh7wBUCDy
-         7DL+FV8MS/Bw+6P0h9+oHrI2k9LLd8w4gj/fJLB5xEONBDO/S9OfiaFVDs797fYGp/Xk
-         J4Os+kOoW/QvbOzxy/kFNbsKhQ/dGrnIr+pU8Kc6ySnzRkEMq5yWPzMsGfVw5D7tROAU
-         ttAPGLIfPnqMMw8bY/Rv+mBNTGulnI87oNbsWFokmL9KvccBXcSr8NmBsvOa29g7exFr
-         AV8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797587538; x=1798192338;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797592907; x=1798197707; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ViqgagK4fKEIqYBnXEzsTETUnwPfJ3+OrLHomTJjkUw=;
-        b=cmf4CN8qgUNZBbt70dlqsnAc7g9wlQYfRv9i5B8ICSWh1HBu3QKwb3oqNSMfTcynWZ
-         7FpJQDIrh/PMLwXt72hN2o9R/Cd3eBOmEiYZlfy/8ok49kg+DB1e+TcuR2ar9xBQ7PRB
-         GM5ljYyH505KVM+byLaqwKJrlsLtE5rqi52Bj5mpvlB9xWrJLvVO2+HmAgjZLghwvM/W
-         y+0Hl01aL6lg8OdYtzmyhZzQYprQ1aJXCIy+kWfYVG8qrJcAELoiz4RBPLbRuvxflcH6
-         Lyh9tENXJq5ELCX//4Rq+Su6aF/5kNZKAmApZSyMwvuLUwM72IPOwMHsoo17fPEcUe2r
-         zCKA==
-X-Forwarded-Encrypted: i=1; AL+hErFZk40CrZmxZ1rCNkHKyZ9/vRAgILkQamuJ7zVErGoWinhAYVPr/qAj6MJlHLhct9rcXg49/jP82ivisQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+GOlrlBHcJCIpv6muv5DQyrAxyvyCZUo4b5748qQG2Tw7GujL
-	TI0nM+Ivt1AC1vpupe5SR84+D0axEV9DN4zdHNRtjMGfGQLSrjVwHQ+d84HGvA==
-X-Gm-Gg: AZFdTZfU/Nk8hPAbRN2XNxgdv/IMpsaDtlipbzy9VDQ8M1ob92CBN4IO9MBojR4gfjA
-	va/rpRx31K1U0Od6HeVwC7n0xlrWamobbJFjStmsiiiSNT0jX7fHs9KKOxY6UuTOvYSltqS0TT1
-	XUKz1lj/C9UfeH6thXfEEsiHz0dOVdhMoFlPrmVf+AFtl1dpEMP7Omb1RK8K0BuLwR2vP2Ke4g1
-	buegAbJjjFs/cflmNOPAZX8bMGGiD43dcQi4RBD5KnB6o/WDzN3ApDrX9upvevp19yA7Dw8swJW
-	BD8rhBWjVvF8L7K5vmmR9Zbxw6yY/sUTKpLkWbXuUEsvjMjhbNauZtaLr3+BJNqgfahnMj0IzGg
-	4yRTZoZfEMOLzd9fZ5T61fDObYC+6hal883kp7ip7Bp8XOVDCYP1KERQpqPqMIlp61cLlDNnvbi
-	XQzGygAWjnOC3BljgVLEi5E/MaSmpv5LvxpvkabwiCI53Gxv8oulGnvvSUMxy8lBc0Pa5VCGL+V
-	Qw+VSxqlXbrYUuMt2IPkN5t9+dxuejFnT8uDW4XgRUUbZrXtuO3URrWfq/iSTQU85TlplJCYPHm
-	kJRGXhZGa90St/hlD+/O+5qmlE8RLFmlnfRoXbYeF7imFUgaePnVBFTG5SEiSctc5wAqCLjBPpl
-	mY1BXo/c7w4JfqN3x5ak+VPmT3/2HHoVqY4rlhDSC
-X-Received: by 2002:a05:6000:29cd:b0:4e5:b38:b722 with SMTP id ffacd0b85a97d-4ec1d5af221mr5887841f8f.4.1797587537478;
-        Fri, 18 Dec 2026 01:52:17 -0800 (PST)
-Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm13540954f8f.25.2026.12.18.01.52.16
+        bh=6A4O/rQBwY3Gsz3AWSK7Dxg1nA/6/n2dHkv1tSRCngc=;
+        b=u65l/3UAle+oZLc30atWETfcJLFjUkQ2WooGbKpceDeY6s30D4aCJI/XblluyvqJrT
+         J9XBD86l8fo73Y/3SRlLZ3UQ3f1aarmgKRfTme5+KjgxXLKcQIbfWpLwCbe9mej+JRJr
+         /g9CMXqvDl2UoCRM0x0fGVVnbGkgiCPWWEdw5PCOrtSOXbDX0KZgZlco6Y8D+OJXKtgA
+         05vRKrRvu9ZbIbh/0abr3X2HKBw0ZhvsKjCTrhGTQhr1cILKBK7E/uOTc/gn/0TdLTs/
+         TO4/Kh3eGUzxNuV98nbYMrM1yOhT4oyVvJE69kVy4kMEV+PutyS2ovf1avlMTOBDLG90
+         Cv0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797592907; x=1798197707;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6A4O/rQBwY3Gsz3AWSK7Dxg1nA/6/n2dHkv1tSRCngc=;
+        b=Th0CDr7D0KQmr25FZS17M6pdyyim3mi0TTxoAPG0r1F8oEdVsXe+uP2XMBujtzEn0X
+         pI29lCbssET8xKIbpTwrbOsxtRGdCqJnqaIQjL63H2aWc5ropQ8zaIQiqKaytlMc3YqB
+         5c9E7NKfuNlSylL0Ar8d7WRCqXjNf8Z1fUGNLv1azaxm28CjbPQr6BVdaudyK0MSD7D7
+         7PZXXDqrdjPM7CKjWwOFh8fofEdMwNmyBT/ZPu7MkilRPkc8IS2NS2QAXHm6bj6ji9vq
+         HRJgsayA+X3MU49Lj8w7A6IJeIwtJOO3CNWeVG9qwZAJK1zNdRz0xlQvqdb/BtVTDZNy
+         gUpw==
+X-Forwarded-Encrypted: i=1; AL+hErEhdwDkh2aaBzjM6LrjfmiYx/6MqC9XFfkbKro8Vrxcr7oZqHJETKJVqroakeecoJepiNwGOpUZ8rPHJg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvNXD4nUs4xwZB54IZqpxJaIBJznWKK73v6c3VLI54VKKnSUv2
+	2a6cwHszXBPaOCV1mgVBt9oWa58KuwtO5gcCfsZJ3RHXQsiIdz/IaQc3
+X-Gm-Gg: AZFdTZdBdxPFkFw55TuxAi5BCr8f/ywUMV47mDMX8a+qQfsZW69LfVBqV18OWcCmlnh
+	n8Q5x8Emn0XTyr6Yicr+7rJc+JmnRd0vfNa86u3XYpER8PtO5Wxppz8mjQjC0hdTANcJI4YUdWT
+	QD+ApMLbFm2GaWP/I9YOon+rxbBq7+cAB833Ulk+ddR5lWAz2Z+h2yWvd0XkuDNTg2gdpZcMgPm
+	cDpiULDJG0eC/++0imc7Qdro9Z3a4zMaByyHpL2T9aYKRDtOhminM06UpsOKF5eHU0cBU3+rv32
+	IDycFbi//RWkOF1xfrH97ZxmLduQUWua4iNSEOkKHaeryy6rxh3DdMAL4h81BytM7x8R+Gv0nif
+	ZNqpXyghR4juR4CIEAEScR/IAqdfQXh4XF2KRgX3cHQy2d5ek+JNO3us1EwANoggCKNtAnDj8sa
+	brfu8Eqq8XwuwA94IKgw0i78b9hMmWv5/qjekCARG0eKdkCLoKXxGbx0FipbsrLNSE77VYWIOj7
+	DhiRcXb+MiCsaLuwGXO8AWK0lKuBX78sYxCZS0k1ia7dEZTIk4FOthmamC8m4qoD6+CLSSb9tNg
+	Digx1C3oyrc0PV2pvdO+fg8DYn29vSkqCmaFg3MOTrAgdHjA8A==
+X-Received: by 2002:a05:600c:4708:b0:4bd:9148:8525 with SMTP id 5b1f17b1804b1-4bd9e0f3413mr89821235e9.6.1797592906569;
+        Fri, 18 Dec 2026 03:21:46 -0800 (PST)
+Received: from m2.. ([37.142.157.219])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaf37sm282628965e9.11.2026.12.18.03.21.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:52:17 -0800 (PST)
-From: Thomas Fourier <fourier.thomas@gmail.com>
-To: 
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
-	Support Opensource <support.opensource@diasemi.com>,
+        Fri, 18 Dec 2026 03:21:46 -0800 (PST)
+From: Michael Zaidman <michael.zaidman@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: Michael Zaidman <michael.zaidman@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Maarten Brock <Maarten.Brock@sttls.nl>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Adam Thomson <Adam.Thomson.Opensource@diasemi.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-input@vger.kernel.org (open list:INPUT (KEYBOARD, MOUSE, JOYSTICK, TOUCHSCREEN)...)
-Subject: [PATCH] Input: da9055_onkey - free the right IRQ on remove
-Date: Fri, 18 Dec 2026 10:52:09 +0100
-Message-ID: <20261218095211.58689-1-fourier.thomas@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	linux-input@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v5 08/16] HID: ft260: uart: add modem pins control via ioctl
+Date: Fri, 18 Dec 2026 13:21:33 +0200
+Message-ID: <20261218112138.31569-1-michael.zaidman@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-266077@kernel.org>
+References: <sashiko-outbox-266077@kernel.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -101,32 +106,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The probe function requests the IRQ returned by
-platform_get_irq_byname(), but da9055_onkey_remove() still passes it to
-regmap_irq_get_virq(). This reads out of the bounds of the regmap IRQ
-table and the handler is not freed. The data used by the IRQ handler
-is freed leading to a possible use after free in da9055_onkey_irq().
+Hi Linus, Bartosz,
 
-Drop the remaining call to regmap_irq_get_virq().
+On Sat, Dec 12, 2026 at 10:18:14PM +0000, sashiko-bot@kernel.org wrote:
+> Can ft260_uart_tiocmset() hijack GPIOB (RTS) and GPIOF (DTR) from an active
+> gpiolib consumer?
+[...]
+> Acquiring the modem lines through gpiolib (for example with
+> gpiochip_request_own_desc()) would prevent conflicting ownership.
 
-Fixes: 06491e84f0f9 ("Input: da9055_onkey - remove use of regmap_irq_get_virq()")
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
----
- drivers/input/misc/da9055_onkey.c | 1 -
- 1 file changed, 1 deletion(-)
+Sashiko reports the same thing on patch 7: CRTSCTS takes GPIOB and
+GPIOE from gpiolib without checking if a consumer holds them.
 
-diff --git a/drivers/input/misc/da9055_onkey.c b/drivers/input/misc/da9055_onkey.c
-index e2cc101e4c12..66fec5183d9b 100644
---- a/drivers/input/misc/da9055_onkey.c
-+++ b/drivers/input/misc/da9055_onkey.c
-@@ -137,7 +137,6 @@ static void da9055_onkey_remove(struct platform_device *pdev)
- 	struct da9055_onkey *onkey = platform_get_drvdata(pdev);
- 	int irq = platform_get_irq_byname(pdev, "ONKEY");
- 
--	irq = regmap_irq_get_virq(onkey->da9055->irq_data, irq);
- 	free_irq(irq, onkey);
- 	cancel_delayed_work_sync(&onkey->work);
- 	input_unregister_device(onkey->input);
--- 
-2.53.0
+I see two ways to handle this in v6 and would like to know which one
+you prefer.
 
+A) Keep the ownership as it is in this series, and only make the
+   errors consistent: ft260_gpio_set() and ft260_gpio_direction_set()
+   return the same errno for a pin that the UART uses. The real
+   arbitration comes with the pin control driver in the MFD rework,
+   after this driver is merged, as we discussed before.
+
+B) The UART claims the lines with gpiochip_request_own_desc() while
+   it uses them: GPIOB and GPIOE while CRTSCTS is set, GPIOB and
+   GPIOF while the tty port is open. A gpiolib consumer then gets
+   -EBUSY, and gpioinfo shows the UART as the owner. If a consumer
+   already holds a line, CRTSCTS is cleared or TIOCMSET returns
+   -EBUSY.
+
+B adds code to patches 7 and 8. Unless you prefer it, v6 goes with A.
+
+Thanks,
+Michael

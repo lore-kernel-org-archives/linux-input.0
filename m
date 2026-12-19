@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679698;
-	b=1EDJe2kKHxIw2P5qxK+KDUofPqZdlIReCAtbt5ruDzy2jzVNxVCXHxPrS2U9f4gb+Avi
-	 2My5eOawCqE5mjGjj9r0LPK2JfeYyMeZmOrw0rSkSjkc0wzIyy9VpP4nJ++RygCdyPU77
-	 2nskWFph2wPRAE/GHOnArDjx3tJ7sPW+SA47BZcmDoOpMM2KLEsyrpHGFhMdij59Q59Tu
-	 SB1vQpaWAe0BM0GacVs/vX0UXTM4odnr9zGOq6oVO8/yNIaX1GZruXppeDit4HUS7kOVJ
-	 r1bvUxij1jJNSxu9eObjT1Qg9iSqIZSt+M3q/+jsrjTCXXBEn7PBgSPAO8YVihePxqw==
+	t=1797679705;
+	b=Ha3lYIxBZsaUCQs4OrmARGfNBETtC0qJFzVDX9KmKa/md4Htt0EGvYMyvvrxgwlnlGne
+	 CguOtf8TZsN7sXbxcHMuPYn49MT/Nk9lgs3JrREZ5DIF7oG5puufmX5dbvcOPPjyRs06v
+	 1XOQqlOXlghEjRRjLgA1xIU8N3KVfHwTKDD64K9xx0QMrBhnmNRFoGf405iwkC5Ms9jH3
+	 FdrZpO+Nuqkn8EjRP69rqhrSsxQpCovnBJzRICE6Wi5pm+X9RHZaMdfPSsIt7S6FyVGsl
+	 QFqRZzrS+1ztMuF3VLRuhS7pInMixPApLmY8V8wkfVuVgpxX1izcGljM9WtMJ2V/sfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679705;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Debian-User;
-	bh=5RTC3IrhxPqUuDsJUI4ik10FfOnCowYi8se6u4+Rq1g=;
-	b=nzeslNiGaXHwWlh5R3gLPIacT2XCEuibfXPq/AQr1ngeUGHj/wfEAUdN5HrYFO+gL4qh
-	 jMdVmj32+pg7hO1ZwWYx9+lX+3U6dYk/dwF1OY8SOcgoO5C1CTSVxnCHC7YHf75Ms8uj8
-	 f2sXTowIC8w9gy9bsATP/nlBbuShOiVJpACfQpTB5u24aCupbwGnYGZve+bt1EvYPL4PD
-	 wQNg0IGp9PrHMI2FjsRnERMBeE8io/tWPF5y/+QUHM7c+8J8DP/rKucbBFx6t1mUSMxA+
-	 uhAyyQev9tBMssIWUxc1j076e5CYPEQIHj2VEi27OzK0ZftlRuM0DLFJwnEhT/WioLA==
+	bh=iYqNsN1fxupAwmRyapvJx1q6zxGb2Hf+xuEoJPO1T0E=;
+	b=ndcK45QY1MjITggefogvCpX0nk+anuPZRe5CATmAGqFZCyNbtEnDZnVki7D/XMnlAklE
+	 obH6peihx7cSkJEeO9qyLNGC+wumWPAHglCOwXRt49ZaM33ujggDvYI511LFUtRpdX6NU
+	 muK2OAYUPZfj+mQ5AwbHIQLD57izXcb94pfHewpXZhhhbyeUIXwBcC5c2fIJZEkZSLCc0
+	 y2HW2UmHeBcarD4Wsto5X4Dn0REM0qiV77PwfTzXayW5Qxb/2sQpzdUG2CYuCYYSNsU8a
+	 eQP+HowZpy2i7v3J7In2/DbKMBZOJPypiBRqiwTBaJptm7knRRpCx9t//9UKQMcQTXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=debian.org;
 	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="fEy/TjQq";
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=RJYXXXcw;
 	arc=none smtp.remote-ip=82.195.75.108
 Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CD8606A32F;
-	Sat, 19 Dec 2026 11:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3CD8606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE40606A337;
+	Sat, 19 Dec 2026 11:28:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE40606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=fEy/TjQq
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=RJYXXXcw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
 	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
 	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=5RTC3IrhxPqUuDsJUI4ik10FfOnCowYi8se6u4+Rq1g=; b=fEy/TjQqgA7jXc9RaiM0Zss/Ap
-	4hM7uBdHHfYdYbvlAUwvugNwYKZPfCYI8xrDJbKt3KUR2u0YBd+nT6JAP8zCcc0bAi/Z0rckyAERD
-	gln6Yk9iztB8wl6QR/1Hi0BW6niaqAMlLDGSK1uQlunj9Ryi/+Jw/IvWKhzXX3VmHNYRe9WcDNF6+
-	bokCKobhvuLDGyUD4og2wnVqDGMFr0XgAfC0ApmpmcrRVZxqwAvPuCM4jxXE5TsyXQ0BBFa8fRo9p
-	T2s5d4PovXdIZSunY83DftJArLQisLislkGdz4ThIIrTUpBJ5B/4810b6lXhOHmRpvf4Ksp7wWRth
-	8x7cAxiA==;
+	bh=iYqNsN1fxupAwmRyapvJx1q6zxGb2Hf+xuEoJPO1T0E=; b=RJYXXXcwCE2d/fbL0asLNJbHvl
+	HAqn/lgJ5Ah5jwbW9ujPtb66pCEB1V/tWYtZHATIfFdE1nbiQzW5ij+Pk5wvVobZoPsWdJHQymCVM
+	sKXXeOS49sTcUUy72Y43HZrH0oOgxX61ReKM8PnO6x+RlT8OSAn2j/ByjmYXhTfZaE8qSc01M8z/p
+	1zd3ILmAY96lVXCMHsYvFUviQGTr5HY/DiAi/1Z7sqLhNtDeqH/U4QEYjvwNbG90/ezzSQcmm76Kp
+	24Kt7LJvbe11jaR3HBoMZQcS/bbzY97tA5hVs+/eB5QtVR/51Z9u6fnw6atpVG5gMB0Hdjq38wCtA
+	z+4LJdJg==;
 Received: from authenticated-user
 	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.96)
 	(envelope-from <emfox@debian.org>)
-	id 1xesbk-001FHb-04;
-	Sat, 19 Dec 2026 11:28:13 +0000
+	id 1xesbr-001FHk-13;
+	Sat, 19 Dec 2026 11:28:19 +0000
 From: Emfox Zhou <emfox@debian.org>
 To: Even Xu <even.xu@intel.com>,
 	Xinpeng Sun <xinpeng.sun@intel.com>,
@@ -57,9 +57,9 @@ To: Even Xu <even.xu@intel.com>,
 Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org
-Subject: [PATCH v13 3/6] HID: intel-thc-hid: intel-ipts: Receive reports
-Date: Sat, 19 Dec 2026 19:27:38 +0800
-Message-ID: <20261219112741.11-4-emfox@debian.org>
+Subject: [PATCH v13 4/6] HID: intel-thc-hid: intel-ipts: Add the HID device
+Date: Sat, 19 Dec 2026 19:27:39 +0800
+Message-ID: <20261219112741.11-5-emfox@debian.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261219112741.11-1-emfox@debian.org>
 References: <20261219112741.11-1-emfox@debian.org>
@@ -75,876 +75,372 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Debian-User: emfox
 
-Start the DMA engines and the port interrupt, carry frames in both
-directions (input reports, descriptor and feature answers) and recover from
-a transfer error in a work item. The buffers are sized from the
-configuration block and allocated once, then reused across starts.
+Register the HID device in probe and implement its callbacks, with the
+descriptor and feature handshakes.
+
+port_start() and port_stop() run on every system sleep; adding and removing
+the HID device there wasted work and destroyed the hidraw node each time.
 
 Signed-off-by: Emfox Zhou <emfox@debian.org>
 ---
- .../intel-thc-hid/intel-ipts/ipts-protocol.c  | 212 +++++++++-
- .../intel-thc-hid/intel-ipts/ipts-protocol.h  |  21 +
- drivers/hid/intel-thc-hid/intel-ipts/ipts.h   |  64 +++
- .../hid/intel-thc-hid/intel-ipts/pci-ipts.c   | 387 +++++++++++++++++-
- 4 files changed, 677 insertions(+), 7 deletions(-)
+ drivers/hid/intel-thc-hid/Makefile            |   1 +
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.c   | 267 ++++++++++++++++++
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.h   |  10 +
+ .../intel-thc-hid/intel-ipts/ipts-protocol.c  |   4 +
+ .../hid/intel-thc-hid/intel-ipts/pci-ipts.c   |  12 +
+ 5 files changed, 294 insertions(+)
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
 
-diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-index d970215ba6..f01a626a50 100644
---- a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-+++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-@@ -3,8 +3,13 @@
-  * Transport for THC ports in IPTS mode: plain SPI with a private framing.
-  */
+diff --git a/drivers/hid/intel-thc-hid/Makefile b/drivers/hid/intel-thc-hid/Makefile
+index a3d6f8b187..34e8aaeb2f 100644
+--- a/drivers/hid/intel-thc-hid/Makefile
++++ b/drivers/hid/intel-thc-hid/Makefile
+@@ -23,5 +23,6 @@ intel-quicki2c-objs += intel-quicki2c/quicki2c-protocol.o
+ obj-$(CONFIG_INTEL_IPTS) += intel-ipts.o
+ intel-ipts-objs += intel-ipts/pci-ipts.o
+ intel-ipts-objs += intel-ipts/ipts-protocol.o
++intel-ipts-objs += intel-ipts/ipts-hid.o
  
-+#include <linux/cleanup.h>
- #include <linux/delay.h>
-+#include <linux/hid.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
- #include <linux/string.h>
-+#include <linux/unaligned.h>
- 
- #include "intel-thc-dev.h"
- #include "intel-thc-hw.h"
-@@ -82,6 +87,160 @@ static int thc_ipts_touch_set(struct thc_ipts *idev, bool enable)
- 				 &touch);
- }
- 
-+/**
-+ * thc_ipts_send - Send one frame to the controller
-+ * @idev: port to send on
-+ * @code: frame code, see the THC_IPTS_TX_* defines
-+ * @data: payload, which goes out padded to a four byte boundary
-+ * @len: payload length in bytes
-+ * @seq: set to the reset counter the frame was sent under, may be %NULL
-+ *
-+ * Build the frame in @idev->tx_frame and hand it to the transmit engine.
-+ * The lock is taken here rather than by the callers: none of them may hold
-+ * it across the wait for the completion.
-+ *
-+ * Context: Can sleep.
-+ * Return: 0 on success, -EAGAIN while a reset is queued, -ENODEV when the
-+ * engines are not up, -ESHUTDOWN while the port stops, or another negative
-+ * error code on failure.
+ ccflags-y += -I $(src)/intel-thc
+diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+new file mode 100644
+index 0000000000..b3df7b4484
+--- /dev/null
++++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+@@ -0,0 +1,267 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * HID device for THC ports in IPTS mode.
 + */
-+int thc_ipts_send(struct thc_ipts *idev, u32 code, const void *data,
-+		  size_t len, unsigned int *seq)
++
++#include <linux/hid.h>
++#include <linux/string.h>
++
++#include "ipts-hid.h"
++#include "ipts.h"
++
++static bool thc_ipts_idle(const struct thc_ipts *idev)
 +{
-+	size_t padded = round_up(len, 4);
-+	u8 *frame = idev->tx_frame;
++	return !test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) &&
++	       !test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) &&
++	       !test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state);
++}
++
++static int thc_ipts_hid_parse(struct hid_device *hdev)
++{
++	unsigned long timeout = msecs_to_jiffies(THC_IPTS_REQ_TIMEOUT_MS);
++	struct thc_ipts *idev = hdev->driver_data;
++	unsigned int retries = 0;
++	u64 zero = 0;
++	int try = 0;
++	int ret;
++
++	WRITE_ONCE(idev->have_desc, false);
++
++	while (try < THC_IPTS_REQ_TRIES) {
++		/* An answer that landed after a wait expired is taken here. */
++		if (smp_load_acquire(&idev->have_desc))
++			break;
++
++		/* The controller ignores the eight byte argument. */
++		ret = thc_ipts_send(idev, THC_IPTS_TX_GET_DESC, &zero,
++				    sizeof(zero), NULL);
++		if (ret == -EAGAIN || ret == -ETIMEDOUT) {
++			if (++retries > THC_IPTS_REQ_TRIES ||
++			    !wait_event_timeout(idev->wq,
++						thc_ipts_idle(idev), timeout))
++				break;
++			continue;
++		}
++		if (ret)
++			return ret;
++
++		try++;
++		wait_event_timeout(idev->wq, READ_ONCE(idev->have_desc),
++				   timeout);
++	}
++
++	/* Pairs with the release in thc_ipts_descriptor(). */
++	if (smp_load_acquire(&idev->have_desc) && idev->desc_len > 0) {
++		if (idev->desc_len > HID_MAX_DESCRIPTOR_SIZE) {
++			dev_err(idev->dev,
++				"report descriptor of %zu bytes is too large\n",
++				idev->desc_len);
++			return -EINVAL;
++		}
++
++		return hid_parse_report(hdev, idev->desc, idev->desc_len);
++	}
++
++	dev_err(idev->dev, "controller did not return a report descriptor\n");
++
++	return -ETIMEDOUT;
++}
++
++static int thc_ipts_get_feature(struct thc_ipts *idev, unsigned char reportnum,
++				u8 *buf, size_t len)
++{
++	unsigned long timeout = msecs_to_jiffies(THC_IPTS_REQ_TIMEOUT_MS);
++	unsigned int seq = 0;
 +	int ret;
 +
 +	/*
-+	 * A request from the handler thread would wait for a completion only that
-+	 * thread delivers: refuse it.
++	 * One request at a time, and the wait happens without the lock: a request
++	 * from the handler thread would wait for itself.
 +	 */
-+	if (current == READ_ONCE(idev->irq_thread))
-+		return -EBUSY;
-+
-+	guard(mutex)(&idev->tx_lock);
-+
-+	if (test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))
-+		return -ESHUTDOWN;
-+	if (test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) ||
-+	    test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state))
-+		return -EAGAIN;
-+	if (READ_ONCE(idev->state) < THC_IPTS_DMA)
-+		return -ENODEV;
-+	if (THC_IPTS_TX_HDR_SIZE + padded > idev->max_tx)
-+		return -EMSGSIZE;
-+
-+	put_unaligned_le32(code, frame);
-+	put_unaligned_le32((u32)len, frame + 4);
-+	memset(frame + THC_IPTS_TX_HDR_SIZE, 0, padded);
-+	if (len && data)
-+		memcpy(frame + THC_IPTS_TX_HDR_SIZE, data, len);
-+
-+	/*
-+	 * The handler thread delivers the completion of this write, so mark the
-+	 * wait: a reset that is queued while it runs has to leave the line open
-+	 * until the completion has arrived.
-+	 */
-+	WRITE_ONCE(idev->tx_in_flight, true);
-+	ret = thc_dma_write(idev->thc, frame, THC_IPTS_TX_HDR_SIZE + padded);
-+	WRITE_ONCE(idev->tx_in_flight, false);
-+	/*
-+	 * Counted under the lock, so a reset that takes it afterwards drops this
-+	 * frame.
-+	 */
-+	if (!ret && seq)
-+		*seq = READ_ONCE(idev->recover_seq);
-+
-+	return ret;
-+}
-+
-+static void thc_ipts_descriptor(struct thc_ipts *idev, const u8 *data,
-+				size_t len)
-+{
-+	/* A late answer must not overwrite a descriptor already received. */
-+	if (len <= THC_IPTS_DESC_PREAMBLE || READ_ONCE(idev->have_desc))
-+		return;
-+
-+	len = min(len - THC_IPTS_DESC_PREAMBLE, idev->max_rx);
-+	memcpy(idev->desc, data + THC_IPTS_DESC_PREAMBLE, len);
-+	idev->desc_len = len;
-+	/* The bytes and the length have to land before the flag is seen. */
-+	smp_store_release(&idev->have_desc, true);
-+	wake_up(&idev->wq);
-+}
-+
-+static void thc_ipts_feature(struct thc_ipts *idev, const u8 *data,
-+			     size_t len)
-+{
-+	if (!len)
-+		return;
-+
 +	mutex_lock(&idev->feature_lock);
-+	if (READ_ONCE(idev->feature_state) != THC_IPTS_FEATURE_PENDING ||
-+	    (idev->feature_id && data[0] != idev->feature_id)) {
++
++	/*
++	 * The answer carries only the ID, so a late one cannot be told from the
++	 * next: after a timeout the channel stays shut.
++	 */
++	if (READ_ONCE(idev->feature_state) == THC_IPTS_FEATURE_OFF) {
 +		mutex_unlock(&idev->feature_lock);
-+		return;
++		return -EIO;
++	}
++	if (READ_ONCE(idev->feature_state) != THC_IPTS_FEATURE_IDLE) {
++		mutex_unlock(&idev->feature_lock);
++		return -EBUSY;
 +	}
 +
-+	len = min(len, idev->max_rx);
-+	memcpy(idev->feature, data, len);
-+	idev->feature_len = len;
-+	WRITE_ONCE(idev->feature_state, THC_IPTS_FEATURE_DONE);
++	idev->feature_id = reportnum;
++	WRITE_ONCE(idev->feature_state, THC_IPTS_FEATURE_PENDING);
 +	mutex_unlock(&idev->feature_lock);
 +
-+	wake_up(&idev->wq);
-+}
++	ret = thc_ipts_send(idev, THC_IPTS_TX_GET_FEATURE, &reportnum, 1, &seq);
++	if (ret) {
++		mutex_lock(&idev->feature_lock);
++		WRITE_ONCE(idev->feature_state,
++			   ret == -ETIMEDOUT ? THC_IPTS_FEATURE_OFF :
++					       THC_IPTS_FEATURE_IDLE);
++		mutex_unlock(&idev->feature_lock);
 +
-+/**
-+ * thc_ipts_handle_frame - Dispatch one received frame
-+ * @idev: port the frame arrived on
-+ * @len: bytes the engine delivered, header included
-+ *
-+ * The header carries the code and the payload length; the payload is handed
-+ * to the HID device or kept for a descriptor or feature handshake. A frame
-+ * shorter than the header, or one whose length runs past the buffer, is
-+ * dropped.
-+ *
-+ * Context: Can sleep.
-+ */
-+void thc_ipts_handle_frame(struct thc_ipts *idev, size_t len)
-+{
-+	const u8 *payload = idev->rx_frame + THC_IPTS_RX_HDR_SIZE;
-+	size_t capacity = idev->max_rx - THC_IPTS_RX_HDR_SIZE;
-+	u32 code, size;
++		if (ret == -ETIMEDOUT)
++			dev_err(idev->dev, "feature report %u not acknowledged\n",
++				reportnum);
 +
-+	if (len < THC_IPTS_RX_HDR_SIZE)
-+		return;
-+
-+	code = get_unaligned_le32(idev->rx_frame);
-+	/* The header may claim more than what actually arrived. */
-+	size = min_t(u32, get_unaligned_le32(idev->rx_frame + 4), capacity);
-+	size = min_t(u32, size, len - THC_IPTS_RX_HDR_SIZE);
-+
-+	switch (code) {
-+	case THC_IPTS_RX_INPUT: {
-+		struct hid_device *hdev = READ_ONCE(idev->hid);
-+
-+		if (hdev)
-+			hid_safe_input_report(hdev, HID_INPUT_REPORT,
-+					      (u8 *)payload, capacity, size, 1);
-+		break;
++		return ret;
 +	}
-+	case THC_IPTS_RX_DESC:
-+		thc_ipts_descriptor(idev, payload, size);
-+		break;
-+	case THC_IPTS_RX_FEATURE:
-+		thc_ipts_feature(idev, payload, size);
-+		break;
-+	case THC_IPTS_RX_RESET:
-+		dev_warn(idev->dev, "controller asked for a reset\n");
-+		break;
-+	default:
-+		dev_dbg(idev->dev, "frame code %u, %u bytes\n", code, size);
-+		break;
-+	}
-+}
 +
- /**
-  * thc_ipts_start - Bring one port up
-  * @idev: port to start
-@@ -100,6 +259,13 @@ int thc_ipts_start(struct thc_ipts *idev)
- 	bool supported;
- 	int ret;
- 
-+	clear_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state);
-+	clear_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state);
-+	clear_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state);
++	wait_event_timeout(idev->wq,
++			   READ_ONCE(idev->feature_state) == THC_IPTS_FEATURE_DONE ||
++			   READ_ONCE(idev->recover_seq) != seq ||
++			   test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) ||
++			   test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) ||
++			   test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state),
++			   timeout);
++
 +	mutex_lock(&idev->feature_lock);
++	/* An answer that landed while the wait was expiring counts too. */
++	if (READ_ONCE(idev->feature_state) != THC_IPTS_FEATURE_DONE) {
++		if (READ_ONCE(idev->recover_seq) != seq ||
++		    test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) ||
++		    test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) ||
++		    test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))
++			ret = -EIO;
++		else
++			ret = -ETIMEDOUT;
++
++		WRITE_ONCE(idev->feature_state,
++			   ret == -ETIMEDOUT ? THC_IPTS_FEATURE_OFF :
++					       THC_IPTS_FEATURE_IDLE);
++		mutex_unlock(&idev->feature_lock);
++
++		if (ret == -ETIMEDOUT)
++			dev_err(idev->dev, "no feature report %u\n", reportnum);
++
++		return ret;
++	}
++
++	len = min(len, idev->feature_len);
++	if (len)
++		memcpy(buf, idev->feature, len);
 +	WRITE_ONCE(idev->feature_state, THC_IPTS_FEATURE_IDLE);
 +	mutex_unlock(&idev->feature_lock);
 +
- 	ret = thc_interrupt_quiesce(idev->thc, true);
- 	if (ret)
- 		return ret;
-@@ -123,7 +289,6 @@ int thc_ipts_start(struct thc_ipts *idev)
- 	 * before the controller pushes frames into stale pages.
- 	 */
- 	thc_dma_unconfigure(idev->thc);
--	/* Free the tables a failed reset left behind. */
- 	thc_dma_release(idev->thc);
- 
- 	ret = thc_ipts_spi_set(idev, THC_IPTS_BOOT_SPI_HZ, THC_SINGLE_IO);
-@@ -141,7 +306,6 @@ int thc_ipts_start(struct thc_ipts *idev)
- 	if (ret)
- 		return ret;
- 
--	/* Out of reset from here: a teardown has to put it back. */
- 	WRITE_ONCE(idev->state, THC_IPTS_RESET);
- 
- 	msleep(THC_IPTS_BOOT_MS);
-@@ -200,6 +364,16 @@ int thc_ipts_start(struct thc_ipts *idev)
- 		return ret;
- 	WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
- 
-+	/* Sets the type field to invalid; RXDMA2 start writes the real one. */
-+	thc_interrupt_config(idev->thc);
-+
-+	ret = thc_ipts_dma_start(idev);
-+	if (ret)
-+		return ret;
-+	WRITE_ONCE(idev->state, THC_IPTS_DMA);
-+
-+	thc_interrupt_enable(idev->thc, true);
-+
- 	return 0;
- }
- 
-@@ -215,11 +389,39 @@ int thc_ipts_start(struct thc_ipts *idev)
-  */
- void thc_ipts_stop(struct thc_ipts *idev)
- {
-+	/*
-+	 * Refuse requests, then wait for one inside thc_dma_write(): its
-+	 * completion comes through this handler.
-+	 */
-+	set_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state);
-+	wake_up(&idev->wq);
-+	mutex_lock(&idev->tx_lock);
-+	mutex_unlock(&idev->tx_lock);
-+
-+	thc_interrupt_enable(idev->thc, false);
-+	synchronize_irq(idev->irq);
-+	cancel_work_sync(&idev->recover_work);
-+
-+	/* A recovery work may have unmasked on its way out. */
-+	thc_interrupt_enable(idev->thc, false);
-+
- 	if (READ_ONCE(idev->state) >= THC_IPTS_CONFIG)
- 		thc_ipts_touch_set(idev, false);
- 
--	/* Keep the touch IC in reset until the next start. */
--	thc_tic_reset(idev->thc, true);
--	thc_interrupt_quiesce(idev->thc, true);
-+	if (READ_ONCE(idev->state) >= THC_IPTS_RESET)
-+		thc_tic_reset(idev->thc, true);
-+
-+	/*
-+	 * The tables are not devm-managed; release them even if the engine did
-+	 * not stop.  A port that never reached CONFIG was never unquiesced.
-+	 */
-+	if (READ_ONCE(idev->state) >= THC_IPTS_CONFIG &&
-+	    thc_interrupt_quiesce(idev->thc, true))
-+		dev_warn(idev->dev, "engine did not stop, releasing anyway\n");
-+	thc_ipts_dma_stop(idev);
- 	WRITE_ONCE(idev->state, THC_IPTS_DOWN);
-+
-+	/* Wait for a handler that may still look at the ring. */
-+	synchronize_irq(idev->irq);
-+	thc_interrupt_enable(idev->thc, false);
- }
-diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.h b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.h
-index aff52c0e91..def108d3a1 100644
---- a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.h
-+++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.h
-@@ -19,6 +19,13 @@
- #define THC_IPTS_CFG_TRIES		10
- #define THC_IPTS_CFG_RETRY_MS		100
- 
-+/* A report descriptor arrives with eight bytes of preamble in front of it. */
-+#define THC_IPTS_DESC_PREAMBLE	8
-+
-+/* Retry budget for the report descriptor handshake. */
-+#define THC_IPTS_REQ_TRIES		6
-+#define THC_IPTS_REQ_TIMEOUT_MS	300
-+
- #define THC_IPTS_CFG_KNOWN		40
- 
- /* The block as far as this driver reads it, padded to its full size. */
-@@ -73,6 +80,17 @@ static_assert(offsetof(struct thc_ipts_cfg, device_id) == 0x14);
- #define THC_IPTS_RX_HDR_SIZE		64
- #define THC_IPTS_TX_HDR_SIZE		8
- 
-+/* Frame codes. The same numbers mean different things per direction. */
-+#define THC_IPTS_RX_INPUT		3
-+#define THC_IPTS_RX_FEATURE		4
-+#define THC_IPTS_RX_DESC		5
-+#define THC_IPTS_RX_RESET		7
-+
-+#define THC_IPTS_TX_SET_FEATURE	3
-+#define THC_IPTS_TX_GET_FEATURE	4
-+#define THC_IPTS_TX_OUTPUT		5
-+#define THC_IPTS_TX_GET_DESC		7
-+
- /**
-  * enum thc_ipts_state - how far the port has been brought up
-  * @THC_IPTS_DOWN: no controller, nothing set up on the port
-@@ -95,6 +113,9 @@ enum thc_ipts_state {
- 
- struct thc_ipts;
- 
-+int thc_ipts_send(struct thc_ipts *idev, u32 code, const void *data,
-+		  size_t len, unsigned int *seq);
-+void thc_ipts_handle_frame(struct thc_ipts *idev, size_t len);
- int thc_ipts_start(struct thc_ipts *idev);
- void thc_ipts_stop(struct thc_ipts *idev);
- 
-diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts.h b/drivers/hid/intel-thc-hid/intel-ipts/ipts.h
-index ed41f3ecb0..9d029e077f 100644
---- a/drivers/hid/intel-thc-hid/intel-ipts/ipts.h
-+++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts.h
-@@ -2,8 +2,14 @@
- #ifndef _IPTS_H_
- #define _IPTS_H_
- 
-+#include <linux/bitops.h>
- #include <linux/device.h>
-+#include <linux/hid.h>
-+#include <linux/mutex.h>
-+#include <linux/sched.h>
- #include <linux/types.h>
-+#include <linux/wait.h>
-+#include <linux/workqueue.h>
- 
- #include "ipts-protocol.h"
- 
-@@ -24,26 +30,84 @@
- 
- struct thc_device;
- 
-+enum thc_ipts_feature_state {
-+	THC_IPTS_FEATURE_OFF,
-+	THC_IPTS_FEATURE_IDLE,
-+	THC_IPTS_FEATURE_PENDING,
-+	THC_IPTS_FEATURE_DONE,
-+};
-+
-+enum thc_ipts_recover_state {
-+	THC_IPTS_RECOVER_PENDING,
-+	THC_IPTS_RECOVER_RUNNING,
-+	THC_IPTS_RECOVER_STOPPING,
-+};
-+
- /**
-  * struct thc_ipts - state of one THC port in IPTS mode
-  * @dev: device used for resources and logging
-  * @thc: shared THC core context
-+ * @irq: interrupt line of the port
-  * @cfg: configuration block last read from the controller
-  * @vendor: vendor ID the controller reports for its HID device
-  * @product: product ID the controller reports for its HID device
-  * @max_rx: largest frame the controller may send, in bytes
-  * @max_tx: largest frame the driver may send, in bytes
-+ * @buf_rx: allocated size of @rx_frame
-+ * @buf_tx: allocated size of @tx_frame
-+ * @rx_frame: buffer for one received frame, including its header
-+ * @tx_frame: buffer for one frame to send, including its header
-+ * @desc: copy of the report descriptor, past its preamble
-+ * @desc_len: length of @desc
-+ * @have_desc: a descriptor arrived and has not been consumed yet
-+ * @feature: buffer a feature report is collected in
-+ * @feature_len: length of the report in @feature
-+ * @feature_id: report ID that was asked for, checked against the answer
-+ * @feature_state: feature report handshake state
-+ * @feature_lock: protects the feature report buffer and its state
-+ * @wq: waited on for a report descriptor or a feature report
-+ * @tx_lock: serialises writes into @tx_frame
-+ * @tx_in_flight: a write waits for a completion this handler delivers
-+ * @hid: HID device the reports are handed to, once it has been registered
-+ * @recover_work: resets the receive engine after a transfer error
-  * @state: how far the port has been brought up, see enum thc_ipts_state
-+ * @recover_state: recovery state bits
-+ * @recover_seq: number of resets that ran, to tell a dropped answer apart
-+ * @irq_thread: thread the port interrupt is handled in, once it has run
-  */
- struct thc_ipts {
- 	struct device		*dev;
- 	struct thc_device	*thc;
-+	int			irq;
- 	struct thc_ipts_cfg	cfg;
- 	u16			vendor;
- 	u16			product;
- 	size_t			max_rx;
- 	size_t			max_tx;
-+	size_t			buf_rx;
-+	size_t			buf_tx;
-+	u8			*rx_frame;
-+	u8			*tx_frame;
-+	u8			*desc;
-+	size_t			desc_len;
-+	bool			have_desc;
-+	u8			*feature;
-+	size_t			feature_len;
-+	u8			feature_id;
-+	enum thc_ipts_feature_state feature_state;
-+	struct mutex		feature_lock;	/* feature report handshake */
-+	wait_queue_head_t	wq;
-+	struct mutex		tx_lock;	/* transmit frame */
-+	bool			tx_in_flight;	/* completion awaited */
-+	struct hid_device	*hid;
-+	struct work_struct	recover_work;
- 	enum thc_ipts_state	state;
-+	unsigned long		recover_state;
-+	unsigned int		recover_seq;
-+	struct task_struct	*irq_thread;
- };
- 
-+int thc_ipts_dma_start(struct thc_ipts *idev);
-+void thc_ipts_dma_stop(struct thc_ipts *idev);
-+
- #endif /* _IPTS_H_ */
-diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-index 481a6a0823..0a776291f1 100644
---- a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-+++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-@@ -1,16 +1,30 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * PCI glue for the Intel Touch Host Controller in IPTS mode. Ports that
-- * the HIDSPI driver already claims are deliberately left out of the ID table.
-+ * PCI glue for the Intel Touch Host Controller in IPTS mode: the DMA
-+ * engines, the port interrupt and the frame buffers. Ports that the HIDSPI
-+ * driver already claims are deliberately left out of the ID table.
-  */
- 
- #include <linux/dma-mapping.h>
-+#include <linux/interrupt.h>
-+#include <linux/math.h>
- #include <linux/module.h>
- #include <linux/pci.h>
-+#include <linux/sizes.h>
-+#include <linux/workqueue.h>
- 
- #include "intel-thc-dev.h"
- #include "ipts.h"
- 
-+/* One page per PRD entry; a larger frame cannot be received. */
-+#define THC_IPTS_RX_MAX			(PRD_ENTRIES_NUM * SZ_4K)
-+
-+/*
-+ * The core reports one cause per pass: allow a pass per cause and one to
-+ * confirm the status is drained.
-+ */
-+#define THC_IPTS_IRQ_PASSES		(THC_UNKNOWN_INT + 1)
-+
- static const struct pci_device_id thc_ipts_pci_ids[] = {
- 	/* Lakefield */
- 	{PCI_DEVICE_DATA(INTEL, THC_LKF_PORT1, NULL)},
-@@ -34,9 +48,328 @@ static const struct pci_device_id thc_ipts_pci_ids[] = {
- };
- MODULE_DEVICE_TABLE(pci, thc_ipts_pci_ids);
- 
-+static void thc_ipts_buf_free(struct thc_ipts *idev)
-+{
-+	kfree(idev->feature);
-+	idev->feature = NULL;
-+	kfree(idev->desc);
-+	idev->desc = NULL;
-+	kfree(idev->tx_frame);
-+	idev->tx_frame = NULL;
-+	kfree(idev->rx_frame);
-+	idev->rx_frame = NULL;
++	return len ?: -EPROTO;
 +}
 +
-+/*
-+ * The sizes come from the configuration block, so the buffers are allocated
-+ * once, on the first start, and released when the driver goes away. A start
-+ * after a resume finds them in place.
-+ */
-+static int thc_ipts_buf_alloc(struct thc_ipts *idev)
++static int thc_ipts_hid_raw_request(struct hid_device *hdev,
++				    unsigned char reportnum, __u8 *buf,
++				    size_t len, unsigned char rtype,
++				    int reqtype)
 +{
-+	size_t rx = round_up(idev->max_rx, SZ_4K);
++	struct thc_ipts *idev = hdev->driver_data;
++	u32 code;
++	int ret;
 +
-+	if (idev->rx_frame) {
-+		if (rx <= idev->buf_rx && idev->max_tx <= idev->buf_tx)
-+			return 0;
++	if (!buf || !len)
++		return -EINVAL;
 +
-+		/*
-+		 * Not expected across a resume, but a larger frame must not be
-+		 * dropped into a smaller buffer: the port is quiesced here, so
-+		 * the buffers can be replaced.
-+		 */
-+		dev_warn(idev->dev,
-+			 "controller reports larger buffers, reallocating\n");
-+		thc_ipts_buf_free(idev);
-+	}
++	if (reqtype == HID_REQ_GET_REPORT && rtype == HID_FEATURE_REPORT)
++		return thc_ipts_get_feature(idev, reportnum, buf, len);
 +
-+	idev->rx_frame = kmalloc(rx, GFP_KERNEL);
-+	idev->tx_frame = kmalloc(idev->max_tx, GFP_KERNEL);
-+	idev->desc = kmalloc(idev->max_rx, GFP_KERNEL);
-+	idev->feature = kmalloc(idev->max_rx, GFP_KERNEL);
-+	if (!idev->rx_frame || !idev->tx_frame || !idev->desc ||
-+	    !idev->feature) {
-+		thc_ipts_buf_free(idev);
-+		return -ENOMEM;
-+	}
++	if (reqtype != HID_REQ_SET_REPORT ||
++	    (rtype != HID_OUTPUT_REPORT && rtype != HID_FEATURE_REPORT))
++		return -EOPNOTSUPP;
 +
-+	idev->buf_rx = rx;
-+	idev->buf_tx = idev->max_tx;
++	code = rtype == HID_OUTPUT_REPORT ? THC_IPTS_TX_OUTPUT :
++					    THC_IPTS_TX_SET_FEATURE;
 +
++	ret = thc_ipts_send(idev, code, buf, len, NULL);
++	if (ret)
++		return ret;
++
++	return (int)len;
++}
++
++static int thc_ipts_hid_start(struct hid_device *hdev)
++{
 +	return 0;
 +}
 +
++static void thc_ipts_hid_stop(struct hid_device *hdev)
++{
++}
++
++static int thc_ipts_hid_open(struct hid_device *hdev)
++{
++	return 0;
++}
++
++static void thc_ipts_hid_close(struct hid_device *hdev)
++{
++}
++
++static const struct hid_ll_driver thc_ipts_ll_driver = {
++	.start		= thc_ipts_hid_start,
++	.stop		= thc_ipts_hid_stop,
++	.open		= thc_ipts_hid_open,
++	.close		= thc_ipts_hid_close,
++	.parse		= thc_ipts_hid_parse,
++	.raw_request	= thc_ipts_hid_raw_request,
++};
++
 +/**
-+ * thc_ipts_dma_start - Configure the DMA engines of the port
-+ * @idev: port to start the engines for
++ * thc_ipts_hid_remove - Destroy the HID device of the port
++ * @idev: port to remove the HID device from
 + *
-+ * Size the frame buffers from the configuration block, point the receive and
-+ * transmit engines at them and arm the engines. Only RXDMA2 and TXDMA are
-+ * used.
++ * The port is torn down before this, so no frame can reach the device while
++ * it goes away.
++ *
++ * Context: Can sleep.
++ */
++void thc_ipts_hid_remove(struct thc_ipts *idev)
++{
++	if (!READ_ONCE(idev->hid))
++		return;
++
++	hid_destroy_device(idev->hid);
++	WRITE_ONCE(idev->hid, NULL);
++}
++
++/**
++ * thc_ipts_hid_add - Register a HID device for the port
++ * @idev: port to add the HID device to
++ *
++ * hid_add_device() asks the controller for its report descriptor, and that
++ * handshake runs over the DMA engines, so the port has to be up already.
 + *
 + * Context: Can sleep.
 + * Return: 0 on success or a negative error code on failure.
 + */
-+int thc_ipts_dma_start(struct thc_ipts *idev)
++int thc_ipts_hid_add(struct thc_ipts *idev)
 +{
++	struct hid_device *hdev;
 +	int ret;
 +
-+	/*
-+	 * The core refuses frames larger than the receive ring: fail here
-+	 * instead of in sgl_alloc().
-+	 */
-+	if (idev->max_rx > THC_IPTS_RX_MAX) {
-+		dev_err(idev->dev, "receive buffer of %zu bytes is too large\n",
-+			idev->max_rx);
-+		return -ENODEV;
-+	}
++	hdev = hid_allocate_device();
++	if (IS_ERR(hdev))
++		return PTR_ERR(hdev);
 +
-+	ret = thc_ipts_buf_alloc(idev);
-+	if (ret)
-+		return ret;
++	hdev->ll_driver = &thc_ipts_ll_driver;
++	hdev->bus = BUS_PCI;
++	hdev->vendor = idev->vendor;
++	hdev->product = idev->product;
++	hdev->version = le32_to_cpu(idev->cfg.revision) & 0xffff;
++	hdev->dev.parent = idev->dev;
++	hdev->driver_data = idev;
++	snprintf(hdev->name, sizeof(hdev->name), "intel-ipts %04X:%04X",
++		 idev->vendor, idev->product);
++	strscpy(hdev->phys, dev_name(idev->dev), sizeof(hdev->phys));
 +
-+	ret = thc_dma_set_max_packet_sizes(idev->thc, 0, idev->max_rx,
-+					   idev->max_tx, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = thc_dma_allocate(idev->thc);
-+	if (ret)
-+		return ret;
-+
-+	ret = thc_dma_configure(idev->thc);
++	ret = hid_add_device(hdev);
 +	if (ret) {
-+		thc_dma_release(idev->thc);
++		hid_destroy_device(hdev);
 +		return ret;
 +	}
++
++	WRITE_ONCE(idev->hid, hdev);
 +
 +	return 0;
 +}
+diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
+new file mode 100644
+index 0000000000..b8944d203d
+--- /dev/null
++++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
+@@ -0,0 +1,10 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _IPTS_HID_H_
++#define _IPTS_HID_H_
 +
-+/**
-+ * thc_ipts_dma_stop - Stop the DMA engines and release their tables
-+ * @idev: port to stop the engines for
-+ *
-+ * The tables are not devm-managed, so they are released even when the
-+ * engines did not stop. The frame buffers stay for the next start.
-+ *
-+ * Context: Can sleep.
-+ */
-+void thc_ipts_dma_stop(struct thc_ipts *idev)
-+{
-+	/*
-+	 * A failed reset leaves the state below DMA with the tables still
-+	 * allocated.
-+	 */
-+	if (READ_ONCE(idev->state) >= THC_IPTS_CONFIG)
-+		thc_dma_unconfigure(idev->thc);
++struct thc_ipts;
 +
-+	WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
-+	thc_dma_release(idev->thc);
-+}
++int thc_ipts_hid_add(struct thc_ipts *idev);
++void thc_ipts_hid_remove(struct thc_ipts *idev);
 +
-+static int thc_ipts_read_frames(struct thc_ipts *idev)
-+{
-+	for (;;) {
-+		size_t len = 0;
-+		int finished = 0;
-+
-+		if (thc_rxdma_read(idev->thc, THC_RXDMA2, idev->rx_frame,
-+				   &len, &finished)) {
-+			dev_warn_once(idev->dev,
-+				      "cannot read a frame from the engine\n");
-+			return -EIO;
-+		}
-+
-+		if (!len)
-+			break;
-+
-+		thc_ipts_handle_frame(idev, len);
-+		if (finished)
-+			break;
-+	}
-+
-+	return 0;
-+}
-+
-+static irqreturn_t thc_ipts_hardirq(int irq, void *data)
-+{
-+	struct thc_ipts *idev = data;
-+
-+	/* Nothing of ours is pending: the cause belongs to a sharer. */
-+	if (READ_ONCE(idev->state) < THC_IPTS_DMA)
-+		return IRQ_NONE;
-+
-+	/* Level triggered and shared: mask first, or it stays asserted. */
-+	thc_interrupt_enable(idev->thc, false);
-+
-+	/*
-+	 * A reset in flight owns the status registers and acknowledges nothing,
-+	 * but the level it is about to clear is ours and stays asserted until
-+	 * the reset has run: claim it here, masked, instead of feeding an
-+	 * unhandled level to the spurious detector.
-+	 */
-+	if (test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state))
-+		return IRQ_HANDLED;
-+
-+	/*
-+	 * A teardown still needs this thread: it delivers the completion a
-+	 * pending write holds the bus lock for.
-+	 */
-+	return IRQ_WAKE_THREAD;
-+}
-+
-+/*
-+ * Refuse new requests; the work item masks the port once a pending write is
-+ * done.
-+ */
-+static void thc_ipts_request_recover(struct thc_ipts *idev)
-+{
-+	if (test_and_set_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state))
-+		return;
-+	schedule_work(&idev->recover_work);
-+	wake_up(&idev->wq);
-+}
-+
-+/*
-+ * The reset waits for the bus lock a pending write holds.
-+ */
-+static void thc_ipts_recover(struct work_struct *work)
-+{
-+	struct thc_ipts *idev = container_of(work, struct thc_ipts,
-+					     recover_work);
-+
-+	if (test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state)) {
-+		clear_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state);
-+		wake_up(&idev->wq);
-+		return;
-+	}
-+
-+	/*
-+	 * A write on the wire needs the interrupt this reset is about to mask:
-+	 * let it finish first.
-+	 */
-+	mutex_lock(&idev->tx_lock);
-+	set_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state);
-+	mutex_unlock(&idev->tx_lock);
-+
-+	/*
-+	 * Mask, then wait out a run already inside: the status registers
-+	 * belong to the reset.
-+	 */
-+	thc_interrupt_enable(idev->thc, false);
-+	synchronize_irq(idev->irq);
-+	/* A run may have unmasked on its way out: mask again. */
-+	thc_interrupt_enable(idev->thc, false);
-+
-+	if (thc_rxdma_reset(idev->thc)) {
-+		dev_err(idev->dev, "cannot reset the receive engine\n");
-+		WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
-+		WRITE_ONCE(idev->recover_seq, READ_ONCE(idev->recover_seq) + 1);
-+		clear_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state);
-+		clear_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state);
-+		wake_up(&idev->wq);
-+		return;
-+	}
-+
-+	/* The reset is done; clear both flags before waking waiters. */
-+	WRITE_ONCE(idev->recover_seq, READ_ONCE(idev->recover_seq) + 1);
-+	clear_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state);
-+	clear_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state);
-+	wake_up(&idev->wq);
-+
-+	if (!test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))
-+		thc_interrupt_enable(idev->thc, true);
-+}
-+
-+static irqreturn_t thc_ipts_thread(int irq, void *data)
-+{
-+	struct thc_ipts *idev = data;
-+	irqreturn_t ret = IRQ_NONE;
-+	bool need_recover = false;
-+	bool reported = false;
-+	int pass;
-+
-+	/*
-+	 * Remember this thread: a request from it would wait for a completion
-+	 * only it delivers.
-+	 */
-+	WRITE_ONCE(idev->irq_thread, current);
-+
-+	/* A sharer can queue a second run: mask again. */
-+	thc_interrupt_enable(idev->thc, false);
-+
-+	/* The port stays masked while reading: causes only leave status bits. */
-+	for (pass = 0; pass < THC_IPTS_IRQ_PASSES; pass++) {
-+		int mask;
-+
-+		/* A reset owns the status registers: acknowledge nothing here. */
-+		if (test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state))
-+			break;
-+
-+		mask = thc_interrupt_handler(idev->thc);
-+
-+		if (mask == BIT(THC_UNKNOWN_INT))
-+			break;
-+
-+		ret = IRQ_HANDLED;
-+		if (mask & (BIT(THC_FATAL_ERR_INT) | BIT(THC_TXN_ERR_INT))) {
-+			/* An overrun repeats until the reset: report the first. */
-+			if (!reported &&
-+			    !test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state)) {
-+				dev_err(idev->dev,
-+					"transfer error, resetting the engine\n");
-+				reported = true;
-+			}
-+			/* The teardown has its own reset to wait for. */
-+			if (!test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))
-+				need_recover = true;
-+			/*
-+			 * The core stops at the first cause; a completion behind
-+			 * it would time out.
-+			 */
-+			continue;
-+		}
-+
-+		/* A reset is queued or running: read the status, not the ring. */
-+		if (need_recover ||
-+		    test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) ||
-+		    test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) ||
-+		    test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))
-+			continue;
-+
-+		if (mask & BIT(THC_RXDMA2_INT) && thc_ipts_read_frames(idev))
-+			need_recover = true;
-+	}
-+
-+	/* Only queue the reset: a frame read now would corrupt the ring. */
-+	if (need_recover)
-+		thc_ipts_request_recover(idev);
-+
-+	/* A port below its engines has nothing to serve on the line. */
-+	if (READ_ONCE(idev->state) < THC_IPTS_DMA)
-+		return ret;
-+
-+	/*
-+	 * An overrun is a level that stays asserted until the reset has run, so
-+	 * a queued reset and a teardown keep the line masked here: opening it
-+	 * again would only repeat this run and keep the work item from running.
-+	 * A write is the exception: its completion only arrives through this
-+	 * thread, so masking here would leave it to time out.
-+	 */
-+	if (!test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) &&
-+	    (READ_ONCE(idev->tx_in_flight) ||
-+	     (!test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) &&
-+	      !test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))))
-+		thc_interrupt_enable(idev->thc, true);
-+
-+	return ret;
-+}
-+
- static int thc_ipts_probe(struct pci_dev *pci, const struct pci_device_id *id)
- {
- 	struct thc_ipts *idev;
-+	unsigned long flags;
- 	void __iomem *mem;
- 	int ret;
++#endif /* _IPTS_HID_H_ */
+diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+index f01a626a50..b5f28f4806 100644
+--- a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
++++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+@@ -374,6 +374,10 @@ int thc_ipts_start(struct thc_ipts *idev)
  
-@@ -45,7 +378,11 @@ static int thc_ipts_probe(struct pci_dev *pci, const struct pci_device_id *id)
- 		return -ENOMEM;
+ 	thc_interrupt_enable(idev->thc, true);
  
- 	idev->dev = &pci->dev;
-+	mutex_init(&idev->tx_lock);
-+	mutex_init(&idev->feature_lock);
-+	init_waitqueue_head(&idev->wq);
- 	pci_set_drvdata(pci, idev);
-+	INIT_WORK(&idev->recover_work, thc_ipts_recover);
++	/* A resume starts the port again, the HID device is still there. */
++	if (READ_ONCE(idev->hid))
++		WRITE_ONCE(idev->state, THC_IPTS_UP);
++
+ 	return 0;
+ }
  
- 	ret = pcim_enable_device(pci);
- 	if (ret) {
-@@ -77,9 +414,51 @@ static int thc_ipts_probe(struct pci_dev *pci, const struct pci_device_id *id)
- 	if (IS_ERR(idev->thc))
- 		return PTR_ERR(idev->thc);
+diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+index 0a776291f1..8bcec19acf 100644
+--- a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
++++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+@@ -14,6 +14,7 @@
+ #include <linux/workqueue.h>
  
-+	/*
-+	 * Firmware may leave the global enable set: mask until a handler is in
-+	 * place.
-+	 */
-+	thc_interrupt_enable(idev->thc, false);
-+
-+	/*
-+	 * Remapping rejects MSI here, so take the legacy pin; MSI only if no
-+	 * pin.
-+	 */
-+	flags = IRQF_SHARED | IRQF_COND_ONESHOT;
-+	ret = pci_alloc_irq_vectors(pci, 1, 1, PCI_IRQ_INTX);
-+	if (ret < 0) {
-+		dev_warn(idev->dev, "no interrupt pin, falling back to MSI\n");
-+		ret = pci_alloc_irq_vectors(pci, 1, 1,
-+					    PCI_IRQ_MSI | PCI_IRQ_MSIX);
-+		/* A message interrupt is neither shared nor oneshot. */
-+		flags = 0;
-+	}
-+	if (ret < 0) {
-+		dev_err(idev->dev, "no interrupt vector, error %d\n", ret);
-+		return ret;
-+	}
-+
-+	idev->irq = pci_irq_vector(pci, 0);
-+	if (idev->irq < 0) {
-+		dev_err(idev->dev, "no interrupt number, error %d\n",
-+			idev->irq);
-+		return idev->irq;
-+	}
-+
-+	/* Oneshot only if a sharer has it: the hardirq masks the port. */
-+	ret = devm_request_threaded_irq(idev->dev, idev->irq, thc_ipts_hardirq,
-+					thc_ipts_thread, flags, KBUILD_MODNAME,
-+					idev);
-+	if (ret) {
-+		dev_err(idev->dev, "cannot get the interrupt, error %d\n", ret);
-+		return ret;
-+	}
-+
- 	ret = thc_ipts_start(idev);
- 	if (ret) {
- 		thc_ipts_stop(idev);
-+		thc_ipts_buf_free(idev);
-+		devm_free_irq(idev->dev, idev->irq, idev);
+ #include "intel-thc-dev.h"
++#include "ipts-hid.h"
+ #include "ipts.h"
+ 
+ /* One page per PRD entry; a larger frame cannot be received. */
+@@ -462,6 +463,16 @@ static int thc_ipts_probe(struct pci_dev *pci, const struct pci_device_id *id)
  		return ret;
  	}
  
-@@ -96,6 +475,10 @@ static void thc_ipts_remove(struct pci_dev *pci)
++	/* The descriptor handshake needs the port, so the device goes last. */
++	ret = thc_ipts_hid_add(idev);
++	if (ret) {
++		thc_ipts_stop(idev);
++		thc_ipts_buf_free(idev);
++		devm_free_irq(idev->dev, idev->irq, idev);
++		return ret;
++	}
++	WRITE_ONCE(idev->state, THC_IPTS_UP);
++
+ 	dev_info(idev->dev, "controller %04x:%04x rev %u\n",
+ 		 idev->vendor, idev->product, le32_to_cpu(idev->cfg.revision));
+ 	dev_dbg(idev->dev, "spi cfg 0x%08x, rx %zu tx %zu bytes\n",
+@@ -475,6 +486,7 @@ static void thc_ipts_remove(struct pci_dev *pci)
  	struct thc_ipts *idev = pci_get_drvdata(pci);
  
  	thc_ipts_stop(idev);
-+	thc_ipts_buf_free(idev);
-+
-+	/* Free the handler before the vector goes. */
-+	devm_free_irq(idev->dev, idev->irq, idev);
- 	pci_clear_master(pci);
- }
++	thc_ipts_hid_remove(idev);
+ 	thc_ipts_buf_free(idev);
  
+ 	/* Free the handler before the vector goes. */

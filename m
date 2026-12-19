@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679719;
-	b=CSRDh/1xkixQNFQy0eTntmaZbpiCRl/m4HITfpUTzhILX1/kX93xrZgtNIIYg98sV8xK
-	 N85fstT3pvNLhLMxme4v6XbP0pl3J8WtbWb0Z4xHM+08oAk/bISBFiFDZ18cqMl9rMnZs
-	 1qwGqiR61FQyqJECLGs0st/ATeopQCCmtCqo5JFd2lN7qg4s+8UJSzxPHbbBZzlXjmkbm
-	 J19clZt8tbpKc90YEQ4nU+ZsPo1nhGlhPcDyCxMx3Q+nyWzcytksrlOM25sz3/myv9psy
-	 PwM6EQavaaIihjuFBy/HYY0sgn4VYBFlyR/S8VN6pd6tNmv2fLDYxIQ5KXyJEhKQqWg==
+	t=1797680583;
+	b=JVnwS2TErSUfMIrlhmcDp34B0emVevLqgWnP3Wq9KPxQocp5DgcSgyFLbEg2WK815NEm
+	 NlsP4VzW5DlRrhP8ISKpVC/4gc0uN8a178DPKem5sc0luw6c8CFXbpQaYDIRSO9qYncJs
+	 gvISjW6Qx5M7PxjUqiKtxdwHje7U1J6TfVeCaClNdao0Dr2d+bWD+IPTGMerC/NSr53qV
+	 eoqEo6gMUm2Wb0dwA4Q2ejk1c7b2Y/V00+Zn4dyGEwW2iClAWlaBQSp+rx9bLPIFIc8xG
+	 Ux9vw9FKPzjH61RoWUHdqasCwGASBpQkmmu0gCwXXY7cFaP0usR44GYknqV1oXiRLhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679719;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=XS+S6Eqmbu2HyLp1Kqqv2mObUyFVm6LwCLFMS5OpU8k=;
-	b=Q4Iep2oft75KdS7Qv5gDGp8s9F2cdrBRl6DhFwiJQZx1xU+d+ltSCpjGXRu9HV36re4K
-	 Jb9ozHgDGnP71oNZI/OyH0gGR3KCpWgYJCN1O2wCbU4wWE2nGFGVrl7i3y+ZFAtfdY+u0
-	 kSL/c0BVLBQ62ElLRyxqimfJXyJBA8BhIO5hHpJPVAkFiyzJVXYbGWJyGj3ZHg2X1NGaH
-	 FWnFIHFoetaxw92uVGo7YrK/jyQPPpRhG4A+t1UwTTmhfSgwT66q6hYlHP8Frs7m8/oAw
-	 XQ6HdiJB7pButemMsOGVqoEbMgEXgqp9EBLFxw11xGptxNutV/WMF81YVu0Ek5BNvZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680583;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=peoRNJaiPnfwOBSSk6KOzg9f1MZnUat14rdNQigH9yA=;
+	b=wQxo9scMtwDiDQShVM0DhTbPAZnWT5FJSFTu8T66cDzUrk0g8aeSw5IUhGO1F7uFvZuY
+	 Mfu30azDEVTnee/N43bC7e/lC6t3xvmQkX0ZFMTGh3PuqnoxTjx90m/59Dx/DFWMlqzf1
+	 l380M84/uOUsnG/om63SO1PRjRqrauSwp0net/p3zkGJKlt/jatzSaxHBmR5GFRgjy6se
+	 D52zkaV64NIZ4p9AL6MJ54BvYlHuF3tO+TiPJ06tNKAe0mMG86BhRyApBRU0Lwk3RYSrG
+	 Og+OlJ0N0C3OcMZIho387wkXHjrNHv3Acg9PIKa9bMStA8hRy6yUynakqfc/SVPjNGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=TY4DdaPV;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzH9qbBE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD3D606A333;
-	Sat, 19 Dec 2026 11:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD3D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6096F606A32F
+	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 11:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=TY4DdaPV
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=XS+S6Eqmbu2HyLp1Kqqv2mObUyFVm6LwCLFMS5OpU8k=; b=TY4DdaPVvvFfC80ZPE1Aw657rg
-	krzYTcSoRmF8164nwNA75DTnmfwJ4KGrIteLP52LsSCeNz4J1Vwdx1OneiEUWJXzWgolLa1B8Fljh
-	vwLL5RJOpl1ZBSAy3zyOC02e8uVuY5qFav5lbcm3zem7JPkkUKWLu0/5IloJJduGTLyayAucFWzBE
-	8nu8u4EcyndlBRmmcOtr98bQsDi26A0vVJvY9Vy7RIrX4XT255U938H3twSXsRio5g/d8OQ2zfwLu
-	/TiUb/IJ3g0DccSFdCsjiz422T0MGCn1TdCkEiORcNWzPFM5xa6mAiE8n7Me9RbHrMFX1BahTTjIO
-	jVMFfqng==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xesc5-001FID-2Q;
-	Sat, 19 Dec 2026 11:28:34 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Even Xu <even.xu@intel.com>,
-	Xinpeng Sun <xinpeng.sun@intel.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: [PATCH v13 6/6] HID: intel-thc-hid: intel-ipts: Document the IPTS mode
-Date: Sat, 19 Dec 2026 19:27:41 +0800
-Message-ID: <20261219112741.11-7-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261219112741.11-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzH9qbBE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208CE1F000D9;
+	Sat, 19 Dec 2026 11:43:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797680583;
+	bh=peoRNJaiPnfwOBSSk6KOzg9f1MZnUat14rdNQigH9yA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZzH9qbBEdRGGOsarmzqxtBsQMQAzn0sTNZdfBrGs54ruRYTtObs/INJj6tAuRr+jI
+	 DgLpb1fZoh7ha1jwIMTViMVgrZOPUOMvuQ1y9ABH2ziuf0wjG3y9/HBzAEoD4hPw8M
+	 k8rt+MVLsg3VzMJVr386yLJxGiSr2HuZ9TuHqJf58ymPqZjMhvwaWXzQPjii9yrXGO
+	 +m0w/xurk3qa4EIvWsTwDCFHodlVBsge6GTvR2vsOJO04L1JK2R6Pgy91tiZQUESH+
+	 /1xaWr8r8qwu7UAvBXDG1d7i97F+k6Tq+MxiOTc9DaQcv6Gse68AJWgALYbt7j00dU
+	 5QNWkK/Hv/ePw==
+Message-ID: <sashiko-outbox-279409@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v13 2/6] HID: intel-thc-hid: intel-ipts: Add the IPTS
+ driver framework
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Emfox Zhou" <emfox@debian.org>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261219112741.11-3-emfox@debian.org>
 References: <20261219112741.11-1-emfox@debian.org>
+ <20261219112741.11-3-emfox@debian.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -72,219 +61,151 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+Date: Sat, 19 Dec 2026 11:43:02 +0000
 
-Document the IPTS mode: configuration block, frame layout, data window,
-enabling order and driver structure.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] HID: intel-ipts: thc_ipts_start() fails to disarm firmware
+  DMA
+- [Medium] HID: intel-ipts: thc_ipts_stop() resets touch IC before
+  quiescing
+- [Medium] HID: intel-ipts: pci_set_master() precedes incomplete
+  firmware DMA disarm
+- [Low] HID: intel-ipts: thc_ipts_start() leaks unquiesced state on
+  touch error
+- [Low] HID: intel-ipts: thc_ipts_start() overclocks SPI fallback below
+  7.8 MHz
+--
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- Documentation/hid/intel-thc-hid.rst | 172 ++++++++++++++++++++++++++--
- 1 file changed, 165 insertions(+), 7 deletions(-)
+commit f0c10bc8dbfc310ea552ebff8c45bb654f62b0c6
+Author: Emfox Zhou <emfox@debian.org>
 
-diff --git a/Documentation/hid/intel-thc-hid.rst b/Documentation/hid/intel-thc-hid.rst
-index 8b378c57b5..5805bab135 100644
---- a/Documentation/hid/intel-thc-hid.rst
-+++ b/Documentation/hid/intel-thc-hid.rst
-@@ -29,7 +29,7 @@ signals directly.
- -------------------------------
- 
- Below diagram illustrates the high-level architecture of THC software/hardware stack, which is fully
--capable of supporting HIDSPI/HIDI2C protocol in Linux OS.
-+capable of supporting the HIDSPI, HIDI2C and IPTS protocols in Linux OS.
- 
- ::
- 
-@@ -44,7 +44,7 @@ capable of supporting HIDSPI/HIDI2C protocol in Linux OS.
-  |      |             HID Core              |   |
-  |      +-----------------------------------+   |
-  |      +-----------------------------------+   |
-- |      |    THC QuickSPI/QuickI2C Driver   |   |
-+ |      | THC QuickSPI/QuickI2C/IPTS Driver |   |
-  |      +-----------------------------------+   |
-  |      +-----------------------------------+   |
-  |      |      THC Hardware Driver          |   |
-@@ -72,11 +72,15 @@ reports over the SPI/I2C bus to the THC Controller on the host.
- THC Host Controller, which is a PCI device HBA (host bus adapter), integrated into the PCH, that
- serves as a bridge between the Touch ICs and the host.
- 
--THC Hardware Driver, provides THC hardware operation APIs for above QuickSPI/QuickI2C driver, it
--accesses THC MMIO registers to configure and control THC hardware.
-+THC Hardware Driver, provides THC hardware operation APIs for the above
-+QuickSPI/QuickI2C/IPTS drivers, it accesses THC MMIO registers to configure and
-+control THC hardware.
- 
--THC QuickSPI/QuickI2C driver, also as known as HIDSPI/HIDI2C driver, is registered as a HID
--low-level driver that manages the THC Controller and implements HIDSPI/HIDI2C protocol.
-+THC QuickSPI/QuickI2C driver, also known as the HIDSPI/HIDI2C driver, is
-+registered as a HID low-level driver that manages the THC Controller and
-+implements the HIDSPI/HIDI2C protocol.  The THC IPTS driver is another HID
-+low-level driver for ports in IPTS mode; it uses the same THC hardware driver
-+but the private IPTS framing described in section 7.
- 
- 
- 1.2 THC hardware diagram
-@@ -590,7 +594,161 @@ To debug THC, event tracing mechanism is used. To enable debug logs::
-   echo 1 > /sys/kernel/debug/tracing/events/intel_thc/enable
-   cat /sys/kernel/debug/tracing/trace
- 
--7. Reference
-+7. IPTS Mode
-+============
-+
-+THC also supports IPTS mode, the private Intel Precise Touch and Stylus
-+protocol. The port drives the touch controller over plain SPI and moves the
-+data through the same DMA engines, but the framing is private and the
-+parameters come from the controller itself instead of ACPI. The
-+``intel-ipts`` module handles ports in that mode.  This mode is used by
-+certain touch devices on Tiger Lake, Lakefield, Alder Lake and Raptor Lake
-+platforms.
-+
-+This section describes how the driver uses those ports. It is not a
-+specification: everything below comes from observing the controller and is
-+limited to what this driver relies on.
-+
-+7.1 Configuration Block
-+-----------------------
-+
-+The touch controller exposes a 64 byte block at address 0 in its address
-+space. The driver reads it over the PIO path after releasing the controller
-+from reset, and retries until the tag ``$TIC`` (``0x43495424``) appears,
-+because the block is only partially filled while the controller is still
-+starting.
-+
-+Among the setup steps before that read, the driver stops and releases stale
-+DMA tables, so engines the firmware left armed do not keep writing through
-+the PRD base it had mapped, and switches the interrupt trigger to edge;
-+without the latter the first configuration read is unreliable.
-+
-+Fields the driver uses:
-+
-+======  ==========================================================
-+Offset  Meaning
-+======  ==========================================================
-+0x08    buffer sizes, ``(size / 64) - 1``; Rx bits 13:0, Tx 23:14
-+0x0c    touch engine control: enable BIT(0), HID reports BIT(2),
-+        power state GENMASK(5, 3)
-+0x14    controller tag, ``$TIC``
-+0x18    SPI timing: clock divisor GENMASK(3, 1), divide-by-8 and
-+        dual/quad bits
-+0x1c    vendor and product ID reported to HID
-+0x20    product revision
-+======  ==========================================================
-+
-+The driver enables the touch engine with reports and full power, and clears
-+it again when the port is shut down.
-+
-+The offsets above, the frame codes and the header sizes below are compiled
-+into ``ipts-protocol.h``; a ``static_assert()`` on the offsets the driver
-+reads makes a mismatch a build failure rather than a quiet misread.
-+
-+7.2 Frames
-+----------
-+
-+Both directions carry a code and a length in front of the payload. Frames
-+from the controller use a 64 byte header, frames to it an 8 byte header, and
-+only the latter has the payload padded to a four byte boundary.
-+
-+==== ========================== =======================
-+Code Received from controller   Sent to controller
-+==== ========================== =======================
-+3    input report               set feature
-+4    feature report             get feature
-+5    report descriptor          output report
-+7    reset request              get report descriptor
-+==== ========================== =======================
-+
-+A report descriptor comes back with eight bytes of preamble that the driver
-+skips.
-+
-+7.3 Data Window
-+---------------
-+
-+Bulk transfers use the touch controller's data window at address ``0x1000``,
-+not address 0.  The driver points the DMA engines there explicitly.  On tested
-+controllers, leaving the engines pointed at address 0 makes them write into
-+the configuration block and the touch controller drops the frames without
-+reporting an error.
-+
-+The input header address is set to zero.  This value is written to the THC's
-+``DEV_INT_CAUSE_ADDR`` register and identifies address 0 in the touch
-+controller's address space, at the start of the configuration block, where the
-+touch controller writes the interrupt cause word.  It is not the bulk data
-+window at ``0x1000``.
-+
-+7.4 Enabling and Flow Control
-+-----------------------------
-+
-+The driver releases the port from quiesce after it has read the configuration
-+block and applied the timing, and before it enables the touch engine.  On
-+tested controllers, quiescing holds back the device interrupt and the data
-+path but not configuration access, which is why the block is read while the
-+port is still quiesced.  The driver then enables the touch engine, configures
-+and arms the DMA engines, and enables the port interrupt.
-+
-+The interrupt configuration programs THC's device-interrupt type field to
-+the invalid value, and starting RXDMA2 then replaces that field with the type
-+it expects.  The driver follows this order on tested controllers.
-+
-+The touch controller starts streaming after user space sends a set feature
-+request for feature report ID 5 (frame code 3).  ``iptsd`` sends this request;
-+a generic hidraw user that only opens the node does not necessarily do so.
-+
-+7.5 What Is Left to User Space
-+------------------------------
-+
-+On tested devices the reports carry heatmap data, and turning that into
-+contacts is a substantial image-processing job that already exists in user
-+space.  The
-+driver therefore stops at the HID layer: the report descriptor comes from the
-+touch controller and is not written by the driver, the report stream is
-+available through hidraw, and ``iptsd`` decodes it into input events.
-+
-+System sleep stops and restarts only the port.  The HID device and its hidraw
-+node stay, so a daemon keeps its file descriptor across suspend.  On tested
-+controllers the streaming mode is not retained across resume, so ``iptsd``
-+has to send the set feature request for feature report ID 5 again after
-+resume.
-+
-+7.6 Driver Structure
-+--------------------
-+
-+The driver is split the way the HIDSPI and HIDI2C backends are:
-+``ipts-protocol.c`` owns the protocol, which is the configuration block,
-+the SPI timing and the frames, including the frames that carry the report
-+descriptor and the feature reports; ``pci-ipts.c`` is the device side, with
-+the PCI glue, the DMA engines, the interrupt, the work item that recovers
-+from a transfer error and the frame buffers; ``ipts-hid.c`` owns the HID
-+device and the callbacks that ask for the descriptor and the features.
-+
-+Bring-up is one sequence: quiesce the data path, select the port, program
-+the bulk data window, stop and release stale DMA tables, start with the slow
-+SPI timing, switch the interrupt trigger to edge, pulse the controller reset,
-+read the configuration block, apply the timing it reports, release the port
-+from quiesce, enable the touch engine, configure THC's device-interrupt type,
-+configure and arm the DMA engines, and enable the interrupt.
-+
-+The frame buffers are sized from the configuration block and allocated once,
-+so a start after a resume reuses them instead of allocating again; a start
-+that reports larger sizes, which is not expected, replaces them.  The HID
-+device is registered once, from probe and after the port is up, because the
-+descriptor handshake runs over the DMA engines.
-+
-+A transfer error is recovered from a work item and not from the threaded
-+handler: resetting the receive engine takes the bus lock, which the write
-+path holds while it waits for the completion the handler delivers.  The
-+work item masks the port before it touches the engine.
-+
-+The report descriptor and each feature report are asked for over the
-+transport and arrive as frames of their own.  Only one feature request is
-+outstanding at a time; a feature request that times out shuts the feature
-+channel until the port is restarted, because nothing on the wire tells a late
-+answer from the next one's.
-+
-+8. Reference
- ============
- - HIDSPI: https://download.microsoft.com/download/c/a/0/ca07aef3-3e10-4022-b1e9-c98cea99465d/HidSpiProtocolSpec.pdf
- - HIDI2C: https://download.microsoft.com/download/7/d/d/7dd44bb7-2a7a-4505-ac1c-7227d3d96d5b/hid-over-i2c-protocol-spec-v1-0.docx
+HID: intel-thc-hid: intel-ipts: Add the IPTS driver framework
+
+This commit adds the Intel Touch Host Controller IPTS mode driver framework,
+including PCI device matching, SPI port bring-up and configuration block
+reading over PIO, and port teardown.
+
+> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c b/drive=
+rs/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+> new file mode 100644
+> index 0000000000000..d970215ba6d89
+> --- /dev/null
+> +++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+> @@ -0,0 +1,225 @@
+
+[ ... ]
+
+> +	/*
+> +	 * Firmware may leave the engines armed with its PRD base: stop them
+> +	 * before the controller pushes frames into stale pages.
+> +	 */
+> +	thc_dma_unconfigure(idev->thc);
+> +	/* Free the tables a failed reset left behind. */
+> +	thc_dma_release(idev->thc);
+
+[Severity: Medium]
+Does thc_dma_unconfigure() actually clear firmware-programmed PRD registers
+or stop all DMA engines on initial probe?
+
+thc_dev_init() leaves every channel in THC_DMA_NONE state.  In
+intel-thc-dma.c, both dma_set_prd_base_addr() and dma_clear_prd_control()
+return immediately when dma_config->state =3D=3D THC_DMA_NONE, so all four
+channels keep their firmware PRD base and control registers untouched.
+
+thc_dma_unconfigure() also only clears the START bit on RXDMA1 and RXDMA2;
+it never stops SWDMA or TXDMA and does not wait for active DMA transfers to
+pause.  If boot firmware left an engine armed against stale memory, the
+controller can still DMA into stale physical pages or trigger IOMMU faults.
+
+[ ... ]
+
+> +	ret =3D thc_ipts_spi_set(idev, hz, mode);
+> +	if (ret) {
+> +		dev_warn(idev->dev,
+> +			 "cannot follow the SPI timing, going slow\n");
+> +		ret =3D thc_ipts_spi_set(idev, THC_IPTS_BOOT_SPI_HZ,
+> +				       THC_SINGLE_IO);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Low]
+Can this fallback overclock the SPI bus while warning that it is going slow?
+
+thc_get_spi_freq_div_val() only rejects frequencies below 7.8125 MHz, which
+occurs when CLKDIV8 is set with divisors 3 through 7 (5.208 MHz down to
+2.232 MHz).  Falling back to THC_IPTS_BOOT_SPI_HZ (7.8125 MHz) runs the bus
+faster than the controller requested.
+
+> +
+> +	ret =3D thc_interrupt_quiesce(idev->thc, false);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D thc_ipts_touch_set(idev, true);
+> +	if (ret)
+> +		return ret;
+> +	WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
+
+[Severity: Low]
+Does this leave the THC port unquiesced when thc_ipts_touch_set() fails?
+
+thc_ipts_start() unquiesces the port before thc_ipts_touch_set() and returns
+on error while idev->state is still THC_IPTS_RESET.  Unwind paths checking
+idev->state then assume the port was never unquiesced and skip re-quiescing;
+re-quiescing on this error path keeps the state consistent.
+
+[ ... ]
+
+> +void thc_ipts_stop(struct thc_ipts *idev)
+> +{
+> +	if (READ_ONCE(idev->state) >=3D THC_IPTS_CONFIG)
+> +		thc_ipts_touch_set(idev, false);
+> +
+> +	/* Keep the touch IC in reset until the next start. */
+> +	thc_tic_reset(idev->thc, true);
+> +	thc_interrupt_quiesce(idev->thc, true);
+> +	WRITE_ONCE(idev->state, THC_IPTS_DOWN);
+> +}
+
+[Severity: Medium]
+Should thc_interrupt_quiesce(idev->thc, true) run before thc_tic_reset()?
+
+Pulling DEVRST low while DEVINT is still unquiesced can abort an in-flight
+sequencer transfer or let a reset edge on DEVINT start a SPI read against a
+touch IC held in reset.  That can cause bus errors or a quiesce timeout when
+thc_interrupt_quiesce() polls for sequencer idle.
+
+[ ... ]
+
+> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hi=
+d/intel-thc-hid/intel-ipts/pci-ipts.c
+> new file mode 100644
+> index 0000000000000..481a6a082331c
+> --- /dev/null
+> +++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+> @@ -0,0 +1,124 @@
+
+[ ... ]
+
+> +	pci_set_master(pci);
+> +
+> +	mem =3D pcim_iomap_region(pci, 0, KBUILD_MODNAME);
+
+[Severity: Medium]
+Is it safe to enable PCI bus mastering here before mapping MMIO and
+disarming any firmware-configured DMA engines?
+
+After UEFI handoff or kexec (where pci_device_shutdown() clears
+PCI_COMMAND_MASTER), calling pci_set_master() before thc_interrupt_quiesce()
+and DMA teardown lets firmware-armed engines push frames into stale physical
+pages.
+
+This can trigger IOMMU faults or memory corruption when the IOMMU is
+disabled or in passthrough mode.  MMIO access only needs PCI_COMMAND_MEMORY,
+so pci_set_master() can wait until firmware DMA has been stopped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219112741.11-1=
+-emfox@debian.org?part=3D2

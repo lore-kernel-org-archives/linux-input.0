@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696779;
-	b=rExn8zh/f8OcAxW1JzQWqC8JICu47ngY5DTaoq7IOFdKkP746N8De/ZuGz6yzDF6wPpr
-	 uq4HPf02w85Uq+ezQKoNcoXoe/SKlUAte1Xj3mIT1YypJcuJKj9sXwTqKhgD+L6OQQmts
-	 hJ7d2mUh44quFPGm9HDvRDFjitNPluioq+mQMnKrlSyK6wUtPoCx6B03YORjhXCueDqTG
-	 PtTOM+3FSOJiNZjc8ASFPT5ItodZEgIbNalapXM4nFzM2GxkgYzemay/BtdriZ2cmYz0C
-	 rK7nAJKSlK3VkATqgll2RgdSwF1lQ3Omlj64AUizwLJ8fDuENa47wp/J0BHSWdI07tw==
+	t=1797696826;
+	b=ftnnd72wDJYELGKgz/I4C+pzsbuFvdGiNmFttMSwMd7/OFVgByx8RvcBmRzP+tOvY/Sw
+	 um8HTor87ofN0a/LQ35uSi5UoxTxv4e31HrWe6FH0eleUNTgrL+mvq3kNNGdq4Yytxq2n
+	 1WEkDrEDO+8/DsN10Bt6aAVo5KjCJ3LpQFgXVTXgEXmfH3MGCcPJ/ALhGKRosYWrXx+27
+	 B0Y7kULYxQud2ktCgDDZmWa24lkSaJWWFz8dR/wlF6xQAoXGEASnNAUjkYvVcGAfzVr1Q
+	 xqg6VQLpUnAGOedmd2R+vthWX88zllLYR2x2ily/8/0UzRgduerUM8/w4XLJJiZQ2Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797696826;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-JNJ:X-Apple-Category-Label;
-	bh=abfaY09ZS177ta2oD4SQof7VeLTKyPqKCuhJWKoKljc=;
-	b=iSPDQfNynnHmmggJtRKpB6/nGxng/3AduaQuMQscpYFQ09wGMsxlde4lcIKytXgZm38l
-	 PtVgUd2h7crjhwyi+v0tRNOt1jOutkUEfv3qAqtJauEPsI6oAvStu0W3OUnQULFciFW7K
-	 7Bn5SbMdTs6Blkv751C2aih7o4c4+s1QhqdddGiMT2IEH/iSB3TZ2YO4mvqyEi2FekBws
-	 7lCj2wa6EkvA6peWBy9Xedj5lOeVem3huAO2cBntuS4NMfci67O16Ffu5UsKyLmIi1q2E
-	 oTf+tYs0I1sG+BH9fisE79KRpmfpMwTxK+Q1R5oQc0QYaQvoSq1fpX2KpjQnC4FVP4g==
+	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ:X-Apple-Category-Label;
+	bh=9fyA9EN35F9aDhlXBiUCH2B3W6SbbUCO/1gSsJGFwWw=;
+	b=kmuTuZQhbLGd2swPFwOs37C6FxuwmCixcqh9VGWJjifVw+tYKtIjJkLkmUTFPMO3C8zT
+	 vbeoZ0MqG+C0cZzbj8PMfTkk1W8jmFVPHDivKgYrPbJGyZs8EmQrZF966NfP1Z5VHFkMZ
+	 rNSewP9ePHt/IbeWfXCvaRMIe9h7hVAPLg+4/+nKl1ZSF0ysD5RWQWyAOTtCDvhGtt2OI
+	 f+AvlY+4q1xwFgZEBd0kmpSPvc3PvG1nzmBLg5YbeB8pE9PwKieDjyKqX2lmDhTZu4+bK
+	 e0UrGU3w8yqKwrz4TLvaSXC88uN7NCQBnPhSQ9xpIanpmCjtdKiDaSQZbE0OXpKAkww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=0GXn1IqI;
-	arc=none smtp.remote-ip=57.103.67.117
-Received: from outbound.pv.icloud.com (pv-2006h-snip4-4.eps.apple.com [57.103.67.117])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=RRWIOhY9;
+	arc=none smtp.remote-ip=57.103.78.138
+Received: from outbound.st.icloud.com (st-2004c-snip4-7.eps.apple.com [57.103.78.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D08606A32F
-	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 16:12:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D08606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDF6606A32F
+	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 16:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EDF6606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=0GXn1IqI
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-11 (Postfix) with ESMTPS id A3AA4180134B;
-	Sat, 19 Dec 2026 16:12:54 +0000 (UTC)
-X-ICL-RepId: 01a28f13-e184-796c-b6f6-818de26c79c6
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797696778; x=1829232778; bh=abfaY09ZS177ta2oD4SQof7VeLTKyPqKCuhJWKoKljc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=0GXn1IqI8Cin4eNIPakc4dmR3S5qByj/2pjXP62Cnt7NcWYAK/1kOjbMVGxRn9UbN6g3NICjZooQXFF92NDa5tDRfk/V4qe1OamaAjwxcABkgk9hGLwsNbvuNEYLJRKoaLYhAHIcbqsuOZll5aEwkQtVZ52GngwQPx/OLIJKUX/DmPby/R0FWP/HOC10AJt6/a3kDHjvYDKBKt24oTTOgrCT9iHV8a0fsl2k+ypoR6RsFK5EQ4FJTQ9l5WVJWYNG7zOf+wMc8ahtMjs7S2YX02qd6RYbV++v5tpITmFcoA9G9JtJK17k3MKZ95PdOZJH2pB1vNOyTjFKDuyA0SlBfg==
-Received: from komputa (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-11 (Postfix) with ESMTPSA id E25B61802AFA;
-	Sat, 19 Dec 2026 16:12:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=RRWIOhY9
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-2 (Postfix) with ESMTPS id C9E1418003AA;
+	Sat, 19 Dec 2026 16:13:43 +0000 (UTC)
+X-ICL-RepId: 01a28f14-a1e2-7c00-8acb-992248b67ccb
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797696825; x=1829232825; bh=9fyA9EN35F9aDhlXBiUCH2B3W6SbbUCO/1gSsJGFwWw=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=RRWIOhY9LK9nMO3Ltu2e7TfA07B6k5+MwHHr4dQ9lgh80h1cSJk82vnqNRO8i6OJKKvCApafkiNs5IWfwJ1K4akECDnPKs/cQa/L5cU+RFOufoe4rqoAMONQ8kcBjD7Mx1OkmxWDFPy7Ka9PmwTsdEd3NFrwGwjUUNs6yeIEUTQM3HROHlt5raEPT1Iq5Fx1EYizJgWwfR+EVxkrESp6Px1RKRblgo4JgtXp/sgvcbE0LYHgFcqpeOCO3KMbVMJkDTFcnrLChjbz16BWc/nMrXU2z0lQ8UphfahKGmOk7g0RH3jK7fLuU/VkjpUAnvTyQM8colb8cRvs/8aaQ9QdkQ==
+Received: from komputa (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-2 (Postfix) with ESMTPSA id 8F7101800386;
+	Sat, 19 Dec 2026 16:13:42 +0000 (UTC)
 From: Cristian Mazzotta <cmmazzo@icloud.com>
 To: i@rong.moe
-Cc: bentiss@kernel.org,
+Cc: aczubak@google.com,
+	aer@tuxedocomputers.com,
+	bentiss@kernel.org,
+	ciro.pedrini@gmail.com,
+	cmmazzo@icloud.com,
 	dmitry.torokhov@gmail.com,
 	jikos@kernel.org,
 	linux-input@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	cmmazzo@icloud.com
-Subject: Re: [PATCH v8 07/15] HID: haptic: Convert to a loadable plugin module
-Date: Sat, 19 Dec 2026 10:12:51 -0600
-Message-ID: <20261219161251.48604-1-cmmazzo@icloud.com>
+	linux-kernel@vger.kernel.org,
+	rydberg@bitmath.org
+Subject: Re: On the hid-lamparray design
+Date: Sat, 19 Dec 2026 10:13:40 -0600
+Message-ID: <20261219161340.48908-1-cmmazzo@icloud.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe>
-References: <67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe>
+In-Reply-To: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
+References: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -67,82 +71,64 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA2NCBTYWx0ZWRfXwocYE2+OGjmb
- jyazWk3fBsYOc9jsamHOpzrGgQkFssNIs1TAx/exgaVb+T7IHznYND8YuyczpuogLCBsJ3jnyP9
- VZwslV9/W3e725tMbSzjkOg1vvyIGXkBHc6KylrY6Ek4rpbvK4Kx46Y6xesMJgHrEbsEvZwmk3V
- UpNRodjiDO4E/0vkpnHJVpS85m+5NmCX0U7h3q1bHRh6Xv+ei8R2CKEhCt1S5DudrdMW39sXncm
- Ugtmo4EE8LM11cvqi3gH83TFN/lZrjPPy9lNpCkCNX6U0LsnMgrTCTF64x/9DsFGGDp3vjQMRsx
- 1iPyjpQzzgZXU+8sKlrNKrb17vP/YboMQ1TqFsWvzKdEbSNagiR1zgbLZgHdNc=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA2NCBTYWx0ZWRfX1KFsnKhVbMu8
- QP0QqDz/wRjtNKdE7/SEF01JHIWbRk7hhhOC1xEbXZY+n04SHke/jgIp6ua9SlHH5rSKUF+BAkV
- 81b1LLOk2zmMGd2U8jDmPg3JOr7yfnw=
-X-Authority-Info-Out: v=2.4 cv=JKKuIMKb c=1 sm=1 tr=0 ts=6b26ad07
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
- a=P7etdGM06G5P9IIgWVMO:22 a=VwQbUJbxAAAA:8 a=oCJs8q-oAAAA:8 a=pGLkceISAAAA:8
- a=ng-wyXdEHnd3IcSNt0YA:9 a=qUF70SbvcHBaGhGVny9j:22
-X-Proofpoint-GUID: 3h-XfNC0wsNNoYvhtYgc3A4bW5oDgW5Q
-X-Proofpoint-ORIG-GUID: 3h-XfNC0wsNNoYvhtYgc3A4bW5oDgW5Q
-X-JNJ: AAAAAAAB/KIujjnMgxmeuckVJ2oZV4RxDGvjKsZu6i3+RPKne/pQ13Qx/9qH4Tz1OSw/gA
- sZ9sdNCow3ZIz1rTvdZGxJrUn45ucIbU6WOOO61cEQ1EeyIF5sonTghCcur9IIHUD9tCtK
- p5ljZCdBeUe3u6DUBYExpHbl/Ycm8LKQMSnvkLCGmXtEUZVeqRFqRkkwjvea3T2P8UOfJO
- fiMnak7dKf54nu+fUaPJTxGYdiCAE1EEFaMyk25xK8A9AwK/QQsu8W3PAd+bHfqioPlrpY
- SSCgCeZg0VdWzOQT/oHarjdphY73hC/VMdJewyU3pNL1sEqTQw9Wz80zgjUbCfF5WDTVEb
- HXlZbMH0u7tnJp4dCfOxt4g5vCXoxw9VgyeT1UWVTqJD0SadqXGSnZViNlM6smHsmZlS8W
- /UYDEjXYNxoFOX7ZNNkfhXAgzf8x0WewBn/Vmw4vyGr9arOk9+IPkWfJ0liROmw4hTtr2S
- 0f1GZ+SWYVVnNk9uWxUvFfXCRymL0aPH2pJSJBAhKpJsYmeRIJv3Pm+y+T6Q/BH2gfBT4O
- WZwWhitr76GS4SuNBk8UuyN7c3Lv5N8Mih+oedgzenxaZJ5P5R/evxK0K8X33lh/d6EUoV
- 0URk/EkeFnkIZkZ2ojTPj3o3OFaWVin683zZ96i0T9IzaE/Su3koVamHWtzT1NSUa6Ntzh
- 8ANfcAd8cPzshW/TsAZD30XlE4jt86dEdZkAwBG2WkA1BA/dSs9lH/WC91wVwTpwlFO+On
- Vrhzvu1oZ3qAGsmTXCX+3YjZGkmgU7QXhdFyx/gytxqJ+RO90YDxgDPckvf08hLhxmngIC
- Kfibp0TFi1NO/tbj2dGUQw/6pEpGRtnVd+HIE+Skvil2vVaxOtCNaqIqVz7XM4OkHl0+1t
- TjDC518ovh0urzyAe/c8bzi8BJOZU3c7EA5dCRqyi07ry50o3IP8t8F2/sdxSfkF1sgqnJ
- 5h//5Ks17gK2V4R0uUntVyktzgXA0g1SaPdZh2MApG7WStQuPW61K/5ooo1iAg/UqtUqpT
- OY1thLgnbxmlqS9ujg6b5YLstswcGZ+SzlitFi1G45iyVa/8LVLE0FFniCHWCXX8jvhr5j
- 2xruB7vEXMZaxFYgXliAEHl1XwkH+3OGRwCNxe8j4Xu01G9QGhaRu4wxUlhVhFDGBM3ZgS
- vpUSJwEYfHD2z/J6zSNsm/HXXHqYxksiJGHU6znewH3vbrVM4+vtU2GxKyqbNcNbuFh850
- xl8GTQA6yBGSoNVjDZoOrfKRu7yL+Wu9Xv88LI3MX7SK5n3Y8dAJ
+X-Authority-Info-Out: v=2.4 cv=MYf5KJ/f c=1 sm=1 tr=0 ts=6b26ad38
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
+ a=1-P0SRgB0hgiDeu8hSP7:22 a=pgf_a9laux5OVpNEsmcA:9
+X-Proofpoint-ORIG-GUID: KcNdI8oAhAz1wrSTQzDN-rTduhp0LYKl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA2NCBTYWx0ZWRfX12YKIyYy5FlG
+ +inhtKtB8NjBFKTC5DcWyLoUPwAW+vHDtgRy/486xglm7T2662rNSZjJ5An32Sova2MN2Nulk4s
+ C77tsciix4sHCcnNktXslT+j7Z+LUS8+31AodpBw+p38PT6yUt9pPdBRknQTk+aMyjbmWiFH6fH
+ PmFLzE0xUlaxlh4cDChErHNoXb/OKdgjBEqE2dSGipKO5GBCYAQJE/abg1CzLsJ4iyvXtgES8yO
+ z6KYZH6cxnwt+qgSMm4xaE1tDuzoBFdtSy3cTPGUSVCqJToeDd4KZgGU1KobTm4tA1Ay5pMXvg0
+ byCujAOU5t15Hzk1rjirjrw69ADV5kS2a8ifFGybQiBnXNHokbFqjZuGOddojo=
+X-Proofpoint-GUID: KcNdI8oAhAz1wrSTQzDN-rTduhp0LYKl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA2NCBTYWx0ZWRfXwD4RiHVj1wKE
+ w7F6nHB4ctYtEaqdDV6s7hOhQ2rSqf9K/eM0dhd1zYfFdAVtT0VXehdhS2hUy+AvfvX9EDrMNS9
+ 8/r4GcoZ6I0VGfLwKbrF42RkDby1/hA=
+X-JNJ: AAAAAAABum26Gtfcrk+1b1XgYbRsZoynkjqft6xUn9eiSeD7mJY7J9nmtKFFQwR9dhgHVm
+ YoGX/3y+U4CIg5+YWKSSJdThe1xb/A1z334qgJ6G6Aqj8ySAD+4UH00X4GjN8TO5JVBmGY
+ Dz3HR2XyC4AmrBzaFVLHFadu4k710BgxLW8g7+h9Lno2FHlKqdl+UIMbaSjTO+1dyRq5tV
+ +T/XYc8c/P0QGF1Jp04RHLq2B31uJrrUK1wDrPj+xtXjSWdzgJn2mo3Ok/YJiZy1qIDq3+
+ m3fEdU1virvXWN64XpvBnAbwpXsaIbJ02eT6ItmGyfz7ghq8BtQ+mrbCFQkXSFIF8w+rn7
+ bo/DSkKgDHP7DlKq2cfVXjv3jpanuYiy5C+0BzK+MUHifIuE5wL0vQnTqM0HT0dh639OkJ
+ +sIgxPyKoX0VXx71arCaOuoUdKc3g+FOg2jL+1lZofCJRLk0f6mCJubQpbLVy0kxAVzH0p
+ MNYYKVuwK5Ic5n8m6EhaRYUR9UinnuM+hFa/dzbCVW/KhyrP9sYKiZeCEVRitB/NyZMAx6
+ S0kbgRR++XY0xWJ5v+xGcUUnSE56Qpjv3sZlXr1pyOBP0HtafpXC2xEbRxkXQJtE5Qs5cF
+ usyNAClShTlBo/qJi1Z3jkkqJiVln3NVkkCdIV3yvA3XM3y4AsiMuT0Cbi2vrnPQiLte3s
+ yplenYpJ/XkuUB7niJEVbPxbFqfBGEYHQVCjcwBFJ2cg9ZDWA9yR9/+T8efgpW2hi655dQ
+ WVh0saqBr1/ay/RdkblXKCLDjfu1OjIxMFIqCBFuGlcUCePoMNDC52NG0tWia7w0xzOCj1
+ gxoAO3cngRqLijM33JlP5D8arJJdxJXI41u2MT+L3L1zbBQBMAyQp9/A1z5V5HFuLatoMl
+ PjywIKCm64V/JMKR5NVj3NLG0fK3NLme8VUPPGKQTa0+e+WBtBdyHaiJ83g/nEnmajtNjg
+ x1At+w0wQl1B2kpaPPvyrqvHcr2qzQ3lxw63oM4V3SWi6ZgtBRDcxuN10y1DM0GiN+GEba
+ dx0ftpqCLzDHQ9SCBKoURzvxIDIJb8RXvfL71ygiQZWEPztsRBxZbw+HUhTSCPCKpf+BmX
+ rcoW3nuRlkELAyRAMDsDf/JwD8muWjpymTTD848tWgjg9X1yhCe5JSo/KorOamS+rThTKQ
+ YcUKr6M68cwIYA/hieP1FSuq20nqrchp1q/bezpar8//VSJ3j0uEaUp8NbEqXB1lmmcy/d
+ sI+w4KVf012u8Jb6iR4GcdmFIpEhH50cZB73yEZbARRj0fIL4CKRr5nVKwuN1/9H
 X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-Hi all,
+Hi Rong,
 
-On Fri, 11 Dec 2026 03:24:23 +0800, Rong Zhang wrote:
-> Personally I am OK with reintroducing
-> https://lore.kernel.org/all/20211221191743.1893185-6-acz@semihalf.com/
+On Fri, 18 Dec 2026 03:24:22 +0800, Rong Zhang wrote:
+> Yeah, it would be a strong reason of introducing the helper.
+
+I just posted it on that thread.
+
+> Exactly. But please name the container hid_lamparray while the per-
+> collection devices become lamparray_device.
+
+Will do.
+
+> I am not sure what did you mean by saying "keyed". Are you intended to
+> use a linked list or an xarray?
 >
-> However, it seems more like a hack against hid_device_io_{start,stop}()
-> as per
-> https://lore.kernel.org/all/CAO-hwJLtqNTqiWVeER0ZvtpVw7g86OobZ-T90Uww9HBc-77TXg@mail.gmail.com/
->
-> Folks, any thoughts?
+> FWIW I believe using a linked list is enough.
 
-One more data point for the raw path, from the hid-lamparray side.
-
-On my Acer PT14-52T keyboard (05AF:767A), GET_REPORT through
-hid_hw_request() fails outright. usbhid's hid_submit_ctrl() rounds the
-IN wLength up to the endpoint's max packet size (23 -> 64), and the
-firmware stalls anything that isn't the exact report length. Reproduced
-from hidraw with usbmon (23 vs 64 bytes):
-
-    request: GET_REPORT feature, report ID 0x81
-
-    hidraw HIDIOCGFEATURE:
-        23-byte buffer: ok    8151003c330400b88201000000000001000000e8800000
-        64-byte buffer: FAIL  [Errno 32] Broken pipe
-
-    usbmon (Ci:3:004:0):
-        ffff8e7af3ba3900 650940887 S Ci:3:004:0 s a1 01 0381 0000 0017 23 <
-        ffff8e7af3ba3900 650941534 C Ci:3:004:0 0 23 = 8151003c 330400b8 82010000 00000001 000000e8 800000
-        ffff8e7af3ba3900 651141805 S Ci:3:004:0 s a1 01 0381 0000 0040 64 <
-        ffff8e7af3ba3900 651142191 C Ci:3:004:0 -32 0
-
-Reading it with hid_hw_raw_request() at hid_report_len() works, and
-LampArray probes fine after that. I believe this is also why LampCount
-read as 0 on Aaron's v5.
-
-So besides the probe contract, a helper that does an exact-length raw
-GET_REPORT would also fix devices like this one.
+A linked list. By "keyed" I just meant each lamparray_device stores its
+application's collection index so feature mapping can walk the list to
+find which device a report belongs to. In a perfect world, a device
+should only have a handful of arrays, so a list should be plenty.
 
 Thanks,
 Cristian Mazzotta

@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680583;
-	b=JVnwS2TErSUfMIrlhmcDp34B0emVevLqgWnP3Wq9KPxQocp5DgcSgyFLbEg2WK815NEm
-	 NlsP4VzW5DlRrhP8ISKpVC/4gc0uN8a178DPKem5sc0luw6c8CFXbpQaYDIRSO9qYncJs
-	 gvISjW6Qx5M7PxjUqiKtxdwHje7U1J6TfVeCaClNdao0Dr2d+bWD+IPTGMerC/NSr53qV
-	 eoqEo6gMUm2Wb0dwA4Q2ejk1c7b2Y/V00+Zn4dyGEwW2iClAWlaBQSp+rx9bLPIFIc8xG
-	 Ux9vw9FKPzjH61RoWUHdqasCwGASBpQkmmu0gCwXXY7cFaP0usR44GYknqV1oXiRLhA==
+	t=1797680635;
+	b=LrIkRCIyHKTowi10NQV5f2lVpdLdH1WgQQueFR9upQvortaToSmlmzR2JztRnaxwxBNw
+	 sHIsC6LDQwK3Fg+yPth8Ix3G2UYShYbA35D+dwr+0NyVaZQNM90El36X8xSGfPfayn4yz
+	 GuMyh+MiK6tN+AIuEdlC7KB7dv7cUAVdqki/jtuCtpRHWwhexph8J/VvJJdDA2PoJYQnN
+	 Nri1Sg209iSCybuwQ66+9XIRjOSiWd88nPBrkYuQvjhQIGiIvSXrRm6eW3SmM3VJ+/oFu
+	 2fHyZYLDManlqd4SIvXRV2wUq+TOo/n5GmVp0YFm9EOGa+wY2frMKHMrjDY0jhSu9oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680635;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=peoRNJaiPnfwOBSSk6KOzg9f1MZnUat14rdNQigH9yA=;
-	b=wQxo9scMtwDiDQShVM0DhTbPAZnWT5FJSFTu8T66cDzUrk0g8aeSw5IUhGO1F7uFvZuY
-	 Mfu30azDEVTnee/N43bC7e/lC6t3xvmQkX0ZFMTGh3PuqnoxTjx90m/59Dx/DFWMlqzf1
-	 l380M84/uOUsnG/om63SO1PRjRqrauSwp0net/p3zkGJKlt/jatzSaxHBmR5GFRgjy6se
-	 D52zkaV64NIZ4p9AL6MJ54BvYlHuF3tO+TiPJ06tNKAe0mMG86BhRyApBRU0Lwk3RYSrG
-	 Og+OlJ0N0C3OcMZIho387wkXHjrNHv3Acg9PIKa9bMStA8hRy6yUynakqfc/SVPjNGQ==
+	bh=rsMj4iXvqXbZyD6EpUnWu1P4zSi2UWIeM2hr4s3BVN8=;
+	b=q08rZdG8/fx5vmjpxR7x5uZgGMo08VSRoSbQU4xZ0XplaeneFDhvF+NHQ9xvXXDcOFLC
+	 VIi+xDwIZ4AAlW2zr+PFime1KySK/I6Cp/KbNSQ1vYS6i+U8UiOx7tAXTsAy/aOXmUxZ4
+	 4SnSM5HwyOayHtIjB0teCQHVMQMPn+7OmuTXVPil7QaUwg5zUFowzQYrnZNvKEvhCHOYX
+	 cCLPuDSXelNpI8xIMEGY4pRdsV9/HwBkbmEnPuk04p3+p0iGisHp70X3QWcHffPdX8IhN
+	 TbmEbNSwhJwp2+TOMohOp18DHiCl/YVZK24D2yAvkp4gHQJ1rQvMZ+p6YGc0Ke7TjPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzH9qbBE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzHO5nfK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6096F606A32F
-	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 11:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F00606A32F
+	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 11:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzH9qbBE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208CE1F000D9;
-	Sat, 19 Dec 2026 11:43:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzHO5nfK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DCA1F000D9;
+	Sat, 19 Dec 2026 11:43:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797680583;
-	bh=peoRNJaiPnfwOBSSk6KOzg9f1MZnUat14rdNQigH9yA=;
+	s=k20260515; t=1797680635;
+	bh=rsMj4iXvqXbZyD6EpUnWu1P4zSi2UWIeM2hr4s3BVN8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZzH9qbBEdRGGOsarmzqxtBsQMQAzn0sTNZdfBrGs54ruRYTtObs/INJj6tAuRr+jI
-	 DgLpb1fZoh7ha1jwIMTViMVgrZOPUOMvuQ1y9ABH2ziuf0wjG3y9/HBzAEoD4hPw8M
-	 k8rt+MVLsg3VzMJVr386yLJxGiSr2HuZ9TuHqJf58ymPqZjMhvwaWXzQPjii9yrXGO
-	 +m0w/xurk3qa4EIvWsTwDCFHodlVBsge6GTvR2vsOJO04L1JK2R6Pgy91tiZQUESH+
-	 /1xaWr8r8qwu7UAvBXDG1d7i97F+k6Tq+MxiOTc9DaQcv6Gse68AJWgALYbt7j00dU
-	 5QNWkK/Hv/ePw==
-Message-ID: <sashiko-outbox-279409@kernel.org>
+	b=XzHO5nfKNicaEkitn6iXvxelgZeJODCH0mZY0n6ArzC6A6eVEC8dPD3tRp6Kirh2X
+	 L1ik+4rlAyGTmFwLbM6NqxkDAv/fYHPHeo4t4cAHOOBSepL7Yocij7pGt0GHONRzNI
+	 Ca7haJNlOdndTaFINmIoT5bVknp484kFEcXE2F1KszVI4+ZrPsh8d/xYgFI9AJ8C9l
+	 uY020uWWMfB66+bAEKUlqJYBtQpk6SfOoqIOpB4yeBK9UsJ89YyUEV9ygBzYzPb4H6
+	 rkFVXQJGH5flItHP2JgmRhFNyM5pAPQVN/V+6p1P1vrCUwLi+0+fYgFm2WQTWmiRmh
+	 PB+IDqh09dwaQ==
+Message-ID: <sashiko-outbox-279411@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 2/6] HID: intel-thc-hid: intel-ipts: Add the IPTS
- driver framework
+Subject: Re: [PATCH v13 5/6] HID: intel-thc-hid: intel-ipts: Handle system
+ sleep
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Emfox Zhou" <emfox@debian.org>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261219112741.11-3-emfox@debian.org>
+In-Reply-To: <20261219112741.11-6-emfox@debian.org>
 References: <20261219112741.11-1-emfox@debian.org>
- <20261219112741.11-3-emfox@debian.org>
+ <20261219112741.11-6-emfox@debian.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,151 +61,271 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 11:43:02 +0000
+Date: Sat, 19 Dec 2026 11:43:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] HID: intel-ipts: thc_ipts_start() fails to disarm firmware
-  DMA
-- [Medium] HID: intel-ipts: thc_ipts_stop() resets touch IC before
-  quiescing
-- [Medium] HID: intel-ipts: pci_set_master() precedes incomplete
-  firmware DMA disarm
-- [Low] HID: intel-ipts: thc_ipts_start() leaks unquiesced state on
-  touch error
-- [Low] HID: intel-ipts: thc_ipts_start() overclocks SPI fallback below
-  7.8 MHz
+- [Medium] HID: intel-ipts: thc_ipts_stop() skips quiesce after
+  touch_set failure
+- [Medium] HID: intel-ipts: thc_ipts_send() caches tx_frame outside
+  tx_lock on resume
+- [Medium] HID: intel-ipts: resume flag reset races with
+  thc_ipts_get_feature()
+- [Medium] HID: intel-ipts: missing hid_driver_suspend() and
+  hid_driver_reset_resume()
+- [Medium] HID: intel-ipts: NULL deref in release_dma_buffers() on
+  resume OOM
+- [Medium] HID: intel-ipts: thc_ipts_start() state update races with
+  recovery
+- [Medium] HID: intel-ipts: shared INTx storm before
+  thc_ipts_resume_noirq()
+- [Medium] HID: intel-ipts: heap overflow in thc_ipts_buf_alloc() across
+  resume
 --
 
-commit f0c10bc8dbfc310ea552ebff8c45bb654f62b0c6
+commit b0e05e1e58bc10b08462f10c43380cff3cc66314
 Author: Emfox Zhou <emfox@debian.org>
 
-HID: intel-thc-hid: intel-ipts: Add the IPTS driver framework
+HID: intel-thc-hid: intel-ipts: Handle system sleep
 
-This commit adds the Intel Touch Host Controller IPTS mode driver framework,
-including PCI device matching, SPI port bring-up and configuration block
-reading over PIO, and port teardown.
-
-> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c b/drive=
-rs/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-> new file mode 100644
-> index 0000000000000..d970215ba6d89
-> --- /dev/null
-> +++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-> @@ -0,0 +1,225 @@
-
-[ ... ]
-
-> +	/*
-> +	 * Firmware may leave the engines armed with its PRD base: stop them
-> +	 * before the controller pushes frames into stale pages.
-> +	 */
-> +	thc_dma_unconfigure(idev->thc);
-> +	/* Free the tables a failed reset left behind. */
-> +	thc_dma_release(idev->thc);
-
-[Severity: Medium]
-Does thc_dma_unconfigure() actually clear firmware-programmed PRD registers
-or stop all DMA engines on initial probe?
-
-thc_dev_init() leaves every channel in THC_DMA_NONE state.  In
-intel-thc-dma.c, both dma_set_prd_base_addr() and dma_clear_prd_control()
-return immediately when dma_config->state =3D=3D THC_DMA_NONE, so all four
-channels keep their firmware PRD base and control registers untouched.
-
-thc_dma_unconfigure() also only clears the START bit on RXDMA1 and RXDMA2;
-it never stops SWDMA or TXDMA and does not wait for active DMA transfers to
-pause.  If boot firmware left an engine armed against stale memory, the
-controller can still DMA into stale physical pages or trigger IOMMU faults.
-
-[ ... ]
-
-> +	ret =3D thc_ipts_spi_set(idev, hz, mode);
-> +	if (ret) {
-> +		dev_warn(idev->dev,
-> +			 "cannot follow the SPI timing, going slow\n");
-> +		ret =3D thc_ipts_spi_set(idev, THC_IPTS_BOOT_SPI_HZ,
-> +				       THC_SINGLE_IO);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Low]
-Can this fallback overclock the SPI bus while warning that it is going slow?
-
-thc_get_spi_freq_div_val() only rejects frequencies below 7.8125 MHz, which
-occurs when CLKDIV8 is set with divisors 3 through 7 (5.208 MHz down to
-2.232 MHz).  Falling back to THC_IPTS_BOOT_SPI_HZ (7.8125 MHz) runs the bus
-faster than the controller requested.
-
-> +
-> +	ret =3D thc_interrupt_quiesce(idev->thc, false);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D thc_ipts_touch_set(idev, true);
-> +	if (ret)
-> +		return ret;
-> +	WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
-
-[Severity: Low]
-Does this leave the THC port unquiesced when thc_ipts_touch_set() fails?
-
-thc_ipts_start() unquiesces the port before thc_ipts_touch_set() and returns
-on error while idev->state is still THC_IPTS_RESET.  Unwind paths checking
-idev->state then assume the port was never unquiesced and skip re-quiescing;
-re-quiescing on this error path keeps the state consistent.
-
-[ ... ]
-
-> +void thc_ipts_stop(struct thc_ipts *idev)
-> +{
-> +	if (READ_ONCE(idev->state) >=3D THC_IPTS_CONFIG)
-> +		thc_ipts_touch_set(idev, false);
-> +
-> +	/* Keep the touch IC in reset until the next start. */
-> +	thc_tic_reset(idev->thc, true);
-> +	thc_interrupt_quiesce(idev->thc, true);
-> +	WRITE_ONCE(idev->state, THC_IPTS_DOWN);
-> +}
-
-[Severity: Medium]
-Should thc_interrupt_quiesce(idev->thc, true) run before thc_tic_reset()?
-
-Pulling DEVRST low while DEVINT is still unquiesced can abort an in-flight
-sequencer transfer or let a reset edge on DEVINT start a SPI read against a
-touch IC held in reset.  That can cause bus errors or a quiesce timeout when
-thc_interrupt_quiesce() polls for sequencer idle.
-
-[ ... ]
+This commit adds system sleep PM callbacks to the intel-ipts PCI driver so
+the THC port is stopped on suspend and restarted on resume while keeping
+the HID device registered.  It also adds a resume_noirq callback to mask
+the controller interrupt early.
 
 > diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hi=
 d/intel-thc-hid/intel-ipts/pci-ipts.c
-> new file mode 100644
-> index 0000000000000..481a6a082331c
-> --- /dev/null
+> index 8bcec19acfa98..eb4c332177a1a 100644
+> --- a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
 > +++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-> @@ -0,0 +1,124 @@
-
-[ ... ]
-
-> +	pci_set_master(pci);
+> @@ -494,6 +494,53 @@ static void thc_ipts_remove(struct pci_dev *pci)
+>  	pci_clear_master(pci);
+>  }
+> =20
+> +static int thc_ipts_suspend(struct device *dev)
+> +{
+> +	struct thc_ipts *idev =3D dev_get_drvdata(dev);
 > +
-> +	mem =3D pcim_iomap_region(pci, 0, KBUILD_MODNAME);
+> +	thc_ipts_stop(idev);
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Is it safe to enable PCI bus mastering here before mapping MMIO and
-disarming any firmware-configured DMA engines?
+Should thc_ipts_suspend() call hid_driver_suspend() and thc_ipts_resume()
+call hid_driver_reset_resume() when keeping idev->hid registered across
+sleep?
 
-After UEFI handoff or kexec (where pci_device_shutdown() clears
-PCI_COMMAND_MASTER), calling pci_set_master() before thc_interrupt_quiesce()
-and DMA teardown lets firmware-armed engines push frames into stale physical
-pages.
+hid_bus_type defines no dev_pm_ops, so the PM core does not notify bound
+HID drivers on its own.  Because thc_ipts_stop() and thc_ipts_start()
+assert and release hardware reset on the touch controller, skipping these
+notifications leaves bound drivers such as hid-multitouch or wacom without
+contact release and without restoring feature-report modes wiped by reset.
 
-This can trigger IOMMU faults or memory corruption when the IOMMU is
-disabled or in passthrough mode.  MMIO access only needs PCI_COMMAND_MEMORY,
-so pci_set_master() can wait until firmware DMA has been stopped.
+> +
+> +static int thc_ipts_resume(struct device *dev)
+> +{
+> +	struct thc_ipts *idev =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	thc_interrupt_enable(idev->thc, false);
+> +
+> +	ret =3D thc_ipts_start(idev);
+
+[Severity: Medium]
+Can thc_ipts_send() use-after-free or dereference NULL on idev->tx_frame
+when racing with thc_ipts_resume()?
+
+thc_ipts_send() loads idev->tx_frame into a local pointer before acquiring
+idev->tx_lock and before checking THC_IPTS_RECOVER_STOPPING or idev->state.
+Because idev->hid stays registered across sleep, a non-freezable caller
+such as hidinput_led_worker() on system_wq can cache the old pointer while
+thc_ipts_start() -> thc_ipts_buf_alloc() frees and reallocates
+idev->tx_frame without holding idev->tx_lock if the controller reports
+larger buffer sizes on resume:
+
+CPU0 (resume)                     CPU1 (hidinput_led_worker)
+thc_ipts_resume()                 thc_ipts_send()
+  thc_ipts_start()                  frame =3D idev->tx_frame
+    thc_ipts_buf_alloc()
+      thc_ipts_buf_free()
+      idev->tx_frame =3D kmalloc()
+    state =3D THC_IPTS_DMA
+                                    mutex_lock(&idev->tx_lock)
+                                    memcpy(frame + ..., data, len)
+                                      <-- use-after-free
+
+The same race produces a NULL pointer dereference if a previous resume
+failed allocation and left idev->tx_frame NULL.  Loading idev->tx_frame
+under idev->tx_lock after the state checks and serializing
+thc_ipts_buf_alloc() with idev->tx_lock would avoid this.
+
+[Severity: Medium]
+Can thc_ipts_buf_alloc() leave idev->feature and idev->desc undersized
+after resume and overflow the slab?
+
+drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c:thc_ipts_buf_alloc() {
+	size_t rx =3D round_up(idev->max_rx, SZ_4K);
+
+	if (idev->rx_frame) {
+		if (rx <=3D idev->buf_rx && idev->max_tx <=3D idev->buf_tx)
+			return 0;
+	...
+	idev->rx_frame =3D kmalloc(rx, GFP_KERNEL);
+	idev->tx_frame =3D kmalloc(idev->max_tx, GFP_KERNEL);
+	idev->desc =3D kmalloc(idev->max_rx, GFP_KERNEL);
+	idev->feature =3D kmalloc(idev->max_rx, GFP_KERNEL);
+	...
+	idev->buf_rx =3D rx;
+}
+
+idev->buf_rx stores the 4 KiB-rounded rx, while idev->desc and
+idev->feature are allocated with the unrounded idev->max_rx.  If
+idev->max_rx grows across resume within the same 4 KiB page (for example
+from 2048 to 4096 bytes), rx <=3D idev->buf_rx stays true and reallocation =
+is
+skipped.
+
+thc_ipts_feature() then clamps to the new idev->max_rx and writes past the
+end of idev->feature, and thc_ipts_get_feature() reads those out-of-bounds
+bytes back to userspace.  thc_ipts_descriptor() has the same overflow on
+idev->desc if the HID driver is rebound after resume.  Allocating
+idev->desc and idev->feature with size rx (or tracking their unrounded
+allocation size) would prevent this.
+
+[Severity: Medium]
+Can clearing THC_IPTS_RECOVER_STOPPING and resetting feature_state in
+thc_ipts_start() race with an in-flight thc_ipts_get_feature() and
+permanently disable feature reports?
+
+thc_ipts_stop() sets THC_IPTS_RECOVER_STOPPING and wakes &idev->wq without
+bumping idev->recover_seq or waiting for thc_ipts_get_feature() callers to
+finish, and thc_ipts_start() clears the flags and resets feature_state to
+THC_IPTS_FEATURE_IDLE:
+
+CPU0 (suspend/resume)             CPU1 (thc_ipts_get_feature)
+                                  thc_ipts_send(..., &seq)
+                                  wait_event_timeout(&idev->wq, ...)
+thc_ipts_stop()
+  set_bit(RECOVER_STOPPING)
+  wake_up(&idev->wq)
+thc_ipts_start()
+  clear_bit(RECOVER_STOPPING)
+  feature_state =3D FEATURE_IDLE
+                                  mutex_lock(&idev->feature_lock)
+                                  recover_seq =3D=3D seq, flags clear
+                                  feature_state =3D FEATURE_OFF
+                                    <-- permanent feature lockout
+
+Because recover_seq still matches seq and all recover_state bits are clear,
+thc_ipts_get_feature() misclassifies the suspend-dropped request as
+-ETIMEDOUT and sets THC_IPTS_FEATURE_OFF, failing all future feature
+queries with -EIO.  If another post-resume caller starts a new feature
+request before CPU1 reacquires feature_lock, CPU1 can also overwrite the
+new request's feature_state or consume its reply buffer.
+
+[Severity: Medium]
+Can thc_ipts_start() overwrite a THC_IPTS_CONFIG downgrade from a failed
+recovery after unmasking interrupts on resume?
+
+thc_ipts_start() publishes THC_IPTS_DMA, calls
+thc_interrupt_enable(idev->thc, true), and only then writes THC_IPTS_UP
+when idev->hid is non-NULL:
+
+CPU0 (resume)                     CPU1 (IRQ / recover_work)
+thc_ipts_start()
+  state =3D THC_IPTS_DMA
+  thc_interrupt_enable(..., true)
+                                  thc_ipts_thread()
+                                    schedule_work(&idev->recover_work)
+                                  thc_ipts_recover()
+                                    thc_rxdma_reset() fails
+                                    state =3D THC_IPTS_CONFIG
+  if (READ_ONCE(idev->hid))
+    state =3D THC_IPTS_UP             <-- overwrites THC_IPTS_CONFIG
+
+Subsequent thc_ipts_send() calls then stall until timeout on a dead port
+instead of returning -ENODEV, and a shared IRQ causes thc_ipts_thread() to
+unmask the broken receive engine.  A shared IRQ arriving between setting
+THC_IPTS_DMA and calling thc_interrupt_enable(idev->thc, true) can also
+start recovery with interrupts masked, which thc_ipts_start() then
+prematurely unmasks.
+
+> +	if (ret)
+> +		thc_ipts_stop(idev);
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Does unwinding a failed thc_ipts_start() via thc_ipts_stop() leave the THC
+port unquiesced if thc_ipts_touch_set(idev, true) fails?
+
+thc_ipts_start() calls thc_interrupt_quiesce(idev->thc, false) while
+idev->state is still THC_IPTS_RESET and only advances idev->state to
+THC_IPTS_CONFIG after thc_ipts_touch_set(idev, true) succeeds.  When
+thc_ipts_touch_set() fails, thc_ipts_stop() skips
+thc_interrupt_quiesce(idev->thc, true) because it checks
+READ_ONCE(idev->state) >=3D THC_IPTS_CONFIG, transitioning to THC_IPTS_DOWN
+with THC_M_PRT_CONTROL_THC_DEVINT_QUIESCE_EN still cleared.
+
+[Severity: Medium]
+Can calling thc_ipts_stop() after a thc_dma_allocate() failure on resume
+trigger a NULL pointer dereference in release_dma_buffers()?
+
+thc_ipts_dma_start() calls thc_dma_set_max_packet_sizes(), marking both
+THC_RXDMA2 and THC_TXDMA as THC_DMA_ENABLED while their prd_tbls pointers
+are NULL.  If thc_dma_allocate() fails, it only rolls back earlier channels
+(while (chan--)), leaving the failing channel or later enabled channels in
+THC_DMA_ENABLED with prd_tbls =3D=3D NULL, so thc_ipts_stop() ->
+thc_dma_release() hits:
+
+drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c:release_dma_buffers() {
+	...
+	memset(config->prd_tbls, 0, prd_tbls_size);
+
+	if (config->prd_tbls) {
+		dma_free_coherent(dev->dev, prd_tbls_size, config->prd_tbls,
+				  config->prd_tbls_dma_handle);
+	...
+}
+
+Separately, if sgl_alloc() in setup_dma_buffers() returns a non-NULL
+scatterlist with nent > PRD_ENTRIES_NUM, it returns -ENOMEM without calling
+sgl_free(), leaking that scatterlist because sgls_nent[i] is still 0.
+
+> +
+> +/*
+> + * Mask as soon as configuration space is back: the line may already be
+> + * asserted.
+> + */
+> +static int thc_ipts_resume_noirq(struct device *dev)
+> +{
+> +	struct thc_ipts *idev =3D dev_get_drvdata(dev);
+> +
+> +	thc_interrupt_enable(idev->thc, false);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Is masking GBL_INT_EN in thc_ipts_resume_noirq() early enough to prevent an
+interrupt storm on a shared legacy INTx line?
+
+pci_pm_resume_noirq() and pci_pm_restore_noirq() run
+pci_pm_default_resume_early() first, powering the device to D0 and
+restoring PCI_COMMAND with INTx enabled before calling
+thc_ipts_resume_noirq().  If another device sharing the same INTx line
+holds IRQF_NO_SUSPEND (or wakeup armed), suspend_device_irq() leaves the
+IRQ enabled across sleep.
+
+If the THC line is already asserted when PCI_COMMAND is restored,
+thc_ipts_hardirq() sees idev->state < THC_IPTS_DMA and returns IRQ_NONE
+without masking GBL_INT_EN, causing a level-triggered interrupt storm that
+can permanently disable the shared IRQ line before thc_ipts_resume_noirq()
+runs.  Calling pci_intx(pci, 0) on suspend and re-enabling it after masking
+GBL_INT_EN in thc_ipts_resume_noirq() would avoid this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219112741.11-1=
--emfox@debian.org?part=3D2
+-emfox@debian.org?part=3D5

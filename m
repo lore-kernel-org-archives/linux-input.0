@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.108.3.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797651787;
-	b=tFH3h256IlFWCA1ZGQgcKw9viwb9eqNo0OjKOvdKv0G6ixo9/dXjw+OeE0h0A35F30WL
-	 7Xc4NFdLSgRTSEjJppbPNwwhtmyociJ3azA00ev/HWWi7x3Qxdam5eSvN0a+//m0nKQO/
-	 RkMkL1hD80AHgqgmim0hIXBNCSx00zwb0n3unlsEolQJYE4Tn3gZ3qv9aHDz2Fx8LQleu
-	 7Do/WJ94V/tVlVnmvJVNHNtMCAjUMXIFJqVSGaglXh2lv48qRNQI1Q4LBTHo3br25L384
-	 D+bzL/LhON1FBEf/Z4il0SXyEOfY0LXee7M8FjNstWgohLAZ/I/6mHv19dpU6cyPvsA==
+	t=1797662123;
+	b=p10wS/xGLYXbuAOuOCbDpBVzPsZUcmYmMVWEGSOqa/KB0ytNAVRX655A1rxBhBL+pIly
+	 5BKX134akfwbdQsSKq1XViCBwYRfOLyAy+fmPxvDxLs8IEEfjpLTi8AJ67GAI3QgRKMca
+	 SciiyV56gbrPOL0bXJOO7tLaDsvRnEV0F37xKAyDxzzhuXUx2JYwoRgRskMMO2PW+L4OB
+	 jO91qDh0/qrNx0pqj3sVVdRbV4y+cQb+oGhhzCEwpZkvlvwVKwQmcDdWaHQj2g4jjypv7
+	 pyHB89eol5GvW1/muc9BnkY2R7cpb2EQbF7LiFIjC7M84wopEw8twPNmVlccIUE3jZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797651787;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=BjqpwIPzO+mGT7fZYIPWIvMHp+JnZ9ujU8a+RMANclQ=;
-	b=stU87X1gUk4tT5wN3PN0Pbe7kbLHHCRFYSZlhtFcFc486JXXUcrhE+P4mnS6ctbtxwox
-	 r/aqc6PIu3JUHpLPx5ijKgD995a/XrpRsTyHzsaQKIEAjm6RXROAuh6efeAHSClt3dPBz
-	 Nd58j8KbnZaNdNJeSW1jSwu/cbt3z4kZdAD0QPwLQaKlMFMmWjGzuhJytxhdQNhTDaI3/
-	 ZIFBbb26PuIdpxSls4dgsWelWHK+WwzEn7BNoFNUUR5vh95IPu6fGCpBUAZ09pt0ycosz
-	 5iskzbnolroecumtU6W1byTgWvMVRyWcARbGrHyLoIN0ynUPVaLTyTklRO7Qi+6Wwgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662123;
+	h=DMARC-Filter:DKIM-Signature:X-SMAIL-HELO:Received:X-Sender:X-Auth-ID:
+	 X-SMAIL-MID:X-SMAIL-UIID:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=c+zHGb9tdh/wDf9sFzds1NNokHH1vUquZ7uuxatEqUQ=;
+	b=sXIArbb22r/CIyfXYwikQXgJSzKwfSfgp1Nr2HjPaes+7DWAlWq23JkS1wGSHfMaKmLW
+	 U6lhpe4x2kBab9/PYSmphvrDsEt/y5jaOkh2nUD89iPNWSZDBstP4zBKj3vd26HqLLKcJ
+	 azxH1sOFl8Kd/hbVnCGYw+A6SpLp2nTF3VxxNhd9TMZbEYwH4g3f2jsiFm+NSbfJV0bre
+	 5H5tnBpT8Q24Jlc9WzmcrINIZiWWvLlNiT9pwblFaTlwkiCWG9E9dV7PiCoeq63Pg+IVH
+	 h8xeuQg65YQQqBwWDeHlcq+5KS7sG2qvT7003jSqzduzGRtel5NsdvQ8p5WZg5EfYKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYYve8xV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sina.com;
+	spf=pass smtp.mailfrom=sina.com;
+	dkim=pass header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=lSvNLuo4;
+	arc=none smtp.remote-ip=202.108.3.164
+Received: from mail3-164.sinamail.sina.com.cn (mail3-164.sinamail.sina.com.cn [202.108.3.164])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C8B5606A32D
-	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 03:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D24F606A331
+	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 06:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D24F606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sina.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sina.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYYve8xV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A661F000D9;
-	Sat, 19 Dec 2026 03:43:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797651786;
-	bh=BjqpwIPzO+mGT7fZYIPWIvMHp+JnZ9ujU8a+RMANclQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TYYve8xV6clzddy80xDgeraiQjQ/xBU141XP0FW1oTWLjwIXieOV49yKACcigF0yP
-	 eenfLIwJlGuBlw5pNwJpkxJahI7a3bDAmjov4KqTek+fTMvlauRjXquoSZezijxJjU
-	 xU5wPPXgsdfZrYGfebyc/ssr3JSXLEgSH5O/FrHuoloVU3pj42GsqwmHhTvnGFXLWw
-	 2Ci4EQFqwafD0hFdtxGjFpv8sngTJqbWVopSJDTR74AoIz0GECNzpXnPz/xsj0ucao
-	 Tue/Tuc+J7JZ9Gbl/vzm924HEXEWoRFd15zT/uxY6Y8OscN3DSt+8XbYGZmPfIJaht
-	 MjnO52VekEDlg==
-Message-ID: <sashiko-outbox-278959@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 1/2] HID: intel-thc-hid: intel-thc: Restore PRD
- tables after DMA reset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Emfox Zhou" <emfox@debian.org>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261219032508.11-2-emfox@debian.org>
-References: <20261219032508.11-1-emfox@debian.org>
- <20261219032508.11-2-emfox@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=lSvNLuo4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sina.com; s=201208; t=1797662121;
+	bh=c+zHGb9tdh/wDf9sFzds1NNokHH1vUquZ7uuxatEqUQ=;
+	h=From:Subject:Date:Message-ID;
+	b=lSvNLuo4mzW//5SCf6SNZUK2F80mmwpBWo0bg4SYsGACRi3WILeHXrE3Qu+1tvqGQ
+	 tmRd/r68mkvjr6G2lSW9NYS7IjZplr9xzNyfGLAcPcWT5ft6I9faXxFw6llDXUzjpj
+	 a2ol1bSOEo0HnDYsKZCdWU6yem7K7/3BN44t6rc8=
+X-SMAIL-HELO: localhost.localdomain
+Received: from unknown (HELO localhost.localdomain)([114.254.1.204])
+	by sina.com (10.54.253.32) with ESMTP
+	id 6B26259B000076E1; Sat, 19 Dec 2026 14:35:10 +0800 (CST)
+X-Sender: hdanton@sina.com
+X-Auth-ID: hdanton@sina.com
+Authentication-Results: sina.com;
+	 spf=none smtp.mailfrom=hdanton@sina.com;
+	 dkim=none header.i=none;
+	 dmarc=none action=none header.from=hdanton@sina.com
+X-SMAIL-MID: 8965714456740
+X-SMAIL-UIID: 3ECA56246BD04519B0E027693266EFE6-20261219-143510-1
+From: Hillf Danton <hdanton@sina.com>
+To: syzbot <syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com>
+Cc: edumazet@google.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	dmitry.torokhov@gmail.com,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>,
+	netdev@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [syzbot] [net?] possible deadlock in tasklet_action_common (3)
+Date: Sat, 19 Dec 2026 14:35:02 +0800
+Message-ID: <20261219063504.613-1-hdanton@sina.com>
+In-Reply-To: <6b259cc5.630be696.1b3e02.005b.GAE@google.com>
+References: 
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,285 +74,147 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 03:43:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] HID: intel-thc: dma_set_start_bit() checks state outside
-  prd_lock
-- [Medium] HID: intel-thc: SWDMA error unwind rebuilds active PRDs or
-  strands RXDMA2
-- [Medium] HID: intel-thc: SWDMA callers ignore zero-length success from
-  thc_dma_read()
-- [Medium] HID: intel-thc: unlocked thc_dma_allocate() races with PRD
-  rebuild
-- [Low] HID: intel-thc: unlocked plain loads of dma_config->state race
-  with writers
---
+> Date: Fri, 18 Dec 2026 12:51:17 -0800	[thread overview]
+> Hello,
+> 
+> syzbot found the following issue on:
+> 
+> HEAD commit:    d74658b96e25 Merge tag 'drm-fixes-2026-12-16' of https://g..
+> git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+> console output: https://syzkaller.appspot.com/x/log.txt?x=10b317d9580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
+> dashboard link: https://syzkaller.appspot.com/bug?extid=96b008441cedac4f8fb4
+> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15644b6d580000
+> 
+> The issue was bisected by AI to:
+> 
+> commit 21664814b89e1268bc48e9f641b813746a7dbaae
+> Author: Eric Dumazet <edumazet@google.com>
+> Date:   Sun Nov 16 20:27:17 2025 +0000
+> 
+>     net: use napi_skb_cache even in process context
+> 
+> reasoning:      https://syzkaller.appspot.com/ai_job?id=3161a2bb-5612-4462-8ef4-b5ea819da3a6
+> 
+> AI-generated root cause summary:
+> On CONFIG_PREEMPT_RT kernels, spin_lock_irqsave() maps to an rt_spin_lock that
+> does not disable hardware interrupts, preemption, or bottom halves. When
+> input_inject_event() holds &dev->event_lock via spin_lock_irqsave() and calls
+> hidp_input_event() -> hidp_send_message() -> alloc_skb(..., GFP_ATOMIC),
+> __alloc_skb() checks `if (!in_hardirq() && !irqs_disabled())`
+> (net/core/skbuff.c:697), which unexpectedly evaluates to true on PREEMPT_RT and
+> invokes local_bh_disable() / local_bh_enable() around napi_skb_cache_get(false).
+> Because preemption and BH were not disabled by &dev->event_lock,
+> local_bh_enable() (__local_bh_enable_ip) runs __do_softirq() inline while
+> &dev->event_lock is held, acquiring tasklet_sync_callback.cb_lock in
+> tasklet_action_common() and creating a circular locking dependency (and real
+> deadlock) with kbd_bh -> input_inject_event(), which acquires those locks in the
+> opposite order.
+> 
+> full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=96b008441cedac4f8fb4
+> 
+> IMPORTANT: if you fix the issue, please add the following tag to the commit:
+> Reported-by: syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com
+> 
+> The bisection result may be wrong.
+> If you agree with it, please also add:
+> Fixes: 21664814b89e ("net: use napi_skb_cache even in process context")
+> 
+> ======================================================
+> WARNING: possible circular locking dependency detected
+> syzkaller #0 Not tainted
+> ------------------------------------------------------
+> syz-executor289/6035 is trying to acquire lock:
+> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
+> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_lock_callback kernel/softirq.c:934 [inline]
+> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
+> 
+> but task is already holding lock:
+> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
+> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
+> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: input_inject_event+0xcb/0x320 drivers/input/input.c:419
+> 
+> which lock already depends on the new lock.
+> 
+> 
+> the existing dependency chain (in reverse order) is:
+> 
+> -> #1 (&dev->event_lock){+.+.}-{3:3}:
+>        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
+>        spin_lock include/linux/spinlock_rt.h:45 [inline]
+>        class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
+>        input_inject_event+0xcb/0x320 drivers/input/input.c:419
+>        led_trigger_event+0x13b/0x220 drivers/leds/led-triggers.c:577
+>        kbd_propagate_led_state drivers/tty/vt/keyboard.c:1130 [inline]
+>        kbd_bh+0x1b4/0x2c0 drivers/tty/vt/keyboard.c:1309
+>        tasklet_action_common+0x31c/0x600 kernel/softirq.c:995
+>        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
+>        __do_softirq kernel/softirq.c:703 [inline]
+>        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
+>        local_bh_enable include/linux/bottom_half.h:33 [inline]
+>        irq_forced_thread_fn+0xe9/0x120 kernel/irq/manage.c:1170
+>        irq_thread+0x460/0x6d0 kernel/irq/manage.c:1278
+>        kthread+0x38b/0x470 kernel/kthread.c:436
+>        ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+>        ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+> 
+> -> #0 (tasklet_sync_callback.cb_lock){+...}-{3:3}:
+>        check_prev_add kernel/locking/lockdep.c:3209 [inline]
+>        check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+>        validate_chain kernel/locking/lockdep.c:3952 [inline]
+>        __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+>        lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+>        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
+>        spin_lock include/linux/spinlock_rt.h:45 [inline]
+>        tasklet_lock_callback kernel/softirq.c:934 [inline]
+>        tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
+>        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
+>        __do_softirq kernel/softirq.c:703 [inline]
+>        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
+>        local_bh_enable include/linux/bottom_half.h:33 [inline]
+>        __alloc_skb+0x1b1/0x7a0 net/core/skbuff.c:700
+>        alloc_skb include/linux/skbuff.h:1391 [inline]
+>        hidp_send_message+0xb5/0x230 net/bluetooth/hidp/core.c:108
+>        hidp_send_intr_message net/bluetooth/hidp/core.c:140 [inline]
+>        hidp_input_event+0x2a4/0x380 net/bluetooth/hidp/core.c:172
+>        input_event_dispose+0xad/0x700 drivers/input/input.c:322
+>        input_inject_event+0x216/0x320 drivers/input/input.c:424
+>        evdev_write+0x328/0x4c0 drivers/input/evdev.c:533
+>        vfs_write+0x29f/0xbb0 fs/read_write.c:665
+>        ksys_write+0x156/0x270 fs/read_write.c:719
+>        do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+>        do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+>        entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> other info that might help us debug this:
+> 
+>  Possible unsafe locking scenario:
+> 
+>        CPU0                    CPU1
+>        ----                    ----
+>   lock(&dev->event_lock);
+>                                lock(tasklet_sync_callback.cb_lock);
+>                                lock(&dev->event_lock);
+>   lock(tasklet_sync_callback.cb_lock);
+> 
+>  *** DEADLOCK ***
 
-commit b03f821e8d056cf5ca74a89ce777fdcd06855592
-Author: Emfox Zhou <emfox@debian.org>
+A known issue [11]
 
-HID: intel-thc-hid: intel-thc: Restore PRD tables after DMA reset
+[11] Subject: Re: [syzbot] [input?] possible deadlock in tasklet_action_common (2)
+https://lore.kernel.org/lkml/20260522073508.VfBubDl8@linutronix.de/
 
-This patch rebuilds receive and SWDMA PRD tables before restarting DMA
-engines after a reset, adds a prd_lock mutex to serialize ring reads
-against table rebuilds and teardown, and replaces is_enabled with a
-three-state channel state machine.
+But Eric looks innocent if irq thread is preempted.
 
-> diff --git a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c b/driver=
-s/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-> index ff5d145b45b0e..58ed07488c935 100644
-> --- a/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
-> +++ b/drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c
+	irq_thread
+	lock(tasklet_sync_callback.cb_lock);
+	
+	preempted
+		lock(&foo->lock);
+		__do_softirq
+		lock(tasklet_sync_callback.cb_lock);
 
-[ ... ]
-
-> @@ -30,10 +30,20 @@ static void dma_set_start_bit(struct thc_device *dev,
->  			      struct thc_dma_configuration *dma_config)
->  {
->  	u32 ctrl, mask, mbits, data, offset;
-> +	bool is_rx;
-> =20
-> -	if (!dma_config->is_enabled)
-> +	if (dma_config->state =3D=3D THC_DMA_NONE)
->  		return;
-> =20
-> +	/*
-> +	 * Arm and publish under the lock the read path takes: a ring that was
-> +	 * just rewound still reads as non-empty, so a reader in between would
-> +	 * copy an entry the engine never wrote. TxDMA reads no ring.
-> +	 */
-> +	is_rx =3D dma_config->dma_channel !=3D THC_TXDMA;
-> +	if (is_rx)
-> +		mutex_lock(&dev->dma_ctx->prd_lock);
-> +
->  	switch (dma_config->dma_channel) {
->  	case THC_RXDMA1:
->  	case THC_RXDMA2:
-> @@ -92,6 +102,17 @@ static void dma_set_start_bit(struct thc_device *dev,
->  	default:
->  		break;
->  	}
-> +
-> +	if (is_rx) {
-> +		/*
-> +		 * The mutex orders the flag, not the write to the device:
-> +		 * read the register back so the arming lands first.
-> +		 */
-> +		regmap_read(dev->thc_regmap, dma_config->dma_cntrl, &ctrl);
-> +
-> +		WRITE_ONCE(dma_config->state, THC_DMA_STARTED);
-> +		mutex_unlock(&dev->dma_ctx->prd_lock);
-> +	}
->  }
-
-[Severity: Medium]
-Can dma_set_start_bit() re-arm a channel whose PRD tables were already
-released?
-
-dma_config->state is checked before prd_lock is taken and is not rechecked
-once the lock is held.  quicki2c_shutdown() calls quicki2c_dma_deinit()
-without unregistering the HID device or holding thc_bus_lock, so a
-userspace GET_REPORT request can race with teardown:
-
-CPU0                              CPU1
-quicki2c_get_report()
-  thc_swdma_read_safe()
-    dma_set_start_bit()
-      state !=3D THC_DMA_NONE
-                                  quicki2c_shutdown()
-                                    thc_dma_unconfigure()
-                                    thc_dma_release()
-                                      lock(prd_lock)
-                                      free sgls, prd_tbls =3D NULL
-                                      state =3D THC_DMA_NONE
-                                      unlock(prd_lock)
-      lock(prd_lock)
-      regmap_write_bits(START)    <-- arms DMA on cleared/freed PRDs
-      state =3D THC_DMA_STARTED     <-- resurrects released channel
-      unlock(prd_lock)
-
-This risks DMA use-after-free or IOMMU faults, and leaves a released
-channel marked THC_DMA_STARTED with prd_tbls set to NULL.  Checking
-dma_config->state =3D=3D THC_DMA_NONE and !dma_config->prd_tbls after
-acquiring prd_lock would close this window.
-
-[ ... ]
-
-> @@ -484,13 +537,15 @@ int thc_dma_configure(struct thc_device *dev)
->  	struct thc_dma_context *dma_ctx =3D dev->dma_ctx;
->  	int chan;
-> =20
-> -	thc_reset_dma_settings(dev);
-> -
->  	if (!dma_ctx) {
->  		dev_err_once(dev->dev, "Cannot do DMA configure because DMA context is=
- NULL\n");
->  		return -EINVAL;
->  	}
-> =20
-> +	thc_reset_dma_settings(dev);
-> +
-> +	thc_rebuild_rx_prd(dev);
-> +
->  	for (chan =3D 0; chan < MAX_THC_DMA_CHANNEL; chan++) {
->  		dma_set_prd_base_addr(dev,
->  				      dma_ctx->dma_config[chan].prd_tbls_dma_handle,
-
-[Severity: Medium]
-Can thc_rebuild_rx_prd() race with an unlocked thc_dma_allocate() during
-probe?
-
-In quickspi_probe(), reset_tic() unquiesces interrupts and sets
-qsdev->state to QUICKSPI_RESET before quickspi_dma_init() calls
-thc_dma_allocate().  thc_dma_allocate() does not hold prd_lock in either
-setup_dma_buffers() or its release_bufs error path calling
-release_dma_buffers(), which frees sgls[] (leaving sgls_nent[] non-zero)
-and prd_tbls before setting state to THC_DMA_NONE.
-
-If a hardware error interrupt schedules recover_work while
-thc_dma_allocate() is running or rolling back:
-
-CPU0                              CPU1
-quickspi_probe()
-  thc_dma_allocate()
-    release_dma_buffers()
-      sgl_free(sgls[i])
-      sgls[i] =3D NULL
-                                  recover_work -> try_recover()
-                                    thc_rxdma_reset()
-                                      thc_dma_configure()
-                                        thc_rebuild_rx_prd()
-                                          lock(prd_lock)
-                                          thc_copy_one_sgl_to_prd()
-                                            for_each_sg(sgls[i], ...)
-                                              <-- NULL deref / UAF
-      dma_free_coherent(prd_tbls)
-      state =3D THC_DMA_NONE
-
-Holding prd_lock across setup_dma_buffers() and the release_bufs rollback
-in thc_dma_allocate() would keep thc_copy_sgls_to_prd() from seeing
-partially initialized or freed tables.
-
-[ ... ]
-
-> @@ -695,6 +764,18 @@ static int thc_dma_read(struct thc_device *dev,
-> =20
->  	*read_len =3D 0;
-> =20
-> +	guard(mutex)(&dev->dma_ctx->prd_lock);
-> +
-> +	/*
-> +	 * Nothing in the ring is ours until the engine is started: after a
-> +	 * reset the pointers alone say nothing about what was written.
-> +	 */
-> +	if (READ_ONCE(read_config->state) !=3D THC_DMA_STARTED) {
-> +		if (read_finished)
-> +			*read_finished =3D 1;
-> +		return 0;
-> +	}
-> +
->  	if (!is_dma_buf_empty(dev, read_config, &read_ptr, &write_ptr)) {
->  		prd_table_index =3D write_ptr & THC_POINTER_MASK;
-
-[Severity: Medium]
-Can SWDMA callers treat a zero-length return from thc_dma_read() as a
-valid transfer?
-
-When state is no longer THC_DMA_STARTED (for example, if
-quicki2c_shutdown() or quicki2c_suspend() runs thc_dma_unconfigure()
-without thc_bus_lock before thc_dma_read() takes prd_lock), thc_dma_read()
-returns 0 with *read_len set to 0 and leaves read_buff untouched.
-
-thc_swdma_read_safe() returns that 0 directly.  Unlike the RxDMA handlers
-updated in commit "HID: intel-thc-hid: quickspi, quicki2c: Skip empty DMA
-reads", neither quicki2c_get_report() nor quicki2c_get_report_descriptor()
-checks read_len =3D=3D 0.  quicki2c_get_report() can then validate and copy
-stale qcdev->input_buf contents back to userspace, and
-quicki2c_get_report_descriptor() returns success with an unwritten
-descriptor buffer.
-
-[ ... ]
-
-> @@ -750,7 +831,7 @@ int thc_rxdma_read_safe(struct thc_device *dev, enum =
-thc_dma_channel dma_channel
-> =20
->  	dma_config =3D &dev->dma_ctx->dma_config[dma_channel];
-> =20
-> -	if (!dma_config->is_enabled) {
-> +	if (dma_config->state =3D=3D THC_DMA_NONE) {
->  		dev_err_once(dev->dev, "The DMA channel %d is not enabled", dma_channe=
-l);
->  		return -EINVAL;
->  	}
-
-[Severity: Low]
-Is this unlocked plain load of dma_config->state a data race with runtime
-state transitions?
-
-Unlike the write-once is_enabled flag it replaces, dma_config->state is
-updated at runtime with WRITE_ONCE() under prd_lock (for example in
-thc_wait_for_dma_pause() and dma_set_start_bit()).  The threaded IRQ
-handler calls thc_rxdma_read_safe() concurrently with SWDMA and
-thc_rxdma_reset(), and similar plain unlocked reads appear in
-thc_swdma_read_safe(), thc_dma_write(), dma_set_prd_base_addr(), and
-dma_set_prd_control(), which will trigger KCSAN data race reports.
-
-[ ... ]
-
-> @@ -803,11 +884,16 @@ static int thc_swdma_read_start(struct thc_device *=
-dev, void *write_buff,
->  	if (ret)
->  		return ret;
-> =20
-> -	if (thc_wait_for_dma_pause(dev, THC_RXDMA1) || thc_wait_for_dma_pause(d=
-ev, THC_RXDMA2))
-> +	if (thc_wait_for_dma_pause(dev, THC_RXDMA1) ||
-> +	    thc_wait_for_dma_pause(dev, THC_RXDMA2) ||
-> +	    thc_wait_for_dma_pause(dev, THC_SWDMA))
->  		return -EIO;
-> =20
->  	thc_reset_dma_settings(dev);
-> =20
-> +	/* A transfer that timed out left its frame length in the entry. */
-> +	thc_copy_sgls_to_prd(dev, &dev->dma_ctx->dma_config[THC_SWDMA]);
-> +
->  	/*
->  	 * Max input size control feature is only available for RxDMA, it must =
-keep disabled
->  	 * during SWDMA operation, and restore to previous state after SWDMA is=
- done.
-> @@ -892,6 +978,8 @@ static int thc_swdma_read_completion(struct thc_devic=
-e *dev)
-> =20
->  	thc_reset_dma_settings(dev);
-> =20
-> +	thc_rebuild_rx_prd(dev);
-> +
->  	dma_set_start_bit(dev, &dev->dma_ctx->dma_config[THC_RXDMA2]);
-> =20
->  	ret =3D thc_interrupt_quiesce(dev, false);
-
-[Severity: Medium]
-Can SWDMA error unwinding either zero live RxDMA PRD tables or strand
-RXDMA2 stopped?
-
-When thc_swdma_read_start() returns an error, thc_swdma_read_safe() jumps
-to end: and unconditionally calls thc_swdma_read_completion().  If
-thc_interrupt_quiesce(dev, true) fails or pausing THC_RXDMA1/THC_RXDMA2
-times out, thc_swdma_read_completion() pauses the idle SWDMA channel,
-clears START bits without waiting for RxDMA active status to clear, and
-calls thc_rebuild_rx_prd().  thc_copy_sgls_to_prd() then zeroes the
-coherent PRD tables in place while hardware RxDMA may still be fetching
-entries, risking DMA to address 0 or IOMMU faults.
-
-Conversely, if the new thc_wait_for_dma_pause(dev, THC_SWDMA) times out,
-interrupts are already quiesced and THC_RXDMA2 is already paused in
-THC_DMA_ENABLED.  thc_swdma_read_completion() retries pausing SWDMA and
-returns early on failure, skipping dma_set_start_bit() for THC_RXDMA2 and
-thc_interrupt_quiesce(dev, false), which permanently strands touch input.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219032508.11-1=
--emfox@debian.org?part=3D1
+	lock(&foo->lock);

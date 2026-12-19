@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797703539;
-	b=YVUtk8lcgxzbqj3cmWTMYeZEg2xPJ1ILvrJ2ocClj8o83KmXktWF4Fje04TTSclZ3sdV
-	 2Gw6gnTjZCaC+u7cShlsmgOMp34pqTq3wWaTGlvouNMhlHFG49qswjPk66legj6GCgjgZ
-	 Hp8LVL6HIPSmeWj3h6AGd4HPBc5i295SPOkypfO9ADka3fyIJIHED1MUTW6Vvpym0vfo3
-	 PpcMvV7O9raC2/CKCGqjZiSjsDkvaZrDXQwjldfysm5XRSSb4F0xg9nXuGFtLDNk1KwY/
-	 J0ht3YLW3dz0dcuUebqJP4pj6V1ltEl9SwVjTyc0kBeESTisiw4VpbBwECfaTWYBrJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797703539;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kJykexixxJF35sRKokYLhtSc2EKD2o8xIn9RpfOQYm4=;
-	b=JXl/L7MBd8FRiL3w1Vm64K9KAnT2o1xr1OfG0zoAsyNVa0kFQkgb6FZfkMbjbxti88uA
-	 1G/10nFjoxd1hXpD7k/u9kn/p4LzCe8t7iqldwr92zhlVqeRX2hOqm9ktxF+7mgkxSnSD
-	 QAcTP8B7NakY2btMJ5vusbIB8nQZ8A9UmlaiW72oZv7u7EDGcre0lPVfSMg5Fn6ViVzai
-	 CaiB0HW+MDU5cLzw4fFE/CQMFCe5MOanOmk6L8eZ7yL+F9UNohNsOcjl+uLvaekIzh3oh
-	 +CFNeinML6Yd1VOzB9FsPWjTHVHE4f9UBoJQdHNpZPLlgCkJZuTW2UVYn4VL4ibobRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FVBA+8/0";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797713541;
+	b=krbgVLg/EZrrygQRkyrpf4DWsb1+IarnM0DnzNnk51n1NOKGo2sRt/yJivW9vq7mRCMI
+	 K+rWdwqOdzoNhD+QFn1cFSmY0gupHmk5MpEwHyzp9G22mQwhPBaqd6PNtkmRUmwEFS2NW
+	 5iG0RB10w0+u9B7HWGUbzxH4qydP6alBBICBkdI+ySOH33cTFwT0CmC0jSMvh4Sxr+xAq
+	 VgM0pACFAgnqQ2EziKHTZhDYxDnXn0bsgOsHcJj1L2jYFCtwGpRUr9zR74eo4Pf9+M+X6
+	 WdOWDJwrYjrxZg/rsHD1F71VqVVqKQGwAsXwIWPoyng3qVI1FA37HYLy7twwaJBADgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797713541;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WlH+y54MWnqL1Foh17XUPrt7zB3IydEmpUpBB8da7B0=;
+	b=EDpuQn0sYhNsDXwjV5QF0OXYisxm+wzKsSItXpD73qq2Hj/r7JayfL085wQPkZHXWOt3
+	 xtq2N3FiSxEuz6wUiwtMv7vwJpL6qhLpEQKa82cVkFRagc0ASUBuysJsqTUbsbC00Kc9/
+	 0QCWoBMwq0/padrIEKdhRROdzg2j/NcgImfIV+89wMY8Lr5ITe6y4S3xl9GOEdMsI8Tvy
+	 MGEBJRAFswmZLpvFahJN3n+VJJGUqM2n+/IBd7bLvBh4dGRf+YDXv/j7LGVNNnfpR+CTT
+	 XoGupni/YsgZRFFN0KpF2PWUya66Ino+eVa3aokRQZXfv+jZgc5WUFMAExX0udvsB9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BZMioaqf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5002A606A32F
-	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 18:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07ACF606A332
+	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 20:52:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07ACF606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVBA+8/0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C30DD1F000DA;
-	Sat, 19 Dec 2026 18:05:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797703538;
-	bh=kJykexixxJF35sRKokYLhtSc2EKD2o8xIn9RpfOQYm4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FVBA+8/0RFKYpOpvcnU2gN8dz21JEoXXQcGHv0j7xxMm9uEsZ0LGx2oPKWWj9XVmQ
-	 J5dG743rv+RUh48EPeXjN7ZxiuHCaglTiODxvsBnrj1bPxv1cekop3mjAP6A8rjH9m
-	 zF4lvz9O/tmUFKs4VIXFDWtyZ2vAZdffhFCYBhTHxPs3fhwaSO0iMR2oGFFkMKlGL8
-	 tmRZy6kSTWX43rpIAVURlKCtrkqqrojLob1iMLKo3ID5qvzoZkZJyTUwHXdwt9mBlC
-	 e+3lasXshmNFPebmCvskRzswG0Fr2lBR9uKa/3wWg3Hcp2FSMrfnom5wDY+O28kRzt
-	 ytQAs9yfJtuOg==
-Message-ID: <sashiko-outbox-279743@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: asus: check HID_CLAIMED_INPUT in asus_raw_event()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kaixuan Li" <kaixuanli0131@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <179770272814.4150581.6504016845978002323@gmail.com>
-References: <179770272814.4150581.6504016845978002323@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BZMioaqf
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b586179dso1005260a12.1
+        for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 12:52:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797713540; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FWVOWu+4VGR0Hdb70O408T9heNifgREBnUfvs3MtEJHTVHMsIQM+jONoSmgvU3648F
+         3ufDkRtmJ5j1MRC+PjoIR5oHKXY5TLUBzztdmil7TutuykA5WWnUMeIggknebglfWScm
+         w4cS+s/Gx0s+XnLf0f21aFXWQMDauEhgsy/MRNjWSTsQ0FsmDFnGusD+27t9FaGAdhiC
+         NlXAhPfSj2Dbf1Blla/S40d2W18lr6J+AVdmgULjxYY5IHytNitrXBp8HPXjfFLruebn
+         6zUDk9LY4DtsJmyxWwB2VJVHSLuXPHa1DrzDAmyql4y7gIDJSSIrf0+CKN6PLQxsl3pM
+         gIyg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WlH+y54MWnqL1Foh17XUPrt7zB3IydEmpUpBB8da7B0=;
+        fh=ei/W4uf8QeXnlFjsibOljeQnjVFUBk0KYpots13XS6o=;
+        b=ewSGPFpihD68Egk3hiUYr2Vl8geUoEFuw59jrU4yCS4Sp0zb0u5dVBaH6qwxbRTk7k
+         lTgreAtKlpeqAkHk/dUokbl1Yr74x3CwBGkaFSeUZldE0SMBjXLn3ntAS0oLXq/v2a8G
+         umc5Fvnvj7wOK53K4Z1tpF1/2nbU6s3rupKEpk8asQgoo72dnQfmOKkuLd/jOcPTQPdn
+         v1mB4oZFh9etDBv0KFwz2e6/J428jrEvW/dHsyvwd2cyEtmX7IqBYhpg1MjscoQDwcaz
+         FDegcFYwdQWXxp2r+Em84mvp3IcFAZB4dHaqSHDcHy+/pD+PHn9OxzSxDMuC+uQkz773
+         5e+w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797713540; x=1798318340; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WlH+y54MWnqL1Foh17XUPrt7zB3IydEmpUpBB8da7B0=;
+        b=BZMioaqf/xv6rWUV64jGiFQNT9a9V3pOrJ4JyqFSZxxFSF/T7iLlnhYWmDwn5G6u4q
+         cLymnN3a1SMazPziy4W9S8otJpBnkkzD0FyK7WFsv6ja5cFj9Sq4VOZf8AeOJ1NUQa4i
+         NcLwHHKSbQ42VWTbVzreCzaPpwGHWfBo2kUsSnsGMlHzRyFihzBSyhfOwk0hC4m+c3KF
+         EnUnwmE22/G4U953sCQx6yKb+1HuOjCqnvsuXfkaQf6FxTJ6yHrMAJi0FmED3caECPNS
+         Wqcl9ig80ixQQ+SVAEQjGuXb2Z1ZnDhnh3Oxx9TImrz+LDbh8/q5+gP0kblWg7AP/wOk
+         gn2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797713540; x=1798318340;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WlH+y54MWnqL1Foh17XUPrt7zB3IydEmpUpBB8da7B0=;
+        b=mA3pe9IFr3vSXhFGO1hl8Ht73aQGsh9hGBRTxeti5FI2phU0tRw8rSBV8nyjzAyU6X
+         4w6Q0Ovbbe40Ozh7M4ZOb63WG1ZjSWrBiqVKvjDddEJgCrND+v3MhCejRU85nJyugv4p
+         nR7z590eAlrfmkIycLgWvdwCpio5YdSe+s5QZP8E4ImmHTuXHvn+G1b5HPm4YHPxZfdb
+         IVbqCQMUZYGdzLNK57jEtZyXaOdx4RP/yPIaX6++mdydzCw+/cImSfWyHy40bvk8bkHa
+         IUJ2mhmS6kKOU2a7nM9mBwGDZmGELJ0wLfD6TRMlX9IbGgZN8lp3zIPGASzyhU20NSMo
+         4CsQ==
+X-Forwarded-Encrypted: i=1; AL+hErHpMo6x6kRUYlaXqyuiTr9rGdXDaaWQq9s6eXhQvrU53A02POdt/T2M/V7UgcOpFAheCuXUj2nojN8p3w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4JiMuQFOkrFpVTWWxfLUSeLC6AKP+nHOL61UbROuUi2Z09cfo
+	W7v/jhuuQWdu/7ScJ4tcJXhGEH3NHyLp4Ph8M4Doywr1ZfMORNtfqeGC1Zt0YR6ic1wPfrknAI7
+	sFG3hQFVkvSQsPQtjASYS21VzJyaXisY=
+X-Gm-Gg: AZFdTZdP9ENrumb+ooSO/IA+hf+1Z2WMYWH7SyRKka5HgBC/rL8F5TwiQycDC00ddKW
+	Vl51fUw5rnzEz+TcQoxaauCRAy1plX5BApcFkIbLMAutJ9vALR4mfWspQRbYnYiUfV4tAr296h7
+	SnjmQhMGFwHKLT//fQAf8LvOU3D+nfKG+liDxEM3X5Hqqr7H5TCPTU5jAvqz3oFalWrqopTMawm
+	nQB8qMMqRJzWfNbuN63I27d1Rf/5o9QzDJOXNHMPZ9HbcNjq0RT9YBygo3izy5uTLYaS43mCqTk
+	Emz453SNJncXtnrZzEG1r//zDrMSzDU8eDD+r1zuAmEqjmXUD7OL51E7yETzgFPBSBMOsGX7Q+J
+	C6FdFVrjZYJH0wNBWcYmidiVOf2VJii0bueWKuubzJb04LIUSTBrmpvt0pUCT86XMCcs226Wm2L
+	LpJ2xy
+X-Received: by 2002:a17:90b:1fcc:b0:3ac:a6a5:5757 with SMTP id
+ 98e67ed59e1d1-3b9b3f0f16amr1639960a91.11.1797713540271; Sat, 19 Dec 2026
+ 12:52:20 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,51 +105,67 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 18:05:38 +0000
+References: <20261211082859.97967-1-kenhou@kenhou.net> <20261215182941.774873-1-derekjohn.clark@gmail.com>
+ <20261216104519.1032985-1-kenhou@kenhou.net> <CAFqHKTn5PZ1D1oTKhNGAnVmoE9zi4WSarAEOFKmO4sJTdV2EWg@mail.gmail.com>
+ <20261219155948.21434-1-kenhou@kenhou.net>
+In-Reply-To: <20261219155948.21434-1-kenhou@kenhou.net>
+From: Derek John Clark <derekjohn.clark@gmail.com>
+Date: Sat, 19 Dec 2026 12:52:09 -0800
+X-Gm-Features: Aa3M54pZ_I1XbQxqi1-czPzDXqIY2foNJ3TqfQjaI5ttzZVzCjma1ARSHzT43Wc
+Message-ID: <CAFqHKTkjV5VU37Bs7BVU7h3=XQUV0vb_39+b9td4iOmWP1BTGw@mail.gmail.com>
+Subject: Re: [PATCH v6] HID: hid-msi: Guard against delayed 0x06 MCU ACKs
+To: Kenhou Iijima <kenhou@kenhou.net>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Denis Benato <denis.benato@linux.dev>, Zhouwang Huang <honjow311@gmail.com>, 
+	Ana Veto <green.koala2979@fastmail.com>, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] HID: asus: missing drvdata->input NULL check in
-  asus_raw_event()
---
+On Sat, Dec 19, 2026 at 7:59=E2=80=AFAM Kenhou Iijima <kenhou@kenhou.net> w=
+rote:
+>
+> Hi Derek,
+>
+> Thanks for rolling v5. I have rebased the ACK guard onto your v5 series
+> and sent it as v7, with Ana Cc'd.
 
-commit bc5ce8215fca68d4e28581d84a8b2b7a8f484b2a
-Author: Kaixuan Li <kaixuanli0131@gmail.com>
+Hi Kenhou,
 
-HID: asus: check HID_CLAIMED_INPUT in asus_raw_event()
+Looks like you missed the message about be sending a v6. Not a problem
+but there may be some more churn. Trying to send today, but testing is
+slow. I'll let you know if v7 applies clean or not.
 
-This commit guards the asus_report_input() and asus_e1239t_event() calls in
-asus_raw_event() with a HID_CLAIMED_INPUT check so they are skipped when no
-input device was claimed.
+Thanks,
+Derek
 
-> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index e41874df54003..87e145b33a824 100644
-> --- a/drivers/hid/hid-asus.c
-> +++ b/drivers/hid/hid-asus.c
-> @@ -554,10 +554,13 @@ static int asus_raw_event(struct hid_device *hdev,
->  	if (drvdata->battery && data[0] =3D=3D BATTERY_REPORT_ID)
->  		return asus_report_battery(drvdata, data, size);
-> =20
-> -	if (drvdata->tp && data[0] =3D=3D INPUT_REPORT_ID)
-> +	/* Without a claimed input, drvdata->input is NULL or freed */
-> +	if (drvdata->tp && data[0] =3D=3D INPUT_REPORT_ID &&
-> +	    (hdev->claimed & HID_CLAIMED_INPUT))
->  		return asus_report_input(drvdata, data, size);
-
-[Severity: Medium]
-Can drvdata->input still be NULL here even when HID_CLAIMED_INPUT is set?
-
-Under HID_QUIRK_MULTI_INPUT, asus_input_configured() on QUIRK_T100CHI skips
-setting drvdata->input for reports other than T100CHI_MOUSE_REPORT_ID.  A
-descriptor with another input report and INPUT_REPORT_ID leaves
-drvdata->input NULL while HID_CLAIMED_INPUT is set and asus_probe() succeed=
-s.
-
-An incoming INPUT_REPORT_ID report then passes this check and causes a NULL
-pointer dereference in asus_report_input() -> input_mt_slot().  Checking
-drvdata->input alongside HID_CLAIMED_INPUT, as asus_probe() does, avoids
-this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179770272814.415058=
-1.6504016845978002323@gmail.com?part=3D1
+> The two hunks you flagged moved onto v5 cleanly (__claw_hw_output_report(=
+)
+> below READ_ONCE(drvdata->suspended), and the -ENODEV && claw_removing()
+> early return in claw_rgb_queue_fn() right after claw_apply_rgb_state(),
+> ahead of both the -EBUSY re-arm and the retry budget). Two small notes
+> on how v7 composes with v5:
+>
+> - Window-wait exhaustion keeps returning -EBUSY as in v6, so on v5 an
+>   RGB update that hits it takes claw_rgb_queue_fn()'s 500 ms -EBUSY
+>   deferral rather than burning the 3-retry failure budget. On hardware,
+>   routing window exhaustion to the failure budget caused a ~5 s burst of
+>   back-to-back SWITCH_MODE writes to give up and leave the MCU LED color
+>   stale relative to sysfs, whereas keeping it on the -EBUSY deferral
+>   applied the pending RGB state cleanly once the stream stopped.
+> - Since v5 9/9 documents closed errno lists for button_m1/m2 and
+>   rumble_intensity_*, v7 adds a sentence there noting that writes can
+>   also return -EBUSY when an earlier command's ACK stream outlasts the
+>   wait bound (along with two minor commit-message clarifications).
+>
+> I also tested the v5 + v7 stack on the MSI Claw 8 AI+ A2VM (0db0:1901,
+> fw 2.30): commit-ACK latency measured 559.6-563.4 ms with subsequent
+> profile writes held off until the quiet window closed, concurrent reads
+> during a commit ignored the late 0x06 without completing early, queued
+> mid-commit SWITCH_MODE ACKs (~16.0 ms burst) drained cleanly before the
+> next write, unbind during an open window aborted immediately with
+> -ENODEV, and s2idle suspend/resume replayed deferred RGB updates after
+> the 500 ms gate.
+>
+> Thanks,
+> Kenhou

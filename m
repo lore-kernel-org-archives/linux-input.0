@@ -1,107 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696379;
-	b=c7V384ddV0PJhl/gsfOZc56+8iY/7AgBz/IcNuHNhoeDicQumm+gUwg1DNurzU+HthMd
-	 3luaeq1R5iziOU92yGaPrwqWXTx+Q/Y7FeWxB3UP7Q6ZdyKtuCa7cU6ycHhdnIqMEThp1
-	 Qrtd06mOm781aCemKXC1PvvIOs6HU/EBkfbH4REf3V268sdnfRd2KYo9Tr4hKH7ZdqU+O
-	 NaLvkpwZDAB2ZSb7mUiYOVKd1UHLiUwHQvQeWIwaYQoMJSUmHeGp8ccLoQC70ELv/qOpp
-	 /nadQskvLn0vGv68uVEq5sVo4WvoY+w8pgMOGPKcjhiirrjljF9r28wkUQYSleUnzNg==
+	t=1797696779;
+	b=rExn8zh/f8OcAxW1JzQWqC8JICu47ngY5DTaoq7IOFdKkP746N8De/ZuGz6yzDF6wPpr
+	 uq4HPf02w85Uq+ezQKoNcoXoe/SKlUAte1Xj3mIT1YypJcuJKj9sXwTqKhgD+L6OQQmts
+	 hJ7d2mUh44quFPGm9HDvRDFjitNPluioq+mQMnKrlSyK6wUtPoCx6B03YORjhXCueDqTG
+	 PtTOM+3FSOJiNZjc8ASFPT5ItodZEgIbNalapXM4nFzM2GxkgYzemay/BtdriZ2cmYz0C
+	 rK7nAJKSlK3VkATqgll2RgdSwF1lQ3Omlj64AUizwLJ8fDuENa47wp/J0BHSWdI07tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AsVq+Eh77gXZs9EGrB4a/gJVK0cW8ZT8plxqQtbJFxY=;
-	b=wm3a9uiA4MEVXGWXCEwATIeZdRtBiBJM28s6ROHpW/+2ol+qsLZSuC47wTKr5O2ovne0
-	 5xJwtCatt6A9gg92l8GuIWHPWMJ4m0SnBOBoT2whtfIA2k3Boap5u2qRDtIV20vlI5gaw
-	 EJgiJBfd4uOipd7Essnci6v7VQGdKI0qoZaQpl2NfDJLBMytMnc7XeA8AxMh5nf05qWM8
-	 oNuuGvicDHB6LtVIWkUScpM7PKXpWUSFkpd/QD0ULWztj7EIUxTp1FB/0KigT05trXee8
-	 3M6Haqa7/vOG13GRl+eji5HBNlOsJjLYuZ2yaXWaXJrUXJgabSN5VMmtFB99ii+2NAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797696779;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-JNJ:X-Apple-Category-Label;
+	bh=abfaY09ZS177ta2oD4SQof7VeLTKyPqKCuhJWKoKljc=;
+	b=iSPDQfNynnHmmggJtRKpB6/nGxng/3AduaQuMQscpYFQ09wGMsxlde4lcIKytXgZm38l
+	 PtVgUd2h7crjhwyi+v0tRNOt1jOutkUEfv3qAqtJauEPsI6oAvStu0W3OUnQULFciFW7K
+	 7Bn5SbMdTs6Blkv751C2aih7o4c4+s1QhqdddGiMT2IEH/iSB3TZ2YO4mvqyEi2FekBws
+	 7lCj2wa6EkvA6peWBy9Xedj5lOeVem3huAO2cBntuS4NMfci67O16Ffu5UsKyLmIi1q2E
+	 oTf+tYs0I1sG+BH9fisE79KRpmfpMwTxK+Q1R5oQc0QYaQvoSq1fpX2KpjQnC4FVP4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS4k+PH8;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=0GXn1IqI;
+	arc=none smtp.remote-ip=57.103.67.117
+Received: from outbound.pv.icloud.com (pv-2006h-snip4-4.eps.apple.com [57.103.67.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BDF606A68A
-	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 16:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48BDF606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D08606A32F
+	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 16:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D08606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS4k+PH8
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso5105498eec.0
-        for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 08:06:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797696378; x=1798301178; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AsVq+Eh77gXZs9EGrB4a/gJVK0cW8ZT8plxqQtbJFxY=;
-        b=jS4k+PH8/fVq9YrNVXRb9mhZbGs/0AfN0yUiprpfzctIQje6saJ3psWRkmdofZ/o2c
-         4Y4ZZvHriL0jGcmTzyNP5IHbX1B7f8jUrl4OAKHf7+iaKsJNza2WXyCK6fu/se8G56o+
-         Q65lpiAUK8+FfIUlKkFh7b8fYh9FdWKlxzjINNgQiGgtwgzMTfGYYGfs+5N2ES+WosJI
-         Hx/h425WmaRDrbUcblX+XGb4Anv5Q3GlxUbxdGsaE8DigxhDYwtcjEIUXAmD72X9Bolr
-         34ICo+Nt9g5h/fdxotlo+cEtXpdMP4BC55v5JSu+IO9aRTD8fs/tkqFYlkX79PEuH82L
-         ha9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797696378; x=1798301178;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AsVq+Eh77gXZs9EGrB4a/gJVK0cW8ZT8plxqQtbJFxY=;
-        b=Ysuj/acvtR1e3ldy+3TpGOT5FWt8/X1ANYPLcBMruBtRzThKRYtR2h7DUqYtKL7eKB
-         hvnoJRKufU6XJUnaGuARAj9CzF8qdKwwhbiWSsI5RPoVurzUdFSS7J/zV0e32tINNN6X
-         7pY4G2xqtZbtwMODO+74wfoqSd3nhMx0MtYh5GqrlFr3otfryQJo6eczfdwl1grEEUXb
-         uKzsge6HSfE0bozdMJdYCUgttDMTvybqUmdxW2p+U60Fl6B/LWkSn0goRXHDGEKqiYwr
-         uu0APB1BIN2IwGDjFy9pa8rd2QTBWom8dg6N48nj2ExFrfadBdabFMTSFJOKZT4Iij71
-         cJkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFT9GruR+mZwcqEGSCmdMUeJWjPO3SMKd+dDUuIltQepotCgXQ9i33Q9qMEuVNx38VwHPbTObUQuOqaIw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGHNefTkvAiU/8g8o3NJHVWnFe5IHd2lIRdnBi5ytpVNg/zhP7
-	an07KvW1n2Auz4j0juZQqcEC7J8Cq4p/eWjleOt70Xcl7MRGsPUSAGbS
-X-Gm-Gg: AZFdTZc7kEuA8mbtG/DWgiwRj5eo33p2RYbpZB0F2Y75AfJdqZFIVl5Q3cYPc8WP6F4
-	ObhsVc1p6p4DMXfL3pNaablw/tRxjiSw0wRDZeGGBC3wZGXrWy0ugMJwYmLha0kpv82PlUYxb36
-	WrhWIQVarop5mWgtbVm0kr9ypuDbJ06aZifA9VRMwSgvXIDuuy8bJm6tjQWPxlVLrPEPYhgkYom
-	oS3N/HJ31pc1lEzo6mMh+BZvQMgkXo76qIGZsBEr+P2JhTCYkoJZ/kPrciE8HkbBpTxA5zMQI88
-	RESWRt3t212bh3F/5mc956sGiOZR5ydGVIRW9hf1fSPjCI66AwQwQgsTXAss7h095gws1I5jD+L
-	UbNF4wP8eTa/u9pFBBZxgQxeZn8pY7rPPVrlRgYwmW1fOjDSq3mtsAH7ii70rgBo+wzBzh5pU3J
-	npRoWdd2DdjFZu0XbZ1AChMDT6TY6y7RgPaz/uiGg2oHaL79J6wShfHbnwrBBVDJh7bZ4m+V1Po
-	gATV7/fYOYgiCxGOZkVmT9n2LVkohiQdwPZBlZurYSokvlh+sPhRp1Q2JRWgUwyYSdgKNa7nuiW
-	UQ0wvhDbQHfWrTh+8ePrCm65ZTB4IFqJxfNEfQGRubg/+s4Hjsdb78HE4qgKmjhzRT1FMcynCVQ
-	WE64KdBNp45YIruKo/U9t
-X-Received: by 2002:a05:7301:2f8a:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38a9a024e3amr2992400eec.2.1797696378156;
-        Sat, 19 Dec 2026 08:06:18 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm7640315eec.26.2026.12.19.08.06.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:06:17 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
-Cc: Quentin Schulz <quentin.schulz@cherry.de>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Joseph Chen <chenjh@rock-chips.com>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=0GXn1IqI
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-11 (Postfix) with ESMTPS id A3AA4180134B;
+	Sat, 19 Dec 2026 16:12:54 +0000 (UTC)
+X-ICL-RepId: 01a28f13-e184-796c-b6f6-818de26c79c6
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797696778; x=1829232778; bh=abfaY09ZS177ta2oD4SQof7VeLTKyPqKCuhJWKoKljc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=0GXn1IqI8Cin4eNIPakc4dmR3S5qByj/2pjXP62Cnt7NcWYAK/1kOjbMVGxRn9UbN6g3NICjZooQXFF92NDa5tDRfk/V4qe1OamaAjwxcABkgk9hGLwsNbvuNEYLJRKoaLYhAHIcbqsuOZll5aEwkQtVZ52GngwQPx/OLIJKUX/DmPby/R0FWP/HOC10AJt6/a3kDHjvYDKBKt24oTTOgrCT9iHV8a0fsl2k+ypoR6RsFK5EQ4FJTQ9l5WVJWYNG7zOf+wMc8ahtMjs7S2YX02qd6RYbV++v5tpITmFcoA9G9JtJK17k3MKZ95PdOZJH2pB1vNOyTjFKDuyA0SlBfg==
+Received: from komputa (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-11 (Postfix) with ESMTPSA id E25B61802AFA;
+	Sat, 19 Dec 2026 16:12:52 +0000 (UTC)
+From: Cristian Mazzotta <cmmazzo@icloud.com>
+To: i@rong.moe
+Cc: bentiss@kernel.org,
+	dmitry.torokhov@gmail.com,
+	jikos@kernel.org,
 	linux-input@vger.kernel.org,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 0/4] Suspend-to-RAM fixes for RK3588 + SPI-connected RK806 PMIC, enable PMIC sleep on RK3588 Tiger
-Date: Sat, 19 Dec 2026 16:05:48 +0000
-Message-ID: <20261219160550.2496966-3-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de>
-References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de>
+	sashiko-reviews@lists.linux.dev,
+	cmmazzo@icloud.com
+Subject: Re: [PATCH v8 07/15] HID: haptic: Convert to a loadable plugin module
+Date: Sat, 19 Dec 2026 10:12:51 -0600
+Message-ID: <20261219161251.48604-1-cmmazzo@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe>
+References: <67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -112,82 +67,82 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA2NCBTYWx0ZWRfXwocYE2+OGjmb
+ jyazWk3fBsYOc9jsamHOpzrGgQkFssNIs1TAx/exgaVb+T7IHznYND8YuyczpuogLCBsJ3jnyP9
+ VZwslV9/W3e725tMbSzjkOg1vvyIGXkBHc6KylrY6Ek4rpbvK4Kx46Y6xesMJgHrEbsEvZwmk3V
+ UpNRodjiDO4E/0vkpnHJVpS85m+5NmCX0U7h3q1bHRh6Xv+ei8R2CKEhCt1S5DudrdMW39sXncm
+ Ugtmo4EE8LM11cvqi3gH83TFN/lZrjPPy9lNpCkCNX6U0LsnMgrTCTF64x/9DsFGGDp3vjQMRsx
+ 1iPyjpQzzgZXU+8sKlrNKrb17vP/YboMQ1TqFsWvzKdEbSNagiR1zgbLZgHdNc=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA2NCBTYWx0ZWRfX1KFsnKhVbMu8
+ QP0QqDz/wRjtNKdE7/SEF01JHIWbRk7hhhOC1xEbXZY+n04SHke/jgIp6ua9SlHH5rSKUF+BAkV
+ 81b1LLOk2zmMGd2U8jDmPg3JOr7yfnw=
+X-Authority-Info-Out: v=2.4 cv=JKKuIMKb c=1 sm=1 tr=0 ts=6b26ad07
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
+ a=P7etdGM06G5P9IIgWVMO:22 a=VwQbUJbxAAAA:8 a=oCJs8q-oAAAA:8 a=pGLkceISAAAA:8
+ a=ng-wyXdEHnd3IcSNt0YA:9 a=qUF70SbvcHBaGhGVny9j:22
+X-Proofpoint-GUID: 3h-XfNC0wsNNoYvhtYgc3A4bW5oDgW5Q
+X-Proofpoint-ORIG-GUID: 3h-XfNC0wsNNoYvhtYgc3A4bW5oDgW5Q
+X-JNJ: AAAAAAAB/KIujjnMgxmeuckVJ2oZV4RxDGvjKsZu6i3+RPKne/pQ13Qx/9qH4Tz1OSw/gA
+ sZ9sdNCow3ZIz1rTvdZGxJrUn45ucIbU6WOOO61cEQ1EeyIF5sonTghCcur9IIHUD9tCtK
+ p5ljZCdBeUe3u6DUBYExpHbl/Ycm8LKQMSnvkLCGmXtEUZVeqRFqRkkwjvea3T2P8UOfJO
+ fiMnak7dKf54nu+fUaPJTxGYdiCAE1EEFaMyk25xK8A9AwK/QQsu8W3PAd+bHfqioPlrpY
+ SSCgCeZg0VdWzOQT/oHarjdphY73hC/VMdJewyU3pNL1sEqTQw9Wz80zgjUbCfF5WDTVEb
+ HXlZbMH0u7tnJp4dCfOxt4g5vCXoxw9VgyeT1UWVTqJD0SadqXGSnZViNlM6smHsmZlS8W
+ /UYDEjXYNxoFOX7ZNNkfhXAgzf8x0WewBn/Vmw4vyGr9arOk9+IPkWfJ0liROmw4hTtr2S
+ 0f1GZ+SWYVVnNk9uWxUvFfXCRymL0aPH2pJSJBAhKpJsYmeRIJv3Pm+y+T6Q/BH2gfBT4O
+ WZwWhitr76GS4SuNBk8UuyN7c3Lv5N8Mih+oedgzenxaZJ5P5R/evxK0K8X33lh/d6EUoV
+ 0URk/EkeFnkIZkZ2ojTPj3o3OFaWVin683zZ96i0T9IzaE/Su3koVamHWtzT1NSUa6Ntzh
+ 8ANfcAd8cPzshW/TsAZD30XlE4jt86dEdZkAwBG2WkA1BA/dSs9lH/WC91wVwTpwlFO+On
+ Vrhzvu1oZ3qAGsmTXCX+3YjZGkmgU7QXhdFyx/gytxqJ+RO90YDxgDPckvf08hLhxmngIC
+ Kfibp0TFi1NO/tbj2dGUQw/6pEpGRtnVd+HIE+Skvil2vVaxOtCNaqIqVz7XM4OkHl0+1t
+ TjDC518ovh0urzyAe/c8bzi8BJOZU3c7EA5dCRqyi07ry50o3IP8t8F2/sdxSfkF1sgqnJ
+ 5h//5Ks17gK2V4R0uUntVyktzgXA0g1SaPdZh2MApG7WStQuPW61K/5ooo1iAg/UqtUqpT
+ OY1thLgnbxmlqS9ujg6b5YLstswcGZ+SzlitFi1G45iyVa/8LVLE0FFniCHWCXX8jvhr5j
+ 2xruB7vEXMZaxFYgXliAEHl1XwkH+3OGRwCNxe8j4Xu01G9QGhaRu4wxUlhVhFDGBM3ZgS
+ vpUSJwEYfHD2z/J6zSNsm/HXXHqYxksiJGHU6znewH3vbrVM4+vtU2GxKyqbNcNbuFh850
+ xl8GTQA6yBGSoNVjDZoOrfKRu7yL+Wu9Xv88LI3MX7SK5n3Y8dAJ
+X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-Hi Jakob,
+Hi all,
 
-On Thu, 29 Oct 2026, Jakob Unterwurzacher wrote:
-> Patches 1-3 apply to all boards with an RK806 PMIC
-> connected via SPI, which includes most RK3588 boards.
+On Fri, 11 Dec 2026 03:24:23 +0800, Rong Zhang wrote:
+> Personally I am OK with reintroducing
+> https://lore.kernel.org/all/20211221191743.1893185-6-acz@semihalf.com/
+>
+> However, it seems more like a hack against hid_device_io_{start,stop}()
+> as per
+> https://lore.kernel.org/all/CAO-hwJLtqNTqiWVeER0ZvtpVw7g86OobZ-T90Uww9HBc-77TXg@mail.gmail.com/
+>
+> Folks, any thoughts?
 
-Results from another such board: the YourLand CodeBook, an RK3588
-laptop with two RK806s on SPI (its device tree is in review on
-linux-rockchip). v7.4-rc6 plus the board's DT and driver patches, with
-patches 1-3, Sebastian's dw-rockchip system PM v9 and inno-usb2 v5;
-mainline U-Boot v2027.01-rc4 plus board patches; upstream TF-A
-v2.16.0, no Rockchip BL31. For the NVMe, the PCIe SMMU is disabled in
-the DT and the kernel runs with pcie_aspm=off.
+One more data point for the raw path, from the hid-lamparray side.
 
-With `rtcwake -m mem -s 180`, 5 of 5 cycles slept about 2.5 min each
-and were woken by the RTC (HYM8563), the NVMe came back every time; the
-power key wakes it as well, and its press is reported after resume
-without "Failed to ack" or "Failed to read IRQ status". CPUs 4-7 were
-offline for these runs, see below. Tested-by sent on 2/4 and 3/4.
-Resumes also log "xHC error in resume, USBSTS 0x401, Reinit" for one
-idle xHCI controller, which I don't think is related.
+On my Acer PT14-52T keyboard (05AF:767A), GET_REPORT through
+hid_hw_request() fails outright. usbhid's hid_submit_ctrl() rounds the
+IN wLength up to the endpoint's max packet size (23 -> 64), and the
+firmware stalls anything that isn't the exact report length. Reproduced
+from hidraw with usbmon (23 vs 64 bytes):
 
-No tag on patch 1: the power key does wake the board, but
-/sys/power/pm_wakeup_irq stays empty after it. Mainline BL31 enables
-every GPIO0 interrupt as a wake source (WAKEUP_GPIO0_INT_EN), and the
-RK806 interrupt is on GPIO0, so the key wakes the SoC whether or not
-Linux armed it; these runs don't show anything about patch 1. Happy to
-test its v2.
+    request: GET_REPORT feature, report ID 0x81
 
-> 1) Upstream TF-A does not complete suspend-to-RAM on this board yet, so the
-> tests used Rockchip's BL31 (rkbin v1.47), configured through a small
-> out-of-tree driver. The plan is to get suspend working in TF-A instead.
+    hidraw HIDIOCGFEATURE:
+        23-byte buffer: ok    8151003c330400b88201000000000001000000e8800000
+        64-byte buffer: FAIL  [Errno 32] Broken pipe
 
-Upstream TF-A v2.16.0 does complete it here, with one catch. Since
-d2d6928641 ("feat(rk3588): report actual measured PVTPLL clocks", in
-v2.15.0 and later) the SCMI CPU clocks return the measured PVTPLL rate,
-which is never on the OPP table. At resume, the first A76 CPU (CPU4
-here) starts its cpufreq policy again before the SPI controller has
-resumed; the cpufreq core's initial-frequency check (cpufreq-dt sets
-CPUFREQ_NEED_INITIAL_FREQ_CHECK) moves it to a table rate, which needs
-the RK806, and fails:
+    usbmon (Ci:3:004:0):
+        ffff8e7af3ba3900 650940887 S Ci:3:004:0 s a1 01 0381 0000 0017 23 <
+        ffff8e7af3ba3900 650941534 C Ci:3:004:0 0 23 = 8151003c 330400b8 82010000 00000001 000000e8 800000
+        ffff8e7af3ba3900 651141805 S Ci:3:004:0 s a1 01 0381 0000 0040 64 <
+        ffff8e7af3ba3900 651142191 C Ci:3:004:0 -32 0
 
-  CPU4: Booted secondary processor 0x0000000400 [0x414fd0b0]
-  rk8xx-spi spi2.1: Attempted to sync while suspend
-  cpu cpu4: _set_opp_voltage: failed to set voltage (725000 725000 1000000 mV): -108
-  cpu cpu4: Failed to set regulator voltages: -108
-  cpufreq: __target_index: Failed to change cpu frequency: -108
-  kernel BUG at drivers/cpufreq/cpufreq.c:1536!
+Reading it with hid_hw_raw_request() at hid_report_len() works, and
+LampArray probes fine after that. I believe this is also why LampCount
+read as 0 on Aaron's v5.
 
-Taking CPUs 4-7 offline before the suspend avoids it. With the four
-CPU/DSU get_rate hunks of d2d6928641 reverted, 6 of 6 cycles resumed
-with all CPUs online. Reported to TF-A:
-https://github.com/TrustedFirmware-A/trusted-firmware-a/issues/203
-
-The warning is the SPI core's check for a suspended controller, and the
-CPUs come back before the noirq resume phase, so I'd expect your
-spi-rockchip runtime PM change not to cover this case (not tried).
-
-> 3) The GPU and NPU domain supplies were kept always-on. genpd powers
-> these domains on in the noirq resume phase, when their regulators (on
-> I2C/SPI) cannot be reached yet. I'm not sure what to do here, yet.
-
-Same here: four "spi_master spi2: Failed to power device: -13" at every
-resume, with this stack:
-
-  genpd_resume_noirq -> rockchip_pd_power_on -> regulator_enable
-  -> regulator_balance_voltage -> rk8xx_is_enabled_wmsk_regmap
-  -> regmap_read -> rk806_spi_bus_read -> __spi_sync
-
-The reads come from regulator_balance_voltage(), which the regulator
-core runs on every enable of a coupled regulator. Here that is
-vdd_gpu_s0, coupled with vdd_gpu_mem_s0, both already
-regulator-always-on, so always-on alone doesn't avoid them; vdd_npu_s0
-(always-on, not coupled) shouldn't reach the bus at all, from my
-reading of the code. Nothing breaks here; the GPU renders after resume.
+So besides the probe contract, a helper that does an exact-length raw
+GET_REPORT would also fix devices like this one.
 
 Thanks,
-Weihong
+Cristian Mazzotta

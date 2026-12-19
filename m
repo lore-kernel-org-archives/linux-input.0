@@ -1,56 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680790;
-	b=EE4n86dIUSj/bjJeekb/rj8WC+5JaGvI7MzLpl/GHfEuO6xRuElwzxDuuTt1tFe0PeDw
-	 W1Tzc7zsWK4F+IM4yO8TRk9K6zF4j+UvwvlRIq2OHh5a6fnmgLu0Wd5/6b03kfbtsux3R
-	 DC2opM+KkVDpKnPBPRfO+SQlsud6mqGKa28Ad63/5UgYWf6G1QIl5QehpGdjni0EL41E3
-	 GcsJBz6Gim90rKK2ySup6ZmKYiZHZQgWHBD39y0Hiq0zYuWB103KqHbA9ApiNR+k2moBX
-	 ogYfdnrgx5Rsyd3DDM3tOemL2ZpS15brskFdoUnGic3qLBmnBej4brMy3J0cOsxCfkg==
+	t=1797690219;
+	b=OAGBQNwQ2Ok3CKIaflNHB0m7ElXzmDDBtCOUJ9kahxqirxCASr8B6HvaMK8SYGtt9gHf
+	 HyDcWa/ixxzCBHl1LBnPrvUWH2y7XBlT9rfVjtQVDhn/jgTyI8iv14RnVKimOwQZMbdqY
+	 dMZXUro1BbX/W0NlUg+FAFoLkB6svd1phnja5ztyZE6F9TbadBWl6wmDOdixUXP7jliMf
+	 rqPP+U/tFZ1D4oSiX06cek9php/Ta4sGnyn4Th3pUrjTadoa+FnopHBzH6Haft+QraMmM
+	 Pk2VE0j3aBThBs1b9Q+XOCy10NE9JIZqRpzWAo/t6Ray4jRMxPjOrH13adodksIGfig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680790;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=f+Mglh0DUc+jhrP7ySqZqfWpCPud4njqbktoBR+dFeY=;
-	b=VeQvAk58WOqmUoYX1ojUwC3ac5JGDDjcKPHjmK37Ht7mFdU/0Vk5j74Frn4u7Fp5r4lq
-	 Yw7qAbeMgTgTy+S4sUgSN41JlMcwnLc259EF/q6f0mnlL68fzfscZgGXpDZow6LrB+DNb
-	 Yaiki/H7yx8rytObedLunId2b0f7eImLmhRkPkBwWYQfTMl50+1r5pXEIgCK3wb1AJ6Nu
-	 kswpghHnlFwGvahk/ECvfrctwXz0edFJGn93A1Wp5dEF8tLOEsKCx9FSLUD7MyOQKtgNs
-	 ZMAF6hH8PddEDt3Cla1vJbMoXIPseH8zahRC3kCcP6QY6LvXyR06mu3MSyrqw2by5zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797690219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:Cc:
+	 Reply-To:From:Subject;
+	bh=rHag1BD7gGBy3jPgg4Jxe1+4XXISdLpGKS6bFNudp/E=;
+	b=gD9q+VqVavqBpNt4rvcWypWyK+TOVCsUFe5LP5m0TT8udES8b1vsBWuPhsfIScNMZKLd
+	 EnHeKOs8Ur7Yh/IjDK4cuPB0evvCZ0Y03s2X16T07U6yPpxvBcNqA0eeox6GTNf+RtD0N
+	 bwJ8OiMKsgIWxKbAkOVt36o37ijIzZzYtO9Fd3hsgVc1lssaooYj+QjoDTJ01W0qb6Q5Y
+	 If6U9Nv/2Ipu+h4INdx0AGkygnhWxXRMilwaw3wV/fHNlryI7io9J2wrzxVAsRoSvZgS6
+	 oK3iU/pPgvvjHg3nZAlnDxmJJt/K7vgvB0y0xaE+EqgMP45dCpIYG5YOfF0Bt9t3fMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Io6kl3Ko;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="w4n/ZZaq";
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACA3606A32F
-	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 11:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648A9606A32F
+	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 14:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648A9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Io6kl3Ko
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FA021F000D9;
-	Sat, 19 Dec 2026 11:46:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797680789;
-	bh=f+Mglh0DUc+jhrP7ySqZqfWpCPud4njqbktoBR+dFeY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Io6kl3Kol/L6YwMovfU8dQDNIuqYCxUjnyuw/ywicTrJ3mAj7Djl4qnqNuPoCM8tD
-	 vosG7OGbo2E+PMP0DJl+61bwTkDNsxYU8x1BIK/37i9sjDw55BnVtUuBlnnF5sSdOv
-	 vgiqaXgr2fkUsspnQN8v2Nsv13y02aROWNBCOOHPg+kAV9EV/XIAeXkkONk4SSQPcn
-	 og15Fj7dL8nFkZlTZNGpzZ9UfXwTLDL05O3gxVnXu+oyM27ORGq0QvLgTKyAzwZfXH
-	 EplHrRaBVJtPpe5KP3MTnVHKL4dNrEiIZ+E+uyy5pX+uZOIX7kVzGL+6GwCRH24su5
-	 W+DP+3R9KT/0g==
-Message-ID: <sashiko-outbox-279416@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 3/6] HID: intel-thc-hid: intel-ipts: Receive reports
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Emfox Zhou" <emfox@debian.org>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261219112741.11-4-emfox@debian.org>
-References: <20261219112741.11-1-emfox@debian.org>
- <20261219112741.11-4-emfox@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w4n/ZZaq
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso239316f8f.0
+        for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 06:23:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797690218; x=1798295018; darn=vger.kernel.org;
+        h=subject:from:reply-to:cc:to:content-language:user-agent
+         :mime-version:date:message-id:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rHag1BD7gGBy3jPgg4Jxe1+4XXISdLpGKS6bFNudp/E=;
+        b=w4n/ZZaqb56WfSTj91ro/Q+2jdG/jgnbwUR3IUFXLerweYTK5BrzAQggucpKyQ2Gu+
+         CddKGw/KvUqxR33vW0PKZTKTUU46m2ihaOXPhGAAxT0LMcoOSkQGrnwkF7dYBGd6O/41
+         J/rP0g9WEwQY9iTyp0KA/h74wC/VKrSKSUKQnKHIHDcnhObqKPiu4Y+UKwx2lM9YN9KX
+         I83GePm2t0rEBSbrOdS2AJJJ85xNCfrs0Q1EYIe9gyP0azuCzEaBWdkJgrWkJhKhN1jR
+         LAS3w2hAO6JHtwtg5fWgWw7Pi2an/lrjfnwZJkQQPmAeNlNCVW8D4rwkmCqwVj5VT0im
+         TJog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797690218; x=1798295018;
+        h=subject:from:reply-to:cc:to:content-language:user-agent
+         :mime-version:date:message-id:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rHag1BD7gGBy3jPgg4Jxe1+4XXISdLpGKS6bFNudp/E=;
+        b=AkM5DD/z6kqEUBKS4Laijf0NYI0g3O/cv/xUB5wTj3iU6ARGs+BbnSOVJ5z6kKk3+R
+         M2aBd0SlP4U3tkGHXmpJ0YrknnpELby3Dbq4Qn37MnwUXtCp8x6SsqI0eQd8BZ62t+36
+         TcX2lRDwlhr0A2xpnj2ybk8obK1fjCmFnt4q55WX9dspKIB4MebVkm/gWIbCVk27Z0HB
+         WPU1X93DrUW1lk8Cqb/bREIIgoqBuWl/LdmrlRADo8y8zq84ONj6W4gK1wtBeoyE1M4w
+         KbRY2P7MEKZt2J0gLGOrx7TzhXjmn3GkRP7kvzxSLSmK0x4EUeUA0ay2aVQiCRcYJAeP
+         7/DQ==
+X-Gm-Message-State: AB4q+uFEE8uwMfmVejmxF5k6uGcaFlM92TXQvnAr8uD2CMYUWu6PxSMu
+	CegSNd2tqs2qBL/y+3UY7Tdf+9bBg69yFb5Q8v1XawPWwLN6ZAzFGfvseknQGC6m
+X-Gm-Gg: AZFdTZfx1/oHuajRanng8XMpd5gNbNyivv9Hgwfj2sfnf7dwZdVI50ijCpGzxfdvWEl
+	0desFi7GFUDOVDLtI22Nr2CwjAEZrzFl89RxmCpnMZVFNzVCguK5Izd86SZ8tZNhNT1a8rVESbp
+	0oDQCtekfxwfXTHwnd+WNDMNXolIBq8Dqu4bm3ExDP2u/jkg7Cvip7w/UXxVPUxTWgQYhtTyphh
+	eMDOhhOwVeTxRhXhyzLa85JWuSZzhlFAQzJvIEKH5FLPbw9fTduV/0lPAOjeClRfmf/2rX+VrYr
+	cZUd40gU13d2Dfjs8ip5e0SuB6uYnWQtWxsAiLKwfj8idA5UGnUXm0Vy/lqkLn3Cuu9gvlyQ63U
+	Qgjux0xP594My55TWnyrQg91uSZpDdA9WovvrKorSC02kfqztBWgu2+9xhf7pcsGO3Xb9hJ0qxy
+	7nkEx762VQ7R/ltMxqUfcQv9/sX72vLdD3lQP/TTOqCTmEZgDr6rc7t3AmJdq/g5TVu6mQ7pF+z
+	opJZGzyFPhM8ddziFGF8Z7VDQPHm2IQlsLwFOFtFbsSR5e/kIXSbtAyEahxpHTiwkbcCm/rnpBe
+	E29UvUAJO9dgaPoh/YgzCbuGVn00bX8lJLaYvqUpnaMj0B2MICluxFI3r3igW/8aCnSNbWdWfo5
+	qFBxdWr1S6dA0F5M+b6LfVCcT74rz9BONFgzDtHvouGqj6A==
+X-Received: by 2002:a05:6000:454c:b0:4a7:45a2:ec26 with SMTP id ffacd0b85a97d-4eee300ead6mr2171355f8f.16.1797690217672;
+        Sat, 19 Dec 2026 06:23:37 -0800 (PST)
+Received: from [100.64.0.4] (ip-005-056-224-151.um04.pools.vodafone-ip.de. [5.56.224.151])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm777175f8f.44.2026.12.19.06.23.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 06:23:37 -0800 (PST)
+Content-Type: multipart/mixed; boundary="------------cU42GeoFRysy013oKy3ywltK"
+Message-ID: <c5c356b9-456b-40cb-8103-33cef0b31d31@gmail.com>
+Date: Sat, 19 Dec 2026 15:23:34 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,582 +91,175 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 11:46:29 +0000
-
-Thank you for your contribution! Sashiko AI review found 17 potential
-issues to consider:
-- [Medium] HID: intel-ipts: thc_ipts_stop() skips quiesce after
-  touch_set() failure
-- [Medium] HID: intel-ipts: stale tx_frame loaded before tx_lock in
-  thc_ipts_send()
-- [Medium] HID: intel-ipts: thc_ipts_start() unmasks IRQ after
-  publishing DMA state
-- [Medium] HID: intel-ipts: tx_in_flight race leaves IRQ masked in
-  thc_ipts_send()
-- [Medium] HID: intel-ipts: heap overflow in desc/feature buffers after
-  resize
-- [Medium] HID: intel-ipts: NULL deref in release_dma_buffers() on alloc
-  failure
-- [Medium] HID: intel-ipts: thc_ipts_recover() clears flags before
-  unmasking IRQ
-- [Medium] HID: intel-ipts: thc_ipts_start() publishes DMA state before
-  unmasking
-- [Medium] HID: intel-ipts: thc_ipts_stop() resets touch IC before
-  quiescing DMA
-- [Medium] HID: intel-ipts: invalid wait context in thc_ipts_hardirq()
-  on shared INTx
-- [Medium] HID: intel-ipts: IRQ and log storm in thc_ipts_thread()
-  during error + tx
-- [Medium] HID: intel-ipts: thc_ipts_hardirq() does not filter shared
-  INTx interrupts
-- [Medium] HID: intel-ipts: thc_ipts_recover() unmasks IRQ without
-  clearing error status
-- [Low] HID: intel-ipts: thc_ipts_handle_frame() clamps oversized frames
-- [Low] HID: intel-ipts: order-4 kmalloc() for CPU-only buffers in
-  thc_ipts_buf_alloc()
-- [Low] HID: intel-ipts: missing MMIO flush and foreign IRQ claim in
-  thc_ipts_hardirq()
-- [Low] HID: intel-ipts: redundant second thc_interrupt_handler() pass
-  per DMA IRQ
---
-
-commit e8ccd91e0cc1426e8321be7ab3a7b8829d61d7d9
-Author: Emfox Zhou <emfox@debian.org>
-
-HID: intel-thc-hid: intel-ipts: Receive reports
-
-This commit enables the THC DMA engines and port interrupt for IPTS
-devices, adds frame transmit and receive dispatch for input, descriptor,
-and feature reports, and implements workqueue-based RxDMA error recovery.
-
-> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c b/drive=
-rs/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-> index d970215ba6d89..f01a626a50588 100644
-> --- a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-> +++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
-
-[ ... ]
-
-> @@ -82,6 +87,160 @@ static int thc_ipts_touch_set(struct thc_ipts *idev, =
-bool enable)
->  				 &touch);
->  }
-> =20
-> +int thc_ipts_send(struct thc_ipts *idev, u32 code, const void *data,
-> +		  size_t len, unsigned int *seq)
-> +{
-> +	size_t padded =3D round_up(len, 4);
-> +	u8 *frame =3D idev->tx_frame;
-> +	int ret;
-> +
-> +	/*
-> +	 * A request from the handler thread would wait for a completion only t=
-hat
-> +	 * thread delivers: refuse it.
-> +	 */
-> +	if (current =3D=3D READ_ONCE(idev->irq_thread))
-> +		return -EBUSY;
-> +
-> +	guard(mutex)(&idev->tx_lock);
-> +
-> +	if (test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))
-> +		return -ESHUTDOWN;
-> +	if (test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) ||
-> +	    test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state))
-> +		return -EAGAIN;
-> +	if (READ_ONCE(idev->state) < THC_IPTS_DMA)
-> +		return -ENODEV;
-> +	if (THC_IPTS_TX_HDR_SIZE + padded > idev->max_tx)
-> +		return -EMSGSIZE;
-> +
-> +	put_unaligned_le32(code, frame);
-> +	put_unaligned_le32((u32)len, frame + 4);
-> +	memset(frame + THC_IPTS_TX_HDR_SIZE, 0, padded);
-> +	if (len && data)
-> +		memcpy(frame + THC_IPTS_TX_HDR_SIZE, data, len);
-
-[Severity: Medium]
-Can frame point to NULL or a freed buffer when thc_ipts_send() writes to
-it?
-
-idev->tx_frame is loaded into the local frame variable before acquiring
-idev->tx_lock and before checking idev->state >=3D THC_IPTS_DMA.
-Concurrently, thc_ipts_start() -> thc_ipts_dma_start() ->
-thc_ipts_buf_alloc() frees and reallocates idev->tx_frame without holding
-tx_lock, then publishes THC_IPTS_DMA with WRITE_ONCE():
-
-CPU0 (thc_ipts_send)              CPU1 (thc_ipts_start)
-frame =3D idev->tx_frame;
-                                  thc_ipts_buf_alloc()
-                                    thc_ipts_buf_free()  /* frees old */
-                                    idev->tx_frame =3D kmalloc(...)
-                                  WRITE_ONCE(idev->state, THC_IPTS_DMA)
-guard(mutex)(&idev->tx_lock)
-state >=3D THC_IPTS_DMA  /* true */
-put_unaligned_le32(code, frame)   <-- use-after-free / NULL deref
-
-Loading idev->tx_frame after taking tx_lock and checking state, and
-synchronizing buffer reallocation and state publication with tx_lock (or
-acquire/release ordering on state), would close this window.
-
-> +	/*
-> +	 * The handler thread delivers the completion of this write, so mark the
-> +	 * wait: a reset that is queued while it runs has to leave the line open
-> +	 * until the completion has arrived.
-> +	 */
-> +	WRITE_ONCE(idev->tx_in_flight, true);
-> +	ret =3D thc_dma_write(idev->thc, frame, THC_IPTS_TX_HDR_SIZE + padded);
-> +	WRITE_ONCE(idev->tx_in_flight, false);
-
-[Severity: Medium]
-Can thc_dma_write() stall for its full 1-second timeout because
-idev->tx_in_flight is set after checking recover_state?
-
-Between checking THC_IPTS_RECOVER_PENDING / STOPPING and setting
-tx_in_flight, an error interrupt or thc_ipts_stop() can run while
-tx_in_flight is still false:
-
-CPU0 (thc_ipts_send)              CPU1 (thc_ipts_thread / recover)
-lock(&idev->tx_lock)
-PENDING / STOPPING =3D=3D 0
-                                  thc_ipts_request_recover()
-                                    set_bit(PENDING)
-                                    schedule_work(&recover_work)
-                                  thc_ipts_thread()
-                                    tx_in_flight =3D=3D false && PENDING
-                                    /* leaves port IRQ masked */
-                                  thc_ipts_recover()
-                                    mutex_lock(&idev->tx_lock) /* blocks */
-WRITE_ONCE(tx_in_flight, true)
-thc_dma_write()                   <-- waits 1s; IRQ is masked
-
-The same stall occurs if thc_ipts_stop() sets STOPPING and blocks on
-tx_lock while an intervening thc_ipts_thread() sees tx_in_flight false and
-leaves interrupts masked.  Setting tx_in_flight before checking
-recover_state with paired memory barriers (and checking recover_state
-before tx_in_flight in thc_ipts_thread()) avoids missing either flag.
-
-[ ... ]
-
-> +/**
-> + * thc_ipts_handle_frame - Dispatch one received frame
-> + * @idev: port the frame arrived on
-> + * @len: bytes the engine delivered, header included
-> + *
-> + * The header carries the code and the payload length; the payload is ha=
-nded
-> + * to the HID device or kept for a descriptor or feature handshake. A fr=
-ame
-> + * shorter than the header, or one whose length runs past the buffer, is
-> + * dropped.
-> + *
-> + * Context: Can sleep.
-> + */
-> +void thc_ipts_handle_frame(struct thc_ipts *idev, size_t len)
-> +{
-> +	const u8 *payload =3D idev->rx_frame + THC_IPTS_RX_HDR_SIZE;
-> +	size_t capacity =3D idev->max_rx - THC_IPTS_RX_HDR_SIZE;
-> +	u32 code, size;
-> +
-> +	if (len < THC_IPTS_RX_HDR_SIZE)
-> +		return;
-> +
-> +	code =3D get_unaligned_le32(idev->rx_frame);
-> +	/* The header may claim more than what actually arrived. */
-> +	size =3D min_t(u32, get_unaligned_le32(idev->rx_frame + 4), capacity);
-> +	size =3D min_t(u32, size, len - THC_IPTS_RX_HDR_SIZE);
-
-[Severity: Low]
-Should frames whose declared length exceeds the buffer or delivered byte
-count be dropped instead of clamped?
-
-The kernel-doc states that a frame whose length runs past the buffer is
-dropped, but clamping with min_t() still dispatches the truncated payload.
-For THC_IPTS_RX_DESC, thc_ipts_descriptor() then latches have_desc =3D true
-with an incomplete report descriptor, blocking subsequent retries.
-
-[ ... ]
-
-> @@ -200,6 +364,16 @@ int thc_ipts_start(struct thc_ipts *idev)
->  		return ret;
->  	WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
-> =20
-> +	/* Sets the type field to invalid; RXDMA2 start writes the real one. */
-> +	thc_interrupt_config(idev->thc);
-> +
-> +	ret =3D thc_ipts_dma_start(idev);
-> +	if (ret)
-> +		return ret;
-> +	WRITE_ONCE(idev->state, THC_IPTS_DMA);
-> +
-> +	thc_interrupt_enable(idev->thc, true);
-
-[Severity: Medium]
-Can publishing THC_IPTS_DMA before unmasking interrupts leave a failed
-recovery with an unhandled level-triggered interrupt storm?
-
-Because the shared INTx handler is already registered when thc_ipts_start()
-runs and RXDMA2 is armed inside thc_ipts_dma_start(), a shared interrupt
-can trigger recovery between setting state and unmasking:
-
-CPU0 (thc_ipts_start)             CPU1 (shared INTx -> recover)
-WRITE_ONCE(state, THC_IPTS_DMA)
-                                  thc_ipts_hardirq() -> IRQ_WAKE_THREAD
-                                  thc_ipts_thread()
-                                    transfer error -> request_recover()
-                                  thc_ipts_recover()
-                                    thc_rxdma_reset() fails
-                                    WRITE_ONCE(state, THC_IPTS_CONFIG)
-                                    /* intentionally leaves IRQ masked */
-thc_interrupt_enable(thc, true)   <-- unmasks while state =3D=3D CONFIG
-
-Once unmasked, an asserted level-triggered THC interrupt hits
-thc_ipts_hardirq(), which sees state < THC_IPTS_DMA and returns IRQ_NONE
-without masking, storming the shared INTx line until the spurious IRQ
-detector disables it.
-
-[Severity: Medium]
-Even when recovery does not fail, can thc_interrupt_enable(idev->thc, true)
-unmask the port underneath an already-running thc_ipts_thread() or
-thc_rxdma_reset()?
-
-If a shared INTx interrupt fires right after WRITE_ONCE(idev->state,
-THC_IPTS_DMA), thc_ipts_hardirq() masks the port and wakes
-thc_ipts_thread(), which expects the port to remain masked while draining
-status registers or while thc_ipts_recover() runs thc_rxdma_reset().
-CPU0 then executes thc_interrupt_enable(idev->thc, true) unconditionally,
-breaking that masking invariant.
-
-> @@ -215,11 +389,39 @@ int thc_ipts_start(struct thc_ipts *idev)
->   */
->  void thc_ipts_stop(struct thc_ipts *idev)
->  {
-
-[ ... ]
-
->  	if (READ_ONCE(idev->state) >=3D THC_IPTS_CONFIG)
->  		thc_ipts_touch_set(idev, false);
-> =20
-> -	/* Keep the touch IC in reset until the next start. */
-> -	thc_tic_reset(idev->thc, true);
-> -	thc_interrupt_quiesce(idev->thc, true);
-> +	if (READ_ONCE(idev->state) >=3D THC_IPTS_RESET)
-> +		thc_tic_reset(idev->thc, true);
-> +
-> +	/*
-> +	 * The tables are not devm-managed; release them even if the engine did
-> +	 * not stop.  A port that never reached CONFIG was never unquiesced.
-> +	 */
-> +	if (READ_ONCE(idev->state) >=3D THC_IPTS_CONFIG &&
-> +	    thc_interrupt_quiesce(idev->thc, true))
-> +		dev_warn(idev->dev, "engine did not stop, releasing anyway\n");
-> +	thc_ipts_dma_stop(idev);
-
-[Severity: Medium]
-Should thc_ipts_stop() quiesce external touch interrupts and stop DMA
-before disabling touch via PIO and asserting DEVRST?
-
-At this point only host CPU interrupt delivery is masked; the external
-interrupt sequencer is still unquiesced and RXDMA2 is still armed.
-Asserting thc_tic_reset(idev->thc, true) while RXDMA2 can autonomously
-issue SPI DMA transfers risks wedging the engine so
-thc_interrupt_quiesce(true) times out, after which thc_ipts_dma_stop()
-unmaps scatterlists and frees PRD tables while hardware failed to idle.
-
-[Severity: Medium]
-Does guarding thc_interrupt_quiesce(idev->thc, true) with state >=3D
-THC_IPTS_CONFIG skip re-quiescing the port when thc_ipts_touch_set() fails?
-
-In thc_ipts_start(), thc_interrupt_quiesce(idev->thc, false) runs while
-idev->state is still THC_IPTS_RESET, before thc_ipts_touch_set(idev, true)
-and before idev->state advances to THC_IPTS_CONFIG.  If
-thc_ipts_touch_set() fails, thc_ipts_stop() skips re-quiescing and leaves
-the port unquiesced in hardware.
-
-> diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hi=
-d/intel-thc-hid/intel-ipts/pci-ipts.c
-> index 481a6a082331c..0a776291f113e 100644
-> --- a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-> +++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
-
-[ ... ]
-
-> +static int thc_ipts_buf_alloc(struct thc_ipts *idev)
-> +{
-> +	size_t rx =3D round_up(idev->max_rx, SZ_4K);
-> +
-> +	if (idev->rx_frame) {
-> +		if (rx <=3D idev->buf_rx && idev->max_tx <=3D idev->buf_tx)
-> +			return 0;
-> +
-> +		/*
-> +		 * Not expected across a resume, but a larger frame must not be
-> +		 * dropped into a smaller buffer: the port is quiesced here, so
-> +		 * the buffers can be replaced.
-> +		 */
-> +		dev_warn(idev->dev,
-> +			 "controller reports larger buffers, reallocating\n");
-> +		thc_ipts_buf_free(idev);
-> +	}
-> +
-> +	idev->rx_frame =3D kmalloc(rx, GFP_KERNEL);
-> +	idev->tx_frame =3D kmalloc(idev->max_tx, GFP_KERNEL);
-> +	idev->desc =3D kmalloc(idev->max_rx, GFP_KERNEL);
-> +	idev->feature =3D kmalloc(idev->max_rx, GFP_KERNEL);
-> +	if (!idev->rx_frame || !idev->tx_frame || !idev->desc ||
-> +	    !idev->feature) {
-> +		thc_ipts_buf_free(idev);
-> +		return -ENOMEM;
-> +	}
-> +
-> +	idev->buf_rx =3D rx;
-> +	idev->buf_tx =3D idev->max_tx;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can idev->desc and idev->feature overflow if the controller reports a
-larger max_rx within the same 4 KiB page on a subsequent start?
-
-idev->desc and idev->feature are allocated with the unrounded idev->max_rx,
-while idev->buf_rx stores the 4 KiB-rounded rx.  If max_rx grows from, say,
-512 to 4096 bytes on a later start, rx <=3D idev->buf_rx skips reallocation,
-and thc_ipts_descriptor() and thc_ipts_feature() then clamp memcpy()
-against the new larger idev->max_rx, overflowing the smaller slab
-allocations.  Allocating desc and feature with size rx (or tracking their
-allocated size separately) avoids the mismatch.
-
-[Severity: Low]
-Could these four buffers use kvmalloc() / kvfree() instead of kmalloc()?
-
-THC_IPTS_RX_MAX and THC_IPTS_TX_BUF_SIZE() allow up to 64 KiB (order 4 on
-x86_64, above PAGE_ALLOC_COSTLY_ORDER), and all four buffers are accessed
-strictly from the CPU without DMA mapping.  Using kvmalloc() avoids
-unnecessary high-order contiguous allocation stalls or -ENOMEM failures
-under fragmented memory.
-
-[ ... ]
-
-> +int thc_ipts_dma_start(struct thc_ipts *idev)
-> +{
-
-[ ... ]
-
-> +	ret =3D thc_dma_set_max_packet_sizes(idev->thc, 0, idev->max_rx,
-> +					   idev->max_tx, 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D thc_dma_allocate(idev->thc);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Does a failure in thc_dma_allocate() cause a NULL pointer dereference in
-release_dma_buffers() during probe error unwind?
-
-thc_dma_set_max_packet_sizes() marks THC_RXDMA2 and THC_TXDMA as
-THC_DMA_ENABLED while their prd_tbls pointers are still NULL.  If
-thc_dma_allocate() fails on THC_RXDMA2, THC_TXDMA remains THC_DMA_ENABLED
-with prd_tbls =3D=3D NULL, and thc_ipts_probe() unwinds via thc_ipts_stop()=
- ->
-thc_ipts_dma_stop() -> thc_dma_release() -> release_dma_buffers():
-
-drivers/hid/intel-thc-hid/intel-thc/intel-thc-dma.c:release_dma_buffers() {
-    ...
-	memset(config->prd_tbls, 0, prd_tbls_size);
-
-	if (config->prd_tbls) {
-    ...
-}
-
-That dereferences NULL before the if (config->prd_tbls) check.
-
-[ ... ]
-
-> +static irqreturn_t thc_ipts_hardirq(int irq, void *data)
-> +{
-> +	struct thc_ipts *idev =3D data;
-> +
-> +	/* Nothing of ours is pending: the cause belongs to a sharer. */
-> +	if (READ_ONCE(idev->state) < THC_IPTS_DMA)
-> +		return IRQ_NONE;
-> +
-> +	/* Level triggered and shared: mask first, or it stays asserted. */
-> +	thc_interrupt_enable(idev->thc, false);
-> +
-> +	/*
-> +	 * A reset in flight owns the status registers and acknowledges nothing,
-> +	 * but the level it is about to clear is ours and stays asserted until
-> +	 * the reset has run: claim it here, masked, instead of feeding an
-> +	 * unhandled level to the spurious detector.
-> +	 */
-> +	if (test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state))
-> +		return IRQ_HANDLED;
-> +
-> +	/*
-> +	 * A teardown still needs this thread: it delivers the completion a
-> +	 * pending write holds the bus lock for.
-> +	 */
-> +	return IRQ_WAKE_THREAD;
-> +}
-
-[Severity: Medium]
-Can thc_ipts_hardirq() check whether THC actually has a pending interrupt
-before masking and waking thc_ipts_thread()?
-
-Once idev->state reaches THC_IPTS_DMA, every interrupt from any unrelated
-PCI device sharing the legacy INTx line executes an uncached MMIO RMW to
-mask THC and wakes thc_ipts_thread() for two more MMIO RMWs and eight
-status reads before returning IRQ_NONE.  When any sharer uses IRQF_ONESHOT,
-returning IRQ_WAKE_THREAD also keeps the entire shared INTx line masked
-until thc_ipts_thread() finishes.
-
-[Severity: Low]
-Does thc_ipts_hardirq() need an MMIO readback flush after masking, and
-should it avoid claiming unrelated shared interrupts during recovery?
-
-thc_interrupt_enable(idev->thc, false) ends in a posted iowrite32(), so on
-non-oneshot level-triggered INTx the asserted level can immediately
-re-enter thc_ipts_hardirq() after EOI until the write reaches the device.
-Also, returning IRQ_HANDLED unconditionally while THC_IPTS_RECOVER_RUNNING
-is set claims interrupts raised by peer devices sharing the INTx line while
-thc_rxdma_reset() sleeps.
-
-[ ... ]
-
-> +	if (thc_rxdma_reset(idev->thc)) {
-> +		dev_err(idev->dev, "cannot reset the receive engine\n");
-> +		WRITE_ONCE(idev->state, THC_IPTS_CONFIG);
-> +		WRITE_ONCE(idev->recover_seq, READ_ONCE(idev->recover_seq) + 1);
-> +		clear_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state);
-> +		clear_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state);
-> +		wake_up(&idev->wq);
-> +		return;
-> +	}
-> +
-> +	/* The reset is done; clear both flags before waking waiters. */
-> +	WRITE_ONCE(idev->recover_seq, READ_ONCE(idev->recover_seq) + 1);
-> +	clear_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state);
-> +	clear_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state);
-> +	wake_up(&idev->wq);
-> +
-> +	if (!test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))
-> +		thc_interrupt_enable(idev->thc, true);
-
-[Severity: Medium]
-Does thc_ipts_recover() unmask interrupts with stale W1C error status bits
-still latched?
-
-thc_ipts_thread() skips acknowledging status registers once
-THC_IPTS_RECOVER_RUNNING is set, assuming the reset clears them, but
-thc_rxdma_reset() and its callees never write-1-to-clear
-THC_M_PRT_ERR_CAUSE, THC_M_PRT_INT_STATUS, or THC_M_PRT_READ_DMA_INT_STS_2.
-Any error bit that latched before RXDMA2 paused immediately re-fires the
-IRQ on unmask and triggers a spurious second recovery reset.
-
-[Severity: Medium]
-Can clearing PENDING and RUNNING before calling
-thc_interrupt_enable(idev->thc, true) leave an admitted write stalled or
-unmask underneath a new IRQ handler run?
-
-After clearing PENDING/RUNNING and waking waiters while interrupts are
-still masked, a concurrent thc_ipts_send() can enter thc_dma_write() and
-then thc_ipts_stop() can set STOPPING before thc_ipts_recover() checks it:
-
-CPU0 (thc_ipts_recover)           CPU1 (send / stop)
-clear_bit(PENDING)
-clear_bit(RUNNING)
-wake_up(&idev->wq)
-                                  thc_ipts_send()
-                                    lock(&idev->tx_lock)
-                                    thc_dma_write()  /* waits 1s */
-                                  thc_ipts_stop()
-                                    set_bit(STOPPING)
-                                    lock(&idev->tx_lock)  /* blocks */
-if (!test_bit(STOPPING))          <-- false; skips unmask
-
-That leaves port interrupts masked until thc_dma_write() times out.
-Similarly, a shared INTx interrupt arriving between clearing RUNNING and
-calling thc_interrupt_enable(true) can wake thc_ipts_thread() or queue a
-new overrun recovery, and CPU0 then unmasks the port underneath it.
-
-> +static irqreturn_t thc_ipts_thread(int irq, void *data)
-> +{
-
-[ ... ]
-
-> +	/* The port stays masked while reading: causes only leave status bits. =
-*/
-> +	for (pass =3D 0; pass < THC_IPTS_IRQ_PASSES; pass++) {
-> +		int mask;
-> +
-> +		/* A reset owns the status registers: acknowledge nothing here. */
-> +		if (test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state))
-> +			break;
-> +
-> +		mask =3D thc_interrupt_handler(idev->thc);
-> +
-> +		if (mask =3D=3D BIT(THC_UNKNOWN_INT))
-> +			break;
-
-[Severity: Low]
-Does this loop always perform a redundant second pass of
-thc_interrupt_handler() on every normal DMA interrupt?
-
-thc_interrupt_handler() only returns early for THC_NONDMA_INT,
-THC_TXN_ERR_INT, and THC_FATAL_ERR_INT; for normal RXDMA2/TXDMA
-interrupts it scans all eight status registers and combines all active bits
-in a single pass.  Breaking after a non-early-returning mask would avoid
-doubling the uncached MMIO reads on every touch report and match the core
-behavior.
-
-[ ... ]
-
-> +	if (!test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) &&
-> +	    (READ_ONCE(idev->tx_in_flight) ||
-> +	     (!test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) &&
-> +	      !test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))))
-> +		thc_interrupt_enable(idev->thc, true);
-
-[Severity: Medium]
-Can unmasking here when tx_in_flight is true cause an IRQ and dmesg storm
-for the full 1-second TxDMA timeout?
-
-When a persistent level-asserted error (such as BUF_OVRRUN_ERR or
-STALL_STS) occurs while thc_ipts_send() holds tx_lock in thc_dma_write(),
-thc_ipts_recover() blocks on tx_lock before setting RUNNING.
-thc_ipts_thread() then sees tx_in_flight true and unmasks the
-level-triggered interrupt, which immediately re-triggers hardirq and
-thc_ipts_thread() in a tight loop.
-
-Because thc_interrupt_handler() prints un-ratelimited dev_err() messages
-and returns early on the error before checking THC_WRDMA_CMPL_STATUS,
-unmasking cannot deliver the TxDMA completion anyway and only floods the
-CPU and kernel log until thc_dma_write() times out.
-
-[ ... ]
-
-> +	/*
-> +	 * Remapping rejects MSI here, so take the legacy pin; MSI only if no
-> +	 * pin.
-> +	 */
-> +	flags =3D IRQF_SHARED | IRQF_COND_ONESHOT;
-> +	ret =3D pci_alloc_irq_vectors(pci, 1, 1, PCI_IRQ_INTX);
-
-[Severity: Medium]
-Does requesting IRQF_COND_ONESHOT trigger a lockdep invalid wait context
-splat in thc_ipts_hardirq() when sharing INTx with an IRQF_ONESHOT handler?
-
-When a sharer already uses IRQF_ONESHOT, __setup_irq() promotes this
-action to IRQF_ONESHOT, keeping the primary hardirq wait context at
-LD_WAIT_SPIN.  thc_ipts_hardirq() calls thc_interrupt_enable(idev->thc,
-false) -> regmap_write_bits(), which acquires a regular spinlock_t
-(LD_WAIT_CONFIG) because thc_regmap_cfg in intel-thc-dev.c sets .fast_io =3D
-true without .use_raw_spinlock =3D true.  Setting .use_raw_spinlock =3D true
-in thc_regmap_cfg resolves the violation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219112741.11-1=
--emfox@debian.org?part=3D3
+User-Agent: Mozilla Thunderbird
+Content-Language: en-MW, de-DE
+To: linux-input@vger.kernel.org
+Cc: dmitry.torokhov@gmail.com, regressions@lists.linux.dev,
+ stable@vger.kernel.org, yaoyuan@linux.alibaba.com, me@maltehorst.com
+Reply-To: me@maltehorst.com
+From: Malte Horst <maltehorst@gmail.com>
+Subject: [REGRESSION] 7.3.8: JYT_NDT TrackPoint fails after s2idle resume on
+ ThinkPad T14 Gen 5 AMD
+
+This is a multi-part message in MIME format.
+--------------cU42GeoFRysy013oKy3ywltK
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Hi,
+
+Since upgrading from Linux 7.3.7 to 7.3.8, the TrackPoint and its three 
+physical buttons intermittently stop working after resuming from suspend.
+
+System information:
+- Lenovo ThinkPad T14 Gen 5 AMD (BIOS R2LET43W (1.24 ))
+- openSUSE Tumbleweed
+- Last known good: 7.3.7-1-default
+- First known bad: 7.3.8-1-default
+- Suspend mode: s2idle
+- serio1 firmware_id: PNP: LEN0329 PNP0f13
+
+The TrackPoint identification changed between these kernel versions.
+
+On 7.3.7:
+
+     psmouse serio1: logips2pp: Detected unknown Logitech mouse model 4
+     input: PS/2 Logitech Mouse
+
+On 7.3.8:
+
+     psmouse serio1: trackpoint: JYT_NDT TrackPoint firmware: 0xa1, 
+buttons: 3/3
+     input: TPPS/2 JYT_NDT TrackPoint
+
+After an affected resume, the kernel repeatedly reports:
+
+     psmouse serio1: TrackPoint at isa0060/serio1/input0 lost 
+synchronization, throwing 2 bytes away.
+     psmouse serio1: resync failed, issuing reconnect request
+
+Unbinding and rebinding the device restores full functionality:
+
+     echo serio1 > /sys/bus/serio/drivers/psmouse/unbind
+     sleep 1
+     echo serio1 > /sys/bus/serio/drivers/psmouse/bind
+
+My journal contains 10+ suspend/resume cycles on 7.3.7 without 
+synchronization errors and multiple failures exclusively on 7.3.8.
+
+I suspect commit ce8010f11f3ea ("Input: trackpoint - add new TP JYT_NDT 
+device variant id 7"), as the regression coincides with the change in 
+device identification. However, I have not tested reverting this commit.
+
+I currently use a systemd service to rebind the device after resume as a 
+workaround.
+
+I'm happy to provide additional logs or perform targeted tests.
+
+#regzbot introduced: v7.3.7..v7.3.8
+
+Best regards,
+Malte
+--------------cU42GeoFRysy013oKy3ywltK
+Content-Type: text/plain; charset=UTF-8; name="trackpoint-boot-14.txt"
+Content-Disposition: attachment; filename="trackpoint-boot-14.txt"
+Content-Transfer-Encoding: base64
+
+RGV6IDEwIDE4OjIwOjUzIHBhcnRpY2xlLTg3MTMtYTNlMyBrZXJuZWw6IExpbnV4IHZlcnNp
+b24gNy4zLjctMS1kZWZhdWx0IChnZWVrb0BidWlsZGhvc3QpIChnY2MgKFNVU0UgTGludXgp
+IDE2LjIuMSAyMDI2MTEwNiwgR05VIGxkIChHTlUgQmludXRpbHM7IG9wZW5TVVNFIFR1bWJs
+ZXdlZWQpIDIuNDcuMC4yMDI2MDkyMS0zKSAjMSBTTVAgUFJFRU1QVF9EWU5BTUlDIE1vbiBO
+b3YgMzAgMjA6MDI6NTMgVVRDIDIwMjYgKDUwN2E0NWMpCkRleiAxMCAxODoyMDo1MyBwYXJ0
+aWNsZS04NzEzLWEzZTMga2VybmVsOiBwc21vdXNlIHNlcmlvMTogbG9naXBzMnBwOiBEZXRl
+Y3RlZCB1bmtub3duIExvZ2l0ZWNoIG1vdXNlIG1vZGVsIDQKRGV6IDEwIDE4OjIwOjU0IHBh
+cnRpY2xlLTg3MTMtYTNlMyBrZXJuZWw6IGlucHV0OiBQUy8yIExvZ2l0ZWNoIE1vdXNlIGFz
+IC9kZXZpY2VzL3BsYXRmb3JtL2k4MDQyL3NlcmlvMS9pbnB1dC9pbnB1dDIKRGV6IDEwIDE4
+OjM3OjI1IHRoaW5rcGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZW50cnkgKHMyaWRsZSkKRGV6
+IDEwIDE4OjU3OjIxIHRoaW5rcGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZXhpdApEZXogMTAg
+MTg6NTc6MjIgdGhpbmtwYWQga2VybmVsOiBwc21vdXNlIHNlcmlvMTogbG9naXBzMnBwOiBE
+ZXRlY3RlZCB1bmtub3duIExvZ2l0ZWNoIG1vdXNlIG1vZGVsIDQKRGV6IDEwIDE5OjE1OjU1
+IHRoaW5rcGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZW50cnkgKHMyaWRsZSkKRGV6IDEwIDE5
+OjQ0OjA5IHRoaW5rcGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZXhpdApEZXogMTAgMTk6NDQ6
+MTAgdGhpbmtwYWQga2VybmVsOiBwc21vdXNlIHNlcmlvMTogbG9naXBzMnBwOiBEZXRlY3Rl
+ZCB1bmtub3duIExvZ2l0ZWNoIG1vdXNlIG1vZGVsIDQKRGV6IDEwIDIwOjAzOjUyIHRoaW5r
+cGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZW50cnkgKHMyaWRsZSkKRGV6IDEwIDIwOjA1OjUw
+IHRoaW5rcGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZXhpdApEZXogMTAgMjA6MDU6NTEgdGhp
+bmtwYWQga2VybmVsOiBwc21vdXNlIHNlcmlvMTogbG9naXBzMnBwOiBEZXRlY3RlZCB1bmtu
+b3duIExvZ2l0ZWNoIG1vdXNlIG1vZGVsIDQKRGV6IDEwIDIwOjA5OjM2IHRoaW5rcGFkIGtl
+cm5lbDogUE06IHN1c3BlbmQgZW50cnkgKHMyaWRsZSkKRGV6IDExIDE5OjEzOjM3IHRoaW5r
+cGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZXhpdApEZXogMTEgMTk6MTM6MzcgdGhpbmtwYWQg
+a2VybmVsOiBwc21vdXNlIHNlcmlvMTogbG9naXBzMnBwOiBEZXRlY3RlZCB1bmtub3duIExv
+Z2l0ZWNoIG1vdXNlIG1vZGVsIDQKRGV6IDExIDE5OjEzOjM3IHRoaW5rcGFkIGtlcm5lbDog
+UE06IHN1c3BlbmQgZW50cnkgKHMyaWRsZSkKRGV6IDExIDE5OjEzOjQzIHRoaW5rcGFkIGtl
+cm5lbDogUE06IHN1c3BlbmQgZXhpdApEZXogMTEgMTk6MTM6NDMgdGhpbmtwYWQga2VybmVs
+OiBwc21vdXNlIHNlcmlvMTogbG9naXBzMnBwOiBEZXRlY3RlZCB1bmtub3duIExvZ2l0ZWNo
+IG1vdXNlIG1vZGVsIDQK
+--------------cU42GeoFRysy013oKy3ywltK
+Content-Type: text/plain; charset=UTF-8; name="trackpoint-boot-7.txt"
+Content-Disposition: attachment; filename="trackpoint-boot-7.txt"
+Content-Transfer-Encoding: base64
+
+RGV6IDE0IDE4OjE0OjMwIHBhcnRpY2xlLWI1ZGQtMWNkMCBrZXJuZWw6IExpbnV4IHZlcnNp
+b24gNy4zLjgtMS1kZWZhdWx0IChnZWVrb0BidWlsZGhvc3QpIChnY2MgKFNVU0UgTGludXgp
+IDE2LjIuMSAyMDI2MTEwNiwgR05VIGxkIChHTlUgQmludXRpbHM7IG9wZW5TVVNFIFR1bWJs
+ZXdlZWQpIDIuNDcuMC4yMDI2MDkyMS0zKSAjMSBTTVAgUFJFRU1QVF9EWU5BTUlDIE1vbiBE
+ZWMgIDcgMDc6NTA6NTUgVVRDIDIwMjYgKDg5NmNmNWYpCkRleiAxNCAxODoxNDozMCBwYXJ0
+aWNsZS1iNWRkLTFjZDAga2VybmVsOiBwc21vdXNlIHNlcmlvMTogbG9naXBzMnBwOiBEZXRl
+Y3RlZCB1bmtub3duIExvZ2l0ZWNoIG1vdXNlIG1vZGVsIDQKRGV6IDE0IDE4OjE0OjMxIHBh
+cnRpY2xlLWI1ZGQtMWNkMCBrZXJuZWw6IHBzbW91c2Ugc2VyaW8xOiB0cmFja3BvaW50OiBK
+WVRfTkRUIFRyYWNrUG9pbnQgZmlybXdhcmU6IDB4YTEsIGJ1dHRvbnM6IDMvMwpEZXogMTQg
+MTg6MTQ6MzEgcGFydGljbGUtYjVkZC0xY2QwIGtlcm5lbDogaW5wdXQ6IFRQUFMvMiBKWVRf
+TkRUIFRyYWNrUG9pbnQgYXMgL2RldmljZXMvcGxhdGZvcm0vaTgwNDIvc2VyaW8xL2lucHV0
+L2lucHV0MgpEZXogMTQgMjA6MTE6NDYgdGhpbmtwYWQga2VybmVsOiBQTTogc3VzcGVuZCBl
+bnRyeSAoczJpZGxlKQpEZXogMTQgMjA6Mjk6MzggdGhpbmtwYWQga2VybmVsOiBQTTogc3Vz
+cGVuZCBleGl0CkRleiAxNCAyMDoyOTozOSB0aGlua3BhZCBrZXJuZWw6IHBzbW91c2Ugc2Vy
+aW8xOiBGYWlsZWQgdG8gZW5hYmxlIG1vdXNlIG9uIGlzYTAwNjAvc2VyaW8xCkRleiAxNCAy
+MDo0NDo1NCB0aGlua3BhZCBrZXJuZWw6IFBNOiBzdXNwZW5kIGVudHJ5IChzMmlkbGUpCkRl
+eiAxNCAyMTowMTowNSB0aGlua3BhZCBrZXJuZWw6IFBNOiBzdXNwZW5kIGV4aXQKRGV6IDE0
+IDIxOjAxOjI1IHRoaW5rcGFkIGtlcm5lbDogcHNtb3VzZSBzZXJpbzE6IFRyYWNrUG9pbnQg
+YXQgaXNhMDA2MC9zZXJpbzEvaW5wdXQwIGxvc3Qgc3luY2hyb25pemF0aW9uLCB0aHJvd2lu
+ZyAyIGJ5dGVzIGF3YXkuCkRleiAxNCAyMTowMToyNyB0aGlua3BhZCBrZXJuZWw6IHBzbW91
+c2Ugc2VyaW8xOiBUcmFja1BvaW50IGF0IGlzYTAwNjAvc2VyaW8xL2lucHV0MCBsb3N0IHN5
+bmNocm9uaXphdGlvbiwgdGhyb3dpbmcgMiBieXRlcyBhd2F5LgpEZXogMTQgMjE6MDE6MzEg
+dGhpbmtwYWQga2VybmVsOiBwc21vdXNlIHNlcmlvMTogVHJhY2tQb2ludCBhdCBpc2EwMDYw
+L3NlcmlvMS9pbnB1dDAgbG9zdCBzeW5jaHJvbml6YXRpb24sIHRocm93aW5nIDIgYnl0ZXMg
+YXdheS4KRGV6IDE0IDIxOjAxOjMzIHRoaW5rcGFkIGtlcm5lbDogcHNtb3VzZSBzZXJpbzE6
+IFRyYWNrUG9pbnQgYXQgaXNhMDA2MC9zZXJpbzEvaW5wdXQwIGxvc3Qgc3luY2hyb25pemF0
+aW9uLCB0aHJvd2luZyAyIGJ5dGVzIGF3YXkuCkRleiAxNCAyMTowMTozNCB0aGlua3BhZCBr
+ZXJuZWw6IHBzbW91c2Ugc2VyaW8xOiBUcmFja1BvaW50IGF0IGlzYTAwNjAvc2VyaW8xL2lu
+cHV0MCBsb3N0IHN5bmNocm9uaXphdGlvbiwgdGhyb3dpbmcgMiBieXRlcyBhd2F5LgpEZXog
+MTQgMjE6MDE6MzQgdGhpbmtwYWQga2VybmVsOiBwc21vdXNlIHNlcmlvMTogcmVzeW5jIGZh
+aWxlZCwgaXNzdWluZyByZWNvbm5lY3QgcmVxdWVzdApEZXogMTQgMjE6MDE6MzYgdGhpbmtw
+YWQga2VybmVsOiBwc21vdXNlIHNlcmlvMTogVHJhY2tQb2ludCBhdCBpc2EwMDYwL3Nlcmlv
+MS9pbnB1dDAgbG9zdCBzeW5jaHJvbml6YXRpb24sIHRocm93aW5nIDIgYnl0ZXMgYXdheS4K
+RGV6IDE0IDIxOjAxOjM5IHRoaW5rcGFkIGtlcm5lbDogcHNtb3VzZSBzZXJpbzE6IFRyYWNr
+UG9pbnQgYXQgaXNhMDA2MC9zZXJpbzEvaW5wdXQwIGxvc3Qgc3luY2hyb25pemF0aW9uLCB0
+aHJvd2luZyAyIGJ5dGVzIGF3YXkuCkRleiAxNCAyMTowMTo0MyB0aGlua3BhZCBrZXJuZWw6
+IHBzbW91c2Ugc2VyaW8xOiBUcmFja1BvaW50IGF0IGlzYTAwNjAvc2VyaW8xL2lucHV0MCBs
+b3N0IHN5bmNocm9uaXphdGlvbiwgdGhyb3dpbmcgMiBieXRlcyBhd2F5LgpEZXogMTQgMjE6
+MDE6NDMgdGhpbmtwYWQga2VybmVsOiBwc21vdXNlIHNlcmlvMTogcmVzeW5jIGZhaWxlZCwg
+aXNzdWluZyByZWNvbm5lY3QgcmVxdWVzdApEZXogMTQgMjE6MDI6MjIgdGhpbmtwYWQga2Vy
+bmVsOiBwc21vdXNlIHNlcmlvMTogVHJhY2tQb2ludCBhdCBpc2EwMDYwL3NlcmlvMS9pbnB1
+dDAgbG9zdCBzeW5jaHJvbml6YXRpb24sIHRocm93aW5nIDIgYnl0ZXMgYXdheS4KRGV6IDE0
+IDIxOjAyOjIyIHRoaW5rcGFkIGtlcm5lbDogcHNtb3VzZSBzZXJpbzE6IHJlc3luYyBmYWls
+ZWQsIGlzc3VpbmcgcmVjb25uZWN0IHJlcXVlc3QKRGV6IDE0IDIxOjAyOjI1IHRoaW5rcGFk
+IGtlcm5lbDogcHNtb3VzZSBzZXJpbzE6IFRyYWNrUG9pbnQgYXQgaXNhMDA2MC9zZXJpbzEv
+aW5wdXQwIGxvc3Qgc3luY2hyb25pemF0aW9uLCB0aHJvd2luZyAyIGJ5dGVzIGF3YXkuCkRl
+eiAxNCAyMTowMjoyNiB0aGlua3BhZCBrZXJuZWw6IHBzbW91c2Ugc2VyaW8xOiBUcmFja1Bv
+aW50IGF0IGlzYTAwNjAvc2VyaW8xL2lucHV0MCBsb3N0IHN5bmNocm9uaXphdGlvbiwgdGhy
+b3dpbmcgMiBieXRlcyBhd2F5LgpEZXogMTQgMjE6MDI6MjYgdGhpbmtwYWQga2VybmVsOiBw
+c21vdXNlIHNlcmlvMTogcmVzeW5jIGZhaWxlZCwgaXNzdWluZyByZWNvbm5lY3QgcmVxdWVz
+dApEZXogMTQgMjE6MDI6MzYgdGhpbmtwYWQga2VybmVsOiBwc21vdXNlIHNlcmlvMTogVHJh
+Y2tQb2ludCBhdCBpc2EwMDYwL3NlcmlvMS9pbnB1dDAgbG9zdCBzeW5jaHJvbml6YXRpb24s
+IHRocm93aW5nIDIgYnl0ZXMgYXdheS4KRGV6IDE0IDIxOjAyOjM4IHRoaW5rcGFkIGtlcm5l
+bDogcHNtb3VzZSBzZXJpbzE6IFRyYWNrUG9pbnQgYXQgaXNhMDA2MC9zZXJpbzEvaW5wdXQw
+IGxvc3Qgc3luY2hyb25pemF0aW9uLCB0aHJvd2luZyAyIGJ5dGVzIGF3YXkuCkRleiAxNCAy
+MTowMjo0MCB0aGlua3BhZCBrZXJuZWw6IFBNOiBzdXNwZW5kIGVudHJ5IChzMmlkbGUpCkRl
+eiAxNCAyMTowMjo0NiB0aGlua3BhZCBrZXJuZWw6IFBNOiBzdXNwZW5kIGV4aXQKRGV6IDE0
+IDIxOjQxOjE1IHRoaW5rcGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZW50cnkgKHMyaWRsZSkK
+RGV6IDE0IDIyOjI1OjA4IHRoaW5rcGFkIGtlcm5lbDogUE06IHN1c3BlbmQgZXhpdApEZXog
+MTQgMjI6MzM6MDIgdGhpbmtwYWQga2VybmVsOiBQTTogc3VzcGVuZCBlbnRyeSAoczJpZGxl
+KQpEZXogMTQgMjI6NDg6MzYgdGhpbmtwYWQga2VybmVsOiBQTTogc3VzcGVuZCBleGl0Cg==
+
+
+--------------cU42GeoFRysy013oKy3ywltK--

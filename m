@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797693350;
-	b=1YRHxa1KPf69j12RqvdE4xr9BSo5OrShU4KXroEjaEL7VF+bOYizCbtCHkj3DFhzOpx4
-	 gqq7VSaOqjQIabjnr6CdU4j44RnJh28UI8qYLtlFPY4qVZpPGNdrOs1aieIjpi29Hi6gI
-	 0pON4TT+COQ7AcDcf+tUrQwOujzC32Axd647j68oV5Jm3XfCcOXu9lIh+3rRL/M8vHSbq
-	 xxCTFwXzc2dM1vdYdf7YId0ujZkUqFLLfcLPI+xxmQZzc5SSwtWbl6qnWMzqtxVH835yN
-	 BsDtqEZ5DVcd7YvJCYhT2ZthTwS/BpFnjGHcas6eQym3V1/nlVTtLPqeI90S1Fbpg+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693350;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bYFXjtxY/dP7lcrht6ntxScUGEgAiWHAlOExsNHCdGA=;
-	b=Kq4M6mEsWVc7oREvvBYiQ88g/APOjjHUMwU8DJ7JGcwT90GpcGyzDVYwaBGgku4Zp7uY
-	 e0etnTTcjmmwrE54gAMf6iMUrpKubPuKYyrRtFviMf3mJluTqiVfRWCWkuQWMtBUd6c2M
-	 Gh6N7e1uPyiEd8lJcFd7cHcFvOa98c3I/SrOoacIya2i3jMTkxYeqIgLnBZIWSOueI/2F
-	 mEDC4u+y7sPtlyoVKs79aLbLXPMbusIkXnHJGY2rihpg1juwGMhWFPt0IR22egsCEwFFt
-	 T4cMPfhAnK9OBLx/Lc6Ey15mBsJnMCJfcfVrjPvYFRSGEa+/DIlQRQqOOJVdPHRfzBQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZGTBu43;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388FD606A32F
-	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 15:15:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZGTBu43
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797693350;
-	b=fmqug59T9y3J0A/wpEY1sy7lxxo5ogt4RFIoRZpizLQ+GK6wiNJdgB+PYWf42xNLmT3c
-	 bu4v4V2+EoIubiiIDDWYrqc9w3ZffkndPbzc5TSZpePx01zsCOWekuLvZuDY5XuSlh1xC
-	 dlnBym8PQmsrljU+qR4XdXz3BY5dhOl1S9TzLNRD1T0cH+Zz2m/em2c7lLujyMjrVbAxD
-	 7oM3U8iWDwrEyx3we4hMh1C9kd4WGC/8HioOhapQ63RFA1Rd51sij4IZEuNr/PsCu78X5
-	 vo61mTmqBofEqWcdJ3Fq6kCVGTUsb4NIMZEF2IQWsp7MyJmfqVDCCpE2/C+cZjTytiA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797693350;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bYFXjtxY/dP7lcrht6ntxScUGEgAiWHAlOExsNHCdGA=;
-	b=Gs6sZCN7Wbf+QP8AknPM8oJ37Xjcf816zU75kmJW9+79H41YLnWFrCSE/EvurWzX7xDj
-	 DHadVZ99XBhH8IG1XdChNC4NIIt9mpbLesbmI1uzZN4NRxZ8if9/b6aTIDnE/ljVB6RSV
-	 ixyOF03K/RbbFd06TQwndPkaj0QgIR4oTfoh3ajXdtqXzL3qzQerL1jlB72uV9jRTWxfD
-	 cxV/CBTIo5tDMPpTiKgBS70bES5U0zb7n5rEn0UC+oCmKBqoqkQz+9HNIR72V1W3Dc6yO
-	 7fW2TzPonjU/s3as+6uCroX3DudQCZBBGntU28lHNETM1sQuxKlQYs6aZAjl3v6B01Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797695980;
+	b=qtti8lUqR+gVXk4Q8JrXfwmNctKS4eo3s9wGFEoOLgYC+vKrJIMWrrgHH9gwkRIXE9jT
+	 mx5UPjxumPNqW+TtgzyYJyjeb40+ptcfllnH2jF8X+WwKYHuYniiVh4ZpVy8eBFoF1Ixs
+	 f+WkgW/TtdazpaIKjHro7OjdWVDVEoRlxW6mbiUOvRFLokvNTBoBhbwU63AlyvpQWg/lf
+	 Dj2bvwjnUUTHe7mTyMHTjkHjuZTVyXRJ2MhE0lBxbqtv/5AarZqdo8TGX+xFfJzGDJ6En
+	 PkMPnlZc4w/eIyjNL3JRz8q4cArrc3hKSdmY1MJobsLvbpFDZ/E0F5sWxqWAK2ZahAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695980;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Pn/9RU7SG1l+jVbue43hrDGGsfUZd25NVtyvVdesuRo=;
+	b=XYUcWH9uwvKAOnTmIEkoSDcGSTLKb/lLWJl+ZyYNtAG1jtA+MqvE7dZpUKFVcAqwDxK5
+	 Z0rrRyE2WSq9qmSDHv4in6TJ1+9YMthplMgAu0dTHDBrt2IPnBTJMRaOe8M+OsfbkY+w0
+	 zyeXa36e9BWYKn9WuUcSCtffkYcaOPWWrxAwcSMFaU61NoBWCLVcGtP+no3f4LfwnP2pv
+	 GodqnoXt9UfbqRw1D5ojECXIBMnYtbyrf3OPT3LK8PcBShuptEuwi945253MEUnZrnITQ
+	 dyysLC+krWnN3nfy/uCRU3HzXaM4Us9VG5larPim/FGiywQ83c8nAwfzufscG4a03bg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kenhou.net;
+	spf=none smtp.mailfrom=kenhou.net;
+	dkim=pass header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MXVgVtQ3;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 650421F000D9;
-	Sat, 19 Dec 2026 15:15:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797693350;
-	bh=bYFXjtxY/dP7lcrht6ntxScUGEgAiWHAlOExsNHCdGA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kZGTBu43vPS7YdJYKc/g3R6GZa7MdXCsfvXcYI8BeY2HZuFxr0Kei7rnOlYQyTEWe
-	 /dK+LEiESrXoq24OPrGLXvh6sbrNhMY8J1EQIJ0PHLyofmaBLj/L1uEtrPvtxVZNS8
-	 l2rSfXwYA/lFHedZg0/FdN+w865qGFCWhyDhZm6ZCIe+smYlJhTGReiqWx/2CW1tEJ
-	 KLJy+HGfaIG+I8gpgEeZKA3gUvMGiS1bQrG2pmdSNvZBVGdUXtIoMqBdnOnt6b1bL+
-	 5Bptzg44Wp9NxCdWABZRaEVLmEPO3d8zq8EFE+54slOYcNk9CwNlpGfoi6+x2gIxsj
-	 czPgD7RHFsP+g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E4BED55916;
-	Sat, 19 Dec 2026 15:15:47 +0000 (UTC)
-From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
-Date: Sat, 19 Dec 2026 23:15:48 +0800
-Subject: [PATCH v5 3/3] HID: hyperx: add battery reporting for Cloud
- Stinger Core Wireless + 7.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE887606A334
+	for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 15:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE887606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kenhou.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kenhou.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MXVgVtQ3
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386d822a548so130529eec.0
+        for <linux-input@vger.kernel.org>; Sat, 19 Dec 2026 07:59:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kenhou-net.20260707.gappssmtp.com; s=20260707; t=1797695978; x=1798300778; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Pn/9RU7SG1l+jVbue43hrDGGsfUZd25NVtyvVdesuRo=;
+        b=MXVgVtQ3L96oAdLll4XCYqYbNipDTvVTZQUDBUEX3OPd7TkCp0ZNapZEgtOpjGLofz
+         UwOsMgKtZhWgIJuAl3Q/5+8Vm9PFjDFgkqRJMi7ZbRrNq2TNmGNsbx5zaqhcd3WqUMOe
+         sebhn8/2gUQ2jncEuiROxC1hXpkBVLpqusS3+MAtJEV0HXArlJMJSWA+9ATnThXnS9PB
+         LzLyNREbwRf9s3zR5sy7AuCAgbjJCVQA6NgVx22bnAK71IfXMrwgt99VMTdNgZJvX0Ts
+         PspMfAC/fHvhNwngc3ocY+UgweEK1fChO2XpMW3vtXgMa635vJdmfXDSNjQF3ZJ5P57c
+         zJsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797695978; x=1798300778;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pn/9RU7SG1l+jVbue43hrDGGsfUZd25NVtyvVdesuRo=;
+        b=R8v/dA5CZbpiegHkVprpfWqhbxOFWzUGS9mSfJNwcjUoSEYgVi6fXyipf+zzbPA4Fb
+         SzhfARHxTCA5bp7aWZtb2tO3h7Mg7Me6yc7HI9NtxCctuBIqxwfhM1Q2xmiVm/T5NkgA
+         5BCGt4r7DZsdNlsPKzORJt4cp6HBMb92hfg52aE9TEPW6ixobMTQj2Ys35uto94/INTO
+         OWgf+XqeB1HGqYbOHUhYt5lSMQPppe+hYr9DJN4dAI3gSLl2INwDm/dEgJ3drQDml5B4
+         SRVWbOBIH/X5Jt62GeSS/FLnP9uuJ5rxKFlvKdfOTjhfAOUwc1JjDU7p7hrj7GNl2GDv
+         YO5w==
+X-Forwarded-Encrypted: i=1; AL+hErGksItKJuvzT32qNsvcRfEXCYcM7OU0YYRQBV/thk+JstBu90oNSime6lJ59FvZW+VE33HacAS28WPLAA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8Ofd7FIfvDLyA4HB6k1ctt69gU+rxOArrhHlsRwWdhXSNVToS
+	ki+hKujhtZmhN8CgqjNa3kjhaQ+Opupr74/3GUMQQ1ryke7iM/cYmmncSsmGwSsjxVI=
+X-Gm-Gg: AZFdTZfp3LznUKsR9Ba/2TtojGEAlvmHRjUo693fh2K5JeT7+RRtRTWMY4jfcqhrB6r
+	jHI/sDOFIsKkQhqioMplgBZQCSk8OXLZIDV27j3eJiuATmqWASCSAkztEUgaJI80fyKypMHh6+C
+	2grWTbrh9iZ1eaLER2R+deLAm88CAlYL+2Jr0k8A2NqF78i2tuaXDNb00WA/6n3XAA/o59ilkF3
+	xIbN/UAyjCIz2eFqNau0dpcEQ61cDjYNKQKIz0HZKQDwKxBaTU3vrXCpfEWBf5hKtaLIW5yGZOU
+	Exd4iMxoU8iFG2xACgxYI4S5p+qhpaU6Af1iNRHCpLwE0z7hzmKn0DouuJSUGPw5b+q+g/CZdSB
+	FAetd6yJv4PerQ41SZTtyNlGryEcvQYb87+r7CuNx1EppvtN5Po29DW77nlM70HmwB0btiou8CL
+	3PmVTew0de3wlngDABaMckIYwN6d1VDUgduyYJil5clpuLkLXV7VTYSTEnENWx6yW8G4yWGemBD
+	+Fnfld1zr0VCdq/hBB4ACBQ6HSr9dMgmQ1HTTqZa1gXK+NbYYwlJmd3wsoXwZ0GcZhjN12zLWL+
+	jCNFCkgkGN49ER+vpDqSVblMenfm5YAhg2wISKqFWSerCX6vreXTs+IY4bhUaxKBbwzd3phDyrH
+	Vy/X3dJXh23AidTeg2Ychntkxo5uQujxQxh17gPgCxzdMGAtO91O3B2lrgGMT2jGkgYb8foQaPs
+	E39QU=
+X-Received: by 2002:a05:7301:619a:10b0:386:a8e0:ac22 with SMTP id 5a478bee46e88-38a999ca2f5mr2818302eec.0.1797695977277;
+        Sat, 19 Dec 2026 07:59:37 -0800 (PST)
+Received: from kenhou-claw.tailf09bb7.ts.net ([2400:4051:e0c3:e700:a4fe:2e2d:5a6d:e83a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm7297816eec.19.2026.12.19.07.59.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 07:59:36 -0800 (PST)
+From: Kenhou Iijima <kenhou@kenhou.net>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: Denis Benato <denis.benato@linux.dev>,
+	Zhouwang Huang <honjow311@gmail.com>,
+	Ana Veto <green.koala2979@fastmail.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Kenhou Iijima <kenhou@kenhou.net>
+Subject: [PATCH v7] HID: hid-msi: Guard against delayed 0x06 MCU ACKs
+Date: Sun, 20 Dec 2026 00:59:33 +0900
+Message-ID: <20261219155933.21417-1-kenhou@kenhou.net>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,866 +102,709 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-hid-hyperx-stinger-v5-3-efea142cfcd5@proton.me>
-References: <20261219-hid-hyperx-stinger-v5-0-efea142cfcd5@proton.me>
-In-Reply-To: <20261219-hid-hyperx-stinger-v5-0-efea142cfcd5@proton.me>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Benjamin Blume <benjaminblume@posteo.de>
-Cc: linux-input@vger.kernel.org, Veltos-Core <veltoscore@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797693346; l=27612;
- i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
- bh=9zWjSmSGQxRin0hd80I5M3JfC+Yurvs5Zd5IZJSYF5Y=;
- b=9GVg4I3tzuM372oRHPWT+YN0sQ+tt+5r1J+j/e+0Jx1LxSnK8zkAIWl/51jw+x1eFj4m11veV
- FFUjGM8ssMPALK7jeLRNM7psTAtDugmDrPPDD2r84JxnOpj5r5XvKpQ
-X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
- pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
-X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
- auth_id=1796
-X-Original-From: Veltos-Core <veltoscore@proton.me>
-Reply-To: veltoscore@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Veltos-Core <veltoscore@proton.me>
+On the MSI Claw handhelds (e.g. 0db0:1901, Claw 8 AI+ fw 2.30 and Claw
+A8 fw 3.13), some timeout-0 commands answer with generic 0x06 ACKs whose
+count and timing vary across commands and firmware versions:
+- SYNC_TO_ROM (0x22) emits an immediate ACK (~4 ms) plus a flash
+  commit ACK ~556-566 ms later on firmware 2.30, or only a single
+  commit ACK at the same offset (observed intermittently on 2.30 and
+  consistently on 3.13); back-to-back SYNC_TO_ROMs within a single
+  commit window can also coalesce into one reply.
+- SWITCH_MODE (0x24) can answer with a second ACK up to ~21.5 ms after
+  the command (~15-21 ms on firmware 2.30; 13.5 ms and 21.5 ms for the
+  two ACKs on 3.13), though a follow-up command such as
+  READ_GAMEPAD_MODE or another SWITCH_MODE immediately afterwards
+  suppresses that second ACK.
+- If a timeout-0 command such as SWITCH_MODE is issued while
+  SYNC_TO_ROM is committing to flash, the MCU queues its 0x06 ACKs
+  behind the flash commit and emits them in a ~16 ms burst right after
+  the commit ACK.
 
-Register a POWER_SUPPLY_TYPE_BATTERY device for the Kingston HyperX
-Cloud Stinger Core Wireless + 7.1 headset (0951:170b) exposing capacity,
-voltage_now, charging status, capacity_level, and online state:
+Two bugs occur in CLAW_COMMAND_TYPE_ACK when these delayed 0x06 packets
+arrive after timeout-0 returns:
+1. waiting_cmd only ignores 0x06 when it equals CLAW_COMMAND_TYPE_NONE.
+   If a delayed 0x06 arrives during a read command (e.g.
+   READ_GAMEPAD_MODE shortly after a commit or a mode switch), it
+   completes send_cmd_complete early without parsing the read reply,
+   returning stale cached data. Expected delayed ACKs also emit "Got
+   unexpected ACK from MCU" at dev_warn level.
+2. If a subsequent WRITE_PROFILE_DATA (0x21) executes inside the delayed
+   ACK window of an earlier SYNC_TO_ROM, SWITCH_MODE, or post-commit
+   queued ACK burst, the leftover 0x06 matches waiting_cmd ==
+   WRITE_PROFILE_DATA and completes the new write prematurely.
 
-- Poll the dongle via SET_FEATURE/GET_FEATURE on Report ID 0xff every
-  60s only while the headset is connected, waking immediately on
-  asynchronous Report ID 0x64 connect events and using a 2-miss retry
-  hysteresis to avoid flapping on transient 2.4 GHz glitches.
-- Synchronize battery_work() against concurrent power events and PM/remove
-  transitions using a power_gen counter, cancelling battery_work on
-  power-off, and rechecking removed/suspended before GET_REPORT and before
-  updating wireless/power_supply state.
-- Keep drvdata->connected synchronized with battery_valid on 0x64 events
-  while suspended, track bounded discovery and retry state (resetting on
-  exhaustion or -ENODEV and clearing stale miss_count on retry errors),
-  and request runtime resume when 0x64/0x65 reports arrive during
-  runtime autosuspend.
-- Clear and cancel pending mute work on poll-detected disconnect.
-- Track battery_valid so capacity, capacity_level, status, and
-  voltage_now report UNKNOWN/-ENODATA between POWER_ON and the first
-  valid non-zero (or CHG_FULL) 0xff reading instead of exposing a
-  spurious 0% / CRITICAL state.
-- Share teardown cleanup between hyperx_probe() hid_hw_open() failure
-  and hyperx_remove() so pending work is cancelled before drvdata is
-  released.
-- Add CONFIG_PM suspend/resume/reset_resume callbacks to stop polling
-  during suspend, recheck pending mute/power transitions after
-  cancel_delayed_work_sync(), reset retry/discovery state across PM
-  transitions, return -EBUSY on runtime autosuspend during active
-  debounce/discovery/retry, and expire pre-sleep mute reports via
-  boottime timestamps while preserving mute reports across resume.
-- Select POWER_SUPPLY in Kconfig for HID_HYPERX.
+Counting ACKs cannot fix this, since the firmware does not send a fixed
+number of them. Track time windows instead:
+- Complete send_cmd_complete on a generic 0x06 only while waiting_cmd
+  is WRITE_PROFILE_DATA, and log any other 0x06 at dev_dbg level.
+- Once a timeout-0 command is out, open an ACK window for it: a quiet
+  window for SWITCH_MODE and RESET_DEVICE, or a 700 ms commit window
+  for SYNC_TO_ROM. The quiet window closes once no 0x06 has arrived for
+  35 ms, so it covers a burst of any length. The first 0x06 that lands
+  in the commit window from about 100 ms after the command on, outside
+  a quiet window, is taken as the commit ACK. It closes the commit
+  window and opens a quiet window for the ACKs queued behind the
+  commit. If no commit ACK arrives, the commit window expires.
+- Before sending WRITE_PROFILE_DATA, wait for both windows to close.
+  Before sending SYNC_TO_ROM, wait for the previous commit window, so
+  that an earlier commit's ACK cannot close the window of a later one.
+  Only these two commands wait, and both hold rom_mutex, so the commit
+  window cannot be re-armed during the wait. The waits run before
+  cfg_mutex is taken, with one exception: a profile write follows a
+  quiet window that a burst keeps open for up to 700 ms, then checks
+  it once more under cfg_mutex, since a mode switch can re-arm it
+  until then; there it allows up to one extra 35 ms quiet window so a
+  racing mode switch's own delayed 0x06 ACK can settle instead of
+  causing a spurious -EBUSY. A wait whose bound runs out with its
+  window still open fails with -EBUSY instead of sending into the
+  window.
+- Keep the deadlines in 64-bit jiffies. Windows are closed lazily, so a
+  32-bit deadline left pending for 2^31 jiffies would wrap and make an
+  old window look open again.
+- Make a command that is waiting on a window give up with -EBUSY from
+  the start of suspend until resume, and with -ENODEV once unbind has
+  started. Do not send a timeout-0 command at all once either has
+  started, so no window is armed for a command issued after that
+  point. Waking a waiter to send would put it inside the window it was
+  waiting out. Letting it sleep would stall suspend, which takes
+  rom_mutex, or unbind, which waits for sysfs stores to drain, for as
+  long as the window stays open. A command already past that check
+  when suspend starts still arms its window. Suspend and resume leave
+  an open window alone, so it simply runs out; if jiffies stop during
+  the sleep, what is left of it runs out after resume. The window
+  waits are interruptible: a signal ends one with -ERESTARTSYS, and a
+  profile write that finds a signal pending fails before it is sent,
+  rather than going out and then failing its reply wait. That includes
+  the freezer's signal at system suspend.
 
-Signed-off-by: Veltos-Core <veltoscore@proton.me>
+Every 0x06 packet is identical on the wire, so a stray reply that lands
+after the 100 ms mark cannot be told apart from the commit ACK. If one
+arrives well before the real commit ACK, the commit window closes early,
+and the real ACK or the burst behind it can later complete a profile
+write. The same applies across two commits: a stray that closes the
+first commit's window early lets the second commit go out at once, and
+the first commit's real ACK can then land in the second window and
+close it. No such stray reply showed up in the firmware measurements
+this is based on (the hardware investigations for v5 of this
+patch), but this remains a heuristic without firmware support.
+
+Profile writes and commits now wait instead of risking an early
+completion, and a store whose write does not go through returns an
+error; the ABI file now lists the -EBUSY that an M-button or rumble
+write gets when its wait runs out. A profile write right after a
+commit waits for the commit ACK, typically ~560 ms, and then until the
+ACKs queued behind the commit have stopped for 35 ms; without a
+recognised commit ACK it waits out the full 700 ms window instead. A
+second commit waits for the first one's window, and a write queued
+behind the second commit then waits for that one too. Since
+commit_store() flushes the RGB work item and then takes rom_mutex, a
+commit can also wait behind a profile write that is itself waiting.
+Sysfs reads and mode switches wait only when a mode switch or reset
+races with a profile write, and then for at most two quiet windows.
+Windows count from when the command has gone out. All of these are
+nominal lengths: jiffies rounding and timer granularity can stretch a
+wait that runs out by a few ticks, and the 700 ms commit window by up
+to about an eighth.
+
+Fixes: a9517958e828 ("HID: hid-msi: Add MSI Claw configuration driver")
+Suggested-by: Derek J. Clark <derekjohn.clark@gmail.com>
+Reported-by: Derek J. Clark <derekjohn.clark@gmail.com>
+Link: https://lore.kernel.org/r/20261201012506.2313913-1-derekjohn.clark@gmail.com
+Signed-off-by: Kenhou Iijima <kenhou@kenhou.net>
 ---
- drivers/hid/Kconfig      |   5 +-
- drivers/hid/hid-hyperx.c | 633 ++++++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 627 insertions(+), 11 deletions(-)
+Changes in v7 (since v6):
+- Rebased onto Derek J. Clark's hid-msi v5 series
+  (https://lore.kernel.org/linux-input/cover.1797555152.git.derekjohn.clark@gmail.com/).
+- claw_rgb_queue_fn(): that series now re-arms the worker on -EBUSY and
+  retries other errors from a bounded budget. The -ENODEV check for an
+  unbind in progress now runs right after claw_apply_rgb_state(), ahead
+  of both, so the worker stops without re-arming, logging an error or
+  spending a retry. No other change to the guard code.
+- With that series, an RGB write whose window wait runs out with -EBUSY
+  takes the worker's -EBUSY path: it is retried every 500 ms without
+  spending the retry budget, until the window closes, rather than giving
+  up and leaving the MCU state behind sysfs during a sustained 0x06
+  stream.
+- Document in that series' ABI file the -EBUSY that button_m1/m2 and
+  rumble_intensity_* writes get when the wait runs out.
+- Commit message: a timeout-0 command already past the abort check when
+  suspend starts still arms its window, which suspend and resume leave
+  to run out; say so instead of claiming it cannot happen. Name v5 of
+  this patch, not the v5 series, as the source of the stray-reply
+  observation.
+- Tested on MSI Claw 8 AI+ A2VM (0db0:1901, fw 2.30) on top of Derek's
+  v5 series: verified commit-ACK latency (559.6-563.4 ms) and profile
+  write hold-off, concurrent reads and post-commit SWITCH_MODE bursts
+  (~16.0 ms), immediate -ENODEV abort on unbind, s2idle suspend/resume
+  with deferred RGB replay, and -EBUSY deferral/recovery under a
+  sustained SWITCH_MODE stream.
+- Link to v6: https://lore.kernel.org/r/20261211082859.97967-1-kenhou@kenhou.net
 
-diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index 8f449f4d4..c793ad0c0 100644
---- a/drivers/hid/Kconfig
-+++ b/drivers/hid/Kconfig
-@@ -436,12 +436,13 @@ config HOLTEK_FF
- config HID_HYPERX
- 	tristate "HyperX audio devices"
- 	depends on USB_HID
-+	select POWER_SUPPLY
- 	help
- 	  Support for HyperX USB microphones and wireless headsets.
+Changes in v6 (since v5):
+- Rebased on top of Derek J. Clark's hid-msi v2 series
+  (https://lore.kernel.org/linux-input/cover.1796595081.git.derekjohn.clark@gmail.com/).
+- Replace window clearing in claw_remove()/claw_suspend() with
+  removing/suspending abort flags set from msi_remove()/msi_suspend()
+  and checked both in claw_wait_ack_window() and in
+  __claw_hw_output_report() for timeout-0 commands, so suspend/unbind
+  cannot stall on a window wait or wake a waiter into an open window.
+- Store window deadlines in 64-bit jiffies (u64) to avoid 32-bit wrap.
+- Add upper bound to the commit-ACK check in claw_raw_event() (Derek),
+  serialize SYNC_TO_ROM against a prior commit window, arm windows only
+  after a successful send, and use a sliding 35 ms quiet window (with
+  up to one extra 35 ms extension under cfg_mutex so a racing
+  SWITCH_MODE's own delayed 0x06 ACK does not trigger a spurious
+  -EBUSY).
+- Fail with -ERESTARTSYS before sending WRITE_PROFILE_DATA if a signal
+  is already pending, and fail with -EBUSY if a window wait bound
+  expires while the window is still open.
+- Update fw 2.30 commit-ACK timing to ~556-566 ms based on N=35
+  hardware measurements on MSI Claw 8 AI+ (558.57-563.89 ms).
+- Link to v5: https://lore.kernel.org/r/20261205062637.84074-1-kenhou@kenhou.net
+
+ .../ABI/testing/sysfs-driver-hid-msi          |  13 +-
+ drivers/hid/hid-msi.c                         | 330 +++++++++++++++++-
+ 2 files changed, 329 insertions(+), 14 deletions(-)
+
+diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentation/ABI/testing/sysfs-driver-hid-msi
+index b045699..213e309 100644
+--- a/Documentation/ABI/testing/sysfs-driver-hid-msi
++++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
+@@ -89,7 +89,10 @@ Description:	This controls the keys and events sent when the M1
  
- 	  Handles vendor-defined mute state reports that hid-input cannot map
--	  to KEY_MICMUTE, as well as wireless connection reporting for
--	  supported wireless headsets.
-+	  to KEY_MICMUTE, as well as battery and wireless connection reporting
-+	  for supported wireless headsets.
+ 		This attribute is only present on firmware that supports M button
+ 		mapping. Returns -ENODEV while the gamepad interface is not
+-		registered and -EBUSY while the device is suspended.
++		registered and -EBUSY while the device is suspended. Writes
++		can also return -EBUSY when the MCU keeps acknowledging an
++		earlier command for longer than the driver waits for it to
++		finish.
  
- 	  Supported devices:
- 	  - HyperX QuadCast 2
-diff --git a/drivers/hid/hid-hyperx.c b/drivers/hid/hid-hyperx.c
-index 57732507d..26a4b5ed9 100644
---- a/drivers/hid/hid-hyperx.c
-+++ b/drivers/hid/hid-hyperx.c
-@@ -5,17 +5,25 @@
-  *  Supported devices:
-  *  - HyperX QuadCast 2 microphone (03f0:07b4): tap-to-mute button
-  *  - Kingston HyperX Cloud Stinger Core Wireless + 7.1 (0951:170b):
-- *    flip-to-mute microphone status and wireless connection status
-+ *    flip-to-mute microphone status, wireless connection status, and battery
-  *
-  *  Copyright (c) 2026 Benjamin Blume <benjaminblume@posteo.de>
-  *  Copyright (c) 2026 Veltos-Core <veltoscore@proton.me>
-  */
+ 		Applies to MSI Claw line of handheld devices.
  
-+#include <linux/build_bug.h>
-+#include <linux/delay.h>
+@@ -119,7 +122,9 @@ Description:	This controls setting the intensity of the left rumble motor.
+ 		Reads query the MCU. This attribute is only present on firmware
+ 		that supports rumble. Returns -ENODEV while the gamepad
+ 		interface is not registered and -EBUSY while the device is
+-		suspended.
++		suspended. Writes can also return -EBUSY when the MCU keeps
++		acknowledging an earlier command for longer than the driver
++		waits for it to finish.
+ 
+ 		Applies to MSI Claw line of handheld devices.
+ 
+@@ -134,7 +139,9 @@ Description:	This controls setting the intensity of the right rumble motor.
+ 		Reads query the MCU. This attribute is only present on firmware
+ 		that supports rumble. Returns -ENODEV while the gamepad
+ 		interface is not registered and -EBUSY while the device is
+-		suspended.
++		suspended. Writes can also return -EBUSY when the MCU keeps
++		acknowledging an earlier command for longer than the driver
++		waits for it to finish.
+ 
+ 		Applies to MSI Claw line of handheld devices.
+ 
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index d0911c4..13c9afa 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -21,17 +21,22 @@
+ #include <linux/delay.h>
+ #include <linux/device.h>
  #include <linux/hid.h>
- #include <linux/input.h>
- #include <linux/jiffies.h>
-+#include <linux/ktime.h>
++#include <linux/jiffies.h>
+ #include <linux/kobject.h>
+ #include <linux/led-class-multicolor.h>
+ #include <linux/leds.h>
++#include <linux/lockdep.h>
++#include <linux/minmax.h>
  #include <linux/module.h>
-+#include <linux/pm.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/power_supply.h>
-+#include <linux/slab.h>
+ #include <linux/mutex.h>
+ #include <linux/pm.h>
++#include <linux/sched/signal.h>
  #include <linux/spinlock.h>
-+#include <linux/unaligned.h>
+ #include <linux/sysfs.h>
+ #include <linux/types.h>
+ #include <linux/unaligned.h>
  #include <linux/usb.h>
++#include <linux/wait.h>
  #include <linux/workqueue.h>
  
-@@ -36,7 +44,28 @@
+ #include "hid-ids.h"
+@@ -43,6 +48,16 @@
  
- #define HYPERX_STINGER_REPORT_MUTE	0x65
- #define HYPERX_STINGER_MUTE_BIT		BIT(2)
-+
-+#define HYPERX_STINGER_REPORT_FEATURE	0xff
-+#define HYPERX_STINGER_FEATURE_LEN	64
-+#define HYPERX_STINGER_RESP_MARKER_2	0x05
-+#define HYPERX_STINGER_RESP_MARKER_3	0xfe
-+#define HYPERX_STINGER_RESP_BATTERY	0x0c
-+#define HYPERX_STINGER_RESP_BATTERY_LEN	0x12
-+#define HYPERX_STINGER_RESP_NO_REPLY	0x01
-+#define HYPERX_STINGER_RESP_MIN_LEN	13
-+
-+#define HYPERX_STINGER_CHG_DISCHARGING	0x03
-+#define HYPERX_STINGER_CHG_CHARGING	0x05
-+#define HYPERX_STINGER_CHG_FULL		0x06
-+
-+#define HYPERX_STINGER_POLL_INTERVAL_MS	60000
-+#define HYPERX_STINGER_WAKE_DELAY_MS	1000
- #define HYPERX_STINGER_MUTE_DELAY_MS	700
-+#define HYPERX_STINGER_RETRY_DELAY_MS	2000
-+#define HYPERX_STINGER_PROBE_DELAY_MS	200
-+#define HYPERX_STINGER_REPLY_DELAY_MS	100
-+#define HYPERX_STINGER_MAX_MISSES	2
-+#define HYPERX_STINGER_DISCOVERY_TRIES	2
+ #define CLAW_PACKET_SIZE	64
  
- enum hyperx_device_type {
- 	HYPERX_QUADCAST_2,
-@@ -48,17 +77,83 @@ struct hyperx_drvdata {
- 	enum hyperx_device_type type;
- 	struct input_dev *input;
- 
--	spinlock_t lock; /* Protects connection, mute state, and lifecycle */
-+	spinlock_t lock; /* Protects connection, mute, battery, and lifecycle */
- 	bool removed;
--	bool connected;
-+	bool suspended;
-+	bool suspend_auto;
- 
- 	bool muted;
- 	bool have_mute_state;
- 	bool mute_pending;
- 	unsigned long mute_deadline;
-+	ktime_t mute_stamp;
- 	struct delayed_work mute_work;
++/*
++ * Generic 0x06 ACK windows, see claw_hw_output_report(). A timeout-0
++ * command can still be answered after it returns: SWITCH_MODE up to
++ * ~21.5 ms later, SYNC_TO_ROM with a flash commit ACK ~556-566 ms later.
++ * The quiet window closes once no 0x06 has arrived for CLAW_ACK_QUIET_MS.
++ */
++#define CLAW_ACK_QUIET_MS		35
++#define CLAW_ROM_SYNC_MIN_ACK_MS	100
++#define CLAW_ROM_SYNC_MAX_MS		700
 +
-+	/* Wireless headset battery state */
-+	struct delayed_work battery_work;
-+	struct power_supply_desc battery_desc;
-+	struct power_supply *battery;
-+	unsigned int power_gen;
-+	bool connected;
-+	bool battery_valid;
-+	bool discovery_pending;
-+	bool power_notify_pending;
-+	u8 miss_count;
-+	u8 discovery_retries;
-+	u8 charge_status;
-+	u16 voltage_mv;
-+	u8 capacity;
- };
+ #define CLAW_DINPUT_CFG_INTF_IN	0x82
+ #define CLAW_XINPUT_CFG_INTF_IN	0x83
  
-+/* Battery voltage lookup tables in mV (0% to 100% in 10% steps) */
-+static const u16 hyperx_stinger_mv_charging[] = {
-+	3400, 3831, 3871, 3916, 3930, 3946, 3967, 4000, 4050, 4090, 4130
-+};
-+
-+static const u16 hyperx_stinger_mv_discharging[] = {
-+	3517, 3651, 3700, 3738, 3763, 3785, 3838, 3905, 3954, 4042, 4121
-+};
-+
-+static u8 hyperx_stinger_mv_to_capacity(u16 mv, bool charging)
+@@ -334,6 +349,14 @@ struct claw_drvdata {
+ 	enum claw_profile_ack_pending profile_pending;
+ 	struct completion orphan_ack_complete;
+ 	struct completion send_cmd_complete;
++	wait_queue_head_t ack_waitq; /* Woken when an ACK window wait can end */
++	u64 rom_sync_min_ack; /* jiffies_64 before which no 0x06 is the commit ACK */
++	u64 rom_sync_until; /* jiffies_64 deadline of the SYNC_TO_ROM window */
++	u64 ack_quiet_until; /* jiffies_64 deadline of the 0x06 quiet window */
++	bool rom_sync_pending; /* guarded by cmd_lock */
++	bool ack_quiet_pending; /* guarded by cmd_lock */
++	bool suspending; /* guarded by cmd_lock, set from msi_suspend() to resume */
++	bool removing; /* guarded by cmd_lock, set once msi_remove() starts */
+ 	struct delayed_work cfg_resume;
+ 	struct delayed_work cfg_setup;
+ 	spinlock_t registration_lock; /* Lock for registration read/write */
+@@ -501,10 +524,47 @@ static int claw_profile_event(struct claw_drvdata *drvdata, struct claw_command_
+ 	return 0;
+ }
+ 
++/*
++ * Return the jiffies left in an ACK window, or 0 if it is not open. A window
++ * found expired is closed here, so windows never need a timer. Deadlines are
++ * 64-bit and a window is never longer than CLAW_ROM_SYNC_MAX_MS, so a window
++ * left pending for any length of time cannot look open again.
++ */
++static unsigned long claw_ack_window_remaining(struct claw_drvdata *drvdata,
++					       bool *pending, u64 until, u64 now)
 +{
-+	const u16 *table = charging ? hyperx_stinger_mv_charging :
-+				      hyperx_stinger_mv_discharging;
-+	const size_t n = ARRAY_SIZE(hyperx_stinger_mv_discharging);
-+	size_t i;
++	lockdep_assert_held(&drvdata->cmd_lock);
 +
-+	BUILD_BUG_ON(ARRAY_SIZE(hyperx_stinger_mv_charging) !=
-+		     ARRAY_SIZE(hyperx_stinger_mv_discharging));
-+
-+	if (mv <= table[0])
++	if (!*pending)
 +		return 0;
-+	if (mv >= table[n - 1])
-+		return 100;
 +
-+	for (i = 0; i < n - 1; i++) {
-+		if (mv < table[i + 1]) {
-+			u32 span = table[i + 1] - table[i];
-+			u32 delta = mv - table[i];
++	if (time_before64(now, until))
++		return min_t(u64, until - now,
++			     msecs_to_jiffies(CLAW_ROM_SYNC_MAX_MS) + 1);
 +
-+			return i * 10 + (delta * 10) / span;
-+		}
-+	}
-+
-+	return 100;
-+}
-+
-+static int hyperx_capacity_to_level(bool valid, u8 capacity)
-+{
-+	if (!valid)
-+		return POWER_SUPPLY_CAPACITY_LEVEL_UNKNOWN;
-+	if (capacity >= 95)
-+		return POWER_SUPPLY_CAPACITY_LEVEL_FULL;
-+	if (capacity > 20)
-+		return POWER_SUPPLY_CAPACITY_LEVEL_NORMAL;
-+	if (capacity > 5)
-+		return POWER_SUPPLY_CAPACITY_LEVEL_LOW;
-+	return POWER_SUPPLY_CAPACITY_LEVEL_CRITICAL;
-+}
-+
- static void hyperx_set_wireless_status(struct hid_device *hdev, bool connected)
- {
- 	struct usb_interface *intf;
-@@ -72,6 +167,17 @@ static void hyperx_set_wireless_status(struct hid_device *hdev, bool connected)
- 				USB_WIRELESS_STATUS_DISCONNECTED);
- }
- 
-+static void hyperx_request_resume(struct hid_device *hdev)
-+{
-+	struct usb_interface *intf;
-+
-+	if (!hid_is_usb(hdev))
-+		return;
-+
-+	intf = to_usb_interface(hdev->dev.parent);
-+	pm_request_resume(&interface_to_usbdev(intf)->dev);
-+}
-+
- /* Callers serialize access (raw_event for QC2, drvdata->lock for Stinger). */
- static void hyperx_emit_micmute(struct hyperx_drvdata *drvdata, bool muted)
- {
-@@ -95,6 +201,322 @@ static void hyperx_emit_micmute(struct hyperx_drvdata *drvdata, bool muted)
- 	input_sync(drvdata->input);
- }
- 
-+/* Caller must hold drvdata->lock and verify !removed, !suspended, battery. */
-+static void hyperx_stinger_resched_locked(struct hyperx_drvdata *drvdata,
-+					  unsigned long poll_delay,
-+					  unsigned long retry_delay)
-+{
-+	if ((!drvdata->connected || !drvdata->battery_valid) &&
-+	    drvdata->discovery_retries < HYPERX_STINGER_DISCOVERY_TRIES) {
-+		drvdata->discovery_retries++;
-+		drvdata->discovery_pending = true;
-+		schedule_delayed_work(&drvdata->battery_work, retry_delay);
-+	} else {
-+		drvdata->discovery_retries = 0;
-+		drvdata->discovery_pending = false;
-+		if (drvdata->connected)
-+			schedule_delayed_work(&drvdata->battery_work,
-+					      poll_delay);
-+	}
-+}
-+
-+static void hyperx_stinger_battery_work(struct work_struct *work)
-+{
-+	struct hyperx_drvdata *drvdata =
-+		container_of(work, struct hyperx_drvdata, battery_work.work);
-+	/* Vendor feature request header to query headset battery state */
-+	static const u8 req_hdr[] = {
-+		HYPERX_STINGER_REPORT_FEATURE,
-+		0x07, 0x00, 0xfd, 0x04, 0x0c,
-+		0xf1, 0x02, 0x01, 0x04, 0xf0, 0x0c
-+	};
-+	struct hid_device *hdev = drvdata->hdev;
-+	unsigned long poll_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_POLL_INTERVAL_MS);
-+	unsigned long retry_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_RETRY_DELAY_MS);
-+	bool old_connected, new_connected = false;
-+	bool old_valid, valid_sample = false;
-+	u8 old_status, new_status = 0;
-+	u8 old_cap, new_cap = 0;
-+	u16 new_mv = 0;
-+	bool no_reply = false;
-+	bool changed;
-+	unsigned int gen;
-+	unsigned long flags;
-+	u8 *buf;
-+	int ret;
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (drvdata->removed || drvdata->suspended) {
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+		return;
-+	}
-+	gen = drvdata->power_gen;
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	buf = kzalloc(HYPERX_STINGER_FEATURE_LEN, GFP_KERNEL);
-+	if (!buf)
-+		goto out_resched;
-+
-+	memcpy(buf, req_hdr, sizeof(req_hdr));
-+	ret = hid_hw_raw_request(hdev, HYPERX_STINGER_REPORT_FEATURE, buf,
-+				 HYPERX_STINGER_FEATURE_LEN,
-+				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-+	if (ret < 0) {
-+		hid_dbg(hdev, "Failed to send battery request: %d\n", ret);
-+		if (ret == -ENODEV)
-+			goto out_enodev;
-+		goto out_resched;
-+	}
-+
-+	msleep(HYPERX_STINGER_REPLY_DELAY_MS);
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (drvdata->removed || drvdata->suspended ||
-+	    gen != drvdata->power_gen) {
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+		goto out_free;
-+	}
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	memset(buf, 0, HYPERX_STINGER_FEATURE_LEN);
-+	buf[0] = HYPERX_STINGER_REPORT_FEATURE;
-+	ret = hid_hw_raw_request(hdev, HYPERX_STINGER_REPORT_FEATURE, buf,
-+				 HYPERX_STINGER_FEATURE_LEN,
-+				 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-+	if (ret < HYPERX_STINGER_RESP_MIN_LEN) {
-+		hid_dbg(hdev, "Failed to read battery response: %d\n", ret);
-+		if (ret == -ENODEV)
-+			goto out_enodev;
-+		goto out_resched;
-+	}
-+
-+	if (buf[1] == HYPERX_STINGER_RESP_BATTERY_LEN &&
-+	    buf[2] == HYPERX_STINGER_RESP_MARKER_2 &&
-+	    buf[3] == HYPERX_STINGER_RESP_MARKER_3 &&
-+	    buf[4] == HYPERX_STINGER_RESP_BATTERY) {
-+		bool charging;
-+
-+		new_connected = true;
-+		new_status = buf[9];
-+		new_mv = get_unaligned_le16(&buf[11]);
-+		valid_sample = (new_status == HYPERX_STINGER_CHG_FULL ||
-+				new_mv > 0);
-+		charging = (new_status == HYPERX_STINGER_CHG_CHARGING ||
-+			    new_status == HYPERX_STINGER_CHG_FULL);
-+		if (new_status == HYPERX_STINGER_CHG_FULL)
-+			new_cap = 100;
-+		else if (valid_sample)
-+			new_cap = hyperx_stinger_mv_to_capacity(new_mv,
-+								charging);
-+	} else if (buf[1] == HYPERX_STINGER_RESP_NO_REPLY && buf[2] == 0x00) {
-+		no_reply = true;
-+	} else {
-+		goto out_resched;
-+	}
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (drvdata->removed || drvdata->suspended ||
-+	    gen != drvdata->power_gen) {
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+		goto out_free;
-+	}
-+
-+	if (no_reply) {
-+		if (drvdata->connected &&
-+		    ++drvdata->miss_count < HYPERX_STINGER_MAX_MISSES) {
-+			drvdata->discovery_retries = 0;
-+			drvdata->discovery_pending = false;
-+			if (drvdata->battery)
-+				schedule_delayed_work(&drvdata->battery_work,
-+						      retry_delay);
-+			spin_unlock_irqrestore(&drvdata->lock, flags);
-+			goto out_free;
-+		}
-+		drvdata->miss_count = 0;
-+		new_connected = false;
-+	} else {
-+		drvdata->miss_count = 0;
-+	}
-+
-+	if (!new_connected) {
-+		drvdata->mute_pending = false;
-+		cancel_delayed_work(&drvdata->mute_work);
-+	}
-+
-+	old_connected = drvdata->connected;
-+	old_valid = drvdata->battery_valid;
-+	old_status = drvdata->charge_status;
-+	old_cap = drvdata->capacity;
-+
-+	drvdata->connected = new_connected;
-+	drvdata->battery_valid = new_connected && valid_sample;
-+	if (drvdata->battery_valid) {
-+		drvdata->charge_status = new_status;
-+		drvdata->voltage_mv = new_mv;
-+		drvdata->capacity = new_cap;
-+	}
-+
-+	changed = (old_connected != new_connected) ||
-+		  (old_valid != drvdata->battery_valid) ||
-+		  (drvdata->battery_valid &&
-+		   (old_status != new_status || old_cap != new_cap));
-+	drvdata->power_notify_pending = false;
-+	if (old_connected != new_connected)
-+		hyperx_set_wireless_status(hdev, new_connected);
-+	if (changed && drvdata->battery)
-+		power_supply_changed(drvdata->battery);
-+	if (new_connected && drvdata->battery) {
-+		hyperx_stinger_resched_locked(drvdata, poll_delay, retry_delay);
-+	} else {
-+		drvdata->discovery_retries = 0;
-+		drvdata->discovery_pending = false;
-+	}
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	goto out_free;
-+
-+out_resched:
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (!drvdata->removed && !drvdata->suspended &&
-+	    drvdata->battery && gen == drvdata->power_gen) {
-+		drvdata->miss_count = 0;
-+		hyperx_stinger_resched_locked(drvdata, poll_delay, retry_delay);
-+	}
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+	goto out_free;
-+
-+out_enodev:
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	if (gen == drvdata->power_gen) {
-+		drvdata->miss_count = 0;
-+		drvdata->discovery_retries = 0;
-+		drvdata->discovery_pending = false;
-+	}
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+out_free:
-+	kfree(buf);
-+}
-+
-+static int hyperx_battery_get_property(struct power_supply *psy,
-+				       enum power_supply_property psp,
-+				       union power_supply_propval *val)
-+{
-+	struct hyperx_drvdata *drvdata = power_supply_get_drvdata(psy);
-+	unsigned long flags;
-+	bool connected, valid;
-+	u8 charge_status;
-+	u16 voltage_mv;
-+	u8 capacity;
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	connected = drvdata->connected;
-+	valid = connected && drvdata->battery_valid;
-+	charge_status = drvdata->charge_status;
-+	voltage_mv = drvdata->voltage_mv;
-+	capacity = drvdata->capacity;
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_MODEL_NAME:
-+		val->strval = drvdata->hdev->name;
-+		break;
-+	case POWER_SUPPLY_PROP_MANUFACTURER:
-+		val->strval = "Kingston";
-+		break;
-+	case POWER_SUPPLY_PROP_PRESENT:
-+		val->intval = 1;
-+		break;
-+	case POWER_SUPPLY_PROP_ONLINE:
-+		val->intval = connected ? 1 : 0;
-+		break;
-+	case POWER_SUPPLY_PROP_STATUS:
-+		if (!valid)
-+			val->intval = POWER_SUPPLY_STATUS_UNKNOWN;
-+		else if (charge_status == HYPERX_STINGER_CHG_FULL)
-+			val->intval = POWER_SUPPLY_STATUS_FULL;
-+		else if (charge_status == HYPERX_STINGER_CHG_CHARGING)
-+			val->intval = POWER_SUPPLY_STATUS_CHARGING;
-+		else if (charge_status == HYPERX_STINGER_CHG_DISCHARGING)
-+			val->intval = POWER_SUPPLY_STATUS_DISCHARGING;
-+		else
-+			val->intval = POWER_SUPPLY_STATUS_UNKNOWN;
-+		break;
-+	case POWER_SUPPLY_PROP_SCOPE:
-+		val->intval = POWER_SUPPLY_SCOPE_DEVICE;
-+		break;
-+	case POWER_SUPPLY_PROP_CAPACITY:
-+		if (!valid)
-+			return -ENODATA;
-+		val->intval = capacity;
-+		break;
-+	case POWER_SUPPLY_PROP_CAPACITY_LEVEL:
-+		val->intval = hyperx_capacity_to_level(valid, capacity);
-+		break;
-+	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
-+		if (!valid || !voltage_mv)
-+			return -ENODATA;
-+		val->intval = (int)voltage_mv * 1000;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
++	*pending = false;
 +	return 0;
 +}
 +
-+static enum power_supply_property hyperx_battery_props[] = {
-+	POWER_SUPPLY_PROP_MODEL_NAME,
-+	POWER_SUPPLY_PROP_MANUFACTURER,
-+	POWER_SUPPLY_PROP_PRESENT,
-+	POWER_SUPPLY_PROP_ONLINE,
-+	POWER_SUPPLY_PROP_STATUS,
-+	POWER_SUPPLY_PROP_SCOPE,
-+	POWER_SUPPLY_PROP_CAPACITY,
-+	POWER_SUPPLY_PROP_CAPACITY_LEVEL,
-+	POWER_SUPPLY_PROP_VOLTAGE_NOW,
-+};
-+
-+static int hyperx_battery_register(struct hyperx_drvdata *drvdata)
++/* Open or extend, never shorten, the 0x06 quiet window. */
++static void claw_arm_ack_quiet(struct claw_drvdata *drvdata, u64 from)
 +{
-+	struct power_supply_config cfg = { .drv_data = drvdata };
-+	struct hid_device *hdev = drvdata->hdev;
-+	struct power_supply *battery;
-+	unsigned long flags;
-+	int ret;
++	/* +1 so the window cannot close before CLAW_ACK_QUIET_MS has passed */
++	u64 until = from + msecs_to_jiffies(CLAW_ACK_QUIET_MS) + 1;
 +
-+	drvdata->battery_desc.type = POWER_SUPPLY_TYPE_BATTERY;
-+	drvdata->battery_desc.properties = hyperx_battery_props;
-+	drvdata->battery_desc.num_properties = ARRAY_SIZE(hyperx_battery_props);
-+	drvdata->battery_desc.get_property = hyperx_battery_get_property;
-+	drvdata->battery_desc.name =
-+		devm_kasprintf(&hdev->dev, GFP_KERNEL, "hyperx_battery_%s",
-+			       dev_name(&hdev->dev));
-+	if (!drvdata->battery_desc.name)
-+		return -ENOMEM;
++	lockdep_assert_held(&drvdata->cmd_lock);
 +
-+	battery = power_supply_register(&hdev->dev, &drvdata->battery_desc,
-+					&cfg);
-+	if (IS_ERR(battery)) {
-+		hid_err(hdev, "Failed to register battery: %ld\n",
-+			PTR_ERR(battery));
-+		return PTR_ERR(battery);
++	if (!drvdata->ack_quiet_pending ||
++	    time_after64(until, drvdata->ack_quiet_until))
++		drvdata->ack_quiet_until = until;
++	drvdata->ack_quiet_pending = true;
++}
++
+ static int claw_raw_event(struct claw_drvdata *drvdata, struct hid_report *report,
+ 			  u8 *data, int size)
+ {
+ 	struct claw_command_report *cmd_rep;
++	u64 now;
+ 	int ret = 0;
+ 
+ 	if (size != CLAW_PACKET_SIZE)
+@@ -540,14 +600,44 @@ static int claw_raw_event(struct claw_drvdata *drvdata, struct hid_report *repor
+ 
+ 		break;
+ 	case CLAW_COMMAND_TYPE_ACK:
++		/*
++		 * Every 0x06 looks the same. One that lands in an open quiet
++		 * window is part of a burst, so keep the window open until
++		 * the burst is over. Otherwise take one that lands inside an
++		 * open SYNC_TO_ROM window, from CLAW_ROM_SYNC_MIN_ACK_MS after
++		 * the command on, as the flash commit ACK: close the commit
++		 * window and open a quiet window for the ACKs the MCU queued
++		 * behind the commit. A commit ACK that never arrives lets the
++		 * window expire instead.
++		 */
++		now = get_jiffies_64();
++		if (claw_ack_window_remaining(drvdata, &drvdata->ack_quiet_pending,
++					      drvdata->ack_quiet_until, now)) {
++			claw_arm_ack_quiet(drvdata, now);
++		} else if (claw_ack_window_remaining(drvdata, &drvdata->rom_sync_pending,
++						     drvdata->rom_sync_until, now) &&
++			   time_after_eq64(now, drvdata->rom_sync_min_ack)) {
++			drvdata->rom_sync_pending = false;
++			claw_arm_ack_quiet(drvdata, now);
++			wake_up_all(&drvdata->ack_waitq);
++		}
++
+ 		if (drvdata->orphan_ack_pending) {
+ 			drvdata->orphan_ack_pending = false;
+ 			complete(&drvdata->orphan_ack_complete);
+ 			break;
+ 		}
+ 
+-		if (drvdata->waiting_cmd == CLAW_COMMAND_TYPE_NONE) {
+-			dev_warn(&drvdata->hdev->dev, "Got unexpected ACK from MCU, ignoring\n");
++		/*
++		 * Reads complete on their own reply type, so only
++		 * WRITE_PROFILE_DATA waits for a generic 0x06. Anything else
++		 * is a late ACK to an earlier timeout-0 command and must not
++		 * complete a read early.
++		 */
++		if (drvdata->waiting_cmd != CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA) {
++			dev_dbg(&drvdata->hdev->dev,
++				"Got unexpected ACK from MCU, ignoring (waiting CMD: %x)\n",
++				drvdata->waiting_cmd);
+ 			break;
+ 		}
+ 
+@@ -577,6 +667,115 @@ static int msi_raw_event(struct hid_device *hdev, struct hid_report *report,
+ 	return claw_raw_event(drvdata, report, data, size);
+ }
+ 
++/*
++ * Open the window for the 0x06 ACKs a timeout-0 command may still send
++ * after it returns. Arm only once the command is out, so a failed send
++ * leaves no window behind, and count from then, so a send that was slow
++ * to go out does not shorten the window. cfg_mutex is held from the send
++ * to here, so no WRITE_PROFILE_DATA can go out in between.
++ */
++static void claw_arm_ack_window(struct claw_drvdata *drvdata, u8 index)
++{
++	u64 now = get_jiffies_64();
++
++	lockdep_assert_held(&drvdata->cmd_lock);
++
++	if (index != CLAW_COMMAND_TYPE_SYNC_TO_ROM) {
++		claw_arm_ack_quiet(drvdata, now);
++		return;
 +	}
 +
-+	ret = power_supply_powers(battery, &hdev->dev);
-+	if (ret) {
-+		power_supply_unregister(battery);
-+		return ret;
-+	}
++	/* +1 so no 0x06 can match before CLAW_ROM_SYNC_MIN_ACK_MS has passed */
++	drvdata->rom_sync_min_ack = now +
++		msecs_to_jiffies(CLAW_ROM_SYNC_MIN_ACK_MS) + 1;
++	/* +1 so the window cannot close before CLAW_ROM_SYNC_MAX_MS has passed */
++	drvdata->rom_sync_until = now + msecs_to_jiffies(CLAW_ROM_SYNC_MAX_MS) + 1;
++	drvdata->rom_sync_pending = true;
++}
 +
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	drvdata->battery = battery;
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
++/*
++ * Window waits hold rom_mutex, and from a sysfs store they keep the store
++ * from returning. Suspend needs rom_mutex and unbind waits for stores to
++ * drain, so once either has started a wait gives up instead.
++ */
++static int claw_ack_wait_aborted(struct claw_drvdata *drvdata)
++{
++	lockdep_assert_held(&drvdata->cmd_lock);
 +
++	if (drvdata->removing)
++		return -ENODEV;
++	if (drvdata->suspending)
++		return -EBUSY;
 +	return 0;
 +}
 +
- static void hyperx_stinger_mute_work(struct work_struct *work)
- {
- 	struct hyperx_drvdata *drvdata =
-@@ -102,7 +524,7 @@ static void hyperx_stinger_mute_work(struct work_struct *work)
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&drvdata->lock, flags);
--	if (drvdata->mute_pending && !drvdata->removed &&
-+	if (drvdata->mute_pending && !drvdata->removed && !drvdata->suspended &&
- 	    !time_before(jiffies, drvdata->mute_deadline)) {
- 		drvdata->mute_pending = false;
- 		hyperx_emit_micmute(drvdata, true);
-@@ -112,14 +534,20 @@ static void hyperx_stinger_mute_work(struct work_struct *work)
- 
- static void hyperx_stinger_teardown(struct hyperx_drvdata *drvdata)
- {
-+	struct power_supply *battery;
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&drvdata->lock, flags);
- 	drvdata->removed = true;
- 	drvdata->mute_pending = false;
-+	battery = drvdata->battery;
-+	drvdata->battery = NULL;
- 	spin_unlock_irqrestore(&drvdata->lock, flags);
- 
- 	cancel_delayed_work_sync(&drvdata->mute_work);
-+	cancel_delayed_work_sync(&drvdata->battery_work);
-+	if (battery)
-+		power_supply_unregister(battery);
- }
- 
- static int hyperx_input_configured(struct hid_device *hdev,
-@@ -143,6 +571,8 @@ static int hyperx_input_configured(struct hid_device *hdev,
- static int hyperx_stinger_raw_event(struct hyperx_drvdata *drvdata,
- 				    u8 *data, int size)
- {
-+	unsigned long wake_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_WAKE_DELAY_MS);
- 	unsigned long mute_delay =
- 		msecs_to_jiffies(HYPERX_STINGER_MUTE_DELAY_MS);
- 	unsigned long flags;
-@@ -182,9 +612,13 @@ static int hyperx_stinger_raw_event(struct hyperx_drvdata *drvdata,
- 			    (!drvdata->have_mute_state || !drvdata->muted)) {
- 				drvdata->mute_pending = true;
- 				drvdata->mute_deadline = jiffies + mute_delay;
--				mod_delayed_work(system_percpu_wq,
--						 &drvdata->mute_work,
--						 mute_delay);
-+				drvdata->mute_stamp = ktime_get_boottime();
-+				if (!drvdata->suspended)
-+					mod_delayed_work(system_percpu_wq,
-+							 &drvdata->mute_work,
-+							 mute_delay);
-+				else if (drvdata->suspend_auto)
-+					hyperx_request_resume(drvdata->hdev);
- 			}
- 		} else if (drvdata->mute_pending) {
- 			drvdata->mute_pending = false;
-@@ -211,14 +645,38 @@ static int hyperx_stinger_raw_event(struct hyperx_drvdata *drvdata,
- 			spin_unlock_irqrestore(&drvdata->lock, flags);
- 			return 0;
- 		}
-+		drvdata->power_gen++;
-+		drvdata->miss_count = 0;
-+		drvdata->discovery_retries = 0;
-+		drvdata->discovery_pending = new_connected &&
-+					     drvdata->battery &&
-+					     !drvdata->battery_valid;
- 		if (!new_connected) {
- 			drvdata->mute_pending = false;
- 			cancel_delayed_work(&drvdata->mute_work);
-+			drvdata->battery_valid = false;
-+			cancel_delayed_work(&drvdata->battery_work);
- 		}
- 		if (drvdata->connected != new_connected) {
- 			drvdata->connected = new_connected;
--			hyperx_set_wireless_status(drvdata->hdev,
--						   new_connected);
-+			if (drvdata->suspended) {
-+				drvdata->power_notify_pending = true;
-+			} else {
-+				drvdata->power_notify_pending = false;
-+				hyperx_set_wireless_status(drvdata->hdev,
-+							   new_connected);
-+				if (drvdata->battery)
-+					power_supply_changed(drvdata->battery);
++static void claw_abort_ack_waits(struct claw_drvdata *drvdata, bool *reason)
++{
++	guard(spinlock_irqsave)(&drvdata->cmd_lock);
++	*reason = true;
++	wake_up_all(&drvdata->ack_waitq);
++}
++
++static bool claw_removing(struct claw_drvdata *drvdata)
++{
++	guard(spinlock_irqsave)(&drvdata->cmd_lock);
++	return drvdata->removing;
++}
++
++static bool claw_ack_wait_done(struct claw_drvdata *drvdata, bool *pending,
++			       const u64 *until)
++{
++	guard(spinlock_irqsave)(&drvdata->cmd_lock);
++
++	return claw_ack_wait_aborted(drvdata) ||
++	       !claw_ack_window_remaining(drvdata, pending, *until,
++					  get_jiffies_64());
++}
++
++/*
++ * Sleep until an open ACK window closes, following a window that moves out
++ * meanwhile for at most @extend_ms past the deadline seen on entry. A wait
++ * that runs out with the window still open fails with -EBUSY, so a caller
++ * never sends into the window it was waiting out; see
++ * claw_hw_output_report() for why each caller's bound is enough.
++ */
++static int claw_wait_ack_window(struct claw_drvdata *drvdata, bool *pending,
++				const u64 *until, unsigned int extend_ms)
++{
++	bool have_give_up = false;
++	unsigned long timeout;
++	u64 give_up = 0, now;
++	long ret;
++
++	for (;;) {
++		scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
++			now = get_jiffies_64();
++			timeout = claw_ack_window_remaining(drvdata, pending,
++							    *until, now);
++			if (!timeout)
++				return 0;
++
++			ret = claw_ack_wait_aborted(drvdata);
++			if (ret)
++				return ret;
++
++			if (!have_give_up) {
++				give_up = *until + msecs_to_jiffies(extend_ms);
++				have_give_up = true;
 +			}
++			if (!time_before64(now, give_up))
++				return -EBUSY;
 +		}
-+		if (!drvdata->suspended) {
-+			if (drvdata->battery && new_connected)
-+				mod_delayed_work(system_percpu_wq,
-+						 &drvdata->battery_work,
-+						 wake_delay);
-+		} else if (drvdata->suspend_auto &&
-+			   (drvdata->power_notify_pending || new_connected)) {
-+			hyperx_request_resume(drvdata->hdev);
- 		}
- 		spin_unlock_irqrestore(&drvdata->lock, flags);
++
++		timeout = min_t(u64, timeout, give_up - now);
++		ret = wait_event_interruptible_timeout(drvdata->ack_waitq,
++						       claw_ack_wait_done(drvdata, pending, until),
++						       timeout);
++		if (ret < 0)
++			return ret;
++	}
++}
++
+ /* Caller must hold drvdata->cfg_mutex. */
+ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
+ 				   size_t len, unsigned int timeout)
+@@ -593,10 +792,19 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
+ 	if (READ_ONCE(drvdata->suspended))
+ 		return -EBUSY;
+ 
+-	/* If expecting an orphan ack, hold next event until MCU has time to clear it */
+-	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
++	/*
++	 * A timeout-0 command would arm an ACK window; refuse it once
++	 * suspend or unbind has started (covers direct callers like
++	 * claw_switch_mode() as well as claw_hw_output_report()).
++	 */
++	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
++		if (!timeout) {
++			ret = claw_ack_wait_aborted(drvdata);
++			if (ret)
++				return ret;
++		}
+ 		orphaned = drvdata->orphan_ack_pending;
+-
++	}
+ 	if (orphaned) {
+ 		wait_for_completion_timeout(&drvdata->orphan_ack_complete, msecs_to_jiffies(25));
+ 		scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
+@@ -622,6 +830,9 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
+ 			drvdata->waiting_cmd = index;
+ 			drvdata->cmd_status = -ETIMEDOUT;
+ 		} else {
++			ret = claw_ack_wait_aborted(drvdata);
++			if (ret)
++				return ret;
+ 			reinit_completion(&drvdata->orphan_ack_complete);
+ 			drvdata->waiting_cmd = CLAW_COMMAND_TYPE_NONE;
+ 			drvdata->orphan_ack_pending = true;
+@@ -649,8 +860,11 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
+ 			goto err;
  	}
-@@ -255,6 +713,7 @@ static int hyperx_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	drvdata->type = id->driver_data;
- 	spin_lock_init(&drvdata->lock);
- 	INIT_DELAYED_WORK(&drvdata->mute_work, hyperx_stinger_mute_work);
-+	INIT_DELAYED_WORK(&drvdata->battery_work, hyperx_stinger_battery_work);
- 	hid_set_drvdata(hdev, drvdata);
  
- 	ret = hid_parse(hdev);
-@@ -266,6 +725,10 @@ static int hyperx_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		return ret;
+-	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
++	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
+ 		drvdata->waiting_cmd = CLAW_COMMAND_TYPE_NONE;
++		if (!timeout)
++			claw_arm_ack_window(drvdata, index);
++	}
  
- 	if (drvdata->type == HYPERX_STINGER_CORE_WL) {
-+		unsigned long probe_delay =
-+			msecs_to_jiffies(HYPERX_STINGER_PROBE_DELAY_MS);
-+		unsigned long flags;
+ 	return ret;
+ 
+@@ -666,8 +880,64 @@ static int claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
+ 				 size_t len, unsigned int timeout)
+ {
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
++	int ret;
 +
- 		ret = hid_hw_open(hdev);
- 		if (ret) {
- 			hyperx_stinger_teardown(drvdata);
-@@ -274,6 +737,20 @@ static int hyperx_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		}
- 
- 		hyperx_set_wireless_status(hdev, false);
++	/*
++	 * Waits run before taking cfg_mutex so reads do not queue behind
++	 * them. Every WRITE_PROFILE_DATA and SYNC_TO_ROM caller holds
++	 * rom_mutex, so the commit window cannot be re-armed during the wait.
++	 *
++	 * A SYNC_TO_ROM waits for the previous commit window too. Otherwise
++	 * the earlier commit's ACK could land in the new window and close it
++	 * while the MCU still owes an ACK for the new commit.
++	 */
++	if (index == CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA ||
++	    index == CLAW_COMMAND_TYPE_SYNC_TO_ROM) {
++		lockdep_assert_held(&drvdata->rom_mutex);
 +
-+		ret = hyperx_battery_register(drvdata);
++		ret = claw_wait_ack_window(drvdata, &drvdata->rom_sync_pending,
++					   &drvdata->rom_sync_until, 0);
 +		if (ret)
-+			hid_warn(hdev, "Battery reporting unavailable: %d\n",
-+				 ret);
++			return ret;
++	}
 +
-+		spin_lock_irqsave(&drvdata->lock, flags);
-+		if (!drvdata->removed && !drvdata->suspended &&
-+		    drvdata->battery) {
-+			drvdata->discovery_pending = true;
-+			schedule_delayed_work(&drvdata->battery_work,
-+					      probe_delay);
++	if (index != CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA) {
++		guard(mutex)(&drvdata->cfg_mutex);
++		return __claw_hw_output_report(hdev, index, data, len, timeout);
++	}
++
++	/*
++	 * A 0x06 still owed by an earlier timeout-0 command would complete
++	 * this write before the MCU has taken it, so the quiet window must be
++	 * closed too. Follow it while a burst keeps it open, up to
++	 * CLAW_ROM_SYNC_MAX_MS past where it stood. A mode switch or reset can
++	 * re-arm it before cfg_mutex is taken, so check it once more under
++	 * cfg_mutex, where no new command can. Allow up to one extra
++	 * CLAW_ACK_QUIET_MS extension there so a racing SWITCH_MODE's own
++	 * delayed 0x06 ACK (~13.5-21.5 ms) can settle instead of causing a
++	 * spurious -EBUSY, while still bounding reader contention and failing
++	 * with -EBUSY if an external stream keeps the window open past that.
++	 */
++	ret = claw_wait_ack_window(drvdata, &drvdata->ack_quiet_pending,
++				   &drvdata->ack_quiet_until, CLAW_ROM_SYNC_MAX_MS);
++	if (ret)
++		return ret;
+ 
+ 	guard(mutex)(&drvdata->cfg_mutex);
++	ret = claw_wait_ack_window(drvdata, &drvdata->ack_quiet_pending,
++				   &drvdata->ack_quiet_until, CLAW_ACK_QUIET_MS);
++	if (ret)
++		return ret;
++
++	/*
++	 * A signal that is already pending, such as the freezer's at system
++	 * suspend, would fail the wait for the reply right after the write
++	 * went out. Fail before the write goes out instead, rather than report
++	 * a failure for a write the MCU has taken.
++	 */
++	if (signal_pending(current))
++		return -ERESTARTSYS;
++
+ 	return __claw_hw_output_report(hdev, index, data, len, timeout);
+ }
+ 
+@@ -1599,6 +1869,10 @@ static void claw_rgb_queue_fn(struct work_struct *work)
+ 		return;
+ 
+ 	ret = claw_apply_rgb_state(drvdata);
++	/* An ACK window wait gives up with -ENODEV once unbind has started */
++	if (ret == -ENODEV && claw_removing(drvdata))
++		return;
++
+ 	if (ret == -EBUSY) {
+ 		if (!READ_ONCE(drvdata->suspended))
+ 			queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
+@@ -2187,6 +2461,7 @@ static int claw_probe(struct hid_device *hdev, u8 ep)
+ 	spin_lock_init(&drvdata->rumble_lock);
+ 	init_completion(&drvdata->orphan_ack_complete);
+ 	init_completion(&drvdata->send_cmd_complete);
++	init_waitqueue_head(&drvdata->ack_waitq);
+ 	INIT_DELAYED_WORK(&drvdata->cfg_resume, &cfg_resume_fn);
+ 	INIT_DELAYED_WORK(&drvdata->cfg_setup, &cfg_setup_fn);
+ 	INIT_DELAYED_WORK(&drvdata->rgb_queue, &claw_rgb_queue_fn);
+@@ -2289,6 +2564,7 @@ static void claw_remove(struct hid_device *hdev)
+ 
+ static void msi_remove(struct hid_device *hdev)
+ {
++	struct claw_drvdata *drvdata;
+ 	int ret;
+ 	u8 ep;
+ 
+@@ -2298,8 +2574,14 @@ static void msi_remove(struct hid_device *hdev)
+ 		goto hw_stop;
+ 
+ 	ep = ret;
+-	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN)
++	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN) {
++		/* Before claw_remove() waits for the sysfs stores to drain */
++		drvdata = hid_get_drvdata(hdev);
++		if (drvdata)
++			claw_abort_ack_waits(drvdata, &drvdata->removing);
++
+ 		claw_remove(hdev);
++	}
+ 
+ hw_stop:
+ 	hid_hw_stop(hdev);
+@@ -2333,6 +2615,7 @@ static int claw_resume(struct hid_device *hdev, bool resync)
+ 
+ static int msi_resume_common(struct hid_device *hdev, bool resync)
+ {
++	struct claw_drvdata *drvdata;
+ 	int ret;
+ 	u8 ep;
+ 
+@@ -2342,8 +2625,15 @@ static int msi_resume_common(struct hid_device *hdev, bool resync)
+ 		return 0;
+ 
+ 	ep = ret;
+-	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN)
++	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN) {
++		drvdata = hid_get_drvdata(hdev);
++		if (drvdata) {
++			guard(spinlock_irqsave)(&drvdata->cmd_lock);
++			drvdata->suspending = false;
 +		}
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
- 	}
++
+ 		return claw_resume(hdev, resync);
++	}
  
  	return 0;
-@@ -291,6 +768,139 @@ static void hyperx_remove(struct hid_device *hdev)
- 	hid_hw_stop(hdev);
+ }
+@@ -2397,6 +2687,7 @@ static int claw_suspend(struct hid_device *hdev)
+ 
+ static int msi_suspend(struct hid_device *hdev, pm_message_t msg)
+ {
++	struct claw_drvdata *drvdata;
+ 	int ret;
+ 	u8 ep;
+ 
+@@ -2406,10 +2697,27 @@ static int msi_suspend(struct hid_device *hdev, pm_message_t msg)
+ 		return 0;
+ 
+ 	ep = ret;
+-	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN)
+-		return claw_suspend(hdev);
++	if (ep != CLAW_XINPUT_CFG_INTF_IN && ep != CLAW_DINPUT_CFG_INTF_IN)
++		return 0;
+ 
+-	return 0;
++	drvdata = hid_get_drvdata(hdev);
++	if (!drvdata)
++		return -ENODEV;
++
++	/*
++	 * Before claw_suspend() takes rom_mutex. Cleared again on resume; a
++	 * window still open then simply runs out.
++	 */
++	claw_abort_ack_waits(drvdata, &drvdata->suspending);
++
++	ret = claw_suspend(hdev);
++	if (ret) {
++		/* A failed suspend is not resumed, so do not stay latched */
++		guard(spinlock_irqsave)(&drvdata->cmd_lock);
++		drvdata->suspending = false;
++	}
++
++	return ret;
  }
  
-+#ifdef CONFIG_PM
-+/* Caller must hold drvdata->lock. */
-+static void hyperx_stinger_resume_locked(struct hyperx_drvdata *drvdata,
-+					 unsigned long battery_delay,
-+					 bool force_battery,
-+					 bool expire_mute)
-+{
-+	drvdata->suspended = false;
-+	drvdata->suspend_auto = false;
-+	if (drvdata->removed)
-+		return;
-+
-+	if (drvdata->power_notify_pending) {
-+		drvdata->power_notify_pending = false;
-+		hyperx_set_wireless_status(drvdata->hdev, drvdata->connected);
-+		if (drvdata->battery)
-+			power_supply_changed(drvdata->battery);
-+	}
-+
-+	if (drvdata->mute_pending) {
-+		s64 elapsed_ms = ktime_ms_delta(ktime_get_boottime(),
-+						drvdata->mute_stamp);
-+
-+		if (expire_mute && elapsed_ms >= HYPERX_STINGER_MUTE_DELAY_MS) {
-+			drvdata->mute_pending = false;
-+		} else {
-+			unsigned long delay = 0;
-+
-+			if (elapsed_ms < HYPERX_STINGER_MUTE_DELAY_MS) {
-+				u32 rem_ms = HYPERX_STINGER_MUTE_DELAY_MS -
-+					     (elapsed_ms > 0 ?
-+					      (u32)elapsed_ms : 0);
-+
-+				delay = msecs_to_jiffies(rem_ms);
-+				if (!delay)
-+					delay = 1;
-+			}
-+			drvdata->mute_deadline = jiffies + delay;
-+			mod_delayed_work(system_percpu_wq, &drvdata->mute_work,
-+					 delay);
-+		}
-+	}
-+
-+	if (drvdata->battery &&
-+	    (force_battery || drvdata->connected ||
-+	     drvdata->discovery_retries || drvdata->discovery_pending)) {
-+		if (force_battery)
-+			drvdata->discovery_pending = true;
-+		mod_delayed_work(system_percpu_wq, &drvdata->battery_work,
-+				 battery_delay);
-+	}
-+}
-+
-+static int hyperx_suspend(struct hid_device *hdev, pm_message_t message)
-+{
-+	struct hyperx_drvdata *drvdata = hid_get_drvdata(hdev);
-+	unsigned long poll_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_POLL_INTERVAL_MS);
-+	unsigned long retry_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_RETRY_DELAY_MS);
-+	unsigned long wake_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_WAKE_DELAY_MS);
-+	unsigned long flags;
-+
-+	if (drvdata->type == HYPERX_STINGER_CORE_WL) {
-+		spin_lock_irqsave(&drvdata->lock, flags);
-+		if (PMSG_IS_AUTO(message) &&
-+		    (drvdata->mute_pending || drvdata->miss_count ||
-+		     drvdata->discovery_retries ||
-+		     drvdata->discovery_pending ||
-+		     drvdata->power_notify_pending)) {
-+			spin_unlock_irqrestore(&drvdata->lock, flags);
-+			return -EBUSY;
-+		}
-+		drvdata->suspended = true;
-+		drvdata->suspend_auto = PMSG_IS_AUTO(message);
-+		drvdata->mute_pending = false;
-+		drvdata->miss_count = 0;
-+		drvdata->discovery_retries = 0;
-+		if (!PMSG_IS_AUTO(message))
-+			drvdata->discovery_pending = false;
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+		cancel_delayed_work_sync(&drvdata->mute_work);
-+		cancel_delayed_work_sync(&drvdata->battery_work);
-+
-+		spin_lock_irqsave(&drvdata->lock, flags);
-+		if (PMSG_IS_AUTO(message) &&
-+		    (drvdata->mute_pending || drvdata->power_notify_pending ||
-+		     drvdata->discovery_pending)) {
-+			unsigned long delay;
-+
-+			if (drvdata->power_notify_pending && drvdata->connected)
-+				delay = wake_delay;
-+			else if (drvdata->connected && !drvdata->battery_valid)
-+				delay = retry_delay;
-+			else if (drvdata->discovery_pending)
-+				delay = wake_delay;
-+			else
-+				delay = poll_delay;
-+
-+			hyperx_stinger_resume_locked(drvdata, delay, false,
-+						     false);
-+			spin_unlock_irqrestore(&drvdata->lock, flags);
-+			return -EBUSY;
-+		}
-+		if (!PMSG_IS_AUTO(message))
-+			drvdata->mute_pending = false;
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+	}
-+
-+	return 0;
-+}
-+
-+static int hyperx_resume(struct hid_device *hdev)
-+{
-+	struct hyperx_drvdata *drvdata = hid_get_drvdata(hdev);
-+	unsigned long wake_delay =
-+		msecs_to_jiffies(HYPERX_STINGER_WAKE_DELAY_MS);
-+	unsigned long flags;
-+
-+	if (drvdata->type == HYPERX_STINGER_CORE_WL) {
-+		spin_lock_irqsave(&drvdata->lock, flags);
-+		drvdata->miss_count = 0;
-+		drvdata->discovery_retries = 0;
-+		hyperx_stinger_resume_locked(drvdata, wake_delay, true, true);
-+		spin_unlock_irqrestore(&drvdata->lock, flags);
-+	}
-+
-+	return 0;
-+}
-+#endif
-+
- static const struct hid_device_id hyperx_devices[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_HP,
- 			 USB_PRODUCT_ID_HP_HYPERX_QUADCAST_2),
-@@ -309,6 +919,11 @@ static struct hid_driver hyperx_driver = {
- 	.remove			= hyperx_remove,
- 	.input_configured	= hyperx_input_configured,
- 	.raw_event		= hyperx_raw_event,
-+#ifdef CONFIG_PM
-+	.suspend		= hyperx_suspend,
-+	.resume			= hyperx_resume,
-+	.reset_resume		= hyperx_resume,
-+#endif
- };
- module_hid_driver(hyperx_driver);
- 
+ static const struct hid_device_id msi_devices[] = {
 
+base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+prerequisite-patch-id: bae50e633748888fca9c5aedcb777de0b274a944
+prerequisite-patch-id: 8888edd7499f0d6413a5e5f51cf203b715029385
+prerequisite-patch-id: 7908fb16942f1fa6caf01fe98f577039704a6b50
+prerequisite-patch-id: 194da220e32ae1b91e0c0cdf5ab6d66257f4652d
+prerequisite-patch-id: 9ed572e9c61d64714554218f9e41b8a539d0b863
+prerequisite-patch-id: 1c9ae613174c374ed15648f67145db5c2c057788
+prerequisite-patch-id: 2b071037a86a2301855e60c235328619710db8f3
+prerequisite-patch-id: bf1bedeb1dbecb7083a42de5530727636abb4e1c
+prerequisite-patch-id: 6378ddb3a60f8dd9936d22217577ea4719c50df4
 -- 
 2.56.1
-
 

@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797767247;
-	b=LHZR5E0yyEV68xfkHmHsWLgWx0wE3a7Po6xyv+asB+CfxnVb8OnNSYEJdnLqAnyNczhE
-	 /cTH4D7j4k4RHilzB/4EHkox8Kir7WvqACob47dNXOyHp+nuPrcScNJQSx9wzMqbeJA3v
-	 aBNGz3Yrbm1eaOdaETWHeY+V4PaWAMMIJv7zavOz358UVCip1htBXEOkXRcjJ9fftyScr
-	 Od6RV/c75l9qG4ngcJBk/EKCmLMAdg7jG+tgt0F9J0aDisjgvhDUB172vrdcKJmgE6sEh
-	 PRHckIiibh/UmG69OHhc6zQKu53o4UkhDQZOa2IkRDfWkk+c57R6F+8L8JCuqXYU0iA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797767247;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=ysgG8SOyYlftoyxhRBdu/jNS8uLzYkuLct0OofR2wwg=;
-	b=jtcQCr8i3+jpTfeayWVKgRaWsx50u+925U+bJD1asi0MzFrzTJMzdf8cW+v//bfGGrv8
-	 HhuyTJGsfp0NNXE0R4IShBMZco9EaiDpR972j0/Ny5lHCucEFwEsTG3WjVAsONSMaC/v6
-	 gQylAiB2u19G+ogOrGjE+bCvsHGv6MaBKN9VA3hjtYyGLx7tHYP8oGhcwvjOJYQQ+IReg
-	 VHl+/xJrZ1fVyRD3J4qOJ6//ras+/7bt/SgLuirmy+AUGncuFy6KmVHvqemTadoINKZWG
-	 e6FXJLAuxzJ5/8nRQ6eIpvoVyqdjoTWJ4Vy91iEzc17td2AhMhCdtX89QsINhBdnh+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=VA6jyNuM;
-	arc=none smtp.remote-ip=212.77.101.11
-Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797773593;
+	b=MhLOYqsIfaIU280S8d3QVxl8uEN6pjW5lgJNsjg2PgwUHFo8nh/+NTx5rUM2mEgFxi03
+	 /7WjJM3hYzSpsh0irHR2lIrQ2Q1/tr6zE1SLenr9zmGKMUBMQVTgOsTeZ2TuAYJWPikhE
+	 3arWPdOKJ3GqNTeohpX/F7XNtyUJktwaOELOLMu79oY267wrlt7I7ioT/YDUzzRog28am
+	 SrQKf4G+3QbAgaxRbhdPyUR8wlafsgHlFooIss9dRK0ZfEVOddDARmrvGy2ZN5I6IYsOV
+	 ev4BOVOOr3wmtonaWiyPCskldfmu6fXaJf8RMWp0vu0H5s6iFCMp5273ZvirEi7FJvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cGUmRFUbuEYfqmXsyxHSjPWK6o5iS6UQCL2ItkYKrss=;
+	b=48Iq6aTDTJ+gL270v/16hg6fWD06Xzf4cSp41P51ZuUQSpR/0izB1vZIgCSzjRGhszOn
+	 cEBI2LVJ4z5VsQd4uY0jlrv/Bfqhib8Gw8PmNqCwlAqbBv0ct+VJqusxb1yVlZ35B8RyP
+	 GD7IjaqzLs+Xg1z29q/2/xaxQPP2+vSOUJIim+T2MttTGbenEoN1i/UsZ2VHGZuibYdRn
+	 IH1AhHWEdfR3hSrm7Qzqb3tOuGyAodv0NRnhWjBCqQB3zS/HDqIYDR2klGiNgy8gzyO/5
+	 hTioA696+YOp81vmjsJyQQJrM1so4h3HyUCE0wPNBwWOBjwYPxLwMuqZwkFkbz4bouw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=hifiphile.com;
+	spf=pass smtp.mailfrom=hifiphile.com;
+	dkim=pass header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=E6EtSe9f;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F98C606A325
-	for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 11:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F98C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A73D606A336
+	for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 13:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A73D606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hifiphile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hifiphile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=VA6jyNuM
-Received: (wp-smtpd smtp.wp.pl 40918 invoked from network); 20 Dec 2026 12:47:15 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1797767236; bh=ysgG8SOyYlftoyxhRBdu/jNS8uLzYkuLct0OofR2wwg=;
-          h=From:To:Cc:Subject;
-          b=VA6jyNuM+13+qHoVFY0xUJ2mSaXDkkg9ay3vDxuQOC+4CHMySFfa1gpxBMunXUwCi
-           6EupsKrdM7jRjy/82ShRn1JTZcuFAOwLuZehiIYoJV41i87p876A3rM5eteybD1u7G
-           wUhK5Ec4nAxWLQU80hhZq4yHNqGJ6KmsjcHnGUmbqOoxCQvSGo48KaL4N7KKdi8Zk1
-           PT9frtNgWV3qQLwmvWIK8EEXKmcr6qjGIjsLTzWtjuc421QyKqy414V0bUR8uj+XTi
-           CYppWg/R3q+ABhBSWz5SS8xZjdhTZhPmFGB0iXSFiaPtJtffhjPTdXUXzQWwYJLytc
-           /7ytNLq6B/LOA==
-Received: from monika-vivobook (user-46-112-222-142.play-internet.pl [46.112.222.142])
-          (envelope-sender <mikolaj.q@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP; 20 Dec 2026 12:47:15 +0100
-From: =?UTF-8?q?Miko=C5=82aj=20Kuligowski?= <mikolaj.q@wp.pl>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] HID: i2c-hid: add NO_IRQ_AFTER_RESET quirk for ASUS ITE5570
-Date: Sun, 20 Dec 2026 12:47:01 +0100
-Message-ID: <20261220114701.9056-1-mikolaj.q@wp.pl>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=E6EtSe9f
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so2267989e87.0
+        for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 05:33:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797773590; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mCH9o1J1L0QSGLhktJpSw/6aYAGQ0v1DiCqWzjs4CHROwJKY0pE+s4HP3v3HghdtH1
+         vzInq++r+VCT/+QwfCJu8D99mK1AzxLCI27eMbbS9ebXQuTXXcaHFKH0r1S6MgffeVH7
+         zxA+mp47UXzSnD8PoRb/VDmKx+KN27PII6SEOWX4W6eh+rS/JH3fAJePY5djPG7YE6l/
+         O04EUyAoet7hkDCWOsjWtzecx4VQsMbaJi/4m5TUOl7nNt9GQ94YKg6BQqIoodRQJjO7
+         67K2DJgACsw5W74t2YwYG0MTcvk3CWyoB/rVfGVPi9en0ul2hsW+G4PxUwnCxwz/1CMe
+         5BNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cGUmRFUbuEYfqmXsyxHSjPWK6o5iS6UQCL2ItkYKrss=;
+        fh=MoG2+Q/Uc19RymufsieDejB4/C1jETYE1PcKK2Gnbzg=;
+        b=U0gFPKrKqxgVlzu23Do09iYsRh7pA8HBlx1yF4yFY5mOmwnTDREjfRVPR3U1aCm/hI
+         BMbUPdmVZLK6upGhy/s/iwsILqieDDuHt5uUfOJn6cdkinnam+OKsN4w6kbhqMI1Bv44
+         XqtVk7iByknrQLHoJpx2SzAES0wbowWqn34c0DtpiUxn7nzPA8gfEbChivVb2O2DZ2A5
+         4FaUAEnmpgnyZDZBiufdQsyQ/YC8Jt/vOwyR+36uysZXWBvBS6cBnUFYV4aUyRDIPpsy
+         AVLbFiu97J+2obMs4V2Ly8RMeyef5yehxFKtcwO2Wt6GGyTmT1bmKEvwQNDjI3SOGnRt
+         BZ0Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hifiphile.com; s=google; t=1797773590; x=1798378390; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cGUmRFUbuEYfqmXsyxHSjPWK6o5iS6UQCL2ItkYKrss=;
+        b=E6EtSe9f110pxl9B2uuOcaPrS9HWtgetBQm8KQuMZimDPY+RcAaSyBVBPVF9919qx/
+         W3gI+L3dUpWhPbwo9dqeu+wX9Q4MKK03bAw/t6ZPCQ3vcfKoWKejtNFESbp/GEnOABdD
+         1pIUA3OEiWwOYJO5D/DPnxaXwZtVvarfdJcTmTrAxxnO3gZwWrQPbJ4NP8O4Nrz36BKI
+         QAOT35vbuQ6RACSdNi81F7Uv+XmtUrYaFNXKLqypCLOX33l+qAaC4H968D4uG3wP3R0Q
+         aWr7+XEO5FfZZrvJ2qD5cfVah7gnBAkHtPbUl4aY86b2/huoXtXhcTWlirLF/1IthVVB
+         urrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797773590; x=1798378390;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cGUmRFUbuEYfqmXsyxHSjPWK6o5iS6UQCL2ItkYKrss=;
+        b=dmrERZ112r8sVy5wOHU8l9ncD3FwJC55N/TA+KH1TFE+nT3Z/1rT8hW0zAQpou/Ov1
+         JKOwYBoMuX8FpHJV0KlEDFMPUwPnEcOZq6oDEZwITgJzEbcpSWNYIPbO5cj/uLA1iaVk
+         tcv12PxiiPoZiZEO3kMlDEXnjgSyO5tg/4CcpiGeWAP/25Mj+JYG3o6XgAwZo2/3g5yc
+         keXN8aPY0tSbV4GvzfxkFemKknpdNM2uQrHvLhsdavkZvsnWjylj9mLyOtDDovkfXKMf
+         i7scdISvOGApjRkCU4dGYwHoWOihhnf6zJKYDm7ixdF0DhaVjgUv3NUfpJycORDy8AbK
+         BPVA==
+X-Forwarded-Encrypted: i=1; AL+hErFQJ8AagLltpo9ltV7aj8y/uLjaf3NExueIaDKVJ0bBBxo6MleIUvtPMJqYc9dwm3TkNOI9mdDuOtTi/w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmABlmTNJDwSQgeYvjM34jGF6JBHVhZ9tKs+Nxr3udMEGdReG3
+	qqHSVOIeaJf8EnSpYnsIoflNv0Sm1XUtO2SWaJ/HbJ7NN4yHqi6iO6CcFD9yNhuoI4Ty2tW1KHY
+	PgdOu8PtXTD+DkEiPWMLUa4jrOyPhHXJ5emvXplB+bg==
+X-Gm-Gg: AZFdTZeeFYL5QdmbEvtAv56HkKPF73GUO40HfYxHgU0wxL+ioiywBkhlQGQRxAJwsKN
+	SAPw0CZ9moK7FCKMn7IEwxeV/A3qFm0RQgJoVJErE1XL8s2jw42GuF02Nrx9tSpzseNqy+bE1Gj
+	jor+nKNEMmzstyZuPghGbnXHJQP1GOQ7yTq3WNDX9ERLXjVShTzN+Q7RhO+s1g221J2kg6wGytw
+	B4SVw15t0OIUamENKG9v/L1w8v0cJ3h2CRgbMYqhKcJ8Ep28diwyCvwaYydf3vnbhyHLgP4AjWQ
+	OrsySsIL7s9xKszK2p0FW8d0glMqreq3fESHgOc5aN7KBnJzisLzUmygViA8AK9D0Nyk8tzBsk9
+	G8mwpoHYI7OffUCr4MBiO0WrxnhW4khnGUzGVe6w9UXZbr7LMRZq8SYg7O890Ep5DkQSGUF9wbq
+	SHOoPNPl0Pw+hhkw==
+X-Received: by 2002:a05:6512:3d87:b0:5c3:9936:bad1 with SMTP id
+ 2adb3069b0e04-5c580a43394mr1163515e87.42.1797773589814; Sun, 20 Dec 2026
+ 05:33:09 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -64,68 +105,39 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-WP-MailID: 14e67f7583e40b9b1557299dc1219dee
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [oXOk]                               
+References: <2026121639-surrender-nimbly-dc51@gregkh> <20261216161551.1120431-1-admin@hifiphile.com>
+ <ayK-cabdeW4cXc6n@google.com> <ayLBOfO01IvIcyfv@google.com>
+ <2af4ce31dc8fabe50d7ce1c6c363a14a@gmail.com> <CA+GyqeY7GaS-teamGNV=9BGW3OSfKN3atMgrNQ47-6F994yGCQ@mail.gmail.com>
+In-Reply-To: <CA+GyqeY7GaS-teamGNV=9BGW3OSfKN3atMgrNQ47-6F994yGCQ@mail.gmail.com>
+From: Zixun LI <admin@hifiphile.com>
+Date: Sun, 20 Dec 2026 14:32:53 +0100
+X-Gm-Features: Aa3M54qKoklTATLbWc3aekh-aHm_Y6D2kYnYShJd9yrk3yCgf_QbJPP9jV24u7w
+Message-ID: <CA+GyqebcOGmLEkTVFRBD1wJqu3AvJjmhLC3pwDeHNEoEV+T1hQ@mail.gmail.com>
+Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Samuel Thibault <samuel.thibault@ens-lyon.org>, Lee Jones <lee@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, linux-serial@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The ITE5570 I2C HID controller (0b05:5570) in the ASUS Vivobook S14
-(M5406WA), which drives the keyboard RGB lighting, never raises its
-interrupt after a reset. The interrupt count stays at 0 for the whole
-uptime, so i2c_hid_finish_hwreset() waits for the full timeout on every
-boot and logs "device did not ack reset within 1000 ms".
+> On Thu, Dec 17, 2026 at 7:05=E2=80=AFAM Dmitry Torokhov
+> <dmitry.torokhov@gmail.com> wrote:
+> >
+> > I put together a patch below following this approach instead of scoping
+> > kbd_start() to a single device.
+> >
 
-The delay is not confined to this driver. i2c-hid-acpi probes
-asynchronously, and do_init_module() calls async_synchronize_full() for
-every module that did not request async probing itself. Modules loaded
-during that second therefore block until the probe finishes. On this
-laptop that includes vfat, needed to mount the ESP, and amdgpu.
+I've tested your patch and it works well on both Wayland and Xorg.
 
-Add the device to the quirk table. With the same entry in the i2c-hid
-module of a 7.3 distribution kernel, amdgpu finishes initializing
-2.65-2.68 s after kernel start instead of 3.72-3.86 s.
+Tested-by: Zixun LI <admin@hifiphile.com>
 
-Boot tested on the M5406WA with hid.git for-next (7.4-rc4): the timeout
-message is gone, the device is registered and the keyboard lighting
-works.
+My LLM checked your patch and raised a concern about programs who set the
+LEDs with KDSETLED such as SDL, a keyboard that is connected or released
+afterwards keeps its own LEDs instead of showing the ones set with KDSETLED=
+.
 
-Assisted by LLM: a coding assistant was used to trace the delay, write
-the change and draft this changelog.
-
-Signed-off-by: Mikołaj Kuligowski <mikolaj.q@wp.pl>
----
-Not tested on for-next: suspend/resume. The quirk table entry has been in
-daily use with the distribution kernel since November.
-
- drivers/hid/hid-ids.h              | 1 +
- drivers/hid/i2c-hid/i2c-hid-core.c | 2 ++
- 2 files changed, 3 insertions(+)
-
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 9134e3ef7..8d0238824 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -227,6 +227,7 @@
- #define USB_DEVICE_ID_ASUSTEK_I2C_KEYBOARD	0x8585
- #define USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_KEYBOARD	0x4b42
- #define USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD	0x0101
-+#define USB_DEVICE_ID_ASUSTEK_I2C_ITE5570	0x5570
- #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1 0x1854
- #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD2 0x1837
- #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD3 0x1822
-diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
-index bf54c6102..d0e04eafb 100644
---- a/drivers/hid/i2c-hid/i2c-hid-core.c
-+++ b/drivers/hid/i2c-hid/i2c-hid-core.c
-@@ -157,6 +157,8 @@ static const struct i2c_hid_quirks {
- 		 I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME },
- 	{ I2C_VENDOR_ID_BLTP, I2C_PRODUCT_ID_BLTP7853,
- 		I2C_HID_QUIRK_NO_IRQ_AFTER_RESET },
-+	{ USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_I2C_ITE5570,
-+		I2C_HID_QUIRK_NO_IRQ_AFTER_RESET },
- 	{ 0, 0 }
- };
- 
-
-base-commit: 05d8c8475bbbe25471dce23ae7198321c11dc6fc
+Thanks,
+Zixun

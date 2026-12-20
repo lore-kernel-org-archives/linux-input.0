@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797750162;
-	b=igF33iGTV6033j/5LBwbWmH4sgjQuU6rgol8FHSF8+ZLLXP1b1F2NwcxGUpTvtPIWGU8
-	 GCIKLOydc8Z/yKnKUxqXZ79z3c+cQDsvtB5PfEqcHy5cQKc5fMogco614v9Wp+0EMNRzO
-	 dyADotDCjMBOZGQWUBeW1eg7mpE9sMQGgW6FNpDuV9oCMiNKGFnI9p4nsnGaOzyV9SkWT
-	 8+AMxiH1n3CZZRwo7GdFHytSjwOrqWiPPEGbKqOc/N+gbHLWrZijCOCw4Wppg32h6kr1y
-	 rJ6lH7COgTmbsIZ1toHimCLtT/5qMOyVZ6MPx+HucH+3rvzG7Dtb0nGolBqGoZdCEYg==
+	t=1797750168;
+	b=BjhZ304jKShngTSa9c9MOUD34xyxJLti95X96OwL3lmHo/1hxFjal9WZXuyhgmoazGK6
+	 wQeYL6JycAu2tqs3NDtwcYJCvK/N1bmAZNDiLIm6Ndf0oCls7EPorX+vZBCD0fwnrHbkl
+	 yM/K/5zJ8vKJDDFyCpU44TiJkvdRk3seoMIAgomfzajOGpTIbnhX/tLqBSdR7tL8QqUen
+	 3mR8jyUPmFDydGAvpJYVmXQVwW1wI1E0ptxYg03MH/sNZICuUuZVLVCIfzRKWbIjRebPj
+	 byAb6HqaI53MCI1dSIWKLNp0DGiHENHiXqFOpSiOYlwXVj8uIwY+ScnOB4PngIB88Wg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797750162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797750168;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KvgcZME5HPoE/qeayUnoXaIhsFTkGby42Mu6WKPIVpY=;
-	b=0ONOFOsZhvxINc2p0y12vfLxozUYh9gGF8DHXpzK8r5PCCT73W2Xcy7YKC308Qqg0zfH
-	 3CTbk0l1nR13JQAoi3f2Xuvs1cpGRCSVGOdcSclEET3ZGWalpAn03c21bZtqAJieH454R
-	 pelG6ICtqRJvnIZccbuS0MwMJ7ZfhlV3iknaDthcHLgWDZ5Xl9Np0BQ/ZvrKo3HjRzy0t
-	 LxNOy7y1JjXOtJEjFui5sOR3ZscVU2LSan/pgGABA0bmjvzvBGBmo0ZOQ+vYJobOXYOxa
-	 hLQNNf2TuUKh2vwYDKB9x94BiICowazcVVzplu9AYEZK9RCUC0jumKUUJopg3D9yXzg==
+	bh=EDoGPKELBrjjXmAt5YhWl1KjRqEHm9HW5lJDRGwefDk=;
+	b=0/MDfY9Kw3rT8QTjWRBdb5ceEjbCcF/g0TRE+CdJTJ4izjvlzrVhoYxlMJKPvcPQ2S2n
+	 374jH3jq88Z3BdKCKWFD5OnuURvwjpEnniPZc2rSn8rVBH72tKdScJp0IC7x7FojU7ZTo
+	 3MDT6MCgNDaUKyFC7XQEsgQgO5nHscm09et3oXEIeq1UxpK9V1EFyUscgJ84FG81tfjkq
+	 5UqMbpkc9PFLRQg5pl9Rc5M8KuZrkFYSN0PV9Ah8Fq4lQTC/1iniflN/4S8jVE8rDWb9R
+	 xaeHB5aRpPp7b/yYPZrs72Y3kC3tWrHK1XbjQW4S1yW6rxV624EWaKpRFV68f5kyExQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afyBnxOP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUluj8tQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A34606A6B2;
-	Sun, 20 Dec 2026 07:02:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452A660A3822;
+	Sun, 20 Dec 2026 07:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afyBnxOP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUluj8tQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797750162;
-	b=CEIm2V29anr4o6BYED2E0jjvmKpxUIf4gGyk5iZrCWCogyzmF5KzmbWtl9VYKsA/fIRL
-	 l2tuhTdl3LzE/a8ad/MYyQrdYET9RoS3c/Tc5BrdNbVCx/BWyk1nF7Bc0FKqrEaBImB9y
-	 rPnts2wvlR3hwQPuRKEBcs+kesQpI3luqShZDMcZvddQ+0pyeFMcqc4JR8DwoiE1rbgCj
-	 PTbJyzx3wtshgbS4FWXq9rhXTgnVaRaeO9v1nVHvdxTFaF3XHEYZApLeBtFOMXt3NiU77
-	 E9T70DFCSqsjcRX132BoZ3SxE6J3zT4EwedmsT11WwqS+7cJIw4ohioqKsr6cxRRO0A==
+	t=1797750167;
+	b=1EMlafYN4xbEtl4DGkjFrb7Bkn7Lbv6jk5FWAiuMaEZzH2/hzgskSaXFvqUpQmIOxV4k
+	 Oec0qvoRFkyRFjLswQ4ir8d3NqCSzEMU0gAgFpoahTjQd0Hgq7PppD60Kptdi06HlMVfn
+	 SmHioyYKrXdVzsDcUujWqvYAFLxIqLk6jFM1qOq8CPSJh5utEPYuej3traqHcmnBfodoR
+	 2jkMw3QcBHCCbNteaNyXnzjs2XSxVKxm87/z8L1ntxC0KmpI7MQcZFNIfkgojHOdKi00f
+	 dJq3Pdu+AWU3feewMFaFoQh4Ab1I8tt7urlAue9sGzX9kyghO6lEpCHnYaWNwqz3b8A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797750162;
+	c=relaxed/relaxed; t=1797750167;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KvgcZME5HPoE/qeayUnoXaIhsFTkGby42Mu6WKPIVpY=;
-	b=B3+qOgvy4MleU6gUZQfn9h4qzN1scbbjK6bUylT7IplIxBdRQ1jY8XncYCwV9ZzdLJTj
-	 Occ9vYebrxdkOH+YfZlWJcgae2+LynalUx/iet8WXR1QvBE9Pi1Pg29FXzhP+zcMJLOdv
-	 5JXqbC8aNLmQw8tMBHsX5/173g3lqaLdTB+o6TCKkf5uxw4mQ2yJIbaib8xCkpfVnz85w
-	 Q+PiF5+s8J5JfjRekKr8tErnvd8hTvmsfu/TirJa/Kg1QmtkN2ZZoNbvbQQcMvJCQoE5Q
-	 6mGANCB1T21+13A44xxZja7FyoMW0L9CBEFxvdOQ4DSyFv7/imJxMh8jq8xW2C/3JeQ==
+	bh=EDoGPKELBrjjXmAt5YhWl1KjRqEHm9HW5lJDRGwefDk=;
+	b=kMpSvqiHEahrC6Hzjr+L9HcWUPLB19yqcm96Wn92US0e+DCKtHBSaa5kMYZRNER44xY2
+	 Wq+WhCmMn3Fb6y7EpHDK0kfvAc928FQeaYed4fQR4D54+evAkpcBarcg0sz9zpBRAI4v/
+	 0bsfB1pIjl92vdQ8D+niG4HodC2oOQ7Dx5VHQLOQz5rZhlA1JQuzx29ZtXOEBmqQ3ivih
+	 WPMPiz2aREjiVbnB8Cl2+MBK3rh6tIGZ+ELVut9+XwrZTML9dWUznMg5xVI/ECH18ny44
+	 BRhPeNZfKaSYWpD4gJFdCo82m63Gq3eCTUFiiISy75MbCYuJer+5Ac6C7J7GGGfNjaQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 458BB1F00AC4;
-	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DD6A61F000DB;
+	Sun, 20 Dec 2026 07:02:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797750162;
-	bh=KvgcZME5HPoE/qeayUnoXaIhsFTkGby42Mu6WKPIVpY=;
+	s=k20260515; t=1797750167;
+	bh=EDoGPKELBrjjXmAt5YhWl1KjRqEHm9HW5lJDRGwefDk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=afyBnxOPurVVLoh+CD+0IozOtLtYqOfR3c6kDKi+pDHxmUPvXdumLadTPE++pHc6v
-	 XuuXGlI7izc+x7KQExseCzV+RkABVChJYOXq6X5RfuWcNMC6Y0TJlSveCmVCqGrRc/
-	 A3QyNUQX980Wl79TVB2793NLI5m8ra07hFqeS7Dto8yqfVj6zEeMr2gfTPI7m/5OmZ
-	 rgn/xTF5NCIJkfce3gxjfVhy7OgXAqm3LUoRmeOo0ut1ICMZxHR8GOR/ZhbHtzQGf4
-	 Vd1C0Krvc32ytiDwMPlMLyP5eX/25CQsYvSOEcoZV21ZFI8ZHRd4vPIqO45bHaZFFy
-	 +hgcr+n65/OSA==
+	b=bUluj8tQdDbZHCklmFinKYfU9j3/80u/7QoLC6xjgTZKTn80HxzFoxqk8AsYq4O5e
+	 7g+lnb+nw93tK1yKTLPgeTm+r6rHOGn231PQfhni8Ss8BiP+jOlHHjggUaEcABxTPt
+	 tpgv+qEBg237h4cmoDGgbeDgHIhdWmq1FHKdF0Q9lyQhbLg1ptNbxDc2pHCu4oYlVq
+	 jb3Bz/d27ynFCSxWadNgi+lEmk/iPtl0b39bWl8eDMCrY4QAhdnx8u2I5PXSfD9ypx
+	 Cmrr/WFkqL+7jipmzGiPML54CLeohD4bSlPUi6b12ow6OvR6Q0FH+TwMk7Tcl94PVk
+	 3rCGK21zc5bGQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BF60B55B6A;
-	Sun, 20 Dec 2026 07:02:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E38B755B8A;
+	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
 From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 16:02:34 +0900
-Subject: [PATCH RFC v4 04/13] irqchip/at550: Add SiRF AT550 interrupt
- controller driver
+Date: Sun, 20 Dec 2026 16:02:43 +0900
+Subject: [PATCH RFC v4 13/13] ARM: configs: add at550_defconfig
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-at550-rfc-v1-v4-4-15a6f2a10d4e@gmail.com>
+Message-Id: <20261220-at550-rfc-v1-v4-13-15a6f2a10d4e@gmail.com>
 References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 In-Reply-To: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
@@ -103,11 +102,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
  Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=6617;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=2043;
  i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
- bh=e/Z4djBFiMPyUMgWLQhzxHqoAmEkx1aZ/AUQJiOPKac=;
- b=T2K9g61YHrOM8lPEhvJNWPvx8RTUJO8FfqWSy6cgpIIpqXiKQVfEOQ/auw9sX7ZVNiffPikpL
- iBnvXk6YCFnDagQNM7rSY/wmS8IiZ/owE+WjyZd8pIHra8JqGuAAdBr
+ bh=pMke0imoJchV0ULfBw7Dw5Vuko1MgRapuxPRcWPCC48=;
+ b=erdiTGjaN1mTpNDmMtpJU8LQbOAduTICiD+x+EpB99S59eHbP4lpAr3ILrr4x32bN0UkpVc8w
+ mHuNlOqjMBwAoX1q2rugTXzW4nY/QeavXTUYrfexjCtIndRveX3zSXJ
 X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
  pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
 X-Endpoint-Received: by B4 Relay for
@@ -118,228 +117,70 @@ Content-Transfer-Encoding: 7bit
 
 From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 
-The SiRF AT550 is an ARM1136 based SoC. Its interrupt controller is the
-root interrupt controller and drives the IRQ and FIQ inputs of the CPU.
-
-It handles 64 level-sensitive sources in two banks of 32. Each source has
-an enable bit in a mask register and a bit in a level register which
-selects the IRQ or the FIQ output. The number of a pending source is read
-from an ID register, which reads as 0xff when no enabled source is
-pending. The controller also has a separate set of mask registers for the
-DSP side, which this driver does not touch.
-
-Linux does not use FIQ. Route all sources to IRQ, mask them at
-initialization and dispatch through a linear domain from the root
-handler. As nothing else identifies the block, check the chip ID before
-writing to it.
+Add a minimal defconfig for the SiRF AT550 / YPL514si enabling
+ARCH_MULTI_V6, ARCH_AT550, FB_SIMPLE, TOUCHSCREEN_AT550,
+MMC_SDHCI_AT550, and VFAT/initramfs support while disabling
+ARCH_MULTI_V7 and unvalidated SUSPEND.
 
 Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 ---
- MAINTAINERS                 |   1 +
- drivers/irqchip/Kconfig     |   5 ++
- drivers/irqchip/Makefile    |   1 +
- drivers/irqchip/irq-at550.c | 153 ++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 160 insertions(+)
+ MAINTAINERS                      |  1 +
+ arch/arm/configs/at550_defconfig | 35 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index e052d9dde..354466e29 100644
+index c6f0f3fb6..d5a7e78ff 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -25852,6 +25852,7 @@ M:	Yuugo Yoneda <yogo.0917.sabu@gmail.com>
- S:	Odd Fixes
- F:	Documentation/devicetree/bindings/arm/sirf,at550.yaml
- F:	Documentation/devicetree/bindings/interrupt-controller/sirf,at550-intc.yaml
-+F:	drivers/irqchip/irq-at550.c
- 
- SIS 190 ETHERNET DRIVER
- M:	Francois Romieu <romieu@fr.zoreil.com>
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 136bab41f..a125e6895 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -127,6 +127,11 @@ config ASPEED_AST2700_INTC_TEST
- 
- 	  If unsure, say N.
- 
-+config AT550_IRQ
-+	bool
-+	depends on ARM
-+	select IRQ_DOMAIN
-+
- config ATMEL_AIC_IRQ
- 	bool
- 	select GENERIC_IRQ_CHIP
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index 16a5fd126..a18a3a9e0 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -3,6 +3,7 @@ obj-$(CONFIG_IRQCHIP)			+= irqchip.o
- 
- obj-$(CONFIG_AL_FIC)			+= irq-al-fic.o
- obj-$(CONFIG_ALPINE_MSI)		+= irq-alpine-msi.o
-+obj-$(CONFIG_AT550_IRQ)			+= irq-at550.o
- obj-$(CONFIG_ATH79)			+= irq-ath79-cpu.o
- obj-$(CONFIG_ATH79)			+= irq-ath79-misc.o
- obj-$(CONFIG_ARCH_BCM2835)		+= irq-bcm2835.o
-diff --git a/drivers/irqchip/irq-at550.c b/drivers/irqchip/irq-at550.c
+@@ -25857,6 +25857,7 @@ F:	Documentation/devicetree/bindings/interrupt-controller/sirf,at550-intc.yaml
+ F:	Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
+ F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
+ F:	arch/arm/boot/dts/sirf/at550*
++F:	arch/arm/configs/at550_defconfig
+ F:	arch/arm/mach-at550/
+ F:	drivers/clocksource/timer-at550.c
+ F:	drivers/input/touchscreen/at550-ts.c
+diff --git a/arch/arm/configs/at550_defconfig b/arch/arm/configs/at550_defconfig
 new file mode 100644
-index 000000000..533d07afb
+index 000000000..95d32f2c9
 --- /dev/null
-+++ b/drivers/irqchip/irq-at550.c
-@@ -0,0 +1,153 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SiRF AT550 interrupt controller
-+ *
-+ * 64 level-sensitive sources in two banks of 32. A set bit in a MASK
-+ * register enables a source, a clear bit in a LEVEL register routes it to
-+ * the IRQ instead of the FIQ output. IRQ_ID holds the number of a pending
-+ * source, or AT550_IRQ_ID_NONE if no enabled source is pending.
-+ */
-+
-+#define pr_fmt(fmt) "at550-intc: " fmt
-+
-+#include <linux/bits.h>
-+#include <linux/io.h>
-+#include <linux/irq.h>
-+#include <linux/irqchip.h>
-+#include <linux/irqdomain.h>
-+#include <linux/of_address.h>
-+#include <linux/printk.h>
-+
-+#include <asm/exception.h>
-+
-+#define AT550_IRQ_COUNT		64
-+#define AT550_IRQS_PER_BANK	32
-+
-+#define AT550_MASK(bank)	(0x18 + (bank) * 4)
-+#define AT550_LEVEL(bank)	(0x20 + (bank) * 4)
-+#define AT550_CHIP_ID		0x34
-+#define AT550_IRQ_ID		0x38
-+
-+#define AT550_CHIP_ID_MASK	GENMASK(15, 0)
-+#define AT550_CHIP_ID_AT550	0x1230
-+
-+#define AT550_IRQ_ID_MASK	GENMASK(7, 0)
-+#define AT550_IRQ_ID_NONE	0xff
-+
-+static void __iomem *at550_intc;
-+static struct irq_domain *at550_domain;
-+
-+static void __iomem *at550_mask_reg(irq_hw_number_t hwirq)
-+{
-+	return at550_intc + AT550_MASK(hwirq / AT550_IRQS_PER_BANK);
-+}
-+
-+static void at550_irq_mask(struct irq_data *d)
-+{
-+	void __iomem *reg = at550_mask_reg(d->hwirq);
-+
-+	writel(readl(reg) & ~BIT(d->hwirq % AT550_IRQS_PER_BANK), reg);
-+}
-+
-+static void at550_irq_unmask(struct irq_data *d)
-+{
-+	void __iomem *reg = at550_mask_reg(d->hwirq);
-+
-+	writel(readl(reg) | BIT(d->hwirq % AT550_IRQS_PER_BANK), reg);
-+}
-+
-+static const struct irq_chip at550_chip = {
-+	.name		= "at550-intc",
-+	.irq_mask	= at550_irq_mask,
-+	.irq_unmask	= at550_irq_unmask,
-+};
-+
-+static int at550_irq_map(struct irq_domain *d, unsigned int virq,
-+			 irq_hw_number_t hwirq)
-+{
-+	if (hwirq >= AT550_IRQ_COUNT)
-+		return -EINVAL;
-+
-+	irq_set_status_flags(virq, IRQ_LEVEL);
-+	irq_set_chip_and_handler(virq, &at550_chip, handle_level_irq);
-+	irq_set_noprobe(virq);
-+
-+	return 0;
-+}
-+
-+static const struct irq_domain_ops at550_domain_ops = {
-+	.map	= at550_irq_map,
-+	.xlate	= irq_domain_xlate_onecell,
-+};
-+
-+static void __exception_irq_entry at550_handle_irq(struct pt_regs *regs)
-+{
-+	/* Bounded, so that a source which does not deassert cannot hang the CPU */
-+	for (unsigned int i = 0; i < AT550_IRQ_COUNT; i++) {
-+		unsigned int hwirq = readl(at550_intc + AT550_IRQ_ID) & AT550_IRQ_ID_MASK;
-+
-+		if (hwirq == AT550_IRQ_ID_NONE)
-+			return;
-+
-+		if (hwirq >= AT550_IRQ_COUNT) {
-+			pr_err_ratelimited("Invalid source %u\n", hwirq);
-+			return;
-+		}
-+
-+		if (generic_handle_domain_irq(at550_domain, hwirq))
-+			return;
-+	}
-+}
-+
-+static int __init at550_irq_init(struct device_node *node,
-+				 struct device_node *parent)
-+{
-+	u32 chip_id;
-+	int ret;
-+
-+	if (parent || at550_intc)
-+		return -EINVAL;
-+
-+	at550_intc = of_iomap(node, 0);
-+	if (!at550_intc)
-+		return -ENOMEM;
-+
-+	chip_id = readl(at550_intc + AT550_CHIP_ID) & AT550_CHIP_ID_MASK;
-+	if (chip_id != AT550_CHIP_ID_AT550) {
-+		pr_err("Unexpected chip ID %#x\n", chip_id);
-+		ret = -ENODEV;
-+		goto err_unmap;
-+	}
-+
-+	/* Disable all sources, then route them to IRQ. FIQ is not used. */
-+	writel(0, at550_intc + AT550_MASK(0));
-+	writel(0, at550_intc + AT550_MASK(1));
-+	writel(0, at550_intc + AT550_LEVEL(0));
-+	writel(0, at550_intc + AT550_LEVEL(1));
-+
-+	at550_domain = irq_domain_create_linear(of_fwnode_handle(node),
-+						AT550_IRQ_COUNT,
-+						&at550_domain_ops, NULL);
-+	if (!at550_domain) {
-+		ret = -ENOMEM;
-+		goto err_unmap;
-+	}
-+
-+	ret = set_handle_irq(at550_handle_irq);
-+	if (ret)
-+		goto err_remove_domain;
-+
-+	irq_set_default_domain(at550_domain);
-+
-+	return 0;
-+
-+err_remove_domain:
-+	irq_domain_remove(at550_domain);
-+	at550_domain = NULL;
-+err_unmap:
-+	iounmap(at550_intc);
-+	at550_intc = NULL;
-+
-+	return ret;
-+}
-+IRQCHIP_DECLARE(at550, "sirf,at550-intc", at550_irq_init);
++++ b/arch/arm/configs/at550_defconfig
+@@ -0,0 +1,35 @@
++# CONFIG_LOCALVERSION_AUTO is not set
++CONFIG_SYSVIPC=y
++CONFIG_NO_HZ_IDLE=y
++CONFIG_HIGH_RES_TIMERS=y
++CONFIG_BLK_DEV_INITRD=y
++CONFIG_ARCH_MULTI_V6=y
++# CONFIG_ARCH_MULTI_V7 is not set
++CONFIG_ARCH_AT550=y
++# CONFIG_SUSPEND is not set
++CONFIG_MODULES=y
++CONFIG_MODULE_UNLOAD=y
++CONFIG_PARTITION_ADVANCED=y
++CONFIG_NET=y
++CONFIG_UNIX=y
++CONFIG_DEVTMPFS=y
++CONFIG_DEVTMPFS_MOUNT=y
++CONFIG_INPUT_EVDEV=y
++# CONFIG_INPUT_KEYBOARD is not set
++# CONFIG_INPUT_MOUSE is not set
++CONFIG_INPUT_TOUCHSCREEN=y
++CONFIG_TOUCHSCREEN_AT550=y
++CONFIG_FB=y
++CONFIG_FB_SIMPLE=y
++CONFIG_FRAMEBUFFER_CONSOLE=y
++CONFIG_MMC=y
++CONFIG_MMC_SDHCI=y
++CONFIG_MMC_SDHCI_PLTFM=y
++CONFIG_MMC_SDHCI_AT550=y
++CONFIG_VFAT_FS=y
++CONFIG_TMPFS=y
++CONFIG_NLS_CODEPAGE_437=y
++CONFIG_NLS_ISO8859_1=y
++CONFIG_NLS_UTF8=y
++CONFIG_FONTS=y
++CONFIG_FONT_8x8=y
 
 -- 
 2.56.1

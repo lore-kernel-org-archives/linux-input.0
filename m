@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797750755;
-	b=XfsFvgza5gikf7IoOjlUG49gvBBWjGLDDxvgRW/q4fxVvOwmrFgUfhLmg/od0L+vT6uW
-	 JnhDl3Mgv8fatBvZuoYTVqRQWS1CPgdhGyTIxha6WFyyMPAe9Ju/1bMBYDNkBGEYUde0e
-	 4N5foaawrfJFCDv6HC5dD9ql4xqROqqWBl0vnHVk9xPJejG9jwUaKsAr52mgCotAozBWk
-	 lPoeYYR7TgtbRljXBiTcCOVNnkqS3+v0h7RLIhZjE6TAG7yL+48tRgJvJiZg0cmvgejDm
-	 jeD2Z9qvrJQFuIuafpZyKcZcY83OeoOf6nFBme/9Ha+JHrGN1wLwcEFyJczGPGjlLnQ==
+	t=1797750796;
+	b=uv/slBScPFk2G6xZJdLSPkVtaj0tWkT930mp9VMYEZFvy8H+AbqtEQOoY3zibVvr+26t
+	 uKFnXSxcV0AxKq5T7N3bvap15nC0Fxka/OBBPwf7cXvsqdwe5ZTZE7gEW+e/GGp9TvbaA
+	 B0bUfQByCyBQLQOjFcokNwecWAuKhWpRLSTu165bZXib4iSOiNPrzo/zQnGz1p2BWd979
+	 nmOc+ztOLwijeQFicrEFm9dlH6qDky79SuoyzzRfci7z4JeJqBS4GMCpmePpY9wbHDvEa
+	 yu9h2ELfAZG6WYO3ClyPDlCFOF2nDRVHGp8NDbZhM7urpf1LSyrV78I7Xx0hAQ54yMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797750755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797750796;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=X717+gl7w5SJipcs4hVgakY4Nu3SP/R4qV62YeelEr8=;
-	b=LI3YO/yIdK02TknjVj6PpchTLl7MDiC6wOLlZgkNye4dmoQCmkE1oyE9pqdyqV0La8uD
-	 EuFgt5tW85Z/IGp3H9lCeEfk3AMeJycdD9aafbpcLs9nNXU9rQ6lJhp57JIQXecLCaXAC
-	 lcif25onsrNVMe/4G/U00vzsj4w8X1Lanr+c7c0flGH/3faLJCswMt8YFPHaodk55iLoL
-	 fN1JF+cLtpjqaaVK1iChfXfttpm9VyXvuNiADPDwGF56FV1UkgkO//X6mJXB3TCYf3Mi5
-	 o0v3fg+m/QyhdFXaAJn+rGlgnkqCPaFGDtAsFYMKy0p94pJJU/5o92aIHJ9Nf8gcgiQ==
+	bh=94P+pha5ivAJJtLGUVfWqXZrZwEcYVxcMag85QThoIU=;
+	b=ptD+eJMFa43CcOWZdD53V/khyX5Tq+vhkmPpuGqX3kwNtk99Om4oitsyKAB4Y7XuKgEw
+	 GHPZdVZoFvtOxa0mSGHhsK2GpprY7+bLMRqjte8IpmhNJ02yngS3yp3z2pvnaNXvCAwWL
+	 skjz1rqKJ7j1LKEHUZUFPx2VL3HHwEwz7zHUPdTJJCwV2420VFpXVC8eLxb//TNMQr+j0
+	 uI630Gc4R8UXOPY3VUYvfmGlltlsZ6QQcv4ncafDZDJIeZ3dMjdEDU2x3joDwXcQOuj5F
+	 /bBp1ElBJErs4qII8w2OnFhGLa2hDdDFXJtiCx9ZU/MfpoKkWbIZOZiqfek3Dzi0y1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeuCVj1H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uw8tN9x+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80CF606A31A;
-	Sun, 20 Dec 2026 07:12:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0278606A325;
+	Sun, 20 Dec 2026 07:13:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeuCVj1H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0241F000D9;
-	Sun, 20 Dec 2026 07:12:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uw8tN9x+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0511F000D9;
+	Sun, 20 Dec 2026 07:13:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797750754;
-	bh=X717+gl7w5SJipcs4hVgakY4Nu3SP/R4qV62YeelEr8=;
+	s=k20260515; t=1797750795;
+	bh=94P+pha5ivAJJtLGUVfWqXZrZwEcYVxcMag85QThoIU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LeuCVj1HTWHwpuoPEAXS/lgTzhB62yHnRA0DQmpzmKZhFI8Bnn346f2Cdms9RKz7m
-	 aEbld9Y3KL6VA0DWUE/D7aNU1zluSP5Eh3NxMZjwX14HS/8Q218Hk2uw0hF5ogafvH
-	 JU+Gza1/fCVJkI1U9hxKomW+e1QmkeTwv9oS4dnwuQOzp72Xf4ZZvNsvn7ynveK1s1
-	 RKSpqX9jFQEkby7L5OLAeiXpddGqUuv/IcbnmyEPr/6uE2tB/APETvqZsvZ4kQsEs4
-	 g/KPsnSs4oPaggYZxVHgLk5Cp2GgahW2vROSmGmx4lJrW43VsJxK3BlUa3uUK32tJ2
-	 5cgoPlS8Ko2Yw==
-Message-ID: <sashiko-outbox-280146@kernel.org>
+	b=Uw8tN9x+Bvea5mtJ6fWf8AxF69yEnrQBiJxYgwlzv7dTz09Ja3RKl+YRoyrGM5Y9V
+	 Q20LmOmLKCx4uRPR/cZ3fcHGLFEPrl9fl4MvV6z1xM3rNjU2KQ5lhMhPGkHOkfWTTd
+	 v5fxyYEouNFCw+WR/+EQnthB+hHuH2FEwkGkhlgJ1XgsWGsl+2hUmeBEtG5DuLH0dY
+	 bz46KSJPv52ObCF41NaVMLh8SwgDDwj3O/bqu27EJjSV8jKdDO864z6jzjKQ4Cchhk
+	 xNSkPlNfPpkIjuRk4nEmwOqJSWqJq9B98nqvTNfX1ShFnai6LYP6GEDT0j/pykqN1c
+	 M1xx0Wg1GnA9g==
+Message-ID: <sashiko-outbox-280148@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v4 06/13] clocksource/drivers/timer-at550: Add SiRF
- AT550 system timer driver
+Subject: Re: [PATCH RFC v4 08/13] Input: add polled SiRF AT550 resistive
+ touchscreen driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yuugo Yoneda" <yogo.0917.sabu@gmail.com>, devicetree@vger.kernel.org
 Cc: linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261220-at550-rfc-v1-v4-6-15a6f2a10d4e@gmail.com>
+In-Reply-To: <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
 References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
- <20261220-at550-rfc-v1-v4-6-15a6f2a10d4e@gmail.com>
+ <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,65 +61,70 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 07:12:34 +0000
+Date: Sun, 20 Dec 2026 07:13:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clocksource: at550_next_event() never checks elapsed target
-  for -ETIME
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] Input: at550-ts: missing INPUT_PROP_DIRECT in at550_ts_probe()
+- [Low] Input: at550-ts: touchscreen hardware not quiesced in
+  at550_ts_probe()
 --
 
-commit 106366cc82fe692d291a336af3111f9dc5b10e03
+commit fbad8b187b2d7d66111add267c155b4812ea0172
 Author: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 
-clocksource/drivers/timer-at550: Add SiRF AT550 system timer driver
+Input: add polled SiRF AT550 resistive touchscreen driver
 
-This commit adds a clocksource, sched_clock, and one-shot clockevent
-driver for the SiRF AT550 system timer.
+This commit adds a polled input driver for the SiRF AT550 resistive
+touchscreen controller, reporting BTN_TOUCH, ABS_X, and ABS_Y events.
 
-> diff --git a/drivers/clocksource/timer-at550.c b/drivers/clocksource/time=
-r-at550.c
+> diff --git a/drivers/input/touchscreen/at550-ts.c b/drivers/input/touchsc=
+reen/at550-ts.c
 > new file mode 100644
-> index 0000000000000..5dcf0dec20a38
+> index 0000000000000..80cd28047b47f
 > --- /dev/null
-> +++ b/drivers/clocksource/timer-at550.c
-> @@ -0,0 +1,174 @@
+> +++ b/drivers/input/touchscreen/at550-ts.c
 
 [ ... ]
 
-> +static int at550_next_event(unsigned long delta, struct clock_event_devi=
-ce *evt)
+> +static int at550_ts_probe(struct platform_device *pdev)
 > +{
-> +	u32 target;
-> +
-> +	writel(0, at550_timer + AT550_ENABLE);
-> +
-> +	/* Update MATCH0 first, so that a match on the old value is not left pe=
-nding */
-> +	target =3D readl(at550_timer + AT550_COUNTER) + delta;
-> +	writel(target, at550_timer + AT550_MATCH0);
-> +	writel(AT550_STATUS_MATCH0, at550_timer + AT550_STATUS);
-> +
-> +	writel(AT550_ENABLE_MATCH0, at550_timer + AT550_ENABLE);
-> +
-> +	return 0;
-> +}
 
-[Severity: Medium]
-Can at550_next_event() miss a comparator match when AT550_COUNTER
-reaches target before programming completes?
+[ ... ]
 
-If AT550_COUNTER advances to or past target before AT550_MATCH0 is
-written, the match is missed, and if it matches right after AT550_MATCH0
-is written, the following write to AT550_STATUS clears the pending
-status.
+> +	ts->ctrl1 =3D readl(ts->base + AT550_CTRL1);
+> +	ts->ctrl2 =3D readl(ts->base + AT550_CTRL2);
+> +	if ((ts->ctrl1 & ~0xffffU) || (ts->ctrl2 & ~0xc2ffU) ||
+> +	    readl(ts->base + AT550_STREAM))
+> +		return dev_err_probe(dev, -ENODEV, "unexpected TSC state\n");
 
-Because at550_next_event() always returns 0, clockevents_program_event()
-does not retry and the timer stalls until the 32-bit counter wraps.
-Re-reading AT550_COUNTER after clearing AT550_STATUS_MATCH0 and
-returning -ETIME when (s32)(target - now) <=3D 0 lets the clockevents core
-retry.
+[Severity: Low]
+Should at550_ts_probe() quiesce the touchscreen controller after saving
+ts->ctrl1 and ts->ctrl2?
+
+The validation masks accept active acquisition and interrupt bits in
+AT550_CTRL1 and AT550_CTRL2.  If boot firmware left the controller running
+or with pending AT550_INTR status, it remains active until userspace opens
+and closes the input device.
+
+Running the stop and interrupt-clear sequence from at550_ts_close() during
+probe would leave the hardware in a known idle state.
+
+[ ... ]
+
+> +	input_set_capability(input, EV_KEY, BTN_TOUCH);
+> +	input_set_abs_params(input, ABS_X, 0, 4095, 2, 0);
+> +	input_set_abs_params(input, ABS_Y, 0, 4095, 2, 0);
+> +	touchscreen_parse_properties(input, false, &ts->prop);
+
+[Severity: Low]
+Should at550_ts_probe() set INPUT_PROP_DIRECT in input->propbit?
+
+Neither touchscreen_parse_properties() nor input_register_device() sets it
+for single-touch devices, and Documentation/input/event-codes.rst says new
+touchscreen hardware should advertise it.  Without it, userspace stacks
+that rely on that property may not classify the device as a touchscreen.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-at550-rfc-=
-v1-v4-0-15a6f2a10d4e@gmail.com?part=3D6
+v1-v4-0-15a6f2a10d4e@gmail.com?part=3D8

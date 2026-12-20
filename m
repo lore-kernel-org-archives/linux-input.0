@@ -1,78 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797757629;
-	b=cSJUQxi98OqGp5IMQQjcX0k9ieiqlDL9ydBc/D/ZHdo2xpor7Qi+zS+2nS+PudKGSovx
-	 QM8CTIpqb6lyXAmaeUhRUqkeLY0HnEyDgevovbk4ktDpAzx2EvC/Fl6ChdWb2bTuHmLCP
-	 0hBf1xXx/Kp0e++/cgT3WrRI5X166RuveoTBZ4NAWV/GFaSZ6Ipm1NQjvgx8S4tauhCWs
-	 xje2zCE8iW1OfGHSMyLekwrLNmbe0kXIkWjNXihhs+7In7JxxUqOwVGQnXAKOe3gOUnIL
-	 2NSweLIUj5ciS0bMXtGLcFJXHS4GL7Blr1pccudXDgZC22N8NafskKK6o1mTsErq2AQ==
+	t=1797757960;
+	b=myRlDzcBrZ7J8Lh8L5A1Px+WlVFZwMeLTjHyC6wcZkjFhqtfswnR1y4OS6JGozut46Dt
+	 luYZJn+/6vFN9m8X3Ca/JLIL4Rdyhu3CU8ozvabP2xCRGSXTllvaD1OByTObUGKMY1cOG
+	 iWm3R7iFjYzd8+HpNDlfT3QyBpfCzo1JJsewm9uJ8cRWNZcH3qSPO3O/DTrmX7a0pemYM
+	 5cHvt2j27zeRlzUp0fr+i7HQFUO30THiGbv9AKfW1xRVv9pgMUjvc9GUfv2enorKFe75S
+	 uPcR1bcH34GS7WG5I29p5ff7lODfVEGEWegbJpF9x7lD/A56GD3aJK0BWOQqOXNI0Cw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757629;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FJ0gZyn2gxqBttC72hUjtPesrF8Iql3EdkeSaYkJV5Q=;
-	b=tez9FPr6Xk4091vopAc6LGgBW5Mc4L//0L1Up0XwOF1FpPI1S2mG1eRfEoqsgw67rKG+
-	 FwNXwb1YlPs/GXM4bKlL49uwCMqAipEY3KigN3W177UG2hktyq9LP2XOXbO75GAo2uJng
-	 9q4+D7FXJXkkjTK6T6qLnHkk701+tusmiprobmQXsRL3q6op2oJlXK8VucBYt/9XjeIsg
-	 QfrkG0o4UUbwp7Z31GLj7jdEFLR6PbTSzTZeZ0Bu8/64CbWysGZ/uku07tM8BI8HWUO5s
-	 78n8LOYeBOVtl+1FTRpa8TmNUXNfbAUqri4p+2o9hQTj1MA10p/jz2GufP/nOvZjL4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757960;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=vt9W5DA0GNKcB3PUE3VRIie/f/RUpjYe/ujLbhJIADg=;
+	b=cez2tpF/HNhCk4rn0Jcq4SGS1cWa2izecaxNl+ryO3QPuJuGdhWZw12oDLUljf7A3Env
+	 sGUz3ChuTt4FyBbkwHVeinInZcHjPqkWefc6HGrVw/PELs/d/4Jx5uTEqY6Ubqnpo/jH0
+	 W7759OEShZmMdMHOiUwQh4K1UAUZeKyPFn3eOU0toszJLCRLPTfj5x5Hdm1H8stcWmviB
+	 +3UoCSbV6Dr98Tk7WRVJNMVQfe5b8pX6dJnzhKSjnce6VR3sYp6V7jWvt22OWH6H/E16l
+	 AquxUtFDg0Nn6AhjzR6ajnwoz0jkCiiDuwwGo3Clz0G45T+UEla3bAIgMJdrEXB2HKw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Wbpk++;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132B6606A31A
-	for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 09:07:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Wbpk++
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797757628;
-	b=uFot2hFlOVOLmpMacxLLxauOaqaw/JS8cPz31JuEnBRtBlxFvzZ9FFdlREchont35sNQ
-	 CmxKf/szgDdJWONorme1IXLQvdcP7bYtzHLgvuudtvm4o0jfDV0tCvi0lruBVCFnFtELK
-	 sD24m+X0NE0tewksnAjOGf4rhkvi8smJc3SGnUFJ6EkYDLcamtKHmlgqzSwR5SUzfi24/
-	 lU6LM3W8mTGr4gHOaDoCfAzz2OX0L01rKal3DVOdb9NqHBRXiDvbZYJ4toD/4SGOVylR/
-	 m4STHYBz7xk4Mtu5uuWqD27aOWNB6+BXZ7Ustpn1A+GUrapRh54FmKAee2HbTlUbc4Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797757628;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FJ0gZyn2gxqBttC72hUjtPesrF8Iql3EdkeSaYkJV5Q=;
-	b=QqRMmmAaFGTlntX9hI+iq8CwmeMSk/qhmH5bAjOvxe92fHo03JaWmokhMbcYgRD2GJRE
-	 WZlLZiVLgPXUuvY17StqRDHCQ5maC/rkznN1+9ZtUBguYwe/pEdADlCJJ5WgrnzICGajN
-	 Y5j5qosRNGCsNXRKmn8mIZEQYRaARpwbN150xVRkBQyeNuSf+5dcADi+ljVNF4g5K12td
-	 bfXNiLPYVWCfav3V7Smu78Y2emBZFSvYM/E6P+4DdC1HaGh53NCv/TUvfiMJcNBkTQtgw
-	 Ar678VtONRs8rN5pPEH/LjhwSqaxuX50w5CDg3+saOOoGrLwCdxi7UiZAPGFbR91iaw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hfvwuao+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E65F1F000D9;
-	Sun, 20 Dec 2026 09:07:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797757628;
-	bh=FJ0gZyn2gxqBttC72hUjtPesrF8Iql3EdkeSaYkJV5Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=k7Wbpk++cqxlxdGPTNhsG1e2T/fXPwZDgHY4q8D+9oMY8fE6mOtQAxZiXuIt2F/h/
-	 j9MCRCqxCy8cRFIMPu5LZmWXAUVCAT/6HSXVeuTx5NNRqJ8r1TVb9zPmi/PDmNOIex
-	 N3IDGg7hh0AN8Zr+fGnZsDnDrzPxuQCj5PSkCfzbwvua3isZvyuhjoyNyfqDhDJC8z
-	 RLfMbHirPHAQjwPi1zwGZQoh9UECARXDtlQGQhU9A8F75A4PFGnprX/+dSulthro73
-	 qrq6PADYnWqvBcsCEDdjQwzdiLG4Xlbn3oXVOANhG3MfZavhsfy8molGvoS+7JSM0A
-	 rcRFD2EEqz2Kg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B0A6D55BD2;
-	Sun, 20 Dec 2026 09:07:07 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 17:07:07 +0800
-Subject: [PATCH] Input: hideep - check the reported key index
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEBB606A31A
+	for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 09:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BEBB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hfvwuao+
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso16828955e9.0
+        for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 01:12:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797757959; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SK2/OaX1hp1WixyB6DW/d9YhCy66kRx/sWUevn6dcYNaMJ5+aiTV87r0pP1TsKfjKD
+         feZO9b0Gr69YnR0R73p5FwMA2tMQAP2COFIJqJhGYcokfCUjcS2jo7aIPNAIYKD6ZKc3
+         tVk0pb4Txv3s1+lJvxI0p5Uapw3hZQpqwYa2vmawAvUgKM5lljqNL3VjKTJiFa6jOvdD
+         hDsjQDePYiC3cm6lOTp7XEaK8GFK70GwTASdtGT0DgX50XBCxxFwumqHbuyBq4mFfTgP
+         Fhn8g6gdGDeSXRUl45W8oGHsLsVqs1HbNivj91kXMh+cmBqbdsNzdDbUW1DOXeid3SrB
+         s1Ag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=vt9W5DA0GNKcB3PUE3VRIie/f/RUpjYe/ujLbhJIADg=;
+        fh=dfvPRi+t5KvUF1qpgNVmacxvd83mvku6fE8K+/2kbH8=;
+        b=pbAx832hT+ED9aNEmDP8RWN9zru6U8Gmi2UpEWYhfgZ3X5vdfy1wbS7GMUcNHVNvF9
+         pcAYxKRy63mP+8cqX0g7/Y1hcLxSudAVyE7dcDdjCFl+Z+PfnxoQFO2dluKHRddVriM9
+         TJZRDEbqShCq3NVAQ8iietSIuh19EUrUloe4IDwlR7XmEzaYyAt1Mha9ib/FyhUGYBsv
+         sC5zCgz75spyngTj+NP35NZ3sW2vzKGMJgkMmK8ulWOEjvfsAINqK1zutNlj7zSEjY+Y
+         AOdvS/tIsax58VCAenPN4eerZW6jc/ZXM2SmK55F4C5yFIc5iJZolcK006JHynBWt7zS
+         ilmA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797757959; x=1798362759; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vt9W5DA0GNKcB3PUE3VRIie/f/RUpjYe/ujLbhJIADg=;
+        b=Hfvwuao+PGx4yvPDTGXO46DqsshJ48pB8HuqOsmw+hW7jo5Nu7Fsb6bsqXm8k9sdjP
+         qUI13attR6bD/YKPmV1q5gYoki4ViG8LoKU/7gG5L59NsVaLKa9mpZtPWFowBryB8tQH
+         cOikUPYjRg8/4SbI87oX6IHJPQOu75cpVFe/0vGEe6qcKPklk0Khthu9BNwheImIhCyT
+         fFg7dgGwGfDdXxfwtqdqy+cQ8SyEkBLQxcLPYwrWns0XOiRJ1Bxh2z0fqgJ8LOxbCuXG
+         MQqx6rqrsthJD3KzNjH0RmUz+6FjQYShfwjtdE9WTvhAIMXFdGFXdQ7bTkxA5U6Ko0Q2
+         1XqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797757959; x=1798362759;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vt9W5DA0GNKcB3PUE3VRIie/f/RUpjYe/ujLbhJIADg=;
+        b=w1Il3JRH+NZ23ioDssHRWfynBzRJwFvsmkQQZVpcHtNKxhhemi7oKHL1PbCniOyHYW
+         qAAmsJTQ2NSxegt5S5aHT6rgUzTWcT5v1AbAUru39OFX2r2jWzxwvaQMXMYrrMomgPPS
+         fQKWtlzTPe9VhlmzJY1WhBC2lnpTKMzI4MTKvoxMJEH2zTzc6bK/XFUpzNab83wdwJLo
+         a7b2oopwpXbYAFSIbCqkbPhV3TjZAhk8LOme0Aj87G5ce7zO2Mw0jr+fxc9YDjJhT65V
+         sl3yTuGEPV6ZRII+svyXdQzmWs21LmPnERxVpmuqCi5JpROqQVQpbgp8Z66ithtvI4Nm
+         xMtw==
+X-Gm-Message-State: AB4q+uEh2M5zYv3fo/C58LZqKQZAicpPGwBONzcQId2woU4fnxMmX7A8
+	9GJXqKpTmH4jCMVB0lX//NAn5aTv8xgJRqBt2+iDI+77d9SLnU1ALK6dbmklSWfRxXhxvmCyFKy
+	iwOx523MvAVmYiVP8ChIV5hJlZEm8bz0=
+X-Gm-Gg: AZFdTZd+BKTTB94SJW8J0oEoyEuXFFeyDMuFWqp8X5PAMM6HPZ+WNt+dhjxAAU/9dj4
+	eyJlnoF+KnyF+Pp8YSIvC+Pm2DjQ4kNyUpRGBSY9+kSlWrOqP/3fTK9Fi/mY+fEaRTjLkE/cZsL
+	azJ7agNVwycai49CbYWWUS830Ur3J2Y5ZrldjBfw5bAbT2a+XAy3GhssILZ9mVD1hl/s+IJMlPm
+	NzvsOId+UEPncKK4bBwJFR1g46kuyjE00MKw81qClRb4LPpRWzNhJt21xesoOWAviFCAVRHOCR5
+	rPsUNx2Rwy3Q89reqbp/XyhfdAdh2sLYfstPJW2QEl+gGji/9QTCJKPGa3McKO+kOOAMpEh3hg1
+	bU3kt35Go6Xv0KbjWMAAwDK5RyPM7ecyRL/QcBV7Gl7jTMDdBI836zsfHf4jG
+X-Received: by 2002:a05:600c:3509:b0:4bd:a2c5:1baa with SMTP id
+ 5b1f17b1804b1-4bdb25860bemr67843595e9.14.1797757958672; Sun, 20 Dec 2026
+ 01:12:38 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -82,77 +102,16 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-hideep-key-index-v1-1-d8ffed26162b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIALqaJ2sC/2WMywrCMBBFf6XM2oE0ohB/RVwkk6sZhVgSlUrpv
- 5vo0uW5j7NQRVFUOgwLFby06j03GDcDSfL5AtbYmKyx+9Faw0kjMPENb9YcMbPbua0zgmjEUbt
- NBWedv8rj6cf1Ga6QR/f0RfAVHIrPknr0Z+w9resH9RDGRpwAAAA=
-X-Change-ID: 20261220-hideep-key-index-959390ced0c9
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Maoyi Xie <maoyixie.tju@gmail.com>, linux-input@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757626; l=1702;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=B8idosf1MSABSEt2ak8L9wjRakGJviFkGQ3Zq5L4Rpk=;
- b=8OD5lWBAMFCRwc4exyFV2x5G21IwUrreGSvl5yq2+/UWL9X3A180xpAQrOEMwDKpnJsl0UCXK
- XyoU+aRJvZOD2uTFGRdPLpg+5wDHvcmLv726ZkLHGG8En+X3bQmATQR
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <179775657898.1401462.14078411280509014962@gmail.com> <sashiko-outbox-280192@kernel.org>
+In-Reply-To: <sashiko-outbox-280192@kernel.org>
+From: Kaixuan Li <kaixuanli0131@gmail.com>
+Date: Sun, 20 Dec 2026 17:12:27 +0800
+X-Gm-Features: Aa3M54q0-JNpOmZDH0fnc1PyA8hXN2lJOWLRf9tl9DJPZ3QolplF1CDjYKa2dNg
+Message-ID: <CAGVefVXHAeg_9hCMs5MfLG4EmbZDW14XJiMAHw=BP-WU6gDKFQ@mail.gmail.com>
+Subject: Re: [PATCH v2] HID: asus: check drvdata->input in asus_raw_event()
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
-
-A key index of 3 or more, from a faulty controller or a corrupted I2C
-read, makes hideep_parse_and_report() read past ts->key_codes[] and take
-the key code from dwz_info. If that value matches a declared key, user
-space sees a key press that did not happen.
-
-The index is the low nibble of the key byte, and key_codes[] has
-HIDEEP_KEY_MAX (3) entries.
-
-Skip key events whose index has no configured key code.
-
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under UBSAN. Not tested on hardware.
-
-Fixes: 842ff286166e ("Input: add support for HiDeep touchscreen")
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-I used an LLM to help write the harness and this patch.
----
- drivers/input/touchscreen/hideep.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/input/touchscreen/hideep.c b/drivers/input/touchscreen/hideep.c
-index 9384657ece7e..adcd4cb126d1 100644
---- a/drivers/input/touchscreen/hideep.c
-+++ b/drivers/input/touchscreen/hideep.c
-@@ -741,9 +741,13 @@ static void hideep_parse_and_report(struct hideep_ts *ts)
- 	key_count = min(key_count, HIDEEP_KEY_MAX);
- 	for (i = 0; i < key_count; i++) {
- 		u8 key_data = keys[i * 2];
-+		u8 key_idx = key_data & HIDEEP_KEY_IDX_MASK;
-+
-+		if (key_idx >= ts->key_num)
-+			continue;
- 
- 		input_report_key(ts->input_dev,
--				 ts->key_codes[key_data & HIDEEP_KEY_IDX_MASK],
-+				 ts->key_codes[key_idx],
- 				 key_data & HIDEEP_KEY_PRESSED_MASK);
- 	}
- 
-
----
-base-commit: d8988f220cfd6574aeb34153ddaf561434866e4b
-change-id: 20261220-hideep-key-index-959390ced0c9
-
-Best regards,
--- 
-Maoyi Xie <maoyixie.tju@gmail.com>
-
-
+Thanks, both points are right. I will fix both in v3
+by returning from inside each branch.

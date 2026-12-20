@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797750660;
-	b=CZXOGY33jqnswjIqlDZ+F0uGZ30U4+SaAxoBlhZGUk5gJ9FWLisFiYrL0deQBD6U+GQb
-	 g/z1sSXopmi0qzIRa3EgV6pJklp5Q8rGcYFpm8mdOQcfF/yuvtmFsh5+5enG0WvkNxpJS
-	 t6bNrDtkS6okGMcSXg3cRlTAoXBWu1+ny9Q3pWAa0whdUoTgSQ1diLG0LGEcov1ZAD6GZ
-	 yJ5vJCEkUufhLbtkkI2ztT68PP8sk5IoxmK6Ao6woAxkmvAaB6wlG4VBZwuwH6vmRIlPe
-	 tC7wZzKUUQMG5yj0IHIriwBZeQpbVNrkX7KSwmeprEmTdU+q2eChZs4DHHIknkRefyA==
+	t=1797750755;
+	b=XfsFvgza5gikf7IoOjlUG49gvBBWjGLDDxvgRW/q4fxVvOwmrFgUfhLmg/od0L+vT6uW
+	 JnhDl3Mgv8fatBvZuoYTVqRQWS1CPgdhGyTIxha6WFyyMPAe9Ju/1bMBYDNkBGEYUde0e
+	 4N5foaawrfJFCDv6HC5dD9ql4xqROqqWBl0vnHVk9xPJejG9jwUaKsAr52mgCotAozBWk
+	 lPoeYYR7TgtbRljXBiTcCOVNnkqS3+v0h7RLIhZjE6TAG7yL+48tRgJvJiZg0cmvgejDm
+	 jeD2Z9qvrJQFuIuafpZyKcZcY83OeoOf6nFBme/9Ha+JHrGN1wLwcEFyJczGPGjlLnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797750660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797750755;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uUnww2q40X4gktfe+JQFZ9SXFkSd1bfgp3cqv28rZFY=;
-	b=IyN+nZ4NovPy4+g7pcK13UzL/Z2ioYOtYtlEizWF24RzBJohrnr+IYwDdHSq/tRj62z3
-	 +4AsbZi7nrhVClSVaDlo79H0rglyue2iXRKR0xIv+rYPGIuCw4m++Obr0yxKxgtv1YVsY
-	 Kqy+mpQs6L1ovSvImcXh+y1YZ5pRu5M+IT2AhxqsJ00DkhrOomSxvvMLqaBx3/ClJXe7W
-	 dgzjZrPs1HJzcrzQKdHw9czGjbjRUEU6IVo6h1ckG7P5/WTwPNPoTD3wn4r7jWVEK7NE6
-	 OUDEv1WzmN1Wz4NqB/08VUROHPPzQmR3YUJffMeP0N9z6J5dpxmnFOL8VoxCFBRinoQ==
+	bh=X717+gl7w5SJipcs4hVgakY4Nu3SP/R4qV62YeelEr8=;
+	b=LI3YO/yIdK02TknjVj6PpchTLl7MDiC6wOLlZgkNye4dmoQCmkE1oyE9pqdyqV0La8uD
+	 EuFgt5tW85Z/IGp3H9lCeEfk3AMeJycdD9aafbpcLs9nNXU9rQ6lJhp57JIQXecLCaXAC
+	 lcif25onsrNVMe/4G/U00vzsj4w8X1Lanr+c7c0flGH/3faLJCswMt8YFPHaodk55iLoL
+	 fN1JF+cLtpjqaaVK1iChfXfttpm9VyXvuNiADPDwGF56FV1UkgkO//X6mJXB3TCYf3Mi5
+	 o0v3fg+m/QyhdFXaAJn+rGlgnkqCPaFGDtAsFYMKy0p94pJJU/5o92aIHJ9Nf8gcgiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQOzkD47;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeuCVj1H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8B5606A31A;
-	Sun, 20 Dec 2026 07:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E80CF606A31A;
+	Sun, 20 Dec 2026 07:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQOzkD47
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 769F31F000D9;
-	Sun, 20 Dec 2026 07:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeuCVj1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0241F000D9;
+	Sun, 20 Dec 2026 07:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797750659;
-	bh=uUnww2q40X4gktfe+JQFZ9SXFkSd1bfgp3cqv28rZFY=;
+	s=k20260515; t=1797750754;
+	bh=X717+gl7w5SJipcs4hVgakY4Nu3SP/R4qV62YeelEr8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AQOzkD47MesT6Oyl25AMlBfca/ga7zsC+XPJd+cWERjlkG0Y8R8odDbyPSakpjiG6
-	 LQl2x4aOOVZGvM9Xzk1eLqcZo7wmSkZwyByrfkysKFsb1QAoqhluUAnmlsc8viJmu1
-	 zxbR7TFbtV+2/dTabKGlVeu8rZbnjdwFA4kKbMwPz30AYOR4pl6OMiLV1jBO/Q+KKv
-	 ZvcPC2+V/BbuoKc8XPgVh1U8JKZNuFd6mLfoWt56/EWEySd59rJ6TkStWWDDVy0hgl
-	 LNnAr1HseWF98V6WOSza6octqmL6eGMe/uNRSFn1WqIHfGLwCE5VYtO6r5dxa3dFVw
-	 gujmuksTf8Kvw==
-Message-ID: <sashiko-outbox-280144@kernel.org>
+	b=LeuCVj1HTWHwpuoPEAXS/lgTzhB62yHnRA0DQmpzmKZhFI8Bnn346f2Cdms9RKz7m
+	 aEbld9Y3KL6VA0DWUE/D7aNU1zluSP5Eh3NxMZjwX14HS/8Q218Hk2uw0hF5ogafvH
+	 JU+Gza1/fCVJkI1U9hxKomW+e1QmkeTwv9oS4dnwuQOzp72Xf4ZZvNsvn7ynveK1s1
+	 RKSpqX9jFQEkby7L5OLAeiXpddGqUuv/IcbnmyEPr/6uE2tB/APETvqZsvZ4kQsEs4
+	 g/KPsnSs4oPaggYZxVHgLk5Cp2GgahW2vROSmGmx4lJrW43VsJxK3BlUa3uUK32tJ2
+	 5cgoPlS8Ko2Yw==
+Message-ID: <sashiko-outbox-280146@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v4 09/13] dt-bindings: mmc: add SiRF AT550 SDHCI
- host controller
+Subject: Re: [PATCH RFC v4 06/13] clocksource/drivers/timer-at550: Add SiRF
+ AT550 system timer driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yuugo Yoneda" <yogo.0917.sabu@gmail.com>, devicetree@vger.kernel.org
 Cc: linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261220-at550-rfc-v1-v4-9-15a6f2a10d4e@gmail.com>
+In-Reply-To: <20261220-at550-rfc-v1-v4-6-15a6f2a10d4e@gmail.com>
 References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
- <20261220-at550-rfc-v1-v4-9-15a6f2a10d4e@gmail.com>
+ <20261220-at550-rfc-v1-v4-6-15a6f2a10d4e@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,56 +61,65 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 07:10:59 +0000
+Date: Sun, 20 Dec 2026 07:12:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: mmc: redundant no-1-8-v property in
-  sirf,at550-sdhci.yaml
+- [Medium] clocksource: at550_next_event() never checks elapsed target
+  for -ETIME
 --
 
-commit 6c9ca70c80c50788b5dda8134fa5a7254e6f24b8
+commit 106366cc82fe692d291a336af3111f9dc5b10e03
 Author: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 
-dt-bindings: mmc: add SiRF AT550 SDHCI host controller
+clocksource/drivers/timer-at550: Add SiRF AT550 system timer driver
 
-This commit adds the Devicetree binding schema for the SiRF AT550 SDHCI
-host controller and registers it in MAINTAINERS.
+This commit adds a clocksource, sched_clock, and one-shot clockevent
+driver for the SiRF AT550 system timer.
 
-> diff --git a/Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml =
-b/Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
+> diff --git a/drivers/clocksource/timer-at550.c b/drivers/clocksource/time=
+r-at550.c
 > new file mode 100644
-> index 0000000000000..87928502367e7
+> index 0000000000000..5dcf0dec20a38
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
-> @@ -0,0 +1,50 @@
+> +++ b/drivers/clocksource/timer-at550.c
+> @@ -0,0 +1,174 @@
 
 [ ... ]
 
-> +allOf:
-> +  - $ref: mmc-controller.yaml#
+> +static int at550_next_event(unsigned long delta, struct clock_event_devi=
+ce *evt)
+> +{
+> +	u32 target;
 > +
-> +properties:
-> +  compatible:
-> +    const: sirf,at550-sdhci
-> +  reg:
-> +    maxItems: 1
-> +  clocks:
-> +    maxItems: 1
-> +  interrupts:
-> +    maxItems: 1
-> +  bus-width:
-> +    enum: [1, 4]
-> +  no-1-8-v: true
+> +	writel(0, at550_timer + AT550_ENABLE);
+> +
+> +	/* Update MATCH0 first, so that a match on the old value is not left pe=
+nding */
+> +	target =3D readl(at550_timer + AT550_COUNTER) + delta;
+> +	writel(target, at550_timer + AT550_MATCH0);
+> +	writel(AT550_STATUS_MATCH0, at550_timer + AT550_STATUS);
+> +
+> +	writel(AT550_ENABLE_MATCH0, at550_timer + AT550_ENABLE);
+> +
+> +	return 0;
+> +}
 
-[Severity: Low]
-Is no-1-8-v needed here?
+[Severity: Medium]
+Can at550_next_event() miss a comparator match when AT550_COUNTER
+reaches target before programming completes?
 
-mmc-controller.yaml# transitively pulls in mmc-controller-common.yaml#,
-which already defines no-1-8-v, and unevaluatedProperties: false allows
-it automatically.  Unlike bus-width above, no-1-8-v: true adds no
-constraint and can be dropped.
+If AT550_COUNTER advances to or past target before AT550_MATCH0 is
+written, the match is missed, and if it matches right after AT550_MATCH0
+is written, the following write to AT550_STATUS clears the pending
+status.
+
+Because at550_next_event() always returns 0, clockevents_program_event()
+does not retry and the timer stalls until the 32-bit counter wraps.
+Re-reading AT550_COUNTER after clearing AT550_STATUS_MATCH0 and
+returning -ETIME when (s32)(target - now) <=3D 0 lets the clockevents core
+retry.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-at550-rfc-=
-v1-v4-0-15a6f2a10d4e@gmail.com?part=3D9
+v1-v4-0-15a6f2a10d4e@gmail.com?part=3D6

@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797750164;
-	b=D1gL0KMs2v+LxvvFpnCeCRI2x5kJF0OzLgUY2gvsKMcZv0noG8o2sB1rMYy4gDxkMyK/
-	 TMhdXE4xViJDMeS+t6ZzyUPCvKMWgcub16+V82MsPrBERvLq5IAYLGu1LVtDBh4OeyLGJ
-	 UMhBxVTlb2LsNAdDMiHsVxSqIRnEpG9WH9A2V3esq5tiEGec49KX+6C9/SxV78lQOtk/6
-	 v+v0UUedrxNCsWo7RDJqy9MUxb9iUFJmTkElIqKitRJDdgf6CSaRM1hmTiktpKW1OeHPu
-	 Nugos9gC4NnjgjI9wT5ElQJ0+2iapB5HBNut0m6pykCSEpkzAFVv2hY167xiL8FND5g==
+	b=KO95OxWKNPpZuCIebdVi2dzBveCzjmLJZUFuZ5vAjGtNnFMgfhtO42iq69rzpLVDSMv8
+	 C9O8UhhFYz6HOgqnwr/kh+lo848MzuCXHg77ZsqD+b4R1K+ugCMjUaV5H33oA2Bi15FL7
+	 vvovK0zTLhZFHCwB/urZU2KG88yWYLjidm2wn9HvXbtFgVU+n7JHogg06qj7xK/nT3r8I
+	 5dt9UTv4pHGKT/69oET7Q0kykhjc4tneAy3+1j3IiQaY5P1PK15iwqxHoORki4Yrsj+UA
+	 /K/hTHpsMzKQQBmf3uQN8RR3bd6V+jVDnSCjVjv5b63AeVem6Hj/iIwxajbfwmDrQdA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797750164;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/K5l6wRXjCG/Jer+2oaEpqw8YxOvINF8eWZnBCKGjgQ=;
-	b=wa0t4l3lm9yWkqe9zkgGzfAHjrkl3ELZ80hRqBcusiGDaTzZTKhQfwgxsS4JdNl5osH4
-	 pMUMb9rT17TS61zM0ZkI94z8/EyL47EiziAwnJkMYMH/vmNAWtOV4vjBV+FFHvfWuz/9Q
-	 2TZbvA1E7examzd2E9+2TWlnq6hcYBTQd97W112HlMY3mJKpOfcggwJEkR6sSsPQgIJhP
-	 RumrWwW5cABhDvsePdAanRU1jGjHMZZ7ey4iNxDXbGv5SeyZYV6+pSkBEaUkprdUoR3Aa
-	 hYMB0JO6n7lJ18uMpshHbvvU0KskOVdoVHxoiuNFKdLDwrIiGd/1m+2rbFJlOaR9Vtw==
+	bh=f9mgcZbewi17F/DkkZQzJOfToRNVOdacCwJ/qYZc/Eg=;
+	b=VmzxvPsfCqZ4nAvmdtm4ZJ+zx555CWf1guNlNfncJWoOc+CIIrZslBkkMNBXKSnHB/+a
+	 iIfp5citXLETE+53SC3dUbAF2/5bijae53F/0Dv3GlpOA3qUUoJhNBZTmSxyiEl383/RF
+	 fqs3wmSHKlah59/qLl36GrKeEYYCHMjL5hzUEt2ppc4BCEdgUHJ07kT4CavA5ShFGwyNm
+	 osdSzkM38DREUceZaeBSLn/ID6CmRntMS7h8P2OPlrJ7FvQjLPkEthjGFMvkxQQeeryFn
+	 kDHvpJPpwy1EopfiQXF0WUvZVhm31/vgIvYuuX0BwRGojGCxRJm91yjD1HCrkQPp6Hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fub9BIXE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4EDhcz3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CD360A261E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9340C60A2620;
 	Sun, 20 Dec 2026 07:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fub9BIXE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4EDhcz3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797750164;
-	b=qF6oprAgoPydARA7pFXolcUjsiPQ59GS91wq6nnqqZ16U47xBXqkDoOgjLIEipkY8+95
-	 t9aajOaiV514OgiJiroL8po9yPNl38woFHW8YOoiCnVt/9gt8yYiVaJKVWIPvib9d++q5
-	 IZUpajP1PBboaMvQ3nM9pLdMhI11iAf5emI328VtWBLbY/lWJsmepeSsf4vXfREioqUT0
-	 tJDZELjWamanKdNdBNRz3odPGi7Ged6jGKLIppXeMQkrE89Ge4Wc/xLwq/2W7QvA+VVg5
-	 NBhkbf5oJHv8moVvq6J7/HO7SZFHBKr3lXQ8CKKADo70QAnM9lgQcjlTqviGyEuaE6w==
+	b=H1B6voC/pQ7A0/5D4H0UTXe770fK8Anzyk9CR0+iM4Ld9UsDRT++LZIVVtkIRrnXBSuQ
+	 L7OoGK7vKQmfiIYLURguf8Q6vFEzKoMBPJfvB0TGkhWwMR+k2LR46ZC9CXhN72WS3QLR2
+	 Kx1AnkD2yqfv72DE/cObmZinBD/G+jtPsmLh6Ks+I2DC5umNiqhUEB5FxKG439f7dyGIT
+	 K012qDicWktFtwDRFr0XNIHIrJczNPzvBtfHAbmQTG8lfG3DkIkhZYeVm8mwSTCaDNaWi
+	 9Y0U0AIQLunH7ROlA7HLjk0SqYxGAOobIr/Pcz/VyRZIVtAs2d3vOu9PNYVtCvhwnoQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797750164;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/K5l6wRXjCG/Jer+2oaEpqw8YxOvINF8eWZnBCKGjgQ=;
-	b=I8UYLPi/2xgkm8IS6n2+zFRRyMjTNatZR0nvUK+QWcQhX4dZMdT6Cflou363ROJAVhpq
-	 4VrefZSjwK9g6w9NiGmrSEWA2yteHpO2jN3ssAHg9D2biQ7EGfQRVTkT3TBLIaNpPRhr7
-	 +e9rJap+Fw0CrJbn0qFa0lwZR1fiIMmDAEDE6N6vwqEboSnhgT+rXw2ikGqBj23P6/s8X
-	 sFHGw8ifj8PGOo+oSCLK+K+jLP/WWsqbQR8cT+hPJuyBvasOGnUgVODOiCLltMHgfdCv9
-	 JeUJAfDxTWmR25xIwsVtDq5uyOFjrzbcfEmdZ2aoGe7BtoB67Ma1qeqhLFEX4Vy8CrA==
+	bh=f9mgcZbewi17F/DkkZQzJOfToRNVOdacCwJ/qYZc/Eg=;
+	b=R0HMeKXKZ207KfRXa07gljlZHxUNFfIO+hjMQECA5gfvcho0SsOFuL51o61bypbcJZMJ
+	 Hz2y9zGahh7yCjY5MTWncZOacJiJFNypIkqHSRjTJboHAKsmNb/ZFEzqC7t5pgWphSVHm
+	 eMizw5aRwK/HXpRigd+Bxv4ygRILPi/isEltxOnn49mRY29b5rBB1dJjM2k1zRropchAM
+	 eWnMBPApubL9a9ZVLb/wJppKXLs20RNrQs5N9H18i6SaHbFsi/lqyiRA9wJM3EKkXnFpf
+	 NytChpCLmeVwt904o8vp12MQtrceIN9GPiBCc9W25YFSKy4oHUE/gVzpn3RehAw41ew==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C39EE1F000E8;
-	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EE9511F000DA;
+	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797750164;
-	bh=/K5l6wRXjCG/Jer+2oaEpqw8YxOvINF8eWZnBCKGjgQ=;
+	bh=f9mgcZbewi17F/DkkZQzJOfToRNVOdacCwJ/qYZc/Eg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Fub9BIXEwwD2DRjLrk1QERTHL0Gk9vCCo72jn5Q0dUNvXwTVvoNxfCA2qYlIoiuZF
-	 PMhSB3gENF1llD4PKG9p28DwbUEBXQ5ZYED5zV3vVxfg3+JyNSFrrv+N6GTGMZgdqf
-	 1J3El0KOOPwpeGDbmkzhMgju6LNEHbNUuHzqx1ILFlJDAc9PThHIhRjlelP8CBqvgR
-	 YCC+Tt9NBaIorskcF4MKmqxLi+kP99QInb9N2OnawDzoecQyAvQMiW478IZr9xnc9c
-	 a/54O1zoOZRo0k2bov42qLWyHIPeMO0ECHlS5F4iG26MbysNNLIVoQZ+ldnRsDJiCh
-	 tyhJpgqcRrsag==
+	b=F4EDhcz3Vh4Ao5iQEbu6a38ZZHVvYPKwC5087FFqn5ra3eG3qxc+jYeiuYRD+LzCG
+	 acZEhqoi3zTbM9lzrLUsd7CqrooCZ+mPX4a/VoTNvYFrOiaYsl1e39K+OVt5pDv42a
+	 Dy/ZysxS18JMKLyJYI7zR0kMnGkZXUjeJMEtMTduxZJ9UH5InFPyRbVN9FoDAplCfQ
+	 OJzrPqvme3i35RNhK3Nm6QrC0QC5Bxzj4TMD2oGgS+8TwFS38WDp3iV4jnf3/G6d08
+	 Lbk8Qaw9GfgnfoX3MMCjJ42X/3cyu/jYXtdlBz6mS9lQ//2dAkVDzX1C07mnJ3d4RV
+	 Grwpm2i7RjkAA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4746B55B72;
-	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 68A9855B82;
+	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
 From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 16:02:36 +0900
-Subject: [PATCH RFC v4 06/13] clocksource/drivers/timer-at550: Add SiRF
- AT550 system timer driver
+Date: Sun, 20 Dec 2026 16:02:41 +0900
+Subject: [PATCH RFC v4 11/13] ARM: at550: add SiRF AT550 platform support
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-at550-rfc-v1-v4-6-15a6f2a10d4e@gmail.com>
+Message-Id: <20261220-at550-rfc-v1-v4-11-15a6f2a10d4e@gmail.com>
 References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 In-Reply-To: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
@@ -103,11 +102,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
  Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=7033;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=7327;
  i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
- bh=8z7p+3jcSoTocX7chgRnnYQ9B7FEKk2fxbA/TWu0OUs=;
- b=UcK6oBS3U5FgZzpvNArt9c1PcKFn52qCvvs1t2e8/D/+1aqOhxH/WPKYzuE4b7nwym3s14hHE
- 8IjFziAeqneA3G3thl4ck5SiAS8JvoyzH5Cxdf6KtMLiZkAYSRZm5/t
+ bh=g6ge5X6XsBt04lxoEmM1xnac5neJbBmEIx9wfufwKCc=;
+ b=i49qu7Oe0V7U1QBHgrteJEeFNtDrMmoCkUqjZHLjHR9+bdrPBtUGs/jEu3//nGhxK07mZMzaR
+ zRffR7pfz2yCWvJrinywIoh54rJLtxGpkOcYqcGp+OrHGsVJSFThcuU
 X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
  pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
 X-Endpoint-Received: by B4 Relay for
@@ -118,247 +117,185 @@ Content-Transfer-Encoding: 7bit
 
 From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 
-The SiRF AT550 system timer is a 64-bit free-running counter behind a
-clock divider, with six 32-bit match channels. Match channel 5 can also
-operate as a watchdog.
+Add minimal Devicetree machine support for the SiRF AT550 SoC, selecting
+CPU_ARM1136R1 (matching MIDR 0x4117b365) alongside ARM_ERRATA_411920,
+AT550_IRQ, and CLKSRC_AT550.
 
-Use the low 32 bits of the counter as clocksource and sched_clock, and
-match channel 0 as a one-shot clock event device.
-
-The divider is set up by the firmware and is not reprogrammed, so the
-counter clock described in the device tree is the divider output. If the
-firmware left the watchdog running, refuse to take over the block, as
-nothing in Linux would service it.
+Document the RAM-boot firmware handoff contract and initial platform
+limits in Documentation/arch/arm/at550.rst.
 
 Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 ---
- MAINTAINERS                       |   1 +
- drivers/clocksource/Kconfig       |   6 ++
- drivers/clocksource/Makefile      |   1 +
- drivers/clocksource/timer-at550.c | 174 ++++++++++++++++++++++++++++++++++++++
- 4 files changed, 182 insertions(+)
+ Documentation/arch/arm/at550.rst | 56 ++++++++++++++++++++++++++++++++++++++++
+ Documentation/arch/arm/index.rst |  1 +
+ MAINTAINERS                      |  2 ++
+ arch/arm/Kconfig                 |  1 +
+ arch/arm/Makefile                |  1 +
+ arch/arm/mach-at550/Kconfig      | 13 ++++++++++
+ arch/arm/mach-at550/Makefile     |  2 ++
+ arch/arm/mach-at550/at550.c      | 11 ++++++++
+ 8 files changed, 87 insertions(+)
 
+diff --git a/Documentation/arch/arm/at550.rst b/Documentation/arch/arm/at550.rst
+new file mode 100644
+index 000000000..3d1d8a77c
+--- /dev/null
++++ b/Documentation/arch/arm/at550.rst
+@@ -0,0 +1,56 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++SiRF AT550 and Yupiteru YPL514si
++================================
++
++The initial AT550 port supports the ARM1136 CPU, the 64-source interrupt
++controller, the low 32 bits of the system counter and match channel zero,
++polled resistive touch input, and SDHCI programmed I/O. The YPL514si board
++can use a firmware-configured 480 by 272 RGB565 simple framebuffer.
++
++Firmware handoff
++----------------
++
++Use the standard ARM boot protocol and a flattened device tree. Firmware must
++initialize SDRAM, peripheral clocks, and pin multiplexing before entering the
++kernel. No firmware-specific virtual mappings or page-table inspection are
++used by the Linux drivers.
++
++The bootloader must update the following parts of the board device tree:
++
++* Supply the actual Linux-owned region in the memory node. The zero size in
++  the source DTS is a placeholder, not a description of all installed memory.
++  RAM still owned by another operating system must not be advertised to Linux.
++* Set the fixed counter clock frequency to the rate after the programmed
++  hardware divider. The driver deliberately does not reset the counter or
++  change the divider. A zero rate is rejected.
++* Disable the timer watchdog before handing the timer block to Linux.
++* Enable the simple framebuffer only when its physical address, dimensions,
++  stride, and format have been verified. Reserve its memory with a no-map
++  reserved-memory node so simplefb does not alias the ARM linear mapping.
++* Enable the touch and SD nodes only for peripherals actually handed to Linux.
++  The touchscreen driver rejects an active streaming/AUX configuration.
++
++A Windows CE RAM loader is one possible bootloader. Its allocation checks,
++volatile driver registration, MMU transition, and DT fixups are outside the
++kernel port. The Linux Image and all its runtime memory must fit inside the
++region returned to the kernel; a static firmware RAM mapping is insufficient
++proof that memory is available.
++
++Initial limits
++--------------
++
++The port depends on firmware clock and pin setup; cold reset initialization
++and clock-tree programming are not implemented. Board suspend is disabled in
++the defconfig because firmware state restoration has not been established.
++
++DMA address translation has not been validated, so the SDHCI driver uses PIO.
++The YPL514si DT disables MMC and SDIO discovery and limits SD to 25 MHz and
++3.3 V. Filesystem write support, card removal, and suspend/resume require
++separate hardware validation. No flash or bootloader update is required to
++use the RAM boot path.
++
++The touchscreen exports raw coordinates. Initial five-point affine calibration
++is performed in userspace, rather than placing a board-specific transform in
++the input driver. GPS/baseband, USB, UART, and native LCD modesetting are not
++part of the initial support.
+diff --git a/Documentation/arch/arm/index.rst b/Documentation/arch/arm/index.rst
+index b15621093..9cf1fb834 100644
+--- a/Documentation/arch/arm/index.rst
++++ b/Documentation/arch/arm/index.rst
+@@ -62,6 +62,7 @@ SoC-specific documents
+    stm32/stm32mp157-overview
+    stm32/stm32-dma-mdma-chaining
+ 
++   at550
+    sunxi
+ 
+    samsung/index
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 3c5a814f2..d6ea4d946 100644
+index 9d02a79a2..1f9c8c08b 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -25853,6 +25853,7 @@ S:	Odd Fixes
+@@ -25850,11 +25850,13 @@ F:	include/trace/events/siox.h
+ SIRF AT550 PLATFORM
+ M:	Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+ S:	Odd Fixes
++F:	Documentation/arch/arm/at550.rst
  F:	Documentation/devicetree/bindings/arm/sirf,at550.yaml
+ F:	Documentation/devicetree/bindings/input/touchscreen/sirf,at550-ts.yaml
  F:	Documentation/devicetree/bindings/interrupt-controller/sirf,at550-intc.yaml
+ F:	Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
  F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
-+F:	drivers/clocksource/timer-at550.c
++F:	arch/arm/mach-at550/
+ F:	drivers/clocksource/timer-at550.c
+ F:	drivers/input/touchscreen/at550-ts.c
  F:	drivers/irqchip/irq-at550.c
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 0cc289a71..7fcf2a28f 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -367,6 +367,7 @@ source "arch/arm/mach-artpec/Kconfig"
  
- SIS 190 ETHERNET DRIVER
-diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
-index da8348329..627f47ce8 100644
---- a/drivers/clocksource/Kconfig
-+++ b/drivers/clocksource/Kconfig
-@@ -32,6 +32,12 @@ config CLKBLD_I8253
- config CLKSRC_MMIO
- 	bool
+ source "arch/arm/mach-aspeed/Kconfig"
  
-+config CLKSRC_AT550
-+	bool
-+	depends on ARM
-+	select TIMER_OF
-+	select CLKSRC_MMIO
-+
- config BCM2835_TIMER
- 	bool "BCM2835 timer driver" if COMPILE_TEST
- 	select CLKSRC_MMIO
-diff --git a/drivers/clocksource/Makefile b/drivers/clocksource/Makefile
-index 464ec6690..c5760c91b 100644
---- a/drivers/clocksource/Makefile
-+++ b/drivers/clocksource/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
- obj-$(CONFIG_TIMER_OF)		+= timer-of.o
- obj-$(CONFIG_TIMER_PROBE)	+= timer-probe.o
-+obj-$(CONFIG_CLKSRC_AT550)	+= timer-at550.o
- obj-$(CONFIG_ATMEL_PIT)		+= timer-atmel-pit.o
- obj-$(CONFIG_ATMEL_ST)		+= timer-atmel-st.o
- obj-$(CONFIG_ATMEL_TCB_CLKSRC)	+= timer-atmel-tcb.o
-diff --git a/drivers/clocksource/timer-at550.c b/drivers/clocksource/timer-at550.c
++source "arch/arm/mach-at550/Kconfig"
+ source "arch/arm/mach-at91/Kconfig"
+ 
+ source "arch/arm/mach-axxia/Kconfig"
+diff --git a/arch/arm/Makefile b/arch/arm/Makefile
+index 573813ef5..508cbad8b 100644
+--- a/arch/arm/Makefile
++++ b/arch/arm/Makefile
+@@ -176,6 +176,7 @@ machine-$(CONFIG_ARCH_ACTIONS)		+= actions
+ machine-$(CONFIG_ARCH_ALPINE)		+= alpine
+ machine-$(CONFIG_ARCH_ARTPEC)		+= artpec
+ machine-$(CONFIG_ARCH_ASPEED)           += aspeed
++machine-$(CONFIG_ARCH_AT550)		+= at550
+ machine-$(CONFIG_ARCH_AT91)		+= at91
+ machine-$(CONFIG_ARCH_AXXIA)		+= axxia
+ machine-$(CONFIG_ARCH_BCM)		+= bcm
+diff --git a/arch/arm/mach-at550/Kconfig b/arch/arm/mach-at550/Kconfig
 new file mode 100644
-index 000000000..5dcf0dec2
+index 000000000..b3a0c1874
 --- /dev/null
-+++ b/drivers/clocksource/timer-at550.c
-@@ -0,0 +1,174 @@
++++ b/arch/arm/mach-at550/Kconfig
+@@ -0,0 +1,13 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config ARCH_AT550
++	bool "SiRF AT550 platforms"
++	depends on ARCH_MULTI_V6
++	select ARM_ERRATA_411920
++	select AT550_IRQ
++	select CLKSRC_AT550
++	select CPU_ARM1136R1
++	help
++	  Support SiRF AT550 systems, including the Yupiteru YPL514si.
++	  The initial support uses firmware-configured peripheral clocks,
++	  pin multiplexing and SDRAM. A bootloader-supplied device tree must
++	  describe the usable RAM region and the divided counter clock rate.
+diff --git a/arch/arm/mach-at550/Makefile b/arch/arm/mach-at550/Makefile
+new file mode 100644
+index 000000000..98a51d234
+--- /dev/null
++++ b/arch/arm/mach-at550/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-y += at550.o
+diff --git a/arch/arm/mach-at550/at550.c b/arch/arm/mach-at550/at550.c
+new file mode 100644
+index 000000000..affcc9eb3
+--- /dev/null
++++ b/arch/arm/mach-at550/at550.c
+@@ -0,0 +1,11 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SiRF AT550 system timer
-+ *
-+ * A free-running counter behind a divider, with six 32-bit match
-+ * channels. The low 32 bits of the counter are used as clocksource and
-+ * sched_clock, match channel 0 as a one-shot clock event device.
-+ */
++#include <asm/mach/arch.h>
 +
-+#define pr_fmt(fmt) "at550-timer: " fmt
-+
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/clockchips.h>
-+#include <linux/clocksource.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/of_address.h>
-+#include <linux/of_irq.h>
-+#include <linux/sched_clock.h>
-+
-+#define AT550_COUNTER		0x00
-+#define AT550_MATCH0		0x08
-+#define AT550_STATUS		0x20
-+#define AT550_ENABLE		0x24
-+#define AT550_WATCHDOG		0x28
-+#define AT550_DIVIDER		0x2c
-+
-+#define AT550_STATUS_MATCH0	BIT(0)
-+#define AT550_STATUS_ALL	GENMASK(5, 0)
-+#define AT550_ENABLE_MATCH0	BIT(0)
-+#define AT550_DIVIDER_MASK	GENMASK(15, 0)
-+
-+static void __iomem *at550_timer;
-+
-+static u64 notrace at550_sched_read(void)
-+{
-+	return readl_relaxed(at550_timer + AT550_COUNTER);
-+}
-+
-+static int at550_shutdown(struct clock_event_device *evt)
-+{
-+	writel(0, at550_timer + AT550_ENABLE);
-+
-+	return 0;
-+}
-+
-+static int at550_next_event(unsigned long delta, struct clock_event_device *evt)
-+{
-+	u32 target;
-+
-+	writel(0, at550_timer + AT550_ENABLE);
-+
-+	/* Update MATCH0 first, so that a match on the old value is not left pending */
-+	target = readl(at550_timer + AT550_COUNTER) + delta;
-+	writel(target, at550_timer + AT550_MATCH0);
-+	writel(AT550_STATUS_MATCH0, at550_timer + AT550_STATUS);
-+
-+	writel(AT550_ENABLE_MATCH0, at550_timer + AT550_ENABLE);
-+
-+	return 0;
-+}
-+
-+static struct clock_event_device at550_event = {
-+	.name				= "at550-match0",
-+	.features			= CLOCK_EVT_FEAT_ONESHOT,
-+	.rating				= 200,
-+	.set_next_event			= at550_next_event,
-+	.set_state_shutdown		= at550_shutdown,
-+	.set_state_oneshot		= at550_shutdown,
-+	.set_state_oneshot_stopped	= at550_shutdown,
-+	.tick_resume			= at550_shutdown,
++static const char *const at550_dt_compat[] __initconst = {
++	"sirf,at550",
++	NULL,
 +};
 +
-+static irqreturn_t at550_timer_interrupt(int irq, void *dev_id)
-+{
-+	struct clock_event_device *evt = dev_id;
-+
-+	if (!(readl(at550_timer + AT550_STATUS) & AT550_STATUS_MATCH0))
-+		return IRQ_NONE;
-+
-+	writel(0, at550_timer + AT550_ENABLE);
-+	writel(AT550_STATUS_MATCH0, at550_timer + AT550_STATUS);
-+
-+	evt->event_handler(evt);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int __init at550_timer_init(struct device_node *node)
-+{
-+	unsigned long rate;
-+	unsigned int irq;
-+	struct clk *clk;
-+	int ret;
-+
-+	if (at550_timer)
-+		return -EINVAL;
-+
-+	at550_timer = of_iomap(node, 0);
-+	if (!at550_timer)
-+		return -ENOMEM;
-+
-+	clk = of_clk_get(node, 0);
-+	if (IS_ERR(clk)) {
-+		ret = PTR_ERR(clk);
-+		goto err_unmap;
-+	}
-+
-+	ret = clk_prepare_enable(clk);
-+	if (ret)
-+		goto err_put_clk;
-+
-+	/* The counter clock is the divider output, as set up by the firmware */
-+	rate = clk_get_rate(clk);
-+	if (!rate) {
-+		ret = -EINVAL;
-+		goto err_disable_clk;
-+	}
-+
-+	/*
-+	 * Leave the block alone if the firmware left the watchdog running,
-+	 * nothing in Linux would service it. The divider is not reprogrammed.
-+	 */
-+	if (readl(at550_timer + AT550_WATCHDOG) ||
-+	    (readl(at550_timer + AT550_DIVIDER) & ~AT550_DIVIDER_MASK)) {
-+		pr_err("Watchdog running or unexpected divider setting\n");
-+		ret = -EBUSY;
-+		goto err_disable_clk;
-+	}
-+
-+	irq = irq_of_parse_and_map(node, 0);
-+	if (!irq) {
-+		ret = -EINVAL;
-+		goto err_disable_clk;
-+	}
-+
-+	writel(0, at550_timer + AT550_ENABLE);
-+	writel(AT550_STATUS_ALL, at550_timer + AT550_STATUS);
-+
-+	at550_event.cpumask = cpumask_of(0);
-+	at550_event.irq = irq;
-+
-+	ret = request_irq(irq, at550_timer_interrupt, IRQF_TIMER,
-+			  "at550-match0", &at550_event);
-+	if (ret)
-+		goto err_dispose_irq;
-+
-+	ret = clocksource_mmio_init(at550_timer + AT550_COUNTER, "at550-counter",
-+				    rate, 200, 32, clocksource_mmio_readl_up);
-+	if (ret)
-+		goto err_free_irq;
-+
-+	sched_clock_register(at550_sched_read, 32, rate);
-+	clockevents_config_and_register(&at550_event, rate,
-+					max(32UL, rate / 10000), 0x7fffffff);
-+
-+	return 0;
-+
-+err_free_irq:
-+	free_irq(irq, &at550_event);
-+err_dispose_irq:
-+	irq_dispose_mapping(irq);
-+err_disable_clk:
-+	clk_disable_unprepare(clk);
-+err_put_clk:
-+	clk_put(clk);
-+err_unmap:
-+	iounmap(at550_timer);
-+	at550_timer = NULL;
-+
-+	return ret;
-+}
-+TIMER_OF_DECLARE(at550, "sirf,at550-timer", at550_timer_init);
++DT_MACHINE_START(AT550_DT, "SiRF AT550")
++	.dt_compat = at550_dt_compat,
++MACHINE_END
 
 -- 
 2.56.1

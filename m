@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874148;
-	b=LRSzhQvAu1rdyWO3JfUG6UQ+3hdGhz7UWRjWWqe00UR5+TRJN0VQxf7XEIYM6vU7gAlN
-	 BFFpquv4WtmEqVIAaJ9dhMD4CjEVVEfM8eLt8RqK9GcswevO7EsbPiCaMHwE/I5l0rCBS
-	 k0/aiVNSKqhVEbMTUC+Pe8psL+Aj5cxZP0UMCY4OsHRDiMPh7yvbIy9hQPdH5t2lcILIt
-	 BC6mQDoCmFEimT/VvxC/GVbmYQrdXj/kKNq2uf/byIbvfh0IlaUv5oAYNg5Of2i0FhC2/
-	 ZnYOg0q9Kn8yMrXhmH0rB/VY39CdCqiDlRB0URZl0RZ67fuj5I/w5VFJD1qmOzL8uLQ==
+	t=1797874348;
+	b=0XrivckG2gm77fGeoztx6COvUeEPNpiTUkW2ZUvIc9OAaLAwFZRLMzPneRTRZrNUcgYa
+	 FkmCsM4vRY4w16bz1bkUhZkhC5fmZTugmniQH4bIjG2DzDA1i42JWnwOTDgUWn6FYkfqg
+	 V1VfpzsVnJsjcJUPaWZWUl5DTznC6uh/5oowPDxH1o3EsNuG+emo64bKRg7BRBgI79EJW
+	 pYuzf+EmovyTu1CzLQtGehA6hGRPBidOb1B4IVZK8SUNsCvYnrSjhqrOuM+/HLat+1a7E
+	 xO77m+euPvjSGRZRpjJVUkPLqY8XUMxzdfFQ5P/Hn4nSGk6yNQAC/aWkkK5xZxQPhUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2G5LgCEcXLjzd6jYJHXjv8XX3tMtH1UKq7AhDcrmD6A=;
-	b=39/+DfGGwoXPH10D5Q5cSeIJ398HnW3DAoJSzm4wUaws+sgAwepGMbzbuFX90MzANABl
-	 7AtL+PTS17oNWv9vs2KOgeKSXcDziqxR4IbBAbamxahhgNHNRpXV/DstBRFay0gzGd+UI
-	 WQfZowggyRleGYW8bvG5mDu8rdBkJRDzwkKIZ/NE0CYGbxMHG03GCCfEhtfnAZaZyKIfB
-	 Du2UD6EijZRaS9TNmaLw7eHZp13Ui5Eqy3JufTj86Of2k9M1PqHsnSzrAb3LX4pvVB5Id
-	 mXZMXR9DJ4wUkPrDfj/OSnM5JPX+X2f6M+SnZj/jbV08KFhb5YOB11hGSF2TRgNKWiw==
+	bh=Ab2raa+7IiPutBbxfFEcITaKs67HsV/UN145PJr6fY8=;
+	b=cQXPJLiXTulCRTI/AOJXA7zYIjcaptoZ3cLPLQBjtqQ6eXiu2aPDCqP66gt8Kd1mULoa
+	 84y9W6XP36dZXAlWUcULvhKYqO9i1J2Uns8TloimUUIffKyyf+BnRFYtUKoliZCBYk8kt
+	 Vhlp7wilxqWuCcmXUaDkGnoR2jwCeahJiLZNT0DmMBIPFH20NwJls/r6GsTxZOLfbq1IH
+	 6/9VNVfhTOR17X+/XL/jK+69xhRhaM/BZryQ4MlIFtMMqPvk7tGqRumTijyOTAwcjtLRI
+	 nER+q6jR++YaRxteijHDovny52M0H5W5C3/FTAk8rFnWnmcN6VOWAWXE39Z8bortVeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeUSZSLm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VEv0/O7V";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C346093174;
-	Mon, 21 Dec 2026 17:29:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88447609CB2B;
+	Mon, 21 Dec 2026 17:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeUSZSLm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E70B1F000DD;
-	Mon, 21 Dec 2026 17:29:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEv0/O7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 563711F000DC;
+	Mon, 21 Dec 2026 17:32:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874148;
-	bh=2G5LgCEcXLjzd6jYJHXjv8XX3tMtH1UKq7AhDcrmD6A=;
+	s=k20260515; t=1797874348;
+	bh=Ab2raa+7IiPutBbxfFEcITaKs67HsV/UN145PJr6fY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BeUSZSLmq3Vrzx5O4/ZTqmo9/rUbAjzleBHyDqd9hhnewiccqPd8EPZQf/DiO+CRq
-	 LgEZiKSA1MUx7d88tMwsqN+MstQw/bdeAMMRiTEZmv4nqew53KsDrD3cMUuOmKKaCV
-	 svuG6d8flrGxGfuBXdPZbgS5TYL+TX4Whsslzex3bylJm1k5PjX+hbCwJsDY7g0nn2
-	 uGTKQmzRch2eMbalnNvCqEfEW3KCd0kv5TXXzMorsIda4OB3IgYQ9gYpj1aykfvCbQ
-	 mBotv+2MzZye434bFX382CoTfuckOs3FpM/XnFQvueNkvFUY/aKZdPbIkGWQuON+fZ
-	 48B12rCEzeEDw==
+	b=VEv0/O7VJQLEy9iJZIZBNqLb0UXyaDDU0mGrC3uPFtT/46sBv8+T/V1ag9KMoSVLv
+	 XE5AFHseiZ4Z8L0dYsXzSr71MiWNHYFy2f6fOysGcKz2AUGWqaZPE/bSniJvP6s7II
+	 qNjiuG3QPcSx8L7AZjtmL1ojv23JymA3SBRZTfZhKETn/aKL46ceZlh0eXEO6stfEE
+	 KpAg69WQ6N2by9jxoEskOd4Uo3PSBr0Q62UtKhowGXRGU2ageVcbkPCgXYJ7JgaP8p
+	 csGoefWzHZTguLbNLKqNOkMPUJa6VsWVisgw+aRSVqQc2NnRxmREElRhd4+FEUUJbd
+	 dRMzOMQLvujsQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: David Cemin <dcemin@nvidia.com>,
+Cc: Yousef Alhouseen <alhouseenyousef@gmail.com>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
 	jikos@kernel.org,
 	benjamin.tissoires@redhat.com,
+	linux-usb@vger.kernel.org,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: asus: map Consumer brightness usages on I2C keyboards
-Date: Mon, 21 Dec 2026 11:56:59 -0500
-Message-ID: <20261221171316.1184659-504-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: hiddev: set report-init policy before device registration
+Date: Mon, 21 Dec 2026 11:58:47 -0500
+Message-ID: <20261221171316.1184659-612-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,291 +72,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: David Cemin <dcemin@nvidia.com>
+From: Yousef Alhouseen <alhouseenyousef@gmail.com>
 
-[ Upstream commit 92cbe1442b0980dcc96f2d1d71049a18b044cb51 ]
+[ Upstream commit 45c8ab60f8b8cbea46e8717ec548b41c0096c951 ]
 
-Several ASUS laptops carry their keyboard on an I2C-HID device with ID
-0B05:4B42, the same ID as the Zenbook A16 (UX3607OA), so they bind to
-hid-asus with I2C_KEYBOARD_QUIRKS since
-commit 206107536018 ("HID: asus: support the Zenbook A16 (UX3607OA) keyboard").
+usb_register_dev() publishes the hiddev character device before
+hiddev_connect() initializes the report policy. A process that opens the
+new node immediately can issue a usage ioctl while initialized is still
+false and trigger usbhid_init_reports(), bypassing
+HID_QUIRK_NO_INIT_REPORTS.
 
-Unlike the A16, which reports its brightness hotkeys on the ASUS vendor
-page, these keyboards report them as the standard Consumer usages
-Display Brightness Decrement (0x70) and Display Brightness Increment
-(0x6f) on report 3. I2C_KEYBOARD_QUIRKS includes QUIRK_NO_CONSUMER_USAGES,
-whose input mapping ignores every Consumer usage except mute and volume,
-so the brightness keys never produce input events. The keys work when
-the keyboard happens to be bound to hid-generic, which maps those usages
-by default, and stop working as soon as hid-asus claims the device.
+Set initialized before registering the character device so every opener
+observes the quirk-selected policy.
 
-Let the two display brightness usages through the filter so hid-input
-maps them to KEY_BRIGHTNESSUP and KEY_BRIGHTNESSDOWN. Keyboards that do
-not report them are unaffected.
-
-Tested on two ASUS laptop models with this keyboard: with the keyboard
-bound to hid-asus, the brightness keys now adjust the panel brightness.
-
-Signed-off-by: David Cemin <dcemin@nvidia.com>
+Signed-off-by: Yousef Alhouseen <alhouseenyousef@gmail.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `92cbe1442b09` to the checked-out v7.3.6 tree.** This tree
-binds the affected ASUS keyboard to `hid-asus`, which drops both
-display-brightness keys. The two-line patch applies cleanly and restores
-mappings that already exist in HID core. The author confirmed that the
-keys adjusted panel brightness on two laptop models. [Upstream commit](h
-ttps://linux.googlesource.com/linux/kernel/git/torvalds/linux.git/+/92cb
-e1442b0980dcc96f2d1d71049a18b044cb51)
+**Backport `45c8ab60f8b8` to the checked-out Linux v7.3.6 tree.** USB
+registration releases the lock that admits openers before
+`hiddev_connect()` stores the report policy. A usage ioctl can therefore
+see the zero-initialized flag and start USB report reads that the device
+quirk suppresses. Moving the existing assignment before registration
+closes that window. The patch applies cleanly, the patched driver object
+builds, and six focused checks passed.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `HID: asus`. Action `map`. The stated intent
-  is to restore standard Consumer-page brightness keys on affected I2C
-  keyboards.
-- **1.2 Record:** The complete trailers are `Signed-off-by: David Cemin
-  <dcemin@nvidia.com>` and `Signed-off-by: Jiri Kosina
-  <jkosina@suse.com>`. The two-model test is documented in the body.
-  There are no other trailers.
-- **1.3 Record:** The author reports that some keyboards sharing ID
-  `0B05:4B42` send brightness on Consumer report 3. The keys work under
-  `hid-generic` and stop generating input events when `hid-asus` binds.
-  The message identifies `206107536018` as the change that brought these
-  keyboards under the ASUS filter. It gives no release number.
-- **1.4 Record:** This is a functional regression fix. Although the
-  subject says “map,” the body documents working keys lost after a
-  driver-binding change. [Original submission](https://patch.msgid.link/
-  20261020220919.611287-1-dcemin@nvidia.com)
+- **1.1 Record:** The subsystem is `HID: hiddev`, the verb is *set*, and
+  the intent is to establish the report-initialization policy before
+  publishing the character device.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Yousef
+  Alhouseen <alhouseenyousef@gmail.com>` and `Signed-off-by: Jiri Kosina
+  <jkosina@suse.com>`. The commit has no reporter, test, review,
+  acknowledgment, `Fixes`, `Link`, or `Cc` trailer.
+- **1.3 Record:** The author describes an early opener issuing a usage
+  ioctl while `initialized` is still false. The resulting symptom is an
+  unintended call to `usbhid_init_reports()` on hardware marked
+  `HID_QUIRK_NO_INIT_REPORTS`. The message gives no affected version,
+  hardware test, crash trace, or observed incident.
+- **1.4 Record:** This is an explicit ordering fix. The subject
+  describes the move, and the body identifies the reader that can
+  observe the wrong value.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and locking
 
-- **2.1 Record:** One file, one function, one hunk. `drivers/hid/hid-
-  asus.c` gains two case labels in `asus_input_mapping()`, with zero
-  deletions.
-- **2.2 Record:** Before the patch, Consumer usages `0x6f` and `0x70`
-  reach `default` and return `-1` during input configuration. Afterward,
-  both return `0`, allowing HID core to map them to `KEY_BRIGHTNESSUP`
-  and `KEY_BRIGHTNESSDOWN`, respectively. [ASUS
-  filter](/home/sasha/linux-cve/drivers/hid/hid-asus.c:1332) · [Core
-  mappings](/home/sasha/linux-cve/drivers/hid/hid-input.c:1158)
-- **2.3 Record:** The bug is an overly restrictive filter. The original
-  filter suppresses dummy descriptor usages that could make a keyboard
-  appear to be a pointer. Both newly admitted usages map to `EV_KEY`.
-- **2.4 Record:** The fix is surgical. An isolated comparison of the
-  original and patched switches across all 65,536 Consumer usage IDs
-  found exactly two changed results. The residual risk comes from other
-  keyboards that share the quirk and declare those same usages.
+- **2.1 Record:** The entire change is **+2/−6** in one function,
+  `hiddev_connect()`, in `drivers/hid/usbhid/hiddev.c`. It moves one
+  executable assignment and shortens its comment.
+- **2.2 Record:** On successful connection, the old code registers the
+  device and then assigns `hiddev->initialized`. The patch assigns the
+  same expression immediately before `usb_register_dev()`. On
+  registration failure, the driver still clears `hid->hiddev`, frees the
+  allocation, and returns the registration error. [Local connection
+  code](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:895)
+- **2.3 Record:** This is a publication race. `usb_register_dev()`
+  installs the file operations and interface minor, creates the class
+  device, then releases `minor_rwsem` before returning. `usb_open()`
+  acquires the read side of that semaphore. It can therefore proceed
+  before the caller’s later policy assignment. The ioctl takes
+  `existancelock`, but the old assignment takes no such lock. [USB
+  registration](/home/sasha/linux-cve/drivers/usb/core/file.c:132) ·
+  [USB open](/home/sasha/linux-cve/drivers/usb/core/file.c:33) · [ioctl
+  locking](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:612)
+- **2.4 Record:** The move puts the policy store before the existing
+  publication barrier. A set quirk produces `true` and suppresses
+  automatic initialization. A clear quirk leaves the first usage ioctl
+  responsible for initialization. The explicit `HIDIOCINITREPORT`
+  operation remains available. Regression risk is very low. [Explicit
+  initialization](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:690)
+  · [Automatic initialization](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hiddev.c:789)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the filter to `0485b1ec280c`, first
-  present in the v4.12 development cycle. The regression for `0B05:4B42`
-  began with `206107536018`, which is absent from v7.2, present in
-  v7.3-rc1, and an ancestor of this checkout.
-- **3.2 Record:** There is no `Fixes:` trailer. I followed the body’s
-  reference instead. `206107536018` adds the `0x4b42` device ID and
-  assigns `I2C_KEYBOARD_QUIRKS | QUIRK_FILTER_CAMERA_COMPANION`. The
-  first flag set includes `QUIRK_NO_CONSUMER_USAGES`. [Local quirk
-  definition](/home/sasha/linux-cve/drivers/hid/hid-asus.c:104) · [Local
-  device match](/home/sasha/linux-cve/drivers/hid/hid-asus.c:1699)
-- **3.3 Record:** The three subsequent changes to this file in the local
-  history cover worker teardown, keyboard initialization on touchpads,
-  and allocation conversion. The Consumer filter still matches the
-  original blamed lines.
-- **3.4 Record:** David Cemin authored the patch and reported the
-  hardware tests. A path-limited upstream HID author search from 2018
-  onward found only this commit. The local `MAINTAINERS` entry names
-  Jiri Kosina and Benjamin Tissoires for HID core. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:11598)
-- **3.5 Record:** The patch adds no symbols and requires no companion
-  change. The local driver has the filter, and the local core has both
-  key mappings.
+- **3.1 Record:** Blame identifies `9143059fafd4` (“HID: remove initial
+  reading of reports at connect”) as introducing **both** the late
+  assignment and the ioctl-side test. It first appeared in mainline
+  v4.12. Ancestry checks place it outside v4.11, inside v4.12-rc1, and
+  in the checked-out tree.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspecting the
+  blame-identified commit independently confirmed the original design:
+  defer report reads until userspace needs them and preserve the
+  exemption for devices known to mishandle them.
+- **3.3 Record:** The latest local change to this file, `f214e9fe86a0`,
+  addresses object lifetime during disconnect. Earlier changes include
+  open-path and error-handling fixes. The local file history since
+  `9143059fafd4` and the current source show that the late policy
+  assignment survived those changes.
+- **3.4 Record:** Yousef Alhouseen also authored the hiddev disconnect-
+  lifetime fix and `207853d46f7e`, a HID failed-probe cleanup fix. The
+  local `MAINTAINERS` names Jiri Kosina and Benjamin Tissoires as USB
+  HID maintainers. Kosina signed this candidate. [USB HID
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:28221)
+- **3.5 Record:** The candidate needs no additional commit here. The
+  field, quirk, registration API, and surrounding code all exist in the
+  required form. The adjacent disconnect fix addresses a separate
+  lifetime issue.
 
-### Phase 4 — Mailing lists and bug report
+### Phase 4 — Mailing-list investigation
 
 - **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
-  one revision, v1, posted October 20, 2026. The saved thread contains
-  the submission and Jiri Kosina’s November 19 reply accepting it. There
-  was no change request, objection, or stable nomination in that thread.
-  [Submission](https://patch.msgid.link/20261020220919.611287-1-
-  dcemin@nvidia.com) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/11/19/3441)
-- **4.2 Record:** `b4 dig -w` identified Cemin, both HID maintainers,
-  Konrad Dybcio, and the `linux-input`, `linux-kernel`, and `linux-
-  tegra` lists. Kosina’s reply confirms his acceptance. Recipient status
-  alone does not establish review by the others.
-- **4.3 Record:** Ubuntu bug 2171100 reports that F5/F6 produce no input
-  events with `hid-asus` bound. It also explains why the symptom can
-  vary across boots with driver binding. Launchpad records one affected
-  account. The upstream author reports tests on two models. The total
-  affected population is unknown. [Ubuntu bug
-  2171100](https://bugs.launchpad.net/bugs/2171100)
-- **4.4 Record:** The archived submission is a single `[PATCH]`. The
-  revision search found no companion patches.
-- **4.5 Record:** Searches scoped to the stable list by subject, device
-  ID and symptom, and stable-list recipient found no matching
-  discussion. A control query returned other stable-list messages. This
-  establishes the search result only.
+  one revision, posted June 30, 2026. The matched thread contains the
+  patch and Kosina’s September 11 reply confirming mainline acceptance.
+  Neither message raises an objection, requests a revision, or nominates
+  it for stable. [Original thread](https://lore.kernel.org/all/202606302
+  11845.50511-1-alhouseenyousef@gmail.com/) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/09/11/1865)
+- **4.2 Record:** `b4 dig -w` identified both HID maintainers, the
+  author, and the `linux-usb`, `linux-input`, and `linux-kernel` lists.
+  Kosina replied. The thread contains no independent test report or
+  formal `Reviewed-by`. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/06/30/2628)
+- **4.3 Record:** The candidate has no linked bug report or named
+  reporter. The thread gives no affected-user count or measured failure
+  rate.
+- **4.4 Record:** `b4 dig -a` identified a standalone v1. The
+  disconnect-lifetime patch from the same author has a separate
+  submission and a different failure mechanism.
+- **4.5 Record:** Stable archive searches for the subject, policy terms,
+  and commit identifier returned no matching discussion. A control query
+  for the separate disconnect fix returned messages. No stable
+  nomination or objection was verified.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `asus_input_mapping()` is the only modified function.
-  [Callback definition](/home/sasha/linux-cve/drivers/hid/hid-
-  asus.c:1231)
-- **5.2 Record:** The ASUS driver registers it as `.input_mapping`.
-  During probe, `asus_probe()` starts the HID device. The path through
-  `hid_connect()`, `hidinput_connect()`, and
-  `hidinput_configure_usages()` reaches `hidinput_configure_usage()`,
-  which invokes the callback for each eligible usage. [ASUS
-  registration](/home/sasha/linux-cve/drivers/hid/hid-asus.c:1768) ·
-  [Core callback invocation](/home/sasha/linux-cve/drivers/hid/hid-
-  input.c:771)
-- **5.3 Record:** The callback reads the device quirks through
-  `hid_get_drvdata()`. The changed branch calls no function. HID core
-  interprets its return value, and the existing `map_key_clear()` cases
-  assign the key codes.
-- **5.4 Record:** At runtime, `i2c_hid_irq()` reads the keyboard report
-  and passes it to HID core through `hid_safe_input_report()`.
-  `hidinput_hid_event()` skips usages whose type was cleared by the
-  ignore path. A mapped key can reach `input_event()`. An ordinary
-  physical keypress exposes the regression. [I2C report
-  delivery](/home/sasha/linux-cve/drivers/hid/i2c-hid/i2c-hid-
-  core.c:583) · [Ignored-usage check](/home/sasha/linux-
-  cve/drivers/hid/hid-input.c:1585)
-- **5.5 Record:** The ASUS vendor-page brightness usages already map to
-  the same two key codes. That explains why the A16’s vendor-page keys
-  and the affected models’ Consumer-page keys behave differently despite
-  sharing a device ID. [Vendor-page mappings](/home/sasha/linux-
-  cve/drivers/hid/hid-asus.c:1259)
+- **5.1 Record:** `hiddev_connect()` is the only modified function.
+- **5.2 Record:** `usbhid_probe()` installs it as the `hiddev_connect`
+  callback under `CONFIG_USB_HIDDEV`. The direct callback invocation is
+  in `hid_connect()`. One verified path is `hid_generic_probe()` →
+  `hid_hw_start()` → `hid_connect()` → `hiddev_connect()`, during device
+  setup. [Callback setup](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
+  core.c:1395) · [Callback invocation](/home/sasha/linux-
+  cve/drivers/hid/hid-core.c:2326)
+- **5.3 Record:** `hiddev_connect()` checks device eligibility, zero-
+  allocates the state, initializes its locks and references, and calls
+  `usb_register_dev()`. On the reader side, `usbhid_init_reports()`
+  submits reads for input and feature reports and waits for I/O. Its
+  timeout path cancels pending transfers and can log `timeout
+  initializing reports`. [Report initialization](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hid-core.c:778)
+- **5.4 Record:** The userspace path is `usb_open()` → `hiddev_open()` →
+  `__hiddev_open()`, followed by `hiddev_ioctl()` on the resulting file.
+  Interface lookup uses the USB interface’s registered minor. Six usage-
+  related ioctl cases share the `!initialized` test. This establishes
+  reachability for a process with access to the node. [hiddev
+  open](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:289) ·
+  [Interface lookup](/home/sasha/linux-cve/drivers/usb/core/usb.c:401) ·
+  [Usage dispatch](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hiddev.c:789)
+- **5.5 Record:** A search for the flag found one quirk-derived
+  assignment in hiddev. The other assignments mark report initialization
+  complete. Nearby HID input and multitouch code also consult the quirk
+  before fetching reports. [HID input](/home/sasha/linux-
+  cve/drivers/hid/hid-input.c:1993) · [HID
+  multitouch](/home/sasha/linux-cve/drivers/hid/hid-multitouch.c:531)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The ID match, quirk assignment, and rejecting switch
-  are all present.
-- **6.2 Record:** `git apply --check --verbose` accepted the upstream
-  diff at local line 1335 with a 36-line offset. No adjustment is
-  required.
-- **6.3 Record:** The local filter still admits only mute and volume.
-  The path-limited history search found the A16 binding change and no
-  equivalent brightness fix.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The local driver registers the device at line 906 and
+  stores the quirk-selected policy at line 918. The local configuration
+  enables `CONFIG_USB_HIDDEV`. [Local driver](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hiddev.c:906)
+- **6.2 Record:** The local file matches the candidate preimage,
+  `21396481995b`. `git apply --check --index` passed. Applying the diff
+  to a temporary copy produced the exact expected postimage,
+  `8430655c00fe`, and the patched `hiddev.o` compiled against the
+  configured v7.3.6 tree. No backport adjustment is needed.
+- **6.3 Record:** The candidate is outside `HEAD` ancestry. More
+  importantly, direct inspection confirms that the late store remains
+  and the ioctl can still consult the flag before that store. The local
+  lifetime fix does not serialize these operations.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification. The
-  changed code belongs to the ASUS HID driver, built under
-  `CONFIG_HID_ASUS`. The generic HID mappings it uses already exist.
-  [Driver configuration](/home/sasha/linux-cve/drivers/hid/Kconfig:187)
-- **7.2 Record:** HID is actively maintained. The latest 20 local HID
-  changes include ASUS worker teardown, I2C-HID shutdown handling, and
-  input fixes in other drivers.
+- **7.1 Record:** **PERIPHERAL** in the requested classification. The
+  affected interface is the USB HID hiddev character driver. Eligibility
+  depends on USB HID configuration and the device’s application
+  collections or a forced hiddev connection.
+  [Configuration](/home/sasha/linux-cve/drivers/hid/usbhid/Kconfig:34) ·
+  [Eligibility check](/home/sasha/linux-
+  cve/drivers/hid/usbhid/hiddev.c:883)
+- **7.2 Record:** The subsystem is actively maintained. Its 20 most
+  recent local changes include November 2026 fixes for USB HID polling
+  and hiddev disconnect lifetime. Blame dates this particular ordering
+  to 2017.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The confirmed affected population is users of ASUS
-  laptops whose `0B05:4B42` keyboard sends Consumer-page brightness
-  reports while bound to `hid-asus`. The filter also serves I2C ID
-  `0x8585` and the T100TA/T100TAF USB keyboard entries. [I2C
-  entries](/home/sasha/linux-cve/drivers/hid/hid-asus.c:1696) · [USB
-  entries](/home/sasha/linux-cve/drivers/hid/hid-asus.c:1740)
-- **8.2 Record:** On an affected binding, pressing either brightness key
-  exposes the failure without privileges. The author’s comparison and
-  the Ubuntu report both identify driver binding as the relevant
-  condition. [Bug report](https://bugs.launchpad.net/bugs/2171100)
-- **8.3 Record:** **MEDIUM.** Both keyboard controls for panel
-  brightness cease to function. This is a reproducible loss of hardware
-  functionality.
-- **8.4 Record:** **High benefit on affected machines, low regression
-  risk.** The patch restores both controls. On another device sharing
-  the quirk, a descriptor that declares either usage could now advertise
-  the corresponding key capability. The evidence covers two tested
-  models, and the switch comparison bounds the change to those two
-  usages.
+- **8.1 Record:** The quirk-bypass impact is limited to users of a
+  registered hiddev interface carrying `HID_QUIRK_NO_INIT_REPORTS`. The
+  local quirk table includes the AKAI MPKmini2 and Corsair K70 RGB,
+  among others. [Local hardware quirks](/home/sasha/linux-
+  cve/drivers/hid/hid-quirks.c:35)
+- **8.2 Record:** The trigger requires a successful open and a usage
+  ioctl during the registration window. Frequency is unmeasured. The
+  hiddev path has no capability check of its own. An unprivileged
+  process needs access granted to the node. Devtmpfs defaults to root
+  ownership and mode `0600` here. [Device-node
+  defaults](/home/sasha/linux-cve/drivers/base/devtmpfs.c:179)
+- **8.3 Record:** **MEDIUM severity.** The verified failure is
+  unintended report I/O that can delay the caller on unresponsive
+  hardware. The AKAI quirk commit `a382c30c662a` documents a ten-second
+  report-initialization timeout on the MPKmini2. That measurement
+  establishes why the quirk matters. The duration and incidence of this
+  particular race on physical hardware remain unverified.
+- **8.4 Record:** The benefit is concrete for affected devices, and the
+  regression risk is very low. The change restores an existing hardware
+  policy using the existing registration synchronization, with one moved
+  assignment and no extra work in the ioctl path.
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** The local tree contains the regression, the author
-  demonstrated recovery on hardware, and the patch applies cleanly. The
-  consideration against backporting is the shared quirk. Hardware
-  behavior on its other device IDs remains unverified.
-- **9.2 Record:** The requested stable criteria are assessed below
-  against the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8).
+- **9.1 Record:** Evidence for backporting includes the verified
+  publication window, a documented hardware consequence of unwanted
+  report reads, an exact preimage match, a successful object build, and
+  focused policy checks. The limiting evidence is the narrow timing
+  window and the absence of a physical-device reproduction or field
+  incidence figure.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Existing core mappings,
-exhaustive switch comparison, author’s two-model hardware test |
-| Fixes a real user-visible bug | PASS | Lost brightness events
-documented upstream and in Ubuntu bug 2171100 |
-| Important issue | PASS | Both brightness controls are lost on affected
-hardware. The rules explicitly include hardware quirks. |
-| Small and contained | PASS | Two additions in one switch |
-| No new feature or API | PASS | Reuses existing input events and key
-codes |
-| Applies to the local tree | PASS | Upstream diff passes `git apply
---check` on v7.3.6 |
+| Obviously correct and tested | PASS | Verified lock ordering, compiled
+the patched object, and ran six checks of the patched function with
+registration stubbed. |
+| Fixes a real user-facing bug | PASS | An ordinary usage ioctl can
+initiate report I/O that the hardware policy suppresses. |
+| Important issue | PASS | Restores a hardware workaround for documented
+report timeouts. Severity is medium. |
+| Small and contained | PASS | One file, one function, +2/−6. |
+| Preserves the existing API and feature set | PASS | Uses the existing
+flag, quirk, and registration call. |
+| Applies to this tree | PASS | Exact preimage, clean application,
+matching postimage, successful build. |
 
-- **9.3 Record:** The hardware-quirk exception applies. This corrects a
-  quirk for keyboards the driver already claims.
-- **9.4 Record:** The verified loss of both brightness controls and the
-  narrow, tested fix justify backporting this commit to v7.3.6.
+- **9.3 Record:** The relevant exception is a **hardware workaround**.
+  The patch corrects enforcement of a quirk already used by this tree.
+- **9.4 Record:** For v7.3.6, the verified device-facing benefit and low
+  regression risk justify the backport.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the non-merge commit by subject and file on
-`origin/master`. `git show` confirmed the author, body, two sign-offs,
-and hardware-test statement. |
-| 2 | Compared the supplied diff with the upstream blobs and
-`--numstat`. Applied the patch to a temporary copy of the local source,
-compiled the before/after Consumer switches, and compared every usage
-ID. Only `0x6f` and `0x70` changed, both from `-1` to `0`. |
-| 3 | Used range-limited blame, inspected both introducing commits, ran
-release and `HEAD` ancestry checks, and searched file history, author
-history, and references to `asus_input_mapping`. Verified maintainer
-roles in the checkout. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m` and read both
-archived messages. Direct lore web requests failed, including an HTTP
-403 on retry. The b4 archive returned the thread and answered the
-stable-list control query. Launchpad’s API supplied the bug description
-and affected-account count. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-verified callback registration, probe and report paths, return-value
-handling, generic key codes, and vendor-page mappings. |
-| 6 | Checked the Makefile, exact tag, `HEAD`, relevant file contents
-and history, and clean application of the upstream patch. |
-| 7 | Inspected HID `Kconfig`, `Makefile`, `MAINTAINERS`, and the latest
-20 path-limited HID commits. |
-| 8 | Cross-checked the device table and shared-quirk users against the
-author’s test and the distribution report. **Unverified:** hardware
-behavior on additional models and total prevalence. I did not run a
-local hardware test. |
-| 9 | Compared the verified behavior, patch size, hardware evidence, and
-applicability with `Documentation/process/stable-kernel-rules.rst`. |
+| 1 | Located the candidate by exact subject in path-limited history.
+`git show` confirmed the author, body, and two trailers against the
+supplied message. |
+| 2 | Inspected the actual diff, `--numstat`, Boolean field declaration,
+registration and open semaphore scopes, ioctl locking, and both report-
+initialization paths. Confirmed one executable assignment moved. |
+| 3 | Blamed the writer and reader, inspected `9143059fafd4`, checked
+release and `HEAD` ancestry, and searched path-limited file, function,
+and author history. Compared the neighboring lifetime fix and checked
+maintainer ownership. |
+| 4 | Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`, and read both
+messages in the resulting mailbox. Direct archive HTML access failed,
+including an HTTP 403 on retry. The mailbox and archived correspondence
+supplied the thread. Read-only archive searches returned no stable-
+specific match, and the control search succeeded. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace callback installation, probe, interface lookup, open,
+ioctl dispatch, report submission, wait handling, and sibling quirk
+checks. |
+| 6 | Checked repository root, `HEAD`, release, configuration, file
+status, blob hashes, ancestry, and clean applicability. Built the
+patched object in a temporary directory. Disassembly confirmed the
+Boolean store precedes the call to `usb_register_dev()`. |
+| 7 | Read HID and USB HID maintainer entries, hiddev Kconfig,
+connection eligibility, and the last 20 path-limited USB HID commits. |
+| 8 | Checked device-node permissions, quirk entries, USB report
+handling, timeout code, and historical hardware reports. The AKAI commit
+ties the named device to the documented timeout. |
+| 9 | Compared the findings with the local stable rules. A temporary
+harness using the patched `hiddev_connect()` body passed six cases
+covering quirk set, clear, unrelated and combined bits, and registration
+failure. It observed the flag at registration. Physical-device behavior
+under this race and field frequency remain **unverified**. |
 
 **YES**
 
- drivers/hid/hid-asus.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/hid/usbhid/hiddev.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 2610bc5222540..bec86c0e59508 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -1343,6 +1343,8 @@ static int asus_input_mapping(struct hid_device *hdev,
- 		case 0xe2: /* Mute */
- 		case 0xe9: /* Volume up */
- 		case 0xea: /* Volume down */
-+		case 0x6f: /* Display brightness increment */
-+		case 0x70: /* Display brightness decrement */
- 			return 0;
- 		default:
- 			/* Ignore dummy Consumer usages which make the
+diff --git a/drivers/hid/usbhid/hiddev.c b/drivers/hid/usbhid/hiddev.c
+index 21396481995b2..8430655c00fe6 100644
+--- a/drivers/hid/usbhid/hiddev.c
++++ b/drivers/hid/usbhid/hiddev.c
+@@ -903,6 +903,8 @@ int hiddev_connect(struct hid_device *hid, unsigned int force)
+ 	hid->hiddev = hiddev;
+ 	hiddev->hid = hid;
+ 	hiddev->exist = 1;
++	/* Honor NO_INIT_REPORTS before the character device becomes visible. */
++	hiddev->initialized = hid->quirks & HID_QUIRK_NO_INIT_REPORTS;
+ 	retval = usb_register_dev(usbhid->intf, &hiddev_class);
+ 	if (retval) {
+ 		hid_err(hid, "Not able to get a minor for this device\n");
+@@ -911,12 +913,6 @@ int hiddev_connect(struct hid_device *hid, unsigned int force)
+ 		return retval;
+ 	}
+ 
+-	/*
+-	 * If HID_QUIRK_NO_INIT_REPORTS is set, make sure we don't initialize
+-	 * the reports.
+-	 */
+-	hiddev->initialized = hid->quirks & HID_QUIRK_NO_INIT_REPORTS;
+-
+ 	hiddev->minor = usbhid->intf->minor;
+ 
+ 	return 0;
 -- 
 2.53.0
 

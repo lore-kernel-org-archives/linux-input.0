@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829828;
-	b=V/UxG39m/P4hgCUE5UyKASPWfA3l9mh7bwaXxug3N/cAoPbm65wkVU7EO62Oidp9mWIb
-	 mFEkZpFG+0NrA5jS/eg30KFMIUd3Tpg1lhfKuX+gZu1M6F/rlYZ/N8Mhuu/6W66u2iyJr
-	 vPt3Mjsj4d0l2kX59dH20PfVuD6g1X+mOawQIWi4574WBPs9AAt5HOWXxFOUcY1PKR/dd
-	 9V2Yc4hOYaNJtnaOMK/+zjFAcvVSl4sLKQL2hwnhqoaA9yo+DPqXIgYKK3m/3DTdX2OXy
-	 O9/f18ZxiAiG9YX1UUJ2WW6CPY3mY4lS7b2vVuK4JiDoDvvYhppxS4m/GaFw/hhSyxw==
+	t=1797830450;
+	b=3RZL4QfQmbSRj8+5MZv+Tbeevc6mKZF2TBvCzpvt7NKxbgnV3ymnByGPWkdNRTUB7Lwf
+	 wmIb4A4mNnRHHX30rwOaHkqanE1mZ596B0OV3IN4ITy6JxkdUtbnpKZIjxQKrAsumwqHe
+	 6c/FN0MCJny+uZlS74M7VlvPIj03RtnChA9sqBWgNlPBcHQNoqET3n7OdvyfzWiniE7rx
+	 ra0N0ChDZAC/SFV+l4NzoNHXn+BQlnqpDev4nm1mWDqh9uHj1wYQVJqkRdjDIJ/C0AWyY
+	 7gRnWg2nDPcSBZkMl5IDS2In2BeAUy2DNYvUzBTXvhLIrxnZ7py+RjghQKoRY48QxPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829828;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kRYjKBkrPENfI+yGelIh3/MfpaJJ+shjnX9CsFNnlwc=;
-	b=DPYg9sR9s6LOObFe9dqfEGmGAjbOyMKyOY2I4MIAsvhGPofEmCkpApMTgf91jZq6hVWM
-	 1GXXlD4bGlLBNOnQ5NefHV81mby8czuL+WxMuRPrMDDC+IoJluNqDIaYeCzNgoUJgYDpM
-	 Bq8nvGsY0DpG1sDCPQq7omIAbBOL3HMt2EUcCqX3FUZXMhd9S3JCpP3VvQz4Kahl8bCdy
-	 oOwRezA6MSL1N3NK6v8M1KvI9iU8NbnVMtcln7F9zo4opLQqaCCfeKDFRb6c7uIpil/+y
-	 htf9iPXVQa6xr+nRRzky/dwFKNE4DrokzR/pDVTKg2dAC2WMUoUC/yk3IF4+1bxHxdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797830450;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=KqZ/3s47mKnEJYvB57EdKfP9XujGWhP3W2Adis+2K+8=;
+	b=nOvzNyiyJiZbUd9FwsRsoVN1lf22jIcqR0C9ejUYs3DpNI4q25JKC1qFQwLpvvDg/90U
+	 jW3wO2r1Z9PCLE4Pvr+QWf2zO+ynvBj6eBhuWHLfyxtYAnXbHQIxdE0O0L4eFm5uNE+qN
+	 9WfjRgPeWU2VIPjUnMgvYmo/gurAmNwkSmLyTm8gLdJWM3H7+Mbe7Zs/NzNLxV/BQBkzB
+	 G7OEtzyobdKx5JXUX7jX/fOKyQLjs1kz80i0ZoBl9uzZsQT0qFNb2rbg1nqNTD8k+1opV
+	 QcLGELsJbIVI/NSlJq5AtDOgFfYc3kJCNY+QMIWE/6PkFfMTwcHZlO+0oDwroX4H3wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=A7jW7vh+;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C3A6606A680;
-	Mon, 21 Dec 2026 05:10:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3A6606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diCKmUEp;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6904D606A334
+	for <linux-input@vger.kernel.org>; Mon, 21 Dec 2026 05:20:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6904D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=A7jW7vh+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diCKmUEp
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so8201819eec.1
+        for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 21:20:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=kRYjKBkrPENfI+yGelIh3/MfpaJJ+shjnX9CsFNnlwc=;
-	b=A7jW7vh+WWE+J76sshaSACx3urn7Uwu5IY45myvDLTGgQ/y8IbCjVA1fw1rj6p
-	J/5VGuW2oSYT0n8oY+46wNVoHZnsDDRMCLtOZjQNIowtX+PxdDmIDdwwZFF0/2a+
-	xhoGYTwnjyT+ZoREyBXoti7AXamNjW7JF5SCfFTNR/4IY=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgBHOCDBtChr7fC9AA--.60704S2;
-	Mon, 21 Dec 2026 13:10:25 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wC3ct25tChrL9MaAQ--.51439S5;
-	Mon, 21 Dec 2026 13:10:25 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] HID: cougar: release cougar_udev_list_lock before
- devm_add_action_or_reset()
-Date: Mon, 21 Dec 2026 13:10:06 +0800
-Message-ID: <179782980660.186134.2055854985288383439@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797830449; x=1798435249; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KqZ/3s47mKnEJYvB57EdKfP9XujGWhP3W2Adis+2K+8=;
+        b=diCKmUEpN/Tq7IKq5HebJjdPS2H+Kwgp0EuHF7+sfLB4Nh6H1nQtycKaiYNOC2u0ni
+         dvMoB+W/fSzAGydKPh2rlCKQWCdnn2CGCmiYlnotqaAOUdxy4E5//NvSAc7zwu6ttF23
+         DJg9dmL+Q44etPOZXNXoA4MRj4OEdH3u7I+iiRYJ/+N4YEFfC0Sr2AEdPCSwFZ2lesFH
+         b8x31BaUK2MiMPhZ8bI49glcN/XvWxTy2MxSj0KiGWWOSN4zNJ21r/6041yqOUUnidJX
+         pxtohkWQ9JuBiQIacLmRBZW490Hqih9pbGpuW6nG4OwRcL0QrKznNTa1Lye/pyovDd9P
+         tiwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797830449; x=1798435249;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KqZ/3s47mKnEJYvB57EdKfP9XujGWhP3W2Adis+2K+8=;
+        b=bekrfT3B/5IafCJmo5j7LOekIZZlim4l6wpy4ndIl88/b7G98pbTotChCKvWWxxOyY
+         /H3EVlYCyzNwNx4yEh5WnQCN7G6JTHd2eA+9d3gnToPgh3JXNGp94+QJMDI7iQMgdgMM
+         li5Pq5WkET55US1gIwCnS1tWLUJrVRxTxBOY2ytl//hU+hE6ShUAkNID3EfMW6uZkkyd
+         Er2dFfvswAVyQaCFXLlvP3zPkJh6Obz2VPQsUyuTonLNrvUShGACrriqRoYiqUIN3+1p
+         NYi+wD2EAO6G4Kvyoi+ZQNbiEptd3SuarKJFITZFqXzDxejSaYnxvwmOivTVWYw0GvcY
+         5t1w==
+X-Forwarded-Encrypted: i=1; AL+hErE74zGNP1ZqgJMSpzrji92LQfsdvr76gvAwuOkHwcMDtR1ULQhlDT1CJ3liWlURoi+jNkSidhxGLp69JA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCkf1MIClZpPvVXTI+Rh2r3U7Ip43KyMhj1+/HJWeET/r6OAC6
+	yYkzthxNYzCi7L8cMPKBDkodHySGnLb1ow/b5zY+UlY6BEofk4abNwm0
+X-Gm-Gg: AZFdTZcD/e/AR9MaD3gM4GStv3724Js2YB23sRKjcQUkewwPteNpyFUc1tyA2kvCQ3a
+	l0a43VDv3zQig0ga3XH6oNjGZsYUHuc6c482t1YoTD6jBz0/CtqN4b2pGBmcU/7Hn7EB8dJyK31
+	B7KR0Xmkjb6SNe5qvLoBwolInTFG1zHOm5nSElWg+iZ85P9HPHYTvnkYipQPD6u8DwdS0oXylyk
+	2cBJjWlscQhv7yg1MtyU+6RkNhDYGefaQq0mb7wI5ZNerrN6RWO6Wrn5QM7m2ip5TzkBDKKO4Uu
+	vWNCLkkR7uDeiLyHV5xeBFO4LgXj33IyjvAzehODIeLsmRCAJKURXLQt2eotDQJirUuI7EFmz8l
+	LoFQAz63rKaQGze9kHYekuX8pEIA0yeTYOBNBC6svb1HmR6ftg4fcFeRtfIZ83nWoyqWb2w1Bem
+	gOjsmedfH+pZcT9jHbiZXdWWcZHMYBFTl27jx5VTJFIU9R6FlPKq15ZHviD9dGLKOcsga8sqeuK
+	nnMHjLus8RHhm+ju139Y0ZDoCRUnejzYtCMQ97tRSWXqK82fTebF8dw5lMUHIN94usfZe7psn9j
+	Ufdqgl3ateO47mytpoR1vvrMDOee2fW7ozex8JiLBVD45MonS2g2pEzxdCFAsad8/7349hB341q
+	St94EVawD5/rjccVQ
+X-Received: by 2002:a05:7300:578d:b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38a9cfd8ff9mr9049966eec.31.1797830449390;
+        Sun, 20 Dec 2026 21:20:49 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea2bcsm20968186eec.3.2026.12.20.21.20.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 21:20:48 -0800 (PST)
+Date: Sun, 20 Dec 2026 21:20:46 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: jiangtianyou189@gmail.com
+Cc: conor+dt@kernel.org, stephan@gerhold.net, krzk+dt@kernel.org, 
+	robh@kernel.org, devicetree@vger.kernel.org, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] Input: tm2-touchkey - add Samsung Galaxy S6
+ (zeroflte) support
+Message-ID: <ayi3Hisa8TIbLTO6@google.com>
+References: <20261220-input-tm2-touchkey-zeroflte-v3-0-bffffa0a47f3@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,103 +99,34 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgBHOCDBtChr7fC9AA--.60704S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxZryUtw47WF4DXr4xWrW7Arb_yoW5Gr4fpF
-	4Fq3sxKrW2vr4kWr1DAryDC34ru3WkKFyYgry5G3s7ZanYy3WrKF1fta4vvFy5u3ykXrWq
-	q3Wqqr4Fga1UZw7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkFb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
-	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
-	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
-	IxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
-	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2
-	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07U83ktUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGsn9OUbmAAAsZ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220-input-tm2-touchkey-zeroflte-v3-0-bffffa0a47f3@gmail.com>
 
-cougar_bind_shared_data() acquires cougar_udev_list_lock and invokes
-devm_add_action_or_reset(..., cougar_remove_shared_data, cougar) while
-still holding that mutex.  If devm_add_action_or_reset() fails to
-allocate the devres action node, it synchronously invokes
-cougar_remove_shared_data() -> kref_put() ->
-cougar_release_shared_data(), which attempts to acquire
-cougar_udev_list_lock again and self-deadlocks.
+On Sun, Dec 20, 2026 at 09:05:03AM +0000, Jiang Tianyou via B4 Relay wrote:
+> The Galaxy S6 touchkey controller reports two-bit events per key in
+> register 0x03. It shares the TM2 power sequence but has no TM2 LED
+> command interface.
+> 
+> Changes in v3
+> - Drop the private key state and suspend-time release loop as suggested
+>   by Dmitry Torokhov. The input core takes care of both.
+> - Keep the binding unchanged and carry Conor Dooley's Acked-by.
+> - Rebase on v7.4-rc7.
+> 
+> Previous revision
+> https://lore.kernel.org/r/20261218-input-tm2-touchkey-zeroflte-v2-0-3fd597b5c092@gmail.com
+> 
+> Changes in v2
+> - Ignore the reserved two-bit value 0b11 and emit a sync event only
+>   when the controller reported a valid press or release.
+> 
+> OpenAI Codex assisted with the v3 revision and local validation.
+> This revision has not been tested on hardware.
+> 
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Release cougar_udev_list_lock right after binding cougar->shared and
-before calling devm_add_action_or_reset().  The kref reference acquired
-under the lock keeps the shared structure alive until the cleanup
-action runs.
+Applied the lot, thank you.
 
-Fixes: 8e3cd9221c66 ("HID: cougar: Make use of the helper function devm_add_action_or_reset()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
-
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/hid/hid-cougar.c | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/hid/hid-cougar.c b/drivers/hid/hid-cougar.c
-index c8ae18f13223..dfb967a6117e 100644
---- a/drivers/hid/hid-cougar.c
-+++ b/drivers/hid/hid-cougar.c
-@@ -160,7 +160,6 @@ static int cougar_bind_shared_data(struct hid_device *hdev,
- 				   struct cougar *cougar)
- {
- 	struct cougar_shared *shared;
--	int error = 0;
- 
- 	mutex_lock(&cougar_udev_list_lock);
- 
-@@ -168,8 +167,8 @@ static int cougar_bind_shared_data(struct hid_device *hdev,
- 	if (!shared) {
- 		shared = kzalloc_obj(*shared);
- 		if (!shared) {
--			error = -ENOMEM;
--			goto out;
-+			mutex_unlock(&cougar_udev_list_lock);
-+			return -ENOMEM;
- 		}
- 
- 		kref_init(&shared->kref);
-@@ -178,16 +177,10 @@ static int cougar_bind_shared_data(struct hid_device *hdev,
- 	}
- 
- 	cougar->shared = shared;
--
--	error = devm_add_action_or_reset(&hdev->dev, cougar_remove_shared_data, cougar);
--	if (error) {
--		mutex_unlock(&cougar_udev_list_lock);
--		return error;
--	}
--
--out:
- 	mutex_unlock(&cougar_udev_list_lock);
--	return error;
-+
-+	return devm_add_action_or_reset(&hdev->dev, cougar_remove_shared_data,
-+					cougar);
- }
- 
- static int cougar_probe(struct hid_device *hdev,
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.43.0
-
+Dmitry

@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873531;
-	b=lrmXRYNIo/I42WVFXCgxEe1a9cUDgiobY4tDv5SSvQWprskJ9Z56T2AC8Mn6ePRSND7N
-	 Cz/v0Od7IksWds/E21X79KA7IFyVdLu5GMeKQQPMNXMKowIafaywPbxuHuM+MY3XmaOkX
-	 UNLODTmJg9Esqm0unkFxBYXLsG1i0f1+fUjAON1gB8TEH2dPQqhwVKL7M9qpDS327AFgi
-	 311s1EIa5gmPjl9cBAwu+18v86QCWcaqWNHjZAhFdOMzZTJqx4a+ZBRF/WYeKt+f2xngx
-	 vbaZS8rEDMAxlkzryHlJ9tEUBpYzO1hQBLHJ8S9AQsoKIfN+bozzUSYr4rZ0P1WlppA==
+	t=1797873793;
+	b=c4aHxrXpehceyCiqy5Qa779oTR+H66TRWKkkuo5mB9IseKFoJoW18fD5YlQvjp77aE0+
+	 aqqzTI7c4aJL9Lqaet1452M9HH8hoj0spedRqd4nHQA+NxOdy9O55J6EAk+jatbPB6erT
+	 DxGc1yJAohHT6ig8UBF3sJ9TPulyUsHE4vfGz0dLmCuwyR1yED/Z0OfLJ8APyH+IOQ6Dh
+	 /RJ5ooaTuPgfGHszaJg1yARPVjwaOpInUTW0VNvp1s9X5Gt3xiiwUh3qj6h0jb4Ree32t
+	 qKTTpEqj4wrKvZf+BnRiCwqULRtxtBPWc8hNfrqvKLUh98crRtLvNWU2NQZpYMME/7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873793;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=LMq7Za5yWliEZbjja3fse7QI3mPx9szZU6Ada0/I1TI=;
-	b=XsSqWxcDSsd+vVpRd5QO0J7PoKSBW42qHuxT1/06bx1ihSsAETJM86fO9JNB0Wq+sG9M
-	 VoCGDIV9OSnBf7Vv8f0UARN33chlyUpiZ4Hx1UXJLBfTdaHZylutc0f1bvJT8FfdVpdLD
-	 isls6CERNXHBJZW57gbYPM6vNbL7ZohmZMDvJI8Fpn2a32st8sLcqlH0RhP5kWn7jWher
-	 yTKQlHA11eIOlVA1fozo4eiUoAt/uzJ8ya4xTeh+vsC5rdBJAOZ3pjQ6KBqapegar5oxN
-	 frgbE0AQTmXUPS55rxrEcaMVjmverSj8b/LO/LmA7AP1hcLIUWT6SfSlXzUirhLBZFA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=7sg66k6aPVXjpOalDksc5ZINdQgbNOGFkgCEHhBFODM=;
+	b=WC8rJTDdcvuZG4KYYib9BTZDvJD9rY3C0Gpj5iUqhnZjhRUexNEzu7+s6W/IVg6C4fkJ
+	 dz2WnjCtQ8Go0GHXyYeWg7BLJKIAuO8TZhZvLJ19N2ikkj3Tosb+hd0bwA0iGi8slvdNV
+	 0ESHYRyShlcNdYDUx3kgNyrTdlIOBNG5KkXpL6SZgZS3F45+2ntdSaKZm7ATZ5Iz/HmyD
+	 vyrX50zZfbh338w4ehesrkq4c04Q+uegN+D3QQF6tNc8U7dhbX4bDtyMBZLgpZVbJEf33
+	 csK/cVs+gcsvQfAbi7HVDE99FYS4DNAGfoCv17inoekIo10icAiLUa9Xm2awJdBbf5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKD0Z8Er;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4lhedgj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F4B607541B;
-	Mon, 21 Dec 2026 17:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7586D6072050;
+	Mon, 21 Dec 2026 17:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKD0Z8Er
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01301F000D9;
-	Mon, 21 Dec 2026 17:18:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4lhedgj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BBD81F008B4;
+	Mon, 21 Dec 2026 17:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873530;
-	bh=LMq7Za5yWliEZbjja3fse7QI3mPx9szZU6Ada0/I1TI=;
+	s=k20260515; t=1797873793;
+	bh=7sg66k6aPVXjpOalDksc5ZINdQgbNOGFkgCEHhBFODM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OKD0Z8Er8RGgzChbsEzRH5e8B/sycL78DUA79fdHYRJkaTAPw5LGHtVPU494zaZ6O
-	 8vAVXlYJot5WTy4L9GEM+STSlvFuhAAvNb8Hk5OBjHXCYMZUXQE+cauQdawZnWeoCP
-	 R0fwjXxvaUPwMjqdHUc2CeffInBYc509xadwsQEnaWAFbVu+BVfHvEn4XiChJ3VLxy
-	 Eu6jsxVl8Sbp2INxJv3m6E+mfa/NqsKOWwndY4EXDgTY01unyGqo/5aPM3VIfIO5Il
-	 +t+fWU2cODTmgEwbrfzW+5u7hWiOI5XgEVBL06UO3ztxofk6wPPuJ0Wgt6bxEvy2nO
-	 26xU18y3pr6SQ==
+	b=D4lhedgj3K9v9ri2T8mrN5VY9chQBCA2mtXMDEXFKJpux2kBk0m7a/rpDprBR+10q
+	 7DCF0/EolfrhZbcS9ILQ+eocTOju3Dbx4+f5l9ox2NvBWs7LBdsjBFaW/uKuZ6h6Ux
+	 fBZ8H+aoTZ5l0jb6dDyjKlkQj+6O1z9D25BThQXpV1yOwxL6WU+ApvO2be5IYhLfVC
+	 lqt/JpgEhjMeo950JtLADksX7AtMqzmyY6n+lb1mwpeBfRVzijNsNgWegeZtEmUKYF
+	 nLQwFVxUeCcEY+2ypdgBUwQgfuYWg5kqYNfYDTKrqEDs+Aowknb+dzDJw+ImVEL+yu
+	 yWuznIHKrVX4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Ignacio=20Mart=C3=ADn=20Arano?= <arano.ignacio@gmail.com>,
+Cc: Michael Schwarz <michael.neero@gmail.com>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
 	jikos@kernel.org,
 	benjamin.tissoires@redhat.com,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: apple: Add "F108Pro Dongle" to the list of non-apple keyboards
-Date: Mon, 21 Dec 2026 11:51:35 -0500
-Message-ID: <20261221171316.1184659-180-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] HID: logitech-dj: Add support for G915 receiver 0xc541
+Date: Mon, 21 Dec 2026 11:54:00 -0500
+Message-ID: <20261221171316.1184659-325-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,279 +65,294 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ignacio Martín Arano <arano.ignacio@gmail.com>
+From: Michael Schwarz <michael.neero@gmail.com>
 
-[ Upstream commit 994baf0611c267040f9332358fc07237c16cd778 ]
+[ Upstream commit fd2ae56889ee949348c878222be12f6448db793e ]
 
-The 2.4 GHz dongle of the AULA F108 Pro keyboard reports itself as
-"Apple, Inc. Aluminium Keyboard (ANSI)" (05ac:024f), so hid-apple binds
-to it and, with the default fnmode, maps F1-F12 to their media
-functions. The keyboard has no Fn key visible to the host (Fn is
-handled in firmware), so the function keys become unreachable.
+The Logitech G915 keyboard has a lightspeed receiver with a product id of
+0xc541. It seems to behave like its smaller brother, the G910 TKL which
+has a 0xc545 receiver.
 
-Add its product string to the list of non-Apple keyboards so that
-fnmode=3 resolves to fkeysfirst, like it already does for the SONiX
-keyboards sharing the same VID/PID.
+Add a definition for this new receiver id and a mapping for the
+recvr_type_gaming_hidpp_ls_1_3 type, the receiver now reports battery
+status of the connected keyboard.
 
-Signed-off-by: Ignacio Martín Arano <arano.ignacio@gmail.com>
+Signed-off-by: Michael Schwarz <michael.neero@gmail.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `994baf0611c2` to the checked-out v7.3.6 tree.** The AULA
-F108 Pro dongle shares an Apple USB ID, and the local driver translates
-all twelve function keys when the host sees no Fn press. The one-line
-quirk applies cleanly. A before-and-after test of the local driver logic
-confirmed that it restores F1–F12 in automatic mode while preserving the
-tested Apple, SONiX, and explicit-mode behavior. [Upstream commit](https
-://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+
-/994baf0611c267040f9332358fc07237c16cd778)
+Backport `fd2ae56889ee9` to the checked-out **v7.3.6** tree. It adds the
+G915 receiver’s exact USB ID, `046d:c541`, to a driver that already
+implements its receiver type. The author reports that this makes the
+wireless keyboard’s battery status available. The patch applies cleanly,
+and a before-and-after build confirmed that the compiled receiver table
+gains exactly one entry. The local stable rules explicitly allow device-
+ID additions. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `HID: apple:`, verb `Add`. The patch identifies the
-  F108 Pro receiver by name so the driver chooses the correct default
-  function-key mapping.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ignacio
-  Martín Arano <arano.ignacio@gmail.com>` and `Signed-off-by: Jiri
-  Kosina <jkosina@suse.com>`. There are no other trailers.
-- **1.3 Record:** The author reports that the 2.4 GHz receiver presents
-  USB ID `05ac:024f`, which binds to `hid-apple`. The keyboard handles
-  Fn in firmware. With the default mapping, ordinary F-key presses
-  become brightness, media, or other special-key events, and the user
-  cannot obtain F1–F12. The message gives no affected-version range.
-- **1.4 Record:** The subject describes a table addition. Its purpose is
-  to restore a whole row of existing keys on supported hardware.
-  [Original submission](https://lore.kernel.org/linux-
-  input/20261023004419.53935-1-arano.ignacio@gmail.com/)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `HID: logitech-dj`. The verb is “Add.” The stated intent
+is to support the G915 Lightspeed receiver with product ID `0xc541`. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Michael
+Schwarz <michael.neero@gmail.com>` and `Signed-off-by: Jiri Kosina
+<jkosina@suse.com>`. |
+| 1.3 Body | The author identifies the missing receiver mapping and
+reports that adding it exposes the connected keyboard’s battery status.
+The message gives no affected kernel version or crash report. It calls
+the `0xc545` sibling “G910 TKL.” The commit that added that ID
+identifies it as **G915 TKL**. Both refer to the same numeric ID. |
+| 1.4 Hidden fix | The user-visible issue is explicit. “Add support”
+means enabling existing battery reporting for one more receiver. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-- **2.1 Record:** `drivers/hid/hid-apple.c` changes by **+1/−0**. The
-  only edit is an initializer in `non_apple_keyboards[]`. No function
-  changes.
-- **2.2 Record:** Before the patch, `F108Pro Dongle` misses every table
-  entry. Afterward, input configuration sets `APPLE_IS_NON_APPLE`. For
-  this USB ID, automatic `fnmode=3` then resolves to mode 2 instead of
-  mode 1.
-- **2.3 Record:** This is a hardware-identification quirk. With Fn
-  translation active and no Fn press reported, mode 1 translates an
-  F-key press to its special function. Mode 2 passes the F-key through.
-  [Mode selection](/home/sasha/linux-cve/drivers/hid/hid-apple.c:438) ·
-  [Translation decision](/home/sasha/linux-cve/drivers/hid/hid-
-  apple.c:545)
-- **2.4 Record:** The fix reuses the existing matcher and event logic.
-  The concrete regression risk is name overlap: the driver compares a
-  **prefix**, so another `hid-apple` device whose name starts with
-  `F108Pro Dongle` would also receive the quirk. Sharing `05ac:024f`
-  alone is insufficient. [Name matcher](/home/sasha/linux-
-  cve/drivers/hid/hid-apple.c:378)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
+`drivers/hid/hid-logitech-dj.c` gains four. Five insertions, zero
+deletions, zero functions modified. |
+| 2.2 Code flow | The header hunk defines
+`USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6` as `0xc541`. The
+table hunk makes normal USB HID enumeration match that Logitech product
+and supplies `recvr_type_gaming_hidpp_ls_1_3` to probe. |
+| 2.3 Mechanism | Hardware identification. Without the entry, the
+receiver misses the DJ driver’s static match table and therefore its
+paired-keyboard HID++ path. |
+| 2.4 Quality | The entry follows the adjacent `0xc545` mapping exactly.
+The compatibility risk is confined to how `046d:c541` behaves when bound
+to this driver. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and release-tag ancestry date the USB ID binding
-  to `4a4c879904aa` in v3.1, automatic mode to `fa33382c7f74` in v5.19,
-  and the general non-Apple name table to `a0a05054583f` in v6.0. All
-  three are ancestors of local `HEAD`. These dates establish the
-  mechanism’s history. The first release on which someone used this
-  specific dongle is unknown.
-- **3.2 Record:** There is no `Fixes:` target to follow.
-- **3.3 Record:** Local history contains equivalent entries for the
-  SONiX KN85 (`7273acfd0aef`), EPOMAKER TH87 (`7c698de0dc5d`), and
-  Endorfy Thock (`d1637ff7848a`). The AULA edit is standalone.
-- **3.4 Record:** The author-filtered HID history through the candidate
-  returned only this patch for Arano’s email. `MAINTAINERS` lists
-  committer Jiri Kosina as a HID maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:11598)
-- **3.5 Record:** The local tree has the name matcher, quirk bit, and
-  mode-selection branch. The intervening upstream GANSS and T2 changes
-  are unnecessary for this hunk.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `5329fc30cbeab` introduced the receiver type, first
+present in the v6.19 mainline release. `f70a82e20d012` added the G915
+TKL `0xc545` entry, first present in v7.3. Both are ancestors of local
+`HEAD`. The history identifies a missing ID rather than a commit that
+removed working G915 support. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer is present, so there is no
+target to follow. |
+| 3.3 File history | Related entries include `ae9416f1f4adc` for
+`0xc54d` and `f70a82e20d012` for `0xc545`. The recent local report-
+validation change `28d0c18328218` is already reflected in the
+candidate’s driver preimage. |
+| 3.4 Author | The HID history search by Michael Schwarz’s author
+address returned this submission only. `MAINTAINERS` lists Jiri Kosina
+and Benjamin Tissoires for HID core and Filipe Laíns as reviewer for the
+Logitech HID drivers. |
+| 3.5 Prerequisites | The required enum, probe case, report handling,
+and table are present. The local `hid-logitech-dj.c` is byte-for-byte
+identical to the candidate’s parent version. No prerequisite cherry-pick
+is needed. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  `-a` found one revision, v1. The saved thread contains the patch and
-  Kosina’s acceptance reply. It contains no objection, requested
-  revision, test result, or stable nomination. [Discussion
-  thread](https://lore-kernel.gnuweeb.org/linux-
-  input/oo5oq66r-7r2q-qp3n-r834-q53388q09o13%40xreary.bet/T/)
-- **4.2 Record:** `b4 dig -w` identified HID maintainers Jiri Kosina and
-  Benjamin Tissoires, the `linux-input` and `linux-kernel` lists, and
-  the author. Kosina replied. The thread records no review from
-  Tissoires.
-- **4.3 Record:** The submission describes the symptom directly. A
-  separate firsthand account includes kernel logs showing the exact HID
-  name `F108Pro Dongle`, ID `05AC:024F`, and Apple driver binding. It
-  also reports F-row problems. Those logs corroborate the identity used
-  by the patch. The number of affected users is unknown. [Device report
-  and logs](https://dumpthecore.com/blog/reverse-engineering-
-  aula-f108pro-linux-fkeys/)
-- **4.4 Record:** The submission is a single unnumbered patch. The
-  thread and revision search identified no companion patch.
-- **4.5 Record:** The searchable stable-list mirror returned no results
-  for `F108Pro`. Direct access to lore returned HTTP 403, so the thread
-  findings use the `b4` mbox and the archive mirror.
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the patch by exact patch
+ID. It found one revision, v1, submitted November 8, 2026. Jiri Kosina
+replied on November 19 that he had applied it. The two-message thread
+contains no objection, requested revision, or stable nomination.
+[Original submission](https://lore.kernel.org/linux-
+input/20261108170117.76927-1-michael.neero@gmail.com/) · [Maintainer
+reply](https://lore.kernel.org/linux-
+input/821s2o67-orrq-o57p-s004-nq355ss5398n@xreary.bet/) |
+| 4.2 Recipients | The submission went to both HID maintainers, with
+Filipe Laíns and `linux-input` copied. Kosina’s reply confirms
+maintainer handling. The thread contains no independent test report. |
+| 4.3 Bug report | The original submission is the direct evidence for
+the battery result. It gives no separate bug report or affected-user
+count. |
+| 4.4 Series | `b4 dig -a` found a standalone `[PATCH]`. The author and
+receiver searches found no companion patch required for `0xc541`. |
+| 4.5 Stable discussion | The stable-list search found older G915 TKL
+material. None of the returned messages mentioned `0xc541` in its
+subject or body. I found no stable-specific objection or nomination for
+this receiver. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The changed object is `non_apple_keyboards[]`. Its
-  sole direct consumer is `apple_is_non_apple_keyboard()`.
-- **5.2 Record:** `apple_input_configured()` calls the matcher during
-  HID input setup. On the event path, HID core calls `apple_event()`,
-  which calls `hidinput_apple_event()` when `APPLE_HAS_FN` is active.
-  [Configuration callback](/home/sasha/linux-cve/drivers/hid/hid-
-  apple.c:765) · [Event callback](/home/sasha/linux-cve/drivers/hid/hid-
-  apple.c:616)
-- **5.3 Record:** The matcher uses `strncmp()` on `hdev->name`. The
-  event handler uses `apple_find_translation()` and emits a changed key
-  through `input_event_with_scancode()`. An untranslated key proceeds
-  through normal HID input processing. [HID event
-  dispatch](/home/sasha/linux-cve/drivers/hid/hid-core.c:1562)
-- **5.4 Record:** An ordinary physical keypress reaches this code
-  through USB HID report processing. One distinction matters: the driver
-  clears `APPLE_HAS_FN` on interfaces whose descriptor lacks a
-  recognized Fn usage. The fix affects interfaces that retain
-  translation but receive no Fn press. The device logs show that only
-  some interfaces reported the missing-usage diagnostic. [Fn
-  detection](/home/sasha/linux-cve/drivers/hid/hid-apple.c:726) ·
-  [Device logs](https://dumpthecore.com/blog/reverse-engineering-
-  aula-f108pro-linux-fkeys/)
-- **5.5 Record:** The existing SONiX entries use the same name table and
-  mode-selection path. [Local quirk table](/home/sasha/linux-
-  cve/drivers/hid/hid-apple.c:359)
+| Step | Record: |
+|---|---|
+| 5.1 Modified functions | None. The runtime change comes from the
+`logi_dj_receivers[]` initializer. |
+| 5.2 Callers | `logi_djreceiver_driver.id_table` points to that table,
+and `MODULE_DEVICE_TABLE` exports it. The HID bus matches the USB vendor
+and product and passes the matched entry to `logi_dj_probe()`. [Driver
+registration](/home/sasha/linux-cve/drivers/hid/hid-logitech-dj.c:2166)
+· [HID matching](/home/sasha/linux-cve/drivers/hid/hid-core.c:2233) |
+| 5.3 Callees | `logi_dj_probe()` uses `id->driver_data` to select
+receiver handling. On the HID++ interface it starts I/O and queries
+paired devices. Pairing work calls `logi_dj_recv_add_djhid_device()`,
+which registers the keyboard as a child HID device. [Receiver
+probe](/home/sasha/linux-cve/drivers/hid/hid-logitech-dj.c:1861) ·
+[Child registration](/home/sasha/linux-cve/drivers/hid/hid-logitech-
+dj.c:789) |
+| 5.4 Reachability | USB enumeration and keyboard connection reach this
+path during ordinary hardware use. The HID++ driver matches the Logitech
+DJ child group, schedules `hidpp_connect_event()`, and calls
+`hidpp_initialize_battery()`. A successful battery query leads to power-
+supply registration. [HID++ child matching](/home/sasha/linux-
+cve/drivers/hid/hid-logitech-hidpp.c:4815) · [Battery
+initialization](/home/sasha/linux-cve/drivers/hid/hid-logitech-
+hidpp.c:4309) |
+| 5.5 Similar patterns | The local entries for `0xc547`, `0xc54d`, and
+`0xc545` all use `recvr_type_gaming_hidpp_ls_1_3`. The last is the
+closest keyboard precedent. [Receiver table](/home/sasha/linux-
+cve/drivers/hid/hid-logitech-dj.c:2105) |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. This checkout binds the reported USB ID with
-  `APPLE_HAS_FN` and lacks the AULA name. [USB ID
-  entry](/home/sasha/linux-cve/drivers/hid/hid-apple.c:1072)
-- **6.2 Record:** `git apply --check --verbose` passed against the local
-  file. Applying the upstream diff to a temporary copy of that file also
-  succeeded. No backport adjustment is needed.
-- **6.3 Record:** A local HID source search and a path-limited driver-
-  history search found no AULA-specific alternative fix. The before-
-  patch test confirmed the incorrect automatic mapping.
+| Step | Record: |
+|---|---|
+| 6.1 Local state | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The driver and receiver type exist. A search of
+`drivers/hid/` found neither `0xc541` nor the proposed symbolic ID. |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed with
+the supplied 20-line context. The header hunk moved nine lines. Both
+hunks applied without edits to temporary copies of the local sources,
+and the patched driver object compiled. |
+| 6.3 Equivalent fix | The local history search found the sibling
+`0xc545` change. Inspection of the compiled baseline table confirmed
+that `046d:c541` has no entry. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL.** The affected code is the Apple HID
-  keyboard driver, built under `CONFIG_HID_APPLE`.
-  [Kconfig](/home/sasha/linux-cve/drivers/hid/Kconfig:138) · [Build
-  rule](/home/sasha/linux-cve/drivers/hid/Makefile:31)
-- **7.2 Record:** HID is actively maintained. The latest 20 local
-  `drivers/hid/` commits include driver fixes and device support. The
-  Apple driver’s own history contains several comparable model-specific
-  quirks.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** This is the Logitech USB HID
+receiver driver. The new match is specific to one vendor/product pair. |
+| 7.2 Activity | The latest 20 local HID commits include device support,
+probe fixes, and teardown fixes. The receiver driver’s own history
+includes both Lightspeed ID additions and report-validation work. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The documented affected population is users of the
-  AULA F108 Pro through its 2.4 GHz receiver with `hid-apple` active.
-- **8.2 Record:** The trigger is pressing an F-key in default automatic
-  mode on the affected keyboard interface. An ordinary user encounters
-  it during typing. It requires neither administrative access nor
-  special timing.
-- **8.3 Record:** **MEDIUM severity.** Losing all twelve function keys
-  is a substantial input failure for the affected user. In the local
-  test, both press and release events followed the incorrect mapping
-  before the fix.
-- **8.4 Record:** **High benefit for affected users, very low regression
-  risk.** The patch restores all twelve keys automatically. The tests
-  also covered an Apple-name control, a known SONiX name, explicit modes
-  1 and 2, and an interface with Fn translation disabled.
+| Step | Record: |
+|---|---|
+| 8.1 Population | G915 users connecting through `046d:c541` on kernels
+with `CONFIG_HID_LOGITECH_DJ` available. That option selects
+`HID_LOGITECH_HIDPP`, which selects `POWER_SUPPLY`. [HID
+configuration](/home/sasha/linux-cve/drivers/hid/Kconfig:686) |
+| 8.2 Trigger | Normal receiver enumeration with a connected keyboard.
+The missing match is deterministic. With the drivers available, ordinary
+hardware use requires no privileged userspace operation to trigger it. |
+| 8.3 Severity | **LOW.** The demonstrated symptom is missing wireless
+battery status. The submission provides no evidence of lost typing, a
+crash, or data loss. |
+| 8.4 Risk versus benefit | The benefit is specific and observed.
+Regression risk is low because the compiled table adds one exact match
+and preserves every existing entry. Residual risk is model-specific
+keyboard or LED behavior, which I could not exercise on hardware. |
 
 ### Phase 9 — Stable rules and decision
 
-- **9.1 Record:** The evidence for backporting is the reported hardware
-  failure, corroborating device identity, matching local code,
-  successful before-and-after test, and clean application. The residual
-  concerns are prefix overlap and the lack of an end-to-end test on
-  physical hardware.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:10)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Compiled local configuration
-and event logic passed before-and-after tests for all twelve keys. |
-| Real user-visible bug | **PASS** | The submission reports inaccessible
-F-keys, and device logs corroborate the driver binding and name. |
-| Important issue | **PASS** | Loss of a full function row qualifies
-under the documented hardware-quirk rule. |
-| Small and contained | **PASS** | One initializer in one driver, +1/−0.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For inclusion:** author-observed battery reporting,
+an existing sibling mapping, maintainer acceptance, clean application,
+and a verified one-entry change in the compiled table. **Against:** the
+symptom is low severity. **Unresolved:** independent physical testing
+and the number of users affected. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** The author
+reports the hardware result, and local build and table checks passed.
+**2. Real user impact — PASS.** Battery status becomes available. **3.
+Serious failure — FAIL.** The documented symptom is low severity. **4.
+Small and contained — PASS.** Five additions in two HID files. **5. No
+new feature or API — PASS.** The ID enables existing driver
+functionality. **6. Applies locally — PASS.** No adjustment was needed.
 |
-| No new feature or API | **PASS** | The entry selects an existing per-
-device behavior. |
-| Applies to this tree | **PASS** | The unmodified upstream hunk applies
-to v7.3.6. |
-
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  workaround in an existing driver**.
-- **9.4 Record:** Backport the upstream hunk unchanged to the checked-
-  out tree.
+| 9.3 Exception | **New device ID in an existing driver.** The checked-
+out stable rules expressly allow this category independently of the
+serious-bug criterion. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 Decision | Include `fd2ae56889ee9` in the checked-out tree. The
+implemented receiver type, exact ID match, and reported hardware result
+support the backport. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the non-merge commit by subject and driver path. Read its
-full message, author, committer, and two trailers. |
-| 2 | Inspected `git show --numstat` and the complete hunk.
-`checkpatch.pl` reported zero errors and zero warnings. |
-| 3 | Ran line-limited `git blame`, inspected the historical commits,
-checked release and `HEAD` ancestry with `git merge-base --is-ancestor`,
-and searched path-limited file, function, and author history. These
-identified the binding, prerequisites, precedents, and maintainer role
-recorded above. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages,
-checked the stable archive mirror, and inspected the firsthand device
-logs. Direct lore access failed, but the original messages were
-available through `b4`. |
-| 5 | With semcode unavailable, used `git grep`, `rg`, and source reads
-to trace configuration, Fn detection, USB report delivery, event
-translation, and generic input fallback. |
-| 6 | Checked the tag, Makefile version, commit ancestry, local source,
-and file history. Verified clean application against the checkout and
-applied the patch to a temporary copy. |
-| 7 | Read `MAINTAINERS`, Kconfig, the HID Makefile, and the latest 20
-path-limited HID commits. |
-| 8 | Compiled a temporary userspace harness from the local driver’s
-actual table, matcher, configuration callback, and event handlers. After
-correcting a harness include-path error, both builds passed all six
-scenarios. Only the AULA automatic-mode case with active Fn translation
-changed. |
-| 9 | Read the checkout’s stable rules, confirmed the candidate is in
-upstream history, and evaluated the six criteria against the local
-results. **Unverified:** physical-device operation with this patched
-kernel, the first affected AULA release, and the installed population. |
+- **Phase 1.** Located the exact subject with a path-limited history
+  search and read the commit body and trailers with `git show`. Cross-
+  checked the sibling model name against `f70a82e20d012`.
+- **Phase 2.** Inspected both hunks and `git show --numstat`. `git diff
+  --check` passed.
+- **Phase 3.** Ran line-limited `git blame`, path-limited file and
+  author histories, and `git merge-base --is-ancestor` checks. Inspected
+  adjacent release tags for the receiver type and sibling ID. Compared
+  the local and upstream-parent driver blob IDs.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  messages in the saved mailbox. Direct web access to the thread failed,
+  but the mailbox retrieval succeeded. After initializing the b4 search
+  configuration, searched the archive by author, receiver ID, and stable
+  list, and filtered the returned messages for `0xc541`.
+- **Phase 5.** Semcode was unavailable. Traced the USB probe, HID match,
+  DJ child registration, HID++ work item, and power-supply registration
+  directly in the checked-out source.
+- **Phase 6.** Verified the tag, Makefile version, missing local ID, and
+  clean patch application. Built baseline and patched `hid-logitech-
+  dj.o` in temporary directories. Used `objdump` and `objcopy` to
+  compare the compiled tables. They contained **24 and 25 receiver
+  entries** respectively. The sole addition was USB `046d:c541` with
+  `driver_data=3`, the same value as `046d:c545`. Entry order and the
+  terminator were preserved.
+- **Phase 7.** Checked the applicable `MAINTAINERS` entries and the
+  latest 20 commits under `drivers/hid/` and against the receiver
+  source.
+- **Phase 8.** Checked Kconfig dependencies, the driver’s type-specific
+  report handling, and the author’s stated battery result. No
+  `046d:c541` device was attached to this host, so independent runtime
+  behavior remains **unverified**.
+- **Phase 9.** Read the checked-out stable rules, verified upstream
+  ancestry, and confirmed that the investigation left the tracked
+  checkout clean.
 
 **YES**
 
- drivers/hid/hid-apple.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/hid/hid-ids.h         | 1 +
+ drivers/hid/hid-logitech-dj.c | 4 ++++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/drivers/hid/hid-apple.c b/drivers/hid/hid-apple.c
-index 75092eea4fd0d..80212fb4c9c15 100644
---- a/drivers/hid/hid-apple.c
-+++ b/drivers/hid/hid-apple.c
-@@ -357,6 +357,7 @@ static const struct apple_key_translation swapped_fn_leftctrl_keys[] = {
- };
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index b2a95fa5a06df..eaef8322c4635 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -979,6 +979,7 @@
+ #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_3	0xc547
+ #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_4	0xc54d
+ #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_5	0xc545
++#define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6	0xc541
+ #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_POWERPLAY	0xc53a
+ #define USB_DEVICE_ID_LOGITECH_BOLT_RECEIVER	0xc548
+ #define USB_DEVICE_ID_SPACETRAVELLER	0xc623
+diff --git a/drivers/hid/hid-logitech-dj.c b/drivers/hid/hid-logitech-dj.c
+index 6e8db01d27ec0..230abff5fcd5e 100644
+--- a/drivers/hid/hid-logitech-dj.c
++++ b/drivers/hid/hid-logitech-dj.c
+@@ -2114,6 +2114,10 @@ static const struct hid_device_id logi_dj_receivers[] = {
+ 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
+ 		USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_5),
+ 	.driver_data = recvr_type_gaming_hidpp_ls_1_3},
++	{ /* Logitech lightspeed receiver (0xc541) */
++	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
++		USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6),
++	.driver_data = recvr_type_gaming_hidpp_ls_1_3},
  
- static const struct apple_non_apple_keyboard non_apple_keyboards[] = {
-+	{ "F108Pro Dongle" },		/* AULA F108 Pro 2.4G dongle */
- 	{ "SONiX KN85 Keyboard" },
- 	{ "SONiX USB DEVICE" },
- 	{ "SONiX AK870 PRO" },
+ 	{ /* Logitech 27 MHz HID++ 1.0 receiver (0xc513) */
+ 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_MX3000_RECEIVER),
 -- 
 2.53.0
 

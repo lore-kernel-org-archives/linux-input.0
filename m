@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873793;
-	b=c4aHxrXpehceyCiqy5Qa779oTR+H66TRWKkkuo5mB9IseKFoJoW18fD5YlQvjp77aE0+
-	 aqqzTI7c4aJL9Lqaet1452M9HH8hoj0spedRqd4nHQA+NxOdy9O55J6EAk+jatbPB6erT
-	 DxGc1yJAohHT6ig8UBF3sJ9TPulyUsHE4vfGz0dLmCuwyR1yED/Z0OfLJ8APyH+IOQ6Dh
-	 /RJ5ooaTuPgfGHszaJg1yARPVjwaOpInUTW0VNvp1s9X5Gt3xiiwUh3qj6h0jb4Ree32t
-	 qKTTpEqj4wrKvZf+BnRiCwqULRtxtBPWc8hNfrqvKLUh98crRtLvNWU2NQZpYMME/7Q==
+	t=1797873854;
+	b=Z9Cp4feIhMd+DvXufI0ZWIMdqXUMRpgmTwypAtOdFpZukhOBDPBcIQ9Qo4wgwluWfcWC
+	 NDLE6XQz4j0kVw6/h1VdsZSJnFNW67QZB2aHdnCJAYl7WC0yLq5y9fTm3g9Ed7Lt9CN+g
+	 LeXirOYU8R47s9kvbDST/4qJVaFbrtZfXqU1nEALVG/NNUjZynAP9cwR43vmz7ZKBHuru
+	 F2rS1bONc7IXSmiwzpzuh/CcdD9ppDSVWEqh/LpwXmltd9XG1UID0TIMB7UfipW6IvrBu
+	 mgCEJCOXXNhtwOkjB4vVw4hnNOl1Bbr+ZZPvhndFvozo2ruMoGjcZbm+RwzDPB69U/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873854;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7sg66k6aPVXjpOalDksc5ZINdQgbNOGFkgCEHhBFODM=;
-	b=WC8rJTDdcvuZG4KYYib9BTZDvJD9rY3C0Gpj5iUqhnZjhRUexNEzu7+s6W/IVg6C4fkJ
-	 dz2WnjCtQ8Go0GHXyYeWg7BLJKIAuO8TZhZvLJ19N2ikkj3Tosb+hd0bwA0iGi8slvdNV
-	 0ESHYRyShlcNdYDUx3kgNyrTdlIOBNG5KkXpL6SZgZS3F45+2ntdSaKZm7ATZ5Iz/HmyD
-	 vyrX50zZfbh338w4ehesrkq4c04Q+uegN+D3QQF6tNc8U7dhbX4bDtyMBZLgpZVbJEf33
-	 csK/cVs+gcsvQfAbi7HVDE99FYS4DNAGfoCv17inoekIo10icAiLUa9Xm2awJdBbf5Q==
+	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
+	b=UsAPvDzjMSN5RGGvtv/NAMlvMqu+7DPiuK6WjItQf1Yq3FqeDFs8tNV2hTqQmKiLT4Mj
+	 qp1P8+wLAahhWmQ/7kiCuD6KdQH3YdCPYYTdXsGorVqXGPLhykO2VRM+j/hIZslJftrkv
+	 lys4ITBjqomHHQFDrENEJRXE8EmNzG+senSkbwiSNVblAELs+Rhm4jqYj4xRde73Kumqp
+	 CbGBBWJE1Zscp9+ThpFfB+QEaBjtyQ9B5NUHABYH4I/FN8oH/xASwYNI4AK3nBNi57TBQ
+	 zGPvwqo4jAMMgVRXvbsP7oMkcv2FiTjWcuYd4WmZXORKFEK0aMOYXyeyrr3snGDM7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4lhedgj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7586D6072050;
-	Mon, 21 Dec 2026 17:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1B760730C5;
+	Mon, 21 Dec 2026 17:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4lhedgj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BBD81F008B4;
-	Mon, 21 Dec 2026 17:23:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44BEA1F000DA;
+	Mon, 21 Dec 2026 17:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873793;
-	bh=7sg66k6aPVXjpOalDksc5ZINdQgbNOGFkgCEHhBFODM=;
+	s=k20260515; t=1797873854;
+	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D4lhedgj3K9v9ri2T8mrN5VY9chQBCA2mtXMDEXFKJpux2kBk0m7a/rpDprBR+10q
-	 7DCF0/EolfrhZbcS9ILQ+eocTOju3Dbx4+f5l9ox2NvBWs7LBdsjBFaW/uKuZ6h6Ux
-	 fBZ8H+aoTZ5l0jb6dDyjKlkQj+6O1z9D25BThQXpV1yOwxL6WU+ApvO2be5IYhLfVC
-	 lqt/JpgEhjMeo950JtLADksX7AtMqzmyY6n+lb1mwpeBfRVzijNsNgWegeZtEmUKYF
-	 nLQwFVxUeCcEY+2ypdgBUwQgfuYWg5kqYNfYDTKrqEDs+Aowknb+dzDJw+ImVEL+yu
-	 yWuznIHKrVX4A==
+	b=LlmuFFyCaJt4RlMuM2Gyy69NNfDQw2eW/vF3jJEfewCAeA091JFD5N7sgrMwujWQh
+	 aBpPVD2tUM5q8vXT2n9FqpoBNWvOq5Wf2SkMh6TDNo1rPThELnBsfHXwMFXO9EyLzL
+	 KgdFj7tAjcYEqc0l3WnvtdB+epuirmtrkfjUfWjflQo1o0nTOyQcGwcM1Xq3RdbE4E
+	 zbo7GVgj7dYHbZaXxCq7eXrc1XjmbT3l6uZXgGal5/Xe2ftxgkKe6n91PCpsy8RoFm
+	 1A/O3IvrZz8D1CWuGZPVrqyYK0k0Ahhkyw6hGZEBB8vtndjDPJ0VggWAUuIvmd/g4o
+	 BIxpJ12qkMSNw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Schwarz <michael.neero@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
+	dmitry.torokhov@gmail.com,
+	usbb2k-api-dev@nongnu.org,
 	linux-input@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: logitech-dj: Add support for G915 receiver 0xc541
-Date: Mon, 21 Dec 2026 11:54:00 -0500
-Message-ID: <20261221171316.1184659-325-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] Input: yealink.rst: Fix wording, quotation and typo
+Date: Mon, 21 Dec 2026 11:54:34 -0500
+Message-ID: <20261221171316.1184659-359-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,288 +73,303 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Schwarz <michael.neero@gmail.com>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit fd2ae56889ee949348c878222be12f6448db793e ]
+[ Upstream commit e0e7f6cc8d81ef39293fbe0d19141680ec414599 ]
 
-The Logitech G915 keyboard has a lightspeed receiver with a product id of
-0xc541. It seems to behave like its smaller brother, the G910 TKL which
-has a 0xc545 receiver.
+Improve readability.
 
-Add a definition for this new receiver id and a mapping for the
-recvr_type_gaming_hidpp_ls_1_3 type, the receiver now reports battery
-status of the connected keyboard.
-
-Signed-off-by: Michael Schwarz <michael.neero@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+Tested-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260908115551.1345764-2-manuelebnerli@mailbox.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fd2ae56889ee9` to the checked-out **v7.3.6** tree. It adds the
-G915 receiver’s exact USB ID, `046d:c541`, to a driver that already
-implements its receiver type. The author reports that this makes the
-wireless keyboard’s battery status available. The patch applies cleanly,
-and a before-and-after build confirmed that the compiled receiver table
-gains exactly one entry. The local stable rules explicitly allow device-
-ID additions. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+I recommend backporting `e0e7f6cc8d81` to the checked-out **Linux
+v7.3.6** tree. Its rendered Yealink manual shows `‘t’and ‘n’` where it
+should identify the tab (`\t`) and newline (`\n`) characters. I
+reproduced the error in an HTML build and verified that the patch
+corrects it. The distinction matters because the driver preserves an LCD
+position for tab or newline, while ordinary `t` and `n` take the
+character-update path. The patch applies cleanly and changes one
+documentation file. [Yealink manual](/home/sasha/linux-
+cve/Documentation/input/devices/yealink.rst:125) · [Driver
+implementation](/home/sasha/linux-cve/drivers/input/misc/yealink.c:129)
+· [Reviewer’s HTML finding](https://lore.kernel.org/all/06cc9fc4-28ba-
+4076-917e-5ac30336806a@infradead.org/)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `HID: logitech-dj`. The verb is “Add.” The stated intent
-is to support the G915 Lightspeed receiver with product ID `0xc541`. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Michael
-Schwarz <michael.neero@gmail.com>` and `Signed-off-by: Jiri Kosina
-<jkosina@suse.com>`. |
-| 1.3 Body | The author identifies the missing receiver mapping and
-reports that adding it exposes the connected keyboard’s battery status.
-The message gives no affected kernel version or crash report. It calls
-the `0xc545` sibling “G910 TKL.” The commit that added that ID
-identifies it as **G915 TKL**. Both refer to the same numeric ID. |
-| 1.4 Hidden fix | The user-visible issue is explicit. “Add support”
-means enabling existing battery reporting for one more receiver. |
+| 1.1 Subject | Subsystem `Input`, document `yealink.rst`, verb `Fix`.
+The stated intent is to improve wording, quotation, and a typo. |
+| 1.2 Tags | `Signed-off-by` Manuel Ebner `<manuelebnerli@mailbox.org>`
+and Jonathan Corbet `<corbet@lwn.net>`. `Reviewed-by` and `Tested-by`
+Randy Dunlap `<rdunlap@infradead.org>`. `Message-ID`
+`<20260908115551.1345764-2-manuelebnerli@mailbox.org>`. These are all
+the trailers. |
+| 1.3 Body | The entire description is “Improve readability.” It
+provides no affected version, failure mechanism, or crash report. |
+| 1.4 Hidden fix | The quotation change fixes a reader-visible error.
+Ordinary reStructuredText consumes the backslashes. Inline literals
+preserve them. Both the reviewer and the local HTML build confirmed the
+difference. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
-`drivers/hid/hid-logitech-dj.c` gains four. Five insertions, zero
-deletions, zero functions modified. |
-| 2.2 Code flow | The header hunk defines
-`USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6` as `0xc541`. The
-table hunk makes normal USB HID enumeration match that Logitech product
-and supplies `recvr_type_gaming_hidpp_ls_1_3` to probe. |
-| 2.3 Mechanism | Hardware identification. Without the entry, the
-receiver misses the DJ driver’s static match table and therefore its
-paired-keyboard HID++ path. |
-| 2.4 Quality | The entry follows the adjacent `0xc545` mapping exactly.
-The compatibility risk is confined to how `046d:c541` behaves when bound
-to this driver. |
+| 2.1 Inventory | `Documentation/input/devices/yealink.rst`, **4
+insertions, 3 deletions**, two hunks. No functions changed. |
+| 2.2 Before and after | The `lineX` hunk changes “less” to “fewer,”
+names newline explicitly, and renders both character escapes literally.
+The troubleshooting hunk closes the bracket after the HID device name. |
+| 2.3 Mechanism | The first hunk corrects how the manual represents
+sysfs input. The second makes the example agree with the HID log format
+`[%s]`. [HID log statement](/home/sasha/linux-cve/drivers/hid/hid-
+core.c:2395) |
+| 2.4 Quality | Both versions built successfully in an isolated Sphinx
+HTML build. Inspection of the output confirmed the correction. The
+grammar edit is incidental, and the patch has no kernel runtime
+regression surface. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `5329fc30cbeab` introduced the receiver type, first
-present in the v6.19 mainline release. `f70a82e20d012` added the G915
-TKL `0xc545` entry, first present in v7.3. Both are ancestors of local
-`HEAD`. The history identifies a missing ID rather than a commit that
-removed working G915 support. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer is present, so there is no
-target to follow. |
-| 3.3 File history | Related entries include `ae9416f1f4adc` for
-`0xc54d` and `f70a82e20d012` for `0xc545`. The recent local report-
-validation change `28d0c18328218` is already reflected in the
-candidate’s driver preimage. |
-| 3.4 Author | The HID history search by Michael Schwarz’s author
-address returned this submission only. `MAINTAINERS` lists Jiri Kosina
-and Benjamin Tissoires for HID core and Filipe Laíns as reviewer for the
-Logitech HID drivers. |
-| 3.5 Prerequisites | The required enum, probe case, report handling,
-and table are present. The local `hid-logitech-dj.c` is byte-for-byte
-identical to the candidate’s parent version. No prerequisite cherry-pick
-is needed. |
+| 3.1 Origins | `git blame` traced the LCD wording to `aca951a22a1d9`,
+first released in v2.6.14. The later ReST conversion, `1ad1473f65da8`,
+first appeared in v4.12. Blame attributed the current troubleshooting
+line to the 2017 documentation move, but its predecessor shows that
+`af64a5ebb8175` introduced the missing bracket, first released in
+v2.6.15. |
+| 3.2 `Fixes` target | No `Fixes` trailer. The origins above were
+verified from the historical files, diffs, and release-tag ancestry. |
+| 3.3 File history | Rename-following history shows the text-to-ReST
+conversion and subsequent documentation move. Local history at the
+current path contains only the move, `b08c118cde9df`. |
+| 3.4 Author | Upstream history shows other documentation corrections by
+Manuel Ebner, including `2bed2f6564752` in
+`Documentation/input/notifier.rst`. The local `MAINTAINERS` names Henk
+Vergonet for Yealink, Jonathan Corbet for documentation, and Randy
+Dunlap as a documentation reviewer. [Yealink entry](/home/sasha/linux-
+cve/MAINTAINERS:30087) · [Documentation entry](/home/sasha/linux-
+cve/MAINTAINERS:7793) |
+| 3.5 Prerequisites | The final patch needs no companion change. Its
+parent’s Yealink file and the local file are byte-identical, and the
+patch passes an application check. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch by exact patch
-ID. It found one revision, v1, submitted November 8, 2026. Jiri Kosina
-replied on November 19 that he had applied it. The two-message thread
-contains no objection, requested revision, or stable nomination.
-[Original submission](https://lore.kernel.org/linux-
-input/20261108170117.76927-1-michael.neero@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-input/821s2o67-orrq-o57p-s004-nq355ss5398n@xreary.bet/) |
-| 4.2 Recipients | The submission went to both HID maintainers, with
-Filipe Laíns and `linux-input` copied. Kosina’s reply confirms
-maintainer handling. The thread contains no independent test report. |
-| 4.3 Bug report | The original submission is the direct evidence for
-the battery result. It gives no separate bug report or affected-user
-count. |
-| 4.4 Series | `b4 dig -a` found a standalone `[PATCH]`. The author and
-receiver searches found no companion patch required for `0xc541`. |
-| 4.5 Stable discussion | The stable-list search found older G915 TKL
-material. None of the returned messages mentioned `0xc541` in its
-subject or body. I found no stable-specific objection or nomination for
-this receiver. |
+| 4.1 Discussion | `b4 dig` matched v4 by patch ID. Its `-a` output
+listed v4 alone, but the posting linked v1–v3 and all three threads were
+retrieved. Dunlap checked the HID bracket against source, questioned
+unrelated whitespace, then reported the missing backslashes in HTML and
+recommended inline literals. V4 incorporated that feedback. Corbet
+acknowledged applying it. The reviewed threads contained no outstanding
+objection or stable nomination. [V1 bracket review](https://lore.kernel.
+org/all/1969e90f-1286-4ad7-9bbc-8f3800a44353@infradead.org/) · [V3
+literal-markup review](https://lore.kernel.org/all/a488363b-d60e-4570-
+a4cd-e6df82252909@infradead.org/) · [V4 thread](https://lore.kernel.org/
+all/20260908115551.1345764-2-manuelebnerli@mailbox.org/) |
+| 4.2 Recipients | `b4 dig -w` identified Ebner, Vergonet, Dmitry
+Torokhov, Corbet, Shuah Khan, Dunlap, and the `linux-input`, `linux-
+doc`, and `linux-kernel` lists. Dunlap supplied the review and testing
+trailers. |
+| 4.3 Bug report | Dunlap directly observed the rendering error during
+review. The number of affected readers and any incident involving a
+physical phone are unverified. [Rendering report](https://lore.kernel.or
+g/all/06cc9fc4-28ba-4076-917e-5ac30336806a@infradead.org/) |
+| 4.4 Series | V1 was patch 20/32. V4 was posted individually. Its two
+hunks apply independently of the original series. [V1 posting](https://l
+ore.kernel.org/all/20260904121026.759218-3-manuelebnerli@mailbox.org/) |
+| 4.5 Stable history | I found no stable-specific discussion in the
+retrieved results. The narrow archive queries returned HTTP 404. A
+broader stable-list Yealink search succeeded, and screening its 1,195
+returned messages found no matching discussion. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified functions | None. The runtime change comes from the
-`logi_dj_receivers[]` initializer. |
-| 5.2 Callers | `logi_djreceiver_driver.id_table` points to that table,
-and `MODULE_DEVICE_TABLE` exports it. The HID bus matches the USB vendor
-and product and passes the matched entry to `logi_dj_probe()`. [Driver
-registration](/home/sasha/linux-cve/drivers/hid/hid-logitech-dj.c:2166)
-· [HID matching](/home/sasha/linux-cve/drivers/hid/hid-core.c:2233) |
-| 5.3 Callees | `logi_dj_probe()` uses `id->driver_data` to select
-receiver handling. On the HID++ interface it starts I/O and queries
-paired devices. Pairing work calls `logi_dj_recv_add_djhid_device()`,
-which registers the keyboard as a child HID device. [Receiver
-probe](/home/sasha/linux-cve/drivers/hid/hid-logitech-dj.c:1861) ·
-[Child registration](/home/sasha/linux-cve/drivers/hid/hid-logitech-
-dj.c:789) |
-| 5.4 Reachability | USB enumeration and keyboard connection reach this
-path during ordinary hardware use. The HID++ driver matches the Logitech
-DJ child group, schedules `hidpp_connect_event()`, and calls
-`hidpp_initialize_battery()`. A successful battery query leads to power-
-supply registration. [HID++ child matching](/home/sasha/linux-
-cve/drivers/hid/hid-logitech-hidpp.c:4815) · [Battery
-initialization](/home/sasha/linux-cve/drivers/hid/hid-logitech-
-hidpp.c:4309) |
-| 5.5 Similar patterns | The local entries for `0xc547`, `0xc54d`, and
-`0xc545` all use `recvr_type_gaming_hidpp_ls_1_3`. The last is the
-closest keyboard precedent. [Receiver table](/home/sasha/linux-
-cve/drivers/hid/hid-logitech-dj.c:2105) |
+| 5.1 Functions | No function is added or modified. `store_line()` and
+`setChar()` establish what the documentation should say. |
+| 5.2 Callers | The `line1`, `line2`, and `line3` sysfs attributes use
+`store_line1()`, `store_line2()`, and `store_line3()`. Each wrapper
+calls `store_line()`. [Attribute definitions](/home/sasha/linux-
+cve/drivers/input/misc/yealink.c:728) |
+| 5.3 Callees | `store_line()` limits the loop to the smaller of the
+write count and line length, then calls `setChar()` for each supplied
+position. `setChar()` returns before updating the LCD map for `'\t'` and
+`'\n'`. This verifies both statements in the revised `lineX` paragraph.
+[Write loop](/home/sasha/linux-cve/drivers/input/misc/yealink.c:615) ·
+[Character handling](/home/sasha/linux-
+cve/drivers/input/misc/yealink.c:122) |
+| 5.4 Reachability | A userspace write to one of those attributes
+reaches the documented behavior. Reading the rendered manual is
+sufficient to encounter the defect. |
+| 5.5 Similar patterns | A search of nearby input documentation found
+the malformed quotation on this page. The driver’s own `store_line()`
+comment also identifies tab and newline as placeholders. [Driver
+comment](/home/sasha/linux-cve/drivers/input/misc/yealink.c:608) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local state | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The driver and receiver type exist. A search of
-`drivers/hid/` found neither `0xc541` nor the proposed symbolic ID. |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed with
-the supplied 20-line context. The header hunk moved nine lines. Both
-hunks applied without edits to temporary copies of the local sources,
-and the patched driver object compiled. |
-| 6.3 Equivalent fix | The local history search found the sibling
-`0xc545` change. Inspection of the compiled baseline table confirmed
-that `046d:c541` has no entry. |
+| 6.1 Local tree | `HEAD` is `1a0388846138`, tagged `v7.3.6`, consistent
+with the Makefile. Both affected passages are present at lines 123–125
+and 208. [LCD instructions](/home/sasha/linux-
+cve/Documentation/input/devices/yealink.rst:123) · [Troubleshooting
+example](/home/sasha/linux-
+cve/Documentation/input/devices/yealink.rst:208) |
+| 6.2 Application | Local `HEAD` and the candidate parent both use blob
+`bb5a1aafeca2a` for the page. `git apply --check --verbose` succeeded.
+No backport adjustment is needed. |
+| 6.3 Equivalent fix | The local HTML build still exhibits the error.
+Path-limited history shows no intervening correction. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL.** This is the Logitech USB HID
-receiver driver. The new match is specific to one vendor/product pair. |
-| 7.2 Activity | The latest 20 local HID commits include device support,
-probe fixes, and teardown fixes. The receiver driver’s own history
-includes both Lightspeed ID additions and report-validation work. |
+| 7.1 Criticality | **PERIPHERAL** — the user manual for the Yealink
+USB-P1K input driver. Its Kconfig help directs users to this page for
+the keyboard and LCD features. [Kconfig](/home/sasha/linux-
+cve/drivers/input/misc/Kconfig:472) |
+| 7.2 Activity | The latest 20 local `Documentation/input` commits
+include interface and documentation work. The Yealink page itself has
+had no local commit at its current path since the documentation move. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | G915 users connecting through `046d:c541` on kernels
-with `CONFIG_HID_LOGITECH_DJ` available. That option selects
-`HID_LOGITECH_HIDPP`, which selects `POWER_SUPPLY`. [HID
-configuration](/home/sasha/linux-cve/drivers/hid/Kconfig:686) |
-| 8.2 Trigger | Normal receiver enumeration with a connected keyboard.
-The missing match is deterministic. With the drivers available, ordinary
-hardware use requires no privileged userspace operation to trigger it. |
-| 8.3 Severity | **LOW.** The demonstrated symptom is missing wireless
-battery status. The submission provides no evidence of lost typing, a
-crash, or data loss. |
-| 8.4 Risk versus benefit | The benefit is specific and observed.
-Regression risk is low because the compiled table adds one exact match
-and preserves every existing entry. Residual risk is model-specific
-keyboard or LED behavior, which I could not exercise on hardware. |
+| 8.1 Population | Readers using the Yealink USB-P1K manual,
+particularly those writing to the LCD through sysfs. |
+| 8.2 Trigger | Rendering the local page reproduced the error
+deterministically. Any reader can encounter it without device access or
+privileges. |
+| 8.3 Severity | **LOW.** The manual misidentifies the characters that
+preserve an LCD position. The evidence establishes a documentation
+defect only. |
+| 8.4 Trade-off | The benefit is narrow and verified. Regression risk is
+very low because both hunks affect prose, the corrected description
+matches the implementation, and the page builds cleanly. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For inclusion:** author-observed battery reporting,
-an existing sibling mapping, maintainer acceptance, clean application,
-and a verified one-entry change in the compiled table. **Against:** the
-symptom is low severity. **Unresolved:** independent physical testing
-and the number of users affected. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** The author
-reports the hardware result, and local build and table checks passed.
-**2. Real user impact — PASS.** Battery status becomes available. **3.
-Serious failure — FAIL.** The documented symptom is low severity. **4.
-Small and contained — PASS.** Five additions in two HID files. **5. No
-new feature or API — PASS.** The ID enables existing driver
-functionality. **6. Applies locally — PASS.** No adjustment was needed.
-|
-| 9.3 Exception | **New device ID in an existing driver.** The checked-
-out stable rules expressly allow this category independently of the
-serious-bug criterion. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 Decision | Include `fd2ae56889ee9` in the checked-out tree. The
-implemented receiver type, exact ID match, and reported hardware result
-support the backport. |
+**9.1 Record:** The strongest evidence for backporting is the reproduced
+HTML error, confirmed independently in review and checked against the
+driver. Clean application and the absence of executable changes keep the
+cost low. The case against is limited severity and readership. How often
+readers acted on the erroneous text is unknown.
+
+**9.2 Record:** The six requested criteria give the following results.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Reviewer testing, independent
+before-and-after HTML builds, and agreement with driver source. |
+| Fixes a real user-facing bug | PASS | The published form loses both
+backslashes and displays the wrong character notation. |
+| Important crash, security, corruption, or comparable issue | FAIL |
+Severity is low and confined to documentation. |
+| Small and contained | PASS | One `.rst` file, +4/−3. |
+| No new feature or API | PASS | The edit describes existing behavior. |
+| Applies to the local tree | PASS | Exact preimage and successful `git
+apply --check`. |
+
+**9.3 Record:** The supplied **documentation-fix exception** applies.
+The local stable rules exclude trivial edits without user benefit.
+Restoring the characters that identify sysfs input gives this change a
+demonstrable benefit beyond the grammar correction. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
+
+**9.4 Record:** The verified correction and clean application justify
+the backport to v7.3.6 under that exception.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject with a path-limited history
-  search and read the commit body and trailers with `git show`. Cross-
-  checked the sibling model name against `f70a82e20d012`.
-- **Phase 2.** Inspected both hunks and `git show --numstat`. `git diff
-  --check` passed.
-- **Phase 3.** Ran line-limited `git blame`, path-limited file and
-  author histories, and `git merge-base --is-ancestor` checks. Inspected
-  adjacent release tags for the receiver type and sibling ID. Compared
-  the local and upstream-parent driver blob IDs.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
-  messages in the saved mailbox. Direct web access to the thread failed,
-  but the mailbox retrieval succeeded. After initializing the b4 search
-  configuration, searched the archive by author, receiver ID, and stable
-  list, and filtered the returned messages for `0xc541`.
-- **Phase 5.** Semcode was unavailable. Traced the USB probe, HID match,
-  DJ child registration, HID++ work item, and power-supply registration
-  directly in the checked-out source.
-- **Phase 6.** Verified the tag, Makefile version, missing local ID, and
-  clean patch application. Built baseline and patched `hid-logitech-
-  dj.o` in temporary directories. Used `objdump` and `objcopy` to
-  compare the compiled tables. They contained **24 and 25 receiver
-  entries** respectively. The sole addition was USB `046d:c541` with
-  `driver_data=3`, the same value as `046d:c545`. Entry order and the
-  terminator were preserved.
-- **Phase 7.** Checked the applicable `MAINTAINERS` entries and the
-  latest 20 commits under `drivers/hid/` and against the receiver
-  source.
-- **Phase 8.** Checked Kconfig dependencies, the driver’s type-specific
-  report handling, and the author’s stated battery result. No
-  `046d:c541` device was attached to this host, so independent runtime
-  behavior remains **unverified**.
-- **Phase 9.** Read the checked-out stable rules, verified upstream
-  ancestry, and confirmed that the investigation left the tracked
-  checkout clean.
+| Phase | Actions and results |
+|---|---|
+| 1 | The initial sandbox failed before execution because `/tmp` had
+exhausted its inodes. Read-only checks were rerun successfully. Checked
+project-memory guidance, identified the checkout, located the candidate
+by a path-limited subject search on `origin/master`, and read its full
+message and trailers. |
+| 2 | `git show --numstat`, the full diff, and `git show --check`
+confirmed one file, two hunks, +4/−3, and no whitespace warning.
+Docutils parsed both pages without diagnostics. Isolated Sphinx HTML
+builds with warnings treated as errors succeeded and displayed the
+before-and-after text reported above. |
+| 3 | Ran line-limited blame, path-limited file and author history,
+rename-following history, historical blob and diff inspection, and `git
+merge-base --is-ancestor` checks against release tags. These
+distinguished the original text, the added troubleshooting example, and
+the ReST conversion. Checked maintainer roles against local
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. Direct web fetches failed, raw HTTP
+returned 403, and `lei` could not create temporary files. An initial b4
+library call lacked configuration. After initialization, b4 retrieved
+the four revision threads. Archive title searches, a broader stable-list
+search, and screening of its results produced the findings above. |
+| 5 | Semcode was unavailable. Source searches and direct reads verified
+the sysfs registrations, all three write wrappers, the bounded loop, the
+early return for tab and newline, and the bracketed HID log format. |
+| 6 | Checked the exact HEAD tag and Makefile version, compared the
+local and parent blob IDs, inspected file history, and ran the patch
+application check. The documentation file’s working-copy status was
+clean. |
+| 7 | Read the Yealink Kconfig entry, Makefile entry, documentation
+index, maintainer entries, and the latest 20 commits under
+`Documentation/input`. |
+| 8 | Compared the actual rendered text with the driver’s handling of
+control characters. This verifies exposure and bounds severity. Reader
+counts and physical-device incidents remain unverified and carry no
+weight in the verdict. |
+| 9 | Compared the verified effect and patch scope with the checkout’s
+stable rules and the requested documentation exception. |
 
 **YES**
 
- drivers/hid/hid-ids.h         | 1 +
- drivers/hid/hid-logitech-dj.c | 4 ++++
- 2 files changed, 5 insertions(+)
+ Documentation/input/devices/yealink.rst | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index b2a95fa5a06df..eaef8322c4635 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -979,6 +979,7 @@
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_3	0xc547
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_4	0xc54d
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_5	0xc545
-+#define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6	0xc541
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_POWERPLAY	0xc53a
- #define USB_DEVICE_ID_LOGITECH_BOLT_RECEIVER	0xc548
- #define USB_DEVICE_ID_SPACETRAVELLER	0xc623
-diff --git a/drivers/hid/hid-logitech-dj.c b/drivers/hid/hid-logitech-dj.c
-index 6e8db01d27ec0..230abff5fcd5e 100644
---- a/drivers/hid/hid-logitech-dj.c
-+++ b/drivers/hid/hid-logitech-dj.c
-@@ -2114,6 +2114,10 @@ static const struct hid_device_id logi_dj_receivers[] = {
- 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
- 		USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_5),
- 	.driver_data = recvr_type_gaming_hidpp_ls_1_3},
-+	{ /* Logitech lightspeed receiver (0xc541) */
-+	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
-+		USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6),
-+	.driver_data = recvr_type_gaming_hidpp_ls_1_3},
+diff --git a/Documentation/input/devices/yealink.rst b/Documentation/input/devices/yealink.rst
+index bb5a1aafeca2a..53191a3c83caf 100644
+--- a/Documentation/input/devices/yealink.rst
++++ b/Documentation/input/devices/yealink.rst
+@@ -120,9 +120,10 @@ Reading /sys/../lineX will return the format string with its current value.
+ Writing to /sys/../lineX will set the corresponding LCD line.
  
- 	{ /* Logitech 27 MHz HID++ 1.0 receiver (0xc513) */
- 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_MX3000_RECEIVER),
+  - Excess characters are ignored.
+- - If less characters are written than allowed, the remaining digits are
++ - If fewer characters than allowed are written, the remaining digits are
+    unchanged.
+- - The tab '\t'and '\n' char does not overwrite the original content.
++ - The tab ``\t`` and newline ``\n`` characters do not overwrite the original
++   content.
+  - Writing a space to an icon will always hide its content.
+ 
+   Example::
+@@ -205,7 +206,7 @@ Troubleshooting
+ :Q: Module yealink compiled and installed without any problem but phone
+     is not initialized and does not react to any actions.
+ :A: If you see something like:
+-    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone
++    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone]
+     in dmesg, it means that the hid driver has grabbed the device first. Try to
+     load module yealink before any other usb hid driver. Please see the
+     instructions provided by your distribution on module configuration.
 -- 
 2.53.0
 

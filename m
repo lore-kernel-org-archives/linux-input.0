@@ -1,88 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883145;
-	b=bHm+VUk1zB08aJaAcSzUzn0s3eVorkvDqSZixf95DtMO2acnUkEQEp2GxZLB/NTh795G
-	 oF3noQFcH+D9O/hiMjUDGU7NYzaGBQ+sElZ2h5c/NS8E8cwV9f9ildcCPY5+mJM7SCWy6
-	 1amOD792zj+apw6SEw2ZpXdEB9RNav0H6agPQASbnNr+Z0YY0oQOSTzRg6bPeMFueIW5Y
-	 T52SQJRNntbBPBChHHtw/28PsixuAOb48n9JDPjdBPQIhr8Jd1qY91Ox+NXMccTAi14W8
-	 6qDkq7E9JnM4InIxUy4iCZBP6PbLwc9lTVsi7BIi7VxjTRPF1WxYG+Gz3OG++Ti1dAQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883145;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tAHF+TITZ35IGaejvm50PMqt3Yg/bRRKhoqQPSvCUwA=;
-	b=b7Vhy3bZamlcPmUmwCpCPEY7bVnVARxOdXU96lMFd2AsD5VFQZjyz9dCQqBKe10ZwHtk
-	 qVDOqfQKWJ9JIocSXHlGA7HAeq8JJJzX8SHB2ljhbnja55FDDZ2iHeh9wp0F1wm2+P0pD
-	 RM95RCuU4Ah0ko4fBIRL9ZxIOGAfD52iVX05S1wlerZIj8TNrCdRpJcCB6OBikZn4v4fl
-	 pVt3WNgPG6XaRkZp28xCB+9+U2DTc0En6n90fCwL9HXpl7L6i4m03FyHqh0B3RElsf3rX
-	 W1VFdWdH2QOgStMjllcFHkHrSSSuqmJf34k0+Z+l2ZtwQt4ZQxOOckVbXxhiekDx/gg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ee8XwZeh;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797895168;
+	b=cYeJq3s5sGsIedn3e1SRCZmhkVi8/lDJJzTbPLAw4DmBdQH2W2SNwFbCSaLSyc6BrNKg
+	 6STj0HAiFwf6RDN8QoYwf3xIeKGlZIYwyL72OHoeUnX6uJEOnbTUkrmCVtMRDFS/YKoSd
+	 VApd0mWw0srS9PrHDzSuTZPtu8ykBSVcaJUKIKuhkeTVuVO+hocBcBt8CWPOmHmjGwaSj
+	 bP7NR1Ikeyb0vX/+KYNEJpCR2NwZkQsantBJQXQFswUykemEQURW/IHNOrDdSvdImsutG
+	 gfK4FhbiWkfeENiv2JvCi5mJIq9td/GmSck6bz01TwKwMLpjv9OTA8YiMUe4S8/PXUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797895168;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DHSLMOMpzPSESCvBguZUYkbQhXF8xT/7n89M3XhE1Lo=;
+	b=27rzDP8ko6TuywlRo/Ufn0D2u6hSOf7ZAv2usASp2tv2xY0KoJ7pd1bHHRgSXbccECRZ
+	 7yzdgKO1hUdXK5lc+ZwpAJtNes9NTTyJ9z0glhOsKWcvFPDdFAI4OnYKgrZIbDEHBSFEg
+	 G9Jto3OgIQYrKAqgC+WRLfpaX0CxlZg++n5dB+0IPISnxln52nES6zRLh2OWIVOUh07vK
+	 8aakKZimn7EkHcAbdBXysxS2t/aaGtkR1WQNbfOhshaRDQ0KAaQEDsgPGkdgBEmstb/G0
+	 0pU5d81CNUi/3uJi4V/sJFsN4Xz+sZjg1OF2fYxvOXpqKOQUuwYY04VgNSAHXeF4Xyg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWlTDQVD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FA4606A31A
+	for <linux-input@vger.kernel.org>; Mon, 21 Dec 2026 23:19:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWlTDQVD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797895167;
+	b=L48deoaXsRH3SYwQ4ZFAq1U0BDiVxNFimvIPaDHm6zPDNarMFqxkZK2KH5mKsokzBfuP
+	 UAAYwmHThQJ5raSjRL7RQ1m+sqhJ4MDqSiCvNmAG/sXNuwDJvWIDLciog1FMeBpPxiR9r
+	 Xx1s7FTZGBGuFEvp3IppsZSSD99CCIx/uo4fuvP8/tbDQkaaZIPqheNzGYMWU9msuZa4A
+	 CVKkUnDx3TLIJWAWIgXOAPdSTJzzrYrQ4VWsJQAjC5jPOufAFwXZ0Qsk0es/TkT+miex6
+	 A6iSd29WcYrbmZ+21sMa8XIrCWeLgorQFlHKOHDA1VoaNIZKYsUOPR7UE2UAaevHvZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797895167;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DHSLMOMpzPSESCvBguZUYkbQhXF8xT/7n89M3XhE1Lo=;
+	b=usgFgLRstCnaRp5kILcd9/JxEhxFlrEQlHlg/18Jplsy8/k6pgYaCn3cZybFJyNjDmfG
+	 9al8rRdn6pqfgTBUWSWx/xJKvcbhuAFmLBKduwLm+0BePZQjDH3T18xdm6GT+eNGc3w3m
+	 O9J2f4ILyJOY4eC1i+YUw2laAi43yAmq/A8/HdbeXA6+mZkKggyKA39Xyh0N4wOZ8RXNQ
+	 apPGYQ34Arf4HO9Io3NrJtqlj44THL9WThtqS5Ky5YNNW1xI8S+yQZsg7ZilAh8tTU/nf
+	 GOPNyIWwmlPicZm2XujwVFvKSKiJYda9bZ0Y8F54IlXKZvztZDcyzjM/CGB+ni3T7UA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E72D2606A31A
-	for <linux-input@vger.kernel.org>; Mon, 21 Dec 2026 19:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E72D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ee8XwZeh
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so13083a91.0
-        for <linux-input@vger.kernel.org>; Mon, 21 Dec 2026 11:59:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797883144; x=1798487944; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tAHF+TITZ35IGaejvm50PMqt3Yg/bRRKhoqQPSvCUwA=;
-        b=Ee8XwZehDcbKDP3MrD8Jc9GhaOcCo8cmA5846mmFfdwqLPACh2XHCFCcF9REANhYtJ
-         9qotHyyoKmDquhcFQbpENq9zF7uOAnZ91zsKrdY6HNamm+0aOGc2ApIqDRUXoGBP8MAJ
-         5kxqEQ06y2KLbL54VWHM0gZiMy1ISyN+5C0eYzrjigkldqna6Vhm2LelbLMpxIE9Rx5I
-         MIusIXa9D432XgoSBw/vzcnPMwDrxPFWZIzP6Axj6ypsPCEQTdJ/ZqlKELw7YyhO9i6z
-         Phi9EBt35/U+ZkGAXEedEIAoNfo7k+/t7Krbwptny7bMdY/NaWH6eatOikDQ2j0B93FL
-         cW1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883144; x=1798487944;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tAHF+TITZ35IGaejvm50PMqt3Yg/bRRKhoqQPSvCUwA=;
-        b=EDJUNrJ0Xk2B9jHjtcgCixg5yO4N48EejQja80mbdLwkEK0LseCWpkndgaRzoknfGm
-         8FkbRy9GpbsJx64ciIqiCMq7+i3XipiMO+Dz7xYfStAsh9RTm7z196HLq/7e31PUgbqt
-         5cf7G3YbrRjPz1QFwQAVa/1B4uwa2dK866YxwTmEFQhb7hIRgLV0lhNQ2ExGK6PNrMWx
-         2gZ973ZooWLqoNipzanAQ+9VJx/HId+xQ8+zM6Rjoz/jnY6d3OgogJ/+attPDg+OlJwr
-         iJbSMrNu4Axvy8qqTmAIjV2seNaw/0rDwqIzY+wXr9yh29J2xZV8cK9WtVMeAV8BBzJI
-         yIFw==
-X-Forwarded-Encrypted: i=1; AL+hErHaznzmadH0evpg4tLl/qFLBECUrdMbotO1s+Nq5Pr29S9zlAiPDeFDICzzBTB7KMYsr64Eml0q5HtroQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFb7g98Gd1dgst/Cye5LPs1JgzwY+8THqht7RQIIJIUa9C/raS5
-	AYBcLFgxT6icU7rsqZwLWyenNSzBBvjkVTO4DXajFVgXYaQJZ61Uuzp29f5sCuV3a4w=
-X-Gm-Gg: AZFdTZcZsWJkXnB89ebEun7yNZg8GqB4J7us0vKZPvd8AtnqaGS8o8L/PvOoSMuctpp
-	FnuFTdS9zrWwKJ4aeRQBl+vvLD2PmheCuteZ8rWfu1UYwGdQ/0MDB20d3Z6+JU9IwLIwqooj6Ky
-	YtjuTxG7rjVzmmG4NB3v+j6FvD8X4zfA8vuUd6nZPkUK9+Pg5u7Se9hSh9/nFJ1MY8T7lBSsvov
-	kTaqFylnLxdu0Xvb13u4DC1mO9j0tLY2UpYJX0i1BqzxAym4TYGN4DpstzSVDo+J5wx+lCNXcfK
-	cp8WkArinzZ/+T1tpYARHslimbB53mvW6ouIgYdIqqAPScR/grGKadjRu1YQRWTxC4LhHZw4taa
-	mgY7YddgSUsfgvx4KYtmeiRm+y9wgWc5xOswKMbofBeei6eBmFSzdwGgOH2vNICPbTvJjy1C0EH
-	nJmwrSlrI2fVbk7JrB2C9+vCTgvPnCb5SkRa+5/NtONej7yFd+NjNqnSm9n+v2dmAmUyJCTe14v
-	Co9GXdbLpgKtAfQ7fPbNyRqQIJr5sveK73rihW/Rk7gsFISJZzZN62kA3hiMpQ3SEAYk6KIg1xC
-	ntRV3QKmixZ85lE/zkRCP1F0iyPfe8xD3uoU3Abb2XTcRUPTEc6kn5tinRYgKCB3kg==
-X-Received: by 2002:a17:90b:57c7:b0:3bb:7a8b:5374 with SMTP id 98e67ed59e1d1-3bb7a8b5544mr3821519a91.54.1797883144121;
-        Mon, 21 Dec 2026 11:59:04 -0800 (PST)
-Received: from [192.168.0.107] ([103.127.20.45])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm7612788a91.14.2026.12.21.11.59.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 11:59:03 -0800 (PST)
-Message-ID: <5ebc32a7-88bf-41a1-8b62-f83b2971c33e@gmail.com>
-Date: Tue, 22 Dec 2026 01:29:00 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 5D0ED1F000D9;
+	Mon, 21 Dec 2026 23:19:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797895167;
+	bh=DHSLMOMpzPSESCvBguZUYkbQhXF8xT/7n89M3XhE1Lo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kWlTDQVDkhR8nr+OqL4sxK7x1XfGgaEGFuSAX9+47J/RrrFy5BBzBO5kQSCGONFDN
+	 Pl0zELDgnA+zGGVTGhyAxBbm04zLP7owd/KOaGLerCJvPu1v+3w6rRxjpOvNKfNrqR
+	 lq98kdMVxOMl3cqP704EOdt2dIX0ai7mlLpFWiPBYP/8ne86sLhTWehr4izsiZQ2jD
+	 DxIcrm7yX3tIGX1egZVUXcWeiroFeZl4tfFnaaCRGsuLeaYZVPde5ptvXZiNm/ETCR
+	 BfLdV/zDSiJ+SEJoCk29x6dX6eW00UwkmnaUYBoBOqXaM26I/MiwQ+OHd6mkrL50Xr
+	 TFmLvQ4g5o99g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C4753564B7;
+	Mon, 21 Dec 2026 23:19:26 +0000 (UTC)
+From: Artur Serhieiev via B4 Relay <devnull+as211303.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 23:19:27 +0000
+Subject: [PATCH] HID: input: Update stale Elan battery quirk comment
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -92,93 +82,69 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] HID: add ALWAYS_POLL quirk for YJX-CHIP EWEADN wireless
- receivers
-To: Liang Haowen <nbg2974@gmail.com>, linux-input@vger.kernel.org
-Cc: jikos@kernel.org, bentiss@kernel.org, linux-kernel@vger.kernel.org
-References: <20261012154240.33221-1-nbg2974@gmail.com>
-Content-Language: en-US
-From: sudu <delicious.rice1234@gmail.com>
-In-Reply-To: <20261012154240.33221-1-nbg2974@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-fix-elan-battery-comment-v1-1-5e73e227cc53@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQqDMBCE4avIPnfBhFLEq0gf4masKxpLkhZFv
+ HvT9vGDmf+ghKhI1FYHRbw16RoKzKUiGV14gNUXk63tzVhreNCNMbvAvcsZcWdZlwUhs1y9NIO
+ rPeCp3J8RZftLd/e/06ufIPnbo/P8ALEeS918AAAA
+X-Change-ID: 20261221-fix-elan-battery-comment-c4dc8fa0deed
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>, 
+ Artur Serhieiev <as211303@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797895166; l=1707;
+ i=as211303@gmail.com; s=20261221; h=from:subject:message-id;
+ bh=i4skLetFCzwmaF7IxEfenZXcgJNqNMFMg1NcxQlt7dg=;
+ b=swHsQkeEznrjo0LBeenhpoJKzKLiSrDYWI62SH7AdV202RtX1hZBAgwS3Pg3NrZ5MNuNpgatL
+ BkVgYPblF1RAYLygBlag8tiZ8DiCp9X3l4lnmWNvVN1TRlY6trcfi1a
+X-Developer-Key: i=as211303@gmail.com; a=ed25519;
+ pk=oseO+TYUSXnekPutnatxoBBHJQJtL3v6MiPDrEoNTVc=
+X-Endpoint-Received: by B4 Relay for as211303@gmail.com/20261221 with
+ auth_id=1955
+X-Original-From: Artur Serhieiev <as211303@gmail.com>
+Reply-To: as211303@gmail.com
 Content-Transfer-Encoding: 7bit
 
-Hello, Liang,
+From: Artur Serhieiev <as211303@gmail.com>
 
-I came across your patch while investigating another issue with the same 
-chip--YJX a8a5:2255 receiver. For me, it exposes three HID interfaces 
-and one of them declares the vendor-defined HID usage page as 0xff01. On 
-detecting this in drivers/hid/hid-input.c, the kernel seems to be 
-mapping this device input which is meant for HP keyboards incorrectly to 
-KEY_MICMUTE, KEY_BRIGHTNESSDOWN, KEY_BRIGHTNESSUP. When the device is 
-initialized on my fedora KDE machine, the brightness goes up and stays 
-locked. The microphone is also muted. This bug report by Vn Vx describes 
-the exact same behavior: 
-https://lore.kernel.org/all/CA+WLfv-aeXTO_AUot5jF+YOTv7ZxKowhmcWTrx=e+3CUFXFDzw@mail.gmail.com.
+Commit 227312b4a65c ("HID: input: Add HID_BATTERY_QUIRK_DYNAMIC for
+Elan touchscreens") switched the generic Elan I2C and USB entries in
+hid_battery_quirks[] from HID_BATTERY_QUIRK_IGNORE to
+HID_BATTERY_QUIRK_DYNAMIC, but left the comment directly above them
+saying they set HID_BATTERY_QUIRK_IGNORE.
 
-Now, I see that you have added a quirk for this chip separately in 
-drivers/hid/hid-quirks.c related to a polling issue. I was wondering 
-whether you encountered anything similar while investigating this 
-receiver further. I'm trying to investigate whether an additional 
-device-specific quirk could prevent these inappropiate mappings, 
-potentially alongside your existing HID_QUIRK_ALWAYS_POLL quirk.
+Update the comment to state that Elan touchscreens use
+HID_BATTERY_QUIRK_DYNAMIC and only mark the stylus battery present
+once a valid battery report or charge status is received.
 
-Regards,
+Signed-off-by: Artur Serhieiev <as211303@gmail.com>
+---
+ drivers/hid/hid-input.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-sudu
+diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+index 20d4cd8a6..9e34760e2 100644
+--- a/drivers/hid/hid-input.c
++++ b/drivers/hid/hid-input.c
+@@ -403,8 +403,9 @@ static const struct hid_device_id hid_battery_quirks[] = {
+ 	{ HID_I2C_DEVICE(USB_VENDOR_ID_ELAN, I2C_DEVICE_ID_SURFACE_PRO_12IN),
+ 	  HID_BATTERY_QUIRK_IGNORE },
+ 	/*
+-	 * Elan HID touchscreens seem to all report a non present battery,
+-	 * set HID_BATTERY_QUIRK_IGNORE for all Elan I2C and USB HID devices.
++	 * Elan HID touchscreens expose a stylus battery even when no stylus
++	 * is in range; use HID_BATTERY_QUIRK_DYNAMIC so it is only reported
++	 * as present once a valid battery report or charge status is received.
+ 	 */
+ 	{ HID_I2C_DEVICE(USB_VENDOR_ID_ELAN, HID_ANY_ID), HID_BATTERY_QUIRK_DYNAMIC },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ELAN, HID_ANY_ID), HID_BATTERY_QUIRK_DYNAMIC },
+
+---
+base-commit: 05d8c8475bbbe25471dce23ae7198321c11dc6fc
+change-id: 20261221-fix-elan-battery-comment-c4dc8fa0deed
+
+Best regards,
+--  
+Artur Serhieiev <as211303@gmail.com>
 
 
-P.S. I'm new in Kernel programming and mailing lists overall. This is my 
-first post in the mailing list. Please excuse any errors that I may have 
-made and guide me for the same. Thanks again.
-
-On 10/12/26 9:12 PM, Liang Haowen wrote:
-> The 2.4 GHz receiver in EWEADN G5 wireless mice (YJX-CHIP A8A5:2255)
-> presents its mouse data on a standard interrupt IN endpoint. usbhid
-> only submits read URBs for an input device while a userspace consumer
-> holds it open, so on boot or replug the mouse pointer stays dead until
-> something opens the node.
->
-> The same receiver ships with a number of other EWEADN models (A6, A7,
-> E7, E9, E11, G2SE A, GS02 Pro, S7, S9SE, X23), so the quirk covers
-> the whole family.
->
-> Cc: Jiri Kosina <jikos@kernel.org>
-> Cc: Benjamin Tissoires <bentiss@kernel.org>
-> Cc: linux-input@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
->
-> Signed-off-by: Liang Haowen <nbg2974@gmail.com>
-> ---
->   drivers/hid/hid-ids.h    | 3 +++
->   drivers/hid/hid-quirks.c | 2 ++
->   2 files changed, 5 insertions(+)
->
-> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-> index cb7f16d..1ccdfa5 100644
-> --- a/drivers/hid/hid-ids.h
-> +++ b/drivers/hid/hid-ids.h
-> @@ -1633,6 +1633,9 @@
->   #define USB_VENDOR_ID_YEALINK		0x6993
->   #define USB_DEVICE_ID_YEALINK_P1K_P4K_B2K	0xb001
->   
-> +#define USB_VENDOR_ID_YJXCHIP		0xa8a5
-> +#define USB_DEVICE_ID_YJXCHIP_MOUSE	0x2255
-> +
->   #define USB_VENDOR_ID_ZEROPLUS		0x0c12
->   
->   #define USB_VENDOR_ID_ZYDACRON	0x13EC
-> diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-> index 96a36c5..92bd84e 100644
-> --- a/drivers/hid/hid-quirks.c
-> +++ b/drivers/hid/hid-quirks.c
-> @@ -222,6 +222,8 @@ static const struct hid_device_id hid_quirks[] = {
->   	{ HID_USB_DEVICE(USB_VENDOR_ID_WISEGROUP_LTD2, USB_DEVICE_ID_SMARTJOY_DUAL_PLUS), HID_QUIRK_NOGET | HID_QUIRK_MULTI_INPUT },
->   	{ HID_USB_DEVICE(USB_VENDOR_ID_WISEGROUP, USB_DEVICE_ID_QUAD_USB_JOYPAD), HID_QUIRK_NOGET | HID_QUIRK_MULTI_INPUT },
->   	{ HID_USB_DEVICE(USB_VENDOR_ID_XIN_MO, USB_DEVICE_ID_XIN_MO_DUAL_ARCADE), HID_QUIRK_MULTI_INPUT },
-> +	{ HID_USB_DEVICE(USB_VENDOR_ID_YJXCHIP, USB_DEVICE_ID_YJXCHIP_MOUSE),
-> +		HID_QUIRK_ALWAYS_POLL },
->   	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_GROUP_AUDIO), HID_QUIRK_NOGET },
->   
->   	{ 0 }

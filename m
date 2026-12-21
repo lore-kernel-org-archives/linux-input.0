@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875141;
-	b=yf+hjsknR5jY7JHTG3Brh/J95WThW4ihIZhuBGwCVFYOAJ7pOPw10aUOxTEoqStZEA1J
-	 wH9iyxQQvSSmC9NS+mNVbyU7QIJfUyvzPr6JARKcupB/7gJqTjzVNb33gysObTwLZMY0f
-	 Fbr8g3+z/lTwYmn2099/s3TIz+angUBkxktEgPcNOyxvYw60CCrg78XeuntFLccjiNGiV
-	 G/adcJ1hZ/Wlv2h0b4flNPiA+hpVH/WFKv0ax8eAHZ6LnWesb48NH7MPHpAAdZHBnBwlz
-	 nhq6etPnSdzccpL8U1a1eCR/it4Nqf41b6TKcMZHSFVXavTXoCXRvPKuVq1KuHoa+bQ==
+	t=1797875247;
+	b=AHbZLX16w5syontkNHM3kNVNhXD5MEPT0N5wKoEBdHhvLeVfyyMgeQAtpwclC7F8OtnJ
+	 /nm6a30BFJ/ferlm71dibdtIFYXOFkDWYQsg9vT8Gv2Ww+JZO/Y1MqNi3oP3nzsHS+gCC
+	 G3Ut5/HhutCvD3xZqHgCiq7OPhCcvTfB51Cc0yYEVeprcm+oo4/Ut+k3B9rG5QqbjvEr0
+	 3NGz7Pbb0sA5+VTa/OF62xr+QjBNF4oWKBuCbgzqSdxe63RunSI4YlRW0r4uD9O/sEyst
+	 AqVQ+TXWeFkHzBddxYKawxW6xrAeKQw3sJbodW7+EtnOR72RPtxUJHt3wwR59wnCBXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875247;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
-	b=MdJqNqiYWOLcd4RJuEufclpIhndT7aGLI1RYcC72a9wJCclTl7X2S6wQx4OdD4dkzhZK
-	 49NCnuUWenzKntlvH7vca6m0xViUuyzYmAuytKtRxMDpULeu+2GTfw+K6XNAe1oyyAZgH
-	 DK+yl8uzbHrOTVlDzHTlHSleYvwdyVdP9hEybJoTSvfn6kGNMSD/RUQPEVq5msqmnQ5W3
-	 P4IuCWH/EGZtGWO8U6Q8G0qEWye7uhNHvglvW2M83AEQtUWEEoWax0m7WsyWeAhqISgSQ
-	 IQvTxS5t9AtW6J5s44AWGCmJOopbopwOVL4YkOVwgEOY7LQxwrx+4V/dc4BMJbUImHg==
+	bh=N1kHLTR5kNqghX0AvkcF9mngqtI2gEuzmk3UJXf9RdM=;
+	b=t57hEMDyHYIiADuA+wdxTyEeKRpbgrs8SyQKJvQBvLTzUeDyyxCZwU8UFXtCh67zznoe
+	 If8jpDes3nDPHjUcdDP/jfNkIk9R7Bx9cRKuh7yE8l91Rm7mzWwZYXY+I4bitHOztgxDf
+	 n7QTCk7NEPMskcIyBiiwNMoA952nF4Ck2a9/DzHpg6d0GJ6kbWpzH3e8X/ylUzxBQeO9q
+	 BnSfNgTd3UeKZAyK5kktlbAgz3FMYYRa+Hg8zQc/UWkexD8Zd7ycareozCC2SQSFYSoov
+	 r3xQaa/iCVr0QuXqrkp65yqU8EHE0N+t419/8Xwnhme0Gv2y23j5m2UxQ7yBy9f43RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8pTrRmO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728E5608A243;
-	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DA4608BA61;
+	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 175471F00AC4;
-	Mon, 21 Dec 2026 17:45:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8pTrRmO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D311F000D9;
+	Mon, 21 Dec 2026 17:47:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875141;
-	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
+	s=k20260515; t=1797875247;
+	bh=N1kHLTR5kNqghX0AvkcF9mngqtI2gEuzmk3UJXf9RdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EErafI3YB9m8JepJ0baplD1JZk4f8GraMsnZAfaIBYvX6rRHw1Q7p33UIY7nYABdB
-	 H4Mg5bNhIa1NFNcxY5ln903ukmFD1lDrUQoknxibc19gKPHP2KwVxiptp/spAooleT
-	 Obi77/KaEt7FAxFa/5JBk1NMSj4f/429eKzeRTdQuaA6DPkaOweYD+HXxpnrpEK9+k
-	 LZ8plqs8ZAwybNBcbx7D2MfDQDcmx4EFtP4xVqz8V0fpE7MZWlgURTyw3QM1lpg8C4
-	 c4/q0Cg6ll8X36W9nELuS2GSJEXULY+0aiJw9OaYNpC8dQNULJmOVkIouBu+a4CuPg
-	 +a62yAsaVThHg==
+	b=c8pTrRmO+jnWpETOoCJ/0cwqx6y+1nKhTh1lz2HN+uM6ft8XC0SkuoRpj1FVZzm2I
+	 3e8Kyde1j36e9GelaBaoAck5WUi8/DQQHXq/sFuv9yFSmrbVlUpSp1ZnXc3RqLywaa
+	 ul+oJ9NipgDKRZ0kvkjk3ZuUBEswAF44NTmrArzufxc4VucuoxT1wqkyvvYp3t+6W4
+	 g7qEzUDyFoE2b8gB35zYVoV2tcvkL/0wWCcimO+uASTuZ63zSkfwg6z7E957yJDiBT
+	 LBvYDXO2KrMDuqgzObUTqEau4Fg5qkIZXbI7ygF+5xQymkJFuiaJ3eaycULxNOb6eq
+	 Y2OcF0VYQPWnA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dmitry Antipov <dmantipov@yandex.ru>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
+Cc: Viktor Sharha <vsharha07@gmail.com>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	erazor_de@users.sourceforge.net,
 	jikos@kernel.org,
 	benjamin.tissoires@redhat.com,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: roccat: fix device access in roccat_release()
-Date: Mon, 21 Dec 2026 12:06:19 -0500
-Message-ID: <20261221171316.1184659-1064-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: quirks: add ALWAYS_POLL quirk for Keychron Link receiver
+Date: Mon, 21 Dec 2026 12:07:13 -0500
+Message-ID: <20261221171316.1184659-1118-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,287 +71,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dmitry Antipov <dmantipov@yandex.ru>
+From: Viktor Sharha <vsharha07@gmail.com>
 
-[ Upstream commit b0a42af46363b65d6e5018d971189c4882d689c3 ]
+[ Upstream commit 314f3a84a49480488e67fabbae70a2262ea2a33c ]
 
-In roccat_release(), access the device using file-specific
-reader data rather than global array, thus preventing the
-case when original device was disconnected and a new device
-has connected using the same slot indexed by minor number.
+The Keychron Link 2.4 GHz receiver (3434:d030) exposes a joystick on an
+interface of its own. Keychron's Hall-effect keyboards, such as the
+K4 HE, send a burst of joystick reports on that interface every time
+the user switches actuation profile, even when no profile uses the
+joystick.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20260902094551.200587-1-dmantipov@yandex.ru?part=2
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
-Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
+Desktop environments do not open joystick devices, so usbhid does not
+poll that interface and the reports are never read. The receiver then
+stops delivering keyboard input on its other interfaces until the host
+re-enumerates it or the keyboard is switched to wired mode and back. A
+key held during the switch also keeps auto-repeating, because its
+release never arrives.
+
+Holding the joystick device open, or booting with
+usbhid.quirks=0x3434:0xd030:0x00000400, avoids the problem. Windows is
+not affected, as it polls every HID interface.
+
+Link: https://github.com/Keychron/qmk_firmware/issues/532
+Signed-off-by: Viktor Sharha <vsharha07@gmail.com>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I found enough to decide: the fix applies cleanly here, the HID
-maintainer took it on its own, and the author has already sent it to
-stable for older trees. Writing up the analysis.
+Backport `314f3a84a494` to the checked-out **Linux 7.3.6** tree. A K4 HE
+owner reproduced complete loss of wireless keyboard input on Linux 7.3
+and restored it by enabling the exact quirk this patch sets. The local
+driver implements that quirk, the receiver has no matching entry, and
+both patch hunks apply cleanly. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) · [Local
+polling implementation](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
+core.c:1194)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Subsystem is `HID: roccat:`. The verb is "fix". The
-claimed intent: `roccat_release()` should find the device through the
-file's reader rather than through the global `devices[]` array.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `HID: quirks`. Action `add`. The patch enables
+`ALWAYS_POLL` for the Keychron Link receiver. |
+| 1.2 Tags | `Signed-off-by: Viktor Sharha <vsharha07@gmail.com>` and
+`Signed-off-by: Jiri Kosina <jkosina@suse.com>`. No `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailer. The sole
+`Link` trailer points to [Keychron issue
+532](https://github.com/Keychron/qmk_firmware/issues/532). |
+| 1.3 Body | Switching actuation profiles sends joystick reports even
+with no joystick mapping. When that interface is unopened, keyboard
+reports stop arriving. A held key can repeat because its release never
+arrives. The author reports recovery by switching to wired mode and
+back, and prevention by opening the joystick or setting the quirk. The
+commit gives no kernel version or stack trace. [Original submission](htt
+ps://lore.kernel.org/all/20261028232945.20169-1-vsharha07@gmail.com/) |
+| 1.4 Hidden fix | The subject describes a table addition. Its purpose
+is explicit in the body: preserve keyboard input during a normal
+hardware operation. |
 
-**Step 1.2:** Tags:
-- Reported-by: Sashiko (sashiko-bot, an AI review bot)
-- Link: the sashiko.dev review of the v1 series, part 2
-- Signed-off-by: Dmitry Antipov (author) and Benjamin Tissoires (HID
-  maintainer)
-- No Fixes:, Cc: stable, Tested-by or Reviewed-by.
+### Phase 2 — Diff
 
-**Step 1.3:** The bug: when a device is unplugged while its file is open
-and a new device takes the same minor slot, `release()` works on the new
-device. The commit text does not mention that, without slot reuse,
-`devices[minor]` is NULL after a disconnect. Release then takes the
-`-ENODEV` path, which leaks the reader and the whole `roccat_device` and
-prints a `pr_emerg`. I confirmed that from the code (Phase 2).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/hid/hid-ids.h` gains three lines, including
+one blank line. `drivers/hid/hid-quirks.c` gains two. Total **+5/−0**,
+confined to HID. No function changes. |
+| 2.2 Before and after | The header hunk names vendor `0x3434` and
+product `0xd030`. The table hunk makes that USB pair select
+`HID_QUIRK_ALWAYS_POLL` during device setup. Previously the joystick
+interface followed normal open-driven polling. |
+| 2.3 Mechanism | Hardware interoperability. Scheduling interrupt-IN
+transfers allows the host to consume pending joystick reports while the
+interface has no listener. The reporter verified that doing so preserves
+keyboard input. The precise reason the receiver blocks its sibling
+interface is an inference about its firmware. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 2.4 Quality | The exact USB ID bounds the change. The flag applies to
+the receiver’s matching HID interfaces, so an otherwise idle endpoint
+can remain polled while active. That is the behavior exercised by the
+boot-parameter test. [USB match definition](/home/sasha/linux-
+cve/include/linux/hid.h:818) · [Quirk lookup](/home/sasha/linux-
+cve/drivers/hid/hid-quirks.c:1349) |
 
-**Step 1.4:** It is labelled as a fix. In practice it also fixes a
-memory leak that happens every time a device is unplugged while open.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both target hunks are insertions. Blame identifies
+neighboring entries, including `2884e21b1861` for the AULA receiver.
+`0b750b3baa2d` introduced the polling workaround, first present in the
+v3.18 release. Neither commit dates the Keychron failure. Its first
+affected kernel is unknown. |
+| 3.2 Fixes target | No `Fixes` trailer or identified kernel regression
+to trace. The report establishes affected hardware on Linux 7.3. |
+| 3.3 File history | Local precedents include the AULA receiver
+(`2884e21b1861`), SDINNOVATION keyboard (`cdb669a3b8f8`) and Anne Pro 2
+(`eea6b9207e9a`). Each has its own match. No companion change is needed
+for Keychron. |
+| 3.4 Author | The path-limited author search found this patch alone in
+the candidate’s `drivers/hid/` history and no match in local `HEAD`.
+Sharha also filed the hardware report. Kosina, the second signatory, is
+a listed HID maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:11598) |
+| 3.5 Prerequisites | The table, USB match macro, quirk bit and polling
+implementation all exist locally. The submission is standalone. |
 
-**Step 2.1:** One file, `drivers/hid/hid-roccat.c`, +4/−9, all in
-`roccat_release()`. A small, surgical change.
+### Phase 4 — Mailing list and hardware evidence
 
-**Step 2.2:** Before the fix, release took `devices_lock` and looked up
-`devices[iminor]`:
-- If the slot was NULL: `pr_emerg`, return `-ENODEV`. The reader was not
-  removed or freed, and `open` was never decremented.
-- Otherwise it used whatever device was in the slot.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
+found one revision, v1, posted October 28. The retrieved thread contains
+the patch and Kosina’s November 19 acceptance. It contains no objection,
+change request or stable nomination. [Patch thread](https://lore.kernel.
+org/all/20261028232945.20169-1-vsharha07@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Sharha, HID maintainers Jiri
+Kosina and Benjamin Tissoires, `linux-input`, and `linux-kernel`. Kosina
+replied. [Original submission](https://lists.openwall.net/linux-
+kernel/2026/10/28/2669) |
+| 4.3 Bug report | One firsthand reporter documented the K4 HE on
+CachyOS Linux 7.3 with KDE Plasma, using official keyboard firmware
+1.1.1 and 1.2.0. Both holding the joystick open and setting
+`usbhid.quirks=0x3434:0xd030:0x00000400` restored reliable profile
+switching. Those are two tests by the same person. [Keychron issue
+532](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 4.4 Series | The revision search and author search found one
+unnumbered patch. The receiver-and-joystick search returned the
+submission and maintainer reply. |
+| 4.5 Stable discussion | The stable archive search for `"Keychron Link"
+OR "3434:d030"` returned no results. The verdict rests on the hardware
+test and local code. |
 
-After the fix:
-- It uses `reader->device`, which `roccat_open()` always sets.
-- It does `list_del` under `readers_lock` and frees the reader.
-- It then takes `devices_lock` to decrement `open`, and either does
-  `hid_hw_close` or calls `roccat_free_device()`.
+### Phase 5 — Code semantics
 
-**Step 2.3:** This is a logic and lifetime bug, with a resource leak as
-a side effect. Since 2010, `roccat_disconnect()` has set `devices[minor]
-= NULL` (commit e6fa47af5542d only moved that line). So the `else
-roccat_free_device()` branch in release could never run, and every
-"unplug while open, then close" leaked the device and the reader. If the
-slot is reused, the closing file instead decrements the **new** device's
-`open` count, unlinks its reader while holding the new device's lock,
-and can call `hid_hw_close` on the new device while it is still open. A
-reachable sequence follows from the code:
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The patch modifies only ID definitions and
+`hid_quirks[]`. Its direct consumer is `hid_gets_squirk()`. [Table
+lookup](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:1363) |
+| 5.2 Callers | `usbhid_probe()` creates a HID device per matching USB
+interface and copies the receiver’s VID/PID. `hid_add_device()` and
+`__hid_device_probe()` look up quirks. This makes the new row effective
+during enumeration and binding. [USB probe](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:1371) · [HID probe](/home/sasha/linux-
+cve/drivers/hid/hid-core.c:2835) |
+| 5.3 Callees | `hid_generic_probe()` calls `hid_hw_start()`, which
+dispatches to `usbhid_start()`. With the quirk set, it marks input
+polling active and calls `hid_start_in()` to submit the interrupt-IN
+transfer. When the interface is unopened, `hid_irq_in()` skips input-
+event delivery and resubmits the successful transfer. `usbhid_close()`
+preserves quirked polling. [Start](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:1194) ·
+[Completion](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:274) ·
+[Close](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:748) |
+| 5.4 Reachability | The physical profile switch reaches the failure
+during ordinary keyboard use. The alternative joystick-open workaround
+also agrees with the local call chain: `joydev_open()` →
+`input_open_device()` → input device open → `hidinput_open()` →
+`hid_hw_open()` → `usbhid_open()`. [Joystick open](/home/sasha/linux-
+cve/drivers/input/joydev.c:257) · [USB HID open](/home/sasha/linux-
+cve/drivers/hid/usbhid/hid-core.c:682) |
+| 5.5 Similar patterns | The adjacent AULA wireless keyboard receiver
+uses the same two-line table pattern and flag. [Local quirk
+table](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:117) |
 
-1. A is open, then unplugged.
-2. B plugs in at the same minor, and B is opened (`open = 1`).
-3. A's file is closed, which drops B's `open` to 0.
-4. B is unplugged. Disconnect sees `open == 0` and frees B while B's
-   file is still open.
-5. Any read or poll on B's file is then a use-after-free.
+### Phase 6 — Local applicability
 
-**Step 2.4:** The fix is obviously correct:
-- `reader->device` is always valid while the file is open, because
-  `open` is at least 1 for this reader, so neither disconnect nor
-  another release can free the device.
-- There is no new lock nesting: `readers_lock` is taken and dropped
-  before `devices_lock`.
-- `exist` and `open` are still read and changed under `devices_lock`,
-  the same lock `disconnect` uses.
-- The free path now runs only for a device that is no longer in
-  `devices[]`, so open, ioctl and report_event cannot reach it.
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The local open-driven path is
+present, and the quirk table has no entry for `3434:d030`. |
+| 6.2 Backport difficulty | `git apply --check` passed for both the
+ordinary upstream diff and the supplied 20-line-context form. Only line
+offsets differed. No adjustment is required. |
+| 6.3 Equivalent fix | Searches by receiver name, numeric IDs and local
+file history found no equivalent quirk. The upstream candidate is not an
+ancestor of local `HEAD`. |
 
-Regression risk is very low.
+### Phase 7 — Subsystem
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in scope. The USB HID driver serves
+keyboards generally, but this change selects one receiver ID. Loss of
+the affected keyboard’s input is significant to its user. |
+| 7.2 Activity | The latest 20 local `drivers/hid/` commits include
+November keyboard, mouse, controller and transport fixes. The always-
+poll implementation predates this recent activity. |
 
-**Step 3.1:** Blame shows the lookup in `roccat_release()` comes from
-206f5f2fcb5ff (2010, the original driver). The `devices[minor] = NULL`
-in disconnect came with e6fa47af5542d (v2.6.39). The bug is present in
-every tree.
+### Phase 8 — Impact and risk
 
-**Step 3.2:** There is no Fixes: tag. In effect it fixes 206f5f2fcb5f,
-which is in this tree.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the matching USB receiver with `usbhid`.
+Direct hardware evidence covers the K4 HE in 2.4 GHz mode. [Hardware
+report](https://github.com/Keychron/qmk_firmware/issues/532) |
+| 8.2 Trigger | The reporter observed the failure on every profile
+switch with the joystick interface unopened. A person using the keyboard
+can trigger it without kernel privileges. |
+| 8.3 Severity | **HIGH for the affected device.** Keyboard input stops,
+and a missed release can leave a key repeating. The documented impact is
+loss of keyboard control until recovery. |
+| 8.4 Trade-off | **High benefit, low regression risk.** The fix
+restores the keyboard after a routine user action. Its cost is polling
+otherwise idle interfaces on this receiver. The exact setting has
+hardware-test evidence. Its power impact was not measured. |
 
-**Step 3.3:** Related commits:
-- d76994443eed0 (locking in connect/disconnect) and bbff0ccbff360 (free
-  buffered reports) are already in this tree.
-- Mainline later added 6569d814fa493 (atomic `exist`), be90794d15c6b
-  (kref) and 8343dd786b472 (poll locking). None of them has a Fixes: tag
-  pointing at this commit.
+### Phase 9 — Synthesis and stable rules
 
-**Step 3.4:** Dmitry Antipov wrote the whole roccat hardening series.
-Benjamin Tissoires, the HID maintainer, applied this patch.
+**9.1 Record:** Evidence for backporting includes a same-series hardware
+report, two successful workaround tests, a verified local polling path,
+an exact USB match, maintainer acceptance, and a clean apply. The trade-
+off is extra polling on that receiver. The first affected kernel,
+internal receiver firmware behavior, and power cost remain unverified. I
+did not run a local build or a patched 7.3.6 hardware test.
 
-**Step 3.5:** No prerequisites. `git apply --check` on v7.3.6 succeeds,
-and the surrounding code is the same as in mainline.
+**9.2 Record:** The six requested criteria evaluate as follows. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7)
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The reporter tested the exact ID
+and flag. Local static and parameter lookup feed that same bit to
+`usbhid_start()`. |
+| Real user bug | PASS | A K4 HE owner reproduced input loss and
+verified recovery. |
+| Important issue | PASS | Normal profile switching can disable the
+wireless keyboard. |
+| Small and contained | PASS | Five inserted lines in two HID files. |
+| No new feature or API | PASS | The change selects an existing quirk. |
+| Applies to this tree | PASS | Both patch-context checks succeeded
+against 7.3.6. |
 
-**Step 4.1:** `b4 dig -a` shows v1 to v6 of the series. The applied
-version is v5 2/3 (20260929065743.134635-3). Benjamin applied only 2/3
-("I took this one") and dropped 1/3 because of Sashiko concerns about
-that patch. Applying this one by itself shows the maintainer considers
-it standalone.
+**9.3 Record:** This qualifies as a device-specific hardware workaround
+in an existing driver.
 
-**Step 4.2:** The Sashiko review of v1 2/2 flagged "[Critical] Pre-
-existing logic flaw: `roccat_release()` incorrectly looks up the device
-via the global `devices` array … can corrupt the readers list and
-incorrectly alter the open count of the new device". Jiri Kosina
-replied: "I believe the issues that Sashiko pointed out with 2/2 are
-real". Sashiko's review of this patch (v2 2/4) found only pre-existing
-issues and nothing new.
+**9.4 Record:** The tested workaround directly addresses the failure
+observed on this kernel series, and the checkout can take it without
+prerequisites or edits.
 
-**Step 4.3:** The syzbot reports (d632e93ffcd1452bc61e,
-c492a9e154f81127551f) are KASAN use-after-frees in `roccat_open` and
-`roccat_disconnect`. All their crashes were on kernels without
-d76994443eed0, and the linux-next retest on 2026-10-04 showed no crash.
-So they are not attributable to this commit, and this tree already has
-d769.
+### Verification
 
-**Step 4.4:** It is part of a series, but it stands alone. The later
-kref and atomic patches are separate hardening.
-
-**Step 4.5:** The author posted "[PATCH 5.10/6.1/6.12 1/4] HID: roccat:
-fix device access in roccat_release()" to stable on 2026-11-24, as the
-first patch of their stable series.
-
-## Phase 5: Semantic analysis
-
-- `roccat_release()` is the `.release` file operation for
-  `/dev/roccat*`. It runs on every close.
-- Ten roccat sub-drivers use `roccat_connect()` and
-  `roccat_disconnect()`; disconnect runs from each driver's remove on
-  unplug.
-- Triggers: unplug while open (common for roccat-tools' event daemon, or
-  USB reset), or replug at the same minor. uhid can also create these
-  devices.
-- The same lookup-by-minor pattern is still in `roccat_ioctl`, but there
-  it is harmless because it does not change any state.
-
-## Phase 6: Local tree
-
-- The tree is v7.3.6.
-- The buggy code is present, with exactly the pre-image of the patch.
-- The patch applies cleanly.
-- The fix is not in this tree. It first appears in mainline in v7.4-rc1,
-  so newer trees have it.
-
-## Phase 7: Subsystem
-
-HID driver for Roccat peripherals. Peripheral criticality, but the
-hardware is widely used consumer gear. The subsystem has been actively
-hardened recently.
-
-## Phase 8: Impact and risk
-
-**Who is affected:** users of Roccat devices.
-
-**Trigger:** unplugging the device while its char device is open, a
-common action, with or without replug.
-
-**Failure modes:**
-- A memory leak of `roccat_device` (up to 16 buffered reports) plus a
-  KERN_EMERG console message on each such unplug.
-- When the slot is reused: corrupted open counts, unbalanced
-  `hid_hw_close`, and a possible use-after-free of the second device.
-
-Severity is medium to high.
-
-**Risk:** 11 changed lines and obviously correct. Very low risk with
-clear benefit.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- Fixes a real lifetime bug that has existed since 2010: a leak, plus
-  wrong-device state changes that can lead to a use-after-free.
-- Tiny.
-- Applied by the maintainer as a standalone patch.
-- Another HID maintainer (Jiri Kosina) agreed the issue is real.
-- The author has already sent it to stable for older trees.
-- Applies cleanly here.
-
-**Against:** the report came from an AI review rather than a user crash
-report, and there is no Tested-by.
-
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Fixes a real bug: PASS.
-3. Important: PASS (leak on a common path, potential use-after-free).
-4. Small: PASS (+4/−9).
-5. No new features: PASS.
-6. Applies to this tree: PASS.
-
-**Exception categories:** none apply.
-
-## Verification
-- [Phase 1] Read the commit message and tags with `git log -1
-  b0a42af46363b`. Reported-by is Sashiko; there is no Fixes: tag.
-- [Phase 2] Read `drivers/hid/hid-roccat.c` in v7.3.6. Disconnect sets
-  `devices[minor] = NULL`, so the release lookup returns NULL (leak and
-  `pr_emerg`) or a reused slot.
-- [Phase 3] `git blame`: the release code dates from 206f5f2fcb5ff
-  (2010) and the NULL assignment from e6fa47af5542d (v2.6.39).
-- [Phase 3] `git merge-base --is-ancestor`: d76994443eed0 and
-  bbff0ccbff360 are in this tree; b0a42af46363b is not. b0a42af46363b is
-  first in v7.4-rc1.
-- [Phase 3] There are no Fixes: references to b0a42af in `origin/master`
-  under `drivers/hid/`.
-- [Phase 4] `b4 dig -a`: series v1 to v6. The v5 thread shows Benjamin
-  applying only 2/3.
-- [Phase 4] v1 thread: Sashiko's "Critical pre-existing" finding and
-  Jiri Kosina's "issues … are real".
-- [Phase 4] syzbot pages: the crash kernels 93f51579e7df and
-  f6e7b42bf05b lack d769.
-- [Phase 4] lei: found the author's posting "[PATCH 5.10/6.1/6.12 1/4]"
-  of this fix to stable@ (2026-11-24).
-- [Phase 6] `git apply --check` on v7.3.6: applies cleanly.
-- UNVERIFIED: I did not compile or runtime-test the patch on this tree.
-  The change uses only existing symbols.
-
-The fix is small and obviously correct. It closes a leak that has
-existed since 2010, plus wrong-device refcounting on slot reuse, in code
-present in this tree, and it applies cleanly.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, project-memory location, `HEAD`,
+release description and Makefile. No matching memory index was present.
+A path-limited subject search located the candidate on `origin/master`.
+`git show` confirmed its subject, body, author and three trailers. |
+| 2 | Inspected the complete upstream diff, blob IDs, statistics and
+both local insertion sites. Confirmed two ID definitions, one quirk
+entry and no function edits. |
+| 3 | Blamed both insertion neighborhoods and the USB HID start/open
+code. Read the original quirk and AULA commits. Ancestry checks
+established the polling implementation’s release boundary and presence
+in `HEAD`. Path-limited file, author and function-history searches plus
+`MAINTAINERS` established the precedents and roles above. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`, then read both messages in
+the saved mailbox. Read the linked hardware report. Direct lore web
+requests failed, but the mailbox fetch succeeded. Public-inbox POST
+searches returned the original thread and reported no matching stable-
+list messages. |
+| 5 | Used `git grep`, `rg` and source reads to follow ID matching,
+static and parameter lookup, USB probe, generic HID start, joystick
+open, interrupt completion, close and stop. Confirmed
+`HID_QUIRK_ALWAYS_POLL` is `BIT(10)`, equal to the tested `0x400`. [Flag
+definition](/home/sasha/linux-cve/include/linux/hid.h:406) |
+| 6 | Checked the target files against `HEAD`, searched the local source
+and history for an equivalent match, checked candidate ancestry, and ran
+both apply checks. Both hunks passed without modifying the checkout. |
+| 7 | Read HID and USB HID `MAINTAINERS` and Kconfig entries and
+inspected the latest 20 local HID commits. |
+| 8 | Compared the reporter’s trigger, recovery and test results with
+the local polling and completion paths. Severity, benefit and risk are
+assessments of those observations. |
+| 9 | Checked the six criteria against the local stable rules, upstream
+diff, hardware report and apply results. Firmware internals, first
+affected release, power consumption and independent execution on patched
+7.3.6 remain unverified. |
 
 **YES**
 
- drivers/hid/hid-roccat.c | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ drivers/hid/hid-ids.h    | 3 +++
+ drivers/hid/hid-quirks.c | 2 ++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/drivers/hid/hid-roccat.c b/drivers/hid/hid-roccat.c
-index 5deb6da8d4f74..b3e69c79c4b43 100644
---- a/drivers/hid/hid-roccat.c
-+++ b/drivers/hid/hid-roccat.c
-@@ -211,24 +211,19 @@ static int roccat_open(struct inode *inode, struct file *file)
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 97b972accac18..a60351d7475cf 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -798,6 +798,9 @@
+ #define USB_VENDOR_ID_KENSINGTON	0x047d
+ #define USB_DEVICE_ID_KS_SLIMBLADE	0x2041
  
- static int roccat_release(struct inode *inode, struct file *file)
- {
--	unsigned int minor = iminor(inode);
- 	struct roccat_reader *reader = file->private_data;
--	struct roccat_device *device;
--
--	mutex_lock(&devices_lock);
-+	struct roccat_device *device = reader->device;
- 
--	device = devices[minor];
--	if (!device) {
--		mutex_unlock(&devices_lock);
--		pr_emerg("roccat device with minor %d doesn't exist\n", minor);
-+	if (WARN_ON(!device))
- 		return -ENODEV;
--	}
- 
- 	mutex_lock(&device->readers_lock);
- 	list_del(&reader->node);
- 	mutex_unlock(&device->readers_lock);
- 	kfree(reader);
- 
-+	mutex_lock(&devices_lock);
++#define USB_VENDOR_ID_KEYCHRON		0x3434
++#define USB_DEVICE_ID_KEYCHRON_LINK	0xd030
 +
- 	if (!--device->open) {
- 		/* removing last reader */
- 		if (device->exist) {
+ #define USB_VENDOR_ID_KWORLD		0x1b80
+ #define USB_DEVICE_ID_KWORLD_RADIO_FM700	0xd700
+ 
+diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
+index 952e1aec1ab69..dbc40bb9c3adf 100644
+--- a/drivers/hid/hid-quirks.c
++++ b/drivers/hid/hid-quirks.c
+@@ -117,6 +117,8 @@ static const struct hid_device_id hid_quirks[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_INNOMEDIA, USB_DEVICE_ID_INNEX_GENESIS_ATARI), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_JESS, USB_DEVICE_ID_AULA_MINI_60_HE_PRO),
+ 		HID_QUIRK_ALWAYS_POLL },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_KEYCHRON, USB_DEVICE_ID_KEYCHRON_LINK),
++		HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE_ID2), HID_QUIRK_ALWAYS_POLL },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M406), HID_QUIRK_MULTI_INPUT },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M506), HID_QUIRK_MULTI_INPUT },
 -- 
 2.53.0
 

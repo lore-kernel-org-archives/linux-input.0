@@ -1,97 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832121;
-	b=AJAQUGM40ieT6VC0oJ6q2RIVLX7nQZbkg8LxNpxNYanct18YVk4hMoDsA0gYFXaav4Is
-	 OhtqLT1yua1cFWXpCw0duzrSDqfHtQnomXKE5eaP7/qZtx3TCF+slEHr9yHmnOQgWWpxV
-	 cCW0H6cXhnJbLeARflPO0/jao+IGOvAylxBBl94Wra0oSKoCLLlJMfuF9QwcEcC1dSuLD
-	 Exfl4HX9NOGdilE/9iN+hQ27pTWr8TteL3JdeNEIkmSwXu7FmmjHqjwGo2fWlWVpvsfmu
-	 tRml9TpRr0IWH8oo5MgZX8p0HFIGzuIMBjvpXlT7xV1OOqRCe3nRONclEhkAEBVcHlA==
+	t=1797832349;
+	b=Ka9JWX4SoVGlANdQ4jzqwZ5n1GcQe7sEVO1C+Sb3QayMjDRbO2A+LRPtBVSB14A8uOhk
+	 NbKNBGQFOE9Ng/z0sol9t5mcJIGeHwJjh6Lnk49r/6BZtKxXYZpDZxIJZ3XhUXMJRWVrb
+	 +AV5n3IfE+E5nYaPQq+GBJ4c3VjJn9Tre3fa2pf1f1pWuQuQYSThxL8O1BZLM8g9dElAq
+	 WigrPePUOLMxpZHBeYbk8/QODNZfveZnMRMYKpYWNEJphbw9BCJhQnyIaj7mUDJ9qN1ZK
+	 g3rjHxARrkegP0g3EkUXPfz+vXHKrehyfeBvh6WSaIp/wslkJFGbw36Q7iBhJsIE+nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832349;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=gRXSx5tWfGJSrGS+6QuCFpS435yL9rCnRlCrqjl5dzU=;
-	b=gD8zCHQuxg/VxnUK+lL3cqFDXb0wN2/apUG+ddQzN+me2F8NcvOkkhRSeCeJGMYrvY6y
-	 W+K3Nhq2VBDBo++ACt3hYNl4yeuRlOHdgUnfrh4Gvf/rGa1EIFkPYQQ1ae28Uf8yUDwtc
-	 c3Dmgl1z90CstqfAJRx8d1LBMB4W3Pgf8j4XnyOSyjdevDrH4rI9kbGA8urn5P9qveym/
-	 4HvEK4MjCMvVIH0LI28FlU82Lr5aQsLJWgeY/EabpE9mfHKxJppy+ByrXSgRRFVKyK3WS
-	 /G1sbI5jrHt9pXZGILw2tN0GH3MBIDGLWVY+kAclvduZhKWHZx9DdqYSpIAsDL5Tt+w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=EdoJyxiUWoK0daDetqUnAlsdlCgP17/o536kchCFJNc=;
+	b=SiXSoVm4xmBGTcHvgQrYAsxUtQao5R/vGvz7+38kfzaZDIMr9KjDKGp8+6d5tzQAq9sS
+	 tPm6LEUo2vB4mb0K++0aaO4pwMZqTpTdDSWJI6OsZ5y/+UyyfqiDlp8OLoBaHsVQXvJIy
+	 KeCShjxqvS6mVZmcASgzEAnJWEP5J6N+++Qw/QiC81vbdP4yqgN/Jrbakbxyzf6p0FB/G
+	 ImmohCnadqGXb3ZJxQWU47ZlrL2WUlffq7lGtbVK6CJc/+m3LRLp+e9hNKqvgoiKnh6Xq
+	 Iz3+uFm2VfgHoc9oamV6nef2SIS6UPFBFXJ7c9tyuPgyeSIBAIoC/g261fkN2Vs3QLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SPKJwK5b;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a+5GZ3z8;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BAB93606A333
-	for <linux-input@vger.kernel.org>; Mon, 21 Dec 2026 05:48:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB93606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A177606A31A
+	for <linux-input@vger.kernel.org>; Mon, 21 Dec 2026 05:52:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A177606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SPKJwK5b
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38aa3c6e5fcso1883856eec.1
-        for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 21:48:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a+5GZ3z8
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a3c08d6928so5721716c88.0
+        for <linux-input@vger.kernel.org>; Sun, 20 Dec 2026 21:52:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797832120; x=1798436920; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gRXSx5tWfGJSrGS+6QuCFpS435yL9rCnRlCrqjl5dzU=;
-        b=SPKJwK5bZRgZLchfhkhGNZlrb7Ecr0xsrhZqulBKTo0ENjWK1G8Plsci/4kbahDtV1
-         gFhf32VOZfOq11gWR1hxUeDg1wTIk1eV4VcPVju1qMF1zIv1tJb57aI02xBfwVl5IN7l
-         4BwMfHs5AH9+CiHJ9p/4pFiJCs8QVPIzAhhdyJXXlm7jyXH+UUu95M3LeT8uyfoyAs3w
-         PDerCgYWhZ2iookcknfsdre7rpKNOOXY9vDxRXYwBWfd9vY4bald9o96IGGoYu9mTgAJ
-         S4KNy7xQaIXGP8cg7AbUadL3ivGJFjBkFc84siFlWnB/JyVqhxj+YHrc6P+Co9WFOz1u
-         SCSQ==
+        d=gmail.com; s=20260707; t=1797832348; x=1798437148; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EdoJyxiUWoK0daDetqUnAlsdlCgP17/o536kchCFJNc=;
+        b=a+5GZ3z8IfW+SrOuBlL1EBWSSPNND23z+NM7RcvLAOSr1MmR6c4EmAyf/xUVaqIKeT
+         WAKQWaUwabEhFTVPiTQ8pMa62KCe7QjIcBsNSWNXz1Kwwno/PBHYMe9KfbyjabMShfw1
+         J69nMYWRqEp/EFkOVVVAucj3vg6UpisYHCu4n956QD9aRtVNZmyBn6OqgduiSSo3BvDc
+         /+5tPKWBPyhCExdUzzSACCi5SuQUF51GPM0CFtG3bxDeyDNcg5+jPWNO+N4Tj5g/jKDD
+         dO7GUxizRtFOGr016rZtpFnMKF3GIGr2JpDxQtQeOoT/axoi7pZ6FGOvfu2pUJjJ1rp3
+         PldA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797832120; x=1798436920;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gRXSx5tWfGJSrGS+6QuCFpS435yL9rCnRlCrqjl5dzU=;
-        b=mpGBAvS6X4WLSNliZfu0mNF6OM6wixhsCGrG29W//da4bhRiLe2S9enoW/4OCSUJaw
-         oYumyPsag9HcM72/OlVP8Wpiuv9+5hoGFgUpLZ9nArEwcJkD+YF4J9NUZmTE0fLZWvGC
-         F4Qi4ElHinIGUfaneTAmdHfnWyjYN7kppgY7fIk8buFEEoE7ZAduYW8Jshr9RSqDwead
-         RL+RnSqYAX+7K2Kffyw7dAn/1/PHedV6uBaDixmKUpFAJd0roQQdmjdNNq7x1TBO93Yq
-         RTVafI7DEs9MFUvMVCixceQ6+aMJFoxSdksKWJp2BbKzVfGM8YOML+uaVPR4eTRYwZE5
-         4Qsg==
-X-Forwarded-Encrypted: i=1; AL+hErFnn6pyYh+OCApk30qCmrWpodeEmcimD+DV0qQbB6DSjOxLAYvijScQSkqLlfYB6+iq9PZwCg3gIveQWA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzut1KseYi7Yk2MMJMMgxme5pRi3YzKiLj+puVzc8ERWCkKgBV
-	gTY1dQ3rGKGot5WFPfUcWDJ07m1weDGpxBWj1jgkicq45aKbP2f9ipgv
-X-Gm-Gg: AZFdTZedu/4W7MUvnrMMqCxoryJOEq0TYl+npS74QRRD8PNENoFuNyMluC2sDH/lK1C
-	WQJRllvmRWT6Igq6cK/X6tH3cwJ/cR6NIIfrHl4CZKp12poNLlwQFu7NUpQw6vHOiuUTn2RO4kW
-	JUmKaavZf+ltEBLXfUBpKXjmGCabP7LkQASFS0doNZzI8B4RTnxhtB9OQ2H+vP+zEqtojzDyliW
-	avA4MwekD3s5AVS6aeFowam5TmXe7gl1QX9+wFo61x+odxQRq/7N+HoBFTGp5PavhIsLVTgOjnV
-	G2phJM/iFmbkEJjbteLs83bvh7NWfKqIqOThW8EseDmvLrZifWODRx7FAJCji4psklqbJgL4rfm
-	5Kwhn0GjdeI58AbgGl8hpOoke70bH0Dhw5NqeBT6Mwcp7O94F43iH7qLgcaL+dmVLCr4yJruf/1
-	sAsw6jds+h2RMBh/8JSUf6cT9m4xpySIpVj8QeMmeNwMxgAAoviRssW+RNP0qYjANlLytkhi/Ss
-	fFPVnH5OhpPkJE8X9mfWEjCorBu+PYuZPqVVU+8PMJuNpH0AYRtbSgl7ZyjetI1mX3GsL7bsIkg
-	rBcm23N3BDc2PNaLkDjA6M8G2+zPZDxqUSFzWDJR3w9hdRXS522XQCpwIR8CfUAspuMLm7JnDoC
-	cWL3GaarIO8jBKFU=
-X-Received: by 2002:a05:7301:2f8a:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38a9a024e3amr8808670eec.2.1797832119724;
-        Sun, 20 Dec 2026 21:48:39 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm20988207eec.16.2026.12.20.21.48.39
+        d=1e100.net; s=20260707; t=1797832348; x=1798437148;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EdoJyxiUWoK0daDetqUnAlsdlCgP17/o536kchCFJNc=;
+        b=onlDi4ez8wawH2ruD/dFb4f0rwgJqM0NU+t38LobiMXxqsyETCS00LFshFoUP4rH60
+         krDiwQfhGSf0VIHzIetZ6LlWSoJ+HLeX+65fg0Y4XnQd8Csqi8LZ0UJsGUWKbDhRo9u3
+         nnZ7ob2JpBc2vbwfe9vTkDsYtfsIxaaUhcXtJrOyeXwEBcZCjsTyrarq++lg2hfVNwnR
+         posZ+prbygKu+CFTSNB3NO8ct9RScfERL9auRJxZ7hXiahyLGdmOZ1XwbcCxH/ncdWyI
+         D6476eiWQuG3bEYehA70n19oxn87/pH/bMJ7+jYKGA2ogiQmz16qEm8oluRUJKemV2AY
+         hxhw==
+X-Gm-Message-State: AB4q+uEpC1IqkrLqRX8DiF7N6dKTc2OaEr4xHCH3QVuLXsqwhHu2UTTx
+	yRUOovpvICbS+GgLo6ckm2R/vE9PxnqwrffWSPzoDfW/ESUGJq1/h2acGYwm0A==
+X-Gm-Gg: AZFdTZenCx+Cb1U2YCWScBxibTePFFVNccJ2l7NaY7lSwHxCWhb/s7CBN6sMh6XRz3s
+	U+PWue4b//2wPAj5naX1bUpcJERmnUUYcKcS6JwoKRDZRecR9bsSe6rI4p6Ob859dfJYFv/cAPA
+	F7ujo34tYNMI6Ex91JgFb7UbdhfJZD8tnGbLuINDxOewM5S/C1Op0UqBYf5PBvNYNmDlUcZwdiz
+	8C9hK/ov7oAaiD5ZWZ2oQxGTwCJ+JMNZLEbTaDvki+dpDtBBJgj0v3eg2ttppPkptDHTFO+9xpx
+	L6ENFzD2wH8tgFZziDF7qFz5dk+BKSGls50/16XP9eUmImGj8iBQhHKNqRNkuCBRD9W6bhdpcYk
+	rpAZ3LJqOTwaZ3fPgqZ2iZau9YMq2TvDvrjI65fjrgntXiWjej50Nu8QLsTjmPXVXcVpXnf6GW/
+	jb+IZB8/Sz+2j7Fb1WaTuGKwBcClyk4X4PkVo1Yr6X6ZUtfshPVIGgG4Q9fGKdi3dXQezuTtxHH
+	6rfHwFTOe4O6mmp5Zhcs105aAipqx3hjI1HpqdT7sObjo3Pkm5VYIr5LrYWsi06OXBAfIgr/BnJ
+	1tIKuit/e7sFPGV0E9xJddHEpZDDk5rJNspezRoTEXXifTeSuk9sxcRqf6j+Ddksez6KTNmMakj
+	91yaPPBkx6R/GtiDa
+X-Received: by 2002:a05:701a:cc4d:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c14a3750ddmr5277133c88.1.1797832348170;
+        Sun, 20 Dec 2026 21:52:28 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm20488318c88.12.2026.12.20.21.52.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:48:39 -0800 (PST)
-Date: Sun, 20 Dec 2026 21:48:38 -0800
-Message-ID: <728ed94266ddb69bcfaca30d9fe23678@gmail.com>
+        Sun, 20 Dec 2026 21:52:27 -0800 (PST)
+Date: Sun, 20 Dec 2026 21:52:25 -0800
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: naor livne <naorlivne@gmail.com>
-Cc: lovekeshsolanki00@gmail.com,
-	István Bosznai <istvan@bosznai.hu>,
-	linux-input@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] Input: synaptics - ThinkPad T490 (LEN205b, TM3471-010) misses short taps over RMI4/SMBus
-In-Reply-To: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com>
-References: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com>
+To: maoyixie.tju@gmail.com
+Cc: linux-input@vger.kernel.org
+Subject: Re: [PATCH] Input: hideep - check the reported key index
+Message-ID: <ayi-Z4l6Vnn8rOCv@google.com>
+References: <20261220-hideep-key-index-v1-1-d8ffed26162b@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -101,78 +95,59 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261220-hideep-key-index-v1-1-d8ffed26162b@gmail.com>
 
-Hi Naor,
+Hi Maoyi,
 
-On Sun, Dec 20, 2026 at 08:56:54PM +0200, naor livne wrote:
-> I have not tested that change on the T490, and I have not read the F01
-> doze registers on this pad, so this is a lead and not a confirmed cause.
-> Some TM3471-020 pads are reported there to work at the default settings,
-> so T490s with a different pad may not be affected.
->
-> Would setting doze_interval for LEN205b be acceptable? If not, could
-> LEN205b be dropped from smbus_pnp_ids until this is resolved?
+On Sun, Dec 20, 2026 at 05:07:07PM +0800, Maoyi Xie via B4 Relay wrote:
+> From: Maoyi Xie <maoyixie.tju@gmail.com>
+> 
+> A key index of 3 or more, from a faulty controller or a corrupted I2C
+> read, makes hideep_parse_and_report() read past ts->key_codes[] and take
+> the key code from dwz_info. If that value matches a declared key, user
+> space sees a key press that did not happen.
+> 
+> The index is the low nibble of the key byte, and key_codes[] has
+> HIDEEP_KEY_MAX (3) entries.
+> 
+> Skip key events whose index has no configured key code.
+> 
+> Found with a CodeQL-based static analysis tool that we are developing.
+> Reproduced in a userspace harness under UBSAN. Not tested on hardware.
+> 
+> Fixes: 842ff286166e ("Input: add support for HiDeep touchscreen")
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+> ---
+> I used an LLM to help write the harness and this patch.
+> ---
+>  drivers/input/touchscreen/hideep.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/input/touchscreen/hideep.c b/drivers/input/touchscreen/hideep.c
+> index 9384657ece7e..adcd4cb126d1 100644
+> --- a/drivers/input/touchscreen/hideep.c
+> +++ b/drivers/input/touchscreen/hideep.c
+> @@ -741,9 +741,13 @@ static void hideep_parse_and_report(struct hideep_ts *ts)
+>  	key_count = min(key_count, HIDEEP_KEY_MAX);
 
-We have similar reports of dropped short taps on other TM3471 ThinkPads
-such as LEN2068 (István, CCed) and LEN2072, so if the F01 doze settings
-are the culprit I'd rather understand what the firmware defaults are and
-fix it properly instead of just dropping LEN205b.
+Why not clamp it here to ts->key_num? Or reject?
 
-Could you and István please give the patch below a spin, send the "F01
-defaults:" line from dmesg, and check whether rmi_core.doze_interval=6
-fixes the missed taps?
+>  	for (i = 0; i < key_count; i++) {
+>  		u8 key_data = keys[i * 2];
+> +		u8 key_idx = key_data & HIDEEP_KEY_IDX_MASK;
+> +
+> +		if (key_idx >= ts->key_num)
+> +			continue;
+>  
+>  		input_report_key(ts->input_dev,
+> -				 ts->key_codes[key_data & HIDEEP_KEY_IDX_MASK],
+> +				 ts->key_codes[key_idx],
+>  				 key_data & HIDEEP_KEY_PRESSED_MASK);
+>  	}
 
 Thanks.
-
-diff --git a/drivers/input/rmi4/rmi_f01.c b/drivers/input/rmi4/rmi_f01.c
---- a/drivers/input/rmi4/rmi_f01.c
-+++ b/drivers/input/rmi4/rmi_f01.c
-@@ -7,9 +7,13 @@
- #include <linux/kernel.h>
-+#include <linux/moduleparam.h>
- #include <linux/rmi.h>
- #include <linux/slab.h>
- #include <linux/uaccess.h>
- #include <linux/of.h>
- #include <linux/unaligned.h>
- #include "rmi_driver.h"
- 
-+static u8 doze_interval;
-+module_param(doze_interval, byte, 0644);
-+
- #define RMI_PRODUCT_ID_LENGTH    10
-@@ -552,6 +556,28 @@ static int rmi_f01_probe(struct rmi_function *fn)
- 		}
- 	}
- 
-+	dev_info(&fn->dev,
-+		 "F01 defaults: ctrl0=%#04x adj_doze=%d adj_holdoff=%d doze_interval=%u wakeup_threshold=%u doze_holdoff=%u\n",
-+		 f01->device_control.ctrl0,
-+		 f01->properties.has_adjustable_doze,
-+		 f01->properties.has_adjustable_doze_holdoff,
-+		 f01->device_control.doze_interval,
-+		 f01->device_control.wakeup_threshold,
-+		 f01->device_control.doze_holdoff);
-+
-+	if (doze_interval && f01->properties.has_adjustable_doze) {
-+		f01->device_control.doze_interval = doze_interval;
-+		error = rmi_write(rmi_dev, f01->doze_interval_addr,
-+				  f01->device_control.doze_interval);
-+		if (error)
-+			dev_err(&fn->dev,
-+				"Failed to override F01 doze interval: %d\n",
-+				error);
-+		else
-+			dev_info(&fn->dev, "Overrode F01 doze_interval=%u\n",
-+				 f01->device_control.doze_interval);
-+	}
-+
- 	error = rmi_read(rmi_dev, fn->fd.data_base_addr, &device_status);
- 	if (error < 0) {
- 		dev_err(&fn->dev,
 
 -- 
 Dmitry

@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873854;
-	b=Z9Cp4feIhMd+DvXufI0ZWIMdqXUMRpgmTwypAtOdFpZukhOBDPBcIQ9Qo4wgwluWfcWC
-	 NDLE6XQz4j0kVw6/h1VdsZSJnFNW67QZB2aHdnCJAYl7WC0yLq5y9fTm3g9Ed7Lt9CN+g
-	 LeXirOYU8R47s9kvbDST/4qJVaFbrtZfXqU1nEALVG/NNUjZynAP9cwR43vmz7ZKBHuru
-	 F2rS1bONc7IXSmiwzpzuh/CcdD9ppDSVWEqh/LpwXmltd9XG1UID0TIMB7UfipW6IvrBu
-	 mgCEJCOXXNhtwOkjB4vVw4hnNOl1Bbr+ZZPvhndFvozo2ruMoGjcZbm+RwzDPB69U/Q==
+	t=1797873890;
+	b=SCHk/8E7fRK5J5cs8MhXBaqs/G40wZuf4Vk1Cr22+J1F3rGg6mR3Ys7a7sUfJZDoYCRK
+	 b2uH0ixCeAB4Te+NzmH0iQlMxk+wcYP9R9co/bLEULLWqO9b+NGBSBHPfJ26oRLrxzhGV
+	 5UMpLhuG0fKdqhgE6UDOIj1gnMtFDCRnqYugyzBO0CwhSn4Nbem7OdoDRZiO7OOoBA+eg
+	 XDVVVBbH5PkozftR1UmZGB/lR9yD4wOSo1yVJZzRtK6eZMUaA8/+Z0bi8pJZf0plQsO8q
+	 iLW9M5vPneaax8w7hCMZqwq/8z9tjVbvEo07zD8Q0AEPLfsV2wV42+lmrhvg5YTgL/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
-	b=UsAPvDzjMSN5RGGvtv/NAMlvMqu+7DPiuK6WjItQf1Yq3FqeDFs8tNV2hTqQmKiLT4Mj
-	 qp1P8+wLAahhWmQ/7kiCuD6KdQH3YdCPYYTdXsGorVqXGPLhykO2VRM+j/hIZslJftrkv
-	 lys4ITBjqomHHQFDrENEJRXE8EmNzG+senSkbwiSNVblAELs+Rhm4jqYj4xRde73Kumqp
-	 CbGBBWJE1Zscp9+ThpFfB+QEaBjtyQ9B5NUHABYH4I/FN8oH/xASwYNI4AK3nBNi57TBQ
-	 zGPvwqo4jAMMgVRXvbsP7oMkcv2FiTjWcuYd4WmZXORKFEK0aMOYXyeyrr3snGDM7HA==
+	bh=vLKFCfVFEzPRuQoQ80zmqgk/NqCb2gqsuERXLeXQU8k=;
+	b=IrW0M6GhYaxSMmIkYY37tpIg+0uLQV1nw70NI8zBqGkBInWyh0O7oLIf1vik2zQv/70i
+	 ECtVcYEu7yM7ZYupot9okiXvDldogxn1uI1VzFvHMIR0FBgoczDGoctUaElnhs11KV+1L
+	 GEGH9y7rK/5XwJvU3Gs2+VWRHvO+xcWm2mn1k1xX+OW4BBLsFG1tkNHMEJpBuDLKSst3f
+	 Mheh8BDoyuJefQcNxyRyCLVaMHk2CHXobZKvya2vxKf0ZMzhtPTM2+a6YXOIyC3ElM967
+	 3oJAAXOevQ94jfV1Rmm5nF2m3y1apcCeumtbhupBjFZrHwwxdepc1gWxe/t0aOOvjvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PiEwEd/H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1B760730C5;
-	Mon, 21 Dec 2026 17:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87D54606A683;
+	Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlmuFFyC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44BEA1F000DA;
-	Mon, 21 Dec 2026 17:24:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiEwEd/H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AE51F000DB;
+	Mon, 21 Dec 2026 17:24:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873854;
-	bh=sHq0wNqSmCd6+qBIrtEzUppelaF4AzBdCAz87G+8Rzg=;
+	s=k20260515; t=1797873890;
+	bh=vLKFCfVFEzPRuQoQ80zmqgk/NqCb2gqsuERXLeXQU8k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LlmuFFyCaJt4RlMuM2Gyy69NNfDQw2eW/vF3jJEfewCAeA091JFD5N7sgrMwujWQh
-	 aBpPVD2tUM5q8vXT2n9FqpoBNWvOq5Wf2SkMh6TDNo1rPThELnBsfHXwMFXO9EyLzL
-	 KgdFj7tAjcYEqc0l3WnvtdB+epuirmtrkfjUfWjflQo1o0nTOyQcGwcM1Xq3RdbE4E
-	 zbo7GVgj7dYHbZaXxCq7eXrc1XjmbT3l6uZXgGal5/Xe2ftxgkKe6n91PCpsy8RoFm
-	 1A/O3IvrZz8D1CWuGZPVrqyYK0k0Ahhkyw6hGZEBB8vtndjDPJ0VggWAUuIvmd/g4o
-	 BIxpJ12qkMSNw==
+	b=PiEwEd/HHshmelI7cCJUP8NuFO+4j5WG5SaFm7mn1FM9z9ZWsAGJRv7qC575ufXr4
+	 Fs+JJ0aUF5TbjMf++RHWhzLST69uTzXZo+jdP+wA0UnjDHflEahJKyw26gauhP43X7
+	 JHoAJRdxFdj9ZXr6svXK6NzIgmIsBsf4YBRQ5rSQw2BRhSjDIRCrQpm4JutjnSxrK6
+	 jLnru26EbuhoDMrlAicWlhqhAry4eaCYKfMIbCUo8zSCVJ7gLzKtbQ1rXdMU1SPsk2
+	 V57hfqvr7/raWgZ0OXNB31PqsaL+Iy/eM5ixHK4pH6GB112u6+AOL3pO3qbqEgcpY4
+	 bMovOwhU2IsUg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	dmitry.torokhov@gmail.com,
-	usbb2k-api-dev@nongnu.org,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
 	linux-input@vger.kernel.org,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Input: yealink.rst: Fix wording, quotation and typo
-Date: Mon, 21 Dec 2026 11:54:34 -0500
-Message-ID: <20261221171316.1184659-359-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] HID: lenovo: suppress spurious F23 key events on ThinkPad T14s gen6/7 snapdragon
+Date: Mon, 21 Dec 2026 11:54:50 -0500
+Message-ID: <20261221171316.1184659-375-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,303 +72,356 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manuel Ebner <manuelebnerli@mailbox.org>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-[ Upstream commit e0e7f6cc8d81ef39293fbe0d19141680ec414599 ]
+[ Upstream commit 896143ce9368435c185e7d5a4f42380aeab01778 ]
 
-Improve readability.
+The Lenovo ThinkPad T14s gen6/7 snapdragon version I2C-HID keyboard sends
+spurirous F23 key-events when the Fn key is pressed/released. Leading to
+e.g. garbage ESC-sequences in the terminal when doing FN key combos.
 
-Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260908115551.1345764-2-manuelebnerli@mailbox.org>
+A hwdb entry was added to map these to KEY_UNKNOWN [1], but this also maps
+the F23 part of the left-meta + left-shift + F23 combo send by the co-pilot
+key to KEY_UNKNOWN making that key unusable.
+
+Add a raw_event filter which removes any 0x72 codes from the 6 scancodes
+reported in the standard HID keyboard boot protocol report, but only when
+the report's modifier byte is not 0x0a to preserve the F23 press event
+when the co-pilot key is pressed.
+
+Link: https://github.com/systemd/systemd/pull/44733 [1]
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `e0e7f6cc8d81` to the checked-out **Linux
-v7.3.6** tree. Its rendered Yealink manual shows `‘t’and ‘n’` where it
-should identify the tab (`\t`) and newline (`\n`) characters. I
-reproduced the error in an HTML build and verified that the patch
-corrects it. The distinction matters because the driver preserves an LCD
-position for tab or newline, while ordinary `t` and `n` take the
-character-update path. The patch applies cleanly and changes one
-documentation file. [Yealink manual](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:125) · [Driver
-implementation](/home/sasha/linux-cve/drivers/input/misc/yealink.c:129)
-· [Reviewer’s HTML finding](https://lore.kernel.org/all/06cc9fc4-28ba-
-4076-917e-5ac30336806a@infradead.org/)
+**Backport `896143ce9368435c` to the checked-out v7.3.6 tree.** The tree
+supports the affected ThinkPad keyboard and passes its unwanted Fn-
+generated F23 input through to userspace. The patch applies cleanly, the
+patched driver compiles, and the report filter passed local tests. One
+limitation matters for distributions: an installed hwdb rule that still
+maps F23 to `KEY_UNKNOWN` will continue to mask the Copilot key even
+after the kernel fix. [Upstream commit](https://git.kernel.org/linus/896
+143ce9368435c185e7d5a4f42380aeab01778) · [systemd hwdb
+change](https://github.com/systemd/systemd/pull/44733/files)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `Input`, document `yealink.rst`, verb `Fix`.
-The stated intent is to improve wording, quotation, and a typo. |
-| 1.2 Tags | `Signed-off-by` Manuel Ebner `<manuelebnerli@mailbox.org>`
-and Jonathan Corbet `<corbet@lwn.net>`. `Reviewed-by` and `Tested-by`
-Randy Dunlap `<rdunlap@infradead.org>`. `Message-ID`
-`<20260908115551.1345764-2-manuelebnerli@mailbox.org>`. These are all
-the trailers. |
-| 1.3 Body | The entire description is “Improve readability.” It
-provides no affected version, failure mechanism, or crash report. |
-| 1.4 Hidden fix | The quotation change fixes a reader-visible error.
-Ordinary reStructuredText consumes the backslashes. Inline literals
-preserve them. Both the reviewer and the local HTML build confirmed the
-difference. |
+| 1.1 Subject | `HID: lenovo:` is the subsystem prefix. The action is
+**suppress**. The stated intent is to discard unwanted F23 events on
+Snapdragon ThinkPad T14s Gen 6 and Gen 7 keyboards. |
+| 1.2 Tags | `Link: https://github.com/systemd/systemd/pull/44733 [1]` ·
+`Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>` ·
+`Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>` · `Signed-off-
+by: Jiri Kosina <jkosina@suse.com>`. These are all the trailers. |
+| 1.3 Body | The author reports that pressing or releasing Fn generates
+F23, producing stray escape sequences during terminal use. The Copilot
+key uses Left Meta + Left Shift + F23, so globally remapping F23 also
+disables that chord. The message identifies the hardware generations and
+gives no affected kernel release. |
+| 1.4 Hidden fix | The user-visible bug is explicit. The less obvious
+part is the probe change, which preserves the generic driver's existing
+keyboard and TrackPoint input-device grouping when `hid-lenovo` takes
+over. [Author’s review explanation](https://lore.kernel.org/linux-
+input/032eb56b-89b8-4b5e-b291-4d4955e87009@oss.qualcomm.com/) |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `Documentation/input/devices/yealink.rst`, **4
-insertions, 3 deletions**, two hunks. No functions changed. |
-| 2.2 Before and after | The `lineX` hunk changes “less” to “fewer,”
-names newline explicitly, and renders both character escapes literally.
-The troubleshooting hunk closes the bracket after the HID device name. |
-| 2.3 Mechanism | The first hunk corrects how the manual represents
-sysfs input. The second makes the example agree with the HID log format
-`[%s]`. [HID log statement](/home/sasha/linux-cve/drivers/hid/hid-
-core.c:2395) |
-| 2.4 Quality | Both versions built successfully in an isolated Sphinx
-HTML build. Inspection of the output confirmed the correction. The
-grammar edit is incidental, and the patch has no kernel runtime
-regression surface. |
+| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
+`drivers/hid/hid-lenovo.c` gains 21. There are four hunks, 22 insertions
+and zero deletions. Two functions change, `lenovo_raw_event()` and
+`lenovo_probe()`, along with the device table and one ID definition. |
+| 2.2 Hunk behavior | **ID definition:** adds ELAN product `0x000d`.
+**Raw event:** for that product, on nine-byte report ID 8 with modifier
+byte other than `0x0a`, scans slots 3–8, removes the first `0x72`,
+shifts later keys left and zeroes the last slot. **Probe:** enables
+`HID_QUIRK_INPUT_PER_APP` before `hid_parse()`. **Device table:** binds
+the existing Lenovo driver to I²C `04f3:000d`. |
+| 2.3 Mechanism | This is a hardware input-report quirk. The filter runs
+before HID translates usages into key events, where the report still
+contains the modifier byte that distinguishes the ordinary Copilot
+chord. |
+| 2.4 Quality and risk | The length check and loop bounds cover all six
+slots, including F23 in the final slot. Other keys retain their order.
+The modifier comparison is exact: `0x0a` passes F23, while `0x0b`
+suppresses it. The `break` removes one occurrence. Both boundaries were
+verified in the compiled callback. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Origins | `git blame` traced the LCD wording to `aca951a22a1d9`,
-first released in v2.6.14. The later ReST conversion, `1ad1473f65da8`,
-first appeared in v4.12. Blame attributed the current troubleshooting
-line to the 2017 documentation move, but its predecessor shows that
-`af64a5ebb8175` introduced the missing bracket, first released in
-v2.6.15. |
-| 3.2 `Fixes` target | No `Fixes` trailer. The origins above were
-verified from the historical files, diffs, and release-tag ancestry. |
-| 3.3 File history | Rename-following history shows the text-to-ReST
-conversion and subsequent documentation move. Local history at the
-current path contains only the move, `b08c118cde9df`. |
-| 3.4 Author | Upstream history shows other documentation corrections by
-Manuel Ebner, including `2bed2f6564752` in
-`Documentation/input/notifier.rst`. The local `MAINTAINERS` names Henk
-Vergonet for Yealink, Jonathan Corbet for documentation, and Randy
-Dunlap as a documentation reviewer. [Yealink entry](/home/sasha/linux-
-cve/MAINTAINERS:30087) · [Documentation entry](/home/sasha/linux-
-cve/MAINTAINERS:7793) |
-| 3.5 Prerequisites | The final patch needs no companion change. Its
-parent’s Yealink file and the local file are byte-identical, and the
-patch passes an application check. |
+| 3.1 Blame | `f3d4ff0e04cc` introduced the existing Lenovo raw-event
+callback in 2014. The relevant hardware history begins with
+`7d1cbe2f4985`, which added the Gen 6 `keyboard@3a` HID-over-I²C node.
+Ancestry places that board support first in v6.12 and confirms it is in
+this checkout. The first firmware revision that emitted F23 is
+unverified. |
+| 3.2 Fixes target | No `Fixes:` trailer is present. The evidence
+attributes the unwanted report to the keyboard. Blame establishes when
+Linux supported the device, without attributing the firmware behavior to
+a kernel commit. |
+| 3.3 Related changes | Local Lenovo history includes `c7ee0b73c8c4`, an
+X12 raw-report fix, and `df72cacda33f`, X13 Folio support. The upstream
+file also contains `79aff9af185a`, a Yoga Slim 7x quirk absent locally.
+The T14s patch applies and compiles without it. |
+| 3.4 Author | Hans de Goede is a recurring contributor to this driver.
+His history includes ThinkPad X1 keyboard support and the earlier
+Ultrabook F23 workaround. Local `MAINTAINERS` lists reviewer Mark
+Pearson as a Lenovo HID maintainer and committer Jiri Kosina as a HID
+core maintainer. |
+| 3.5 Dependencies | The local tree supplies `HID_I2C_DEVICE`,
+`HID_QUIRK_INPUT_PER_APP`, and both driver callbacks. The change is
+standalone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and bug reports
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion | `b4 dig` matched v4 by patch ID. Its `-a` output
-listed v4 alone, but the posting linked v1–v3 and all three threads were
-retrieved. Dunlap checked the HID bracket against source, questioned
-unrelated whitespace, then reported the missing backslashes in HTML and
-recommended inline literals. V4 incorporated that feedback. Corbet
-acknowledged applying it. The reviewed threads contained no outstanding
-objection or stable nomination. [V1 bracket review](https://lore.kernel.
-org/all/1969e90f-1286-4ad7-9bbc-8f3800a44353@infradead.org/) · [V3
-literal-markup review](https://lore.kernel.org/all/a488363b-d60e-4570-
-a4cd-e6df82252909@infradead.org/) · [V4 thread](https://lore.kernel.org/
-all/20260908115551.1345764-2-manuelebnerli@mailbox.org/) |
-| 4.2 Recipients | `b4 dig -w` identified Ebner, Vergonet, Dmitry
-Torokhov, Corbet, Shuah Khan, Dunlap, and the `linux-input`, `linux-
-doc`, and `linux-kernel` lists. Dunlap supplied the review and testing
-trailers. |
-| 4.3 Bug report | Dunlap directly observed the rendering error during
-review. The number of affected readers and any incident involving a
-physical phone are unverified. [Rendering report](https://lore.kernel.or
-g/all/06cc9fc4-28ba-4076-917e-5ac30336806a@infradead.org/) |
-| 4.4 Series | V1 was patch 20/32. V4 was posted individually. Its two
-hunks apply independently of the original series. [V1 posting](https://l
-ore.kernel.org/all/20260904121026.759218-3-manuelebnerli@mailbox.org/) |
-| 4.5 Stable history | I found no stable-specific discussion in the
-retrieved results. The narrow archive queries returned HTTP 404. A
-broader stable-list Yealink search succeeded, and screening its 1,195
-returned messages found no matching discussion. |
+| 4.1 Submission and revisions | `b4 dig` identified one standalone v1,
+dated November 9, 2026. Pearson asked whether the TrackPoint change
+belonged in a separate commit. De Goede explained that `hid-generic`
+already sets the flag. Pearson accepted the explanation and gave his
+review. Kosina subsequently confirmed application upstream. The five-
+message thread contains no NAK or stable nomination. [Submission and
+discussion](https://lore.kernel.org/linux-
+input/20261109214349.391853-1-johannes.goede@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Derek J. Clark and Mark
+Pearson, Lenovo HID maintainers, Jiri Kosina and Benjamin Tissoires, HID
+core maintainers, author Hans de Goede, and `linux-
+input@vger.kernel.org`. Pearson supplied the recorded `Reviewed-by`. |
+| 4.3 Bug reports | The original systemd report documents Fn emitting
+F23 on Gen 6. De Goede’s later report documents the same behavior on Gen
+7. Both identify the keyboard through the hwdb match for `04F3:000D`.
+The reports establish two affected generations. The number of affected
+users is unknown. [Gen 6
+report](https://github.com/systemd/systemd/pull/41442) · [Gen 7
+report](https://github.com/systemd/systemd/pull/44733) |
+| 4.4 Series | `b4 dig -a` found one patch and one revision. The thread
+contains no companion kernel patch or requested code revision. |
+| 4.5 Stable discussion | Scoped `lei` searches of the stable archive
+for the subject and for T14s with F23 or Fn returned no matching
+messages. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | No function is added or modified. `store_line()` and
-`setChar()` establish what the documentation should say. |
-| 5.2 Callers | The `line1`, `line2`, and `line3` sysfs attributes use
-`store_line1()`, `store_line2()`, and `store_line3()`. Each wrapper
-calls `store_line()`. [Attribute definitions](/home/sasha/linux-
-cve/drivers/input/misc/yealink.c:728) |
-| 5.3 Callees | `store_line()` limits the loop to the smaller of the
-write count and line length, then calls `setChar()` for each supplied
-position. `setChar()` returns before updating the LCD map for `'\t'` and
-`'\n'`. This verifies both statements in the revised `lineX` paragraph.
-[Write loop](/home/sasha/linux-cve/drivers/input/misc/yealink.c:615) ·
-[Character handling](/home/sasha/linux-
-cve/drivers/input/misc/yealink.c:122) |
-| 5.4 Reachability | A userspace write to one of those attributes
-reaches the documented behavior. Reading the rendered manual is
-sufficient to encounter the defect. |
-| 5.5 Similar patterns | A search of nearby input documentation found
-the malformed quotation on this page. The driver’s own `store_line()`
-comment also identifies tab and newline as placeholders. [Driver
-comment](/home/sasha/linux-cve/drivers/input/misc/yealink.c:608) |
+| 5.1 Functions | `lenovo_probe()` and `lenovo_raw_event()` are the only
+modified functions. |
+| 5.2 Callers | The Lenovo `hid_driver` registers both callbacks. HID
+core calls `.probe` from `__hid_device_probe()` during binding and
+`.raw_event` from `__hid_input_report()` during report processing. |
+| 5.3 Callees | Probe uses `hid_parse()` and `hid_hw_start()`. The new
+raw-event branch uses only a bounded `memmove()` and a zero store. It
+returns to normal HID processing without allocating, locking, or
+dropping the whole report. |
+| 5.4 Reachability | An ordinary keypress reaches the threaded I²C IRQ
+handler, `i2c_hid_get_input()`, `hid_safe_input_report()`, then
+`__hid_input_report()`. HID core runs the raw callback before
+`hid_report_raw_event()` decodes the report and HID input emits key
+events. No privilege is needed to trigger the physical keyboard
+behavior. |
+| 5.5 Similar patterns | The same callback already corrects a different
+Lenovo keyboard’s Fn report in place. Commit `49429428381b` suppresses
+F23 unconditionally for a different Ultrabook keyboard on resume. Its
+product-specific mapping leaves the T14s issue unresolved. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Local tree | `HEAD` is `1a0388846138`, tagged `v7.3.6`, consistent
-with the Makefile. Both affected passages are present at lines 123–125
-and 208. [LCD instructions](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:123) · [Troubleshooting
-example](/home/sasha/linux-
-cve/Documentation/input/devices/yealink.rst:208) |
-| 6.2 Application | Local `HEAD` and the candidate parent both use blob
-`bb5a1aafeca2a` for the page. `git apply --check --verbose` succeeded.
-No backport adjustment is needed. |
-| 6.3 Equivalent fix | The local HTML build still exhibits the error.
-Path-limited history shows no intervening correction. |
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Gen 6 keyboard node exists, the local HID keyboard
+map translates `0x72` to `KEY_F23`, and the local Lenovo table lacks the
+T14s match. Gen 6 alone establishes applicability to this tree. [Local
+keyboard node](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi:855) |
+| 6.2 Backport difficulty | `git apply --check --index --verbose` passed
+all four hunks with line offsets only. The unchanged upstream diff also
+applied to temporary copies of the two `HEAD` files. Kbuild compiled the
+resulting `hid-lenovo.o` against the checkout’s x86-64 build
+configuration. |
+| 6.3 Equivalent fixes | Searches of local HID code and path-limited
+history found no equivalent T14s filter. The existing Ultrabook F23
+suppression has a different device match. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** — the user manual for the Yealink
-USB-P1K input driver. Its Kconfig help directs users to this page for
-the keyboard and LCD features. [Kconfig](/home/sasha/linux-
-cve/drivers/input/misc/Kconfig:472) |
-| 7.2 Activity | The latest 20 local `Documentation/input` commits
-include interface and documentation work. The Yealink page itself has
-had no local commit at its current path since the documentation move. |
+| 7.1 Criticality | **PERIPHERAL.** The patch changes the Lenovo HID
+driver and its device-ID header. The report correction applies to one
+I²C vendor/product match. |
+| 7.2 Activity | The latest 20 local HID changes include device quirks,
+transport fixes and driver changes. The Lenovo driver’s own history
+shows active maintenance of keyboard mappings and raw-report handling. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Readers using the Yealink USB-P1K manual,
-particularly those writing to the LCD through sysfs. |
-| 8.2 Trigger | Rendering the local page reproduced the error
-deterministically. Any reader can encounter it without device access or
-privileges. |
-| 8.3 Severity | **LOW.** The manual misidentifies the characters that
-preserve an LCD position. The evidence establishes a documentation
-defect only. |
-| 8.4 Trade-off | The benefit is narrow and verified. Regression risk is
-very low because both hunks affect prose, the corrected description
-matches the implementation, and the page builds cleanly. |
+| 8.1 Population | Users of the matching ELAN keyboard on the reported
+Snapdragon T14s systems. The fix operates when `CONFIG_HID_LENOVO` is
+built in or its module is loaded. |
+| 8.2 Trigger | Ordinary Fn press/release and Fn combinations during
+interactive use. The reports describe normal keyboard use, with no
+timing race or exceptional system state required. |
+| 8.3 Severity | **MEDIUM.** Stray terminal input is a real functional
+defect, and the unconditional userspace workaround sacrifices a usable
+key chord. The reports describe input malfunction without a crash or
+data-loss claim. |
+| 8.4 Risk and benefit | **High benefit on affected machines, low
+regression risk.** The filter has narrow report guards and preserves
+other simultaneous keys. Two limits are concrete: an extra modifier
+changes the Copilot report’s treatment, and distributions that retain
+the matching hwdb override still remap the surviving F23. [systemd
+mapping](https://github.com/systemd/systemd/pull/44733/files) |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The strongest evidence for backporting is the reproduced
-HTML error, confirmed independently in review and checked against the
-driver. Clean application and the absence of executable changes keep the
-cost low. The case against is limited severity and readership. How often
-readers acted on the erroneous text is unknown.
-
-**9.2 Record:** The six requested criteria give the following results.
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Reviewer testing, independent
-before-and-after HTML builds, and agreement with driver source. |
-| Fixes a real user-facing bug | PASS | The published form loses both
-backslashes and displays the wrong character notation. |
-| Important crash, security, corruption, or comparable issue | FAIL |
-Severity is low and confined to documentation. |
-| Small and contained | PASS | One `.rst` file, +4/−3. |
-| No new feature or API | PASS | The edit describes existing behavior. |
-| Applies to the local tree | PASS | Exact preimage and successful `git
-apply --check`. |
-
-**9.3 Record:** The supplied **documentation-fix exception** applies.
-The local stable rules exclude trivial edits without user benefit.
-Restoring the characters that identify sysfs input gives this change a
-demonstrable benefit beyond the grammar correction. [Local stable
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** hardware reports for both generations, an
+affected local device path, maintainer review, a clean apply, a
+successful object build, and passing report tests. **Limitations:**
+exact modifier matching and downstream keymap overrides. **Unverified:**
+end-to-end operation on physical T14s hardware, Gen 7 enumeration on
+this checkout, and the number of affected users. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Bounds and
+report transformations were checked in the compiled callback. **2. Real
+bug — PASS.** The two hardware reports document it. **3. Important issue
+— PASS.** It disrupts ordinary keyboard use and qualifies under the
+documented hardware-quirk rule. **4. Small and contained — PASS.** Two
+files, 22 additions. **5. No new feature or API — PASS.** It corrects
+input through the existing driver. **6. Applies locally — PASS.** All
+hunks applied and the patched object compiled. [Local stable
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
-
-**9.4 Record:** The verified correction and clean application justify
-the backport to v7.3.6 under that exception.
+rules.rst:7) |
+| 9.3 Exception | Hardware workaround with a device-ID addition to an
+existing driver. |
+| 9.4 Decision | Backport the upstream patch unchanged to this checkout.
+The kernel can suppress the unwanted Fn usage while preserving the
+documented Copilot report for userspace. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | The initial sandbox failed before execution because `/tmp` had
-exhausted its inodes. Read-only checks were rerun successfully. Checked
-project-memory guidance, identified the checkout, located the candidate
-by a path-limited subject search on `origin/master`, and read its full
-message and trailers. |
-| 2 | `git show --numstat`, the full diff, and `git show --check`
-confirmed one file, two hunks, +4/−3, and no whitespace warning.
-Docutils parsed both pages without diagnostics. Isolated Sphinx HTML
-builds with warnings treated as errors succeeded and displayed the
-before-and-after text reported above. |
-| 3 | Ran line-limited blame, path-limited file and author history,
-rename-following history, historical blob and diff inspection, and `git
-merge-base --is-ancestor` checks against release tags. These
-distinguished the original text, the added troubleshooting example, and
-the ReST conversion. Checked maintainer roles against local
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. Direct web fetches failed, raw HTTP
-returned 403, and `lei` could not create temporary files. An initial b4
-library call lacked configuration. After initialization, b4 retrieved
-the four revision threads. Archive title searches, a broader stable-list
-search, and screening of its results produced the findings above. |
-| 5 | Semcode was unavailable. Source searches and direct reads verified
-the sysfs registrations, all three write wrappers, the bounded loop, the
-early return for tab and newline, and the bracketed HID log format. |
-| 6 | Checked the exact HEAD tag and Makefile version, compared the
-local and parent blob IDs, inspected file history, and ran the patch
-application check. The documentation file’s working-copy status was
-clean. |
-| 7 | Read the Yealink Kconfig entry, Makefile entry, documentation
-index, maintainer entries, and the latest 20 commits under
-`Documentation/input`. |
-| 8 | Compared the actual rendered text with the driver’s handling of
-control characters. This verifies exposure and bounds severity. Reader
-counts and physical-device incidents remain unverified and carry no
-weight in the verdict. |
-| 9 | Compared the verified effect and patch scope with the checkout’s
-stable rules and the requested documentation exception. |
+- **Phase 1.** Checked the Makefile, `git describe HEAD`, commit
+  identity, full message and trailers with `git show`. Matched the
+  supplied subject and diff to `896143ce9368`.
+- **Phase 2.** Inspected all four hunks and `--numstat`. Compiled the
+  actual patched raw callback in a userspace harness with
+  AddressSanitizer and UndefinedBehaviorSanitizer. All **118,272**
+  combinations passed across modifier values, F23 positions or absence,
+  report IDs, lengths and product matches. Six additional explicit
+  reports passed, including Fn alone, release, a simultaneous key, the
+  Copilot chord, an extra modifier and duplicate F23.
+- **Phase 3.** Blamed both driver insertion sites and the ID header.
+  Followed the Gen 6 keyboard node across the DTS-to-DTSI move. Used
+  `git merge-base --is-ancestor` to verify its original board commit
+  against release tags and `HEAD`. Inspected file, author and function
+  history with path-limited queries and checked the maintainer entries.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w` and `-m` and read the five-
+  message mbox. Initial lore requests returned HTTP 503, and direct
+  browser/archive fetches failed. `b4` recovered the thread, and `lei`
+  independently returned its five messages. Stable-list searches
+  returned zero matches. Both systemd PRs and their actual hwdb diffs
+  were verified through GitHub, using its API where the page fetch
+  failed.
+- **Phase 5.** Semcode was unavailable. Traced callback registration,
+  I²C IRQ delivery, HID report dispatch, key translation and input
+  emission directly in the checkout. Compared the generic probe flag and
+  the older Lenovo F23 mapping. [I²C input path](/home/sasha/linux-
+  cve/drivers/hid/i2c-hid/i2c-hid-core.c:530) · [HID callback
+  dispatch](/home/sasha/linux-cve/drivers/hid/hid-core.c:2174) ·
+  [Generic probe](/home/sasha/linux-cve/drivers/hid/hid-generic.c:59)
+- **Phase 6.** Checked candidate ancestry and searched local source and
+  history for an equivalent fix. Ran the index-aware dry run, applied
+  the diff to temporary copies, built the patched object and verified
+  its ELF architecture. The two checkout source files remained clean.
+- **Phase 7.** Checked local `MAINTAINERS`, HID Kconfig, the driver
+  Makefile and the latest 20 path-limited HID commits.
+- **Phase 8.** Cross-checked the trigger and impact against both
+  hardware reports. Checked the live systemd hwdb rule, its keycode-
+  setting ioctl, and the kernel setter that updates the usage mapping.
+  The test host has no HID device matching `04f3:000d`, so the build and
+  callback tests establish software behavior only. [HID keycode
+  setter](/home/sasha/linux-cve/drivers/hid/hid-input.c:198)
+- **Phase 9.** Checked the six requested criteria against the local
+  stable rules. The decision rests on demonstrated Gen 6 applicability,
+  the hardware reports and the verified patch behavior.
 
 **YES**
 
- Documentation/input/devices/yealink.rst | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/hid/hid-ids.h    |  1 +
+ drivers/hid/hid-lenovo.c | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
 
-diff --git a/Documentation/input/devices/yealink.rst b/Documentation/input/devices/yealink.rst
-index bb5a1aafeca2a..53191a3c83caf 100644
---- a/Documentation/input/devices/yealink.rst
-+++ b/Documentation/input/devices/yealink.rst
-@@ -120,9 +120,10 @@ Reading /sys/../lineX will return the format string with its current value.
- Writing to /sys/../lineX will set the corresponding LCD line.
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index eaef8322c4635..988a0e8e5dcad 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -464,6 +464,7 @@
+ #define USB_DEVICE_ID_EDIFIER_QR30	0xa101	/* EDIFIER Hal0 2.0 SE */
  
-  - Excess characters are ignored.
-- - If less characters are written than allowed, the remaining digits are
-+ - If fewer characters than allowed are written, the remaining digits are
-    unchanged.
-- - The tab '\t'and '\n' char does not overwrite the original content.
-+ - The tab ``\t`` and newline ``\n`` characters do not overwrite the original
-+   content.
-  - Writing a space to an icon will always hide its content.
+ #define USB_VENDOR_ID_ELAN		0x04f3
++#define I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD	0x000d
+ #define USB_DEVICE_ID_SB974D            0x0400
+ #define USB_DEVICE_ID_TOSHIBA_CLICK_L9W	0x0401
+ #define USB_DEVICE_ID_HP_X2		0x074d
+diff --git a/drivers/hid/hid-lenovo.c b/drivers/hid/hid-lenovo.c
+index 617bba6626592..26422a9d1cfa6 100644
+--- a/drivers/hid/hid-lenovo.c
++++ b/drivers/hid/hid-lenovo.c
+@@ -812,6 +812,22 @@ static int lenovo_raw_event(struct hid_device *hdev,
+ 		      size >= 4 && report->id == 0x03))
+ 		return lenovo_raw_event_TP_X12_tab(hdev, get_unaligned_le32(data));
  
-   Example::
-@@ -205,7 +206,7 @@ Troubleshooting
- :Q: Module yealink compiled and installed without any problem but phone
-     is not initialized and does not react to any actions.
- :A: If you see something like:
--    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone
-+    hiddev0: USB HID v1.00 Device [Yealink Network Technology Ltd. VOIP USB Phone]
-     in dmesg, it means that the hid driver has grabbed the device first. Try to
-     load module yealink before any other usb hid driver. Please see the
-     instructions provided by your distribution on module configuration.
++	/*
++	 * Lenovo ThinkPad T14s gen6/7 snapdragon version filter out spurious
++	 * F23 events when Fn key is pressed. F23 cannot be unmapped because of
++	 * the copilot key sending left-meta + left-shift + F23. Filter report 8
++	 * (keyboard) scancode 0x72 (F23) when the modifier byte is not 0x0a.
++	 */
++	if (unlikely(hdev->product == I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD &&
++		     size == 9 && data[0] == 8 && data[1] != 0x0a)) {
++		for (int i = 3; i < 9; i++)
++			if (data[i] == 0x72) {
++				memmove(&data[i], &data[i + 1], 8 - i);
++				data[8] = 0;
++				break;
++			}
++	}
++
+ 	return 0;
+ }
+ 
+@@ -1397,6 +1413,10 @@ static int lenovo_probe(struct hid_device *hdev,
+ {
+ 	int ret;
+ 
++	/* Make the T14s  keyboard trackpoint a separate input-device */
++	if (hdev->product == I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD)
++		hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
++
+ 	ret = hid_parse(hdev);
+ 	if (ret) {
+ 		hid_err(hdev, "hid_parse failed\n");
+@@ -1562,6 +1582,7 @@ static const struct hid_device_id lenovo_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_IBM, USB_DEVICE_ID_IBM_SCROLLPOINT_800DPI_OPTICAL_PRO) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_LENOVO, USB_DEVICE_ID_LENOVO_SCROLLPOINT_OPTICAL) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_LENOVO, USB_DEVICE_ID_LENOVO_TP10UBKBD) },
++	{ HID_I2C_DEVICE(USB_VENDOR_ID_ELAN, I2C_DEVICE_ID_ELAN_LENOVO_T14S_KEYBOARD) },
+ 	/*
+ 	 * Note bind to the HID_GROUP_GENERIC group, so that we only bind to the keyboard
+ 	 * part, while letting hid-multitouch.c handle the touchpad and trackpoint.
 -- 
 2.53.0
 

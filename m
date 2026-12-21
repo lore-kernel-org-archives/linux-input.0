@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874348;
-	b=0XrivckG2gm77fGeoztx6COvUeEPNpiTUkW2ZUvIc9OAaLAwFZRLMzPneRTRZrNUcgYa
-	 FkmCsM4vRY4w16bz1bkUhZkhC5fmZTugmniQH4bIjG2DzDA1i42JWnwOTDgUWn6FYkfqg
-	 V1VfpzsVnJsjcJUPaWZWUl5DTznC6uh/5oowPDxH1o3EsNuG+emo64bKRg7BRBgI79EJW
-	 pYuzf+EmovyTu1CzLQtGehA6hGRPBidOb1B4IVZK8SUNsCvYnrSjhqrOuM+/HLat+1a7E
-	 xO77m+euPvjSGRZRpjJVUkPLqY8XUMxzdfFQ5P/Hn4nSGk6yNQAC/aWkkK5xZxQPhUA==
+	t=1797874433;
+	b=216fd0RZC3KUHnmiQdQArAUl+H9PiYnNROnBBDLNUVp30I7NFLNMUMsMxUSi93lSBLrr
+	 4tud1cj9hXSCPFIBrhvFty/Uuk+uYUhl1mmyxE1X4ZqhF4g6zk5jCdXIUfJrKGyB1atft
+	 JH47zf8cXgqaoMkJnfbjrCwionwhS6HlYhUzf2Jqc8/eNdwM2UI+qcoQJ15pqX7ovAdNR
+	 o3eS6gGyzUUrrdKqipv0XmELLcf6r7sBTvkD1uLWmuEa9LJ8zMAOhCNStp5tDbth8BPEj
+	 dOoWzZ9ot4R1fNmafWUxYN7P8JplYQRvkKhOPHpvtIwRkpK3gX1G1kvP1ru8chxe4KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Ab2raa+7IiPutBbxfFEcITaKs67HsV/UN145PJr6fY8=;
-	b=cQXPJLiXTulCRTI/AOJXA7zYIjcaptoZ3cLPLQBjtqQ6eXiu2aPDCqP66gt8Kd1mULoa
-	 84y9W6XP36dZXAlWUcULvhKYqO9i1J2Uns8TloimUUIffKyyf+BnRFYtUKoliZCBYk8kt
-	 Vhlp7wilxqWuCcmXUaDkGnoR2jwCeahJiLZNT0DmMBIPFH20NwJls/r6GsTxZOLfbq1IH
-	 6/9VNVfhTOR17X+/XL/jK+69xhRhaM/BZryQ4MlIFtMMqPvk7tGqRumTijyOTAwcjtLRI
-	 nER+q6jR++YaRxteijHDovny52M0H5W5C3/FTAk8rFnWnmcN6VOWAWXE39Z8bortVeg==
+	bh=kk5j8Wp6S4lw2EA+iywxMr5HnjfUgCfgHSMazLcTGtw=;
+	b=VNfHwt9fbi8+KcFBbZi7PdI1PjEvChWdH9xzVSy4l5qXmdNRR0PHIPw5VcaAS7ozTx3j
+	 Hjb/F9IFblRezoHY4NtXAgG5MBGLxQOhGR7Jj3178YiDZsz1i0KjsqdjAdVBlxMad/DRl
+	 tzJ6FBzFsOpb00riblpa/yQSf/csDu1Kwa33H5MNoT30HjLl/MNvGTpfJuCabG3Dvusqt
+	 WlOhur9b1km8CxD8CmBnX2qIM5Bh/xyDy19AwIN1H672jGVWOpewUP030iE9UOBpMJGqG
+	 0Av6iCgjWw9tOFQKP44Yu38d2Of6dOZwMdccuNgKzbog1AjirfDRXg6BGxUlnLimfAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VEv0/O7V";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2U91C70;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88447609CB2B;
-	Mon, 21 Dec 2026 17:32:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC2E760A6F52;
+	Mon, 21 Dec 2026 17:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEv0/O7V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 563711F000DC;
-	Mon, 21 Dec 2026 17:32:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2U91C70
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D68D1F000DD;
+	Mon, 21 Dec 2026 17:33:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874348;
-	bh=Ab2raa+7IiPutBbxfFEcITaKs67HsV/UN145PJr6fY8=;
+	s=k20260515; t=1797874433;
+	bh=kk5j8Wp6S4lw2EA+iywxMr5HnjfUgCfgHSMazLcTGtw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VEv0/O7VJQLEy9iJZIZBNqLb0UXyaDDU0mGrC3uPFtT/46sBv8+T/V1ag9KMoSVLv
-	 XE5AFHseiZ4Z8L0dYsXzSr71MiWNHYFy2f6fOysGcKz2AUGWqaZPE/bSniJvP6s7II
-	 qNjiuG3QPcSx8L7AZjtmL1ojv23JymA3SBRZTfZhKETn/aKL46ceZlh0eXEO6stfEE
-	 KpAg69WQ6N2by9jxoEskOd4Uo3PSBr0Q62UtKhowGXRGU2ageVcbkPCgXYJ7JgaP8p
-	 csGoefWzHZTguLbNLKqNOkMPUJa6VsWVisgw+aRSVqQc2NnRxmREElRhd4+FEUUJbd
-	 dRMzOMQLvujsQ==
+	b=C2U91C70HMElLaWmnWJEL94f2T/kDKpmMf+gDlhxVf7QwWagZlhNaBBpf7ppBgVGr
+	 k+PHpwZZLb+vvwdx5D8zuecn4JLpAucP0fN0kO4mpUi5mURY4f59MXKOGeqd8wGUEO
+	 62I2MD2vUq7DzhB0xEKmJIAhJa1JDA9UL0Zw41GMBrsNun9sQmh/UhmYlSS/yeywr7
+	 w5NgmkgzJPPqZ0XwicsYkBG8tu3CDLBqWzJ4SJTTp58UZlbcIHDmhjiYGoDjNy5MKb
+	 vYefb0AKdJ+HUMVuMf2pnyQIRF89dgXaPT802HwIKBpQdjy5RBQVGlCJAGqcgZts+u
+	 Qgl51IiuTpjlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yousef Alhouseen <alhouseenyousef@gmail.com>,
+Cc: Devarjya Purkayastha <unseentactician27062006@gmail.com>,
+	Indrath <indrathftw@gmail.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
 	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
+	ping.cheng@wacom.com,
 	jikos@kernel.org,
 	benjamin.tissoires@redhat.com,
-	linux-usb@vger.kernel.org,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] HID: hiddev: set report-init policy before device registration
-Date: Mon, 21 Dec 2026 11:58:47 -0500
-Message-ID: <20261221171316.1184659-612-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: wacom: Prevent NULL dereference in wireless work
+Date: Mon, 21 Dec 2026 11:59:34 -0500
+Message-ID: <20261221171316.1184659-659-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,321 +74,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yousef Alhouseen <alhouseenyousef@gmail.com>
+From: Devarjya Purkayastha <unseentactician27062006@gmail.com>
 
-[ Upstream commit 45c8ab60f8b8cbea46e8717ec548b41c0096c951 ]
+[ Upstream commit 7220fddb3fc17cef19351cc9d12b6c9bc37a3b50 ]
 
-usb_register_dev() publishes the hiddev character device before
-hiddev_connect() initializes the report policy. A process that opens the
-new node immediately can issue a usage ioctl while initialized is still
-false and trigger usbhid_init_reports(), bypassing
-HID_QUIRK_NO_INIT_REPORTS.
+wacom_wireless_work() assumes that the active USB configuration has
+three interfaces and unconditionally accesses interface[1] and
+interface[2].
 
-Set initialized before registering the character device so every opener
-observes the quirk-selected policy.
+A malformed configuration with fewer interfaces can therefore cause a
+NULL pointer dereference in the wireless workqueue. Return early unless
+the configuration has at least three interfaces.
 
-Signed-off-by: Yousef Alhouseen <alhouseenyousef@gmail.com>
+Reported-by: Indrath <indrathftw@gmail.com>
+Signed-off-by: Devarjya Purkayastha <unseentactician27062006@gmail.com>
+Reviewed-by: Jason Gerecke <jason.gerecke@wacom.com>
 Signed-off-by: Jiri Kosina <jkosina@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `45c8ab60f8b8` to the checked-out Linux v7.3.6 tree.** USB
-registration releases the lock that admits openers before
-`hiddev_connect()` stores the report policy. A usage ioctl can therefore
-see the zero-initialized flag and start USB report reads that the device
-quirk suppresses. Moving the existing assignment before registration
-closes that window. The patch applies cleanly, the patched driver object
-builds, and six focused checks passed.
+**Backport `7220fddb3fc1` to the checked-out Linux v7.3.6 tree.** A
+reporter observed a kernel oops in `wacom_wireless_work()` with a one-
+interface receiver. The local worker makes the same unchecked accesses.
+The patch applies cleanly, and its one-line guard returns before either
+access. The patched driver object built successfully, and an isolated
+test of the guard passed all 257 cases. [Original bug report](https://lo
+re.kernel.org/r/CAGFfo9K1+WJjuKsSgx+ezLnzcZ+gPFXDBQmZ8W6dDC-oHbd-
+iA@mail.gmail.com) · [Local worker](/home/sasha/linux-
+cve/drivers/hid/wacom_sys.c:2605)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `HID: hiddev`, the verb is *set*, and
-  the intent is to establish the report-initialization policy before
-  publishing the character device.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Yousef
-  Alhouseen <alhouseenyousef@gmail.com>` and `Signed-off-by: Jiri Kosina
-  <jkosina@suse.com>`. The commit has no reporter, test, review,
-  acknowledgment, `Fixes`, `Link`, or `Cc` trailer.
-- **1.3 Record:** The author describes an early opener issuing a usage
-  ioctl while `initialized` is still false. The resulting symptom is an
-  unintended call to `usbhid_init_reports()` on hardware marked
-  `HID_QUIRK_NO_INIT_REPORTS`. The message gives no affected version,
-  hardware test, crash trace, or observed incident.
-- **1.4 Record:** This is an explicit ordering fix. The subject
-  describes the move, and the body identifies the reader that can
-  observe the wrong value.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `HID: wacom`. Action `Prevent`. The stated
+intent is to prevent a NULL dereference in the wireless worker. |
+| 1.2 Tags | `Reported-by: Indrath <indrathftw@gmail.com>` · `Signed-
+off-by: Devarjya Purkayastha <unseentactician27062006@gmail.com>` ·
+`Reviewed-by: Jason Gerecke <jason.gerecke@wacom.com>` · `Signed-off-by:
+Jiri Kosina <jkosina@suse.com>`. These are the four trailers. |
+| 1.3 Body | The author describes a receiver configuration with fewer
+than three interfaces. The worker assumes stylus and touch siblings
+exist and dereferences their slots. The message gives no affected
+version or crash trace. The separate reporter email supplies the trace.
+|
+| 1.4 Hidden fix | The subject and body explicitly identify the fault,
+its cause, and the intended early return. |
 
-### Phase 2 — Diff and locking
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** The entire change is **+2/−6** in one function,
-  `hiddev_connect()`, in `drivers/hid/usbhid/hiddev.c`. It moves one
-  executable assignment and shortens its comment.
-- **2.2 Record:** On successful connection, the old code registers the
-  device and then assigns `hiddev->initialized`. The patch assigns the
-  same expression immediately before `usb_register_dev()`. On
-  registration failure, the driver still clears `hid->hiddev`, frees the
-  allocation, and returns the registration error. [Local connection
-  code](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:895)
-- **2.3 Record:** This is a publication race. `usb_register_dev()`
-  installs the file operations and interface minor, creates the class
-  device, then releases `minor_rwsem` before returning. `usb_open()`
-  acquires the read side of that semaphore. It can therefore proceed
-  before the caller’s later policy assignment. The ioctl takes
-  `existancelock`, but the old assignment takes no such lock. [USB
-  registration](/home/sasha/linux-cve/drivers/usb/core/file.c:132) ·
-  [USB open](/home/sasha/linux-cve/drivers/usb/core/file.c:33) · [ioctl
-  locking](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:612)
-- **2.4 Record:** The move puts the policy store before the existing
-  publication barrier. A set quirk produces `true` and suppresses
-  automatic initialization. A clear quirk leaves the first usage ioctl
-  responsible for initialization. The explicit `HIDIOCINITREPORT`
-  operation remains available. Regression risk is very low. [Explicit
-  initialization](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:690)
-  · [Automatic initialization](/home/sasha/linux-
-  cve/drivers/hid/usbhid/hiddev.c:789)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/hid/wacom_sys.c`, one hunk,
+`+1/−1`, entirely inside `wacom_wireless_work()`. |
+| 2.2 Execution flow | After `wacom_destroy_battery()`, the old guard
+returned only for a NULL `usbdev`. The new guard also returns when
+`usbdev->config->desc.bNumInterfaces < 3`. A count of three still
+reaches normal receiver handling. |
+| 2.3 Mechanism | This is a NULL interface-pointer dereference. USB core
+stores the parsed interface count and populates that many entries. Slots
+1 and 2 are within a fixed-size array, but an unpopulated slot contains
+NULL. `usb_get_intfdata()` accesses the supplied interface’s device.
+[USB configuration parser](/home/sasha/linux-
+cve/drivers/usb/core/config.c:794) · [Interface
+accessor](/home/sasha/linux-cve/include/linux/usb.h:279) |
+| 2.4 Fix quality | Three is the minimum count for slot 2. The check
+reads the count from the same configuration the worker indexes. One
+qualification matters: `usbdev->config` points to the first
+configuration, while `usbdev->actconfig` identifies the active one. A
+sufficient count also does not establish that a sibling is bound. Those
+limitations already exist in the worker. [USB field
+definitions](/home/sasha/linux-cve/include/linux/usb.h:599) · [Wacom
+maintainer review](https://lore.kernel.org/r/CANRwn3SF3Ywm_eLvH0H2J7960C
+e0fngh0ToBJPiRnGjk_9ravw@mail.gmail.com) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies `9143059fafd4` (“HID: remove initial
-  reading of reports at connect”) as introducing **both** the late
-  assignment and the ioctl-side test. It first appeared in mainline
-  v4.12. Ancestry checks place it outside v4.11, inside v4.12-rc1, and
-  in the checked-out tree.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspecting the
-  blame-identified commit independently confirmed the original design:
-  defer report reads until userspace needs them and preserve the
-  exemption for devices known to mishandle them.
-- **3.3 Record:** The latest local change to this file, `f214e9fe86a0`,
-  addresses object lifetime during disconnect. Earlier changes include
-  open-path and error-handling fixes. The local file history since
-  `9143059fafd4` and the current source show that the late policy
-  assignment survived those changes.
-- **3.4 Record:** Yousef Alhouseen also authored the hiddev disconnect-
-  lifetime fix and `207853d46f7e`, a HID failed-probe cleanup fix. The
-  local `MAINTAINERS` names Jiri Kosina and Benjamin Tissoires as USB
-  HID maintainers. Kosina signed this candidate. [USB HID
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:28221)
-- **3.5 Record:** The candidate needs no additional commit here. The
-  field, quirk, registration API, and surrounding code all exist in the
-  required form. The adjacent disconnect fix addresses a separate
-  lifetime issue.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame attributes the two lookups to
+`a2f091af75c6`, which moved the function in 2016. Following the accesses
+through the old input-driver path found their introduction in
+`16bf288c4be6`, *Input: wacom - create inputs when wireless connect*.
+Ancestry places it in v3.4, outside v3.3, and in the local `HEAD`. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. The
+introducing commit was identified independently from the source history.
+|
+| 3.3 Related changes | `471d17148c8b` moved the driver to HID.
+`720ac467204a` later added the existing NULL-`usbdev` guard for non-USB
+devices. Recent local changes include shared-sibling lifecycle work in
+`f1fb9f9087c7`. The local worker still contains both unchecked lookups.
+|
+| 3.4 Author | The scoped `origin/master` HID author search from January
+2025 found only this commit by Devarjya Purkayastha. The listed Wacom
+maintainer who reviewed it is Jason Gerecke.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:11665) |
+| 3.5 Prerequisites | No prerequisite was identified. Every expression
+used by the patch exists locally, and the local file is byte-identical
+to the candidate’s parent file. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing lists and bug report
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
-  one revision, posted June 30, 2026. The matched thread contains the
-  patch and Kosina’s September 11 reply confirming mainline acceptance.
-  Neither message raises an objection, requests a revision, or nominates
-  it for stable. [Original thread](https://lore.kernel.org/all/202606302
-  11845.50511-1-alhouseenyousef@gmail.com/) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/09/11/1865)
-- **4.2 Record:** `b4 dig -w` identified both HID maintainers, the
-  author, and the `linux-usb`, `linux-input`, and `linux-kernel` lists.
-  Kosina replied. The thread contains no independent test report or
-  formal `Reviewed-by`. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/06/30/2628)
-- **4.3 Record:** The candidate has no linked bug report or named
-  reporter. The thread gives no affected-user count or measured failure
-  rate.
-- **4.4 Record:** `b4 dig -a` identified a standalone v1. The
-  disconnect-lifetime patch from the same author has a separate
-  submission and a different failure mechanism.
-- **4.5 Record:** Stable archive searches for the subject, policy terms,
-  and commit identifier returned no matching discussion. A control query
-  for the separate disconnect fix returned messages. No stable
-  nomination or objection was verified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID and
+found one revision, v1. Sashiko flagged active-configuration and
+sibling-binding concerns. Gerecke acknowledged that addressing them
+would require wider changes and gave `Reviewed-by`. Kosina acknowledged
+application upstream. The four-message thread contains no NAK or stable
+nomination. [Submission and thread](https://lore.kernel.org/r/2026103017
+3108.45408-1-unseentactician27062006@gmail.com) · [Automated
+review](https://lore.kernel.org/r/sashiko-outbox-191355@kernel.org) |
+| 4.2 Recipients | `b4 dig -w` listed Wacom maintainers Ping Cheng and
+Jason Gerecke, HID maintainers Jiri Kosina and Benjamin Tissoires,
+`linux-input`, `linux-kernel`, the author, and the reporter. Gerecke
+supplied the substantive maintainer review. [Review](https://lore.kernel
+.org/r/CANRwn3SF3Ywm_eLvH0H2J7960Ce0fngh0ToBJPiRnGjk_9ravw@mail.gmail.co
+m) |
+| 4.3 Bug report | On October 19, Indrath reported independently
+reproducing a kernel NULL-pointer oops on a Debian kernel. The trace
+names `wacom_wireless_work` as both the workqueue function and the fault
+location. One reporter was verified. Gerecke requested logs privately. A
+patched-device test result was not present in the public exchanges
+found. [Bug report](https://lore.kernel.org/r/CAGFfo9K1+WJjuKsSgx+ezLnzc
+Z+gPFXDBQmZ8W6dDC-oHbd-iA@mail.gmail.com) · [Maintainer
+response](https://lore.kernel.org/r/CANRwn3Q8XOPThFUfQb4CPUf20o3ehnDN--
+76i9K1ZHSs-W+tMw@mail.gmail.com) |
+| 4.4 Series | The submission was a standalone patch. The revision
+search and author/subject archive search found no companion patch or
+newer revision. |
+| 4.5 Stable discussion | Stable-list searches for the patch subject,
+the original report subject, and the worker with the report terms
+returned no matches. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `hiddev_connect()` is the only modified function.
-- **5.2 Record:** `usbhid_probe()` installs it as the `hiddev_connect`
-  callback under `CONFIG_USB_HIDDEV`. The direct callback invocation is
-  in `hid_connect()`. One verified path is `hid_generic_probe()` →
-  `hid_hw_start()` → `hid_connect()` → `hiddev_connect()`, during device
-  setup. [Callback setup](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
-  core.c:1395) · [Callback invocation](/home/sasha/linux-
-  cve/drivers/hid/hid-core.c:2326)
-- **5.3 Record:** `hiddev_connect()` checks device eligibility, zero-
-  allocates the state, initializes its locks and references, and calls
-  `usb_register_dev()`. On the reader side, `usbhid_init_reports()`
-  submits reads for input and feature reports and waits for I/O. Its
-  timeout path cancels pending transfers and can log `timeout
-  initializing reports`. [Report initialization](/home/sasha/linux-
-  cve/drivers/hid/usbhid/hid-core.c:778)
-- **5.4 Record:** The userspace path is `usb_open()` → `hiddev_open()` →
-  `__hiddev_open()`, followed by `hiddev_ioctl()` on the resulting file.
-  Interface lookup uses the USB interface’s registered minor. Six usage-
-  related ioctl cases share the `!initialized` test. This establishes
-  reachability for a process with access to the node. [hiddev
-  open](/home/sasha/linux-cve/drivers/hid/usbhid/hiddev.c:289) ·
-  [Interface lookup](/home/sasha/linux-cve/drivers/usb/core/usb.c:401) ·
-  [Usage dispatch](/home/sasha/linux-
-  cve/drivers/hid/usbhid/hiddev.c:789)
-- **5.5 Record:** A search for the flag found one quirk-derived
-  assignment in hiddev. The other assignments mark report initialization
-  complete. Nearby HID input and multitouch code also consult the quirk
-  before fetching reports. [HID input](/home/sasha/linux-
-  cve/drivers/hid/hid-input.c:1993) · [HID
-  multitouch](/home/sasha/linux-cve/drivers/hid/hid-multitouch.c:531)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `wacom_wireless_work()` is the sole modified
+function. |
+| 5.2 Callers | `wacom_probe()` registers the callback with `INIT_WORK`.
+`wacom_wireless_irq()` requests that work on a receiver connection-state
+change, and `wacom_schedule_work()` queues it. Execution occurs in
+workqueue context. [Probe](/home/sasha/linux-
+cve/drivers/hid/wacom_sys.c:2966) · [Queue helper](/home/sasha/linux-
+cve/drivers/hid/wacom.h:185) |
+| 5.3 Callees | The worker destroys the monitor battery, obtains each
+sibling’s HID and Wacom driver data, and releases sibling resources. On
+a recognized connection it can stop and re-register the appropriate HID
+devices. The guard precedes the first sibling lookup.
+[Worker](/home/sasha/linux-cve/drivers/hid/wacom_sys.c:2620) |
+| 5.4 Reachability | USB HID report completion reaches HID core, then
+`wacom_raw_event()`, `wacom_wac_irq()`, the wireless handler, and the
+scheduled worker. This establishes device-input reachability. An
+ordinary unprivileged userspace trigger was not verified. [USB HID
+completion](/home/sasha/linux-cve/drivers/hid/usbhid/hid-core.c:274) ·
+[Wacom raw event](/home/sasha/linux-cve/drivers/hid/wacom_sys.c:170) ·
+[Wireless handler](/home/sasha/linux-cve/drivers/hid/wacom_wac.c:3390) |
+| 5.5 Similar patterns | A search of the local Wacom sources found these
+two accesses as the only fixed `usbdev->config->interface[...]` lookups.
+A single guard covers both. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local driver registers the device at line 906 and
-  stores the quirk-selected policy at line 918. The local configuration
-  enables `CONFIG_USB_HIDDEV`. [Local driver](/home/sasha/linux-
-  cve/drivers/hid/usbhid/hiddev.c:906)
-- **6.2 Record:** The local file matches the candidate preimage,
-  `21396481995b`. `git apply --check --index` passed. Applying the diff
-  to a temporary copy produced the exact expected postimage,
-  `8430655c00fe`, and the patched `hiddev.o` compiled against the
-  configured v7.3.6 tree. No backport adjustment is needed.
-- **6.3 Record:** The candidate is outside `HEAD` ancestry. More
-  importantly, direct inspection confirms that the late store remains
-  and the ioctl can still consult the flag before that store. The local
-  lifetime fix does not serialize these operations.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and bug | `git describe --exact-match HEAD` returned
+`v7.3.6`, at `1a0388846138`. The local source contains the old guard at
+line 2622 and the lookups at lines 2626 and 2632. [Local
+source](/home/sasha/linux-cve/drivers/hid/wacom_sys.c:2622) |
+| 6.2 Backport difficulty | Clean apply. The local and upstream-parent
+blobs both start `628372ab818a2`. `git apply --check --index --verbose`
+succeeded without adjustment. |
+| 6.3 Equivalent fix | The local worker still proceeds from the USB-
+device check directly to the sibling lookups. Inspection of the
+scheduling path and path-limited history found no equivalent interface-
+count check. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in the requested classification. The
-  affected interface is the USB HID hiddev character driver. Eligibility
-  depends on USB HID configuration and the device’s application
-  collections or a forced hiddev connection.
-  [Configuration](/home/sasha/linux-cve/drivers/hid/usbhid/Kconfig:34) ·
-  [Eligibility check](/home/sasha/linux-
-  cve/drivers/hid/usbhid/hiddev.c:883)
-- **7.2 Record:** The subsystem is actively maintained. Its 20 most
-  recent local changes include November 2026 fixes for USB HID polling
-  and hiddev disconnect lifetime. Blame dates this particular ordering
-  to 2017.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The affected path belongs to the
+Wacom HID receiver driver. Exposure is hardware- and configuration-
+specific. [Driver configuration](/home/sasha/linux-
+cve/drivers/hid/Kconfig:1362) |
+| 7.2 Activity | The latest 20 local HID commits include Wacom, Magic
+Mouse, Logitech, and other driver fixes. The Wacom file history also
+shows recent maintenance. The specific interface-count assumption dates
+to 2012. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The quirk-bypass impact is limited to users of a
-  registered hiddev interface carrying `HID_QUIRK_NO_INIT_REPORTS`. The
-  local quirk table includes the AKAI MPKmini2 and Corsair K70 RGB,
-  among others. [Local hardware quirks](/home/sasha/linux-
-  cve/drivers/hid/hid-quirks.c:35)
-- **8.2 Record:** The trigger requires a successful open and a usage
-  ioctl during the registration window. Frequency is unmeasured. The
-  hiddev path has no capability check of its own. An unprivileged
-  process needs access granted to the node. Devtmpfs defaults to root
-  ownership and mode `0600` here. [Device-node
-  defaults](/home/sasha/linux-cve/drivers/base/devtmpfs.c:179)
-- **8.3 Record:** **MEDIUM severity.** The verified failure is
-  unintended report I/O that can delay the caller on unresponsive
-  hardware. The AKAI quirk commit `a382c30c662a` documents a ten-second
-  report-initialization timeout on the MPKmini2. That measurement
-  establishes why the quirk matters. The duration and incidence of this
-  particular race on physical hardware remain unverified.
-- **8.4 Record:** The benefit is concrete for affected devices, and the
-  regression risk is very low. The change restores an existing hardware
-  policy using the existing registration synchronization, with one moved
-  assignment and no extra work in the ioctl path.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Kernels built with `CONFIG_HID_WACOM` and
+its `USB_HID` dependency can run the affected receiver path. The
+workspace’s current `.config` disables Wacom. The verdict concerns the
+source tree, including builds that enable the driver. |
+| 8.2 Trigger | A receiver state change queues the worker with fewer
+than three interfaces in the configuration it indexes. The reporter
+observed the one-interface case. The failure requires no timing race.
+Field frequency and unprivileged reachability are unverified. |
+| 8.3 Severity | **CRITICAL on trigger** under the requested oops
+criterion. The documented outcome is a kernel NULL-pointer oops in the
+worker. A system-wide panic or data loss was not established.
+[Reporter’s trace](https://lore.kernel.org/r/CAGFfo9K1+WJjuKsSgx+ezLnzcZ
++gPFXDBQmZ8W6dDC-oHbd-iA@mail.gmail.com) |
+| 8.4 Trade-off | **High benefit for affected systems, very low
+incremental risk.** The early return prevents the documented fault.
+Every count of three or greater takes the existing branch, and the patch
+introduces no locking, allocation, or lifetime changes. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable rules and synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified
-  publication window, a documented hardware consequence of unwanted
-  report reads, an exact preimage match, a successful object build, and
-  focused policy checks. The limiting evidence is the narrow timing
-  window and the absence of a physical-device reproduction or field
-  incidence figure.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:7)
+**9.1 Record:** The reproduced oops, matching local code, exact source
+preimage, maintainer review, clean application, successful object build,
+and guard tests support backporting. The principal limitation is
+coverage of configurations with enough declared interfaces but unusable
+sibling pointers. The public record and local checks leave end-to-end
+testing of the patched receiver unverified.
+
+**9.2 Record:** Applied the requested criteria against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Verified lock ordering, compiled
-the patched object, and ran six checks of the patched function with
-registration stubbed. |
-| Fixes a real user-facing bug | PASS | An ordinary usage ioctl can
-initiate report I/O that the hardware policy suppresses. |
-| Important issue | PASS | Restores a hardware workaround for documented
-report timeouts. Severity is medium. |
-| Small and contained | PASS | One file, one function, +2/−6. |
-| Preserves the existing API and feature set | PASS | Uses the existing
-flag, quirk, and registration call. |
-| Applies to this tree | PASS | Exact preimage, clean application,
-matching postimage, successful build. |
+| Obviously correct and tested | **PASS** | The threshold covers the
+highest accessed slot. The patched object built, and an isolated test of
+the exact guard passed for a NULL device and all 256 possible interface
+counts. |
+| Fixes a real user bug | **PASS** | Independent reporter supplied a
+workqueue oops trace. |
+| Important issue | **PASS** | Prevents the reported kernel oops on the
+affected path. |
+| Small and contained | **PASS** | One conditional changed in one driver
+function, `+1/−1`. |
+| No new feature or API | **PASS** | Extends an existing early return. |
+| Applies to this tree | **PASS** | Exact parent-blob match and
+successful index-aware application check. |
 
-- **9.3 Record:** The relevant exception is a **hardware workaround**.
-  The patch corrects enforcement of a quirk already used by this tree.
-- **9.4 Record:** For v7.3.6, the verified device-facing benefit and low
-  regression risk justify the backport.
+**9.3 Record:** No exception category is needed. The patch qualifies as
+a driver crash fix.
+
+**9.4 Record:** The remaining sibling-validation concerns do not
+diminish the demonstrated benefit for the reported short configuration.
+The candidate is suitable as written for v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by exact subject in path-limited history.
-`git show` confirmed the author, body, and two trailers against the
-supplied message. |
-| 2 | Inspected the actual diff, `--numstat`, Boolean field declaration,
-registration and open semaphore scopes, ioctl locking, and both report-
-initialization paths. Confirmed one executable assignment moved. |
-| 3 | Blamed the writer and reader, inspected `9143059fafd4`, checked
-release and `HEAD` ancestry, and searched path-limited file, function,
-and author history. Compared the neighboring lifetime fix and checked
-maintainer ownership. |
-| 4 | Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`, and read both
-messages in the resulting mailbox. Direct archive HTML access failed,
-including an HTTP 403 on retry. The mailbox and archived correspondence
-supplied the thread. Read-only archive searches returned no stable-
-specific match, and the control search succeeded. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace callback installation, probe, interface lookup, open,
-ioctl dispatch, report submission, wait handling, and sibling quirk
-checks. |
-| 6 | Checked repository root, `HEAD`, release, configuration, file
-status, blob hashes, ancestry, and clean applicability. Built the
-patched object in a temporary directory. Disassembly confirmed the
-Boolean store precedes the call to `usb_register_dev()`. |
-| 7 | Read HID and USB HID maintainer entries, hiddev Kconfig,
-connection eligibility, and the last 20 path-limited USB HID commits. |
-| 8 | Checked device-node permissions, quirk entries, USB report
-handling, timeout code, and historical hardware reports. The AKAI commit
-ties the named device to the documented timeout. |
-| 9 | Compared the findings with the local stable rules. A temporary
-harness using the patched `hiddev_connect()` body passed six cases
-covering quirk set, clear, unrelated and combined bits, and registration
-failure. It observed the flag at registration. Physical-device behavior
-under this race and field frequency remain **unverified**. |
+- **Phase 1.** Checked the Makefile, exact release tag, and `HEAD`. A
+  path-limited subject search followed by `git show` verified the non-
+  merge commit, author, body, and four trailers.
+- **Phase 2.** `git show --numstat --patch` verified the single hunk and
+  `+1/−1`. Read the complete worker, USB configuration parser and setup
+  loop, `usb_host_config`, `usb_get_intfdata()`, and `dev_get_drvdata()`
+  to verify pointer validity and count semantics.
+- **Phase 3.** Ran line-limited blame, path-limited `git log -S`, file
+  and author histories, and `git show` on the origin, move, and guard
+  commits. `git merge-base --is-ancestor` verified the origin against
+  v3.3, v3.4, and local `HEAD`. Checked maintainer roles in
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the
+  four-message patch thread. Direct web and archive GET requests failed.
+  Lore’s mbox search returned the original report and maintainer reply,
+  confirmed the patch-thread results, and returned no matches for the
+  stable-list queries.
+- **Phase 5.** Semcode was unavailable. Used targeted `git grep`, `rg`,
+  and source reads to verify the HID callback, both wireless scheduling
+  sites, worker registration, callees, and fixed-index accesses.
+- **Phase 6.** Compared local and candidate-parent Git blobs, checked
+  the file against `HEAD`, ran `git apply --check --index --verbose` and
+  `git diff --check`, and searched path-limited history for an
+  equivalent fix. Both patch checks passed.
+- **Phase 7.** Read HID/Wacom `Kconfig`, Makefile, `MAINTAINERS`, and
+  the latest 20 local HID and Wacom-file history entries.
+- **Phase 8.** Compared the source path with the reporter’s trace. Built
+  the patched `wacom.o` in a temporary directory against the local
+  kernel build headers. The isolated control-flow test preserved the
+  battery-cleanup call and verified early return or continuation in all
+  257 cases.
+- **Phase 9.** Checked the six criteria against the local rules and the
+  evidence above. **Unverified:** end-to-end operation on a patched
+  receiver, incident prevalence, and ordinary unprivileged reachability.
+  None is assumed in the verdict.
 
 **YES**
 
- drivers/hid/usbhid/hiddev.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ drivers/hid/wacom_sys.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/hid/usbhid/hiddev.c b/drivers/hid/usbhid/hiddev.c
-index 21396481995b2..8430655c00fe6 100644
---- a/drivers/hid/usbhid/hiddev.c
-+++ b/drivers/hid/usbhid/hiddev.c
-@@ -903,6 +903,8 @@ int hiddev_connect(struct hid_device *hid, unsigned int force)
- 	hid->hiddev = hiddev;
- 	hiddev->hid = hid;
- 	hiddev->exist = 1;
-+	/* Honor NO_INIT_REPORTS before the character device becomes visible. */
-+	hiddev->initialized = hid->quirks & HID_QUIRK_NO_INIT_REPORTS;
- 	retval = usb_register_dev(usbhid->intf, &hiddev_class);
- 	if (retval) {
- 		hid_err(hid, "Not able to get a minor for this device\n");
-@@ -911,12 +913,6 @@ int hiddev_connect(struct hid_device *hid, unsigned int force)
- 		return retval;
- 	}
+diff --git a/drivers/hid/wacom_sys.c b/drivers/hid/wacom_sys.c
+index 628372ab818a2..dcf2811a5c483 100644
+--- a/drivers/hid/wacom_sys.c
++++ b/drivers/hid/wacom_sys.c
+@@ -2619,7 +2619,7 @@ static void wacom_wireless_work(struct work_struct *work)
  
--	/*
--	 * If HID_QUIRK_NO_INIT_REPORTS is set, make sure we don't initialize
--	 * the reports.
--	 */
--	hiddev->initialized = hid->quirks & HID_QUIRK_NO_INIT_REPORTS;
--
- 	hiddev->minor = usbhid->intf->minor;
+ 	wacom_destroy_battery(wacom);
  
- 	return 0;
+-	if (!usbdev)
++	if (!usbdev || usbdev->config->desc.bNumInterfaces < 3)
+ 		return;
+ 
+ 	/* Stylus interface */
 -- 
 2.53.0
 

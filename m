@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875126;
-	b=shIiE+uQ8jmnMsNy/r9dp/k2Pb0dQOeNOARFxNzmNUs111y0hVu9IWLJ43RB771dI62j
-	 ATf0xhvzeukavNmHt1mWn6GtLqfwn7cbbO3e7QtqYYuJcBzPgH9HWnA62JUtgr6DfJeqd
-	 prEUFUvCLnj5ZxmktZaG+LpK2Kf9ru7UK+OgedysDpImah2Ijdp7aDwrpGIUD72tjDZlj
-	 vREmYti06qg0Okec5tmOtBzT2YvaXoiHf1olrqwJ3xXulqyHq9aokf2g+wlMJRM8+J+BZ
-	 V/XOwUqKl/ulGKm/WhH0kVN1d+l/gMN8j7xCwRGZhZBM8bXAJVkUbHnuN0ewH0y7nKw==
+	t=1797875141;
+	b=yf+hjsknR5jY7JHTG3Brh/J95WThW4ihIZhuBGwCVFYOAJ7pOPw10aUOxTEoqStZEA1J
+	 wH9iyxQQvSSmC9NS+mNVbyU7QIJfUyvzPr6JARKcupB/7gJqTjzVNb33gysObTwLZMY0f
+	 Fbr8g3+z/lTwYmn2099/s3TIz+angUBkxktEgPcNOyxvYw60CCrg78XeuntFLccjiNGiV
+	 G/adcJ1hZ/Wlv2h0b4flNPiA+hpVH/WFKv0ax8eAHZ6LnWesb48NH7MPHpAAdZHBnBwlz
+	 nhq6etPnSdzccpL8U1a1eCR/it4Nqf41b6TKcMZHSFVXavTXoCXRvPKuVq1KuHoa+bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875141;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dXJHlgOTk7cXgbI7BGMWBu2tyyf4XXxTfFEtYSLKYsw=;
-	b=AIXx+pIui2S80X6vGLKeTrbaPJzgRqSpaJNhQieJp4BXE9w5v9j73UIHEtPLOh2Aqd63
-	 1qJew83E7A8IXdc0fGwruqIK/D/Pwdr+KZbOLo+Yoyjtp5jlHshOe/Jr0adBDtizLUuzW
-	 hLS9O6W9uwslW5pjAOR8b7YihXLhXoqXN1aXvXGUX0p/Rcq/wqo0GvCQyIFfiUXtL9YKz
-	 0dlhITaUXsvrjKhwo+BP0dKPNt4FZ9aesrYCXZ3x4kmQXG0+x3DPSmWJd+0XxYz4ZIoxG
-	 oa3Ln3F0jqIPDdOdYsng2r0Xs6vmGKdSf+eONqVMjMkn82DhU6Q5ICqKzGw+uDWDhdg==
+	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
+	b=MdJqNqiYWOLcd4RJuEufclpIhndT7aGLI1RYcC72a9wJCclTl7X2S6wQx4OdD4dkzhZK
+	 49NCnuUWenzKntlvH7vca6m0xViUuyzYmAuytKtRxMDpULeu+2GTfw+K6XNAe1oyyAZgH
+	 DK+yl8uzbHrOTVlDzHTlHSleYvwdyVdP9hEybJoTSvfn6kGNMSD/RUQPEVq5msqmnQ5W3
+	 P4IuCWH/EGZtGWO8U6Q8G0qEWye7uhNHvglvW2M83AEQtUWEEoWax0m7WsyWeAhqISgSQ
+	 IQvTxS5t9AtW6J5s44AWGCmJOopbopwOVL4YkOVwgEOY7LQxwrx+4V/dc4BMJbUImHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBZsO5qZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D2E618064F;
-	Mon, 21 Dec 2026 17:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728E5608A243;
+	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBZsO5qZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA8E81F00AEB;
-	Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EErafI3Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 175471F00AC4;
+	Mon, 21 Dec 2026 17:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875125;
-	bh=dXJHlgOTk7cXgbI7BGMWBu2tyyf4XXxTfFEtYSLKYsw=;
+	s=k20260515; t=1797875141;
+	bh=YHg41wCNoCSkwgTKTmd1f4sxAfYc8HT1PGeej75zj/Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XBZsO5qZL1yWzk9vZLuc58xScZ+bjR1imu1YjnKR5LvrVthxs0KbrZ9iQ2aUs6LWW
-	 JpCM+LU6gcGIhxZw2uCdGVEXECtK4xMMajCYzySx4zVT3tlZ+ONESOnNJUFNGAKlSz
-	 kyDOMi+vXaToIqQslYFF0mUz+Rc3Y8i7MBkk/2lK1oPvjMLviSzvSkdwqBDP1uZQCt
-	 BFIiz6wSa2a5oLEZ7t90rJPNsPK5aCqP2tEl6EgJ7Q1cN3I2UarcgGZaMSC29yMODg
-	 QmFy4CF49OIUeWo2K0Bi3gWPa0BL0qJRsuJ60x0NpWszZgV4uyP/esFVGLaCdI548d
-	 fc/5oacAHWoKQ==
+	b=EErafI3YB9m8JepJ0baplD1JZk4f8GraMsnZAfaIBYvX6rRHw1Q7p33UIY7nYABdB
+	 H4Mg5bNhIa1NFNcxY5ln903ukmFD1lDrUQoknxibc19gKPHP2KwVxiptp/spAooleT
+	 Obi77/KaEt7FAxFa/5JBk1NMSj4f/429eKzeRTdQuaA6DPkaOweYD+HXxpnrpEK9+k
+	 LZ8plqs8ZAwybNBcbx7D2MfDQDcmx4EFtP4xVqz8V0fpE7MZWlgURTyw3QM1lpg8C4
+	 c4/q0Cg6ll8X36W9nELuS2GSJEXULY+0aiJw9OaYNpC8dQNULJmOVkIouBu+a4CuPg
+	 +a62yAsaVThHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hans van Essen <hans@kilurion.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Dmitry Antipov <dmantipov@yandex.ru>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	erazor_de@users.sourceforge.net,
 	jikos@kernel.org,
 	benjamin.tissoires@redhat.com,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: asus: Resume the device before sending feature reports
-Date: Mon, 21 Dec 2026 12:06:11 -0500
-Message-ID: <20261221171316.1184659-1056-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: roccat: fix device access in roccat_release()
+Date: Mon, 21 Dec 2026 12:06:19 -0500
+Message-ID: <20261221171316.1184659-1064-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,328 +73,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hans van Essen <hans@kilurion.com>
+From: Dmitry Antipov <dmantipov@yandex.ru>
 
-[ Upstream commit 7c2f5e907f236844d147b09a4019f553488f7ffa ]
+[ Upstream commit b0a42af46363b65d6e5018d971189c4882d689c3 ]
 
-asus_kbd_set_report() sends a SET_REPORT control request through
-hid_hw_raw_request(). usbhid does not take a runtime PM reference for
-raw requests, so the request fails while the keyboard is runtime
-suspended. On a ROG Zephyrus G16 (GU605CW, N-KEY 0b05:19b6) with
-power/control set to auto, every deferred backlight change from
-asus_work() is lost:
+In roccat_release(), access the device using file-specific
+reader data rather than global array, thus preventing the
+case when original device was disconnected and a new device
+has connected using the same slot indexed by minor number.
 
-  asus 0003:0B05:19B6.0002: Asus failed to set keyboard backlight: -108
-
-Wrap the request in hid_hw_power(), as hidraw does, so the device is
-resumed for the write and can autosuspend again afterwards.
-
-Assisted-by: LLM
-Signed-off-by: Hans van Essen <hans@kilurion.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260902094551.200587-1-dmantipov@yandex.ru?part=2
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7c2f5e907f23` to the checked-out **Linux v7.3.6** tree. Its
-ASUS driver can lose a keyboard-backlight change whenever the USB
-keyboard is runtime-suspended. The author verified on the affected
-laptop that the patch restores brightness control and allows autosuspend
-afterward. The patch applies cleanly to v7.3.6, and the patched driver
-object compiled locally. [Original submission and hardware
-test](https://lore.kernel.org/linux-input/20261006-hid-asus-
-autosuspend-v1-1-0c3df3121063@kilurion.com/)
+I found enough to decide: the fix applies cleanly here, the HID
+maintainer took it on its own, and the author has already sent it to
+stable for older trees. Writing up the analysis.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `HID: asus`. Action `Resume`. The intent is
-  to wake the device before writing a feature report.
-- **1.2 Record:** The complete committed trailers are `Assisted-by:
-  LLM`, `Signed-off-by: Hans van Essen <hans@kilurion.com>`, and
-  `Signed-off-by: Jiri Kosina <jkosina@suse.com>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc`
-  trailers. The author’s test is documented in the submission.
-- **1.3 Record:** On a ROG Zephyrus G16 GU605CW with USB keyboard
-  `0b05:19b6` and `power/control=auto`, deferred brightness writes
-  failed with `-108` (`-ESHUTDOWN`). The commit identifies the missing
-  runtime-PM reference around the raw USB HID request. The commit body
-  gives no kernel version. The submission identifies the hardware test
-  kernel as v7.3-rc5.
-- **1.4 Record:** This is an explicit functional fix. The user-visible
-  failure is that the requested brightness never reaches the keyboard.
+**Step 1.1:** Subsystem is `HID: roccat:`. The verb is "fix". The
+claimed intent: `roccat_release()` should find the device through the
+file's reader rather than through the global `devices[]` array.
 
-### Phase 2 — Diff
+**Step 1.2:** Tags:
+- Reported-by: Sashiko (sashiko-bot, an AI review bot)
+- Link: the sashiko.dev review of the v1 series, part 2
+- Signed-off-by: Dmitry Antipov (author) and Benjamin Tissoires (HID
+  maintainer)
+- No Fixes:, Cc: stable, Tested-by or Reviewed-by.
 
-- **2.1 Record:** One file, `drivers/hid/hid-asus.c`, with 10 insertions
-  and 2 deletions. The single hunk changes only `asus_kbd_set_report()`.
-  `asus_raw_event()` appears in the hunk heading as context. [Local
-  helper](</home/sasha/linux-cve/drivers/hid/hid-asus.c:577>)
-- **2.2 Record:** Previously, after copying the buffer, the helper
-  immediately returned the raw `SET_REPORT` result. The patch first
-  requests `PM_HINT_FULLON`. A failed resume returns its error before
-  I/O. A successful resume is followed by the same raw request,
-  `PM_HINT_NORMAL`, and return of the raw request result, including on
-  transfer failure.
-- **2.3 Record:** The bug is a missing runtime-PM reference during I/O.
-  In this tree, USB HID maps `FULLON` to `usb_autopm_get_interface()`
-  and `NORMAL` to `usb_autopm_put_interface()`. Its raw `SET_REPORT`
-  path calls `usb_control_msg()` without acquiring that reference. [USB
-  HID power handling](</home/sasha/linux-cve/drivers/hid/usbhid/hid-
-  core.c:1285>) · [Raw USB write](</home/sasha/linux-
-  cve/drivers/hid/usbhid/hid-core.c:914>)
-- **2.4 Record:** The reference is balanced on every path that acquires
-  it. Allocation failure occurs before acquisition, and the existing
-  automatic buffer cleanup covers early returns. The principal
-  regression exposure is the shared helper’s other callers. All six run
-  from probe or deferred work in this checkout.
+**Step 1.3:** The bug: when a device is unplugged while its file is open
+and a new device takes the same minor slot, `release()` works on the new
+device. The commit text does not mention that, without slot reuse,
+`devices[minor]` is NULL after a disconnect. Release then takes the
+`-ENODEV` path, which leaks the reader and the whole `roccat_device` and
+prints a `pr_emerg`. I confirmed that from the code (Phase 2).
 
-### Phase 3 — Git history
+**Step 1.4:** It is labelled as a fix. In practice it also fixes a
+memory leak that happens every time a device is unplugged while open.
 
-- **3.1 Record:** Blame attributes the current direct-return spelling to
-  `43b3d1a95a58`. Inspection of `af22a610bc38` shows that it introduced
-  both the unguarded raw write and deferred USB keyboard-backlight work.
-  Release ancestry places that change first in v4.12. The reported
-  `0x19b6` device ID came later in `9a0b44fbfea1`. Both commits are
-  ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. The introduction
-  above was established from blame, the original diff, and release
-  ancestry.
-- **3.3 Record:** Relevant local history includes helper simplification
-  `43b3d1a95a58`, workqueue refactoring `47669bec44fe`, and worker
-  teardown hardening `dbd52e2e25ab`. The resulting worker still calls
-  the unguarded helper. The candidate is a standalone patch.
-- **3.4 Record:** The path-limited author search found this candidate as
-  Hans van Essen’s only matching HID commit in the inspected mainline
-  history. The local HID maintainers are Jiri Kosina and Benjamin
-  Tissoires. Kosina committed the patch. [HID maintainer
-  entry](</home/sasha/linux-cve/MAINTAINERS:11598>)
-- **3.5 Record:** No prerequisite was identified. The helper, both PM
-  hints, and the USB transport implementation exist locally. Differences
-  between this tree and the candidate’s parent lie outside the modified
-  helper.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1:** One file, `drivers/hid/hid-roccat.c`, +4/−9, all in
+`roccat_release()`. A small, surgical change.
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. It
-  found one revision, v1. The retrieved thread contains the submission
-  and Kosina’s upstream acceptance reply. Neither message raises an
-  objection or requests stable inclusion.
-  [Submission](https://lore.kernel.org/linux-input/20261006-hid-asus-
-  autosuspend-v1-1-0c3df3121063@kilurion.com/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  input/34rqnq66-8885-op7o-649q-43p893474qs6@xreary.bet/)
-- **4.2 Record:** The author sent the patch to Kosina and Tissoires and
-  copied `linux-input` and `linux-kernel`. Kosina’s reply confirms
-  acceptance. There is no separate reviewer endorsement in the thread.
-- **4.3 Record:** The author tested one GU605CW with
-  `power/control=auto` and `usbhid.ignoreled=1`. Before the patch, every
-  tested backlight change while suspended failed. Afterward, writing
-  `asus::kbd_backlight` woke the keyboard, applied the brightness, and
-  allowed it to suspend again after `autosuspend_delay_ms`. This is a
-  before-and-after hardware test by the reporter. [Hardware
-  test](https://lore.kernel.org/linux-input/20261006-hid-asus-
-  autosuspend-v1-1-0c3df3121063@kilurion.com/)
-- **4.4 Record:** The archive identifies a single `[PATCH]`. The
-  revision and author searches found no companion patch required for the
-  fix.
-- **4.5 Record:** Stable-list searches for the patch subject and for
-  `GU605CW` with `autosuspend` returned no matches. A control search
-  returned known v7.3.6 stable-list messages. No stable-specific
-  rationale was found in those searches.
+**Step 2.2:** Before the fix, release took `devices_lock` and looked up
+`devices[iminor]`:
+- If the slot was NULL: `pr_emerg`, return `-ENODEV`. The reader was not
+  removed or freed, and `open` was never decremented.
+- Otherwise it used whatever device was in the slot.
 
-### Phase 5 — Code semantics
+After the fix:
+- It uses `reader->device`, which `roccat_open()` always sets.
+- It does `list_del` under `readers_lock` and frees the reader.
+- It then takes `devices_lock` to decrement `open`, and either does
+  `hid_hw_close` or calls `roccat_free_device()`.
 
-- **5.1 Record:** `asus_kbd_set_report()` is the only modified function.
-- **5.2 Record:** Its six direct callers are `asus_kbd_init()`,
-  `asus_kbd_get_functions()`, `asus_kbd_disable_oobe()`,
-  `mcu_request_version()`, `asus_kbd_set_fn_lock()`, and
-  `asus_kbd_set_brightness()`. The first four are reached through probe
-  and initialization. The last two run in `asus_work()` after it
-  releases the worker spinlock. The local resume callback queues
-  brightness restoration. [Worker](</home/sasha/linux-
-  cve/drivers/hid/hid-asus.c:762>) · [Resume
-  callback](</home/sasha/linux-cve/drivers/hid/hid-asus.c:1387>)
-- **5.3 Record:** The relevant callees are `kmemdup()`,
-  `hid_hw_power()`, and `hid_hw_raw_request()`. USB’s PM get
-  synchronously resumes the interface and takes a usage reference on
-  success. Its put marks the device busy and releases the reference. A
-  transport without a `.power` callback returns success from
-  `hid_hw_power()`. [HID wrapper](</home/sasha/linux-
-  cve/include/linux/hid.h:1241>) · [USB PM get](</home/sasha/linux-
-  cve/drivers/usb/core/driver.c:1866>) · [USB PM
-  put](</home/sasha/linux-cve/drivers/usb/core/driver.c:1790>)
-- **5.4 Record:** The LED brightness sysfs write reaches the ASUS WMI
-  brightness callback, which notifies the HID listener.
-  `asus_kbd_backlight_set()` queues `BRIGHTNESS_SET`. The worker calls
-  `asus_kbd_set_brightness()`, which sends the feature report. On
-  failure it logs the error, and the worker frees the action without
-  retrying. This explains why the brightness change is lost. [WMI
-  listener dispatch](</home/sasha/linux-cve/drivers/platform/x86/asus-
-  wmi.c:1925>) · [HID queueing](</home/sasha/linux-cve/drivers/hid/hid-
-  asus.c:740>)
-- **5.5 Record:** `hidraw` uses the same power hints over its open
-  lifetime. The SteelSeries HID driver brackets an individual USB
-  control write with them. The ASUS driver also has separate raw reads
-  and a multitouch initialization write. The hardware report concerns
-  the keyboard feature-write helper. [hidraw](</home/sasha/linux-
-  cve/drivers/hid/hidraw.c:302>) · [SteelSeries control
-  write](</home/sasha/linux-cve/drivers/hid/hid-steelseries.c:477>)
+**Step 2.3:** This is a logic and lifetime bug, with a resource leak as
+a side effect. Since 2010, `roccat_disconnect()` has set `devices[minor]
+= NULL` (commit e6fa47af5542d only moved that line). So the `else
+roccat_free_device()` branch in release could never run, and every
+"unplug while open, then close" leaked the device and the reader. If the
+slot is reused, the closing file instead decrements the **new** device's
+`open` count, unlinks its reader while holding the new device's lock,
+and can call `hid_hw_close` on the new device while it is still open. A
+reachable sequence follows from the code:
 
-### Phase 6 — Local applicability
+1. A is open, then unplugged.
+2. B plugs in at the same minor, and B is opened (`open = 1`).
+3. A's file is closed, which drops B's `open` to 0.
+4. B is unplugged. Disconnect sees `open == 0` and frees B while B's
+   file is still open.
+5. Any read or poll on B's file is then a use-after-free.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The checked-out helper still sends the unguarded
-  request, and the USB device table matches `0b05:19b6` with the
-  keyboard-backlight quirk. [Local device table](</home/sasha/linux-
-  cve/drivers/hid/hid-asus.c:1716>)
-- **6.2 Record:** `git apply --check` passed against both the working
-  tree and the index. The hunk has an eight-line offset and needs no
-  edits. A temporary patched copy of `hid-asus.o` compiled against the
-  checkout’s prepared headers, including a build with the ASUS WMI
-  listener path enabled.
-- **6.3 Record:** The local helper, its callers, the USB transport, and
-  the path-limited history search show no equivalent fix protecting this
-  write.
+**Step 2.4:** The fix is obviously correct:
+- `reader->device` is always valid while the file is open, because
+  `open` is at least 1 for this reader, so neither disconnect nor
+  another release can free the device.
+- There is no new lock nesting: `readers_lock` is taken and dropped
+  before `devices_lock`.
+- `exist` and `open` are still read and changed under `devices_lock`,
+  the same lock `disconnect` uses.
+- The free path now runs only for a device that is no longer in
+  `devices[]`, so open, ioctl and report_event cannot reach it.
 
-### Phase 7 — Subsystem context
+Regression risk is very low.
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification. The
-  change is confined to the ASUS HID device driver. The failure is
-  directly visible to users of the affected keyboard.
-- **7.2 Record:** HID is actively maintained in this checkout. Its
-  latest 20 path-limited commits include fixes for ASUS, Wacom,
-  Logitech, and other drivers. The ASUS teardown fix is among them.
+## Phase 3: Git history
 
-### Phase 8 — Impact and risk
+**Step 3.1:** Blame shows the lookup in `roccat_release()` comes from
+206f5f2fcb5ff (2010, the original driver). The `devices[minor] = NULL`
+in disconnect came with e6fa47af5542d (v2.6.39). The bug is present in
+every tree.
 
-- **8.1 Record:** Exposure is hardware- and configuration-specific. The
-  demonstrated path requires the ASUS USB HID keyboard, its registered
-  backlight listener, and runtime suspension. The saved local `.config`
-  disables `HID_ASUS` and `ASUS_WMI`. The v7.3.6 source supports the
-  affected configuration.
-- **8.2 Record:** The trigger is an ordinary brightness change after
-  autosuspend. It was repeatable in the author’s setup. The LED sysfs
-  attribute defaults to mode `0644`, so direct writes require owner or
-  delegated access. The local WMI driver also handles physical keyboard-
-  brightness notifications. [LED attribute](</home/sasha/linux-
-  cve/drivers/leds/led-class.c:47>) · [Keyboard
-  notifications](</home/sasha/linux-cve/drivers/platform/x86/asus-
-  wmi.c:4716>)
-- **8.3 Record:** **MEDIUM severity.** A supported hardware control
-  repeatedly fails under the tested power policy. The documented outcome
-  is lost brightness updates and a logged transfer error.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The fix restores the failed operation while retaining
-  autosuspend. Its scope includes other ASUS keyboard writes, but the PM
-  calls run in sleepable contexts, the reference is balanced, and the
-  change is confined to one helper.
+**Step 3.2:** There is no Fixes: tag. In effect it fixes 206f5f2fcb5f,
+which is in this tree.
 
-### Phase 9 — Stable decision
+**Step 3.3:** Related commits:
+- d76994443eed0 (locking in connect/disconnect) and bbff0ccbff360 (free
+  buffered reports) are already in this tree.
+- Mainline later added 6569d814fa493 (atomic `exist`), be90794d15c6b
+  (kref) and 8343dd786b472 (poll locking). None of them has a Fixes: tag
+  pointing at this commit.
 
-- **9.1 Record:** Evidence for backporting includes the local defective
-  path, an exact device match, a before-and-after hardware test, a clean
-  application, and a successful object build. The limiting evidence is
-  one tested model and a shared helper. Runtime behavior on the exact
-  v7.3.6 build was not independently tested here.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules explicitly admit real user-visible hardware problems. [Stable
-  kernel rules](</home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9>)
+**Step 3.4:** Dmitry Antipov wrote the whole roccat hardening series.
+Benjamin Tissoires, the HID maintainer, applied this patch.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Balanced get/put on success
-  and error paths, plus the author’s hardware test |
-  | Fixes a real user bug | PASS | Failed writes and restored brightness
-  control on the GU605CW |
-  | Important issue | PASS | Repeatable loss of a supported hardware
-  function under autosuspend |
-  | Small and contained | PASS | One helper, one file, +10/−2 |
-  | No new feature or API | PASS | Uses the existing HID power interface
-  for an existing operation |
-  | Applies to this tree | PASS | Working-tree and index checks passed,
-  and the patched object compiled |
+**Step 3.5:** No prerequisites. `git apply --check` on v7.3.6 succeeds,
+and the surrounding code is the same as in mainline.
 
-- **9.3 Record:** This qualifies under the ordinary driver bug-fix rule.
-  It requires no device-ID, quirk-table, build, or documentation
-  exception.
-- **9.4 Record:** The tested benefit and direct applicability justify
-  taking the patch for v7.3.6.
+## Phase 4: Mailing list
 
-### Verification
+**Step 4.1:** `b4 dig -a` shows v1 to v6 of the series. The applied
+version is v5 2/3 (20260929065743.134635-3). Benjamin applied only 2/3
+("I took this one") and dropped 1/3 because of Sashiko concerns about
+that patch. Applying this one by itself shows the maintainer considers
+it standalone.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified `HEAD` from Git and the Makefile. A path-scoped, non-
-merge subject search located `7c2f5e907f23` on `origin/master`. `git
-show` verified the subject, body, author, committer, and trailers. |
-| 2 | Read the complete patch and `--numstat` output. Inspected the HID
-wrapper, USB request dispatch, synchronous control transfer, and USB PM
-get/put implementations. |
-| 3 | Used line-limited blame, original diffs, release-ancestry tests,
-and path-limited file, author, and subject history. These distinguished
-the original missing reference from later rewrites and confirmed the
-device-ID commit in `HEAD`. |
-| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
-both retrieved messages. Direct web access failed and direct archive
-HTTP requests returned 403. A standalone b4-library query also failed to
-initialize. The configured lore client completed the subject, hardware,
-and stable-list searches, including the positive control. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
-inspection to trace all six callers, the LED/WMI/worker path, USB PM
-behavior, resume callback, and sibling-driver precedents. |
-| 6 | Compared the local file with the candidate’s parent, searched for
-equivalent fixes, checked both normal and expanded patch context, and
-compiled the patched object in `/tmp`. Symbol inspection confirmed the
-WMI-enabled object retained the worker and report helper. |
-| 7 | Checked `MAINTAINERS`, HID Kconfig, the ASUS device table, and the
-latest 20 local HID commits. |
-| 8 | Cross-checked the author’s trigger and errno against the local USB
-suspend code, errno definition, LED attribute permissions, WMI
-notifications, worker error handling, and saved configuration. |
-| 9 | Read the checkout’s stable rules and weighed the verified
-functional failure against the shared-helper scope. **Unverified:**
-hardware execution of the patched v7.3.6 build and impact beyond the
-reported model. No matching keyboard was enumerated on the review host.
-|
+**Step 4.2:** The Sashiko review of v1 2/2 flagged "[Critical] Pre-
+existing logic flaw: `roccat_release()` incorrectly looks up the device
+via the global `devices` array … can corrupt the readers list and
+incorrectly alter the open count of the new device". Jiri Kosina
+replied: "I believe the issues that Sashiko pointed out with 2/2 are
+real". Sashiko's review of this patch (v2 2/4) found only pre-existing
+issues and nothing new.
+
+**Step 4.3:** The syzbot reports (d632e93ffcd1452bc61e,
+c492a9e154f81127551f) are KASAN use-after-frees in `roccat_open` and
+`roccat_disconnect`. All their crashes were on kernels without
+d76994443eed0, and the linux-next retest on 2026-10-04 showed no crash.
+So they are not attributable to this commit, and this tree already has
+d769.
+
+**Step 4.4:** It is part of a series, but it stands alone. The later
+kref and atomic patches are separate hardening.
+
+**Step 4.5:** The author posted "[PATCH 5.10/6.1/6.12 1/4] HID: roccat:
+fix device access in roccat_release()" to stable on 2026-11-24, as the
+first patch of their stable series.
+
+## Phase 5: Semantic analysis
+
+- `roccat_release()` is the `.release` file operation for
+  `/dev/roccat*`. It runs on every close.
+- Ten roccat sub-drivers use `roccat_connect()` and
+  `roccat_disconnect()`; disconnect runs from each driver's remove on
+  unplug.
+- Triggers: unplug while open (common for roccat-tools' event daemon, or
+  USB reset), or replug at the same minor. uhid can also create these
+  devices.
+- The same lookup-by-minor pattern is still in `roccat_ioctl`, but there
+  it is harmless because it does not change any state.
+
+## Phase 6: Local tree
+
+- The tree is v7.3.6.
+- The buggy code is present, with exactly the pre-image of the patch.
+- The patch applies cleanly.
+- The fix is not in this tree. It first appears in mainline in v7.4-rc1,
+  so newer trees have it.
+
+## Phase 7: Subsystem
+
+HID driver for Roccat peripherals. Peripheral criticality, but the
+hardware is widely used consumer gear. The subsystem has been actively
+hardened recently.
+
+## Phase 8: Impact and risk
+
+**Who is affected:** users of Roccat devices.
+
+**Trigger:** unplugging the device while its char device is open, a
+common action, with or without replug.
+
+**Failure modes:**
+- A memory leak of `roccat_device` (up to 16 buffered reports) plus a
+  KERN_EMERG console message on each such unplug.
+- When the slot is reused: corrupted open counts, unbalanced
+  `hid_hw_close`, and a possible use-after-free of the second device.
+
+Severity is medium to high.
+
+**Risk:** 11 changed lines and obviously correct. Very low risk with
+clear benefit.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- Fixes a real lifetime bug that has existed since 2010: a leak, plus
+  wrong-device state changes that can lead to a use-after-free.
+- Tiny.
+- Applied by the maintainer as a standalone patch.
+- Another HID maintainer (Jiri Kosina) agreed the issue is real.
+- The author has already sent it to stable for older trees.
+- Applies cleanly here.
+
+**Against:** the report came from an AI review rather than a user crash
+report, and there is no Tested-by.
+
+**Stable rules:**
+1. Obviously correct: PASS.
+2. Fixes a real bug: PASS.
+3. Important: PASS (leak on a common path, potential use-after-free).
+4. Small: PASS (+4/−9).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
+
+**Exception categories:** none apply.
+
+## Verification
+- [Phase 1] Read the commit message and tags with `git log -1
+  b0a42af46363b`. Reported-by is Sashiko; there is no Fixes: tag.
+- [Phase 2] Read `drivers/hid/hid-roccat.c` in v7.3.6. Disconnect sets
+  `devices[minor] = NULL`, so the release lookup returns NULL (leak and
+  `pr_emerg`) or a reused slot.
+- [Phase 3] `git blame`: the release code dates from 206f5f2fcb5ff
+  (2010) and the NULL assignment from e6fa47af5542d (v2.6.39).
+- [Phase 3] `git merge-base --is-ancestor`: d76994443eed0 and
+  bbff0ccbff360 are in this tree; b0a42af46363b is not. b0a42af46363b is
+  first in v7.4-rc1.
+- [Phase 3] There are no Fixes: references to b0a42af in `origin/master`
+  under `drivers/hid/`.
+- [Phase 4] `b4 dig -a`: series v1 to v6. The v5 thread shows Benjamin
+  applying only 2/3.
+- [Phase 4] v1 thread: Sashiko's "Critical pre-existing" finding and
+  Jiri Kosina's "issues … are real".
+- [Phase 4] syzbot pages: the crash kernels 93f51579e7df and
+  f6e7b42bf05b lack d769.
+- [Phase 4] lei: found the author's posting "[PATCH 5.10/6.1/6.12 1/4]"
+  of this fix to stable@ (2026-11-24).
+- [Phase 6] `git apply --check` on v7.3.6: applies cleanly.
+- UNVERIFIED: I did not compile or runtime-test the patch on this tree.
+  The change uses only existing symbols.
+
+The fix is small and obviously correct. It closes a leak that has
+existed since 2010, plus wrong-device refcounting on slot reuse, in code
+present in this tree, and it applies cleanly.
 
 **YES**
 
- drivers/hid/hid-asus.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/hid/hid-roccat.c | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 844f6e4b839a6..2610bc5222540 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -576,16 +576,24 @@ static int asus_raw_event(struct hid_device *hdev,
+diff --git a/drivers/hid/hid-roccat.c b/drivers/hid/hid-roccat.c
+index 5deb6da8d4f74..b3e69c79c4b43 100644
+--- a/drivers/hid/hid-roccat.c
++++ b/drivers/hid/hid-roccat.c
+@@ -211,24 +211,19 @@ static int roccat_open(struct inode *inode, struct file *file)
  
- static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
+ static int roccat_release(struct inode *inode, struct file *file)
  {
-+	int ret;
- 	u8 *dmabuf __free(kfree) = kmemdup(buf, buf_size, GFP_KERNEL);
- 	if (!dmabuf)
- 		return -ENOMEM;
+-	unsigned int minor = iminor(inode);
+ 	struct roccat_reader *reader = file->private_data;
+-	struct roccat_device *device;
+-
+-	mutex_lock(&devices_lock);
++	struct roccat_device *device = reader->device;
  
-+	/* The device may be runtime suspended, e.g. for a deferred backlight change */
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-+	if (ret < 0)
-+		return ret;
+-	device = devices[minor];
+-	if (!device) {
+-		mutex_unlock(&devices_lock);
+-		pr_emerg("roccat device with minor %d doesn't exist\n", minor);
++	if (WARN_ON(!device))
+ 		return -ENODEV;
+-	}
+ 
+ 	mutex_lock(&device->readers_lock);
+ 	list_del(&reader->node);
+ 	mutex_unlock(&device->readers_lock);
+ 	kfree(reader);
+ 
++	mutex_lock(&devices_lock);
 +
- 	/*
- 	 * The report ID should be set from the incoming buffer due to LED and key
- 	 * interfaces having different pages
- 	 */
--	return hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
--				  HID_REQ_SET_REPORT);
-+	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
-+				 HID_REQ_SET_REPORT);
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
-+	return ret;
- }
- 
- static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ 	if (!--device->open) {
+ 		/* removing last reader */
+ 		if (device->exist) {
 -- 
 2.53.0
 

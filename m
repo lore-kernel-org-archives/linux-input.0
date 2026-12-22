@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941573;
-	b=m3KtcAW/hnv8uSRsQsOkpUgz2y2iPU294PfhWLV7MUAH04wJ/Y9BWlw4hu0c35lfnhJQ
-	 /ldHZOsLkXRnsCSIwuyRbTN0Vrk2uv3RuGqlkyPBONWvHRmex92jOVISWwYf7vqaFK3gJ
-	 vcv9/r5otkpvqdfyvV+JfDDBiWFg1oGL7kN3LhCuNPXpL7HMhjdcTaq0oUvy5JIgBdlJx
-	 csI+WnizKoaIBPMdKte0yVhYvBmP0H7B3svky4x2Pk2C2eIkE6MwOB7qkRRE4a2BSMsrJ
-	 dXy1K1N6Qoif9upgcbPdcjOU+U0G/Ovvu5Nwex/WlriHNhY8Z8C7EQQNSofM4+BqrPg==
+	t=1797942208;
+	b=v3Khx8LazC05xNOb9QBKzRTatJIZcpIY+HgK8VLUtxJ8ZrOo510kcj1KC1uSgs1ohUf9
+	 rJF0N5ExiMkm4z6zHJ6zaHvuE9VnfP0AqpcdjTP3adJxYDc+i9iC9fDVLcW7pXSBVJnIs
+	 l6RdKt1pV6CyK2oVhR+he8TvfNuER2CXVSO2I+V3k1DbEue89rVotE8ZUQl6SAuOhFr9n
+	 taFZabis4LM338uZv0+Z4Ta2mG8lGTjacEFYmZ0TBq4P1riLdBhf16bs1ejbPVmBdf9C1
+	 usERsGb1mwchublFbFwZDbZqsd8DLhjyl4DOpUL39JKiXmpCGSkXPzdyMZv4O35Fs+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941573;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nBq4EZ8GL0qYD0fk0WQDoobj06ct/ZgtvD+q1bfWzgo=;
-	b=HBszj/cGv6XMXnmdAXcXfOa8QK15gJaAfwq2oR4o+umeT8sPqXnL4FqwfBVMsFe1vWW5
-	 PPai/uuzm9BDaYxQkOqgJiBA5q6vW+SCyR2SloiLYbJvvpsqTvwwOjlw03EjmStVjcgZ/
-	 hAUSUwyyUtHpCxbcuVHqDimCHmso4j3yncwxx7ofNSX0j9xUbUksr/SuK9XVYsRFPL4GS
-	 lcMQ+w5H8YtvwdQcdYdTBrSZJOUMyZA/+fM88hmbr7sn5XH9mraWD6SeO25sGddQQ5qLe
-	 vk7jF6gHyLQl446P8vpGRHUXtTxpdf80bSctCs2TJzBvi7oW2YXy5kJ5vk01o+JwU1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942208;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EK+oUF4g4KriDu3ede5mbbX7XoKG9g3gC3aHI8gEZXc=;
+	b=W9t38E5kCe/XEXa6fRmi2+SILpxqLlIonCiKeeVNZoKzkYnCNm2JmyVeFDEVUZNPtbRD
+	 P+pO6/Qlamp+5LXmcqh0VO9MLsfi2KSXsmcXii+SSxZU39eSHfJjDLrrrloK1cTF14Yzs
+	 zToxLE+3IMErjXLVkGi3VqjydyZgngHQzDDk6oyd8gaMl513qwVwfBuC4pqbGXhoTM6/0
+	 iMvLM/LlUFgOA/5y1KDys+vgZimgLLCn7QxSN8fNrdYXREkM0tzoeNBc5VIfq+liK/GSP
+	 ZeBAeSGK5ZZyIdis05QtwhmvxXzeA1fgxOT8BlT6OYjI7eKmqQQwcIpmPvcLxOpkobA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELACChT5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6ZUQxHU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801C9606A31A
-	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 12:12:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C060606A334
+	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 12:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELACChT5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DF61F000D9;
-	Tue, 22 Dec 2026 12:12:52 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6ZUQxHU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E021F000DA;
+	Tue, 22 Dec 2026 12:23:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797941573;
-	bh=nBq4EZ8GL0qYD0fk0WQDoobj06ct/ZgtvD+q1bfWzgo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ELACChT5SOQNQ1XOU8Ta/qY4QB73ZPrkxCvuSxwPmYtLcAc/gSExooMoZoi1ucpLj
-	 KEM6N5D4uiprGBZjYCTjT/aVubK+Cd+adp2iq2czrW0P/KGJyQdNdPAJXde+bX5n2B
-	 fSsKaUBuzjWBCTgA7g+JhTLFe+g4UDvdSxE1knFsJjthdwmXkRHn/hPmPCniddiNqq
-	 upc7LKeLEBGlcqoqFyBWUEDECzwcl47koI16GEAaylbP7462R7xyLFCTjZ04mcIk35
-	 KDpg+zM6OuF6dUk7fZ3WLEt2vSraMjCI+znGCabWT6y2rmq616sRxq/RohaBJDlrcC
-	 TNiq2hs0oLNog==
-Message-ID: <sashiko-outbox-284244@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] HID: amd_sfh: Add interrupt quirk for HP ENVY x360
- 13-ay0xxx
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?TWFudGFzIE1pc2nFq25hcw==?= <mantas.misiunas1212@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261222120712.39442-3-mantas.misiunas1212@gmail.com>
-References: <20261222120712.39442-1-mantas.misiunas1212@gmail.com>
- <20261222120712.39442-3-mantas.misiunas1212@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797942208;
+	bh=EK+oUF4g4KriDu3ede5mbbX7XoKG9g3gC3aHI8gEZXc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=M6ZUQxHUURgdZaOQMkD2meQIqtqswSHRCk165KRoNK9daMMBa0e/Cxwez+iyxov1U
+	 MNI+WPRLXf7+UOx2ryvhkZptP6k1c4ZKoLNzfbEJ06FwSligc1a0n6XazMM2vhI2db
+	 pU+M8D6yi3Va+vo63ILh8yOcENxDmEFyCRCF0HWHrO542+6dvQ6riiX4XnkK0nPYQ1
+	 LKrZGu9ywajk7SGk6P+NEWKTYh6O9gQjSC+MdR1mik5ANRJuLyZ4D8/XgmHy8/JeVH
+	 lW0s2i8YaiNmtAdZGoLW4GJL+tfScLDJpdjyqO0idiSMJYQOJILvZsVevc1nKOrElg
+	 qOL1aQDD3saVQ==
+Message-ID: <c57f08c0-5560-4437-a9e6-967acd7aff25@kernel.org>
+Date: Tue, 22 Dec 2026 13:23:25 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,44 +51,70 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:12:51 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] HID: input: Update stale Elan battery quirk comment
+To: as211303@gmail.com, Jiri Kosina <jikos@kernel.org>,
+ Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org
+References: <20261221-fix-elan-battery-comment-v1-1-5e73e227cc53@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261221-fix-elan-battery-comment-v1-1-5e73e227cc53@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] HID: amd_sfh: missing Fixes trailer for commit b300667b33b2
---
+Hi,
 
-commit 0315a0cbb1b042ff26af30598180ec902aaea273
-Author: Mantas Misi=C5=ABnas <mantas.misiunas1212@gmail.com>
+On 22-Dec-26 00:19, Artur Serhieiev via B4 Relay wrote:
+> From: Artur Serhieiev <as211303@gmail.com>
+> 
+> Commit 227312b4a65c ("HID: input: Add HID_BATTERY_QUIRK_DYNAMIC for
+> Elan touchscreens") switched the generic Elan I2C and USB entries in
+> hid_battery_quirks[] from HID_BATTERY_QUIRK_IGNORE to
+> HID_BATTERY_QUIRK_DYNAMIC, but left the comment directly above them
+> saying they set HID_BATTERY_QUIRK_IGNORE.
+> 
+> Update the comment to state that Elan touchscreens use
+> HID_BATTERY_QUIRK_DYNAMIC and only mark the stylus battery present
+> once a valid battery report or charge status is received.
+> 
+> Signed-off-by: Artur Serhieiev <as211303@gmail.com>
 
-> HID: amd_sfh: Add interrupt quirk for HP ENVY x360 13-ay0xxx
->
-> On the HP ENVY x360 Convertible 13-ay0xxx (Ryzen 7 4700U) no sensor is
-> usable, because the driver gives up during probe:
->
->   pcie_mp2_amd 0000:04:00.7: Failed to discover, sensors not enabled is 0
->
-> As on the other machines in dmi_sfh_table, the hub does not report the
-> sensors as enabled while the interrupt disable bit is set in the command.
-> Add the machine to the table.
->
-> With this and the sensor mask override for the same machine, the
-> accelerometer reports live data and the screen rotates in all four
-> orientations.
->
-> The change was written with the help of an AI coding assistant (Claude
-> Code, Claude Opus 5.6), and tested on the affected hardware by the
-> submitter.
->
-> Signed-off-by: Mantas Misi=C5=ABnas <mantas.misiunas1212@gmail.com>
+Thanks, patch looks good to me:
 
-[Severity: Low]
-This fixes a sensor-enable regression caused by setting the interrupt
-disable bit on MP2 v2 sensor commands.  Should this include:
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-  Fixes: b300667b33b2 ("HID: amd_sfh: Disable the interrupt for all command=
-")
+Regards,
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222120712.3944=
-2-1-mantas.misiunas1212@gmail.com?part=3D2
+Hans
+
+
+> ---
+>  drivers/hid/hid-input.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+> index 20d4cd8a6..9e34760e2 100644
+> --- a/drivers/hid/hid-input.c
+> +++ b/drivers/hid/hid-input.c
+> @@ -403,8 +403,9 @@ static const struct hid_device_id hid_battery_quirks[] = {
+>  	{ HID_I2C_DEVICE(USB_VENDOR_ID_ELAN, I2C_DEVICE_ID_SURFACE_PRO_12IN),
+>  	  HID_BATTERY_QUIRK_IGNORE },
+>  	/*
+> -	 * Elan HID touchscreens seem to all report a non present battery,
+> -	 * set HID_BATTERY_QUIRK_IGNORE for all Elan I2C and USB HID devices.
+> +	 * Elan HID touchscreens expose a stylus battery even when no stylus
+> +	 * is in range; use HID_BATTERY_QUIRK_DYNAMIC so it is only reported
+> +	 * as present once a valid battery report or charge status is received.
+>  	 */
+>  	{ HID_I2C_DEVICE(USB_VENDOR_ID_ELAN, HID_ANY_ID), HID_BATTERY_QUIRK_DYNAMIC },
+>  	{ HID_USB_DEVICE(USB_VENDOR_ID_ELAN, HID_ANY_ID), HID_BATTERY_QUIRK_DYNAMIC },
+> 
+> ---
+> base-commit: 05d8c8475bbbe25471dce23ae7198321c11dc6fc
+> change-id: 20261221-fix-elan-battery-comment-c4dc8fa0deed
+> 
+> Best regards,
+> --  
+> Artur Serhieiev <as211303@gmail.com>
+

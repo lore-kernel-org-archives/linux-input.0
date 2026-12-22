@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797968426;
-	b=1ZpIT5K7O5qfhDeHX5eWoz1BPnk3PR1DhZCaPmWxmdfvMyT4vcOj/KGj45e0uic2/vvP
-	 RjBGsxdWUYM7PpCxRoY6m/4HxXhyeF40ignNf1uIQOJWhZjNbAP8HXTqXGBs+si1l2B1d
-	 4C6YWlFKKZpS8mMjVjGgm+VKcWnkWjKy043vXFoNv5R+23Nxfl95mnUnA8MOCY9zNmPZx
-	 Asg0O5yk7pNgzlqhiGacL4lJJdGdWpSedKnvzNStZ0CB3tYddHGR+cjRoK0YC+C5LlJHp
-	 pFTRJ+TpyodzZmTIPVCk8Jpe7SSAEd3Q3/w6WwZml0kpBYBwflCjpJltjiGr7QvhnoQ==
+	t=1797968764;
+	b=LPZztOjUpoC39l9ZIhv/roPA1R7/jp037CTVCHTVF4BcoRbu7+lrndC+lev6igArXosR
+	 RsPh6NMO/cCLRmUERDg7YGhDshnQmZHbLbTC5bCUuKTs5Vcjdijr+gjQtik3EUBDFwUOT
+	 Q4jjKa+4YvZJt6jKBpLmz8bubTI1eJrNDrwTRdsoQLh0UVfHH4nJm9lGayuzEcbwXCr2e
+	 7hhA4D1M1wxOkJC4KGrKBHWiJkFJ6Che1LBnfRRC4l5uJGcjHDM64juA37Y8JnT4Q9ZT0
+	 0pU0pxi0yE7JZBtW3vjRa2+cogrqmuTpI5WDBze/W1SD1zrOWCJErEgrwulzhsu2PAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968426;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=kcB+ofAubfBaTBQEzbNYCNiKYbDUnePLs/YyAZ7Ptmc=;
-	b=jndL7REXedHdZRn6Q0+bu7Qchj9Un6qgfXZiBQs3FBfS2Flsdq00bfYWytOIYxm5wG1c
-	 f4ucv4aeIt/rsi0fVy+ky+Npd200oc3CPx9reSHaicEuAKime3QBjqXT6OIjaN4/BKQ4n
-	 QrQ2KTugCNLbkS+GwpsyYfk3hHwVgtusO4Nq8CmYY+h2yC+OYIyKtsLqdVwAqQ3dmRqTk
-	 PBYl3mNWeEBLqvRgvu83q/fyV74DVS871HeVaAqiyuvIWuJ/FaHBKL8ur+xY2F9z69rbA
-	 wA1GAe8Diqk0hmTl0OQ/sugUYoi4vL4+2j5oLjRbknGphTdih/R13S1KHJVzO6o5liw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797968764;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qZla/cTzukJn7CgyT3PJOnrUrDuWjZFAHnSzuE5imSQ=;
+	b=rX772b2bnJNTzAine5Z8xk4GC9SX4MVIBdHoZ+dr3ZqeEZtddgSv1M7Yt4grB1O9ieSg
+	 UWOG5Lfd/34cwYbUb9YXTanTMEczAydqoYabRTlDP6WBkMkPblF9GjfH3y5O/EebivNjq
+	 kz3PkNCgkIPmfmoXyU9r2+IDE8nRcseMicvrSD/pYGZCC5WV6RHLflRmgVWESpzJJBS45
+	 kl0ms5nbtidV+liwmQvQBJSa+uZtM2uFzZleWs7Y0pwjkwz401lM9uvSBfFCjY7RnP4aB
+	 o8ntte89XoHGoGbDR6C7BeQveM6tssx5VFAY162rjgD9Kv8Ayq+OZ81BwSv8ZIs/hMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=TYD2oMgH;
-	arc=none smtp.remote-ip=44.246.1.125
-Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksxw+fLp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0789C606A31A
-	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 19:40:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0789C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC29606A31A;
+	Tue, 22 Dec 2026 19:46:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=TYD2oMgH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797968426; x=1829504426;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=kcB+ofAubfBaTBQEzbNYCNiKYbDUnePLs/YyAZ7Ptmc=;
-  b=TYD2oMgHOyI/Tx2L0gHBUeUdlquSEEyi9squatLJgYSCowWPvXWrHyUK
-   BsWMggCE3kxINfiKHmeLCmIbp4TxAnUFdz/3uv3xjJauHxJWZsWBNf+mD
-   /G7RLIC+A+dxoaVBmojryENS2He9+Vs+9QmbWJLs4gFmOO3GoZvacQMtd
-   YiqMzy6vFK8yl3KGhpcJfbF7YiJ2VW2DJzqidcLEnXwrIt70n6yR4EZ3L
-   p8/jj6xs4AZwLCP+J3yDYKOD2E4zbZM1roIPvBD97OOOh7V0nwrJiRWIU
-   GQ9exA7PWK4/wL5cQFzHkIj2tVc6aG7N26PKWABRYRsBjhtFl3iG3s092
-   g==;
-X-CSE-ConnectionGUID: yi9AEOYFQieg6xfjPQXPsQ==
-X-CSE-MsgGUID: OEMGxxzEQqKuAPeQeX/F9w==
-X-IronPort-AV: E=Sophos;i="6.29,121,1794873600"; 
-   d="scan'208";a="37711710"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 19:40:23 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:3082]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
- id 0c980e9b-07a3-4ae9-ac46-6a195e0d1bba; Tue, 22 Dec 2026 19:40:23 +0000 (UTC)
-X-Farcaster-Flow-ID: 0c980e9b-07a3-4ae9-ac46-6a195e0d1bba
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.217) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 19:40:23 +0000
-Received: from [10.169.155.87] (10.169.155.87) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Tue, 22 Dec 2026 19:40:23 +0000
-Message-ID: <c19fbe1d-d739-436e-ae05-e49fb09ea237@amazon.com>
-Date: Tue, 22 Dec 2026 12:40:22 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksxw+fLp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9091F000D9;
+	Tue, 22 Dec 2026 19:46:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797968764;
+	bh=qZla/cTzukJn7CgyT3PJOnrUrDuWjZFAHnSzuE5imSQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ksxw+fLps+Q/tc3i4kbo7GeVySJDbCVOFF+1t2waahX/hknk+oPEkW8zwfLJ9kCsH
+	 Fq45hUZY/9MMNo4hoI6DcClbzjbkSyZ3RIMP3pgtqe2SnqQTYSmK8k0eWtdPbH3axT
+	 Hv0ii18hRdnbjey70a83q2uid+e+nEhiPLHSILLqIWSNmIKwN7MZyALjf043MY+M/f
+	 SmeTi/PMEHxvWfSAwvEZsd3yGg+aCjZjouGJTBg4o4vs7qtmszCbZKYCUaiqiHiZz2
+	 vQqDSWTmThDpw+hz2Or48KTuskY0WivbFF71kV6lcEO4EOiRq8S5bclixDPpTJjg6j
+	 cGW947cnC0Olg==
+Message-ID: <sashiko-outbox-284887@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 01/20] HID: bpf: add KUnit tests
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Benjamin Tissoires" <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-1-dae7bfb60e48@kernel.org>
+References: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
+ <20261222-wip-hid-bpf-fixes-v1-1-dae7bfb60e48@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -76,57 +60,49 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] HID: core: include product version in the uevent
-To: Matteo Bruni <mbruni@codeweavers.com>, Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>, David Rheinsberg
-	<david@readahead.eu>
-CC: <linux-input@vger.kernel.org>, Alex Henrie <alexhenrie24@gmail.com>
-References: <20261217165320.7357-1-mbruni@codeweavers.com>
-Content-Language: en-US
-From: Alex Henrie <dhenrale@amazon.com>
-In-Reply-To: <20261217165320.7357-1-mbruni@codeweavers.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Date: Tue, 22 Dec 2026 19:46:04 +0000
 
-On 12/17/26 09:53, Matteo Bruni wrote:
-> Currently userspace can't recover the device version for UHID devices
-> via the udev API. Compared to e.g. a USB game controller, starting
-> from the HID device, one can recover the version from the PRODUCT
-> uevent of the parent USB node; there's no such parent for a UHID
-> device.
-> 
-> This is going to be used by Wine, to be able to report the HID device
-> version for UHID devices. You can find the corresponding Wine patch at
-> https://gitlab.winehq.org/Mystral/wine/-/commit/5c2d90f7a4d13c92b10b5c4d82171d22951ea32b
-> 
-> Signed-off-by: Matteo Bruni <mbruni@codeweavers.com>
-> ---
-> v2: Make an explicit mention of the udev API.
-> ---
->   drivers/hid/hid-core.c | 4 ++++
->   1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-> index 4a47deb9d833..918db22e8310 100644
-> --- a/drivers/hid/hid-core.c
-> +++ b/drivers/hid/hid-core.c
-> @@ -3004,6 +3004,10 @@ static int hid_uevent(const struct device *dev, struct kobj_uevent_env *env)
->   			return -ENOMEM;
->   	}
->   
-> +	if (add_uevent_var(env, "PRODUCT=%x/%x/%x/%x",
-> +			   hdev->bus, hdev->vendor, hdev->product, hdev->version))
-> +		return -ENOMEM;
-> +
->   	return 0;
->   }
->   
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: bpf: missing HIDRAW and HID_GENERIC=3Dy dependencies for
+  HID_BPF_KUNIT_TEST
+--
 
-I tested this kernel patch together with the proposed Wine patch and
-confirmed that Wine got the correct device version number from a
-UHID-emulated gamepad.
+commit 0ee8fd5f3965c75aa41322c0ddf63ea20d0e349e
+Author: Benjamin Tissoires <bentiss@kernel.org>
 
-Tested-by: Alex Henrie <dhenrale@amazon.com>
+HID: bpf: add KUnit tests
+
+This commit adds a built-in KUnit test suite for HID-BPF that registers a
+fake vendor-defined HID device and exercises the HID-BPF context and
+kfuncs directly from C.
+
+> diff --git a/drivers/hid/bpf/Kconfig b/drivers/hid/bpf/Kconfig
+> index d65482e02a6c2..d4d9cc4bd904e 100644
+> --- a/drivers/hid/bpf/Kconfig
+> +++ b/drivers/hid/bpf/Kconfig
+> @@ -13,4 +13,16 @@ config HID_BPF
+> =20
+>  	For documentation, see Documentation/hid/hid-bpf.rst
+> =20
+> +config HID_BPF_KUNIT_TEST
+> +	bool "KUnit tests for HID-BPF" if !KUNIT_ALL_TESTS
+> +	depends on HID_BPF && HID=3Dy && KUNIT=3Dy
+> +	default KUNIT_ALL_TESTS
+
+[Severity: Medium]
+Should HID_BPF_KUNIT_TEST also depend on HIDRAW and HID_GENERIC=3Dy?
+
+hid_bpf_test_create_device() asserts hdev->driver is non-NULL right after
+hid_add_device(), expecting hid-generic to bind synchronously when this
+built-in suite runs at boot.  Because HID_BPF_KUNIT_TEST defaults to
+KUNIT_ALL_TESTS, it can be enabled when HIDRAW is n or HID_GENERIC is m.
+
+When HID_GENERIC is not built-in, it is not registered on the HID bus yet.
+When HIDRAW is disabled, hid_connect() fails with -ENODEV because no other
+listener claims this BUS_VIRTUAL vendor-defined device.  Either way,
+hdev->driver stays NULL and the test fails at boot.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-wip-hid-bp=
+f-fixes-v1-0-dae7bfb60e48@kernel.org?part=3D1

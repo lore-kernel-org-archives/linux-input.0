@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960658;
-	b=2Y3pqkaafWH3krU3VPZMoaFKh5VwiJS9AU5Zrvhdf07gUQZhnbPrRWauYmUmnMtN6bgI
-	 DFvETT3fpsT0i9gb5MHeUF5ORobD5SxXYRSsli125KBuAvplNlnPgNqlNV6OCmP2ZWfVr
-	 GoeI7DMfDGifYEXLYnBCyMAaWIZtxD2+7Hm+mKL8mWebPVia76RDahyC7cLH5j/vToS1n
-	 DPK3/JzHxCNTj7cu3f1B5OYLQ7alsBd3HKJ0wTRl6eHue+jD7G3cUb9tH6/i7BrMj1oMK
-	 RwuHpT7rydyr+qyUPyEAKlBvspg+wqj+9yDI00LYbtvdixo2bxWFg0HtzBR2dgNUywA==
+	t=1797961109;
+	b=YU2ZCbVugrZZEfY/DhuwOpjm/Sgz0PVHbKH09KK4YPZqo82Dmba32nBbWTC5XOd567ZR
+	 XnV8A8gfj1GI+aIATCILapy2obdOBDUxa++b1mN86VkfedQ3mmThPKKMKqEQ8hJbU0HlC
+	 sIdyjd0sGeUup6GXOGXQ+8c8/aHqrdkRTKCvomSWNQbNKnIWTEF/mWcPY5N28qmXy7McR
+	 zyVp7xST9vzuyEkNpxzHxcXROOeoJl2pKhDfqd399h6s9MoRQO/J8XbPU5lPJyPJxwmgG
+	 sumYPSi+WMathNhKikAH8Hz/6GQUITpq4FX/cwhVuUzuFim9w+qigc/H+6NsYHXwMWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797961109;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=l3vBaY5nzUhpGbMudBzjlL4AgZglpnBCgZi5fXMH6C4=;
-	b=cXxSzIsQCTsJ3pR3YKSxqoBNlzvIuK/jXEOuAR0+gVp20Flly4cf1TzIGN74ANCX17sK
-	 jOUWSWeo5o/l8QhPrwXuRepBNySn8xjSse1y5oin13VWFe4IQq2YksFO+a2lt1P7tLcjT
-	 pXQk/NtpqBAs2A2y/IRkliGjEHZRuEUOX97kLEdKhyhCTd2DQZyorQRHTiJI5khGg4Okq
-	 7ijtSv5SHNdr7a1yweSiX49Z11osxM6ExFou5jhQEp0CRJbtCIxLnken/pATq0M0njHaL
-	 4CVF5eGGJmdJkX7rfmUzbZVw7e25qLKfOpjfwlmGm4hGOw4vwC+/dtnPaUYW5roXOpg==
+	bh=7KsthPoRvabzDqoCDxfb1GylA/nc15U8s+lzwv5e3cY=;
+	b=2DIJ+LU8ZA0IBuE4/KfbggXgcwvXgJc7cpKSU3MAWi3rLkbT1/I2+x+53QH6UPWowTKM
+	 bn87m24rCHBZJRfJ1kv4Mz68kOPibNe8tzx1CS+iC7y9MRsQ4qaCeJm3hbgOByEHMH8gR
+	 a/kMxaCGH4VBHsk7Btxq+NIFTzimMQfb36lZrCkRLF1IUvHyZo4egWjgKCxrrVmCZM5O7
+	 QP3sQW7g6ifDYCbx5p40dgDdzHCgFL8sfYhUzMPwRHAMM2uTnZidI4MxTglnGImoWcck2
+	 CKVODKvdGa+ChNG9xBuXGwUmjnXjnh0G7HgO5+xqrvgYrynvdYiJcaKct8k2TSQAz0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrtC03r2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J2bNa5/l";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7FC606A31A;
-	Tue, 22 Dec 2026 17:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB08606A31A;
+	Tue, 22 Dec 2026 17:38:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrtC03r2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1199D1F000DA;
-	Tue, 22 Dec 2026 17:30:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2bNa5/l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED83A1F000DA;
+	Tue, 22 Dec 2026 17:38:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797960658;
-	bh=l3vBaY5nzUhpGbMudBzjlL4AgZglpnBCgZi5fXMH6C4=;
+	s=k20260515; t=1797961109;
+	bh=7KsthPoRvabzDqoCDxfb1GylA/nc15U8s+lzwv5e3cY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PrtC03r2kcXJfiJKLIQcgbS7fzAiVxqbDYjbcUQ/zKBMs7pCkdOOc0JdRF9WoAt+E
-	 QXwIWyWwvUhm1w7+89e/moe3Jlm+zXNruq/P+XAxWstrbu9kPaEnESroJPxlnxo2hp
-	 QfBjVPTFa0kpuS3EksF5BSBer4i8UVrz2/UHNfvYFmoPeZ5UT87dTY1iVV+gXCDaZU
-	 MvGV5y1U+yqf9WoEGmBE+D9MA35xQlpO8DanGN7m+42vzzy//QqyDZPeBTlH1b6IjJ
-	 EZ4NTrfMQpUDh47c6B+geGqXJ0oYQkaafB2s0ZqLiH+cdcH+HahrnN4szGZPnh7gtn
-	 /UjQTe2CFV0+g==
-Date: Tue, 22 Dec 2026 17:30:48 +0000
+	b=J2bNa5/lGY6qHrM5+mrneiVcJOOba6lvw02pPwRmcG7/YMqtwPbdC4be5EwDfsVUO
+	 EoaM9iew7BLbpSUY5R6K6UYzeEkfQTmdTaCGNalP/6bkRdFbQfn5doNumLNgvZHKyG
+	 SKaIAVhEhvq/NyKAc0c62yu1jUhyiCjeHFeBlEDmrjLYBtB63lnNzTgHenMSG9MBhs
+	 7/Y+Gs0y21ZdbCjA/+tDJr/L2WdTrU8Pp1HEqali+bQQKFnZqSjWt7JqL7C24k2nDj
+	 AkbcOBb1yIRl9rcPqyhWw8VEyslII3yeCeEOgYouNVyBCWdSVxukMDKyqNDBX5jSFD
+	 xp1YWlhGXUYKg==
+Date: Tue, 22 Dec 2026 17:38:20 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Ignacio Gallegos =?UTF-8?B?U8OhbmNoZXo=?= <igallaecus@gmail.com>
 Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jiri Kosina
@@ -48,12 +48,12 @@ Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jiri Kosina
  <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
  Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
  linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] HID: hid-sensor-hub: Reject feature values that
- don't fit in the field
-Message-ID: <20261222173048.5572cd6d@jic23-hlaptop>
-In-Reply-To: <20261222094123.30757-2-igallaecus@gmail.com>
+Subject: Re: [PATCH 2/3] iio: hid-sensors: Apply the unit exponent to the
+ report interval
+Message-ID: <20261222173820.31f6c0cb@jic23-hlaptop>
+In-Reply-To: <20261222094123.30757-3-igallaecus@gmail.com>
 References: <20261222094123.30757-1-igallaecus@gmail.com>
-	<20261222094123.30757-2-igallaecus@gmail.com>
+	<20261222094123.30757-3-igallaecus@gmail.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -67,80 +67,95 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, 22 Dec 2026 10:41:21 +0100
+On Tue, 22 Dec 2026 10:41:22 +0100
 Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com> wrote:
 
-> When a value is too large for an unsigned field, hid-core logs a warning
-> and sends the low bits. For signed fields hid_set_field() returns an error
-> instead.
-
-Any idea why they are treated differently by hid_set_field()?
-
-
+> HID sensors can declare the report interval in seconds with a Unit
+> Exponent. HUTRR39b describes milliseconds that way, as seconds with an
+> exponent of -3. The code that handles seconds ignores the exponent, so it
+> would take an interval of 200 ms as 200 seconds.
 >=20
-> Every value that the sensor drivers write goes through
-> sensor_hub_set_feature(), so this affects the report interval, the
-> sensitivity, the report latency and the custom sensors. For example,
-> writing a sensitivity of 70000 to a 16-bit field sets it to 4464 and
-> returns success. If the low bits are 0, the sensor gets a 0, which selects
-> the default in the case of the report interval.
+> This doesn't happen today because HID_USAGE_SENSOR_UNITS_SECOND has the
+> wrong value and never matches such a descriptor. Reading the sampling
+> frequency fails instead, and writing it sets the interval to 0. Handle the
+> exponent before fixing the constant.
 >=20
-> Return an error for unsigned fields too. The check only looks at the size
-> of the field and not at its logical range, because there are sensors that
-> adjust values out of that range themselves.
+> The interval and the frequency are the inverse of each other, so use the
+> same calculation to read and write the sampling frequency. This replaces
+> simple_div(), which only kept one digit of the fraction. For example, an
+> interval of 300 ms is now 3.333333 Hz instead of 3.3 Hz.
 >=20
+> When limiting the interval on power on, set it through the sampling
+> frequency, so that the exponent is taken into account there too.
+>=20
+> An interval of 0 selects the default of the sensor. Until now it was also
+> written when the unit was not supported, or when the frequency was too
+> high to be expressed as an interval. Return an error in those cases. A
+> frequency of 0 still selects the default.
+>=20
+> Link: https://usb.org/sites/default/files/hutrr39b_0.pdf#page=3D67
 > Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
+A small thing inline.
+
+Also sashiko failed to apply this. Probably a base issue or missing
+dependencies.
+
+https://sashiko.dev/#/patchset/20261222094123.30757-1-igallaecus%40gmail.com
 > ---
->  drivers/hid/hid-sensor-hub.c | 19 +++++++++++++++----
->  1 file changed, 15 insertions(+), 4 deletions(-)
+>  .../hid-sensors/hid-sensor-attributes.c       | 109 ++++++++++--------
+>  .../common/hid-sensors/hid-sensor-trigger.c   |  15 +--
+>  2 files changed, 68 insertions(+), 56 deletions(-)
 >=20
-> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-> index 81c8e72..8ec0ba1 100644
-> --- a/drivers/hid/hid-sensor-hub.c
-> +++ b/drivers/hid/hid-sensor-hub.c
-> @@ -187,6 +187,17 @@ int sensor_hub_remove_callback(struct hid_sensor_hub=
-_device *hsdev,
->  }
->  EXPORT_SYMBOL_GPL(sensor_hub_remove_callback);
-> =20
-> +static int sensor_hub_set_field(struct hid_field *field, unsigned int of=
-fset,
-> +				__s32 value)
-> +{
-> +	/* hid-core rejects these for signed fields, but truncates the others */
-> +	if (field->logical_minimum >=3D 0 && field->report_size < 32 &&
-> +	    (u32)value >=3D BIT(field->report_size))
-> +		return -EINVAL;
-> +
-> +	return hid_set_field(field, offset, (__force __s32)cpu_to_le32(value));
-> +}
-> +
->  int sensor_hub_set_feature(struct hid_sensor_hub_device *hsdev, u32 repo=
-rt_id,
->  			   u32 field_index, int buffer_size, void *buffer)
+> diff --git a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c b/dri=
+vers/iio/common/hid-sensors/hid-sensor-attributes.c
+> index cb77136..dea05ed 100644
+> --- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
+> +++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
+> @@ -5,7 +5,7 @@
+>   */
+>  #include <linux/module.h>
+>  #include <linux/kernel.h>
+> -#include <linux/time.h>
+> +#include <linux/math64.h>
+>  #include <linux/units.h>
+
+>  s32 hid_sensor_read_poll_value(struct hid_sensor_common *st)
 >  {
-> @@ -209,8 +220,8 @@ int sensor_hub_set_feature(struct hid_sensor_hub_devi=
-ce *hsdev, u32 report_id,
->  	buffer_size =3D buffer_size / sizeof(__s32);
->  	if (buffer_size) {
->  		for (i =3D 0; i < buffer_size; ++i) {
-> -			ret =3D hid_set_field(report->field[field_index], i,
-> -					    (__force __s32)cpu_to_le32(*buf32));
-> +			ret =3D sensor_hub_set_field(report->field[field_index],
-> +						   i, *buf32);
->  			if (ret)
->  				goto done_proc;
+>  	s32 value =3D 0;
+> +	u64 msecs;
+> +	int exp;
+>  	int ret;
 > =20
-> @@ -220,8 +231,8 @@ int sensor_hub_set_feature(struct hid_sensor_hub_devi=
-ce *hsdev, u32 report_id,
->  	if (remaining_bytes) {
->  		value =3D 0;
->  		memcpy(&value, (u8 *)buf32, remaining_bytes);
-> -		ret =3D hid_set_field(report->field[field_index], i,
-> -				    (__force __s32)cpu_to_le32(value));
-> +		ret =3D sensor_hub_set_field(report->field[field_index], i,
-> +					   value);
->  		if (ret)
->  			goto done_proc;
->  	}
+>  	ret =3D sensor_hub_get_feature(st->hsdev,
+>  				     st->poll.report_id,
+>  				     st->poll.index, sizeof(value), &value);
+> =20
+> -	if (ret < 0 || value < 0) {
+> +	if (ret < 0 || value < 0)
+>  		return -EINVAL;
+> -	} else {
+> -		if (st->poll.units =3D=3D HID_USAGE_SENSOR_UNITS_SECOND)
+> -			value =3D value * 1000;
+> -	}
+> =20
+> -	return value;
+> +	if (hid_sensor_poll_exponent(st, &exp))
+> +		return value;
+> +
+> +	if (exp >=3D -3)
+> +		msecs =3D value * int_pow(10, exp + 3);
+> +	else
+> +		msecs =3D DIV_ROUND_UP_ULL(value, int_pow(10, -3 - exp));
+> +
+> +	return min_t(u64, msecs, S32_MAX);
+
+I think can just do
+
+	return min(msecs, S32_MAX); as positive constant and a u64 as inputs.
+
+Generally we try to avoid forcing types for these as they often end up wron=
+g.
+
+>  }
+>  EXPORT_SYMBOL_NS(hid_sensor_read_poll_value, "IIO_HID_ATTRIBUTES");
 

@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797968240;
-	b=S7HIHiC8EfwMPZbRe02W8FRUrue2ERnqqy5Am14mBIZkH7+GdnkzI4z2ficqMorV1L1a
-	 IOMWvV0gfrmdthebf2Ukw2YmcZG5+q9iw1Mo7sRy3WnrRNPqB0dnxP/cFXC/7bnRM1voP
-	 vxJh2H9i8z1l2RVdZKHC1peznUqOdPxkQCJLLalb6c8VAXkJ4Z2F4xsuQJKJVWJpbzYQk
-	 b2FLfA7113+fmLfmehiLgm2JM6sGjzgy8kXAOlJuZc2ms3HO/HmNV9+psCQcTF2MH5JIf
-	 NkiMS5FpDJsEhClFev1a8hmb5eFNZKqQo7wfousRRK26wTvH3o6ympL5UlPV9fgpjhQ==
+	t=1797968243;
+	b=JBf/9BK91Q44De6kLoZk8fZyLBVh1Jo1XSPfH0vHL9llh+iwbGt/xqIHXQ2tt6w5QIfX
+	 wBIjz2Y76P+0GceCio5CKWXTNtcYwWa6Q+eT6ZIMEhVRAMqQSFAL/j9lm43e4YHlafWHp
+	 E0m/zoohVVvXj7+uFRQ56eZ94Qp4Fb6PVj8DFS2fNidqrKbzhm5N6KIXK0cucEmcp/IMK
+	 b5QKnPL2z1YdXsmQ+b89fjsZSrB5hwH00367k/Tr0mlhAsKzjEardoAJiITT+zmKAhjB7
+	 VSAzOjmWziQDmq5IF2VhYpo6L0q2Ej1u8KaCd0Hp4QFVCuMX2vYMCeS4f63XCdvcV+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797968243;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=wpXGFc/ZEzkPk9CbwMEUDfp8pJbtEnDCYYL5K2ZpQ7s=;
-	b=fPnaT4a63/0Pk98pOlZU3lA84LxPvWeNYdlVujC59BYfXTFWgIej3YIIhRJjshlGaqtG
-	 fj7/admg8F8MSch9pgrwArjMuoN7PN3ajeByENtptj9LSsNu4RgCBlgZgSkiFuE1N1OXV
-	 +n8fUiNiv30g9Utg361FwxdVaIZJAWnV2vducTmGLWogMYJSIR9P2FCJH/wGzbf8vUILD
-	 aFV8ITRhkrUzilzTE30GRIEAwN/MIcmKp372t836ro9YKjitWaWptup/gtFzRZinpbBcj
-	 RhIDad8KFiwuKEMetmsC7m8s4U0mtWVkIhszBkPx1STtDJIAL0z8nD6CTyonJDCsyoA==
+	bh=CC/YoKXmYzkvefVXD7Qmfso+sEdmR1l4+0wFURnFc08=;
+	b=MnBK/0iWyEp7RYjS8yW3md3Qzw5DMXqtJlqMyMYk9VYfWKRXMKshep2S4rE66evxBtZV
+	 V/3h288eVmzvgQ2LIgVl8HVLt7ANc1vCmXsybGzWCxqV1ggHmvu0AdS/gyfFJK6kTB5Pr
+	 KMiluixfYGDoCOS+h4+krZq+GZnp6uhdJIOKsUBK43Csg77oKQuIIMgb7yIS5rvyNdT2y
+	 t8Plbo5dtnpod3VSAwFqCLPEt3AJ8gyVeww6sAuOS9O6mCjbIvJhv4pXDdAc/z6emzuiQ
+	 T5q63JlygpbrxTB1KewrD32D4jAQbChh8VSBlHLxSp4frv9NUUbd47R10dh1FL2yA1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfLU6UED;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjbtoDoG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9446C606A334;
-	Tue, 22 Dec 2026 19:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2757E606A336;
+	Tue, 22 Dec 2026 19:37:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfLU6UED
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5151F000DB;
-	Tue, 22 Dec 2026 19:37:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjbtoDoG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B075E1F000D9;
+	Tue, 22 Dec 2026 19:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797968240;
-	bh=wpXGFc/ZEzkPk9CbwMEUDfp8pJbtEnDCYYL5K2ZpQ7s=;
+	s=k20260515; t=1797968243;
+	bh=CC/YoKXmYzkvefVXD7Qmfso+sEdmR1l4+0wFURnFc08=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=PfLU6UEDh4qDL5aewNLUKgquWGVXXMwYDethmQQtpqcgxE//9mRGr9geGPwMyjggd
-	 XImrQhkhD7YB9YLBaCci4uc5e+nvEg8DnQHoDMyCd/GA6FA/lQx9g/kqXxNDP54U9H
-	 1IlSB7KjZWNvRRFSn3npQougHqYa4G8boEGoXcP4rigY/UQVOuHcCt4V7i7PEYuYzy
-	 LgMlLkPJk2WqBNL/Xi7YguxiF18nNPP4kXH4t6q7NSryVjSWrI7R8LDacLq3QW9Ith
-	 nhiuaBtnUJVN0A85qTAGuPOI2lZWqpahvAaDfICzl80IIdRClJO2Tru5fwpRBzGF8r
-	 M7uAaXBwz4aIw==
-From: bentiss@kernel.org
-Date: Tue, 22 Dec 2026 20:36:10 +0100
-Subject: [PATCH 19/20] selftests/hid: test a device event on a refused
- report descriptor
+	b=CjbtoDoGsbHh8LJoUG4HS9X7AAY5FWkxEYI7F1Zvh+QfHHobOCnbnAJ/HrJImzwA5
+	 x3WsguCddpRcydmRzgm4QsgMVQRezlu1bgqzg+Yri7CRBmhs3gmV3YJjynTkzrdzYc
+	 vqE0th8MxHq64rr1ilYgRhQiRhmm1ctN4jNRjMATzMnflfLtQ3Ki3MSSDyE/VehcBT
+	 K7KDvAo634AtOzyVUJmCWLmU/1FeENU4x0Gah9WcWyuxHz6Q1Btu3uAuWqvqN2TsYo
+	 2cR2XvjVSCD84W+qBikIBXbIF6kV6kYH3tHKrpKguF3MuybeC53jD2rVgGKYlHgs5/
+	 2DcmOsNx+K9hQ==
+From: Benjamin Tissoires <bentiss@kernel.org>
+Date: Tue, 22 Dec 2026 20:36:11 +0100
+Subject: [PATCH 20/20] HID: bpf: test the device event buffer lifetime in
+ KUnit
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-wip-hid-bpf-fixes-v1-19-dae7bfb60e48@kernel.org>
+Message-Id: <20261222-wip-hid-bpf-fixes-v1-20-dae7bfb60e48@kernel.org>
 References: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
 In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
 To: Jiri Kosina <jikos@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
@@ -66,185 +66,160 @@ Cc: Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
  linux-input@vger.kernel.org, bpf@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797968183; l=6215;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797968183; l=5159;
  i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
- bh=pZ9AGo+5CUpYg3QCSiSTU3E23F94lJ5CukHZ1h08P28=;
- b=l8WHg4VHil1KeAEYO/OuRBtl/Jl5En59ES3xRuCnG5bp/+xHQAdU6Ub19s1sFQVrUO2fVp2Mj
- pikGOBq1cyoDU0kitPCfFi+hPY6tOy2vzKN7KdFMm3Kkcc4e2xV5nJI
+ bh=RqfkCG3FOCJEgofM1UDKfajkqw9DToYx3ATknhIxfYM=;
+ b=ohzUUu9QZIjB6NSKUTOhgt8ZumMJaSeRikGLRbFt7+F7ERLi5Q4ldzLjTYt2/J1aqKJyJI8eL
+ VzHyTG37jPlD5ro9bWhlvm9fVQ6afwz10HgPz6NJAsPpx5Jt6cbIm3v
 X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
  pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
 
-From: Yassine Ouamer <yassine.ouamer@proton.me>
+Add KUnit tests for the buffer the hid_device_event programs work on:
 
-Create a uhid device whose report descriptor the HID core refuses,
-attach a struct_ops with both a report descriptor fixup that makes it
-valid and a hid_device_event hook, then inject one event: the program
-must see it and be able to change it. Without "HID: bpf: don't
-allocate an empty device event buffer", this oopses in
-dispatch_hid_bpf_device_event().
+- hid_bpf_test_event_data_lifetime: attached to a bound device, the
+  buffer is sized from the longest report, freed on unbind, allocated
+  again on bind, and freed with the last program;
 
-The device only starts once the fixup is attached, so the uhid events
-are listened to after the programs are loaded.
+- hid_bpf_test_event_data_unbound: attached to an unbound device, there
+  is no buffer until the device is bound;
 
-The bug was found while writing a HID-BPF program for that device; the
-analysis, this change and its commit message were written with an AI
-coding assistant (Claude, by Anthropic).
+- hid_bpf_test_event_data_not_needed: other programs don't get one;
 
-Signed-off-by: Yassine Ouamer <yassine.ouamer@proton.me>
+- hid_bpf_test_event_data_reg_fails: a refused registration leaves no
+  buffer behind.
+
 Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 ---
- tools/testing/selftests/hid/hid_bpf.c   | 73 +++++++++++++++++++++++++++++++++
- tools/testing/selftests/hid/progs/hid.c | 53 ++++++++++++++++++++++++
- 2 files changed, 126 insertions(+)
+ drivers/hid/bpf/hid_bpf_kunit.c | 109 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
 
-diff --git a/tools/testing/selftests/hid/hid_bpf.c b/tools/testing/selftests/hid/hid_bpf.c
-index d777c53339a6..d49c04fe51a3 100644
---- a/tools/testing/selftests/hid/hid_bpf.c
-+++ b/tools/testing/selftests/hid/hid_bpf.c
-@@ -1261,6 +1261,79 @@ TEST_F(hid_bpf, test_device_event_oversized_report_zero_size)
- 	ASSERT_EQ(buf[err - 1], 0xaa);
+diff --git a/drivers/hid/bpf/hid_bpf_kunit.c b/drivers/hid/bpf/hid_bpf_kunit.c
+index 1704adc7ecb6..0f0128fff4d2 100644
+--- a/drivers/hid/bpf/hid_bpf_kunit.c
++++ b/drivers/hid/bpf/hid_bpf_kunit.c
+@@ -408,6 +408,111 @@ static void hid_bpf_test_kfuncs_after_unbind(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, buf[1], HID_BPF_TEST_FEATURE_VALUE);
  }
  
-+/*
-+ * A report descriptor the kernel refuses: a report size over 256 bits
-+ */
-+static __u8 refused_rdesc[] = {
-+	0x06, 0x00, 0xff,	/* Usage Page (Vendor Defined Page 1) */
-+	0x09, 0x01,		/* Usage (Vendor Usage 1) */
-+	0xa1, 0x01,		/* COLLECTION (Application) */
-+	0x85, 0x01,			/* REPORT_ID (1) */
-+	0x09, 0x01,			/* Usage (Vendor Usage 1) */
-+	0x15, 0x00,			/* LOGICAL_MINIMUM (0) */
-+	0x26, 0xff, 0x00,		/* LOGICAL_MAXIMUM (255) */
-+	0x95, 0x01,			/* REPORT_COUNT (1) */
-+	0x76, 0x00, 0x04,		/* REPORT_SIZE (1024) */
-+	0x81, 0x02,			/* INPUT (Data,Var,Abs) */
-+	0xc0,			/* END_COLLECTION */
-+};
-+
-+/*
-+ * A device whose own report descriptor the kernel refuses has no reports
-+ * until a HID-BPF program fixes it. Attach one that fixes it and also
-+ * has a hid_device_event hook, then inject an event: the program must see
-+ * it and be able to change it.
-+ */
-+TEST_F(hid_bpf, test_rdesc_fixup_refused_device_event)
++static int hid_bpf_test_noop_event(struct hid_bpf_ctx *ctx, enum hid_report_type type,
++				   u64 source)
 +{
-+	const struct test_program progs[] = {
-+		{ .name = "hid_rdesc_fixup_refused" },
-+	};
-+	__u8 buf[MAX_BUF_SIZE] = {0};
-+	void *uhid_err;
-+	int err;
-+
-+	if (variant->rdesc != rdesc)
-+		SKIP(return, "not compatible report descriptor");
-+
-+	/*
-+	 * The fixture's device replaced with one the kernel refuses. It starts
-+	 * only once the program fixed its descriptor, so the uhid events are
-+	 * listened to after that.
-+	 */
-+	uhid_destroy(_metadata, &self->hid);
-+	pthread_join(self->hid.tid, &uhid_err);
-+	close(self->hid.uhid_fd);
-+	self->hid.pid = 0x0a37;
-+	self->hid.uhid_fd = open("/dev/uhid", O_RDWR | O_CLOEXEC);
-+	ASSERT_GE(self->hid.uhid_fd, 0) TH_LOG("open uhid-cdev failed");
-+	err = uhid_create(_metadata, self->hid.uhid_fd, self->hid.dev_id, self->hid.bus,
-+			  self->hid.vid, self->hid.pid, refused_rdesc, sizeof(refused_rdesc));
-+	ASSERT_OK(err) TH_LOG("create uhid device failed");
-+	self->hid.hid_id = get_hid_id(&self->hid);
-+	ASSERT_GT(self->hid.hid_id, 0) TH_LOG("Could not locate uhid device id");
-+
-+	LOAD_PROGRAMS(progs);
-+
-+	err = uhid_start_listener(_metadata, &self->hid);
-+	ASSERT_OK(err) TH_LOG("could not start udev listener");
-+
-+	/* inject one event */
-+	buf[0] = 1;
-+	buf[1] = 42;
-+	uhid_send_event(_metadata, &self->hid, buf, 9);
-+
-+	/* check that hid_refused_event() was executed */
-+	ASSERT_EQ(self->skel->data->callback_check, 42) TH_LOG("callback_check1");
-+
-+	/* read the data from hidraw */
-+	memset(buf, 0, sizeof(buf));
-+	err = read(self->hidraw_fd, buf, sizeof(buf));
-+	ASSERT_EQ(err, 9) TH_LOG("read_hidraw");
-+	ASSERT_EQ(buf[0], 1);
-+	ASSERT_EQ(buf[2], 47);
++	return 0;
 +}
 +
- static int libbpf_print_fn(enum libbpf_print_level level,
- 			   const char *format, va_list args)
++static struct hid_bpf_ops *hid_bpf_test_event_ops(struct kunit *test, struct hid_device *hdev)
++{
++	struct hid_bpf_ops *ops;
++
++	ops = kunit_kzalloc(test, sizeof(*ops), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ops);
++	ops->hid_id = hdev->id;
++	ops->hid_device_event = hid_bpf_test_noop_event;
++
++	return ops;
++}
++
++/* report ID and value, the longest report of hid_bpf_test_rdesc */
++#define HID_BPF_TEST_REPORT_LEN 2
++
++/* size of the device event buffer, 0 without one */
++static u32 hid_bpf_test_event_data_size(struct hid_device *hdev)
++{
++	struct hid_bpf_event_data *event_data;
++	u32 size = 0;
++	int idx;
++
++	idx = srcu_read_lock(&hdev->bpf.srcu);
++	event_data = srcu_dereference(hdev->bpf.event_data, &hdev->bpf.srcu);
++	if (event_data)
++		size = event_data->size;
++	srcu_read_unlock(&hdev->bpf.srcu, idx);
++
++	return size;
++}
++
++/*
++ * The device event buffer follows the reports: there while the device is
++ * bound and a hid_device_event program is attached, holding the longest
++ * report.
++ */
++static void hid_bpf_test_event_data_lifetime(struct kunit *test)
++{
++	struct hid_device *hdev = hid_bpf_test_create_device(test);
++	struct hid_bpf_ops *ops = hid_bpf_test_event_ops(test, hdev);
++
++	KUNIT_ASSERT_EQ(test, 0, hid_bpf_reg(ops, NULL));
++	KUNIT_EXPECT_GE(test, hid_bpf_test_event_data_size(hdev), HID_BPF_TEST_REPORT_LEN);
++
++	device_release_driver(&hdev->dev);
++	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
++
++	KUNIT_EXPECT_EQ(test, 1, device_attach(&hdev->dev));
++	KUNIT_EXPECT_GE(test, hid_bpf_test_event_data_size(hdev), HID_BPF_TEST_REPORT_LEN);
++
++	hid_bpf_unreg(ops, NULL);
++	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
++}
++
++/* no reports to size the buffer from: no buffer until there are */
++static void hid_bpf_test_event_data_unbound(struct kunit *test)
++{
++	struct hid_device *hdev = hid_bpf_test_create_device(test);
++	struct hid_bpf_ops *ops = hid_bpf_test_event_ops(test, hdev);
++
++	device_release_driver(&hdev->dev);
++
++	KUNIT_ASSERT_EQ(test, 0, hid_bpf_reg(ops, NULL));
++	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
++
++	KUNIT_EXPECT_EQ(test, 1, device_attach(&hdev->dev));
++	KUNIT_EXPECT_GE(test, hid_bpf_test_event_data_size(hdev), HID_BPF_TEST_REPORT_LEN);
++
++	hid_bpf_unreg(ops, NULL);
++}
++
++/* only hid_device_event programs need the buffer */
++static void hid_bpf_test_event_data_not_needed(struct kunit *test)
++{
++	struct hid_device *hdev = hid_bpf_test_create_device(test);
++	struct hid_bpf_ops *ops = hid_bpf_test_event_ops(test, hdev);
++
++	ops->hid_device_event = NULL;
++	ops->hid_hw_request = hid_bpf_test_hw_request;
++
++	KUNIT_ASSERT_EQ(test, 0, hid_bpf_reg(ops, NULL));
++	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
++
++	hid_bpf_unreg(ops, NULL);
++}
++
++/* a refused registration leaves no buffer behind */
++static void hid_bpf_test_event_data_reg_fails(struct kunit *test)
++{
++	struct hid_device *hdev = hid_bpf_test_create_device(test);
++	struct hid_bpf_ops *ops = hid_bpf_test_event_ops(test, hdev);
++
++	/* only the HID-BPF part: the device stays on the bus */
++	hid_bpf_destroy_device(hdev);
++
++	KUNIT_ASSERT_EQ(test, -ENODEV, hid_bpf_reg(ops, NULL));
++	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
++}
++
+ /* like init_srcu_struct() failing, which leaves the SRCU unusable */
+ static int hid_bpf_test_device_init_fails(struct hid_device *hdev)
  {
-diff --git a/tools/testing/selftests/hid/progs/hid.c b/tools/testing/selftests/hid/progs/hid.c
-index 5f26124f1da3..4b8989716cc7 100644
---- a/tools/testing/selftests/hid/progs/hid.c
-+++ b/tools/testing/selftests/hid/progs/hid.c
-@@ -662,6 +662,59 @@ struct hid_bpf_ops test_infinite_loop_input_report = {
- 	.hid_device_event = (void *)hid_test_infinite_loop_input_report,
+@@ -437,6 +542,10 @@ static struct kunit_case hid_bpf_test_cases[] = {
+ 	KUNIT_CASE(hid_bpf_test_srcu_outlives_destroy),
+ 	KUNIT_CASE(hid_bpf_test_hw_request_after_destroy),
+ 	KUNIT_CASE(hid_bpf_test_kfuncs_after_unbind),
++	KUNIT_CASE(hid_bpf_test_event_data_lifetime),
++	KUNIT_CASE(hid_bpf_test_event_data_unbound),
++	KUNIT_CASE(hid_bpf_test_event_data_not_needed),
++	KUNIT_CASE(hid_bpf_test_event_data_reg_fails),
+ 	{}
  };
  
-+/*
-+ * A report descriptor for a device whose own one the kernel refuses: one
-+ * input report, ID 1, of 8 bytes
-+ */
-+static const __u8 fixed_refused_rdesc[] = {
-+	0x06, 0x00, 0xff,	/* Usage Page (Vendor Defined Page 1) */
-+	0x09, 0x01,		/* Usage (Vendor Usage 1) */
-+	0xa1, 0x01,		/* COLLECTION (Application) */
-+	0x85, 0x01,			/* REPORT_ID (1) */
-+	0x19, 0x01,			/* USAGE_MINIMUM (1) */
-+	0x29, 0x08,			/* USAGE_MAXIMUM (8) */
-+	0x15, 0x00,			/* LOGICAL_MINIMUM (0) */
-+	0x26, 0xff, 0x00,		/* LOGICAL_MAXIMUM (255) */
-+	0x95, 0x08,			/* REPORT_COUNT (8) */
-+	0x75, 0x08,			/* REPORT_SIZE (8) */
-+	0x81, 0x02,			/* INPUT (Data,Var,Abs) */
-+	0xc0,			/* END_COLLECTION */
-+};
-+
-+SEC("?struct_ops.s/hid_rdesc_fixup")
-+int BPF_PROG(hid_rdesc_fixup_refused, struct hid_bpf_ctx *hid_ctx)
-+{
-+	__u8 *data = hid_bpf_get_data(hid_ctx, 0 /* offset */, 4096 /* size */);
-+
-+	if (!data)
-+		return 0; /* EPERM check */
-+
-+	__builtin_memcpy(data, fixed_refused_rdesc, sizeof(fixed_refused_rdesc));
-+
-+	return sizeof(fixed_refused_rdesc);
-+}
-+
-+SEC("?struct_ops/hid_device_event")
-+int BPF_PROG(hid_refused_event, struct hid_bpf_ctx *hid_ctx, enum hid_report_type type)
-+{
-+	__u8 *rw_data = hid_bpf_get_data(hid_ctx, 0 /* offset */, 3 /* size */);
-+
-+	if (!rw_data)
-+		return 0; /* EPERM check */
-+
-+	callback_check = rw_data[1];
-+
-+	rw_data[2] = rw_data[1] + 5;
-+
-+	return hid_ctx->size;
-+}
-+
-+SEC(".struct_ops.link")
-+struct hid_bpf_ops rdesc_fixup_refused = {
-+	.hid_rdesc_fixup = (void *)hid_rdesc_fixup_refused,
-+	.hid_device_event = (void *)hid_refused_event,
-+};
-+
- /*
-  * A hid_device_event program that keeps running until userspace tells it
-  * its link has been detached, or for one second: tells whether the detach
 
 -- 
 2.56.1

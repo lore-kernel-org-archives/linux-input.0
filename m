@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797968858;
-	b=z6ppZPZ0xr1IEAgYPHsHL5+YiwkOea46JGWOrMsqnWgTa6nZlSDn2Qyj2ERR223rl7Q4
-	 pBAzFR9fvyBwlIn83suD2+ewLoSm1MazL9IFoA343asBylmUJS6qD8pkk7TgT5o96BFGC
-	 zVieBhVmMHlnESTPjSM0xjg90phVyKY7xu+jIjQncL5eSxmO2UCC9AVO0dw2BmKosGUYu
-	 CLYsmVYpn+en3AK9OrknQtFcvYIL/lXT6BFdzKjgpgyMA/yROosq+8Nr7pT/5IA4o2xl0
-	 ZrqSoWyjFmzTqa4g2C6kT2MxK8KQilpK5JseyoVF0XBespfxuEJoaz+fW6KM5X27tdg==
+	t=1797968920;
+	b=ur2ECx7Ydk8A+UgJawH+aJUIUod0McGAiu9feqk/AoUUvvUD+Dii0A1KsOVniX+7TNWn
+	 WLcI3bTD2ArfZWc22pyhG0sG9zwTq8mv5R9Xq/M74yaI0uvMCxvRanmYOtKZmuJoJARac
+	 rBeCfUemkCNHUG6AF5LnRa1l+uA/7vF2HzZtwuu+ecYUtMJcVuwqccaTq7ksYB7PjHFme
+	 XtqQwcLA1yUvUAVWaFufxFwuJCnfqzN9gZypOrmrEp81YmjncWGGYocrv3Rl/bpCtl6Yw
+	 MicTmmoEsLQlgshUjDVeARPK9qkttxywTAhFVhm6r3u4A8tRDKWtifuh8PejvTpoQIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797968920;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lI8bzoK8hx1y+RB9gJa4bhZKn6Xg4KBU9iP2F476AUw=;
-	b=ia9cbDJaT8Tt4LfLOY2Fpn9AYQcn242XqmM8HCO3oBurdKSK8SBNOcoxNCQ3e9VrC8oq
-	 IA9Pa+m0ZWVNP6quaSo+pY8v0EG0OG4xaRIn+YZZU8gj0n5Y3VWY4tc03PH8c+DvIm5VT
-	 aOUNjAKw9+BHHcah+HRUFfs23lBINQT79CWOV5dHPKISNT8+JcQRorjYz0IryyLHQG1gh
-	 TywqXYZlKapMdABWGuniHNheqjcLgr0qXZn+M0fi7pYNrhButkWXPAiH78FwpahAKUsQb
-	 iBSit/78L22raV0d4flXS5MoENGYkf4ix/PJ1IlRu3724ndvJHjzaliPL0StJ4N/fUw==
+	bh=nJEJ7OF/VXjmrbFsNB6HBhEM3ktKVPY4B67RGYR5du0=;
+	b=DMXK3YnTAVZ8Mtd5eKAigb68VzXpL4P45P1o7LIE0zsLPtUMhsJKlTSWXeP7estBLeAA
+	 PzZR+tP2Ae2/EmSINrJty3FI6HgDdXFtQUnKEAjEqT9rGGXVVaybPX+kYBdnEsMNtzDbO
+	 TITx1mYDJOo1n0FrlfeUvro6pPiT9PMK3U7ZhMX78oGSRhRxC8d0WkXq7y383LFQ2Ynue
+	 xKeZtNySWt+SO7NGsfVUvrthJ8D/xbfOy6raT85JbwrUPHw1fdqnJklhSnpg0epbuOFp1
+	 fSPYTSrtjlaaCMRdjNHlKWaHd/U1VBpqcE/1y6ZTZJZOttnr0OztGG4TwKQDmvYS64A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYr+xX+v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqp7JjAe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21ED4606A31A;
-	Tue, 22 Dec 2026 19:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF7A606A6A0;
+	Tue, 22 Dec 2026 19:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYr+xX+v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B008D1F000D9;
-	Tue, 22 Dec 2026 19:47:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqp7JjAe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D69A1F000D9;
+	Tue, 22 Dec 2026 19:48:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797968857;
-	bh=lI8bzoK8hx1y+RB9gJa4bhZKn6Xg4KBU9iP2F476AUw=;
+	s=k20260515; t=1797968920;
+	bh=nJEJ7OF/VXjmrbFsNB6HBhEM3ktKVPY4B67RGYR5du0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jYr+xX+vj+G1yAMP77HDrV9ZSfnF0r0lXmqzWsEgghVYsahzi/Y7hgDkIN+Axy0HH
-	 no7blWO13dTlThZWhq5ODrvfeTlr/FFRC5OWvOdrUtMZcvL8TZivE/VSNUStP3frG3
-	 4sChKJAenZNhfqcPM4MmFd9JQUFAaRyurSoUY1ygSfHE4eUxPycAds0J0hZ1cbyy6E
-	 nRGDk63SNVIqQgLTscTC+fYLIcbwIMw0wui25+eeFEiKQAHVHxs+EItiWkpFt0wVfc
-	 nCsO1jDPCO8S77isHY2ikmRSOPpcTAKSaJuXQQrOYbXXzhh3fT8KKxf2Ntar8ycDxg
-	 +SOxSOb4NZV8g==
-Message-ID: <sashiko-outbox-284890@kernel.org>
+	b=iqp7JjAeB6tySd0ps+f73aKNP+oRljPoElq/J5xw9F738VQXpHRE0cx9q9jsAd52j
+	 PkZc0L6SplRUi4EDhK1UT6HcuZENln079jSzwoi/5hgAX299ubxm5izBOk9F4g3+Kn
+	 a4Lvw3sSxqTipefEdq9NqKkCQ1JMeagPjlyDQ31vYbhw6KPMUa+BuxC443vsD0pRtK
+	 8jf4qg+MUJrqg2s0O1Fwvp0hKLHke6aQoK2wW9A1uyuPQpnVmaCfhN/WW65WpCBtIw
+	 dyIDG4V6VjCoraSJh84ZbkdooxLFhvv4WxJszSPLUZI6iw7vbdTXjTUHDLlj/5P4/O
+	 k7mUCv9YE9ysQ==
+Message-ID: <sashiko-outbox-284892@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/20] HID: bpf: test the kfuncs on an unbound device in
- KUnit
+Subject: Re: [PATCH 04/20] HID: bpf: test hid_bpf_unreg() and
+ hid_destroy_device() in both orders
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Benjamin Tissoires" <bentiss@kernel.org>
 Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-10-dae7bfb60e48@kernel.org>
+In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-4-dae7bfb60e48@kernel.org>
 References: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
- <20261222-wip-hid-bpf-fixes-v1-10-dae7bfb60e48@kernel.org>
+ <20261222-wip-hid-bpf-fixes-v1-4-dae7bfb60e48@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,85 +61,83 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 19:47:37 +0000
+Date: Tue, 22 Dec 2026 19:48:39 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] HID: bpf: missing release-acquire ordering on
-  hdev->bpf.started
+- [Low] HID: bpf: flaky exact kref_read() =3D=3D 1 check in KUnit
+  destroy/unreg tests
 --
 
-commit b1c509933e6810ec168514cab6edc9f61bb7ffa8
+commit 28d9d3b2224658958743e4a8c26ced55042983fc
 Author: Benjamin Tissoires <bentiss@kernel.org>
 
-HID: bpf: test the kfuncs on an unbound device in KUnit
+HID: bpf: test hid_bpf_unreg() and hid_destroy_device() in both orders
 
-This commit adds a KUnit test that unbinds a HID device driver while a
-HID-BPF context is held, verifies that hid_bpf_hw_request(),
-hid_bpf_hw_output_report(), and hid_bpf_try_input_report() return
--ENODEV, and then rebinds the driver and checks that
-hid_bpf_hw_request() succeeds again.
+This commit adds two KUnit tests verifying that registering a HID-BPF
+struct_ops program and then destroying the device and unregistering the
+program in either order leaves only the test's own reference on the
+hid_device.
 
 > diff --git a/drivers/hid/bpf/hid_bpf_kunit.c b/drivers/hid/bpf/hid_bpf_ku=
 nit.c
-> index 810e3ada71835..200aa427603b8 100644
+> index 745bbad6d2460..5d122c988b006 100644
 > --- a/drivers/hid/bpf/hid_bpf_kunit.c
 > +++ b/drivers/hid/bpf/hid_bpf_kunit.c
-> @@ -368,6 +368,41 @@ static void hid_bpf_test_hw_request_after_destroy(st=
-ruct kunit *test)
->  	KUNIT_EXPECT_EQ(test, ret, -ENODEV);
->  }
-> =20
-> +/*
-> + * Unbinding the driver stops the transport and frees the reports: the
-> + * kfuncs must refuse the device until a driver is bound again.
-> + */
-> +static void hid_bpf_test_kfuncs_after_unbind(struct kunit *test)
-> +{
+> @@ -169,6 +169,56 @@ static void hid_bpf_test_dispatch_after_destroy(stru=
+ct kunit *test)
+
 [ ... ]
-> +	KUNIT_ASSERT_EQ(test, 1, device_attach(&hdev->dev));
-> +	KUNIT_ASSERT_NOT_NULL(test, hdev->driver);
+
+> +static void hid_bpf_test_reg_destroy_unreg(struct kunit *test)
+> +{
+> +	struct hid_bpf_ops *ops =3D hid_bpf_test_reg_pinned(test);
+> +	struct hid_device *hdev =3D ops->hdev;
 > +
-> +	KUNIT_EXPECT_EQ(test, 2, hid_bpf_hw_request(ctx, buf, sizeof(buf), HID_=
-FEATURE_REPORT,
-> +						    HID_REQ_GET_REPORT));
-> +	KUNIT_EXPECT_EQ(test, buf[1], HID_BPF_TEST_FEATURE_VALUE);
+> +	kunit_release_action(test, hid_bpf_test_destroy_device, hdev);
+> +	hid_bpf_unreg(ops, NULL);
+> +
+> +	KUNIT_EXPECT_EQ(test, kref_read(&hdev->dev.kobj.kref), 1);
+> +}
+> +
+> +static void hid_bpf_test_reg_unreg_destroy(struct kunit *test)
+> +{
+> +	struct hid_bpf_ops *ops =3D hid_bpf_test_reg_pinned(test);
+> +	struct hid_device *hdev =3D ops->hdev;
+> +
+> +	hid_bpf_unreg(ops, NULL);
+> +	kunit_release_action(test, hid_bpf_test_destroy_device, hdev);
+> +
+> +	KUNIT_EXPECT_EQ(test, kref_read(&hdev->dev.kobj.kref), 1);
 > +}
 
-[Severity: Medium]
-Is the rebind path exercised here missing release-acquire ordering on
-hdev->bpf.started (introduced earlier in this series in commit "HID: bpf:
-keep the kfuncs away from a stopped device")?
+[Severity: Low]
+Can these exact kref_read(&hdev->dev.kobj.kref) =3D=3D 1 checks flake if an=
+other
+thread is walking hid_bus_type?
 
-On weakly ordered architectures such as arm64, hid_bpf_start_device()
-publishes hdev->bpf.started with a relaxed WRITE_ONCE(), and
-hid_bpf_device_usable() reads it with a relaxed READ_ONCE().  Because
-srcu_read_lock() does not order loads after the started check and a
-control dependency does not order subsequent loads, a concurrent kfunc
-caller can observe started as true before report parsing or transport
-startup stores become visible:
+hid_bpf_test_reg_pinned() publishes hdev->dev on the global hid_bus_type via
+hid_add_device().  When hid_destroy_device() later calls device_del() ->
+bus_remove_device(), the bus node is detached with non-blocking klist_del()
+rather than klist_remove().
 
-CPU0                                CPU1
-device_attach()
-  hid_open_report()
-  hid_hw_start()
-    ll_driver->start()
-    hid_bpf_start_device()
-      WRITE_ONCE(bpf.started, true)
-                                    hid_bpf_hw_request()
-                                      guard(srcu)(&bpf.srcu)
-                                      hid_bpf_device_usable()
-                                        READ_ONCE(bpf.started) -> true
-                                      __hid_bpf_hw_check_params()
-                                        read report_enum  <-- stale data
+CPU0                              CPU1
+                                  bus_find_device(&hid_bus_type, ...)
+                                    klist_next()  (pins knode_bus)
+hid_destroy_device(hdev)
+  ... -> bus_remove_device()
+    klist_del(&knode_bus)
+hid_bpf_unreg(ops, NULL)
+kref_read(&hdev->dev.kobj.kref)   <-- sees > 1, test fails
+                                  klist_iter_exit()
+                                    klist_devices_put() -> put_device()
 
-That can leave the kfunc reading stale or partially initialized
-report_enum entries or transport state, causing spurious -EINVAL, wrong
-report sizes, or crashes in ll_driver callbacks.  Pairing
-smp_store_release(&hdev->bpf.started, true) in hid_bpf_start_device()
-with smp_load_acquire(&hdev->bpf.started) in hid_bpf_device_usable()
-would close this race.
+If a concurrent bus walker such as hid_get_device() or __hid_register_drive=
+r()
+holds knode_bus or a transient get_device() reference, klist_del() returns
+before klist_devices_put() drops the bus reference, causing either test to
+fail spuriously.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-wip-hid-bp=
-f-fixes-v1-0-dae7bfb60e48@kernel.org?part=3D10
+f-fixes-v1-0-dae7bfb60e48@kernel.org?part=3D4

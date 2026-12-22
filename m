@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.247.164.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952941;
-	b=scBeV2mSAjZ3Y6i00RV/aWmYt7TOCG6iYQvpZHPtEwn3q+fo+9q9xSzHqXXjNsz5WugQ
-	 HFD9tU7NzvemE29xoL5R0RfuF/O+MDT9m4IjRobqi/vRWhmCo5iMjstF+rlMRtyimBQhE
-	 CEIhisAQ7xlnCGIUDpOI5433Fuh3OGAUroe/K4LqCwdSowFcQa2+5+8poh4Yr+MaCXUSu
-	 vaffyiZAtIJzKI3c9c1wgWwzDwqHOyhbVfWcL0zPGWOLtI24kWFnK26k2xYKmQdFYoP1S
-	 XQ7ZzEnp7t6lRMpi4Z3jQdgTkUnH7MfBfhV8bdNY7yT277/kxnBheKISNCbwbZsC/Ng==
+	t=1797960658;
+	b=2Y3pqkaafWH3krU3VPZMoaFKh5VwiJS9AU5Zrvhdf07gUQZhnbPrRWauYmUmnMtN6bgI
+	 DFvETT3fpsT0i9gb5MHeUF5ORobD5SxXYRSsli125KBuAvplNlnPgNqlNV6OCmP2ZWfVr
+	 GoeI7DMfDGifYEXLYnBCyMAaWIZtxD2+7Hm+mKL8mWebPVia76RDahyC7cLH5j/vToS1n
+	 DPK3/JzHxCNTj7cu3f1B5OYLQ7alsBd3HKJ0wTRl6eHue+jD7G3cUb9tH6/i7BrMj1oMK
+	 RwuHpT7rydyr+qyUPyEAKlBvspg+wqj+9yDI00LYbtvdixo2bxWFg0HtzBR2dgNUywA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952941;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=av2GpokimmOmEhlql87FbVQ7EGGGI83H8UEUcNZkecU=;
-	b=S7iGjV2w9O4WD+7eZbJX2aIRvUnunPFHCD0ETcUtogfi2m4hi8RCwAplzVFGmIffj+lp
-	 mwyPq/eCRJ4Yc3+avYGJ7E3A9O4V+VwXLhkKpcqoCNgpfnDnIe/KhPeLDcrRiY72cp1Qh
-	 UfzX2zd6n7kGWtKfgi82+uEbzOE1TmlIAU34zj4ib+FCliIugNi37z9BTOnRowqarhkIi
-	 6lOigvpVI84p7oA1qqEe6Br2ebXs80DJ1PHDS8mh2U1BxyEvP9tbBTUrAj12DzCgr6Ti4
-	 oIi8OHyS4RDbbT+M3Pb7WNqQWCRxyAH7UjLu/XirIM/aQ6Ez5tU/aMtKa5MI0fWuerg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960658;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=l3vBaY5nzUhpGbMudBzjlL4AgZglpnBCgZi5fXMH6C4=;
+	b=cXxSzIsQCTsJ3pR3YKSxqoBNlzvIuK/jXEOuAR0+gVp20Flly4cf1TzIGN74ANCX17sK
+	 jOUWSWeo5o/l8QhPrwXuRepBNySn8xjSse1y5oin13VWFe4IQq2YksFO+a2lt1P7tLcjT
+	 pXQk/NtpqBAs2A2y/IRkliGjEHZRuEUOX97kLEdKhyhCTd2DQZyorQRHTiJI5khGg4Okq
+	 7ijtSv5SHNdr7a1yweSiX49Z11osxM6ExFou5jhQEp0CRJbtCIxLnken/pATq0M0njHaL
+	 4CVF5eGGJmdJkX7rfmUzbZVw7e25qLKfOpjfwlmGm4hGOw4vwC+/dtnPaUYW5roXOpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=koesling.info;
-	spf=none smtp.mailfrom=koesling.info;
-	dkim=pass header.d=koesling.info header.i=@koesling.info header.a=rsa-sha256 header.s=dkim header.b=YSSp6XF6;
-	arc=none smtp.remote-ip=84.247.164.36
-Received: from mail.koesling.network (mail.koesling.network [84.247.164.36])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrtC03r2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B06606A31A;
-	Tue, 22 Dec 2026 15:22:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B06606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=koesling.info
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=koesling.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7FC606A31A;
+	Tue, 22 Dec 2026 17:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=koesling.info header.i=@koesling.info header.a=rsa-sha256 header.s=dkim header.b=YSSp6XF6
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 31FF91320E75;
-	Tue, 22 Dec 2026 16:22:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=koesling.info;
-	s=dkim; t=1797952931;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=av2GpokimmOmEhlql87FbVQ7EGGGI83H8UEUcNZkecU=;
-	b=YSSp6XF6k2SePEC1tYyHCq2jcHHFNF0AjkMldBFJ6XVHyt+JmFH78DdA8/k7Ixx7zILDMP
-	n/+eDJTITnjMk1CgPu1+h2/louXwqxg/aasT3Y4+EmqXD3WWboHyqA95lPDQztLwzYp3TP
-	N5xv8ZlcA4PdMS0qZEClLlmceHKZCs8uFCJo9/j3NrMcFEtQyD+o6cvpAr8V1wy4g6LokJ
-	Hu0dm5tbJd79TWfJyJG0+ej4XMllpBEGm72N7q6jfIZkiUo8x2q3fB+J/LRyATr7+wlFff
-	JBQ8VVL23nllaBl8AK/94Ho2wAQIj6i8uwE1CAPqzsEjPs315KiomN14OlN3xQ==
-From: Nikolas Koesling <nikolas@koesling.info>
-To: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
- Natalia Laskowska <nat@nekopon.pl>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] HID: pulsar: add ATK A9 Mini+ and Compx 8K dongle support
-Date: Tue, 22 Dec 2026 16:21:53 +0100
-Message-ID: <mLVT7iXWSvaGpFFyhvhp0w@koesling.info>
-In-Reply-To: <P7lzaZL--F-9@nekopon.pl>
-References: <P7lzaZL--F-9@nekopon.pl>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrtC03r2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1199D1F000DA;
+	Tue, 22 Dec 2026 17:30:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797960658;
+	bh=l3vBaY5nzUhpGbMudBzjlL4AgZglpnBCgZi5fXMH6C4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PrtC03r2kcXJfiJKLIQcgbS7fzAiVxqbDYjbcUQ/zKBMs7pCkdOOc0JdRF9WoAt+E
+	 QXwIWyWwvUhm1w7+89e/moe3Jlm+zXNruq/P+XAxWstrbu9kPaEnESroJPxlnxo2hp
+	 QfBjVPTFa0kpuS3EksF5BSBer4i8UVrz2/UHNfvYFmoPeZ5UT87dTY1iVV+gXCDaZU
+	 MvGV5y1U+yqf9WoEGmBE+D9MA35xQlpO8DanGN7m+42vzzy//QqyDZPeBTlH1b6IjJ
+	 EZ4NTrfMQpUDh47c6B+geGqXJ0oYQkaafB2s0ZqLiH+cdcH+HahrnN4szGZPnh7gtn
+	 /UjQTe2CFV0+g==
+Date: Tue, 22 Dec 2026 17:30:48 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ignacio Gallegos =?UTF-8?B?U8OhbmNoZXo=?= <igallaecus@gmail.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, Jiri Kosina
+ <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] HID: hid-sensor-hub: Reject feature values that
+ don't fit in the field
+Message-ID: <20261222173048.5572cd6d@jic23-hlaptop>
+In-Reply-To: <20261222094123.30757-2-igallaecus@gmail.com>
+References: <20261222094123.30757-1-igallaecus@gmail.com>
+	<20261222094123.30757-2-igallaecus@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -64,51 +64,83 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Natalia,
+On Tue, 22 Dec 2026 10:41:21 +0100
+Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com> wrote:
 
-thanks for the patch. The new IDs look good to me. A few comments below.
+> When a value is too large for an unsigned field, hid-core logs a warning
+> and sends the low bits. For signed fields hid_set_field() returns an error
+> instead.
 
-> Both IDs share the 0x373b VID, which hid-ids.h already names after
-> each brand for the shared 0x3554 VID, so the dongle gets its own
-> USB_VENDOR_ID_COMPX.
-
-The separate define is fine, but this sentence is hard to follow. Maybe:
-
-  hid-ids.h already defines the shared 0x3554 VID once per brand.
-  Do the same for 0x373b and add USB_VENDOR_ID_COMPX for the dongle.
-
-> checksummed so that the first 16 bytes sum to 0x4d
-
-This should be 0x55 over all 17 bytes, including the report ID
-(CHECKSUM_MAGIC in the driver). 0x4d is only correct for the last 16
-bytes, without the report ID. Please use the 0x55 form, so that it
-matches the code.
-
-> +#define USB_DEVICE_ID_ATK_A9_MINI_WIRED	0x128e
-
-Please name this USB_DEVICE_ID_ATK_A9_MINI_PLUS_WIRED, so that it can't
-be confused with a non-plus A9 Mini.
-
-> +	{ HID_USB_DEVICE(USB_VENDOR_ID_ATK_ALT, USB_DEVICE_ID_ATK_A9_MINI_WIRED),
-> +	  .driver_data = TYPE_ATK },
-> +	{ HID_USB_DEVICE(USB_VENDOR_ID_COMPX, USB_DEVICE_ID_COMPX_8K_DONGLE),
-> +	  .driver_data = TYPE_ATK },
-
-The dongle is a Compx device, not an ATK one, but with TYPE_ATK it goes
-through model_atk() and can be reported as "Unknown ATK (...)". Please
-add a TYPE_COMPX to enum dev_type and use it for the dongle. The default
-case in pulsar_init_work() then uses the USB device name.
-
-model_atk() currently only handles model ID 0x0220 (VXE R1 SE+), so I would
-expect it to show up as "Unknown ATK (...)". Please look up the model id in
-the driver's debug output and add it to model_atk() in v2.
-
-Thanks,
-Nikolas
+Any idea why they are treated differently by hid_set_field()?
 
 
+>=20
+> Every value that the sensor drivers write goes through
+> sensor_hub_set_feature(), so this affects the report interval, the
+> sensitivity, the report latency and the custom sensors. For example,
+> writing a sensitivity of 70000 to a 16-bit field sets it to 4464 and
+> returns success. If the low bits are 0, the sensor gets a 0, which selects
+> the default in the case of the report interval.
+>=20
+> Return an error for unsigned fields too. The check only looks at the size
+> of the field and not at its logical range, because there are sensors that
+> adjust values out of that range themselves.
+>=20
+> Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
+> ---
+>  drivers/hid/hid-sensor-hub.c | 19 +++++++++++++++----
+>  1 file changed, 15 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+> index 81c8e72..8ec0ba1 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -187,6 +187,17 @@ int sensor_hub_remove_callback(struct hid_sensor_hub=
+_device *hsdev,
+>  }
+>  EXPORT_SYMBOL_GPL(sensor_hub_remove_callback);
+> =20
+> +static int sensor_hub_set_field(struct hid_field *field, unsigned int of=
+fset,
+> +				__s32 value)
+> +{
+> +	/* hid-core rejects these for signed fields, but truncates the others */
+> +	if (field->logical_minimum >=3D 0 && field->report_size < 32 &&
+> +	    (u32)value >=3D BIT(field->report_size))
+> +		return -EINVAL;
+> +
+> +	return hid_set_field(field, offset, (__force __s32)cpu_to_le32(value));
+> +}
+> +
+>  int sensor_hub_set_feature(struct hid_sensor_hub_device *hsdev, u32 repo=
+rt_id,
+>  			   u32 field_index, int buffer_size, void *buffer)
+>  {
+> @@ -209,8 +220,8 @@ int sensor_hub_set_feature(struct hid_sensor_hub_devi=
+ce *hsdev, u32 report_id,
+>  	buffer_size =3D buffer_size / sizeof(__s32);
+>  	if (buffer_size) {
+>  		for (i =3D 0; i < buffer_size; ++i) {
+> -			ret =3D hid_set_field(report->field[field_index], i,
+> -					    (__force __s32)cpu_to_le32(*buf32));
+> +			ret =3D sensor_hub_set_field(report->field[field_index],
+> +						   i, *buf32);
+>  			if (ret)
+>  				goto done_proc;
+> =20
+> @@ -220,8 +231,8 @@ int sensor_hub_set_feature(struct hid_sensor_hub_devi=
+ce *hsdev, u32 report_id,
+>  	if (remaining_bytes) {
+>  		value =3D 0;
+>  		memcpy(&value, (u8 *)buf32, remaining_bytes);
+> -		ret =3D hid_set_field(report->field[field_index], i,
+> -				    (__force __s32)cpu_to_le32(value));
+> +		ret =3D sensor_hub_set_field(report->field[field_index], i,
+> +					   value);
+>  		if (ret)
+>  			goto done_proc;
+>  	}
 

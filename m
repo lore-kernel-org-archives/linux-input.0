@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969278;
-	b=40v5Va4VlRu5Zjr4G7ohEpFuw3MGntwSKmjK/8tJzHUX9JplMMG+wgPZkro5Nkph2/Y6
-	 9whBIoNuZflxYH93LSCOWhjJ7tJ3Gs21EOqeG00OAoyAOvdR8ae/AYGxBIbCImTHlkXPA
-	 b7Sv6InAOpSq0sWRIGl5xVjvZCSG2QUjana/ZyNHuL6mG52O/aiIhfbcn0FC3uznEXyW5
-	 H7ij9gox+hsFDhhe9kZIc059mT0QqiIB/BInvYBb0Pb6YSAiJgZGiD8gKN3GcA979Qi1a
-	 /ANbL/vjebDeYFcvo+XSYeD+Rf5/RYE1VuDlqXG0g8+vAaPGj13ujERCgS9MCGW7yCg==
+	t=1797969432;
+	b=h5MLd9h80si4WQqsMi4QCLwwKhhcd2PlWersAul+MAldwWInSRIq+9Lah0sR35rKZiIP
+	 fb1ViSy5PfjjyhDXoh5buXdzsK0GxsRGtD8hZpnUv2bdkYsKWinEk8yrjuBN5sHpgb3yg
+	 V38qhzIdUN/i2KgDiVOivc2dlNtATlOV0getjMjJIjk8+XhjDnDkndtC2mzyZtyX/Gv/r
+	 mnp5lSsdtnjXnFp8UcKToTBl5woi7PWUX4i7R9egfxJmyUmQFDEnClN929p9G0Jd3I6UC
+	 Bk9UAiPoZPykStlBXt9LnuZagPWSwQA89Dxqc44MgAKk+jlNAXUKOagjAAuusWlphdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969432;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7eqSYFXRhuK5B4SIUupeWLwNg1l5Ha9a5r2to/UUag0=;
-	b=lBB3OjWSNQ3QbfhGmvg1ovsCZrrxTdaUitaD+BSfXbKfNqSV80FozpN2VmoVW9tfj9E6
-	 d25FLL7jAPpRgRWIy9wiro2e2krGoZZpewzLynR8TX63KNxB6rnKp21+oZr01Ex4eXkdN
-	 tS4BTXmPEyYvcqIQtw5HJaDx0653ZVtlMXAVNGZZa4yPY+qRPrlB+LcdD8Dd7kq1PziGM
-	 MmEVi3YN8Iax9Jxl61Fwfj9OZ3uh2oDf7f4EPvQ4p19+Lo3J5j1L/wibSEvxAsR0JnW9P
-	 oWjeJVAPiMqxpcZklhLR93g0+iP/aQVz+yXEjY5FzwUIaAJhu+5SBcYxhiG/YWpvSRg==
+	bh=rbMl3RuHZ5LTdayYj3k5vktf4QDdk8UwkVahz5wfmLw=;
+	b=d4+ZtOzc+sDY87ya64vaSK5nJWH+l5jSVdp0U3m+/cFxGoROVYT+ACML1hzfmcjWEdLK
+	 X7xvYUmK/onjTit7uIkEw77/Zb9h8+f1XhgkLTlgm4KNBKz5c2pyeIycXr+TT3qi2PjTr
+	 1lVSeC1xrESXb/qSQNMjQgTJc2miDP3mZl59ggW+Bveh/mKk0u+mxl/aXyhBPJdA8Bgfk
+	 TszDUa1SFANE3sRg4Qt4/uJySQAMa/6ltWWSoou4aIpk52e6o955a9HOChjgIWNFbC6RY
+	 VEeIze2+GlUMmVDB9/vgRqvxwUDEzGyVHq2GD2Zu2BWCVpIBIZF5DQ1iu5u1Qk0TD3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I8/b5bnv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=owes1BoP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B34606A333;
-	Tue, 22 Dec 2026 19:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B791C606A31A;
+	Tue, 22 Dec 2026 19:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8/b5bnv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C3B1F000D9;
-	Tue, 22 Dec 2026 19:54:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=owes1BoP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69CE61F000D9;
+	Tue, 22 Dec 2026 19:57:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797969278;
-	bh=7eqSYFXRhuK5B4SIUupeWLwNg1l5Ha9a5r2to/UUag0=;
+	s=k20260515; t=1797969432;
+	bh=rbMl3RuHZ5LTdayYj3k5vktf4QDdk8UwkVahz5wfmLw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I8/b5bnvEggyhuNLNQ1K49wwhlIS6WL0Bf0T5FOQuRmSXNFTH5XpQMdZuEu8Jqd26
-	 8RgichaNoZq8NpLGJwCXcTVuxotCDOGl86a/Ma0HnywhRJT+Qdx3YGsgN0kJLifWMU
-	 5qYeyRnqj85YGRD5z96nGgaGxu3pcpjFhI5TgMQPkX2BjB6pRUpFwU0dr/Gfan57E+
-	 EV+oQzwA9BLA+/Il0MmrnDcl59Lt3+h9ZXm2ao7FIcXiUmkvEza31AV6buTNNdsAb3
-	 j45gOg4jNdtTY0TmNJ8XT8w+rcgGe9RTZkCj+PGZy8YlyfxKILovAuFdfhpXbsmfp0
-	 NNsSS55fd0vYg==
-Message-ID: <sashiko-outbox-284903@kernel.org>
+	b=owes1BoPF4rY+x+IhVqq3nt26vy0SwSQS6fNL2mjglHp7OMFeE9RtEUwH22nIoZrl
+	 yKxqesJ1JS5H/jzcgJKNys6Qf3vioqCRTImJ1BTpCy1Bwx4gVtovsdDcEic2k5A3Nm
+	 Qb+Hv2CKAECbVH9iP7GVzRolDvGkuHwXLoYLsdXVtJbPIG3fk+W6fF/NiN8tYMC9w/
+	 0YVPw4LVP/hIGbPr+llGdm01iQXBIYcE0s33z7vcMcHKhQJ/SwXM/XL+f1Aehk5x60
+	 UZMiMwHWkF2q3ExWfELCaghA5lnKT2n3cWP1BhXcTrv+Ux+LNYjHdkmi6ZwG+CZQ0p
+	 0qFjJb8F5ThAQ==
+Message-ID: <sashiko-outbox-284905@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 20/20] HID: bpf: test the device event buffer lifetime
- in KUnit
+Subject: Re: [PATCH 19/20] selftests/hid: test a device event on a refused
+ report descriptor
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Benjamin Tissoires" <bentiss@kernel.org>
+To: bentiss@kernel.org
 Cc: linux-input@vger.kernel.org, bpf@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-20-dae7bfb60e48@kernel.org>
+In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-19-dae7bfb60e48@kernel.org>
 References: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
- <20261222-wip-hid-bpf-fixes-v1-20-dae7bfb60e48@kernel.org>
+ <20261222-wip-hid-bpf-fixes-v1-19-dae7bfb60e48@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,97 +61,125 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 19:54:37 +0000
+Date: Tue, 22 Dec 2026 19:57:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Low] hid: bpf: hid_bpf_test_event_data_lifetime() tests only one
-  program
-- [Low] hid: bpf: hid_bpf_test_event_data_reg_fails() misses unreg on
-  success
+- [Low] selftests/hid: commit message cites nonexistent kernel fix title
+- [Low] selftests/hid: double pthread_join() and bad uhid_fd on early
+  ASSERT failure
+- [Low] selftests/hid: re-init of get_report_mtx and get_report_cond
+  without destroy
+- [Low] selftests/hid: race between uhid_create() and LOAD_PROGRAMS()
 --
 
-commit da26acdeec1fbb1da266fda1a342b375533930f3
-Author: Benjamin Tissoires <bentiss@kernel.org>
+commit e1482c89c367445a81ec887a4848244393f9c947
+Author: Yassine Ouamer <yassine.ouamer@proton.me>
 
-HID: bpf: test the device event buffer lifetime in KUnit
+selftests/hid: test a device event on a refused report descriptor
 
-This commit adds KUnit tests for the lifecycle of the HID-BPF device
-event buffer across binding, unbinding, program registration, and failed
-registration.
+This commit adds a HID-BPF selftest that creates a uhid device with a
+report descriptor refused by the HID core, attaches a struct_ops program
+that fixes the descriptor and intercepts device events, and checks that an
+injected event is seen and modified by the program.
 
-> diff --git a/drivers/hid/bpf/hid_bpf_kunit.c b/drivers/hid/bpf/hid_bpf_ku=
-nit.c
-> index 1704adc7ecb67..0f0128fff4d27 100644
-> --- a/drivers/hid/bpf/hid_bpf_kunit.c
-> +++ b/drivers/hid/bpf/hid_bpf_kunit.c
-> @@ -408,6 +408,111 @@ static void hid_bpf_test_kfuncs_after_unbind(struct=
- kunit *test)
+> Without "HID: bpf: don't
+> allocate an empty device event buffer", this oopses in
+> dispatch_hid_bpf_device_event().
+
+[Severity: Low]
+Is this commit title stale?  No commit with that title exists in this
+series or in git history; the fix is in commit "HID: bpf: protect the
+device event buffer with hdev->bpf.srcu".
+
+> diff --git a/tools/testing/selftests/hid/hid_bpf.c b/tools/testing/selfte=
+sts/hid/hid_bpf.c
+> index d777c53339a66..d49c04fe51a3a 100644
+> --- a/tools/testing/selftests/hid/hid_bpf.c
+> +++ b/tools/testing/selftests/hid/hid_bpf.c
+> @@ -1261,6 +1261,79 @@ TEST_F(hid_bpf, test_device_event_oversized_report=
+_zero_size)
 
 [ ... ]
 
-> +/*
-> + * The device event buffer follows the reports: there while the device is
-> + * bound and a hid_device_event program is attached, holding the longest
-> + * report.
-> + */
-> +static void hid_bpf_test_event_data_lifetime(struct kunit *test)
+> +TEST_F(hid_bpf, test_rdesc_fixup_refused_device_event)
 > +{
-> +	struct hid_device *hdev =3D hid_bpf_test_create_device(test);
-> +	struct hid_bpf_ops *ops =3D hid_bpf_test_event_ops(test, hdev);
-> +
-> +	KUNIT_ASSERT_EQ(test, 0, hid_bpf_reg(ops, NULL));
-> +	KUNIT_EXPECT_GE(test, hid_bpf_test_event_data_size(hdev), HID_BPF_TEST_=
-REPORT_LEN);
-> +
-> +	device_release_driver(&hdev->dev);
-> +	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
-> +
-> +	KUNIT_EXPECT_EQ(test, 1, device_attach(&hdev->dev));
-> +	KUNIT_EXPECT_GE(test, hid_bpf_test_event_data_size(hdev), HID_BPF_TEST_=
-REPORT_LEN);
-> +
-> +	hid_bpf_unreg(ops, NULL);
-> +	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
-> +}
-
-[Severity: Low]
-Should hid_bpf_test_event_data_lifetime() attach a second hid_device_event
-program?
-
-The commit message says the buffer is freed with the last program, but
-only one hid_bpf_ops is registered here.  The check in __hid_bpf_unlink()
-that retains event_data while another hid_device_event program stays on
-hdev->bpf.prog_list is therefore never exercised.
 
 [ ... ]
 
-> +/* a refused registration leaves no buffer behind */
-> +static void hid_bpf_test_event_data_reg_fails(struct kunit *test)
-> +{
-> +	struct hid_device *hdev =3D hid_bpf_test_create_device(test);
-> +	struct hid_bpf_ops *ops =3D hid_bpf_test_event_ops(test, hdev);
-> +
-> +	/* only the HID-BPF part: the device stays on the bus */
-> +	hid_bpf_destroy_device(hdev);
-> +
-> +	KUNIT_ASSERT_EQ(test, -ENODEV, hid_bpf_reg(ops, NULL));
-> +	KUNIT_EXPECT_EQ(test, hid_bpf_test_event_data_size(hdev), 0);
-> +}
+> +	uhid_destroy(_metadata, &self->hid);
+> +	pthread_join(self->hid.tid, &uhid_err);
+> +	close(self->hid.uhid_fd);
+> +	self->hid.pid =3D 0x0a37;
+> +	self->hid.uhid_fd =3D open("/dev/uhid", O_RDWR | O_CLOEXEC);
+> +	ASSERT_GE(self->hid.uhid_fd, 0) TH_LOG("open uhid-cdev failed");
 
 [Severity: Low]
-Can this abort without unregistering ops if hid_bpf_reg() unexpectedly
-succeeds?
+Can an early ASSERT failure here cause FIXTURE_TEARDOWN(hid_bpf) to
+double-join self->hid.tid and write to a bad uhid_fd?
 
-If a regression lets hid_bpf_reg() return 0, KUNIT_ASSERT_EQ() aborts the
-test before hid_bpf_unreg() can run.  KUnit teardown then frees ops while
-it is still linked on hdev->bpf.prog_list and leaks the hid_device
-reference taken by hid_bpf_reg().
+Every failed ASSERT_* runs FIXTURE_TEARDOWN(hid_bpf) via __bail() before
+abort(), and teardown unconditionally calls uhid_destroy() and
+pthread_join(self->hid.tid, &uhid_err).  If any assertion fails between
+this pthread_join() and uhid_start_listener() below (such as open() or an
+assertion inside LOAD_PROGRAMS(progs)), teardown joins the already-joined
+self->hid.tid a second time, and on open() or pthread_create() failure it
+also writes UHID_DESTROY to -1 or a closed descriptor.
 
-Saving the return value, checking it with KUNIT_EXPECT_EQ(), and calling
-hid_bpf_unreg() when !err (as hid_bpf_test_reg_after_destroy() does)
-would avoid that.
+Tracking whether the listener thread is active and whether uhid_fd is
+valid before teardown cleans them up, or using a separate fixture, would
+avoid both issues.
+
+> +	err =3D uhid_create(_metadata, self->hid.uhid_fd, self->hid.dev_id, sel=
+f->hid.bus,
+> +			  self->hid.vid, self->hid.pid, refused_rdesc, sizeof(refused_rdesc));
+> +	ASSERT_OK(err) TH_LOG("create uhid device failed");
+> +	self->hid.hid_id =3D get_hid_id(&self->hid);
+> +	ASSERT_GT(self->hid.hid_id, 0) TH_LOG("Could not locate uhid device id"=
+);
+> +
+> +	LOAD_PROGRAMS(progs);
+
+[Severity: Low]
+Can LOAD_PROGRAMS(progs) race with uhid_device_add_worker() still running
+device_add()?
+
+uhid_create() schedules uhid_device_add_worker() asynchronously, and
+device_add() creates the sysfs uevent file read by get_hid_id() before
+calling bus_add_device() and dev_set_ready_to_probe():
+
+test                               kworker
+uhid_create()
+  schedule_work(&uhid->worker)
+                                   uhid_device_add_worker()
+                                     device_add()
+                                       device_create_file(...uevent)
+get_hid_id()  /* sees uevent */
+LOAD_PROGRAMS(progs)
+  hid_bpf_reg()
+    hid_get_device()               <-- -EINVAL before bus_add_device()
+                                       bus_add_device()
+                                       dev_set_ready_to_probe()
+
+If hid_bpf_reg() instead runs between bus_add_device() and
+dev_set_ready_to_probe(), hid_bpf_reconnect() -> device_reprobe() ->
+__driver_probe_device() returns -EPROBE_DEFER (ignored by hid_bpf_reg()),
+and open_hidraw() can exhaust its 50-microsecond retry window before
+bus_probe_device() creates the hidraw node.
+
+> +
+> +	err =3D uhid_start_listener(_metadata, &self->hid);
+> +	ASSERT_OK(err) TH_LOG("could not start udev listener");
+
+[Severity: Low]
+Does this re-initialize self->hid.get_report_mtx and
+self->hid.get_report_cond without destroying them first?
+
+FIXTURE_SETUP(hid_bpf) already called setup_uhid() ->
+uhid_start_listener(), which initializes both primitives.  Calling
+pthread_mutex_destroy() and pthread_cond_destroy() after joining the
+first listener thread avoids re-initializing active POSIX primitives.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-wip-hid-bp=
-f-fixes-v1-0-dae7bfb60e48@kernel.org?part=3D20
+f-fixes-v1-0-dae7bfb60e48@kernel.org?part=3D19

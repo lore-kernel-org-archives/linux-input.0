@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930547;
-	b=1Ij1taB419w+t59HTx12zDGtZImqcsUgw5TUDH+dh3hBbYSlpsHYl+tWKa3dRPpvmgWX
-	 n3s07QLQQeGPkbQ2f6mIWbfJNnllKyH5Xq2NFddfg8pUinvlF/CGsyMb+5Pnynfa5+ZWL
-	 R3YwqxdMI9d43ny+MjyHxhImeJUryMU/4cHX94kowN1+1Lnt+QLLAZDnsSpczGUVaK36T
-	 NLCngA/24JhwGDzjGerDV8+YmqNFkAOiorydtcodwBfeUFEETP425haExflHjuTcNT1/d
-	 rYH+0FQrhh/yGLc/GKLqq/H5yJ6C/jbXG9YcXB+BX/9KXHQyrlHASQ4Y7hZGzZiO4IA==
+	t=1797932509;
+	b=LzIEdfCqZ5yNgont42kF9FymFTaggFHqix2sZ28mucdtr03OUJNieRBikM7c79wUd8Va
+	 Z1ezh3PM1zI9b31V+C1S88/2xOkqu+ybR6dKH2oTv+2dYSn6j7zH4MSxgeA3jM346+ECV
+	 PSqGLC2YIg8w7VCER/77HaSaHKeU2QiBJq8cj9IFMJ0Gk8Ejz5hNnJCRFtH9/QUpRspP7
+	 atVmN0peuVlltYQnUY6tI5V/qd3fAxnlA967o3AE4g4aQZCt8a2GCVZTeeJE92qNUVEFm
+	 6z5hm8BbW0lngRLebcmwxVGdNPcSIY8xWjcghZfEaKWu5AwoeVRS2gvyY64hcXJvm9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930547;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DDHrza1nJu7cJSw/gMul1z3tZCY/tAZ/OtAdL3zOjNw=;
-	b=RxfFFryQ9glPWy2tV9IoBOWCFra+zY5SUlmAgp9/66Q3QYIDtvk8cJVeQ7v94upEY5Yg
-	 SyB7uqHRDP8wrLID7hXePPujwbQWpUiMtTy0I0h9VR8nEzXYJV3RoBL0hjGqsBoFvdsp8
-	 8m6bAffSQdzh7HlUvL+pkiCcwYGis2OTgRpMdlRDw6dVgLOc/U3OB75neVsSxs80HthXt
-	 JVlhne8lE9vOcJgelrp+DUreHG1yralMU6NQgbzh4ATPwUgFgITCcB7pjbIiVeIVSoM0y
-	 fAHayHA01ULeqKeRxXtcVybfnSgldeBlcnE2WbPlbakiKCUosOHb8W2KlZ4jhSWD+Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932509;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LfxhtyulVoSdJcFVeI1l4azH3nRNd91wokuxisg42vw=;
+	b=lw7k0w9NydCOsKjnp2Pf4KHaaQFhFD71uIPsWMreFOstjkFd+zGfibm1NHU8CBhSpr7h
+	 ximQt5t1UdM4r07rGBmnHPfFhobDhADU1Wog3yV79ZQwvzAMAurnbyyeLtdA39179GXa+
+	 9edXnyfWKrCQnWflOGiK7oVgufsfETtxuSJNmKPQsx8Vhq29sqPJhpLOoKPV/eC6+0R5O
+	 lfD/CUG/IJialJ75W3jM2bULmXjyjMXQmLuLq9CugoY6nQTfiYkQDYIJRnpgOFAe9yo/J
+	 nBZrnSFmkwZKRrd++WPH0ceH9dtV9mgCPVanFlez+OW48kDQVJZrS/lnCVfCq+nd78A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loeZSeQw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUTKZJno;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DF7606A31A
-	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 09:09:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43658606A334
+	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 09:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43658606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loeZSeQw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACCF71F000D9;
-	Tue, 22 Dec 2026 09:09:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797930546;
-	bh=DDHrza1nJu7cJSw/gMul1z3tZCY/tAZ/OtAdL3zOjNw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=loeZSeQw8Tqr9gWLbyEN4ikLlXnqAo8x+TbK2aQL4FAatXZu2vdHNf2ToPe/uodS2
-	 OeHYeq8IFxXBaECYn3ZuJ2oQwCxKD4Tb4Sc+yyT89h24KwqxTaRZvhas7UQCYb6LdZ
-	 drJ6y3uqPeGOuv6wV7+hrS3avrCJSZce4WALLySB4dFFWRRAgeH6uepWZcA/prqo4w
-	 95kbXYccpJWVUR5rJqAwcSKKZzQ9a7h1f2LYbvP7S0as5YJ+lYsUUvhh7M4S5orf+j
-	 T4fmvVgldDWeMIK8pIIVG6Nd3ruc8mM0rbqOnc31yGvfLMZIFc0LuclKkWdJ7V81Sk
-	 I2bciG9W6mh1Q==
-Message-ID: <sashiko-outbox-284046@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND] HID: lenovo: add fn+F7 display switch support
- for X12 and X13 Folio
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vishnu Sankar" <vishnuocv@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261222085726.8339-1-vishnuocv@gmail.com>
-References: <20261222085726.8339-1-vishnuocv@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AUTKZJno
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so5617395e9.2
+        for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 01:41:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797932507; x=1798537307; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LfxhtyulVoSdJcFVeI1l4azH3nRNd91wokuxisg42vw=;
+        b=AUTKZJno2vuvfELfK49FzNdWWEYk/vuSneRhNmUAICKphKE+0dI6CicUxpayxmbw78
+         f48fpFt/aPy8VWIaoW4+16/1ce9RJ52Dnt4aMxPl4/khWLyqc7osYX3CcbFiOH4D3vp5
+         icgqEy012zsQqMtE2FfOaYivVKyztvfkBsp4Coyk+vPjUnQVPJE2/LLbUYfrNQB3kwsa
+         cmwX4B94+XK7ZBw+LNRYdPYXx0tzkCCYnKk9pGxnbaxU6WSiF13gEOQEE1zisju54jGK
+         GiBBhXhbekJ6/fF5T5TgwR+gEUW+kOGZQ+1V+zq0t9Mp01IRjVRX/0dJlXj/o+juVCC+
+         lGIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797932507; x=1798537307;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LfxhtyulVoSdJcFVeI1l4azH3nRNd91wokuxisg42vw=;
+        b=onJyfP6pA1A0QSjASPqjEcDBgAUl8JCsqfugZHc8eWHefStuy60so/FN+hsAkSDsUe
+         BDQrROx9CiUbK4kwymYFHYsSHff37XFvI4xIUt5+g7uURleFMsoOKJvsEsuGbbMiWyQ7
+         2mBEYRjakCxE/yDgm45Q574lrFAcpGr+x37+hucZp43V8HbZfbolTlAlz+iIsDHRT9/s
+         n0czOoiPwGI4grlmXonasKLQUJ9IRUlmW5sMIgIRI0lv7AQS5LuQYkVP2lE/jnjo/z1A
+         j/vynIM1Pc5ioVSWasKruMgogkOq7xTqbgGT9gpUrH/RWgIaG64Ryhwp5ne4HxAsjVSD
+         M0dQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLFbMwYJfB4qsNq1YHueLOlLWCihPAP8qU0IYL26swO5FiAFtl9xqpvg3b897oSETeS+qH5JNgpiOyww==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGk3/jTe3rxDtfIgMCBY9H66sxWsWPKVB8SBh82xMXc6vgI9TE1
+	IZEe84gm49QghF1NmamRsJP06i5HymnyNwCN5EvfdgqeL4KvYtSPbqVY
+X-Gm-Gg: AZFdTZczyaLIQSPUw+j/wOsKXPuioPddfhbrxc9Uo2fvLA18i/pyLheXRhHXuSYGHGU
+	AMtUkU4Dk7JvrctM5g9t4BPi/FDD1sVWlowrgwNitr1jBMwEc30Yo0iTjGTrWMC+GrD7H4lIf44
+	T9HTY7aknKBphno0AWK4Fr7AL+zSuIxOqiqTI4AnaqkF0gAw77C+e1pQIjDaSCnOxMGspQTUrJp
+	lXUJ5CW20JQt/aXsc8Ha9Wbbs9g9bzOlVdkmbZI2vl9JiSKGoSqX0ZZZgEO9uf30UAgQ6NffFt5
+	V6gXLHDHfr6PmIEs+Sbm/bFKxGluPew5NVJdRq+UW5Mf6sKlyaTTqo6jx01qWBadmMWGT4/4WQN
+	cUCCEIRfejwOUIf1EShnAQ83hXcf/FhvGfEf1s+lw3J0RnhAjD/Y1+rQaqk2JO7XASxlg5OmSOV
+	DJKs5iHLVyjYVGAPitD53OjF3ggQ2zWWijAJOlOXY6Gy86YB5phe1AfA4SDft5H9R8grBFPqfo0
+	l9dFSuVZ2Rl51SZLLH5u8tB0DU6nG8qvmgP2CCarqb+1w4lpBql/z3o9Em27MkRQR9T5OYCz7Wx
+	eAa4+EF63FXIKH374LDbM5OW2JyG/N+eqWSqNPg55DooHvpLkNWon8eWE+PhNzU=
+X-Received: by 2002:a05:600c:c106:b0:4bd:bb06:c60a with SMTP id 5b1f17b1804b1-4bdcf8b93bemr20054125e9.7.1797932507377;
+        Tue, 22 Dec 2026 01:41:47 -0800 (PST)
+Received: from mbp16 ([79.112.76.191])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm256601495e9.14.2026.12.22.01.41.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 01:41:46 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Jiri Kosina <jikos@kernel.org>
+Cc: Benjamin Tissoires <bentiss@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] iio: hid-sensors: Fix the unit constants and the report interval
+Date: Tue, 22 Dec 2026 10:41:20 +0100
+Message-ID: <20261222094123.30757-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,135 +102,64 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 09:09:06 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] HID: lenovo: unconditional 0xa4 report without capability or
-  error check
-- [Medium] HID: lenovo: lenovo_reset_resume() sends report 0xa4 to all
-  interfaces
-- [Medium] HID: lenovo: lenovo_driver omits resume() for X12/X13 Fn+F7
-  mode
---
+Most of the unit constants in hid-sensor-ids.h don't match the values in
+HUTRR39b, so sensors that declare those units get a scale of 1 and their
+Unit Exponent is ignored. Patch 3 fixes the constants.
 
-commit 1ba0f642a4091eb246072405ee03b830ec190f61
-Author: Vishnu Sankar <vishnuocv@gmail.com>
+Patch 2 has to go before it. Once the constant for seconds is right,
+sensors that declare the report interval in milliseconds, as seconds with
+an exponent of -3, would get an interval 1000 times too long. Please don't
+backport patch 3 without it.
 
-HID: lenovo: add fn+F7 display switch support for X12 and X13 Folio
+Patch 1 fixes an older problem in hid-sensor-hub that is easier to hit
+with patch 2. A 16-bit interval in microseconds can't hold 10 Hz, and the
+value was truncated without returning an error.
 
-This commit adds support for switching ThinkPad X12 and X13 detachable
-folio keyboards into a dedicated Fn+F7 vendor hotkey mode via feature
-report 0xa4 and mapping the resulting 0x15 raw report to
-KEY_SWITCHVIDEOMODE.
+The series is based on the fixes-togreg branch of iio.git, because patch 2
+touches the code added by "iio: hid-sensors: Limit the poll interval when
+powering on".
 
-> diff --git a/drivers/hid/hid-lenovo.c b/drivers/hid/hid-lenovo.c
-> index c53e2143c6c70..f010ac9a1efa9 100644
-> --- a/drivers/hid/hid-lenovo.c
-> +++ b/drivers/hid/hid-lenovo.c
+I tested it on 7.3.6 with the light sensor of a MacBookPro16,1, and with
+virtual sensors created through uhid. Those cover lux, degrees/s, rad/s,
+Gauss, m/s^2 and Pascal, and report intervals with exponents from -8 to 1,
+reading and writing the sampling frequency, including values that can't be
+expressed as an interval or don't fit in the field. The virtual sensors
+only show that the kernel handles the descriptors as HUTRR39b describes.
+The light sensor is the only real one I have.
 
-[ ... ]
+Two things I'd like your opinion on:
 
-> @@ -608,6 +609,34 @@ static int lenovo_send_cmd_cptkbd(struct hid_device =
-*hdev,
->  	return ret < 0 ? ret : 0; /* BT returns 0, USB returns sizeof(buf) */
->  }
-> =20
-> +/* X12/X13 folio Fn+F7 reporting mode: feature report 0xa4, [id, mode]. =
-*/
-> +#define TP_X12_FEATURE_HOTKEY_MODE	0xa4
-> +#define TP_X12_MODE_DEDICATED_HOTKEY	0x01
-> +
-> +/*
-> + * Select how the X12/X13 detachable folio reports Fn+F7 (display switch=
-):
-> + * a dedicated vendor hotkey (report ID 0x15) instead of the default
-> + * Super+P key chords.
-> + */
-> +static int lenovo_send_hotkey_mode_tp10ubkbd(struct hid_device *hdev, u8=
- mode)
-> +{
-> +	unsigned char *buf;
-> +	int ret;
-> +
-> +	buf =3D kzalloc(2, GFP_KERNEL);
-> +	if (!buf)
-> +		return -ENOMEM;
-> +
-> +	buf[0] =3D TP_X12_FEATURE_HOTKEY_MODE;
-> +	buf[1] =3D mode;
-> +
-> +	ret =3D hid_hw_raw_request(hdev, TP_X12_FEATURE_HOTKEY_MODE, buf, 2,
-> +				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-> +
-> +	kfree(buf);
-> +	return ret < 0 ? ret : 0;
-> +}
+- A sensor that declares lux as 0x01 or degrees/s as 0x15, the old values,
+  works today and would get a scale of 1 with patch 3. They are not valid
+  HID units and I haven't confirmed that any real sensor declares them, so
+  I didn't keep them.
 
-[Severity: Medium]
-Should lenovo_send_hotkey_mode_tp10ubkbd() check whether the device
-actually advertises feature report 0xa4 before sending it?
+- In the base HID specification 0xe011 is cm/s^2, and table 16 of HUTRR39b
+  lists m/s^2 with an exponent of 2. If a sensor declares m/s^2 that way,
+  its scale goes from 1 to 100 with patch 3. I don't think that column is
+  meant to be declared, because it also has 2 for lux and 5 for Pascal,
+  while the lux examples use -1 for tenths of a lux and the text gives
+  millibars as Pascal with an exponent of 2. There is no example for
+  m/s^2, though, so I can leave that constant out if you prefer.
 
-The commit message says the driver detects whether the capability is
-present, but neither this helper nor its callers check
-report_id_hash[TP_X12_FEATURE_HOTKEY_MODE] in
-hdev->report_enum[HID_FEATURE_REPORT].
+Commit c72dcaeaabd6 ("iio: hid-sensor: Fix scale for magnetic north
+heading") fixed the same symptom for a usage that was missing from the
+table.
 
-hid_hw_raw_request() sends a synchronous usb_control_msg() without
-consulting report_id_hash.  On older firmware without report 0xa4, this
-issues an unsupported SET_REPORT on every probe and reset-resume, risking
-STALLs or 5-second USB_CTRL_SET_TIMEOUT delays.
+Ignacio Gallegos Sánchez (3):
+  HID: hid-sensor-hub: Reject feature values that don't fit in the field
+  iio: hid-sensors: Apply the unit exponent to the report interval
+  HID: hid-sensor-hub: Fix the values of the unit constants
 
-Also, returning (ret < 0 ? ret : 0) treats short transfers (ret !=3D 2) as
-success, unlike lenovo_read_led_state_tp10ubkbd() which returns -EIO,
-and both callers silently ignore the return value.
+ drivers/hid/hid-sensor-hub.c                  |  19 ++-
+ .../hid-sensors/hid-sensor-attributes.c       | 109 ++++++++++--------
+ .../common/hid-sensors/hid-sensor-trigger.c   |  15 +--
+ include/linux/hid-sensor-ids.h                |  40 +++----
+ 4 files changed, 103 insertions(+), 80 deletions(-)
 
-[ ... ]
+-- 
+2.56.1
 
-> @@ -1682,6 +1732,13 @@ static int lenovo_reset_resume(struct hid_device *=
-hdev)
->  			lenovo_features_set_cptkbd(hdev);
-> =20
->  		break;
-> +	case USB_DEVICE_ID_LENOVO_X12_TAB:
-> +	case USB_DEVICE_ID_LENOVO_X12_TAB2:
-> +	case USB_DEVICE_ID_LENOVO_X13_TAB:
-> +		lenovo_send_hotkey_mode_tp10ubkbd(hdev,
-> +						  TP_X12_MODE_DEDICATED_HOTKEY);
-> +		break;
-> +
->  	default:
->  		break;
->  	}
-
-[Severity: Medium]
-Does lenovo_reset_resume() send feature report 0xa4 to every bound HID
-interface on X12 and X13 keyboards instead of only the vendor interface?
-
-During probe, lenovo_probe_tp10ubkbd() filters for output report
-application 0xffa00001 and leaves drvdata NULL on all other interfaces.
-On reset-resume, hid_reset_resume() calls lenovo_reset_resume() once per
-bound USB interface.
-
-Without guarding on hid_get_drvdata(hdev) (or the vendor interface),
-non-vendor interfaces such as the standard keyboard interface also
-receive feature report 0xa4, which can cause STALLs or 5-second
-USB_CTRL_SET_TIMEOUT delays on resume.
-
-[Severity: Medium]
-Should lenovo_driver also wire up a .resume callback instead of only
-handling .reset_resume?
-
-lenovo_driver leaves .resume unset, so on a normal non-reset USB resume
-(such as S0ix/s2idle with port power kept or USB runtime autosuspend),
-hid_resume_common() -> hid_driver_resume() is a no-op and
-lenovo_send_hotkey_mode_tp10ubkbd() never runs.
-
-If the folio firmware clears its dedicated hotkey mode across a non-reset
-suspend, Fn+F7 will silently revert to Super+P until the keyboard is reset
-or re-attached.  This also does not match the commit message claim that
-the mode is enabled on resume.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222085726.8339=
--1-vishnuocv@gmail.com?part=3D1

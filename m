@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797968206;
-	b=okNw2omr9SAgUrAUHoYgYmngWHm84LmqMBo6OXZZOwygAkHmH4ggNZG9A4LSpMq2kiOo
-	 dbEev32XfiNS+RY+ocofvvPQdTbJPZuWwc1gTPcP+WeQlSnLteVP9fhO7itsXZNkFx4vh
-	 ZLjNi2IfXmZGWi33em0Abkyd4Tc28TlvyPfihgVg+HZu3FQV6EzLICRL06MajJi2o1bxL
-	 WPjbBZVhw2exyzD2kHg6pwUaf3+/u1YqZhnelkmudF3FAAN3h8/mzNBgKGJ7/DjoZlS+M
-	 pH3+pGPM1NraLZ0rxkqMmPypY72CzfKreEa/EVNIxItEhItZUot7BfOJpdR2HrIZCkg==
+	t=1797968212;
+	b=n+0H0KPV9nLmVbpCY66c6M361lPlJlUkKhQUhyLXoTg0jRpeVGbG13W1w0KJAMWmR07q
+	 5hIgPD+D4zqzGet1td4R9bLvG4vXU5C2vTAjokto0Wt7Fw7Z3BMJOvBa1uyDnGB4zQWsW
+	 pvpz04GjTox5TtzoEq6SiNfyRMMEvSzizMzbaVbBJ/VGKd+dJamJXVeZkD1mgxKr5kMpV
+	 uRMnei7piOGaY64p4h81Rf5sZZ+7Lyyd/EoBalLc2PZIEjzdiDO4D1YAG+vbmQMPeLKte
+	 0vPHPt30gxjCIwxk9VHqY3NwwiDQVl3YpIKhZ6322ZUNF3Ov/AyEXucUkkUfDM07bdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797968206;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797968212;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=r13FXJrGJA8PuXH4YrazZFyMbLOnYE6ErKgZubn2VSE=;
-	b=YOamv3NUNZtdntvPZzFLJCr8dI6H8LpyJvwjVK1Eh5Q6Fe6bPt/4X8x0gL5fMEzJFkMF
-	 LEEwQyDcLLUXk92nVs4pQDYfn0ZBLSuyX1E8Z3zjJDeI+sp6k0dlc3W0vjp63MPvefcd6
-	 NPY7Savf/AyefPZHNvXNVJ4IVkObXRy6u1xq+BuynAuSy/YKM2P6DoCUbE0WbiFRU69sx
-	 M3zPpZstnh7DU+qGcct4hgfSRsQZFhABpsfvyyrAG2S7v+QZ42P4fHN6FsMbD5SBG+AGH
-	 F3kVRgS7rq8tcJdAfh4P8lt9WNFiV2el0t76+t2KVzbjQeuh9kmmQ2JUGh1gJ08WguA==
+	bh=Vu8uP3+4xacJbmH0W+CFJJSAv2T0ehgAV1/TFuJDm4E=;
+	b=gao8hvgmOxakMa3hS8IZS1IIwxr5WKR325x2EBY1+3RuBirjiOaScXB5iGJZiR8o7JgH
+	 6BXGbP5WpppRP4Oe9FdykIgVLlOtbLSsdZEr+z8OXwBs+V+iseKddq6pLNvocik439q8s
+	 PJYXIvG7qgPO9lUdAaqF/29CP3MTVRFsUSSxqa6QCQPyXis67/NLRAoN8sYk4fld/AXiL
+	 035pvCx9ODAJDlGR/WwO9QDcKSYZKKG+iHwWGP884aslcEy3aJF2OgyBWQ4xzpr9GG/Qy
+	 TtX+F0HdVDCvcyPn1FfEHRyHI/zWdcSf+wUbX2g/iPD/6eANqamPHQiylGJiKqN5Yjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjoUKwCH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aggMkzi3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A493B606A697;
-	Tue, 22 Dec 2026 19:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A60606A692;
+	Tue, 22 Dec 2026 19:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjoUKwCH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7C51F000D9;
-	Tue, 22 Dec 2026 19:36:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aggMkzi3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D399D1F000DA;
+	Tue, 22 Dec 2026 19:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797968206;
-	bh=r13FXJrGJA8PuXH4YrazZFyMbLOnYE6ErKgZubn2VSE=;
+	s=k20260515; t=1797968212;
+	bh=Vu8uP3+4xacJbmH0W+CFJJSAv2T0ehgAV1/TFuJDm4E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=TjoUKwCHFuOqXttBXBenX8gyJwVQhZpeGdB/2dmE+oa91/j6v/px6zKiausW8i7bB
-	 ghRL5BG190VNxt0PE6w0RFBujx0ImWspS+9MN+83eqeZjjPKgv3n10sm5mZxi5Am7s
-	 CqV8I8wlmCiraBY+k6t9sqP+1yQRrEUi9WeOb2SLvSWNxMpBfzuxhL4JFhpp09Nk6k
-	 wshVpm6WcmTFtIRWhpAh81pWhxVK7bHTnfRj5Aaqy2jwC+PeQK435LbL3Yn/rr31Lt
-	 f+jiieDkdv0efhQMBiLEHInfxs7JFSkLb7XyzNaoglTazrk6NucNWF5nIysbk4an+y
-	 9AnVl0vTTrSCg==
+	b=aggMkzi3oN/KWhb/QoT4cXf6xWMANnCCmi1tyFy64MV9BJ+uvAyWWb/A1LdJQsOuX
+	 /kcVDcpvYJzYXzjpFxPoLg7kZ+sNvxkVUgG5oWB/5RqRqZUyVABIfh07xGJtPVrYFP
+	 b8y6GdwqWqo208YJEn0y2yt8PInqOZ3Kej0i9nQCjKfWXi0WaudqVxo07iikHNalZI
+	 i/x0APmjuAN7yDUsgn1A4t4mvBFCkaKuRUvjx2AltdXqjj7sn4Z+4DZ7LHCyq986Nm
+	 nWqZJnor5LrFa+fdIu6RMhXdf86pSVuVpAlUSi8hzLurBcKL9cB9BuKeOVrCXUhzg6
+	 PMtGZ66+BC3Yg==
 From: Benjamin Tissoires <bentiss@kernel.org>
-Date: Tue, 22 Dec 2026 20:35:58 +0100
-Subject: [PATCH 07/20] HID: bpf: walk prog_list under hdev->bpf.srcu in
- device events
+Date: Tue, 22 Dec 2026 20:36:00 +0100
+Subject: [PATCH 09/20] HID: bpf: test the device lifetime in KUnit
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-wip-hid-bpf-fixes-v1-7-dae7bfb60e48@kernel.org>
+Message-Id: <20261222-wip-hid-bpf-fixes-v1-9-dae7bfb60e48@kernel.org>
 References: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
 In-Reply-To: <20261222-wip-hid-bpf-fixes-v1-0-dae7bfb60e48@kernel.org>
 To: Jiri Kosina <jikos@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
@@ -66,99 +65,143 @@ Cc: Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
  linux-input@vger.kernel.org, bpf@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797968183; l=2992;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797968183; l=4428;
  i=bentiss@kernel.org; s=20230215; h=from:subject:message-id;
- bh=NdHd1YcsTedRVEbl1dsDa7vIPqfyttezdtWtPcWL6RU=;
- b=hKo01fDzUqje1fd02dpTWOjHJnbOFFRqoyYSzHx521VT2zn5uHumGosYO/vwetc2W9f5wX37v
- EJO8GwIlL3FAPCy34Bu7MaIIGjlkG5WisRhd1wWPsmL0AVOz19p2AkG
+ bh=C8rxh8P0Iq9Tio418hxXn39F8Dgn8DpWlh1Kpe5YKU0=;
+ b=pGCmKw+42vyGJFzYg9U18XTlrak0cUSk+6nc0i/7l6hLBkkX5CbgNC2Qfek/4sMBSUC+zSpJ+
+ FyYuE/NmLaMBA1JyfdmGveT6zXQP8hl7tuhqNQSRxVLxUxJkTWiUQP5
 X-Developer-Key: i=bentiss@kernel.org; a=ed25519;
  pk=7D1DyAVh6ajCkuUTudt/chMuXWIJHlv2qCsRkIizvFw=
 
-hid_bpf_unreg() and hid_bpf_destroy_device() only wait for
-hdev->bpf.srcu readers, but dispatch_hid_bpf_device_event() and
-hid_bpf_connect_device() walk hdev->bpf.prog_list under plain RCU.
-hid_bpf_unreg() can therefore return while a hid_device_event program
-still runs, and a device event can check hdev->bpf.destroyed right
-before the device is destroyed.
+A HID-BPF user can hold the hid_device across hid_destroy_device(): a
+struct_ops registration that found the device just before, or a HID-BPF
+context taken by a sleepable program. Add KUnit tests for these, doing
+in sequence what such users can only do by racing the device removal:
 
-Use hdev->bpf.srcu there too, and check hdev->bpf.destroyed inside the
-read side, like the other dispatchers. srcu_read_lock() is fine in the
-interrupt context device events may come from, and nothing in the read
-side waits on that SRCU or takes prog_list_lock.
+- register a BPF program while the device is being removed
+- with a program attached, calling twice hid_bpf_destroy_device()
+- with a context pinning the device after hid_destroy_device(),
+  hdev->bpf.srcu must still be usable
+- hid_bpf_hw_request() on a destroyed device must fail with -ENODEV
 
-Fixes: 6cd735f0e57a ("HID: bpf: protect HID-BPF prog_list access by a SRCU")
 Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 ---
- drivers/hid/bpf/hid_bpf_dispatch.c | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ drivers/hid/bpf/hid_bpf_kunit.c | 95 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
 
-diff --git a/drivers/hid/bpf/hid_bpf_dispatch.c b/drivers/hid/bpf/hid_bpf_dispatch.c
-index 001cdc807600..3f1c574c1fcd 100644
---- a/drivers/hid/bpf/hid_bpf_dispatch.c
-+++ b/drivers/hid/bpf/hid_bpf_dispatch.c
-@@ -35,12 +35,14 @@ dispatch_hid_bpf_device_event(struct hid_device *hdev, enum hid_report_type type
- 	u32 allocated_data;
- 	int ret;
+diff --git a/drivers/hid/bpf/hid_bpf_kunit.c b/drivers/hid/bpf/hid_bpf_kunit.c
+index 7d7d4df71bca..810e3ada7183 100644
+--- a/drivers/hid/bpf/hid_bpf_kunit.c
++++ b/drivers/hid/bpf/hid_bpf_kunit.c
+@@ -277,6 +277,97 @@ static void hid_bpf_test_device_event_after_reg(struct kunit *test)
+ 	hid_bpf_unreg(ops, NULL);
+ }
  
--	if (unlikely(hdev->bpf.destroyed))
--		return ERR_PTR(-ENODEV);
--
- 	if (type >= HID_REPORT_TYPES)
- 		return ERR_PTR(-EINVAL);
- 
-+	/* hid_bpf_unreg() and hid_bpf_destroy_device() wait for us */
-+	guard(srcu)(&hdev->bpf.srcu);
-+	if (unlikely(hdev->bpf.destroyed))
-+		return ERR_PTR(-ENODEV);
++static int hid_bpf_test_hw_request(struct hid_bpf_ctx *ctx, unsigned char reportnum,
++				   enum hid_report_type rtype, enum hid_class_request reqtype,
++				   u64 source)
++{
++	return 0;
++}
 +
- 	/*
- 	 * No program has been attached yet. Pairs with smp_store_release()
- 	 * in __hid_bpf_allocate_data().
-@@ -63,20 +65,17 @@ dispatch_hid_bpf_device_event(struct hid_device *hdev, enum hid_report_type type
- 	memset(ctx_kern.data, 0, allocated_data);
- 	memcpy(ctx_kern.data, data, *size);
- 
--	rcu_read_lock();
--	list_for_each_entry_rcu(e, &hdev->bpf.prog_list, list) {
-+	list_for_each_entry_srcu(e, &hdev->bpf.prog_list, list,
-+				 srcu_read_lock_held(&hdev->bpf.srcu)) {
- 		if (e->hid_device_event) {
- 			ret = e->hid_device_event(&ctx_kern.ctx, type, source);
--			if (ret < 0) {
--				rcu_read_unlock();
-+			if (ret < 0)
- 				return ERR_PTR(ret);
--			}
- 
- 			if (ret)
- 				ctx_kern.ctx.size = ret;
- 		}
- 	}
--	rcu_read_unlock();
- 
- 	ret = ctx_kern.ctx.size;
- 	if (ret) {
-@@ -634,15 +633,17 @@ int hid_bpf_connect_device(struct hid_device *hdev)
- {
- 	bool need_to_allocate = false;
- 	struct hid_bpf_ops *e;
++/*
++ * hid_destroy_device() calls hid_bpf_destroy_device() before
++ * hid_destroy_device(), which removes the device from the bus: in between,
++ * hid_bpf_reg() still finds the device. It must refuse it.
++ */
++static void hid_bpf_test_reg_after_destroy(struct kunit *test)
++{
++	struct hid_bpf_ops *ops;
++	struct hid_device *hdev;
++	int err;
++
++	hdev = hid_bpf_test_create_device(test);
++
++	ops = kunit_kzalloc(test, sizeof(*ops), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ops);
++	ops->hid_id = hdev->id;
++	ops->hid_hw_request = hid_bpf_test_hw_request;
++
++	/* only the HID-BPF part: the device stays on the bus */
++	hid_bpf_destroy_device(hdev);
++
++	err = hid_bpf_reg(ops, NULL);
++	KUNIT_EXPECT_EQ(test, err, -ENODEV);
++	KUNIT_EXPECT_NULL(test, ops->hdev);
++
++	if (!err)
++		hid_bpf_unreg(ops, NULL);
++}
++
++/*
++ * hid_bpf_destroy_device() drops the references of the attached programs:
++ * called again, like hid_destroy_device() does at the end of this test,
++ * it must not drop them twice.
++ */
++static void hid_bpf_test_destroy_attached(struct kunit *test)
++{
++	struct hid_bpf_ops *ops;
++	struct hid_device *hdev;
++	unsigned int refs;
++
++	hdev = hid_bpf_test_create_device(test);
++
++	ops = kunit_kzalloc(test, sizeof(*ops), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ops);
++	ops->hid_id = hdev->id;
++	ops->hid_hw_request = hid_bpf_test_hw_request;
++
++	KUNIT_ASSERT_EQ(test, 0, hid_bpf_reg(ops, NULL));
++
++	hid_bpf_destroy_device(hdev);
++	refs = kref_read(&hdev->dev.kobj.kref);
++
++	hid_bpf_destroy_device(hdev);
++	KUNIT_EXPECT_EQ(test, kref_read(&hdev->dev.kobj.kref), refs);
++
++	hid_bpf_unreg(ops, NULL);
++}
++
++/*
++ * A dispatcher checks hdev->bpf.destroyed under hdev->bpf.srcu: the SRCU
++ * must stay usable as long as the device is pinned, and show it destroyed.
++ */
++static void hid_bpf_test_srcu_outlives_destroy(struct kunit *test)
++{
++	struct hid_bpf_ctx *ctx = hid_bpf_test_destroy_pinned(test);
++	struct hid_device *hdev = (struct hid_device *)ctx->hid;
 +	int idx;
- 
--	rcu_read_lock();
--	list_for_each_entry_rcu(e, &hdev->bpf.prog_list, list) {
++
 +	idx = srcu_read_lock(&hdev->bpf.srcu);
-+	list_for_each_entry_srcu(e, &hdev->bpf.prog_list, list,
-+				 srcu_read_lock_held(&hdev->bpf.srcu)) {
- 		if (e->hid_device_event) {
- 			need_to_allocate = true;
- 			break;
- 		}
- 	}
--	rcu_read_unlock();
++	KUNIT_EXPECT_TRUE(test, READ_ONCE(hdev->bpf.destroyed));
 +	srcu_read_unlock(&hdev->bpf.srcu, idx);
++}
++
++static void hid_bpf_test_hw_request_after_destroy(struct kunit *test)
++{
++	struct hid_bpf_ctx *ctx = hid_bpf_test_destroy_pinned(test);
++	u8 buf[2] = { 1 }; /* report ID */
++	int ret;
++
++	ret = hid_bpf_hw_request(ctx, buf, sizeof(buf), HID_FEATURE_REPORT,
++				 HID_REQ_GET_REPORT);
++	KUNIT_EXPECT_EQ(test, ret, -ENODEV);
++}
++
+ /* like init_srcu_struct() failing, which leaves the SRCU unusable */
+ static int hid_bpf_test_device_init_fails(struct hid_device *hdev)
+ {
+@@ -301,6 +392,10 @@ static struct kunit_case hid_bpf_test_cases[] = {
+ 	KUNIT_CASE(hid_bpf_test_reg_destroy_unreg),
+ 	KUNIT_CASE(hid_bpf_test_reg_unreg_destroy),
+ 	KUNIT_CASE(hid_bpf_test_device_event_after_reg),
++	KUNIT_CASE(hid_bpf_test_reg_after_destroy),
++	KUNIT_CASE(hid_bpf_test_destroy_attached),
++	KUNIT_CASE(hid_bpf_test_srcu_outlives_destroy),
++	KUNIT_CASE(hid_bpf_test_hw_request_after_destroy),
+ 	{}
+ };
  
- 	/* only allocate BPF data if there are programs attached */
- 	if (!need_to_allocate)
 
 -- 
 2.56.1

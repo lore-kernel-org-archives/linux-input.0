@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974820;
-	b=OBwoutoeMy5V3JlTUquCQkbqjXCeZpCi8R6WaGMP+DVt4dmC+sO3pdWVGEzLZirpgGTl
-	 DtBodAvYzCAcJyTheFfL9rajhhpHuYntbhbFM5JEXDHLAvnhggUuVQpM3/R9upTAfGdzM
-	 JQmlUOfx8mLckTV68fWcVbqaXeg83vu9KYSWd6NPJR1oYHPCD6LpdkLa3W8Kfu4MzvrJg
-	 4j8rMpXJClm92vAmlyqNBee9ftgnplWz/q3+HUPPUAWRzrAvATQLVDBFMZeD8RQhNr/zf
-	 5SqbG1g85qCVwD6viM1OPnIpz4cMtne+S1b48XyC3ywsb1KAkNGZjXPikfi7fDLa5cQ==
+	t=1797975311;
+	b=ZFI2pajj86DpDgS33UZ5EK3b2q+KSYu5J/d0xZYH+MvixsObJEsn/gPaRBYxYdBz0rYj
+	 bj/M493MIHWw8YEnjeLcnqoBYsxaQ4Q0h0gZ+y8ZGxe5vFGexDkqVHHM+n4ZZGCMkeeUV
+	 phXyMkLGUVJBj2pNkxTIxjFLorWvQN3inukVe9CM9A6v27XugUVeORHVWhSqcJsbiDjZx
+	 9YRRTx6QsPvFdSryJ3L+qCQ3IyG0xivK9jqZ5ikaUX3SP3qdLvuBcIrBsxvB+F67COO+f
+	 VaRBjkyvtO9Dyw61pSLp1yvo+mZQJaHo9/N9Gxet2en7tgf9VDaxpDBiWshZ+re3dAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974820;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nb7EieCJCL6WnmxePCJcd+/1ZekQFXsCO5+lW2uf3Vo=;
-	b=0Lk4uDqo9EBAgGQXhpnrXbqv9C96wIvlVeWCIseWvM+ci3LZ2QixpQwvSlBhFnaJKyJ2
-	 1/Rwo30xOovFZlWFeerGxRC1rB3HmrKJqmn45yiGBCcrDilwC2nOR+PYM6rUxYF3CHTNL
-	 JZq+UonZri3QxW/DKe27peftOgULeIcRyON36NqGosgVDpcXfbMjWji7BuE6tDnSJVpgk
-	 wc0r4o0afLCEMnd/lm4zlY/o9WD2ibCMMECr0NJGnMuun4HorNrD5QV2Jpx1qcZNRVP7W
-	 qAotAwMyn15pK0XUq9Br9APcykt6KJY7oi29bIi4aChwEKwbvWJrU51HrzhuEIJl4Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975311;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=57KVlYUe4dGwPfDk6pu0QTue/p3LwrdmAS65P8Rifrc=;
+	b=Xkshy3/nA9YXefdM2biotC8zfNbzCBsUUgeILDxNM+ZGOszrteFX65Q2+PKb0wd0lpx0
+	 f6ybVed74Bl+cn9DnE6Lj0Hqs81t/2ZiQukaGFRF+zPYV8pLL21JgoR1dvl8BALo3dO2v
+	 Q/TyJ92EYZATXl7RsKUSdDNM1qSz74PMY6sRqfS7ftgAbWtoe1UL7Hu3leIh95sg7FZ/C
+	 3JGlghGwakZ8q46yzDFFbvINzYFxznODEoJUwccSGtFlDuFRk/L3tN86Jd3vbKb2ifG1x
+	 zRSvvm41TO6du1c0qamw2s8Wg+8yHem+IGTfQfwWARrw1+Kxuj18EzKCSYtvWigDdEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nura.eco;
-	spf=pass smtp.mailfrom=nura.eco;
-	dkim=pass header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b="T4a/Wt27";
-	arc=none smtp.remote-ip=91.218.175.40
-Received: from mta0.migadu.com (out-40.mta0.migadu.com [91.218.175.40])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUiRpPjZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15713606A336
-	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 21:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15713606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nura.eco
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nura.eco
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75383606A31A
+	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 21:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nura.eco header.i=@nura.eco header.a=rsa-sha256 header.s=key1 header.b=T4a/Wt27
-X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ALXoVwBZa9aogwadleqypU5/vHPNVFgdD5mTE3Y2tCA=;
- c=simple/simple; d=nura.eco;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797974817; v=1; x=1798579617;
- b=T4a/Wt27BpDNNXAewfI/Ia7NdSt4XEArQ4MqwxyNyd6z13xOJoNuOvNj/EGF+zhDzmJDzKPl
- Ndn+TB7MtLvK5Jv25Hef86OodZ6hYVogZ8QelESqfa2hkepQgdXgyDbHHMrmjOKstNyQOcTZb+K
- LwvUuZReRcBRg89RsWg9SzJckuV9FPNHsKrS4MNLZoxp3dhNPxvO2Le3j7xPRf0jSsgLsyP5Cfc
- 450HPNGrAKBMmymWywqVGG8c4AzDIZbJhzZO3zm3zRbVw7fg6jmYy+DXxYesm/sDMnFV4wgFtyg
- ZE/4x5J8u6CKOwNov/4dHQP/hwcq3xOl2KSNOdgeEtHNg==
-X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2cf0ce6e5e986adf;
-	Tue, 22 Dec 2026 21:26:57 +0000
-X-Mizu-Trace-ID: 2cf0ce6e5e986adf
-X-Migadu-Flow: FLOW_OUT
-From: Anton Bambura <jenneron@nura.eco>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	~postmarketos/upstreaming@lists.sr.ht,
-	Vivek Desai <aqemail@gmail.com>
-Subject: [PATCH v1 1/1] input: adc-joystick: support IIO_CHAN_INFO_PROCESSED
-Date: Tue, 22 Dec 2026 23:25:39 +0200
-Message-ID: <20261222212539.695504-2-jenneron@nura.eco>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261222212539.695504-1-jenneron@nura.eco>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUiRpPjZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32CA31F000DA;
+	Tue, 22 Dec 2026 21:35:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797975311;
+	bh=57KVlYUe4dGwPfDk6pu0QTue/p3LwrdmAS65P8Rifrc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aUiRpPjZnFiEPhyJP/68iMB1Z9XV87b5sfsaTezY9dmosWrxmtnUab4vAyBiI1Fdh
+	 djSSZwrOkXX7yaRp3OS/lCEAGNQntiHjdxXgA45t5IQMUg7NfXhsRmWQMYwcpzrzmx
+	 HmGiD7yivoNJthdJaUhcWOp7nDAemY2N/8fhNmoJe3A1CsfBUjfzHbYihATeYQn8Eb
+	 txfgPPh1aVaf1yHISdFTaUDgW1Ly+0NvIwJf7U8u3Sv+F9Q1z1kkhD+DpjiXvEMV3v
+	 9PS/0zOwOvYksi7u0DDXOJXIjVo0xvFhu3WdDJZHURWYFfFzPT/zw5xIvGAFWJTjUN
+	 u5mMoEhMBjxRQ==
+Message-ID: <sashiko-outbox-285054@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 1/1] input: adc-joystick: support
+ IIO_CHAN_INFO_PROCESSED
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anton Bambura" <jenneron@nura.eco>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261222212539.695504-2-jenneron@nura.eco>
 References: <20261222212539.695504-1-jenneron@nura.eco>
+ <20261222212539.695504-2-jenneron@nura.eco>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -70,34 +61,71 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 21:35:10 +0000
 
-This is required to use with qcom-spmi-adc5 driver on SDM845-based
-AYN Odin handheld console.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] input: adc-joystick: UAF dereferencing channel in
+  adc_joystick_poll()
+--
 
-Signed-off-by: Anton Bambura <jenneron@nura.eco>
-Tested-by: Vivek Desai <aqemail@gmail.com>
----
- drivers/input/joystick/adc-joystick.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+commit 5ed8726f0213f2aebcab8e3b9141dbb57fec42dd
+Author: Anton Bambura <jenneron@nura.eco>
 
-diff --git a/drivers/input/joystick/adc-joystick.c b/drivers/input/joystick/adc-joystick.c
-index 71aa1f07bc443..fb10ff4a75546 100644
---- a/drivers/input/joystick/adc-joystick.c
-+++ b/drivers/input/joystick/adc-joystick.c
-@@ -41,7 +41,11 @@ static void adc_joystick_poll(struct input_dev *input)
- 	int i, val, ret;
- 
- 	for (i = 0; i < joy->num_chans; i++) {
--		ret = iio_read_channel_raw(&joy->chans[i], &val);
-+		if (iio_channel_has_info(joy->chans[i].channel, IIO_CHAN_INFO_RAW))
-+			ret = iio_read_channel_raw(&joy->chans[i], &val);
-+		else
-+			ret = iio_read_channel_processed(&joy->chans[i], &val);
-+
- 		if (ret < 0)
- 			return;
- 		if (joy->axes[i].inverted)
--- 
-2.56.1
+input: adc-joystick: support IIO_CHAN_INFO_PROCESSED
 
+This commit updates adc_joystick_poll() to fall back to
+iio_read_channel_processed() when an IIO channel does not expose
+IIO_CHAN_INFO_RAW.
+
+> diff --git a/drivers/input/joystick/adc-joystick.c b/drivers/input/joysti=
+ck/adc-joystick.c
+> index 71aa1f07bc443..fb10ff4a75546 100644
+> --- a/drivers/input/joystick/adc-joystick.c
+> +++ b/drivers/input/joystick/adc-joystick.c
+> @@ -41,7 +41,11 @@ static void adc_joystick_poll(struct input_dev *input)
+>  	int i, val, ret;
+> =20
+>  	for (i =3D 0; i < joy->num_chans; i++) {
+> -		ret =3D iio_read_channel_raw(&joy->chans[i], &val);
+> +		if (iio_channel_has_info(joy->chans[i].channel, IIO_CHAN_INFO_RAW))
+> +			ret =3D iio_read_channel_raw(&joy->chans[i], &val);
+> +		else
+> +			ret =3D iio_read_channel_processed(&joy->chans[i], &val);
+
+[Severity: Medium]
+Can iio_channel_has_info() dereference a freed struct iio_chan_spec if the
+IIO provider unbinds while polling is active?
+
+iio_channel_has_info() is an inline helper that reads joy->chans[i].channel
+directly without holding iio_dev_opaque->info_exist_lock or checking
+chan->indio_dev->info.  Providers such as qcom-spmi-adc5 allocate
+indio_dev->channels with devm_kzalloc_objs() on the provider device, which
+is not pinned by the indio_dev reference from devm_iio_channel_get_all().
+
+When no managed device link unbinds adc-joystick first (for instance with
+fw_devlink=3Doff), unbinding the provider frees the channel array while
+polled mode keeps running:
+
+CPU0                              CPU1
+provider unbind
+  iio_device_unregister()
+    lock(&info_exist_lock)
+    indio_dev->info =3D NULL
+    unlock(&info_exist_lock)
+  devres_release_all()
+    kfree(adc->iio_chans)
+                                  input_dev_poller_work()
+                                    adc_joystick_poll()
+                                      iio_channel_has_info(
+                                        joy->chans[i].channel, ...)
+                                        <-- use-after-free
+
+This triggers a slab use-after-free read on every poll tick until
+adc-joystick is unbound.  Calling iio_read_channel_raw() and falling back
+to iio_read_channel_processed() on -EINVAL would keep channel accesses
+inside info_exist_lock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222212539.6955=
+04-1-jenneron@nura.eco?part=3D1

@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797941238;
-	b=dykdFxnmm+QxLyfNzfD5oS1mkdL+uz6QfOFbo12rMme48HQ1HaV0WWwDz7tr3F8ATYXp
-	 eH8hYeAAr5qofcVFjvv5A9OuRhpG2amorYE/yT1ccaSMB+KXH+66kGUEgevq2CAD4jbgv
-	 gnVqLCQpelNy5keD/OgvFWGjTEayk3w21J6j/1PAv8l+INVT4uMwubwsGAIGaS4vCcYj6
-	 eHBMZWfCPIwt2Xqv0VdKYDoq2ZoxSLvrQNo/jiCYHucTXSV0BXIst7KnLiDg2mz5ucsCM
-	 Wsjo9AyMj3jvLYmaGzLleosqp5bCKKBKnvCsJlg5wbi9fF4vB1XDfbdtJF0ZNwyyRxw==
+	t=1797941239;
+	b=3ZOmTb5N4ZvU/4NmjtZunmzHVf5Di3d5sxDKEtk7YZNvMuHJ0A4XDtA0D9mI0sZhRH8d
+	 QTr3O2ndKXN9DQsjuozA9ovObzelgkfRYk/AP1Tps8LUnOOij6UtVrqeIjZzu3b83PP4J
+	 F9Hu/y4ASue6DnomrXKtVxRSUJxOuSNDu+HOIKfIcdYSoMMNOBJEq+sWqo9ibGuU5f8ga
+	 eSsCRzdlyQ9Go5G7QdazcfxGnW2pjx9Iv8AreRws2ikI50FTyXVPpkLLkDerkDXM2W666
+	 KvlnBH4vAThBtSl1ZmILFPYGelX1e4gycI+3m3meRoD+YdcoZqQxuBZdXp0ka42LKgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797941238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GSzk6TFkKfr0MOvnC9C7ZPUyB+gafySBqSJwq9GM304=;
-	b=rSbmhH0huxfnh0q7Rl0DeIh/Z1ZRWyjG6xKjS9paY62Y4zaZ7d/MQaWZnldddfEDDCmd
-	 a6icywc+zqrJj67zRQOoq2nCZEiHLsNrdx6xqalqCr7jdsrJUnDjYVXDZ5iCFmpslq1cV
-	 LoFaZVp22hFI4OO5hKvnu0ASwDlzkD9471nU5mKs+VxfjHddvliheLVcv4Woey9vhy78g
-	 Ut+iQRFifGnv+xs5neRf7xc1pbyJwBrzpqmmDse+d2O4YCMVLf5z7e4d6b/w6SlysE8kt
-	 LPp7df66ZnLwSlMS2EzWlQ3faXBAnfByzFu3ue2KWypdEWHdGBx0ZXZkguzJsxF8Pcg==
+	bh=HbCWZTias/9Nk25IKxgJhAKCRtlPxbvOhMYOeocJ3xw=;
+	b=LEVK2rRblCdUg6QClRx1jrejZ+RbFSexcAwIQVYzhRhLuBT4QrL8W3+9c76CXcviYVgd
+	 60D/72NMIl7T5paW3xSlScrHxjx3Isks8iv497JwKaNdUGTdxWgJJaf5qiiBZJPuL24nN
+	 /Wlwtu7L+DJ7a2kW1W9rdDgVSfFG1mWmnQLOQOM9YMO0jJ200CUEJ2TY/zeEj4lwch1Qh
+	 AurYQfn4JIdFDtwSI+jMPsM/rS5VpJ14mbk3qGZ+gPaZAe/kQAO8oga1/Ti3SJavjww1V
+	 DJPKgg7Elgoi8h+Luqx1DLunFvjvmbmZFg1gJZo3Bw+Ihl1fXoU/7wxBC3Sf1CU2xTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UpB8DuQR;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdcWaZRI;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4AC606A31A
-	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 12:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4AC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F6E606A31A
+	for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 12:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15F6E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UpB8DuQR
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso650468f8f.1
-        for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 04:07:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdcWaZRI
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efb90d8790so432083f8f.0
+        for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 04:07:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797941236; x=1798546036; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797941237; x=1798546037; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GSzk6TFkKfr0MOvnC9C7ZPUyB+gafySBqSJwq9GM304=;
-        b=UpB8DuQR1W9TszgH2bArxud2oqFKKIWmkJ/yUR+4DX53ZD14H+b5YiCK5vQgyNncvd
-         qwKvXOogbx0SMu1/GfgmICC7WpGnltolDE+4cxmDJrNpVGwtHKLeCPzTValj2I+DOAvI
-         a2P2KBeam+9HLk2pbGRxeXG7x0SOHc+IjaV8DtuRoIBn9L+4N/tPdR5PVY0CLNhn0G8A
-         wjDw3AH9269RBevFxJBuf61mcpOrTNZmTZPKxXOPGfGBl+mAfLeAPS6poMFYTwu15BvW
-         eHHvCKoKucmqO4VFScKzKaCvY4jm9iAFE0BCGUutmHo0Ev2XjREKnHngM084aT1bh5Fu
-         NcHw==
+        bh=HbCWZTias/9Nk25IKxgJhAKCRtlPxbvOhMYOeocJ3xw=;
+        b=VdcWaZRIBI9bGpK0RkWeGfeNDAdA3+3u43f40Olwi55ThUxlNjrwmfgfkTKg8D9KZ4
+         QlQ5FhkTurjfYB2XgAoWtM7CIb6N9jQkUnU1FEvWelxiJFxQDp86DkbZklzwVCxfkgrx
+         OWVQaNqUD8CeLk2AvqdaToLMVB7Qv7Fv/FPgjVaUndhJMwMw/AEmCZoGzK6l66zH069j
+         8gF80DD9LuJBaQn7Cbt8KGNucQX4BjSvEulhjpyCAY8JOLaUahvOH2mH1cAur1mwbB7R
+         J/oiuuWr/6spHdYGWJaEdYnugXOMes02vlSm/wKeS8LPPxHBejvy43GAZ/lW2iZP9DMx
+         26OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797941236; x=1798546036;
+        d=1e100.net; s=20260707; t=1797941237; x=1798546037;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GSzk6TFkKfr0MOvnC9C7ZPUyB+gafySBqSJwq9GM304=;
-        b=zfMC80367fTYPNVKKmT0ZNp8V0s3AHIJnv8qmPLdcdHToRwmP6C3/yMjEdx0WzEyVa
-         9NJpuuzVvEXT6fhEFtz+VnHSP/OsohcNECpfAlJC3sNEjOw6qU1lulqrNY2hySrcKjS4
-         2/cpRj1TXHdFkMJacQvaasGSafXBaEI3vLkLIPO06PzEIHjz0cp7RXbe7g7BnA2cvVxb
-         a+8Aeh4J1P006vfIdAxkxS9tytMvbotuscVklURCy8mvpCfFA0YOEmREyvvJ87g4MzhG
-         f3g8PSVzhJ/A0DXyBqoa7Iq4EjfdDxbqhQf9gSftxPxGDhdfy1feWG0KVUjsAC0blgNU
-         iFCQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9RE1ClM7GB9qawcY/eRFCFHhVgEpviDnvPIznEnvRpmaQlEljtW3obncHs9cPh5uhdIk4Q/gedbB8jg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFL00sOHG1Wr1Y170KxhGzBigtQQv60LgQW/d4qe/KLcqfauiqv
-	GE9jUIjZwLn3Ry08zcREA8KjeSJcWjWgIvUA2n6y5toM1SoEkz7P8fpr
-X-Gm-Gg: AZFdTZf432a5XSt9cWcnQvjJwHVOl3gO2C88Saxqnv+xx6YL8MklsUOsYdYOyMs7+ES
-	Ejx+Se81ZVyr6ugQPXaRbDsXfOxhAaLk0kL+HnEHCkI5w4moMZvfDcO+P5xo4/P5rXnSZVBQenX
-	+LZsp6nikFtJp414pOOvXp+inmYxLrG3upZ2bdxmXt9QvoqAEfJ9XSftj5AUqXzlszYoGRW6hUi
-	mq01cFSJpdNPXPiOOSll8c1XFLgowmD7/6A293QJcAhM3F3fty2znZ5+QQovYlIiZ+lvGZydXx/
-	Z7o1CkjqV+FI0esDEZagzux6zp/YzwBx188wEHxy0ktJ6hwpJ2J0pmfiU021wW0QgOJUQmo/SIM
-	YLtq88WiZ2+fAFNGjhq2VmBVfZ40Nw8VDutAxsoMHfB+URdYYg6opWwmtlPQI2q1XD2Cp8SPPAc
-	mGAfOgxhYwyxprYo5V/aIoh8fBeqOV73ivud/Y5QyYEKh0W1yO1hUjO8/YhqwXrXlpVvYN9Kt/W
-	ArXJWD0NDZMNiTOebA+RAkjurvY0u0xfpSeNgERFbkhRIxna3WrbXSSYuzqNuCdtPR6OYgiTyLx
-	k1cDtTP+gYOn/qJK9+z5K0YCoaz3ih3f5pansUAx04zH8d1QZRbl4ZmJKIAssoLgz55oZt4yIJF
-	WHpoeCO0=
-X-Received: by 2002:a05:6000:41d1:b0:4ef:df7b:223e with SMTP id ffacd0b85a97d-4f00e1d6275mr3500484f8f.48.1797941236296;
-        Tue, 22 Dec 2026 04:07:16 -0800 (PST)
+        bh=HbCWZTias/9Nk25IKxgJhAKCRtlPxbvOhMYOeocJ3xw=;
+        b=SEQPTb/BgauEILEUGTq7PJUPIIQCOBZ7aZNwNe1U5F42kEiqUiMrhTA86R1aVS1pNZ
+         hLqCq/wn3eCNdaxy8tTfxmmkkKmEZtv0/+1PfjBWwUKUJleu/rIDeW0wpSxYKLdCT6pQ
+         dJnbM9w/cqx2xAlFhsEdSdHybClpBaT9uyKHYV9tEwZSWUa5yVgIMofmjWKumSnXDuYE
+         SSZDtx+tcaT38IJpuEI1nykqpabS4EUhOsDcWHz26cHwHBaaWrYxr9IlivP9FQWbFhxn
+         KWn+kJeWhdtypCEZWCcGGqVQyRiiXJHPzrIViphP4ifwjre+MXyglrKirErDleiL5zH3
+         G67g==
+X-Forwarded-Encrypted: i=1; AL+hErGfCRWCg1nduQCK5Iy6Nnb6Ecaz4lZ6tJ4MjNj62hBMDcJMTLtS42gFXyNkT3d4zFz7E5TTfdInOOnG4Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzsj0aqM/B2a+n09NZ/eby7notHlEubAjz4kLeHSSQwMr7DuSu
+	v83oOXM4NUo9BmsQKZ9NEA+EjNNuxahJ+6IFPWHbVtvQ611BhKJWjPMN
+X-Gm-Gg: AZFdTZfkjfNTTbUE7tX0j9+H+zdfFECP4BbgRDWktPpirKRtQasHhe6mQo/DOpgMx+2
+	ImgzCsDjHgo4lWnbUcGWbZU42CSTlaFlpv4PUEvdEmkRdzvIjh0D39llwEGIyc/sXNfz1HpN9nG
+	DjW7jW/Aq7ijME53xgDzvF/+zafcmMCTOFk3dxYPSUc6V7pXOvy3rNBTdZrlLBUbdDINAhENqOX
+	pp0hbSSQHhVwq1bbGq0XSWbexPfX6NNyDoYHd0N7Yx7fjlaJM73fPh05HA3Yf4AfxNryITmaFrG
+	cEOUmkEFZiP2iwuRT5m009Pj+hXh1mp3O6w04rs59umLhFGogSb05VuUh/dTRlBIqmue3CWjQV3
+	Td/ARhYeRy2WsWhU2W/l9yAe28ya2zba/CzcpaN6olTnh9bmxUYnK02oABPIo1Uc/wA7jnvZgfx
+	CTG84PItx66YJyAeYZ+Q4aKGDUjo5vnByGNAf2hpjQTWPSUiBjSWljJAOf6f1ECjPm5p96yM4N0
+	Fo3S3Mtx7nI5Tks4hiI8Snex5chdQW2FPeskXTe/+omZV9Mb1CG2z093IIQTZwerM+BHa//GgmZ
+	DIwtkKs6UugpV0UU8qQ728NyzDidcskach8caX2zozv8q8MsMDrohWdFxrFVuaSke6S21vlXM/5
+	HwBRU9dw=
+X-Received: by 2002:a05:6000:220c:b0:4ef:88e1:ceb6 with SMTP id ffacd0b85a97d-4f00ddf4944mr3816938f8f.32.1797941237421;
+        Tue, 22 Dec 2026 04:07:17 -0800 (PST)
 Received: from mantas-hp.netbird.selfhosted ([78.57.10.112])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm2613617f8f.55.2026.12.22.04.07.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm2613617f8f.55.2026.12.22.04.07.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:07:15 -0800 (PST)
+        Tue, 22 Dec 2026 04:07:16 -0800 (PST)
 From: =?UTF-8?q?Mantas=20Misi=C5=ABnas?= <mantas.misiunas1212@gmail.com>
 To: basavaraj.natikar@amd.com
 Cc: jikos@kernel.org,
 	bentiss@kernel.org,
 	linux-input@vger.kernel.org,
 	mantas.misiunas1212@gmail.com
-Subject: [PATCH 1/2] HID: amd_sfh: Limit sensors on HP ENVY x360 13-ay0xxx
-Date: Tue, 22 Dec 2026 14:07:11 +0200
-Message-ID: <20261222120712.39442-2-mantas.misiunas1212@gmail.com>
+Subject: [PATCH 2/2] HID: amd_sfh: Add interrupt quirk for HP ENVY x360 13-ay0xxx
+Date: Tue, 22 Dec 2026 14:07:12 +0200
+Message-ID: <20261222120712.39442-3-mantas.misiunas1212@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261222120712.39442-1-mantas.misiunas1212@gmail.com>
 References: <20261222120712.39442-1-mantas.misiunas1212@gmail.com>
@@ -104,59 +104,46 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sensor hub (1022:15e4) of the HP ENVY x360 Convertible 13-ay0xxx
-advertises an accelerometer, gyroscope, magnetometer and the operating
-mode sensor. With all of them started in the default order, the
-accelerometer writes at most one sample to its DMA buffer and then stops,
-and the other buffers are never written. Userspace sees a constant value.
+On the HP ENVY x360 Convertible 13-ay0xxx (Ryzen 7 4700U) no sensor is
+usable, because the driver gives up during probe:
 
-Prefilling the DMA buffers with a known pattern and trying different
-sensor sets, started in the order listed, gave:
+  pcie_mp2_amd 0000:04:00.7: Failed to discover, sensors not enabled is 0
 
-  accel, gyro, magn, op    one accel sample, then nothing
-  accel                    nothing
-  accel, magn, op          nothing
-  accel, op                accel and op keep updating
-  op, accel                accel and op keep updating
-  op, magn, gyro, accel    all but magn keep updating
+As on the other machines in dmi_sfh_table, the hub does not report the
+sensors as enabled while the interrupt disable bit is set in the command.
+Add the machine to the table.
 
-The magnetometer never delivered data in any of these runs.
+With this and the sensor mask override for the same machine, the
+accelerometer reports live data and the screen rotates in all four
+orientations.
 
-Override the sensor mask to start the accelerometer and the operating mode
-sensor, which is what screen rotation and tablet mode detection need.
-
-This has no visible effect on its own, as the sensors on this machine are
-not enabled at all while the interrupt disable bit is set. That is handled
-separately.
-
-The problem was diagnosed and the change written with the help of an AI
-coding assistant (Claude Code, Claude Opus 5.6), and tested on the
-affected hardware by the submitter.
+The change was written with the help of an AI coding assistant (Claude
+Code, Claude Opus 5.6), and tested on the affected hardware by the
+submitter.
 
 Signed-off-by: Mantas Misiūnas <mantas.misiunas1212@gmail.com>
 ---
- drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/hid/amd-sfh-hid/amd_sfh_pcie.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-index 875f4149b..f49d2a69c 100644
+index f49d2a69c..f3c9dc112 100644
 --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
 +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-@@ -205,6 +205,12 @@ static const struct dmi_system_id dmi_sensor_mask_overrides[] = {
+@@ -327,6 +327,13 @@ static const struct dmi_system_id dmi_sfh_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook x360 435 G7"),
  		},
- 		.driver_data = (void *)(ACEL_EN | MAGNO_EN),
  	},
 +	{
++		.callback = mp2_disable_intr,
 +		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
 +			DMI_MATCH(DMI_PRODUCT_NAME, "HP ENVY x360 Convertible 13-ay0xxx"),
 +		},
-+		.driver_data = (void *)(ACEL_EN | OP_EN),
 +	},
- 	{ }
- };
- 
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+ 	{
+ 		.callback = mp2_disable_intr,
+ 		.matches = {
 -- 
 2.55.0
 

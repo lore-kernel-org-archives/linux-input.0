@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039421;
-	b=lOHJFowcHzMJeXSzF5JYvmnpKKiGJ5SIwgmHSIv15cYHI+nZpeg3S9GjnEvNvmd3bZ3j
-	 sRDlXMnGNXdaFNre1RnuD3FKO3IJwyjs/kgkeCk+lrWuJrJUPBhya5UqS75LeWhk+DRof
-	 hyjWNaK4Ft7PgaOqsd89v9MJHAwSumtDH8FpQQfm0G9Dqa6WrpaDaaKb0Zp6OZwWBFccm
-	 HRvVSnK02kGe/74dCqRp1NboWDWgdKFtD3cIe10PSnzjaWJmW9MOthUFcygD+YwPkM/3P
-	 QzyugHtdNSxtP0Gp66GSsRDTjZz4VueXh75vM9nX7s9ZWXVN4cPOhp3mk8r1H6SbUfw==
+	t=1798044955;
+	b=hC2lgVAXOWWtUnjQWhhp8M6OGurrU5MRtvRUeMeIgLAv8sr2ocQvtZ9C5L3fcOx9HKBa
+	 B0Gvmm/K1c0jdnL2Xxz7Uetp6zRxkIC8f586Sas9IOvtxfeWP883CtVxLLZoqMK00LE9m
+	 WYoisVsDQ3JmiMlH8suhf7VeVfytFqKyB+z0+E8dhr4Ffd/fMpF2INikzW1WoaSX3ZIY8
+	 Z8fDL57ZGc6s0HjIpQAU20xaejUyFfHhU9jq0ZIOlXib4/UFThvljlwm8fUX+JCdmWqFT
+	 JHqisv/fZHNRJiVF6hie+gdK6oAfb2QBa6S98QmENCsWs0x4GLajdmPlvyNd/8YMDBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039421;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uUVUuugxox9Ep7cYOD/kr541xczOgF8vjmRlHgiOpY0=;
-	b=RAnJzvbFEsZiSZa49fd647R4Mo/IUvTAYnv+D30yOgJQoPCZJ6lSzBs1FukWRyf6hQJ1
-	 HjcbaY4OsAFu1tjzcdDAIUEc8OOLja+0Apvm/B0I1jjLfhTUYCf1FxmkJJdXxlmtUibiz
-	 xElMWEOUc6rsFmdd9mhgi/9Gow2hpsddOhUmou02F6JZRB83CTWM9Aj8IN7Zm5sAceJGf
-	 O8Wx7GYvgy+o2Dtc1yEd9LmX65WqkVQwpBlA/EhULs5lD1GEOb/H9hMkbpiEHn/SGwwdJ
-	 LFpv8ly1cr6K0r0ldznDw5roZ7T/IKSDqvi6Im3lyfsHcllLeIYYUJyBNxfonRgVjBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044955;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=09+tuZvfnzpS1y0EjrxtxXm0rTyyWebUnsFY+wE0Y54=;
+	b=KOAuUJMQcg00a5c2FMcG5TuXVerxuO2/Afbd+6sABUa+PJLQuoNowxDmgt43seXxOOKj
+	 udIRYM/tiIsZK3dy3cWhoc5IrnIG+ACfiYBVK1McDXLSklwxdqFefOE9JRQbI4/0T9BVx
+	 pVISS+3YRhgzc9Y3GbFz7KYBje98OLMUh/BybRWKuZPU+J+KmUrKQ5ohhkC28vSEf5fl9
+	 dl8XlTntSZNVUo2ocmNPPk+/zDscuM79IKPp3oUvUFLY6hol2SQ2VLkE4ujnESKDE32g/
+	 SYkSNa0BMf5h0/hNf2sW8nifuAXfTjnUgW5W6rlPXfyf2+/7kFxrMQk6j6uBkIHR3lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhlK8qpq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcTLpi1A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3B5606A31A;
-	Wed, 23 Dec 2026 15:23:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF508606A33B;
+	Wed, 23 Dec 2026 16:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhlK8qpq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F32CA1F000D9;
-	Wed, 23 Dec 2026 15:23:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcTLpi1A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8031F1F000D9;
+	Wed, 23 Dec 2026 16:55:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798039421;
-	bh=uUVUuugxox9Ep7cYOD/kr541xczOgF8vjmRlHgiOpY0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZhlK8qpqxhpEWSYwYBcF3LuY2xF0W3d172fVU7C+Is/JE+FsV3dz7fUZNHeO2KI3h
-	 R4uaDYdlTCeDwn6QYsldYO6jI+TwgosqPoT5J1oEuREjU+2/ffNI13bjX/TkZ/12bt
-	 yUrMCXn0Y6H9chC3j9ut2nSDnF8yKxGLdVpt1cwAviRhadgiWAnyXSjVOALQV/lDQF
-	 J7SRSnQsxvOwc1FXrYRIJ6XKKTH0C7vYES+EPvQqmmkGc+Vm84jzias90PvDf0GsdF
-	 LrOlnLQ7CpHK9hB2o91mXHuc2mihep7dPMK4fV2KoYxMSyl/i3G9I1ZTjYchQjSwaO
-	 uMSG/+Cn6Qzbw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Hans de Goede <hansg@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jeff LaBundy <jeff@labundy.com>,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 5/5] Input: goodix_berlin_spi - validate SPI max transfer size
-Date: Wed, 23 Dec 2026 15:22:32 +0000
-Message-ID: <20261223152259.2165114-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223152259.2165114-1-lee@kernel.org>
-References: <20261223152259.2165114-1-lee@kernel.org>
+	s=k20260515; t=1798044955;
+	bh=09+tuZvfnzpS1y0EjrxtxXm0rTyyWebUnsFY+wE0Y54=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QcTLpi1A1TEZF+oNPca07hGAx/8sIUMq8ny73vT7WGNnqbmTIF+q6cAE1mV54YKL4
+	 j13zOCpcIBBUAaG2oV5G0mSC8eZeeFQuixbpJ2ohSIg7vbv0nzTm4W6Gi0qsDgYetg
+	 b4o/rGUe3htzSu/bAqtWWzl0/Ei5EobtP8lNUZD6fPgx6hN+X2aiTu2eWOOJqhcL82
+	 Ibg1XX9/xAkYOz/3SE9MfFi4pzgzT2nzv2VytHW6O4lzs8m8b5Yc2IAFFBvpmbiDiM
+	 eXESYZh2dmotBB19IHeewCvF+X0i9s/twAspYHWGJrPSo8V7kYDcZF686d+/AWzDUM
+	 kh3Tkq2UBJv7g==
+Date: Wed, 23 Dec 2026 16:55:50 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Anton Bambura <jenneron@nura.eco>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, linux-input@vger.kernel.org,
+ linux-iio@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht, Vivek
+ Desai <aqemail@gmail.com>
+Subject: Re: [PATCH v1 1/1] input: adc-joystick: support
+ IIO_CHAN_INFO_PROCESSED
+Message-ID: <20261223165550.7ccdab62@jic23-hlaptop>
+In-Reply-To: <c9c97e679884a68e324f62304ef38ace@gmail.com>
+References: <20261222212539.695504-1-jenneron@nura.eco>
+	<20261222212539.695504-2-jenneron@nura.eco>
+	<c9c97e679884a68e324f62304ef38ace@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -63,50 +65,55 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-goodix_berlin_spi_probe() subtracts the SPI read and write prefix
-lengths from spi_max_transfer_size() without checking that max_size
-exceeds both prefix lengths.  A controller reporting a small maximum
-transfer size causes an unsigned size_t underflow (or zero
-max_raw_read/write), bypassing regmap transfer chunking.
+On Tue, 22 Dec 2026 18:00:21 -0800
+Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
 
-Return -EINVAL if max_size is not strictly greater than both the read
-and write prefix lengths.
+> Hi Anton,
+> 
+> On Tue, Dec 22, 2026 at 11:25:39PM +0200, Anton Bambura wrote:
+> > This is required to use with qcom-spmi-adc5 driver on SDM845-based
+> > AYN Odin handheld console.
+> >
+> > Signed-off-by: Anton Bambura <jenneron@nura.eco>
+> > Tested-by: Vivek Desai <aqemail@gmail.com>
+> > ---
+> >  drivers/input/joystick/adc-joystick.c | 6 +++++-
+> >  1 file changed, 5 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/drivers/input/joystick/adc-joystick.c b/drivers/input/joystick/adc-joystick.c
+> > index 71aa1f07bc443..fb10ff4a75546 100644
+> > --- a/drivers/input/joystick/adc-joystick.c
+> > +++ b/drivers/input/joystick/adc-joystick.c
+> > @@ -41,7 +41,11 @@ static void adc_joystick_poll(struct input_dev *input)
+> >  	int i, val, ret;
+> >  
+> >  	for (i = 0; i < joy->num_chans; i++) {
+> > -		ret = iio_read_channel_raw(&joy->chans[i], &val);
+> > +		if (iio_channel_has_info(joy->chans[i].channel, IIO_CHAN_INFO_RAW))
+> > +			ret = iio_read_channel_raw(&joy->chans[i], &val);
+> > +		else
+> > +			ret = iio_read_channel_processed(&joy->chans[i], &val);  
+> 
+> As Sashiko pointed out, calling iio_channel_has_info() directly from a
+> consumer without info_exist_lock is unsafe, and we should determine raw
+> vs processed once in adc_joystick_probe() instead of checking on every
+> poll tick or falling back on -EINVAL during polling.
+> 
+> We can't switch unconditionally to iio_read_channel_processed() because
+> existing adc-joystick DTBs specify abs-range in raw ADC counts, so we
+> need to keep preferring raw when available. Jonathan, would you be open
+> to adding a locked consumer helper in drivers/iio/inkern.c to query
+> whether a channel supports a given iio_chan_info_enum attribute, similar
+> to iio_get_channel_type()?
 
-Fixes: 3aa182bbc5b6 ("Input: goodix-berlin - add SPI support for Goodix Berlin Touchscreen IC")
-Closes: https://sashiko.dev/#/bug/linux-a8b8e506-08b4-44c4-bf67-3c8ef31c6da7
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Yes, that sounds fine.
 
-v3 => v4:
- - Rebase onto latest linux-next (no functional change)
+Jonathan
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
-
-v1 => v2:
- - Drop the match_data NULL check and only validate max_size as
-   requested by Dmitry Torokhov
-
- drivers/input/touchscreen/goodix_berlin_spi.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/input/touchscreen/goodix_berlin_spi.c b/drivers/input/touchscreen/goodix_berlin_spi.c
-index 01f850f484c2..c01e37aa3d94 100644
---- a/drivers/input/touchscreen/goodix_berlin_spi.c
-+++ b/drivers/input/touchscreen/goodix_berlin_spi.c
-@@ -140,6 +140,9 @@ static int goodix_berlin_spi_probe(struct spi_device *spi)
- 		return error;
- 
- 	max_size = spi_max_transfer_size(spi);
-+	if (max_size <= max_t(size_t, ic_data->read_prefix_len,
-+			      GOODIX_BERLIN_SPI_WRITE_PREFIX_LEN))
-+		return -EINVAL;
- 
- 	regmap_config = goodix_berlin_spi_regmap_conf;
- 	regmap_config.max_raw_read = max_size - ic_data->read_prefix_len;
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+> 
+> Thanks.
+> 
 

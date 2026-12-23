@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.84.188.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986581;
-	b=4HoSeQhaLywKQakr1ez2b3tVx+63xg24RdtZgPNNIPIN9KKfB6NCIz8rPR1pfi+6JwWN
-	 pQkhqaXXItFbQn4MVvxztOzozBGov0HcMUwgWEgkAWsN94MfJCr/Uds2U5Krth2DhtT05
-	 wM7xUcanmK3uDuqGsPaB7XZ5oTRKAKoIKul5wPIRbU+BMoDqBSzCehSTDzRPcjU2XnK0K
-	 rw0qhFI5vX2Tw51WeX5mqqokzGKifCe2f01bWsJgkSbExGQiVyZqctx5CE+h/mdrE9bkM
-	 9qaSkHjb97zBbcXr2GlEy0JFw6Z/0BaNZUx4y4ZIPMaWE0qqEf0N1W0Yq07rwfoy2Tg==
+	t=1797987111;
+	b=yyANtOC07odb6ySF0Da/KsrMnJrdHS2oXFcjs0f6ecoCKBqykSKZF0zyIcQw8qrpLXOH
+	 PW3BuhcnOEpaMNt/l/mPTf0NBRCAKxuoyyKWM0Ao1+ADYPg1r0WM3X9Oki2tfeZwGqlC3
+	 kMTL0yOWPeqFLv/NvTiSP8o63ch6xYJyjZ9uPaablVBRlhH0yQRarOEMa5ekukCGBdMXO
+	 /6UQ8lHcrW8n1rOJxwHaQbZp97I0N5e1CXfkt9IIvavuFVjM6jnMQpwX+E3rUiFbUGDMD
+	 7N42HPgnEk0Kn4b0U2zCAV/5Xw7OLN0kO+0PMT2KlvaVs5r3VOPR8AEP0o8M1lUHDPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986581;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eCPVA3v0PXlWbe6fcojIiGwuEGLQyD4fgSsAXO6FbvE=;
-	b=MqJkHdqPrDppJ79pI1f9a3+FhPIze1J0yZ2MsmU/ZKbkNnmB7jsuZ68RJEFgewK5c/Dp
-	 YFrzXxhozXsDasDAjpoh0NCBa+WNEgzhtRh9GdSARjvl+Owf/xU/56EGd6e89pVAwAX27
-	 Q3Q7rIiRsvCQ9XTd26dTAKbbtXYvYWotS4/xwDfyocJf6xlRCBOkjJdcrPLsviyO24z3R
-	 Z+MvzIJYXWWB1ntHqE6e4UJNtsvFyp5oQ4BhkRzxiMCwSgzDTeDqDypYS+RiEncmJ5Avv
-	 TQSEGKg4NClLk2TtuVv7UZXTc3HWEOhB7IjnL20w1m0gzFd0O3EVkH+b7LVJ3yDsF6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797987111;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vT93bu9IxFS8em/4wwYbbdD+KvRU4iffzfllDEarQlo=;
+	b=Q7G+6aTdH7bYnGQtgd+JwyvNQ8VYbJN99E0laNM5VhthUXXG9cveByvdY0tggAptbciM
+	 eUhPaUCU32gvceXfnIZwBPawVTli+Yh0DgLwaCVTraeHoQfse+AHoK1VQvZjt6KNNZAh1
+	 W0xpcDWu2X2gzGWczhacWQI0Um6tdi/dg4v6h4/Wp8Zph4t5LwGOoF7dgoAhxyKXFiJN4
+	 JFmoXQNcawKBrFHJWpkkqlv9q05U3h8GM9kMeRPmWirjlQvARXjE4MB6HoM00euZq48eF
+	 EwPeC9M3VSNLBSH5MWyE/HngXEjQ/IWHxGdnYjp6EJg4J7S1hHgdLPXX1XWPjUkjgpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=badrani.xyz;
-	spf=pass smtp.mailfrom=badrani.xyz;
-	dkim=fail reason="signature verification failed" header.d=badrani.xyz header.i=@badrani.xyz header.a=rsa-sha256 header.s=smtpsecbytechcom header.b=hUnyQpSn;
-	arc=none smtp.remote-ip=62.84.188.63
-Received: from smtp.secbytech.com (smtp.secbytech.com [62.84.188.63])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BpXwpKqS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CB8606A337
-	for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 00:43:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2CB8606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=badrani.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=badrani.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD54606A31A
+	for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 00:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=badrani.xyz header.i=@badrani.xyz header.a=rsa-sha256 header.s=smtpsecbytechcom header.b=hUnyQpSn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=badrani.xyz;
-	s=smtpsecbytechcom; t=1797986572;
-	bh=cqIKDU6SL8i+WvxEi2jxhesUbAFc1p6eExKBYwOcyF4=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:From;
-	b=hUnyQpSntVjrP4osoTr72AOHqszQH25VHxpmeCtoNbiB5O7zJUU7QBtho2Hnf6UL3
-	 DGs8b0+a3XHWhCobcaXGdoBdlQQ9stkNFAjK3RxAQRDECGeb+50Z8kuOIV970+8Bmi
-	 1KCWyHcNZzaAH6ow8EHpdDxUmQC8TdbnUYjOAOZYXksUMpsBgsqLlPetJbzZKeQ9jo
-	 01Uy4LxeVOfEK08K8ef79nmhgfy/e2HKKUDQcySNNm5Lor4LwP1LsHlZnlOL2Pe107
-	 L4Lmfww7CGMyuUhBEpZ3VsRy3pIcPI+ex8EepG4xMBAZAgQzgqDdjzhrhmtHTvFIP+
-	 l4Zrz4QuOScyQ==
-Received: from fedora (ipservice-092-209-169-233.092.209.pools.vodafone-ip.de [92.209.169.233])
-	by smtp.secbytech.com (Postfix) with ESMTPSA id 4jvCrr1qgDz3x25;
-	Wed, 23 Dec 2026 01:42:52 +0100 (CET)
-From: Iheb Eddine BADRANI <ihebeddine@badrani.xyz>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	Iheb Eddine BADRANI <ihebeddine@badrani.xyz>
-Subject: [PATCH 2/4] HID: multitouch: handle HID_DG_DIGITIZER application collections
-Date: Wed, 23 Dec 2026 01:42:29 +0100
-Message-ID: <20261223004231.74857-3-ihebeddine@badrani.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223004231.74857-1-ihebeddine@badrani.xyz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BpXwpKqS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C6FE1F000D9;
+	Wed, 23 Dec 2026 00:51:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797987111;
+	bh=vT93bu9IxFS8em/4wwYbbdD+KvRU4iffzfllDEarQlo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BpXwpKqS2xlEenVOLCyoegWZNVJ6TDiieHhixFS9ePtzH6qYaZUVqzihlDHVBEadw
+	 kekh7iglcSPe5BkJ04hC4o2YKv5KFfcue8dat8MFOb9r8YYKZW8SODqcb3L9U6Qzhk
+	 nirAR7t68N83uOzEcOHCKxm6fAieNCh5/c3oOE8grOEI876DyhEnOQWQy/GxqM/SKg
+	 mwe9WpVcuc/qP8V0/x/vtzrTnYiQy8WTWgOxfO0ahNpOQBOoKBIwSHghGSGGMwXezd
+	 AB5g3XpUwFazCA8ZH66jhSMmvT2B5w2sar6uYx3WgVAnMA1c631OhDbp1XheIePmHg
+	 ql9HjWI/fYY3Q==
+Message-ID: <sashiko-outbox-285220@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] selftests/hid: add test for Lenovo Yoga Pro 7a
+ Force Pad (04F3:3355)
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Iheb Eddine BADRANI" <ihebeddine@badrani.xyz>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261223004231.74857-5-ihebeddine@badrani.xyz>
 References: <20261223004231.74857-1-ihebeddine@badrani.xyz>
+ <20261223004231.74857-5-ihebeddine@badrani.xyz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -67,48 +61,73 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 23 Dec 2026 00:51:47 +0000
 
-When export_all_inputs is false, mt_input_mapping() ignores fields from
-collections outside its application whitelist. While HID_DG_PEN is
-whitelisted, HID_DG_DIGITIZER (0x000d0001) is omitted, silently dropping
-digitizer collections on devices using default class export policies.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/hid: test_input_applications() misses isolation and
+  suffix checks
+--
 
-Additionally, mt_input_configured() lacks a case for HID_DG_DIGITIZER,
-causing it to fall through to default and append an "UNKNOWN" suffix to
-the input device name.
+commit 243f99b635f48ff566ef6b37cd1bbc335e9d3425
+Author: Iheb Eddine BADRANI <ihebeddine@badrani.xyz>
 
-Whitelist HID_DG_DIGITIZER in mt_input_mapping() and add it to the
-handled applications switch in mt_input_configured() alongside
-HID_DG_PEN.
+selftests/hid: add test for Lenovo Yoga Pro 7a Force Pad (04F3:3355)
 
-Signed-off-by: Iheb Eddine BADRANI <ihebeddine@badrani.xyz>
----
- drivers/hid/hid-multitouch.c | 2 ++
- 1 file changed, 2 insertions(+)
+This commit adds a hid-multitouch selftest for the Elan Force Pad (04F3:335=
+5)
+that checks for its Touch Pad, Mouse, and Stylus input devices.
 
-diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
-index 9587465c1..29659c939 100644
---- a/drivers/hid/hid-multitouch.c
-+++ b/drivers/hid/hid-multitouch.c
-@@ -1522,6 +1522,7 @@ static int mt_input_mapping(struct hid_device *hdev=
-, struct hid_input *hi,
- 	if (!td->mtclass.export_all_inputs &&
- 	    field->application !=3D HID_DG_TOUCHSCREEN &&
- 	    field->application !=3D HID_DG_PEN &&
-+	    field->application !=3D HID_DG_DIGITIZER &&
- 	    field->application !=3D HID_DG_TOUCHPAD &&
- 	    field->application !=3D HID_GD_KEYBOARD &&
- 	    field->application !=3D HID_GD_SYSTEM_CONTROL &&
-@@ -2004,6 +2005,7 @@ static int mt_input_configured(struct hid_device *h=
-dev, struct hid_input *hi)
- 	case HID_GD_WIRELESS_RADIO_CTLS:
- 	case HID_GD_SYSTEM_MULTIAXIS:
- 	case HID_DG_PEN:
-+	case HID_DG_DIGITIZER:
- 		/* already handled by hid core */
- 		break;
- 	case HID_DG_TOUCHSCREEN:
+> diff --git a/tools/testing/selftests/hid/tests/test_multitouch.py b/tools=
+/testing/selftests/hid/tests/test_multitouch.py
+> index 7897340118b43..54527a47244ae 100644
+> --- a/tools/testing/selftests/hid/tests/test_multitouch.py
+> +++ b/tools/testing/selftests/hid/tests/test_multitouch.py
+> @@ -2163,6 +2163,23 @@ class Testelan_04f3_313a(BaseTest.TestPTP):
+>          )
+> =20
+> =20
+> +class Testelan_04f3_3355(BaseTest.TestPTP):
+
+[ ... ]
+
+> +    def test_input_applications(self):
+> +        """Verify Mouse, Touchpad, and Stylus are isolated into distinct=
+ input devices."""
+> +        uhdev =3D self.uhdev
+> +        assert uhdev.get_evdev("Touch Pad") is not None
+> +        assert uhdev.get_evdev("Mouse") is not None
+> +        assert uhdev.get_evdev("Stylus") is not None
+
+[Severity: Medium]
+Does test_input_applications() actually verify that Mouse, Touchpad, and
+Stylus are isolated into distinct input devices?
+
+BaseDevice.get_evdev() in tools/testing/selftests/hid/tests/base_device.py
+skips application matching and returns the sole node whenever only one input
+device exists:
+
+tools/testing/selftests/hid/tests/base_device.py:BaseDevice.get_evdev() {
+    ...
+        if len(self._input_nodes) =3D=3D 1:
+            evdev =3D self._input_nodes[0]
+            if self.match_evdev_rule(application, evdev.libevdev):
+                return evdev.libevdev
+    ...
+}
+
+Even with multiple nodes, Mouse and Stylus in application_matches have no
+excluded event codes, so a merged node satisfies multiple get_evdev()
+lookups and returns the same instance.  All three assertions would still
+pass if the collections collapsed or merged onto one evdev node.
+
+Because get_evdev() matches only on capability bits, the test also does
+not verify the expected Mouse, Touchpad, and Stylus device name suffixes.
+
+Capturing the three returned evdev objects, asserting they are mutually
+distinct (for example len({tp, mouse, stylus}) =3D=3D 3), and checking their
+name suffixes would cover both.
+
 --=20
-2.56.1
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223004231.7485=
+7-1-ihebeddine@badrani.xyz?part=3D4

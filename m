@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798055274;
-	b=MyGbeO7geOIKdIb8T9fbkU4dS1+Lpak1JQPf/m6ErKOZSAVF0byp4uGmXpo3yhqds/IN
-	 JE7ysg02bmbVQhCZRa8bXsE9KLAJXhOLXxH2WWOdkkSWXV9JLbtM8cwckp5gxIXCO/w/i
-	 J78G8cjnHNn7SMpOk0AlQKC5A5RDpjrW53bOtj1caplQV2gUeB8975FtxI+knbbwvvyx1
-	 R/oeOmZrO8f3mffo+XPBwFi4TZ2zph6YdSYj7joaVPAaywf5gfD+J49KsLTfCPxxpIuks
-	 zwvZ2mOMqjc98JUZecmcSTQLv3dZYM93O8zlyGgOtf7l5uJVS1wQCttX8ZLFmjuKd6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798055274;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WiKz9HRmU6lT/x/w2Sg/ziKSmPRpdAV3chmvAO1Wuec=;
-	b=A5OhWbyN6kH33djLFvMeLmUOkMp3vvJTdLynfQYHy+CEc4yqRQ14RMIV6KSctlMUJS/0
-	 G9j8F6qih/gnDddTOWOg7cVqrasC6+UGIQQMCscxqoid4746OsHSzVwPBluQ7XNji29tU
-	 IdlXxaYSxtJZUFj+tG4bMqmLtZExgBNFEEIaXtPwIiqS50bBMsERNGej8K81mWg9MJCta
-	 LHi280V6TPbx/EVqOIRHcw20S3eTyEGBKhtWF7ZoAYDq2CubUfi+Fqces3K7K0ho41Wcv
-	 DfMPGoLT1NQr1Ff0+HQzgM2hnJJ/xFuwWERh0snqqwXLebo7z3nY+m/vhKe4YW6W4Yg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VKiKnElK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798057146;
+	b=Uw0XHrz3w2T2MrZi3wzhHNXywkrEQEuowXk4sSFNcuUimycASNi7dyaeeGcMn/HD3Diz
+	 qjcB/rNkhy+EfEkSB5Tkjx4/b3Pn1SjIJsWTgGq6470cNXN0ZKygz2U7YspXliW+XmX6L
+	 I1S0EPI0N3XA6hw6+C+/CVdJ00JSW0mIyz7jicQRJqG/8TGrXz2RQZ9rZTzdE3x42LPwG
+	 I3vo/86h70yQUE7UNskqjLxf9v+5cFYemBIftSZJAJWv5XPL3/W/gUSOIFa09c6F/oD8S
+	 uoci7W2rdr5LcBU7WwwwN2v9oKaWD4ALOl0QD/DSAol6aEYGFnsUURMkRa5rAmXMgwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798057146;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=y6XEyQVR9xvtbPBJWkuvYb1wDArbSDuK1ZbY9tMpjrU=;
+	b=PIhw3cBKsbftCVITWqfsHiNIEffXzJkxWsar1O8yrIlrkD5W98Y7OPi4avGCu432fbES
+	 6G3aTaqjnhMQNDPzvvf2mjOWEKO0SjKZPPikm+do2aqZYggwlbvhokuobMpnws5GsayQL
+	 4J4a4ZNYtQW8xQ93lkZTXM6e8bJTJctJqZECWr5JimParqksatkWEy0wjqAImIO5LEWMw
+	 /UaHKb8F/tJVgRjPCdekMv6/xFiaSxrNrgo7RiKWq5bhIRk5D/1R2eArLx30LhvuM/EmL
+	 ofOKdX8jYwozkwWEuPexdOUbBBHonSroD9YOhekTMZCJEkHpnd/zevlMfrfqb2MFGbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=QIR9kpbd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+Received: from sender5-pp-e109.zoho.com (sender5-pp-e109.zoho.com [165.173.182.109])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72B3606A31A
-	for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 19:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83AE606A31A;
+	Wed, 23 Dec 2026 20:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VKiKnElK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DF6E1F000D9;
-	Wed, 23 Dec 2026 19:47:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798055274;
-	bh=WiKz9HRmU6lT/x/w2Sg/ziKSmPRpdAV3chmvAO1Wuec=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VKiKnElKtxtm330OCfx93qbAQxFoMnaZV8AwfKt+JjTK0tSy6T7QjETqez05ZPRXj
-	 oMHCT6+N/iHiPbun0q51IOVjmWCTk/ZMgCsLDrc/uvRZp4uDVfxFBLkO74kg+lDNnH
-	 fXgxHpfXk97NsVKPcnyFY6/Wqt/4KQ1sLiI381RshlaRBNWqCmYUdxJ7UChOqlPUIC
-	 0Vw3f0jxHbQfBSrBv4O0A5ScKfrCEr3VA9OfW3wxxR3SrydS6gZMgP8LlAKqrntDV7
-	 VViKIgxKap9F8jpoF+29KHzjzhDC4hLPtfcWDdUQBksdvcRpjHitG0Y0iVx/UMaFV/
-	 WVIUHhbztYTXg==
-Message-ID: <sashiko-outbox-286553@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: logitech-headset: add the PRO X3 LIGHTSPEED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael Neys" <michael@neys.be>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261223-pro-x3-v1-1-91a34d86822c@neys.be>
-References: <20261223-pro-x3-v1-1-91a34d86822c@neys.be>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=QIR9kpbd
+ARC-Seal: i=1; a=rsa-sha256; t=1798057134; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=fOrxAHHDXC+0WSVL4yTViu8VDXj3K5+2MvThbzXaG9UZdyxHOMx5yHWET9kagsGTzdryF5ke/HdrNh7IzuSSJM6HsvAdhyn1kFpxj1UKkAIktwhCFAz/7b0Kgk35evE0yxvviwxuMET1veSzTPGdJrFD1t07Yv/dLRtoK9NJDXM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798057134; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=y6XEyQVR9xvtbPBJWkuvYb1wDArbSDuK1ZbY9tMpjrU=; 
+	b=EwrzwdpVhp8NXsqm1WQgLVDRWYGGOTkR6592B9khqHfeGL/PgbqMghgC31eL5vnOKi8FXBjjV83OQF+u1ronXxTNhshsBhydaPjan6qPfaW2d4BR6Frw9fEa/ofi21pImI8HqkEQbXkK8rxFSrl25hj1YxkoeWf3mdiTwXZTA9k=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=QIR9kpbdx420PVlIpn+dKmSIZ0iBsM9DgprZIj5ymcYpVHD1SdnEmpBMDg7yH+Fil3wf+7IQIlb6ikaiAkaqR7AjnfJRQ8LtsKsee6PGHAGZocTk8wkgYlukEvJevwRPnBcNXcM7hj8vCCgwc3BBTYq4ZZO2tUbkR1ISIsv8iTo=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=y6XEyQVR9xvtbPBJWkuvYb1wDArbSDuK1ZbY9tMpjrU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798057132373725.3264925210215;
+	Wed, 23 Dec 2026 12:18:52 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Stefan Ghetu <stefanghetu9@gmail.com>,
+	stefan.ghetu@nxp.com
+Cc: Sofia Schneider <sofia@schn.dev>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: hp: Do not report a battery level before the headset sends one
+Date: Wed, 23 Dec 2026 12:17:44 -0800
+Message-ID: <20261223201743.1956850-2-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223114215.2112485-1-stefan.ghetu@nxp.com>
+References: <20261223114215.2112485-1-stefan.ghetu@nxp.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,112 +70,73 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 19:47:53 +0000
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] hid: logitech-headset: unvalidated id->driver_data cast in
-  logi_headset_probe()
-- [Medium] hid: logitech-headset: missing 0x50 address check in
-  logi_headset_raw_event()
-- [Low] hid: logitech-headset: omit PRO X3 LIGHTSPEED from Kconfig
-  supported devices
---
+On Wed, 23 Dec 2026 13:42:15 +0200, Stefan Ghetu wrote:
+> Mark the level as unknown in probe and on disconnect, and return -ENODATA
+> for the capacity and "Unknown" for the status until the headset reports
+> its level. Clear the charging state on disconnect too.
 
-commit e2418ee8fb810e26d9f7d488adf13f2801d6abe8
-Author: Michael Neys <michael@neys.be>
+Hi Stefan,
 
-HID: logitech-headset: add the PRO X3 LIGHTSPEED
+I tested this with a HyperX Cloud Alpha Wireless, with patches on top that
+add support for it, which I have not posted yet. The kernel reports the
+right level, but the headset does not show up in UPower.
 
-This commit parameterizes the Logitech headset driver per model via
-driver_data and adds support for the PRO X3 LIGHTSPEED receiver using
-report 0x50.
+UPower checks if a peripheral has a readable capacity when it is added. If
+not, it ignores the device until it is removed, so it does not notice when
+the level becomes known. My headset takes about 0.2 seconds to report its
+level.
 
-> diff --git a/drivers/hid/hid-logitech-headset.c b/drivers/hid/hid-logitec=
-h-headset.c
-> index 07261688ac31f..8092d5d87444c 100644
-> --- a/drivers/hid/hid-logitech-headset.c
-> +++ b/drivers/hid/hid-logitech-headset.c
+The diff below, on top of your patch, registers the battery only once the
+level is known. With it, UPower picks up the headset. Can you fold this
+into your patch?
 
-[ ... ]
+Thanks,
+Brian
 
-> @@ -176,17 +207,21 @@ static int logi_headset_raw_event(struct hid_device=
- *hdev,
->  				  struct hid_report *report, u8 *data, int size)
->  {
->  	struct logi_headset *headset =3D hid_get_drvdata(hdev);
-> +	const struct logi_headset_model *model =3D headset->model;
->  	unsigned long flags;
->  	bool changed =3D false;
-> =20
-> -	if (size <=3D LOGI_HEADSET_BATTERY_STATE ||
-> -	    data[0] !=3D LOGI_HEADSET_REPORT_ID)
-> +	if (size <=3D LOGI_HEADSET_BATTERY_STATE + model->offset ||
-> +	    data[0] !=3D model->request[0])
->  		return 0;
-> =20
-> +	/* From here on, the offsets are the same for every model. */
-> +	data +=3D model->offset;
-
-[Severity: Medium]
-Should this also verify the headset address byte in report 0x50 before
-advancing data by model->offset?
-
-Only data[0] is compared against model->request[0], so any report 0x50
-frame addressed to another device on the receiver (for example from
-userspace hidraw traffic on the shared interface) will be parsed as a
-headset frame.  That can spuriously mark the headset absent, schedule
-wake polls, or overwrite the reported battery level and charging state.
-
-Comparing the full 1 + model->offset prefix with memcmp(data,
-model->request, 1 + model->offset) would cover both the report ID and
-the 0x23 headset address.
-
-[ ... ]
-
-> @@ -238,6 +273,7 @@ static int logi_headset_probe(struct hid_device *hdev,
->  		return -ENOMEM;
-> =20
->  	headset->hdev =3D hdev;
-> +	headset->model =3D (const struct logi_headset_model *)id->driver_data;
->  	spin_lock_init(&headset->lock);
->  	INIT_DELAYED_WORK(&headset->poll, logi_headset_poll);
->  	hid_set_drvdata(hdev, headset);
-
-[Severity: High]
-Can id->driver_data be NULL or an arbitrary value when a device is bound
-through the HID new_id sysfs interface?
-
-new_id_store() in drivers/hid/hid-core.c parses "%x %x %x %lx" into a
-dynamic hid_device_id with driver_data defaulting to 0.  A standard
-3-argument write leaves headset->model NULL and triggers a NULL pointer
-dereference in logi_headset_raw_event() or logi_headset_ask(), while a
-4-argument write dereferences a user-supplied address and passes its
-fields to memcpy() in logi_headset_ask().
-
-Storing a model enum in driver_data and bounds-checking it against a
-static model table in logi_headset_probe() would avoid both.
-
-[ ... ]
-
-> @@ -300,7 +336,11 @@ static void logi_headset_remove(struct hid_device *h=
-dev)
-> =20
->  static const struct hid_device_id logi_headset_devices[] =3D {
->  	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
-> -			 USB_DEVICE_ID_LOGITECH_PRO_X_2_LIGHTSPEED) },
-> +			 USB_DEVICE_ID_LOGITECH_PRO_X_2_LIGHTSPEED),
-> +	  .driver_data =3D (kernel_ulong_t)&logi_headset_pro_x_2 },
-> +	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
-> +			 USB_DEVICE_ID_LOGITECH_PRO_X3_LIGHTSPEED),
-> +	  .driver_data =3D (kernel_ulong_t)&logi_headset_pro_x3 },
->  	{ }
->  };
-
-[Severity: Low]
-Should drivers/hid/Kconfig also be updated to list the PRO X3 LIGHTSPEED
-under HID_LOGITECH_HEADSET's "Supported devices:" help text?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-pro-x3-v1-=
-1-91a34d86822c@neys.be?part=3D1
+diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
+index af0ca30bd080..5a99aa919e79 100644
+--- a/drivers/hid/hid-hp.c
++++ b/drivers/hid/hid-hp.c
+@@ -169,16 +169,17 @@ static void hp_headset_battery_work(struct work_struct *work)
+ 	struct power_supply_config battery_cfg = { .drv_data = drvdata };
+ 	struct power_supply *ps;
+ 	unsigned long flags;
+-	bool connected;
++	bool connected, known;
+ 
+ 	spin_lock_irqsave(&drvdata->lock, flags);
+ 	connected = drvdata->is_connected;
++	known = connected && drvdata->battery_level >= 0;
+ 	ps = drvdata->battery;
+ 	spin_unlock_irqrestore(&drvdata->lock, flags);
+ 
+ 	hp_headset_set_wireless_status(drvdata->hdev, connected);
+ 
+-	if (connected && !ps) {
++	if (known && !ps) {
+ 		ps = power_supply_register(&drvdata->hdev->dev,
+ 					   &drvdata->battery_desc,
+ 					   &battery_cfg);
+@@ -194,7 +195,7 @@ static void hp_headset_battery_work(struct work_struct *work)
+ 		spin_unlock_irqrestore(&drvdata->lock, flags);
+ 
+ 		power_supply_changed(ps);
+-	} else if (!connected && ps) {
++	} else if (!known && ps) {
+ 		spin_lock_irqsave(&drvdata->lock, flags);
+ 		drvdata->battery = NULL;
+ 		spin_unlock_irqrestore(&drvdata->lock, flags);
+@@ -221,6 +222,10 @@ hp_headset_parse_battery_event(struct hp_headset_device *drvdata, u8 *data)
+ 	spin_lock_irqsave(&drvdata->lock, flags);
+ 
+ 	if (drvdata->battery_level != level) {
++		/* The battery is only registered once its level is known */
++		if (drvdata->battery_level < 0)
++			schedule_work(&drvdata->battery_work);
++
+ 		drvdata->battery_level = level;
+ 
+ 		if (drvdata->battery)

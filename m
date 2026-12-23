@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044955;
-	b=hC2lgVAXOWWtUnjQWhhp8M6OGurrU5MRtvRUeMeIgLAv8sr2ocQvtZ9C5L3fcOx9HKBa
-	 B0Gvmm/K1c0jdnL2Xxz7Uetp6zRxkIC8f586Sas9IOvtxfeWP883CtVxLLZoqMK00LE9m
-	 WYoisVsDQ3JmiMlH8suhf7VeVfytFqKyB+z0+E8dhr4Ffd/fMpF2INikzW1WoaSX3ZIY8
-	 Z8fDL57ZGc6s0HjIpQAU20xaejUyFfHhU9jq0ZIOlXib4/UFThvljlwm8fUX+JCdmWqFT
-	 JHqisv/fZHNRJiVF6hie+gdK6oAfb2QBa6S98QmENCsWs0x4GLajdmPlvyNd/8YMDBA==
+	t=1798046661;
+	b=WoiYNfMS+QSewUglDqGj9TW2EG3O+AE75K9Bed2QUFZPqwNvnmWguygdbX0CEKAjkqKn
+	 Wnj6PUKJUs5lK0t3jL8rQGoSQ94Fno2vSMcWNmfi3BlK5FUPeqr4L6Cyjv6XCXUUnlJjk
+	 wnMlwjAcA4TJxUdQiOxTuzCwt5jMJkx7PiDWqg4YCNBTAdEh7V+T8FUj9cVFF1raWvXcy
+	 JHFAYwP8ejirrJqi6OySBg7B6vF0uCcHys2/+wpL7Gy9qD4Qf62DHYN89Hucueaux/c56
+	 7M0aRwSHMVb5N/AzPoDlVdLsH7wPxzH4emA8/VjIm0KKrM/Qx9PTFuaLw8/z3lY73gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044955;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046661;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=09+tuZvfnzpS1y0EjrxtxXm0rTyyWebUnsFY+wE0Y54=;
-	b=KOAuUJMQcg00a5c2FMcG5TuXVerxuO2/Afbd+6sABUa+PJLQuoNowxDmgt43seXxOOKj
-	 udIRYM/tiIsZK3dy3cWhoc5IrnIG+ACfiYBVK1McDXLSklwxdqFefOE9JRQbI4/0T9BVx
-	 pVISS+3YRhgzc9Y3GbFz7KYBje98OLMUh/BybRWKuZPU+J+KmUrKQ5ohhkC28vSEf5fl9
-	 dl8XlTntSZNVUo2ocmNPPk+/zDscuM79IKPp3oUvUFLY6hol2SQ2VLkE4ujnESKDE32g/
-	 SYkSNa0BMf5h0/hNf2sW8nifuAXfTjnUgW5W6rlPXfyf2+/7kFxrMQk6j6uBkIHR3lA==
+	bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+	b=5MYBRpi5PMyCeZ0UaLE5sirV6LfahWkfwWlEHbmy998fh3gw9AdvWpOlvPOt5aJb6960
+	 fa3+V0cOu0iXV41u+AXnTz2iUw7aEBD4m+JVOG06ROlFzvJq1X5oODWvJgjv838MV5m5i
+	 OzdZ+Ik8S9cLAsunWu5hgaWbB495/ygUfoxQCXiQK1/gridvixtcBR4jLCj6K2CuQZoLz
+	 dKN+0Pz0Dfh8vpH4nmHfOIfEvTKlMsyDs2rcipSo2vQ/AFptM/3Xd1Cm2aMGTXkLhwQTU
+	 wx9GHSviLI+XmObfArLOAHQUgPnjgNkd3sru6tzo9coKo/E/XNjVozP7eIeZYZcdlXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcTLpi1A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=p8ZIwtoB;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF508606A33B;
-	Wed, 23 Dec 2026 16:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C171A606A333
+	for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 17:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C171A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QcTLpi1A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8031F1F000D9;
-	Wed, 23 Dec 2026 16:55:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798044955;
-	bh=09+tuZvfnzpS1y0EjrxtxXm0rTyyWebUnsFY+wE0Y54=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QcTLpi1A1TEZF+oNPca07hGAx/8sIUMq8ny73vT7WGNnqbmTIF+q6cAE1mV54YKL4
-	 j13zOCpcIBBUAaG2oV5G0mSC8eZeeFQuixbpJ2ohSIg7vbv0nzTm4W6Gi0qsDgYetg
-	 b4o/rGUe3htzSu/bAqtWWzl0/Ei5EobtP8lNUZD6fPgx6hN+X2aiTu2eWOOJqhcL82
-	 Ibg1XX9/xAkYOz/3SE9MfFi4pzgzT2nzv2VytHW6O4lzs8m8b5Yc2IAFFBvpmbiDiM
-	 eXESYZh2dmotBB19IHeewCvF+X0i9s/twAspYHWGJrPSo8V7kYDcZF686d+/AWzDUM
-	 kh3Tkq2UBJv7g==
-Date: Wed, 23 Dec 2026 16:55:50 +0000
-From: Jonathan Cameron <jic23@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=p8ZIwtoB
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso15519455e9.3
+        for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 09:24:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1798046659; x=1798651459; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+        b=p8ZIwtoB/LN7tt5ztoY+pJMA28VulmqalkMCz1PWnWXBlwBPjj/COL9wk6ge7Ydc/6
+         X1ZlIuCfXkkFCES3wJNdXBd1E2ty5Kr2QdQkLfqmROH43Rs/SPxKr4wqS5tZz8rjQ/dN
+         4eB0HX6oYQTa/+Vp4/bPetwuFRQl+5VkOGUH8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798046659; x=1798651459;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
+        b=2hRCyp4VqqYMauqHOwG1UkmgQYmbeyVsUxXCkWOGzYP1bc7CsoGN9KmKgDpHix6Hp3
+         kiHKrWXucveC9deddN9qFro0XqX5FvEzgt4ii+1oTyf1TF1kOHw+TOSCwYWPTCL7m1uU
+         UtPqvHN1z4BysTLEi+Qj77g8WhDo+4wRNeadgNJ878sUjfOYTj6J1P96GYROZ+ECoMjk
+         TZekgoHBg/zBQxqQJ7tv+1VEPaN/UG+9OeB6ox4NlUxMrU0CrEHrn257SiLlB8ExTaZY
+         BX959m22r3Eg6apOLprszkK+BHUy8sOalUnbItOBn3voreAaUtn57/0qVPf/N6AWoqya
+         Us5g==
+X-Forwarded-Encrypted: i=1; AL+hErHoX2fXlUtpqti4yTLbqO8BTX6BPAjkOlDd5mSNDTxhq2la2mde1Zkcq8sUK0SJ5cHsslL8sFttLTtrQg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvsjBZt9uPH99HWBL7aS6HcqD089xD+eWDLzKE/K0MOSytOLiP
+	3FZE7x5OUjrqiYqYkT4AuzVargc5HBHdK4K6/hRKd0kjTYxlhNofelzC+57B9brjfNU=
+X-Gm-Gg: AZFdTZc02ksDLeNBoQ8uVyKMjpOND0HSCMID16EREVrxSG4verqV8a+kliLGh6rZtuU
+	xfPb0drjMkZSZ6PeFmeCqpJTaIhaYvzdR+rPZFf4CWiV7ofueb8dgq2f/U53/v5onf9q5g8R49b
+	i6Y9WLpnRN0qnapPp6ZyMbCQNVecFaapMzwJbnuFX9LQxEfDAjkEkxxP0yJ35n+jAB5HlBb8A8Y
+	Xi2crSSYrnJ4aTi225aDtBDiTxjPfRTjhHNv7VaCJ/fG4gB/nBrWdN3T3JZTJai32+uDpugPAOV
+	6PFWclVdF2vRdlYvIGiO27sUEDMulvMFPj2SuwxIUmdRJC86KNkB/353kTrMzbrrRh8/d5uAX1L
+	rsh81DfQgfVkk1QyEV5q9VL23GuwkxD0JoR2/O9OlJU4KGSXJWAlEDyp6P8m3WCOqh1bSyJacMT
+	yUlcWum+9Xnos0VHvU9Aygf9JBneT/f9O1riUEuWK4pqNbqhRGNgHzLYjGBNx9ZhWxo/rBrDhiv
+	/IRCbYtYozCT5UcHkWl8iTLAOTHXcVed+b+fO8/P8NY7PDSnQ5u6PTi7otoAE7oU/V+kv4MJCki
+	nmyBhCku0oNtRQ4XSizaUqvlyOCfe7bCOtGpAHDLkicwU7o+CCfQfH4W4P0Lds9MtKtwI6qu2vE
+	UWla7fB2AIoFuTDMGQh59yCjZt9WYO9z5E3rwRtVYxBjRhkR35m1weeHHOJou58tY/RRF7sNfcx
+	iBzx48W0rGVUcfjj/i76KnzMpTmTHvPWRs5CGOhBv/r7gYtvJUGg==
+X-Received: by 2002:a05:600c:310e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdcf8cc5f5mr127006355e9.19.1798046659210;
+        Wed, 23 Dec 2026 09:24:19 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm10476614f8f.55.2026.12.23.09.24.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:24:18 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Anton Bambura <jenneron@nura.eco>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-input@vger.kernel.org,
- linux-iio@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht, Vivek
- Desai <aqemail@gmail.com>
-Subject: Re: [PATCH v1 1/1] input: adc-joystick: support
- IIO_CHAN_INFO_PROCESSED
-Message-ID: <20261223165550.7ccdab62@jic23-hlaptop>
-In-Reply-To: <c9c97e679884a68e324f62304ef38ace@gmail.com>
-References: <20261222212539.695504-1-jenneron@nura.eco>
-	<20261222212539.695504-2-jenneron@nura.eco>
-	<c9c97e679884a68e324f62304ef38ace@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+Cc: michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
+	linux-kernel@vger.kernel.org,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Alexandre Hamamdjian <azkali.limited@gmail.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	=?UTF-8?q?Kamil=20Go=C5=82da?= <kamil.golda@protonmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Simon Budig <simon.budig@kernelconcepts.de>,
+	Yedaya Katsman <yedaya.ka@gmail.com>,
+	linux-doc@vger.kernel.org,
+	linux-input@vger.kernel.org
+Subject: [PATCH 0/3] Input: edt-ft5x06 - fix report_rate sysfs handling
+Date: Wed, 23 Dec 2026 18:23:57 +0100
+Message-ID: <20261223172403.8502-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -65,55 +106,36 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 18:00:21 -0800
-Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
+The report_rate sysfs attribute is exposed on controllers without a
+report rate register and accepts out-of-range values on M06 and M12.
 
-> Hi Anton,
-> 
-> On Tue, Dec 22, 2026 at 11:25:39PM +0200, Anton Bambura wrote:
-> > This is required to use with qcom-spmi-adc5 driver on SDM845-based
-> > AYN Odin handheld console.
-> >
-> > Signed-off-by: Anton Bambura <jenneron@nura.eco>
-> > Tested-by: Vivek Desai <aqemail@gmail.com>
-> > ---
-> >  drivers/input/joystick/adc-joystick.c | 6 +++++-
-> >  1 file changed, 5 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/input/joystick/adc-joystick.c b/drivers/input/joystick/adc-joystick.c
-> > index 71aa1f07bc443..fb10ff4a75546 100644
-> > --- a/drivers/input/joystick/adc-joystick.c
-> > +++ b/drivers/input/joystick/adc-joystick.c
-> > @@ -41,7 +41,11 @@ static void adc_joystick_poll(struct input_dev *input)
-> >  	int i, val, ret;
-> >  
-> >  	for (i = 0; i < joy->num_chans; i++) {
-> > -		ret = iio_read_channel_raw(&joy->chans[i], &val);
-> > +		if (iio_channel_has_info(joy->chans[i].channel, IIO_CHAN_INFO_RAW))
-> > +			ret = iio_read_channel_raw(&joy->chans[i], &val);
-> > +		else
-> > +			ret = iio_read_channel_processed(&joy->chans[i], &val);  
-> 
-> As Sashiko pointed out, calling iio_channel_has_info() directly from a
-> consumer without info_exist_lock is unsafe, and we should determine raw
-> vs processed once in adc_joystick_probe() instead of checking on every
-> poll tick or falling back on -EINVAL during polling.
-> 
-> We can't switch unconditionally to iio_read_channel_processed() because
-> existing adc-joystick DTBs specify abs-range in raw ADC counts, so we
-> need to keep preferring raw when available. Jonathan, would you be open
-> to adding a locked consumer helper in drivers/iio/inkern.c to query
-> whether a channel supports a given iio_chan_info_enum attribute, similar
-> to iio_get_channel_type()?
+This series hides the attribute where it is not supported, restores
+the range checks and documents the units used on each controller.
 
-Yes, that sounds fine.
+The value exposed through sysfs is still the raw register value, so
+the ABI is unchanged.
 
-Jonathan
+Tested on i.MX6ULL and i.MX28 boards with the following controllers:
+- M06: values outside the 3-14 range are rejected
+- M12: attribute still available
+- M09 and generic FocalTech: attribute hidden
 
-> 
-> Thanks.
-> 
+
+Dario Binacchi (3):
+  Input: edt-ft5x06 - hide report_rate when not supported
+  Input: edt-ft5x06 - restore report_rate range checks
+  Input: edt-ft5x06 - document report_rate units
+
+ Documentation/input/devices/edt-ft5x06.rst |  6 ++++-
+ drivers/input/touchscreen/edt-ft5x06.c     | 27 ++++++++++++++++++++--
+ 2 files changed, 30 insertions(+), 3 deletions(-)
+
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+branch: edt-ft5x06-report-rate
+
+-- 
+2.43.0
 

@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.247.164.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798059854;
-	b=qZG4sXUhGJYyAdUUWdhz8JFfSp8wBLmtv/UhOwK7/ulQNM9lOIN+Fqc/DyuMqm/MhycO
-	 FA/0tYMeZTJoalzbfwiojsqU5WZ3UAK5mWVdsvnS9YHH2H/acXQOu59KNhOM7x8PFmEzE
-	 I6RsERBJCBWqIJx8S8mxwF5ByH+/FH0J1VOaYRn3+kUX6LXAth6XLRrNdWAB7DygEbwc+
-	 LPXYQ1YFaAFACObDFcHMi6qp4tGsEW7tGVNdWduk7/z+hnZoLTVpsV0Do9B2Ob1xO5n7L
-	 pZyjSeCnv2SagKEA4zM+m9nTi7QQpK57rMv3JKwZHvVhJfMU/4rrPKg+cBaGcbZbVlg==
+	t=1798063626;
+	b=I0p37INNVW6ZFwK8GiPMFxpuYVBLEfxGx2vRO7frgIVtPa+UWTRXyES79ih92CyhECBa
+	 HdXKD39CDfpzd0tegu+ge48Cml1vtwV9Uxqom+N4yDR+CClJcXrvfZ0GhiTe+4tR1zjO5
+	 qbRfae+ywgWj/+o64uGmljigp8xmPUVkDltYA8PW6/KulbL4n7YQyT8aaTQ8toj4QvSqn
+	 pWMh6bt4HfglGW1/7cnCi+b+QdabEfMr/o1VwbJW9x/rtb2YYO/LFi3ECDLhHcN++gMZL
+	 hlmA2OKPSKuvCEce4cTA0BF0nF560nbW7HSusXUer1SxRD6Gd6ReeQ2tH5BOCgnBZ0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798059854;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=uqGRKl++q/OKCFepe7DjU+C67ZE90/729uzKVUdozLs=;
-	b=e0eXPxGumd7h9PsP/5RbKCo3SWOjkgi0kUoL0TSIeGvjVmbz8984InymCj1yux7yIy5c
-	 /6IBV1g+20wrGMsV3yi5i4PpNiVUPWD7ZhI8FD4piJC+LrojjTUrBfBhlvVzgXFNGcXo+
-	 hSivy5nmq1VDlI6XUX5Usrx3/7Pw0YIj0LPdBF/KGuTv8JXWn1A0F4benUj7mgB7Tc5P1
-	 RINXy6Zq9mvx4l5TJr92F0jGf6YwBxuDsFNuLqtDWNKDh2kbfvFfa6DZW6/ojJsOGRWEi
-	 TmXkkjsfrJLc19SjJFIw8IS4t7dY/yS14eb7s/zloPGiM3dS0fZkCjP+v96mQ16wKrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063626;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=r32bsbH8GzB1ff+g/HNXIiGBZ6gz7egqUA8r7IBd3x0=;
+	b=feK+Y4D8E591AASJhhuGy+L2Z/jetPAlBqyt+q7eFoAo3vKFofBC6tQRFPMJ3ZmUbPEU
+	 KKiiK5PjTOYAEFWshr3ZrKVvfk3gzwj50k+AVQX/BnXS4pdOgxZD/wQUJqoSofiFc64UX
+	 JopaL35j+MAkaSWHqQ8LGMFXb9g/Empox2DsatXcaIff+zw5k503tA+TMRknvT/GWOXWj
+	 UopnGp7VmNc1nDslv5InRpASWvf514z6+aB7spfke6WzLoMRk175zqvD2GZJpeCRn+fmk
+	 jh1Tlb2pbrHsPjPONTBxv9HtL+cMRgsifgW3NnELWo5fw8tn8mCOP2/dQWP+4o3aiyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=koesling.info;
-	spf=none smtp.mailfrom=koesling.info;
-	dkim=pass header.d=koesling.info header.i=@koesling.info header.a=rsa-sha256 header.s=dkim header.b=Ydrpjxs4;
-	arc=none smtp.remote-ip=84.247.164.36
-Received: from mail.koesling.network (mail.koesling.network [84.247.164.36])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy+rEEfx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0564606A31F;
-	Wed, 23 Dec 2026 21:04:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0564606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=koesling.info
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=koesling.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C01606A334;
+	Wed, 23 Dec 2026 22:07:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=koesling.info header.i=@koesling.info header.a=rsa-sha256 header.s=dkim header.b=Ydrpjxs4
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3F5551320F85;
-	Wed, 23 Dec 2026 22:04:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=koesling.info;
-	s=dkim; t=1798059844;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=uqGRKl++q/OKCFepe7DjU+C67ZE90/729uzKVUdozLs=;
-	b=Ydrpjxs4V536tB3uwH1JDXIr3lf2ngV7aPXw5wyXQ9mZxWSkMCUGnmHhK1Bl/wJKOZJqww
-	a1bF+Js+HkwjKa9mwwoMBGyggTrGNrKeADwz1vJywYIgTJVVIPCvgMbuGhWhhzJJKve5aP
-	pGnE3UhFH4iQZJlrHxeMccBREQfCRAeNGnucWBEGVvzKAy61GuCJ15RflHz/5tav+Fk9bm
-	dRGQG7bLcTp6nFQL6QT/PjNiOSicaVh05dXurNuavOk60MPFKjSU2DRxPvhnHxfAWktW/4
-	TfURiEnpfHZMIlhHWTOXnl9loIigbCDoPG2qtH7DhDW9vXAfRg45OGnwM9Mmgg==
-From: Nikolas Koesling <nikolas@koesling.info>
-To: Chris Heath <nedlinin@gmail.com>
-Cc: jikos@kernel.org, bentiss@kernel.org, linux-input@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH] HID: pulsar: add ATK Z1 Ultimate 2.0 and Compx 8K dongle-L
-Date: Wed, 23 Dec 2026 22:03:54 +0100
-Message-ID: <UQItjdutRuCFS8wFtQltjw@koesling.info>
-In-Reply-To: <20261223202033.30811-1-nedlinin@gmail.com>
-References: <20261223202033.30811-1-nedlinin@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cy+rEEfx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C5FD1F000DB;
+	Wed, 23 Dec 2026 22:07:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798063626;
+	bh=r32bsbH8GzB1ff+g/HNXIiGBZ6gz7egqUA8r7IBd3x0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=cy+rEEfxxoznyHBEIy4/a/6oER8Gde8JQTuREfwWOD9EX3bwiB8wuOQtm5MIprAh0
+	 PqxRh3W/XHSBgDs/u0NU412m60cKCgQqQkUmWnaSil35dDzUJzjklVLXBL9EX49E6e
+	 WUlNxc8ENnajHfBgFWbthP8l9mJJII1QudMQSYlA5AhPhyQypRf09EYFuKzkK92BeF
+	 TO5Vbzpt6CRxEsrjpnplNhZpAMn+Dp1Qz42hlgLY4J3iNOdMosiavzdBVD/Ng5Aycw
+	 kggEqEiVRGBgUcPzOETAU1z6gbmWGFX5SsP2gkyc7+oz3B6BmsBvmJz2c4ckv6yoVX
+	 cMuACAmAvtXNg==
+From: Roman Gushchin <roman@kernel.org>
+To: Rong Zhang <i@rong.moe>
+Cc: Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
+  sashiko-reviews@lists.linux.dev,  linux-input@vger.kernel.org,
+  linux-leds@vger.kernel.org,  dmitry.torokhov@gmail.com,  lee@kernel.org,
+  roman.gushchin@linux.dev,  sashiko@lists.linux.dev
+Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
+In-Reply-To: <5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe> (Rong
+	Zhang's message of "Sat, 12 Dec 2026 00:04:59 +0800")
+References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
+	<20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
+	<sashiko-outbox-260834@kernel.org>
+	<e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
+	<20261211000300.2073871-3-aambrozewicz@nvidia.com>
+	<5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Wed, 23 Dec 2026 22:07:05 +0000
+Message-ID: <7ia4bj6b7it2.fsf@castle.c.googlers.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -64,35 +66,42 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain
 
-Hi Chris,
+Rong Zhang <i@rong.moe> writes:
 
-On Wed, 23 Dec 2026 14:20:33 -0600, Chris Heath wrote:
-> The device info is 01 13 03 00 when wired and 01 13 05 00 through the
-> dongle. The driver does not know connection types 0x03 and 0x05, so I
-> left the type out of the model name instead of printing "unknown".
+> Hi Adrian,
+>
+> On Fri, 2026-12-11 at 01:03 +0100, Adrian Ambrozewicz wrote:
+>> Hi Rong,
+>> 
+>> On Fri, Dec 11, 2026 at 02:37:31AM +0800, Rong Zhang wrote:
+>> > Usually cleanness is preferred over backportability, as it's always
+>> > possible to submit a dedicated backport patch afterward. Thus, I'd
+>> > suggest adding a v6.5+ version constraint to PATCH 4 with a comment
+>> > separated by `---' stating that it will be backported to v6.1 in a
+>> > dedicated patch.
+>> 
+>> Thanks. I don't think a version limit is needed, because the build
+>> failure Sashiko predicts does not happen: cleanup.h and guard(mutex)
+>> have been backported to the older stable trees. include/linux/mutex.h
+>> has DEFINE_GUARD(mutex, ...) at line 228 in v5.10.276 and at line 250
+>> in v5.15.227 and v6.1.194. With patches 3 and 4 cherry-picked in that
+>> order, drivers/leds/led-class-multicolor.o builds without warnings on
+>> all three.
+>
+> Thanks for the clarification. So LTS kernels seem to have backported the
+> cleanup helpers. I personally don't use LTS kernels at all so I didn't
+> verify that myself.
+>
+> +CC Roman, the Sashiko list
+>
+> Apparently Sashiko threw false positives on backportability without
+> correct verification. Perhaps it only checked the commits reachable in
+> mainline but not the ones in the stable tree?
 
-Since you know that 0x03 is wired, please add a constant for it, handle
-it in model_atk() and include the connection type in the model name, as
-for the VXE R1 SE+:
+Good call, I implemented something, will roll out soon. Let me know if
+you'll see the problem again in the future.
 
-	"ATK Z1 Ultimate 2.0 (%s)", con_type
-
-0x05 is not needed here, as the dongle uses TYPE_COMPX and never reaches
-model_atk().
-
-Please also move the device info bytes into the changelog, since the
-notes do not end up in the git history.
-
-> This is my first kernel patch.
-
-Welcome, and thanks for the patch! The rest looks good to me.
-
-Best regards,
-Nikolas
-
-
-
+Thanks,
+Roman

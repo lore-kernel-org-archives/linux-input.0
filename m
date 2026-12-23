@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797994588;
-	b=bNkfzaGlhRCxAnOyTp+0tWWal1XMT2fA6p1OU/ZkOFBo68dhM6aNiy3pFk/5ZlsE1to6
-	 0V+3H7cv35Hb75NNfdeClh1uvabXHkL15vlefiNMnDp4YdhTnH+inQNpKsQLlVkonxwBs
-	 XFq63decxXaaPgKhMNp79ob2JjZ3QwbG+Dshhm2Loy/lEDQ/titmLFva5j+77RGhDbmqc
-	 8nsqfDkkBQwNxPvsNqqR27I1HEW/+NiN4/th/YfDjamC+CsuFewYVNQkF0az4vvGypWrT
-	 Iw900M8T9uJ9DYZMYdv+2BsZzL/VI/4NzXV1TWDA7Sjz2tH8hB52myQakkxNXz/IjgA==
+	t=1797995373;
+	b=fSOJvpU0Xd/XfKfzf4hA/BdlysldFDo2zBPKKH5LYijbDg6ZAyMQGYfLeMFchpeEnf3U
+	 6xG+ZshjyNALVb4SRA5kFgVBH2FWc73wMU405Yz6g9dvsjPgc58zfSkMdbfWSS+bFBYcb
+	 kup/GL82Gt8h1D0xOp2OkSZuQaLzrLCwWNcef00qhCVqkLB383dsHy6ybPC70havXBwA/
+	 MQnuGrFlegRUw6fu58XfaipfjkJb5TIjE1eo3XhXWASk1Xo7LEShRGsdJhfsDLBjidq9O
+	 iMZSkWfDxq8jfOAttibbkGQZTs/MlPA8JkDCnIj5Yoy5XTtyrhzuoAo7nEJdOCl7iLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797994588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797995373;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Content-Disposition;
-	bh=y+LP1DzJF1/8LxoG2Ycn9t1siMG4Hj72hU7udVaZPnw=;
-	b=JOF25zoKBEkus2wDbrte6LCXRX+4bE9p2dd6q3pgapJCilsvtKprK1pQjw2nfPoSgM2L
-	 oFmKZ/jvbETdLWzkgf76PEXYo4ve6TOE28u76HY0KKvqnXLnLDYeDq7RvEQagEQWxxIsp
-	 1vrFDd1vplXdou4qy7Cx6e5T2hl4JBopozsJ8CuKE+WFe0M/epPSjZGl3wM1/RftLIDKi
-	 qB+a9SizCqk2epHrC+U2X4Gm9lKKCiv1HZgwUga7KZK2YnGB8Ch1L+3SmqyZwn/uFCLVh
-	 WoVSN6tbrg2W5+SLUoTBun0R5M1jN79ve2TQ2hGRJ+ZzB5QEdunHiZfF+6LK0pRnOMg==
+	bh=d9Xf/II9OlGF+OteyRlIua64SpjsdnIs04FOR8JJcpA=;
+	b=tNb1FXd0dGOQev76ay9v30jE9RaMNggsgqx6pBcRZLQPGtbqqOZ0J+sXePnFcjJxWDUR
+	 eVZnvLq5zx7QFeXllbQsG3SomVYuAhMD4QKhy/xfeg1wec3S9427Y7eGw30d65Y8fQ+OO
+	 7vrh4K9IFdhXs/wXrcYTDELuOd0rWQncImIfB+UTTr4cPahIOf/jY/QAUpvOI6WTH+4V1
+	 MKS8YruxlIbcg+TQXRhsgKWljZ/eGNzu/+roSUcZaALm1FuZ8+2HOgoMYbDCN8ORPyvEn
+	 jhZ7e2cRErHA2rua24PXTWlcbMxWyQIfh5Fb8foaIAY2szrvHZ/7JS7ExwtxJ2KJvyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwrfUQm0;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcxhL+mq;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A0EC7606A333
-	for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 02:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EC7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9FD606A31A
+	for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 03:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C9FD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GwrfUQm0
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38af265f23cso2640826eec.1
-        for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 18:56:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcxhL+mq
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1075068c88.0
+        for <linux-input@vger.kernel.org>; Tue, 22 Dec 2026 19:09:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797994587; x=1798599387; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797995372; x=1798600172; darn=vger.kernel.org;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y+LP1DzJF1/8LxoG2Ycn9t1siMG4Hj72hU7udVaZPnw=;
-        b=GwrfUQm08mnDdJzIsoG9qWk1Ah8/TPMSucexRS6CgHBzgpiHuZoZ+rlB6SnH+RwDpR
-         NVwIAnTKoJbjlH/gae4+NBl06tRL1Aov20u2kFHJv2PRm0UZlQ0cmn7qGQeMZVkeQsxc
-         TEuQhmQBjWjEAI2Cw+xso0nhe0TiwnUOayesf+f09snVdfnFX77qdUe6QXwKG2iq/Xn4
-         w2PKxQrTiDhpDK4lDM0dt9cJAmhEvMiCuGqKu9ctG4L1gO9MIjWzxc2vd2K679k+HDQt
-         EwQOR2OMlaCSwGSxM+jrPpU2DH32yU8FIqHN49PCCo0BuaIng44jHVR3LspOB7vzlfNe
-         RitA==
+        bh=d9Xf/II9OlGF+OteyRlIua64SpjsdnIs04FOR8JJcpA=;
+        b=gcxhL+mqGBh46vhSgVVYqNXoTNFfsV2lAXTyHjhZpUo2JLCnCfXMwmcdHdgBwdryUz
+         IZyfqmj83pRjJBUffSW900JU7DhG4jGUjDzFmxBVjaaRKESrqapEB13p9MXZ9hr7ojPG
+         RtGtejsXCbtmpH7Xnn0zkwBYlfdykbxbas3USiho1/7NfjVgBfXIM6sSnT8uz65xe/gU
+         HZzDSq0NPTnStYG+H6fAliReRCCYz8OjkDRtY4pJC3GDQUxwDY8xbHQjeSOE8GD63eyG
+         4y3xBgKUmHtoVROKhgrYh5xFdxPUUPgLy9CzVLa86WyJUGQDNDnr4kvjAO01out8UBT4
+         VjpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797994587; x=1798599387;
+        d=1e100.net; s=20260707; t=1797995372; x=1798600172;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=y+LP1DzJF1/8LxoG2Ycn9t1siMG4Hj72hU7udVaZPnw=;
-        b=g/DRuZ2hGUQuGUrsIOtT6m53ehU+1wd4yOIAXo/e7xyCSZIcVkFdLRgwsKEtjyIhE4
-         Xjch+PAfjeUDEasDY91IFrq4K0pv079Ruw2G0nbaRQJItUJ/HPMODY7z/2WEZ+/3A/Gj
-         +Vhib5ByvJWO9y9rpM6hxZHBXgocXs3gAFg1biZxvknOr3GpkvCZyVLs12BRm22XLXCX
-         W3gQAAOek48ahwOr4Qwf6grrIYT3PEkQcpwEU3AVXSol9IsVttVWs07Eo7HXkWOwo5u0
-         7FOk9YV3JFDGYWgYjb05bkL7ttKhrTeBJRIuz0BpfZd83iV0cNI0zF6PJvyA2UwsPScB
-         lEkA==
-X-Forwarded-Encrypted: i=1; AL+hErGawhRK43iubwmpUB8mpQA5iPOhC0HIEQ3SX/NS5Kr1tBJFmQcbtyMOYE/PyQ9mxZYrOLvJDWXKcFSBlQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEy5kMQHKenTMz1xcfuLpQAc+O1YssPSU3Y6x6XOsM8+h0MAjDA
-	7Z+LZm+P7cKYtfUt7boH3aoBHxBq8Mzi1RuLt7RCsVYNu5N/TkHHhdlu
-X-Gm-Gg: AZFdTZeBdaFxHsV0owdxyE0tApd+31iTrK/X5fMEo1H4DbzEDcnmsMm3INWSx3vCMtC
-	w7DeNGQ2XO793MDjdGlM+nwkWAJUY4EuwMA4E97MPySqpaEo1hp+eMuZkrbtF+lDA717KE+vqdj
-	xtjG7Jojh/DbB61Q15JSguHJMZejGSLIVo0/L7ER/9zdu9vBmA7Kip0yGlruhcEALZk3gykIHBe
-	rRYMgx/BgUNk1uoe0M9AgNKOzpHiQHCU2te5H8vhX7qwM5y2kg33OXMXWksmrUUWggWk2cnOPVO
-	gzc9yL6icKnF8zHQV4S5h0XlFkEvB1GHaEOPkQeUFhncXC6zG6l4zgRMI7/LuiYdCnFbQI5541H
-	mTf9M+y+jXGD6sU277XQ0xL/QepDS12GgH9Ffhumn39F/N4dOXLK5mZ6d2AJTh24VxkuIarjJRI
-	dMpWzyPZlArIQ7iTuhmJZo/HFF8rCtwWV3agmWOKOaPxOia3YjSCqB808gU36Fk5iVM8IfEglKE
-	PERvFrz/SYGBFIWAZ/omLa8BTmMkCrmGv2nVc21mKxKJ+qxq0C5JW0oekjIL3lZlhHijy8trz76
-	WBp3NUg/jihsZt7rWCf8iSs9BtrQTQT3AunhtSIQG66xgIAbp7ptQec1qcpH6nT4SoSvHuSr98e
-	Xy1JA49Dz6Yka/Ac=
-X-Received: by 2002:a05:7300:80d6:b0:387:474a:c46c with SMTP id 5a478bee46e88-38b1834725fmr5386280eec.12.1797994586568;
-        Tue, 22 Dec 2026 18:56:26 -0800 (PST)
+        bh=d9Xf/II9OlGF+OteyRlIua64SpjsdnIs04FOR8JJcpA=;
+        b=LAM9OARyQTMdybavP7JW9ZcqmvrYroWBgys1zxOfJ1j61JFzyArWcQk6iOh5CLSV83
+         eVS+kZi7xoY7PEGXrhE+1vvvZ7+QIgtcw2Orqf7QGnNk/wqA41QohkZWu5K7sHYq0l6a
+         r8B8891K3RNOMQ6s7fT7H9VyFbzvi6OMPbV2qgotzIapD+1puggo6MAmjuefsc2iduoI
+         4kmK/J/PCMvVVmkmkZF/63JwgaWKULzHd7zCVM4fAruyxHPSQxxQgZhvTVbWab+2DIz9
+         Ijbz8nm0/wCCkIZjbdw9HraJs6YWfwWm4RHbop8kHtWsxEuMOFG666JBIHeHmT3/yoMB
+         VYLw==
+X-Forwarded-Encrypted: i=1; AL+hErHp665ef78pm8qnsGp8K45YMVWcdz4E33kH+mD3BYwKInxdVBVXogUF+Azb/QmQILz/0DGCG3EqTuWODg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1LrkpF1prVJi28OLVaCGYxONCV/jl2npqdLJZbH+md8HUswXw
+	GtoOTlMklW79Welgbk0/q3uOImfhu57XWF5roLALWmZh+d/nJ2X7D2IC
+X-Gm-Gg: AZFdTZfAhsIPHhATVfnK9sGqKA1NFdRkjDONDPpp4x5arg8xWE2mwslsEojk+IrEnuV
+	1iebUPdmOI7h7AD1BOpK5mMJGihzemGn99JKvXaCiMG0T2d/QGcP3ZudkFTbHk3aUzwyQlxNlOS
+	WqZnoXQOQJIqunt02R62obSfxhVfUW9klxJMQG/S20uzKz6K+Ty5HiHbxYhj5wORmjUdNnvAuoe
+	zVeOXAWOeRazhrkDxbBbVJBc4c4Mp17dgG+MSdpXwDhjIMXi7LmKJCY0bwH92bxIxh+3cdLufh7
+	ovB2BuOA4SWTv6VDaA5z1kAS8afVXPYyHL9XodIvjoD35H3zqJk6/TNtzIgs9CVFIuGjWoJ223I
+	eCLHacZOwTr+RDHYYWqh5JLLcbWwQeoAsRwLNy1C+rTYqt2nO9fGKAwZiQF7fbGtbcTaGCTy+1x
+	3oFbdUcniwO2VIV0IjnwlZGrSR57w6VCxTkgrZ+pZ5liC+KzX1nx96GOEK5s/gjWbRecHYCeKu9
+	T+8stM7Nxzt09y8W8OjCdyc4DXap0hhILz4Enz8LgmohsB6p055Jxw6+YI1JeSvKGkjd3Yg+AD9
+	udYOCdbcLUEwePqUTCLficPudjoUb6/bdYvNe1DC3d7rNEtY1S61QtCB2kkp7ICvpDEmrUWNpsD
+	Asz2XjGM/PaBjhPE=
+X-Received: by 2002:a05:701a:cc5d:20b0:1c4:aa60:2f49 with SMTP id a92af1059eb24-1c9b7db3f34mr3881158c88.14.1797995372017;
+        Tue, 22 Dec 2026 19:09:32 -0800 (PST)
 Received: from localhost ([2a00:79e0:2ebe:8:4f41:b0b6:750d:5ed9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm40300256eec.13.2026.12.22.18.56.25
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm36449813c88.15.2026.12.22.19.09.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 18:56:25 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:56:25 -0800
-Message-ID: <65a3ddc61df62e23f8f8025ef7b63f08@gmail.com>
+        Tue, 22 Dec 2026 19:09:31 -0800 (PST)
+Date: Tue, 22 Dec 2026 19:09:31 -0800
+Message-ID: <8125d7eeff38272c0cb96fa17613a443@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: naor livne <naorlivne@gmail.com>
-Cc: lovekeshsolanki00@gmail.com,
-	István Bosznai <istvan@bosznai.hu>,
+To: Liu Weibin <liuwb@xiaopeng.com>
+Cc: Nick Dyer <nick@shmanahar.org>,
 	linux-input@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] Input: synaptics - ThinkPad T490 (LEN205b, TM3471-010) misses short taps over RMI4/SMBus
-In-Reply-To: <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com>
-References: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com> <728ed94266ddb69bcfaca30d9fe23678@gmail.com> <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] Input: atmel_mxt_ts - validate T37 debugfs matrix size
+In-Reply-To: <20261222120148.2874076-1-liuwb@xiaopeng.com>
+References: <20261222120148.2874076-1-liuwb@xiaopeng.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -105,41 +104,51 @@ Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-On Tue, Dec 22, 2026 at 02:37:26AM +0200, naor livne wrote:
-> F01 defaults on the T490 (LEN205b, TM3471-010, fw id 2867793):
->
->   rmi4_f01 rmi4-00.fn01: F01 defaults: ctrl0=0x80 adj_doze=1
-> adj_holdoff=1 doze_interval=3 wakeup_threshold=25 doze_holdoff=0
->
-> and with the override:
->
->   rmi4_f01 rmi4-00.fn01: Overrode F01 doze_interval=6
->
-> Short answer: doze_interval=6 looks like it fixes it, but only one run
-> compares it directly with the default, so treat this as a strong
-> indication, not proof.
-...
-> The direction of the fix surprised me. If doze_interval is in units of
-> 10 ms, as rmi_f01.c says, 6 means the pad checks for a finger every
-> 60 ms instead of every 30 ms while dozing. I'd have expected a longer
-> interval to miss more short taps, not fewer. Maybe the firmware reads
-> this register differently or I misunderstood something, but I can't
-> tell from here.
+Hi Weibin,
 
-Thanks for running the test and capturing the defaults. Both
-doze_interval=3 and doze_holdoff=0 match what was reported on LEN2073.
+On Tue, Dec 22, 2026 at 08:01:48PM +0800, Liu Weibin wrote:
+> mxt_get_debug_value() uses the device-reported matrix geometry. The
+> buffer is sized with data->xsize and info->matrix_ysize, while lookups
+> use data->xsize and data->ysize.
+>
+> A ysize larger than matrix_ysize, or an mXT1386 matrix_ysize not
+> divisible by MXT1386_COLUMNS, causes an out-of-bounds read or division
+> by zero.
+>
+> Validate the geometry in mxt_debug_init() before allocating the buffer.
+>
+> No hardware testing was possible; verified with a userspace replica of
+> the affected code path in QEMU.
+>
+> Fixes: 2786489f324e ("[media] Input: atmel_mxt_ts - read touchscreen size")
+> Cc: stable@vger.kernel.org
 
-I double-checked rmi_f01.c and it matches the RMI4 F01 register layout
-and units, with doze_interval in 10 ms units followed by
-wakeup_threshold and doze_holdoff in 100 ms units. That rules out a
-driver offset bug and points to a TM3471 firmware quirk, especially
-since doze_interval=6 gave PS/2-like 57-91 ms taps.
+Please drop Cc: stable for a synthetic hardening change like this.
 
-Could you please try doze_interval=1 and doze_interval=10 or 20 with the
-module you already built? That should tell us whether the firmware
-interprets this register differently or whether 3 specifically
-misbehaves. If those are inconclusive, we can test a non-zero
-doze_holdoff next since it defaults to 0.
+> Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+> ---
+>  drivers/input/touchscreen/atmel_mxt_ts.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>
+> diff --git a/drivers/input/touchscreen/atmel_mxt_ts.c b/drivers/input/touchscreen/atmel_mxt_ts.c
+> index 35b7eaf12ae8..47b9c5c11f25 100644
+> --- a/drivers/input/touchscreen/atmel_mxt_ts.c
+> +++ b/drivers/input/touchscreen/atmel_mxt_ts.c
+> @@ -2706,6 +2706,13 @@ static void mxt_debug_init(struct mxt_data *data)
+>  
+>  	dbg->t37_address = object->start_address;
+>  
+> +	if (!info->matrix_ysize || data->ysize > info->matrix_ysize ||
+> +	    (info->family_id == MXT_FAMILY_1386 &&
+> +	     info->matrix_ysize % MXT1386_COLUMNS)) {
+> +		dev_err(&data->client->dev, "Invalid matrix size\n");
+> +		goto error;
+> +	}
+
+In addition to Sashiko's comments on the MXT_FAMILY_1386 buffer bound
+and the subject, please also check !data->xsize || !data->ysize so we do
+not allocate a zero-sized t37_buf or register a 0x0 V4L2 device.
 
 Thanks.
 

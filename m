@@ -1,96 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798050046;
-	b=B+Xm+8SoIRtojgVWQqQi7es+TJ3p4ac70r+Pfm8ELjgOIxnX+A+9L/aCISqnY3jSJhXx
-	 ZVMPvdFnMadKyqd4yaREY1mxwStQJrocUXnSsrbRPm8sE/fwlAK5A3XtMUFW2EZdLFAnd
-	 nn+ts72/JyPggLtVKrOcZTeoUiizmUjXIgiRS9TnaDyXwihOmg7JuMMJ4YP+WnRkHjPF3
-	 prx8U9rCzZ6u9H1zNjPtHk430t9MbTW2WdXmmKZiPcSMJXeMGy2jJ9dx7D9f9iuwNTxMN
-	 pCOBlSM59D2PoQ7UXhrqSNOYnXapFo+84RJrYSQSwf+IzCtBdKR69WgdBQmF+p7lRRg==
+	t=1798050895;
+	b=iD7rbzGSmPnaOoJ/BWYGJTwecLj3MQwDCHV4LthUbzt7M17uKmU6pmqqLkkzzekYYqdm
+	 TfW10DINPMZx+Q2H17223olzdrfsot9R+rMwLjkRsfMYDpyTfjA4XEfjxhtw0WmcEOmJS
+	 Aw9qpXX7eR16z8YIM+XYLwa0VCoVqPAkxFgR5ryYkv1W7mGEuV7ldMsmLe9iHPGDaeVWC
+	 tcjY0M4C6SgOCBmuUq8oDz+v4Qmlzkm7Ev+FQNr8jx31d8FJOJTc5hw6llMo7/P8XDLWX
+	 3oyVP7nbQ3f1QX8snKlp1mVGYsMLBdx7oJfXrVlBuZnL2KruloYkWD5at4g6MqJuyrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798050046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798050895;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=XAl1H+UcgV9yninv0R30uOPn4vJ/hcdJHd3Ow3fmMSg=;
-	b=vWq/852w1qZSUA1+I4xZLr7QDiKbKwvDow24PnJrl5+bOfYheFSvFLFN2l67rZTXn8Nl
-	 z04SI93VO+jEQloeonmRR/z7r6vPt3xwXgmCnJ31+BCpEF+ATs00mS8vCPsnLmhuCEUUI
-	 y8qKH1xaxjNoVck7GtoOP1mHshi5Kjav4Duudlay6HAsIlRGONIh0tnLEvAnuhwniI2jv
-	 1x//WhZ13XFyzmhtc/775SC0j0FE7wMwAId9Jvm7NKJt63xz/aNpcBoTgC4h+A+eDrreC
-	 e4sF+7L3nI60BMbZ5ZRCgfFyg5ToAtWaFYmvfPaa+GaZjcoBjhGn4Gqn9y5EJ2xk3Aw==
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=apmXsCyURkmvMaGJS+bupWrDR/9V0c84vkTrPc9ZAWw=;
+	b=w8ZFVW8lD0yZZVga+YHZzGjMCYarMwU6INWDC/M9GQgG2SuYiSzCRZ+9ovI04qgTm/tL
+	 dXEu3W3f+JKbU4eqI85SDAAlDuPR04MmFMqG9PpU1205pVWXLOqufTKHvWEM5wFRNDfVZ
+	 6ununtvZqOx165FhFgy/ywV2E1oV2aVJwFyGiA+QCf4nTV6aDlIXXwji1M0n//aYNc71o
+	 c4QjQ+ClWoQMqq+zD4YgIzNd37QINZZdDWxWJ0UAFfuy6wCgapCwgFYKEn9KXJTzquJHU
+	 we9jTxBORwyoqbWClvj7gQuLg7HeGoqNLMGrtm/kpqerpLvku6ydFgTnXQ+xvJLtybA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qriJSRUb;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EuSmUja2;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264A1606A31A
-	for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 18:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 264A1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEAB606A31A
+	for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 18:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBEAB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qriJSRUb
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b589050416so1985415c88.0
-        for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 10:20:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EuSmUja2
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d60183f9so2056393c88.1
+        for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 10:34:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798050045; x=1798654845; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XAl1H+UcgV9yninv0R30uOPn4vJ/hcdJHd3Ow3fmMSg=;
-        b=qriJSRUbzCzISYH5wzdATnV07iN0ssK0GXN7hxhzVfGIZPEDwiUjUIyJgZ+6KSHuyG
-         U9qPEBVvOIyQIu6HOUg3pGwaTXqsWIIR4VVxJfd/rCk98CkpJkWGJBFj5N3R1EPSez6k
-         ntJuu/d7hlFI14F/BJ3Ppm5DCxGxEh4PR1LQ6zZvNSf7Li0kyX8FHIhvjHDC0ItrXJQv
-         D1LhU2dlVnyRvh1C5i+H4lw73rDSg8KjUMdnN6aPPDfDUmx1gAAajrUymCuYtCVEvPHK
-         +dnhaQXR1pWtP4eB0f+vpYRdINX1MvXjDdYxnij8PmN20MUwHUuBRmqM5tmdfnuGvV5C
-         woxA==
+        d=gmail.com; s=20260707; t=1798050894; x=1798655694; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=apmXsCyURkmvMaGJS+bupWrDR/9V0c84vkTrPc9ZAWw=;
+        b=EuSmUja2yY7G7cBiMXlOTn5I4Tvt66cinfSZCf0wjPNPlFPFV3LDe+6mcBOKiBgknS
+         vrh2gfvUuKdGp9K0UlpgVAY0pnu28GZSD9Pui7ajDv2CrCla4kP8S/dxMLp5DmzQadfz
+         +qrjTLT6Gl+q9n+7PlCIvFh/gePlDYfPIoqa3dt65EFdnG//jHKlC9+LeBAPjhj/HuAn
+         CUa5Fk9kuTLkJXA1n71lwxcfXGlG+tcH9ugN+xpuZ8bbIRbhcrav+pATSSdMuY2pauuu
+         p/uZB8Q/feTx0xlMA3FTnwtsZlRD72WX3BWqZHajJ4RuLK+ZlMN7yhPJrql+0Gfx+ULu
+         HzsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798050045; x=1798654845;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XAl1H+UcgV9yninv0R30uOPn4vJ/hcdJHd3Ow3fmMSg=;
-        b=fNMN+xwFZF7D9/AzbZV67qwmXWHH0NQf7WHxPfIlmTWho1ZVjSUFc+cljT6beRF4on
-         ALA4sXwwHGJj0bwZxYnPPLbgao+4aHQLYPiF2QwSDBNpXVgYDy97zWuIZNhgoYhddUJR
-         dlOFSNC02qANrFGNt2zvGdD5YVaDwtsffTTeOv9uT5MJqvtjKgImWOx5AjuhNw+yYvNy
-         8vCa491w+He7vVDQe/G7N0B2uk8vmrDtciGR7T1siVa1LCTqB7adTbYo9VPG7EO2ixAD
-         VViD8N1K90qkdf37eiLltXapgNbRngZKi9Cr7ARiaKc7tXKc+tEKecycMXngE5eScPw9
-         94YQ==
-X-Forwarded-Encrypted: i=1; AL+hErE43R5v08uGkYbiAuZk5JZEJAwAUxg+TZ8nyA0O2YxLvmvb9vUazdi3oIstIYt01hGwvb02/j9Y5dirAw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFCXOl5VTgoZVXbOo7ia/RRhtLDbPk6ASG2K4rlLKwRREW6oxX
-	1Lk3qyoNsNSa4yTMqNSFowCNdWXkfRLH5Ozk96AQPuESD9iPmBEGmfK5
-X-Gm-Gg: AZFdTZe+qBYJ1M3QcD2q6qtRawZooo0hLxaL6+e3otf08nACXyTdiVuXNhu1oA+f3Qs
-	qUMmTeNpkMCNdn1iZvhS65P0AGgVcz6PzDRG2DH1nll4nyBZoJOOqk20/RY1TGBivsjCDs30h9s
-	9+LGFL3j5Imvc0MBTMLAKqKVVqQHDlzDVHDQVYesq3VJ91l5fn1DyRhfKEVc2rgnuKdcxVGIUZl
-	l3RZJuldG+1U2fBg7kcLFaRlgJPQcK6PPLgbJiMXseaKdlnCOPqZO+cMjuUPmR8MCiO78MUzxBI
-	6X/TtouhSrADaVLVZuWo50pkCgQVY48sJbSWHj01Wj2sip7lrBUujVixTQNotLpA03TLN50CZf+
-	cRK9+8qJddiKyaDcdAsjFrT1BdvePUgsjVPfjNyDFxMXI73ukW0YcvmsaDJIh+uxPa6XEmz9iQs
-	aHL0rUI0QdJDdSUK/yP7GEOtYdIpHJiCWHcAVIHi9vSiQpUIAABZTZtaxnqNzFuxNHUB6brOit6
-	NyuPigdzCGPL1QNO/eieOdCqYygW0De2+Q7u4Xzh/PVz5tQ1kCd1zvfX96g1j+puVLtM1+8+Ea+
-	dW7WEfCgq4MnhCOL+VfFyPbXNiMfhnKRpbiIJYHppFLoTa0XB+eMjNHb0iQLJdXhdyZGybU1v8U
-	zQo50J/IwpoJgLrJF
-X-Received: by 2002:a05:7023:e50:10b0:1c6:fb26:839e with SMTP id a92af1059eb24-1c9b62b83demr5260114c88.9.1798050045104;
-        Wed, 23 Dec 2026 10:20:45 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:4f41:b0b6:750d:5ed9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm33407693c88.2.2026.12.23.10.20.44
+        d=1e100.net; s=20260707; t=1798050894; x=1798655694;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=apmXsCyURkmvMaGJS+bupWrDR/9V0c84vkTrPc9ZAWw=;
+        b=k27JGt98AM2oRzyPsHLhKHTPjD8SZ0f85y2VpV8wotQRmNoXx4AMrJzvF330gJw5Cp
+         J3aGM+Slw/wtg6fLzVXRN7KjmYcg3l7sAKDFX2tCJAax94A97eBSPN9n881+QlmIlKP2
+         gbFvjMumRE7Xp49YRywl4P684VUHksyks8NV2D0zw9SPinAcZvn6dv/JT5pHIj2+u/42
+         QDJVBAqIk36mgbZB0tDBv5a16aMDD1hA13mp3BK/EZK3Sqkm8heEWZlwxRXyZN5SJM0u
+         6PR6OiEad00RkyKLaz5KjYNJCkDzBUK2jExZvY21TCdWwe99EIn6/1HuI8c9F5FUtjDk
+         L2tw==
+X-Forwarded-Encrypted: i=1; AL+hErHXRJFaYUIHVOHeK+4703eVvGRbb04pI3oDdmIoWb5HcU6LGQPpQ9qlpFAv3LLAASezvI3gmoMMEAukJg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtCLjUwQ6h39hcgNER8NhlWYiYXvlzHMnFuVpbTvb58Wz/TtKG
+	CAl091563z5Z5eaYVYx8gK0Ar2JXDNj0viEbuZeIg0H3ec127s5D9XZx
+X-Gm-Gg: AZFdTZfI9+DMEd5gWJXZrqIXUS6oYfkNY3vfvodhWDbdNHxwGu4neCEInGOq3SiRSBV
+	kFMvMODJhQySuEA4D8QM3VlU1ydX/SXdMjsdi1BX3Zb2JiSO6idKGSQkEpES4E0/bm/CP8lH5UA
+	KXBSdGbky9PeNmq9hQnO/Y0O2poXvnbmBBIa9FBJRP//1a2XOmt15eSoE3X035Q9WC+OqbwMia5
+	w6YIEJRm4BWDys+54mQ5oFJ+p4gEnxXK+8UAaQSPve0sSsxk3rpgb4gsVNfUJVmJVDhANj8L9I7
+	SPdsYn2N31OEM6kscEQA0o+TKGMjD9q+94vMxBFeNRT+TW0ettQuVQZ47QUC7pq0WFJrO1gX55h
+	biXCdo66uBwwKGPPIWLV5ZKQcRDkM+B0HTqNRDD+f3wAxgox7O4hUcG8IR2cCIEmT+EjszKLqzR
+	KM2NhjZTQ8Vi3a+PCVGpVm8VtPvbnXIGjSIaEP3B1wYLZxFHM95e8CZdOuI9aZbX/ZhFE8jf666
+	t1vHBMVTn8gZXuMNGGIM3RXAsVr49Hyx6NdHfRJv1TOfrOxyK5vgGvuPT1L995+xRI07Ff3s3j5
+	G3pzfuk3+0tIbdbRPNC9v+VQaJVDVpcfRsyWl267Og+jLFoZKSk6Eux6bhkgXp6z/rmJ749ir+/
+	s5gab1Rx7On6gwfwp6/KY8iysJ+RS5V4p86ED
+X-Received: by 2002:a05:7022:b1a2:20b0:1b7:5df6:a606 with SMTP id a92af1059eb24-1c9b80913b4mr5642614c88.13.1798050893837;
+        Wed, 23 Dec 2026 10:34:53 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:4f41:b0b6:750d:5ed9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm47872427c88.8.2026.12.23.10.34.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 10:20:44 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:20:42 -0800
+        Wed, 23 Dec 2026 10:34:53 -0800 (PST)
+Date: Wed, 23 Dec 2026 10:34:52 -0800
+Message-ID: <f0255bf2ffa7ad6b212576b8437d6aef@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: Lee Jones <lee@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jeff LaBundy <jeff@labundy.com>, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 5/5] Input: goodix_berlin_spi - validate SPI max
- transfer size
-Message-ID: <aywQ9TMpqa-b0dZ7@google.com>
+Cc: linux-kernel@vger.kernel.org,
+	"Pierre-Loup A. Griffais" <pgriffais@valvesoftware.com>,
+	Adam Buchbinder <adam.buchbinder@gmail.com>,
+	Christoph Fritz <chf.fritz@googlemail.com>,
+	Dan Murphy <dmurphy@ti.com>,
+	Dominic Cerquetti <binary1230@yahoo.com>,
+	Elliot Tester <elliotctester@gmail.com>,
+	Franz Lehner <franz@caos.at>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ivan Hawkes <blackhawk@ivanhawkes.com>,
+	Jan Kratochvil <honza@jikos.cz>,
+	Jeff LaBundy <jeff@labundy.com>,
+	linux-input@vger.kernel.org,
+	Marko Friedemann <mfr@bmx-chemnitz.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Oliver Schwartz <Oliver.Schwartz@gmx.de>,
+	Pavel Rojtberg <rojtberg@gmail.com>,
+	Steven Toth <steve@toth.demon.co.uk>
+Subject: Re: [PATCH v4 0/5] Input: Fix work teardown, suspend, and SPI bounds bugs (batch 2)
+In-Reply-To: <20261223152259.2165114-1-lee@kernel.org>
 References: <20261223152259.2165114-1-lee@kernel.org>
- <20261223152259.2165114-6-lee@kernel.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -101,25 +118,40 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20261223152259.2165114-6-lee@kernel.org>
 
-On Wed, Dec 23, 2026 at 03:22:32PM +0000, Lee Jones wrote:
-> goodix_berlin_spi_probe() subtracts the SPI read and write prefix
-> lengths from spi_max_transfer_size() without checking that max_size
-> exceeds both prefix lengths.  A controller reporting a small maximum
-> transfer size causes an unsigned size_t underflow (or zero
-> max_raw_read/write), bypassing regmap transfer chunking.
-> 
-> Return -EINVAL if max_size is not strictly greater than both the read
-> and write prefix lengths.
-> 
-> Fixes: 3aa182bbc5b6 ("Input: goodix-berlin - add SPI support for Goodix Berlin Touchscreen IC")
-> Closes: https://sashiko.dev/#/bug/linux-a8b8e506-08b4-44c4-bf67-3c8ef31c6da7
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Hi Lee,
 
-Applied, thank you.
+On Wed, Dec 23, 2026 at 03:22:27PM +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
+>
+> This series fixes five remaining bugs across xpad, aw86927, drv2665,
+> drv2667, and goodix_berlin_spi covering workqueue teardown, suspend and
+> resume regulator/work synchronisation, and SPI transfer size bounds.
+...
+> Lee Jones (5):
+>   Input: xpad - flush presence work on xpad360w_start_input() failure
+>   Input: aw86927 - cancel play work and stop playback on unbind
+>   Input: drv2665 - disable haptics work across suspend and resume
+>   Input: drv2667 - disable haptics work across suspend and resume
+>   Input: goodix_berlin_spi - validate SPI max transfer size
+
+I applied the xpad and goodix_berlin_spi patches.
+
+I am holding off on aw86927, drv2665, and drv2667 because all three are
+working around the same gaps in ff-core and ff-memless: inhibiting or
+suspending an input device does not stop ff-memless timers, and
+erase_effect() still invokes playback after the device is no longer
+ready.
+
+I am working on untangling FF lifecycle in the core to stop playback on
+inhibit and suspend and move sleepable playback into ff-memless. Once
+that is in place these haptic drivers will drop their private workqueues
+and suspend/unbind workarounds altogether, and the same fix will cover
+the rest of the haptic drivers too.
+
+Thanks.
 
 -- 
 Dmitry

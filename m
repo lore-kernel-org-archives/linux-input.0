@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798083286;
-	b=veBnaRmzHoRYpC+PlJZY/2YyhCXhDlu4JlmZuYUpZQLM+d0CNA3+q1pHwKWmAlAR6TL9
-	 7ix3sfEakUDL6NMzSTjDAFtU3+PQDU5rw6RQl/bn0+P0NN1K/ryBquh6zFNJjhR/DBJJq
-	 31q9R3dj9kpdyWAiY+Utn2D//UFHKnKR2DL2eaiO0zpmbu6gq2qjUQsNqsILBQQgmNMGB
-	 rHBslEHgMhiF4ZhnqF/IkkfVfaw9Y0rSjgQbH8p+SMMpQKCZ0Dn4luQrwAk3LGkclggyu
-	 FNPlozE/suF78x1joOOCqhZq6Cp9lJESGF09oY1OQilHHY/aO+NG5r7yW3K6FvejDXA==
+	t=1798083294;
+	b=Oo1R67IyoLweNdzqFKt0/mPQC/6tbQdgiO6PFqLG3VntBsykjEOdCkors3JD8Kp5VBac
+	 5FlsQHwNtBh2kpOqEIXYbYBLYJk+LXGrlhaq7dAWsJ5zAcavrlqoVAzVPaZ268wNndgp6
+	 bjBTNLfV9eh+tgALuSJ1ws8ariIZSZzXIoHe/PFRM4bdantreSc7AGD8xxXmiz4d7+jmr
+	 pTfHNuAHF9bGq/7P92OLU9ot/qix8Us4cBIiGg6TcMUQHMZk24zEp7uLxf4pL6Sr4552X
+	 6FBkTiqQc/Izft4E56Bl33p6j6pK8oAxlJJbydvdaFXsRj1ytbqraiAY+DiZmwaCtfQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083294;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=;
-	b=hfIXb9dkcaewlSkrXAzxVYlew1h4+zMydzObDbnUuIxyynB4CrhpTODO85IU0Z7FGtWh
-	 I5vsin18CMqh35OophlmLRu2c8mp8hVHgU/zx9XG2412t6ksW7tsVzcaylUVs7uKD7Ey3
-	 LrYCGhcp2XuwfWtbENXeNLdbgYpZHiPwULAcgWJ7I+cIPUYp+k9YJPWkwppZDzO7mAXCq
-	 qmMqxOnijcsjW780b22lq/StX8Gselk90LerCgI/6HXnJZZmeIEKWKky1bBlrVuiJ8BOx
-	 s4f5IVe0f2b90xMybDfgiLTiNsUir+7wNQ2Xzm0WePjAq8XyQ8VrNejVwKbB2A9YAoQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=4S6WDhqLYN+Q1UodwtvMbz5cWjO2GXU+mqVbPeZsUlo=;
+	b=qHAEktlTzCjO2PePZWGc8CD3XSshs+1me6GYW3p2xvm4zSF8AFEIZG2RKwkg8UXB/mdn
+	 Ao/QpniEtFPUH+E23YcETpG0kyw3wBFI9+kCOa+g4GqtOUFfjqcyAV4ayQN5b98Aa3FIf
+	 pAaGjtjaWc0/FjDFIvXVKT9QXGA4Hvt2M5nSa9wdz7LKUiM0nIF39oE2ri7dq0N6QKbpk
+	 SEohOkt7u/qTy4AY4ZPM2+rTcMR8g+M6Bwa9+bk9G9ODTMP5WzxIUvr5t2zj2NaLd3/F2
+	 93YSJ2TP7w+H5mznb1/Ww6rBo0lF2NVJyosoOPEE3Acy9L3DM4H8DePD01i+i/DB4Ow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bmak.me;
 	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=DHrWwCdT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.54
-Received: from sender6-of-o54.zoho.com (sender6-of-o54.zoho.com [165.173.180.54])
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=KFurIeKg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
+Received: from sender5-of-o50.zoho.com (sender5-of-o50.zoho.com [165.173.182.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444F2606A31A;
-	Thu, 24 Dec 2026 03:34:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 444F2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C609606A31F;
+	Thu, 24 Dec 2026 03:34:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C609606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=DHrWwCdT
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=KFurIeKg
 ARC-Seal: i=1; a=rsa-sha256; t=1798083275; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=FwtzWLNn4OnentvMY6CS1H0pgDRm9XZM+fRmLnOzdYbQoHmeHEyzGksBaoSnPKwGK90cS5lGO+7USrptMvJ2Ja9+K7Xnqx+PRv7XqoBM9clmSgQ1xTe6YlHzvF01viiq8MuQcB8JXhZdKPRKAFAvSwZWSfF0cRSfdYX9fnRCdoE=
+	b=aXclmimq1rWPB42w0snKp8/MP/U4iNlc0cU5kZrNdmRHNq6271lYGxLeeDCdl+MbsN5C/JsjL/K0vyS488IHaLHBT5wsrxz3VSFL+MwVqpwMXPz8LQoAqQCaVUFKN8PqUR9sq8nDkQUts3r5H/gxI2hzow2Q2KNeXmEuBgPa6Zk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798083275; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=; 
-	b=GjeKWEWGU4yi47WT19xUvl7IBs6mOapqE8FhYWQoqkSnGbBgODrOoEnoTROuRQt+6JbFNdRjuhbF16G7CV4vxlZvzYW0QG6dXyk1EsE3qPDkcDF7u2sWF5OfS/hx0O2Z2ifMJPui/OM0LTC98aHnKGYGbN35H35i3vaXWHIo6so=
+	t=1798083275; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=4S6WDhqLYN+Q1UodwtvMbz5cWjO2GXU+mqVbPeZsUlo=; 
+	b=HfBt2mUgmXVAqS7ZZ6UtulFp+0m76kcW8q4pf6aRACxNHjW/tFddSvi4BJErQ7W6b2af2JFHICmzK6llAO0KJTsCn+RwJiMu676sVwqqINoKnKRsKjaOOzPW7HZNk5mhLN6tGH9DQ3Z8mDD5/kauXnTZeos9GmfuxMbc8mR8eL8=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=bmak.me;
 	spf=pass  smtp.mailfrom=brian@bmak.me;
 	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=DHrWwCdTpPxJX4SzepE7iIL6GxeKZTQHB5LRpjOtaZVRGvGzg1B1L6UodCsNKqtYulc4C7ME/yxscOrt//p13jH01p6/emMPLZhpSA7eiKFSGvCArkzS7A2gftUTk+v7e4pWyJ9w7Qk6BX9xRx1hRywDD94P/Y2ihiTxJb+EW80=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798083274556466.68317654476743;
-	Wed, 23 Dec 2026 19:34:34 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=KFurIeKg4ZiJDxtE+D7fn2haZMn+heyBuXOawg79izD1tIjK80no0oZoR7Znt7SE8UAZZI4EhQBfaRsMAzRny5Og7xXfKEXEbw1THi03Q3zc5a02JBeQdcjy0FlpjcYGkn2IOuATgRHo6MaT/PSUgahj6rMDqrZzbRDj/MSnr9U=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=4S6WDhqLYN+Q1UodwtvMbz5cWjO2GXU+mqVbPeZsUlo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798083273774651.5944727046357;
+	Wed, 23 Dec 2026 19:34:33 -0800 (PST)
 From: Brian Mak <brian@bmak.me>
 To: Sofia Schneider <sofia@schn.dev>,
 	Jiri Kosina <jikos@kernel.org>,
@@ -55,12 +55,10 @@ Cc: Stefan Ghetu <stefanghetu9@gmail.com>,
 	stefan.ghetu@nxp.com,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/4] HID: hp: Request the charging status before the battery level
-Date: Wed, 23 Dec 2026 19:34:15 -0800
-Message-ID: <20261224033418.3235929-2-brian@bmak.me>
+Subject: [PATCH v2 0/4] HID: hp: Add support for HyperX Cloud Alpha Wireless
+Date: Wed, 23 Dec 2026 19:34:14 -0800
+Message-ID: <20261224033418.3235929-1-brian@bmak.me>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224033418.3235929-1-brian@bmak.me>
-References: <20261224033418.3235929-1-brian@bmak.me>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -73,35 +71,68 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-The status of the battery is reported as soon as its level is known, but
-the charging status is requested after the level. If the headset is
-found while it is charging, its battery can first be reported as
-discharging or full, until the charging status arrives.
+This series adds support for the HyperX Cloud Alpha Wireless (03f0:098d)
+to hid-hp. It reports the battery level, the charging status, and
+whether the headset is connected.
 
-Request the charging status first, so that it usually arrives before
-the level.
+The headset reports the same information as the Cloud III Wireless, but
+with a different protocol. Patch 3 moves the protocol of the Cloud III
+Wireless to a struct, with no functional change intended. Patch 4 adds
+the protocol of the Cloud Alpha Wireless.
 
-Fixes: cdda4107e527 ("HID: hp: Add support for HyperX headset devices")
-Signed-off-by: Brian Mak <brian@bmak.me>
----
- drivers/hid/hid-hp.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Patch 1 requests the charging status before the battery level, so that a
+headset that is found while charging is not reported as discharging
+first.
 
-diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
-index af0ca30bd080..87f6ab9fd5c2 100644
---- a/drivers/hid/hid-hp.c
-+++ b/drivers/hid/hid-hp.c
-@@ -143,8 +143,9 @@ static void hp_headset_poll_work(struct work_struct *work)
- 		container_of(work, struct hp_headset_device, poll_work.work);
- 
- 	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CONNECTED);
--	hp_headset_send_command(drvdata, HYPERX_CMD_GET_BATTERY);
-+	/* The level makes the status known, so request it last */
- 	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CHARGING);
-+	hp_headset_send_command(drvdata, HYPERX_CMD_GET_BATTERY);
- 
- 	schedule_delayed_work(&drvdata->poll_work, msecs_to_jiffies(HYPERX_POLL_INTERVAL_MS));
- }
+Patch 2 registers the battery only once its level is known. With a
+pending fix [2], it is registered without a level first, and UPower then
+ignores it. I've replied on Stefan's thread to ask him to fold that
+change into his. I'll drop mine if that is folded in.
+
+The series applies on top of these pending fixes for hid-hp:
+- [1] HID: hp: Battery naming, validation, and suspend/resume fixes (v3)
+- [2] HID: hp: Do not report a battery level before the headset sends
+  one
+
+Tested on a HyperX Cloud Alpha Wireless:
+- Battery level, model name, and charging status
+- Turning the headset off and on
+- Turning the headset on while it is charging
+- Plugging the charger in and out
+- Unplugging the dongle, and plugging it in with the headset on and off
+- Turning the headset off and on during suspend
+
+Sofia, I would appreciate it if you could help test on a Cloud III
+Wireless, as I do not have one.
+
+Changes in v2:
+- Patches 3 and 4: Use driver_data as an index into a table, and check
+  its range in probe. It was a pointer, which new_id could set to any
+  value. (found by Sashiko)
+- Patch 4: Do not leave polling off for good if usbhid fails to reset
+  the device on resume. (found by Sashiko)
+
+v1: https://lore.kernel.org/all/20261224005825.1716517-1-brian@bmak.me/
+
+[1] https://lore.kernel.org/all/20261217215752.707057-1-sofia@schn.dev/
+[2] https://lore.kernel.org/all/20261223114215.2112485-1-stefan.ghetu@nxp.com/
+
+Brian Mak (4):
+  HID: hp: Request the charging status before the battery level
+  HID: hp: Register the battery once its level is known
+  HID: hp: Describe the Cloud III Wireless protocol in a struct
+  HID: hp: Add support for HyperX Cloud Alpha Wireless
+
+ drivers/hid/hid-hp.c  | 203 ++++++++++++++++++++++++++++++------------
+ drivers/hid/hid-ids.h |   1 +
+ 2 files changed, 148 insertions(+), 56 deletions(-)
+
+
+base-commit: 86d355d34e65da9a2d131bbebaa247b6b049823a
+prerequisite-patch-id: 2338956a0d2d7d4747ec724119feed6c77207c2c
+prerequisite-patch-id: 332855adedc0bffa7209b2d14e883c81aad98329
+prerequisite-patch-id: 54602ef82ddfd38ff260b394c2c17f8f092b025c
+prerequisite-patch-id: ab51ef29b3029b0cd9e0d1feae2c84ce81e5f912
 -- 
 2.56.1
 

@@ -1,94 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075751;
-	b=ynilKM9oVQ6oWghCFAffhJ5zWoTN6Rd3GF0gDyj+KmnQFg5IZrb5Y2Cbz5p2vJ3Ivwdb
-	 00flWqdyVaslyA2Ir3MhyG9QkQ/O7mam/e4FBVLl35UKtR9IqRVf9K2vKZQsPhHFwvLD5
-	 hkE6Z5hBUt3AwxcJplWkhkRyuQX5J7s+u1RBetN30u5E7rbMMdUmGCnLdMby47Kg9Pz5D
-	 1tvQigOnQ7PypDBU5nq78oCe70UDmRTK6iLpAEe1xAVb88MqrPlflG94CounCr6OT7+Li
-	 GriY1BsSaf0Y9wOU4cG2guKBF8Kmzgn/1aqJObfgttBnvWK7BFYf0oCOogVWNFfMklA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075751;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=A5I078Xctq25ShoM5LxwRwylEHaxXZDHsip1Olju5VY=;
-	b=RJaYcKdyGMZvLqDfXxmH0KOQlKnzK+Br2oDXDdlBMNCfwlspsVR6tNwdrL7j9sAMoLUX
-	 tcS1IOynZKvtYqKAMvt61pS9H0C3C0SSeR/cQBN8p0tn1Wm4uawqHpCN++BE2ypRJhnEG
-	 9ShpXT4uZFnqZxXOC34td98UslGeyBFomx71mVJ26EfMKMGWP6Uv+ttb3bBLXjUD5XXt4
-	 X/CRh7o+TqfWSMEnaKaFjxNwlnjp6CkKiXOB/Cv8GMZjl5sqevXWqaYmmd+joZnYvHBty
-	 J13QJbujNujO4fZEmPCfOl44TYgkIbPW6JTzlcb6Rb8+Z6CQ97qIGLOA44+C+TCcZtw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LTCQwAhP;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798075968;
+	b=p4ExQkf6UxLdYyVMVfQbL32iU8IvFqN2cjx7ZZb12J1u9INYGtS4nE6SUb6kR9otq/ZS
+	 IUjGT7La2NrNNOVFN7iTLdrXjwrbYQ3xTSZFCjDBVSESRv3yp/8rCJxHGfiQnGnjMWoUW
+	 ybn6TDWY3it3vRAhIRzk87bDmcPDAh9SiYV5mWL5n0PAdUjD32hM5pXJINSrau8GT+pOf
+	 qXki9lQQ9cJOw6XaIhpe36pTGlaALr+sYCT6NTAkQV4pUadN/R5JBUClh5Vhv1snnRKxM
+	 dbTEUEsyrd6DatprdAwOMzYHrC0uybQOn878V77zkhk3OQjUsKyV1ps6kaBANOFszNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075968;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=c9ZWdCPMVVqudlwkEpIl4ntMXDHotjEQWSgfINpEobY=;
+	b=o9TihO+2eCRzwCM78BE90uSchwFuTAQkr+4LXYuByHp1RI8zRrV7hnbQXRJk0Cdh3lUY
+	 wCfevVHNfu1pYcopFnfENwAICnI2yj6B2gFXmu06eIRpgTU1Gv4LVmUKxFJxn0z0fyNsD
+	 VTfkyA5NhAyYaeUuMqpxp2NPmm2XUSNDLrMRcH6+Tzmlo8IVm0t5jwmoEnLwpzieiuf9N
+	 2pEkSMoihBxfpQ4QmScjt0tb4GeVFQ18nSkrqr4rI6eg5wSrdb2uIlq6efvDdn2g+pGUU
+	 Pvd9n/5uxs5MxSzNXRPS35rqLGp7JUWYZFrOViCKlVctZ7uy/wpWW9mN0OK2XjWjwPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=Qwf53b52;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
+Received: from sender5-of-o50.zoho.com (sender5-of-o50.zoho.com [165.173.182.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9160F606A31A
-	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 01:29:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9160F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CF0606A31A;
+	Thu, 24 Dec 2026 01:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CF0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LTCQwAhP
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso34779f8f.1
-        for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 17:29:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798075750; x=1798680550; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A5I078Xctq25ShoM5LxwRwylEHaxXZDHsip1Olju5VY=;
-        b=LTCQwAhPpMsZSTQarD8Iq79uweVsb9QQrGGyqH1OsnBIJgdlY9WnvPAx86PKEjwUWj
-         An9VWOKxxAmGsW0Ng6/lOxkTurWkTVGWC0Io9wU8Etu3pbgMXGnQ5K0vrgN/4r+t7IXi
-         /ctnGrZRtFCcCN7AcDn94AJf2gyE1rgPrdNYXLSpa5y0FLpXUHzijpY8iurnYzGfTMAT
-         YhXzKAGkqEUFXMfr5pDT8DK31Es7iifuKciWrlRnZOUktvwaAO2c8IVcFkpcDXWSU2NA
-         8rIetFQmqQGeOlTJI90M5tMwvIpJWAiJP8dOIS8HNmFZA1wIJlpT8fEslnFG6eXbhmeV
-         7wiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075750; x=1798680550;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A5I078Xctq25ShoM5LxwRwylEHaxXZDHsip1Olju5VY=;
-        b=jsoP6omygLvCliEROguVe7puT/CRSF6R29MpwlCmoKLKZXOqBeIWFy0h2/Fe2J4/Fw
-         Ld4rXJOIXP8dsrqDPoLguJPFfko878A9i7gbwwOrVZjJ6RFxsaqcQziz2/NKhvGBjHME
-         j2Cl2YxKKk9K2o4andIHIrqt79YmbzoDf1Hr37s/pL6NRUXrqb302OULhj8vFeArcUgw
-         k7ULugvA/bpFr38uFDrT7dTV7AAG2W4PqoPgb7TJbLbSRoUoMcua7r1txVLGn2s2QDP3
-         F4O5hn45F8xibRtdhEGGRWbWnyJMk+TdzzbFEcS294ObP+8ZvpaG5crIT9dvJDa9C6d7
-         6U7g==
-X-Gm-Message-State: AB4q+uE3PsQg65/R8hb69SXSY/FJIV7tZPddXawsRmPy3V4z6jXWqYkL
-	rcX3GQfxNtEomf7yRCOWxvi4KgYiddMKl0Fl0jR/UYJUi1SGKN/ZAXE=
-X-Gm-Gg: AZFdTZcnQN3Xm4aNObT5v+7+2kZuFrfsfD59bNm1ttZ05GFZSHW6ToULmiE5H1klPxp
-	JH3FK41ajjKv8B5kGNnM11AqJvx+msdSlb8elVdnLZU7AxNCJlKT3JrD/+QqyuBuQrIjwic2wr0
-	OO5TzLrAljkPT6iFmxhltMhE/VTGihLGA22ZhIkex1Q4oIrV+I82Mq/PzmOmKJl77q8LujUcf8L
-	SfgdCYY+67e8N5mzbznk2psbXWPrngKL7cZrqCABIZnBRuu+dA4hHv83BlVHxM1X+5uKPKmPly7
-	uwViAvdHkVCqbJlrebFzP45Qp7ElLk650etPm9h0A/JhKy2SeVqwRwJ7VY36a3YOcSuvBVzd93S
-	MgJbN6D1qMYWavM5WvqZlE/WIycROsJGLQRA5y/ecFvkV4/biX3UWsfxHSjOuB7dPslWI2Bkjbi
-	wdIsZgUoqJgVTMCt6Y21mDfaAhLy//wmx17v5vM8s15QCM5PqUFcqUww9+XNfkdLr8VGGhcDqEj
-	2Xn2SrOEmXD+dD7NlGReSCUnqBBhwQ4sO7UG66RHvuj7dsuIg30fkgAsVj6uLmXVjW0ITSNMLdm
-	DeBxGX+uG7MuRmhx3yFXqLHz9E6Zhowc55VB
-X-Received: by 2002:a05:6000:2283:b0:4f1:510e:ae08 with SMTP id ffacd0b85a97d-4f1510eaf5dmr301167f8f.36.1798075749670;
-        Wed, 23 Dec 2026 17:29:09 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm21244965f8f.31.2026.12.23.17.29.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:29:09 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH v2 0/8] HID: validate report size in raw_event callbacks
-Date: Thu, 24 Dec 2026 01:29:00 +0000
-Message-ID: <20261224012900.2455326-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261018220344.1987142-1-tristmd@gmail.com>
-References: <20261018220344.1987142-1-tristmd@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=Qwf53b52
+ARC-Seal: i=1; a=rsa-sha256; t=1798075962; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=FMtdTWSwFlBK3GLm+9qb/d8U6clvQHPynW+edxOGuqW+ERTXkfU1HmgASiKnvC6fNg0FVZXamjPdveqq2qN2M2vYAHLDPbobCIiMnrrhAUI7hC0WfJ7iAQuTE8hCYfsC0r9goCLmrZpdqGEPgqkakekesjiSooss7YYHXVT7PGI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798075962; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=c9ZWdCPMVVqudlwkEpIl4ntMXDHotjEQWSgfINpEobY=; 
+	b=AIaWHDGfOT8Orf7tJTBbBQYOx3AzCaWwpql5yIcSmVlzx5DCCXix2jSpzie50SFisSnoA9jPgE85yelulgHF1BplKsmlTZuk/GCgceDimfZkwQt4TJCvF3VVq2mf6PIYni2krm8s1x04sTitkiRH1ejBNe6t7Kgo1FYdRTpY1CU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=Qwf53b5280aqyQCZmHliQTv9i2GZH3KIENKwu+0T0CYC7jNth4WAaPkInc747E5VnW0XZx+zcr1d7tEQbBmYVgrFkZ3YdG1uNwxEyBgXPLTAcvXXEDCTwBZ51mbDSwbgBu4haC8eUGTQRlCzVPGKTnPaEUfXanK3IEVNf8lasvI=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=c9ZWdCPMVVqudlwkEpIl4ntMXDHotjEQWSgfINpEobY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798075959018344.7434863670089;
+	Wed, 23 Dec 2026 17:32:39 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Sofia Schneider <sofia@schn.dev>
+Cc: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] HID: hp: Battery naming, validation, and suspend/resume fixes
+Date: Wed, 23 Dec 2026 17:32:24 -0800
+Message-ID: <20261224013224.1805530-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217215752.707057-1-sofia@schn.dev>
+References: <20261217215752.707057-1-sofia@schn.dev>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -98,14 +68,19 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-From: Tristan Madani <tristan@talencesecurity.com>
+On Thu, 17 Dec 2026 18:57:49 -0300, Sofia Schneider wrote:
+> This series addresses three issues in the hid-hp driver on top of
+> hid/for-7.5/hp:
 
-Hi Jiri, Benjamin,
+For the series:
+Reviewed-by: Brian Mak <brian@bmak.me>
 
-Friendly ping on this v2 series from October.  Any feedback or concerns?
+One nit though: the commit message of patch 3 does not mention why you
+moved hid_set_drvdata() after hid_hw_open(), or the NULL checks that
+come with it.
 
 Thanks,
-Tristan
+Brian

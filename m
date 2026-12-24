@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135271;
-	b=aVzRJAVy/V2MrxR8XPkDtR3q+KGF3gt6cPT2Vj81D2JWG+NhhY0ao8n9Wq8kttYcvH3n
-	 qCrvXSqGXuGhlKId/2mxf5pVGj1hZmeekitvIVPl51500tSNOS1lA0OieY1iX4fXXhYsk
-	 6trT9xgEFqy4VE+rm/jM3AwA+gJPic0YQLKcBhHrwW1aKLpCGVNzdGn92tYf5toDmuPvR
-	 t6PYNRZrUIIKwUhErv/SyNYBNVT/jGI9ElbVVfVy/hPmlVcrAl+UWlQYKzqC2XEyTmWuz
-	 r1SSt9NDhUJpEVbQSyHyS72vSQskh8oId6VQUPTqeI+E95trhGb9a/OYpXVP9Ip7mmA==
+	t=1798136243;
+	b=kGqRAkDNJ6PW46R3E236BCCbDdG/917SX7S4TESXpvAhGsMiw+aaDaRYF8cmsISgSds/
+	 EbOm2hZ6M/x0m+kvAEuDNyWJax/DqZd75WSUD232xE0KtU/w6soZbkZ/NheKYpf7fUFmT
+	 P3kI0G+cEzD4vc4yDi7m/x4Z5obL+D1TXVNMc1eBgTFgJqKzj+sh5FZZjNDA4nVzoUdci
+	 Z0BHW1agYPi477CefprqiFVkdFN7tjIVnIIWRdj24QghhsfdHOxWtG8Ik+84Sdv2IUUte
+	 7zZ34d6VyeIIwWVpELLY+TOqhUWlmZNzcRWqSXQw4SjZ/l+wXty35zdeBFopvFUH0Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135271;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=N4PNPFdHuld9F0TpBFNZm6zvZacxKoDOGtluSHeb6Ck=;
-	b=kmSHUsTVgZBXsGNh6NkbgBivu9WCcAqDG5b6xtRFpfPBsV0NUDoXp6GkXpufXfxy4JVQ
-	 Fj6Co/sBMoXlrUiWwb3q1kn5nToKa8hpeo+eQBRRTIy7ukEtdIkWLZDw5AuImhfLFDOAI
-	 l/HTEnmgaLWA80IG6NRIVaXWFJ9CKPGpU5y+x6r2xYvn+q5DpnEVsvbNTP0PRDCyihMrp
-	 zWU0dSoG9quP7OBztW2R+MjEOXEwCKkKylvaWcDIHjhiIXVwn7MmqS7xf0B7et3eCoylm
-	 s4omrgmprCYu4S+HWcbGz35i+MPRM42eqiIDgb7TnTnBefAsbbkVTaiEaYjNrqj8XrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798136243;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=afWQIKJJLbyf6e3TDwaUbdIlrh1lBhRgf/ondX3vgpE=;
+	b=Mz9iCqpm/HVVe2/+5qWUS5jXRdY4rBQtzMT2/NXbDa8S8Jk+Nc5+ytg5TE/jYPUHgqqI
+	 cR5hbJeQeoEPoncKw83wCEGKPaHi4u3pQcWISwS47I3yJqRJ80a2jpoQT/0KFmESoHkVG
+	 fI09okrZRXpWA4orHSxAleckm8iicrym49fXXePUms68aoCxJMeSGqZkN20CiJuD7x0Vh
+	 zSA2Jbdckj2UZ7oGXqDRv87v7XT1PCfKcVEZPt/Jp+3Njj+JCppEhbviGhPDEaCB0Mr0L
+	 h+DuWcwjyUWq4D/a+6s56guG6AvoBksmWd6CJNUlnbNAjHTfm7L06O6NN774dV+YEnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="r/pONB3C";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=YgaR1oUU;
+	arc=none smtp.remote-ip=57.103.78.116
+Received: from outbound.st.icloud.com (st-2002d-snip4-3.eps.apple.com [57.103.78.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99983606A31A;
-	Thu, 24 Dec 2026 18:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99983606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A97606A31F
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 18:17:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32A97606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=r/pONB3C
-Received: from [11.0.0.10] (unknown [11.0.0.10])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 9A2A2534029E;
-	Thu, 24 Dec 2026 19:01:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798135268;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=N4PNPFdHuld9F0TpBFNZm6zvZacxKoDOGtluSHeb6Ck=;
-	b=r/pONB3CX/GSeOi3m/nxaimqSQpSweAVvzXIhV7amOcmKc++WeqBywFP4hYfVJaRoEdJPE
-	9XM7lyPYriojV6M+NP5zy8XLnTGGZmF4R9fkWOQsBzrQqYstktozkxCM7E+wbotLR/XnhW
-	UwlxW6D1130nSYR5tJYoCnUQXfaOUdc=
-Message-ID: <66162021-5aa7-4b6f-b111-af68784b4613@ixit.cz>
-Date: Thu, 24 Dec 2026 19:01:06 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=YgaR1oUU
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-0 (Postfix) with ESMTPS id E4D02180009A;
+	Thu, 24 Dec 2026 18:17:19 +0000 (UTC)
+X-ICL-RepId: 01a2a945-96d3-7a1c-b8b5-da3504145e8d
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798136242; x=1829672242; bh=afWQIKJJLbyf6e3TDwaUbdIlrh1lBhRgf/ondX3vgpE=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=YgaR1oUUQCi5Vy8wE+t7BDSnTMQxmsnR98tWehyqNxphOXZGoEmJZdV+rYO71oo2S+iqJjealUExHqy3q0Y9xkz28polNyIP3IqYZiSrvAYpCsDZaUHNj+uZK9l+gwXgI0SiQVlepnuHMx5dRhwLFQEHlaSPNRDcWI6ZxWkNh9VjmRLVHir+E2do9qfHxzpRYbAIs/pG3JxX4KFDZ7+vzTUe+8/FffbKYlIbL7AKvhHS7WY88K+JJ9O3Av0YI+K+LRGLcgJpQfe4F4EfgtDuGm7PASRCSx10VmF9qRUXfPnK9X3EcBmB6RDSIKg+xvHJPeweDITnuEGfi5REXWpwAw==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-0 (Postfix) with ESMTPSA id 5A4651800750;
+	Thu, 24 Dec 2026 18:17:17 +0000 (UTC)
+Message-ID: <32e1eeec-6e3f-47d7-996a-ffa3ee75f101@dxdmail.cc>
+Date: Thu, 24 Dec 2026 19:17:16 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,7 +58,8 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2 5/5] Input: s6sy761 - add support for ST FTS1BA90A
-To: nacht@dxdmail.cc, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+To: David Heidelberg <david@ixit.cz>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
  Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
@@ -72,80 +69,68 @@ Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
  Lukas Timmermann <foss@timmermann.space>
 References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
  <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+ <66162021-5aa7-4b6f-b111-af68784b4613@ixit.cz>
+Content-Language: en-US
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+In-Reply-To: <66162021-5aa7-4b6f-b111-af68784b4613@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA3MiBTYWx0ZWRfX+HRtkK3b3zm2
+ JuxsgkBNGmlUpOyjBGvCTlOW31l7Dh3gdc80Ar3m82eUwIsguSa1atLNVOj8IqRNnQAXPbJ/w8K
+ gJLdDRJb8qr0ZfFrd4i+mkcVZu0mi6Y=
+X-Proofpoint-GUID: ukpb7a7O8h-7_CItRJ4C0JgsS6Omy8YC
+X-Authority-Info-Out: v=2.4 cv=faU4WEQF c=1 sm=1 tr=0 ts=6b2d61b1
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=4Xuvw5ty44FKcjjuTMQI:22 a=Y6umjrVMwAiphxtmZrK-:22 a=MdtJ4ZVTEv0hdW_MyhAA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: ukpb7a7O8h-7_CItRJ4C0JgsS6Omy8YC
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA3MiBTYWx0ZWRfX+bldO6VCxuKK
+ ZyCZ5NWjqqE2aWmTQqPc4cbfnSs8H0UmM8Ih4WDQaBs8dStT49EMFWzYCunE+24CzfUDeUYtOyH
+ 3zf+zN4eOa7sXFD1Yb6x6U4geAYenGMPu4J6mFoQrY1t7dK8jaI08qYwcDan1Q5DP47rB2kyIM8
+ jamcnH5DCqGToNEnO38cCUfWmB8p3TgGh11wLGwC7XHenkJ1wfPtLJiiSJrojhHP7uRN74VMNk2
+ 8cdR/HDzqxPMz7HT9fk1QEwAoqhREe/KX60Q0jAF7dKltygvwOwziyrtVmc4bY4IYv0o39S9WfC
+ HQM1UnBpOyMp902g4nHth00ApveBYYLKD76qYeHrV52ojsFP6yx18h0g9AXIRA=
+X-JNJ: AAAAAAABe3YZk7yC3Tx1YrQ3BUyQxnI8J4WO77VLx1NFSBHO+tut5h7Y669230IezWvGBW
+ FLh5GOR/ehsac1G7Cx4Bd6dIZPE0RDell8+OGncIF623z+ucKbcBzhkUWzCd/TfHU0PW8v
+ 6ZYMfbLconKbD9tLVVVVlFeV0eh76dUWqbIbQWDsRNvGzu6XFHF7l4bBQCGKkqyRDKooJ/
+ Oa1Rkq8qnO6N30wyr4Es08RYQpKhW4s+ACas0mQaLGv5bSVYcnYbY6weuzupLEwMlUP/bP
+ FEU1rk0pVhtFLP4msc25kEyOkNchxjcsjthZG35MQB4DDxKfcU6ds/7onC8YBxjwWLSB7m
+ PIMxCBH3toEuhSBLjDl/PQgDS/0ul2BCMRbodyfBi6J8HSomMgIZX4TC4e0uAnfrECK4HO
+ MuKmZ4Azi9MmxisJGwDJ38NKsoPYQCcwrFYCOK9r6bD2083L/ABh1hgvxQxtYr3HMmhCV7
+ wzDr5AxC7W9E9hKZxyYck/S6+tbqtRrqPfnVNZjGWxRUrApI0v5/cxjoaJXLyA7/D1x5TD
+ Q0EjQfSdltPquNdbexviOmXXPhfxl3ML9B7HHsmYiUW3sp7jytKJWV7vQmd8VfHGJYS/qO
+ n6mtGh05CvLfo+1HUaeG1s79VW8wPr2NxCI+BuJzB28zijVJCEmKKMBAQkxFkvJTZiOMbV
+ YLfzzvmqU35U1/low9I1d4hfC9l3AjHnuo8F5+yJaeYKD+NR4pN0v815aKOT8JBnMi/6fD
+ GohG0XMqDmjSJ86/REz0jpUTqJtD8gCAkI3GTY8XG7F6PI2f7wKiuXMCoJx25eGsnF4kXt
+ ZWTxMF1tPgj1rUTVXYZwbvCFd/74ImW33Xh5EtRyPdCB1F9ReMpFYTFJGZrEoNp1x5AKuU
+ e7eGvfvHIVGb6deK8MgaHRop7yxvLJH240754+8gjrs3xISs60CrQ6/f39J3BfsXzTpOAh
+ n5OCli+Sy7jrgIZmjlYtjn3POgJFhZc/ihf8hW5kvcxeTKgNKo+tApk7jhdgbJ61e+ZWVf
+ /MShtL63ezaxONdX+CqaPU4YfmgCPpb/bYRF1OzZy29KTJwYbz6ZtBcb9eEtGQokxuBIGn
+ Lvn7RQXIN9lJUtDrH+CM0JjjzJl1KVx7NEyBlO6Ot3i9brU9O3fnyhvULtxx3+AbLptbVW
+ rQjUnLKzGi7u1MmS8ZvimLYh5xfiSofoR0v7Ru8a/3W/EUjyELqpMk9z4TEg/Y3vDkMqCQ
+ zEKDWrWNGHHN0Wriq1ir0Qn5K5g/oFK19TocdfT8YxjKncxzx8t+L6r/yJPDEbjZzV3ulf
+ ZQZ5aos8CdseV6g3WYhSrcaVgiMzJVkCxbwaibTIL2Hv4h5BvfkxfJ865n1w5JRbznrjve
+ +fj1sp+FGVjO9f0yGuas0QX/UqlKwhUScY56
 
-[...]
+Hi David,
 
-> +static int fts1ba90a_boot(struct s6sy761_data *sdata)
-> +{
-> +	static const u8 system_reset[] = { 0xfa, 0x20, 0x00, 0x00, 0x24, 0x81 };
-> +	int ret;
-> +
-> +	/*
-> +	 * Right after a cold power-on the chip does not accept the reset, so
-> +	 * wait for its boot complete event. If VDD stayed on, there may be
-> +	 * none, so ignore a timeout.
-> +	 */
-> +	read_poll_timeout(s6sy761_boot_complete, ret, !ret,
-> +			  5 * USEC_PER_MSEC, 100 * USEC_PER_MSEC, false, sdata);
+Sorry, I only replied to you before, so here it is again with the list.
 
-Hello Nizat.
+> This part sounds like a bad idea even for the original s6sy761.
+>
+> stmfts5 had similar issue on some phones (more or less often). I think
+> this is controller-wide thing, to wait until it gets back, which may take
+> various times in different scenarios from 300 to 500 ms.
 
-Thanks for enhancing the driver with another touchscreen.
+Thanks, you're right, 100 ms can be too short.
 
-This part sounds like a bad idea even for the original s6sy761.
+I kept it low because VDD stays on in the Tab S9. I saw no boot event after
+a resume there, so every resume waits the full time.
 
-stmfts5 had similar issue on some phones (more or less often). I think this is 
-controller-wide thing, to wait until it gets back, which may take various times 
-in different scenarios from 300 to 500 ms.
+For v3 I'd wait up to 500 ms for the chip to answer, and then up to 100 ms
+for the boot event. Would that work for you?
 
-David
-
-[...]
+Best regards,
+Nizat

@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.109.247
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127744;
-	b=upLyVGxbS+/nri+4kHkMBxkKjGw4IkRlv9ISZTHMtWyZnvtx2ZLazglRbeL3ryX4glqw
-	 +Ntd6ZmKV0+iHlx6/iuw1XTE+Fo0d/fh6LYohIr46tcGS3hCD6HakdeiQqWNJOYLG4ryh
-	 XIdsSV8UKv7be8LycLPzcBMETnmXQgSgm+GPFwTsqEqNuY1AzSmoWDrbBRD34/eKIrIjt
-	 Uw5OKISacVApsNn/f0+hNVZ/S7IfGaH1CdaF31Zt8vTWQi8h+ek6BGkp4LLQUJxrwP7Rf
-	 jZBoYrKcybBwvRt4gDmOXO7zFgWkVQagxZuMVg2b9s100m8J9Y/vgBs5VIVGtljscuA==
+	t=1798128011;
+	b=NrERnGW1lYIZXCJMdNwtwvEo/WuBO4mp4av8vYAgor8ikeB3PcmhAZrY/6SRjBBFuyL/
+	 EqQjc11cSLx/UvqX8hA66dnkEmM8RXlwlm1Cqu4S6viroecu2p1ftyKX5fzTc1nYrPVW5
+	 ai0AY2aXBupMkbB7yZ14VmaSGwhqH6xBJLkul35ua8LV2yQzyVtV2DzJcveMRo+j39/dA
+	 hywbY9xOy006uLH5ZHcfjbM+rQYHGnKz2xvpmehcO73PiuXCQXqkizK3ZV4CLl4aLvD4A
+	 ThHq6VLyrDvr2JOXLmetX5y6LYMMFZibRHgYHMfUPADjgad1xNrxGxed2C8VNfm68oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127744;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=f8T6ZNYmh4TLUANUEB6NyaDH8vXTVstfd4VFTDZyfVI=;
-	b=3ropS737SGEI7jo+K8VP2F13//ivJnIPt1AjyIVkMEuTh8bBKddGc0bcJMrcB1HaFavb
-	 sSDCwkDTcoIYiUms9egmRqx4UwG8Xa+i8ebBThXC3Nivmor+PnHQsY2Y+yetyy+L4flCR
-	 Fmxw7QQlzi9wysnNFa8O8L77txA4a1nlfgMlFIF0767XU3b6luTRsC70qy5yesPe3HxPq
-	 yQlD0BjOTqDZyYU1I1Q10EVdjFSM/UbR2H50YmhSOVZO0435Vws2xZgbCNvixNuo0FcyM
-	 l/PQBIcXVrM9KchG2ajVnor4ed6ThYcer/cCE9gCrF+xkcm4OPxD+oS8APRMW+vdFtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128011;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=0fjJg22ueMBhoJSe2+vsZ5+opS0K+AchK2udGkW2ajQ=;
+	b=uCHVCHCUXbtXyQHtl6INSs2w+BLgUaiO1v/9ppmTSiJ8lOo/zGeTW7LwjgxMHhZZPyv3
+	 4JZdMz546szlbjQvcWCAEjoCX1Y6gJ5IGA+PkUyhgt195S6iKYVNu58GAghNvo5ZNzzjE
+	 Ro5+oxxUsaYa79pXtSRFr9flTrARV5RxWdBCTURrJ684NjKmmuAONi6malQOoYhkcBsQE
+	 8TsZ9uZdWl9ViaC0OjEIcOfF5rwH6SjxJ+LfyFo15B+C7Tt89Wesb1truRy9VqcCYOUyk
+	 Zme2OflqQ6GO/iblG1z5fyoF0Qud/Pk0QbgK8YxTU3xLDuLAn5/677gKunZm2bvViCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=o9aNfoIt;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=none header.from=tonguechaude.fr;
+	spf=pass smtp.mailfrom=tonguechaude.fr;
+	dkim=pass header.d=tonguechaude.fr header.i=@tonguechaude.fr header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=TmDyP+tZ;
+	arc=none smtp.remote-ip=178.33.109.247
+Received: from 5.mo528.mail-out.ovh.net (5.mo528.mail-out.ovh.net [178.33.109.247])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CF0606A320;
-	Thu, 24 Dec 2026 15:55:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1CF0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2ABB606A322
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 16:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2ABB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tonguechaude.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tonguechaude.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=o9aNfoIt
-Received: from [11.0.0.10] (unknown [11.0.0.10])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id E3A9F53403A4;
-	Thu, 24 Dec 2026 16:55:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798127735;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=f8T6ZNYmh4TLUANUEB6NyaDH8vXTVstfd4VFTDZyfVI=;
-	b=o9aNfoIto4g6L3UamFXWx9iwZOTW+91unFzRBZwyO1gdvqMxbFbH74T4qU/gq1gTnN72jc
-	Du+IAThb1RP2yjhlPo+xSSs6T2ATCKEKtGh3eNWqkX9L3ppSPqIylJCLyGQSRWmcdmOHcp
-	r4pWERdl19KbQQR1nsep8ad3rRxZJGY=
-Message-ID: <b399b731-54d7-4401-a4dc-d67f3d49c41c@ixit.cz>
-Date: Thu, 24 Dec 2026 16:55:34 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=tonguechaude.fr header.i=@tonguechaude.fr header.a=rsa-sha256 header.s=ovhmo-selector-1 header.b=TmDyP+tZ
+Received: from director6.derp.mail-out.ovh.net (director6.derp.mail-out.ovh.net [79.137.60.226])
+	by mo528.mail-out.ovh.net (Postfix) with ESMTPS id 4jwD8d1WQwz64lN;
+	Thu, 24 Dec 2026 16:00:01 +0000 (UTC)
+Received: from director6.derp.mail-out.ovh.net (director6.derp.mail-out.ovh.net. [127.0.0.1])
+        by director6.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <benato.denis96@gmail.com>; Thu, 24 Dec 2026 16:00:01 +0000 (UTC)
+Received: from mta7.priv.ovhmail-u1.ea.mail.ovh.net (unknown [10.110.0.169])
+	by director6.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jwD8d0kfDz460n;
+	Thu, 24 Dec 2026 16:00:01 +0000 (UTC)
+Received: from tonguechaude.fr (unknown [10.1.6.9])
+	(Authenticated sender: evan.challias@tonguechaude.fr)
+	by mta7.priv.ovhmail-u1.ea.mail.ovh.net (Postfix) with ESMTPSA id DB549B81DAC;
+	Thu, 24 Dec 2026 16:00:00 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-102R00432d1de36-43b8-4ea9-8241-97c05abbfe18,
+                    0A3D07C8A05C9FFDB4520229D6F41A5590FE4315) smtp.auth=evan.challias@tonguechaude.fr
+X-OVh-ClientIp:77.197.47.79
+From: Evan Challias <evan.challias@tonguechaude.fr>
+To: jikos@kernel.org,
+	bentiss@kernel.org
+Cc: benato.denis96@gmail.com,
+	superm1@kernel.org,
+	ionut_n2001@yahoo.com,
+	linux-input@vger.kernel.org,
+	Evan Challias <evan.challias@tonguechaude.fr>
+Subject: [PATCH] HID: asus: Accept retval 1 from the Fn+F5 WMI notify
+Date: Thu, 24 Dec 2026 16:59:55 +0100
+Message-ID: <20261224155955.111196-1-evan.challias@tonguechaude.fr>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,99 +71,62 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] Touchscreen wakeup for the OnePlus 6 and 6T
-To: emcp@enser.io, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
- Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
- Vincent Huang <vincent.huang@tw.synaptics.com>,
- Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 4720053884783782792
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTEwHfTtVsZWONujuecTab5gSPPa4zUbrbQAVsz5XunffHHaHwnwprajGKD1IY9Sme0Ci93T16FMN6SZWmo4/W+0/N74Wek1C8FjpqVoBQGa6yA8rXxth95CQTaJJp6xOA+vVVPlw4PIYTghQvNin0N6J9QTjZA4DTZpG0P2OjEY5PqovdekGmFL7fmyl6DrIRb4v0yximpz+IUYB8fN+xXFBWheIlum9YWVZ5jpeUEedZtma/AkDzsjalLWt04Q5tvaT2owwBWlrdZ8ONO293kq7uR2F+XnGzKwtdqfuyeTa/gIICdwq5wdtVhPw7BKfHinmyAd6CKiS9jCpB75A+CuRpbpt52GXmAp4sS1qykCXxkS+zMTtFisU/XU3CsfcGFpTEPQrH/XDWxxDOs4ooMAabCrdWzvx0h+BSn9tTGwsHaA+j8qk6rjDvS/dNnL6RnoEIVQLCxycMlFVovMRcZsCkBzE7uWXgrmvJTcd4kuwJpHUeK9Sq4Det59Mkazb2OWQTZ4V/6gxjOefbTp/As3VgfKM7gmf0BELi2Tg0UIe+giGroeBctTKBbqhevzqryDik0CKItFL2xDtLeZZbzV+D2xjIUnP0J7safK+IPGISpy9Vrl6JeuQDZQG71kwjLAWlVQ5PHBM7FFsVCn2vmG68tdFJ3h07x+kNjsTdhRWQ
+DKIM-Signature: a=rsa-sha256; bh=0fjJg22ueMBhoJSe2+vsZ5+opS0K+AchK2udGkW2ajQ=;
+ c=relaxed/relaxed; d=tonguechaude.fr; h=From; s=ovhmo-selector-1;
+ t=1798128001; v=1;
+ b=TmDyP+tZfnXX9eEH0wRdEqcvDn/U1/Q8RQuPV50Uhp2wIxhUcK7qMaWYa8ndmk7IRCNGJR7k
+ PPFfgrWe5XrzDAuWziIKImP2UHyYZ8QjJPVO7cLbeS+ohOWUXqIfS84OmJAw2bWzzFX435I+fuH
+ WaVphOo3+2DWNvx+yVd7ZXzTaUHMZyk0R0L+LiQOoMNKlbEkVeASlyHlEOFXwgJlUuFF1u5afYx
+ 2CjfTYnYvRRuMPWLL/AVht33OqSmMEN8vOZGIf79HQb36T9iAJZd6eSlT0uZeqYd+jlHL/caCnr
+ i7QyFMjf4uuFDs4QkTr/zxTFBvN95rdRb6gGFhtTZ+fMA==
 
-[...]
+On a ROG Zephyrus G16 GU605MV, pressing Fn+F5 logs two warnings and
+forwards KEY_PROG4 to userspace:
 
-> Tested on a OnePlus 6T on v7.4-rc3 with all three patches. With nobody
-> touching the phone, "rtcwake -m freeze -s 30" slept the full 30 seconds
-> with no attention interrupt (8 of 8), and "-s 600" the full 10 minutes
-> (11 of 11); without patch 2 it came back after 3 to 4 seconds, one
-> attention interrupt each time (3 of 3). Tapping the dark phone woke it
-> 18, 100 and 413 seconds into a 10 minute sleep (3 of 3). With wakeup
-> disabled the supplies are cut as before and it slept the full 30 seconds
-> (8 of 8). Not tested on the OnePlus 6. On next-20261221,
-> dt_binding_check, dtbs_check and a W=1 build of rmi_i2c.c add no
-> warnings.
-> 
+  Failed to notify asus-wmi (retval): 0x1
+  asus 0003:0B05:19B6.0002: Failed to notify asus-wmi: -5
 
-Hello Erik,
+Profile switching still works. In the DSDT, WMNB/DEVS passes
+ASUS_WMI_METHODID_NOTIF to EC0.SKEY(), which emits WMI event 0xae (handled
+by asus-wmi) and returns One for known key codes, or Zero otherwise.
 
-Do I understand right that any tap now wakes the phone? If yes, that's mostly 
-undesired outcome.
+Because asus_wmi_send_event() only accepts 0, a handled notification is
+turned into -EIO. asus_kbd_wmi_fan() then falls back to emitting
+KEY_PROG4, which can trigger a second profile change in userspace.
 
-I sent RFC [1] which address the gestures (e.g. double tap, or swipe, etc.)
-as a separated input for system and compositor to listen to and wake up the 
-system from suspend, while accidental or normal interaction with touchscreen 
-keeps it off. This pattern was seen in at least three touchscreens used on 
-sdm845 phones, so I would assume Synaptics isn't an exception.
+Accept both 0 and 1 as success so existing firmware returning 0 stays
+working.
 
-Thank for working on this
-David
+Verified on a GU605MV (BIOS GU605MV.329) on top of v7.3: Fn+F5 cycles
+quiet -> balanced -> performance once per press on AC, on battery, and
+after resume, without the warnings or KEY_PROG4. I do not have hardware
+that returns 0 to test the other path.
 
-[1] 
-https://lore.kernel.org/all/20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz/
+Fixes: 1489a34e97ef ("HID: asus: Implement Fn+F5 fan control key handler")
+Signed-off-by: Evan Challias <evan.challias@tonguechaude.fr>
+---
+ drivers/hid/hid-asus.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-[...]
+diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+index e41874df5400..2b701ee0b113 100644
+--- a/drivers/hid/hid-asus.c
++++ b/drivers/hid/hid-asus.c
+@@ -264,7 +264,8 @@ static int asus_wmi_send_event(struct asus_drvdata *drvdata, u8 code)
+ 		return err;
+ 	}
+ 
+-	if (retval != 0) {
++	/* Some firmware returns 1 when the key is recognized and forwarded */
++	if (retval != 0 && retval != 1) {
+ 		pr_warn("Failed to notify asus-wmi (retval): 0x%x\n", retval);
+ 		return -EIO;
+ 	}
+-- 
+2.53.0
+

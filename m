@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798088143;
-	b=2SXYGueEynCyAaVJXQm9b8P6q+hVYhLihjm+XPzD3RvMiQm9Yv43KbYmqjjMNhIZvZEv
-	 Wl8eZJ4F0Y+oPcDrWzOLwCZUHR/r7pNMBf/1SvPhT6654sMvVeHT26NyR3evxzNrbXINd
-	 gkC9MWr654V37R1Bkp8LkJpAYb3ELKNIrHwwHOEOIs2lwhFQ66x5fs0oS2vMOn65a7CIO
-	 XZ+QktH73dP1iY+O152mpPeDKhwBsfPrfJDfVEjaSEDICnvbfMZWBMIIorDggSKQf3raD
-	 UMXirMBp+ps9mzI2sfoLz81ijfhmjNdaZUvbWUC8K3WzjgIlKnkH3Jh5Vkya90GKH2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798088143;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=Mk3ROoFztQlQii7d/LLuR2D8ZsBtV3hQuoxpVZl6Bmw=;
-	b=PS7zD+BMzMzd86B72U8NwPdRQMf6llcf0ycAZ8gSMMSssvEp+LCepi3XKOWHrA9r5twz
-	 QitOMj9MsMVwWUoJHnvrlA+Senedb0WBphSX5YBWICqU3vPRzNeiV8JqklxZ47LozSOAx
-	 OXn51LzKZWaE7vW8UZBLYj8Glj/odwdQ1d/AW0rDgeRMQLH//yjSibDbfUom8eQRHoqVD
-	 QKDws/Z5INGaxVhKt3Zr6R7H1sWlpVdG/IwWhs0NP8+NAuGzVfx4XKmQDtWLVNJlII4Xu
-	 6DzonHJSJJCCZS7SoeQLkmA5dq0wmh+1mLAYcmxunsOtXdRvSCKUonuXzSQzDcv2evA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EiOlvtUO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-Received: from sender6-pp-e109.zoho.com (sender6-pp-e109.zoho.com [165.173.180.109])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798089153;
+	b=EIP2Ze8rhuOcAWISi6b2YlIkr7GsXaaTv3sj7Aeu8TpyueKKDJrbStqcN7kUdMWC7Gtt
+	 UAvI77kWD1I8f9h00J9psJF6r4e4YZc5gLtlChi1IbATTy8b/4BMAcxAs+Y6XSfTJzxaY
+	 zjcYCgaz5+hS7Sfmlr56FQ5LgI1nMrzPyijZam4vWkrcHtcH391CIC+mQ/TgFkKKBltAO
+	 SNzB7NOFc4H2A2mv7ijlNbrkFjB6FJYpF9B60M7Z9C7t+wD2/5wTyovMZ1sesVSc72QVR
+	 XOjc92akw1GK8NCuaMh9zpgSIVg4eaJBPoKgMRKP3bs3IzTLCia8nRbzRlXh8WpM2uw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089153;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uKT64j+VgExpGdi2MGC0vzzNuahAnFnrM4UJ2zJfCQs=;
+	b=VGcuZ7jrHYxzcsRlQMhutgk8REw78AOH03ES1/6ZpeDvx3GowkVzDSg/RLjTDPWfyrAB
+	 Sun1PQKDt2hTkKT2Zp4snSXpwy3k8jrTH1POfFKXjbXtRcHD/FS0gnR+cUTz53Nat3bZ2
+	 LYHuIA+vVLDaE4kUD1IJFYYtwceAnE1Akql7r83TDGlSY4n4f1JbdveMTIPmx2w81gVRM
+	 lTA7gULDXUZsFWwBwunm9IBFb64Y3rGs3lwONGylcO3j4NQZvzO3ZZLF851XkJueFN3KA
+	 TGOTRFo6WRoBeTgGQOCbNQ13a5eyCxL8RWo5HoLYOV/3Ep13wp0Of1eMCMLqGk4GlbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkXHDKQO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74E2606A31A;
-	Thu, 24 Dec 2026 04:55:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D74E2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B49606A336;
+	Thu, 24 Dec 2026 05:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EiOlvtUO
-ARC-Seal: i=1; a=rsa-sha256; t=1798088138; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=OJK1osBfhDyXdW1Jlcj/BOsHRxfvcz+t+ub9iRzv7R0QCcttwlEu6c12KUjypJVWfa8GhD2Tchi/1Km4mrlhsJCfrTnsqduyGRnj6r3/DBodIAd3qE2jHncUJtbSSZ5/pZdOuxy+Mlk7LHnM2z3pPmnHtfpVbGIweG5STjne9Xo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798088138; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Mk3ROoFztQlQii7d/LLuR2D8ZsBtV3hQuoxpVZl6Bmw=; 
-	b=iFfYe5O4bLQuljOQmIRI81+DCGt4Ngi1ckFEEHoruW4gIdZkOvrJLQAvPFLATQPkOoMloVX4T7MNrN8C/njy1KZUZv2eiebL/cnBVdqtMMgGJqh2IheLuXmdLaVpIeXRyotnb7y2KxXejxoMW+c3L9BsYlMSPTigRjJpZo/g3Tg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=EiOlvtUOKfWK046TxNf4+B7kfzTle56uCWagN6nzy0ebmBCPtdpNCKB05hVjkxMJHlvEomOHghrJMThlOJkV+VO2B44vkDfl7MBRpuuV9GzfmlkL61MZgV3RAY36d4kw+G/SewgtPS60iaWpZxHur5/IhnPbKN5m05klcZzTUMU=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=Mk3ROoFztQlQii7d/LLuR2D8ZsBtV3hQuoxpVZl6Bmw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798088135255564.7327079664436;
-	Wed, 23 Dec 2026 20:55:35 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	linux-input@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Brian Mak <brian@bmak.me>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] HID: core: Keep the device powered while removing a driver
-Date: Wed, 23 Dec 2026 20:55:19 -0800
-Message-ID: <20261224045519.615749-1-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkXHDKQO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D68A1F000DE;
+	Thu, 24 Dec 2026 05:12:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798089153;
+	bh=uKT64j+VgExpGdi2MGC0vzzNuahAnFnrM4UJ2zJfCQs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JkXHDKQO7d2/llW8n0Wm8xi6rmEykkznX4Hvk9FaprHJNlcZ5VXAPuEShMp6YEqGX
+	 fkwA3f44wTpSPWqv4i5l29khiGX8rKS76jMvnFxLAqbFILG0vkGPIPhJM+lhhejtgN
+	 gA0pHKQP9KVMwyA9yPufSJi93n8l1BTpNNrLJ0/A4Kgf3eDFo/w9mFBOwylgsHy8zT
+	 pBCaYz0ZI9OfqRI8YTmYK4V9d4CE3fJeUlF0zIsSWVOGwpmGXzOPnwPgd/8GGoSfSR
+	 kBY5RbM6F0IhpXfD5PVLxQMS8X2qJgd4Bk/5pVVsxBcsK8OhHuLJyE8lZXAvPYXNh9
+	 vuDK+EUy8IfQA==
+Message-ID: <sashiko-outbox-286889@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: core: Keep the device powered while removing a
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Brian Mak" <brian@bmak.me>
+Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261224045519.615749-1-brian@bmak.me>
+References: <20261224045519.615749-1-brian@bmak.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -70,95 +60,112 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Date: Thu, 24 Dec 2026 05:12:32 +0000
 
-Unbinding the HID driver of a USB device through sysfs, or removing its
-module, can race with runtime suspend of the device. The interface stays
-bound to usbhid, so usb_unbind_interface(), which would resume the
-device, is not called. hid_suspend() can then use memory that
-hid_device_remove() has already freed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] HID: core: recursive rpm_resume() self-deadlock in
+  hid_device_remove()
+- [Medium] HID: core: unprotected teardown in hid_device_remove() on
+  power failure
+--
 
-Unbinding and binding hid-generic in a loop, while the device suspends
-and resumes, shows this:
+commit 68e5fb2c616565282226842ec53c33df56920ca8
+Author: Brian Mak <brian@bmak.me>
 
-  BUG: KASAN: slab-use-after-free in hidinput_count_leds+0x29b/0x340
-  Read of size 4 at addr ffff88800670a018 by task kworker/u8:0/11
-  ...
-  Workqueue: pm pm_runtime_work
-  Call Trace:
-   ...
-   hidinput_count_leds+0x29b/0x340
-   ...
-   hid_suspend+0xeb/0x600
-   ...
-   usb_suspend_both+0x234/0x9d0
-   ...
-   usb_runtime_suspend+0x37/0xe0
-   ...
-   pm_runtime_work+0xe7/0x120
-  ...
-  Freed by task 41:
-   ...
-   kfree+0x13d/0x550
-   kvfree+0x29/0x30
-   hid_close_report+0xf2/0x480
-   hid_device_remove+0xf3/0x1d0
-   device_remove+0xbd/0x170
-   device_release_driver_internal+0x339/0x520
-   device_driver_detach+0x38/0x50
-   unbind_store+0xdd/0x100
-  ...
+HID: core: Keep the device powered while removing a driver
 
-In other runs, KASAN instead reports usb_kill_urb(), called from
-hid_suspend(), using an URB that usbhid_stop() has already freed.
+This patch wraps hid_device_remove() in hid_hw_power(PM_HINT_FULLON) and
+hid_hw_power(PM_HINT_NORMAL) so that a USB HID device stays resumed while
+its driver is removed.
 
-usbhid cannot prevent this on its own, since usbhid_stop() only runs in
-the middle of the removal. Call hid_hw_power() around the whole removal
-in hid_device_remove(). For usbhid, this takes a runtime PM reference on
-the interface. It waits for a suspend that is already running, resumes
-the device if it is suspended, and prevents a new suspend until the
-driver is removed.
+> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+> index 32b3c11a7ce60..d247f06eee3fb 100644
+> --- a/drivers/hid/hid-core.c
+> +++ b/drivers/hid/hid-core.c
+> @@ -2888,6 +2888,15 @@ static void hid_device_remove(struct device *dev)
+>  {
+>  	struct hid_device *hdev =3D to_hid_device(dev);
+>  	struct hid_driver *hdrv;
+> +	int ret;
+> +
+> +	/*
+> +	 * Keep the device from suspending, since the PM callbacks of the
+> +	 * transport driver can use what is freed below. Do this before taking
+> +	 * the lock, since input reports are dropped while it is held, and
+> +	 * resuming the device can call a driver callback that waits for one.
+> +	 */
+> +	ret =3D hid_hw_power(hdev, PM_HINT_FULLON);
 
-Fixes: c500c9714011 ("HID: hid, make parsing event driven")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-input/sashiko-outbox-276314@kernel.org/
-Cc: stable@vger.kernel.org
-Signed-off-by: Brian Mak <brian@bmak.me>
----
- drivers/hid/hid-core.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+[Severity: High]
+Can calling hid_hw_power(hdev, PM_HINT_FULLON) while hdev->driver is still
+bound self-deadlock in rpm_resume() on a runtime-suspended USB device?
 
-diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-index 32b3c11a7ce6..d247f06eee3f 100644
---- a/drivers/hid/hid-core.c
-+++ b/drivers/hid/hid-core.c
-@@ -2888,6 +2888,15 @@ static void hid_device_remove(struct device *dev)
- {
- 	struct hid_device *hdev = to_hid_device(dev);
- 	struct hid_driver *hdrv;
-+	int ret;
-+
-+	/*
-+	 * Keep the device from suspending, since the PM callbacks of the
-+	 * transport driver can use what is freed below. Do this before taking
-+	 * the lock, since input reports are dropped while it is held, and
-+	 * resuming the device can call a driver callback that waits for one.
-+	 */
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
- 
- 	down(&hdev->driver_input_lock);
- 	hdev->io_started = false;
-@@ -2908,6 +2917,9 @@ static void hid_device_remove(struct device *dev)
- 
- 	if (!hdev->io_started)
- 		up(&hdev->driver_input_lock);
-+
-+	if (ret >= 0)
-+		hid_hw_power(hdev, PM_HINT_NORMAL);
- }
- 
- static ssize_t modalias_show(struct device *dev, struct device_attribute *a,
--- 
-2.56.1
+USB interfaces set pm_runtime_no_callbacks(), so resuming a suspended
+interface leaves intf->dev in RPM_SUSPENDED while rpm_resume() resumes the
+parent udev->dev.  If the HID driver's resume callback re-enters
+usb_autopm_get_interface(), rpm_resume(&udev->dev, 0) waits for itself.
 
+For example, when an idle hid-rmi device (hdev->ll_open_count =3D=3D 0 after
+rmi_input_configured() calls hid_hw_close()) is unbound or unloaded:
+
+hid_device_remove()
+  hid_hw_power(hdev, PM_HINT_FULLON)
+    usb_autopm_get_interface(usbhid->intf)
+      rpm_resume(&intf->dev, 0)         /* intf->dev stays RPM_SUSPENDED */
+        rpm_resume(&udev->dev, 0)       /* udev->dev -> RPM_RESUMING */
+          usb_runtime_resume()
+            ...
+              rmi_post_resume()
+                hid_hw_open(hdev)
+                  usbhid_open()
+                    usb_autopm_get_interface(usbhid->intf)
+                      rpm_resume(&udev->dev, 0)  <-- sleeps forever
+
+This permanently hangs the unbind or rmmod task in TASK_UNINTERRUPTIBLE
+while holding device_lock(&hdev->dev) and leaves udev->dev stuck in
+RPM_RESUMING, wedging subsequent USB PM operations and system suspend.
+
+[ ... ]
+
+> @@ -2908,6 +2917,9 @@ static void hid_device_remove(struct device *dev)
+> =20
+>  	if (!hdev->io_started)
+>  		up(&hdev->driver_input_lock);
+> +
+> +	if (ret >=3D 0)
+> +		hid_hw_power(hdev, PM_HINT_NORMAL);
+>  }
+
+[Severity: Medium]
+If hid_hw_power(hdev, PM_HINT_FULLON) fails, does proceeding with
+teardown leave hid_device_remove() racing with hid_resume() and
+hid_suspend() again?
+
+When usb_autopm_get_interface() fails, pm_runtime_resume_and_get() drops
+intf->dev.power.usage_count back to 0.  On a transient resume failure,
+such as usb_port_resume() failing to resume port_dev, rpm_resume() reverts
+udev->dev to RPM_SUSPENDED with runtime_error still 0.
+
+Another interface on a composite USB device can then resume and suspend
+udev concurrently with teardown:
+
+CPU0                                    CPU1
+hid_device_remove()
+  hid_hw_power(..., PM_HINT_FULLON) < 0
+  /* usage_count =3D=3D 0,
+     runtime_error =3D=3D 0 */
+                                        usb_runtime_resume()
+                                          hid_resume()
+  hid_hw_stop() / hid_close_report()
+  /* frees URBs and reports */
+                                        usb_runtime_suspend()
+                                          hid_suspend()  <-- use-after-free
+
+This allows hid_resume() and hid_suspend() to access URBs, devres
+allocations, or HID reports freed by hid_device_remove(), causing a
+use-after-free.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224045519.6157=
+49-1-brian@bmak.me?part=3D1

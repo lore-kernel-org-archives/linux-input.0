@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082545;
-	b=LP7217JhNv6CrngrTv6LRutVCCfoOWffnaGVEvdjWy646oHIZekwD3IGQ4O96RPecOIA
-	 MsDk738nPEFpXlH4r9euVRFBLA0CTYaedRFqu/xXeOM6Mmoev1kuGpZyjlagbnvzWvuNH
-	 TNx6Hg3s/PWIBCkUsjf0Bn02eFJx5mmzFhdulPgrQeJfuCZRNG4Tx8KM8YliMn7zIH7bg
-	 /Sgfunphp87KNCWNtxPZz5xh0CnLCVImnVStDy624SbjuEuzur1P+zBIa8F+u9NLjDLcu
-	 9PoNfWW/JdKxePot8tsQ4RnUSiYSHVkhACgPgeImL2DLALspmI7wevWRAAmf3UAeFMw==
+	t=1798083286;
+	b=veBnaRmzHoRYpC+PlJZY/2YyhCXhDlu4JlmZuYUpZQLM+d0CNA3+q1pHwKWmAlAR6TL9
+	 7ix3sfEakUDL6NMzSTjDAFtU3+PQDU5rw6RQl/bn0+P0NN1K/ryBquh6zFNJjhR/DBJJq
+	 31q9R3dj9kpdyWAiY+Utn2D//UFHKnKR2DL2eaiO0zpmbu6gq2qjUQsNqsILBQQgmNMGB
+	 rHBslEHgMhiF4ZhnqF/IkkfVfaw9Y0rSjgQbH8p+SMMpQKCZ0Dn4luQrwAk3LGkclggyu
+	 FNPlozE/suF78x1joOOCqhZq6Cp9lJESGF09oY1OQilHHY/aO+NG5r7yW3K6FvejDXA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082545;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
-	b=QuNA5B044gmmcP+lP1xYCWvjpkkbDGj9eZH/1ejGk3p0SMgmj+x88VHrRshisIv1V9MG
-	 6XahfGEbf/BM2n/b9Uzsug2826mjPdT/vpAtNSH6H4FacIM9c+xiOb6C5h0u/GSliIJcn
-	 4UqFXTOwN5S0fo0M5bdgbVW/PPSlbK/0biG9tiRZSbMMoYkDdJBrkbtcifTb15TszJRWU
-	 pgx8tXG0IcCWYtD7biQxlsr+Mr2WEutFxIY8OeQ3qqTuddvzvHsJZ7IkplxuK9ptKkTJ+
-	 H8qA4TxbPZ4AWuqSANOydmjlm1Cx0tJkaZwUrLCnSlXaZRxoPMicAcfFMl4QTxAHKtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083286;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=;
+	b=hfIXb9dkcaewlSkrXAzxVYlew1h4+zMydzObDbnUuIxyynB4CrhpTODO85IU0Z7FGtWh
+	 I5vsin18CMqh35OophlmLRu2c8mp8hVHgU/zx9XG2412t6ksW7tsVzcaylUVs7uKD7Ey3
+	 LrYCGhcp2XuwfWtbENXeNLdbgYpZHiPwULAcgWJ7I+cIPUYp+k9YJPWkwppZDzO7mAXCq
+	 qmMqxOnijcsjW780b22lq/StX8Gselk90LerCgI/6HXnJZZmeIEKWKky1bBlrVuiJ8BOx
+	 s4f5IVe0f2b90xMybDfgiLTiNsUir+7wNQ2Xzm0WePjAq8XyQ8VrNejVwKbB2A9YAoQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJVDYS6x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F76606A680;
-	Thu, 24 Dec 2026 03:22:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJVDYS6x
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082545;
-	b=KKD3pXwjq8YntiXyx5BYlyPdKCJdx3Kpq9+iKSSTOJAzY/Y6LnEcDiK2AjsS0TCfQSjb
-	 Xjzad+kJXQns4b0Fosnf2HFq045P+KEMr5DAQdn7gQ3fAbDKAPEtR3ScrP+GU5K2yag6/
-	 SG8umBdQ+DJNrc0Xevxc3HrIV215Ba5nd7fo0IE7pbBLWKcIOjILwEYfVi23EPAHL4YZS
-	 zk9ZU+SdAChppSUSL6W7WyqO1iSDM1EaIO9Nc46aa2KvWyySYlGGI/PAlZ1VESqddqmxi
-	 skPaWpJCb2At6s++feJko3sYKY547uz6O9IOHpCSOK+9SS70hgI+Qu7UVBwwWvVBRiQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082545;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
-	b=DFVtBspYMciLeRJ+gcqbNalbZP/WS5tMyXJG2a38VCQB4DdyFGiSmR/VP5u/HkHht5wh
-	 mxJ7HKrDEyZt9tbVRqt2p+nXAptrJXgUjCVYJJjWLjCgHIYS1OIazswubACB1AI+46M5i
-	 7uXw/EwwyHp4rbk2BNzMJjm0bWzVGp7HHgg2KHYoql6vJDWqQLoQXuq81CwSFjpiwpMhe
-	 ES5Z0A6n/F6o286B+f60sST7nv4AJn1NQwIA/H5gFlKd1nLd2umEQKZvoKZ11py4cf1Bj
-	 FUVPFFYU5WaSjNwHY2k5G/QXWQmVmU1K9NcUcnBAcTjuAlNglqa2CAhTBcQCdSFkcHg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=DHrWwCdT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.54
+Received: from sender6-of-o54.zoho.com (sender6-of-o54.zoho.com [165.173.180.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B8B931F000DB;
-	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082545;
-	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KJVDYS6xXClkXBUcpDF1U4LZbmXWaFEWCwfKHWljAyUcbjsMBSFonyHYagvfHjbrX
-	 +2EFpVEzjKmfBhNQeZVjgv4jq4keP/jVRlIgwmocxH1wPb4MtEBazv5G9pZBBIUBVf
-	 mR5mXSIPZeRHV6LLOqk+jab/8guYPImyVHbXO13fLC//vpxWyFKCk3m+CETAsGTkBx
-	 2vW6cQr57bkvElDMrqKff21ZOZ9vgnMt9Kp5Iwz1luhvuW0R+PbYCvFHY5kFV7p/1O
-	 VcjICLRow573bdKksNn+9NRJq5kchyZfW+rzEBIeClIMvA1y7Nmc3rqhE6kPVKejon
-	 y/PY/6d/VfBig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4AA22572F4;
-	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:22:24 +0000
-Subject: [PATCH v2 2/3] Input: synaptics-rmi4 - keep supplies on in suspend
- if wakeup is enabled
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444F2606A31A;
+	Thu, 24 Dec 2026 03:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 444F2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=DHrWwCdT
+ARC-Seal: i=1; a=rsa-sha256; t=1798083275; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=FwtzWLNn4OnentvMY6CS1H0pgDRm9XZM+fRmLnOzdYbQoHmeHEyzGksBaoSnPKwGK90cS5lGO+7USrptMvJ2Ja9+K7Xnqx+PRv7XqoBM9clmSgQ1xTe6YlHzvF01viiq8MuQcB8JXhZdKPRKAFAvSwZWSfF0cRSfdYX9fnRCdoE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798083275; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=; 
+	b=GjeKWEWGU4yi47WT19xUvl7IBs6mOapqE8FhYWQoqkSnGbBgODrOoEnoTROuRQt+6JbFNdRjuhbF16G7CV4vxlZvzYW0QG6dXyk1EsE3qPDkcDF7u2sWF5OfS/hx0O2Z2ifMJPui/OM0LTC98aHnKGYGbN35H35i3vaXWHIo6so=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=DHrWwCdTpPxJX4SzepE7iIL6GxeKZTQHB5LRpjOtaZVRGvGzg1B1L6UodCsNKqtYulc4C7ME/yxscOrt//p13jH01p6/emMPLZhpSA7eiKFSGvCArkzS7A2gftUTk+v7e4pWyJ9w7Qk6BX9xRx1hRywDD94P/Y2ihiTxJb+EW80=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798083274556466.68317654476743;
+	Wed, 23 Dec 2026 19:34:34 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Sofia Schneider <sofia@schn.dev>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Stefan Ghetu <stefanghetu9@gmail.com>,
+	stefan.ghetu@nxp.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/4] HID: hp: Request the charging status before the battery level
+Date: Wed, 23 Dec 2026 19:34:15 -0800
+Message-ID: <20261224033418.3235929-2-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261224033418.3235929-1-brian@bmak.me>
+References: <20261224033418.3235929-1-brian@bmak.me>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,106 +70,38 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
-References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
-In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
- Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
- Vincent Huang <vincent.huang@tw.synaptics.com>, 
- Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=2595;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=C91/m+vYOhdtXw6LqOAO2w5SGlQULfjQ00Gzo0vASnY=;
- b=nJSkGGP7v86uXYwmo+Y3WqQ8uvYNbq1hUSpzSjY6xNPFi1QtynpH1C5Kg82sRsKoeWACDGPK5
- xB1Nka79CRnBTzg3krOzKEiFKMYfIYmR01Md7lQO3PKLeO9Cr5kaMsN
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-From: Erik Peterson <emcp@enser.io>
+The status of the battery is reported as soon as its level is known, but
+the charging status is requested after the level. If the headset is
+found while it is charging, its battery can first be reported as
+discharging or full, until the charging status arrives.
 
-rmi_i2c_suspend() arms the attention interrupt for wakeup through
-rmi_driver_suspend(..., true), and F01 selects its wakeup sleep mode,
-but the function then disables the vdd and vio supplies. An unpowered
-controller cannot report a touch, so the wakeup it has just armed can
-never come from the user.
+Request the charging status first, so that it usually arrives before
+the level.
 
-On a OnePlus 6T (S3706B, falling-edge attention GPIO, vio from a
-GPIO-controlled fixed regulator) with the touchscreen marked as a
-wakeup source, cutting the supplies also raised one attention
-interrupt, and every s2idle ended after 3 to 4 seconds with nobody
-touching the phone.
-
-Keep the supplies on in system suspend when the device may wake the
-system, as edt-ft5x06 does, and skip the matching re-enable and startup
-delay on resume. A device that may not wake is powered down as before.
-The cost is the controller's sleep current while suspended, which was
-not measured.
-
-Loic Poulain posted the same suspend and resume change in 2021 [1],
-together with an unconditional device_init_wakeup(); it was not
-applied. Here wakeup capability still comes from the "wakeup-source"
-property.
-
-[1] https://lore.kernel.org/all/1637085699-1914-1-git-send-email-loic.poulain@linaro.org/
-
-Fixes: 946c8432aab0 ("Input: synaptics-rmi4 - support regulator supplies")
-Signed-off-by: Erik Peterson <emcp@enser.io>
+Fixes: cdda4107e527 ("HID: hp: Add support for HyperX headset devices")
+Signed-off-by: Brian Mak <brian@bmak.me>
 ---
- drivers/input/rmi4/rmi_i2c.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ drivers/hid/hid-hp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
-index b0b36ddb2760..b522f2fd73d9 100644
---- a/drivers/input/rmi4/rmi_i2c.c
-+++ b/drivers/input/rmi4/rmi_i2c.c
-@@ -296,8 +296,9 @@ static int rmi_i2c_suspend(struct device *dev)
- 	if (ret)
- 		dev_warn(dev, "Failed to resume device: %d\n", ret);
+diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
+index af0ca30bd080..87f6ab9fd5c2 100644
+--- a/drivers/hid/hid-hp.c
++++ b/drivers/hid/hid-hp.c
+@@ -143,8 +143,9 @@ static void hp_headset_poll_work(struct work_struct *work)
+ 		container_of(work, struct hp_headset_device, poll_work.work);
  
--	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
--			       rmi_i2c->supplies);
-+	if (!device_may_wakeup(dev))
-+		regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
-+				       rmi_i2c->supplies);
+ 	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CONNECTED);
+-	hp_headset_send_command(drvdata, HYPERX_CMD_GET_BATTERY);
++	/* The level makes the status known, so request it last */
+ 	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CHARGING);
++	hp_headset_send_command(drvdata, HYPERX_CMD_GET_BATTERY);
  
- 	return ret;
+ 	schedule_delayed_work(&drvdata->poll_work, msecs_to_jiffies(HYPERX_POLL_INTERVAL_MS));
  }
-@@ -308,12 +309,14 @@ static int rmi_i2c_resume(struct device *dev)
- 	struct rmi_i2c_xport *rmi_i2c = i2c_get_clientdata(client);
- 	int ret;
- 
--	ret = regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
--				    rmi_i2c->supplies);
--	if (ret)
--		return ret;
-+	if (!device_may_wakeup(dev)) {
-+		ret = regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
-+					    rmi_i2c->supplies);
-+		if (ret)
-+			return ret;
- 
--	msleep(rmi_i2c->startup_delay);
-+		msleep(rmi_i2c->startup_delay);
-+	}
- 
- 	ret = rmi_driver_resume(rmi_i2c->xport.rmi_dev, true);
- 	if (ret)
-
 -- 
 2.56.1
-
 

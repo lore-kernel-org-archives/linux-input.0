@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798074722;
-	b=KxxJMxmFX2ngEsJ8z9xjZ4tz7olfIRzSHO0txBs8dekwqCSostfXuMDjA24U0SGDo3vE
-	 Xy9ztvOfMo2UJbFrbAyYyh6EOBhkPV0iBXZJpfK2BGoKqwDiCccWIPCGd3/DGeAU1STUp
-	 BEOGaZZcqYsLkCLenZoJc6PhEjc+GW/CG96BIZfjKAs5qiOZZOyVp6fjck+V65ZwVuOMG
-	 E3PcgQZ7kuTAcC8v+Cgo1Wj20c0UV73gNT1zf9gZtl66q9WV/DNsfYpk45j0bW1oDmaBn
-	 OvKIR8r95NMNme0aDMqF6hLp+b+4/ZihmOxzm/5xaA0sVZxwNSt0THqVbznR0SVE5ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074722;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=vHYFGcVH0yGJuL/+LTUNw0EwmcUmSy/OzsXnAIU2ANQ=;
-	b=VY/bVMirSjZx9lvVlM3EQDH0NDnGBP4tnfPUfvc+QlkLFv3mwD3AINbTRUNL7see5RU/
-	 atlVErEsiegXmg+zyguoP72DNWyFkUyYpKlhW7iVqrbX3z3zEKtAcbPoDugqJuyG6BQ+S
-	 xwT+TSzmmvQCQgzh19hCGNjkBI6u80Z2o5NWgFGUL7Zln0jmGcUijC56LP12dee5sEx1T
-	 f6GQzzMSlklh/d99THh9N6h4rqHDyMV0fKZJrvqPdmXihibkXIRSyOf9vlvsuX/+ynL/n
-	 LgFFWaL6y+U0iHkWQGPXBq3kw8/199bkWVVK94GGKRuh7XHoovYCBY8OkkL5+Ev//fA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=VEqc+90X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-Received: from sender6-pp-e108.zoho.com (sender6-pp-e108.zoho.com [165.173.180.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798075175;
+	b=fIK8Eo5HPIzp2fD/12hHctZek/OfUf7ynqzD6/6ibxKrAA9YBvIdB1Ukco/47OGapATb
+	 qRagmGndd1dKVQiiiRBSMFltyyqX0xJN8Ok7mOJHwM5od706l5rPUXJ8jx/P5kQgQIyoN
+	 1J3AFzCrm7rl+VxTvZhy6DKusDJpCCacnc3OaktUq5FyEykztHI2K+l6KxB0fWF2TEX4Q
+	 sYiBiHn5o96Z0nwP2g0dr2vTgsyk04ELfFtrpXD5C7/mWAQbZNIPQQqQmwUYWQk01/2yF
+	 xzWRN0yIeqINPf4q8Hu4c5LroZlordecAg/RV4nKvqTD/yIrbpOYaNW6nt+gonzPo0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075175;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VgIW+AIB7loiLY6ARl25G2sxMd+wC90+hMk5subSr2k=;
+	b=Q5SWwlJJhbyHT46O8mzlrJNZy8sV2rknexUESZasQRS44Oo+eMoXU+Op2Rp5oxjBhtIT
+	 aR9KrbzWGhmNZFljQ4Ry0YZVPZuR/RgEd8yLGxEk4N2u8T/8EY01Mub+03fAB+bKowe9W
+	 RLrIhzkuFAzITcObqcRBOoMBdnwiJp3VvQunAc94swA7k1Ds2FagvA00gUQcXwU2KoDqK
+	 YVNQjEPAby8H0qA7QEuUIOvKiJJ7VPpm+Uz3cbkpNjEHfCM7z5eCN1JLu0FMqa0XZlyh9
+	 UqiuCIL/ucgg6PXlYUL8+dp7TbLL3raE7Crtj5gt9k0Ssm9unlLZxh41sZZDWErhFjQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKulbHrk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF86B606A31A
-	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 01:12:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF86B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133DC606A31A
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 01:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=VEqc+90X
-ARC-Seal: i=1; a=rsa-sha256; t=1798074717; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=a8bb5WY8bTnsp8uCROSF1MjOwryuexZQ5LRVgiBHriTNYJXErn682YkxS6g6ODq222Bcs2MXFqsRXdqOi2tnBSiwUyofD13IIGn+Dou6WS3mSAdFqv0Bp73lfeypU0MsN5j/cmc/79EXOaIUQAK9kIbLv6X9AyA/gLvFgusWKSQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798074717; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vHYFGcVH0yGJuL/+LTUNw0EwmcUmSy/OzsXnAIU2ANQ=; 
-	b=i0skHPNsFO8c8oE9p2i9NSufXLEtX+9Bwp5VjsfrAy4gpiXIilyQNxxfrDXb+6JkDwOWeoZltqJoS7b2gA51jGA0vAveI+2TX/Z+z/FTWWkgmg2xcoo08feRN1AkEVyQQwLKD8ZXnxx8IBt0R5926D5LLPKZf5Zt4JiOgceXP4c=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=VEqc+90X64TPz2gKRNJ5NPd8iXMwQVxfUqj1Luibp/WgvBqs0e9y2Vzi8gixBKE8Hw2xT297Di+OFmRdNIjoZu0573Hpk8Lbq4DWB21a/a0VthA+S7ip4cr8CR6wikKbp7BgacREaU3xSqrhKvfdulnUC3z7WqzD1/yunhhRoeM=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=vHYFGcVH0yGJuL/+LTUNw0EwmcUmSy/OzsXnAIU2ANQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798074716283664.1017603976823;
-	Wed, 23 Dec 2026 17:11:56 -0800 (PST)
-Message-ID: <e835f30c-8ba1-416b-9b1e-b26df12afba3@bmak.me>
-Date: Wed, 23 Dec 2026 17:11:55 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SKulbHrk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 693311F000D9;
+	Thu, 24 Dec 2026 01:19:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798075174;
+	bh=VgIW+AIB7loiLY6ARl25G2sxMd+wC90+hMk5subSr2k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SKulbHrkmTRrGAFYDRHrCI9JiinISZQu7ESfpvtPs/zhgdTZme3G6S9R887oSk7f+
+	 L8fAyYzD3VmwopIOhDyXH15dCuG0VyyW1Lrs9+QOxWOcI+N6iQk+ckWrJeZKp2bexW
+	 2phhGQuFrAPmDCHMHi3a8QT2HxldL2/oyzmZWVlLc8Eo22E3He8+lHDJpddViEwIL/
+	 coazxADgvOUcq5UerWeuKxYvFDKK3xVYdZD3EDJFxEonMkONQ6wYok2xXbbCn9Tne1
+	 DC+SOG7UJBiQ+P2N2sKWxXuYdtQIqeMRF3hgOAJMcPbwpL8YeGVl+CGmm6nsE/PfyC
+	 VikLvMi5xkoqg==
+Message-ID: <sashiko-outbox-286695@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] HID: hp: Add support for HyperX Cloud Alpha
+ Wireless
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Brian Mak" <brian@bmak.me>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261224005825.1716517-5-brian@bmak.me>
+References: <20261224005825.1716517-1-brian@bmak.me>
+ <20261224005825.1716517-5-brian@bmak.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,57 +61,93 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] HID: hp: Register the battery once its level is known
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-References: <20261224005825.1716517-1-brian@bmak.me>
- <20261224005825.1716517-3-brian@bmak.me> <sashiko-outbox-286683@kernel.org>
-Content-Language: en-US
-From: Brian Mak <brian@bmak.me>
-In-Reply-To: <sashiko-outbox-286683@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+Date: Thu, 24 Dec 2026 01:19:34 +0000
 
-On 12/23/26 5:07 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] HID: hp: missing Fixes trailer for commit 7a7618c8427e
-> --
-> 
-> commit a2a7574ed27db2df7572831456e972c983152611
-> Author: Brian Mak <brian@bmak.me>
-> 
->> HID: hp: Register the battery once its level is known
->>
->> The battery is registered when the headset connects, but its level is
->> only known once the headset reports it. Until then, reading the capacity
->> returns -ENODATA.
->>
->> UPower checks the capacity of a peripheral when it is added. If it
->> cannot be read, UPower ignores the device until it is removed, even if
->> the level becomes known later. The HyperX Cloud Alpha Wireless, support
->> for which is added in a later patch, takes about 0.2 seconds to report
->> its level, so it would never show up in UPower.
->>
->> Register the battery when the first level is reported after the headset
->> connects. This also applies to the Cloud III Wireless, whose battery now
->> appears with its first valid level instead of as soon as it connects.
->>
->> Signed-off-by: Brian Mak <brian@bmak.me>
-> 
-> [Severity: Low]
-> This fixes the -ENODATA registration window introduced when
-> hp_headset_battery_get_property() was changed to return -ENODATA until
-> the first battery report arrives.  Should this include:
-> 
->    Fixes: 7a7618c8427e ("HID: hp: Do not report a battery level before the headset sends one")
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] HID: hp: direct pointer cast of sysfs new_id driver_data in
+  hp_probe()
+- [Medium] HID: hp: poll_work disable count leaks after failed
+  hid_post_reset()
+--
 
-If that commit goes in without folding this change in, this commit will 
-need a Fixes: tag. However, that commit hasn't been taken into master 
-yet. Therefore, there is no SHA I can use. If that commit gets taken 
-into master without my change, then I will add the Fixes tag at that time.
+commit 4a232f42dec5f8a90be16f77f06298b56019923e
+Author: Brian Mak <brian@bmak.me>
 
-Thanks,
-Brian
+HID: hp: Add support for HyperX Cloud Alpha Wireless
+
+This commit adds support for the HyperX Cloud Alpha Wireless headset to
+hid-hp, including conditional polling while connected and disabling
+poll_work across suspend and resume.
+
+> diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
+> index 524d8b5034845..1a2fe560e296a 100644
+> --- a/drivers/hid/hid-hp.c
+> +++ b/drivers/hid/hid-hp.c
+
+[ ... ]
+
+> @@ -448,7 +481,8 @@ static int hp_suspend(struct hid_device *hdev, pm_mes=
+sage_t message)
+>  	if (!drvdata)
+>  		return 0;
+> =20
+> -	cancel_delayed_work_sync(&drvdata->poll_work);
+> +	/* Reports can still arrive, and a new connection would queue it again =
+*/
+> +	disable_delayed_work_sync(&drvdata->poll_work);
+> =20
+>  	return 0;
+>  }
+> @@ -460,6 +494,7 @@ static int hp_resume(struct hid_device *hdev)
+>  	if (!drvdata)
+>  		return 0;
+> =20
+> +	enable_delayed_work(&drvdata->poll_work);
+>  	schedule_delayed_work(&drvdata->poll_work, 0);
+> =20
+>  	return 0;
+
+[Severity: Medium]
+Can poll_work's disable count leak if a USB reset-resume fails?
+
+In drivers/hid/usbhid/hid-core.c, hid_reset_resume() skips hp_resume() when
+hid_post_reset() fails (for example on a transient USB transfer error).
+usb_resume_interface() logs the error without unbinding the driver, leaving
+poll_work disabled with depth 1.
+
+Later suspend/resume cycles then move the depth between 2 and 1, so it
+never returns to 0.  Battery and connection polling remain permanently
+disabled until the dongle is unplugged or rebound.
+
+> @@ -468,6 +503,8 @@ static int hp_resume(struct hid_device *hdev)
+>  static const struct hid_device_id hp_devices[] =3D {
+>  	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WI=
+RELESS),
+>  	  .driver_data =3D (kernel_ulong_t)&cloud_iii_info },
+> +	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_ALPHA_=
+WIRELESS),
+> +	  .driver_data =3D (kernel_ulong_t)&cloud_alpha_info },
+>  	{}
+>  };
+
+[Severity: High]
+Does storing a raw pointer in driver_data allow arbitrary pointer
+dereference via sysfs new_id?
+
+new_id_store() in drivers/hid/hid-core.c accepts an arbitrary unsigned long
+driver_data from /sys/bus/hid/drivers/hp/new_id and passes it straight to
+hp_probe(), which casts any non-zero value directly to a
+struct hp_headset_info pointer.
+
+Writing a small integer such as 1 to new_id causes an immediate kernel oops
+when hp_headset_poll_work() dereferences drvdata->info.  Pointing
+driver_data at readable kernel memory with header_len >=3D report_size can
+also overflow the buffer allocated in hp_headset_send_command().
+
+Storing a bounds-checked enum index in driver_data instead of a raw pointer
+would avoid the invalid dereference and make new_id safe to use.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224005825.1716=
+517-1-brian@bmak.me?part=3D4

@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798148055;
-	b=pI7ALNsc7f+SjpTzlVa6YR2z3IzewrLkxiEfu9yYYD30HdWvgQA13P72K6XeJVvvny0o
-	 cecbcPNphYTaN9RKAxgDA5Qap2snlFZSF+N6/7lCkk/nCgsMfv1xgzT3q9MycAgnyTQl2
-	 0CQLYRxHcVdlwSNXo95gVBoD0v7iNMLXy/7u+1zSPTt9Hx6H0tdvmjLkHqcqWo3ECdBw6
-	 pNFgDib84IpRHQ0/bEbGW8+hPnZfgnWuaErx6MYN0L2tszoZzjqhmhG+xiWfV/uMA1hTi
-	 kvwi6lElksb7gBcCRmHvh2cXlRe9F0tfNqOQGrMK2klakatX9NrIr8QcJIE+CCXlEjg==
+	t=1798148062;
+	b=tYFrJ7zr1UbTEmpw/W1/So6QOPvBv3rWwzYeAzLWlnvvq40rzVpdmljDKvHW1n9zLDs/
+	 G4mBn9sSr0WdkK8wqtgPlV3JO+TKiRHifYIiVHkKzq238iiBtzIAZR7bHY21CzJ9Mklq3
+	 10SJQr00MNdhu1w23R1DwMTaFyy2Bcgv/OM4qHuucvLbZMzTe8Pv6sXD40A+SlntiawIv
+	 faGU9K9PznRF+3kPcMpBDsDl6TdDO01tQJKVWHZO7w+sC5v79Lqgz8jDHqO6bM5uiQBqn
+	 VjmmMwcfmu0SlW67ucdVTnb0YRvWkPuHqzVopsmTDbWIj5CPK/v1yTorlcYx9ksGYOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798148055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798148062;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2eCPInD04SUYbG0+mShI+EP27JkQGBVxBJUWAResOJA=;
-	b=IHbXzo+/gYulRpD7q7XhFvGyqUb9QVxbl9NNgzjsdzFKD4q/6rXS5TweqxK0JaT5x3tR
-	 CvyYmylPxxa3GqLaepj9SIOtlbSF/O2PiUEYwDaI2sNEaOnFzXVk/Qw3r2pBE+MOYd2E2
-	 sTHzfAqo6rbDlhhblLwUhNEcBu7pG9pIFCP45x4VRtQAv8C/S8Vtd40K8RILZcVDSUWkd
-	 RHPfy/uLmKpx/kEvU1ZQHNowERkFiUSBRLYw5iPsj5jNgAMRiyYPv6BbwB/NCRZNnCLz/
-	 Nf+twkGOG+oYa2JShOeLzH9an8djX4HsZz+rLPf6Lqy04oiglfwyM0tvBU191y2erqg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QFoVtcC81y+PGieoWMq6zntgbSBYp2ZjLbOxGzZBtgc=;
+	b=EHuu/g33Gnm1II8MBNh935uv4k4VEcG3472DJqdrzlciJ2x54/3oOIaRSYAvbuz1tL4U
+	 ukRUpgfMBsxXU8PHyte25yPDkA9l95IHhIW+6MaNrmdyzsw6wBTKFJzWBeT65pavGyLuE
+	 pIGAldXw6+PE19YhRN1tD6jJmUoXOAwb0oeXWRdXbsPzq1gs++o9mn43d1YRXVghDx8gL
+	 w2Wf1Du0WEIZqQud7RDQFpL7F3w66ctz01yVFeEv+Oxhgu2KawEJoCwhTumL/xq1y01SF
+	 vRNTaTm5rDAHJn9B3lrP/Qi0nO22ADyKsUsokCKn0X0qenPwgjpLmHGEK5NqAZjsRqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vmz21qn2;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z3FUcVDy;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDD9606A336
-	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 21:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDD9606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A7F606A684
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 21:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A7F606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vmz21qn2
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso2028498f8f.3
-        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 13:34:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z3FUcVDy
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f1579078b9so90194f8f.1
+        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 13:34:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798148054; x=1798752854; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2eCPInD04SUYbG0+mShI+EP27JkQGBVxBJUWAResOJA=;
-        b=Vmz21qn24Cmuh7QUa3uh01JQbRmtEIaddD7gtlPCk/CKQ0ompjGdZN/46JD/+BSZzc
-         yW4u4aSM1kbUvAW1UPocB4BQgIkjqvZLlKfsh37zCOVvXIJbRDrKtE21g7azZ+QvRG0k
-         1PQbk7KBLxAP0fEpF8T9J9sOuxs+o+zmMrq6Cc7s2xx85MCrSlILhxKN6GtD6DkWychi
-         o6XtWx+k5ahR+n79aZhpt5zQScK14VvckP+ApdL99cZVKCDK4fq0/06F1xRZlO9XGta+
-         pYHBrGHJ16I3ydPEVV4LAijtVWNPxmP5HXO4SdVbt32TMpbFoVcbH28/q5qOKpAuD003
-         t/Xw==
+        d=gmail.com; s=20260707; t=1798148060; x=1798752860; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QFoVtcC81y+PGieoWMq6zntgbSBYp2ZjLbOxGzZBtgc=;
+        b=z3FUcVDyqRWILv+TqrJmIo7tTfEwaiAbESSFJmGurVjyY07GC59WiHIy4B31T+8yGZ
+         slh4omtLmgPpXu6f67JaSCwgAESIp2BDXY+j+pa8xg8Rme2EPX4vz0FvdEn3nE1F8KlT
+         W7Jt8Z4XTi66sOJwI3TMedTICkQKooe0a+KtqSXbZ3YZ7QFcLQEVViNT4lvfo1YzU7ZM
+         c9M6XW1noGm7q6MT1iNUQHFfcoLIc2Z9CsO1p367XXZbAGaFPy9yhPY3DigGpGmjPLLa
+         D9j7b2oZ4ru1IHw2FUmTPIqIELbgBUvidvQ0EAvhOKmgg0h7RCQf0WDWFhEfRN0a5mCx
+         6VzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798148054; x=1798752854;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2eCPInD04SUYbG0+mShI+EP27JkQGBVxBJUWAResOJA=;
-        b=VsMTJ1KvU/DnIaUnIw4brdBnI8dONvcCKsp25WvU3LGgiaUv+sfT4CVJB+lcs+6ZLK
-         O9WnVKZxYcopQqzZY/nb/1H2mBJwybqHZIzP69HnZaLXb115SqOr5hCnVu0r+/6Mmd7c
-         Au/29Lev0NZ32AHktwa/3y1elo7Q2VqcniC7AJGnTC4lE2Vc+67SjRN8JIO2FD6BFKUd
-         Qcok/MnMpI49JLm9H39svZ2uEZ+5oL2ookdLYKlEq/3ThhZsxi41WKSTtVmqxq0LrMPG
-         9FEAYN59+B2MrNZZ1NfkwLSBmkjQxlIDEV0uXVA8/wJqLdvjrnIOrgs5rOF33A4mKAm7
-         1GoQ==
-X-Gm-Message-State: AB4q+uGWj6lPPXZ3lfGdb9IlNYfEdlauhPy1curOrgVriJo389Atippz
-	ofcvauRuH6NwO9Bi8xGr8ey3dnOgYHbxugouozQgVxT7TQZAd3uzcm+3
-X-Gm-Gg: AZFdTZf1ZLnvdMeYdv99Ta3qBw842ZN2zoA5gsyzCMZ0z4aLaocFIcNaxKmK4dnzdFK
-	FgqNg1QBLOUeowSUrwLgLTKMgKXQ9Xr6hSNrSZBmh2cti7NnZQUb2H7JOSqmKSdkwoywo+S6Lvs
-	nKXaYromclkTR7NlSYvij0AWmK4Y/jqFQvuLpcXXn9HcOELpI4mtVNm3/nLJwrt3Js6GhtvY6ah
-	AwxWlYI5ZXFW5bnsUpPN/vQSMw+aCqxeZjBzmZb1jZQgHzvUV1xCxbfCEN08J1ecnNv9CCcKJMa
-	5OScchHMD2JOtr2XcH8HwIgTRT+D3u5jmDNisZv7YqaO7POuM+nIkFpiwAdn5oeoxFl7THiL6O7
-	WGjAmpzqL65qY2g7kpC0tBGp+hJMDu/uwl6mttI07aXdGdaocXKJos5wsx82VfG16768Vty8aWW
-	/T4+T04PruWalPiyjvIVwwJ4ZAsZT2nT/yUR+yN9gDOvvn+gS2b6jXZKNfrT2eT7/ewtQgkdegs
-	95a46aSUY57oTV+7AYup+6Kgj13hdL7G0r1bWvJHq9q6MYtxCLAnsyt7eH9WTSEOyVxXaTHIge1
-	vGXHm7dPq9GiK/Z1SWqVqvgWBtxC6Rf2V42h8IUrputoBG0ZkG0BJhxgtCdrZ8i6EhdDrBFpYVu
-	CsXWpAnH3nktKboTlKUQ2kwUa7rcBHYHpoyc=
-X-Received: by 2002:a05:6000:4283:b0:4f1:5210:8d0a with SMTP id ffacd0b85a97d-4f152108ea2mr3865646f8f.2.1798148053678;
-        Thu, 24 Dec 2026 13:34:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798148060; x=1798752860;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QFoVtcC81y+PGieoWMq6zntgbSBYp2ZjLbOxGzZBtgc=;
+        b=XZOuX0G15qUPA7vmQVy8PCpLFgP3T/akSGLx9azzFg4sjsOUlQvrI104PVthgO3Mw9
+         6xPPboMCE+2N4vxh3WCI6AqxZTLik1QPiYz9mxOPoSO7xBjXftlSGR8iM6rTtjC7w2IX
+         Li1eVzO7g1NKMLsC4CtZHxgzcrcGNtxKk193mGaRGeYod0K5Z8y4O33nGYF/M/TDqNKJ
+         RUF/3TX35UOPXBzSQwHiqrEiGOjeyNtFcXV/4qssJvocIWL/i0CnQ3v3YIgfN0mbPsfk
+         3XBFX/xoHe1ddmFVPwN5Nkh+awqWdEH1BJZF+BvqoLUcC991N6kesg0R0q/LOsD6l86w
+         3OAg==
+X-Forwarded-Encrypted: i=1; AL+hErFzwGmkh+RFUmWw5ql0C4V0zisJHEmF44GdlyteMf3+kZbCfhXOZxVa6MSSeRy1qmx7kM7GwAexOJYPgA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHe/25X0v2AsQ/BG5is6nDUnST+VubSAmzr5XQHL/y5VEWpHRb0
+	lzTy4xdBQIS04fMyfLLF1r5BGo7nVkJsIoYzozGYG/EBO6ARwPWWsNkA
+X-Gm-Gg: AZFdTZdGaUcNJGXJwQgUm668N4xWkn4OBdz5Y7PIdajnCWKd6uH4sDX+2xQARpgNvAN
+	2+KBCjQhJc90VSa6wm4A0TPpaIQYQCkCGbVufv+DyeWbfzpPN8DoPbPeQ+mFKbK45Patx7Y8HEQ
+	dsX/gde0gvYZ1Eb2UfA2AV33WRFjDc7J3Cl+La40nirhrwROP6J+GjYWOIgweauPceqV/PaQ1Gv
+	HpoX1QSf/K1Vf4mi+YIhN2wd9B9+LxSnALGWgmvFfF7Ul3IRwZKVPSD7f1qZQUs1fcUv8E74BeC
+	CgEgjKXkvVXkjv6/A60LfD3EGkOIWbkmsoSBnhRw09fSewBdMqQoXwBJxaONzfjW07eApzbAaYk
+	2uKwh7g3VRuBNkJWOIBarwIBDJdOSawLO+HTeRmaFsXwFbh4JhiZOFo7jcjQ0emm6AuUxcDOpMu
+	7SFvLjneHXlcLQjpJuzwlP5tsC5uHtCdXkv25Xmcd7f/+hoIGrvogeTFzb8Gz5DEIEQl6KpQ5Lw
+	rLo99G01aLaKTMmH+JaSgzlPQpSEklMHpe0SBuxMwijhr+6miZyGM+CMT+T2AT2PCoEeGvHRcio
+	r1owNvHTLScNypD6wpyD4R5OLLc3T8qVY6hJb73OW1XyMRhV9T/GskOl/56F7BzW7bBLurKtGXw
+	SKbqZA1tiU0TCB5fo67hXGZJm3ZMOHRcEaeY=
+X-Received: by 2002:a05:6000:2999:10b0:4eb:a977:cb96 with SMTP id ffacd0b85a97d-4effb7abfe9mr12765693f8f.7.1798148060418;
+        Thu, 24 Dec 2026 13:34:20 -0800 (PST)
 Received: from 1Z10 ([2a02:b123:8040:8fab:8939:85a5:aa94:2f56])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm32158359f8f.25.2026.12.24.13.34.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm22703787f8f.48.2026.12.24.13.34.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 13:34:12 -0800 (PST)
+        Thu, 24 Dec 2026 13:34:19 -0800 (PST)
 From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	hansg@kernel.org,
+To: hansg@kernel.org
+Cc: mpearson-lenovo@squebb.ca,
+	derekjohn.clark@gmail.com,
+	i@rong.moe,
+	linux-input@vger.kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	dmitry.torokhov@gmail.com,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Input: drv260x - supply missing Yoga Book actuator properties at probe
-Date: Thu, 24 Dec 2026 22:34:07 +0100
-Message-ID: <20261224213407.404758-1-mauriziocasciano7@gmail.com>
+Subject: [PATCH v6 0/3] platform/x86: Yoga Book headset detection and haptics
+Date: Thu, 24 Dec 2026 22:34:10 +0100
+Message-ID: <20261224213413.404893-1-mauriziocasciano7@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ayys1-Mdc1o_huii@google.com>
-References: <20261224022339.1755098-1-mauriziocasciano7@gmail.com> <ayys1-Mdc1o_huii@google.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -100,28 +101,48 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Dmitry,
+The Windows Yoga Book YB1-X91F/L needs a TS3A227E headset detector
+and properties for two firmware-enumerated DRV2604 actuators.
 
-> I would prefer not putting system level quirks in the driver and rather
-> contain them in the platform/board code.
+This series supersedes platform v5 and the standalone Input patch.
+https://lore.kernel.org/r/20261224015911.1697193-1-mauriziocasciano7@gmail.com/
+https://lore.kernel.org/r/20261224022339.1755098-1-mauriziocasciano7@gmail.com/
 
-Agreed. I'm withdrawing this drv260x patch.
+Changes since v5
 
-I've moved the missing actuator properties into the Yoga Book
-platform code locally. With the default voltage settings I felt
-both Shift keys vibrate, but both DRV2604L devices reported a
-calibration failure.
+- Keep patch 1 unchanged. Failure to add the optional headset client
+  leaves the fuel gauge available. The sound card still needs the
+  detector and the tablet probe does not retry missing clients.
+- Request pinctrl-cherryview before looking up the jack interrupt
+  GPIO. Leave trigger selection to the switch driver.
+- As requested by Dmitry Torokhov, supply the actuator properties in
+  Lenovo platform code. The built-in helper requires built-in I2C.
+  It runs before client probe and holds each GPIO provider reference
+  through removal. The unmodified drv260x driver can be modular.
+- Set the rated voltage on the two DRV2604L devices. With the
+  previous defaults both reported failed auto-calibration even
+  though I could feel vibration on both Shift keys.
 
-With the rated voltage set in the board code, both devices
-calibrated successfully on my YB1-X91L with the unmodified
-drv260x driver. Both retained their calibration through s2idle,
-and I verified force-feedback playback on each side before and
-after suspend. I also felt vibration on both Shift keys.
+On a YB1-X91L with a local Linux 7.4 build, both devices bound
+to the unmodified drv260x driver using the dummy vbat regulator.
+The first status read after GO cleared returned 0xc0 on each
+controller. Both retained their calibration through s2idle.
+I used automated force-feedback tests and traced each actuator
+returning to zero before and after suspend. On a further desktop
+boot, I felt vibration on both Shift keys. Regmap traces showed
+left Shift drove i2c-DRV2604:01 and right Shift drove :00.
 
-I'll include the change in the next platform/x86 revision.
+On a separate boot with the companion ASoC changes, the JBL
+microphone was detected and play/pause worked before and after
+suspend. I tested I2C client removal and provider reference counts
+with simulated devices in QEMU. I did not test the X91F.
+
+Sashiko identified issues in previous revisions. OpenAI Codex assisted
+with analysis, implementation, testing and patch descriptions.
+
+Base commit 47c288728a64eb14e1a8f739bcb6309dcb0173e7
 
 With Best Regards,
 Maurizio Casciano

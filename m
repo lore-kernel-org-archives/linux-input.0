@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798082545;
-	b=SiBZgKPPj2GTokEfMxCvjkDQ3i9rTMoQCyD+hYh+7699G5KEHHstK101imLqzaHf+YHz
-	 Do7xkowi0pavRq1qAd4QggMkHOFca7YfzgiZAkH0st1NEKkEuYtANKDVa2aGTKTKnzRm4
-	 iVPILloksUgdhskL9nS3lA8ChmGUfo1HnExK+El0hIgw57nSnHBp6noAiH/wuYYPwKXnN
-	 nGpTga+d2sLQGwurcALQSaeZ0hgSv1Fg1QVcZlqtXb6AxF1EeYsHkUI1nJX4YHeZf4B2m
-	 4dXE2DfRM6Mu+kt4erxRDTZcfu/zo2J2czwW/C616kTntF96+RNJ+llDXehqrlnjHmw==
+	b=LP7217JhNv6CrngrTv6LRutVCCfoOWffnaGVEvdjWy646oHIZekwD3IGQ4O96RPecOIA
+	 MsDk738nPEFpXlH4r9euVRFBLA0CTYaedRFqu/xXeOM6Mmoev1kuGpZyjlagbnvzWvuNH
+	 TNx6Hg3s/PWIBCkUsjf0Bn02eFJx5mmzFhdulPgrQeJfuCZRNG4Tx8KM8YliMn7zIH7bg
+	 /Sgfunphp87KNCWNtxPZz5xh0CnLCVImnVStDy624SbjuEuzur1P+zBIa8F+u9NLjDLcu
+	 9PoNfWW/JdKxePot8tsQ4RnUSiYSHVkhACgPgeImL2DLALspmI7wevWRAAmf3UAeFMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798082545;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=/ITS7sZjfZOeaCgY/TcWzmyLScVbgBjwZRFJK7x685I=;
-	b=YLT1lSPFVWgWqSYVMLM9dNGbYaqUEjeJzq05pPZuZ2+XWIL+7GB8de9kHphMlcKYK3Kf
-	 b2EOOTnC6uatVo12TXRVCtwTSvICqnYL87Db/JBnzfWOMM+1LZbQeGOBNNMy3gOdnPLAu
-	 uFbGpVDB4kq6FgiJ58FpvjxmOW2TsyF8j10W1fll9Bq1JuDFQyi/5EzCoek2aQ1BVAhiH
-	 qh9mN4aPLABSCaCPF8U7QnieQY+m+hJxqhD+slD7BdUX1wbmpXGcWg5WOG7KV9AecgWKe
-	 iyGDUMCAmiHwskaqcU3bDapHDMsNzkSnG2zaIi29MSC6eXXQbr8Z1nG0u9Yo3sMSvMw==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
+	b=QuNA5B044gmmcP+lP1xYCWvjpkkbDGj9eZH/1ejGk3p0SMgmj+x88VHrRshisIv1V9MG
+	 6XahfGEbf/BM2n/b9Uzsug2826mjPdT/vpAtNSH6H4FacIM9c+xiOb6C5h0u/GSliIJcn
+	 4UqFXTOwN5S0fo0M5bdgbVW/PPSlbK/0biG9tiRZSbMMoYkDdJBrkbtcifTb15TszJRWU
+	 pgx8tXG0IcCWYtD7biQxlsr+Mr2WEutFxIY8OeQ3qqTuddvzvHsJZ7IkplxuK9ptKkTJ+
+	 H8qA4TxbPZ4AWuqSANOydmjlm1Cx0tJkaZwUrLCnSlXaZRxoPMicAcfFMl4QTxAHKtg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n4YI9BP/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJVDYS6x;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DB2606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F76606A680;
 	Thu, 24 Dec 2026 03:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4YI9BP/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJVDYS6x
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082544;
-	b=xxdPeW7dI6Kwh6NblNzQC98Kw6b2VsJ8QkJCcH8KxdhjJcqt7Ym/MCQaOLZTiL8sNB7r
-	 9jFS2N2loPvN6kMf3spvCbjGzr4eogng2qqflPbBBUGy8Gq2XhJrTmxyVZFfHYWoMeXsT
-	 OxGOcv70Siyl773nZHcVilmOuLe2RING4k+0PEOh7+I9C/mRrwK+9NP2yBKiSEAXvaR/Z
-	 u9AtJ+kwhUV9NuOa6GV6nocXsNGVFhTNtn6iWV1/sm6BrIJkg1+FDNKfOtw5rwhw1f9t7
-	 GoMnI9/AVF156GWDb7LgLS1wVUp432z5wugCe97vZThyOC6hJB/OxJwF7Ea8OK/ibeQ==
+	t=1798082545;
+	b=KKD3pXwjq8YntiXyx5BYlyPdKCJdx3Kpq9+iKSSTOJAzY/Y6LnEcDiK2AjsS0TCfQSjb
+	 Xjzad+kJXQns4b0Fosnf2HFq045P+KEMr5DAQdn7gQ3fAbDKAPEtR3ScrP+GU5K2yag6/
+	 SG8umBdQ+DJNrc0Xevxc3HrIV215Ba5nd7fo0IE7pbBLWKcIOjILwEYfVi23EPAHL4YZS
+	 zk9ZU+SdAChppSUSL6W7WyqO1iSDM1EaIO9Nc46aa2KvWyySYlGGI/PAlZ1VESqddqmxi
+	 skPaWpJCb2At6s++feJko3sYKY547uz6O9IOHpCSOK+9SS70hgI+Qu7UVBwwWvVBRiQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082544;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=/ITS7sZjfZOeaCgY/TcWzmyLScVbgBjwZRFJK7x685I=;
-	b=eN9wsDnLY/uF3w2UFLL3TawM4d22laX+rwTSbRUPAA+LSSxzx22+B8Mcrfhg0gGfeX5/
-	 MLkhtjM6RebdnREZdqDYv8dw6h97JP/wEG3T1tuA6+YWu+N5TCeCnSZWJ57LXcct4s/Ea
-	 osbvWW2V424IYSE9/zXffLbBBoWameq3/scdqMpFELsoq+T+jhSTW4t/GdUbgMA2pyMxf
-	 5E5wTS+3TJ5LaW5Xx86V8A6Kt0UX0kdP5id5TVTp4xPoiEe3aRuDHi6cZi1r4dnYneu7u
-	 gMtfnER8Bk2zf+KO36NaarTSpe3VE/Q5vfe8yL47xlcMMe4jRkGxd9t0ZqJZKcSY+OA==
+	c=relaxed/relaxed; t=1798082545;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
+	b=DFVtBspYMciLeRJ+gcqbNalbZP/WS5tMyXJG2a38VCQB4DdyFGiSmR/VP5u/HkHht5wh
+	 mxJ7HKrDEyZt9tbVRqt2p+nXAptrJXgUjCVYJJjWLjCgHIYS1OIazswubACB1AI+46M5i
+	 7uXw/EwwyHp4rbk2BNzMJjm0bWzVGp7HHgg2KHYoql6vJDWqQLoQXuq81CwSFjpiwpMhe
+	 ES5Z0A6n/F6o286B+f60sST7nv4AJn1NQwIA/H5gFlKd1nLd2umEQKZvoKZ11py4cf1Bj
+	 FUVPFFYU5WaSjNwHY2k5G/QXWQmVmU1K9NcUcnBAcTjuAlNglqa2CAhTBcQCdSFkcHg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B63A1F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id B8B931F000DB;
 	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082544;
-	bh=/ITS7sZjfZOeaCgY/TcWzmyLScVbgBjwZRFJK7x685I=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=n4YI9BP/n7NM8vxrxoG0S0zYw4doULA96YmfMgWyYiDkd2Uw/ZWcnt5K4YGeeBbA0
-	 0I4IgRDFjj1VfE1+Ul2rVtgnxjVqM1r5qRPXEeqO+2wcwgaQZ2jmU25QcmBBtxE9OL
-	 kN68iPC2fossJ/OdLTolaXgT6sFTWeOIyPiwu5p5Kv72GKGb2rLAdJWEHNrMZ2onl9
-	 eWzHf3UYQ/KmZ07bDOLlvvNku/wePkvZvMD2HnkE6+VwrrbduI95hgOpaj18GrjoDV
-	 Lc+ii636gLZtDqHHxExeEBNBbMAlsyTvgk8I/MsFYd80C2zYStjAj9lIpx16zKqlJb
-	 neKfXNpEu9Cww==
+	s=k20260515; t=1798082545;
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KJVDYS6xXClkXBUcpDF1U4LZbmXWaFEWCwfKHWljAyUcbjsMBSFonyHYagvfHjbrX
+	 +2EFpVEzjKmfBhNQeZVjgv4jq4keP/jVRlIgwmocxH1wPb4MtEBazv5G9pZBBIUBVf
+	 mR5mXSIPZeRHV6LLOqk+jab/8guYPImyVHbXO13fLC//vpxWyFKCk3m+CETAsGTkBx
+	 2vW6cQr57bkvElDMrqKff21ZOZ9vgnMt9Kp5Iwz1luhvuW0R+PbYCvFHY5kFV7p/1O
+	 VcjICLRow573bdKksNn+9NRJq5kchyZfW+rzEBIeClIMvA1y7Nmc3rqhE6kPVKejon
+	 y/PY/6d/VfBig==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CEE84572ED;
-	Thu, 24 Dec 2026 03:22:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4AA22572F4;
+	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Subject: [PATCH v2 0/3] Touchscreen wakeup for the OnePlus 6 and 6T
-Date: Thu, 24 Dec 2026 03:22:22 +0000
-Message-Id: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+Date: Thu, 24 Dec 2026 03:22:24 +0000
+Subject: [PATCH v2 2/3] Input: synaptics-rmi4 - keep supplies on in suspend
+ if wakeup is enabled
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,12 +84,9 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WPQRKCMAxFr+J0bZTGWsGV93BYtBAlOhamBcRhu
- Lstrl2+zM/LzywCeaYgzptZeBo5cOsi4HYjqsa4OwHXkQVmqKVEBKvAv1jB2zxp6OBYqFzlJ3M
- oqBZxqfN042kVXssfh8E+qOqTJSWsCQTWG1c1aZRw72jqYT2BKFOo4dC3/rPWGmWS/W0wSshAW
- q3RkjJFrS/k4lM7bkW5LMsXNONe7uIAAAA=
-X-Change-ID: 20261122-b4-rmi4-wakeup-5948487a39ed
+Message-Id: <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
  Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>
@@ -103,84 +100,89 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=3322;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=2595;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=trtmBuFiqdxRzumTIh74/wn0XnGvvVFVruDq5X3xXU4=;
- b=jU/dB+V3q1DcNp5GdgZ/yS6ZrEVWS1TSYTl4RzRUrdxrI2h/40gPaLEs01ftFelWMe1kK2FPJ
- ALfPghBknB6Cjb0F+PO6ZUxrdU3nUkpBLASkUgXfZ1OXywlDsZonSYz
+ bh=C91/m+vYOhdtXw6LqOAO2w5SGlQULfjQ00Gzo0vASnY=;
+ b=nJSkGGP7v86uXYwmo+Y3WqQ8uvYNbq1hUSpzSjY6xNPFi1QtynpH1C5Kg82sRsKoeWACDGPK5
+ xB1Nka79CRnBTzg3krOzKEiFKMYfIYmR01Md7lQO3PKLeO9Cr5kaMsN
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
 X-Original-From: Erik Peterson <emcp@enser.io>
 Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-The Synaptics touchscreen on the OnePlus 6 and 6T is meant to wake the
-SoC from s2idle. The I2C core and the rmi4 driver already handle
-"wakeup-source", but rmi_i2c cuts the controller's supplies in system
-suspend right after it arms the wake interrupt. Unpowered, the
-controller cannot report a touch, and on these phones cutting the
-supplies also raises the attention interrupt, which ends every s2idle
-within a few seconds.
+From: Erik Peterson <emcp@enser.io>
 
-Patch 1 lets the rmi4 binding accept "wakeup-source". Patch 2 keeps the
-supplies of an rmi4 I2C device that may wake the system on in system
-suspend, as edt-ft5x06 does; Loic Poulain posted the same change in
-2021 and it was not applied. Patch 3 sets the property in
-sdm845-oneplus-common.dtsi.
+rmi_i2c_suspend() arms the attention interrupt for wakeup through
+rmi_driver_suspend(..., true), and F01 selects its wakeup sleep mode,
+but the function then disables the vdd and vio supplies. An unpowered
+controller cannot report a touch, so the wakeup it has just armed can
+never come from the user.
 
-Patches 1 and 2 are for the input tree and patch 3 for the Qualcomm
-tree. Patch 3 needs patch 1 for dtbs_check, and should not land before
-patch 2: without it, every s2idle on these phones ends at once.
+On a OnePlus 6T (S3706B, falling-edge attention GPIO, vio from a
+GPIO-controlled fixed regulator) with the touchscreen marked as a
+wakeup source, cutting the supplies also raised one attention
+interrupt, and every s2idle ended after 3 to 4 seconds with nobody
+touching the phone.
 
-Patch 2 changes the same lines of rmi_i2c_suspend() and
-rmi_i2c_resume() as Roman Vivchar's reset-gpios patch and v3 of Konrad
-Dybcio's drm_panel_follower series, both pending; whichever goes second
-needs a small rebase. Konrad's series turns wakeup off for a touchscreen
-that follows a panel. The one on these phones does not follow a panel, so
-it is not affected.
+Keep the supplies on in system suspend when the device may wake the
+system, as edt-ft5x06 does, and skip the matching re-enable and startup
+delay on resume. A device that may not wake is powered down as before.
+The cost is the controller's sleep current while suspended, which was
+not measured.
 
-Tested on a OnePlus 6T on v7.4-rc3 with all three patches. With nobody
-touching the phone, "rtcwake -m freeze -s 30" slept the full 30 seconds
-with no attention interrupt (8 of 8), and "-s 600" the full 10 minutes
-(11 of 11); without patch 2 it came back after 3 to 4 seconds, one
-attention interrupt each time (3 of 3). Tapping the dark phone woke it
-18, 100 and 413 seconds into a 10 minute sleep (3 of 3). With wakeup
-disabled the supplies are cut as before and it slept the full 30 seconds
-(8 of 8). Not tested on the OnePlus 6. On next-20261221,
-dt_binding_check, dtbs_check and a W=1 build of rmi_i2c.c add no
-warnings.
+Loic Poulain posted the same suspend and resume change in 2021 [1],
+together with an unconditional device_init_wakeup(); it was not
+applied. Here wakeup capability still comes from the "wakeup-source"
+property.
 
+[1] https://lore.kernel.org/all/1637085699-1914-1-git-send-email-loic.poulain@linaro.org/
+
+Fixes: 946c8432aab0 ("Input: synaptics-rmi4 - support regulator supplies")
+Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
-Changes in v2:
-- Patch 2: add the Fixes tag (sashiko-bot), credit Loic Poulain's 2021
-  posting, drop the code comment, say that the current drawn in suspend
-  was not measured, new subject
-- Patch 1: the changelog says what the hardware does, not what Linux
-  does with it (Rob Herring); subject "Allow wakeup-source", as recent
-  changes to this binding word it
-- Patch 3: wakeup-source with the common properties, before the vendor
-  ones
-- Move the test results from the commit messages to this letter
-- Rebase on next-20261221
-- Sent under my real name; v1 went out as EMCP333
-- Link to v1: https://lore.kernel.org/r/20261122-b4-rmi4-wakeup-v1-0-1b662be4a9d6@enser.io
+ drivers/input/rmi4/rmi_i2c.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
----
-Erik Peterson (3):
-      dt-bindings: input: syna,rmi4: Allow wakeup-source
-      Input: synaptics-rmi4 - keep supplies on in suspend if wakeup is enabled
-      arm64: dts: qcom: sdm845-oneplus: Mark the touchscreen as a wakeup source
+diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
+index b0b36ddb2760..b522f2fd73d9 100644
+--- a/drivers/input/rmi4/rmi_i2c.c
++++ b/drivers/input/rmi4/rmi_i2c.c
+@@ -296,8 +296,9 @@ static int rmi_i2c_suspend(struct device *dev)
+ 	if (ret)
+ 		dev_warn(dev, "Failed to resume device: %d\n", ret);
+ 
+-	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
+-			       rmi_i2c->supplies);
++	if (!device_may_wakeup(dev))
++		regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
++				       rmi_i2c->supplies);
+ 
+ 	return ret;
+ }
+@@ -308,12 +309,14 @@ static int rmi_i2c_resume(struct device *dev)
+ 	struct rmi_i2c_xport *rmi_i2c = i2c_get_clientdata(client);
+ 	int ret;
+ 
+-	ret = regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
+-				    rmi_i2c->supplies);
+-	if (ret)
+-		return ret;
++	if (!device_may_wakeup(dev)) {
++		ret = regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
++					    rmi_i2c->supplies);
++		if (ret)
++			return ret;
+ 
+-	msleep(rmi_i2c->startup_delay);
++		msleep(rmi_i2c->startup_delay);
++	}
+ 
+ 	ret = rmi_driver_resume(rmi_i2c->xport.rmi_dev, true);
+ 	if (ret)
 
- Documentation/devicetree/bindings/input/syna,rmi4.yaml |  2 ++
- arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi    |  2 ++
- drivers/input/rmi4/rmi_i2c.c                           | 17 ++++++++++-------
- 3 files changed, 14 insertions(+), 7 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261122-b4-rmi4-wakeup-5948487a39ed
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
+-- 
+2.56.1
 
 

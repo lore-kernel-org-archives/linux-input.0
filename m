@@ -1,64 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798143153;
-	b=THG1CGDaTL867UQWjZ7fGG2t5Jhw+Ho+OR8Fo6ogEcdN/AzxRoJ5IsKtWLcRaRcGGqmE
-	 PA55JOhCX2BiubyyD+vdROxIvFGye1FLsEJf/gJuSQxxLz06bVplRTnQ7UtzrHQXleAaz
-	 OI3GhaaQbMa8afVwxUR1U9kvM5MbjJRLg5/UtYBMQ1xSfJvHIwrdsCX6MgZxk8aORhVsU
-	 FkLE3FLJmjUCxOCIBd4Bsbk/EHwZ0WJGEfIEtUoZAUrc6wGXMPCG6tcjrpq1q2dMv8/py
-	 R9UkebJ953daE2XSQdMD6axw4OBqdKCqEE9fwkx8jgqg21MQKHDpyRUlddB7KX3Y/Mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798143153;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
-	bh=P7gt+DsL6uX5EbtTsQ11inWqBrfcsGM2uZ9SMG2p3oU=;
-	b=MUYXtnnIKlp8lyQOKPZvSHNbny6KfW+43xQwDPiNzaTyV6/JowwTm1jeL5x66+mN1ux7
-	 mZ7s8skKGMsXWAbmaKSPD3OTHkHGbCIDHwRGS8plkFMoBOwo3Q6v5+X6SU70ktePi+LR6
-	 aIHLJOPbGFFVHBDj8TH3G8S1BovBedZXD1udPSAyT/MeLiCO9Tq2otrJohG0tbTzB+e6H
-	 XPNvj0pgCcYSkxMoxS4xyuYCGps6UXSpgKzrP8MNhC0HHpc/xKIwfd8KBL4iJO3UptrLE
-	 JNoyG/d4HRKH+HzlHwc7I1oyrqEF4eFnzaqRy15IVcvfJMTj6VA7Te8D3+IF1QL8Hyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=PHkw3jGv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.50
-Received: from sender5-of-o50.zoho.com (sender5-of-o50.zoho.com [165.173.182.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798147027;
+	b=4hvipdLJju+r8moqdwJBYhDtHVFzb9FDg92EycXtQnG8KewIO4rosP/OQT3pRSfLKkcL
+	 CfBdsxKy6sd35XwDPEv8CiziApR1PWFU11Ro/WuVFheyWqSOUgA0aJiRJkQboE6OJBMPv
+	 +1ufqieoVpJaGcVBbIKZN8NqHKqlgXT10Q/DoWoKWQYSmQHPuj6gyYOPkP7M5dLc6hrO9
+	 Mgxzdq8KcUA+4xlXkqfkDEdl2pyq8q+rYiNRbdlNViD/xjt+29MNwRoD8ReIfaywXpmLy
+	 6RlummeWKsW0JasV1XvGFkusfeEHl5Lz6o67zFH6aiMcp6tvd+uJpAEnEw95fCk7hrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798147027;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:X-JNJ;
+	bh=FGnlAdC6uznceIe2wV5g8tFon87YrHvkfmKLtDiiLrc=;
+	b=wMCyTpr3oOzlbbPZiapaFoNHbacQNwp97zZZIthi/SJEYazZYUSb/K8WzrFnX9ZCtUyh
+	 h0wz4xr3UEm20rfElMZq4wnKFDiiECjJq1uj7vyiBpcBjnMuNke0KCyjyy0PYJq0oB5Pq
+	 mAMkJ+mrPoN+g9VfM01ayW0CeUUWWpICvPxaV3sE5VIBYX6ZFIAcI3i3rbpT0zEF5uC14
+	 RSTfUodGL2EODIulOsM2QODX+iy7w1Uy0cV7A9F+C5DZrBA5Uk8AYV7yh1z/B4vzukkQ7
+	 ZWgcZrxvIMofiBFeYUH7YzG6toSdXbDSRd1uv+Dy+LcUTEbI17LHgcwogyeefTNC0lw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b="H6v5Sa/n";
+	arc=none smtp.remote-ip=57.103.78.53
+Received: from outbound.st.icloud.com (st-2002g-snip4-11.eps.apple.com [57.103.78.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD48606A31A;
-	Thu, 24 Dec 2026 20:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD48606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC6F606A31F
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 21:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC6F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=PHkw3jGv
-ARC-Seal: i=1; a=rsa-sha256; t=1798143141; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=cXbcQXPBmGSm5uJzJl5vI8GastYY5tWGtQZ1w/jzUkazUNHD6YZQc9fO9CNXsjjjWWYsz62ZG+ohyABlefu+Xb3Rzrdt2J8xNjeUv63FwbYfaHHWI2q5RE4lsh++Jx5UDdV4dxUaJyEvBNgYCgJukGHP6BbWWAUChXJ59yPVymQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798143141; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=P7gt+DsL6uX5EbtTsQ11inWqBrfcsGM2uZ9SMG2p3oU=; 
-	b=LTS5sAy3KhgjHM8nVPVVsYEEsjdTUnvOx201c68L2l0Oxy/O1skIXI38mAWyyYXGwLAb1KMUH1MdhdArMzB59D1VKf+e1ZaWzWq766PdWZViz2+SbIFYyUjYkyogWuawxlZzomYFep7DE153zmbgxzxLmiVDqRqIDyPgpTwgDMc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=PHkw3jGvcZUwcBT/nzSPqZxjw6S3CPcCdITerTkKh6ewNpZUQTrIgHhvYqGzmE702jtOHKbYoujnnhbaSGU5lTFTIQ5JzwvHXfBcsJvitYJyKKQkYdbE/IGMsopzz449kwYIKYYS2a6gMihujeta6xiiKTb4ux2BdajLbIFW1Sk=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=P7gt+DsL6uX5EbtTsQ11inWqBrfcsGM2uZ9SMG2p3oU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798143138491337.8615512345625;
-	Thu, 24 Dec 2026 12:12:18 -0800 (PST)
-Date: Thu, 24 Dec 2026 12:12:16 -0800
-From: Brian Mak <brian@bmak.me>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Sofia Schneider <sofia@schn.dev>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, Miffe <miffe@miffe.org>, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] HID: hp: Add support for HyperX Cloud Alpha
- Wireless
-Message-ID: <ay14zJFoSud56Tpv@bmak.me>
-References: <20261224033418.3235929-1-brian@bmak.me>
- <20261224033418.3235929-5-brian@bmak.me>
- <ay1Hby9B7oKRJ7JH@pc>
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=H6v5Sa/n
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPS id 77B1D180036C;
+	Thu, 24 Dec 2026 21:17:01 +0000 (UTC)
+X-ICL-RepId: 01a2a9ea-1a11-78a0-aa3a-626047865fe5
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798147025; x=1829683025; bh=FGnlAdC6uznceIe2wV5g8tFon87YrHvkfmKLtDiiLrc=; h=Message-ID:Date:MIME-Version:Subject:From:To:Content-Type:x-icloud-hme; b=H6v5Sa/ndguC7ualnIeG+p+e6YSBZzxXD1vZs78gu6uEnm+6wqxElHgzwYJYsTBEiRU0jpUcdwZVDbYjfGtXke5DnHCd00lfZZLKjGYXnAbUpl2y9LxpSUWPJiKq3rmfYE6FyLk92QxfeS3e/UVcreKxzOFAdsxvvBFBaX+5U5Mln3Hdunasb5EvgXQVBV4vbJP5yd+QEqtNkATk8VEskpiK/a6kXHyG6lMfmGDn/MXcebt3vm0RFjRvixLmKYxAkIlu3uQQwTUGCN8rum1o1Ji2BpNIdDlKRmxwJhGwS1BuGSBoeDcZumZ30fA6SaIGAWBP3roJsRBEttwt+IhmQg==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPSA id C6FC31800234;
+	Thu, 24 Dec 2026 21:16:58 +0000 (UTC)
+Message-ID: <266c5a1b-0c50-4e1d-adff-764f32369a3c@dxdmail.cc>
+Date: Thu, 24 Dec 2026 22:16:57 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -68,64 +56,75 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ay1Hby9B7oKRJ7JH@pc>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.138.61
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/5] Input: s6sy761 - add support for ST FTS1BA90A
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+To: David Heidelberg <david@ixit.cz>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Andi Shyti <andi@etezian.org>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, Paul Menzel <pmenzel@molgen.mpg.de>,
+ Lukas Timmermann <foss@timmermann.space>
+References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
+ <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
+ <66162021-5aa7-4b6f-b111-af68784b4613@ixit.cz>
+ <32e1eeec-6e3f-47d7-996a-ffa3ee75f101@dxdmail.cc>
+Content-Language: en-US
+In-Reply-To: <32e1eeec-6e3f-47d7-996a-ffa3ee75f101@dxdmail.cc>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Info-Out: v=2.4 cv=Arh7T+9P c=1 sm=1 tr=0 ts=6b2d8bcf
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=_Rz6fQ0WGzhFMRq6gyht:22 a=ieBkkJByFytZHkWINmIA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: NIZ5bTro4Stn5H-Xtt7HIK6-fm1BRuUW
+X-Proofpoint-ORIG-GUID: NIZ5bTro4Stn5H-Xtt7HIK6-fm1BRuUW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA4NCBTYWx0ZWRfX+Nd4uDX8SjNX
+ JPsto33LVf/4Ng0IM9Aj4nzPA+FyDWaEoSs5ErsstEbQe+WpeHWSYBqlrQYMnr0i9U0LyT1Pt72
+ OALcPAuf4IrLjYiXO9m0aNh073YqUVwaKB82AjoCIffNP3vxrrGvNotDChazywTvi1Jd73IBIMb
+ Pn8dz+lTlEFNV1K+zM/BFm3i8kfUFtVgnqq2XgpXR3+ils8IVUkhRCswi6kB6O29GNHORVReuDz
+ +hHRFy9eEdrNG1XZ/WNQB9UlEwCfx0EkyL01PB+9sIp0q4YX9bItHU84ftxSFuKU8j1neduKM5G
+ 6eQA8cccSnK3fqUkx15AMxzWxSsSeYhHoUuAshbmkK7I2bqkGPiK9z2CwzSNEY=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA4NCBTYWx0ZWRfXyoTNByadH0yK
+ xXP+BHKMArxfjMLcwIGWpUIQEjXO0NscDw2f/1u2mICrqxheps46MO056WiyGJcUk0qGAzvYV/M
+ u8SyMUZ5oCkFSjs4bIlfGV4cijDFGyE=
+X-JNJ: AAAAAAAB5mgWGBOnPgK6iHMRo3nJZmIt2GB75er/ctwslXrolEzyR6c0Ya8sUKl9ushtZg
+ AWJOGZ9kvZSxEhru7vk+MaxG2LTkNuLrABIFo21S8uKzFwIlLqA56VL2SF5ZyZaO5cZPKv
+ AdM3HrlMc78TZAMyhfFCH7aB5sTAYozKCwFWWhQ4n2Q1g0vJEPn0cRENybrjZS6RPgDyHH
+ EFJSUPH2ERHMJ9Cjh5AD2WkTWLnoc3jJg0i8h7UHJF8R0r5lJaE0VcpIcQNb3nOuu0uBxB
+ 65xBCqtfMcwKE/fnsJIQGBIoRUl1kosoRw7RUYTH7UuIRT5h6+BDtuuAmQrT+e/S3CyGdw
+ 1KTEkVjP3R8PkBeHyWxaluZ/q8rpflAN6SwAHE/Ov6os+zM9Hi35IlkJTSeRPn74VyqVb5
+ R52eWa11JNid+//XvQ97zc6fORa5JAbs8rqGD+c7pZqB1cfAmC7WQ+rX6GsaqosfQlcQ3J
+ sBB1MTCCQe2s3BOBij+2Dtk7CT7PCPiBfLmseuQ/ewNB1Y8G+FoWnS0ef3w0kaWzvhIA8C
+ 0BdYrjZbuDzM9j/vEdEu99a+5OvFQe/AC0A/KkaUZyGKAsuw/K5n33/QEP/SuwuFNR6C4t
+ 3Yhq5YgzHJrL3RgaMgvO8VuwzrLQ+pob1rcAlmZZsr29SxAT5yYTvlKTdkwNkXxmt1j0Z3
+ ST+iO22jObj7Oo8CQresm90TCwMGk9kyjJb1Xl2zmmdB/Y/ThszzPMzSgnU6vL/sMizBFz
+ oAOzNB5PJvkqlutQhXg4qUzr1xV+N3p7zCs5rqVp4O33WHCegqP9gnjAFn0rF130zKy2JN
+ Awv/2w1bvONKUSNn+lY+quXnOTXTJ0pjTJW9b1HQIgJKYnWa694q8iB0PRC9f5PcdxT/Bh
+ 0rpDNfYQDAPIHtbmD2sFxb2jq1LsZ/5yp15fvOlLCAGOvvnWisYGLoK+PSz2JVMNA7Ahx+
+ nRvtqGRPX8KNcx1k9v6XtsOFzrmgFPFKUrsUHzPbJSO88YTF2qy4BuZlawrOW/xaUz1I8B
+ dNds71wC8zc1FsOghUKkDM3+0pNHcAQysYLkhC/rVFkyIFLouT+hmMtGlyf4nRvbVFpx1r
+ UpWRBDw4qjakSI7TghItLExdc4FUDPV5koCSJvvscInECJ4v8WJoI3sN6UA2/3hhFW15MN
+ aDxfuv0VmODIqUsFBYcGDUXLOwHdI2/QaXGyN7Rnrkz0qPn2j8LXCN9Eg27onTeZHBktu2
+ RNiZNjO+IezAKk3lgP1x8AZG0bzcS8r/dlyek3HE+kRX4hNBkuHj+7XsJZIiNX1ZNju8+R
+ Mi1wc3ODiemzbFhMZaZBcDiV5xBJ1JHtNLSA7aqKkGjzMu64JDQLRxWrC3icq9FzW9kgR+
+ en+PrUVIrI4437KpaYDvr5M6SfyIFQ==
 
-On Thu, Dec 24, 2026 at 06:25:19PM +0200, Stefan Ghetu wrote:
-> On Wed, Dec 23, 2026 at 07:34:18PM -0800, Brian Mak wrote:
-> > The HyperX Cloud Alpha Wireless (03f0:098d) currently binds to
-> > hid-generic, so its battery level and charging status are not available
-> > through the power supply class.
-> 
-> Hi Brian,
-> 
-> I folded patch 2 into my v2 [1], with your Co-developed-by and
-> Signed-off-by, so you can drop it. Patches 1, 3 and 4 apply on top.
+Hi David,
 
-Thanks! I'll let the maintainers drop patch 2 on their own, unless they
-explicitly want a v3 to drop that.
+> For v3 I'd wait up to 500 ms for the chip to answer, and then up to 100 ms
+> for the boot event. Would that work for you?
 
-> There is also an earlier patch from Miffe for the same headset, in
-> hid-hyperx [2]. Only one driver should claim 03f0:098d, so it would be
-> good to agree on where it goes. I think hid-hp fits better, since your
-> patch 3 already describes the protocol in a table.
+One correction. VDD only stayed on because of regulator-always-on in my own
+device tree, and that isn't needed. Without it the boot event comes after 21
+to 29 ms every time, also after a real suspend.
 
-hid-hyperx appears to only contain mic mute button support for the
-HyperX QuadCast 2 microphone, and Miffe's patch adds battery support on
-top of that. I agree that this driver is probably a better place to add
-it, since it already has battery support for another headset.
+So one wait of up to 500 ms is enough for v3.
 
-I wonder if these drivers should be renamed, so that hid-hyperx is for
-mics, and hid-hp is for headsets. Maybe something like hid-hyperx-mic
-and hid-hyperx-headset.
-
-Also, IMO, the HW mic mute button should be independent of the OS's mic
-mute status. So, I'm not sure why hid-hyperx would be used in the first
-place.
-
-> I ran patches 1, 3 and 4 on top of my v2 with emulated headsets (uhid).
-> The Cloud III Wireless behaves as before, and connect, charging, level
-> and disconnect work for the Cloud Alpha Wireless.
-
-Just to be clear, you did not test the Cloud III Wireless on a real
-headset? At the very least, I would like patch 1 tested on a real Cloud
-III Wireless, just to make sure the HW doesn't behave weirdly when
-switching the order of the commands.
-
-Beyond that, emulated testing is fine, since I don't expect the Cloud
-III Wireless' behavior to change otherwise.
-
-Thanks,
-Brian
-
-> Thanks,
-> Stefan
-> 
-> [1] https://lore.kernel.org/all/20261224161627.2452003-1-stefan.ghetu@nxp.com/
-> [2] https://lore.kernel.org/all/20261125012602.177917-1-miffe@miffe.org/
-
-
+Best regards,
+Nizat

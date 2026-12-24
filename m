@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798073974;
-	b=aRQow6yTY1lEFucyFZSYDjDXu+6l1fedc5sjZRDO8lmrLpHC5OqigLdBuZ/ZMpKYEYWE
-	 nCuS+rfLvT5UbdtyiNncgFVRM3GdNHNYjb8E9ocjfamhhCCsiUWnIIZjOE/Ww3mHZ1Dy3
-	 Kct5XQ5zAWM+e4u1dqvzmiu3ioJZMkJNvBzIug2keWbAzdIYW/L5rmEmowqOr+LZ05ubG
-	 T4cCI4wsrgFhc9U5ib5xqgAFngTklCx8gKEBBGwuShzqMjNniWKGAUmG+1v+lhSKYQZ8f
-	 m41gPQSabDkGzkn6nQtdORzvBSO7Yh+CFb7dRRMlacx8BEYqawV26OXXDNF9tAbHjXg==
+	t=1798073983;
+	b=zgL7eNdU3cWA4FwBx6+zZhr7Y1sZHfyJho1rAeyqLhJXnxgO31AUREk1UeyCmtpQRivz
+	 oktH+HdtRW80qxSySnBSX+gEC5yvoqOmG4VbPcip/SoeBFgCoebhv6K5EjUYJ7tLX7DuE
+	 M7RQEBQOIauGBVUGkFjUq8idyhobWFdraHdQNa1gR7t1+rFaAfNwNJGo3i20OA3xEE/wN
+	 9RSknwPzIE1FfHcSWdMkOJjZqgTRKTSy6KyloKuUer2OOKSvX4xfgdVSqQXGrbxRW+HOA
+	 CPyBUu593ITUz+QJJbfBOC3kvpcx+PrsE26FSKZ7hE4+M8L9rUJvPPT8Xn4RBZaAWCw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798073974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798073983;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=+KQbatu8LoZ3ve6/dTYvp1oGSxlW40QE3n2yDD4jOJI=;
-	b=T+xs89dUjrfT9tDqce7VQ8jy6CgUcIlCUe0UfGZqxNeV7AjCK+Arj4EMP982WnF7WTdO
-	 VMO/DGS04kj0V0T8K1tEdPN3zFJT5eoN1ofmsEXTzX4Kvf4YP77iKExI0gfFJ364LkNSQ
-	 rP4JsN7t/GZFPIN7acqOgZmhktj0SGJBJJg0hVGN4vVrH/IaSgw9N6vdBPCPYyGNSDtj8
-	 arX5V0NOoEc4QGRMKHVE8aAXh76SRzWj+Pdbyp+2L7jV3NtZ63jrYmcLO5aMr7RE3Gdqt
-	 BXZa2r3YXvSiuXz/O7Arwwjovg74nn2wDRfFYzpDu+vrU49HpnX3teIqCysTR+YhJCw==
+	bh=/BBN6GOhHh0ZLjgii5UInlJYq0V+I1xZ3kU68T4E1Sw=;
+	b=A5kEt8d3SZsI2bU8zIoVGKJ7cr5HSK8cFQeVgsmqJCSyH62gNIAV0o0z7CJ5jFGccuZP
+	 q6cKRQFFbDp3BBM6fKFV6tniezUDFjetosVu0HCgr469QIl4TUQOmAPOMNXiIeuZRBbze
+	 yhUn/3zdpas40bV7W1x+2I6mc+rtULJOuglhAjJht5CMUTudhY/F4AOS960lj18HbXrXc
+	 Lo/oLRhKtPtKsopnVjhbRqMnsiWIBvbUiMkerGg7emqaBCXtrg2vB08olx+Mklq1cH1sR
+	 3UJIb/hvJRbC6HTFv+zkZaFom9tgQROxKA/+400VGGhqfEv74FXFlGjGJ0oslkU3tYg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bmak.me;
 	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=ROd8DiuH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
-Received: from sender6-pp-g120.zoho.com (sender6-pp-g120.zoho.com [165.173.180.120])
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=fN4mW7Tm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
+Received: from sender5-pp-f119.zoho.com (sender5-pp-f119.zoho.com [165.173.182.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38900606A31F;
-	Thu, 24 Dec 2026 00:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38900606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADA7606A31A;
+	Thu, 24 Dec 2026 00:59:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ADA7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=ROd8DiuH
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=fN4mW7Tm
 ARC-Seal: i=1; a=rsa-sha256; t=1798073941; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=dQ4FcTlKS6inimQjr6Lu2JGg6L1U4PInUs5HQUaPY4I01aa3dWkH/+31WT/oAZ8wwdwL40pX3uiX2QklmOODn0YlxRgM0DSS8wD2GBd2sr2XX6APCsTGtOLHoJH0u8fWR+/Dn1CtEkVWpGZbtvXSYPOUTKRD70tUGO3J6MV/+ck=
+	b=YjQUXKbz8JsutrqNg2YXsuKpqfb3qrDgeFiUmg22S0Hrr9b4Gl2Ne6aIv0jS8DJdlpdsc5JILVvYhYCpnGHgFge7outTYasRMrDsoZ5huW4VdK2WdUDuJCnv6Ai6rSuAicZNR4r2b6wqlC+bnryVkDBYKDkK5BC2IE6JU54QIHg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
 	t=1798073941; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+KQbatu8LoZ3ve6/dTYvp1oGSxlW40QE3n2yDD4jOJI=; 
-	b=oJ1h9FGMMhKCUzTM1VDFTPIuQ0gfHVsDVuAnx8utX1VDHGrjPFuYNHPRxhKrMAgOADHDINnLY3Mnspr6AVnr+ErDQYjeiLPGv7qg93mRLLqM5nQCF7bploh5AX8Z0rLd5S2qjpW4xwDmDI+bvUmCjnBy3IQ4vtplnwfwvAlIhP0=
+	bh=/BBN6GOhHh0ZLjgii5UInlJYq0V+I1xZ3kU68T4E1Sw=; 
+	b=BAI1Nv9Qm7hNnKXoeqwP0oOoAGKqzPQkBwr2lb0xYVhlbCyrwVHok0yd8lcOXGhNKb7HjFk72RjQHY8hHYYWCm3iOEwGFshYVNz4FQc01LGqifnF8smYHBoox6PSO/ZlEX90n6hO+qZuDSAGKzLq03H3h9A1ZN3LrIuBXG0+4/Q=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=bmak.me;
 	spf=pass  smtp.mailfrom=brian@bmak.me;
 	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=ROd8DiuHIVD+8waNtUs9ZkEoGH7M8fGw2JBZp0OQJunBd2w2Lmc44wztv1xFigIVWLurAmQBJhAowe5aArLbbNlt9+YlzqQWS06yLjdhez8kWarLumHUUlzISpOedGAxzjjCvpPlScZaJliCgLwqH73XNYAA9ATgDm5Cl7+Oabs=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=+KQbatu8LoZ3ve6/dTYvp1oGSxlW40QE3n2yDD4jOJI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798073939038747.9359044014523;
-	Wed, 23 Dec 2026 16:58:59 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=fN4mW7TmXqqd8oYFZyelpweOoVL3Z50ecHxwmndq2UJhvJyzOAQ2Xtx3M1sFSUwllaAnmf4nrWZ9eQ9tqDfqy4PMvEzv/CBaA8oehadmQxA1rHXkVybBhG+7KwBOlFrd+J1YndYei71Jp6YEru1XEgk4Jt5wZVvfwf+iQimutls=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=/BBN6GOhHh0ZLjgii5UInlJYq0V+I1xZ3kU68T4E1Sw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798073938372582.3809772899468;
+	Wed, 23 Dec 2026 16:58:58 -0800 (PST)
 From: Brian Mak <brian@bmak.me>
 To: Sofia Schneider <sofia@schn.dev>,
 	Jiri Kosina <jikos@kernel.org>,
@@ -55,9 +55,9 @@ Cc: Stefan Ghetu <stefanghetu9@gmail.com>,
 	stefan.ghetu@nxp.com,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] HID: hp: Add support for HyperX Cloud Alpha Wireless
-Date: Wed, 23 Dec 2026 16:58:25 -0800
-Message-ID: <20261224005825.1716517-5-brian@bmak.me>
+Subject: [PATCH 3/4] HID: hp: Describe the Cloud III Wireless protocol in a struct
+Date: Wed, 23 Dec 2026 16:58:24 -0800
+Message-ID: <20261224005825.1716517-4-brian@bmak.me>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224005825.1716517-1-brian@bmak.me>
 References: <20261224005825.1716517-1-brian@bmak.me>
@@ -73,172 +73,244 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-The HyperX Cloud Alpha Wireless (03f0:098d) currently binds to
-hid-generic, so its battery level and charging status are not available
-through the power supply class.
+The driver assumes the report layout of the Cloud III Wireless
+throughout. Other HyperX headsets report the same information, but use a
+different header, different commands, and different value offsets.
 
-The headset uses 31-byte reports, which start with report ID 0x21 and
-0xbb, followed by the command and its value. Commands 0x03, 0x0b, and
-0x0c read the connection state, the battery percentage, and the charging
-status. Changes are also reported on their own as events 0x24, 0x25, and
-0x26. This is based on userspace tools [1] [2], and on the reports
-recorded from a real headset.
+Move the header, report size, commands, and value offsets to a struct,
+which is selected through driver_data, so that a headset with a similar
+protocol only needs a new struct. Default to the Cloud III Wireless,
+since IDs added through new_id can have no driver_data.
 
-The dongle does not answer battery and charging requests while the
-headset is off, so only send them if the headset was last known to be
-connected.
-
-Unlike the Cloud III Wireless, the headset does not report its battery
-state when it connects. Request it then, instead of waiting up to two
-minutes for the next poll.
-
-The headset can still connect while the dongle is being suspended, which
-would queue the poll again. Disable the poll until resume, instead of
-only canceling it.
-
-[1] https://github.com/Sapd/HeadsetControl
-[2] https://github.com/IllicitFrog/HyerpxAlpha
+No functional change intended.
 
 Signed-off-by: Brian Mak <brian@bmak.me>
 ---
- drivers/hid/hid-hp.c  | 57 +++++++++++++++++++++++++++++++++++--------
- drivers/hid/hid-ids.h |  1 +
- 2 files changed, 48 insertions(+), 10 deletions(-)
+ drivers/hid/hid-hp.c | 123 +++++++++++++++++++++++++++----------------
+ 1 file changed, 77 insertions(+), 46 deletions(-)
 
 diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
-index 524d8b503484..1a2fe560e296 100644
+index 1551a92bb295..524d8b503484 100644
 --- a/drivers/hid/hid-hp.c
 +++ b/drivers/hid/hid-hp.c
-@@ -2,7 +2,7 @@
- /*
-  *  HID driver for HP devices
-  *
-- *  Supports HyperX Cloud III Wireless headsets.
-+ *  Supports HyperX Cloud III Wireless and Cloud Alpha Wireless headsets.
-  *
-  *  Copyright (c) 2026 Sofia Schneider
-  */
-@@ -23,7 +23,12 @@
+@@ -21,21 +21,45 @@
  
- #define HYPERX_PREFIX "HP, Inc "
+ #define HYPERX_POLL_INTERVAL_MS (2 * 60 * 1000)
  
-+/* Does not send its battery on connect, and only answers while connected */
-+#define HP_HEADSET_POLL_CONNECTED BIT(0)
+-#define HYPERX_REPORT_ID 0x66
+-#define HYPERX_PACKET_SIZE 62
++#define HYPERX_PREFIX "HP, Inc "
+ 
+-#define HYPERX_CMD_GET_CONNECTED 0x82
+-#define HYPERX_CMD_GET_BATTERY 0x89
+-#define HYPERX_CMD_GET_CHARGING 0x8A
++struct hp_headset_info {
++	/* Start of every report, including the report ID */
++	u8 header[2];
++	u8 header_len;
++	u8 report_size;
+ 
+-#define HYPERX_RESP_CONNECTED 0x0B
+-#define HYPERX_RESP_CHARGING 0x0C
+-#define HYPERX_RESP_BATTERY 0x0D
++	/* Requests, which are also used in the reply */
++	u8 get_connected;
++	u8 get_battery;
++	u8 get_charging;
+ 
+-#define HYPERX_PREFIX "HP, Inc "
++	/* Reports that the headset sends on its own */
++	u8 connected_event;
++	u8 battery_event;
++	u8 charging_event;
 +
- struct hp_headset_info {
-+	unsigned long flags;
-+
- 	/* Start of every report, including the report ID */
- 	u8 header[2];
- 	u8 header_len;
-@@ -57,6 +62,20 @@ static const struct hp_headset_info cloud_iii_info = {
- 	.battery_level_offset = 2,
- };
- 
-+static const struct hp_headset_info cloud_alpha_info = {
-+	.flags = HP_HEADSET_POLL_CONNECTED,
-+	.header = { 0x21, 0xbb },
-+	.header_len = 2,
-+	.report_size = 31,
-+	.get_connected = 0x03,
-+	.get_battery = 0x0b,
-+	.get_charging = 0x0c,
-+	.connected_event = 0x24,
-+	.battery_event = 0x25,
-+	.charging_event = 0x26,
-+	.connected_value = 2,
++	u8 connected_value;
++	u8 battery_level_offset;	/* number of state bytes before the level */
 +};
 +
++static const struct hp_headset_info cloud_iii_info = {
++	.header = { 0x66 },
++	.header_len = 1,
++	.report_size = 62,
++	.get_connected = 0x82,
++	.get_battery = 0x89,
++	.get_charging = 0x8a,
++	.connected_event = 0x0b,
++	.battery_event = 0x0d,
++	.charging_event = 0x0c,
++	.connected_value = 1,
++	.battery_level_offset = 2,
++};
+ 
  struct hp_headset_device {
  	struct hid_device *hdev;
- 	const struct hp_headset_info *info;
-@@ -167,11 +186,20 @@ static void hp_headset_poll_work(struct work_struct *work)
++	const struct hp_headset_info *info;
+ 	struct power_supply *battery;
+ 	struct power_supply_desc battery_desc;
+ 
+@@ -116,19 +140,20 @@ static int hp_headset_battery_get_property(struct power_supply *psy, enum power_
+ 
+ static int hp_headset_send_command(struct hp_headset_device *drvdata, u8 command)
+ {
++	const struct hp_headset_info *info = drvdata->info;
+ 	struct hid_device *hdev = drvdata->hdev;
+ 	u8 *buf;
+ 	int ret;
+ 
+-	buf = kzalloc(HYPERX_PACKET_SIZE, GFP_KERNEL);
++	buf = kzalloc(info->report_size, GFP_KERNEL);
+ 	if (!buf)
+ 		return -ENOMEM;
+ 
+-	buf[0] = HYPERX_REPORT_ID;
+-	buf[1] = command;
++	memcpy(buf, info->header, info->header_len);
++	buf[info->header_len] = command;
+ 
+-	ret = hid_hw_raw_request(hdev, HYPERX_REPORT_ID, buf, HYPERX_PACKET_SIZE, HID_OUTPUT_REPORT,
+-				 HID_REQ_SET_REPORT);
++	ret = hid_hw_raw_request(hdev, info->header[0], buf, info->report_size,
++				 HID_OUTPUT_REPORT, HID_REQ_SET_REPORT);
+ 
+ 	if (ret < 0)
+ 		hid_err(hdev, "hw_raw_request failed (command 0x%02x)\n", command);
+@@ -141,11 +166,12 @@ static void hp_headset_poll_work(struct work_struct *work)
+ {
  	struct hp_headset_device *drvdata =
  		container_of(work, struct hp_headset_device, poll_work.work);
- 	const struct hp_headset_info *info = drvdata->info;
-+	unsigned long flags;
-+	bool connected;
++	const struct hp_headset_info *info = drvdata->info;
  
- 	hp_headset_send_command(drvdata, info->get_connected);
--	/* The level makes the status known, so request it last */
--	hp_headset_send_command(drvdata, info->get_charging);
--	hp_headset_send_command(drvdata, info->get_battery);
-+
-+	spin_lock_irqsave(&drvdata->lock, flags);
-+	connected = drvdata->is_connected;
-+	spin_unlock_irqrestore(&drvdata->lock, flags);
-+
-+	if (connected || !(info->flags & HP_HEADSET_POLL_CONNECTED)) {
-+		/* The level makes the status known, so request it last */
-+		hp_headset_send_command(drvdata, info->get_charging);
-+		hp_headset_send_command(drvdata, info->get_battery);
-+	}
+-	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CONNECTED);
++	hp_headset_send_command(drvdata, info->get_connected);
+ 	/* The level makes the status known, so request it last */
+-	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CHARGING);
+-	hp_headset_send_command(drvdata, HYPERX_CMD_GET_BATTERY);
++	hp_headset_send_command(drvdata, info->get_charging);
++	hp_headset_send_command(drvdata, info->get_battery);
  
  	schedule_delayed_work(&drvdata->poll_work, msecs_to_jiffies(HYPERX_POLL_INTERVAL_MS));
  }
-@@ -301,13 +329,18 @@ hp_headset_parse_connected_event(struct hp_headset_device *drvdata, const u8 *va
- 
- 	spin_unlock_irqrestore(&drvdata->lock, flags);
- 
-+	if (!state_changed)
-+		return;
-+
-+	schedule_work(&drvdata->battery_work);
-+
- 	/*
--	 * When the headset powers on and connects, the firmware automatically
--	 * sends unsolicited battery (0x0D) and charging (0x0C) reports right
--	 * after the connection report, so no explicit poll is needed here.
-+	 * When the Cloud III Wireless powers on and connects, the firmware
-+	 * automatically sends unsolicited battery and charging reports right
-+	 * after the connection report. Others have to be polled.
- 	 */
--	if (state_changed)
--		schedule_work(&drvdata->battery_work);
-+	if (connected && (drvdata->info->flags & HP_HEADSET_POLL_CONNECTED))
-+		mod_delayed_work(system_percpu_wq, &drvdata->poll_work, 0);
+@@ -206,15 +232,14 @@ static void hp_headset_battery_work(struct work_struct *work)
  }
  
- static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
-@@ -448,7 +481,8 @@ static int hp_suspend(struct hid_device *hdev, pm_message_t message)
+ static void
+-hp_headset_parse_battery_event(struct hp_headset_device *drvdata, u8 *data)
++hp_headset_parse_battery_event(struct hp_headset_device *drvdata, const u8 *value)
+ {
++	u8 offset = drvdata->info->battery_level_offset;
++	u8 level = value[offset];
+ 	unsigned long flags;
+-	u8 state1 = data[2];
+-	u8 state2 = data[3];
+-	u8 level = data[4];
+ 
+-	/* Battery event is invalid if both states are 0 */
+-	if (state1 == 0 && state2 == 0)
++	/* Battery event is invalid if all states are 0 */
++	if (offset && mem_is_zero(value, offset))
+ 		return;
+ 
+ 	if (level > 100)
+@@ -237,10 +262,10 @@ hp_headset_parse_battery_event(struct hp_headset_device *drvdata, u8 *data)
+ }
+ 
+ static void
+-hp_headset_parse_charging_event(struct hp_headset_device *drvdata, u8 *data)
++hp_headset_parse_charging_event(struct hp_headset_device *drvdata, const u8 *value)
+ {
+ 	unsigned long flags;
+-	bool charging = (data[2] == 1);
++	bool charging = (value[0] == 1);
+ 
+ 	spin_lock_irqsave(&drvdata->lock, flags);
+ 
+@@ -255,11 +280,11 @@ hp_headset_parse_charging_event(struct hp_headset_device *drvdata, u8 *data)
+ }
+ 
+ static void
+-hp_headset_parse_connected_event(struct hp_headset_device *drvdata, u8 *data)
++hp_headset_parse_connected_event(struct hp_headset_device *drvdata, const u8 *value)
+ {
+ 	unsigned long flags;
+ 	bool state_changed = false;
+-	bool connected = (data[2] == 1);
++	bool connected = (value[0] == drvdata->info->connected_value);
+ 
+ 	spin_lock_irqsave(&drvdata->lock, flags);
+ 
+@@ -296,6 +321,10 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 	if (!drvdata)
+ 		return -ENOMEM;
+ 	drvdata->hdev = hdev;
++	drvdata->info = (const struct hp_headset_info *)id->driver_data;
++	/* IDs added through sysfs may carry no driver_data */
++	if (!drvdata->info)
++		drvdata->info = &cloud_iii_info;
+ 	drvdata->is_connected = false;
+ 	drvdata->is_charging = false;
+ 	drvdata->battery_level = -1;
+@@ -359,32 +388,33 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ static int hp_raw_event(struct hid_device *hdev, struct hid_report *report, u8 *data, int size)
+ {
+ 	struct hp_headset_device *drvdata = hid_get_drvdata(hdev);
++	const struct hp_headset_info *info;
++	const u8 *value;
++	int min_size;
++	u8 command;
+ 
  	if (!drvdata)
  		return 0;
  
--	cancel_delayed_work_sync(&drvdata->poll_work);
-+	/* Reports can still arrive, and a new connection would queue it again */
-+	disable_delayed_work_sync(&drvdata->poll_work);
+-	if (size < 5 || data[0] != HYPERX_REPORT_ID)
+-		return 0;
++	info = drvdata->info;
+ 
+-	switch (data[1]) {
+-	case HYPERX_CMD_GET_CONNECTED:
+-	case HYPERX_RESP_CONNECTED:
+-		hp_headset_parse_connected_event(drvdata, data);
+-		break;
++	/* Header, command, and a value that reaches up to the battery level */
++	min_size = info->header_len + 1 + info->battery_level_offset + 1;
++	if (size < min_size)
++		return 0;
+ 
+-	case HYPERX_CMD_GET_BATTERY:
+-	case HYPERX_RESP_BATTERY:
+-		hp_headset_parse_battery_event(drvdata, data);
+-		break;
++	if (memcmp(data, info->header, info->header_len))
++		return 0;
+ 
+-	case HYPERX_CMD_GET_CHARGING:
+-	case HYPERX_RESP_CHARGING:
+-		hp_headset_parse_charging_event(drvdata, data);
+-		break;
++	command = data[info->header_len];
++	value = &data[info->header_len + 1];
+ 
+-	default:
+-		break;
+-	}
++	if (command == info->get_connected || command == info->connected_event)
++		hp_headset_parse_connected_event(drvdata, value);
++	else if (command == info->get_battery || command == info->battery_event)
++		hp_headset_parse_battery_event(drvdata, value);
++	else if (command == info->get_charging || command == info->charging_event)
++		hp_headset_parse_charging_event(drvdata, value);
  
  	return 0;
  }
-@@ -460,6 +494,7 @@ static int hp_resume(struct hid_device *hdev)
- 	if (!drvdata)
- 		return 0;
+@@ -436,7 +466,8 @@ static int hp_resume(struct hid_device *hdev)
+ }
  
-+	enable_delayed_work(&drvdata->poll_work);
- 	schedule_delayed_work(&drvdata->poll_work, 0);
- 
- 	return 0;
-@@ -468,6 +503,8 @@ static int hp_resume(struct hid_device *hdev)
  static const struct hid_device_id hp_devices[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS),
- 	  .driver_data = (kernel_ulong_t)&cloud_iii_info },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_ALPHA_WIRELESS),
-+	  .driver_data = (kernel_ulong_t)&cloud_alpha_info },
+-	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS) },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS),
++	  .driver_data = (kernel_ulong_t)&cloud_iii_info },
  	{}
  };
  MODULE_DEVICE_TABLE(hid, hp_devices);
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 9ff3b4fa5a27..27fd804ff7ff 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -730,6 +730,7 @@
- #define USB_PRODUCT_ID_HP_PIXART_OEM_USB_OPTICAL_MOUSE_0641	0x0641
- #define USB_PRODUCT_ID_HP_PIXART_OEM_USB_OPTICAL_MOUSE_1f4a	0x1f4a
- #define USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS              0x05b7
-+#define USB_DEVICE_ID_HP_HYPERX_CLOUD_ALPHA_WIRELESS            0x098d
- 
- #define USB_VENDOR_ID_HUION		0x256c
- #define USB_DEVICE_ID_HUION_TABLET	0x006e
 -- 
 2.56.1
 

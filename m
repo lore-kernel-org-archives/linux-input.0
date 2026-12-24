@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798073956;
-	b=N1JLde72JZp9jsGNLenAFixZ5Jbs3Qoy37msmbaey0B0OS3lGnSe7ic0y22Ei+M4xr0y
-	 jspV7yWiqPXnL8ss0821UgUi4MBC8NE4XaLHVnASEWqBIlP4oM5vq3DXIdTHfCieUKOlf
-	 2+xf3TMJ8/+ppBl6QeFSSNnleYzdFMRBnvCwNbgsfCE3atyIYk092SdXUNc3Zqp2J+EJx
-	 NWGo/iKchG6yeEFcAZs9chRKEDSPIUHUwtWq0ar5PuxjiGNbRX8wS48QhR/EYh0tmUVkl
-	 3fY/YuoODkd/Y/BuXizexicc4GRwnLDyQARu/Fv7pETq3rL8Z8KeEEMxpkXBKT2oegg==
+	t=1798073966;
+	b=R3i52OGPpXLmK8Gxzab5/JAg6D5Lz6hqVieXOSSwxOqEeMAGZwx6AjBd4QW1htqcdjIP
+	 jjd7UHtn20+ZfFqmBwMmuWx17rOpuCC/USF+aB3k9mXhfLxFWfpL4yozV06njmQ/OAtS7
+	 BSCD4olV7+tfSyESEmClLKz4QsLOPBUpz+6RkYVWehga87gE4LWSM1OTP51h201IF7/qC
+	 rx/cLKNB2Zyhtqg1UiO/nQoBmoxtQphVwVB9M5ZO21FUrR7l7e7iu0JfLBnTO6ER6KjpC
+	 FJ7vq/po6IuwxqCAmc2a36Zs8oAXcm85p18Jw03/Mkmuw2Pa4EczeJnauZ//aaYZx+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798073956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798073966;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=;
-	b=plfXzSzHKMC30RH5NbUIq8RoGuOKD+0vFL6kqdvX05fQ1IohXn4zKeGM5QjUG/hprtbr
-	 k7sgA0gzTTen4TeEoaizoN5rst2CPBQDESEkSCI6UaKekpCDTiStYAr5kKX8Codic/yyH
-	 CdpVrSTIeFHIwwr1UtRG+NKtjmutX/1+chtg8vb9nYkWe6rOcMXEmYXEfjP6v4Zz7pyB3
-	 x+G0IfT2D7vWjn2fOVJ2lDs5Tewpq2yxDHTPPigZXHR65YqMC0b2jQuMDGpnE/JCr9WHb
-	 F/r9lISrbw3Va53oTKYnGp469fQ6fqM9e7ENL7iDghJ0t3zwvy0EiprEWCR9rHfSlCw==
+	bh=wq5kOVQWCBPrcuZaZK885+JHdGDcx9jaglsT/YRleDI=;
+	b=ITkSJyq9gso7vPiBlIQvPQdsxa3Yqib6Pi/UuKi175vya4OTvGcn4GUhRYcLEL+lz6ys
+	 ljfOrYiUiNCFBqRiqsH6aLurQQ8TtLDkkY20bzPhK5rFbFhU5YWIH/pP74XThXAhzw/Ui
+	 FMMnfm7+n6DAPsUBMrO8d41GDFeNDUiRRc9pI9RT9DpcP52p22EfiXReH5kRFqZCbL0P1
+	 IHejAfiYrSxpxL5TXFBN3KueCfVMMlb4AnBn2esveN5G7ZWnkFbqpEwGlpZoWGwL8KTSp
+	 A9J/RJbRDMqfKIakCktb3090TlCsgRJEOj45Nicf+a5nOf131tzvyKHhiP995kL3bYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bmak.me;
 	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=Euj26Yli;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-Received: from sender6-pp-e108.zoho.com (sender6-pp-e108.zoho.com [165.173.180.108])
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=WUmoXYJu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
+Received: from sender5-pp-e108.zoho.com (sender5-pp-e108.zoho.com [165.173.182.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C72606A339;
-	Thu, 24 Dec 2026 00:59:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C72606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA68606A333;
+	Thu, 24 Dec 2026 00:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDA68606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=Euj26Yli
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=WUmoXYJu
 ARC-Seal: i=1; a=rsa-sha256; t=1798073939; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=Df6wBWx5DHbGVHxJ15BbPVCzwFzhzIDBbv6ASqJ2MkGafiLYJE97m/tC2Z8epduum4vu4xNqSULbh+j7kx61uyxONfpU0ESek0afI6oWwzIT1d/MFF/1oHsVJZ8ygpPlMM91uRIE25xlVOzz17hcnmgFI1+TNqLUIS+3qXUYPfQ=
+	b=Mwki8zkq74tnRpSp5TL8vErXA+kXgqQMDvu+S9SV2k1XDhNxRWxjzOK23MU9Z/y5wby4/qv1RiRunEehvop2gs9X+u3wnJ9nAydc5rPAE/JgFsmtZ6itVsD04yiddIwFgv71O5nnSRp7EWrn5Va4+wWavGvfkw97NtZ8qjRw278=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
 	t=1798073939; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=; 
-	b=PZaOFfQKfMPPRd1x6y7nm4xa6nuvjq5QvlRGrxXQOCE77ByeQRmWyuCcoDWtPtv9YeCVtAG2nHwLIM2qGoODmfuICOspKwZ3xf8YRs/5wKgpH25Y9X5/zb6gdeM+h5G/74VKBUdjkKHE7EfGjH/Rk7EqTQUFLHZygbT9cvc9uhY=
+	bh=wq5kOVQWCBPrcuZaZK885+JHdGDcx9jaglsT/YRleDI=; 
+	b=cp4SGmxNiBlghZHhUcnNJsTbuYlysD6v9ZkXh7cZQ3zGlwbqiwGyS/3TF7vamN1WGb6xE5nGBAtUWCgHMgjaxCZDfnieGLE64JtmdowxW2wJrqo2QYg5TbI27jyEVEnjfbVIQanJWPlrf1DcKDy867o/gXL68L2MnhXYorOlxII=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=bmak.me;
 	spf=pass  smtp.mailfrom=brian@bmak.me;
 	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=Euj26YlizTAOCkaNlHc7qcp/u4x9jMJGYyjUdjjj4VldrmdeiHiN9NDDDOT9pWkDl5GrTOn6feU+R9gZxsSX1D8ciYnCpQ8iSWO4B2OmrMeJLEWCCm+kNnyYcaV5gA8ZT8l4tOEd7gzDp7NBFQJaTvwB+ZM9Az/LiQHrULFbgGc=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=hinc325SFFlMVS4BOXgy1lotAu+sHjoi+et3WcOX/Dk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798073936949680.6948332156073;
-	Wed, 23 Dec 2026 16:58:56 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=WUmoXYJuAEX5jucmzhMDlB5Xy9kL6VW76dvkFHHvqN0FQp7Rq/Uhoi8CGu0bh2c6DUwsS3auHhlMTwtiqQGgBQP/kqtlVXAI1XGFP3Y07cOz4tUHtKHscejNQQvA+GSlb7cViMQTtN1Ses0oPMW9eWZt5gEQXzAfKHTV5EyxWeE=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=wq5kOVQWCBPrcuZaZK885+JHdGDcx9jaglsT/YRleDI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179807393760769.1450814829235;
+	Wed, 23 Dec 2026 16:58:57 -0800 (PST)
 From: Brian Mak <brian@bmak.me>
 To: Sofia Schneider <sofia@schn.dev>,
 	Jiri Kosina <jikos@kernel.org>,
@@ -55,9 +55,9 @@ Cc: Stefan Ghetu <stefanghetu9@gmail.com>,
 	stefan.ghetu@nxp.com,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/4] HID: hp: Request the charging status before the battery level
-Date: Wed, 23 Dec 2026 16:58:22 -0800
-Message-ID: <20261224005825.1716517-2-brian@bmak.me>
+Subject: [PATCH 2/4] HID: hp: Register the battery once its level is known
+Date: Wed, 23 Dec 2026 16:58:23 -0800
+Message-ID: <20261224005825.1716517-3-brian@bmak.me>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224005825.1716517-1-brian@bmak.me>
 References: <20261224005825.1716517-1-brian@bmak.me>
@@ -73,35 +73,69 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-The status of the battery is reported as soon as its level is known, but
-the charging status is requested after the level. If the headset is
-found while it is charging, its battery can first be reported as
-discharging or full, until the charging status arrives.
+The battery is registered when the headset connects, but its level is
+only known once the headset reports it. Until then, reading the capacity
+returns -ENODATA.
 
-Request the charging status first, so that it usually arrives before
-the level.
+UPower checks the capacity of a peripheral when it is added. If it
+cannot be read, UPower ignores the device until it is removed, even if
+the level becomes known later. The HyperX Cloud Alpha Wireless, support
+for which is added in a later patch, takes about 0.2 seconds to report
+its level, so it would never show up in UPower.
 
-Fixes: cdda4107e527 ("HID: hp: Add support for HyperX headset devices")
+Register the battery when the first level is reported after the headset
+connects. This also applies to the Cloud III Wireless, whose battery now
+appears with its first valid level instead of as soon as it connects.
+
 Signed-off-by: Brian Mak <brian@bmak.me>
 ---
- drivers/hid/hid-hp.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/hid/hid-hp.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
-index af0ca30bd080..87f6ab9fd5c2 100644
+index 87f6ab9fd5c2..1551a92bb295 100644
 --- a/drivers/hid/hid-hp.c
 +++ b/drivers/hid/hid-hp.c
-@@ -143,8 +143,9 @@ static void hp_headset_poll_work(struct work_struct *work)
- 		container_of(work, struct hp_headset_device, poll_work.work);
+@@ -170,16 +170,17 @@ static void hp_headset_battery_work(struct work_struct *work)
+ 	struct power_supply_config battery_cfg = { .drv_data = drvdata };
+ 	struct power_supply *ps;
+ 	unsigned long flags;
+-	bool connected;
++	bool connected, known;
  
- 	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CONNECTED);
--	hp_headset_send_command(drvdata, HYPERX_CMD_GET_BATTERY);
-+	/* The level makes the status known, so request it last */
- 	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CHARGING);
-+	hp_headset_send_command(drvdata, HYPERX_CMD_GET_BATTERY);
+ 	spin_lock_irqsave(&drvdata->lock, flags);
+ 	connected = drvdata->is_connected;
++	known = connected && drvdata->battery_level >= 0;
+ 	ps = drvdata->battery;
+ 	spin_unlock_irqrestore(&drvdata->lock, flags);
  
- 	schedule_delayed_work(&drvdata->poll_work, msecs_to_jiffies(HYPERX_POLL_INTERVAL_MS));
- }
+ 	hp_headset_set_wireless_status(drvdata->hdev, connected);
+ 
+-	if (connected && !ps) {
++	if (known && !ps) {
+ 		ps = power_supply_register(&drvdata->hdev->dev,
+ 					   &drvdata->battery_desc,
+ 					   &battery_cfg);
+@@ -195,7 +196,7 @@ static void hp_headset_battery_work(struct work_struct *work)
+ 		spin_unlock_irqrestore(&drvdata->lock, flags);
+ 
+ 		power_supply_changed(ps);
+-	} else if (!connected && ps) {
++	} else if (!known && ps) {
+ 		spin_lock_irqsave(&drvdata->lock, flags);
+ 		drvdata->battery = NULL;
+ 		spin_unlock_irqrestore(&drvdata->lock, flags);
+@@ -222,6 +223,10 @@ hp_headset_parse_battery_event(struct hp_headset_device *drvdata, u8 *data)
+ 	spin_lock_irqsave(&drvdata->lock, flags);
+ 
+ 	if (drvdata->battery_level != level) {
++		/* The battery is only registered once its level is known */
++		if (drvdata->battery_level < 0)
++			schedule_work(&drvdata->battery_work);
++
+ 		drvdata->battery_level = level;
+ 
+ 		if (drvdata->battery)
 -- 
 2.56.1
 

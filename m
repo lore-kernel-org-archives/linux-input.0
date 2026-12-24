@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798089506;
-	b=tj0meCfFzwq82FvKtKNuaKQD5Uj3KrryeuvA48joDj5CScpF3I+asew4MeY5zZWOztNO
-	 GTN7Q/+NEzp8eBpfBqQsqeoqI30pVlYm8mqIxlidY0pQN7BSwBFDw4DbxnyQeaFl8XvvA
-	 0DXpR3or+GgmQ8v/pn6r5maNWYQf/VEfmGzoL8RKCEvJdA1neX9Uyw9CjMbIdDulZT8D4
-	 PGzV2ZnqfInIR6LOa7Oj05kfFsW9KbAGWf/xT1gwBBrcoJL/DbenGf1UoSqRfmCktotJn
-	 OgsBdsnd63hiFE2+1ZPFySonxkGbw/QHLoyCDq5zjyIzRBciJIHwbn/cN2+jASV0rNQ==
+	t=1798089508;
+	b=4iQMtJ5F+2KnoffrH+M5nait4OyG95KKHTxxlgOX8Si36WuZ0A7NpMhOzsHYRHnoGH/I
+	 VgETJd62y7aHl7K9xp1/xmm6OyIN85vOfbDrT++lwAfeLk7eLlrEkTi9W/4GkrekpMQjG
+	 CO9Sn97FLOhpXVkFUhnDmADffKZ8mP2JtCbtMwaS7psC6ByYme7/Jt7HoHRylouNaG/lq
+	 de0SRDuHD27cnJG8fyj3Etvh8rIiU7llo9CVIxhjzGJ6CNHHv5ty9c63TnEfWBk9ObK5n
+	 X2OLoXm4RIz3oI6juPGD5BDr7XnxQXABWz9+rflXwRT2C/yJl6+CWQuUaPEDqiZ7fbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798089506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=E3odeJaK4jePJF2MgdI95nmAwgvTA9/KCypeMWb+Yzo=;
-	b=fl6ZE8teAwlRvbzRYKuevHMmypp0AlS4pOnfJs7t1oFEbHBf8mm7KkmQ+mG6Ungau7Ur
-	 KOyYc9kT4D2s0DmKZ13ByuI1I+d1EbXpBn0lBCTm51yP9IDvtJsLJxNOKASJHH3jNMsqV
-	 8QRnZmQsmcAc88xydtJli/Go6TckvpDj1pRM4Zr4oM2cFKUQe9h/Pp2fKO2FrVlmN6Z8x
-	 I/ITI+RYvkuIHfrFq/3b7vro1Wbec/DWo25mHtx8P9os7Vd9lFlyoMsNxpYGzgpc/b4X7
-	 FFpWtW6xpTTlOeDfzKwnt+IYJmxiTFCTDpAVx5FgtAa9G7yXtFrBWqtXeZkWS8jroKA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vUyvsaIwQjRVuhnWyLuhJRYT3rl64i8DRrAXNQmaSPM=;
+	b=w1xi05XJdf3DvSv5/Eg9m2bTTXr05o8lDYQReSBqSUqw6fC1hOksXEeuVC+uydYPV0jb
+	 zDx5uve4kBhg0jqxeQBsj5nMC78qf6xVnJqaxHgx2ELhrwLiojYdDlmTbEh1b/JGIZSAD
+	 UTFyCdcMx+OMV9k1KKW4x42Ww/PhcaAYlGpbsUMsZpCXigtbC4lwe+joPxeHWArw/DTwX
+	 oWdMkIVLokZKLDVrSg0B7BI7fnjXFqRNjZXTUXLPf9OBSQci6/LDdk8/AvsUjP8dOFr4C
+	 YjvzCoScc+vDTh5cqxIp8vFBYsZRiRVL+nlLTXd0A+vJ8dJNUdGjdEB6kw8pRJDP7/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6Lh0tEg;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSsVUkJa;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B51606A31F
-	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 05:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07B51606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16271606A33B
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 05:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16271606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6Lh0tEg
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38af265f23cso5010326eec.1
-        for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 21:18:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSsVUkJa
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a3a7cb097so4931243eec.0
+        for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 21:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798089505; x=1798694305; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E3odeJaK4jePJF2MgdI95nmAwgvTA9/KCypeMWb+Yzo=;
-        b=n6Lh0tEgEsAwcOP3yG6CcKdMcDj1rVFI/j99GwvV6hz/vNsl6eHKG/yG/nxhoLHrr7
-         4dvenmrjiieQnTTZOR5EntUAx8p/aki14HXwWrBeumti5/gqCdOxvWEd5yqbWdM+Ad5t
-         +cjOpSQQSY8ZOGawBqshcLTpLfRR056vG+HdngtJOu9vKBIKYtNvsHg56++o1FzILWh2
-         DyQ0st6FicxcjhuoN/pqv8Q2ETSZUtAFThn9fO8F/p5aK6qaGodqJo08XZb7hzzzPVI9
-         vGOHJFJ4Ns56U0RUe7CQRj1qdk4WwTmf2CkiA82ZrotCnPPHD5SI6muD2SxDfpNudOeW
-         DNrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798089505; x=1798694305;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798089506; x=1798694306; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E3odeJaK4jePJF2MgdI95nmAwgvTA9/KCypeMWb+Yzo=;
-        b=vGP6wTXi+F2PgLZcQOx77lWe3uExad6tDngDOifjcmXh3tvHbvVQ9b4QzUdNNh2/Nd
-         k0Pk7smbK4K2yQJLmjFwxX6VGSGv8T7C1i7gGrMqBwXSAvXs0veCABbm+475gyMSZZsw
-         30tyoRKNjM0tvTIhbEkgk5HjFMklFVzCFD8rEDemm9WbgmnV+hTPihYkWKTQhBZ56UM5
-         JtEWKMVZYZVjc7yAka76SajoAKjvUo5I5ohJIoz31MpgSmsUkYV/NqgieS2u+LAhtIs5
-         Povig/l5KcXTJdvfHi/3L1ds37KdGH+mWaZ0Gc3ySnjgjjiqYgGc3AOeiZmwRt2Fqt7C
-         bCdg==
-X-Gm-Message-State: AB4q+uH3QIn7sOCTUPMmESq57vkR7ZvRpHYAOYyr4wiix8Mx2SwfIIvA
-	VESHlyBnAWf4Uen2SByex/Oe2/ui9sBkEVxlQteGScGFOiRo79i1R/zrA/IsRw==
-X-Gm-Gg: AZFdTZcpTPShHV1zqG1qW6DfBILnnYFUyKIaax8Ol/rQDdFVuajcG5O0aKROi7beQok
-	BQN/5n/z9Aj1R5XMklyjDda9BOgavnJiAq+GroBXNNKq9paFTxV/FOsXtX3UI4WUekg+8Cle5mT
-	2HK+q562x5d+6GqB12edMCkbcrUs9HWifIhAE0bqaXcV8hyZCy/04DSCdAbo01/6V5jW0eMcarg
-	zDm87Ixcxl96urK1Mov2eT2KaqzNG6+hYbprjBUPpW5VXHRQOmUzRLgkKyt/i6oCvjz2Alqk3/B
-	1lbzWmapFsV7RDcV0F0bRE3hZ7OoVcYyyV6yfTE9KqNiRqiUix1hvCq0h7q7wg2HVNte0s3ziP+
-	tLyzqlZ/GSTJgpZqesRRpoaKPeN2nnMngIcXWtcZIXRxnKV7DK5VpgYsoEUbAQLWlkEOzcmSuja
-	TJLE2SmEGGwPxojFFK6/TtoOiDfDCcQz49xo8VEyhp2j7O95GajszHtt8HUruiBtTgw68LPq3kc
-	I7olWlQgjVy1CzPMxIZUjf+zkh91BpGAHTTs+WiFxvIlY8oA03O9ItSFJtcMmndMYjPd3vfG9Vs
-	P/TPs1I0rhUXhOVVWHov8s5G7FQGe+ZvGz3OJdnauSeupi0JAZHwZS8IGrd/5hdJWH9MlNBuhDp
-	qq08gO1i8MMY+5+U3dBKoLV0wrdEhYiWGlbHtieE=
-X-Received: by 2002:a05:701a:6959:20b0:1b7:7637:2517 with SMTP id a92af1059eb24-1c9b75ff4ecmr6935449c88.8.1798089504979;
-        Wed, 23 Dec 2026 21:18:24 -0800 (PST)
+        bh=vUyvsaIwQjRVuhnWyLuhJRYT3rl64i8DRrAXNQmaSPM=;
+        b=GSsVUkJaHq/TEPhqNtNa3MLDA6GczdaK9mKflcqAJoFIL7CmGjHl1RuMIjqXERrB9r
+         w43u99kXkoKY5CalhUFcMhgsVQ6FGXS2JyU6/Q91V8xDYtaUVDVlgfW+knjNNVvSr65W
+         hPF9kju7F8psu0ivcJGwJERHEETqRqYma8qUG7v9djAsuwMI1yY6AFjcN15p63pCVyvp
+         qrrWOmdA0khLc901BFTJppIaw02otiik0p2lgGe/+nIYtjmVg2hPK9u7wiIlTOE9FucG
+         JqHeYVTCMWdd9Mq4138lge7uzTVZzEhiQI4zpKoXNyq9na94UMMIi+/DX73v5n/+slil
+         jD+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798089506; x=1798694306;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vUyvsaIwQjRVuhnWyLuhJRYT3rl64i8DRrAXNQmaSPM=;
+        b=CADpnVbvUUan9C/3DdP+XGzErPs0+Hus9b/TsSk8HHNno0wUN9FwJd1xzrSvFAxEEX
+         tmI8jGYmhw6MB9tXo0D8Rjx+KyJT+LvghYHYSCor8cmEvvMhJ/2kk3948inj4tgnMu0R
+         dMl324Ch4hru8EZvBMoQ/WKOFqRkgy+MHeHR2xsMxXfckTmKzuXPeeJyf5JE9VAqtHr/
+         /OeYC8KLmNKJaGBHLWNQjAI9kAl4Xn/Ec+u7tYVeWekV/E8cPoID+qWDUXbN6IXwOPRc
+         dCsEf0faLGN/VJ937vV8GF8a6KeAH/1P5JwPAU+i/1aqhKi7m2uid676FCbS5HmrDbj+
+         Yomw==
+X-Gm-Message-State: AB4q+uELMiuGJmYbneaCFOfeL2dMZXICmDWZELCwU47dlZGIFEiD0blU
+	LF0A8UZANjUgirxtOZJj+OHFsTdGccGl7XGm2ik89Z8OnSJPHaEKR/Tznv5DIw==
+X-Gm-Gg: AZFdTZdJ5/JEu7IT31OQMBUVAAvNpjJYxtvLKWPFHoJH09km4Nx2TaPy3V7GWT/c3NE
+	rdwlW0yOYGmfqWUoLQmCiVXJvQcdyt118dVpXH0EmMLyUhRjzFIaoExuoli2U66XpqAp32p3RqL
+	stFybQbL06+Bpq7Al6voo8eUASuv2GdO20njGFFDd/9f/yfaPr4S5BWPwN3WL+N8wpYJdxOnfjQ
+	KjYSTCbQnR/vsA56Cvr1bDx5u2Qh8nafnJ/Spa1qF9cPt9x6x3WUaOaANL7HFuCnUWaWUMLKBp9
+	yBEHdote/RoQsLaTs7Y8QePPd4RnU4pbvD8uxqfXfIwi4CSyDIUm1XLJgjFIuR8kZVtqf9zIZZ+
+	AplmhMYY+95ssTNL0QwQ5iJRWIdXvCE8vY8hEiKdpjK5v2HjyEP9xAfLtDTJ0MG7B1o40RK9QT4
+	bK54u7BgkRs/FnMDsqBHiilmppvo8tDvooaSoQSwhiN+2PnWwxtD81kJ/bSDzCQbLVBIIPGtAwq
+	jllWrkQ7gz8kduD6SfuIGw+5IhZDnbK7dJ5pjLDetNhlvnjNr4AfJR3oi54rNX0ZYEMQsZjfxTb
+	KgGbzU72pUUnVm4hJn3vGfzKHXnQ4GPQmJ9gY5vWiA7FFNVyTL5YVllt4O5od6RgTNTPOeQdqUr
+	Gmf66fCVQ+TIAAJpdasE9vlgNe6RLVYq4oQXwWw==
+X-Received: by 2002:a05:701a:cc92:10b0:1b7:7637:2543 with SMTP id a92af1059eb24-1c9b3738816mr6649327c88.4.1798089506168;
+        Wed, 23 Dec 2026 21:18:26 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:7dbd:9648:a47:5f94])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm54417223c88.11.2026.12.23.21.18.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm54417223c88.11.2026.12.23.21.18.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:18:24 -0800 (PST)
+        Wed, 23 Dec 2026 21:18:25 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: linux-input@vger.kernel.org
 Cc: Jiri Kosina <jikos@kernel.org>,
@@ -90,10 +92,12 @@ Cc: Jiri Kosina <jikos@kernel.org>,
 	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
 	Linus Walleij <linusw@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] Input: ff-memless - fix live updates, state, and timers
-Date: Wed, 23 Dec 2026 21:18:17 -0800
-Message-ID: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
+Subject: [PATCH 1/3] Input: ff-memless - fix live updates of started effects
+Date: Wed, 23 Dec 2026 21:18:18 -0800
+Message-ID: <20261224051820.3549373-2-dmitry.torokhov@gmail.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
+References: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -105,29 +109,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This short series fixes three bugs in memoryless force-feedback effect
-handling: updating started effects with stale replay parameters in
-ml_ff_upload(), clearing FF_EFFECT_PLAYING prematurely across updates
-and gain changes, and mis-scheduling timers for infinite-duration or
-overdue effects.
+input_ff_upload() invokes ff->upload() before copying the new effect
+into ff->effects[id]. Inside ml_ff_upload(), state->effect still holds
+the old effect, so replay timing is recalculated from stale delay and
+length values. Calling only ml_schedule_timer() also leaves hardware
+running with the old parameters until a future timer tick, and dropping
+dev->event_lock before input_ff_upload() updates ff->effects[id] lets a
+racing timer or playback pass read stale data.
 
-These are standalone fixes and also establish the FF_EFFECT_PLAYING
-invariant needed for upcoming sleepable playback and suspend/inhibit
-rework. If you have force-feedback or haptic hardware handy, I would
-appreciate it if you could give this series a spin and let me know how
-it behaves.
+Copy the new effect into *state->effect under dev->event_lock, compute
+the replay timestamps from the incoming effect, and call
+ml_play_effects() so live updates to a started effect apply immediately.
 
-Thanks.
+Fixes: 7d928a2b14ee ("Input: unified force feedback support for memoryless devices")
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+---
+ drivers/input/ff-memless.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Dmitry Torokhov (3):
-  Input: ff-memless - fix live updates of started effects
-  Input: ff-memless - preserve FF_EFFECT_PLAYING invariant across
-    updates
-  Input: ff-memless - fix infinite and overdue effect timer scheduling
-
- drivers/input/ff-memless.c | 81 ++++++++++++++++++++++++--------------
- 1 file changed, 51 insertions(+), 30 deletions(-)
-
+diff --git a/drivers/input/ff-memless.c b/drivers/input/ff-memless.c
+index 64d7e670abd9..b772be6e5de2 100644
+--- a/drivers/input/ff-memless.c
++++ b/drivers/input/ff-memless.c
+@@ -467,13 +467,14 @@ static int ml_ff_upload(struct input_dev *dev,
+ 	guard(spinlock_irq)(&dev->event_lock);
+ 
+ 	if (test_bit(FF_EFFECT_STARTED, &state->flags)) {
++		*state->effect = *effect;
+ 		__clear_bit(FF_EFFECT_PLAYING, &state->flags);
+ 		state->play_at = jiffies +
+-				 msecs_to_jiffies(state->effect->replay.delay);
++				 msecs_to_jiffies(effect->replay.delay);
+ 		state->stop_at = state->play_at +
+-				 msecs_to_jiffies(state->effect->replay.length);
++				 msecs_to_jiffies(effect->replay.length);
+ 		state->adj_at = state->play_at;
+-		ml_schedule_timer(ml);
++		ml_play_effects(ml);
+ 	}
+ 
+ 	return 0;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 

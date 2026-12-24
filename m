@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106784;
-	b=l47MPIykXGAnKAMsnJ3uZetMnCHn7Qn6Ig88ZkFPox8ppBy7fnJPTN92W2xnlRn3nArW
-	 KBLjniSqHeojrZcVsxuvXPaHT2fjVBl2P6HaV2UhFp9d5p6nkAtlPPAdZzIKC0AUAQ1px
-	 VFQ+zCyI3YWMp27LnbYy/PbIwX/sNpZJAfEsJaX4ijpPnW9CmHgS5wzBlnO4R3t6L6b4M
-	 Cnr6j4nAHFQdGpG7+uVfEpyDRkG/txphTSEi6tU612ZwcjB5PKSkC1+kl3ieaK7WKBF9v
-	 cKX2NXdB92UmFnP3BZjMzS0EXGAjUNPMWP18hpFrdDuWz5JkmQsw2kWuD6uv4wZWbCw==
+	t=1798107223;
+	b=XUXoIVAHwg7CdZFDnH5BY3NvWutW1Qkhk1bkf6nMgyLaDC8C4S3C9PYxltalmiBRZnDk
+	 SrViVJ/7sDsZ5dL3juNNzDFStEy624pOFROz5RCGLzG0x92llZPJrc6X1zYTx3aEvnQLK
+	 vjh88KcmQ4NSYFVGuYLaP5Wm9Nj5ISqAPgBw9YfgQYs9ajdRuU2OIUALpPxgMqbhWtNTW
+	 G1jBgghsu+x79g4rzX6q2U1QP22OTYHsXjXaL9yIfOrYUuroW2Slt9Wr4DZsGL7KJWqWX
+	 TKMkBaL3v+aQxufAHPHWXPKjibjxGbBOaL4PtwQfwRCOhlvvtQ9BET3P81A4tRrBxiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107223;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O4p9a8NvYFfC+T7ilyeYmIXbfb96uFTp4+cI6ZS3lgE=;
-	b=CbahHYTJS+hdhtKjNQlCpzoKaTQGorExBuEE4JicjfyoFOX/19hlwopFeNMR41UB2zTx
-	 dA90GrBCsFLIzWYCaNmdu8xMAZXd1KO8ij3FeZCCC8Q1C+tSpWEB9jYZhcXTZOg8X/6hw
-	 tf3tPa/YsR8idzNdrqgKuiN9pC3a+hYTqg6mq5xw6RUZ3X5gXj7H5s6YBwrZkNfpX5eoh
-	 PMcc17wiBSlFLn9Ges5gOba55HFM/GL7dnk5RFa8NNnylQTdiSItRDzSeT0UHsZrBS0n1
-	 Nbh+4NaJUtd0JZJNbMx6ls/JfB2t/1A1Q1LOcl/EoZwPNuYvn6UiGBZqBWLD9KX1Z0w==
+	bh=eo05yP4wZZWH4TNgDRtxHy6WH2Z5rYFKi9XuRPY9RUc=;
+	b=JN4Q4Jm2FzUNFb/N9RMcWaFbNpJwB3+uYbdgH7E2JxbkNuNVx+mzvVuDHeRv1t4N5hgm
+	 WNj+n7xyItStimc4EI1zAYfdvASwpb9lwUebpP9QlEQhBWYkdAHBalLLM2jYRGGk20+mh
+	 IeNhAgavh9ApAwfu75oUMkwK5czMw5CfZvZ6nUWbhhmOHW6/u6s2iJB79KSuLRfzT23LT
+	 cg03ZpCkQ3xEC9xOGgaEv7aSnY15FRCUGN4jgpD27FbxCdnMLqmeWXNWolQVOlWN7uiWL
+	 aajQYzhTOSpkU91fpdDhAp8rw6VX6oO4/wds4kZZ5KSG8D6fuEbYjxYbcKCGcLKIVNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOjFAW02;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nptL6UT1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DDB606A31F;
-	Thu, 24 Dec 2026 10:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3327606A31F;
+	Thu, 24 Dec 2026 10:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOjFAW02
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D6B1F000D9;
-	Thu, 24 Dec 2026 10:06:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nptL6UT1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC32A1F000DA;
+	Thu, 24 Dec 2026 10:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798106784;
-	bh=O4p9a8NvYFfC+T7ilyeYmIXbfb96uFTp4+cI6ZS3lgE=;
+	s=k20260515; t=1798107222;
+	bh=eo05yP4wZZWH4TNgDRtxHy6WH2Z5rYFKi9XuRPY9RUc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gOjFAW025s0hwmDoBerpXZgjK26E2aui1vwmX+4YAO4L70woBMY2ff7ySP3lqEoxU
-	 XH9v9Wl8PtmhDW4qGbnwsqnR8YDcK/xY/KDTEsUA8RbltqLXOO8wIWJ3lR88j90iQH
-	 H0oCNLOigWy9khUbIeCod5rCMxJiDm5ldci/QWEP8RIBDA/FKkQIyOfzjlvGXOVpIz
-	 KgbBiMq9aw8wyB+II/rJuxBpV7F6t2kx4PrXQBZpLro402CtmHykRq2kqS4r8hrMSF
-	 2A61oziQu6Ry2OBQMlODFKAFqv+0vtrAETJC9/Csbs8x2P37gkrTh6DKm6bMiSgr7f
-	 gXkgGEpMpMrLA==
-Date: Thu, 24 Dec 2026 11:06:21 +0100
+	b=nptL6UT1SO2WOddfJhUxDHQ3ZE1C6/qDj69soDgxEXidztrJb8vuda+DN1FG7PVI0
+	 wtoxBSsgVLq+NwuLlcHWyi4ffb4kF2ljrTkWF8fz4LttArn+4iadgZ86aTpbypnMie
+	 Xp8dLsoapIuGrUhe6nCb7z9GDTW1GrUnwFEI9iHqaCEQeHQXmMXGt96f3AQmbub4W/
+	 Haczr/oy5QYzQf9faIvGMVZL+R4s71FD/+exDFh/Ip9dP5GqpNORs1jb3gXF198IoG
+	 WrCjJngSuGy2QHpd13Id+Ph58ZAOxGdkcUuWvarMz57dfaYavswX72F1XZwEDff4St
+	 m11Gx12lBiGsQ==
+Date: Thu, 24 Dec 2026 11:13:39 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Erik Peterson <emcp@enser.io>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
-	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, Vincent Huang <vincent.huang@tw.synaptics.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Roman Vivchar <rva333@protonmail.com>, 
-	linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] arm64: dts: qcom: sdm845-oneplus: Mark the
- touchscreen as a wakeup source
-Message-ID: <20261224-vigorous-busy-crayfish-8e208d@quoll>
+Cc: linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Abel Vesa <abelvesa@kernel.org>, devicetree@vger.kernel.org, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
+	Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
+	Vincent Huang <vincent.huang@tw.synaptics.com>
+Subject: Re: [PATCH v2 1/3] dt-bindings: input: syna,rmi4: Allow wakeup-source
+Message-ID: <20261224-resourceful-emotional-lobster-bcc9d1@quoll>
 References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
- <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
+ <20261224-b4-rmi4-wakeup-v2-1-a8e05f66d2ff@enser.io>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -67,22 +66,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-1-a8e05f66d2ff@enser.io>
 
-On Thu, Dec 24, 2026 at 03:22:25AM +0000, Erik Peterson wrote:
-> The touchscreen on the OnePlus 6 and 6T is not marked as a wakeup
-> source, so its attention interrupt is not armed for wakeup in system
-> suspend and a touch cannot wake the phone from s2idle. Mark it as one.
+
+On Thu, 24 Dec 2026 03:22:23 +0000, Erik Peterson wrote:
+> An RMI4 touch controller can wake a sleeping system: while its supplies
+> stay on, the controller keeps sensing in its low-power mode and asserts
+> the attention interrupt when the screen is touched. Whether that wakes
+> the system depends on the board, which has to route the interrupt to a
+> wakeup-capable input and be able to keep the supplies on.
 > 
-> This depends on "Input: synaptics-rmi4 - keep supplies on in suspend if
-> wakeup is enabled": without that change rmi_i2c cuts the touchscreen
-> supplies in suspend, which raises an attention interrupt and ends every
-> s2idle within seconds.
+> Allow the common wakeup-source property to describe such boards.
+> 
+> Signed-off-by: Erik Peterson <emcp@enser.io>
+> ---
+>  Documentation/devicetree/bindings/input/syna,rmi4.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 
-Drop this paragraph, not relevant here. DTS cannot depend on driver
-change.
-
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 

@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798089153;
-	b=EIP2Ze8rhuOcAWISi6b2YlIkr7GsXaaTv3sj7Aeu8TpyueKKDJrbStqcN7kUdMWC7Gtt
-	 UAvI77kWD1I8f9h00J9psJF6r4e4YZc5gLtlChi1IbATTy8b/4BMAcxAs+Y6XSfTJzxaY
-	 zjcYCgaz5+hS7Sfmlr56FQ5LgI1nMrzPyijZam4vWkrcHtcH391CIC+mQ/TgFkKKBltAO
-	 SNzB7NOFc4H2A2mv7ijlNbrkFjB6FJYpF9B60M7Z9C7t+wD2/5wTyovMZ1sesVSc72QVR
-	 XOjc92akw1GK8NCuaMh9zpgSIVg4eaJBPoKgMRKP3bs3IzTLCia8nRbzRlXh8WpM2uw==
+	t=1798089506;
+	b=tj0meCfFzwq82FvKtKNuaKQD5Uj3KrryeuvA48joDj5CScpF3I+asew4MeY5zZWOztNO
+	 GTN7Q/+NEzp8eBpfBqQsqeoqI30pVlYm8mqIxlidY0pQN7BSwBFDw4DbxnyQeaFl8XvvA
+	 0DXpR3or+GgmQ8v/pn6r5maNWYQf/VEfmGzoL8RKCEvJdA1neX9Uyw9CjMbIdDulZT8D4
+	 PGzV2ZnqfInIR6LOa7Oj05kfFsW9KbAGWf/xT1gwBBrcoJL/DbenGf1UoSqRfmCktotJn
+	 OgsBdsnd63hiFE2+1ZPFySonxkGbw/QHLoyCDq5zjyIzRBciJIHwbn/cN2+jASV0rNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798089153;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uKT64j+VgExpGdi2MGC0vzzNuahAnFnrM4UJ2zJfCQs=;
-	b=VGcuZ7jrHYxzcsRlQMhutgk8REw78AOH03ES1/6ZpeDvx3GowkVzDSg/RLjTDPWfyrAB
-	 Sun1PQKDt2hTkKT2Zp4snSXpwy3k8jrTH1POfFKXjbXtRcHD/FS0gnR+cUTz53Nat3bZ2
-	 LYHuIA+vVLDaE4kUD1IJFYYtwceAnE1Akql7r83TDGlSY4n4f1JbdveMTIPmx2w81gVRM
-	 lTA7gULDXUZsFWwBwunm9IBFb64Y3rGs3lwONGylcO3j4NQZvzO3ZZLF851XkJueFN3KA
-	 TGOTRFo6WRoBeTgGQOCbNQ13a5eyCxL8RWo5HoLYOV/3Ep13wp0Of1eMCMLqGk4GlbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089506;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=E3odeJaK4jePJF2MgdI95nmAwgvTA9/KCypeMWb+Yzo=;
+	b=fl6ZE8teAwlRvbzRYKuevHMmypp0AlS4pOnfJs7t1oFEbHBf8mm7KkmQ+mG6Ungau7Ur
+	 KOyYc9kT4D2s0DmKZ13ByuI1I+d1EbXpBn0lBCTm51yP9IDvtJsLJxNOKASJHH3jNMsqV
+	 8QRnZmQsmcAc88xydtJli/Go6TckvpDj1pRM4Zr4oM2cFKUQe9h/Pp2fKO2FrVlmN6Z8x
+	 I/ITI+RYvkuIHfrFq/3b7vro1Wbec/DWo25mHtx8P9os7Vd9lFlyoMsNxpYGzgpc/b4X7
+	 FFpWtW6xpTTlOeDfzKwnt+IYJmxiTFCTDpAVx5FgtAa9G7yXtFrBWqtXeZkWS8jroKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkXHDKQO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6Lh0tEg;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B49606A336;
-	Thu, 24 Dec 2026 05:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B51606A31F
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 05:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07B51606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkXHDKQO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D68A1F000DE;
-	Thu, 24 Dec 2026 05:12:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798089153;
-	bh=uKT64j+VgExpGdi2MGC0vzzNuahAnFnrM4UJ2zJfCQs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JkXHDKQO7d2/llW8n0Wm8xi6rmEykkznX4Hvk9FaprHJNlcZ5VXAPuEShMp6YEqGX
-	 fkwA3f44wTpSPWqv4i5l29khiGX8rKS76jMvnFxLAqbFILG0vkGPIPhJM+lhhejtgN
-	 gA0pHKQP9KVMwyA9yPufSJi93n8l1BTpNNrLJ0/A4Kgf3eDFo/w9mFBOwylgsHy8zT
-	 pBCaYz0ZI9OfqRI8YTmYK4V9d4CE3fJeUlF0zIsSWVOGwpmGXzOPnwPgd/8GGoSfSR
-	 kBY5RbM6F0IhpXfD5PVLxQMS8X2qJgd4Bk/5pVVsxBcsK8OhHuLJyE8lZXAvPYXNh9
-	 vuDK+EUy8IfQA==
-Message-ID: <sashiko-outbox-286889@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: core: Keep the device powered while removing a
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brian Mak" <brian@bmak.me>
-Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261224045519.615749-1-brian@bmak.me>
-References: <20261224045519.615749-1-brian@bmak.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6Lh0tEg
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38af265f23cso5010326eec.1
+        for <linux-input@vger.kernel.org>; Wed, 23 Dec 2026 21:18:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798089505; x=1798694305; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E3odeJaK4jePJF2MgdI95nmAwgvTA9/KCypeMWb+Yzo=;
+        b=n6Lh0tEgEsAwcOP3yG6CcKdMcDj1rVFI/j99GwvV6hz/vNsl6eHKG/yG/nxhoLHrr7
+         4dvenmrjiieQnTTZOR5EntUAx8p/aki14HXwWrBeumti5/gqCdOxvWEd5yqbWdM+Ad5t
+         +cjOpSQQSY8ZOGawBqshcLTpLfRR056vG+HdngtJOu9vKBIKYtNvsHg56++o1FzILWh2
+         DyQ0st6FicxcjhuoN/pqv8Q2ETSZUtAFThn9fO8F/p5aK6qaGodqJo08XZb7hzzzPVI9
+         vGOHJFJ4Ns56U0RUe7CQRj1qdk4WwTmf2CkiA82ZrotCnPPHD5SI6muD2SxDfpNudOeW
+         DNrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798089505; x=1798694305;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E3odeJaK4jePJF2MgdI95nmAwgvTA9/KCypeMWb+Yzo=;
+        b=vGP6wTXi+F2PgLZcQOx77lWe3uExad6tDngDOifjcmXh3tvHbvVQ9b4QzUdNNh2/Nd
+         k0Pk7smbK4K2yQJLmjFwxX6VGSGv8T7C1i7gGrMqBwXSAvXs0veCABbm+475gyMSZZsw
+         30tyoRKNjM0tvTIhbEkgk5HjFMklFVzCFD8rEDemm9WbgmnV+hTPihYkWKTQhBZ56UM5
+         JtEWKMVZYZVjc7yAka76SajoAKjvUo5I5ohJIoz31MpgSmsUkYV/NqgieS2u+LAhtIs5
+         Povig/l5KcXTJdvfHi/3L1ds37KdGH+mWaZ0Gc3ySnjgjjiqYgGc3AOeiZmwRt2Fqt7C
+         bCdg==
+X-Gm-Message-State: AB4q+uH3QIn7sOCTUPMmESq57vkR7ZvRpHYAOYyr4wiix8Mx2SwfIIvA
+	VESHlyBnAWf4Uen2SByex/Oe2/ui9sBkEVxlQteGScGFOiRo79i1R/zrA/IsRw==
+X-Gm-Gg: AZFdTZcpTPShHV1zqG1qW6DfBILnnYFUyKIaax8Ol/rQDdFVuajcG5O0aKROi7beQok
+	BQN/5n/z9Aj1R5XMklyjDda9BOgavnJiAq+GroBXNNKq9paFTxV/FOsXtX3UI4WUekg+8Cle5mT
+	2HK+q562x5d+6GqB12edMCkbcrUs9HWifIhAE0bqaXcV8hyZCy/04DSCdAbo01/6V5jW0eMcarg
+	zDm87Ixcxl96urK1Mov2eT2KaqzNG6+hYbprjBUPpW5VXHRQOmUzRLgkKyt/i6oCvjz2Alqk3/B
+	1lbzWmapFsV7RDcV0F0bRE3hZ7OoVcYyyV6yfTE9KqNiRqiUix1hvCq0h7q7wg2HVNte0s3ziP+
+	tLyzqlZ/GSTJgpZqesRRpoaKPeN2nnMngIcXWtcZIXRxnKV7DK5VpgYsoEUbAQLWlkEOzcmSuja
+	TJLE2SmEGGwPxojFFK6/TtoOiDfDCcQz49xo8VEyhp2j7O95GajszHtt8HUruiBtTgw68LPq3kc
+	I7olWlQgjVy1CzPMxIZUjf+zkh91BpGAHTTs+WiFxvIlY8oA03O9ItSFJtcMmndMYjPd3vfG9Vs
+	P/TPs1I0rhUXhOVVWHov8s5G7FQGe+ZvGz3OJdnauSeupi0JAZHwZS8IGrd/5hdJWH9MlNBuhDp
+	qq08gO1i8MMY+5+U3dBKoLV0wrdEhYiWGlbHtieE=
+X-Received: by 2002:a05:701a:6959:20b0:1b7:7637:2517 with SMTP id a92af1059eb24-1c9b75ff4ecmr6935449c88.8.1798089504979;
+        Wed, 23 Dec 2026 21:18:24 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:7dbd:9648:a47:5f94])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm54417223c88.11.2026.12.23.21.18.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 21:18:24 -0800 (PST)
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: linux-input@vger.kernel.org
+Cc: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Vicki Pfau <vi@endrift.com>,
+	Denis Benato <denis.benato@linux.dev>,
+	Roderick Colenbrander <thunderbird2k@gmail.com>,
+	Sanjay Govind <sanjay.govind9@gmail.com>,
+	Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+	David Heidelberg <david@ixit.cz>,
+	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] Input: ff-memless - fix live updates, state, and timers
+Date: Wed, 23 Dec 2026 21:18:17 -0800
+Message-ID: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,112 +103,31 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 05:12:32 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] HID: core: recursive rpm_resume() self-deadlock in
-  hid_device_remove()
-- [Medium] HID: core: unprotected teardown in hid_device_remove() on
-  power failure
---
+This short series fixes three bugs in memoryless force-feedback effect
+handling: updating started effects with stale replay parameters in
+ml_ff_upload(), clearing FF_EFFECT_PLAYING prematurely across updates
+and gain changes, and mis-scheduling timers for infinite-duration or
+overdue effects.
 
-commit 68e5fb2c616565282226842ec53c33df56920ca8
-Author: Brian Mak <brian@bmak.me>
+These are standalone fixes and also establish the FF_EFFECT_PLAYING
+invariant needed for upcoming sleepable playback and suspend/inhibit
+rework. If you have force-feedback or haptic hardware handy, I would
+appreciate it if you could give this series a spin and let me know how
+it behaves.
 
-HID: core: Keep the device powered while removing a driver
+Thanks.
 
-This patch wraps hid_device_remove() in hid_hw_power(PM_HINT_FULLON) and
-hid_hw_power(PM_HINT_NORMAL) so that a USB HID device stays resumed while
-its driver is removed.
+Dmitry Torokhov (3):
+  Input: ff-memless - fix live updates of started effects
+  Input: ff-memless - preserve FF_EFFECT_PLAYING invariant across
+    updates
+  Input: ff-memless - fix infinite and overdue effect timer scheduling
 
-> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-> index 32b3c11a7ce60..d247f06eee3fb 100644
-> --- a/drivers/hid/hid-core.c
-> +++ b/drivers/hid/hid-core.c
-> @@ -2888,6 +2888,15 @@ static void hid_device_remove(struct device *dev)
->  {
->  	struct hid_device *hdev =3D to_hid_device(dev);
->  	struct hid_driver *hdrv;
-> +	int ret;
-> +
-> +	/*
-> +	 * Keep the device from suspending, since the PM callbacks of the
-> +	 * transport driver can use what is freed below. Do this before taking
-> +	 * the lock, since input reports are dropped while it is held, and
-> +	 * resuming the device can call a driver callback that waits for one.
-> +	 */
-> +	ret =3D hid_hw_power(hdev, PM_HINT_FULLON);
+ drivers/input/ff-memless.c | 81 ++++++++++++++++++++++++--------------
+ 1 file changed, 51 insertions(+), 30 deletions(-)
 
-[Severity: High]
-Can calling hid_hw_power(hdev, PM_HINT_FULLON) while hdev->driver is still
-bound self-deadlock in rpm_resume() on a runtime-suspended USB device?
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-USB interfaces set pm_runtime_no_callbacks(), so resuming a suspended
-interface leaves intf->dev in RPM_SUSPENDED while rpm_resume() resumes the
-parent udev->dev.  If the HID driver's resume callback re-enters
-usb_autopm_get_interface(), rpm_resume(&udev->dev, 0) waits for itself.
-
-For example, when an idle hid-rmi device (hdev->ll_open_count =3D=3D 0 after
-rmi_input_configured() calls hid_hw_close()) is unbound or unloaded:
-
-hid_device_remove()
-  hid_hw_power(hdev, PM_HINT_FULLON)
-    usb_autopm_get_interface(usbhid->intf)
-      rpm_resume(&intf->dev, 0)         /* intf->dev stays RPM_SUSPENDED */
-        rpm_resume(&udev->dev, 0)       /* udev->dev -> RPM_RESUMING */
-          usb_runtime_resume()
-            ...
-              rmi_post_resume()
-                hid_hw_open(hdev)
-                  usbhid_open()
-                    usb_autopm_get_interface(usbhid->intf)
-                      rpm_resume(&udev->dev, 0)  <-- sleeps forever
-
-This permanently hangs the unbind or rmmod task in TASK_UNINTERRUPTIBLE
-while holding device_lock(&hdev->dev) and leaves udev->dev stuck in
-RPM_RESUMING, wedging subsequent USB PM operations and system suspend.
-
-[ ... ]
-
-> @@ -2908,6 +2917,9 @@ static void hid_device_remove(struct device *dev)
-> =20
->  	if (!hdev->io_started)
->  		up(&hdev->driver_input_lock);
-> +
-> +	if (ret >=3D 0)
-> +		hid_hw_power(hdev, PM_HINT_NORMAL);
->  }
-
-[Severity: Medium]
-If hid_hw_power(hdev, PM_HINT_FULLON) fails, does proceeding with
-teardown leave hid_device_remove() racing with hid_resume() and
-hid_suspend() again?
-
-When usb_autopm_get_interface() fails, pm_runtime_resume_and_get() drops
-intf->dev.power.usage_count back to 0.  On a transient resume failure,
-such as usb_port_resume() failing to resume port_dev, rpm_resume() reverts
-udev->dev to RPM_SUSPENDED with runtime_error still 0.
-
-Another interface on a composite USB device can then resume and suspend
-udev concurrently with teardown:
-
-CPU0                                    CPU1
-hid_device_remove()
-  hid_hw_power(..., PM_HINT_FULLON) < 0
-  /* usage_count =3D=3D 0,
-     runtime_error =3D=3D 0 */
-                                        usb_runtime_resume()
-                                          hid_resume()
-  hid_hw_stop() / hid_close_report()
-  /* frees URBs and reports */
-                                        usb_runtime_suspend()
-                                          hid_suspend()  <-- use-after-free
-
-This allows hid_resume() and hid_suspend() to access URBs, devres
-allocations, or HID reports freed by hid_device_remove(), causing a
-use-after-free.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224045519.6157=
-49-1-brian@bmak.me?part=3D1

@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798081233;
-	b=nGof9p0EcbnNVKH6H058RVpYTcMrQwqA75DwdcD8OgYAYwvsUP67lDJSQtO84MXA0kUf
-	 x1bR0B+4u/CfIO5x+sPX+0XZTgAKz6onYyNM5mhJobtuVs4x9HHUthM798lJL16XOKDFD
-	 sEIDkrwE7zyptCo6X/odWYqapEZpnbiet4Kn5ZQMwnEyLlrd13vHE2hHiktsS8ljwrZL3
-	 Im4/RhQkyyzAuHU74eRN8OPtjaszj5Q0x4lkXQmVd+H88AfmITXsoyesWAkz6kN7X7Ab1
-	 gO71O0BE19oW1smPjuAFHlSbHbv/Z5zomntkhCPVYnTN/TqheWYlhBHbR0+U7I58TMA==
+	t=1798082545;
+	b=FF/eN0EyxGjvkM3yMZD6fp9m6nqxRBoLc/AhgMDIywXbHNROHgxelA0Hv0WeJQ6366Er
+	 Wb5Mk+J94KYAmVaiquz7Pis5RU6EVo/0tcW97hXjK5VDIkx7Fj5g2CIe1Zikp0aK97dN+
+	 JksMltRZfjVaQCfS7NScs4FqMW1PE6ZCQofjJkTIaFLLU3ubpOtlVW9mKWrf9mBDOmWwh
+	 Z4T0wKop6N7/0xhbCrArN3wpqvk5LxdHU/D1qTOTldgroU7JC3pL0zuGJSdGB4Qiy6bUT
+	 R2fTB2L1thzipAgl2o8koHCr01rDUONIZIXUETM3gfLwLibOB4KQl7VVL1hs9b0bOoQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081233;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=wdalJQrTzpjXM6bFuqMZhU3r5Jf6CqdElTJwb4AG5+w=;
-	b=hzR4PQ/Schbyy7WDxD572r00m5hbw9WjZ3LD5YmP2i96QTKmf5Th3Xj570TA1XKMGoEc
-	 JtNAypdVPp4XEVIM23icgcsQfcM1xSNKV1bnLFSDwafpEXyPhEInRlLoVJT4OvX7w8AnE
-	 5BM4/ykCiEYEre8X/0k7x0V428LzxXjep0dSon47BO/YAkLnPI4i2hzk/CbIfQZrbxIIe
-	 lh4XOiixQCgvGxip2yVCPKxDc757ylG7Kukh4D9V4F5cqknSDxguNqiVECtWsJXzEYJ8D
-	 PUQn3OgVjF8saZTyDGM6WMU4DN6VO1jYtUabM3r0FzGwdlb8WVsVAJq0x3sZnlFCoOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082545;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
+	b=aXyXf+U8eT94HIovOQ4ycD72AEg7xDQ73sm7kTEyN/xsQ3NsShun97fMkRa5IrDU02cA
+	 sI2OHwKEcwpVtoerQJKYI2j80xyBWwNMcklZrYDF9BnWyBNke6cO5UdM94jDCoBxC2nXI
+	 1WalDJZgHsMahZBBem6Sn78xnlLW7r9nBRgUrijbGa6Yfx01t9HPBeu0PNnw8FPRl9M+y
+	 GmIWdAflgEKMnHxGmvb2FQIy4tjrin7q0b0JyxqQYslgtb36xIySJen2jUl7B0wDQrn0K
+	 7z1wXahwRD1RRJhOiJ2/x7ahj4eoUiVtFD6UW2mcd/Y8PunNIQa8mEMDJJfFg03qrYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=Qr3ceGaO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.120
-Received: from sender6-pp-g120.zoho.com (sender6-pp-g120.zoho.com [165.173.180.120])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLKQtdk6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC28606A31A
-	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 03:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CC28606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E67606A687;
+	Thu, 24 Dec 2026 03:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=Qr3ceGaO
-ARC-Seal: i=1; a=rsa-sha256; t=1798081230; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Cb8vXpFVzYYsjiVm13GXE8waEdrJczzkoJAAc/0brBU3gnnlZyhv1PNt/THGa/RPoSNq7tHcDCUrGNzePHteUZJ9Dd2A7JMU1EfYCUsUIGviXhrVI8I3+/qJTdD9c+IAuytd2ywAZGBUKC+i9dOfXqgklgu1jX6/HWO8ZdRACus=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798081230; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=wdalJQrTzpjXM6bFuqMZhU3r5Jf6CqdElTJwb4AG5+w=; 
-	b=H+KkSlRljNGvSbd380gVujO50exCL9/8c1XyfgOG4xmjB5Fqk0HQv687vj0TCvc2PUm8VHlF/m9z+GSAsRx7IHgqm4uADQPmDcsk/MnQrGRRplJhuzVkNy+wkIq4GW42XAnPSVV31NA5bi9VM2RVNXGzZZW6SB0uyrHpfdEXiX0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=Qr3ceGaOPEYwo9ey7cO7MGGyqxnIjsd/tJvLhLqhZVKcCgTiRZTF2e4RUxoI01SdcZiLjqcj0NzIKKE5bGjRHG2rCBkm+dtdjVWiJclWPOY7qq+nYM8EsN4bdDcWJL6xui9l4oqoMCakpGLPINtRL+LCyQjHOEVSB11jlB/W9Y4=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=wdalJQrTzpjXM6bFuqMZhU3r5Jf6CqdElTJwb4AG5+w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798081228069835.3557787618215;
-	Wed, 23 Dec 2026 19:00:28 -0800 (PST)
-Message-ID: <3e112dfc-b672-4176-ae98-ba64446decfa@bmak.me>
-Date: Wed, 23 Dec 2026 19:00:27 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLKQtdk6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798082545;
+	b=uWxivuP/kY+O8WXxsNqMJJLzF+yLRuMV+vWdi5xL1hUf0ngX8rvSFGHVXqeIAFYlQIpv
+	 bIW/Gi2mFOu0E3Cdb5mzmozCkFpE/QgeVb+kDdqrXIV+UVjRkcADspUpHmFSWlweOvnDL
+	 yAsOe2QS9TH2eynQVycAyXEiRuCnz6swb87eA25aUr0XUjcMwQDu12RwpxrRs6q18uvGe
+	 mAAW0+heqZDlNhuYuc6keK9y8CXOJGVlGsP4HiqvLbPCT2u284YOMiYhHAG5+ZMwz9uEl
+	 MtRnQXI11Qyxdf71zehgVzS8ePmTQ1ILXbfVmwTBbI7t68oq/SSAujlqnhNq96euVng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798082545;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
+	b=Ai5HHpPzstMeBibpnYoXR1bMUv5WQ49kKLkqHDxl7oya7VCirgJb1rcpTUTBPd4im3F6
+	 KrRVljy3JiObrRXHYlpMoiVgdJebncToNbYtXXFvx63FkTS8opGLFnWv/wVxpNQBmKmd4
+	 3jERUiiAcxHWpISnkvrlyY0z/6I4Vi+YpjzQGH9dEDGqKLMq+/bSgnnvO71/GF5XrRZ+P
+	 5EhLqhfMdtrFOJp5M4oJWW9Pme1rJSOJyxgMQ6/XqWowUqeQRV2sLNytQNvzSoOD6TRtV
+	 rzWn3mT7PjULJaNtOcru9uPAlKtS9s7HJuep0nVjK0hbL+DjSGiES387IiB4TRUyKUA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EDD211F000DC;
+	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798082545;
+	bh=/jVd7dBuUsn1nagAXhu7CVQf9XjyHIN1Qq8Q+6lP2JQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=HLKQtdk62rAbiug2FkY4+cDPhUkWOKbJiicH9uqiskQOjMCisE1rKFjPZXPNkayZ0
+	 MKmqXkzsag1x3k97dT2YrD13ekaShU8ePQUB3a77cCfxcTtW3pR4bDB1fL/T91PBt3
+	 w+H8R8LZX3/jcmTGOHCfG5PQoqJBbO3u6apihlu8WnR8JZTQvaa/19K2RGdKzKfcAc
+	 m+ZQRv5jBj4hFuTsRl7on9J2VXL6NenAcTEG44PZ4VPCM1p7ifLaDq8Jh9U1Nqwg80
+	 WOUVYskirMf+iBFuaW51gO+JZ+6vU3fBvw/Utf1wi4LRRwVZ40v1eH/pnlzEALTalf
+	 M/2YXapIsIUvQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7FB6D572F8;
+	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Thu, 24 Dec 2026 03:22:25 +0000
+Subject: [PATCH v2 3/3] arm64: dts: qcom: sdm845-oneplus: Mark the
+ touchscreen as a wakeup source
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,104 +83,66 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] HID: hp: Add support for HyperX Cloud Alpha Wireless
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-References: <20261224005825.1716517-1-brian@bmak.me>
- <20261224005825.1716517-5-brian@bmak.me> <sashiko-outbox-286695@kernel.org>
-Content-Language: en-US
-From: Brian Mak <brian@bmak.me>
-In-Reply-To: <sashiko-outbox-286695@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
+ Vincent Huang <vincent.huang@tw.synaptics.com>, 
+ Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=1106;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=vYA4X6Er765ulP26zhJ8XymqqvcSRaTOl17go0nl5gg=;
+ b=/QVH6vjfqzDMqvzRRtYwunY+brLTbxdg99h79bO/NVb/x7YZLOG9ZCBVOX245FwACt7faiblR
+ zNlTpfGc0VCAZw244dSCzY8LuggRsev3XMETK1jvq/flz+h9QO8cYzd
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
 Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
 
-On 12/23/26 5:19 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] HID: hp: direct pointer cast of sysfs new_id driver_data in
->    hp_probe()
-> - [Medium] HID: hp: poll_work disable count leaks after failed
->    hid_post_reset()
-> --
-> 
-> commit 4a232f42dec5f8a90be16f77f06298b56019923e
-> Author: Brian Mak <brian@bmak.me>
-> 
-> HID: hp: Add support for HyperX Cloud Alpha Wireless
-> 
-> This commit adds support for the HyperX Cloud Alpha Wireless headset to
-> hid-hp, including conditional polling while connected and disabling
-> poll_work across suspend and resume.
-> 
->> diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
->> index 524d8b5034845..1a2fe560e296a 100644
->> --- a/drivers/hid/hid-hp.c
->> +++ b/drivers/hid/hid-hp.c
-> 
-> [ ... ]
-> 
->> @@ -448,7 +481,8 @@ static int hp_suspend(struct hid_device *hdev, pm_message_t message)
->>   	if (!drvdata)
->>   		return 0;
->>   
->> -	cancel_delayed_work_sync(&drvdata->poll_work);
->> +	/* Reports can still arrive, and a new connection would queue it again */
->> +	disable_delayed_work_sync(&drvdata->poll_work);
->>   
->>   	return 0;
->>   }
->> @@ -460,6 +494,7 @@ static int hp_resume(struct hid_device *hdev)
->>   	if (!drvdata)
->>   		return 0;
->>   
->> +	enable_delayed_work(&drvdata->poll_work);
->>   	schedule_delayed_work(&drvdata->poll_work, 0);
->>   
->>   	return 0;
-> 
-> [Severity: Medium]
-> Can poll_work's disable count leak if a USB reset-resume fails?
-> 
-> In drivers/hid/usbhid/hid-core.c, hid_reset_resume() skips hp_resume() when
-> hid_post_reset() fails (for example on a transient USB transfer error).
-> usb_resume_interface() logs the error without unbinding the driver, leaving
-> poll_work disabled with depth 1.
-> 
-> Later suspend/resume cycles then move the depth between 2 and 1, so it
-> never returns to 0.  Battery and connection polling remain permanently
-> disabled until the dongle is unplugged or rebound.
+From: Erik Peterson <emcp@enser.io>
 
-Will fix in v2.
+The touchscreen on the OnePlus 6 and 6T is not marked as a wakeup
+source, so its attention interrupt is not armed for wakeup in system
+suspend and a touch cannot wake the phone from s2idle. Mark it as one.
 
->> @@ -468,6 +503,8 @@ static int hp_resume(struct hid_device *hdev)
->>   static const struct hid_device_id hp_devices[] = {
->>   	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS),
->>   	  .driver_data = (kernel_ulong_t)&cloud_iii_info },
->> +	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_ALPHA_WIRELESS),
->> +	  .driver_data = (kernel_ulong_t)&cloud_alpha_info },
->>   	{}
->>   };
-> 
-> [Severity: High]
-> Does storing a raw pointer in driver_data allow arbitrary pointer
-> dereference via sysfs new_id?
-> 
-> new_id_store() in drivers/hid/hid-core.c accepts an arbitrary unsigned long
-> driver_data from /sys/bus/hid/drivers/hp/new_id and passes it straight to
-> hp_probe(), which casts any non-zero value directly to a
-> struct hp_headset_info pointer.
-> 
-> Writing a small integer such as 1 to new_id causes an immediate kernel oops
-> when hp_headset_poll_work() dereferences drvdata->info.  Pointing
-> driver_data at readable kernel memory with header_len >= report_size can
-> also overflow the buffer allocated in hp_headset_send_command().
-> 
-> Storing a bounds-checked enum index in driver_data instead of a raw pointer
-> would avoid the invalid dereference and make new_id safe to use.
+This depends on "Input: synaptics-rmi4 - keep supplies on in suspend if
+wakeup is enabled": without that change rmi_i2c cuts the touchscreen
+supplies in suspend, which raises an attention interrupt and ends every
+s2idle within seconds.
 
-Will fix inn v2.
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks,
-Brian
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+index a42beda06570..45fb58e7d04f 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi
+@@ -533,6 +533,8 @@ synaptics-rmi4-i2c@20 {
+ 		vdd-supply = <&vreg_l28a_3p0>;
+ 		vio-supply = <&ts_1p8_supply>;
+ 
++		wakeup-source;
++
+ 		syna,reset-delay-ms = <200>;
+ 		syna,startup-delay-ms = <200>;
+ 
+
+-- 
+2.56.1
+
+

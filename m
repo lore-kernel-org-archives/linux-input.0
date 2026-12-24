@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798148069;
-	b=jTNexCVKt31kZYlEsDCU0cSqNl8gR0EFAIy1RzpvVAAR3fuHjwGp4nUln+rTtRP9AsAS
-	 K1YN8S0jj7n9SGXVqRQEGQrWF8E2RCux58V5+XjT4b/djj/GNnQrnqnHs7K8+y9uY0MfF
-	 rTgFNOxT6qv3VpvCYD9BEKblN81GY7hPrUXoXmvsb/Q/3OwThbJdPO6AsUX6wmM1OLm03
-	 tuPWb0RnMP06quGKQUtxk5bLAT9hYqctxik/vu+K12YRUthrkUnG4Lv/7V2Q9PYZdvNPA
-	 IR9AI7DPTuUQfLvLpyzoAZHD5FegSsrex4LiToCXiQWpHLGaDEy4aZsOnSkY1XNHRCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798148069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c6XCCnvl5+vAgqfLb7cjjhXvsUaSJVgoSHP2iL43x1Y=;
-	b=JF0I/NTbGpbWog9WpK034cxi+vzR4Qsf9NjwdrF0g543U87P3sxAG9PBF4zPLgMjfG23
-	 qL+/8WEzucmju9QC7brGmETIcjDIUA0HO40ObCo3q5BJt0U/KvCF48rioICIIhOmm4Bjm
-	 zp7AdCPG+ErhmIa3AqiDVwho1C95BcxAp/KHofS7QnZiSbwSjxcrcJiFkhZTImj1x9L6G
-	 W17BfyV28d2cx39GgWia3GoTLGGYpmRZQGiHLnFvSA5n+u9sIicE6LXbXdeDPltVBRWmF
-	 n8eBOKhpFKjReJ5Pwc9Cg2bak41vkGryxEab3c9YIyhhHOhB7dCJEWr9I0t7QUQ2MCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emHUDdmy;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798149740;
+	b=ZhTSDKiV16FaK2vhFcqRtr2tBYoYgzXUsxtkIrxbzhPsGwGUsdZqqgagVXMZGmrYBUin
+	 AeMhUk1l6GKluz65fRj+iYseZejcIV9qjuK6bfkDOMM2ZwRSNne2WPsGQxrLL0/R2qn/C
+	 EJrEUJS1TQSfFLs4/wq8VdHgjPNEkzymZsffU9AfPcUz3peuk+A4WzkLqbjNSoKgNY/rK
+	 x/di0f8Q1d3FAiWR0axnvDYjmbSmWLHZ/AO1wHYKZd1ee6Be2vXUzBquoy1lh5F5+f1vl
+	 c309DOn47TEQ0n5n7NUnvlMGsAuPA9WiW4fG3k+GnP+hky1O65hgT1LRmJ9ZpVCVGzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798149740;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=44USkqodhYZMLfqeaXrwovK9UHh2MvQfM+wWLf2F+e8=;
+	b=mUKJUhNpfslHiuKxj/stYxB7UeuhN6d98WH7I3k08mR6BOHQZiiYwDlVtV5axiVZ//+O
+	 wKOiZIjOeplFUT0WVOT85Yr5IuiHhWyz5ooia7LN2jYzfUSotxB6EkzSgXb7C9rLwLiZt
+	 jawXmGjr6SFP+W/JIUL8VbtZRKZA+aVJKbSVds5xl7l/pp1tOtVKFCF6CqF4cjnxYtzq+
+	 H/vtRbgryGIX6zdh1zWowrzamFxB9u+rvGqKzVZJVbPzdfL+kIXkLm3QNqKKODFxz1C33
+	 pj58da2pEQLIAyhB2v6iosUxVHzP8sfWy9BIqcu87d2cgLn0BDiuLinncanXwBscevQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GL4Cos6y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F31606A333
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 22:02:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GL4Cos6y
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798149740;
+	b=gTcaD0aL/LgnbJpE458iaI0BhrQjeoDWo1c7up1lY7koxz2o27wEDx8SOYpf6zxtbzyU
+	 kWv2uwzOjpUlaTeWEMbqDcafxvE7dYqBsQjCYjzrQmtXgTWKpGEX4vl8blheZsB7pXCdD
+	 pex0BQXxN2DFv6xJt0xi7ZntfB8PLMrqVRqCQKxotW5y01rWZaX2m5ka6XHi350G6hQ8W
+	 xUQrOEAwU8I+ZjgyUDHoa6ycTIdBSjN2YPoNDqwuKsS4eaV4mRAdwjmmBCtTyrmjqAMrp
+	 OkICBiQUbse0V+ZELah4f0aBiaaZWNXCzDLLBeKYB/kldWWTxu/iGb/crpjTyAnPLZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798149740;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=44USkqodhYZMLfqeaXrwovK9UHh2MvQfM+wWLf2F+e8=;
+	b=cozg5L+f0/mIHDCZkmrhvjb8K9U9ch2ILB9e7H1jcDXpITn3OstykB/Z8CU8fN4Fne3d
+	 odsEluNRVXrkcwD8d7HjHlFwHjT787bOQ/V5sQAF3mJAd4pqkdUCI1uMYSjH/SFOtbAHw
+	 PqSc+GaiVaoELEyXC6RmsQahI3hGC1Z9FVp+VMEbqH801evh7HYy3A/J0qAhRj8A78eEm
+	 RAZkIqA8fFrYVWcjWvDZY1HLnTT8Xcq1sqmcRHx7OzfJLhYrTWR653yU9egNqd7Ppgzl8
+	 PUMfSuCsYJhradvRLuLzcfYnqO94q98VuY4XdSJ6YGx+vwUi1s7yGtFG0ttGRMY/mJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38BAB606A681
-	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 21:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38BAB606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=emHUDdmy
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso412328f8f.1
-        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 13:34:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798148067; x=1798752867; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c6XCCnvl5+vAgqfLb7cjjhXvsUaSJVgoSHP2iL43x1Y=;
-        b=emHUDdmyzo+ojSjUAKk+DRzqsW6BCROTaK74eq0qwJJvhYy/tmbrps3W0fVHF1LLq+
-         Nh2orV8gqKPlWtMAHH0u4ufBcFgrXYUAkiP3OxFBIbgTOSm0m5zdLC+UsC/9OAB3PZlY
-         lA/eh4xUz3xMLn6kWycc/QpsYNPcMbJ+Y0PyJFkFPHSJGCk+vO8cGVId3XyiJ1XKYest
-         ybKhNSO+gE//Y1IWtH/rbqTgewaEwCjd4vrgYuFfpjLSsLc7mTBdQmVWIoHH7HN7OyH9
-         zQpJrOBQw127/8fNAOOvV2jnaFtHzSlmV7sPS8Nffg2JurK9DTpDSbXLqSE01e5TyC04
-         okCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798148067; x=1798752867;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c6XCCnvl5+vAgqfLb7cjjhXvsUaSJVgoSHP2iL43x1Y=;
-        b=TfdXzbBFdp3FRrrVqotT49hRtpoN5PgaHAWtncTUTKChT9AA8lWa/diAQ7OStDVeC4
-         Q0leY96oNo8xERBzBja9MAqkKwUNR2ZSpMMiBpqhpbqYeiy5ozx62appdSVnDKHI9shp
-         SFmatfbiOEE/x3X/7maqMDh2qOlS9TGaJ41DJ2UVf0WpdE6KZL8Z8ZpP5E9L4LNdXsBi
-         B7eu+L2JSscX1b/dIsayc5fASqUnlXb8UMaLnxOdPdHieK23uwgbLU9UyR/zGjpxrC+G
-         Mv3xtCgvmadxDCHNsZUrkfcbupaMv+ODXPBYIdLnMHgF3ltmYqykLNI7Wuo83HOQ3yhs
-         58/Q==
-X-Forwarded-Encrypted: i=1; AL+hErEhLeIjmSTeYAxnScubpg+eSQUBbDQ7JpYRz9Ma1hYkFJfdvnc8cMbkFtXL4VSFUbakt9w8AArRXYLakA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQnTDPY4rzniSxEqY90YlcOmC3MrYfHzXz4r3a8egdUftI/XNd
-	6tU1h5voIxRYtbmKldjdRoQQWCqkQXV9Ew8ayKpSgDsPTdqAtFcdOF17
-X-Gm-Gg: AZFdTZf0+uwF0ki/G3vgv7+wGVhCmX9vvS4XkDfpGMi/b+wjlFwVbIpUtiQLPtHklle
-	tLksyGoiQFEYgLDyTAE+jwQl9UvvtH8PzGqFuve6Vv4+YKdz2w4ORfAFvJIht7rd007gdRMqxvd
-	opgqs2lmrvaiW85ygbjXySmMwSpiFJaisVCl9pCiOBcovhqir0TdphwkKpJ1zDLJE9XlOmt57ST
-	dbY0qSudYm7wcZpk5yDY7x9hATy1ucl/nD8zDfBEJm0KShnEIh40sB1vUeGqX5Nbnv8onHaudqA
-	hV1v8svCujL8xv/+B29V7ck+CHxaGKC8aMAjT4lzgehzw772/n/sOVOeIv0Uo6VIVAczoCaRip9
-	vwV/yYY7qNG7Zq1fSA5pAj4VfyX/vf4uK5Ptvo8PWJChn91L5a6B4jyjKaUVOZFrmdTXLkU4RdA
-	BGZxQx3s6xdH0BTThmJhsLW6qZ7S//pFnMsxZoPr9i6pgnmrqVsfFII8OSjJwbq5oBIk+bPnXAj
-	7nCHrg24UPNuuYB6J58keY/EUSI37Gf9sFmk5sM8ur78AzYgiatMB80jAybBQHwMyuhGmmtheAn
-	f44Sfmyxi/zGR8d2SxsVO+GLKCwGNIYmEDY0rnuLnPteMGQ8hylfB6gu/mgyDc82XGBb+84nKIz
-	IcWj1Ue+BD93uddPmP9TvpiC0JkUPtgQ/7+I5JfSTQWq+DsZPbDd/6R8O
-X-Received: by 2002:a05:6000:2512:b0:4f1:412e:ccc1 with SMTP id ffacd0b85a97d-4f1412ece73mr12136904f8f.14.1798148066593;
-        Thu, 24 Dec 2026 13:34:26 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8040:8fab:8939:85a5:aa94:2f56])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm22703787f8f.48.2026.12.24.13.34.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 13:34:25 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: hansg@kernel.org
-Cc: mpearson-lenovo@squebb.ca,
-	derekjohn.clark@gmail.com,
-	i@rong.moe,
-	linux-input@vger.kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	dmitry.torokhov@gmail.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 3/3] platform/x86: lenovo: Supply Yoga Book actuator properties before probe
-Date: Thu, 24 Dec 2026 22:34:13 +0100
-Message-ID: <20261224213413.404893-4-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224213413.404893-1-mauriziocasciano7@gmail.com>
-References: <20261224213413.404893-1-mauriziocasciano7@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B31211F000D9;
+	Thu, 24 Dec 2026 22:02:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798149740;
+	bh=44USkqodhYZMLfqeaXrwovK9UHh2MvQfM+wWLf2F+e8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=GL4Cos6yluhRBVH6t5yVRY2RA5gcidOQbZcrR1anlOG16HhXU3DLMDJR7nyiztBNc
+	 jniuYrBsLiAstA5NfmpsHVreNoPIzvrCmorhZBywAUy6GR6gL3tpIXtkA1gwgh82ZL
+	 MBLVyfn/qSZGzC7Hx0Foe7IS2MG6mvglHCys3dOqOVbXOWt+cb/mxHPcaM8/liMI8P
+	 77tGHtIUR+wI1U0RPmzNsCjmUJUkM0wju5SXLoZKVhP01xTsfplOafR4pewbGYw0gj
+	 7R1vqJ2SfdgQyw2KyXBZE3GNNXUkH5ZAVdLT0LS77xX+tsHFcnR5lO24IaOXiAbmM5
+	 2jIWZQgKOvY6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0C216576E3;
+	Thu, 24 Dec 2026 22:02:19 +0000 (UTC)
+From: Michael Neys via B4 Relay <devnull+michael.neys.be@kernel.org>
+Date: Thu, 24 Dec 2026 23:02:01 +0100
+Subject: [PATCH v2] HID: logitech-headset: add the PRO X3 LIGHTSPEED
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,190 +82,249 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-pro-x3-v2-1-be4bc7b52ed8@neys.be>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQ6CMBBFr0JmbY0zkAquuIdhUdpB6gJIBwmEc
+ HdbXLp8yfvv7yAcPAs8sh0CL178OESgSwa2N8OLlXeRgW6kkShXUxjVmqvO3VFzq01VMER5Ctz
+ 59Qw9mx/Lp32zndM6Gb2XeQzb+bRg8v6iCypUFZq8cKUuiWw98CbXlqE5juMLbWSm4KwAAAA=
+X-Change-ID: 20261223-pro-x3-fd716eb6a94e
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ =?utf-8?q?Filipe_La=C3=ADns?= <lains@riseup.net>
+Cc: =?utf-8?q?M=C3=A9ven_Car?= <meven@kde.org>, linux-input@vger.kernel.org, 
+ Michael Neys <michael@neys.be>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798149738; l=8420;
+ i=michael@neys.be; s=20261223; h=from:subject:message-id;
+ bh=/XjNBl6tOSHcLxLxN4YGxgKLaosWUhvyPBEJBL3G810=;
+ b=u9GRZNbG8H6IMWENgN6WtZNb4dX9+c9eRvG4lXyLS1/Za/vh8e3Uh1kKG4omG4Sl/w73azIKS
+ RMMWY1Q4xsUDcQZTQcXit8LWSHdvq82E0R5ts0Sdcd6sp32Q/hH5e2M
+X-Developer-Key: i=michael@neys.be; a=ed25519;
+ pk=KiGBRgCDl43pn82WkyYjXI9pXJOfxW1eSyj6dlv4lAc=
+X-Endpoint-Received: by B4 Relay for michael@neys.be/20261223 with
+ auth_id=1982
+X-Original-From: Michael Neys <michael@neys.be>
+Reply-To: michael@neys.be
 Content-Transfer-Encoding: 8bit
 
-The YB1-X91F/L firmware enumerates two DRV2604 devices but omits
-their mode, library, rated voltage and enable GPIOs. Register an
-I2C bus notifier before ACPI enumeration and provide the missing
-properties on client addition. This covers late adapters and
-driver rebinds without detaching a working driver.
+From: Michael Neys <michael@neys.be>
 
-Keep the GPIO provider referenced until the client is removed.
-The I2C core removes the software node before the final bus
-notification, so the notifier only drops its provider reference.
+The PRO X3 LIGHTSPEED receiver speaks the same vendor protocol as the
+PRO X 2, but on report 0x50 instead of 0x51. Report 0x50 carries the
+address of the headset in the second byte, so every field after it
+moves along by one byte. The battery feature also sits at index 5
+instead of 4 on this headset.
 
-With the default voltage settings, both DRV2604L controllers on
-the YB1-X91L report failed auto-calibration even though the keys
-vibrate. For the 205 Hz AAC ELV1030A actuators listed in the
-maintenance manual, the default 0x90 rated voltage code requests
-3.56 V RMS at the default 300 us sample time. The 0x90 overdrive
-clamp limits the peak to 3.06 V (TI SLOS866F, equations 5 and 9).
+Describe each model with its battery request, the size of the extra
+header and the battery feature index, and pass it in driver_data. The
+PRO X 2 keeps the request and offsets it had.
 
-The drv260x conversion maps 1800 mV to 0x51, one step below the
-0x52 in Lenovo's vibrator driver. This targets about 2 V RMS on
-the DRV2604L without raising the clamp.
+On the PRO X3 the headset answers at address 0x23:
 
-Dmitry Torokhov requested keeping these quirks in board code.
-Sashiko flagged the borrowed GPIO reference. OpenAI Codex assisted
-with implementation, testing and the commit message.
+  request:   50 23 08 00 03 1a 00 03 00 05 0a
+  reply:     50 23 0b 00 03 10 00 06 00 05 0a 64 64 00
+  power off: 50 23 05 00 03 00 00 00
+  power on:  50 23 05 00 03 00 00 01
 
-Link: https://lore.kernel.org/r/ayys1-Mdc1o_huii@google.com/
-Link: https://www.ti.com/lit/ds/symlink/drv2604l.pdf
-Link: https://pcsupport.lenovo.com/us/en/products/tablets/yoga-series/yoga-book/downloads/ds119813
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+The power frames follow the same one byte shift, so the existing
+power handling works unchanged.
+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Michael Neys <michael@neys.be>
 ---
- drivers/platform/x86/lenovo/Kconfig           |  11 ++
- drivers/platform/x86/lenovo/Makefile          |   1 +
- .../platform/x86/lenovo/yogabook-haptics.c    | 109 ++++++++++++++++++
- 3 files changed, 121 insertions(+)
- create mode 100644 drivers/platform/x86/lenovo/yogabook-haptics.c
+Changes in v2:
+- Store a model index in driver_data instead of a pointer, and return
+  -ENODEV from probe when there is no model, as suggested by Méven Car
+  and Sashiko.
+- Compare the whole report 0x50 header, including the headset address,
+  in raw_event, as suggested by Méven Car and Sashiko.
+- List the PRO X3 LIGHTSPEED in the Kconfig help text.
+- Link to v1: https://patch.msgid.link/20261223-pro-x3-v1-1-91a34d86822c@neys.be
+---
+ drivers/hid/Kconfig                |  1 +
+ drivers/hid/hid-ids.h              |  1 +
+ drivers/hid/hid-logitech-headset.c | 77 ++++++++++++++++++++++++++++++++------
+ 3 files changed, 68 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/x86/lenovo/Kconfig
-index d0bfa6673bcd1..8ff8f31414651 100644
---- a/drivers/platform/x86/lenovo/Kconfig
-+++ b/drivers/platform/x86/lenovo/Kconfig
-@@ -242,6 +242,17 @@ config YOGABOOK
- 	  To compile this driver as a module, choose M here: the module will
- 	  be called lenovo-yogabook.
+diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+index 51d313681..eb69f2546 100644
+--- a/drivers/hid/Kconfig
++++ b/drivers/hid/Kconfig
+@@ -702,6 +702,7 @@ config HID_LOGITECH_HEADSET
  
-+config YOGABOOK_HAPTICS
-+	bool "Lenovo Yoga Book YB1-X91F/L actuator configuration"
-+	depends on ACPI && DMI && I2C=y && GPIOLIB
-+	depends on INPUT_DRV260X_HAPTICS
-+	default y if YOGABOOK || X86_ANDROID_TABLETS
-+	help
-+	  Provide the missing firmware properties of the DRV2604 haptic
-+	  actuators before their I2C clients probe. The actuator driver
-+	  itself can still be a module. Enable this for the Windows models
-+	  of the first generation Lenovo Yoga Book.
-+
- config YT2_1380
- 	tristate "Lenovo Yoga Tablet 2 1380 fast charge driver"
- 	depends on SERIAL_DEV_BUS
-diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/lenovo/Makefile
-index 12816d8d5e24a..fa962b12e85bb 100644
---- a/drivers/platform/x86/lenovo/Makefile
-+++ b/drivers/platform/x86/lenovo/Makefile
-@@ -11,6 +11,7 @@ lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)	+= wmi-hotkey-utilities.o
- lenovo-target-$(CONFIG_LENOVO_YB9_KBDOCK)	+= yb9-kbdock.o
- lenovo-target-$(CONFIG_LENOVO_YMC)	+= ymc.o
- lenovo-target-$(CONFIG_YOGABOOK)	+= yogabook.o
-+lenovo-target-$(CONFIG_YOGABOOK_HAPTICS)	+= yogabook-haptics.o
- lenovo-target-$(CONFIG_YT2_1380)	+= yoga-tab2-pro-1380-fastcharger.o
- lenovo-target-$(CONFIG_LENOVO_WMI_CAMERA)	+= wmi-camera.o
- lenovo-target-$(CONFIG_LENOVO_WMI_CAPDATA)	+= wmi-capdata.o
-diff --git a/drivers/platform/x86/lenovo/yogabook-haptics.c b/drivers/platform/x86/lenovo/yogabook-haptics.c
-new file mode 100644
-index 0000000000000..b754942b6a7eb
---- /dev/null
-+++ b/drivers/platform/x86/lenovo/yogabook-haptics.c
-@@ -0,0 +1,109 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/* Missing actuator properties on the Windows Lenovo Yoga Book. */
-+
-+#include <linux/acpi.h>
-+#include <linux/device.h>
-+#include <linux/dmi.h>
-+#include <linux/gpio/machine.h>
-+#include <linux/gpio/property.h>
-+#include <linux/i2c.h>
-+#include <linux/init.h>
-+#include <linux/property.h>
-+
-+#include <dt-bindings/input/ti-drv260x.h>
-+
-+struct yb1_actuator {
-+	const char *name;
-+	const char *controller;
-+	unsigned int pin;
-+	struct device *provider;
+ 	Supported devices:
+ 	- PRO X 2 LIGHTSPEED
++	- PRO X3 LIGHTSPEED
+ 
+ config HID_LOGITECH_HIDPP
+ 	tristate "Logitech HID++ devices support"
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 9134e3ef7..f629cb585 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -955,6 +955,7 @@
+ #define USB_DEVICE_ID_LOGITECH_Z_10_SPK	0x0a07
+ #define USB_DEVICE_ID_LOGITECH_AUDIOHUB 0x0a0e
+ #define USB_DEVICE_ID_LOGITECH_PRO_X_2_LIGHTSPEED	0x0af7
++#define USB_DEVICE_ID_LOGITECH_PRO_X3_LIGHTSPEED	0x0b45
+ #define USB_DEVICE_ID_LOGITECH_T651	0xb00c
+ #define USB_DEVICE_ID_LOGITECH_DINOVO_EDGE_KBD	0xb309
+ #define USB_DEVICE_ID_LOGITECH_CASA_TOUCHPAD	0xbb00
+diff --git a/drivers/hid/hid-logitech-headset.c b/drivers/hid/hid-logitech-headset.c
+index 07261688a..6cc1cc820 100644
+--- a/drivers/hid/hid-logitech-headset.c
++++ b/drivers/hid/hid-logitech-headset.c
+@@ -19,8 +19,11 @@
+  * The receiver carries a consumer collection for the media keys and two vendor
+  * collections. The battery answers on usage page 0xffa0, which exchanges fixed
+  * size frames on report 0x51. One request is enough, there is no handshake.
++ *
++ * Newer receivers use report 0x50 instead, which carries the address of the
++ * headset in the second byte. Everything after it moves along by one byte, so
++ * the offsets below are for report 0x51 and a model adds its own header size.
+  */
+-#define LOGI_HEADSET_REPORT_ID		0x51
+ #define LOGI_HEADSET_FRAME_SIZE		64
+ 
+ /* Every frame names its kind in the second byte. */
+@@ -28,9 +31,11 @@
+ #define LOGI_HEADSET_KIND_POWER		0x05
+ #define LOGI_HEADSET_KIND_BATTERY	0x0b
+ 
+-/* Offsets into a battery frame, which carries a tag of its own. */
++/*
++ * Offsets into a battery frame, which carries a tag of its own: the index of
++ * the battery feature on the headset.
++ */
+ #define LOGI_HEADSET_BATTERY_TAG	8
+-#define LOGI_HEADSET_BATTERY_TAG_VALUE	0x04
+ #define LOGI_HEADSET_BATTERY_LEVEL	10
+ #define LOGI_HEADSET_BATTERY_STATE	12
+ #define LOGI_HEADSET_STATE_CHARGING	0x02
+@@ -46,12 +51,50 @@
+ /* Wait between a power-on event and the request, so the radio link settles. */
+ #define LOGI_HEADSET_WAKE_DELAY		HZ
+ 
+-static const u8 logi_headset_battery_request[] = {
+-	LOGI_HEADSET_REPORT_ID, 0x08, 0x00, 0x03, 0x1a, 0x00, 0x03, 0x00, 0x04, 0x0a
++struct logi_headset_model {
++	const u8 *request;	/* the battery request; its first byte is the report ID */
++	size_t request_len;
++	u8 offset;		/* header bytes in front of the report 0x51 layout */
++	u8 battery_tag;
 +};
 +
-+static struct yb1_actuator yb1_actuators[] = {
-+	{ "i2c-DRV2604:00", "INT33FF:00", 79 },
-+	{ "i2c-DRV2604:01", "INT33FF:01", 47 },
++static const u8 logi_headset_pro_x_2_request[] = {
++	0x51, 0x08, 0x00, 0x03, 0x1a, 0x00, 0x03, 0x00, 0x04, 0x0a
 +};
 +
-+static int yb1_add_properties(struct device *dev, struct fwnode_handle *gpio,
-+			      unsigned int pin)
-+{
-+	const struct property_entry props[] = {
-+		PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+		PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+		/* Keep the 205 Hz AAC ELV1030A below the overdrive clamp. */
-+		PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+		PROPERTY_ENTRY_GPIO("enable-gpios", gpio, pin, GPIO_ACTIVE_HIGH),
-+		{ }
-+	};
-+	struct fwnode_handle *node __free(fwnode_handle) = NULL;
-+
-+	node = fwnode_create_software_node(props, NULL);
-+	if (IS_ERR(node))
-+		return PTR_ERR(node);
-+
-+	/* i2c_unregister_device() removes the client's software node. */
-+	return device_add_software_node(dev, to_software_node(node));
-+}
-+
-+static int yb1_i2c_notify(struct notifier_block *nb, unsigned long action, void *data)
-+{
-+	struct device *dev = data;
-+	struct device *provider;
-+	struct yb1_actuator *act;
-+	int ret;
-+
-+	if (action != BUS_NOTIFY_ADD_DEVICE && action != BUS_NOTIFY_REMOVED_DEVICE)
-+		return NOTIFY_DONE;
-+
-+	if (!i2c_verify_client(dev))
-+		return NOTIFY_DONE;
-+
-+	/* The I2C device name remains unique through BUS_NOTIFY_REMOVED_DEVICE. */
-+	for (act = yb1_actuators; act < yb1_actuators + ARRAY_SIZE(yb1_actuators); act++)
-+		if (!strcmp(dev_name(dev), act->name))
-+			break;
-+	if (act == yb1_actuators + ARRAY_SIZE(yb1_actuators))
-+		return NOTIFY_DONE;
-+
-+	if (action == BUS_NOTIFY_REMOVED_DEVICE) {
-+		put_device(act->provider);
-+		act->provider = NULL;
-+		return NOTIFY_DONE;
-+	}
-+
-+	if (!has_acpi_companion(dev) || device_property_present(dev, "mode"))
-+		return NOTIFY_DONE;
-+
-+	provider = acpi_bus_find_device_by_name(act->controller);
-+	if (!provider) {
-+		dev_err(dev, "missing GPIO controller %s\n", act->controller);
-+		return NOTIFY_DONE;
-+	}
-+
-+	ret = yb1_add_properties(dev, acpi_fwnode_handle(to_acpi_device(provider)), act->pin);
-+	if (ret) {
-+		put_device(provider);
-+		dev_err(dev, "failed to add actuator properties: %d\n", ret);
-+	} else {
-+		/* The software node stores a borrowed ACPI GPIO reference. */
-+		act->provider = provider;
-+	}
-+
-+	return NOTIFY_DONE;
-+}
-+
-+static struct notifier_block yb1_i2c_notifier = {
-+	.notifier_call = yb1_i2c_notify,
++/* Report 0x50, headset at address 0x23, battery feature at index 5. */
++static const u8 logi_headset_pro_x3_request[] = {
++	0x50, 0x23, 0x08, 0x00, 0x03, 0x1a, 0x00, 0x03, 0x00, 0x05, 0x0a
 +};
 +
-+static int __init yb1_haptics_init(void)
-+{
-+	if (!dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91L") &&
-+	    !dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91F"))
-+		return 0;
++/*
++ * driver_data is an index into this table, not a pointer, because new_id in
++ * sysfs can bind a device with any driver_data value. It starts at 1, so a
++ * device bound through new_id without driver_data has no model.
++ */
++enum logi_headset_model_id {
++	LOGI_HEADSET_PRO_X_2 = 1,
++	LOGI_HEADSET_PRO_X3,
++};
 +
-+	return bus_register_notifier(&i2c_bus_type, &yb1_i2c_notifier);
-+}
++static const struct logi_headset_model logi_headset_models[] = {
++	[LOGI_HEADSET_PRO_X_2] = {
++		.request = logi_headset_pro_x_2_request,
++		.request_len = sizeof(logi_headset_pro_x_2_request),
++		.offset = 0,
++		.battery_tag = 0x04,
++	},
++	[LOGI_HEADSET_PRO_X3] = {
++		.request = logi_headset_pro_x3_request,
++		.request_len = sizeof(logi_headset_pro_x3_request),
++		.offset = 1,
++		.battery_tag = 0x05,
++	},
+ };
+ 
+ struct logi_headset {
+ 	struct hid_device *hdev;
++	const struct logi_headset_model *model;
+ 	struct power_supply *battery;
+ 	struct power_supply_desc desc;
+ 	struct delayed_work poll;
+@@ -140,8 +183,7 @@ static int logi_headset_ask(struct logi_headset *headset)
+ 	if (!frame)
+ 		return -ENOMEM;
+ 
+-	memcpy(frame, logi_headset_battery_request,
+-	       sizeof(logi_headset_battery_request));
++	memcpy(frame, headset->model->request, headset->model->request_len);
+ 
+ 	/* Same fallback as hidraw, for a device without an interrupt out endpoint. */
+ 	ret = hid_hw_output_report(headset->hdev, frame, LOGI_HEADSET_FRAME_SIZE);
+@@ -176,17 +218,22 @@ static int logi_headset_raw_event(struct hid_device *hdev,
+ 				  struct hid_report *report, u8 *data, int size)
+ {
+ 	struct logi_headset *headset = hid_get_drvdata(hdev);
++	const struct logi_headset_model *model = headset->model;
+ 	unsigned long flags;
+ 	bool changed = false;
+ 
+-	if (size <= LOGI_HEADSET_BATTERY_STATE ||
+-	    data[0] != LOGI_HEADSET_REPORT_ID)
++	/* The report ID, and for report 0x50 the headset address, must match. */
++	if (size <= LOGI_HEADSET_BATTERY_STATE + model->offset ||
++	    memcmp(data, model->request, 1 + model->offset))
+ 		return 0;
+ 
++	/* From here on, the offsets are the same for every model. */
++	data += model->offset;
 +
-+/* After I2C core initialization and before ACPI enumerates the adapters. */
-+arch_initcall(yb1_haptics_init);
+ 	spin_lock_irqsave(&headset->lock, flags);
+ 	switch (data[1]) {
+ 	case LOGI_HEADSET_KIND_BATTERY:
+-		if (data[LOGI_HEADSET_BATTERY_TAG] == LOGI_HEADSET_BATTERY_TAG_VALUE &&
++		if (data[LOGI_HEADSET_BATTERY_TAG] == model->battery_tag &&
+ 		    data[LOGI_HEADSET_BATTERY_LEVEL] <= 100) {
+ 			headset->capacity = data[LOGI_HEADSET_BATTERY_LEVEL];
+ 			headset->charging = data[LOGI_HEADSET_BATTERY_STATE] ==
+@@ -233,11 +280,15 @@ static int logi_headset_probe(struct hid_device *hdev,
+ 	const char *name;
+ 	int ret;
+ 
++	if (!id->driver_data || id->driver_data >= ARRAY_SIZE(logi_headset_models))
++		return -ENODEV;
++
+ 	headset = devm_kzalloc(&hdev->dev, sizeof(*headset), GFP_KERNEL);
+ 	if (!headset)
+ 		return -ENOMEM;
+ 
+ 	headset->hdev = hdev;
++	headset->model = &logi_headset_models[id->driver_data];
+ 	spin_lock_init(&headset->lock);
+ 	INIT_DELAYED_WORK(&headset->poll, logi_headset_poll);
+ 	hid_set_drvdata(hdev, headset);
+@@ -300,7 +351,11 @@ static void logi_headset_remove(struct hid_device *hdev)
+ 
+ static const struct hid_device_id logi_headset_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
+-			 USB_DEVICE_ID_LOGITECH_PRO_X_2_LIGHTSPEED) },
++			 USB_DEVICE_ID_LOGITECH_PRO_X_2_LIGHTSPEED),
++	  .driver_data = LOGI_HEADSET_PRO_X_2 },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
++			 USB_DEVICE_ID_LOGITECH_PRO_X3_LIGHTSPEED),
++	  .driver_data = LOGI_HEADSET_PRO_X3 },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(hid, logi_headset_devices);
+
+---
+base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+change-id: 20261223-pro-x3-fd716eb6a94e
+
+Best regards,
+--  
+Michael Neys <michael@neys.be>
+
+

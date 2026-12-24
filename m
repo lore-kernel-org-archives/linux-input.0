@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798073983;
-	b=zgL7eNdU3cWA4FwBx6+zZhr7Y1sZHfyJho1rAeyqLhJXnxgO31AUREk1UeyCmtpQRivz
-	 oktH+HdtRW80qxSySnBSX+gEC5yvoqOmG4VbPcip/SoeBFgCoebhv6K5EjUYJ7tLX7DuE
-	 M7RQEBQOIauGBVUGkFjUq8idyhobWFdraHdQNa1gR7t1+rFaAfNwNJGo3i20OA3xEE/wN
-	 9RSknwPzIE1FfHcSWdMkOJjZqgTRKTSy6KyloKuUer2OOKSvX4xfgdVSqQXGrbxRW+HOA
-	 CPyBUu593ITUz+QJJbfBOC3kvpcx+PrsE26FSKZ7hE4+M8L9rUJvPPT8Xn4RBZaAWCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798073983;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=/BBN6GOhHh0ZLjgii5UInlJYq0V+I1xZ3kU68T4E1Sw=;
-	b=A5kEt8d3SZsI2bU8zIoVGKJ7cr5HSK8cFQeVgsmqJCSyH62gNIAV0o0z7CJ5jFGccuZP
-	 q6cKRQFFbDp3BBM6fKFV6tniezUDFjetosVu0HCgr469QIl4TUQOmAPOMNXiIeuZRBbze
-	 yhUn/3zdpas40bV7W1x+2I6mc+rtULJOuglhAjJht5CMUTudhY/F4AOS960lj18HbXrXc
-	 Lo/oLRhKtPtKsopnVjhbRqMnsiWIBvbUiMkerGg7emqaBCXtrg2vB08olx+Mklq1cH1sR
-	 3UJIb/hvJRbC6HTFv+zkZaFom9tgQROxKA/+400VGGhqfEv74FXFlGjGJ0oslkU3tYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=fN4mW7Tm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
-Received: from sender5-pp-f119.zoho.com (sender5-pp-f119.zoho.com [165.173.182.119])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798074429;
+	b=vXLkegeMkoRIg3m7vhFor8+lbJcaDJHIGC7AotQxSEXai3GkRq+la/+O+XsQ4KACpHtF
+	 IKzPcZP9KQEF7Aw5Fq+Tuf4SgbgGdgxEdgM0PP3MZVf2LBzPfdOp2F6W37RQotc/G9uRO
+	 DcpV8ulGZZZXCzfbzrbGH2dxIDZlIoiMKVruoNjQcMaEkn6p8dzZM/Xvq2Vbdd541QXOR
+	 7rtY0iT1fS8ty+b9MzAPH/Rv0YCydQial98mBaEouPaDevL6cQiFnVWeDZ/qLE6dS6hJY
+	 ABAveJQssuhfECX5InSIPTVuADACy+uJ/XPo67Wv5f/AH8WrMTL/sQ8StSCI634bJtQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074429;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GI0d4yWX9x9PFmf68cHSg+UKpo5Ua4mpOZyTqabF244=;
+	b=qToakts2u9InVtKI6Ck4Qt+D89j5tEpyW6HBqHQwJOfA/8N6RiRWaR5fL1ImITG9sK6a
+	 s03rhd1msZbRM11opLmbUFM50T0RUEebcgFpdl2CGJjN7V8njrZhJuxAqEhXQHbI7bmwI
+	 K1eI/nFo6pCSPUYAtbcrqCwW/H/Ltmaqy2JkjOQLWkjdATfHChkXjHlD7v2ULotgYNXJz
+	 P4gurnW1kAs+9dQqsm9zshALadXZEqxvjpWXzOR9dWvg+8EJUHgt4QMBZVHur2foLU9k+
+	 Fski7zwWPVOpENCAvVKS0AVsXtBvMxbac78D7FMK2Q5lQSqOxybu2qSvq9WnlFYMdCw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jBxy++z/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADA7606A31A;
-	Thu, 24 Dec 2026 00:59:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ADA7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8EC606A31A
+	for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 01:07:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=fN4mW7Tm
-ARC-Seal: i=1; a=rsa-sha256; t=1798073941; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=YjQUXKbz8JsutrqNg2YXsuKpqfb3qrDgeFiUmg22S0Hrr9b4Gl2Ne6aIv0jS8DJdlpdsc5JILVvYhYCpnGHgFge7outTYasRMrDsoZ5huW4VdK2WdUDuJCnv6Ai6rSuAicZNR4r2b6wqlC+bnryVkDBYKDkK5BC2IE6JU54QIHg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798073941; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/BBN6GOhHh0ZLjgii5UInlJYq0V+I1xZ3kU68T4E1Sw=; 
-	b=BAI1Nv9Qm7hNnKXoeqwP0oOoAGKqzPQkBwr2lb0xYVhlbCyrwVHok0yd8lcOXGhNKb7HjFk72RjQHY8hHYYWCm3iOEwGFshYVNz4FQc01LGqifnF8smYHBoox6PSO/ZlEX90n6hO+qZuDSAGKzLq03H3h9A1ZN3LrIuBXG0+4/Q=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=fN4mW7TmXqqd8oYFZyelpweOoVL3Z50ecHxwmndq2UJhvJyzOAQ2Xtx3M1sFSUwllaAnmf4nrWZ9eQ9tqDfqy4PMvEzv/CBaA8oehadmQxA1rHXkVybBhG+7KwBOlFrd+J1YndYei71Jp6YEru1XEgk4Jt5wZVvfwf+iQimutls=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=/BBN6GOhHh0ZLjgii5UInlJYq0V+I1xZ3kU68T4E1Sw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798073938372582.3809772899468;
-	Wed, 23 Dec 2026 16:58:58 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Sofia Schneider <sofia@schn.dev>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: Stefan Ghetu <stefanghetu9@gmail.com>,
-	stefan.ghetu@nxp.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/4] HID: hp: Describe the Cloud III Wireless protocol in a struct
-Date: Wed, 23 Dec 2026 16:58:24 -0800
-Message-ID: <20261224005825.1716517-4-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224005825.1716517-1-brian@bmak.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBxy++z/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE1EE1F000D9;
+	Thu, 24 Dec 2026 01:07:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798074429;
+	bh=GI0d4yWX9x9PFmf68cHSg+UKpo5Ua4mpOZyTqabF244=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jBxy++z/vOiu7URmKx+aJ91gypem9E0ZYHTNxtJpUi7gjRMDAsl55fCDIu8OSZNcT
+	 iKnZrC8MFferAuSTbe7ua4skQPYoUPa8RW0mrGLzdQtumiaANe5FCXqLshUp2IwWfq
+	 h9SFPecd1jqpxodFcl59m+5e3/wuDel/yWNCJE3iZFp2pLiZ5nLa9y+WKFu4/yzH5/
+	 daYUax4tmshM7/X1ZvuSI5yjqmbpOVLuiKNMgiekQ0KHBuuN1GGbH5c9cd2RoFVOby
+	 +aL3bhOSX+63BzO24NfL4g1URvBaS2t9MSaEhsgIgzrbH1I75xE8/wPYBQN4v/J5Ps
+	 eJTLumaGDhYvA==
+Message-ID: <sashiko-outbox-286681@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] HID: hp: Describe the Cloud III Wireless protocol
+ in a struct
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Brian Mak" <brian@bmak.me>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261224005825.1716517-4-brian@bmak.me>
 References: <20261224005825.1716517-1-brian@bmak.me>
+ <20261224005825.1716517-4-brian@bmak.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -70,247 +61,60 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Date: Thu, 24 Dec 2026 01:07:08 +0000
 
-The driver assumes the report layout of the Cloud III Wireless
-throughout. Other HyperX headsets report the same information, but use a
-different header, different commands, and different value offsets.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] HID: hp: unsafe cast of id->driver_data to pointer in
+  hp_probe()
+--
 
-Move the header, report size, commands, and value offsets to a struct,
-which is selected through driver_data, so that a headset with a similar
-protocol only needs a new struct. Default to the Cloud III Wireless,
-since IDs added through new_id can have no driver_data.
+commit 84b5c934bee8ad6681e8e9cd3db1f4593ebad4f6
+Author: Brian Mak <brian@bmak.me>
 
-No functional change intended.
+HID: hp: Describe the Cloud III Wireless protocol in a struct
 
-Signed-off-by: Brian Mak <brian@bmak.me>
----
- drivers/hid/hid-hp.c | 123 +++++++++++++++++++++++++++----------------
- 1 file changed, 77 insertions(+), 46 deletions(-)
+This commit moves the HyperX Cloud III Wireless protocol parameters into
+a struct selected via hid_device_id.driver_data so other HyperX headsets
+can reuse the driver, falling back to Cloud III Wireless when driver_data
+is unset.
 
-diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
-index 1551a92bb295..524d8b503484 100644
---- a/drivers/hid/hid-hp.c
-+++ b/drivers/hid/hid-hp.c
-@@ -21,21 +21,45 @@
- 
- #define HYPERX_POLL_INTERVAL_MS (2 * 60 * 1000)
- 
--#define HYPERX_REPORT_ID 0x66
--#define HYPERX_PACKET_SIZE 62
-+#define HYPERX_PREFIX "HP, Inc "
- 
--#define HYPERX_CMD_GET_CONNECTED 0x82
--#define HYPERX_CMD_GET_BATTERY 0x89
--#define HYPERX_CMD_GET_CHARGING 0x8A
-+struct hp_headset_info {
-+	/* Start of every report, including the report ID */
-+	u8 header[2];
-+	u8 header_len;
-+	u8 report_size;
- 
--#define HYPERX_RESP_CONNECTED 0x0B
--#define HYPERX_RESP_CHARGING 0x0C
--#define HYPERX_RESP_BATTERY 0x0D
-+	/* Requests, which are also used in the reply */
-+	u8 get_connected;
-+	u8 get_battery;
-+	u8 get_charging;
- 
--#define HYPERX_PREFIX "HP, Inc "
-+	/* Reports that the headset sends on its own */
-+	u8 connected_event;
-+	u8 battery_event;
-+	u8 charging_event;
-+
-+	u8 connected_value;
-+	u8 battery_level_offset;	/* number of state bytes before the level */
-+};
-+
-+static const struct hp_headset_info cloud_iii_info = {
-+	.header = { 0x66 },
-+	.header_len = 1,
-+	.report_size = 62,
-+	.get_connected = 0x82,
-+	.get_battery = 0x89,
-+	.get_charging = 0x8a,
-+	.connected_event = 0x0b,
-+	.battery_event = 0x0d,
-+	.charging_event = 0x0c,
-+	.connected_value = 1,
-+	.battery_level_offset = 2,
-+};
- 
- struct hp_headset_device {
- 	struct hid_device *hdev;
-+	const struct hp_headset_info *info;
- 	struct power_supply *battery;
- 	struct power_supply_desc battery_desc;
- 
-@@ -116,19 +140,20 @@ static int hp_headset_battery_get_property(struct power_supply *psy, enum power_
- 
- static int hp_headset_send_command(struct hp_headset_device *drvdata, u8 command)
- {
-+	const struct hp_headset_info *info = drvdata->info;
- 	struct hid_device *hdev = drvdata->hdev;
- 	u8 *buf;
- 	int ret;
- 
--	buf = kzalloc(HYPERX_PACKET_SIZE, GFP_KERNEL);
-+	buf = kzalloc(info->report_size, GFP_KERNEL);
- 	if (!buf)
- 		return -ENOMEM;
- 
--	buf[0] = HYPERX_REPORT_ID;
--	buf[1] = command;
-+	memcpy(buf, info->header, info->header_len);
-+	buf[info->header_len] = command;
- 
--	ret = hid_hw_raw_request(hdev, HYPERX_REPORT_ID, buf, HYPERX_PACKET_SIZE, HID_OUTPUT_REPORT,
--				 HID_REQ_SET_REPORT);
-+	ret = hid_hw_raw_request(hdev, info->header[0], buf, info->report_size,
-+				 HID_OUTPUT_REPORT, HID_REQ_SET_REPORT);
- 
- 	if (ret < 0)
- 		hid_err(hdev, "hw_raw_request failed (command 0x%02x)\n", command);
-@@ -141,11 +166,12 @@ static void hp_headset_poll_work(struct work_struct *work)
- {
- 	struct hp_headset_device *drvdata =
- 		container_of(work, struct hp_headset_device, poll_work.work);
-+	const struct hp_headset_info *info = drvdata->info;
- 
--	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CONNECTED);
-+	hp_headset_send_command(drvdata, info->get_connected);
- 	/* The level makes the status known, so request it last */
--	hp_headset_send_command(drvdata, HYPERX_CMD_GET_CHARGING);
--	hp_headset_send_command(drvdata, HYPERX_CMD_GET_BATTERY);
-+	hp_headset_send_command(drvdata, info->get_charging);
-+	hp_headset_send_command(drvdata, info->get_battery);
- 
- 	schedule_delayed_work(&drvdata->poll_work, msecs_to_jiffies(HYPERX_POLL_INTERVAL_MS));
- }
-@@ -206,15 +232,14 @@ static void hp_headset_battery_work(struct work_struct *work)
- }
- 
- static void
--hp_headset_parse_battery_event(struct hp_headset_device *drvdata, u8 *data)
-+hp_headset_parse_battery_event(struct hp_headset_device *drvdata, const u8 *value)
- {
-+	u8 offset = drvdata->info->battery_level_offset;
-+	u8 level = value[offset];
- 	unsigned long flags;
--	u8 state1 = data[2];
--	u8 state2 = data[3];
--	u8 level = data[4];
- 
--	/* Battery event is invalid if both states are 0 */
--	if (state1 == 0 && state2 == 0)
-+	/* Battery event is invalid if all states are 0 */
-+	if (offset && mem_is_zero(value, offset))
- 		return;
- 
- 	if (level > 100)
-@@ -237,10 +262,10 @@ hp_headset_parse_battery_event(struct hp_headset_device *drvdata, u8 *data)
- }
- 
- static void
--hp_headset_parse_charging_event(struct hp_headset_device *drvdata, u8 *data)
-+hp_headset_parse_charging_event(struct hp_headset_device *drvdata, const u8 *value)
- {
- 	unsigned long flags;
--	bool charging = (data[2] == 1);
-+	bool charging = (value[0] == 1);
- 
- 	spin_lock_irqsave(&drvdata->lock, flags);
- 
-@@ -255,11 +280,11 @@ hp_headset_parse_charging_event(struct hp_headset_device *drvdata, u8 *data)
- }
- 
- static void
--hp_headset_parse_connected_event(struct hp_headset_device *drvdata, u8 *data)
-+hp_headset_parse_connected_event(struct hp_headset_device *drvdata, const u8 *value)
- {
- 	unsigned long flags;
- 	bool state_changed = false;
--	bool connected = (data[2] == 1);
-+	bool connected = (value[0] == drvdata->info->connected_value);
- 
- 	spin_lock_irqsave(&drvdata->lock, flags);
- 
-@@ -296,6 +321,10 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	if (!drvdata)
- 		return -ENOMEM;
- 	drvdata->hdev = hdev;
-+	drvdata->info = (const struct hp_headset_info *)id->driver_data;
-+	/* IDs added through sysfs may carry no driver_data */
-+	if (!drvdata->info)
-+		drvdata->info = &cloud_iii_info;
- 	drvdata->is_connected = false;
- 	drvdata->is_charging = false;
- 	drvdata->battery_level = -1;
-@@ -359,32 +388,33 @@ static int hp_probe(struct hid_device *hdev, const struct hid_device_id *id)
- static int hp_raw_event(struct hid_device *hdev, struct hid_report *report, u8 *data, int size)
- {
- 	struct hp_headset_device *drvdata = hid_get_drvdata(hdev);
-+	const struct hp_headset_info *info;
-+	const u8 *value;
-+	int min_size;
-+	u8 command;
- 
- 	if (!drvdata)
- 		return 0;
- 
--	if (size < 5 || data[0] != HYPERX_REPORT_ID)
--		return 0;
-+	info = drvdata->info;
- 
--	switch (data[1]) {
--	case HYPERX_CMD_GET_CONNECTED:
--	case HYPERX_RESP_CONNECTED:
--		hp_headset_parse_connected_event(drvdata, data);
--		break;
-+	/* Header, command, and a value that reaches up to the battery level */
-+	min_size = info->header_len + 1 + info->battery_level_offset + 1;
-+	if (size < min_size)
-+		return 0;
- 
--	case HYPERX_CMD_GET_BATTERY:
--	case HYPERX_RESP_BATTERY:
--		hp_headset_parse_battery_event(drvdata, data);
--		break;
-+	if (memcmp(data, info->header, info->header_len))
-+		return 0;
- 
--	case HYPERX_CMD_GET_CHARGING:
--	case HYPERX_RESP_CHARGING:
--		hp_headset_parse_charging_event(drvdata, data);
--		break;
-+	command = data[info->header_len];
-+	value = &data[info->header_len + 1];
- 
--	default:
--		break;
--	}
-+	if (command == info->get_connected || command == info->connected_event)
-+		hp_headset_parse_connected_event(drvdata, value);
-+	else if (command == info->get_battery || command == info->battery_event)
-+		hp_headset_parse_battery_event(drvdata, value);
-+	else if (command == info->get_charging || command == info->charging_event)
-+		hp_headset_parse_charging_event(drvdata, value);
- 
- 	return 0;
- }
-@@ -436,7 +466,8 @@ static int hp_resume(struct hid_device *hdev)
- }
- 
- static const struct hid_device_id hp_devices[] = {
--	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS) },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_HP, USB_DEVICE_ID_HP_HYPERX_CLOUD_III_WIRELESS),
-+	  .driver_data = (kernel_ulong_t)&cloud_iii_info },
- 	{}
- };
- MODULE_DEVICE_TABLE(hid, hp_devices);
--- 
-2.56.1
+> diff --git a/drivers/hid/hid-hp.c b/drivers/hid/hid-hp.c
+> index 1551a92bb295e..524d8b5034845 100644
+> --- a/drivers/hid/hid-hp.c
+> +++ b/drivers/hid/hid-hp.c
 
+[ ... ]
+
+> @@ -296,6 +321,10 @@ static int hp_probe(struct hid_device *hdev, const s=
+truct hid_device_id *id)
+>  	if (!drvdata)
+>  		return -ENOMEM;
+>  	drvdata->hdev =3D hdev;
+> +	drvdata->info =3D (const struct hp_headset_info *)id->driver_data;
+> +	/* IDs added through sysfs may carry no driver_data */
+> +	if (!drvdata->info)
+> +		drvdata->info =3D &cloud_iii_info;
+>  	drvdata->is_connected =3D false;
+>  	drvdata->is_charging =3D false;
+>  	drvdata->battery_level =3D -1;
+
+[Severity: High]
+Can casting id->driver_data directly to a pointer crash the kernel when
+an ID is added through sysfs new_id?
+
+Unlike PCI, new_id_store() in drivers/hid/hid-core.c accepts an arbitrary
+fourth hex argument and stores it unvalidated in dynid->id.driver_data.
+
+Writing a non-zero value to /sys/bus/hid/drivers/hp/new_id bypasses the
+!drvdata->info fallback.  hp_headset_poll_work() then dereferences the
+forged pointer, causing a kernel oops (or a slab out-of-bounds write in
+hp_headset_send_command() if it points to valid kernel memory).
+
+Storing a model index in driver_data (with 0 for Cloud III Wireless) and
+bounds-checking it in hp_probe() would avoid dereferencing a raw pointer
+from sysfs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224005825.1716=
+517-1-brian@bmak.me?part=3D3

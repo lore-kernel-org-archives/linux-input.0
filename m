@@ -1,64 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798219568;
-	b=x73JCruGgdB5IVwhz0pG+iskcdaKavsmUrqnv3/zIXgTwTcbjXwKMt3zUdenqOqi1iFM
-	 yV237TGOw1JAGWuxfx6GL9mYM4x3dvePtmZ2WO0F4qdD0GwU0Cs6t2YLvEErUB/TqphL6
-	 hwN590ISQLRUbgBvEVrOyZk+pJuDYanNgEQiZBs0gW9gglePYx1g4I5azbIOUka7cphbR
-	 FmlhDO2KCUtLRvbyFRHJJAAjsCPp4Yr+X6e8VGEZxEfROx0VpTT1SLiiGVnpFspbIDngx
-	 g+0yxziv2Af6dLhFxdyQCKlKs/eJKG8n3cFdeSD9Gmqb0aoJBeKmqWjRGO+5QJilfrA==
+	t=1798220127;
+	b=Fi10mMIMEIhpbq3fd7O/KeEEV1AAWVxbcpEzYepmUoVUC8sMUJDxkmvnixCWwGOjYHfr
+	 xHGu9qZCZqm2YJx2zWY5phGl2VZJzdnXeEtAntJBUvvSI2Y8u4Csjqao1rKL4Z7mIPCHj
+	 DLpgK3Fk0A8vurAoB7cEoFYwrdPYbxfDq1s0u7RN/gpBonjdXIQuu1Ra3MRB3tPnQqKJK
+	 wlDk0QHGAtQLbj6n8GlK2avn5AhUVWKQF9F6UKA8tfVue4Nbek5qhELPRwiKZX8AqUoYi
+	 1u/W9tPphhlAgoTv0JgDktLxK+bhLOZy+H8OPZqGxyxyvBFowou7jymZG1m5yjysUtw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798219568;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
-	bh=EcAL34G6GVfgy1uprqaHegPYcJdo6n2sFhZDDHFmjS8=;
-	b=MFx6BCLtraCYfNMVMayUqrkWLr7KvQiDJ9UoJ0/StuxK68R4A95Ow/1PstQUFVxy73jz
-	 ITTwVVzfBgBvElHxG0NptghvB4Mv2Ay1yuPKR2oNGixeP+DrOhJPjAGCKFLjkAurmJzbv
-	 xi6idl5HPgXkYc7O9d7NyWAhmN6UIAtt7KNKvWaOfrY/tKQRY4ifi1l+PxJOtR13N/PAe
-	 Yuq8MFTqOw/M5q//afK+RKpdA+gpXUQ5HqrwPdPjeAXybywSmirHq85PraxqpwGEkG5xi
-	 sX33uKw9WiuVipnPsOE/V/osm1/DmMZ0rMYqNgp7ZHLN0xJdm1oXu2ygUeVq/v3nr9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220127;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=/B9BbKupHlTSRjmnJq6TdQTVR0SPUweI4cUABtPPTLI=;
+	b=OcFGN6w/n6MFZrnD8J+gWf01xMY9UnQrpFlz0+EkJKqGGxCaR5Dskk/wKy2NWWs6uZVm
+	 Sk8WaVYhn1kB8FxkN9kRXlITDkXnfpVPB9FmfiQrbBvB/M7gWvPbbioPiu8vgVENCFjTp
+	 5+0ya/yR5hBNznONRNCMsZDu2s3UPvkzTrW/AkiEiJdeNScGT6BRPHzdDs3pP/O8gKyis
+	 iZGoQJ3ssTSAyOA0g0jcE22F1CwTgai9LP1Nc0oNHsDX/bgIig6nV3T7EMrvw4wdKvjIF
+	 +jjGQRbfY4RQBBabBufiE4n+tD7l6fdSKHq+qI/rAEHmThf97K09KTj/mXLQ3akjhOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lucianonery.dev;
 	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=Z6O8nBFb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
-Received: from sender-op-o13.zoho.eu (sender-op-o13.zoho.eu [136.143.169.13])
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qFbewpNA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
+Received: from sender-op-o18.zoho.eu (sender-op-o18.zoho.eu [136.143.169.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4984606A31A;
-	Fri, 25 Dec 2026 17:26:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4984606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C74606A31A;
+	Fri, 25 Dec 2026 17:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C74606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=Z6O8nBFb
-ARC-Seal: i=1; a=rsa-sha256; t=1798219560; cv=none; 
+	dkim=pass (1024-bit key, unprotected) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qFbewpNA
+ARC-Seal: i=1; a=rsa-sha256; t=1798220103; cv=none; 
 	d=zohomail.eu; s=zohoarc; 
-	b=edNypOZFC4N71tXQJp+Q0BDdq9Z/VtPOz9U28jKWoh5DP+qGanWmH05nOSMs1P4pEgZ9cbGphrjeMzjEoNcsaNz7at0vRr/iiWPGuwhseaWNLFjsIilWtP85nqNtFqFno5DeN+5y7JpKBrBDWZHuwPE8THQ2rYwyPOLaoV9Ee1Q=
+	b=NAtwNMGJZfWCUNdPbq57uzXvgBJs96m4qplxs2u0yf0ChNeiKnrnBqwZnKb6yg+mjRC+Qt1HnpcWf6tGtDtazEWnDTNg8r41PBvUbfZnYDHn85xYgP2TTd0tNncWlU1fF0jcmcuowWs413pkud9u9LFEAsLBKCCYPBesM4CBBBY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798219560; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EcAL34G6GVfgy1uprqaHegPYcJdo6n2sFhZDDHFmjS8=; 
-	b=cblRB7+tr1jtivavCx1WRTT9x8diEn1HG56S3mCGwUHPpqFaKxYOstWMP2MCiznWLWi2UCtUzmvMRik7beeHJzU4oKul+o1X2uiYj6zwB27mCeDboNsBwac/tLTIRF9qZjcTSvvmftxdAk+bLNB7YnGOIv3Zhx+hWoawELTFQFE=
+	t=1798220103; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/B9BbKupHlTSRjmnJq6TdQTVR0SPUweI4cUABtPPTLI=; 
+	b=XdlusDl2pXxK0ekUG79SZqFdQxqInHWRB+g71OFU0LUv6Fw9Gjx36xGQyR1Srgi0rEY6Mdh6T2iJXgdx2ZNsICxXv+NSyFP2cO1EsvGV+kuwyTkO67UFQcmJPEJG+Vg+cPtwuYtNIVsLL0PAssa3ekaQQ7qgVyCH/1NGgihQSII=
 ARC-Authentication-Results: i=1; mx.zohomail.eu;
 	dkim=pass  header.i=lucianonery.dev;
 	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
 	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=Z6O8nBFbBu5kCxl8WZfbt9nbCx178iHc6Jck4rYbF+UMX3m1HcZauVtOTNs4iZwpdxeHMtt8B6VmQf53kuSYEt5GnOQ6q8a989QQY1zzkO2jigCBC+LoJQiy2eENWXv2V8Umz4wiaNFppLB4wbbN8WhxLi2pQe2VSKa0YV4Gj0g=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=EcAL34G6GVfgy1uprqaHegPYcJdo6n2sFhZDDHFmjS8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: from mail.zoho.eu by mx.zoho.eu
-	with SMTP id 1798219559612876.3631719217318; Fri, 25 Dec 2026 18:25:59 +0100 (CET)
-Date: Fri, 25 Dec 2026 18:25:59 +0100
+DKIM-Signature: a=rsa-sha256; b=qFbewpNABJK35iWpOX1rk2P+wIxvSSu9GqzGaL3ByYFlGsr+AXsvavHr5XOiXNnjwYZRDXCHCKxsOX13QdLjZc38yttf3qLnbj4TV51+itw/N4iLee19zxkP3NtczD/BfyRTQYqP10Pz9GYeGrE1AaWlik57eQ9GShwCSPgCLLw=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=/B9BbKupHlTSRjmnJq6TdQTVR0SPUweI4cUABtPPTLI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798220102768359.86745170291863;
+	Fri, 25 Dec 2026 18:35:02 +0100 (CET)
 From: Luciano Nery <luciano@lucianonery.dev>
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: "dmitry.torokhov" <dmitry.torokhov@gmail.com>,
-	"linusw" <linusw@kernel.org>,
-	"linux-input" <linux-input@vger.kernel.org>,
-	"linux-kernel" <linux-kernel@vger.kernel.org>,
-	"stable" <stable@vger.kernel.org>
-Message-ID: <1a2ae3cf2b0.1891401920802.8332946522608924000@lucianonery.dev>
-In-Reply-To: <CAPVz0n3u-csFs8weieONaJn6ZQEOY1dRvBuDBCePS41U_DmASw@mail.gmail.com>
-References: <20261224102310.1983759-1-luciano@lucianonery.dev> <CAPVz0n3u-csFs8weieONaJn6ZQEOY1dRvBuDBCePS41U_DmASw@mail.gmail.com>
-Subject: Re: [PATCH] Input: isa1200 - accept a missing "pwms" property
+To: dmitry.torokhov@gmail.com
+Cc: linusw@kernel.org,
+	clamor95@gmail.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] Input: isa1200 - accept a missing "pwms" property
+Date: Fri, 25 Dec 2026 17:35:01 +0000
+Message-ID: <20261225173501.3334027-1-luciano@lucianonery.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -68,18 +66,67 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
- 
-> Hilarious, this made my day. 
->
-> This seems to be valid, your model did good. Pls apply Linus's comment
+The binding allows a device that has a clock and "imagis,period-ns"
+instead of a PWM, and ste-ux500-samsung-janice.dts and
+ste-ux500-samsung-gavini.dts describe the chip that way. The driver
+handles this case by treating -ENODEV and -EINVAL from devm_pwm_get() as
+"no PWM", but on a device tree node without "pwms" the PWM core returns
+-ENOENT, so probe fails whenever CONFIG_PWM is enabled:
 
-alright, i will be sending the v2 shortly, thanks for the review.
+  isa1200 0-0049: error -2: getting PWM
 
-i still have some usage left so i will be trying to get the utmost value out of it that i can possibly can.
+With CONFIG_PWM disabled the stub returns -ENODEV and probe succeeds.
+u8500_defconfig leaves CONFIG_PWM off, but multi_v7_defconfig turns it
+on.
+
+Treat -ENOENT as "no PWM" as well.
+
+The bug was found with the help of an AI coding assistant, which also
+helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+Sonnet 5.6 subagents.
+
+Tested in QEMU with i2c-stub and a device tree node that has a clock and
+no "pwms": the driver fails to probe without this change, and binds and
+registers its input device with it. Not tested on real hardware.
+
+Fixes: 8fc62e1d7429 ("Input: isa1200 - new driver for Imagis ISA1200")
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Svyatoslav Ryhel <clamor95@gmail.com>
+Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+---
+v2: Add a comment above the check, drop the stable tag (Linus Walleij).
+    Pick up the Reviewed-by tags. No functional change.
+
+    The Sashiko bot suggested to look up the PWM only when there is no
+    clock, because a clock board still logs "can't parse "pwms" property"
+    from the PWM core. I kept the reviewed version, and can send that as a
+    follow-up if you want it.
+v1: https://lore.kernel.org/r/20261224102310.1983759-1-luciano@lucianonery.dev/
+
+happy holidays guys!
+
+ drivers/input/misc/isa1200.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/input/misc/isa1200.c b/drivers/input/misc/isa1200.c
+index 8885c13c57d5..1c029af9ec0f 100644
+--- a/drivers/input/misc/isa1200.c
++++ b/drivers/input/misc/isa1200.c
+@@ -314,7 +314,8 @@ static int isa1200_of_probe(struct i2c_client *client)
+ 	isa->pwm = devm_pwm_get(dev, NULL);
+ 	if (IS_ERR(isa->pwm)) {
+ 		err = PTR_ERR(isa->pwm);
+-		if (err == -ENODEV || err == -EINVAL)
++		/* All these conditions mean: PWM is not available */
++		if (err == -ENODEV || err == -EINVAL || err == -ENOENT)
+ 			isa->pwm = NULL;
+ 		else
+ 			return dev_err_probe(dev, err, "getting PWM\n");
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.47.3
 

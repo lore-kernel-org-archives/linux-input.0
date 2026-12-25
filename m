@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798160528;
-	b=JPFmTsENoLspFBPZ9Vib2hCm6tMhOCHVbzaC+FEXxn1hAswmzxkDgDyqTEVu7vOLGWUO
-	 H/20igVyVWE8kut2Q7kXvCkxoRyJl66OSGApo6KxJ6V9XG1uXNMFpdj1d6MVJtAQS+JtI
-	 oXXNFOgr3yUzsUCYbsF0Ve6JA3f54LtuDLuErvlntKqIP4A0L8GbkTqs45NhS3WH/shLJ
-	 dDylO5BgWykNtVgjWT9qKBWnVQzSkKhkHHLZZdpalwS4N8zGp28OBod3lzDphdBj51NFy
-	 7odFB9SV4van4klEpJP309rUuyHz+huqQ3PE6ahpBdD7Uz2IisxHm1QYu/8Og1dUfVA==
+	t=1798161506;
+	b=fEknrsn/TcCxLiC8cdhE1gVwPE9grUfre9ASzOO75kk2sIcrsQkeJZHx7GzCsVCRFvpv
+	 wWngC72Pl6bMYHQx0xd4X3eiWAKkN2xbV2qxccf89H47br1UXkAAei0YtXox46uMRuCnO
+	 gLRl0G6uCD1ZLk2XN/JXZOkLTaqsmhZh/FPD3gLghgWjW/gh/vCpWEkWQCzyXzyQtb3x9
+	 lzj7OEFZG1OvThFpn4oLSOIyqa1c6rl7HvR9DqaLDyJ4du0Ywgw1NmyCpwc/OYINpOzgy
+	 Ey5WW3WqBItzo8bOfMZvWr2GKDeXIUXB1f6xRr+Yq/4L3qWAgJF1Ku0P9eOtN3N0SdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798160528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding;
-	bh=URgKqiZOERAoGaKzxzQc4VUO4VCiIXOLQrN3LRko2tg=;
-	b=lmC2YQ10KymH8LwBOxGFyb7PXNiSFvT98rQ9eRDcLz7QzUw7DqPmC4rbqbf+iG7Htrd4
-	 azwRDtSuIpCDveXXu/PHU9kCYIBdOEdljrx9MMPiy4Obg8FYl+lm//6e3DmeQUbkhBWYH
-	 o8HEObfcTkOFfpMQY6DPijwyiiyTGoE3yjK7lVpKhMA6LQNGk76iPSO3HitlvHgdy/kYJ
-	 4MRc5UkuhCfVdA58tFeKyN5M2dvEk3izyQeMRycQQjiYBWpWY6kA7Ky0RpWGV5PtVh1m8
-	 Ijp9kqjkZpWWupGjTa1L9FxLJ0yPpj1Y22lFJghG0zmTu5WZ8XTFyLpLt4pfeHpGM4Q==
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=5vkZ2d7fzy4vceB18Sip9NxOBVAib7OTihCE7zFn/t4=;
+	b=xR/YVvRn/dyBVpGWpEzYHLOyzDI4Akn7LAmiF/ebsm4TK353UKJ5gfuZBu4En2WtsCr6
+	 qG4FDmf2f5MqlXZfHCbg0paVmr59lSqF/LOWwlvHoIux99yErj+YJWilfOEh4mA5uK6R3
+	 QcWxtKUFNUkknWbM3KCu/2HiIIRaRSNDzzEGDynwpUY5M3QgpWlG6ILwxAeiOzecgV9fH
+	 HGUpg+7GLuN9X/j1O2QBMp73C9dFJLeqB9bWU4hi6Jftw4sWRpXw4LYMY4jmYxlS8F9Zh
+	 SJcCT2pkpggQoDtRYtZvZGE9M9ay5kriFpmf+qj+cxqGmBFfWt6bQ5LL0fhj4fpsmXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wSN//1KS";
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKSkyAKS;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D97B606A31F
-	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 01:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D97B606A31F
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C7E0F606A31F
+	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 01:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E0F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wSN//1KS
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38adbe81e8dso4080558eec.1
-        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 17:02:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKSkyAKS
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2761c69fbso5899540c88.0
+        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 17:18:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798160527; x=1798765327; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=URgKqiZOERAoGaKzxzQc4VUO4VCiIXOLQrN3LRko2tg=;
-        b=wSN//1KSB1IQ2KiHYs1G/VpKuIojzRDfHXfZQJPaWFiBKW5K89Yu6QwULl4raNqr0x
-         k8TdsT9sU/D+9TQb5YSBIhWkOB9aEn8zvdscEFCHaGdJDOw8vw5+a0AdLXAfIzvgVfDi
-         tM2iOvIFaBctZxg5e5SbyGFqyV3LsBXm0YVsZzi6SKF/ee1WtXRlRrhYPwUarqmzwbUR
-         UZxWP3IhkfWzjpMzxtQ+Fsr0gPYrFtfqvu75gdyLAnO5+r0HMmK1DMpviyQlVZa6ToW4
-         wxTVQlIZyxJqfsQFS+SRnsHCZ6jdGFe8hQIsbjJNjXVf2aswPkhNpupmmTldzVjFaEv6
-         wr9Q==
+        d=gmail.com; s=20260707; t=1798161505; x=1798766305; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5vkZ2d7fzy4vceB18Sip9NxOBVAib7OTihCE7zFn/t4=;
+        b=mKSkyAKSaLHA7xmWQm1ousIg7YrYeCe0cpamQsA8d5LlxiZ8LrBo7V1GPXp6TQ34v3
+         gmzE8nr06DRpjIhihws8QNHuojjkoavnN6LzQtjHCR+cZ+0nzRCqec/kiW7wyHLHXJac
+         gSA0twU6vawCH6epGVXaJ6jnd3Oqzw4GJZhVwIdmxfjxdFo9cLoBtQrOvWXkhERsCMi6
+         dO0/jPGXQ1ON/jWD4OoZ5qIoLVOD7xv4/pUou+Qpz4Q7ZLHNABupLc5tJ49GPq1sE1e0
+         3kG0AdaJvglLlTumz4qYMqTDDEq/p4OnTXZJFnwDx0u0iSaUER+8b0BaCOQZYj/W7/GL
+         wjmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798160527; x=1798765327;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=URgKqiZOERAoGaKzxzQc4VUO4VCiIXOLQrN3LRko2tg=;
-        b=Z/Cq9dabV9Dis5ggz1h7POs6bZgqbxfhMcn26olT5Xd6FVBHAEgKTjLZ0oftw/F3iF
-         CVTFGhRmTrTPovZhVytXNYkb6mfA+tLurfthjFFjzdFkb0c8msmwhsCLN//si3WM29is
-         gWICebOadaq+6Ny9DY5sn6SH2cooJ92CRNsWe/WRX/sUwI4qTnjq/u36NgB6h2SPpmqC
-         +qoINtpUczss2cdGDJ2XxYpRYmvir1FX/8iU+gd6gwB3vLOI/4IZD4wCMpKwU+QFicx4
-         PNdS2hYU5vshSqVeS9jy1f+JteXvrb6UytIRkUnbrdQSz3sR38MwkadL0Qf4Od7qZHox
-         nfXA==
-X-Forwarded-Encrypted: i=1; AL+hErGUykC7HqdCpF+AW90DS6/80SlNt+t2Vp+kScoY+ztdw3x3OA2Xk+km/7Z6xJ5tvK5a9BF7RgUOqfcBAQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6K4OoFtUikrMzJg2Pa7YI+zQyXp2VKCHTTMHxWsHovX+x8sNJ
-	KxR5+vmuAg4s2XS9itTVY6L+qQ8Gh2NffEaaUtu2ENFZSEMNfrYuApVLvP+J+Q==
-X-Gm-Gg: AZFdTZepSKCtXirbEogcSEA+OPNA+hpxM/8uEpuHdZ6FsG7Pb/zUAy790HohwjpeKFf
-	mchqTOpq9rp385mi/6TBQj/63VV8tS/TFqllg9+iVwUgBN5JS61Fe1UrEeIrdXUzVAodPfAa80A
-	7PSEkom9CL7ST/U9pUI/GzawBX8Ii37dbtwhrpvVR1BYKjOLWMSplwTpC8z2EVHNvp+a2Re0SuC
-	SdcZOaVk3cZqyJ0JOBUK6ZHeOm0NuNT/5W41egCN4xmkmqwhPDmpWTwVfxjsVXoD04xcgMFfL4l
-	w/1+grWI2FSeH9kmdw7npK9+Yo9ydXpfQ0NgHeN1KXioQIY4B/WiIKdB4LSCKaKk6shc0/B4v9R
-	/i3vq87/XMvxDDCI9rt2ZmNjc1eEml3JD23Mj0fPiCvv4GyiaQrvFBFEIsRu97bFCk2fi1GmBi8
-	8SDzeftoiUT3wqi3RjGhUZuvRwejPwGkLKWtZpkG9OIm5l+GTNrbUvxsNgNzd0sV5i7Z0d2tecM
-	hSb+qfn4MYYCorO7AtPaq48zy+xipwnfW4OlsgoJtXvWAWHJ8BmWmfmBLPJdQtl8AVUTUiM0DU0
-	5ocmmsJnd6QJHzUiEaz8ATJ58hYodO/7VNbp+1ZBwKSeI5DbcCZWsZGjB8YO2utZcyy6DFOQ+XV
-	lgnGwmAqtRz2pKlg=
-X-Received: by 2002:a05:693c:25c6:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38b180cdfa6mr14309212eec.2.1798160526194;
-        Thu, 24 Dec 2026 17:02:06 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:7dbd:9648:a47:5f94])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm6167156eec.11.2026.12.24.17.02.05
+        d=1e100.net; s=20260707; t=1798161505; x=1798766305;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5vkZ2d7fzy4vceB18Sip9NxOBVAib7OTihCE7zFn/t4=;
+        b=RkY/WR/xa6+CsIhk0D3oDIWgvGLEvhp262ypv2D0AlTAJIen5UnbR8EBhk5rKA8fW7
+         mQWqGOGj22HBn7w9ENGR7RD1BA1JoGd8FYTK2tqCqOWa16FvpGyE24HvM9dRU34+pUBj
+         RlqU1kITn0Xl8vl8pnGja88G+EbwapbreBv9EKu/8x3UOaDruXmbUEoZ40kw4EHtgphN
+         Yx1r0mmgR3Y1NlcLxQdzoRg+PYip0PqE3VQreQrq8jwo03AGYImH7YvLmWClatWXzQPo
+         0SRuhs1Z95yLODA8Wi28+qm1HYUCrZuP6m4F1fVBRiZVnezxckrXvQPAh9y0iOn16Fi3
+         yUtw==
+X-Forwarded-Encrypted: i=1; AL+hErGBaWCSuAAmT5rbhbFfoA59Kf3h47IjEkN0jhj4BdKGTiCeYEc/+9+QUS+BmfjjQ/qPiQj0XF3Y+5mahA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPGKo8QTnzslUyvZjjtxzt0SITBx4+cVDDS0g8Q9uB/H/p4wqR
+	cGXrqjfUl8AEbZkkhyBuaao+YUjiJfAjUgHwLNs6vLCD9FvS7SeiVFoIVWF50g==
+X-Gm-Gg: AZFdTZf6FiTsudo1WFs+zAiGqC6/dgJeIXar19sEhLGLX5kW5+wI8YwfIxcGOJyCLd9
+	fug3rL93HS05owsSB6SNsX+xiz/7Z3F2om+/n7I10tASsLlf5pmG1t13htifwmy7lQ5rUhi9B6D
+	QglWkvFeuYvi2/tIeS7F+oze6T+mogjc+IJXCM9QObSjij12wuoLroGOHoq+EMmYFmFB242ZmQc
+	ZvZnW8X/sOuTkGw4nuANYmA480jQ4hJD+PgbP3iOyOJDtipFMqBJCIMeAxPgPpX+ELj15fnHHuB
+	v9VcOCXj1yH0y0eXpMCRq1SS3O41dl6oOab9vfuy/tgQ1KlB764vWs3Z+bE2uBJsISXT2sOgTIZ
+	BVZTJHvSXumpj7eaid/lpQ7xiWo5epFm6kBprvk3rV/p+Oj8IB2ZXCPv1DMbD3N+nuE5lgjNRtw
+	PXSg04UqQtzdogFWNghOE0wvfgXSFJccqUs+jQwcfCLq1Zk79azsyHcy5kkkNAPKPlKn0T8jCyM
+	vSqPJKuir1U327kxd4ikdSb+e4IIuPTcSaxahR4QZZGPQPARnVVOzMy1ofgv3Nh65dKtrMel1gI
+	8B+b3+d768YDT5HHR6eSfJWp6RCnwGQMbSN1EkHqN+qkyyraqM5dvRJqtGlBSpn2lgHfj2f+ne/
+	f5ZuAMMc8piEVxg==
+X-Received: by 2002:a05:7023:c9d6:10b0:1b5:3616:5961 with SMTP id a92af1059eb24-1c9b28bb813mr10083623c88.4.1798161504746;
+        Thu, 24 Dec 2026 17:18:24 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:7dbd:9648:a47:5f94])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm43477006c88.4.2026.12.24.17.18.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 17:02:05 -0800 (PST)
-Date: Thu, 24 Dec 2026 17:02:03 -0800
+        Thu, 24 Dec 2026 17:18:24 -0800 (PST)
+Date: Thu, 24 Dec 2026 17:18:23 -0800
+Message-ID: <9e19c0580e8466a7b4a8130661c6e605@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org
-Subject: [git pull] Input updates for v7.5-rc0
-Message-ID: <ay3AeooLvJt_KDm4@google.com>
+To: naor livne <naorlivne@gmail.com>
+Cc: lovekeshsolanki00@gmail.com,
+	Istv√°n Bosznai <istvan@bosznai.hu>,
+	linux-input@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] Input: synaptics - ThinkPad T490 (LEN205b, TM3471-010) misses short taps over RMI4/SMBus
+In-Reply-To: <CA+zHp_ay7Rid02ouFucsuFtx8hhXMqX_0SVehn4Y5pgVgveLpQ@mail.gmail.com>
+References: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com> <728ed94266ddb69bcfaca30d9fe23678@gmail.com> <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com> <65a3ddc61df62e23f8f8025ef7b63f08@gmail.com> <CA+zHp_bqDzJ7_WeYBS=CAPT1_qugm5FCyW2cOb1G=LaZdG5UZg@mail.gmail.com> <CA+zHp_ay7Rid02ouFucsuFtx8hhXMqX_0SVehn4Y5pgVgveLpQ@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -95,400 +101,128 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+On Wed, Dec 23, 2026 at 03:52:30PM +0200, naor livne wrote:
+> So the same doze_holdoff=10 gives different results depending on when it
+> is set:
+>
+>   set at load and kept at 10       84 of 84 (14 loads, in my last mail)
+>   set at load, then back to 0      90 of 90 (15 loads)
+>   set later, on a bad load         7 of 12 (2 loads)
+>
+> So my guess is that the pad sometimes dozes at a bad moment while it is
+> being set up, and then stays in a bad state until the next load. If
+> that's right, keeping it awake only during setup (the probe and maybe a
+> few seconds after it, as in this test) might be enough, for example with
+> the nosleep bit. The firmware's own doze settings could stay as they are
+> afterwards. I haven't tested nosleep that way.
 
-Please pull from:
+Thanks for running those tests, that makes sense.
 
-	git://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git tags/input-for-v7.5-rc0
+Could you please give the patch at the bottom a spin? It keeps
+RMI_F01_CTRL0_NOSLEEP_BIT set across rmi_f01_probe() and function
+configuration (both on initial probe and resume/reset), then restores
+the normal ctrl0 value right after rmi_driver_process_config_requests()
+finishes. If keeping the pad awake strictly during RMI4 setup avoids the
+bad loads, we can fix this in the core without touching runtime power
+settings or adding per-device quirks.
 
-to receive updates for the input subsystem. You will get:
-
-- Updates to the touchscreen helper to parse touchscreen-x-mm and
-  touchscreen-y-mm properties for axis resolution along with KUnit
-  tests, and updates to wacom_w9000, goodix-berlin, and apple_z2 so
-  they use or preserve the computed resolution
-
-- Input handler and force-feedback fixes: preventing s16 negation
-  overflow and 180-degree force inversion in fixp-arith and
-  ff-memless, avoiding signed overflow and undefined shifts in joydev,
-  and propagating EVIOCSFF copy errors in evdev
-
-- Support for STMicroelectronics FTS5 touchscreens in stmfts and its
-  device tree binding, along with fixes for reset readiness, system
-  resume when open, FIFO event parsing, slot validation, and axis
-  transforms
-
-- Support for the Cypress touchkey controller on Samsung Galaxy S6
-  (cypress,zeroflte-touchkey) in tm2-touchkey and its device tree
-  binding
-
-- Fixes and cleanups for hid-rmi, acked by Jiri Kosina, hardening
-  report and transfer bounds, failing short output writes, limiting
-  0xff stripping to attention reports, fixing suspend, reset work, and
-  page-0 tracking, avoiding GFP_ATOMIC allocation with hard IRQs
-  disabled, and adopting scoped cleanups
-
-- Updates to Synaptics RMI4 F12 to fix Data1 size bounds and read only
-  object data on attention interrupts to improve SMBus report rates,
-  plus enabling SMBus/RMI4 mode on ThinkPad P14s Gen 2i (LEN2072) in
-  the synaptics driver
-
-- Removal of obsolete drivers: legacy platform-data-only lm8323 and
-  lm8333 keypads, and yealink and cm109 USB VoIP handsets, which also
-  lets non-phone CM109 audio and radio devices bind to usbhid without
-  blacklisting
-
-- Removal of legacy platform data support from ads7846, tsc2007,
-  max7359_keypad, and regulator-haptic, along with filtering and IRQ
-  cleanups in ads7846 and tsc2007, and conversion of soc_button_array
-  to software nodes and IRQ resources
-
-- Hardening and cleanups for the Logitech ADI joystick driver fixing
-  out-of-bounds writes in packet reading and two-stream merging and
-  validating ID packet axis and button counts against model tables
-
-- Fixes for wacom_w8001 resolving disconnect teardown order and probe
-  lifetime races and assigning distinct phys paths to pen and touch
-  devices
-
-- A fix for serport deferring write_wakeup() notifications to a worker
-  to break a UART port lock deadlock when serio drivers such as
-  I-Force transmit from their wakeup callback
-
-- Driver bug fixes: full 44-byte touch reads in silead, Elo 2700 touch
-  release in usbtouchscreen, dedicated IRQ debouncing and dropping
-  BUG() on wake IRQs in gpio-keys, preserving the shared UART RX pin
-  in rb532_button, wakeup event reporting in pm8941-pwrkey, and PM and
-  teardown fixes in s6sy761, xpad, cyttsp5, bma150, and psxpad-spi
-
-- Bounds-checking and memory-safety fixes across matrix_keypad,
-  mt6779-keypad, lpc32xx-keys, tegra-kbc, applespi, goodix_berlin_spi,
-  max7360-rotary, db9, spaceball, adafruit-seesaw, and amijoy, plus
-  converting cyapa, elan_i2c, and synaptics-rmi4 to 4-argument
-  i2c_smbus_read_block_data()
-
-- Device tree binding updates adding MediaTek MT8173, MT6595, and
-  MT6895 keypad compatibles, Goodix GT970 support, and touchscreen.yaml
-  and power supply properties for Hynitron CST816x
-
-- Assorted cleanups, Kconfig fixes, and managed resource conversions
-  across the Dreamcast Maple drivers (maple_keyb, maplemouse,
-  maplecontrol), da9055_onkey, adp5585, ep93xx_keypad, omap4_keypad,
-  nxp-bbnsm-pwrkey, ti_am335x_tsc, n64joy, drv260x, cobra, amikbd, and
-  Asus Transformer EC drivers.
-
-There will be a conflict in arch/arm/mach-pxa/spitz.c because dropping
-ads7846 platform data removes an include from it while the legacy PXA
-board files were deleted. Please resolve it by deleting the file.
-
-Changelog:
----------
-
-Aibing Chen (2):
-      Input: adi - use scnprintf() for the device name
-      Input: cobra - use scnprintf() for the device physical path
-
-Alexander Letuchiy (1):
-      dt-bindings: input: mediatek,mt6779-keypad: Add compatible for MT6895
-
-Andreas Kemnade (3):
-      Input: gpio-keys - do not rely on debouncing capabilities of dedicated irqs
-      Input: gpio-keys - do not BUG() on requested wakeirqs
-      Input: cyttsp5 - use dev_err_probe() to hide EPROBE_DEFER
-
-Arina Kharlamova (1):
-      Input: bma150 - fix runtime PM usage count leak in open
-
-Cong Nguyen (1):
-      Input: psxpad-spi - use devm_pm_runtime_enable()
-
-David Heidelberg (5):
-      Input: stmfts - wait for controller ready after reset
-      dt-bindings: input: touchscreen: st,stmfts: Improve example
-      dt-bindings: input: touchscreen: st,stmfts: Introduce STM FTS5
-      Input: stmfts - support FTS5
-      Input: stmfts - restore touch after system resume with the device open
-
-Dmitry Mikushin (3):
-      Input: synaptics-rmi4 - f12: pass Data1-relative size to process_objects
-      Input: synaptics-rmi4 - f12: read only the object data on attention
-      Input: synaptics - add LEN2072 to smbus_pnp_ids for ThinkPad P14s Gen 2i
-
-Dmitry Torokhov (71):
-      Input: s6sy761 - fix error handling in power management paths
-      Input: drv260x - switch to using fsleep()
-      Input: wacom_w8001 - fix teardown order and device lifetime
-      Input: wacom_w8001 - assign distinct phys paths to pen and touch devices
-      Input: wacom_w8001 - use ACQUIRE() for interruptible mutex in w8001_open()
-      Input: da9055_onkey - switch to using managed resources
-      Input: lm8323 - remove driver
-      Input: lm8333 - remove driver
-      Input: touchscreen - parse touchscreen-x-mm and touchscreen-y-mm
-      Input: wacom_w9000 - rely on touchscreen_parse_properties() for resolution
-      Input: goodix-berlin - set default resolution before parsing properties
-      Input: apple_z2 - set default resolution before parsing properties
-      Input: stmfts - do not abort event parsing on non-touch events
-      Input: stmfts - validate slot ID in touch events
-      Input: stmfts - use touchscreen_report_pos() for coordinates
-      Input: cyapa - use 4-argument i2c_smbus_read_block_data()
-      Input: elan_i2c - use 4-argument i2c_smbus_read_block_data()
-      Input: synaptics-rmi4 - use 4-argument i2c_smbus_read_block_data()
-      Input: ads7846 - consolidate coordinate filtering logic
-      Input: tsc2007 - drop platform data support
-      Input: tsc2007 - remove unneeded memory barriers
-      Input: tsc2007 - fix minor coding style issues
-      Input: tsc2007 - do not register input device without IRQ
-      Input: tsc2007 - use IRQF_NO_AUTOEN when requesting interrupt
-      Input: tsc2007 - drop unnecessary cast in tsc2007_calculate_resistance()
-      Input: tsc2007 - use scnprintf() when formatting phys string
-      Input: tsc2007 - drop redundant error message on IRQ request failure
-      HID: rmi: return error on short output report writes
-      HID: rmi: only strip trailing 0xff bytes from attention reports
-      HID: rmi: validate read data report and protocol transfer bounds
-      HID: rmi: fix device lifecycle, suspend, and reset work handling
-      HID: rmi: re-select page 0 across device resets
-      HID: rmi: avoid GFP_ATOMIC allocation with hard IRQs disabled
-      HID: rmi: do not mutate shared platform data template
-      HID: rmi: use put_unaligned_le16() to populate output reports
-      HID: rmi: use scope-based cleanup for mode feature buffer
-      HID: rmi: switch to scoped mutex guards
-      HID: rmi: remove dead code and reorder report write helper
-      HID: rmi: clean up coding style and logging
-      powerpc/configs: drop CONFIG_INPUT_YEALINK from ppc6xx_defconfig
-      Input: yealink - remove driver
-      powerpc/configs: drop CONFIG_INPUT_CM109 from ppc6xx_defconfig
-      Input: cm109 - remove driver
-      Input: ads7846 - drop platform data support
-      Input: ads7846 - simplify sample filtering
-      Input: ads7846 - remove unneeded memory barriers
-      Input: ads7846 - remove unused code
-      Input: ads7846 - fix minor coding style issues
-      Input: max7359_keypad - drop platform data support
-      Input: max7359_keypad - fix coding style issues
-      Input: regulator-haptic - drop platform data support
-      Input: regulator-haptic - fix coding style issues
-      Input: soc_button_array - use resources to set up IRQ info for gpio-keys
-      Input: soc_button_array - use __free() cleanup facilities to free memory
-      Input: soc_button_array - convert to software nodes
-      Input: maplecontrol - simplify maple_device retrieval in open/close
-      Input: maple_keyb - convert to devm
-      Input: maplemouse - convert to devm
-      Input: maplecontrol - convert to devm
-      Input: maple_keyb - fix style issues
-      Input: maplemouse - fix style issues
-      Input: maplecontrol - fix style issues
-      Input: maple_keyb - remove redundant 'new' buffer from struct dc_kbd
-      Input: adi - fix out-of-bounds write in adi_read_packet()
-      Input: adi - bound two-stream packet merge in adi_move_bits()
-      Input: adi - validate ID packet axis and button counts
-      Input: adi - use explicit fixed-width types and const tables
-      Input: adi - simplify device name formatting
-      Input: adi - use dev_warn() in adi_id_decode()
-      Input: adi - use BIT() and GENMASK() for bitmasks and bit checks
-      Input: adi - clean up formatting
-
-Eliav Farber (1):
-      Input: adp5585: use devm_blocking_notifier_chain_register()
-
-Gabor Juhos (1):
-      Input: rb532_button - don't configure GPIO direction during probe
-
-Geert Uytterhoeven (2):
-      Input: Enable compile-testing for KEYBOARD_ASUS_TRANSFORMER_EC
-      Input: Enable compile-testing for SERIO_ASUS_TRANSFORMER_EC
-
-Gerard Marull-Paretas (2):
-      dt-bindings: input: touchscreen: hynitron,cst816x: Reference touchscreen.yaml
-      dt-bindings: input: touchscreen: hynitron,cst816x: Add supply
-
-Guanglei Zhu (6):
-      Input: joydev - avoid signed overflow in the broken-axis correction
-      Input: db9 - enlarge the Saturn multitap packet buffer
-      Input: mt6779-keypad - check the reported row and column
-      Input: lpc32xx-keys - reject matrices bigger than the hardware has
-      Input: tegra-kbc - check the pin numbers from the device tree
-      Input: joydev - avoid an undefined shift in the legacy 0x read
-
-Hossein Naghdbishi (1):
-      Input: cyttsp5 - use devm_regulator_bulk_get_enable()
-
-Ian Rogers (1):
-      Input: ff-memless - fix 180-degree force inversion from s16 negation overflow
-
-Iv·n Ezequiel Rodriguez (1):
-      Input: evdev - propagate EVIOCSFF copy errors correctly
-
-James Hilliard (1):
-      Input: serport - defer write wakeups to a worker
-
-Jiang Tianyou (2):
-      dt-bindings: input: cypress,tm2-touchkey: add cypress,zeroflte-touchkey
-      Input: tm2-touchkey - add support for cypress,zeroflte-touchkey
-
-Lee Jones (3):
-      Input: matrix_keypad - validate GPIO counts against matrix limits
-      Input: xpad - flush presence work on xpad360w_start_input() failure
-      Input: goodix_berlin_spi - validate SPI max transfer size
-
-Li Ruijian (1):
-      fixp-arith: Keep the 16-bit negative peak in range
-
-Maoyi Xie (1):
-      Input: silead - read the whole touch report
-
-Michael Auer (1):
-      Input: pm8941-pwrkey - report wakeup events
-
-Muzaffer Kadir (1):
-      dt-bindings: input: touchscreen: goodix: Add binding for GT970
-
-Peng Fan (4):
-      Input: ep93xx_keypad - use devm_pm_set_wake_irq()
-      Input: omap4_keypad - use devm_pm_set_wake_irq()
-      Input: nxp-bbnsm-pwrkey - use resource managed API to simplify code
-      Input: ti_am335x_tsc - use resource managed API to simplify code
-
-Pengpeng Hou (1):
-      Input: n64joy - explicitly depend on INPUT=y
-
-Pepe GarcÌa (1):
-      Input: usbtouchscreen - release Elo touch on untouch status
-
-Roman Vivchar (1):
-      dt-bindings: input: mediatek,mt6779-keypad: add mt6595
-
-Ryan Brue (1):
-      dt-bindings: input: mediatek,mt6779-keypad: add the MT8173 keypad
-
-Shirong Zhao (1):
-      Input: max7360-rotary - reject a zero step count
-
-Siqi Chen (1):
-      Input: adafruit-seesaw - check i2c_transfer() return value
-
-Thorsten Blum (4):
-      Input: amijoy - remove amijoy_phys
-      Input: amijoy - fix memory region leak on registration failure
-      Input: amikbd - mark amikbd_keycode as __initconst
-      Input: amikbd - use ARRAY_SIZE() in amikbd_init_console_keymaps()
-
-Tristan Madani (1):
-      Input: applespi - validate ACPI property buffer length
-
-Weidong Wang (1):
-      Input: spaceball - zero the driver state on allocation
-
-Diffstat:
---------
-
- Documentation/.renames.txt                         |   1 -
- .../bindings/input/cypress,tm2-touchkey.yaml       |   1 +
- .../bindings/input/mediatek,mt6779-keypad.yaml     |   3 +
- .../bindings/input/touchscreen/goodix.yaml         |  35 +-
- .../input/touchscreen/hynitron,cst816x.yaml        |  11 +-
- .../bindings/input/touchscreen/st,stmfts.yaml      |  30 +-
- Documentation/input/devices/yealink.rst            | 226 -----
- MAINTAINERS                                        |   6 -
- arch/powerpc/configs/ppc6xx_defconfig              |   2 -
- arch/sh/boards/mach-ecovec24/setup.c               |   1 -
- drivers/hid/hid-ids.h                              |   4 -
- drivers/hid/hid-quirks.c                           |   2 -
- drivers/hid/hid-rmi.c                              | 503 ++++++-----
- drivers/input/evdev.c                              |   5 +-
- drivers/input/ff-memless.c                         |   6 +-
- drivers/input/joydev.c                             |  23 +-
- drivers/input/joystick/Kconfig                     |   2 +-
- drivers/input/joystick/adafruit-seesaw.c           |   2 +
- drivers/input/joystick/adi.c                       | 301 +++++--
- drivers/input/joystick/amijoy.c                    |  21 +-
- drivers/input/joystick/cobra.c                     |   4 +-
- drivers/input/joystick/db9.c                       |   5 +-
- drivers/input/joystick/maplecontrol.c              |  74 +-
- drivers/input/joystick/psxpad-spi.c                |   9 +-
- drivers/input/joystick/spaceball.c                 |   2 +-
- drivers/input/joystick/xpad.c                      |   6 +-
- drivers/input/keyboard/Kconfig                     |  25 +-
- drivers/input/keyboard/Makefile                    |   2 -
- drivers/input/keyboard/adp5585-keys.c              |  18 +-
- drivers/input/keyboard/amikbd.c                    |   8 +-
- drivers/input/keyboard/applespi.c                  |   9 +-
- drivers/input/keyboard/ep93xx_keypad.c             |   8 +-
- drivers/input/keyboard/gpio_keys.c                 |  20 +-
- drivers/input/keyboard/lm8323.c                    | 813 ------------------
- drivers/input/keyboard/lm8333.c                    | 213 -----
- drivers/input/keyboard/lpc32xx-keys.c              |  10 +-
- drivers/input/keyboard/maple_keyb.c                |  66 +-
- drivers/input/keyboard/matrix_keypad.c             |   7 +-
- drivers/input/keyboard/max7359_keypad.c            |  27 +-
- drivers/input/keyboard/mt6779-keypad.c             |   3 +
- drivers/input/keyboard/omap4-keypad.c              |   8 +-
- drivers/input/keyboard/tegra-kbc.c                 |   8 +
- drivers/input/keyboard/tm2-touchkey.c              |  53 ++
- drivers/input/misc/Kconfig                         |  28 -
- drivers/input/misc/Makefile                        |   2 -
- drivers/input/misc/bma150.c                        |   8 +-
- drivers/input/misc/cm109.c                         | 940 --------------------
- drivers/input/misc/da9055_onkey.c                  |  59 +-
- drivers/input/misc/drv260x.c                       |   2 +-
- drivers/input/misc/max7360-rotary.c                |   3 +
- drivers/input/misc/nxp-bbnsm-pwrkey.c              |  15 +-
- drivers/input/misc/pm8941-pwrkey.c                 |   3 +
- drivers/input/misc/rb532_button.c                  |   2 +-
- drivers/input/misc/regulator-haptic.c              |  29 +-
- drivers/input/misc/soc_button_array.c              | 219 +++--
- drivers/input/misc/yealink.c                       | 950 ---------------------
- drivers/input/misc/yealink.h                       | 206 -----
- drivers/input/mouse/cyapa_gen3.c                   |   8 +-
- drivers/input/mouse/elan_i2c_smbus.c               |  36 +-
- drivers/input/mouse/maplemouse.c                   |  43 +-
- drivers/input/mouse/synaptics.c                    |   1 +
- drivers/input/rmi4/rmi_f12.c                       |  20 +-
- drivers/input/rmi4/rmi_smbus.c                     |   4 +-
- drivers/input/serio/Kconfig                        |   3 +-
- drivers/input/serio/serport.c                      |  40 +-
- drivers/input/tests/Makefile                       |   1 +
- drivers/input/tests/touchscreen_test.c             | 209 +++++
- drivers/input/touchscreen.c                        |  18 +-
- drivers/input/touchscreen/ads7846.c                | 506 +++++------
- drivers/input/touchscreen/apple_z2.c               |   2 +-
- drivers/input/touchscreen/cyttsp5.c                |  51 +-
- drivers/input/touchscreen/goodix_berlin_core.c     |   4 +-
- drivers/input/touchscreen/goodix_berlin_spi.c      |   3 +
- drivers/input/touchscreen/s6sy761.c                |  59 +-
- drivers/input/touchscreen/silead.c                 |  20 +-
- drivers/input/touchscreen/stmfts.c                 | 549 ++++++++++--
- drivers/input/touchscreen/ti_am335x_tsc.c          |  93 +-
- drivers/input/touchscreen/tsc2007.h                |   5 +-
- drivers/input/touchscreen/tsc2007_core.c           | 181 ++--
- drivers/input/touchscreen/usbtouchscreen.c         |  15 +-
- drivers/input/touchscreen/wacom_w8001.c            | 372 ++++----
- drivers/input/touchscreen/wacom_w9000.c            |  10 -
- include/linux/fixp-arith.h                         |   8 +-
- include/linux/input/lm8333.h                       |  24 -
- include/linux/platform_data/lm8323.h               |  34 -
- include/linux/platform_data/regulator-haptic.h     |  26 -
- include/linux/platform_data/tsc2007.h              |  23 -
- include/linux/spi/ads7846.h                        |  45 -
- 88 files changed, 2321 insertions(+), 5141 deletions(-)
- delete mode 100644 Documentation/input/devices/yealink.rst
- delete mode 100644 drivers/input/keyboard/lm8323.c
- delete mode 100644 drivers/input/keyboard/lm8333.c
- delete mode 100644 drivers/input/misc/cm109.c
- delete mode 100644 drivers/input/misc/yealink.c
- delete mode 100644 drivers/input/misc/yealink.h
- create mode 100644 drivers/input/tests/touchscreen_test.c
- delete mode 100644 include/linux/input/lm8333.h
- delete mode 100644 include/linux/platform_data/lm8323.h
- delete mode 100644 include/linux/platform_data/regulator-haptic.h
- delete mode 100644 include/linux/platform_data/tsc2007.h
- delete mode 100644 include/linux/spi/ads7846.h
+Also, on a bad load without the patch, does setting
+RMI_F01_CTRL0_NOSLEEP_BIT at runtime make taps work again, and do the
+F01 and F12 control registers read back the same as on a good load? And
+after a good load, does a suspend and resume cycle ever leave the pad in
+the bad state, since rmi_smb_resume() runs rmi_reset() and
+rmi_f01_config() again?
 
 Thanks.
 
-
 -- 
 Dmitry
+
+diff --git a/drivers/input/rmi4/rmi_driver.c b/drivers/input/rmi4/rmi_driver.c
+--- a/drivers/input/rmi4/rmi_driver.c
++++ b/drivers/input/rmi4/rmi_driver.c
+@@ -115,14 +115,20 @@ static int rmi_driver_process_config_requests(struct rmi_device *rmi_dev)
+ {
+ 	struct rmi_driver_data *data = dev_get_drvdata(&rmi_dev->dev);
+ 	struct rmi_function *entry;
+-	int retval;
++	int retval = 0;
++
++	if (data->f01_container && data->f01_container->dev.driver)
++		rmi_f01_set_nosleep(data->f01_container, true);
+ 
+ 	list_for_each_entry(entry, &data->function_list, node) {
+ 		retval = configure_one_function(entry);
+ 		if (retval < 0)
+-			return retval;
++			break;
+ 	}
+ 
+-	return 0;
++	if (data->f01_container && data->f01_container->dev.driver)
++		rmi_f01_set_nosleep(data->f01_container, false);
++
++	return retval;
+ }
+ 
+ static int rmi_process_interrupt_requests(struct rmi_device *rmi_dev)
+diff --git a/drivers/input/rmi4/rmi_driver.h b/drivers/input/rmi4/rmi_driver.h
+--- a/drivers/input/rmi4/rmi_driver.h
++++ b/drivers/input/rmi4/rmi_driver.h
+@@ -100,6 +100,7 @@ int rmi_initial_reset(struct rmi_device *rmi_dev, void *ctx,
+ 		      const struct pdt_entry *pdt);
+ 
+ const char *rmi_f01_get_product_ID(struct rmi_function *fn);
++int rmi_f01_set_nosleep(struct rmi_function *fn, bool nosleep);
+ 
+ #ifdef CONFIG_RMI4_F03
+ int rmi_f03_overwrite_button(struct rmi_function *fn, unsigned int button,
+diff --git a/drivers/input/rmi4/rmi_f01.c b/drivers/input/rmi4/rmi_f01.c
+--- a/drivers/input/rmi4/rmi_f01.c
++++ b/drivers/input/rmi4/rmi_f01.c
+@@ -259,6 +259,23 @@ const char *rmi_f01_get_product_ID(struct rmi_function *fn)
+ 	return f01->properties.product_id;
+ }
+ 
++int rmi_f01_set_nosleep(struct rmi_function *fn, bool nosleep)
++{
++	struct f01_data *f01 = dev_get_drvdata(&fn->dev);
++	u8 ctrl0 = f01->device_control.ctrl0;
++	int error;
++
++	if (nosleep)
++		ctrl0 |= RMI_F01_CTRL0_NOSLEEP_BIT;
++
++	error = rmi_write(fn->rmi_dev, fn->fd.control_base_addr, ctrl0);
++	if (error)
++		dev_warn(&fn->dev, "Failed to update nosleep (%d): %d\n",
++			 nosleep, error);
++
++	return error;
++}
++
+ static ssize_t rmi_driver_manufacturer_id_show(struct device *dev,
+ 					       struct device_attribute *dattr,
+ 					       char *buf)
+@@ -441,7 +458,7 @@ static int rmi_f01_probe(struct rmi_function *fn)
+ 	f01->device_control.ctrl0 |= RMI_F01_CTRL0_CONFIGURED_BIT;
+ 
+ 	error = rmi_write(rmi_dev, fn->fd.control_base_addr,
+-			  f01->device_control.ctrl0);
++			  f01->device_control.ctrl0 | RMI_F01_CTRL0_NOSLEEP_BIT);
+ 	if (error) {
+ 		dev_err(&fn->dev, "Failed to write F01 control: %d\n", error);
+ 		return error;
+@@ -587,7 +604,7 @@ static int rmi_f01_config(struct rmi_function *fn)
+ 	int error;
+ 
+ 	error = rmi_write(fn->rmi_dev, fn->fd.control_base_addr,
+-			  f01->device_control.ctrl0);
++			  f01->device_control.ctrl0 | RMI_F01_CTRL0_NOSLEEP_BIT);
+ 	if (error) {
+ 		dev_err(&fn->dev,
+ 			"Failed to write device_control register: %d\n", error);

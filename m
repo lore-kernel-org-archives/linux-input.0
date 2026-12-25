@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161721;
-	b=TMPwUlZmzPuonlmq8sCs3KB9Pv1isUTeCp52qFFh9CQNUQuzgCO0YbaLyT7RLEftz+lW
-	 mGazrtStibsIhzXM1yRgvFZBdJ2TSQxsDQJoG5YKmZnJhmsutoI3TRamz0Q0Yf2TwA5zW
-	 lkoJPDRWZLvuk445RYfwNEjWmXk2fGELpj9ivV36j1/gTOXR6TWc22or4ftOyO6tXtZw+
-	 cTHuemN1GC8CmazdyFp9TQ4xssMlm8iTuqibulMQdr2FRFFgBoUJtC6jRHYnNy26LhH+R
-	 zI6LCEu8dcCYtWLAUWOSDQdyuQPZgPxqe2HfsornvdgUzwjDpR2DKQzf0SSmYlVBgoQ==
+	t=1798161728;
+	b=gup1KMEIy9+WHip5qHqhAILDHHyOA6PCW+wU1GmTmXkULGPJE6Q0HUlp0MfDBh+hLfiw
+	 wMhp9yCnySm038N8PKWqWjSJf8ewwE76Z2WcowFCRiqtPEAqSU7WpwJ7Riy9HW99QWrTH
+	 gOug0j31fdZoy8Y5zkNVg0kPASJKeG3joFagd47KllBT7Jd+ZkU1d4awgyEmdZ+9eoA2/
+	 R3FiMV3pQeqhC1IHafsyd2c8rlCbq0oV9qNGwhb+yONiJNkW5DBVVHvJ6VNvaxJhJApVy
+	 p4GpjgCbAJJDXXMICc8r/wxxSAg4nW33r9jI4IM2gQZmz2BFEtRdLdiKpsFHJvC2HyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161728;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=GKfDv/cq7wDT3c0idMxfYM/03zgeZxcoqfOXIIYeuWw=;
-	b=L6IlLkaqsjDJrl2bsJtqmBbOZz+geN7dZ2ClhRMXkSqMLNCU24cJlzQqr7PqUH8vAWJS
-	 3ZzGL+oH9kyKaEtr26fmSvX/0suNbxpcSZP096Rzy6T4VzAumunjA4v09qBA2FLk9Fh2T
-	 kOFmnmw1+WOd2WeDx5e3HN5jpyb1ZSa8J5sy/lMiNqY7psaAdPB+Ch5mr4BB4JmIC1VhG
-	 7IBvopt240u61+Pr8KUF9f1umgUgmyyVPEWwcMZ0Hfb5HMKhtrQWRVB1q1L1Hks3GGCJH
-	 mr0KCMwD3TS22KqkOEkKMsgCk6pW0v38vFPVUGKuR6irm14TWRO+29q4uByBkgT8DGg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cg5OvWof6FXxYxyiBTAdqvVxyaSRaNxIMiARJB6DNOw=;
+	b=Gk9fahL4rKq2wyIfJSnGWW9qQk1WdVbBnIZir+kZjGs6hq3v+h3vXaRq71shekEx+M3y
+	 rSgAOqklFNPA9pplpjznDf4CdujcJx66bsbKV+GP8bLDSRqNLadlxO3LDldV1xd+Xp9mS
+	 Mu+dnaYEX/cp6xKL7VXuopWl54Wf3bMwmXmrWeJadGVhMjsc3PBtFMXzcUjxnBsx+qlds
+	 du8el8X/QXwD+lj+T9MUptF49llfTzbQwm9RoWtZtV24LwQyLbHwFDJKYAToLphFGOwO9
+	 Tr3ad89voE4pQg2oJ7gUzDzi4euESoWikO7ipMg2gvrkFSEyfEqydRM8jXdo2KjC1QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nsRiq5Y6;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EtfRjuC8;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85176606A31A
-	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 01:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85176606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F47606A31A
+	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 01:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F47606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nsRiq5Y6
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so2009284f8f.2
-        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 17:22:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EtfRjuC8
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so1939703f8f.3
+        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 17:22:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798161720; x=1798766520; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GKfDv/cq7wDT3c0idMxfYM/03zgeZxcoqfOXIIYeuWw=;
-        b=nsRiq5Y6lasBHYsmkJvSjmkcY16xRMQUfAQUpUMiSfezULpRGy2YgSKsxXTYo5d2t4
-         QclfNphvHwwwK6ihfIQFYzZ83EVMYRxaOocXT/jvbjzMlpAA9ZO3Ja1eP6JS45AMjgZF
-         lAblTiDVJLd4lpAClkuKyqagiDjKVZLq61Xx92P8FTY3s+EpAI9t6p+P7/pzxdG5MtiE
-         T87D7ldRc5qNp/u4yGPW9Hkz9DLe+Du2M3Hp7Jj2IktGR9FobRseYPAjgfm0NLsVGEq3
-         iE926M65/gtgwVfRUB6tQwSU7jYY7VBvn1EOjKjH5uPcLnWPMyeuU977Hd3gKoZ1vQLV
-         I3RA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798161720; x=1798766520;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798161726; x=1798766526; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GKfDv/cq7wDT3c0idMxfYM/03zgeZxcoqfOXIIYeuWw=;
-        b=tnImPigZGyFbjcI6YZzVZxhgQNgZQmykYYwz5XJB86zY47y6yaNu06e/zsrEoauuwi
-         5WOYbZ5+SzTwMxTZhfSD6IoYrz2NBv4z7Uv0PPdrri0dHo9volbXnQ8ctghGO9qTZVTp
-         TIOSMgeiMn2JP3JeNKBWN2LqYYow5oldSaTAli1xH1ZRM0sf4gmPQl79n9c7xEDw375a
-         cl+o4znLn89+5fqdHgf6Jj8vCmmY9prXTzQ+EzPv5/3sDFIvzPcjI/9A7O8QvWXahbWk
-         FO9JP3xr90zCp1x9YWNbNITm0q8jcq4caLSbySZzFEmP63F7D/teFWOjvLWxUMqCdPvg
-         TI1Q==
-X-Gm-Message-State: AB4q+uEcU7e/S+atcPzS9iQZgIJgp3KnmXLfJfKpHJH6gIU+QI4P7QKS
-	XMzn/L7r9uhX2f6Nj4beYLPPKXPKEs4uwM0QS7Rzg4aio7+9Y3lA0N6d
-X-Gm-Gg: AZFdTZcOjY13IS5j5USMktwnZtJfXiOr+Rh8CWFuz/xrbVpAPO5xnPMHAmpuRury+mo
-	t8UeNMJe74n+l9SAtviSA/Y/bavsWCnTDJ4GtTMX2CA4RmmgIN7TDHHfCD4o+yzBdDyW+0rrSvJ
-	I+Glh6vHAxnEYPn0nUBOqncXvDj+pUneNOjfevYrJZjHmK38f4Rs1z8FMGS6B+LGBKS2vbQxue6
-	ulqXJmIiUFoiUNAfqcGofOYLDxOYP85ewvEnXDoBCMf8CV3rN0xlfi+ttwABGmX7B11Qo/EBz3O
-	ewXW3M3MyC7foIp257MNDSY2+qlK6EWkCzvYcyuoavUH+Gu1V07gqFSmeUzG2UYdFKECKWyaikk
-	w5IFcYFlRs2y7q8gNmr+h2QQDaRdMW6GiuRcUoFwLBJ+dcohxS8381wnOpP2QNxEDtzgStMo5ti
-	WbM5Daxd0KqcbR/FZCeH4h5nNsc7MTOVuM39kHLtdjA1WeBYRe/WNrY47mRaQRrVhCndw4VwJ1e
-	L+98sZ3fM0QEIu7A9LKfzuMBqsWLbAdMMzhP7/InGS0oQTvafjDqXC8Y5XzJoi+5HNWVBzJmG1r
-	nvBCtolmcR0csO/Qch1+jLlMUyPdg/LHg3Ea1awy03Sjq+Pj+b7kBR4ThVccXF/Jne8TdWmoT4P
-	XwGqe/js=
-X-Received: by 2002:a05:6000:18a5:b0:4a7:7bec:e16d with SMTP id ffacd0b85a97d-4effe7c2f4amr18042027f8f.20.1798161719792;
-        Thu, 24 Dec 2026 17:21:59 -0800 (PST)
+        bh=cg5OvWof6FXxYxyiBTAdqvVxyaSRaNxIMiARJB6DNOw=;
+        b=EtfRjuC8vuzfYXEeiybP3oUeWZXJAm1N2Q9g94qMIqdNy1A2rwJC0QkiPmUdHkELz6
+         pez1CvxekBanVr0ml+vw7bihpGu8m23usUQv1BUikIKr+KiDf8gZfqv7K7VPIHL0rqjB
+         Cc0QknpQZ40EnDI8FNlWMIarU8stjJWCg/L9l8qT6LYwFfirOkWSqunEBhDlc88ym71P
+         9LioxNKWR7knA6g08NMdnNfeB4T4u4KU3INiwTERUOXI+/pG2OvusGdsuEBSb1lajzYO
+         NrDE3JF8Lg41d0185YoSPOkgWGyUUBVY35e8+qZ/9DnKvf770zVVuP9xzJUAqQ1DH/GG
+         j28g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798161726; x=1798766526;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cg5OvWof6FXxYxyiBTAdqvVxyaSRaNxIMiARJB6DNOw=;
+        b=ceQSeJBs6I8rZobIcAi6MIp09gv+zdoR2n82kNBaTJhKe5+XOo/AEeZsOAdwya8ZwE
+         I4HFgH9T/OApvnoBiwaYqsqWoxNbJmdRZMSD+UKJfYO1hgjrMI25fSoBYUvmyedx+Dho
+         KTrHQrTAXvaweGDvDeum/szycehVWVhTnAMJ58nYpZm4LoVZ0zw54St7MzRoEfUmlIeQ
+         fxbclWazRQzcNOwB/cwiXR5cwyjg6t+7K4kcy20Qrtrkiylr0XAAzCm9TvUgH0NyRACY
+         7IRa1ULe1zL7AsufYrspmlQY9BIHdsM8AE7IcaNA5WSLug73gdnPKXJlGXoWVaMgd8q+
+         j18Q==
+X-Gm-Message-State: AB4q+uH/QOhtq1gSCbjh2McgODtAqaH/R/EWjqbWpz2XuCVBC3gfUEbP
+	RrCN9XsvWRKplryJBBFJF3bu0dgvVLyGuQt/exYdfeZry5cYUmwNF8Py
+X-Gm-Gg: AZFdTZdnLLpjX3ya4brlMM7fBPZ4tVUl/almu6OV5Wi9qhLgYBxCusS7/C2yn34AB4X
+	kjSD8kqVtuO4dqd9iSYRGzJEDbb417Qr0Go3xYj169Lukxk+GEHymIE/isIYWO5Zd9NhS30m5iy
+	oJMRxtRG1AEU/QIQcn6NiKMze5JTHL2248EGyp3MzhSMvz9w5aQlyYJk6PZuMIOnHRWoVFTOao+
+	o0NBHacuk9QznkriLN7dhBo60apvjiOBKB4TmXs3K9orlkVne7wJV1/d2uu475Fl7d+w2Yz+6d/
+	bNwhhlKCOBivFq+lur9ZXfk0piKgHHS9jzM1imZy2FggguIvWFsQ22uY/KtGTnaAs13oqcbeWex
+	80W1DLgDpKFGlIzn33uYd8HKaEECAWwLO7kuyqwCHSd058lRBHT/yYZ0y7c70qiXs6nW22lEIn1
+	62hutfI6HYTZRPMKkDqFuLHsfJFHL2edua4bDajiCHrRsCi+SssZ20OYPVvCrAYOKOQe0+gU2XE
+	Sde7+sHiTiT5kD4C1sJvcxYbHmOGDZ3tGOtuQ/U7OJOBJS5QoGDvZm3lErl/EfC/v/ynuG0X0S6
+	2SBt2u+RTa65xgiN+keq3kxmAdX2VicGXcvRYIjHZ08+UcudQOaqw7vZ1RzM+cMksHIsZW/yLVK
+	U8qFElNo=
+X-Received: by 2002:a5d:5f52:0:b0:4f1:5645:637 with SMTP id ffacd0b85a97d-4f156450750mr2324198f8f.5.1798161726187;
+        Thu, 24 Dec 2026 17:22:06 -0800 (PST)
 Received: from LP-HAITHAM.home ([94.249.48.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm14859175f8f.39.2026.12.24.17.21.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm14859175f8f.39.2026.12.24.17.22.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 17:21:58 -0800 (PST)
+        Thu, 24 Dec 2026 17:22:04 -0800 (PST)
 From: Haitham H Titi <ihaith4m@gmail.com>
 To: "Derek J. Clark" <derekjohn.clark@gmail.com>,
 	Jiri Kosina <jikos@kernel.org>,
@@ -83,10 +85,12 @@ To: "Derek J. Clark" <derekjohn.clark@gmail.com>,
 Cc: linux-input@vger.kernel.org,
 	Tristan Madani <tristan@talencesecurity.com>,
 	ihaith4m@gmail.com
-Subject: [PATCH 0/2] HID: hid-oxp: fix work handling in remove
-Date: Fri, 25 Dec 2026 04:21:39 +0300
-Message-ID: <cover.1798161695.git.ihaith4m@gmail.com>
+Subject: [PATCH 1/2] HID: hid-oxp: only cancel initialized works in remove
+Date: Fri, 25 Dec 2026 04:21:40 +0300
+Message-ID: <255365ccd7045c23212a9dc0eed33c2ae0d7d78b.1798161695.git.ihaith4m@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1798161695.git.ihaith4m@gmail.com>
+References: <cover.1798161695.git.ihaith4m@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -98,42 +102,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These two patches fix problems in the remove path of hid-oxp.
+oxp_hid_remove() cancels all three delayed works, but which of them were
+initialized depends on the interface that was probed. Gen 1 devices only
+initialize oxp_rgb_queue, gen 2 devices with a hybrid MCU skip it, and
+interfaces with any other usage page initialize none of them.
 
-Patch 1 stops remove from cancelling works that were never initialized.
-Patch 2 fixes a use-after-free: unregistering the LED queues the RGB work
-again after remove has cancelled it.
+cancel_delayed_work_sync() warns when the work was never initialized, so
+removing such an interface triggers:
 
-Both areas were touched on in the review of the earlier fix, but neither
-is fixed in mainline, linux-next or hid.git for-next as of 2026-12-25:
-https://lore.kernel.org/r/20260804-oxp-fix-v2-1-b2d56e4c8a2c@cherr.cc
+  WARNING: kernel/workqueue.c:4625 at __flush_work+0xa0/0x310
 
-Testing: a virtual HID device in QEMU, with a KASAN kernel. Without the
-patches the use-after-free happened on every removal of a gen 1 or gen 2
-interface that has the LED. With both patches, removing gen 1, gen 2 and
-unrelated interfaces is clean. A reproducer is available to the
-maintainers on request.
+Cancel only the works that oxp_cfg_probe() set up for the interface.
 
-Not tested: real hardware, and the hybrid MCU models.
+The problem was found, and the fix written, with the help of Claude Code.
 
-Not addressed: the static drvdata shared by all interfaces, and button
-mapping writes through sysfs that race with remove. Derek mentioned a
-series that makes drvdata per device. If that series already covers
-these problems, please ignore this one.
+Fixes: abd24922c2a9 ("HID: hid-oxp: use cancel_delayed_work_sync() in remove")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haitham H Titi <ihaith4m@gmail.com>
+---
+ drivers/hid/hid-oxp.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-Tool use: the bugs were found and the patches, descriptions and
-reproducer written with Claude Code (Claude Opus 5.6), at my request. It
-also ran the tests described above. I have reviewed the patches and take
-responsibility for them.
-
-Haitham H Titi (2):
-  HID: hid-oxp: only cancel initialized works in remove
-  HID: hid-oxp: fix use-after-free of hdev after remove
-
- drivers/hid/hid-oxp.c | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+diff --git a/drivers/hid/hid-oxp.c b/drivers/hid/hid-oxp.c
+index 2b6432f..79dc5f6 100644
+--- a/drivers/hid/hid-oxp.c
++++ b/drivers/hid/hid-oxp.c
+@@ -1550,11 +1550,26 @@ static int oxp_hid_probe(struct hid_device *hdev,
+ 	}
+ }
+ 
+-static void oxp_hid_remove(struct hid_device *hdev)
++static void oxp_cfg_remove(struct hid_device *hdev, u16 up)
+ {
+-	cancel_delayed_work_sync(&drvdata.oxp_rgb_queue);
++	/* Gen 2 devices with a hybrid MCU do not set up RGB */
++	if (up != GEN2_USAGE_PAGE || !oxp_hybrid_mcu_device())
++		cancel_delayed_work_sync(&drvdata.oxp_rgb_queue);
++
++	/* The remaining works are only initialized for gen 2 */
++	if (up != GEN2_USAGE_PAGE)
++		return;
++
+ 	cancel_delayed_work_sync(&drvdata.oxp_btn_queue);
+ 	cancel_delayed_work_sync(&drvdata.oxp_mcu_init);
++}
++
++static void oxp_hid_remove(struct hid_device *hdev)
++{
++	/* Only set for the configuration interfaces */
++	if (hid_get_drvdata(hdev))
++		oxp_cfg_remove(hdev, get_usage_page(hdev));
++
+ 	hid_hw_close(hdev);
+ 	hid_hw_stop(hdev);
+ }
 -- 
 2.47.3
 

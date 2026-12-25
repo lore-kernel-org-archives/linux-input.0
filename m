@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798162345;
-	b=Dk7mDOwdG659TF8+ag1B8FORDVisICaHfd0zW8Ds4m1YLCCbskQsHPXzuAnta6c94H3Q
-	 lanc7rUSJfZHxdxBHfavxvjpq7zCpBEALT5JBRpkBvdaFlFE9x6GLvH5JFniFWNl/8Rmn
-	 sG6A6sEKO2XkuHDqrTusNhvWMYzTtRFEfxiM9tUat7G03yyRKQF+Fe/f3yWCTNYZVjLKC
-	 fJzle5bufOalbFYyyF4WetVWQ0/BW0nFlbgnFgJPHQ5abN03rIuB1+ZsJ/9IZ4Tf7g678
-	 F1FeMdkyL7Q3Pm93eNGzmH6GvG5LlQ27KSiclRjghMZgxwSyjfPOgpypARO7U+FI2CQ==
+	t=1798165216;
+	b=2ob62UWCnjGQOrrQ8DPi8+M99ALse4OlACDbGHoFb6DNWpfeqtrWwxqbZVm4J0L39XwD
+	 SzB9hsmL+G8twZojd/Cd2cjtRltYPu/fAWMRd5ZjTpKgMoGOTVnpoav41DPHC1PWdEtWr
+	 TWdy+LxeKB+N91iZ7tFVErCWQBf4jgNzXuKK4OIhQK9cITveaACKUUqOSCyfEAPSoLNtd
+	 9NGpOU4DI85cPcLBwukpfgzL4avDPt9IKzJvG10EGUE10vFJJC2OJnwXHs+1ew1VBB2zw
+	 j8Z+AvnmFCqlO5NH4Npu7R/mz1HQ7gD8HD3eOg7MkEtp2MVW5ZOOvI5QiXUVabOJtVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798162345;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=h6D6tbjByj57T7iEByPp4KEsEpVmdzyt9KEqOCItOSk=;
-	b=ZA9KW/0FGuAt7Pn0FJhar0j+10DIkwSUCKtg0OeNrendY7Fk5mSv1UsUNrlllmu1TYwy
-	 NlL8Gt+tJekQs401iBhKt5x57ZieHAKiZ5wItta27JWzlSaFcqKScnPCcMVxvsqQhdLwq
-	 ic8glN6tqLQEwu+R0o+oDXual7g+5KShTq1b1CGtsaqSTtAfdjI5rhdxFOnjsEEfqXAe7
-	 UHmQb2bKpEhE+2rggkR8lX+qCNsEquLUJalVtbV/ot0C8Us58qyienJKOIGAnTXB90y48
-	 NEVXDOhAdB3KoArumx/WT/jl95yEPwkdqbbcxkdN+hAblAZ2f0m+rHH2i0ALOxl25Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798165216;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Content-Disposition;
+	bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+	b=D6/1nc4+V4B8swm1tcFUZ82VJaJowFImb0e4AAmotFU+E9a1mhivmjAyB5FCgiz2I1I5
+	 lrtGcd41KdrmfPBwfFmUkmQjTZ9zVp8HCJMbk/7tTXE3oycSYb916IlJRWBBHX2FOJJKK
+	 4azcGum5nFBt6zom9LYy5buK7/1vQFRwcVQcRD8Q4DP+esrtkmlr/Vk11TVdVDJh4GZ6d
+	 ntuWIaez/f+zVcW2kqN4zhhl1vEHDuIclqFErpjeKBxsW4gSTaxHRLF3qrDsXRosFi2q5
+	 OcOpKlfEtR9x3fJsyIBFblST2UIhlAqU6hHYi3KxLj4rQfWoV3IDjGP7rR13IutglMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMEIHv5t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NPE+iOvP;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BA9606A31A
-	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 01:32:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 92A14606A322
+	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 02:20:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92A14606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMEIHv5t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A35D1F000D9;
-	Fri, 25 Dec 2026 01:32:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798162345;
-	bh=h6D6tbjByj57T7iEByPp4KEsEpVmdzyt9KEqOCItOSk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XMEIHv5ta/VoddEj42qKrJha28TW7VPeAggftKdyITRurtHI021baneqeBKhrKocm
-	 3/A+/Xm+O3P0x71QJq1lA4tBCPGq6NHIuFrXin2GU4AqfdLERxwYqNYF0NGKahbeJX
-	 5QzRPy8FtWM0ApQRea8ex4BUgIs7W5DQGmMLoXqS9mP2ebFqyusgLs3g/nY5xzfNz9
-	 wWVmHKssLdxcJ9fgV/DUMFBVZ+HiWIpYl/NmyMW5/U7btYJkvy6r07U+G2ov1XFSJt
-	 u3aLOWo3amkEXmGjPo/XetVce59mntOOi2+6XeQJ9jLnewZZP70f5ySMhPrLCDbkBq
-	 bx23MT3R21+0Q==
-Message-ID: <sashiko-outbox-287811@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] HID: hid-oxp: fix use-after-free of hdev after
- remove
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haitham H Titi" <ihaith4m@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <7bd5e944157ea0558a1d195b5d27803bfc66f358.1798161695.git.ihaith4m@gmail.com>
-References: <cover.1798161695.git.ihaith4m@gmail.com>
- <7bd5e944157ea0558a1d195b5d27803bfc66f358.1798161695.git.ihaith4m@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NPE+iOvP
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38adaf3b69aso3440133eec.0
+        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 18:20:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798165216; x=1798770016; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+        b=NPE+iOvPkn19Txg16YTn1ARrUJtF1vYm1ra8ujlws82t0EpJ2ECu2pjS2RcUDlXRBR
+         iYrPJ2ypBJ6KqhRel4hsUelwfNJx1zMVdvYfeHuakQesydUZqTmETDi0kgiCwCpRnnwI
+         VgFc1UjBFaDAA8pXMzl2w9NJ8uNL3a/PoJaQ3snK9UqSMrDhXjyjHcLwRBSZB0pRfKoL
+         y8+WmkD1q+pf1xJV89SPMyqsQ9+8fUyzt2xQOnuqZ84UGcfvajx8deAopPDU4yaMA/L2
+         kJaIiV13tQZKH6jE4AR7OuXx2TMDTXRiwu5OyG8F6Z6BfzGXM4ZFRclbBgoL/VTzw9Vd
+         nF6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798165216; x=1798770016;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+        b=KIoSPL34q5ZH/LG469XyMBnRBJPgDQ4Ef+NUjfmH2148VZf2YUnitxpMEJ+zYJnz38
+         r/vS0Xthrs0NpbTcb6zPgp6tjFPjpARaEvNAUOCBOvy5BhmezP3zBsQcfJ7tCaEoqxJf
+         cxrvK6jvcow0QF1AlHam5DYox0/ZuZK3Y69HhdUPpksa8adiJ76XObNw+jHv0BJYGZSh
+         9BKbjaFbUy7xjUK7N2yoMUR/Spy5mHGxnVgJJsBiJkOHsly6KASKVjOWQnLLkTAG5jRY
+         s2VXp2spdYOEdI66ibEZ0ZL26U2psQueNGOuN7wZuBI3JEpFzxdALhB+GdjZkbgYlqAb
+         5JYg==
+X-Gm-Message-State: AB4q+uFaG8/GWZzzTiiw8PrrSH2kMz7Ays9UxEtQCDv6pV3RB89ZrktM
+	wez7ISaZNc3nq+28kDqonMEpdgv9OZyeDXLt8QW752v6FHz5goTvi7pN
+X-Gm-Gg: AZFdTZeo3mN+AqN8WmgYt726MYf5xyl7EsI/GNwBF9XtR05lOrKKklZqt2FL+osrQaq
+	7Tm0TsG9xuS1casSGp6E8M1VsWKeH4Bug+ZjZLizbxZW+DHWmEXmPOr9yFD3yirqisoFQg7VhG4
+	1ZCatzaMlWoOFNj1QSTOILSxaCMI0dlssyM3gLdn1+leEaU59wlXVbOzLBAlOjD7xaQ0e+rQLCT
+	inTOPBkx2K8f2PfbB/oKHTJw2LAvajZ+Q9dpy1dhHA5djE6ZTS1/p0N2oZYNwwhLQ/5pGb9uzDn
+	mhafRairg+Dy+wwr22mPirjUTJeVC+pyxhrR4elCeJgHEu2l17AC5GLHpi2fbIf9o0UAovK5W37
+	PtK1nfyMQ3404a3iuQR2FdmJiEFvA9+JpCyGYO4StlM1pJM1R4yjCIOPiPg5NQP8Z3OUoiHto6Z
+	3DrYkka6hmSuRaLhPxS2TQNiQGQyV670EhxOU0zXH52F1aIc2BU0BM/2MhI7xKka7jBwSiGi5v9
+	ZwuK0LHnQloUg19rTlBPw5F5DieukgxYiBNyr4tpWgiPCWh1n7LKkiUaFFjSneWgzPFkrWo15UE
+	zonEKNVvwbc8/4tQWOSopfJreygt+hipoyssAB8xs5eYnPKS8Xk3eQfJ8Z+6aJi0VjyazPLjQJ9
+	G+lbZlGD6Cgf3+A==
+X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38b277d112fmr14673526eec.30.1798165215484;
+        Thu, 24 Dec 2026 18:20:15 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:7dbd:9648:a47:5f94])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm62433701c88.11.2026.12.24.18.20.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:20:14 -0800 (PST)
+Date: Thu, 24 Dec 2026 18:20:14 -0800
+Message-ID: <a756e6e6795591a589584304dfa8ba9f@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Guido Günther <agx@sigxcpu.org>
+Subject: Re: [PATCH RFC 0/3] Input - Tap to wake for FT5452
+In-Reply-To: <3e1eeb64-5db2-4c68-afdc-1c4992a08124@ixit.cz>
+References: <20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz> <3e1eeb64-5db2-4c68-afdc-1c4992a08124@ixit.cz>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,65 +107,54 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 01:32:25 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] hid: hid-oxp: UAF of led_cdev->dev in oxp_rgb_queue_fn() during
-  remove
---
+Hi David,
 
-commit 893b3924484ec6043f8240a02fc086f2903fbf0a
-Author: Haitham H Titi <ihaith4m@gmail.com>
+On Fri, Dec 04, 2026 at 11:12:08AM +0100, David Heidelberg wrote:
+> On 04/11/2026 13:54, David Heidelberg via B4 Relay wrote:
+> > Sending RFC just to validate if this would be the correct approach to
+> > implementing the tap toi wake functionality
+> > 
+> > I've tested this patch, it does wake up the phone.
+> > The second assessment is let device shell to react to double-tap input
+> > device when phone is only in screen-off mode, thus the second input
+> > device to bind to (when touchscreen is in the runtime sleep).
+>
+> Hello Dmitry,
+>
+> would you like implementation tap to wake like this or should I figure out 
+> something else, or do you have a better approach on your mind?
+>
+> Your decision early would help, as for full testing is better when compositors 
+> can handle this scenario with two input devices (when screen is off, but 
+> touchscreen is not suspended yet and need to show unlock screen after double 
+> tap, for example).
 
-HID: hid-oxp: fix use-after-free of hdev after remove
+Sorry for the late reply. I think we should keep these two problems
+separate instead of adding a second gesture input device and overloading
+close(). When the screen is off while the AP is awake, the AP can
+already recognize double-tap or other gestures from normal touch input
+and decide what to do.
 
-This commit unregisters the multicolor RGB LED in oxp_cfg_remove() before
-calling cancel_delayed_work_sync() on drvdata.oxp_rgb_queue.
+For waking from system suspend, we do not need to synthesize KEY_WAKEUP,
+which also fails if the wake IRQ tries to read gesture registers before
+the I2C bus resumes. Standard PM wakeup signaling via
+/sys/class/wakeup/, like ChromeOS powerd uses, lets userspace decide
+whether that wakeup source should turn the display on or keep it off.
 
-> diff --git a/drivers/hid/hid-oxp.c b/drivers/hid/hid-oxp.c
-> index 79dc5f61e5d50..3f482937c5e58 100644
-> --- a/drivers/hid/hid-oxp.c
-> +++ b/drivers/hid/hid-oxp.c
-> @@ -1553,8 +1553,14 @@ static int oxp_hid_probe(struct hid_device *hdev,
->  static void oxp_cfg_remove(struct hid_device *hdev, u16 up)
->  {
->  	/* Gen 2 devices with a hybrid MCU do not set up RGB */
-> -	if (up !=3D GEN2_USAGE_PAGE || !oxp_hybrid_mcu_device())
-> +	if (up !=3D GEN2_USAGE_PAGE || !oxp_hybrid_mcu_device()) {
-> +		/*
-> +		 * Unregistering the LED turns it off, which queues oxp_rgb_queue.
-> +		 * Do it before cancelling so the work cannot outlive hdev.
-> +		 */
-> +		devm_led_classdev_multicolor_unregister(&hdev->dev, &oxp_cdev_rgb);
->  		cancel_delayed_work_sync(&drvdata.oxp_rgb_queue);
-> +	}
+What we do need is a way to tell the controller which gestures should
+wake the system when device_may_wakeup() is enabled. If DT maintainers
+are OK with describing this in DTS (similar to wakeup-event-action
+in gpio-keys), a flat property in touchscreen.yaml such as
+"wakeup-gestures" parsed via device_property_*() is cleaner than
+event-* child nodes with linux,code and works for ACPI too. Otherwise we
+can expose it via sysfs for userspace to configure. When unset,
+edt-ft5x06 keeps its current wake-on-any-touch behavior.
 
-[Severity: High]
-Can oxp_rgb_queue_fn() dereference a freed led_cdev->dev here?
-devm_led_classdev_multicolor_unregister() calls
-device_unregister(led_cdev->dev), freeing oxp_cdev_rgb.led_cdev.dev before
-cancel_delayed_work_sync() waits for the work item to finish.
+Thanks.
 
-Because mcu_property_out() sleeps 200 ms per command, an in-flight
-oxp_rgb_queue_fn() can overlap device_unregister(). When a write then fails
-on the disconnecting device, dev_err() dereferences the freed
-drvdata.led_mc->led_cdev.dev:
-
-CPU0                                CPU1 (kworker)
-oxp_cfg_remove()                    oxp_rgb_queue_fn()
-  ...                                 oxp_rgb_status_store()
-    led_classdev_unregister()           mcu_property_out()
-      device_unregister(dev)              msleep(200)
-      /* frees led_cdev->dev */       oxp_rgb_effect_set() -> error
-                                      dev_err(led_mc->led_cdev.dev, ...)
-                                        <-- use-after-free
-  cancel_delayed_work_sync(...)
-
-Calling disable_delayed_work_sync(&drvdata.oxp_rgb_queue) before
-devm_led_classdev_multicolor_unregister() would wait for any running work
-while still preventing LED_OFF from re-queueing it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798161695.gi=
-t.ihaith4m@gmail.com?part=3D2
+-- 
+Dmitry

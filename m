@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798220127;
-	b=Fi10mMIMEIhpbq3fd7O/KeEEV1AAWVxbcpEzYepmUoVUC8sMUJDxkmvnixCWwGOjYHfr
-	 xHGu9qZCZqm2YJx2zWY5phGl2VZJzdnXeEtAntJBUvvSI2Y8u4Csjqao1rKL4Z7mIPCHj
-	 DLpgK3Fk0A8vurAoB7cEoFYwrdPYbxfDq1s0u7RN/gpBonjdXIQuu1Ra3MRB3tPnQqKJK
-	 wlDk0QHGAtQLbj6n8GlK2avn5AhUVWKQF9F6UKA8tfVue4Nbek5qhELPRwiKZX8AqUoYi
-	 1u/W9tPphhlAgoTv0JgDktLxK+bhLOZy+H8OPZqGxyxyvBFowou7jymZG1m5yjysUtw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220127;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=/B9BbKupHlTSRjmnJq6TdQTVR0SPUweI4cUABtPPTLI=;
-	b=OcFGN6w/n6MFZrnD8J+gWf01xMY9UnQrpFlz0+EkJKqGGxCaR5Dskk/wKy2NWWs6uZVm
-	 Sk8WaVYhn1kB8FxkN9kRXlITDkXnfpVPB9FmfiQrbBvB/M7gWvPbbioPiu8vgVENCFjTp
-	 5+0ya/yR5hBNznONRNCMsZDu2s3UPvkzTrW/AkiEiJdeNScGT6BRPHzdDs3pP/O8gKyis
-	 iZGoQJ3ssTSAyOA0g0jcE22F1CwTgai9LP1Nc0oNHsDX/bgIig6nV3T7EMrvw4wdKvjIF
-	 +jjGQRbfY4RQBBabBufiE4n+tD7l6fdSKHq+qI/rAEHmThf97K09KTj/mXLQ3akjhOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qFbewpNA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
-Received: from sender-op-o18.zoho.eu (sender-op-o18.zoho.eu [136.143.169.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798220533;
+	b=OmrvCe/eEwt1Udp2YpBzXkBOxnA9kc4r1XRggTAttV/I8WWl3ItuniERDI+57Coqjj+b
+	 oT0uIZ/U8bEG/pm4o4v7gvpQe8YaI/ycV8Zjeb/10jsdxfM7hjsOEJm5yK4C55sr/6+ki
+	 rIhYvFOandgcJe+54ZXkx4VoXaSxmR+HGIvnRSwcSEE4ZL5JDEwOOgAru50YnoofPmZFo
+	 n+41P9X9r9UGkH1ZqSl1Ac1fYPqbgznvFKW+/OHSVBk1X+NtFYG1WxUob8YVn0MxuJ34w
+	 N3+MM5M8eJws2PJhJT0BPMoGkqW/cRrWnv0jkTBy+pE0AZr2czGjvPQDzUjUeGpj2UA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220533;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OozGk01xBowCEMWFWwcP++0VKsXAA4dTdoSLXiaP+iw=;
+	b=ENSTt+xvZV/rfrqL6UV+e+GRZ17op4DyG2Bxe8lfxK5nmZxyrh1nz/g1TTg9jVS0cvSQ
+	 /45uVO7XY0L4R+NNAwQcEq8TGRRllfJHXPg7O96YfIvJ8X2zOOF1f/nkFjdHOCMYb0eCJ
+	 y7IdgvP5QItLcSdnfqfu3fXcAKlMAWvZIhvVAEussaer/4vqSJoCzNx26Gpru0YIQApYl
+	 kyY9zNxy3vYTCrO092TRMArpy5q3IhAqLZpC4fz/Cdbsv1T2B5JgYz6dxadLFQ26jnU+v
+	 Pm+uv8c7NHUuRFUubboVT2diV9KG209/kBqWDfs34i01cd5GyMYtcFGZqp5GWtOHBbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+dPCtQi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C74606A31A;
-	Fri, 25 Dec 2026 17:35:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C74606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98C7606A31A
+	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 17:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=qFbewpNA
-ARC-Seal: i=1; a=rsa-sha256; t=1798220103; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=NAtwNMGJZfWCUNdPbq57uzXvgBJs96m4qplxs2u0yf0ChNeiKnrnBqwZnKb6yg+mjRC+Qt1HnpcWf6tGtDtazEWnDTNg8r41PBvUbfZnYDHn85xYgP2TTd0tNncWlU1fF0jcmcuowWs413pkud9u9LFEAsLBKCCYPBesM4CBBBY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798220103; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/B9BbKupHlTSRjmnJq6TdQTVR0SPUweI4cUABtPPTLI=; 
-	b=XdlusDl2pXxK0ekUG79SZqFdQxqInHWRB+g71OFU0LUv6Fw9Gjx36xGQyR1Srgi0rEY6Mdh6T2iJXgdx2ZNsICxXv+NSyFP2cO1EsvGV+kuwyTkO67UFQcmJPEJG+Vg+cPtwuYtNIVsLL0PAssa3ekaQQ7qgVyCH/1NGgihQSII=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=qFbewpNABJK35iWpOX1rk2P+wIxvSSu9GqzGaL3ByYFlGsr+AXsvavHr5XOiXNnjwYZRDXCHCKxsOX13QdLjZc38yttf3qLnbj4TV51+itw/N4iLee19zxkP3NtczD/BfyRTQYqP10Pz9GYeGrE1AaWlik57eQ9GShwCSPgCLLw=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=/B9BbKupHlTSRjmnJq6TdQTVR0SPUweI4cUABtPPTLI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798220102768359.86745170291863;
-	Fri, 25 Dec 2026 18:35:02 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: dmitry.torokhov@gmail.com
-Cc: linusw@kernel.org,
-	clamor95@gmail.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] Input: isa1200 - accept a missing "pwms" property
-Date: Fri, 25 Dec 2026 17:35:01 +0000
-Message-ID: <20261225173501.3334027-1-luciano@lucianonery.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+dPCtQi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9181B1F000D9;
+	Fri, 25 Dec 2026 17:42:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798220533;
+	bh=OozGk01xBowCEMWFWwcP++0VKsXAA4dTdoSLXiaP+iw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=P+dPCtQiyK73C+8QTy6RfwbYTNY26Z3C1edzygz2bONsD7ujEMUFZwZYMJt37VL+U
+	 zUWl3WOgb8g2wxqkhm5CjXDnXuIKl9S+AGXKQyWyONL67onAmT9PD24ZvjmAF3y0BD
+	 k8GEzfS4nQiEVpxN15vE+q+CHc2mLNe9RsSBUVBqC16leZV9Hxdgufx9pVUPwKqQEQ
+	 gzu8aTCOy7Z7l2SM/yKxWoi4piR+d8Qs4AlZc64RUQEhyzh6vQCklIQ+GbDZut2p+R
+	 VhOSoqAp5yoIaW1dLOctkA6YrL+vdxHOzMGyq1hTfb0fiVxuZoIG+JhhCDZUx6YYID
+	 +fGBlWn1F8Z1g==
+Message-ID: <sashiko-outbox-288369@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] Input: isa1200 - accept a missing "pwms" property
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luciano Nery" <luciano@lucianonery.dev>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261225173501.3334027-1-luciano@lucianonery.dev>
+References: <20261225173501.3334027-1-luciano@lucianonery.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -66,67 +59,57 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Date: Fri, 25 Dec 2026 17:42:13 +0000
 
-The binding allows a device that has a clock and "imagis,period-ns"
-instead of a PWM, and ste-ux500-samsung-janice.dts and
-ste-ux500-samsung-gavini.dts describe the chip that way. The driver
-handles this case by treating -ENODEV and -EINVAL from devm_pwm_get() as
-"no PWM", but on a device tree node without "pwms" the PWM core returns
--ENOENT, so probe fails whenever CONFIG_PWM is enabled:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] Input: isa1200: unconditional devm_pwm_get() logs error and
+  masks failures
+--
 
-  isa1200 0-0049: error -2: getting PWM
+commit 80b8e1b3c7387ef7d362e26a3a998be11e9a9ff7
+Author: Luciano Nery <luciano@lucianonery.dev>
 
-With CONFIG_PWM disabled the stub returns -ENODEV and probe succeeds.
-u8500_defconfig leaves CONFIG_PWM off, but multi_v7_defconfig turns it
-on.
+Input: isa1200 - accept a missing "pwms" property
 
-Treat -ENOENT as "no PWM" as well.
+This commit adds -ENOENT to the list of devm_pwm_get() errors treated as
+an absent PWM in isa1200_of_probe(), along with a comment above the check.
 
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Sonnet 5.6 subagents.
+> diff --git a/drivers/input/misc/isa1200.c b/drivers/input/misc/isa1200.c
+> index 8885c13c57d52..1c029af9ec0f9 100644
+> --- a/drivers/input/misc/isa1200.c
+> +++ b/drivers/input/misc/isa1200.c
+> @@ -314,7 +314,8 @@ static int isa1200_of_probe(struct i2c_client *client)
+>  	isa->pwm =3D devm_pwm_get(dev, NULL);
+>  	if (IS_ERR(isa->pwm)) {
+>  		err =3D PTR_ERR(isa->pwm);
+> -		if (err =3D=3D -ENODEV || err =3D=3D -EINVAL)
+> +		/* All these conditions mean: PWM is not available */
+> +		if (err =3D=3D -ENODEV || err =3D=3D -EINVAL || err =3D=3D -ENOENT)
+>  			isa->pwm =3D NULL;
+>  		else
+>  			return dev_err_probe(dev, err, "getting PWM\n");
 
-Tested in QEMU with i2c-stub and a device tree node that has a clock and
-no "pwms": the driver fails to probe without this change, and binds and
-registers its input device with it. Not tested on real hardware.
+[Severity: Low]
+Should devm_pwm_get() only be called when isa->clk is NULL instead of
+ignoring -ENOENT here?
 
-Fixes: 8fc62e1d7429 ("Input: isa1200 - new driver for Imagis ISA1200")
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Svyatoslav Ryhel <clamor95@gmail.com>
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
----
-v2: Add a comment above the check, drop the stable tag (Linus Walleij).
-    Pick up the Reviewed-by tags. No functional change.
+When CONFIG_PWM is enabled, of_pwm_get() logs 'can't parse "pwms"
+property' via pr_err() before returning -ENOENT, so valid clock-mode
+boards still emit a spurious error on every boot.
 
-    The Sashiko bot suggested to look up the PWM only when there is no
-    clock, because a clock board still logs "can't parse "pwms" property"
-    from the PWM core. I kept the reviewed version, and can send that as a
-    follow-up if you want it.
-v1: https://lore.kernel.org/r/20261224102310.1983759-1-luciano@lucianonery.dev/
+Swallowing -ENOENT also hides real lookup failures on PWM-only nodes,
+such as an unmatched pwm-map entry in of_parse_phandle_with_args_map(),
+falling through to the "clock or PWM are required" -EINVAL error.
 
-happy holidays guys!
+The new comment is also inaccurate for -EINVAL, which of_pwm_get()
+returns for malformed pwms properties rather than a missing PWM.
 
- drivers/input/misc/isa1200.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Since the binding and isa1200_start() treat clock mode and PWM mode as
+mutually exclusive, calling devm_pwm_get() only when !isa->clk and
+propagating any error directly via dev_err_probe() avoids the boot error
+log and preserves genuine PWM errors.
 
-diff --git a/drivers/input/misc/isa1200.c b/drivers/input/misc/isa1200.c
-index 8885c13c57d5..1c029af9ec0f 100644
---- a/drivers/input/misc/isa1200.c
-+++ b/drivers/input/misc/isa1200.c
-@@ -314,7 +314,8 @@ static int isa1200_of_probe(struct i2c_client *client)
- 	isa->pwm = devm_pwm_get(dev, NULL);
- 	if (IS_ERR(isa->pwm)) {
- 		err = PTR_ERR(isa->pwm);
--		if (err == -ENODEV || err == -EINVAL)
-+		/* All these conditions mean: PWM is not available */
-+		if (err == -ENODEV || err == -EINVAL || err == -ENOENT)
- 			isa->pwm = NULL;
- 		else
- 			return dev_err_probe(dev, err, "getting PWM\n");
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.47.3
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225173501.3334=
+027-1-luciano@lucianonery.dev?part=3D1

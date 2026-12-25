@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161728;
-	b=gup1KMEIy9+WHip5qHqhAILDHHyOA6PCW+wU1GmTmXkULGPJE6Q0HUlp0MfDBh+hLfiw
-	 wMhp9yCnySm038N8PKWqWjSJf8ewwE76Z2WcowFCRiqtPEAqSU7WpwJ7Riy9HW99QWrTH
-	 gOug0j31fdZoy8Y5zkNVg0kPASJKeG3joFagd47KllBT7Jd+ZkU1d4awgyEmdZ+9eoA2/
-	 R3FiMV3pQeqhC1IHafsyd2c8rlCbq0oV9qNGwhb+yONiJNkW5DBVVHvJ6VNvaxJhJApVy
-	 p4GpjgCbAJJDXXMICc8r/wxxSAg4nW33r9jI4IM2gQZmz2BFEtRdLdiKpsFHJvC2HyA==
+	t=1798161733;
+	b=junHXTxEdFE6GX5HWKhqOtCTxiNjXi75OSlpIYEw/TVeObMBIs3pXXYirZXRwYGWarz7
+	 Zdfri4WlH4m+R4hAj34iLmL4hrzKD/qMegCmIJoevTRHKo7IbbiPnw4jcgJOHkZV6bqDy
+	 GG9ZiUGI2KRKuEltjeNS5t5OIyKsz5tjPoEPFHeBaMTdAHxqj6SQ/dS/tx3ZcGrlt97Y6
+	 3Wj9wktdS5KqCgw2ajVfnogYTGb1xpVgBmIceZd5J7kYEB2bcrdqDRRleQ3awaCwqacFR
+	 1Tfdc2Q5h1UDXwV4mwD5rCr5w0+3UJvj22TjjuKWCZefjPEmPusg/55Kepi3m1GmITA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161733;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cg5OvWof6FXxYxyiBTAdqvVxyaSRaNxIMiARJB6DNOw=;
-	b=Gk9fahL4rKq2wyIfJSnGWW9qQk1WdVbBnIZir+kZjGs6hq3v+h3vXaRq71shekEx+M3y
-	 rSgAOqklFNPA9pplpjznDf4CdujcJx66bsbKV+GP8bLDSRqNLadlxO3LDldV1xd+Xp9mS
-	 Mu+dnaYEX/cp6xKL7VXuopWl54Wf3bMwmXmrWeJadGVhMjsc3PBtFMXzcUjxnBsx+qlds
-	 du8el8X/QXwD+lj+T9MUptF49llfTzbQwm9RoWtZtV24LwQyLbHwFDJKYAToLphFGOwO9
-	 Tr3ad89voE4pQg2oJ7gUzDzi4euESoWikO7ipMg2gvrkFSEyfEqydRM8jXdo2KjC1QA==
+	bh=sb3vJuNr5pDO4QeD6HypSCzn1sV0zuJ0VqpVs7SqzMg=;
+	b=2NlvHbE0DBkLohact3UfEwwiT+py6AZHPnWuCo1DqvQuFM60eY1tScPyQCHCBYPsH4/+
+	 pb+yp5pWg3OnhTx70sf6ay9PQKDbn5Ou93hoWxVoAZLS4mPR1TzFYK27vkAt1MdJXCKph
+	 TACVmGNzVtpjD4xlUBjfcbPnnixmpB6dd/Q2poA8NLvZfp0LRRV8LK2O39XFT+5mZte6E
+	 51NpsorMCOzyEiM3LEeN2XtEaIovbFnQbaYl9Kh4CLmfSiR5RQ8lQsHZTIOe1xauHAmTd
+	 tziX9XV2qg7Td0+EZfgwsFpPVrfLJo7f1PixjKoHL0yaCA4NNzdTuGIWAFNYTHIM8+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EtfRjuC8;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jMdJJZU4;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F47606A31A
-	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 01:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F47606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D7A606A31A
+	for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 01:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D7A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EtfRjuC8
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so1939703f8f.3
-        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 17:22:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jMdJJZU4
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1621690f8f.2
+        for <linux-input@vger.kernel.org>; Thu, 24 Dec 2026 17:22:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798161726; x=1798766526; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798161731; x=1798766531; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cg5OvWof6FXxYxyiBTAdqvVxyaSRaNxIMiARJB6DNOw=;
-        b=EtfRjuC8vuzfYXEeiybP3oUeWZXJAm1N2Q9g94qMIqdNy1A2rwJC0QkiPmUdHkELz6
-         pez1CvxekBanVr0ml+vw7bihpGu8m23usUQv1BUikIKr+KiDf8gZfqv7K7VPIHL0rqjB
-         Cc0QknpQZ40EnDI8FNlWMIarU8stjJWCg/L9l8qT6LYwFfirOkWSqunEBhDlc88ym71P
-         9LioxNKWR7knA6g08NMdnNfeB4T4u4KU3INiwTERUOXI+/pG2OvusGdsuEBSb1lajzYO
-         NrDE3JF8Lg41d0185YoSPOkgWGyUUBVY35e8+qZ/9DnKvf770zVVuP9xzJUAqQ1DH/GG
-         j28g==
+        bh=sb3vJuNr5pDO4QeD6HypSCzn1sV0zuJ0VqpVs7SqzMg=;
+        b=jMdJJZU4U1kl8eopLcu781IGj4NjMgQuOweD/o1QWJRA9gkt5C6Iczx1hCIyGaBgdz
+         RGBG50pWseNHT1sWmn2owTf+bmzTTWpFy1BMHHrNQfVXAIg/M5/mW+Q/LdYyMkxfNrni
+         jgZ7ph95IhHn/S6uTpG3U7JqaMScqiCulavzHIkxilUICjSwns3hFE6OWRTfN/rGi03d
+         ced2ZgzI8XO2XxEnBva4yX9D24wcbc6PzE/iMFJKD6pqDCKshl55q/fpkfl0qXO1NxMH
+         z1yUWSs/tkMioDUsHSz3ugsrpozpPATZd896g+YouiRoeVOaBt/pH6lXowIa5ZJLr1OT
+         9MrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798161726; x=1798766526;
+        d=1e100.net; s=20260707; t=1798161731; x=1798766531;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cg5OvWof6FXxYxyiBTAdqvVxyaSRaNxIMiARJB6DNOw=;
-        b=ceQSeJBs6I8rZobIcAi6MIp09gv+zdoR2n82kNBaTJhKe5+XOo/AEeZsOAdwya8ZwE
-         I4HFgH9T/OApvnoBiwaYqsqWoxNbJmdRZMSD+UKJfYO1hgjrMI25fSoBYUvmyedx+Dho
-         KTrHQrTAXvaweGDvDeum/szycehVWVhTnAMJ58nYpZm4LoVZ0zw54St7MzRoEfUmlIeQ
-         fxbclWazRQzcNOwB/cwiXR5cwyjg6t+7K4kcy20Qrtrkiylr0XAAzCm9TvUgH0NyRACY
-         7IRa1ULe1zL7AsufYrspmlQY9BIHdsM8AE7IcaNA5WSLug73gdnPKXJlGXoWVaMgd8q+
-         j18Q==
-X-Gm-Message-State: AB4q+uH/QOhtq1gSCbjh2McgODtAqaH/R/EWjqbWpz2XuCVBC3gfUEbP
-	RrCN9XsvWRKplryJBBFJF3bu0dgvVLyGuQt/exYdfeZry5cYUmwNF8Py
-X-Gm-Gg: AZFdTZdnLLpjX3ya4brlMM7fBPZ4tVUl/almu6OV5Wi9qhLgYBxCusS7/C2yn34AB4X
-	kjSD8kqVtuO4dqd9iSYRGzJEDbb417Qr0Go3xYj169Lukxk+GEHymIE/isIYWO5Zd9NhS30m5iy
-	oJMRxtRG1AEU/QIQcn6NiKMze5JTHL2248EGyp3MzhSMvz9w5aQlyYJk6PZuMIOnHRWoVFTOao+
-	o0NBHacuk9QznkriLN7dhBo60apvjiOBKB4TmXs3K9orlkVne7wJV1/d2uu475Fl7d+w2Yz+6d/
-	bNwhhlKCOBivFq+lur9ZXfk0piKgHHS9jzM1imZy2FggguIvWFsQ22uY/KtGTnaAs13oqcbeWex
-	80W1DLgDpKFGlIzn33uYd8HKaEECAWwLO7kuyqwCHSd058lRBHT/yYZ0y7c70qiXs6nW22lEIn1
-	62hutfI6HYTZRPMKkDqFuLHsfJFHL2edua4bDajiCHrRsCi+SssZ20OYPVvCrAYOKOQe0+gU2XE
-	Sde7+sHiTiT5kD4C1sJvcxYbHmOGDZ3tGOtuQ/U7OJOBJS5QoGDvZm3lErl/EfC/v/ynuG0X0S6
-	2SBt2u+RTa65xgiN+keq3kxmAdX2VicGXcvRYIjHZ08+UcudQOaqw7vZ1RzM+cMksHIsZW/yLVK
-	U8qFElNo=
-X-Received: by 2002:a5d:5f52:0:b0:4f1:5645:637 with SMTP id ffacd0b85a97d-4f156450750mr2324198f8f.5.1798161726187;
-        Thu, 24 Dec 2026 17:22:06 -0800 (PST)
+        bh=sb3vJuNr5pDO4QeD6HypSCzn1sV0zuJ0VqpVs7SqzMg=;
+        b=crSouc53svG8QkGwjhuvILXlj6L8GbEIMpUYmp+/22X65Cek8APsvs5h7zoGozVb4u
+         38dAaKDELswxbZllXpPgkF5go2e94VOtR4exFv1fz4yagrqS0NwDiTlP0fLdDg6+82Ge
+         mQ+gj0VIuSCKGNdH80EKEdin4mdAKivODNN/z9DKCc9+zAL00eltD+qUFQQGXlKxTCtd
+         cV5dYJnPBcYF+etNNJ5d3zv+OFUOUy9c42CI6HUY4Mo3HLidIO380bROCwt94xcmUJek
+         3X95WlcJ9ZSXX6U0XI2tlFczPfkUJLXkf1iN2rpyoXqi8LvMA6UaDMHvoAYuCOmix7Bk
+         IhcA==
+X-Gm-Message-State: AB4q+uFcqtGpZP7buoKVchLAeINvSElej+0sOy8OSdIGVcoRbk6ZVCmx
+	S8fwmA4zEaF7UQTcrf62FpWJuTYtDj4BPFRUl+d+eqSKr3bQrA6ZXtB+
+X-Gm-Gg: AZFdTZcB3+Ar8RKz01YTugIDc/NODZb/6stgr97oDBIfxhK0LDmy3P5fTDg9HSdjavo
+	8JISooUq+ZBEhZrSaWurgcxQe7AkZVkVtGCAAus+aIJocBZZKhAJxVKe4nbYit52N+yZPQsSx1d
+	6fFY8/Iyqc/R6DMvpAf2wngI93KHAoz9oVcKf1WHHPMUwqqd/bT/NRSHiT+6kDhc7ZN9kbXY1Zw
+	4SiGxcpbUx/P2pBZvvSQOFHYXSIs+We6GIFuNmyvjUZG8FeTXd64U4Hcqrd4IP4Tw4ue77D79Bx
+	MDr8sAUwuDtlkGSBasJJy00PlMm+QofWSqCcAzhQNhPKXkHyBJUg2sZKa4mw4j0LaJ9U053GuAk
+	hvE/bTeE7qqIYP3SqTUSHZs/nhmkPQJkF+ZH9eLeHP5fm64J0VcfwjGFNMLwr83s48sr7VhF5Lv
+	2C7/9MdgyJ44nAqf5aFnagE/uTuGYtG6wkFg0RG0INAzmpUnOHomAQK2H5n+OEcEagEyXdHQ9zT
+	hH1snOc3anlGanOsODWzec3Dhqn/JyrJm/K3KpBC8dE6lmmdYF0UkMLMzaVgqjHoHqEuF/BW9BR
+	ENXNpb7Ay6QhlMbF2Se5nHSd28BAIsMiJeynen+ok6CupQweNS/0PRI5s+OWNU69dwlZY5U8IBy
+	PW74i/FE=
+X-Received: by 2002:a05:6000:1a85:b0:4f1:496d:795b with SMTP id ffacd0b85a97d-4f1496d7ab7mr9033811f8f.20.1798161730912;
+        Thu, 24 Dec 2026 17:22:10 -0800 (PST)
 Received: from LP-HAITHAM.home ([94.249.48.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm14859175f8f.39.2026.12.24.17.22.02
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm14859175f8f.39.2026.12.24.17.22.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 17:22:04 -0800 (PST)
+        Thu, 24 Dec 2026 17:22:10 -0800 (PST)
 From: Haitham H Titi <ihaith4m@gmail.com>
 To: "Derek J. Clark" <derekjohn.clark@gmail.com>,
 	Jiri Kosina <jikos@kernel.org>,
@@ -85,9 +85,9 @@ To: "Derek J. Clark" <derekjohn.clark@gmail.com>,
 Cc: linux-input@vger.kernel.org,
 	Tristan Madani <tristan@talencesecurity.com>,
 	ihaith4m@gmail.com
-Subject: [PATCH 1/2] HID: hid-oxp: only cancel initialized works in remove
-Date: Fri, 25 Dec 2026 04:21:40 +0300
-Message-ID: <255365ccd7045c23212a9dc0eed33c2ae0d7d78b.1798161695.git.ihaith4m@gmail.com>
+Subject: [PATCH 2/2] HID: hid-oxp: fix use-after-free of hdev after remove
+Date: Fri, 25 Dec 2026 04:21:41 +0300
+Message-ID: <7bd5e944157ea0558a1d195b5d27803bfc66f358.1798161695.git.ihaith4m@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1798161695.git.ihaith4m@gmail.com>
 References: <cover.1798161695.git.ihaith4m@gmail.com>
@@ -102,60 +102,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-oxp_hid_remove() cancels all three delayed works, but which of them were
-initialized depends on the interface that was probed. Gen 1 devices only
-initialize oxp_rgb_queue, gen 2 devices with a hybrid MCU skip it, and
-interfaces with any other usage page initialize none of them.
+oxp_hid_remove() cancels oxp_rgb_queue, but the RGB LED is only
+unregistered afterwards, when devres is released. Unregistering an LED
+sets its brightness to 0, which calls oxp_rgb_brightness_set() and queues
+oxp_rgb_queue again. The work then runs 50 ms later and uses drvdata.hdev,
+which may already be freed:
 
-cancel_delayed_work_sync() warns when the work was never initialized, so
-removing such an interface triggers:
+  BUG: KASAN: slab-use-after-free in oxp_rgb_status_store+0x21/0xd0
+  Workqueue: events_unbound oxp_rgb_queue_fn
+  Call Trace:
+   oxp_rgb_status_store+0x21/0xd0
+   oxp_rgb_queue_fn+0x4e/0xd0
+   process_scheduled_works+0x335/0x460
+   worker_thread+0x1cd/0x280
 
-  WARNING: kernel/workqueue.c:4625 at __flush_work+0xa0/0x310
+Commit abd24922c2a9 ("HID: hid-oxp: use cancel_delayed_work_sync() in
+remove") made remove wait for a running work, but does not prevent the
+work from being queued again later.
 
-Cancel only the works that oxp_cfg_probe() set up for the interface.
+Unregister the LED before cancelling the work. The final request to turn
+the LED off may be cancelled before it runs, so the LED can keep its last
+state.
 
 The problem was found, and the fix written, with the help of Claude Code.
 
-Fixes: abd24922c2a9 ("HID: hid-oxp: use cancel_delayed_work_sync() in remove")
+Fixes: 84910c459d65 ("HID: hid-oxp: Add OneXPlayer configuration driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Haitham H Titi <ihaith4m@gmail.com>
 ---
- drivers/hid/hid-oxp.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ drivers/hid/hid-oxp.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hid/hid-oxp.c b/drivers/hid/hid-oxp.c
-index 2b6432f..79dc5f6 100644
+index 79dc5f6..3f48293 100644
 --- a/drivers/hid/hid-oxp.c
 +++ b/drivers/hid/hid-oxp.c
-@@ -1550,11 +1550,26 @@ static int oxp_hid_probe(struct hid_device *hdev,
- 	}
- }
- 
--static void oxp_hid_remove(struct hid_device *hdev)
-+static void oxp_cfg_remove(struct hid_device *hdev, u16 up)
+@@ -1553,8 +1553,14 @@ static int oxp_hid_probe(struct hid_device *hdev,
+ static void oxp_cfg_remove(struct hid_device *hdev, u16 up)
  {
--	cancel_delayed_work_sync(&drvdata.oxp_rgb_queue);
-+	/* Gen 2 devices with a hybrid MCU do not set up RGB */
-+	if (up != GEN2_USAGE_PAGE || !oxp_hybrid_mcu_device())
-+		cancel_delayed_work_sync(&drvdata.oxp_rgb_queue);
-+
-+	/* The remaining works are only initialized for gen 2 */
-+	if (up != GEN2_USAGE_PAGE)
-+		return;
-+
- 	cancel_delayed_work_sync(&drvdata.oxp_btn_queue);
- 	cancel_delayed_work_sync(&drvdata.oxp_mcu_init);
-+}
-+
-+static void oxp_hid_remove(struct hid_device *hdev)
-+{
-+	/* Only set for the configuration interfaces */
-+	if (hid_get_drvdata(hdev))
-+		oxp_cfg_remove(hdev, get_usage_page(hdev));
-+
- 	hid_hw_close(hdev);
- 	hid_hw_stop(hdev);
- }
+ 	/* Gen 2 devices with a hybrid MCU do not set up RGB */
+-	if (up != GEN2_USAGE_PAGE || !oxp_hybrid_mcu_device())
++	if (up != GEN2_USAGE_PAGE || !oxp_hybrid_mcu_device()) {
++		/*
++		 * Unregistering the LED turns it off, which queues oxp_rgb_queue.
++		 * Do it before cancelling so the work cannot outlive hdev.
++		 */
++		devm_led_classdev_multicolor_unregister(&hdev->dev, &oxp_cdev_rgb);
+ 		cancel_delayed_work_sync(&drvdata.oxp_rgb_queue);
++	}
+ 
+ 	/* The remaining works are only initialized for gen 2 */
+ 	if (up != GEN2_USAGE_PAGE)
 -- 
 2.47.3
 

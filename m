@@ -1,84 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798222615;
-	b=j7ZWPiPfwu1tCcM6mI9VcZ/ZfRy3LUL6kBcCTbi27xfzBs3n46Qbxnq+7m8TMH5fts8b
-	 3xK5ErOGmxI1jDfI2E4DdO50mzTBTmjdBiue9asvKilKps179WCguOF6JoiGisxIM4Sep
-	 h6wZ/p+A89oO5xqBPfM3bLoOBnSqvas/0ZklCz3ircGkLde2j6UyITHOT96x3AHZGKJHf
-	 62YxvghLD/mCVeomwIDBB5HNvnF2Re+bq1CVjS86XOk/zSEOW6AUeMp+rwwWpylzciBWU
-	 gNQJme48Hftqa/fHEbM6rFVSKfhw1EMUCjNCb+2r43bmS4gg/UZH537pIIkVtf3LaGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798222615;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=199bIUQAP7q/yxVgmU7DIE0xj8yPpJoShi1+6Mo1Qmo=;
-	b=F1HRpGm1u21YNNvRJhpKsb0sbAGAKI5tQie3hF0RZfMwdCVWGGmRxYqNS1gDe9AHqtXL
-	 EhbSS7JnIqXnXWytFyjF36n0mpZe2vD+CR91PtC4pkXVJvr6JSrlr4mG1eCuhMOqwue+j
-	 12KxpGbsNjZ1LOYAPpjIgGvejyDHVQ7E2vjMG6UZXnpoNNU0h0iizC2DGBv8k4teefsd9
-	 njEriJluELQfnCL1XdBB5lF8kzrfBKQjK6rsD/+iDd/Sn9UW3jjqCLufQUedCyhXzeCrH
-	 cs6jprYIG4LR2pcZSz21fXx0zuM9kNRLMjewEfqdJ1kb0xRfS3ZXZuWdicoUv21Mdug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bVBGxlNs;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798225877;
+	b=o/qacmtlpMc/PkEdAU5lsWoyHOpRUywCjIwl7rA87O6CcwoeIZtPdnkOpMe/V9vrOncC
+	 5Zc8xBFgTVdiIemW6gqqnPaxqo/NUabGSHwG1DK9prm4jpqoLTnf8mNoAA5r6xnp7t3wL
+	 Kw5L9wG07EvG7I4ikMgZBP+rVuw0M/NaYCKllFYdGQsHew15+seGmVaNoVu8sjxM7Tf5h
+	 MY2t+VxygLMM9vXoDbOJ+Nn5ilOwiqMMv11XlikWAwzZaoIT/f9irJ/dLvFcJHxrnxXMd
+	 zOMIS72yPjfBwzCN1zZrP70uXmIP0MmWWUIEhRiF4KELI5JQza+S1jzqsTJdIno9s7Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798225877;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ew3iSu4BTGOg+e/hHKUpO4XZJBtZSkemZByMwvO3jE0=;
+	b=T+16ShhvAe2j8x8K5xXsRnT+06hKAILFBYW9PBLsBjVR370ZhmP+zkswjqZXC9K6jdkb
+	 YPxE3SNumQX/oIKOAezWgFgF/Gd4+JLH48zyy+HpneChLO4uoZfvwq9a342z6+GPf5/oZ
+	 vOyCV6nUSkYX9nuIGIAM/WcnDDhUHwtVN5KdlADHe4e8pHdySksq9tslSoG+41FI1aI8s
+	 TXtfiqFX5WZ8hYaEo9uEwIWViu+FyrsOrVkMIEF+aez6IMH64/ivj+m/O73sSc0gzdMcv
+	 5KbEh7ydcT5Vpb4kcpMbOP5YAy8RUkUS17k0U//zv48pLpHPodOeUCUxHxz0tnds2ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arescorporation.com;
+	spf=pass smtp.mailfrom=arescorporation.com;
+	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=hHxTi6nQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.58
+Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0058.outbound.protection.office365.us [23.103.209.58])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51974606A31A;
-	Fri, 25 Dec 2026 18:16:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51974606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5226606A31A;
+	Fri, 25 Dec 2026 19:11:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5226606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bVBGxlNs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798222614; x=1829758614;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=199bIUQAP7q/yxVgmU7DIE0xj8yPpJoShi1+6Mo1Qmo=;
-  b=bVBGxlNsMY2cQZgvzSaH6Ri8MzCQhdTI4Wv0QvRcxjumEODdhHzkZzxO
-   t/Fg7p7i4kYwufowJfPm5mYA+dECuIha4UNoksUIrdGbju90MCubWYXvA
-   oOa4BrdLJ8/3RQR3l7TPv8A9Apzh0CTtHsHGdCODowXSJazvDVv9HTHMy
-   K6/rLPWPeCygrHTtrm8cpKeJk62+P4s46aA2Upxlc98yjqZ3XvyXI0jzx
-   npdncbyODuJgMMJJVwtF21vzhPTRmenZloyONh431jF0iGyEc6u3L6U9Q
-   Nyu5FcuoYbl3ogXixOBLAM7v0EbhzmUhPmNB/C9aJlgsZ/khaMBO1ZG7b
-   g==;
-X-CSE-ConnectionGUID: BQyDUMGRSqu2DRW6PDwuxQ==
-X-CSE-MsgGUID: K6Qw0PSWSdyy9miHaz6nvA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7177029"
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7177029"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:16:53 -0800
-X-CSE-ConnectionGUID: gDYf3LxBRnqgGCaxTV5nlw==
-X-CSE-MsgGUID: EWjtiq0VTCukeEXY11kNxw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="16589587"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.223.236]) ([10.124.223.236])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:16:51 -0800
-Message-ID: <97995242e82b7b3d2843bd4d8ded19426816b765.camel@linux.intel.com>
-Subject: Re: [PATCH 2/3] iio: hid-sensors: Apply the unit exponent to the
- report interval
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Ignacio Gallegos =?ISO-8859-1?Q?S=E1nchez?= <igallaecus@gmail.com>, 
- Jonathan Cameron
-	 <jic23@kernel.org>, Jiri Kosina <jikos@kernel.org>
-Cc: Benjamin Tissoires <bentiss@kernel.org>, David Lechner	
- <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?= <nuno.sa@analog.com>, 
- Andy Shevchenko	 <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-input@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 25 Dec 2026 10:16:49 -0800
-In-Reply-To: <20261222094123.30757-3-igallaecus@gmail.com>
-References: <20261222094123.30757-1-igallaecus@gmail.com>
-	 <20261222094123.30757-3-igallaecus@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=hHxTi6nQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
+ b=vwIW9II50jGNRXhxVFEKrIt2FmssRJ7J+fFo6n8O9jVW76y4EkT1doeJTNDt44d1XTDZXYWf1gt7mG/NgTjC20cBO/OfmFGkenAc7YSgJET1rXTpX06LrjUR3C8EEzCdLeB+TlDCUSTk7A6cB/bcNkGoRtrxInHjBT9S93evJtooatHc4F8iwquDFiMt8aQmYzRwmejmrlCvB+DSG/ejE896KMPMu0N7j5dU2ZvE4awpMVoPQ0Y0GcL/ebOfQdAFUewCyM7Zg1Wi8Xy+nzyIqNVtS65EfLtdefBMixiVn3k1Byr1iZjq9Jne1LGTsM/6mj6FcYyy7wNno+JQpP8+FQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector5401;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ew3iSu4BTGOg+e/hHKUpO4XZJBtZSkemZByMwvO3jE0=;
+ b=EKup/C7SDWWTRGnAJI6J06P75kMubP79hCr058vNGsOLFWR2BRtACD63yfnL+Ln+W+Q0vYnTzS8TMTPXcClIZSoXK8XeG8PFoyhME3BtbMjMfI+2XT8zHYikSV+OMEuTj8r7mvyNWkss2IF13GbtCrSisy+ti9G4mY+Q1SPFYjOIahTDDlIEybGkmr4kRr78VQr8JTs61b8HTb6q5CwCDsw+0PhXtWcwz4RBTdX5zTfKSydo5/PDFTreo/iCW3IGPfw3Noox70oXTbSLKHjGF/eZs0YwbIz20pRikCFa+bVsExXA2IUV0IQRxlkBfbMY4WzeBC46CGYZ+1+sJdiNJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arescorporation.com; dmarc=pass action=none
+ header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ew3iSu4BTGOg+e/hHKUpO4XZJBtZSkemZByMwvO3jE0=;
+ b=hHxTi6nQTBgh3HIgKWW9RSz9OSElnxigFciSse9iaYDgja0CAFrg8eZZRB3y+VAkYLl0DACO0jYCDBj1Uy7JCk4ZFQjCGing7sLv2wsoanFE9qlCAhfx9AUeid9S1bMv6oovFYhpGB8TxAnEJwuMka1H4nKFhivW+BVEzdMRRjSMCfnowHkejcgaikqTWFUzR5KyY8nnH5ifb9OalMmpzV1JsGWLr9EFxGx/AAXvDyjh0n8K8OBEpIOJX+UUeOOQo9Hu7+lv7l3U8PtVkx2QKN0Ob5w3/gxU5+qhwpLEbJm7r7LCR6xURsj6jAaBmhAsVjA2qyDHzj9/cnh2bObKHg==
+Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
+ by PH3P110MB3057.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:1e9::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.19; Fri, 25 Dec
+ 2026 19:11:08 +0000
+Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Fri, 25 Dec 2026
+ 19:11:08 +0000
+From: Daniel Owens <dowens@arescorporation.com>
+To: "jikos@kernel.org" <jikos@kernel.org>, "bentiss@kernel.or"
+	<bentiss@kernel.or>
+CC: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] HID: roccat: add timeout budgets to busy-status polling loops
+Thread-Topic: [PATCH] HID: roccat: add timeout budgets to busy-status polling
+ loops
+Thread-Index: Ad2UozWqzGkV4R2STdGiR11y3h4miQ==
+Date: Fri, 25 Dec 2026 19:11:08 +0000
+Message-ID:
+ <PH1P110MB1363D2EFBE2B880223CED285DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=arescorporation.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH1P110MB1363:EE_|PH3P110MB3057:EE_
+x-ms-office365-filtering-correlation-id: 508f78b0-af57-434c-b191-08df62bad4f7
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|41320700013|366016|261223233116899003|23010399003|1800799024|56012099006|6133799003|261009223027099003|18002099003|261026121527099003|261022075727099003|261026140227099003|261028144727099003|261021121427099003|38070700021|261021135927099003|261022105027099003|10067099003|261102123227099003;
+x-microsoft-antispam-message-info:
+ KlOhXwvxMTHYUmHXbASySJzuj94u4icRaulY9VHC2LhFE732QssBT7qs4tfzhEemyx8NtvIoh9udSCst9jYIeh03sYzypgTZvBVAObeWrVsALeEpkJtR9Kcv6FqTPE++005NbMzBJkJCZ2z+NV+99BQXALjvinRinvvAIiqU/4CtJzRfBbSd21+8gMXfGxeEzuFeoCaEJ58IR4fYmPM/DnuWNrdZUxqNGReLxfAVZ00PRNO9DRaHTxUekwHjdsVJWr3Z/AWuOyA92sT2GxoketnkeP9pHtIkNXPz8uGMs/n52MwSceRd62EmuyL3O7uD/Sol/sAtWb6HLBe040WZzgqQae1h6JKkvRCyUGh+hQ7HhAlp1Y7LV8+6p+4/EhGIhXN9+wb000KE9/YBEfZXzt86V/HrdMlRFmQHDdSJUkZCOWAbjpmZq2AiJ+aJ3x7Fh+/HK2vF1D5dPhIiupzYGDfWZIwMLiYGeNBzjLgbbUri0kzWKGpOzP5f3jFh3W96bmx4qqpfsSv+DrzY7UvVWWmOUJpjb+nn13X0jdnORRwRN+BdEpCQDGPLdBAZd8N+ZMe5PjO553xQiGifoY5ZOhm+ygP1pvBaUvDmnQ5G10nv508xliCZkJ31CKW1GGrQge5bijq7L5suNPf3eLj8G7FkgF2nRTMSrqIlcvkutWs6SBUbpHVRvWPVtDeA1nu7Ciht0xYvRInXaBCGrlS5b4GsrpyFEwYlxA+tCjAqhGs=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(41320700013)(366016)(261223233116899003)(23010399003)(1800799024)(56012099006)(6133799003)(261009223027099003)(18002099003)(261026121527099003)(261022075727099003)(261026140227099003)(261028144727099003)(261021121427099003)(38070700021)(261021135927099003)(261022105027099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?QyVwMG6jphXjp2k/n+3xuYEYUI1Gzcb3JwDtyK0nzICV/NzXFMuU9oDzNLAH?=
+ =?us-ascii?Q?YBfCj2SKpjGedl6yIskQLMnQd6dK79+N19GNkpK+ypQiIZLEEA/Z0N8pEIr2?=
+ =?us-ascii?Q?Bs7kWR/aoHabwjdvUG9pBBZXBOZZRvxXnwvcjkHVCzD4rjD8rwehleU2yXbU?=
+ =?us-ascii?Q?HtbqG33UfidI9ZwfbAKV/Fb60/97WkcOfAirfn1Y313fjbJFmu5rlM62fKl5?=
+ =?us-ascii?Q?9vagyvz4Cqfstq6PTr9+g349ACtF7wDzaZn5Ggd57+P2J+MA8F7JqRvlQDy1?=
+ =?us-ascii?Q?hKdAOu4g/dTXn2VongkywA2fco/ypXCOHt+zfn7cNJXYrYFj6ne2/FrPtBkO?=
+ =?us-ascii?Q?Hxlz4rhHtWRsoI4qNrqNjTo7Hh+BlJyTr4oFnyTTuAnnQgLa3LpVfJ/UrZQw?=
+ =?us-ascii?Q?qYFwHSiUx7AwNcFaVVsW154wz2MPzwFrJ7Gt9TNjJ8Ub+etQjPaYbI8mBQfk?=
+ =?us-ascii?Q?DJ8QhA/QWsImg0PtORrrRmWA9k8PFyOz+OGlH9GSqGszR9xZ01c7pMzjzHKK?=
+ =?us-ascii?Q?TSxefXLfKh9DwAPj3OmwjLbOH4/zbxfI20rneXfGSZe3VgTPBHujaVInuFp/?=
+ =?us-ascii?Q?m8r/4EfGc17Xvn3vTqKvRw0Ro3qwTO1/e2scN0oi+4NE5bc0VipYWA1oSQ67?=
+ =?us-ascii?Q?fHQQjelhVXj18YK1/SAP9urC5wwLJiQgyQGmkfHY3BIrvkKx/Ws8LvzCxW4u?=
+ =?us-ascii?Q?JgfCf0nfIynsRTheiUQ5/Vbj8S6+UZydP4h8law5p9pXp0lrEdWp1tNtp0O8?=
+ =?us-ascii?Q?T/fu93QChrdSqpjySzbZB0EMOxZlAXJNtfQ9jh/04hhrDnDVu3bPMLU4d2Uo?=
+ =?us-ascii?Q?kRpHa90sWdYn6X14QSI/f8jR53bP4B4cERiDXgxRLNk9o5ik+Gd8Wx92Zt7f?=
+ =?us-ascii?Q?w6VTgqUczXkBM8IlxPCHh7gEYNZZ/PweqVKVzfN4MGZm9N8C+l28pav+gsL1?=
+ =?us-ascii?Q?J1y9N0L9UVC4FBxCZD8Rj8pUV/+l5ODCI2ty9iGxkwNEKHeDlZqCY6UPdiM5?=
+ =?us-ascii?Q?jIAkDOibKUKis9wpecsKL+SAgSHqzHh4iqywi3Q2J4w4v0upT7/2XujP7xjj?=
+ =?us-ascii?Q?OgdOMH8O7xsOKJrFhJvd3USyGfbk+PXv1sFXPvkTomMD8gPbgNdCY8xrsJgZ?=
+ =?us-ascii?Q?I+PkTTGbMJ6D7WHNDD9nau09P3JxtcuuSul0ejc30+nz22R8PFgurePZjUFh?=
+ =?us-ascii?Q?kXup808S6UfWAKZVIrpU/REGpv2AWltktTxOVUOEEhXs7Tvf/Hvt3sbnAIwB?=
+ =?us-ascii?Q?IAIvn1iwuDwuWpHCTlePiF2ZVXX60rkNB/VU4tlmbZX1MjNcht+/gQZMpmM6?=
+ =?us-ascii?Q?uI+8idm9gsTBYhDbjibRpTPuYtQFT0fk5O+i+uK3kUzg6j/oKbVuevu2H84z?=
+ =?us-ascii?Q?wymDqbDwqLieTs+pjcyauAJ35O0CfNoTFV36BfVr2w84Maq4BqvFlWPjmfur?=
+ =?us-ascii?Q?GoUH3NTJT9VeAkd1hmcBGfws+Ed2/9ThYfdUe0oP+PbyCSLWYKP58791gLdG?=
+ =?us-ascii?Q?DL/1rO+e5lbZi8w6KFqmZfCCf4b3FwEtiukAFN6PmB2sgyJER7XRhz5Mwpzv?=
+ =?us-ascii?Q?kLd8LGr8E7tusJqi6E7ujD97+7czJ1vIRPJy2RCmRjRnFQMMeKEjDwnO39np?=
+ =?us-ascii?Q?t+oPWgpyYvHhexgdOrasVyigTrWu+H6a/SxNYglEStxkmfOV0Xopxe/oixRK?=
+ =?us-ascii?Q?ydHSIQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -88,326 +141,113 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: arescorporation.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 508f78b0-af57-434c-b191-08df62bad4f7
+X-MS-Exchange-CrossTenant-originalarrivaltime: 25 Dec 2026 19:11:08.6227
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3P110MB3057
 
-On Tue, 2026-12-22 at 10:41 +0100, Ignacio Gallegos S=C3=A1nchez wrote:
-> HID sensors can declare the report interval in seconds with a Unit
-> Exponent. HUTRR39b describes milliseconds that way, as seconds with
-> an
-> exponent of -3. The code that handles seconds ignores the exponent,
-> so it
-> would take an interval of 200 ms as 200 seconds.
->=20
-> This doesn't happen today because HID_USAGE_SENSOR_UNITS_SECOND has
-> the
-> wrong value and never matches such a descriptor. Reading the sampling
-> frequency fails instead, and writing it sets the interval to 0.
-> Handle the
-> exponent before fixing the constant.
->=20
-> The interval and the frequency are the inverse of each other, so use
-> the
-> same calculation to read and write the sampling frequency. This
-> replaces
-> simple_div(), which only kept one digit of the fraction. For example,
-> an
-> interval of 300 ms is now 3.333333 Hz instead of 3.3 Hz.
->=20
-> When limiting the interval on power on, set it through the sampling
-> frequency, so that the exponent is taken into account there too.
->=20
-> An interval of 0 selects the default of the sensor. Until now it was
-> also
-> written when the unit was not supported, or when the frequency was
-> too
-> high to be expressed as an interval. Return an error in those cases.
-> A
-> frequency of 0 still selects the default.
->=20
-> Link: https://usb.org/sites/default/files/hutrr39b_0.pdf#page=3D67
-> Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
-> ---
-> =C2=A0.../hid-sensors/hid-sensor-attributes.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 | 109 ++++++++++------
-> --
-> =C2=A0.../common/hid-sensors/hid-sensor-trigger.c=C2=A0=C2=A0 |=C2=A0 15 =
-+--
-> =C2=A02 files changed, 68 insertions(+), 56 deletions(-)
->=20
-> diff --git a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-> b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-> index cb77136..dea05ed 100644
-> --- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-> +++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-> @@ -5,7 +5,7 @@
-> =C2=A0 */
-> =C2=A0#include <linux/module.h>
-> =C2=A0#include <linux/kernel.h>
-> -#include <linux/time.h>
-> +#include <linux/math64.h>
-> =C2=A0#include <linux/units.h>
-> =C2=A0
-> =C2=A0#include <linux/hid-sensor-hub.h>
-> @@ -74,27 +74,6 @@ static const struct {
-> =C2=A0	{HID_USAGE_SENSOR_HUMAN_ATTENTION, 0, 1, 0},
-> =C2=A0};
-> =C2=A0
-> -static void simple_div(int dividend, int divisor, int *whole, int
-> *micro_frac)
-> -{
-> -	int rem;
-> -	int exp =3D 0;
-> -
-> -	*micro_frac =3D 0;
-> -	if (divisor =3D=3D 0) {
-> -		*whole =3D 0;
-> -		return;
-> -	}
-> -	*whole =3D dividend/divisor;
-> -	rem =3D dividend % divisor;
-> -	if (rem) {
-> -		while (rem <=3D divisor) {
-> -			rem *=3D 10;
-> -			exp++;
-> -		}
-> -		*micro_frac =3D (rem / divisor) * int_pow(10, 6 -
-> exp);
-> -	}
-> -}
-> -
-> =C2=A0static void split_micro_fraction(unsigned int no, int exp, int
-> *val1, int *val2)
-> =C2=A0{
-> =C2=A0	int divisor =3D int_pow(10, exp);
-> @@ -164,23 +143,58 @@ static u32 convert_to_vtf_format(int size, int
-> exp, int val1, int val2)
-> =C2=A0	return value;
-> =C2=A0}
-> =C2=A0
-> +/* Get the power of ten that converts the report interval to
-> seconds. */
-> +static int hid_sensor_poll_exponent(struct hid_sensor_common *st,
-> int *exp)
-> +{
-> +	if (st->poll.units =3D=3D HID_USAGE_SENSOR_UNITS_MILLISECOND)
-> +		*exp =3D -3;
-> +	else if (st->poll.units =3D=3D HID_USAGE_SENSOR_UNITS_SECOND)
-> +		*exp =3D st->poll.unit_expo;
-> +	else
-> +		return -EINVAL;
-> +
-> +	/* Range of the 4-bit Unit Exponent */
-> +	if (*exp < -8 || *exp > 7)
-> +		return -EINVAL;
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Convert a report interval to a frequency in uHz. As one is the
-> inverse of
-> + * the other, this also converts a frequency in uHz to a report
-> interval.
-> + */
-> +static u64 hid_sensor_invert_interval(u64 value, int exp)
-> +{
-> +	if (!value || exp > 6)
-> +		return 0;
-> +
-> +	return div64_u64(int_pow(10, 6 - exp), value);
-> +}
-> +
-> =C2=A0s32 hid_sensor_read_poll_value(struct hid_sensor_common *st)
-> =C2=A0{
-> =C2=A0	s32 value =3D 0;
-> +	u64 msecs;
-> +	int exp;
-> =C2=A0	int ret;
-> =C2=A0
-> =C2=A0	ret =3D sensor_hub_get_feature(st->hsdev,
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0 st->poll.report_id,
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0 st->poll.index, sizeof(value),
-> &value);
-> =C2=A0
-> -	if (ret < 0 || value < 0) {
-> +	if (ret < 0 || value < 0)
-> =C2=A0		return -EINVAL;
-> -	} else {
-> -		if (st->poll.units =3D=3D HID_USAGE_SENSOR_UNITS_SECOND)
-> -			value =3D value * 1000;
-> -	}
-> =C2=A0
-> -	return value;
-> +	if (hid_sensor_poll_exponent(st, &exp))
-> +		return value;
-> +
-> +	if (exp >=3D -3)
-> +		msecs =3D value * int_pow(10, exp + 3);
-> +	else
-> +		msecs =3D DIV_ROUND_UP_ULL(value, int_pow(10, -3 -
-> exp));
-> +
-> +	return min_t(u64, msecs, S32_MAX);
+roccat_common2_receive_control_status() in drivers/hid/hid-roccat-common.c
+and kone_check_write() in drivers/hid/hid-roccat-kone.c poll a
+device-reported status field in a loop using msleep() with no retry limit
+or wall-clock timeout.
+
+A malicious or malfunctioning USB device that keeps reporting BUSY holds
+the calling task in TASK_UNINTERRUPTIBLE (D) state indefinitely while
+holding the per-device mutex, leaving user-space sysfs/ioctl callers
+unkillable and triggering hung-task warnings or panics.
+
+Add jiffies-based deadline bounds to both polling loops and return
+-ETIMEDOUT when the budget expires.
+
+Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
+of Citizens Bank, Logan Coulson of RSM
+
+Cc: stable@vger.kernel.org
+Reported-by: Daniel Owens <dowens@arescorporation.com>
+Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+---
 
 
-Potential u64 Overflow in hid_sensor_read_poll_value() (exp =3D=3D 7)
-
- if (exp >=3D -3)
-	msecs =3D value * int_pow(10, exp + 3);
-
- If a descriptor declares exp =3D=3D 7 (the max 4-bit Unit Exponent) and
-value is near S32_MAX (> 1,844,674,407), value * 10^10 exceeds U64_MAX
-(~1.84 * 10^19). msecs will wrap around before min_t(u64, msecs,
-S32_MAX) is evaluated, returning a bogus small value instead of
-S32_MAX.
-
-Suggestion: Use check_mul_overflow() (from <linux/overflow.h>) and
-return S32_MAX on overflow.
-
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL_NS(hid_sensor_read_poll_value, "IIO_HID_ATTRIBUTES");
-> =C2=A0
-> @@ -188,25 +202,22 @@ int hid_sensor_read_samp_freq_value(struct
-> hid_sensor_common *st,
-> =C2=A0				=C2=A0=C2=A0=C2=A0 int *val1, int *val2)
-> =C2=A0{
-> =C2=A0	s32 value;
-> +	u32 rem;
-> +	int exp;
-> =C2=A0	int ret;
-> =C2=A0
-> =C2=A0	ret =3D sensor_hub_get_feature(st->hsdev,
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0 st->poll.report_id,
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0 st->poll.index, sizeof(value),
-> &value);
-> -	if (ret < 0 || value < 0) {
-> +	if (ret < 0 || value < 0 || hid_sensor_poll_exponent(st,
-> &exp)) {
-> =C2=A0		*val1 =3D *val2 =3D 0;
-> =C2=A0		return -EINVAL;
-> -	} else {
-> -		if (st->poll.units =3D=3D
-> HID_USAGE_SENSOR_UNITS_MILLISECOND)
-> -			simple_div(1000, value, val1, val2);
-> -		else if (st->poll.units =3D=3D
-> HID_USAGE_SENSOR_UNITS_SECOND)
-> -			simple_div(1, value, val1, val2);
-> -		else {
-> -			*val1 =3D *val2 =3D 0;
-> -			return -EINVAL;
-> -		}
-> =C2=A0	}
-> =C2=A0
-> +	*val1 =3D div_u64_rem(hid_sensor_invert_interval(value, exp),
-> +			=C2=A0=C2=A0=C2=A0 HZ_PER_MHZ, &rem);
-> +	*val2 =3D rem;
-> +
-> =C2=A0	return IIO_VAL_INT_PLUS_MICRO;
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL_NS(hid_sensor_read_samp_freq_value, "IIO_HID");
-> @@ -214,21 +225,25 @@
-> EXPORT_SYMBOL_NS(hid_sensor_read_samp_freq_value, "IIO_HID");
-> =C2=A0int hid_sensor_write_samp_freq_value(struct hid_sensor_common *st,
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0 int val1, int val2)
-> =C2=A0{
-> +	u64 freq, interval;
-> =C2=A0	s32 value;
-> +	int exp;
-> =C2=A0	int ret;
-> =C2=A0
-> =C2=A0	if (val1 < 0 || val2 < 0)
-> =C2=A0		return -EINVAL;
-> =C2=A0
-> -	value =3D val1 * HZ_PER_MHZ + val2;
-> -	if (value) {
-> -		if (st->poll.units =3D=3D
-> HID_USAGE_SENSOR_UNITS_MILLISECOND)
-> -			value =3D NSEC_PER_SEC / value;
-> -		else if (st->poll.units =3D=3D
-> HID_USAGE_SENSOR_UNITS_SECOND)
-> -			value =3D USEC_PER_SEC / value;
-> -		else
-> -			value =3D 0;
-> -	}
-> +	ret =3D hid_sensor_poll_exponent(st, &exp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	freq =3D (u64)val1 * HZ_PER_MHZ + val2;
-> +	interval =3D hid_sensor_invert_interval(freq, exp);
-> +	/* An interval of 0 selects the default of the sensor */
-> +	if ((freq && !interval) || interval > S32_MAX)
-> +		return -EINVAL;
-> +
-> +	value =3D interval;
-> =C2=A0	ret =3D sensor_hub_set_feature(st->hsdev, st->poll.report_id,
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0 st->poll.index, sizeof(value),
-> &value);
-> =C2=A0	if (ret < 0 || value < 0)
-> diff --git a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-> b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-> index 33d38ea..75cdafe 100644
-> --- a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-> +++ b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-> @@ -7,6 +7,7 @@
-> =C2=A0#include <linux/platform_device.h>
-> =C2=A0#include <linux/module.h>
-> =C2=A0#include <linux/delay.h>
-> +#include <linux/units.h>
-> =C2=A0#include <linux/hid-sensor-hub.h>
-> =C2=A0#include <linux/workqueue.h>
-> =C2=A0#include <linux/iio/iio.h>
-> @@ -91,7 +92,7 @@ static const struct iio_dev_attr
-> *hid_sensor_fifo_attributes[] =3D {
-> =C2=A0
-> =C2=A0static s32 hid_sensor_limit_poll_value(struct hid_sensor_common *st=
-)
-> =C2=A0{
-> -	s32 poll_value, value;
-> +	s32 poll_value;
-> =C2=A0
-> =C2=A0	poll_value =3D hid_sensor_read_poll_value(st);
-> =C2=A0	if (poll_value < 0)
-> @@ -100,14 +101,9 @@ static s32 hid_sensor_limit_poll_value(struct
-> hid_sensor_common *st)
-> =C2=A0	if (poll_value <=3D HID_SENSOR_MAX_POLL_INTERVAL_MS)
-> =C2=A0		return poll_value;
-> =C2=A0
-> -	if (st->poll.units =3D=3D HID_USAGE_SENSOR_UNITS_SECOND)
-> -		value =3D HID_SENSOR_MAX_POLL_INTERVAL_MS /
-> MSEC_PER_SEC;
-> -	else
-> -		value =3D HID_SENSOR_MAX_POLL_INTERVAL_MS;
-> -
-> -	if (!sensor_hub_set_feature(st->hsdev, st->poll.report_id,
-> -				=C2=A0=C2=A0=C2=A0 st->poll.index, sizeof(value),
-> &value))
-> -		st->poll_interval =3D value;
-> +	/* The maximum is over a second, so the frequency is below 1
-> Hz */
-> +	hid_sensor_write_samp_freq_value(st, 0, MSEC_PER_SEC *
-> HZ_PER_MHZ /
-> +				=09
-> HID_SENSOR_MAX_POLL_INTERVAL_MS);
-> =C2=A0
-> =C2=A0	return HID_SENSOR_MAX_POLL_INTERVAL_MS;
-> =C2=A0}
-
-Previously, hid_sensor_limit_poll_value() updated st->poll_interval =3D
-value; when sensor_hub_set_feature() succeeded. Replacing that with
-hid_sensor_write_samp_freq_value() drops the update to st-
->poll_interval (since hid_sensor_write_samp_freq_value() doesn't touch
-st->poll_interval).
-
-Please check this path if there is any side effect.
-
-Thanks,
-Srinivas
-
-
-> @@ -368,4 +364,5 @@ EXPORT_SYMBOL_NS(hid_sensor_pm_ops, "IIO_HID");
-> =C2=A0MODULE_AUTHOR("Srinivas Pandruvada
-> <srinivas.pandruvada@intel.com>");
-> =C2=A0MODULE_DESCRIPTION("HID Sensor trigger processing");
-> =C2=A0MODULE_LICENSE("GPL");
-> +MODULE_IMPORT_NS("IIO_HID");
-> =C2=A0MODULE_IMPORT_NS("IIO_HID_ATTRIBUTES");
+diff --git a/drivers/hid/hid-roccat-common.c b/drivers/hid/hid-roccat-commo=
+n.c
+--- a/drivers/hid/hid-roccat-common.c
++++ b/drivers/hid/hid-roccat-common.c
+@@ -69,8 +69,18 @@
+ 	ROCCAT_COMMON_CONTROL_STATUS_CRITICAL_NEW =3D 4,
+ };
+=20
++/*
++ * Wall-clock budget for the status poll below. A device answers BUSY whil=
+e
++ * it commits the data it was sent and the loop backs off 500 msecs betwee=
+n
++ * polls, so this allows roughly 50 polls before a device that never answe=
+rs
++ * OK is given up on.
++ */
++#define ROCCAT_COMMON_CONTROL_TIMEOUT_MS	30000
++
+ static int roccat_common2_receive_control_status(struct usb_device *usb_de=
+v)
+ {
++	unsigned long deadline =3D jiffies +
++			msecs_to_jiffies(ROCCAT_COMMON_CONTROL_TIMEOUT_MS);
+ 	int retval;
+ 	struct roccat_common2_control control;
+=20
+@@ -101,7 +111,10 @@
+ 			return -EINVAL;
+ 		}
+=20
+-	} while (1);
++	} while (!time_after(jiffies, deadline));
++
++	dev_err(&usb_dev->dev, "device is still busy, giving up\n");
++	return -ETIMEDOUT;
+ }
+=20
+ int roccat_common2_send_with_status(struct usb_device *usb_dev,
+diff --git a/drivers/hid/hid-roccat-kone.c b/drivers/hid/hid-roccat-kone.c
+--- a/drivers/hid/hid-roccat-kone.c
++++ b/drivers/hid/hid-roccat-kone.c
+@@ -103,12 +103,21 @@
+ }
+=20
+ /*
++ * Wall-clock budget for the write check below. The mouse answers within
++ * 50 msecs (see below), so this is far more than a working device needs
++ * and only stops one that keeps answering "not finished yet" forever.
++ */
++#define KONE_CHECK_WRITE_TIMEOUT_MS	10000
++
++/*
+  * Checks success after writing data to mouse
+  * On success returns 0
+  * On failure returns errno
+  */
+ static int kone_check_write(struct usb_device *usb_dev)
+ {
++	unsigned long deadline =3D jiffies +
++			msecs_to_jiffies(KONE_CHECK_WRITE_TIMEOUT_MS);
+ 	int retval;
+ 	uint8_t data;
+=20
+@@ -129,7 +138,12 @@
+ 		 * "not finished yet, but it looks good"
+ 		 * So check again after a moment.
+ 		 */
+-	} while (data =3D=3D 3);
++	} while (data =3D=3D 3 && !time_after(jiffies, deadline));
++
++	if (data =3D=3D 3) {
++		dev_err(&usb_dev->dev, "still busy when checking write\n");
++		return -ETIMEDOUT;
++	}
+=20
+ 	if (data =3D=3D 1) /* everything alright */
+ 		return 0;

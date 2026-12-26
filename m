@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798322105;
-	b=A3FMx3XMezqFtuNdr8blpdtNQGbGOW0uyP8/4eAgyhNC6iEycnei+JEBP9SJbnsfM0bn
-	 fYvxSYGy22OWtIMokJBre9v/dF2I7bEefH1+D8la6kCbWrqF+gkKe8aHTkrHNJKi4jb5j
-	 Rs2Isw8/N2Pf9DC2n3Szikkcgjfj6Pn2ZE7AeWf9F8HeAHMKDcC77UFqmII+f67TpHT8f
-	 mr0E2yPl7TYSHT+QDhyTjZA/0EigIW5+pXo5mCmVucm7hN/DOC1+XVRkJD0phCj+1R8Y4
-	 Tn/fpQ3DeLYSnE/5H14tqTyE8ao/pQqqSmXnyVTkgyQ5rBT2HTW+YVI8C6uX1lvXemA==
+	t=1798322113;
+	b=Kk5Udm/SorvckWr8WrfikE3o6ttBDdyjjxdn+7FnQRhr+XF5KLVgamZMtDrE8F2jMkTt
+	 xeSs2AAPL9f+gk5L6U0lvtjxEQVevvH3k+sRDblyf/nIDloAKu3PPwDsjiCytIOuwWnCz
+	 gZwAeRxk0XBi+y+I4toHDIGjO1gQ5BBuFegbZ2aSP7XWParTaczh4WOQSS8OCkvVVDvoZ
+	 OWs3+5lmsVg75mBN5cGo21Z/LSwR7uZq6YppEDeky3Iy5Rt+iGiGCgDEhiDD3mcKf4/GZ
+	 1D4Pln90S9vFTu7NyLIwgHkby9+6rbT42lp7MVd+wgot/aFIT379BO6sTMK3xWKiR2w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322113;
 	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=OIhwihJ2SfySbdIShL7t7lVHrGcPLAkm16JlPb6SU9U=;
-	b=FmQcq1bRzt9z+fa0h+sx0yavfFKm5lQbFGOXWh+ArKur1I5zhK6XIBmNMo/7vofnEwvH
-	 Xy1ZF1NMUzCkwZlszAZMqZaLQqsY6j6iUDRywyQuuIcfJiXUAsEX3l6n9HPdzfcaDOEM6
-	 hxKmNqYGlse1+Mjx2XTDG7BTrk/faYcuFWqml8lQSGXvVZGyRQcjYOksj5WcYqQ4wHy4k
-	 oh35VxSlkDI6i5OMgxK9t8d84eXSR7SUl8R2B0oKBoZP3xEwlUXjEStOCJuuMdLeb0cAt
-	 k0XLRqKEyLh/PdoBq6ECM+WJfp+tuhYWMnkH/tBUHd3HUKv9h8cYVdR7Q1mMbFrjbpA==
+	bh=dA37B2cZImBpSVJfayPdPrnEVtMykuJM7DH5dvotn/I=;
+	b=JdbXBGiPyOGvUkYr6lbaSAI/zEIMryCeOC+8vcm1bBZLvurONrxhUBsLuTbtoJ39r0/N
+	 9EI4Uz7D8XseJCaiU/6RT3IIcGc13xDnpXrBZC3li1dQvAfdkRSTtAnS/KSXOm8PPEZ2P
+	 sT1yj02VVX/EmITFGn9COzg2STc1PZQkeBbDA0oUXw2ViogXe743xlPjBC0QrgrM46G79
+	 v+KlhaJrWht2j5+G90AP/UoTInRdZ8DkZD84orcn3BvhZpBMQ6+2PJXRKY2y8iBZqIbrW
+	 ZUXm5ikKdZXi7DycC/1JB9WzlboeNBqM3p7BOv1i4Fhs/ibwUT/1hS1WJ6KImFHobPQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=YodVtq0T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=kNnZwLTg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6349F606A31A;
-	Sat, 26 Dec 2026 21:55:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6349F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FD8606A32C;
+	Sat, 26 Dec 2026 21:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4FD8606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=YodVtq0T
-ARC-Seal: i=1; a=rsa-sha256; t=1798322089; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=kNnZwLTg
+ARC-Seal: i=1; a=rsa-sha256; t=1798322093; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=TrjBJI8p7BG8MYnC2ZQgK5zPbya3y5gWTW0eRa6J/LyjLQfTFax619lZB/CTS/0PGjxcE27TLMStd2lq2n5UHkk6lLAtM0CTVkw9KBW2lbEmDH8OR0rdZch4+iJUnNF94D0YU+k3TmSHswlNRAaiuiL505X8IvU29e/OFBuZjeo=
+	b=SAYwx3JWl3PJZ++I+yCe4ehN0gJfQpefyjo37XHB1hlPNpC3QGSXhvnNHmUILbR99Ih0FTiaTZ0cy1TcDeDtc5htKis/d0TdLEKadKtIYv8UefCwf7vDwAR8Ep4HrMSbn58ToCYI4q1JbCYOA8nzizzekFxD3BAuhheesj2gBNA=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798322089; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=OIhwihJ2SfySbdIShL7t7lVHrGcPLAkm16JlPb6SU9U=; 
-	b=OuD8mcI1zthsyw5/Lki63blZ0lPWUv3Gd3jpwfk65nsUYBdCcAfWsNfCYMeUZ3BKefx8swaupWbaOMigEQFfktYPHLF1sKFnVdwF319C0j9I+fCvcgsnKcKB94EfJvpNvB913PL+EG1cUAPQEpd67w+h/9vReOQQB3GBuH8VqK0=
+	t=1798322093; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=dA37B2cZImBpSVJfayPdPrnEVtMykuJM7DH5dvotn/I=; 
+	b=RL8jWcp4Szwo1eMVU4165t8pMbrwJmBx4RJhkvPVLIf9XTDxTp0K/NcaxLbXbPEkcctFaXt2RPNs578y0RWwX5daG8eD78xCtse1IhQyO3o5qeO4OgxI/2Yqy0zo0YG1zhDF5CNbNFiuju2EeyGiRbpEtIsRZcWSYZxw72S9GCU=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=YodVtq0TsrURDPYpdkztM5IdY6ggt9A+uU5t7TisHorT5cz/woYMr3gl0KdCU+kJUdICy5ItHGiAfXgSX7vmUqbbDUytZSNHpIu5ESaH4/YIzUjH9ro4cJKY5TiUrlRK/zoIH+tucvHvZyOMm8Jb/E2mNp1LmdamTtI+fbR2yFx0XlH+BlFk0Cq5T7/KO3DoYNktmpxkBC6B+rcQBWAfoXAPKaBaAvw4F4/d4a0MrlvHxGS7maOcwG+acWS52i8ETFf5xvk2ccg3+L4FCRPpUAHA+0/q66SShs/p2RzWT8QYiRhHkw1Jqk78A3VbtTtNL276L3C1Y+jbWSzPyJPFcQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=OIhwihJ2SfySbdIShL7t7lVHrGcPLAkm16JlPb6SU9U=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798322085058200.54032935422504;
-	Sat, 26 Dec 2026 13:54:45 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=kNnZwLTgUleYPfk89dRxb5bxGBQ4ANYjq7eTzs70lpcR3pYuAMDTgNEWwSI8TOzzSPiOIw3Kh6SAhylfsgjJXimlPyFC/a7ooIFQ5SEHmmLddkch3ez4jZV+/yCGxgd+6oFSkH6nzfp5qPIcWW877u0HjlvkVLLwag5oXPe4FClItJgAjgwKY9+jRhnhik3RQmEYgIlyRmLZPZ7oErbYQD/D0WvRKU+LJJy5KVbOd/GEEGCR85KqJ5Inv0y2XPljEZXp7e4RQ/jGhEKKh3/BO9YbdDKCyZ1aTlHxkz+gD1FXq8kgPtiho6le3DGwePghH1haSWB960ybT+37T1mv0A==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=dA37B2cZImBpSVJfayPdPrnEVtMykuJM7DH5dvotn/I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798322088581968.6930386830918;
+	Sat, 26 Dec 2026 13:54:48 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,19 +58,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v7 1/3] platform/x86: x86-android-tablets: Isolate
- optional GPIO IRQ clients
+Subject: Re: [PATCH v7 2/3] platform/x86: x86-android-tablets: Add Yoga
+ Book TS3A227E
 From: Rong Zhang <i@rong.moe>
 To: Maurizio Casciano <mauriziocasciano7@gmail.com>
 Cc: hansg@kernel.org, mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, 
  i@rong.moe, linux-input@vger.kernel.org, ilpo.jarvinen@linux.intel.com, 
  dmitry.torokhov@gmail.com, platform-driver-x86@vger.kernel.org, 
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261224232935.572695-2-mauriziocasciano7@gmail.com>
+In-Reply-To: <20261224232935.572695-3-mauriziocasciano7@gmail.com>
 References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
- <20261224232935.572695-2-mauriziocasciano7@gmail.com>
+ <20261224232935.572695-3-mauriziocasciano7@gmail.com>
 Date: Sun, 27 Dec 2026 05:54:38 +0800
-Message-Id: <179832207881.25444.16029585355801433909.b4-review@b4>
+Message-Id: <179832207881.25444.13933480231330014432.b4-review@b4>
 X-Mailer: b4 0.17-dev-106ec
 X-ZohoMailClient: External
 
@@ -78,112 +78,36 @@ Hi Maurizio,
 
 Thanks for working on this.
 
-On Fri, 25 Dec 2026 00:29:33 +0100, Maurizio Casciano wrote:
-> A failure to instantiate an additional peripheral currently tears
-> down working clients as well. This one-shot platform probe cannot
-> retry deferred GPIO dependencies. Let boards mark a GPIO interrupt
-> client as optional if its driver sets the IRQ trigger on request.
-> Release its GPIO on failure, including failure to map the IRQ,
-> and clear the failed slot. Avoid changing the trigger before the
-> client is registered.
+On Fri, 25 Dec 2026 00:29:34 +0100, Maurizio Casciano wrote:
+> The Yoga Book YB1-X91F/L firmware describes the TS3A227E headset
+> detector as a secondary resource of the RT5677 codec rather than as an
+> independent I2C device. No client is therefore created for it.
 > 
-> The Yoga Book needs this for its headset detector, which depends
-> on a GPIO controller unrelated to its existing fuel gauge.
+> Instantiate the device on I2C1 at address 0x3b. Let its driver
+> request the active-low level interrupt. Match the button reference
+> to the nominal 2.7 V output of RT5677 MICBIAS1. With the Android
+> kernel's 2.8 V reference, a Blukar headset produced spurious
+> volume-down events on resume. This setting changes only the
+> detector reference.
 > 
-> Sashiko highlighted the failure path. OpenAI Codex assisted
-> with implementation, testing and the commit message.
-
-This paragraph should be moved under the `---' below.
-
+> Allow one second for the plug to seat before impedance detection.
+> At the default 90 ms the switch sometimes classified a JBL headset
+> as headphones. Repeating detection without touching the plug then
+> found the microphone. At 150 ms we also observed an incorrect button
+> event. One second is the next available setting and adds 910 ms
+> to the nominal insertion delay.
 > 
-> Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
-> ---
->  .../platform/x86/x86-android-tablets/core.c   | 32 +++++++++++++++++--
->  .../x86-android-tablets/x86-android-tablets.h |  1 +
->  2 files changed, 30 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-> index 2c262f117235..3f97499993a1 100644
-> --- a/drivers/platform/x86/x86-android-tablets/core.c
-> +++ b/drivers/platform/x86/x86-android-tablets/core.c
-> @@ -203,13 +203,29 @@ get_i2c_adap_by_pci_parent(const struct x86_i2c_client_info *client_info)
->  }
->  
->  static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info,
-> -					     int idx)
-> +					     int idx, struct gpio_desc **gpio)
->  {
->  	const struct x86_i2c_client_info *client_info = &dev_info->i2c_client_info[idx];
->  	struct i2c_board_info board_info = client_info->board_info;
->  	struct i2c_adapter *adap;
->  
-> -	board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
-> +	if (client_info->optional_gpio_irq) {
-> +		const struct x86_acpi_irq_data *irq = &client_info->irq_data;
-> +		int ret;
-> +
-> +		if (irq->type != X86_ACPI_IRQ_TYPE_GPIOINT)
-> +			return -EINVAL;
-> +
-> +		/* Leave trigger configuration to the requesting driver. */
+> Request pinctrl-cherryview before the one-shot probe looks up the
+> interrupt GPIO. The client driver supplies the trigger flags.
+> Make the detector optional to keep the BQ27542 client registered
+> when its interrupt provider is missing. The sound card still needs
+> the detector for safe jack routing. A failed setup leaves audio
+> unavailable until the tablet driver is loaded again.
+> 
+> OpenAI Codex assisted with trace analysis, code, testing and the
+> commit message.
 
-So the optional_gpio_irq flag has this side-effect, which is neither
-implied by its name nor documented. It could become a trap in the
-future.
-
-> +		ret = x86_android_tablet_get_gpiod(irq->chip, irq->index, irq->con_id,
-> +						   false, GPIOD_ASIS, gpio);
-> +		if (ret)
-> +			return ret;
-> +
-> +		board_info.irq = gpiod_to_irq(*gpio);
-
-I think it's harmless to preserve the error message in
-x86_acpi_irq_helper_get(), but replicating the subset of its code drops
-it.
-
-This also cannot work with the free_gpio flag in case we need it in the
-future.
-
-For scalability, I'd suggest:
-
-- Add a new flag to x86_acpi_irq_data for skipping configuration
-
-- Extend x86_acpi_irq_helper_get() to return gpio and skip
-  initialization when the flag is set
-- Alternatively, you may also:
-  - Extend x86_acpi_irq_helper_get() and rename it
-    __x86_acpi_irq_helper_get()
-  - Add a new x86_acpi_irq_helper_get() wrapper which keeps the current
-    function signature
-  - Add a new x86_acpi_gpio_irq_helper_get() wrapper which checks
-    irq->type and returns gpio
-
-> +	} else {
-> +		board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
-> +	}
->  	if (board_info.irq < 0)
->  		return board_info.irq;
->  
-> @@ -539,7 +555,17 @@ static __init int x86_android_tablet_probe(struct platform_device *pdev)
->  
->  	i2c_client_count = dev_info->i2c_client_count;
->  	for (i = 0; i < i2c_client_count; i++) {
-> -		ret = x86_instantiate_i2c_client(dev_info, i);
-> +		struct gpio_desc *gpio = NULL;
-> +
-> +		ret = x86_instantiate_i2c_client(dev_info, i, &gpio);
-> +		if (ret < 0 && dev_info->i2c_client_info[i].optional_gpio_irq) {
-> +			dev_warn(&pdev->dev, "skipping optional I2C client %s: %pe\n",
-> +				 dev_info->i2c_client_info[i].board_info.type, ERR_PTR(ret));
-> +			if (gpio)
-> +				devm_gpiod_put(&pdev->dev, gpio);
-
-It's very ugly. A failure inside the callee should finish the cleanup on
-its own instead of leaking the job to the caller. Could you move the
-devm_gpiod_put() path inside x86_instantiate_i2c_client()?
-
-If you don't want to introduce goto paths, try DEFINE_FREE().
+Move under `---'.
 
 -- 
 Thanks,

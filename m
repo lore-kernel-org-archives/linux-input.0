@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798246602;
-	b=PERz7mVuZYYsL8gMSJ67X0dZbSi9OJ7i6sB4Vrsm2mJvSwhC0FwU8O2K8mn4Ta+AIRxJ
-	 AO1V6j+u/S1HNyBLy8hGR4l98d85QQjJLRniKqM91oWsLnxMQk4/1s0uG9cOT/Tzl3kof
-	 ngYVwxWywrpCXKDCCq3h66D8+CoIjVoWayULnhiQHNWd8bLXdbbPNlsTI5em5CU/UX0eO
-	 hPg0a92GgOS4ks8GHJQP+Nz2oU0CRjjNdkntNKeZubQa75vWxdoekePW4YzUIBh2h3ukB
-	 0JBaCGBnSQCqL1SeRqIzJoW9JI0PvYKaxctyuTQocDiH4E5PLi+LLvD+UrvTl8R8QFw==
+	t=1798250607;
+	b=JsOJbg239ZjZ6sg9Y5pMZWqwjP5C3ALvHH3W4EfmWLW37tkXSxFXOYqzB74QYoXI+ImB
+	 5sod0oeWdZudXjoDivbPBjujWrpthqcnn+H/Qs/oFMPmXZEGmYKqOC8eVCSTLtZBtpqvG
+	 DqU5m/eA1J14UtOe3BDHi3d0fHXURqUzyArJ3SPinSzFwTddL8kmbw2VVHFGGQtrU27kT
+	 E2TsSW1MPHsXy7cSLX5rcWrHQ6Idh3n6dgAYggPLRZfLVTyis3wFD8DTioAvkiK3CKCCX
+	 T53M1P6rHsR/2vTb7ZVCFYiHCqC/wt5JULTvOa8KDL4O3Nnq6VOI69/cBVRo6DuOKmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798246602;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=kwYSN+2kRSdSFWs5/sHiG2aRd5p9n8IVwm70KfoUPZs=;
-	b=zP+Joz6JNnpsbsvR4wEJL41g6ofjTggPQ+UHTWNYy2Oh1xksDKPEgl2sPWRwxiRb2tdp
-	 TqMbikHnA9lMMjkKUz14hB88uIuI0vtSPiyskPmo092gOF82ReqfApLwYIjOrM/Q98wQm
-	 tx4IdHuPQhuyKE0/CxJn3xmJ5b+C+5wGcG1uJXS1rg0DZaxKX4/fIcttWTyjI0gXT8vdo
-	 FMxkRe6y1Rc8mleYG2l+wUuyNUUQ69ktA3PmsyijgXPCaQabqiPKCFZK1YLngJ5qLVtFt
-	 ZwlmAgzazkNVez6t9I6fuEmg+mGpf9yL22Mp9SaNd2MjFNFdBVpUn+O1hhYGnAcaQkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798250607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=SOQ2V2VZiVF9WNvSFH8U+F2mN3nrN9hcCeSqsDKuPLE=;
+	b=BW9EnJW0SFe80whUYddoIMYu0mEryOxJupxflCQ0Y5W5RgiOlQ+CgSZlTHpKmvWUSotl
+	 53/uOlFRZRyAEk5yuMprAW7mnppQqjng+LBaj0QGPo+oGHJdFbKQKXs90rk7hdxBvIfT1
+	 JvgZxkrGJ3MseLtSw6jpcnz1LTlekdZgw53Y+jMhqz8gh1TtIt0PpwkeVrUHMHbCJliE5
+	 5Nb3H0P4My3snjwKWParoUYzBDa4tLe2NuWwa6MZJSE2trOhUnKGCv6IfQcgy5Cgo70vt
+	 dkyn2w3rcmrPoM9rPs2lwpPIYG/Rb9mTjZ0qMAyj19vFkBZlVdJrI5Sbfj3WaCrgutQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schn.dev;
-	spf=pass smtp.mailfrom=em1293540.schn.dev;
-	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=d2cL3c5E;
-	arc=none smtp.remote-ip=158.120.83.102
-Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dizScUNG;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D745F606A324
-	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 00:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D745F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EFCC9606A31A
+	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 02:03:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFCC9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=d2cL3c5E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
- i=@schn.dev; q=dns/txt; s=s1293540; t=1798246600; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=kwYSN+2kRSdSFWs5/sHiG2aRd5p9n8IVwm70KfoUPZs=;
- b=d2cL3c5E/t3pALUyVp3h4afGj1OmPk2RzXpiFf8cAU8OAQ9/OiATLhR4kThnmczvQyfEg
- h/x4w3PF/4i7YDXl7gx4RPXKVn3h8uGShNEmWbfdo1o+vhyVQJ0y2mXbywD4aJmlSwIpJS1
- eufE44+ZCfnjR2Dv9szN4E1CnFbHAQWVhtAGs1zw3mfW/XyJyNCl/DUZXBHWAQIfoVhvD24
- 5VXMnwsJfnldU5dMjOJVaM/T+pldG8jNlvbjURZqIwK1DADSDms8yDKEwPWUPJlSw0CwGOx
- 19QOZAE3hTQvy6QKoQZ3JV8w+yOomgx39ovAWBHuWub55uxQxblKlOtviQ7A==
-Received: from [10.47.251.38] (helo=localhost)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
-	(Exim 4.100.3)
-	(envelope-from <sofia@schn.dev>)
-	id 1xhG5I-AIkwcC8pU4M-JgVg;
-	Sat, 26 Dec 2026 00:56:32 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dizScUNG
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso4156535c88.0
+        for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 18:03:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798250606; x=1798855406; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SOQ2V2VZiVF9WNvSFH8U+F2mN3nrN9hcCeSqsDKuPLE=;
+        b=dizScUNGtwBDqSlXimRDHK6QAfpSEN/bTKIc2LR+7Xu4RQCDf2C1ZiQeH7zqf9Fzc9
+         kw31bW9SurFtdD6fDfOh8aJUZaEsxB1obdD8ewSGS658SjiRqG+y1EXIh0RRdQy2FuOI
+         mrDn7i7cx6eR6YH4bO1nK1wKc2GYiI56w9X/LjZ4NkffxskKxYMfBlihBbvUuZa0Cq6C
+         N1Uvto0w5BaBTUBHkrBU0hNkQo6Xf/ti3JHka9yjyvsQgzPX7CKaiTEffsOO2Fq3HvFW
+         nE9+bfUCt4rBmcecy+DyL9VH+Uf4pnRlvmEewFOxnAlIV9v+Zl88njrUa4KV2ejCnfWE
+         02dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798250606; x=1798855406;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SOQ2V2VZiVF9WNvSFH8U+F2mN3nrN9hcCeSqsDKuPLE=;
+        b=y/uwY+8/PSDox0tn4XRjzafJ/wVb7vLpD+8rWp6D03nhJL76efUQqxyJNoHdr8Z2CA
+         upD+J6aq8qqA4qlqyk41s3HOUWw3ABEaDFcZwQ5e2N+xGBWr0khM+B95apc9PJysByqy
+         ZedWiqqag1G2Ti4dNUGEb3yk4uEKMA7AutVVN64JQDPXRbWFo8ypSnNzU/JYGgmn2jh2
+         oZ4bjjQMsXnpXVwMThWs59CcCeQFrVxrNLLiFb4o9vpAtoaHag+Ie8Z+1DCy4in4qm6v
+         HOKtc3g1ok4pYQvnSNDv50Gy87GTwvw18XmF1zGIxYux++mPhgqyMffRUP/Om+LW5v4e
+         +TFg==
+X-Forwarded-Encrypted: i=1; AL+hErFEx+QSoYRrMtoBsjQWvfGLG4sjsgm+6ABAZAUtv8QJ8L46nHJyAnQWHSUu+8juDNbl8UOHq5e9ezI0oQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uERvRBcpLH6ygZNKQPuPbE5C1VDX4cG7FjNKo6NfRxFgRFTYvam
+	/b5DFtIGec8SbqeKP277hxQRux4emLMPY1yhga0gpVgEs9leQVA+Ltyj
+X-Gm-Gg: AZFdTZf0NPvwMBSk5bIQaBZjQIDvF5XYOrqDdxoqBeS8RWlku4hUTCm+MCwaN+AaT92
+	X5LuDehDi/wTqcrcJgUumS/FRJVbvcnJLU4MQkzecKR3ZytwcUwLoRdFEevD88/ooJ3WetjwoVt
+	SAU4ieXKb3X/3vN+Qu/36yJGikspE1HhgvWa+DtUKrlxF/VZNFYiKPw5Dfw5CW1ipe7bm5ZDdm8
+	GcFr5XMcx2NnoI7LrzBdDl36A1hDkMPz4RDBmkU78Kb7Xth8MVFDaHl2r28NvzsRD0kCJ3Ubfcz
+	iaXowIduNkvIjPaR+FZrqkWG+Z3CqSF0qGVkeAnh6RbtY1cvsrXyOKxWYC04EbuUAgrrmmyAVLJ
+	4emIEdN0QvLn/p0uITqnMN/gQ9ZNAz2wgjTxurMX8c8oaN6Yv9A0bXqi3/YDNnpF4ji4fMUF6rw
+	YWgNWkZEg0IrHRKiRG7Gg4L6N5IwQ7Vw64r5BykCRPsUIim0Elmb1GyFC19tvf12SCbPSXtJYU2
+	Z6bgEPjRpJK0h5abyACnycezjI60K1quV9aQ47wYAMyBsObOFfc3kxUsHUMcySzUjAcBP1N3Oxp
+	X2TOzyvCTdExQP2doAlmK5SWjy5nefbFDUOFYPuoydVLKZ4DdFqxXYs0JxVyYb/lrpl8ISxQsvj
+	CNCWcthKHeagq3Vapmr2SRBkP2BG/Q/lWHI0=
+X-Received: by 2002:a05:701a:cc83:20b0:1bb:cd1b:cee with SMTP id a92af1059eb24-1c9b81887edmr12024175c88.16.1798250605925;
+        Fri, 25 Dec 2026 18:03:25 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:1c59:69ec:849c:eba])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm62853681c88.6.2026.12.25.18.03.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 18:03:25 -0800 (PST)
+Date: Fri, 25 Dec 2026 18:03:24 -0800
+Message-ID: <0e35a9d7aecdae580d4469d5334eb059@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: naor livne <naorlivne@gmail.com>
+Cc: lovekeshsolanki00@gmail.com,
+	István Bosznai <istvan@bosznai.hu>,
+	linux-input@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] Input: synaptics - ThinkPad T490 (LEN205b, TM3471-010) misses short taps over RMI4/SMBus
+In-Reply-To: <CA+zHp_b7F36HeiKOMaUVz_NiFhW2M5X-pMiPAhwLNpFBFkMq+g@mail.gmail.com>
+References: <CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com> <728ed94266ddb69bcfaca30d9fe23678@gmail.com> <CA+zHp_YbGLDNzascC7mDwS5u_Bag=kiV4Q_KB+tRbF=RWNr-Lw@mail.gmail.com> <65a3ddc61df62e23f8f8025ef7b63f08@gmail.com> <CA+zHp_bqDzJ7_WeYBS=CAPT1_qugm5FCyW2cOb1G=LaZdG5UZg@mail.gmail.com> <CA+zHp_ay7Rid02ouFucsuFtx8hhXMqX_0SVehn4Y5pgVgveLpQ@mail.gmail.com> <9e19c0580e8466a7b4a8130661c6e605@gmail.com> <CA+zHp_b7F36HeiKOMaUVz_NiFhW2M5X-pMiPAhwLNpFBFkMq+g@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -57,64 +100,65 @@ List-Subscribe: <mailto:linux-input+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 25 Dec 2026 21:56:28 -0300
-Message-Id: <DNU97QCOW09C.3BNNTY7A6SD21@schn.dev>
-Cc: <jikos@kernel.org>, <bentiss@kernel.org>, <linux-input@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] HID: hp: Report mic mute button on HyperX Cloud III
- Wireless
-From: "Sofia Schneider" <sofia@schn.dev>
-To: "Brian Mak" <brian@bmak.me>, "Ahmet Eray Karadag" <eraykrdg1@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <20261225023726.105514-2-eraykrdg1@gmail.com>
- <DNTRTNI4VCVK.WZ6O03KDBTRK@schn.dev>
- <CAHxJ8O9=Aiap7tGk_+iowNPwRYZzxD4v0Jxtvegk1Q1JaSTkow@mail.gmail.com>
- <9c507c75-a912-4028-9aaa-0731e833b0aa@bmak.me>
-In-Reply-To: <9c507c75-a912-4028-9aaa-0731e833b0aa@bmak.me>
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1293540m:1293540aeMqBQq:1293540skc-_IIGZ4
-X-smtpcorp-track: uGD69Y1gaGJV.-kwSFTs1CLDy._mZVHgIe7rL
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-On Fri Dec 25, 2026 at 8:17 PM -03, Brian Mak wrote:
-> On Fri, Dec 25, 2026 at 05:02:28PM +0300, Ahmet Eray Karadag wrote:
->> Maybe the button should update the ALSA switch instead of sending a key.
->> hid-hp could report SW_MUTE_DEVICE, and a snd-usb-audio quirk could list=
-en
->> for it, update "Mic Capture Switch" and notify userspace. mixer_quirks.c
->> already has both parts: snd_dualsense_ih_event() listens for switch even=
-ts
->> from a HID driver, and snd_usb_soundblaster_remote_complete() notifies t=
-he
->> mute control when the button on the remote is pressed.
-
-SW_MUTE_DEVICE is currently only used by the Wacom driver for disabling
-touch input from the device, so using it in this context could confuse
-userspace tools into treating the input device as disabled. Continuing
-with this approach will require sign-off from the input/HID and ALSA
-maintainers, since it's a non-trivial cross-subsystem change.
-
-> I don't have access to my main setup currently, as I'm away from home,
-> but from what I remember about KDE, if one of the mics get unmuted,
-> while the global mute is active, it will turn off global mute too, which
-> will impact other mics.
+On Fri, Dec 25, 2026 at 01:07:46PM +0200, naor livne wrote:
+> Setting and clearing nosleep on a good load
+> -------------------------------------------
+> To test this directly, I used the driver without your patch and only
+> loads that started out good. I tapped six times, then the script set
+> nosleep for 3 seconds and cleared it again, or did nothing, and I tapped
+> six more times. I didn't know which one it was:
 >
-> Your commit message also states "The headset unmutes when it is powered
-> off and the dongle reports that as well". This would mean that turning
-> off the headset can have the unintended side effect of turning off
-> global mute in KDE. Imagine a scenario where you're globally muted while
-> you're sitting in a call, using another headset, and you left your
-> Hyper-X headset turned on from earlier. After the auto-shutoff kicks in,
-> you will end up unintentionally unmuted, which can lead to some pretty
-> embarrassing events...
+>                                        before      after
+>   nosleep set and cleared              6 of 6      0 of 6
+>                                        5 of 6      1 of 6
+>                                        6 of 6      0 of 6
+>   left alone                           6 of 6      6 of 6
+>                                        6 of 6      6 of 6
+>                                        6 of 6      6 of 6
+>   set and cleared, doze_holdoff=10     6 of 6      6 of 6
+>                                        6 of 6      6 of 6
+...
+> Setting doze_holdoff to 10 while the driver loads, and leaving it there,
+> has worked on every load so far: 20 of 20, including the two above where
+> nosleep was set and cleared. Would setting power_management.doze_holdoff
+> for this touchpad be acceptable? I'm happy to test a patch, or to send
+> one myself if you prefer.
 
-Brian's claim is accurate: checking the plasma-pa source code confirms
-that `AudioShortcutsService::handleSourceDataChanged()` disables global
-mute (unmuting every microphone) when global mute is active and one of
-them is unmuted. The scenario described involving auto-unmute on
-poweroff is also accurate.
+Sorry for making you run so many tests, I would really like to get
+InterTouch working instead of simply reverting the commit.
 
-Best regards,
-Sofia
+Before adding a quirk, could you please try the 2-line patch below with
+your nosleep toggle test? Even when platform data does not override
+doze_holdoff, rmi_f01_config() still writes the 0 it read back to the
+doze_holdoff register during probe, which can overwrite
+firmware-internal holdoff state with 0. If skipping that write keeps
+taps working across the nosleep toggle, we can fix rmi_f01.c directly.
+
+If clearing nosleep still breaks it, then setting
+power_management.doze_holdoff = 10 for board_id 3471 (covering LEN205b,
+LEN2068, LEN2072, and LEN2073) looks like the right fix. Feel free to
+send a patch, or I can put one together depending on the result.
+
+Thanks.
+
+-- 
+Dmitry
+
+diff --git a/drivers/input/rmi4/rmi_f01.c b/drivers/input/rmi4/rmi_f01.c
+--- a/drivers/input/rmi4/rmi_f01.c
++++ b/drivers/input/rmi4/rmi_f01.c
+@@ -615,7 +615,8 @@ static int rmi_f01_config(struct rmi_function *fn)
+ 		}
+ 	}
+ 
+-	if (f01->properties.has_adjustable_doze_holdoff) {
++	if (f01->properties.has_adjustable_doze_holdoff &&
++	    f01->device_control.doze_holdoff) {
+ 		error = rmi_write(fn->rmi_dev, f01->doze_holdoff_addr,
+ 				  f01->device_control.doze_holdoff);
+ 		if (error) {

@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323915;
-	b=OsE9IF01oJqy52KDJjPtPhZ69suXGe/s24QQuQETL5FIzRD0nnES+6Hh5aW5F77uxFgG
-	 PGg4YlxgdvzYFOBWz3KxmsbR0xadDrjWsl0kQZaL0DkmEVKxZ/fLUPGd9Zw500/eSr9ZP
-	 PBBkZmX+fXRgxjXZ5JzcY61FKxl+Js/cKtngL2m4fJjbeTHfbHkvzst4t4p2GkF295baj
-	 dmZhSm4I/159e+DyO/1lXY6MNLI/g5kvZj9EyukgdVnaL9afXXIc+ISzScxihTv1qvcOO
-	 El5ukjH1xy4FU4CpVKN2gVo56SXDijeAbkXB4dg6G13VwloZDJ49AKeoeG3pstCyA+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323915;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=uQ7al8Ia4MHliPOc09dmR7z/fJTsNPtRRaVB7ggudoM=;
-	b=pjq/uUrJ0haCQL5rueuORZWg6gQkIxWqgYa2QDKTJdIro3p/6Fs6rLUXSOAoEojZ28Fr
-	 b3HguCCeoD/eiKTEimBw6r/G1PdeVA+Y6PB1g76/U6AnzJr8J+PQgm/UcOqQZItGG2LDq
-	 cWRzLZxBDm7ycldfOwu8j2tmjCEsrCpndHn36mwi67yPjvkZ0ZKYIlc8bbaW257Tt0THE
-	 xOcuChZs7OnKXIib0GJldweJAPYLeC8hk35b9Ge1tifEBY14MaCNXWT8/LXsnFQ9xOtCi
-	 UPCuJjB8k5PJ1hL5DIkh8ASwSHns1reI/KsRmza2hlGyBQsx6fQXkDkI+1q2aaNKkkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QuR/vh6h";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798326194;
+	b=ySRt7GZ8EkzDzGzrWPMUsbHmc5kVPZsixA8L5tGAKILRItc1P62cDXEXyIl8bI5RmEAf
+	 oZV5JrjIyqcAnvslvu36wB/s7Y2Vdgzp7QNTOQRh0ukS5GWUrlx5WZyIzr9EqFDWz9JBl
+	 Rrd5d2h3hLjFEztRvcRsk0QHY/4VhuiBxK0be0ieCXK4tLGr0Z4M/4Y/N6eQUqCbQqsoY
+	 Qj3Srr1oXFbD4Fsbnq+j1mAL8m02W+aHwG/s59E2HEYMewishHXsIqvZrkmRlahCgXNBi
+	 kYJDXLbg5CDsZO/7XlFucHcVmyHwID3x+fktLz+22hElzNbbzGQuP9D7u+vL53PXf5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326194;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=sOZRs/eRhyrVShWl4H0a7mfMUYibON72QMibkTNgAY0=;
+	b=P+4smBEvD5dcJ24XUCNxXrPUQN4Ck6WsIj4g63fn+I30rEvsf9aeRIOSV+H4lOQp/ufd
+	 TnHMOtyzX4tW2EWS5K+T1xKMBFEpLv7qhtnW1UGLsLhRCbmpxU/qaOpvy772jKMeVPJKB
+	 HXR3aAtEYtDaS4P2zU3qBSmIAWUlP3YvX6861iD4a/U6kOhMTDD3Zlws7LV2Td9kL6AzA
+	 rAzJ9G+KL4dIy6H0NBVX5OctDFjiqyzvXvvSdzHvXhkb2DQPuyqgC8mDdciYqUtNv+p5P
+	 dIYUpAT8nimoAl6/Rck+V/s8RJ5zRm4YzGO6kHQ0Zv5FMSxn4PFNiVHswrIK2oON1BQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=o8PTMsCI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FA6606A320
-	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 22:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1FA6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6C1606A31A;
+	Sat, 26 Dec 2026 23:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6C1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QuR/vh6h
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38ab58f2d41so10032224eec.0
-        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 14:25:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798323914; x=1798928714; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uQ7al8Ia4MHliPOc09dmR7z/fJTsNPtRRaVB7ggudoM=;
-        b=QuR/vh6hb3gpis4bw7IMtAAu5x/gdu4MTloCgPyUtfmGujAlMoqHo+CI+3iYAGdbqM
-         IgfCA6cZmqiTW0/vqgcMZf3rPeCEMgvPx2zaR9fWhsP+6iB9b43sKBf3J1p1y3WDoVlY
-         A9jUWkHHJX4994+13rlbn1/0CdxADjmh1esuuIjCtXIKWuh7P6qwP9Z+6u74fm4CPU/L
-         1kQA/lDr3kLt7vMy/hNq2oSsK9ICLBZ0H59wcoQvUgWblIyHPu0PwjY4rg2UGT1Zfiy7
-         NbEO3Z0g9soMRRjV20C0Ahkf7FiXnGXyQf+zl1p7J7CwbedYUjfHVGk/GmWfXgeYmUxH
-         hkQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798323914; x=1798928714;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=uQ7al8Ia4MHliPOc09dmR7z/fJTsNPtRRaVB7ggudoM=;
-        b=ua4vvmCXw48bDInd6GPEwp09Y3jMa1oFVpyYWMrJkQJK0Rnsf0cSsIjHDv4wXDB0Zj
-         8htx+6Xge67j4MZBnYKS7j9w76XI/yMxWfcJeNxs2pEwiOmRjGjAlxIq0YjF4/j1b0wU
-         O8fY4mNCp6KHkna+9BkcWfNUD5haNI4jJfDG/g7gqsB8EspcG2rwpxHBerdIi0ujedCc
-         HyNIv0IWHsAu/Cthj37/NBjuhMJgu+jEx/OzAUA5mqVuwnsYPMiCGomWJG6O+9XqDqxn
-         Brd/UdN4uKPpzZ9FDKBu1RyrtD4E5OnhuYWpJPlyfMKLNk9wW/AQ5gjaebQneML+krhD
-         kInA==
-X-Forwarded-Encrypted: i=1; AL+hErHgsNrshAUxEq6GMJX38o97Vo7Bzl5AjOHWdcMzL6WI3GhOyhqhlDIi3aqXKAnSlFG/Atuvqg+vOB/FAQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRBVG03d3aEuOVS+YxFJAhwICbkRaYA5df2X6ImXEXl/sbzrO4
-	Ecjpav35GYsBFrzCavFXJj1v42AzWgQi5MnvASjvzWvlHQZyrp5cp3A5
-X-Gm-Gg: AZFdTZeDbW0Z6UQTvWCr9bdFhxPIxtnSXQXJ5bz8juQNkfOjfOVhSz2ZRctrd8W9BE9
-	cyv4bq/nS6JqJWEeeihdwZLFPdzGMEDoLgrRZjgy3T+eKtbZ/KiZTskdClIdqdwmjTJDj2BkMnA
-	2PEE70PRuPuU0bwfN5oLlCwv0yFStIA6Ms0IZgNuUqMK0bFLd50T3a0qfxm6IbBxXwllm1XoSFn
-	gGAtERbNeCx4bEJ/WbDVhbV19yqKY9rkp2+tUkgtsXVVTdZ/z9N51pI2zBlGAhKIEB077zmv03P
-	if7uvDJk1mFolWhA+7O2wTM/H6xGW0vf3QTFQBDh7cFV+yvNhvJtyoYdk7GPJ+ilThS7wkwcDSe
-	RsgKsztod3KpEpMDqywVzf8et2K9mP8clHYabPmwLIW+HAxcXtFnOnitmN0qqRsQmLn8zzhTEve
-	gZG/XHwEQHdevDv96Qlw5GdtW2RKCvXG5hFZ1e1ki478MMnfvpwW9OYa7AHau6gSCbFF+CRGH94
-	QDIeNeOeLH9Z/vKkJVIS5rP6/bQbJxeA11dVyvdApqg66yeIx4p9rQl8NrlrMxrUoOgTlBnbHol
-	oaq06Iv6H8alCRxsg+h17rMGTutlEY/IK3SsJe1IXooIaRXdE9OBKsawSLfF9UipdD9NLNbE29U
-	ReWvYmVICXO5b9g==
-X-Received: by 2002:a05:7300:80d0:b0:38d:9b2:6eb4 with SMTP id 5a478bee46e88-38d09b2715fmr18068685eec.1.1798323913863;
-        Sat, 26 Dec 2026 14:25:13 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm42631994eec.1.2026.12.26.14.25.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 14:25:13 -0800 (PST)
-Date: Sat, 26 Dec 2026 14:25:12 -0800
-Message-ID: <aae33d9b86ed44c6147cc178167e2459@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Maurizio Casciano <mauriziocasciano7@gmail.com>
-Cc: hansg@kernel.org,
-	mpearson-lenovo@squebb.ca,
-	derekjohn.clark@gmail.com,
-	i@rong.moe,
-	linux-input@vger.kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 0/3] platform/x86: Yoga Book headset detection and haptics
-In-Reply-To: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
-References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=o8PTMsCI
+ARC-Seal: i=1; a=rsa-sha256; t=1798326173; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=aN1YRhSsr97jXZQp8lkDlYv/nC+bCb+8vz7fLV/Udi+CxPjT7AjGyLhMwB5pl/Nsx3m5WsWiz4KmdFcD+JLMlO1ag/jIRwP9jjLIC9NxO5r+FbyymTzE6Li/dVw3ej7wKq1hjE3QgYRx5iYcpHamsPshVxTHDElQcvStVzBB9d8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798326173; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=sOZRs/eRhyrVShWl4H0a7mfMUYibON72QMibkTNgAY0=; 
+	b=FfusTxVu87EaMuU5FxbA1hfNK/koEV4a1BQLX3uHVCGN8CcbpHa23f5GhzUN/rMaPjGYn0KSPaM40WdVMPSVQrWVJyeaPbUsqOLJFbfzWh17XCqP/klu2973nvqPdFbSKp+Ke0nX1SVYxtw8qwGEyLqrITw283tZAR9/QZGlmWM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=o8PTMsCIGrspeCMkrKd8Cnx4wENqN4YOM9qX4f+80RvlgA6LcOdII49mtSZzDp+KLV/6DyfyJdU1oepIIcH+McJEIw2ZXxXOisUj6MlC5JFq0JDIwL3XI4DI1j3y3sJ5qae3gurERJD+mHo06LL7rGvfwzJhBY+dDXS0RSWpjYZ7F6O1/1SB26i1e1XsfplX/8c6CMGHa6swjTRm0oNv/Xb192wjmBxH0I7qlWLmCoduz6bu59gaJaPEA/vf1VXIucF7PZ2pZQrxoZB3t6YJYmD/Ry8MVy7WsfKkVqkPagYU8yv2R/TJyfl6EnbgA9QiCE0wqVgtm5rBcXKDQYon/w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=sOZRs/eRhyrVShWl4H0a7mfMUYibON72QMibkTNgAY0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798326170159458.0826848479496;
+	Sat, 26 Dec 2026 15:02:50 -0800 (PST)
+Message-ID: <f07a69ff209b6e1142dc0afad9db73bae3a3660f.camel@rong.moe>
+Subject: Re: On the hid-lamparray design
+From: Rong Zhang <i@rong.moe>
+To: Cristian Mazzotta <cmmazzo@icloud.com>
+Cc: aczubak@google.com, aer@tuxedocomputers.com, bentiss@kernel.org, 
+	ciro.pedrini@gmail.com, dmitry.torokhov@gmail.com, jikos@kernel.org, 
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ rydberg@bitmath.org
+In-Reply-To: <20261225203542.25146-1-cmmazzo@icloud.com>
+References: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
+	 <20261225203542.25146-1-cmmazzo@icloud.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 27 Dec 2026 06:57:43 +0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -105,40 +70,92 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Hi Maurizio,
+Hi Cristian,
 
-On Fri, Dec 25, 2026 at 12:29:32AM +0100, Maurizio Casciano wrote:
-> The Windows Yoga Book YB1-X91F/L needs a TS3A227E headset detector
-> and actuator properties for two DRV2604 devices enumerated by ACPI.
-> The companion ASoC series uses the headset detector.
+On Fri, 2026-12-25 at 14:35 -0600, Cristian Mazzotta wrote:
+> Hello Rong,
+>=20
+> I hope you're having a wonderful holiday season.=C2=A0
+>=20
 
-On patch 1, adding optional_gpio_irq with implicit IRQ-trigger side
-effects to work around x86-android-tablets not supporting -EPROBE_DEFER
-looks like the wrong layer. x86-android-tablets already relies on
-dev_info->modules to preload required providers, and if real probe
-deferral is needed it should be converted away from
-platform_create_bundle() and __init annotations instead of adding
-per-client opt-out flags.
+Fun fact: Chinese people don't celebrate Christmas. But thanks for that
+anyway ;-P
 
-On patch 3, I agree with Rong that adding a new built-in arch_initcall
-driver with an I2C bus notifier and an XArray just for one Yoga Book
-model is too much. Unless the DRV2604 ACPI nodes define _PS0/_PS3
-methods or power resources needed to power the chips, we can suppress
-their ACPI enumeration on YB1-X91 in drivers/acpi/x86/utils.c and
-instantiate both clients declaratively in x86-android-tablets/lenovo.c
-using the Cherryview GPIO software nodes. Otherwise, attaching the
-properties from x86-android-tablets/lenovo.c or lenovo/yogabook.c and
-calling device_reprobe() would still keep this modular without a new
-built-in driver.
+> I have just pushed
+> my branch (multi-collection-wrapper) which has the hook and wrapper,
+> which gets my keyboard and both ENE zones working!!
+>=20
+> Link here:
+> https://github.com/BoiledEggs18/linux/tree/multi-collection-wrapper
 
-Please wait for Hans or Ilpo to weigh in on where they want this to
-live before sending another revision.
+Thanks a lot. I will review it briefly.
 
-Thanks.
+>=20
+> I tested both zones on my ENE controller to work independently,
+> unbind properly, and keep different autonomous mode states, all while
+> keeping my keyboard working as expected. I also tested with KASAN and
+> lockdep on.
+>=20
+> This took me a little longer than I would've wanted, but I noticed a
+> couple of other things regarding this driver, on top of my device being
+> extraordinarily quirky -- I literally found about 6 other, unrelated,
+> things that can become another kernel contribution because my device is
+> just odd.
+>=20
+> I found a bug with the autonomous mode, if someone writes a color
+> through the sysfs while an hidraw program keeps the lamp in autonomous
+> mode, the trigger will read none, but the hardware stays autonomous.
+> After release, new colors are ignored until lamparray-autonomous and
+> then none gets written.
+>=20
+> How should we handle that?
 
--- 
-Dmitry
+In the previous revision of my series, it originally called
+led_sysfs_{enable,disable}() to get rid of the dilemma. I later removed
+them because I don't have the time to refactor it with workqueue
+deferral.
+
+You may add it again with a proper workqueue deferral mechanism. Note
+that calling led_sysfs_{enable,disable}() on multicolor LEDs depends on
+https://msgid.link/20261215-leds-unregister-v3-4-aambrozewicz@nvidia.com
+
+>=20
+> Then there were also 2 small bugs I noticed that I left alone:
+>  - The multi update loop uses s <=3D count, so it reads one too many
+>  - And the range update limits idx_end to lamp_count instead of
+>    lamp_count - 1, so it can write past the end of lamps.
+>=20
+> I can send fixes for both if you'd like.
+
+Sure. Please update your branch with the fixes.
+
+> The branch still has my heap-allocated bitmap. I know you preffered a
+> smaller MAX_LAMP_COUNT, so what do you think it should be?
+
+I am also OK with a heap-allocated bitmap if you prefer to it.
+
+>=20
+> I'd also want to work on suspend handling next, if thats fine with you.
+> The lamps stay lit during s2idle, and on my laptop, that's 12.35W at
+> the charger compared to the 2.84W with every zone blanked (measured on
+> my older multi-zone branch). AFAIK, plugins don't have suspend/resume
+> callbacks right now, so would you want those added to the plugin
+> framework, or handled somewhere else?
+
+I'd like to keep my hid-plugin series as concise as possible for the time
+being (it's already a huge series!), so it will not include suspend and
+resume callbacks.
+
+However, I agreed that having these callbacks will be very helpful, so I
+will find some time adding them to the plugin framework in a separate
+commit and send it to you.
+
+Thanks,
+Rong
+
+>=20
+> Happy holidays,
+> Cristian Mazzotta

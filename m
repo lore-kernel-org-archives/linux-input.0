@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798328477;
-	b=yffyfifPm7JJK47cj/y1lZJp5yIkhUvF+ZzVFIGjftgCammkrm8iepvFecWXiEPgnewC
-	 mOJLkBybANgLWiVO0yz1cm6LEF1Bm6+3mqLeMOZNiNu6mxd+MorjXN/2LwAzb9iN1N041
-	 tnvJwzhhzQoCjB7hrXbS2IZAt4cdMd+FFz0+zLUfXSlCW+9KwM4fwk1YB36GkWir+nmlP
-	 bcEYm6RN2+xlK9nSt+ae7cExLhUwRhWapG4oVwakcxGi04tjdI90HipMT6Nj+jYlwePZL
-	 kaqPUd/RoCV/uZXxfgxCZIGLQUIzoRHXOJSLicl3BjYvm9ZYcztjpZB2Kwx4Fo5ld9g==
+	t=1798328892;
+	b=RMD6OMdtDZUn06fHbz8PJxNj5+9wTdPRBUZvsOr+pA0hwPr+SqGO6EeaRbPThbpPRSNk
+	 FbP3A502vhQE5Vhh6wFYugrM4smEz1ZhICmMN9ZC/kslbxM+9zjeGxEaNxglFf+JkGGts
+	 /gvm9kvxMbGs90t+34NUXq3mHiuUNhGHsoLkbhVH1MBq57a1mw3YHDy8MODvGAQc9oXEU
+	 kweq4ztIw6gU275YEWO9j9oSz6F2n4PQBZMGyisVeXAFiyNYMUuoZr3XnOS92EkpFhNtP
+	 n1YazZn+ShUcjXWhYd0zqEoiQfEurAnkMSPb5jCqFHksvyCHXrPW2zN2lxTwiSg2W0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798328477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Date:
-	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LGDXupVatMhw27A052y7i0iPu8W521BGjuO5nHbqXQs=;
-	b=NPG6yT9REymFWtw2Yln2R+FXChiiiPSPDPeQTkDLU88oMZM5dfNrNybEATihfFo0GyNq
-	 uL/p6FY7rzQeXEqNHycqEr8u2aOlec5TNPq6z/OclSucdwGOSFvcShMdAZewjuByuwtPN
-	 1EOlkcdEFOvL+cfWlN8Oeh5D5w8+8evOpwq2tGsX9hiaSLC76NFCoSBCFAEIWbhBNsPWc
-	 kVoyj9IMFtCylb41FCOE/izYfsMxv0N04me7b9PwTpNjZNUCJXcSDOMD4XFgXB/pk0VgN
-	 uCQ5ebUFZuJ6AY4nPPriBvtfBjALVIrdjuajGWT19df9tCt+BDhh1TF1kM01aVAxrwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798328892;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uQGxdq1Mm+EONsFIpDEpvDNHLatyPNgXupJd2/wG57A=;
+	b=Y7drx80+OpTs9cFU4CjbPVdX7H9aaJkCpnampnCU4/dgfhGa4+5+d8ndB3/nzLLLAJSJ
+	 QehAaPydT2bsreh8LqKNNl6ZNWxK0qTEXFgiBCfG7G1Hhgjbc7l4hL1U38VA3hIRKM6X8
+	 BiMSyLwBxCs0wkU/i3K+E3cbT1l6xOAHNBv+eoumuRHdNL+bBqr74ydiWXuglHdp/szlR
+	 rtEcljTYgbBlKQLeLgPEhuKTuTFB3PQI/kFouCJMIgi+u6u1L1UjzSjYfSv0NjiW8Oiem
+	 GfUxGnkGtflZLOR68AZn5J4E7mhfGwmFq5VuyOD5cPf1wvAfx0jzxlqATCpDHl/WfVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZQWswBS;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2LfmnUE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AE5606A31A
-	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 23:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77AE5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA5C606A31A
+	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 23:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZQWswBS
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso7162774eec.1
-        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 15:41:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798328477; x=1798933277; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LGDXupVatMhw27A052y7i0iPu8W521BGjuO5nHbqXQs=;
-        b=qZQWswBSUAngIT7vqMBMflFXU+q8gsLpLpUiCBB93fvuH90w01E3FL0ky/XSZ//nV5
-         wp+ZFJERNSNXiPhJxa1RIgujPMsoBxhnBVgyvB5cnj7fSj6W1SSsgjyuDtp4RNaWBADc
-         wKjqWVxRsZJ3SPjjEwR00BQBj7pLS+q9XZ646jnhWlg16blk09v9DdiXCOcX7/ebREWV
-         kYdEQYPJ5XGZQff1Po+7veFWnvCayK1046FJgebcg49tioLkHhYYrA+fUnGvZw97yrBu
-         /7ARU2I88PloVPCtVDw+g0nL/CYByiZK+tpKyvId67ZeeKVgyEahGTFZeEQzB8NOchy3
-         dq9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798328477; x=1798933277;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LGDXupVatMhw27A052y7i0iPu8W521BGjuO5nHbqXQs=;
-        b=SOx+E/TiTmrI48N7Thkvs/1jGQfuDYYPpWh2CueGnLWNhKkfg9Udp558Obo6SIn7pa
-         PkwhVqfCT3+r/saVqi9xoaYEjl5DEU2WvkaBoUsoGDNDJXO8WA1Rn+Qt9o+3/cr1LJLj
-         6UJc+NjbwWovYRp6QahdF9CeZcUGuGD5utw5optBE+o1sdob/lvn45qYqV2iRG3h/eFU
-         k71j4KhgH0FDKf9a1Btv3TV1CadVABK/7ZcR7BJ7buikguj8MJfrYOoVnkGg6bUqdFhH
-         mvIQdS7bryXbkPCxBguywhe42ULDQjuj5cz+PAd6geN3uNQg6F1i/CimTUY9vx6QB+Ba
-         GgEw==
-X-Gm-Message-State: AB4q+uFI8mzCvqf8IaZNdB1tTI2oa7XsGg3OSLoL5y0gp3l9+KMxQfej
-	eeHcFcAALa6qjKvCAvEDvGeSIWSfQ/JgzblS2mPA6Lv7EqlVjOyVUQag
-X-Gm-Gg: AZFdTZfWyq99vP6lo9QwZHNGc/Up0YBdP3D28Nh+ueUhNqbjTqIBdbkdjllwm6DBRYE
-	KJOyjmtiYPZCbnNMm9RrofY3csQObWuKnc7GAa+DmztOd+GBML0myn/26YkKDL28JNhAfkXQYNd
-	KrjaFws8uPT/etCS0fLJ6KheiuUaNvUXRL+EweO1wukaf34+s+QBJciM+UtL/JqReYiqmawbuMQ
-	gEKkh9rfurRPx0G3FEg9wYxVognFvWudLCbFZpjDIQ28tJOMQGdHBjZvsevSEIolRKSytYeANS7
-	JWujOx4ZsOxrme31h3h2uk03Sa8/AK03I3Ymqe5XKp5/bxvn6E1GzHveG7c2j0uJ/aUAuIgSu1T
-	ZJ3loi4xcBAUWZQ+TzBNwR2ym/QTKIVHbvNwC7R38TPaY8ERlWKniM0NE7V1/urcyR0N7xLIuCa
-	RQ6PYMwbdtjqXCgqlBwNby4L0ToyXRFk/1tZeXHWJzBm/s/mmeEkTkPPWr+5m3YP0CShF2zDG2z
-	fBmJOlnv/edPtaeLdy5hiDR1mQzH395iPDhEGzkqaCAapsSXJO5m2VFV31aNgn57xMBIHt6yQTZ
-	Ce3NYlSvyeGFynnWHfjF8YomEFGzJs5vnm6I0HMKxhM7e6t2JBM33nbbKFikG43SlxydoaB3eFH
-	G5uXXY0FXYc7ut35lJ8dSRnXDMfIjPX8UawyZN9j90W+xIDq25fRqN60474HKdoTAa02/+eiWiW
-	KTlXROUgZRJnBYTHIetCB6U4z2pZwjgO4z4nKNS4Nb5+15EISyM7CQ+idjyWHwnywGutJ8hnAyI
-	WeRCc28gElVPCJG3TkH5nrhvuyjx8pGigjdfo35egY=
-X-Received: by 2002:a05:7300:4349:b0:38a:c775:11b8 with SMTP id 5a478bee46e88-38b278484cbmr22053718eec.7.1798328476598;
-        Sat, 26 Dec 2026 15:41:16 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (200-149-63-10.user3p.vtal.net.br. [200.149.63.10])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm29008806eec.27.2026.12.26.15.41.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 15:41:16 -0800 (PST)
-From: Gabriel Aguiar <gabrielaguiar96@gmail.com>
-To: sashiko-reviews@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2LfmnUE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D19E1F000D9;
+	Sat, 26 Dec 2026 23:48:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798328892;
+	bh=uQGxdq1Mm+EONsFIpDEpvDNHLatyPNgXupJd2/wG57A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J2LfmnUE7/8IDjTLulbjiUwugx0ULJyza6NEmKP1BTPov2Vw+ZcH8o5JBaBpkUXFg
+	 cu5+5hW333VDH4sCXk2BQ6d6Xxls5osqG1dysJRNIaTV8vnclnlyr9cXdbDbUcwjbK
+	 HQoqQN2FlltYJ8xuvL+SQVl4M3Y5QRXNMfQmJ23DudWutDD+u7ncGjKCHAmUoAyyf2
+	 zgXcc+yyec84JjP6EeF0M+2dJ6I6kNKTM6sRiZ1XFaunB0BzJo5oZtQvFLUdADPr4U
+	 FNTpn5YCpZkKZbPYn1BEEFigUNHr0LsKPyoMUVQYYMdh+kul02Dg+btrca4ii4t2BQ
+	 5lNKm/qvvhBcw==
+Message-ID: <sashiko-outbox-289298@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] Input: xpad - detect protocol for GameSir 3537:1004
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christos Komis" <ckkomis@gmail.com>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-Date: Sat, 26 Dec 2026 20:41:13 -0300
-Subject: Re: [PATCH] Input: xpad - support the trigger motors of Xbox One controllers
-Message-ID: <20261226-ff-trigger-rumble-xpad-2@gmail.com>
-In-Reply-To: <sashiko-outbox-289293@kernel.org>
-References: <20260731054159.1982164-1-guillaume.casal.42@gmail.com> <20261226-ff-trigger-rumble-xpad-0@gmail.com> <20261226-ff-trigger-rumble-xpad-1@gmail.com> <sashiko-outbox-289293@kernel.org>
+In-Reply-To: <20261226234013.11002-1-ckkomis@gmail.com>
+References: <20261226234013.11002-1-ckkomis@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -98,19 +59,56 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 23:48:11 +0000
 
-> - [High] input: xpad: build fails with undefined FF_TRIGGER_RUMBLE in
->   xpad.c
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] input: xpad: missing MAP_SHARE_BUTTON in xpad_probe() GameSir G7
+  Pro override
+--
 
-Thanks. The build failure is expected without the series this patch
-depends on (linked below the "---").
+commit 5c9189c58f7b33388a42a22109b35e7e7d9aa367
+Author: Christos Komis <ckkomis@gmail.com>
 
-> - [Low] input: xpad: trigger rumble scales to 0..127 instead of 0..100
+Input: xpad - detect protocol for GameSir 3537:1004
 
-The range is a valid point: the GIP specification defines the motor
-levels as 0-100%. The existing code for the main motors has the same
-problem, so v2 will fix that in a separate patch first.
+This commit checks the interface protocol in xpad_probe() for USB ID
+3537:1004 and switches the GameSir G7 Pro 2.4 GHz receiver from
+XTYPE_XBOX360 to XTYPE_XBOXONE while keeping the GameSir T4 Kaleid on its
+table entry.
 
-Gabriel
+> diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+> index 86f4e756a7fc4..db11dd5d6ef55 100644
+> --- a/drivers/input/joystick/xpad.c
+> +++ b/drivers/input/joystick/xpad.c
+> @@ -2106,6 +2106,17 @@ static int xpad_probe(struct usb_interface *intf, =
+const struct usb_device_id *id
+>  	xpad->packet_type =3D PKT_XB;
+>  	INIT_WORK(&xpad->work, xpad_presence_work);
+> =20
+> +	/*
+> +	 * The GameSir G7 Pro receiver shares its USB ID with the T4 Kaleid,
+> +	 * an Xbox 360 type pad, but uses the Xbox One protocol.
+> +	 */
+> +	if (le16_to_cpu(udev->descriptor.idVendor) =3D=3D 0x3537 &&
+> +	    le16_to_cpu(udev->descriptor.idProduct) =3D=3D 0x1004 &&
+> +	    intf->cur_altsetting->desc.bInterfaceProtocol =3D=3D 208) {
+> +		xpad->xtype =3D XTYPE_XBOXONE;
+> +		xpad->name =3D "GameSir G7 Pro";
+> +	}
+
+[Severity: Low]
+Should this override also set xpad->mapping =3D MAP_SHARE_BUTTON?
+
+xpad_probe() initializes xpad->mapping to 0 from the GameSir T4 Kaleid
+entry in xpad_device[].  The sibling GameSir G7 Pro 2.4G dongle entry
+(0x3537:0x109c) added in d1eb0afa9140 ("Input: xpad - add GameSir G7 Pro
+support") sets MAP_SHARE_BUTTON.
+
+Without MAP_SHARE_BUTTON, xpad_init_input() does not register KEY_RECORD
+and xpadone_process_packet() will not report the Share button on this
+receiver variant if it uses the same GIP report layout.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226234013.1100=
+2-1-ckkomis@gmail.com?part=3D1

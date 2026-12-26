@@ -1,91 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305762;
-	b=jMwfGF51k4kKdHiNU7JoAjZfW9paw8UjsMPXXcpvvEoa+kX0FBP32D3FfvloDMRoK6/Q
-	 UHzmJcwvTEwnU95rUFktXqJgQ1lGiru3I3uXIPdo+qe85WOIxY6q92BVIu2oOi5TlMiZ5
-	 v39d4eJDKyXfQ6uVPu5RqOjJIY5phal6Up/eLw7Dgm1fmRs5eVSZAWtYJKP7jccARqcsh
-	 AKkzbKu/2vmyETbVX+ZO1ZB/zr7vvK4GXBPzg0qFcXopc6Gaepoi4KbV/fmePAf3f41ui
-	 lSR8LnRfnBP+AvdYrJro0Kllh2RXj5b5R1nfD+mAfNImEykymb1BaCED0PivYI6N5xA==
+	t=1798305837;
+	b=shhHN7SQKWZRetC6qwqQ8ja7gdJMFE8sWW3delxW6S/oAfxuxkwnJ1u+86yQeXtwg6dp
+	 iz5249gSNA6JbA+FTXBruDzOdAtWST7RzKPJy3s+Q6ef4xg4UDYlXshSmeDveAonysslP
+	 S5dx4zks7q18lg9Y1b5HNrYnCJMTcStpQYWfJ3LEAX1PPd9R4L8DCBkIUd+JPTCdqhrs1
+	 wZPTcOiNH7L0vvLN5Y3xEsDj9SN6AXCsdB7oC2SWCBRR1o6yxScNDS7HgSqGIk3jsZs3m
+	 rvEGqhvWcshaosERkXWv07NdZA5N5EPfHhh9aiPSMd3mfzED2jP8ORzw9UyvOv74jZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798305837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=hD7rrOl2+v8Cmdre5zOrX7BhJKJncxEaq92irx1c8iY=;
-	b=aNZm2476C53/UmhG0B+KNAN9xWxsIXcLBfGuNoJzfS500HgWS3fdRIhtYjeDYydhzjGv
-	 T5S9ud7Sj0ZyZSyDmUT49fZJLdtf+0pL4hel0NB5Pq56kerlndtVzGka7yWLA11KsG5Yj
-	 w7LUMp/v1FUFBvV+mdNGmbc2Sau1ZzQxXGcVkyBKkYNFxCJG72H0t6hbXUcKl2AkfPol7
-	 wCf9c142561x8QpqyI8oBPKgIWeosez8bmD+ZueRGVUItv8ZpHH+qKzlFUxJjE+EumFcw
-	 OLpm+Pr4JLPu4oi9uo3q43MjOuVVRXkc9BnBUBBT8thp8DXlBh4SqKExKZGY4HImk2w==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=agAGisU+o9HFiG4wxf+w6B3/0lro14k5/dRIw8h0jhY=;
+	b=p5sSUT/ggeqo2hV7g1bzT17pMF0XtHJ4VI4ZD/RDJDm5rz612u00WJuCLI1gTyL+iTGb
+	 FDBC5BNQgJybGuUmuGOX7N4m5P9n1gyMkCiK8K9P+4o0772OpRhRqu0vsnuQV3foWL6OV
+	 6Hc6NbpFZcmg+mbEzHX+jbNUFXhVoj3W8otGL0M7iqZlNWggaKIWjvMUigFsnjrgiXeT9
+	 XqW2YZUqB4GyZLginAijcwFlvq5+VSo4VoEAdHw4OfQ8Y/rqJi10rT5Tracd/cAaCbsiX
+	 S3qelplS09SkP0UNCeO8RYTGPv5xVgyNxkotr4koVix0k8AMPG7yjGbypnQZt8vhR9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N6Le9dQc;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxfbZjp0;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6FD606A31A
-	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 17:22:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E6FD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C7F606A31F
+	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 17:23:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C7F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N6Le9dQc
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38d1f92f073so1529510eec.1
-        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 09:22:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxfbZjp0
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso1825641a12.2
+        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 09:23:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798305761; x=1798910561; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hD7rrOl2+v8Cmdre5zOrX7BhJKJncxEaq92irx1c8iY=;
-        b=N6Le9dQcbOByFJm6Xk9dVG8XkAefv2LdL7RhAOhd0qyceChLowfDz2SwRkYCIvIkjD
-         zJVAgi+u9r3QWnNc238mt2iSGsxnTor9g9+vW4CxjPB3NzQDduYxmIdMz1FKhZmSqCUA
-         j7/v7HEjZ1H/xLqDW2CQe0nKa/4oJ4B7ET/FQ3qvcbmTL5IYMaI7vH4+ilgqXvHiGjDW
-         LCf5fCYETD3xGYYVEI13cvl0mhLt2S8W8NjyIpNCn13qHH1jExQTaQbq1YU2sXBUEOdR
-         RY2WD0056rybqOcrvLJtMnb+x+Vp/BycVxHgevc/poisIM43Kt8MC/jih5wGDSRH8SyO
-         ehRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798305761; x=1798910561;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798305836; x=1798910636; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hD7rrOl2+v8Cmdre5zOrX7BhJKJncxEaq92irx1c8iY=;
-        b=tvQgxoRkORJBSJRR834rJoZypk6MsoENJxqziH58Cb8riDANfmTyHLass5ZWHVGSaa
-         vHU1jsuE15/11FG+vJs1+Eveyjnfu0bTB4DJLCZE4K1CWjEYH6EOWoUW9TTyE98mvodH
-         dTEn8X+cA0JA9uxvRKT1SLLJvIvlB+QVPYSQ9hf8OmqV5TfuOHO/ZgIRmFMcmYSKXhve
-         61oG0l0xpohkTmgtLB2pnhohftsic9ZwmSplp8G+R6gmMkvXNqXyaznZyy1zqLBL8Re7
-         Nn96VmBHFF7pWs4oj5hutzy8JY3o5PbTnxyHC8sRsjoiZdzU2Jqiu8x+57Bw9VSHQ/Io
-         3KNw==
-X-Gm-Message-State: AB4q+uFtKANE3nB8JbbTrOyO3ibuxdMF7BMSpx6aROkJRMhTMxhJcfu9
-	cz4t8g41WiXo64O9KZoILz5xyNhrkl+qCBYCLFVwsQ0t8qjvldwYsML2VzkkG/Gu
-X-Gm-Gg: AZFdTZfnZDLbw9aub6ElnJJ99GAGk7S+54ET0IE5HHME3Xmxdv/6o1/Zh+GBiA/Pg/9
-	CRHaaO82l+L/ZusZ5lMKMk8AGrrqgwKykFQLoR76ocbqYn5BGdRpC2FbMuP2OvIetxptNCMy37y
-	qhML9QOZn4pnaEevlPbb2NjtSZkmIuBTqJgEaI1tf4pJy0UV/rmLy7s00DVpKJQF4TC29u62cPS
-	hMJ7BOmR/xhmJQI8clfKEIXWZCOE/7JwDRGoIhKfzb3UeSWVUzt91pvEHIpHK6lr4zyrcKAPeFw
-	T3T2bW8wfl8x4MLoFpwhQSgCaSgvR4qm1uSrr946wYma5Z9jAJD9Sb/yXYxxSp2YC4QIpk+iK12
-	i3axR7+taJyZYxtnCiaWuDEHsTGakxlbn8/1c1YqgLDqA8E4T/pS/TriKLjNqILOUoQ1nRogAGI
-	2EoD9wUQ0Nk9VX1YMBMk75vB2I9WhU8MN+5O3sPNcCy4ZsQEVh81ScRtQUTo9+swMCcalhpAkUG
-	n3ViE5i8o687ZQiL9B1jyIqT1JLltb1PYB78mG02IB4Q5xsqlapbESXygIzqG+5XZ+IUyO1IlXQ
-	C7V1QiSRaA78dbksfLPRmdfl8b/Xjn0NV8/wpWzfoZtQeJyUfkLRjodqBpkVtgySx9HgHPGkFaF
-	4Dd3stVLD8jbEQIXw3b1W32ZjblPrw2A9Vs94CO6HShuYiFBk9Q==
-X-Received: by 2002:a05:7301:4206:b0:386:a75c:4a78 with SMTP id 5a478bee46e88-38ad4b287d2mr17776269eec.15.1798305760663;
-        Sat, 26 Dec 2026 09:22:40 -0800 (PST)
+        bh=agAGisU+o9HFiG4wxf+w6B3/0lro14k5/dRIw8h0jhY=;
+        b=xxfbZjp0fRgFOWvBZ1T4rBiYbtCGZI83Yd3BF+OGJGhZq8L+7nxSPtPkviBX1+u1/0
+         N1UI1d1IgRZ7Zdr73oSYbg5ZMBEY4t3lOOwTN69K1NpkD4UDMT8a78eX9+ZC4BWIgt0Y
+         JAgjqaeMU2S8c2kLhfxaJpgw2SfTiMoTDVebgno5j/ZyIf15/JxuZ4Wqb9O1CgnTe81/
+         KpRsZctZ8b/SjAV5CHx41cWZ5TFHD+jRxQz39+zi6ZqlpTy6XVloACsh6UDybNIlRU7l
+         q8wpHq91HcCYoyj8zSkRh1UyerZuaTetRceyTO+U+1xYMO5+wCXHyF7BFoRXsKLvLT0g
+         Uwvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798305836; x=1798910636;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=agAGisU+o9HFiG4wxf+w6B3/0lro14k5/dRIw8h0jhY=;
+        b=dLCRj/+yx0DP3R2t+lrTC3qXI8l2MH0UcQ/tVc5bZB8FAdao+B0Pzgy+vXewRZrOZg
+         sRPffMDNXGn3GYKHmJL/LCwEXP03DKic7jodq6KZ5+sRG7A4X6uKrlwoHLxt1gOlR+yX
+         Sh1M8L/l8X3M5rwA3iBPf27tD8xhBAM3SzpVbDPNNlIukxYSwbJbcOTvvz/7uxvW5PjJ
+         AaEae0InqMH9AAbPooaa8bpLDVZW1wzq9y0SJT1iQYfD8gynT7l9Ii0tfLADIaQSoQJX
+         HehAzqve+RUy50i2kB+OmFb9njQd+EAMb381hwxpFvcLV6kWBE54CLMax9RWYmZ+uUvp
+         dqbA==
+X-Gm-Message-State: AB4q+uGTHqH72HGOjdoIAbZu/Ke5Ij3stkI4sG1Prs3i+g9ZoC6bOTJW
+	8Gj+qv3eNvoK0nY9mKn9tBpu6AJ/nU1HAkL8M6s7/ovODV4OtK/v7emf
+X-Gm-Gg: AZFdTZcy4Owi/U+1GWcm1wtSEMdX0foprx6q1OHg8PjNFKO3XkDo0InWNF5Llp0JD0j
+	SKhPHQoFhX27SI/0VhijuSb4jomZX9qqAH6arFSRTHXwyv6Ry3aYuP7Dga1KDLLrewZMzv2YOh+
+	DTMV6jo2mq7TZLdhHSWz6Df5tZSibuHXuuIUBBsQqpRcy9ibXDGC8Hj4ekFgCqkSR3NkxR00afg
+	6c2nyPtmlq305g8dqillQso5EF+U+IgCNHi8iELjlkTtafEqt3zYcJso90CbM0R1MEJrMQK5VXM
+	As4HoTu2KUp89tYvH967Tuz7/7ggciaLJhKPrOrIdhQTGat2uFoqBHEBRquhY6UK2Rk3FwLgBxw
+	jm1yhjbvo5OnSMvbtlNkB9IObcoW/1YvlYkrn1G4ClfCuAlnvgzEPqsgpfBiP8vc7tds20JbaXq
+	HzQ3LzUaqFO11Z+1gFn/FKZjnG63H7PIxSOvIeHgER3m6ycDHLqWnlK0Sp3p/N5ps9tx6Tyb8FB
+	94lhAejuboYNPsdKeT1dtl0czH2JFw9k84K0t4JWj8qccI8Bs6E5sbgR5XPUkQUx7CwTlx3p1Yj
+	9VwnrE/p2/zla3LlHRwefOoeJiTSC2WdBtW39fvRip+AYHK+JjubTbtG04ZYWnqH+ZM74wQjKjZ
+	poQZczks4VNTvprXgndVrIZ0Ad5IXPcrsJYnLW8k7RMUSDHcg+A==
+X-Received: by 2002:a05:6a21:8b0a:b0:42f:b585:c6d1 with SMTP id adf61e73a8af0-430dd41a982mr13841191637.36.1798305835815;
+        Sat, 26 Dec 2026 09:23:55 -0800 (PST)
 Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm12669918eec.21.2026.12.26.09.22.38
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d153851sm17434765a12.19.2026.12.26.09.23.53
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 09:22:40 -0800 (PST)
+        Sat, 26 Dec 2026 09:23:55 -0800 (PST)
 From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: linux-input@vger.kernel.org
-Cc: Aryan Sinha <sinha.aryan03@gmail.com>,
-	Nikolas Koesling <nikolas@koesling.info>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Subject: [PATCH v4] HID: pulsar: print errors with %pe
-Date: Sat, 26 Dec 2026 22:52:23 +0530
-Message-ID: <20261226172234.4666-1-sinha.aryan03@gmail.com>
+To: derekjohn.clark@gmail.com,
+	jikos@kernel.org,
+	bentiss@kernel.org
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: hid-msi: Use str_true_false() helper
+Date: Sat, 26 Dec 2026 22:53:27 +0530
+Message-ID: <20261226172347.4747-1-sinha.aryan03@gmail.com>
 X-Mailer: git-send-email 2.46.0
+In-Reply-To: <20261012154537.42113-1-sinha.aryan03@gmail.com>
+References: <20261012154537.42113-1-sinha.aryan03@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -97,126 +101,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-%pe prints the symbolic errno, which is easier to read in a log than the
-raw number. Convert every print in the driver that logs an errno so they
-all report the same way.
+Hi Derek, Jiri, Benjamin,
 
-The prints that log data bytes, battery readings or a byte count are left
-on %d, those are not error values.
+Gentle ping on this small cleanup. By mistake I had sent the same patch again
+on 16th October, please ignore that one and check this one only.
 
-Reviewed-by: Nikolas Koesling <nikolas@koesling.info>
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
----
+It is still applying fine on next-20261221. Derek, I saw your v5 series is
+also changing this file, so if you want I can rebase it on top of that once
+it is merged.
 
-Notes:
-    v4:
-      - rebased on next-20261221, v3 was not applying after the Akko mouse
-        support got merged
-      - that series also added one new error print in exec_cmd(), converted
-        that also. Rest is same as v3, so I have kept the Reviewed-by of
-        Nikolas. Please tell me if that is not ok.
-    v3: https://lore.kernel.org/all/20261107162419.9051-1-sinha.aryan03@gmail.com/
-      - move changelog below as requested by Nikolas
-    v2: https://lore.kernel.org/all/20261106083419.29334-1-sinha.aryan03@gmail.com/
-      - convert the remaining errno prints too, not just the battery one
-    v1: https://lore.kernel.org/all/20261104150055.33028-1-sinha.aryan03@gmail.com/
-
- drivers/hid/hid-pulsar.c | 31 ++++++++++++++++---------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/hid/hid-pulsar.c b/drivers/hid/hid-pulsar.c
-index aaacc0550..32ddf3c48 100644
---- a/drivers/hid/hid-pulsar.c
-+++ b/drivers/hid/hid-pulsar.c
-@@ -156,8 +156,8 @@ static int exec_cmd(struct pulsar_data *drvdata, const u8 *payload,
- 
- 	ret = hid_hw_power(hdev, PM_HINT_FULLON);
- 	if (ret < 0) {
--		hid_err(hdev, "failed to power device for command 0x%02x: %d\n",
--			payload[1], ret);
-+		hid_err(hdev, "failed to power device for command 0x%02x: %pe\n",
-+			payload[1], ERR_PTR(ret));
- 		goto out_unlock;
- 	}
- 
-@@ -172,8 +172,8 @@ static int exec_cmd(struct pulsar_data *drvdata, const u8 *payload,
- 		spin_lock_irqsave(&drvdata->raw_event_lock, flags);
- 		drvdata->pending_event = CMD_NONE;
- 		spin_unlock_irqrestore(&drvdata->raw_event_lock, flags);
--		hid_err(hdev, "failed to send command 0x%02x: %d\n",
--			payload[1], ret);
-+		hid_err(hdev, "failed to send command 0x%02x: %pe\n",
-+			payload[1], ERR_PTR(ret));
- 		goto out_power;
- 	}
- 
-@@ -307,8 +307,8 @@ static int read_power(struct pulsar_data *drvdata)
- 		if (status < 0) {
- 			ret = status;
- 			hid_err(drvdata->hdev,
--				"%s: failed to read status: %d\n",
--				__func__, ret);
-+				"%s: failed to read status: %pe\n",
-+				__func__, ERR_PTR(ret));
- 			goto unlock;
- 		}
- 
-@@ -332,8 +332,8 @@ static int read_power(struct pulsar_data *drvdata)
- 
- 	ret = exec_cmd(drvdata, payload, response, CMD_TIMEOUT_MSEC);
- 	if (ret < 0) {
--		hid_err(drvdata->hdev, "%s: failed to read power: %d\n",
--			__func__, ret);
-+		hid_err(drvdata->hdev, "%s: failed to read power: %pe\n",
-+			__func__, ERR_PTR(ret));
- 		goto unlock;
- 	}
- 
-@@ -425,8 +425,8 @@ static void power_uevent_work_handler(struct work_struct *work)
- 
- 	ret = read_power(drvdata);
- 	if (ret < 0) {
--		hid_err(drvdata->hdev, "%s: failed to read power: %d\n",
--			__func__, ret);
-+		hid_err(drvdata->hdev, "%s: failed to read power: %pe\n",
-+			__func__, ERR_PTR(ret));
- 		return;
- 	}
- 
-@@ -598,10 +598,11 @@ static void pulsar_init_work(struct work_struct *work)
- 	}
- 	if (ret < 0) {
- 		if (drvdata->type == TYPE_PULSAR) {
--			hid_err(hdev, "failed to read device info: %d\n", ret);
-+			hid_err(hdev, "failed to read device info: %pe\n",
-+				ERR_PTR(ret));
- 			return;
- 		}
--		hid_dbg(hdev, "failed to read device info: %d\n", ret);
-+		hid_dbg(hdev, "failed to read device info: %pe\n", ERR_PTR(ret));
- 		snprintf(drvdata->battery.model,
- 			 sizeof(drvdata->battery.model), "%s", hdev->name);
- 		goto register_battery;
-@@ -629,8 +630,8 @@ register_battery:
- 	    devm_power_supply_register(&hdev->dev, &drvdata->battery.desc,
- 				       &psy_cfg);
- 	if (IS_ERR(drvdata->battery.ps)) {
--		hid_err(hdev, "failed to register battery: %ld\n",
--			PTR_ERR(drvdata->battery.ps));
-+		hid_err(hdev, "failed to register battery: %pe\n",
-+			drvdata->battery.ps);
- 		drvdata->battery.ps = NULL;
- 		return;
- 	}
-@@ -653,7 +654,7 @@ static int pulsar_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 
- 	ret = hid_parse(hdev);
- 	if (ret < 0) {
--		hid_err(hdev, "hid_parse failed: %d\n", ret);
-+		hid_err(hdev, "hid_parse failed: %pe\n", ERR_PTR(ret));
- 		return ret;
- 	}
- 
--- 
-2.46.0
-
+Thanks,
+Aryan

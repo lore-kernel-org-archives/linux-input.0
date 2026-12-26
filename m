@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798328433;
-	b=ruydHX4EfEIcwy0ZlyvgVlrrvgRu0t9+G/vzmI6FVASj8ZhblDafASiC6Nlii/6qEl5Y
-	 Rjof0jPB1evF8yba6dK3xM5zjJurYvm+K4hiQ+8Bl1aJcHW3l3hgw/G0j+x6x8W6jvPkG
-	 LQnEG5xhvx8WxDXNMvGObY8QPSTOzMsg0uw4P6cOn470ALwORw9nqMYeYl0q7cJK3/FVJ
-	 ewfcj1HJWSfsmBNNKCHCixnsgPKmCw1ocmm/Qrg/UVON58ru0C1SHovB86gJDbKtl1+JN
-	 W5NqzrEDiKVqzzzTZMBKVU75dkCzI3HgcpdA05kyEyIM8ADgPzlUGwyVQJfXFCQOIJA==
+	t=1798328477;
+	b=yffyfifPm7JJK47cj/y1lZJp5yIkhUvF+ZzVFIGjftgCammkrm8iepvFecWXiEPgnewC
+	 mOJLkBybANgLWiVO0yz1cm6LEF1Bm6+3mqLeMOZNiNu6mxd+MorjXN/2LwAzb9iN1N041
+	 tnvJwzhhzQoCjB7hrXbS2IZAt4cdMd+FFz0+zLUfXSlCW+9KwM4fwk1YB36GkWir+nmlP
+	 bcEYm6RN2+xlK9nSt+ae7cExLhUwRhWapG4oVwakcxGi04tjdI90HipMT6Nj+jYlwePZL
+	 kaqPUd/RoCV/uZXxfgxCZIGLQUIzoRHXOJSLicl3BjYvm9ZYcztjpZB2Kwx4Fo5ld9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798328433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798328477;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=cvnmeLbcFwlgqlF6HhjmerWJ/LkCcdElh81gsrh6jVc=;
-	b=tEfy4srlc1TDiANIBpN1lNVUe1uNdxA/nB9N1Hvd3/Y3Xp1DOfDAl5VsQWuNGIRr0Vw/
-	 EtbojsD0/jSXuGq+U9yeJMPXxjXpjS/TuoBLvhNwPmec6s7+h14ZXRSO/VTnP7BZFepiZ
-	 vcLyDyQ+rJ+T4kjP9NegqH7MtO3ZVi90oRxkCayuwsKSCBYXp0J9sq2pEeLJ/NHRlz3AF
-	 sbq7zqHzNWOAQDTyuHGJGiZwl3bSw/Zfaa2ufKbfvC/8xE7D5t+ER3uxHJONCNxFA2MMj
-	 IXiNEk8QZHt4M3b5XQzD8lKfBn9kRsFrfkLJuyHITSvtwvNamZayvpLnQHzbvdgzmYA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Date:
+	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LGDXupVatMhw27A052y7i0iPu8W521BGjuO5nHbqXQs=;
+	b=NPG6yT9REymFWtw2Yln2R+FXChiiiPSPDPeQTkDLU88oMZM5dfNrNybEATihfFo0GyNq
+	 uL/p6FY7rzQeXEqNHycqEr8u2aOlec5TNPq6z/OclSucdwGOSFvcShMdAZewjuByuwtPN
+	 1EOlkcdEFOvL+cfWlN8Oeh5D5w8+8evOpwq2tGsX9hiaSLC76NFCoSBCFAEIWbhBNsPWc
+	 kVoyj9IMFtCylb41FCOE/izYfsMxv0N04me7b9PwTpNjZNUCJXcSDOMD4XFgXB/pk0VgN
+	 uCQ5ebUFZuJ6AY4nPPriBvtfBjALVIrdjuajGWT19df9tCt+BDhh1TF1kM01aVAxrwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="HTNHz/YW";
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZQWswBS;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F94606A31A
-	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 23:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F94606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AE5606A31A
+	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 23:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77AE5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HTNHz/YW
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f154008758so1398011f8f.0
-        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 15:40:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZQWswBS
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso7162774eec.1
+        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 15:41:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798328431; x=1798933231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cvnmeLbcFwlgqlF6HhjmerWJ/LkCcdElh81gsrh6jVc=;
-        b=HTNHz/YWYps5VezMqiKLIkxri15/WJfm3Pp2ZI4srJQx0JPKgXFl8qwLVwDDmfGt09
-         HsjPhF8/BsOu2gzUogT2Wkn8mb2UhW11KEuncQz7gVz+pz4nU9T7595Hb0svfzWqc3TJ
-         iRCTY64/08tK0qs6zLjkZIWjl7mUA5MNKSeSGd3C3Exu9BmhAGy2acvfgKC+vaCXe/V5
-         UPVbxhjLfCWCBWrDbZPhBGPSo0KJTe/MIEe9s82TvDwrwq04QkUVMwxt2DVFCZP19mxY
-         S6yABxtCb7uy127d3p0wN0ljJfwDjyF++sX2dn2DtOW8xpvUL2YC1r+4xIIUFyCVxv05
-         dt7g==
+        d=gmail.com; s=20260707; t=1798328477; x=1798933277; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LGDXupVatMhw27A052y7i0iPu8W521BGjuO5nHbqXQs=;
+        b=qZQWswBSUAngIT7vqMBMflFXU+q8gsLpLpUiCBB93fvuH90w01E3FL0ky/XSZ//nV5
+         wp+ZFJERNSNXiPhJxa1RIgujPMsoBxhnBVgyvB5cnj7fSj6W1SSsgjyuDtp4RNaWBADc
+         wKjqWVxRsZJ3SPjjEwR00BQBj7pLS+q9XZ646jnhWlg16blk09v9DdiXCOcX7/ebREWV
+         kYdEQYPJ5XGZQff1Po+7veFWnvCayK1046FJgebcg49tioLkHhYYrA+fUnGvZw97yrBu
+         /7ARU2I88PloVPCtVDw+g0nL/CYByiZK+tpKyvId67ZeeKVgyEahGTFZeEQzB8NOchy3
+         dq9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798328431; x=1798933231;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cvnmeLbcFwlgqlF6HhjmerWJ/LkCcdElh81gsrh6jVc=;
-        b=t5eS7QX3AW2RinGwB0iiaWG0OMv9iPFw4x/3gM9SBP7EPuZnwpP3qNftMScVQKxkcW
-         jEKaGy9YvZCkRYwdsEqpBNhY3k30z8OtZ34HJjbSp4MC/wpYX0VGrbK5akFJ8YWfuj1A
-         ws+lgZ6QT5AmaUF45q/6ZrFEcGFskRGSf3yCFXO47vfGxxI2rMtDRfytoP/6Oy1W8Pix
-         xf8W+YUFwKoh1Rfa38REzANkM9yXhLVVQlisP3Rz993H8AFFlREKYBo98ryKoZSzaTiT
-         3KYPVQmcCCAQD5kVJy5MEzYtlT4hvPczFj+/T70mEaWMrRO6sryBEgEtlfAUSlVK0ZU7
-         rqcQ==
-X-Gm-Message-State: AB4q+uG6MW3zikikpDMY/6b9kfMNmLDVVHTh6v7k5j7AfywFKgK+vqgf
-	FeDF494ha8lbNTJtu5MNOjufLm6B4Yykj5x3KPiCInW8dcaaMG45ype7
-X-Gm-Gg: AZFdTZf43TSv7y32/PwA4IkEIgGo/LC1hkX0nNczWMUjv1hibqlMAUFjPKQ3Re5wPO/
-	eW4VrB5Qrs8BI1KO4qm8JkrU7GaWYXYquo+iebz1BKdzSRb1P1/CCpmUV9o3UNPAEZmNhg3gBDE
-	pSWWZD+Dg1UN5tRwDjZMxk0ItyahCybzb82eetSs/Vube2c6prbOvVpLzHtsD4JXcc/uxFwAbU6
-	wmSbrpAkCss7JigBFBucQ1Rv7KvesnEjXpWxdMiZ+a5D5PIfd2Kqy+RnEQvHIRplwwR3IfTHkKw
-	J7UgNX+j3+WnSuCMPDiQEUrWC9L/kOWCzm/TzqIVbxPS1yvLqzsxgFcYVUqLdr2gMY4TnFiLy6z
-	urgpslsNe/rVGJpfV9Ad3fjJympJ4T726jzo0mrTKN8S/dy9UirKau98C429d2326AgLvJIYnkh
-	9YmdvWgYaQ3mQcjR7YGgMJj3TLvb1DNS8WczPju8Vhj7i+mOuSr7uHPeuu8lgp+g39A6j286DZL
-	kw4lX160LY+Wh6WzRP65S7h2yibTtLq/DkVPu04AhsZdUFn0wbCg/uSM2Vk+Flivz4pu1b0CMJO
-	0RfT6Nav/eVbbovFMLU1PouDye9lPM0f3jdCJXxevoc3/3e5JtfbhXaNyH9QSeFQgDILhSC+wU1
-	z0UQkX44ZtA==
-X-Received: by 2002:a05:6000:4a12:b0:4f1:3640:a85b with SMTP id ffacd0b85a97d-4f13640a991mr24552902f8f.39.1798328431204;
-        Sat, 26 Dec 2026 15:40:31 -0800 (PST)
-Received: from ubuntu (adsl-210.109.242.92.tellas.gr. [109.242.92.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm25652263f8f.36.2026.12.26.15.40.27
+        d=1e100.net; s=20260707; t=1798328477; x=1798933277;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LGDXupVatMhw27A052y7i0iPu8W521BGjuO5nHbqXQs=;
+        b=SOx+E/TiTmrI48N7Thkvs/1jGQfuDYYPpWh2CueGnLWNhKkfg9Udp558Obo6SIn7pa
+         PkwhVqfCT3+r/saVqi9xoaYEjl5DEU2WvkaBoUsoGDNDJXO8WA1Rn+Qt9o+3/cr1LJLj
+         6UJc+NjbwWovYRp6QahdF9CeZcUGuGD5utw5optBE+o1sdob/lvn45qYqV2iRG3h/eFU
+         k71j4KhgH0FDKf9a1Btv3TV1CadVABK/7ZcR7BJ7buikguj8MJfrYOoVnkGg6bUqdFhH
+         mvIQdS7bryXbkPCxBguywhe42ULDQjuj5cz+PAd6geN3uNQg6F1i/CimTUY9vx6QB+Ba
+         GgEw==
+X-Gm-Message-State: AB4q+uFI8mzCvqf8IaZNdB1tTI2oa7XsGg3OSLoL5y0gp3l9+KMxQfej
+	eeHcFcAALa6qjKvCAvEDvGeSIWSfQ/JgzblS2mPA6Lv7EqlVjOyVUQag
+X-Gm-Gg: AZFdTZfWyq99vP6lo9QwZHNGc/Up0YBdP3D28Nh+ueUhNqbjTqIBdbkdjllwm6DBRYE
+	KJOyjmtiYPZCbnNMm9RrofY3csQObWuKnc7GAa+DmztOd+GBML0myn/26YkKDL28JNhAfkXQYNd
+	KrjaFws8uPT/etCS0fLJ6KheiuUaNvUXRL+EweO1wukaf34+s+QBJciM+UtL/JqReYiqmawbuMQ
+	gEKkh9rfurRPx0G3FEg9wYxVognFvWudLCbFZpjDIQ28tJOMQGdHBjZvsevSEIolRKSytYeANS7
+	JWujOx4ZsOxrme31h3h2uk03Sa8/AK03I3Ymqe5XKp5/bxvn6E1GzHveG7c2j0uJ/aUAuIgSu1T
+	ZJ3loi4xcBAUWZQ+TzBNwR2ym/QTKIVHbvNwC7R38TPaY8ERlWKniM0NE7V1/urcyR0N7xLIuCa
+	RQ6PYMwbdtjqXCgqlBwNby4L0ToyXRFk/1tZeXHWJzBm/s/mmeEkTkPPWr+5m3YP0CShF2zDG2z
+	fBmJOlnv/edPtaeLdy5hiDR1mQzH395iPDhEGzkqaCAapsSXJO5m2VFV31aNgn57xMBIHt6yQTZ
+	Ce3NYlSvyeGFynnWHfjF8YomEFGzJs5vnm6I0HMKxhM7e6t2JBM33nbbKFikG43SlxydoaB3eFH
+	G5uXXY0FXYc7ut35lJ8dSRnXDMfIjPX8UawyZN9j90W+xIDq25fRqN60474HKdoTAa02/+eiWiW
+	KTlXROUgZRJnBYTHIetCB6U4z2pZwjgO4z4nKNS4Nb5+15EISyM7CQ+idjyWHwnywGutJ8hnAyI
+	WeRCc28gElVPCJG3TkH5nrhvuyjx8pGigjdfo35egY=
+X-Received: by 2002:a05:7300:4349:b0:38a:c775:11b8 with SMTP id 5a478bee46e88-38b278484cbmr22053718eec.7.1798328476598;
+        Sat, 26 Dec 2026 15:41:16 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (200-149-63-10.user3p.vtal.net.br. [200.149.63.10])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm29008806eec.27.2026.12.26.15.41.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 15:40:29 -0800 (PST)
-From: Christos Komis <ckkomis@gmail.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	1971701189a@gmail.com,
-	johncarlo.b.austria@gmail.com,
-	doublej472@gmail.com,
-	Christos Komis <ckkomis@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] Input: xpad - detect protocol for GameSir 3537:1004
-Date: Sun, 27 Dec 2026 00:40:13 +0100
-Message-ID: <20261226234013.11002-1-ckkomis@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Sat, 26 Dec 2026 15:41:16 -0800 (PST)
+From: Gabriel Aguiar <gabrielaguiar96@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+Date: Sat, 26 Dec 2026 20:41:13 -0300
+Subject: Re: [PATCH] Input: xpad - support the trigger motors of Xbox One controllers
+Message-ID: <20261226-ff-trigger-rumble-xpad-2@gmail.com>
+In-Reply-To: <sashiko-outbox-289293@kernel.org>
+References: <20260731054159.1982164-1-guillaume.casal.42@gmail.com> <20261226-ff-trigger-rumble-xpad-0@gmail.com> <20261226-ff-trigger-rumble-xpad-1@gmail.com> <sashiko-outbox-289293@kernel.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -97,72 +98,19 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GameSir T4 Kaleid and the 2.4 GHz receiver of the GameSir G7 Pro
-share the USB ID 3537:1004. The T4 Kaleid is an Xbox 360 type pad
-(interface ff/5d/01), while the receiver uses GIP (ff/47/d0). The table
-entry for this ID hard-codes XTYPE_XBOX360, so xpad drops the input
-reports of the receiver and sends it rumble commands in the Xbox 360
-format.
+> - [High] input: xpad: build fails with undefined FF_TRIGGER_RUMBLE in
+>   xpad.c
 
-Check the interface protocol in xpad_probe() and treat the receiver as
-an Xbox One pad. The T4 Kaleid is still handled by its table entry.
+Thanks. The build failure is expected without the series this patch
+depends on (linked below the "---").
 
-Fixes: 854d2233de0a ("Input: xpad - add GameSir T4 Kaleid Controller support")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Christos Komis <ckkomis@gmail.com>
----
-v2:
- - Check the interface protocol for this ID only, instead of using
-   XTYPE_UNKNOWN, which also applied the unknown-pad module parameters
-   (Sashiko, John Carlo, Edward)
- - Mention in the commit message that input is dropped too, not only
-   rumble
- - Add Fixes and stable tags
+> - [Low] input: xpad: trigger rumble scales to 0..127 instead of 0..100
 
-Tested with a G7 Pro receiver (bcdDevice 1.47) passed through to a VM,
-with this patch applied to xpad.c from v7.0. Without the patch, the
-receiver's GIP input reports arrive (0x20, 36 bytes), but xpad generates
-no events. With it, button and axis events are reported and rumble works
-with fftest.
+The range is a valid point: the GIP specification defines the motor
+levels as 0-100%. The existing code for the main motors has the same
+problem, so v2 will fix that in a separate patch first.
 
-I do not have a T4 Kaleid. With both devices emulated through dummy_hcd,
-the T4 Kaleid works as before and each device gets rumble commands in its
-own format. The unknown-pad module parameters (dpad_to_buttons,
-triggers_to_buttons, sticks_to_null) no longer affect either device, as
-they did with v1.
-
-v1: https://lore.kernel.org/r/20261209003950.23093-1-ckkomis@gmail.com
-
- drivers/input/joystick/xpad.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 86f4e756a7fc..db11dd5d6ef5 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -2106,6 +2106,17 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
- 	xpad->packet_type = PKT_XB;
- 	INIT_WORK(&xpad->work, xpad_presence_work);
- 
-+	/*
-+	 * The GameSir G7 Pro receiver shares its USB ID with the T4 Kaleid,
-+	 * an Xbox 360 type pad, but uses the Xbox One protocol.
-+	 */
-+	if (le16_to_cpu(udev->descriptor.idVendor) == 0x3537 &&
-+	    le16_to_cpu(udev->descriptor.idProduct) == 0x1004 &&
-+	    intf->cur_altsetting->desc.bInterfaceProtocol == 208) {
-+		xpad->xtype = XTYPE_XBOXONE;
-+		xpad->name = "GameSir G7 Pro";
-+	}
-+
- 	if (xpad->xtype == XTYPE_UNKNOWN) {
- 		if (intf->cur_altsetting->desc.bInterfaceClass == USB_CLASS_VENDOR_SPEC) {
- 			if (intf->cur_altsetting->desc.bInterfaceProtocol == 129)
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
--- 
-2.56.1
-
+Gabriel

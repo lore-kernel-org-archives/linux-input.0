@@ -1,66 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798326194;
-	b=ySRt7GZ8EkzDzGzrWPMUsbHmc5kVPZsixA8L5tGAKILRItc1P62cDXEXyIl8bI5RmEAf
-	 oZV5JrjIyqcAnvslvu36wB/s7Y2Vdgzp7QNTOQRh0ukS5GWUrlx5WZyIzr9EqFDWz9JBl
-	 Rrd5d2h3hLjFEztRvcRsk0QHY/4VhuiBxK0be0ieCXK4tLGr0Z4M/4Y/N6eQUqCbQqsoY
-	 Qj3Srr1oXFbD4Fsbnq+j1mAL8m02W+aHwG/s59E2HEYMewishHXsIqvZrkmRlahCgXNBi
-	 kYJDXLbg5CDsZO/7XlFucHcVmyHwID3x+fktLz+22hElzNbbzGQuP9D7u+vL53PXf5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798326194;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=sOZRs/eRhyrVShWl4H0a7mfMUYibON72QMibkTNgAY0=;
-	b=P+4smBEvD5dcJ24XUCNxXrPUQN4Ck6WsIj4g63fn+I30rEvsf9aeRIOSV+H4lOQp/ufd
-	 TnHMOtyzX4tW2EWS5K+T1xKMBFEpLv7qhtnW1UGLsLhRCbmpxU/qaOpvy772jKMeVPJKB
-	 HXR3aAtEYtDaS4P2zU3qBSmIAWUlP3YvX6861iD4a/U6kOhMTDD3Zlws7LV2Td9kL6AzA
-	 rAzJ9G+KL4dIy6H0NBVX5OctDFjiqyzvXvvSdzHvXhkb2DQPuyqgC8mDdciYqUtNv+p5P
-	 dIYUpAT8nimoAl6/Rck+V/s8RJ5zRm4YzGO6kHQ0Zv5FMSxn4PFNiVHswrIK2oON1BQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=o8PTMsCI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798326243;
+	b=LjewuGyCydNGzoGutQIYYgBMSRj8tRqjfCSMHUPP74WNemI3AhcV68EV3pPlLnDZWcCR
+	 g81gJK1k3UOd+/6Qc1bGLwUqXtF7UCY+SZXOk4QShYY7lhsuoMb9TV4kGV7jwGvrQwDmd
+	 4zrrVLuJuekJEVcsw1WpHfNn251Yn7StdGXJE8ynBKiKo+k39JqwtzcKoowNmAYCTXrgx
+	 kIqXK+GOs9RSfD8ZVuyKxJcDsvYVA/eqprhDkvTy06W1BCyiHEXFGidGTeJpbAXM1oo1J
+	 Pc9ppf8ESHstF9kLca9tixtQsL0miIqOw8D9owFLDtwCjrnY5F/1Ke/Z+qiLOmXHXDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326243;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vaTPuT/v5P45zoHdF30pO/NOPcNamdnndcMIFTsyM/4=;
+	b=f4eZf1UtWokZxYIkuvMCDwjZz5NsU+Rl3z9xFv2RvDQgGwRGJ2hyZkEKxkuTa7z75qGk
+	 eJqyHng7d5k3fvlf+rh9ecirHuDAIDmwUyVIF0IhBD8is6Rs2FdNT8/zSckP9hQ0J1Ics
+	 sqzbW4wklDMfbMa0Qqjwp1UJFnQ1BeVk+hmEs2xWKMxvQvertBfM7UwocPhdJTjdozjQA
+	 s+SB3mzNGxVCGD9+xCsbnUpg+gtPoup5ltjLUt5IJYaIPWHgCyI5HawTefUYJISFPBt7y
+	 w8FteGXQGfKjMqpbKuj7gFTM5jf0xY01CXKoHQknVfpEEKFnGFbo/XfRboJdvYrHgIg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eoAXw9xF;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6C1606A31A;
-	Sat, 26 Dec 2026 23:03:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6C1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE31606A31F
+	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 23:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE31606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=o8PTMsCI
-ARC-Seal: i=1; a=rsa-sha256; t=1798326173; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=aN1YRhSsr97jXZQp8lkDlYv/nC+bCb+8vz7fLV/Udi+CxPjT7AjGyLhMwB5pl/Nsx3m5WsWiz4KmdFcD+JLMlO1ag/jIRwP9jjLIC9NxO5r+FbyymTzE6Li/dVw3ej7wKq1hjE3QgYRx5iYcpHamsPshVxTHDElQcvStVzBB9d8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798326173; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=sOZRs/eRhyrVShWl4H0a7mfMUYibON72QMibkTNgAY0=; 
-	b=FfusTxVu87EaMuU5FxbA1hfNK/koEV4a1BQLX3uHVCGN8CcbpHa23f5GhzUN/rMaPjGYn0KSPaM40WdVMPSVQrWVJyeaPbUsqOLJFbfzWh17XCqP/klu2973nvqPdFbSKp+Ke0nX1SVYxtw8qwGEyLqrITw283tZAR9/QZGlmWM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=o8PTMsCIGrspeCMkrKd8Cnx4wENqN4YOM9qX4f+80RvlgA6LcOdII49mtSZzDp+KLV/6DyfyJdU1oepIIcH+McJEIw2ZXxXOisUj6MlC5JFq0JDIwL3XI4DI1j3y3sJ5qae3gurERJD+mHo06LL7rGvfwzJhBY+dDXS0RSWpjYZ7F6O1/1SB26i1e1XsfplX/8c6CMGHa6swjTRm0oNv/Xb192wjmBxH0I7qlWLmCoduz6bu59gaJaPEA/vf1VXIucF7PZ2pZQrxoZB3t6YJYmD/Ry8MVy7WsfKkVqkPagYU8yv2R/TJyfl6EnbgA9QiCE0wqVgtm5rBcXKDQYon/w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=sOZRs/eRhyrVShWl4H0a7mfMUYibON72QMibkTNgAY0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798326170159458.0826848479496;
-	Sat, 26 Dec 2026 15:02:50 -0800 (PST)
-Message-ID: <f07a69ff209b6e1142dc0afad9db73bae3a3660f.camel@rong.moe>
-Subject: Re: On the hid-lamparray design
-From: Rong Zhang <i@rong.moe>
-To: Cristian Mazzotta <cmmazzo@icloud.com>
-Cc: aczubak@google.com, aer@tuxedocomputers.com, bentiss@kernel.org, 
-	ciro.pedrini@gmail.com, dmitry.torokhov@gmail.com, jikos@kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- rydberg@bitmath.org
-In-Reply-To: <20261225203542.25146-1-cmmazzo@icloud.com>
-References: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
-	 <20261225203542.25146-1-cmmazzo@icloud.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 27 Dec 2026 06:57:43 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eoAXw9xF
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a3a7cb097so8184045eec.0
+        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 15:04:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798326242; x=1798931042; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vaTPuT/v5P45zoHdF30pO/NOPcNamdnndcMIFTsyM/4=;
+        b=eoAXw9xFkXvEYWej9i0iqiGfNf7vcgvZF+D9vwizHGgp0TDKbAC+/NE/kVrnhZtUoT
+         FbGUarS4uIHTg+0aOj+lGoGW5eM04dqbIgZakDr2Ba7A68OnfYPXM4Z2bSRlsRfxkTny
+         r2W3q5kK0cN1TYOxH+mGyA3Nqz9TdYJL2bNhVX0YuyvQpmo3rjFGwWvpxGFw5rsgtjYX
+         Udc8u6NRvCYb57XwnspNT2Nbsc6sZ5plOZ7j0q6V6fATSlKRY0tYo5dDG4aV/tCshOxJ
+         IDEZoYbwIaPhO7sprYzHUG0T2Cdxw9Yi9j8zAPN/107Xusrn7Ma+jL3F+uGecLqam79d
+         iwYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798326242; x=1798931042;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vaTPuT/v5P45zoHdF30pO/NOPcNamdnndcMIFTsyM/4=;
+        b=mMPgkjM0FiMnHP464XdS+1y/wP/cK2TO49l/h1lqeIHK+eFNbMq8CpUUL973+mKhej
+         Lmz2QG/DCZdSjXBkUgk66geS9Ok7TNn1y36orRKNLoJtbwcKAz2UdczNElEN8f3cyOWX
+         WtDsPJOU7tgNyjpmq5pV6T9/TSUtzqcO58QQXxMwUUi/K6w3HrKy2QoweA/oDJuLfASY
+         wvoPwcitKRoVk69rebjyxhCpuC4Gli3+YrFvM41b4ah39zlq99Oq4iM8MtRbYVjW2ylI
+         XauYNi57S8DxllktZfQvegSEwvFiNmWUEKFXSWxhIpWu05mYegXji07j7byS2+x/3Zri
+         fR/A==
+X-Forwarded-Encrypted: i=1; AL+hErGeevNuC7Q1W/OVKQX3gHcx/0V0eUm927bbdmYEj8T0kni6MurdZ8BQquo6z0Q4ip4/cE2dmhXQEjw8PA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uETSFIho3s9Y2X9h2AhP8GpHKqFsSgoC1l+ljTiRHbtB45Zi4DH
+	k7q+/CmS1UkXJhKAYhZyG61qfPaYjOTvtlgpGlkI5jxDgxuYXZ9WmKIn
+X-Gm-Gg: AZFdTZcGnmS46wXa9hgfku5GM8YJo0Axfc4ntvE8+YUvUTR+soP0DxUddpzjk08ZlIC
+	/mHZmJ+OKq666WrbNbswidU5iFPqo1aBY86Q+0d5Q0pMo83jr6GECngGEZz4KTOAdf+b/R1bHyn
+	ML7P+NGXrcw+Z9hTrPWA1/SCESgZ8QNuitiI7EGlMjlWvP1IoohAf2xFSNcT94OmM+0e5b+ebKw
+	RiEjQTH9SpRewZVPOXLwPXgGtW7jI20a9qfJxH92Xk4FXyuBNlR2nl2k90ce9fVO80wGfUWGw/i
+	geuYr1keaTOewyWHhr9c0dsh9aYulQdk0ok09hB77htQRwKKI85+JqAP9OpHE6Zfk5lW7SQA5WI
+	CS1773ZZc7Xz9MtQmBavHhsowlXq02o8UNUSnOXcW7D8FncA+E2sgMtU5PKeFlYxpepSn86ctYa
+	4d4CrvKFs9ijUgj3jyAvTAJspfilccwbpWoc+LMgW8eodDPIcKYlMO2w2+LqIEuz1jMOwewA8Bc
+	K1kza2PIYuGQi/rIa4aitqC3bxBUjM3t4HGhmJGTCgArvjFrxu+bNJRrF6hVPyVlTCqBbz4/2el
+	Hy/8VSPrdn0za8YzFDOWm/9wrwHcxEuZgXGrH38Le3jHphxf/4o3JOcF1/yjS5ppLKQMDyBOumg
+	+0QnsPmk+A7fQgdA=
+X-Received: by 2002:a05:7300:4349:b0:38a:ae80:a496 with SMTP id 5a478bee46e88-38b278aff55mr21436057eec.12.1798326242042;
+        Sat, 26 Dec 2026 15:04:02 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm37656473eec.28.2026.12.26.15.04.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 15:04:01 -0800 (PST)
+Date: Sat, 26 Dec 2026 15:03:58 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: iasnezhkov@gmail.com
+Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+	linux-input@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] Input: mtk-pmic-keys - fix TOP_RST_MISC layout on
+ MT6357/MT6358
+Message-ID: <azBHx9rgWDGZQsYu@google.com>
+References: <20261126000706.15649-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -70,92 +99,47 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126000706.15649-1-iasnezhkov@gmail.com>
 
-Hi Cristian,
+On Thu, Nov 26, 2026 at 12:07:06AM +0000, Ilia Snezhkov via B4 Relay wrote:
+> The long-press reset setup of mtk-pmic-keys programs TOP_RST_MISC of
+> MT6357 and MT6358/MT6366 with the MT6397 bit layout. On these PMICs the
+> reset enable is bit 9, the home key mode bit 8 and the time bits 13:12,
+> while bits 0, 1 and 5 hold the PMIC watchdog reset setup done by the
+> boot firmware. MT6357 additionally passes the array index
+> MTK_PMIC_HOMEKEY_INDEX as its home key mask.
+> 
+> Patch 1 fixes MT6358 (also used by MT6366), with a register read from an
+> MT6366 board as evidence. Patch 2 fixes MT6357 from public sources only.
+> 
+> Sources (all public):
+>  - coreboot: src/soc/mediatek/mt8183/mt6358.c, src/soc/mediatek/mt8186/mt6366.c
+>    and src/soc/mediatek/common/mt6359p.c, pmic_wdt_set()
+>  - MediaTek LK2 as published by Gigaset (github.com/Gigaset-dev/lk2):
+>    platform/mediatek/common/pmic/mt6358/mt6358_psc.c
+>  - MediaTek's downstream drivers/input/keyboard/mtk-pmic-keys.c as
+>    published in vendor GPL releases (e.g. OnePlusOSS
+>    android_kernel_oneplus_mt6789, MotorolaMobilityLLC
+>    kernel-kernel_device_modules-6.6)
+> 
+> Not addressed here: MT6359. MediaTek's downstream driver uses the same
+> layout for it, but MediaTek's MT6359P header and coreboot place
+> TOP_RST_MISC at 0x14a with 0x14c being its _SET alias, while
+> include/linux/mfd/mt6359/registers.h has 0x14c. Someone with MT6359
+> hardware should check mt6359_regs separately.
+> 
+> Found and drafted with an AI coding assistant by comparing the driver
+> against the sources above. Not compile-tested in this form
+> (both patches only change constants); not run on MT6357 or MT6358
+> hardware with the mainline driver.
+> 
+> Ilia Snezhkov (2):
+>   Input: mtk-pmic-keys - fix MT6358 long-press reset bits
+>   Input: mtk-pmic-keys - fix MT6357 long-press reset bits
 
-On Fri, 2026-12-25 at 14:35 -0600, Cristian Mazzotta wrote:
-> Hello Rong,
->=20
-> I hope you're having a wonderful holiday season.=C2=A0
->=20
+Applied the lot, thank you.
 
-Fun fact: Chinese people don't celebrate Christmas. But thanks for that
-anyway ;-P
-
-> I have just pushed
-> my branch (multi-collection-wrapper) which has the hook and wrapper,
-> which gets my keyboard and both ENE zones working!!
->=20
-> Link here:
-> https://github.com/BoiledEggs18/linux/tree/multi-collection-wrapper
-
-Thanks a lot. I will review it briefly.
-
->=20
-> I tested both zones on my ENE controller to work independently,
-> unbind properly, and keep different autonomous mode states, all while
-> keeping my keyboard working as expected. I also tested with KASAN and
-> lockdep on.
->=20
-> This took me a little longer than I would've wanted, but I noticed a
-> couple of other things regarding this driver, on top of my device being
-> extraordinarily quirky -- I literally found about 6 other, unrelated,
-> things that can become another kernel contribution because my device is
-> just odd.
->=20
-> I found a bug with the autonomous mode, if someone writes a color
-> through the sysfs while an hidraw program keeps the lamp in autonomous
-> mode, the trigger will read none, but the hardware stays autonomous.
-> After release, new colors are ignored until lamparray-autonomous and
-> then none gets written.
->=20
-> How should we handle that?
-
-In the previous revision of my series, it originally called
-led_sysfs_{enable,disable}() to get rid of the dilemma. I later removed
-them because I don't have the time to refactor it with workqueue
-deferral.
-
-You may add it again with a proper workqueue deferral mechanism. Note
-that calling led_sysfs_{enable,disable}() on multicolor LEDs depends on
-https://msgid.link/20261215-leds-unregister-v3-4-aambrozewicz@nvidia.com
-
->=20
-> Then there were also 2 small bugs I noticed that I left alone:
->  - The multi update loop uses s <=3D count, so it reads one too many
->  - And the range update limits idx_end to lamp_count instead of
->    lamp_count - 1, so it can write past the end of lamps.
->=20
-> I can send fixes for both if you'd like.
-
-Sure. Please update your branch with the fixes.
-
-> The branch still has my heap-allocated bitmap. I know you preffered a
-> smaller MAX_LAMP_COUNT, so what do you think it should be?
-
-I am also OK with a heap-allocated bitmap if you prefer to it.
-
->=20
-> I'd also want to work on suspend handling next, if thats fine with you.
-> The lamps stay lit during s2idle, and on my laptop, that's 12.35W at
-> the charger compared to the 2.84W with every zone blanked (measured on
-> my older multi-zone branch). AFAIK, plugins don't have suspend/resume
-> callbacks right now, so would you want those added to the plugin
-> framework, or handled somewhere else?
-
-I'd like to keep my hid-plugin series as concise as possible for the time
-being (it's already a huge series!), so it will not include suspend and
-resume callbacks.
-
-However, I agreed that having these callbacks will be very helpful, so I
-will find some time adding them to the plugin framework in a separate
-commit and send it to you.
-
-Thanks,
-Rong
-
->=20
-> Happy holidays,
-> Cristian Mazzotta
+-- 
+Dmitry

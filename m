@@ -1,98 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798292931;
-	b=ZFJD/ZJxJAaod2x92qMe6fxNFLpqP1EnS+cuFCYs4vhMifK8SgvklAaLTO7Nzw1PYpaO
-	 olJsm/2ZUNm7VIB8RimLhplqrYAcN1sF147GfilWVWyidF1LCeWR65kG9WywdLYwtJ3Ee
-	 WKlbtZ99tIKzswfkADiCiZwwKvYDApOxeMWvOQZ2fpOVox44y5ShlnqxX73ug04z3U6mG
-	 wwWywDVKbSvyA1HGy3xtg9y3IoVf5wHrD0cEl4UHi4PbAZ2qswlbLtneSno2UqHwVhAEU
-	 nyUVz2R+fI0bYMoMKzmMT12ouHUwRLNnb181vGvTmLXqo6ep3ZH1NbGb0+WxepcPFNA==
+	t=1798297005;
+	b=j4L2UkKdjUOmshJxDQEuzizEKpfQMoOnQ8hUSxYebR66jQe6XK2Z7rEkmC6RWqaZHSLJ
+	 RO98eiHnSEDJv7ENbyEPiYsk8Nih8ThakRzVW3/dtxcEpgJbp3/nv9c373mbqDSuVYJbR
+	 PdT+G3OG1OsqMKQztwWXL1VTc0gGx79gE1kjsXTiZsdGnd2GKTmFsaf77c9aQFjPzE5No
+	 wT/aCtNEAXJZIlXWb8aWreDeNxRrumJfGbzoA0kQ9qSYu7StvycwTYXCH9hPoCH6lXTqO
+	 wEJWAAuiZnXhuGSbWe3KbrojYgPJzBg1ugWS4Q+2wBfZk85z6Gchq/ciUbMHo8MtWWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IIK+IPtHVk4iiurFjnEglTl0NIGLpuH/sYLtlxKooNs=;
-	b=dY4A2rHK6YTN4YfjRq6vW7eqYnq/X9js4+sHUWqP6r9i49iUXH52i8okAT92VuUY+xkD
-	 WRJ0K/J/+FJzeF/gYFGT6RyvnFKRsllgUSuOhs5acG1FI/0l6OtMG4fR0mcOrtsraHVEA
-	 57ewJumbpgLXFC4ScNnfVJU79yEYV/zoej5/DwsMfPVcrLUUiC7lTPD61Gd5wWQX9O7lb
-	 QARwR7CGCvIxyoQZHvYAj8YZR5G0uOeq63ab+3DDf+F01K6LDcXUPZoRG/8HoJBhrn1w1
-	 j29rB6q7Qgaw307Z+orLHM13+ZJKcCnV47hXJhzq90oz9oBuiHH2Bp/eHynGSMTRCkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798297005;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:X-OQ-MSGID:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w8cWRgB4+n8XIfM7c9Ulr0LFUEYe2FlbumerUQe0rUo=;
+	b=YKM6w+WhsYkasaoP6J7reMTWe7246qWVXGIEHx5AfTwfiBhQhrvS4s3ma+BPrpFbjkod
+	 b2h6m08ayiZUWO2vszjsOZNi/m453RJ0R86L3EhOPS2fEJEzD6tmCnbPnXz2zuttuSR4t
+	 +9esv60gYFrJWh/qCynJZx94ff2LhjphvwY3Tw/r0tKYAT/fCqqgnsrMHsinX8OxrS+S1
+	 KsLHNwFHLIFgGP9ZGJYGpwvXuwIE193fV2htoOr51H3k2QsoVHb+eKo4McnInkmkkGXQM
+	 h4L2kIQIyQ5mW4IK/5O2Fc3jP1g5c7t9iIuxhR3DOZsfKJjNalvN9jaO5YFGnhLFX8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="LN/mcUXg";
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=vip.qq.com;
+	spf=pass smtp.mailfrom=vip.qq.com;
+	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wzV247ec;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9556A606A31F
-	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 13:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9556A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC2A4606A32A;
+	Sat, 26 Dec 2026 14:56:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC2A4606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LN/mcUXg
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c5c0260906so2575796e87.0
-        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 05:48:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798292929; x=1798897729; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IIK+IPtHVk4iiurFjnEglTl0NIGLpuH/sYLtlxKooNs=;
-        b=LN/mcUXgFBZhCzScS7cE8gNyq88+Qa/PemYtuJ/aFPGn1XiWAkH1JEph53a4i4mVUN
-         ZzT2DCUjv5PwhMCPPJLvQKSfTKp124n2cjomFVZu2dD9qSyFh513p05oyPLFpbCoP5OR
-         yh9Zhrg7gPL9JCIyW9E8AxrnvTOyymPKWIzv5ZF/JQPAnHtxOu/M0PxCsoe/8ErhmuML
-         sU2K20sKV7jZ2lFGnevrckQYTu2MSX6pzFOzCTR0XZy9wFmVWvjEo9CjxoX6cAq2u1cM
-         Sv70GdG9WVVDm0axWjPLdECFQ/z6l6NpNcxLbHHVkDJM5DVAfrIvLhFL2P9I6r/YdqI4
-         Na9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798292929; x=1798897729;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IIK+IPtHVk4iiurFjnEglTl0NIGLpuH/sYLtlxKooNs=;
-        b=hycpcS9KldSumMjxUsaVfvDZxel1c+W4bZ1a3s/791MAzloDU1M8NiJlIjMTATRgju
-         630a3ZeYqY2isqAOIKbnPa2aVdMKdNIe071AEdMz3Wf+1iEsXiUrgqVDs8+1qYlTA2hV
-         A2byb9PSyM6AYvEKSUktibscxZmZAAfYFecoHmxO09kBCzhxcRwg6Mtta81IJ7n73qY/
-         nyXTVMUPJQaME4tQmCXJoDA8U6y9m8Mqi5WevBCs9zM3xuASRoP3zVi/C0ZPUvE/rAg0
-         T+bhGdEISRd9AlenWxFbdKmqlyect6/6UQQg9im9tc8MxY6lxOiuKxfeaCJVD2wbDP4R
-         +qAw==
-X-Forwarded-Encrypted: i=1; AL+hErFk3DY0rQtmc69sXvhhdq6kl78coNTry2OTXZmFGmB2gmOblWaTq2YUMhn4FfYkF+GEsOF9MzeUduzm0w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkopgc8DFEfkGFWbOEY9kTBiRxAGIdteRuXFrK1ETSyFq7GiGU
-	UTXDoIxn9OzD76EHZjYYq4j1tP7cDFNd1e/sdj96riQJ160/yEn4aGEaYMYG7+MpL5E=
-X-Gm-Gg: AZFdTZcsoZzOf0efCtr9TLIQ/UiR15thIYIRA0p33xMwjvM3M9gvJYjiHAs5q5dfLGM
-	oRpVC9Q7f4ZkTON+1NL5/FD2YW7hqyothsoxDIbVybTd0hcG0uDjg4+ZGo+OYakCaQeWBxeZjQi
-	xc03l8+yxe2X3EYxRKXBVUlSVyatWJRN1xf8Xgyvy+7Xc7JAYyvTJzG4EeBLHRb/BfbPJCHigRd
-	gBkS5VFHK4xUuumZMdoVuRpfqd9M7FfY3LzQxhsmAtVzVqc7n46KM8SvSfhg63P3U34qpSikrJA
-	CFT9UP240c0k2Iz+CYCYIMZzfSxhPrTQsQ/gz7OoAl9mYf1vLobolMUBc2QCQ6XAdElq0Zvlfh6
-	7+gYxmFDIKdBs5Dl1u1CU1AKbiTkCeue/X93lm6ObSD0qwCaaqCsw9XorBO7ZwIxZ+z6ScoGZgN
-	k6DCoBaBmWLMMdB7OvTQYJykGRh57ymhdODMnh/nt7vBDzE0IIi1txlpMdp0KVFr5m7wHBLvqYs
-	VwC7sbAL2V0nnAG73PkuA9cwL/kpz2N1H/DIQJY6dHz9zhwLeS/Kb58UOQxQX6Vu1mGsSKTXigo
-	5sEU28cwcZ0oUqJw+XuMrc0oAM4NRegLEPzalWjUR1dkfqR9zXRp
-X-Received: by 2002:a05:6512:31d0:b0:5c5:84d1:4b53 with SMTP id 2adb3069b0e04-5c5a3d0976dmr3221551e87.28.1798292928309;
-        Sat, 26 Dec 2026 05:48:48 -0800 (PST)
-Received: from home-pc.lan ([91.244.16.130])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5c3022b8esm2144953e87.14.2026.12.26.05.48.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 05:48:47 -0800 (PST)
-From: Pavel Dubrova <pashadubrova@gmail.com>
-To: nathandu@outlook.com
-Cc: roderick.colenbrander@sony.com,
-	jikos@kernel.org,
-	bentiss@kernel.org,
-	pobrn@protonmail.com,
-	git@jonathandilks.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] HID: playstation: ignore DualSense Bluetooth microphone reports
-Date: Sat, 26 Dec 2026 15:48:44 +0200
-Message-ID: <20261226134844.9258-1-pashadubrova@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <SY8PR01MB9299DCC08E94B1569D076B62D1432@SY8PR01MB9299.ausprd01.prod.outlook.com>
-References: <SY8PR01MB9299DCC08E94B1569D076B62D1432@SY8PR01MB9299.ausprd01.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wzV247ec
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798296993;
+	bh=w8cWRgB4+n8XIfM7c9Ulr0LFUEYe2FlbumerUQe0rUo=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=wzV247ecpGy7pCH6W1baZWoNHOXmv8cTgaSBeCywqDg2INQpXAJkH3Doi4ZRQfkJ6
+	 hHv38uZyktQhPBDRXQ6ePaWJN3o4dnIM0nEvgzAhvR2QHSk8LOBYDe/61tSWIxQ/Is
+	 TtbsXzPDcE1cQYCVqBN2jfRHxslaIu+DNfr7KdoA=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id E1E97A22; Sat, 26 Dec 2026 22:56:30 +0800
+X-QQ-mid: xmsmtpt1798296990tnlou1s05
+Message-ID: <tencent_8A48C2FFB0119D12F37A2EAE59EF62114708@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5Q0zt4vu2FmsZgEVeZLAj9CN0x3TAIDRNmWZS2OORoPjs/R/y68
+	 /QXtEuQIlXTdzs8ONuOI2bTtVLB3ZTOKKGOdTyHHPa1WarBTXB9rT3BJlXvlItpve8YBL1ccrPwM
+	 w1YnYDYbrmiao5bYeZ/VDKV5hSvfiuap/zshGz08on5KtY5JE4HTe0pZYsySAoopxGZ82rqKfI8f
+	 MTiAZYq5cHwNxo24FXQKmWc846opMPpzpNDpunve/fG74CqkBH3fomWPEA/WxccjMQSPMQN2n56X
+	 imkjFrSpCPiSwI1EWRTn+zFoZ8CnVoiyz1wX9bfFHbldnOC0PGeDD28o6VDgSV0dzzCkRgxuixfG
+	 KOPb4rpHDuw4TIJT+ZowsMWKjWUEld8zXDq+APA0IoHT1uY+P+uz/XZXCghEpbfcYJLMZ/sOKXId
+	 XJ6o4QIy+vC4uozR7L5Sr4vXhktdSxZ8A/d9S2kOrtttS6rnLM7fzkYE3uT4R6hFjdclkpvz2JUx
+	 giROmsRI9yX4aT057YEA58mlBdG6I8wsZNh4HgvbcOhv+CyYJuLDPVOpwAEWNj1Z0xFKHPDWiIaz
+	 YXx2y/BrAnBDUXAbaxConUKMPG2a1EzBsWCLV2TZbHykZF0nLumXnShDTmw+lyDAbb0SuTlblHPr
+	 3gtkfyniiVsubHV/bLb1l+pxPYgyQxUhrZZ9v3E2RiTGtAfctKXSfJ9X3/qyXb/0wJD5BoUIhmA0
+	 U8FG3ssiLpbJ7bUh4i2AguF6bT/9BoWGjpFZCxGr5aHI6yjuPOIG/pUbmtKc1exTMzAdMIGvQGlg
+	 lKIimNHJEK7RZhRgqPX1GXzMRxOWCBXp1NyMU282y5w6IH2RlLP8VCxmJ+VgeEv1TsTwDXmwQDcX
+	 oTcMhn4nsdxzRZKMrQzXaHuKoqN1TkJlHCEUvgPmuG51DteVwGiDn7PTijbj9iyovyfUQEa1s/Mw
+	 yM38nUZPUTafDjjh8OEBvAyM1FV1WoQTWfbOL9LTxWwjtn2ul/bucUnBlPuibIu7Gma7mybPyiVo
+	 BB4DigZubFqG6lGgkkrcy71GKq7W/KIrnUmgT/sDeIaOIafzdMzSSSeV1CJ260+Hec1VOazg==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+Sender: pnut@vip.qq.com
+X-OQ-MSGID: <5b6bb58334a470b5242812f75df79677@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+    Mark Brown <broonie@kernel.org>,
+    Sebastian Reichel <sebastian.reichel@collabora.com>,
+    Lee Jones <lee@kernel.org>, linux-spi@vger.kernel.org,
+    linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+    linux-input@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH 1/4] Input: rk805-pwrkey - enable the wakeup interrupt
+ during system suspend
+In-Reply-To: <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
+References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de>
+ <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-1-cb12621c1fb4@cherry.de>
+ <avUGEQhSKlko0Fm9@google.com>
+ <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
+Date: Sat, 26 Dec 2026 22:56:14 +0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -102,44 +88,57 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Jakob,
 
-I tested v2 on Linux 7.2.14 (Arch), built out of tree, with a DualSense
-(054c:0ce6, hw_version 0x00000617, fw_version 0x0110002a) connected over
-Bluetooth. A script enabled the microphone through hidraw and compared
-the reports in hidraw with the evdev events of the driver.
+I tested the spi-rockchip.c draft in your November 20 reply on a
+Cool Pi CM5 GenBook (RK3588, RK806 on SPI2). Both kernels used the
+same Armbian-based 7.3.10 tree with the Inno USB2 v5 series, DT and
+config apart from the release suffix. The only source change was
+your controller draft (resulting blob 504068b15c184).
 
-Microphone enabled for 60 seconds, controller not touched:
+I used RTC wake from s2idle (freeze). Without the draft, all four
+cycles failed to read RK806 IRQ status on resume. The trace showed
+4, 3, 3 and 3 failed reads respectively. Each logged three messages.
 
-                                          without v2  with v2
-  audio reports through hidraw                  5998     5998
-  state reports through hidraw                 39183    39348
-  - with the microphone muted                  39065        0
-  button presses in the state reports              0        0
-  button presses reported by the driver          250        0
-  touches reported by the driver                5826        0
-  presses of the mute button                       0        0
-  changes of the microphone mute state            19        0
+  spi_master spi2: Failed to power device: -13
+  spi_master spi2: noqueue transfer failed
+  rk8xx-spi spi2.0: Failed to read IRQ status: -13
 
-So without the patch the driver also takes audio for presses of the mute
-button and mutes the microphone, which then stays silent most of the
-time.
+All 13 reads fell between resume_device_irqs() and the outer
+pm_runtime_enable() for the SPI controller, a 0.79-1.04 ms window.
 
-With v2, all buttons including mute, the D-pad, both sticks, the
-triggers, the touchpad and the gyroscope in use for 60 seconds,
-microphone enabled:
+With the draft there were no such errors in four matched cycles.
+In each cycle both four-byte transfers completed and read_irq_data()
+returned 0 while runtime PM was still disabled (depth 1). The IRQ
+thread dispatched a nested IRQ and returned IRQ_HANDLED in all four
+cycles. In two of them the thread returned after the outer enable.
 
-  audio reports through hidraw                  5997
-  button presses in the state reports             50
-  button presses reported by the driver           50
-  presses of the mute button                      10
-  changes of the microphone mute state            10
+The controller returned to autosuspend with zero usage after resume
+and again after a follow-up read. I also saw one get and one put on
+both pm_test=devices and pm_test=platform unwind paths.
 
-No "Unknown tag" or CRC messages were logged during the tests with v2.
+In each set three cycles started with SPI runtime-suspended, but
+sugov traffic woke it before the regular suspend callback. The fourth
+started with a verified SPI read. This leaves the fully idle case and
+a physical power-button press untested. Deep sleep is on hold pending
+SMMUv3 system PM support for PCIe on this board.
 
-Tested-by: Pavel Dubrova <pashadubrova@gmail.com>
+An independent verifier ran a fifth s2idle cycle with the draft.
+Across my four matched cycles and that fifth cycle, the counts for
+the three messages above were 0/0/0. In the fifth cycle,
+read_irq_data() returned 0 just 35 us before the outer
+pm_runtime_enable(). The verifier also ran pm_test=devices and
+pm_test=platform back to back. Both completed with balanced runtime
+PM references and none of the three errors.
 
-Best regards,
-Pavel
+These results apply only to the November 20 draft. I did not test
+patches 2 and 3 of v1 or a formal v2 in this comparison.
+
+Tool assistance: Antigravity CLI (Gemini Neon) coordinated the plan.
+OpenAI Codex (GPT-6) automated the tests, analyzed traces and drafted
+this reply. A separate Antigravity CLI (Gemini Neon) session completed
+independent blind verification of the SPI results.
+

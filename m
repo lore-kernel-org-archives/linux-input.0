@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297140;
-	b=fQ548KcZHy4vWDJ4gutLtf4zuxjsdFjedEXPv1qdIVwAruqpfKJDo8DYoBGn7sPvjlPe
-	 Yz7uou0QLiHxNwjRtt1QZX04PhZdlh8mMi9XovVOONqdPzicNQfaoBH1zHSiA2Q4XIiVp
-	 uQPbPGc4IDZBvaF2V4V9yNe2Ig3bmiSM6sAuAjWoUyzWEvMdn7MJZdzd8oszU1aZGcYSR
-	 lB83vKma+6AAbo2PbBDVxOuCLAkvggr/MUfH96I1ykr0hILdikxcDgtGr+3YHZ/FhchBF
-	 N+fjQs7TL87E2gxbcUhdUnRkP+K2z34cU5hzwhftgn90pint/8hBpV4tFuE4Ih9nwXw==
+	t=1798297658;
+	b=ajWi8O6gGvOCvYgB3SyAo7zCk9qBCsqicSUde6dwVd10/NpYVNrwHV9ZmHbGUNJc9JFQ
+	 xbe1CVTAJBXbSTXS8bFGaLid5Ij2EgAnPnKPOhrUjETfbDIUIZXd9YOazk7d7hbYJ5ev0
+	 Y6KAxCP7ahiTtbJq0YgZId9AXh0Zou1+sLcn5u9vVzN2LNARg80Z2Lkc9JJi353Yga6J+
+	 8iSyLaFn68qESeVPxjgPqW5u1CQKW0zROa4BHDaYVZBknKlCTnV7TGdmBvG0dXUpcJKe/
+	 BD2b8lY4fAZZGIqJXoGLgyduKX0kJvgjfWHMBqmCBC8boluPKvyu7zbfkKTwms1cgSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297140;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Message-ID:In-Reply-To:
-	 References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Correlation-ID;
-	bh=mDOsj8g7ZMYf0Z4DLV+7IMRxtXmIS/H2ZF8vchljqe4=;
-	b=BZGADd7HO0VbVazT6vkzsm1jipvv4AdM4AkH8Q4elYXrjC+4kzszxELXvtZNrZ+awSaA
-	 1/vBew9A2rTYCIEVR9NZnJEe8TZbJrBiBOSGis1UvyYfOYhUZWPv4usewFnKU6SsD7cBq
-	 gYLMX+LaHOSjAfxYl9OsV324vHVoCP/GMcVokqWFe0u/UAP8ziHbZNlyqfl8XVVxw8LaT
-	 ZTEfZKiCaWLxchQ1ARu4gVJOzBdjdpV4cvbeSWeELqT29CwTUYpP0NpWTll/4p0EOgRmk
-	 HgxV4z0AgiJvvN3J7lwOAD5U9U2XetmCwN8tm1OcUHjoobEmvIYb27X0jpbSw/y9xfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798297658;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=VupyYkAbowgF43RkQT8U/Qe5apqVI+skjaecJWB2lu4=;
+	b=N7aELnbl6qweJLIP+RR6mNOBDfFL0VwtA9BwWfiOOc9fwnwlHxKYdiPtx83xGgLo+YSO
+	 3ZzxjiigQRLcKCmXA7QNZsQcz6saD0EBp6LOZS9Wj4tgeV8i5YIBPHVPPiBNxq9EPfebq
+	 Ar3uwCv9P0em8IjckitCHLqI9SVgjApvLmTfasWnSakQOh+t1DFOFZiTlrIA33Us2MJ2r
+	 fkiuYnBqVtlfIUuSEq48Fv1aEYLHdaxp2neGDiNVQmpbzZ0W+DWGhydALzGXnhp4+u5ad
+	 /N5Zz3H0ZXtICy6dNq2j1S6Cmz2gtQ8UdYoUmM7ERHQKjROFI0KRBSPlTRk0w/sSFRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QknvBkCG;
-	arc=none smtp.remote-ip=91.218.175.170
-Received: from out-170.mta0.migadu.com (out-170.mta0.migadu.com [91.218.175.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONwJWYir;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC8E606A31A
-	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 14:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC8E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E853A606A326;
+	Sat, 26 Dec 2026 15:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QknvBkCG
-X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mDOsj8g7ZMYf0Z4DLV+7IMRxtXmIS/H2ZF8vchljqe4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798297136; v=1; x=1798901936;
- b=QknvBkCGogwRdtLF/JsQ3lConMff+LrRCKMSigezh+e407qHAhIrLHOZQM97EC9nCUNSR0s5
- 03ixQC0PSsN2szjcD9ZfzB7XEWvlOFagN8gXecbQCcKnKhXYCzuHTPPDFJgPHR8o0dsVh59ulrB
- +K27RQwVlxHyXbhoMe/gWsYA=
-X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c20eb264db1038e2;
-	Sat, 26 Dec 2026 14:58:56 +0000
-X-Mizu-Trace-ID: c20eb264db1038e2
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 26 Dec 2026 15:58:49 +0100
-From: Denis Benato <denis.benato@linux.dev>
-To: Steven Feng <steven@joint-cloud.com>
-Cc: jikos@kernel.org, bentiss@kernel.org, linux-input@vger.kernel.org
-Message-ID: <bbb8ce20-8e59-42d8-9ebd-00d8c684ea1d@linux.dev>
-In-Reply-To: <tencent_1C65EFF654F87089E102620F0A2F15952C08@qq.com>
-References: <tencent_1C65EFF654F87089E102620F0A2F15952C08@qq.com>
-Subject: Re: [PATCH] HID: asus: Support single-zone I2C LampArray keyboard
- backlights
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONwJWYir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8531F000DE;
+	Sat, 26 Dec 2026 15:07:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798297657;
+	bh=VupyYkAbowgF43RkQT8U/Qe5apqVI+skjaecJWB2lu4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ONwJWYiroNEjyzSoN9K5OGMr2ilMbZen6l5accc1EB+eX012iF1bEGyBtGbsOufSy
+	 X0aWb871+9N11UiwYyKZBvQt7xWijh+6/p/Su+AmSnSKqghHJILqLPaZnTEGykdl4y
+	 6lTVYGArQxC+S0K+N+eg0NrmYHDSuqkJSmQSgHa1XbezkyBA/OTAm+11mbK6W7ngTm
+	 jJuYO0dBM4RrXXtTH307dtO7bNwjOK+3HOIdl4+0D64lwsK2Dfj8zeJXEiQEZL6rMV
+	 1IxxGt37zzrDJy+8s2LEvyvufSFasvZdI2Mkj13EpjTRUtRKsLsPCsSb2QChJ/lx3n
+	 Nl6p3dx3ftJVA==
+Message-ID: <f96f3a60-9bb0-44eb-9ab4-ca9d9a3434a6@kernel.org>
+Date: Sat, 26 Dec 2026 16:07:34 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -65,355 +51,113 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] platform/x86: touchscreen_dmi: Add info for the Chuwi Hi8
+ (CWI513) with ICN8505
+To: Jasper Firth <jasper.m.f@hotmail.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-input@vger.kernel.org, platform-driver-x86@vger.kernel.org
+References: <SYYP282MB17434BFA758F388A047F3997DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <SYYP282MB17434BFA758F388A047F3997DB24A@SYYP282MB1743.AUSP282.PROD.OUTLOOK.COM>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Correlation-ID: <bbb8ce20-8e59-42d8-9ebd-00d8c684ea1d@linux.dev>
-
-25 dic 2026 17:46:29 Steven Feng <steven@joint-cloud.com>:
-
-> On the ASUS TX Gaming FA608FM, changing asus::kbd_backlight updates
-> the reported brightness but leaves the keyboard dark. The I2C
-> controller (0b05:19b6) is already bound to hid-asus, yet it lacks
-> the ASUS vendor input page and report 0x5a needed to register the
-> brightness listener. Direct HID LampArray updates light the keyboard.
->
+Content-Transfer-Encoding: 7bit
 
 Hi,
 
-Thanks for looking into this.
+On 26-Dec-26 14:04, Jasper Firth wrote:
+> Some Chuwi Hi8 tablets with model number CWI513 have a ChipOne ICN8505
+> touchscreen, ACPI _HID "CHPN0001" and _SUB "HAMP0001", and a BIOS
+> (American Megatrends 5.11, dated 05/21/2016) whose DMI sys_vendor and
+> product_name are both "Default string".
+> 
+> The touchscreen works after boot, because the UEFI has loaded its
+> firmware by then. Suspend puts the controller in hibernate mode and it
+> loses that firmware, so chipone_icn8505 has to upload it again on
+> resume. It asks for chipone/icn8505-HAMP0001.fw, which is not in
+> linux-firmware, and the touchscreen stays dead until the next reboot.
+> 
+> The firmware is embedded in the UEFI's I2cHid driver. It is
+> byte-for-byte the one already listed for the Chuwi Vi8 Plus, only the
+> name asked for differs. Add an entry for it, so that
+> firmware_request_platform() can find it.
+> 
+> Match on board_vendor, board_name and the BIOS date, as the existing
+> bytcr_rt5651 quirk for this tablet does.
+> 
+> Checked with efi=debug on such a unit: the firmware is in an EFI boot
+> services code region, 8-byte aligned, and its SHA-256 matches. With this
+> patch on 6.18.70, and no firmware file in /lib/firmware, the touchscreen
+> works again after suspend.
+> 
+> Signed-off-by: Jasper Firth <jasper.m.f@hotmail.com>
 
-> Keep the vendor path first. For I2C devices already marked for
-> keyboard backlight support, discover the numbered feature reports
-> by their LampArray application, logical usages and payload sizes.
-> Do not send vendor handshakes to those feature reports if their IDs
-> overlap the vendor IDs. Require a single lamp and keyboard array kind
-> before taking control, without relying on board names or fixed IDs.
->
+Thanks, patch looks good to me:
 
-Why wouldn't you send the handshake? It doesn't harm sending it and simply =
-setting the firmware lighting (auto on the lamparray protocol) is enough.
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-> Use the existing WMI listener and worker to set the white level of
-> lamp zero. Replay brightness on I2C reset-resume and restore autonomous
-> mode on removal or a failed range update.
->
+Regards,
 
-ASUS as well as many other vendors are using LampArray, whit it it comes th=
-e necessity to have a much more structured approach than this.
-
-Accepting this solves an immediate problems but leaves a hugely more bigger=
- problem to the table, moreover I am not liking this mixing of sysfs interf=
-ace to control unrelated protocols.
-
-We have planned a much more robust control interface for asus and lamparray=
-, so I kindly ask you to either wait or take part into it, but be aware tha=
-t the endeavour is really big and will take a lot of skills, testing and ti=
-me.
-
-> Built and booted Linux 7.4.0-asus on the FA608FM (x86-64). The
-> hid-asus driver bound to the I2C controller (0b05:19b6). Mock I/O
-> tests used the FA608FM descriptor and attributes, remapped report
-> IDs and negative cases.
->
-> Fixes: 9dc6fdaaa730 ("HID: asus: add i2c entry for FA808UM and other TUFs=
-")
+Hans
 
 
-This is not a fix: that commit did exactly what I needed it to do: nothing =
-more and thing less.
 
-> Link: https://github.com/OpenGamingCollective/asusctl/issues/284
-> Signed-off-by: Steven Feng <steven@joint-cloud.com>
+
 > ---
-> drivers/hid/hid-asus.c | 155 +++++++++++++++++++++++++++++++++++++++--
-> 1 file changed, 148 insertions(+), 7 deletions(-)
->
-> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-> index 4f5749c9b2dbba74122fcc1c5aea9583602197a2..4514f2781b7316ea6079e7ea8=
-6b178f42f9648e1 100644
-> --- a/drivers/hid/hid-asus.c
-> +++ b/drivers/hid/hid-asus.c
-> @@ -51,6 +51,13 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
-> #define FEATURE_KBD_LED_REPORT_ID1 0x5d
-> #define FEATURE_KBD_LED_REPORT_ID2 0x5e
->
-> +#define ASUS_LAMP_ARRAY_USAGE=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0x00590001
-> +#define ASUS_LAMP_ARRAY_ATTRIBUTES 0x00590002
-> +#define ASUS_LAMP_ARRAY_KIND_KEYBOARD=C2=A0 1
-> +#define ASUS_LAMP_RANGE_UPDATE=C2=A0=C2=A0=C2=A0=C2=A0 0x00590060
-> +#define ASUS_LAMP_ARRAY_CONTROL=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 0x00590070
-> +#define ASUS_LAMP_UPDATE_COMPLETE=C2=A0 BIT(0)
+> The problem was diagnosed with the help of an AI coding assistant, Claude
+> Opus 5.6, which also wrote the patch and drafted its changelog. I tested
+> the result on my tablet.
+> ---
+>  drivers/platform/x86/touchscreen_dmi.c | 22 ++++++++++++++++++++++
+>  1 file changed, 22 insertions(+)
+> 
+> diff --git a/drivers/platform/x86/touchscreen_dmi.c b/drivers/platform/x86/touchscreen_dmi.c
+> index 606bdbb4d..b15908b92 100644
+> --- a/drivers/platform/x86/touchscreen_dmi.c
+> +++ b/drivers/platform/x86/touchscreen_dmi.c
+> @@ -85,6 +85,18 @@ static const struct ts_dmi_data chuwi_hi8_air_data = {
+>  	.properties	= chuwi_hi8_air_props,
+>  };
+>  
+> +static const struct ts_dmi_data chuwi_hi8_cwi513_data = {
+> +	.embedded_fw = {
+> +		.name	= "chipone/icn8505-HAMP0001.fw",
+> +		.prefix = { 0xb0, 0x07, 0x00, 0x00, 0xe4, 0x07, 0x00, 0x00 },
+> +		.length	= 35012,
+> +		.sha256	= { 0x93, 0xe5, 0x49, 0xe0, 0xb6, 0xa2, 0xb4, 0xb3,
+> +			    0x88, 0x96, 0x34, 0x97, 0x5e, 0xa8, 0x13, 0x78,
+> +			    0x72, 0x98, 0xb8, 0x29, 0xeb, 0x5c, 0xa7, 0xf1,
+> +			    0x25, 0x13, 0x43, 0xf4, 0x30, 0x7c, 0xfc, 0x7c },
+> +	},
+> +};
 > +
-> #define ROG_XGM_REPORT_SIZE 300
->
-> #define ROG_ALLY_REPORT_SIZE 64
-> @@ -176,6 +183,8 @@ struct asus_drvdata {
-> =C2=A0=C2=A0=C2=A0 bool battery_in_query;
-> =C2=A0=C2=A0=C2=A0 unsigned long battery_next_query;
-> =C2=A0=C2=A0=C2=A0 struct asus_hid_listener listener;
-> +=C2=A0=C2=A0 u8 lamp_array_control_id;
-> +=C2=A0=C2=A0 u8 lamp_range_update_id;
-> =C2=A0=C2=A0=C2=A0 bool fn_lock;
-> =C2=A0=C2=A0=C2=A0 struct asus_xgm_led *xgm_led;
-> };
-> @@ -706,14 +715,54 @@ static void asus_kbd_set_fn_lock(struct hid_device =
-*hdev, bool enabled)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 hid_err(hdev, "Asus failed to =
-set fn lock: %d\n", ret);
-> }
->
-> +static int asus_lamp_array_control(struct hid_device *hdev, bool autonom=
-ous)
-> +{
-> +=C2=A0=C2=A0 struct asus_drvdata *drvdata =3D hid_get_drvdata(hdev);
-> +=C2=A0=C2=A0 const u8 buf[] =3D { drvdata->lamp_array_control_id, autono=
-mous };
-> +=C2=A0=C2=A0 int ret;
-> +
-> +=C2=A0=C2=A0 ret =3D asus_kbd_set_report(hdev, buf, sizeof(buf));
-> +=C2=A0=C2=A0 if (ret < 0)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return ret;
-> +
-> +=C2=A0=C2=A0 return ret =3D=3D sizeof(buf) ? 0 : -EIO;
-> +}
-> +
-> +static int asus_lamp_array_set_brightness(struct hid_device *hdev, u8 br=
-ightness)
-> +{
-> +=C2=A0=C2=A0 struct asus_drvdata *drvdata =3D hid_get_drvdata(hdev);
-> +=C2=A0=C2=A0 u8 value =3D brightness * U8_MAX / ASUS_EV_MAX_BRIGHTNESS;
-> +=C2=A0=C2=A0 const u8 buf[] =3D {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 drvdata->lamp_range_update_id, ASUS=
-_LAMP_UPDATE_COMPLETE,
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0, 0, 0, 0, /* First and last lamp =
-ID, both zero */
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 value, value, value, U8_MAX,
-> +=C2=A0=C2=A0 };
-> +=C2=A0=C2=A0 int ret;
-> +
-> +=C2=A0=C2=A0 ret =3D asus_lamp_array_control(hdev, false);
-> +=C2=A0=C2=A0 if (ret)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return ret;
-> +
-> +=C2=A0=C2=A0 ret =3D asus_kbd_set_report(hdev, buf, sizeof(buf));
-> +=C2=A0=C2=A0 if (ret =3D=3D sizeof(buf))
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
-> +
-> +=C2=A0=C2=A0 asus_lamp_array_control(hdev, true);
-> +=C2=A0=C2=A0 return ret < 0 ? ret : -EIO;
-> +}
-> +
-> static void asus_kbd_set_brightness(struct hid_device *hdev, u8 brightnes=
-s)
-> {
-> +=C2=A0=C2=A0 struct asus_drvdata *drvdata =3D hid_get_drvdata(hdev);
-> =C2=A0=C2=A0=C2=A0 const u8 buf[FEATURE_KBD_REPORT_SIZE] =3D {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 FEATURE_KBD_REPORT_ID, 0xba, 0=
-xc5, 0xc4, brightness
-> =C2=A0=C2=A0=C2=A0 };
-> =C2=A0=C2=A0=C2=A0 int ret;
->
-> -=C2=A0=C2=A0 ret =3D asus_kbd_set_report(hdev, buf, sizeof(buf));
-> +=C2=A0=C2=A0 if (drvdata->lamp_array_control_id)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D asus_lamp_array_set_brightn=
-ess(hdev, brightness);
-> +=C2=A0=C2=A0 else
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D asus_kbd_set_report(hdev, b=
-uf, sizeof(buf));
-> =C2=A0=C2=A0=C2=A0 if (ret < 0)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 hid_err(hdev, "Asus failed to =
-set keyboard backlight: %d\n", ret);
-> }
-> @@ -979,7 +1028,80 @@ static bool asus_has_report_id(struct hid_device *h=
-dev, u16 report_id)
-> =C2=A0=C2=A0=C2=A0 return false;
-> }
->
-> -static int asus_kbd_register_leds(struct hid_device *hdev)
-> +/* Never send a vendor handshake to a LampArray feature report. */
-> +static bool asus_has_vendor_report(struct hid_device *hdev, u8 id)
-> +{
-> +=C2=A0=C2=A0 struct hid_report *report =3D hdev->report_enum[HID_FEATURE=
-_REPORT].report_id_hash[id];
-> +
-> +=C2=A0=C2=A0 if (hdev->bus =3D=3D BUS_I2C && report && report->applicati=
-on =3D=3D ASUS_LAMP_ARRAY_USAGE)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return false;
-> +
-> +=C2=A0=C2=A0 return asus_has_report_id(hdev, id);
-> +}
-> +
-> +/* Report IDs are assigned by firmware, so match the logical collections=
-. */
-> +static u8 asus_lamp_report_id(struct hid_device *hdev, u32 usage, u32 si=
-ze)
-> +{
-> +=C2=A0=C2=A0 struct hid_report_enum *features =3D &hdev->report_enum[HID=
-_FEATURE_REPORT];
-> +=C2=A0=C2=A0 struct hid_report *report;
-> +=C2=A0=C2=A0 u8 id =3D 0;
-> +
-> +=C2=A0=C2=A0 list_for_each_entry(report, &features->report_list, list) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (report->application !=3D ASUS_L=
-AMP_ARRAY_USAGE ||
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 !report->ma=
-xfield || report->field[0]->logical !=3D usage)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 continue;
-> +
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* Only accept an unambiguous, numb=
-ered report of the expected size. */
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (id || !report->id || report->si=
-ze !=3D (size - 1) * 8)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
-> +
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 id =3D report->id;
-> +=C2=A0=C2=A0 }
-> +
-> +=C2=A0=C2=A0 return id;
-> +}
-> +
-> +struct asus_lamp_array_attributes {
-> +=C2=A0=C2=A0 u8 id;
-> +=C2=A0=C2=A0 __le16 lamp_count;
-> +=C2=A0=C2=A0 __le32 bounding_box[3];
-> +=C2=A0=C2=A0 __le32 kind;
-> +=C2=A0=C2=A0 __le32 min_update_interval;
-> +} __packed;
-> +
-> +static bool asus_kbd_init_lamp_array(struct hid_device *hdev)
-> +{
-> +=C2=A0=C2=A0 struct asus_drvdata *drvdata =3D hid_get_drvdata(hdev);
-> +=C2=A0=C2=A0 struct asus_lamp_array_attributes *attrs __free(kfree) =3D =
-NULL;
-> +=C2=A0=C2=A0 u8 attributes, control, update;
-> +=C2=A0=C2=A0 int ret;
-> +
-> +=C2=A0=C2=A0 if (hdev->bus !=3D BUS_I2C)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return false;
-> +
-> +=C2=A0=C2=A0 attributes =3D asus_lamp_report_id(hdev, ASUS_LAMP_ARRAY_AT=
-TRIBUTES, sizeof(*attrs));
-> +=C2=A0=C2=A0 control =3D asus_lamp_report_id(hdev, ASUS_LAMP_ARRAY_CONTR=
-OL, 2);
-> +=C2=A0=C2=A0 update =3D asus_lamp_report_id(hdev, ASUS_LAMP_RANGE_UPDATE=
-, 10);
-> +=C2=A0=C2=A0 if (!attributes || !control || !update)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return false;
-> +
-> +=C2=A0=C2=A0 attrs =3D kzalloc_obj(*attrs);
-> +=C2=A0=C2=A0 if (!attrs)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return false;
-> +
-> +=C2=A0=C2=A0 ret =3D hid_hw_raw_request(hdev, attributes, (u8 *)attrs, s=
-izeof(*attrs),
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
-> +=C2=A0=C2=A0 if (ret !=3D sizeof(*attrs) || attrs->id !=3D attributes ||
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 le16_to_cpu(attrs->lamp_count) !=3D=
- 1 ||
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 le32_to_cpu(attrs->kind) !=3D ASUS_=
-LAMP_ARRAY_KIND_KEYBOARD)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return false;
-> +
-> +=C2=A0=C2=A0 drvdata->lamp_array_control_id =3D control;
-> +=C2=A0=C2=A0 drvdata->lamp_range_update_id =3D update;
-> +=C2=A0=C2=A0 return true;
-> +}
-> +
-> +static int asus_kbd_init_vendor_leds(struct hid_device *hdev)
-> {
-> =C2=A0=C2=A0=C2=A0 struct asus_drvdata *drvdata =3D hid_get_drvdata(hdev)=
-;
-> =C2=A0=C2=A0=C2=A0 struct usb_interface *intf;
-> @@ -1009,6 +1131,22 @@ static int asus_kbd_register_leds(struct hid_devic=
-e *hdev)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 le16_t=
-o_cpu(udev->descriptor.idProduct));
-> =C2=A0=C2=A0=C2=A0 }
->
-> +=C2=A0=C2=A0 return 0;
-> +}
-> +
-> +static int asus_kbd_register_leds(struct hid_device *hdev, bool is_vendo=
-r)
-> +{
-> +=C2=A0=C2=A0 struct asus_drvdata *drvdata =3D hid_get_drvdata(hdev);
-> +=C2=A0=C2=A0 int ret;
-> +
-> +=C2=A0=C2=A0 if (is_vendor && asus_has_vendor_report(hdev, FEATURE_KBD_R=
-EPORT_ID)) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D asus_kbd_init_vendor_leds(h=
-dev);
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (ret)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return ret;
-> +=C2=A0=C2=A0 } else if (!asus_kbd_init_lamp_array(hdev)) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return 0;
-> +=C2=A0=C2=A0 }
-> +
-> =C2=A0=C2=A0=C2=A0 drvdata->listener.brightness_set =3D asus_kbd_backligh=
-t_set;
-> =C2=A0=C2=A0=C2=A0 ret =3D asus_hid_register_listener(&drvdata->listener)=
-;
-> =C2=A0=C2=A0=C2=A0 if (ret < 0) {
-> @@ -1435,7 +1573,7 @@ static void asus_initialize_reports(struct hid_devi=
-ce *hdev)
-> =C2=A0=C2=A0=C2=A0 int ret;
->
-> =C2=A0=C2=A0=C2=A0 for (int r =3D 0; r < ARRAY_SIZE(asus_report_id_init);=
- r++) {
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (asus_has_report_id(hdev, asus_r=
-eport_id_init[r])) {
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (asus_has_vendor_report(hdev, as=
-us_report_id_init[r])) {
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =
-=3D asus_kbd_init(hdev, asus_report_id_init[r]);
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (re=
-t < 0)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 hid_warn(hdev, "Failed to initialize 0x%x: %d.\n",
-> @@ -1509,6 +1647,9 @@ static int __maybe_unused asus_reset_resume(struct =
-hid_device *hdev)
-> =C2=A0=C2=A0=C2=A0 if (!drvdata->tp)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 asus_initialize_reports(hdev);
->
-> +=C2=A0=C2=A0 if (drvdata->lamp_array_control_id)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return asus_resume(hdev);
-> +
-> =C2=A0=C2=A0=C2=A0 if (drvdata->tp)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return asus_start_multitouch(h=
-dev);
->
-> @@ -1636,10 +1777,8 @@ static int asus_probe(struct hid_device *hdev, con=
-st struct hid_device_id *id)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
-> =C2=A0=C2=A0=C2=A0 }
->
-> -=C2=A0=C2=A0 /* Laptops keyboard backlight is always at 0x5a */
-> -=C2=A0=C2=A0 if (is_vendor && (drvdata->quirks & QUIRK_USE_KBD_BACKLIGHT=
-) &&
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (asus_has_report_id(hdev, FEATURE_K=
-BD_REPORT_ID)) &&
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (asus_kbd_register_leds(hdev)))
-> +=C2=A0=C2=A0 if ((drvdata->quirks & QUIRK_USE_KBD_BACKLIGHT) &&
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 asus_kbd_register_leds(hdev, is_ven=
-dor))
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 hid_warn(hdev, "Failed to init=
-ialize backlight.\n");
->
-> =C2=A0=C2=A0=C2=A0 /*
-> @@ -1692,6 +1831,8 @@ static void asus_remove(struct hid_device *hdev)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 devm_led_classdev_unregister(&=
-hdev->dev, &drvdata->xgm_led->cdev);
->
-> =C2=A0=C2=A0=C2=A0 asus_worker_stop(drvdata->worker);
-> +=C2=A0=C2=A0 if (drvdata->lamp_array_control_id && drvdata->listener.bri=
-ghtness_set)
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 asus_lamp_array_control(hdev, true)=
-;
-> =C2=A0=C2=A0=C2=A0 hid_hw_stop(hdev);
-> }
->
->
-> base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+>  static const struct property_entry chuwi_hi8_pro_props[] = {
+>  	PROPERTY_ENTRY_U32("touchscreen-min-x", 6),
+>  	PROPERTY_ENTRY_U32("touchscreen-min-y", 3),
+> @@ -1180,6 +1192,16 @@ const struct dmi_system_id touchscreen_dmi_table[] = {
+>  			DMI_MATCH(DMI_PRODUCT_NAME, "X1D3_C806N"),
+>  		},
+>  	},
+> +	{
+> +		/* Chuwi Hi8 (CWI513) with a BIOS using generic DMI strings */
+> +		.driver_data = (void *)&chuwi_hi8_cwi513_data,
+> +		.matches = {
+> +			DMI_MATCH(DMI_BOARD_VENDOR, "Hampoo"),
+> +			DMI_MATCH(DMI_BOARD_NAME, "Cherry Trail CR"),
+> +			/* Above matches are too generic, add bios-date match */
+> +			DMI_MATCH(DMI_BIOS_DATE, "05/21/2016"),
+> +		},
+> +	},
+>  	{
+>  		/* Chuwi Hi10 Air */
+>  		.driver_data = (void *)&chuwi_hi10_air_data,
+> 
+> ---
+> base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+> change-id: 20261226-hi8-touch-2029dd88587e
+> 
+> Best regards,
+> --  
+> Jasper Firth <jasper.m.f@hotmail.com>
 

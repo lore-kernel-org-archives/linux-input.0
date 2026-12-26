@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798251990;
-	b=He1WbgyhPNI8WdUpJyHSoll7friwbBVAU98vf65AJems8A2SJ6dD7Jebo4nYIvnNQQoF
-	 Oeu2MC9PKqtSPwcy4G6EUYyHucGMyp4liq3FgoxcPdAnrvdTkDda6pLotdSBHjYcH2jfG
-	 +WMRSnImkjgIcvTuThlg4x2OwVmAWsYEdu0nZFOigXMVpoNmyIedxW/+HIeIOncBHYn4x
-	 s4VR03CEj8yvWSKwZ8h8qsa1jRH/xEJVcwnIzdi80jisHBqZzONqWF1mThkjFW5avLG5q
-	 Y5A5FpaGUJgIcko57EVdVTi+lMF9MPYF4guTI6/CEt42dCPDIxfkqbJNb/+UUqtRSnQ==
+	t=1798252155;
+	b=QyQX90GWxZLqghYcplVUXz96MpHlJbfslhmf32BOmXa9m0H2joHLPxgKa3BCzsJZhsjO
+	 Ro9l2KCVHbObhX7a92s8OnVg0h7vGNw/oDJghT3/4IvoKGOOn8i7GDRnAZkIdQdu44V9d
+	 LKbwd6lNwcsWG3c33AbtrMnVN5HdnpdWog3XM9g0MJ3x/5vSukApqe8Vq0RT/wQx6dz8g
+	 E+tMk5s7WY3YTJVvn6FdErVKgoxnxKBhcmpZpmNvK7MCbwNYxZiy76Qw/GQ5Mi4K35qK/
+	 vXgImvyhJzkDcg9BDuHpXns3cZ/rUBsimTIn6KzTEPBDwePKbGk2Bk6L563/MqFjKug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798251990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798252155;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Content-Disposition;
-	bh=RLr/TXFRAg46xrx9beJ9szasYIIIQGV0/syS45Z6wZw=;
-	b=wDu7fOUw5q/KL9wgzSchAVfN2uTFYewCioXYwjx426JPyIorhxH9/wzMhF3B6yOquLtO
-	 mhQvBv8ahYyixlOvIbFZeLz9y/tRPcXqr1ODQQpxWHjhfFAJWZLKuEC0rE8ZTYD+3k4/f
-	 9YDXNgeKpFhvtFE4+gDYcF59Yea/ayR+hIHgdUHZBTGG+aSF7Ajrz1mGdVNLSPQAUToB2
-	 Z6bIdJOoD+k8QZKNtois0ZriT82Nyn7eEGlT7hbGBi7nbGqTIEsBWcs76fYnPb4HfLp4A
-	 EuHmCt+Un0ksZICF90TsGLigR4adpKbA1fmhxzgaiNcFQZIAet/oHY6redAH90U23CQ==
+	bh=qCaUOkG7EARkg206x3tNcDebPh1SxC4f2aIduAgX6kI=;
+	b=mV9h+r7Wz03f6yXKjYKi8wOGrqbjRz/1NlR/hC3Gmjes2c4qufdHfHT4Pb7/qQR89dCv
+	 eOFMbddSIWBhGekbCPdDfQ1dLzMZBIVtws9bWipv/l5kmpu204f2RXaHXBIeNPSuVIOl1
+	 J5dosGZs3QsJU3gn5HGS6keXmahi1EjGIXA2KnOgEBCBBLReTKdAbyn8EKw2iaKVEQG3h
+	 qM2SGR7x10tIJGi9K90hEoapEKNpOjDGgKqRnyc7R1ex3HByudsH50Lr7gyEgI5kCWhjN
+	 j7loRsTwNpzcLfPPpo8167Cb9QoLg7CVJF2DseBEdZ5rSNKvNIozilfKasqbVeygPeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bw+7eTU0;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmucwJMH;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0CACD606A320
-	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 02:26:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CACD606A320
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9F02B606A320
+	for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 02:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F02B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bw+7eTU0
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38d03109f4cso2009779eec.0
-        for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 18:26:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmucwJMH
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38af265f23cso8046965eec.1
+        for <linux-input@vger.kernel.org>; Fri, 25 Dec 2026 18:29:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798251989; x=1798856789; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798252154; x=1798856954; darn=vger.kernel.org;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RLr/TXFRAg46xrx9beJ9szasYIIIQGV0/syS45Z6wZw=;
-        b=bw+7eTU0X3IotRWrItyZu3lORKDuyBoAbQjve7opkXjBVDnGiz28FOPMSjSgnV9TKu
-         ytgoK0FGP33aRYwdijcZwGVZrBnp16MqBuHIWdCzRzJ/LooHallR3U6QH8uE/7C2Zv6B
-         2apCF8CvrxpvXjatoE2qycZpLf1L5x3g2eUg352YeVMMYcak85AWq1KNOQuqPOy77uyn
-         v6Kb5i5CU/5kM9SoQAAQoEhNogE4Hx1Ym7QVstuI0SlEr1PD1fss25fJkMtTRbSlNrIf
-         M9EhqD+/um5YArA/1QLMahA4YfVbgdye0sZgQonCTIFfIgQ/tnAVI0ZlHw2+uRbplc8P
-         8PWQ==
+        bh=qCaUOkG7EARkg206x3tNcDebPh1SxC4f2aIduAgX6kI=;
+        b=ZmucwJMHxo8z46U6ABN0SWIO51kKddQlm6z45zka3RkWN1dnlVWv5vCNG1o79ABYOD
+         cjxX1petiMvcOlPEz+lyPM1652GS7ebAeYcbzBF+A5WzBZCfmDYOWVlT2ZE15EUQVk2T
+         BucxB3GGEHBmFbWO2ok3mtBoRJlNJ4o4NZGq72orEIUnnpKjyFDigTLB+aTqWB1e+Est
+         1b4Y0ivv6ZWg381HWyR11p8f2d7PvOy8KXarj5+c9OHCGC0q934+t2wpTpyGfOqZBx/1
+         6MibgmbOMeCM27m2g2dmMvf5J2KV61BY8JP4RhSimFDqlVGNvgPWniP6dxzWJ84C+dEs
+         R0og==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798251989; x=1798856789;
+        d=1e100.net; s=20260707; t=1798252154; x=1798856954;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=RLr/TXFRAg46xrx9beJ9szasYIIIQGV0/syS45Z6wZw=;
-        b=0o951vUTlhEL9tj2/MDD8F+5tPhAPo9ox/r6ubMtwfQ33u93IbAWrf6VXDAhiiENbC
-         gvLd4DhJeLpWD8tFQZRqNDPka2mQrOns4y9AFYI4eeRIS3TRspUgGU61ry8M6H6L5VuY
-         A2h/2prAkZAMcbsvXwLYtYuNQlFDK/kS/uPZo/4O7nC8mCFTZ0WAA7wt+0ulhgPT7Nyg
-         WHbawuyQc6L0l7GVvIAbEOEsyDMhWWASPiUT7+XvtYeZiHYvsx26AShj1SJCpb1cqzWt
-         cYajb6uL8qbZYzfYjNJUuMtYGE91DfE9tqGmY/z8s8JEf7kMdNMVoJAX1eERpNXskaT1
-         Z/7g==
-X-Forwarded-Encrypted: i=1; AL+hErEVcgd4A86iClL+XiG7am5aUOWkAtiAQc+P8aBTNGNLhPELSpu232RzfgVTh5wz4w6aRdqikV5JlSxscg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjenSO/6uNcz7dicRa28XAclMcCSPuVZVHB8kHyAw0FviWSYuA
-	9zlVGRdOmioZ5qw+iGnsd86wRswNhpawJz+kTKPxQ6IN3IJybZUJxWFE
-X-Gm-Gg: AZFdTZeQDWnM36VfZ4PVrW9MHlWnsOpeP9lhuhakFpoDZTevqHjFxqvcyJp4CcK9O69
-	ioHiWqaJ8gK07Nm+bovCqxZ1JaSVvo4tlNWrma/IcHkFfi5HWl6cIaSp2+YP3JvvfWK1ZwvmDzQ
-	sjSg+dVdem9vQrU1MuuUo87mGGAnvTfjRN1iUvhAX9Zk1lq0KcIe97ltbLAun5r/Iucf4hd9uXy
-	26zl3OU8Xum9tll8BpR02mUw6WeNdHE6GWt8MLN5z5M5Dnp1e7Fji6ebQ6wvH5yHrcH1wDsn8WO
-	5aC08Z5ej1Obq8cYwV09WMcgkxqDp0aEJHFzAM+dxa9ZspwNNpYi8ti0JWs/0btuf5wSPDfhitS
-	2z7+mb0+tQg5bYqeA6a4Ks49b8taTyPbcrKhiGsNgP6Vpozh3zW8IaRDkBo4TNBXkr1rNAjw+vm
-	vjgtDglnkc5RKGtJCrw/tzjnS2HsHhtlPw/G6wE8NXRQfaRbETy8YcsAn5xM5iHc3nnJM/pRb91
-	OQnk94R/7hgdZQmPHun2cWN0pp7qXT9LscCkaPnhZ9oVuYXNy/fE26QrVOMMJLEK4ifK6LXH6gb
-	M12KBiQD/2oWpcaLvNT5JIlHfcavr+3RHrrGyHpl7afo+51Hcy2n+0+sq2a2Jz0AAR6Y7yvP+jE
-	/r/WLWWlIeA/5PM+BYl76aquuOHxWUxYu80Q=
-X-Received: by 2002:a05:7300:507:b0:38a:cbdb:3693 with SMTP id 5a478bee46e88-38b277f5350mr20497752eec.27.1798251989025;
-        Fri, 25 Dec 2026 18:26:29 -0800 (PST)
+        bh=qCaUOkG7EARkg206x3tNcDebPh1SxC4f2aIduAgX6kI=;
+        b=jVAuaQn/gQuhP6p4hyw+qmL91IomBPiEpMuRCRHRgmuumgCOWZ6bz56DcqcNRYxLko
+         xiDb1OX1WW997QLaNnLPsQhaZywvyCI61LJBmwjBnaXfm70TjNx5AqZL+EJ0EggXL94X
+         wWYoPNbBn2wT8qg4+vxqcgSDWytVkWOv9Spobn/QPNZNA9R0i9dh4UW8tS/UEuEHrOo7
+         ipvvRZyVCL1+dhtSURVgJmGpS8mfH45IbNQsDz8ST6F1AV32OIOdf3911wC+ugiKPf2V
+         OnUUrKiduVMrshl0gITQ1niSyD9ah3BLZPcrEpXR69ktiIgwVUqj67WVXc9AUWrnS96C
+         8psw==
+X-Forwarded-Encrypted: i=1; AL+hErEpqtAn/cwhJBEnqvQeIWszNb+1J/8a5ygu9UlFukAYjPvkD9v9/IiGQUXcGOV9y8muOWyXmLrsO+K9hw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYKPBkl0Ala8g+eLA+hRi3duaMMeE94XtPVTUUOKugQFIzrIms
+	oTZkbg5jsSQuD3MT4zidyiVUzdaC6D6KuRxKE0+YG2x9GVgJOxVI5EAp
+X-Gm-Gg: AZFdTZc9g8/IAxesw/8ZewocEcuBlN+stMNi7z+rYgY5NR+Zb1U5LVXNpE0GL0/SM6O
+	AiywdSghjGsJGHFYr/kfB+QK/kAyju26ibx7EpVyU2LVmWtQ5vHZWB+DXdGCHWyc7BcNXO2S1cu
+	t+hnBl0XN2vg4gbnHPr/5aFphN51rmaAT73sDdsqQmZXuWpssKjZEi28r+qh/65xExn7MDWx04+
+	MxxmWSChzxJsUYsylfexTglzJnavnu/n3gCrz/kfE8tbd7NOYQN/Y6e+eF0lsqkV0AwxuvDc/KS
+	TSteWFPenlX8fe/8WNfoVOAkvk5BBkPNJT1w9OCn0bVF8CVMXcLGALBfrz0fCEGUe/naPkveiUW
+	OYB90ohGQpeCNFMlWa00nhe8TAFIBWXpae0MmKWhjh3eA2UtXeEku3JVsFANwW/a+tICsOt6Msz
+	wg22l+1ih5Pol5Tj7eFUofdxidn8bd5mypnD0A4/CiN7pSwnDSVhBWGuFNknmk/ygqWcjLxG4of
+	qph0daHJwySIMLwra9fslswe976fhsqyeYBU0dp7mUiwUddnluIdYugzOuSTc6tujaIClY5pJc4
+	49OuMB9PSvUUzXE1n94bpFCczbAxl6+2G887exofxJYxMYlglhsj2AwIyQRMZDVD/o/nHgweC+h
+	KR1ExkHIx4Tk4nw==
+X-Received: by 2002:a05:7300:434b:b0:387:717a:9086 with SMTP id 5a478bee46e88-38b277ec23emr18538453eec.21.1798252153619;
+        Fri, 25 Dec 2026 18:29:13 -0800 (PST)
 Received: from localhost ([2a00:79e0:2ebe:8:1c59:69ec:849c:eba])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm19817085eec.2.2026.12.25.18.26.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm768432eec.17.2026.12.25.18.29.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 18:26:28 -0800 (PST)
-Date: Fri, 25 Dec 2026 18:26:27 -0800
-Message-ID: <2a493ecb28f462f4d8e7e9bb2e0ca192@gmail.com>
+        Fri, 25 Dec 2026 18:29:13 -0800 (PST)
+Date: Fri, 25 Dec 2026 18:29:12 -0800
+Message-ID: <77ad1660f19497c79ed85a71baf08e6f@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: Daniel Golle <daniel@makrotopia.org>
 Cc: Rob Herring <robh@kernel.org>,
@@ -93,9 +93,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-input@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/5] dt-bindings: input: touchscreen: hynitron,cst816x: axes and panel
-In-Reply-To: <614a8ac3f9e568d6ccf4787f48b894ba8ce4b584.1791233147.git.daniel@makrotopia.org>
-References: <cover.1791233147.git.daniel@makrotopia.org> <614a8ac3f9e568d6ccf4787f48b894ba8ce4b584.1791233147.git.daniel@makrotopia.org>
+Subject: Re: [PATCH v4 4/5] Input: hynitron-cst816x: time out gesture key release
+In-Reply-To: <d73d26d8c9d75fa230e3dd64058acb65f45da64d.1791233147.git.daniel@makrotopia.org>
+References: <cover.1791233147.git.daniel@makrotopia.org> <d73d26d8c9d75fa230e3dd64058acb65f45da64d.1791233147.git.daniel@makrotopia.org>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -109,23 +109,46 @@ Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-Hi Daniel,
-
-On Mon, Oct 05, 2026 at 10:11:10PM +0100, Daniel Golle wrote:
-> The chip hands out coordinates in its own frame and knows nothing of
-> the panel it is glued to, so how it is oriented against that panel,
-> which coordinate range the assembly reports and how noisy it is are
-> properties of the board. Reference touchscreen.yaml and let its
-> properties through, among them the 'panel' phandle naming the panel a
-> controller is mounted on, which asks for the two to be power sequenced
-> together.
+On Mon, Oct 05, 2026 at 10:12:14PM +0100, Daniel Golle wrote:
+> The controller reports a gesture code once and can then stay quiet
+> until the next touch, which leaves the gesture key pressed for as long
+> as the panel is left alone. Release the gesture keys 40 ms after the
+> last report that carried a gesture code, so that the release comes
+> from whichever happens first, the timeout or a report without a
+> gesture code. The 40 ms matches TSC200X_PENUP_TIME_MS, chosen there
+> for the same want of a lift event from the controller, and has to stay
+> above the interval between consecutive reports of a held gesture.
 >
 > Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 
-This has been superseded by commit 79f177c3de04 ("dt-bindings: input:
-touchscreen: hynitron,cst816x: Reference touchscreen.yaml"), which
-already references touchscreen.yaml and switches to
-unevaluatedProperties.
+Does the controller actually emit repeated gesture reports while a long
+press is held, or are all gestures one-shot events reported once?
+
+If gestures are one-shot (which is what the cover letter and the trace
+on v2 suggest), we do not need a timer or spinlock at all: you can
+simply report the key press, call input_sync(), and immediately report
+the key release and sync, similar to
+drivers/input/touchscreen/iqs7211.c:iqs7211_report().
+
+...
+> +static void cst816x_release_timeout(struct timer_list *t)
+> +{
+> +	struct cst816x_priv *priv = timer_container_of(priv, t, release_timer);
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&priv->lock, flags);
+> +
+> +	/* a re-arm while this waited for the lock supersedes the timeout */
+> +	if (!timer_pending(&priv->release_timer) && cst816x_release_keys(priv))
+> +		input_sync(priv->input);
+> +
+> +	spin_unlock_irqrestore(&priv->lock, flags);
+> +}
+
+If we do end up keeping the timer, please use
+guard(spinlock_irqsave)(&priv->lock) here and in cst816x_irq_cb(). Also,
+input_sync() already drops empty frames, so cst816x_release_keys() does
+not need to return a bool.
 
 Thanks.
 

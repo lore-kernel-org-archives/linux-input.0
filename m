@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798344956;
-	b=2ZSgBbCTfrKSvcCuQ+p8Bl0nzL4YNpf9ypsgyyYVH2scFuFCD4twmf5aJgJGy1OgyG4x
-	 5aJiju3D3hJJ0edNe6gjPWgemKyzXZccYdjzALyKJoxkZdQD1hmBuNahfNvVbR106lNAg
-	 1vlnIKL0Ki5apqRluYeHGQ0MpXhwamL87os5nyyECR5PPCVScoddEbaDcm1p9WeDr1BQf
-	 Qs8/jp01i9hdH4CCFpgnFnhOiB+tvkmYswMN1ErVQgcJZVTwhtXafkb+KAbHvhYoV9ibu
-	 uFfSV0ptuvYGVUZjaiKpfc8JnPCeMaWFz7hvEmTjl+0WNGhCz9lNH8VFWLSzye3CcsQ==
+	t=1798345028;
+	b=Y36YaVZOBrdQGDLPlYlE1LM53angE0rwdVUGLDU+029MaH3U5RAxCCb7o1+OPjanenMC
+	 cQ/bqN/b24Sh/WzwjboXqubRBPWWTgWnrh/kZC2PqhNk9hbL4fcsZAit3En2V/Wopr7HL
+	 BHjJvXk9/xFuux+dxsuG8MKVqUolBWwakZkWGyEQGv/56bAP0/98mch6rBcn9rLlKRD+k
+	 LkYU9dJWPGiRGz1pNHVSAIW3VW7eVp6YkNVmaqwB+IcOT6nCKNjby31As6HrjXfPcfvTo
+	 H1V5rpainO7Tk73l6wajSZxoMyiLzG6XEwvY+fjgAqWFokuWCgJebFcEiPuSaZtJN3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798344956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798345028;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Dvc2RfL+XlwQikdOjtdp+DWfErLHnf82KdPJP6PRdZA=;
-	b=paa1iGET77Wvoxlm6pHRmPFddNVLsrnsWkXHKrzUULiEdtX6PG26cG8mAn53imKa6q9l
-	 6TcFPtj7XfRhlKCwNFXPlLglQ9g4lr4DoxwFA24BIJyRpsMRvKB7tRYDemKHLTaYNC0hC
-	 lYS2DsOc/exyWaSAVbse9Fy4gncMQb2VFLGnX2oo/XjdZwlGaT0BVWcoHJ7G+yUGADN+K
-	 mr8xxlQw5c09Z/4zBhrBVXCoEAd8TnqnduHwN7T8kH10rSQy4MdL3n+EezvNskwuU2Yj+
-	 88rtjJ0EBYSPkxdeYgTqAyzYoU3Fui+I2q7IkngvU8HyXNaI+nKko6Tu7Kpn/GyqPHA==
+	bh=FbH1IXWV9g/hORFiIEVaa1MaY1kxO0Rsxom5zCkL3fM=;
+	b=GjEXu4t9w6PTcYhqL4aOl5QE2C0hY8EaEsFDMOgyn09y6Ct5wrWBsUNj/nhFC27vxRiq
+	 t5bikFIFxQa7wO5o+hBOQdJ4xvmktb12/6LvPJMwoyA/lbKU5/O/KJW+LEMz/yM3xECdO
+	 e/C04GF/TXxc7iDBVvhCr3pKSldnSp1B9aUjYsrF4E19mpyc3tdAFYcvZU5vi6oM5830d
+	 W3BMTOldpo05/fvZq0LADftrIUNVPTncT32byT7SCy5aFz5ATKn6o1pNpVBdd8IVR7wrz
+	 Ie2YLVvfv3cfWYCFpP+UIKK/e0f0OWCGE4OMmFezC5KQvJXs72ATEZyjO//PknLYmVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faiztPIO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aiBKOwoC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF580606A31A;
-	Sun, 27 Dec 2026 04:15:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46384606A31A;
+	Sun, 27 Dec 2026 04:17:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faiztPIO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3359D1F000D9;
-	Sun, 27 Dec 2026 04:15:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aiBKOwoC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0471F000D9;
+	Sun, 27 Dec 2026 04:17:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798344955;
-	bh=Dvc2RfL+XlwQikdOjtdp+DWfErLHnf82KdPJP6PRdZA=;
+	s=k20260515; t=1798345028;
+	bh=FbH1IXWV9g/hORFiIEVaa1MaY1kxO0Rsxom5zCkL3fM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=faiztPIOCiUH6glylPXcir4IfgsowYEyIHzgjabcMgN99kkdvAvS93f7p61IGXlel
-	 4I+OzWbrnBUdZ8L8ei14btEklHp5Dk0sRHzqp9rllG1BBPcGe8QPEA3mmNUBEmPOHG
-	 HWQNgTUu/LSXk8+oqFKHU2KOI80i+Q10dQugr5NCkACWtdx6NV6/W/fspieSwFw9YH
-	 oazfktehd6pnQUJ41FZ+4OSkvXp9M1tLYYkivaaJUb09LgJt6P3lV1Ihb4Sj6+OJuK
-	 U+mifWGGwsul4eZVq0NFkxF3sBKLu3NB9lkLa1gyRfvemTuEK/EZcVnmIP+ssi/oJ9
-	 doLnnVIoNtPrQ==
-Message-ID: <sashiko-outbox-289391@kernel.org>
+	b=aiBKOwoCFsVNNqkahbzTwEccZyPHcL0f6PzrWFzudfsKeMepECYzSSV/FAL8QUQg0
+	 d5fUyMIC6/WILgNQwOnX+buz/qOJHJUekDpBsjsAg7ARWvsYYBVwBy2DS73ElK90b5
+	 kz9oOnKEcAgtk51UH+jHGME5OzrAstJazdpUSVQFYU5YqJdDnz2ipw+aeVlfbTrFGv
+	 N3w/7aK4HW735Ih9WEOaOWB19ShafJyqI/J3bo0umsQwGOUM2JxPCHci8k2nA2g+4k
+	 OhZyrMafewpjM7TXR54Nd3WA4gS+PJiLuGNqCTRjfHP59SI1Rzm340O1YRc9iTval/
+	 qeHWqOdiMqKiA==
+Message-ID: <sashiko-outbox-289393@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 07/48] mfd: core: Allow cells to share the OF node
- of the parent
+Subject: Re: [PATCH RFC 35/48] mfd: qcom-spmi-pmic: Describe PM8916
+ functions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
  Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-35-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-35-b3488aad9392@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -62,95 +62,84 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 04:15:54 +0000
+Date: Sun, 27 Dec 2026 04:17:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mfd: core: sharing parent OF fwnode corrupts secondary
-  software_node lifecycle
-- [Medium] mfd: core: use_parent_of_node re-applies parent PM, clock,
-  DMA and IOMMU setup
-- [Low] mfd: core: missing CONFIG_OF and parent->of_node guard sets
-  of_node_reused
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mfd: qcom-spmi-pmic: leak IRQ mappings on skipped cell in
+  pmic_spmi_add_cell()
 --
 
-commit e7aa64c45b55fd03533d2a42a649819f1743796c
+commit 85a508046d7fb1f07e27bdacb20b183774ae6121
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-mfd: core: Allow cells to share the OF node of the parent
+mfd: qcom-spmi-pmic: Describe PM8916 functions
 
-This commit adds a use_parent_of_node flag to struct mfd_cell and an
-MFD_CELL_PARENT_OF() helper macro so MFD child platform devices can inherit
-the parent device's OF node during mfd_add_device().
+This commit adds a pm8916_cells table describing the PM8916 subfunctions
+and wires it into pmic_spmi_id_table so that PM8916 can be instantiated
+from a single device tree node.
 
-> diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-> index 16ad4fd263579..7f5dae6185680 100644
-> --- a/drivers/mfd/mfd-core.c
-> +++ b/drivers/mfd/mfd-core.c
-> @@ -191,6 +191,9 @@ static int mfd_add_device(struct device *parent, int =
-id,
->  	if (ret < 0)
->  		goto fail_res;
+> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
+> index 0093eb9434c6e..83533707434b8 100644
+> --- a/drivers/mfd/qcom-spmi-pmic.c
+> +++ b/drivers/mfd/qcom-spmi-pmic.c
+> @@ -251,6 +251,43 @@ static const struct pmic_spmi_cell pm8150l_cells[] =
+=3D {
+>  	PMIC_CELL_LPG("pm8150l-lpg"),
+>  };
 > =20
-> +	if (cell->use_parent_of_node)
-> +		platform_device_set_of_node_from_dev(pdev, parent);
-> +
->  	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
->  		for_each_child_of_node_scoped(parent->of_node, np) {
->  			if (of_device_is_compatible(np, cell->of_compatible)) {
+> +static const struct pmic_spmi_cell pm8916_cells[] =3D {
+
+[ ... ]
+
+> +	{
+> +		.name =3D "pm8916-wcd-analog-codec",
+> +		.node =3D "audio-codec",
+> +		.usid =3D 1,
+> +		.reg =3D { 0xf000, 0xf100 },
+> +		PMIC_IRQS(
+> +			PMIC_IRQ_NAMED("mbhc_but_rel_det", 0xf0, 4, IRQ_TYPE_NONE),
+> +			PMIC_IRQ_NAMED("mbhc_but_press_det", 0xf0, 5, IRQ_TYPE_NONE),
+> +			PMIC_IRQ_NAMED("mbhc_switch_int", 0xf0, 7, IRQ_TYPE_NONE),
+> +		),
+> +	},
 
 [Severity: Medium]
-Can sharing parent->of_node->fwnode corrupt a secondary software node
-attached to the parent or a sibling cell?
+Does pmic_spmi_add_cell() leak the earlier virq mappings when a later IRQ
+fails to map for a multi-IRQ cell such as pm8916-wcd-analog-codec?
 
-platform_device_set_of_node_from_dev() aliases pdev->dev.fwnode to
-of_fwnode_handle(parent->of_node).  When any child platform device is
-released, platform_device_release() unconditionally calls
-device_remove_software_node(), even when cell->swnode is NULL.
+Each successful pmic_spmi_map_irq() call creates a mapping with
+irq_create_fwspec_mapping() and registers pmic_spmi_irq_dispose on
+&base->dev via devm_add_action_or_reset().  In the mapping loop added in
+commit "mfd: qcom-spmi-pmic: Support PMICs described by a single device
+node":
 
-device_remove_software_node() follows the shared fwnode->secondary pointer,
-clears it with set_secondary_fwnode(dev, NULL), and drops a reference with
-swnode_put().  If the parent or a sibling attached a software node, releasi=
-ng
-a child drops a reference it never owned, which can cause a use-after-free =
-in
-lockless readers like fwnode_property_present() or a double swnode_put() on
-concurrent releases.
+drivers/mfd/qcom-spmi-pmic.c:pmic_spmi_add_cell() {
+	...
+	for (i =3D 0; i < cell->num_irqs; i++) {
+		virq =3D pmic_spmi_map_irq(base, parent, irq_np, &cell->irqs[i]);
+		if (virq < 0) {
+			dev_warn(dev, "%s: failed to map IRQ %#x.%u, skipping\n",
+				 cell->name, cell->irqs[i].periph, cell->irqs[i].irq);
+			return 0;
+		}
 
-mfd_add_device() also still allows cell->swnode alongside use_parent_of_nod=
-e,
-which writes the cell's software node into the shared fwnode->secondary,
-leaking its properties to the parent and siblings and failing with -EBUSY if
-a second cell sets cell->swnode.
+		res[num_res++] =3D DEFINE_RES_IRQ_NAMED(virq, cell->irqs[i].name);
+	}
+	...
+}
 
-[Severity: Medium]
-Does setting pdev->dev.of_node and pdev->dev.fwnode before
-platform_device_add() cause platform_probe() and platform_dma_configure() to
-re-run parent-level setup on every child?
+When a later IRQ returns an error, pmic_spmi_add_cell() returns 0 so the
+parent PMIC probe still succeeds, leaving the previously mapped virqs and
+their devres records allocated on &base->dev for the lifetime of the PMIC
+even though the cell is never registered.
 
-Unlike pinctrl_bind_pins(), neither platform_probe() nor
-platform_dma_configure() checks dev_of_node_reused().  When a child probes,
-platform_dma_configure() runs of_dma_configure() against parent->of_node,
-which logs spurious "DMA mask not set" warnings on non-DMA parents
-(I2C/SPI/SPMI), mutates *parent->dma_mask in place through the aliased
-pdev->dev.dma_mask =3D parent->dma_mask on DMA-capable parents, and tries to
-attach the parent's IOMMU to each child.
-
-platform_probe() also calls dev_pm_domain_attach() on the parent's OF node;
-any child that does not enable runtime PM is never pm_runtime_suspended(),
-pinning the parent's genpd powered on in genpd_power_off().  It also re-runs
-of_clk_set_defaults() on parent->of_node on each child probe or rebind,
-which can overwrite runtime clock settings.
-
-[Severity: Low]
-Should this check IS_ENABLED(CONFIG_OF) && parent->of_node like the block
-below?
-
-device_set_of_node_from_dev() unconditionally sets DEV_FLAG_OF_NODE_REUSED
-even when parent->of_node is NULL or CONFIG_OF is disabled.  On non-OF
-platforms, pinctrl_bind_pins() then sees dev_of_node_reused() and returns
-early, skipping non-OF pinctrl lookup mappings during probe.
+Returning 0 for any negative virq also swallows -ENOMEM from
+devm_add_action_or_reset() inside pmic_spmi_map_irq() as if it were a
+skippable missing IRQ.  Releasing the previously registered actions with
+devm_release_action() on skip and propagating errors other than -ENXIO
+would handle both cases.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-b4-spmi-pm=
-ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D7
+ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D35

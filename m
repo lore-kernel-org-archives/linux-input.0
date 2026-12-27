@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343763;
-	b=mYnb3QxEg2ipM/prlAJJIhvYgtfauJHHqiH6zA9iKkzDYlW3KOxjFle61ga00oDj9btZ
-	 hZec3TsiEwIYasU5LAL0bO7JvtS3hRHWtZ3vsYglpy2tYBD8CQUDJCDWfkgx7RBacZfBO
-	 lkRyFujDyNkDwlDkqkF5AUplboKK7Ezwkcbsgbb/X/3f31EMg5WDcBYgNpWt/irBGl5lR
-	 BPHYR+ji0l9dH3/7hTCbNHYGLt/SpsWj2XHRmRTTDxGj1+9Y0vx12YGxx5DK1pf+OwvJe
-	 RU1ZEMeI1NHTKCwhQNudCCKyK49ejxFfUMSoqHd4W1ieX0sP+OrZ052VTflN49q728Q==
+	t=1798343765;
+	b=hcen+S3qV8U4SD7xO1DLPngrue55QA3TjMUWY3PQrxG3kZMhxKT6AqWrJ/CqrZRa8CCQ
+	 IBaOLNa0OxdDxLZ/KGCMXvNwLYfGCxr0E9pox6no3LvRlfGXE4rpm8i/bUBT/sbt+KPYV
+	 C2IBa3M/Yjs7GZK2vvgqm1PNGiKe+j6VYNn4IilCuzB+TlLBxdgm1764m2uTJ8YgqFIvH
+	 LldLD10ppsd1/ukkRGm7UUBKfOOHWjHNYIEg5XAautCR9AipBvAhi6XoCDjCfL1evMyIS
+	 CZMamuV1EDJ29Dxw7r1wgMzzrpBXeKzKw2kC/2TgEX/DCCmfSC3LtR5mxSCBaZu7z5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343765;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rEtAOsrMx0vp+wEoZHEqKvUTyjdb3NfqnENyvUZdwPo=;
-	b=C9Wp6eLB/zB2tFMk21RFW2CYqqMLtwV3kegT0IvAPvkmd+LGsxOTO+s397rJAmjgfG6R
-	 NGmHzplCw8hCTVVpQ9PqXr2KBTiGRI5koImPQJhp5pECB432ECnKqDWYhUS15a7Qx0TWI
-	 zzlsU3CboifRlp8bbX8BKuhKs6Qk4cm76fLwsGptZO1+/Uw57itdTZ+ml3Eo0wuiV9nBc
-	 1hMsfYMdsgPcytRsqxJx9MJA/FQr/Br2mpAyRHAQytYpWqTzn4VXI9Xlx8wvz+cNhJAbe
-	 /52tsxuKXVowtimHb6WIiaWAZK9qjEeTrBNA9Y7Rzlp6qDhacOE7hBFYeCFz9v1uMYg==
+	bh=GRANltaB6jg/J8hK8W2xmJKeY/fjm/r8D77PXTkcowU=;
+	b=nTMZvcNc03D26NP56tYE3C/hxBIfv87K2N9q0ScjaJ9oN+f8jM819bNUpf6za4UT5Gee
+	 U9fivCrASMRzcAwVuZP6VO2/Y+jl7p5+Rj3jM/JveTK71NGgHoJHPuuSD372Yy+IGSsF0
+	 /mVucgtZ46JTlgjvMUTxq+tfkTRlxqfHV/4giQm7GEbEq9ZOa4ScecB7ANoNkKM9fAj+d
+	 35A3QNYv77i9zjiv9BbGqj/pdOgzK7ZIz0cRmgV7TOvYfAtxwo+4eB3Rbi25mkdEMSZLS
+	 yLcVbcToZgfjGiSJvkgsNSj0AAqEKyKPgQ+pqOlPrDuFNXUpOrztIhm2mdK5oKshGdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F12sEClz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVQqEA6u;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE07606A32A;
-	Sun, 27 Dec 2026 03:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36013606A6BE;
+	Sun, 27 Dec 2026 03:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F12sEClz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVQqEA6u
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343763;
-	b=KEU14jSPxVkivMAxMbFlPiO0NqfnTvjfY/LIEw7tUj8/EnompWwwshvHhKJaMlN5fBAm
-	 ULaklOXMLAq96sdTorQIcxooIyMngulnFyxivdtIDfbIECkI2zRLcp44eaMvHAMij6Adi
-	 sXgrX+fffI+PTFGVP7aDRAAcDK7DvQBQrq4Ia9jOvAdyGyb8Ohzf5WmjnlIfVqwdLYw8n
-	 6faPlLNwEdhO+uN+NhspP38Fee+ZG96ZtD2uq2BAtwi12f4jv7jbq98rNKDAptyUUKvEz
-	 0oKR3p+lT1nQYVmCZTMYS06xqWMpXukssfgFaCJqo49djJnO7XZJo3LM5YUA8NN7SlQ==
+	t=1798343765;
+	b=e3+hg1hVsGz4mgNujTXkyY6xR5vdgs8tvjpiAkidwlyrVL9uFqbzbFCRCGZ+M5Dp4Dgy
+	 DiGxIv7htJqpMeETfSZ1CGw43pK7rmqkfu3Uk7eLZ8TLGVs5dwM9nfFbg+/BZu7gw5oQ1
+	 I/kFUTxGe6QPJ/vOnj67dqyXmN56uf/46mofGjpEkAFC6QDmYeYmOs+oB3Lp3/0i7dUWd
+	 o7Tv3O1+0LvyOEcvvSKgOYRTpkjSYwNiXgOMy+x0Kg01SncyKqmaSN1DKLfj25wQ2V096
+	 hnxZQWN3Zb1XoqeeJMucJKdRTShlNRHzY5OaNa8xaEsuwjB71bHrFIvmKYyboTYlPvQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343763;
+	c=relaxed/relaxed; t=1798343765;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rEtAOsrMx0vp+wEoZHEqKvUTyjdb3NfqnENyvUZdwPo=;
-	b=keDsml1oEA+bhhrNCiw+enbQ4X5oeHPvk0ouo1lcsiZMdmG/wCsVXHPNBINwWwY9/DLn
-	 b2b6wj0PVLPR6Uby5gZ2WKUwGvf5kc6E2w9932NCKP9E9VUH+eYiFs2LMtgidPFSIRhLG
-	 yoaJ9smcxWd7QJmVMueMAlXqQU+aXpWE95luQ+bu2JMW7oxmHmFD+kUgwMt06kUrbJ/RI
-	 Sa5/EYJyPIqjRT233VwbGq3+vTpYgKf0KF0QB/RxoCRO2jakCUGm/uKNG+nvmw3gi/ocS
-	 T/GH9T7Prrud4dIz0t44X3M9JpDJEg0QnteTIO7fKVbMi+RL+/4j4eUK1lz5vcgPXGQ==
+	bh=GRANltaB6jg/J8hK8W2xmJKeY/fjm/r8D77PXTkcowU=;
+	b=LcNiZQrehh51nVUXbuMRi0ssrKLk3I/9Lk1ESu/+sN5rKfuYFbojHjQfnYVbYopaK1tV
+	 4vBPfC2B2w/ae7luYSPcIT4Ea0twM3g3rMsfZrKPkQa4DKIIwEqfWILzQeR2iK/H/Ez56
+	 VpyXWLnqZZuItVss9SIJ15J8F+CZEy7KEdt7KhiCSViHQ3dd/guq7wxqwoHIBwH+pftL/
+	 aQZGZuhLuCSVrs5xlPWfCImyUZcXwl2yZVHhGSBr8Eyw11UFih8/fqD/wxFDWt09XovyN
+	 8xsHCbCrCsp5CUb6VsQwiG3WlF8W7H8tBwMzvKgn46WtXPgjdOsoM1+vYjqoyt5HCgg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 447691F000E8;
+	by smtp.kernel.org (Postfix) with ESMTPS id CABAF1F008B5;
 	Sun, 27 Dec 2026 03:56:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343763;
-	bh=rEtAOsrMx0vp+wEoZHEqKvUTyjdb3NfqnENyvUZdwPo=;
+	s=k20260515; t=1798343765;
+	bh=GRANltaB6jg/J8hK8W2xmJKeY/fjm/r8D77PXTkcowU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=F12sEClzqAn2M7XpK407gvoxsJhuzehTB6jbhjSaI1gcQsZvtvFpYztA1n3t1sKs5
-	 HW/QN+Qzl+dlOeLFDEyNb/N+sMdoEyCA3h5ez1W48wPaHDT5lLyRmS8W7t346GC4WX
-	 jZYqbwsBOPL8ezJfVdMz+j75LbRyuS5Iva9Y43yLzRFJFOCzEmincO2JSSzBqkTS+k
-	 SMJ2mdRtGrMItJFT1nSTcZPDAmxpve7l46cPcRJNqyOMJZItmYibkoUIoOXXn8+1VN
-	 pmwvt5SfNpXzUMD23Ee0GoSZMAJrnlCnPftCRUWVpucqj3XAFJYOafD0a5YWHGOipf
-	 5utL+YLm2y75g==
+	b=OVQqEA6ueX+ia4y5m7HtTTxSS+pwNhWal4SyPJec/YtguV+BascJcukOwjXXsxKwx
+	 WjgDczx7YlJB9VEFBEQ4+phdGDSoUbCX+s8NKkUvSge12IbXQO0iJgklk1W35ivyvI
+	 uE63d0SvnWHm9bBNYmmNaUYBt/R7xPuCGW6LZydNA69YeSp2LBKdo15+Gg1Rj/8K0o
+	 O9EuuG8McB8M48nFtMfCtq9qkyGFw+uXUZTOVb6VmKSwkqTfKTEE90WYnIye0khm+n
+	 YPmngoudM74MUZHYed3f7ocpl4D5NIPRsKvi8Cz1WhHNfvx95RUKur88IhEGyOZ13h
+	 sFBnBLpJoOU0Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B69E857F0E;
-	Sun, 27 Dec 2026 03:55:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 45EB657F16;
+	Sun, 27 Dec 2026 03:56:00 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:08 +0200
-Subject: [PATCH RFC 04/48] driver core: platform: Prefer IRQ resources if
- the OF node is reused
+Date: Sun, 27 Dec 2026 05:55:10 +0200
+Subject: [PATCH RFC 06/48] of: device: Do not report a modalias for nodes
+ without a compatible
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-6-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1596;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2391;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=AVeWXECqWhONa1Vj1W3EL4lGOdJGI/vxmxUwq1+zwkQ=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwg7TACtM4dMslBEUoy6AmP2OsQGVsTcM3Tf
- xL/F9NLHQ6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMIAAKCRCLPIo+Aiko
- 1WZ/B/9HEth8ofEgfXFF7UzzKphbUixYDRdOarXNZdQwX7vVWFKiYTmsqOE029PonOOM5C2WIfn
- odPrNVBy0V4iPlBK4O2AP/jWz4rh6AhldhihfAtt+bZFQ/Jg9gwaZqgxZLE9wyDt9N/B2rM3/q9
- RcgQO/1BvpPI0uhqPgqPY396LL477YQfnJtIrVbpfPBKRrov+xQBVdVQT3Z7Ps6q56zBU80xSWP
- z1831J8xAiOVESmaGuuOftlGxm0Ow+4BFkXGluwp4vmBwhax5hNyCjh/GUjQfEW6OJhR5axzRki
- g7Uv2XApEc3ICEUyyqWnqUv8nXxNNtdhwlCDooTdIxGbnbWO
+ bh=KxdwmPhs4QcSIs2fl+bIhYCznXnrT610v5VteUkd0y4=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwitpkiBKxBvVujNes6bD148ZJPhS1g304Nt
+ 5M00JPD6ZSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMIgAKCRCLPIo+Aiko
+ 1dY2B/9Q8M4/FZrD4qb6nsnD4woYGxNRkQliGBFRccPnMV/PpuhVzbtFR0AcWQ/uWvVs/5QiAtQ
+ pgNk1zVOWsMzOltRtD0vnoCWUupjjQgGOLNd3RvYr0XwsWXwmvZLJbwvQ7vCu7o8OrO2PVg6zoD
+ wQbo5EXz1WFqHa3NPvUwjVWXVJKFgeSe0XVOixA0VFofczTvkeKBcPxGjZ5+7fhaYRlbblkkAu3
+ taY36YCIErkOmEETjo5fZGpATTdtXHD2CTI9OYi7l8gMwmYaVJ0UhZzM4fMQW/ipKLw73+j9A8Z
+ KSh6VlvLJRDQ7KbUUS8dHl7UQ9URFDB0nT+FlX1zkzWuuKpA
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,41 +142,63 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-A platform device can share the OF node with its parent. If the node
-describes interrupts, platform_get_irq() returns the interrupt of the
-parent, even if the device has an interrupt resource of its own. For
-example, functions of an MFD chip get the interrupt line of the chip
-rather than the interrupt provided by its IRQ controller.
+Modules are not loaded automatically for platform devices which are
+created by the parent driver, but use a device tree subnode without a
+compatible for their configuration. For example, the Qualcomm SPMI PMIC
+driver is going to create the ADC, RTC, PWM and Type-C devices in this
+way. If their drivers are built as modules, udev never loads them and the
+devices stay unbound.
 
-The drivers have to work around that by assigning the node only after
-getting the interrupt. This is fragile: max77620_thermal does that, but
-the node stays assigned after unbinding the driver, so binding it again
-returns the interrupt of the parent.
+Such devices are matched by the platform device ID, so they need the
+"platform:<name>" modalias. However, platform_uevent() and modalias_show()
+report it only if the OF code returns -ENODEV, which it doesn't do for a
+device with its own of_node. Without a compatible the resulting modalias
+consists only of the node name and an empty type, "of:NadcT(null)", which
+no module can match.
 
-Use the interrupt resource, if there is one, for the devices which reuse
-the OF node of another device. The devices which rely on the interrupts
-of their parent have no such resource and are not affected.
+Return -ENODEV for the nodes which have neither compatible nor
+device_type, so that the bus code falls back to its own modalias.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/base/platform.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/of/device.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-index 9317bb2ece2a..7e3d874c9208 100644
---- a/drivers/base/platform.c
-+++ b/drivers/base/platform.c
-@@ -193,7 +193,9 @@ int platform_get_irq_affinity(struct platform_device *dev, unsigned int num,
- 	struct fwnode_handle *fwnode = dev_fwnode(&dev->dev);
- 	struct resource *r;
+diff --git a/drivers/of/device.c b/drivers/of/device.c
+index b3dc78f2fa3a..a2f5d19b0307 100644
+--- a/drivers/of/device.c
++++ b/drivers/of/device.c
+@@ -181,6 +181,12 @@ const void *of_device_get_match_data(const struct device *dev)
+ }
+ EXPORT_SYMBOL(of_device_get_match_data);
  
--	if (is_of_node(fwnode)) {
-+	if (is_of_node(fwnode) &&
-+	    !(dev_of_node_reused(&dev->dev) &&
-+	      platform_get_resource(dev, IORESOURCE_IRQ, num))) {
- 		ret = of_irq_get(to_of_node(fwnode), num);
- 		if (ret > 0 || ret == -EPROBE_DEFER)
- 			goto out;
++/* Nodes holding only the configuration of a device can't be used to match it */
++static bool of_node_has_modalias(const struct device_node *np)
++{
++	return of_property_present(np, "compatible") || of_node_get_device_type(np);
++}
++
+ /**
+  * of_device_modalias - Fill buffer with newline terminated modalias string
+  * @dev:	Calling device
+@@ -191,7 +197,7 @@ ssize_t of_device_modalias(struct device *dev, char *str, ssize_t len)
+ {
+ 	ssize_t sl;
+ 
+-	if (!dev || !dev->of_node || dev_of_node_reused(dev))
++	if (!dev || !of_node_has_modalias(dev->of_node) || dev_of_node_reused(dev))
+ 		return -ENODEV;
+ 
+ 	sl = of_modalias(dev->of_node, str, len - 2);
+@@ -253,7 +259,7 @@ int of_device_uevent_modalias(const struct device *dev, struct kobj_uevent_env *
+ {
+ 	int sl;
+ 
+-	if ((!dev) || (!dev->of_node) || dev_of_node_reused(dev))
++	if (!dev || !of_node_has_modalias(dev->of_node) || dev_of_node_reused(dev))
+ 		return -ENODEV;
+ 
+ 	/* Devicetree modalias is tricky, we add it in 2 steps */
 
 -- 
 2.47.3

@@ -1,93 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798337895;
-	b=isXeL6dfpGWqCFpe4NQVII0MV0aWJeEmk9kiNQeJ66WSx6bvIkiolL2PYF42R/0ZyJRD
-	 3R6MmGtUxpG+/6RQMO+GsAWAC1PtYQCPjuid+Q+p5FfotosP+7aEdN2XhsB9yvfzCV750
-	 p9B6Dx7jC/o1WUS0EdBP2ChaK8SbFA/8Gd4/jbE0H2ejocaB82+cgJKo9O5Y37qAJblAe
-	 bLd/0GlB1eC5tGCZUV7ThnV5pAtREH/AAqH8wHBHkNFC4uLs1gIg7DElMQiyvWUMve23C
-	 r2lGNct9hdwqWJVWZMZl2+kLFzgIwsLsOZaNMh9DHyeJL7MyHfLvPUMw7Cj875JPHIA==
+	t=1798338643;
+	b=C8+EtoGGDuBXDE2If73R5yxpNuWcFHl06aNt+TRC9rgwsM5GkuOnjHP05NGC/fOR6RR4
+	 7pJk8XrY82cnkH1VxNOvf/kSSSG1ImklpqR9BifgKhCBjqFDwiv8K8lYToPdNlq9yX1oa
+	 fZQ3pRLajmdXW4RyjdC9qt6KVo+1m++GpMdTyZgrI+jNYj2FDSuPsRa66U6tYeimF5mnO
+	 HMBB9zYvpxwmIakDjwlYxsVbFDfkc+xiugQ0440s2O//lV2iPjc2qgpYW719AvUPwboKX
+	 7ls0/NhGJTqUpGlL0n4GImxGP90HfHnTkYzY1UniPbfKXLKUmLEGiLJSQX+sKhbqodQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798337895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798338643;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition;
-	bh=CGQlBqQL0+NgSZjT29XKBnw3dTPO4eZFKp2Ar1r7mOc=;
-	b=TYl0tBQZ1f4aNU6PeJMhEa216vVbyGmkxTlQN9eIcRTN2ZjISfKupSkg9b/oJePjUaLn
-	 m8mqNnRrjbUfSPXJ202vkr9MArKYJ/Rq9qfui5DKwE14pwup3Jms7md+8rJWoefzwEXRq
-	 /rSKNj/Q0TbZUqouRxDPP8J3OohPgqIhovXDJVLRuXUiUe4lRtU1VEOQi3g0LzX/A4oT7
-	 AVsAL8UFwNYhJwFPFQOAhrDph8RFQ8NtrkM95rkO4yDsEF8I28YqESnonbKy29UQ63TYf
-	 Xw5kvUFf5E5ec/9LRPgGwECu2Bvm/m/LeWinvaeiBqDmgi4gwdVAL+sQUEbY6zE5Ztg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=FUHvo8iwluVxAR1T0vi8ZA9VZced4Iqe2kvAREr5qRc=;
+	b=WVzv9M0e+6x8bYkaeSeY22j8BuwC9B5Hg1R+XmWUxnF0FAoplcQJ7GflRxAD0j7akETX
+	 IQnlkMFvG6ZKfM++tHz8HgrAVgc9KbCo3m/gLjqoJT+kBzdLG6S9dc3gOlGl5j8Kmnpup
+	 LlMHuUmPbUwFhymNooBQsaamhYx+pF8CYbDWAhcn4N/hWBANhv4yxEE2nHvCaOSSx+Zs7
+	 r5tE7jGTwmWIe7ILhhyFMkZE3xqRscI29/CjqZxHJn4pGHi14TgjuwNny0RqPS54RHi6P
+	 NKDK9Aqbvnc9KUs96KUxcUtc3bTaz6eLsJd7dOVb4IC7rgu3NfxKKAm/3991BVnhJ7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ipon6Aw3;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mi3/MuBm";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69561606A31A
-	for <linux-input@vger.kernel.org>; Sun, 27 Dec 2026 02:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69561606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07BCD606A31F
+	for <linux-input@vger.kernel.org>; Sun, 27 Dec 2026 02:30:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07BCD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ipon6Aw3
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38acbc73b74so4311454eec.0
-        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 18:18:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mi3/MuBm
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3282db206d3so6182154eec.0
+        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 18:30:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798337895; x=1798942695; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CGQlBqQL0+NgSZjT29XKBnw3dTPO4eZFKp2Ar1r7mOc=;
-        b=Ipon6Aw3mRtc5i8wirXVzNYnesJ5xK36AicVrbLwPNgNE3NlbItIXyqbHtJnKhEofm
-         kFST9UZtyqMXznpsjRFpuT+bnHtbbgVbzkfWlWp/qcF6MPkynOZ9rjYpzCII6rf3rr5O
-         H4MnWHpoIAhEbyV4OxTnl8T5OviMw8oN6zX/MtmW+ftNzvYP7N5NyUy6cJSoFL8CJ0nz
-         ATNR9HT6foMEcml4BwU68Pi6/k0JAlwb5ma0Oz9GmEunB4ukQAZlvDB9uZjzlk3eCiCU
-         1r+/t8Ytx39Di9hmM6cS5Lqxjx/bFAPGisSCMdaYe0uLl7oEjJF3MRuhHa7XjETzPFve
-         lg1w==
+        d=gmail.com; s=20260707; t=1798338642; x=1798943442; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FUHvo8iwluVxAR1T0vi8ZA9VZced4Iqe2kvAREr5qRc=;
+        b=Mi3/MuBmDZzuEjRFR/1DjolHW9yUGj24JHz9HWbXe2cpA2SSx6GuImIBULtAJop81c
+         g31dGzzfKro0MEt3uK7kO1Uom6oKlwwfaBMKsU8IcYbmk9Nl16NGlxjucLvpvbCYIOrC
+         sZPLHsNyEpApt7bE2JDS4+UWVi0XwKqzfUG3F0kUoZA9iZsTAnTZ+1YhsKTnh2r1LCIp
+         pYIGrt4CHPbGprxjXRx25QlFviiNwoC8nw4oFMLdWQMm0TBEEBYKJFaVefjKRzsQV35+
+         Y1qlcQ6RNQKM+IchJ5ZGhgIyrrhMNG6vvppIH28i3UCec1ER6uuiSSqkPblrnII8cRmZ
+         Nomg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798337895; x=1798942695;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CGQlBqQL0+NgSZjT29XKBnw3dTPO4eZFKp2Ar1r7mOc=;
-        b=EunfCdYB03HfyVJbWJHL/6IoOshTLymyQm/Veq0BfbhEISzirloNM4TZws+EHond9l
-         6vvPdnEiSMeMXKCjI4SPdptfgfu1YM5Go/jvHKQ20frx24HcgdYXo/IZjvmGm9+peiBw
-         +rK1EjAPb/mq4/mRcj1hiTLgLgd8ucwAgznr5DFl+J/9+PaiOsIt3DRp56o1WuyGLlq2
-         Bj4xyez75uIy5p0U2ISYlTXnxk0PUDzC4gT2IktAss64VJPse6KVLSI7/8lhXb8qmMRB
-         po10HtXO2r0p2UY8coEB2a2FBOgFDkxt7cSlK5KoIpvuWrICgsBHRQESnF336jLgW7Cs
-         mx6g==
-X-Gm-Message-State: AB4q+uFISy8Gev9J90QpLArcn+JRPnUIXWtcqGRkWgGznxzAsIDNczqc
-	LDaI8DPilUMR/5WsGFMvGGUISs5vXpXwKJ97805Vxr5sZ7ztKleuSYNd
-X-Gm-Gg: AZFdTZdbrKdgsOtEiIn5TQcHt2Ep2BXB5ptONQc4D6YW8Yjv/MmhaOVX+xdiG+XNjQQ
-	0Rurw9Pa5bkRohQOix2sC3+kq71f/aQM32qQ6KB5nOdwX3cGJPxvWqzs4lPfL+WtXIbsfpFNEuD
-	Fs+unvc4GH2RG90Bu9XVe6afXM+OqnnXHEe5EYK73zOdvXZYOU85rvqAYf5j5SsjwYGDp8PdoZv
-	CWGO3j/39ZeuIO6QnmaATvmbTa/3P5umdwq/zTml/6JDg/OrA5UbI2Vs1SoDptqxHy2+kOHyzj0
-	vkYtY6jkhfELJZ6xEyn0FmG/7Hjq07bsVwcpj0G6hqoAUNK5NUSnzASkcVifcdPo4HzaMjFbw5u
-	xsECBPqOduixpGILnruxupEtaCy+DTUz3Px03mDPume2i07azZxNzFgdMuRtyiat/JUcxbyTF6t
-	V9tXDGJsmkjBxSX7eqhKZYotaUg7KlpRgT7HvpN1G0Udu/9hdv8pxtHU0aMWjfg1u1kzKsV5l7J
-	vIVZw4E6/TLsPyY88z2ZiZItOu7uE1N0PL1n8iXxkdZi+oLUuKhfxujGTm/ftja+x8FJxs5XKKl
-	10mQU8wENz4WSXz1rvK10NyM4dygtkxGZwiJIX2VrRfxx2qolL/GsTYiJZeOkEev782QttBmqBt
-	oEqsTl8aEeR+0r/08r0ve1vd+zLYjlpKPbUY=
-X-Received: by 2002:a05:7300:d51a:b0:385:5ea7:73f with SMTP id 5a478bee46e88-38b278dc714mr26475483eec.7.1798337894603;
-        Sat, 26 Dec 2026 18:18:14 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm39265911eec.25.2026.12.26.18.18.13
+        d=1e100.net; s=20260707; t=1798338642; x=1798943442;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FUHvo8iwluVxAR1T0vi8ZA9VZced4Iqe2kvAREr5qRc=;
+        b=hRCAGHkFnlFOzH9EHiDIJzfSsU+zBSka8ZHYZC9BnMD8+6dNETDViJArVyY0WljZpQ
+         X0/ttEPZaC9kkGWej22pUo9yZNCpXx64Y+Z4BjTrHZHrltVqxdnLRAhUIGWs9dHu/ESY
+         p7c6z2l3obGllXb9iiresqgUzpcZH7AbP4XtnU3fXttd08pToEhISvnNnc9pAahQ5/gF
+         UYl6Hno3jayjnKpJLwddVA0vubSIR82ssnBAmGkX9XRHqFQ0lRBBOi53MwAKVc3MsTsk
+         bzVyy5jXEFLAexxW3Rex1LKuN9wlmKHHkETqaePr/gBGc2qD+9B1bVJcOEubFlvPVpjM
+         b3Uw==
+X-Gm-Message-State: AB4q+uEkUEDrEhPYrSridCju8w2RmgWoKCeCD0SOmTIrm9HzH8ZQASHl
+	R3SeAVxCIDyVEYbrodm13lmojf6cvJSQufsmEjw5jojbGfo+39/AZOwF
+X-Gm-Gg: AZFdTZdvufQ0MDW+wPT6GJ+DxVt6LlhrOlTyjdPKEa+D26r/IVT6UJMfTRMW5DHO75A
+	5QLg3VCzhdCifhBB764mtdIegLj58SDeACZCT/m8260n4/xi0YrM8pHmprl6aTfzMOVE0IcSMfI
+	y3l7lIIS5qHnJad/js+B8wG+dxduxPmmnh6DTVI2gICdu0nCkINQp/aDeFaTOq+B4JwuOZ6GeMP
+	m1UeUobHZTxMwwauQfyNuRdE/BdTc0nTMdeHNVTuAQQj8X4eek2XsB2MpEBCIFRGIhWykbBs0P2
+	cS8pn/6y1ZP1COwV1DiNWSlV6UxHgEtFGORnVvaVzjMgML2ZdH5cUCRMSHXB6AFSxbuGSunnS0P
+	Xqt3z4qejaJ3Z2HflYiyJyQ7YRHKld5uutJiU/1N7ZhJPpv1Aspakvy6yKUHqQa9cMywagLtgyC
+	9CHCr8zoI2c70iJYq7vWE64XNCCt1MNIU1/yjKjmYYOnalxDVWEr+FIaxWsQY/zDDLfc8VgiSCL
+	IeFYfr1nD9EL0r1k6UhX1PmhHfAL8XUvqu52cW+5osHo+iTC8YYGX3wPeKIkxj20DkB3Z8RwL1P
+	7c6UGYoiXm+80T89/wbgs4elsS4CEX4gJn6hIz6YWK1nFL0gDtX/6s5GMGFO+9wdH9PnTwfFxPy
+	8iOZgwo2u49QbgE59ja06u2NW6Ducpoqukn5XRw2PC0PZzpThSGkwrOQIhNdNmExsWpAhXMH8J+
+	ijM6tjYTYxOr/HsoVBXMFdkKdQe/ZmV/ejVRJLpMPX1jgUO0yHnxl/btIfVyRyM2adIKq6tfUFQ
+	o2yD6l2h5ojAGyYlTyLX2lO5lm+mVwi5rCHMD7Ahf5I1W/1ij3jugWxOpXvQxrlIw==
+X-Received: by 2002:a05:693c:2281:b0:38a:c470:1ed7 with SMTP id 5a478bee46e88-38b181eb94bmr24706212eec.1.1798338642042;
+        Sat, 26 Dec 2026 18:30:42 -0800 (PST)
+Received: from desktop-murilo ([177.34.164.82])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm39312375eec.25.2026.12.26.18.30.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 18:18:13 -0800 (PST)
-Date: Sat, 26 Dec 2026 18:18:13 -0800
-Message-ID: <d96bfe3961fb556571075aa517d9dc85@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Murilo Scolari <murilo.v.scolari@gmail.com>
+        Sat, 26 Dec 2026 18:30:41 -0800 (PST)
+From: Murilo Scolari <murilo.v.scolari@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5] Input: xpad - add GameSir Tegenaria Lite support
-In-Reply-To: <20261226182055.78294-1-murilo.v.scolari@gmail.com>
-References: <20261226182055.78294-1-murilo.v.scolari@gmail.com>
+Subject: [PATCH] Input: xpad - stop output URB on probe error path
+Date: Sat, 26 Dec 2026 23:30:30 -0300
+Message-ID: <20261227023030.263389-1-murilo.v.scolari@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -97,47 +95,39 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi Murilo,
+If xpad_init_input() fails after xpad_led_probe() has run (for instance,
+when input_register_device() or xpad_start_input() fails),
+xpad_led_probe() and xpad_led_disconnect() may have submitted
+xpad->irq_out to configure or turn off the controller LED.
 
-On Sat, Dec 26, 2026 at 03:20:55PM -0300, Murilo Scolari wrote:
-> Add the GameSir Tegenaria Lite wired controller (0x3537:0x1093) to
-> xpad_device[] and introduce FLAG_ALWAYS_POLL for devices whose firmware
-> requires continuous polling of the interrupt IN endpoint.
->
-> Unlike standard Xbox 360 controllers, the GameSir Tegenaria Lite firmware
-> resets its USB stack and enters a disconnect/reconnect loop every ~2-3
-> seconds whenever the host stops polling the interrupt IN endpoint
-> (EP 2 IN). Testing with usbmon confirmed that:
-> - Sending the Xbox 360 vendor init control message (bRequest 0x01,
->   wValue 0x0100) and LED output packet alone does not prevent the reset.
-> - Keeping xpad->irq_in submitted continuously prevents resets even without
->   any userspace process holding the input device open.
-> - Killing xpad->irq_in (as happens in xpad_close()) triggers a USB
->   disconnect ~2 seconds later.
->
-> Store xpad_device[].flags directly in struct usb_xpad (converting
-> delay_init to use FLAG_DELAY_INIT). When FLAG_ALWAYS_POLL is set, omit
-> input_dev->open/close callbacks, start polling in xpad_init_input()
-> after input_register_device() and in xpad_resume(), and stop polling in
-> xpad_deinit_input() and xpad_suspend(). Also call xpad_stop_output() on
-> the xpad_probe() error path before freeing the output URB.
->
-> Signed-off-by: Murilo Scolari <murilo.v.scolari@gmail.com>
+However, the err_deinit_output error path in xpad_probe() jumps directly
+to xpad_deinit_output() without calling xpad_stop_output() first, freeing
+xpad->irq_out, xpad->odata, and xpad while the output URB can still be in
+flight.
 
-I went ahead and applied v3 instead. Sashiko's concerns about calling
-input_event() before input_register_device() are theoretical in
-practice, and I addressed them in separate input core patches so drivers
-do not have to work around them.
+Call xpad_stop_output(xpad) before xpad_deinit_output(xpad) in
+xpad_probe()'s error path, matching xpad_disconnect().
 
-The missing xpad_stop_output() call on the xpad_probe() error path is a
-real pre-existing issue though, so feel free to send that as a separate
-patch.
+Fixes: 4220f7db1e42 ("Input: xpad - workaround dead irq_out after suspend/ resume")
+Signed-off-by: Murilo Scolari <murilo.v.scolari@gmail.com>
+---
+ drivers/input/joystick/xpad.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks.
-
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index 969f6b5..9d16c36 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -2229,6 +2229,7 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
+ 	return 0;
+ 
+ err_deinit_output:
++	xpad_stop_output(xpad);
+ 	xpad_deinit_output(xpad);
+ err_free_in_urb:
+ 	usb_free_urb(xpad->irq_in);
 -- 
-Dmitry
+2.98.0
+

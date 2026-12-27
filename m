@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798344563;
-	b=2G0ht3ys7Ho3L2ghWfK1PilG6M1Ywz2D7aN7hUqKvQRZLW/7A93oO8YhdN49er1HNBZ1
-	 hZE9HEy5vN2mDHAFELJ8DWrFiSKi+yn4tOAXeP12Sp2z4oE+MCGW+ej3nzTBrqZEGRiPo
-	 8UTYi7K0r1UgVP9yrQiL0rGswGYWvcUjffgFMjvuhnSZF8Rbvic/DedL+Td5Bsx7VuxAP
-	 OCzl3RQ9XcJ6+tYfN0qY5iJu6bSs0aHcHVX+J5leTPlTY1WgKoeawGKlY5lcAJ8vknRfn
-	 n1YAZHCZrlYVdUvQBCBQySZXDJut5tNSWKeKa6qHQ+5WxYauaM7UQq3TNlO6+ybCwPQ==
+	t=1798344570;
+	b=izDmLQPDkBz18EkdXA26FAnJD9RZEdg5++cwDxeksakiCBA0dOO8KPOZGHz7WIKTRSlq
+	 7DPQo6heY+H9iQfkIRE8E8/6Xsne91tch3aK5dUJZcSrHYq2h49LJb7aKQjADTqtQmVN0
+	 2ifFi56WWA2o/zK3daeIchU4G9pEXPTt25mqVU15kg9PDXw9Al25B2bhZJGWcIr+FecNP
+	 q99r1hLj90Cg0WxGMGrPoFrsUtcGphsjTlnE9cPvH4QYDNpw1X4Vsp28viX9orq0rFmzl
+	 J8MFyxJX5yMWMGjlUMUDpDtElsDfCbiNSwJylSJYQxc7kaqm6PLdbnrpauXwS7z5r8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798344563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798344570;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=e3UrUU97S1gf0Ujo4cHPBuYMZGA3COZS7y5nMhsd4J4=;
-	b=LQ/IpCFwhN8JxYs7/zhqZ3/l2Cj+jRaeeqYBvhCu3WZMY1UQ2rVNqG7Sl7XYAiBtCLg+
-	 W1/75aeMxnj83TNgUG6Fhja47Wijm66fOZP6ValPT3mPjTxv0GLJiGxppTMyIOe6gkbVV
-	 woNfz0HRI2wMqNa0ajlSYuTfU78s4MXB94KtX4UVwn9CNkwjwYcJxEQd0Q2u6v/0IfUYg
-	 PiAAzNCTdUzEDxfX8I8K7t+kIzH39EuQ5yeeUsDHWxGJ37vIjo0ijL1Pt5YZ4T/aKGnR5
-	 PM1J13pPlCdsjMayEmgm/L4i8oKXoztIvD1SU7bEiG3g95LiUpC45KvrnkfXMVC7GcQ==
+	bh=bYRdoXoDG61ZhOabE74OIcZAkjjJ/9o+1y6aa7GdcvM=;
+	b=lPSzTe1iFbTiznr4tx+BSWZBtlwdCrhEYjud2Tftl8HCH8Uk1iSN2phtoo7zPUnBJYUH
+	 YCok/qXo4Fip3VZfJzT07USPfKJB3CYUDbKvDmAUi+JMS+RHI1P2UthfViNUybPHR4vCX
+	 iWH8FsOG7c0aofYSR0xGU8FryFrBN6e7UeC1PPCz1p3TEWrJ0BTeSXqGBdQybwHgajmxo
+	 eYmtrCwsvNjrPw2e/7MohoenLiiMUgz/zK/BPc6+FxzsFlG1dupH5XHxIxcao3Vk8o+Dl
+	 AKsXXNpCsxp3O9t7qgJ0ZnCukqHOpLISXsZK1Xxn6JbhAfLOUJQailVG3JH73sNQ3Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrvHMafo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyEeatYv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528A9606A33A;
-	Sun, 27 Dec 2026 04:09:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD83606A31F;
+	Sun, 27 Dec 2026 04:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrvHMafo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875D21F000DA;
-	Sun, 27 Dec 2026 04:09:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyEeatYv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4E11F000DA;
+	Sun, 27 Dec 2026 04:09:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798344563;
-	bh=e3UrUU97S1gf0Ujo4cHPBuYMZGA3COZS7y5nMhsd4J4=;
+	s=k20260515; t=1798344569;
+	bh=bYRdoXoDG61ZhOabE74OIcZAkjjJ/9o+1y6aa7GdcvM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OrvHMafosQXxq1JzFhV9csmnsAY1yBLxGcQ3nTaPz5L+hbQAu7UrUsrsXYyiysuE8
-	 fgVyMjJm94wWkEwcvAQ0PUZFGf0/OQRMltACQzl4nJgJ2d9ZDkD8pHeizH5j5QZauz
-	 GcjJJb9KhA5tgsHaqId2JLs0oOCuA5rud8oNtoXXDP0F4qeBwwsWqi2XMH5cEGQpOS
-	 s+AbsLsL07YNlLQhzN0OhMAYF6kFPi1R9QPDsXPiLGMklwyuv9NfocVBNhuU9jk6qF
-	 EyemYuzjrVlk633hb30qLu8avMtjtQh+i95VzuZXbHHbBAEDa7Zudfxy5DWWwl5pmX
-	 z51+Gk8KIJTug==
-Message-ID: <sashiko-outbox-289364@kernel.org>
+	b=MyEeatYvFfSeyEfK5ZeNWltVKyilen+I0C1kXgnMs4sPi5bGBSxkzbukJ7HEd8ZId
+	 J4nULHgk51DySzKADgoEiGdLJS4q8HX/UeoPUZsyNX0dV56N8vriJyq+50GMn5AEUF
+	 H9vm9BgvHZG7hW/u5lueBKxCvL2rPtaxXhFdz2jDpBjtjUw/MZVOkY6vykPSbxahfQ
+	 XCXTutV0kurD4P5emhkdywIKW0dop/5vWj7y86J20x4BIn4kJY1ZQwWE+3WsI17tye
+	 E4vDPptb7Cc3vWsEUX/ZQxWTXp86eZL+Gt9sABM0UU8XWGEQ0vxazLEHiNsi0rClRX
+	 VOavALzlzCfZA==
+Message-ID: <sashiko-outbox-289365@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 09/48] nvmem: core: Add a way to get the device and
- the offset of a cell
+Subject: Re: [PATCH RFC 04/48] driver core: platform: Prefer IRQ resources
+ if the OF node is reused
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
  Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-9-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-9-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-4-b3488aad9392@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -62,112 +62,69 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 04:09:22 +0000
+Date: Sun, 27 Dec 2026 04:09:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] nvmem: nvmem_cell_device() bypasses cell bounds, semantics,
-  and refcounting
-- [Low] nvmem: !CONFIG_NVMEM nvmem_cell_device() stub breaks return
-  contract
+- [Medium] driver core: platform_get_irq_affinity() leaks parent OF IRQs
+  past child count
+- [Low] driver core: get_irq_affinity() queries parent OF node for child
+  IRQ resource
 --
 
-commit 18cbad356c2dfc3ae0d146185896aef08993b37c
+commit 9303f396f0a689e145e3b94666af6fe5d97c679c
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-nvmem: core: Add a way to get the device and the offset of a cell
+driver core: platform: Prefer IRQ resources if the OF node is reused
 
-This commit adds nvmem_cell_device() to return the underlying nvmem_device
-and byte offset for a given nvmem_cell, along with a !CONFIG_NVMEM stub.
+This commit updates platform_get_irq_affinity() to skip of_irq_get() when
+a platform device reuses another device's OF node and has an IORESOURCE_IRQ
+resource at the requested index.
 
-> diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-> index 0da4c509ad40d..acd7dcf0e5c34 100644
-> --- a/drivers/nvmem/core.c
-> +++ b/drivers/nvmem/core.c
-> @@ -2283,6 +2283,25 @@ size_t nvmem_dev_size(struct nvmem_device *nvmem)
->  }
->  EXPORT_SYMBOL_GPL(nvmem_dev_size);
+> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+> index 9317bb2ece2a4..7e3d874c9208d 100644
+> --- a/drivers/base/platform.c
+> +++ b/drivers/base/platform.c
+> @@ -193,7 +193,9 @@ int platform_get_irq_affinity(struct platform_device =
+*dev, unsigned int num,
+>  	struct fwnode_handle *fwnode =3D dev_fwnode(&dev->dev);
+>  	struct resource *r;
 > =20
-> +/**
-> + * nvmem_cell_device() - Get the nvmem device and the location of a give=
-n cell.
-> + *
-> + * @cell: nvmem cell.
-> + * @offset: returned offset of the cell in the nvmem device.
-> + *
-> + * The device can be used with nvmem_device_read() and nvmem_device_writ=
-e() to
-> + * access a part of the cell. It is valid until the cell is put.
-> + *
-> + * Return: nvmem device containing the cell.
-> + */
-> +struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned=
- int *offset)
-> +{
-> +	*offset =3D cell->entry->offset;
-> +
-> +	return cell->entry->nvmem;
-> +}
-> +EXPORT_SYMBOL_GPL(nvmem_cell_device);
+> -	if (is_of_node(fwnode)) {
+> +	if (is_of_node(fwnode) &&
+> +	    !(dev_of_node_reused(&dev->dev) &&
+> +	      platform_get_resource(dev, IORESOURCE_IRQ, num))) {
+>  		ret =3D of_irq_get(to_of_node(fwnode), num);
+>  		if (ret > 0 || ret =3D=3D -EPROBE_DEFER)
+>  			goto out;
 
 [Severity: Medium]
-Does returning the raw nvmem_device and cell->entry->offset bypass cell
-bounds, cell semantics, and refcounting?
+Can checking index num here leak the parent's OF interrupts once num reaches
+the end of the child's IRQ resources?
 
-nvmem_cell_device() does not report the cell size, and nvmem_device_read()
-and nvmem_device_write() only check against nvmem->size, so a consumer can
-read or overwrite outside its cell.  Direct nvmem_device_write() calls also
-bypass the read_only and alignment checks enforced by cell writes.
+If a device with a reused OF node has K IORESOURCE_IRQ resources and the
+parent OF node declares M > K interrupts, platform_get_resource() returns
+NULL for num >=3D K.  Execution then falls through to of_irq_get() on the
+parent node instead of returning -ENXIO.
 
-Providers like qfprom (qfprom_fixup_dt_cell_info()) round cell->offset down
-to a 4-byte boundary and move the remainder into bit_offset, making
-cell->entry->offset wrong as a raw byte offset.  Cells with
-read_post_process hooks also forbid writes, which raw device writes bypass.
+Callers that iterate until -ENXIO, such as platform_irq_count(), then mix
+child and parent IRQs and return M instead of K, causing
+devm_platform_get_irqs_affinity() to configure and later dispose of
+mappings for the parent's interrupts.
 
-All other consumer APIs returning struct nvmem_device * (such as
-nvmem_device_get() and nvmem_device_find()) return a reference-counted
-handle released via nvmem_device_put().  Returning a borrowed pointer valid
-only until nvmem_cell_put() risks a refcount underflow or use-after-free.
-
-Adding bounded partial read/write helpers on struct nvmem_cell taking a
-cell-relative offset and length would keep bounds, read_only, alignment,
-bitfield/post-process checks, and refcounting inside drivers/nvmem/core.c.
-
-> diff --git a/include/linux/nvmem-consumer.h b/include/linux/nvmem-consume=
-r.h
-> index 5315bd862f5f3..c4d3d737823dc 100644
-> --- a/include/linux/nvmem-consumer.h
-> +++ b/include/linux/nvmem-consumer.h
-
-[ ... ]
-
-> @@ -129,6 +130,12 @@ static inline int nvmem_cell_write(struct nvmem_cell=
- *cell,
->  	return -EOPNOTSUPP;
->  }
-> =20
-> +static inline struct nvmem_device *nvmem_cell_device(struct nvmem_cell *=
-cell,
-> +						     unsigned int *offset)
-> +{
-> +	return ERR_PTR(-EOPNOTSUPP);
-> +}
+Checking platform_get_resource(dev, IORESOURCE_IRQ, 0) instead would keep
+devices with their own IRQ resources from falling back to the parent node.
 
 [Severity: Low]
-Should this !CONFIG_NVMEM stub match the documented nvmem_cell_device()
-return contract and initialize *offset?
+Does get_irq_affinity() still query the reused parent OF node when the IRQ
+came from the child's IORESOURCE_IRQ resource?
 
-The CONFIG_NVMEM implementation and its kernel-doc describe an infallible
-getter that always sets *offset and never returns ERR_PTR().  Callers
-written to that contract will not check IS_ERR() and can hit -Wuninitialized
-warnings or read uninitialized stack memory for offset when CONFIG_NVMEM=3D=
-n.
-
-Other non-ERR_PTR getters in this header (nvmem_dev_name() and
-nvmem_device_find()) return NULL under !CONFIG_NVMEM.  Either initialize
-*offset =3D 0 and return NULL in this stub, or validate cells and document
-ERR_PTR() returns in the CONFIG_NVMEM implementation.
+When of_irq_get() is skipped and ret comes from r->start, the out: path
+still calls get_irq_affinity(), which unconditionally runs
+of_irq_get_affinity() on the reused OF node.  Callers passing a non-NULL
+affinity pointer get the parent interrupt's mask instead of cpu_possible_ma=
+sk.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-b4-spmi-pm=
-ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D9
+ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D4

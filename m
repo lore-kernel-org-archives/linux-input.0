@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798345447;
-	b=KQOsUScijLRi4mvcOdzz/t2Z8YenfQuHwbK6+i3TvzEm0+e6NuWt5xpa0mvdM/1ADzHq
-	 C4mVqgu1UMvd9nhAhYKg2RqVdT3Y6E4mCEYdVUTrqjmeY0JCLI8s/LjGoY9Rd+8yEDUds
-	 mi1rFv1TU0q4Hdq66gAUhjfwK2sVbIwo7Q0FTlWtVMgOfo0occLR+V5JQoqWV5eOEaHhK
-	 kEMoBGyUhyiqEC0xCRnoLSCnDNgA9VkvbVeIzOg7RKGe9bleA08prn+FsHtbrftjoqDDu
-	 VgYEInbev1fFWKvfaeBzQLjHth1UYfkschJOz/ro7seaKi/gi9X6/I7A5qqDQeRgkgA==
+	t=1798346021;
+	b=ZJmcRqSM9b0sSX1D62cyPwPekd/vDtRdVHQuHqYu542y3tqHIb8TW7QNXODAay/AIM/7
+	 C6Nxdl4PrhyApMqjpDL5ldFU8gcSSw+3f3WmBtUhVBctfra8X6R6g6UREBgTZwhRC3/1N
+	 /77U6MD2V1bCQ6fVmAtqHiQnp1kVt9rT+tli4MVqFiO/FMCJy5r4bu9bL8OGIobqFuw9c
+	 r4rBLOYHLEcNHu1uCkyZt0jfBQxUzPRjGNnlwNWEIcjLzDcZKpY4j3B4fjrvKOc4LiqAP
+	 8V3EgPtI5wHHdsOzAGHeKa/l/rgpcoCHWo6GLKVm7kWHCc6pIAy3koBW+ke1JCE3MRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798345447;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vjIYkfK8+/YsOffV41XE2sZHDVdeXKZ7lx2vIXuO9fg=;
-	b=WIBv8Q98F5rQf5TAXhIHDOG/LuVpE6GQavZyW0wQIzv1QiOcbzqGFFXgvKx4+MbhnTj5
-	 vQrX2g5F0EIaMgpMymY4Vc5vBJqlQU8I+VdKjCuU2mNtHDks8AvdjkELpMIsr25tZsKgM
-	 gDJ5lermhcjYFszNlO2MBT+9JRq1dEy29F808o/2G9XOfyh2GaOlbWH+iRMyKb895K4vg
-	 1A9Xdmh0Ii6kiqiT1rd0aDgrJ6OFnIGSAB7AJ5r7TGRvZ131Wuq1Ok7GN0ecm0PecGRGg
-	 A4AGB8T+Yhek91xcJBtAQkNAYhUC9caXfmunhq+SntcRn1p9XDVGB+mIAVD5l6ZlZJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346021;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
+	 Content-Type;
+	bh=y59c57wXfCpQzkL3zYcB26RTky6fZnyejTsGsTBf+y0=;
+	b=5T3u8W8D3EoeVPAWjF+YhpaoJxktzX5+BK+O8Nxhn9umXGfPUvmt8VHulpii86dCakmg
+	 poJ/ExCK039tx+UkiL17YxvSCiYM3vgQZ4A/PCmJYuQ7aNFyBLKgN+JIqJ6Q+HBIWkUPU
+	 cMosJCSdP5oUVTfkymfey6cXMD4xE5luEHzWD26WuDWsDzgz8fo+ckSyv5cTq7L8KQmsy
+	 wSED/YmEzaDgyCqTUaVJPH7nUbkRS5SvGbQv09GTx9JhN4cqrRpJO85Qt1DwuPMmUjCYW
+	 c44/59udGzSTdYgmbb/tNxA8suNh59aWSr8QdpGkxligzMA+AudVYBI4buFet1jP+VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtLbatf4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39621606A31A;
-	Sun, 27 Dec 2026 04:24:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtLbatf4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227E01F000D9;
-	Sun, 27 Dec 2026 04:24:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798345446;
-	bh=vjIYkfK8+/YsOffV41XE2sZHDVdeXKZ7lx2vIXuO9fg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dtLbatf441ALfIJIm512QTnW4xD0K7lroiiwGGiT1OyBFVhyFP8nUVY3vowbxsuJD
-	 0d1RYhxHgokaxX6kq+Mq8lThB0LTCUxwo/YQ5dkDBSnVFrQlG6H4KdQ/i58USoE/7s
-	 wwrEWK23/62PyLmTiQo6iPZCl8tqgOaJoEpxM8XVwGrLoV71+/ne6xqiQzGTahzBwf
-	 +pc/KiqcTItD+rYvq1gonyuOWbmb6l6eMBBHPKt5vJc4FFcW29oUPJbsE4WWbHACh8
-	 RtF2XmvUTXQxoKXALedL5Q9/XmMWxdGsmCiqOZReTGfFzvlS1lZDx4/zUFx4mbZUpJ
-	 tBK2Ce2Kty0vA==
-Message-ID: <sashiko-outbox-289396@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 48/48] arm64: dts: qcom: apq8016-sbc: Switch to the
- new PM8916 bindings
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-48-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-48-b3488aad9392@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643DF606A31F
+	for <linux-input@vger.kernel.org>; Sun, 27 Dec 2026 04:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643DF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8665c39f9a8so5174507a34.0
+        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 20:33:41 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798346020; x=1798950820;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y59c57wXfCpQzkL3zYcB26RTky6fZnyejTsGsTBf+y0=;
+        b=0DCsbi1KveOh+yChmmOuivu06ySe3tXVfY6vBkHncH3aCikZfCZ1o/M15A9PZI1cu6
+         Aku1429RaYh1uuOFdvUJOTjuJBlzSdelHbG4WiNdBWgqv4/UvmskCdi/vUPDazahgiFP
+         GI/Af/wwy0OElwttdkMOptYTo+jVz/+T9vzhs7lBGfXkDNR51aynihtpBZjpi8NZesV9
+         Uvh0IIpjnT7VeY0cBBLfJYKvxEVn59Cqa31kl55uzvZnS4Y3MAvMCnjJ3ZVD22uGkyM4
+         gASCrsNoMjTUtwjQyF+e7lLk9Ivk5xMbFf3PN6Bk8v2cMa/tCMfSIg8hV2kkr3A1dXvh
+         1M1g==
+X-Gm-Message-State: AB4q+uG6N81u8zy/q4KMObPwN+9Fcx32MLtzl0ELyWODMKy/dcVeeVKi
+	oGxNHWVd6LSVuSiBHNGHi+Ig9kufx8WQK+KGI6jYDk+8Kx5Nw7fB/hyimejVICJOn2KSvMYPI1c
+	lXJ59rITPMJ3noii838XQViyPqAFxyV9t586SAUCOII8h6ZACA5UYhh3/8EM=
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,54 +57,52 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 04:24:05 +0000
+X-Received: by 2002:a05:6808:14c2:b0:580:87c6:877 with SMTP id
+ 5614622812f47-589a2d4062cmr14336898b6e.26.1798346020546; Sat, 26 Dec 2026
+ 20:33:40 -0800 (PST)
+Date: Sat, 26 Dec 2026 20:33:40 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b309524.cb0b2b3a.6cf20.0069.GAE@google.com>
+Subject: [syzbot] Monthly input report (Dec 2026)
+From: syzbot <syzbot+list8029cf6ba2d08ceb3774@syzkaller.appspotmail.com>
+To: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: apq8016-sbc: nested pm8916_mpps breaks leds
-  pinctrl probe
---
+Hello input maintainers/developers,
 
-commit d377863f813ba9827e8cacb8dba885ec539c4954
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+This is a 31-day syzbot report for the input subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/input
 
-arm64: dts: qcom: apq8016-sbc: Switch to the new PM8916 bindings
+During the period, 1 new issues were detected and 0 were fixed.
+In total, 13 issues are still open and 87 have already been fixed.
+There is also 1 low-priority issue.
 
-This commit switches apq8016-sbc.dts from msm8916-pm8916-legacy.dtsi to
-the single-node PM8916 binding in msm8916-pm8916.dtsi, updating GPIO
-references, gpio-line-names, and pinctrl nodes accordingly.
+Some of the still happening issues:
 
-> diff --git a/arch/arm64/boot/dts/qcom/apq8016-sbc.dts b/arch/arm64/boot/d=
-ts/qcom/apq8016-sbc.dts
-> index d3520696168f3..f442ce6a08ae1 100644
-> --- a/arch/arm64/boot/dts/qcom/apq8016-sbc.dts
-> +++ b/arch/arm64/boot/dts/qcom/apq8016-sbc.dts
-> @@ -5,7 +5,7 @@
-> =20
->  /dts-v1/;
-> =20
-> -#include "msm8916-pm8916-legacy.dtsi"
-> +#include "msm8916-pm8916.dtsi"
->  #include <dt-bindings/gpio/gpio.h>
->  #include <dt-bindings/input/input.h>
->  #include <dt-bindings/leds/common.h>
+Ref Crashes Repro Title
+<1> 657     Yes   possible deadlock in __kernfs_remove (3)
+                  https://syzkaller.appspot.com/bug?extid=1075f6dc93f398c1857e
+<2> 44      Yes   INFO: task hung in devres_release_group (2)
+                  https://syzkaller.appspot.com/bug?extid=d789904ff97c2f3dac88
+<3> 22      Yes   BUG: sleeping function called from invalid context in __hid_request
+                  https://syzkaller.appspot.com/bug?extid=912222e4cb82423535fa
+<4> 6       Yes   general protection fault in input_ff_flush
+                  https://syzkaller.appspot.com/bug?extid=788733b16e87faa63deb
+<5> 5       Yes   memory leak in __usbhid_submit_report (2)
+                  https://syzkaller.appspot.com/bug?extid=e2c057ea576d2644e2be
 
-[Severity: Medium]
-Can nesting pm8916_mpps under pm8916 break the leds node pinctrl probe?
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-In msm8916-pm8916.dtsi, pm8916 is the fwnode for the pm8916-gpio pinctrl
-controller, while pm8916_mpps is its child node.
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
-If leds probes after pm8916-gpio registers but before pinctrl-spmi-mpp
-does (for example with fw_devlink=3Doff), dt_find_controller() walks up
-from pm8916_mpps_leds past the unregistered pm8916_mpps node to pm8916
-and returns pm8916-gpio instead of deferring.
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
 
-pm8916-gpio does not implement the MPP function "digital" used by
-pm8916_mpps_leds, so pinmux_func_name_to_selector() returns -EINVAL.
-pinctrl_bind_pins() propagates -EINVAL as a fatal probe error instead of
--EPROBE_DEFER, leaving all six board LEDs permanently disabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-b4-spmi-pm=
-ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D48
+You may send multiple commands in a single email message.

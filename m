@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798397105;
-	b=qRAnIcmr41aF0qJBBmdTgf9kokq//AeYxK4ZK2k7VKfoOuYBDekU/EThHAOtqqBdXf/v
-	 ObGLi7aE8K9Mo8LOxrsBzu4X3jNq7T8E/XfgGAU3MFWQr20tDFsm1qLNzltzPTknj6ZIa
-	 xEUvSWOSeIvDyf/1lZm7g5ZXTYosl77S/uMRgXCh8LcuYD2lTUrNKMJgBc8Dvs4FKi/JP
-	 ED+75iq1JtMOO4A/8RKE/veg1Dt516tB1evDiaes91D6RPBr6r3nz5mdYIes/LcCzGOog
-	 FBnkZ/52WQGlvUWVFWz326jkrzC31QKVkJ3zuDAdS1mSKky6Q5dC2dcDubA6SMVYbtw==
+	t=1798404976;
+	b=FBE9Cid+9l0HIRJ9cT6veN4fV0IS+qe7+wRCwFB7oDB1Oxn/jLENmT9B8t6A808GiwN2
+	 Bu2HjQiZwLXTzW8pVkA2lVaH2kV/kbsx1HMON0Yz37u7zWfLKHyazqXloMC7FlFYFAS0M
+	 DD7Lh6tSPmGHv61Dikl0L4UgiGwJdUBZZSTLsiFh2kIapStCeFZ8FEsCnaf+NAnPAWESW
+	 jPCGXvqmGOcih15H/bGnhTCvkRlpvta6w+TuyqMHIjM6gGjcWDdycr1+mQKc6jDEq2bjR
+	 EhSDO1psSdPdUMuGKXnQPBq5Kc2X81S/n/J8R+qtfKJKNOiDvQFFZOS9Rlb/Hs9hc/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798397105;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rvwfYz7R5dQm2u12n/Uo1tTcTvaeSrOb6Q1RHQnr4gE=;
-	b=EDErUSEmjBfDK6lSOVbBtVWSF6OM59roYmNVpNE5f3hu6xG4Q4GUjM3f4ynh/fCycFGm
-	 rUQPdlYP/X6UaOahNWrb8P6zBlOof6tRpye14nc5X87y7IZbKkGqIIG86WbNZP3+i4U/c
-	 +k+ZLYLfjHQL22VtMzc58r3BJWbIMQXzk7vwIX2IjmtE6OYsK/+CSyYThtcW23WyVqA9E
-	 qkG/d3IdQyaNSmknpDAhpDtArHeL66jLELtWq0njm78Zr+m3lz/4xVPwxFUku7xabhCZe
-	 FmawZ7WyJRNniggDrWxC+LreNP7k7s0KlpEINSdXFzrOHhe7AIPPjtwVE8jeWsjDjng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798404976;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Content-Disposition;
+	bh=03mReN5gtu7p7ZpVdFhnjpFC/Cz0ZfGvKq1ooGkcL+0=;
+	b=WdIrSk0BJ9G4EknGGkDvpL6pJLi07c2hejpyUXInEs42rls7aDU05fhESK7v7Q3BnftE
+	 eqDF25leGqqfg3RqTehe4CKLnB8dnKZl4JHMAOq8/AusEM2YhD+ORZBUwDA93kFxZnRZ4
+	 hjfLdMFZAjRqsos3tb5jOxlvuhGGlvSkvobY9PMAYE8qheOlI7GVH1CTyU18Yd34Qx42f
+	 wl7yxx/pKhH1qFClLdgYGeEhZs6y3mGkqHwPH9PBDzCINmOtIc0o57qYOnisJVu/oZfSv
+	 77xt03Ob66aGP2s+9oDIYXVuc00UZEzNPDogazqWBcG5BuUHK4gBp930ef95uvIDPYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=X7b8Rnwn;
-	arc=none smtp.remote-ip=109.224.244.26
-Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E+4kwZtX;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3ADE606A31A
-	for <linux-input@vger.kernel.org>; Sun, 27 Dec 2026 18:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3ADE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7BC4D606A31F
+	for <linux-input@vger.kernel.org>; Sun, 27 Dec 2026 20:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC4D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=X7b8Rnwn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798397102; x=1798656302;
-	bh=rvwfYz7R5dQm2u12n/Uo1tTcTvaeSrOb6Q1RHQnr4gE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=X7b8RnwnRzW+UBPrZHJuY3MlSe6KoDk5rhbd1WnataCvaUpwWYRmMM1GwdTtZ5FT/
-	 UucCPFq9Tz9y2bJKABhHWxIdI6ELAQpwvE+DpYirwwAVJm+AtYJmKsHUvTTI/uJpT2
-	 vz0LIRLMMJjr4nWVlPqw+BPHaZHDfwGsF6n39Yx7MshRkmqqH919N3T4NjJNdTaC54
-	 Uu2nCrPCqVUKCtu/BpddK5hbcNbwV9fvh0v3y0SGCUmhp/a4j8Wa7p905OJ/9sUkr5
-	 yItSSUy6ZhqkIR9iPMJsLU894495B+KOHIXEE3bbwqusiWQAjc4wMxEOYLaADJFY37
-	 Ui53LDQpqPpMg==
-Date: Sun, 27 Dec 2026 18:44:59 +0000
-To: sashiko-reviews@lists.linux.dev
-From: =?utf-8?Q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com, "jikos@kernel.org" <jikos@kernel.org>, "bentiss@kernel.org" <bentiss@kernel.org>
-Subject: Re: [PATCH 1/2] HID: input: ignore D-pad usages in System Control collections
-Message-ID: <Wr_K6NRag2cPtUCnuRbiFaV1RstsH9Qmd9yS_aszyzZZvFNmV6XW35DUNzwyMxJHDT1f5DtEeZDlG8l_93wxhyOOd_8d-LnkyP9x6dvOeCE=@protonmail.com>
-In-Reply-To: <sashiko-outbox-289672@kernel.org>
-References: <20261227-hid-system-control-dpad-v1-0-018ad89630cc@protonmail.com> <20261227-hid-system-control-dpad-v1-1-018ad89630cc@protonmail.com> <sashiko-outbox-289672@kernel.org>
-Feedback-ID: 3433771:user:proton
-X-Pm-Message-ID: cb4064927965e76b9ec319f6305250c0b13fd3e5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E+4kwZtX
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1d6231bbce7so2705694c88.0
+        for <linux-input@vger.kernel.org>; Sun, 27 Dec 2026 12:56:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798404976; x=1799009776; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=03mReN5gtu7p7ZpVdFhnjpFC/Cz0ZfGvKq1ooGkcL+0=;
+        b=E+4kwZtXaTf7x9XJohPMsf0DUxWE0vgjs7CPrQwoiZFcYmT86Rf94cKQGJXBlFdjVv
+         CQ4CGZqT8IVPoqL8jaN+hSxe+NNFvIxt2JFhNkqbBvRd4u3S0/n7i3ljYPZnho/Ctw1R
+         DhFb4o+vqGaJMB87aZcbev+aosjPSq9n4XbZsNKhZotS2Y8BP+zG7SpwQ2IiENxvtWYl
+         t7YFKB/DK4pthGQWVVbCgb9wzdT0JMXFHurSTZwYP+YXMNHJdGvYJNXYihlP5VSAxfUi
+         KtLMqAKLNi5bbQqlUJursGSsx2Je8gb/U2ErcNw7GLMFk7qVRW2g8qROkZ/CXFlOtgAa
+         +0aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798404976; x=1799009776;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=03mReN5gtu7p7ZpVdFhnjpFC/Cz0ZfGvKq1ooGkcL+0=;
+        b=HE+r3jL8GRKyZrM1bw1ugAwFKt8Qwlpl5ykwaTUDn3Le7dMERjt9u1P5bueydPNhJg
+         4B+QEPPW0EUjcdtFr9R1J0zLLo/Z5AUmknKRiqEJIIjGIJI2c3xV2/TCY15oHilyatPn
+         0WnlCHnrLR2A86JU0xh9n1CvdHNunWD3aX0aG4zlMZgmPS6B7Y6RzS916lVtTB9msQfg
+         qNjWM1UN63AXlFZ/zF2ona17OMVcf5rL8WrUX9m+rcGNeYwxiaA/9p6eSsRoqz2my0ls
+         kzL5QbbIoCiNvErB//nI0OE7VOW4IxlCj3gBWC1ZrqQNznRI2Z+XsidvWS7s3kds624A
+         AvYg==
+X-Gm-Message-State: AB4q+uEPA6UnAyjb6KCRs4JA1dCNhM7RnGE9Fb3H82Y9ZQqfjPeoHcJF
+	pDdVnb7GZbXE6fCr7j5ChrJtQLRuEeyrFZ5aivRAPW+r2EZyOLO6JSF/
+X-Gm-Gg: AZFdTZfSGrJrc3jPmiW/3g+03o+x96lLrNV3HhM5V1++bRmcCwdx74z6gg5xn+9cH8E
+	tCMWMn7DyCvaO25vccpwbWFU94Tg/XVcCyJIPGisO/YAa/bw77EwxTmTp70nIZW60I5bYppySoB
+	1CbmaHwJBV2gfBTvdyQOTsxGkugCO/nPImrULZmNzJfDcnIYsYcfBQ5rQ4Jol+AFdQVQtGIC0vX
+	Wbaga/Mv6iHEqHwjLvAkm9+LfsM+ZByGDGYhEKH5k0l6YIrxUr4TIjq7DWKz10lRs4rDU6Gak0c
+	yhMZnhu6ed86m6knb8GfmTqdTuNnoKZdQTptSthRo83L+2JmfBJ4QNcsC3STOql7wBamNOzLz+S
+	h8eSmgwzgwB5uGhzu4pk6LBZW/MuD52FltERs9uLcnz3GUNruNU8ZFYDP0tk5Ks6A3YPj+KluQJ
+	+eYRhtNRRRKDHWayDPbCKm+cr1IrsUyFrZx2aZDbuahVjSdBxlrLJ4HVXxBiBFJY/qIptebm2uf
+	cSZUy9+5n4tP8ruoKPjudgrOIc5h4seih4UGCw0b/4pEt2RHlePmIJEY9kYC3F0Z7W18J1JzHl+
+	nSYRjG9InZTCK7x+H2TDKstz4WunbR1UpVkXpFW/x9PCzPue9OBD0eDSlXyjFKJn73fnAz2EL1g
+	VV06anNXcGh5cPhE=
+X-Received: by 2002:a05:7022:b14a:10b0:1c2:a14d:7ebc with SMTP id a92af1059eb24-1c9b893ff26mr16601209c88.21.1798404975608;
+        Sun, 27 Dec 2026 12:56:15 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:761a:7f50:ebf3:f0fd])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm80803231c88.0.2026.12.27.12.56.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 12:56:15 -0800 (PST)
+Date: Sun, 27 Dec 2026 12:56:14 -0800
+Message-ID: <2a121a9e37b02e000155c68a5337a1f0@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: 陈震奥 <huocaijiasuo@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: hideep - make version and product_id attributes read-only
+In-Reply-To: <CABY3jGavztU-4+p+dnWLtQiYC84HgP28uVC8aLineh=QRyz=ww@mail.gmail.com>
+References: <CABY3jGavztU-4+p+dnWLtQiYC84HgP28uVC8aLineh=QRyz=ww@mail.gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -65,12 +98,35 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
 
-> Does jumping to ignore here leave a stale non-zero usage->hat_dir?
+Hi Zhenao,
 
-Yes. I reproduced it through uhid by remapping these usages with
-EVIOCSKEYCODE. The new key either gets no events or is never released.
+On Sun, Dec 27, 2026 at 04:13:50PM +0800, 陈震奥 wrote:
+> The version and product_id sysfs attributes only provide a show
+> callback, but they are declared with mode 0664, so they appear
+> writable even though there is no store callback behind them.
+>
+> Declare them with mode 0444 to match their read-only nature.
+>
+> Signed-off-by: Zhenao Chen <huocaijiasuo@gmail.com>
+> ---
+> -static DEVICE_ATTR(version, 0664, hideep_fw_version_show, NULL);
+> -static DEVICE_ATTR(product_id, 0664, hideep_product_id_show, NULL);
+> +static DEVICE_ATTR(version, 0444, hideep_fw_version_show, NULL);
+> +static DEVICE_ATTR(product_id, 0444, hideep_product_id_show, NULL);
+>  static DEVICE_ATTR(update_fw, 0664, NULL, hideep_update_fw);
 
-I will move the check before the switch in v2. With that change, the
-remapped keys work.
+Could you please change update_fw to 0200 as well? It has no show
+callback and should not be group-writable.
+
+Also, this email was line-wrapped with tabs turned into spaces, and it
+did not make it to linux-input@vger.kernel.org (vger drops HTML mail).
+Please resend v2 in plain text with "git send-email" and make sure the
+From: header matches your Signed-off-by: name.
+
+Thanks.
+
+-- 
+Dmitry

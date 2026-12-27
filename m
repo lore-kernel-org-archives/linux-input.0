@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798347174;
-	b=kwM3igdfcNjNjQJ15VOA3AHXaPielmYIlDFJDkTR7GpZB/gLyYLChJbY6rLXI4JMWlLX
-	 oIzl0tRR7tFUOso4aHn7GLTY+PITZ4DV0gKljVPJMXQjqtP6RXkHflAPE8OImUEv7LBM+
-	 9s4f87Qtxb3Cee5YOujwJAcM6UwFeH3bjqkFR/BbGI1+ka/xpo47evcOPdhY5WnmJXHYk
-	 4n/vAHpAwEAL2EjdNjIPiJSI4lTw801ZlbEqDHrxR04QBb2SygerIyfWDYEOxcJqJFGXC
-	 4+arzrHPGoOShlXvkyDv/XVLujLjSNLVOS39j8I2Q5vL+gdXo3KmjpPocpUlmQJG3Xw==
+	t=1798347392;
+	b=sPdSEtLTiZGUkFBViXMbl9kM5ujjEWp+ED75KND+Kt2tdrVrKbKRKRvU5mO7qtOX8wRW
+	 O3zZUH/XiL1oRTXphIQm10fRaBccvPXSM7ESRNMJPZIpbnhcSMALZYEHoeJMmBAXTSay1
+	 6DNOtElMQteIOxpf+hCTyYCqlwzGOkNhzGGQVjbSDlC16a6Vrt6kghpS0zY57InWINkRO
+	 vSDczpFOfdoJcvMl+sS8KPPV6vPLxoBAZ3WOUAYsLDZwPqvubcEWpoT6ApFmKehkPnA1f
+	 w82iiCN/fNxOLqmHW7xP6KNfA0q9P55Yv8yZ0zKKaowv8HoSv8aFJKyTNKaolD8Cinw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798347174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798347392;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SbqadItYllyNv8MxIBDMD8cAzoRW3Q6w17r7/YkcYLc=;
-	b=zlb5kPcL6sxA/k2Pj8cf9Xwx8xfjt+OOMqbkZKKZXIlgdqSJADKOkoaF7iReej+bxFSF
-	 WlsV4xAn7BfCuBYWZB9JDTPLSmaeDvo/09o8sZBptlV1RAfMDteAAg7hrDnI+4d+hUOgG
-	 HfYqRvI8ELAAshcs3M+80zfg5qDGgY+LB86soblqD5p7QIS5sdCS6Z709aEjYX7PI2qYp
-	 8gheVS+zMZoYgTb/6hJjyd0xkMAZk3JaFV5q4kTbOj4fy4/hA9s8rEGStpqcUVjiEzbC7
-	 uCqfgn+DVPb/hUUmVHiMLlJJbml5oX17CtPGA8ZZMhL+Wsg/tAfrceNlOrycqjECF8w==
+	bh=G4Y7Xozo6cfp/pHZpo6gJkvXa+OmsC71Sm1h+0I+uTU=;
+	b=SyBq29lgB3KCS9wFSQ+dJZTTxQc6VnEelxSrRnr7Y8CFNV/LwwrjCNwuAPZa15w4YNuB
+	 eS8KdmHkO7ncoOYa5tN/+d5s2S17MEeVbkXk4CU6CCCQiGsfS79/haF0aKZNU0TH+ct4i
+	 LFNZXwd+xBUsROWImWr+w0WVkP6swsztRP5JwDiMbiPaeSICcRIZUsmd2VwhZGiiSc9Hp
+	 05XgGwe2WPUJA2ULRAOdd9EUVQs/e1Jj6KGapzD2a5Y4u7tDpw9ltim9uulY8All4e7G6
+	 ZfRxYj9J8i/zJveaN1QEaYdrbzODOP6p6knLvHXMzVHjrs7EN6js1VZj8z7lHbPURFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/KBqGNt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osfdaIqU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5EAA606A31A;
-	Sun, 27 Dec 2026 04:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE241606A31A;
+	Sun, 27 Dec 2026 04:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/KBqGNt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547DE1F000D9;
-	Sun, 27 Dec 2026 04:52:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osfdaIqU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A60011F000DA;
+	Sun, 27 Dec 2026 04:56:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798347173;
-	bh=SbqadItYllyNv8MxIBDMD8cAzoRW3Q6w17r7/YkcYLc=;
+	s=k20260515; t=1798347391;
+	bh=G4Y7Xozo6cfp/pHZpo6gJkvXa+OmsC71Sm1h+0I+uTU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C/KBqGNtCIoUfczSJNMJ/ERTiS9UUdUwZ6WomEUFZVeirq1OtZQO2UsaCHnc3itUf
-	 MYKE9LbsQKzmarfdBabRX2Z83bXJHa4FM/bWpBxK4GATF6hrjeYrwDUcHpV7PlIXFx
-	 TYgB/+2uZfjEW+luwyNG+OEAgPWr6QzUCi63I8dMpFFuKumPwxG2MSCrbrQQ171Ktk
-	 YNSHV97o6tXYAGetAJdoAbw9YI7UrKmLBh6UKael4Fdoervb7Tf76IW1j0c7U4acTM
-	 V7g6u4QQacipk8P962wnywtGd+uzfmcsCcAD4FfySMZRQgX0BbTiofMLjJI0S2WdhX
-	 iDQngawbQzF/w==
-Message-ID: <sashiko-outbox-289409@kernel.org>
+	b=osfdaIqU/QcFc4Ju17G88gXKhtW13kRYdv8btqJPKIsDrttrPJNjcibo70Lyp3LAc
+	 qPX8I2Gl8j2DcEVPGp2MWIkK3wX4xlFhG3s0XyGarjJrqQeJhZ+ZksLCOGWafQ0giE
+	 7DpzqjRqlQ2GTVPA16abXE2wUsfdu3ulcbQN9kLhIcLR/JiUceMUouXfHNUqW05g3j
+	 gBa8389Wq94xcR27/O5Q39RdknKtWSmUZyeLRbc9Le6yRW6uzk5bjRgjmmSabh4FbR
+	 Fc6OXve1A08OnnmtGrvmd7JlzgIQIHMy6m//QLPI18/6YlIleLBB0l3IMJTtnB9Yv1
+	 6BLJNSU6JSZ+Q==
+Message-ID: <sashiko-outbox-289411@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/7] dt-bindings: display: panel: add LG SW43103
+Subject: Re: [PATCH v9 5/7] Input: touchscreen: add LG SW42902 support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Abdur Rofik" <rofikcoga@gmail.com>, linux-arm-msm@vger.kernel.org
 Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261227044623.20952-3-rofikcoga@gmail.com>
+In-Reply-To: <20261227044623.20952-6-rofikcoga@gmail.com>
 References: <20261227044623.20952-1-rofikcoga@gmail.com>
- <20261227044623.20952-3-rofikcoga@gmail.com>
+ <20261227044623.20952-6-rofikcoga@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,58 +60,86 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 04:52:52 +0000
+Date: Sun, 27 Dec 2026 04:56:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: panel: bare DDIC compatible lg,sw43103 omits panel
-  model
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] Input: sw42902 - return IRQ_NONE on read error in
+  sw42902_irq()
+- [Low] Input: sw42902 - allow COMPILE_TEST for TOUCHSCREEN_SW42902
 --
 
-commit fab1b4e3b8d68b3dd894dd1fe9c11e2d3495df2a
+commit d777209ff741606b7989300a3f531f1b8441e63c
 Author: Abdur Rofik <rofikcoga@gmail.com>
 
-dt-bindings: display: panel: add LG SW43103
+Input: touchscreen: add LG SW42902 support
 
-This commit adds the Device Tree binding schema for the LG SW43103 AMOLED
-panel and a corresponding MAINTAINERS entry.
+This commit adds an I2C touchscreen driver for the LG SW42902 controller
+using the controller's existing flash firmware.
 
-> diff --git a/Documentation/devicetree/bindings/display/panel/lg,sw43103.y=
-aml b/Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
-> new file mode 100644
-> index 0000000000000..971547c48bd6f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
-> @@ -0,0 +1,67 @@
+> diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscree=
+n/Kconfig
+> index 9b9ae8ac3f7fd..6a70a20383ffa 100644
+> --- a/drivers/input/touchscreen/Kconfig
+> +++ b/drivers/input/touchscreen/Kconfig
+> @@ -1299,6 +1299,19 @@ config TOUCHSCREEN_SURFACE3_SPI
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called surface3_spi.
+> =20
+> +config TOUCHSCREEN_SW42902
+> +	tristate "LG SW42902 touchscreen"
+> +	depends on I2C
+> +	depends on GPIOLIB
+
+[Severity: Low]
+Can this be "depends on GPIOLIB || COMPILE_TEST" to allow compile-testing
+without CONFIG_GPIOLIB?
+
+sw42902.c only uses devm_gpiod_get() and gpiod_set_value_cansleep(), both
+of which have stubs in include/linux/gpio/consumer.h when CONFIG_GPIOLIB
+is disabled.  The other GPIOLIB-dependent touchscreen entries in this file
+allow COMPILE_TEST as well.
 
 [ ... ]
 
-> +description:
-> +  The SW43103 is a 1080x2460 command-mode AMOLED panel used by LG V60 (t=
-imelm).
-> +  It uses Display Stream Compression (DSC) over a 4-lane MIPI DSI interf=
-ace.
+> diff --git a/drivers/input/touchscreen/sw42902.c b/drivers/input/touchscr=
+een/sw42902.c
+> new file mode 100644
+> index 0000000000000..6a136315100a5
+> --- /dev/null
+> +++ b/drivers/input/touchscreen/sw42902.c
+
+[ ... ]
+
+> +static irqreturn_t sw42902_irq(int irq, void *data)
+> +{
+> +	struct sw42902 *ts =3D data;
+> +	struct input_dev *input =3D ts->input;
+> +	u32 status, header;
+> +	unsigned int count, i;
+> +	int error;
 > +
-> +allOf:
-> +  - $ref: panel-common.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: lg,sw43103
+> +	error =3D sw42902_read(ts, SW42902_IC_STATUS, ts->report,
+> +			     sizeof(ts->report));
+> +	if (error) {
+> +		dev_err_ratelimited(&ts->client->dev, "report read failed: %d\n", erro=
+r);
+> +		sw42902_release_contacts(ts);
+> +		return IRQ_HANDLED;
+> +	}
 
-[Severity: Low]
-Should compatible pair a specific panel module compatible with lg,sw43103
-instead of using a bare DDIC compatible?
+[Severity: Medium]
+Should sw42902_irq() return IRQ_NONE here instead of IRQ_HANDLED?
 
-SW43xxx part numbers identify OLED display driver ICs rather than complete
-panel assemblies, as in lg,sw43408.yaml after commit dbb5d6010c1e
-("dt-bindings: panel: sw43408: adjust to reflect the DDIC and panel used").
+When sw42902_read() fails, the controller interrupt is not cleared, so on
+a persistent I2C fault the active-low level-triggered interrupt re-fires
+as soon as the oneshot IRQ is unmasked.
 
-Binding lg,sw43103 alone to the LG V60 panel's timings, dimensions, and DSC
-setup locks a single panel assembly to a bare DDIC compatible as DT ABI.  If
-another SW43103 panel module is later supported, the bare compatible cannot
-tell them apart and will force a schema retrofit and a legacy driver match.
+Returning IRQ_HANDLED increments desc->threads_handled in irq_thread_fn(),
+which prevents note_interrupt() from counting unhandled interrupts and
+disabling a runaway interrupt storm.  Returning IRQ_NONE still tolerates
+transient errors while letting the IRQ core shut down a stuck line.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227044623.2095=
-2-1-rofikcoga@gmail.com?part=3D2
+2-1-rofikcoga@gmail.com?part=3D5

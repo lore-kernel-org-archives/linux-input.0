@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798387068;
-	b=CSibvlUsHHm4Y1LtKEkamwsBXvYQ4iZ6IeYs0/sWj6OQS+ngdTP3C5uYel8baq/RxJYe
-	 J5OhfnxpjrBikfV2cZRF3KC2kBDf7Y5sZZI5z9fANODPuKwnHYLwQOy5eZnmrNTp01ENw
-	 P1uLTRSMUtc6iKL9DDuFfasdfNYMxFM9984Eqj+jNK9fMpBl+YDhhUm8R4WP8gQoCS+uE
-	 YcZWdWqWVHw7REPTG8rG/7j5mQ2BPHnm+vBSN2soguV3DaLqr52J/5uZNuOe7RQoysHUW
-	 aAp83fG/OkncrMCuyLfBSNaDSFILeM7zueAhVWvyp5rI/OohIu3g8y1hBf8o7lhP9pg==
+	t=1798388988;
+	b=cKzeVoQxHROXR7MDJJ/npumbHvcnmHAVhlyEQ0lha8tD1aRwE/BbJPVnoYGOQ+wNlJJg
+	 knDY42o2/VBm1KQSg/1L+JYNPGNlJm0sb23rrF/RSVd7w42E94GX7ot1A3x9eLIoV57Xr
+	 P1o4wHrdjoV0jK+2rJKMgGbHztLJnD6pA/dK0w2D32kc/W7tkGVYltv5U6ColIu/qQQpF
+	 siYMH2ImdhiJAbZE1WEsc0Od9dPXSwZUkX0yD2/PbQ85Jt/Jl4mINiwGcp714uwZgsNGN
+	 yNi43GpHIL2HhhGE0w3lt93yDpk77QaKhNSxP8wum6b5C+4j9HCRin6HjMvhhnKamHg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798387068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798388988;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=SwelPlTKVFgRJNqseh00BVDuH6HzJHnTsQTKSXOtmLo=;
-	b=z+GuBfemqBMgMdpn27us5JDDm7EkPZCu+cRkGCaqbbo7CUI6g2EkhLu7kbqTHSNktrDh
-	 8VFYSNdz75cTPY3wXPPgA5eEFVVouHIPZCSj2j4XKeIS+3AhzwTqTFjk3WOlyKtjAxj3D
-	 UourmjmHRRiYFzgQguE/ML45NlIgCWfzSx61RTdPWOugLlNxST3K3wLEzzZHrCGYGc//1
-	 sJ5ejMiJkxx3ZUq7eA7uemp3VrsZZna6+v/ShPOy7JyJiTNvgJPMLy63r5raDAnVA93Md
-	 UTslea77HGn0SDql5s5d4FWB+Ueuqskd52oITxGqMSIbQjKq7g4UovpUvV5yR+vRGgA==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2BumN5ZmnXv4K/mJJgWHENrxqdIVnZDoAq36xq9yF1A=;
+	b=AKwthbFmNpjOpzQUoPyNy6NWkEBfE90TRIZ09wJhIDQ1b9k83Hs7VlCb1T1OMkD/2DyA
+	 avfQM0yoez0wSZe+CKlf/uesFbsDDsROMNrzw6SfjyMswQrLwB3rw/mzDao3cJhX+jkSV
+	 oAHFvdGUlr29twAWbPCVEvlZ7jKda+rw06w+S4rBYtxTWNtOxey2hhVMSrVOW7+FEZuV4
+	 mWp1A76c4z9xYUt1AMbEuFT1JdrO8QQXI9sZm+YFbRsYUd2iXrFFS/CU2KxVPn8ElBlqy
+	 cl5Ien1fQL+F7ES87qRI8gsh97gT61QdZqhXT6ynvGa/qeoA7mce8xsbBQXrOqeJMYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGRy5qmM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1MF4jus;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BB2606A32A;
-	Sun, 27 Dec 2026 15:57:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6117606A322;
+	Sun, 27 Dec 2026 16:29:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGRy5qmM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1MF4jus
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798387068;
-	b=H09ARL6OZzyZuo2w6kREnCP31cbgOusH6/bx1wMU0D00Vf10D9aLoddtXzaajpQTJ7IC
-	 esFOP3NWGRctHNpFANgyQMqsRleX3d896rRsK7ScG/j6Pl2eZQKVq61S3zz8WjfuMiyAL
-	 oGalJ4G8SxJqpeosbqcJV+a6eZS1oMXQplI1ZQ4jtmLWmA+lGPmCh6qmBYdxnSKMShMFC
-	 I/S768nxkh6c7qlDVBcP3RyPTUNFDzdriVWPnsdaqerwYIfkAgiTrqzBquMyrCi0V6Fa/
-	 hevwPS5bCgOjCnc0akPqHGfnU32J9AIBWtVezgaWV+k8bTJtglxnDJv8wxznW4Ajxtw==
+	t=1798388988;
+	b=1SUs1EFCzVgul1SunARAatC0Pr8grYuVE1dT8V5F2I0h4pXRcUT9gyVyHENSe6t3pbTr
+	 EKcNH6VyrP1bx3VWncPJYPJoTz4Iy+7O7GY5yaKprVu19fBoeGlri7WKl6odKkicaGS5O
+	 aOy3G9dtr5kSwzG5Tdo01w2eDD/IJhVP/1u7rB8wEj6O02jYmKOYv4ytW+zrmtZBaJzxT
+	 ms8X2i0Ku2Q1g4UZSvo80hB6rDxhhbONaH2fghd+YHRwSf4Ukz/Vo4jKKgE+m2VBnk4G4
+	 DsZ4t6oB57otf4clWYfr/WjHfbCz4/Mw5fKAqMST1Qo+04qoViC106uGG/irilqHtaA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798387068;
+	c=relaxed/relaxed; t=1798388988;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=SwelPlTKVFgRJNqseh00BVDuH6HzJHnTsQTKSXOtmLo=;
-	b=FA4quT//rDLdSEuUscszRv4wcEK6QvIWE3y9DwJHXEQP9L7UvEo+DKi3pgTAeJDa48Y+
-	 3NqOQ70ZcAsbh2ziH3Vrf+cMJvIvMurqksi24SWkYMNmpN3OG6HGttPNx/mNmgt7bjr1r
-	 ndDh/z0khMcO9WMtwWqFmCxAf++XSxC7JZk9BonfsXHF9NnzvBlRipiRqRtA8yYPdM7EA
-	 /sP1f0wLEOBGiBI1PpUeijjIbBulaTbr3bAO+jFekMjxR80a0s4QWzClCpSBi65UFpoNI
-	 zlstNkIxKgfElaADYsUq6lXbn5mvW6Mn4Si0aZifhTCpbedNYpGxwVuY1Xklb1Nix2Q==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2BumN5ZmnXv4K/mJJgWHENrxqdIVnZDoAq36xq9yF1A=;
+	b=ZpcSB038vAFsQF+s5B+ZukRBrrsC97UL+3psnX38bUYVrc/Jsc75qOQUHs9wZ6AltLd6
+	 4JN9iWazxPyxAZQfFRAmNOGU6vpOtafHEXIxiFabwZIN07ZXs8Z66UgZyWBzy7STzdwOo
+	 x3IaVy3X5C/NKQWzR0cOEASM8ukyGZwy+pDX6+lQkZ7P1TYNjiCmFC5FlTYzMOq/LQHnp
+	 Anryc52DFg/k1woTKWUVXTNkVThTnYAtXASbNSrm21Ey4owNv9IpdLigXwCcVFfbBYw9S
+	 XfZ7qIiRAOFl7ZJoJRGD2f2iU/iq0f9i28dBr8UIyytKpH1fu0Ql/YZycl7CuiQ+kdQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5CEF71F000DC;
-	Sun, 27 Dec 2026 15:57:47 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 278D11F000D9;
+	Sun, 27 Dec 2026 16:29:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798387068;
-	bh=SwelPlTKVFgRJNqseh00BVDuH6HzJHnTsQTKSXOtmLo=;
+	s=k20260515; t=1798388988;
+	bh=2BumN5ZmnXv4K/mJJgWHENrxqdIVnZDoAq36xq9yF1A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hGRy5qmM4cIeBB6Ht9utR5j5VO/+zmW5/LlAJ8v1CSc8h7DOBxwpIViZ0p5fD8M6J
-	 kbkkLUvrwVyVylMa5cvEjyYHAweuuupPDeiT32VlDR0AKaELaMPxI9k0LVQFlv2+4J
-	 AGhnoqnbkASZX/WLJIfHh1AOEl3GV51KyVtyyzX0SipoRebK/NHcSv+JXvFT5ebQeA
-	 L/v238R1BF47DkazKuf0lvDo9zzzmGJUbTcRxEZ1sVOjlkn3TLO7w1OnSrH3yH7lZU
-	 hKNaTlnHkQ+kAVdaDDh9+wczCYRfvU5UA/yTLEazMp9fX0vq41mnz4NqgJis4qnBmc
-	 5jIXLj5xGEgsw==
+	b=m1MF4jus25CjoeMgqsr2Aup6Eozm7GYoKHOS+gP9/8UCOKVTCXSkv+8/4c+W/hBBD
+	 7HYmaGOTE6IrqQAybG1WYiVyZgP9sSDEVNjrXlgHTH6jGlBObOquBzUn46i3ENUQsv
+	 9PoDrlJpBOaSv3hqhnOqmW/WLAf9WtWs6j1uqg/IjR6sdihfHEvJqrEK1sV+lXE82n
+	 A7dX+sNZ4vqWE9gNVJhCYygdM/uu+sXKGpP22cV9i0zQ6b35IuvINnJoyntmmneF6f
+	 cSYlDGiKz8iA/7Ll+Ixo4bOASJUDVLcp5bo2TVQh/9Aki/fP/w3yWv9Z9WrBUGoQdx
+	 DOxHgiQYeINZQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E120B58137;
-	Sun, 27 Dec 2026 15:57:46 +0000 (UTC)
-From: Jesse Guo via B4 Relay <devnull+jesseguocn.qq.com@kernel.org>
-Date: Sun, 27 Dec 2026 23:57:43 +0800
-Subject: [PATCH 2/3] Input: xpad - factor out the xpad_send_command()
- helper
+	by lkml.kernel.org (Postfix) with ESMTP id AB6ED58157;
+	Sun, 27 Dec 2026 16:29:47 +0000 (UTC)
+From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan_via_B4_Relay?= <devnull+ilkecan.protonmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 19:28:37 +0300
+Subject: [PATCH 2/2] selftests/hid: test the D-pad in System Control
+ collections
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,144 +84,93 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-xpad-kp20-v1-2-25261902da5a@outlook.com>
-References: <20261227-xpad-kp20-v1-0-25261902da5a@outlook.com>
-In-Reply-To: <20261227-xpad-kp20-v1-0-25261902da5a@outlook.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Jesse Guo <JesseGuoTech@outlook.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3320; i=jesseguocn@qq.com;
- h=from:subject:message-id;
- bh=SYC8nr9UjspdwlZyfgjD9GVl6JeIfGPIRN7/nGdzY+A=;
- b=owEBbQKS/ZANAwAKAdI5FmzbxivyAcsmYgBrMTV4+EqLOCa+a6GD7AGHVz9zyzYztplpq7HR6
- 9wVj+N/kAaJAjMEAAEKAB0WIQQC4Tk8UXS6Y0KWYg3SORZs28Yr8gUCazE1eAAKCRDSORZs28Yr
- 8iXoEACKN0HLDhea90urmvwjSmTiX78IfQVY/8bIJulMvwf89mSknNs5gMR6GbbM5uOGAU4RUdH
- aU5U3wo8aJv6Oa7/R5BAEGrWTBX3Oy07pR85B0hq9tlL1vyq7mf5YTQ5z2SRdGrkhB9o2I/RKOA
- EKvdh8qBZHVAAqpr8Grf/rNj1YToWt13U5JGVDLIJsxPArAHfdcM9ZrUlFQ+aSvingKmVIEduNB
- MKOvYWEB2SErj3z+KlN8GmOO93cfOciQsGFl6ciWmAUIejFuv8XkKI5jjNFX29TqMqS3f+shpJt
- NFmyBHEOUuXCYZlri6IrPMuO+0GBIeJEB9i632XzBVyomo2NwVGm5g0G33I7jYvKGVOddloDbKo
- Z+BTIrruSNH8y7FTcjnJAnC7rM+raSZtxhw40wa04tsG/eVRCJMopct/9KxG8kdSv6MxFehGaO8
- HrF4m+MYtgkdtXoJ6zgvlbWOS/kxNXDdw18E8djIU2WEk79aFNxUtmkMd4yZw7vm1BUKWLWRKx6
- 8NSFVt4EOSoFXwVUi6ouMIDfn2nYLmSyc6UQeWIRm5rA4q9O2rYj3Rd7PD54wGif4ovdtJTO+uH
- 3bv9j5v7pHrLcvIf4hsUgYUAB1bAgqQUnxewQZ8+hW9b5RWbDCwZ8qdtR85IYXjPIJZIEbhhqDC
- Ziju+JiT5HMNfWg==
-X-Developer-Key: i=jesseguocn@qq.com; a=openpgp;
- fpr=99FD0EC891CAE80A011478EB24068CA03442C4B1
-X-Endpoint-Received: by B4 Relay for jesseguocn@qq.com/default with
- auth_id=2015
-X-Original-From: Jesse Guo <jesseguocn@qq.com>
-Reply-To: jesseguocn@qq.com
+Message-Id: <20261227-hid-system-control-dpad-v1-2-018ad89630cc@protonmail.com>
+References: <20261227-hid-system-control-dpad-v1-0-018ad89630cc@protonmail.com>
+In-Reply-To: <20261227-hid-system-control-dpad-v1-0-018ad89630cc@protonmail.com>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Aseda Aboagye <aaboagye@chromium.org>, Carlos Llamas <cmllamas@google.com>, 
+ Terry Tritton <terry.tritton@linaro.org>, Shuah Khan <shuah@kernel.org>
+Cc: linux-input@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2702;
+ i=ilkecan@protonmail.com; h=from:subject:message-id;
+ bh=T5y0lBT9BJg4I4LfJC9tMVqeBy55yNCY3hTxcTGAsGc=;
+ b=owJ4nJvAy8zAJdZ1b9rU1REyxxhPqyUxZBva/GT+ccTiftw6obbLFax+J49X7gqbfTCh0LlKu
+ //rJGmrC/M6SlkYxLgYZMUUWRZmVBfIGM6e2Ss/nRVmDisTyBAGLk4BmEjHOYZ/Fo7OnEFZXaaF
+ m6ZHGKTJCf048WrXlOZjU/ziejLV57deYfifcT/h5/wNpzi9uNK2u+69tmJbQ9rD+tUXtm4usdU
+ z2f+eBQCrxkz1
+X-Developer-Key: i=ilkecan@protonmail.com; a=openpgp;
+ fpr=76CC66062AEBDD5C34CB1797FA2693580F3C44C5
+X-Endpoint-Received: by B4 Relay for ilkecan@protonmail.com/default with
+ auth_id=2008
+X-Original-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+Reply-To: ilkecan@protonmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Jesse Guo <JesseGuoTech@outlook.com>
+From: İlkecan Bozdoğan <ilkecan@protonmail.com>
 
-xpad_inquiry_pad_presence() and xpad360w_poweroff_controller() both
-populate the command slot byte-by-byte under xpad->odata_lock and
-reset last_out_packet to prioritize the command.
+Add the System Control collection of a Keychron Q6 Max, whose usage
+range includes the D-pad. Check that the kernel creates no hat axes for
+it, since they make userspace take the keyboard for a joystick.
 
-Factor this common logic into xpad_send_command() so device-specific
-initialization quirks can also queue packets through XPAD_OUT_CMD_IDX.
+Also check that the power and "Do Not Disturb" keys are still mapped.
 
-Define the command packets as static const arrays with implicit
-zero initialization of the trailing bytes. All accesses to the
-shared output packet remain protected by the same lock.
-
-No functional change intended.
-
-Signed-off-by: Jesse Guo <JesseGuoTech@outlook.com>
+Signed-off-by: İlkecan Bozdoğan <ilkecan@protonmail.com>
 ---
- drivers/input/joystick/xpad.c | 56 ++++++++++++++-----------------------------
- 1 file changed, 18 insertions(+), 38 deletions(-)
+ tools/testing/selftests/hid/tests/test_keyboard.py | 40 ++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 2281f4ef0ad3..753b4fba7e2f 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -1466,33 +1466,33 @@ static void xpad_deinit_output(struct usb_xpad *xpad)
- 	}
- }
- 
--static int xpad_inquiry_pad_presence(struct usb_xpad *xpad)
-+static int xpad_send_command(struct usb_xpad *xpad, const u8 *data, size_t len)
- {
- 	struct xpad_output_packet *packet =
--			&xpad->out_packets[XPAD_OUT_CMD_IDX];
-+		&xpad->out_packets[XPAD_OUT_CMD_IDX];
+diff --git a/tools/testing/selftests/hid/tests/test_keyboard.py b/tools/testing/selftests/hid/tests/test_keyboard.py
+index b3b2bdbf63b7..c7e6067b053d 100644
+--- a/tools/testing/selftests/hid/tests/test_keyboard.py
++++ b/tools/testing/selftests/hid/tests/test_keyboard.py
+@@ -483,3 +483,43 @@ class TestLEDKeyboard(BaseTest.TestKeyboard):
+ class TestPrimaxKeyboard(BaseTest.TestKeyboard):
+     def create_device(self):
+         return PrimaxKeyboard()
 +
-+	if (!len || len > sizeof(packet->data))
-+		return -EINVAL;
- 
- 	guard(spinlock_irqsave)(&xpad->odata_lock);
- 
--	packet->data[0] = 0x08;
--	packet->data[1] = 0x00;
--	packet->data[2] = 0x0F;
--	packet->data[3] = 0xC0;
--	packet->data[4] = 0x00;
--	packet->data[5] = 0x00;
--	packet->data[6] = 0x00;
--	packet->data[7] = 0x00;
--	packet->data[8] = 0x00;
--	packet->data[9] = 0x00;
--	packet->data[10] = 0x00;
--	packet->data[11] = 0x00;
--	packet->len = 12;
-+	memcpy(packet->data, data, len);
-+	packet->len = len;
- 	packet->pending = true;
- 
--	/* Reset the sequence so we send out presence first */
-+	/* Reset the sequence so we send the command first */
- 	xpad->last_out_packet = -1;
 +
- 	return xpad_try_sending_next_out_packet(xpad);
- }
- 
-+static int xpad_inquiry_pad_presence(struct usb_xpad *xpad)
-+{
-+	static const u8 inquiry[12] = { 0x08, 0x00, 0x0f, 0xc0 };
++class TestSystemControlRange(base.BaseTestCase.TestUhid):
++    """
++    Some keyboards declare a range of System Control usages that includes the
++    D-pad. The D-pad must be ignored there, or userspace takes the keyboard for
++    a joystick.
++    """
 +
-+	return xpad_send_command(xpad, inquiry, sizeof(inquiry));
-+}
++    def create_device(self):
++        # fmt: off
++        # Taken from a Keychron Q6 Max
++        report_descriptor = [
++            0x05, 0x01,                    # Usage Page (Generic Desktop)
++            0x09, 0x80,                    # Usage (System Control)
++            0xA1, 0x01,                    # Collection (Application)
++            0x85, 0x03,                    # .Report ID (3)
++            0x19, 0x01,                    # .Usage Minimum (1)
++            0x2A, 0xB7, 0x00,              # .Usage Maximum (183)
++            0x15, 0x01,                    # .Logical Minimum (1)
++            0x26, 0xB7, 0x00,              # .Logical Maximum (183)
++            0x95, 0x01,                    # .Report Count (1)
++            0x75, 0x10,                    # .Report Size (16)
++            0x81, 0x00,                    # .Input (Data,Arr,Abs)
++            0xC0,                          # End Collection
++        ]
++        # fmt: on
++        return base.UHIDTestDevice(
++            name=None, rdesc=report_descriptor, application="System Control"
++        )
 +
- static int xpad_start_xbox_one(struct usb_xpad *xpad)
- {
- 	int error;
-@@ -1837,29 +1837,9 @@ static void xpad_stop_input(struct usb_xpad *xpad)
- 
- static void xpad360w_poweroff_controller(struct usb_xpad *xpad)
- {
--	struct xpad_output_packet *packet =
--			&xpad->out_packets[XPAD_OUT_CMD_IDX];
--
--	guard(spinlock_irqsave)(&xpad->odata_lock);
-+	static const u8 poweroff[12] = { 0x00, 0x00, 0x08, 0xc0 };
- 
--	packet->data[0] = 0x00;
--	packet->data[1] = 0x00;
--	packet->data[2] = 0x08;
--	packet->data[3] = 0xC0;
--	packet->data[4] = 0x00;
--	packet->data[5] = 0x00;
--	packet->data[6] = 0x00;
--	packet->data[7] = 0x00;
--	packet->data[8] = 0x00;
--	packet->data[9] = 0x00;
--	packet->data[10] = 0x00;
--	packet->data[11] = 0x00;
--	packet->len = 12;
--	packet->pending = true;
--
--	/* Reset the sequence so we send out poweroff now */
--	xpad->last_out_packet = -1;
--	xpad_try_sending_next_out_packet(xpad);
-+	xpad_send_command(xpad, poweroff, sizeof(poweroff));
- }
- 
- static int xpad360w_start_input(struct usb_xpad *xpad)
++    def test_dpad_is_ignored(self):
++        evdev = self.uhdev.get_evdev()
++
++        assert not evdev.has(libevdev.EV_ABS.ABS_HAT0X)
++        assert not evdev.has(libevdev.EV_ABS.ABS_HAT0Y)
++
++        assert evdev.has(libevdev.EV_KEY.KEY_POWER)
++        # libevdev before 1.13.3 does not know the name KEY_DO_NOT_DISTURB
++        assert evdev.has(libevdev.evbit("EV_KEY", 0x24F))
 
 -- 
-2.98.0
+2.56.1
 
 

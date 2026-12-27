@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356440;
-	b=mPGUFQPiUgu/4J7E8DxY8JxkE7Z0uDD02SqhypkHV+yQt0xraSdMGIrscZIpMoV4e5WO
-	 PGlz9F9sv6foerJ9/gz3KmHjHmxyKMj/yvI3D+jkldHH+zwRrNItafvZwSI4c72Q8JSQm
-	 Y6Vzp9OvSEj5YUo/HL4Qe9/ET6pddd6MD94JwhZ8QfZyOkoK6mDXu6cljaWhJkvoVkCyq
-	 hlZuEtle2QOo4cby774z8LabMZw3bqIcQKUoGVtetZLNDhXeir0Lz85VcOK1GZvxhldQ6
-	 R5JUiC24EokIIzgwaJ83OQLVE6e4tsz8rm/WvDIoWHpTKQTdo5S8QH3VO+IIAbom18Q==
+	t=1798359469;
+	b=fmngOUxB7PUh3sMgx3fLTo3uj769UKlkuoe9o+ULrHGOzU0DRtVTGvFalF46PddxstnI
+	 ajZ8P7qexDV1Su7vXiQa3l27HfPJtCkyFu5euJ3W2elAPkA14GeFwTNDliEk1bZs012b1
+	 1gHLothDNF3be5aMTMww0sirkm5nVHAIFd/Cf3Nw0QLPSLuaLKFC+pLvw1AAVrjdOUG0T
+	 6xJ1dSAFgTBXCBSV2NjqwA8xJOue2sygG/R3EBcLnXH25grAdKAPpfN9TXRLpZMEGmYH/
+	 QC36xfZAg428aODeheWhki1tA9l8vzgunY3s3j0zEsgK5+y5tadp9rn+FU0O4lm2eOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356440;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VR0yv2Lqg9hv09c2JEHwEbZc1lzUT/A6H5B+k/IAprM=;
-	b=TY6qeOcBeyrqrF2QRkB85D+DIyCje+1dINqWZcseUJb0fupC7nGhlSDnuaaW3Vae4GPL
-	 0hB+IHKH1Sp7pSUBqycrpLEfl6shtH2jjByQF20u63V9UZXCAjuf7JJMyNvK+sZzA/OpD
-	 e4o9k/wD6nk4rNBskHh8kNvN3dLXHaltaWJOQNpc55VcBsyQo+5Ei+kC/tJ6ip7XdSQ0T
-	 xhg7p9V9vhrrGlwFll5V3fNonTLNq5a2kbGbToZiMspiTYNF3vG5vaO2Nf7RY3Hnmk3AJ
-	 8rI/+X0mc5hpIqXPNyIxz8ySykqo3riLpTiZmbDaezMi2hlwRBZXD9XTemALBbNV1mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798359469;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=9ftwqAjRUJE7NjkuABPB5I9uWtKIF+Qmqno8d389zTM=;
+	b=oYLOvPIohCbjCy/iO5GEnnK4m3aYOGm59ijNSUTElFBEwG9c/DyquLv2DIj3nAUHfX5n
+	 vRfSm4DWJ+U6Cc/sPJH+w9zfL7kTRLFuhtTCY01bMuk2RPPgglZkK/7AEbU3ujAxqkM8a
+	 sKyRTkbk48kH53kWy8u2l687s/0AeNNDJArnNw0gUbOfKkiCyEotDux5gMFsrAQfkIfm2
+	 /zb/p4pmXSbZZYc5g17iJCqd9pFjE5ON3MtLvkjA91sw+Tjwms2pBC+bTsWlhYj2Ga4eI
+	 52N0tpXMhu6wirUaIRsJbzfYKCQGgKnIjk9HIyewyUxEmuPcHN0PPbc6+viuhTTj8MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyWD6oxS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="OU/oVu6B";
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43295606A31A;
-	Sun, 27 Dec 2026 07:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F67606A31A;
+	Sun, 27 Dec 2026 08:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F67606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyWD6oxS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90E031F000D9;
-	Sun, 27 Dec 2026 07:27:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798356439;
-	bh=VR0yv2Lqg9hv09c2JEHwEbZc1lzUT/A6H5B+k/IAprM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DyWD6oxSmzWN/X9Bj0kGDCPpMfiyyP6VycsvNCoRR9ULzslPRUyHpP1Dy6S11pKxa
-	 DDktOrFyUWGQpuXE1KVp4y22/hnV60TByQB8rO0hv4GPA4s/I+XtpvQEKPfGLriJgO
-	 YvHeSuZJlv1p0Jp6IlDIPJa1vm/j9GgRWNmhGMDIJUp6QZ5KXNe5g5xBXyyHzcaBo5
-	 +8+IKJNxQdpQODyu65hMhMnMUuBP20T8aGzFwANCmXrM8xBE1+rG9zO2pgjqycv5Eq
-	 i9OM3ZuzBpNbYc2WZUeNtV39Rm3hE6Vqtqy2TdxwxH8nLcu89ZyWcfTGhQnH5xQ/We
-	 BlajSTty7M6Mw==
-Message-ID: <sashiko-outbox-289457@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 3/7] drm/panel: add LG SW43103 panel driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Abdur Rofik" <rofikcoga@gmail.com>, linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261227071544.11513-4-rofikcoga@gmail.com>
-References: <20261227071544.11513-1-rofikcoga@gmail.com>
- <20261227071544.11513-4-rofikcoga@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OU/oVu6B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798359468; x=1829895468;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=9ftwqAjRUJE7NjkuABPB5I9uWtKIF+Qmqno8d389zTM=;
+  b=OU/oVu6BkRiJYQDr3taIOCG+6BFr/Sk4L/1w3N/tqaLD4uDf7MPQUgrR
+   WWlQaIWAtzTZT5JLUsg0CbWd04wkLIyDbVJXH5i4JisOMmb0SzJXZqOAe
+   p+CLbu94cuRTLbmMfTIOCqObmLCKfwD/Ppg2dYY0DQ9Ll5EVxxWTDT4Uu
+   JLfDWve6+qTIEV8ALkyC3HHcpPc6gssLmHwAo+ELBL10Lw8Tahhltk3T0
+   sWHCVor9DnIWzdyfGlfRRC3tNu457HVnriAVGmvlN7uwY1oLaLrnPszv3
+   7u78RgLDGfMeX58WAPondVwvFm8hW9JJx0agsoFRrP/asn+nSUV1uzKZW
+   A==;
+X-CSE-ConnectionGUID: qdKNF0FPQGuiqtNfCeEANQ==
+X-CSE-MsgGUID: qDPbE7/VSYG0HbVS2l3Fag==
+X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7252601"
+X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
+   d="scan'208";a="7252601"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 00:17:47 -0800
+X-CSE-ConnectionGUID: G/CVyd8TQ5+IAH9cuFkWQQ==
+X-CSE-MsgGUID: wzsHBXKMQRKbc/fzUoDK3A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
+   d="scan'208";a="16643455"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa002.fm.intel.com with ESMTP; 27 Dec 2026 00:17:46 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xhjRo-000000003JD-0GYM;
+	Sun, 27 Dec 2026 08:17:44 +0000
+Date: Sun, 27 Dec 2026 09:17:03 +0100
+From: kernel test robot <lkp@intel.com>
+To: Gabriel Aguiar <gabrielaguiar96@gmail.com>,
+	Guillaume Casal <guillaume.casal.42@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: xpad - support the trigger motors of Xbox One
+ controllers
+Message-ID: <20261227090725.0fHoIeFd-lkp@intel.com>
+References: <20261226-ff-trigger-rumble-xpad-1@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,129 +85,161 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 07:27:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226-ff-trigger-rumble-xpad-1@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/panel: sw43103_remove() frees backlight before
-  detach/panel removal
-- [Medium] drm/panel: sw43103_remove() clears prepared/enabled before
-  DSI detach
-- [Medium] drm/panel: sw43103_unprepare() desyncs prepared state on
-  regulator error
---
+Hi Gabriel,
 
-commit 1300e3c9b39bf4e53a9b23c4d5b4562228d2efa8
-Author: Abdur Rofik <rofikcoga@gmail.com>
+kernel test robot noticed the following build errors:
 
-drm/panel: add LG SW43103 panel driver
+[auto build test ERROR on dtor-input/next]
+[also build test ERROR on dtor-input/for-linus linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-This commit adds a DRM MIPI-DSI panel driver for the LG SW43103 1080x2460
-DSC command-mode AMOLED panel, including power and reset sequencing, DSC
-configuration, and DCS backlight control.
+url:    https://github.com/intel-lab-lkp/linux/commits/Gabriel-Aguiar/Input-xpad-support-the-trigger-motors-of-Xbox-One-controllers/20261226-201304
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git next
+patch link:    https://lore.kernel.org/r/20261226-ff-trigger-rumble-xpad-1%40gmail.com
+patch subject: [PATCH] Input: xpad - support the trigger motors of Xbox One controllers
+config: parisc-randconfig-2200-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227090725.0fHoIeFd-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261227/20261227090725.0fHoIeFd-lkp@intel.com/reproduce)
 
-> diff --git a/drivers/gpu/drm/panel/panel-lg-sw43103.c b/drivers/gpu/drm/p=
-anel/panel-lg-sw43103.c
-> new file mode 100644
-> index 0000000000000..38be523d55ff9
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-lg-sw43103.c
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261227090725.0fHoIeFd-lkp@intel.com/
 
-[ ... ]
+All errors (new ones prefixed by >>):
 
-> +static int sw43103_unprepare(struct drm_panel *panel)
-> +{
-> +	struct sw43103_panel *sw43103 =3D to_panel_info(panel);
-> +	int ret;
-> +
-> +	mutex_lock(&sw43103->lock);
-> +	sw43103->enabled =3D false;
-> +	sw43103->prepared =3D false;
-> +
-> +	gpiod_set_value_cansleep(sw43103->reset_gpio, 1);
-> +	if (sw43103->enable_gpio)
-> +		gpiod_set_value_cansleep(sw43103->enable_gpio, 0);
-> +
-> +	ret =3D regulator_bulk_disable(ARRAY_SIZE(sw43103->supplies),
-> +				     sw43103->supplies);
-> +	mutex_unlock(&sw43103->lock);
-> +
-> +	return ret;
-> +}
+   drivers/input/joystick/xpad.c: In function 'xpad_play_effect':
+>> drivers/input/joystick/xpad.c:1561:7: error: 'FF_TRIGGER_RUMBLE' undeclared (first use in this function); did you mean 'IRQF_TRIGGER_PROBE'?
+     case FF_TRIGGER_RUMBLE:
+          ^~~~~~~~~~~~~~~~~
+          IRQF_TRIGGER_PROBE
+   drivers/input/joystick/xpad.c:1561:7: note: each undeclared identifier is reported only once for each function it appears in
+>> drivers/input/joystick/xpad.c:1626:31: error: 'union <anonymous>' has no member named 'trigger_rumble'
+       packet->data[6] = effect->u.trigger_rumble.left_magnitude / 512;
+                                  ^
+   drivers/input/joystick/xpad.c:1627:31: error: 'union <anonymous>' has no member named 'trigger_rumble'
+       packet->data[7] = effect->u.trigger_rumble.right_magnitude / 512;
+                                  ^
+   drivers/input/joystick/xpad.c: In function 'xpad_init_ff':
+   drivers/input/joystick/xpad.c:1656:42: error: 'FF_TRIGGER_RUMBLE' undeclared (first use in this function); did you mean 'IRQF_TRIGGER_PROBE'?
+      input_set_capability(xpad->dev, EV_FF, FF_TRIGGER_RUMBLE);
+                                             ^~~~~~~~~~~~~~~~~
+                                             IRQF_TRIGGER_PROBE
 
-[Severity: Medium]
-Can returning an error from regulator_bulk_disable() leave panel->prepared
-out of sync with sw43103->prepared?
 
-When panel->funcs->unprepare() returns a negative error,
-drm_panel_unprepare() leaves panel->prepared set to true.  Because
-sw43103_unprepare() has already cleared sw43103->prepared and asserted
-reset_gpio, the next drm_panel_prepare() skips sw43103_prepare() and
-sw43103_enable() then fails with -ENODEV, leaving the display blank.
+vim +1561 drivers/input/joystick/xpad.c
 
-[ ... ]
+  1546	
+  1547	#ifdef CONFIG_JOYSTICK_XPAD_FF
+  1548	static int xpad_play_effect(struct input_dev *dev, void *data, struct ff_effect *effect)
+  1549	{
+  1550		struct usb_xpad *xpad = input_get_drvdata(dev);
+  1551		struct xpad_output_packet *packet = &xpad->out_packets[XPAD_OUT_FF_IDX];
+  1552		__u16 strong = 0;
+  1553		__u16 weak = 0;
+  1554	
+  1555		switch (effect->type) {
+  1556		case FF_RUMBLE:
+  1557			strong = effect->u.rumble.strong_magnitude;
+  1558			weak = effect->u.rumble.weak_magnitude;
+  1559			break;
+  1560	
+> 1561		case FF_TRIGGER_RUMBLE:
+  1562			if (xpad->xtype != XTYPE_XBOXONE)
+  1563				return 0;
+  1564			break;
+  1565	
+  1566		default:
+  1567			return 0;
+  1568		}
+  1569	
+  1570		guard(spinlock_irqsave)(&xpad->odata_lock);
+  1571	
+  1572		switch (xpad->xtype) {
+  1573		case XTYPE_XBOX:
+  1574			packet->data[0] = 0x00;
+  1575			packet->data[1] = 0x06;
+  1576			packet->data[2] = 0x00;
+  1577			packet->data[3] = strong / 256;	/* left actuator */
+  1578			packet->data[4] = 0x00;
+  1579			packet->data[5] = weak / 256;	/* right actuator */
+  1580			packet->len = 6;
+  1581			packet->pending = true;
+  1582			break;
+  1583	
+  1584		case XTYPE_XBOX360:
+  1585			packet->data[0] = 0x00;
+  1586			packet->data[1] = 0x08;
+  1587			packet->data[2] = 0x00;
+  1588			packet->data[3] = strong / 256;  /* left actuator? */
+  1589			packet->data[4] = weak / 256;	/* right actuator? */
+  1590			packet->data[5] = 0x00;
+  1591			packet->data[6] = 0x00;
+  1592			packet->data[7] = 0x00;
+  1593			packet->len = 8;
+  1594			packet->pending = true;
+  1595			break;
+  1596	
+  1597		case XTYPE_XBOX360W:
+  1598			packet->data[0] = 0x00;
+  1599			packet->data[1] = 0x01;
+  1600			packet->data[2] = 0x0F;
+  1601			packet->data[3] = 0xC0;
+  1602			packet->data[4] = 0x00;
+  1603			packet->data[5] = strong / 256;
+  1604			packet->data[6] = weak / 256;
+  1605			packet->data[7] = 0x00;
+  1606			packet->data[8] = 0x00;
+  1607			packet->data[9] = 0x00;
+  1608			packet->data[10] = 0x00;
+  1609			packet->data[11] = 0x00;
+  1610			packet->len = 12;
+  1611			packet->pending = true;
+  1612			break;
+  1613	
+  1614		case XTYPE_XBOXONE:
+  1615			packet->data[0] = GIP_CMD_RUMBLE; /* activate rumble */
+  1616			packet->data[1] = 0x00;
+  1617			packet->data[2] = xpad->odata_serial++;
+  1618			packet->data[3] = GIP_PL_LEN(9);
+  1619			packet->data[4] = 0x00;
+  1620			packet->data[5] = GIP_MOTOR_ALL;
+  1621			/*
+  1622			 * The packet sets all motors, but an effect only has the main
+  1623			 * ones or the triggers: keep the last values of the others.
+  1624			 */
+  1625			if (effect->type == FF_TRIGGER_RUMBLE) {
+> 1626				packet->data[6] = effect->u.trigger_rumble.left_magnitude / 512;
+  1627				packet->data[7] = effect->u.trigger_rumble.right_magnitude / 512;
+  1628			} else {
+  1629				packet->data[8] = strong / 512;	/* left actuator */
+  1630				packet->data[9] = weak / 512;	/* right actuator */
+  1631			}
+  1632			packet->data[10] = 0xFF; /* on period */
+  1633			packet->data[11] = 0x00; /* off period */
+  1634			packet->data[12] = 0xFF; /* repeat count */
+  1635			packet->len = 13;
+  1636			packet->pending = true;
+  1637			break;
+  1638	
+  1639		default:
+  1640			dev_dbg(&xpad->dev->dev,
+  1641				"%s - rumble command sent to unsupported xpad type: %d\n",
+  1642				__func__, xpad->xtype);
+  1643			return -EINVAL;
+  1644		}
+  1645	
+  1646		return xpad_try_sending_next_out_packet(xpad);
+  1647	}
+  1648	
 
-> +static void sw43103_remove(struct mipi_dsi_device *dsi)
-> +{
-> +	struct sw43103_panel *ctx =3D mipi_dsi_get_drvdata(dsi);
-> +	int ret;
-> +
-> +	mutex_lock(&ctx->lock);
-> +	ctx->enabled =3D false;
-> +	ctx->prepared =3D false;
-> +	mutex_unlock(&ctx->lock);
-
-[Severity: Medium]
-Does clearing ctx->prepared here cause sw43103_disable() to skip the
-display-off and sleep-in sequence during driver removal?
-
-On MSM DSI, mipi_dsi_detach() synchronously shuts down the display via
-dsi_dev_detach() -> component_del() -> msm_drm_kms_unregister() ->
-drm_atomic_helper_shutdown().  When that calls sw43103_disable(),
-ctx->prepared is already false, so display-off and sleep-in are skipped
-before sw43103_unprepare() asserts reset and cuts vddi/vpnl power.
-
-Dropping ctx->lock while the DRM device is still registered also lets a
-concurrent sw43103_prepare() power the panel back on and set ctx->prepared
-to true during removal.
-
-> +	backlight_device_unregister(ctx->base.backlight);
-> +	ctx->base.backlight =3D NULL;
-> +
-> +	ret =3D mipi_dsi_detach(dsi);
-> +	if (ret < 0)
-> +		dev_err(&dsi->dev, "failed to detach from DSI host: %d\n", ret);
-> +
-> +	drm_panel_remove(&ctx->base);
-> +}
-
-[Severity: Medium]
-Can unregistering ctx->base.backlight before mipi_dsi_detach() and
-drm_panel_remove() cause a use-after-free in drm_panel_enable() or
-drm_panel_disable()?
-
-Until detach and panel removal complete, concurrent modeset commits can
-still call drm_panel_enable() or drm_panel_disable(), which read
-panel->backlight without taking a device reference:
-
-CPU0                                 CPU1
-sw43103_remove()
-  backlight_device_unregister(bd)
-                                     drm_panel_enable()
-                                       bd =3D panel->backlight
-    device_unregister(&bd->dev)
-      kfree(bd)
-                                       backlight_enable(bd)
-                                         backlight_update_status(bd)
-                                           mutex_lock(&bd->update_lock)
-                                             <-- use-after-free
-  ctx->base.backlight =3D NULL
-
-Synchronous shutdown inside mipi_dsi_detach() also sees panel->backlight
-as NULL and skips backlight_disable().  Unregistering the backlight after
-mipi_dsi_detach() and drm_panel_remove(), matching the error path in
-sw43103_probe(), would avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227071544.1151=
-3-1-rofikcoga@gmail.com?part=3D3
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki

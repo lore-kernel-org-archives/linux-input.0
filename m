@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798355750;
-	b=e4INtaaPGJ4UaRmPm8GGZwcgymBmNHDMuz1muNKvckfju6AXfIebtKhG24AAI0BgGXrR
-	 Hg8dhau1s0Q37daVj/IoS+XPwnZv/kVh4Is4+mXb3w/LhSENkHtEXWgjLVjQU0W0sfRGA
-	 PGAMidSxZAyZae4CFYfIGjuPit4YVDFNi9q0MjGcySSxMefpdmK0+iKqA1A8WJ0a7jmm4
-	 SuuKCXHlJytw+s/3D50/vdb4MaRYz9UEXe2bGsrN9LAveXtL+mfuJ3q2tg4YB0HczZhKU
-	 H0wFMsAF/r/0u0+X9FMjCGdk8khA+cl9Ho4TOBZDTRXlpPuExkztMJOfQYf3yDxdPxw==
+	t=1798355751;
+	b=NS64xaa7d82aJ5jxRENFGtO86Jp0fMcBmsujpmwmGpCTgSLldEO0C9ZAdC+1Dqrsh+jg
+	 bnKxsOoaY5XalQ7hmrITeWE5sxTKyDLWe8Y6fe6+JTPaQ8JUzOerAr2b7IfLliW4tK6I0
+	 iFg5akshY3T50rYhTm4yr6U6UpZ9nK+h+UsuwNs2AOc1r0ia3COOoU0/jeknMnvOoCdlC
+	 oJZwiqogtrQT2FhVS/HGB9OwekSc+2zH+FPkVAXhzq/ZhKZyIqoCYUTO1n0a5v5em0Nhh
+	 wcoNV0tanMR41gbEO/UV5H6gmBcYhe881LC3JymhQ2ShtmmMT5MibwuvwgAX/ou5MoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798355750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798355751;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lq5GK581V8x7ovO5oAhOTbEGADqrrK51A5iNkY/jsEw=;
-	b=X4t8/TZ5jolRvrQ/Pxqa7+9BWO7AtkIWOWO3e2shP3Hl0/YF88akjwaqv5NByqgAHKDM
-	 649AkUBmSru7ZYoHyDamrRoU5z1GTKiaLlnBcyJhvUt/+iCTX+mkuU22RXRnKhDnbJAKV
-	 rLaDq9huqtptaaqk1TSB5RSx07DJRR9Z9ryTi9q1qic2NGnZXPwls31y4+vu3Xel9vSxz
-	 A6OiWweT0Gnv6OqMFqxFvLu1m9Xq1p6JMZVJX01IT36tZcaZ1ihnGHEB6cEiB6OVTepym
-	 r+eQL/opXpO6+VTqZ4aJz4nD4C9M2eUHMihWH2dKFFKOJEANIxq2jkOmwjywe+AUiGw==
+	bh=vUUVUgB/HSgaayzJT/LF592re9RofY3vymiaeHicwNs=;
+	b=MdMV8T9h2hnhrT34zoQhcgd+0xch44xaaQ7apoyANRixw6b/B2bhW7kfNUhbRhZiQNtu
+	 WUzjKumGVl0lxbck7frwKNKaLewdJG4MyDcqWZVkM7LiGoqMrZnfsumixnHzje3IWDMif
+	 aQVQ96NhjXt4N35/DVjIg5elGXd0AXorqK7Ru++lVnaCH25jSkybjrSTwU0jVK9xWLm1W
+	 VIpOLluvdCMUMHFUiYV3X1i/8N6FPO2A1A+ghoUMwzuQuxvTzpwhsXcKIF85wnpyY77Rq
+	 AqAsJHfc7ssotkU/p3RZbAo0FsIkoKcnqkoToZ59AZlPqIBifbSh0+IvHpyLAHRRM7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJoMUAYu;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lch004ES;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4580606A331
-	for <linux-input@vger.kernel.org>; Sun, 27 Dec 2026 07:15:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4580606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2ED4606A687
+	for <linux-input@vger.kernel.org>; Sun, 27 Dec 2026 07:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2ED4606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xJoMUAYu
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so40675235e9.2
-        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 23:15:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lch004ES
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso30904105e9.0
+        for <linux-input@vger.kernel.org>; Sat, 26 Dec 2026 23:15:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798355748; x=1798960548; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798355749; x=1798960549; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Lq5GK581V8x7ovO5oAhOTbEGADqrrK51A5iNkY/jsEw=;
-        b=xJoMUAYuI2X5IVzZGX8mQmqhig3L9Kz42g9MkujrtYGeD/iybwNXRJTsza0oMTL9JZ
-         kQZeZzgLsWzgw+H3ScARMZ29NPRZi+l2NWQAM6tHblBlvK12333rW5B6E99n++haiyTW
-         Q+SZOqpSRIvB2vs5N0oAtMpBo6vv8jE7RCbcnL2udxC1orSptPG34IdJiLCuSmRMR6Fj
-         rastg/tv9PK4gCKWI+FF65ku0LR+4E3MtIUgbxChshFfZUXoJR20/goVnUQnVBomHNs4
-         d845LhqY7+TFKuX2IPIw6kO2xx3ocXSXG4gx/C5Az+coX3X0luvTuTaDpBipEVJskxbv
-         43eQ==
+        bh=vUUVUgB/HSgaayzJT/LF592re9RofY3vymiaeHicwNs=;
+        b=lch004ESHOk1IRZHRgEpX+CME1y0aGz91k5Se6soph+sGTtmzRVvLU1B6Gdatk24KN
+         SP1DKC79oQVaoJBZWc7WePe+lUmNC9jEgyG4Amw1PzlXZPm7BJeUAedEG8Rn+zKLCPf8
+         +ndogKsRkdUiKtdK/GCO+MRDI9Kjb0haTht4+9pQPz48UQH+SiCJPB/Ebx1VzpybNb9e
+         153EidGttL9KStdnkBXLbDgZxU5hRki047diSa7Mzoi1PtOA3rxnjAJQvw/d2bYmR/eC
+         tcK6yZzs1DY+y6AsgM7Vd8P7w+rV5/jpgtKFYvVrgYqnyUgjreYJvcRapTlF/NRz8s2C
+         iYSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798355748; x=1798960548;
+        d=1e100.net; s=20260707; t=1798355749; x=1798960549;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lq5GK581V8x7ovO5oAhOTbEGADqrrK51A5iNkY/jsEw=;
-        b=l1q1TI3gxgVZoA0tKBi/W+i0zZ5pm/6RR6hMwdJR+6Qn2D11ZqGlO8vRrMX6ZcuoHf
-         RSBbqG8RCTfJGwR6dmC0cCLx9W/1lYYc9kHpoV+45dPBOP4OCELn7dwcu4+mJGhpegym
-         JUFii7IID98R7Wz93GJyWlCsBD/Vu6/9dyrSGbWH1VgBI6Whnh9i3BatoZAgGFWInn8Z
-         s4UzZhLVNV1GORpUyIv+8HPtOQK7MKjHy+Bwr7IK7xxzgzQab6NKP3Jn90agc/5Xl40k
-         fHniePFQlK75AzTnk8avMvz7uLXdDwc4Ml9fKMJRR+85AvylLxG4qeCNVWSa9L16AsdE
-         v5eQ==
-X-Forwarded-Encrypted: i=1; AL+hErEU66P9tI0h7NYYJNNlv6CeUl7VTAvVVITgSboXmhME4zAf36xS0xGzMLC6IvLVSrIihe2ZQ4qNulDhVQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFx6Q0y7SDx+MEnjy0UKIk7XLTLalg4uHTRRwqvxZJIebxNRuV9
-	RXlDTxO7/4jJn9vZp+Me3RoaErVLU3UcDmGVBi71eWyXp89ibdMiDuCdYcyaPGqo
-X-Gm-Gg: AZFdTZc2vF8tMSsw9Ske1q+/DgF0d9QdULr8ERXzHUhDYf/SlVIL0iX+xqCszM/7wls
-	C6WUmP+p0XwypoUWeeyASYHyu34L5EtcGanzfWdLh8euBVKG5PNVyeWGSUTn+SoNYoRQ4arGGya
-	SeN/RZwp7Q6Huew2j9Ct4pXZ21jEGHjyWJoIpUTWZX9E2aKkloJZFKD4KskdD/HvtWDaSSY2Omh
-	4vCDfwKuLqclACRZXxxTX73nkmPw23KducwKJtPEMsJP0hWMTFmX6D3RmrmWPxt7rwecYgiFvAW
-	OMuSAOFzfaDj89UcD0tfPfYIaYTsg4lCdXnToSYejq/C0pcZDzSYTlPISzczTECMHhtm/E1xZ+b
-	SYB37RUiCpFN9Trh3C2HtFmXdW3ODz/bmctxa2Ge8spdaMqEKOjzeFHb0MuQG1KK4l4mBs7t27f
-	4VHlUIrGOTrUU86LGm0OIiaM5OuOKUW9PrXmi8YX6qKY8BCHu1avjCUMimT54XqvEpyZF/f0M4Y
-	AQ3FGD2ng9wdsM4+6/NCX+DaCnHFYbW4Dgjbl5ty9rPhYVgpF8uN4nDvQJArFfNyLtCevZbEHv6
-	Ze/t40ZYHyUwKIiLbelcAsfhXiKWgP/hY24LEUD2arr8yDdMqFJzmuujFwyPoFfTkkejE+SQ8/w
-	BOd8176qzEebWYSwfS6GYNFYKwuToDSsRui/oHpjcTeQ+
-X-Received: by 2002:a05:600c:6387:b0:4bd:ca55:718c with SMTP id 5b1f17b1804b1-4bdcf8b637bmr243423245e9.25.1798355748167;
-        Sat, 26 Dec 2026 23:15:48 -0800 (PST)
+        bh=vUUVUgB/HSgaayzJT/LF592re9RofY3vymiaeHicwNs=;
+        b=euLgr9Nb79neB3VK0POtYiES0E87q6Kdyhlt2SV2BLP0LlFq0LyZeKq8z2vIdmQCUp
+         N6AaRaWzZmQzpakHH9tT48MUxRGqkTdMeyTpCV/en3uUH+GfDBkkOULirJU6fTvsbJ/7
+         cp+6go55WCMJq4lLQZgm14VUkc1ZJmto8kWH9yEOa2U91kWu+Q0fZd/0/KgJGiCYznE7
+         19fzF3JmdoITle7LOmX0+EWJqq17nw2oo6UmnUZbsrOreqwqRrYqlRU0+7JQzS7+KiwN
+         bcSBcmvs0DZpMNJzi4GoZkBAM3qiJ20UDjOARFhCBfwUU6csvaDV5JwO9VFSrrpLo+LF
+         SRIA==
+X-Forwarded-Encrypted: i=1; AL+hErE8wrYRpidopnXRDBX6ogEcEzOHC94mPEvIPy+D0bkfGgI97dJc5edr2XIw/pogSv/RDwrzOAqz73AxsA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+BAwikr2zw6MBG9askgxTEd9kMXWZgg+UtTG/l7sq9Nvk9hms
+	vJX2hc4kX8SbyQhohoQ0AM9osTOuXnzSqKUqM1Mg/OShAt0RVZAr+tas
+X-Gm-Gg: AZFdTZcUskBBrDaxt11BLfD0to4Y4bLxdOSofRXAxhpH10BqNhsqn7s0QJrx39GZTpP
+	yBursQo6Fho1VGndL4vzl1fgsouMjP+SWEWspPRXmF0U6KPHxKMKlaruHVMteXE0ACRrghjp9mH
+	0sXDoqTnaB2TFtPfhuDXptfpHRuZg+yz+z+sDnERBnUXAIhlBDVKsTlIIsor2zvz+h0XuYYU/1C
+	iG8YPIkz3+UMnAHtzqhXOuqz7ApgOnLB0QikHsmsoKL8pVE0fthCjR7DzqDq+qtjXm/RzYAUHLp
+	s2qW5bgjWAS9lmcOrnZWbmMciwINNM517ciJP0sTE9mYJPZcvvWdePu+gAVKH5uJbFwOTg9gTOV
+	ZfyER8IgR3Yb0spVULpxBQ5JXifkGcc7secrmi8py4Dg599I/pq5tI4ELFxPZ621DOlKh6pygHu
+	2irIMZ21t5pPikYGj4l4TnvEO6VOcsqxFLVpSuwPDtvMXox7Fm7VfJGmbdtgpZAYKyM2JIDTk7m
+	UzEEt1BTQiX8fa4aGnjJ/HZ7UyKevAwfuwpXjrgu5/YzzwalBk8jJuwWrSc/kK0WxIU//89+K70
+	JSPd3WgNbOwlQFcT/ZB2X6k1vN+MTA+6/8nmZfCQro46E1xDot2DQOLJYX4B4uFt/UBn5nUo7GN
+	EFGUysc0i6ReLkCq+plg3igpds+r6iNi0Fbh/SmtIofpU
+X-Received: by 2002:a05:600c:4747:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bdcf8c089emr267157965e9.34.1798355749130;
+        Sat, 26 Dec 2026 23:15:49 -0800 (PST)
 Received: from DESKTOP-BJ3EVC4.lan (85-67-246-30.pool.digikabel.hu. [85.67.246.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm346374725e9.0.2026.12.26.23.15.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm346374725e9.0.2026.12.26.23.15.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 23:15:47 -0800 (PST)
+        Sat, 26 Dec 2026 23:15:48 -0800 (PST)
 From: Abdur Rofik <rofikcoga@gmail.com>
 To: linux-arm-msm@vger.kernel.org
 Cc: devicetree@vger.kernel.org,
@@ -93,11 +93,10 @@ Cc: devicetree@vger.kernel.org,
 	Conor Dooley <conor+dt@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Abdur Rofik <rofikcoga@gmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v10 1/7] dt-bindings: arm: qcom: add LG V60 ThinQ 5G (timelm)
-Date: Sun, 27 Dec 2026 08:15:38 +0100
-Message-Id: <20261227071544.11513-2-rofikcoga@gmail.com>
+	Abdur Rofik <rofikcoga@gmail.com>
+Subject: [PATCH v10 2/7] dt-bindings: display: panel: add LG SW43103
+Date: Sun, 27 Dec 2026 08:15:39 +0100
+Message-Id: <20261227071544.11513-3-rofikcoga@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261227071544.11513-1-rofikcoga@gmail.com>
 References: <20261227071544.11513-1-rofikcoga@gmail.com>
@@ -112,27 +111,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document the compatible for the LG V60 ThinQ 5G (timelm), based on
-the Qualcomm SM8250 platform.
+Document the SW43103 FHD+ AMOLED panel used by the LG V60. The panel
+uses DSI command mode with DSC and DCS backlight control.
 
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Abdur Rofik <rofikcoga@gmail.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/display/panel/lg,sw43103.yaml    | 67 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index 121ca557ce1ef..85635a871e7f3 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1139,6 +1139,7 @@ properties:
+diff --git a/Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml b/Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
+new file mode 100644
+index 0000000000000..971547c48bd6f
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/lg,sw43103.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: LG SW43103 1080x2460 DSI cmd mode panel
++
++maintainers:
++  - Abdur Rofik <rofikcoga@gmail.com>
++
++description:
++  The SW43103 is a 1080x2460 command-mode AMOLED panel used by LG V60 (timelm).
++  It uses Display Stream Compression (DSC) over a 4-lane MIPI DSI interface.
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    const: lg,sw43103
++
++  reg:
++    maxItems: 1
++
++  port: true
++  vddi-supply: true
++  vpnl-supply: true
++  reset-gpios: true
++  enable-gpios: true
++
++required:
++  - compatible
++  - reg
++  - vddi-supply
++  - vpnl-supply
++  - reset-gpios
++  - port
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "lg,sw43103";
++            reg = <0>;
++
++            vddi-supply = <&vreg_l14a_1p8>;
++            vpnl-supply = <&vreg_l11c_3p0>;
++
++            reset-gpios = <&tlmm 75 GPIO_ACTIVE_LOW>;
++            enable-gpios = <&pm8150l_gpios 4 GPIO_ACTIVE_HIGH>;
++
++            port {
++                endpoint {
++                    remote-endpoint = <&mdss_dsi0_out>;
++                };
++            };
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa26..3b8ba73aa2bca 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15209,6 +15209,11 @@ F:	Documentation/ABI/testing/sysfs-platform-lg-laptop
+ F:	Documentation/admin-guide/laptops/lg-laptop.rst
+ F:	drivers/platform/x86/lg-laptop.c
  
-       - items:
-           - enum:
-+              - lg,timelm
-               - qcom,qrb5165-rb5
-               - qcom,sm8250-hdk
-               - qcom,sm8250-mtp
++LG SW43103 PANEL DRIVER
++M:	Abdur Rofik <rofikcoga@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
++
+ LG2160 MEDIA DRIVER
+ M:	Michael Krufky <mkrufky@linuxtv.org>
+ L:	linux-media@vger.kernel.org
 -- 
 2.39.5
 

@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798356136;
-	b=HJ/xgUtvy92fbneQUvdp+Q6XvnhvzeaKlPlaroSYfQ8cAIhPcye8fL+PBFm94/0qdwOp
-	 jGuqLdUUATDBrFmbfe+w62kP+p/ugzCJUIx/gShKwfq6PqZUye0KW9TlSXphZeIr3QqY+
-	 XfDABKRk1SX3eCApJIowgpgKr2zBNRHZeeIHMMmkr1C/cDuMJD+Kj1ypl/FJTZSbvMiCS
-	 jbXJCoujLPEC3mS/2N9ZjOKorNN7rEyGxbDlF2cB4z1qrKFNPTOAKUDFqvH+qPAknHHXw
-	 qrDLBaxbJfbq4/P/6SdWwiRDBWl/FlmUDs+ZOwv8eH5vucHII56RopnGZmrFSP1UF7A==
+	t=1798356183;
+	b=XOpDSLzzZ77J2YVh9/M5ytXvarOTiWV1bIjNY/jfNsJ2zGsGtJQAqT+TKuo6ZV63WOEA
+	 x1+nXgib1be9dmdBastou1xAkQ13uagh1mNbH65Be/lOUwh+i5F0vB5EMUVk5E7lSci7c
+	 rrc5jNpMN6hTuj1EbFOE6eaRNvlMkYTyeTt8+bY/bD4Xl2rC3umcaQYIjCcKuK2k7m2ig
+	 j21cprW3WmCA0G0T5+YDdWyASsY1Nr9xyalTRELheJPDoiK8Rg63xxDW4846qYVFGbBJ1
+	 diNTWVh4m84sM3+oGoSvSk12CThYljZqVCzIVEbfnDj4OAJN1gF2mN1QoojWeY8WBPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798356136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798356183;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=NehIdasEKe2GVXAEChsv8bN+QGz+hVQjVPRRFh77Zu8=;
-	b=CBLT67epJ6U9pWSNZ8rdayqn22BvHKX/VwYdRCB1veuuZOOgLQvUaUr9mxwfBUyWNt0p
-	 Ejsny3XEjw6PizDTRgzjfKYWdTHAyJKfza0FGBhzMbNQIgLTBHvO0qLUs9YS19FQnx+I1
-	 ibCSoydUn6IAucXkjClNFbNXSEOXbN3st1Wke9JJqgwfSyKpvsVpbA3GUEx9PE4SXiUO4
-	 amKikZkoNgvjr2ZB1QFF/zAwVs4Cd0n+vqtKnflpS2F77fwgZNwC7sEVgrIYwNqqG2Md9
-	 u7KhQKRVERdgMT3si2PuIQivEnedah6uD0AHAYbThWPNITt7EPSMTLSfS/gMpz1p3Pg==
+	bh=HE2H85nJEGnVfv5kUppsYNCeITlz81KhqMI2ZJLKV1w=;
+	b=QGXtB3KLdWSclwslCun3jd3MQ3949JyW+EwwyzLCXTTvqxYk1ffEOQHjiRxYaW3BKo8a
+	 UIoYiONmnoCbPngGh54zq+BYRot3KWvuh7zezW0GR/Qcn9Mdqcf3x8i2dxbd/M/Wx4cQq
+	 yH2rG506wVd4wRYb6LXTM7xis8DshjPiJMq4L7EDcZbN37VrZHalOEVfL+TxasR9MrkmM
+	 IJE10WI/1kv5GynusBbBNaZ6inkLmPzCiO9rcmVwb2dNVdYqrPuz6f3sL7NY6IJGu+LL1
+	 8lJv3WMd2crL9Gfp717W+u+F84AU5o2Wi6+jSVQ6ojpQ5HqgXSZOIBBpKBFFPwHzyig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMDN+WuU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8m0HDdg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E847606A31A;
-	Sun, 27 Dec 2026 07:22:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E98606A31A;
+	Sun, 27 Dec 2026 07:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMDN+WuU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4DA1F000DA;
-	Sun, 27 Dec 2026 07:22:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8m0HDdg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24CC01F000D9;
+	Sun, 27 Dec 2026 07:22:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798356136;
-	bh=NehIdasEKe2GVXAEChsv8bN+QGz+hVQjVPRRFh77Zu8=;
+	s=k20260515; t=1798356182;
+	bh=HE2H85nJEGnVfv5kUppsYNCeITlz81KhqMI2ZJLKV1w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gMDN+WuUNuTG2zJE7k3iQaznfRHkgYPbvwjGvT9Vt7Swj2fdnALjat7gdwOl95Wz1
-	 mCNgoNa6vg5y7R2Z7K2k2RfyXiz/2totiR9Rfdwjzz/DUr0djDzq6u9dkHXCKtjvjy
-	 JCCJ007pUl0XqMZEY90obpH8+qq6GP+8D2IRWYObCzdrf22UAc0dBPtsc5xUBZ8Fwe
-	 IapIT4BEvcCX7IsmQSvNuKXS76jbAmaqKNZ4y5ouWmT2sMfe2fyeOEF1ufDI0CXYfw
-	 otLuzyIadZz3ieT/Tdik/1RiTYSJRfgYnlJ+WtovG6TZ8bVJFQ5dzRWH6Wkzo3E1Wy
-	 pEWUyq6GmaqMw==
-Message-ID: <sashiko-outbox-289453@kernel.org>
+	b=P8m0HDdgAXzT4Ujw9BV3z5O/mQFOIxyujRI7ClGIocTdCxpByAvUj9TjAX9rP7AET
+	 EEsupqDh0ra8solTJrRFEZ8ZP4drBbI5RI8MBt/Wz74sEq6pZfNeOLo/312JaTdUAo
+	 9Oekq5HMq3HRWt2ZtZ5F0+Ko0OfEGGv0PM0qGF4OliSQQTS/9jJjI41paq+ohnID15
+	 5e6HHQGVncZ9vEOoMCKEOpw/LfaL1CK5pY8kHO3gMDtfgzE1vJO4JQuWBvujIkLfo4
+	 HZEiJTPAPiQTym9HLAK99h0fV44hq1uYkDEl2WasmS/7wJIZ9UHSwRb6w/41zNLnV9
+	 s4GLO0XUrPYmA==
+Message-ID: <sashiko-outbox-289455@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/7] dt-bindings: display: panel: add LG SW43103
+Subject: Re: [PATCH v10 6/7] arm64: dts: qcom: sm8250: move usb-role-switch
+ to usb_1_dwc3
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Abdur Rofik" <rofikcoga@gmail.com>, linux-arm-msm@vger.kernel.org
 Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261227071544.11513-3-rofikcoga@gmail.com>
+In-Reply-To: <20261227071544.11513-7-rofikcoga@gmail.com>
 References: <20261227071544.11513-1-rofikcoga@gmail.com>
- <20261227071544.11513-3-rofikcoga@gmail.com>
+ <20261227071544.11513-7-rofikcoga@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -60,60 +61,47 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 07:22:15 +0000
+Date: Sun, 27 Dec 2026 07:22:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: panel: bare DDIC compatible lg,sw43103 omits panel
-  model
+- [Low] arm64: dts: qcom: missed qrb5165-rb5.dts cleanup and wrong
+  commit message
 --
 
-commit 9a671021ec6f82ba17754581e4465bef1ea6cf25
+commit 8368abe96284f06bf8c9bf95f846104722a5c069
 Author: Abdur Rofik <rofikcoga@gmail.com>
 
-dt-bindings: display: panel: add LG SW43103
+arm64: dts: qcom: sm8250: move usb-role-switch to usb_1_dwc3
 
-This commit adds the Devicetree binding schema for the LG SW43103
-command-mode AMOLED panel used on the LG V60 and adds a MAINTAINERS
-entry for it.
-
-> diff --git a/Documentation/devicetree/bindings/display/panel/lg,sw43103.y=
-aml b/Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
-> new file mode 100644
-> index 0000000000000..971547c48bd6f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
-> @@ -0,0 +1,67 @@
+This commit adds the usb-role-switch property to the usb_1_dwc3 node in
+sm8250.dtsi and removes it from sm8250-xiaomi-elish-common.dtsi.
 
 [ ... ]
 
-> +description:
-> +  The SW43103 is a 1080x2460 command-mode AMOLED panel used by LG V60 (t=
-imelm).
-> +  It uses Display Stream Compression (DSC) over a 4-lane MIPI DSI interf=
-ace.
-> +
-> +allOf:
-> +  - $ref: panel-common.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: lg,sw43103
+> diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/q=
+com/sm8250.dtsi
+> index f975c2183269a..51899cb144516 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
+> @@ -4231,6 +4231,7 @@ usb_1_dwc3: usb@a600000 {
+>  				snps,dis-u2-entry-quirk;
+>  				phys =3D <&usb_1_hsphy>, <&usb_1_qmpphy QMP_USB43DP_USB3_PHY>;
+>  				phy-names =3D "usb2-phy", "usb3-phy";
+> +				usb-role-switch;
 
 [Severity: Low]
-Should compatible pair a panel-specific compatible with lg,sw43103
-instead of using the bare DDIC identifier alone?
+Should usb-role-switch also be removed from &usb_1_dwc3 in
+arch/arm64/boot/dts/qcom/qrb5165-rb5.dts?
 
-SW43xxx part numbers identify display driver ICs rather than complete
-panel assemblies, as seen with SW43404 in boe,bf060y8m-aj0.yaml and
-SW43408 in commit dbb5d6010c1e ("dt-bindings: panel: sw43408: adjust to
-reflect the DDIC and panel used").
+qrb5165-rb5.dts includes sm8250.dtsi and sets both dr_mode =3D "otg" and
+usb-role-switch under &usb_1_dwc3, so adding usb-role-switch to
+sm8250.dtsi leaves a redundant property there.
 
-Binding the LG V60's 1080x2460 timings and DSC setup to bare lg,sw43103
-locks that into DT ABI.  If another panel using the SW43103 DDIC is
-added later, the binding would need a retrofit and the driver would have
-to keep lg,sw43103 as a legacy match, as in panel-lg-sw43408.c.
+This also contradicts the commit message statement that all other
+existing sm8250 boards override dr_mode to a fixed role, so the commit
+message should be updated accordingly.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227071544.1151=
-3-1-rofikcoga@gmail.com?part=3D2
+3-1-rofikcoga@gmail.com?part=3D6

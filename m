@@ -1,56 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458099;
-	b=zJcXglk9ho55RXQOHoSNcOOJKyLbsWXu5IL0gdww/XzML2NPpSKlReWGCOQ4DBCGAVa8
-	 y/1KN8F0HPNblvMpgVq0hMbpd84U6RQ58ESO8ZYH6y/2gKuBsrWlkSPoLZcNV8MN5DNlQ
-	 DVO4akZick9UxO/NZkzeXRbtoZC85zl6zYHfXjdCW7IvorJ/sDxco2AG38M7X7PscZKu6
-	 G276uPlRJwIYiRZHYX1n9zmn3R0EiGc+lCcIXG0v/YJCcgeYDCB+PR+oEXfRi81OW2RU6
-	 OkOgXuhMu5hGU0POeg6XHtSt72ScGCmObppJwyk27GuOn4jPtPNffQdUufoAfxFN51w==
+	t=1798459182;
+	b=WUMrldMIEXTgMF8+4JTa7nkIQHAxjyziejgz9iQ2AcKN8mwBhegLBoZ9F7nnBd3gQmu3
+	 a33FpzY4Bz1xBig0Q1GEPFocLtYcp1gYTqsZFibJft+l6CVLnSXKtIjZpYnsb+76JkoUF
+	 de+nJMh0lic4K3RX5ClFk4OPU6kUuZfziTNAhxNgHbwRoYANmqAnftATgJScz6MCmqI0c
+	 ZyorkNNg26HddscC6+mzQMgI0ev9BitzWt9lLyA6qlVA1BB1kkvINSAamS55sihCgAA79
+	 HblbzJvvo1YhO6cyu6oSwIt/1moxRWcSi35iXIK8BvaCVE/DzBu1gHHT3kxEm1H4hKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458099;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9jqHx3PtpyfJCwBcIj5vCRF06JXsTTN45VA2sO12ZiQ=;
-	b=sZYf2F/AJzw6qqo4U1NbvhYKuDSnpZHCGspcAlVn7hwV7Hp9po7ZxXti+fPdzl77t7t1
-	 NQOXGcZ3zT/ttnoQiHfo+Ps5NfAil47XCTG1h6U6UfsndUOZeQqA3Z0YtZMMCDWGQ9sVh
-	 PeJ42z4VRTtHYA9z0kdOHx8KAAVNeI9PlDZa3dEiN+P+IQeghEc/hYGhy5rcXZQWSaz3e
-	 fg7PC8p6kApyUyES8R2KC8Z4/TFfAdJhcKfESKkaICWpTEaTDj1PeCtVx+6jxVO5Lh9pA
-	 Ze53gMCa9GaUrbc447bwZs9UROXC/4Q7YqapNUI4GImJh+XBNMGvQsiac+bUfsHC/dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459182;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WF4TRmX1rkSZj7F1+GsP5vkV34GLXGyED6lCCA3fQlA=;
+	b=y/6hRiURSGyqjond4PypnHzScSKKnPNCJKi20ymCZCkjdYeG45HdeuOukuQlqpqUcCh/
+	 KiPn+3khDwFfF2bG5ZIjMVYyeR9zH71593eNaKyz7g3Z7hs8fep6QrjErR4prmDcTc1Xh
+	 jJtWrhCA+yuBznoAe5bcLKgnKuLl3S9usr8cjMkSSvFvBfFjkZuDJU0lc3voRW6TMl0wz
+	 dDWDwJr8/V0gAHy2KqoogeeQHuKJ1Vl1Js8vltk2SoyXpz9kGpnkBTCVIdqKXhSFKpAS0
+	 TTt/Jkt3fbTJvJxKmpcJiDBzg2mSpZsxgsmTGJJjvOOWm8be+Ql5Y+3SVP5EnbkcL3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHCLrQOY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Id5q6GtI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362D1606A31F
-	for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 11:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C0E606A31F;
+	Mon, 28 Dec 2026 11:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHCLrQOY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EADCE1F000D9;
-	Mon, 28 Dec 2026 11:41:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Id5q6GtI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F0C61F000DA;
+	Mon, 28 Dec 2026 11:59:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798458099;
-	bh=9jqHx3PtpyfJCwBcIj5vCRF06JXsTTN45VA2sO12ZiQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WHCLrQOYtmZ/r0OPz5V3QWbcc9durC0gqq8MiZWYsYavTgCRJADPv91bz37cRd7OW
-	 0XQBdifsnQgmltmtBMQb4Qipk3QLxPhGzv/we2fFL8WsUhibCV2yigwMnh2a+lYNKv
-	 N6SR2SNEyk55UXO220VbpYa4uqdmGt0dgJhE3EiSkh+3T7czGlmcGD2IfsGT/k2Zog
-	 TM5dBqnngko12JosrpESYqUIdW461ZKODO+VFwQ0QCAR/4mdpTSUJBv0n0SOVyPFKc
-	 xjeRsO3LKgGgvLsKEmKOvinZUojzfGkUez2WGUJLEA7Hn+NnSJhvcJvIaJnp0Qkmzv
-	 Rc1YtOxFy2VJg==
-Message-ID: <sashiko-outbox-290324@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] HID: i2c-hid: add ELAN2514 quirk and salvage misaligned
- input reports
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nitya Naman" <me@ciderboi.xyz>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261228113017.14200-1-me@ciderboi.xyz>
-References: <20261228113017.14200-1-me@ciderboi.xyz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798459182;
+	bh=WF4TRmX1rkSZj7F1+GsP5vkV34GLXGyED6lCCA3fQlA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Id5q6GtIo0K+eURwe6hXg49Syayh+kpB0EWNbR5AYDQXtSM2Z5H2NxXaVXanKSYEz
+	 SBd+0o8bXnV74cUZswKkONEct80ZjoRjoKJ8UNmQOi6wp9PQvH4k5r4tua+SgE+N/V
+	 BctaX2gJkPrmbOJ6jx0hkBXUvPP+0KZ74GiigWgj97f1piQ8mQwRgHlOs3jNxYXb0I
+	 UYjS92gLPkmiBdLNcfRlb+m+uSVk7rt7JmStzs6FdHilTKQ6B4oKsEmNITKY6LXHSe
+	 ItwnZTlvKwYOWuiP/eerITSyU5OmUMVEhT4seVo4CJqGSu2pun3Q1+/bOGn+5lyXu+
+	 pc7wx2JY9KUgA==
+Date: Mon, 28 Dec 2026 11:59:16 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 14/48] thermal: qcom: temp-alarm: Support devices
+ created by the PMIC driver
+Message-ID: <20261228115916.3761020c@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-14-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-14-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,166 +90,148 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 11:41:38 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] HID: i2c-hid: i2c_hid_get_input() salvage guard misses 1-byte
-  0xff shifts
-- [Medium] HID: i2c-hid: i2c_hid_get_input() salvage lacks HID report
-  validation
-- [Low] HID: i2c-hid: early returns in i2c_hid_get_input() break
-  BOGUS_IRQ handling
-- [Low] HID: i2c-hid: i2c_hid_get_input() drops misaligned 0x0000 reset
-  ACKs
-- [Low] HID: i2c-hid: redundant put_unaligned_le16() and dead off =3D=3D 0
-  check
---
+On Sun, 27 Dec 2026 05:55:18 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-commit efcaf9254fc356208d265a4e20ba30e63e6e35ea
-Author: Nitya Naman <me@ciderboi.xyz>
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The driver depends on the device node of the function for the register
+> base and the interrupt. This prevents it from being used by the PMICs
+> which describe all their functions with a single device node, like
+> PM8008. The temperature alarm is created by the PMIC driver there and
+> has neither reg nor compatible properties.
+> 
+> Get the base from the platform device resource if there is one and
+> replace the module alias with a platform device ID table.
+> 
+> There is also nothing to specify the trigger type of the interrupt for
+> such devices, in which case it is enabled without selecting any of the
+> edges and never fires. Use both edges by default, as most of the device
+> trees do. The type specified in the device tree still has a priority.
 
-HID: i2c-hid: add ELAN2514 quirk and salvage misaligned input reports
+This seems very odd..  If it is a fundamental characteristic of the device
+that both edges is correct, then fair enough but I'd probably expect
+to see a bunch of fixes to DT to first bring all trees inline with that.
+If not, then there is a reason to set it and in your conversions you
+are going to run into that.  Therefore a way to provide that info is
+a necessary precursor to this series.
 
-This commit adds I2C_HID_QUIRK_SALVAGE_MISALIGNED for ELAN2514 devices
-(04F3:4428 and 04F3:442A) and updates i2c_hid_get_input() to skip leading
-0xff filler bytes when ret_size reads 0xffff, validate the length at the
-new offset, and shift the report to the start of ihid->inbuf.
+Mind you, I'm not immediately seeing why you can't just wire it through
+in the IO_RESOURCE_IRQ magic bits for trigger type. Is the point
+here that the mfd parent is irq chip so there is no firmware anywhere
+and you have decided to fill in the details here rather than in the
+mfd? I think I'd do it when adding the resource (so in the mfd)
+mostly to bring those inline with what happens if there is firmware.
 
-> diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c=
--hid-core.c
-> index bf54c610281ff..5d15160760987 100644
-> --- a/drivers/hid/i2c-hid/i2c-hid-core.c
-> +++ b/drivers/hid/i2c-hid/i2c-hid-core.c
+Jonathan
 
-[ ... ]
 
-> @@ -153,6 +154,22 @@ static const struct i2c_hid_quirks {
->  	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
->  		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
->  		 I2C_HID_QUIRK_BOGUS_IRQ },
-> +	/*
-> +	 * ELAN2514 touchscreen / MPP pen digitizer on HP OmniBook X Flip 14
-> +	 * (04F3:4428) and sibling 04F3:442A: the device raises its level IRQ
-> +	 * before report data is ready, so the read clocks out 0xff filler
-> +	 * with the real report starting at a non-zero offset. Salvage those
-> +	 * reports instead of dropping them. These must follow the generic
-> +	 * ELAN entry above so the more specific entries take precedence.
-> +	 */
-> +	{ USB_VENDOR_ID_ELAN, 0x4428,
-> +		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
-> +		 I2C_HID_QUIRK_BOGUS_IRQ |
-> +		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
-> +	{ USB_VENDOR_ID_ELAN, 0x442A,
-> +		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
-> +		 I2C_HID_QUIRK_BOGUS_IRQ |
-> +		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
 
-[Severity: Low]
-Can the I2C_HID_QUIRK_BOGUS_IRQ check in i2c_hid_get_input() still be reach=
-ed
-when I2C_HID_QUIRK_SALVAGE_MISALIGNED is also set?
-
-When ret_size is 0xffff, the salvage block runs first and either returns ea=
-rly
-or overwrites ret_size with a value below 0xffff.  All-0xff bogus IRQs then
-skip the dev_warn_once() message, and unsalvageable frames return silently
-instead of hitting the incomplete report dev_err() path.
-
-Validating into a local length variable and leaving ret_size unchanged on
-failure would preserve both paths.
-
-[ ... ]
-
-> @@ -550,6 +567,33 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
-> =20
->  	/* Receiving buffer is properly aligned */
->  	ret_size =3D le16_to_cpup((__le16 *)ihid->inbuf);
+> 
+> The interrupt is named after the device node, which now can be the PMIC
+> itself. Use a fixed name, matching the node name required by the
+> bindings.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/thermal/qcom/qcom-spmi-temp-alarm.c | 35 ++++++++++++++++++++---------
+>  1 file changed, 24 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/thermal/qcom/qcom-spmi-temp-alarm.c b/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
+> index 9fb63fa36fa7..4b047587fe30 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/err.h>
+>  #include <linux/iio/consumer.h>
+>  #include <linux/interrupt.h>
+> +#include <linux/irq.h>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+>  #include <linux/platform_device.h>
+> @@ -758,13 +759,12 @@ static int qpnp_tm_init(struct qpnp_tm_chip *chip)
+>  static int qpnp_tm_probe(struct platform_device *pdev)
+>  {
+>  	struct qpnp_tm_chip *chip;
+> -	struct device_node *node;
+> +	struct resource *res;
+>  	u8 type, subtype, dig_major, dig_minor;
+> -	u32 res, dig_revision;
+> +	unsigned long irq_flags = IRQF_ONESHOT;
+> +	u32 dig_revision;
+>  	int ret, irq;
+>  
+> -	node = pdev->dev.of_node;
+> -
+>  	chip = devm_kzalloc_obj(&pdev->dev, *chip);
+>  	if (!chip)
+>  		return -ENOMEM;
+> @@ -777,9 +777,14 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+>  	if (!chip->map)
+>  		return -ENXIO;
+>  
+> -	ret = of_property_read_u32(node, "reg", &res);
+> -	if (ret < 0)
+> -		return ret;
+> +	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
+> +	if (res) {
+> +		chip->base = res->start;
+> +	} else {
+> +		ret = of_property_read_u32(pdev->dev.of_node, "reg", &chip->base);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+>  
+>  	irq = platform_get_irq(pdev, 0);
+>  	if (irq < 0)
+> @@ -794,8 +799,6 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+>  			return ret;
+>  	}
+>  
+> -	chip->base = res;
+> -
+>  	ret = qpnp_tm_read(chip, QPNP_TM_REG_TYPE, &type);
+>  	if (ret < 0)
+>  		return dev_err_probe(&pdev->dev, ret,
+> @@ -876,8 +879,12 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+>  
+>  	devm_thermal_add_hwmon_sysfs(&pdev->dev, chip->tz_dev);
+>  
+> +	/* MFD cells do not specify the trigger type */
+> +	if (irq_get_trigger_type(irq) == IRQ_TYPE_NONE)
+> +		irq_flags |= IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING;
 > +
-> +	/*
-> +	 * Some devices raise the interrupt before report data is ready.
-> +	 * The bus read then clocks out 0xff filler bytes and the actual
-> +	 * report can start at a non-zero offset within the same transfer.
-> +	 * Skip the filler and re-validate the length field found there
-> +	 * instead of discarding the whole transfer.
-> +	 */
-> +	if ((ihid->quirks & I2C_HID_QUIRK_SALVAGE_MISALIGNED) &&
-> +	    ret_size =3D=3D 0xffff) {
-
-[Severity: Medium]
-Does gating on ret_size =3D=3D 0xffff miss reports shifted by a single lead=
-ing
-0xff byte?
-
-A single filler byte before a 27-byte report ([0xff, 0x1b, 0x00, ...]) deco=
-des
-as 0x1bff (7167), matching the "incomplete report (67/7167)" failure record=
-ed
-for this ELAN2514 in commit ebe5e0101995 ("HID: i2c-hid-acpi: restore
-touchscreen IRQ routing on HP OmniBook Flip laptops").
-
-Because 0x1bff !=3D 0xffff, those frames still fall through to the incomple=
-te
-report error path and are dropped.  Checking (ret_size > size &&
-ihid->inbuf[0] =3D=3D 0xff) instead would cover both single-byte and multi-=
-byte
-leading 0xff filler.
-
-> +		u16 off =3D 0;
+>  	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL, qpnp_tm_isr,
+> -					IRQF_ONESHOT, node->name, chip);
+> +					irq_flags, "temp-alarm", chip);
+>  	if (ret < 0)
+>  		return ret;
+>  
+> @@ -892,7 +899,14 @@ static const struct of_device_id qpnp_tm_match_table[] = {
+>  };
+>  MODULE_DEVICE_TABLE(of, qpnp_tm_match_table);
+>  
+> +static const struct platform_device_id qpnp_tm_id_table[] = {
+> +	{ .name = "spmi-temp-alarm" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, qpnp_tm_id_table);
 > +
-> +		while (off < size && ihid->inbuf[off] =3D=3D 0xff)
-> +			off++;
-> +
-> +		/* need at least the 2-byte length field */
-> +		if (off =3D=3D 0 || off > size - sizeof(__le16))
-> +			return;
-> +
-> +		ret_size =3D get_unaligned_le16(ihid->inbuf + off);
-> +		if (ret_size < sizeof(__le16) || ret_size > size - off)
-> +			return;
+>  static struct platform_driver qpnp_tm_driver = {
+> +	.id_table = qpnp_tm_id_table,
+>  	.driver = {
+>  		.name = "spmi-temp-alarm",
+>  		.of_match_table = qpnp_tm_match_table,
+> @@ -901,7 +915,6 @@ static struct platform_driver qpnp_tm_driver = {
+>  };
+>  module_platform_driver(qpnp_tm_driver);
+>  
+> -MODULE_ALIAS("platform:spmi-temp-alarm");
+>  MODULE_DESCRIPTION("QPNP PMIC Temperature Alarm driver");
+>  MODULE_LICENSE("GPL v2");
+>  MODULE_IMPORT_NS("IIO_CONSUMER");
+> 
 
-[Severity: Low]
-Will this early return drop a misaligned 0x0000 reset completion sentinel?
-
-If the controller prefixes its reset ACK with 0xff filler, ret_size =3D=3D 0
-triggers the return here instead of reaching the if (!ret_size) check below.
-I2C_HID_RESET_PENDING then stays set, causing i2c_hid_finish_hwreset() to
-stall for 1000 ms and log a timeout warning.
-
-Allowing ret_size =3D=3D 0 to skip memmove() and fall through to if (!ret_s=
-ize)
-would handle misaligned reset ACKs.
-
-> +
-> +		memmove(ihid->inbuf, ihid->inbuf + off, ret_size);
-
-[Severity: Medium]
-Can this salvage corrupt or partial transfers into spurious HID input event=
-s?
-
-Any offset whose two bytes decode to [2, size - off] is accepted without
-validating the report ID or matching ret_size against
-i2c_hid_get_report_length().  Because hid_report_raw_event() zero-pads short
-reports rather than dropping them, partial data can inject bogus input even=
-ts.
-
-In addition, skipping every 0xff byte consumes the length low byte of any
-shifted report whose length ends in 0xff (such as 255 when wMaxInputLength =
->=3D
-255).  Shifted full-size reports (ret_size =3D=3D size) also always fail
-ret_size > size - off and are dropped.
-
-> +		put_unaligned_le16(ret_size, ihid->inbuf);
-
-[Severity: Low]
-Is put_unaligned_le16(ret_size, ihid->inbuf) redundant here?
-
-memmove() already copied those exact two little-endian length bytes from
-ihid->inbuf + off to ihid->inbuf.  Also, while entry is gated on
-ret_size =3D=3D 0xffff, the off =3D=3D 0 check above is unreachable for any=
- transfer
-with size >=3D sizeof(__le16).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228113017.1420=
-0-1-me@ciderboi.xyz?part=3D1

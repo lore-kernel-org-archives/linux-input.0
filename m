@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798470206;
-	b=p6mrTJoEfTi4Dcc4DjpJ1Rs7Hi2igGo066dNu2SQF5NobSTj4gGjrzoZl9+6+KPosGpn
-	 NTdimeRezLxXMNE5yrlw7apfOO5vUG0Kx81Xlf9ahtMXYJHP2/lfhitUntx7wB7Ot15mA
-	 RlJtKV9rt4FQMda3ZFeliYIdEWpWwBVfy+pcJs9acEltQkLTBxK0Ab4Lt3G/Ksqt8iMpE
-	 Y1oxbewJ4O5D0+Ua3z+cc4UFtNL+HIfvkgQQajDipS4xOW7OS6uYIdZL7w0OEDjPDHDwQ
-	 suGPLRHQB1FTF4PMQrLJb/zSTL++YnARN1vDPBEcQh6pBqei6nHXyYRO/K4OMoutVUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470206;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=762ARrv0m5mahiLy1U+SPeT3vIoQUGiFUDte40I923s=;
-	b=Z2Z8icW0Mbkn/FrAbwptdGLwUk76cS1ivMebuIJjpmydOBzLuR+qGuqp+vDCdqjcghra
-	 evgPLj+Ufz0UZAsK8GgcvxcSWvk+x9zrwAK0DpivR5/DMQzBWNK0K02vlv8MFXCfHo26E
-	 cKB+S5845Z0JGyMlMTGj4G0ECuWzsKCMoBsj8PDsXhP5E+sjtYDJ4Ppbz5pE4IwIOIGpz
-	 i+wkSSwLJPD20fJdHOo9lh4jC8PN0vKrHnxwKebDhBx+8UnJwqP7IwQnCfzIvLzioqQFg
-	 nPR3yDJcDmE9bwFYIlGXDv5ycOoErypnnwIDl4PnUbUyKBTXfxvknphq44RsI9dYDMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UW5w837D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DD4606A31F;
-	Mon, 28 Dec 2026 15:03:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UW5w837D
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798470206;
-	b=sP6B6n5Jo5+A1APG/CSwM5Ct4J6Wk8igpSeAc2in1OoZuLej5hUcNvH6Mo6uFuAdlokn
-	 m58wiuboniJ/PhUuLxrMRoehUwTdV+hwdOA02CgOBq2XXeUpyAe8dgRMLVga3wNvlT2Hm
-	 EmwJjGNwYFkWNOdwbXO1ab6QhwIHCnuWCo6vK3F340Qqql3Dd7zuKus5sZmiyS37d7QGw
-	 GBW1opFWKq0DBo2CzLD9XFHKIfT8H8U69LSkC02yRW0PM534/t+WCBXon2nG6mbv5ADup
-	 zBxdcmIJC0Ch92k8NbQuOKrvx2+6vbTSh85Pt2G6khK6bdUoCBZmfXl6CPlaJPKrNfg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798470206;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=762ARrv0m5mahiLy1U+SPeT3vIoQUGiFUDte40I923s=;
-	b=qCaYCSAok5gugs+NVd2LJvpertGHXnwp/qqbHttrBBZHRoQHm7X5ghcvHrYbAUfHqZ7Z
-	 JaVDsjMs4jJUW9USCkSX3aXJXb7AI0sS5hXSvpTAKQpukdsf4NmJvOjkTqpLAf2qnsTLN
-	 Re6Dhn+VYPHDGM0fQL0LiGdPqHNmWiye6+y8ZKKyF8xXViK3La0AgXF0ydgMIOjxxvDHj
-	 uw/K9i1fCmXvxBwtk33xU1x7oajW6jtm4QOvUWZwBG5mWQCNmI1wfz7dX1nvRxmU5baYv
-	 L5GsqFUkI++1pHBdutDW74N8YM8O4UQifHnBq6Oo+wwGwyOROKpSCkWj0plTnrkwgvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798473689;
+	b=opqv+PdQ3CNByRb0sWlyEM/fVz3dSj8WsJmnT9dUEGNSThL+KuXE9HJQ6VyyAA/OdUST
+	 IQanRnXc3dEP6+RwZdYAxUkpCtqH7QdVSKkFPQM2xHXzlCbshJcKHQehnuzs16pglA2vz
+	 Ck1fxBAOFXTIB88x8sDKZXQoqSd7qvTTn1J52MPe4CJKZrWh/rf3l1STz3vabI8frGUFV
+	 uSn0MmKTFX1EgoHspN8ASi5D7osV785uf+46F2wGlsltfASHfrFYSnBTgMO/YwWVuM9uk
+	 VGf92RRIUNbFmqc0UtptaTc8GJTlYJVnTALhY9/a6Vy+QflGvps3xXGXBNL1ek+taUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473689;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kdThVbMaJU7X5ViB9VhYuouPWbdN86iL1Bf90r1ZP+k=;
+	b=1PhpOgQOqEaz3ZsjMJPQkQsZ6eUOdt75jZhk3OvoPxoCjIj7XCj32PpUrPBNlrt6ytke
+	 48keeL9UUzynsqCKGx2AEa1oJFM4DnIflLotdT43qKsxLafHqkaK6+/TrMjdCtymLof/q
+	 kL6CtG31hdvGfr1/dvWex6ft6WWcoiMA3TrtDzRQS5C5h4VdKJiXjZs4J5huemBNEqs0t
+	 oUOQvvv+x+oo+lEWCcqf1CtVHwd7xqgleJ6LlbNXb1tTuEiQninotM1eFKvNXVbZZxtCN
+	 hYqzQ75UIsVkv1LBgDNr3OQf3b8aKSV4dcMgA1vLYNlAueb3agjiPH7wC9CeKENerMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cZ8EkIgI;
+	arc=none smtp.remote-ip=79.135.106.96
+Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E18181F000DA;
-	Mon, 28 Dec 2026 15:03:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470206;
-	bh=762ARrv0m5mahiLy1U+SPeT3vIoQUGiFUDte40I923s=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UW5w837DhQ5hJzQ6SRdTuF6fics5IYxPw1JAkr8BIqT1XGzVoWhtRSPyhR08KVWMx
-	 6qjJ7WHTSENsXKItMQI9BlXHwVIkiASTSVVOpGxC/BnXsPebAI8dbWjYXocd6TuleU
-	 bGJNsM8HfwrbGnolGZJ11diiXGzhxWAksXDISJvfqZmVK7Wiq/Qrc9E5peEYJF4Plb
-	 d7hv9otoUavtsgPnhjizFTAMY1YLqDI+5GnQqzQdvpblojDk4VMl+MO1+U7wPW7VpW
-	 1BL4lifzMUYiI0lEy0Aim2ZScW+2auNcjH/EY5a85LgVCnDtuOALI2mnx2MFtl6+cR
-	 tumrrGKDYZmjg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3F27D58396;
-	Mon, 28 Dec 2026 15:03:25 +0000 (UTC)
-From: Tom Fitzhenry via B4 Relay <devnull+tom.tom-fitzhenry.me.uk@kernel.org>
-Date: Tue, 29 Dec 2026 01:58:36 +1100
-Subject: [PATCH] Input: adc-joystick - invert using axis code, not channel
- index
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07ECC606A683;
+	Mon, 28 Dec 2026 16:01:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07ECC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cZ8EkIgI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798473686; x=1798732886;
+	bh=kdThVbMaJU7X5ViB9VhYuouPWbdN86iL1Bf90r1ZP+k=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=cZ8EkIgIom9fI9AYP8JvuGail6xvBSLcqcXGOcfs+BDHLC2MFnV+nEwiGkYROuHcL
+	 o72akT3uh+9rRk2IyWMe/VSIpAODP61P5k7zEbFK6mlDQR1KTvNJgILvQFGkxcJ5Ai
+	 jRy5brz3wWquem0hD2AGU/oBiATrMSZJ1J/Vp2cLzylRlohs6N23ybl5TydbSxqXqk
+	 sdwuzByGzpIebAgvt4Tnt2owxVDhS4q5gMAbNXWFCM3HmXJEUtMTOZKGa0SqlJmY8P
+	 +VqrECRa0Q2N39R8wOcCvBuJZGQlf9KB6Vuu1pV+U130P5/6zTTnFnwnTll8YDUUWP
+	 u6H1XD9ZcvMgQ==
+Date: Mon, 28 Dec 2026 16:00:52 +0000
+To: Karlos Abel <kabel@voidship.net>
+From: CKMz17 <CKMz17@protonmail.com>
+Cc: =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, Henrique de Moraes Holschuh <hmh@hmh.eng.br>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, "ibm-acpi-devel@lists.sourceforge.net" <ibm-acpi-devel@lists.sourceforge.net>, "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, "sashiko-bot@kernel.org" <sashiko-bot@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch states
+Message-ID: <2k2eIBI1Roojs3A6fAVtqh770YbDkNe2pFFD2h7ldMmKV7KcQt6c6DvO5nRbOrbVnPtgue5Jw7uZzpkw1z9m-edJsk1fHvO2EAKI4mmb3Ok=@protonmail.com>
+Feedback-ID: 244945115:user:proton
+X-Pm-Message-ID: 482df925f7b3236abacafd5236d118c8416fe8d2
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -83,81 +61,37 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-adc-joystick-invert-v1-1-4c5d87556c34@tom-fitzhenry.me.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDuQBBT1KtKFTsZ2FGLJRGkR7
- 26sy7f4fwflKKzQFjtE3kRlCRn2UQC9+/BiFJ8NzrjKOldj7wmn5adJaEYJG8eE1jOZemjKpjK
- Qy0/kUb7/a/e8reswMaVrBcdxAslEwTR3AAAA
-X-Change-ID: 20261228-adc-joystick-invert-1dec08b95960
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Artur Rojek <contact@artur-rojek.eu>, 
- Chris Morgan <macromorgan@hotmail.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798470190; l=1757;
- i=tom@tom-fitzhenry.me.uk; h=from:subject:message-id;
- bh=YLn+gUED5rToNKEogJ9Nb9a6fzG1RKjVkeWek7tp2sQ=;
- b=U1NIU0lHAAAAAQAAAEoAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAAAgDXehCuTKA
- LHgb0dV4iN0i0u2llSZLYgKMx+YPQY94aMAAAAEc3NoOgAAAAZwYXRhdHQAAAAAAAAABnNoYTUx
- MgAAAGcAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAABAcleZ40gaX+80DWrV0W5qPYK
- +w+qXIGWot2+bXkRmStqM+XhBKNl8upyYkLLrERdGNysLpfQxcZnksn9xpt/tDgEAAPMF
-X-Developer-Key: i=tom@tom-fitzhenry.me.uk; a=openssh;
- fpr=SHA256:iW7ZhkItpYkdkVqq2vhEns5lEAcinyFe0f7Wyyt9NdA
-X-Endpoint-Received: by B4 Relay for tom@tom-fitzhenry.me.uk/default with
- auth_id=2025
-X-Original-From: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
-Reply-To: tom@tom-fitzhenry.me.uk
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
+Hi,
 
-adc_joystick_poll() and adc_joystick_handle() pass the channel index i
-to adc_joystick_invert(), which looks up min/max via
-input_abs_get_min() and input_abs_get_max(). Those are indexed by the
-evdev axis code, not the channel number.
+This is a reply to the patch at
+https://lore.kernel.org/r/20261014014409.14579-1-kabel@voidship.net/
+sent as a new thread because my webmail can't set In-Reply-To.
 
-Pass joy->axes[i].code instead, matching input_report_abs().
+I hit this on my ThinkPad with 6.18.68 (Arch linux-lts), which already
+has the backport of c1d13bfdb9c7 ("Input: always accept EV_SYN in
+input_event()"). Radios soft-blocked at boot get unblocked once per
+boot. Xorg sets the keyboard LEDs after login, and that first
+SYN_REPORT delivers the stale SW_RFKILL_ALL=3D1 to rfkill-input.
 
-Fixes: 6560cfcfb465 ("Input: adc-joystick - handle inverted axes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
----
-Diagnosed and drafted with an LLM while bringing up Linux on an Anbernic
-RG40XX-H; reviewed and tested on that hardware.
----
- drivers/input/joystick/adc-joystick.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I tested the same fix, an input_sync() right after the initial switch
+reports, on 6.18.68 with rfkill.master_switch_mode=3D0 removed from the
+command line. Writing one SYN_REPORT to the "ThinkPad Extra Buttons"
+device from a text console no longer returns anything, and Bluetooth
+stays blocked after login. Without the fix the same write returns
+EV_SW SW_RFKILL_ALL 1 and Bluetooth gets unblocked.
 
-diff --git a/drivers/input/joystick/adc-joystick.c b/drivers/input/joystick/adc-joystick.c
-index 71aa1f07bc44..2bf56ed6e35e 100644
---- a/drivers/input/joystick/adc-joystick.c
-+++ b/drivers/input/joystick/adc-joystick.c
-@@ -45,7 +45,7 @@ static void adc_joystick_poll(struct input_dev *input)
- 		if (ret < 0)
- 			return;
- 		if (joy->axes[i].inverted)
--			val = adc_joystick_invert(input, i, val);
-+			val = adc_joystick_invert(input, joy->axes[i].code, val);
- 		input_report_abs(input, joy->axes[i].code, val);
- 	}
- 	input_sync(input);
-@@ -95,7 +95,7 @@ static int adc_joystick_handle(const void *data, void *private)
- 		else
- 			val &= GENMASK(msb, 0);
- 		if (joy->axes[i].inverted)
--			val = adc_joystick_invert(joy->input, i, val);
-+			val = adc_joystick_invert(joy->input, joy->axes[i].code, val);
- 		input_report_abs(joy->input, joy->axes[i].code, val);
- 	}
- 
+The input core change is in mainline now, so this patch can go in on
+its own. Could it be applied? It already has the Fixes: tag and the
+stable Cc.
 
----
-base-commit: 046d10ff7e3fb7ba190c4bd99e6af7b6c202b2b3
-change-id: 20261228-adc-joystick-invert-1dec08b95960
+I used an LLM for the analysis and the reproducer. The test ran on my
+laptop.
 
-Best regards,
---  
-Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
+#regzbot introduced: 0cd587735205
+#regzbot title: thinkpad_acpi: stale switch event unblocks radios
+#regzbot fix: platform/x86: thinkpad_acpi: Sync initial switch states
 
-
+Thanks

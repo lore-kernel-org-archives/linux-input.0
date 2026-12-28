@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461066;
-	b=oYYC7NTw0Ry2Zhma/veZ4f635u3cVw9BGWapViZLZjwyakqcOQClpzvSAVL5WxoaI2eF
-	 DzYhRF7qD+STjRXKt8CcAH8MSJg+viimty45+/BFaJsXe37IPN96PVUISI9Onn5/8ffsE
-	 iPwXCkMD0tr3ym90a4RfYJgtm3S2QNOE0eglPuMqM0YJx7AjjA6Gdnh4ZsL8XqZ2fLL7K
-	 04wGssIDpOvJaKKjNC4ZnlvolFFulNcl5eRoa2QDKRIRSyWe3FLd7VLcaCrcxxUp8V2t8
-	 kDE7HoeCZ9P1QlqU67BJK22qVMyNZ5dhmCoxrl2/N5wiKMsob4Z/FyUNLCESj3RgS1Q==
+	t=1798461350;
+	b=DR4uB8Okv6JYhANlh3ifVeQubU+A5tFrZRGzErBAiq9uoDdsM3l30s7o+JIKWWC5PjVK
+	 O62998lSzSlsAJvG6wP5mS+cfmsHnU99+q8c2mX6cW6jZFyX5a7Uk7daPkk+8eby9U+er
+	 TZaQbx94IdbWT3dJXvrmhua7oIyU6JO4+16tUC4NTPQk2W3soz/pFX67qs3huEyHga9Oe
+	 xTUzJNjnh7gA92cwhF+cHUZjcRKc+9Oyxz8E/XqPFDNJtDxfNHj//PPVbCe9rSZBc3xZl
+	 hHNqpvZn4TevXAjvwmnCAwR1kQ7sg8osipZD/ubue6OHMhF/JGotDzE+sIVwRw5+LvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461350;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=F94FQFVPtHFNIT8SFWKEcmrS59DGOwDxWU4U5bDuy2E=;
-	b=x05NGRki1IWPzXMIjJ3/I+RGSFMAOm/xfdLvHvPEljNSpwxoijetPtm4lZQdUk9OJaGh
-	 rZxu8grMXNVjFEldraLTMmvsKwlevTaskt2WpA3XoSY61GkmDWicPfazO42D+f4fNO3eo
-	 cZgX3BYbxoLumIhdIpZG5Gx8FOxMkyWjD5vjXonLm7zQpFjdAvxgr3D1YxvQdJFDc/3Lr
-	 zRxBuJfCXDQk2mowS5lifBt1tb4s9xZ0TiJfQtQ11XVf/9+WuDORiOLRaSMY6BYi/yGM+
-	 hsO2lZBSOIgz4O/m1ZbsO6hxPtrkTrwmTuL6CZ/EXNIeZ5XFRfeh/dZqXJhCWu3eaPw==
+	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
+	b=gTOTKEAr+JFFCOdNY9jwEHI9rjzWcjycait5D73fejZqsHDxVzdAoTtRR+EbdWhD4K8l
+	 Spgmo+lDitZ+MGCTBCY6tHV16JeMcnQ21Pc4oZIZ4kY3IVKDGVCRoWdMXti/8fEFqGCHS
+	 2AB7OiTZvENT334mcP2111mANozWvauroxF8OAyj8ghgu0/IyafHjNAw5M+rZfGFbJTJv
+	 ZDdXy2yobC/gmZGV7k2Mr5osdsVuj8wMSszFLVNWDfENshotFriD/WxgOrFsfmQpN7HeK
+	 n6RLts7faUCtdNIDsbkDN3IOJ6yCGeLd2QY9e98M11x2p0fNlOKxTCaeCQSwaw+Wuww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYj1641M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF22C606A682;
-	Mon, 28 Dec 2026 12:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183E2606A31F;
+	Mon, 28 Dec 2026 12:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYj1641M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908AF1F000DA;
-	Mon, 28 Dec 2026 12:30:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1E71F000D9;
+	Mon, 28 Dec 2026 12:35:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798461065;
-	bh=F94FQFVPtHFNIT8SFWKEcmrS59DGOwDxWU4U5bDuy2E=;
+	s=k20260515; t=1798461349;
+	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XYj1641MtAJq5gpmAuaxKPDTL0O/rzOlM7A9/6Vf5y6kkOglz73IstIWWYxEIsZrC
-	 FL/2D7parptaJ30yGiXLnrAev9qUdQD5z1I+/p5n6nVj/T2pqX2PWrPhFlgHFwM8/M
-	 ml2eSahm7/JO7+ME9ZCZJzbFpRwVyPuIikwOb7SRa4ArE/IgZn6RNrBhNpeQ42tz2+
-	 NC3jZHtGLB2PMpnUBsaEyc3Q48sqQLtgCGtjH9sQieVX5WT2HYcRWOTS+1lVIBDCtm
-	 QsJjJ3PhLDC5sxhxtTfx4MRZmFi1xtZPvnc09F7E7EgjXD9qQU6lnIKfKmR8fFFead
-	 MEh9X3IRU3KzQ==
-Date: Mon, 28 Dec 2026 12:30:40 +0000
+	b=VMpIObUB+OhoupofUd3i9PcxSzjiSwBKBg3eZT5+kb86pWBFJUEcG9DxF1jdhzVa1
+	 bRcjTzsBAvKtt1siOmw6TkdYb2yc0jFjA4CBxb1WeB6EJQQLVIS+TYYh8DfQ1Kc2AI
+	 tSMmVvMmJ/CsWL4M6DdScIYUVjvLR2kX15DVQDosAtQ912+Ev5Ss15lfaeni0Lfhnc
+	 y0lpjn2RE+J32qMR51HL3cXjy4qxH86DCmXuCanFd/n8QoZY9vovH3HK+lZ7stgyGi
+	 HIcgBhTwuxR7tBjKBMxAC1xlEyM0fMlBmtBHp6K6lo6ZXA/nG7M1LeDJqqQOMljLC8
+	 Dvpx+1L0zwybw==
+Date: Mon, 28 Dec 2026 12:35:25 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
@@ -74,12 +74,12 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
  linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
  linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 31/48] mfd: qcom-spmi-pmic: Support PMICs described
- by a single device node
-Message-ID: <20261228123040.0462e805@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-31-b3488aad9392@oss.qualcomm.com>
+Subject: Re: [PATCH RFC 32/48] mfd: qcom-spmi-pmic: Describe PM8150B
+ functions
+Message-ID: <20261228123525.546826e9@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-31-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -93,138 +93,115 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 27 Dec 2026 05:55:35 +0200
+On Sun, 27 Dec 2026 05:55:36 +0200
 Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
 > From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> The driver relies on the device tree to describe all functions of the
-> PMIC, including register offsets and interrupts. These do not depend on
-> the board, so all users have to repeat the same data, adjusting the
-> SPMI user ID in each of the interrupts specifiers if the PMIC is
-> assigned a different one.
-> 
-> Let the driver supply this data for PM8150. If the PMIC node uses the
-> new bindings, register an SPMI device for each additional user ID listed
-> in the reg property and create platform devices for the PMIC functions,
-> passing the resources to them. The parent of each function is the SPMI
-> device it is accessed through, so function drivers can continue looking
-> up the regmap and the PMIC in the same way.
-> 
-> PMICs described by the old device trees are handled as before. The new
-> description is recognised by the lack of #address-cells and by the reg
-> property listing all user IDs. The former is not enough on its own: the
-> second nodes of PM6125, PMC8180C, PMP8074 and PMS405 omit it.
+> The driver can only handle PM8150B if all its functions are described in
+> the device tree. List them in the driver to support the bindings which
+> use a single device node for the PMIC.
+
+Hard to find a way to order these to keep the shared stuff together, but
+maybe it is worth adding a breadcrumb or two to say that you did things like
+PMIC_IRQS_TYPEC_PORT because they are needed in a later patch?  Perhaps
+even name that device.
+
 > 
 > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-
-Mostly looks fine to me. Most of the comments are about not following the guidance
-in cleanup.h.   Whilst you probably won't get a grumpy Linus reply like the ones
-that motivated that set of docs being written, it is definitely good practice to
-follow them even if it results in a bit of jumping through hoops.
-
-Jonathan
-
 > ---
->  drivers/mfd/qcom-spmi-pmic.c | 346 ++++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 343 insertions(+), 3 deletions(-)
+>  drivers/mfd/qcom-spmi-pmic.c | 58 +++++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 57 insertions(+), 1 deletion(-)
 > 
 > diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-> index 5ac75acc3c77..05c2d11645a2 100644
+> index 05c2d11645a2..1e3438bc30d2 100644
 > --- a/drivers/mfd/qcom-spmi-pmic.c
 > +++ b/drivers/mfd/qcom-spmi-pmic.c
-
-
-
-> +static int pmic_spmi_add_cell(struct spmi_device *base, struct spmi_device *parent,
-> +			      struct device_node *irq_np, const struct pmic_spmi_cell *cell)
-> +{
-> +	struct device *dev = &base->dev;
-> +	struct platform_device_info info = {
-> +		.parent = &parent->dev,
-> +		.name = cell->name,
-> +		.id = PLATFORM_DEVID_AUTO,
-> +	};
-> +	struct device_node *np __free(device_node) = NULL;
-> +	struct resource *res __free(kfree) = NULL;
-
-This is not following the guidance in cleanup.h. Linus got marginally grumpy
-about people not declaring these at the top and wanting to have constructor
-and destructor next to each other.  I've not seen anything saying he changed
-his mind of that and in general I agree with that it makes things easier to read
-than doing this + avoids subtle ordering issues.
-
-
-> +	struct platform_device *pdev;
-> +	unsigned int i, num_res = 0;
-> +	int virq;
+> @@ -97,6 +97,9 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
+>  #define PMIC_IRQ(_periph, _irq, _type)					\
+>  	{ .periph = (_periph), .irq = (_irq), .type = (_type) }
+>  
+> +#define PMIC_IRQ_NAMED(_name, _periph, _irq, _type)			\
+> +	{ .name = (_name), .periph = (_periph), .irq = (_irq), .type = (_type) }
 > +
-> +	if (cell->prop && !pmic_spmi_has_prop(dev->of_node, cell->prop))
-> +		return 0;
-> +
-
-As you only need a reference in one path here, the best you can do
-is put the destructor as near as possible so declare np here. Or you 'could'
-avoid the problem by factoring this out to a helper and instead getting
-a reference on the fwnode in both paths. That way it's unconditional
-that we need to release it. Bit fiddlier but I think that is my preference.
-
-
-	
-
- +	if (cell->node) {
-> +		np = of_get_child_by_name(dev->of_node, cell->node);
-> +		if (np ? !of_device_is_available(np) : !cell->optional)
-> +			return 0;
-> +
-> +		info.fwnode = of_fwnode_handle(np);
-> +	} else {
-> +		info.fwnode = dev_fwnode(dev);
-> +		info.of_node_reused = true;
+>  #define PMIC_CELL_GPIO(_name)						\
+>  	{								\
+>  		.name = (_name),					\
+> @@ -160,6 +163,48 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
+>  		PMIC_IRQS(PMIC_IRQ(0x61, 1, (_type))),			\
+>  	}
+>  
+> +#define PMIC_CELL_LPG(_name)						\
+> +	{								\
+> +		.name = (_name),					\
+> +		.node = "pwm",						\
+> +		.usid = 1,						\
 > +	}
 > +
-	struct resource *res __free(kfree) = 
-		kcalloc_objs();
-should do the job I think.
-
-> +	res = kcalloc(ARRAY_SIZE(cell->reg) + cell->num_irqs, sizeof(*res), GFP_KERNEL);
-> +	if (!res)
-> +		return -ENOMEM;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(cell->reg) && cell->reg[i]; i++)
-> +		res[num_res++] = DEFINE_RES_REG(cell->reg[i], PMIC_PERIPH_SIZE);
-> +
-> +	for (i = 0; i < cell->num_irqs; i++) {
-> +		virq = pmic_spmi_map_irq(base, parent, irq_np, &cell->irqs[i]);
-> +		if (virq < 0) {
-> +			dev_warn(dev, "%s: failed to map IRQ %#x.%u, skipping\n",
-> +				 cell->name, cell->irqs[i].periph, cell->irqs[i].irq);
-> +			return 0;
-> +		}
-> +
-> +		res[num_res++] = DEFINE_RES_IRQ_NAMED(virq, cell->irqs[i].name);
-
-Ah. This is where you can't get the IRQ type in needed in the thermal driver.
-Just define the resource manually and you should be able to do so.
-Something like.
-		res[num_res++] = (struct resource) {
-			.name = cell->irqs[i].name,
-			.flags = IRQ_RESOURCE_IRQ | IORESOURCE_IRQ_HIGHEDGE | IORESOURCE_IRQ_LOWEDGE,
-			....
-		};
-Those helper macros are for common corners, not exhaustive set of what can be
-provided I think.
-
+> +#define PMIC_CELL_VBUS_PM8150B						\
+> +	{								\
+> +		.name = "pm8150b-vbus-reg",				\
+> +		.node = "regulator-usb-vbus",				\
+> +		.reg = { 0x1100 },					\
 > +	}
 > +
-> +	info.res = res;
-> +	info.num_res = num_res;
+> +#define PMIC_IRQS_TYPEC_PORT						\
+> +	PMIC_IRQ_NAMED("or-rid-detect-change", 0x15, 0, IRQ_TYPE_EDGE_RISING), \
+> +	PMIC_IRQ_NAMED("vpd-detect", 0x15, 1, IRQ_TYPE_EDGE_BOTH), \
+> +	PMIC_IRQ_NAMED("cc-state-change", 0x15, 2, IRQ_TYPE_EDGE_RISING), \
+> +	PMIC_IRQ_NAMED("vconn-oc", 0x15, 3, IRQ_TYPE_EDGE_BOTH), \
+> +	PMIC_IRQ_NAMED("vbus-change", 0x15, 4, IRQ_TYPE_EDGE_RISING), \
+> +	PMIC_IRQ_NAMED("attach-detach", 0x15, 5, IRQ_TYPE_EDGE_RISING), \
+> +	PMIC_IRQ_NAMED("legacy-cable-detect", 0x15, 6, IRQ_TYPE_EDGE_BOTH), \
+> +	PMIC_IRQ_NAMED("try-snk-src-detect", 0x15, 7, IRQ_TYPE_EDGE_RISING)
 > +
-> +	pdev = platform_device_register_full(&info);
-> +	if (IS_ERR(pdev))
-> +		return PTR_ERR(pdev);
+> +#define PMIC_CELL_TYPEC_PM8150B						\
+> +	{								\
+> +		.name = "pm8150b-typec",				\
+> +		.node = "typec",					\
+> +		.reg = { 0x1500, 0x1700 },				\
+> +		PMIC_IRQS(						\
+> +			PMIC_IRQS_TYPEC_PORT,				\
+> +			PMIC_IRQ_NAMED("sig-tx", 0x17, 0, IRQ_TYPE_EDGE_RISING), \
+> +			PMIC_IRQ_NAMED("sig-rx", 0x17, 1, IRQ_TYPE_EDGE_RISING), \
+> +			PMIC_IRQ_NAMED("msg-tx", 0x17, 2, IRQ_TYPE_EDGE_RISING), \
+> +			PMIC_IRQ_NAMED("msg-rx", 0x17, 3, IRQ_TYPE_EDGE_RISING), \
+> +			PMIC_IRQ_NAMED("msg-tx-failed", 0x17, 4, IRQ_TYPE_EDGE_RISING), \
+> +			PMIC_IRQ_NAMED("msg-tx-discarded", 0x17, 5, IRQ_TYPE_EDGE_RISING), \
+> +			PMIC_IRQ_NAMED("msg-rx-discarded", 0x17, 6, IRQ_TYPE_EDGE_RISING), \
+> +			PMIC_IRQ_NAMED("fr-swap", 0x17, 7, IRQ_TYPE_EDGE_RISING), \
+> +		),							\
+> +	}
 > +
-> +	return devm_add_action_or_reset(dev, pmic_spmi_cell_unregister, pdev);
-> +}
-
+>  #define PMIC_CELL_SDAM(_name, _base)					\
+>  	{								\
+>  		.name = (_name),					\
+> @@ -179,6 +224,17 @@ static const struct pmic_spmi_cell pm8150_cells[] = {
+>  	PMIC_CELL_RTC(IRQ_TYPE_NONE),
+>  };
+>  
+> +static const struct pmic_spmi_cell pm8150b_cells[] = {
+> +	PMIC_CELL_GPIO("pm8150b-gpio"),
+> +	PMIC_CELL_ADC5,
+> +	PMIC_CELL_TEMP_ALARM,
+> +	PMIC_CELL_ADC_TM5,
+> +	PMIC_CELL_SDAM("pm8150b-sdam", 0xb000),
+> +	PMIC_CELL_VBUS_PM8150B,
+> +	PMIC_CELL_TYPEC_PM8150B,
+> +	PMIC_CELL_LPG("pm8150b-lpg"),
+> +};
+> +
+>  #define N_USIDS(n)							\
+>  	(&(const struct pmic_spmi_data) { .num_usids = (n) })
+>  
+> @@ -198,7 +254,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
+>  	{ .compatible = "qcom,pm8028", .data = N_USIDS(2) },
+>  	{ .compatible = "qcom,pm8110", .data = N_USIDS(2) },
+>  	{ .compatible = "qcom,pm8150", .data = PMIC_CELLS(2, pm8150_cells) },
+> -	{ .compatible = "qcom,pm8150b", .data = N_USIDS(2) },
+> +	{ .compatible = "qcom,pm8150b", .data = PMIC_CELLS(2, pm8150b_cells) },
+>  	{ .compatible = "qcom,pm8150c", .data = N_USIDS(2) },
+>  	{ .compatible = "qcom,pm8150l", .data = N_USIDS(2) },
+>  	{ .compatible = "qcom,pm8226", .data = N_USIDS(2) },
+> 
 

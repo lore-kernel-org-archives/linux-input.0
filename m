@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462637;
-	b=VKpx4O76bBW9S/P3HnizAJve/6iYmsU+G2ExxbUbV6in83IhRTJAs6vUg0OoTC+d2FV4
-	 x0FpYs8AmjhRi7lZALiVNbAipgLqriI+5PG14rf+sWPNXpRhX2xageK4QZW3szTlx+39X
-	 XKFYHtb5az8D09GCxKbGT4Gf0ywZmZ9oEfS6F8uRnHlUOYw6vbvDYMP1kGS2tlsuG+DCq
-	 2VvoTY/aR025WgbSOGxSsBOOhfkfVG3vU/WoxeXiCi+Js++OZXeZ51UiWAaZGXfTePAky
-	 ERPA3Qg8Vkku+pZ2/P4+0Lk7GqGGvHnGPY4KThfdAAfPZqS3TjnjEtYXWucj+/8gPhQ==
+	t=1798462673;
+	b=Dvrqp/dx8yhiG0NvHrYD/UTlyQPDJpDkskBLEmjBYWyefYJlR8mMg4MhpZTeNvFQqSDB
+	 B1wHDk7IOTXRcZOv89r4koPdtFQ8+vL1Ctlmk+c3LpZJVdgWENsucRtBCrYRdip7riIkU
+	 OKvGAMSY3Y2odI3PcmARLJrOwtupadpS5jI3mie+yPsmHR9WKrngro0HWcC3PNYSD32hR
+	 oEejoTCpSheFuXNDO4Gc6FkqBYcwtUITu+vbBggavsFlLP7oF99pOOZoogdYWAtLoGbLs
+	 r0tWK/U9PMtog/6JXvdNB7inlS4GaiB3Ud6DYPI3I47ffjy5qgiPsbFWA1aXyGbKgMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462673;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=KiGjNRjRFIqirI0ZP4e9qDcym4qKq8OtsA3FL2H1d6w=;
-	b=XZNJE/IlH2a0AnsaDbzlK+kNJbNQ7GuPL0ub8jmYPO4rRxFUDZhEDXeDzhos2fvjGvOV
-	 0qOsURw6qyhUla3F32LwMn31W2pHuZlWrI+gu1cAZmmrPa1mi8fsIgSKwu1yCXP53t1Z6
-	 Ny4OMQyQc6Xk6YAgJ5M+l2i6m127DLzz+E9UDfVKMyQY/Gd/QDw7o41n3iw4V5kUb0Wy4
-	 QDzNVff1YI9+YbRS4w3hNBS2ET20xx0ssy3yeb73saV9SuR3BK1L7eJNhufMfwePyKWAF
-	 drLNp6GgwnADBXb20O8anf6lzAGr95hB5tbtDmzzPXSbbrHvZLdkzhh7+dk0meejM3w==
+	bh=XIjHapXbNeMmXkpnhqDHs1dhXijBojAYOuU8W8pxFog=;
+	b=euZ7aEpaCf70cAAhNhnb7VnRmPmTcJGjOiekZULyKFHnOR0+EesfPmRH4X6XA9oYNlDt
+	 YRf3qu42km5VoODD0qUV0QhixrieEBJh3LA7XUzNxXg/c9Q5OtIs3XX/L6OIvInCxPVAB
+	 c4kOwnV7E8ZazX6mefjXgIoXDTKUYRu6bGeJ2zWMS8aISzAtFGafsgMT6XvfIfFT2vwOK
+	 pRL5+U6Y3hENwNsLG9XzWvS1bMXHHXTLFe/nZPyXXd0yIHHvvaSkE7N7UCi5Rx6TJe5yH
+	 Qm/hBfrmiXj/0A6OL94zl3CRoFrzeZoC+e95qn6j+/c3qNMP5gd5YlWypFX4qKAXjYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Hs+5gLE3;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YYHHyur3;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C03606A683;
-	Mon, 28 Dec 2026 12:57:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C03606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49D1606A31F;
+	Mon, 28 Dec 2026 12:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B49D1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Hs+5gLE3
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YYHHyur3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ki
-	GjNRjRFIqirI0ZP4e9qDcym4qKq8OtsA3FL2H1d6w=; b=Hs+5gLE3DlsvuJezYZ
-	BNR6ZDIKgiePJJs/NfaEjEkJL9nXGUjMoFVVxgYFwGYZ4IaP1SkMKY2y8ILwPTqy
-	X55ZJ9mGzJVgxgDptzWxt1raNO6IJT0u8DE+HqO5N1VzoKnP55/2w5RmDN8T51z+
-	gPFz8KV/75uwDCyIMEq/RSI/4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XI
+	jHapXbNeMmXkpnhqDHs1dhXijBojAYOuU8W8pxFog=; b=YYHHyur3fFJkN+qIxK
+	Ut3C8NfkdVtToB5O2+JxsG1mHFRA+9qkHBiaUOzlTgOjV3OjX+F7izl0LvNfys+z
+	m/NN3da5dBYrIJU5yK9SL9rgA2Hu2bZW9CAroRzsWPbTPU0KXPM4gpvGUIvJJP6h
+	jKJaeGqRipTApvh2E71QqnQtk=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgA3WX5mXDJrl6X0OQ--.64218S2;
-	Mon, 28 Dec 2026 20:56:07 +0800 (CST)
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgAnVBuGXDJreC5uNg--.17905S2;
+	Mon, 28 Dec 2026 20:56:38 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: dmitry.torokhov@gmail.com
 Cc: hverkuil+cisco@kernel.org,
@@ -54,9 +54,9 @@ Cc: hverkuil+cisco@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 5/9] input: touchscreen: nt36523: serialize post-resume pen SPI with touch IRQ under ts->lock
-Date: Mon, 28 Dec 2026 20:56:03 +0800
-Message-ID: <20261228125603.4089-1-riverzhou2000@163.com>
+Subject: [RFC PATCH 6/9] input: touchscreen: nt36523: allow up to 2s for NORMAL_RUN after resume
+Date: Mon, 28 Dec 2026 20:56:34 +0800
+Message-ID: <20261228125634.4103-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <river-07-input-cover-20261228@163.com>
 References: <river-07-input-cover-20261228@163.com>
@@ -70,34 +70,36 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgA3WX5mXDJrl6X0OQ--.64218S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrtw4xtF43AryxtF1rur45Jrb_yoW3Wwb_Gr
-	W0gFn3Ww4jkan8tF13Kwn3uryvkaykZa48Z395KrW5J34UW39rX3W3Zan3ArykuF48C3WD
-	GrnrKFyIk3s7KjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+X-CM-TRANSID:PSgvCgAnVBuGXDJreC5uNg--.17905S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Gr47Aw1kZw45Kw13CrykXwb_yoWkKFXE9r
+	WYyFs5Wr15CF4UtFyqkw43ZryIyF4qv3Z7Crn8Gr40yry2g397JF909an7Jr97WF17XFyU
+	CF17KF1S9ws2vjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
 	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1pnQUUUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6weXm2syXGfYxwAA3d
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wefo2syXIfcdwAA35
 
+The 50x10ms NORMAL_RUN wait can expire while the firmware is still doing
+REK/baseline (observed buf[1]=0xA1 at retry51).  That schedules a panel
+reinit which may then race the next system suspend (DSI -22, SPI -108).
+Wait up to 200x10ms.
 ---
- drivers/input/touchscreen/nt36523/nt36xxx.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/input/touchscreen/nt36523/nt36xxx.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
-index 9525abb57..f619d984d 100644
+index f619d984d..7a0fa67b1 100644
 --- a/drivers/input/touchscreen/nt36523/nt36xxx.c
 +++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
-@@ -2058,9 +2058,10 @@ static int32_t nvt_ts_resume(struct device *dev)
+@@ -552,7 +552,9 @@ int32_t nvt_check_fw_reset_state(RST_COMPLETE_STATE check_reset_state)
+ 	uint8_t buf[8] = {0};
+ 	int32_t ret = 0;
+ 	int32_t retry = 0;
+-	int32_t retry_max = (check_reset_state == RESET_STATE_INIT) ? 10 : 50;
++	/* NORMAL_RUN waits for REK baseline; 500ms occasionally misses it and triggers
++	 * a reinit that then races with the next system suspend. */
++	int32_t retry_max = (check_reset_state == RESET_STATE_INIT) ? 10 : 200;
  
- 	bTouchIsAwake = 1;
- 
--	mutex_unlock(&ts->lock);
--
-+	/* keep SPI set_page+write under ts->lock; IRQ handler does set_page+read */
- 	disable_pen_input_device(false);
-+
-+	mutex_unlock(&ts->lock);
- 	if (likely(ts->ic_state == NVT_IC_RESUME_IN)) {
- 		ts->ic_state = NVT_IC_RESUME_OUT;
- 	} else {
+ 	//---set xdata index to EVENT BUF ADDR---
+ 	nvt_set_page(ts->mmap->EVENT_BUF_ADDR | EVENT_MAP_RESET_COMPLETE);
 -- 
 2.43.0
 

@@ -1,86 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457829;
-	b=C9ovu6HbBhlNIIw6Grm1HNue3gwh+MFuatnK/vDMIxVy2JIy+SAGEhWoyjVBNk5TH0Q9
-	 yvKea7fNc0MwbPZaIw5Act7oXDc0ra3S1GcEZaeCA2xAkwpcZp5dnpvFb/l7GW4m2Yu/z
-	 J/0uuovgIDlPsU4bGwE/zR2BZbl77Dx+DyfPNWmMgPOLj78dlXY3vpwbd1PmtSOKgCy9/
-	 HzxqRpbpKDjo/w7uKN5tQvR4e2vp9t7z78qcvKONvuUHkt0pqgWPHD/WibqEawqLqgOQw
-	 x0CK+c+z8NVE+0HWVhuJt5I+QidOH5F2dIR81XitAPuWLEzEBq49zxXMK/NCho87P1w==
+	t=1798458099;
+	b=zJcXglk9ho55RXQOHoSNcOOJKyLbsWXu5IL0gdww/XzML2NPpSKlReWGCOQ4DBCGAVa8
+	 y/1KN8F0HPNblvMpgVq0hMbpd84U6RQ58ESO8ZYH6y/2gKuBsrWlkSPoLZcNV8MN5DNlQ
+	 DVO4akZick9UxO/NZkzeXRbtoZC85zl6zYHfXjdCW7IvorJ/sDxco2AG38M7X7PscZKu6
+	 G276uPlRJwIYiRZHYX1n9zmn3R0EiGc+lCcIXG0v/YJCcgeYDCB+PR+oEXfRi81OW2RU6
+	 OkOgXuhMu5hGU0POeg6XHtSt72ScGCmObppJwyk27GuOn4jPtPNffQdUufoAfxFN51w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457829;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1oWTIFrxgbUBKRwdC42yuxuMLUCpNdGGxPp4rodIy38=;
-	b=xNMyOpbTqHJzmZrJGKpDA0M1d0vwLFQSX/bogBE/aVStm4F8lYr22uONwCVB0qT6YKuJ
-	 dl2KkhPxNBypjujYVqyDOvNLXmPAt47sEBT2cJMrQWhC+j1YcOEDZjxAzvt7j1QFPARgp
-	 oCJdvdZ77BGDh6OFG/sfxot8tvZqAVpA+DfvG8Bav/Qbz2ssKbFjwspLUSQCxRF/RpyXh
-	 w1BARjN2lWfVMjl1eE5rHfrV70W5tIxQEmgHMATw/Egi8XUuiOXOv2ACC4tRUgIBuqsVj
-	 7gtxCk6Imczl+VzuF1aPfn3loz7STuj2PDTxwskc3EEz6vlTpZdhOD2UN8RZi9b/7uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798458099;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9jqHx3PtpyfJCwBcIj5vCRF06JXsTTN45VA2sO12ZiQ=;
+	b=sZYf2F/AJzw6qqo4U1NbvhYKuDSnpZHCGspcAlVn7hwV7Hp9po7ZxXti+fPdzl77t7t1
+	 NQOXGcZ3zT/ttnoQiHfo+Ps5NfAil47XCTG1h6U6UfsndUOZeQqA3Z0YtZMMCDWGQ9sVh
+	 PeJ42z4VRTtHYA9z0kdOHx8KAAVNeI9PlDZa3dEiN+P+IQeghEc/hYGhy5rcXZQWSaz3e
+	 fg7PC8p6kApyUyES8R2KC8Z4/TFfAdJhcKfESKkaICWpTEaTDj1PeCtVx+6jxVO5Lh9pA
+	 Ze53gMCa9GaUrbc447bwZs9UROXC/4Q7YqapNUI4GImJh+XBNMGvQsiac+bUfsHC/dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoudoEMB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHCLrQOY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705CC606A31F;
-	Mon, 28 Dec 2026 11:37:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362D1606A31F
+	for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 11:41:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoudoEMB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7551F000DA;
-	Mon, 28 Dec 2026 11:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHCLrQOY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EADCE1F000D9;
+	Mon, 28 Dec 2026 11:41:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457829;
-	bh=1oWTIFrxgbUBKRwdC42yuxuMLUCpNdGGxPp4rodIy38=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NoudoEMBPjw16i0048pa2EH15+rZpR5neQIRsHrUfWkf0wKd71PU5TIrKj9BdtrWZ
-	 tqRZB9MKuGa8qceO+qx1kRFuMIaazhmPXfZdoB4rIxrQdWrWmq1SeRrnrup74UdMSm
-	 uMJRdAoTvDLgKyytun66QiLNQNN5yDURY1b6UpdwgK1xmCi+Q/OXFv7mdtw854KOLw
-	 aI13uVf4F34wGPIgWzkqFRB4NBYblU5xD1x3P6GbHLtpJcB1udnnZZV20rg/GRZw4W
-	 5fiOCVHC8ELi+xAO811MFpSaDsLrALbLcBY4lL7foJw0nTl9p9DfyOuTXqg0bq9lYJ
-	 T4uxrzoeBQ2Gg==
-Date: Mon, 28 Dec 2026 11:36:44 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 07/48] mfd: core: Allow cells to share the OF node
- of the parent
-Message-ID: <20261228113644.6a637147@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798458099;
+	bh=9jqHx3PtpyfJCwBcIj5vCRF06JXsTTN45VA2sO12ZiQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WHCLrQOYtmZ/r0OPz5V3QWbcc9durC0gqq8MiZWYsYavTgCRJADPv91bz37cRd7OW
+	 0XQBdifsnQgmltmtBMQb4Qipk3QLxPhGzv/we2fFL8WsUhibCV2yigwMnh2a+lYNKv
+	 N6SR2SNEyk55UXO220VbpYa4uqdmGt0dgJhE3EiSkh+3T7czGlmcGD2IfsGT/k2Zog
+	 TM5dBqnngko12JosrpESYqUIdW461ZKODO+VFwQ0QCAR/4mdpTSUJBv0n0SOVyPFKc
+	 xjeRsO3LKgGgvLsKEmKOvinZUojzfGkUez2WGUJLEA7Hn+NnSJhvcJvIaJnp0Qkmzv
+	 Rc1YtOxFy2VJg==
+Message-ID: <sashiko-outbox-290324@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: i2c-hid: add ELAN2514 quirk and salvage misaligned
+ input reports
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nitya Naman" <me@ciderboi.xyz>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261228113017.14200-1-me@ciderboi.xyz>
+References: <20261228113017.14200-1-me@ciderboi.xyz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -90,84 +60,166 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 11:41:38 +0000
 
-On Sun, 27 Dec 2026 05:55:11 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] HID: i2c-hid: i2c_hid_get_input() salvage guard misses 1-byte
+  0xff shifts
+- [Medium] HID: i2c-hid: i2c_hid_get_input() salvage lacks HID report
+  validation
+- [Low] HID: i2c-hid: early returns in i2c_hid_get_input() break
+  BOGUS_IRQ handling
+- [Low] HID: i2c-hid: i2c_hid_get_input() drops misaligned 0x0000 reset
+  ACKs
+- [Low] HID: i2c-hid: redundant put_unaligned_le16() and dead off =3D=3D 0
+  check
+--
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> If the functions of an MFD device have no OF nodes of their own, the cells
-> are created without a node. However, a function still needs one if it is a
-> provider, like a thermal sensor or a PWM controller, as its consumers
-> refer to the node of the parent. The function drivers have to replace the
-> node of the device while probing it.
-> 
-> Add a flag to share the OF node of the parent with the cell and a macro to
-> define such cells.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  drivers/mfd/mfd-core.c   |  3 +++
->  include/linux/mfd/core.h | 14 ++++++++++++++
->  2 files changed, 17 insertions(+)
-> 
-> diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-> index 16ad4fd26357..7f5dae618568 100644
-> --- a/drivers/mfd/mfd-core.c
-> +++ b/drivers/mfd/mfd-core.c
-> @@ -191,6 +191,9 @@ static int mfd_add_device(struct device *parent, int id,
->  	if (ret < 0)
->  		goto fail_res;
->  
-> +	if (cell->use_parent_of_node)
-> +		platform_device_set_of_node_from_dev(pdev, parent);
-> +
->  	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
->  		for_each_child_of_node_scoped(parent->of_node, np) {
->  			if (of_device_is_compatible(np, cell->of_compatible)) {
-> diff --git a/include/linux/mfd/core.h b/include/linux/mfd/core.h
-> index faeea7abd688..12bb550413f8 100644
-> --- a/include/linux/mfd/core.h
-> +++ b/include/linux/mfd/core.h
-> @@ -43,6 +43,14 @@
->  #define MFD_CELL_RES(_name, _res) \
->  	MFD_CELL_ALL(_name, _res, NULL, 0, 0, NULL, 0, false, NULL)
->  
-> +#define MFD_CELL_PARENT_OF(_name, _res)					\
+commit efcaf9254fc356208d265a4e20ba30e63e6e35ea
+Author: Nitya Naman <me@ciderboi.xyz>
 
-That could be very easily assumed to mean this was somehow defining
-a node that represented the parent of something.
+HID: i2c-hid: add ELAN2514 quirk and salvage misaligned input reports
 
-It's a bit ugly but maybe
+This commit adds I2C_HID_QUIRK_SALVAGE_MISALIGNED for ELAN2514 devices
+(04F3:4428 and 04F3:442A) and updates i2c_hid_get_input() to skip leading
+0xff filler bytes when ret_size reads 0xffff, validate the length at the
+new offset, and shift the report to the start of ihid->inbuf.
 
-MFD_CELL_WITH_PARENT_OF_NODE() avoids that?
+> diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c=
+-hid-core.c
+> index bf54c610281ff..5d15160760987 100644
+> --- a/drivers/hid/i2c-hid/i2c-hid-core.c
+> +++ b/drivers/hid/i2c-hid/i2c-hid-core.c
 
-Or maybe I need more coffee..
+[ ... ]
 
-> +	{								\
-> +		.name = (_name),					\
-> +		.resources = (_res),					\
-> +		.num_resources = MFD_RES_SIZE((_res)),			\
-> +		.use_parent_of_node = true,				\
-> +	}
-> +
->  #define MFD_CELL_NAME(_name) \
->  	MFD_CELL_ALL(_name, NULL, NULL, 0, 0, NULL, 0, false, NULL)
->  
-> @@ -97,6 +105,12 @@ struct mfd_cell {
->  	/* Set to 'true' to use 'of_reg' (above) - allows for of_reg=0 */
->  	bool use_of_reg;
->  
+> @@ -153,6 +154,22 @@ static const struct i2c_hid_quirks {
+>  	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
+>  		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
+>  		 I2C_HID_QUIRK_BOGUS_IRQ },
 > +	/*
-> +	 * Set to 'true' to share the OF node of the parent, if the cell is
-> +	 * described by it rather than by a node of its own
+> +	 * ELAN2514 touchscreen / MPP pen digitizer on HP OmniBook X Flip 14
+> +	 * (04F3:4428) and sibling 04F3:442A: the device raises its level IRQ
+> +	 * before report data is ready, so the read clocks out 0xff filler
+> +	 * with the real report starting at a non-zero offset. Salvage those
+> +	 * reports instead of dropping them. These must follow the generic
+> +	 * ELAN entry above so the more specific entries take precedence.
 > +	 */
-> +	bool use_parent_of_node;
-> +
->  	/*
->  	 * These resources can be specified relative to the parent device.
->  	 * For accessing hardware you should use resources from the platform dev
-> 
+> +	{ USB_VENDOR_ID_ELAN, 0x4428,
+> +		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
+> +		 I2C_HID_QUIRK_BOGUS_IRQ |
+> +		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
+> +	{ USB_VENDOR_ID_ELAN, 0x442A,
+> +		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
+> +		 I2C_HID_QUIRK_BOGUS_IRQ |
+> +		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
 
+[Severity: Low]
+Can the I2C_HID_QUIRK_BOGUS_IRQ check in i2c_hid_get_input() still be reach=
+ed
+when I2C_HID_QUIRK_SALVAGE_MISALIGNED is also set?
+
+When ret_size is 0xffff, the salvage block runs first and either returns ea=
+rly
+or overwrites ret_size with a value below 0xffff.  All-0xff bogus IRQs then
+skip the dev_warn_once() message, and unsalvageable frames return silently
+instead of hitting the incomplete report dev_err() path.
+
+Validating into a local length variable and leaving ret_size unchanged on
+failure would preserve both paths.
+
+[ ... ]
+
+> @@ -550,6 +567,33 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
+> =20
+>  	/* Receiving buffer is properly aligned */
+>  	ret_size =3D le16_to_cpup((__le16 *)ihid->inbuf);
+> +
+> +	/*
+> +	 * Some devices raise the interrupt before report data is ready.
+> +	 * The bus read then clocks out 0xff filler bytes and the actual
+> +	 * report can start at a non-zero offset within the same transfer.
+> +	 * Skip the filler and re-validate the length field found there
+> +	 * instead of discarding the whole transfer.
+> +	 */
+> +	if ((ihid->quirks & I2C_HID_QUIRK_SALVAGE_MISALIGNED) &&
+> +	    ret_size =3D=3D 0xffff) {
+
+[Severity: Medium]
+Does gating on ret_size =3D=3D 0xffff miss reports shifted by a single lead=
+ing
+0xff byte?
+
+A single filler byte before a 27-byte report ([0xff, 0x1b, 0x00, ...]) deco=
+des
+as 0x1bff (7167), matching the "incomplete report (67/7167)" failure record=
+ed
+for this ELAN2514 in commit ebe5e0101995 ("HID: i2c-hid-acpi: restore
+touchscreen IRQ routing on HP OmniBook Flip laptops").
+
+Because 0x1bff !=3D 0xffff, those frames still fall through to the incomple=
+te
+report error path and are dropped.  Checking (ret_size > size &&
+ihid->inbuf[0] =3D=3D 0xff) instead would cover both single-byte and multi-=
+byte
+leading 0xff filler.
+
+> +		u16 off =3D 0;
+> +
+> +		while (off < size && ihid->inbuf[off] =3D=3D 0xff)
+> +			off++;
+> +
+> +		/* need at least the 2-byte length field */
+> +		if (off =3D=3D 0 || off > size - sizeof(__le16))
+> +			return;
+> +
+> +		ret_size =3D get_unaligned_le16(ihid->inbuf + off);
+> +		if (ret_size < sizeof(__le16) || ret_size > size - off)
+> +			return;
+
+[Severity: Low]
+Will this early return drop a misaligned 0x0000 reset completion sentinel?
+
+If the controller prefixes its reset ACK with 0xff filler, ret_size =3D=3D 0
+triggers the return here instead of reaching the if (!ret_size) check below.
+I2C_HID_RESET_PENDING then stays set, causing i2c_hid_finish_hwreset() to
+stall for 1000 ms and log a timeout warning.
+
+Allowing ret_size =3D=3D 0 to skip memmove() and fall through to if (!ret_s=
+ize)
+would handle misaligned reset ACKs.
+
+> +
+> +		memmove(ihid->inbuf, ihid->inbuf + off, ret_size);
+
+[Severity: Medium]
+Can this salvage corrupt or partial transfers into spurious HID input event=
+s?
+
+Any offset whose two bytes decode to [2, size - off] is accepted without
+validating the report ID or matching ret_size against
+i2c_hid_get_report_length().  Because hid_report_raw_event() zero-pads short
+reports rather than dropping them, partial data can inject bogus input even=
+ts.
+
+In addition, skipping every 0xff byte consumes the length low byte of any
+shifted report whose length ends in 0xff (such as 255 when wMaxInputLength =
+>=3D
+255).  Shifted full-size reports (ret_size =3D=3D size) also always fail
+ret_size > size - off and are dropped.
+
+> +		put_unaligned_le16(ret_size, ihid->inbuf);
+
+[Severity: Low]
+Is put_unaligned_le16(ret_size, ihid->inbuf) redundant here?
+
+memmove() already copied those exact two little-endian length bytes from
+ihid->inbuf + off to ihid->inbuf.  Also, while entry is gated on
+ret_size =3D=3D 0xffff, the off =3D=3D 0 check above is unreachable for any=
+ transfer
+with size >=3D sizeof(__le16).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228113017.1420=
+0-1-me@ciderboi.xyz?part=3D1

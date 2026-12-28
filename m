@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457624;
-	b=jY9Oo3YeiQWq+mB+5ZuZ0RoFS9m/3rqK7CbR66APiVuLJIy/YHi2t8aOto6naPi03OR9
-	 pH1ZUsCjjS80Keg3cv9ogxzoIA5jV94xgPqSMicX60yMymFvE+qRR/Vq+l4hZxw6mGIUU
-	 WgtsdbNwoWlqPvmW2wSf/ZPrdmgdg6zMzLTg8/4h6UbjIKcN0iWa9AsDhAqdRLEvxgQ0Z
-	 VytUygZD3rnHhM058pox5yCbpWrNn7gA7bgAQfvv6iL11HpYcmvJJcBfpbipM/BeMQSCf
-	 AsxlXDJYoAJWxwDwSCLQN9dtmhG2mWEL1trB9rc/7E7Bd5du/Spw6EWMcEnU9nJhVmw==
+	t=1798457829;
+	b=C9ovu6HbBhlNIIw6Grm1HNue3gwh+MFuatnK/vDMIxVy2JIy+SAGEhWoyjVBNk5TH0Q9
+	 yvKea7fNc0MwbPZaIw5Act7oXDc0ra3S1GcEZaeCA2xAkwpcZp5dnpvFb/l7GW4m2Yu/z
+	 J/0uuovgIDlPsU4bGwE/zR2BZbl77Dx+DyfPNWmMgPOLj78dlXY3vpwbd1PmtSOKgCy9/
+	 HzxqRpbpKDjo/w7uKN5tQvR4e2vp9t7z78qcvKONvuUHkt0pqgWPHD/WibqEawqLqgOQw
+	 x0CK+c+z8NVE+0HWVhuJt5I+QidOH5F2dIR81XitAPuWLEzEBq49zxXMK/NCho87P1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457829;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
-	b=Ff929Kir/LVy/MnrvFyCvSEBdZTn+xfMLPJu6294j0bwwsM7W/W3oHATZF8MhX7F5iiZ
-	 G1y/9OGh4H1ZuNbHPHPuCSQLg2pyCcYkq831cxQZU+2ecfeNtr90BU1JcKTJzjUpiPsfn
-	 K6xcmgVNlz0U1x2GbP6yM+DzjDA4D/MIDgZPKKRdAXCei0+tI568NyPRQL5Eiam9/G4Yh
-	 A3UXyo0TXda2UnSrZjqOAYyyB3wRIKTi84G8Q6J+/p6ZL9eTxUCLdNW9Uxh7dWFjJtDFY
-	 E7zGbNnCvvXh0h1GCVT+DPXF/FD0Rd4RL0wk60xjHI7R0ZlFR1EEs5s7DqFvi6tXt7w==
+	bh=1oWTIFrxgbUBKRwdC42yuxuMLUCpNdGGxPp4rodIy38=;
+	b=xNMyOpbTqHJzmZrJGKpDA0M1d0vwLFQSX/bogBE/aVStm4F8lYr22uONwCVB0qT6YKuJ
+	 dl2KkhPxNBypjujYVqyDOvNLXmPAt47sEBT2cJMrQWhC+j1YcOEDZjxAzvt7j1QFPARgp
+	 oCJdvdZ77BGDh6OFG/sfxot8tvZqAVpA+DfvG8Bav/Qbz2ssKbFjwspLUSQCxRF/RpyXh
+	 w1BARjN2lWfVMjl1eE5rHfrV70W5tIxQEmgHMATw/Egi8XUuiOXOv2ACC4tRUgIBuqsVj
+	 7gtxCk6Imczl+VzuF1aPfn3loz7STuj2PDTxwskc3EEz6vlTpZdhOD2UN8RZi9b/7uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YmKqUd//";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoudoEMB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7839606A690;
-	Mon, 28 Dec 2026 11:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705CC606A31F;
+	Mon, 28 Dec 2026 11:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmKqUd//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E3B1F000D9;
-	Mon, 28 Dec 2026 11:33:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoudoEMB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7551F000DA;
+	Mon, 28 Dec 2026 11:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457624;
-	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
+	s=k20260515; t=1798457829;
+	bh=1oWTIFrxgbUBKRwdC42yuxuMLUCpNdGGxPp4rodIy38=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YmKqUd//uwkao9ZEeqN0F3rGfACqOKJ8ZBqv9bpRuF91bAOSn9uKVi1P84AceJAHi
-	 XkNKiwnr3fhN9X3jRGZridLP/HrOc6qQv5EO2aPpptPluD6vpwYlHLPOvYhhrhNV/V
-	 s8GoCZl1ErWADQ/qzC27UVgjj0i6hfCpwzJVVsHyysmqx9t2diCDinZYj8G4i4xonr
-	 6dZqf1ZE5i7j4TtPrdLzWGxHdnrsHmHY/7ukob3/DFRPoEwdNPKE0nLY9CGpwSJSkD
-	 FPNU6xnKhDlYCwGiqkf3Brz+cbBFAPXIMBH3N3FTc8LaxwStq3Ut5LLQlhpd/4N/NM
-	 WozsHekiLXq4w==
-Date: Mon, 28 Dec 2026 11:33:20 +0000
+	b=NoudoEMBPjw16i0048pa2EH15+rZpR5neQIRsHrUfWkf0wKd71PU5TIrKj9BdtrWZ
+	 tqRZB9MKuGa8qceO+qx1kRFuMIaazhmPXfZdoB4rIxrQdWrWmq1SeRrnrup74UdMSm
+	 uMJRdAoTvDLgKyytun66QiLNQNN5yDURY1b6UpdwgK1xmCi+Q/OXFv7mdtw854KOLw
+	 aI13uVf4F34wGPIgWzkqFRB4NBYblU5xD1x3P6GbHLtpJcB1udnnZZV20rg/GRZw4W
+	 5fiOCVHC8ELi+xAO811MFpSaDsLrALbLcBY4lL7foJw0nTl9p9DfyOuTXqg0bq9lYJ
+	 T4uxrzoeBQ2Gg==
+Date: Mon, 28 Dec 2026 11:36:44 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Dmitry Baryshkov via B4 Relay
  <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
@@ -74,12 +74,12 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
  linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
  linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
- platform_get_match_data()
-Message-ID: <20261228113320.30109780@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+Subject: Re: [PATCH RFC 07/48] mfd: core: Allow cells to share the OF node
+ of the parent
+Message-ID: <20261228113644.6a637147@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-7-b3488aad9392@oss.qualcomm.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -93,87 +93,81 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 27 Dec 2026 05:55:09 +0200
+On Sun, 27 Dec 2026 05:55:11 +0200
 Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
 > From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> A platform device can be matched either by the firmware node or by the
-> platform device ID table. device_get_match_data() handles only the former
-> case, so the drivers which support both have to look at the ID table entry
-> on their own.
+> If the functions of an MFD device have no OF nodes of their own, the cells
+> are created without a node. However, a function still needs one if it is a
+> provider, like a thermal sensor or a PWM controller, as its consumers
+> refer to the node of the parent. The function drivers have to replace the
+> node of the device while probing it.
 > 
-> Add a helper which checks both, similar to i2c_get_match_data() and
-> spi_get_device_match_data().
+> Add a flag to share the OF node of the parent with the cell and a macro to
+> define such cells.
 > 
 > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Good.  I've asked a few folk to do this as part of various driver submissions
-over the years, but it never quite happened and I never got to it myself.
-
-There are some sashiko comments on possible use after free, but I think
-they apply to paths that don't matter for the ways this will typically
-be used.  Maybe it could be hardened though so take a look and
-make your own choice.
-
-For me this is good enough!
-
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
-
 > ---
->  drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
->  include/linux/platform_device.h |  2 ++
->  2 files changed, 28 insertions(+)
+>  drivers/mfd/mfd-core.c   |  3 +++
+>  include/linux/mfd/core.h | 14 ++++++++++++++
+>  2 files changed, 17 insertions(+)
 > 
-> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-> index 7e3d874c9208..766c77d661f0 100644
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
->  	return NULL;
->  }
+> diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+> index 16ad4fd26357..7f5dae618568 100644
+> --- a/drivers/mfd/mfd-core.c
+> +++ b/drivers/mfd/mfd-core.c
+> @@ -191,6 +191,9 @@ static int mfd_add_device(struct device *parent, int id,
+>  	if (ret < 0)
+>  		goto fail_res;
 >  
-> +/**
-> + * platform_get_match_data - get match data of a platform device
-> + * @pdev: platform device
-> + *
-> + * Get the data from the firmware match table of the driver and, if there is
-> + * none, from its platform device ID table.
-> + *
-> + * Return: match data or NULL if there is none.
-> + */
-> +const void *platform_get_match_data(const struct platform_device *pdev)
-> +{
-> +	const struct platform_device_id *id;
-> +	const void *data;
+> +	if (cell->use_parent_of_node)
+> +		platform_device_set_of_node_from_dev(pdev, parent);
 > +
-> +	data = device_get_match_data(&pdev->dev);
-> +	if (data)
-> +		return data;
-> +
-> +	id = platform_get_device_id(pdev);
-> +	if (!id)
-> +		return NULL;
-> +
-> +	return (const void *)id->driver_data;
-> +}
-> +EXPORT_SYMBOL_GPL(platform_get_match_data);
-> +
->  #ifdef CONFIG_PM_SLEEP
+>  	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
+>  		for_each_child_of_node_scoped(parent->of_node, np) {
+>  			if (of_device_is_compatible(np, cell->of_compatible)) {
+> diff --git a/include/linux/mfd/core.h b/include/linux/mfd/core.h
+> index faeea7abd688..12bb550413f8 100644
+> --- a/include/linux/mfd/core.h
+> +++ b/include/linux/mfd/core.h
+> @@ -43,6 +43,14 @@
+>  #define MFD_CELL_RES(_name, _res) \
+>  	MFD_CELL_ALL(_name, _res, NULL, 0, 0, NULL, 0, false, NULL)
 >  
->  static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
-> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
-> index 3bd0f1f0d870..60ffe95fe794 100644
-> --- a/include/linux/platform_device.h
-> +++ b/include/linux/platform_device.h
-> @@ -43,6 +43,8 @@ struct platform_device {
->  
->  #define platform_get_device_id(pdev)	((pdev)->id_entry)
->  
-> +const void *platform_get_match_data(const struct platform_device *pdev);
+> +#define MFD_CELL_PARENT_OF(_name, _res)					\
+
+That could be very easily assumed to mean this was somehow defining
+a node that represented the parent of something.
+
+It's a bit ugly but maybe
+
+MFD_CELL_WITH_PARENT_OF_NODE() avoids that?
+
+Or maybe I need more coffee..
+
+> +	{								\
+> +		.name = (_name),					\
+> +		.resources = (_res),					\
+> +		.num_resources = MFD_RES_SIZE((_res)),			\
+> +		.use_parent_of_node = true,				\
+> +	}
 > +
->  #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
->  #define to_platform_device(x) container_of((x), struct platform_device, dev)
+>  #define MFD_CELL_NAME(_name) \
+>  	MFD_CELL_ALL(_name, NULL, NULL, 0, 0, NULL, 0, false, NULL)
 >  
+> @@ -97,6 +105,12 @@ struct mfd_cell {
+>  	/* Set to 'true' to use 'of_reg' (above) - allows for of_reg=0 */
+>  	bool use_of_reg;
+>  
+> +	/*
+> +	 * Set to 'true' to share the OF node of the parent, if the cell is
+> +	 * described by it rather than by a node of its own
+> +	 */
+> +	bool use_parent_of_node;
+> +
+>  	/*
+>  	 * These resources can be specified relative to the parent device.
+>  	 * For accessing hardware you should use resources from the platform dev
 > 
 

@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476072;
-	b=olzPcm3FWpeznNRdI9yhFZE4b9jBrC7gmsOvSQlMKIdl5bR0biH5MhRQYNGhBIhWMqfC
-	 fybWCgz/NFrZpAkFQYuTUeWTKJDyjByFlRP0OpAAaeV8WiUUsSSHURr+SJ3OV7SbgFjyz
-	 6wt7e7U62jyBieQuBMUBGY3rQ9cI+6C80pmlWi3Ug0E+fWE4o3p+jEdCWinAnPzuX7DjB
-	 GC+13z2cDEeTom45w0Ey0+pVHa/0UI3AsVTcFwSZrK+uubnlxiKS3lFRQBdT8q76K9LiN
-	 XewAn9/Drwq1eThgkdtnbF1z4NhD+5AWmt1CkIoHadF0ueOJQXDb0Kj/zHV7qfEb/2A==
+	t=1798477220;
+	b=RBvwH5O/kTLHMRsNfN7Ku98CDyRmrPx36FQE9EZlGScV/haPy4uryGjDJAcg/vIpnxtj
+	 Ho5xgywNfsYQKhzIdMxO51/1xCdFsjVOgwwRlKuouaWfMQuYkc+4a739CqVKYcKfo77aW
+	 xiEm8HP5QPZdqroMmylTI8oRoo2lSeemt9fGXgqrwgjnamqD6X0iCNObwk2bWmU0jt42E
+	 dOuIrNpXCZqvDruZz1ABSuj7lRvyhSbYyLZtXc6wTMUErHhjpmEs6ghDsyZoNDHOdn4eo
+	 EkhdamcfynjLE9NV4K2zcT7qp7S98C73OnJqebYKHBE91f3m9hYwn84/XHeF04NOB1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476072;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798477220;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=EW5WHrHcYDvbCR2Hlsv678o0jy6HxPxYZ9Vjpkuv9VU=;
-	b=rAVzv4Q/5hZCLwQoMhy1wLMWmlMpF81zepgPlDYs5OoMEd9fknUdq/EGRZAJGhLdNhDN
-	 lr/XLu7RdHbvwhL2vUBuC8RGljMPntAWV2eYu6ETqe6qGq132MN+6yx1nNIEblPOQAQeB
-	 LHB9d7SwR4JE3wINsJHut14Q/GgXnMs8KtBpO/7s3f5CnAYwCiBwwlR2cBZ5o4v4ij/UA
-	 3cMtwvQKcWlrU/oyycLnvA2I2tyZIZTZTUE7TxfnoKcd0jSEMIojxpxnVtfRxwhSOCIv6
-	 q3VjHftfFM9MZnqKKJQNn43IazdjzRRKX7RK3wpqyOOhdB5ADRvlVj2KYpP3L74TOHQ==
+	bh=pcs5F4SXDmKxZgp6QmrWhlensa4V6h6g/UxQSvc76gs=;
+	b=xrTTA2Ow1/XhwMcc+C7cXugBHbkuyFjrbeto/z+pcV7Jp3zMD2thrCwC57OOZ43p6eZD
+	 u1kyVFAsOj+Q+jspKRStM7fwrkDyktIjFNQFTlLfu5Kyq58BOiH9ZAfiwxJ1v/eCAKimp
+	 G9z2JkcFiP2Mg+pcVGWnfyHkN2xIixO0GklzPEHva3b98UM+Mfq59pTkgXKl5MQpOhAHv
+	 YF71egMoRj9VBKD60LpI1N50q8sJN063DxWhpCf9ukXzl1nMWvlmNhnz1o/UKZ+7O/gVx
+	 oqn+yHHDOlAvS5ON1w7F74FYwJ/hRKYRlPpnupDvlVoBIpaXd7VBAswCDQtU8VuI8zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9AIAd2T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=pXhSXuzj;
+	arc=none smtp.remote-ip=109.224.244.116
+Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B687606A31F;
-	Mon, 28 Dec 2026 16:41:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C00606A335
+	for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 17:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C00606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9AIAd2T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB861F000D9;
-	Mon, 28 Dec 2026 16:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476071;
-	bh=EW5WHrHcYDvbCR2Hlsv678o0jy6HxPxYZ9Vjpkuv9VU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=d9AIAd2Tt8MrXRUpWuQ/HWaZCXCAXoIRusuD6YmXnE4FLMw8JEVbTr/JW5EdHTSjI
-	 t6whREGLaTLZNneCGLsZahpO7va4xaGsLrh7rNJDnxYld0KtLa3un+hgWCdFuAE4Rq
-	 /FFJ6xoaPhkXau/SYCqMZq9Ju7M7lcEKqQk2TtkiKc9C5KxT57dc0o0+r2eGGuxbxC
-	 U4iO2Gtp2B4JPuuY5ek8f/2lC6UPwlzIQ7IDo7sMEiQWSSlJSCMKMGtSiOIalPXbSk
-	 TuvdZItL3AOshfDzC6wpSKLzJ3mIiLzNzegKa4UQOmKe6dsh9M4Ptw3XOmTDqZIgi0
-	 5OpaCLbOXg9NQ==
-Date: Mon, 28 Dec 2026 16:41:04 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Cong Nguyen <congnt264@gmail.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Srinivas Pandruvada
- <srinivas.pandruvada@linux.intel.com>, Benjamin Tissoires
- <bentiss@kernel.org>, linux-input@vger.kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] HID: sensor-hub: validate report size in
- sensor_hub_raw_event()
-Message-ID: <20261228164104.26472143@jic23-hlaptop>
-In-Reply-To: <20261226164711.1326572-1-congnt264@gmail.com>
-References: <20261226164711.1326572-1-congnt264@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=pXhSXuzj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798477216; x=1798736416;
+	bh=pcs5F4SXDmKxZgp6QmrWhlensa4V6h6g/UxQSvc76gs=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=pXhSXuzj0GZAmXy4tOk/gWvOvJIcmtTpc55mpMo4D29rFUOVypSaNwqwXPGc4LsUh
+	 ZHxFCsBUrPSc0ADC2ViM7HPwUouH++2Tq+mLuqmucNLNLnPomw1WTyfD6FNOJIHWjq
+	 8yHy6wSVdCRTN7psTXRFi6j6bNjEdV1e+cw5FywDbbe2Htf89HT0hRmS5HLX5ZoCyj
+	 XTxrSJ/oQU8jHMQQbz8HHLyhOsQZqvtM3bif3Pjv4QpHylGa2Yx1wNJWj/+DlfIAsa
+	 Dy8KeD0/Yl47KLTHpvk+/5852SGfGyr64AMzKL/ZHaU8o+KXYfK9NDIWjUDGFoFWa6
+	 s5ya5jPdWvdjw==
+Date: Mon, 28 Dec 2026 17:00:12 +0000
+To: linux-input@vger.kernel.org
+From: Owen <the.coding.email@proton.me>
+Cc: jikos@kernel.org, bentiss@kernel.org
+Subject: [PATCH] HID: bpf: fix input mapping for Freaks and Geeks A11
+Message-ID: <20261228165945.27353-1-the.coding.email@proton.me>
+Feedback-ID: 244981582:user:proton
+X-Pm-Message-ID: 5bb1a32868e25e30a9a705644cf57305b24ce402
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,113 +61,240 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 26 Dec 2026 23:47:11 +0700
-Cong Nguyen <congnt264@gmail.com> wrote:
+In PC/PS3/Android mode, the Freaks and Geeks A11 (USB 0c12:0e16)
+describes the right-stick axes as trigger axes and the trigger axes
+as right-stick axes. Several buttons also report incorrect codes.
 
-> sensor_hub_raw_event() advances ptr across report fields using the
-> descriptor-computed size sz = (report_size * report_count) / 8 and
-> passes (ptr, sz) to memcpy(), kmemdup(), and callback->capture_sample()
-> without checking that enough bytes remain in raw_data. A short HID input
-> report therefore causes an out-of-bounds read past raw_data + size.
+Add a HID-BPF fixup that matches the original 171-byte report
+descriptor. Relabel the axes to match xpad and assign explicit
+usages to the button fields. Map Home to BTN_MODE and the pad click
+to BTN_TRIGGER_HAPPY1. Preserve the input report layout.
 
-Is this something seen in the wild or hardening against a potential
-problem / malicious device. Please make that clear in the patch description.
-Generally I don't think we should consider hardening activities as fixes.
-It is hard to harden a driver against every malicious input and not generally
-considered worth doing (there are exceptions where the driver is audited
-for this). Places where hardening is simple can be fine though.
+Tested the sticks, triggers, and face buttons in Steam's controller
+test on Fedora. Verified that the kernel exposes the corrected
+report descriptor after reconnecting the controller.
 
-> 
-> Compute the total expected payload length across all fields before
-> entering the processing loop and return early if the received report is
-> shorter, avoiding both out-of-bounds reads and partial updates to
-> callback or hsdev->pending state.
-> 
-> Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-> ---
+OpenAI Codex helped interpret the captured descriptor and draft
+the fixup.
 
-For a patch like this, here I'd expect to see an explanation of how
-you found this and whether you have a reproducer that injects such
-a malformed report into the fully parsing the hid subsystem does on
-incoming reports.
+Signed-off-by: Owen <the.coding.email@proton.me>
+---
+ .../Zeroplus__PC-PS3-Android-Gamepad.bpf.c    | 191 ++++++++++++++++++
+ 1 file changed, 191 insertions(+)
+ create mode 100644 drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.=
+bpf.c
 
-> Changes in v2:
-> - Validate the total expected report length upfront before taking the
->   spinlock or invoking any callbacks, avoiding partial data_fifo or
->   hsdev->pending state updates on truncated multi-field reports.
-I assume this is in response to sashiko?
+diff --git a/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.c b=
+/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.c
+new file mode 100644
+index 000000000..ddaeb8788
+--- /dev/null
++++ b/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.c
+@@ -0,0 +1,191 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++#include "vmlinux.h"
++#include "hid_bpf.h"
++#include "hid_bpf_helpers.h"
++#include <bpf/bpf_tracing.h>
++
++#define VID_ZEROPLUS=09=09=090x0c12
++#define PID_PC_PS3_ANDROID_GAMEPAD=090x0e16
++
++HID_BPF_CONFIG(
++=09HID_DEVICE(BUS_USB, HID_GROUP_GENERIC, VID_ZEROPLUS, PID_PC_PS3_ANDROID=
+_GAMEPAD),
++);
++
++/*
++ * Original report descriptor captured from the gamepad. Offsets at the
++ * right are zero-based, in decimal, and refer to descriptor bytes.
++ */
++static const __u8 original_rdesc[] =3D {
++=090x05, 0x01,=09=09/* Usage Page (Generic Desktop)           0 */
++=090x09, 0x05,=09=09/* Usage (Game Pad)                       2 */
++=090xa1, 0x01,=09=09/* Collection (Application)               4 */
++=090x85, 0x01,=09=09/*  Report ID (1)                         6 */
++=090x09, 0x30,=09=09/*  Usage (X), left stick horizontal      8 */
++=090x09, 0x31,=09=09/*  Usage (Y), left stick vertical       10 */
++=090x09, 0x32,=09=09/*  Usage (Z), right stick horizontal    12 */
++=090x09, 0x35,=09=09/*  Usage (Rz), right stick vertical     14 */
++=090x15, 0x00,=09=09/*  Logical Minimum (0)                  16 */
++=090x26, 0xff, 0x00,=09/*  Logical Maximum (255)                18 */
++=090x75, 0x08,=09=09/*  Report Size (8)                       21 */
++=090x95, 0x04,=09=09/*  Report Count (4)                      23 */
++=090x81, 0x02,=09=09/*  Input (Data, Variable, Absolute)     25 */
++=090x09, 0x39,=09=09/*  Usage (Hat Switch)                    27 */
++=090x15, 0x00,=09=09/*  Logical Minimum (0)                  29 */
++=090x25, 0x07,=09=09/*  Logical Maximum (7)                  31 */
++=090x35, 0x00,=09=09/*  Physical Minimum (0)                 33 */
++=090x46, 0x3b, 0x01,=09/*  Physical Maximum (315)               35 */
++=090x65, 0x14,=09=09/*  Unit (Degrees)                       38 */
++=090x75, 0x04,=09=09/*  Report Size (4)                       40 */
++=090x95, 0x01,=09=09/*  Report Count (1)                      42 */
++=090x81, 0x42,=09=09/*  Input (Data, Var, Abs, Null State)   44 */
++=090x65, 0x00,=09=09/*  Unit (None)                          46 */
++=090x05, 0x09,=09=09/*  Usage Page (Button)                  48 */
++=090x19, 0x01,=09=09/*  Usage Minimum (Button 1)             50 */
++=090x29, 0x0e,=09=09/*  Usage Maximum (Button 14)            52 */
++=090x15, 0x00,=09=09/*  Logical Minimum (0)                  54 */
++=090x25, 0x01,=09=09/*  Logical Maximum (1)                  56 */
++=090x75, 0x01,=09=09/*  Report Size (1)                       58 */
++=090x95, 0x0e,=09=09/*  Report Count (14)                     60 */
++=090x81, 0x02,=09=09/*  Input (Data, Variable, Absolute)     62 */
++=090x06, 0x00, 0xff,=09/*  Usage Page (Vendor 0xff00)           64 */
++=090x09, 0x20,=09=09/*  Usage (0x20)                         67 */
++=090x75, 0x06,=09=09/*  Report Size (6)                       69 */
++=090x95, 0x01,=09=09/*  Report Count (1)                      71 */
++=090x81, 0x02,=09=09/*  Input (Data, Variable, Absolute)     73 */
++=090x05, 0x01,=09=09/*  Usage Page (Generic Desktop)          75 */
++=090x09, 0x33,=09=09/*  Usage (Rx), left trigger              77 */
++=090x09, 0x34,=09=09/*  Usage (Ry), right trigger             79 */
++=090x15, 0x00,=09=09/*  Logical Minimum (0)                  81 */
++=090x26, 0xff, 0x00,=09/*  Logical Maximum (255)                83 */
++=090x75, 0x08,=09=09/*  Report Size (8)                       86 */
++=090x95, 0x02,=09=09/*  Report Count (2)                      88 */
++=090x81, 0x02,=09=09/*  Input (Data, Variable, Absolute)     90 */
++=090x06, 0x00, 0xff,=09/*  Usage Page (Vendor 0xff00)           92 */
++=090x09, 0x21,=09=09/*  Usage (0x21)                         95 */
++=090x95, 0x36,=09=09/*  Report Count (54)                     97 */
++=090x81, 0x02,=09=09/*  Input (Data, Variable, Absolute)     99 */
++=090x85, 0x05,=09=09/*  Report ID (5)                        101 */
++=090x09, 0x22,=09=09/*  Usage (0x22)                        103 */
++=090x95, 0x1f,=09=09/*  Report Count (31)                    105 */
++=090x91, 0x02,=09=09/*  Output (Data, Variable, Absolute)   107 */
++=090x85, 0x03,=09=09/*  Report ID (3)                        109 */
++=090x0a, 0x21, 0x27,=09/*  Usage (0x2721)                      111 */
++=090x95, 0x2f,=09=09/*  Report Count (47)                    114 */
++=090xb1, 0x02,=09=09/*  Feature (Data, Variable, Absolute)  116 */
++=090x06, 0x80, 0xff,=09/*  Usage Page (Vendor 0xff80)          118 */
++=090x85, 0xe0,=09=09/*  Report ID (224)                      121 */
++=090x09, 0x57,=09=09/*  Usage (0x57)                        123 */
++=090x95, 0x02,=09=09/*  Report Count (2)                     125 */
++=090xb1, 0x02,=09=09/*  Feature (Data, Variable, Absolute)  127 */
++=090xc0,=09=09=09/* End Collection                      129 */
++=090x06, 0xf0, 0xff,=09/* Usage Page (Vendor 0xfff0)           130 */
++=090x09, 0x40,=09=09/* Usage (0x40)                         133 */
++=090xa1, 0x01,=09=09/* Collection (Application)             135 */
++=090x85, 0xf0,=09=09/*  Report ID (240)                      137 */
++=090x09, 0x47,=09=09/*  Usage (0x47)                        139 */
++=090x95, 0x3f,=09=09/*  Report Count (63)                    141 */
++=090xb1, 0x02,=09=09/*  Feature (Data, Variable, Absolute)  143 */
++=090x85, 0xf1,=09=09/*  Report ID (241)                      145 */
++=090x09, 0x48,=09=09/*  Usage (0x48)                        147 */
++=090x95, 0x3f,=09=09/*  Report Count (63)                    149 */
++=090xb1, 0x02,=09=09/*  Feature (Data, Variable, Absolute)  151 */
++=090x85, 0xf2,=09=09/*  Report ID (242)                      153 */
++=090x09, 0x49,=09=09/*  Usage (0x49)                        155 */
++=090x95, 0x0f,=09=09/*  Report Count (15)                    157 */
++=090xb1, 0x02,=09=09/*  Feature (Data, Variable, Absolute)  159 */
++=090x85, 0xf3,=09=09/*  Report ID (243)                      161 */
++=090x0a, 0x01, 0x47,=09/*  Usage (0x4701)                      163 */
++=090x95, 0x07,=09=09/*  Report Count (7)                     166 */
++=090xb1, 0x02,=09=09/*  Feature (Data, Variable, Absolute)  168 */
++=090xc0,=09=09=09/* End Collection                      170 */
++};
++
++#define BUTTON_USAGE_OFFSET=0950
++#define BUTTON_USAGE_END=0954
++
++/*
++ * Replace the consecutive Button Page range with one usage per report bit=
+.
++ * The slot numbers are zero-based and refer to the unpatched descriptor.
++ * Use the face-button codes reported by xpad for Xbox-style controllers.
++ * Map the Home button to Guide. Expose the separate pad click as an
++ * additional gamepad button using Button Page usage 17.
++ */
++static const __u8 button_usages[] =3D {
++=090x09, 0x04,=09=09/* Slot  0: X           -> BTN_X */
++=090x09, 0x01,=09=09/* Slot  1: A           -> BTN_SOUTH */
++=090x09, 0x02,=09=09/* Slot  2: B           -> BTN_EAST */
++=090x09, 0x05,=09=09/* Slot  3: Y           -> BTN_Y */
++=090x09, 0x07,=09=09/* Slot  4: LB          -> BTN_TL */
++=090x09, 0x08,=09=09/* Slot  5: RB          -> BTN_TR */
++=090x09, 0x09,=09=09/* Slot  6: LT (click)  -> BTN_TL2 */
++=090x09, 0x0a,=09=09/* Slot  7: RT (click)  -> BTN_TR2 */
++=090x09, 0x0b,=09=09/* Slot  8: Back        -> BTN_SELECT */
++=090x09, 0x0c,=09=09/* Slot  9: Start       -> BTN_START */
++=090x09, 0x0e,=09=09/* Slot 10: Left stick  -> BTN_THUMBL */
++=090x09, 0x0f,=09=09/* Slot 11: Right stick -> BTN_THUMBR */
++=090x09, 0x0d,=09=09/* Slot 12: Home       -> BTN_MODE */
++=090x09, 0x11,=09=09/* Slot 13: Pad click  -> BTN_TRIGGER_HAPPY1 */
++};
++
++static __always_inline bool matches_original_descriptor(const __u8 *data)
++{
++#pragma clang loop unroll(full)
++=09for (unsigned int i =3D 0; i < sizeof(original_rdesc); i++) {
++=09=09if (data[i] !=3D original_rdesc[i])
++=09=09=09return false;
++=09}
++
++=09return true;
++}
++
++/*
++ * Use the axis codes exposed by Linux's Xbox 360 driver (xpad).
++ * Relabel the right-stick and trigger fields in report 1 while preserving
++ * their byte positions and 8-bit values.
++ *
++ * Control           Report byte   Original descriptor byte   Usage
++ * Right stick X          3               13          Z  -> Rx
++ * Right stick Y          4               15          Rz -> Ry
++ * Left trigger           8               78          Rx -> Z
++ * Right trigger          9               80          Ry -> Rz
++ */
++SEC(HID_BPF_RDESC_FIXUP)
++int BPF_PROG(zeroplus_fix_rdesc, struct hid_bpf_ctx *hctx)
++{
++=09const size_t new_button_usage_end =3D BUTTON_USAGE_OFFSET + sizeof(butt=
+on_usages);
++=09const size_t added_bytes =3D new_button_usage_end - BUTTON_USAGE_END;
++=09const size_t new_size =3D sizeof(original_rdesc) + added_bytes;
++=09__u8 *data =3D hid_bpf_get_data(hctx, 0, new_size);
++
++=09if (!data || hctx->size !=3D sizeof(original_rdesc) || !matches_origina=
+l_descriptor(data))
++=09=09return 0;
++
++=09__builtin_memcpy(data + BUTTON_USAGE_OFFSET, button_usages, sizeof(butt=
+on_usages));
++=09__builtin_memcpy(data + new_button_usage_end, original_rdesc + BUTTON_U=
+SAGE_END,
++=09=09=09 sizeof(original_rdesc) - BUTTON_USAGE_END);
++
++=09data[13] =3D 0x33;=09/* Rx */
++=09data[15] =3D 0x34;=09/* Ry */
++=09data[78 + added_bytes] =3D 0x32;=09/* Z */
++=09data[80 + added_bytes] =3D 0x35;=09/* Rz */
++
++=09return new_size;
++}
++
++HID_BPF_OPS(zeroplus_gamepad) =3D {
++=09.hid_rdesc_fixup =3D (void *)zeroplus_fix_rdesc,
++};
++
++SEC("syscall")
++int probe(struct hid_bpf_probe_args *ctx)
++{
++=09if (ctx->rdesc_size =3D=3D sizeof(original_rdesc) && matches_original_d=
+escriptor(ctx->rdesc))
++=09=09ctx->retval =3D 0;
++=09else
++=09=09ctx->retval =3D -EINVAL;
++
++=09return 0;
++}
++
++char _license[] SEC("license") =3D "GPL";
 
-Even when it replies quicky with feedback please wait at least
-a few days for humans to take a look.  Also, when you do post a new
-version it is helpful to acknowledge where each thing that changed
-came from - e.g. A human or a bot.
+base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+--=20
+2.98.0
 
-
-
-> 
->  drivers/hid/hid-sensor-hub.c | 14 +++++++++++++-
->  1 file changed, 13 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-> index f3592df1a8db..329f2b03623f 100644
-> --- a/drivers/hid/hid-sensor-hub.c
-> +++ b/drivers/hid/hid-sensor-hub.c
-> @@ -545,6 +545,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
->  	int i;
->  	u8 *ptr;
->  	int sz;
-> +	u64 expected = 0;
->  	struct sensor_hub_data *pdata = hid_get_drvdata(hdev);
->  	unsigned long flags;
->  	struct hid_sensor_hub_callbacks *callback = NULL;
-> @@ -560,9 +561,20 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
->  	if (report->type != HID_INPUT_REPORT)
->  		return 1;
->  
-> +	if (size <= 0)
-> +		return 1;
-
-Why the < 0 part?  It seems that is defending against something that can't happen.
-It is a bit odd that the callback takes a signed int though there are some arguements
-in favour for detecting undersized headers more simply etc.
-Seems the hid core will reject 0 size as well, so this feels like an AI bot that
-got carried away.
-https://elixir.bootlin.com/linux/v7.4/source/drivers/hid/hid-core.c#L2157
-
-For any defensive code like this check if there is actually a real path to trigger it.
-
-> +
->  	ptr = raw_data;
-> -	if (report->id)
-> +	if (report->id) {
->  		ptr++; /* Skip report id */
-> +		expected++;
-> +	}
-> +
-> +	for (i = 0; i < report->maxfield; ++i)
-> +		expected += (u64)report->field[i]->report_size *
-> +			    report->field[i]->report_count / 8;
-
-Seems very unlikely a hid report needs an u64. If you want to defend
-against that perhaps checked_add() etc are more appropriate than just
-using a u64.  Given ultimately report_size is <  256 bits and report_count
-can be up to HID_MAX_USAGES, this can add about 16k each time. There can be
-256 iterations, of the loop, so I'm fairly sure it fits in a u32 just fine.
-
-Is there no simpler way to do this?  Messing around with an llm suggests that
-a comparison of size with hid_report_len() makes use of the parsing that
-already happened and caching of the equivalent of what you have here.
-
-
-
-
-> +	if (expected > size)
-> +		return 1;
->  
->  	spin_lock_irqsave(&pdata->lock, flags);
->  
 

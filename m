@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475682;
-	b=vp77JEH7MfC9jLI6V2grGg0Tw3ZHdg0ZpduIgxKiL4gGjLlXpWaA4ypTzUF8lkrVhvab
-	 a/xv/tZN3NsuNAbb8+BIgIvBb+PJnXdEu/CIk2dYgtJuCvPVylnZ6S9fN5sbwU21zNFTx
-	 beeGqwyNtTENpMYJd3sp58ID0R7QZoYXJZXVhW1wkFXbHt0R2QbpzAe/OwTQrhqd9T1Pm
-	 Nzh+HjRFmuR9vgJQWSnidUcVPorxhd6xOvtUisw1XdTkqNmVaasjD791/l3I72nRYVPPY
-	 5k+Ee/riBj+LO8LbJw6EmJdaHi+bFwci+631maWEgA8IY35ToFtCfK4ZlEu6+UGbv5g==
+	t=1798476072;
+	b=olzPcm3FWpeznNRdI9yhFZE4b9jBrC7gmsOvSQlMKIdl5bR0biH5MhRQYNGhBIhWMqfC
+	 fybWCgz/NFrZpAkFQYuTUeWTKJDyjByFlRP0OpAAaeV8WiUUsSSHURr+SJ3OV7SbgFjyz
+	 6wt7e7U62jyBieQuBMUBGY3rQ9cI+6C80pmlWi3Ug0E+fWE4o3p+jEdCWinAnPzuX7DjB
+	 GC+13z2cDEeTom45w0Ey0+pVHa/0UI3AsVTcFwSZrK+uubnlxiKS3lFRQBdT8q76K9LiN
+	 XewAn9/Drwq1eThgkdtnbF1z4NhD+5AWmt1CkIoHadF0ueOJQXDb0Kj/zHV7qfEb/2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475682;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476072;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=B8wJOfrvRb7DaELEpCpznoLukWi6tAa2Ltpi/ngK+CY=;
-	b=BjtD2vZMuyVkGwRbvhpPtasiD69bMHs+I5Z3XFfauWXyR5CnULnYW/NhhQT9VWSf0DAQ
-	 zwElrx9JVyYzWkqDyaDseIxGw0h0B/weCNGERSSsgbdZHM8SN+F4Ja9nafyLTO3lSM2+n
-	 qSGqzTacpgGvKIwZRKcB/16qaXE6rhBboL65+KsA6UoDiFpvgpLouNvlp+xfOi209riv4
-	 maUiCdjpTBEYNm3K9BKWrlJ46AE8oUzfu3dMBsIKORisEcyaBs6M25yHjUSmI6Ie59oSd
-	 2maL86FuOHnkOtoNBdbOld4ulpPmRvMNUXH1pd3R18QLrHXubVinuU48dqwhdeFtWjA==
+	bh=EW5WHrHcYDvbCR2Hlsv678o0jy6HxPxYZ9Vjpkuv9VU=;
+	b=rAVzv4Q/5hZCLwQoMhy1wLMWmlMpF81zepgPlDYs5OoMEd9fknUdq/EGRZAJGhLdNhDN
+	 lr/XLu7RdHbvwhL2vUBuC8RGljMPntAWV2eYu6ETqe6qGq132MN+6yx1nNIEblPOQAQeB
+	 LHB9d7SwR4JE3wINsJHut14Q/GgXnMs8KtBpO/7s3f5CnAYwCiBwwlR2cBZ5o4v4ij/UA
+	 3cMtwvQKcWlrU/oyycLnvA2I2tyZIZTZTUE7TxfnoKcd0jSEMIojxpxnVtfRxwhSOCIv6
+	 q3VjHftfFM9MZnqKKJQNn43IazdjzRRKX7RK3wpqyOOhdB5ADRvlVj2KYpP3L74TOHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=joint-cloud.com;
-	spf=none smtp.mailfrom=joint-cloud.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v2MCOb+o;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9AIAd2T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE1A606A31F
-	for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 16:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE1A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joint-cloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=joint-cloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B687606A31F;
+	Mon, 28 Dec 2026 16:41:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v2MCOb+o
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798475677; bh=B8wJOfrvRb7DaELEpCpznoLukWi6tAa2Ltpi/ngK+CY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v2MCOb+oSjHE7djNXd3vf0Oi8e3CRpbh9MMDXmGskwuhF5TZrVUZrizI90ZGOZmjN
-	 jQ/olMzhnH2R9YCGEDOK6EAFg0H7drB3Yw+2l2YJWKLiSV2nJGvofkkw739jiiIVPH
-	 L2lps5qWLLkIilQsfD5KwKz+TrgHVUr0oXrNi+z4=
-Received: from asus-fa608fm.lan ([113.74.250.179])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 89A156F9; Tue, 29 Dec 2026 00:34:26 +0800
-X-QQ-mid: xmsmtpt1798475666t6s74q8iu
-Message-ID: <tencent_8F3E0DFF2F3149C0F201E005BDD2B4CCC305@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25G9yCyJW37WHwlCMvct5LcQ6CCv33QQ+v1M95hyw0PfWqohTYOb3
-	 3LQxylPK2v1W72GWaO9TJyDqV3TJF7FYlPvLAGMBoHdNIZHfyU5qW2mQFzGc5lTdkZrHH0AJKwDE
-	 c+c1Yqxnx4sS0/tOSCO+MlCUadoyUQ/ZHpqZb5tGuAAkbmgkoji9fuvVNd7gw/CNnX+lnq27NLYA
-	 AtUSYsC8oNhAgAzYN93WhGzL8pCj6znK+3nV2xlWWlxpyhNOF4urXp8/9LZ18IE2d2WNUJhl3SzH
-	 OZEATdo4MAEdY0NCs+E+YjcLXENMnPC+q5CNabnHfBszvJksYdL8C4gYuzuNRYlZgavibMDUVK/p
-	 9QuC3BUhZNT1UPFKLkrDNvfGl+fsltTzD+PRqhYG6HuY0we7qCezJz8/GSLucRP+IhLQ/DowPUCx
-	 8vJ18w7oxfUDT9vt2JnbEfbH2sCz7tNz/sRsiGg8476oD1Y8eETs9yFcWJJmy2b16s/UhLjUV/sq
-	 SwwsxLYIqURhAK+In14IY+exmFgCVfCmTGxWZzRu8vowa1y/wCwwgMXKotspLf7BNhVlS1i7ML47
-	 vNBxdRm7oh/+ea/YUnzyC3fv6X25HQCW5hDo+U6Hnwm3yrCxk4Ez+jbTVqZczqo54IV3jFEt/8pw
-	 cREAS04w1iejex/vt8tj8IJguMLsbDLRtKZDLcEEdJEA4i56bvDZ0NklKPq10PBPhRi7QQTg3krx
-	 Cmyi2l96/cZUER4l4nfv65P4bO/8cLN0c4aSa2n1FolqXPEED643GrZPDcEGi+1EfuC/zqrEOtWd
-	 fC/0PaPP0MIlvc5c5G70aH3g0BUUSrOtegrDoQDFC1/3vilIL51feGK6Lmdqh/hIRNNSZ2rAfaDJ
-	 Q7lLAkc+BE7UmsnGI3xLc4keoAiQO1r6mqbDztEx7UaIog5rv6Ho/w5hWl+TGF/2wVQwyyw4/S5a
-	 Ij5MChtJQVLLaeWYrPQqkURU9uauF7zpdMYa68PFFTu1AeR7tH8jwaL55130UrRKtPjsyiwpxMVh
-	 uVUmX3WhGugIK9vroUEkAzhUqHMJ0DIjZt6VbjynqSkdHNq++cHA7D6gppRhcos+QbdElJop8pbL
-	 U+vIkwR7KDy9k/WL6GaWNNsY/5sLCnMZm0qb7d
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Steven Feng <steven@joint-cloud.com>
-To: Denis Benato <denis.benato@linux.dev>
-Cc: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH] HID: asus: Support single-zone I2C LampArray keyboard backlights
-Date: Tue, 29 Dec 2026 00:33:29 +0800
-X-OQ-MSGID: <20261228163422.17566-1-steven@joint-cloud.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <bbb8ce20-8e59-42d8-9ebd-00d8c684ea1d@linux.dev>
-References: <tencent_1C65EFF654F87089E102620F0A2F15952C08@qq.com> <bbb8ce20-8e59-42d8-9ebd-00d8c684ea1d@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9AIAd2T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB861F000D9;
+	Mon, 28 Dec 2026 16:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798476071;
+	bh=EW5WHrHcYDvbCR2Hlsv678o0jy6HxPxYZ9Vjpkuv9VU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=d9AIAd2Tt8MrXRUpWuQ/HWaZCXCAXoIRusuD6YmXnE4FLMw8JEVbTr/JW5EdHTSjI
+	 t6whREGLaTLZNneCGLsZahpO7va4xaGsLrh7rNJDnxYld0KtLa3un+hgWCdFuAE4Rq
+	 /FFJ6xoaPhkXau/SYCqMZq9Ju7M7lcEKqQk2TtkiKc9C5KxT57dc0o0+r2eGGuxbxC
+	 U4iO2Gtp2B4JPuuY5ek8f/2lC6UPwlzIQ7IDo7sMEiQWSSlJSCMKMGtSiOIalPXbSk
+	 TuvdZItL3AOshfDzC6wpSKLzJ3mIiLzNzegKa4UQOmKe6dsh9M4Ptw3XOmTDqZIgi0
+	 5OpaCLbOXg9NQ==
+Date: Mon, 28 Dec 2026 16:41:04 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Srinivas Pandruvada
+ <srinivas.pandruvada@linux.intel.com>, Benjamin Tissoires
+ <bentiss@kernel.org>, linux-input@vger.kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] HID: sensor-hub: validate report size in
+ sensor_hub_raw_event()
+Message-ID: <20261228164104.26472143@jic23-hlaptop>
+In-Reply-To: <20261226164711.1326572-1-congnt264@gmail.com>
+References: <20261226164711.1326572-1-congnt264@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -81,29 +62,113 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Denis,
+On Sat, 26 Dec 2026 23:47:11 +0700
+Cong Nguyen <congnt264@gmail.com> wrote:
 
-Thanks for the review, and sorry for the late reply. Because of an
-email configuration issue, I didn't see your message until after
-I'd sent v2. I should have checked the list archives before rushing
-out a revision.
+> sensor_hub_raw_event() advances ptr across report fields using the
+> descriptor-computed size sz = (report_size * report_count) / 8 and
+> passes (ptr, sz) to memcpy(), kmemdup(), and callback->capture_sample()
+> without checking that enough bytes remain in raw_data. A short HID input
+> report therefore causes an out-of-bounds read past raw_data + size.
 
-> We have planned a much more robust control interface for asus and
-> lamparray, so I kindly ask you to either wait or take part into it,
+Is this something seen in the wild or hardening against a potential
+problem / malicious device. Please make that clear in the patch description.
+Generally I don't think we should consider hardening activities as fixes.
+It is hard to harden a driver against every malicious input and not generally
+considered worth doing (there are exceptions where the driver is audited
+for this). Places where hardening is simple can be fine though.
 
-I agree that LampArray needs a more general solution. On my FA608FM,
-I confirmed that once I returned control to the firmware, I could
-adjust the brightness via WMI without losing the selected color.
+> 
+> Compute the total expected payload length across all fields before
+> entering the processing loop and return early if the received report is
+> shorter, avoiding both out-of-bounds reads and partial updates to
+> callback or hsdev->pending state.
+> 
+> Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> ---
 
-Thanks for the invitation. I'll set this patch aside and wait until
-the new ASUS and LampArray control interface is ready.
+For a patch like this, here I'd expect to see an explanation of how
+you found this and whether you have a reproducer that injects such
+a malformed report into the fully parsing the hid subsystem does on
+incoming reports.
 
-> This is not a fix [...]
+> Changes in v2:
+> - Validate the total expected report length upfront before taking the
+>   spinlock or invoking any callbacks, avoiding partial data_fifo or
+>   hsdev->pending state updates on truncated multi-field reports.
+I assume this is in response to sashiko?
 
-You're right. I shouldn't have used a Fixes tag for 9dc6fdaaa730.
+Even when it replies quicky with feedback please wait at least
+a few days for humans to take a look.  Also, when you do post a new
+version it is helpful to acknowledge where each thing that changed
+came from - e.g. A human or a bot.
 
-Best regards,
-Steven Feng
+
+
+> 
+>  drivers/hid/hid-sensor-hub.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+> index f3592df1a8db..329f2b03623f 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -545,6 +545,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+>  	int i;
+>  	u8 *ptr;
+>  	int sz;
+> +	u64 expected = 0;
+>  	struct sensor_hub_data *pdata = hid_get_drvdata(hdev);
+>  	unsigned long flags;
+>  	struct hid_sensor_hub_callbacks *callback = NULL;
+> @@ -560,9 +561,20 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+>  	if (report->type != HID_INPUT_REPORT)
+>  		return 1;
+>  
+> +	if (size <= 0)
+> +		return 1;
+
+Why the < 0 part?  It seems that is defending against something that can't happen.
+It is a bit odd that the callback takes a signed int though there are some arguements
+in favour for detecting undersized headers more simply etc.
+Seems the hid core will reject 0 size as well, so this feels like an AI bot that
+got carried away.
+https://elixir.bootlin.com/linux/v7.4/source/drivers/hid/hid-core.c#L2157
+
+For any defensive code like this check if there is actually a real path to trigger it.
+
+> +
+>  	ptr = raw_data;
+> -	if (report->id)
+> +	if (report->id) {
+>  		ptr++; /* Skip report id */
+> +		expected++;
+> +	}
+> +
+> +	for (i = 0; i < report->maxfield; ++i)
+> +		expected += (u64)report->field[i]->report_size *
+> +			    report->field[i]->report_count / 8;
+
+Seems very unlikely a hid report needs an u64. If you want to defend
+against that perhaps checked_add() etc are more appropriate than just
+using a u64.  Given ultimately report_size is <  256 bits and report_count
+can be up to HID_MAX_USAGES, this can add about 16k each time. There can be
+256 iterations, of the loop, so I'm fairly sure it fits in a u32 just fine.
+
+Is there no simpler way to do this?  Messing around with an llm suggests that
+a comparison of size with hid_report_len() makes use of the parsing that
+already happened and caching of the equivalent of what you have here.
+
+
+
+
+> +	if (expected > size)
+> +		return 1;
+>  
+>  	spin_lock_irqsave(&pdata->lock, flags);
+>  
 

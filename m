@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475057;
-	b=YZxjiRbZzEc0/mieb1Dl6mQJ9KH5+ZjL3G33qLoYp2sUfCbEtlayO6Im313PX3BlXKI8
-	 vwPHaMlIuDrxB+ZOGV7KDV5jttSytDi7Y9c6srmXTOjFlWiFNNRaW76M1lxIGN0B2iBWy
-	 Lo/g8xK1jUr+1JeA1yp0ZszSthM2/3nt54clDjtvP6KCqB3sTN32ECYahBEkZAyneVIy7
-	 jG4UtYuvKBXJRVEt5WZ8oAGLnfqtfH66APjcnERdUBRVu0z8VhpcxHmKBR0WYpnxKWIFt
-	 uKs/SsU/mhfnMfFo+QUwPJ1O3o8Wmp8vf+3F+8f63JBQAW1pcWwyEROKz9080nhIYeg==
+	t=1798475317;
+	b=17ZQT6JlV7vQy70/KlEur0KfblfeTD59XVjQ2ayhw2YNeTkIzE5kUib9f1eVfaUNGa1H
+	 HQknDn6luHykk2Yo/aIXcIc5Zb+dJrrLGY1kRXid36+Cd8GvxIdU/xfpkIJFVkn9a7b6s
+	 A8N7CwNRmS8N7o7/Xs+e3Nj+0mTHJj1KifA1Qv3yHAOxUr2c0C+T1sd3YHEUJeH9a1SbR
+	 rvRUr6aHNyEBkuxVx45TYHpbdx0PqB3XixTJvCwreKmc8J5bDQaxT2d1TGYoDGFCYNLfl
+	 l9RoeWKeOyY/lYsRXHCvphv2oIbzLqvjv3v/bT01PgyZ36AM2q6sEDNO6GOx6qDibpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475057;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=2IL15s2/O/FUqTGFalMQyJ19tN+fo/Li8p+BIXLho3U=;
-	b=EIo50niVf0xo5OrgPYCwYJ0VPsHgSoVsm9rshOAGb8PNX3AJlBCnFmfqAlj3pNKoHWVa
-	 XQqk2ITpQ9noWQtCaNOfunvVoCg0HX0M84PqaXIDlwS7HPSMJqbskSS2lCO8nO1fDfDl1
-	 eCBDYv5WRt59nyXE2SUkVCLPjj49pWTX4y4Ms+kSNI3TMUe4anBj+oJkt+WjsVDoQaz9U
-	 82sEtPZWBQQE1fVgPaFZXGQIC6wjDuCY9GO49LQf3QCitF1YjyR8cDLHDOsxXL+jRMzg4
-	 99W5VSGHm4quS1L490TN30nq4TMEaKRcqrIwjJo4YwgODF6mQR7FW0B+TK3OdrMrCug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475317;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Ujx8toToUO38zagYqW1gQyAC12/9yNVwE291S7P2/A8=;
+	b=e1HrVePZeOMVp7Mu9P1mQIC2sGiXyS+QjWwoIdNbZRHcfQrY8Ap4AL0724C+bY56TXQM
+	 +i8frphTLtkp11Wi2g6CCkGluQeZqKl2ev4ZMrFcmjqzzZ5ZONuFz5BSXA9BttuC7Zvcc
+	 jnytCZR0GKMl2hosJ/2DpdMfYEeI9Tp7wv7KpJna8OxJIrfF84ZycQFQluLG8Qf4Bd8Xn
+	 YoBXo9/shW9v4cAD5AHkf66BH6Up3ejhV10MNbZn+6lhFyk0kQjDeuiQ0NsAke4nyUwkf
+	 3Jr7LCO6RvR5UFCnbKRhKy1t4dVHv+YFNoWTbiGNnRC8XQWQtG+l/nkae8gUgS06Q6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KezVuCXY;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve6ypJ3s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAEA6606A682;
-	Mon, 28 Dec 2026 16:24:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAEA6606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59002606A31F
+	for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 16:28:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KezVuCXY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2I
-	L15s2/O/FUqTGFalMQyJ19tN+fo/Li8p+BIXLho3U=; b=KezVuCXYQoDi1nVEbM
-	/Yi0/YnBFnNr6+cJgsw8VZDjOOLwv7la9YauRtDicPHucMZnSCkJUZ0R7VILL79W
-	YZSA6C/DvfSShushkF9c3qMtJdiQM1npFLfYWURkLQh4aSQLmekfyo+sp4U7H+jy
-	ltTXDdk3HaMXmTJEmx+BUaDTk=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDHpSK5jDJrJ8WZRw--.16445S2;
-	Tue, 29 Dec 2026 00:22:17 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: dmitry.torokhov@gmail.com
-Cc: hverkuil+cisco@kernel.org,
-	j@metarealtyinc.ca,
-	sakari.ailus@linux.intel.com,
-	i@seaslug.moe,
-	gregkh@linuxfoundation.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 8/9] input: nt36523: restore vendor firmware reload on WDT
-Date: Tue, 29 Dec 2026 00:22:16 +0800
-Message-ID: <20261228162216.6562-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-v2-07-input-cover-20261228@163.com>
-References: <river-v2-07-input-cover-20261228@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ve6ypJ3s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5491F000D9;
+	Mon, 28 Dec 2026 16:28:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798475316;
+	bh=Ujx8toToUO38zagYqW1gQyAC12/9yNVwE291S7P2/A8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ve6ypJ3sdZCwZuBWBHif/YJ9HhpnWSK8+rDmdZs1a4iqdiUaPnBWoDxoybygrEAt/
+	 wDpZOjkJrPtcKChemiKK0rjtNojxt0j6Jkd3NbxnGzppBszmk5FUH5jDR7canWRrhA
+	 WnZfMBUePcYTtjMhcSTCjrKTN2Ywa0OtT7xTlzBr1d/FxDf5YnWwxOWkA+ATs6uXXe
+	 qRdzygzxILxl9WkAdm0dEmXHmXeny1k6XjogAPIS1VGfKKBOcwbWvzA4LpuxndcJu9
+	 uAKuXb2ZsyC5+8b/VVBkTHzX5GqpqBY3OYoVUsBQSnvAF24a6pUx6ATEV4rdkEcQGb
+	 PajfljaJN97Xg==
+Message-ID: <sashiko-outbox-290616@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2] HID: asus: Skip conflicting vendor reports on
+ I2C LampArray keyboards
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Steven Feng" <steven@joint-cloud.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <tencent_73FF05681E205E4E2A79CB3AEDA3F0E71309@qq.com>
+References: <tencent_73FF05681E205E4E2A79CB3AEDA3F0E71309@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -68,34 +60,43 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHpSK5jDJrJ8WZRw--.16445S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKF1kWrW3ZF45uw43XF47urg_yoW3Kwb_Cr
-	yjgan7Xr1YkFZFyr90kr4fZr92ya1Du3s7Cw1Yqr45tryIg3yDJa45Zan3ArykuFyxGr4D
-	Gr12gF1vy392qjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8pbyJUUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xq4vGsyjLpZlQAA3W
+Date: Mon, 28 Dec 2026 16:28:36 +0000
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] HID: asus: missing Signed-off-by trailer in commit message
+--
 
----
- drivers/input/touchscreen/nt36523/nt36xxx.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+commit 9b89ac25c9809038005dc2efad39c51af20f3ee8
+Author: Steven Feng <steven@joint-cloud.com>
 
-diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
-index 440434bba..765d21183 100644
---- a/drivers/input/touchscreen/nt36523/nt36xxx.c
-+++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
-@@ -1059,7 +1059,8 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
- 			NVT_ERR("Dump FW history:\n");
- 			nvt_dump_fw_history();
- 		}
--		NVT_ERR("WDT all-0xFD/0xFE frame; leaving touch recovery to the next resume");
-+		NVT_ERR("WDT all-0xFD/0xFE frame; reloading firmware");
-+		nvt_update_firmware(ts->fw_name);
- 		goto XFER_ERROR;
- 	}
- #endif /* #if NVT_TOUCH_WDT_RECOVERY */
--- 
-2.43.0
+> HID: asus: Skip conflicting vendor reports on I2C LampArray keyboards
+>
+> The I2C 0b05:19b6 entry enables Fn lock on the ASUS FA608FM, but
+> its ITE51368 descriptor has no report 0x5a. The input_configured
+> callback can therefore queue a SET_REPORT for an absent feature
+> during probe. Checking the report number alone would still accept
+> a matching input, output or LampArray feature report.
+>
+> On I2C N-Key keyboards with a LampArray, check the feature report
+> table for vendor requests and exclude the LampArray application.
+> Disable Fn lock before hid_hw_start() if its feature is unavailable.
+> Keep the existing lookup on other devices.
+>
+> Leave lighting ownership with firmware or userspace. On the FA608FM
+> the same WMI request for red left the lamp blue under host control
+> and turned it red after autonomous mode was restored.
+>
+> Fixes: 9dc6fdaaa730 ("HID: asus: add i2c entry for FA808UM and other TUFs=
+")
 
+[Severity: High]
+This patch is missing a Signed-off-by trailer, which is required to
+certify the Developer Certificate of Origin before it can be accepted.
+Should this include:
+
+  Signed-off-by: Steven Feng <steven@joint-cloud.com>
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_73FF05681E2=
+05E4E2A79CB3AEDA3F0E71309@qq.com?part=3D1

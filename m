@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549330;
-	b=CO2aoJCBizFs7WtH24uc2/aU7PV02uLjQWUGEQKAoc/lmC5rnQEVVpeq75KncnJCt0r9
-	 6M4ckgP3FJQxKl9pPr7dJMVEdx2cRGtC8wYf2f5nDciTSyyNvLQZUt6YzDzrb8W8mFtQ8
-	 ENUAs0rvqR0RIHQXgBLsa40CQQMsP+4nvl9UMvmTSJ9dgQrK/eHKAX8S80AKJs1itv0Sq
-	 xU/ZTNXhDzpR4CJf3XGAH1g7aDN+TnO8PAuXn5phVi3nMpnX3Zi6fONhNNmjAabayXGt/
-	 LcL+jkTUfgcNtmQGd8G1e8DdqK8Wkv/Y+XqnOJAEd5GRZ87due4HC2zrtCrbh8szGeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rsjC7WYu/RHl76naeO8/E7hfs08vI9PcUL69O9gfvnM=;
-	b=DI2w/Y0QarvvkCoh3h0g8uG9hq+FR6gbGsfCK6piHX84YYaEAuHCkHr5CSnlAj7LBTAd
-	 L1bzd8OKiArZG10CUU9B3TYnAN2jBKvH54mCs0+VV7RiYIe/q6a5lP3gO9rGbg3HwHcsf
-	 3W0UaF4jXhfUr0aU9adp2OARzVo5HWuTQiJaXmz6i5zS/S5GybK1I8Df/kuA/QKkbRAZh
-	 ZHQCH45+DoCQUT7UQlMBBVvyJTW9o5JzSTs9VOgbTG4uiOAcyxUgyUOB5UIxltZZw+F6m
-	 gSJzz7RIYxa01Fj0MksOvuKzNlOTEfbcvru9oSWtcfGfP/crZZkY9sLZaQbh/VcZDyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6lJ+m2F;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798549960;
+	b=XM3FZDkvtqI87j7zvbP49u1HBY7V5uJ9TzjM9r8UPCuzYxWlmlHaBCI4Fc0lUX6QUS86
+	 H3LYURH7wl5R5/fmEc6rhDsQFXSIkJQ9+N7rAOq8yLHIQ1tEdYt0D7wRhsha46sLsYjb3
+	 lUt3UM0Vvj5/lAFU8/VRsMAhrxZNh18/KOrp22pV+rOWYtceoyXEQinnTNIpNws1ECEvU
+	 dEC4p85kWd0SHBvaxOqWFFUOVcVnip104rqjYYy7nXjOz85oAYv0EFhxoWm9MmT2zOvSL
+	 A5dtGS1dT7vPcmb66+ZA6tDyKyI/vUYboKhNN3fiMu5mOpUYZo6Q1u69TwNwyyT9KIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549960;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FT/feb3AS/pob0Kf2RTutzzQAInMRv9r6nDKWLX+oNU=;
+	b=K29Nfy6WQSOdYQLjC6sHv9ZUbaBE+MgWKQkQYFuF8NVqTBg0P4EZS2xHrw4Fxc4yEm+N
+	 LECYWj6hf6UEVp60gnvjWVBAoxl6vM9RCoqgQSByQwQvoLTsTM5Wf6byI9k8sAZHrNaww
+	 imOwQpvPbjF5ybIcjnEc0KNL3Kt8hnXLmGyaQbaUL/+oeduGZXOBnX5wgsldvAypk2ejM
+	 vwnGY5zkzo/GZIc58KtLQpPfU3njVLvnOYf9RyzujxmH48VZiaGxvKxOF9patqVxPJKCe
+	 QvdHs5MmwKoRC4AT7vruLesd/Xev41vPxAowYqAvC2cR1k5WkbWO9woNJm+ddQRB1Hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xs22O0fe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5005E606A31F
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 13:12:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xs22O0fe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798549959;
+	b=yUpgiMMBij+HW0eQfncQ9uZgOvGtCJ+6sbWGm4mr51ZVoWqKJ+owEzr4wHlh/WV0oUl+
+	 KY3ltN3cyB0EP4ebB+GB2HEaRee64dzJTembrTUUejV3mzGyJXYTVv8l9XXxrL1sDN2dB
+	 Pbvl/b0lIOz369hxFgsMKatYzrgR9WHc67cVt0b2Ro1bJc4xy7stAxp2SQXRiqQ5S7kAW
+	 OWvqgB6I1QIvOjqgchewGwt7Ez2wbFX2676yxUvRC/Hx5XcK3VvEQZRHYymiTBulln2hQ
+	 q5M6Y50BE/Dvz0u2xhZ04of8qLJqFQ/52fcBmHm0j4SlgWlOcmK7T/IvTv9QTJ10ehA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798549959;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FT/feb3AS/pob0Kf2RTutzzQAInMRv9r6nDKWLX+oNU=;
+	b=M3EObkbXEvB3PApMLtJC3AXzBEwVdpr78bZbQk6Ln3TyLsK9WnOnvXqPY/xqdUd8fzrN
+	 lgwd7w//a3BFJCRfsiAcBAPfBO+pUVyPzi7HkyUt5Uom3euOygTwbf+Aro2XAgXFSPfDR
+	 cvTIBwCMj5jIUK/n2zx+fpGAps2Ox8SN7MjJPACVz7jE/uV53w2olceIpyU+IumtUgVZh
+	 Q+6djq7prf/ywtrhlt1zleEYucpw4ELX57KowPF6w/qizqpn9VnvJli8Q1G6K57Bt18b1
+	 wRX/tmsjV2IG8wJCeQxOhOgy4czKqadgNiR7aqVnc2qYJ+6AoauEOqPPCS8Krl8rGNw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5822A606A31F
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 13:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5822A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6lJ+m2F
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso60511815e9.1
-        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 05:02:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798549328; x=1799154128; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rsjC7WYu/RHl76naeO8/E7hfs08vI9PcUL69O9gfvnM=;
-        b=n6lJ+m2FogAmKceTPfuMhfQ9jz61gyy4GJTdoTm0hEM7Jm2zRdrlE00owoTngUqioC
-         Kdv92eFFH30GosyCT9qAjlsCYumugg5xYv3+JEU0Hr6At7XkvMlDHO7DECrCYo1ZMVIx
-         c7V75WtzfG1CKyJbST2BXPeki8MhJAgmMuB+K4tj759z3foLRO6Hzx5EEvOKd6JYhlKA
-         CO8wq1hEZXVyyXeX11EzStpAq580tYUKC0l+HCRDhu6coovbqJBSGsItShVqu8S7lZxG
-         ETKA6ugGBHDgf+XQdfVQjBzTSkX0sBC7zK45cuB/h3DSCdcdJ65yAokcEUlELyk6baA1
-         Y0yA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798549328; x=1799154128;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rsjC7WYu/RHl76naeO8/E7hfs08vI9PcUL69O9gfvnM=;
-        b=wPwUmRiVW1eIEtCRTuskYsvNfW2PcTJ7XghTho5vPjs1ISovouZQKueo3iqJX0ffUZ
-         0hD4KAshhJKyQhArJvJOO0XlCzOhanxkviVwMhVpqvPKZ5A9zEd+4UfyOTO2gtQ4xzS2
-         hxuAMax+e5FsVExhFk85ylw2JshE8XO7+kLYV4dlHcEOXulYMcAF8wYwUqNMZoF1IplD
-         NRDStkC7PatrXR8BlqcgSipLy1ehGLZGTuWTphnYZuX1hrj5sUr9/gzNzpkuY5irEyDd
-         lNny3+gCbCZ0jFyDVAZjg6zYHY4aERw5mkLdUd2k4tKaU/Whwz4snTlQAl20i9rOWznv
-         LRAA==
-X-Forwarded-Encrypted: i=1; AL+hErGQMzw980XTB6WSD6/a6v2u5IQnubjuvuoYfIU1oVT3UwiNned9sfKOplTQBfhEEXnX8SKsp9euEGAXYA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uER9BizOmfw+7hQKK5iwV8uFv3Us9meY29iUv3e8yu3bonN62bM
-	l3App29qkwqHfqtX6BN3vpbONYBhDCtZXqQJePg3kFYRHQ/T4oLLkAsk
-X-Gm-Gg: AZFdTZel6F7aCxIY9jXxVP3KUCTGz7lSPVn1X1CIkJg2nJBQB0wob4vKD+1jN0+zfKr
-	wn/5aY2vi4dX9K2FpDmv7pKnyL9hzniqZfwflORkKV6+iP/YaXkdCjzwQrksDfhwbB/Pz0EdZkt
-	qhT4UMgqb8JVmfRfYbeRIuP4nQcGTMsyr5oJoo2RLCs5/+dKe9Ee/BVMjnL1Rq4uA5/mQF4bX5l
-	Hp1uXsu8FY8wlakPSpt76kntp7fj9ihKNWiXPZ3Bpadji8fuTxLfLj8bEvVl7DQpXogvQdUVAs7
-	lVeL+HUPQwxEDMvTQladTLE3RUTZ42GINo2ehUbgzmRpLwm9xfXju20LDyO4eTXaDHboJHpK0pM
-	Iblvj7tgklfiCJPzt+Nf5JyWBy+OcJ/f9Em8QzKdE5/2HNYbVsyCOOc1vpTFiE8gvBpyZ/z9DQS
-	s+AU1/0Sc261Z0R2AbL20cNRwl5l2lC7VHhvbQRriTGC8e/B8kVI9EIE7/ARaSvLoEQMGyVbD/3
-	8y2qI17cz/zh3h+86bj2PBi12syhItcezrWVECqwVN7rJarENCZlrhC67XXSlW9MCKQBn5skaNI
-	iAOPvLjYo4Y25RoVyaIhbnyYU93EqHEzlD67Yslfmm5shQNIzCOAVIftug45oz5AMPfyONiXcT+
-	ns71d1xJrTtZgptG0to1jbiTgEhHDjBGn+ReYpDACqX71npj+vpBgnm72T7VdQg==
-X-Received: by 2002:a05:600c:6387:b0:4bf:379e:e8a1 with SMTP id 5b1f17b1804b1-4bf379eeaebmr76649705e9.18.1798549328498;
-        Tue, 29 Dec 2026 05:02:08 -0800 (PST)
-Received: from meven-thinkpad.home (2a01cb088745e00090de407b41070a01.ipv6.abo.wanadoo.fr. [2a01:cb08:8745:e000:90de:407b:4107:a01])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm710659475e9.8.2026.12.29.05.02.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:02:08 -0800 (PST)
-From: "=?UTF-8?q?M=C3=A9ven=20Car?=" <meven29@gmail.com>
-X-Google-Original-From: =?UTF-8?q?M=C3=A9ven=20Car?= <meven@kde.org>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: lains@riseup.net,
-	michael@neys.be,
-	contact@nomoworx.com,
-	linux-input@vger.kernel.org
-Subject: Re: [PATCH 1/2] HID: logitech-headset: handle the error reply of the receiver
-Date: Tue, 29 Dec 2026 14:02:02 +0100
-Message-ID: <20261229130202.1683387-1-meven@kde.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <MESSAGE-ID>
-References: <MESSAGE-ID>
+	by smtp.kernel.org (Postfix) with ESMTPS id 712EA1F000D9;
+	Tue, 29 Dec 2026 13:12:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798549959;
+	bh=FT/feb3AS/pob0Kf2RTutzzQAInMRv9r6nDKWLX+oNU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Xs22O0feouI2TDbipH84nqiGXOUKhz33Ym6ijlAE1Fg0cLAXKnrFNE5FIo1NbmES8
+	 WjjacDhUX/ZHrpM4liblJQVtNOM2JhD9REDf7GW+fMBx2YmWDZxmsAjF+ljkNSLBCH
+	 Q6u80qOU2T/4D9CueUb5Tv8HKBDTz99k+Panrn0cTB4b3DT/7IJZSMXQHC8fRPGupI
+	 WeUO6aVhfBte2XsdpfslUKYbao4raHOVU2/KdF/FJhd/6kIJTWc7UYMi8Gri0xpdPh
+	 57tkQgFjvbVPtS/AF4Wdv1nprdt3P/12s2qghjtgCu6gyx2upf/hfqkGFHIwZCRING
+	 PruunDo4wlB/w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D9BD9586A5;
+	Tue, 29 Dec 2026 13:12:38 +0000 (UTC)
+From: Nomophobia via B4 Relay <devnull+contact.nomoworx.com@kernel.org>
+Date: Tue, 29 Dec 2026 15:12:38 +0200
+Subject: [PATCH] HID: logitech-hidpp: add Logitech G515 LIGHTSPEED TKL over
+ USB
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,16 +83,66 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-logitech-g515-v1-1-cc6206adef2d@nomoworx.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBBA0avErBNUMqqrRAvT0SaiQiuC6O5ZL
+ d/i/wsiBsIITXZBwIMiLXOCyDMwg549MrLJILkshZQ1mxZPG5qBeSUUM5VDzguuhLaQmjWgo/P
+ 7td3vuPcjmu2dwH0/qk3R1XEAAAA=
+X-Change-ID: 20261229-logitech-g515-c8fe004051ad
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: =?utf-8?q?Filipe_La=C3=ADns?= <lains@riseup.net>, 
+ Bastien Nocera <hadess@hadess.net>, linux-input@vger.kernel.org, 
+ Nomophobia <contact@nomoworx.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549958; l=1444;
+ i=contact@nomoworx.com; s=20261226; h=from:subject:message-id;
+ bh=VAAnYJ9iwW3Rd+EuY+JxHxkZeTx5tPkKG1TE2OEFTIk=;
+ b=5QutGtRgwKDU3Ky5w9TSaHKygZ54xThhVfedAPt4RniZApKh7WopfbMmML9yCuQsn37t5tOv5
+ hp3p7ZfCpPrDx0bDeBoIaHWqJTDHEBpf5d1XMk/2BuiCD6QPu+mpJIF
+X-Developer-Key: i=contact@nomoworx.com; a=ed25519;
+ pk=hQvTQc7WNSrJe3vY0txgvhr+orcqicepfVlWPN4L5S4=
+X-Endpoint-Received: by B4 Relay for contact@nomoworx.com/20261226 with
+ auth_id=1999
+X-Original-From: Nomophobia <contact@nomoworx.com>
+Reply-To: contact@nomoworx.com
+Content-Transfer-Encoding: 7bit
 
-Hi Jiri, Benjamin,
+From: Nomophobia <contact@nomoworx.com>
 
-I forgot to mention the target: this patch fixes a driver that is new in
-7.5, so it would be good to have it in 7.5. Without it, the driver sends
-a request every second for as long as the headset is off.
+Add the USB product ID (046d:c355) for the Logitech G515 LIGHTSPEED TKL
+keyboard so hid-logitech-hidpp binds to its HID++ 4.2 interface when
+connected over USB.
 
-Patch 2 can wait for 7.6 if you prefer.
+Tested on physical hardware via new_id and USB replug: all three USB
+interfaces bind cleanly (keyboard input, consumer keys, and HID++ 4.2
+battery reporting with serial, capacity, and charging status via UPower
+and KDE Plasma).
 
-Thanks,
-Méven
+Signed-off-by: Nomophobia <contact@nomoworx.com>
+---
+ drivers/hid/hid-logitech-hidpp.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
+index 573ba7055..b32f1c45f 100644
+--- a/drivers/hid/hid-logitech-hidpp.c
++++ b/drivers/hid/hid-logitech-hidpp.c
+@@ -4955,6 +4955,8 @@ static const struct hid_device_id hidpp_devices[] = {
+ 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, 0xC091) },
+ 	{ /* Logitech G915 TKL Keyboard over USB */
+ 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, 0xC343) },
++	{ /* Logitech G515 LIGHTSPEED TKL Keyboard over USB */
++	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, 0xC355) },
+ 	{ /* Logitech G920 Wheel over USB */
+ 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_G920_WHEEL),
+ 		.driver_data = HIDPP_QUIRK_CLASS_G920 | HIDPP_QUIRK_FORCE_OUTPUT_REPORTS},
+
+---
+base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+change-id: 20261229-logitech-g515-c8fe004051ad
+
+Best regards,
+--  
+Nomophobia <contact@nomoworx.com>
+
+

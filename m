@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798568965;
-	b=2RA02hsAgsedR1s1m7xbYkz8Vk6UK9ilUlsA+owDxMCwb7fHVYLEpPZTkpxIyFCIx9x+
-	 IRIERhHNNQknfV6N04REBej0OMeM+Kv7z6P3b7bNBFs7FU3p2zPh+EmLvxqOmnq4FfPnA
-	 n1h1NAJ2Al4E9dHeagRlqx0hgW7q2OyDRaCytfQSjHGSI+CFejmYqvWh8waGJ3NzTneXg
-	 KMMPS2AqVeR2PCWMib0lBSQxAQewgvozBmgvrQAd1dsgJtI73UXiTqL0Dgo3TWQ7BhaET
-	 KQfwfBqF91lScVmydt3Mo1bV+9nqGW+10dh0onEEhynxO+IpPw5gwFRKjfN7Xm0f0eA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568965;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=1bSsBf5OK0884fu5KIqOY4RCMzbgtulubVKmCIxSPOw=;
-	b=j2dwytlLsBz+44t8cRzfftBWzrdU0Zpi9cSqbDQjPoOeOGUrBFDIDZ9aQy79OZotzEbV
-	 ezerNTxdrrCW+2mw3uTIdpQLFyOTB/aJAUFgO+74cxhtRhYS/Q+f5YS2Y1AWSvYpGuQwI
-	 li9e4iKgCbmZoxh7x44GDV2oWJ5vYZCosTaWTT06z3uAIYKd8Dz9+6qx7ysprc47G2CKu
-	 JLabnKKFIuRQ5PZPNUMRyX+uEuJRpyAwvac3x1xpaD9r2HEd/vkFXydcqXDpQR5o0qyLp
-	 BwcB7PdFItwuYiCVLW15Tc1w8VLFhi0PK1Q9oEt7def1JWUP0k2G/RSCyfTH3FxAb8w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cykian.net;
-	spf=pass smtp.mailfrom=cykian.net;
-	dkim=pass header.d=cykian.net header.i=@cykian.net header.a=rsa-sha256 header.s=google header.b=AZnDFrxd;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798572719;
+	b=eHXVBlrGuJ8TsnYls2brX7d+/On67Ns1dyBtsvl6cWVInc5oyhyZcgLbJrs55vjBOaff
+	 XfXli/9/mYZ3ERk57DW97WH+zlUtd4Z2elIIwlgPjL19kUEA4FjDAXDHY6zHXfbsg6Axg
+	 esPH9lWWc3HIwFUTJ9BP16/bA8tUh102wkx8YWM0MJR7GT6YxOswUiJSHKEtfKRTJluhY
+	 3M1h4eSbpgcB+QesOaYYS1c4XCo5LK5lBH9XKusLZ3FF3FNk8H/csbSeDVskVhRUO6gUu
+	 wlDXZpJI5QJ/rSTc+tbP5VwqesbGsAcvHaxfcBIhSkugADSvNmnvMxRuqkQtmd287qQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572719;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Srk/mO1WHm1LyyVWQAvsElTfr6k0pOYr5mCd4va8xls=;
+	b=T1Q9FJCIPgGo3/Ag3lGljBGEC1nZrF/dvmBTA6T+QLmxqAA9Y2YQwpjv1OOc6pMNsvqD
+	 wFPTHVAVO6bt1AjdWwXhnHupGbauVWYyF4/pXkvJWv+UFggio4zhX7huUJZrnNhCoTVTD
+	 X+Z7uoYZ80P7Zrz7o/rKKPvMMLCH9bWrsj9PMj1PhZVVXqlNTTCyVfDsBMVRskf06XGNd
+	 oXUkGS2rBBKR57WLkheTCfFFzdZ0vx1Q4qDmVBzYG8CKQsxnhPoCflwatTPBZl0Xjgpul
+	 ihSkBP1qOkWrjUl7gOEQHwe9E8jstIRwx7wGpJ5ESHktrGbGMXLY77cu3IEilhTh/7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIBccSCT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A68606A31F;
+	Tue, 29 Dec 2026 19:31:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIBccSCT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798572718;
+	b=BkD4swwLzRoTWc3uG7CaQSL/jnnUGgnigx/3C0n9ESpiWmqP9pQtZEhe7u+JcKaSfLCV
+	 D8Ms73KTC3QdsuHVvy8xXxo8npeovxpdPR5NqS8HFNjyvEsgxJYr3TKuksY1kgS4UfC14
+	 Lajh+RNZT0GOf9AokHxbhTjWiClOFXL2GDwkDEA/0DuSB7wmK8jnWlH1eIWUseVhbyoLC
+	 kClDgX5618hWMY/pqSJn2CzStXUxU7l6c2zm/I3K2XAxiiyCc3/BDUmN9+Xvd5kGxpQ9G
+	 +uRamzMrPps0M0tVkGTcTgjPrx7gs1Ee2EzuXz/tg0eHRpjilfyKh0cylwx0yWYk/Dg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798572718;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Srk/mO1WHm1LyyVWQAvsElTfr6k0pOYr5mCd4va8xls=;
+	b=h3oXed6IWsTUJsZyEmXi339kMthvG0dmhK9mvEq6f8wbRMksVmW4mmUdaEMfxFGzAY2c
+	 QFVwCRNCFtBnyvBAgX4bbVscXXFFfq/qhUji9wMl8EsTNA4S2V00y032nOsEwWzWgRHry
+	 DiAxEuNiFgmBhyfH9ODPeQOuB+coGa3nT8TEDLujMsRlu0qdrUsXVn++xjwvMLh6asagu
+	 NIDBw/4VSDfbxawjwOc2zurwKxUXh6iUsmSNFRg4OEqm7n+3pMZLflf0V1dIzbEwz6ZmE
+	 te4aAYoxrj78ZXVyaDumV1Ah7ajinCkUbhapVvy7jobU9paoeWvqARAKRRU/x5EPeRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DC3606A335
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 18:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58DC3606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cykian.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cykian.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cykian.net header.i=@cykian.net header.a=rsa-sha256 header.s=google header.b=AZnDFrxd
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-560203069c7so74610571cf.1
-        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 10:29:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cykian.net; s=google; t=1798568963; x=1799173763; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1bSsBf5OK0884fu5KIqOY4RCMzbgtulubVKmCIxSPOw=;
-        b=AZnDFrxdnx6y4Q9hPLOlcCW4OQsyTfh9HGFnNynZvY5ILAbYKMcTFt1RSpBXqhLQdj
-         bbgBizLvvCRv0lWur1QfzLnbu+uAhGHiarrEUeXfLHFuWwL78UhCudsq3fA+064BFTZc
-         wGIDPLVieP+JEJOFNZJQUhs6Tu3v9HrP3NSP0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798568963; x=1799173763;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1bSsBf5OK0884fu5KIqOY4RCMzbgtulubVKmCIxSPOw=;
-        b=w+6NDpGVUoW6z6CbAEMqBr98l3W8fDZjEJovf40MDJyNvys7UTzJ5U6nWggFxJO/GI
-         UUsjwA0092mUzpfCrKpavC8uVVPSXnM9IY9rw5VPR3r7AIlH9LULRzMS9JGSwwe8riIE
-         xdpPwGB1Gw3c5b1zbjd1wnznNrD6TVDzBzBrs5BeuPIFyCofw4d4ogX/Cj3vpj+jPAog
-         Dn8j0dEY08QvJE2SC2zSjViqHmcWc9NYFo6x3wAbiCEJpzrytuKmfH3eYT+mYSTeE1fR
-         PVbQXeojTOQNMV7YdjNoAsXkFeMUVX8ZgdtTRw5YjFvF+pGk7+EmXhyqwxtfeIjUPcbA
-         IEzg==
-X-Forwarded-Encrypted: i=1; AL+hErHS+jad4acZVWmDOsVt89xOyX/ixlmTdp4Uv7K2gkHOjb60ax4Tf4aZibGvj+X1AldlCcYB/FHnarBg2A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQbgRxWr3nZzuZAZ036mAQa6bpRevlAh24gUfO+MGMNLqSczXT
-	6lFHUGJB9C2vA1weug9jL3vgZ4zcOiNDF7q/7aLRlSY9RlrbNdtxng2654knUiTsfr07qKdtFbj
-	se2JYcg==
-X-Gm-Gg: AZFdTZdGDouEMQiS0mMh6dlriOtnRISMCPYTUctk3g3ndMbtsp9S2U1jli7qL7EPGs2
-	o79CTVecdpjGgnw164g9z3ZeTfub1AS35nQIo3ogaj7cGj4i1f+FO7VAXjCqDplT6Wbj//0mZNF
-	EezLzWnwNcYlMuz7vrQZwzR3dZXA2cs8Hq2lbo4cajb/igI5zCQbR1oWYdlR86W1+CmqMEitYyd
-	yjUHyfIgbsCeOOmjhxma6y/9GH8iMxB79M1n5fWxfOpToi66NSTE1JPERdo7TpmYhwZBv1EDE7C
-	NMhj7Ufm2rxXBXgoG555ufvZfsUy1y71z/rFR/5oohF3lFcrCIy1l0sF+Tf3rCW8DHoTpi5f79z
-	iU4c0IcOO0AzswnzI6owlf1C8zaVPoVdRd/Gqm1784zvc0CzMHRyCXWDDNZqhf6J+XoIiLE68zp
-	rzUNhOBJ3oAoDdoXOtdLgJlIin8gCc5BONxqrp/fnXBEzo9gjpmWaWrPQ/F4RDqBuI9hP1qqsUO
-	eiVwy3y0qCAEF2FTSDbBo9MGcZ7OJ+m1oJo/Xhv0q2umZIX1egTq6FtwZnOiOJ1PO1+pDMv407u
-	CN4LdW4kDkCRbxVDloRyPAZC8egzC40o50RONyQZq+U+rti2wmtu85h6ItKHXxjfXmLoTo3ayVg
-	LGZu1h39NANoXrsAYBgayabQP
-X-Received: by 2002:ac8:5f51:0:b0:55e:ae5e:8db3 with SMTP id d75a77b69052e-5608f45dfccmr382958781cf.27.1798568963297;
-        Tue, 29 Dec 2026 10:29:23 -0800 (PST)
-Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com. [209.85.217.49])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63b11dsm254275611cf.7.2026.12.29.10.29.22
-        for <linux-input@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 10:29:22 -0800 (PST)
-Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7dd88740877so3493731137.1
-        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 10:29:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFeCuvfNk4UVGEbvC+I1uBBngUthT/sBUFgFJ677tR90mcHQxy54AwghuhtnL4l0n2RYnNKVXON3oaY3w==@vger.kernel.org
-X-Received: by 2002:a05:6102:b0f:b0:7d9:19e4:3878 with SMTP id
- ada2fe7eead31-7ddc00599d4mr7510314137.20.1798568961958; Tue, 29 Dec 2026
- 10:29:21 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id D383A1F000DA;
+	Tue, 29 Dec 2026 19:31:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798572718;
+	bh=Srk/mO1WHm1LyyVWQAvsElTfr6k0pOYr5mCd4va8xls=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lIBccSCTfZPNK/h0+gy4CFB3+cYkzzdHlQdosRA2/yxcXFI5S8GJo3AndGnyuh1gL
+	 xWnldaAWRCDfYEBr5clGAydOLBNfjS/qLI1XrjeX+YFfLGkvgq8VrvMhyCZOzevcW7
+	 d/8bDTdrpthLeJhbST9srZucnUdraGK+JVOTV5gqX+3qOoCQMNXAzUD3SbgEV3dauv
+	 1j5FsCE7wm33YP1l/VimiWbF1B1HLmMFm+5q2q+VDV0yZwOGwH6q0G6bgdw4r3NKi1
+	 whfMJ9UcgGenrd1TLbReW5ymfoGnmcOl5hKBdV6yt3WLYa+U9Au68nJkuZNVeXBkeF
+	 YhJp3ccGWitLg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3228A5887C;
+	Tue, 29 Dec 2026 19:31:57 +0000 (UTC)
+From: =?utf-8?q?Umut_=C3=87a=C4=9Fan_DEM=C4=B0RER_via_B4_Relay?= <devnull+umutcagand.protonmail.com@kernel.org>
+Date: Tue, 29 Dec 2026 22:31:42 +0300
+Subject: [PATCH] HID: msi: Add battery level of the FORGE GK600 TKL
+ WIRELESS
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -94,60 +83,411 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAARcAci8kyjyvHybfYi+sMr91JqOCDkzpGPed1E=GB9ScyEc2Q@mail.gmail.com>
- <CAARcAciDCkQs1xnzAomxO6D9RWxSyiWBrFnb=WWoNv9SF0oPgQ@mail.gmail.com>
-In-Reply-To: <CAARcAciDCkQs1xnzAomxO6D9RWxSyiWBrFnb=WWoNv9SF0oPgQ@mail.gmail.com>
-From: Bertrand <ba@cykian.net>
-Date: Tue, 29 Dec 2026 10:28:44 -0800
-X-Gmail-Original-Message-ID: <CAARcAcjUhKrr0Rn7h9jKjJckwmctwynGX6XVed9x1dRCHXmnAQ@mail.gmail.com>
-X-Gm-Features: Aa3M54q2ktpU09hlbP5qv5X6y_X_9oT9w2A-4dvpIXUFdfP5980s_ljLi6ONG60
-Message-ID: <CAARcAcjUhKrr0Rn7h9jKjJckwmctwynGX6XVed9x1dRCHXmnAQ@mail.gmail.com>
-Subject: Re: pinctrl: cherryview: INTMASK accesses fail under chv_lock,
- I2C-HID touchpad IRQ stays masked
-To: Mika Westerberg <mika.westerberg@linux.intel.com>, Andy Shevchenko <andy@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-hid-msi-gk600-battery-v1-1-1216f231c368@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQrCMBAAvxL23IU01Ur6Felhk67tKo2SjaKU/
+ l2ixxmG2UA5CysMZoPML1G5JxhM2xiIC6WZUSYYDDjr+tY5j4tMuKrgfOutxUClcP7gMXZ88J5
+ OHbXQGHhkvsj79z2Pf9ZnuHIsdVaLQMoYMqW4VLWSFs6w71/Ck+mgkgAAAA==
+X-Change-ID: 20261229-hid-msi-gk600-battery-5c3e499a73a1
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Umut_=C3=87a=C4=9Fan_DEM=C4=B0RER?= <umutcagand@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798572703; l=13282;
+ i=umutcagand@protonmail.com; s=lkml; h=from:subject:message-id;
+ bh=WirUIn0cRc+JQKifCT5AwLUbjPjDHp3Y5n2+k2V1K2c=;
+ b=R1vpg94vQTgi6DFm0GGeI/3+7bFisbDOuSrddhyHSfOEPvErCZV2hzfMC8tlGuwjsTlZda6yk
+ hKaUAhqB/f4CNk3+LxfrgK4KC2CyUp4yHzHNhoufkw9O3bSkFXy/mND
+X-Developer-Key: i=umutcagand@protonmail.com; a=ed25519;
+ pk=0UKI+lKVbovo4Wc1+LUkvF7w0O3KnnDuLGOdwM9gLbI=
+X-Endpoint-Received: by B4 Relay for umutcagand@protonmail.com/lkml with
+ auth_id=2047
+X-Original-From: =?utf-8?q?Umut_=C3=87a=C4=9Fan_DEM=C4=B0RER?= <umutcagand@protonmail.com>
+Reply-To: umutcagand@protonmail.com
+Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Umut Çağan DEMİRER <umutcagand@protonmail.com>
 
-> On a Braswell laptop the I2C-HID touchpad stops working regularly
-> until its driver is rebound. The cause is the touchpad's bit in the GPIO
-> controller's INTMASK register
+The 2.4 GHz receiver (0db0:8a8f) of the MSI FORGE GK600 TKL WIRELESS
+keyboard only tells the battery level when asked: the output report
+"20 01 00 .. <checksum>" on the interface with usage page 0xff60 is
+answered by an input report with the same first three bytes, followed by
+the level in percent, or 0 while the keyboard is offline. It does not
+tell whether the keyboard is charging, so the battery is always reported
+as discharging, the default of hid-input.
 
-Quick follow up to add new interesting data, including a
-confirmation of a failure mode I could only infer before.
+Map that byte to a battery usage, so that hid-input creates the power
+supply, and send the request once a minute. Keep the last level for half
+an hour while the keyboard is offline, as it goes to sleep after a few
+minutes, then report the battery as not present.
 
-2026-12-28 13:57:25, uptime 50 h:
-  cherryview-pinctrl INT33FF:01: chv-debug: INTMASK write lost: wrote
-0000c10b, read back 0000c10f; fix rewriting
-  cherryview-pinctrl INT33FF:01: chv-debug: INTMASK write took after 1
-rewrites (fix worked)
+Keep hid-input from querying the level with GET_REPORT, and report the
+battery as not present until the first reply. Otherwise UPower, which
+reads the level as soon as the battery appears, ignored the battery.
 
-Another lost mask, repaired on the first rewrite.
+Programs that have the hidraw node of this interface open also see the
+replies to the driver's requests.
 
-2026-12-29 10:11:23, another boot, uptime 54 min:
-  cherryview-pinctrl INT33FF:01: chv-debug: INTMASK read wrong before
-unmask of line 2: read ffffffff, kept 0000c10b, re-read 0000c10b (fix
-uses kept value)
+Two of the receiver's interfaces have the endpoint addresses by which
+the driver recognizes the Claw, so keep the Claw code away from them.
 
-This is the read that the current chv_gpio_irq_mask_unmask() does
-before writing. It returned all ones, and a second read right after was
-correct.
+The request was documented by the BatteryHub and HaloBattery projects.
 
-Problem: The current driver would have written ffffffff, unmasking every
-interrupt line of the community, including the GPE-only ones, and the
-next mask would have written fffffffb. That matches the values of the
-12-24 23:17 event in my report, which I had only inferred. With the
-fix, the value comes from the kept copy, so c10f was written.
+The code and this changelog were written by an AI coding assistant,
+Claude Opus 5.6. The submitter asked it for battery reporting in the
+kernel that builds on what similar drivers do, and to address findings
+of AI reviews.
 
-Nothing else was in the kernel log around either event.
+Link: https://github.com/HeyOkay/HaloBattery/pull/790
+Signed-off-by: Umut Çağan DEMİRER <umutcagand@protonmail.com>
+---
+Tested with a FORGE GK600 TKL WIRELESS (keyboard firmware 1.22, receiver
+bcdDevice 1.38) on 7.5-rc0, with earlier revisions of hid-msi built as
+an external module: the level shows up in UPower and KDE and is updated,
+the keyboard works, also after replugging the receiver and after s2idle,
+and polling works with USB autosuspend enabled.
 
-So far the fix has run for about 3.5 days of uptime over 6 boots. It
-repaired three lost writes (two masks, one unmask) on the first rewrite
-and ignored one all-ones read, and the touchpad never froze. This also
-shows that verifying the write is not enough by itself: the read before
-the write has to be avoided too.
+Tested this revision in a VM with KASAN, lockdep and debug objects. With
+the real receiver passed through: nothing is reported before the first
+reply, then the level. With one emulated by dummy_hcd and f_hid: first
+read before any reply, level updates, other and out of range replies,
+going offline and coming back, device suspend (pm_test), autosuspend,
+replugging and unbind/bind. The offline and suspend cases ran with
+shorter poll and expiry times. hid-msi.o also builds with
+CONFIG_HID_BATTERY_STRENGTH disabled.
 
-Thanks,
-Bertrand Achard
+Not tested on MSI Claw devices, which I do not have.
+---
+ drivers/hid/Kconfig     |   6 +-
+ drivers/hid/hid-ids.h   |   1 +
+ drivers/hid/hid-input.c |   2 +
+ drivers/hid/hid-msi.c   | 181 +++++++++++++++++++++++++++++++++++++++++++++++-
+ 4 files changed, 186 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+index 7c4c47afb..777983f5e 100644
+--- a/drivers/hid/Kconfig
++++ b/drivers/hid/Kconfig
+@@ -499,13 +499,15 @@ config HID_GT683R
+ 	  - MSI GT683R
+ 
+ config HID_MSI
+-	tristate "MSI Claw Gamepad Support"
++	tristate "MSI Claw gamepad and wireless keyboard support"
+ 	depends on USB_HID
+ 	select NEW_LEDS
+ 	select LEDS_CLASS
+ 	select LEDS_CLASS_MULTICOLOR
+ 	help
+-	Support for the MSI Claw RGB and controller configuration
++	Support for the MSI Claw RGB and controller configuration, and for the
++	battery level of the MSI FORGE GK600 TKL WIRELESS keyboard. The latter
++	needs HID_BATTERY_STRENGTH.
+ 
+ 	Say Y here to include configuration interface support for the MSI Claw Line
+ 	of Handheld Console Controllers. Say M here to compile this driver as a
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 2131f8922..f72be309e 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -1124,6 +1124,7 @@
+ #define USB_DEVICE_ID_MSI_CLAW_DINPUT	0x1902
+ #define USB_DEVICE_ID_MSI_CLAW_DESKTOP	0x1903
+ #define USB_DEVICE_ID_MSI_CLAW_BIOS	0x1904
++#define USB_DEVICE_ID_MSI_GK600_RECEIVER	0x8a8f
+ 
+ #define USB_VENDOR_ID_NATIONAL_SEMICONDUCTOR 0x0400
+ #define USB_DEVICE_ID_N_S_HARMONY	0xc359
+diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
+index 20d4cd8a6..95e7e6aec 100644
+--- a/drivers/hid/hid-input.c
++++ b/drivers/hid/hid-input.c
+@@ -392,6 +392,8 @@ static const struct hid_device_id hid_battery_quirks[] = {
+ 	{ HID_BLUETOOTH_DEVICE(USB_VENDOR_ID_LOGITECH,
+ 		USB_DEVICE_ID_LOGITECH_DINOVO_EDGE_KBD),
+ 	  HID_BATTERY_QUIRK_IGNORE },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_MSI_2, USB_DEVICE_ID_MSI_GK600_RECEIVER),
++	  HID_BATTERY_QUIRK_AVOID_QUERY | HID_BATTERY_QUIRK_DYNAMIC },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_UGEE, USB_DEVICE_ID_UGEE_XPPEN_TABLET_DECO_L),
+ 	  HID_BATTERY_QUIRK_AVOID_QUERY },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_UGEE, USB_DEVICE_ID_UGEE_XPPEN_TABLET_DECO_PRO_MW),
+diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+index 23d731f70..a6f6ce4a5 100644
+--- a/drivers/hid/hid-msi.c
++++ b/drivers/hid/hid-msi.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ /*
+- *  HID driver for MSI Claw Handheld PC gamepads.
++ *  HID driver for MSI Claw Handheld PC gamepads and MSI keyboards.
+  *
+  *  Provides configuration support for the MSI Claw series of handheld PC
+  *  gamepads. Multiple iterations of the device firmware has led to some
+@@ -21,12 +21,14 @@
+ #include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/hid.h>
++#include <linux/jiffies.h>
+ #include <linux/kobject.h>
+ #include <linux/led-class-multicolor.h>
+ #include <linux/leds.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/pm.h>
++#include <linux/power_supply.h>
+ #include <linux/spinlock.h>
+ #include <linux/sysfs.h>
+ #include <linux/types.h>
+@@ -374,6 +376,12 @@ struct claw_drvdata {
+ 	u16 rgb_addr;
+ };
+ 
++/* The endpoint addresses of the receiver overlap with those of the Claw. */
++static bool is_gk600(struct hid_device *hdev)
++{
++	return hdev->product == USB_DEVICE_ID_MSI_GK600_RECEIVER;
++}
++
+ static int get_endpoint_address(struct hid_device *hdev)
+ {
+ 	struct usb_host_endpoint *ep;
+@@ -550,11 +558,160 @@ static int claw_raw_event(struct claw_drvdata *drvdata, struct hid_report *repor
+ 	return ret;
+ }
+ 
++/* MSI FORGE GK600 TKL WIRELESS: battery level through the 2.4 GHz receiver */
++
++#define GK600_VENDOR_USAGE		0xff600061
++#define GK600_BATTERY_INTERVAL		(60 * HZ)
++#define GK600_BATTERY_EXPIRY		(30 * 60 * HZ)
++
++/* Report ID 0, command, padding and checksum. The reply is 20 01 00 <percent>. */
++static const u8 gk600_battery_request[] = { 0x00, 0x20, 0x01, 0x00, [32] = 0x21 };
++
++struct gk600_drvdata {
++	struct hid_device *hdev;
++	struct delayed_work battery_work;
++	unsigned long last_level; /* jiffies */
++	u8 *request;
++};
++
++static struct hid_battery *gk600_get_battery(struct hid_device *hdev)
++{
++#ifdef CONFIG_HID_BATTERY_STRENGTH
++	return hid_get_battery(hdev);
++#else
++	return NULL;
++#endif
++}
++
++static void gk600_battery_work_fn(struct work_struct *work)
++{
++	struct gk600_drvdata *drvdata = container_of(work, struct gk600_drvdata,
++						     battery_work.work);
++	struct hid_device *hdev = drvdata->hdev;
++	int ret;
++
++	/* The receiver may be runtime suspended. */
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
++	if (!ret) {
++		ret = hid_hw_output_report(hdev, drvdata->request,
++					   sizeof(gk600_battery_request));
++		hid_hw_power(hdev, PM_HINT_NORMAL);
++	}
++	if (ret < 0)
++		hid_dbg(hdev, "Failed to request the battery level: %d\n", ret);
++
++	queue_delayed_work(system_freezable_power_efficient_wq, &drvdata->battery_work,
++			   GK600_BATTERY_INTERVAL);
++}
++
++/*
++ * The vendor interface has no input device, so hid-input creates the battery but
++ * never processes its reports. Update the battery here.
++ */
++static int gk600_raw_event(struct hid_device *hdev, u8 *data, int size)
++{
++	struct gk600_drvdata *drvdata = hid_get_drvdata(hdev);
++	struct hid_battery *bat = gk600_get_battery(hdev);
++
++	if (!bat || size < 4 || memcmp(data, &gk600_battery_request[1], 3) ||
++	    data[3] > 100)
++		return 0;
++
++	/* The keyboard is offline. It may just be asleep, so keep the level for a while. */
++	if (!data[3]) {
++		if (bat->present &&
++		    time_after(jiffies, drvdata->last_level + GK600_BATTERY_EXPIRY)) {
++			bat->present = false;
++			power_supply_changed(bat->ps);
++		}
++		return 0;
++	}
++
++	drvdata->last_level = jiffies;
++	bat->present = true;
++	bat->capacity = data[3];
++	bat->status = HID_BATTERY_REPORTED;
++	power_supply_changed(bat->ps);
++
++	return 0;
++}
++
++static int gk600_probe(struct hid_device *hdev)
++{
++	unsigned int connect_mask = HID_CONNECT_DEFAULT;
++	struct gk600_drvdata *drvdata;
++	int ret;
++
++	drvdata = devm_kzalloc_obj(&hdev->dev, *drvdata);
++	if (!drvdata)
++		return -ENOMEM;
++
++	drvdata->request = devm_kmemdup(&hdev->dev, gk600_battery_request,
++					sizeof(gk600_battery_request), GFP_KERNEL);
++	if (!drvdata->request)
++		return -ENOMEM;
++
++	drvdata->hdev = hdev;
++	INIT_DELAYED_WORK(&drvdata->battery_work, gk600_battery_work_fn);
++	hid_set_drvdata(hdev, drvdata);
++
++	ret = hid_parse(hdev);
++	if (ret)
++		return ret;
++
++	/* Let hid-input look at the vendor collection, see msi_input_mapping() */
++	if (hdev->collection[0].usage == GK600_VENDOR_USAGE)
++		connect_mask |= HID_CONNECT_HIDINPUT_FORCE;
++
++	hdev->quirks |= HID_QUIRK_INPUT_PER_APP;
++	ret = hid_hw_start(hdev, connect_mask);
++	if (ret || !gk600_get_battery(hdev))
++		return ret;
++
++	ret = hid_hw_open(hdev);
++	if (ret) {
++		hid_hw_stop(hdev);
++		return ret;
++	}
++
++	queue_delayed_work(system_freezable_power_efficient_wq, &drvdata->battery_work, HZ);
++	return 0;
++}
++
++static void gk600_remove(struct hid_device *hdev)
++{
++	struct gk600_drvdata *drvdata = hid_get_drvdata(hdev);
++
++	if (gk600_get_battery(hdev)) {
++		cancel_delayed_work_sync(&drvdata->battery_work);
++		hid_hw_close(hdev);
++	}
++	hid_hw_stop(hdev);
++}
++
++static int msi_input_mapping(struct hid_device *hdev, struct hid_input *hi,
++			     struct hid_field *field, struct hid_usage *usage,
++			     unsigned long **bit, int *max)
++{
++	if (!is_gk600(hdev) || field->application != GK600_VENDOR_USAGE)
++		return 0;
++
++	/* hid-input creates the battery from this usage. */
++	if (field->report_type != HID_INPUT_REPORT || usage->usage_index != 3)
++		return -1;
++
++	usage->hid = HID_BAT_ABSOLUTESTATEOFCHARGE;
++	return 0;
++}
++
+ static int msi_raw_event(struct hid_device *hdev, struct hid_report *report,
+ 			 u8 *data, int size)
+ {
+ 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
+ 
++	if (is_gk600(hdev))
++		return gk600_raw_event(hdev, data, size);
++
+ 	if (!drvdata || (drvdata->ep != CLAW_XINPUT_CFG_INTF_IN &&
+ 			 drvdata->ep != CLAW_DINPUT_CFG_INTF_IN))
+ 		return 0;
+@@ -1893,6 +2050,13 @@ static int msi_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		goto err_probe;
+ 	}
+ 
++	if (is_gk600(hdev)) {
++		ret = gk600_probe(hdev);
++		if (ret)
++			goto err_probe;
++		return 0;
++	}
++
+ 	ret = hid_parse(hdev);
+ 	if (ret)
+ 		goto err_probe;
+@@ -1963,6 +2127,11 @@ static void msi_remove(struct hid_device *hdev)
+ 	int ret;
+ 	u8 ep;
+ 
++	if (is_gk600(hdev)) {
++		gk600_remove(hdev);
++		return;
++	}
++
+ 	/* Safe assumption. SET_INTERFACE ioctl can't be used while driver is bound */
+ 	ret = get_endpoint_address(hdev);
+ 	if (ret <= 0)
+@@ -1993,6 +2162,9 @@ static int msi_resume(struct hid_device *hdev)
+ 	int ret;
+ 	u8 ep;
+ 
++	if (is_gk600(hdev))
++		return 0;
++
+ 	/* Safe assumption. SET_INTERFACE ioctl can't be used while driver is bound */
+ 	ret = get_endpoint_address(hdev);
+ 	if (ret <= 0)
+@@ -2024,6 +2196,9 @@ static int msi_suspend(struct hid_device *hdev, pm_message_t msg)
+ 	int ret;
+ 	u8 ep;
+ 
++	if (is_gk600(hdev))
++		return 0;
++
+ 	/* Safe assumption. SET_INTERFACE ioctl can't be used while driver is bound */
+ 	ret = get_endpoint_address(hdev);
+ 	if (ret <= 0)
+@@ -2041,6 +2216,7 @@ static const struct hid_device_id msi_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MSI_2, USB_DEVICE_ID_MSI_CLAW_DINPUT) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MSI_2, USB_DEVICE_ID_MSI_CLAW_DESKTOP) },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_MSI_2, USB_DEVICE_ID_MSI_CLAW_BIOS) },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_MSI_2, USB_DEVICE_ID_MSI_GK600_RECEIVER) },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(hid, msi_devices);
+@@ -2048,6 +2224,7 @@ MODULE_DEVICE_TABLE(hid, msi_devices);
+ static struct hid_driver msi_driver = {
+ 	.name		= "hid-msi",
+ 	.id_table	= msi_devices,
++	.input_mapping	= msi_input_mapping,
+ 	.raw_event	= msi_raw_event,
+ 	.probe		= msi_probe,
+ 	.remove		= msi_remove,
+@@ -2060,4 +2237,4 @@ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Denis Benato <denis.benato@linux.dev>");
+ MODULE_AUTHOR("Zhouwang Huang <honjow311@gmail.com>");
+ MODULE_AUTHOR("Derek J. Clark <derekjohn.clark@gmail.com>");
+-MODULE_DESCRIPTION("HID driver for MSI Claw Handheld PC gamepads");
++MODULE_DESCRIPTION("HID driver for MSI Claw Handheld PC gamepads and MSI keyboards");
+
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261229-hid-msi-gk600-battery-5c3e499a73a1
+
+Best regards,
+--  
+Umut Çağan DEMİRER <umutcagand@protonmail.com>
+
+

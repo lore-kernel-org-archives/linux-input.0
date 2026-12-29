@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514860;
-	b=CZgRyAuUQLcDkk8xw1wyJwpWLF9WlHZniLz4BJ/sHGZu77vSF7uuQZy23ahTSimupZ57
-	 PEk8NTXveOl7tR+T6x325x0/oatorYXE50Q9kSJwBLYHhtoGy2YIAhXB9vLOzuIxMylD3
-	 69/pcRYUTAzbodnIwUg++QX/9DEBwfXOVbBIFsWSMHpZzXw3swJceo/K20VfJj4y4xRS1
-	 8kmzXP7vLEexq4+X/0cP3geSVVGj0NP+IvUbxihGrWpgRP69QiqLk4EPug4YsnzOhtglg
-	 cjX9utIU+fH4y1IB0qlHI9TZtMpvGHAthSuG7kijbtTnQgAUiwK5jz44JzwxWQVvL0A==
+	t=1798518235;
+	b=krLLinJ8HbkrcG4t+a6urcuedRsewsAsaTdX1EcS0nKHMdWiHtQUa0Kzj8tOKFW9ntNj
+	 chNyn2fQpgZ8Kqm/Jx3Gj+RM5PJqrihanXYtBdzhgFTgdprfsyNIsV34hubeCypVBghH2
+	 01lYZYwnuWZpqzZRhuTmSD9mjUEzyGOWBjuQQsjhocJyGW8wCSoSI123vsx2ljbqjYzks
+	 cBtGhReShaEqcy45g44mLHbyo7FEPlz9RmTpysCMsIG4DSTZgVq3i5YlqrRveRQ0ljLeo
+	 Q7GcRWSiwzkm9rse++VCeAhggNrgWFjnvGf93HW9SoUwtloR2s/XLapOsbF7xofAB5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514860;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=an/B+a8LXn4ObwEn7OAjO1CEO8bAjvCoATIqyMQpd0Q=;
-	b=ooTQdbbBwKfwwPlCiFh70RzIV6kWaIAn01CkYUGg0MdO69tYaIi0AGqyBChBh99D/PIU
-	 IaGayAszxRMshAlDJ83HJO1VBMZ2hsiWfG9vn3WOsl3/SCA86NRmPlORUpbFYty75B9+n
-	 Wv1HywGVcWbS3xwSUhAWz7sw3XbkFbSCv46Q4Glv4KixqGdhSwwIHpkPVVx78uTTwDmrZ
-	 cfYt/Cu+Kvk0jogvB2qyh+olR8sUROp+4bDu4aitAFDJm4/gCAYWHFIgRf0BjLRy8S4iZ
-	 tPZuT4SvYRRhLHr5tNzEccQsCFugoh0UyAQS8ColHkLDEB1KNZ78hMZ7mq+YuAuIR0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798518235;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+	b=DFqPkrG/KzlP/pJQYkJA06Mc1KiMKsjPj/kNIEs7V7dZ9qZElGoeaAJeaMYchl50EYDv
+	 Us50hywzJoY7jn61Dn0jG9ZE9HxxkpoG0EywUO+vXCrihLEJSbs8JEqpQxsXqvgvqTV1H
+	 X3AAYM0DMjds15G8kHw8ymUvqbSQ9ifUWqQtkgvgpEvV4hk2uSJPWcECMT75roMqrJvje
+	 ovVLDBsH15x8SLxQvBZNTBK5x37Byzen8x3r8scwmKoJGgCi+sLrn9tWeycYC0ujg1LBO
+	 JIk8FWq/9epodTfrcDt+R3GlOP38XU7pzJAFbNGiDzjaNmMkHDkcDJOPlXIqM1n9vXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.78
-Received: from mail-oo1-f78.google.com (mail-oo1-f78.google.com [209.85.161.78])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKXcz11d;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C760606A682
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 03:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C760606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f78.google.com with SMTP id 006d021491bc7-71dfacfe8b8so6470157eaf.1
-        for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 19:27:39 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC7F606A335
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 04:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC7F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKXcz11d
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38af265f23cso13029583eec.1
+        for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 20:23:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798518234; x=1799123034; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+        b=NKXcz11dd9OCW197peitMu+6FoWerKyQq/N73xV5/BAa0GCkL732oz5Q0KXgKY3nL0
+         w3jOn4dmXR45bVJ0Ma8vNL8nHqgk76Ws5eZWT441LUsXGr/xlNn9eOzxXwPAqPb0vgog
+         qbSeOdMjuFuE7WWEuYzeCNDcYEYihBOlgqoxMazmWmd/GOt6ewHMIHkqRXAO3pcTBai8
+         5PmDh3IDUMOCNJhAQLVrP5e7oTcffM9Zjq/jefcDR5OnIfASybeQ7V/OB+s7Iys0HVNO
+         YFjipBBwzQ/Scmvggc7LG8iGPW4ftrm5ktC1e+QYqgXdoPfLe6/gRnVhzJ+Ha+sV7nGC
+         8wvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798514859; x=1799119659;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=an/B+a8LXn4ObwEn7OAjO1CEO8bAjvCoATIqyMQpd0Q=;
-        b=mUEI3N3vgmv+uQdaIWZxzbiBpyRGYkQQyNBClEO4qRbIJpjvnM2KXsmT6dpgZkFC+1
-         AbZEyP/aFWh33gRcHCZNZzQBRvFoTerbqUwvJhQFxs9Gr67etxxCmsuAeO3GpHSQXcEQ
-         Xdefm9OxuZcEgyqgROFfFCYoDkaKFSUUVkxAOJtKRR28b6bNOs99hgVAfOfeU5Av66Mh
-         VPrjKZinYmtJKttb6hv9YpA1pmOsS+kxgoueaF2ocIHTqlV4wQaVyZm/LS9iLmGxgj/G
-         FnSaIwq9mZIlUQwyybOhjaub3apLjKTAtgwyjnmqRjVqu37yza9OCRVIjmtQ5Yk5bFtC
-         LyQA==
-X-Forwarded-Encrypted: i=1; AL+hErG2h+soZrbVnrfgdpIg5Qs6SYG+As5E89Tv4nXyZ4w0LUqoxqiWu6T2ufvgtkw6dS/JjCzFskJwO3BNuQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHieQIbYZJAWqtkkNoYLAIfI30D5Z5rQJ4QYTmc8YXchdylFzZL
-	6Bo3Mf77UxZPvhmn16OJvU34ej11E+J0pbP3Cd2ZaI3sQtQWu5XnWh+nPZw61BXVEdVdWbSf+qN
-	wada+VgGlRScZ7u5kUUBeXP8Xjm7/UXlgH0Ohc8NKVIAHP93jMVHH380kbns=
+        d=1e100.net; s=20260707; t=1798518234; x=1799123034;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+        b=cAjQxeVOWtYcC0oLJ1JwFrZLZaiUZnzjr2EfQCU5/KpW59ssJFZZRr1MGsodMYcEgm
+         j5t513FhxOvOAyy6Y3TNUtjkwLFI8OCzmJ0QyX6kktw5wGc8enxn+LYBaZgRFGOte5oA
+         1ZKh8FIxcmSo26M22zyp0n/sxqCfQROoXuAvwa6ZXBN8JVsuBMsYg7Q0lsbr5SsRmO/Y
+         aH15jmh/lOCmGLQY16is9hA+UVYw2xP+M3LFcrcb5MIMpsnClT6vHHvH96sy4Rwapod7
+         JaNMt6PQfqEh/gt03M0TUDVOxMuQpzLkr6mmFCYIUpU2GfRGgmPpCMvKdthlYHfjFHzP
+         /D+w==
+X-Forwarded-Encrypted: i=1; AL+hErHS+SyaWoyqx56HIAxiJzgoxgrQbx9p4nYBsWesC5GqQB2VdIb2yjk2PQVhbykIvg5mabwUu+3w9s68EA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWed+bOpDsEPOovIr0i+IPT0eMYiK8BGhT29Rokt90HjA2A4Vg
+	zkzcpD5Q463QYGUL2h/oe7E8sAOSHhhOzYjGGEOTVTGc7hO29Xe8PAtt
+X-Gm-Gg: AZFdTZdRmC0bBgckG8TD9O6GUukPZ4sVxkw3K9Usu0zLp/aYoYadvqWBs5hLMaOs36L
+	I/3dTVAJVOqPn5kRmpQQPYH/D5di7/GMDMNBQVp3KZp9r62MKXp0dyZ9Fhf/0xt0DsCrQireVaA
+	nkR1IsZ7TUFFakzlvIauoCeUN4GZLJnlFcQxw9h+QvTqXVmIRPhdM4lIS5g+DJ6DUh7WA5zQGKf
+	k/xNhqiWeZOEmPJw6UkaUaq0K6EnEaqRucrPBT5Mq1qPqYlp5EPTCJy/NCeeg+wz2xdLbsnzt7y
+	/yVn2KqpGXgXditNHrIf8Uyjtc0O0jH3++a4RUalrd/EJwn95HFsA7ixeaGLFW+grrZXQVPSD4v
+	7q1tqS2l08S1Bib63YjIYsqer2K27wmDNzhGuKhgr3iuukoxg10G306hxYhvxMvA18vEI/3ed+T
+	irAdqgnwpNZnB/uua8OX84soXmiaUGlHCJkiHJuiDKtYGxUDGjYMc35iwXjp1EFtTH2IVA3fP6v
+	GQNCiQxIEAykr2ucr44fXeNNfm+mT+o+vmLcsuuP5P/wg/JSdVuQQe747h+4/u35XkHeGUPcUAq
+	70LRKDSxppUzpAu53WNHrhAGXrWeEvdxIbZYG2WE4PoyWRVfAtyu1k1s/TIJ0tuagckjSWqru03
+	r6rybE04udpmopO18vyoQrnINQwe9H56NG+KPP3RDPS6B94CjSq+emU/ZaJlRXI/pkqmczNlfh5
+	RWBqtkIc4kOr2USuh/7Hrw0L4WdJo0z/RuOOTAGQlkiw==
+X-Received: by 2002:a05:7300:a90c:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38b142e5dacmr33818965eec.0.1798518234404;
+        Mon, 28 Dec 2026 20:23:54 -0800 (PST)
+Received: from kdev.multipass (mx-ll-183.88.46-196.dynamic.3bb.co.th. [183.88.46.196])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm73197282eec.15.2026.12.28.20.23.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 20:23:53 -0800 (PST)
+From: Nichakul Cheevachukiat <nckcvckforwork@gmail.com>
+To: ammarnegm2023@gmail.com
+Cc: dmitry.torokhov@gmail.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	syzbot+1e2ef9bcb29af666b2e6@syzkaller.appspotmail.com,
+	syzbot+f8a0f50ead274d8516d3@syzkaller.appspotmail.com
+Subject: Re: [PATCH] Input: atkbd - disable event_work before unregistering input device
+Date: Tue, 29 Dec 2026 11:23:48 +0700
+Message-ID: <20261229042348.2413-1-nckcvckforwork@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216143800.461-1-ammarnegm2023@gmail.com>
+References: <20261216143800.461-1-ammarnegm2023@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,552 +103,20 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:a0e:b0:742:a940:5b50 with SMTP id
- 006d021491bc7-742a94fbfc6mr8863118eaf.64.1798514859110; Mon, 28 Dec 2026
- 19:27:39 -0800 (PST)
-Date: Mon, 28 Dec 2026 19:27:39 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b3328ab.c835f8c0.2fdb71.0034.GAE@google.com>
-Subject: [syzbot] [input?] BUG: sleeping function called from invalid context
- in roccat_report_event
-From: syzbot <syzbot+43e24a1b51c50bb61dbf@syzkaller.appspotmail.com>
-To: bentiss@kernel.org, imv4bel@gmail.com, jikos@kernel.org, jkosina@suse.cz, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-usb@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Hi,
 
-syzbot found the following issue on:
+I tested this patch on mainline 19ccdec18fd3
+(v7.4-20033-g19ccdec18fd3) in a QEMU VM with 8 vCPUs and 8 GB RAM,
+with KASAN (generic) and lockdep (CONFIG_PROVE_LOCKING) enabled,
+using the syzbot C reproducer for extid=1e2ef9bcb29af666b2e6.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=13973e87580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=1f067a19bb108964
-dashboard link: https://syzkaller.appspot.com/bug?extid=43e24a1b51c50bb61dbf
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=17973e87580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=135af1ff980000
+Without the patch, the reproducer triggered "KASAN:
+slab-use-after-free Read in atkbd_set_repeat_rate" on the first run
+(1 of 1).
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/908fe3fbc420/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/acde65ee9bcf/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/14df656ef873/bzImage-a79543c1.xz
+With the patch, I ran the reproducer 20 times: no KASAN report and
+no lockdep warning.
 
-The issue was bisected by AI to:
-
-commit cacdb14b1c8d3804a3a7d31773bc7569837b71a4
-Author: Hyunwoo Kim <imv4bel@gmail.com>
-Date:   Sun Sep 4 19:31:15 2022 +0000
-
-    HID: roccat: Fix use-after-free in roccat_read()
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=108d9229-5f99-472a-b03c-0d737bc70f7c
-
-AI-generated root cause summary:
-roccat_report_event() in drivers/hid/hid-roccat.c is invoked from
-interrupt/softirq context via USB HID URB completion handlers (such as
-hid_ctrl() -> __hid_input_report() -> savu_raw_event() ->
-savu_report_to_chrdev()), yet it calls mutex_lock() on device->readers_lock and
-device->cbuf_lock. Although roccat_report_event() uses GFP_ATOMIC for kmemdup()
-and is explicitly documented as being called from an interrupt handler, struct
-mutex cannot be acquired in atomic context because contention causes the caller
-to sleep. Calling mutex_lock() in softirq/IRQ context triggers the "sleeping
-function called from invalid context" / lockdep invalid wait context bugs and
-can cause deadlocks or "scheduling while atomic" crashes when contended.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=43e24a1b51c50bb61dbf
-
-AI patch candidate, your feedback is welcome:
-HID: roccat: avoid sleeping locks in roccat_report_event()
-https://lore.kernel.org/all/2009bfd0-b980-49c2-8715-792fb60ddde3@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+43e24a1b51c50bb61dbf@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: cacdb14b1c8d ("HID: roccat: Fix use-after-free in roccat_read()")
-
-BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 5852, name: syz.1.17
-preempt_count: 101, expected: 0
-RCU nest depth: 0, expected: 0
-locks held by syz.1.17/5852: 0, on CPU#1
-irq event stamp: 1417
-hardirqs last  enabled at (1416): [<ffffffff8c36c120>] __raw_spin_unlock_irqrestore include/linux/spinlock_api_smp.h:210 [inline]
-hardirqs last  enabled at (1416): [<ffffffff8c36c120>] _raw_spin_unlock_irqrestore+0x30/0x80 kernel/locking/spinlock.c:221
-hardirqs last disabled at (1417): [<ffffffff8c36be0a>] __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:153 [inline]
-hardirqs last disabled at (1417): [<ffffffff8c36be0a>] _raw_spin_lock_irqsave+0x1a/0x60 kernel/locking/spinlock.c:181
-softirqs last  enabled at (1362): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last  enabled at (1362): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last  enabled at (1362): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-softirqs last disabled at (1413): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last disabled at (1413): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last disabled at (1413): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-Preemption disabled at:
-[<ffffffff8c3535dd>] __schedule_loop kernel/sched/core.c:7580 [inline]
-[<ffffffff8c3535dd>] schedule+0x15d/0x2b0 kernel/sched/core.c:7596
-CPU: 1 UID: 0 PID: 5852 Comm: syz.1.17 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <IRQ>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- __might_resched+0x36a/0x4c0 kernel/sched/core.c:9324
- __mutex_lock_common kernel/locking/mutex.c:623 [inline]
- __mutex_lock+0x117/0x15a0 kernel/locking/mutex.c:821
- roccat_report_event+0xb3/0x3f0 drivers/hid/hid-roccat.c:284
- savu_report_to_chrdev drivers/hid/hid-roccat-savu.c:168 [inline]
- savu_raw_event+0x21f/0x340 drivers/hid/hid-roccat-savu.c:189
- __hid_input_report+0x41c/0x580 drivers/hid/hid-core.c:2174
- hid_ctrl+0x204/0x580 drivers/hid/usbhid/hid-core.c:485
- __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657
- dummy_timer+0xa9a/0x4ce0 drivers/usb/gadget/udc/dummy_hcd.c:2051
- __run_hrtimer kernel/time/hrtimer.c:2109 [inline]
- __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2166
- hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2183
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:817
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1073 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1073
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:native_save_fl arch/x86/include/asm/irqflags.h:26 [inline]
-RIP: 0010:arch_local_save_flags arch/x86/include/asm/irqflags.h:109 [inline]
-RIP: 0010:arch_irqs_disabled arch/x86/include/asm/irqflags.h:151 [inline]
-RIP: 0010:__schedule+0x2ca/0x5c80 kernel/sched/core.c:7350
-Code: c1 e8 03 42 0f b6 04 28 84 c0 0f 85 b3 1c 00 00 83 3d e9 7c ab 05 02 0f 84 78 16 00 00 0f 1f 44 00 00 4d 8d a6 80 6c 10 95 9c <58> fa a9 00 02 00 00 74 05 e8 68 0e 9e f5 31 ff 83 7c 24 20 00 40
-RSP: 0018:ffffc90002d7f498 EFLAGS: 00000293
-RAX: 0000000000000000 RBX: ffff88802d784a38 RCX: 8000000000000001
-RDX: 0000000000000001 RSI: ffffffff8eb59abc RDI: ffffffff8cb079c0
-RBP: ffffc90002d7f698 R08: ffffffff91e055bf R09: 1ffffffff23c0ab7
-R10: dffffc0000000000 R11: fffffbfff23c0ab8 R12: ffff8880b833cc80
-R13: dffffc0000000000 R14: ffff888123236000 R15: 1ffff920005afeb8
- __schedule_loop kernel/sched/core.c:7581 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7596
- schedule_timeout+0xc0/0x2c0 kernel/time/sleep_timeout.c:75
- do_wait_for_common kernel/sched/completion.c:100 [inline]
- __wait_for_common+0x3d7/0x700 kernel/sched/completion.c:121
- wait_for_common kernel/sched/completion.c:132 [inline]
- wait_for_completion_interruptible+0x1f/0x40 kernel/sched/completion.c:221
- raw_process_ep0_io+0x39c/0x9f0 drivers/usb/gadget/legacy/raw_gadget.c:736
- raw_ioctl_ep0_write drivers/usb/gadget/legacy/raw_gadget.c:767 [inline]
- raw_ioctl+0x254f/0x41c0 drivers/usb/gadget/legacy/raw_gadget.c:1313
- __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
- __ia32_compat_sys_ioctl+0x5ea/0x950 fs/ioctl.c:645
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf700ef8c
-Code: 90 85 d2 74 0a 89 ce 81 e6 ff 0f 00 00 89 32 85 c0 74 05 c1 e9 0c 89 08 31 c0 5e 5d c3 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 58 b8
-RSP: 002b:00000000f68034a4 EFLAGS: 00000206 ORIG_RAX: 0000000000000036
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 0000000040085503
-RDX: 00000000f68034e8 RSI: 00000000f73e2ff4 RDI: 00000000f68034f4
-RBP: 00000000f68034f0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000206 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-
-=============================
-[ BUG: Invalid wait context ]
-syzkaller #0 Tainted: G        W           
------------------------------
-syz.1.17/5852 is trying to lock:
-ffff88807f8400e8 (&device->readers_lock){....}-{4:4}, at: roccat_report_event+0xb3/0x3f0 drivers/hid/hid-roccat.c:284
-other info that might help us debug this:
-context-{3:3}
-locks held by syz.1.17/5852: 0, on CPU#1
-stack backtrace:
-CPU: 1 UID: 0 PID: 5852 Comm: syz.1.17 Tainted: G        W            syzkaller #0 PREEMPT(full) 
-Tainted: [W]=WARN
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <IRQ>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_lock_invalid_wait_context kernel/locking/lockdep.c:4870 [inline]
- check_wait_context kernel/locking/lockdep.c:4942 [inline]
- __lock_acquire+0xf5b/0x2de0 kernel/locking/lockdep.c:5234
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
- roccat_report_event+0xb3/0x3f0 drivers/hid/hid-roccat.c:284
- savu_report_to_chrdev drivers/hid/hid-roccat-savu.c:168 [inline]
- savu_raw_event+0x21f/0x340 drivers/hid/hid-roccat-savu.c:189
- __hid_input_report+0x41c/0x580 drivers/hid/hid-core.c:2174
- hid_ctrl+0x204/0x580 drivers/hid/usbhid/hid-core.c:485
- __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657
- dummy_timer+0xa9a/0x4ce0 drivers/usb/gadget/udc/dummy_hcd.c:2051
- __run_hrtimer kernel/time/hrtimer.c:2109 [inline]
- __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2166
- hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2183
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:817
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1073 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1073
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:native_save_fl arch/x86/include/asm/irqflags.h:26 [inline]
-RIP: 0010:arch_local_save_flags arch/x86/include/asm/irqflags.h:109 [inline]
-RIP: 0010:arch_irqs_disabled arch/x86/include/asm/irqflags.h:151 [inline]
-RIP: 0010:__schedule+0x2ca/0x5c80 kernel/sched/core.c:7350
-Code: c1 e8 03 42 0f b6 04 28 84 c0 0f 85 b3 1c 00 00 83 3d e9 7c ab 05 02 0f 84 78 16 00 00 0f 1f 44 00 00 4d 8d a6 80 6c 10 95 9c <58> fa a9 00 02 00 00 74 05 e8 68 0e 9e f5 31 ff 83 7c 24 20 00 40
-RSP: 0018:ffffc90002d7f498 EFLAGS: 00000293
-RAX: 0000000000000000 RBX: ffff88802d784a38 RCX: 8000000000000001
-RDX: 0000000000000001 RSI: ffffffff8eb59abc RDI: ffffffff8cb079c0
-RBP: ffffc90002d7f698 R08: ffffffff91e055bf R09: 1ffffffff23c0ab7
-R10: dffffc0000000000 R11: fffffbfff23c0ab8 R12: ffff8880b833cc80
-R13: dffffc0000000000 R14: ffff888123236000 R15: 1ffff920005afeb8
- __schedule_loop kernel/sched/core.c:7581 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7596
- schedule_timeout+0xc0/0x2c0 kernel/time/sleep_timeout.c:75
- do_wait_for_common kernel/sched/completion.c:100 [inline]
- __wait_for_common+0x3d7/0x700 kernel/sched/completion.c:121
- wait_for_common kernel/sched/completion.c:132 [inline]
- wait_for_completion_interruptible+0x1f/0x40 kernel/sched/completion.c:221
- raw_process_ep0_io+0x39c/0x9f0 drivers/usb/gadget/legacy/raw_gadget.c:736
- raw_ioctl_ep0_write drivers/usb/gadget/legacy/raw_gadget.c:767 [inline]
- raw_ioctl+0x254f/0x41c0 drivers/usb/gadget/legacy/raw_gadget.c:1313
- __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
- __ia32_compat_sys_ioctl+0x5ea/0x950 fs/ioctl.c:645
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf700ef8c
-Code: 90 85 d2 74 0a 89 ce 81 e6 ff 0f 00 00 89 32 85 c0 74 05 c1 e9 0c 89 08 31 c0 5e 5d c3 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 58 b8
-RSP: 002b:00000000f68034a4 EFLAGS: 00000206 ORIG_RAX: 0000000000000036
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 0000000040085503
-RDX: 00000000f68034e8 RSI: 00000000f73e2ff4 RDI: 00000000f68034f4
-RBP: 00000000f68034f0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000206 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 5852, name: syz.1.17
-preempt_count: 101, expected: 0
-RCU nest depth: 0, expected: 0
-INFO: lockdep is turned off.
-irq event stamp: 1417
-hardirqs last  enabled at (1416): [<ffffffff8c36c120>] __raw_spin_unlock_irqrestore include/linux/spinlock_api_smp.h:210 [inline]
-hardirqs last  enabled at (1416): [<ffffffff8c36c120>] _raw_spin_unlock_irqrestore+0x30/0x80 kernel/locking/spinlock.c:221
-hardirqs last disabled at (1417): [<ffffffff8c36be0a>] __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:153 [inline]
-hardirqs last disabled at (1417): [<ffffffff8c36be0a>] _raw_spin_lock_irqsave+0x1a/0x60 kernel/locking/spinlock.c:181
-softirqs last  enabled at (1362): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last  enabled at (1362): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last  enabled at (1362): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-softirqs last disabled at (1413): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last disabled at (1413): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last disabled at (1413): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-Preemption disabled at:
-[<ffffffff8c3535dd>] __schedule_loop kernel/sched/core.c:7580 [inline]
-[<ffffffff8c3535dd>] schedule+0x15d/0x2b0 kernel/sched/core.c:7596
-CPU: 1 UID: 0 PID: 5852 Comm: syz.1.17 Tainted: G        W            syzkaller #0 PREEMPT(full) 
-Tainted: [W]=WARN
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <IRQ>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- __might_resched+0x36a/0x4c0 kernel/sched/core.c:9324
- __mutex_lock_common kernel/locking/mutex.c:623 [inline]
- __mutex_lock+0x117/0x15a0 kernel/locking/mutex.c:821
- roccat_report_event+0xc6/0x3f0 drivers/hid/hid-roccat.c:285
- savu_report_to_chrdev drivers/hid/hid-roccat-savu.c:168 [inline]
- savu_raw_event+0x21f/0x340 drivers/hid/hid-roccat-savu.c:189
- __hid_input_report+0x41c/0x580 drivers/hid/hid-core.c:2174
- hid_ctrl+0x204/0x580 drivers/hid/usbhid/hid-core.c:485
- __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657
- dummy_timer+0xa9a/0x4ce0 drivers/usb/gadget/udc/dummy_hcd.c:2051
- __run_hrtimer kernel/time/hrtimer.c:2109 [inline]
- __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2166
- hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2183
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:817
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1073 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1073
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:native_save_fl arch/x86/include/asm/irqflags.h:26 [inline]
-RIP: 0010:arch_local_save_flags arch/x86/include/asm/irqflags.h:109 [inline]
-RIP: 0010:arch_irqs_disabled arch/x86/include/asm/irqflags.h:151 [inline]
-RIP: 0010:__schedule+0x2ca/0x5c80 kernel/sched/core.c:7350
-Code: c1 e8 03 42 0f b6 04 28 84 c0 0f 85 b3 1c 00 00 83 3d e9 7c ab 05 02 0f 84 78 16 00 00 0f 1f 44 00 00 4d 8d a6 80 6c 10 95 9c <58> fa a9 00 02 00 00 74 05 e8 68 0e 9e f5 31 ff 83 7c 24 20 00 40
-RSP: 0018:ffffc90002d7f498 EFLAGS: 00000293
-RAX: 0000000000000000 RBX: ffff88802d784a38 RCX: 8000000000000001
-RDX: 0000000000000001 RSI: ffffffff8eb59abc RDI: ffffffff8cb079c0
-RBP: ffffc90002d7f698 R08: ffffffff91e055bf R09: 1ffffffff23c0ab7
-R10: dffffc0000000000 R11: fffffbfff23c0ab8 R12: ffff8880b833cc80
-R13: dffffc0000000000 R14: ffff888123236000 R15: 1ffff920005afeb8
- __schedule_loop kernel/sched/core.c:7581 [inline]
- schedule+0x164/0x2b0 kernel/sched/core.c:7596
- schedule_timeout+0xc0/0x2c0 kernel/time/sleep_timeout.c:75
- do_wait_for_common kernel/sched/completion.c:100 [inline]
- __wait_for_common+0x3d7/0x700 kernel/sched/completion.c:121
- wait_for_common kernel/sched/completion.c:132 [inline]
- wait_for_completion_interruptible+0x1f/0x40 kernel/sched/completion.c:221
- raw_process_ep0_io+0x39c/0x9f0 drivers/usb/gadget/legacy/raw_gadget.c:736
- raw_ioctl_ep0_write drivers/usb/gadget/legacy/raw_gadget.c:767 [inline]
- raw_ioctl+0x254f/0x41c0 drivers/usb/gadget/legacy/raw_gadget.c:1313
- __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
- __ia32_compat_sys_ioctl+0x5ea/0x950 fs/ioctl.c:645
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x28a/0x6d0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x33/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf700ef8c
-Code: 90 85 d2 74 0a 89 ce 81 e6 ff 0f 00 00 89 32 85 c0 74 05 c1 e9 0c 89 08 31 c0 5e 5d c3 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 58 b8
-RSP: 002b:00000000f68034a4 EFLAGS: 00000206 ORIG_RAX: 0000000000000036
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 0000000040085503
-RDX: 00000000f68034e8 RSI: 00000000f73e2ff4 RDI: 00000000f68034f4
-RBP: 00000000f68034f0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000206 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 0, name: swapper/1
-preempt_count: 101, expected: 0
-RCU nest depth: 0, expected: 0
-INFO: lockdep is turned off.
-irq event stamp: 313826
-hardirqs last  enabled at (313825): [<ffffffff81bab9cc>] class_irqsave_destructor include/linux/irqflags.h:268 [inline]
-hardirqs last  enabled at (313825): [<ffffffff81bab9cc>] tick_nohz_idle_exit+0x29c/0x730 kernel/time/tick-sched.c:1430
-hardirqs last disabled at (313826): [<ffffffff8c34dac8>] __schedule+0x2d8/0x5c80 kernel/sched/core.c:7350
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-softirqs last disabled at (313811): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last disabled at (313811): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last disabled at (313811): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-Preemption disabled at:
-[<ffffffff82460bc5>] __free_frozen_pages+0x7e5/0xe10 mm/page_alloc.c:3015
-CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G        W            syzkaller #0 PREEMPT(full) 
-Tainted: [W]=WARN
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <IRQ>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- __might_resched+0x36a/0x4c0 kernel/sched/core.c:9324
- __mutex_lock_common kernel/locking/mutex.c:623 [inline]
- __mutex_lock+0x117/0x15a0 kernel/locking/mutex.c:821
- roccat_report_event+0xb3/0x3f0 drivers/hid/hid-roccat.c:284
- savu_report_to_chrdev drivers/hid/hid-roccat-savu.c:168 [inline]
- savu_raw_event+0x21f/0x340 drivers/hid/hid-roccat-savu.c:189
- __hid_input_report+0x41c/0x580 drivers/hid/hid-core.c:2174
- hid_ctrl+0x204/0x580 drivers/hid/usbhid/hid-core.c:485
- __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657
- dummy_timer+0xa9a/0x4ce0 drivers/usb/gadget/udc/dummy_hcd.c:2051
- __run_hrtimer kernel/time/hrtimer.c:2109 [inline]
- __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2166
- hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2183
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:817
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1073 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1073
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:pv_native_safe_halt+0xf/0x20 arch/x86/kernel/paravirt.c:64
-Code: 6b 86 02 e9 83 0a 03 00 cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 66 90 0f 00 2d 03 a0 15 00 fb f4 <c3> cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 90 90 90 90 90
-RSP: 0018:ffffc900001d7e40 EFLAGS: 00000246
-RAX: ffff888123236000 RBX: ffffffff819d4870 RCX: 8000000000000001
-RDX: 0000000000000001 RSI: ffffffff8cb079a0 RDI: ffffffff819d4870
-RBP: ffffc900001d7f10 R08: ffff8880b8333fdb R09: 1ffff110170667fb
-R10: dffffc0000000000 R11: ffffed10170667fc R12: 0000000000000000
-R13: 1ffff11003a67000 R14: 1ffff9200003afd0 R15: dffffc0000000000
- arch_safe_halt arch/x86/kernel/process.c:767 [inline]
- default_idle+0x9/0x20 arch/x86/kernel/process.c:768
- default_idle_call+0x72/0xb0 kernel/sched/idle.c:122
- cpuidle_idle_call kernel/sched/idle.c:201 [inline]
- do_idle+0x2e0/0x540 kernel/sched/idle.c:364
- cpu_startup_entry+0x43/0x60 kernel/sched/idle.c:467
- start_secondary+0x101/0x110 arch/x86/kernel/smpboot.c:312
- common_startup_64+0x13e/0x157
- </TASK>
-BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 0, name: swapper/1
-preempt_count: 101, expected: 0
-RCU nest depth: 0, expected: 0
-INFO: lockdep is turned off.
-irq event stamp: 313826
-hardirqs last  enabled at (313825): [<ffffffff81bab9cc>] class_irqsave_destructor include/linux/irqflags.h:268 [inline]
-hardirqs last  enabled at (313825): [<ffffffff81bab9cc>] tick_nohz_idle_exit+0x29c/0x730 kernel/time/tick-sched.c:1430
-hardirqs last disabled at (313826): [<ffffffff8c34dac8>] __schedule+0x2d8/0x5c80 kernel/sched/core.c:7350
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-softirqs last disabled at (313811): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last disabled at (313811): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last disabled at (313811): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-Preemption disabled at:
-[<ffffffff82460bc5>] __free_frozen_pages+0x7e5/0xe10 mm/page_alloc.c:3015
-CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G        W            syzkaller #0 PREEMPT(full) 
-Tainted: [W]=WARN
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <IRQ>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- __might_resched+0x36a/0x4c0 kernel/sched/core.c:9324
- __mutex_lock_common kernel/locking/mutex.c:623 [inline]
- __mutex_lock+0x117/0x15a0 kernel/locking/mutex.c:821
- roccat_report_event+0xb3/0x3f0 drivers/hid/hid-roccat.c:284
- savu_report_to_chrdev drivers/hid/hid-roccat-savu.c:168 [inline]
- savu_raw_event+0x21f/0x340 drivers/hid/hid-roccat-savu.c:189
- __hid_input_report+0x41c/0x580 drivers/hid/hid-core.c:2174
- hid_ctrl+0x204/0x580 drivers/hid/usbhid/hid-core.c:485
- __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657
- dummy_timer+0xa9a/0x4ce0 drivers/usb/gadget/udc/dummy_hcd.c:2051
- __run_hrtimer kernel/time/hrtimer.c:2109 [inline]
- __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2166
- hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2183
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:817
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1073 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1073
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:pv_native_safe_halt+0xf/0x20 arch/x86/kernel/paravirt.c:64
-Code: 6b 86 02 e9 83 0a 03 00 cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 66 90 0f 00 2d 03 a0 15 00 fb f4 <c3> cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 90 90 90 90 90
-RSP: 0018:ffffc900001d7e40 EFLAGS: 00000246
-RAX: ffff888123236000 RBX: ffffffff819d4870 RCX: 8000000000000001
-RDX: 0000000000000001 RSI: ffffffff8cb079a0 RDI: ffffffff819d4870
-RBP: ffffc900001d7f10 R08: ffff8880b8333fdb R09: 1ffff110170667fb
-R10: dffffc0000000000 R11: ffffed10170667fc R12: 0000000000000000
-R13: 1ffff11003a67000 R14: 1ffff9200003afd0 R15: dffffc0000000000
- arch_safe_halt arch/x86/kernel/process.c:767 [inline]
- default_idle+0x9/0x20 arch/x86/kernel/process.c:768
- default_idle_call+0x72/0xb0 kernel/sched/idle.c:122
- cpuidle_idle_call kernel/sched/idle.c:201 [inline]
- do_idle+0x2e0/0x540 kernel/sched/idle.c:364
- cpu_startup_entry+0x43/0x60 kernel/sched/idle.c:467
- start_secondary+0x101/0x110 arch/x86/kernel/smpboot.c:312
- common_startup_64+0x13e/0x157
- </TASK>
-BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 0, name: swapper/1
-preempt_count: 101, expected: 0
-RCU nest depth: 0, expected: 0
-INFO: lockdep is turned off.
-irq event stamp: 313826
-hardirqs last  enabled at (313825): [<ffffffff81bab9cc>] class_irqsave_destructor include/linux/irqflags.h:268 [inline]
-hardirqs last  enabled at (313825): [<ffffffff81bab9cc>] tick_nohz_idle_exit+0x29c/0x730 kernel/time/tick-sched.c:1430
-hardirqs last disabled at (313826): [<ffffffff8c34dac8>] __schedule+0x2d8/0x5c80 kernel/sched/core.c:7350
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last  enabled at (313820): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-softirqs last disabled at (313811): [<ffffffff8189eaae>] __do_softirq kernel/softirq.c:703 [inline]
-softirqs last disabled at (313811): [<ffffffff8189eaae>] invoke_softirq kernel/softirq.c:542 [inline]
-softirqs last disabled at (313811): [<ffffffff8189eaae>] __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
-Preemption disabled at:
-[<ffffffff82460bc5>] __free_frozen_pages+0x7e5/0xe10 mm/page_alloc.c:3015
-CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G        W            syzkaller #0 PREEMPT(full) 
-Tainted: [W]=WARN
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <IRQ>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- __might_resched+0x36a/0x4c0 kernel/sched/core.c:9324
- __mutex_lock_common kernel/locking/mutex.c:623 [inline]
- __mutex_lock+0x117/0x15a0 kernel/locking/mutex.c:821
- roccat_report_event+0xb3/0x3f0 drivers/hid/hid-roccat.c:284
- savu_report_to_chrdev drivers/hid/hid-roccat-savu.c:168 [inline]
- savu_raw_event+0x21f/0x340 drivers/hid/hid-roccat-savu.c:189
- __hid_input_report+0x41c/0x580 drivers/hid/hid-core.c:2174
- hid_ctrl+0x204/0x580 drivers/hid/usbhid/hid-core.c:485
- __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657
- dummy_timer+0xa9a/0x4ce0 drivers/usb/gadget/udc/dummy_hcd.c:2051
- __run_hrtimer kernel/time/hrtimer.c:2109 [inline]
- __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2166
- hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2183
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:817
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1073 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1073
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:pv_native_safe_halt+0xf/0x20 arch/x86/kernel/paravirt.c:64
-Code: 6b 86 02 e9 83 0a 03 00 cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 66 90 0f 00 2d 03 a0 15 00 fb f4 <c3> cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 90 90 90 90 90
-RSP: 0018:ffffc900001d7e40 EFLAGS: 00000246
-RAX: ffff888123236000 RBX: ffffffff819d4870 RCX: 8000000000000001
-RDX: 0000000000000001 RSI: ffffffff8cb079a0 RDI: ffffffff819d4870
-RBP: ffffc900001d7f10 R08: ffff8880b8333fdb R09: 1ffff110170667fb
-R10: dffffc0000000000 R11: ffffed10170667fc R12: 0000000000000000
-R13: 1ffff11003a67000 R14: 1ffff9200003afd0 R15: dffffc0000000000
- arch_safe_halt arch/x86/kernel/process.c:767 [inline]
- default_idle+0x9/0x20 arch/x86/kernel/process.c:768
- default_idle_call+0x72/0xb0 kernel/sched/idle.c:122
- cpuidle_idle_call kernel/sched/idle.c:201 [inline]
- do_idle+0x2e0/0x540 kernel/sched/idle.c:364
- cpu_startup_entry+0x43/0x60 kernel/sched/idle.c:467
- start_secondary+0x101/0x110 arch/x86/kernel/smpboot.c:312
- common_startup_64+0x13e/0x157
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	c1 e8 03             	shr    $0x3,%eax
-   3:	42 0f b6 04 28       	movzbl (%rax,%r13,1),%eax
-   8:	84 c0                	test   %al,%al
-   a:	0f 85 b3 1c 00 00    	jne    0x1cc3
-  10:	83 3d e9 7c ab 05 02 	cmpl   $0x2,0x5ab7ce9(%rip)        # 0x5ab7d00
-  17:	0f 84 78 16 00 00    	je     0x1695
-  1d:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
-  22:	4d 8d a6 80 6c 10 95 	lea    -0x6aef9380(%r14),%r12
-  29:	9c                   	pushf
-* 2a:	58                   	pop    %rax <-- trapping instruction
-  2b:	fa                   	cli
-  2c:	a9 00 02 00 00       	test   $0x200,%eax
-  31:	74 05                	je     0x38
-  33:	e8 68 0e 9e f5       	call   0xf59e0ea0
-  38:	31 ff                	xor    %edi,%edi
-  3a:	83 7c 24 20 00       	cmpl   $0x0,0x20(%rsp)
-  3f:	40                   	rex
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Tested-by: Nichakul Cheevachukiat <nckcvckforwork@gmail.com>

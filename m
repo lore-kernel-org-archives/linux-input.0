@@ -1,52 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798566707;
-	b=lHTEIicy3VD0+ISm/5i/8vZE0QAF5oBXH8fMOf1BLeRuOGSj4dN+t8w749RFnLuOZmcA
-	 WLdF4ktlMn+MaBFTFJ6EhcFpr/eYEcokKTtdg7yW4PUI4vxVC+hb3m7J996FvmFIk00Kq
-	 HNsXtDC4CxcARxyYvL6ixVZR7dJ7VUonEEIgiGWPgywc0jIELqHlhVHOuOQN4JM6MOsig
-	 /VELTsSpvI9660Jqrxw/r/xIpSU6B5sVFqJhXDazLo05/WjSKvpysg7og9BMhl5nauoK2
-	 8bmLFg6zhLpbmHsW6VQ+J/AeElviphgaIaGXllMk+pFZgpFNiJjqoZYjpVmbKugGx/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566707;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=;
-	b=evooeDEB5SuX05dLuxPCL9zaCDHvXcnFMpuOyCxX1LlpHSwBcgeRu4SQOb7lLP3xyBLp
-	 E6APBFqPlRfiKYNqTVVNiQA8jwM+fw5zywDeZa0VDqJ5QFqDiy/VSjN/C4Jux68cIDj9s
-	 T6iBmoRImdSunajqRy6EdVDuG4eevjCdYOz3/80JvWwFmGUEMAajlmC4spiF2Ux17sbk2
-	 VzvnvJEHUF42RTHy+MX4/LMlo0jlN+sBoc3A4HF0Vo8uZKwKqCDZi8d5yYVOlCd/J+T9Q
-	 fTFg/V+nbtu6T5DvccsKgUZlE4Z8oCHON8iABXSNk7WBKkc8mKr9o3/EAwlYHQJYTVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=HH2kYbP+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-Received: from sender5-op-o13.zoho.com (sender5-op-o13.zoho.com [165.173.182.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798566838;
+	b=LUtvEPnyU9Qv+cXXVLQHM92mhfqx4xPegFzAuJVxZjDQJXWytpb5Hf7GhceWiX3mW643
+	 qE+S8b4dUT1cKcHUncyIG5ctIqsdDZYs8ZckI4qam7QNAdIAjY6qCVYN8WYS/jgU7buHl
+	 VkFlrq2jsK4z3ORV1qTrN3eU5MTMsukEuBPbsXat5Hde7sYfVGQgcyZvCQwDnD1zCWMZ8
+	 +vBl5bcoqIY4kUMWOvtWdNj4FPN3OLYo4EStpDQIdMlDoYXQeVlfXv1FF/3nrTMRtWHGk
+	 EoNYiYaztNRTvtcxjcASGR2Jcq6Exe+D0Kme8dE33gi2gKrZQSoNpCYCscGuQqK+6Sg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566838;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tU/oh+bdxm/TlQpbZfhCvHhSJNmy07x+7gJ3hpRhcU8=;
+	b=QzcbX92JYSDBla+/6urnNXvH9FH80zvT9Qq4lRsX+pZqkCkpcdGGcUAzdh/+s/R6lYeD
+	 otGToXuLN7J4/fz+YGxvQbU/ZkeYYWBLXHsL/B+5+1wkkfawHtK24yHwGKXi8upSmPi9W
+	 ngrQ2zwNWX9UtcAkrmapKIljz5kNmLFX1qOb6lA6JarArFWLyjCCNhbMEmgsAWgAcqcL8
+	 QsFFBw5D5AGTqP0S7XoYlybq7MbQEAM5/GSO7mBhGkLIQU8RB69EqX5u6+yJEH5/fCp12
+	 UksXMDdWbr0iLvn9u91IJHtQ6VfjAaoNneEWIoSZGyvNdoLMG31uhGnPDKuWPV/FplA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1XnCuxJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC779606A31F;
-	Tue, 29 Dec 2026 17:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC779606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA887606A31F;
+	Tue, 29 Dec 2026 17:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=HH2kYbP+
-ARC-Seal: i=1; a=rsa-sha256; t=1798566691; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LXKcZRfqV83ErvOEBqziQbk1gtxngFBfUbpGzVCtBMHTxNoW4fBVyZL0E62etQUXRkGULg4GqmSNNwJ5w0P8IzKPwY9G+HxtrWfMvhr0zF9OryGCmuCqgvuiVPKi/ylAo16BLC8c0Uu+Mpyf0gYxUND7bJlTk0OjMu7UJmnsZuc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798566691; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=; 
-	b=Orrvl660j1yKxUfSwz/UXLCfijXPY+M4gb+vYc2GV6N4oTKxXK5uX0P9SaMRcZ49VMc1dfAZLzMtN2999lxVs+pu8NPi9AgtcaO5WF5YYsqtZ/PkuebLTRnrlcoILPeRxmLOyVA6T8ZErQxc4b68zSmtr1yzyzp3UTI6WmacKGo=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=HH2kYbP+eZ3j4RTL9Lrc6pxFrkUd+BipgWZ9VjGxfI0+SXA4KwG1i/X3xLWSc/QCLgax+OMskvJZKJ9b7cQ+ntVReY8rAoKVlohANddtRa9GZqBwFHrRRJuTV5mb4UozaHBXB4qMsLf9YER2WeFgXSeyIgKbJ7DzBYO+l+GCkwHXoYObVvwb9csCkOCtogGsU+oyYqOk2iO6r7ZMR4Oe6R7o0iTuhfa1lsp1Z/nvw57girSHYRydf+oAuoTt0KdQiz9gPlvBnr9a/hiC0mgOjwtEnF6e9pbI3Ouwyg05yKkLOfZdtKm8Aw/uJjqVL3wRZKeAtv6SMZD2pvcTTbNQFQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798566689113271.37427669398687;
-	Tue, 29 Dec 2026 09:51:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1XnCuxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0CF41F000D9;
+	Tue, 29 Dec 2026 17:53:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798566837;
+	bh=tU/oh+bdxm/TlQpbZfhCvHhSJNmy07x+7gJ3hpRhcU8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=L1XnCuxJA7QJgQpuJ0QtoE4hj73CjZNn4SWFColLjFkXkXabpzFz+1u0uVveEHU03
+	 a7kKwjiylUPzOphnHSkzHQGCylK8OvdH7rB6En+H/j04io8JmesHn1OeXVOcxz1TlJ
+	 gUb5b2AhqWgL5QgKurAGPa9jfLKj9SfFcO0djMEFNDCR8JtkqBfCjdwnBS2YL1eIA5
+	 /w7kmIqf3FQLCwwvqyiTZmXA6WLij5ZHOVEjDra/A2iRyVnUsBf3xp2/h+jnVnfZGp
+	 856LcBivkNSK26cd+LdEvhEFfem/6sip/NzrjOyGJDkzEQv6l9nv7OkHmeDcF6qhF5
+	 dULwnXCk3uqog==
+Date: Tue, 29 Dec 2026 17:53:33 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC v2 21/55] thermal: qcom: adc-tm5: Support devices
+ created by the PMIC driver
+Message-ID: <20261229175333.0b25939f@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+	<20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -56,45 +90,144 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch
- states
-From: Rong Zhang <i@rong.moe>
-To: Karlos Abel <kabel@voidship.net>
-Cc: dmitry.torokhov@gmail.com, mpearson-lenovo@squebb.ca, hmh@hmh.eng.br, 
- derekjohn.clark@gmail.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
- platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net, 
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
- stable@vger.kernel.org, sashiko-bot@kernel.org, Rong Zhang <i@rong.moe>
-In-Reply-To: <20261014014409.14579-1-kabel@voidship.net>
-References: <98c68af25f9fc08500eb818a6d77d0d7@gmail.com>
- <20261014014409.14579-1-kabel@voidship.net>
-Date: Wed, 30 Dec 2026 01:51:21 +0800
-Message-Id: <179856668157.638923.12756534975604630227.b4-review@b4>
-X-Mailer: b4 0.17-dev-106ec
-X-ZohoMailClient: External
 
-Hi Karlos,
+On Tue, 29 Dec 2026 18:17:17 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-Thanks for working on this.
-
-On Tue, 13 Oct 2026 21:44:09 -0400, Karlos Abel wrote:
-On Tue, 13 Oct 2026 21:44:09 -0400, Karlos Abel <kabel@voidship.net> wrote:
-> hotkey_init() reports the initial switch states before registering the
-> input device, but does not terminate the packet with input_sync(). Since
-> input event buffers are allocated before registration, these events can
-> remain queued until a later SYN_REPORT.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> On a ThinkPad, a userspace LED update and SYN_REPORT delivered the initial
-> SW_RFKILL_ALL=1 event to the rfkill input handler after registration. This
-> undid a software radio block that had already been applied.
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
 > 
-> [...]
+> Moreover, the channel nodes of the ADC_TM function repeat the settings
+> of the ADC channels they monitor and refer to them by io-channels. The
+> reg property of these nodes is the index of the monitoring slot, which
+> the thermal zones have to use as the sensor ID, although it has no
+> meaning outside of the driver.
+> 
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> The PMIC driver creates the function with the node of the ADC, as it
+> does for ADC5 Gen3. Monitor the channels marked with qcom,adc-tm, taking
+> the settings from the ADC channel and assigning the slots in the order
+> of the channels. Use the ADC channel number as the sensor ID and fail if
+> more channels are marked than there are slots.
+> 
+> Gen1 ADC_TM applies one decimation and number of samples to all
+> channels, while the ADC applies them per channel. Keep describing them
+> per channel rather than adding ADC_TM-wide properties to the ADC node:
+> take them from the monitored channels and fail if they differ. The
+> hardware settling time is read in the units used by the ADC, the delays
+> which only the older ADC5 versions support are rejected. Channels
+> without qcom,pre-scaling are monitored with 1:1 pre-scaling, the default
+> of the thermistor channels.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Reviewed-by: Rong Zhang <i@rong.moe>
+The usage of the new IIO functions looks fine to me.  One passing
+comment on a cleaner if slightly more way to handle optional dt properties.
 
--- 
-Thanks,
-Rong
+> ---
+>  drivers/thermal/qcom/qcom-spmi-adc-tm5.c | 267 +++++++++++++++++++++++--------
+>  1 file changed, 202 insertions(+), 65 deletions(-)
+> 
+> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> index 12d30affcc5d..d2c04054cfb6 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+
+> @@ -774,12 +782,83 @@ static int adc_tm5_gen2_init(struct adc_tm5_chip *chip)
+>  	return ret;
+>  }
+>  
+> +static int adc_tm5_get_dt_channel_config(struct adc_tm5_chip *adc_tm,
+> +					 struct adc_tm5_channel *channel,
+> +					 struct device_node *node,
+> +					 const char *hw_settle_prop,
+> +					 const unsigned int *hw_settle)
+> +{
+> +	const char *name = node->name;
+> +	struct device *dev = adc_tm->dev;
+> +	u32 value, varr[2];
+> +	int ret;
+> +
+> +	ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+> +	if (!ret) {
+
+I'd do what we are tending to do in IIO for optional properties and
+improve handling of malformed properties on which we typically want to error out.
+It's a bit long winded though so up to you / thermal folk.
+
+	prop_name = "qcom,pre-scaling";
+	if (of_property_present(node, propname)) {
+		ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+		if (ret)
+			return ret;
+
+		ret = qcom...
+
+> +		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
+> +		if (ret < 0) {
+> +			dev_err(dev, "%s: invalid pre-scaling <%d %d>\n",
+> +				name, varr[0], varr[1]);
+> +			return ret;
+> +		}
+> +		channel->prescale = ret;
+> +	} else {
+> +		/* 1:1 prescale is index 0 */
+> +		channel->prescale = 0;
+> +	}
+> +
+> +	ret = of_property_read_u32(node, hw_settle_prop, &value);
+> +	if (!ret) {
+> +		ret = qcom_adc5_hw_settle_time_from_dt(value, hw_settle);
+> +		if (ret < 0) {
+> +			dev_err(dev, "%s invalid %s %d\n", name, hw_settle_prop, value);
+> +			return ret;
+> +		}
+> +		channel->hw_settle_time = ret;
+> +	} else {
+> +		channel->hw_settle_time = VADC_DEF_HW_SETTLE_TIME;
+> +	}
+> +
+> +	if (of_property_read_bool(node, "qcom,ratiometric"))
+> +		channel->cal_method = ADC_TM5_RATIOMETRIC_CAL;
+> +	else
+> +		channel->cal_method = ADC_TM5_ABSOLUTE_CAL;
+> +
+> +	if (adc_tm->data->gen == ADC_TM5_GEN2 || dev_of_node_reused(dev)) {
+> +		ret = of_property_read_u32(node, "qcom,decimation", &value);
+> +		if (!ret) {
+> +			ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
+> +			if (ret < 0) {
+> +				dev_err(dev, "invalid decimation %d\n", value);
+> +				return ret;
+> +			}
+> +			channel->decimation = ret;
+> +		} else {
+> +			channel->decimation = ADC5_DECIMATION_DEFAULT;
+> +		}
+> +
+> +		ret = of_property_read_u32(node, "qcom,avg-samples", &value);
+> +		if (!ret) {
+> +			ret = qcom_adc5_avg_samples_from_dt(value);
+> +			if (ret < 0) {
+> +				dev_err(dev, "invalid avg-samples %d\n", value);
+> +				return ret;
+> +			}
+> +			channel->avg_samples = ret;
+> +		} else {
+> +			channel->avg_samples = VADC_DEF_AVG_SAMPLES;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+
 

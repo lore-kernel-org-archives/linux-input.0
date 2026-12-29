@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562020;
-	b=X/weZeh+XvqA9BS57d2gURQwoxJehGNJ3RgrezzCFFzTNBFB4/EKMcLbmGgivZvQhAdq
-	 /XvGGm7EaAiji8qf8Xpmg4+pS5Ig7W5klL4SvRzUht4wSY5wd3VHknW8xo/kb3UZpimLI
-	 PqRzutlWT+T86znT6CcSjiSuofk3s1pEF0in9U4dl5e/bOJcqzjhX+jdCKVcp5Nd9xDld
-	 EtzIt79WrN4lbjHHbYhjN8eaPgNJ0npVQp3Uut3oPeIHcOcN5SBphEa1TWP3xg8+JQOeS
-	 QoEWeNJkVRJ1eFxdCZSeNQz0nt9GeK87jUQVgplF/hJP99nJJnCazFPHeCQ70onfdKA==
+	t=1798562033;
+	b=jAFCo0OvqiZkOTay1hh6PK9g3NHEg+mVuZiVjQiCeoQIsisA6hVWXTrGl6n+OiJgV5lH
+	 On/H8dV6m0/XqwNzehug4wy48FyppoLmee/xWJpErRIKLXh4VZhiiAH+zdxte7OCAtc6m
+	 FCidqasBN+WCyd0P5b6sY7HLiZjlCoJs4ZaB4xP/X5Ff9qt06hKpi+XVvRin1mh3zzevT
+	 QishuxtJ6ECdGo1aNrixQ5JSvVQt4BqCR3GRHc1BAPmfhoL95I5t06lLZ3xEV4Zm7hFxx
+	 kyG6y/oM1gly09Kgo8IyuDYflgWSPHaT1YqqKRZdnfTSs+G9aQBrjFMCLrirHXtP4zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562033;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EV2TGhqKEDMsAebOVMPyLBw+w+Ez+8xwS/icdPlYqDI=;
-	b=3RtZa/cRxxGyRwEVEPG4JdRC93YZurN1MrSyXgfjv0a+Rek4z3DNJ/R5XjOqi2eU6asj
-	 6OMm5YFEIP8jzOuVQczEMpjJsQPIGX9ooGR+mlvs/jpaBg82UI4G8sBSFTZBTXM7cjyEh
-	 +OS5SgGz284+a9BzidKAyG/SyZYM+x291g9GDzA4RmqC89Lj+0biQhL6HRklLyI62CTRP
-	 f6n17bnAyuUvPBGtpek4RDrq0c88aUS/glwDUX/YyZpTIDYafvkXlNVRizmYOgExVTKZl
-	 YX8LXmyz7coqB2Y0DiilDzZ8a8RQcUu/IyrK1NbTYTz6kg6kupUe+Lc57Zr4xA2L0DQ==
+	bh=IIZtbSOwfEo0sZKdqqIFx0hMXtO8OT0J5my+/aPqkfM=;
+	b=cvQpu6IHxY+PC7B4KZsj0rlqkmve3Amf5qKS6pKK8TFanrXGXqwuUacGj7id69oRuyqJ
+	 aB/HIDj7Jubbik94MvX6jVtH2r1ciD24d8G23T6j90bDdz6cLwTIYKfXn+Jxru3SuOMDu
+	 XbjH51BLqCecJMDUTQi2qTcDP2DTt36EdZb/cfJeARVGhf6Y+sTodACKIovXyJj+XY+vK
+	 34NJLq7FwOKoekYzkf3dlDmLosXhCFiIcLI11RBoUeCOjwy57pkhEXcqc5U+JXBcB6JiY
+	 5G36pkvth8iqB0caK0+KoEIcUcsEem5V4HBiffC57mU+s2mTw5bMqkqyTnENEH+zLpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGz28a11;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONXM3Y4w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8AF2606A682;
-	Tue, 29 Dec 2026 16:33:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C18606A31F;
+	Tue, 29 Dec 2026 16:33:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGz28a11
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 107DD1F000DD;
-	Tue, 29 Dec 2026 16:33:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONXM3Y4w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5ADC1F000D9;
+	Tue, 29 Dec 2026 16:33:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562020;
-	bh=EV2TGhqKEDMsAebOVMPyLBw+w+Ez+8xwS/icdPlYqDI=;
+	s=k20260515; t=1798562033;
+	bh=IIZtbSOwfEo0sZKdqqIFx0hMXtO8OT0J5my+/aPqkfM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nGz28a11YX9jR5rOfbTXJEd637ftQR88tKp2IG35ppu/iFOQYg4GKMTEN3GBKpQlB
-	 twojlqpqC4/6p3jj55HzpZKqrC1vrfePmYvzJzEsEBxXnGxGZCQODaF/UbyVM0T+m6
-	 n+q1me3A+uJ/g8oouuv1yijoVi4bUGQ3C9o4imDINF3yOAckWce8WXbhehC7HggQJt
-	 1ZNxGDA/UPC/FR6mHew+aDyhnnaYO4ODwIXLFvFAhQH91jvUa+3JzvvHLPlEg1fTV0
-	 ja8UInk3j8En7x4q4UwHND4BfsbiYTzOu/ytGWxfB+dqG4HWAT4eeXZIuguL+prPkm
-	 /ReWDJ6l5l41g==
-Message-ID: <sashiko-outbox-291797@kernel.org>
+	b=ONXM3Y4w6MweEV2Rn37ZeXcuFcPojGkWAcsfE0mEUeUflUENNiLy0rAloRTN5Qffm
+	 Rkh4iEo5la9j6t9RAAAHSEtkS5IQ8CiVbA7Vf+NuZmmDGpE96INd4+1jjAuUbd1iFz
+	 htoBjtwHT/sWri53ClStM7Qjh0D0VtIMwPWn3cGcj/hVmOzXMMmCVePqYF5bb87Geb
+	 53vSN9fojUYdHd3oalbf3Odm7ptXqPK2PY3kIVA16DOY1wWlckjsO42dBuT5RWQnMt
+	 V2iTdBf4z2MGEW/IqnhlbnwdFM/qrMUZebCG7dahkrgeAJnI5nSAPkL6ciWnBFm8CI
+	 JwCX7Vsq0pTwQ==
+Message-ID: <sashiko-outbox-291800@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 14/55] nvmem: core: Add a way to get the device
- and the offset of a cell
+Subject: Re: [PATCH RFC v2 06/55] pinctrl: qcom: spmi-mpp: Report the
+ direction of MPPs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
  Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-14-93df25316059@oss.qualcomm.com>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-6-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
- <20261229-b4-spmi-pmic-flat-v2-14-93df25316059@oss.qualcomm.com>
+ <20261229-b4-spmi-pmic-flat-v2-6-93df25316059@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -62,98 +62,154 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:33:39 +0000
+Date: Tue, 29 Dec 2026 16:33:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] nvmem: nvmem_cell_device() skips raw_len, stride, and
-  word_size checks
-- [Medium] nvmem: nvmem_cell_device() exposes read_only bypass via
-  nvmem_device_write()
+- [Medium] pinctrl: qcom: spmi-mpp direction callbacks do not switch pad
+  to digital mode
+- [Medium] pinctrl: qcom: spmi-mpp get_direction breaks IRQ lock for
+  bidirectional MPPs
+- [Low] pinctrl: qcom: spmi-mpp get_direction disagrees with
+  DIGITAL_OUTPUT fallback
+- [Low] pinctrl: qcom: spmi-mpp get_direction races with unsynchronized
+  pad writers
 --
 
-commit 6911992f655c487d70dafdc8392ee8e0cbf964c6
+commit 71fe1bc80a3b1b1646e869554b342d92988be3d6
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-nvmem: core: Add a way to get the device and the offset of a cell
+pinctrl: qcom: spmi-mpp: Report the direction of MPPs
 
-This commit adds nvmem_cell_device() so NVMEM cell consumers can obtain
-the underlying nvmem_device along with the cell's offset and size for
-partial reads and writes via nvmem_device_read() and nvmem_device_write().
+This commit implements the get_direction callback for the Qualcomm SPMI
+PMIC MPP gpio_chip, reporting input or output for enabled digital MPPs
+and -EINVAL for disabled, analog, or current-sink MPPs.
 
-> diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-> index 0da4c509ad40d..373fbb0078b97 100644
-> --- a/drivers/nvmem/core.c
-> +++ b/drivers/nvmem/core.c
-> @@ -2283,6 +2283,37 @@ size_t nvmem_dev_size(struct nvmem_device *nvmem)
+> diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qc=
+om/pinctrl-spmi-mpp.c
+> index eec1183596c05..c30d1d960b77e 100644
+> --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+> +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+> @@ -593,6 +593,20 @@ static int pmic_mpp_direction_output(struct gpio_chi=
+p *chip,
+>  				   ARRAY_SIZE(configs));
 >  }
->  EXPORT_SYMBOL_GPL(nvmem_dev_size);
 > =20
-> +/**
-> + * nvmem_cell_device() - Get the nvmem device and the location of a give=
-n cell.
-> + *
-> + * @cell: nvmem cell.
-> + * @offset: returned offset of the cell in the nvmem device.
-> + * @bytes: returned size of the cell.
-> + *
-> + * The device can be used with nvmem_device_read() and nvmem_device_writ=
-e() to
-> + * access a part of the cell. The caller has to keep these accesses with=
-in the
-> + * cell. The device is valid until the cell is put.
+> +static int pmic_mpp_get_direction(struct gpio_chip *chip, unsigned int p=
+in)
+> +{
+> +	struct pmic_mpp_state *state =3D gpiochip_get_data(chip);
+> +	struct pmic_mpp_pad *pad;
+> +
+> +	pad =3D state->ctrl->desc->pins[pin].drv_data;
+> +
+> +	if (!pad->is_enabled || pad->function !=3D PMIC_MPP_DIGITAL ||
+> +	    (!pad->input_enabled && !pad->output_enabled))
+> +		return -EINVAL;
 
 [Severity: Medium]
-Does directing cell consumers to nvmem_device_write() bypass
-nvmem->read_only enforcement?
+Does pmic_mpp_get_direction() return -EINVAL even after a successful
+direction change on an analog or current-sink MPP?
 
-Unlike __nvmem_cell_entry_write(), nvmem_device_write() calls
-nvmem_reg_write() without checking nvmem->read_only.  Providers such as
-at24 unconditionally populate reg_write and rely on the core to block
-writes when DT read-only, wp-gpios, or sysfs force_ro is active.
+The commit message states that a GPIO direction change leaves the MPP in
+digital input or digital output mode, but neither pmic_mpp_pinmux_ops
+(which lacks gpio_request_enable) nor pmic_mpp_direction_input() and
+pmic_mpp_direction_output() updates pad->function to PMIC_MPP_DIGITAL.
 
-Calling nvmem_device_write() -> nvmem_access_chunk() on such a device
-deasserts wp_gpio and writes to a read-only NVMEM.  Checking
-nvmem->read_only in nvmem_device_write() would preserve the read-only
-guarantee.
+If an MPP was left in PMIC_MPP_ANALOG or PMIC_MPP_SINK by the bootloader
+or an earlier pinctrl state and is configured via gpiolib without a DT
+pinctrl state selecting the digital mux, gpiod_direction_input() and
+gpiod_direction_output() succeed while leaving the hardware non-digital,
+and subsequent gpiod_get_direction() calls fail with -EINVAL.
 
-> + *
-> + * Only cells consisting of whole bytes and not processed by the provide=
-r can
-> + * be accessed in this way.
-> + *
-> + * Return: nvmem device containing the cell or an ERR_PTR() on error.
-> + */
-> +struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned=
- int *offset,
-> +				       size_t *bytes)
-> +{
-> +	struct nvmem_cell_entry *entry =3D cell->entry;
+[Severity: Low]
+Does returning -EINVAL when both pad->input_enabled and
+pad->output_enabled are false disagree with the hardware mode?
+
+pmic_mpp_config_set() sets pad->is_enabled =3D true and accepts
+PIN_CONFIG_INPUT_ENABLE=3D0 and PIN_CONFIG_OUTPUT_ENABLE=3D0, which can
+leave both flags clear on an enabled digital pad.  In that state
+pmic_mpp_write_mode_ctl() enables the pad as a digital output:
+
+drivers/pinctrl/qcom/pinctrl-spmi-mpp.c:pmic_mpp_write_mode_ctl() {
+    ...
+	case PMIC_MPP_DIGITAL:
+		if (pad->input_enabled && pad->output_enabled)
+			mode =3D PMIC_MPP_MODE_DIGITAL_BIDIR;
+		else if (pad->input_enabled)
+			mode =3D PMIC_MPP_MODE_DIGITAL_INPUT;
+		else
+			mode =3D PMIC_MPP_MODE_DIGITAL_OUTPUT;
+		break;
+    ...
+}
+
+So the hardware is actively driving as a digital output while
+pmic_mpp_get_direction() reports -EINVAL instead of
+GPIO_LINE_DIRECTION_OUT.
+
 > +
-> +	if (entry->bit_offset || entry->nbits || entry->read_post_process)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	*offset =3D entry->offset;
-> +	*bytes =3D entry->bytes;
-> +
-> +	return entry->nvmem;
+> +	return pad->output_enabled ? GPIO_LINE_DIRECTION_OUT : GPIO_LINE_DIRECT=
+ION_IN;
 > +}
 
+[Severity: Low]
+Can pmic_mpp_get_direction() race with pmic_mpp_config_set() and
+pmic_mpp_set_mux() and return a spurious -EINVAL?
+
+No lock serializes reads of pad fields here against writers in
+pmic_mpp_config_set() and pmic_mpp_set_mux().  gpiolib only holds a
+shared SRCU read lock around chip callbacks, and pinctrl callers do not
+hold it.
+
+CPU0                              CPU1
+pmic_mpp_direction_input()
+  pmic_mpp_config_set()
+    pad->output_enabled =3D false
+                                  pmic_mpp_get_direction()
+                                    if (!pad->input_enabled &&
+                                        !pad->output_enabled)
+                                      return -EINVAL;  <-- spurious error
+    pad->input_enabled =3D true
+
+pmic_mpp_config_set() can also briefly expose pad->is_enabled =3D true
+before clearing it for PIN_CONFIG_BIAS_HIGH_IMPEDANCE, and
+pmic_mpp_set_mux() updates pad->function concurrently.  Commit
+"pinctrl: qcom: spmi: Handle GPIOs and MPPs with one driver" later in
+the series narrows the config_set window via a local copy, but still
+leaves multi-field pad updates unsynchronized.  Since
+state->chip.can_sleep is false, any lock added here needs to be safe in
+atomic context.
+
+[ ... ]
+
+> @@ -650,6 +664,7 @@ static void pmic_mpp_dbg_show(struct seq_file *s, str=
+uct gpio_chip *chip)
+>  }
+> =20
+>  static const struct gpio_chip pmic_mpp_gpio_template =3D {
+> +	.get_direction		=3D pmic_mpp_get_direction,
+
 [Severity: Medium]
-Should nvmem_cell_device() also reject cells with entry->raw_len !=3D
-entry->bytes or providers where nvmem->stride !=3D 1 or
-nvmem->word_size !=3D 1?
+Does wiring up .get_direction cause a regression when requesting IRQs on
+bidirectional MPPs?
 
-nvmem_device_read() and nvmem_device_write() pass offset and bytes to
-the provider without enforcing stride or word_size, and consumers cannot
-query those fields from the opaque nvmem_device.  When word_size > 1,
-raw_len is aligned up while bytes is not, so even *bytes is unaligned.
+pmic_mpp_probe() sets state->chip.can_sleep =3D false and
+pmic_mpp_irq_chip uses GPIOCHIP_IRQ_RESOURCE_HELPERS, so
+gpiochip_lock_as_irq() now calls gpiod_get_direction() whenever an IRQ
+is requested.
 
-Providers that rely on core alignment checks break on sub-word lengths:
-lpc18xx_eeprom_read() loops while (bytes) subtracting 4, so any
-non-multiple-of-4 length underflows size_t bytes into an unbounded
-out-of-bounds access.
+On Qualcomm SPMI MPPs, internal pull-ups require
+PMIC_MPP_MODE_DIGITAL_BIDIR (both input_enabled and output_enabled set),
+and MPPs do not support open-drain mode so GPIOD_FLAG_OPEN_DRAIN is not
+set.  Because pmic_mpp_get_direction() returns GPIO_LINE_DIRECTION_OUT
+whenever pad->output_enabled is true, gpiochip_lock_as_irq() sees
+GPIOD_FLAG_IS_OUT without GPIOD_FLAG_OPEN_DRAIN and rejects the IRQ with
+-EIO.
+
+Similarly, requesting an IRQ on a disabled, analog, or current-sink MPP
+now fails with -EINVAL from gpiochip_lock_as_irq().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
-ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D14
+ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D6

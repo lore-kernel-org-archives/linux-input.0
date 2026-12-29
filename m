@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798503724;
-	b=I1eNAAulN4XI7YtmbNqMk78kny8MphKLAQWCMHIKqbPNQXZ7LHIWtXYkZaF4xOxTNLQd
-	 h+rnqgjgz0jhaQll2tlRF7xO5NWtL9CDyLpCxB0d1afUJI9RRYyQ4ThiRch90L2WHkDj5
-	 KuL88Zu2hyTsmuEfTuRO2rIVZyTFOQyARd1Lqivau3CqsFcf33+e1XOf1sQ0yu9ClGpoj
-	 ZXBOGeYKjLr+YaTZogDlJ8rpJsEdxxy4VAtsdzM61fdGyp702KvkLLBvXoK577DMViXd9
-	 Wr4kwR71pStqKp5s9I35k2/G8nlicrI2eFr/5j31kpg6yz5FF2JJPne12WNnmv8fVhw==
+	b=uuv5GBUSZVR+yVLmEj3BZ5i32BAvUaENy0q6y8Lv/7rJl3CM606kAUai1bTeHLh6i0Vs
+	 Hkpp0sRBJbew8MPuOR/M4MpNpPlUhD437Hy9l57gRsNoD+ovxYfSPicRtOCIGO9KLKypt
+	 XHu9wN6OPLv/RabIDCcZuKDzTKK+i8DgQIA4oykU7TowrikItJlqywCk30s1tcg+GHu0+
+	 GOcaHP8R4UZBE4jNMskxpvCBSgnsoufMNgLRgfzsEHo7o1O8XEhT1AHD9crPlMvCsCx7w
+	 ayZtNqk3WbgWW4KTcpIjvVmo+BhDQQkGq0ZgM15I1T+Wa8rRy4g8GxA15skHHJ9IeZw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798503724;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=8Zd8XeSyVmR0Q1DAiC8QfcrSK74eFSCPBDQ7VQSnxfQ=;
-	b=LbVaB8LDuDnfwDo6KqOSskRa793JhFiFyC64rP+24hUFFPD1o784FhQIfDZXpiz/R29l
-	 HftcqpZWo17imToqpecfmHepmoROAoqnwvcHI0+FzvGiHne/uiN19OmJtmxHqHclzt8Ng
-	 LiFkH7xS5ztXhqScRC3yoyEidKmQF9ovncovYla5/caLvBOqKAfmlbVaGFDpPUEWHNeod
-	 cHMc5tEQRFd4xHRjzxh4FtxrQzNygEkk2KErPKfbBbgsgFmg17jiBw+hzBSSU18IuLLOr
-	 /tK91nRsxlja+LIZV+75vMsxvdx0Z3a/ngajF1dtuC1alEZYCZW5MtAgXGNbKpTR6dA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+EdNv71GxbWWZP5L/qm1PN6mWzEEQfh2aMrkeZHHrwc=;
+	b=4yynewfVlN9kguEb/lfDxtdJLyW3H7AjlTN3UIZqFd+4FKZPz7HswPOq+ie6xurLxvGr
+	 Lvs1Y8OcMwhkU6XGoVqPUjom2n9U62aIkeRTqBc6NtMWhdyJV5e9CugIPKb53NPeVjRjy
+	 1p4p/zgPOcBIkl6EUopAOGPXoWeQ8rwOglKoGS9ZcwiaTo78qUpmPygmgXprGHee5Hz3Q
+	 wMlLCt+QHkdr2hayASSNDLAz9ANUV61qacBCwbv5EvCSlvVGvtt3onNmErqrrP2Yfjb8l
+	 HCOxy9klHu5JE2hLnHbTDGgvSJa3Zi1ZWRU5+kphyvdsXxgVuqw88iditO14JvEmylg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2c+DLP0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.44
-Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqB5X3jh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77AC606A684;
+	Tue, 29 Dec 2026 00:22:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqB5X3jh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798503724;
+	b=I86iJAR5PXitnYJfmi48IvaujxwCb5WcfE5dl93sVpzSSVGOa2YUaglf74DxqdEOfl9q
+	 Tpg69adciywyBhxM0GC7bOy6lpKmEOe5UgodQqeIqt2dKVSrE9DmFrB5NyTVuSe+BE3kf
+	 /1WKPdpwWruMFeCg/VNvXyl4+mhHD0puE1Kx2Rur/YAUX9LfyUrY+icOgHkMa5gHr8Udq
+	 /f2LyZVeQjhYqTptIcF4dX/brTr1XN0VO/K+Zk4yqtgkRAkECLpjLNE1p+u7UnGqMu56I
+	 1R7FxCW8KPETgSJCSrikiN6G4YJC2Qbv2kCWTYf52n8fWP65OB9biOpO9u8UIuyH8kA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798503724;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+EdNv71GxbWWZP5L/qm1PN6mWzEEQfh2aMrkeZHHrwc=;
+	b=Ct/W90yCiAGx0AwS89FyjNMOy4Z6q3aZP2O1scVWoIHZoslEuMvyop9MFSHRcXpkzAlK
+	 ti+jbygCHC0CCrfIG+ReS5aVKMP96JHeNHqhsuvMnPdQjA8zFIWjqE5YSPQ+tfD+tnAsU
+	 6QhPGXP2Q4INC9YOtLNiANNPNQnnE9dedOMuFX1G55GYCTSbH9cS3SAOjcOsUCJjAfZid
+	 9k97wYhJ7bGAc0S82obkBBCPZD/mIrqK0CF3TW6i0OA+beau742aTUjuOXjpjTPW36HkA
+	 eNbz2cdVYS+DyusuV+xpD7VaXPdABbfZwT2Cz9XJp+4Y1QigXv+6XNTIIxCNTRTpfeA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42282606A335
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 00:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42282606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2c+DLP0
-Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-9a3b4dc59b2so667012241.0
-        for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 16:22:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798503723; cv=none;
-        d=google.com; s=arc-20260327;
-        b=R7nG2X94gtcZ4GrycWHINhDl1UXmWQqzmluJe4LlbI3/1MXSKC9RvpBiwUp9gPa/7B
-         8+MM6OPhFndfYZxqVCd5ygBlpCarnAMWlOuao2G/5Cm4OqqTa/U+IKeXTuBkbKeDm+HX
-         F2vTxN4U127ucm7TfNvbaWh4Em0hgxrS6jkrrnikdh7wx5/KNlv5Wv1jHY8RWP3PKb2I
-         PI2x+C6Nb79VP4bm7uWcGcmRCkpsrWA2L6O+2CUAS91YjSD3kwT+GZDTVLO+TF6zAQTJ
-         rRwwc3JehEQkL+XkRMrVprT4837lXGrp0PhHOLZtKfxhPEE1LZ6aR2DbsnYwVW+n/cC4
-         CrLw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=8Zd8XeSyVmR0Q1DAiC8QfcrSK74eFSCPBDQ7VQSnxfQ=;
-        fh=YbMnRpdGC/suFsHs4fbA1qGic0xdXisifGt3vGxc6hs=;
-        b=sAGEJoqojx/nEH8RoKl4Yec35jfW8jFVFLbdP5VBKA924e1tRsIRRphmmaXTqzldGB
-         VU8Twz2f0p7XxnJQiFTsewEh17Zy0P8WMK2jqQEHk4pgLbkWmphjfGc9l/g+8qnI1N1M
-         VNcKT9XKxDfAsGzhsvk84mdG386mavm6hhVen41woHt+MKMyGvDXgq7w8FaAxrqGAs38
-         2dBTv+M1m028ewEv1jmYN/KqjkCRItbbkNDcAhRwYaC0q+kYbHp7aQCC6DqAdXC9JYTH
-         tSLJ4MJx6izvo57ruh8KGdUxuhcdXQSWzAJ2vrkxLYCcl9NzGeIf2FGjjjG1xx03OtYi
-         VwAQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798503723; x=1799108523; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8Zd8XeSyVmR0Q1DAiC8QfcrSK74eFSCPBDQ7VQSnxfQ=;
-        b=Q2c+DLP0iGZ8BdxFPC4uFsMj5nsiAMFhxqbSBNMJNffG2h6SkbKUbboE5f1XGJ2Acj
-         Bjk+p4Yhnhy+g8gYe58sZbOCLwTTCULFTZw+IN6y6A3mjP5P94KBlrO2zokpZ01fIk3S
-         U6SV1GVcsXdGZOjAQRExYbVGZCNdP4U+qhc5n0vRUKzm3OTYfwZykm1fVCaSjVsXq+s/
-         UEkTxtDwdUVGFFYEdJfwwZRVrRHR7hd7VgoP0kgACOL3nYaLhpntCIdz+todUMzCSa+a
-         l+e7z38ORPQuhBVkuQPmZWQXnshiTKlAQy9YOKSbZIz1AOjEWmIsDTG4507EozMnIQeR
-         grVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798503723; x=1799108523;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8Zd8XeSyVmR0Q1DAiC8QfcrSK74eFSCPBDQ7VQSnxfQ=;
-        b=0+yDXlyvqOnHzP08M/kY1wx/WbvJATCBiJf4Tt5XFWL4ReNRzVzYvJm/Z4KsGXXzlA
-         A7WFLi+lLQIBKoY4HUkz5t/A8mzbf6BqXjHpSA8VCOrFuIekEdc3nMN4/Fdi/LokKfye
-         z3pPmbYgh0xVGXDb22V8ra/7xQkLCmyylaCKC4ifZWjRxndccOi5XzHhzRrHp0vokH2P
-         bTzTw3YtAPMV64q/4jwmYuq5xNJ8oTERv41gIL1EA4267UAczbgTVIB5DPZPq26U64E4
-         n0LbCMu/LXTYpauTkeYKYVWTYjeKwQcgO2Uu6d04RVM174sMnz3O2eol6jYwvflxbXLU
-         GgbA==
-X-Forwarded-Encrypted: i=1; AL+hErG/VT2y7kFojvYJD31lJfBHekgFDSpMBkUjIN04Rx5di3YcN2pUWUnsS8ZvNGoEVai8i2v14n/qV9dPaQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6TDiGMBTaH6eu7pSc9cbT8PEo7wB0QbUIynCA3g0/QGRfL/Yi
-	4XFkKjnIkQM8SYofuTQJGSrkj4QFJjPiL4krJtn7lZ/LLvlZ7cnZvfsylCocsVFBmaz+lTc4Grf
-	vpSw2XsLCOfPj8nLXSeF2ZVxKHw+GqHs=
-X-Gm-Gg: AZFdTZejIMOqIYU190dg/2V2HQMEInJD4nSKSSYFv8gJKcBX8FKhNPXr6RPG4MRx4Hb
-	alycyBxhupJwSuq+bcn221kpmaPT5mSVdwwOb8SqS1b4a5SsHWOT6+LT9E+GF4vCdKLWxySANC6
-	ElvZKi0vb1QPQZTLXhrlL4oj93e6caVdqQKiHcJ7T07xDhdjMs744h0D0hX/b8mxLkivnCyRYah
-	bzj/vkR4z+a8aW4Od8cEF165K/K3QivqMJ+YZAh7ZwL69cyZbcR+Z4kvLsU+uSSEcxsYCRy2jy9
-	UDLAJF8hBnwkRAKGgWd8XrJuSMADy8EOwRBwpgAGAtgY7OmPupuWuryGfzSsdfLllgD3LLVpSCU
-	na3wp6gJqT7nydG0WMfkBjnJtu/wCUF6g6D1veDQd+mootD1Zr4xenMftML4bbLzW+XsyrPtBnx
-	2rn/WDDYVQCaNWi+1U/Xnrx2X38x0G4PEYuh3g
-X-Received: by 2002:a67:f0c6:0:b0:7df:9b79:60ce with SMTP id
- ada2fe7eead31-7df9b796bb1mr816268137.2.1798503722988; Mon, 28 Dec 2026
- 16:22:02 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 19:22:02 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 15:15:36 -0500
+	by smtp.kernel.org (Postfix) with ESMTPS id 76EDF1F000D9;
+	Tue, 29 Dec 2026 00:22:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798503724;
+	bh=+EdNv71GxbWWZP5L/qm1PN6mWzEEQfh2aMrkeZHHrwc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dqB5X3jhaEIt4eK1bp9KQzJLSkAT4q113EsK/RZoqM/ClGet3VdlNwWFXcdasMjNN
+	 +IufgDNoKN3E8QdOOh1CJlRLgQJjWzmaKU7t7P8O2RyPSLjpkWVXV//q3Lfxk2gKZq
+	 pEKJThTe+YVinjLuN0h33zqcX2te67yKlZsZR+dzH3pjfiMMM5+V2srL8ES6FlNZAS
+	 LJGtXMoIiJCbdJSTwYyyedPRyvkRvsdUSNG20i+8pYv3ReG6L6cXXC/y4HhL7W3T8+
+	 rEDrG8MDCvPnEEEiK9MJWCksrx7e0TjdEDkG7PsGVrT7VCawSlInGgjHNaiVuCRGv/
+	 DqsawNoqKYDqQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 02910584EC;
+	Tue, 29 Dec 2026 00:22:03 +0000 (UTC)
+From: Yongzhen Ren via B4 Relay <devnull+yongzhen.ren.0423.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 19:21:58 -0500
+Subject: [PATCH] HID: bpf: Add fixup for stuck KEY_PLAY on Bose QC 2 HP
+ (USB)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -108,31 +83,237 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 15:15:32 -0500
-In-Reply-To: <778d53eb-9adb-4fbd-9e9e-b78db39bacbe@kernel.org>
-References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
- <20261224232935.572695-2-mauriziocasciano7@gmail.com> <778d53eb-9adb-4fbd-9e9e-b78db39bacbe@kernel.org>
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-Date: Mon, 28 Dec 2026 19:22:02 -0500
-X-Gm-Features: Aa3M54o9lMAn-5ZInC45k8KSVZbbZc8CYW6WzxvHlfFrgZssbZaBWkvBJZtoR1s
-Message-ID: <CAO7O_xgowdyS2CNBkE6qqa+qULReF6-YzOzWjz9z__fDrNNmVg@mail.gmail.com>
-Subject: Re: [PATCH v7 1/3] platform/x86: x86-android-tablets: Isolate
- optional GPIO IRQ clients
-To: Hans de Goede <hansg@kernel.org>
-Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, i@rong.moe, 
-	linux-input@vger.kernel.org, ilpo.jarvinen@linux.intel.com, 
-	dmitry.torokhov@gmail.com, platform-driver-x86@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-bose-qc2-play-fixup-v1-1-3f858746f509@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2M0QpAQBAAf0X7bItNzvkVeThnsSXOXUSXf3d5n
+ KaZCIG9cIA2i+D5kiD7lqDMM7CL2WZGGRMDFVSXRA0Oe2A8LKFbzYOT3KdDXVeqssqoUROk0nl
+ O4r92/ft+dhdST2UAAAA=
+X-Change-ID: 20261228-bose-qc2-play-fixup-96474c7a7d92
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
+ bpf@vger.kernel.org, Yongzhen Ren <yongzhen.ren.0423@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798503722; l=9085;
+ i=yongzhen.ren.0423@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=lCZwKa7Lxv6rOqwkDAmnA6/48GwhD3yKZKh47oj4tDA=;
+ b=xYLkAbGk6JpDE5YEo3cIT7XGst5uoYfhn6D1Jc15Frtcbs7RjYOqrGEbwdXOPmjC3ZeYQphM3
+ RGZVkdPSkIeA5zCz6wuVxW8vjd/3LHjt3pjs4VskTFvZpUAQRK/g05S
+X-Developer-Key: i=yongzhen.ren.0423@gmail.com; a=ed25519;
+ pk=CRKAQZmSd7CkvlmfBRdisfFN44IjL3u1USea610e/V8=
+X-Endpoint-Received: by B4 Relay for yongzhen.ren.0423@gmail.com/20261228
+ with auth_id=2031
+X-Original-From: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
+Reply-To: yongzhen.ren.0423@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Hans,
+From: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
 
-> Likewise X86_ANDROID_TABLETS should always be 'm' and with that
-> combination the problem this tries to fix simply does not exist.
+Bose QuietComfort Headphones (2nd Gen) in USB mode (05a7:4083,
+"Bose QC 2 HP (USB)") expose a 176-byte Consumer Control + Telephony
+HID report descriptor on interface 1 (verified on bcdDevice 31.45 and
+31.57).
 
-Thanks for explaining. I'll drop this patch and look at the Kconfig
-changes separately.
+When pressing the headset's Play/Pause button, evtest and hid-recorder
+show that pausing sends Play/Pause (0x0c00cd) = 1 followed ~1-8 ms
+later by 0, whereas resuming sends Play (0x0c00b0) = 1 without a
+matching release report (0). Because the input item at offset 42 (data
+byte 43) declares Play/Pause/Fast Forward/Rewind (0xB0/0xB1/0xB3/0xB4)
+as Input (Data,Var,Abs,NoPreferred) (0x81 0x22) rather than Relative,
+hid-input leaves KEY_PLAY stuck pressed until another button sends a
+subsequent report. Under compositors that auto-repeat XF86AudioPlay
+(such as KDE Plasma Wayland), this triggers continuous play/pause
+toggling.
+
+Add a HID-BPF report descriptor fixup changing data byte 43 from 0x22
+to 0x06 (Data,Var,Rel, also clearing NoPreferred to match Mute at
+offsets 64..65), so hid-input synthesizes a key-release event
+immediately after each press.
+
+Verified via evtest and hid-recorder on Linux 7.0.0 with udev-hid-bpf
+2.1.0:
+- With the fixup loaded, evtest shows KEY_PLAY 1 immediately followed
+  by KEY_PLAY 0, and the auto-repeat toggling under KDE Plasma Wayland
+  no longer occurs.
+- Subsequent reports for Volume Up, Volume Down, Play/Pause, Next, and
+  Previous all have bit 4 (Play) cleared to 0, so switching this field
+  to Relative causes no spurious KEY_PLAY triggers.
+- The headset has no physical Fast Forward or Rewind buttons (double-
+  and triple-tap emit Scan Next/Previous Track in the separate 0x81
+  0x02 field at offsets 24..25), so converting the shared 4-bit field
+  has no functional downside.
+
+Signed-off-by: Yongzhen Ren <yongzhen.ren.0423@gmail.com>
+---
+Captured hid-recorder trace on bcdDevice 31.57 (Report ID 0x11)
+showing Play = 1 omitting its release report and subsequent Volume Up,
+Volume Down, Play/Pause, Next, and Previous reports all having bit 4
+(Play) cleared to 0:
+
+Play/Pause (pause -> press + release):
+  E: 000000.000000 3 11 01 00
+  E: 000000.007885 3 11 00 00
+Play (resume -> press only, no release report):
+  E: 000002.456105 3 11 10 00
+Volume Up (bit 4 is 0, not 1 -> press + release):
+  E: 000006.296125 3 11 00 01
+  E: 000006.303983 3 11 00 00
+Volume Down (bit 4 is 0 -> press + release):
+  E: 000008.736044 3 11 00 02
+  E: 000008.744075 3 11 00 00
+Play/Pause (pause -> press + release):
+  E: 000011.528098 3 11 01 00
+  E: 000011.536046 3 11 00 00
+Play (resume -> press only, no release report):
+  E: 000015.368190 3 11 10 00
+Play/Pause (pause, bit 4 is 0 -> press + release):
+  E: 000019.024211 3 11 01 00
+  E: 000019.032185 3 11 00 00
+Double-tap / Scan Next Track (press + release):
+  E: 000020.728235 3 11 02 00
+  E: 000020.736185 3 11 00 00
+Triple-tap / Scan Previous Track (press + release):
+  E: 000023.992325 3 11 04 00
+  E: 000024.000239 3 11 00 00
+---
+ drivers/hid/bpf/progs/Bose__QC-2-HP.bpf.c | 123 ++++++++++++++++++++++++++++++
+ 1 file changed, 123 insertions(+)
+
+diff --git a/drivers/hid/bpf/progs/Bose__QC-2-HP.bpf.c b/drivers/hid/bpf/progs/Bose__QC-2-HP.bpf.c
+new file mode 100644
+index 000000000..c1bf6f43d
+--- /dev/null
++++ b/drivers/hid/bpf/progs/Bose__QC-2-HP.bpf.c
+@@ -0,0 +1,123 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Copyright (c) 2026 Yongzhen Ren
++ */
++
++#include "vmlinux.h"
++#include "hid_bpf.h"
++#include "hid_bpf_helpers.h"
++#include <bpf/bpf_tracing.h>
++
++#define VID_BOSE		0x05A7
++#define PID_BOSE_QC_2_HP	0x4083
++#define BOSE_RDESC_SIZE		176
++#define PLAY_INPUT_ITEM_OFFSET	42
++
++HID_BPF_CONFIG(
++	HID_DEVICE(BUS_USB, HID_GROUP_GENERIC, VID_BOSE, PID_BOSE_QC_2_HP)
++);
++
++/*
++ * Bose QuietComfort Headphones (2nd Gen) in USB mode (05a7:4083) expose a
++ * 176-byte Consumer Control + Telephony HID report descriptor on interface 1
++ * (verified on bcdDevice 31.45 with Report ID 0x01 and 31.57 with 0x11).
++ *
++ * When pressing the headset's Play/Pause button:
++ * - Pausing emits Play/Pause (0x0c00cd) = 1 followed ~1-8 ms later by 0.
++ * - Resuming emits Play (0x0c00b0) = 1 without a matching release report,
++ *   leaving KEY_PLAY stuck pressed until another button sends a new report.
++ *   Under compositors that auto-repeat XF86AudioPlay (e.g. KDE Plasma
++ *   Wayland), this causes rapid play/pause toggling.
++ *
++ * hid-recorder confirms that subsequent reports for other buttons (Volume Up,
++ * Volume Down, Play/Pause, Next, Previous) all have bit 4 (Play) cleared to 0,
++ * so marking this field Relative does not cause spurious KEY_PLAY events.
++ * The headset has no physical Fast Forward/Rewind buttons (double-/triple-tap
++ * emit Scan Next/Previous Track in the separate 0x81 0x02 field at 24..25),
++ * so converting the shared 4-bit field (Play, Pause, Fast Forward, Rewind)
++ * has no functional downside.
++ *
++ * Relevant Consumer Control portion of the original 176-byte descriptor
++ * (bcdDevice 31.57; offset 7 is 0x01 on bcdDevice 31.45):
++ *
++ * 0x05, 0x0c,        // Usage Page (Consumer Devices)          0
++ * 0x09, 0x01,        // Usage (Consumer Control)               2
++ * 0xa1, 0x01,        // Collection (Application)               4
++ * 0x85, 0x11,        //  Report ID (17)                        6
++ * 0x15, 0x00,        //  Logical Minimum (0)                   8
++ * 0x25, 0x01,        //  Logical Maximum (1)                  10
++ * 0x09, 0xcd,        //  Usage (Play/Pause)                   12
++ * 0x09, 0xb5,        //  Usage (Scan Next Track)              14
++ * 0x09, 0xb6,        //  Usage (Scan Previous Track)          16
++ * 0x09, 0xb7,        //  Usage (Stop)                         18
++ * 0x75, 0x01,        //  Report Size (1)                      20
++ * 0x95, 0x04,        //  Report Count (4)                     22
++ * 0x81, 0x02,        //  Input (Data,Var,Abs)                 24
++ * 0x15, 0x00,        //  Logical Minimum (0)                  26
++ * 0x25, 0x01,        //  Logical Maximum (1)                  28
++ * 0x09, 0xb0,        //  Usage (Play)                         30
++ * 0x09, 0xb1,        //  Usage (Pause)                        32
++ * 0x09, 0xb3,        //  Usage (Fast Forward)                 34
++ * 0x09, 0xb4,        //  Usage (Rewind)                       36
++ * 0x75, 0x01,        //  Report Size (1)                      38
++ * 0x95, 0x04,        //  Report Count (4)                     40
++ * 0x81, 0x22,        //  Input (Data,Var,Abs,NoPref)          42 (data byte 43 -> 0x06)
++ * 0x15, 0x00,        //  Logical Minimum (0)                  44
++ * 0x25, 0x01,        //  Logical Maximum (1)                  46
++ * 0x09, 0xe9,        //  Usage (Volume Up)                    48
++ * 0x09, 0xea,        //  Usage (Volume Down)                  50
++ * 0x75, 0x01,        //  Report Size (1)                      52
++ * 0x95, 0x02,        //  Report Count (2)                     54
++ * 0x81, 0x02,        //  Input (Data,Var,Abs)                 56
++ * 0x09, 0xe2,        //  Usage (Mute)                         58
++ * 0x75, 0x01,        //  Report Size (1)                      60
++ * 0x95, 0x01,        //  Report Count (1)                     62
++ * 0x81, 0x06,        //  Input (Data,Var,Rel)                 64
++ * 0x75, 0x01,        //  Report Size (1)                      66
++ * 0x95, 0x05,        //  Report Count (5)                     68
++ * 0x81, 0x01,        //  Input (Cnst,Arr,Abs)                 70
++ * 0xc0,              // End Collection                        72
++ *
++ * Changing item at offset 42, data byte 43 from 0x22 to 0x06 (Data,Var,Rel,
++ * also clearing NoPreferred to match Mute at offsets 64..65) instructs
++ * hid-input to synthesize a key-release event immediately after each press.
++ */
++
++SEC(HID_BPF_RDESC_FIXUP)
++int BPF_PROG(hid_rdesc_fixup_bose_qc2, struct hid_bpf_ctx *hctx)
++{
++	__u8 *data = hid_bpf_get_data(hctx, 0 /* offset */,
++				      HID_MAX_DESCRIPTOR_SIZE);
++
++	if (!data)
++		return 0; /* EPERM check */
++
++	if (hctx->size == BOSE_RDESC_SIZE &&
++	    data[PLAY_INPUT_ITEM_OFFSET] == 0x81 &&
++	    data[PLAY_INPUT_ITEM_OFFSET + 1] == 0x22)
++		data[PLAY_INPUT_ITEM_OFFSET + 1] = 0x06;
++
++	return 0;
++}
++
++HID_BPF_OPS(bose_qc2_hp) = {
++	.hid_rdesc_fixup = (void *)hid_rdesc_fixup_bose_qc2,
++};
++
++SEC("syscall")
++int probe(struct hid_bpf_probe_args *ctx)
++{
++	/*
++	 * Only apply to interface 1 (176-byte Consumer Control descriptor),
++	 * not interface 0 (126-byte vendor HID descriptor).
++	 */
++	if (ctx->rdesc_size == BOSE_RDESC_SIZE &&
++	    ctx->rdesc[PLAY_INPUT_ITEM_OFFSET] == 0x81 &&
++	    ctx->rdesc[PLAY_INPUT_ITEM_OFFSET + 1] == 0x22)
++		ctx->retval = 0;
++	else
++		ctx->retval = -EINVAL;
++
++	return 0;
++}
++
++char _license[] SEC("license") = "GPL";
+
+---
+base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+change-id: 20261228-bose-qc2-play-fixup-96474c7a7d92
 
 Best regards,
-Maurizio
+-- 
+Yongzhen Ren <yongzhen.ren.0423@gmail.com>
+
+

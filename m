@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561720;
-	b=nhOyCAqBjxrrLxbsi8BDNVB00qVd2bDr+9+Xv/zPKQDUg+iTxVX3SgISFJPHHTl4FQyW
-	 lKZhRVRQKovnwzLp23MG+umVZTNwiRxjJ0Hq0cp1YKClYsDYqnHn4yHw/6MR25GU6wAgc
-	 fngGqmk1FzJ4b1bXBoVtZukH33qrj+ciRRjoYygBNbz43+Kv0AaXZQcmXY86+MmFoafes
-	 GGGbMDt0Ves32Ir4UyHGsJLbbuNCgyDtJ8m7LZCdU8nft36XShREzMi0KlExrxk1Vr+UL
-	 G/JydSgVMxw/GmPVpQ//ECohPx1ObJk2dZvIy78GELgBDrf9Rm44qjSa+0hJom12NCg==
+	t=1798561816;
+	b=CZB+srIROy4FfUh9NfNIlrzk7/qK0RmxJBPVobNRi+XxE0DBASKQGjAD6KWnecIcmsS1
+	 P7zHtpTJfQS6SeuaSDDz+cdBy8/JXDlYq52EC8nc8MZ3dfGq3W/5et/hIyzw5K/TvLl9A
+	 Ksa/R1FJ/Xx+vJQD248i2LmcabGXltuADmkq+kkBJqjEtZKSwtopYbDnGlGO9na7ehHDE
+	 Pd66Lb1PUU4hIWvytaXlC2vHpQEqPk/w6g4N6LE67lUMzGfqr2Hde0EGGQkmZ3NmEOGWw
+	 PXJldC3FzA2AS3JtQPFmEVWP+0MLVGK3fyqqT5WDuRwk7olHa+ZK8m3BcaaD7yrkTAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561816;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9YxdV+04DmYLs+txY+TxY9mtu08ovVfUUEN+9+36iPE=;
-	b=4wymBAMIn6ks8uu2aKCPcLBpR6R6EzA6S66y+u0TCx/VqF2Lk78cGeVgDx4Oz5h3Srpj
-	 0NYvp85mO4FbBhH4hlw0A3egGrR1UDiGx98HCQ1wcCX2A9+DmENHb748qBNKFXO6M5GUm
-	 8zEv+OJAaNRX3SmM5eynS4ZNEJ6plWf9g/0D2iYZsYqrvx/KoOCxU9uFRSyqxAWpe85sA
-	 8sMlOVo4Dbt6O4OgtWVzgVBCO7KWghULNQAxrmJdVUmpHfeP6Ya41/5Xw/oNqp/XPkF0x
-	 /HNrlvOt/rQAray8CIeXbOnwAFeaFgkMgL85mQC3Wx7Yb4SAgjlaS6ymRH8nS5Dz0RA==
+	bh=rJObDaF0J2iImdgmurlFjVvUMEJF0z5GTliwTqm+Qvs=;
+	b=b1RWITqh5qe9jQCSR1FO1zkSOhhIKH4745/8VPcFHL22YU0rFNfbazfc4bpL78VzrVR4
+	 DEpGBOQBkxFWy5m7YcioAoAoeQRMScui/r4T2zyFSnk7i91lERfyqw1saZmZAjapVVLAv
+	 UgZKJh03ph507c/CwqLer/5khCIbBjOITlSMn8IaebHsEQgOGXgey3fzOFuPX/cW7Hnzd
+	 uOpgRTyKRiXx85IJOw5W25kVyBOrwJe+wilppPUaQEX9OqoNzG2F1SgkI9TmCo1nHAoRi
+	 XGewOipAeiYOHVAimxRIO6qaWv3KCgTtBuJyK5VJ+/vN4KoA4rcwp+tXwe8zcBFF++Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf2cZmeh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzft6SVS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9C1606A335;
-	Tue, 29 Dec 2026 16:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9225D606A685;
+	Tue, 29 Dec 2026 16:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf2cZmeh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827E11F000D9;
-	Tue, 29 Dec 2026 16:28:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzft6SVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97E21F000D9;
+	Tue, 29 Dec 2026 16:30:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561720;
-	bh=9YxdV+04DmYLs+txY+TxY9mtu08ovVfUUEN+9+36iPE=;
+	s=k20260515; t=1798561816;
+	bh=rJObDaF0J2iImdgmurlFjVvUMEJF0z5GTliwTqm+Qvs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Zf2cZmehtv2LROtS959i2dCWJ+n7Ht7onPZzIJhc5TSVJtW61DBWKBBXd81ANj8Hh
-	 YYnSyblqFW1uKeAXfo4EyoRrJhp3v1t5cPwMYKoqkMbBJSpBF+Z92cbP70Q0OnQEvf
-	 9JDbEIxO7fCk5tJVmfHcXorYqBDOlHFj/oiXvZ33VR/uodl3KoAdbJzBEdmtoDXRpG
-	 vPPHXmRlEM19yghHEi+wTA805YYKJE26cSAtisMNP7AtBvKqcsotdzigUhuqwiS4OG
-	 b+jw826nP/K89P4SVJZOso0NdMEsHV1VW44Ogtw7BxYe9WdrjMHXRKOVKrTkuNCp1H
-	 xo87FbRo+KD7Q==
-Message-ID: <sashiko-outbox-291775@kernel.org>
+	b=bzft6SVS0Bjd9zBfL24d+vtwm9me75FVTHpcAm9QgN3YEHC+3Olbk4VykvuHYsB5Z
+	 4ygUyiFCqClFT97phpyvY9vSoAPVoJDF3PlWCmWy5uzBbXPQ0SPfV1/c6zy8209DTC
+	 LyhqhxXY9SJijMepjaSRhTgDNb5HXXp2jQ8uKnv0xQQOXTNr+39MPcvmIrNxU8uTd+
+	 sagQYCG/HXzwEvNXENxSX09OancI1+sLoZGV1pWpNudlyBjU8GV9kbWeh2siEagblV
+	 GKy1Mu2RmbfgmdJF4bwOhmFUp0+PEHST4BD4VvrSrSByCk7ae/I2I2KGOuzEuL4Ik0
+	 dB/B3PWWwmjwQ==
+Message-ID: <sashiko-outbox-291780@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 02/55] pinctrl: qcom: spmi-mpp: Use the USID of
- the PMIC for the interrupts
+Subject: Re: [PATCH RFC v2 10/55] driver core: platform: Prefer IRQ
+ resources if the OF node is reused
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
  Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-2-93df25316059@oss.qualcomm.com>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-10-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
- <20261229-b4-spmi-pmic-flat-v2-2-93df25316059@oss.qualcomm.com>
+ <20261229-b4-spmi-pmic-flat-v2-10-93df25316059@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -62,50 +62,98 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:28:39 +0000
+Date: Tue, 29 Dec 2026 16:30:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pinctrl: qcom: unchecked to_spmi_device() cast in
-  pmic_mpp_probe()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] driver core: platform_has_own_irqs() unused when
+  CONFIG_SPARC=3Dy
+- [Medium] driver core: __platform_get_irq_byname() ignores
+  platform_has_own_irqs()
 --
 
-commit e8abc0baf2f037d4297b32551670f3d5bba2baca
+commit a515f33474ac565316c07a3cc11e16d43d7f07b6
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-pinctrl: qcom: spmi-mpp: Use the USID of the PMIC for the interrupts
+driver core: platform: Prefer IRQ resources if the OF node is reused
 
-This commit saves the parent SPMI device's USID during pmic_mpp_probe() and
-replaces gpiochip_populate_parent_fwspec_fourcell() with a custom helper th=
-at
-passes it as the first cell of the parent IRQ fwspec.
+This commit adds platform_has_own_irqs() so that platform devices reusing
+another device's OF node skip OF interrupt and affinity lookups when they
+have their own IORESOURCE_IRQ resources.
 
-> diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qc=
-om/pinctrl-spmi-mpp.c
-> index 1d1130d38c211..e27f107839bae 100644
-> --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-> +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+> index 01941af9e36e1..8096b1e6cf290 100644
+> --- a/drivers/base/platform.c
+> +++ b/drivers/base/platform.c
+> @@ -150,6 +150,12 @@ devm_platform_ioremap_resource_byname(struct platfor=
+m_device *pdev,
+>  EXPORT_SYMBOL_GPL(devm_platform_ioremap_resource_byname);
+>  #endif /* CONFIG_HAS_IOMEM */
+> =20
+> +static bool platform_has_own_irqs(struct platform_device *dev)
+> +{
+> +	return dev_of_node_reused(&dev->dev) &&
+> +	       platform_get_resource(dev, IORESOURCE_IRQ, 0);
+> +}
+> +
+>  static const struct cpumask *get_irq_affinity(struct platform_device *de=
+v,
+>  					      unsigned int num)
+>  {
+> @@ -157,7 +163,7 @@ static const struct cpumask *get_irq_affinity(struct =
+platform_device *dev,
+>  #ifndef CONFIG_SPARC
+>  	struct fwnode_handle *fwnode =3D dev_fwnode(&dev->dev);
+> =20
+> -	if (is_of_node(fwnode))
+> +	if (is_of_node(fwnode) && !platform_has_own_irqs(dev))
+>  		mask =3D of_irq_get_affinity(to_of_node(fwnode), num);
+>  	else if (is_acpi_device_node(fwnode))
+>  		mask =3D acpi_irq_get_affinity(ACPI_HANDLE_FWNODE(fwnode), num);
+
+[Severity: Medium]
+Will platform_has_own_irqs() trigger a -Wunused-function warning (and a
+build failure under CONFIG_WERROR=3Dy) when CONFIG_SPARC=3Dy?
+
+Both of its call sites, in get_irq_affinity() and
+platform_get_irq_affinity(), are compiled out under CONFIG_SPARC, leaving
+this static helper with no callers.  Guarding it with #ifndef CONFIG_SPARC
+(or calling it from __platform_get_irq_byname() as well) would avoid that.
 
 [ ... ]
 
-> @@ -881,6 +902,7 @@ static int pmic_mpp_probe(struct platform_device *pde=
-v)
+> @@ -193,7 +204,7 @@ int platform_get_irq_affinity(struct platform_device =
+*dev, unsigned int num,
+>  	struct fwnode_handle *fwnode =3D dev_fwnode(&dev->dev);
+>  	struct resource *r;
 > =20
->  	state->dev =3D &pdev->dev;
->  	state->map =3D dev_get_regmap(dev->parent, NULL);
-> +	state->usid =3D to_spmi_device(dev->parent)->usid;
+> -	if (is_of_node(fwnode)) {
+> +	if (is_of_node(fwnode) && !platform_has_own_irqs(dev)) {
+>  		ret =3D of_irq_get(to_of_node(fwnode), num);
+>  		if (ret > 0 || ret =3D=3D -EPROBE_DEFER)
+>  			goto out;
 
 [Severity: Medium]
-Can to_spmi_device(dev->parent)->usid read out of bounds here?
+Should __platform_get_irq_byname() also skip the OF node lookup when
+platform_has_own_irqs() is true?
 
-pmic_mpp_driver is a platform_driver rather than an spmi_driver, and
-to_spmi_device() is an unchecked container_of() cast.  If bound to a
-top-level DT platform device via driver_override, dev->parent is the static
-platform_bus struct device, so ->usid reads out of bounds past platform_bus.
+drivers/base/platform.c:__platform_get_irq_byname() {
+    ...
+	ret =3D fwnode_irq_get_byname(dev_fwnode(&dev->dev), name);
+	if (ret > 0 || ret =3D=3D -EPROBE_DEFER)
+		return ret;
 
-Consider using spmi_get_parent_spmi_device(dev), which validates the parent
-device type before casting, and returning -ENODEV when it returns NULL.
+	r =3D platform_get_resource_byname(dev, IORESOURCE_IRQ, name);
+    ...
+}
+
+Right now platform_get_irq_byname() and platform_get_irq_byname_optional()
+still query the reused OF node first.  For an MFD child that reuses its
+parent's OF node and has named IRQ resources (for example,
+max77759_charger), a matching entry in the parent node's interrupt-names
+property will return the parent's interrupt instead of the child's own
+resource.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
-ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D2
+ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D10

@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798533495;
-	b=OZkD5zi4xegTTi2aFkFcUw8GPGoq3AM+hwts4ZnCcr4Wge1xuMEBxEuEYc6xnNaqTHuh
-	 gazVoiARMGL4LdbxpqQzowgdNkCitz07gCi5OjBY+im8J8JxcYGPHe6Q64zsfJIa2OeoT
-	 8vwChgKRnSwOWGR+AGWMcWKMiQd3mC2bhOgEpwVByhXdvMlATkz+AtuMBDNH2RIw9gMKs
-	 2+lxqVj2jOUfH31+Q2pGybFoMUiiqlQ+xAtscyNMe1lgyCjlpUCrb6mmKUiPcqq1Xv8LN
-	 Kw0wVn5RsYTnNKv7ShDsBeu8EK6hPBB6+OvWmWRzDF/uJOb+sqYPm1bsZU2WTzYtDJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533495;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798544806;
+	b=bAtEi6nDPpmoOqJk0iqR1gGLTKuPlhES8TxRKPe+e1yGfVgDESIfEOaSJfiPG+N664yd
+	 sAtzLZQTo128pY36/GC9bvic9DZGHRSO0N8ZZRefjmLChOjBRjav7I/id5q53/7DfPKfa
+	 aQ1s9Gl6oU1V7G/p513SyZ1e5Ud5hSrMAaA8OjpGAaoQxxREd8vpdcF/dltU+vYHmHfZh
+	 qNvCqBeuidYUMGrd5pIAeLykyqmebYl0eTvWLuzeUPx1tQiZIU0gyal+mUefgbeO8zqsf
+	 r2CPFBB/oE5+8Ty0sm+faheS3IITQaX8+QZ07NYf5CpJla6RcLAJctycXrxPoFxJARw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544806;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=FBthENH3uo8fkxvN2DlpJ0PwJEhdx9dDQLpJTlEEgGs=;
-	b=Znn9Nou6CdnXyQL5roaLGOth/y35t9JPwdHujUZaWqF0OfQnf9gJsmGlAIfxtOVjNRBy
-	 UyFnsQAqPd4DMlWF1u0OujZIiA+7u6EPgv7TWtHXnHwKVdI6MKK1FzsGz9n/NE46ea5PV
-	 8cetkLWcKK5xsQW8VIYqiYjsFGyXnvH4phLa0m6pw0HqBza01lcvyQi8qFuTbM3boqr6y
-	 VEYAl4zi49MQc7iE7NaJLA0Z5mIRR7qpLjkmpcWAmWwVLPoZyKGI7BC8pIVpxlOT2Yqmj
-	 bzddv23qTBm119IJgFuIVShiCl0i1c9ibo6IPU/8c8U8NQujX1Lpuycd9KaM+uhho+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sLAJjDVnbLFYkrCFytXhJDH9Zy58tFe1Uz11MsXL83s=;
+	b=3JyX+gYLjlu6/RPe7Z6EGpkyyZX55FMcnKDDIV1vUd1MXRVMmHceW1HRZC5/mW69UakB
+	 koxZy0o5BYNH5Rj736QY2xKdLXDNE8kFBNv1XuID62Bf/EXByNpdZfxoBWgVln4LVDIrT
+	 EQitSVxN3DRegjM9G7x98sKDvRW+3XPzTukxXVVqSt42VhdQrzOru2BxjGGJTuJIuqrLI
+	 SFtPvfIrQMATHK53ud5cehckGGxFS/Br8yXVl/jl4ZEzTDmDh4ryrkIQpJIEJxndc8p1J
+	 5CR66wj4QAZ7VJLjmyyRmeKxxWAWYIjRcO8kM7jPfuRNJf25nHnY42T1YVtW/MqAtdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9uBn7DS;
-	arc=fail smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hrf88MWv;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A6A606A330
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 08:38:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A6A606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B9F606A330
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 11:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B9F606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9uBn7DS
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c59a1620ef2so986551766b.1
-        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 00:38:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798533493; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eSav/DuZao+JuBRDZMhYL8MEtbRHUjR6QYMDgjbQpe6NdYM1+u3D8chlIGbFiKmjLw
-         WmG0sA84+xYenyukqnTAen2o/XLFx/wLdO1P3NzH8wyaSeXeeAnDCvfkBahgQjgHX+jV
-         /0lxsIHkIwRs5eGFRLbm/iEmgByRck2veRegGmDssdJ1qcAbfeNKbVlS97hbH111RFbM
-         cRiQ8OHc3N0/MvH6DPECnNl6Ms/8bd5nPjulHxCUS9G/AMzPGl6Abl+1d1aHVzov3wW5
-         tOMUBCK1Afdf6lKL0NQ8dSWr4r9ucGm7OSsZqd5x8BoKNrwjri/creabl5NBr5bHADKs
-         dyIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=FBthENH3uo8fkxvN2DlpJ0PwJEhdx9dDQLpJTlEEgGs=;
-        fh=pya+Nb1Q81l95cbRJBKLzi1ptb/D6Il4NWRRTT7fEwM=;
-        b=YmSZLrOuVVLwxNlTTRFs8QK2ul7Ki9VUdst2uEATnHlxfsvZKt96FyJpEBGyqu/tFO
-         ZvpJDw9VOvQyakK56E5SXuuTlDwqUXpE2MnSRGjCWacjmMPEENvVkHOBkj0Zv32lqyhu
-         Kgs3y5oarr5858IU5oL3AD/TAzrxNbI91wuSR7cbDYvDsGijDPB/bXdxKRGR1H6RChBs
-         9+eabX14EP62kbrgRumHztLSd5+8myFP5vPl00VFKIu7AALbXf7ncpAn3m/pTQdtBTNI
-         kLvCbE9vgTm78U9JEcyPNY+iNBIAhv/HSgpj8N6L/Z6Yh0H7pIgc6AekA4b0kBgmXIvP
-         h6Lg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hrf88MWv
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f16819c856so1490878f8f.1
+        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 03:46:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798533493; x=1799138293; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FBthENH3uo8fkxvN2DlpJ0PwJEhdx9dDQLpJTlEEgGs=;
-        b=L9uBn7DSBk7c5neEIDE+6D4LUsTkX2hQnRZJ7e9s9yE5qnXYXYxVPOL7sLwDa3kvJu
-         7hklHIgupc1YsMrEqlzVjyd8v/0fjKmJ0CxDTxo4Q+fGKg0htWhUwKFmJySa4uGrT8v+
-         WQTrAV1tKUH+9jM8JuCAphUtDr5JE6V4aap6rL3RjpUIuATSQ6izrm0pCHSwWYV1NdTA
-         4mKCgd/rniiFciFv7upmi11hGCS4gcH+xISttlw2sR7D69wnQyeB9khfrxDjm1wIHx3r
-         91GRGmarZMvtHW22Hvz64h86KdKyGr4Ff+b0YJNKJSPNiCt5vBgGYnjvZJ7orzSMJqkg
-         5Zkw==
+        d=gmail.com; s=20260707; t=1798544804; x=1799149604; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sLAJjDVnbLFYkrCFytXhJDH9Zy58tFe1Uz11MsXL83s=;
+        b=hrf88MWvwlMrr/pfJEWKd0Niw3W8bfMAw3v3Cha9+AR7wllIkqDcVrd2wi+wLLr3gt
+         vjRsehlnTirIxIiv457i58URoQjyCQSjJlDVpb0W76dHOYuUyohPDW9kMnyG3TglgEon
+         giodaLcc36wHQAU0TKygb4EV7htVI2es3/AHtm4BDaP25cL8ow+gorU8kcjBrhLR40Fr
+         tyjswKU8cLVcjjPO4M7Ov7hEt75iDGeBwQfKo/2zzsUjE89DVPBzEbRdo/6coRRs9GGy
+         0niYDmhlHmfflbfQix+Zhhly4lMo9pwjE6eSuWyo+fwnsid6eyPbwNpJB6zw12iWw/Kx
+         kzlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798533493; x=1799138293;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FBthENH3uo8fkxvN2DlpJ0PwJEhdx9dDQLpJTlEEgGs=;
-        b=0i/MSU6GYEwIlQNRLCUXF42lO2CtkmcdBhVd23qr586b+Kve+Tklny1Hk2ttpnOoIn
-         EGm4I8K11uDR/EhkF0Gu/KGAoHGwleV3Am8YVA2WOdQjjTL61btcrrz95d3aAgviPiIQ
-         6aRF5M/+cXyeUBB/pv8S/HC1j6eC69n/S8hB7NaHMIsqoLRg7S6sx66fFRHoWbka2q70
-         yGqugQ6DyIHGHWaMICVzpY/Fm/sB91WbB/IBPESJGBkNEM/zmA6LE6NzvtckTbdfqOZY
-         ym6w4820TfTELZz5523wJhsk8k8NRbio3bwjfzQTeU4cJTiRnPDRjuFj5SqCq53EtuRN
-         pWhQ==
-X-Gm-Message-State: AB4q+uFGI+vAvpYes1tk0PkA6YW880ATlSnbQZ5YxhjRUOm1Bv4ufpRp
-	jzTQ7mFroKdeJbgZQaU/YHrzWnlYkdUHJfLdknp90mhsXNczPsR4amQCG3GLZGL9ljr5f4J4lQg
-	D7aqdchdy26KN5nSDwgCixuE9kXdx9oA=
-X-Gm-Gg: AZFdTZevRoS77ix7D1kVBogI+xlEW+sKOt15N8iiphadn0GflDNaYRwc+7dNVePoe90
-	f6F4QLdFKznJoSQxdUPrvtcRZ0GQDwsioZ9OlZJMsuuIQsznLFfPF8Q2zVd86xDJM2qJ+dbXIR5
-	2JF2eW85/AY1JldlGlAqOUoaIX9geyC/XPyXbMyFrBV6Tf9jBrmgokMES9i83maiDx2lRZVARbp
-	WHFJZyFV8Ig0zLcaTX60+fLtzcwngrfSDAZaY+fdVmXYkIQS4JCG96B+YiEQoaHP4FJk7+KtVRG
-	bwBCm4KF5zWXqtmVhltEvar107BXOWwtrI2M2ysJ13elCsVKdQ3DMPh2Qkfe30d30xyHz1XcEY/
-	HU18mDGBzF+QuYxeJILHPZY4wLdHOF4rTdmL2gWtQoYPeWfXjUj8bIMQHTfM=
-X-Received: by 2002:a17:907:d27:b0:c55:448f:7d8f with SMTP id
- a640c23a62f3a-c59ea82955bmr1336592466b.46.1798533492907; Tue, 29 Dec 2026
- 00:38:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798544804; x=1799149604;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sLAJjDVnbLFYkrCFytXhJDH9Zy58tFe1Uz11MsXL83s=;
+        b=qwhHHsmoQ+G0YhY3l4TbSOY31rPOb8Od48COMZCsRRDRt1BBX0GZj8sQYfnADVAQK0
+         kDJ7Gy+OyjZ4ChpLxzCZ8l8Lpufjo87QmyNcof2p4T85yJUtc9XjWs5YxGiXAqPs3dhE
+         LMRSwnfKRgIIRByoLiYSKCaZTmlpGOpDm4lXraQ3O4ShO/kcHAk50QEsSTYeNVJJzmIf
+         OM7W7+ZphWkLoiWpzwqI5L2OkJlcsQlqACmvAs/j08Tjt8N2FjhfpBUpgkLY//DWSCM5
+         TZeG2bSWYYFM/zLQxisP1epqtgfsUcCT8616Kd2z0o7y/oaZOXazyH3hNUHSrcqAyBjd
+         upeA==
+X-Forwarded-Encrypted: i=1; AL+hErFmQjyaYOfn0BKfxcgKmkcH64iE/b501Z74/g0spNnniHTQ35Yws2Cux33qYit6+cCRS0WYItYtBysZTw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1ml1D3RcqUA9ag3uUoabxNC0TuXSGpy0kJ210tAiwbLdYaijm
+	7MomnxudBGnvNnYLP2thzY7iCyvq34+14Cw0VyM03+5UqsH96CxaUL9DosOn3g==
+X-Gm-Gg: AZFdTZeysIZXBWnUAiyB2REedDI9GrVEbVRgGwz1RGQ3cTSWO1oU7E90g0iYeKAGTLi
+	D0t8LZPMCHMQKyNB84435WZBi74FwD0ERxwLkBSOg/i9nkBQ9dmrmq/XZT9GCyYHISw1xMBU6Sy
+	32vpMyB4cH/8216lGup349USnXnYi1Gp6+0qHe9XZS0r6pf4OTs7p33RUqsDZVqyPkrfwVu0GIt
+	Z6XbfP3NuNsy6y1OnUQ0nJK4o7bbZARezulLvYQkus7qxG5VEVE012HaRlfFbUDfzIfirf3FzIW
+	dutVp8Z9lj90t7W3I7Gpb2Lvr3Yi473QXaHSQWzhXFaBdE8qn9OQ/se/w2G4m3gCOErEGJX3tBb
+	tociI6dGtg/07Zton7/kDQ8qgiZBFC2WcymNPq9cl+ZfFm3x+W8TJ7lj1YHXsjoZddHeJx0Y/x+
+	ANH7QJfYCe0sJQpzsGm/pY50WyeyhiPhKlCOt39shjdax54w0RpcKMC6ZjRBdLkz7BOT6xUULoL
+	yWZMfoMugHcFxt+Sw+w4bu7DN5ZhJP8rdoaLdY3BlxIBfs+7LRfQu7kZFF1CT+zchZkVcF7arUU
+	5xiw3RWEA4ufjgHFSkh8yRgjJYtFk++BrPYWnpoy6Z3zEWHwYVOrBRje2oWSKwc3+AcwKd+H8jT
+	+CFxF7TLKrUKnQCWury4uu5QDp0rNBhYfMNA4L4wU
+X-Received: by 2002:a05:6000:2010:b0:4f1:5aa4:2c65 with SMTP id ffacd0b85a97d-4f15aa42e61mr20243295f8f.14.1798544804049;
+        Tue, 29 Dec 2026 03:46:44 -0800 (PST)
+Received: from meven-thinkpad.home (2a01cb088745e00090de407b41070a01.ipv6.abo.wanadoo.fr. [2a01:cb08:8745:e000:90de:407b:4107:a01])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm52678446f8f.54.2026.12.29.03.46.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:46:43 -0800 (PST)
+From: "=?UTF-8?q?M=C3=A9ven=20Car?=" <meven29@gmail.com>
+X-Google-Original-From: =?UTF-8?q?M=C3=A9ven=20Car?= <meven@kde.org>
+To: michael@neys.be
+Cc: jikos@kernel.org,
+	bentiss@kernel.org,
+	lains@riseup.net,
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH v2] HID: logitech-headset: add the PRO X3 LIGHTSPEED
+Date: Tue, 29 Dec 2026 12:46:20 +0100
+Message-ID: <20261229114620.1639470-1-meven@kde.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261224-pro-x3-v2-1-be4bc7b52ed8@neys.be>
+References: 
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -102,93 +103,22 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261113084852.32727-1-fyhsueh4linux@gmail.com>
- <20261113090229.32838-1-fyhsueh4linux@gmail.com> <c35befc6eb7c89ce2491cadf7e043eb1@gmail.com>
-In-Reply-To: <c35befc6eb7c89ce2491cadf7e043eb1@gmail.com>
-From: Feng Yi Hsueh <fyhsueh4linux@gmail.com>
-Date: Tue, 29 Dec 2026 16:38:00 +0800
-X-Gm-Features: Aa3M54r3ZUJXjId74PiqMcj93MuGlUjEInU7mBngS0ZDRGYxDy3oDs5GcE32ggQ
-Message-ID: <CA++nQiJ4rbA=-rrVk1iXFsqb8zKWHE3rGdCN_Pf2QfjPF=V-5A@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] Input: keyboard: Add Nuvoton MA35D1 keypad driver
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, devicetree@vger.kernel.org, ychuang3@nuvoton.com, 
-	schung@nuvoton.com, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, u.kleine-koenig@baylibre.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Dmitry,
+Hi Michael,
 
-Thank you for the review, and sorry for the late reply.
+Thanks for the v2, both points are addressed and the PRO X 2 keeps its
+request and offsets.
 
-On Tue, Dec 1, 2026 at 4:39 AM Dmitry Torokhov
-<dmitry.torokhov@gmail.com> wrote:
->
-> On Fri, Nov 13, 2026 at 05:02:29PM +0800, Feng-Yi Hsueh wrote:
-> > +obj-$(CONFIG_KEYBOARD_MA35D1)                += ma35d1_keypad.o
->
-> Stray space before the tabs.
+One question, not a blocker: your capture was taken at 100%, where bytes
+11 and 12 are both 0x64. The G325 patch [1] reads the level from byte 12
+instead of 11. Could you send a reply frame at a lower level, to see if
+the two bytes differ on the PRO X3?
 
-Will fix.
+Reviewed-by: Méven Car <meven@kde.org>
 
-> > +     bool running;   /* protected by input->mutex */
->
-> Why do we need "running"? Input core pairs open() and close() under
-> input->mutex on input_device_enabled() transitions, and suspend() and
-> resume() both check input_device_enabled() while userspace is frozen.
-> The only case where it makes a difference is if clk_prepare_enable()
-> fails on resume and a later close() or suspend() calls
-> ma35d1_keypad_disable() again. If that is what you are guarding against,
-> please add a brief comment; otherwise please drop it.
-
-The running flag is needed only if clk_prepare_enable() fails
-during resume, as you described. Without it, a subsequent close()
-or suspend() would access registers with the clock disabled and
-call disable_irq() and clk_disable_unprepare() a second time.
-The extra disable_irq() would also leave the IRQ disabled after
-the next open().
-
-I will keep the flag and add a comment explaining this case.
-I will also remove the unnecessary running check from
-ma35d1_keypad_enable().
-
-> > +static void ma35d1_keypad_release_keys(struct ma35d1_keypad *keypad)
->
-> Input core already releases pressed keys on suspend, freeze, inhibit,
-> and disconnect. Only plain close() does not, and scanning keycodes[]
-> against input->key here will emit a bogus MSC_SCAN if two matrix
-> positions map to the same keycode (it also checks input->key and
-> keycodes[] outside input->event_lock). If you want to release keys on
-> close, dropping the synthetic MSC_SCAN would be cleaner, or you can
-> just drop this helper and let input core handle it.
-
-I will drop the helper and rely on the input core to handle key
-releases.
-
-> > +             while (events) {
-> > +                     bit = __ffs(events);
-> > +                     events &= ~BIT(bit);
->
-> Making "events" an unsigned long and using
-> for_each_set_bit(bit, &events, 32) would be cleaner than iterating with
-> __ffs() manually.
-
-Will do.
-
-> > +     keypad = devm_kzalloc(dev, sizeof(*keypad), GFP_KERNEL);
->
-> Please use devm_kzalloc_obj(dev, *keypad).
-
-Will do.
-
-> Patch 1/2 adds an optional "resets" property to the binding, but the
-> driver does not handle it at all. Should probe acquire and deassert it
-> with devm_reset_control_get_optional_exclusive_deasserted(), or is there
-> a reason to leave reset handling out?
-
-There is no reason to leave it out. I overlooked it.
-I will add optional reset handling using
-devm_reset_control_get_optional_exclusive_deasserted() in v3.
+[1] https://lore.kernel.org/linux-input/20261226-logitech-g325-v1-1-8e16bf170248@nomoworx.com/
 
 Thanks,
-Feng-Yi
+Méven

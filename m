@@ -1,86 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566008;
-	b=zeY71mhAnB/dogxEIkuvkDZ1yuC70HJ977haktxcT/qytq0pRN2Ua2ndsDwD9Vh4/1t1
-	 49/qHyXYgVLe1HAc7/hLx75gfLIWFeXGwspxc8oWuij+c0cOlV1ohFRgYlqxrjZnI82N3
-	 qP55TRvCTVmBKKooS6ObVcYbYAnF4whPHwv1kVk3cev0kPQgz1Hont18SMI/EfNdPWBmP
-	 gq2F7DVkDm3SWscePo4RQQjFPovj8IM9h7NAUFWuIUHHuXB6MJaj74jkXPNF0AQusLDfX
-	 fDW8EFQAFwMp/bnITZ/I/SI0QtrMCvI0W8GLX+1tXve1ys+OaHGcvM1jyHs6Ru90wBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566008;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
-	b=L/D8l4sqt0VYsx1Y8Rx1HgzTvTHd7+TIXQx8wtY0ROX/waeDGY3q4p313LH/CvQaZdYE
-	 sDo+CYWlqlDyMgp3KpELCNszW05GWvv+JQd1qx4ZNKZ5fWE2P429YnJOD9Avoinnzr7tt
-	 0V534+u6vunIxFoG/H/gq0C9h1qbKVEGkD3NeqFhePEvCkoAImLfDd3fIl+uYJQaqZKIr
-	 tSKh3CiIDoQrk7u5yyHukpFbh4MO1qpqg58SnecLuaNtvnZqo4OgRCNYOVyRd1w61EvOE
-	 fzFZWphGwzzO+DOkAODYv3We7Fbh4lHX/2zBvLaeWfalK+uoQ5Uj9LLetrJDYK3hG3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798566553;
+	b=Iy4XTxMdq2FBGunwDT+BoyDZlU3J8iOx49NWDAAT/gnq+ftYyHp20n52lpzLH0aifTax
+	 CZLW1/6psMlHO9GSfVY0Diy6GoBcJVwpZMQNPPEdCTxdRLI9zq4M2a6LYO8A/efrifecc
+	 znE5TyRU5pD+oDDkHikvqkXM9BiLrTqoCykTXC2tbcrwPVG0J6jGQkpJ/nI8kZ9bEu3LZ
+	 OeZSoQxDvIPB490BIyUVJWqVLVulktX5Rskso+yOP4W3p9g368xZ1/Y3yRTVCL5STQJY7
+	 jPn+ODr1fviLyPrdYYAASR+u4b6318oWiP2wQePBY2Q8nhu9pGjGS7B+bcyb5+aH7VQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566553;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=c0eFNNE5vV6JotUow9JC9oneq5CGmhZc+9pFEs7lucA=;
+	b=Sg9D3r8lDfCrkEzs5Yfpde2zMbfcycl8BXFiyEXsgUgWVVNBpVUTF3hmbPvQJugu2yD5
+	 tBBP4zlCmAIgPCRvzyKe1AmZe5Sb/YtosqxYMnCDXIgpXO2Sh7FAkjsI7nIIA6wLDV50t
+	 jBCHZD4z8K+S5CTNs5tiuC1nv52Ad6wWrE5YFsr8KHEZscOXuMmd7ZEwcJMMYJUmcB37q
+	 V5Pqw2LCB/qVN2GwvsbUZoVkJUQNZShqpkRVKo1DvfF45R18GMq/KPicpO1vvK8928Zfi
+	 AsKIOUGrw56TVANs0cFUc5OolFThdhVHjfE/Q5+9FciJpjN7XH8qKuQed2Rg4e4iBNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fXX34JvK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA66606A686;
-	Tue, 29 Dec 2026 17:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B3C606A31F;
+	Tue, 29 Dec 2026 17:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B3C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA71D1F000DA;
-	Tue, 29 Dec 2026 17:39:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566008;
-	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=iskInpT6YD1yg9VdNPmnF0uk8tgDfNftfjU+dlUcJLU8apv65eg1gto/3kX0IH1It
-	 menYxqO6zTjXfVbjb4mexgKHsBiQXwvmL0PzqqYVqG+F9h0iPC1neEMavl0JdO5Mj8
-	 trD72ZCQFSq90qQYMvZDTYbsga24pzccup06zqmKxk0j1N1NNF5Pia6+UGwBqXUR5Y
-	 rC3NG//e3ULpPvl7EyfzRTT9V9Gtjcj4rrAhW8QE/K9XRlThqCqI9DjfbV3f/YL/7e
-	 gGMjBh9a+GuqwRK9ELVxWlLg9zgYrPA7mc9VdA94WenGOpy1L6a+4z8Eg3O15FOjzG
-	 tBlBrdf6YPl1Q==
-Date: Tue, 29 Dec 2026 17:39:43 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel
- from its specifier
-Message-ID: <20261229173943.22561bce@jic23-hlaptop>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-	<20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=fXX34JvK
+ARC-Seal: i=1; a=rsa-sha256; t=1798566528; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=bg27vykuo8WXTQF3aZrdGU6CZFmiiFx37LFcW01nvm2Po4Z5ER9zrR12+07fdFK2jpVvFoC1y4J3Wm0H4Fdn4Xt3S577hBfOV42Eo/FAeuWwxWSUBZipK68h3th2BqyMyp1pd+3MONK3/8uDIm8ziCqv3bbulPIwczj7Y4FSbrg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798566528; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=c0eFNNE5vV6JotUow9JC9oneq5CGmhZc+9pFEs7lucA=; 
+	b=m9UfLZOP8gKz3Bh90JzoBDAAS9Q8BsLsCNUTFiie7gj6meyJFYivKXIi8wNwwSWxNRTiQvOM+ajbMYj2BBmTmf2JDfpMBQu3ROFTVbTfEO/O3ydRpEBTKKpPe8ZSNWwOmhycGbDn9bL7uhAfKhE3aNqZIQrQW8ljMdNUav3o7EU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=fXX34JvKPIVlaLGuEMJWpSsAhXGn+rzYed/bBpD/Oe1Bre5IDdwCYHvUj07T4hfygrcaBh/p9Je3THlhe+gceX74z7KlzjpWqdThJZy1MhqD9SEgxWx6BiFZ8gx4ns7cdqeTp1KsLZY5Xb5wM7vk1gGqKGHthGpU+dX8A/JJKZivJI8bGyeKET4cIlpaPKo52uQGDdKD4cEIAT8biSgYjI6IjpsJybt9pjQKlmKh/cL5E9ChIM9V27XEt7WtnUFppYqv0OCb1urirAxJBZIHKvonhWibgjphpU2ors5lVhNpc3pGVjqC05NYpCAoO2DmRap7IVpZRImEmNKCZS2z6g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=c0eFNNE5vV6JotUow9JC9oneq5CGmhZc+9pFEs7lucA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798566527188544.9001220090684;
+	Tue, 29 Dec 2026 09:48:47 -0800 (PST)
+Message-ID: <3862174935121050f8ee30a0390cbc4c2fa6fa00.camel@rong.moe>
+Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch states
+From: Rong Zhang <i@rong.moe>
+To: CKMz17 <CKMz17@protonmail.com>, Karlos Abel <kabel@voidship.net>
+Cc: Ilpo =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans
+ de Goede <hansg@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Mark Pearson	 <mpearson-lenovo@squebb.ca>, Henrique de Moraes Holschuh
+ <hmh@hmh.eng.br>,  "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ "platform-driver-x86@vger.kernel.org"	
+ <platform-driver-x86@vger.kernel.org>,
+ "ibm-acpi-devel@lists.sourceforge.net"	
+ <ibm-acpi-devel@lists.sourceforge.net>, "linux-input@vger.kernel.org"	
+ <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org"	
+ <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"	
+ <stable@vger.kernel.org>, "sashiko-bot@kernel.org"
+ <sashiko-bot@kernel.org>,  "regressions@lists.linux.dev"	
+ <regressions@lists.linux.dev>
+In-Reply-To: <2k2eIBI1Roojs3A6fAVtqh770YbDkNe2pFFD2h7ldMmKV7KcQt6c6DvO5nRbOrbVnPtgue5Jw7uZzpkw1z9m-edJsk1fHvO2EAKI4mmb3Ok=@protonmail.com>
+References: 
+	<2k2eIBI1Roojs3A6fAVtqh770YbDkNe2pFFD2h7ldMmKV7KcQt6c6DvO5nRbOrbVnPtgue5Jw7uZzpkw1z9m-edJsk1fHvO2EAKI4mmb3Ok=@protonmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 30 Dec 2026 01:43:40 +0800
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -90,75 +79,56 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On Tue, 29 Dec 2026 18:17:16 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Hi CKMz17,
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> Consumers can get a channel only from their io-channels property. Some of
-> them refer to the channels in another way: a thermal monitor of a PMIC
-> ADC can be described by the node of the ADC, with each monitored channel
-> being one of its channel subnodes. Such a consumer has the node of the
-> provider and the channel number, but no io-channels property to look
-> them up in.
+On Mon, 2026-12-28 at 16:00 +0000, CKMz17 wrote:
+> Hi,
+>=20
+> This is a reply to the patch at
+> https://lore.kernel.org/r/20261014014409.14579-1-kabel@voidship.net/
+> sent as a new thread because my webmail can't set In-Reply-To.
+>=20
+> I hit this on my ThinkPad with 6.18.68 (Arch linux-lts), which already
+> has the backport of c1d13bfdb9c7 ("Input: always accept EV_SYN in
+> input_event()"). Radios soft-blocked at boot get unblocked once per
+> boot. Xorg sets the keyboard LEDs after login, and that first
+> SYN_REPORT delivers the stale SW_RFKILL_ALL=3D1 to rfkill-input.
+>=20
+> I tested the same fix, an input_sync() right after the initial switch
+> reports, on 6.18.68 with rfkill.master_switch_mode=3D0 removed from the
+> command line. Writing one SYN_REPORT to the "ThinkPad Extra Buttons"
+> device from a text console no longer returns anything, and Bluetooth
+> stays blocked after login. Without the fix the same write returns
+> EV_SW SW_RFKILL_ALL 1 and Bluetooth gets unblocked.
+>=20
+> The input core change is in mainline now, so this patch can go in on
+> its own. Could it be applied?=C2=A0
+>=20
 
-I think I follow what is going on here. Given folk who look at this
-may not be looking at the rest of the series, perhaps an illustrative snippet
-of dt in this description. e.g.
+Usually the most efficient way to push others' patches forward is to
+reply with your Tested-by tag.
 
-            pm8150_adc: adc {
-                #address-cells = <1>;
-                #size-cells = <0>;
-                #io-channel-cells = <1>;
-                #thermal-sensor-cells = <1>;
+If you can't set In-Reply-To anyway, the webmail interface is really
+really really bad. I'd suggest you pay for its paid plan to get SMTP
+access or migrate to other mail hosting service if you are interested in
+contributing to the kernel.
 
+With that said, I will check the patch and review it.
 
-                channel@4f {
-                    reg = <ADC5_AMUX_THM3_100K_PU>;
-                    qcom,ratiometric;
-                    qcom,hw-settle-time = <200>;
-                    qcom,adc-tm; /* This kicks off creation of consumer platform device */
-                    label = "board_therm";
-                };
-            };
+Thanks,
+Rong
 
-> 
-> Split the lookup of the provider and the translation of the specifier out
-> of __fwnode_iio_channel_get() and export it, along with a resource managed
-> variant, to get the channel described by a specifier.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-
-One trivial thing below.  Otherwise looks fine to me.
-Given this code isn't exactly a low churn area, I'd probably want this one patch
-on an immutable branch (either that I create or someone else does).
-
-> +
-> +struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
-> +{
-> +	int err;
-> +
-> +	struct iio_channel *channel __free(kfree) =
-> +		kzalloc_obj(*channel);
-
-	struct iio_channel *channel __free(kfree) = kzalloc_obj(*channel);
-
-It's under 80 chars on one line. I wouldn't have minded if it was a bit over
-for that matter.
-
-> +	if (!channel)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
-> +	if (err)
-> +		return ERR_PTR(err);
-> +
-> +	return_ptr(channel);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
-
-> 
-
+> It already has the Fixes: tag and the
+> stable Cc.
+>=20
+> I used an LLM for the analysis and the reproducer. The test ran on my
+> laptop.
+>=20
+> #regzbot introduced: 0cd587735205
+> #regzbot title: thinkpad_acpi: stale switch event unblocks radios
+> #regzbot fix: platform/x86: thinkpad_acpi: Sync initial switch states
+>=20
+> Thanks

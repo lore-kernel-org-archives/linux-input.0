@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.211.194.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573823;
-	b=grAuCbakUYen+4+L8AgmaTl7HpDrdsUu4kcI1mkRON+8L+BRcZFFec2NZPCSJy0OVCmO
-	 Qk7fABGLOwFY8YPZm35EZZEwZH/IxUWhhz2Ke9fxlTe55YUPL0Utq6083QNmwHL0xyVLi
-	 283LnbX3LMx7yrw2pfSjpwvcZAi2NuGBA7pOp6NKo3ZyKOwzGkVtOltWxME+xPqoJavUx
-	 4VtGVuhC2bQGDVEJgxuIVuX9CgR86ZQs+iL+aMW5sFjfphM8UDwmGotrxfYU+mUwQRYrn
-	 ihzK5ijWCbqoK8qZvinj3sfbEuKJqDAKoDEFB7LujNtoVfJdPMKNA0Ywxap6JaJ1neg==
+	t=1798575301;
+	b=jZmRjP2gk5yS/gY5esTHQR62D/7vI8iEr1cwBVL41Heq/hTe7UelZQFDWbeg1QcGgGnD
+	 Fj2bzKe6Tt79p69ctzh2asiVKfP4FCKwk0gfYpuKURFm74YmNlOrnq7C+0QkZP9C7Hard
+	 gueHpzvljyRdkfMRINb4Jjb9fN7BbtUeUWLDN4YsEByTq+SNoiGsOaqHkJ6/bl6BhIPPP
+	 xWdsPi0kmmu/qta+aP8DHn+if29Z18IpFpf0LkZomlXMIy2uVLa0ih1qxl+LhXddRwB/o
+	 zMdtV5RIZi08dqz1paEkbLjNlVh6EJ0FYkv/1Dm9kqdu69JrgoCNnoG+0fc3sP9ZGHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+G/UV+rTXSNl5DlDvxaZf6LmaTbuuhWbwfj58qwiwgM=;
-	b=AVnTz/fIP2hQBC5GOU/0ebTh6uLkBXpPqZP2BzW8T01Lh7yjlH5vhqntIdzxs8QXft3h
-	 XA9a1wnAQrdtqAE5l47xkJUb+OUEMQk/nWQ/GBREDmxGAMPOX93IWDXulhouhSLiaamzL
-	 yHPwhcUBOwL+Z5+Jplv7uluHxeMhNblSi+crdJRJaDEUDMMzISiO4o0em8/fIVkhLyBI2
-	 Y+4tXWmY9sA2jd0IpgvXQsQxcU+N6bmiA73JLVc7i1ZFTT5VN8xdPFhNwE38g+wesNuQd
-	 Ziul0MXaOJFONeMTvtTjPTQDnTxLIrmK9KNci2BMBGdt1pFEU/NmPSBvMyoAwJCyJ+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575301;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authenticated-Id;
+	bh=Y8w79M8teu+/VAidzqh/TAVcwHyKNh+jKuCBBFSaSjQ=;
+	b=4E+D7FfPyMrC8tjNjFXIg2scH+mqN/B8qTTFxhSeYjAoPhKFyqO6xH0srFwFo5U7Zpt9
+	 PStpzTU/SsexTduiHoqXFrO9pPc793asRdygAZqGzPaVUlNc+tVNXhayqzKnsRhJO6L57
+	 OE4M0BF40uRlus2qNKEr+BjZ+vNj2HifhmDdre2utLd669cyfNSYDvP0+Cogfn8ypwugZ
+	 aMafc9iH3OpLqoHWzU2ivFtPnj08gxEVstzfjP0j6Eis4iyp9df2sZyAj6m+YwSVQZ6Nc
+	 ee0Mv71bPvO656HQpHktHoWwcaNnqFdwoXHT5VEV5PeKFwg7UPZ65NNXhTYtelOXrKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=srC9KpjO;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=neys.be;
+	spf=pass smtp.mailfrom=neys.be;
+	dkim=pass header.d=neys.be header.i=@neys.be header.a=rsa-sha256 header.s=x header.b=KEJMEyvn;
+	arc=none smtp.remote-ip=95.211.194.65
+Received: from ls03.alfaservers.com (ls03.alfaservers.com [95.211.194.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90853606A31F
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 19:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90853606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8B9606A31F
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 20:15:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B8B9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=neys.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=neys.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=srC9KpjO
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94b098d8ce5so520223385a.3
-        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 11:50:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573822; x=1799178622; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+G/UV+rTXSNl5DlDvxaZf6LmaTbuuhWbwfj58qwiwgM=;
-        b=srC9KpjOJu6C+EKqdIreRQHs4ZFq2TNZr/UGWrZFwsV3gp0ijz+2Jy9rRwEU9DVzh8
-         vkX3Iz10THEmsLEd0vRfhT9ehN/9eODC3AQ+j34weo64srS0N7dqWPgnxI9sFJBFNrHH
-         qEWUvM/MnsL4QabTeWn0NimWxZhfEr24GTr5XiCvj5ON8HSJzmaQUdRdB2oXIZwHP9Cy
-         S+stGWhzXmQq66ojApIpWoKIkKZErcxHq+mSBrTc3wR2fi58CYIc9Z7LJDB2e0SDesRn
-         zpx5mjkvWiwKZ9W4lvfZnL9U2XQRrg7g9z9hjeZnt5kUCtIC6+QK2eOoQJnWt/63zfyU
-         Oh5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573822; x=1799178622;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+G/UV+rTXSNl5DlDvxaZf6LmaTbuuhWbwfj58qwiwgM=;
-        b=y08RYSej13McG5q/n7CYqjqSHNQqdT69ESEftpFOFAs9iYblle1Yk0D9G0t7n46sMM
-         5l2T4PXeaHI/2c1HX71j6Toto5uAZTz6Jj39mF5kOiT8aZ5AE1Mt/EyVyj32kcRid85v
-         0UtLv9NoeG/q7n3s85EAmb3FOh9cGlS5iFK5X5v7Hi/p9NRVN3z+/MiZ1CjSabG6Tn9i
-         SiSh5QFROIkeTkjXUzc0CADIX7GaCAz18rX/ZgavHVAv0AOD2WoPpjlYmRv2JC68jjr4
-         w+oq6x3a/9tEezrSe3goKF33nzx8Ljdzsl3XdP8Cyy+glib0EOElocWga8QiEa6q4TVd
-         Cjmg==
-X-Gm-Message-State: AB4q+uF2b+BinN2J0Or1w5oUxQQ4YPv6urcXQp1vPdWRmtNF8koALGP0
-	oG3xx1WVMEzmVkUaYWtS36cFiEz+07lTDvLnHYRA72012JGXI+pZt8W+
-X-Gm-Gg: AZFdTZcoXHcNtVlSrKaRReTMZyB+Xa8hXeQPktNMoC8y/RD0VEpSwlxHB4rpeYfAZvt
-	pSm6TiFKVVDN3SDd1l1U0hU4sHr1waZ1sYaGDVrVw1SMk3RTDRQ3yT5sIWtjv1Ca3mS6QAXXxr2
-	D9tPM4ZwRxDlfRoMRYd62EFkHJqdPHRH2cZU4cAddE+w/CA3S9CqAwkltjY1hzkuTZTtuoqMW5I
-	SzUMVVtKQtngexu4M019JiiPDorCQEVrSH8ZTjQOvFPIjjHswZrDWnvbhOT+nYwq5sgG/oiiFbE
-	UMDYrs6AbFWydDSq62Uon+4JeZmzL+XRNJNrx/NrFZelXv2A1vi0zFqjWDhqoqHab6rSRfT9i7Q
-	HIRjfVjQl4FrDL5nzy72/bcrYT1xAzGFtiUeHtRxWrRk69PbKJqcPa2+xDKyPTe+OX7KwHBGms/
-	EYQ/XLBBBX0tM75u5KmbZrQwzI+9vkFSwEMbe7jyNKixJn90f9fIvUzdUkaj1Bk+minls1WkRh5
-	7TDlG4AuWO4h0QUd6sCjF9WuHIBhDIlaB/8CcWtDsXpEu4ZF0jvL2BJV62l5pSkFkyN/itSqX4n
-	nxF07dqFwkoXWOSuVMk8KfVugoxHn1C5ad1FtDrtno+yq+mTQ4pF6YSN+Q0A7u3Ww/DfDT4L
-X-Received: by 2002:a05:620a:1a15:b0:956:d22b:e18e with SMTP id af79cd13be357-956d22be273mr4020859385a.53.1798573822535;
-        Tue, 29 Dec 2026 11:50:22 -0800 (PST)
-Received: from fedora ([2600:4040:9a40:3e00:185a:736a:c3fd:d122])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc34be93sm2371787085a.2.2026.12.29.11.50.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:50:22 -0800 (PST)
-From: Justin Liu <liujustin604@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	Justin Liu <liujustin604@gmail.com>
-Subject: [PATCH] HID: asus: Fix airplane mode key on the TUF Gaming A14 FA401WV
-Date: Tue, 29 Dec 2026 14:50:11 -0500
-Message-ID: <20261229195011.174999-1-liujustin604@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=neys.be header.i=@neys.be header.a=rsa-sha256 header.s=x header.b=KEJMEyvn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=neys.be;
+	s=x; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:
+	To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=Y8w79M8teu+/VAidzqh/TAVcwHyKNh+jKuCBBFSaSjQ=; b=KEJMEyvnast0e1sAH8ewvmBnn/
+	kDs/UgpoGhFrAeira8vIrVRYCaH5XT/M1vd0JKQP9YCqHWDcGlgX4ORdtHO9FO+VMrEEkj6q7q7gU
+	UssGnc3He/ryLQjR08LAGmp/L0w0GZ1m5ojecfsWVex0ztIcA1iQPXQRLrHl2GxPSGVUP2d8pUipB
+	dznrTgOvIAT65omr+HstWukQstZeEhsp7nid57veoehxofVBvrlhGIM9Np1/f3KTXLkETZ26gmvLQ
+	xENBIjjTDHVtyMsz6zCgWE9Ksa8Lip/1nOU0OGHxjEH3Oiefg9RFHotA1LsqIZ4I82bDL+iV/DAKO
+	WVU63ZnA==;
+Received: from d8d87ac8e.access.telenet.be ([141.135.172.142] helo=[10.0.0.101])
+	by ls03.alfaservers.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96-58-g4e9ed49f8)
+	(envelope-from <michael@neys.be>)
+	id 1xidau-00BKby-1u;
+	Tue, 29 Dec 2026 21:14:52 +0100
+Message-ID: <a9298a39-eeea-4005-bbff-f86b1a568604@neys.be>
+Date: Tue, 29 Dec 2026 21:14:52 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -93,76 +62,35 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] HID: logitech-headset: add the PRO X3 LIGHTSPEED
+To: =?UTF-8?Q?M=C3=A9ven_Car?= <meven29@gmail.com>
+Cc: jikos@kernel.org, bentiss@kernel.org, lains@riseup.net,
+ linux-input@vger.kernel.org
+References: <20261229114620.1639470-1-meven@kde.org>
+Content-Language: en-US, nl
+From: Michael Neys <michael@neys.be>
+In-Reply-To: <20261229114620.1639470-1-meven@kde.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: michael@neys.be
 
-The ITE5570 which is present on the FA401WV sends 08 00 on each
-airplane mode key press and no release. The relative button value
-is always zero, so hid-input never reports a KEY_RFKILL press.
+On Tue, 29 Dec 2026 at 12:46, Méven Car wrote:
 
-Instead, set the button bit so hid-input generates a press and release.
-For now, the fix is limited to the FA401WV since it's untested
-on other devices.
+ > One question, not a blocker: your capture was taken at 100%, where bytes
 
-Signed-off-by: Justin Liu <liujustin604@gmail.com>
----
-I tested this on an FA401WV (BIOS 324). All eight captured reports
-changed from 08 00 to 08 01. evtest showed one KEY_RFKILL press
-and release per key press.
+ > 11 and 12 are both 0x64. The G325 patch [1] reads the level from byte 12
+ > instead of 11. Could you send a reply frame at a lower level, to see if
+ > the two bytes differ on the PRO X3?
 
-In QEMU, replaying the eight reports via UHID produced eight press
-and release pairs on a simulated FA401WV. The original driver and the
-patched driver on a different simulated board produced no key events.
+They do differ. At a lower level the PRO X3 replies:
 
-I used OpenAI Codex to help write the hid-asus change and run the 
-replay tests.
+   50 23 0b 00 03 10 00 06 00 05 0a 4f 50 00
 
- drivers/hid/hid-asus.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+Byte 11 is 0x4f (79%) and byte 12 is 0x50 (80%), so byte 11 is the
+1% level and byte 12 looks rounded to 10%. Solaar reads the same 79%
+from byte 11. This matches what the G325 v2 found, so the patch keeps
+reading byte 11.
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index e41874df5400..0fd1b8b0e87a 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -104,6 +104,7 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- #define QUIRK_HID_FN_LOCK		BIT(14)
- #define QUIRK_FILTER_CAMERA_COMPANION	BIT(15)
- #define QUIRK_ZENBOOK_DUO_KEYBOARD	BIT(16)
-+#define QUIRK_FIX_RFKILL_BUTTON		BIT(17)
- 
- #define I2C_KEYBOARD_QUIRKS			(QUIRK_FIX_NOTEBOOK_REPORT | \
- 						 QUIRK_NO_INIT_REPORTS | \
-@@ -626,6 +627,17 @@ static int asus_raw_event(struct hid_device *hdev,
- 	    report->id == FEATURE_KBD_REPORT_ID && size >= 3 && data[1] == 0x85)
- 		memset(&data[2], 0, size - 2);
- 
-+	/*
-+	 * The TUF Gaming A14 FA401WV sends 08 00 on each airplane mode
-+	 * key press and no release. A nonzero relative button value lets
-+	 * hid-input report the press and synthesize the release.
-+	 */
-+	if (drvdata->quirks & QUIRK_FIX_RFKILL_BUTTON &&
-+	    report->type == HID_INPUT_REPORT &&
-+	    report->application == HID_GD_WIRELESS_RADIO_CTLS &&
-+	    report->id == 0x08 && size == 2 && data[1] == 0)
-+		data[1] = 1;
-+
- 	return 0;
- }
- 
-@@ -1602,6 +1614,11 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 
- 	drvdata->quirks = id->driver_data;
- 
-+	if (hdev->bus == BUS_I2C &&
-+	    hdev->product == USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD2 &&
-+	    dmi_match(DMI_BOARD_NAME, "FA401WV"))
-+		drvdata->quirks |= QUIRK_FIX_RFKILL_BUTTON;
-+
- 	/*
- 	 * T90CHI's keyboard dock returns same ID values as T100CHI's dock.
- 	 * Thus, identify T90CHI dock with product name string.
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.98.0
-
+Thanks for the review!
+Michael

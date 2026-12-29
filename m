@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798532283;
-	b=QkP13FX/iYj3AxGNV1yJJ1zNzzXIA0YRkOS/JM/yH+C/pY//p3XOWp6F+eAKdykrBUZZ
-	 ZW3emvNOQCabDgA1CRrcH1m3eLE/g6F6bApBbxHhs4FIu0qxxmGhJCO+ThkV5O2WU94Xo
-	 gHlngycgHvXGPvU2rFGheCyzduXW2pyx9Sk/DW2BJ8sEbSDwWsThz8fbTmnfIy162nT32
-	 B2akiPYYumzcXZR8VOZzLeRTJx0xhQwMkipYigx/pVMsUE3jeUBZiE9vE7o6lTq1T56P2
-	 yEEAz3BBrmudfp/imiaqEG/1EJ/O1QDBhDOYK3+MUKNwv4vZ7vSMW5qCprtK536+mZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532283;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GaIaA4obv1E4wpWrNDNebbJjtDi5JKBkZa5QfwFlLYU=;
-	b=Vvy9SYFcX8hkrGQTGYg1+dScQfWwZnjQPkEh/NLhTj4eTjgCMN163ZP8QTh2PocAPPQL
-	 NfMJR/JzuIoInt4OA1V8K+1C4WcBj9CC/rv9LwCG4XJ+95+crxlyL5QGa/TVHM/bI8cxH
-	 34AGtfG9CiyxIOZoO22gLSRehhpXhd8OGsby0hDU8bbjfIyrVx6blELxYrkF0lGhYN1Wv
-	 BixnCkBHk+4mHn2BkMg4VyErKYn4C761TopIlSRNHVJHzt9w/VMsXJOHmuprBRo4cqRXD
-	 tvGoNhtWSq5MAwWgdc8btEFtEBfCbOfI5YL5YCt5IFND6rLAR8EgwOSmQSg7UgyqVXw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ccNMv/QX";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798533495;
+	b=OZkD5zi4xegTTi2aFkFcUw8GPGoq3AM+hwts4ZnCcr4Wge1xuMEBxEuEYc6xnNaqTHuh
+	 gazVoiARMGL4LdbxpqQzowgdNkCitz07gCi5OjBY+im8J8JxcYGPHe6Q64zsfJIa2OeoT
+	 8vwChgKRnSwOWGR+AGWMcWKMiQd3mC2bhOgEpwVByhXdvMlATkz+AtuMBDNH2RIw9gMKs
+	 2+lxqVj2jOUfH31+Q2pGybFoMUiiqlQ+xAtscyNMe1lgyCjlpUCrb6mmKUiPcqq1Xv8LN
+	 Kw0wVn5RsYTnNKv7ShDsBeu8EK6hPBB6+OvWmWRzDF/uJOb+sqYPm1bsZU2WTzYtDJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=FBthENH3uo8fkxvN2DlpJ0PwJEhdx9dDQLpJTlEEgGs=;
+	b=Znn9Nou6CdnXyQL5roaLGOth/y35t9JPwdHujUZaWqF0OfQnf9gJsmGlAIfxtOVjNRBy
+	 UyFnsQAqPd4DMlWF1u0OujZIiA+7u6EPgv7TWtHXnHwKVdI6MKK1FzsGz9n/NE46ea5PV
+	 8cetkLWcKK5xsQW8VIYqiYjsFGyXnvH4phLa0m6pw0HqBza01lcvyQi8qFuTbM3boqr6y
+	 VEYAl4zi49MQc7iE7NaJLA0Z5mIRR7qpLjkmpcWAmWwVLPoZyKGI7BC8pIVpxlOT2Yqmj
+	 bzddv23qTBm119IJgFuIVShiCl0i1c9ibo6IPU/8c8U8NQujX1Lpuycd9KaM+uhho+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9uBn7DS;
+	arc=fail smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36784606A31F;
-	Tue, 29 Dec 2026 08:18:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A6A606A330
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 08:38:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A6A606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ccNMv/QX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB6A71F000D9;
-	Tue, 29 Dec 2026 08:18:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798532283;
-	bh=GaIaA4obv1E4wpWrNDNebbJjtDi5JKBkZa5QfwFlLYU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ccNMv/QXcJ8jGbP04F2qti7Zf0HP4iytkkcgbDCarlChGvQhR4D5YpavTQvsZBzoz
-	 ygibOeAjPFDzFNkAt7vv3GBzhCdeHxH29HE/IREDAOEptpARje7jHCNNi8EcsPnaJQ
-	 t14rg4PfMz2SeiPoGTZOWy5+fZ855xZ5vBoducoSzJ+4Qt71xnHSPicGH9aHRfpF5v
-	 y/k0eK5LNfOOv5/AjbB4XLmW5iwrs40/8DW3RdlVlNVeeH/EQx4y9novo1tlw9W/+1
-	 VhsE2H/9lDmdmJDKg01b0kKVrR+p213EmGZRT+ilAYO9ZS4GY5gMmUh2o5pd8mqLNY
-	 LkKkDvLMhwqWQ==
-Date: Tue, 29 Dec 2026 10:17:58 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: nick.hirras@gmail.com, linux-input@vger.kernel.org,
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org,
-	jikos@kernel.org, bentiss@kernel.org, andi.shyti@kernel.org,
-	wenst@chromium.org
-Subject: Re: [BUG] ACPI Chromebooks: probing an absent touchscreen powers off
- the fitted one (shared GPIOs), i2c_hid_acpi fails with -121
-Message-ID: <20261229081758.GB2848@qnap.lan>
-References: <179843212657.591534.2875498004648797609@gmail.com>
- <6c8d375d0d3ccad9a6c689935863fd2d@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9uBn7DS
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c59a1620ef2so986551766b.1
+        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 00:38:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798533493; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eSav/DuZao+JuBRDZMhYL8MEtbRHUjR6QYMDgjbQpe6NdYM1+u3D8chlIGbFiKmjLw
+         WmG0sA84+xYenyukqnTAen2o/XLFx/wLdO1P3NzH8wyaSeXeeAnDCvfkBahgQjgHX+jV
+         /0lxsIHkIwRs5eGFRLbm/iEmgByRck2veRegGmDssdJ1qcAbfeNKbVlS97hbH111RFbM
+         cRiQ8OHc3N0/MvH6DPECnNl6Ms/8bd5nPjulHxCUS9G/AMzPGl6Abl+1d1aHVzov3wW5
+         tOMUBCK1Afdf6lKL0NQ8dSWr4r9ucGm7OSsZqd5x8BoKNrwjri/creabl5NBr5bHADKs
+         dyIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=FBthENH3uo8fkxvN2DlpJ0PwJEhdx9dDQLpJTlEEgGs=;
+        fh=pya+Nb1Q81l95cbRJBKLzi1ptb/D6Il4NWRRTT7fEwM=;
+        b=YmSZLrOuVVLwxNlTTRFs8QK2ul7Ki9VUdst2uEATnHlxfsvZKt96FyJpEBGyqu/tFO
+         ZvpJDw9VOvQyakK56E5SXuuTlDwqUXpE2MnSRGjCWacjmMPEENvVkHOBkj0Zv32lqyhu
+         Kgs3y5oarr5858IU5oL3AD/TAzrxNbI91wuSR7cbDYvDsGijDPB/bXdxKRGR1H6RChBs
+         9+eabX14EP62kbrgRumHztLSd5+8myFP5vPl00VFKIu7AALbXf7ncpAn3m/pTQdtBTNI
+         kLvCbE9vgTm78U9JEcyPNY+iNBIAhv/HSgpj8N6L/Z6Yh0H7pIgc6AekA4b0kBgmXIvP
+         h6Lg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798533493; x=1799138293; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FBthENH3uo8fkxvN2DlpJ0PwJEhdx9dDQLpJTlEEgGs=;
+        b=L9uBn7DSBk7c5neEIDE+6D4LUsTkX2hQnRZJ7e9s9yE5qnXYXYxVPOL7sLwDa3kvJu
+         7hklHIgupc1YsMrEqlzVjyd8v/0fjKmJ0CxDTxo4Q+fGKg0htWhUwKFmJySa4uGrT8v+
+         WQTrAV1tKUH+9jM8JuCAphUtDr5JE6V4aap6rL3RjpUIuATSQ6izrm0pCHSwWYV1NdTA
+         4mKCgd/rniiFciFv7upmi11hGCS4gcH+xISttlw2sR7D69wnQyeB9khfrxDjm1wIHx3r
+         91GRGmarZMvtHW22Hvz64h86KdKyGr4Ff+b0YJNKJSPNiCt5vBgGYnjvZJ7orzSMJqkg
+         5Zkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798533493; x=1799138293;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FBthENH3uo8fkxvN2DlpJ0PwJEhdx9dDQLpJTlEEgGs=;
+        b=0i/MSU6GYEwIlQNRLCUXF42lO2CtkmcdBhVd23qr586b+Kve+Tklny1Hk2ttpnOoIn
+         EGm4I8K11uDR/EhkF0Gu/KGAoHGwleV3Am8YVA2WOdQjjTL61btcrrz95d3aAgviPiIQ
+         6aRF5M/+cXyeUBB/pv8S/HC1j6eC69n/S8hB7NaHMIsqoLRg7S6sx66fFRHoWbka2q70
+         yGqugQ6DyIHGHWaMICVzpY/Fm/sB91WbB/IBPESJGBkNEM/zmA6LE6NzvtckTbdfqOZY
+         ym6w4820TfTELZz5523wJhsk8k8NRbio3bwjfzQTeU4cJTiRnPDRjuFj5SqCq53EtuRN
+         pWhQ==
+X-Gm-Message-State: AB4q+uFGI+vAvpYes1tk0PkA6YW880ATlSnbQZ5YxhjRUOm1Bv4ufpRp
+	jzTQ7mFroKdeJbgZQaU/YHrzWnlYkdUHJfLdknp90mhsXNczPsR4amQCG3GLZGL9ljr5f4J4lQg
+	D7aqdchdy26KN5nSDwgCixuE9kXdx9oA=
+X-Gm-Gg: AZFdTZevRoS77ix7D1kVBogI+xlEW+sKOt15N8iiphadn0GflDNaYRwc+7dNVePoe90
+	f6F4QLdFKznJoSQxdUPrvtcRZ0GQDwsioZ9OlZJMsuuIQsznLFfPF8Q2zVd86xDJM2qJ+dbXIR5
+	2JF2eW85/AY1JldlGlAqOUoaIX9geyC/XPyXbMyFrBV6Tf9jBrmgokMES9i83maiDx2lRZVARbp
+	WHFJZyFV8Ig0zLcaTX60+fLtzcwngrfSDAZaY+fdVmXYkIQS4JCG96B+YiEQoaHP4FJk7+KtVRG
+	bwBCm4KF5zWXqtmVhltEvar107BXOWwtrI2M2ysJ13elCsVKdQ3DMPh2Qkfe30d30xyHz1XcEY/
+	HU18mDGBzF+QuYxeJILHPZY4wLdHOF4rTdmL2gWtQoYPeWfXjUj8bIMQHTfM=
+X-Received: by 2002:a17:907:d27:b0:c55:448f:7d8f with SMTP id
+ a640c23a62f3a-c59ea82955bmr1336592466b.46.1798533492907; Tue, 29 Dec 2026
+ 00:38:12 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,202 +102,93 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <6c8d375d0d3ccad9a6c689935863fd2d@gmail.com>
+References: <20261113084852.32727-1-fyhsueh4linux@gmail.com>
+ <20261113090229.32838-1-fyhsueh4linux@gmail.com> <c35befc6eb7c89ce2491cadf7e043eb1@gmail.com>
+In-Reply-To: <c35befc6eb7c89ce2491cadf7e043eb1@gmail.com>
+From: Feng Yi Hsueh <fyhsueh4linux@gmail.com>
+Date: Tue, 29 Dec 2026 16:38:00 +0800
+X-Gm-Features: Aa3M54r3ZUJXjId74PiqMcj93MuGlUjEInU7mBngS0ZDRGYxDy3oDs5GcE32ggQ
+Message-ID: <CA++nQiJ4rbA=-rrVk1iXFsqb8zKWHE3rGdCN_Pf2QfjPF=V-5A@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] Input: keyboard: Add Nuvoton MA35D1 keypad driver
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, devicetree@vger.kernel.org, ychuang3@nuvoton.com, 
+	schung@nuvoton.com, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, u.kleine-koenig@baylibre.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Hi Dmitry,
 
-On Mon, Dec 28, 2026 at 09:43:34PM -0800, Dmitry Torokhov wrote:
-> Hi Nick,
-> 
-> On Sun, Dec 27, 2026 at 10:28:46PM -0600, nick.hirras@gmail.com wrote:
-> > On a Lenovo Flex 5i Chromebook (Google Taeko, brya, stock firmware) the
-> > touchscreen does not work after boot. The firmware lists two alternative
-> > touchscreens, and only one of them is fitted. Both ACPI nodes drive the
-> > same enable and reset GPIOs from their power resources. When the driver
-> > for the absent one gives up, the fitted one loses its power in the
-> > middle of its own probe. That probe fails and is never tried again.
-> ...
-> > Earlier discussion
-> > ------------------
-> >
-> > In 2021 the ChromeOS patch that honors "linux,probed" was posted here
-> > [3]. Dmitry objected that the I2C core cannot power up and reset a
-> > device properly, and that without the patch there would only be devices
-> > in sysfs with no hardware behind them, which cause no problems [4].
-> >
-> > With shared GPIOs, probing such a device does cause a problem: it takes
-> > the power from the one that is fitted. The ChromeOS tree still carries
-> > the patch. It was reverted there and then restored in late 2024 [5].
-> >
-> > Questions
-> > ---------
-> >
-> > Which way would you like to see this solved? I can think of these, and I
-> > do not know the code well enough to choose:
-> >
-> > - an ACPI counterpart to the OF component prober
-> >   (drivers/i2c/i2c-core-of-prober.c), which seems to address the same
-> >   second-source problem on device tree machines,
-> > - not probing "linux,probed" nodes on the same adapter in parallel, and
-> >   trying the ones that failed again if none of the others was bound,
-> > - honoring "linux,probed" as ChromeOS does, given the firmware that has
-> >   already shipped.
-> >
-> > Probing one after the other would not be enough by itself. If the fitted
-> > device is bound first, the absent one still cuts its power afterwards.
-> 
-> Thanks for the detailed report.
-> 
-> Coreboot did eventually switch from "probed" to runtime "detect", where
-> firmware probes the bus itself and omits absent devices from the SSDT.
-> Unfortunately, Taeko's shipped 14505.704.0 firmware predates the brya
-> backport of that change, and older branches like volteer never received
-> it, so there are still plenty of machines in the wild with this broken
-> ACPI setup.
-> 
-> I still do not want to support "linux,probed" generically. Besides
-> encouraging new boards to rely on it instead of fixing firmware, it is
-> fragile. i2c_new_scanned_device() only works here because
-> PowerResource._STA unconditionally returns 1, which causes
-> acpi_device_init_power() to run _ON early at boot. Once _STA reports
-> actual device state, scanning fails because the device is still powered
-> off.
-> 
-> An ACPI counterpart to drivers/i2c/i2c-core-of-prober.c would not help
-> with already-shipped tables because there is no clean way to tell which
-> devices are mutually exclusive or share GPIOs; _STA returns 0x0f for all
-> of them and the pins are hidden inside separate AML power resources.
-> Serializing probes does not work either. As you noted, if the fitted
-> device binds first, the absent one still cuts its power afterward. If
-> the absent one runs first, its _OFF cuts power while ACPI still
-> considers the fitted device to be in D0, so it never re-runs _ON.
-> 
-> We have historically worked around firmware bugs on shipped hardware, so
-> I think a closed DMI quirk is probably the lesser of evils here. We can
-> honor "linux,probed" via i2c_new_scanned_device() only for affected
-> legacy Chromebook families matching DMI_BIOS_VENDOR "coreboot" and
-> DMI_PRODUCT_FAMILY values like "Google_Brya", "Google_Volteer", and
-> "Google_Dedede". We should log a FW_BUG notice and keep the list closed
-> to newer platforms. Once firmware moves to "detect", "linux,probed"
-> disappears from the SSDT anyway, so the quirk becomes a no-op on fixed
-> firmware.
-> 
-> Mika, Andi, what do you think about scoping "linux,probed" behind a DMI
-> quirk in drivers/acpi/x86/utils.c, something like below?
+Thank you for the review, and sorry for the late reply.
 
-Works for me.
+On Tue, Dec 1, 2026 at 4:39 AM Dmitry Torokhov
+<dmitry.torokhov@gmail.com> wrote:
+>
+> On Fri, Nov 13, 2026 at 05:02:29PM +0800, Feng-Yi Hsueh wrote:
+> > +obj-$(CONFIG_KEYBOARD_MA35D1)                += ma35d1_keypad.o
+>
+> Stray space before the tabs.
 
-If it can be done without exporting the function even better (I would
-just put it directly to i2c-core-acpi.c).
+Will fix.
 
-> 
-> Thanks.
-> 
-> -- 
-> Dmitry
-> 
-> diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
-> --- a/drivers/acpi/x86/utils.c
-> +++ b/drivers/acpi/x86/utils.c
-> @@ -631,6 +631,47 @@ bool acpi_quirk_skip_acpi_ac_and_battery(void)
->  }
->  EXPORT_SYMBOL_GPL(acpi_quirk_skip_acpi_ac_and_battery);
->  
-> +/*
-> + * Legacy Chromebooks whose coreboot firmware does not detect I2C devices
-> + * at boot list all second-source devices in the SSDT with a "linux,probed"
-> + * property and shared GPIO power resources. Keep this list closed: newer
-> + * boards must detect devices in firmware and only expose present ones.
-> + */
-> +static const struct dmi_system_id acpi_quirk_i2c_probe_dmi_ids[] = {
-> +	{
-> +		.matches = {
-> +			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
-> +			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Brya"),
-> +		},
-> +	},
-> +	{
-> +		.matches = {
-> +			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
-> +			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Volteer"),
-> +		},
-> +	},
-> +	{
-> +		.matches = {
-> +			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
-> +			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Dedede"),
-> +		},
-> +	},
-> +	{}
-> +};
-> +
-> +bool acpi_quirk_i2c_client_needs_probe(const struct acpi_device *adev)
-> +{
-> +	if (acpi_dev_get_property(adev, "linux,probed", ACPI_TYPE_ANY, NULL))
-> +		return false;
-> +
-> +	if (!dmi_check_system(acpi_quirk_i2c_probe_dmi_ids))
-> +		return false;
-> +
-> +	pr_warn_once(FW_BUG "using legacy \"linux,probed\" I2C probing quirk\n");
-> +	return true;
-> +}
-> +EXPORT_SYMBOL_GPL(acpi_quirk_i2c_client_needs_probe);
-> +
->  /* This section provides a workaround for a specific x86 system
->   * which requires disabling of mwait to work correctly.
->   */
-> diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
-> --- a/drivers/i2c/i2c-core-acpi.c
-> +++ b/drivers/i2c/i2c-core-acpi.c
-> @@ -278,6 +278,8 @@ static void i2c_acpi_register_device(struct i2c_adapter *adapter,
->  				     struct acpi_device *adev,
->  				     struct i2c_board_info *info)
->  {
-> +	struct i2c_client *client;
-> +
->  	/*
->  	 * Skip registration on boards where the ACPI tables are
->  	 * known to contain bogus I2C devices.
-> @@ -288,7 +290,15 @@ static void i2c_acpi_register_device(struct i2c_adapter *adapter,
->  	adev->power.flags.ignore_parent = true;
->  	acpi_device_set_enumerated(adev);
->  
-> -	if (IS_ERR(i2c_new_client_device(adapter, info)))
-> +	if (acpi_quirk_i2c_client_needs_probe(adev)) {
-> +		const unsigned short addrs[] = { info->addr, I2C_CLIENT_END };
-> +
-> +		client = i2c_new_scanned_device(adapter, info, addrs, NULL);
-> +	} else {
-> +		client = i2c_new_client_device(adapter, info);
-> +	}
-> +
-> +	if (IS_ERR(client))
->  		adev->power.flags.ignore_parent = false;
->  }
->  
-> diff --git a/include/acpi/acpi_bus.h b/include/acpi/acpi_bus.h
-> --- a/include/acpi/acpi_bus.h
-> +++ b/include/acpi/acpi_bus.h
-> @@ -721,6 +721,7 @@ int acpi_disable_wakeup_device_power(struct acpi_device *dev);
->  bool acpi_device_override_status(struct acpi_device *adev, unsigned long long *status);
->  bool acpi_quirk_skip_acpi_ac_and_battery(void);
->  int acpi_quirk_skip_serdev_enumeration(struct device *controller_parent, bool *skip);
-> +bool acpi_quirk_i2c_client_needs_probe(const struct acpi_device *adev);
->  #else
->  static inline bool acpi_device_override_status(struct acpi_device *adev,
->  					       unsigned long long *status)
-> @@ -737,6 +738,11 @@ acpi_quirk_skip_serdev_enumeration(struct device *controller_parent, bool *skip)
->  	*skip = false;
->  	return 0;
->  }
-> +static inline bool
-> +acpi_quirk_i2c_client_needs_probe(const struct acpi_device *adev)
-> +{
-> +	return false;
-> +}
->  #endif
->  
->  #if IS_ENABLED(CONFIG_X86_ANDROID_TABLETS)
+> > +     bool running;   /* protected by input->mutex */
+>
+> Why do we need "running"? Input core pairs open() and close() under
+> input->mutex on input_device_enabled() transitions, and suspend() and
+> resume() both check input_device_enabled() while userspace is frozen.
+> The only case where it makes a difference is if clk_prepare_enable()
+> fails on resume and a later close() or suspend() calls
+> ma35d1_keypad_disable() again. If that is what you are guarding against,
+> please add a brief comment; otherwise please drop it.
+
+The running flag is needed only if clk_prepare_enable() fails
+during resume, as you described. Without it, a subsequent close()
+or suspend() would access registers with the clock disabled and
+call disable_irq() and clk_disable_unprepare() a second time.
+The extra disable_irq() would also leave the IRQ disabled after
+the next open().
+
+I will keep the flag and add a comment explaining this case.
+I will also remove the unnecessary running check from
+ma35d1_keypad_enable().
+
+> > +static void ma35d1_keypad_release_keys(struct ma35d1_keypad *keypad)
+>
+> Input core already releases pressed keys on suspend, freeze, inhibit,
+> and disconnect. Only plain close() does not, and scanning keycodes[]
+> against input->key here will emit a bogus MSC_SCAN if two matrix
+> positions map to the same keycode (it also checks input->key and
+> keycodes[] outside input->event_lock). If you want to release keys on
+> close, dropping the synthetic MSC_SCAN would be cleaner, or you can
+> just drop this helper and let input core handle it.
+
+I will drop the helper and rely on the input core to handle key
+releases.
+
+> > +             while (events) {
+> > +                     bit = __ffs(events);
+> > +                     events &= ~BIT(bit);
+>
+> Making "events" an unsigned long and using
+> for_each_set_bit(bit, &events, 32) would be cleaner than iterating with
+> __ffs() manually.
+
+Will do.
+
+> > +     keypad = devm_kzalloc(dev, sizeof(*keypad), GFP_KERNEL);
+>
+> Please use devm_kzalloc_obj(dev, *keypad).
+
+Will do.
+
+> Patch 1/2 adds an optional "resets" property to the binding, but the
+> driver does not handle it at all. Should probe acquire and deassert it
+> with devm_reset_control_get_optional_exclusive_deasserted(), or is there
+> a reason to leave reset handling out?
+
+There is no reason to leave it out. I overlooked it.
+I will add optional reset handling using
+devm_reset_control_get_optional_exclusive_deasserted() in v3.
+
+Thanks,
+Feng-Yi

@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561169;
-	b=U0L0ql4jX5gC/hGhOpE4CSTbNzAvuDKmJHXr43z2UfF8X0DY7ACr2i5bWgjtUXot8esI
-	 ssDYYRng3L09U4bW6zXNp6I9EAbTp1QzSmyPSk29yhtLz5J8ocmv1kRoFyldNbqqpkGDU
-	 UQwPt+alWl37BUPFFp6tgreLPYyL8myJiwHHFJiY4hR075DV2S+wU2LUyINWItKo79fOe
-	 SCMxvCsw+oLjfrgE5Q9PbVijK5JCQS1gMLk3Sqq6+V9cF/qd9pcct9QHUHr6pQk2mLOM5
-	 pN4qGOwDsqWgyjNhoSXwL5Nu4xSknJh6fcB9HD2w+8XT+ke8whZ/EFRRZDBzrr26B9w==
+	t=1798561174;
+	b=iObUvYU9Vl7xVRYdXZk5gAijap1i7T6Cc93mWYNr4t1uybl5k5vIf+p2SBZo9BztQ9LD
+	 8nJBnIE7tBUuj2+pEwJYRtpgdsnwKfqUqz1R+omjxHOTbOcE2THPP4WDJ80cHtaEs4rju
+	 DAJWetBxNNVp1O7VUSnL83ZEvyMMITSToAK+3yseuQmIs1H2vej1T9jhgLlTGezGaEd81
+	 rjoDo8JgGs6W93MUvRvw1eJOLKY8HsUiUbLkl72ActB6IKa9oOkoY4A5Q4UgFKv3oXphQ
+	 ONacBYaEwT5fRoIwUWqP7KjK0GRY97VmAfLIUzndt1xX/J/9mwtDmdBCIgZFUMQe8IA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561174;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=43Homx5/Vg33ewQjQeD/gXLUABsEGMqIURpe3DZCcNM=;
-	b=d8dAF3Us49/D4sZ8qXniUML3k3TxgGdGjVNMAnaZ7IbvsHwEH52EapicszIcdcKFdz7B
-	 eRjt+vrNuF5t7suGYVOMntd6qfJDZ5+uLUeh2NrXjsi2IgeXVrgBtgDkpSWLopB3ZL9a+
-	 mC901uSHyVZwGNW+ZvkQ37RQkXjOApzJT1Q2HxCKF+swVgnN94butVH7QZMpATyz2PNxW
-	 oBH2O8owPi5sVDj5QY11zMKPX5vDwfDhpTpqFH/D6j/xL8b1RkPuf+kmCbmrH7efCuHOI
-	 neD5cA9P5W8vpYy9dKRMROwzsASG71Q1QQbZejIc5GEXdOsZOzywV3pnkk4lmyai8Dw==
+	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
+	b=RKoCj+SPPNF/z3pgOh4iD4hdsnp5qG5rgJAEvVAowvmLDV1pSCx3GaEfPEIgkPWcG/PL
+	 CZ3aBHQUoF65Hslob7lsXYZxRQGgNSkJpYchDTVsTx1A9hMNi3g3IuiJwTWp172kld5jh
+	 zJs3Ys1Hx20+wZ6pml94+MB6Bwj67M8iNBrlt1+8w28Zyz8SgMsgIHhV729j9qf8p1sip
+	 cP1/j0cqZxV/K9rc0wyAYAaN/G8HRoniBbOCwUu43SreqnrARAooENa9MB8HM3SH7Vy/S
+	 4ZDy9kE0bHTreWnXIOSex5N9guycdJOygFuf5OCzZ6EsklSWpY0frS7kyUMxVScAYzg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8fqSQma;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRx1BOQo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172EA60707CD;
-	Tue, 29 Dec 2026 16:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE91260A5BCC;
+	Tue, 29 Dec 2026 16:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8fqSQma
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRx1BOQo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561168;
-	b=QvEvYDKrET2C6kEbMd0hlkWtL86LEs7w4OGOQ4QVwoVG4vgllAzfW9xMjbQ3wc/lF+uG
-	 Oa4/Z0ceWZVDgyULTwXFagPOsugjm8A5F+r+uOyKhk/WD7WmUEsLCANrOsOxedtPLBjhQ
-	 RWTPxVfPa+6BGRQjzQ4W3LRODcH9kFjCD9i3z1dRJaqXRQKbxbV2bXr2w0ew9O8153Nbb
-	 K3IXo10BIKr4q8iMFM9ydHsNX5AozyjyINPcrek7YJUIckvcnoqQKLWnXz8ABR6AY4SPS
-	 SXvYQgwLvh2BwJSThEN6nTbQIlJeLDHnn9+CXWfhlMlBi3sQ7IWmdoTH8kpKvjpyrPA==
+	t=1798561174;
+	b=M7aassfjqoRUNxwkz0lqnm64p3jAhMCZoFCkZMw51W4soFl7X9tCFjVgZbJIfyu9joEl
+	 Rmkhv7RkdMWvl557LpP2GkzC1cRsl759xSaCedjXmqZYGk3PHBsc5kilEI8nAlwxW8w1X
+	 Um4uBI+gJ3xT2nXTbCY8FcZRDwHDqleeAnXcRg8gnsn5poP69EVzUFWZ+/tavr3Ib2GLo
+	 TXpliBIzG0rHDuyCc5i+nLD02fEL6c85FSwI+smYCFmHJzU3gR7Qxj56HUXLNoYna/K5O
+	 POBTEFPfRh8O4RdUwKI7GkZlEsbs2c6eDV5v3lsy39Q3E51CU2B4HcOr/VA6p2XGrIg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561168;
+	c=relaxed/relaxed; t=1798561174;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=43Homx5/Vg33ewQjQeD/gXLUABsEGMqIURpe3DZCcNM=;
-	b=uWUxbsM+4oduGnV9yWEoseJqQjlF76bx2pj/6eRNVeTkXPY4/0n5kfPMUniNwsNBypDo
-	 Wciylj73DIZrQYlF+8KdLjhLD5fMVwZAvZeUEkfO1unkJonnPsdyg3LDakUYWVLzjyvPr
-	 5QrvjZsYZow1tCfhhRB3C+MkoKWNx8clrkvqhia4QRHvVS3AugUNCo/7DoSscuAICFcju
-	 MHNumCVKIgLoBFM3ljf6JolSBOOmZFfK8YoihZpJdZErD6tc8e4X/T2d4HSvVZykWt1vj
-	 8syO0J/O1B85Xe3LHQY/MvW2bVQtE5M25kW9lb3aZiMzm04Lsbn6ATIqWRNtBtKHURA==
+	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
+	b=cW2VssKMstsWEckLtekjKuTx9707hVWsqQ1KwJBy+m/NVHWSst07ZUreNQ8utCtaKYU/
+	 /6auMMSOgdCdAl2CY7F4zKc8sCpunxtEEOyraR2X9uTC1t415PTPfC/GdYpzcscYJXHGz
+	 nYOI6f89YQMYcAZ3nSssydbTN9Szje11Y3/v+ACiXb4bxiq0PfiBEMvLfHU5/LwwrO8ry
+	 RsKUbT5wASzE/wP+hySsw0B0CwmHgja0jUiW6zC/5YQcKoyK+L24YqsQKJJz/feaQENyI
+	 eMYMk6i6JtrO85mlvQuogwfcoBf5hBJ5YjMJAsiUF2DvEbEiT5r16EvuqisoTQeu84Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 589401F000E4;
-	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5108E1F02837;
+	Tue, 29 Dec 2026 16:19:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561168;
-	bh=43Homx5/Vg33ewQjQeD/gXLUABsEGMqIURpe3DZCcNM=;
+	s=k20260515; t=1798561174;
+	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=S8fqSQmabjkSVwbIWxPneSMgSHzWBAtvZBntZpUwgqJM0T3zLoJ3vjVhIKMowro6D
-	 PFlkhn22iKgR5oOY8Nukzvxh2fvC/tZifbYx33upMmGVbth3EoDaq7++T3Q9MxCrIj
-	 +VGAEQmWS4MEeto2jVMapfUKkMLYh29F/ko15kTAYiVmJwIEpeKUdTBKt3Hb4hlNLZ
-	 Y2yAD3b/vlAgbLMfzNy7Y8WhPNBcXWdOIxDn2r8/u/U8VMQT5KDN+U1NzPAHMhkqy/
-	 +jSGKi73nEMHmeR/vQWs8uuOkEo1PzjMhofF+zkQ4tiGwZwQh3SGyGn3785LCn7llC
-	 clFmBdIunBizQ==
+	b=nRx1BOQoJfJL4hOIGFr1XyfaedZjnTyAIo7O4a1KNznvfOUqstE8/Ce+dzRvfoVkP
+	 QRn900qqOJ0n3+caNpntm95kVRHLEX3YD26Euuq8RdijHl/CvGZlmA6/7YetcmXwLl
+	 Kz8VOwTQvDjPFKiIxJMS+SiZjR631lYHTXEEmipF5i841afjBoAFFe7jx7UJ6ywxE+
+	 D58gwbDr3ugLLDXR1Ux9e2jYQihz3lD8ZIvYDULuWuSoNlRCfMv2ZTEK+zAE6d6Vyt
+	 ZAURmt+o2CuuZyJ7/IMSMdPCmt92VaP0rJk/27StrJKQqHfwWgMF331YpDTpaB8Zit
+	 jkEzloTM3PPFg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AE52F58781;
-	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id F1AB65879F;
+	Tue, 29 Dec 2026 16:19:17 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:08 +0200
-Subject: [PATCH RFC v2 12/55] mfd: core: Allow cells to share the OF node
- of the parent
+Date: Tue, 29 Dec 2026 18:17:16 +0200
+Subject: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel from
+ its specifier
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-12-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2649;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6394;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=0LdqYKxye+WLPeXxtuu3hiiHK3Zb9RM+WeQjLfdTUAk=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90vdlvoNZYQBKkMuwHhDyT0WhdaZTxYzCtKj
- 4ZmeJw5zDSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdLwAKCRCLPIo+Aiko
- 1co5B/0e3LNusSLPyuL3kXFvfnk/h7vwy6EXYBvjYylnmj4ZeiyluXUvnfolhI0FM+mGxJs2X5S
- rj0bGU8xgJIJDXFKxVdawDyhGGpT6gkjBBHoky/xKOjnP1z7k2iHJLNH+ondVbRhMBvxAOEEm6s
- BKa0RJJZzkUk1Jdhk9M4qoi3WUaZE+rJBVFL0DSOzbQH80V8GakLaSPpErpeq6yaRvZ/SPvxqtP
- yjTewjckr6pQVZK6OuxqUHM9e8FrOE7DJyMOaNRpirAXyHUR63ugiSLvjqOjS7O1IQRDd249Vb8
- oOIPBzC2iim8OI/w0s+4cc4IGszbtUvOBD6aZY3HykUia7uL
+ bh=B8vVd76CxF/4fP+CgO8B4ZmUX4hJ7Ty78FFsiG7WCJQ=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM906f5YYuyay4qam2hZz1VbdN59JsQ8syFbqi
+ HaDXb0dy7mJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdOgAKCRCLPIo+Aiko
+ 1SGPB/0a/MSVx/6fPxGo/WRUQQbz3QRQezX6rJcNlRboEgpQhSmXh1lgVtjJarqfoPqkm8Za3XJ
+ 3AkBBHBu4MRqOnqtdVAmHN9pxdk/HWZ3Q1pyhUGxHykZtkxDPFD76yt5wO7vQB2XmBX0fbk5wX0
+ 7hxEP8ASGFZOlghkgbQPR0QAGyIuwz6seZ/y/Z9be14rXkasJ6RQMi81/AoCcPpfk2FibhF1GE5
+ utR40dM6tILTKEfVJGsv6kJ93HE9GkBI5n3ThUiZ0UpwC4Sn0kNqdq1qHHIuPecuAnsKECfLQmB
+ eoSgwQ4/Sh5XgecOUM7shDqYlBN1XwwTAn8wjXucjEA+LlA/
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,78 +142,189 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-If the functions of an MFD device have no OF nodes of their own, the cells
-are created without a node. However, a function still needs one if it is a
-provider, like a thermal sensor or a PWM controller, as its consumers
-refer to the node of the parent. The function drivers have to replace the
-node of the device while probing it.
+Consumers can get a channel only from their io-channels property. Some of
+them refer to the channels in another way: a thermal monitor of a PMIC
+ADC can be described by the node of the ADC, with each monitored channel
+being one of its channel subnodes. Such a consumer has the node of the
+provider and the channel number, but no io-channels property to look
+them up in.
 
-Add a flag to share the OF node of the parent with the cell and a macro to
-define such cells. A software node can't be attached to such a cell, as it
-would become the secondary node of the parent.
+Split the lookup of the provider and the translation of the specifier out
+of __fwnode_iio_channel_get() and export it, along with a resource managed
+variant, to get the channel described by a specifier.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/mfd/mfd-core.c   |  6 ++++++
- include/linux/mfd/core.h | 14 ++++++++++++++
- 2 files changed, 20 insertions(+)
+ drivers/iio/inkern.c         | 78 ++++++++++++++++++++++++++++++++++----------
+ include/linux/iio/consumer.h | 30 +++++++++++++++++
+ 2 files changed, 91 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-index 16ad4fd26357..3c9afd62a1ab 100644
---- a/drivers/mfd/mfd-core.c
-+++ b/drivers/mfd/mfd-core.c
-@@ -161,6 +161,9 @@ static int mfd_add_device(struct device *parent, int id,
- 	int platform_id;
- 	int r;
+diff --git a/drivers/iio/inkern.c b/drivers/iio/inkern.c
+index 565beff763a8..5f584b4e7065 100644
+--- a/drivers/iio/inkern.c
++++ b/drivers/iio/inkern.c
+@@ -141,26 +141,17 @@ static int __fwnode_iio_simple_xlate(struct iio_dev *indio_dev,
+ 	return iiospec->args[0];
+ }
  
-+	if (cell->use_parent_of_node && cell->swnode)
-+		return -EINVAL;
+-static int __fwnode_iio_channel_get(struct iio_channel *channel,
+-				    struct fwnode_handle *fwnode, int index)
++static int __fwnode_iio_channel_get_by_args(struct iio_channel *channel,
++					    const struct fwnode_reference_args *iiospec)
+ {
+ 	struct iio_dev_opaque *iio_dev_opaque;
+-	struct fwnode_reference_args iiospec;
+ 	struct device *idev;
+ 	struct iio_dev *indio_dev;
+-	int err;
+-
+-	err = fwnode_property_get_reference_args(fwnode, "io-channels",
+-						 "#io-channel-cells", 0,
+-						 index, &iiospec);
+-	if (err)
+-		return err;
++	int index;
+ 
+-	idev = bus_find_device_by_fwnode(&iio_bus_type, iiospec.fwnode);
+-	if (!idev) {
+-		fwnode_handle_put(iiospec.fwnode);
++	idev = bus_find_device_by_fwnode(&iio_bus_type, iiospec->fwnode);
++	if (!idev)
+ 		return -EPROBE_DEFER;
+-	}
+ 
+ 	indio_dev = dev_to_iio_dev(idev);
+ 	channel->indio_dev = indio_dev;
+@@ -169,11 +160,10 @@ static int __fwnode_iio_channel_get(struct iio_channel *channel,
+ 		if (!indio_dev->info)
+ 			index = -EPROBE_DEFER;
+ 		else if (indio_dev->info->fwnode_xlate)
+-			index = indio_dev->info->fwnode_xlate(indio_dev, &iiospec);
++			index = indio_dev->info->fwnode_xlate(indio_dev, iiospec);
+ 		else
+-			index = __fwnode_iio_simple_xlate(indio_dev, &iiospec);
++			index = __fwnode_iio_simple_xlate(indio_dev, iiospec);
+ 	}
+-	fwnode_handle_put(iiospec.fwnode);
+ 	if (index < 0)
+ 		goto err_put;
+ 	channel->channel = &indio_dev->channels[index];
+@@ -185,6 +175,41 @@ static int __fwnode_iio_channel_get(struct iio_channel *channel,
+ 	return index;
+ }
+ 
++static int __fwnode_iio_channel_get(struct iio_channel *channel,
++				    struct fwnode_handle *fwnode, int index)
++{
++	struct fwnode_reference_args iiospec;
++	int err;
 +
- 	if (id == PLATFORM_DEVID_AUTO)
- 		platform_id = id;
- 	else
-@@ -191,6 +194,9 @@ static int mfd_add_device(struct device *parent, int id,
- 	if (ret < 0)
- 		goto fail_res;
- 
-+	if (cell->use_parent_of_node && parent->of_node)
-+		platform_device_set_of_node_from_dev(pdev, parent);
++	err = fwnode_property_get_reference_args(fwnode, "io-channels",
++						 "#io-channel-cells", 0,
++						 index, &iiospec);
++	if (err)
++		return err;
 +
- 	if (IS_ENABLED(CONFIG_OF) && parent->of_node && cell->of_compatible) {
- 		for_each_child_of_node_scoped(parent->of_node, np) {
- 			if (of_device_is_compatible(np, cell->of_compatible)) {
-diff --git a/include/linux/mfd/core.h b/include/linux/mfd/core.h
-index faeea7abd688..93d374ae9a42 100644
---- a/include/linux/mfd/core.h
-+++ b/include/linux/mfd/core.h
-@@ -43,6 +43,14 @@
- #define MFD_CELL_RES(_name, _res) \
- 	MFD_CELL_ALL(_name, _res, NULL, 0, 0, NULL, 0, false, NULL)
- 
-+#define MFD_CELL_WITH_PARENT_OF_NODE(_name, _res)			\
-+	{								\
-+		.name = (_name),					\
-+		.resources = (_res),					\
-+		.num_resources = MFD_RES_SIZE((_res)),			\
-+		.use_parent_of_node = true,				\
-+	}
++	err = __fwnode_iio_channel_get_by_args(channel, &iiospec);
++	fwnode_handle_put(iiospec.fwnode);
 +
- #define MFD_CELL_NAME(_name) \
- 	MFD_CELL_ALL(_name, NULL, NULL, 0, 0, NULL, 0, false, NULL)
- 
-@@ -97,6 +105,12 @@ struct mfd_cell {
- 	/* Set to 'true' to use 'of_reg' (above) - allows for of_reg=0 */
- 	bool use_of_reg;
- 
-+	/*
-+	 * Set to 'true' to share the OF node of the parent, if the cell is
-+	 * described by it rather than by a node of its own
-+	 */
-+	bool use_parent_of_node;
++	return err;
++}
 +
- 	/*
- 	 * These resources can be specified relative to the parent device.
- 	 * For accessing hardware you should use resources from the platform dev
++struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
++{
++	int err;
++
++	struct iio_channel *channel __free(kfree) =
++		kzalloc_obj(*channel);
++	if (!channel)
++		return ERR_PTR(-ENOMEM);
++
++	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
++	if (err)
++		return ERR_PTR(err);
++
++	return_ptr(channel);
++}
++EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
++
+ static struct iio_channel *fwnode_iio_channel_get(struct fwnode_handle *fwnode,
+ 						  int index)
+ {
+@@ -445,6 +470,25 @@ struct iio_channel *devm_fwnode_iio_channel_get_by_name(struct device *dev,
+ }
+ EXPORT_SYMBOL_NS_GPL(devm_fwnode_iio_channel_get_by_name, "IIO_CONSUMER");
+ 
++struct iio_channel *
++devm_fwnode_iio_channel_get_by_args(struct device *dev,
++				    const struct fwnode_reference_args *iiospec)
++{
++	struct iio_channel *channel;
++	int ret;
++
++	channel = fwnode_iio_channel_get_by_args(iiospec);
++	if (IS_ERR(channel))
++		return channel;
++
++	ret = devm_add_action_or_reset(dev, devm_iio_channel_free, channel);
++	if (ret)
++		return ERR_PTR(ret);
++
++	return channel;
++}
++EXPORT_SYMBOL_NS_GPL(devm_fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
++
+ struct iio_channel *iio_channel_get_all(struct device *dev)
+ {
+ 	const char *name;
+diff --git a/include/linux/iio/consumer.h b/include/linux/iio/consumer.h
+index b9593d24950c..cfb1e34261b4 100644
+--- a/include/linux/iio/consumer.h
++++ b/include/linux/iio/consumer.h
+@@ -14,6 +14,7 @@ struct iio_dev;
+ struct iio_chan_spec;
+ struct device;
+ struct fwnode_handle;
++struct fwnode_reference_args;
+ 
+ /**
+  * struct iio_channel - everything needed for a consumer to use a channel
+@@ -127,6 +128,35 @@ struct iio_channel *devm_fwnode_iio_channel_get_by_name(struct device *dev,
+ 							struct fwnode_handle *fwnode,
+ 							const char *consumer_channel);
+ 
++/**
++ * fwnode_iio_channel_get_by_args() - get the channel of a provider
++ * @iiospec:		Provider firmware node and channel specifier
++ *
++ * Gets the channel described by @iiospec, for consumers which identify the
++ * channel otherwise than by an io-channels property. The caller keeps its
++ * reference to the firmware node of the provider.
++ *
++ * Returns a pointer to negative errno if it is not able to get the iio channel
++ * otherwise returns valid pointer for iio channel.
++ */
++struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec);
++
++/**
++ * devm_fwnode_iio_channel_get_by_args() - Resource managed version of
++ *					   fwnode_iio_channel_get_by_args().
++ * @dev:		Pointer to consumer device.
++ * @iiospec:		Provider firmware node and channel specifier
++ *
++ * Returns a pointer to negative errno if it is not able to get the iio channel
++ * otherwise returns valid pointer for iio channel.
++ *
++ * The allocated iio channel is automatically released when the device is
++ * unbound.
++ */
++struct iio_channel *
++devm_fwnode_iio_channel_get_by_args(struct device *dev,
++				    const struct fwnode_reference_args *iiospec);
++
+ struct iio_cb_buffer;
+ /**
+  * iio_channel_get_all_cb() - register callback for triggered capture
 
 -- 
 2.47.3

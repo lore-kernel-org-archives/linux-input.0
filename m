@@ -1,86 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566973;
-	b=PRBlyqpQlF7viHtyWHJfYk20z2LZjj2JNJzOObRQDsOLBb2cW5RIAUfKwXesm4GzV/Zd
-	 PL/fnQamyqlSaddCn9vwTPm5/Pcqr9DdYWNL/G/MTlUSwmkMpXHhGVX8Lq+zLdNBlQ21p
-	 TIhH6/GeQ9a1uHwyuyVlKwEtyMrns4IwwdryTKovevsPsn91AvrMz7EJ4scFp0H02dEl3
-	 UA05lxeDDvrDtdLqIWUXHN2Zfoq9U8t66elkLz2SmxKJznSel6MAQCGPHBB+oaG1eOgTy
-	 lt165GIbu4JDHWY0MZ61Nh63AT/4gIBDioN0AGOMYDzmioyjZgg3TtCNvhzEwzdfMgQ==
+	t=1798568965;
+	b=2RA02hsAgsedR1s1m7xbYkz8Vk6UK9ilUlsA+owDxMCwb7fHVYLEpPZTkpxIyFCIx9x+
+	 IRIERhHNNQknfV6N04REBej0OMeM+Kv7z6P3b7bNBFs7FU3p2zPh+EmLvxqOmnq4FfPnA
+	 n1h1NAJ2Al4E9dHeagRlqx0hgW7q2OyDRaCytfQSjHGSI+CFejmYqvWh8waGJ3NzTneXg
+	 KMMPS2AqVeR2PCWMib0lBSQxAQewgvozBmgvrQAd1dsgJtI73UXiTqL0Dgo3TWQ7BhaET
+	 KQfwfBqF91lScVmydt3Mo1bV+9nqGW+10dh0onEEhynxO+IpPw5gwFRKjfN7Xm0f0eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566973;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zDV1qNIBVW7iy1vTT8kuhTl5/QVIblBOgnrFntyclGI=;
-	b=x/Vc2WqbB4cJ77gj3Dka/vwC0IbTdIK8l4A+I4IkmHULFm/jRpkMFdfnwv/4LHpBysoh
-	 ssU329iSlSVyXPGZZfCci1EfzZg9/DC/dPWKYwRdcOlfozZB80IQ4uwdUd1Y0va3WB+NB
-	 565QkknBPff4RUMVrMLe2rHQ8UvMEe0g4RJwonyqGJWwAVQCkhcQFE/rFStPAQVF7/KFG
-	 1FVLYBOApkW4pn6GpnH3Anj0Um57DqndX0LNMnQzyko0f5eFJ/1gPdqLvdaC0RJ4Jm+Jo
-	 lnS3wK91hp3cLXM9uGHx0SB0dU3m/P2EpOf5c6nVBuM2om6sEnbQPH7XyKvZfKtcobQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798568965;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=1bSsBf5OK0884fu5KIqOY4RCMzbgtulubVKmCIxSPOw=;
+	b=j2dwytlLsBz+44t8cRzfftBWzrdU0Zpi9cSqbDQjPoOeOGUrBFDIDZ9aQy79OZotzEbV
+	 ezerNTxdrrCW+2mw3uTIdpQLFyOTB/aJAUFgO+74cxhtRhYS/Q+f5YS2Y1AWSvYpGuQwI
+	 li9e4iKgCbmZoxh7x44GDV2oWJ5vYZCosTaWTT06z3uAIYKd8Dz9+6qx7ysprc47G2CKu
+	 JLabnKKFIuRQ5PZPNUMRyX+uEuJRpyAwvac3x1xpaD9r2HEd/vkFXydcqXDpQR5o0qyLp
+	 BwcB7PdFItwuYiCVLW15Tc1w8VLFhi0PK1Q9oEt7def1JWUP0k2G/RSCyfTH3FxAb8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEDNfhP9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cykian.net;
+	spf=pass smtp.mailfrom=cykian.net;
+	dkim=pass header.d=cykian.net header.i=@cykian.net header.a=rsa-sha256 header.s=google header.b=AZnDFrxd;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C2F606A31F;
-	Tue, 29 Dec 2026 17:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DC3606A335
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 18:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58DC3606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cykian.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cykian.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEDNfhP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5037B1F000D9;
-	Tue, 29 Dec 2026 17:55:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566973;
-	bh=zDV1qNIBVW7iy1vTT8kuhTl5/QVIblBOgnrFntyclGI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KEDNfhP9D1cGQe+fqQyfp0SqiKu0QveIrYX7BIbtjW2eOhPGpQ9sbcVaZbVYxR75M
-	 numL4m5vcfdOvII9Q69+YqUEnIN2trHFrk6XKdBLft2iiXX5FNR+tsqXjzyF88qtLA
-	 KX8sHOQrmDyrdCY6dE2WH5l5dk53SVbIYermZmIqI2aMux2hXLxAJGYcf+zmcgDpMe
-	 S2A41teNB7HwjXEsMy3wjd4NVYwiePaHezlk3BbuIjVxk1NA8OYxYQeDu5iISM140S
-	 tVoe/o95Q5QfsMwyL6Pl0MkaVHJabKoyPHjBI9aGlGfTYYmiKX7RAVE2EntEyP7B9X
-	 OC7ReyOkKgkgw==
-Date: Tue, 29 Dec 2026 17:55:49 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC v2 25/55] iio: adc: qcom-spmi-adc5: Support devices
- created by the PMIC driver
-Message-ID: <20261229175549.13dcb8aa@jic23-hlaptop>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-25-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-	<20261229-b4-spmi-pmic-flat-v2-25-93df25316059@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=cykian.net header.i=@cykian.net header.a=rsa-sha256 header.s=google header.b=AZnDFrxd
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-560203069c7so74610571cf.1
+        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 10:29:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cykian.net; s=google; t=1798568963; x=1799173763; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1bSsBf5OK0884fu5KIqOY4RCMzbgtulubVKmCIxSPOw=;
+        b=AZnDFrxdnx6y4Q9hPLOlcCW4OQsyTfh9HGFnNynZvY5ILAbYKMcTFt1RSpBXqhLQdj
+         bbgBizLvvCRv0lWur1QfzLnbu+uAhGHiarrEUeXfLHFuWwL78UhCudsq3fA+064BFTZc
+         wGIDPLVieP+JEJOFNZJQUhs6Tu3v9HrP3NSP0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798568963; x=1799173763;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1bSsBf5OK0884fu5KIqOY4RCMzbgtulubVKmCIxSPOw=;
+        b=w+6NDpGVUoW6z6CbAEMqBr98l3W8fDZjEJovf40MDJyNvys7UTzJ5U6nWggFxJO/GI
+         UUsjwA0092mUzpfCrKpavC8uVVPSXnM9IY9rw5VPR3r7AIlH9LULRzMS9JGSwwe8riIE
+         xdpPwGB1Gw3c5b1zbjd1wnznNrD6TVDzBzBrs5BeuPIFyCofw4d4ogX/Cj3vpj+jPAog
+         Dn8j0dEY08QvJE2SC2zSjViqHmcWc9NYFo6x3wAbiCEJpzrytuKmfH3eYT+mYSTeE1fR
+         PVbQXeojTOQNMV7YdjNoAsXkFeMUVX8ZgdtTRw5YjFvF+pGk7+EmXhyqwxtfeIjUPcbA
+         IEzg==
+X-Forwarded-Encrypted: i=1; AL+hErHS+jad4acZVWmDOsVt89xOyX/ixlmTdp4Uv7K2gkHOjb60ax4Tf4aZibGvj+X1AldlCcYB/FHnarBg2A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQbgRxWr3nZzuZAZ036mAQa6bpRevlAh24gUfO+MGMNLqSczXT
+	6lFHUGJB9C2vA1weug9jL3vgZ4zcOiNDF7q/7aLRlSY9RlrbNdtxng2654knUiTsfr07qKdtFbj
+	se2JYcg==
+X-Gm-Gg: AZFdTZdGDouEMQiS0mMh6dlriOtnRISMCPYTUctk3g3ndMbtsp9S2U1jli7qL7EPGs2
+	o79CTVecdpjGgnw164g9z3ZeTfub1AS35nQIo3ogaj7cGj4i1f+FO7VAXjCqDplT6Wbj//0mZNF
+	EezLzWnwNcYlMuz7vrQZwzR3dZXA2cs8Hq2lbo4cajb/igI5zCQbR1oWYdlR86W1+CmqMEitYyd
+	yjUHyfIgbsCeOOmjhxma6y/9GH8iMxB79M1n5fWxfOpToi66NSTE1JPERdo7TpmYhwZBv1EDE7C
+	NMhj7Ufm2rxXBXgoG555ufvZfsUy1y71z/rFR/5oohF3lFcrCIy1l0sF+Tf3rCW8DHoTpi5f79z
+	iU4c0IcOO0AzswnzI6owlf1C8zaVPoVdRd/Gqm1784zvc0CzMHRyCXWDDNZqhf6J+XoIiLE68zp
+	rzUNhOBJ3oAoDdoXOtdLgJlIin8gCc5BONxqrp/fnXBEzo9gjpmWaWrPQ/F4RDqBuI9hP1qqsUO
+	eiVwy3y0qCAEF2FTSDbBo9MGcZ7OJ+m1oJo/Xhv0q2umZIX1egTq6FtwZnOiOJ1PO1+pDMv407u
+	CN4LdW4kDkCRbxVDloRyPAZC8egzC40o50RONyQZq+U+rti2wmtu85h6ItKHXxjfXmLoTo3ayVg
+	LGZu1h39NANoXrsAYBgayabQP
+X-Received: by 2002:ac8:5f51:0:b0:55e:ae5e:8db3 with SMTP id d75a77b69052e-5608f45dfccmr382958781cf.27.1798568963297;
+        Tue, 29 Dec 2026 10:29:23 -0800 (PST)
+Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com. [209.85.217.49])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63b11dsm254275611cf.7.2026.12.29.10.29.22
+        for <linux-input@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 10:29:22 -0800 (PST)
+Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7dd88740877so3493731137.1
+        for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 10:29:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFeCuvfNk4UVGEbvC+I1uBBngUthT/sBUFgFJ677tR90mcHQxy54AwghuhtnL4l0n2RYnNKVXON3oaY3w==@vger.kernel.org
+X-Received: by 2002:a05:6102:b0f:b0:7d9:19e4:3878 with SMTP id
+ ada2fe7eead31-7ddc00599d4mr7510314137.20.1798568961958; Tue, 29 Dec 2026
+ 10:29:21 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -90,21 +94,60 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <CAARcAci8kyjyvHybfYi+sMr91JqOCDkzpGPed1E=GB9ScyEc2Q@mail.gmail.com>
+ <CAARcAciDCkQs1xnzAomxO6D9RWxSyiWBrFnb=WWoNv9SF0oPgQ@mail.gmail.com>
+In-Reply-To: <CAARcAciDCkQs1xnzAomxO6D9RWxSyiWBrFnb=WWoNv9SF0oPgQ@mail.gmail.com>
+From: Bertrand <ba@cykian.net>
+Date: Tue, 29 Dec 2026 10:28:44 -0800
+X-Gmail-Original-Message-ID: <CAARcAcjUhKrr0Rn7h9jKjJckwmctwynGX6XVed9x1dRCHXmnAQ@mail.gmail.com>
+X-Gm-Features: Aa3M54q2ktpU09hlbP5qv5X6y_X_9oT9w2A-4dvpIXUFdfP5980s_ljLi6ONG60
+Message-ID: <CAARcAcjUhKrr0Rn7h9jKjJckwmctwynGX6XVed9x1dRCHXmnAQ@mail.gmail.com>
+Subject: Re: pinctrl: cherryview: INTMASK accesses fail under chv_lock,
+ I2C-HID touchpad IRQ stays masked
+To: Mika Westerberg <mika.westerberg@linux.intel.com>, Andy Shevchenko <andy@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
+	Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 29 Dec 2026 18:17:21 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+Hi,
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
-> 
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> On a Braswell laptop the I2C-HID touchpad stops working regularly
+> until its driver is rebound. The cause is the touchpad's bit in the GPIO
+> controller's INTMASK register
+
+Quick follow up to add new interesting data, including a
+confirmation of a failure mode I could only infer before.
+
+2026-12-28 13:57:25, uptime 50 h:
+  cherryview-pinctrl INT33FF:01: chv-debug: INTMASK write lost: wrote
+0000c10b, read back 0000c10f; fix rewriting
+  cherryview-pinctrl INT33FF:01: chv-debug: INTMASK write took after 1
+rewrites (fix worked)
+
+Another lost mask, repaired on the first rewrite.
+
+2026-12-29 10:11:23, another boot, uptime 54 min:
+  cherryview-pinctrl INT33FF:01: chv-debug: INTMASK read wrong before
+unmask of line 2: read ffffffff, kept 0000c10b, re-read 0000c10b (fix
+uses kept value)
+
+This is the read that the current chv_gpio_irq_mask_unmask() does
+before writing. It returned all ones, and a second read right after was
+correct.
+
+Problem: The current driver would have written ffffffff, unmasking every
+interrupt line of the community, including the GPE-only ones, and the
+next mask would have written fffffffb. That matches the values of the
+12-24 23:17 event in my report, which I had only inferred. With the
+fix, the value comes from the kept copy, so c10f was written.
+
+Nothing else was in the kernel log around either event.
+
+So far the fix has run for about 3.5 days of uptime over 6 boots. It
+repaired three lost writes (two masks, one unmask) on the first rewrite
+and ignored one all-ones read, and the touchpad never froze. This also
+shows that verifying the write is not enough by itself: the read before
+the write has to be avoided too.
+
+Thanks,
+Bertrand Achard

@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798529144;
-	b=SN/mfx6WFKAvjzkvYtDiIsha/LjE0xuWH6Nt0eiJ3FUP0Yd+xSWmxBngPDx8hQ4lmhsX
-	 ssgA+tain6OGYSvOICYvKW90SN06g3MumHEEfPXj4u7nJwaPovlpQSk4enoGah69SOHnl
-	 JHZZalJSV4teoRIvIpeCVGzyRL8erhtlFwdoJ4OoqvasuJSn45T6uYGUtJHrWsUKG9fbu
-	 kHK7oj2d4RPiAPvNg0ezY2IO9k/dgxhUXaTqnpLdiN2mu9AMdzoxZMVSH7/Iyo/0KQUJy
-	 9FQr2BwdSEPv5+Ifm2qTVtjzkO2Tu5EuYrxWJnN21O7wCVLUhG72QKxCt0iMUtKFZ+Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529144;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+8VlI/PZ7ouTo7aHkPEz/j+2BAseAJT16l+Z/ihqWwk=;
-	b=QwMPqQn+qXEPXDUY0JXZCJzCtaokWs9WN8WKfWXJabekUk6cB+cXIxGfXubm7t2yhWYN
-	 qcEp+wY8z0DOduy+AdRFQGgRPsClT1/rqUCc+o/4u+mBaBrQtfC3QmbqhhxTKM77AyWLB
-	 H3wxTCN1zIzdKgSJiCEj2sSba/IMUHZ2fmi9Hi3hcp5pPfXTCJceteg5khy0VaKsD/SsR
-	 NEIK+wfgt0Or/Ua7JecS0IAuQ8XJEcG52IUrPOIBnybjvXrdqeybxQw+RfvRUvxXcx4LD
-	 n42yPk0gZFFZi+S3epkxThRaQXKYbd8BBvypNkVyv7VZq3h+5q1YIk/7qREWYC+SMeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiB88Bn+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798529702;
+	b=p0S2FTOUDI3YQZAIIR4npU7zJ0mEOI2UDwiQzA/z4U8ix7UeChw+57ZkwcPGGOjkdYvu
+	 SFolF8GT3sdeXmNXC1YUrpZzKstNYYSlMlBOcj2UvBidpjlxvQzpGlCp/RnNksk3mLjXO
+	 dnflcwqt+UJjZL0tJz2NdRWr15Kcz45yH8bypoEXwS1Vka877EPHD7Sis8t/Rg+K8lwav
+	 uG4d5GAEYRreMGRGJ4yj3sglzt7bkMlZ9I3p3k3tPZBpsjsDFEKzYB7jehOmpmz2JLse4
+	 lJ26QGCNTLBwIrt5nxF0Y028sz7F6fZMiwun/Wn0zWHlF+NxaQtc+gR4pgOSbdlvpww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529702;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QbA3k0IojjxuAcbeP79LkbXgFYw2ZQlU1D0Z6+D3l/4=;
+	b=IRKRto3H/htSTabvCYoZ0naI8Bmfbt51sbxfERWwJhpf6uHmmv0QRef73lW+e6+GYDms
+	 mGgH4YmnwMA1cU3f26J4cEixIxLVV3gafWaS9oHmYNCZv87ZiNTXzrUDDb4KbE6qT5heK
+	 n/mZAE0yKvQ/+rSdZRZl4yE1p7NvMeL90hv8w/rZgNjJlJFPdQSzf57EMhsLscjPXkWiS
+	 FnCK2rc5RlltbZWCredEoKVC97sMdUR5S+/Ss+hPLvKPOHRqf4fVhvJ9Rt7Un9e1quN6q
+	 ZbtPctMjFz/Adk7pXIbBTyDA6JfYURqINz3aB+vFM/rWjQMDPa8ElukopUxZYs448dg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3Cs8vN8;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70A5B606A31F
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 07:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A113C606A690
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 07:35:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiB88Bn+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798529144;
-	b=D87HM+gUsrvF4p680I0eAkRa1/HN7Ric44T6zkG6x9iL1KQAlW8oW8f5Rs0A0NKFUv0y
-	 xanhot02W9VoZHIs0+TtyK7hxZw3iD7eGOr1eOOuqa7P2aFfNXz3dBY8J2cqHk1globci
-	 llRl2vC1iqx/pmiU1XwVlJcLY5BVVYJ8oVT2Z2lrTFk0Hy11ja8FVcbW77F/Fw4mcsSX1
-	 I+0hUAX7kVthAjd3eb32IYci1dvqS3JUmOs0UFTvBcu46/aDny+MBfXnequRrDTRVIDAS
-	 6nraFot2X9tv3sTvcbvsE6TDJMOEHDY0wiQL66V774rvpcs6OuWZLjLmDHEOcl1tHVA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798529144;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+8VlI/PZ7ouTo7aHkPEz/j+2BAseAJT16l+Z/ihqWwk=;
-	b=bS2i0cjKN+hWe630jqh7VQh5aZcZW1xIzSK92r6KjlnBUAQ300MBdUWmRNTWXIqCjr5R
-	 bq4sc06HnwaOG2QarxcYU/De+XoM4KQhj0i7rhNHwMT9soNcJHD9xX7ZLFgp+hDcYfBkH
-	 9vOcpo8A8u08okdRDES/duzRg3HCodFvoZk5q/ALR5jZaUBD0tTkfJ/h+/G2wPkb7sSj2
-	 oS+R+u3ZuSObDKYogQSYg/WjRXhVkfVu1/JTMIUF1Jx1N/OVwn+/HcrSq8XtjJW5naTNQ
-	 SQvM3mo8O5HXvznEddb2UncY44c+L1e2wiX75m9tv0cR+Bf0Dt+zD14ntBA43/33V2g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 81CAD1F000DC;
-	Tue, 29 Dec 2026 07:25:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3Cs8vN8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250861F000DD;
+	Tue, 29 Dec 2026 07:35:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798529144;
-	bh=+8VlI/PZ7ouTo7aHkPEz/j+2BAseAJT16l+Z/ihqWwk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CiB88Bn+CCM1QaohRNM2f6luAhL7/qG1RdxARenhASYHC4mSq9n3fpnJ8DqxwWBDW
-	 oV8BfAqOVATbvyb7uWwlZQfrERnmPmQ+EpSc6Svd0dcQWRXwswx94/xAfvFtr8jJJs
-	 W4M7fyueXiasNC/pDunf+NyO2K73pVovmE7yC1W+qbLQqOMY7SLhwa/oa+5r2Z49+X
-	 wWQ/ob9354voUoxe2XRDimaBlwc7EX0ciARfim/8U6qRfbCIiOvw0HHoG8e6ZJYhh+
-	 G4GVWed376ep0dg1O57a7WG9GVdUssfhcdQBjpVFV6gKQFCKhvSL9HvJz0twRvwuxT
-	 0619xgWnpkAoA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D9ED05859E;
-	Tue, 29 Dec 2026 07:25:42 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 15:25:42 +0800
-Subject: [PATCH] Input: stmpe-keypad - ignore key data outside the keymap
+	s=k20260515; t=1798529702;
+	bh=QbA3k0IojjxuAcbeP79LkbXgFYw2ZQlU1D0Z6+D3l/4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I3Cs8vN8SoI3idWJ5eqvFWs6Y2CO+TTGoysTtu0GHzlDwfoapmPq2tn+atsIVvk4J
+	 3K4ipIMQesN2MkGjfZpsTHRnf/Dcy9t/0eGGYNQiBReMWcKbdFaPYPRzneVpFxfp2H
+	 Dp/MlH5/uusPnkNzLuB+OiQEg6XIj2ZtFmmr9fLVIJZEY6kzciFtDtEfLSjshwk4U3
+	 d4H0j/kCU3PwcTwjdpYgonGj3WKjev7eMEBKR8j8Ssgka07EmQFmzsCVE8/D6uXp8H
+	 IH30zx+ZllMVKQjahZbymrEKUr6ZEWAJ6dyDriyW5qchdMvVhmMBVAg5HEyLom9TCP
+	 va5osJVA2DK4A==
+Message-ID: <sashiko-outbox-291254@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] Input: stmpe-keypad - ignore key data outside the
+ keymap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maoyi Xie" <maoyixie.tju@gmail.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261229-stmpe-keypad-keymap-v1-1-7dc35b62b826@gmail.com>
+References: <20261229-stmpe-keypad-keymap-v1-1-7dc35b62b826@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -82,76 +60,75 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-stmpe-keypad-keymap-v1-1-7dc35b62b826@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHVgM2sC/22MSw7CMAxEr1J5TaTUfApcpWLhpIYa1BDFBbWqe
- ncS2LIavdHMW0A5CSucqwUSv0XlGTLUmwp8T+HGRrrMgBYPNeLJ6DhENg+eI3UlBooGjw3b/c5
- uG/SQnzHxVaavtb38WF/uzn4sqrJwpGxcouD7Uv2Tlgms6wc6l775ogAAAA==
-X-Change-ID: 20261229-stmpe-keypad-keymap-287e0540372c
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Maoyi Xie <maoyixie.tju@gmail.com>, linux-input@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798529141; l=1504;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=8bezBvFkivUNHkqmIS06TuI1ZeVcvCuw06824vaGqh4=;
- b=YcJA0PlkezF1PUXfNDsR1/fjzXXg2spZU02i+6ZC6Vj1LqzSMtzV3wNo20fQzepJDyGIhNyKL
- EVgRK4CPgHuB3vRJBVlYglBOQ/VgM3RGHTI+782T/O9aOOW1fXco2iI
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 07:35:01 +0000
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] input: stmpe_keypad_irq() drops valid STMPE24xx rows 8-11
+- [Low] input: missing Fixes trailer for stmpe_keypad_irq() OOB fix
+--
 
-If the keypad controller reports a key in row 8 or higher, the
-interrupt handler reads past the end of keypad->keymap[]. The value
-read there can show up as a key event that did not happen. A faulty
-chip or a corrupted bus read can give such a row.
+commit efeee605e07bc33db95b7aaa9a5eee05abda0d2e
+Author: Maoyi Xie <maoyixie.tju@gmail.com>
 
-The handler skips only row 15 (no key). Rows 8 to 14 give scan codes
-64 to 119, and the keymap has 64 entries.
+> Input: stmpe-keypad - ignore key data outside the keymap
+>
+> If the keypad controller reports a key in row 8 or higher, the
+> interrupt handler reads past the end of keypad->keymap[]. The value
+> read there can show up as a key event that did not happen. A faulty
+> chip or a corrupted bus read can give such a row.
+>
+> The handler skips only row 15 (no key). Rows 8 to 14 give scan codes
+> 64 to 119, and the keymap has 64 entries.
+>
+> Skip key data whose scan code is outside the keymap.
+>
+> Found with a CodeQL-based static analysis tool that we are developing.
+> Reproduced in a userspace harness under AddressSanitizer. Not tested
+> on hardware.
+>
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 
-Skip key data whose scan code is outside the keymap.
+[Severity: Low]
+This fixes an out-of-bounds read introduced when the driver was added.
+Should this include:
 
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under AddressSanitizer. Not tested
-on hardware.
+  Fixes: 76f10845318b ("input: Add STMPE keypad driver")
 
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-I used an LLM to help write the harness and this patch.
----
- drivers/input/keyboard/stmpe-keypad.c | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/drivers/input/keyboard/stmpe-keypad.c b/drivers/input/keyboa=
+rd/stmpe-keypad.c
+> index c295caeecfe0b..353aed923a6d7 100644
+> --- a/drivers/input/keyboard/stmpe-keypad.c
+> +++ b/drivers/input/keyboard/stmpe-keypad.c
+> @@ -184,6 +184,9 @@ static irqreturn_t stmpe_keypad_irq(int irq, void *de=
+v)
+>  			=3D=3D STMPE_KPC_DATA_NOKEY_MASK)
+>  			continue;
+> =20
+> +		if (code >=3D STMPE_KEYPAD_KEYMAP_MAX_SIZE)
+> +			continue;
+> +
+>  		input_event(input, EV_MSC, MSC_SCAN, code);
+>  		input_report_key(input, keypad->keymap[code], !up);
+>  		input_sync(input);
 
-diff --git a/drivers/input/keyboard/stmpe-keypad.c b/drivers/input/keyboard/stmpe-keypad.c
-index c295caeecfe0..353aed923a6d 100644
---- a/drivers/input/keyboard/stmpe-keypad.c
-+++ b/drivers/input/keyboard/stmpe-keypad.c
-@@ -184,6 +184,9 @@ static irqreturn_t stmpe_keypad_irq(int irq, void *dev)
- 			== STMPE_KPC_DATA_NOKEY_MASK)
- 			continue;
- 
-+		if (code >= STMPE_KEYPAD_KEYMAP_MAX_SIZE)
-+			continue;
-+
- 		input_event(input, EV_MSC, MSC_SCAN, code);
- 		input_report_key(input, keypad->keymap[code], !up);
- 		input_sync(input);
+[Severity: Medium]
+Doesn't this silently drop valid key events for rows 8 through 11 on
+STMPE2401 and STMPE2403?
 
----
-base-commit: 295899b6fd1b6aac9399e15c3b5d8265c9282389
-change-id: 20261229-stmpe-keypad-keymap-287e0540372c
+stmpe_keypad_variants[] declares max_rows =3D 12 for STMPE2401 and
+STMPE2403, and stmpe_keypad_chip_init() programs STMPE_KPC_ROW_MSB for
+rows above 8.  Rows 8 through 11 are valid hardware rows, not just the
+result of a faulty chip or corrupted bus read as the commit message says.
 
-Best regards,
--- 
-Maoyi Xie <maoyixie.tju@gmail.com>
+Skipping code >=3D STMPE_KEYPAD_KEYMAP_MAX_SIZE (64) papers over the
+mismatch between STMPE_KEYPAD_MAX_ROWS (8) and variant->max_rows (12),
+dropping legitimate key presses on 9-to-12-row matrices.
 
+Either size the keymap for 12 rows (or allocate it via
+matrix_keypad_build_keymap() and check input->keycodemax), or enforce
+the 8-row limit during probe and update the commit message.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-stmpe-keyp=
+ad-keymap-v1-1-7dc35b62b826@gmail.com?part=3D1

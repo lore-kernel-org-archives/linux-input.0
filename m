@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529702;
-	b=p0S2FTOUDI3YQZAIIR4npU7zJ0mEOI2UDwiQzA/z4U8ix7UeChw+57ZkwcPGGOjkdYvu
-	 SFolF8GT3sdeXmNXC1YUrpZzKstNYYSlMlBOcj2UvBidpjlxvQzpGlCp/RnNksk3mLjXO
-	 dnflcwqt+UJjZL0tJz2NdRWr15Kcz45yH8bypoEXwS1Vka877EPHD7Sis8t/Rg+K8lwav
-	 uG4d5GAEYRreMGRGJ4yj3sglzt7bkMlZ9I3p3k3tPZBpsjsDFEKzYB7jehOmpmz2JLse4
-	 lJ26QGCNTLBwIrt5nxF0Y028sz7F6fZMiwun/Wn0zWHlF+NxaQtc+gR4pgOSbdlvpww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529702;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QbA3k0IojjxuAcbeP79LkbXgFYw2ZQlU1D0Z6+D3l/4=;
-	b=IRKRto3H/htSTabvCYoZ0naI8Bmfbt51sbxfERWwJhpf6uHmmv0QRef73lW+e6+GYDms
-	 mGgH4YmnwMA1cU3f26J4cEixIxLVV3gafWaS9oHmYNCZv87ZiNTXzrUDDb4KbE6qT5heK
-	 n/mZAE0yKvQ/+rSdZRZl4yE1p7NvMeL90hv8w/rZgNjJlJFPdQSzf57EMhsLscjPXkWiS
-	 FnCK2rc5RlltbZWCredEoKVC97sMdUR5S+/Ss+hPLvKPOHRqf4fVhvJ9Rt7Un9e1quN6q
-	 ZbtPctMjFz/Adk7pXIbBTyDA6JfYURqINz3aB+vFM/rWjQMDPa8ElukopUxZYs448dg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3Cs8vN8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798530679;
+	b=3ZU463jv2D4EpMpkB7Q6DlELDXh5GnW0HoDy5br+0vp2gRPeATFPQQMrc0Ip3qUqJuz+
+	 VaXox4k/+FwnNZWRh0Hc2UAYDPJg1/JFOteFHNDWvnzC7oDmxaAa0lWeqWbeqcajH3qSG
+	 HxcmOZOGPcTmGoUj7YQrjUX/pcZXGIV7ca0TRjC/mfKv+2m8XAa6jl9NUaphIu4amYsVO
+	 4easEMgWjLc5m9JL1NQAzWdPg3BG0HGUqxhbnJxWRDNQAdP666meH60nwJHzTCqDymGlW
+	 ecDqatcu6Gj2xfeZpfiPvMMQXakHgm+qOYJJlnfNjWyT/Veb/LnOCB2YFHbvOmHY/eQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798530679;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=t+PqTTr9FLzIbwe+ikmd3cr6haZNr1BIwj6b0ExKB8k=;
+	b=jk7tFuNrmngQq2UuDtBZrHu3L1PansFmWqSBovmMoN3wokDZmlljY4j/1gHaYHjj5AQ/
+	 81BGwuqhmXKPf6o+8THYMw/VWRA75X6u0tXkfLUzNN+Z+1HeU5XQNkod5M26g6S8e55IC
+	 fGLUcY1w2nQyWx+arqB8rAZbygW/aMyYuiDupaKE6E4jx4a79ZMmzKotFN3AM0qQydggT
+	 7xDyRaszfqOazHxVyWDe3oQ2Ob0xCkub6q1B2Z4DAdcAoSEmqhw1kzACJK/S4Kqcw1KS5
+	 QRLzQ28Ab/4aIbb2RQlxnchsy/bwswRr4ymT40V52CNvvcYhz2pQm5MK2rXaUX6hJUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y8jnq8cs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A113C606A690
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 07:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F09606A31F
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 07:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F09606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3Cs8vN8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250861F000DD;
-	Tue, 29 Dec 2026 07:35:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798529702;
-	bh=QbA3k0IojjxuAcbeP79LkbXgFYw2ZQlU1D0Z6+D3l/4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I3Cs8vN8SoI3idWJ5eqvFWs6Y2CO+TTGoysTtu0GHzlDwfoapmPq2tn+atsIVvk4J
-	 3K4ipIMQesN2MkGjfZpsTHRnf/Dcy9t/0eGGYNQiBReMWcKbdFaPYPRzneVpFxfp2H
-	 Dp/MlH5/uusPnkNzLuB+OiQEg6XIj2ZtFmmr9fLVIJZEY6kzciFtDtEfLSjshwk4U3
-	 d4H0j/kCU3PwcTwjdpYgonGj3WKjev7eMEBKR8j8Ssgka07EmQFmzsCVE8/D6uXp8H
-	 IH30zx+ZllMVKQjahZbymrEKUr6ZEWAJ6dyDriyW5qchdMvVhmMBVAg5HEyLom9TCP
-	 va5osJVA2DK4A==
-Message-ID: <sashiko-outbox-291254@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: stmpe-keypad - ignore key data outside the
- keymap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maoyi Xie" <maoyixie.tju@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261229-stmpe-keypad-keymap-v1-1-7dc35b62b826@gmail.com>
-References: <20261229-stmpe-keypad-keymap-v1-1-7dc35b62b826@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y8jnq8cs
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bc3322c126so1260067a91.2
+        for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 23:51:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798530678; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SIYzrhsIXs8BVf91r/x03CEJwnjUna2fYLoI33hW9/WnJ4hfnYBvtFueoHi3WN5xJJ
+         ZUqS9u4PssXFhTBoc+bSMqZH491q1qhR15PP82YyWZQckG4bnFK3bPkLIfMRLon4wksG
+         LkqzMioNXztDT/vYa9skRb8VA71/NYsnRdLnH8q1wBD0jd7PA4GtIjjA1uhn1SP9nujS
+         QajVl3D/XJwaKoPG8AmRY1qqqbzosfCEfidVvSZH5aCjJOCpKPquoA6RKBqpxkt76uVR
+         +qvQ2D5EArJwtU08maOaVP8G1poWJwS2t/ifYIRqAUAFrQm99sYgwMBDQPJ0fSwlBBl+
+         qIUA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=t+PqTTr9FLzIbwe+ikmd3cr6haZNr1BIwj6b0ExKB8k=;
+        fh=NSgzkeHIZ8n5u3UQTELtvs2rL2gofNpFvXaV2CQ81vA=;
+        b=Dmhwyx5VsOu7vAq80+01eePApDgKN9pklFfPWBdtzIKsD2aX0nWiiQER2668Ylh1a/
+         JA1r68HarBos5yQo+hwZyzKYyxrvKsq/jEii32P3YJRmolyc3gckiycZU/1Au9JWL8c+
+         2iIE2oGCi6CBFp41L6OaHKrZwPQZB2HQ4WjtFk8Ce3+eVk75J3+sMqodxyrYdyeMYbKV
+         dmoh3wgTViytHAvAtHpup8hdZwFZOEVvhLMIbKx7Tifw6JX0iadrnIZ/bLHQMRMY/tWR
+         JNurKeHHGemr7+cEpafL6ChjQzQCRo/b9xypQAU4M0kSVmmnVTJ0HuAyWCmoa+PCVU35
+         7/wA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798530678; x=1799135478; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t+PqTTr9FLzIbwe+ikmd3cr6haZNr1BIwj6b0ExKB8k=;
+        b=y8jnq8csLAmEDFItNyRXmm/Y5/s0FXOHZWZQDd8tM8ajCGvhzYj3/uj3U7BVuBS+Uh
+         yTDtipTe3rTBBfP9TF08Hk0AqHlk5BJWaUHju3w+Sgv+3JY+E5eo5zL/WzapOC75nGRz
+         4cojx7QbAklLeq7cXoLOWekhXewhxjnQrHDSwCjkm8PVrAqzD3MGjptxVbLEnbeeDPC6
+         2MIoYp2WeB/k77xQQXJ0dy9p4XY4VIhqW++6MA5irWiZoqCKqdlLitqJ1u+ViPUPjUh5
+         V0LfyhmAS9GmxZdlU4kATEJp5FK/zzfTch2ZfGK2ztK0XXiEZKkMowZGzmxbfeU88rpF
+         D0mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798530678; x=1799135478;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=t+PqTTr9FLzIbwe+ikmd3cr6haZNr1BIwj6b0ExKB8k=;
+        b=pOWSFar4eU2RZ9EbFKeG21iIW6WNuy83ITP3EGvJSQtH06/55vJZMIaAOhvpAgj6We
+         NLqati5oXbWz+Jdi2P73kODNOB7ReZoJKNNhWts17TQpJ8DJuk8Gn5R9LIoJT9K6GuLy
+         cAygO2JAPfuVcE18uFXTmapfca2o1XOpweadtss+VZiM0icJ1fmWc569BGSmEGDEQQ/D
+         KsrXtsRw2vGtQNEcND7z51UHo2woDWpDACOAE+lu7hS+U08zBqtfGmOZ5Zb+b2Qrp5f0
+         pBDUrR5Cm5pdIC/KGC8dmVKaICsGFcD0lgOixh9XAGaoGvy0mZDt5y89Umh9pnx1iGI2
+         RTfw==
+X-Gm-Message-State: AB4q+uEfGzPtC+1oU0vcaKSMFccGO/4QKO9/hXd/I89nKChwE3Wb6b1G
+	fZ7TF5SXgZOU7vyPyem8zqnB9UHWL94w2mQURozedYKMZdlt2FLSPDx3QlaKXpT+gxmh/jODYRE
+	4hFK9VycGhlCsuemDa842MJuCAJ+v0ErZOJwkjvE=
+X-Gm-Gg: AZFdTZfQSG8pI2LLcRo49OZ/eGqkiEbEAmuO+LARKzeq1pviy0PasJjc6i+O3r4P5U+
+	DcREN6CpfEWHEBkACdjeK7X/Qk1tUeSuKsbOmPJ80YiAvnj6A4DZoW23Cx+evmnNfpxkeM1rwq6
+	0KjwlJZtwMVt1zcFXYXAldGb2s4tjLqSSFh984Ltz6p3rcOLzRisEPVrQB8STh5zq/ab2qNq/N5
+	bgEAPgGIa8G14SJ/FuLebnL+1zkpIUK6F4bfHFmV3HK2NnAh+0gnMO4dtpPBEb0wZ1D+S+zWJzT
+	Eg/ieJJU6EyUbDKujPZrKKurDcP6O9u6YZbpS9hllPILnc2ScKiIIOMILMGYfIBuDI40u6kRv5S
+	clwu6CPtKFUS7tGn5DFkjAZHypyFQYMFkWu4b2KjPTck8XJdpnrv15eNmaz/WLIY2GCaTA7xZRp
+	JEgVqXyHhIkzobUYwqy/kyce32yGkW6n6+
+X-Received: by 2002:a17:90b:3c83:b0:3b1:8300:f48e with SMTP id
+ 98e67ed59e1d1-3bbbb8dbd86mr17502604a91.49.1798530677827; Mon, 28 Dec 2026
+ 23:51:17 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,75 +103,89 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 07:35:01 +0000
+References: <CAOLh3NKWQw=zDOEv3FQwbdsm4xQeoL=Y=o9zZEN=U+VoCPyssA@mail.gmail.com>
+ <ac582ce67ce6648a08f9885a18e2dd67@gmail.com>
+In-Reply-To: <ac582ce67ce6648a08f9885a18e2dd67@gmail.com>
+From: Nafee Bishan <nafee.enuf@gmail.com>
+Date: Tue, 29 Dec 2026 13:50:39 +0600
+X-Gm-Features: Aa3M54oJT91AMr6KaoPmwXXhA8-wcGw24OFfGA7nz_b3nKKFEoYT2qRC1cPEM2k
+Message-ID: <CAOLh3NJYQz=Q7y+esJ6C+QCYbL3VnXefFKyW2eJTm7Ldi=6Vsg@mail.gmail.com>
+Subject: Re: Input: xpad - ZhiXu 045e:028e pad disconnect loop when not opened
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] input: stmpe_keypad_irq() drops valid STMPE24xx rows 8-11
-- [Low] input: missing Fixes trailer for stmpe_keypad_irq() OOB fix
---
+Hi Dmitry,
 
-commit efeee605e07bc33db95b7aaa9a5eee05abda0d2e
-Author: Maoyi Xie <maoyixie.tju@gmail.com>
+I tested this. I opened the event device for 5 seconds and then closed it.
+The controller disconnected about 0.34 seconds after the close and went
+back into the reconnect loop:
 
-> Input: stmpe-keypad - ignore key data outside the keymap
+[  411.902550] ZHIXU-TEST closed
+[  412.241359] usb 3-8: USB disconnect, device number 18
+[  412.500781] usb 3-8: new full-speed USB device number 19 using xhci_hcd
+[  412.627649] input: Microsoft X-Box 360 pad as
+/devices/pci0000:00/0000:00:14.0/usb3/3-8/3-8:1.0/input/input36
+[  413.026146] usb 3-8: USB disconnect, device number 19
+
+("ZHIXU-TEST closed" is a marker I wrote to the log right after closing.)
+
+So the initialization done on open does not seem to be enough, and the
+controller appears to need continuous polling. fuser showed no program
+holding the device afterwards.
+
+I am happy to test a patch.
+
+Thanks,
+Nafee
+
+
+On Sun, 27 Dec 2026 at 11:18, Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
 >
-> If the keypad controller reports a key in row 8 or higher, the
-> interrupt handler reads past the end of keypad->keymap[]. The value
-> read there can show up as a key event that did not happen. A faulty
-> chip or a corrupted bus read can give such a row.
+> Hi Nafee,
 >
-> The handler skips only row 15 (no key). Rows 8 to 14 give scan codes
-> 64 to 119, and the keymap has 64 entries.
+> On Sat, Dec 26, 2026 at 01:11:58AM +0600, Nafee Bishan wrote:
+> > My Fantech EOS Pro controller, connected by USB cable in Xbox mode,
+> > repeatedly disconnects and reconnects on Fedora, roughly every 0.7 seconds.
+> >
+> > Device: idVendor=045e, idProduct=028e, bcdDevice=1.10
+> > Manufacturer string: ZhiXu
+> > Product string: Controller
+> > Driver: xpad
+> > Kernel: 7.3.11-300.fc45.x86_64
+> > Distribution: Fedora release 45
+> >
+> > dmesg excerpt:
+> >
+> > [  253.200284] usb 3-8: new full-speed USB device number 66 using xhci_hcd
+> > [  253.323972] usb 3-8: New USB device found, idVendor=045e,
+> > idProduct=028e, bcdDevice= 1.10
+> > [  253.324568] usb 3-8: Manufacturer: ZhiXu
+> > [  253.326747] input: Microsoft X-Box 360 pad as
+> > /devices/pci0000:00/0000:00:14.0/usb3/3-8/3-8:1.0/input/input204
+> > [  253.610794] usb 3-8: USB disconnect, device number 66
+> >
+> > Keeping the input device open stops the loop. I tested this with:
+> >
+> > while true; do cat /dev/input/by-id/*ZhiXu*-event-joystick >/dev/null 2>&1;
+> > sleep 0.1; done
+> >
+> > This suggests the controller drops off the bus when the host is not polling
+> > it. Could xpad keep polling this device even when nothing has it open?
 >
-> Skip key data whose scan code is outside the keymap.
+> Could you please test what happens if you open the event device for a
+> few seconds and then close it? Does the controller stay connected after
+> closing, or does it disconnect again right away?
 >
-> Found with a CodeQL-based static analysis tool that we are developing.
-> Reproduced in a userspace harness under AddressSanitizer. Not tested
-> on hardware.
+> Opening the device both starts polling the interrupt IN endpoint and
+> sends the Xbox 360 init control message in xpad_start_input(), so this
+> will tell us whether the controller needs continuous polling or just
+> that one-time initialization during probe.
 >
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-
-[Severity: Low]
-This fixes an out-of-bounds read introduced when the driver was added.
-Should this include:
-
-  Fixes: 76f10845318b ("input: Add STMPE keypad driver")
-
-> diff --git a/drivers/input/keyboard/stmpe-keypad.c b/drivers/input/keyboa=
-rd/stmpe-keypad.c
-> index c295caeecfe0b..353aed923a6d7 100644
-> --- a/drivers/input/keyboard/stmpe-keypad.c
-> +++ b/drivers/input/keyboard/stmpe-keypad.c
-> @@ -184,6 +184,9 @@ static irqreturn_t stmpe_keypad_irq(int irq, void *de=
-v)
->  			=3D=3D STMPE_KPC_DATA_NOKEY_MASK)
->  			continue;
-> =20
-> +		if (code >=3D STMPE_KEYPAD_KEYMAP_MAX_SIZE)
-> +			continue;
-> +
->  		input_event(input, EV_MSC, MSC_SCAN, code);
->  		input_report_key(input, keypad->keymap[code], !up);
->  		input_sync(input);
-
-[Severity: Medium]
-Doesn't this silently drop valid key events for rows 8 through 11 on
-STMPE2401 and STMPE2403?
-
-stmpe_keypad_variants[] declares max_rows =3D 12 for STMPE2401 and
-STMPE2403, and stmpe_keypad_chip_init() programs STMPE_KPC_ROW_MSB for
-rows above 8.  Rows 8 through 11 are valid hardware rows, not just the
-result of a faulty chip or corrupted bus read as the commit message says.
-
-Skipping code >=3D STMPE_KEYPAD_KEYMAP_MAX_SIZE (64) papers over the
-mismatch between STMPE_KEYPAD_MAX_ROWS (8) and variant->max_rows (12),
-dropping legitimate key presses on 9-to-12-row matrices.
-
-Either size the keymap for 12 rows (or allocate it via
-matrix_keypad_build_keymap() and check input->keycodemax), or enforce
-the 8-row limit during probe and update the commit message.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-stmpe-keyp=
-ad-keymap-v1-1-7dc35b62b826@gmail.com?part=3D1
+> BTW, please make sure to reply in plain text so your email reaches
+> linux-input@vger.kernel.org (vger drops HTML messages).
+>
+> Thanks.
+>
+> --
+> Dmitry

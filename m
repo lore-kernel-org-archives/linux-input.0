@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561184;
-	b=fV/NTyj4mfL3SgmCxxJcWIH0iqBP3yA7nYuUbTItdXaUekvkBRsbNIkUz166uogEg1NN
-	 KrtAQ9tNKMJsic9s2yOngOQgTDbP34ss79YHTorwIsOxno5zc9ZNIcxLOPZBXcM1CRzYA
-	 ju9Ss8j0G+FvRJ1cNFCQcj5xi9LKhvZo2JG2BwVZqYOBl4oRwmDLEb3tiAOVH8nfLXCFS
-	 FxLkuo3zTPo+/FVmyvF83xuVVFNBUvxbnijfLUajpRCnaTSYcNeu7qDJhX0J2/NNVRHwW
-	 kwCsxNBnfhzo9x/bzcZPQ/lOOR66BghAoecxZuD0goWFrHanjExdL8AWpVjb865t1Vw==
+	t=1798561180;
+	b=f//3lwNGnLYTE8TXzyMqROe8vqEIH5gy1qY7w4N4DYWHE7mtkmjqcCA2o3U0tUTK5g9f
+	 Wgk/dcpmVocjgA8P/O3TDGM+UZhO9DbVkh6dIXEW7cujIM0996cHctcFwM76SOd9ApSSC
+	 SxF5q6ZZ/m5LE9RmKZg+MMQ9ofhoas13QbVcdD0dGA3fvjO9trIoJB0yvEpbVYemtxFDe
+	 fAn7uSHUzR9fbgMkWG/MMv8foZ0EBLD+qa9nCp8oMDGDyjdI8VzwqSjwpf5t5UO5CVtSC
+	 3AKhiG7RMPFGg4ZV/N/NC9Tp4yrGaOZlI2KbECI0eyZcJzwojQCvZpfmZsoGhqMfxlw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561180;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
-	b=mER8xnQclk8iclU7HR0lConbU3p5slGHi/uGHgfm4YTQSUBRCETEI0A2QqDptLffNxC4
-	 x3bO6+MW5hAzAXWtNzUJtGZJ2ouLb+neCNwnuuVWhydJRgmdS9EzihCAgQ8VJboj9RegU
-	 EV0EgGpLRJPsN7GaW0cxhx+3FL0MRzBnlTDQXYr7jUmiYALi+SsoNlXJQ4LSookHZPt7r
-	 p0xFPbw06lH0Pa1PsB5FVEe4oWRvUyZ0/B0hLs0vaCJ1AnyeiKIGICkJDNO4WF02rkHyN
-	 OmNimr6/4LYQ5bXBnahkgCb2wH55X13U5R+6NKelJJ+vXDtX7+yb4hvdRU/11dK8ylA==
+	bh=hE0vghX7Nc430wJuZxOEEU//ZZKNbXY9aXZ0U4fDkos=;
+	b=vh43aGEvejg5RphYyppBuiJeQe3vJHjr3Sn0Z/W3E5kpE8vxaAvyHBHZkNuJmZhGznL3
+	 8i/s0Evx1o15xZ6nE06PmhhsHMHE95un86Ak1pVwXoYhnLupKpdvL28wssjkLkJ5iAiv/
+	 0v4sgGDTzcBiMg6rOz04efI4YKYPPJpnxGz8O1j8/wxiOpj8zbYvuPXHyRMpe/lc/kQmq
+	 NqsSETbH1spzY/63o8El53WhPYdOLQBbIyIGZCB5mTYga1YPZ0wcXceHcXohCpHcqONPc
+	 T+7l11+X5if5ZqGCv3Q1w/aCpvdgy9CK3/SrvXy8O15XsYUTBvd0tel/PUZ4DEj4Ivw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAA39FA3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X65Wyx7i;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC71A60A3820;
-	Tue, 29 Dec 2026 16:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172C1606A6B5;
+	Tue, 29 Dec 2026 16:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAA39FA3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X65Wyx7i
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561184;
-	b=WWci9mMH4CovKz3D3mAuDeDZ54YwdVdO0GPUOcuEhBXkMVoJtZZN8wYSCMneNDxItZUv
-	 a2pH8VMbHcNOKy9HM7T4kYVM0GD6PjK1Jz4oUi2IMnaNKwEW9GmkeuNJfLGV1Ih7EndTI
-	 dDjLXIB1BWtcyEUPTNlOBinKMvubLxGZxUcTQ67Mwn6P6NjksrktX4CIGZZ5CuxATn2kh
-	 OVYJUWRDRuHk5z5aJto5g1FkwMIUbV4bu9MFuzK0yyhiSWjR7iszA0f85IkrISlabR8ip
-	 4FPu9gxRxDxhY+J5dAzBDjQ+r1v87+qX25I+xIcBpJmSY0rApmnJHL7uOZJuXRqnXGw==
+	t=1798561179;
+	b=kA31ksrlL1GeuaoiyqtscXZQXx2rQliRTbuPPlRj3NA9HOTpGAiEKNBXFYKth9xvHe21
+	 00fNwlILUoGunuWoQbuMUbad82h9ywIZUqaVi+MHPrTMuCOEusSvjxC/G/uiLy/T12d+2
+	 A9sefp7uNnMbiaAk9u2MhjluaoC9odOlzotaVIgOUIOez/l487gkKBOmP/bL7AnnGFRMv
+	 eZv6E7MYwevG+ZTjInlIFlbYGNPL68Frq9/pTIIeRQwp4fCFtfeqkd/iQAUxDkvRAcmqJ
+	 VVtdsHjMmQRSG2zuT+ykRSyArZY+MLs7CLyM8JVM+1BoloUtZCNIMGvGtzHe1S6Ae0g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561184;
+	c=relaxed/relaxed; t=1798561179;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
-	b=R+40S7Nx48X0Lg6co9H7Psrio7e301wpnWxSmgKj2Sa3vO4cl5nas6hr6ba/PqJoM1q3
-	 2FU7fEa9g7GhfCH+e+6U1Fe2/WpXrcCkiMCUa+ZMjqxsHOKXAPwPqtF0jds9qQpTow26h
-	 w9HzRwmZj+99DdF4KTyE5yHwteS/6PDqZyZWn1dO1LQSDKVLaw93QfgplF6nzYDv+T8Nw
-	 Cs+RM84Gmz8DOjy2tIsuyv3M7XgJJZb/Wu5PFXqZxG2+AJcMe45PSSN2Mdfs4+kJhrtlI
-	 vf8nZQZEQ2dGaSMST40QXFRJZ+UOUPLQuBs1BCtv9wLHo1gbfIudvB5hM0GFD2ZT38w==
+	bh=hE0vghX7Nc430wJuZxOEEU//ZZKNbXY9aXZ0U4fDkos=;
+	b=XcGC96qS9C0eXkC39Zfl6BhDriY1YxyJ8XRkKrcuHS2LhvrPB2+uhfFraTjilLPK64jy
+	 umYMOJWOfGTSjmaHEPILO6eO3O4GLdBqNYb57w7eXyKt9BZnwU3CEUFmBZKFyE1/2Mnkx
+	 uZyVexs5bSsK31i0zWSgGTWQ6aZMwfCiNfO/zZ3cZRLuqIr/azLNQoL3VEqMA4r3JcnNW
+	 0DobaXdgyS5F2AWwSWRMC5Y/f1wZWqjZI+wwBl8Y+ovywufvycQJHK6t/6GdMKPe4V8Dn
+	 lWuBYTbA5bztMAtgiSC4S8g5dGagcU6mnqRjYrLAAQU5qC5wV/dxuaNHjBmuSk/T2GQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 23C151F000E7;
-	Tue, 29 Dec 2026 16:19:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BEBD01F0181E;
+	Tue, 29 Dec 2026 16:19:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561184;
-	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
+	s=k20260515; t=1798561179;
+	bh=hE0vghX7Nc430wJuZxOEEU//ZZKNbXY9aXZ0U4fDkos=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gAA39FA3oLJLymc0JFAX3Jc4OLr7ab/JKj/HNWI7lWbSn9mmOl89/sSHFXPopfrZq
-	 bJJ2LjI++edtNzjguPI6i1eH7YrfaWar3QgzvOpDAnonc9Qf0PyWg+LpXjH8JIpH4L
-	 qcY3/ADI8UIR/h0un8eAF4V075kCGVwC2QXnPkMupNJWz4kDsGu7a19o1Yy2yzKZiB
-	 r/I8t188d6QWvqdPIFRkOHdJ9gxB71EZD2GqkZiMgQZtBgZmWsgQGmvQoGSdQRS1mf
-	 aB0BlEVB8pbLChXEmycL0Kizofa1UKi4bYqrVCRaghJABcpCtOPcaBTl97hXI2ppGh
-	 I9eO/268yjqcg==
+	b=X65Wyx7i8tkyT8I3WEYrH3S/uyMszunSJuJiNBqseHB+lyEY0wXuTjJuBG3RbFj68
+	 xXLYmK9t6YksQ8BXyMewmfglkB5H2jWqaiKcJB5+2OGn1cbvr2HYMSUpEIKhxTjYSl
+	 dPNEs4jpsvYgSb8TxnY7AUBedEra4JkfHNrpL9D2zz539YQEkd30yKdZQpe55sJLYQ
+	 2znc+pTZHOfVgM0Vo4lZI2BIsb9hX6mtXM6MV7NOkVLYA1ofZnBOL8WMXlBR5XLXEq
+	 ZLL6V1XvTfl1Z1mi9cW7M8GPUAV/pwfcOHPU+2P+/5aK4RMymeheZQY+9q/Q7SqKZp
+	 tHyM4Qp+s1m+w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A0EF587CB;
-	Tue, 29 Dec 2026 16:19:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3DC76587A3;
+	Tue, 29 Dec 2026 16:19:18 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:28 +0200
-Subject: [PATCH RFC v2 32/55] leds: rgb: leds-qcom-lpg: Wrap the writes to
- SDAM
+Date: Tue, 29 Dec 2026 18:17:17 +0200
+Subject: [PATCH RFC v2 21/55] thermal: qcom: adc-tm5: Support devices
+ created by the PMIC driver
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-32-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10624;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15741;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=rIddyMUMAMzPUf32JWxrMgW2wItIIHT9/wJNT8kxmdg=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91NqQMGqPSI37V8onsyYxeecEet5rQQvucCT
- AMzCzjVVQiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdTQAKCRCLPIo+Aiko
- 1W8QB/9FY6C81wu1LcuA39M8cnuvHOeW69O0xaRJX+dAPP0az7CupQlHC1jETPjZAMPB0TIU3GH
- JZTogXUHaZCmBe51ADTsi9A6jYCX9mxVBCXcIa9vy52tzPNaCbYAEv6l1q4hi5RcB1F7y6RxGh2
- IGuPMmfO3aKHtuKBrwVn+rRdr/6XhUXmJkqzBhNsO0Xc8oSpG/yxARq+7qXPylXIx4ZY4rJu1Yr
- qYiqosp2gOR7I4vDd9bz0ALlDHebMJ+lHOtzs9gzCJR5qFbQQ7qKkaCCWncVUrrBnSWfPOXquPy
- tNTVg00aMf93TseemK25Iw1SihpL7pYMRiioboy2tGVZoKL+
+ bh=yd39KIeAi0AA62LrTZV/5j2nTHH6IGKjE6i9n1onMHg=;
+ b=kA0DAAoBizyKPgIpKNUByyZiAGsz3TyhCYquPJTklfU4F3hT8gJ/NHw4NUWh2Fzam1neHFQS1
+ IkBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrM908AAoJEIs8ij4CKSjVL68H/0A5
+ HtGmvcNmLHXrxs81zGcqolf6dizHsiWGAv2fuy2XzzZ1M1JNLFcT3cRbQCSC5X1cCYFfCaySNgx
+ cUgi/bd9/z2s1d91If98u/vggrFkQlyJ0Qrn+Hqzc5H5/OpNbhAoCohpOWdPiHQfcEFISdOpiEy
+ FXIN2kxWaJHsbx8OBNRP9n+gcqTLMQ7g+zEL4XGRmgfW1A9dJHjIyhhNHxjkc8ROLKtocRUGnWy
+ fEPGEwOufYiISH7UHvcHEq11DC4MeGS3Y7+C9lL00T8jP8suzCiVXPUJNvWHyIR5Gey+9OF5V8I
+ Mq5vq1VXK+64/KKD+r6ygm2eJXlF7QKoayGnyRM=
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,278 +142,458 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver writes to the SDAM modules by passing the register offsets
-directly to nvmem_device_write(). This relies on the module being an NVMEM
-device of its own and on the offsets in this device being the register
-offsets, making it impossible to support any other way of describing the
-SDAM.
+The driver depends on the device node of the function for the register
+base and the match data. This prevents it from being used if the
+function is instantiated by the PMIC driver, as such a function has no
+reg or compatible properties.
 
-Add a structure describing the SDAM module and a function for writing to
-it. No functional changes.
+Moreover, the channel nodes of the ADC_TM function repeat the settings
+of the ADC channels they monitor and refer to them by io-channels. The
+reg property of these nodes is the index of the monitoring slot, which
+the thermal zones have to use as the sensor ID, although it has no
+meaning outside of the driver.
+
+Use the helpers which support both cases and add a platform device ID
+table, so that the driver can be matched and loaded for such devices.
+
+The PMIC driver creates the function with the node of the ADC, as it
+does for ADC5 Gen3. Monitor the channels marked with qcom,adc-tm, taking
+the settings from the ADC channel and assigning the slots in the order
+of the channels. Use the ADC channel number as the sensor ID and fail if
+more channels are marked than there are slots.
+
+Gen1 ADC_TM applies one decimation and number of samples to all
+channels, while the ADC applies them per channel. Keep describing them
+per channel rather than adding ADC_TM-wide properties to the ADC node:
+take them from the monitored channels and fail if they differ. The
+hardware settling time is read in the units used by the ADC, the delays
+which only the older ADC5 versions support are rejected. Channels
+without qcom,pre-scaling are monitored with 1:1 pre-scaling, the default
+of the thermistor channels.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/leds/rgb/leds-qcom-lpg.c | 100 +++++++++++++++++++++++----------------
- 1 file changed, 58 insertions(+), 42 deletions(-)
+ drivers/thermal/qcom/qcom-spmi-adc-tm5.c | 267 +++++++++++++++++++++++--------
+ 1 file changed, 202 insertions(+), 65 deletions(-)
 
-diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
-index ee49418f97c3..2d85a8d33a4c 100644
---- a/drivers/leds/rgb/leds-qcom-lpg.c
-+++ b/drivers/leds/rgb/leds-qcom-lpg.c
-@@ -167,6 +167,14 @@ struct lpg_led {
- 	struct lpg_channel *channels[] __counted_by(num_channels);
- };
+diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+index 12d30affcc5d..d2c04054cfb6 100644
+--- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
++++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+@@ -15,11 +15,14 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/thermal.h>
  
-+/**
-+ * struct lpg_sdam - SDAM module used by the LPG
-+ * @nvmem:	NVMEM device providing the module
-+ */
-+struct lpg_sdam {
-+	struct nvmem_device *nvmem;
-+};
+ #include <linux/unaligned.h>
+ 
++#include <soc/qcom/qcom-spmi-pmic.h>
 +
- /**
-  * struct lpg - LPG device context
-  * @dev:	pointer to LPG device
-@@ -178,8 +186,8 @@ struct lpg_led {
-  * @lut_size:	number of entries in the LUT block
-  * @lut_bitmap:	allocation bitmap for LUT entries
-  * @pbs_dev:	PBS device
-- * @lpg_chan_sdam:	LPG SDAM peripheral device
-- * @lut_sdam:	LUT SDAM peripheral device
-+ * @chan_sdam:	SDAM with the per-channel data (optional)
-+ * @lut_sdam:	SDAM with the LUT (optional)
-  * @pbs_en_bitmap:	bitmap for tracking PBS triggers
-  * @triled_base: base address of the TRILED block (optional)
-  * @triled_src:	power-source for the TRILED
-@@ -203,8 +211,8 @@ struct lpg {
- 	unsigned long *lut_bitmap;
+ #include "../thermal_hwmon.h"
  
- 	struct pbs_dev *pbs_dev;
--	struct nvmem_device *lpg_chan_sdam;
--	struct nvmem_device *lut_sdam;
-+	struct lpg_sdam chan_sdam;
-+	struct lpg_sdam lut_sdam;
- 	unsigned long pbs_en_bitmap;
+ /*
+@@ -166,6 +169,7 @@ struct adc_tm5_data {
+ 	const u32 full_scale_code_volt;
+ 	unsigned int *decimation;
+ 	unsigned int *hw_settle;
++	unsigned int *adc_hw_settle;
+ 	int (*disable_channel)(struct adc_tm5_channel *channel);
+ 	int (*configure)(struct adc_tm5_channel *channel, int low, int high);
+ 	irqreturn_t (*isr)(int irq, void *data);
+@@ -178,6 +182,7 @@ struct adc_tm5_data {
+  * struct adc_tm5_channel - ADC Thermal Monitoring channel data.
+  * @channel: channel number.
+  * @adc_channel: corresponding ADC channel number.
++ * @sensor_id: thermal sensor ID of the channel.
+  * @cal_method: calibration method.
+  * @prescale: channel scaling performed on the input signal.
+  * @hw_settle_time: the time between AMUX being configured and the
+@@ -195,6 +200,7 @@ struct adc_tm5_data {
+ struct adc_tm5_channel {
+ 	unsigned int		channel;
+ 	unsigned int		adc_channel;
++	unsigned int		sensor_id;
+ 	enum adc_tm5_cal_method	cal_method;
+ 	unsigned int		prescale;
+ 	unsigned int		hw_settle_time;
+@@ -670,18 +676,18 @@ static int adc_tm5_register_tzd(struct adc_tm5_chip *adc_tm)
+ 	for (i = 0; i < adc_tm->nchannels; i++) {
+ 		adc_tm->channels[i].chip = adc_tm;
+ 		tzd = devm_thermal_of_zone_register(adc_tm->dev,
+-						    adc_tm->channels[i].channel,
++						    adc_tm->channels[i].sensor_id,
+ 						    &adc_tm->channels[i],
+ 						    &adc_tm5_thermal_ops);
+ 		if (IS_ERR(tzd)) {
+ 			if (PTR_ERR(tzd) == -ENODEV) {
+ 				dev_dbg(adc_tm->dev, "thermal sensor on channel %d is not used\n",
+-					 adc_tm->channels[i].channel);
++					 adc_tm->channels[i].sensor_id);
+ 				continue;
+ 			}
  
- 	u32 triled_base;
-@@ -250,23 +258,28 @@ struct lpg_data {
+ 			dev_err(adc_tm->dev, "Error registering TZ zone for channel %d: %pe\n",
+-				adc_tm->channels[i].channel, tzd);
++				adc_tm->channels[i].sensor_id, tzd);
+ 			return PTR_ERR(tzd);
+ 		}
+ 		adc_tm->channels[i].tzd = tzd;
+@@ -729,7 +735,8 @@ static int adc_tm5_init(struct adc_tm5_chip *chip)
  
- #define PBS_SW_TRIG_BIT		BIT(0)
+ 	for (i = 0; i < chip->nchannels; i++) {
+ 		if (chip->channels[i].channel >= channels_available) {
+-			dev_err(chip->dev, "Invalid channel %d\n", chip->channels[i].channel);
++			dev_err(chip->dev, "Invalid channel %d, %u channels available\n",
++				chip->channels[i].channel, channels_available);
+ 			return -EINVAL;
+ 		}
+ 	}
+@@ -764,7 +771,8 @@ static int adc_tm5_gen2_init(struct adc_tm5_chip *chip)
  
-+static int lpg_sdam_write(struct lpg_sdam *sdam, unsigned int reg, u8 val)
+ 	for (i = 0; i < chip->nchannels; i++) {
+ 		if (chip->channels[i].channel >= channels_available) {
+-			dev_err(chip->dev, "Invalid channel %d\n", chip->channels[i].channel);
++			dev_err(chip->dev, "Invalid channel %d, %u channels available\n",
++				chip->channels[i].channel, channels_available);
+ 			return -EINVAL;
+ 		}
+ 	}
+@@ -774,12 +782,83 @@ static int adc_tm5_gen2_init(struct adc_tm5_chip *chip)
+ 	return ret;
+ }
+ 
++static int adc_tm5_get_dt_channel_config(struct adc_tm5_chip *adc_tm,
++					 struct adc_tm5_channel *channel,
++					 struct device_node *node,
++					 const char *hw_settle_prop,
++					 const unsigned int *hw_settle)
 +{
-+	return nvmem_device_write(sdam->nvmem, reg, 1, &val);
++	const char *name = node->name;
++	struct device *dev = adc_tm->dev;
++	u32 value, varr[2];
++	int ret;
++
++	ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
++	if (!ret) {
++		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
++		if (ret < 0) {
++			dev_err(dev, "%s: invalid pre-scaling <%d %d>\n",
++				name, varr[0], varr[1]);
++			return ret;
++		}
++		channel->prescale = ret;
++	} else {
++		/* 1:1 prescale is index 0 */
++		channel->prescale = 0;
++	}
++
++	ret = of_property_read_u32(node, hw_settle_prop, &value);
++	if (!ret) {
++		ret = qcom_adc5_hw_settle_time_from_dt(value, hw_settle);
++		if (ret < 0) {
++			dev_err(dev, "%s invalid %s %d\n", name, hw_settle_prop, value);
++			return ret;
++		}
++		channel->hw_settle_time = ret;
++	} else {
++		channel->hw_settle_time = VADC_DEF_HW_SETTLE_TIME;
++	}
++
++	if (of_property_read_bool(node, "qcom,ratiometric"))
++		channel->cal_method = ADC_TM5_RATIOMETRIC_CAL;
++	else
++		channel->cal_method = ADC_TM5_ABSOLUTE_CAL;
++
++	if (adc_tm->data->gen == ADC_TM5_GEN2 || dev_of_node_reused(dev)) {
++		ret = of_property_read_u32(node, "qcom,decimation", &value);
++		if (!ret) {
++			ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
++			if (ret < 0) {
++				dev_err(dev, "invalid decimation %d\n", value);
++				return ret;
++			}
++			channel->decimation = ret;
++		} else {
++			channel->decimation = ADC5_DECIMATION_DEFAULT;
++		}
++
++		ret = of_property_read_u32(node, "qcom,avg-samples", &value);
++		if (!ret) {
++			ret = qcom_adc5_avg_samples_from_dt(value);
++			if (ret < 0) {
++				dev_err(dev, "invalid avg-samples %d\n", value);
++				return ret;
++			}
++			channel->avg_samples = ret;
++		} else {
++			channel->avg_samples = VADC_DEF_AVG_SAMPLES;
++		}
++	}
++
++	return 0;
 +}
 +
- static int lpg_clear_pbs_trigger(struct lpg *lpg, unsigned int lut_mask)
+ static int adc_tm5_get_dt_channel_data(struct adc_tm5_chip *adc_tm,
+ 				       struct adc_tm5_channel *channel,
+ 				       struct device_node *node)
  {
- 	u8 val = 0;
- 	int rc;
+ 	const char *name = node->name;
+-	u32 chan, value, adc_channel, varr[2];
++	u32 chan, adc_channel;
+ 	int ret;
+ 	struct device *dev = adc_tm->dev;
+ 	struct of_phandle_args args;
+@@ -796,6 +875,7 @@ static int adc_tm5_get_dt_channel_data(struct adc_tm5_chip *adc_tm,
+ 	}
  
--	if (!lpg->lpg_chan_sdam)
-+	if (!lpg->chan_sdam.nvmem)
- 		return 0;
+ 	channel->channel = chan;
++	channel->sensor_id = chan;
  
- 	lpg->pbs_en_bitmap &= (~lut_mask);
- 	if (!lpg->pbs_en_bitmap) {
--		rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_REG_PBS_SEQ_EN, 1, &val);
-+		rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_PBS_SEQ_EN, val);
- 		if (rc < 0)
- 			return rc;
+ 	/*
+ 	 * We are tied to PMIC's ADC controller, which always use single
+@@ -830,65 +910,43 @@ static int adc_tm5_get_dt_channel_data(struct adc_tm5_chip *adc_tm,
+ 		return dev_err_probe(dev, PTR_ERR(channel->iio), "%s: error getting channel\n",
+ 				     name);
  
--		if (lpg->lut_sdam) {
-+		if (lpg->lut_sdam.nvmem) {
- 			val = PBS_SW_TRIG_BIT;
--			rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_PBS_TRIG_CLR, 1, &val);
-+			rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_PBS_TRIG_CLR, val);
- 			if (rc < 0)
- 				return rc;
- 		}
-@@ -280,16 +293,16 @@ static int lpg_set_pbs_trigger(struct lpg *lpg, unsigned int lut_mask)
- 	u8 val = PBS_SW_TRIG_BIT;
- 	int rc;
+-	ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+-	if (!ret) {
+-		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
+-		if (ret < 0) {
+-			dev_err(dev, "%s: invalid pre-scaling <%d %d>\n",
+-				name, varr[0], varr[1]);
+-			return ret;
+-		}
+-		channel->prescale = ret;
+-	} else {
+-		/* 1:1 prescale is index 0 */
+-		channel->prescale = 0;
+-	}
++	return adc_tm5_get_dt_channel_config(adc_tm, channel, node, "qcom,hw-settle-time-us",
++					     adc_tm->data->hw_settle);
++}
  
--	if (!lpg->lpg_chan_sdam)
-+	if (!lpg->chan_sdam.nvmem)
- 		return 0;
+-	ret = of_property_read_u32(node, "qcom,hw-settle-time-us", &value);
+-	if (!ret) {
+-		ret = qcom_adc5_hw_settle_time_from_dt(value, adc_tm->data->hw_settle);
+-		if (ret < 0) {
+-			dev_err(dev, "%s invalid hw-settle-time-us %d us\n",
+-				name, value);
+-			return ret;
+-		}
+-		channel->hw_settle_time = ret;
+-	} else {
+-		channel->hw_settle_time = VADC_DEF_HW_SETTLE_TIME;
+-	}
++static int adc_tm5_get_dt_adc_channel_data(struct adc_tm5_chip *adc_tm,
++					   struct adc_tm5_channel *channel,
++					   unsigned int slot,
++					   struct device_node *node)
++{
++	struct fwnode_reference_args iiospec = {
++		.fwnode = dev_fwnode(adc_tm->dev),
++		.nargs = 1,
++	};
++	struct device *dev = adc_tm->dev;
++	u32 adc_channel;
++	int ret;
  
- 	if (!lpg->pbs_en_bitmap) {
--		rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_REG_PBS_SEQ_EN, 1, &val);
-+		rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_PBS_SEQ_EN, val);
- 		if (rc < 0)
- 			return rc;
+-	if (of_property_read_bool(node, "qcom,ratiometric"))
+-		channel->cal_method = ADC_TM5_RATIOMETRIC_CAL;
+-	else
+-		channel->cal_method = ADC_TM5_ABSOLUTE_CAL;
++	ret = of_property_read_u32(node, "reg", &adc_channel);
++	if (ret)
++		return dev_err_probe(dev, ret, "%pOFn: invalid ADC channel\n", node);
  
--		if (lpg->lut_sdam) {
--			rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_PBS_TRIG_SET, 1, &val);
-+		if (lpg->lut_sdam.nvmem) {
-+			rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_PBS_TRIG_SET, val);
- 			if (rc < 0)
- 				return rc;
- 		} else {
-@@ -307,10 +320,10 @@ static int lpg_sdam_configure_triggers(struct lpg_channel *chan, u8 set_trig)
- {
- 	u32 addr = SDAM_LUT_EN_OFFSET + chan->sdam_offset;
+-	if (adc_tm->data->gen == ADC_TM5_GEN2) {
+-		ret = of_property_read_u32(node, "qcom,decimation", &value);
+-		if (!ret) {
+-			ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
+-			if (ret < 0) {
+-				dev_err(dev, "invalid decimation %d\n", value);
+-				return ret;
+-			}
+-			channel->decimation = ret;
+-		} else {
+-			channel->decimation = ADC5_DECIMATION_DEFAULT;
+-		}
++	if ((adc_tm->data->gen == ADC_TM5_GEN2 ? adc_channel & 0xff : adc_channel) >=
++	    ADC5_MAX_CHANNEL)
++		return dev_err_probe(dev, -EINVAL, "%pOFn: invalid ADC channel\n", node);
  
--	if (!chan->lpg->lpg_chan_sdam)
-+	if (!chan->lpg->chan_sdam.nvmem)
- 		return 0;
+-		ret = of_property_read_u32(node, "qcom,avg-samples", &value);
+-		if (!ret) {
+-			ret = qcom_adc5_avg_samples_from_dt(value);
+-			if (ret < 0) {
+-				dev_err(dev, "invalid avg-samples %d\n", value);
+-				return ret;
+-			}
+-			channel->avg_samples = ret;
+-		} else {
+-			channel->avg_samples = VADC_DEF_AVG_SAMPLES;
+-		}
+-	}
++	channel->channel = slot;
++	channel->adc_channel = adc_channel;
++	channel->sensor_id = adc_channel;
  
--	return nvmem_device_write(chan->lpg->lpg_chan_sdam, addr, 1, &set_trig);
-+	return lpg_sdam_write(&chan->lpg->chan_sdam, addr, set_trig);
+-	return 0;
++	iiospec.args[0] = adc_channel;
++	channel->iio = devm_fwnode_iio_channel_get_by_args(dev, &iiospec);
++	if (IS_ERR(channel->iio))
++		return dev_err_probe(dev, PTR_ERR(channel->iio), "%pOFn: error getting channel\n",
++				     node);
++
++	return adc_tm5_get_dt_channel_config(adc_tm, channel, node, "qcom,hw-settle-time",
++					     adc_tm->data->adc_hw_settle);
  }
  
- static int triled_set(struct lpg *lpg, unsigned int mask, unsigned int enable)
-@@ -344,12 +357,12 @@ static int lpg_lut_store_sdam(struct lpg *lpg, struct led_pattern *pattern,
- 	for (i = 0; i < len; i++) {
- 		brightness = pattern[i].brightness;
+ static const struct adc_tm5_data adc_tm5_data_pmic = {
+@@ -897,6 +955,9 @@ static const struct adc_tm5_data adc_tm5_data_pmic = {
+ 	.hw_settle = (unsigned int []) { 15, 100, 200, 300, 400, 500, 600, 700,
+ 					 1000, 2000, 4000, 8000, 16000, 32000,
+ 					 64000, 128000 },
++	/* The ADC lists the delays from 1 ms in milliseconds */
++	.adc_hw_settle = (unsigned int []) { 15, 100, 200, 300, 400, 500, 600,
++					     700, 1, 2, 4, 8, 16, 32, 64, 128 },
+ 	.disable_channel = adc_tm5_disable_channel,
+ 	.configure = adc_tm5_configure,
+ 	.isr = adc_tm5_isr,
+@@ -924,6 +985,9 @@ static const struct adc_tm5_data adc_tm5_gen2_data_pmic = {
+ 	.hw_settle = (unsigned int []) { 15, 100, 200, 300, 400, 500, 600, 700,
+ 					 1000, 2000, 4000, 8000, 16000, 32000,
+ 					 64000, 128000 },
++	.adc_hw_settle = (unsigned int []) { 15, 100, 200, 300, 400, 500, 600,
++					     700, 1000, 2000, 4000, 8000, 16000,
++					     32000, 64000, 128000 },
+ 	.disable_channel = adc_tm5_gen2_disable_channel,
+ 	.configure = adc_tm5_gen2_configure,
+ 	.isr = adc_tm5_gen2_isr,
+@@ -932,16 +996,72 @@ static const struct adc_tm5_data adc_tm5_gen2_data_pmic = {
+ 	.gen = ADC_TM5_GEN2,
+ };
  
--		if (lpg->lut_sdam) {
-+		if (lpg->lut_sdam.nvmem) {
- 			addr = SDAM_LUT_SDAM_LUT_PATTERN_OFFSET + i + idx;
--			rc = nvmem_device_write(lpg->lut_sdam, addr, 1, &brightness);
-+			rc = lpg_sdam_write(&lpg->lut_sdam, addr, brightness);
- 		} else {
- 			addr = SDAM_LPG_SDAM_LUT_PATTERN_OFFSET + i + idx;
--			rc = nvmem_device_write(lpg->lpg_chan_sdam, addr, 1, &brightness);
-+			rc = lpg_sdam_write(&lpg->chan_sdam, addr, brightness);
- 		}
- 
- 		if (rc < 0)
-@@ -617,7 +630,6 @@ static void lpg_apply_pwm_value(struct lpg_channel *chan)
- 
- static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
++static unsigned int adc_tm5_count_adc_channels(struct device_node *node)
++{
++	unsigned int count = 0;
++
++	for_each_available_child_of_node_scoped(node, child)
++		if (of_property_read_bool(child, "qcom,adc-tm"))
++			count++;
++
++	return count;
++}
++
++static int adc_tm5_get_dt_adc_channels(struct adc_tm5_chip *adc_tm, struct device_node *node)
++{
++	unsigned int slot = 0;
++	int ret;
++
++	for_each_available_child_of_node_scoped(node, child) {
++		if (!of_property_read_bool(child, "qcom,adc-tm"))
++			continue;
++
++		ret = adc_tm5_get_dt_adc_channel_data(adc_tm, &adc_tm->channels[slot],
++						      slot, child);
++		if (ret)
++			return ret;
++
++		slot++;
++	}
++
++	if (adc_tm->data->gen == ADC_TM5_GEN2)
++		return 0;
++
++	adc_tm->decimation = adc_tm->channels[0].decimation;
++	adc_tm->avg_samples = adc_tm->channels[0].avg_samples;
++
++	for (slot = 1; slot < adc_tm->nchannels; slot++)
++		if (adc_tm->channels[slot].decimation != adc_tm->decimation ||
++		    adc_tm->channels[slot].avg_samples != adc_tm->avg_samples)
++			return dev_err_probe(adc_tm->dev, -EINVAL,
++					     "ADC channel %#x: decimation or averaging differs from other monitored channels\n",
++					     adc_tm->channels[slot].adc_channel);
++
++	return 0;
++}
++
+ static int adc_tm5_get_dt_data(struct adc_tm5_chip *adc_tm, struct device_node *node)
  {
--	struct nvmem_device *lpg_chan_sdam = chan->lpg->lpg_chan_sdam;
- 	unsigned int lo_idx = chan->pattern_lo_idx;
- 	unsigned int hi_idx = chan->pattern_hi_idx;
- 	u8 val = 0, conf = 0, lut_offset = 0;
-@@ -632,28 +644,31 @@ static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
+ 	struct adc_tm5_channel *channels;
++	bool adc_node = dev_of_node_reused(adc_tm->dev);
+ 	u32 value;
+ 	int ret;
+ 	struct device *dev = adc_tm->dev;
  
- 	if (!chan->ramp_oneshot)
- 		conf |= LPG_PATTERN_CONFIG_REPEAT;
--	if (chan->ramp_hi_pause_ms && lpg->lut_sdam)
-+	if (chan->ramp_hi_pause_ms && lpg->lut_sdam.nvmem)
- 		conf |= LPG_PATTERN_CONFIG_PAUSE_HI;
--	if (chan->ramp_lo_pause_ms && lpg->lut_sdam)
-+	if (chan->ramp_lo_pause_ms && lpg->lut_sdam.nvmem)
- 		conf |= LPG_PATTERN_CONFIG_PAUSE_LO;
+-	adc_tm->nchannels = of_get_available_child_count(node);
+-	if (!adc_tm->nchannels)
+-		return -EINVAL;
++	if (adc_node) {
++		adc_tm->nchannels = adc_tm5_count_adc_channels(node);
++		if (!adc_tm->nchannels)
++			return -ENODEV;
++
++		if (adc_tm->nchannels > ADC_TM5_NUM_CHANNELS)
++			return dev_err_probe(dev, -EINVAL,
++					     "%u ADC channels are monitored, at most %u are supported\n",
++					     adc_tm->nchannels, ADC_TM5_NUM_CHANNELS);
++	} else {
++		adc_tm->nchannels = of_get_available_child_count(node);
++		if (!adc_tm->nchannels)
++			return -EINVAL;
++	}
  
--	if (lpg->lut_sdam) {
-+	if (lpg->lut_sdam.nvmem) {
- 		lut_offset = SDAM_LUT_SDAM_LUT_PATTERN_OFFSET - SDAM_START_BASE;
- 		hi_idx += lut_offset;
- 		lo_idx += lut_offset;
- 	}
+ 	adc_tm->channels = devm_kzalloc_objs(dev, *adc_tm->channels,
+ 					     adc_tm->nchannels);
+@@ -950,10 +1070,13 @@ static int adc_tm5_get_dt_data(struct adc_tm5_chip *adc_tm, struct device_node *
  
--	nvmem_device_write(lpg_chan_sdam, SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, 1, &val);
--	nvmem_device_write(lpg_chan_sdam, SDAM_PATTERN_CONFIG_OFFSET + chan->sdam_offset, 1, &conf);
--	nvmem_device_write(lpg_chan_sdam, SDAM_END_INDEX_OFFSET + chan->sdam_offset, 1, &hi_idx);
--	nvmem_device_write(lpg_chan_sdam, SDAM_START_INDEX_OFFSET + chan->sdam_offset, 1, &lo_idx);
-+	lpg_sdam_write(&lpg->chan_sdam,
-+		       SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, val);
-+	lpg_sdam_write(&lpg->chan_sdam, SDAM_PATTERN_CONFIG_OFFSET + chan->sdam_offset, conf);
-+	lpg_sdam_write(&lpg->chan_sdam, SDAM_END_INDEX_OFFSET + chan->sdam_offset, hi_idx);
-+	lpg_sdam_write(&lpg->chan_sdam, SDAM_START_INDEX_OFFSET + chan->sdam_offset, lo_idx);
+ 	channels = adc_tm->channels;
  
- 	val = RAMP_STEP_DURATION(chan->ramp_tick_ms);
--	nvmem_device_write(lpg_chan_sdam, SDAM_REG_RAMP_STEP_DURATION, 1, &val);
-+	lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_RAMP_STEP_DURATION, val);
+-	adc_tm->data = of_device_get_match_data(dev);
++	adc_tm->data = platform_get_match_data(to_platform_device(dev));
+ 	if (!adc_tm->data)
+ 		adc_tm->data = &adc_tm5_data_pmic;
  
--	if (lpg->lut_sdam) {
--		nvmem_device_write(lpg_chan_sdam, SDAM_PAUSE_HI_MULTIPLIER_OFFSET + chan->sdam_offset, 1, &hi_pause);
--		nvmem_device_write(lpg_chan_sdam, SDAM_PAUSE_LO_MULTIPLIER_OFFSET + chan->sdam_offset, 1, &lo_pause);
-+	if (lpg->lut_sdam.nvmem) {
-+		lpg_sdam_write(&lpg->chan_sdam,
-+			       SDAM_PAUSE_HI_MULTIPLIER_OFFSET + chan->sdam_offset, hi_pause);
-+		lpg_sdam_write(&lpg->chan_sdam,
-+			       SDAM_PAUSE_LO_MULTIPLIER_OFFSET + chan->sdam_offset, lo_pause);
- 	}
++	if (adc_node)
++		return adc_tm5_get_dt_adc_channels(adc_tm, node);
++
+ 	ret = of_property_read_u32(node, "qcom,decimation", &value);
+ 	if (!ret) {
+ 		ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
+@@ -1002,7 +1125,7 @@ static int adc_tm5_probe(struct platform_device *pdev)
+ 	if (!regmap)
+ 		return -ENODEV;
  
- }
-@@ -792,7 +807,7 @@ static void lpg_apply(struct lpg_channel *chan)
- 	lpg_apply_pwm_value(chan);
- 	lpg_apply_control(chan);
- 	lpg_apply_sync(chan);
--	if (chan->lpg->lpg_chan_sdam)
-+	if (chan->lpg->chan_sdam.nvmem)
- 		lpg_sdam_apply_lut_control(chan);
- 	else
- 		lpg_apply_lut_control(chan);
-@@ -1087,7 +1102,7 @@ static int lpg_pattern_set(struct lpg_led *led, struct led_pattern *led_pattern,
- 	 * SDAM-based devices without dedicated LUT SDAM require equal
- 	 * duration of all steps.
- 	 */
--	if (lpg->lut_base || lpg->lut_sdam) {
-+	if (lpg->lut_base || lpg->lut_sdam.nvmem) {
- 		lo_pause = pattern[0].delta_t;
- 		hi_pause = pattern[actual_len - 1].delta_t;
- 	} else {
-@@ -1424,7 +1439,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
- 		cdev->blink_set = lpg_blink_mc_set;
+-	ret = of_property_read_u32(node, "reg", &reg);
++	ret = qcom_pmic_get_base(pdev, 0, &reg);
+ 	if (ret)
+ 		return ret;
  
- 		/* Register pattern accessors if we have a LUT block or when using PPG */
--		if (lpg->lut_base || lpg->lpg_chan_sdam) {
-+		if (lpg->lut_base || lpg->chan_sdam.nvmem) {
- 			cdev->pattern_set = lpg_pattern_mc_set;
- 			cdev->pattern_clear = lpg_pattern_mc_clear;
- 		}
-@@ -1438,7 +1453,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
- 		cdev->blink_set = lpg_blink_single_set;
+@@ -1055,7 +1178,21 @@ static const struct of_device_id adc_tm5_match_table[] = {
+ };
+ MODULE_DEVICE_TABLE(of, adc_tm5_match_table);
  
- 		/* Register pattern accessors if we have a LUT block or when using PPG */
--		if (lpg->lut_base || lpg->lpg_chan_sdam) {
-+		if (lpg->lut_base || lpg->chan_sdam.nvmem) {
- 			cdev->pattern_set = lpg_pattern_single_set;
- 			cdev->pattern_clear = lpg_pattern_single_clear;
- 		}
-@@ -1447,7 +1462,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
- 	if (!fwnode_property_read_string(fw, "linux,default-trigger", &trigger))
- 		cdev->default_trigger = trigger;
- 
--	if (lpg->lpg_chan_sdam)
-+	if (lpg->chan_sdam.nvmem)
- 		cdev->max_brightness = PPG_MAX_LED_BRIGHTNESS;
- 	else
- 		cdev->max_brightness = LPG_RESOLUTION_9BIT - 1;
-@@ -1557,9 +1572,9 @@ static int lpg_init_sdam(struct lpg *lpg)
- 		return -EINVAL;
- 
- 	/* Get the 1st SDAM device for LPG/LUT config */
--	lpg->lpg_chan_sdam = devm_nvmem_device_get(lpg->dev, "lpg_chan_sdam");
--	if (IS_ERR(lpg->lpg_chan_sdam))
--		return dev_err_probe(lpg->dev, PTR_ERR(lpg->lpg_chan_sdam),
-+	lpg->chan_sdam.nvmem = devm_nvmem_device_get(lpg->dev, "lpg_chan_sdam");
-+	if (IS_ERR(lpg->chan_sdam.nvmem))
-+		return dev_err_probe(lpg->dev, PTR_ERR(lpg->chan_sdam.nvmem),
- 				"Failed to get LPG chan SDAM device\n");
- 
- 	if (sdam_count == 1) {
-@@ -1570,9 +1585,9 @@ static int lpg_init_sdam(struct lpg *lpg)
- 					"Failed to get PBS client device\n");
- 	} else if (sdam_count == 2) {
- 		/* Get the 2nd SDAM device for LUT pattern */
--		lpg->lut_sdam = devm_nvmem_device_get(lpg->dev, "lut_sdam");
--		if (IS_ERR(lpg->lut_sdam))
--			return dev_err_probe(lpg->dev, PTR_ERR(lpg->lut_sdam),
-+		lpg->lut_sdam.nvmem = devm_nvmem_device_get(lpg->dev, "lut_sdam");
-+		if (IS_ERR(lpg->lut_sdam.nvmem))
-+			return dev_err_probe(lpg->dev, PTR_ERR(lpg->lut_sdam.nvmem),
- 					"Failed to get LPG LUT SDAM device\n");
- 	}
- 
-@@ -1580,8 +1595,9 @@ static int lpg_init_sdam(struct lpg *lpg)
- 		struct lpg_channel *chan = &lpg->channels[i];
- 
- 		if (chan->sdam_offset) {
--			rc = nvmem_device_write(lpg->lpg_chan_sdam,
--				SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, 1, &val);
-+			rc = lpg_sdam_write(&lpg->chan_sdam,
-+					    SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset,
-+					    val);
- 			if (rc < 0)
- 				return rc;
- 
++static const struct platform_device_id adc_tm5_id_table[] = {
++	{
++		.name = "qcom-spmi-adc-tm5",
++		.driver_data = (kernel_ulong_t)&adc_tm5_data_pmic,
++	},
++	{
++		.name = "qcom-spmi-adc-tm5-gen2",
++		.driver_data = (kernel_ulong_t)&adc_tm5_gen2_data_pmic,
++	},
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, adc_tm5_id_table);
++
+ static struct platform_driver adc_tm5_driver = {
++	.id_table = adc_tm5_id_table,
+ 	.driver = {
+ 		.name = "qcom-spmi-adc-tm5",
+ 		.of_match_table = adc_tm5_match_table,
 
 -- 
 2.47.3

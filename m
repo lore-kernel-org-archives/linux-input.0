@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519268;
-	b=SBTZkry4I70pmfVGQGQuZUWKETD5UjvsMPa5vxwfRYOPtkRv02LcTi9CRJDxJ8e6HfH9
-	 7WH/7PFvw3GvsFSmVSx4N1ZZPC6JLaAfX47oP+6iyEXfhbcTMYoMzv/6c7tt8jWY9qxMv
-	 5sJReE+ZQ/lVtHM9OpVF4kkAGVDgTmESvDWl/AyWQJM30zvbYcTkJ3YxMJlbQNvmy1wrH
-	 h+5OjidX9JHpDcj3BiUdjl/WEsbKpMtJAT6o+Ccjncbvec1FsiVX6T6eOPAefCjqr+rJ4
-	 Qy4nV9oHCLPDlGTUeKDxeYv3Z6XpXXQIK4yXQVXW+SpSpbIgSlCQjmT6tBAFa5Qw43w==
+	t=1798519274;
+	b=LwwiPPCKiBWQwrIags2u6ttEe8f768q1VpWQpBlcXBNfzO6BIYmkbPpflY8CWN3A0/ap
+	 mq8rv961/jk89FlMlZw68JUclpEFXa1GxKNfAWvmymdqY1XW8TQWzXReHX2XkN3vU+DQC
+	 Rb0y7DDcLIOmGTjlZJnqTARIE8+MkTCtjGKExmh67oAej8BNdKvADePg+sYcYpwyu2zMf
+	 T8NTT2mdJePxdIhCd1QQ78cO6u6eYt6ygklUlq8SljgedDjn7U7yHInxUDqTKwiiLKADg
+	 y3/ILDCJI37sYDfDxU+8ct9gNZn+QFj57CDWVAhh2Kixi59Fj8bhCWEENJDWxzO+BSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519274;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eyE4wmv+PB5mDbNq1lmNI8+JPFCT1hVREgSyGDvbEnQ=;
-	b=2cYseCX0U569Yy5dt42Fj0x9YSn2dCpkapnvbWH2NgpF8971ZZaUjdLRXamionEr7tUX
-	 wsxO53HFgyxvclbbruuAhhdrYYIaGd/WPdXWIMNrc4Hi6u9KnEhFE5O3q1MsF3td98i3/
-	 X4ne90kOhfnle5cy8Lx/Z3Sq6YHwPbQ964TfpTHG3tw+3VNu6w0c1mhjiXl2V62B7ClJv
-	 m8d0PNY1RuuIcXWO4KNEH0xb6yoVegJcEqZtM7/4AnVC8FhSVhWEFQLH4VgVhb+4k65VM
-	 N8fV9BYNSaUlIIp/uE+dVgqAUV1dudOWYjnVjgY3fRbfywWg4hRe96e7tID7a4HzzTQ==
+	bh=0SDck7eZOK8UhdaNtKonuLT0aYDl+WT9d03x2lbKJYM=;
+	b=PWnCVlN0pKHOV10FYIkda1yyQwN+J5tqigognssrCnIj2fL9UXN9wxHB60jkDZSjvUA+
+	 UF20xHi41N1h0IZPabGMHwlXFD+cH6t7qT9kbKtBAT4uIYwo3q9Husq3XQweIjIQA3dwC
+	 QDmsMdYqurxIVDeFLPhYsD3VaI+G/zWk2PyJD5+NeKsLvnV9CkM12sKdFFICLQ/0g4iIv
+	 Ziwfv2EFCta5UDZrq7g4/wjYsWXF/spJhESio+ia+cu9Vp0U1eudazXPOkulUzdND3pfy
+	 HQ2yxcGTnU4fjaGSYFnlOjbD5vzR32kRSCmq9vkJoMioSPw3+fBANhSxBNGIEL4hJ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjDEqwRt;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Wsxscu8/";
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A0F2606A68B
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 04:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A0F2606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF8A606A335
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 04:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF8A606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjDEqwRt
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a3a7cb097so11127282eec.0
-        for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 20:41:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wsxscu8/
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so3586732eec.1
+        for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 20:41:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798519267; x=1799124067; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798519273; x=1799124073; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eyE4wmv+PB5mDbNq1lmNI8+JPFCT1hVREgSyGDvbEnQ=;
-        b=zjDEqwRtmlscwXpJh66dNQDS6hEG7dCOlvzFEQDzi8138NOrD2ZLLyRWTseCB4UVsY
-         BFQWzi5TjztmCTzhtR74LaZj77m6JnNG0pMVwqX/nNngd3UIj0RJGKyOegpSlzBD3VrI
-         hcnc1MWZ6TscaLMLJHQIvg0F30K7oIaZs14gohkswTmMIOYduaG/u/liN66/SPUtUSqh
-         Fj9x/NWwm2wPrmrHYsphs3QkK52d0tXIK9PU9xkiNJfQju241fNm9HMMGxrvlnD6Le9B
-         o0isEFVGoWZKq9QTuqJYe2eMZyvlIp5an5Ou0OxO8A/HQGJNaObIFzpPjkQnLN0fkZci
-         8XAA==
+        bh=0SDck7eZOK8UhdaNtKonuLT0aYDl+WT9d03x2lbKJYM=;
+        b=Wsxscu8/SaRuwSF8dgmywj3bAySpebGhg1BI7oKiapfnbMbPjV2dGI9H4tWqHoQKnm
+         Cbs/gny5r1x8Klb7JRZlsviLKZ0voh/Y6TVq9QDpJyG7bh8jGlRgBKPJFoj2k2e/SSIy
+         MOgrMT3UYgtKU2Eh3oHN6vLFk9huu2KgN1JgwOHtpbVwZU82yxAhuVBukwZDgto15zaO
+         dUQc7csCOekImsYb1kelUAq5WHDCuKi3wjRvRDlyq6nuCXU219daLA+pMM9DV0/UUvVe
+         MAA87XwrZRMC3cAKC+Y55EsuN+1PC8ocyzfxhnFehFgaeTBs5qf/9yeWHhkgjNEEyjKO
+         6V9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798519267; x=1799124067;
+        d=1e100.net; s=20260707; t=1798519273; x=1799124073;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eyE4wmv+PB5mDbNq1lmNI8+JPFCT1hVREgSyGDvbEnQ=;
-        b=Qn1TnDVNSDQ8MzZgmwyfOKMDKK2RwQE8vl7M/3V4fr01ZS7Al4cDIKAmvYRwbJp1Iq
-         Iifmky08I9nqsz/QFZlnKUujRp3X1I9BCeF9UR1NlldGev+TJogtrpaACgfiy8jY+TAB
-         wpWL185Uz4r/QICitooKgts5WpK78U0+NrZ7VR3bz9d9rMGvpJ/fPj9aq0uZEDlDokTb
-         GAbXYI+6LplKTjQlXbdNIiMxaMV+FPrOye2jjv9XZ13NA/ri0cLTc/67/gsQcuYhYAjt
-         PlL1Knyxey5RN9KQnoYooGVJKUpv4s3onzYnbsM7S+DzTRLFLw0e+589rfrRUjT1/uDc
-         9B7Q==
-X-Gm-Message-State: AB4q+uHz7hkuqx3p0vOKGw1mR1ESb6TTqJ6Hm4ATkB8K+hOTnFti1oPH
-	da5pFREFDoDyVHq2rqK6tZdxjoiq+ZyQPviHXXqfKVQPAWRvI8lOLI/4
-X-Gm-Gg: AZFdTZfElcQwFSa5DUB4JpMJoLxEZc+b5gXqkTVmbAWcuxFiPav6l6oHjhj3uKHY8TK
-	eYn3rf/IH9eAY9pfqmBQKidbAXXNKp08BdoeZWmClPaf7u+J0oSUmYnqUxkNPqoDObwBZVIlwG+
-	fBpef9JPndpafd9GKOOeN3e6gN7CNc9hiL0q7y3KjYpIoFdz8gsJhAtoEw9rS7GdCfh7To9Lazj
-	+SSArpmhYPR6Cq4ekvheLKSHpH16fzWioFCsnta8/QABanOPwGjMiB9QejScEZrwUkmBu3U4P/b
-	bMV1ZmZQRGnfdz/ArXYmXcyFje3mHcvtLrVTe/cj0tugLOuw4shZ+MF0imNHf7k5wzIwxZVmk9l
-	RpZQwOwLFNXoXxvu5cbsISzSBCSpPe/9pqUwvpW7wlJ6o//wE7Q/fpEyOM+Iev7XASILcUllCo3
-	o7oY/XNhFbVPSl+eaYVnX+XHDRJKTNPPgVIjpU4qvI8ArZaGRc9huN3tZYVmNL6ZPKYUNN6RFMg
-	Stkm350Ncc4rV+p8ThQjgljx2T5uABdKq/Xm67TdtZ/l7SrYoZmDF3VfqIMxykp/1GqQptgUf/9
-	WSqHDXOC0E2n7FPPuUH8kLad503y6Sl2O5ONTLUN/q4YUC0G9lxfQL6lRytpunUrMdXsK8nTvEO
-	jH5/WCzR3UIyZ1G9sSWtiTOl9ytE3AenhsCCH9pkcfiXxwvyKUogfEfJi331ACzUFioQ8e0oIsm
-	c=
-X-Received: by 2002:a05:7300:e60d:b0:38d:9cb:e8a6 with SMTP id 5a478bee46e88-38d09cbf4admr27859951eec.16.1798519267338;
-        Mon, 28 Dec 2026 20:41:07 -0800 (PST)
+        bh=0SDck7eZOK8UhdaNtKonuLT0aYDl+WT9d03x2lbKJYM=;
+        b=RjlHsEtnZem/xb+9utYW1oM1CX2WLbb6s5jakBJMfYAemLXmjtQ4ugX7Yh6AXMNaYg
+         3flwnzomHxy2B/9BCrx+fdcr4zbT6lu0x6BeJE0kd35GNjfcYLuJOCHEPGPWWztQbQdL
+         hS82A0ZML+gspJczTybVm+E9ogw3/Q3n7SZlUupwhFP77jGMYXE2ybHRuoyEwhLmS+wY
+         1wkCCVyioId+f9Un8EwUwsK6kJIqkA5qE64smeL/kzKkWrNPXQeYtYG8yTlfsrM/R2fk
+         EYtrUxstSpG0QDYt/ox4w6G3d6Wi3iGtEFQJye+1G1HSl67d5OfTKtzuW5siHlbh/mD4
+         YaGQ==
+X-Gm-Message-State: AB4q+uE2CUbmYmntGwRxLimG/THN+pG4xcs5LF1dtgMXuH4MLqMwjVBC
+	0wz0nxAesOy9L9LCdes3SWKjmDQhhE6n4tmYLbFZnuHH+rO6Hk1cavKG
+X-Gm-Gg: AZFdTZe/Z1ZWJWCVGu2Gs67lYzgp5kaIR4SnNvE2xcmijN3TubhObWgqMSfjBqmxG5N
+	65wP+bKekVOV59Y+8Q9L8ABeo8jH1cpY7Cv5VeT0H6NaKQnVPJR0y1H7ojxeZljIE44LVZk8jvI
+	o0RzEY5TU1jFK5BTgIYauaPJaX1/GrXyko9p2H9tOKbRxStEhOo2HNgDxvlavpSkxNkqUNIHhjt
+	Lwd8mLkAfwcjzv0jQR58fpgq467ALFC9NM4T7quhATnfBt6uzF0TiQUTjYAp/1wloZObZ0cn13T
+	LyRADfgDuHzGp6aX65jr4JQ3J9GUXu8Ln8pvBo+257NvdtAu30VO2gOfs8+X3U0TFvtZYvrWl5w
+	xHXCriNxBGwlrhXiRgkAykpLXm8DzW8L/37mmbQf1iply6TLyc2Fr0bdLJIInu7kK3Sj4n/yfpF
+	zFcfaCj9DArzOADgEuf+SM7Q1r6YRK6TFipyl0AQ7ILkGRJpMQ39cAm6cT25+BvkXp3H2kPAZ8+
+	co3orDJgau4rpWrurBwaIHkamqUSEhYyQamIWTJWCoiZQeAmn6Uw9yAOWiRsHiM5g84ITZxOHsc
+	U2cET7WHx5n16HdR4ap5en/FmXvSYQ9hy6mMB16bwnKBsrl5Mibu3Wr6dY4KVx2yqKlc+tz6mka
+	EsDRExXtTlBbs8vmYgVF/yd7gVICQz89rjA6TEh7dQ0bqZ7AzsoqXtg==
+X-Received: by 2002:a05:7301:4195:b0:38a:5951:97b7 with SMTP id 5a478bee46e88-38b148088d0mr37109519eec.2.1798519273089;
+        Mon, 28 Dec 2026 20:41:13 -0800 (PST)
 Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm33102586eec.6.2026.12.28.20.41.04
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm33102586eec.6.2026.12.28.20.41.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:41:07 -0800 (PST)
+        Mon, 28 Dec 2026 20:41:12 -0800 (PST)
 From: "Derek J. Clark" <derekjohn.clark@gmail.com>
 To: jikos@kernel.org,
 	bentiss@kernel.org
@@ -90,9 +89,9 @@ Cc: linux-input@vger.kernel.org,
 	kenhou@kenhou.net,
 	green.koala2979@fastmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH v6 1/9] HID: hid-msi: Queue the RGB work item on system_dfl_wq
-Date: Mon, 28 Dec 2026 20:40:48 -0800
-Message-ID: <20261229044056.600035-2-derekjohn.clark@gmail.com>
+Subject: [PATCH v6 2/9] HID: hid-msi: Protect the RGB state with frame_lock
+Date: Mon, 28 Dec 2026 20:40:49 -0800
+Message-ID: <20261229044056.600035-3-derekjohn.clark@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229044056.600035-1-derekjohn.clark@gmail.com>
 References: <20261229044056.600035-1-derekjohn.clark@gmail.com>
@@ -107,262 +106,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-system_wq is deprecated. Queuing work on it warns:
+The driver keeps one spinlock per data family and takes it on both sides
+of the MCU. The reply handler and the attribute paths use the same lock
+for the same field, and profile_lock only publishes which reply is
+outstanding. The RGB family does not follow that. claw_profile_event()
+writes rgb_frames, rgb_speed and led_cdev.brightness under frame_lock,
+while effect_store(), enabled_store() and speed_store() wrote their field
+under profile_lock, and claw_apply_rgb_state(), effect_show() and
+enabled_show() read them with no lock at all.
 
-workqueue: work func claw_rgb_queue_fn [hid_msi] enqueued on deprecated
-workqueue. Use system_{percpu|dfl}_wq instead.
-
-The RGB work item writes up to eight HID reports to the MCU and blocks
-waiting for each reply, so move it to system_dfl_wq. That is the unbound
-system workqueue, and other HID drivers queue comparable MCU transactions
-there.
-
-The ordering comments name system_wq as the workqueue the paired stores
-run on. The configuration work is queued with schedule_delayed_work(),
-which now uses system_percpu_wq, so rename the workqueue to the one those
-pairs now run on.
+Take frame_lock for the whole family. claw_apply_rgb_state() reads the
+effect selection before calling the apply helpers, which take that lock
+themselves to write the frame data, and claw_write_rgb_state() builds
+its report from one critical section, so a store landing mid-sample
+cannot produce a report that mixes values the MCU was never given.
 
 Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
 Cc: stable@vger.kernel.org
 Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
 ---
- drivers/hid/hid-msi.c | 54 +++++++++++++++++++++----------------------
- 1 file changed, 27 insertions(+), 27 deletions(-)
+ drivers/hid/hid-msi.c | 47 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 35 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index 23d731f700c90..d4128955e4637 100644
+index d4128955e4637..e9fe843398a37 100644
 --- a/drivers/hid/hid-msi.c
 +++ b/drivers/hid/hid-msi.c
-@@ -685,7 +685,7 @@ static ssize_t gamepad_mode_store(struct device *dev, struct device_attribute *a
- 	int i, ret = -EINVAL;
+@@ -366,7 +366,7 @@ struct claw_drvdata {
+ 	enum claw_rgb_effect_index rgb_effect;
+ 	struct led_classdev_mc led_mc;
+ 	struct delayed_work rgb_queue;
+-	spinlock_t frame_lock; /* lock for rgb_frames read/write */
++	spinlock_t frame_lock; /* Lock for RGB state read/write */
+ 	bool rgb_registered;
+ 	u8 rgb_frame_count;
+ 	bool rgb_enabled;
+@@ -1262,8 +1262,7 @@ static int claw_read_rgb_config(struct hid_device *hdev)
+ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
+ {
+ 	struct claw_rgb_report report = { {0x01, 0}, CLAW_RGB_FRAME_OFFSET, 0x00,
+-			drvdata->rgb_frame_count, 0x09, drvdata->rgb_speed,
+-			drvdata->led_mc.led_cdev.brightness };
++			drvdata->rgb_frame_count, 0x09, 0, 0 };
+ 	u16 write_addr = drvdata->rgb_addr;
+ 	int f, ret;
  
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -714,7 +714,7 @@ static ssize_t gamepad_mode_show(struct device *dev,
- 	int ret, i;
+@@ -1273,6 +1272,11 @@ static int claw_write_rgb_state(struct claw_drvdata *drvdata)
+ 	if (!drvdata->rgb_frame_count)
+ 		return -EINVAL;
  
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -760,7 +760,7 @@ static ssize_t mkeys_function_store(struct device *dev, struct device_attribute
- 	int i, ret = -EINVAL;
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
++		report.speed = drvdata->rgb_speed;
++		report.brightness = drvdata->led_mc.led_cdev.brightness;
++	}
++
+ 	guard(mutex)(&drvdata->rom_mutex);
+ 	/* Loop through (up to) 8 pages of RGB data */
+ 	for (f = 0; f < drvdata->rgb_frame_count; f++) {
+@@ -1442,10 +1446,18 @@ static int claw_apply_frostfire(struct claw_drvdata *drvdata)
+ /* Apply current state to device */
+ static int claw_apply_rgb_state(struct claw_drvdata *drvdata)
+ {
+-	if (!drvdata->rgb_enabled)
++	enum claw_rgb_effect_index effect;
++	bool enabled;
++
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock) {
++		enabled = drvdata->rgb_enabled;
++		effect = drvdata->rgb_effect;
++	}
++
++	if (!enabled)
+ 		return claw_apply_disabled(drvdata);
  
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -789,7 +789,7 @@ static ssize_t mkeys_function_show(struct device *dev, struct device_attribute *
- 	int ret, i;
+-	switch (drvdata->rgb_effect) {
++	switch (effect) {
+ 	case CLAW_RGB_EFFECT_MONOCOLOR:
+ 		return claw_apply_monocolor(drvdata);
+ 	case CLAW_RGB_EFFECT_BREATHE:
+@@ -1501,7 +1513,7 @@ static ssize_t effect_store(struct device *dev,
+ 	if (ret < 0)
+ 		return ret;
  
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -832,7 +832,7 @@ static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
- 	int ret;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -889,7 +889,7 @@ static int claw_mkey_store(struct device *dev, const char *buf, u8 mkey)
- 	int ret, key_count, i;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -939,7 +939,7 @@ static int claw_mkey_show(struct device *dev, char *buf, enum claw_key_index m_k
- 	u8 *codes;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -1034,7 +1034,7 @@ static ssize_t rumble_intensity_left_store(struct device *dev,
- 	int ret;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -1077,7 +1077,7 @@ static ssize_t rumble_intensity_left_show(struct device *dev,
- 	u8 val;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -1108,7 +1108,7 @@ static ssize_t rumble_intensity_right_store(struct device *dev,
- 	int ret;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -1151,7 +1151,7 @@ static ssize_t rumble_intensity_right_show(struct device *dev,
- 	u8 val;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->gp_registered))
- 			return -ENODEV;
- 	}
-@@ -1472,7 +1472,7 @@ static void claw_rgb_queue_fn(struct work_struct *work)
- 		return;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->rgb_registered))
- 			return;
- 	}
-@@ -1492,7 +1492,7 @@ static ssize_t effect_store(struct device *dev,
- 	int ret;
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->rgb_registered))
- 			return -ENODEV;
- 	}
-@@ -1504,7 +1504,7 @@ static ssize_t effect_store(struct device *dev,
- 	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
+-	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
  		drvdata->rgb_effect = ret;
  
--	mod_delayed_work(system_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
- 
- 	return count;
- }
-@@ -1517,7 +1517,7 @@ static ssize_t effect_show(struct device *dev,
+ 	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+@@ -1515,6 +1527,7 @@ static ssize_t effect_show(struct device *dev,
+ 	struct led_classdev *led_cdev = dev_get_drvdata(dev);
+ 	struct led_classdev_mc *led_mc = container_of(led_cdev, struct led_classdev_mc, led_cdev);
  	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
++	enum claw_rgb_effect_index effect;
  
  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+@@ -1522,10 +1535,13 @@ static ssize_t effect_show(struct device *dev,
  			return -ENODEV;
  	}
-@@ -1556,7 +1556,7 @@ static ssize_t enabled_store(struct device *dev,
- 	int ret;
  
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->rgb_registered))
- 			return -ENODEV;
- 	}
-@@ -1568,7 +1568,7 @@ static ssize_t enabled_store(struct device *dev,
- 	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
+-	if (drvdata->rgb_effect >= ARRAY_SIZE(claw_rgb_effect_text))
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++		effect = drvdata->rgb_effect;
++
++	if (effect >= ARRAY_SIZE(claw_rgb_effect_text))
+ 		return -EINVAL;
+ 
+-	return sysfs_emit(buf, "%s\n", claw_rgb_effect_text[drvdata->rgb_effect]);
++	return sysfs_emit(buf, "%s\n", claw_rgb_effect_text[effect]);
+ }
+ 
+ static DEVICE_ATTR_RW(effect);
+@@ -1565,7 +1581,7 @@ static ssize_t enabled_store(struct device *dev,
+ 	if (ret)
+ 		return ret;
+ 
+-	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
  		drvdata->rgb_enabled = val;
  
--	mod_delayed_work(system_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
- 
- 	return count;
- }
-@@ -1581,7 +1581,7 @@ static ssize_t enabled_show(struct device *dev,
+ 	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+@@ -1579,6 +1595,7 @@ static ssize_t enabled_show(struct device *dev,
+ 	struct led_classdev *led_cdev = dev_get_drvdata(dev);
+ 	struct led_classdev_mc *led_mc = container_of(led_cdev, struct led_classdev_mc, led_cdev);
  	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
++	bool enabled;
  
  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+@@ -1586,7 +1603,10 @@ static ssize_t enabled_show(struct device *dev,
  			return -ENODEV;
  	}
-@@ -1607,7 +1607,7 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
- 	int ret;
  
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->rgb_registered))
- 			return -ENODEV;
- 	}
-@@ -1625,7 +1625,7 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
- 	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
+-	return sysfs_emit(buf, "%s\n", drvdata->rgb_enabled ? "true" : "false");
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++		enabled = drvdata->rgb_enabled;
++
++	return sysfs_emit(buf, "%s\n", enabled ? "true" : "false");
+ }
+ static DEVICE_ATTR_RW(enabled);
+ 
+@@ -1622,7 +1642,7 @@ static ssize_t speed_store(struct device *dev, struct device_attribute *attr,
+ 	/* 0 is fastest, invert value for intuitive userspace speed */
+ 	speed = 20 - val;
+ 
+-	scoped_guard(spinlock_irqsave, &drvdata->profile_lock)
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
  		drvdata->rgb_speed = speed;
  
--	mod_delayed_work(system_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
- 
- 	return count;
- }
-@@ -1639,7 +1639,7 @@ static ssize_t speed_show(struct device *dev, struct device_attribute *attr,
- 	u8 speed = 20 - drvdata->rgb_speed;
+ 	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
+@@ -1636,7 +1656,7 @@ static ssize_t speed_show(struct device *dev, struct device_attribute *attr,
+ 	struct led_classdev *led_cdev = dev_get_drvdata(dev);
+ 	struct led_classdev_mc *led_mc = container_of(led_cdev, struct led_classdev_mc, led_cdev);
+ 	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
+-	u8 speed = 20 - drvdata->rgb_speed;
++	u8 speed;
  
  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->rgb_registered))
+ 		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
+@@ -1644,6 +1664,9 @@ static ssize_t speed_show(struct device *dev, struct device_attribute *attr,
  			return -ENODEV;
  	}
-@@ -1662,12 +1662,12 @@ static void claw_led_brightness_set(struct led_classdev *led_cdev,
- 	struct claw_drvdata *drvdata = container_of(led_mc, struct claw_drvdata, led_mc);
  
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		if (!smp_load_acquire(&drvdata->rgb_registered))
- 			return;
- 	}
- 
--	mod_delayed_work(system_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
-+	mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue, msecs_to_jiffies(50));
++	scoped_guard(spinlock_irqsave, &drvdata->frame_lock)
++		speed = 20 - drvdata->rgb_speed;
++
+ 	return sysfs_emit(buf, "%u\n", speed);
  }
- 
- static struct attribute *claw_rgb_attrs[] = {
-@@ -1786,9 +1786,9 @@ static void cfg_resume_fn(struct work_struct *work)
- 	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_resume);
- 
- 	guard(spinlock_irqsave)(&drvdata->registration_lock);
--	    /* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+	    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 	if (!smp_load_acquire(&drvdata->gp_registered) ||
--	    /* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+	    /* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 	    !smp_load_acquire(&drvdata->rgb_registered))
- 		schedule_delayed_work(&drvdata->cfg_setup, msecs_to_jiffies(500));
- }
-@@ -1936,11 +1936,11 @@ static void claw_remove(struct hid_device *hdev)
- 	cancel_delayed_work_sync(&drvdata->cfg_setup);
- 
- 	scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		gp_registered = smp_load_acquire(&drvdata->gp_registered);
- 		/* Pairs with smp_load_acquire in attribute show/store functions */
- 		smp_store_release(&drvdata->gp_registered, false);
--		/* Pairs with smp_store_release from cfg_setup_fn in system_wq context */
-+		/* Pairs with smp_store_release from cfg_setup_fn in system_percpu_wq context */
- 		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
- 		/* Pairs with smp_load_acquire in attribute show/store functions */
- 		smp_store_release(&drvdata->rgb_registered, false);
+ static DEVICE_ATTR_RW(speed);
 -- 
 2.56.1
 

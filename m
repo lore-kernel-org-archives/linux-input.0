@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561184;
-	b=WuW3KPs7Q6mcybYJtdYHilaMfe6Jbf8d+GP3yZARh2e/vIHvbKb6bueu1JGdRuU8dN9O
-	 XC/WhkF2rarnHkzzg9IJiV3TzV7wbbzsREn4Cy2EbzpwcZN8zV2Tp0p6t4QwMiWsxLqhS
-	 z7zjispisR3vpuW5VBd666n/pG4qXQiRuf70H94+7/GcnWZt6m0PHdqDW7LgvONZjHPYB
-	 a9BEaDBmyiEV2H42No9M7GdmrjY0IiDGXEnS/gKuLeup/yvh2F+O3Hy7ZpwjD8dyN/dWJ
-	 xpJKfhcjaZAQ8sSYrCM4H28Qj8LfXkyN2nNP+uB/u8aS0vI2v500xnqJBuVDEdJqD4Q==
+	t=1798561174;
+	b=0NmK2Pe5h09W6G1d+I/n7jc4EriS/sbghinzc1ceORLJF8kqqwshEXGVWE9L2UU9419i
+	 gWxAvMQebPqFx2b1lWrJ0fV6xyI1Jir4L4/gTe6IM3a+Rc9UyuPXxowKUe9fNieDz08ma
+	 dWG9ekdGUBNXXmONUeIjCrHhXmjbiMCqEqCTiMuCDPImFha8/FTgSZCDogYhWSaegKuDn
+	 dOvD+1r/GmfgH0sq6tYOpYxPGB5p661zdT7+ysEeoC/FSq7YWXd/U5zZq0oa4Cxgcb9NR
+	 zot1MYa7bLOaL5UdxU8tOI3GFvPrXDjSjk+/9qMC+lYYJkW20GxSdjKPB6CIo+c2Kmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561174;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VBsMpWo96Im9K0z6v4Ei+1fQ2l/fNEQuKlUtPnPTYJs=;
-	b=RnuWaKtKF2/w7eHOUgfex3e7X5RBkB1GkaI9aNLUIYRV/VkBotxQLT449DBxsk//tdCu
-	 CYtuxtYYm5HVbLxN/iiUpkKlPrcNVD9QG6jwFSRwPVQ7ww3NtaXK+ifHr0Bjq8D55Lios
-	 1N0xk34P7fxpYvcvkYiWGGsGY+jtIo4oQ02jHX/XZo5GfG7aOj+zs+5uDyxQcagEo8lZ1
-	 Xrv28jg7J8gkKrGb74h9MYJQ73wMLrS2Lj7ZNTm2y1HfZdYAbcbm+pQTHOQ0yweB2CSJx
-	 Fl2w4Yh7yg7M5hLKOv+zN6zQpRqb/RNMoG77aD3IR/H8+Z1u3wIeCfy4iU0KBQTFFFQ==
+	bh=sC/I4XkUtNquTuhohdWr6otzwU86XWAl9ptvjoVTl9E=;
+	b=y2mdSLvKsmktlBEMPqwFAaBEkvyUHsOELTZ8YOCGSvWLDESduvaxuEwjOKl9C1j7A8cZ
+	 ilrI+WNCv535NyA/LccdABTXczOTUtdqigy7ZiuPbtjx5xH16YzsLsI0dZCRoEx7wJ4do
+	 MUdTA7QZNnNlEu0Z5lR+ol7SdkWCeDQznO1u+S51Cdu+YUJ0lGOph8HmkgD2NmFLit4dE
+	 1dU/f1R90d8vZFik4Fxu4i8OYwoeLNkp3oO2k7+z1kKe1RArNfKcH8+qaL8rdhkBUYMHG
+	 VLTqQ27WE+MfHNkhTV9yhaWonMNUIODCK0qlD328K9fQbIfdlv2zw75AL7DEp+Yo67Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GlT8bw+d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jboPpIv1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E240360A338A;
-	Tue, 29 Dec 2026 16:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688D660A383F;
+	Tue, 29 Dec 2026 16:19:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GlT8bw+d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jboPpIv1
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561183;
-	b=V7gWUj+o/9X6+v1xc2mvzFH9X3GnOA9oPElF9rMbS+YOG/KvMOoKM418txfs/RYOUFrl
-	 GPFx68w1qjd8wOOFewNwX5BhhFf/BAPGS8XgqzSqFXJad6/Lg+FQ1kselNVRl4NI/QgrH
-	 oFB2WFCMXG2eZAcjXtNdzFodGp/8orfvvv2tHYemG7rq1+0xjus9HzIly8wDLoCyom2JV
-	 TOlViIC0gtasNszio4g0X6sz8r4/McTgunkXrXHZOzhAZ4Wox+BzMvjFLLXDzQktBFI6C
-	 wFGGAhsyAJX9cHjFgeXxD+ONVgoWBwzlq3zqQo0l7IJqq8sV9zM+S2cAEK/I1U78mCQ==
+	t=1798561174;
+	b=XiLJ2+04mmMocQ6Mmw2nraqLpaC3hFg0U3uuuMHwhttHX59u4YUo+RTXyqRwonTV1xIG
+	 XQBcpe5mG/KzI4hT7nh4PQ2ekzWVDcxujXq054T4N620Tle1yec/5VvPL5cvNH15V3Yjw
+	 r3J59RWBXLEDRU9ejyCi82Q1r/l/VHc0Yt7QI6YGuRg8gkpzK94MXD4TIGwuGbonQtTXN
+	 um+4rr2vKFFzu1pTb8Z4eeunp52DJCCMx91JWae1s/1s0rWjZIaCB3ie0aKiB9dTz2VRz
+	 8Ily7ep7aeYGyKDV9JtICnrMzrdAV5+yDnRZpMQ48dpjcU0AulXi28xaRTdNN2y1XEg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561183;
+	c=relaxed/relaxed; t=1798561174;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VBsMpWo96Im9K0z6v4Ei+1fQ2l/fNEQuKlUtPnPTYJs=;
-	b=24H+JEH0cZFFjyxKmLYntTkQ8XwtpVVLEDji+2/v7KR5ZEmo6HLEHbA/AaRQjjvSfWeq
-	 RQGKNDMeRaPS7bsu72sYT1I58+Wi6Ku/gaTbblV7hpDTiBy1j3KZRjXpiNI1Rz1xed98W
-	 21MGXwlMSNXZIBSWxQxbXSE9mIzN8Xt5p/gW5hE4KZuSufQMT+hAw7wXa1ZMN8w43Wqcz
-	 paNlJKH13gYrs+71rBk01K4ufX2kaN7fIOYKIzmsRhIo6P58QgeOKKLeL4PJuyVDLYjjB
-	 qnS0KoDjpyOVuIdJlrbZFA5G2YwB9kgOrVveRJnBUjnJtlacxFAPEkypFvv3bqmaJaw==
+	bh=sC/I4XkUtNquTuhohdWr6otzwU86XWAl9ptvjoVTl9E=;
+	b=IPiPuxdfH5ZkdwHZSD7DTk1PBkJoVaC8b9fC6cWV0wfz7LmkzvSZCZKTNaR8OxC0d7Ov
+	 c3FgKL03+nDzsiezJuye3wtWrXGwI51pVJ169XW0pU6fojtEsXkOzoFro9wq4YPx2kNEE
+	 OijcVseIHp2Odh+iWmSryqXXG2I3C9aiqn0xs9NphGqp6C3zlL87Ut3cj8JzLrkihSME9
+	 WwpDGw6Czxjzi/oilUTwh2GeUCxPwy4R+Pz3kCEh1cefqevFRoRplju5PPO2FZtjGblim
+	 JDhSVPvTlR6F54PNqyeesA2QH8DPW3qgrTgBGDDu5WKcmf6xQNfMBtG0CmJn+vsKtPQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4C0C71F01540;
-	Tue, 29 Dec 2026 16:19:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4BCCD1F01543;
+	Tue, 29 Dec 2026 16:19:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561183;
-	bh=VBsMpWo96Im9K0z6v4Ei+1fQ2l/fNEQuKlUtPnPTYJs=;
+	s=k20260515; t=1798561174;
+	bh=sC/I4XkUtNquTuhohdWr6otzwU86XWAl9ptvjoVTl9E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GlT8bw+d77YV1eoxe5AfFP7zv/ihFfCbU2kxI0lHXskDvNc7uYV7YqI5l0vu5ncV4
-	 g9XiRQ1Rz5yJit0rJgny7hF3kckJ/VQNkmOv8oXEOXElC5P7VFZYHcA+7K5dAWtKK2
-	 fuM1GZQTVHwLj9TEG/SO8rKJvcLIMCnL4MEt34ozE9Snpi0TriqBo6K5epyXDHBcb/
-	 w9V048mXJi5Jdtei30HSmzSgJf2BrCE26cqa4fdmQEgdlJWX1Edh3sWiP9yQmTgMnm
-	 uoaeDpE8Tys8XsAjwT0vLDfX5T6gYZ8mMPrQK5ZBkivTYoCfr1yqdQjW4HlMpaDQuf
-	 RptfFcCFQf5rA==
+	b=jboPpIv1GOncGehoVdl0s02vIsT/Br9N/ggk0va47AlRUaduyDfG2W59krvisnfzC
+	 F3HlvWNA54jhPd6KErCeNW6N/Fc1lV3xdhcDu0Zfav190YRAXNFPQeAtB0n3cx3pgt
+	 /1gEsY07MkwKpxQ4YqXkXEXB+4ak9ugktpi95t3Txn06y/9FnzX1LGhEnSntz4eTF7
+	 U3zEpwwMLaQeL4zvNOjtOShCSAdB5MaCYLWrYNXxpmBE7vqGMvETLPf2tIYOH7eHSX
+	 1EKaUs7anAKxSuBHWAS6w89Lvo+mI4d+Xm+y6Ic9NcHpxiOibVPBn5vxx/hZme2CA+
+	 co+Ibr9qzGx1A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DB9E9587B9;
-	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D078B58777;
+	Tue, 29 Dec 2026 16:19:14 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:23 +0200
-Subject: [PATCH RFC v2 27/55] rtc: pm8xxx: Support devices created by the
- PMIC driver
+Date: Tue, 29 Dec 2026 18:17:05 +0200
+Subject: [PATCH RFC v2 09/55] dt-bindings: mfd: qcom,spmi-pmic: Describe
+ PMICs as single devices
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-27-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-9-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2178;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=39107;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=78uzlh4LgtATs2gkWueZOZmknx/V6ELoSRxvF8WDiCs=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM91FKufSwrfztN3HwGaU3gSDsiZqMjstkiTC4
- RUtj4ZD25qJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdRQAKCRCLPIo+Aiko
- 1awMB/9MV1W8wv/RA/k5v1h2fXJzhcE2Kxu5i6Q4qwWuojcC/EeLLwkMn9V378QIVNfJKHwVFu1
- Xr72vO6AILxbVROTO9NwRh4h3x6EujAxWKj2v4eOQRSX+CSZeAk2Rld5GCwUZjg7fw3cjrPSRbt
- TuJc8m3BSF+wL19mtJYcHmnzdIFya8+XdppO+XiI3zVAXoETejPAD78p1gvVG2IoVB3a7mcz8cN
- Z3hX4F8DGtcYHyeFJk8dF4Mth204KIR2avFyyxEeYAGZsTp56k3sW3pzNG6BqJDed2n413idsI1
- vCvhJqa2EEjQ2I3kg9iA/dAyH3EfkUQrQOMTNqThDz3R52Hr
+ bh=hWT53YEmSW8BlzzQ7LvmRrEvCOKlBQ0ugMGJ0Sf3BYg=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90qWOWoebN74caed7H4zkbd8bMU1i6c7hZtj
+ QdUW2BqQg6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdKgAKCRCLPIo+Aiko
+ 1XgZCACcyOUVgmqCnAjnjYXylLWBKvzJ6owvog5N8cjLqvW7J5B7xQkO16Ax8pALtu+x6hRB5fA
+ 5uGj436wK2PymivbyulIzokQGN1PDAtxHY8K5sWqeiyfY5FdVQgXmUxPQS6cytKIdieQAktCPbt
+ xk2uHXL+FkwrJM9MXyFC3j93oZtwj9la/c13jPBjfwAaDHu8kbZe1UO+LkxdViEzZylLIzxZSYO
+ 5aDgpDnaPmvZEowVExdqqXgSywN3vPfE8V1jkAwzEqrPi+fLyXDBiolsl89Nt4qMcXbffx+cwC4
+ w2WUrTDAtF9gbIB+1ICZYqthIVlC4Y25OUMWju1AiZh9Hh+/
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,70 +142,1398 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver depends on the device node of the function for the match
-data. This prevents it from being used if the function is instantiated
-by the PMIC driver, as such a function has no reg or compatible
-properties.
+Qualcomm SPMI PMICs are described as a set of nodes, one for each SPMI
+user ID, with a subnode for each function of the PMIC. The subnodes
+carry register offsets and interrupts, the latter also repeating the
+user ID. All of that is fixed by the PMIC type, yet it has to be
+duplicated for each instance of the PMIC, leading to one DTSI file per
+PMIC (and per user ID, if a platform has several of them).
 
-Use platform_get_match_data(), which supports both cases, and add a
-platform device ID table, so that the driver can be matched and loaded
-for such devices.
+Follow the example of PM8008 and describe the whole PMIC with a single
+node, which lists all user IDs in the reg property. GPIO controller,
+interrupt controller and temperature alarm are described by the PMIC
+node, subnodes are only used by the functions which need board-specific
+configuration.
+
+The thermal monitoring function (ADC_TM) is described by the ADC node,
+like on ADC5 Gen3: the monitored channels are marked with qcom,adc-tm and
+the thermal sensor ID is the ADC channel number. The existing bindings
+describe each monitored channel again in a subnode of the adc-tm node,
+repeating its settings, and use the index of the monitoring slot as the
+sensor ID, although the slots can be assigned by the driver.
+
+The PMIC node is also the pin controller for all GPIOs and MPPs. Two pin
+controllers can not share a node, as the pinctrl core resolves a pin
+state to the controller of the node it is found under. So the GPIOs and
+the MPPs are lines of one GPIO and interrupt controller, the GPIOs
+followed by the MPPs, and gpio-ranges and gpio-line-names count both.
+The pin states, also those of the MPPs, are grouped in the pinctrl
+subnode. There is no separate MPP subnode. The PMIC node may have a
+default pin state, which its pin controller applies to itself, for the
+pins set up by the board but not used by any device.
+
+Start with PM6125, PM7250B, PM7325, PM8150, PM8150B, PM8150C, PM8150L,
+PM8350C, PM8916, PMI632 and PMK8350. Use one schema for all of them, as
+they differ only in the number of GPIOs and in the set of functions. The
+nodes still have the qcom,spmi-pmic fallback, so qcom,spmi-pmic.yaml
+applies to them too. Keep it describing the existing format and make it
+reference the new schema if the node lists several user IDs or, for the
+PMICs having just one, if it has no #address-cells. Existing descriptions
+stay valid, mixing the two is not allowed.
+
+The memory of all SDAM modules is described as a contiguous space, making
+it hard to see which module is being used. Add a macro to get the offset
+from the number of the module.
+
+PMC8180 and PMC8180C, used on SC8180X, identify themselves as PM8150 and
+PM8150C. Use those as fallbacks. Other compatible strings do not change.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/rtc/rtc-pm8xxx.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ .../devicetree/bindings/mfd/qcom,pm8150.yaml       | 1076 ++++++++++++++++++++
+ .../devicetree/bindings/mfd/qcom,spmi-pmic.yaml    |  211 ++--
+ include/dt-bindings/nvmem/qcom,pmic-sdam.h         |   15 +
+ 3 files changed, 1218 insertions(+), 84 deletions(-)
 
-diff --git a/drivers/rtc/rtc-pm8xxx.c b/drivers/rtc/rtc-pm8xxx.c
-index 40b6b62116dc..38b0e19993d8 100644
---- a/drivers/rtc/rtc-pm8xxx.c
-+++ b/drivers/rtc/rtc-pm8xxx.c
-@@ -561,6 +561,13 @@ static const struct of_device_id pm8xxx_id_table[] = {
- };
- MODULE_DEVICE_TABLE(of, pm8xxx_id_table);
- 
-+static const struct platform_device_id pm8xxx_platform_id_table[] = {
-+	{ .name = "pm8941-rtc", .driver_data = (kernel_ulong_t)&pm8941_regs },
-+	{ .name = "pmk8350-rtc", .driver_data = (kernel_ulong_t)&pmk8350_regs },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, pm8xxx_platform_id_table);
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,pm8150.yaml b/Documentation/devicetree/bindings/mfd/qcom,pm8150.yaml
+new file mode 100644
+index 000000000000..b11d04377f45
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/qcom,pm8150.yaml
+@@ -0,0 +1,1076 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/qcom,pm8150.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- static int pm8xxx_rtc_probe_offset(struct pm8xxx_rtc *rtc_dd)
- {
- 	int rc;
-@@ -594,19 +601,19 @@ static int pm8xxx_rtc_probe_offset(struct pm8xxx_rtc *rtc_dd)
++title: Qualcomm PM8150, PM8916 and similar SPMI PMICs
++
++maintainers:
++  - Dmitry Baryshkov <lumag@kernel.org>
++
++description:
++  Qualcomm SPMI PMICs described by a single device node, which lists all SPMI
++  user IDs used by the PMIC. Register offsets and interrupts of the PMIC
++  functions are implied by the PMIC compatible. Subnodes are only used by the
++  functions which need board-specific configuration. Functions which don't need
++  any (RTC, watchdog) are present unless their subnode is disabled.
++
++  The PMIC node is the pin, GPIO and interrupt controller for all GPIOs and
++  MPPs (Multi-Purpose Pins) of the PMIC. Its lines are the GPIOs, followed by
++  the MPPs if the PMIC has any, so the number of lines is the number of GPIOs
++  plus the number of MPPs. For example, on PM8916 the lines 1-4 are GPIO1-GPIO4
++  and the lines 5-8 are MPP1-MPP4.
++
++properties:
++  reg:
++    minItems: 1
++    maxItems: 2
++    description: one entry per SPMI user ID used by the PMIC
++
++  '#address-cells': false
++
++  '#size-cells': false
++
++  labibb: false
++
++  regulators: false
++
++  gpio-controller: true
++
++  '#gpio-cells':
++    const: 2
++    description:
++      The first cell is the one-based line number, counting the GPIOs and then
++      the MPPs, the second cell is the GPIO flags.
++
++  gpio-ranges:
++    maxItems: 1
++    description:
++      Maps all lines, the GPIOs followed by the MPPs, to the pins of the PMIC.
++
++  gpio-line-names:
++    description: Names of all lines, the GPIOs followed by the MPPs.
++
++  gpio-reserved-ranges: true
++
++  interrupt-controller: true
++
++  '#interrupt-cells':
++    const: 2
++    description:
++      The first cell is the one-based line number, counting the GPIOs and then
++      the MPPs, the second cell is the interrupt type.
++
++  '#thermal-sensor-cells':
++    const: 0
++
++  pinctrl-0:
++    description:
++      Pin state applied by the PMIC to its own pins when its pin controller is
++      registered, for the pins set up by the board but not used by any device.
++    maxItems: 1
++
++  pinctrl-names:
++    items:
++      - const: default
++
++  io-channels:
++    items:
++      - description: ADC channel for the die temperature
++
++  io-channel-names:
++    items:
++      - const: thermal
++
++  adc:
++    type: object
++    additionalProperties: false
++    description: ADC channels used by the board
++
++    properties:
++      '#address-cells':
++        const: 1
++
++      '#size-cells':
++        const: 0
++
++      '#io-channel-cells':
++        const: 1
++
++      '#thermal-sensor-cells':
++        const: 1
++        description:
++          The cell is the number of an ADC channel marked with qcom,adc-tm.
++
++    patternProperties:
++      '^channel@[0-9a-f]+$':
++        type: object
++        unevaluatedProperties: false
++        $ref: /schemas/iio/adc/qcom,spmi-vadc-common.yaml
++
++        properties:
++          qcom,adc-tm:
++            description:
++              ADC_TM is a threshold monitoring function of the PMIC, which
++              measures the channel periodically and triggers an interrupt
++              when a threshold is crossed. It can monitor up to 8 channels.
++              This property indicates ADC_TM monitoring is done on this
++              channel. Except on PMK8350, ADC_TM uses one decimation and
++              number of samples for all channels, so all monitored channels
++              must use the same qcom,decimation and qcom,avg-samples.
++            type: boolean
++
++    required:
++      - '#address-cells'
++      - '#size-cells'
++      - '#io-channel-cells'
++
++    if:
++      not:
++        patternProperties:
++          '^channel@[0-9a-f]+$':
++            not:
++              required:
++                - qcom,adc-tm
++    then:
++      required:
++        - '#thermal-sensor-cells'
++
++  audio-codec:
++    type: object
++    additionalProperties: false
++
++    properties:
++      '#sound-dai-cells':
++        const: 1
++
++      vdd-cdc-io-supply:
++        description: 1.8V buck supply
++
++      vdd-cdc-tx-rx-cx-supply:
++        description: 1.8V SIDO buck supply
++
++      vdd-micbias-supply:
++        description: micbias supply
++
++      qcom,mbhc-vthreshold-low:
++        $ref: /schemas/types.yaml#/definitions/uint32-array
++        description:
++          Threshold voltages in mV for 5-button detection on headset when MBHC
++          is powered by an internal current source.
++        minItems: 5
++        maxItems: 5
++
++      qcom,mbhc-vthreshold-high:
++        $ref: /schemas/types.yaml#/definitions/uint32-array
++        description:
++          Threshold voltages in mV for 5-button detection on headset when MBHC
++          is powered from micbias.
++        minItems: 5
++        maxItems: 5
++
++      qcom,micbias-lvl:
++        $ref: /schemas/types.yaml#/definitions/uint32
++        description: Voltage (mV) for Mic Bias
++
++      qcom,hphl-jack-type-normally-open:
++        type: boolean
++        description: The HPHL pin on the jack is Normally Open
++
++      qcom,gnd-jack-type-normally-open:
++        type: boolean
++        description: The GND pin on the jack is Normally Open
++
++      qcom,micbias1-ext-cap:
++        type: boolean
++        description: micbias1 has an external capacitor
++
++      qcom,micbias2-ext-cap:
++        type: boolean
++        description: micbias2 has an external capacitor
++
++    required:
++      - '#sound-dai-cells'
++      - vdd-cdc-io-supply
++      - vdd-cdc-tx-rx-cx-supply
++      - vdd-micbias-supply
++
++  nvram:
++    type: object
++    $ref: /schemas/nvmem/nvmem.yaml#
++    unevaluatedProperties: false
++    description:
++      Memory of all SDAM modules of the PMIC as a contiguous space. Each module
++      is a page of 128 bytes, the first one starts at offset 0. The registers of
++      the module which are not a part of the memory are not included. Offsets in
++      the module are counted from the start of its memory, which is register
++      0x40. Use PMIC_SDAM() from dt-bindings/nvmem/qcom,pmic-sdam.h to get the
++      offset from the number of the module.
++
++    required:
++      - nvmem-layout
++
++  pinctrl:
++    type: object
++    additionalProperties: false
++    description: Pin states of the GPIOs and the MPPs
++
++    patternProperties:
++      '-state$':
++        oneOf:
++          - $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#/$defs/qcom-pmic-gpio-state
++          - $ref: /schemas/pinctrl/qcom,pmic-mpp.yaml#/$defs/qcom-pmic-mpp-state
++          - type: object
++            patternProperties:
++              '(pinconf|-pins)$':
++                oneOf:
++                  - $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#/$defs/qcom-pmic-gpio-state
++                  - $ref: /schemas/pinctrl/qcom,pmic-mpp.yaml#/$defs/qcom-pmic-mpp-state
++            additionalProperties: false
++
++  pwm:
++    type: object
++    additionalProperties: false
++
++    properties:
++      '#address-cells':
++        const: 1
++
++      '#size-cells':
++        const: 0
++
++      '#pwm-cells':
++        const: 2
++
++      qcom,power-source:
++        $ref: /schemas/types.yaml#/definitions/uint32
++        description: power source used to drive the outputs
++        enum: [ 0, 1, 3 ]
++
++      nvmem-cells:
++        minItems: 1
++        items:
++          - description: SDAM module with the channel data
++          - description: SDAM module with the LUT
++
++      nvmem-cell-names:
++        minItems: 1
++        items:
++          - const: lpg_chan_sdam
++          - const: lut_sdam
++
++      qcom,dtest:
++        $ref: /schemas/types.yaml#/definitions/uint32-matrix
++        description: DTEST line configuration for each of the channels
++        items:
++          items:
++            - description: dtest line to attach
++            - description: flags for the attachment
++
++      multi-led:
++        type: object
++        $ref: /schemas/leds/leds-class-multicolor.yaml#
++        unevaluatedProperties: false
++
++        properties:
++          '#address-cells':
++            const: 1
++
++          '#size-cells':
++            const: 0
++
++        patternProperties:
++          '^led@[0-9a-f]$':
++            type: object
++            $ref: /schemas/leds/common.yaml#
++            unevaluatedProperties: false
++
++            properties:
++              reg:
++                maxItems: 1
++
++            required:
++              - reg
++
++    patternProperties:
++      '^led@[0-9a-f]$':
++        type: object
++        $ref: /schemas/leds/common.yaml#
++        unevaluatedProperties: false
++
++        properties:
++          reg:
++            maxItems: 1
++
++        required:
++          - reg
++
++    required:
++      - '#pwm-cells'
++
++    dependentRequired:
++      nvmem-cells: [ nvmem-cell-names ]
++
++  pwrkey:
++    type: object
++    $ref: '#/$defs/key'
++    unevaluatedProperties: false
++
++  resin:
++    type: object
++    $ref: '#/$defs/key'
++    unevaluatedProperties: false
++
++    properties:
++      wakeup-source: true
++
++  rtc:
++    type: object
++    additionalProperties: false
++
++    properties:
++      allow-set-time:
++        $ref: /schemas/types.yaml#/definitions/flag
++        description:
++          Indicates that the setting of RTC time is allowed by the host CPU.
++
++      nvmem-cells:
++        items:
++          - description:
++              four-byte nvmem cell holding a little-endian offset from the
++              Unix epoch representing the time when the RTC timer was last
++              reset
++
++      nvmem-cell-names:
++        items:
++          - const: offset
++
++      qcom,no-alarm:
++        type: boolean
++        description: RTC alarm is not owned by the OS
++
++      qcom,uefi-rtc-info:
++        type: boolean
++        description:
++          RTC offset is stored as a four-byte GPS time offset in a 12-byte UEFI
++          variable 882f8c2b-9646-435f-8de5-f208ff80c1bd-RTCInfo
++
++      wakeup-source: true
++
++  watchdog:
++    type: object
++    $ref: /schemas/watchdog/watchdog.yaml#
++    unevaluatedProperties: false
++
++  typec:
++    type: object
++    additionalProperties: false
++
++    properties:
++      connector:
++        type: object
++        $ref: /schemas/connector/usb-connector.yaml#
++        unevaluatedProperties: false
++
++      vdd-pdphy-supply:
++        description: VDD regulator supply to the PDPHY.
++
++    required:
++      - connector
++
++  regulator-usb-vbus:
++    type: object
++    $ref: /schemas/regulator/regulator.yaml#
++    unevaluatedProperties: false
++    description: VBUS output
++
++    properties:
++      regulator-min-microamp:
++        multipleOf: 500000
++        minimum: 500000
++        maximum: 3000000
++
++      regulator-max-microamp:
++        multipleOf: 500000
++        minimum: 500000
++        maximum: 3000000
++
++    required:
++      - regulator-min-microamp
++      - regulator-max-microamp
++
++patternProperties:
++  '@': false
++
++  '-hog(-[0-9]+)?$':
++    type: object
++    required:
++      - gpio-hog
++
++  '^mode-.*$':
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    description: Reboot mode values, see power/reset/reboot-mode.yaml
++    maxItems: 1
++
++required:
++  - gpio-controller
++  - '#gpio-cells'
++  - gpio-ranges
++  - interrupt-controller
++  - '#interrupt-cells'
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pm8916
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 8
++          maxItems: 8
++
++        gpio-reserved-ranges:
++          minItems: 1
++          maxItems: 2
++
++        adc:
++          description:
++            The 625 mV and 1.25 V references, GND and VDD channels are used for
++            calibration.
++
++          properties:
++            '#thermal-sensor-cells': false
++
++          required:
++            - channel@9
++            - channel@a
++            - channel@e
++            - channel@f
++
++          patternProperties:
++            '^channel@[0-9a-f]+$':
++              properties:
++                qcom,decimation:
++                  enum: [ 512, 1024, 2048, 4096 ]
++                  default: 512
++
++                qcom,hw-settle-time:
++                  enum: [ 0, 100, 200, 300, 400, 500, 600, 700, 800, 900,
++                          1, 2, 4, 6, 8, 10 ]
++                  default: 0
++
++                qcom,avg-samples:
++                  enum: [ 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 ]
++                  default: 1
++
++                qcom,adc-tm: false
++    else:
++      properties:
++        audio-codec: false
++        watchdog: false
++
++        pinctrl:
++          patternProperties:
++            '-state$':
++              oneOf:
++                - $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#/$defs/qcom-pmic-gpio-state
++                - type: object
++                  patternProperties:
++                    '(pinconf|-pins)$':
++                      $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#/$defs/qcom-pmic-gpio-state
++                  additionalProperties: false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pmk8350
++    then:
++      properties:
++        adc:
++          patternProperties:
++            '^channel@[0-9a-f]+$':
++              properties:
++                qcom,decimation:
++                  enum: [ 85, 340, 1360 ]
++                  default: 1360
++
++                qcom,hw-settle-time:
++                  enum: [ 15, 100, 200, 300, 400, 500, 600, 700, 1000, 2000,
++                          4000, 8000, 16000, 32000, 64000, 128000 ]
++                  default: 15
++
++                qcom,avg-samples:
++                  enum: [ 1, 2, 4, 8, 16 ]
++                  default: 1
++
++        gpio-line-names:
++          minItems: 4
++          maxItems: 4
++
++        gpio-reserved-ranges:
++          minItems: 1
++          maxItems: 2
++
++        '#thermal-sensor-cells': false
++        io-channels: false
++        io-channel-names: false
++        pwm: false
++
++      patternProperties:
++        '^mode-.*$': false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,pm6125
++              - qcom,pm7250b
++              - qcom,pm8150
++              - qcom,pm8150b
++              - qcom,pm8150c
++              - qcom,pm8150l
++              - qcom,pmi632
++    then:
++      properties:
++        adc:
++          patternProperties:
++            '^channel@[0-9a-f]+$':
++              properties:
++                qcom,decimation:
++                  enum: [ 250, 420, 840 ]
++                  default: 840
++
++                qcom,hw-settle-time:
++                  enum: [ 15, 100, 200, 300, 400, 500, 600, 700, 800, 900,
++                          1, 2, 4, 6, 8, 10, 16, 32, 64, 128 ]
++                  default: 15
++
++                qcom,avg-samples:
++                  enum: [ 1, 2, 4, 8, 16 ]
++                  default: 1
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,pm7325
++              - qcom,pm8350c
++              - qcom,pmk8350
++    then:
++      properties:
++        reg:
++          maxItems: 1
++    else:
++      properties:
++        reg:
++          minItems: 2
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,pm7325
++              - qcom,pm8350c
++    then:
++      properties:
++        adc: false
++        pwrkey: false
++        resin: false
++        rtc: false
++
++      patternProperties:
++        '^mode-.*$': false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pm6125
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 9
++          maxItems: 9
++
++        gpio-reserved-ranges:
++          minItems: 1
++          maxItems: 5
++
++        pwm: false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pm7325
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 10
++          maxItems: 10
++
++        gpio-reserved-ranges:
++          minItems: 1
++          maxItems: 5
++
++        pwm: false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pm8350c
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 9
++          maxItems: 9
++
++        gpio-reserved-ranges:
++          minItems: 1
++          maxItems: 5
++
++        pwm:
++          properties:
++            nvmem-cells:
++              minItems: 2
++
++            nvmem-cell-names:
++              minItems: 2
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pmi632
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 8
++          maxItems: 8
++
++        gpio-reserved-ranges:
++          minItems: 1
++          maxItems: 4
++
++        pwrkey: false
++        resin: false
++        rtc: false
++
++        pwm:
++          properties:
++            nvmem-cells:
++              maxItems: 1
++
++            nvmem-cell-names:
++              maxItems: 1
++
++        typec:
++          properties:
++            vdd-pdphy-supply: false
++
++      patternProperties:
++        '^mode-.*$': false
++    else:
++      properties:
++        typec:
++          required:
++            - vdd-pdphy-supply
++
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              enum:
++                - qcom,pm8350c
++                - qcom,pmi632
++    then:
++      properties:
++        pwm:
++          properties:
++            nvmem-cells: false
++            nvmem-cell-names: false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pm8150
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 10
++          maxItems: 10
++
++        gpio-reserved-ranges:
++          minItems: 1
++          maxItems: 5
++
++        pwm: false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,pm7250b
++              - qcom,pm8150b
++              - qcom,pm8150c
++              - qcom,pm8150l
++    then:
++      properties:
++        gpio-line-names:
++          minItems: 12
++          maxItems: 12
++
++        gpio-reserved-ranges:
++          minItems: 1
++          maxItems: 6
++
++        pwrkey: false
++        resin: false
++        rtc: false
++
++      patternProperties:
++        '^mode-.*$': false
++
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              enum:
++                - qcom,pm6125
++                - qcom,pm8150
++                - qcom,pm8150b
++                - qcom,pmi632
++                - qcom,pmk8350
++    then:
++      properties:
++        nvram: false
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pm7250b
++    then:
++      properties:
++        pwm: false
++
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              enum:
++                - qcom,pm7250b
++                - qcom,pm8150b
++                - qcom,pmi632
++    then:
++      properties:
++        typec: false
++        regulator-usb-vbus: false
++
++additionalProperties: true
++
++$defs:
++  key:
++    $ref: /schemas/input/input.yaml#
++
++    properties:
++      debounce:
++        $ref: /schemas/types.yaml#/definitions/uint32
++        description:
++          Time in microseconds that key must be pressed or released for state
++          change interrupt to trigger.
++
++      bias-pull-up:
++        $ref: /schemas/types.yaml#/definitions/flag
++        description: Enable pull up of the input pin.
++
++examples:
++  - |
++    #include <dt-bindings/iio/qcom,spmi-vadc.h>
++    #include <dt-bindings/input/input.h>
++    #include <dt-bindings/nvmem/qcom,pmic-sdam.h>
++    #include <dt-bindings/spmi/spmi.h>
++
++    spmi {
++        #address-cells = <2>;
++        #size-cells = <0>;
++
++        pm8150: pmic@0 {
++            compatible = "qcom,pm8150", "qcom,spmi-pmic";
++            reg = <0x0 SPMI_USID>, <0x1 SPMI_USID>;
++
++            gpio-controller;
++            #gpio-cells = <2>;
++            gpio-ranges = <&pm8150 0 0 10>;
++
++            interrupt-controller;
++            #interrupt-cells = <2>;
++
++            #thermal-sensor-cells = <0>;
++            io-channels = <&pm8150_adc ADC5_DIE_TEMP>;
++            io-channel-names = "thermal";
++
++            pm8150_adc: adc {
++                #address-cells = <1>;
++                #size-cells = <0>;
++                #io-channel-cells = <1>;
++                #thermal-sensor-cells = <1>;
++
++                channel@6 {
++                    reg = <ADC5_DIE_TEMP>;
++                    label = "die_temp";
++                };
++
++                channel@4f {
++                    reg = <ADC5_AMUX_THM3_100K_PU>;
++                    qcom,ratiometric;
++                    qcom,hw-settle-time = <200>;
++                    qcom,adc-tm;
++                    label = "board_therm";
++                };
++            };
++
++            nvram {
++                nvmem-layout {
++                    compatible = "fixed-layout";
++                    #address-cells = <1>;
++                    #size-cells = <1>;
++
++                    reboot-reason@88 {
++                        reg = <PMIC_SDAM(2, 0x08) 0x1>;
++                        bits = <1 7>;
++                    };
++                };
++            };
++
++            pwrkey {
++                debounce = <15625>;
++                bias-pull-up;
++                linux,code = <KEY_POWER>;
++            };
++        };
++    };
++
++  - |
++    #include <dt-bindings/iio/qcom,spmi-vadc.h>
++    #include <dt-bindings/input/input.h>
++    #include <dt-bindings/pinctrl/qcom,pmic-mpp.h>
++    #include <dt-bindings/spmi/spmi.h>
++
++    spmi {
++        #address-cells = <2>;
++        #size-cells = <0>;
++
++        pm8916: pmic@0 {
++            compatible = "qcom,pm8916", "qcom,spmi-pmic";
++            reg = <0x0 SPMI_USID>, <0x1 SPMI_USID>;
++
++            gpio-controller;
++            #gpio-cells = <2>;
++            gpio-ranges = <&pm8916 0 0 8>;
++
++            interrupt-controller;
++            #interrupt-cells = <2>;
++
++            #thermal-sensor-cells = <0>;
++            io-channels = <&pm8916_vadc VADC_DIE_TEMP>;
++            io-channel-names = "thermal";
++
++            pm8916_vadc: adc {
++                #address-cells = <1>;
++                #size-cells = <0>;
++                #io-channel-cells = <1>;
++
++                channel@8 {
++                    reg = <VADC_DIE_TEMP>;
++                };
++
++                channel@9 {
++                    reg = <VADC_REF_625MV>;
++                };
++
++                channel@a {
++                    reg = <VADC_REF_1250MV>;
++                };
++
++                channel@e {
++                    reg = <VADC_GND_REF>;
++                };
++
++                channel@f {
++                    reg = <VADC_VDD_VADC>;
++                };
++            };
++
++            audio-codec {
++                vdd-cdc-io-supply = <&pm8916_l5>;
++                vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
++                vdd-micbias-supply = <&pm8916_l13>;
++                #sound-dai-cells = <1>;
++            };
++
++            pinctrl {
++                led-state {
++                    pins = "mpp2", "mpp3";
++                    function = "digital";
++                    output-low;
++                };
++            };
++
++            pwrkey {
++                debounce = <15625>;
++                bias-pull-up;
++                linux,code = <KEY_POWER>;
++            };
++
++            watchdog {
++                timeout-sec = <60>;
++            };
++        };
++    };
++
++  - |
++    #include <dt-bindings/iio/qcom,spmi-adc7-pmk8350.h>
++    #include <dt-bindings/leds/common.h>
++    #include <dt-bindings/nvmem/qcom,pmic-sdam.h>
++    #include <dt-bindings/spmi/spmi.h>
++
++    spmi {
++        #address-cells = <2>;
++        #size-cells = <0>;
++
++        pmk8350: pmic@0 {
++            compatible = "qcom,pmk8350", "qcom,spmi-pmic";
++            reg = <0x0 SPMI_USID>;
++
++            gpio-controller;
++            #gpio-cells = <2>;
++            gpio-ranges = <&pmk8350 0 0 4>;
++
++            interrupt-controller;
++            #interrupt-cells = <2>;
++
++            adc {
++                #address-cells = <1>;
++                #size-cells = <0>;
++                #io-channel-cells = <1>;
++                #thermal-sensor-cells = <1>;
++
++                channel@44 {
++                    reg = <PMK8350_ADC7_AMUX_THM1_100K_PU>;
++                    qcom,ratiometric;
++                    qcom,hw-settle-time = <200>;
++                    qcom,adc-tm;
++                    label = "xo_therm";
++                };
++            };
++
++            nvram {
++                nvmem-layout {
++                    compatible = "fixed-layout";
++                    #address-cells = <1>;
++                    #size-cells = <1>;
++
++                    pmk8350_sdam_21: sdam@a00 {
++                        reg = <PMIC_SDAM(21, 0x0) 0x80>;
++                    };
++
++                    pmk8350_sdam_22: sdam@a80 {
++                        reg = <PMIC_SDAM(22, 0x0) 0x80>;
++                    };
++                };
++            };
++        };
++
++        pm8350c: pmic@2 {
++            compatible = "qcom,pm8350c", "qcom,spmi-pmic";
++            reg = <0x2 SPMI_USID>;
++
++            gpio-controller;
++            #gpio-cells = <2>;
++            gpio-ranges = <&pm8350c 0 0 9>;
++
++            interrupt-controller;
++            #interrupt-cells = <2>;
++
++            #thermal-sensor-cells = <0>;
++
++            pwm {
++                #address-cells = <1>;
++                #size-cells = <0>;
++                #pwm-cells = <2>;
++
++                nvmem-cells = <&pmk8350_sdam_21>, <&pmk8350_sdam_22>;
++                nvmem-cell-names = "lpg_chan_sdam", "lut_sdam";
++
++                led@1 {
++                    reg = <1>;
++                    color = <LED_COLOR_ID_GREEN>;
++                    function = LED_FUNCTION_INDICATOR;
++                };
++            };
++        };
++    };
++  - |
++    #include <dt-bindings/leds/common.h>
++    #include <dt-bindings/nvmem/qcom,pmic-sdam.h>
++    #include <dt-bindings/spmi/spmi.h>
++
++    spmi {
++        #address-cells = <2>;
++        #size-cells = <0>;
++
++        pmi632: pmic@2 {
++            compatible = "qcom,pmi632", "qcom,spmi-pmic";
++            reg = <0x2 SPMI_USID>, <0x3 SPMI_USID>;
++
++            gpio-controller;
++            #gpio-cells = <2>;
++            gpio-ranges = <&pmi632 0 0 8>;
++
++            interrupt-controller;
++            #interrupt-cells = <2>;
++
++            #thermal-sensor-cells = <0>;
++
++            nvram {
++                nvmem-layout {
++                    compatible = "fixed-layout";
++                    #address-cells = <1>;
++                    #size-cells = <1>;
++
++                    pmi632_sdam_7: sdam@300 {
++                        reg = <PMIC_SDAM(7, 0x0) 0x80>;
++                    };
++                };
++            };
++
++            pwm {
++                #address-cells = <1>;
++                #size-cells = <0>;
++                #pwm-cells = <2>;
++
++                nvmem-cells = <&pmi632_sdam_7>;
++                nvmem-cell-names = "lpg_chan_sdam";
++
++                led@1 {
++                    reg = <1>;
++                    color = <LED_COLOR_ID_RED>;
++                    function = LED_FUNCTION_INDICATOR;
++                };
++            };
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+index 7a889d888383..9f3fef16be96 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+@@ -31,85 +31,94 @@ properties:
+         deprecated: true
  
- static int pm8xxx_rtc_probe(struct platform_device *pdev)
- {
--	const struct of_device_id *match;
-+	const struct pm8xxx_rtc_regs *regs;
- 	struct pm8xxx_rtc *rtc_dd;
- 	int rc;
+   compatible:
+-    items:
+-      - enum:
+-          - qcom,pm2250
+-          - qcom,pm6125
+-          - qcom,pm6150
+-          - qcom,pm6150l
+-          - qcom,pm6350
+-          - qcom,pm660
+-          - qcom,pm660l
+-          - qcom,pm7250b
+-          - qcom,pm7550ba
+-          - qcom,pm7325
+-          - qcom,pm7550
+-          - qcom,pm8004
+-          - qcom,pm8005
+-          - qcom,pm8009
+-          - qcom,pm8010
+-          - qcom,pm8019
+-          - qcom,pm8028
+-          - qcom,pm8110
+-          - qcom,pm8150
+-          - qcom,pm8150b
+-          - qcom,pm8150c
+-          - qcom,pm8150l
+-          - qcom,pm8226
+-          - qcom,pm8350
+-          - qcom,pm8350b
+-          - qcom,pm8350c
+-          - qcom,pm8450
+-          - qcom,pm8550
+-          - qcom,pm8550b
+-          - qcom,pm8550ve
+-          - qcom,pm8550vs
+-          - qcom,pm8841
+-          - qcom,pm8909
+-          - qcom,pm8916
+-          - qcom,pm8937
+-          - qcom,pm8941
+-          - qcom,pm8950
+-          - qcom,pm8953
+-          - qcom,pm8994
+-          - qcom,pm8998
+-          - qcom,pma8084
+-          - qcom,pmau0102
+-          - qcom,pmc8180
+-          - qcom,pmc8180c
+-          - qcom,pmc8380
+-          - qcom,pmcx0102
+-          - qcom,pmd8028
+-          - qcom,pmd9635
+-          - qcom,pmg1110
+-          - qcom,pmh0101
+-          - qcom,pmh0104
+-          - qcom,pmh0110
+-          - qcom,pmi632
+-          - qcom,pmi8950
+-          - qcom,pmi8962
+-          - qcom,pmi8994
+-          - qcom,pmi8998
+-          - qcom,pmih0108
+-          - qcom,pmiv0104
+-          - qcom,pmk8002
+-          - qcom,pmk8350
+-          - qcom,pmk8550
+-          - qcom,pmk8850
+-          - qcom,pmm8155au
+-          - qcom,pmm8654au
+-          - qcom,pmp8074
+-          - qcom,pmr735a
+-          - qcom,pmr735b
+-          - qcom,pmr735d
+-          - qcom,pms405
+-          - qcom,pmx55
+-          - qcom,pmx65
+-          - qcom,pmx75
+-          - qcom,smb2351
+-          - qcom,smb2360
+-          - qcom,smb2370
+-      - const: qcom,spmi-pmic
++    oneOf:
++      - items:
++          - enum:
++              - qcom,pm2250
++              - qcom,pm6125
++              - qcom,pm6150
++              - qcom,pm6150l
++              - qcom,pm6350
++              - qcom,pm660
++              - qcom,pm660l
++              - qcom,pm7250b
++              - qcom,pm7550ba
++              - qcom,pm7325
++              - qcom,pm7550
++              - qcom,pm8004
++              - qcom,pm8005
++              - qcom,pm8009
++              - qcom,pm8010
++              - qcom,pm8019
++              - qcom,pm8028
++              - qcom,pm8110
++              - qcom,pm8150
++              - qcom,pm8150b
++              - qcom,pm8150c
++              - qcom,pm8150l
++              - qcom,pm8226
++              - qcom,pm8350
++              - qcom,pm8350b
++              - qcom,pm8350c
++              - qcom,pm8450
++              - qcom,pm8550
++              - qcom,pm8550b
++              - qcom,pm8550ve
++              - qcom,pm8550vs
++              - qcom,pm8841
++              - qcom,pm8909
++              - qcom,pm8916
++              - qcom,pm8937
++              - qcom,pm8941
++              - qcom,pm8950
++              - qcom,pm8953
++              - qcom,pm8994
++              - qcom,pm8998
++              - qcom,pma8084
++              - qcom,pmau0102
++              - qcom,pmc8180
++              - qcom,pmc8180c
++              - qcom,pmc8380
++              - qcom,pmcx0102
++              - qcom,pmd8028
++              - qcom,pmd9635
++              - qcom,pmg1110
++              - qcom,pmh0101
++              - qcom,pmh0104
++              - qcom,pmh0110
++              - qcom,pmi632
++              - qcom,pmi8950
++              - qcom,pmi8962
++              - qcom,pmi8994
++              - qcom,pmi8998
++              - qcom,pmih0108
++              - qcom,pmiv0104
++              - qcom,pmk8002
++              - qcom,pmk8350
++              - qcom,pmk8550
++              - qcom,pmk8850
++              - qcom,pmm8155au
++              - qcom,pmm8654au
++              - qcom,pmp8074
++              - qcom,pmr735a
++              - qcom,pmr735b
++              - qcom,pmr735d
++              - qcom,pms405
++              - qcom,pmx55
++              - qcom,pmx65
++              - qcom,pmx75
++              - qcom,smb2351
++              - qcom,smb2360
++              - qcom,smb2370
++          - const: qcom,spmi-pmic
++      - items:
++          - const: qcom,pmc8180
++          - const: qcom,pm8150
++          - const: qcom,spmi-pmic
++      - items:
++          - const: qcom,pmc8180c
++          - const: qcom,pm8150c
++          - const: qcom,spmi-pmic
  
--	match = of_match_node(pm8xxx_id_table, pdev->dev.of_node);
--	if (!match)
-+	regs = platform_get_match_data(pdev);
-+	if (!regs)
- 		return -ENXIO;
+   reg:
+     minItems: 1
+@@ -129,10 +138,6 @@ properties:
+     type: object
+     $ref: /schemas/regulator/qcom,spmi-regulator.yaml#
  
- 	rtc_dd = devm_kzalloc_obj(&pdev->dev, *rtc_dd);
- 	if (rtc_dd == NULL)
- 		return -ENOMEM;
+-  pwm:
+-    type: object
+-    $ref: /schemas/leds/leds-qcom-lpg.yaml#
+-
+ patternProperties:
+   "^adc@[0-9a-f]+$":
+     type: object
+@@ -250,7 +255,45 @@ allOf:
+         "^adc-tm@[0-9a-f]+$":
+           $ref: /schemas/thermal/qcom-spmi-adc-tm5.yaml#
  
--	rtc_dd->regs = match->data;
-+	rtc_dd->regs = regs;
- 	rtc_dd->dev = &pdev->dev;
+-additionalProperties: false
++  # All user IDs in one node, PMIC functions have no device nodes
++  - if:
++      anyOf:
++        - properties:
++            reg:
++              minItems: 2
++        - properties:
++            compatible:
++              contains:
++                enum:
++                  - qcom,pm7325
++                  - qcom,pm8350c
++                  - qcom,pmk8350
++            '#address-cells': false
++    then:
++      $ref: /schemas/mfd/qcom,pm8150.yaml#
++
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,pm6125
++              - qcom,pm7250b
++              - qcom,pm7325
++              - qcom,pm8150
++              - qcom,pm8150b
++              - qcom,pm8150c
++              - qcom,pm8150l
++              - qcom,pm8350c
++              - qcom,pm8916
++              - qcom,pmi632
++              - qcom,pmk8350
++    else:
++      properties:
++        pwm:
++          type: object
++          $ref: /schemas/leds/leds-qcom-lpg.yaml#
++
++unevaluatedProperties: false
  
- 	rtc_dd->regmap = dev_get_regmap(pdev->dev.parent, NULL);
-@@ -673,6 +680,7 @@ static void pm8xxx_shutdown(struct platform_device *pdev)
- }
- 
- static struct platform_driver pm8xxx_rtc_driver = {
-+	.id_table = pm8xxx_platform_id_table,
- 	.probe		= pm8xxx_rtc_probe,
- 	.shutdown	= pm8xxx_shutdown,
- 	.driver	= {
+ examples:
+   - |
+diff --git a/include/dt-bindings/nvmem/qcom,pmic-sdam.h b/include/dt-bindings/nvmem/qcom,pmic-sdam.h
+new file mode 100644
+index 000000000000..c8dfba9b489f
+--- /dev/null
++++ b/include/dt-bindings/nvmem/qcom,pmic-sdam.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef _DT_BINDINGS_NVMEM_QCOM_PMIC_SDAM_H
++#define _DT_BINDINGS_NVMEM_QCOM_PMIC_SDAM_H
++
++/*
++ * Offset in the memory of SDAM module n. The modules are numbered starting
++ * from 1, each of them has 128 bytes of memory.
++ */
++#define PMIC_SDAM(n, offset)		(((n) - 1) * 0x80 + (offset))
++
++#endif
 
 -- 
 2.47.3

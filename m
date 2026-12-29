@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798549194;
-	b=oDO3u+L804rG2oj9P2D5IDiZSD/QX1X0tMRLnAb+gpNVr4Am0dB9orAEROjdY4kbEfnW
-	 ufBFo5ECDRaHLmX3chdz2C884uO+ZW47urT6qmo4R0eXauhjZFAwkp8mP8mOLDmCCMv1v
-	 t+R0Vdjs3hQx856gFYoTpUaEzCA37UfiaO/S44qjIHQ/8Ntlx71XryvjjH9Uf5EvFKtit
-	 Yzy509WSDp+KGoU6AIU0V2rvBjr9K0W/YVlaHIZ/c+1QJS1Yba0SUsnq8dFFROHs1Anpg
-	 RK5rCM2XbIPCSJ8Tn/aLZcG1bEev7goz555JG3r1jf0tSpKY8oJAmjJDuM82v3zwdBQ==
+	b=rYYiVdyEcwm5ppCBegEx2cSyjqYXRUg928GvWQ3kbjfD75N9YQFh9pQhgI2VCtBUEpub
+	 t7CgA1Et1JKN4gRI4n1VqWW3w+HiVCKVU8pfHcVIINxLZ5mp8F1VRRtRYf9wSGq+ZG8eO
+	 AuLLOOv4SS2CiK6Tobujp2l1X3WP4hqLvkCSMSsxrzspk+iAO6/2iCN9VBIYWFEa4FWPY
+	 fm+c81VBgGJJD/hCnyRCC7AMsQW4IRp/6zP7ZFVgCaU9urJG5DLDBdDT95ckQvd8WmD4C
+	 XnA5JiYVUxQrD87ar7qPIisIOxP0mVUagfXH1/1vsd6z8Ruzg5oZ4Q4kHpowL21ESoA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798549194;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=aAWcoxSJnjEreifcsHjXkFiYbGkfJXjGPbXQMlvs39Y=;
-	b=vJuEbTMPKSgVCcPhrE2lkfORjFGzfn819yynPN5OJiFuleQAuxi7F8YAoYBhBUDj/WU7
-	 6EUUAYjR9VfH9d6y/6wnQ35zFP0cTyArSNtGveFsPt3sjGCVdICYvyQg4UuHlK1hPvoUl
-	 RUZwyaZZIjekxYr7/ipTPVfzVhISch+zjAYQHAUCZhGBYZhu3XeAvjBRvW5ut5dsDsUbs
-	 /z03jkDC1MFpAAeivlWxAmP/xl0H1v1lTsxVa7XB5ploFzOTLXf3bmSdXODErYHes5ekq
-	 xApi9L3QJGYIrL4irYKoO4QPXBQQ7sXF5NrlT4aF8RY6DlVMn7T8Y+4EeEoqxH0lQrQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BvWzb1J+vxh7xKEMLOHFrw53yxdwVQMUaCi1m/CckjA=;
+	b=lJGtZEuCe9QXrKUbitqnfb7AYBRIPH7o6IkW73sw48OXyL6GPdokG14zlP1BcEDKrvii
+	 YZXd0a6iexaVhjO1u3Lyh++v6KIy7l3OyBwNtLjRSMosIaU8fiIXjX4qtcJLkREeZoATP
+	 hhX/uoCV5w9fbRmtlmibB74Nn+faKPwPnEDWN0lTm7AXRYB6ujPeCVjyuNvR9W/nk6rSP
+	 jtEpRcg4fyUzUOuAdxXM2gsvW8RupdmOagKBr2fdraGaIy+Mzu2LFd7Nm9ASYv5DNtMxO
+	 gQHkgBg6MIc48OwN0YQYMl54kZjLofIcdVafJX2CsmLjdAsGvU3VwyX6TRENr40LK6Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iT7IOXlm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqVlH2cg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E727606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23EA606A684
 	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 12:59:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iT7IOXlm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqVlH2cg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798549194;
-	b=L8GtL0y+TSeTbON4D0mNkxMic8BfGjPCfYe+ZjFPr2wRAMKw9eMeDw6yKZQUqpmVB4da
-	 428yCXo++1cBr5ZXOqQRCsn6SGX0WTOMaNYm4vAYMuloQlbSJIe9Ect8zpE/qlikmalJD
-	 Nzara7lX8587pJcXlYP/I4rnlPRbCJvFlxXYjTuiOJlXHFTYLR33jNM0ZOHgr1834LqMg
-	 qjaGCy6AOx+ZVhYNY3DCSrdDp1way7DhRA0g2tzafwHSzPfFGeOFCamFC4L3ycf5rdlH7
-	 oHjdroFFwyDh6OH5rX3hWe8XeJxbUA9sIiLH3+Fgdc1h1rhx9s+EwZdCaS0x5D1hYnQ==
+	b=yd2mXnFjGn2eEkEv7HeeMicCYlLN15n/aeOQRdu0NGRi5O+aZLI9Ce7QbOYcKbnm0Cza
+	 O/redN2vhq3OGSyEHTfepmsI+pMowHwt49WTs1mII8BlU+7ZrCWChQaq/7navNu5FhMu6
+	 bvQEUz0PbZUcCbr6TU0vKKeWH3Ca9UrUGolNNS5xaaIwwzekkB1PzSwl+vj4Jc/hj0gCF
+	 +4ff1I8w5rcp5G72JKWs8kaBdw2vTlbS8X7cHejiaKs4eYKexhw+lY8Ro/MeughDvVqmK
+	 q3bo8ctBAFUSvNSRJ4DUpV7H36THbtsFH7gnywXxcl5S1uA4r+8KEeO1pMoGBXn2VTw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798549194;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=aAWcoxSJnjEreifcsHjXkFiYbGkfJXjGPbXQMlvs39Y=;
-	b=MCtUUZZH+8hfoRp2XL+mr9nkqTYuuIA/B5OPd3R2tayoYtB6WeiARqgYVYpb3Ko45Jcj
-	 ej6HdVdmRJOVDpC8DPGuA386wgM3scTyoXgjtNWePZH+gCbJeKr07U6Tmb/Kat8tCfRR7
-	 RVoPYGH7eQPaZ1tjI5PKPI6Va8OPS7JaHWbwS9Mzt+L5gSXORAqmf/mZH/bCICGnYq5zs
-	 kczklsUU1d28MDu8Rc/okwzdMZoIWePX5jP2b0PoqK1F+sLEQtoiKyQ5fkFqMCZF+NydZ
-	 2vpSInR9MT3aWk0NiSDYaq05oHZiedyqsf7d0dLDK/olkMzxivyK6CRm4cHmrIP1IyQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BvWzb1J+vxh7xKEMLOHFrw53yxdwVQMUaCi1m/CckjA=;
+	b=X7yGFu1M1ZBzoJNzAqBP8JCkvRr2DBgJtUoINojLVSyCtGS8cksLy7blzQOV4esFU8Oc
+	 VhNaNtw3i+hlPDXQWgUBFOjxpGzkGrypNQFEApsFKS/197o50o034Ieyfr/P1cwa1ZE80
+	 Ey6ztjwVpL5lPTAjbCfePTgMn1qa6UnsWa23jBAmlsaMQ4Qwgapo0E2KSnZ4rTdp5ylCI
+	 px+0u4Hqympme//1WkJUPrkySQX3dUl61u84nJ3zzje3kATLJ+3nkxNyS8+SVtymoyQ9G
+	 FVYb00HVgwk4LrM3oJGyEimnHa9KXprdmA5EKXkELQ6fKj6tw43dZMWoJBLpvra/sFQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B558C1F000D9;
-	Tue, 29 Dec 2026 12:59:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0491C1F000DA;
+	Tue, 29 Dec 2026 12:59:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798549194;
-	bh=aAWcoxSJnjEreifcsHjXkFiYbGkfJXjGPbXQMlvs39Y=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=iT7IOXlmDv1DDYLMQlCtTpqdldDbdTu0lFo0iVuMuT1lm5QtUi7Q1cqtOT/xMA+IZ
-	 WTEYORthA36Vszg2KO/Sg8OWVkHljlPBxt+G2D6ufKmBbCkI6jeBwlZc2Dwoqs9aw1
-	 KReIouNai0FUaipV8c6IDLVtmsYKiiRxK7pCvoQsWEPf63PofYygfcnT14JmbXG/Hc
-	 D2sWf15+5cRtRsek7hmLS3Ap8IaCZ87nAaLaOtUkAoKSirlGyZaRFBJlIM5vLQh2ib
-	 GES/v3C9jTljucHaUKcLDxPH3kAYaTCVrY8J8E9gye8YFftq4bru7efY3it79fAg4R
-	 sl38H9/+ayVqA==
+	bh=BvWzb1J+vxh7xKEMLOHFrw53yxdwVQMUaCi1m/CckjA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NqVlH2cgUHc5btyHqldYi6Ja1fkqT5GxsmNLSQBBA8HkELExkNCwkpYqCxnIumL3l
+	 rJizqajUsNkbUT1zZYHv8+8VB6P5wbUs5E9sJKCoP8/DL8uCJ8oHywJhMYo2pMAiCQ
+	 GGzfDSpTElN5xGHhU6pJACfeKxkPpdCW2pN/CcuZ61FNrzlDxY93xrRFA2h8ZhfzGp
+	 4vylkjjTSa4ylfIKtW95vL9Ys95j3UUayIvqYo5wjMNMOTiP92pcraEEoydl5/P+a+
+	 m0gwEUub0NLgq5+gXiBDBhBPUoiVBjLmbHrPLbOqu/+kTcgkWF08o46xexWpk/i8Ff
+	 EPUJYZHzJFNUQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 446A6586A2;
+	by lkml.kernel.org (Postfix) with ESMTP id 895FA586A5;
 	Tue, 29 Dec 2026 12:59:53 +0000 (UTC)
 From: Nomophobia via B4 Relay <devnull+contact.nomoworx.com@kernel.org>
-Subject: [PATCH v2 0/2] HID: logitech-headset: add G325 LIGHTSPEED and full
- battery status
-Date: Tue, 29 Dec 2026 14:59:52 +0200
-Message-Id: <20261229-logitech-g325-v2-0-789a06b9137f@nomoworx.com>
+Date: Tue, 29 Dec 2026 14:59:53 +0200
+Subject: [PATCH v2 1/2] HID: logitech-headset: add the G325 LIGHTSPEED
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -85,68 +83,131 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDXRoRKuIhaMUSOCtIhE3F2xf
- Iv/L/DshD2U0QWOD/GyzAEYR0BDM1tW0gUDJphrxEJNi5WNaVA2RaMSNqRNpqnLEUKzOu7l/H5
- V/dvv7ci0vRO47wfzOmc5cQAAAA==
-X-Change-ID: 20261229-logitech-g325-0e5c1541cd62
+Message-Id: <20261229-logitech-g325-v2-1-789a06b9137f@nomoworx.com>
+References: <20261229-logitech-g325-v2-0-789a06b9137f@nomoworx.com>
+In-Reply-To: <20261229-logitech-g325-v2-0-789a06b9137f@nomoworx.com>
 To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
 Cc: =?utf-8?q?Filipe_La=C3=ADns?= <lains@riseup.net>, 
  =?utf-8?q?M=C3=A9ven_Car?= <meven@kde.org>, Michael Neys <michael@neys.be>, 
  linux-input@vger.kernel.org, Nomophobia <contact@nomoworx.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549192; l=1837;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549192; l=3773;
  i=contact@nomoworx.com; s=20261226; h=from:subject:message-id;
- bh=iLunkrhR/OWC101Ng5tpPGRBbP0yZVZISN2IQZDie1Y=;
- b=/LVP1oysgLIRL3NiEo1zVA2nEedSInN0XA8CBsBkU4/HcQJLwbCktvzMpAgT7N/mEJfWd0kw8
- gFMDMAYGxlBBmgrBl3dOY5J4haU7M/yOpH/gzMW7cdmlOhZkdhJ9APO
+ bh=LSiGeAmUG4xgc5bD1mIVkMX+RqfrfSHAjgQKRR6uKg0=;
+ b=jFdG6peDRBngupRUiTNcsknCxypiqj2eYu23TjvIExXM+hGXRGhlURvxopWyRNKndGAH1XtlI
+ Fu3srCLYKomDZZz1SP/n4XE/y1tWbmCet8uy77JyqFh9Gqzr6z115ME
 X-Developer-Key: i=contact@nomoworx.com; a=ed25519;
  pk=hQvTQc7WNSrJe3vY0txgvhr+orcqicepfVlWPN4L5S4=
 X-Endpoint-Received: by B4 Relay for contact@nomoworx.com/20261226 with
  auth_id=1999
 X-Original-From: Nomophobia <contact@nomoworx.com>
 Reply-To: contact@nomoworx.com
+Content-Transfer-Encoding: 7bit
 
-This series adds battery reporting support for the Logitech G325 LIGHTSPEED
-wireless headset (046d:0b21) on top of Michael Neys's PRO X3 LIGHTSPEED
-series, and reports POWER_SUPPLY_STATUS_FULL when a headset returns battery
-state 0x03.
+From: Nomophobia <contact@nomoworx.com>
 
-Based on:
-https://lore.kernel.org/linux-input/20261224-pro-x3-v2-1-be4bc7b52ed8@neys.be/
+Add battery reporting support for the Logitech G325 LIGHTSPEED wireless
+headset receiver (046d:0b21).
 
-Companion systemd hwdb entry (merged):
-https://github.com/systemd/systemd/pull/45641
+The G325 uses the same report 0x50 protocol at headset address 0x23 as
+the PRO X3 LIGHTSPEED, with the battery feature at index 7. Captured
+frames on physical hardware:
 
-Changes in v2:
-- Rebased on top of Michael Neys's PRO X3 LIGHTSPEED v2 patch, using the
-  model table and validated enum index in driver_data (fixes new_id safety).
-- Changed the G325 battery request length byte from 0x0b to 0x08 (verified
-  on physical G325 hardware).
-- Read the 1%-resolution battery level from byte 11 (same offset as PRO X 2
-  and PRO X3) and included raw request/discharging/charging/full frames in
-  the commit message showing bytes 11 and 12 differing (0x36 vs 0x32).
-- Listed G325 LIGHTSPEED in the drivers/hid/Kconfig help text.
-- Split battery state 0x03 -> POWER_SUPPLY_STATUS_FULL into patch 2/2 and
-  noted that it applies to all models handled by the driver.
-- Moved the AI assistant disclosure into the commit messages (Assisted-by).
-- Link to v1: https://lore.kernel.org/r/20261226-logitech-g325-v1-1-8e16bf170248@nomoworx.com
+  request:     50 23 08 00 03 1a 00 03 00 07 0a
+  discharging: 50 23 0b 00 03 10 00 06 00 07 0a 36 32 00
+  charging:    50 23 0b 00 03 10 00 06 00 07 0a 36 32 02
+  full:        50 23 0b 00 03 10 00 06 00 07 0a 64 64 03
+  power off:   50 23 05 00 03 00 00 00
+  power on:    50 23 05 00 03 00 00 01
 
+Byte 11 (0x36 = 54%) reports the fine-grained 1% battery level and sits
+at the same offset as on PRO X 2 and PRO X3, while byte 12 (0x32 = 50%)
+is a stepped value.
+
+Tested on physical Logitech G325 LIGHTSPEED hardware (046d:0b21) with
+UPower and KDE Plasma.
+
+Assisted-by: Antigravity:Gemini
+Signed-off-by: Nomophobia <contact@nomoworx.com>
 ---
-Nomophobia (2):
-      HID: logitech-headset: add the G325 LIGHTSPEED
-      HID: logitech-headset: report full status for battery state 0x03
-
  drivers/hid/Kconfig                |  1 +
  drivers/hid/hid-ids.h              |  1 +
- drivers/hid/hid-logitech-headset.c | 46 +++++++++++++++++++++++++++++---------
- 3 files changed, 38 insertions(+), 10 deletions(-)
----
-base-commit: 10db3a465715ab2cc7a65ea744918cf996b6b72a
-change-id: 20261229-logitech-g325-0e5c1541cd62
+ drivers/hid/hid-logitech-headset.c | 15 +++++++++++++++
+ 3 files changed, 17 insertions(+)
 
-Best regards,
---  
-Nomophobia <contact@nomoworx.com>
+diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+index eb69f2546..31855c825 100644
+--- a/drivers/hid/Kconfig
++++ b/drivers/hid/Kconfig
+@@ -701,6 +701,7 @@ config HID_LOGITECH_HEADSET
+ 	option.
+ 
+ 	Supported devices:
++	- G325 LIGHTSPEED
+ 	- PRO X 2 LIGHTSPEED
+ 	- PRO X3 LIGHTSPEED
+ 
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index f629cb585..9929ebbbb 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -955,6 +955,7 @@
+ #define USB_DEVICE_ID_LOGITECH_Z_10_SPK	0x0a07
+ #define USB_DEVICE_ID_LOGITECH_AUDIOHUB 0x0a0e
+ #define USB_DEVICE_ID_LOGITECH_PRO_X_2_LIGHTSPEED	0x0af7
++#define USB_DEVICE_ID_LOGITECH_G325_LIGHTSPEED		0x0b21
+ #define USB_DEVICE_ID_LOGITECH_PRO_X3_LIGHTSPEED	0x0b45
+ #define USB_DEVICE_ID_LOGITECH_T651	0xb00c
+ #define USB_DEVICE_ID_LOGITECH_DINOVO_EDGE_KBD	0xb309
+diff --git a/drivers/hid/hid-logitech-headset.c b/drivers/hid/hid-logitech-headset.c
+index 6cc1cc820..6a52108b2 100644
+--- a/drivers/hid/hid-logitech-headset.c
++++ b/drivers/hid/hid-logitech-headset.c
+@@ -67,6 +67,11 @@ static const u8 logi_headset_pro_x3_request[] = {
+ 	0x50, 0x23, 0x08, 0x00, 0x03, 0x1a, 0x00, 0x03, 0x00, 0x05, 0x0a
+ };
+ 
++/* Report 0x50, headset at address 0x23, battery feature at index 7. */
++static const u8 logi_headset_g325_request[] = {
++	0x50, 0x23, 0x08, 0x00, 0x03, 0x1a, 0x00, 0x03, 0x00, 0x07, 0x0a
++};
++
+ /*
+  * driver_data is an index into this table, not a pointer, because new_id in
+  * sysfs can bind a device with any driver_data value. It starts at 1, so a
+@@ -75,6 +80,7 @@ static const u8 logi_headset_pro_x3_request[] = {
+ enum logi_headset_model_id {
+ 	LOGI_HEADSET_PRO_X_2 = 1,
+ 	LOGI_HEADSET_PRO_X3,
++	LOGI_HEADSET_G325,
+ };
+ 
+ static const struct logi_headset_model logi_headset_models[] = {
+@@ -90,6 +96,12 @@ static const struct logi_headset_model logi_headset_models[] = {
+ 		.offset = 1,
+ 		.battery_tag = 0x05,
+ 	},
++	[LOGI_HEADSET_G325] = {
++		.request = logi_headset_g325_request,
++		.request_len = sizeof(logi_headset_g325_request),
++		.offset = 1,
++		.battery_tag = 0x07,
++	},
+ };
+ 
+ struct logi_headset {
+@@ -353,6 +365,9 @@ static const struct hid_device_id logi_headset_devices[] = {
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
+ 			 USB_DEVICE_ID_LOGITECH_PRO_X_2_LIGHTSPEED),
+ 	  .driver_data = LOGI_HEADSET_PRO_X_2 },
++	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
++			 USB_DEVICE_ID_LOGITECH_G325_LIGHTSPEED),
++	  .driver_data = LOGI_HEADSET_G325 },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
+ 			 USB_DEVICE_ID_LOGITECH_PRO_X3_LIGHTSPEED),
+ 	  .driver_data = LOGI_HEADSET_PRO_X3 },
+
+-- 
+2.98.0
 
 

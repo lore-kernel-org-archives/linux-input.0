@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562210;
-	b=l/nWQPMYGvOWs/8euHHcaruaIkhkJCLWLHcLOIaHMYn1213TZtebJeGKCQGLX5ST6wXT
-	 1riPTDWhA7KwyD26AGkXujuzOmmuJN68YUnDfBStbFnYVyF5zXjsOuiFYWnKhgdBGlrIg
-	 +c1YTm1HjmR4q7mFubn9W83cV8zP2x8IuXl9ItQvZ/LtzoIe5YeuljVNX1xtggppj5xri
-	 MIJtGqujQK0PepkBKxzTeKkVkQUrhIVa3JNLzw06J8o7MNmXW/t2RiDcmwbCo/97343Gm
-	 D+Gme/DsxaMm36B3C9/b7YqSMj1tZ9jc80MxJL/wslWdYqWaeIhos0A7ekH4yLaOK3w==
+	t=1798562572;
+	b=lhi1mqqamnwHwpd+XeP6dByigUyfJNyEhXR5Dng4oZqt7Gwxb7uDvU1npT5+tcWuwgio
+	 Xy448ZVN9tnhkmKdiT6OjtS/KHzHpChwJ2nqGdr4d665FqRIdGf1uGV7Lsh9rUMYo9qzd
+	 NKgap6RQDCeXZorE9m6g6DQH1tm5lwtSzNfmyRsmAAb34gXJ88zzGXrd4fkCKcOEcPigL
+	 +nx1CHqhIAL3SCZui0WLXMV4V3yKgUic8ML6CZ1i3ZYxBlCXIaD6dutxTf+ZNshcfWG3t
+	 Fjd7WLe4A+0UxTFGdMI+52yQpoSylkjl6SDPTbuxKQWG5gtU08AWL97obZ4qUPDYMtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562572;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yfI1tiMRpTJKVylRmiMMeUOMkufEXrN8XU3XXFo3pso=;
-	b=1uyxyFiJTZvWCBuG6Fjsf+5Br4nvZdEsfcKAULcCIaecFG5TkPeH5CvfiNWI9qOOOej3
-	 Fg8pHtKCO9fRS5jOQeh/OCcnt7V/ytnizggRL/jzJWLFXHOPLuUDD+OzmauABHSYNQSMK
-	 36ygcW2WNm99w270pm4Cro3w0taP57FpSre94kt8YekMCmZwYilINOZsQovD3jdkrogJR
-	 5A1Fh8KCny/jNZzYG5IPZz48mu4amyWSzoSy0N5g5lQSe+ElLtFlZWgE49/hFW9dQbr26
-	 umCR38klbrR5k3HvRPZ9UNkc24ddB7/xpjuTHFqS+C+4fvTYSAPgNiu0F2UjFmsCaEQ==
+	bh=MlLvsAXMpMaZcJgLTcPY/nviaG5Zk6UOqCdJ9nMrWq8=;
+	b=wBGlJTIxIwsmeJQhY/BByF2TctMPSO9LQvic+vgszAwltsJfbptXXGo3oR5j70oZNr9t
+	 9wCU8jyfT4ZXsyRzkiBrcY3PM4QkMD/aOJg9EyycVlmrbbc9CCx+P1fGcoJf9J5w85NHN
+	 cEQ76BmVi7kTIG/ca+AyWyPIhehQSlEEsLkec8J6YLvNDXalRcdVsfM8z5x41ah4Zxobx
+	 zYh1M+Za0okF80ogqco/mcREskWr5HUp+6AnPytDkAycfL++FtyAQx1o0D+81xiGpoTei
+	 hP8M2Pq+uKv47M1cQHKCxEs5bfBqE/o6wEA4wn8G/kiF3iJk6T+dxcGEn3lbJIEhv9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AljC4Iok;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/7sfAgF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDD1606A31F;
-	Tue, 29 Dec 2026 16:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 460CA606A31F;
+	Tue, 29 Dec 2026 16:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AljC4Iok
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D89B81F000DA;
-	Tue, 29 Dec 2026 16:36:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/7sfAgF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285F41F000D9;
+	Tue, 29 Dec 2026 16:42:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562210;
-	bh=yfI1tiMRpTJKVylRmiMMeUOMkufEXrN8XU3XXFo3pso=;
+	s=k20260515; t=1798562571;
+	bh=MlLvsAXMpMaZcJgLTcPY/nviaG5Zk6UOqCdJ9nMrWq8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AljC4Iokum7zHZ99h2nMma5yn/qZqGwx/KZrHfLYG6awCn4C996zyG/ORKw5Dpg3a
-	 ljqY/MoH7LSq8Av+dpvBxYLMBsNqRSGZXJnEUEMU5YUOU3eQRthWdoA46sLKHdFsTJ
-	 kedjNHiGuCwnaY6oavePJZYBkEpNmEBiUWK0KLkG8Wdc8H1c1JmNwFz1kGtpIR1zYk
-	 /iNRU4BWTpGi0u3mudClvwHnasqIFVtf29C2sNPwJcj1JHvghA3YrzIsXwEcmhUmla
-	 5qYkOy4RDGmYlG0ebPq6HPOcPjhlkw0M3r5xVb+/GdvVRagHGu5YrTInTHZREfeOyY
-	 hRTtw7unPXJpg==
-Message-ID: <sashiko-outbox-291817@kernel.org>
+	b=U/7sfAgFT2/BGyQL6Q16Y6C2bsFjt/1yyBcHo6WNTN88QKQeatUM7iZVmMbOxCJ+7
+	 RRX3xK/14WOd0KSmbmhjCF0bX9w+w7CGSbhjhfuUoH31us78t9CRobpQIj2hqo+/aM
+	 xA/fijBI2z/Q7bXSxUU6ct+QrWESNA/mOPMBKReC/oBaSvrnzdFbt6TtqnlMbtoYlt
+	 458LyVINHG0xqsN66KcYjhnNmjQ4TwMXDd79jREdmmOQODqBd4pdb99VLyjGpjMzkn
+	 yQvOd2goI2vlhp4cHNdwanArtCWgTIOP6AdoqgpLVYUNYKA1aEm4NRDa90QRA1f+0F
+	 kQvDUY5ZpizZQ==
+Message-ID: <sashiko-outbox-291838@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 30/55] watchdog: pm8916_wdt: Support devices
- created by the PMIC driver
+Subject: Re: [PATCH RFC v2 42/55] mfd: qcom-spmi-pmic: Describe PM8916
+ functions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
  Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-30-93df25316059@oss.qualcomm.com>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-42-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
- <20261229-b4-spmi-pmic-flat-v2-30-93df25316059@oss.qualcomm.com>
+ <20261229-b4-spmi-pmic-flat-v2-42-93df25316059@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -62,64 +62,56 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:36:49 +0000
+Date: Tue, 29 Dec 2026 16:42:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] watchdog: redundant platform_get_resource() lookup in
-  pm8916_wdt_probe()
+- [Low] mfd: qcom-spmi-pmic: wrong IRQ trigger type for PM8916
+  temp-alarm
 --
 
-commit f0d1be6424a4a4d008835bceb25b18a3aa8e26b5
+commit c453d414fb0485e231c21ae5fb34a8c46842b4a7
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-watchdog: pm8916_wdt: Support devices created by the PMIC driver
+mfd: qcom-spmi-pmic: Describe PM8916 functions
 
-This commit updates pm8916_wdt_probe() to look up the parent regmap and
-register base from IORESOURCE_REG when the watchdog device is created
-directly by the PMIC driver, and adds a platform_device_id table for
-matching.
+This commit adds the pm8916_cells[] table describing PM8916 subfunctions
+so they can be instantiated from a single PMIC device node.
 
-> diff --git a/drivers/watchdog/pm8916_wdt.c b/drivers/watchdog/pm8916_wdt.c
-> index 16778c67d4292..cf13440df0ca6 100644
-> --- a/drivers/watchdog/pm8916_wdt.c
-> +++ b/drivers/watchdog/pm8916_wdt.c
-> @@ -9,6 +9,8 @@
->  #include <linux/regmap.h>
->  #include <linux/watchdog.h>
+> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
+> index d18ebd0b9c51e..92f5121634c44 100644
+> --- a/drivers/mfd/qcom-spmi-pmic.c
+> +++ b/drivers/mfd/qcom-spmi-pmic.c
+> @@ -258,6 +258,43 @@ static const struct pmic_spmi_cell pm8150l_cells[] =
+=3D {
+>  	PMIC_CELL_LPG("pm8150l-lpg"),
+>  };
 > =20
-> +#include <soc/qcom/qcom-spmi-pmic.h>
-> +
->  #define PON_POFF_REASON1		0x0c
->  #define PON_POFF_REASON1_PMIC_WD	BIT(2)
->  #define PON_POFF_REASON2		0x0d
-> @@ -157,14 +159,22 @@ static int pm8916_wdt_probe(struct platform_device =
-*pdev)
->  	 * of the pm8916 mfd device. We want access to the pm8916 registers.
->  	 * Retrieve regmap from pm8916 (parent->parent) and base address
->  	 * from pm8916-pon (pon).
-> +	 * If the device is created by the pm8916 mfd driver, it is a direct
-> +	 * child of the latter and has the base address in its resources.
->  	 */
-> -	wdt->regmap =3D dev_get_regmap(parent->parent, NULL);
-> +	if (platform_get_resource(pdev, IORESOURCE_REG, 0)) {
-> +		wdt->regmap =3D dev_get_regmap(parent, NULL);
-> +		err =3D qcom_pmic_get_base(pdev, 0, &wdt->baseaddr);
-> +	} else {
-> +		wdt->regmap =3D dev_get_regmap(parent->parent, NULL);
-> +		err =3D device_property_read_u32(parent, "reg", &wdt->baseaddr);
-> +	}
+> +static const struct pmic_spmi_cell pm8916_cells[] =3D {
+> +	{
+> +		.name =3D "pm8916-gpio-mpp",
+> +		.prop =3D "gpio-controller",
+> +		.reg =3D { 0xc000, 0xa000 },
+> +	},
+> +	PMIC_CELL_TEMP_ALARM,
 
 [Severity: Low]
-Can the struct resource pointer returned by platform_get_resource() be saved
-and used directly instead of calling qcom_pmic_get_base()?
+Should PM8916 use IRQ_TYPE_EDGE_RISING instead of IRQ_TYPE_EDGE_BOTH for
+the temp-alarm interrupt?
 
-qcom_pmic_get_base() repeats the same platform_get_resource() lookup and
-sets *base =3D res->start, so its fallback paths are unreachable here.  Usi=
-ng
-res->start directly avoids the duplicate lookup and lets this file drop the
-<soc/qcom/qcom-spmi-pmic.h> include.
+PMIC_CELL_TEMP_ALARM hardcodes IRQ_TYPE_EDGE_BOTH, whereas
+arch/arm64/boot/dts/qcom/pm8916.dtsi configures peripheral 0x24 IRQ 0 as
+IRQ_TYPE_EDGE_RISING because the Gen1 QPNP temp-alarm block pulses the
+interrupt line on both overheating and cooling transitions.
+
+Since qpnp_tm_probe() requests the IRQ without an IRQF_TRIGGER_* override,
+qpnpint_irq_set_type() programs both rising and falling edge triggers in
+hardware.  That can latch a spurious second interrupt on the falling edge
+of a stage-change pulse, running qpnp_tm_isr() twice per transition.
+
+Parameterizing PMIC_CELL_TEMP_ALARM by trigger type, similar to
+PMIC_CELL_RTC(_type), would preserve IRQ_TYPE_EDGE_RISING for PM8916.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
-ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D30
+ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D42

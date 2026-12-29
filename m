@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562599;
-	b=wifJwloJEd+cuGqv0ymHmBhq0xTs5GwBqVzdtwkDzNyQxXnmhfgcRu5hPwioYIt9ALnn
-	 +3G9sWniFQ1LY7rd5ApT6s3Ie+RB9Ao92vlMWnjNbb1OmmGYBs2IHXCP237Pg5C2+JwMK
-	 YgFtD7Qzht+FiGhrHZG8gAkAYB2YkaCOmh3SA4Za3U/TpKYc9T70/VRfIxu4CMJnNuE+c
-	 EKYOyt6P0Z635nDfsMGPj+yIvQMfrnz3T6bVCVPtN3d8CkND6l2phiD9DrX2beaFN1tSD
-	 3ZIVOue5HRtz1sXSmcfBFgg8Xlh72fca5GknKnsuZv6eWvpC+FwbbAOpzZIb0hynKCw==
+	t=1798562819;
+	b=ArFff+wnHtDesyUqOvUKMFJJkGwDnz4M3aD9VY3TyUpbdTVKhNeCOj8PWxvhyUPDEAaT
+	 W0EEvtIBD+hWFrt7CgQsfMYFvpogyPo/t6dWx8TM4c259Cwdl3giVqsc+AnVkm27VM9DY
+	 jQFSBPdqGUAo4yAuCVLxV1M94vsQgTPCWt71U8ZIN7kw554AojXfVnEsxKh1eQBE0vskY
+	 Tk95b+ggC6UWVynFEXncI9pBfkEWftOWqlxtPXsepbMccS/Ck8cic3drXpbApAt/oovvJ
+	 HD6iBFQTSzWPmRz45Ljagg57Kcv+Y84li7nwCXmhhmCfcPxpkHljaUiklt3RFEYe3Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562599;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1NyOXNk3NRRgdcJrSep8I4SZ26dUtcYhBLNC5Bzlm0g=;
-	b=q+2yOg8LuX8qJ5WOCHYyHoGa887jpeByhQzZaYFlZdsx69Lr2JZSyAkLee6/TpchAnFr
-	 Uf8d2fmO0S6nVrXAgZqRj6xj7ktI9oX22D6RrrTeXCClKJfi9oGVHhUWDRww10j7/xra/
-	 uSsDaTbRZhLOZKdgyK6Yw6cQ1PAK2nPMSqFTo61BRmJef71l0uuy878xhAE2Oq+CyrVQM
-	 69r/YNJSC2N7P3Xl6skdeHnsXqkgUBtPRUs4MWXlQxNo5w496uaSvme1FyvsXT3yYRMNA
-	 YrsPBvie5BBscofmLCZNEQ/J+SUoaWOl1VLdU1onaDL+av4+lzPZpLYmLkcOHCY3xKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562819;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=M7eMKiY4s1Bvt2KXDlj7Uy323mABDGOgG96CNvvfJr4=;
+	b=WeB8j/hFfDd1o2OmIglogPPgZKKTETfvXe/TtCjr5pCbqcsbwCgxGCNELG1GQgyMPt96
+	 nmLsJonJHYm/saugnk0BpJjW3i+RSc4ZXX3US5VbMMD+QsTOG2ejcGoGbqrwnMgR88Nbr
+	 tsREDoK5o0xdG2pZpc3JemoF9u7wzsjvkA2CVB3IInNI4CZ54uBCUQEmyqeY1NG2QrGfm
+	 iXTTWQK/e+Oaw9tKcdarh3g0vP+bmClPQ0vEBcY3anG7sd5Douo6WBd9S2rCmyimDdaww
+	 YreFKECIgpeE8oAxHFhS21Y+3b1u/67hGaOS45E4Bco9lrxyOx++j0HndLDmnqIfBZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ouf9eWK/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=HtMeSVpj;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13023606A31F;
-	Tue, 29 Dec 2026 16:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D761D606A335
+	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 16:46:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D761D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ouf9eWK/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2A5B1F000D9;
-	Tue, 29 Dec 2026 16:43:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562598;
-	bh=1NyOXNk3NRRgdcJrSep8I4SZ26dUtcYhBLNC5Bzlm0g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ouf9eWK/zPmXsNIA1k8RxgONp/HNpIL+HDMyLr3h6D3QIHtjMRMzzkBFJNuVvbQjf
-	 1c2ZLHdr/xSA8Aw+++NTZEF4aZbfv7i0PXRlX0Ciyo3vRKRf98f2DwmGmEq2Fba1FZ
-	 d2x8pqKpxb++Xm7xeDK8oAOpBHgSsHpcgCnfAO4NkLjQIMQaV98iWUgkiBib44GRXf
-	 QvYCNEtZsPT1z9GcI8AMRhi0nlwO86fwm4cJ71FYh8FlPDgcp3m2Rk7Nhk5Xs+DpKj
-	 rS/yrL9i5cG4Fh6wVilcqHOwV62a4sreMjhcUJAxJ3/TAmZgj0ZXWehxzXs970t4t5
-	 K2u3tYaTOELug==
-Message-ID: <sashiko-outbox-291841@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 38/55] mfd: qcom-spmi-pmic: Support PMICs
- described by a single device node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
- <20261229-b4-spmi-pmic-flat-v2-38-93df25316059@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=HtMeSVpj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798562815; x=1798822015;
+	bh=M7eMKiY4s1Bvt2KXDlj7Uy323mABDGOgG96CNvvfJr4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=HtMeSVpj4UspULFNxZc+tgZyck2u9HjlOUPPUOfUikZlFO5m2+6gbVRkDrFL7CkQa
+	 OkmMrTbPlbhXUKtlP7+MSL+fkLwOk8rNK5K7VwCuw1m3k/3dQCoSaGLxJWqW8xU2zp
+	 RIAtFS9XzV53UG+o6wyQKbgZGUSVEQcLRELuMlbzYv4d0tk3k8F3+zUYWv/pPtgO74
+	 ZSB9UC7sapw5Th7v1sjxkddCvSXdW4gAN8iP2pwrWxbXtOQX9rrXgXyA35zOB2u5pZ
+	 klpiZCt07evywe0wwCm5LIOW99zftFEoK0j7RFre7LCImtJosHtS8ksYliera+xNJV
+	 +kB+Ql+tjNv4g==
+Date: Tue, 29 Dec 2026 16:46:50 +0000
+To: sashiko-reviews@lists.linux.dev, linux-input@vger.kernel.org
+From: Owen <the.coding.email@proton.me>
+Cc: dmitry.torokhov@gmail.com
+Subject: Re: [PATCH] HID: bpf: fix input mapping for Freaks and Geeks A11
+Message-ID: <249d2148-36e2-4166-ba12-40839838358a@proton.me>
+In-Reply-To: <sashiko-outbox-290652@kernel.org>
+References: <20261228165945.27353-1-the.coding.email@proton.me> <sashiko-outbox-290652@kernel.org>
+Feedback-ID: 244981582:user:proton
+X-Pm-Message-ID: 9613fa95e66b48bbef4bc8755c937c055222f116
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -62,64 +64,117 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:43:17 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mfd: qcom-spmi-pmic: pass chip ID instead of cell arrays in
-  of_device_id.data
---
+Thanks for the review.
 
-commit 7380e7d446f8383e898d5f6868cebfb4c738fe0d
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+I tested both X/Y mappings on the A11 in Steam=E2=80=99s controller test. W=
+ith=20
+the submitted |xpad|mapping, physical X and Y light up the expected=20
+indicators. With the positional mapping (|BTN_WEST|for physical X and=20
+|BTN_NORTH|for physical Y), Steam shows X as Y and Y as X.
 
-mfd: qcom-spmi-pmic: Support PMICs described by a single device node
+I understand why the positional mapping matches the Linux gamepad=20
+specification. I haven=E2=80=99t ruled out a saved Steam layout, so I plan =
+to=20
+keep the submitted mapping in v2 for now. Would you prefer that I use=20
+the positional mapping for this device?
 
-This commit adds support for registering PMIC child functions from
-driver-supplied cell tables when a Qualcomm SPMI PMIC is described by a sin=
-gle
-device tree node, starting with PM8150.
+I=E2=80=99ll also cast |sizeof(original_rdesc)|to |__s32|in v2 so it matche=
+s the=20
+type of |hctx->size|.
 
-> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-> index 5ac75acc3c77a..f4dd400311a97 100644
-> --- a/drivers/mfd/qcom-spmi-pmic.c
-> +++ b/drivers/mfd/qcom-spmi-pmic.c
+Thanks,
+Owen
 
-[ ... ]
+On 12/28/26 12:14 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] HID: bpf: Zeroplus fixup swaps BTN_WEST and BTN_NORTH vs
+>    gamepad.rst
+> - [Low] HID: bpf: signed-unsigned comparison of hctx->size in
+>    zeroplus_fix_rdesc()
+> --
+>
+> commit d2d887ea44b9a8b9b064fc6f9a2ed513a27487e6
+> Author: Owen <the.coding.email@proton.me>
+>
+> HID: bpf: fix input mapping for Freaks and Geeks A11
+>
+> This patch adds a HID-BPF report descriptor fixup for the Freaks and Geek=
+s
+> A11 gamepad (0c12:0e16) to relabel its right-stick and trigger axes and
+> assign explicit button usages.
+>
+>> diff --git a/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.=
+c b/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.c
+>> new file mode 100644
+>> index 0000000000000..ddaeb87887be2
+>> --- /dev/null
+>> +++ b/drivers/hid/bpf/progs/Zeroplus__PC-PS3-Android-Gamepad.bpf.c
+> [ ... ]
+>
+>> +/*
+>> + * Replace the consecutive Button Page range with one usage per report =
+bit.
+>> + * The slot numbers are zero-based and refer to the unpatched descripto=
+r.
+>> + * Use the face-button codes reported by xpad for Xbox-style controller=
+s.
+>> + * Map the Home button to Guide. Expose the separate pad click as an
+>> + * additional gamepad button using Button Page usage 17.
+>> + */
+>> +static const __u8 button_usages[] =3D {
+>> +=090x09, 0x04,=09=09/* Slot  0: X           -> BTN_X */
+>> +=090x09, 0x01,=09=09/* Slot  1: A           -> BTN_SOUTH */
+>> +=090x09, 0x02,=09=09/* Slot  2: B           -> BTN_EAST */
+>> +=090x09, 0x05,=09=09/* Slot  3: Y           -> BTN_Y */
+> [Severity: Medium]
+> Should Slot 0 and Slot 3 swap usages 0x05 (BTN_WEST) and 0x04 (BTN_NORTH)
+> to match Documentation/input/gamepad.rst?
+>
+> In hidinput_configure_usage(), Button Page usage 0x04 maps to BTN_NORTH
+> (0x133, BTN_X) and 0x05 maps to BTN_WEST (0x134, BTN_Y).  Mapping physica=
+l
+> West (Slot 0) to 0x04 and physical North (Slot 3) to 0x05 follows legacy
+> xpad rather than the physical-position rule in gamepad.rst.
+>
+> Userspace following the Linux Gamepad Specification will see BTN_WEST and
+> BTN_NORTH swapped, and once distributed via udev-hid-bpf this becomes
+> user-visible ABI.  Compliant in-tree fixups such as hid-bigbenff.c map
+> Slot 0 to 0x05 and Slot 3 to 0x04 instead.
+>
+> [ ... ]
+>
+>> +SEC(HID_BPF_RDESC_FIXUP)
+>> +int BPF_PROG(zeroplus_fix_rdesc, struct hid_bpf_ctx *hctx)
+>> +{
+>> +=09const size_t new_button_usage_end =3D BUTTON_USAGE_OFFSET + sizeof(b=
+utton_usages);
+>> +=09const size_t added_bytes =3D new_button_usage_end - BUTTON_USAGE_END=
+;
+>> +=09const size_t new_size =3D sizeof(original_rdesc) + added_bytes;
+>> +=09__u8 *data =3D hid_bpf_get_data(hctx, 0, new_size);
+>> +
+>> +=09if (!data || hctx->size !=3D sizeof(original_rdesc) || !matches_orig=
+inal_descriptor(data))
+>> +=09=09return 0;
+> [Severity: Low]
+> Will hctx->size !=3D sizeof(original_rdesc) trigger a -Wsign-compare warn=
+ing
+> when built in udev-hid-bpf?
+>
+> hctx->size is signed __s32 while sizeof() returns size_t.  Downstream
+> udev-hid-bpf builds files from drivers/hid/bpf/progs/ with -Wsign-compare
+> and -Werror, as noted in commit e43d74d66b5e ("HID: bpf: fix some signed
+> vs unsigned compiler warnings").
+>
+> Casting sizeof(original_rdesc) to (__s32) or checking hctx->size < 0 firs=
+t
+> avoids the warning.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228165945.27=
+353-1-the.coding.email@proton.me?part=3D1
 
-> +#define N_USIDS(n)							\
-> +	(&(const struct pmic_spmi_data) { .num_usids =3D (n) })
-> +
-> +#define PMIC_CELLS(n, _cells)						\
-> +	(&(const struct pmic_spmi_data) {				\
-> +		.num_usids =3D (n),					\
-> +		.cells =3D (_cells),					\
-> +		.num_cells =3D ARRAY_SIZE(_cells),			\
-> +	})
-> =20
->  static const struct of_device_id pmic_spmi_id_table[] =3D {
->  	{ .compatible =3D "qcom,pm660", .data =3D N_USIDS(2) },
-> @@ -44,7 +204,7 @@ static const struct of_device_id pmic_spmi_id_table[] =
-=3D {
->  	{ .compatible =3D "qcom,pm8019", .data =3D N_USIDS(2) },
->  	{ .compatible =3D "qcom,pm8028", .data =3D N_USIDS(2) },
->  	{ .compatible =3D "qcom,pm8110", .data =3D N_USIDS(2) },
-> -	{ .compatible =3D "qcom,pm8150", .data =3D N_USIDS(2) },
-> +	{ .compatible =3D "qcom,pm8150", .data =3D PMIC_CELLS(2, pm8150_cells) =
-},
->  	{ .compatible =3D "qcom,pm8150b", .data =3D N_USIDS(2) },
-
-[Severity: Low]
-This isn't a bug, but MFD convention prefers storing a chip enum or integer=
- ID
-in of_device_id.data rather than passing child cell arrays through the match
-table.
-
-Selecting num_usids and the static const cell array with a switch in
-pmic_spmi_probe() would follow that convention and avoid emitting an anonym=
-ous
-compound-literal struct pmic_spmi_data for each match-table entry.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
-ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D38

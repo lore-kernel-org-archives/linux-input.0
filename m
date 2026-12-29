@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519885;
-	b=OwCxyq9N4XeMencukKOmrQDN9m/SD16gkfyZd3wJiViFhvq3lksr5eAnfHuySxILUmQx
-	 n3MggdCMSwPSEcfhan+XGjgUTfx5A8faW9detjKjUG8zQbQersAOta8TRWpiy9GWcRP/g
-	 fOvMDleA/yubYi2uDD9/3akJKn7peCO4dbpEvllc2hiEtiFTV9Uy5yCYN108rRKDNjcP/
-	 zuloZLkGSfIwaYMwXCqbzE1TUxgiN41AUxVtPAzL86o7vhuUfv5Y1990oeViNTaJCVOeo
-	 z4mZzsxrdn8vbOUvKVaAfHqgtoXbHbyW7jMNn2s2FslbHDwkQJEmYDCVsBPBPu64eZw==
+	t=1798520150;
+	b=B9u79ofvwuyd+2SFRefcM8um3A4EmSVo9KW1h31kpK/2thUerQPPpxY5KBGYoCjOR9wN
+	 Ly9OVlERwiO2b54LLowbhShRd63qkdvt2DX2FD2gH+5wj09ZNtzrlz2lRZ5D0JtrE3u0o
+	 9k5s96fTBrt3ziyka99vISFLCOD/fAQiCAbywNesVUPN1epMvQqWI0PElHXUiqy3WUTZ+
+	 JFeoV8P/vzCbIqnko+KGWsONLTbp3sN/BFWAY8b9HuuYhjWVcwtaC1XGT+meZF0twKZ69
+	 OsF3RaFqJ+jIEcph+ujOALpKhX4eJu2g75JI+8Voob4DNTbbR16BMJuQDDPFU97YIDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519885;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZdapKdrcgICVGu6E/YMWzjkMP8z7GIB+sCHeKnQnoYE=;
-	b=4QlJXYZR2ndIBnAYSbVzP+bBFu3C+fDKu13Z9ZNbNZOS/ksq4+TBMrErw5oV9VYee3Ef
-	 gKXWSTxLzu2I5WCFOmHjZRUhIvmUJ0Zk+OVpVuxvjx/lLCdKOFWvd3wUUnTQ99SNnbciN
-	 GWxL8Z2Rh9AC2aqjJKmMzQAds4js2kGjXA+CCHX+nmC3TTiOE1rj4Z6wITUnJJhIXg7wP
-	 A8sJCBBASBKS5oP5eF90YDsf0CceClVh+/74UxDf+LqOSdIT+VN79qO/L6uw+CVoUqiLy
-	 MErM6naGKLijIFGuSFihtnH+DpxS+HbMvuwpfqd9JwcfOIwHWCPeeyT2e+iVlPhRKzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798520150;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zICWFBBJOyWI57viOk3iCzubTcwsjMeaZC1l0W76GWM=;
+	b=eG8ZgNS3KXH7kYCz+CCL6Rup7FcHAWK/mlHXLK0HV7gbdcEGKSbLxz5iUzF8KNOYM8aD
+	 yQMIbYTPTn5ExNGnk0ManLX96RVDi2b2r7qFv1VRR83AA1iSj05VLZYP1IS+aNfj5DJsx
+	 /4/SPVZMvxMPYR3qP7lS2FjMeTjtjprcNzpLIla6SRxLE7U42cg2cKkcpAEDEvdbUW4gT
+	 D8AB+Tvxx5ot7MqdCzJt1SrMrYJlzNt8QT7FMBdK4f0qpxc0dZZBgMUK4QoiGpEF0mml0
+	 Qzyh2MSDgGniWsR8t+fcUWeWgeo2Jkv9JU/BPSAu3hFkHQrqOxV6yL/7kCAqElT03KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJwqsUR6;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XK25Gk7E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278B4606A31F
-	for <linux-input@vger.kernel.org>; Tue, 29 Dec 2026 04:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 278B4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF33606A31F;
+	Tue, 29 Dec 2026 04:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJwqsUR6
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso8379835c88.0
-        for <linux-input@vger.kernel.org>; Mon, 28 Dec 2026 20:51:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798519884; x=1799124684; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZdapKdrcgICVGu6E/YMWzjkMP8z7GIB+sCHeKnQnoYE=;
-        b=OJwqsUR6kybiREWopwb4ZivFdL9xCf5X0LJNPJjRR2juwCLIWe27OmB5XEDd6CebCx
-         9/rBKTZhuLAIiOb5mfl0Q2J+i6uMJboGJKZAjf+rzvTJJ5DlUZKazldJJfnf7/csSzwh
-         nSjj/5W1nRJ4RNSWhu2aG0uw5NU10IS2nVpcFJSwf0ADK4FpEPriMFdKKakU+smY+O+u
-         1d5ZZ6w/attsqkWY65wjZV+wuDwl/O73Tq885FNCTd9SVR/16n1l0h42gqGnLPL3xT1B
-         988xfl+DyD1QlngbPlcFHYEdokeJI15wz7hqGvoxHPtJzDSxE98/bUmC7JxwagWfGpPu
-         vcZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798519884; x=1799124684;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZdapKdrcgICVGu6E/YMWzjkMP8z7GIB+sCHeKnQnoYE=;
-        b=wIF/MIjw6egsAuLhV0j7nIkYUKl4NzlOTvP/H0Iw3MW80l1aaMXM6c7sIKr//UEmGZ
-         V28UjD/DxwEVawNsEyM8VN/1d2M8ICq1/sQ7ynWuMy3PoHdLJUsrrgqTG220w6oQXIk2
-         LcXmSr9oDK/ylZiJJpwzCVeS1fqqEIkF5mkDNsBXNCKJYnalGgzRx6xm/wHqBRUH+itn
-         neX7IrHF81aAW3GuQBUPjwLY2pAXBvAJZlNLs+yB6pNJYfAk2n14r6S9v0JPDMx0mdsD
-         RGtPxgvLhBjFVZlwjJErlBMlBwqUG/gBk9CranRkcPfN3kmjpLYtVmFL6hf5Aua4+LVF
-         +1rw==
-X-Gm-Message-State: AB4q+uF6lYO2hBE6rUlTZbDh8xEoFhLAdwb1xYNOHQ4D8gkEbSzAGQYf
-	7A7LwuqH10SJllu//DuWU7ohrLqoRmndt8peYAuzAzsE46u5UHyZoKJd
-X-Gm-Gg: AZFdTZfbRH8AuZo6PTkIQQlFnQBGA7kkLEFOpTqBOkIKYFEp/IpvLsEITyPFbUKGfw5
-	CSIrxcYjpUvX8WvN8pO/UaCa69BARCNnE+ZLMPexhx74Zsxqh6MRSnkDJUOUuPeWJCNCt/0V4do
-	0CxSYXIrYDyjw/qwws1sxpqAfJtkgR2NtLKD5oc1rV4sa1Z8dU746m2UG1mCmjV0IjU5+DX+8Au
-	bOBezrpWdYqUU3T5eS1uLg1hHSWDvjFqqfw5rx3cSNWsGxzXUl/3lqVMseioBYxDYNy1EdHO0Iv
-	JWUCYBVHxonJE0m5FP+8cABYkpnKHg29xyqGr+BC2pg880nGqmXDEujbEVwFtxqCB85Ig9x/J3D
-	XtjTk1tEC5ddMEt3YnhCTNY9y3+BIAq0nwOW5LmD/+giiVogNQhSe7adY0uQhREmvKDg1RYRqaG
-	uGZpQ1zrkVy1rx3f3FPO7OY5/msejPYVi5w5ivX4U94vdX7eCZ/9srRX9xqCcziuW9ShOpaoSI3
-	wGEL36p7TYMOt0g9VQt+iAESlUYUU0/7DLyTrnhmrtxJZR8RnP92yOpbETjeLhjlnOtSkJPXxRa
-	sUfuw9pzx2a+HzedZmNN9aNP/Qt18MsL3EwmvUmoLmNM/33KiW4kP63IwteSMTOy+Pgvp6fN2Jh
-	6365A5pZkhaZOH30g
-X-Received: by 2002:a05:7023:e5d:10b0:1c4:b62b:d6d2 with SMTP id a92af1059eb24-1c9b81886acmr22756942c88.15.1798519884163;
-        Mon, 28 Dec 2026 20:51:24 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:6960:a960:f197:a848])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm100176534c88.11.2026.12.28.20.51.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:51:22 -0800 (PST)
-Date: Mon, 28 Dec 2026 20:51:20 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Zhenao Chen <huocaijiasuo@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] Input: hideep - fix sysfs attribute permissions
-Message-ID: <azM7VMNUg0s_mO3g@google.com>
-References: <179851197644.15736.9001173463068956824@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XK25Gk7E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FA091F000D9;
+	Tue, 29 Dec 2026 04:55:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798520149;
+	bh=zICWFBBJOyWI57viOk3iCzubTcwsjMeaZC1l0W76GWM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XK25Gk7EgQDyU2t2JIoBlkbTLNC0CmeVvDeq4/VfxQmwgAjjVcEYSA3K0MZ8G1fxY
+	 W6fVkfBoVEY1aIVCtEs9bafAr1CXs/Bzo1ThbyC2C9eMqwZtBecTHsvSmn1B6YApQj
+	 7RwZ7AOeyK7ld4r6VgRYaqjMJMhRWE9i4NJY81jquo4oo5tRm98rRIW3kN1HUp/m5c
+	 9VvRJUnRlxMnjUJANw4YXaZHnutv+SG7B1F56tiCPd89NdrBj0AepyuTjBC5ahBSw1
+	 kHNg+47lXLVwr1idznppJxkm8wGKDdV7NmL+0eJKzJhj/XNwhEF6UTQjTsTbbGoFEs
+	 h8x7P+TnxX6Zw==
+Message-ID: <sashiko-outbox-291154@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 5/9] HID: hid-msi: Add a commit attribute for MCU
+ settings
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Derek J. Clark" <derekjohn.clark@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261229044056.600035-6-derekjohn.clark@gmail.com>
+References: <20261229044056.600035-1-derekjohn.clark@gmail.com>
+ <20261229044056.600035-6-derekjohn.clark@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -95,24 +61,122 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179851197644.15736.9001173463068956824@gmail.com>
+Date: Tue, 29 Dec 2026 04:55:48 +0000
 
-On Tue, Dec 29, 2026 at 10:39:36AM +0800, Zhenao Chen wrote:
-> The version and product_id sysfs attributes only provide a show
-> callback, but they are declared with mode 0664, so they appear
-> writable even though there is no store callback behind them.
-> Declare them with mode 0444 to match their read-only nature.
-> 
-> The update_fw attribute only provides a store callback, but it is
-> also declared with mode 0664. Declare it with mode 0200 so that it
-> is write-only for the owner and not group-writable.
-> 
-> Fixes: 842ff286166e ("Input: add support for HiDeep touchscreen")
-> Signed-off-by: Zhenao Chen <huocaijiasuo@gmail.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] HID: hid-msi: removing SYNC_TO_ROM breaks userspace
+  persistence ABI
+- [Low] HID: hid-msi: Reported-by and Closes trailers placed in commit
+  message body
+- [Low] HID: hid-msi: improper Cc: stable tag for new sysfs ABI and
+  behavior change
+--
 
-Applied, thank you.
+commit 2309b5fad4144702869f5a29c817de8374820812
+Author: Derek J. Clark <derekjohn.clark@gmail.com>
 
--- 
-Dmitry
+> HID: hid-msi: Add a commit attribute for MCU settings
+>
+> Four write paths end with SYNC_TO_ROM, the command that copies the MCU
+> working copy to its internal flash: the M-key store behind button_m1
+> and button_m2, rumble_intensity_left/right, and the RGB state write
+> behind effect, speed and enabled.
+>
+> Changes without SYNC_TO_ROM survive until the MCU is power cycled, so a
+> write on every change adds unnecessary wear on the internal flash. Add a
+> write-only attribute, commit, that issues SYNC_TO_ROM on demand and drop
+> it from those four paths. The name matches the write-only commit
+> attributes documented upstream, qat_svn/commit in 7.1 and
+> /sys/bus/cxl/devices/regionZ/commit in v6.0. The attribute lives in its
+> own group so a device whose gamepad interface never comes up can still
+> flush RGB settings to flash, and it refuses with -EAGAIN while an RGB
+> update is pending, since a queued write has not reached the MCU. The
+> refusal while a reset re-read is running arrives with "HID: hid-msi:
+> Re-init on reset during resume". The replay path that clears the pending
+> state arrives with "HID: hid-msi: Defer RGB updates while the MCU is
+> suspended".
+>
+> This changes how userspace interacts, though it isn't a critical
+> difference. Users who want the changes to persist will need to do an
+> additional step, but most users are using userspace tools that set the
+> last configured state on startup already. Every store currently reaches
+> the flash, causing excess wear, and the life of the chip outweighs
+> userspace ABI stability in this case.
+>
+> Drop the update_kobjects label, whose last goto target is gone here.
+>
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261216152341.uRF5WbXf-lkp=
+@intel.com/
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261216210153.HjZRsIlx-lkp=
+@intel.com/
+>
+> Standard LED class stores for brightness and multi_intensity reach the MCU
+> through the same RGB path, so they also lose automatic flash
+> persistence and require a commit write.
+
+[Severity: Low]
+The prose paragraph after the Closes: tags splits the trailer block, which
+breaks trailer parsers such as git interpret-trailers, b4, and patchwork.
+Move that paragraph above Reported-by: so all trailers form a single
+contiguous block at the end of the commit message.
+
+> Fixes: 93ff13ed1c4b ("HID: hid-msi: Add M-key mapping attributes")
+> Fixes: 95547c53f1c6 ("HID: hid-msi: Add Rumble Intensity Attributes")
+> Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+
+[Severity: Low]
+Should Cc: stable@vger.kernel.org be dropped here?  This patch adds a new
+sysfs attribute (commit) and changes existing flash persistence behavior,
+neither of which fits Documentation/process/stable-kernel-rules.rst.
+
+The commit message also notes that commit_store() depends on later patches
+in the series ("HID: hid-msi: Re-init on reset during resume" and
+"HID: hid-msi: Defer RGB updates while the MCU is suspended") to handle
+reset re-reads and clear pending RGB state, so backporting this commit on
+its own would be incomplete.
+
+> diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
+> index a339c51512fcf..c11aa09ee609c 100644
+> --- a/drivers/hid/hid-msi.c
+> +++ b/drivers/hid/hid-msi.c
+
+[ ... ]
+
+> @@ -928,12 +972,6 @@ static int claw_mkey_store(struct device *dev, const=
+ char *buf, u8 mkey)
+>  					    (u8 *)&report, sizeof(report), 25);
+>  		if (ret)
+>  			return ret;
+> -		/* MCU will not send ACK until the USB transaction completes. ACK is s=
+ent
+> -		 * immediately after and will hit the stale state machine, before the =
+next
+> -		 * command re-arms the state machine. Timeout 0 ensures no deadlock wa=
+iting
+> -		 * for ACK that ill never come.
+> -		 */
+> -		ret =3D claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SYNC_TO_ROM, NUL=
+L, 0, 0);
+>  	}
+> =20
+>  	return ret;
+
+[Severity: Medium]
+Does dropping CLAW_COMMAND_TYPE_SYNC_TO_ROM here (and in
+rumble_intensity_left_store(), rumble_intensity_right_store(), and
+claw_write_rgb_state()) break the existing userspace persistence ABI?
+
+Existing tools, udev rules, and LED daemons writing to button_m1, button_m2,
+rumble_intensity_left/right, or the RGB and standard LED attributes will
+silently lose persistence across MCU power cycles with no error unless they
+are updated to write to the new commit attribute.  This affects infrequent
+one-shot M-key and rumble writes as well, with no backwards-compatible
+fallback such as opt-in deferred commit or rate-limiting.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229044056.6000=
+35-1-derekjohn.clark@gmail.com?part=3D5

@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562059;
-	b=Rx4Q+ob5LHF7vQnFyNlmnzgyLVzFnhMW89h/T/oOE3PvStQMjXzpds0Yg1DQ4gcVskUF
-	 pWCv5yxd3URPLKTg0s72JxxJi396lhMWUpXP4YHHoX4eQnwASKuNpEGxsf3eWQ3RJgwIi
-	 CywT2ofuhYN0adGkXCz+83BmawS0qR/AOXeTJXTJqQy491Y/4Ld/NPRjk1ON4xI9KGKYJ
-	 UPm2mdH5E3pA5GctnL9J8mCeCvm7ckMxHjAT9edJW2GaCfkLQfFZ0gOgXYLT0X20T+VPN
-	 AZ9HnPXuz6Vj9IyUAeAaQnK6R43NMZH60UMRJzkimeDr74y1aZxzYmDsyO5T9P4nEQA==
+	t=1798562210;
+	b=l/nWQPMYGvOWs/8euHHcaruaIkhkJCLWLHcLOIaHMYn1213TZtebJeGKCQGLX5ST6wXT
+	 1riPTDWhA7KwyD26AGkXujuzOmmuJN68YUnDfBStbFnYVyF5zXjsOuiFYWnKhgdBGlrIg
+	 +c1YTm1HjmR4q7mFubn9W83cV8zP2x8IuXl9ItQvZ/LtzoIe5YeuljVNX1xtggppj5xri
+	 MIJtGqujQK0PepkBKxzTeKkVkQUrhIVa3JNLzw06J8o7MNmXW/t2RiDcmwbCo/97343Gm
+	 D+Gme/DsxaMm36B3C9/b7YqSMj1tZ9jc80MxJL/wslWdYqWaeIhos0A7ekH4yLaOK3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562210;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Njab+76xXMLL0noy/ZgPlRvTfmOoY2OC3gsbu2FWaFk=;
-	b=DYj4pwXkLfjviuqF+NTx8euzMib/OZorEoNjmFkXCkUhzQzVAFGnD9PYTqIOnNXHosQx
-	 d7At+eH6ZU1s8FnabD+IpTO4g886o+sXfLD8Kw+Hu+pHLRaQ/0ADpRreQSuDXfVHquXp4
-	 T+OTjOP1SQM/6+IshXJwOjmeAMZ5hbwV4SOLlqkTyZ0aJcZzlvAHt+0E2BLAbbEPb35mP
-	 4IpoGMRkHBhjcQHYoSrXlbPM/7de9KM2YUcxvcrY3umTxgbIjwHSiex9bXR4/IbglftHz
-	 BzVrD9528XKHyRfuJFwB9H07AVoijVyyBvnUgpNA/8vAZY9wO0Y7PgVYa0qMnsWYSDg==
+	bh=yfI1tiMRpTJKVylRmiMMeUOMkufEXrN8XU3XXFo3pso=;
+	b=1uyxyFiJTZvWCBuG6Fjsf+5Br4nvZdEsfcKAULcCIaecFG5TkPeH5CvfiNWI9qOOOej3
+	 Fg8pHtKCO9fRS5jOQeh/OCcnt7V/ytnizggRL/jzJWLFXHOPLuUDD+OzmauABHSYNQSMK
+	 36ygcW2WNm99w270pm4Cro3w0taP57FpSre94kt8YekMCmZwYilINOZsQovD3jdkrogJR
+	 5A1Fh8KCny/jNZzYG5IPZz48mu4amyWSzoSy0N5g5lQSe+ElLtFlZWgE49/hFW9dQbr26
+	 umCR38klbrR5k3HvRPZ9UNkc24ddB7/xpjuTHFqS+C+4fvTYSAPgNiu0F2UjFmsCaEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/pDFiXO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AljC4Iok;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92249606A31F;
-	Tue, 29 Dec 2026 16:34:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDD1606A31F;
+	Tue, 29 Dec 2026 16:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/pDFiXO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49BE1F000D9;
-	Tue, 29 Dec 2026 16:34:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AljC4Iok
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D89B81F000DA;
+	Tue, 29 Dec 2026 16:36:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562059;
-	bh=Njab+76xXMLL0noy/ZgPlRvTfmOoY2OC3gsbu2FWaFk=;
+	s=k20260515; t=1798562210;
+	bh=yfI1tiMRpTJKVylRmiMMeUOMkufEXrN8XU3XXFo3pso=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G/pDFiXOiBu1nAGsSj+04+I8QALrTzpjlnZ+ds+57E7cSNI8mhppWTSR4ZdzaGo/M
-	 M06n8Oa/j+qk6eEVuG/Y8EBrptRBc/WmjCUfgq8UyznfL9Z+TdHSjfTOgnL+OHbhUz
-	 TqpVwWCPTdD5y6OE7IRyOgjGLb+0BqLqPjSQgIaoJ8q0BpiZFLskhuBwQgLbY7tlVV
-	 UWYYHu5uI9XkQd6T5qDuk7hiTxxR2VZ4WYt6I6lTgc7OQtF18VfopzO3/K/CQ3Lzl6
-	 bthGWTEFQC/aFCq99dWamH1CePc2UEb5uH9OTqf/qZr7AQwfSXPFaRWMKOERKdqP/u
-	 8uSrF42wik8mw==
-Message-ID: <sashiko-outbox-291801@kernel.org>
+	b=AljC4Iokum7zHZ99h2nMma5yn/qZqGwx/KZrHfLYG6awCn4C996zyG/ORKw5Dpg3a
+	 ljqY/MoH7LSq8Av+dpvBxYLMBsNqRSGZXJnEUEMU5YUOU3eQRthWdoA46sLKHdFsTJ
+	 kedjNHiGuCwnaY6oavePJZYBkEpNmEBiUWK0KLkG8Wdc8H1c1JmNwFz1kGtpIR1zYk
+	 /iNRU4BWTpGi0u3mudClvwHnasqIFVtf29C2sNPwJcj1JHvghA3YrzIsXwEcmhUmla
+	 5qYkOy4RDGmYlG0ebPq6HPOcPjhlkw0M3r5xVb+/GdvVRagHGu5YrTInTHZREfeOyY
+	 hRTtw7unPXJpg==
+Message-ID: <sashiko-outbox-291817@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 05/55] pinctrl: qcom: spmi-mpp: Make direction
- changes exclusive
+Subject: Re: [PATCH RFC v2 30/55] watchdog: pm8916_wdt: Support devices
+ created by the PMIC driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
  Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-5-93df25316059@oss.qualcomm.com>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-30-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
- <20261229-b4-spmi-pmic-flat-v2-5-93df25316059@oss.qualcomm.com>
+ <20261229-b4-spmi-pmic-flat-v2-30-93df25316059@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -62,90 +62,64 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:34:18 +0000
+Date: Tue, 29 Dec 2026 16:36:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] pinctrl: qcom: PIN_CONFIG_OUTPUT_ENABLE=3D0 leaves MPP in
-  output mode
-- [Low] pinctrl: qcom: pmic_mpp_config_get() omits -EINVAL for disabled
-  output
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] watchdog: redundant platform_get_resource() lookup in
+  pm8916_wdt_probe()
 --
 
-commit 3512b32628d82f6c95364032bffc4075f8f63ea1
+commit f0d1be6424a4a4d008835bceb25b18a3aa8e26b5
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-pinctrl: qcom: spmi-mpp: Make direction changes exclusive
+watchdog: pm8916_wdt: Support devices created by the PMIC driver
 
-This commit adds PIN_CONFIG_OUTPUT_ENABLE handling to the Qualcomm SPMI
-PMIC MPP driver and updates the GPIO direction callbacks to disable the
-opposite buffer when switching between input and output.
+This commit updates pm8916_wdt_probe() to look up the parent regmap and
+register base from IORESOURCE_REG when the watchdog device is created
+directly by the PMIC driver, and adds a platform_device_id table for
+matching.
 
-> diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qc=
-om/pinctrl-spmi-mpp.c
-> index d7a0c041c1695..eec1183596c05 100644
-> --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-> +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-> @@ -372,6 +372,9 @@ static int pmic_mpp_config_get(struct pinctrl_dev *pc=
-tldev,
->  			return -EINVAL;
->  		arg =3D 1;
->  		break;
-> +	case PIN_CONFIG_OUTPUT_ENABLE:
-> +		arg =3D pad->output_enabled;
-> +		break;
->  	case PIN_CONFIG_LEVEL:
->  		arg =3D pad->out_value;
->  		break;
+> diff --git a/drivers/watchdog/pm8916_wdt.c b/drivers/watchdog/pm8916_wdt.c
+> index 16778c67d4292..cf13440df0ca6 100644
+> --- a/drivers/watchdog/pm8916_wdt.c
+> +++ b/drivers/watchdog/pm8916_wdt.c
+> @@ -9,6 +9,8 @@
+>  #include <linux/regmap.h>
+>  #include <linux/watchdog.h>
+> =20
+> +#include <soc/qcom/qcom-spmi-pmic.h>
+> +
+>  #define PON_POFF_REASON1		0x0c
+>  #define PON_POFF_REASON1_PMIC_WD	BIT(2)
+>  #define PON_POFF_REASON2		0x0d
+> @@ -157,14 +159,22 @@ static int pm8916_wdt_probe(struct platform_device =
+*pdev)
+>  	 * of the pm8916 mfd device. We want access to the pm8916 registers.
+>  	 * Retrieve regmap from pm8916 (parent->parent) and base address
+>  	 * from pm8916-pon (pon).
+> +	 * If the device is created by the pm8916 mfd driver, it is a direct
+> +	 * child of the latter and has the base address in its resources.
+>  	 */
+> -	wdt->regmap =3D dev_get_regmap(parent->parent, NULL);
+> +	if (platform_get_resource(pdev, IORESOURCE_REG, 0)) {
+> +		wdt->regmap =3D dev_get_regmap(parent, NULL);
+> +		err =3D qcom_pmic_get_base(pdev, 0, &wdt->baseaddr);
+> +	} else {
+> +		wdt->regmap =3D dev_get_regmap(parent->parent, NULL);
+> +		err =3D device_property_read_u32(parent, "reg", &wdt->baseaddr);
+> +	}
 
 [Severity: Low]
-Should PIN_CONFIG_OUTPUT_ENABLE return -EINVAL when !pad->output_enabled,
-matching PIN_CONFIG_INPUT_ENABLE right above it?
+Can the struct resource pointer returned by platform_get_resource() be saved
+and used directly instead of calling qcom_pmic_get_base()?
 
-In drivers/pinctrl/pinconf-generic.c, PIN_CONFIG_OUTPUT_ENABLE is defined
-with has_arg set to false, so pinconf_generic_dump_one() ignores arg and
-prints "output enabled" whenever pmic_mpp_config_get() returns 0.  This
-makes debugfs pinconf-groups falsely report "output enabled" on input-only
-or disabled MPP pins.
-
-> @@ -449,6 +452,9 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pc=
-tldev, unsigned int pin,
->  		case PIN_CONFIG_INPUT_ENABLE:
->  			pad->input_enabled =3D arg ? true : false;
->  			break;
-> +		case PIN_CONFIG_OUTPUT_ENABLE:
-> +			pad->output_enabled =3D arg ? true : false;
-> +			break;
->  		case PIN_CONFIG_LEVEL:
->  			pad->output_enabled =3D true;
->  			pad->out_value =3D arg;
-
-[Severity: Medium]
-Does passing output-disable (PIN_CONFIG_OUTPUT_ENABLE with arg 0) without
-enabling input or high impedance leave the MPP hardware driving the line?
-
-When both pad->input_enabled and pad->output_enabled are false,
-pmic_mpp_write_mode_ctl() falls into the else branch and still programs an
-output mode:
-
-drivers/pinctrl/qcom/pinctrl-spmi-mpp.c:pmic_mpp_write_mode_ctl() {
-	...
-	case PMIC_MPP_DIGITAL:
-		if (pad->input_enabled && pad->output_enabled)
-			mode =3D PMIC_MPP_MODE_DIGITAL_BIDIR;
-		else if (pad->input_enabled)
-			mode =3D PMIC_MPP_MODE_DIGITAL_INPUT;
-		else
-			mode =3D PMIC_MPP_MODE_DIGITAL_OUTPUT;
-		break;
-	...
-}
-
-The same fallback exists for PMIC_MPP_ANALOG.  Because pmic_mpp_config_set()
-unconditionally sets pad->is_enabled =3D true before parsing configs, the
-hardware stays in output mode with MASTER_EN set while software caches
-pad->output_enabled as false.
+qcom_pmic_get_base() repeats the same platform_get_resource() lookup and
+sets *base =3D res->start, so its fallback paths are unreachable here.  Usi=
+ng
+res->start directly avoids the duplicate lookup and lets this file drop the
+<soc/qcom/qcom-spmi-pmic.h> include.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
-ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D5
+ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D30

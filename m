@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631511;
-	b=Y1wnC0YZ4ZMotSg6M7aB7DBQUt7QsxEkV4lLvnYRV2ZKWRdz9cow3HUygTZ8TqdZTg7H
-	 6UC1tUBUUgR1VDoD7bwK+2nhyjjfSYEf3mXyhunQM2eHkmr6OtfrkqQ2UXSLtm4kgMj9b
-	 +XMoZ37dvCkRyhymcNM3qqkRXL8IiCsd1/Oms8MPclli1MqSe6/2h8FfhGN7raZiT8OEK
-	 wbCp/cvW42Mq21EFU+ZS8jphhQVSivo9BdMdDWRI68WzX22FKxBKtX12h/XpjOyo/4588
-	 GpaBmsu7YXiusOh2kN3JBZhe8CkVVnKCDL3ozyJ1QtUrjGbjuWLLZNrIvPirVJl/kNw==
+	t=1798634660;
+	b=GVlvOBsYWfTOHBq8p5TVVn1w7q4i45euvBG1mfo0GJCR5TdE9AWQf2JTr29dTSCGEcax
+	 jY/O0nmPCJAd6b+8iUi033gD+tSCaSDK3ANWwfbwO4mKmNmvHcxj+Fhg9xWdkMDMiGK31
+	 KA9SqNDiA5fyPdm/00jKMga0h424TjYo9vG79ppqJ+9qpE3XphYr9iTZM7sEVBwx0TO9Z
+	 h29tUDT5vPc+JNNGTHkspTQF+gpUSiGf/T+SCm2GMKcgPjA63uoknQ8OfWdE3cBE7+J52
+	 sr1YfBiOetX7XZr0SPXiHCqynbyrgCXT8Y+hLBeyyfZpGfFlf//aDEajKIr/d7kRkBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634660;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YFruGKmZVgj6Y8PjKye2nbFdgFmrNXIhyr2eMY7/LP4=;
-	b=TqJglB0W1kdIOZcK3kesS5WYtykoraybjyMQhaiT/fQ/Pt3Q1NHu5ut4L8DHlWmZmnBe
-	 WCygqKX+mfJptHckKb20QOBWGTkfOTrleznDE33XTlYqOvhHT5Z/pg3SWx8OgTACaHIPd
-	 4OYL4gFWr2vAr72PxRxw/Gk2/OBOQjhorRv9BCSEbS9l0IZaJJrYUYGERddzNgHzwicBp
-	 fEeBfAvnrJa8zL3ekqe+m32/nYSHORCoZ7EidZEADqe8rORIglpbHUDTdFy99euXsBFWw
-	 4FFbgjosTFOkA0sMAS1C+iJS/r//znsp3kWzDuO3vMOL2yzRclMR7gNNV76vldc4zKQ==
+	bh=Qkrf0fG2Z1zeCEKFkO4q82VQETvGIDFPZLrnM5DJVyg=;
+	b=cOb0/tz6h2F0U9hNMOrWm1t4ZuXXncG/KvkRkSP9HmjolEASOQf9QuUvZutYoYj+/l/x
+	 BxcDmnhVujtRNS4O6KrFjukL6YzAwYc4HsL/P88Q60yEzgHqUr1t0Z08Jt2t+fZJYa1Z5
+	 fWGJscAZ7vRAB66vkefyKCRA2s06II+srMPDKi+ClkBZwSi+rLOKDiHj06J+ppfOhzVKu
+	 E+UOUA3kRatMkDRZwT3bvuXfLteQ0LUbHunXqDzR1CmZ4JvgGxRvh3Rls/scxv3iHGjUK
+	 g1NgI8ZX4dmF6zms+tx0BJZ1wcjK5tHfzoaRBLQNjSJLMz49a84uaxc6pCXpFv/BfmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl4RWtlb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+LgGHFr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC2C606A31F;
-	Wed, 30 Dec 2026 11:51:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F36606A31F;
+	Wed, 30 Dec 2026 12:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl4RWtlb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63CAF1F000D9;
-	Wed, 30 Dec 2026 11:51:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+LgGHFr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39C5A1F000D9;
+	Wed, 30 Dec 2026 12:44:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798631511;
-	bh=YFruGKmZVgj6Y8PjKye2nbFdgFmrNXIhyr2eMY7/LP4=;
+	s=k20260515; t=1798634659;
+	bh=Qkrf0fG2Z1zeCEKFkO4q82VQETvGIDFPZLrnM5DJVyg=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Jl4RWtlbCTyUc7a6IVvYzaniN8k1l4ZEu4rdnUq75pRirhn2V0teaYFk8/a9jw4+2
-	 teT2xn6MBSCGOowiZ38jb1e6pxR9YkS22nI0SpRSrhktI6jWZTHpcl3YmZkeBBmRUO
-	 TO8bK8KUdD8iCM4/yTFUmOtjjznOLKlyNE2eT+s+vKxI4xm6+A7cHfxA6AIFZLCGC8
-	 6A4KISPt/z4A8hn0qRpyKEgPFJCblGU0p9JcB93NxyIDnROrFl1BT5YtHlF3ZNmMG8
-	 q0vtqR+z1aoWxQBdM+xhJJ/ExHvls0Z03VLd9IOKg56zjXXbbPqkhM8q6geA9WnvNA
-	 aBvShvVcuBsBA==
-Date: Wed, 30 Dec 2026 11:51:43 +0000
+	b=F+LgGHFrH3J0RmlVQ01Ttf7Kmk2Rr4lkb8k/qf+NPPu+fvyZpnpPejiBJNNEkg5QD
+	 AZR+usptw0q/0O3qUJfDLhb8blSnoD11Vr77pYQwBDXRB0pX6hxf7XjEohfDjr/l2c
+	 DH2DffbzpYECF10debt6MP8KKWWATnFnbOGalVXXqVe2eRWrTZ8/1CI5dOWFJPC3lt
+	 sHuVO0SZQ0YqjcUq/RD1VfeO+TmuRFZucoQT21CdHcfUwlRLitI1/SzKX9OQFXgmKq
+	 e3xPtMrQNHEBk5KcMIXzRJLH+2nb3TnSVDVmp59Az8mkFAMz8cPh+cZNC+fCY+q2B4
+	 SweibUWnd3nDw==
+Date: Wed, 30 Dec 2026 12:44:10 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Adrian Arjoca <ardox@axos-project.com>
-Cc: bentiss@kernel.org, jikos@kernel.org, linux-iio@vger.kernel.org,
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default
- low presence threshold
-Message-ID: <20261230114549.58156c1b@jic23-hlaptop>
-In-Reply-To: <20261214123631.49292-1-ardox@axos-project.com>
-References: <20261213190001.19e397b4@jic23-hlaptop>
-	<20261214123631.49292-1-ardox@axos-project.com>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Lee Jones <lee@kernel.org>, Jiri Kosina <jikos@kernel.org>, David
+ Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=	
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Sanjay Chitroda	
+ <sanjayembeddedse@gmail.com>, Archana Patni <archana.patni@intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] iio: pressure: hid-sensor-press: Validate
+ raw_len before reading samples
+Message-ID: <20261230124410.77634f5c@jic23-hlaptop>
+In-Reply-To: <606be0afbb807ee1d8a23e7baf5a2e0d2c991f8c.camel@linux.intel.com>
+References: <20261213155700.3055130-1-lee@kernel.org>
+	<20261213155700.3055130-4-lee@kernel.org>
+	<606be0afbb807ee1d8a23e7baf5a2e0d2c991f8c.camel@linux.intel.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -62,91 +66,102 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 14 Dec 2026 13:36:31 +0100
-Adrian Arjoca <ardox@axos-project.com> wrote:
+On Mon, 14 Dec 2026 07:30:43 -0800
+Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com> wrote:
 
-> On Sun, 13 Dec 2026 19:00:01 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
-> 
-> > > On some HID Human Presence Detection (HPD) sensors (such as the
-> > > Shinetech ASUS HPD sensor), the low presence distance threshold
-> > > feature defaults to 0 on cold boot and after system resume, preventing
-> > > presence state transitions from firing.
-> > >
-> > > Query HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW during probe and on
-> > > resume; if unset or out of range, initialize it to a sensible default
-> > > (1200 mm, clamped to the device's reported min/max feature bounds and
-> > > converted to the attribute's HID linear unit exponent).  
-> >
-> > What is the impact of it not being set?  Can userspace turn it on later
-> > for example?  I'm not entirely clear why a kernel fix is the right choice.  
-> 
-> Without this threshold set, the firmware leaves it at 0 on cold boot and
-> after s2idle resume, which causes presence detection transitions to never
-> fire at all (presence stays stuck at 0 regardless of distance).
-> 
-> Currently hid-sensor-prox does not expose
-> HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW via IIO sysfs/events, so userspace
-> (such as iio-sensor-proxy) has no way to configure it. Initializing a
-> sensible non-zero default in the driver makes HPD functional out of the
-> box, while still preserving any valid non-zero value already configured by
-> firmware or userspace. If exposing it as a configurable IIO attribute is
-> also desirable, that could be added on top as a follow-up.
+> On Sun, 2026-12-13 at 15:56 +0000, Lee Jones wrote:
+> > press_capture_sample() unconditionally dereferences raw_data as u32
+> > or
+> > s64 without checking raw_len, causing out-of-bounds reads on short
+> > HID
+> > reports.
+> >=20
+> > Handle 1-, 2-, and 4-byte pressure fields explicitly (returning -
+> > EINVAL
+> > on unsupported lengths), and require raw_len =3D=3D sizeof(s64) for
+> > timestamps.
+> >=20
+> > Fixes: f64a799b8a49 ("iio: hid-sensors: Added Pressure Sensor
+> > driver")
+> > Closes:
+> > https://sashiko.dev/#/bug/linux-47e5af2a-d772-46e3-a9ec-eef6a3b60420
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org> =20
+>=20
+> Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+https://sashiko.dev/#/patchset/20261216170556.2647145-1-lee%40kernel.org
+Raises that the return value of this callback is ignored, so stale
+data can still be pushed. That's a different fix however.
 
-Ok, given this is a the only purpose of the sensor I'm not that bothered
-if a threshold is set by default.  If it were a device that had DT we
-have some precedence for putting that threshold in there (as it is kind
-of a device specific thing). Here, if there isn't an 'always good' value to
-use then we'd have to expose controls and set it via udev or similar.
+Applied 2-3 to the fixes-togreg branch of iio.git.
 
-If we want to add control it would generally be around the event detection
-rather than the proximity channel. I'm not entirely sure how that would work
-here.  I vaguely recall some precedence for doing this but can't remember
-what driver it was in.
-
-I'd like a bit more on how this device actually presents its data.
-1) Fixed frequency output of whether presence detected or not?
-2) Event on change of status e.g. 0/1 value (which should really
-   be going via the events interface, not the buffer). 
-3) Something else? (hysteresis based change detection and range 0-X values
-   for example).
+Thanks,
 
 Jonathan
 
-> 
-> > > +static int __maybe_unused hid_prox_suspend(struct device *dev)
-> > > +{
-> > > +	if (!hid_sensor_pm_ops.suspend)
-> > > +		return 0;
-> > > +
-> > > +	return hid_sensor_pm_ops.suspend(dev);
-> > > +}  
-> >
-> > Should this be using the pm_runtime_force_suspend() helper to avoid bothering
-> > to suspend the already suspended?
-> >  
-> > > +static int __maybe_unused hid_prox_runtime_resume(struct device *dev)
-> > > +{
-> > > +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> > > +	struct prox_state *prox_state = iio_priv(indio_dev);
-> > > +	int ret;
-> > > +
-> > > +	if (!hid_sensor_pm_ops.runtime_resume)
-> > > +		return 0;
-> > > +
-> > > +	ret = hid_sensor_pm_ops.runtime_resume(dev);  
-> >
-> > Similar to above. There are helpers for this corner.  
-> 
-> Makes sense, I'll check how hid_sensor_pm_ops in hid-sensor-trigger.c
-> interacts with runtime PM and switch to the standard PM helpers
-> (pm_runtime_force_suspend()/pm_runtime_force_resume() or equivalent) in v3
-> once we also have feedback from the HID sensor maintainers.
-> 
-> Thanks,
-> Adrian
-> 
+
+>=20
+> > ---
+> >=20
+> > v1 =3D> v2:
+> > =C2=A0- Use an explicit case 4: with default: return -EINVAL and require
+> > =C2=A0=C2=A0 raw_len =3D=3D sizeof(s64) for timestamps, per Jonathan Ca=
+meron
+> >=20
+> > =C2=A0drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++++++++++--
+> > =C2=A01 file changed, 18 insertions(+), 2 deletions(-)
+> >=20
+> > diff --git a/drivers/iio/pressure/hid-sensor-press.c
+> > b/drivers/iio/pressure/hid-sensor-press.c
+> > index 8b41e1461993..2df8275e0432 100644
+> > --- a/drivers/iio/pressure/hid-sensor-press.c
+> > +++ b/drivers/iio/pressure/hid-sensor-press.c
+> > @@ -8,6 +8,7 @@
+> > =C2=A0#include <linux/platform_device.h>
+> > =C2=A0#include <linux/module.h>
+> > =C2=A0#include <linux/slab.h>
+> > +#include <linux/unaligned.h>
+> > =C2=A0#include <linux/hid-sensor-hub.h>
+> > =C2=A0#include <linux/iio/iio.h>
+> > =C2=A0#include <linux/iio/buffer.h>
+> > @@ -181,12 +182,27 @@ static int press_capture_sample(struct
+> > hid_sensor_hub_device *hsdev,
+> > =C2=A0
+> > =C2=A0	switch (usage_id) {
+> > =C2=A0	case HID_USAGE_SENSOR_ATMOSPHERIC_PRESSURE:
+> > -		press_state->scan.press_data =3D *(u32 *)raw_data;
+> > +		switch (raw_len) {
+> > +		case 1:
+> > +			press_state->scan.press_data =3D *(u8
+> > *)raw_data;
+> > +			break;
+> > +		case 2:
+> > +			press_state->scan.press_data =3D
+> > get_unaligned_le16(raw_data);
+> > +			break;
+> > +		case 4:
+> > +			press_state->scan.press_data =3D
+> > get_unaligned_le32(raw_data);
+> > +			break;
+> > +		default:
+> > +			return -EINVAL;
+> > +		}
+> > =C2=A0		ret =3D 0;
+> > =C2=A0		break;
+> > =C2=A0	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
+> > +		if (raw_len !=3D sizeof(s64))
+> > +			return -EINVAL;
+> > =C2=A0		press_state->timestamp =3D
+> > hid_sensor_convert_timestamp(
+> > -			&press_state->common_attributes, *(s64
+> > *)raw_data);
+> > +			&press_state->common_attributes,
+> > +			get_unaligned_le64(raw_data));
+> > =C2=A0		break;
+> > =C2=A0	default:
+> > =C2=A0		break; =20
+>=20
 

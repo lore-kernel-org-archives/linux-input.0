@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798629732;
-	b=1lxXKPkVlPlIn4ycbS+nRlHs5maesBztufPpVe3kjRnrscbE8SO/BCqJcw0J6yvXQovX
-	 68M7uFxDJp1XhNBdxdXhYt5Xn/8vsdv3YZRyXLt7SdRmBypqrJRNJrn7Dv4jgOmr8vHRC
-	 SstKPzqTZrlYjEGrO405HkLJ7P79aCza3i3i0lbWTsMXV89uPTsahlNRJj84EO7Rtn53P
-	 DzPXd6BgQXIZ4on0jBCXBexBOaLumqnGUjTqsMmJt3gcAMoWCwpqTZexXmRy04uQS774P
-	 6xTzh2BZbPksscgQhEEWLIjnoSHyZ5PItPoZQuViDZa8b5Q85G/7p07xH25892yUwOA==
+	t=1798630916;
+	b=kKECUFyhi8bnFEuTT8jQCl74dSMF5FugVxjQPaPljlA6MsFj0GtwfbOi7GAhYoJO1A+S
+	 4SoJkyQMU9OBI2eQOAftnOgFmjW8grKJVsTCeH5Q2v/lQ41oszptLiquNwX6v9m4l53wV
+	 bRfvvfbF3+JsAERlhxcJ9gm9iDF3czFHs5+HPiY7miYg7IyzYDWrp8DTAEKdc9kGPJyMo
+	 KOI3vi9FF0Lb/pRoCgFXfKswjbinRmR0b//R76c+vbRqb7eXKApvQfRJx3KN/NT+LHHES
+	 FbG4D9Pj7Po5pdJok73desXuuiI8E312EDriyANvaFmu+7JZWg7eqyWYSTUU8UuFAxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798629732;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iXSQ57A/DEL1kFHuEfpMGPVdkULiuaE+xIwcLFbtwRM=;
-	b=4auweBgFJNNCouBSzAWtqOZo1Tf6UR2esOJktnbhwG5R1nA5RqykR2SBFSIzB3vXW8cR
-	 YK1bRHHw+tkdEk8ipwGY8LJq3e1Z6+/UEzfdKLm4X+hXp74B3l2eccSQ3sjpBxQbDdCFT
-	 eWXho1Hj1q1ZqjxCiP+YkwKWFUnoYL7YK6jeEVl9ZHUztPJ3TBi7RCN+rkq6SIY6WUroa
-	 sYB7HJJn77nJtv910ITXNmUmoqLIeVgTuugNLDgPpUxeXGilyNJidk9KgIdMNFWQ9PI+j
-	 00PoqjG95Ete2tnXOrQtFb0gIERs2guDJM0p2+DpB9C/BplU5LUm3eIBPau8UbL5Mjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630916;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RGRTDw1dTKejR2lenI+ncPr1XMZEVg4/KvoZ2Y99SEM=;
+	b=QkB5iw02P+stISeUa39RvVCHy1czyijAhoCbC4zf0xmU5LQaQxwhs74gAz6iMyHAf+y5
+	 Bos2c/KXDEmpMJd0nYPP31DYzIcue47No3J/2bmMunA2zIOdgImHcbSUbGh8An94vtffX
+	 6ZsuuJrBFEOct4R6AVJWOsdDrHGWOIKARvG4CzusM/nHofndyCqjvPDW3a8kprIsBsV4M
+	 +XbFi4xbMai4STaWZM3VPbbWEG3T7J6fXZ4yTlc67lIKHyGfLlU1ZYrv96eWYs6EoHa0S
+	 5rsJq6WvCyHt//ZnHnOAm/bdHk3ZOk6IU9HX2YraqC9WC9Z6x42r1wO3dTJSFGNYr8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYpkA41y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2Ma16Gh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55DD2606A31F
-	for <linux-input@vger.kernel.org>; Wed, 30 Dec 2026 11:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8786606A685;
+	Wed, 30 Dec 2026 11:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYpkA41y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3C861F000D9;
-	Wed, 30 Dec 2026 11:22:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2Ma16Gh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3BAC1F000DB;
+	Wed, 30 Dec 2026 11:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798629732;
-	bh=iXSQ57A/DEL1kFHuEfpMGPVdkULiuaE+xIwcLFbtwRM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NYpkA41yJoP9xAwXrsifuZHCyiTTl/DwcB91LlklE951X0x9Q6H+eF0Sz9SaHNL5H
-	 7wXD+NhRFDMQ0gbTAp4sOe/xGCJyx90AEIhb4uBd48gwc1ENKYM0UW0O92oylHXAzA
-	 8o8c+OQz0fLcUitP5rCcgflF/cEYTy7W2cIYwmRN5HVRv2nMB8v/9792xIXdXpIak9
-	 4O25TBy6ZgzxkL7XRpwu/OuC7LUclgtIgccpLwnXXICwZqGokpGZdwmXElNSSlparj
-	 NN1aIQIg+zR4sM2CZoiK0J0m0ZYw0D/W2G/i5MQnztou24syggih/v4ArlGU/Nres2
-	 kKutLxEGPjqgA==
-Message-ID: <sashiko-outbox-292753@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] Input: xpad - support the trigger motors of Xbox One
- controllers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gabriel Aguiar" <gabrielaguiar96@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261230-ff-trigger-rumble-xpad-v2-1@gmail.com>
-References: <20261230-ff-trigger-rumble-xpad-v2-1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798630916;
+	bh=RGRTDw1dTKejR2lenI+ncPr1XMZEVg4/KvoZ2Y99SEM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=l2Ma16Gh0RF7jIzx9pJsngW7EJlFRfz05989TZFog/8KVFMeAqfcmtEjK+jR0SMsI
+	 nvtbaJEjkWh+PuKmYs1qCCYoQuntqgerCOIJwzxYbReliqgO8r+AGCA6LB+ptB6lXw
+	 FAKEQroffzUmVpH05GqXdv8TKI95PiAxbYN3MxcQfXhlRMCtoQprXUG3g3LPwtc7Vf
+	 wQ/y8McEUsAyHq7sRmGboXIUieL4bfSLgWY2HLgOPEL4kn/G3SlcMHFDJFqd0bbx+s
+	 s98c4KvgfuY4psevEQCwXz0TqXmNW4scwREhKuNW2DPTb334YwoSHMDAYr42n5yKh+
+	 5ikns93ZGC38w==
+Date: Wed, 30 Dec 2026 11:41:48 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Adrian Arjoca <ardox@axos-project.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] iio: light: hid-sensor-prox: Validate logical
+ bounds and handle signedness
+Message-ID: <20261230114148.69ab551d@jic23-hlaptop>
+In-Reply-To: <20261213184806.39863534@jic23-hlaptop>
+References: <20261210184910.14167-1-ardox@axos-project.com>
+	<20261210184910.14167-4-ardox@axos-project.com>
+	<20261213184806.39863534@jic23-hlaptop>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,72 +64,48 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 11:22:11 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] input: xpad: build fails on undefined FF_TRIGGER_RUMBLE in
-  xpad.c
---
+On Sun, 13 Dec 2026 18:48:06 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-commit 3dac507a37f3d8057e30ba1117cd7c105a7fb673
-Author: Gabriel Aguiar <gabrielaguiar96@gmail.com>
+> On Thu, 10 Dec 2026 19:49:09 +0100
+> Adrian Arjoca <ardox@axos-project.com> wrote:
+> 
+> > Proximity and human presence sensors can report out-of-range NullState
+> > sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
+> > is uninitialized, and may declare either signed or unsigned logical
+> > ranges.  
+> Makes me curious as to what they return if the sensor has full range of
+> the storage. E.g 8 bit or 16 bit?  Do they just not return the maximum
+> value except under this condition?
+> 
+> > 
+> > Validate raw readings against [logical_minimum..logical_maximum] in both
+> > prox_read_raw() and prox_capture_sample(), reporting 0 to IIO read_raw
+> > and buffered samples when an out-of-range NullState sentinel is
+> > encountered. Respect attribute signedness and alignment using
+> > get_unaligned_le*(), set the IIO scan_type format accordingly, and add
+> > HID_USAGE_SENSOR_HUMAN_PROXIMITY to prox_sensitivity_addresses.  
+> 
+> What does 0 mean if it isn't an out of range thing?  I assume
+> zero distance, so touching the sensor?  Superficially seems like
+> lack of reading maybe wants to represented as a max value (within
+> the expected range) in the buffer.
+> 
+> IIO generally doesn't carry status meta data because it would require
+> significantly more storage. As such we don't have a great answer for
+> corners like this.
+> 
+> We could define a convention for read_raw though of returning
+> -ERANGE to indicate out of range values. That would need documentation
+> and might trip up existing user space.
 
-Input: xpad - support the trigger motors of Xbox One controllers
+Seems like the best we can do if we don't want to surprise userspace.
+However I'd prefer to get a view on this from Srinivas (can be on updated
+code though!)
 
-This commit adds FF_TRIGGER_RUMBLE support for Xbox One controllers in
-xpad so the left and right trigger motors can be controlled independently
-from the main rumble motors.
+Jonathan
 
-> diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-> index 06a68f7a92707..a9a1213ce803e 100644
-> --- a/drivers/input/joystick/xpad.c
-> +++ b/drivers/input/joystick/xpad.c
-> @@ -1561,14 +1561,27 @@ static int xpad_play_effect(struct input_dev *dev=
-, void *data, struct ff_effect
->  {
->  	struct usb_xpad *xpad =3D input_get_drvdata(dev);
->  	struct xpad_output_packet *packet =3D &xpad->out_packets[XPAD_OUT_FF_ID=
-X];
-> -	__u16 strong;
-> -	__u16 weak;
-> +	__u16 strong =3D 0;
-> +	__u16 weak =3D 0;
-> +	__u16 left_trigger =3D 0;
-> +	__u16 right_trigger =3D 0;
-> +
-> +	switch (effect->type) {
-> +	case FF_RUMBLE:
-> +		strong =3D effect->u.rumble.strong_magnitude;
-> +		weak =3D effect->u.rumble.weak_magnitude;
-> +		break;
-> =20
-> -	if (effect->type !=3D FF_RUMBLE)
-> -		return 0;
-> +	case FF_TRIGGER_RUMBLE:
-> +		if (xpad->xtype !=3D XTYPE_XBOXONE)
-> +			return 0;
-> +		left_trigger =3D effect->u.trigger_rumble.left_magnitude;
-> +		right_trigger =3D effect->u.trigger_rumble.right_magnitude;
-> +		break;
 
-[Severity: High]
-As reported by kernel test robot on v1 [1], does this fail to build
-because FF_TRIGGER_RUMBLE and struct ff_effect::u.trigger_rumble are not
-defined in this tree?
-
-include/uapi/linux/input.h does not define FF_TRIGGER_RUMBLE or a
-trigger_rumble member in struct ff_effect::u, so xpad.c fails to compile
-whenever CONFIG_JOYSTICK_XPAD_FF is enabled (here, later in
-xpad_play_effect(), and in xpad_init_ff()).
-
-In addition, ml_combine_effects() in drivers/input/ff-memless.c does not
-handle FF_TRIGGER_RUMBLE, so even with the UAPI definitions it would log
-an invalid effect type error and pass zeroed magnitudes.  The prerequisite
-trigger rumble series needs to be present in the base tree first.
-
-[1] https://lore.kernel.org/r/20261227090725.0fHoIeFd-lkp@intel.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-ff-trigger=
--rumble-xpad-v2-1@gmail.com?part=3D1

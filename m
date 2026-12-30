@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.85.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645857;
-	b=gPWH5bETYvxmIu8MybX73n0SiRNActxNQkHM2WdPLID8R6ID7MPg/shvZ40PpmX6MRj/
-	 vvFfLsH/YcqXwd2hocToRmIulHwohXOsh96464GRSg5ctYRd/fHISeuFTpu6JjqFoMzxJ
-	 il1Sy8eyBG3boD+rYxI5r4TSEOkennxIS1yNHnjuyIVNp9AgXhtMNvkHo31Iig97tnUud
-	 DWOCwiYl8pGNkpVTUhUXxBA9ulimHGBWcJj51Me7vrQ+ycF37Hevz8VlqjstHaqzpBVWi
-	 MfJ2BY0nVJhahmHbQPRwNibGtvW1PgPWJZycfAaSI/3+cMqMuguQqv5btPVK5BHTPAA==
+	t=1798646204;
+	b=ZC0yY9BlwrCIOqtn0dREZZi7N9lbUG9d/tm7cFXjiUDCQ/OdMghkjbj07gN24ZYZpXD4
+	 3oyIFi56J3xRuxhfXvVRCeTu99k2bS4vyxPAnvxfJpmTDFanIG6bYud9c4dYT0aHAMQo8
+	 M1bpf7Ta9PWry1SyOmAc27ztxcxQifCFv2kVl3Uzy87KwHK42Ti9npM+Cj5lkUb1H3m8V
+	 fHXjwbqGHXGlqEhzMGet0tRTih+Tjck3gzQ2/L1606vo6XbjG0g2bEuOKA/xG9nnYm6OJ
+	 dgAjdqlBnU5CvNX88BDmAwc0JKEI8oXCgKu32oZEIt76PKBKp7pDXGwV7v9LzucYMew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645857;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 Message-ID:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-JNJ;
-	bh=eyYO948VwpEgBv7C+AKmf/U+pQ/YIAaA/CTeR4+weV4=;
-	b=cbmlEOVmIZlmZnTVVse8Vp13tQjNGh20JpDWrVBu/eMe9jv+oy8iB2UHIkTDITmRipnb
-	 xawocn97VugOmD/vAVTSXZLTA646u7VTaNi6YT80m5iXD6uxXGP8gqIGQT/fILqc2r6rP
-	 ino/xFblsO0pQ+pKJ9OCiyHoWtkm+7NNQrNd1AWIi7uA9ZKkP5m7OS328Q+6RkyP690We
-	 us40frUmI73sxaKQA7JGbRHKx/fmr5KNn35hirqx2Ud1bPucyxWq+chiPThYyv/Vdk/lD
-	 eSpMDdjcLqa+Ixt91EKfumve5NzUxww5rJ31nOrROT/hq68q9+5hJynJ9aVbnLP8xAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646204;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OUHdyRPQWtoyk/RCxWkx5UTQ1dbEvL0dEEBBOytIy00=;
+	b=bG9k4Q/s922EpRgBqOyqfFll090rk4QDDOI+fy1rwcZr/SEpGaXKeXsDiqgk2PLOjv9P
+	 UaHBMi1XaTd9Fe0WWUNCHnanMbUWO+2K/rdJV9m8m2rOiMQ7wAnzderBBt6gw5Bt+uTPQ
+	 bnrnXXo93w4sUCCM3OdcdvoSd+S+Lk4zYPHWkp4S3uFVgHg+WXzAxtXOEX/6aZKIi0aFN
+	 I8pJZDVVJNTKZPJVb9fDq6WDcEbFn1k5y4I/B/9BCwJ/UYo6NGaLGISpDoiP3MbaWeR7Z
+	 rikRXYjy/1wI47wO4uXSFrVNtkcdd4Q+fKO76yAJJBd08AGhpLHORAm5DZ8JkbM6mbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b="UABSuB/h";
-	arc=none smtp.remote-ip=57.103.85.162
-Received: from outbound.qs.icloud.com (qs-2006d-snip4-1.eps.apple.com [57.103.85.162])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQiaop7q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D8B606A683
-	for <linux-input@vger.kernel.org>; Wed, 30 Dec 2026 15:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26D8B606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D56606A683
+	for <linux-input@vger.kernel.org>; Wed, 30 Dec 2026 15:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=UABSuB/h
-Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-5 (Postfix) with ESMTPS id 420CD3000180;
-	Wed, 30 Dec 2026 15:50:55 +0000 (UTC)
-X-ICL-RepId: 01a2c7a5-b3cd-7dfc-a219-d2045c1f039d
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798645856; x=1830181856; bh=eyYO948VwpEgBv7C+AKmf/U+pQ/YIAaA/CTeR4+weV4=; h=From:To:Subject:Content-Type:MIME-Version:Message-ID:x-icloud-hme; b=UABSuB/hhvRvqRKCFChp03zAdAlsEICcMHoVV/CekC/5+AzufqeEkVHqJThk1B4ppFUqc3ZAU2lJIEWfcw5SAW8Vc0GgDzMMN+bvOHyUaB1CMP+8mMvjpJjexQq2v04dMc8OQ6ZT5d49qyqcV2AvmzT2Vi1ceYWa2CYZQPez81FUHf5ZDgCeZZVHp0ba1PDPtmz8AYFTQZQuM358iu8jwtuc05N0E7F57T4HEPrzTZLcxzd0N/bQA5BLfV4qIwe6CG2Vo1kpz9tG/rQlNtbiwCgQhTuuuarhnl3Tjk2jFtBAGRVJb+zQzbp/vgpJmoEK+zODBIT/z+ibs9n8Qcvk7g==
-mail-alias-created-date: 1729973774170
-Received: from [192.168.29.197] (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-5 (Postfix) with ESMTPSA id 4062230000A2;
-	Wed, 30 Dec 2026 15:50:52 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQiaop7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EAC61F000D9;
+	Wed, 30 Dec 2026 15:56:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798646203;
+	bh=OUHdyRPQWtoyk/RCxWkx5UTQ1dbEvL0dEEBBOytIy00=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RQiaop7qq8KcE6PF4ObbSKsi4hJAMjaIpO1N3OmJDPOVT5yi0F2pdR18zC//6vCDy
+	 CIrB0RjRvvGclmS2vhvQxDWHyFYY32JsN6s/FXn5iJ3P6IZcFr1VY2JZcTEk5tU0ZW
+	 lb+elGgYvnWQOZKjMz9zXce+jUQyQOUHn6OfGeFtC3dTPniIZsQyrJkWGmNOtS5yek
+	 viw4WN6XWLcNTqa9VUxdP9anjdT1DPk/jkagf48poljKAnRFJKx1I+tP2V+aWQOcwz
+	 mUbxsvQ4yoY/a8i6paYSgGp/Y8bm7NcK6/jNaf/Kbqb/wKejIBMw2a6FdQSh57Lnya
+	 04Tw1G6gun4iA==
+Message-ID: <sashiko-outbox-293036@kernel.org>
+From: sashiko-bot@kernel.org
 Subject: Re: [PATCH v2] HID: i2c-hid: add ELAN2514 quirk and salvage
  misaligned input reports
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nitya Naman" <me@ciderboi.xyz>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
 In-Reply-To: <20261230154726.15998-1-me@ciderboi.xyz>
 References: <20261228113017.14200-1-me@ciderboi.xyz>
  <20261230154726.15998-1-me@ciderboi.xyz>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -64,46 +61,146 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <4jttk0rxgn-1@st43p00im-qukt15041102.me.com>
-X-Authority-Info-Out: v=2.4 cv=RPMmjIi+ c=1 sm=1 tr=0 ts=6b35285f
- cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
- a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=HpEJnUlJZJkA:10 a=DBwwDor5xuMA:10
- a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22 a=XGALQVQ-rAbCEoqNnscQ:22
- a=AHMXkUKxSUGHqkMT7cIA:9 a=QEXdDO2ut3YA:10 a=QYH75iMubAgA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2MSBTYWx0ZWRfX/EPC/guwu0dk
- IPuIIUXHInZ5u/Z6B+cHQ/QgYs6eIOo+t4J67QR9vGhuZlT0J7Meh8sNyw17Sd/Sg8aHFsZkALl
- 1jc0usxhjozZtazP/INcYvdorZ01fOg=
-X-Proofpoint-ORIG-GUID: 81qNpYfK1bQobziCxvSANvekcMOZTS3N
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2MSBTYWx0ZWRfX2jOBVMxMPpoI
- je002epUbbUPA6H7d5tUn5Au3nZe0i9CEDX53wrVWcA/UzfN4ZBsXwC2Mt+ukH7i42WgE5w9h17
- 3c4qckEkR28NvktTp7jlDZkhc8o2WhjeGBHFI/YfSaVU1SEuznsWrWLp+ws7W7LdslchuJtw0lX
- bfL35a9brJcZn1pXPn7O/AW3FPFOkD2advqf85ZYN9pQMesgoyuDASWfLtT3HLia8j6gY3FRbOO
- 00SIsAB43mi17E/QJem8ENjxW5Lu8F/8NK8KaAM/MJUQ4oJsBVHFLCbdbWvxelShk+s7hsH+DbC
- JYRnYKl0V0ZKbClhFyJ+jlecBRsMFi90ij+yepq9DWxVKqG+N332sFirG+bC8k=
-X-Proofpoint-GUID: 81qNpYfK1bQobziCxvSANvekcMOZTS3N
-X-JNJ: AAAAAAABqlFrJIv36z8GYSTcQbKCUwA8/qFpcpAMOUFH8tDZW6PrCvXu4PHuRLP8v/jniO
- Nw4DKBi15VjmbIoaxWt9pnfKSCWOSoIXzbAkQ+10WH7iUhhrorILpUBB7Kg14ACWKjRE25
- /EesDNOVz4i4jbefCpoyysnMpVjtbXPnMO8dPAqQpNrvkLuueRj3hrWJY7FA6ODvCu9v+O
- Jqp6p7GeN6Mi/5ldikRdmCPikzT3khRrbwapQt+cmPbk2Im83U/5e3GXiN1q1G6L/u+flO
- O6EKaquAW5TLvwZem10WjRlbTFXZr2lknXnn12kSJyS3Plq4DsRfjouZpf1I7GFx6GlvYG
- UgKc+icgazBBtGZ70egKnF3rIVy4vYNeRoTVYG9JYiVcFms33pdUXe+DrTYHBPXgWHkmg8
- WaEARgJJHUEBUDyTDXgtmLmL2NOjr5iwiUSvT3CutWrS0RKnqFVrZxTEbkYrX2Z8HLZqhz
- xzAj7Qk0bpi6wVd41EbLWO3Y5YSBIN/Z5Hrf+h/+UuR79vy2xQgXgnlxZqggnojVsWfmz6
- sHU34/kD/O2kkjODNNoX2eWezGpX0kWSDZ2bPrlaoxMD3j5PmpAU/KJtKc5UdxF28YFepi
- 0lSxtPr8CY54vRM+/skCNG4L7r86VgUZaxIyZK5Q8LEjjmfCQv6IgPfZzRYNzrxMSJHSu4
- qVzScxUjmxLAeyG99d2l3dv2UqKF0lmu6skJ3l5kjHkr5R/cc+XVmEvIAu/cMu2+hmXs7q
- hZFiCvLIJsf4mZbIxYxCTqFF1PAfb7VgGLk1iU3z9o8wPh1+XYS5AZJcWiXA7GNPr8hLAY
- NPpndXM32SHL+GO1laHR2EUPVai5Wazg3tXci8MYbufpYrltKVMpTIlhP6P64woeEFyU9H
- r5S9PM9jcifo93vLntQ1BRWNcF3OxC709J7XgIMj/QjwfGpaApgTMcRAigmVr2d1V+U+B6
- 2wpnKz4uRzmCY9PdAAC3J0MPxU4QIFnM2jitpwYdBgW+kFlOB+bZnM8f0DJkSnDZAovcte
- V9k/Fn3QoenldfSJV/WvoPsWtLTeKl1ZF0asYtWsco+TOaAqoEeRez2WQgtAhbOFVNcGZf
- Kl0CDRMshki/nXSVmcuhYp2QwBJKCXz+wgMoZQ7cg3HGBQ6r87rp5vqoV4uPvfp+0dX4uD
- ExRtL5Hciwz0OhORxwjGQArjrO2lYs4Q==
+Date: Wed, 30 Dec 2026 15:56:43 +0000
 
-Please drop this patch (and v1); I withdraw it.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] HID: i2c-hid: UAF/race on report_enum in
+  i2c_hid_input_report_valid()
+- [Medium] HID: i2c-hid: ELAN2514 salvage quirk duplicates ACPI
+  IRQ-routing fix
+--
 
-The shifted 0xff reports come from the broken PTPL._ON interrupt routing
-already fixed by commit ebe5e01019951 ("HID: i2c-hid-acpi: restore
-touchscreen IRQ routing on HP OmniBook Flip laptops"). The salvage quirk
-is unnecessary. Sorry for the noise.
+commit d985cbfb4ef0b9978f96e199c93f8cf9104c12e3
+Author: Nitya Naman <me@ciderboi.xyz>
+
+HID: i2c-hid: add ELAN2514 quirk and salvage misaligned input reports
+
+This commit adds I2C_HID_QUIRK_SALVAGE_MISALIGNED for ELAN 04F3:4428 and
+04F3:442A touchscreens to scan past leading 0xff filler bytes in input
+transfers and relocate reports that match an input report descriptor length.
+
+> diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c=
+-hid-core.c
+> index bf54c610281ff..2242166093e17 100644
+> --- a/drivers/hid/i2c-hid/i2c-hid-core.c
+> +++ b/drivers/hid/i2c-hid/i2c-hid-core.c
+
+[ ... ]
+
+> @@ -153,6 +154,22 @@ static const struct i2c_hid_quirks {
+>  	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
+>  		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
+>  		 I2C_HID_QUIRK_BOGUS_IRQ },
+> +	/*
+> +	 * ELAN2514 touchscreen / MPP pen digitizer on HP OmniBook X Flip 14
+> +	 * (04F3:4428) and sibling 04F3:442A: the device raises its level IRQ
+> +	 * before report data is ready, so the read clocks out 0xff filler
+> +	 * with the real report starting at a non-zero offset. Salvage those
+> +	 * reports instead of dropping them. These must follow the generic
+> +	 * ELAN entry above so the more specific entries take precedence.
+> +	 */
+> +	{ USB_VENDOR_ID_ELAN, 0x4428,
+> +		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
+> +		 I2C_HID_QUIRK_BOGUS_IRQ |
+> +		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
+> +	{ USB_VENDOR_ID_ELAN, 0x442A,
+> +		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
+> +		 I2C_HID_QUIRK_BOGUS_IRQ |
+> +		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
+>  	{ I2C_VENDOR_ID_GOODIX, I2C_DEVICE_ID_GOODIX_0D42,
+>  		 I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME },
+>  	{ I2C_VENDOR_ID_BLTP, I2C_PRODUCT_ID_BLTP7853,
+
+[Severity: Medium]
+Is this salvage quirk still needed now that commit ebe5e0101995
+("HID: i2c-hid-acpi: restore touchscreen IRQ routing on HP OmniBook Flip
+laptops") is in the tree?
+
+That commit already covers ELAN2514 on the HP OmniBook X Flip 14 (board
+8D9F) and sibling boards in drivers/hid/i2c-hid/i2c-hid-acpi.c.  The 0xffff
+reads and shifted frames such as 0x1bff (7167) were caused by the firmware
+PTPL._ON method clearing PADCFG0.GPIROUTIOXAPIC rather than the controller
+raising its IRQ early, and restoring the routing before reset eliminates
+the shifted frames.  Applying I2C_HID_QUIRK_SALVAGE_MISALIGNED globally to
+04F3:4428 and 04F3:442A duplicates that fix and enables heuristic frame
+rewriting on all boards carrying those IDs.
+
+> @@ -529,6 +546,28 @@ static int i2c_hid_finish_hwreset(struct i2c_hid *ih=
+id)
+>  	return ret;
+>  }
+> =20
+> +static int i2c_hid_get_report_length(struct hid_report *report);
+> +
+> +static bool i2c_hid_input_report_valid(struct i2c_hid *ihid, const u8 *b=
+uf,
+> +				       u16 len)
+> +{
+> +	struct hid_report_enum *renum =3D &ihid->hid->report_enum[HID_INPUT_REP=
+ORT];
+> +	struct hid_report *report;
+> +	u8 report_id =3D 0;
+> +
+> +	if (len < sizeof(__le16) + renum->numbered)
+> +		return false;
+> +
+> +	if (renum->numbered)
+> +		report_id =3D buf[sizeof(__le16)];
+> +
+> +	report =3D renum->report_id_hash[report_id];
+> +	if (!report)
+> +		return false;
+> +
+> +	return len =3D=3D i2c_hid_get_report_length(report);
+> +}
+> +
+>  static void i2c_hid_get_input(struct i2c_hid *ihid)
+>  {
+
+[ ... ]
+
+> +	if ((ihid->quirks & I2C_HID_QUIRK_SALVAGE_MISALIGNED) &&
+> +	    ihid->inbuf[0] =3D=3D 0xff &&
+> +	    !(ret_size <=3D size &&
+> +	      i2c_hid_input_report_valid(ihid, ihid->inbuf, ret_size))) {
+
+[Severity: High]
+Can i2c_hid_input_report_valid() hit a use-after-free on struct hid_report
+by accessing ihid->hid->report_enum without holding driver_input_lock?
+
+i2c_hid_core_register_hid() enables client->irq before hid_add_device(),
+and neither i2c_hid_stop() nor i2c_hid_close() disables or synchronizes
+the IRQ.  Previously, i2c_hid_get_input() only reached hid->report_enum
+through hid_safe_input_report() -> __hid_input_report(), which takes
+down_trylock(&hid->driver_input_lock) and checks hid->driver.
+
+When a HID driver unbinds (or reprobes via HID-BPF), hid_close_report()
+frees every struct hid_report before clearing report_enum with memset():
+
+CPU0                                CPU1
+hid_device_remove()                 i2c_hid_irq()
+  down(&hdev->driver_input_lock)      i2c_hid_get_input()
+  hid_close_report()                    i2c_hid_input_report_valid()
+    hid_free_report(report)               report =3D report_id_hash[id]
+      kfree(report)                       i2c_hid_get_report_length(...)
+                                            report->size  <-- use-after-free
+    memset(report_enum, 0, ...)
+
+Concurrently with hid_open_report(), the double read of renum->numbered
+can also observe 0 in the length check and 1 at buf[sizeof(__le16)],
+reading 1 byte past ihid->inbuf when off =3D=3D size - 2 and len =3D=3D 2.
+hid_register_report() also publishes report into report_id_hash[] with
+report->size =3D=3D 0 and without a write barrier after setting report->dev=
+ice,
+risking unsigned underflow in i2c_hid_get_report_length() or a NULL pointer
+dereference on weakly ordered architectures.
+
+Guarding the salvage path with down_trylock(&ihid->hid->driver_input_lock)
+(not blocking down(), since i2c_hid_start() calls disable_irq() while
+holding driver_input_lock) and checking ihid->hid->driver would serialize
+this with hid_open_report() and hid_close_report().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230154726.1599=
+8-1-me@ciderboi.xyz?part=3D1

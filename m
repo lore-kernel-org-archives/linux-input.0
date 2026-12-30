@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617766;
-	b=0ZLYp8hO9uO3LH27HtTlECKGGtwixsIBOkRyINZBYFVZb6t5MRDJIKW/+X717Cc6BaJT
-	 yNpfEWHG9uqZlz/MqcOnxa/7D5Fl8mhZ3/nciAo0Js+CMbBdHIsNk7Zze5knYvLBxqOyf
-	 q7MQn3nn/llH3FyxamZOSKlKuSCdZx1YxphPx1Q1zFjNNp1fW9zL2/JRcRMF5NMffyQiL
-	 t3Eow/yAk/PH4gvYi/KjgFuUB/zUnwuVz8DmBOVF9q0gWMaei8yL6a6ehFj4fuvL4FqK6
-	 P8UxghP4gaayXCoHixOld2rRLNMSjG1uM6CBgn5QyZcCyyZkjoMB9l6t1EktzRQUhuA==
+	t=1798617767;
+	b=zx83p3GAovsKlAXTIYFMBSxFFiZ/Tnvrywminrk7zMSB4DEKVsQB6kRA9UuhF4SL8CCW
+	 AFioWXVJCnumw0rQHmhd0IbBUR1lTnwsknYYXAYBK4QI+oYMpemItuY/6Fai2q0P0Ftf5
+	 trqJOB0+/aMH+eVEkdA5NF1DSj9Z0QCq/JnhBCyj+SqXUYP16QiH5OZIBX+Nsy9ROWlSU
+	 fpsrX08nyNXulB4Xr33WBwQ5YMAi3kVjMXVX0MnN9+bnF1a7MyDgPSMcv2LXlTCpLSHT5
+	 h1qqyNak5n0a8c32Zig2n+quKKlHqyfU3rTCH1Yo2gRmDY0BAOWlXJavDcj9MoCj3Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617767;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=XY9uXqHXyy6Lh493z6IyNGDi6VzGJmB8apxPlL4WYb4=;
-	b=YVuERoWIyQvwufBu1wMTsOh82NTz7nl33mEWcIFNJnRtsfZdjR2304JgXE32iidmKYKj
-	 HOSf/CnOYxd2PeJgMPs5fJV/I7ih5fGxWf70smzcCsJau4QgDk0r2Ft1voiugfVas0sui
-	 6Z0AumTOXqU6b3UaBlax/4ADVMa3SRjbXvynus5RQ6tZbFrYr4It1cZp6P//zaDRCOx8y
-	 BbNW03dkkis7qmdGvsilcQRLMLxSU0HyT11ZrEyubWrnjn/zaSoWUKNOkGwyHNofy5W4p
-	 UCZZSv5Guxto5wmFu+rIr7hBgccxUmdDxdNE+Yy3tkzLHDxtLEOXDCXfBmCARFFfUKQ==
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=7ppd62Lz5MzE6wpECUOzG168BmuYEYQkcojVS3Kzw9s=;
+	b=ILAAutBvKAfcrmAGlqOg2fcQoIbPeQJtDqn7VO+tlBRgrCySXvQA6gOGG3x7gv94q80d
+	 DpwEYwy0Na8tcJgHUc72YpONV5O9+ATpAeoAjpOTC7Gy5k797dLV/J4m3Red5z4RM8wf0
+	 soTKvnQMObnzJBlEvfLvV0j/brEPGIXpJnOyyZVQm1eHUl7IycjtM7nFeg+EgHD3DTTGI
+	 B2YoVVJjwfXNpanhQQA5Et/9vU97CK7FGpSOouiNs3kb/+RnNvutsHVYqqodaTAw0ny75
+	 sA9rOOu5p0j29qaqSndNYyUEBq8Ww+kjrDhWWvEvd7UwHB7pSV3NTvB2rPBI7VqMwUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cVFfx1Xd;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f0ipAJDl;
 	arc=none smtp.remote-ip=220.197.31.3
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8A6606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3FD606A335;
 	Wed, 30 Dec 2026 08:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8A6606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC3FD606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cVFfx1Xd
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f0ipAJDl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=XY9uXqHXyy6Lh493z6IyNGDi6VzGJmB8apxPlL4WYb4=;
-	b=cVFfx1XdzUjV3dbhI8HCr8gvod5k95cJpkf84ibkfzIkHUCZxwZWe/gss1gpAP
-	XR/dL/f42zE6oGSWU0vVw4ahuBGXTMQKuMbINtJXB5zK2r0fKorltd0Lzamucvlv
-	A35q3qf3vAxA9mmjcMq6F0ANidohoxANjGeEJhKIVNW4M=
+	MIME-Version; bh=7ppd62Lz5MzE6wpECUOzG168BmuYEYQkcojVS3Kzw9s=;
+	b=f0ipAJDlMtDwhSG39Mi8hFMBY+fMqc+H6A+nmhMoV+eMtjd7HlvFR3rGuGUlB8
+	NE+ur6Z5v+DusUabeHlaZ1Rww3D6vSctzypdAS/ioxfw6fIEzOAuzRWbWodZnNYf
+	jPkl8ujS+RuIkyqUM0ek+fp9IBGRZh1uBDiniPLHi0lpQ=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3l09VujRrbi41Tg--.61086S2;
-	Wed, 30 Dec 2026 16:01:26 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3l09VujRrbi41Tg--.61086S8;
+	Wed, 30 Dec 2026 16:01:39 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: dmitry.torokhov@gmail.com
 Cc: hverkuil+cisco@kernel.org, j@metarealtyinc.ca,
  sakari.ailus@linux.intel.com, i@seaslug.moe, gregkh@linuxfoundation.org,
  linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v3 0/6] input: Novatek NT36523 SPI touch and Y700 input
- support (RFC)
-Date: Wed, 30 Dec 2026 16:01:26 +0800
-Message-ID: <179861768606.17124.13496759685606759675@163.com>
+Subject: [RFC PATCH v3 6/6] input: nt36523: restore vendor 0xFE WDT reset
+ sequence before firmware reload
+Date: Wed, 30 Dec 2026 16:01:39 +0800
+Message-ID: <179861769917.17124.10681380433957134435@163.com>
+In-Reply-To: <179861768606.17124.13496759685606759675@163.com>
+References: <179861768606.17124.13496759685606759675@163.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -63,16 +66,41 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3l09VujRrbi41Tg--.61086S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU4G-eUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xarr2s0ulZhPwAA3U
+X-CM-TRANSID:_____wD3l09VujRrbi41Tg--.61086S8
+X-Coremail-Antispam: 1Uf129KBjvdXoW7XrWkGFWkKFyfuF1xCF1rZwb_yoWDuFX_Cr
+	y8uF4kXr1YkFWDtFyDCrn3ZrySyr45Z34kWw1Yqr45J347X3yDJas8Zan3Z34kAr97GryD
+	Gr13KF1v9wnaqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnq9aPUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7AOusms0umNg9gAA3j
 
-This is v3 of the River-authored input RFC. v2 was sent with the commit
-messages missing from the email bodies; v3 includes them and restores
-the complete patch subjects. No code changes from v2.
+When the WDT recovery sees a 0xFE frame, issue the vendor software reset
+before reloading firmware. This matches the vendor sequence and gives
+the firmware loader a clean controller state.
 
-Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
-with Linux 7.3.11 and the corresponding board support.
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+
 ---
+ drivers/input/touchscreen/nt36523/nt36xxx.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touc=
+hscreen/nt36523/nt36xxx.c
+index 765d21183..90ca9c7dd 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
+@@ -1059,6 +1059,11 @@ static irqreturn_t nvt_ts_work_func(int irq, void *dat=
+a)
+ 			NVT_ERR("Dump FW history:\n");
+ 			nvt_dump_fw_history();
+ 		}
++		if (point_data[1] =3D=3D 0xFE) {
++			NVT_ERR("WDT 0xFE: SW reset before firmware reload");
++			nvt_write_addr(SWRST_N8_ADDR, 0xAA);
++			usleep_range(15000, 20000);
++		}
+ 		NVT_ERR("WDT all-0xFD/0xFE frame; reloading firmware");
+ 		nvt_update_firmware(ts->fw_name);
+ 		goto XFER_ERROR;
+--=20
+2.43.0
 

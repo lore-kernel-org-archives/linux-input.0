@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617375;
-	b=qM6X7fqXG7x366NSgiSCr+S2blBAzC358yeSu2JzSFWfHgkhqoqOxSGOXoS9nSRWaF8Y
-	 uTfKa5Q65OpPjGuorvQ4mdu8+yLce19W52RF9w/Y0GcD+BC1cjQCLYWL9MWATYtxo3yNV
-	 XMW6th9n863G9YLiFGUITWWsYMANYqUfrY9ZpHTjSBxGmPmCrFKowMKVYr3WTAd2ahpp8
-	 T4KcUAXy49rRmaKcuoUL5nSN1Ols870FweoMooFckVzJ3RsZ46mf1V+bD7WtEc3E6I7Bp
-	 d/i0Gwkm3/bWHVyQzk1DEHpVinq34VgReZTze+x/TvsaZw02/vETJPVfmohe+dY03Nw==
+	t=1798617625;
+	b=eW+4Np2Pkh/y+/OzgSppFnov2mzwOwbu4Udaw9pckJrhzCA9s3Cocean5S9m/hjzMj/D
+	 k6ukGLsG+QXdfb1ZIgMKYYGYlSAJE+T3vRufxVOpV9NNkOsXy+HASckc41FlJuNtq8BI5
+	 QFSCBE6CK2gxe0HWzavJJ1ts2f1OwR6OoE/pHezdWbW/QHF1sYriL4ZzvSVNqBUIZJtuB
+	 i62rTRmFBUmsaHRVymGQw4e1IH8ocYvnzGV5kMcgRsKUkw1e77J1+zdkCtecRW4RLu1Tk
+	 yrCnuJXlqEi4AIxPMdUUiJR08X7ELlhwxAK8MJixJedYQG/2onqdLRzpD3h23g6Mcpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617375;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=grGc/s7+gaDjRega26RcTANmj4BmUGQscFNca+Ice2Y=;
-	b=wlFLIOD5kaujqoFBjx8s2+a/RBSytcv+AX9AdrrvZE9WATymAy//0Hx4+mbl8kGdwd3T
-	 lVxAAReb9v/XHlXHzyOz2Wf3WRYVXRDyMcDIEjE+mnCCdxhUnvS5ftY0fImvBMBVuGZkc
-	 EpKRJ1ovQFRpCZDFBwcSpWHzWwzkgsCOkO/BafGWtOmf/MDE1FJfbAxMoiUGyGvTMb1Y7
-	 g9AVCqSxroU9CgERudR0+no6XFfEx9rzKJlmQ0sJviT4XV0AZP7u2/dUgbrvoAKL/dV/Q
-	 0ZRENtXyYAz3GPp0JbxRc5kNVH+w+GeErtV0RWnl8KqJzrYjHYlKqrvrs59jl+wt5cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617625;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=I+FveQWNp32qSnHg6X7EXLSixN3JmMpVpODaz1DwMEU=;
+	b=1+PxUChl/zlgdlhvEMFsBh46aJZhaTPy1ROfGM9YwoHZmweV4nXNxTnK8rl8FXD54sii
+	 WEFWsM/CQdXQGNNVXRb4c0zZkp7I/u9Q4u+xgc4QOitX+KmhDfxdZFnGD0rJu1NcL9WuA
+	 9As8pXLcn3QiWC1C3uAilswcvbO7w+nGrU9i634zvknKzHMXMy3XfXGqGZ8B1LVeRjFKx
+	 7hDlJprORSw0LryXau8ZPm5nlBNFWIF04TjbPCpZk77mHtotEbx6l2Pj4qsQNKwoEV9OG
+	 VH/ymc0cM+Zdneswwwieq4OaMtzFeE7WAiZpTqdoECCLYiEcehV7Yl6uT1UtTQyBOmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SygVlaIl;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcBrYC3Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB6E606A31F;
-	Wed, 30 Dec 2026 07:56:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB6E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA3B606A31F;
+	Wed, 30 Dec 2026 08:00:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SygVlaIl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=grGc/s7+gaDjRega26RcTANmj4BmUGQscFNca+Ice2Y=;
-	b=SygVlaIlWSAR/iwDJj8rnsjj/yNDCq0/Zc8Pk/9As0cLPb1sYjgAYpQbWKvyyt
-	6mV7w7aRawgPVWKmXhaeXRilwhhS7uIQGFsbdRBp/9dtvxjrwV6cn3tpKJcr+23o
-	ngVzCtRgkp5k/EjhVat/AsD0ZT9H1wzI35d8k2zJTpeh0=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wA3rqH0uDRr+f8qSA--.35989S2;
-	Wed, 30 Dec 2026 15:55:32 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: dmitry.torokhov@gmail.com, hverkuil+cisco@kernel.org, j@metarealtyinc.ca,
- sakari.ailus@linux.intel.com, i@seaslug.moe, gregkh@linuxfoundation.org,
- linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 4/9] input: touchscreen: nt36523: always re-upload
- firmware on
-Date: Wed, 30 Dec 2026 15:55:32 +0800
-Message-ID: <179861733220.7828.10580855131663447101@163.com>
-In-Reply-To: <rwqgsq2zyqtnk3ij5hkvjaguvdbsw3vbhdkuc4g77fum7setiq@puvsz4m4ic7p>
-References: <river-v2-07-input-cover-20261228@163.com>
- <20261228162012.6506-1-riverzhou2000@163.com>
- <rwqgsq2zyqtnk3ij5hkvjaguvdbsw3vbhdkuc4g77fum7setiq@puvsz4m4ic7p>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcBrYC3Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6394B1F000D9;
+	Wed, 30 Dec 2026 08:00:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798617625;
+	bh=I+FveQWNp32qSnHg6X7EXLSixN3JmMpVpODaz1DwMEU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GcBrYC3Z7bHASoWrEHZFTcC2qlFnRYFN+eDtqh1yC9Nnj/MgjrlMwIzZHiex06zuT
+	 F6NrVO2z8kIqjJzN1oCfhR+WGHx3Kd7w7ucBATj58qVpuichgy4s85vBzcV9qACVkr
+	 jl+neVOFqcXi2ko9xntPbZBi2mZKb5z0+G/+bb5KNm0EEq7tYO98J4ulpTET7wZunQ
+	 /8pLIPSzEEG8qo1bhN2kbolwXdxIdQNFKgcXspAovFp8Gk2E4wxj86HnT7a7HMt4H/
+	 DAjhZ8HLNcwNGumKkVCkJjSbVpizf+6Izzv1/kUp/MIDVsratyD/3oZQStHXb/7Nmc
+	 iYwAkCpgyXiGA==
+Date: Wed, 30 Dec 2026 09:00:19 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Harpreet Saini <sainiharpreet29@yahoo.com>
+Cc: linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-input@vger.kernel.org, devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: Re: [PATCH v7 1/2] dt-bindings: input: Add PixArt PAJ7620 gesture
+ sensor
+Message-ID: <20261230-exuberant-savvy-myna-fcff1e@quoll>
+References: <20261229-paj7620-v7-0-346b8d6e3b83@yahoo.com>
+ <20261229-paj7620-v7-1-346b8d6e3b83@yahoo.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -68,15 +59,31 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wA3rqH0uDRr+f8qSA--.35989S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUOfOzDUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BRTV2s0uPQeKAAA3Z
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229-paj7620-v7-1-346b8d6e3b83@yahoo.com>
 
-Hi Dmitry,
 
-Thanks for the reminder. I'll add commit messages to all patches in the input
-RFC series and resend. Sorry for omitting them.
+On Tue, 29 Dec 2026 22:26:37 -0500, Harpreet Saini wrote:
+> Add Device Tree bindings for Pixart PAJ7620 gesture sensor.
+> The sensor supports 9 hand gestures via I2C interface.
+> 
+> The GPIO controller properties are included to describe the
+> hardware's ability to repurpose SPI pins as GPIOs when the
+> sensor is used in I2C mode.
+> 
+> Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
+> ---
+>  .../devicetree/bindings/input/pixart,paj7620.yaml  | 92 ++++++++++++++++++++++
+>  .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
+>  2 files changed, 94 insertions(+)
+> 
 
-River
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+
+
 

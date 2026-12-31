@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798716574;
-	b=nxEmmjCRAb2thmoRLJAxTeb328GADVUdS3ztb1fVVimouBmtxLCab3bgf5yipxcYdYEc
-	 bIsm1Tps70J42iHiamtTk6j1R/eZFmUpmwuQCQLY9H0d3dZpNYHmRPbCj29p99r7UhV/3
-	 mbA2LGGEZ+mhRDPWmuPyD6J4bPUZytA9zFvpqkCnqQI9X3y5NM/57T+iZ7tUZH4WLsunG
-	 9sNh9i26Rp4HoKfLjrDP12QgdnD2pnnNwn4sW91GtMM9YM44cg45q4dZkCDNeZNgatp2N
-	 dyOw0WUsrBebhpeIUKZEopIUOBIEx12DsKylLsN6rWiUx704YLMg1Qe8wt9qXeBTXSg==
+	t=1798718090;
+	b=E/P65t/I8eJnfDFxrl4xHQEF3ojwcht5HUKiP0KHpO610CoeoaidCAz5ONSUz1MSu6KW
+	 cAzKOMxKrUC7QZPamnChY3kGAB7m7qZ+LWQV5nndPDbXkHkbJ0XUFPhokgiElmqrEdZHD
+	 7bT6OR7MIatfliSpa/a5/RyxdBPkydgAG6nPllPqX93w7D1C6BTHZJ0jsbAbvY0lIzn/k
+	 z6hKLGzO5ObeUnyA+bf1GJhYNv3L5j6QMMSHFPOdKHgFlGlxquyLEYtwVlwLznRnKPiDy
+	 twNSuer/KgTsv9m02t1f9gLo2C7tLe9V0AghcgDDYwHDHzOaVLN2a0MSePB3lAKQjWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798716574;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+0hv7xLLkYytjaxLBDwoHbHS0pcEK9s7zCpP5fzHqqA=;
-	b=zcw5fVAGs28IMaIFPuHnpJj6zknUka+Np7p+oRqdASwIyzlCrZP546YSaIbloNdaTrhO
-	 U0gjGGny05CLHTEMZdAcoxFiPsAX6IfddoRN7S0DL3tHeBdCtSzjKViRP8afTVSbh8Bb/
-	 S7RB6PgK/seW9oBYoQn9NPNhFBh1ONbpKnjiFJpQfaKH1XxLxeKXWuwFSXKc6giNNBfv1
-	 BlnoNDWvRtBJh7yJr0AWQWMRIkAs3cRB0oOTiQlU/M2QJJ7Zr9KFJT1y9UKUVptQk5P5u
-	 ITNT/pwPlbR2vBprTaHF/PbeHR1QpI/YBiuNDTrK3ygOkEIyK8XUzvyR3X5cQlJIiUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798718090;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MlTD4P1rITnasHvo9Zzv6+6P1MdnDqCgPbMz9l26V6w=;
+	b=eMSUwoz6FkUaV9ca06xDkWM0Cj9N8XIgnPuzTiH9EgQCswHbk3g30HhzWeeVKkjD1eMI
+	 WDGnhOubRWLsO+w55tHU3zt53JVefNeSBnOrTqYI5RLWRhDHse/GuWb9anC0Lqwcv7vWs
+	 JgF9agIsHn87UzyuYKRNlpvNddNhrwG83hD/zVclh5FgrCb2GDDdlyEnNF+OsdBsj5La1
+	 FdZGX01+xZOKItr+aC6B0t33vQk1/EQjeD0a+jxgTw7nXV2SisBZ4ca5/sO5Y6ZfVhqhJ
+	 P0P/maMDgsfiGb5lpgZwfmcD/29zWsfbuI+O7jaUBGQKGEP6PtxOezrGpKP+b/QUs5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HL12/gqa";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EiCl9h2U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9959606A31F;
-	Thu, 31 Dec 2026 11:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8236606A31F;
+	Thu, 31 Dec 2026 11:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL12/gqa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645551F000DA;
-	Thu, 31 Dec 2026 11:29:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EiCl9h2U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE3161F000DC;
+	Thu, 31 Dec 2026 11:54:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798716573;
-	bh=+0hv7xLLkYytjaxLBDwoHbHS0pcEK9s7zCpP5fzHqqA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HL12/gqaaoEoQ29ddQz+3B7GVkTqo5GVJOTzaBDv2nMkx3K1mzLOA6TMC3mWs9EnK
-	 cYUjKeemJ4+Ea1bdhP79bsLQcMfkmz5KuI7iolHfQVTosh2qyOZk63iOYJS0g6Sa44
-	 QjjPrL0qn22yimSfNY/GWdgJh+LA5nvA2S4fOVy35DhQnv1fTkIcCVzFNVvGyK1tjl
-	 Y6CHxlm53L7MIyiymxbWbnUiSqEJRkiNDslap4pW72Bqt6Z+O7azlnfHspjXgF7XzX
-	 IUdNbp0vOS7LcCPo1WWPl4xH59kJcEJWtuHu7kyX0e3al4nHdqpZCAs6SFfEVoEhTB
-	 XHeDHAOKGl50Q==
-Date: Thu, 31 Dec 2026 11:29:24 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Adrian Arjoca <ardox@axos-project.com>
-Cc: bentiss@kernel.org, jikos@kernel.org, linux-iio@vger.kernel.org,
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default
- low presence threshold
-Message-ID: <20261231112924.61c6db55@jic23-hlaptop>
-In-Reply-To: <20261230131615.28714-1-ardox@axos-project.com>
-References: <20261230131615.28714-1-ardox@axos-project.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798718090;
+	bh=MlTD4P1rITnasHvo9Zzv6+6P1MdnDqCgPbMz9l26V6w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=EiCl9h2UXjXFMzdmHvQV8Q0Y8PVyEmPFC5GxxROILPFTB23Ud4i7i17iWe6YxJT3a
+	 cSCMIUWckZb4O+DflRtHjvzETmEkvTw4TSKckLYAGfrw58KAdV3g9Yvj9/ASIF+/pW
+	 2sNPZ7NPtVybDWhQGtsVAOWU93cpcrZcebquoI83aeelRivt3VE4GUqliiEsaDs/6p
+	 wNAIjkCrQkfquszgfStNKC50I3F4Ra48Ngf4lDXGnZZIWaJv5aMB1HeEeW5KP+4wJX
+	 M3J4YOTuPl3ppAOwWIHIgZ/P0K1j37fwnOxtUY3xjarDSa2hpP1WD8ZKOOt79evTEM
+	 hCt/bD5Juf0ng==
+Message-ID: <32955a94-60c4-4aba-b0f4-d79a2c0a01aa@kernel.org>
+Date: Thu, 31 Dec 2026 12:54:46 +0100
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,84 +51,56 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 3/3] platform/x86: lenovo: Supply Yoga Book actuator
+ properties before probe
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, i@rong.moe,
+ linux-input@vger.kernel.org, ilpo.jarvinen@linux.intel.com,
+ dmitry.torokhov@gmail.com, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
+ <20261224232935.572695-4-mauriziocasciano7@gmail.com>
+ <b92b6bf7-a4ad-4c72-82ba-d96a84f2b38a@kernel.org>
+ <CAO7O_xhDSv1XOPZpoTbBVaGvrxv6TjAVETjcX_ZtXmB5YjTABQ@mail.gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <CAO7O_xhDSv1XOPZpoTbBVaGvrxv6TjAVETjcX_ZtXmB5YjTABQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 14:16:15 +0100
-Adrian Arjoca <ardox@axos-project.com> wrote:
+Hi,
 
-> On Wed, 30 Dec 2026 11:51:43 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
-> > I'd like a bit more on how this device actually presents its data.
-> > 1) Fixed frequency output of whether presence detected or not?
-> > 2) Event on change of status e.g. 0/1 value (which should really
-> >    be going via the events interface, not the buffer).
-> > 3) Something else? (hysteresis based change detection and range 0-X values
-> >    for example).  
+On 29-Dec-26 01:22, Maurizio Casciano wrote:
+> Hi Hans,
 > 
-> I captured raw hidraw traffic alongside the 971-byte report descriptor
-> on the UM5606GA (3277:0059) while moving in front of the sensor (distance
-> between 344 mm and 650 mm, below the 1200 mm low threshold):
+>> I believe that the solution Dmitry gave to suppress the drv2604
+>> ACPI enumeration completely using the drivers/acpi/x86/utils.c
+>> mechanism for this and then just fully enumerate them as classic
+>> I2C clients is the best.
 > 
-> It is closest to (3); a continuous multi-field Data Updated stream,
-> not a standalone 0/1 presence event:
+> I'll drop the notifier and add an X91 quirk to skip ACPI enumeration
+> for DRV2604 only. I'll register both clients in x86-android-tablets/lenovo.c.
 > 
-> - Feature Report ID 1 reports ReportingState = All Events (0x0841),
->   PowerState = D0 Full Power (0x0851), ReportInterval = 100 ms
->   (MinimumReportInterval = 50 ms), distance sensitivity = 0 mm,
->   THRESHOLD_LOW = 1200 mm (with MIN = 50 mm, MAX = 6000 mm), and
->   head-orientation sensitivities (az/al = 10, roll/pitch/yaw = 20).
+> Both _PS0 and _PS3 are empty in the published X91L DSDT. I'll double-check
+> that on my tablet before testing the change.
 > 
-> - Input Report ID 2 (43 bytes) carries SensorState (0x0201), SensorEvent
->   (0x0202, consistently 4 = 0x0813 "Data Updated" in this capture),
->   global boolean human presence (0x04b1), global boolean human attention
->   (0x04bd), global distance in mm (0x04b2, 0..65534 mm, unit exp -3),
->   plus three Ordinal logical collections (1..3) tracking up to 3 targets
->   (distance, attention, head orientation angles, correlation ID).
+>> I actually have both an X91F and a X90F (or maybe one of them
+>> is the 'L' model) myself. So if your interested in helping out
+>> with supporting the Android model better I can help.
 > 
-> - Unused Ordinal slots emit NullState sentinels: 0xFF/0xFFFF on unsigned
->   fields and logical_max + 1 on signed angle fields (e.g. 91 for
->   -90..90, 181 for -180..180).
-> 
-> - Timing: while distance/head pose were changing, asynchronous Report ID 2
->   updates arrived at a steady ~330 ms cadence (~3 Hz, likely the sensor's
->   internal CV frame rate) rather than the configured 100 ms interval.
->   During the first ~1.5 s when distance stayed at 650 mm and angles were
->   nearly static, no standalone asynchronous report fired (only cached
->   echoes from synchronous reads).
-> 
-> - In this trace a second person also briefly appeared in Ordinal 2
->   (691-791 mm, attention=0) for ~1.6 s before returning to NullState,
->   while global presence and attention stayed 1 throughout. I haven't yet
->   captured a presence 1->0 crossing past the 1200 mm threshold, so I
->   can't yet confirm whether the firmware adds hysteresis on 0x04b1.
-> 
-> So from the device side it continuously streams distance and presence/
-> attention state at ~3 Hz when active, which fits the existing buffered
-> proximity/attention channels, while THRESHOLD_LOW controls the internal
-> presence boolean (0x04b1) computed by the firmware.
-> 
+> I'd be happy to work on the X90 too. Could you test both actuators on
+> yours once I have a patch ready?
 
-Good info, thanks. So that presence boolean should probably be conveyed as
-an event whilst the data output goes through the buffered path (or sysfs).
+I just checked that my X90 is still alive and I'm happy to report that
+yes it is still alive.
 
-The 3 targets part is trickier.  That perhaps maps to 3 channels with appropriate
-events on each?  Possibly multiple channels for each given different types of
-measurement.
+So yes I can test on my X90, thank you for looking into this.
 
-The presence of data on only some of those channels will have to use those
-special values.  Those are odd and we need to somehow let userspace know about that.
-Two options come to mind.
+Regards,
 
-1. Much discussed but never implemented - add meta data channels. The problem there
-   has always been how to describe the content in a generic way.
-2. Extra sysfs attributes for each channel to say what the 'no data value' is .
+Hans
 
-I think 2 works better for this given they are fixed values.
-in_distance0_nodataval or something like that?  Name subject to discussion.
 
-Jonathan
 
-> Thanks,
-> Adrian
 

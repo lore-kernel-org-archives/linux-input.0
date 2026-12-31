@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798740425;
-	b=oGe+1Cunb8BLbuMwW9IgMEVA9Jc6+l2nCiNRXTYkaInZWPH7CNmuWgRWafGcucSzQr1o
-	 mz+J4rwvsUsYRykYEeM9nc/PWl2pHkB0PmLVXON2+F5DIWBw62pnpQLFtRv+v8Ff3T+lo
-	 z4WSK5DILZyzqe1lTA6OYUNFSKfc2a/ovI/0TY0uJ0zSH+ebCiBGJPw9yiXO/GLCu1CJX
-	 H3fosiNXInWsqUGaKUawDAfW9rJxMtgI4edaljgtDgaVx9RH44ez91UUPSHlIWwgBxYiY
-	 HhRh7DsgMJQ9sK06T0VKlWoEykn67hgHcpYt/BZ4OWbzLsgwxssGSPQtVXmfIiFV9tw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740425;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=R7St6E2K984QYIioR/FY5giguKOzYFV8h2owhNy2L6Q=;
-	b=0BMwuoezGlI35CQu1UZ5oBzhDmGUiNPESi4ihtIpylI4JInYYVlxnTMUZlShK8tWO1RK
-	 cwc0R4euteDLt2+/3PsUcWXhsquaSWqiheI9dG1l5/nvCNk6DBq3EPEa6Kei4kqOVJJAt
-	 18kTU9/7+hrqlTFQzfeKgwPNfcaNcZlN0H67s40hnRojwEmDM9i/521r021ea3MHlq+4H
-	 ZkYk2+nMpGXKjMH+Gzr21I8n/WWM3PbUwrHV9krfeLuTJkFMPtA//qJqRg9Nh6RN/i+Ob
-	 O6dDSuKsQAtqZUnuG2frvhTOrUflTN0kqX4z/voW/bkFS/HGW31oV7DLFdYGK6TqG+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGv5Njx4;
-	arc=fail smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.120.239
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798741600;
+	b=mRjMpK1srM0aWviysWMSFkV1n+BymbE+X+Lf7bUOVMW/ygYFPPZsbpGgJGqk4ONuZHSW
+	 6dQd3CQ+5awymmMSWX6cAohyR1ZxdpxUCuSLKjK9WxnBDhdhv78UW2JptU52TxJmeYcDH
+	 uu6YoRKvyCSal0wAOIHl4WQ4muoGKSKPCxijazQnTCfuacDgjMSz3REodhFxHFz0vSGdb
+	 taA/zzW9inZCPqcR5tHmNC9HgDVhVtXw6p4ORfxt1YqFb8eEDxGJQu7rkfEcPmY0Hu7eG
+	 wXX3WyBQtjpkTkvfkh6C0agVloeT8kLdFA5OBBO+VaQtgjeGTDuoaVpdvqfjeCSe58g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741600;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:Date:From:
+	 Subject:To:Cc:Message-Id:In-Reply-To:References:X-Mailer:MIME-Version:
+	 Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=BNqWuNMS8F+WZ0zS+uZlYfUjhMVr9KqXpzjuWE8QDtQ=;
+	b=qFAF3flh1kWh7298kATcsd8Dpc7YqZnpQ0+WaBP5zE89YcQmlgHjLdubDdZbZ++UIqvo
+	 n0ewE9EfPz6ZBBwY9fsh3QvkFHguMIEkeeLLYtWf9pBpcaYLC/tBJMF7wwpKZXVPSA7/u
+	 WMM3OMUtPuGriL6bET0z4/3YiomCXwk4oJdkYScl9LK80HJY6xtZnwkMUA4QmU9IUH6Jd
+	 Mxj9rEnoHAozQcE72FQSUT3aTfG+XzLMW3SIigo8HkRq6gXEJ+2X0PNy5JwqJfxf5Mfxo
+	 8N8vMaIzjGHccKVQpzVXKWeLNFYAAgNBEqgwRwElewXg7fNajNul2PvzA3wwf4KkiAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=axos-project.com;
+	spf=pass smtp.mailfrom=axos-project.com;
+	arc=none smtp.remote-ip=178.32.120.239
+Received: from 5.mo581.mail-out.ovh.net (5.mo581.mail-out.ovh.net [178.32.120.239])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C92606A31F
-	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 18:07:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C92606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGv5Njx4
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5690bc00e9so1383809166b.3
-        for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 10:07:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798740423; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l8H0UoS0OQhf2xiHCtvlS7D5PHKQOTlk6NqTBjNT+S0dxvovz1KzGO+gleOVDbgfPq
-         lDNLhIF+k379JXVTCnRdUE9JaegYVGtPaCcBkMUMSn79Vq8Gpl/moPqP3eOTODQK7OlO
-         9VULfzwmY8oRsjJNlDllWcoomllqiP422WLvDXvi0qBLMmlJOVdvsMdqcaYu8ewg09OL
-         Sa48W0jYtInLN5Jj6p+BTlFw1UCIT58nvQWOV6ih06e6hmkBFkeoclEmYtj9E9C/dPV4
-         /K6CJDUyQf71MrcUWQEfZIcF70y7mFstfZ3njmp5H4muxK8wTSm0TCdUA0o967tM/wze
-         KpvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=R7St6E2K984QYIioR/FY5giguKOzYFV8h2owhNy2L6Q=;
-        fh=BPQHTS4AHCtri3eN28oM5TzxY+z++AaMLL38UxRbquI=;
-        b=Wd6b1RvtsGjAOvWQZlmY5TaWcwoyJCU/kCqIt0TkuqOG/xvmZ/WldwAqJXX0N+2H9s
-         fbjj8b7XNPi3CqytGh1f35mtyaC0SY7EIqGOvJ1WNg4UJw63hfzspSpYn2bxrHvwau6a
-         ZM2yxhCm18UxDJvKK9ffAnBKRN4B7rxLHXrUT6i9nYMwL2odTcA/8DVjfpp1c515WMfh
-         +whI34l6USVc3qmbsqwKg5cFpeAviQ4CakSppxw38weIOQDjCoZQSKPCNGc8rixb1B4u
-         etV49UkWzJAbl2zxRAzbbc4BeWDFJUALVBNUaAFrGLStAy1DobyxW5lH1j7Ukxts43mf
-         382A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798740423; x=1799345223; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R7St6E2K984QYIioR/FY5giguKOzYFV8h2owhNy2L6Q=;
-        b=aGv5Njx4tghpXXoPCtyaIB70Qy5msHD/SrJzGlAlBGPb6NMGFKGbEqtnphVCb/EVlr
-         XcHH65a9ZThvCcEtlqwSjaLnzGQU7/66RFfZujg00zJAFAGFrQwJH5dreutlAA50/zg+
-         SMsYKZ6aID4YflP62fYHGfkGMkT2heOvqvkg05TQa8iQLck4bgJk3qmfN4CosXHpx6bU
-         9vmxrsI+ZBVt93OQx0i+UgBysz3LCbhmIw+cTLGQ8n3HSU1alBbIuSVtNcdUAizkJYrY
-         MdK5xhkgiNVn250a6HGVCTX+ZxpM5+Gut0WX4qMR9ALZputof0HFh4CBHO/TcpjM+WVu
-         qWTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798740423; x=1799345223;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=R7St6E2K984QYIioR/FY5giguKOzYFV8h2owhNy2L6Q=;
-        b=CTjh0nzyASDKK3Qh/SfVCi6ThtVeBksae9Ql70EfQJbj9nta20DorlYEufjM/ZhZ0G
-         xAuoqEgQlROUmRMZ7adod2ewfgPNbrWEDbETlB6utolGo9t5oK61YjkI1SnIus3/utNg
-         4/1KPhUYPcGqAI/K2yvDm0Fvw0SKEvvwGcYE0Vus9X38X8PCDcTsiwj+6SJV7F5B9crb
-         h6fzNfFNpzbj9oOi5RR7is4n9E2kZAUKFYZmIm+InWGQBSFQ6X/hpOLoioSqhPzmt+qP
-         Nty5t9Ilh3TTvZBS8iBUldbyD3OHIxgEVQoGey4PHXPMRK8f9vGlAuV70YW7NTfRWPGX
-         63Sw==
-X-Gm-Message-State: AB4q+uHz0VBEqFyecShGExOh4SXUjKs5gKBzymsrSpwolxPm4TJYiYJD
-	Ex04ViYeyWIdZxlT7G9BYQbbeTFZzMIcCSg8fDmtmB3H7b0FKe5HhN51oKt0dtznqcmYWkkIkEr
-	3dhjoh3LvSeVIXdWJvkSnEHpzOPDeZ7DNl1yNtkI=
-X-Gm-Gg: AZFdTZc7zA1KEeeKnpA+3XKrpt1kRPPkovee4ntEns91U3LqLOoEy9Iot1dLyDYaReZ
-	ZHIzKE12ztqU5ig2uCbow/5ybB/e3++7TUpNiV6GkAulWAoFmgOp1t0pQDBowTHyJpBL17Oj0r6
-	bawli4Zrq/99JMTdq/VB2qZ94u3jDg4mJA8XUya3PEbNg3YeMseK2NuhRVcp1x377hNCvSLQnr7
-	SvoxyASFCKSSWsJoowzJNGc16QCxQg2osIsiKYH7s8DKDbn2MO/AYzlSPqyk8v5JYP/9WqAprhV
-	sYDZOU69LH1P0sJ+Vl93MnZ8i/VTBg4U0Za7UrPqE8Ebndr4ZYl+FK/bei4RMI8vXIZz6KO5dbw
-	e/4xnBjfBcrPcvG8gNaa7Z9VYwBokE5Q31vVGbAEC3TfoWaWPGEWjwWnJDg+K3lbbph7hH2TRKB
-	4d9/0lyryZEg0ElEi45TnCRScQvXHCsCa+aQFuI81xHEePapQQ+Fy3khbvnsiLZH9QTqpn2Y0WL
-	2gpmOgmb0JUPnTuYRFAQFLP997NcoJsoufFGI7J1dj0At7ykxXmDT4g71E=
-X-Received: by 2002:a17:907:c8c8:b0:c56:4081:c7e7 with SMTP id
- a640c23a62f3a-c59ea7f8d3bmr1637320266b.21.1798740423105; Thu, 31 Dec 2026
- 10:07:03 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32D4606A683
+	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 18:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F32D4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
+Received: from director6.ghost.mail-out.ovh.net (unknown [10.109.231.97])
+	by mo581.mail-out.ovh.net (Postfix) with ESMTP id 4k0b4S16lDz5x8G
+	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 18:26:32 +0000 (UTC)
+Received: from ghost-submission-5ff4cb4fd7-q6slb (unknown [10.108.54.171])
+	by director6.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 1AA0980191;
+	Thu, 31 Dec 2026 18:26:31 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.114])
+	by ghost-submission-5ff4cb4fd7-q6slb with ESMTPSA
+	id HBMXMFaeNms/HQUAmCtBqA
+	(envelope-from <ardox@axos-project.com>); Thu, 31 Dec 2026 18:26:31 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-114S0084696b617-b1f2-496f-9527-4ea58e4fbfcf,
+                    E1AFDC45E35E22F67BE3F86402259F9F462CD13C) smtp.auth=ardox@axos-project.com
+X-OVh-ClientIp:78.123.62.154
+Date: Thu, 31 Dec 2026 19:26:46 +0100
+From: ardox@axos-project.com
+Subject: Re: [PATCH v3 0/4] HID/IIO: Support Shinetech ASUS HPD sensor and
+ harden hid-sensor-prox
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Message-Id: <MW9XQT.20S3C8NF0LGU1@axos-project.com>
+In-Reply-To: <20261231131900.381a36ca@jic23-hlaptop>
+References: <20261230133840.35156-1-ardox@axos-project.com>
+	<20261231131900.381a36ca@jic23-hlaptop>
+X-Mailer: org.gnome.Geary/46.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -104,28 +67,67 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231170206.3133-1-julien.barbot@gmail.com> <sashiko-outbox-294107@kernel.org>
-In-Reply-To: <sashiko-outbox-294107@kernel.org>
-From: Julien Barbot <julien.barbot@gmail.com>
-Date: Thu, 31 Dec 2026 19:06:37 +0100
-X-Gm-Features: Aa3M54o1VdKjSXerNVh9le3s5npzlN27Dgwi6wOHnzFsV2Tp6A3TdgFajQNwHR0
-Message-ID: <CAMGdRhH8e9T6JyFEGYOtopsn59fmEcYtVWEaWoqeLuzmFmwONg@mail.gmail.com>
-Subject: Re: [PATCH] Input: xpad - add support for SCUF Valor Wired Controller
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii; format=flowed
+x-ovh-tracer-id: 11409869659815078460
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTEtvDm7JD1cEPJvkxWodUGlyehI6HrYrz7XkH7TGqbdO8J2sQIdyXnMRbrh/+LdXN+0hwHVR3Rj2Z7RHc7gWqIYRAqDwZJg44/w+43HS811LtJ5DgdbSJazzgK7JSf+rojVnFr1oGmtYvDrCl+GuUGUooOh2mY7iNVKptPCkYpXr8iL4q8AUl77I8YHf0uV/h/46qEDPN3GM9rpIKcZqr8/7HMjU7wDJ1mNLbucCqb2xhhYb3/0lkRAXwHKtgxkOqE7hJ+E20V0NzuTb8B7LZB9rKBOt1dRbe+4oEoVbbVgNg3SlT8yiOviIQYU2/Xac/C8WsV++DcOVPI14OoFz2JvLzO/qrG15fIIG4K1HlPOJNhCkhKZcVw9QGhwn2AsR3KB1nZVh/hMLiONBfzRZowUvEuHr4xMwU2vVRvcZevSYingu8WFpvU1uQwBRd0NNH7j3w9y4b53j81gasE8XNgZs32b2JlQmqV4NrGM/h279aE/P2gWuJ4e1yyq9EBIZJYsmXIubblih+kbA7zCYYUZiDxvFSYmAhBlrxbSDbUtzQX/Qa228QuTxNBtDH0/Ye8ov5Ye37OEWvuhRyNGFxTaltKvN6jJP54Dp0NWPXrQDmoRo7BWztIjeiWI3O21KuEUvPCVd6xl04sLaoDhqmG1bFBGLSx/MoNogaESw6XvNQ
+DKIM-Signature: a=rsa-sha256; bh=BNqWuNMS8F+WZ0zS+uZlYfUjhMVr9KqXpzjuWE8QDtQ=;
+ c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
+ t=1798741592; v=1;
+ b=FkBEyzf/iY8rIQ74w84phV3QUVXoT3F12Y7Dt1G9L3oCZJ1HB1CGHjTI6O4oN2m86T7VPtYD
+ xUUfyA9k+GCq5tEM9YJfRTFAoRJ7J/Cuw6wWZ5H9ye5pw9vgFj23GGDBqw8Gva4czC1QafscXl7
+ jXZl4m+e3rXEeBaYXz9IZij49Jyah9nV3mUIUKRWLuXLYtmpTWEXVj2sCSwerSvpeUVBiVUj5Co
+ iZnY5Loi4cmd24nmrbvvjFbYg4d/VTwwAbW2Yh1oW2PlQDwmtrw5blI+xViDzVlPsTEnMT6Itdz
+ W2SFsz8v0blpocb8SvBOsenH9AR2su3ajbPYmhVBaNyzA==
 
-> Should 0x1b1c:0x3a35 also get USB_QUIRK_RESET_RESUME so it recovers across
-> suspend/resume?
 
-Do you prefer to have it in the usb driver or in xpad ?
-I would prefer in xpad. It would be a new flag for this specific
-controller (or other controllers with the same problems), that adds
-USB_QUIRK_RESET_RESUME, to the quirks field.
 
-Tell me what you prefer.
+On Thu, 31 Dec 2026 13:19:00 +0000, Jonathan Cameron <jic23@kernel.org> 
+wrote:
+> 
+> The discussion on v2 and how to handle some of the values needs to 
+> resolve
+> before this can move forward. For now I'll just take a very quick 
+> look at this
+> version.  Right now the scheme really doesn't present the data 
+> accurately at all!
+> 
+> Thanks,
+> 
+> Jonathan
+
+
+Hi Jonathan,
+
+Sorry for jumping ahead to v3 before closing out the v2 discussion.
+I'll hold off on sending v4 until we agree on the right ABI.
+
+Summarizing where things stand based on your comments:
+
+- Patch 1/4 (hid-sensor-hub): I'll split the refactor (no functional
+  change: `field` local, `ptr += sz`, inverted 
+`!callback->capture_sample`
+  check) into a precursor patch ahead of the Ordinal 1 / NullState fix,
+  use `for (int j = ...)`, drop the redundant `if (!pending->status)`
+  guard, and keep lines readable up to 100 columns.
+
+- Patch 2/4 (Shinetech 3277:0059 enum fixup): No changes planned.
+
+- Patch 3/4 (NullState sentinels): Agreed that clamping in the driver
+  loses information. Exposing a dedicated sysfs attribute (e.g.
+  `in_proximity*_nodataval` / `in_distance*_nodataval`. Happy to go
+  with whatever naming you prefer in IIO).
+
+- Patch 4/4 (presence threshold): I'll drop the hardcoded 1200 mm
+  default and rework this to expose presence as an IIO event with
+  standard event threshold controls, while keeping the logic to
+  read/restore the threshold across power-saving and resume cycles.
+
+Does that direction sound good before I start drafting v4 ?
 
 Thanks,
+Adrian
 
--- 
-Julien Barbot
+
+

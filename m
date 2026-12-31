@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798736910;
-	b=YpjCaOpc5vCE5jWfzvMFRcRVnnOzL3pTXOiiSSXdcd+Wn5moW7Wt9pi8YCG8CIOpK0/9
-	 8nxrZEaHClW4Uh9CybnO6NLYZcswdUUeFZ8qXO97qt9UeF5O1NFS/LKUXKGLb8+DWsqW9
-	 2g4Rgih1ZoQUtYE870UtJUTG0JOjAVRs2/xyS8Nj4UyGBGb+gb0OUAWhFo3EdTczsRvPl
-	 1NGZmfy2J9C9xRZg3F3RbXkg82jPuYzr43hejKU6Vrc6Fj5raWuxV/K0leCKXbK9O11aH
-	 czWNS7DYqGIH8L1UDb6zhCV3xXuATWMUWAyBnvI9FBvzFWGCUW8qiujQsunm3/twhng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736910;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Bnsg07vZTOi03iheBdf2sM1czkYI7FLMzCOwzcrFpv0=;
-	b=fqEWxXBSDym+ar18tJUf5OhGBFUEtpw/yN79YGNbah0mVM8eQ/7oOLZURAO0Erdq4fxY
-	 J0x4pyHCDX9FjhtC47I3mGvRRTZc/sLvX4/XDgh9mDpJNfStKmywQrmcyM5I0yj1IuQ7B
-	 h9E2877FWRPqQjObDlcOSQPB+gBunpmEUuGyfIehZXgbusu3HjxfVsZk2mqHE3dYLJ0G6
-	 tZHIobf1IKlqoAPFyh0NgR5rXYnHfHW/wlCokj8vBNHhCxrPBj7Wnvten8ZZWzj2z7h2T
-	 XijWWSEhjmuLXVl4IvUNOWIyKg2NhmbCiCboMlYi6TyBMWG5agLB9YZII7E7jTBDdAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGA5RJez;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798738545;
+	b=0nKl+gxqC1+fSVCjv4JKN1dXR3x9yTenrBUS2+2nAyWSPfd9onjYVg4zKUQzpviHepR3
+	 KXVku16Pu81NRzwUh29UxcOd505jVqqkFjl4tK87t55mVZzoGxByJaTU7s4JU6qxpkuK3
+	 cNjrRUakVHwJZAhc/7yRM5IlUrKs3PjLkRE3PFeLDKcKdJORds580ykrWttYAsGVCIrx/
+	 XK7UX18Q5RwtRcd7LvqTf9OIRn8p40QHp6INEMOfFhVhgpoUhHZuXKsqHRja4+5I+dQxj
+	 TqWumVENKUjVrcH7aOQjOFcNjjejv1hqctJj7iHPItGXTb/TBJiWpuHAelAQub3qR2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738545;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=zyrUJWU6yoy/3CkLsr0cPNcQd1UH9lqhQObXQgYSwWU=;
+	b=XQ8IEL3R21g51sIEA78g+0ZfEoaboS8OtTzI0wXnWtpQOETWQSqy6T0KzWffZlsQFlHT
+	 DBJ06SEwG+sep8rFvwf+mjRVqSrwCgfXF5xYTQ9Go+SNn0M1q/p/QE7BPw+xF0s/CBpb0
+	 1pZ9cMUwTMpkuXRujdjzKDmvM/zkH/lJGsAWQBDGx66AchATYCsYI2qdF8khxEj0fKLqc
+	 mTeXpUBSb2bSiUelVG/KwJNwUPz04E0J5vNKc5m5KkZ39a2b9ZN3/JkBA0Sv7rmbwydxe
+	 uDkEPUpXVpf7XJ9om+GswIuy4Fe+QNmwQkXsq9gf/91v83WwbmlT5s+sfUwS2UmrsrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HRJ3hjjM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58973606A31F
-	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 17:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3396F606A684
+	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 17:35:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3396F606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGA5RJez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67D01F000C4;
-	Thu, 31 Dec 2026 17:08:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798736909;
-	bh=Bnsg07vZTOi03iheBdf2sM1czkYI7FLMzCOwzcrFpv0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cGA5RJezIL0Y94dYCrySGI/t+kCUHDK2aIUbHqJgEacy1Vlc6vMlS54LIDHDDXOBo
-	 HhzBKk8h8+pC3VoD9sZRqs5hxs8gldIRnRaqktmawVifDmWmKawvFLaDt9UIuRVsjt
-	 jNeXxovl+JCUNFIAmfKUIXQ4m9lzw1DB3DU6eqZ8AkwUAVt6wj6Yj/o4tedCHUPOw5
-	 dFLgVrC7geKoJ75eZNmUyZ9Yif3IzXVlVXK2oaqvKKxCpspPYg72ngRj8xUc3WFTJ1
-	 gmcvaT1/Efnx7ku5Y4nbD3xNWpWB36CMIIbpxjpT157iUGy7mnqNBam2GlOKAWjO8G
-	 zI2SHqP9sM9Fw==
-Message-ID: <sashiko-outbox-294107@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] Input: xpad - add support for SCUF Valor Wired
- Controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julien Barbot" <julien.barbot@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261231170206.3133-1-julien.barbot@gmail.com>
-References: <20261231170206.3133-1-julien.barbot@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HRJ3hjjM
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f151f8c807so5094947f8f.3
+        for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 09:35:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798738543; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hVfKcWwuUyNFqrFi3PvvEadxkqNSr4CZTVZ2djdBWxpJQaHaxLvXhCBeKFgMiTbIIF
+         uBk6KlKR13s+V0AW4YMjJhtG4AmehK0FZv3fw7BYlYhOkUuA97/Kt+94auLt4kZV7LW+
+         pymtDQJGmXHYBiFskdK7tNsTcKQfewybGXOZLM9hMuk9RS6uF8HMHr8F29K92fb9PN0o
+         DOJzgREoeFFpZHZRyXuxvHrJRkkIwO0TP029eXyhxfcfOkfFgvh8ZEJsroJ6jGzHAJMj
+         fMPDwRsEmLHXsXkJVPY9kvX0Qb4t7+Hmg64znpscYIJJaYsFGF2I0sDR0cFvq9jVDUQK
+         kVyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=zyrUJWU6yoy/3CkLsr0cPNcQd1UH9lqhQObXQgYSwWU=;
+        fh=w33jsWiRt4A78Qvl3RTN+Zay2uUZTj/TaGZ71M9wQU0=;
+        b=LOFlms2MWx+QqpuaquThfmYgJlCw6NnxO9gvqaclBx4Nj1wFOMNkeWI8ZH57kPTIpw
+         wqqexVeVV+XZ9voPvZQJLfoYbIg/CmeFSjPxQpPFWqgRRnRLVZtOE5sGg3KYEAkzghth
+         Ia+apVbixI7dJGklTKq6gAqHbmbpdQZNzFnkMcSK1ynkYYkXWWbt+AbWVNdHZrf1OJ6w
+         EXOs5L8lQd6EZf38TZGjIBWU8h7ZKOC6qaKKzv64iwJ+r36tjtRiYB8ef9tY4cA/FAfH
+         gU5pQJNTI4CEF0EGgd5pW5haam4xEi5e2sShe+AxJtkPBoYBQY76qoZHF2fK2nfwsDKw
+         SkcA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798738543; x=1799343343; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zyrUJWU6yoy/3CkLsr0cPNcQd1UH9lqhQObXQgYSwWU=;
+        b=HRJ3hjjMUyANkxk6FAAMSMrIGwAHIepap+8buBi9WU0vPAxDxo8FuztjPH+lRaVFrH
+         0sj2uOnhJWVRJfZr5aHne4jYEOf5Ogrygg4D3yRD+rZDJcPsQ/HFoUpvLNtKLKlhfRgk
+         6ZHQwLJskmZLTwVF/e/WTyGHep81cs42F3/VXE2X0Gosctw8TNjhMrtwtfHkVV8/FQWO
+         9NMbkByJNGmaqqzUqauANOqysDiwJGBbRDGdLhuC8aRtGICZ5Uit9cxbXIrGAqBo5cXs
+         6lKvsgjNP+nMYyXm+uVUohbUqWdp4+nMGUijUSVwR8lvFnwIvFyawe7NVM4tMDJYxoes
+         3Z6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798738543; x=1799343343;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=zyrUJWU6yoy/3CkLsr0cPNcQd1UH9lqhQObXQgYSwWU=;
+        b=bHBeQH7TT3jN/bT0zcDF4knDOTdxXKa+cau8RPeJ5x31q5/OUu+0WSWPjmUIrRAQGU
+         LSHDq1MmwmFK+P3hK5s26I04ZwCf+uFVqZoh2QPvAuLRYSDFpBcjr7yLRyR9Jt8pddxe
+         akaBT8D7ee511DBofGvp/++lJOP35Ee78xoOxIS46ro/Q0e+10XfTnQNo/k8Y76Jaj6Q
+         icyxHciuywwY6SlR7S9IsXbj946D60l2Fjnfxx9nLXvD3qoPOxpb6uKjUlwuwDYnvfgO
+         ILyq5Fjr3DaSSYPhnHdy+AxEJIPNDG0YXcoxBbRxClrHXElujHjSsQmfWF1jywjAt0Dl
+         TIgg==
+X-Gm-Message-State: AB4q+uFjVzegrCn9DWwm8Yhsdhavo+cgHzWZXCtzwBUzvQqgkvZCVG+s
+	xVGG4EUOsgX4LJrQO0PaMx8Tg3+30ObGgWqi2XLfwaR5cXNldzesYjNo+UhjkRbSHNvqFEI6aYY
+	WM+dwl68Blq58ayIDp/nFzOG9aaQlMEA=
+X-Gm-Gg: AZFdTZefkqLt5R6mnpW55oIPEMhrMSGclcPPOWX+jJVHSF7p2tq9g2FkL2epScklQyp
+	SCKIhrHI3K0UmkdKg0kPoMXsDDPS8MSJz0nSadGxBRetXParXnT6aojAGNYEnlv7gjZdepQAqs8
+	SBtyCV1ZfxPoeEh6bololHAopE0iusMrdIWVw7lC6FGXXuqnmPCH5EPWPxFYRdCY12eMbOi9RVN
+	GR084WeVfb8+3TSAmIS3kFCv8Y3WaGPhBDNNdVrtjm6YSiBHV5TRaCRHDLbBFpT5XCSJTd72lp+
+	GtErEPUJ2g9sAbHEXUOLCqp8pnOT4OvRwB2PYJn5Ox8jsqlpkO4fHgdgTfAg5fseodogsXUdrVl
+	THZZbeejeqghsWzDjr55jSq1bWT84CWbYtp8XybNrZeMs06aljRn/PDYVh5vJdlJw/3J4cfZFke
+	PKZU1ZA/QY9FdPKZP7JpmlDvbpSAX00lO5xmPj+rTkiIH/5ImH/NJnTv6Rv1JDOPk8nYWKxk4=
+X-Received: by 2002:a05:6000:2403:b0:4f1:5df5:4801 with SMTP id
+ ffacd0b85a97d-4f15df54a37mr27953469f8f.17.1798738543524; Thu, 31 Dec 2026
+ 09:35:43 -0800 (PST)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,48 +100,66 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 17:08:29 +0000
+From: Andreas Schmidl <andreas.schmidl@gmail.com>
+Date: Thu, 31 Dec 2026 18:35:31 +0100
+X-Gm-Features: Aa3M54q8mtCSx6M6uzAvE3B915CCcGGOIzTtCVMn3undllT-Oggl_wOXfIJ1ilk
+Message-ID: <CAAT_rgJU+iV3nDWx1gnwXTJmeD7s_Sg+yeD35D6ifpnPQPO-Dg@mail.gmail.com>
+Subject: [RESEND] HID: lenovo: ThinkPad X13 Detachable keyboard (17ef:62af):
+ TrackPoint not marked as pointing stick
+To: Derek John Clark <derekjohn.clark@gmail.com>, mpearson-lenovo@squebb.ca, jikos@kernel.org, 
+	bentiss@kernel.org
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] Input: xpad: missing USB_QUIRK_RESET_RESUME breaks
-  suspend/resume
---
+Hi,
 
-commit 11a8a1fec1141f044523052233689854fe165de2
-Author: Julien Barbot <julien.barbot@gmail.com>
+resending as plain text, the mailing lists rejected my first mail
+because of an HTML part. Sorry for the duplicate.
 
-Input: xpad - add support for SCUF Valor Wired Controller
+on the ThinkPad X13 Detachable Gen 1, the TrackPoint of the detachable
+keyboard (USB ID 17ef:62af) is reported as a regular mouse. Because of
+that, scrolling with the middle button held down does not work. A
+plain middle click does work.
 
-This commit adds the SCUF Valor Wired Controller (0x1b1c:0x3a35) with
-MAP_SHARE_BUTTON to xpad_device[] and adds Corsair's vendor ID (0x1b1c)
-to xpad_table[] for Xbox One devices.
+System: Ubuntu 26.04.1, kernel 7.0, GNOME on Wayland, libinput 1.31.1
 
-> diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-> index 06a68f7a92707..c945530ad93cc 100644
-> --- a/drivers/input/joystick/xpad.c
-> +++ b/drivers/input/joystick/xpad.c
-> @@ -313,6 +313,7 @@ static const struct xpad_device {
->  	{ 0x1a86, 0xe310, "Legion Go S", 0, XTYPE_XBOX360 },
->  	{ 0x1b1c, 0x2b1f, "Corsair Novablade Pro (Wired)", 0, XTYPE_XBOX360 },
->  	{ 0x1b1c, 0x2b2b, "Corsair Novablade Pro (2.4 GHz Receiver)", 0, XTYPE_=
-XBOX360 },
-> +	{ 0x1b1c, 0x3a35, "SCUF Valor Wired Controller", MAP_SHARE_BUTTON, XTYP=
-E_XBOXONE },
+udev properties of the two mouse nodes of the keyboard (USB interfaces
+01 and 03, both named "Darfon ThinkPad X13 Detachable Gen 1 Mouse"):
 
-[Severity: Medium]
-Should 0x1b1c:0x3a35 also get USB_QUIRK_RESET_RESUME so it recovers across
-suspend/resume?
+ID_INPUT=1
+ID_INPUT_MOUSE=1
+ID_BUS=usb
+ID_VENDOR_ID=17ef
+ID_MODEL_ID=62af
 
-xpad_probe() only sets USB_QUIRK_RESET_RESUME for XTYPE_XBOX360W, so normal
-resume calls xpad_resume() without resetting the USB device and leaves this
-controller unresponsive until replugged or manually reset.
+ID_INPUT_POINTINGSTICK is missing. libinput enables on-button
+scrolling by default for devices that have either
+INPUT_PROP_POINTING_STICK or this udev property.
 
-Adding USB_QUIRK_RESET_RESUME for 0x1b1c:0x3a35 in drivers/usb/core/quirks.c
-makes usb_resume_device() perform a port reset on resume, and since
-xpad_driver omits .reset_resume, usb_resume_interface() will cleanly unbind
-and re-probe xpad.
+The following udev rule fixes it for me. After reattaching the
+keyboard, middle button scrolling works and a short press is still a
+middle click:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231170206.3133=
--1-julien.barbot@gmail.com?part=3D1
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_VENDOR_ID}=="17ef",
+ENV{ID_MODEL_ID}=="62af", ENV{ID_INPUT_MOUSE}=="1",
+ENV{ID_INPUT_POINTINGSTICK}="1"
+
+Note that the rule tags both mouse nodes. I did not check which of the
+two carries the TrackPoint events.
+
+My kernel does not have the hid-lenovo support for this keyboard yet,
+and I have not tested a newer one. From reading the code in 7.4 and
+current mainline, I do not expect a difference:
+lenovo_input_configured() sets INPUT_PROP_POINTER and
+INPUT_PROP_POINTING_STICK for the TPKBD, CUSBKBD, CBTKBD, TPIIUSBKBD
+and TPIIBTKBD devices only. For USB_DEVICE_ID_LENOVO_X13_TAB it only
+declares KEY_PERFORMANCE. The X12 and X1 Tablet keyboards are not
+covered there either, so they may be affected as well, but I do not
+have that hardware.
+
+Would it make sense to set the pointing stick property for the X13
+keyboard, too? I am happy to provide more information, such as the HID
+report descriptors or evtest output.
+
+Thanks,
+Andreas

@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735910;
-	b=s+sQQY/Ler+zvouBUEaW7qg/BdAdAsSWX+gZo6wK+esgiODSQezCKf3q5VSOltr6dY3C
-	 vLaxTySn8qkTmwSdal0+ZdRPisYCkRJ4J+oKKREMoGvI9sB1HajBubtdr0Cy/wNQKdZuL
-	 kiTVn+snF6d8l19XbdSi2yoOPpeQDtrjYIWgWfJHymJ7VHsTOszKkm7oGqXfccxkaFDCb
-	 wqy30arpLrVgZTBcZM2yRisoJcjTil1qZp0YJC7xwPJXq334v28VnNP9h8PyTl3c4HLGt
-	 Tgs58sYO1Hje2OzrTMiOoIVPNIYHLtldUPQBJ7sTi/gL7Rs3CptacfcFhYFJi6RPMiA==
+	t=1798736583;
+	b=d4/o5F0zzvMSNwLRpGNino2uTLRIFccVSUNbZ6n8/qzqHYgbfjtphDY3rzCC8bs9nAuv
+	 3VvB1JQCN8u5z5WM7HSAIm/hgWAE01RTNxqELvmmtPcWoyC97Vk4XETBbEq7OCfZjagPD
+	 xY81pHNWHUHVEZeXZtIrIwAkvSxPuN0tkfv/poYyANOyE0pye7TRY5sujBOAAYvUk1PpG
+	 0Cjn/1fIvz0bSci1K+tkg11fOVpksqLgMQdA0p2BDFEszvSBhBiHBBZMDEVP8cGGWLp8R
+	 NGuGnqOUHMlnS22ZqWKXX+diPDu5fuEKLab6xDONE6+3MvduQj6B+JViximvSLHx1fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735910;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-JNJ:X-Apple-Category-Label;
-	bh=r86mR48yttoDOWAv/dg/cP2/LevgYkvMg+ritvNCOUQ=;
-	b=OvoRaZumso5N8CWgjKBQtkgcXe9kidaMI1R2RaBUJBG+ZVcaUA+lSUVfGzx1Lmv9q/9p
-	 IqdjkVmmTAXUriduMO/oRI/an7m2gYgOotLOYRFiL6UNmVHZVmRUS1TwdFI4nD39taK0A
-	 f16kAvo9Wlc8udkpLGa+ML/ElPasZrHwoi48/+5rtYnGQqmyvGWXBaHV/OEY5pUGDL7O8
-	 f9EgZxokIRCQBNlyjeHe+l06VAv27ZMyNnLBoGxZTV1ZBFzy+Y8b+KLN3/aRH1lFXiUfC
-	 6l6kaiT/wAOazqHjWBWN3t+4fRgXdaVZcFtg0GpZhpUXPesRUpo/GJgRx96uc4WHz8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=biEUFO9KjHO4C6HUuDDxbc3eHNUrfJfIa/ro37uH9T8=;
+	b=WLTmEJRQVzHW0F3OTjGqQcGvNEDoyHUw9qxZyiW2klra4KVh8ovvKcgzUkFN+We1wxGe
+	 8uRqyvxiVV8oxrabYGqg1ASa/KPc7Tn0lWkSKwsQH15HP35m6XGfIIBz3cbxJLOac8pqx
+	 n5y8ER+oT2GDE+btZ5qz+QDwUPUTH+iX1IKoWnuMUmil0jMMcDlJ3eK2oBeplQJ/7y7wr
+	 wxlmnb3GmdcIdrUgnAzbau4yJq9aOrpVy8woJ5y9o6ymqWMczHJEIjWc3SMAyB2dH3iNz
+	 7rR+Mn+1m+Nr33pCXOjomEjnjrNndJu8/8RwMK/Ce/zMcn8ZZII5tJC1DHDM8DVOyIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b="qR/bd5qm";
-	arc=none smtp.remote-ip=57.103.90.192
-Received: from outbound.ci.icloud.com (ci-2006g-snip4-1.eps.apple.com [57.103.90.192])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gAwxqoKI;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945FE606A31F
-	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 16:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 945FE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342B3606A683
+	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 17:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 342B3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=qR/bd5qm
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-1 (Postfix) with ESMTPS id 18B4A18001D1;
-	Thu, 31 Dec 2026 16:51:45 +0000 (UTC)
-X-ICL-RepId: 01a2cd03-c4f1-7262-94f0-055ca7606dcf
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798735908; x=1830271908; bh=r86mR48yttoDOWAv/dg/cP2/LevgYkvMg+ritvNCOUQ=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=qR/bd5qmcI+aaFQT9Ret1EuhpkZrXrmTwDAOTVQYZcWbdv4QNwYq2dCA9pIiMAkxi+VJ/KqHdyjkMVhw2Skt8Y5f5xG38racVSHOnxSNVOeAYyV3Ap6ZSveCKeZfvcj6FjaYxoy7UdQ6BW1ORI8CFIjDy0ktlgJw2R97C5wKMRmmuZ5i44kbtXF0jU6VviBun1hFzZYf74ojBogvp85oMLddZV7WOyiGq0RUm5y3zQsQ2xQtGHQ6IqzF0bH+e2QsqqMTls7n77v7VZBeroDpKodRyVwUikmnXMpbte/GTr9i3eM5U4Wh/GY0zqIt1Y7MloYgnsrWTlLmEwYboWQWhg==
-Received: from komputa (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-1 (Postfix) with ESMTPSA id A9CAC18001B3;
-	Thu, 31 Dec 2026 16:51:44 +0000 (UTC)
-From: Cristian Mazzotta <cmmazzo@icloud.com>
-To: i@rong.moe
-Cc: aczubak@google.com,
-	aer@tuxedocomputers.com,
-	bentiss@kernel.org,
-	ciro.pedrini@gmail.com,
-	cmmazzo@icloud.com,
-	dmitry.torokhov@gmail.com,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gAwxqoKI
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so53267025e9.1
+        for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 09:03:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798736580; x=1799341380; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=biEUFO9KjHO4C6HUuDDxbc3eHNUrfJfIa/ro37uH9T8=;
+        b=gAwxqoKIbQnPySokhvvPPO66BsrXJtR62eqPK33rnb+6i0vvJ2O2mQ6qdWhxZpfRUz
+         nCi6FLUga5/+WUoGQkL2bC3jHsholvXKwgD1cUHvemniGBu+rQCmtcbUc48qYn8BsRqp
+         B/QC8T1wSEB7AJI2ZY4EnSWozZ1gTmTXLtBhcPYLsczjO9+jPr31PRt+v2pnJ0N0CKDr
+         fjca7mS0C+42esIX3HsUHLntkid9UjZPEKBEtlxZ+ds3ACHIL7Jj9JwwOWW8k52CBwhX
+         NqI/wGsZ6H70aSsTKd+i9pgMFHcwGjidPWIgJ30OT9LgM4dGq2wfk3pMQw2EwnLJSiKG
+         kjqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798736580; x=1799341380;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=biEUFO9KjHO4C6HUuDDxbc3eHNUrfJfIa/ro37uH9T8=;
+        b=l41SXn/vFjp2tcnPVHAOHpuYX4AkH9nANmVozuuD7Qup8NhoWjGCkLG3yKRSSg/H9E
+         jrJT9ltQCzRdBs+LbBW0O7FP2HjMs8ZwIsCQRaXjy8iB67u03NIFdmWqGlEfjXhLF3Dj
+         z29k8cnHXVK0NB08OBD6KH9rnFEdpgycIza7PQhbXpYGiuWa1FJDritdxUzc4lw/WGDV
+         uwpQ7DjGWjtkG4I2PKWzH2Yig8+mH/3uv641jIt79hmdnD+cYOiYzG+DC8Zm9qilKxJU
+         gxMIvmV4A0pKajHl234j+qZIjqgR5A/A+diYMQkfMBQfCqWX+gWM5PJtgWBhebIkvtKu
+         J8Ug==
+X-Gm-Message-State: AB4q+uGKLnHBiqwMZhpgYkjA7960wYBiQ0r35VrgpcNLNGVekpFjH5hN
+	BhUMA47/3q6xhrW1z5MbISsHWl8B/EtyPpAlTVXg2xgdLs9r8ISNi+SE
+X-Gm-Gg: AZFdTZfCDCpolzwBKV/gTvBRoiIilR4OJ/H1jaEbji89N1XZ8p4wJl8f0PqyfcWiU8k
+	ddkI2fiAHu4T8O7npfF6g9fZqDXIXz/wgRl21rT9Ah/MC3g6PT8iaoh8hzXHIfa5RM6DB1knFX+
+	SEp2kYMpjhzgsmkTa5Sn05/oMjGYntwhghyTQhwVMY4umizyFhNi8VmLqpLGqusLB9gZ4PakSVX
+	ottruA8Kz1EFsV2GVLmyymJSPm1WPoQN2bHam8EEWPRqDqRXHnQ7zwXcVlXVqZYrYcjstcKLpyD
+	WjfIm4KwE92ZrfmUT22B2MIf8P5ACHPSX4gLxo+NYvj9JHdl5jJMWvVtvYpJs6HuoStpGsyDaQD
+	VnLJx7qWpxJL8c3JLHrsH6lM+nNTxEha8UW8QakJj3HyryXOj0q+RwAQzlG8sToPHLUi0gGkdU/
+	OqOw+IuQlDnMIP4yxJk6PpmEENYSwKWGIX//PFVupAQPXtHxk7tuR+3U+bZU8WS0flzBc/PwDUY
+	V3y3LoMEr9A5lIWU3OXG5xfT8kSPNEOzzJlVoP9Uv1ZEVYSnmZF48IeK2k90TJYeKOV2CWa6Si6
+	I7tFWE1G7gi6IsvIIp7jTgl8tPEnJ4OteXshaglKzGZfjvHd7g/oS0KNkQZftJRzzMiTa6DExlL
+	BfMuTa/denzM30Zmr6xDL+fU6NGWIWtDFy0tYtIM/+kQCc/2+D2j45w2DhYXj7SOX6j/M8396LI
+	NXuE3eoI6sGNA1czzNX6Z1RyY=
+X-Received: by 2002:a05:600c:3b9d:b0:4bd:ca55:7184 with SMTP id 5b1f17b1804b1-4bdcf85be56mr467399425e9.3.1798736580265;
+        Thu, 31 Dec 2026 09:03:00 -0800 (PST)
+Received: from lentagoniste ([2a01:e0a:d30:80d0:d4d7:dcd6:d4aa:c385])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm587134295e9.0.2026.12.31.09.02.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 09:03:00 -0800 (PST)
+From: Julien Barbot <julien.barbot@gmail.com>
+To: dmitry.torokhov@gmail.com
+Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	rydberg@bitmath.org
-Subject: Re: On the hid-lamparray design
-Date: Thu, 31 Dec 2026 10:51:43 -0600
-Message-ID: <20261231165143.13088-1-cmmazzo@icloud.com>
+	vi@endrift.com,
+	Julien Barbot <julien.barbot@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] Input: xpad - add support for SCUF Valor Wired Controller
+Date: Thu, 31 Dec 2026 18:02:06 +0100
+Message-ID: <20261231170206.3133-1-julien.barbot@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <65fa0d22f64e9e4bdc3de488403fa805b092a28a.camel@rong.moe>
-References: <65fa0d22f64e9e4bdc3de488403fa805b092a28a.camel@rong.moe>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -71,60 +98,55 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA2NyBTYWx0ZWRfX1haroVWhg/dE
- JVYCf916opf+24f9h3s4h+9vpLs8CCntTt/TEXCxSQRqs+AsRoy2ghunanqbuPoYEuWsRv275GB
- +8p0jTmFDJMoll7GIUADKbCdcgPk1sJqxq7q8G1eGe/sB8ceorWJTppCF69CSKJGfMLx3CvAb4g
- hXoS54jfy4OT69V7wtMIinK9WsLJUE6zC8c5u121rspXRuB5PYvc3lDHqSROER4HV6I4qjjWotn
- zO8NEtH9kXiCGpQhg20l9D+jZyI3o85dEyzSd4Cxn0UjPTR0oC5rAlhWNGU2D+FynIPnpJx5aWB
- XfM9JboUt+jNQDeDvGgxet6T1BLptjOgWmIA1z1K4Vsd2TF+LGRaWeLNKU5/L4=
-X-Proofpoint-ORIG-GUID: ovYgZaMTjW-MomhMzKNL5UxXeAb0E6U_
-X-Proofpoint-GUID: ovYgZaMTjW-MomhMzKNL5UxXeAb0E6U_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA2NyBTYWx0ZWRfX+UTCQhXYjaN0
- gTtesMw/bcB4ELXvci/BYm3s7E18xLQK1vhRX3WCu8KZFJSk2+wAlWOK1I+qvD5AZvOhYTxQnse
- /FwbCUFIGY6h1ECeFCAWZzzsEs9rXRA=
-X-Authority-Info-Out: v=2.4 cv=B8osQ+tM c=1 sm=1 tr=0 ts=6b368822
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
- a=eMOhbpYSLeWYnl47yvuz:22 a=NEAV23lmAAAA:8 a=7h0wKmvJr670wRFAWysA:9
-X-JNJ: AAAAAAABrk7Qz7yAhV4dI7rl46Pp5z596FK5TD0ZyCYUau0U30ONjEYqsARwPFIeEtEji8
- XzsMNAxSMAP3OBxSigWT1UupYLwxOGA4EQfp89Y6cuQUKVdpmzvEvhtGAdJLkAiVmK1B41
- NEEPWVJGQf6EICfTJs599IZ23iZTtk2MAUHk0Y7axiPSSaM8iP/f5c0RZNETMXsHyw+8sj
- yGqQaPlhGCCyB7Ul4BfDrnNTL5O5yyCzUX3cQOb59yiV/FatVxw+jGKxqUy6V34kSoS0LK
- jc9NyKtK7X7EUsmkmQJUf3DWamhHlVRI06S8GuNTNyZX/1mra1mydtwMImPNHrSJHlbpHd
- 9Joyo/HYDGlcenc502JOJnPQvapbJOBB8jN85IYGS3CCe9MZ7uwXwi4Kup17tse6L+zGXK
- Mdu6kTYe26X4hMSUz13JlcCqKEDm6bOpPRCvPWXXXD7OBo5EW9BP/GiUhx6/hxrntgk54d
- XuyLlhXPdu0WT8ZatoajFVn49dDucsPWjNDP5EeFuQBOVO4hnkcjXE7+H9WbXgd7CDFWPU
- LRWBxZuAdqQ6sxuYmNKOkCNSKzuIy3M/9aOy13s4nzK7M0/7DPUhHBuvO9l+vGQySrb/ci
- vwayqaMIZ94Pyqgw5Knj2XGWxaO6179jIB8eqLb1SM6YNYK+kAHKHl0oN+MYbTmmk5NYIY
- QbhbV4Df9noqqZrgFqe+dAzZr7g/xIvUaaMCFYz9UonuvQydmzV/L7UCKAnO9vku0KJcwp
- 3SNKDXavEl6+iLddqZ+JYsTi0VO8u5dl1OductT0JXBas+ICfE8R35LwS+HqQVwqvXwkwB
- hEBrE3DYLRklP+r1SccxCP9r8PNtKO4zfHKC12R6cr/US848Urt64gpw6CLXRLXEsHRHdR
- nvKTKvdfidyecTpr2JFz6rp8RedsqHhrU0u59Ma3EWbV5VmNf7QCE5I4tAe3CZeZZ/ylGV
- OAy4K1wq+WDEmkORLkMBXtTOG2vYtfBXrcsurE+XrB9vLrnOeCsunWroXrYd77zEv8/+k/
- HsbAo6k8GTswjFJsSaioV3AzKub0B/hF2A8fnIHp66EgcB+A6w6cgOgcE546zZEg79a/IZ
- lrcUsXur4h2ejv849vDt9heFFyKxTxUERrAf5xHckE+F+0VBzlKs1UvvQ7TWcEgxmlSxdX
- AAn2A9dX7zEHzOFf2+GBnrSdCa4pc32bV7VK99+blfmxeUcd8z4yrz+7Zv0KhVmCYJh1yg
- K/o67mVHUAS+/a8CZ0el43YLXYvL1l2oeC8/vBeiUt8RtSg4eGPwY2LhyDdjYyfCAIXFv1
- Toy3p4zcR0FS4ArLk=
-X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-Hello Rong,
+The SCUF Valor Wired Controller (1b1c:3a35) uses the Xbox One protocol,
+but xpad only matches Corsair's vendor ID for Xbox 360 interfaces, so
+no gamepad device is created.
 
-I've pushed new commits that should cover all the remaining comments
-you had on my code.
+Add the device ID, including its Share button, and add Corsair's vendor
+ID to the Xbox One match list.
 
-Link here:
-https://github.com/BoiledEggs18/linux/commits/lamparray-review/
+Tested on Fedora 44 (7.3.11): all buttons, sticks, triggers, rumble and
+replug work. After suspend/resume the controller needs a replug or a USB
+reset.
 
-The driver now uses hid_get_feature_report(), and quirks are per
-lamparray_device with the optional collection index. I tested both on
-my laptop, including quirk strings and temporary quirk table entries.
+This patch was drafted with the help of an AI assistant (Claude). I
+reviewed it and tested it on the hardware.
 
-I also noticed the quirk messages only print the first part of the
-string because strsep() cuts it up. I can fix that too if you'd like.
+Cc: stable@vger.kernel.org
+Signed-off-by: Julien Barbot <julien.barbot@gmail.com>
+---
 
-I'll start on the autonomous mode bug next.
+Notes:
+    Vicki: the xbox_gip v7 device table also lacks Corsair's vendor ID
+    (0x1b1c), so this controller would stop working if Xbox One support moves
+    out of xpad.
 
-Thanks,
-Cristian Mazzotta
+ drivers/input/joystick/xpad.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index 06a68f7a9..c945530ad 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -313,6 +313,7 @@ static const struct xpad_device {
+ 	{ 0x1a86, 0xe310, "Legion Go S", 0, XTYPE_XBOX360 },
+ 	{ 0x1b1c, 0x2b1f, "Corsair Novablade Pro (Wired)", 0, XTYPE_XBOX360 },
+ 	{ 0x1b1c, 0x2b2b, "Corsair Novablade Pro (2.4 GHz Receiver)", 0, XTYPE_XBOX360 },
++	{ 0x1b1c, 0x3a35, "SCUF Valor Wired Controller", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
+ 	{ 0x1bad, 0x0002, "Harmonix Rock Band Guitar", 0, XTYPE_XBOX360 },
+ 	{ 0x1bad, 0x0003, "Harmonix Rock Band Drumkit", MAP_DPAD_TO_BUTTONS, XTYPE_XBOX360 },
+ 	{ 0x1bad, 0x0130, "Ion Drum Rocker", MAP_DPAD_TO_BUTTONS, XTYPE_XBOX360 },
+@@ -567,6 +568,7 @@ static const struct usb_device_id xpad_table[] = {
+ 	XPAD_XBOX360_VENDOR(0x1949),		/* Amazon controllers */
+ 	XPAD_XBOX360_VENDOR(0x1a86),		/* Nanjing Qinheng Microelectronics (WCH) */
+ 	XPAD_XBOX360_VENDOR(0x1b1c),		/* Corsair controllers */
++	XPAD_XBOXONE_VENDOR(0x1b1c),		/* Corsair controllers */
+ 	XPAD_XBOX360_VENDOR(0x1bad),		/* Harmonix Rock Band guitar and drums */
+ 	XPAD_XBOX360_VENDOR(0x1ee9),		/* ZOTAC Technology Limited */
+ 	XPAD_XBOX360_VENDOR(0x20bc),		/* BETOP wireless dongles */
+
+base-commit: 66636b9305904d97a0bb8ef9bbee2a8619f80947
+-- 
+2.56.1
+

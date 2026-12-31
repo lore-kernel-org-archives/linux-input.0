@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746140;
-	b=WsMwgHlNl4IE/LF136boTg2y/PHiB1CXp7tO9gsfdybP/KAbQ5w89CxSew//UdHgvvAL
-	 zlb5mkIkZtYaNYpD8cHEZFuARnBvVduaDCCdo/73S5fkyl8GweimGUJ44vxExO0Z9Xywk
-	 hqMmIDs56RdAEC4VOhxl28sQrS4DisMAaI7iiyFEkBjMbpnZjzoKseUzlawGGQrYssPIy
-	 qeykxxLgIgJfumuLQqnxuXSMjT72BBCf/7OaOdfacYbzcLgjKT0hFqVjAvxe+3HUmvT0E
-	 b5BwiJmFwf+fXsLyLDOJGla/ZumZm6gQMdDBstzW9o0pOXhUH3k5HTjFyXaYFuAsMqg==
+	t=1798756121;
+	b=ql5zpe8UhQjba/HujBPgUsu3QE2mGaQqfWxDhhrMSULuumZwScKpfBJOkG3Pc67q/nJR
+	 HtA0to0nebZ7c+3dFOEx/5it+lzoz93S4mylgoOMiR/vQORYhS73RWCYID8YJKECZggig
+	 LewiOdQ3i8R0+CXW5wfi7ZXQKLXSBGDaE6HeMLZDISyEBd6eQ3iQKt0lYp/zgB9KDVIYM
+	 hfjEoqIN2X65DInNGbmfz6grXtZlrGp3lNuVxfWkTk4xJ/owyCu3v+FG61JOVnLB/rGPe
+	 YzloIO9Oq17OCuVX9DOssqLLdP+Zq3zvOPGla64DAg3eJTNjzcWaGiOoYVINhKaGmQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746140;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ddErFOSZfiQpNv2+KV9UjgoI03uK4jPEPvnszrWi4CY=;
-	b=fvf3Xj6A51LFw7ExJI3Jura4BRHN1RxNDkkecZEV4UT4O8UyiLoKIqAUGbtmrYoEd+kY
-	 ARUCWGM4ZCcKQ88Ok9TDHMCQo691PrcBD1bN4uLx3zgDEPSQts2xNEXqr3i5gmD4+g7Ol
-	 tuZNGDkldmBrCDFgMV8XLLdzv5HdMleYi1oob6IxZlvTQs0/QyXoUwc+0NQTByml05VkE
-	 VbvhIGh1N0nBRTmoxutQ50yyKrEsYZuoiKh/FKrZuOT9Qp+4ks41bPfEqM63x0ucyo/C+
-	 5CgxBV62I8grn3lS6z8amcZVXEpQ6nEWwZW205UplFxR4i9Vgo4ST3HjX4XTFi+S1Og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798756121;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
+	b=xASzA/9k4/+LuT2cyJ5ux8f2rs/NHyxkVS9tyE53W+KrHexQWx7gvMNWrDQqyjKPF0aI
+	 NfGcp3qFxJtccdJwtnHCKmLQ71aElQmletI8shAorjA/ixECiCqCJFWSmblc2Qn9ILxen
+	 FyE7b2NMfc28FnJNc9jtue7vFZOjq23VRQNwopQKgGbUdO7028cyjBdoGYVJwnyBAe447
+	 2IYO7kfDawS0WRCoT/dnIcVRAmzbmRWyujlF4qjI50njA02yiiqK4ea+armV9YsguTA0X
+	 06piX2KLIBQUUEMTZGPyqRMesCCXX37vHJ1jVbAX5xJB3M9Vo5jp/7zq7lH2ceXdCng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToN1j27c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFH7bF4f;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497B1606A31F
-	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 19:42:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D72606A31F
+	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 22:28:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToN1j27c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B002E1F000CA;
-	Thu, 31 Dec 2026 19:42:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746139;
-	bh=ddErFOSZfiQpNv2+KV9UjgoI03uK4jPEPvnszrWi4CY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ToN1j27c5spaFCG2os+x+gnonhll36L6AtwhRmrWGJ3QGWv+7rx5isQuSp/fRTWiy
-	 wopUvoYkE5DwbcDTYWdjyNbw5dE2MJFyzuKAK6bQYnkI9eTXy/DQybXInj6Tekpy65
-	 jlc4sO4EfTrQuDBW/D3tXQGUmyrJOYHc0lPV5GCB7eMmXuI+3HQPuiU2PWBZl3+sT7
-	 9/LWIv9ug81+Rtzp9Vd21PI64Hk/agX2et8R5jMAzbrjSJIjwiK84i1YP4tJmG8e9+
-	 f1n6/2EsxShgVrpwbyKG502y02Uy6sKrh1tO70lQzyEbc4Ki/gK+fy4DF5LeA4jnSP
-	 bx4E7/8T6scyw==
-Message-ID: <sashiko-outbox-294183@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1] Input: drv260x - time isolated rumble effects in
- DRV2604L RAM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maurizio Casciano" <mauriziocasciano7@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261231192224.2858751-2-mauriziocasciano7@gmail.com>
-References: <20261231192224.2858751-2-mauriziocasciano7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFH7bF4f
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b921bd4c31so71366757b3.2
+        for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 14:28:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798756120; x=1799360920; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
+        b=OFH7bF4fbkYFtnudXU5rNKb8HyDia/v1BD2dxQmHAAkz/b1LA8QmGG0Mdas22ppDXI
+         F70Re2lGBeH0VrX+qzgLHj5nVN25yfKdljtU3/8AzusDBh0zWlapTzAAS7C7nG41X/ac
+         mEZoJzp+lWg+1QUdNYFl9kSISU6OGTRCCs6eFmybl91p83bXjXVUbKHSvkjLUmPvxBm6
+         CpfjOyIdwPW56PWPX6gXlWMg3e/64FVE1sYk1CsBk9EdjNQCsHEIukWEfWvDkqAnmUs8
+         j09aTSagO/buuleKp5YZ8zyJ58siO7uW7Kq4CvI1XWYJMo2L+EEVgkxwXrUoSOjd27kY
+         LkWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798756120; x=1799360920;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
+        b=P1jN6TpHmHlTdWh1cbXkceshxdz/QlBiJUdSFJQXYt38j9cyUinHifCWidsUNs27x9
+         hNVctcfcFjJLcMuHmWYvtNdIqXTbtUZ6elypHoJBZNnYgQs7oy+S6SSEXFFJCLctg8U6
+         6mkwLNufAKKTS53rpmh7TkY809a9gqKU3u2iNE8heqJJl3v62FPTrQFXXoAgtC0uECef
+         znlG+GbrY2gC1Z0nv8WOfGseRETAibmJ6/fo0rqjPiYWqUcPFaNkR0a2gO0t+Xy3fRTB
+         5jCl/tIAfcwO55HMIjEw7IeSeF3+QO8O8Lj6l7bUorzqicEI1GI9NSb0dr4oeKQ5bEyI
+         FWZA==
+X-Gm-Message-State: AB4q+uEt+Xj530B8K1drRvV+kKD+1xXsSDB0j7q7Jbo9KXR5NSEBmjcU
+	8tDaMN0o3Su5hcSu+fCzILAZMj9Y6g/Y0jqJR8Ri1pDGOZMdREUez54l
+X-Gm-Gg: AZFdTZd7K1O7IJy7jh90sdNgJNOUHEhI7ahic8aJyvRKjKAkhuZJSxVypqx/pTGjeo/
+	GF4nJtDzTgD7RSCn3VxVrcpbe1oXVE9AG+jNInLlGrJBiUwWHRUR3WGvwY4BjC2FC9jxT73yWBp
+	XYqCr0q4nhwmsfHajIouT6nhvV4lK4cpEprsVcPnfZIN7GmUVnCQUsUlUFDaP+fQPmjl4p1fkwm
+	g8LAmzL22QZ2Y+cMPFDl/vZeLJkHMhJnOLkR1cwiYuHYug+8YDbFj6CVBvIak7Af9nztUoNK1yb
+	l4dywdo9rINEirGUieIqz362S0NuGq+YOdpcLcC0t+bLTaR/PmWehtnOm4l9g0g8ZhayPNKCqfI
+	UtG5S2zWWODu8S8a7XiBeaILZpFiEQugXaMdDYTcsjfsuoxvA/+rfHRdI1Jt0a1ypoY6YMjGKwC
+	hCitnnn+zzE4kOH5rWeCu5EZFBQOfV5BCbNkDPx0MoYqMWpBnqrKtOsn207kCE6IrR6+TI7zI5F
+	RrY7lvtaBbmm3DDpbFHdCijz1xmMyDThG+YvbzT0z4WIC5DVVTx3PjmVOO2XqKDPMbz1b8mkdJ8
+	RhTw0gWec285kPDzZYV+s/2kAbaYPD3+A4lA9noT75J62Z8=
+X-Received: by 2002:a05:690e:1183:b0:682:77e3:cb70 with SMTP id 956f58d0204a3-68277e3cdc2mr3236459d50.93.1798756120482;
+        Thu, 31 Dec 2026 14:28:40 -0800 (PST)
+Received: from enso.attlocal.net ([2600:1700:77a0:7c80::43])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm16790472d50.13.2026.12.31.14.28.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 14:28:40 -0800 (PST)
+From: Anthony Picos <anthony15picos@gmail.com>
+To: dmitry.torokhov@gmail.com
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Anthony Picos <anthony15picos@gmail.com>
+Subject: [PATCH] Input: xpad - add support for LeadJoy controllers
+Date: Thu, 31 Dec 2026 17:28:11 -0500
+Message-ID: <20261231222811.180522-1-anthony15picos@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,269 +93,42 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 19:42:19 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] input: drv260x: inhibit lets drv260x_worker() race with close
-  and wake chip
-- [Medium] Input: drv260x: drv260x_resume() skips calibration restore
-  when closed
-- [Low] input: drv260x: monkey-patches ff-memless ops and reads private
-  effect_owners
-- [Low] input: drv260x: adds permanent opt-in ram_playback module_param
-  for DRV2604L
-- [Low] input: drv260x: drv260x_suspend() mixes goto error handling with
-  guard()
-- [Low] input: drv260x: drv2604l_load() and drv2604l_output() omit
-  explicit return 0
-- [Low] Input: drv260x: error-return style in drv2604l_load() and
-  drv2604l_output()
---
+Add the USB ID 4131:3519 used by LeadJoy controllers. The device
+exposes a standard Xbox 360 interface (ff/5d/01) but is not bound
+by xpad because the vendor ID is missing from the table.
 
-commit aa400561a65d5d4861cabb068dea7469b3cea9f9
-Author: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Tested on a LeadJoy Saber Plus by binding the ID to xpad through new_id.
 
-Input: drv260x - time isolated rumble effects in DRV2604L RAM
+Claude (claude-opus-5-6) was used to diagnose the problem and to
+help write this patch and changelog.
 
-This commit adds an opt-in ram_playback mode that offloads isolated
-short LRA rumble effects to DRV2604L waveform RAM instead of timing them
-through the ff-memless RTP worker.  It also saves and restores the
-calibrated LRA registers across suspend and resume.
+Signed-off-by: Anthony Picos <anthony15picos@gmail.com>
+---
+ drivers/input/joystick/xpad.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> diff --git a/drivers/input/misc/drv260x.c b/drivers/input/misc/drv260x.c
-> index 49dc84245e955..175dd79004126 100644
-> --- a/drivers/input/misc/drv260x.c
-> +++ b/drivers/input/misc/drv260x.c
-> @@ -56,6 +56,16 @@
->  #define DRV260X_VBAT_MON		0x21
->  #define DRV260X_LRA_RES_PERIOD	0x22
->  #define DRV260X_MAX_REG			0x23
-> +#define DRV2604L_RAM_HI		0xfd
-> +#define DRV2604L_RAM_LO		0xfe
-> +#define DRV2604L_RAM_DATA	0xff
-> +#define DRV2604L_INTERVAL_1MS	BIT(4)
-> +#define DRV2604L_DEVICE_ID	6
-> +#define DRV2604L_DIAG_FAILED	BIT(3)
-> +
-> +static bool ram_playback;
-> +module_param(ram_playback, bool, 0444);
-> +MODULE_PARM_DESC(ram_playback, "Use DRV2604L waveform RAM for isolated L=
-RA rumble");
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index 13a584893..2c38d265d 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -419,6 +419,7 @@ static const struct xpad_device {
+ 	{ 0x366c, 0x0005, "ByoWave Proteus Controller", MAP_SHARE_BUTTON, XTYPE_XBOXONE, FLAG_DELAY_INIT },
+ 	{ 0x3767, 0x0101, "Fanatec Speedster 3 Forceshock Wheel", 0, XTYPE_XBOX },
+ 	{ 0x37d7, 0x2501, "Flydigi Apex 5", 0, XTYPE_XBOX360 },
++	{ 0x4131, 0x3519, "LeadJoy Controller", 0, XTYPE_XBOX360 },
+ 	{ 0x413d, 0x2104, "Black Shark Green Ghost Gamepad", 0, XTYPE_XBOX360 },
+ 	{ 0xffff, 0xffff, "Chinese-made Xbox Controller", 0, XTYPE_XBOX },
+ 	{ 0x0000, 0x0000, "Generic X-Box pad", 0, XTYPE_UNKNOWN }
+@@ -584,6 +585,7 @@ static const struct usb_device_id xpad_table[] = {
+ 	XPAD_XBOXONE_VENDOR(0x366c),		/* ByoWave controllers */
+ 	XPAD_XBOX360_VENDOR(0x37d7),		/* Flydigi Controllers */
+ 	XPAD_XBOX360_VENDOR(0x3958),		/* RedOctane Games Controllers */
++	XPAD_XBOX360_VENDOR(0x4131),		/* LeadJoy Controllers */
+ 	XPAD_XBOX360_VENDOR(0x413d),		/* Black Shark Green Ghost Controller */
+ 	{ }
+ };
+-- 
+2.98.0
 
-[Severity: Low]
-Is a permanent global module parameter needed here?  drv260x_probe()
-already verifies all DRV2604L hardware prerequisites per device, so gating
-this behind a default-off module_param adds permanent user-facing ABI
-while leaving the timing fix disabled by default.
-
-[ ... ]
-
-> @@ -215,6 +245,102 @@ static int drv260x_calculate_voltage(unsigned int v=
-oltage)
->  	return (voltage * 255 / 5600);
->  }
-> =20
-> +/*
-> + * Waveform 1 starts at RAM address 4. Its two data bytes specify a
-> + * six-bit amplitude and a duration in units of one millisecond.
-> + */
-> +static int drv2604l_load(struct drv260x_data *h, u16 pulse)
-> +{
-
-[ ... ]
-
-> +	error =3D i2c_smbus_write_i2c_block_data(h->client, DRV2604L_RAM_DATA,
-> +					       sizeof(image), image);
-> +	if (!error)
-> +		h->loaded =3D pulse;
-> +
-> +	return error;
-> +}
-
-[Severity: Low]
-In input drivers, functions using an error variable are expected to check
-if (error) return error; and end with an explicit return 0; on the
-success path.
-
-> +static int drv2604l_output(struct drv260x_data *h, u16 command)
-> +{
-
-[ ... ]
-
-> +	if (h->loaded) {
-> +		error =3D regmap_write(h->regmap, DRV260X_GO, 0);
-> +		if (error || !command)
-> +			return error;
-> +	}
-> +
-> +	if (!duration) {
-> +		h->loaded =3D 0;
-> +		error =3D regmap_write(h->regmap, DRV260X_RT_PB_IN, command >> 8);
-> +		if (error)
-> +			return error;
-> +
-> +		return regmap_write(h->regmap, DRV260X_MODE, DRV260X_RT_PLAYBACK);
-> +	}
-
-[ ... ]
-
-> +	return regmap_write(h->regmap, DRV260X_GO, DRV260X_GO_BIT);
-> +}
-
-[Severity: Low]
-Similarly, in a multi-failure-point function like drv2604l_output(), the
-input subsystem convention is to assign the final regmap_write() calls to
-error, check if (error) return error;, and return 0 explicitly on success
-(including the !command path).
-
-[ ... ]
-
-> @@ -263,7 +459,17 @@ static void drv260x_close(struct input_dev *input)
->  	struct drv260x_data *haptics =3D input_get_drvdata(input);
->  	int error;
-> =20
-> +	if (haptics->ram) {
-> +		guard(spinlock_irq)(&input->event_lock);
-> +
-> +		WRITE_ONCE(haptics->command, 0);
-> +	}
-> +
-> +	if (haptics->suspended)
-> +		return;
-> +
->  	cancel_work_sync(&haptics->work);
-> +	haptics->loaded =3D 0;
-> =20
->  	error =3D regmap_write(haptics->regmap, DRV260X_MODE, DRV260X_STANDBY);
->  	if (error)
-
-[Severity: Medium]
-Can inhibiting an open input device let drv260x_worker() race with
-drv260x_close() and wake the chip back out of standby?
-
-input_inhibit_device() calls drv260x_close() while dev->users > 0 without
-flushing force-feedback effects or cancelling ff-memless's ml->timer.
-Because drv260x_close() clears haptics->command and only calls
-cancel_work_sync(), an expiring pulse can immediately re-queue the work:
-
-CPU0 (sysfs inhibit)              CPU1 (<softirq> / kworker)
-input_inhibit_device()
-  drv260x_close()
-    haptics->command =3D 0
-    cancel_work_sync(&work)
-                                  ml_effect_timer()
-                                    drv260x_haptics_play()
-                                      drv260x_queue(h, 0)
-    haptics->loaded =3D 0           drv260x_worker()
-    regmap_write(..., STANDBY)      gpiod_set_value(enable_gpio, 1)
-    gpiod_set_value(..., 0)         drv2604l_output()  <-- races on loaded
-                                      regmap_write(..., RT_PLAYBACK)
-
-This creates an unprotected data race on haptics->loaded and leaves the
-chip out of standby with enable_gpio high while inhibited.  A later
-drv260x_suspend() then sees input_device_enabled() =3D=3D false and skips
-disabling the work, entering standby, and turning off the regulator.
-
-[ ... ]
-
-> @@ -557,6 +764,30 @@ static int drv260x_probe(struct i2c_client *client)
->  		return error;
->  	}
-
-[ ... ]
-
-> +	if (haptics->ram) {
-> +		struct ff_device *ff =3D haptics->input_dev->ff;
-> +
-> +		haptics->upload =3D ff->upload;
-> +		ff->upload =3D drv2604l_upload;
-> +		haptics->playback =3D ff->playback;
-> +		haptics->set_gain =3D ff->set_gain;
-> +		ff->playback =3D drv2604l_play;
-> +		ff->set_gain =3D drv2604l_set_gain;
-> +	}
-
-[Severity: Low]
-Should drv260x avoid overriding the ff_device callbacks installed by
-input_ff_create_memless()?
-
-Wrapping ff->upload, ff->playback, and ff->set_gain couples the driver to
-ff-memless's synchronous dispatch and reaches into ff-core's private
-ff->effect_owners[] table in drv2604l_play().  Exposing this via an
-ff-memless API or using input_ff_create() directly would be cleaner.
-
-[ ... ]
-
-> @@ -573,29 +804,48 @@ static int drv260x_suspend(struct device *dev)
-> =20
->  	guard(mutex)(&haptics->input_dev->mutex);
-> =20
-> -	if (input_device_enabled(haptics->input_dev)) {
-> +	if (input_device_enabled(haptics->input_dev) && !haptics->suspended) {
-> +		if (haptics->ram)
-> +			disable_work_sync(&haptics->work);
-> +
->  		error =3D regmap_update_bits(haptics->regmap,
->  					   DRV260X_MODE,
->  					   DRV260X_STANDBY_MASK,
->  					   DRV260X_STANDBY);
->  		if (error) {
->  			dev_err(dev, "Failed to set standby mode\n");
-> -			return error;
-> +			goto restart;
->  		}
-
-[ ... ]
-
-> +restart:
-> +	if (haptics->ram) {
-> +		/* Standby may have failed with an old RTP level still active. */
-> +		guard(spinlock_irq)(&haptics->input_dev->event_lock);
-> +
-> +		enable_work(&haptics->work);
-> +		drv260x_queue(haptics, 0);
-> +	}
-> +	return error;
->  }
-
-[Severity: Low]
-This isn't a bug, but drv260x_suspend() mixes goto-based error handling
-with scope-based guard() helpers.  Extracting the restart recovery block
-into a small helper would keep the function uniformly scope-based.
-
->  static int drv260x_resume(struct device *dev)
->  {
-> @@ -605,13 +855,25 @@ static int drv260x_resume(struct device *dev)
-> =20
->  	guard(mutex)(&haptics->input_dev->mutex);
-> =20
-> -	if (input_device_enabled(haptics->input_dev)) {
-> +	if (haptics->suspended || input_device_enabled(haptics->input_dev)) {
->  		error =3D regulator_enable(haptics->regulator);
->  		if (error) {
->  			dev_err(dev, "Failed to enable regulator\n");
->  			return error;
->  		}
-> =20
-> +		if (haptics->ram) {
-> +			haptics->suspended =3D false;
-> +			haptics->restore =3D true;
-
-[Severity: Medium]
-Can drv260x_resume() skip setting haptics->restore when the input device
-was closed during hibernation or power-loss suspend?
-
-drv260x_pm_ops uses DEFINE_SIMPLE_DEV_PM_OPS(), so hibernation poweroff
-and restore invoke drv260x_suspend() and drv260x_resume().  When the
-device is closed, drv260x_suspend() leaves haptics->suspended false, and
-drv260x_resume() skips the entire branch including haptics->restore =3D tru=
-e.
-
-After power loss resets the DRV2604L registers to power-on ERM defaults,
-later playback sees h->restore =3D=3D false in drv2604l_output() and drives
-the LRA with uncalibrated defaults.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231192224.2858=
-751-2-mauriziocasciano7@gmail.com?part=3D1

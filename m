@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709785;
-	b=GFMNz5zHybHysxFMQTTPVajDKL//eIus4TkdFvwKopyed4IDTQJgB0cUQpkcZsMQsBV8
-	 mFu19gvOZMwy/AY0+NmREMz3gq+jXbDwU/4ga423nBZN7aAunBH0q9HzLdaKjjbwhKz1X
-	 DG0goqPlH4lsLK+1S/pRPQiCk+cI3FkUfqqhCigN+uR614G3BgwQZLOa2IN6PybyULdu3
-	 jRJNANfQfqlORUr+Tnrdn47mpzom+Sb+hFIGKS7CXpwqLAV4DSQ8z8FeKyDkjcYrZZZGS
-	 2cEQuK7Z2GuQhFkKdFdVwEXaot0SfcxJL8UEU2oJ+yadctWQ30jE282HmEJZNkhB3yg==
+	t=1798716574;
+	b=nxEmmjCRAb2thmoRLJAxTeb328GADVUdS3ztb1fVVimouBmtxLCab3bgf5yipxcYdYEc
+	 bIsm1Tps70J42iHiamtTk6j1R/eZFmUpmwuQCQLY9H0d3dZpNYHmRPbCj29p99r7UhV/3
+	 mbA2LGGEZ+mhRDPWmuPyD6J4bPUZytA9zFvpqkCnqQI9X3y5NM/57T+iZ7tUZH4WLsunG
+	 9sNh9i26Rp4HoKfLjrDP12QgdnD2pnnNwn4sW91GtMM9YM44cg45q4dZkCDNeZNgatp2N
+	 dyOw0WUsrBebhpeIUKZEopIUOBIEx12DsKylLsN6rWiUx704YLMg1Qe8wt9qXeBTXSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709785;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3mS922TzfH9zEanFSkHLc+tZheqBog3nqy9Hbu0tHbQ=;
-	b=w/9jYexRpYluRBlrMpv8hCWZLhuHLDuBdXNUeci3J/HXVvXhvJ97Pf6tokug+En9iFbv
-	 tqIsuia4SaleXqzFh2H97QSdJO+ULFmdHi1/qzh81qIQDSA4KJxPT5qXhlog2z0YYOHCR
-	 0lZn914tdm72+7ujVxFa6NVxufqzKBEnHO8brO34D+DTBh2BdoO+0OcSRFCNkVBZbbVra
-	 5+VvLMaB0d4HQetPlSovnwJCi84tBPRBjAkuQ0d+8nHQUHU5Fo6XKDK9GaiithOTNPhr3
-	 DCvOm0wtF82DJ+ZUzH6bYjkxyvSa1ukxkKUimPysvpIWWf5nEMi73XKz+jxkr1E5lHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716574;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+0hv7xLLkYytjaxLBDwoHbHS0pcEK9s7zCpP5fzHqqA=;
+	b=zcw5fVAGs28IMaIFPuHnpJj6zknUka+Np7p+oRqdASwIyzlCrZP546YSaIbloNdaTrhO
+	 U0gjGGny05CLHTEMZdAcoxFiPsAX6IfddoRN7S0DL3tHeBdCtSzjKViRP8afTVSbh8Bb/
+	 S7RB6PgK/seW9oBYoQn9NPNhFBh1ONbpKnjiFJpQfaKH1XxLxeKXWuwFSXKc6giNNBfv1
+	 BlnoNDWvRtBJh7yJr0AWQWMRIkAs3cRB0oOTiQlU/M2QJJ7Zr9KFJT1y9UKUVptQk5P5u
+	 ITNT/pwPlbR2vBprTaHF/PbeHR1QpI/YBiuNDTrK3ygOkEIyK8XUzvyR3X5cQlJIiUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iPf5fwEG;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HL12/gqa";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B05D606A685;
-	Thu, 31 Dec 2026 09:36:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B05D606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9959606A31F;
+	Thu, 31 Dec 2026 11:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iPf5fwEG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3m
-	S922TzfH9zEanFSkHLc+tZheqBog3nqy9Hbu0tHbQ=; b=iPf5fwEGiDihkdrOHs
-	uMJHnVqNOyxEB1rA44IjS/e9RlxQOJ7UeAML4Yuxeynmx9jiZU1a8gC3GyJx3doN
-	DJ7LliGBBPb/t24dGn7bhjwdjwHkyCmvnYx9cI/8n60YNLZzqEzZXc+gm/63kF4K
-	Xg8EfFymUPQSmx13lbQGiCl8c=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDXtiMEIjZr3tsTSg--.33316S2;
-	Thu, 31 Dec 2026 17:36:05 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] HID: haptic: destroy workqueue before freeing effect buffers
-Date: Thu, 31 Dec 2026 17:36:04 +0800
-Message-ID: <20261231093604.2932180-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL12/gqa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645551F000DA;
+	Thu, 31 Dec 2026 11:29:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798716573;
+	bh=+0hv7xLLkYytjaxLBDwoHbHS0pcEK9s7zCpP5fzHqqA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=HL12/gqaaoEoQ29ddQz+3B7GVkTqo5GVJOTzaBDv2nMkx3K1mzLOA6TMC3mWs9EnK
+	 cYUjKeemJ4+Ea1bdhP79bsLQcMfkmz5KuI7iolHfQVTosh2qyOZk63iOYJS0g6Sa44
+	 QjjPrL0qn22yimSfNY/GWdgJh+LA5nvA2S4fOVy35DhQnv1fTkIcCVzFNVvGyK1tjl
+	 Y6CHxlm53L7MIyiymxbWbnUiSqEJRkiNDslap4pW72Bqt6Z+O7azlnfHspjXgF7XzX
+	 IUdNbp0vOS7LcCPo1WWPl4xH59kJcEJWtuHu7kyX0e3al4nHdqpZCAs6SFfEVoEhTB
+	 XHeDHAOKGl50Q==
+Date: Thu, 31 Dec 2026 11:29:24 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Adrian Arjoca <ardox@axos-project.com>
+Cc: bentiss@kernel.org, jikos@kernel.org, linux-iio@vger.kernel.org,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ srinivas.pandruvada@linux.intel.com
+Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default
+ low presence threshold
+Message-ID: <20261231112924.61c6db55@jic23-hlaptop>
+In-Reply-To: <20261230131615.28714-1-ardox@axos-project.com>
+References: <20261230131615.28714-1-ardox@axos-project.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,64 +61,84 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXtiMEIjZr3tsTSg--.33316S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF4DAryfCFy3WFWxKFW8tFb_yoW8Ar4fp3
-	yrJrWIyrWUtF1jgayDJw1xJFy29a1Fkry8C34xC3y3WFn8Aayjk3ZxtrWjvFy5ZrWUJrn8
-	GFsIq34UW34jyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZ9N-UUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3AXxhWs2IgWq4wAA3e
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-In hid_haptic_destroy(), put_device(&hdev->dev) is called and the
-effect structs and report buffers are freed before
-destroy_workqueue(haptic->wq) drains queued and running work.
+On Wed, 30 Dec 2026 14:16:15 +0100
+Adrian Arjoca <ardox@axos-project.com> wrote:
 
-A pending haptic_work_handler() running on haptic->wq can therefore
-dereference freed effect/report_buf memory and call into
-hid_hw_output_report() or hid_hw_raw_request() on a released hdev,
-causing a use-after-free.
+> On Wed, 30 Dec 2026 11:51:43 +0000
+> Jonathan Cameron <jic23@kernel.org> wrote:
+> > I'd like a bit more on how this device actually presents its data.
+> > 1) Fixed frequency output of whether presence detected or not?
+> > 2) Event on change of status e.g. 0/1 value (which should really
+> >    be going via the events interface, not the buffer).
+> > 3) Something else? (hysteresis based change detection and range 0-X values
+> >    for example).  
+> 
+> I captured raw hidraw traffic alongside the 971-byte report descriptor
+> on the UM5606GA (3277:0059) while moving in front of the sensor (distance
+> between 344 mm and 650 mm, below the 1200 mm low threshold):
+> 
+> It is closest to (3); a continuous multi-field Data Updated stream,
+> not a standalone 0/1 presence event:
+> 
+> - Feature Report ID 1 reports ReportingState = All Events (0x0841),
+>   PowerState = D0 Full Power (0x0851), ReportInterval = 100 ms
+>   (MinimumReportInterval = 50 ms), distance sensitivity = 0 mm,
+>   THRESHOLD_LOW = 1200 mm (with MIN = 50 mm, MAX = 6000 mm), and
+>   head-orientation sensitivities (az/al = 10, roll/pitch/yaw = 20).
+> 
+> - Input Report ID 2 (43 bytes) carries SensorState (0x0201), SensorEvent
+>   (0x0202, consistently 4 = 0x0813 "Data Updated" in this capture),
+>   global boolean human presence (0x04b1), global boolean human attention
+>   (0x04bd), global distance in mm (0x04b2, 0..65534 mm, unit exp -3),
+>   plus three Ordinal logical collections (1..3) tracking up to 3 targets
+>   (distance, attention, head orientation angles, correlation ID).
+> 
+> - Unused Ordinal slots emit NullState sentinels: 0xFF/0xFFFF on unsigned
+>   fields and logical_max + 1 on signed angle fields (e.g. 91 for
+>   -90..90, 181 for -180..180).
+> 
+> - Timing: while distance/head pose were changing, asynchronous Report ID 2
+>   updates arrived at a steady ~330 ms cadence (~3 Hz, likely the sensor's
+>   internal CV frame rate) rather than the configured 100 ms interval.
+>   During the first ~1.5 s when distance stayed at 650 mm and angles were
+>   nearly static, no standalone asynchronous report fired (only cached
+>   echoes from synchronous reads).
+> 
+> - In this trace a second person also briefly appeared in Ordinal 2
+>   (691-791 mm, attention=0) for ~1.6 s before returning to NullState,
+>   while global presence and attention stayed 1 throughout. I haven't yet
+>   captured a presence 1->0 crossing past the 1200 mm threshold, so I
+>   can't yet confirm whether the firmware adds hysteresis on 0x04b1.
+> 
+> So from the device side it continuously streams distance and presence/
+> attention state at ~3 Hz when active, which fits the existing buffered
+> proximity/attention channels, while THRESHOLD_LOW controls the internal
+> presence boolean (0x04b1) computed by the firmware.
+> 
 
-Move destroy_workqueue(haptic->wq) to the start of
-hid_haptic_destroy() so all in-flight work completes before the hdev
-reference is dropped or any effect memory is freed.
+Good info, thanks. So that presence boolean should probably be conveyed as
+an event whilst the data output goes through the buffered path (or sysfs).
 
-Found by LLM-assisted static analysis.
-Stress-tested in QEMU via /dev/uhid haptic create/destroy (KASAN +
-PROVE_LOCKING, 0 warnings); not tested on real hardware.
+The 3 targets part is trickier.  That perhaps maps to 3 channels with appropriate
+events on each?  Possibly multiple channels for each given different types of
+measurement.
 
-Fixes: 344ff3584957 ("HID: haptic: initialize haptic device")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
- drivers/hid/hid-haptic.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The presence of data on only some of those channels will have to use those
+special values.  Those are odd and we need to somehow let userspace know about that.
+Two options come to mind.
 
-diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index b7fadfb..f4baceb 100644
---- a/drivers/hid/hid-haptic.c
-+++ b/drivers/hid/hid-haptic.c
-@@ -383,6 +383,9 @@ static void hid_haptic_destroy(struct ff_device *ff)
- 	struct hid_device *hdev = haptic->hdev;
- 	int r;
- 
-+	destroy_workqueue(haptic->wq);
-+	haptic->wq = NULL;
-+
- 	if (hdev)
- 		put_device(&hdev->dev);
- 
-@@ -396,9 +399,6 @@ static void hid_haptic_destroy(struct ff_device *ff)
- 	}
- 	haptic->effect = NULL;
- 
--	destroy_workqueue(haptic->wq);
--	haptic->wq = NULL;
--
- 	kfree(haptic->duration_map);
- 	haptic->duration_map = NULL;
- 
--- 
-2.43.0
+1. Much discussed but never implemented - add meta data channels. The problem there
+   has always been how to describe the content in a generic way.
+2. Extra sysfs attributes for each channel to say what the 'no data value' is .
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+I think 2 works better for this given they are fixed values.
+in_distance0_nodataval or something like that?  Name subject to discussion.
+
+Jonathan
+
+> Thanks,
+> Adrian
 

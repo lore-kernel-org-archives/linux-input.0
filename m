@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798762682;
-	b=OtX28VpSWw1y/i4ifGKNZVa0anHXIaRMurV5iJWHQfQIW5usQLYQD2B2yxGy18Dm7Ff6
-	 aoCZxWNjWsr4SV8qYj1FMz984O6CfxHyi9XRYJ9Mtbx2q0ol+HCs37dxdbf0/3paNb1rk
-	 SjcplcXBBOcK+NCfXLT+apNkqFazEKERkNXSQiTRk8v4g7GNKjXohzdQXUlMIbYsnRvms
-	 3DWthZW8GDJR2oe6nvr8LTpyDBCqzDGvROOP/NmNo2XCT0+N9xd+haOMFvv1XQJOGBq2H
-	 kIfX0ipxAy1YCdw8TtOpI75I2fwYVta4q70pa8Or3ERXwX+1vHkDIv9fmxDONo1dhog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762682;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x0eFp5KWi2JAV5o+WEN2EzmVi5N8zhehqVHVjzG/Xto=;
-	b=iz/wMhw28ficq79OfYOlPE1f/Wqf9HQqL1yAVTVPWir2sRKFBGs7V7vXofaRb6ACbiJi
-	 o+PsTlcqQJLPIatyiZ/d56MMbXqnSBI7P8eddfDF2+hb37qI3LCZNDxBYg7lYnnZaR2J0
-	 h0KjQzYW1XP9nfGVZgC3CfvBBQPE067PgXHrBgOAuEdW/gwxdHtTjvo7xh68Pqe/+yTCn
-	 m3fdrw0LvUakiuEEN272i7d8VI9rfBCNReLwrM7fCdJsW838jPldXSnP5yH8KOmC2FHr7
-	 agtn6gsDBxwhCI26BnsPfSj2H/Q6Dh4E2GwHSbIfcvXHCWI2/0n2b1FjIc3+rOoUfeg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=invUbTgV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F51B606A31F;
-	Fri,  1 Jan 2027 00:18:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=invUbTgV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798762682;
-	b=WTr+mK1qD5LbwlkHkw4oQdq6E283DbLN7ndtRCX30A+0ZWLUBvXXbV5XM/yBn8wXsCmZ
-	 fgJFCBSNU5O7+Btu1uJp03ZbjLO5bPymAPObo0L2/bKEoSwjYJOE/0W6Vu51/I8Xw63mn
-	 a3lNYQl7gc9tqoOwTrROxt+hqKjakR82ITT1u8nD/L5PNg9rrJQwkdrAumHUEOLQehl5m
-	 mMNqgUEVZRnMT2DMj4cUbNzNFFUohxmzBW3Ny618i3rduu6ObwsnTVUcpIzufK4bAq7U+
-	 2FDzXMfjlg+3zjUn/b2/Q1JBgFXgoEPOlH1sln8gxxbJdU32oQi8EWqk78ma6VCAehA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798762682;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=x0eFp5KWi2JAV5o+WEN2EzmVi5N8zhehqVHVjzG/Xto=;
-	b=c2JsAGH39j3MtuWjAwqkk3ST0jaTuRUpW2KcdjVxSkgCj57HCHjsDdN2G3FdXMoJhmuJ
-	 qor0mZPlEOW4MF6oiCTlGYbq2FZG1tvVItharqqbjrDCsdTSANNipc+xf+W/YS3LwO1H+
-	 cOlqMtXHZnX+pdaOu1gWZs1BT1gGYthBK3fv5ZOPN+ZBpsa2BLowNDt0goRN4Ofnx5+16
-	 FjJ6saDy4q+7EqHD2eIz2tDsmKo3gu3qO7eB/yC0BvvaqMLf++xctAM6KdzlG1Kp15sw7
-	 tWKKAhdAzNoOC8AtZRGYZDX0uCAZcIAKclb1A1bHy2xIID+p3bHNyZWmfmysVMiNUzg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798762974;
+	b=TZMg9M+51MYFRISJdHqapjbMul8jdZO/LTI9jqHJ9f3LuyyynUGn67BbO8qdRrzgin6x
+	 GME9RN5zJ6Wyl0RsQpinwrZXLI7lTH2bHjd2HYN55iiMn6r4QynbYyVf8kM50y0hMRkae
+	 gdAZGdyk2TZywfGv/xDeERkECXHJAeTsGKtO7wtVeO3by6GI2zOEgUBMPCzpCxQuMboe6
+	 WmzPSdRhbuGoxGZiPhKORCTwyYxAsDqKzQ+/qDMOU4GNz8RzUXID7kbZVpJMNLRaRaAIy
+	 TNIPDVPVGgXvqxH/gNhX/OaWz9WidAPbryNiAP8o101HFL9VyEbWP68sdtrMHuaNFvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762974;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
+	b=jqLpSCwliwf1/C+KrTOkkE07S8nuvNxXFFU6q7nDASn35Yv2smRmeqS++dxTB2HsrCaB
+	 DI0EWht04QiUatKyWd5yCXr3eaCvCm9JwB4UhCQbhb4+4GXCQAFpXNSLh/2mstcEtxTe9
+	 AbFcXEbvqWhm44mEqRDZfRZud0EsXn/gPswFC0YNg/CeynrAnUxjw44FhGWTAHtxzHITp
+	 aClbSl13QrQ4qIguB8VjR2PdNAryJoRp02sWZSclugaAn56M1uDauErfieoxA+amTn8EI
+	 MbW2861FJWTEw08FfiSubL6jOocE2ljxgMkSiHzZJfYT/Pz0IqDlFxRgDHV3gmyyDcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSy0IKZd;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C34F91F000D8;
-	Fri,  1 Jan 2027 00:18:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798762682;
-	bh=x0eFp5KWi2JAV5o+WEN2EzmVi5N8zhehqVHVjzG/Xto=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=invUbTgVaEdNB5ZVXTdtunP6ZTMiaXT1QC7/gDUG7T2EmtWYUGH1kvio3IE6sUlB9
-	 b/6k4X7Nquq99OGD/kAgmFYo1IDHXS6lUNMFgpU+ZcKXaex2xaaxIUR2HbBDM4n6cQ
-	 4/QImUAnjrG0WL9C1dTo+ei14kx1In5OOu/D3Rqs2VbtfiwS3zeSDYRQbfCTOhYXUC
-	 D28xvrOr0szDPEY5XFw7s9DkqSUoCEMVJTzNtEE2KeJzJOANEfUdPRx/DUE/qDZbBs
-	 ueii9AFSwE4zK0BswJDSekex0S1+OF7VgnkPrhRpxgNa4S5tLDH1xWXjEC9BJXWQ5r
-	 2WvU3LexNQztQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4C44854F56;
-	Fri,  1 Jan 2027 00:18:01 +0000 (UTC)
-From: Mikhail Nezhinsky via B4 Relay <devnull+mikhail.nezhinsky.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 01:18:01 +0100
-Subject: [PATCH 2/2] hwmon: (ntc_thermistor) Fix the ncpXXwm474 sensor
- table
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A172606A684
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 00:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A172606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSy0IKZd
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso77532695e9.0
+        for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 16:22:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798762972; x=1799367772; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
+        b=BSy0IKZd8Yu/UGZbO8tKxGAxqYwdpkKuvGPQ808LxqSXsyC0hPQhZVPhKyvOClMIbC
+         m5Vosz01gs90ALLkCw4fwISy5urZ5uIq+rK2VOcg73B74cp0cMU9rHZq1ZWkqNnxYAZx
+         nB1ApdzqmgPrXz9ZuLgfckQD+x47RR9Q8bBkwfHd8MChCfD6jwTvtVvLMhj3HAVSshu1
+         ckiUHJHpzsTu5DBS5YSCqmoTclA85vL6s8ghsZ5ngqdA+9zCdRtl93/OhNZ9nJX5oXuJ
+         Q9XgyubyY6vnOaH3Us1lz7KDiZMyyMpd8CAJO16ZrSMPoqLX+WI3OR6we6uj/yWRhU5R
+         TNuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798762972; x=1799367772;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
+        b=okmrweW+d/4fjnmgYvog4fSX6jatpsqxSsIGLH0dOQwdtWyxiJUwMwBifYxHD2d+fE
+         lPUI6+ibcBszwJEtp1TnUzUKS7F2gj25qBaQDTvnzJaickTPMoXZwnpeZlJS+mldc63L
+         CdNxlIdmgjQElntEkrC90HDwdQ6tRpZOzt/DZzqVHjgXacCXTTPXggdfurf/FBHtgDVM
+         EmK2C0Oa6XIwlYC4gb1ZIEx0PVJJZA9w3RvZPBC1t+vXfCHxtTxuP6ySClakQXK5JR1H
+         tiG2sSck2lBFUeIA2iBTt5gn/++DUr0DHXcGMBjeXvdvQxF7Ou2avoCZC3I6Er8SGQxw
+         LJrQ==
+X-Forwarded-Encrypted: i=1; AL+hErFB4oHSQ/AS7/vYcOM0C9nX2cJFbYVxXkQKrf7EfCDqQQHfmpIqZsbyXqwqYpIvDLAMWl0rQzBF9P6jcA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjSz30gjItDttwvgr2xHg2YI+PqcYvqqyxIFINoTJzk6hQtMHN
+	sYKBwHUeoB/Vmz1Re7A15yE147/wAun8oSfuvuqmzb1a4kgUA7sLIsC4BNpEqdh/
+X-Gm-Gg: AZFdTZdHESTEIMPB2XPZqbrIGENdQUIMIj0TpVjLIWUK1cMdV06R3n0hbBGJQDdqqir
+	SLsLwTtKLZAdEwZV2+70+9U69kre2lXUBi+3Xv5Vz0zJVL51Glf+2pLnc0lEImJJxnu8Hu8kZER
+	VxkDn8uusQFddryzbbH4G2Rm0s94642QN3+dX3pvTcYJt7BREoCDqeR3GwsMEC896vdxJgJ7j3u
+	ONvNrFxAtCfgkLBCrL2cFeiYpynIlsQRyEyqbixjsp/Hm95UjyOTDpQWtk32TOJnHyYnfU2Z7RZ
+	vMI+aWKBRAJXoA+GBArm8XvB1fprYO0sohWFvQ4+Gcs17YdeBDu732fD5iHIq0DWaLIdq9XlBil
+	ROxXh+doEGjRWv2bQ1vwWIInhveMcuGy2Bxnw3HUJw89co+B3Sv86z5TbfEPWaNjx/jiySrtHYu
+	VxQxU9VvXZgbsk2M/l0CxfpDFuj9OYp0uhjM1sGPWEXGAqa+J3wbiLw53aPUK+LSj8SYTAvHlfc
+	vsrnZSHMKc7nJiN34VAFM++JAS/bHJcJh5P2tv3JNacdVcl/IhOV94MDh3fRmCtGya8R9+gbWJz
+	lrEKuOwlv6YQLMq/6ssEl5rSUAy6H/f1yQ+9SAthMOuyglQxupb2eo4ivA==
+X-Received: by 2002:a05:600c:870e:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bdcf8ce606mr453850155e9.20.1798762972400;
+        Thu, 31 Dec 2026 16:22:52 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm978755785e9.12.2026.12.31.16.22.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 16:22:52 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:22:46 +0300
+Subject: [PATCH] HID: asus: Don't take a runtime PM reference in the
+ reset_resume handshake
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -84,147 +93,155 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
-References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
-In-Reply-To: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
-To: Guenter Roeck <linux@roeck-us.net>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Sebastian Reichel <sre@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, 
- Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-hid-asus-reset-resume-v1-1-6f38fd933980@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMBCE4Vche3YTuiJGX8V4KO0AayKaLjUmh
+ Hen6GWS7zD/QoakMLpWCyV81PQ1FbhDRWH00wDWWExSS+vk6HjUyN6ycYJh3jc/wYJT9M350gU
+ JVL7vhF6/v+7t/rfl7oEw7zFa1w2xZAZheQAAAA==
+X-Change-ID: 20261231-hid-asus-reset-resume-2e5da479bc2c
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: Hans van Essen <hans@kilurion.com>, linux-input@vger.kernel.org, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762680; l=4621;
- i=mikhail.nezhinsky@gmail.com; s=20261230; h=from:subject:message-id;
- bh=dvux4eMyOaTh1iHIfrlfhrVnj6mI3q8MzMLee6MLZBg=;
- b=T/Bg3b9ckleDpk9AiyXl6xbJn3Q6fLvRCSEjg9ef5s2lYJSo5O8N51vKdbqVKgXUv09xwJpD4
- KVWy9gPz5jeDL4bFCDklLoCoCwid8sZFUYT+BbswvmMOxpaNZyfSW92
-X-Developer-Key: i=mikhail.nezhinsky@gmail.com; a=ed25519;
- pk=GPXxywd0/I6QsnzylsA6w4lYLXfW18h5IFahcmpO55w=
-X-Endpoint-Received: by B4 Relay for mikhail.nezhinsky@gmail.com/20261230
- with auth_id=2051
-X-Original-From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
-Reply-To: mikhail.nezhinsky@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762971; l=5249;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=oY/H5KfrpLDTBtND+fwlk8jab8qNYPkkm72or/6B4tg=;
+ b=YI5c5YHLbXJJ39/kbpXEz0fG/TLjYjxftzkbH9GWHGOVdn79mhX1yHMttCkgxCEshAmyrZZf1
+ 5vqcrUWWa6YAp/zBNTZ2wKlG11vPawLjqEzztjxsiDkDqruEk7lbc8T
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+Since commit 7c2f5e907f23 ("HID: asus: Resume the device before sending
+feature reports"), asus_kbd_set_report() calls hid_hw_power(), which for
+usbhid is usb_autopm_get_interface(). asus_reset_resume() sends the
+handshake through asus_initialize_reports() -> asus_kbd_init() ->
+asus_kbd_set_report().
 
-The table for the Murata NCP18WM474 was read off a graph at a few points,
-with straight lines between them. The resistance of a thermistor falls
-roughly exponentially with temperature, so most values between those
-points are too high, and the entries at -20 degrees C and below are too
-low. As a result a true -15 degrees C is reported as -12.4, 10 as 15.3
-and 35 as 38.7. The error grows to 11 degrees near -28.6, and below that
-there is no reading at all, because the first entry of the table is too
-small.
+When a runtime resume of the USB device ends in a reset-resume (the
+RESET_RESUME quirk, the port no longer being enabled, or the device not
+answering GET_STATUS after resume), ->reset_resume() runs from
+usb_runtime_resume() while the USB device is RPM_RESUMING. The interface
+has no runtime PM callbacks and is still suspended, so rpm_resume() on
+it resumes the parent, and rpm_resume() on the parent waits for the
+RPM_RESUMING transition to finish. That transition is the one that
+called ->reset_resume(), so the task hangs. This is the same problem
+commit 2dc4e4317684 ("HID: apple-touchbar: avoid nested runtime PM in
+PM callbacks") fixed for the Touch Bar.
 
-Use the nominal resistances that Murata publishes for this part. They
-give B-constants of 4500 K (25/50), 4571 K (25/80), 4582 K (25/85) and
-4614 K (25/100), the same as on Murata's product page.
+Split the request into asus_kbd_set_report_active(), which expects the
+device to be awake, and use it for the handshake. Take the reference
+around asus_initialize_reports() in probe instead, where the device can
+be autosuspended if hid-asus binds after usbhid, and leave
+->reset_resume() without one. asus_kbd_set_report() keeps the reference
+for the deferred backlight writes the commit above was about.
 
-Below 5 degrees C the new entries are more than 429 kOhm apart, so this
-change needs "fixp-arith: Fix overflow in fixp_linear_interpolate()".
-
-AI agents found the problem and prepared the table and this text.
-I have read both changes and take responsibility for them.
-Only the numbers in the table change. The temperatures above were
-computed with the driver's own functions, after the previous change.
-With the new table they are exact at the entries and within 0.3 degrees
-between them, compared with Murata's values in steps of 1 degree. The
-driver was compiled for x86_64 and 32-bit arm. Not tested on hardware.
-
-Link: https://pim.murata.com/asset/pim4/ntcForTemperatureSensor/NTHCG204_TXT_NTCFORTEMPERATURESENSOR
-Link: https://www.murata.com/en-eu/products/productdetail?partno=NCP18WM474E03RB
-Fixes: 13e6612fd333 ("hwmon: (ntc-thermistor) Add Murata ncp18wm474")
+Fixes: 7c2f5e907f23 ("HID: asus: Resume the device before sending feature reports")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
- drivers/hwmon/ntc_thermistor.c | 66 +++++++++++++++++++++---------------------
- 1 file changed, 33 insertions(+), 33 deletions(-)
+The hang needs autosuspend enabled for the keyboard (power/control set
+to auto, as TLP and powertop do) and a runtime resume that ends in a
+reset-resume. A USB device that claims an ASUS ID can force the latter
+by not answering GET_STATUS after resume. Resumes that don't reset are
+not affected, because asus_resume() only queues the backlight write.
 
-diff --git a/drivers/hwmon/ntc_thermistor.c b/drivers/hwmon/ntc_thermistor.c
-index 3ed5048..204a123 100644
---- a/drivers/hwmon/ntc_thermistor.c
-+++ b/drivers/hwmon/ntc_thermistor.c
-@@ -220,40 +220,40 @@ static const struct ntc_compensation ncpXXxh103[] = {
- };
+I only followed the runtime resume path. I haven't checked whether a
+system resume of a keyboard that was already runtime suspended can end
+up in the same wait.
+
+7c2f5e907f23 was also queued by AUTOSEL for 7.3, hence the stable tag.
+
+Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
+x86_64. Not tested with real hardware.
+---
+ drivers/hid/hid-asus.c | 38 ++++++++++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+index e41874df54..5d1fc9b0b6 100644
+--- a/drivers/hid/hid-asus.c
++++ b/drivers/hid/hid-asus.c
+@@ -629,9 +629,10 @@ static int asus_raw_event(struct hid_device *hdev,
+ 	return 0;
+ }
  
- static const struct ntc_compensation ncpXXwm474[] = {
--	{ .temp_c	= -40, .ohm	= 10900000 },
--	{ .temp_c	= -35, .ohm	= 9600000 },
--	{ .temp_c	= -30, .ohm	= 8300000 },
--	{ .temp_c	= -25, .ohm	= 7000000 },
--	{ .temp_c	= -20, .ohm	= 5980000 },
--	{ .temp_c	= -15, .ohm	= 4960000 },
--	{ .temp_c	= -10, .ohm	= 3940000 },
--	{ .temp_c	= -5, .ohm	= 2920000 },
--	{ .temp_c	= 0, .ohm	= 1900000 },
--	{ .temp_c	= 5, .ohm	= 1614000 },
--	{ .temp_c	= 10, .ohm	= 1328000 },
--	{ .temp_c	= 15, .ohm	= 1042000 },
--	{ .temp_c	= 20, .ohm	= 756000 },
-+	{ .temp_c	= -40, .ohm	= 24751661 },
-+	{ .temp_c	= -35, .ohm	= 17127169 },
-+	{ .temp_c	= -30, .ohm	= 12014762 },
-+	{ .temp_c	= -25, .ohm	= 8524305 },
-+	{ .temp_c	= -20, .ohm	= 6113811 },
-+	{ .temp_c	= -15, .ohm	= 4435437 },
-+	{ .temp_c	= -10, .ohm	= 3249216 },
-+	{ .temp_c	= -5, .ohm	= 2403515 },
-+	{ .temp_c	= 0, .ohm	= 1794358 },
-+	{ .temp_c	= 5, .ohm	= 1351294 },
-+	{ .temp_c	= 10, .ohm	= 1025870 },
-+	{ .temp_c	= 15, .ohm	= 785018 },
-+	{ .temp_c	= 20, .ohm	= 605252 },
- 	{ .temp_c	= 25, .ohm	= 470000 },
--	{ .temp_c	= 30, .ohm	= 404000 },
--	{ .temp_c	= 35, .ohm	= 338000 },
--	{ .temp_c	= 40, .ohm	= 272000 },
--	{ .temp_c	= 45, .ohm	= 206000 },
--	{ .temp_c	= 50, .ohm	= 140000 },
--	{ .temp_c	= 55, .ohm	= 122000 },
--	{ .temp_c	= 60, .ohm	= 104000 },
--	{ .temp_c	= 65, .ohm	= 86000 },
--	{ .temp_c	= 70, .ohm	= 68000 },
--	{ .temp_c	= 75, .ohm	= 50000 },
--	{ .temp_c	= 80, .ohm	= 44200 },
--	{ .temp_c	= 85, .ohm	= 38400 },
--	{ .temp_c	= 90, .ohm	= 32600 },
--	{ .temp_c	= 95, .ohm	= 26800 },
--	{ .temp_c	= 100, .ohm	= 21000 },
--	{ .temp_c	= 105, .ohm	= 18600 },
--	{ .temp_c	= 110, .ohm	= 16200 },
--	{ .temp_c	= 115, .ohm	= 13800 },
--	{ .temp_c	= 120, .ohm	= 11400 },
--	{ .temp_c	= 125, .ohm	= 9000 },
-+	{ .temp_c	= 30, .ohm	= 367480 },
-+	{ .temp_c	= 35, .ohm	= 289186 },
-+	{ .temp_c	= 40, .ohm	= 229014 },
-+	{ .temp_c	= 45, .ohm	= 182485 },
-+	{ .temp_c	= 50, .ohm	= 146215 },
-+	{ .temp_c	= 55, .ohm	= 117828 },
-+	{ .temp_c	= 60, .ohm	= 95420 },
-+	{ .temp_c	= 65, .ohm	= 77718 },
-+	{ .temp_c	= 70, .ohm	= 63584 },
-+	{ .temp_c	= 75, .ohm	= 52260 },
-+	{ .temp_c	= 80, .ohm	= 43166 },
-+	{ .temp_c	= 85, .ohm	= 35808 },
-+	{ .temp_c	= 90, .ohm	= 29828 },
-+	{ .temp_c	= 95, .ohm	= 24961 },
-+	{ .temp_c	= 100, .ohm	= 20955 },
-+	{ .temp_c	= 105, .ohm	= 17668 },
-+	{ .temp_c	= 110, .ohm	= 14951 },
-+	{ .temp_c	= 115, .ohm	= 12695 },
-+	{ .temp_c	= 120, .ohm	= 10824 },
-+	{ .temp_c	= 125, .ohm	= 9259 },
- };
+-static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
++/* The device must not be runtime suspended */
++static int asus_kbd_set_report_active(struct hid_device *hdev, const u8 *buf,
++				      size_t buf_size)
+ {
+-	int ret;
+ 	struct hid_report *report;
  
- /*
+ 	/*
+@@ -649,17 +650,24 @@ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t bu
+ 	if (!dmabuf)
+ 		return -ENOMEM;
+ 
++	/*
++	 * The report ID should be set from the incoming buffer due to LED and key
++	 * interfaces having different pages
++	 */
++	return hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
++				  HID_REQ_SET_REPORT);
++}
++
++static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
++{
++	int ret;
++
+ 	/* The device may be runtime suspended, e.g. for a deferred backlight change */
+ 	ret = hid_hw_power(hdev, PM_HINT_FULLON);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	/*
+-	 * The report ID should be set from the incoming buffer due to LED and key
+-	 * interfaces having different pages
+-	 */
+-	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
+-				 HID_REQ_SET_REPORT);
++	ret = asus_kbd_set_report_active(hdev, buf, buf_size);
+ 	hid_hw_power(hdev, PM_HINT_NORMAL);
+ 	return ret;
+ }
+@@ -674,7 +682,11 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ 		     0x65, 0x63, 0x68, 0x2e, 0x49, 0x6e, 0x63, 0x2e, 0x00 };
+ 	int ret;
+ 
+-	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
++	/*
++	 * Runtime PM is up to the caller: ->reset_resume() can't take a
++	 * reference, as that would wait for the resume that called it.
++	 */
++	ret = asus_kbd_set_report_active(hdev, buf, sizeof(buf));
+ 	if (ret < 0) {
+ 		hid_err(hdev, "Asus handshake %02x failed to send: %d\n",
+ 			report_id, ret);
+@@ -1702,8 +1714,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		return ret;
+ 	}
+ 
+-	if (!drvdata->tp)
++	if (!drvdata->tp) {
++		/* The device may be autosuspended if hid-asus was bound late */
++		int pm = hid_hw_power(hdev, PM_HINT_FULLON);
++
+ 		asus_initialize_reports(hdev);
++		if (pm >= 0)
++			hid_hw_power(hdev, PM_HINT_NORMAL);
++	}
+ 
+ 	if (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID) &&
+ 	    ((hdev->product == USB_DEVICE_ID_ASUSTEK_XGM_2022) ||
 
--- 
-2.56.0
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261231-hid-asus-reset-resume-2e5da479bc2c
 
+Best regards,
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
 

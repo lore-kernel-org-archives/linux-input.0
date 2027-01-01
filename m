@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798817369;
-	b=PNSlF+Vc0ckEoR4Y2f3PQqufwYgLY657s0VgBCQ22owJ/j75487O1lEhHKscooH5vV17
-	 at6vZOMIT7Wf7UfNkysZYv1m3P6T+qegwwv502RP5DcAG0zPmRj0sg11Z4SbWNgr27Qbm
-	 vEa2nUD9PHcuire8CGi33d5M3je/ejZKPVbWUV1MLtVitcXVN47Mz2tfS561POj2uzLXB
-	 ys2xGp+qF7x1hHNdQynlQpu7D6UgVVyUlNCRYuzsJL9rICvvAuxz4vLD+ebb3o9SlMHB/
-	 +7t8fCxFnEWQpWd3HbmksHDTJgt7RE0DhSDJa+Abh9mBVG5VUMbRtUigXUtL1h+YUuw==
+	t=1798818521;
+	b=Jstr7W5JSz+uJeiZn2clTOB6qWTMDOhWFPK+TJ20TJr/HpTCiLiT0TczjXLkQOyhI35O
+	 7LX6BijLYyWjpvWLFLKqvYL9cf7/9ZgkX4+u/kkm9fIODLsWpLpEapn5qCVM/D8+ItgJl
+	 H9xG7VHBN/U77tbrRZzaiKcrVUoXRW/ttDW36EIgA31ezZLOLa/WPGogxR531vAaWYW6t
+	 Vqh0SoBA6BXH/4h7Yz0XVs8QWN9yVN6gp7Fl+5eMv1MYt6tb75XlSWk1ID/ERTwPjOh11
+	 gcI7nVgDnYSe/SIUsYuGKuERYQjO05/RxiqnLhOXJkJct3uK1R/s557/Uj6g3vfsQaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798817369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818521;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=N5797Y/Fl2B0uUajbhOicw4ESb5qqY9mI2znQEos38c=;
-	b=tRrjBb3otMviaYoRD1Zg9ijQpGD90ITZa8dc6sw2+e9vKj9vpC5dXyvBey+voWuO1iX3
-	 rQTp51A1uSoQnpYFcOkekuQ9Y/XPb5RkGsJ0couyCTxXbwPRiUrv5qZynAo0HdHcG/Dhk
-	 2idy6PtJ70gqwUD/yII5LH7+o7GURpmrc0P6pIxxSmBvoxzNs7U9ZC2Dpycbr7Ok4GxOX
-	 bWgE1ZnklDiZEOAD4cfFISTV+JQk6M5IXju3ShXvbHdBR0Z1ydaCESp1scetzcTHJpygt
-	 s4QiUCvxasRxJVXLrVOFwLXHivyDvLye//tTh2T76gsUHE3Y5c+cXtLujMm6KTsnRPg==
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=aH5XxqeWLZt8SWwXDa0gBeQqSKHL92eGW8d5c1W5UeI=;
+	b=5jeezl9fSp3Dytn+k6wlIrzGRpZHEElMKf39cDxowcPBbGYM3P+GmAygnf3zU3bvxjAs
+	 pU3VXx2yQ256yaxH184rQyIyknUiN8+giH3fnn1Vh4zf7myLnXiRgwl0FpLTvbpVBzbSw
+	 ULfMvRXeg9GP7V8ji4Gfs7e8/l9qayMjmzEFJDBYjdNuiFO89rBL//bv2dGJpQGMZ8djY
+	 peEjDsTfndQJ4PW6A7iljoswplA8Mkc7kskaQr0zR1xc7dZsuPYt7MU2H+Vx//FBPQdGg
+	 NsQbCMT1S9qPHpAY7NwqcrVK+kTslmFuCgETVIsuhF9pnRamj/qQAGA82Y+IcAoCgEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=PTyebxYh;
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83E8F606A31F
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 15:29:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83E8F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=G9mZ7Cuv;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E77E3606A685;
+	Fri,  1 Jan 2027 15:48:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77E3606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=PTyebxYh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=N5
-	797Y/Fl2B0uUajbhOicw4ESb5qqY9mI2znQEos38c=; b=PTyebxYhs55olgpGHI
-	flAORJ1S4lOSiYr0Y+iW5CbM2X3FkMBl4ESo483OWt69JXCGnT3R61ZOcxmflAne
-	J3/rQbOAFXE7OgOP65OEoQo6optAHDQfjKqr2n0HpeyXaTx7X8aAI8dFgP4DfGo7
-	/9IQM9l0sZbPuJmQTYdDaYk4w=
-Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDnb6tCxjdrkukxDA--.64745S2;
-	Fri, 01 Jan 2027 23:29:08 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: Ping Cheng <ping.cheng@wacom.com>,
-	Jason Gerecke <jason.gerecke@wacom.com>,
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=G9mZ7Cuv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=aH5XxqeWLZt8SWwXDa0gBeQqSKHL92eGW8
+	d5c1W5UeI=; b=G9mZ7Cuv4HKapnckVYrcKtq8ei5ImFjEfgwqmDAxHs1UgzyBN8
+	cyNCYQsNNDWaBxLpGVDEC2oqi0zfyBw6CVp3DPHkM818b03y/p4fVRWjupq4RB5j
+	w/KpJArZlnakwuvU04gVcvkHTB99yxZQ7Cwue4VE+rmToVKMf5EndFNGA=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQD3ULbTyjdrGj41AA--.14185S2;
+	Fri, 01 Jan 2027 23:48:35 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
 	Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org
-Subject: [PATCH] HID: wacom: guard shift width in wacom_s32tou()
-Date: Fri,  1 Jan 2027 23:29:06 +0800
-Message-Id: <20270101152906.3502320-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+Cc: Zhang Lixu <lixu.zhang@intel.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] HID: intel-ish-hid: device_lock deadlock between _ish_hw_reset() and PCI unbind
+Date: Fri,  1 Jan 2027 23:48:35 +0800
+Message-ID: <20270101154835.6150-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,75 +61,79 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnb6tCxjdrkukxDA--.64745S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuF1DAryrJw45WF43Wry8Xwb_yoW5Gw4xp3
-	95KrWYkrW8JFW29FWjkw48XFWFyrW7Grs7ZF9agwnYv3Z0v3Z5XF1SkFyYq3yFya1IgFy0
-	y3y0qFn5KF4DAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UJwIgUUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqwRr8ms3xkQNCwAA3u
+X-CM-TRANSID:yQQGZQD3ULbTyjdrGj41AA--.14185S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WrWrXryxWw1ftrW3Zr1UWrg_yoW8Kw1fpa
+	9agFWakr4UWF18K3yqga18AFyrua10ka45Gr1rGryfKFW5A3WSyw40qF18JrWUK3s3Aan8
+	Wr42qw109F4jya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUAVWUtw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW5WwCF04k20xvY0x0EwIxGrwCFx2IqxV
+	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
+	6r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	WUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUIQzVUUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAWQAAsN
 
-When converting a signed report field value to an unsigned n-bit integer,
-wacom_s32tou() should accept the full report_size range allowed by the
-HID parser (0..256) without truncating the bit width or evaluating
-out-of-range shifts.
+Hi maintainers,
 
-Currently, wacom_s32tou() takes the bit width n as __u8 and evaluates
-1 << (n - 1) and ~0U << n for widths other than 8, 16, and 32. Because
-hid_parser_global() permits field->report_size in 0..256, a malformed
-HID report descriptor triggers shift-exponent undefined behavior
-(flagged by CONFIG_UBSAN_SHIFT) in wacom_wac_pen_event():
-WACOM_HID_WD_TOOLTYPE invokes wacom_s32tou() unconditionally and hits
-1 << -1 when report_size is 0, while report_size in 33..255 or 256
-(which truncates __u8 n to 0) triggers out-of-range shifts for
-WACOM_HID_WD_TOOLTYPE and for non-zero HID_DG_TOOLSERIALNUMBER or
-WACOM_HID_WD_SERIALHI values.
+A static concurrency/deadlock analysis tool flagged a potential deadlock
+in drivers/hid/intel-ish-hid/ on mainline commit ec4bfec84a86, which we
+confirmed by manual code inspection and reproduced in a controlled QEMU
+environment. Because changing the reset retry timing and teardown policy
+affects hardware/firmware recovery behavior that we cannot validate on
+real ISH hardware, we are reporting the issue first for your guidance.
 
-Widen n to unsigned int and return early for !value || !n and n >= 32,
-following s32ton() in drivers/hid/hid-core.c and matching the 32-bit
-clamping in hid_field_extract() and snto32(). Also use an unsigned 1U
-shift literal alongside ~0U.
+Root Cause & Locking Cycle
+--------------------------
+Since commit 0d30dae38fe0 ("HID: intel-ish-hid: Use dedicated unbound
+workqueues to prevent resume blocking"), PCI unbind holds
+device_lock(&pdev->dev) across ish_remove() and devres_release_all(),
+destroying dev->unbound_wq and waiting for active work items on that
+workqueue to finish.
 
-Discovered by an LLM-driven Linux kernel bug discovery tool developed
-for academic research. Verified on a mainline kernel
-(7.4.0-02202-g4282ca8931bb) in QEMU with CONFIG_UBSAN_SHIFT=y,
-CONFIG_UHID=y, and CONFIG_HID_WACOM=y using crafted UHID Wacom pen
-descriptors: unpatched triggers UBSAN shift-out-of-bounds, which this
-patch eliminates.
+Concurrently, an HBM worker running on dev->unbound_wq (for example,
+bh_hbm_work_fn() handling HOST_STOP_RES_CMD) can call _ish_hw_reset()
+-> pci_reset_function(pdev), which attempts to acquire
+device_lock(&pdev->dev) (and the upstream bridge device lock if a bus
+reset is needed):
 
-Fixes: ff479731c385 ("HID: wacom: generic: Treat serial number and related fields as unsigned")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
----
- drivers/hid/wacom.h | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+  PCI unbind [holds device_lock(&pdev->dev)]
+    -> ish_remove() / devres_release_all()
+      -> destroy_workqueue(dev->unbound_wq) [waits for HBM worker]
 
-diff --git a/drivers/hid/wacom.h b/drivers/hid/wacom.h
-index d2398b1cdbb2..cbdcf8dddeb8 100644
---- a/drivers/hid/wacom.h
-+++ b/drivers/hid/wacom.h
-@@ -208,14 +208,18 @@ static inline void wacom_schedule_work(struct wacom_wac *wacom_wac,
-  * the normally-helpful work of 'hid_snto32' for fields that use signed
-  * ranges for questionable reasons.
-  */
--static inline __u32 wacom_s32tou(s32 value, __u8 n)
-+static inline __u32 wacom_s32tou(s32 value, unsigned int n)
- {
-+	if (!value || !n)
-+		return 0;
-+	if (n >= 32)
-+		return (__u32)value;
-+
- 	switch (n) {
- 	case 8:  return ((__u8)value);
- 	case 16: return ((__u16)value);
--	case 32: return ((__u32)value);
- 	}
--	return value & (1 << (n - 1)) ? value & (~(~0U << n)) : value;
-+	return value & (1U << (n - 1)) ? value & (~(~0U << n)) : value;
- }
- 
- static inline u32 wacom_rescale(u32 value, u32 in_max, u32 out_max)
--- 
-2.43.0
+  bh_hbm_work_fn() [on dev->unbound_wq]
+    -> _ish_hw_reset()
+      -> pci_reset_function(pdev)
+        -> device_lock(&pdev->dev) [blocks]
+
+Controlled QEMU Observation
+---------------------------
+In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
+an out-of-tree module simulating a PCI device and a HOST_STOP_RES_CMD
+response raced bh_hbm_work_fn() on dev->unbound_wq against
+devres_release_all() under device_lock(&pdev->dev). Both tasks blocked
+in mutual wait across our 4.5s watchdog window and triggered the kernel
+hung-task / blocked-task trace. No physical Intel ISH hardware or real
+firmware was tested.
+
+Design Question
+---------------
+Could the maintainers advise on the preferred fix strategy? For example:
+1. Using non-blocking PCI reset trylocks in _ish_hw_reset() with a
+   delayed retry work on system_dfl_wq (cancelled via
+   disable_delayed_work_sync() in ish_device_disable(), ish_shutdown(),
+   and devres before dev->unbound_wq); or
+2. Skipping or aborting hardware reset once device teardown/unbind has
+   started.
+
+Best regards,
+Pei Wang
 

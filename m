@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798828521;
-	b=onRoQZAHhTlf7yGa+SHuqOqhrTvXNIxY7f0hTaWAHHzB2FZRszCvGoLuGiCYR0TFh508
-	 NIRay0mZjIewtK/q0XNMlbgySa2txyK8vel0kVqmX2EvQV5tsomGwSh8sSoOs3Mh52zmt
-	 5fqj5z1SsHyv0LuSI0rIELMvObPd0Mk7wB0pkjo+wNhVLaOqP68FOb/273Zfpkg1ykHBI
-	 9F48VvTRAveGcoRwmWnCeVu7QICEVm06RvFVkgoYGi0VLzYdEoqVGQxi2rA4evyvQkW7k
-	 j7KLBUgN8ji2DuKjFOva0Kd6O3/LFILhF2BmI1zRqWeSho4EfW7NWPE8nzIlo+YfWpw==
+	t=1798828522;
+	b=pfiZcFYuSOaW+rdIqbmI+do/6ilt+YGcntjw3XLQs3sN1UEta0/iUEQ84sRqkAbZE2pc
+	 tuad8pt78Ry/IfKR7FuATQGptEJh2E1HGOfXfTvGXnrvIXRP8RXI11GGl9HkUiwFrutHW
+	 792usvimNzt5EmuBljmV9HmhTPvqAoP9jo/4ltEV0zlYsPyKD6daTHccglPqbjKmDNbEh
+	 O8wAZICPR8z4Ao6vDVo+Oq3uPkQJQ8u5KiO1mi6tmpxr5SNS2JJkNt2MaOg3hvO8nAniz
+	 wre86HMBGrfejSAKVIuj4fmGRZSMDMG0Saz9ZC8dbfVccwqkHz3QL7X3GAz1inY4OaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798828521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798828522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e135m14lo/OmpvX5oRM7uTRZ1PeSpvv4+Krt2+LMy5g=;
-	b=TY2Mx76monSIQyk8GyPYXpteGmrywwTBTbSx5B//vREW6IACxC6T/62Qn6DPLRddgbxe
-	 E7brUUmPTgmXt7eFfi32h8doIRVgtf16ikLY/76DvY3wJ3WQM1TkRNchevI6bBIXbc/ZJ
-	 ywacOYZVk683/oq3f+Ra+RBVHiquMMIFEV2LyEch8ZJrHHc55Ncw/L+lvia+ZBKQaeRfi
-	 4VZ73A71zdkG2WmFBhGq+YkR42cF7QUfN8eDjCCmfP1BbH149AlFDbIyLGFIB6ct9KWPa
-	 y19KZcwL+VWsxOw8HEUZfrOUzaTI2kF48Q/bcoBvMH6wWDYKKHCAMtqc15xyEG136Rg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NCISMyZCDBK+6NgOJ6WFXCaRPJOtM2SEBrWjXKO0hws=;
+	b=a2TqCrm+EMPAqMJ9dlmKLspzz3W6eNfIS6k64GFNu4fdUMf2S3QmBof1ZH8onwTblgbJ
+	 4gK2cZgQsNEjPl7w0iKfageWdt9hFkJo8MLCR5/j40oFGA6WVi1BcA9ERL/tE6XQ/z5ju
+	 kPn+oc66/CTfc9X5DJQ6GEPfP+CwrXiYKjrMzOigctdaJWN4J6sljgp4wgPy6L8XZ5gOB
+	 /B2zhUQwLd0D+dqItQBOQ4ikRlaI1vuVOTc+f/mYlahTpPgO+tQl3tF2/fx+3Rku8V/hk
+	 LGYtuvnamTwNPih4xmDMs+sw+7/kjPgCztSFShAC0gOgotLA+etXXHpxiep4jjPfPAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VvPo89s6;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLJRXHtN;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6552A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7B2606A685
 	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 18:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6552A606A31F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F7B2606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VvPo89s6
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so30234535e9.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLJRXHtN
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f15e363f36so4840056f8f.2
         for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 10:35:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798828520; x=1799433320; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e135m14lo/OmpvX5oRM7uTRZ1PeSpvv4+Krt2+LMy5g=;
-        b=VvPo89s6wECvrTo+3optpwdKdaMUq1Y8efVXf0UZr+sljz2DZ4P0M1idPANqa4fvO5
-         4z9SdHaMaBIZLp701RRx4kTyFmDuRBh2C9GJU2umePyntUZ7zu82qb4UDdVg3RReUO9T
-         /zzGLikH4tJ7SuZE+l1FSJL3h8BuL8SBqgNYAtSueCBr3KN2C/Wm1VMx9a6LSBzwl3DC
-         dxE+qHd9Li0YlHBxiK3ZB0vlp+BxRjELQq2uAAhtrg3QVA51ILa8ZC5pxaj4lWkyxRxr
-         NKAjNS/b/rTlq/zQ63DsG9RkqEijx1cAAhVII7pwaKK6NoAk/iXrsubvgcAdUxYWzOer
-         zUxQ==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NCISMyZCDBK+6NgOJ6WFXCaRPJOtM2SEBrWjXKO0hws=;
+        b=wLJRXHtNEY4WDUZsy9A50M8ByRSheagM4AzdKsrjTAiRJEBcPqjQuYen1i9VBUHzLJ
+         EYsSgRs+Pp7Mt9PtU7ExhSP8eB4pk43NTWKVjNB+E9wNPAx6m1qPjSZug32XuXP+mh50
+         ezxO5rMlPLYc6BIhh/3WNj6AVXg9wby8OeK1Opng7HNkhvtE/DR7VYnpwsSv6E0FhRto
+         +fjbNC1EJoIs693P1DhQOa4GBFCKRLCtDuSn3dCNTAHT0ySS7Bb9W0eBV7+qHTouwEGR
+         xyPBzZI1j4QIb+Zk7thVyKX6hR1KPb0EP1W1BxHFESoHTCdXrtn4lK37+psWhxdfyaRt
+         cZyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798828520; x=1799433320;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e135m14lo/OmpvX5oRM7uTRZ1PeSpvv4+Krt2+LMy5g=;
-        b=DswGRKicrsSHpE3sF0gSAAVjvYztBhPk57rWuK85J92i+ZEvEt/+b828nHr1JoL9/0
-         9ndVm7TE5vTl8jh5WPjAm7bKvMkH9GMXTJWxuZ5rMG1pq1aNaKhCLGwsZ5HwcIHNl8Sk
-         JAbcL2zCs82w0UNVuH1KaS/sPubDWZ3nR0lSlXxmXsCxJwUURD/J1fl1kBDHAegFpEy2
-         90dmQRyPkjBpwBoSiIcq8M4uCjF1341RcPEs8KMQ2SfZEpQmBsIPPc9G+4edXUjxsVHH
-         6Z+GUwQfeqqryvjPmArCAjXzjXojfWGu33T545HhKvUvclku+88FMYI678fkcGem0OkF
-         LZbA==
-X-Forwarded-Encrypted: i=1; AL+hErE5TaxfD2tCwE5FdKYT85rFhQi3zRy45oYfnWMsgWg7nqn0Za6YRTNGrwzNacG3Xzkad4EmlZZzD22jZw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiWEjSfn9W35FB71F0KCv15ZZtPxRdza9afZzbwtQ09JyVFssb
-	q7NiH6FQBqor3ZE47MEDnjBbjUxZhtpmSdglbYqHUJWF2isWRLWM6WDn4WVL2KG37x8=
-X-Gm-Gg: AZFdTZd4uRVfkSQvMaDL0qoEh74T8B0Bd/dCV6g1qjMs8VXN9JiZCdy7yoJbnT38U88
-	36HglS9lc75yAaZbbihzRa0wm93vuUSU9FJZ0qBnbRGIQW1JAGJvYjosl6Bme+YkiyinX2JqYA1
-	V1pbVZOPgd0h3jIhmAWuMJUMH2KMc7LFfj/x2g4QG0sZUiYZ/LuHA/BlNpDTpLqE9GxeiCWy23w
-	BYFeDlwBvWvDDo6AUzg8VrDgZVw4PIl8pSHtd1jLMayqJYIh+KiKeYfgnGsWho6MwEHvnnQw34B
-	SfT7F31glMBsGaKhUJjExVhBIn7HUc0Pv+wQW6nKeel7Ijt/oOrHiz42WgEF1H1PGOxVAgSGQL6
-	Y5ZFthvVRTm31DmNwR4YILrxC2wooH5e17KqkTR7/BDxkDVb+4BF8FtEycFU85iP1vLYjcANnj+
-	fiJnDqXagAV6NSVqM3TFs3C5f1RVAORouGXjhqUGnq2u9MlgkKSACnjzyJr7ZTMR5GQxQSC9qVO
-	kdmvt9kUI4K0hcLAQlBaV3dZ974/SAF5BvN74Mwoa259oumRZU/Zec+aWvOIXIq9vywHRC/YeJq
-	VcsNieUNElFEyVv8/bB2o6W/Wa9AQcOJJrKFFjVrjZOB7CDY7q4bN+kGSI7wPalRibdeAogD5qI
-	GxEqwPBhltIKIkBimGoU8MQ1CSos=
-X-Received: by 2002:a05:600c:4ed2:b0:4bd:acdd:b37e with SMTP id 5b1f17b1804b1-4bdcf8c6ademr501362655e9.35.1798828519500;
-        Fri, 01 Jan 2027 10:35:19 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NCISMyZCDBK+6NgOJ6WFXCaRPJOtM2SEBrWjXKO0hws=;
+        b=xNREQ44R6groV1QswQ9j/fg5sSw2frAp/vZPRAx3UMU3Lz7RprnnlIYvdxEkw9WxNZ
+         S5NKXtga2Z9M0Y/Nz3TvyLy9IPTDcz2t06FO7jgNWaK5jcSwBKrUPi0LybgkClr6I0Yo
+         K8xY1FDaI4cNQuz5SBNTq4UOmM8JdKZwTZo/k1ipv1HXDrKcF4vnkmQfUEpezRMkCXiI
+         vFnEGSK9lnQ53Utm+A30ndptBiC9C1nq4zt5PXEoSaYBFej0x6+n37lLtmcwR2l0yJ+V
+         C0UjL503ONsy/rYIxoMzNGfd+flWoAUYXq9lkExA8DcpZb3OF15IvGyjrOYJD9L4xer2
+         4KrA==
+X-Forwarded-Encrypted: i=1; AL+hErGS6dVmzAgv+WtcpEJaAurSv6bKAN97+4WCj9afUS77BrJ4RhRjKRmudiyzjak+ieaQ7uN3fTP4EZC/yw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPQ1fT96JgFrFJcpjNAfY7HNdHM3aOL650UfmkSkeHC/Ilo7j2
+	ewN2T5NdgjS+v9BqgCyj66ham/Vr6SGYR3Kto2aBSPFz376kbsyp0x1hccFcpbauYMk=
+X-Gm-Gg: AZFdTZeWGGXDaMh6xFD9Lg3ga2aLTjEaw+yeWwvvHF901GDUqM1eBt943Ayk+w2Nuey
+	FX7AQ+rTxWIHzmV8jpA3FqpvzzTQ03LFJNxzNCtXo6S41b0A381kGkQDbvWGTEBSElvaIaXqUL8
+	86gjrNxnJSdFoVjTQmWxWTd7UxMFsiS7r4GkhS4Th7PnTGGU2U1Ly7V808uc1D9JY4aMg4TqZIA
+	2ghAd45KeCAhbINkU+KmJsyA30d2ZdwGJUM3boNGbd/kjwbtUhxcOP3AeE538ZyFGqM4yPsN6m0
+	X2oe+7/zgjV8gz1vwQ7gbPgr44KvoIdi1UHI3z55Y4JLCYTsxBLntfW36Ybrtk3fMQVfxhZY/dn
+	2A4c40R7yK6tZR0JfJX0nbZOnmHQ5x9I7Ttiqi3fGXDzboSV8HKMjxi3BKP/h4WrxNLHi20WpDw
+	qQBIn8721Wg4snevWvR+evVU1IldpfpPPuUos+ZvHNmpRq45JonOgoyClje4jy1W5tiv/z0/XCz
+	6dJt0FbbDMHDUmOCpSNb2WlH75yqZ4AFvellXkR/jmOaR+o6eIuAjVMZtf2iPMeSH9HNfHchfOD
+	y6/62MDQasEvUtvd1153Hre5JRB32ik9PW1Xvn0y/LLMQ1LO9+k2Q0JozjcIHwbH8NlZTkkwHWC
+	OG49ArbLQrurcabSyjYpbOhmQl+s=
+X-Received: by 2002:a05:600c:3b0e:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bdd4b23460mr501802895e9.23.1798828520458;
+        Fri, 01 Jan 2027 10:35:20 -0800 (PST)
 Received: from dmig-l13.lan ([2a02:2455:ffd8:3900::c9b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1280600905e9.2.2027.01.01.10.35.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1280600905e9.2.2027.01.01.10.35.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:35:19 -0800 (PST)
+        Fri, 01 Jan 2027 10:35:20 -0800 (PST)
 From: Dmitriy Geels <dmitriy.geels@gmail.com>
 To: jikos@kernel.org
 Cc: bentiss@kernel.org,
@@ -86,10 +87,12 @@ Cc: bentiss@kernel.org,
 	rydberg@bitmath.org,
 	linux-input@vger.kernel.org,
 	dmitriy.geels@gmail.com
-Subject: [PATCH v8 0/5] HID: logitech-hidpp: native K400 Plus touchpad support
-Date: Fri,  1 Jan 2027 19:35:12 +0100
-Message-ID: <20270101183517.177324-1-dmitriy.geels@gmail.com>
+Subject: [PATCH v8 1/5] HID: logitech-hidpp: round touchpad resolution to the nearest unit/mm
+Date: Fri,  1 Jan 2027 19:35:13 +0100
+Message-ID: <20270101183517.177324-2-dmitriy.geels@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270101183517.177324-1-dmitriy.geels@gmail.com>
+References: <20270101183517.177324-1-dmitriy.geels@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -101,43 +104,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The K400 Plus reports up to two contacts through HID++ TouchpadRawXY.
-Expose a separate touchpad for userspace gesture handling and keep
-the keyboard and physical buttons on the original input device.
+Use 25.4 mm per inch and round the result instead of truncating an
+approximation. For a touchpad reporting 252 dpi, this gives 10 units
+per mm instead of 9 and avoids overstating its physical dimensions.
 
-Changes since v7:
-- In patch 5, enable raw mode before registering the touchpad on first
-  connection. Sashiko pointed out that an error could otherwise leave
-  an unusable input device visible to userspace.
-- Try to restore mouse mode on an enable timeout or registration
-  failure. Keep the existing input device across wireless reconnects.
-- Patches 1 through 4 are unchanged.
+This is an AI-assisted patch.
 
-I tested the v8 backport on a K400 Plus (WPID 0x404d) with a Unifying
-receiver on Arch Linux 7.3.11. I plugged in the receiver with the
-keyboard off. When I switched it on, the touchpad registered separately
-and native gestures worked. Gestures resumed after each of three
-keyboard power cycles with the receiver plugged in. The keyboard
-battery reported online after testing.
+Signed-off-by: Dmitriy Geels <dmitriy.geels@gmail.com>
+---
+ drivers/hid/hid-logitech-hidpp.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Stub tests exercised initial setup, protocol errors, timeouts,
-registration failure, rollback, retries and reconnects. I used Codex
-for implementation and testing.
-
-v7: https://lore.kernel.org/linux-input/20270101170158.143198-1-dmitriy.geels@gmail.com/
-
-Dmitriy Geels (5):
-  HID: logitech-hidpp: round touchpad resolution to the nearest unit/mm
-  HID: logitech-hidpp: skip touch reports without an available MT slot
-  HID: logitech-hidpp: publish delayed input after registration
-  HID: logitech-hidpp: propagate touchpad slot initialization errors
-  HID: logitech-hidpp: add native touchpad support for K400 Plus
-
- drivers/hid/hid-logitech-hidpp.c | 268 +++++++++++++++++++++++--------
- 1 file changed, 204 insertions(+), 64 deletions(-)
-
-
-base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
+index 573ba7055a0c..545faf334bb3 100644
+--- a/drivers/hid/hid-logitech-hidpp.c
++++ b/drivers/hid/hid-logitech-hidpp.c
+@@ -2311,8 +2311,8 @@ static int hidpp_touchpad_get_raw_info(struct hidpp_device *hidpp,
+ 	raw_info->area_range = params[5];
+ 	raw_info->maxcontacts = params[7];
+ 	raw_info->origin = params[8];
+-	/* res is given in unit per inch */
+-	raw_info->res = get_unaligned_be16(&params[13]) * 2 / 51;
++	/* Convert dots per inch to the nearest integer units per mm. */
++	raw_info->res = DIV_ROUND_CLOSEST(get_unaligned_be16(&params[13]) * 10, 254);
+ 
+ 	return ret;
+ }
 -- 
 2.98.0
 

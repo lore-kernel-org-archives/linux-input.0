@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.32.119.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.184.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798813177;
-	b=MvOdKdD11EVRNSXwt8Td+57MUGoEtO9GO6J7tUEo68f1ovqzuafAh7zGJ8PPSVPAYsfu
-	 wr+MKATvN0qFf8T9Tdn1k9x1BmWgTH1friCbX0WGNDS1tHPjoBCoeXPaoDxYAjud6558H
-	 xh+YZROavCq76byTTM8ljKgbs3jn7qI7j9kuSvdO2Xpmc6g7MPqUi8r/udjBFnT+R19aD
-	 CPrKwDv9eEfcMzcZOKs4JvfVJGF1l7Q3OAeEwkHNhANmDFdBF8AU6WIoJv1/3uZ/KdztB
-	 Awsuerc3+BR7GpbQPOeEQNCZeH16jtmC+Xm4JTxMpER2vmyaHVXbP2smlaGXwK8kaFQ==
+	t=1798813178;
+	b=ctKNPeiOdWl2CJlKtK4VBtXPFxnvib5Q+35/jWBiWuOSOGK5E6sSEuRoZYkCQR0t+YBy
+	 fGMV8nK20TxIBKNvpcxOADboiatNMqMfo7IMuaBy5BXZuzVtTuthcuDki6hbZvqQL9rHd
+	 F/Yq27RTXwgfEBWY+skCe0r4xV8UxCKIm7QsV/nRik7Lmyqj/UwFdGr7bRRtxIBJGBInU
+	 z/W/6kLjIuOt8b9NIH5PHIBhKr9gdstpzvCJraFKKNVY5OgImARBSK2VHtOk53J5/0Srs
+	 03HDUPADqOepxEefDfgKrFb/MVlBS6Q7Qh35GyyvPksSGDCm/qZ9zmVKRGRsEHUFFUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798813177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813178;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
 	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=LvKz5oyYETp39FLeyfjuWcv34hw1va3JuEhwl++8nCo=;
-	b=jWAH1Dm/E7mMNIO6L/f5DYUMWhS2+gGq0SJqcycBWfys6jWHCwQO+QkAyaYI1gBqj6xo
-	 Oamp0HKVOlrMm+jWjek+JR+htwKgT2m5RrXEv9O06JF65zpKtOSb0CudkEUihVh26Btsj
-	 EyPFZONpFxc9+4N0sOxGtXWnDKT7xfBIbsW8DrgCqMuizPsn6BX4M3O09kULzNaPA2ZUP
-	 n5AhwNwhI2vkrBy4cfKvQY1XrA1HQhO1yca696ceZenz/f/u0AeQNoyK1+1GM0xkbvzmW
-	 J5SeXdxYifoHN27uXZRzhyy9GLsm2k9MylNyrOVDa2UDf0id1m/0RqveBb7bBGZ/ojw==
+	bh=saqowy+DBqK2ZVLtAh3BY6SPSkTAxtrKiyezY5qdVtI=;
+	b=mvwsm0XfPuccdI5AOZzF8qjMD8FBfvitWugNbHPjgoHMaQaWgR6rgEiaEKrbicy0x0sq
+	 zer/X96C4hsF+I3raHOxBwsy5dZXPp614oe1FJzKzHLTp8xQxJd6wjEWrinW+Z+MMPzIL
+	 PYUzWd2o/gVlloL+9WM1oVsWRjWaYReE5T+9Jw2+yq+Rgnel5lKcbGmOpkVuSsn0mIZqB
+	 DjEtzCc48LiErylARsC9I66j6fnVDdDjEPqur+E2MSjV56NGuIkJKC7wFV93/40I7ej7K
+	 Pjn0T+h43XeHXlsqch6Rbn1dDIPgcMqo+ZkJOSFXduE9zoj5615sRjtZS5jDmmQvk8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axos-project.com;
 	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=178.32.119.138
-Received: from 6.mo583.mail-out.ovh.net (6.mo583.mail-out.ovh.net [178.32.119.138])
+	arc=none smtp.remote-ip=87.98.184.141
+Received: from 9.mo561.mail-out.ovh.net (9.mo561.mail-out.ovh.net [87.98.184.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78445606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EFC606A68F
 	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 14:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78445606A691
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70EFC606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director4.ghost.mail-out.ovh.net (unknown [10.110.0.134])
-	by mo583.mail-out.ovh.net (Postfix) with ESMTP id 4k15Xv6wzXz5vwP
+Received: from director4.ghost.mail-out.ovh.net (unknown [10.110.43.105])
+	by mo561.mail-out.ovh.net (Postfix) with ESMTP id 4k15Xv5vfnz5vv0
 	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 14:19:27 +0000 (UTC)
 Received: from ghost-submission-5ff4cb4fd7-94qxv (unknown [10.110.58.234])
-	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id B376EC24E7;
+	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 2CF68C22FB;
 	Fri,  1 Jan 2027 14:19:27 +0000 (UTC)
 Received: from axos-project.com ([37.59.142.96])
 	by ghost-submission-5ff4cb4fd7-94qxv with ESMTPSA
-	id 05kaO+61N2uhWwYA2SdpGw:T2
+	id 05kaO+61N2uhWwYA2SdpGw
 	(envelope-from <ardox@axos-project.com>); Fri, 01 Jan 2027 14:19:27 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-96R001d9dc3037-164e-4511-86b9-9464e484bd56,
+Authentication-Results:garm.ovh; auth=pass (GARM-96R001284c8fa5-76b7-4cec-bc6d-d76732c76ec8,
                     C0AE4B5A74269D7861B7958D6CE7F1C8C7669332) smtp.auth=ardox@axos-project.com
 X-OVh-ClientIp:78.123.62.154
 From: Adrian Arjoca <ardox@axos-project.com>
@@ -53,12 +53,10 @@ Cc: linux-input@vger.kernel.org,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Adrian Arjoca <ardox@axos-project.com>
-Subject: [PATCH v4 1/5] HID: hid-sensor-hub: Refactor sensor_hub_raw_event() for readability
-Date: Fri,  1 Jan 2027 15:19:35 +0100
-Message-ID: <20270101141939.61434-2-ardox@axos-project.com>
+Subject: [PATCH v4 0/5] HID/IIO: Support Shinetech ASUS HPD sensor and harden hid-sensor-prox
+Date: Fri,  1 Jan 2027 15:19:34 +0100
+Message-ID: <20270101141939.61434-1-ardox@axos-project.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20270101141939.61434-1-ardox@axos-project.com>
-References: <20270101141939.61434-1-ardox@axos-project.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -69,187 +67,93 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 13109697040320555754
+x-ovh-tracer-id: 13109697043127462634
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGlg5tQQtGrs/N5YVU0wAZoS7LybuhxEoNSTIBCgoBhGaLosiW8+Zrs1fJY7GMEnUlxM5H7QJ2ifx3Kkdtx8PI1m2qa+QNjTaZbLaQtif4PJwTcFnEyGj8hkPm6qR5J+ZkwqHCTEqcWjJEgrAeoVFZFdEXfjr+yV+f3DiwTo9co37pJwinbWw43D9tMpKpg5zQHU8rAyBJkvcgHWgjIVHGMU0prV7hk3aWuMFp0hfgwJ9yv4C4w0mo61aOHS0q6E340w/9SsPRs0UmyC3TFeh14y+RYvHR2uK+XrrPo65j7c6d3jGZrTLnETLGVQwiu4y91Bxo9u805QfZW8SH+5HEARk9WP3yO6mXTZpK40HaPWAg6kfYupHHMojZBk7+AtoN5x9/EAe1gpmhstQ3++7S7gmoFsuyXIleu8EX5iLWPwCOxZR19rP/gSfgQMRJdIyqB/A5gekZnLJETseEHW1ELwN33aWmEjO3sONZw/zS3I8S1ayCa2aQcjINddfvJqJ6Q4yWx+KHCDN1KyR5rBNXEy7oaTevFVQ67f6yOm5zkZms149KC+Yb2loV6aX9qP8GbEF21MF1kLb2w/CZG1qMwFcN0QKu8jEG7x90DdllQoAyh89QK6P8HwgKCrzeaEuzKuQZpxM/AZxE3Tmx0FEO6ooOCPNugmAPLj6hTZMkY+A
-DKIM-Signature: a=rsa-sha256; bh=LvKz5oyYETp39FLeyfjuWcv34hw1va3JuEhwl++8nCo=;
+X-VR-SPAMCAUSE: dmFkZTGcR+lxcFPChHS2VlPcHXIv8REg90AJ+vGvKBsJqQaJY7AY5RRj1Qc+Hke+BYrzQsl6+zz29dzC4/YXBhp+LnMPsq4e2zDUxus2x997VotpU5MCra7e8rIVUTrSvUfi/Lremi9eZ9+amAykNoI3R+j7gK5twa6itZMz8oTN6d5+YMuH+0xDDGCLAqB3xYVBfqGOvGnNy2IqTZHvNdQ3cums61cAEwmYjZa2qxDIIuB1n+7qPRXsddg5njzugdVXg0gkYb5ZEAR8/7f3xmuiL8QUDdmACsSssPkG6x2dsTNI1LcuLW0KfrEji9u6SDlkO1tajemcg3aVdesUtb5jr+wrRR6uZi0y8pvPffEqbB8Z5EpelZlUNZGZpyOsP9+wVCAFCEAvR8Z/kQObOmqGw5y1AbtfOklYurdIKzG3aubO9ode1sr7aqgYLHX9DJO/dx2Fe0aqWcUwOXpdYK/VdXZmqsBFVfwotRxrq0RVHTKxndrgnGT+N6373w+ctL1ODQt3sp/ooqgjgSxtcrhybmtCD1Mccj6wHagEEAcTfWoKMdZMomrUCj+McQpgGiCkde5j6EqG5/PMBfNr2NqByKL0lDUPdhq2v47GyezIbtc7YnSCNeIRHRTIy0b3O1DnIet2ogun3+nLasTf6huuW72dBbjqfb62b1h4Mljl4Do0zw
+DKIM-Signature: a=rsa-sha256; bh=saqowy+DBqK2ZVLtAh3BY6SPSkTAxtrKiyezY5qdVtI=;
  c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798813168; v=1;
- b=PuOCQ73SCHid4je3IlPzFd7ayvSS8/GlS2dyelpq7oeuHBZXxk8BxcIOfIrxDdYEh7+2nCdF
- OX63owEzNUMziy9xU3fenjolGFIfFMVjBxkk/qvTLrBSRYqiXshUIan4ADQjA6M8j7JIi425ljA
- pYHgwOb0cK866HiHU2sn3qt/CxQI68QIgDPD/Lryq0dMkoLE57Z3S8+ZT9rKdVeFs8ZQX+8j9AJ
- pZZDIO+uFVTsJM1IUm6IUmNxbAe6NzeEIqCNFwdep/ghBhCMcgpehewtJX5KLxNq1AZzWE5NKqz
- iYF3qUodIwqvkndmPQ8FWIZ6og5YC3YdNf46pzfmBbong==
+ t=1798813167; v=1;
+ b=FQZfglSSt2ZIBBWyIRYADsQ1ILJEnKb0unPkwhIAWnWwZqAQQ/jZCemNiSZY6II3TvdGRBGW
+ N+NYP2Hbfa4/R6tpLxLYS0o1DVq4GZEYm/3vrgxuiB1/LDsm449qJ+tymEkX7yFWoi4v5BvNPGG
+ 6aNY22ZU25Wnl3foYP4xznopy3z4U3iczt8jPfjhPxcwf2eRZ21admwXC+ipcC4C3Lx/Qln/Bmg
+ pqISLKeJOPJwm6CcJsolH2mC5k78uyBFXhFxK0gTKliteXo8WiGd17jxtj+KyecXh0M8WO35Okx
+ 7361ibG/otW7JocRQ4RTrwZbzeDbkwBD+U2OexNTVDj9A==
 
-Factor pending field handling out of sensor_hub_raw_event() into small
-helpers, introduce a local field pointer, move the report buffer pointer
-advance into the loop increment, and invert the capture_sample check to
-reduce indentation.
+This series enables Human Presence Detection (HPD) on laptops equipped
+with the Shinetech ASUS FHD webcam sensor hub (3277:0059), such as the
+ASUS Zenbook S 16 (UM5606GA), and fixes several general issues in
+hid-sensor-hub and hid-sensor-prox uncovered during bring-up:
 
-No functional changes intended.
+1. Refactor sensor_hub_raw_event() into smaller helpers (no functional
+   changes) as a precursor to the Ordinal 1 / NullState fix.
+2. Filter HID NullState out-of-range sentinels and fall back to Ordinal 1
+   fields when top-level fields report zero/invalid values.
+3. Patch the 0-based enum logical bounds in the Shinetech 3277:0059 report
+   descriptor to match its 1-based firmware values.
+4. Handle signedness and alignment in hid-sensor-prox, and expose a
+   per-channel nodataval sysfs attribute (in_proximity*_nodataval /
+   in_distance*_nodataval) for HID NullState sentinels.
+5. Expose human presence transitions as standard IIO threshold events
+   with userspace enable and threshold value controls, preserving and
+   restoring the configured threshold across suspend/resume.
 
-Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
----
- drivers/hid/hid-sensor-hub.c | 126 +++++++++++++++++++----------------
- 1 file changed, 69 insertions(+), 57 deletions(-)
+Changes in v4:
+- Split Patch 1 (hid-sensor-hub) into a pure no-functional-change
+  refactor precursor (Patch 1) and the Ordinal 1 / NullState fix
+  (Patch 2), applying style feedback (for-loop scoped index variables,
+  removing redundant pending->status check, using up to 100 chars where
+  wrapping hurt readability).
+- Patch 3 (Shinetech 3277:0059 report fixup): unchanged.
+- Patch 4 (hid-sensor-prox NullState): drop silent clamping to 0 /
+  logical_maximum; normalize out-of-range NullState values to a
+  deterministic per-channel sentinel and expose it via
+  in_proximity*_nodataval (documented alongside in_distance*_nodataval
+  in Documentation/ABI/testing/sysfs-bus-iio).
+- Patch 5 (hid-sensor-prox threshold): drop the hardcoded 1200 mm default
+  threshold; expose human presence transitions as IIO threshold events
+  (IIO_EV_TYPE_THRESH / IIO_EV_DIR_EITHER) with standard userspace
+  enable and threshold value controls, while keeping PM suspend/resume
+  restoration of the userspace-configured threshold.
 
-diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
-index 6470a290e..9ef69c7be 100644
---- a/drivers/hid/hid-sensor-hub.c
-+++ b/drivers/hid/hid-sensor-hub.c
-@@ -519,6 +519,54 @@ static int sensor_hub_reset_resume(struct hid_device *hdev)
- 	return 0;
- }
- 
-+static void sensor_hub_append_pending_chunk(struct hid_sensor_hub_device *hsdev,
-+					    const u8 *ptr, int sz)
-+{
-+	struct sensor_hub_pending *pending = &hsdev->pending;
-+	u32 avail, copy_size;
-+
-+	if (pending->index >= pending->max_raw_size)
-+		return;
-+
-+	avail = pending->max_raw_size - pending->index;
-+	copy_size = clamp(sz, 0U, avail);
-+
-+	memcpy(pending->raw_data + pending->index, ptr, copy_size);
-+	pending->index += copy_size;
-+	if (pending->index >= pending->max_raw_size) {
-+		pending->raw_size = pending->index;
-+		complete(&pending->ready);
-+	}
-+}
-+
-+static void sensor_hub_store_pending_value(struct hid_sensor_hub_device *hsdev,
-+					   const u8 *ptr, int sz)
-+{
-+	struct sensor_hub_pending *pending = &hsdev->pending;
-+
-+	pending->raw_data = kmemdup(ptr, sz, GFP_ATOMIC);
-+	pending->raw_size = pending->raw_data ? sz : 0;
-+	complete(&pending->ready);
-+}
-+
-+static void sensor_hub_process_pending_field(struct hid_device *hdev,
-+					     struct hid_sensor_hub_device *hsdev,
-+					     const struct hid_field *field,
-+					     const u8 *ptr, int sz)
-+{
-+	struct sensor_hub_pending *pending = &hsdev->pending;
-+
-+	if (pending->attr_usage_id != field->usage->hid &&
-+	    pending->attr_usage_id != field->logical)
-+		return;
-+
-+	hid_dbg(hdev, "data was pending ...\n");
-+	if (pending->max_raw_size)
-+		sensor_hub_append_pending_chunk(hsdev, ptr, sz);
-+	else
-+		sensor_hub_store_pending_value(hsdev, ptr, sz);
-+}
-+
- /*
-  * Handle raw report as sent by device
-  */
-@@ -534,8 +582,6 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
- 	struct hid_collection *collection = NULL;
- 	void *priv = NULL;
- 	struct hid_sensor_hub_device *hsdev = NULL;
--	u32 copy_size;
--	u32 avail;
- 
- 	hid_dbg(hdev, "sensor_hub_raw_event report id:0x%x size:%d type:%d\n",
- 			 report->id, size, report->type);
-@@ -549,66 +595,32 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
- 
- 	spin_lock_irqsave(&pdata->lock, flags);
- 
--	for (i = 0; i < report->maxfield; ++i) {
-+	for (i = 0; i < report->maxfield; ++i, ptr += sz) {
-+		struct hid_field *field = report->field[i];
-+		u32 sample_id;
-+
-+		sz = (field->report_size * field->report_count) / 8;
- 		hid_dbg(hdev, "%d collection_index:%x hid:%x sz:%x\n",
--				i, report->field[i]->usage->collection_index,
--				report->field[i]->usage->hid,
--				(report->field[i]->report_size *
--					report->field[i]->report_count)/8);
--		sz = (report->field[i]->report_size *
--					report->field[i]->report_count)/8;
--		collection = &hdev->collection[
--				report->field[i]->usage->collection_index];
--		hid_dbg(hdev, "collection->usage %x\n",
--					collection->usage);
-+			i, field->usage->collection_index,
-+			field->usage->hid, sz);
-+		collection = &hdev->collection[field->usage->collection_index];
-+		hid_dbg(hdev, "collection->usage %x\n", collection->usage);
- 
- 		callback = sensor_hub_get_callback(hdev,
--				report->field[i]->physical ? report->field[i]->physical :
--							     report->field[i]->application,
--				report->field[i]->usage[0].collection_index,
-+				field->physical ? field->physical : field->application,
-+				field->usage[0].collection_index,
- 				&hsdev, &priv);
--		if (!callback) {
--			ptr += sz;
-+		if (!callback)
- 			continue;
--		}
--		if (hsdev->pending.status && (hsdev->pending.attr_usage_id ==
--					      report->field[i]->usage->hid ||
--					      hsdev->pending.attr_usage_id ==
--					      report->field[i]->logical)) {
--			hid_dbg(hdev, "data was pending ...\n");
--			if (hsdev->pending.max_raw_size) {
--				if (hsdev->pending.index < hsdev->pending.max_raw_size) {
--					avail = hsdev->pending.max_raw_size - hsdev->pending.index;
--					copy_size = clamp(sz, 0U, avail);
--
--					memcpy(hsdev->pending.raw_data + hsdev->pending.index,
--					       ptr, copy_size);
--					hsdev->pending.index += copy_size;
--					if (hsdev->pending.index >= hsdev->pending.max_raw_size) {
--						hsdev->pending.raw_size = hsdev->pending.index;
--						complete(&hsdev->pending.ready);
--					}
--				}
--			} else {
--				hsdev->pending.raw_data = kmemdup(ptr, sz, GFP_ATOMIC);
--				if (hsdev->pending.raw_data)
--					hsdev->pending.raw_size = sz;
--				else
--					hsdev->pending.raw_size = 0;
--				complete(&hsdev->pending.ready);
--			}
--		}
--		if (callback->capture_sample) {
--			if (report->field[i]->logical)
--				callback->capture_sample(hsdev,
--					report->field[i]->logical, sz, ptr,
--					callback->pdev);
--			else
--				callback->capture_sample(hsdev,
--					report->field[i]->usage->hid, sz, ptr,
--					callback->pdev);
--		}
--		ptr += sz;
-+
-+		if (hsdev->pending.status)
-+			sensor_hub_process_pending_field(hdev, hsdev, field, ptr, sz);
-+
-+		if (!callback->capture_sample)
-+			continue;
-+
-+		sample_id = field->logical ? field->logical : field->usage->hid;
-+		callback->capture_sample(hsdev, sample_id, sz, ptr, callback->pdev);
- 	}
- 	if (callback && collection && callback->send_event)
- 		callback->send_event(hsdev, collection->usage,
+Changes in v3:
+- Patch 3: Clamp out-of-range NullState readings to attr->logical_maximum
+  for HID_USAGE_SENSOR_HUMAN_PROXIMITY (keeping 0 for HUMAN_PRESENCE and
+  HUMAN_ATTENTION) in both prox_read_raw() and prox_capture_sample(), and
+  update the commit message accordingly.
+- Patch 4: Use pm_runtime_force_suspend() and pm_runtime_force_resume()
+  for the system sleep PM callbacks to avoid redundant suspend/resume on
+  already runtime-suspended devices (keeping the runtime PM callbacks
+  separate since pm_runtime_force_*() are system-sleep helpers).
+
+Changes in v2:
+- Drop the pending buffer locking patch (already addressed by Lee Jones's
+  "HID: sensor-hub: Serialise synchronous read teardown under data->lock").
+- Add Fixes tag to the Ordinal 1 / NullState patch and restore block
+  comment formatting in hid-sensor-hub.c.
+- Clarify in the commit message that out-of-range NullState readings are
+  reported as 0 in IIO read_raw and buffers.
+- Use guard(mutex), devm_mutex_init(), dev_dbg(), min(), early returns in
+  PM callbacks, and express sub-meter unit resolutions in mm in
+  hid-sensor-prox.c.
+- Use full legal name in From and Signed-off-by.
+
+Adrian Arjoca (5):
+  HID: hid-sensor-hub: Refactor sensor_hub_raw_event() for readability
+  HID: hid-sensor-hub: Support Ordinal 1 fallback and filter NullState
+    values
+  HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD
+    sensor
+  iio: light: hid-sensor-prox: Handle signedness, alignment, and expose
+    NullState nodataval
+  iio: light: hid-sensor-prox: Expose presence as IIO event with
+    threshold controls
+
+ Documentation/ABI/testing/sysfs-bus-iio |  13 +
+ drivers/hid/hid-sensor-hub.c            | 362 ++++++++++++++---
+ drivers/iio/light/hid-sensor-prox.c     | 505 +++++++++++++++++++++++-
+ 3 files changed, 807 insertions(+), 73 deletions(-)
+
 -- 
 2.56.1
 

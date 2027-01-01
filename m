@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823866;
-	b=AKimxUQgyP+0sLZJLa2ofq0u0ImdeDwS5rpPtm/Unw1xHjOP7oMWHt2raoaKs4s0Ja+Q
-	 TDt/EkZJpihIKnyrFYulLiLpUprsGL8hpDifNoBpelZTk1enkE183WshA0H6Du0bG6AE9
-	 B0O3ubCtdATG+qbmvuBzCZxRo6MK2maHssuJEmvAxi3imIhVr36tuR/VCgpTzzEF49D8R
-	 Tyh/yhlKp5zhefG6MWFPYbiM0Xpw+yEadxrQy4ma78OaWCE3t1geslLUx50HO5db29oMP
-	 zCeFa2iAV1zOM6iW4+sLU/f89MPpAl8U6v35BRvGReD5TOSumk5/0YWskkSPe9A1Z0w==
+	t=1798828521;
+	b=onRoQZAHhTlf7yGa+SHuqOqhrTvXNIxY7f0hTaWAHHzB2FZRszCvGoLuGiCYR0TFh508
+	 NIRay0mZjIewtK/q0XNMlbgySa2txyK8vel0kVqmX2EvQV5tsomGwSh8sSoOs3Mh52zmt
+	 5fqj5z1SsHyv0LuSI0rIELMvObPd0Mk7wB0pkjo+wNhVLaOqP68FOb/273Zfpkg1ykHBI
+	 9F48VvTRAveGcoRwmWnCeVu7QICEVm06RvFVkgoYGi0VLzYdEoqVGQxi2rA4evyvQkW7k
+	 j7KLBUgN8ji2DuKjFOva0Kd6O3/LFILhF2BmI1zRqWeSho4EfW7NWPE8nzIlo+YfWpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823866;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FjtyyV7rx3tPKcX3AZYmve1q9rfGoJNGu7cHNLagl70=;
-	b=2dR5OfuNb+gj2cSioxiuN/Hb0SJBkYjvYIpCBwr6A2Ee4Bk3zKar2LtXno/O7o4z5yNy
-	 LEQEEq2H2EZUw1ykCkpetrf1FztkfzfSmNP/jYjE+YZgdZLdNRNGlIxNfqeyIPoyaLA/x
-	 KfweBL5EyuWpwMEJIRXigwn7W0/AcP6vDGRpUjIS+Dwe+oEHU9yRWrw/W4MUJdgHnpFk+
-	 EFurrXcqSUnPRPv+4uXT1vkBgI4UcJpx/EexFbafd4lcUuUbF5AFkknD+BDPYj92c7azZ
-	 +7SBgX2V1G6+i1n1Lanqnm7LBbv/c5+e0ICs8nbFZ99oXIBn8qE9B98eqMhkLK87gWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798828521;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e135m14lo/OmpvX5oRM7uTRZ1PeSpvv4+Krt2+LMy5g=;
+	b=TY2Mx76monSIQyk8GyPYXpteGmrywwTBTbSx5B//vREW6IACxC6T/62Qn6DPLRddgbxe
+	 E7brUUmPTgmXt7eFfi32h8doIRVgtf16ikLY/76DvY3wJ3WQM1TkRNchevI6bBIXbc/ZJ
+	 ywacOYZVk683/oq3f+Ra+RBVHiquMMIFEV2LyEch8ZJrHHc55Ncw/L+lvia+ZBKQaeRfi
+	 4VZ73A71zdkG2WmFBhGq+YkR42cF7QUfN8eDjCCmfP1BbH149AlFDbIyLGFIB6ct9KWPa
+	 y19KZcwL+VWsxOw8HEUZfrOUzaTI2kF48Q/bcoBvMH6wWDYKKHCAMtqc15xyEG136Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKKmu4gf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VvPo89s6;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE28606A31F
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 17:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6552A606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 18:35:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6552A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKKmu4gf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E3761F000C4;
-	Fri,  1 Jan 2027 17:17:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798823866;
-	bh=FjtyyV7rx3tPKcX3AZYmve1q9rfGoJNGu7cHNLagl70=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GKKmu4gfsoaEBglhL/5BLCUHFdPLYYdr9GqWpwht4GRkZnDH0mTgxOac4YITPwoBr
-	 Fm9C4IBWrbiiCpJOdnDr7ZcrxXupCTV0DZlpgbG1oyj8F1b9kijJ5MIbE8CGy5ZZAG
-	 L5ZzO9750NIIvkuo6UxLYkiWALlaXQ6WT4JigTnVhC4YBAXeeyZu6r2+1Y9mDsbEZn
-	 TKFYnYSjo1MSdoBdiw7HmLqUF9nbwwJdAC7rYvKpUQm00gSUGlsCSgjbyz+3ZEufcd
-	 eC59YDC4nf4H+qPFeRVr4hbpMgfe7LwOVKnSjHF70tjcmMXjmh3h/vvH0VL6ORtvht
-	 gSQ4U0XvS29Iw==
-Message-ID: <sashiko-outbox-294882@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 5/5] HID: logitech-hidpp: add native touchpad support
- for K400 Plus
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitriy Geels" <dmitriy.geels@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20270101170158.143198-6-dmitriy.geels@gmail.com>
-References: <20270101170158.143198-1-dmitriy.geels@gmail.com>
- <20270101170158.143198-6-dmitriy.geels@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VvPo89s6
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so30234535e9.2
+        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 10:35:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798828520; x=1799433320; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e135m14lo/OmpvX5oRM7uTRZ1PeSpvv4+Krt2+LMy5g=;
+        b=VvPo89s6wECvrTo+3optpwdKdaMUq1Y8efVXf0UZr+sljz2DZ4P0M1idPANqa4fvO5
+         4z9SdHaMaBIZLp701RRx4kTyFmDuRBh2C9GJU2umePyntUZ7zu82qb4UDdVg3RReUO9T
+         /zzGLikH4tJ7SuZE+l1FSJL3h8BuL8SBqgNYAtSueCBr3KN2C/Wm1VMx9a6LSBzwl3DC
+         dxE+qHd9Li0YlHBxiK3ZB0vlp+BxRjELQq2uAAhtrg3QVA51ILa8ZC5pxaj4lWkyxRxr
+         NKAjNS/b/rTlq/zQ63DsG9RkqEijx1cAAhVII7pwaKK6NoAk/iXrsubvgcAdUxYWzOer
+         zUxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798828520; x=1799433320;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e135m14lo/OmpvX5oRM7uTRZ1PeSpvv4+Krt2+LMy5g=;
+        b=DswGRKicrsSHpE3sF0gSAAVjvYztBhPk57rWuK85J92i+ZEvEt/+b828nHr1JoL9/0
+         9ndVm7TE5vTl8jh5WPjAm7bKvMkH9GMXTJWxuZ5rMG1pq1aNaKhCLGwsZ5HwcIHNl8Sk
+         JAbcL2zCs82w0UNVuH1KaS/sPubDWZ3nR0lSlXxmXsCxJwUURD/J1fl1kBDHAegFpEy2
+         90dmQRyPkjBpwBoSiIcq8M4uCjF1341RcPEs8KMQ2SfZEpQmBsIPPc9G+4edXUjxsVHH
+         6Z+GUwQfeqqryvjPmArCAjXzjXojfWGu33T545HhKvUvclku+88FMYI678fkcGem0OkF
+         LZbA==
+X-Forwarded-Encrypted: i=1; AL+hErE5TaxfD2tCwE5FdKYT85rFhQi3zRy45oYfnWMsgWg7nqn0Za6YRTNGrwzNacG3Xzkad4EmlZZzD22jZw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiWEjSfn9W35FB71F0KCv15ZZtPxRdza9afZzbwtQ09JyVFssb
+	q7NiH6FQBqor3ZE47MEDnjBbjUxZhtpmSdglbYqHUJWF2isWRLWM6WDn4WVL2KG37x8=
+X-Gm-Gg: AZFdTZd4uRVfkSQvMaDL0qoEh74T8B0Bd/dCV6g1qjMs8VXN9JiZCdy7yoJbnT38U88
+	36HglS9lc75yAaZbbihzRa0wm93vuUSU9FJZ0qBnbRGIQW1JAGJvYjosl6Bme+YkiyinX2JqYA1
+	V1pbVZOPgd0h3jIhmAWuMJUMH2KMc7LFfj/x2g4QG0sZUiYZ/LuHA/BlNpDTpLqE9GxeiCWy23w
+	BYFeDlwBvWvDDo6AUzg8VrDgZVw4PIl8pSHtd1jLMayqJYIh+KiKeYfgnGsWho6MwEHvnnQw34B
+	SfT7F31glMBsGaKhUJjExVhBIn7HUc0Pv+wQW6nKeel7Ijt/oOrHiz42WgEF1H1PGOxVAgSGQL6
+	Y5ZFthvVRTm31DmNwR4YILrxC2wooH5e17KqkTR7/BDxkDVb+4BF8FtEycFU85iP1vLYjcANnj+
+	fiJnDqXagAV6NSVqM3TFs3C5f1RVAORouGXjhqUGnq2u9MlgkKSACnjzyJr7ZTMR5GQxQSC9qVO
+	kdmvt9kUI4K0hcLAQlBaV3dZ974/SAF5BvN74Mwoa259oumRZU/Zec+aWvOIXIq9vywHRC/YeJq
+	VcsNieUNElFEyVv8/bB2o6W/Wa9AQcOJJrKFFjVrjZOB7CDY7q4bN+kGSI7wPalRibdeAogD5qI
+	GxEqwPBhltIKIkBimGoU8MQ1CSos=
+X-Received: by 2002:a05:600c:4ed2:b0:4bd:acdd:b37e with SMTP id 5b1f17b1804b1-4bdcf8c6ademr501362655e9.35.1798828519500;
+        Fri, 01 Jan 2027 10:35:19 -0800 (PST)
+Received: from dmig-l13.lan ([2a02:2455:ffd8:3900::c9b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1280600905e9.2.2027.01.01.10.35.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 10:35:19 -0800 (PST)
+From: Dmitriy Geels <dmitriy.geels@gmail.com>
+To: jikos@kernel.org
+Cc: bentiss@kernel.org,
+	hadess@hadess.net,
+	lains@riseup.net,
+	rydberg@bitmath.org,
+	linux-input@vger.kernel.org,
+	dmitriy.geels@gmail.com
+Subject: [PATCH v8 0/5] HID: logitech-hidpp: native K400 Plus touchpad support
+Date: Fri,  1 Jan 2027 19:35:12 +0100
+Message-ID: <20270101183517.177324-1-dmitriy.geels@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,82 +99,45 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 17:17:45 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] HID: logitech-hidpp: k400_plus_connect() registers input
-  before raw mode
---
+The K400 Plus reports up to two contacts through HID++ TouchpadRawXY.
+Expose a separate touchpad for userspace gesture handling and keep
+the keyboard and physical buttons on the original input device.
 
-commit b48466bd19bde156dbe58d44dd39decd1d444f5a
-Author: Dmitriy Geels <dmitriy.geels@gmail.com>
+Changes since v7:
+- In patch 5, enable raw mode before registering the touchpad on first
+  connection. Sashiko pointed out that an error could otherwise leave
+  an unusable input device visible to userspace.
+- Try to restore mouse mode on an enable timeout or registration
+  failure. Keep the existing input device across wireless reconnects.
+- Patches 1 through 4 are unchanged.
 
-HID: logitech-hidpp: add native touchpad support for K400 Plus
+I tested the v8 backport on a K400 Plus (WPID 0x404d) with a Unifying
+receiver on Arch Linux 7.3.11. I plugged in the receiver with the
+keyboard off. When I switched it on, the touchpad registered separately
+and native gestures worked. Gestures resumed after each of three
+keyboard power cycles with the receiver plugged in. The keyboard
+battery reported online after testing.
 
-This commit adds native multitouch touchpad support for the Logitech K400
-Plus by registering a separate input device and enabling HID++
-TouchpadRawXY reporting, while keeping the keyboard and physical buttons on
-the original HID input.
+Stub tests exercised initial setup, protocol errors, timeouts,
+registration failure, rollback, retries and reconnects. I used Codex
+for implementation and testing.
 
-> diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-=
-hidpp.c
-> index 0fc8ca4618fe8..7570a0b6a1577 100644
-> --- a/drivers/hid/hid-logitech-hidpp.c
-> +++ b/drivers/hid/hid-logitech-hidpp.c
+v7: https://lore.kernel.org/linux-input/20270101170158.143198-1-dmitriy.geels@gmail.com/
 
-[ ... ]
+Dmitriy Geels (5):
+  HID: logitech-hidpp: round touchpad resolution to the nearest unit/mm
+  HID: logitech-hidpp: skip touch reports without an available MT slot
+  HID: logitech-hidpp: publish delayed input after registration
+  HID: logitech-hidpp: propagate touchpad slot initialization errors
+  HID: logitech-hidpp: add native touchpad support for K400 Plus
 
-> @@ -4499,6 +4554,51 @@ static struct input_dev *hidpp_allocate_input(stru=
-ct hid_device *hdev)
->  	return input_dev;
->  }
-> =20
-> +static int k400_plus_connect(struct hidpp_device *hidpp)
-> +{
-> +	struct wtp_data *wd =3D hidpp->private_data;
-> +	struct input_dev *input;
-> +	int ret;
-> +
-> +	if (wd->input)
-> +		return wtp_enable_raw_mode(hidpp);
-> +
-> +	ret =3D wtp_get_config(hidpp);
-> +	if (ret)
-> +		return ret;
-> +
-> +	input =3D hidpp_allocate_input(hidpp->hid_dev);
-> +	if (!input)
-> +		return -ENOMEM;
-> +
-> +	input->name =3D "Logitech K400 Plus Touchpad";
-> +	ret =3D wtp_populate_input(hidpp, input);
-> +	if (!ret)
-> +		ret =3D input_register_device(input);
-> +	if (ret) {
-> +		input_free_device(input);
-> +		return ret;
-> +	}
-> +
-> +	/* Publish the configuration together with the input device. */
-> +	smp_store_release(&wd->input, input);
-> +
-> +	return wtp_enable_raw_mode(hidpp);
-> +}
+ drivers/hid/hid-logitech-hidpp.c | 268 +++++++++++++++++++++++--------
+ 1 file changed, 204 insertions(+), 64 deletions(-)
 
-[Severity: Medium]
-Can this leave an inert touchpad input device registered if
-wtp_enable_raw_mode() fails on initial connection?
 
-k400_plus_connect() registers input and publishes wd->input before enabling
-raw mode, and hidpp_connect_event() only warns and continues setup on error.
-If wtp_enable_raw_mode() fails due to a wireless timeout or protocol error,
-the Logitech K400 Plus Touchpad evdev node stays exposed to userspace while
-the hardware remains in mouse mode on the original HID input.
+base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+-- 
+2.98.0
 
-Enabling raw mode before registering input (or rolling back registration and
-clearing wd->input on failure) would avoid exposing a non-functional device.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101170158.1431=
-98-1-dmitriy.geels@gmail.com?part=3D5

@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798828522;
-	b=pfiZcFYuSOaW+rdIqbmI+do/6ilt+YGcntjw3XLQs3sN1UEta0/iUEQ84sRqkAbZE2pc
-	 tuad8pt78Ry/IfKR7FuATQGptEJh2E1HGOfXfTvGXnrvIXRP8RXI11GGl9HkUiwFrutHW
-	 792usvimNzt5EmuBljmV9HmhTPvqAoP9jo/4ltEV0zlYsPyKD6daTHccglPqbjKmDNbEh
-	 O8wAZICPR8z4Ao6vDVo+Oq3uPkQJQ8u5KiO1mi6tmpxr5SNS2JJkNt2MaOg3hvO8nAniz
-	 wre86HMBGrfejSAKVIuj4fmGRZSMDMG0Saz9ZC8dbfVccwqkHz3QL7X3GAz1inY4OaQ==
+	t=1798828523;
+	b=UWGWcn1BdCEbiL4K659Pg9C/Ojp/3aBS1Pz3DlzGikHxfXWQx4pdCM8cBdUaPcGOaXFs
+	 dv899DoGfZegoTZYWcg5FHqGzunndLxfNCMHtrpEljk98u2xG74/r7XAHAWaJ1eiWJBFb
+	 CqCYXZxVvqDE08/FgBdBALVxZawdu+EkSKLgQkLx7NWpR+Cqe/kwdh+RjDB5+zmWGMslE
+	 9GJQ0s6xqGl4Dq0zdYgC5gbAcTqHA7dtCY9FfoZckABLrHDZ8MWHvNJAYiznqxjHjaiXH
+	 ieSYTLxITNHTWoaSF9SbZZY2BioVepNDZUalRmjG8JlQu025Q5OPWGLMq/LE9PgmMQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798828522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798828523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NCISMyZCDBK+6NgOJ6WFXCaRPJOtM2SEBrWjXKO0hws=;
-	b=a2TqCrm+EMPAqMJ9dlmKLspzz3W6eNfIS6k64GFNu4fdUMf2S3QmBof1ZH8onwTblgbJ
-	 4gK2cZgQsNEjPl7w0iKfageWdt9hFkJo8MLCR5/j40oFGA6WVi1BcA9ERL/tE6XQ/z5ju
-	 kPn+oc66/CTfc9X5DJQ6GEPfP+CwrXiYKjrMzOigctdaJWN4J6sljgp4wgPy6L8XZ5gOB
-	 /B2zhUQwLd0D+dqItQBOQ4ikRlaI1vuVOTc+f/mYlahTpPgO+tQl3tF2/fx+3Rku8V/hk
-	 LGYtuvnamTwNPih4xmDMs+sw+7/kjPgCztSFShAC0gOgotLA+etXXHpxiep4jjPfPAQ==
+	bh=dVhIJOwnrc35ORrgq3+EwVnm0B9l5PNx5Dv2CC7rrt0=;
+	b=j3xwgDCjpHXn5lT6r2YFyuvDr6k6HkF3Q000wJphIly/pLITKs2i5NwOhFobeg3IATRz
+	 cPJFiDCJlg6Fd4bRX0uJk/tdmGf7YtvdAOJzf7xhlnLsaKnh0tM9ZdxQqnr10TUxJmK/9
+	 Wk/fL6YqramxMdN0FWgwYLrKlKqK4KP2DrMBQB+yBTURGU6UL89PtFKJbrPnp/Uo846A2
+	 IkI9RUOI26YY7MZWRLIpQLE0q73c9TUs2Rq9w7C6bgJ2hO34evZlQtBn8PlgGYYVD3cu2
+	 kOmFYK5ZePE3acnWcg+STnuRQaND284+B6ws0NuK2O4+n/0CPUa+dGd8+AUxifTsAgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLJRXHtN;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GZ3+ke6L;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7B2606A685
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 18:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F7B2606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30288606A685
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 18:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30288606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wLJRXHtN
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f15e363f36so4840056f8f.2
-        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 10:35:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GZ3+ke6L
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so52282355e9.3
+        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 10:35:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798828520; x=1799433320; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798828521; x=1799433321; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NCISMyZCDBK+6NgOJ6WFXCaRPJOtM2SEBrWjXKO0hws=;
-        b=wLJRXHtNEY4WDUZsy9A50M8ByRSheagM4AzdKsrjTAiRJEBcPqjQuYen1i9VBUHzLJ
-         EYsSgRs+Pp7Mt9PtU7ExhSP8eB4pk43NTWKVjNB+E9wNPAx6m1qPjSZug32XuXP+mh50
-         ezxO5rMlPLYc6BIhh/3WNj6AVXg9wby8OeK1Opng7HNkhvtE/DR7VYnpwsSv6E0FhRto
-         +fjbNC1EJoIs693P1DhQOa4GBFCKRLCtDuSn3dCNTAHT0ySS7Bb9W0eBV7+qHTouwEGR
-         xyPBzZI1j4QIb+Zk7thVyKX6hR1KPb0EP1W1BxHFESoHTCdXrtn4lK37+psWhxdfyaRt
-         cZyQ==
+        bh=dVhIJOwnrc35ORrgq3+EwVnm0B9l5PNx5Dv2CC7rrt0=;
+        b=GZ3+ke6LUBVB3sXFe++x/9G3n2k0W9XbkukuweK9rHJREvfwfOoNUuq1J752uQBySV
+         5j1XSKs9rGgZkVA5D+z4KwnqT9GfsuI3D0BTDgqGuOAKracjDgm/11x700m5eBWaTvX6
+         J3k8HhziW6+zcSuJp6/nJqeShtcG7unwcgz8U1w55v7OE/wIouUb/0sGxdv0q3HXAl3H
+         EMBK5gJGGtI5uyDLbNw7ODpQAW1KgdZL4Az3Q6lPNMmNYHYxz8c6rVjiMURWd+fpkwCP
+         2gq7RtQsdbY0u+noLM9HRQKmkFMEXkPo7R0HOVYw+S/idH9q9RrdDB3RZKL7u7lQDwBi
+         wnlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798828520; x=1799433320;
+        d=1e100.net; s=20260707; t=1798828521; x=1799433321;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NCISMyZCDBK+6NgOJ6WFXCaRPJOtM2SEBrWjXKO0hws=;
-        b=xNREQ44R6groV1QswQ9j/fg5sSw2frAp/vZPRAx3UMU3Lz7RprnnlIYvdxEkw9WxNZ
-         S5NKXtga2Z9M0Y/Nz3TvyLy9IPTDcz2t06FO7jgNWaK5jcSwBKrUPi0LybgkClr6I0Yo
-         K8xY1FDaI4cNQuz5SBNTq4UOmM8JdKZwTZo/k1ipv1HXDrKcF4vnkmQfUEpezRMkCXiI
-         vFnEGSK9lnQ53Utm+A30ndptBiC9C1nq4zt5PXEoSaYBFej0x6+n37lLtmcwR2l0yJ+V
-         C0UjL503ONsy/rYIxoMzNGfd+flWoAUYXq9lkExA8DcpZb3OF15IvGyjrOYJD9L4xer2
-         4KrA==
-X-Forwarded-Encrypted: i=1; AL+hErGS6dVmzAgv+WtcpEJaAurSv6bKAN97+4WCj9afUS77BrJ4RhRjKRmudiyzjak+ieaQ7uN3fTP4EZC/yw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPQ1fT96JgFrFJcpjNAfY7HNdHM3aOL650UfmkSkeHC/Ilo7j2
-	ewN2T5NdgjS+v9BqgCyj66ham/Vr6SGYR3Kto2aBSPFz376kbsyp0x1hccFcpbauYMk=
-X-Gm-Gg: AZFdTZeWGGXDaMh6xFD9Lg3ga2aLTjEaw+yeWwvvHF901GDUqM1eBt943Ayk+w2Nuey
-	FX7AQ+rTxWIHzmV8jpA3FqpvzzTQ03LFJNxzNCtXo6S41b0A381kGkQDbvWGTEBSElvaIaXqUL8
-	86gjrNxnJSdFoVjTQmWxWTd7UxMFsiS7r4GkhS4Th7PnTGGU2U1Ly7V808uc1D9JY4aMg4TqZIA
-	2ghAd45KeCAhbINkU+KmJsyA30d2ZdwGJUM3boNGbd/kjwbtUhxcOP3AeE538ZyFGqM4yPsN6m0
-	X2oe+7/zgjV8gz1vwQ7gbPgr44KvoIdi1UHI3z55Y4JLCYTsxBLntfW36Ybrtk3fMQVfxhZY/dn
-	2A4c40R7yK6tZR0JfJX0nbZOnmHQ5x9I7Ttiqi3fGXDzboSV8HKMjxi3BKP/h4WrxNLHi20WpDw
-	qQBIn8721Wg4snevWvR+evVU1IldpfpPPuUos+ZvHNmpRq45JonOgoyClje4jy1W5tiv/z0/XCz
-	6dJt0FbbDMHDUmOCpSNb2WlH75yqZ4AFvellXkR/jmOaR+o6eIuAjVMZtf2iPMeSH9HNfHchfOD
-	y6/62MDQasEvUtvd1153Hre5JRB32ik9PW1Xvn0y/LLMQ1LO9+k2Q0JozjcIHwbH8NlZTkkwHWC
-	OG49ArbLQrurcabSyjYpbOhmQl+s=
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bdd4b23460mr501802895e9.23.1798828520458;
-        Fri, 01 Jan 2027 10:35:20 -0800 (PST)
+        bh=dVhIJOwnrc35ORrgq3+EwVnm0B9l5PNx5Dv2CC7rrt0=;
+        b=uH637geB6I1OktPIEfjAmdhit7FazFvuAKxoUejvF3yWVhmcELz8qaJG5QQ99MxFEe
+         yf884bbMXqmKEHq+mb0cC62FLp9nXz0QrJRb863xU/zlk+JLjIe1MmU3ouoMjujiUGuS
+         D3X8m2pknYXS2X1iu+SROP8Hkza3CjmLIinNMf/Mvw9AU+Wq2bb1bIXreXZIKDnc1QA1
+         BdeT+T869YtnfKY/JaAlSNZUhOg1tqc/vGW2rLazNyZnzjDnauGQis39TAMj95Dvf+kd
+         gjQC1h7Ywpkk5uW+yPNKEEqmoJF+0kh5KIcNpks9zRyx7SyukffI1224tXVuLKIR8Iwp
+         qFkA==
+X-Forwarded-Encrypted: i=1; AL+hErESQrfwlBIAxkzkjqKN+bq3dhuTG7NCp/uBpgJwf7eUUtvvNUO852w6h5soE59lXodPudg1e6/rzj/C0A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxZfxnvH2Wi3jTiO7Ra1PiI25gSitu0I/YhQnl8wG9kFa3SnWG
+	URHxfNEVtZTW23hBbNWkQWoZEeOcWDnSNWUp0zU+nzTKXx30nYdOecrc
+X-Gm-Gg: AZFdTZdMvxtETcCWC/fjIK7qWoqJzqKYnM4CjMr8HLyevETY98tq1UYFmdRsaUD/ZpU
+	jWY6ghhDIMbNyIgzsmEoU4MkC4jbeSd/Zkvb+6URlFqZoiyHLdeiuvBs8C3FEqfOvg439WEDZNc
+	IX3HHJnHiMXCNu1DxYSuXl5dQBioZDSOctUj2FElyV1LbxJPmf+8E2aHnefdFpmtLzuL978Tkt7
+	Ht2OcoXYncnileKKL2PlhvYTtDmKmGFeD9hhSsnVoRRmDglJvZPSQ71PRY4Bwr4uOQvaPP8B8Hp
+	tLqYvnQ/ocOCuE+UEGwVBUNxisFMKIcY0d9CwuTHMXq/G7OJc8J+yPPUnMHLE8zuGjvSZVeUtjf
+	AO4adm4PkN3hUP6jV0jOW4VzEXaph/JsGMzS6o/px1LgVFTTyrl5Rf02ANN9YCuSzF7bvtbKzXB
+	UGi6T8UeQkUbYpKVTIJ0mhWDdT/ogHFxDgzrNApYQK3ni+KFWyUEgqXoXj3a1u3i0c+NJlzZyqG
+	pdPypSc6D3JEnzkKAsojNY3dOJcEq+S2UaBPLQ/lu5HZLhCsySXWKcOilRMQ+j0rP4zt1PmdMDM
+	AC98DLoKTPZQqUwXrRvWsVjRdF7voNe3aVUt7TQ5Fryj5sc061qM6PPzBV1AtGfgZJboiWA3+97
+	r4gUWrD7nHmNDmix6L3yaBiqeO4I=
+X-Received: by 2002:a05:600c:4e88:b0:4bd:bb06:c60b with SMTP id 5b1f17b1804b1-4bdcf8bea84mr550775285e9.8.1798828521387;
+        Fri, 01 Jan 2027 10:35:21 -0800 (PST)
 Received: from dmig-l13.lan ([2a02:2455:ffd8:3900::c9b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1280600905e9.2.2027.01.01.10.35.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1280600905e9.2.2027.01.01.10.35.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:35:20 -0800 (PST)
+        Fri, 01 Jan 2027 10:35:21 -0800 (PST)
 From: Dmitriy Geels <dmitriy.geels@gmail.com>
 To: jikos@kernel.org
 Cc: bentiss@kernel.org,
@@ -87,9 +87,9 @@ Cc: bentiss@kernel.org,
 	rydberg@bitmath.org,
 	linux-input@vger.kernel.org,
 	dmitriy.geels@gmail.com
-Subject: [PATCH v8 1/5] HID: logitech-hidpp: round touchpad resolution to the nearest unit/mm
-Date: Fri,  1 Jan 2027 19:35:13 +0100
-Message-ID: <20270101183517.177324-2-dmitriy.geels@gmail.com>
+Subject: [PATCH v8 2/5] HID: logitech-hidpp: skip touch reports without an available MT slot
+Date: Fri,  1 Jan 2027 19:35:14 +0100
+Message-ID: <20270101183517.177324-3-dmitriy.geels@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270101183517.177324-1-dmitriy.geels@gmail.com>
 References: <20270101183517.177324-1-dmitriy.geels@gmail.com>
@@ -104,32 +104,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use 25.4 mm per inch and round the result instead of truncating an
-approximation. For a touchpad reporting 252 dpi, this gives 10 units
-per mm instead of 9 and avoids overstating its physical dimensions.
+If a new contact ID arrives while all slots are occupied, the slot
+lookup returns -1. Selecting an invalid slot leaves the previous slot
+selected, so further events could update an unrelated contact.
+
+Skip this contact and let frame synchronization retire unused slots.
 
 This is an AI-assisted patch.
 
+Fixes: 2f31c5252910 ("HID: Introduce hidpp, a module to handle Logitech hid++ devices")
 Signed-off-by: Dmitriy Geels <dmitriy.geels@gmail.com>
 ---
- drivers/hid/hid-logitech-hidpp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hid/hid-logitech-hidpp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index 573ba7055a0c..545faf334bb3 100644
+index 545faf334bb3..d911f431b514 100644
 --- a/drivers/hid/hid-logitech-hidpp.c
 +++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -2311,8 +2311,8 @@ static int hidpp_touchpad_get_raw_info(struct hidpp_device *hidpp,
- 	raw_info->area_range = params[5];
- 	raw_info->maxcontacts = params[7];
- 	raw_info->origin = params[8];
--	/* res is given in unit per inch */
--	raw_info->res = get_unaligned_be16(&params[13]) * 2 / 51;
-+	/* Convert dots per inch to the nearest integer units per mm. */
-+	raw_info->res = DIV_ROUND_CLOSEST(get_unaligned_be16(&params[13]) * 10, 254);
+@@ -2998,6 +2998,8 @@ static void wtp_touch_event(struct hidpp_device *hidpp,
+ 		return;
  
- 	return ret;
- }
+ 	slot = input_mt_get_slot_by_key(hidpp->input, touch_report->finger_id);
++	if (slot < 0)
++		return;
+ 
+ 	input_mt_slot(hidpp->input, slot);
+ 	input_mt_report_slot_state(hidpp->input, MT_TOOL_FINGER,
 -- 
 2.98.0
 

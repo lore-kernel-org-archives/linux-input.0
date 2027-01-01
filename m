@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829036;
-	b=u64NalfEsbtVOQ6wDZLi8y0c8OHG6hXfHYlZa3FazWaFSiNo5WSNODKLLpC+ZpCl8U0p
-	 6oHyHhAM0l6//Gk6x2aqG573hxUmhTGxYPOoxs07xg4CmoEbOcGy/u+JVFP8hdDm9haL5
-	 dOgUz1xgtXLpkCvDFHsqvmGxxIVdI/FQzGtUCp5+wEvkG4L9aKxN2tJ4CJBYYQh5B/bw/
-	 bdzo6WSelZfd+OW+fIfPPmxbNmRNFsZ9n9MU7HOL7599jv7aVmtb7FKgAmqOG6nQbCP1A
-	 gUvWzBo++zvYqAskvgq/jHgzZ71umhO9af0hUipaINj7+r4F/K2FuqThUqfGCDo286Q==
+	t=1798829789;
+	b=xrp58Fw1ruRRuwfZwp6RNeCyx9GIyoHWb0YjgMKtnDr0X+AKw04d6D7rjvigdYNUnHK1
+	 mSzOh57PyElQzzdGpS39Fh3xHRIcvyTbeDnMO0iJt+eWu/hXoVjUssCyy23GIlEUxvE0T
+	 tUwXjN9qM74OFhCanrDTX7wUgWzHlwHTrsDsZtunlLp1ZX4AWtzkho8EwJWRTPY68nF7P
+	 6G3Yxi42avGppLPuLL5BN7+nvB/UFkCSVnI0L3XHGU7nBJmrA1WhdE4+9zcwW8He8YDyg
+	 FjJ0WXVAOt+Sf+ps3vGUjIe9qo3kubwWmr9O4j68fanhl5NIngPJttAliGiQ6ZOh+Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829789;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=4j0OJAuUttEEiz4lhPH6UcMP5ATrir2RWAEPt5xNhyE=;
-	b=j9AYKM34PTNOnTPBCV3AL/AvwgMG7F0TxOrXZI1iSFQZSc82QBZvGuqqnGi+Rc3ZvzmB
-	 YlSF/lIERVqe9J56NwaRbH/teuWEPifBr4TcLFPfpPGxATJ0ZBOVv2smatz+qMDDr2CVG
-	 2+K569RfR8Mo8hvwAMC1zU+0Sq02bBQgW4fc1iq/Vneqhz18R10k+f1NWh7YY7UqGBg8b
-	 vV0mcXP6emZtY1fNZU25ZEFZqJRKbRYsZuZQbU3iuyEuOvtz0yQ6Z5zd7WU6qo1GcQFaa
-	 7zfHdu2rA8aoyBxI2S8UnOs5uOFhDnbKv/Fys8xY+wWrxeOMJzZvDgsRY9f4IL8ng+g==
+	bh=P2vn+AKoXvtSvoKEy0CApoVS2N0AXxFYbHQG8jlpmV8=;
+	b=WQhKrlSZjdElXiYj34zL5PD0Wiq8uGU2Zb4fzeeG4kZbce8cpaYPKtoJt/L6Hksxj75n
+	 Gmxva2YCYqLllbyFFLuV7/ZwWv0WOCwUEuiDN8b7yrxpbr6o/1Y0kn6FpUwyoOPg9oSX8
+	 iZ/7lkR90G38njgW1HWKCa/uJiIwoX9rr3mPBHiRBtXwp7hkzg0Ovn0aqZP/7wBYGyIxk
+	 E1pTz3aH7jkYvkJxksJ2kj4brkVUGY1FuxZ28pYDOXLmOrkDRvVtFuUqOIhdmlcBZvQvN
+	 aW30JqVddZjukWhD27rcHJL/e27+wPo+a+WZ5e3fX2xdp5XLArpiJwk9wW125Pg/PGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZBOrFGz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkB7Qa2X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E7660A2612
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 18:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29202606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 18:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZBOrFGz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03221F000C4;
-	Fri,  1 Jan 2027 18:43:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkB7Qa2X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 863CE1F000C4;
+	Fri,  1 Jan 2027 18:56:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798829036;
-	bh=4j0OJAuUttEEiz4lhPH6UcMP5ATrir2RWAEPt5xNhyE=;
+	s=k20260515; t=1798829788;
+	bh=P2vn+AKoXvtSvoKEy0CApoVS2N0AXxFYbHQG8jlpmV8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oZBOrFGzhjtDPtiSFsl3VW06JHFtZMCnktgXZnrrvHSaPa2zXLucsv5bUj8apm3/B
-	 PUOl7BXlAwGS3aCFKUw/JjbuebrSGZ28PbxiY1LtfGAJdo0WcTEvzMKuCLWD7azyd7
-	 UACz0BzJgotUnuY2gGQ/RUrEZk8K0UOjexqyp8KK6Ty1o0AGhiX7rnQ/KYz4+fglfq
-	 D1iFFFJrnEw0LnahqyYevIebswPR3wMnHd8onMDD9skWFeTrvtBKjYcOXN49RnffLy
-	 HIIwlHpaC534aUBQG0MVGT88IwbdszTty5jOjKuPnbtDPFz0rXDTNaahrQ8fzcffUC
-	 iE64UaqLsHP9Q==
-Message-ID: <sashiko-outbox-294917@kernel.org>
+	b=OkB7Qa2XaeiTzFAaCcy6nYIzZRFbRfu6IkOo8r0omND1I3Fb+Sza58Vh7YJFGLPgK
+	 ODIPtBMHDMxbAglmvceSSP8Cg4j03nCx1MgVQ6EIk2QxJUe65HoGUF/0+BdxaMT6Tq
+	 xUHLDw53yyyh7ZLoDXn+Iv42KnABitrHWJD9i/VriKWosD7quxiakU7uHyEhdLnG46
+	 OO64F2OuWd6MutBF+sWw7m11beCoFscJvOyo2e4h+b5vJUuFzuWEcV6W6fAWbm9P+x
+	 /AiwICGP+bIg4cpdM0BMwGL9ECKZyoI4WB6PmLfpA//QsGvPlwmEM8FkONNMz0zdfb
+	 k+TwOyVg9W34g==
+Message-ID: <sashiko-outbox-294938@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/5] HID: logitech-hidpp: round touchpad resolution
- to the nearest unit/mm
+Subject: Re: [PATCH v8 3/5] HID: logitech-hidpp: publish delayed input after
+ registration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitriy Geels" <dmitriy.geels@gmail.com>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20270101183517.177324-2-dmitriy.geels@gmail.com>
+In-Reply-To: <20270101183517.177324-4-dmitriy.geels@gmail.com>
 References: <20270101183517.177324-1-dmitriy.geels@gmail.com>
- <20270101183517.177324-2-dmitriy.geels@gmail.com>
+ <20270101183517.177324-4-dmitriy.geels@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,34 +61,54 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 18:43:55 +0000
+Date: Fri, 01 Jan 2027 18:56:28 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] HID: logitech-hidpp: missing Fixes trailer for resolution
-  conversion fix
+- [Low] HID: logitech-hidpp: m560_raw_event() errors on early reports
 --
 
-commit ac7faa652ca5c3331c1d104ad15f92f00f4610b8
+commit 3bf85a811854349bfa873951c2d75507a3afe32e
 Author: Dmitriy Geels <dmitriy.geels@gmail.com>
 
-> HID: logitech-hidpp: round touchpad resolution to the nearest unit/mm
->
-> Use 25.4 mm per inch and round the result instead of truncating an
-> approximation. For a touchpad reporting 252 dpi, this gives 10 units
-> per mm instead of 9 and avoids overstating its physical dimensions.
->
-> This is an AI-assisted patch.
->
-> Signed-off-by: Dmitriy Geels <dmitriy.geels@gmail.com>
+HID: logitech-hidpp: publish delayed input after registration
+
+This commit defers publishing hidpp->input in hidpp_connect_event() until
+input_register_device() succeeds, using smp_store_release() paired with
+smp_load_acquire() in wtp_raw_event() and m560_raw_event().
+
+> diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-=
+hidpp.c
+> index d911f431b514b..719a53e8d8bd6 100644
+> --- a/drivers/hid/hid-logitech-hidpp.c
+> +++ b/drivers/hid/hid-logitech-hidpp.c
+
+[ ... ]
+
+> @@ -3241,8 +3242,8 @@ static int m560_raw_event(struct hid_device *hdev, =
+u8 *data, int size)
+>  {
+>  	struct hidpp_device *hidpp =3D hid_get_drvdata(hdev);
+> =20
+> -	/* sanity check */
+> -	if (!hidpp->input) {
+> +	/* Ignore reports until hidpp_connect_event() publishes the input. */
+> +	if (!smp_load_acquire(&hidpp->input)) {
+>  		hid_err(hdev, "error in parameter\n");
+>  		return -EINVAL;
+>  	}
 
 [Severity: Low]
-This looks like a bug fix for the DPI-to-units/mm conversion in
-hidpp_touchpad_get_raw_info().  Should this include:
+Should m560_raw_event() silently return 1 here to match wtp_raw_event() and
+the new comment?
 
-  Fixes: 2f31c5252910 ("HID: Introduce hidpp, a module to handle Logitech h=
-id++ devices")
+Now that hidpp->input stays NULL until input_register_device() finishes in
+hidpp_connect_event(), early M560 reports during connection will hit this
+branch and emit un-ratelimited "error in parameter" messages.  Returning
+-EINVAL also causes __hid_input_report() to bail out before
+hid_report_raw_event(), skipping hidraw delivery and propagating an error
+back to the DJ transport.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101183517.1773=
-24-1-dmitriy.geels@gmail.com?part=3D1
+24-1-dmitriy.geels@gmail.com?part=3D3

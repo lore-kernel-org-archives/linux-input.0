@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798771511;
-	b=yRAMLMfljaad3EY9cTCD6nNmWpEoJIWftlOFwQlrGUqXS2mcRr+KHctJCvI7VuOMp1Pe
-	 LoC9EqFHJk4aGlkJDL4tWLo+WXW2UC7JjSZfWHb0G9zM1p6evO4U/J7QbCJIJZtAg2br1
-	 OykDwAorZCME5f2pIDXtiqREDB1/9pPr+5uj7v7ypTpu7omPjGzEGeNAHKDK64KXREC5X
-	 r0WH3Yk2kBpwTMMSXM2ve89L0c6mhkYrneGt1HLHZqUn9xB+8ZSV95TZzlV4mEtRAUIVe
-	 qEs7HsMrluC2tshpT9Na6vCE+zH/xqjQy0FvEF4esI2/PS7QsAATeDZjf1mtQ9ceePg==
+	t=1798771852;
+	b=iC3BZ0AmhRfYjrmJHt+/wNqQrF1l+AmkyA+ir30TDWrsWyyU5tmBlFl6Jexx5Lw8kHoh
+	 zL0sAQcnJ9gxvH3zPRxZOklJ980/iD9hrQVDL1lT+gL+NmgOZCuMQHW0acAQSxiGGK0Ro
+	 m9D/tz9VXW2jNwMUm/A+gR5pEZIJ50wmn9l1g82PiptA1wVtyaIrCNVjtu5Je+Sq14Wkl
+	 os5jWPw9H/rykemwB6HwWC4VbxX6dAlFDzHvlDiTr6YGQKzXd67Sl2Ko1RyT/x4GsAB/Y
+	 0CK4gBZfeksaPLKiM6H5WXg23vN67kq3oWQkMxuqEqf2iJ6tk0eOu9Fn/1OZnf7q+5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798771511;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=I2axA3+ckvVnayf48YnN2dzTb3XvYn44BXsAWWPk6bM=;
-	b=scCCk9aU1h/V/L8dr3hsZej3bSIUppgeAOEHdsl1GhoxZPSgHCR/iCr6ZwHLcODJNnTM
-	 eicwQOZWLi9lsAtmOE7LFlUl2FON1NsXBg5ZNbFf7jVPtBlkUTCAh6RqxynzXz8juvI5l
-	 +BmFlCC2MKSfdiogKLXtxHmFUFFOFFEM34VI6pQy7mQLYHu5T3HIFVzEdE562fztvnR5L
-	 PllEKYXuQHFXgin+NWx5hHZ9ln4CTlbmIOKGP6ddQ1VY6qggtzxW5aoStwhkiSgpet3/x
-	 /g146XP3nFvHHT6DSGhhweopSPxpzIqsrcO0gVKdK9lVclISLg2yrVjaCeG71kV5Buw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798771852;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5oXe4ukiVNlNl/v35qwwnfg7FXKFDWZWNknaYJHsmUw=;
+	b=cQnj/mSj3QMEIcs59grEqXftfYrJ0pZuY38Xzv3DL6DN65bN75zUjgRVMgAPrx7eeCLm
+	 DdD5nFhwxegzr8GMjId7bbT/q0rR+X1hoyVzLuJuqWl+IibibHZQ9Jv4RQBWrPiVfkM9v
+	 1gKashgPrrvCcX7EbnHYNpWOju7qvABEozXRMvnXbR7fcRiKBtVEbk+mRG7atklSNH/at
+	 MqwLu3TopkMG27txhxQ1XYIEfZ6RMAL/tGoUyjZAPwxUjWefCgnXkP7115tLwqb1I4FqB
+	 WOUt6hJCKAAOjYNl4a0/6u6ngumyCl1Fe42Z6IrRyFOmgB74Ije/dDQp0Afmfm1P9PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=flO6mT3C;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/oUCeyV";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB93B606A31F
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 02:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB93B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38387606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 02:50:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=flO6mT3C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=I2
-	axA3+ckvVnayf48YnN2dzTb3XvYn44BXsAWWPk6bM=; b=flO6mT3C35KYWfNz8e
-	RTj9Afi1ExWsa/bLHcMWkXaH6ooLaxQgeluOU6IMU6RwcR2a3noZNLlk/QDYSEXC
-	+691z2u7bpK2IfLPJbu1I8OlE4ow/SOuocJZ1N5Da2THNgU3uD5QyOtmwRPpOnv2
-	OpbN4EEI7vhw0c6WkdAztKvg0=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgD333vxEjdrPaY1Ng--.42338S2;
-	Fri, 01 Jan 2027 10:44:03 +0800 (CST)
-From: Miao Li <limiao870622@163.com>
-To: lains@riseup.net,
-	hadess@hadess.net,
-	jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	limiao870622@163.com,
-	Miao Li <limiao@kylinos.cn>
-Subject: [PATCH] HID: logitech-hidpp: Add USB ID for the Logitech G304 Wireless Mouse
-Date: Fri,  1 Jan 2027 10:43:58 +0800
-Message-Id: <20270101024358.31174-1-limiao870622@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/oUCeyV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6D0C1F000C4;
+	Fri,  1 Jan 2027 02:50:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798771851;
+	bh=5oXe4ukiVNlNl/v35qwwnfg7FXKFDWZWNknaYJHsmUw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=P/oUCeyVCIs18+E1IzQjflrEX6WPsbICiEUfvHxQ4k/Af3G/lGRJyl4Ci3tQdNU4T
+	 SNVQyD2VEndkp0vt2Kc2uwYyQwqE+/nr4+gNruMbUVjuIknp+w2dVocs94tmgOBTPA
+	 x24vhxZ+U/M3ftTgHYtTEHFPUVLkdFkUCNQmdXcD84gncnbUxKcX2Cr2a14v6BG2bG
+	 yyIggDSNsPC33ZiJbLRhe1wM/7wGoYtE4kS2kU2O2QRK+T1a19whUCP1YSbYNFQInr
+	 zmK0/AKgsk2rimXVfIxuMlt5hgWgzkxA+FMIFmvXMHHCV1ngB7wwQ2IFNLzYRs+d0v
+	 ofclMHX/a8H2w==
+Message-ID: <sashiko-outbox-294479@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] HID: logitech-hidpp: Add USB ID for the Logitech G304
+ Wireless Mouse
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miao Li" <limiao870622@163.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20270101024358.31174-1-limiao870622@163.com>
+References: <20270101024358.31174-1-limiao870622@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -63,36 +60,52 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgD333vxEjdrPaY1Ng--.42338S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7XrykAr47XFWfKFW7uFW3Wrg_yoWfGwcEkw
-	40g397Z3WxGrnFqr42yFyYvryjya18XF93uwn2qrW3WasrZ34kWF9IqF1xJFy5uw4UtF1f
-	ArZFkr1vyFsYgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sREv31tUUUUU==
-X-CM-SenderInfo: 5olpxtbryxiliss6il2tof0z/xtbC8BNpN2s3EvPTRgAA3V
+Date: Fri, 01 Jan 2027 02:50:51 +0000
 
-From: Miao Li <limiao@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: logitech-hidpp: dead direct USB entry using wireless
+  WPID 0x4074
+--
 
-Adds the USB ID for the Logitech G304 LIGHTSPEED Wireless Gaming Mouse.
+commit ee0a5da43296843d349bb76a44c64a968dd52a10
+Author: Miao Li <limiao@kylinos.cn>
 
-Signed-off-by: Miao Li <limiao@kylinos.cn>
----
- drivers/hid/hid-logitech-hidpp.c | 2 ++
- 1 file changed, 2 insertions(+)
+HID: logitech-hidpp: Add USB ID for the Logitech G304 Wireless Mouse
 
-diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index 573ba7055a0c..04402615ab5c 100644
---- a/drivers/hid/hid-logitech-hidpp.c
-+++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -4931,6 +4931,8 @@ static const struct hid_device_id hidpp_devices[] = {
- 
- 	{ L27MHZ_DEVICE(HID_ANY_ID) },
- 
-+	{ /* Logitech G304 Wireless Gaming Mouse over USB */
-+	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, 0x4074) },
- 	{ /* Logitech G403 Wireless Gaming Mouse over USB */
- 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, 0xC082) },
- 	{ /* Logitech G502 Lightspeed Wireless Gaming Mouse over USB */
--- 
-2.25.1
+This commit adds a HID_USB_DEVICE() entry for Logitech product ID 0x4074
+to hidpp_devices[] in drivers/hid/hid-logitech-hidpp.c.
 
+> diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-=
+hidpp.c
+> index 573ba7055a0c9..04402615ab5cf 100644
+> --- a/drivers/hid/hid-logitech-hidpp.c
+> +++ b/drivers/hid/hid-logitech-hidpp.c
+> @@ -4931,6 +4931,8 @@ static const struct hid_device_id hidpp_devices[] =
+=3D {
+> =20
+>  	{ L27MHZ_DEVICE(HID_ANY_ID) },
+> =20
+> +	{ /* Logitech G304 Wireless Gaming Mouse over USB */
+> +	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, 0x4074) },
+
+[Severity: Medium]
+Can this HID_USB_DEVICE() entry for 0x4074 ever match?
+
+The Logitech G304 is a wireless-only mouse and 0x4074 is its eQUAD
+wireless product ID, not a direct USB PID.  When connected through its
+Lightspeed receiver, logi_dj_recv_add_djhid_device() creates the child
+hid_device with HID_GROUP_LOGITECH_DJ_DEVICE.
+
+Because hid_match_id() scans hidpp_devices[] linearly, that child device
+already matches the earlier LDJ_DEVICE(HID_ANY_ID) entry.  This new entry
+is unreachable and only adds a spurious direct-USB modalias for 046d:4074.
+
+If an unsupported Lightspeed receiver variant needs support, its receiver
+USB PID belongs in logi_dj_receivers[] in drivers/hid/hid-logitech-dj.c;
+if G304-specific quirks are needed, an LDJ_DEVICE(0x4074) entry with
+driver_data would need to be placed before LDJ_DEVICE(HID_ANY_ID).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101024358.3117=
+4-1-limiao870622@163.com?part=3D1

@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820542;
-	b=n2PPDMPB+bqoH64bYgWGuUpUsMmVHdrdyL0lHflZHEH8tu25QBX1TXbDxGZQet+WGu96
-	 eFW/7upTNNPU+G+Awvjv2i8hV+t7MTDS8lZ8sjLBtPRAt/vXE77WU1Y+ooOIbKLwjR5sY
-	 y0LV71+Fu7VpzsoLxC4GesKGKBeCKy2lyt0+yTzfO0JOF80pP+MZBl3Clo4nAQg28LuSd
-	 w+Osg08fvifGl7S1OrjAfFtyicXRrTA06FKREZAVwuMEiaq/rdBnAoZLC+A2wNljr8/Tj
-	 +iwe4QTR1B9mq0MJ6HO+CdcyC75uVADmFks5kcrYLwebI/Ba/ARXBH0bfJfiV36/DpA==
+	t=1798821080;
+	b=qBRS0uSx7eSWD7eD/ZaItIva0WkQbKfTq1z/W9YRLSP1x54EtYGV1Nm49FLqlR4qOr/8
+	 YomisF4kLjpe05QQO7Ucod0doTyUpvdL3aLR9R/UbW0d8ac5qHxVz9C5VYPC4DV4p8LOi
+	 3nBsVQyg164ctLsMgYnoElFoaXNomt98JN8pjQYnca7PSMKOssBPhu9V6mNl2KmkrULdE
+	 PdR3hFFjnYZUQptf1OtNBE4/yWOGgn3ZHPfRW3iTFLQidDTTyxWfqOM6mzkTZI59IKaRj
+	 df+FqOOut2lHqtts/XaitpEgH+9sI2Ofle3BWCOP69JMk/XnQRi6wxAE3YQL/Hzq9MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820542;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Mr+ELChnfhbAPnLx902Fx41AFwjOmP8xe7MhBkLVlbI=;
-	b=QFu40p+2wL6Uwbn4FUyYnLKWPeiqVUYbk6PMk8c2XAQjsFbXwhoHG4blTvJ5uGIX3YTN
-	 GhExQ3uzlK2cX+kCvzXCHZ5b+duNXuVUr3E+FyxsWP57Vk6dsey3m9EKmtXeNnYFrqTnb
-	 +f60zQC9SlvJm56KEUpzVGfBdqzjUe3u3EPa3IMtnsbBZXQoOEdfg2Q4cbTZY5VYzmk1g
-	 KBO/j0SOfBIGZNbdAQiEw9OQ6A5lbOzlIvFxVDt44wmjTaCFYiIK3PGZSUHKn9cQKBn6S
-	 bDO9Org1rapkeGcX9Vl/MHUCzbWgPe9X3PrCX7a9d5VDKWdQXDfdth4JtqFq6B9c09A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798821080;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=VKveknQBEZnMGkndEa3RjizVRQ0ZwwL0hYoGmxllKAs=;
+	b=tllHKTdrv0PkDPxaJrT9aXu9EM5+pqTtKvbHn4vnBB7DwCWjnFtXAqPZwZhZKxxY4tJp
+	 iX35kTCpB4BZHVRiPRrLSSU9V1AbSsCrwQo8eauVzYCbECmJ0D1B4vuNk/8hn/XA14GYq
+	 QggeBRCpsblspSwdyyiISCwrjwM8oHMG0UDdfzW0UEfias6QGMg+Rb3qqDodFa8c7b2KL
+	 cRDzCv1BQ/cksaC8bAURHuL+Gbv7NHz/3wgGr52CGsPz/PhuLBDQW2REBGQY0uc8epVS+
+	 Hw+E8UvJYiZ6eUcpAAJVngXWSr3m2AX1OKsDbVoAscirN9Qzd3ytiRNMC6mFru7rZGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=L7cS0SQO;
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5ub8EGC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A53606A31F
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 16:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A53606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A10606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 16:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=L7cS0SQO
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 48806102705;
-	Fri, 01 Jan 2027 17:22:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1798820535; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=Mr+ELChnfhbAPnLx902Fx41AFwjOmP8xe7MhBkLVlbI=;
-	b=L7cS0SQOB1saxowZyDlE+ihjZWYBAvySUH0vgZIKIZr//niQoU9n6xhKnSF8d7YdZk8mXO
-	yi4Zdr8HARz3qLG6hEP1TYUmXBAltdTlMAK8KO1fTQ8QW6XiABd9LthzHMWewGE1LGwDU7
-	dL5f7dKngnb+Rr9IQ1HGZrSEpvKQk9Sa7VRKIveKyNb+gOegx1rK9HDpaS1BOrXL5xmZti
-	wjPgR0alHp2XcbZXYvCy0MyN28gW9IsmnsRFerC/CUMiqULYNIPiA3bPjkngBbkDz+Cg10
-	vPYhZrCIM9tmRwcAEPpOE4PhMRL7D6/qoKC8UQ3ROnSuR6bhfKbOOnLBzprDqw==
-From: Marek Vasut <marex@nabladev.com>
-To: linux-input@vger.kernel.org
-Cc: Marek Vasut <marex@nabladev.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Boerge Struempfel <bstruempfel@data-modul.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Ferass El Hafidi <funderscore@postmarketos.org>,
-	Hendrik Noack <hendrik-noack@gmx.de>
-Subject: [PATCH] Revert "Input: Fix spelling mistake in Kconfig "Modul" -> "Module""
-Date: Fri,  1 Jan 2027 17:21:58 +0100
-Message-ID: <20270101162213.75594-1-marex@nabladev.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5ub8EGC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1BBF1F000CA;
+	Fri,  1 Jan 2027 16:31:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798821080;
+	bh=VKveknQBEZnMGkndEa3RjizVRQ0ZwwL0hYoGmxllKAs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=U5ub8EGCAEkdAE8F5JR3axQhvvI1MgTB722N3ssC1+DMcM/avpcNN3gJKebcuxUyl
+	 7muAvuPNsTswg0iF1uuWdwuHFKNSdQUQVGD5yGwwbAHK3tJmerR+AObRfLGJysqqb4
+	 WNVufN7bD33OtUtmbZ5PcK962E5UL4301puJKKoR0oJaMpH/ely5s0qQejhuvuac/4
+	 LrzieL8tG+L+vSZ8SORYIkLH2BHUvb8qnf6OQ6h8gqPjO3h2sPnNwWZMAEvl17+y/x
+	 2+6RG5LRhh0zGRX/tPweOgVGtIQdbxQK3OKrscCFuMsAXnL1D+G7kPMqtBJyS13djl
+	 Bv8Js8ot4rROg==
+Message-ID: <sashiko-outbox-294855@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 3/3] HID: logitech-hidpp: add native touchpad support
+ for K400 Plus
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitriy Geels" <dmitriy.geels@gmail.com>
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20270101161956.110928-4-dmitriy.geels@gmail.com>
+References: <20270101161956.110928-1-dmitriy.geels@gmail.com>
+ <20270101161956.110928-4-dmitriy.geels@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -65,42 +61,75 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Fri, 01 Jan 2027 16:31:19 +0000
 
-This reverts commit ca595ac271688cc168da722e6f70fcf6ae4266f6.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] HID: logitech-hidpp: UAF on hidpp->input in
+  hidpp_connect_event() error path
+--
 
-There is no spelling mistake in the Kconfig text. Fix it.
+commit fa59bd9692e555f4780c77ffcbbe1a931e34b7ec
+Author: Dmitriy Geels <dmitriy.geels@gmail.com>
 
-The company name is Data Modul , https://www.data-modul.com
+HID: logitech-hidpp: add native touchpad support for K400 Plus
 
-Reported-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Signed-off-by: Marek Vasut <marex@nabladev.com>
----
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Boerge Struempfel <bstruempfel@data-modul.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Ferass El Hafidi <funderscore@postmarketos.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Hendrik Noack <hendrik-noack@gmx.de>
-Cc: linux-input@vger.kernel.org
----
- drivers/input/touchscreen/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This commit adds native multitouch touchpad support for the Logitech K400
+Plus via HID++ TouchpadRawXY on a separate input device, while keeping the
+keyboard and physical buttons on the original HID input.
 
-diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9b9ae8ac3f7fd..3aab901c3414f 100644
---- a/drivers/input/touchscreen/Kconfig
-+++ b/drivers/input/touchscreen/Kconfig
-@@ -968,7 +968,7 @@ config TOUCHSCREEN_USB_COMPOSITE
- 	  - JASTEC USB Touch Controller/DigiTech DTR-02U
- 	  - Zytronic controllers
- 	  - Elo TouchSystems 2700 IntelliTouch
--	  - EasyTouch USB Touch Controller from Data Module
-+	  - EasyTouch USB Touch Controller from Data Modul
- 	  - e2i (Mimo monitors)
- 
- 	  Have a look at <http://linux.chapter7.ch/touchkit/> for
--- 
-2.53.0
+> diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-=
+hidpp.c
+> index d911f431b514b..d56852cfd11eb 100644
+> --- a/drivers/hid/hid-logitech-hidpp.c
+> +++ b/drivers/hid/hid-logitech-hidpp.c
 
+[ ... ]
+
+> @@ -4601,7 +4721,12 @@ static void hidpp_connect_event(struct work_struct=
+ *work)
+>  		return;
+>  	}
+> =20
+> -	hidpp_populate_input(hidpp, input);
+> +	ret =3D hidpp_populate_input(hidpp, input);
+> +	if (ret) {
+> +		hidpp->input =3D NULL;
+> +		input_free_device(input);
+> +		return;
+> +	}
+> =20
+>  	ret =3D input_register_device(input);
+>  	if (ret) {
+
+[Severity: Medium]
+Can this error path cause a use-after-free of input when wtp_raw_event()
+runs concurrently?
+
+For HIDPP_QUIRK_CLASS_WTP devices, wtp_connect() enables raw reporting
+before hidpp_populate_input() assigns hidpp->input =3D input and calls
+wtp_populate_input().  If input_mt_init_slots() fails, an incoming report
+can load hidpp->input in wtp_raw_event() right before input is freed:
+
+CPU0                              CPU1
+hidpp_connect_event()
+  wtp_connect()
+  hidpp_populate_input()
+    hidpp->input =3D input
+    wtp_populate_input() -> err
+                                  wtp_raw_event()
+                                    input =3D hidpp->input
+  hidpp->input =3D NULL
+  input_free_device(input)
+                                    wtp_send_raw_xy_event(hidpp, input, ...)
+                                      input_event(input, ...)
+                                        <-- use-after-free
+
+The adjacent input_register_device() failure path has the same issue.
+Publishing hidpp->input only after input_register_device() succeeds, with
+release/acquire ordering like HIDPP_QUIRK_CLASS_KBD_WTP does for wd->input,
+would avoid exposing an unregistered or freed input_dev.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101161956.1109=
+28-1-dmitriy.geels@gmail.com?part=3D3

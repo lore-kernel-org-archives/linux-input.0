@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798786516;
-	b=QY/hxt6p/IDpDnA1s5FMjQSQyKhjDr7EJIVfmL57OEHdMsMYUPnRFiB+b3lsK/7t+u3R
-	 0CiMssD6yzQWDljTxtL4idN7K3psDL9JKLymjV6SLlQ8+KcKJQVg8+KFuX10bcBQNxD2F
-	 wOYp+n/SEs2gQGlXHaL2T0FZnPa3aM0jY9lBcxRJt5BFevSEd2cOl5+abTlZOhkAvYP5f
-	 UPMYhGlv4e5UnV+weAz/o6p6hP/icmWKHBi1PCMg9SBYAWeCRT72OqM+JHi1sLpJhScYH
-	 bgarV2digaIfiaMEBkwqxLm2EnUUj1AJq8+FhdrKMEbRi4L1Eetv57HJAOgSsH5Ng+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798786516;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition;
-	bh=s4mH+2ih0EBPv0KANslb0y1F5glYWU6oOuN58DdIEBs=;
-	b=vEH5VSXKMPrfP7ptWoXYoiHY2vnT2aK6363BlfuQ87PFnKx5ZH+LyL0dqWQoFnOvyOhr
-	 EyJsKCuufcutnlEnaPtEaqlZSqGTD743jmUujqan11R8FsitKTMTQPY9JAZIMtCF/USYH
-	 084ZHZUeT+9tfB6VY+MkzYu5YVl/MQZGGLb4b0aWIEb6sH779DNKAgJ/WTxKO33CYWRJ8
-	 js+GYiO8XlsPj2Vxt8ewVsaovpBN8L3aI505DdXRAqRyIsZo00r9k1GYnZPiz60IL+skQ
-	 PUKlz9JbKJYLAAAYbn9nDmsn7MG7TJn9x+m9FPsMcZE4Wtm9QxL3rWcFzvJUeWVHRSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3776rnp;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798786721;
+	b=qt8iyWPKAQrsFGuLCJovHdUHAGFrtV6kjXA6ifOVJY0RknkM4+eA8D7u7ya4m0DsPWvp
+	 MpGkjKXEcuFboSaISCdFsQVBTRwTxbaibXEj4PBVo+PHKBVyV2i1nNNf/hQ+U+L1jks7t
+	 F+w1izAQGnJPmcmWCVMcvzz4eZZsJYCUkSD8pchssW0eGvzjZNbtkpKYPP/msB4qiLkkd
+	 W/dqBLfbxmggoKuvBw5u6l52G3BBf6f5X2KUUmU/cW5X0BOloZZR1t8v6tHOOZPjRhKn2
+	 u8S5+K/oiVz3W5mgVe/RNlbcRfbs2H0RVmsSrFVc+Flsu8MWYHyqujYAyE7wh/ZyK6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798786721;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eqAuC7gcA3+4lzBZoEd1IgW0MyJgjVnqfQ3VI2RBYac=;
+	b=nGo8eunQIeXHvA1b8xn0SjRpyPs5huCefzBFKApwYFKkZRHBI4H7vcuKEfqBKuf1/Cby
+	 zzeN0nl1/Aczr3tnnON79AgADJszItFRwCqBUeHcuvqRbyxqBsgHagab039hiq1jRqIdO
+	 rHlcglaxH/F16DNo5dh47BYKks0Tf93KXHneelftkvxkZetCFSPRbEhOKkNuRmH7wmfoS
+	 /64goZd8VbRzMSJIf4as8AfsuiJxJl94PQ4pWLgjlYZx8AXf7WbTGHA4VE/kM6mLDwIdD
+	 qwNAS1TfYgca27mjCVMsePvnLKIZDuqT2sKRt6vONfojCv1X4Uiee2QSloDHQO8OENg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIAm2mWZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A723606A683;
+	Fri,  1 Jan 2027 06:58:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIAm2mWZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798786721;
+	b=LDPNVFmh0Zi1dco80uYpmPh/ECb8Py23zrjChOTSj4z4XbFnKdfrOkGx55RZ4TqSGAUb
+	 arG48N/k6KpPewvAktlNd9Ycuir5/F2oPNS5A2g+6IFE4orymrAVypgbLxjp35N/xmVUI
+	 qe9u1DBGZre3Cxws5x171OLAMDIAv6ulThyZSz1xuhjjr2yKO45oCSlgJwVMuNK0ej5Cd
+	 aPczdss6+63n6+C2yLlrz5aqT0+E8LBN+SkMn0EOnXfB+fQU94eL9ANW0sM99EcapynZt
+	 kbAT7GL/dbiyaFBDhuTqrwFylNfjeffySpUrJh70xohZsC9/cmYTPqSQ3Kap9ZNGN+w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798786721;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eqAuC7gcA3+4lzBZoEd1IgW0MyJgjVnqfQ3VI2RBYac=;
+	b=N9ZQOK/0E7h68UH6fptTJP5JjOX5mxD0SLdiPk4ve9n2vsn+ZejCcoVOMvTnJMZvXuVa
+	 /20rgaZJvz+PsDKdRPKmMEEaW23XAv9Elp+yeubam1xjUzC9DLdkklFHpIfWOHFFuy/Dq
+	 0qlkiYuwjszg67KDMJukG6iv4fHaFnZK/oR5qgOzm6fURQu1KVCLwA/DFqlBowQl2o8OY
+	 hRmg0tkrMQBt1N5d0wSGtpjWtM9TGPivWGBVDnpNApcQwC88iyoeeb/Gv1BjSSaJnNdv9
+	 7FXa1f9D5KvrTzBp90/RDNNrjE+F9F/AlRDQx70CJtIaXv5vF+eIoiXDzgROFzDhMFw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6602B606A31F
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 06:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6602B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3776rnp
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38ab58f2d41so20146545eec.0
-        for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 22:55:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798786515; x=1799391315; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s4mH+2ih0EBPv0KANslb0y1F5glYWU6oOuN58DdIEBs=;
-        b=m3776rnp2KnDAzJ3wwgClegZe4Ms9KDFhtSPcm0Z646E1CHBslgVnhPQLJQHQeToqR
-         M9Iu/MQV2f8nS9jlchql0PLnUY3wOolSnAtvPFzInSxplrn+pNNeqWWnC87whivmWQHz
-         OE+d0auuU+ogrw5XQ4EZKne4QLh+z8CmakwSkW7/5xNVBnCjQfbnD+67jR4PfovkcpWz
-         LWZts/RLU3ctgd+oA8J2tGWYEe/411OgaN8CbuxR5xiY50Hx6HTXQ20IZObMku5BuAyP
-         NA/ScmGku82dgiCbaNYvqEjQOywLPxle6Ozy13HciI4iIewLzYe0yNPf+URWEzgybtGP
-         Jeyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798786515; x=1799391315;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=s4mH+2ih0EBPv0KANslb0y1F5glYWU6oOuN58DdIEBs=;
-        b=bHK8nq+H4oPU/DJFYDK6+/6aWindee8vURwPuAOxSd1dXoMBiQHV200+sJNaHZpRHG
-         QpLBBYqNJEzSGF1fiob98AZSEPcdPuQprRWiozTdHqf15cYZfnv9q0WtNya59nqacsgw
-         bmP9MQY5MEBJl5eyFZbDdXRfS+ru/5CYWxOGlRZx7ptNXkBtbCVMwq85gJ0fDRhqXsqk
-         em2P5ITjVYpFWBoLDP+W/c9c/fwrWJ61MQMS63DCytWs6RlyeKhV9gK3D4bOuYqGeXlm
-         ocr8jd5ItMOl/vUApsJ+aggeEDsSehaDuEirg16WRuWtAOLcPlktsi3dS2QzKvKghvzI
-         sM1w==
-X-Gm-Message-State: AB4q+uGr4L9r6krFEqOOYba+1Zc2e8Po0BhHtf0kujb+6IIUOK9T7uxQ
-	S/nGRbgmP6y9ZYOUIBReBSDSztMnSNx/uIhq8Dyu9ek0dIE/i7Y8vqcc
-X-Gm-Gg: AZFdTZdiovNStPe4/BsHg8dHOOkYgU9HB9QtFiOq9AEMWhHXi8QT2Mni75gqXX9Iou0
-	cPri/RbxnLtBey1CT1u6Y/3YXS0LJecbrXR/ztTDk+2foLni77EHo8x5kSR47oiymvo3At/0GS2
-	Zhdkd756w0EOMeU1QfEjZU5al1OWrPQOC9wtLqkLlm4OsDeFoxJ8zgykFqqq6fU5Gf3kNyrsgkQ
-	ldmC6j4ORmTb57/GKsiueyItFhXkoUCsaeOnV5rlHhLh0FMx6/J9TNWFK1Hs40Y3OiN6N1y+bie
-	3TvXjhzZDBbkOFh5k2MNwKTVzdr/Xed+MI6E6+86/51XJUhL2x2PAkMtoe5mY2vtO34lykr2Y8O
-	QhLP36PR2wvIRmEZavryVfu4aMFC0TDoBTw+ATAxmXRiOeyfhiUqUiA4v1J8RE6LvzSOknIMFL3
-	kQ9O1+VS8FkVXXT8fiYEdWSiBfwgRVXgZzErwaxjwtnhYb4SF9L6JAwupYDZWxWIpeEeN8fS1F0
-	5sAWLZispqu0Zxl5kpVoDQjraXWXhBhTqwKje1/kc1EE2dKxSf0ybME23K+55LcZpLvyDvAfqPJ
-	O4gg0Cfxd+AKN8PYxv30Ew4odn1WC92s5Kc5Zk7jg7RE5tLT5gR9TJqxBrUYsEZtH7cN1j9ywFx
-	35Nh7UZJazvoeagQ=
-X-Received: by 2002:a05:7300:fd13:b0:382:c1cf:163b with SMTP id 5a478bee46e88-38b27a91a5cmr48925509eec.32.1798786515430;
-        Thu, 31 Dec 2026 22:55:15 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:1b41:9285:a955:108a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm76822448eec.27.2026.12.31.22.55.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 22:55:14 -0800 (PST)
-Date: Thu, 31 Dec 2026 22:55:14 -0800
-Message-ID: <fc41db3e6f8c500bfb72379fef5e91e0@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Julien Barbot <julien.barbot@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH] Input: xpad - add support for SCUF Valor Wired Controller
-In-Reply-To: <CAMGdRhH8e9T6JyFEGYOtopsn59fmEcYtVWEaWoqeLuzmFmwONg@mail.gmail.com>
-References: <20261231170206.3133-1-julien.barbot@gmail.com> <sashiko-outbox-294107@kernel.org> <CAMGdRhH8e9T6JyFEGYOtopsn59fmEcYtVWEaWoqeLuzmFmwONg@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id BB3891F000CA;
+	Fri,  1 Jan 2027 06:58:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798786721;
+	bh=eqAuC7gcA3+4lzBZoEd1IgW0MyJgjVnqfQ3VI2RBYac=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kIAm2mWZ1Mc2A96fmP6czMawAGO7nU8y75MsKt/57PqIYiIQ52wD1yNI5EDsStfsf
+	 OeAeYd7l9n57a2OB3BRr2irzx+nCTuQ4wLPb/cIxsvzZwQaxRGkmnD5Q5osGG2iTDq
+	 IP+niYAPSrCcxazERTzOMnwhnxiJjQqA34BOjXvkL9zvm1M4Top37RTebi5yUxQiKg
+	 8s0y/iY46wHUriS21x+nxz3YjZbm03RY2xh5U+JwEG5kJ4fZcQEXrdOFEOnwrArpgd
+	 XNUaiJVa0XZMXvMHhFb4fUa1NFPIEhNn2KFTVPurdDxBevI5lfweZsqB/NEB5ZW8so
+	 Xry4TNU+j7LIw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 450BB54FFF;
+	Fri,  1 Jan 2027 06:58:40 +0000 (UTC)
+From: Harpreet Saini via B4 Relay <devnull+sainiharpreet29.yahoo.com@kernel.org>
+Date: Fri, 01 Jan 2027 01:58:36 -0500
+Subject: [PATCH v9 1/2] dt-bindings: input: Add PixArt PAJ7620 gesture
+ sensor
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -97,32 +83,156 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-paj7620-v9-1-9fa842085045@yahoo.com>
+References: <20270101-paj7620-v9-0-9fa842085045@yahoo.com>
+In-Reply-To: <20270101-paj7620-v9-0-9fa842085045@yahoo.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Harpreet Saini <sainiharpreet29@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798786719; l=3942;
+ i=sainiharpreet29@yahoo.com; s=20260427; h=from:subject:message-id;
+ bh=isKP4bB5RDsl3o6wDb5VJz4HWVqaabfcqZeSlKzZFRU=;
+ b=a7Oubi+g8cX+rDoqNymttGsLEpQj7ELX8Y5lso79Yehx/GjU2ruwaxmOjGdQJcciM6lJcmeiL
+ WJ+WV6PGAslB0CsFaQP0hMlfHjKEWVzn10sSX49LXvn23XmteDxpC/i
+X-Developer-Key: i=sainiharpreet29@yahoo.com; a=ed25519;
+ pk=xht+vKyGRLShWSTBYoH2qBaDzKUL90zr77TVwj1ra9s=
+X-Endpoint-Received: by B4 Relay for sainiharpreet29@yahoo.com/20260427
+ with auth_id=754
+X-Original-From: Harpreet Saini <sainiharpreet29@yahoo.com>
+Reply-To: sainiharpreet29@yahoo.com
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-Hi Julien,
+From: Harpreet Saini <sainiharpreet29@yahoo.com>
 
-On Thu, Dec 31, 2026 at 07:06:37PM +0100, Julien Barbot wrote:
-> > Should 0x1b1c:0x3a35 also get USB_QUIRK_RESET_RESUME so it recovers across
-> > suspend/resume?
->
-> Do you prefer to have it in the usb driver or in xpad ?
-> I would prefer in xpad. It would be a new flag for this specific
-> controller (or other controllers with the same problems), that adds
-> USB_QUIRK_RESET_RESUME, to the quirks field.
->
-> Tell me what you prefer.
+Add Device Tree bindings for Pixart PAJ7620 gesture sensor.
+The sensor supports 9 hand gestures via I2C interface.
 
-I applied your xpad patch.
+The GPIO controller properties are included to describe the
+hardware's ability to repurpose SPI pins as GPIOs when the
+sensor is used in I2C mode.
 
-As for USB_QUIRK_RESET_RESUME, drivers/usb/core/quirks.c is the right
-place for it. It is a device-level USB quirk, and keeping it in USB core
-means it covers the whole device regardless of which driver binds to it.
-xpad only sets it for XTYPE_XBOX360W because there are too many vendors
-of wireless 360 receivers to duplicate that whole list in USB core.
+Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
+---
+ .../devicetree/bindings/input/pixart,paj7620.yaml  | 91 ++++++++++++++++++++++
+ .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
+ 2 files changed, 93 insertions(+)
 
-Thanks.
+diff --git a/Documentation/devicetree/bindings/input/pixart,paj7620.yaml b/Documentation/devicetree/bindings/input/pixart,paj7620.yaml
+new file mode 100644
+index 000000000000..e18b6d911e73
+--- /dev/null
++++ b/Documentation/devicetree/bindings/input/pixart,paj7620.yaml
+@@ -0,0 +1,91 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/input/pixart,paj7620.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: PixArt PAJ7620 Gesture Sensor
++
++maintainers:
++  - Harpreet Saini <sainiharpreet29@yahoo.com>
++
++description:
++  The PixArt PAJ7620 is a gesture recognition sensor with an integrated
++  infrared LED and CMOS array. It communicates over an I2C interface and
++  provides gesture data via a dedicated interrupt pin. When operating in
++  I2C mode, the unused SPI pins can be repurposed as GPIOs.
++
++allOf:
++  - $ref: input.yaml#
++
++properties:
++  compatible:
++    const: pixart,paj7620
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  vdd-supply:
++    description: Main power supply.
++
++  vbus-supply:
++    description: I/O and I2C bus power supply.
++
++  vled-supply:
++    description: Power for the integrated IR LED.
++
++  gpio-controller: true
++
++  "#gpio-cells":
++    const: 2
++
++  linux,keycodes:
++    description:
++      List of keycodes mapping to the 9 supported gestures.
++    items:
++      - description: Keycode for up gesture
++      - description: Keycode for down gesture
++      - description: Keycode for left gesture
++      - description: Keycode for right gesture
++      - description: Keycode for forward gesture
++      - description: Keycode for backward gesture
++      - description: Keycode for clockwise gesture
++      - description: Keycode for counter-clockwise gesture
++      - description: Keycode for wave gesture
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - vdd-supply
++  - vbus-supply
++  - vled-supply
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/input/input.h>
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        gesture@73 {
++            compatible = "pixart,paj7620";
++            reg = <0x73>;
++            interrupt-parent = <&gpio>;
++            interrupts = <4 IRQ_TYPE_EDGE_FALLING>;
++            vdd-supply = <&reg_3v3>;
++            vbus-supply = <&reg_1v8>;
++            vled-supply = <&reg_3v3>;
++            gpio-controller;
++            #gpio-cells = <2>;
++            linux,keycodes = <KEY_UP KEY_DOWN KEY_LEFT KEY_RIGHT
++                              KEY_ENTER KEY_BACK KEY_NEXT KEY_PREVIOUS
++                              KEY_MENU>;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..6a0d9b0d1d5a 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1337,6 +1337,8 @@ patternProperties:
+     description: Pine64
+   "^pineriver,.*":
+     description: Shenzhen PineRiver Designs Co., Ltd.
++  "^pixart,.*":
++    description: PixArt Imaging Inc.
+   "^pixcir,.*":
+     description: PIXCIR MICROELECTRONICS Co., Ltd
+   "^plantower,.*":
 
 -- 
-Dmitry
+2.43.0
+
+

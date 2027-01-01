@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818521;
-	b=Jstr7W5JSz+uJeiZn2clTOB6qWTMDOhWFPK+TJ20TJr/HpTCiLiT0TczjXLkQOyhI35O
-	 7LX6BijLYyWjpvWLFLKqvYL9cf7/9ZgkX4+u/kkm9fIODLsWpLpEapn5qCVM/D8+ItgJl
-	 H9xG7VHBN/U77tbrRZzaiKcrVUoXRW/ttDW36EIgA31ezZLOLa/WPGogxR531vAaWYW6t
-	 Vqh0SoBA6BXH/4h7Yz0XVs8QWN9yVN6gp7Fl+5eMv1MYt6tb75XlSWk1ID/ERTwPjOh11
-	 gcI7nVgDnYSe/SIUsYuGKuERYQjO05/RxiqnLhOXJkJct3uK1R/s557/Uj6g3vfsQaA==
+	t=1798820402;
+	b=MbczZ6srhW9vyuHLuaQyMn/ijaAxIhWG4j3fD6ohvZBKvi5fDCOj82/IMO9Mj0Vmfqtx
+	 3WOE+X3gMcp3QgZqQisQXFh+/hnp2z9kjZP9TxzznWNru2zDXhBiIT5jCVWlT9I9lsib4
+	 mR6GPuKLm+HjORlEjz3le3p37GHw6Ma0+b5Fb//X6KX3xpzLjfpNmc4ed/ZaTg7eW05JV
+	 +lzJxw9BRZBO2xKmilJIo+1nk36r5gEnIkxzwWx8eD2Fl6yKcREM3S0MbaauhW8P89v3A
+	 fneotxdHx+q1eoLjjkmfDkKFfhOEjwxgxc/l6UhEYTEvSV3MJGfsGaKJseFDmhSh+mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818521;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=aH5XxqeWLZt8SWwXDa0gBeQqSKHL92eGW8d5c1W5UeI=;
-	b=5jeezl9fSp3Dytn+k6wlIrzGRpZHEElMKf39cDxowcPBbGYM3P+GmAygnf3zU3bvxjAs
-	 pU3VXx2yQ256yaxH184rQyIyknUiN8+giH3fnn1Vh4zf7myLnXiRgwl0FpLTvbpVBzbSw
-	 ULfMvRXeg9GP7V8ji4Gfs7e8/l9qayMjmzEFJDBYjdNuiFO89rBL//bv2dGJpQGMZ8djY
-	 peEjDsTfndQJ4PW6A7iljoswplA8Mkc7kskaQr0zR1xc7dZsuPYt7MU2H+Vx//FBPQdGg
-	 NsQbCMT1S9qPHpAY7NwqcrVK+kTslmFuCgETVIsuhF9pnRamj/qQAGA82Y+IcAoCgEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=02xOXNBA8n+bxobYb5r+hMMr4ef3X7aCXCCTesADJTQ=;
+	b=E9TeDhuzdrOHINaWw2OBaRhVwmokU2CBcfkqf0+4CAziTSDi0CtIePrdYt0xtcyS/jPX
+	 QNjXquVv2BRRCIApCmFXTWYCxbkpNild8gL7iOS4CxdS9qrHybdm63CIX366sIxUmSEtX
+	 3IW8OXEVTczCiEZn7HP7F1dcQRTG9Rk0tUDVD3Rx8q15ngzGR0eqbEeMmLOWg1xXl1aRg
+	 wogH4i/3WJpDapUtCidSjsFy4B6WEUbEHJ7ztmhkHLG5OsRyb4znobDWF+vcgk/dubtzD
+	 YeExr/GCPpkU4cvqpGEN9xSKGYmwCnj07y4ISHn/BmBCQPBYQC0MRo7m5820CZ22RIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=G9mZ7Cuv;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E77E3606A685;
-	Fri,  1 Jan 2027 15:48:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77E3606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TqGMktjW;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C805606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 16:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C805606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=G9mZ7Cuv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TqGMktjW
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso5681550f8f.3
+        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 08:20:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=aH5XxqeWLZt8SWwXDa0gBeQqSKHL92eGW8
-	d5c1W5UeI=; b=G9mZ7Cuv4HKapnckVYrcKtq8ei5ImFjEfgwqmDAxHs1UgzyBN8
-	cyNCYQsNNDWaBxLpGVDEC2oqi0zfyBw6CVp3DPHkM818b03y/p4fVRWjupq4RB5j
-	w/KpJArZlnakwuvU04gVcvkHTB99yxZQ7Cwue4VE+rmToVKMf5EndFNGA=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web2 (Coremail) with UTF8SMTPA id yQQGZQD3ULbTyjdrGj41AA--.14185S2;
-	Fri, 01 Jan 2027 23:48:35 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: Zhang Lixu <lixu.zhang@intel.com>,
+        d=gmail.com; s=20260707; t=1798820400; x=1799425200; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=02xOXNBA8n+bxobYb5r+hMMr4ef3X7aCXCCTesADJTQ=;
+        b=TqGMktjWrbXRW0XRM8SAYWxOArcKPYyWd94ivnqzm5AxFdLbeRn9MNJ//i2so/vJ2N
+         o26miW/FpLtK8x7WE8VK43qVHR5zuf4NQGrNU880TdDYRh79Nsl1NkWI212e39x2MQ4c
+         6kVFnZlkRPOka+fkIUUw7kw5V/7ks27US7YGnM7pltgMsxBjZs+U3VSgjBm/jKwYqlY8
+         3dvzYjEJzWVHoKPsMeeuSK+q0rP6yD83rA86Kr0VKYE4jeu9bL0D3Z6tJblSQZaTcuww
+         FqDvXuqyzx6dGxCPc8bS+V6DxY9Qriad54umCq0dBzl6rHvEv7cDwp8Al4YJW/TLqQY3
+         BK6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798820400; x=1799425200;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=02xOXNBA8n+bxobYb5r+hMMr4ef3X7aCXCCTesADJTQ=;
+        b=CaksIwwwoGR5oVGWXRacDhpLot+1IuHouDZ9xevErymEUBY6NdmDfoRrz9WJyVpi2a
+         pIim+SPqIhfubsNhgOqAzm4ko61XyEWvtNLu5G77WvQFbVbOt5LUqRbv//TKdlS/w0w9
+         AwgOlvGV79GlGBw/NF4BNKsEpJJV8dr1tg4Bna1ZMhY6GHGAhrTnDQd2CCnxZ1IIh7z4
+         2fqvMm+3aLwBm/R6KWlgu0L/hn1mRZpyaDxKH5Z7s5J8p9kJq3zIR11C9sjqtNVV7PRt
+         I9Bbsuv43/x+zE+O4FHqPtQKoRw1VPJhEw+T1wLdecm8FRdLHhlC+pz/RKveikhLUNWT
+         3+mg==
+X-Forwarded-Encrypted: i=1; AL+hErHYRLXzm+0ub68Ge9f3BUWpyqtVna6o0jhmScQ5M9a7RbdYmdiUxf1X479b5IIITKedeeGQknlyz7GgPA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuD0KAsbOjn926Qd/z19XL8hOgcoA4GY54FkkTDzFouxDrb5pl
+	xupCDByMqp8MOSHwrhq2uJPE2GitJSagWWG+ACjCooIzTFpDueI1LPXY
+X-Gm-Gg: AZFdTZfywjn2f/AivXffw7tfCDQfv0kvZXyf/R8VmEChUEMFLEGS8MkpS8tGN5KTOH5
+	+gFB4JCHvfVyq99rCfxscSoWEBwBhMrdxzOBP8zWGfGQg7fop+EGQQBksGfzkhlDXoySmEvVc64
+	O7NoJ5PkKHIbnZ3asjESpsVFW6D9bGRlgg6BeS0j+vui/rjJnygWKQexbuNw77fwTFDF5u4aSub
+	rm+q82uMtAB1du32IRNZCJrWkccx76T8DFutuksQ0sdD4ps9dJ4NPMDjl2pyPFjHLNFo2RT5mYD
+	jybr6S4kxfGR03TQeEyKdmpnPuDCgd024zrcBRpDJ6G9MXVKE1DwC354UGwb8vAZRT851p0+GN3
+	ud7Np7hZhIRdwu/IpgPeyRJYbod1oMZYNQJDHqvfBO6IruBUTcbNaWEN2ewKKzXuQaAEdyrTKB+
+	NCm5j0zPdyKLhlHdEX01CEuk52IqftNaNeznQ2Zvb6dQs6lE0M7tWx5GTQ4AAHyQR/9FX653V50
+	9tiXc23cwaSn2FsNOp50wQ0s9qo3+SOcb2/ea9MDUm7Xz8v+G9Z927oR3sPyim3QTtA5tglyktS
+	eLwgLp+owJLEXv7vx3aAgpkYEDjW8tjwru0B/rYuuCsXU19dy4s4Tmroax6HjUI7kiRanR+ksR6
+	O24wTz/xSlb4vADSPhuPMEmfRVhI=
+X-Received: by 2002:adf:fc47:0:b0:4ef:b417:8a91 with SMTP id ffacd0b85a97d-4effbcc94b9mr39557840f8f.38.1798820400237;
+        Fri, 01 Jan 2027 08:20:00 -0800 (PST)
+Received: from dmig-l13.lan ([2a02:2455:ffd8:3900::c9b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm57809595f8f.39.2027.01.01.08.19.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 08:19:58 -0800 (PST)
+From: Dmitriy Geels <dmitriy.geels@gmail.com>
+To: jikos@kernel.org
+Cc: bentiss@kernel.org,
+	hadess@hadess.net,
+	lains@riseup.net,
+	rydberg@bitmath.org,
 	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] HID: intel-ish-hid: device_lock deadlock between _ish_hw_reset() and PCI unbind
-Date: Fri,  1 Jan 2027 23:48:35 +0800
-Message-ID: <20270101154835.6150-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	dmitriy.geels@gmail.com
+Subject: [PATCH v6 0/3] HID: logitech-hidpp: native K400 Plus touchpad support
+Date: Fri,  1 Jan 2027 17:19:53 +0100
+Message-ID: <20270101161956.110928-1-dmitriy.geels@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -61,79 +99,44 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQD3ULbTyjdrGj41AA--.14185S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7WrWrXryxWw1ftrW3Zr1UWrg_yoW8Kw1fpa
-	9agFWakr4UWF18K3yqga18AFyrua10ka45Gr1rGryfKFW5A3WSyw40qF18JrWUK3s3Aan8
-	Wr42qw109F4jya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUAVWUtw
-	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
-	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW5WwCF04k20xvY0x0EwIxGrwCFx2IqxV
-	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
-	6r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
-	WUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxUIQzVUUUUU
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAWQAAsN
 
-Hi maintainers,
+The K400 Plus reports up to two contacts through HID++ TouchpadRawXY.
+Expose a separate touchpad for userspace gesture handling and keep
+the keyboard and physical buttons on the original input device.
 
-A static concurrency/deadlock analysis tool flagged a potential deadlock
-in drivers/hid/intel-ish-hid/ on mainline commit ec4bfec84a86, which we
-confirmed by manual code inspection and reproduced in a controlled QEMU
-environment. Because changing the reset retry timing and teardown policy
-affects hardware/firmware recovery behavior that we cannot validate on
-real ISH hardware, we are reporting the issue first for your guidance.
+Changes since v5 in response to Sashiko's automated review:
+- Add a Fixes tag for the shared MT slot lookup fix.
+- Publish the input device and its configuration with release/acquire
+  ordering so the report handler sees the initialized configuration.
+- Drop incomplete, spurious or oversized K400 Plus contact frames
+  before updating any slots. Keep empty reports as releases.
+- Release contacts before checking link status so a quick reconnect
+  cannot hide a disconnect from the worker.
 
-Root Cause & Locking Cycle
---------------------------
-Since commit 0d30dae38fe0 ("HID: intel-ish-hid: Use dedicated unbound
-workqueues to prevent resume blocking"), PCI unbind holds
-device_lock(&pdev->dev) across ish_remove() and devres_release_all(),
-destroying dev->unbound_wq and waiting for active work items on that
-workqueue to finish.
+I tested the v6 backport on a K400 Plus (WPID 0x404d) with a Unifying
+receiver on Arch Linux 7.3.11. Powering off with one or two fingers
+on the pad released all active slots. Tracking resumed after each
+reconnect.
 
-Concurrently, an HBM worker running on dev->unbound_wq (for example,
-bh_hbm_work_fn() handling HOST_STOP_RES_CMD) can call _ish_hw_reset()
--> pci_reset_function(pdev), which attempts to acquire
-device_lock(&pdev->dev) (and the upstream bridge device lock if a bus
-reset is needed):
+When I kept one finger on the pad through a power cycle, the cursor
+felt sluggish until I lifted it. The device briefly reported two
+contacts five times after reconnecting. The evdev positions and
+contact counts matched the raw reports, so I left these samples
+unfiltered.
 
-  PCI unbind [holds device_lock(&pdev->dev)]
-    -> ish_remove() / devres_release_all()
-      -> destroy_workqueue(dev->unbound_wq) [waits for HBM worker]
+v5: https://lore.kernel.org/linux-input/20270101140911.72570-1-dmitriy.geels@gmail.com/
 
-  bh_hbm_work_fn() [on dev->unbound_wq]
-    -> _ish_hw_reset()
-      -> pci_reset_function(pdev)
-        -> device_lock(&pdev->dev) [blocks]
+Dmitriy Geels (3):
+  HID: logitech-hidpp: round touchpad resolution to the nearest unit/mm
+  HID: logitech-hidpp: skip touch reports without an available MT slot
+  HID: logitech-hidpp: add native touchpad support for K400 Plus
 
-Controlled QEMU Observation
----------------------------
-In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
-an out-of-tree module simulating a PCI device and a HOST_STOP_RES_CMD
-response raced bh_hbm_work_fn() on dev->unbound_wq against
-devres_release_all() under device_lock(&pdev->dev). Both tasks blocked
-in mutual wait across our 4.5s watchdog window and triggered the kernel
-hung-task / blocked-task trace. No physical Intel ISH hardware or real
-firmware was tested.
+ drivers/hid/hid-logitech-hidpp.c | 251 +++++++++++++++++++++++--------
+ 1 file changed, 191 insertions(+), 60 deletions(-)
 
-Design Question
----------------
-Could the maintainers advise on the preferred fix strategy? For example:
-1. Using non-blocking PCI reset trylocks in _ish_hw_reset() with a
-   delayed retry work on system_dfl_wq (cancelled via
-   disable_delayed_work_sync() in ish_device_disable(), ish_shutdown(),
-   and devres before dev->unbound_wq); or
-2. Skipping or aborting hardware reset once device teardown/unbind has
-   started.
 
-Best regards,
-Pei Wang
+base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
+-- 
+2.98.0
 

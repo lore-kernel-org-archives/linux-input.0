@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798831371;
-	b=2xoBRjXpat32XzE5TdzUPbqV8OVAhSfXoUKhTWVj2xFfn0EjLNTq9EN0kZD8pj6Vs50/
-	 hOF8nzI6PrpBIp6+gu3Xmf7aT7+pc4TegEHlL/5oBvHWZCH74ED1LJv82/nwSYbMv1NJU
-	 wOHo4kHP5bRq4SzdEoZPP441Xte27wzOl2pLI9PbeAcFTCq7XgZ8B4F85S/sPvMSVwniN
-	 5ux3z6qTCcw72Ff7d/UBK55YKYhMmPhx7YhStCUjC9W474OiNQ93oDQcFw1tG3rCwX/CT
-	 XpO4jDR7v3UXp2m7O/eOs0F+ngoD53fReGih9ZG6PqFttGcYd7mfF+scimDnAT4fyWg==
+	t=1798831373;
+	b=zoC+EEf9XM2lcY+3tsaAW2SnroBRruDeLxKVvvsgLmROej/T+Bmzl22OdhM1Wv0j/TAE
+	 8T1FeEh2RY/3rsdtaiHUsVmLmyj8VizI+mrRu/3mfLM04udDSGehkWMLquq9KSIxhK/ZP
+	 mHCEWpKO2urrZABDVkX7Wd7od2JtXlVDcYGoM8bxlGavXsYQTUhgA3wIDXxhzrbXwzZYz
+	 io1/IN1RDQd3nlAc5rMHAOJ7COaNSJib4zdJzOCtmFbHacETgQVBTFxZICif5GLLiVZKv
+	 DGGJs2tKRwMTv0/5WIJjrOKF8Ygf6vSBzFx0272D69NYNcfVTIZ4rqYrDuGbIJipHyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798831371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798831373;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HNb66I5QIjhZbd9L2VYQPxUyDdFmFzQcXiTCu6GhYpw=;
-	b=IFGLkJ7a4eNo7KPhJvIFEBFhkMujFjwSG2u6N6oV80ZMwF2lMVewPBZb4su3k+0i4v4q
-	 tRYfbH1VkddnViq3XZFgjeRVFUWrl1hz39JPGwxrGOjCbCAyKsvFo4P8WatPngCUt5ud8
-	 yd2yKMg+UEdJdJtHOicVSZZ5lSzS3pwt0YLKhHnH7DrCLqv7NfBq7jpx/YqclyAcrIdbv
-	 VM9b70s6gbtSCAi534ddSKESDl30dudYEZjiL5QJKQsIDErHrSmZNH1YcjFXTfZ28llGq
-	 LittuUYB2k6iqVyxSZPb/QP6XV1zEl5EX+xPH5xIrZLvdpZBtqP5o1cMSqcS8RSPFsQ==
+	bh=6wS3BtDL83epZohuOBrrISiIli0hp4K+OdnkdfJJxYs=;
+	b=D+7U81lAxONXxLeMc8YvHE3x8niMQpwjvsrTR8NKL+fSvyu6kE6ZbT2n3ira6KdN2h96
+	 UoGufbulAJaRTIy2WyM1qhfE89/rSCpvYUQxyorqN0kXAPdYJqcFj0WtxVnuHiypgQZoj
+	 /22N4hhNZ4wvqrdF0Ad/bxjrS8utfRcdNLykbC6vMXCXZ3vvoy3bK39D0mfFgi9YZ7+Ea
+	 huMDUV7W1L721gJgPv00U+g1tiJnjvtsSEy4C8hk9QYB4wai2L8fpFTzNVWRq5SUidsfX
+	 VC+jnHhgYAwc9ORBVAlwsDDd6fYb9ufDKV0nopAsw2JoXhzr+QZBMqmwPsFJTg37xrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzL61Zqy;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ybm+zFrI;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4364C606A683
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 19:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4364C606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D130606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 19:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D130606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FzL61Zqy
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f13c94e364so3998297f8f.0
-        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 11:22:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ybm+zFrI
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso4806858f8f.3
+        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 11:22:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798831370; x=1799436170; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798831371; x=1799436171; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HNb66I5QIjhZbd9L2VYQPxUyDdFmFzQcXiTCu6GhYpw=;
-        b=FzL61Zqy2b4u5BnjYUyjanJKzgisUn/OPteBwK848FxeRrR/rfP8UeiyQLw3b84HOi
-         1/TpGhN61aqHR56/szRdIJmYnDczqgJ748tDF0UfGKnwaxOgpDln+JFJ8V4AqPOmnkpP
-         FJcH/CPI/w8kGgQQqzKuQwg9m9erWq0ioCnBFYIUkXrDGle9EwPuP74iBor3kh9tBHfl
-         tYQO0zo8EpAVtJGlEyI+g5ncjkJzOGcL4c9588PO9n10GNFAt0XhtOjR9wlG83SbgdhB
-         rTe4a/NVMMHXhIy9rfGT/uSeE4bM5H7h84YRg9L0MxY87YTqkZoTpbPashm3QV49vl+p
-         4cjQ==
+        bh=6wS3BtDL83epZohuOBrrISiIli0hp4K+OdnkdfJJxYs=;
+        b=Ybm+zFrI/jr1Sc6AoiBIYYTPqHA50V/zgmBOObQPn6PDH1Y5KztkqoUKvAwONVP9AJ
+         9ANCDA3OSNX7md5s8LzBXA8Kh5s2TJHAFWXulpgbG7vz2Isz4nmWU8IBcZaDLZrYLUNX
+         wQWELhtwcov00XpwNC+8clNU3AhFGvuL1AB49LCty2ar4fzeNXGmQcGjXyBC0Jxf+bH2
+         m1c8NxqH1+MTaV1Axbguxy0S+Mz0e/qqwF+q4V6ysjZ3T7pQB7dMUUcHn2a8XaOm3/fT
+         5tZG6xf6jo1L4a57by20TQHWOS4U/dHH2Ug/GOpAQ7wfEzvQO749JKaWNOt3NsFer7i7
+         5yiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798831370; x=1799436170;
+        d=1e100.net; s=20260707; t=1798831371; x=1799436171;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HNb66I5QIjhZbd9L2VYQPxUyDdFmFzQcXiTCu6GhYpw=;
-        b=Vb8fXQBcBZ4OVS3KFn2qTkZtaj0yUKtSAb9h5ufHZF4wyZvfWH+0Fm+qH9BhzRNco+
-         /zAjC1A+AapiZlGGUN8UurotfoFvu7TUwkIXgrZpaJU9Af4AGFadGBuunMhWkiBsgjcg
-         dqLc/k+irhESCmEsjislad15i/6TOKC/aZK7i9Gq60oj1vKNBDjDZar4TVycnpNytH/N
-         89GGe7KY84LFnpj4fw/lxkzQs2TnaZsx8Shzbl8liy/Qd70SoBmYSxqXr1MVQhQMqr5i
-         s2lJK+bVD+tdcilhy0wIjyvdY7jZQ5eiwB/xvjEEaA8wMk1IV2RP800a5RAH+/4PUWbs
-         F4VQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJhDrV6hWfE8cK47RD6X6ZBZq0KQuU0C6hWog3JWfblLiHIaLYZZ/JHzHGaj01/JqmUg1Yh9H0h6QUyQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHA1q9FLg+sUwkhRTvxti0W3HVE14GsKB89AZOM3oknNLKufjEs
-	atHJHGeYuQohHZaz49zCnaO1cmdnp7cF2kAfwtModdyyhfpPJS/LgMxC
-X-Gm-Gg: AZFdTZd+7s0OSk6aV+sKIOdC0qNMlNFS4HOY8nBTKb+qR8xImgwrC45im0yC//l3kyP
-	Rqj4WgW66Rv3fN51B1I+u/ye7P5VNfgkgNvIMeBsx+olqkm3gcY9POZ60V0VMcNRmFqexUWGAxd
-	qA+Udr0fRunUwryB9LP/QsOgNNpBvaCERHgLhiXEg4KzRDc4tvyPu8SEk72sS9z8ShGMbiSFWTJ
-	DL/47CedIXl2i6TvY+Lb7bbRf2Y1xUpqMYtramV7FTpFQmUKtPpkqWTjdUIFRuQged9njfcgJw/
-	u1g/wfiBsZCG1dxnUN3bK8vtpF4MlfvtAVWWYQ10CryvRFQh30zF8EgiRe2d/oLSi5Fez5yEMjE
-	674WBIFJbjptWP5M9Jmxgr5iO/SYGLIQZ6W4+iFva8myc63KHgbBg99Wl4uMd1O2is95SOrNLvJ
-	7QPWeJ7tR3caMyUZaOgM6KNNa8zYKxvcJlfL9v1tmqBNgJ7MckwzUyU1TH3lJ2cxWEWQai1g3IR
-	E6vkThnCod5arY2Jir7w6Iep95HxsmMkCBdKcCvrDFazRtQ6tn+LhbyoDOQj7wAzpjOtHKb3h2z
-	AGDhJZi0mu/X9k3aRlKP82yFmREM+oTvz15zczQIqD2Ej900SlAby/ya0bOPeZdDXZZcMWXk11n
-	F+NbcYjWIHliHap1f7WUUrOEO0Dk=
-X-Received: by 2002:a05:600c:c16e:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bdcf8e49f4mr505502535e9.31.1798831369486;
-        Fri, 01 Jan 2027 11:22:49 -0800 (PST)
+        bh=6wS3BtDL83epZohuOBrrISiIli0hp4K+OdnkdfJJxYs=;
+        b=zVrQ5wq6dxqV0zD2SANPoBzLEv49/T2lmEQtb/SP8fqJHtwaBfe2jKLKdPLT5aDkFp
+         HWZ7a1WHkTzZX/L++ZxEUp8WLITVwm/vRnqpLj6LDrHTQ1E+6USXBvGR0fbzNTEwEnkO
+         jjdm5+l9m2Gp2P2T+Er+Y/u64NHHDv9EhwAym0FQLSI4CTTwKu5D5e+VIFmaLqkvT/Wx
+         xYjIC0RBR8hParmHNMzJOvPpnFp2fqaatCy68olg1lU4ByTDXl+8PZNjZbGEQjC/yJys
+         Kd1w5IK0PGeUATH0N5zUL/Fn6jVyxej+CT14hTBz/XmMK38RHwpHK0w+vThjLvL44K1M
+         VKHA==
+X-Forwarded-Encrypted: i=1; AL+hErEbTDQ0OhbCQRu/TFg5gg3K51Yk/7Hk7WioQjka57QooQpdrADW7tl6a1sZo/mFyuAsqv7YQnBVpqyBrA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFH6vOt2dTeTReaxjm/bYv94wyoJUI4NXpPy0rcz2p5R5lBuE4v
+	kTux4wrGcpI65D5+3o2nV7IpHEjdeG0rnZrB3XrK1mkZoYPfHsHPrub6aDsTiPX10R4=
+X-Gm-Gg: AZFdTZeVE/FFSQMLFIVobLzaqvMuu2fnklfW677Oo2dbhoYJObOu4imvOhRtl0O0DGZ
+	oy0plHoZvnryJXF5McpUS+9uwrkJdjax7SSM+iLdTIJ+mVNIxwtMDJVr/miTrVBQAaIBt+cpdWg
+	7A6LY+sSuYpEPmkEoXy3uGz3TkDLMA+FEpEXzbCSfHYPeTLdFhOOBZi4KqLxPuH9rrHRSVEykGI
+	nbTFzO3TR9m0zcofhkLp/Gc10KsLHilqsT/yPjT3dPMaI3b7J/wBuk7bdiTVlUx8+3Z7wQKxFRs
+	XMlsHO09u/1s0rg/MO9CHyOHeTV1ROJX61Wi8YbFvIGr4WJMAqRLg1XMhbKrqazEKqB4slCl/YC
+	TzAKCxzbsicwTbtiRl1XgiCkIVCjr9Ih+nAA0dwcFbYB2E0PnqIeny+kgFXz0iqG+i5fULXVoy5
+	3lYBVQY7GvDSLRj2b8OsZ4AZkl4V12be1/BuYriRO+uDNHrqlJtQ0Am4Hv4N/h13CJ/a+yJkkcm
+	6ttpzutJj5fY7I0DLbE1YHyk4ulEXrVPx4QmvBo5xmI85Tf1CZMejNRfHAq+OyFTLcQOwBKXQtA
+	gZfLRs0HHVtPbW12aLA70ZDEUZGKR8lDYMdq0x00Vhfs3wWlC/47Slza/1yY+MhouZK3WpSH6mM
+	pzsg9fg2gKugDXcZgJAtHAAO1l0qPaNHp9haCV4mLs6RrpiaM
+X-Received: by 2002:a05:600d:82f1:b0:4bf:3937:a9e with SMTP id 5b1f17b1804b1-4bf39370c50mr230009535e9.3.1798831371452;
+        Fri, 01 Jan 2027 11:22:51 -0800 (PST)
 Received: from dmig-l13.lan ([2a02:2455:ffd8:3900::c9b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm1062620485e9.5.2027.01.01.11.22.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm1062620485e9.5.2027.01.01.11.22.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 11:22:49 -0800 (PST)
+        Fri, 01 Jan 2027 11:22:51 -0800 (PST)
 From: Dmitriy Geels <dmitriy.geels@gmail.com>
 To: jikos@kernel.org
 Cc: bentiss@kernel.org,
@@ -87,9 +87,9 @@ Cc: bentiss@kernel.org,
 	rydberg@bitmath.org,
 	linux-input@vger.kernel.org,
 	dmitriy.geels@gmail.com
-Subject: [PATCH v9 3/5] HID: logitech-hidpp: publish delayed input after registration
-Date: Fri,  1 Jan 2027 20:22:40 +0100
-Message-ID: <20270101192242.191405-4-dmitriy.geels@gmail.com>
+Subject: [PATCH v9 4/5] HID: logitech-hidpp: propagate touchpad slot initialization errors
+Date: Fri,  1 Jan 2027 20:22:41 +0100
+Message-ID: <20270101192242.191405-5-dmitriy.geels@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270101192242.191405-1-dmitriy.geels@gmail.com>
 References: <20270101192242.191405-1-dmitriy.geels@gmail.com>
@@ -104,89 +104,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Raw reports can arrive while hidpp_connect_event() sets up the input
-device for a wireless touchpad or M560. Publishing the pointer in
-hidpp_populate_input() lets a report handler use the device while it
-is still being configured or after a failed registration frees it.
+If input_mt_init_slots() fails, the driver still registers a touchpad
+that cannot track contacts. Propagate the error through input setup
+and free the unregistered device so a later connection can retry.
 
-Leave the pointer unset until registration succeeds. Pair the release
-store with acquire loads in both raw report handlers so they see the
-initialized device. Keep the HID core path separate, since the core
-owns registration for those devices.
+This is an AI-assisted patch.
 
-Treat early M560 reports as normal during setup. Return 1 like the
-touchpad handler so HID core can still deliver them to hidraw without
-logging an error for each report.
-
-Sashiko reported the registration race. This is an AI-assisted patch.
-
-Fixes: c39e3d5fc9dd ("HID: logitech-hidpp: late bind the input device on wireless connection")
+Fixes: 2f31c5252910 ("HID: Introduce hidpp, a module to handle Logitech hid++ devices")
 Signed-off-by: Dmitriy Geels <dmitriy.geels@gmail.com>
 ---
- drivers/hid/hid-logitech-hidpp.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ drivers/hid/hid-logitech-hidpp.c | 36 ++++++++++++++++++++------------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index d911f431b514..857c27497129 100644
+index 857c27497129..4f6d4bb84fb4 100644
 --- a/drivers/hid/hid-logitech-hidpp.c
 +++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -3079,7 +3079,8 @@ static int wtp_raw_event(struct hid_device *hdev, u8 *data, int size)
- 	struct hidpp_report *report = (struct hidpp_report *)data;
- 	struct hidpp_touchpad_raw_xy raw;
+@@ -2958,8 +2958,8 @@ static int wtp_input_mapping(struct hid_device *hdev, struct hid_input *hi,
+ 	return -1;
+ }
  
--	if (!wd || !hidpp->input)
-+	/* Ignore reports until hidpp_connect_event() publishes the input. */
-+	if (!wd || !smp_load_acquire(&hidpp->input))
- 		return 1;
- 
- 	switch (data[0]) {
-@@ -3241,11 +3242,9 @@ static int m560_raw_event(struct hid_device *hdev, u8 *data, int size)
+-static void wtp_populate_input(struct hidpp_device *hidpp,
+-			       struct input_dev *input_dev)
++static int wtp_populate_input(struct hidpp_device *hidpp,
++			      struct input_dev *input_dev)
  {
- 	struct hidpp_device *hidpp = hid_get_drvdata(hdev);
+ 	struct wtp_data *wd = hidpp->private_data;
  
--	/* sanity check */
--	if (!hidpp->input) {
--		hid_err(hdev, "error in parameter\n");
--		return -EINVAL;
--	}
-+	/* Leave early reports to HID core until the input is registered. */
-+	if (!smp_load_acquire(&hidpp->input))
-+		return 1;
+@@ -2983,8 +2983,8 @@ static void wtp_populate_input(struct hidpp_device *hidpp,
+ 	else
+ 		__set_bit(INPUT_PROP_BUTTONPAD, input_dev->propbit);
  
- 	if (size < 7) {
- 		hid_err(hdev, "error in report\n");
-@@ -4077,8 +4076,6 @@ static int hidpp_input_mapped(struct hid_device *hdev, struct hid_input *hi,
- static void hidpp_populate_input(struct hidpp_device *hidpp,
- 				 struct input_dev *input)
+-	input_mt_init_slots(input_dev, wd->maxcontacts, INPUT_MT_POINTER |
+-		INPUT_MT_DROP_UNUSED);
++	return input_mt_init_slots(input_dev, wd->maxcontacts, INPUT_MT_POINTER |
++				   INPUT_MT_DROP_UNUSED);
+ }
+ 
+ static void wtp_touch_event(struct hidpp_device *hidpp,
+@@ -4073,13 +4073,18 @@ static int hidpp_input_mapped(struct hid_device *hdev, struct hid_input *hi,
+ }
+ 
+ 
+-static void hidpp_populate_input(struct hidpp_device *hidpp,
+-				 struct input_dev *input)
++static int hidpp_populate_input(struct hidpp_device *hidpp,
++				struct input_dev *input)
  {
--	hidpp->input = input;
--
- 	if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP)
- 		wtp_populate_input(hidpp, input);
- 	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560)
-@@ -4133,6 +4130,7 @@ static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hid
+-	if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP)
+-		wtp_populate_input(hidpp, input);
+-	else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560)
++	int ret;
++
++	if (hidpp->quirks & HIDPP_QUIRK_CLASS_WTP) {
++		ret = wtp_populate_input(hidpp, input);
++		if (ret)
++			return ret;
++	} else if (hidpp->quirks & HIDPP_QUIRK_CLASS_M560) {
+ 		m560_populate_input(hidpp, input);
++	}
+ 
+ 	if (hidpp->quirks & HIDPP_QUIRK_HIDPP_WHEELS)
+ 		hidpp10_wheel_populate_input(hidpp, input);
+@@ -4089,6 +4094,8 @@ static void hidpp_populate_input(struct hidpp_device *hidpp,
+ 
+ 	if (hidpp->quirks & HIDPP_QUIRK_HIDPP_REPROG_CONTROLS_BTNS)
+ 		hidpp20_reprog_controls_populate_input(hidpp, input);
++
++	return 0;
+ }
+ 
+ static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hidinput)
+@@ -4129,7 +4136,10 @@ static int hidpp_input_configured(struct hid_device *hdev, struct hid_input *hid
+ 		}
  	}
  
- 	hidpp_populate_input(hidpp, input);
-+	hidpp->input = input;
+-	hidpp_populate_input(hidpp, input);
++	ret = hidpp_populate_input(hidpp, input);
++	if (ret)
++		return ret;
++
+ 	hidpp->input = input;
  
  	return 0;
- }
-@@ -4605,12 +4603,13 @@ static void hidpp_connect_event(struct work_struct *work)
- 
- 	ret = input_register_device(input);
- 	if (ret) {
--		hidpp->input = NULL;
- 		input_free_device(input);
+@@ -4599,9 +4609,9 @@ static void hidpp_connect_event(struct work_struct *work)
  		return;
  	}
  
- 	hidpp->delayed_input = input;
-+	/* Raw reports can arrive before registration completes. */
-+	smp_store_release(&hidpp->input, input);
- }
- 
- static void hidpp_reset_hi_res_handler(struct work_struct *work)
+-	hidpp_populate_input(hidpp, input);
+-
+-	ret = input_register_device(input);
++	ret = hidpp_populate_input(hidpp, input);
++	if (!ret)
++		ret = input_register_device(input);
+ 	if (ret) {
+ 		input_free_device(input);
+ 		return;
 -- 
 2.98.0
 

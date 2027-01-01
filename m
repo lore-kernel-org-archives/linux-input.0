@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798815296;
-	b=X7IB2S6CeAyPkWOay4BPW8mGsJX523gTwYEeHtx7sFuS73teQ/wuqjqAyUZj5KhBfuFx
-	 DMiYztSZsnnrJ4AIcxb8SigZol4YJsdeOyyCH+d2459M/AdrqSiKl7RT22zpKekG+iyhD
-	 I0iBvyLcLMsIv1e0QBDhL1295lliacVrUWuAPbzuOjliD1mJGH/3LTLvu18Fe8aukABhW
-	 E91SipSCouzDJZSsrnvPvQZljjvuTGF0DMU8GgOadwgBPUI6SiwUCXLd/UrJ1duz8EwEr
-	 dZRmQrxQgqEQEuWnPb+2l7Sgb1l0tq60F80a9y/PmmbOsj7GS8pTB99gWFPLt8yk68Q==
+	t=1798815317;
+	b=E2GaOGha6ihMiH02TS3DQrWOkzz7VXo7OZGuqd2bqmNaR9XujmWkb9ZjzMnD1XCYVpAj
+	 2qa5e8jZbrugxceAUbBvF220/m2w9lhH2mChcJFQOsVva8IUu4VR1TYjdmiKyfNZ94TGq
+	 UEnL7jz1C1nF2wnQXFZQbJAwVlTf2LOOuoj8yXf47qLY1CIZrSSMIp3vJ8QXgRm4oXnGo
+	 u1goes+PobnfpSQj+8ZNKGf9ypslYIoWjpDaspp7YthzTox/sQyN3q8vw6Vtm8RlqKGwk
+	 C0VqC4GK/BXyvCMmp5vuFEontWBvkade9td4etNmYBuHNUm9YU2z2mJjGrhWuQP1VIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798815296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798815317;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=iLtBbac3gX73u/JiWurli7F41t0vDenkbGJAeaMBymE=;
-	b=iqHQXDD3/6v6npaDNciRuw8dk3jRrdBIk47nW9PuBr2c7E+543FNiycVYrtzwC3YmLo2
-	 sjBH8p9Qz3/Ipaf+QQLou7nw0VQfnvraVniYKa33usrBUtsJj48ZzxpvAeJ2xsf0nL/FO
-	 KIVFvkzOuKCo1aNVMbeOtvZkU+sdrQdKj+XYBdTxFP2eoVYa1KUblPTLyYZwzZT5bPKGf
-	 c9WK7kWsZ4ZKdqgH8EwdsvnM7eZZMJDl2ExJeAVwAnNKoGLxCbCLQx9DZy8E0e2MAUGOX
-	 k0qvBrCM/gRgR2/uUMYFpC3vU6tpaGbt90HjQOyMcxhFglAnmrAN4nyy2jYDKS6SURA==
+	bh=B26xK1HG6PMsO0XvZz5sLZ8o5ZeobiBdcNK1AkENFAE=;
+	b=3jUC0Wh03buWmyhrjDm1L+h4wiD8SHyIBtIKLCKyV9dUZPKgKxLU2fZ7r0joOWdTRuyi
+	 lQCd5l6cGGFwE6aZaakw15tWxxIuyN/nWBWJwD+KuCKzD1xYOYUk9yEPucL0zmRU1W5fU
+	 SU6jg9enjLabfNa+e8dgPgIoFCVw585+Mo7w+yTbD1Zii9bBE1vvEB9PFINlsqe5LqOIT
+	 rWrFrC+tDI0QR8zfeM8lkU5uhho0TtPlCv4BU2PqP0kOeeM0OiIhy3Y98xnY+5AFT4k/4
+	 NGcAHFbJrgxa8dKQXFjFF3avpfx1ZZjP568YYgKUKeyTjjK73Ocphx4LpYVJ18rKIUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nW2K1X7z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0Dt77Oq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34022606A683
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 14:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B60606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 14:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nW2K1X7z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFD741F000E1;
-	Fri,  1 Jan 2027 14:54:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0Dt77Oq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86AE81F000C4;
+	Fri,  1 Jan 2027 14:55:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798815296;
-	bh=iLtBbac3gX73u/JiWurli7F41t0vDenkbGJAeaMBymE=;
+	s=k20260515; t=1798815316;
+	bh=B26xK1HG6PMsO0XvZz5sLZ8o5ZeobiBdcNK1AkENFAE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nW2K1X7zq1VkEq0SB67LtSjGVNGjufOQXdUEd2kNp0tQK0SlxWAthoLTVhEwc+28Q
-	 P00wNh21bAHR2G1aro7IWjJtEZ0Su2B5G07QL6mI+ukMFZ5NdHvty2A6K98uv7wR/i
-	 QNggSbYNftDPtkwyOI2SrTTxadX6Xi1eIWYI07EQ80802+QCIC/x90IzW3Lxox9hwa
-	 cyRwzOURVkBGV+8zigmLKOwZusrXkEndJh/Kd2AOXUcyZ5CLhxI6+FFMg5H5mgqXwo
-	 P9Nf8TMf+Dx/ZQut7XfVMdPRCtbmDq2+K8TK2nJ15eXGhvkWxMN6gL6JZUn5f2WDPZ
-	 VQexNjsaTveZg==
-Message-ID: <sashiko-outbox-294801@kernel.org>
+	b=Z0Dt77Oq7DESD8qEw00E5tNML8mjtsg6aOPcTFe7jvWxBAlWfDXDF55wEyKEuXGhp
+	 kxheqqScGLgUzscdYHiz7YkeEzUH1+zPgNPi9kCU2mTishoICN+J2HyaLeuZ6zUt0l
+	 iAfUU06VOm/AO5KnokoYHsz1+ssCUBzU8StbLv1k5ByjTo5xfgaWoGro3Y76a1CgVx
+	 f0oGoxzVFebOOwUxbw5Ox7Tkd3DckPX1NgqAzadXkuK0qTpypmIh7jcdDSlNF6AzLg
+	 LapokctMUTiUQU00XKu3LPx3GMUxx8PpSVu9VwdOtZT10ywZFVZ2/w3W840Ibikw0Y
+	 YFsP6IXoWKKvA==
+Message-ID: <sashiko-outbox-294802@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/5] iio: light: hid-sensor-prox: Expose presence as
- IIO event with threshold controls
+Subject: Re: [PATCH v4 4/5] iio: light: hid-sensor-prox: Handle signedness,
+ alignment, and expose NullState nodataval
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Adrian Arjoca" <ardox@axos-project.com>
 Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20270101141939.61434-6-ardox@axos-project.com>
+In-Reply-To: <20270101141939.61434-5-ardox@axos-project.com>
 References: <20270101141939.61434-1-ardox@axos-project.com>
- <20270101141939.61434-6-ardox@axos-project.com>
+ <20270101141939.61434-5-ardox@axos-project.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-input@vger.kernel.org
@@ -61,531 +61,307 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 14:54:54 +0000
+Date: Fri, 01 Jan 2027 14:55:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 16 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [Critical] iio: hid-sensor-prox: self/AB-BA deadlock on threshold_lock
-  via runtime PM
-- [Medium] iio: hid-sensor-prox: event threshold ignores HID VTF units
-  and unit_expo
-- [Medium] iio: hid-sensor-prox: runtime suspend skips setting
-  threshold_needs_restore
-- [Medium] iio: hid-sensor-prox: hid_prox_resume() skips
-  hid_sensor_set_power_work()
-- [Medium] iio: hid-sensor-prox: hid_prox_remove() leaks
-  sensor_hub_device_open ref
-- [Medium] iio: hid-sensor-prox: stale event_enabled after failed
-  power-off in config
-- [Medium] iio: hid-sensor-prox: CONFIG_PM=3Dn threshold/raw I/O powers
-  off sensor
-- [Medium] iio: hid-sensor-prox: data race on last_presence and
-  event_enabled
-- [Medium] iio: hid-sensor-prox: corrupt narrow signed feature reads and
-  <=3D0 bound checks
-- [Medium] iio: hid-sensor-prox: synchronous hid_prox_resume() regresses
-  resume latency
-- [Medium] iio: hid-sensor-prox: resume writes threshold in D4 and stale
-  cache skips retry
-- [Low] iio: hid-sensor-prox: define standard HID modifier IDs in
-  hid-sensor-ids.h
-- [Low] iio: hid-sensor-prox: use pm_sleep_ptr() and pm_ptr() for
-  hid_prox_pm_ops
-- [Low] iio: hid-sensor-prox: threshold restore abandoned on
-  active-power error
-- [Low] iio: hid-sensor-prox: signed/unsigned mismatch in threshold
-  bounds check
-- [Low] iio: hid-sensor-prox: KCSAN data race on threshold_needs_restore
+- [High] iio: hid-sensor-prox: missing bounds and NullState guards in
+  prox_nodataval()
+- [High] iio: hid-sensor-prox: 32-bit unsigned nodataval prints -1 in
+  prox_read_raw()
+- [Medium] iio: hid-sensor-prox: undisclosed nodata substitution on
+  IIO_ATTENTION
+- [Medium] iio: hid-sensor-prox: prox_nodataval() misses opposite-bound
+  narrow ranges
+- [Medium] iio: hid-sensor-prox: Ordinal 1 samples checked against
+  top-level prox_attr
+- [Low] iio: nodataval ABI docs contradict prox_nodataval() and kernel
+  version
+- [Low] Documentation: ABI: sysfs-bus-iio nodataval mismatches code and
+  version
+- [Low] iio: hid-sensor-prox: prox_nodataval() accepts unsupported
+  3-byte HID fields
+- [Low] iio: hid-sensor-prox: signed overflow multiplying 4-byte
+  attention by 100
 --
 
-commit 122ca5688a21726828e077db61f459c161d04043
+commit 0f4f48c4edb56a0b0b99bf7f6daf16006f6a6d7d
 Author: Adrian Arjoca <ardox@axos-project.com>
 
-iio: light: hid-sensor-prox: Expose presence as IIO event with threshold co=
-ntrols
+iio: light: hid-sensor-prox: Handle signedness, alignment, and expose NullS=
+tate nodataval
 
-This commit exposes human presence transitions on HID proximity sensors as
-IIO threshold events with enable and threshold value controls, and caches
-and restores the configured threshold across suspend and resume cycles.
+This commit normalizes out-of-range HID NullState readings in hid-sensor-pr=
+ox
+to a deterministic per-channel sentinel value and exposes it via a new
+nodataval sysfs attribute.  It also uses get_unaligned_le*() and attribute
+signedness when decoding samples, updates scan_type.format, adds
+HID_USAGE_SENSOR_HUMAN_PROXIMITY to prox_sensitivity_addresses, and documen=
+ts
+the nodataval ABI.
+
+> diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/=
+testing/sysfs-bus-iio
+> index 2b6f57041763d..585cd2914f738 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-iio
+> +++ b/Documentation/ABI/testing/sysfs-bus-iio
+> @@ -1687,6 +1687,19 @@ Description:
+>  		indicate closer objects, and vice versa. Units after
+>  		application of scale and offset are meters.
+> =20
+> +What:		/sys/bus/iio/devices/iio:deviceX/in_proximity_nodataval
+> +What:		/sys/bus/iio/devices/iio:deviceX/in_proximityY_nodataval
+> +What:		/sys/bus/iio/devices/iio:deviceX/in_distance_nodataval
+> +What:		/sys/bus/iio/devices/iio:deviceX/in_distanceY_nodataval
+> +KernelVersion:	7.6
+
+[Severity: Low]
+Should in_distance_nodataval and in_distanceY_nodataval be dropped from this
+ABI entry, and should KernelVersion be updated?  No driver in the tree
+implements nodataval for IIO_DISTANCE channels, and Makefile is currently at
+7.4-rc1 rather than 7.6.
+
+> +Contact:	linux-iio@vger.kernel.org
+> +Description:
+> +		Sentinel raw value reported by the channel (via read_raw or
+> +		buffered samples) when no valid measurement is available, such
+> +		as HID NullState out-of-range sentinels when no target is
+> +		detected. Only present on channels whose valid logical range is
+> +		narrower than the sample storage width.
+
+[Severity: Low]
+Does this description match what prox_nodataval() checks?  The text says
+nodataval is exposed when the valid logical range is narrower than the samp=
+le
+storage width (32-bit storagebits in prox_parse_report()), whereas
+prox_nodataval() compares a single bound against the HID field width
+BYTES_TO_BITS(attr->size).
 
 > diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-=
 sensor-prox.c
-> index 713045c060548..7f8c1adf01dc4 100644
+> index 63fd3eff171c1..713045c060548 100644
 > --- a/drivers/iio/light/hid-sensor-prox.c
 > +++ b/drivers/iio/light/hid-sensor-prox.c
-> @@ -4,17 +4,27 @@
-[ ... ]
-> +#define HID_USAGE_SENSOR_DATA_MOD_MAXIMUM		0x2000
-> +#define HID_USAGE_SENSOR_DATA_MOD_MINIMUM		0x3000
-> +#define HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW		0x7000
-
-[Severity: Low]
-Should these standard HID Sensor Usage Table modifier constants be defined
-in include/linux/hid-sensor-ids.h alongside HID_USAGE_SENSOR_DATA_MOD_NONE
-and HID_USAGE_SENSOR_DATA_MOD_CHANGE_SENSITIVITY_* instead of locally here?
-Defining them privately in a leaf driver risks macro redefinition conflicts
-once other HID sensor drivers or common helpers adopt them.
 
 [ ... ]
 
-> @@ -139,6 +158,112 @@ static const struct iio_chan_spec_ext_info prox_ext=
-_info[] =3D {
-[ ... ]
-> +static bool prox_threshold_in_device_bounds(struct prox_state *st, s32 v=
-al)
-> +{
-> +	struct hid_sensor_hub_device *hsdev =3D st->common_attributes.hsdev;
-> +	struct hid_sensor_hub_attribute_info bound_info;
-> +	u32 min_attr =3D HID_USAGE_SENSOR_HUMAN_PRESENCE |
-> +		       HID_USAGE_SENSOR_DATA_MOD_MINIMUM;
-> +	u32 max_attr =3D HID_USAGE_SENSOR_HUMAN_PRESENCE |
-> +		       HID_USAGE_SENSOR_DATA_MOD_MAXIMUM;
-> +	s32 min_cap =3D 0, max_cap =3D 0;
-> +
-> +	if (!prox_value_in_range(&st->threshold_low, val))
-> +		return false;
-> +
-> +	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-> +						hsdev->usage, min_attr,
-> +						&bound_info) =3D=3D 0 &&
-> +	    bound_info.units =3D=3D st->threshold_low.units &&
-> +	    bound_info.unit_expo =3D=3D st->threshold_low.unit_expo &&
-> +	    sensor_hub_get_feature(hsdev, bound_info.report_id,
-> +				   bound_info.index, sizeof(min_cap),
-> +				   &min_cap) >=3D 0 &&
-> +	    min_cap > 0 && prox_value_in_range(&bound_info, min_cap) &&
-> +	    val < min_cap)
-> +		return false;
-> +
-> +	if (sensor_hub_input_get_attribute_info(hsdev, HID_FEATURE_REPORT,
-> +						hsdev->usage, max_attr,
-> +						&bound_info) =3D=3D 0 &&
-> +	    bound_info.units =3D=3D st->threshold_low.units &&
-> +	    bound_info.unit_expo =3D=3D st->threshold_low.unit_expo &&
-> +	    sensor_hub_get_feature(hsdev, bound_info.report_id,
-> +				   bound_info.index, sizeof(max_cap),
-> +				   &max_cap) >=3D 0 &&
-> +	    max_cap > 0 && prox_value_in_range(&bound_info, max_cap) &&
-> +	    val > max_cap)
-> +		return false;
-> +
-> +	return true;
-> +}
-
-[Severity: Low]
-Can out-of-range values bypass this bounds check due to signed/unsigned
-mismatches?
-
-For unsigned fields (logical_minimum >=3D 0), prox_value_in_range() casts
-both the value and bounds to u32.  On an unsigned 32-bit threshold_low
-whose logical_maximum has bit 31 set, a negative input such as -1 wraps to
-0xFFFFFFFF and passes prox_value_in_range(), then passes the signed check
-val > max_cap (-1 > max_cap is false) when min_cap is absent or 0.
-Gating the checks on min_cap > 0 and max_cap > 0 also skips enforcement for
-valid bounds that are <=3D 0 on signed fields or have bit 31 set on unsigned
-32-bit fields.
-
-[Severity: Medium]
-Does sensor_hub_get_feature() corrupt 1- or 2-byte signed feature reads
-here, in prox_restore_presence_threshold_locked(), and in
-prox_read_event_value()?
-
-sensor_hub_get_feature() zeroes the caller's s32 buffer and copies only
-field_size bytes from host-endian field->value[0] without sign-extending:
-
-drivers/hid/hid-sensor-hub.c:sensor_hub_get_feature() {
-    ...
-	for (i =3D 0; i < field->report_count && copied < report_size; ++i) {
-		to_copy =3D min(field_size, report_size - copied);
-		memcpy(&((u8 *)buffer)[copied], &field->value[i], to_copy);
-		copied +=3D to_copy;
-	}
-    ...
-}
-
-For a 1- or 2-byte signed field on little-endian hosts, a negative value
-like -1 reads back as 255 or 65535, so prox_read_event_value() returns a
-corrupted positive value, readback =3D=3D st->threshold_val fails on restor=
-e,
-and min_cap/max_cap are misread (and on big-endian hosts, narrow reads copy
-the leading zero bytes).  Independently, requiring min_cap > 0 and
-max_cap > 0 skips validation whenever a valid device bound is 0 or
-negative.  Decoding feature reads according to attr->size and signedness,
-as prox_capture_sample() does, would avoid this.
-
-> +static void prox_restore_presence_threshold_locked(struct prox_state *st,
-> +						   bool in_active_power)
-> +{
-> +	struct hid_sensor_hub_device *hsdev =3D st->common_attributes.hsdev;
-> +	s32 readback =3D 0;
-> +	int ret;
-> +
-> +	if (!prox_has_threshold_low(st) || !st->threshold_set ||
-> +	    !st->threshold_needs_restore)
-> +		return;
-> +
-> +	ret =3D sensor_hub_set_feature(hsdev, st->threshold_low.report_id,
-> +				     st->threshold_low.index,
-> +				     sizeof(st->threshold_val),
-> +				     &st->threshold_val);
-> +	if (ret < 0) {
-> +		if (in_active_power)
-> +			st->threshold_needs_restore =3D false;
-> +		return;
-> +	}
-> +
-> +	ret =3D sensor_hub_get_feature(hsdev, st->threshold_low.report_id,
-> +				     st->threshold_low.index,
-> +				     sizeof(readback), &readback);
-> +	if (ret >=3D 0 && readback =3D=3D st->threshold_val) {
-> +		st->threshold_needs_restore =3D false;
-> +		dev_dbg(&st->common_attributes.pdev->dev,
-> +			"Restored HPD presence threshold low to %d\n",
-> +			readback);
-> +	} else if (in_active_power) {
-> +		st->threshold_needs_restore =3D false;
-> +	}
-> +}
-
-[Severity: Low]
-Why clear threshold_needs_restore when set_feature fails or readback does
-not match under in_active_power?
-
-Every active-power caller (hid_prox_runtime_resume(), prox_read_raw(),
-prox_write_event_config(), and prox_read_event_value()) passes
-in_active_power =3D true, so a transient transport error or firmware settli=
-ng
-delay silently abandons restoration and leaves the hardware at threshold 0
-until the next system sleep or manual rewrite.
-
-[ ... ]
-
-> @@ -167,6 +292,8 @@ static int prox_read_raw(struct iio_dev *indio_dev,
->  		attr =3D &prox_state->prox_attr[chan->scan_index];
->  		min =3D attr->logical_minimum;
->  		hid_sensor_power_state(&prox_state->common_attributes, true);
-> +		if (READ_ONCE(prox_state->threshold_needs_restore))
-> +			prox_restore_presence_threshold(prox_state, true);
->  		raw_val =3D sensor_hub_input_attr_get_raw_value(hsdev,
-
-[Severity: Low]
-Is this lockless READ_ONCE() paired with plain stores to
-threshold_needs_restore in prox_restore_presence_threshold_locked(),
-prox_write_event_value(), and hid_prox_resume()?  Concurrent raw reads
-and threshold updates will trigger a KCSAN data race unless all writes to
-threshold_needs_restore use WRITE_ONCE().
-
-[ ... ]
-
-> @@ -236,9 +363,139 @@ static int prox_write_raw(struct iio_dev *indio_dev,
-[ ... ]
-> +static int prox_write_event_config(struct iio_dev *indio_dev,
-> +				   const struct iio_chan_spec *chan,
-> +				   enum iio_event_type type,
-> +				   enum iio_event_direction dir,
-> +				   bool state)
-> +{
-> +	struct prox_state *prox_state =3D iio_priv(indio_dev);
-> +	int ret;
-> +
-> +	if (chan->type !=3D IIO_PROXIMITY || chan->channel !=3D HID_HUMAN_PRESE=
-NCE ||
-> +	    type !=3D IIO_EV_TYPE_THRESH || dir !=3D IIO_EV_DIR_EITHER)
-> +		return -EINVAL;
-> +
-> +	guard(mutex)(&prox_state->threshold_lock);
-> +
-> +	if (state =3D=3D prox_state->event_enabled)
-> +		return 0;
-> +
-> +	ret =3D hid_sensor_power_state(&prox_state->common_attributes, state);
-
-[Severity: Critical]
-Does holding threshold_lock across hid_sensor_power_state(..., true)
-deadlock on the first read or write when runtime PM is enabled?
-
-Under CONFIG_PM=3Dy, hid_sensor_power_state(..., true) calls
-pm_runtime_resume_and_get(&st->pdev->dev).  Because the platform device
-starts in RPM_SUSPENDED and returns there after autosuspend, this
-synchronously invokes hid_prox_runtime_resume() on the same thread:
-
-prox_read_event_value()   [or prox_write_event_config/value()]
-  mutex_lock(&prox_state->threshold_lock)
-  hid_sensor_power_state(..., true)
-    pm_runtime_resume_and_get(&st->pdev->dev)
-      hid_prox_runtime_resume()
-        prox_restore_presence_threshold()
-          mutex_lock(&st->threshold_lock)  <-- self-deadlock
-
-Any unprivileged local user reading world-readable
-in_proximity0_thresh_either_value triggers this hang deterministically on
-sensors with THRESHOLD_LOW, leaving threshold_lock held and the device
-stuck in RPM_RESUMING (blocking suspend and driver removal).  Even when
-the device is not initially suspended, a concurrent prox_read_raw() in
-hid_prox_runtime_resume() creates an ABBA deadlock between RPM_RESUMING
-and threshold_lock.
-
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	if (state) {
-> +		prox_state->last_presence =3D -1;
-> +		prox_restore_presence_threshold_locked(prox_state, true);
-> +	}
-> +
-> +	WRITE_ONCE(prox_state->event_enabled, state);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does this leave prox_state->event_enabled stale as true when
-hid_sensor_power_state(..., false) returns an error?
-
-In hid_sensor_power_state(..., false), atomic_dec(&st->user_requested_state)
-and rpm_drop_usage_count() run before rpm_suspend() can return a negative
-error such as -EAGAIN (for example on a concurrent prox_read_raw()) or
--EPERM (when pm_qos_resume_latency_us is 0).  Returning early keeps
-event_enabled set, so retrying event disable or running hid_prox_remove()
-decrements both reference counts a second time and underflows them.
-
-> +static int prox_read_event_value(struct iio_dev *indio_dev,
-> +				 const struct iio_chan_spec *chan,
-> +				 enum iio_event_type type,
-> +				 enum iio_event_direction dir,
-> +				 enum iio_event_info info,
-> +				 int *val, int *val2)
-> +{
-[ ... ]
-> +	ret =3D hid_sensor_power_state(&prox_state->common_attributes, true);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	prox_restore_presence_threshold_locked(prox_state, true);
-> +	ret =3D sensor_hub_get_feature(hsdev, prox_state->threshold_low.report_=
-id,
-> +				     prox_state->threshold_low.index,
-> +				     sizeof(cur_val), &cur_val);
-> +	hid_sensor_power_state(&prox_state->common_attributes, false);
-
-[Severity: Medium]
-On a CONFIG_PM=3Dn kernel, does this hid_sensor_power_state(..., false) call
-(and the matching calls in prox_write_event_value() and prox_read_raw())
-power off the sensor while presence events are enabled?
-
-When CONFIG_PM is disabled, hid_sensor_power_state() does not reference-
-count power users and calls _hid_sensor_power_state(st, false) directly.
-That puts the sensor into D4_POWER_OFF and NO_EVENTS as soon as any user
-reads in_proximity0_thresh_either_value or in_proximity0_raw, silently
-stopping event delivery while event_enabled remains true.
-
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	*val =3D cur_val;
-> +	*val2 =3D 0;
-> +
-> +	return IIO_VAL_INT;
-> +}
-> +
-> +static int prox_write_event_value(struct iio_dev *indio_dev,
-> +				  const struct iio_chan_spec *chan,
-> +				  enum iio_event_type type,
-> +				  enum iio_event_direction dir,
-> +				  enum iio_event_info info,
-> +				  int val, int val2)
-> +{
-[ ... ]
-> +	if (chan->type !=3D IIO_PROXIMITY || chan->channel !=3D HID_HUMAN_PRESE=
-NCE ||
-> +	    type !=3D IIO_EV_TYPE_THRESH || dir !=3D IIO_EV_DIR_EITHER ||
-> +	    info !=3D IIO_EV_INFO_VALUE || val2 !=3D 0 ||
-> +	    !prox_has_threshold_low(prox_state))
-> +		return -EINVAL;
-
-[Severity: Medium]
-Should prox_read_event_value() and prox_write_event_value() account for
-threshold_low.units and threshold_low.unit_expo instead of exposing raw
-unscaled integers?
-
-Channel 0 reports presence as a boolean 0/1 value with default scale 1.0,
-while threshold_low is a HID feature report with its own units and
-unit_expo metadata (which prox_threshold_in_device_bounds() itself checks).
-Returning cur_val as IIO_VAL_INT and rejecting val2 !=3D 0 ignores HID VTF
-scaling (unlike hid_sensor_read/write_raw_hyst_value() using
-convert_from/to_vtf_format()) and provides no IIO_EV_INFO_SCALE attribute,
-leaving userspace with firmware-dependent raw numbers on a new IIO ABI.
-
-[ ... ]
-
-> @@ -249,6 +506,25 @@ static int prox_proc_event(struct hid_sensor_hub_dev=
-ice *hsdev,
->  	struct prox_state *prox_state =3D iio_priv(indio_dev);
+> @@ -67,6 +70,75 @@ static const struct iio_chan_spec prox_channels[] =3D {
+>  	PROX_CHANNEL(false, 0),
+>  };
 > =20
->  	dev_dbg(&indio_dev->dev, "prox_proc_event\n");
-> +	if (READ_ONCE(prox_state->event_enabled) &&
-> +	    prox_state->presence_chan >=3D 0 && prox_state->presence_valid) {
-> +		int cur =3D !!prox_state->human_presence[prox_state->presence_chan];
+> +static bool prox_value_in_range(const struct hid_sensor_hub_attribute_in=
+fo *attr,
+> +				s32 raw_val)
+> +{
+> +	if (attr->logical_minimum < 0)
+> +		return raw_val >=3D attr->logical_minimum &&
+> +		       raw_val <=3D attr->logical_maximum;
 > +
-> +		if (cur !=3D prox_state->last_presence) {
-> +			enum iio_event_direction dir =3D
-> +				cur ? IIO_EV_DIR_RISING : IIO_EV_DIR_FALLING;
+> +	return (u32)raw_val >=3D (u32)attr->logical_minimum &&
+> +	       (u32)raw_val <=3D (u32)attr->logical_maximum;
+> +}
 > +
-> +			prox_state->last_presence =3D cur;
-> +			iio_push_event(indio_dev,
-> +				       IIO_UNMOD_EVENT_CODE(IIO_PROXIMITY,
-> +							    HID_HUMAN_PRESENCE,
-> +							    IIO_EV_TYPE_THRESH,
-> +							    dir),
-> +				       iio_get_time_ns(indio_dev));
+> +static bool prox_nodataval(const struct hid_sensor_hub_attribute_info *a=
+ttr,
+> +			   s32 *nodata)
+> +{
+> +	u64 max_unsigned;
+> +	s64 min_signed;
+> +
+> +	if (attr->size <=3D 0 || attr->size > 4)
+> +		return false;
+
+[Severity: Low]
+Should prox_nodataval() reject attr->size =3D=3D 3 as well?  With 3-byte fi=
+elds
+permitted here, prox_parse_report() exposes a 24-bit nodataval sentinel, wh=
+ile
+prox_capture_sample() returns -EINVAL for raw_len =3D=3D 3 and
+sensor_hub_input_attr_get_raw_value() silently returns 0.
+
+> +	if (attr->logical_minimum < 0) {
+> +		min_signed =3D -(1LL << (BYTES_TO_BITS(attr->size) - 1));
+> +		if (attr->logical_minimum > min_signed) {
+> +			*nodata =3D (s32)min_signed;
+> +			return true;
 > +		}
+> +		return false;
 > +	}
-> +	prox_state->presence_valid =3D false;
+> +
+> +	max_unsigned =3D GENMASK_ULL(BYTES_TO_BITS(attr->size) - 1, 0);
+> +	if ((u32)attr->logical_maximum < max_unsigned) {
+> +		*nodata =3D (s32)(u32)max_unsigned;
+> +		return true;
+> +	}
 
 [Severity: Medium]
-Is there a data race on last_presence and missing ordering on
-event_enabled between prox_write_event_config() and prox_proc_event()?
+Can prox_nodataval() miss channels whose logical range is narrowed at the
+opposite end of the field width?  Signed fields only check logical_minimum >
+min_signed (missing ranges like [-128..126]), and unsigned fields only check
+logical_maximum < max_unsigned (missing 1-based ranges like [1..255]), leav=
+ing
+out-of-range NullState values unhandled on those channels.
 
-prox_proc_event() runs from sensor_hub_raw_event() under an IRQ-disabled
-spinlock without holding threshold_lock, so plain reads and writes of
-last_presence race with prox_write_event_config():
+> +	return false;
+> +}
 
-CPU0                                CPU1
-prox_write_event_config()           sensor_hub_raw_event()
-                                      prox_proc_event()
-                                        if (READ_ONCE(event_enabled))
-  /* disable, then re-enable */
-  last_presence =3D -1;
-  WRITE_ONCE(event_enabled, true);
-                                          last_presence =3D cur; <-- race
-                                          iio_push_event(...)
+[Severity: High]
+Will prox_nodataval() break sensors whose HID report descriptor omits Logic=
+al
+Minimum and Logical Maximum?
 
-On weakly ordered architectures, the lack of release/acquire ordering
-between last_presence =3D -1 and event_enabled =3D true also allows
-prox_proc_event() to observe a stale last_presence and drop the initial
-event.  Protecting event_enabled and last_presence with an IRQ-safe
-spinlock would serialize both paths.
+hid_add_field() allows logical_minimum =3D=3D logical_maximum (defaulting to
+0..0).  When both are 0, prox_nodataval() returns true and
+prox_value_in_range() rejects every non-zero reading, so prox_read_raw() and
+prox_capture_sample() overwrite all valid non-zero measurements with nodata.
+
+Separately, sensor_hub_fill_attr_info() does not save field->flags, so
+non-NullState fields with narrow bounds are also treated as NullState
+channels.  Compare hidinput_hid_event(), which requires both
+logical_minimum < logical_maximum and HID_MAIN_ITEM_NULL_STATE.
 
 [ ... ]
 
-> @@ -445,9 +753,63 @@ static void hid_prox_remove(struct platform_device *=
-pdev)
+> @@ -89,17 +164,23 @@ static int prox_read_raw(struct iio_dev *indio_dev,
+>  		address =3D prox_state->channel2usage[chan->scan_index];
+>  		report_id =3D prox_state->prox_attr[chan->scan_index].report_id;
+>  		hsdev =3D prox_state->common_attributes.hsdev;
+> -		min =3D prox_state->prox_attr[chan->scan_index].logical_minimum;
+> +		attr =3D &prox_state->prox_attr[chan->scan_index];
+> +		min =3D attr->logical_minimum;
+>  		hid_sensor_power_state(&prox_state->common_attributes, true);
+> -		*val =3D sensor_hub_input_attr_get_raw_value(hsdev,
+> -							   hsdev->usage,
+> -							   address,
+> -							   report_id,
+> -							   SENSOR_HUB_SYNC,
+> -							   min < 0);
+> -		if (prox_state->channel2usage[chan->scan_index] =3D=3D
+> -		    HID_USAGE_SENSOR_HUMAN_ATTENTION)
+> -			*val *=3D 100;
+> +		raw_val =3D sensor_hub_input_attr_get_raw_value(hsdev,
+> +							      hsdev->usage,
+> +							      address,
+> +							      report_id,
+> +							      SENSOR_HUB_SYNC,
+> +							      min < 0);
+> +		if (!prox_value_in_range(attr, raw_val) &&
+> +		    prox_nodataval(attr, &nodata)) {
+> +			*val =3D nodata;
+> +		} else {
+> +			*val =3D raw_val;
+> +			if (address =3D=3D HID_USAGE_SENSOR_HUMAN_ATTENTION)
+> +				*val *=3D 100;
+> +		}
+>  		hid_sensor_power_state(&prox_state->common_attributes, false);
+>  		ret_type =3D IIO_VAL_INT;
+
+[Severity: High]
+Does IIO_VAL_INT misformat 32-bit unsigned nodataval readings as -1?
+
+For a 4-byte unsigned channel, prox_nodataval() stores 0xFFFFFFFF (-1 as s3=
+2)
+in nodata.  prox_read_nodataval() prints 4294967295 with "%u" and buffered
+samples decode 4294967295, but __iio_format_value() formats IIO_VAL_INT with
+"%d", so in_proximityY_raw prints -1 and never matches in_proximityY_nodata=
+val
+(valid 32-bit unsigned readings with bit 31 set wrap negative the same way).
+Returning IIO_VAL_INT_64 with *val =3D (s32)u32_val and *val2 =3D 0 avoids =
+the
+sign wrap.
+
+[ ... ]
+
+> @@ -196,19 +280,32 @@ static int prox_capture_sample(struct hid_sensor_hu=
+b_device *hsdev,
+>  	if (usage_id =3D=3D HID_USAGE_SENSOR_HUMAN_ATTENTION)
+>  		multiplier =3D 100;
 > =20
->  	iio_device_unregister(indio_dev);
->  	sensor_hub_remove_callback(hsdev, hsdev->usage);
-> +	if (prox_state->event_enabled)
-> +		hid_sensor_power_state(&prox_state->common_attributes, false);
->  	hid_sensor_remove_trigger(indio_dev, &prox_state->common_attributes);
->  }
-
-[Severity: Medium]
-Does hid_prox_remove() leak a sensor_hub_device_open() reference when
-events are enabled under CONFIG_PM=3Dy?
-
-hid_sensor_power_state(..., false) calls pm_runtime_put_autosuspend(),
-which arms the 3-second autosuspend timer without running
-hid_prox_runtime_suspend().  hid_sensor_remove_trigger() immediately calls
-pm_runtime_disable() and pm_runtime_set_suspended(), canceling the timer
-without executing _hid_sensor_power_state(..., false), which leaks
-data->ref_cnt on the parent HID sensor hub and leaves the sensor powered
-on.
-
-> +static int __maybe_unused hid_prox_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev =3D dev_get_drvdata(dev);
-> +	struct prox_state *prox_state =3D iio_priv(indio_dev);
-> +	int ret;
-> +
-> +	scoped_guard(mutex, &prox_state->threshold_lock) {
-> +		if (prox_state->threshold_set)
-> +			prox_state->threshold_needs_restore =3D true;
+> +	attr =3D &prox_state->prox_attr[chan];
+>  	switch (raw_len) {
+>  	case 1:
+> -		prox_state->human_presence[chan] =3D *(u8 *)raw_data * multiplier;
+> -		return 0;
+> +		raw_val =3D attr->logical_minimum < 0 ?
+> +			  *(s8 *)raw_data : *(u8 *)raw_data;
+> +		break;
+>  	case 2:
+> -		prox_state->human_presence[chan] =3D *(u16 *)raw_data * multiplier;
+> -		return 0;
+> +		raw_val =3D attr->logical_minimum < 0 ?
+> +			  (s16)get_unaligned_le16(raw_data) :
+> +			  (u16)get_unaligned_le16(raw_data);
+> +		break;
+>  	case 4:
+> -		prox_state->human_presence[chan] =3D *(u32 *)raw_data * multiplier;
+> +		raw_val =3D (s32)get_unaligned_le32(raw_data);
+> +		break;
+> +	default:
+> +		return -EINVAL;
 > +	}
 > +
-> +	ret =3D pm_runtime_force_resume(dev);
-> +	if (ret)
-> +		return ret;
+> +	if (!prox_value_in_range(attr, raw_val) &&
+> +	    prox_nodataval(attr, &nodata)) {
+> +		prox_state->human_presence[chan] =3D nodata;
+>  		return 0;
+>  	}
 
 [Severity: Medium]
-Does replacing hid_sensor_pm_ops.resume with pm_runtime_force_resume()
-regress system sleep resume by skipping hid_sensor_set_power_work()?
+Can Ordinal 1 fallback samples be decoded with the wrong signedness or
+overwritten with nodata when their field attributes differ from the top-lev=
+el
+field?
 
-Previously, hid_sensor_resume() scheduled attrb->work to restore
-poll_interval, raw_hystersis, and latency_ms after system sleep.
-pm_runtime_force_resume() only invokes hid_sensor_runtime_resume(), so
-those userspace-configured settings are now silently lost across suspend
-and resume.  When the sensor was active, it also enables ALL_EVENTS and
-sleeps in _hid_sensor_power_state() before the threshold is restored.
+sensor_hub_input_get_attribute_info() skips HID_UP_ORDINAL fields, so
+prox_attr[chan] always holds the top-level field's bounds.  When
+sensor_hub_raw_event() or sensor_hub_process_pending_field() forwards an
+Ordinal 1 fallback sample (added in commit "HID: hid-sensor-hub: Support
+Ordinal 1 fallback and filter NullState values"), prox_capture_sample() and
+prox_read_raw() still decode signedness and range-check against the top-lev=
+el
+prox_attr[chan].
 
-[Severity: Medium]
-Does calling pm_runtime_force_resume() and
-prox_restore_presence_threshold() synchronously here regress system resume
-latency?
-
-Commit 7f6cf7414538 ("iio: hid-sensors: use asynchronous resume")
-specifically moved HID sensor resume into attrb->work to avoid stalling
-S3/S0ix resume.  Running _hid_sensor_power_state(..., true) synchronously
-now executes blocking HID feature transfers plus
-msleep_interruptible(poll_value * 2) directly in the system resume
-callback whenever the sensor is active, and still blocks on two feature
-transfers when threshold_set is true.
-
-> +	prox_restore_presence_threshold(prox_state, false);
-> +
+> -	return -EINVAL;
+> +	prox_state->human_presence[chan] =3D raw_val * multiplier;
 > +	return 0;
-> +}
-
-[Severity: Medium]
-Can this call write the threshold while the sensor is still closed in D4
-and then falsely clear threshold_needs_restore?
-
-If the sensor autosuspended before system sleep, pm_runtime_force_resume()
-returns 0 without powering it on.  prox_restore_presence_threshold() then
-issues sensor_hub_set_feature(), which updates the in-kernel
-field->value[0] cache before sending SET_REPORT and returns 0 even if the
-transport rejects or drops it while closed.  The immediate
-sensor_hub_get_feature() readback leaves field->value[0] untouched on a
-failed GET_REPORT, so readback =3D=3D st->threshold_val evaluates true and
-clears threshold_needs_restore permanently while hardware remains at 0.
-
-> +static int __maybe_unused hid_prox_runtime_suspend(struct device *dev)
-> +{
-> +	if (!hid_sensor_pm_ops.runtime_suspend)
-> +		return 0;
-> +
-> +	return hid_sensor_pm_ops.runtime_suspend(dev);
-> +}
-
-[Severity: Medium]
-Should hid_prox_runtime_suspend() set threshold_needs_restore =3D true when
-threshold_set is true?
-
-Right now threshold_needs_restore is only set in hid_prox_resume().  After
-configuring a threshold and letting the sensor autosuspend to D4_POWER_OFF,
-hid_prox_runtime_resume() calls prox_restore_presence_threshold(), which
-immediately returns because threshold_needs_restore is false, leaving the
-threshold unrestored across runtime PM cycles.
-
-> +static const struct dev_pm_ops hid_prox_pm_ops =3D {
-> +	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, hid_prox_resume)
-> +	SET_RUNTIME_PM_OPS(hid_prox_runtime_suspend,
-> +			   hid_prox_runtime_resume, NULL)
-> +};
-[ ... ]
-> @@ -465,7 +827,7 @@ static struct platform_driver hid_prox_platform_drive=
-r =3D {
->  	.id_table =3D hid_prox_ids,
->  	.driver =3D {
->  		.name	=3D KBUILD_MODNAME,
-> -		.pm	=3D &hid_sensor_pm_ops,
-> +		.pm	=3D &hid_prox_pm_ops,
->  	},
 
 [Severity: Low]
-Can hid_prox_pm_ops use SYSTEM_SLEEP_PM_OPS() / RUNTIME_PM_OPS() (or
-DEFINE_RUNTIME_DEV_PM_OPS()) with pm_ptr(&hid_prox_pm_ops) so the
-__maybe_unused annotations can be dropped and the compiler can eliminate
-the PM callbacks when CONFIG_PM or CONFIG_PM_SLEEP is disabled?
+Can raw_val * multiplier overflow signed 32-bit arithmetic for a 4-byte
+HID_USAGE_SENSOR_HUMAN_ATTENTION field?
+
+Before this patch, the 4-byte case multiplied *(u32 *)raw_data * multiplier=
+ as
+unsigned u32.  With raw_val as signed s32 and multiplier =3D=3D 100, a desc=
+riptor
+allowing |raw_val| > INT_MAX / 100 triggers signed overflow UB (and UBSAN
+splats) here, as well as in the unchecked *val *=3D 100 in prox_read_raw().
+
+[ ... ]
+
+> @@ -235,8 +332,16 @@ static int prox_parse_report(struct platform_device =
+*pdev,
+>  		st->scan_mask[0] |=3D BIT(index);
+>  		channels[index] =3D prox_channels[i];
+>  		channels[index].scan_index =3D index;
+> +		if (channels[index].type =3D=3D IIO_PROXIMITY) {
+> +			s32 nodata;
+> +
+> +			if (prox_nodataval(&st->prox_attr[index], &nodata))
+> +				channels[index].ext_info =3D prox_ext_info;
+> +		}
+
+[Severity: Medium]
+Why is nodataval only exposed on IIO_PROXIMITY channels when prox_read_raw()
+and prox_capture_sample() also substitute nodata on IIO_ATTENTION?
+
+For an out-of-range reading on HID_USAGE_SENSOR_HUMAN_ATTENTION, both paths
+skip the * 100 percentage scaling and emit an unscaled raw sentinel (such as
+255 or 65535) on in_attention_input and in buffered samples, while userspace
+has no nodataval attribute to recognize it.  Gating the substitution on
+IIO_PROXIMITY (or exposing and documenting nodataval for IIO_ATTENTION) wou=
+ld
+keep the behavior consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101141939.6143=
-4-1-ardox@axos-project.com?part=3D5
+4-1-ardox@axos-project.com?part=3D4

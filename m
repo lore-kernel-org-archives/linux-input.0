@@ -1,78 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798783766;
-	b=g3Qcutj7JxDQqp2FLRj84bswfkrGBkmUs3ph2bjS3TKtHJjl0rK2JPkQQPT5aDB0D8Tp
-	 pT5lNs1nNhGea5uZgLrNVLpIVfVheP+YWhu8kNF9UrXgBDW81bLUw8drWIoQWExHcgzAV
-	 TKMtry+K5GJnlGQipgAGMhdMkhatEs/6ArYzoX8Z7OWQZDTJvKyLysBkLgdkAsHUlGERG
-	 Frv0pDeewIXorNeYAGaNi4M5/b73pLTUoh6r9hIMFQFkoe9gcOKccQNk+EBxWOwN1OrlS
-	 tek92jF+fBUpQHGU1tk05ngsHO5PeYfe3msY7X27m1OkWK0nbrMltBesHFjBHPuWZYQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798783766;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DN97GBLjUYCQk582wxQSXIdeeIdGHku6MRS4YaCKKSQ=;
-	b=FnYLb/9nbxckDDJJCB/5bQYyzRd7pa2saSVzYf44b6lXq0XmuqxgpKbMdTjc+bdMOed9
-	 tGy6GZrX/5UgzYt/i+2Trk+ea9qDRdo7i1r85UvH793CQvUTt6DB1Jkadaxi0nnjrjOBk
-	 7aoS3LWy67WTOPJFmCpRF4nY0IfqOBOuQkuVv3+vF5k3xThQY7LXGzQbmPexGrryiynnt
-	 z/7EET05ZrxfBnMjj3LedoXQ86vCSIDv6Iiz2H9Yq+FN5UssBcES9gf3cA49Dd/YxfokP
-	 qrXb8rN1C3ZH/jam0hWflREwDx//10RdxUckTW0jpNf8z6Y4PJr42imn6bUiHgpmRGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHzzQ+yV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9925606A683
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 06:09:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHzzQ+yV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798783765;
-	b=RET6okaEPVjfFyUV1dR8tlsgetDwEvYOZEI+to8Z61PPKfseZ26hVNB6A0co+OimK4at
-	 IDGA20spfczj2gFd+q+SiqtmevK7y108AkLr6vQ7jTzPAqDqFcZAErJybTxYXPkMIDpU1
-	 AT3LXudXq5WGajKf4Yp4SUJE0ouwE6nishNEKbcONKFw0dFnrbQGtv6F0JxQqTw9CV1xj
-	 vb/YwdxR66IsTowcRq5ougPmpccyqdZsYKw6IzVWibcsiPOm/SeX7IoV4vUa1be/HP4BS
-	 rdYkRDdDOvVNKeoIIzT+8vEObC+rsLTBq5lnl8fMIkQib6iZ6m+pv4X8oEk8cl841Ow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798783765;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DN97GBLjUYCQk582wxQSXIdeeIdGHku6MRS4YaCKKSQ=;
-	b=1JUmCvo6kQevaYAWivbXoAvVS/pr47iwO2CNsmaHXs2ry0sXgdjtujnPZ85BTzxRo8aA
-	 q33SShq+plA+vw6CslNRbdIP/zox2HHqn5Z9b2liO7zi8O+KGt0sEiSKzD/YzevzH4cK5
-	 BHoD0ekNz2OauQqTTFFNDL5IYR3QWH76V8hWCF+UDPsYd121jPYasIAo4MGJ7VoKMWhhT
-	 LNwvN2qArbxHBXti7U56LVNw+hvkIPuzgEJHnf5JIM3f6rLlmVFNY5HpdkI65TmYGOJjI
-	 CPOC9Vvmu1Eh9TKLzND/ogH2z4qnR4AOZb+F0ZtBHVMqGxxzk3uCRC9v1S9kvBWwnYA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798785307;
+	b=DXAq2OvAiVOjfo09uL8k5TKu7T+OSnC7vaCBbK2Q4nLGB2VoGV5Xp4tg8CWGf8tIRuO5
+	 9WIJn8OYLS+ZzK5djwrdfsiV9T5scGKjaLyt83DYmt1x/Iar/SwPIzI0PJJkwyUW+atDm
+	 zHZzKg5axF2zUzutujnChwLEBh522uFeoAXcLNXQLcWJgUhQIFvJgAlPf/WaXPMXfda4y
+	 alRerw4jR+d2/DEA4kGUJK7xICL1GtE4VjGIkJmR+r/M5hurafpSjareBeaFLkdVN2x9B
+	 81Ob4VFx9nWWVqNsnYb1Ry/N8SLKsqeWzGFxh/774ks/JPtntkWdfmOCm6gsdGOu/wA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798785307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=x3/5TVXoxSJFOsGCD0zL8GWJKVkjFzfwA2f4hm6wUqI=;
+	b=QES00e2cCN7EXiUTfnSC8NNWVVHSsZwQHTVj2aJSbvqLhhnpTbo+NHfqF9G9C/VbNGEd
+	 iE4PWj9g44s/HvUPToyY0QNnJBzrs7+UhPr5bYMmsIrorseYiZcwfmtAclhS/XINcfHxk
+	 ooL+snwoxDylEO5AZUyBBRI3Q64M7vwQQ8rIp5Lz84pCNST/Mf8IOMiBpfUZb8aIMOQpq
+	 6FNYkoSstnH9/FV3y9i+siJDPdoblSiBLnCGH8cBaesWkRiTUhf1Ws+vNPx2fwr6ihIyC
+	 kaGiIE7zeUwpIF4obUNlngxwsmAdIfiP84FTJtrHer7nL/vF7/+tr1iTDotmjRJeeXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=io+MTdf8;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A6B71F000CA;
-	Fri,  1 Jan 2027 06:09:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798783765;
-	bh=DN97GBLjUYCQk582wxQSXIdeeIdGHku6MRS4YaCKKSQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eHzzQ+yVq2X0ZXKbgPTDYN5ZZlFU5Sa+b2ahgZmI9haLRq8Qy58fXDRUhiNHEVDYZ
-	 dmPdputkugqBVwg9csv3cHkCLyC/A43bf+bJfz9xGm/NhkWaqR5tp56tkfWS20hakO
-	 6AA23v+juAd0/3ZDAiEHB/XclOm4CS9qNubMKRnvGEeBz5k+P0OCTaH2xsBj+9VjH8
-	 Nu59TYBkJV+lUHyNla6GzlOAHhS/m8E6yb+88W2iEMeLa7rZ7TyxQNnl20pMgJP9zl
-	 dA9tTxzAeg4/wngIiZVkAiFCyFdrEnrfSzBjRWHVjXXwdaDIJR9z6Q0U3+DPeMyeA6
-	 y6bv3oZmTrjog==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AF1C754FC5;
-	Fri,  1 Jan 2027 06:09:24 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 14:09:24 +0800
-Subject: [PATCH v3 1/2] Input: stmpe-keypad - size the keymap for 12 rows
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB2B606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 06:35:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB2B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=io+MTdf8
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso14738200eec.1
+        for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 22:35:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798785306; x=1799390106; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=x3/5TVXoxSJFOsGCD0zL8GWJKVkjFzfwA2f4hm6wUqI=;
+        b=io+MTdf8zuPYxzY2nFvNZt5oC8CwesSpNWqFjEs2dSCZNKQ6X/1QTmxF/4MiNb2nYz
+         DSXOIYQXvRSu0UdUND6FUlUBbSD8UlPUDTbldDb9qZ3QvNFvaRZ9GjHMoOgb02tlXorV
+         CgDMVjgGqwW4Hd5hHH2JoxzLJSkr0kR5uof4VHQF7KMDBxulGKrKxB35s95FaBZT9QdR
+         OsbxdWQC6PoCpUlOyt+YrxeVfdnJgSao6MP7IhJ1TGY0FMLhaCoFFXr/p5N8jX/lD6AU
+         4Wcu7rtlYUkKlZ02pyCDm7DgAHEcKH158i6X8JR+0M214XIpkgg4ktjcwU4oNRTnG7OV
+         CSrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798785306; x=1799390106;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x3/5TVXoxSJFOsGCD0zL8GWJKVkjFzfwA2f4hm6wUqI=;
+        b=F5gKLnRNEc/Vg7xxkLgp6BfoRPJkQ6T5YT0SecfLRuAQk58ReP5TRFAp/Iy3kl/lc7
+         cT7KKq6unSvYq/QlNQ63g8sh53yps9ReNi93dLf4+ZGyY713LrGo1NkZ13xxGAflYQSu
+         nqCacS8QqpE3k97uhu4ZjHGHu62XHKDybRfRpZChZrz42cuybTQf+dHY6Nhctu60GG2n
+         fQw6AiwSlzTxMovNNBjKtNGcQBbEElFEyK5VrmTxaGGPKXmkTAOGXI81PfMm3Edh2QNS
+         twvrPEjz9AgYQb+JWw7FJhxL+I4fz3ajvxEwEyG/+vx913qPEKbpWXy85D18ouqOv+BH
+         QH8Q==
+X-Gm-Message-State: AB4q+uG5F9OXBM40CmGIv/CnRDCPLs5m/aQiXMj3cVMkebdDPa8GrBOo
+	isHWV4OyNxx8mmz9c5rr8zvtcC2gMi9vo7dxmRV8nHU10Jnm56OM3fFC
+X-Gm-Gg: AZFdTZctXVwIk61wO3X0c8H5Is99kSUFMuwMPwfCva1qhlruCMkliVTWf4aBk7EmqZg
+	YEC7HNkeg/OzRaX9IQ4YptL6smzo+jLM8jynsWeLQG5M75SzK0urUc4RY1/la3sQecI1TQ68aun
+	qLAqDfjN75HkFcZZpfcCmVfPVINN8Y3iW1cBQfjO+wQFuAeH+UsZ+gAWSw54xpSrEz/AmtWO/pY
+	UzYEcu6YVkjMH8hH9LAZ3Oo1NOX1WfWZoqau8XDj3FNHVWve6FS/UAuVkJg+2AgWO7rqssu5wMA
+	/OeCg35typwv137DfGyEQsnJU/t+dSk7C8kyA8X4dgqVs44xGRGLZgJhyPMQmmDiB4vQ5y7jJdp
+	Gl9vgAdHBbhlJ4Py+cJClZzGtXS8fXrJH5DCOkUNyluyXpXc4FB9d7AfyurKa4ARI+/oJIYjVEP
+	58iDQFJ7cu182KsJpTkh7kX8yVfQ1eA11Vpaxi80I7aT8jBVNS3BWP7icaJsWlSP6EK54msoHEa
+	VfI5eUcniRcbDgbxr7O8cIZdVveyEuWl9fMSPK+rv1ZoiQIyL3s98hor9xIs3SWGH7UWuX1B92r
+	ybkHezpWyD5oUNKBwnn7zFFprZAzvOv7YkqQ3K/OxnIweYRKiRFEvKU8OQY9mCKR4QoZUmk2xJu
+	kPf9QL961Xd8i71nyvQ==
+X-Received: by 2002:a05:7300:818d:b0:369:5583:bf4c with SMTP id 5a478bee46e88-38b278fca2fmr53848400eec.28.1798785306135;
+        Thu, 31 Dec 2026 22:35:06 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:1b41:9285:a955:108a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm83259766eec.25.2026.12.31.22.35.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 22:35:05 -0800 (PST)
+Date: Thu, 31 Dec 2026 22:35:02 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Anthony Picos <anthony15picos@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: xpad - add support for LeadJoy controllers
+Message-ID: <azdJE203tSpqyGf1@google.com>
+References: <20261231222811.180522-1-anthony15picos@gmail.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -82,82 +95,23 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-stmpe-keypad-keymap-v3-1-62ca78e3e65d@gmail.com>
-References: <20270101-stmpe-keypad-keymap-v3-0-62ca78e3e65d@gmail.com>
-In-Reply-To: <20270101-stmpe-keypad-keymap-v3-0-62ca78e3e65d@gmail.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Maoyi Xie <maoyixie.tju@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798783763; l=1822;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=hLcXd4SQWtaS0Bfd8Wl23L4wi58bZWngytMgJIK4jo4=;
- b=vkMMbAShLOqlW6Fv0VgQ56UDlPP7HXjvqmCX9OZ9YwK6ZH7yQDpWWT3wo8qPi/LX9vvh2hKIi
- YqDadlYMMHGAmax9TtpYgLezugQbKMiWQVYT1WBfZoC3YaY0Fh2oEQO
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231222811.180522-1-anthony15picos@gmail.com>
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+On Thu, Dec 31, 2026 at 05:28:11PM -0500, Anthony Picos wrote:
+> Add the USB ID 4131:3519 used by LeadJoy controllers. The device
+> exposes a standard Xbox 360 interface (ff/5d/01) but is not bound
+> by xpad because the vendor ID is missing from the table.
+> 
+> Tested on a LeadJoy Saber Plus by binding the ID to xpad through new_id.
+> 
+> Claude (claude-opus-5-6) was used to diagnose the problem and to
+> help write this patch and changelog.
+> 
+> Signed-off-by: Anthony Picos <anthony15picos@gmail.com>
 
-STMPE2401 and STMPE2403 support 12 rows, but keypad->keymap[] has room
-for 8. If the device tree has keys in rows 8 to 11,
-matrix_keypad_build_keymap() writes them past the end of the array at
-probe.
-
-Size the keymap for 12 rows, and reject a matrix larger than the chip
-supports. STMPE1801 has no entry in stmpe_keypad_variants[], so its
-keypad is now rejected at probe.
-
-Reproduced in a userspace harness under AddressSanitizer. Not tested
-on hardware.
-
-Fixes: a4164863e150 ("Input: stmpe - enforce device tree only mode")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/20260804151530.8D0881F000E9@smtp.kernel.org/
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
----
-I used an LLM to help write the harness and this patch.
----
- drivers/input/keyboard/stmpe-keypad.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/input/keyboard/stmpe-keypad.c b/drivers/input/keyboard/stmpe-keypad.c
-index c295caeecfe0..f58438bc77ec 100644
---- a/drivers/input/keyboard/stmpe-keypad.c
-+++ b/drivers/input/keyboard/stmpe-keypad.c
-@@ -43,7 +43,7 @@
- #define STMPE_KEYPAD_MAX_DEBOUNCE	127
- #define STMPE_KEYPAD_MAX_SCAN_COUNT	15
- 
--#define STMPE_KEYPAD_MAX_ROWS		8
-+#define STMPE_KEYPAD_MAX_ROWS		12
- #define STMPE_KEYPAD_MAX_COLS		8
- #define STMPE_KEYPAD_ROW_SHIFT		3
- #define STMPE_KEYPAD_KEYMAP_MAX_SIZE \
-@@ -365,6 +365,12 @@ static int stmpe_keypad_probe(struct platform_device *pdev)
- 	if (error)
- 		return error;
- 
-+	if (rows > keypad->variant->max_rows ||
-+	    cols > keypad->variant->max_cols) {
-+		dev_err(&pdev->dev, "invalid matrix size %ux%u\n", rows, cols);
-+		return -EINVAL;
-+	}
-+
- 	error = matrix_keypad_build_keymap(NULL, NULL, rows, cols,
- 					   keypad->keymap, input);
- 	if (error)
+Applied, thank you.
 
 -- 
-2.34.1
-
-
+Dmitry

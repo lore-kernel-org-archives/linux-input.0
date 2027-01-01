@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798756121;
-	b=ql5zpe8UhQjba/HujBPgUsu3QE2mGaQqfWxDhhrMSULuumZwScKpfBJOkG3Pc67q/nJR
-	 HtA0to0nebZ7c+3dFOEx/5it+lzoz93S4mylgoOMiR/vQORYhS73RWCYID8YJKECZggig
-	 LewiOdQ3i8R0+CXW5wfi7ZXQKLXSBGDaE6HeMLZDISyEBd6eQ3iQKt0lYp/zgB9KDVIYM
-	 hfjEoqIN2X65DInNGbmfz6grXtZlrGp3lNuVxfWkTk4xJ/owyCu3v+FG61JOVnLB/rGPe
-	 YzloIO9Oq17OCuVX9DOssqLLdP+Zq3zvOPGla64DAg3eJTNjzcWaGiOoYVINhKaGmQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798756121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
-	b=xASzA/9k4/+LuT2cyJ5ux8f2rs/NHyxkVS9tyE53W+KrHexQWx7gvMNWrDQqyjKPF0aI
-	 NfGcp3qFxJtccdJwtnHCKmLQ71aElQmletI8shAorjA/ixECiCqCJFWSmblc2Qn9ILxen
-	 FyE7b2NMfc28FnJNc9jtue7vFZOjq23VRQNwopQKgGbUdO7028cyjBdoGYVJwnyBAe447
-	 2IYO7kfDawS0WRCoT/dnIcVRAmzbmRWyujlF4qjI50njA02yiiqK4ea+armV9YsguTA0X
-	 06piX2KLIBQUUEMTZGPyqRMesCCXX37vHJ1jVbAX5xJB3M9Vo5jp/7zq7lH2ceXdCng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFH7bF4f;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798762682;
+	b=TGw80TV+nUAwFAZW5IyAPydEsiOFOFLmZwYG4JUhdr4k06Io+dfHeAwXaoi8G5uHaJwS
+	 Eo4Y81QCiO6eQIXmLgIZ0f9qLs44ytXvSyAjuBg/+OlkoniM4eg6U+hne73XZw0jNtMA9
+	 aZkD3Ix0H7yRVWjRfLoq9z/bzM2Z5ulypl1WFsP3v1nspH2ZvDBOUJk30iBWVWTpvWodq
+	 XErDcorhucPhFiWzePtsGusjAu8QDWPA9dK1SG6mF2lQPeZU46L98wr6wSdOMxQlwJBSx
+	 AYhT9irgcflmNrmUQuiCSkziThWVABK5D7bpgGWVMzxpd9t7IxBycmLPNjqkBjy1/7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762682;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8MI3YzIGyiY+uoB0BocTItcWzMuL7d1FdG90HS1Clag=;
+	b=NAXBpM2+9U3qing0ZFxbf/9Ga5PolX/n2+3YRqV4fr8CV5uvUkGWHRkC3rYiQXDRroiT
+	 WOr27N4YdWZHMSgoRU9SeLXo+FrTjqbjdLCiPjPWGNkSE6h+rs/fxLmEwkLk01dweLuQx
+	 BWa/z1OJrtxrBQJ4THkoCl+AwvPq6O3ptAW+alkPFf7de0381VUV2QVqWhrpy7VGfH/7v
+	 7U9hFR/Q4e35Y3z4WzrQgwXVsW3jTEIMNzOMd5XtrBU1cU8a0w68ADRLRv9cJIgygjiyB
+	 BgSsRcDtPr3gWyA22TCPaRkVS3/UyXtM3KJ/Qm9mx4PWgrJhymnp8NQqKU0Bc6WBvVg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpYsXZM5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29221606A68C;
+	Fri,  1 Jan 2027 00:18:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpYsXZM5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798762682;
+	b=uKcVA2okJT5DL7n22E7byPS9NiabYuezcJfhaRYciFOLHNi4yZhE6zMSrNSMd+JU9WCE
+	 tttOBMM56xnCbZpdT8cbJ41RJC7TIR4NM0vO96aYgn6tUmM+23FB+8Xdf22Toopi40qCB
+	 GaahPm+SSzd5RF3IrrkOXQVQH+BRz7Kv+Jv+WNLNXJB/8nAGdTpZmo4S6bodboX0EYPPB
+	 wIWsO1gUJ2/FBJTrgy47PFxrc8wJ4BszIohEzrJyj/aVEk6Nx7fsij1i9bkmJ2RGvlaBm
+	 fRPUDOeN0Ago41Tea3i+fc0fTdPSkSFXr5bmiLXl18r9gvohUlIDjZiFWzvjNFuWptw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798762682;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8MI3YzIGyiY+uoB0BocTItcWzMuL7d1FdG90HS1Clag=;
+	b=0Z3ok9i0st4kaZuABSMK+sCYrC2bLQhpUa2dKAGJSAntUTz1DYD1B2naD+xSGArt38iU
+	 u5T53MavbSmJ0qX5TUS/8VF0+Y10hu9Cppbn7g/oOO5U9RC1s8ULNaC+nw/+TuQAm8XBl
+	 UG+DCSM3LD69o6jx4I98bm/5198XVgrUc6HvbGwIDEA4Y5o1IeZZEJ8OuRW3o/SaMYRsa
+	 Op4wT8a1IM3JPRiS74Yk3UJQlKzLUt1a/xcSmESxTyI2JN2pl1CgEedxdaTSJHIuPDQQR
+	 x1JmkRbfYTHV8e1dWd1gb70N7wKSyE1yir+dfB6tM2mTZH0N8RiW1ypLEiVJG0/k3uQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D72606A31F
-	for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 22:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D72606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFH7bF4f
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b921bd4c31so71366757b3.2
-        for <linux-input@vger.kernel.org>; Thu, 31 Dec 2026 14:28:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798756120; x=1799360920; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
-        b=OFH7bF4fbkYFtnudXU5rNKb8HyDia/v1BD2dxQmHAAkz/b1LA8QmGG0Mdas22ppDXI
-         F70Re2lGBeH0VrX+qzgLHj5nVN25yfKdljtU3/8AzusDBh0zWlapTzAAS7C7nG41X/ac
-         mEZoJzp+lWg+1QUdNYFl9kSISU6OGTRCCs6eFmybl91p83bXjXVUbKHSvkjLUmPvxBm6
-         CpfjOyIdwPW56PWPX6gXlWMg3e/64FVE1sYk1CsBk9EdjNQCsHEIukWEfWvDkqAnmUs8
-         j09aTSagO/buuleKp5YZ8zyJ58siO7uW7Kq4CvI1XWYJMo2L+EEVgkxwXrUoSOjd27kY
-         LkWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798756120; x=1799360920;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
-        b=P1jN6TpHmHlTdWh1cbXkceshxdz/QlBiJUdSFJQXYt38j9cyUinHifCWidsUNs27x9
-         hNVctcfcFjJLcMuHmWYvtNdIqXTbtUZ6elypHoJBZNnYgQs7oy+S6SSEXFFJCLctg8U6
-         6mkwLNufAKKTS53rpmh7TkY809a9gqKU3u2iNE8heqJJl3v62FPTrQFXXoAgtC0uECef
-         znlG+GbrY2gC1Z0nv8WOfGseRETAibmJ6/fo0rqjPiYWqUcPFaNkR0a2gO0t+Xy3fRTB
-         5jCl/tIAfcwO55HMIjEw7IeSeF3+QO8O8Lj6l7bUorzqicEI1GI9NSb0dr4oeKQ5bEyI
-         FWZA==
-X-Gm-Message-State: AB4q+uEt+Xj530B8K1drRvV+kKD+1xXsSDB0j7q7Jbo9KXR5NSEBmjcU
-	8tDaMN0o3Su5hcSu+fCzILAZMj9Y6g/Y0jqJR8Ri1pDGOZMdREUez54l
-X-Gm-Gg: AZFdTZd7K1O7IJy7jh90sdNgJNOUHEhI7ahic8aJyvRKjKAkhuZJSxVypqx/pTGjeo/
-	GF4nJtDzTgD7RSCn3VxVrcpbe1oXVE9AG+jNInLlGrJBiUwWHRUR3WGvwY4BjC2FC9jxT73yWBp
-	XYqCr0q4nhwmsfHajIouT6nhvV4lK4cpEprsVcPnfZIN7GmUVnCQUsUlUFDaP+fQPmjl4p1fkwm
-	g8LAmzL22QZ2Y+cMPFDl/vZeLJkHMhJnOLkR1cwiYuHYug+8YDbFj6CVBvIak7Af9nztUoNK1yb
-	l4dywdo9rINEirGUieIqz362S0NuGq+YOdpcLcC0t+bLTaR/PmWehtnOm4l9g0g8ZhayPNKCqfI
-	UtG5S2zWWODu8S8a7XiBeaILZpFiEQugXaMdDYTcsjfsuoxvA/+rfHRdI1Jt0a1ypoY6YMjGKwC
-	hCitnnn+zzE4kOH5rWeCu5EZFBQOfV5BCbNkDPx0MoYqMWpBnqrKtOsn207kCE6IrR6+TI7zI5F
-	RrY7lvtaBbmm3DDpbFHdCijz1xmMyDThG+YvbzT0z4WIC5DVVTx3PjmVOO2XqKDPMbz1b8mkdJ8
-	RhTw0gWec285kPDzZYV+s/2kAbaYPD3+A4lA9noT75J62Z8=
-X-Received: by 2002:a05:690e:1183:b0:682:77e3:cb70 with SMTP id 956f58d0204a3-68277e3cdc2mr3236459d50.93.1798756120482;
-        Thu, 31 Dec 2026 14:28:40 -0800 (PST)
-Received: from enso.attlocal.net ([2600:1700:77a0:7c80::43])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm16790472d50.13.2026.12.31.14.28.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:28:40 -0800 (PST)
-From: Anthony Picos <anthony15picos@gmail.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Anthony Picos <anthony15picos@gmail.com>
-Subject: [PATCH] Input: xpad - add support for LeadJoy controllers
-Date: Thu, 31 Dec 2026 17:28:11 -0500
-Message-ID: <20261231222811.180522-1-anthony15picos@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D18E1F000C4;
+	Fri,  1 Jan 2027 00:18:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798762682;
+	bh=8MI3YzIGyiY+uoB0BocTItcWzMuL7d1FdG90HS1Clag=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OpYsXZM5U/RJf9XZQUyx3HTMDLhJpow2hs0MJQbMAqDCCCIaLomMOrHUPrNVjWgRz
+	 RKPV0HtXHLu4EEEJMPFNweoLW1Mr45Qmt5ulhhsg66up6Mvg4LXrzeVVodrUjB4dD2
+	 3w9CzN1JsbH0uZLfT7EC5HSGqXzlHyIxbQvW2uabmQFPZe3fdT2DDwO4jv/olC6kzw
+	 QrZU33LUFkOeKXfILj5+cap3FIda2atCgZBRWNaDSNWfW5E4SS96W/lrnItepiw482
+	 jW+/T7pu34+AAKTtnen65EyRo1kITTDi2l3rsZ3O7+9OoGphL47Tuj9KuSnn2o0kZp
+	 W77eQTyw8bWFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05CA054F4C;
+	Fri,  1 Jan 2027 00:18:01 +0000 (UTC)
+From: Mikhail Nezhinsky via B4 Relay <devnull+mikhail.nezhinsky.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 01:18:00 +0100
+Subject: [PATCH 1/2] fixp-arith: Fix overflow in fixp_linear_interpolate()
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -93,42 +82,89 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-ntc-wm474-v1-1-fee10c8b1ae1@gmail.com>
+References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
+In-Reply-To: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Sebastian Reichel <sre@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, 
+ Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762680; l=2334;
+ i=mikhail.nezhinsky@gmail.com; s=20261230; h=from:subject:message-id;
+ bh=aVpZ2VBMjCFkDWQVlF+USPwc+Sho86IwBT3ie8GaUII=;
+ b=D8tPDYryDojBCMADcfZMjFqUQUQOMQa3yxnk8xX5CZQ/KkdFX/xjn2S7SXSiqM4mos/ehiBMD
+ C9sESqrNcuQBaMFEgJ9/GbvfolVJyj/j6+A7tXWch9+II0qfI34aBdW
+X-Developer-Key: i=mikhail.nezhinsky@gmail.com; a=ed25519;
+ pk=GPXxywd0/I6QsnzylsA6w4lYLXfW18h5IFahcmpO55w=
+X-Endpoint-Received: by B4 Relay for mikhail.nezhinsky@gmail.com/20261230
+ with auth_id=2051
+X-Original-From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+Reply-To: mikhail.nezhinsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add the USB ID 4131:3519 used by LeadJoy controllers. The device
-exposes a standard Xbox 360 interface (ff/5d/01) but is not bound
-by xpad because the vendor ID is missing from the table.
+From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 
-Tested on a LeadJoy Saber Plus by binding the ID to xpad through new_id.
+fixp_linear_interpolate() multiplies the two differences in 32 bits.
+Two callers have tables with larger products, so they get a wrong value
+between some neighbouring entries:
 
-Claude (claude-opus-5-6) was used to diagnose the problem and to
-help write this patch and changelog.
+- ntc_thermistor multiplies millidegrees by ohms. With entries 5 degrees
+  apart this overflows when they differ by more than 429 kOhm. That
+  happens with ncpXXwb473, ncpXXwl333, ncpXXwf104 and ncpXXwm474 in
+  parts of the range below -4 degrees C, depending on the sensor. The
+  temperature is then wrong by up to 10 degrees. For example, an
+  NCP03WF104 at -29 degrees C is reported as -21.9.
 
-Signed-off-by: Anthony Picos <anthony15picos@gmail.com>
+- power_supply_vbat2ri() multiplies microvolts by microohms. All
+  voltage-to-resistance tables in samsung-sdi-battery.c overflow in a
+  part of their voltage range. For example, eb585157lu at 3.43 V while
+  discharging gives 388 mOhm instead of 203. ab8500_fg uses this
+  resistance to estimate the charge.
+
+Do the multiplication in 64 bits. Values that did not overflow stay the
+same.
+
+In ntc_thermistor the same product was open-coded before it moved to
+this helper in commit bd56c1e9603a ("hwmon: (ntc_thermistor) Use
+library interpolation").
+
+AI agents found the problem and prepared the change and this text.
+I have read both changes and take responsibility for them.
+The old and the new function were run outside the kernel with the tables
+of both drivers. ntc_thermistor and power_supply_core were compiled for
+x86_64 and 32-bit arm. Not tested on hardware.
+
+Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
+Fixes: c8aee3f41cb8 ("power: supply: Static data for Samsung batteries")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
 ---
- drivers/input/joystick/xpad.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/fixp-arith.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 13a584893..2c38d265d 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -419,6 +419,7 @@ static const struct xpad_device {
- 	{ 0x366c, 0x0005, "ByoWave Proteus Controller", MAP_SHARE_BUTTON, XTYPE_XBOXONE, FLAG_DELAY_INIT },
- 	{ 0x3767, 0x0101, "Fanatec Speedster 3 Forceshock Wheel", 0, XTYPE_XBOX },
- 	{ 0x37d7, 0x2501, "Flydigi Apex 5", 0, XTYPE_XBOX360 },
-+	{ 0x4131, 0x3519, "LeadJoy Controller", 0, XTYPE_XBOX360 },
- 	{ 0x413d, 0x2104, "Black Shark Green Ghost Gamepad", 0, XTYPE_XBOX360 },
- 	{ 0xffff, 0xffff, "Chinese-made Xbox Controller", 0, XTYPE_XBOX },
- 	{ 0x0000, 0x0000, "Generic X-Box pad", 0, XTYPE_UNKNOWN }
-@@ -584,6 +585,7 @@ static const struct usb_device_id xpad_table[] = {
- 	XPAD_XBOXONE_VENDOR(0x366c),		/* ByoWave controllers */
- 	XPAD_XBOX360_VENDOR(0x37d7),		/* Flydigi Controllers */
- 	XPAD_XBOX360_VENDOR(0x3958),		/* RedOctane Games Controllers */
-+	XPAD_XBOX360_VENDOR(0x4131),		/* LeadJoy Controllers */
- 	XPAD_XBOX360_VENDOR(0x413d),		/* Black Shark Green Ghost Controller */
- 	{ }
- };
+diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
+index b9fb53f..b652a00 100644
+--- a/include/linux/fixp-arith.h
++++ b/include/linux/fixp-arith.h
+@@ -162,7 +162,8 @@ static inline int fixp_linear_interpolate(int x0, int y0, int x1, int y1, int x)
+ 	if (x1 == x0 || x == x1)
+ 		return y1;
+ 
+-	return y0 + ((y1 - y0) * (x - x0) / (x1 - x0));
++	/* The product of the two differences may not fit in 32 bits */
++	return y0 + (int)div_s64((s64)(y1 - y0) * (x - x0), x1 - x0);
+ }
+ 
+ #endif
+
 -- 
-2.98.0
+2.56.0
+
 

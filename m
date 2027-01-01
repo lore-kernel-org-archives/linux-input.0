@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.247.164.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798814005;
-	b=bQ2nF5I4qoqVgvG/6+Pa4iFV7qWrec5JMKxFRhzYWuqwr19kwy2p0Ma4coSWSYjI3bJ3
-	 zvDwBK7WkY/604P36pBFiqzraGf1FUcFIx0RF3MpLsic6rlAFirR7Kd9nkUzrfTKuxrn+
-	 Bs5tz7SluzUwHta5fMJE4QnZx1VGW8t9QlRv/wOOiqp8ofZSBKS6l8PXJ/HMJiVxK0KnA
-	 yJhQXfQOfdC78NEakkC7fVWjInlI6f6FgKi86iyF4q0pkwjdLRGp5iu1TbjbksLNSD9b2
-	 yeXNjbCwFFUKP19pD+ltU9DSnCSr3LnnWQuhGjmNMg5pL3xzl2eLa8U1Ewu8b/bseMA==
+	t=1798814035;
+	b=qZl8sU5n/ePFzmRIY1BFY2CwZwHhMwXucM/ASK3YU/c+1tyNnYiJhU1X9Uz2PYWeIw8X
+	 rTef3nXQfgpQ1sGqJkyQ5rW3SgwaxBCIz2c6xNUS3M0UeHOo2pWQx4lgdyzoG0NGp9e/E
+	 bArU0oDQcOKJ+qNNs58mVPFGM1ralcCWg3uEs4xKRZBjFtLCn/Fb3FZkXVLWsgg5on/q0
+	 9v9YFFI22ggbbK5YqByAj9mxaqXvX0FAuS/2oGpD6REuDPAyrRtGbV/3KdZPPT/idNFqJ
+	 31GrWq6Ymid3lmGlrnOzWi+1L5eS8IqH3hIo9Wfr1grbsIX4qFn5/zQV3GmCEf+rEfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798814005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798814035;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Wwfz4nPapHvUh7H7rfI/oPYiwda/flMMKnz6xnwmk34=;
-	b=klTgn8JaLB5dMXNNt3jIkb+wR8wlonKmSWF/0bLgsXxDB4dlHzLRV8EvxjsSDi7UMOOV
-	 PB4joar66njqv/JxEUwCRsnWVA/kpGlbP+QAZtrFXuZ/ofMMCPSlsiAmEkBef6iCyFmCP
-	 M1Ehra0SpfrNFDoEv3OtVkofX8VB0g8dtnJwdyQDZodpEg/hbCAIPwNo/XsoFuVaRg6Vo
-	 /JrsjxtQkSPQ4TYktIFbbdsH19vWGWhrcGrD1+OlY82FEl5rflAtKQbrLOjW9QcK0KirW
-	 HQYfaN6n64NPMF50ENhm/lM/RikuAGa4m4C2xWIKfQIwarnXEIK/0+YMa32Lbm8jyOg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Vvs4vwAfZZ7Igope74qLjzUF+f27FSS7eoz8lNea7po=;
+	b=mXGGNSCzeD5qfebFJp+uaYSoeTTXs31v9wge+8KKH42lQjeCsVWl6Xr0jv/MsunO92RX
+	 nazsUrBZL0KI8djfQKtZgxHT2re4DYmYYbb2pYJVgFwANMP90g8lIh+SWQio6rGqoJZ9A
+	 Dyv31Lej03gEIEi5JhyyqS0g1TIR/t49GF4h3L9ZrBVIxwp3H17zi6Tl8qPNnU8QtC5q2
+	 ZtQ/FWCNAmPXSTGRajWlxYWXlWVgQAYaxUTaAvPQEO5vdpv8MAKqY6nAaq9P/wl0iYcV4
+	 4Unk2YSUpyG37kp/bfuB4jlk0b44Y3inymqU6+sMp9lkygY8Jv0DEBf/ZxB1sNCfqyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=koesling.info;
 	spf=none smtp.mailfrom=koesling.info;
-	dkim=pass header.d=koesling.info header.i=@koesling.info header.a=rsa-sha256 header.s=dkim header.b=o05duKNZ;
+	dkim=pass header.d=koesling.info header.i=@koesling.info header.a=rsa-sha256 header.s=dkim header.b="fl/pbPzv";
 	arc=none smtp.remote-ip=84.247.164.36
 Received: from mail.koesling.network (mail.koesling.network [84.247.164.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5117E606A31F
-	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 14:33:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5117E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C8E606A31F
+	for <linux-input@vger.kernel.org>; Fri,  1 Jan 2027 14:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C8E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=koesling.info
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=koesling.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=koesling.info header.i=@koesling.info header.a=rsa-sha256 header.s=dkim header.b=o05duKNZ
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3DD361320F7E;
-	Fri, 01 Jan 2027 15:33:22 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=koesling.info header.i=@koesling.info header.a=rsa-sha256 header.s=dkim header.b=fl/pbPzv
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8D9481320410;
+	Fri, 01 Jan 2027 15:33:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=koesling.info;
-	s=dkim; t=1798814002; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=Wwfz4nPapHvUh7H7rfI/oPYiwda/flMMKnz6xnwmk34=;
-	b=o05duKNZXwhhUsJtyzCljfuaxa/ZpdpfeArpSd1vXJW/pWSN13yDwh+WVN87MUcPYnN+VB
-	I89kVnmmTozbIDeo85SOym4zXpEWg5JAqZLuw91CLiEeC21zInCZ0++aFWpRntzKYHNMkq
-	MIAaWT+k0b8zJUJPhgUcTxswXBYdSvgseglXX6BKp19dnes2aJYAETlVfiVw7Vnpb920Em
-	l3kZoQlXeLfMD3OShuIf9KhFtSCoAQIWik0KYnAIM9UFZPFwkI/S+euytPlDn864RqUxoM
-	Gde09KkurVZf2A/MyNv9bzeQ5COPRkuP+IBVw8aYYXzduy/6FAqmHtXE4jhqsA==
+	s=dkim; t=1798814032; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Vvs4vwAfZZ7Igope74qLjzUF+f27FSS7eoz8lNea7po=;
+	b=fl/pbPzvpPLQ/2Cm2ebYK8eAYsgsbHZy3Lw9a9RhIrWKyGiT8rd7ASVU7DGcbnjdXnDgOs
+	8mMr5WiwcGFz53ZrVKPlSUjvNtJhVXXrMJPB7wMnk6CfwbAbo+LfeYxkZOMQNt61Y1M8s2
+	k1MrqZ6lhUzMtOnG0F3iX0Dw51g/4bSNNP0YobAZ+NAizMOyAMElYp5wpN0LC+yPdrNu5s
+	gbtleX0deWanrhnz5x3CJkM6V0rOcwaS6BBESi28kCi4XEBsTCmd0a4zNmuVC/+IlHqXrO
+	21lD3XnefQ54Krlff8iRLamwuxWChASltpIEBmcplUYsv6elR2jt7SC0TgVWCg==
 From: Nikolas Koesling <nikolas@koesling.info>
 To: jikos@kernel.org,
 	bentiss@kernel.org
 Cc: linux-input@vger.kernel.org,
 	arthuriarleydev@gmail.com
-Subject: [PATCH 0/2] HID: pulsar: battery reporting fixes
-Date: Fri,  1 Jan 2027 15:33:19 +0100
-Message-ID: <20270101143321.11449-1-nikolas@koesling.info>
+Subject: [PATCH 1/2] HID: pulsar: always check status before reading power
+Date: Fri,  1 Jan 2027 15:33:20 +0100
+Message-ID: <20270101143321.11449-2-nikolas@koesling.info>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20270101143321.11449-1-nikolas@koesling.info>
+References: <20270101143321.11449-1-nikolas@koesling.info>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -64,37 +67,51 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+CMD_STATUS reports whether the mouse is reachable. Its result is cached
+for 5 s, while the battery reading is cached for 60 s. The two caches
+expire independently, so read_power() can send CMD_POWER based on a
+cached status:
 
-this series fixes two problems with battery reporting in the hid-pulsar
-driver.
+  t = 0 s:  status and power
+  t = 58 s: status: the mouse is available
+  t = 59 s: mouse enters standby
+  t = 60 s: power has expired, status has not;
+            CMD_POWER is sent without checking the status
 
-Patch 1 avoids sending CMD_POWER to a mouse that has entered standby
-while the cached status still says it is available. Until that status
-expires, each property read blocks for 100 ms and logs an error. Arthur
-reported these timeouts and proposed treating them as "mouse
-unavailable" [1]. This patch is meant to replace that one: it checks the
-status before each power read, so availability is still decided by
-CMD_STATUS alone.
+CMD_POWER then times out. As neither the availability nor the time of
+the last reading is updated, each further property read blocks for
+another 100 ms and logs an error until the cached status expires.
 
-Patch 2 returns -ENODATA for capacity and voltage until the first
-successful reading. Currently, 0% and 0 V are reported if the mouse is
-unavailable when the battery is first queried.
+Query the status whenever a power read is due. A mouse in standby is
+then reported as unavailable. This costs at most one additional CMD_STATUS
+per power read. A timeout is still possible if the mouse enters standby
+between the two commands.
 
-[1] https://lore.kernel.org/r/20261225200032.337072-1-arthuriarleydev@gmail.com
+Fixes: e55cf379e822 ("HID: pulsar: add driver for Pulsar gaming mice")
+Tested-by: Arthur Iarley Nascimento do Carmo <arthuriarleydev@gmail.com>
+Signed-off-by: Nikolas Koesling <nikolas@koesling.info>
+---
+ drivers/hid/hid-pulsar.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Thanks,
-Nikolas
-
-Nikolas Koesling (2):
-  HID: pulsar: always check status before reading power
-  HID: pulsar: do not report battery values before the first reading
-
- drivers/hid/hid-pulsar.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+diff --git a/drivers/hid/hid-pulsar.c b/drivers/hid/hid-pulsar.c
+index aaacc0550f9d..c3f5cb60fc16 100644
+--- a/drivers/hid/hid-pulsar.c
++++ b/drivers/hid/hid-pulsar.c
+@@ -292,11 +292,11 @@ static int read_power(struct pulsar_data *drvdata)
+ 
+ 	down_write(&drvdata->lock_bat);
+ 
+-	need_status = battery->refresh ||
+-	    (now - battery->last_status >= MAX_UNAVAIL_AGE_NS);
+ 	need_power = battery->available &&
+ 	    (battery->refresh ||
+ 	     now - battery->last_read >= MAX_BATTERY_AGE_NS);
++	need_status = battery->refresh || need_power ||
++	    (now - battery->last_status >= MAX_UNAVAIL_AGE_NS);
+ 
+ 	if (!need_status && !need_power)
+ 		goto unlock;
 -- 
 2.98.0
 

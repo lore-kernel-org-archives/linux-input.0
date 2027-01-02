@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798867297;
-	b=wxe0YJ8+nC7hreG2X0KVEfhecWieFZQ3J5sIyk3SIvr9Q5jRsUzZf8dyz3n9sjZmdiRw
-	 M/5W9QjLkqWMSdEJVs1w9C1Q14tgy9IYKYPLC4D5DWheq+/r+KYG8CwMgNa7CIeOh3h5c
-	 F0LJ/gDJUJOt36PManmBks73+7b4h1KtlWE3IRKTcvnoCHGv7dowdUp+Mjs8+34372Sgx
-	 iRyGZ+PiiqrmilJAGEkfZ3Zgnfo9PtRbMrewJSIuGAa33EA3Lv+dy5FUwEQxHzErkowmV
-	 TLAnImUo3Apw0Q8rXW4sMzr9u/tBOr5sPG1RcNLB5T7jlawfpgLn6Bsry5/nFPrPhBA==
+	t=1798867298;
+	b=QHVcxlt7HMq2HCOVTLv7qOEfr3g9HdKvC+0eWZlwwSgOVIj7bAb77SOGQI7d2GjTtLwr
+	 zEyBZUpFxrY8ml+AJ8gwFdSlimP8kDncR2SsPk431XuZbZbIGZQH3XLfNN2vgHDdh/kjk
+	 gLjOK4DZu4n94bLC6VjPf6uuAPHJ8VN6GkLo2D7Mj9kX6GpNDYI2XTCayL2fkDffC+Ssy
+	 iOONpTkdasaHysWA0j0zt+jIBIRt5zepbxguTI71kEEDiyue/jJ5nHSxX9zWPb28013WF
+	 9qSpDEmLlGGpUovTbBzE1F6E7wmozGtJyuUB6zgdaeAE/jONVVoZBe7og6i3d7krZLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798867297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798867298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HFqvHOK399F381wbnpsa17LRH2SA7kXY5Zj6QmIndwA=;
-	b=aaVLC4G70GA78eBeGWreMQ0LfVel3dLVQ2ImkMlQ7ZeQqY9TK5GF6ODdJRSA9jHk+X+v
-	 ooS7ne49S4vI/IF3nAGibOB1BfX3/FkmQXkGJawG8IapZeeZDG5K7k8V0D9Xvd/+UNQKA
-	 ePY7wLTTvN5EmL7b3ICdEqlnqgZuNaZKF/FI6xHML6Gdw6FPFuX4MJcUjXvEk3jRZoNq4
-	 TdmxYZuqvXnDYW56FmsM0FpW8iPT/t+zQVFmcrq5iAVTdYRUL/ZY8zLSQ/QNNk+9jflPa
-	 tftGe/JFRvbzHb1IX64pqJRnXfPCamYkwRb+WVOnu3vWPXBjvxubZOwX9mvts+Ifkbg==
+	bh=34Fo9RDzjylfd5BIcfk2Qyw6Lk7YYpatCJDFzaRU3MI=;
+	b=Dsdi16UWT+vyaoFPjZ4MUnsAXd9q+Ww3GpG8Jr7Zb1nJvcS0Gl9iEKFB5goNidqq0qgJ
+	 AvXdWcd22vv5DuoKArwmrT4NOZtMn0T60NS9hHHVWbG9z3CaBk7aq/D6qOujd/OYgvi/e
+	 JwbIA6CCwp9gV0duLT40Z/xTvAgxlg1WHtz+ZvnhAVIODSP6vZ2tPBmKYebLY5VtbKo+j
+	 VFtqJ4NAa+3XsR6HI9Gaof1d0j6HbaNWSBnySPU1lz1QUY61UNXkFufYWF7mv9LH98SBR
+	 HSs1I1akExS3H61uYCNGVM1lojoI1pkJ7cwQSdemmWFJBAndXEhJgaGRYv1IqQskaMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kenhou.net;
 	spf=none smtp.mailfrom=kenhou.net;
-	dkim=pass header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kzNujzA+;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KpV66p9P;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F01606A690
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 05:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F01606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640CA606A690
+	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 05:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640CA606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kenhou.net
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kenhou.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kzNujzA+
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa67866a5so1197456eec.2
-        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 21:21:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kenhou-net.20260707.gappssmtp.com header.i=@kenhou-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KpV66p9P
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1430eec0070so278474c88.3
+        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 21:21:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kenhou-net.20260707.gappssmtp.com; s=20260707; t=1798867296; x=1799472096; darn=vger.kernel.org;
+        d=kenhou-net.20260707.gappssmtp.com; s=20260707; t=1798867297; x=1799472097; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HFqvHOK399F381wbnpsa17LRH2SA7kXY5Zj6QmIndwA=;
-        b=kzNujzA+/CLuq0VDEnvO4YqvlxIQS2t8oAJgosH48lS72ZoMzxiPdrkfysuwo9mywx
-         /lVrsA0oC0aUoQm7cdxaiTMKINLug0pQAfq7kusPRZII3w5XCJ+YOrbiYg78RBDJf/Y4
-         LBDbPRkZeXFA4ZL9oQ7YEo/xI1i7aOoso400bbk4twz+A64BDmfao7OQes1h7xN0wyHP
-         Nf7D/3dIBhH346QqF9AgGNOvuL2L67rR9uTL6/HvYk2eeDThsQ7UWWx+83SNsjSnFMGl
-         WjrpqNRfFdmbaIV2OQiALM4tXz7eFH9H1uiGBI0wU+G67PImHvkNJzHk1hv+4afUw2u0
-         aIiQ==
+        bh=34Fo9RDzjylfd5BIcfk2Qyw6Lk7YYpatCJDFzaRU3MI=;
+        b=KpV66p9PWgfbbfnCyZjl+I+rmDyi80Ebv/uDXYHG2VvlteAEAN6B5s97fRX4Ei0oPa
+         TqxPogqVjj7UBUf20D8Hb2yknvaQ6b29ENEowMZJC2D20v0KG9nkuBf+PijpG0rJuk25
+         JtvaBkQlr5ogJ8qkSwJ0ZvrjfBSxkokm07be5Jg95LfRxAtajY5jDslj6Xf1NtQ9KaPt
+         kiqsYN8mkRhwQqAN6iQ18HdUR+yFnyONtMIvHVY8Qg+4Cu6PFlZrDrjlEpy7NvCF9TPX
+         LI6ZV8WecPRtseyzB61JBYcr8kFFFQhL0lX67MN6YqPq6NoK7nYf2unMOJ0sUmthP5Tg
+         dSMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798867296; x=1799472096;
+        d=1e100.net; s=20260707; t=1798867297; x=1799472097;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HFqvHOK399F381wbnpsa17LRH2SA7kXY5Zj6QmIndwA=;
-        b=rqQtFZjxJB+kKwxUu/RfxBBlYDlEzjynTGTx51PhDNuS1vnWpT0YEiEoH0xlgFYP/6
-         pl11t7SS/91hr9e0plOTar2l6AduWG0qBL8yM7knN1ITdvoTS9vyJb45eYZ9XV6Jrl3V
-         gBP/CCINiQi7PV2ZsFKimygc2I9vUibPABgRmBTOV9U8MH7tz0mhjVuSdeifdw4EV9dH
-         eFLPrhhN33MRq0IgEO4YpbOVPj6rrLStSg1R+PTMszALNOrnkiSHycSIWJCsmXWqVZPw
-         WDi14dJSha63fKuPrhfXxCJduenusc4bv66NR0ydkYnnvg3fpw8mkZDMf5KpcJDwu9de
-         vY9A==
-X-Forwarded-Encrypted: i=1; AL+hErHiCkjM6RHAZNimyfEzAbL0o+Ebkk9wyBlD2QEdEAIRx1T8/mO9BQHOzXAUdQahr3mo6GN9jcyWO2XlpQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMYDvvmojllgrvyXMZcuq3E7ewlNwWindnuYblYc0E+DzEqmfn
-	ktheeZdhp9T2o7zg55dTXyN5Xi0KGr9DWi4r9DguRWo1xRjQtayCLMgw6FVrEJrmhFw=
-X-Gm-Gg: AZFdTZeE23kIiXh5bGrXvfmw5+PGKPetG8kXinw0rKrHf7cNQVxf1DFr1bwoMjoMIEE
-	ZtjSVdkR84dL3LaE/jzI8gfsadwsRPts+8vgyyuP+dgeKdM4NBaxn/FkX3lD/A1+Xp3Bj5Ilv5N
-	BBJmr9+ynAbvivjUFJKQM5+XInPJN73EkFtR4YBs8Ae0ZV3jq4XfRy0D6e7++kTaFqT/u8Oxrgl
-	TwWnAGvJAxV3CyOFx5Q7DYOWK3Ndb1im0XWYp7/MEyyY4khQsLpUtl2c4pDMW3EL9qZTGV+c4/R
-	sa6x+HPQjYnlZaQsB3vTXpKX6H/HbpZA1WgL/DVMcqYM9e+ZDiPwhcbEr6fGgkyYfMdzIGjQAY3
-	Iuc7k0RtukZEKRTtZ9nqj5tmPhwzR9WBR4EK75X5PKpt4aO9a/SYPyVFBFJ1hzfAyRbwjrSqFge
-	o9lqLzvO1oXoKGkOzbQoFCcjixLAxC4cVfEeFjtFqUKrWfLZ0wv9ImyPjQmcd0io4OF3zbD7JDh
-	7cdrcolPJZCkyc9L4U+7tqlY5BNOPU6t227Un3U6LtVVXZFU+nORyM9vxmEagu8a7tMSmYQjGSp
-	XOA1w+L8BAVORFA76F7faA/ftWofo57Z8rKyjkU/yTc92hiBlBvadBqOM+qO9o/eLy2bMICQ3Mx
-	4yJQ4JS9AiYJtEL0qLwcgiodLMANL51d6kEqrFG1SlxJ7y3tMX5N6V8rlAw==
-X-Received: by 2002:a05:7023:c9d9:10b0:1c6:e976:edb0 with SMTP id a92af1059eb24-1c9b590f6f7mr47003367c88.2.1798867295542;
-        Fri, 01 Jan 2027 21:21:35 -0800 (PST)
+        bh=34Fo9RDzjylfd5BIcfk2Qyw6Lk7YYpatCJDFzaRU3MI=;
+        b=rmIX9hM8OUb5cCjg+sHmsqoOM17OG6Hxk7G2QzzHInX5Sq18QtlUXFemfH0q5y+KWA
+         FdeyVOGMt8xRK5MS5TrRayAz4ZNL9faAtKGJrwtd5/ko8Y4IXZzgbx0lyr79xh+8M+JI
+         azlTC+UlOFCX5+xIMeG04rqmYicxhxZzXOjTsArQ6HXn0QEF886kwgf+X+czddqCUvSi
+         v8zDxeJOvtGjtATRF7pz3n296JOxYDGNzuoLfLBuE6UMX5ShbW9fip3ZzVfuJYMJ5Ny6
+         P22Gb9Jv2iuQKgJvVuXuvy+jUEvFp4K8mM7w++CNzerL+NhcJ+tUYnKbteKrttgunF2V
+         qJvw==
+X-Forwarded-Encrypted: i=1; AL+hErGYJ2hAzyU8lWR50Ey8aNtdu1OkZNj9Rhtgg9HJIB143e5z6NwZJjdYUCiGaiJcevr3pagJ9P2gTsnmJQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEL6mh0z/DPsIUMp4Ye35Yy+81WmYQ4Hy/h3nAVpkUFB+rOZLgp
+	YdpcIGMH16DjA+r8NCQ7us3XQ85StQ2Sebv1hr8Rq5NrKh0RfjWsNrU2Gh3w1E/CI6g=
+X-Gm-Gg: AZFdTZfkuIfnFgs5IWwFX8CrnaB+N1PBNDo6VWaBYMSl5dsjmrye9PhHQRy01jcfOFU
+	O1VLQSAw/3G/u9fTBajHxzAPVi3INDMGV/gNnPlu/9YoMYzuvbYiCIMW5JS0hv7bD5KR3uWlgUr
+	VYN23gcsfpBEDqd5a/DoXeyhSMAEQDELNzra2nuO/96L0N8iuJf6lgWEObDz+Ipb+4tav22/zIK
+	xJUmaGz1FKglYORlJsWKTPlEeNB1CbBRrgKsr7bEJcFb9D8kVCk1qWI+i5x01uZPswTa/40DjTX
+	Q1z7tU5dZWeydHR2k5/PTjkgIaNPBrizOZywbZF82rY5Epw0QCVevjQZmO+KnmYzLVcP3fFp/Hv
+	hDaGEfpgsMiAXJAIY6xZDY7nACnPvWuImHxGsOcxPsKsGck/NKDYn+/4opiEmczC2+0lTGCy25E
+	wwIQEEfJH4BkovdIMboMPRyeWWIRwRDiymYOhA1KE0K7k25p0IEMWJ0zgMuMXLSJIq7o5rds9vz
+	fzB4a6tYX/lgIbVGe6yWdzyJzQ1lIoQKaOAeMCnVgT0slLUMhvd4106EldMERTgJMl/wseqUt2P
+	uHABZdw0W4FPa83v6X3Nit/jqGzyqwDhSfWHU7FwOD2bQtFkjgnB3XwEcY+jnJ6TuvlYJo2PNn4
+	MoARLxxKBhEbsCsH3eXgN3LRPW2ANCUHCabqfgxes5ZiXSQW9qI5A1v4LYw==
+X-Received: by 2002:a05:701a:814a:10b0:1bb:4ee3:95b7 with SMTP id a92af1059eb24-1c9b6e5020dmr45935861c88.1.1798867297491;
+        Fri, 01 Jan 2027 21:21:37 -0800 (PST)
 Received: from kenhou-claw.tailf09bb7.ts.net ([2400:4051:e0c3:e700:32c5:79bd:d4c4:da52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm127143911c88.0.2027.01.01.21.21.33
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm127143911c88.0.2027.01.01.21.21.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 21:21:35 -0800 (PST)
+        Fri, 01 Jan 2027 21:21:37 -0800 (PST)
 From: Kenhou Iijima <kenhou@kenhou.net>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Denis Benato <denis.benato@linux.dev>,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Kenhou Iijima <kenhou@kenhou.net>
-Subject: [PATCH v8 1/2] HID: hid-msi: Guard against delayed 0x06 MCU ACKs
-Date: Sat,  2 Jan 2027 14:21:28 +0900
-Message-ID: <20270102052129.195389-2-kenhou@kenhou.net>
+Subject: [PATCH v8 2/2] Docs/ABI: hid-msi: Document -EBUSY from delayed-ACK waits
+Date: Sat,  2 Jan 2027 14:21:29 +0900
+Message-ID: <20270102052129.195389-3-kenhou@kenhou.net>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20270102052129.195389-1-kenhou@kenhou.net>
 References: <20270102052129.195389-1-kenhou@kenhou.net>
@@ -106,607 +106,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the MSI Claw handhelds (e.g. 0db0:1901, Claw 8 AI+ fw 2.30 and Claw
-A8 fw 3.13), some timeout-0 commands answer with generic 0x06 ACKs whose
-count and timing vary across commands and firmware versions:
-- SYNC_TO_ROM (0x22) emits an immediate ACK (~4 ms) plus a flash
-  commit ACK ~556-566 ms later on firmware 2.30, or only a single
-  commit ACK at the same offset (observed intermittently on 2.30 and
-  consistently on 3.13); back-to-back SYNC_TO_ROMs within a single
-  commit window can also coalesce into one reply.
-- SWITCH_MODE (0x24) can answer with a second ACK up to ~21.5 ms after
-  the command (~15-21 ms on firmware 2.30; 13.5 ms and 21.5 ms for the
-  two ACKs on 3.13), though a follow-up command such as
-  READ_GAMEPAD_MODE or another SWITCH_MODE immediately afterwards can
-  suppress that second ACK.
-- If a timeout-0 command such as SWITCH_MODE is issued while
-  SYNC_TO_ROM is committing to flash, the MCU queues its 0x06 ACKs
-  behind the flash commit and emits them in a ~16 ms burst right after
-  the commit ACK.
+Before sending WRITE_PROFILE_DATA for M-button mappings or rumble
+intensities, the delayed 0x06 MCU ACK guard waits for any open ACK
+windows from earlier timeout-0 commands to close. While a single commit
+window simply expires after its bound, ongoing delayed 0x06 ACKs or
+repeated timeout-0 commands (such as back-to-back gamepad_mode or
+mkeys_function writes) can keep the sliding quiet window open past the
+wait bound and make the write fail with -EBUSY.
 
-Two bugs occur in CLAW_COMMAND_TYPE_ACK when these delayed 0x06 packets
-arrive after timeout-0 returns:
-1. waiting_cmd only ignores 0x06 when it equals CLAW_COMMAND_TYPE_NONE.
-   If a delayed 0x06 arrives during a read command (e.g.
-   READ_GAMEPAD_MODE shortly after a commit or a mode switch), it
-   completes send_cmd_complete early without parsing the read reply,
-   returning stale cached data. Expected delayed ACKs also emit "Got
-   unexpected ACK from MCU" at dev_warn level.
-2. If a subsequent WRITE_PROFILE_DATA (0x21) executes inside the delayed
-   ACK window of an earlier SYNC_TO_ROM, SWITCH_MODE, or post-commit
-   queued ACK burst, the leftover 0x06 matches waiting_cmd ==
-   WRITE_PROFILE_DATA and completes the new write prematurely.
+Document this -EBUSY condition in the button_m1 (referenced by
+button_m2), rumble_intensity_left, and rumble_intensity_right sysfs ABI
+entries. Split into a separate commit from the guard fix so the fix
+(Cc: stable) applies cleanly without depending on the preceding ABI
+documentation patch.
 
-Counting ACKs cannot fix this, since the firmware does not send a fixed
-number of them. Track time windows instead:
-- Complete send_cmd_complete on a generic 0x06 only while waiting_cmd
-  is WRITE_PROFILE_DATA, and log any other 0x06 at dev_dbg level.
-- Once a timeout-0 command is out, open an ACK window for it: a quiet
-  window for SWITCH_MODE and RESET_DEVICE, or a 700 ms commit window
-  for SYNC_TO_ROM. The quiet window closes once no 0x06 has arrived for
-  35 ms, so it covers a burst of any length. The first 0x06 that lands
-  in the commit window from about 100 ms after the command on, outside
-  a quiet window, is taken as the commit ACK. It closes the commit
-  window and opens a quiet window for the ACKs queued behind the
-  commit. If no commit ACK arrives, the commit window expires.
-- Before sending WRITE_PROFILE_DATA, wait for both windows to close.
-  Before sending SYNC_TO_ROM, wait for the previous commit window, so
-  that an earlier commit's ACK cannot close the window of a later one.
-  Only these two commands wait, and both hold rom_mutex, so the commit
-  window cannot be re-armed during the wait. The waits run before
-  cfg_mutex is taken, with one exception: a profile write follows a
-  quiet window that a burst keeps open for up to 700 ms, then checks
-  it once more under cfg_mutex, since a mode switch can re-arm it
-  until then; there it allows up to one extra 35 ms quiet window so a
-  racing mode switch's own delayed 0x06 ACK can settle instead of
-  causing a spurious -EBUSY. A wait whose bound runs out with its
-  window still open fails with -EBUSY instead of sending into the
-  window.
-- Keep the deadlines in 64-bit jiffies. Windows are closed lazily, so a
-  32-bit deadline left pending for 2^31 jiffies would wrap and make an
-  old window look open again.
-- Make a command that is waiting on a window give up with -EBUSY from
-  the driver's suspend callback until resume, and with -ENODEV once
-  unbind has started. Do not send a timeout-0 command at all once
-  either has started, so no window is armed for a command issued after
-  that point. Waking a waiter to send would put it inside the window it
-  was waiting out. Letting it sleep would stall suspend, which takes
-  rom_mutex, or unbind, which waits for sysfs stores to drain, for as
-  long as the window stays open. A command already past that check
-  when suspend starts still arms its window. Suspend and resume leave
-  an open window alone, so it simply runs out; if jiffies stop during
-  the sleep, what is left of it runs out after resume. The window
-  waits are interruptible: a signal ends one with -ERESTARTSYS, and a
-  profile write that finds a signal pending fails before it is sent,
-  rather than going out and then failing its reply wait. That includes
-  the freezer's signal at system suspend.
-
-Every 0x06 packet is identical on the wire, so a stray reply that lands
-after the 100 ms mark cannot be told apart from the commit ACK. If one
-arrives well before the real commit ACK, the commit window closes early,
-and the real ACK or the burst behind it can later complete a profile
-write. The same applies across two commits: a stray that closes the
-first commit's window early lets the second commit go out at once, and
-the first commit's real ACK can then land in the second window and
-close it. No such stray reply showed up in the firmware measurements
-this is based on (the hardware investigations for v5 of this patch),
-but this remains a heuristic without firmware support.
-
-Profile writes and commits now wait instead of risking an early
-completion: a direct store whose write does not go through returns an
-error, while a queued RGB write whose wait runs out with -EBUSY is
-retried by the worker. A profile write right after a commit waits for
-the commit ACK, typically ~560 ms, and then until the ACKs queued
-behind the commit have stopped for 35 ms; without a recognised commit
-ACK it waits out the full 700 ms window instead. A second commit waits
-for the first one's window, and a write queued behind the second commit
-then waits for that one too. Since commit_store() flushes the RGB work
-item and then takes rom_mutex, a commit can also wait behind a profile
-write that is itself waiting. Sysfs reads and mode switches wait only
-when a mode switch or reset races with a profile write, and then for at
-most two quiet windows. Windows count from when the command has gone
-out. All of these are nominal lengths: jiffies rounding and timer
-granularity can stretch a wait that runs out by a few ticks, and the
-700 ms commit window by up to about an eighth.
-
-Fixes: a9517958e828 ("HID: hid-msi: Add MSI Claw configuration driver")
-Cc: stable@vger.kernel.org
-Suggested-by: Derek J. Clark <derekjohn.clark@gmail.com>
-Reported-by: Derek J. Clark <derekjohn.clark@gmail.com>
-Link: https://lore.kernel.org/r/20261201012506.2313913-1-derekjohn.clark@gmail.com
 Signed-off-by: Kenhou Iijima <kenhou@kenhou.net>
 ---
- drivers/hid/hid-msi.c | 330 ++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 319 insertions(+), 11 deletions(-)
+ Documentation/ABI/testing/sysfs-driver-hid-msi | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index c760264803f5..dffc604f3073 100644
---- a/drivers/hid/hid-msi.c
-+++ b/drivers/hid/hid-msi.c
-@@ -21,17 +21,22 @@
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/hid.h>
-+#include <linux/jiffies.h>
- #include <linux/kobject.h>
- #include <linux/led-class-multicolor.h>
- #include <linux/leds.h>
-+#include <linux/lockdep.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/pm.h>
-+#include <linux/sched/signal.h>
- #include <linux/spinlock.h>
- #include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/unaligned.h>
- #include <linux/usb.h>
-+#include <linux/wait.h>
- #include <linux/workqueue.h>
+diff --git a/Documentation/ABI/testing/sysfs-driver-hid-msi b/Documentation/ABI/testing/sysfs-driver-hid-msi
+index 94162179f2c6..403da74e1f42 100644
+--- a/Documentation/ABI/testing/sysfs-driver-hid-msi
++++ b/Documentation/ABI/testing/sysfs-driver-hid-msi
+@@ -92,7 +92,10 @@ Description:	This controls the keys and events sent when the M1
+ 		This attribute is only present on firmware that supports M button
+ 		mapping. Returns -ENODEV while the gamepad interface is not
+ 		registered, -EBUSY while the device is suspended, and -EAGAIN
+-		while the driver re-reads MCU state after a reset.
++		while the driver re-reads MCU state after a reset. Writes can
++		also return -EBUSY when earlier commands, such as repeated
++		gamepad_mode writes, keep delayed MCU acknowledgements pending
++		for longer than the driver waits.
  
- #include "hid-ids.h"
-@@ -43,6 +48,16 @@
+ 		Applies to MSI Claw line of handheld devices.
  
- #define CLAW_PACKET_SIZE	64
+@@ -123,7 +126,9 @@ Description:	This controls setting the intensity of the left rumble motor.
+ 		that supports rumble. Returns -ENODEV while the gamepad
+ 		interface is not registered, -EBUSY while the device is
+ 		suspended, and -EAGAIN while the driver re-reads MCU state
+-		after a reset.
++		after a reset. Writes can also return -EBUSY when earlier
++		commands, such as repeated gamepad_mode writes, keep delayed
++		MCU acknowledgements pending for longer than the driver waits.
  
-+/*
-+ * Generic 0x06 ACK windows, see claw_hw_output_report(). A timeout-0
-+ * command can still be answered after it returns: SWITCH_MODE up to
-+ * ~21.5 ms later, SYNC_TO_ROM with a flash commit ACK ~556-566 ms later.
-+ * The quiet window closes once no 0x06 has arrived for CLAW_ACK_QUIET_MS.
-+ */
-+#define CLAW_ACK_QUIET_MS		35
-+#define CLAW_ROM_SYNC_MIN_ACK_MS	100
-+#define CLAW_ROM_SYNC_MAX_MS		700
-+
- #define CLAW_DINPUT_CFG_INTF_IN	0x82
- #define CLAW_XINPUT_CFG_INTF_IN	0x83
+ 		Applies to MSI Claw line of handheld devices.
  
-@@ -334,6 +349,14 @@ struct claw_drvdata {
- 	enum claw_profile_ack_pending profile_pending;
- 	struct completion orphan_ack_complete;
- 	struct completion send_cmd_complete;
-+	wait_queue_head_t ack_waitq; /* Woken when an ACK window wait can end */
-+	u64 rom_sync_min_ack; /* jiffies_64 before which no 0x06 is the commit ACK */
-+	u64 rom_sync_until; /* jiffies_64 deadline of the SYNC_TO_ROM window */
-+	u64 ack_quiet_until; /* jiffies_64 deadline of the 0x06 quiet window */
-+	bool rom_sync_pending; /* guarded by cmd_lock */
-+	bool ack_quiet_pending; /* guarded by cmd_lock */
-+	bool suspending; /* guarded by cmd_lock, set from msi_suspend() to resume */
-+	bool removing; /* guarded by cmd_lock, set once msi_remove() starts */
- 	struct delayed_work cfg_resume;
- 	struct delayed_work cfg_setup;
- 	spinlock_t registration_lock; /* Lock for registration read/write */
-@@ -504,10 +527,47 @@ static int claw_profile_event(struct claw_drvdata *drvdata, struct claw_command_
- 	return 0;
- }
+@@ -139,7 +144,9 @@ Description:	This controls setting the intensity of the right rumble motor.
+ 		that supports rumble. Returns -ENODEV while the gamepad
+ 		interface is not registered, -EBUSY while the device is
+ 		suspended, and -EAGAIN while the driver re-reads MCU state
+-		after a reset.
++		after a reset. Writes can also return -EBUSY when earlier
++		commands, such as repeated gamepad_mode writes, keep delayed
++		MCU acknowledgements pending for longer than the driver waits.
  
-+/*
-+ * Return the jiffies left in an ACK window, or 0 if it is not open. A window
-+ * found expired is closed here, so windows never need a timer. Deadlines are
-+ * 64-bit and a window is never longer than CLAW_ROM_SYNC_MAX_MS, so a window
-+ * left pending for any length of time cannot look open again.
-+ */
-+static unsigned long claw_ack_window_remaining(struct claw_drvdata *drvdata,
-+					       bool *pending, u64 until, u64 now)
-+{
-+	lockdep_assert_held(&drvdata->cmd_lock);
-+
-+	if (!*pending)
-+		return 0;
-+
-+	if (time_before64(now, until))
-+		return min_t(u64, until - now,
-+			     msecs_to_jiffies(CLAW_ROM_SYNC_MAX_MS) + 1);
-+
-+	*pending = false;
-+	return 0;
-+}
-+
-+/* Open or extend, never shorten, the 0x06 quiet window. */
-+static void claw_arm_ack_quiet(struct claw_drvdata *drvdata, u64 from)
-+{
-+	/* +1 so the window cannot close before CLAW_ACK_QUIET_MS has passed */
-+	u64 until = from + msecs_to_jiffies(CLAW_ACK_QUIET_MS) + 1;
-+
-+	lockdep_assert_held(&drvdata->cmd_lock);
-+
-+	if (!drvdata->ack_quiet_pending ||
-+	    time_after64(until, drvdata->ack_quiet_until))
-+		drvdata->ack_quiet_until = until;
-+	drvdata->ack_quiet_pending = true;
-+}
-+
- static int claw_raw_event(struct claw_drvdata *drvdata, struct hid_report *report,
- 			  u8 *data, int size)
- {
- 	struct claw_command_report *cmd_rep;
-+	u64 now;
- 	int ret = 0;
+ 		Applies to MSI Claw line of handheld devices.
  
- 	if (size != CLAW_PACKET_SIZE)
-@@ -543,14 +603,44 @@ static int claw_raw_event(struct claw_drvdata *drvdata, struct hid_report *repor
- 
- 		break;
- 	case CLAW_COMMAND_TYPE_ACK:
-+		/*
-+		 * Every 0x06 looks the same. One that lands in an open quiet
-+		 * window is part of a burst, so keep the window open until
-+		 * the burst is over. Otherwise take one that lands inside an
-+		 * open SYNC_TO_ROM window, from CLAW_ROM_SYNC_MIN_ACK_MS after
-+		 * the command on, as the flash commit ACK: close the commit
-+		 * window and open a quiet window for the ACKs the MCU queued
-+		 * behind the commit. A commit ACK that never arrives lets the
-+		 * window expire instead.
-+		 */
-+		now = get_jiffies_64();
-+		if (claw_ack_window_remaining(drvdata, &drvdata->ack_quiet_pending,
-+					      drvdata->ack_quiet_until, now)) {
-+			claw_arm_ack_quiet(drvdata, now);
-+		} else if (claw_ack_window_remaining(drvdata, &drvdata->rom_sync_pending,
-+						     drvdata->rom_sync_until, now) &&
-+			   time_after_eq64(now, drvdata->rom_sync_min_ack)) {
-+			drvdata->rom_sync_pending = false;
-+			claw_arm_ack_quiet(drvdata, now);
-+			wake_up_all(&drvdata->ack_waitq);
-+		}
-+
- 		if (drvdata->orphan_ack_pending) {
- 			drvdata->orphan_ack_pending = false;
- 			complete(&drvdata->orphan_ack_complete);
- 			break;
- 		}
- 
--		if (drvdata->waiting_cmd == CLAW_COMMAND_TYPE_NONE) {
--			dev_warn(&drvdata->hdev->dev, "Got unexpected ACK from MCU, ignoring\n");
-+		/*
-+		 * Reads complete on their own reply type, so only
-+		 * WRITE_PROFILE_DATA waits for a generic 0x06. Anything else
-+		 * is a late ACK to an earlier timeout-0 command and must not
-+		 * complete a read early.
-+		 */
-+		if (drvdata->waiting_cmd != CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA) {
-+			dev_dbg(&drvdata->hdev->dev,
-+				"Got unexpected ACK from MCU, ignoring (waiting CMD: %x)\n",
-+				drvdata->waiting_cmd);
- 			break;
- 		}
- 
-@@ -580,6 +670,115 @@ static int msi_raw_event(struct hid_device *hdev, struct hid_report *report,
- 	return claw_raw_event(drvdata, report, data, size);
- }
- 
-+/*
-+ * Open the window for the 0x06 ACKs a timeout-0 command may still send
-+ * after it returns. Arm only once the command is out, so a failed send
-+ * leaves no window behind, and count from then, so a send that was slow
-+ * to go out does not shorten the window. cfg_mutex is held from the send
-+ * to here, so no WRITE_PROFILE_DATA can go out in between.
-+ */
-+static void claw_arm_ack_window(struct claw_drvdata *drvdata, u8 index)
-+{
-+	u64 now = get_jiffies_64();
-+
-+	lockdep_assert_held(&drvdata->cmd_lock);
-+
-+	if (index != CLAW_COMMAND_TYPE_SYNC_TO_ROM) {
-+		claw_arm_ack_quiet(drvdata, now);
-+		return;
-+	}
-+
-+	/* +1 so no 0x06 can match before CLAW_ROM_SYNC_MIN_ACK_MS has passed */
-+	drvdata->rom_sync_min_ack = now +
-+		msecs_to_jiffies(CLAW_ROM_SYNC_MIN_ACK_MS) + 1;
-+	/* +1 so the window cannot close before CLAW_ROM_SYNC_MAX_MS has passed */
-+	drvdata->rom_sync_until = now + msecs_to_jiffies(CLAW_ROM_SYNC_MAX_MS) + 1;
-+	drvdata->rom_sync_pending = true;
-+}
-+
-+/*
-+ * Window waits hold rom_mutex, and from a sysfs store they keep the store
-+ * from returning. Suspend needs rom_mutex and unbind waits for stores to
-+ * drain, so once either has started a wait gives up instead.
-+ */
-+static int claw_ack_wait_aborted(struct claw_drvdata *drvdata)
-+{
-+	lockdep_assert_held(&drvdata->cmd_lock);
-+
-+	if (drvdata->removing)
-+		return -ENODEV;
-+	if (drvdata->suspending)
-+		return -EBUSY;
-+	return 0;
-+}
-+
-+static void claw_abort_ack_waits(struct claw_drvdata *drvdata, bool *reason)
-+{
-+	guard(spinlock_irqsave)(&drvdata->cmd_lock);
-+	*reason = true;
-+	wake_up_all(&drvdata->ack_waitq);
-+}
-+
-+static bool claw_removing(struct claw_drvdata *drvdata)
-+{
-+	guard(spinlock_irqsave)(&drvdata->cmd_lock);
-+	return drvdata->removing;
-+}
-+
-+static bool claw_ack_wait_done(struct claw_drvdata *drvdata, bool *pending,
-+			       const u64 *until)
-+{
-+	guard(spinlock_irqsave)(&drvdata->cmd_lock);
-+
-+	return claw_ack_wait_aborted(drvdata) ||
-+	       !claw_ack_window_remaining(drvdata, pending, *until,
-+					  get_jiffies_64());
-+}
-+
-+/*
-+ * Sleep until an open ACK window closes, following a window that moves out
-+ * meanwhile for at most @extend_ms past the deadline seen on entry. A wait
-+ * that runs out with the window still open fails with -EBUSY, so a caller
-+ * never sends into the window it was waiting out; see
-+ * claw_hw_output_report() for why each caller's bound is enough.
-+ */
-+static int claw_wait_ack_window(struct claw_drvdata *drvdata, bool *pending,
-+				const u64 *until, unsigned int extend_ms)
-+{
-+	bool have_give_up = false;
-+	unsigned long timeout;
-+	u64 give_up = 0, now;
-+	long ret;
-+
-+	for (;;) {
-+		scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
-+			now = get_jiffies_64();
-+			timeout = claw_ack_window_remaining(drvdata, pending,
-+							    *until, now);
-+			if (!timeout)
-+				return 0;
-+
-+			ret = claw_ack_wait_aborted(drvdata);
-+			if (ret)
-+				return ret;
-+
-+			if (!have_give_up) {
-+				give_up = *until + msecs_to_jiffies(extend_ms);
-+				have_give_up = true;
-+			}
-+			if (!time_before64(now, give_up))
-+				return -EBUSY;
-+		}
-+
-+		timeout = min_t(u64, timeout, give_up - now);
-+		ret = wait_event_interruptible_timeout(drvdata->ack_waitq,
-+						       claw_ack_wait_done(drvdata, pending, until),
-+						       timeout);
-+		if (ret < 0)
-+			return ret;
-+	}
-+}
-+
- /* Caller must hold drvdata->cfg_mutex. */
- static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 				   size_t len, unsigned int timeout)
-@@ -596,10 +795,19 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 	if (READ_ONCE(drvdata->suspended))
- 		return -EBUSY;
- 
--	/* If expecting an orphan ack, hold next event until MCU has time to clear it */
--	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
-+	/*
-+	 * A timeout-0 command would arm an ACK window; refuse it once
-+	 * suspend or unbind has started (covers direct callers like
-+	 * claw_switch_mode() as well as claw_hw_output_report()).
-+	 */
-+	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
-+		if (!timeout) {
-+			ret = claw_ack_wait_aborted(drvdata);
-+			if (ret)
-+				return ret;
-+		}
- 		orphaned = drvdata->orphan_ack_pending;
--
-+	}
- 	if (orphaned) {
- 		wait_for_completion_timeout(&drvdata->orphan_ack_complete, msecs_to_jiffies(25));
- 		scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
-@@ -625,6 +833,9 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 			drvdata->waiting_cmd = index;
- 			drvdata->cmd_status = -ETIMEDOUT;
- 		} else {
-+			ret = claw_ack_wait_aborted(drvdata);
-+			if (ret)
-+				return ret;
- 			reinit_completion(&drvdata->orphan_ack_complete);
- 			drvdata->waiting_cmd = CLAW_COMMAND_TYPE_NONE;
- 			drvdata->orphan_ack_pending = true;
-@@ -652,8 +863,11 @@ static int __claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 			goto err;
- 	}
- 
--	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock)
-+	scoped_guard(spinlock_irqsave, &drvdata->cmd_lock) {
- 		drvdata->waiting_cmd = CLAW_COMMAND_TYPE_NONE;
-+		if (!timeout)
-+			claw_arm_ack_window(drvdata, index);
-+	}
- 
- 	return ret;
- 
-@@ -669,8 +883,64 @@ static int claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- 				 size_t len, unsigned int timeout)
- {
- 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
-+	int ret;
-+
-+	/*
-+	 * Waits run before taking cfg_mutex so reads do not queue behind
-+	 * them. Every WRITE_PROFILE_DATA and SYNC_TO_ROM caller holds
-+	 * rom_mutex, so the commit window cannot be re-armed during the wait.
-+	 *
-+	 * A SYNC_TO_ROM waits for the previous commit window too. Otherwise
-+	 * the earlier commit's ACK could land in the new window and close it
-+	 * while the MCU still owes an ACK for the new commit.
-+	 */
-+	if (index == CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA ||
-+	    index == CLAW_COMMAND_TYPE_SYNC_TO_ROM) {
-+		lockdep_assert_held(&drvdata->rom_mutex);
-+
-+		ret = claw_wait_ack_window(drvdata, &drvdata->rom_sync_pending,
-+					   &drvdata->rom_sync_until, 0);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (index != CLAW_COMMAND_TYPE_WRITE_PROFILE_DATA) {
-+		guard(mutex)(&drvdata->cfg_mutex);
-+		return __claw_hw_output_report(hdev, index, data, len, timeout);
-+	}
-+
-+	/*
-+	 * A 0x06 still owed by an earlier timeout-0 command would complete
-+	 * this write before the MCU has taken it, so the quiet window must be
-+	 * closed too. Follow it while a burst keeps it open, up to
-+	 * CLAW_ROM_SYNC_MAX_MS past where it stood. A mode switch or reset can
-+	 * re-arm it before cfg_mutex is taken, so check it once more under
-+	 * cfg_mutex, where no new command can. Allow up to one extra
-+	 * CLAW_ACK_QUIET_MS extension there so a racing SWITCH_MODE's own
-+	 * delayed 0x06 ACK (~13.5-21.5 ms) can settle instead of causing a
-+	 * spurious -EBUSY, while still bounding reader contention and failing
-+	 * with -EBUSY if an external stream keeps the window open past that.
-+	 */
-+	ret = claw_wait_ack_window(drvdata, &drvdata->ack_quiet_pending,
-+				   &drvdata->ack_quiet_until, CLAW_ROM_SYNC_MAX_MS);
-+	if (ret)
-+		return ret;
- 
- 	guard(mutex)(&drvdata->cfg_mutex);
-+	ret = claw_wait_ack_window(drvdata, &drvdata->ack_quiet_pending,
-+				   &drvdata->ack_quiet_until, CLAW_ACK_QUIET_MS);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * A signal that is already pending, such as the freezer's at system
-+	 * suspend, would fail the wait for the reply right after the write
-+	 * went out. Fail before the write goes out instead, rather than report
-+	 * a failure for a write the MCU has taken.
-+	 */
-+	if (signal_pending(current))
-+		return -ERESTARTSYS;
-+
- 	return __claw_hw_output_report(hdev, index, data, len, timeout);
- }
- 
-@@ -1666,6 +1936,10 @@ static void claw_rgb_queue_fn(struct work_struct *work)
- 	}
- 
- 	ret = claw_apply_rgb_state(drvdata);
-+	/* An ACK window wait gives up with -ENODEV once unbind has started */
-+	if (ret == -ENODEV && claw_removing(drvdata))
-+		return;
-+
- 	if (ret == -EBUSY) {
- 		if (!READ_ONCE(drvdata->suspended))
- 			queue_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-@@ -2307,6 +2581,7 @@ static int claw_probe(struct hid_device *hdev, u8 ep)
- 	spin_lock_init(&drvdata->rumble_lock);
- 	init_completion(&drvdata->orphan_ack_complete);
- 	init_completion(&drvdata->send_cmd_complete);
-+	init_waitqueue_head(&drvdata->ack_waitq);
- 	INIT_DELAYED_WORK(&drvdata->cfg_resume, &cfg_resume_fn);
- 	INIT_DELAYED_WORK(&drvdata->cfg_setup, &cfg_setup_fn);
- 	INIT_DELAYED_WORK(&drvdata->rgb_queue, &claw_rgb_queue_fn);
-@@ -2409,6 +2684,7 @@ static void claw_remove(struct hid_device *hdev)
- 
- static void msi_remove(struct hid_device *hdev)
- {
-+	struct claw_drvdata *drvdata;
- 	int ret;
- 	u8 ep;
- 
-@@ -2418,8 +2694,14 @@ static void msi_remove(struct hid_device *hdev)
- 		goto hw_stop;
- 
- 	ep = ret;
--	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN)
-+	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN) {
-+		/* Before claw_remove() waits for the sysfs stores to drain */
-+		drvdata = hid_get_drvdata(hdev);
-+		if (drvdata)
-+			claw_abort_ack_waits(drvdata, &drvdata->removing);
-+
- 		claw_remove(hdev);
-+	}
- 
- hw_stop:
- 	hid_hw_stop(hdev);
-@@ -2459,6 +2741,7 @@ static int claw_resume(struct hid_device *hdev, bool resync)
- 
- static int msi_resume_common(struct hid_device *hdev, bool resync)
- {
-+	struct claw_drvdata *drvdata;
- 	int ret;
- 	u8 ep;
- 
-@@ -2468,8 +2751,15 @@ static int msi_resume_common(struct hid_device *hdev, bool resync)
- 		return 0;
- 
- 	ep = ret;
--	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN)
-+	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN) {
-+		drvdata = hid_get_drvdata(hdev);
-+		if (drvdata) {
-+			guard(spinlock_irqsave)(&drvdata->cmd_lock);
-+			drvdata->suspending = false;
-+		}
-+
- 		return claw_resume(hdev, resync);
-+	}
- 
- 	return 0;
- }
-@@ -2523,6 +2813,7 @@ static int claw_suspend(struct hid_device *hdev)
- 
- static int msi_suspend(struct hid_device *hdev, pm_message_t msg)
- {
-+	struct claw_drvdata *drvdata;
- 	int ret;
- 	u8 ep;
- 
-@@ -2532,10 +2823,27 @@ static int msi_suspend(struct hid_device *hdev, pm_message_t msg)
- 		return 0;
- 
- 	ep = ret;
--	if (ep == CLAW_XINPUT_CFG_INTF_IN || ep == CLAW_DINPUT_CFG_INTF_IN)
--		return claw_suspend(hdev);
-+	if (ep != CLAW_XINPUT_CFG_INTF_IN && ep != CLAW_DINPUT_CFG_INTF_IN)
-+		return 0;
- 
--	return 0;
-+	drvdata = hid_get_drvdata(hdev);
-+	if (!drvdata)
-+		return -ENODEV;
-+
-+	/*
-+	 * Before claw_suspend() takes rom_mutex. Cleared again on resume; a
-+	 * window still open then simply runs out.
-+	 */
-+	claw_abort_ack_waits(drvdata, &drvdata->suspending);
-+
-+	ret = claw_suspend(hdev);
-+	if (ret) {
-+		/* A failed suspend is not resumed, so do not stay latched */
-+		guard(spinlock_irqsave)(&drvdata->cmd_lock);
-+		drvdata->suspending = false;
-+	}
-+
-+	return ret;
- }
- 
- static const struct hid_device_id msi_devices[] = {
 -- 
 2.56.1
 

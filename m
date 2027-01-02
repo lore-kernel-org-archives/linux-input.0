@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798858682;
-	b=ADeRvREHblA1i9J1HzAa3ekN4bfK/Ob4gDmNtsqoby2eiDxV5rrhrHtIHJhLAXEI5GEF
-	 U28c+wJ6YLldC4xuWhwkd06wfx1ago18YpPAXgQRyHVB89b4tDlqJzQFvX+W9zhb8tGuZ
-	 aRRNZra0VEXzF04JJosMFS5vSp3AgUbPF1O/3iDkV/6hjRtsyFZeqnPtf9/TKgCNGtH8c
-	 PlCdv8D/4QDqzEnqjQ4TPhkWYOJzd4IGO226QdvRmQy7k8sIsEEoC2QATc3/l2BkonenJ
-	 +TOD412jgPu8yin9NPYvosJOsbM8jGFYVSYW1r47KItJOTaMoSMix0jeqWfq5fa0xkg==
+	t=1798859864;
+	b=wdUp2T2QHFJdO2OUhBoG7v4bVCWJ0DtS/00NPGIQpQSdCGA2pD8a8TxzpD4I1kLRhVc3
+	 vBSyyVRvux9aFPf5iD5fNaZnwVA/JWMT0PIBaRLOzoHlA/947wqwK/y5H4Cfizt33eSzj
+	 j2TvWDlYux4S9GFTy2vPK9cE+fODUr8Ox6zS8odHk0oKKCLSjc5kHWOmzsARrgQ0FD9M0
+	 GALtCmTFIUbZ1m98CemN5gCrs5/jHlWo/Mp8UK5Q+Jex/MKYTL213yJ3+7/WI5Cl6vURu
+	 Zn0qfH+r0ML/8KWnzOlQskwV7VLO2k19+o1mqHGTQ4vjOMmb0d+2xTRqCh2lKlzDlVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798858682;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AS7znnxtv4gg6/kHTg1dVCqi2LA21b0Bj3gjRVmxH6E=;
-	b=anRqHdblxnKycedwQAR6jd2wmvcW1gA7WpX8CQZwVv3d05/pKoNJN07W8YFed8t2nBbM
-	 lkQUiOj5bz/Yec4pw9xKw7wK2ZELUOs3NhAAjUnKD0f6hfLHKSe7B/4493Nwv4OfTJuXJ
-	 GP3z7URR/4xztWcjHqx0ioGg9nHttmlj/mTM7F/87+3I3oFhQ+G1hLVT6zepxoj/iorc4
-	 oLR3Tn3FIFI3Max67VTRqG/xmk8qG/IczckIwE3FHKvNTFkDEKtzbs8KmWmbR4OmT6+bK
-	 anHnITjKLt62lGNl2fNLQdGDXi2HRazveIw/bT9y0INh8BBL2CNnAij5HjgRI30+eqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798859864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=rJ2YmtPuo9J1xAHj3pNEAFrQWg0BDKYr13tHay4d+Wk=;
+	b=3hLc/+bsFq98sH6t2sAH+RIEO9av57V8/Sh/fgJTJ9ctzAL5qnddp10rob7WePfJmPUJ
+	 mh9z4ggL2M7O17ZY9vRFI0iVHnDKfXXCGQegWHEpws5i10QDrIlX9uxfdY5Xs5I+hqSra
+	 nd6K0sYVeFQr1lL/gUSj2ZduhYZSgvH+jC6TGOHfEGKQ9LNeJaUbm6robBP0wRvl7r/VH
+	 6GYg0PCQ9ATgliUiAkLHQFxcrCVg1Kge3aQsDw7/Y9ei0yD9YHP/2MngTN6DUj5K+WVEQ
+	 ShVzm8xElfT74FHzFtcgsyI/Oa86YyCIWlbTz5vi13xD21tX0g5rdKpcbUkfdIKQr8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MlglOZnZ;
-	arc=none smtp.remote-ip=91.218.175.251
-Received: from out-251.mta0.migadu.com (out-251.mta0.migadu.com [91.218.175.251])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4ouN77F;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F8F606A683
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 02:58:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F8F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D908606A31F
+	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 03:17:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D908606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MlglOZnZ
-X-Envelope-To: linux-input@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=nbNW3vLzDksWeLrx/g7WBWsPMr7I4lQ8v8M28UW5eEY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798858678; v=1; x=1799463478;
- b=MlglOZnZ91FWUStTYGSLepb7SqZCwduwR1I1GVSEFWqU7aapSme4jcP22r/zK9K4z2C+dnk0
- Kai6pW7D5ipalS9t02/tOSm0acCFXP0l1j6vsqnHzdBAQ7v70o+bpWO88eo7Y1oUDDBSFVvvTH9
- JAKsqkbUWJG+37/D6GVQ1bMw=
-X-Envelope-To: linux-input@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 16af11a9aa81b68b;
-	Sat, 02 Jan 2027 02:57:58 +0000
-X-Mizu-Trace-ID: 16af11a9aa81b68b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <17234819-8223-48a9-83dc-10342cde51e0@linux.dev>
-Date: Sat, 2 Jan 2027 03:57:54 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4ouN77F
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38431138772so10745914eec.1
+        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 19:17:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798859863; x=1799464663; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rJ2YmtPuo9J1xAHj3pNEAFrQWg0BDKYr13tHay4d+Wk=;
+        b=v4ouN77F5lp4k5xEma/Pu+5Z2hRH4lurnipfnl3xDtXIv8bkPF1dadIwLDha1MQRA6
+         0UfRBJ2EBnOwCfrWltDaUR6tHjBagdAiE77ykUs4Vkq6jGApcAT6hV+zjCJ+dBDmKoYO
+         E/szpppducmDP4SN6HEy5cDKWXdWSjKgwQ18HvG12IsXCJyyaTHh4E+r/KnLfKWUd8w/
+         hL8V14Sh6fJYw8tfsmzXBxH8c7LxMc8UDL7FTi5k8sz43qGluepbCwfvB9XFA9NQL2xK
+         lJNDjNWQO25jIprGf3I3ypUDg7FOns+ZszSWXJKSz1u5fYtAVLJ3WXTw/L/IsfW/dJpi
+         dPoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798859863; x=1799464663;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rJ2YmtPuo9J1xAHj3pNEAFrQWg0BDKYr13tHay4d+Wk=;
+        b=XvfAAOYjBhu74rvglTrUp+q3e2zy3FiI+1SoRV8+rn3NlixePaIl5GzQVNFAJVLVFe
+         5Ub8DTXECCdvMC9zca2wSgf86T5P2TGZl4QzVLiNCbBjuMtgW6UwRuLmBPySBuVL+GAO
+         DlVcOBJC1DyzNOuVlXwTHJ7KRrMzXGHR6xKfaT82KBs44Ddj1h0rXYcTYQg6QTOFPG61
+         DoYjHJzlXf8+DpeGIgOdokJqXhuqSORf16Ne4wnlFMPonTIm6gLzBT+6RSNEvZJYGfP2
+         Amx4YCStueSRL1zSF/rZiAlEpwds0oaH6PcSaduL/PG32KdUfZGIowkzoLRcHp7s6Vmk
+         i3hw==
+X-Forwarded-Encrypted: i=1; AL+hErF0MucbZ2Xw3LU4LnlMmHfo3MStMK/jKDBi6mrMhNzH66oa61nd5PnT2ceBrzFvNjrtfZdIHgfbW/+1RQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3StNVppd5nbxgowsKAHN4Zd3LogqXnd163GYOtVkSuzVyHD4o
+	7cEuoIIOjmBT9UvjRZdX5kEEASnyWf5s6pnyFJ2dYqDrkcrxTwkqiwiw
+X-Gm-Gg: AZFdTZeACkMGGExk4wXEBrVurMbmXNmk5FsPDxmlp8fElFUBbdFy3f6NMNlC5q+TkRw
+	irVuZbEsJpzeqVu5KXXS807xOSNxe1op3vIm2SDW7TMr1kzeBnffwKWn/FvaElqFEKNcEu/+hwg
+	c1aiaVY75GgCysJbv6rHMGCXY1VzoYCnlae6WqymZ4q/TI5T1zlv+H6tYnSl4TNGWFpX69GzxbP
+	4uUXHjX8MUoITCOmK3rN/6xWf2h2wGL7SDvru8HZRMGEDDEoQpWf+AyyROfOYGN0vrkkuwH2DFB
+	9nSiFD3a0B57hLBTyS8x2ZDeGHvmfKXYHq70i/TSPQWL5648F/QncRvylcOPf1Kb8kHbX7/arnD
+	ATNWXEs/CZ7OyN/d5DQytS7gWAJVZJKqLrvWYPGd6JBUo7Bk/Kn3ZPKb7lMecFyBBpeaQnygSl/
+	mhoTACEow6HbVa0vUfkFbeEp24TLhkqRyMDdPfVIg09Fq4CN/QN/Nh2dl8P/nbwEk3vcUxD9BTL
+	0d8nRrsTTUssklLFaESbOoJQM8t8kA4kW4fJhxg9fJJW9xVr36+OLeSPmCq5Hn6FcvcqilkclVa
+	Q8+GCGfHW9rO1ngj+Bs0+EjxJcN/rV/IsF42A0Vk+Ul0AvPANe9g12oYMosnM3iWFqFdk0xp4z9
+	f09OEzjof7ZEpVCE=
+X-Received: by 2002:a05:693c:2d92:b0:38d:67fe:f53f with SMTP id 5a478bee46e88-38d67fef864mr18286103eec.25.1798859863183;
+        Fri, 01 Jan 2027 19:17:43 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:f140:d6db:d93e:6d3c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm91618208eec.29.2027.01.01.19.17.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 19:17:42 -0800 (PST)
+Date: Fri, 01 Jan 2027 19:17:42 -0800
+Message-ID: <0b491fde62d0399f01429ef43076f010@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Shawn Shao <shawnq1@163.com>
+Cc: guozh23@xiaopeng.com,
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH] Input: xen-kbdfront: bound the backend producer distance
+In-Reply-To: <20261231020417.1225821-1-shawnq1@163.com>
+References: <20261231020417.1225821-1-shawnq1@163.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -58,145 +99,36 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] Input: ff-memless - fix infinite and overdue effect
- timer scheduling
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Ian Rogers <irogers@google.com>, Vicki Pfau <vi@endrift.com>,
- Roderick Colenbrander <thunderbird2k@gmail.com>,
- Sanjay Govind <sanjay.govind9@gmail.com>,
- Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
- David Heidelberg <david@ixit.cz>, Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
- Linus Walleij <linusw@kernel.org>, linux-kernel@vger.kernel.org
-References: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
- <20261224051820.3549373-4-dmitry.torokhov@gmail.com>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261224051820.3549373-4-dmitry.torokhov@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
+Hi Shawn,
 
-On 12/24/26 06:18, Dmitry Torokhov wrote:
-> calculate_next_time() returns state->play_at as a fallback for
-> infinite-duration effects once any attack envelope finishes. When
-> ml_schedule_timer() runs on the same jiffy that playback starts,
-> time_before_eq(now, next_at) returns true and arms the timer for now,
-> firing a jiffy later and sending a duplicate playback call to hardware.
+On Thu, Dec 31, 2026 at 02:04:17AM +0000, Shawn Shao wrote:
+> The Xen keyboard frontend trusts the backend-provided in_prod counter and
+> loops until it catches up with in_cons. Although ring references wrap at
+> the ring length, a producer-consumer distance larger than the ring makes
+> the IRQ handler process the same slots repeatedly and can keep the guest
+> in interrupt context for billions of iterations.
 >
-> When a finite-duration or envelope effect has a next transition
-> timestamp that already passed before ml_schedule_timer() runs,
-> time_before_eq(now, next_at) ignores it and skips arming the timer,
-> which can leave the actuator running indefinitely.
+> Reject a distance larger than the ring capacity and discard that backlog
+> before notifying the backend. Unsigned subtraction preserves valid counter
+> wraparound.
 >
-> Replace calculate_next_time() with ml_get_next_event_time() so effects
-> with no remaining transitions are skipped explicitly, and clamp overdue
-> timestamps to now in ml_schedule_timer().
+> Fixes: 4ee36dc08e5c ("xen pvfb: Para-virtual framebuffer, keyboard and pointer driver")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
+I do not think this change is needed.
 
-> Fixes: 7d928a2b14ee ("Input: unified force feedback support for memoryless devices")
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> ---
->  drivers/input/ff-memless.c | 51 ++++++++++++++++++++++++--------------
->  1 file changed, 33 insertions(+), 18 deletions(-)
->
-> diff --git a/drivers/input/ff-memless.c b/drivers/input/ff-memless.c
-> index afb7e745d884..ebea2719f1f7 100644
-> --- a/drivers/input/ff-memless.c
-> +++ b/drivers/input/ff-memless.c
-> @@ -70,19 +70,30 @@ static const struct ff_envelope *get_envelope(const struct ff_effect *effect)
->  }
->  
->  /*
-> - * Check for the next time envelope requires an update on memoryless devices
-> + * Determine whether a started effect has a future transition and calculate
-> + * its next event timestamp.
->   */
-> -static unsigned long calculate_next_time(struct ml_effect_state *state)
-> +static bool ml_get_next_event_time(const struct ml_effect_state *state,
-> +				   unsigned long *next_at)
->  {
-> -	const struct ff_envelope *envelope = get_envelope(state->effect);
-> +	const struct ff_envelope *envelope;
->  	unsigned long attack_stop, fade_start, next_fade;
->  
-> +	if (!test_bit(FF_EFFECT_PLAYING, &state->flags)) {
-> +		*next_at = state->play_at;
-> +		return true;
-> +	}
-> +
-> +	envelope = get_envelope(state->effect);
-> +
->  	if (envelope->attack_length) {
->  		attack_stop = state->play_at +
->  			msecs_to_jiffies(envelope->attack_length);
-> -		if (time_before(state->adj_at, attack_stop))
-> -			return state->adj_at +
-> +		if (time_before(state->adj_at, attack_stop)) {
-> +			*next_at = state->adj_at +
->  					msecs_to_jiffies(FF_ENVELOPE_INTERVAL);
-> +			return true;
-> +		}
->  	}
->  
->  	if (state->effect->replay.length) {
-> @@ -91,20 +102,25 @@ static unsigned long calculate_next_time(struct ml_effect_state *state)
->  			fade_start = state->stop_at -
->  					msecs_to_jiffies(envelope->fade_length);
->  
-> -			if (time_before(state->adj_at, fade_start))
-> -				return fade_start;
-> +			if (time_before(state->adj_at, fade_start)) {
-> +				*next_at = fade_start;
-> +				return true;
-> +			}
->  
->  			/* already fading, advance to next checkpoint */
->  			next_fade = state->adj_at +
->  					msecs_to_jiffies(FF_ENVELOPE_INTERVAL);
-> -			if (time_before(next_fade, state->stop_at))
-> -				return next_fade;
-> +			if (time_before(next_fade, state->stop_at)) {
-> +				*next_at = next_fade;
-> +				return true;
-> +			}
->  		}
->  
-> -		return state->stop_at;
-> +		*next_at = state->stop_at;
-> +		return true;
->  	}
->  
-> -	return state->play_at;
-> +	return false;
->  }
->  
->  static void ml_schedule_timer(struct ml_device *ml)
-> @@ -119,19 +135,18 @@ static void ml_schedule_timer(struct ml_device *ml)
->  	pr_debug("calculating next timer\n");
->  
->  	for (i = 0; i < FF_MEMLESS_EFFECTS; i++) {
-> -
->  		state = &ml->states[i];
->  
->  		if (!test_bit(FF_EFFECT_STARTED, &state->flags))
->  			continue;
->  
-> -		if (test_bit(FF_EFFECT_PLAYING, &state->flags))
-> -			next_at = calculate_next_time(state);
-> -		else
-> -			next_at = state->play_at;
-> +		if (!ml_get_next_event_time(state, &next_at))
-> +			continue;
-> +
-> +		if (time_before(next_at, now))
-> +			next_at = now;
->  
-> -		if (time_before_eq(now, next_at) &&
-> -		    (++events == 1 || time_before(next_at, earliest)))
-> +		if (++events == 1 || time_before(next_at, earliest))
->  			earliest = next_at;
->  	}
->  
+XENKBD_IN_RING_REF() already wraps at XENKBD_IN_RING_LEN, so there is no
+out-of-bounds access here, only a potential DoS from a broken or
+malicious backend. This is a Xen virtual keyboard and pointer whose
+backend already controls user input and can just as easily flood
+event-channel IRQs with valid batches of events. Dropping the backlog
+and keeping the channel open does not really buy us anything.
+
+Thanks.
+
+-- 
+Dmitry

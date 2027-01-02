@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798870385;
-	b=x4MTrLsxsNj9cNEpyJVsKWHBNvu79HiQPQ/n6+/Z7NEVrCUhJWI6MywzuQqEMYf6T+CE
-	 ilO/1VBFBicxT1ZB+VoHYUIgrOXAKdkClZrPJk03R9mf1xNTfibozw+uj49LflMU2/i3N
-	 NbE88RT35iEVScGEinejVSVVj5rW1DPTv49f94clZ7Tq3v7KNFeh5tmgIVGYEquBnbYJK
-	 FmomFR1gdi+NYOxdk1W2dgTX1DTQzwFu0kRHJ93oxsLaj5QCSA2ZPcdd2GxoKlVRDWSDO
-	 dUm62hkk3FqG2zNo9SurCaq/17Ui9Jwk84jOUsLYlq9FqvjJ3y1s9nrhDk2pnWUHySw==
+	t=1798870460;
+	b=SWirv2VrCYAhraRuDunH5ckRxmqWMEJNN9QRAw+hIxQpeHRyoPwk9IMs3q4IwsdMp6/K
+	 cDcMqgk7nUp6M4wdoVJ9fcoqTQRB5cOFG7GndqbUENgNmjh1D6PbwScPkoPHe4rUKQRbE
+	 zZE8/JVY7X4Hu6uvrVVuBBA4gpTkIl7xkQRfIKpQ55Uw09vHrA5vBAdUmZXkdqhO7RKjJ
+	 Tn9B/y/Uqrii4CKxir7GpFPD27HHt+zoqdomiEPO7bpJEIzVILDtAG+x8ZUOzz8a4SKHo
+	 0HuT9EO7wv5lMOvmTDiDI9WBYm1J7XLPMVTkQhMNJjm57ZYPPf2CTUapvvJRgE7uGVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798870385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798870460;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition;
-	bh=Sbyr4C/GMy53OnbrbQ19R9D0G6HUAmOvriJR1AsGCD0=;
-	b=0HqRSZXS3mqx6wU812WJBzNOawoxYDk8kfm9dpFdEniBsvTeOJBW6Gy/oytbZWao909t
-	 6gmG5S8FwztrJ81af3D+S1kxZlnzW0/CKhKaDJTXhVIm+9KwQUxnURiusbl2e2Lvf0VmC
-	 oMbWLq3r/dYeTgtVSJ5ixg1qrLMeFDMslHIE5oLcG/4NnKnn5Y519n5M1S9A179l82TE8
-	 9jnFVjwyaLiA6ethYhDTXpqAYvHTgbU8NVAWExfRiabwGIYqqIAPN4OZcKlICA4HXx1dm
-	 5OGkbQ7eQ4AOpI20lMpd5oTJxPou1p8AxTYuJSuVuvhu8DNDX2dZe181/JkXSF8XD7w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=orSTqgTZnVVknmcYmSeHlr6YbMww7QIdf2RmtGHnkFw=;
+	b=U7bqbEWT6JT7dq5NY2rXGrl+6bI6kDKhbDm84fCndPqogyVRwGEsfUMud6JH918Xamw7
+	 WPavE2OEQJM3P+x5hRtjijndLZrbbUQBu7PU++QVxGH87sYT4739N9EAkwCEc+nDmaVQG
+	 h7SdmpmHlSn2h0/tnWGA7Hvg+UUPUgFyo3ksuRXrl5+7pX+SlCXNm3JkafOYpRlNOOsKX
+	 weIyfqvTehbWRi8n7/feOXPtw8V1g2JZycecUQZVHcDpaBtIBHsKUuhX1WKodTrDEMv7x
+	 mg55I0VAcYLu3mkor+gc0hTlEM25z/URbKb9jM17H5y4mNMAe/AneMOnLL8vB1rNPxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTpCORC9;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pI42xU81;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44ED606A31F
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 06:13:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44ED606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 422E9606A31F
+	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 06:14:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 422E9606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTpCORC9
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso589690eec.0
-        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 22:13:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pI42xU81
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38aa42d64daso15549923eec.0
+        for <linux-input@vger.kernel.org>; Fri, 01 Jan 2027 22:14:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798870384; x=1799475184; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sbyr4C/GMy53OnbrbQ19R9D0G6HUAmOvriJR1AsGCD0=;
-        b=WTpCORC98WuwnlwCYLvgTjwfeaUXqatgkEJuhMB2NjcIc2hAibr1hljXKRpe5CzvHr
-         4x8pMdDnzuQlTIFe5cEylnZggfnJbk3Hqcl2Sj42L5GUtdT6JntCSrQc96ene7KV+gY4
-         XaD1zypuJ6oBbrXI78lOJ9r+ITlD0u9YRjKZ3vOS40BS6enApfPnFt9wUy1Oy6S8a/Af
-         9jL7c+8/DRsJVn4UxPdhKWkGly/vtmlIuwMhuZDCsIpZqXxusPOSL41FR+qezBx5hQoN
-         rSDvLKUYl/31I3I2r2AJan70oieh6fXIJ57c83vXPlsiuI0kJkgX87+cz1O+Ctn4r9zI
-         84xg==
+        d=gmail.com; s=20260707; t=1798870459; x=1799475259; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=orSTqgTZnVVknmcYmSeHlr6YbMww7QIdf2RmtGHnkFw=;
+        b=pI42xU81q4LHFKTaEIXtmIAn0WC82bZE9oRHBMHnPuwPTchpSXSsfLTyJSaerYeTwW
+         YdJTiMZwULbLq22dVRCDvpwTiT0GddvixvbvEBjbEpqNXUzbKPAtF85OBNerrOSMj9BY
+         YYLi7ljvUgkgG96vGCIH+H1QZPnn902GgX9EQy7dTmlnjtkBhp27vbHBfcOYVPHhLseR
+         eDqIR3AaBC7Y/YFWd1YzfHi+XiJ3yuPxp3BJGUNOb+KQko51EN5j03Tkrs3wV/RNAamV
+         5sWkCkUPYTr67iR/VMk27h3m429XExaVEhCMz4q7Mx5ZY5t/Z9Bi7y7s1PwHU4tfOND6
+         L89A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798870384; x=1799475184;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Sbyr4C/GMy53OnbrbQ19R9D0G6HUAmOvriJR1AsGCD0=;
-        b=eXuaE59YfvSyUNG1CrkVQgkulRF3Mrvd8zGEiRJ4ZpbyOf3NXGAdwvM5igLMgDnzqV
-         tx00QLf1uCi9C51S53HExbaNM7D/mW9bG0ux7VoGEIEwPKYmPOOh6fG7csTXUQlTVWNp
-         4uXq6awZQUb3LSl/AFoE4khm89jv0Y/uo1kMr/2i48IalICtpbJY/Z6XpsQ+7OawFlUJ
-         rvDaDaHIIijWRRAmKb1MRvokBkWHgZeUm+eR8ft33B4iD07t9EqM9aOhMJMhNcVWy+zO
-         A6XLr24e0az1Nqw9J4YzrzubZ2N25GXH1AB4ra81o5iyO3bKoAXg7wKhd4s/SiHhpMuY
-         JG2g==
-X-Gm-Message-State: AB4q+uFq8Rz2mDkHxdzsEUdcPz/VeuUDvrCxiQG4IsyYc4Om0SNzqQK0
-	EkP0z/U450QUzkrAMtkOayz0qor0bs5K/fpdGHbyl3uUwkqpQn24KoZ9
-X-Gm-Gg: AZFdTZfPMTGYedF0yf0iTJCH6ST+zOp753YwKlINGaGqthDeoAEcgryQFVtx9m3cIB6
-	xGUXapE46FhwJzDVZPXlUjJbB9dnE19dnW+Ge5JDp/s1cvaoB2Qb+DNM+HQ7S4zoXbJmZzoHUXR
-	THB+FVdARw0ENtkVz9yMWv04/EZ57+/Ktxcp8O6lQC2x0+UDFIYLA1mEeAf/SbnL+A4rcrQKpoR
-	rjQkPtYTybBSUk8d9+W4AmEku3+UbTdzsEZZQOdEM7As02ofbbfjZAgM6lW5/bkICMDBK5l9Fts
-	I2j/IaH70QRlhgBwQdnucxaAHzV5xBx1n23Qxj565WtCvErfKs4kg8urykeXUhLTm4rUUIkx9xu
-	3I1EJqdYW1rZKaejm1RTNfYNJEOW8r4qRCZFkvIHPHInFrOIvpU9OUcDGBeJiIWRbFAIyMwtv5x
-	+vTD4TTbbcLqPRUiZeiCML3NMrN544jebmDp3UaRsmxhNQMeZmx63qCToDSwkOWYEJoQFXvALvV
-	6XKJ1kBoA10/L+0DGJg72ZgsEBXWcgFhNBRjO8IehdLAjQQexVoh88GfHmnkPsoBNZJmxmBIJ0o
-	yifgIj3qSvac8okwuGnTnSNbaeaJ6H3gWkCiAfVJHRlZefRgiLqbTG2ssVvMsrO2TRwxAxOnhUr
-	l+YSWEOhsLlU0SkI=
-X-Received: by 2002:a05:7301:1484:b0:389:e910:b742 with SMTP id 5a478bee46e88-38b27960634mr53266101eec.32.1798870383616;
-        Fri, 01 Jan 2027 22:13:03 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:f140:d6db:d93e:6d3c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm74062756eec.21.2027.01.01.22.13.03
+        d=1e100.net; s=20260707; t=1798870459; x=1799475259;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=orSTqgTZnVVknmcYmSeHlr6YbMww7QIdf2RmtGHnkFw=;
+        b=qPazKKvAQWU1xLokuKiU6NDmknFZy/7Jh6QNZzhZ6zobDrCB04RjnHUFrnpTgkrIkb
+         mKnDRww+OXPkAZoKsF5DHrl8eJsBQ/XVh28hb8pDq4aPAZkI4PWPoApePXG1gBPC3Fnm
+         JxPnXcUOCpwItnb0mtEvi+MLM5gMWfh/Wgu1rDgd6f8KeS1J/vVfX1b8v7+WYT3CU9Gm
+         phsM3ME4bN5cQB/78S+E8Dq6igLk4BgQPwh62q5oex8Ycap2h1f+lcUnJNZi7O+3C6WH
+         znkExHE3kvJMwDfBMh6qBc1mVT3sWK9kFkTh1/wCdwhoDL2F1M1S0OU4BTJifHNDxRkH
+         qSjQ==
+X-Gm-Message-State: AB4q+uFjfNZdYbhHauokew2Xcg8By+Q9HyX42l7zwVsU/9GQF11SOjXG
+	wZ9S+qgUUuevK1Ww9xmoSLDGfj9gdaftCJP4Pu1nHGEQIwPSFo9NXgatXKWFyw==
+X-Gm-Gg: AZFdTZdm058zcPnLpgXVw+9RZpgxuOllRHG4UckPH/hJOgZ0jwAbEeC+rmANZlmVh0x
+	p3i3++Wxm5ycowljBCVHA3TjIza7/tLBtnrcliCnEcnGKC1HUnOqVGEGH6eifBRPmXB30QGepKA
+	DVSMlJ2B9/Xui5X3jCtwReJRZUjH2PUhRFsg2Jc00589Jh6wNCGiy3n9NNxCIEy9fHVJjGtbm9a
+	pOgliB6x4jIuULV2WrnBc0s7GkT4VSbWA3H1H48KnvKQfnakU5ZE4jq9yv9Gtyj9n/A+hIBZ8pm
+	5pv+zyD0Fdr13xX9BZtSEYeQRPfFQcr+HWhaZ6gFiTkDXjbALYeg911ODBjFI9jwgS022OSEwqX
+	ngakN4nY4vrEkuylT9XsO8ep04f5LEUaNnT3vtNWTN7rBA5QFEum5exn0V7yZWXiI4yrfJe8LAC
+	VdD3DVMwAtb2CYiBgMBfbkyEqVSQOyyaBVuzbZ2w5pc0vv0K+ItAagFvPzOi58aqZGB5GKAczIR
+	k/TlUa1Zm5YTETJ3UcXOiFgyUUCHl5GymGwS3NN6n1ldcRCDE+WupI4zohN8adxnfiQMSdj5uB6
+	at//pWQj9dpyzka3Tj4pcQg2mKMR+WcBx7FIN0URnt8ddBhl0DwXvgCrhpi3rc9T4m+9XlikZyt
+	nCIk92gjKDwRn0yE=
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr49567463eec.1.1798870459252;
+        Fri, 01 Jan 2027 22:14:19 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:f140:d6db:d93e:6d3c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm106833860eec.1.2027.01.01.22.14.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 22:13:03 -0800 (PST)
-Date: Fri, 01 Jan 2027 22:13:02 -0800
-Message-ID: <517be045f5ac4012a1d9a6ca80362461@gmail.com>
+        Fri, 01 Jan 2027 22:14:18 -0800 (PST)
+Date: Fri, 1 Jan 2027 22:14:16 -0800
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: linux-input@vger.kernel.org
-Subject: Re: [PATCH] Input: tps65219-pwrbutton: fail probe on config errors
-In-Reply-To: <20270101074557.436-1-liu1298662399@gmail.com>
-References: <20270101074557.436-1-liu1298662399@gmail.com>
+To: Marek Vasut <marex@nabladev.com>
+Cc: linux-input@vger.kernel.org, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Arnd Bergmann <arnd@arndb.de>, 
+	Boerge Struempfel <bstruempfel@data-modul.com>, Ferass El Hafidi <funderscore@postmarketos.org>, 
+	Hendrik Noack <hendrik-noack@gmx.de>
+Subject: Re: [PATCH] Revert "Input: Fix spelling mistake in Kconfig "Modul"
+ -> "Module""
+Message-ID: <aziVsmMtrjy9lMXB@google.com>
+References: <20270101162213.75594-1-marex@nabladev.com>
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -97,48 +100,20 @@ List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
+In-Reply-To: <20270101162213.75594-1-marex@nabladev.com>
 
-Hi Jiawen,
+On Fri, Jan 01, 2027 at 05:21:58PM +0100, Marek Vasut wrote:
+> This reverts commit ca595ac271688cc168da722e6f70fcf6ae4266f6.
+> 
+> There is no spelling mistake in the Kconfig text. Fix it.
+> 
+> The company name is Data Modul , https://www.data-modul.com
+> 
+> Reported-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Signed-off-by: Marek Vasut <marex@nabladev.com>
 
-On Fri, Jan 01, 2027 at 11:45:57AM +0400, Jiawen Liu wrote:
-> The power button probe ignores errors while configuring the PB pin and
-> unmasking its interrupt. An I2C read or write failure can leave a bound
-> input device with incomplete button setup.
->
-> Configure the pin before unmasking the interrupt, and propagate errors
-> from both register updates. On either failure, make a best-effort attempt
-> to mask the interrupt: its NVM default may be unmasked, and an I2C write
-> can have taken effect even when it returns an error. The new failure
-> paths run after wakeup is enabled, so use the managed wakeup helper to
-> release it on probe failure and driver removal.
->
-> Register the managed input device before requesting the IRQs. Input
-> registration adds a devres unregister action; requesting the IRQs after
-> it makes devres free the IRQs before unregistering the input device on
-> probe failure and driver removal.
-
-Managed input device teardown is already a 2-step process: unregistering
-disconnects handlers while keeping the input_dev allocated until the
-IRQs are freed. Registering the input device before requesting IRQs is
-not needed and only exposes an unconfigured device to userspace.
-
-> AI helped review and draft the changes. QEMU/KUnit used controlled I2C,
-> real input registration, and substituted IRQ actions. No TPS65219
-> hardware was tested.
->
-> Fixes: c8cf6e2328ce ("Input: Add tps65219 interrupt driven powerbutton")
-> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
-
-Overall, I do not think this change is worth taking. There have been no
-reports of I2C glitches during probe on TPS65219, and not having the
-power button device registered vs having one that does not report
-presses is not much of a practical difference if communication with the
-system PMIC is failing. I'd rather leave the driver alone instead of
-taking untested churn here.
-
-Thanks.
+Applied, thank you.
 
 -- 
 Dmitry

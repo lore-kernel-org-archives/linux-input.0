@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798893004;
-	b=xRZQ1cwVxSErd8zJgiZLAJ3CRgE54NEWtledTqljytcKzoNfzqWtd8yjBJKKvCckpaov
-	 TSYqkefRWMJA/OIjUo2l3zaUWvu/s/Xfr/gZpFjtbM50CznCSS+2ktNl5ugDLdUN/QFxI
-	 9tw43V6jojctL2iz5BiaMi65CA8k+akcNrCAlhjUDjm1liunK31V8K8fV6rOSmv7dOWXb
-	 KlEBze7WRUAtV13igaHK30mud4csAmldEJULGNQaYsz06BlDiLtPyLJ2Mq+A+eTABpoEP
-	 t48+j/ScBski1q1RpblGmoW1FPjQZKoyQ6sou6BsiLDCYjUrHfeXHmiCprt6xxM9fqQ==
+	t=1798894589;
+	b=WE/pflDduufX7PR+ZYAXRjo4W0Qvp1L/nBTn3boPPbxtOvcFji0Wb/pTZ+xaLRrQhe3z
+	 7GKWWeZH3b1TZGfFhxiJTobgbXqU5yDQI8mwb/bzGHWA+feqJbVWa0UPNKNNzZ6YKeXkJ
+	 L9JwfuHUXaFRrTM+4plMGrGhyVj/7iEm0fsHree23XUljJSMmuXJFvfPC7ZscAfvkl670
+	 96lrjBCPZh/0CdcSiySD3Bqy1eHQ6+GKrdPNjGeYppT/CXXuBTjH9PWn2chNG5IzPdo4m
+	 /e5Z1nkDbTlR1gpKC8gUAsIzc5HdZBu1KknQFSVWQxZgSSHoa/N1Om7yYPhxpf5cN5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798893004;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qPxK+TxLyPyP3T89mOeCEV11Ifey1i3MCiafCZLE6SQ=;
-	b=gaR33OyGuFYn18bJ4D57QW4bAs2YORQZqxoJYj5ELDPfYsryj9QkOmu1UFbXY+4KVl2N
-	 aOZCdbjpnRvq+DgAGLw1ATb+zyzHZ2iOaBNmi4JyHLAuogfIRBlOH0i9J3x9q9wUCrCTQ
-	 2VN1WcErNzQ36Ec+NECtHIOJi6hhTmNrEGz67X4TBbOfAW+SeSbTsLg9H+G4XtGAcjIel
-	 eRJYQif9vWqiSF/o4Vxc0TweodWQhLFTd++Z+KJPQwWZqzNWGBp6fd5zQSR4VdzRgBuOq
-	 LCaPIsZ8lmRrQRqPq2n5SVoUtCMtOkI6hO0N1JwdzpFHhkvhkFI92FROBruMFgUISNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894589;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QK+ZbhjmfW1c2DFUaFL0JkGZRh+p8syWMuRCJDhiK9k=;
+	b=0lnTctTiRZj8FQrGajvCfeJfQvtqxF1BFmkEqHb7vZMnzDYye7+2bI3oYhVjXrL8i6/d
+	 dA+fg/0toJL9YfiiudTU/eRP0q3iTX+M3aEviZispZCtn5Y+v1vv/6s+BXKqzEIe5AbAM
+	 eQmc0SC+tFxvbvJ3DntbaCSZ4A7a1dBHZ4lPvpKNjqiUPXqqz/8kK2Cig4jeJSp+ZsmbI
+	 uVSUJljpw885hyvqPpEqYngfp4mlnXIxb6Qnkx9jsP5UeP0TrA+W7AYYb8lQildP+ryme
+	 p1sIlDPGmCUo9Tz6ZaqzcOVrWUSsgr8Y6kO9hSqEiRbDcVGCxqtCbA1TegOcQ6RiWHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9PPn+0q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DF5p6Rmo;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEBDB606A31F
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 12:30:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D48606A31F;
+	Sat,  2 Jan 2027 12:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D48606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9PPn+0q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 356CC1F000C4;
-	Sat,  2 Jan 2027 12:30:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798893004;
-	bh=qPxK+TxLyPyP3T89mOeCEV11Ifey1i3MCiafCZLE6SQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G9PPn+0qbSoCp0PXFlQSGrOlnNVpAPTERhveuGNjWCLAwzyNfHCV/SQjRflOTv253
-	 GAJAmXX6nxeAJHqp5GlEOjFZMjtISQwkajRSBudhM3Iwsgo4pJn8M7aHUXxtm5uBJO
-	 ThPzSCkC4hfWMwMkFruwjxSCCSHMajbsIBfmIwTy/ciXxfkTihk8d9x6ZtQg0FA8Bb
-	 bngfAcdP3ZxyP2bY8y1Z6STfcW8rdNAU6bpmVF6C5Dwqa1GPnaz90xTi+COqhCHGhE
-	 xlFFJ/WsbwQGEp3ivIYhoGeJWplgODF3Aa3eFAih4uchIiv5QCbOseh5wTAya6rJnQ
-	 6ot/ydUluET9Q==
-Message-ID: <sashiko-outbox-295408@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC] iio: hid-sensor-trigger: Re-power runtime-active
- sensors on system resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pedro Francisco" <pedrogfrancisco@gmail.com>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <eae37aed-e151-40b0-82bd-debbfa142489@gmail.com>
-References: <eae37aed-e151-40b0-82bd-debbfa142489@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=DF5p6Rmo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QK
+	+ZbhjmfW1c2DFUaFL0JkGZRh+p8syWMuRCJDhiK9k=; b=DF5p6RmooSaaRUs4+6
+	K8qF+/r3JY+X9rO3Or6FIogP02PYz3UsjxGrOAINXdGtAMDVEsZt3DqFk85t/vOX
+	jUYUx4eCiITvNmZhwhXKtDe/kO0Kx+NjpCEE1vG+IH3Dwige8jXAY1Kwr293IT9V
+	u3etEboJaiazPsqOaCTdjFMtE=
+Received: from rog (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3d9XX8zhryRoDSw--.35745S2;
+	Sat, 02 Jan 2027 20:55:52 +0800 (CST)
+From: Wenpeng He <zeknes@163.com>
+To: Stefan Achatz <erazor_de@users.sourceforge.net>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Hyunwoo Kim <imv4bel@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+43e24a1b51c50bb61dbf@syzkaller.appspotmail.com
+Subject: [PATCH] HID: roccat: fix sleeping in atomic context in roccat_report_event()
+Date: Sat,  2 Jan 2027 20:55:44 +0800
+Message-ID: <20270102125544.2190142-1-zeknes@163.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -60,131 +63,301 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 12:30:03 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3d9XX8zhryRoDSw--.35745S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Jr1kur13Jr47WryUJw45GFg_yoWfAFWxpF
+	4fKF9IkF15Wry5Wr47XF4UXr1Utw1vva4rK34DGw12kay29r9I9FyrCFW2934YyryxtF4D
+	WayYqrn5Aa18Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j-fHUUUUUU=
+X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7Rgcl2s489ifAgAA3b
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] iio: hid-sensor-trigger: lockless RPM status and data_ready
-  TOCTOU race
-- [Medium] iio: hid-sensor-trigger: async resume leaves RPM_ACTIVE
-  sensor powered off
-- [Low] iio: hid-sensor-trigger: missing Fixes trailer for commit
-  ad7532cefd11
---
+roccat_report_event() is called from USB HID URB completion handlers in
+interrupt/softirq context, yet it acquires two sleeping mutexes
+(device->readers_lock and device->cbuf_lock). This triggers
+"BUG: sleeping function called from invalid context" and lockdep
+"Invalid wait context" warnings.
 
-commit 39611fb12426891601a62da91858be1ea74b563c
-Author: Pedro Francisco <pedrogfrancisco@gmail.com>
+Replace readers_lock and cbuf_lock with a single spinlock_t cbuf_lock
+protecting both the readers list and the circular buffer. In
+roccat_open(), device->open and the sleeping hid_hw_power()/hid_hw_open()
+calls are already serialized by devices_lock, so only the readers list
+insertion and initial cbuf_end read need cbuf_lock (which also fixes the
+previously unlocked read of device->cbuf_end). In roccat_read(), copy the
+report into a temporary kernel buffer under cbuf_lock before calling
+copy_to_user() outside the spinlock. In roccat_report_event(), defer
+kfree() of the replaced report until after releasing cbuf_lock.
 
-> iio: hid-sensor-trigger: Re-power runtime-active sensors on system resume
->
-> When a HID sensor's runtime PM status is RPM_ACTIVE at system suspend
-> (for example because userspace holds power/control=3D"on" or system sleep
-> occurs within the 3-second autosuspend window after a raw read),
-> hid_sensor_suspend() calls _hid_sensor_power_state(attrb, false). This
-> decrements data_ready to 0, closes the sensor hub device, and puts the
-> sensor into D4_POWER_OFF / NO_EVENTS, while dev->power.runtime_status
-> remains RPM_ACTIVE.
->
-> On system resume, hid_sensor_resume() schedules
-> hid_sensor_set_power_work(), which only calls
-> _hid_sensor_power_state(attrb, true) when user_requested_state is
-> non-zero (i.e. a triggered buffer is active). When user_requested_state
-> is 0, the sensor stays powered off even though the PM core still
-> considers it RPM_ACTIVE:
->
-> - Subsequent pm_runtime_resume_and_get() calls return 0 immediately
->   without invoking hid_sensor_runtime_resume().
-> - If power/control=3D"on" (preventing autosuspend from ever running),
->   the sensor remains permanently powered off / frozen until userspace
->   cycles power/control to "auto", waits for autosuspend, and re-enables
->   it (or reloads the driver).
-> - Even with power/control=3D"auto", if system sleep occurred inside the
->   3-second autosuspend window, reads return stale/frozen data until the
->   autosuspend timer finally expires and transitions runtime_status to
->   RPM_SUSPENDED.
->
-> Re-power the sensor in hid_sensor_set_power_work() when runtime PM is
-> enabled and its runtime status is not suspended, guarded by
-> !atomic_read(&attrb->data_ready) to avoid double-opening if a runtime
-> suspend/resume cycle already ran before the work item executed.
->
-> Signed-off-by: Pedro Francisco <pedrogfrancisco@gmail.com>
+Fixes: cacdb14b1c8d ("HID: roccat: Fix use-after-free in roccat_read()")
+Reported-by: syzbot+43e24a1b51c50bb61dbf@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=43e24a1b51c50bb61dbf
+Signed-off-by: Wenpeng He <zeknes@163.com>
+---
+ drivers/hid/hid-roccat.c | 105 +++++++++++++++++++++------------------
+ 1 file changed, 58 insertions(+), 47 deletions(-)
 
-[Severity: Low]
-This fixes a bug introduced when the user_requested_state guard was added
-to hid_sensor_set_power_work().  Should this include:
+diff --git a/drivers/hid/hid-roccat.c b/drivers/hid/hid-roccat.c
+index 4ed8822fec2..0932951951e 100644
+--- a/drivers/hid/hid-roccat.c
++++ b/drivers/hid/hid-roccat.c
+@@ -23,6 +23,7 @@
+ #include <linux/cdev.h>
+ #include <linux/poll.h>
+ #include <linux/sched/signal.h>
++#include <linux/spinlock.h>
+ #include <linux/hid-roccat.h>
+ #include <linux/module.h>
+ 
+@@ -46,8 +47,6 @@ struct roccat_device {
+ 	struct device *dev;
+ 	struct hid_device *hid;
+ 	struct list_head readers;
+-	/* protects modifications of readers list */
+-	struct mutex readers_lock;
+ 
+ 	/*
+ 	 * circular_buffer has one writer and multiple readers with their own
+@@ -55,7 +54,8 @@ struct roccat_device {
+ 	 */
+ 	struct roccat_report cbuf[ROCCAT_CBUF_SIZE];
+ 	int cbuf_end;
+-	struct mutex cbuf_lock;
++	/* protects readers list and circular buffer */
++	spinlock_t cbuf_lock;
+ };
+ 
+ struct roccat_reader {
+@@ -88,8 +88,6 @@ static void roccat_free_device(struct kref *ref)
+ 		kfree(device->cbuf[i].value);
+ 
+ 	devices[device->minor] = NULL;
+-	mutex_destroy(&device->readers_lock);
+-	mutex_destroy(&device->cbuf_lock);
+ 	kfree(device);
+ }
+ 
+@@ -100,17 +98,32 @@ static ssize_t roccat_read(struct file *file, char __user *buffer,
+ 	struct roccat_device *device = reader->device;
+ 	struct roccat_report *report;
+ 	ssize_t retval = 0, len;
++	unsigned long flags;
++	u8 *buf = NULL;
+ 	DECLARE_WAITQUEUE(wait, current);
+ 
+-	mutex_lock(&device->cbuf_lock);
++	/*
++	 * If report is larger than requested amount of data, rest of report
++	 * is lost!
++	 */
++	len = min_t(size_t, device->report_size, count);
++	if (len) {
++		buf = kmalloc(len, GFP_KERNEL);
++		if (!buf)
++			return -ENOMEM;
++	}
++
++	spin_lock_irqsave(&device->cbuf_lock, flags);
+ 
+ 	/* no data? */
+ 	if (reader->cbuf_start == device->cbuf_end) {
+ 		add_wait_queue(&device->wait, &wait);
+-		set_current_state(TASK_INTERRUPTIBLE);
+ 
+ 		/* wait for data */
+-		while (reader->cbuf_start == device->cbuf_end) {
++		for (;;) {
++			set_current_state(TASK_INTERRUPTIBLE);
++			if (reader->cbuf_start != device->cbuf_end)
++				break;
+ 			if (file->f_flags & O_NONBLOCK) {
+ 				retval = -EAGAIN;
+ 				break;
+@@ -124,10 +137,9 @@ static ssize_t roccat_read(struct file *file, char __user *buffer,
+ 				break;
+ 			}
+ 
+-			mutex_unlock(&device->cbuf_lock);
++			spin_unlock_irqrestore(&device->cbuf_lock, flags);
+ 			schedule();
+-			mutex_lock(&device->cbuf_lock);
+-			set_current_state(TASK_INTERRUPTIBLE);
++			spin_lock_irqsave(&device->cbuf_lock, flags);
+ 		}
+ 
+ 		set_current_state(TASK_RUNNING);
+@@ -135,31 +147,32 @@ static ssize_t roccat_read(struct file *file, char __user *buffer,
+ 	}
+ 
+ 	/* here we either have data or a reason to return if retval is set */
+-	if (retval)
+-		goto exit_unlock;
++	if (retval) {
++		spin_unlock_irqrestore(&device->cbuf_lock, flags);
++		goto exit_free;
++	}
+ 
+ 	report = &device->cbuf[reader->cbuf_start];
+-	/*
+-	 * If report is larger than requested amount of data, rest of report
+-	 * is lost!
+-	 */
+-	len = device->report_size > count ? count : device->report_size;
++	if (len)
++		memcpy(buf, report->value, len);
++	reader->cbuf_start = (reader->cbuf_start + 1) % ROCCAT_CBUF_SIZE;
+ 
+-	if (copy_to_user(buffer, report->value, len)) {
++	spin_unlock_irqrestore(&device->cbuf_lock, flags);
++
++	if (len && copy_to_user(buffer, buf, len))
+ 		retval = -EFAULT;
+-		goto exit_unlock;
+-	}
+-	retval += len;
+-	reader->cbuf_start = (reader->cbuf_start + 1) % ROCCAT_CBUF_SIZE;
++	else
++		retval = len;
+ 
+-exit_unlock:
+-	mutex_unlock(&device->cbuf_lock);
++exit_free:
++	kfree(buf);
+ 	return retval;
+ }
+ 
+ static __poll_t roccat_poll(struct file *file, poll_table *wait)
+ {
+ 	struct roccat_reader *reader = file->private_data;
++	unsigned long flags;
+ 	bool avail;
+ 
+ 	poll_wait(file, &reader->device->wait, wait);
+@@ -167,9 +180,9 @@ static __poll_t roccat_poll(struct file *file, poll_table *wait)
+ 	if (!roccat_device_available(reader->device))
+ 		return EPOLLERR | EPOLLHUP;
+ 
+-	mutex_lock(&reader->device->cbuf_lock);
++	spin_lock_irqsave(&reader->device->cbuf_lock, flags);
+ 	avail = (reader->cbuf_start != reader->device->cbuf_end);
+-	mutex_unlock(&reader->device->cbuf_lock);
++	spin_unlock_irqrestore(&reader->device->cbuf_lock, flags);
+ 
+ 	return avail ? EPOLLIN | EPOLLRDNORM : 0;
+ }
+@@ -179,6 +192,7 @@ static int roccat_open(struct inode *inode, struct file *file)
+ 	unsigned int minor = iminor(inode);
+ 	struct roccat_reader *reader;
+ 	struct roccat_device *device;
++	unsigned long flags;
+ 	int error = 0;
+ 
+ 	reader = kzalloc_obj(struct roccat_reader);
+@@ -195,34 +209,32 @@ static int roccat_open(struct inode *inode, struct file *file)
+ 		goto exit_err_devices;
+ 	}
+ 
+-	mutex_lock(&device->readers_lock);
+-
+ 	if (!device->open++) {
+ 		/* power on device on adding first reader */
+ 		error = hid_hw_power(device->hid, PM_HINT_FULLON);
+ 		if (error < 0) {
+ 			--device->open;
+-			goto exit_err_readers;
++			goto exit_err_devices;
+ 		}
+ 
+ 		error = hid_hw_open(device->hid);
+ 		if (error < 0) {
+ 			hid_hw_power(device->hid, PM_HINT_NORMAL);
+ 			--device->open;
+-			goto exit_err_readers;
++			goto exit_err_devices;
+ 		}
+ 		kref_get(&device->ref);
+ 	}
+ 
+ 	reader->device = device;
++	spin_lock_irqsave(&device->cbuf_lock, flags);
+ 	/* new reader doesn't get old events */
+ 	reader->cbuf_start = device->cbuf_end;
+-
+ 	list_add_tail(&reader->node, &device->readers);
++	spin_unlock_irqrestore(&device->cbuf_lock, flags);
++
+ 	file->private_data = reader;
+ 
+-exit_err_readers:
+-	mutex_unlock(&device->readers_lock);
+ exit_err_devices:
+ 	mutex_unlock(&devices_lock);
+ 	if (error)
+@@ -234,13 +246,14 @@ static int roccat_release(struct inode *inode, struct file *file)
+ {
+ 	struct roccat_reader *reader = file->private_data;
+ 	struct roccat_device *device = reader->device;
++	unsigned long flags;
+ 
+ 	if (WARN_ON(!device))
+ 		return -ENODEV;
+ 
+-	mutex_lock(&device->readers_lock);
++	spin_lock_irqsave(&device->cbuf_lock, flags);
+ 	list_del(&reader->node);
+-	mutex_unlock(&device->readers_lock);
++	spin_unlock_irqrestore(&device->cbuf_lock, flags);
+ 	kfree(reader);
+ 
+ 	mutex_lock(&devices_lock);
+@@ -273,7 +286,8 @@ int roccat_report_event(int minor, u8 const *data)
+ 	struct roccat_device *device;
+ 	struct roccat_reader *reader;
+ 	struct roccat_report *report;
+-	uint8_t *new_value;
++	u8 *new_value, *old_value;
++	unsigned long flags;
+ 
+ 	device = devices[minor];
+ 
+@@ -281,14 +295,10 @@ int roccat_report_event(int minor, u8 const *data)
+ 	if (!new_value)
+ 		return -ENOMEM;
+ 
+-	mutex_lock(&device->readers_lock);
+-	mutex_lock(&device->cbuf_lock);
++	spin_lock_irqsave(&device->cbuf_lock, flags);
+ 
+ 	report = &device->cbuf[device->cbuf_end];
+-
+-	/* passing NULL is safe */
+-	kfree(report->value);
+-
++	old_value = report->value;
+ 	report->value = new_value;
+ 	device->cbuf_end = (device->cbuf_end + 1) % ROCCAT_CBUF_SIZE;
+ 
+@@ -303,8 +313,10 @@ int roccat_report_event(int minor, u8 const *data)
+ 			reader->cbuf_start = (reader->cbuf_start + 1) % ROCCAT_CBUF_SIZE;
+ 	}
+ 
+-	mutex_unlock(&device->cbuf_lock);
+-	mutex_unlock(&device->readers_lock);
++	spin_unlock_irqrestore(&device->cbuf_lock, flags);
++
++	/* passing NULL is safe */
++	kfree(old_value);
+ 
+ 	wake_up_interruptible(&device->wait);
+ 	return 0;
+@@ -361,8 +373,7 @@ int roccat_connect(const struct class *klass, struct hid_device *hid, int report
+ 
+ 	init_waitqueue_head(&device->wait);
+ 	INIT_LIST_HEAD(&device->readers);
+-	mutex_init(&device->readers_lock);
+-	mutex_init(&device->cbuf_lock);
++	spin_lock_init(&device->cbuf_lock);
+ 	kref_init(&device->ref);
+ 	device->minor = minor;
+ 	device->hid = hid;
+-- 
+2.98.0
 
-  Fixes: ad7532cefd11 ("iio: hid-sensor-trigger: Don't touch sensors unless=
- user space requests")
-
-> diff --git a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c b/driver=
-s/iio/common/hid-sensors/hid-sensor-trigger.c
-> index 4709f74381a73..305c370b55478 100644
-> --- a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-> +++ b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-> @@ -225,7 +225,10 @@ static void hid_sensor_set_power_work(struct work_st=
-ruct *work)
->  	if (attrb->latency_ms > 0)
->  		hid_sensor_set_report_latency(attrb, attrb->latency_ms);
-> =20
-> -	if (atomic_read(&attrb->user_requested_state))
-> +	if ((atomic_read(&attrb->user_requested_state) ||
-> +	     (atomic_read(&attrb->runtime_pm_enable) &&
-> +	      !pm_runtime_status_suspended(&attrb->pdev->dev))) &&
-> +	    !atomic_read(&attrb->data_ready))
->  		_hid_sensor_power_state(attrb, true);
->  }
-> =20
-
-[Severity: High]
-Can this lockless check of pm_runtime_status_suspended() and data_ready
-race with runtime PM transitions and leak data_ready and
-sensor_hub_data.ref_cnt?
-
-After device_complete() drops the system-PM prepare reference, runtime
-autosuspend can run concurrently with hid_sensor_set_power_work().
-pm_runtime_status_suspended() is only valid under dev->power.lock or when
-runtime PM cannot change, and returns false for transitional states such
-as RPM_SUSPENDING:
-
-CPU0 (pm_wq)                        CPU1 (system_wq)
-rpm_suspend()
-  status =3D RPM_SUSPENDING
-  hid_sensor_suspend()
-    _hid_sensor_power_state(false)  hid_sensor_set_power_work()
-      data_ready is 0 -> return 0     !pm_runtime_status_suspended()
-  status =3D RPM_SUSPENDED              !atomic_read(&data_ready)
-                                      _hid_sensor_power_state(true)
-                                        sensor_hub_device_open()
-                                        atomic_inc(&data_ready) <-- desync
-
-The sensor ends up powered on while runtime PM considers it RPM_SUSPENDED.
-The next raw read runs hid_sensor_runtime_resume(), raising data_ready and
-sensor_hub_data.ref_cnt to 2.  Later runtime suspends decrement each only
-once, leaking +1 so hid_hw_close() is never called when idle.
-
-Taking a runtime PM reference with pm_runtime_get_if_active() (or moving
-to pm_runtime_force_suspend() / pm_runtime_force_resume()) and serializing
-_hid_sensor_power_state() would close this race.
-
-[Severity: Medium]
-Does deferring re-powering to hid_sensor_set_power_work() still leave
-RPM_ACTIVE sensors powered off for callers right after system resume?
-
-hid_sensor_resume() schedules attrb->work and returns immediately while
-the hardware is still in D4_POWER_OFF with runtime_status RPM_ACTIVE.  A
-raw read like accel_3d_read_raw() then sees pm_runtime_resume_and_get()
-return 0 without flushing attrb->work.
-
-sensor_hub_input_attr_get_raw_value() then reads from a powered-off or
-unsettled sensor, returning stale data or timing out after 5 seconds and
-returning 0.
-
-This also wakes idle power/control=3D"auto" sensors that suspended within
-the 3-second autosuspend window, only for autosuspend to power them back
-down.  Using pm_runtime_force_suspend() and pm_runtime_force_resume()
-would suspend idle devices cleanly and resume active ones before thaw.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/eae37aed-e151-40b0-=
-82bd-debbfa142489@gmail.com?part=3D1

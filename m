@@ -1,64 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.59.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798922136;
-	b=k8JafxIrbSNjsVzgjla+ISt3mrUht8ncxukPC4UOXTDR3LXzWw+//A4MJ5FeH2n2zYZt
-	 QLaiYYO3/bht2PeCNtw/5t7vUn3v2k9/V6CMIRE9M8W94cBnAlO6BL+GHmbpylFa/M+fq
-	 Zzqq3YLtkGIMxOF2dEuAi3xQBgRmvxOE3NJPTYR8B84CDCqSTKfma7/A32aruoTfqsUah
-	 fdFVYfHuP8dwbLOvGPBUqwmChQIE1gtXd/6+IdPxCxAzSKO95XfQbRS2Pbk3b7UwV8f4o
-	 cDNo1apYq5KSSs7DaQMFscPORYQ+edmNLCfyospLY9Z90xdi8sTnQ93rBBiNoZYBqWw==
+	t=1798922732;
+	b=OPxGfT9OGBCoH8DmaFT+1gioPHZlGuqYZgCLQzPUy/BJG7/eFgZ4a1rg+mEFYBTkdtrY
+	 T/jDavAK00ZSWQ97vbKhqQrKC7O8M4noUd7tbF31OlGbaUaZL8m+zLbk1WWUd1cF6Gkb4
+	 Y+H2DnpJvY5MCOFBh8ePl905YeSOeUx2X71/pZvFsShi2KfYi5wUXfA6X+opPagA8O9t/
+	 ibnoOP1M7U3S+VQvKniIzgSUsraUpq6o/wQUb+AsQaNrIBmf2buMube4Efv+mEXOZwBE2
+	 BTRSulkLTCyYhk2CDZzOBkzNnHsbjrJMuDwYv+A3C2xhJLoxAKnX9c8yDetvkPnhtSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798922136;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=BZqCcW28H6FGQ0l9i0PkI427OOHxpAJBcVHujIb6PVE=;
-	b=VfIRNgD1KR72Qs98/bonzlLEbyVYBFA6cTc1zOUVjjq8I30fXWYiVjpDgn4xXCeblN5i
-	 M8GhB2UOOJ+yvkwV7BgrWrBTqFCJJb+e7zgDXUUOggO8eIMDZGu6QAoPbQzT4TpFIxOXO
-	 GuNH5aL1sMC2pz5HOop62eOMhue5ZAoJ0OKkbebSsewfarcmiY9o6ELGewSKm4WwNDs4B
-	 OEyv02f0bZWQA1cBMz80BUfJyoyzGZe5HRscu5Y4qmYPOaEK/ygumHhzR+HpEt2aPN4Vh
-	 Bn1HDuTg/WOwJvV9Suf32SBC3aeA5dB8LAPBbjBONmJuhccPRNUHsIW7SemrHmQaX0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798922732;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=WmAUDMunpSdsfzgPkpyQ5FQWu6bdb8xD2snYiU8tZrM=;
+	b=5SOc4Nx5HInPszM9j57T6BsFw6tvvSDUbYauGfh1aYGcAIS6oYhAFqL+XSZ7FbxzafTZ
+	 6681sIsRd6MnCb6GbBUYjdLOj9axBNuhoryV8okuDxQYK2nahrT81/OUzfd5foAQsUd/4
+	 vUEf8APsAmZD9/4/g6DFCZ6qZ7RCRri4Z7RJu3mYit+ScLxhC3Rq1VdL/3FPUEHFARvIV
+	 DuLfiefY94tQujCocLHWfulOYXemZE/3Mo/qPAmEQ38lb4NsBSzGwpT6OLGH+4rhqDbA3
+	 6q8UZEmPTtGmaMKvo3WpprsNf6FgDeMqYCsS6KpbvBXm7aFiQBetPs1yn1K98NvEAlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=46.105.59.63
-Received: from 4.mo575.mail-out.ovh.net (4.mo575.mail-out.ovh.net [46.105.59.63])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UzJh2Nub;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F88A606A6B1
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 20:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F88A606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director7.ghost.mail-out.ovh.net (unknown [10.110.54.112])
-	by mo575.mail-out.ovh.net (Postfix) with ESMTP id 4k1srK1Zq4z5wj2
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 20:35:29 +0000 (UTC)
-Received: from ghost-submission-5ff4cb4fd7-6qr2b (unknown [10.109.254.51])
-	by director7.ghost.mail-out.ovh.net (Postfix) with ESMTPS id F2704C00DF;
-	Sat,  2 Jan 2027 20:35:28 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.103])
-	by ghost-submission-5ff4cb4fd7-6qr2b with ESMTPSA
-	id k/erIY5fOWsgIwgAMpkrLg:T7
-	(envelope-from <ardox@axos-project.com>); Sat, 02 Jan 2027 20:35:28 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-103G005caa2ab6a-1436-4911-a0e6-64635ea8f577,
-                    522AEA16A9A85BEF1BECC592E57EFC721AC52E62) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:88.188.1.141
-From: Adrian Arjoca <ardox@axos-project.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Adrian Arjoca <ardox@axos-project.com>
-Subject: [PATCH v5 6/8] iio: core: Add IIO_CHAN_INFO_NODATAVAL channel info attribute
-Date: Sat,  2 Jan 2027 21:35:42 +0100
-Message-ID: <20270102203544.8354-7-ardox@axos-project.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20270102203544.8354-1-ardox@axos-project.com>
-References: <20270102203544.8354-1-ardox@axos-project.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A19606A687;
+	Sat,  2 Jan 2027 20:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A19606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UzJh2Nub
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798922732; x=1830458732;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=WmAUDMunpSdsfzgPkpyQ5FQWu6bdb8xD2snYiU8tZrM=;
+  b=UzJh2Nub71KRCTSUNATSAf7srmIF8/HJrUuI2bC9nEgMn5+ZAGrzEKAf
+   dJ6OyER/ExQxkljuXaFuCJzfiYxluP7mpfJaw1hVvHVbxSnKbE/6M2vjh
+   P1a7RCgz7H1ByGn3lk2+Rt4got//S4dpLgCmwpZRamDIjfjdaIETnwQYX
+   6DNu3OGSBNmIV9l0obha4vFDj7hk1Ck3KdNeUZEV2rgpIx0QIaqCs1Pxt
+   qqCx75JNu8fwtg7MnUM5mhzCZBS0QFgVA+Fj8OIf7vbxbiMI+vhM0IAwM
+   m1f+LMm9iHh7McPPXMC1QB7DRwmBCEGTfaM6Pc4W0fNQzUJHWKALYkOsQ
+   Q==;
+X-CSE-ConnectionGUID: WBMZ9/b6S260GeqI3Zde7A==
+X-CSE-MsgGUID: 752Tj0kPSHm0FjL4nIfreA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12013"; a="7614669"
+X-IronPort-AV: E=Sophos;i="6.29,143,1794902400"; 
+   d="scan'208";a="7614669"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 12:45:31 -0800
+X-CSE-ConnectionGUID: WQ5NA6O9TFCW+gG4/tY3ww==
+X-CSE-MsgGUID: fwU5vwGoR9i54onhQs4aFw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,143,1794902400"; 
+   d="scan'208";a="21569947"
+Received: from cooperst-gp83.amr.corp.intel.com (HELO [10.124.220.202]) ([10.124.220.202])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Jan 2027 12:45:29 -0800
+Message-ID: <8b42bbf4225e0d8eba141b242a2cce3daaad41a4.camel@linux.intel.com>
+Subject: Re: [PATCH 0/3] iio: hid-sensors: Fix the unit constants and the
+ report interval
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+To: Ignacio Gallegos =?ISO-8859-1?Q?S=E1nchez?= <igallaecus@gmail.com>, 
+ Jonathan Cameron
+	 <jic23@kernel.org>, Jiri Kosina <jikos@kernel.org>, Zhang Lixu
+	 <lixu.zhang@intel.com>
+Cc: Benjamin Tissoires <bentiss@kernel.org>, David Lechner	
+ <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko	 <andy@kernel.org>, linux-iio@vger.kernel.org,
+ linux-input@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Sat, 02 Jan 2027 12:45:27 -0800
+In-Reply-To: <20261222094123.30757-1-igallaecus@gmail.com>
+References: <20261222094123.30757-1-igallaecus@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -68,84 +88,99 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 6886285307898358506
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTE+h53HAFchd2jz1R6PHUHHWTYkSIBirp6jITZ1RkcS7kuAGA9swryOiZ3OGd7zLlLpIrIK5Sdk9sqzdawlBflKalxP7eaANXsv7vPra6mX83lbP1l1AmuoH3QI38kW4pvboV0Rk4nJ/wXCn4oEYCegnMJxa6M8DgUYMpwrHL6nZuigk+oP5gb09OPQGAU+b6M3m0IrI28GkZuaTf6K62KgDgJ+Oa/CQVROru0D7E4X0DY+tinUwl3r1I8fCF1PM16Kydq2rDLYVIijHnABhylprgvN4bErtkkl/zKxCyBzBFexjiBFuZxpkod+XeWrzreW9C6YdzUx61qsmvLN8U2dCDCbsMSgGEZQnSmTzW5cYJXhKpOOOeJAVcY5WI5mSAebopk1pANVwT5649jOUcSNFVnZyIb/TuNMwYvVRVRRJz383Gku+49pH1cJCh0SgUWXDLYFAJKG4JYEBWRJcvbp+Dp5yETA99EVayIBv+rSv8BZt37U7dtdsz77WRX3wZl6mTukhrbSslLJ5CqGhRs8/jMS3YINMF2+NcwAKGb1mqxus7MvvyVynqFGCMJME9ZwlgdJQFXOKophBW+iUo+HZ0TmL4BdRlEwl4jacIPT807zqt/AgC5ifTxRq3hB2gFEp5/1IJzNZ6H7x7MnyEFYiEGnxotzGh+c8wB6WTYcCQ
-DKIM-Signature: a=rsa-sha256; bh=BZqCcW28H6FGQ0l9i0PkI427OOHxpAJBcVHujIb6PVE=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798922129; v=1;
- b=e9hD7gN/FgML1dUVKl6Thh3pudmgF2Qa7nDbLv7P4hPh4cRBJaHAmUYiJxIjKoF6/ApMIt23
- M5KDYmyVwhGNQl9h07+HykQM16aPWtUxh953wxAGg2bfrfEOgUfd2cIscerzxVHSAuqORsg0MUW
- hPM6Wp8TXY5CLhkDfHy28x6I36RTcsLBTmTjVrMLPSMYFggCj7Cg4GLWSSwggpXLJ9EiAQHogOD
- GJIGzX8scHL5bRL1biVuunIxIJpwTKLqegQtJGI0umNoBmpr0koFiaCURPZxdGs5XPtk91W2UxB
- 7ENegmKvqF2ewXdwEG+WAo59S/DthBdYEB2LDyC6r0BAA==
 
-Some sensors (such as HID sensors using the NullState flag) emit an
-out-of-range sentinel raw value when no valid measurement is available
-(for instance when no target is detected by a proximity sensor).
+On Tue, 2026-12-22 at 10:41 +0100, Ignacio Gallegos S=C3=A1nchez wrote:
+> Most of the unit constants in hid-sensor-ids.h don't match the values
+> in
+> HUTRR39b, so sensors that declare those units get a scale of 1 and
+> their
+> Unit Exponent is ignored. Patch 3 fixes the constants.
 
-Add IIO_CHAN_INFO_NODATAVAL ("nodataval") to enum iio_chan_info_enum
-and iio_chan_info_postfix[] so drivers can advertise the per-channel raw
-no-data sentinel value through the standard IIO channel info bitmaps,
-and document the sysfs ABI.
+Lixu tested this series, the current ISH implementations are affected
+by those units, so no regressions are observed.
 
-Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
----
- Documentation/ABI/testing/sysfs-bus-iio | 13 +++++++++++++
- drivers/iio/industrialio-core.c         |  1 +
- include/linux/iio/types.h               |  1 +
- 3 files changed, 15 insertions(+)
+You can post v2.
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/testing/sysfs-bus-iio
-index a4f559572..7b65d5eab 100644
---- a/Documentation/ABI/testing/sysfs-bus-iio
-+++ b/Documentation/ABI/testing/sysfs-bus-iio
-@@ -1655,6 +1655,19 @@ Description:
- 		indicate closer objects, and vice versa. Units after
- 		application of scale and offset are meters.
- 
-+What:		/sys/bus/iio/devices/iio:deviceX/in_proximity_nodataval
-+What:		/sys/bus/iio/devices/iio:deviceX/in_proximityY_nodataval
-+KernelVersion:	7.5
-+Contact:	linux-iio@vger.kernel.org
-+Description:
-+		Sentinel raw value reported by the channel (via read_raw or
-+		buffered samples) when no valid measurement is available, such
-+		as HID NullState out-of-range sentinels when no target is
-+		detected. Expressed in the same raw units as the corresponding
-+		_raw attribute and only present on channels whose valid
-+		measurement range leaves room for an out-of-range sentinel
-+		within the underlying sensor field width.
-+
- What:		/sys/.../iio:deviceX/in_illuminance_input
- What:		/sys/.../iio:deviceX/in_illuminance_raw
- What:		/sys/.../iio:deviceX/in_illuminanceY_input
-diff --git a/drivers/iio/industrialio-core.c b/drivers/iio/industrialio-core.c
-index a1acbf6ee..e94625910 100644
---- a/drivers/iio/industrialio-core.c
-+++ b/drivers/iio/industrialio-core.c
-@@ -199,6 +199,7 @@ static const char * const iio_chan_info_postfix[] = {
- 	[IIO_CHAN_INFO_TROUGH] = "trough_raw",
- 	[IIO_CHAN_INFO_CONVDELAY] = "convdelay",
- 	[IIO_CHAN_INFO_POWERFACTOR] = "powerfactor",
-+	[IIO_CHAN_INFO_NODATAVAL] = "nodataval",
- };
- /**
-  * iio_device_id() - query the unique ID for the device
-diff --git a/include/linux/iio/types.h b/include/linux/iio/types.h
-index d8944c9e5..0bb1f82ab 100644
---- a/include/linux/iio/types.h
-+++ b/include/linux/iio/types.h
-@@ -93,6 +93,7 @@ enum iio_chan_info_enum {
- 	IIO_CHAN_INFO_TROUGH,
- 	IIO_CHAN_INFO_CONVDELAY,
- 	IIO_CHAN_INFO_POWERFACTOR,
-+	IIO_CHAN_INFO_NODATAVAL,
- };
- 
- #endif /* _IIO_TYPES_H_ */
--- 
-2.98.0
+Thanks,
+Srinivas
 
+
+>=20
+> Patch 2 has to go before it. Once the constant for seconds is right,
+> sensors that declare the report interval in milliseconds, as seconds
+> with
+> an exponent of -3, would get an interval 1000 times too long. Please
+> don't
+> backport patch 3 without it.
+>=20
+> Patch 1 fixes an older problem in hid-sensor-hub that is easier to
+> hit
+> with patch 2. A 16-bit interval in microseconds can't hold 10 Hz, and
+> the
+> value was truncated without returning an error.
+>=20
+> The series is based on the fixes-togreg branch of iio.git, because
+> patch 2
+> touches the code added by "iio: hid-sensors: Limit the poll interval
+> when
+> powering on".
+>=20
+> I tested it on 7.3.6 with the light sensor of a MacBookPro16,1, and
+> with
+> virtual sensors created through uhid. Those cover lux, degrees/s,
+> rad/s,
+> Gauss, m/s^2 and Pascal, and report intervals with exponents from -8
+> to 1,
+> reading and writing the sampling frequency, including values that
+> can't be
+> expressed as an interval or don't fit in the field. The virtual
+> sensors
+> only show that the kernel handles the descriptors as HUTRR39b
+> describes.
+> The light sensor is the only real one I have.
+>=20
+> Two things I'd like your opinion on:
+>=20
+> - A sensor that declares lux as 0x01 or degrees/s as 0x15, the old
+> values,
+> =C2=A0 works today and would get a scale of 1 with patch 3. They are not
+> valid
+> =C2=A0 HID units and I haven't confirmed that any real sensor declares
+> them, so
+> =C2=A0 I didn't keep them.
+>=20
+> - In the base HID specification 0xe011 is cm/s^2, and table 16 of
+> HUTRR39b
+> =C2=A0 lists m/s^2 with an exponent of 2. If a sensor declares m/s^2 that
+> way,
+> =C2=A0 its scale goes from 1 to 100 with patch 3. I don't think that
+> column is
+> =C2=A0 meant to be declared, because it also has 2 for lux and 5 for
+> Pascal,
+> =C2=A0 while the lux examples use -1 for tenths of a lux and the text
+> gives
+> =C2=A0 millibars as Pascal with an exponent of 2. There is no example for
+> =C2=A0 m/s^2, though, so I can leave that constant out if you prefer.
+>=20
+> Commit c72dcaeaabd6 ("iio: hid-sensor: Fix scale for magnetic north
+> heading") fixed the same symptom for a usage that was missing from
+> the
+> table.
+>=20
+> Ignacio Gallegos S=C3=A1nchez (3):
+> =C2=A0 HID: hid-sensor-hub: Reject feature values that don't fit in the
+> field
+> =C2=A0 iio: hid-sensors: Apply the unit exponent to the report interval
+> =C2=A0 HID: hid-sensor-hub: Fix the values of the unit constants
+>=20
+> =C2=A0drivers/hid/hid-sensor-hub.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 19 =
+++-
+> =C2=A0.../hid-sensors/hid-sensor-attributes.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 | 109 ++++++++++------
+> --
+> =C2=A0.../common/hid-sensors/hid-sensor-trigger.c=C2=A0=C2=A0 |=C2=A0 15 =
++--
+> =C2=A0include/linux/hid-sensor-ids.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 40 +++----
+> =C2=A04 files changed, 103 insertions(+), 80 deletions(-)

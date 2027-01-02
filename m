@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.56.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.184.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798918797;
-	b=v2+2w7Id2e8yLSux56ZprU2qRnLn3rrQcvCxDZByOJnH32z+JMpPPzP74pjf0y0lGfDT
-	 oOGXWdDVjBUfgCwFr1z3hfNTGF12zpa5tQdmoCFnukKMt8OOAOhi1RM6HUNZ1DY5FsKSi
-	 CBoA+C2S2mBrnUxheoPvVbrv5281sNKNsKLKDePbv12yd5TJHvOKzd+Qd+/FtF1JseeO2
-	 yFi6VhCdVQlD3xA0ZXna1QtlbZbaVLG86P+zOwmjSKSQJSsDt7FtXasYcI++rK3dcDyvK
-	 RMEgfBmDUK6YVMj3LnMgLdLLZGKhaVKhnr8syp2MVHyE2Q4VLtMM+RH1mWd4mz2Ewqg==
+	t=1798919028;
+	b=LIBjv5VDL/51TZPRwHun2/yuBLK4AQKVxLiNhoaf3oiGYbyOuDwOl5Nz1uo+lsPJGxJ7
+	 AxmNTFQrSDSKm7cAJW80XZyEbPEntn21tttmX2QBprwgZ7gdAIXHtv8GDHTBPERq/ZxOr
+	 SPeM8l6/7T2OchU66koBzIwoD1t7lPJKZIx5wYNujj/IwBWbAtfiTOIgoGpmLXdqEPLvl
+	 Z5/AdVAZmYUy93XAD/xnzg8PA7HGoac9S5H/SO7Z5io/EcGUB8N0eIY5D/tPtomPJ3s52
+	 8pf5FFAzyucsLMiOXogCj2NXviROxDC/hSbO1wzfk9DU/g68NRmhqXV1N4qfp8h8LeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798918797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798919028;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:Date:From:
 	 Subject:To:Cc:Message-Id:In-Reply-To:References:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=wfui4/ZvUOi4TkcjKFru0zhsb9R6s/P6xEVdrQlgb4o=;
-	b=APRlR2xBel4XvNLVwCBAYujDrYHdEpLo29vmrCyF5HvitJIFNu20UVnOL58AHSp9gPbS
-	 7uOXjUy9iLP9f2jT8Wp23HAvaW7pczGs4kkrY1qVamOV6+1BA90TVjrTa93+PmiRBeutu
-	 Zlp+tCUjZvqYxAXFI2DkhuVHSAWMAdmqiSHCQ3ztI+eFkkSP+d/IiKo33Dd1+M+EnZ4hi
-	 ETIG5CUSJeskNepLUYeqizOgxShs9a3KoKmFseGhz21jX2rW2u1KvumU3HkbO69M6uvD1
-	 uyh5KH3m4xZc6PulLXfsgD3uG6bfEatmzx8+vhEYso4Vn7Q6/OFAj6d9RwWAiK6Xxsw==
+	 Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=eG32UJu0YXN0evIt4YxP3giwG8uR/yOA9FjYsD6V0tY=;
+	b=HLbjehzesdB/Nf5aiJRUr0BFu3Bbpj7ifLZ3kr0sMVl0qf70dRXbTinEUICAfw97KJ96
+	 0POyyGdQgyNOq5Y1ejppmRoTFO9zOV4HaHpW+gq7XPudnFomk6iGRjpxQyr3n3oZ4Q7pT
+	 kJ1YQFLY0enpS/gK6yAVLFt81TYcmNoPFHmaGNswC8tlDBWEiKqrIGDxoGT3Tm74vzD6j
+	 hr1TJIzuS1WciUXajBFLBxqqhg2qjBnGalaBTYrD5bkoC53Jn9EWi/EXXujrH3SxZc6rX
+	 e5TaGZB43FimBDArYujDfdXqAy/YQiL2ikX1BzGek5xtQNsKaTq6xtjWqkCQr1SqPRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=axos-project.com;
 	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=46.105.56.136
-Received: from 1.mo582.mail-out.ovh.net (1.mo582.mail-out.ovh.net [46.105.56.136])
+	arc=none smtp.remote-ip=87.98.184.158
+Received: from 11.mo561.mail-out.ovh.net (11.mo561.mail-out.ovh.net [87.98.184.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9276606A684
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 19:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9276606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D757E606A31F
+	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 19:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D757E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director5.ghost.mail-out.ovh.net (unknown [10.109.231.214])
-	by mo582.mail-out.ovh.net (Postfix) with ESMTP id 4k1rc521YPz5vpJ
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 19:39:49 +0000 (UTC)
-Received: from ghost-submission-5ff4cb4fd7-xs9jt (unknown [10.111.182.49])
-	by director5.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 5B653100166;
-	Sat,  2 Jan 2027 19:39:48 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.109])
-	by ghost-submission-5ff4cb4fd7-xs9jt with ESMTPSA
-	id Nf7+CoRSOWvzFQgAMIHAJw
-	(envelope-from <ardox@axos-project.com>); Sat, 02 Jan 2027 19:39:48 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-109S003677ea8dd-7ca6-44e5-9897-8fdffdd30a00,
+Received: from director5.ghost.mail-out.ovh.net (unknown [10.110.0.137])
+	by mo561.mail-out.ovh.net (Postfix) with ESMTP id 4k1rhW4vmGz5vpF
+	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 19:43:39 +0000 (UTC)
+Received: from ghost-submission-5ff4cb4fd7-rf6v7 (unknown [10.110.164.45])
+	by director5.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 4D1651001F6;
+	Sat,  2 Jan 2027 19:43:39 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.97])
+	by ghost-submission-5ff4cb4fd7-rf6v7 with ESMTPSA
+	id dp2hA2tTOWsCFQgACH295Q
+	(envelope-from <ardox@axos-project.com>); Sat, 02 Jan 2027 19:43:39 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-97G002ff12f123-c2d2-46c0-8dee-1c71a8881ca7,
                     522AEA16A9A85BEF1BECC592E57EFC721AC52E62) smtp.auth=ardox@axos-project.com
 X-OVh-ClientIp:88.188.1.141
-Date: Sat, 02 Jan 2027 20:40:06 +0100
+Date: Sat, 02 Jan 2027 20:43:57 +0100
 From: ardox@axos-project.com
-Subject: Re: [PATCH v4 1/5] HID: hid-sensor-hub: Refactor
- sensor_hub_raw_event() for readability
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: linux-input@vger.kernel.org, linux-iio@vger.kernel.org, Benjamin Tissoires
-	<bentiss@kernel.org>, Jiri Kosina <jikos@kernel.org>, Jonathan Cameron
-	<jic23@kernel.org>, Srinivas Pandruvada
-	<srinivas.pandruvada@linux.intel.com>, LKML <linux-kernel@vger.kernel.org>,
-	kernel-janitors@vger.kernel.org
-Message-Id: <UM21RT.43JBQ4RJLN8F1@axos-project.com>
-In-Reply-To: <cf58a87a-819b-4e4b-bf80-8ebd05cc9dc9@web.de>
-References: <20270101141939.61434-2-ardox@axos-project.com>
-	<cf58a87a-819b-4e4b-bf80-8ebd05cc9dc9@web.de>
+Subject: Re: [PATCH v4 5/5] iio: light: hid-sensor-prox: Expose presence as
+ IIO event with threshold controls
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Message-Id: <9T21RT.OQBTGOS1S93L1@axos-project.com>
+In-Reply-To: <20270102150304.40148dc5@jic23-hlaptop>
+References: <20270101141939.61434-1-ardox@axos-project.com>
+	<20270101141939.61434-6-ardox@axos-project.com>
+	<20270102150304.40148dc5@jic23-hlaptop>
 X-Mailer: org.gnome.Geary/46.0
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
@@ -68,62 +68,69 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=windows-1251; format=flowed
-Content-Transfer-Encoding: quoted-printable
-x-ovh-tracer-id: 5946158886857272058
+Content-Type: text/plain; charset=us-ascii; format=flowed
+x-ovh-tracer-id: 6010898131365063228
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTFQM8CIof/ZVrO+4YPkfb4cDGOJkEFgR/BwfFVDYteRu5HtafooZdVx0lcsM+cXkbIQntVZDDUGOUjx9yCUyNF8+DABG2Yz4Nw/ZjdSyu4ZCruT+UtATHn6Sjuk7jVXttaNqihpy0/N1EVu4tp+yToJwaqlWPjtblK0U9recBhHkBOL2T2GfPZZTnz7qLsGEFIE4oItH6Ckdj0uX9dBKe9wSPd+szsjkt9kV8419lthPGVr48dwwxrGrihyvcluqnlkFplA1Uxob2YhHzp+XjDHAOZxkqlXWUFe0nEnRJ7L03cLjwLLhwx4AVlb9839aWFxsK9VVrVTyI9PijNNX6enEX0UpZEekx1QPYdyle5TJt7SQA0qIDGyaEJ2P7leWsO2ihIimtxXO+AT8GjClfhnUOVPrhC4OHV6b/X7mn2nZBNA6Vzhr9+OVPrwsv2e0Cc+CEZMcgcpD62J3O+YvmQ6fNmf3sa5s2RhsLcPzEofeEGGeRtPjJ/ALYO8/xDLcqzjF7plCetCCBYeOH6YK5Ta38bKKnnt8Bu5Ag+XsbXDts+pB8vOIwjKxdpzqO0RXLqkPXeDcmkjVF449/RaIaEO4JiHh4aLASAF11ysVzDro8mXShRpwFmxrRHXjWf0bvo0/LOgRxlAIt2T/xDXMXJZqQXJ/bp67+UTm5VK6OP6TQ
-DKIM-Signature: a=rsa-sha256; bh=wfui4/ZvUOi4TkcjKFru0zhsb9R6s/P6xEVdrQlgb4o=;
+X-VR-SPAMCAUSE: dmFkZTFrILwffAMHWB/YWvX68QI/vENGVZRTqeJ8tiJ2U/wTeFZ9fQQ+y6DV/Ki+msbhBY7v/48vbXJXYdI6AE3g5Clj8EThc1M7C07rtzv2KdbmkwwxnHlAv48xOQzYCxfNIkBW/U/as7324wpY/YSqMyjKA0bOSb+SaMD0+BuK20EA3HdxoHgC/iR1ltcHiThZElkgo3ivbuEL0Pp6bo1V8p66HbUVJMBwyMLx6niv5MVmtRwGaSP12UQZAQgDVAFxu5OPs8sGb82qsX2gD3vS5+SUjD5149Uo3l9pcc2cRal8kZKzi3eJIo0zdBEpPLN0EY64aMZEMo32z1kXGLLQMdVbnvfhr3KTu5fYUSgf9DfhipZbkHDdLhk4FVuX3qHaHBzvepbRx4Zhb9MEtUImSwZ0zRFLUFJ/pRtaiZEd+c/MNDO4Xk+RJ1fQYZToxv8SpScqwgSvW8ZthS145SVE26fNEDdGpb9tQuc54lBf4UTvENqajVLaVyPlliUuG2Rdu3RLBUR/R2WstTzuCWIg2AL3uEkQ/w7UYYKiwNcvqa/INexlHa7944fG13MMhaOncknwO4AkChoH3MgglQUx9LlR9HkFDfJzwLSJtTMkz5CBwhFe9041ZfeDrkAdBzYuSRRD0KI6bj38e9VoHibYd0aiDcnjTNNuHE7Znq5+mT/ZNQ
+DKIM-Signature: a=rsa-sha256; bh=eG32UJu0YXN0evIt4YxP3giwG8uR/yOA9FjYsD6V0tY=;
  c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798918789; v=1;
- b=d3dD0bwSttGCkUtfXfdwcgHAcHQrVfvCcBEoE5KhSML4cD28QjBUyQ+IHkK+cxD1+FjG2raa
- 6UzWqze3mvzJ9Vs+5QO6KdTKHLW34cYWL77N2QfmCUPBnpXqQWqEVESdQdTyeCgXw2XkefRGq+N
- Kzn/Fxr1CUQvRJbCllA9LfMERjDly1YLkBsr3rwlMHV9lR+WwjAjfEX8eE+eLj7C2vH6W2uWSKP
- cTToucGFQjqmVIuXn+AFXNPwO3N/UbzYT2IuTYxl7EpjFCSi+eIbzB05kuGuHaw29TI+nIz0Nff
- fz7NRa8Pozv4mXHubGzY8HUS74nt7HvJveXXyhIPsQVjA==
+ t=1798919019; v=1;
+ b=cGIlVp+8FCI+sHNhUcTx0HxBjWAasGrmJLI1fwh7Z2NfdRtCVerGMv+/QdDpKZgHJKJ7oDR9
+ Rh12yCySVhWObFbeN4zm2Lnwtx6IeUlYjC6UqGkhkN5RTulPUYhGpRN+pyuWRY09fZeatTCkN6s
+ QJJGrDjq7VXt10zxcK8GTGz3m1wnWIuCPO2zAWUC0aLEuywen+lIHzL6M5YgSiFLK+9TZkvRJ1D
+ guhKlhEdU6LC159GXue9zmypT2u0D0tWJx39y2nHsCaOEbr5RivXIEX2cZKLhpWt9tuTAf4LXK/
+ mh/DR/+qONhllEUYxwszQaaV7WomCFihgPf548jY6tMow==
 
 
 
-On Sat, 2 Jan 2027 18:16:50 +0100, Markus Elfring=20
-<Markus.Elfring@web.de> wrote :
-> =85
->>  +++ b/drivers/hid/hid-sensor-hub.c
->>  @@ -519,6 +519,54 @@ static int sensor_hub_reset_resume(struct=20
->> hid_device *hdev)
-> =85
->>  +static void sensor_hub_store_pending_value(struct=20
->> hid_sensor_hub_device *hsdev,
->>  +					   const u8 *ptr, int sz)
->>  +{
->>  +	struct sensor_hub_pending *pending =3D &hsdev->pending;
->>  +
->>  +	pending->raw_data =3D kmemdup(ptr, sz, GFP_ATOMIC);
-> =85
->=20
-> How do you think about to check the return value for such a macro (or=20
-> function) call?
-> https://elixir.bootlin.com/linux/v7.4/source/mm/util.c#L125-L142
->=20
-> Regards,
-> Markus
+On Sat, 2 Jan 2027 15:03:04 +0000, Jonathan Cameron <jic23@kernel.org> 
+wrote:
+> On Fri,  1 Jan 2027 15:19:39 +0100
+> Adrian Arjoca <ardox@axos-project.com> wrote:
+> 
+>>  On some HID Human Presence Detection (HPD) sensors (such as the
+>>  Shinetech ASUS HPD sensor), presence detection transitions depend on
+>>  configuring the HID_USAGE_SENSOR_DATA_MOD_THRESHOLD_LOW feature, 
+>> which
+>>  firmware resets to 0 on cold boot and after system resume.
+>> 
+>>  Rather than hardcoding a default threshold in the kernel, expose 
+>> human
+>>  presence transitions as standard IIO threshold events
+>>  (IIO_EV_TYPE_THRESH / IIO_EV_DIR_EITHER) on the presence channel 
+>> with
+>>  userspace enable and threshold value controls 
+>> (read/write_event_config
+>>  and read/write_event_value), validated against the device's min/max 
+>> and
+>>  logical bounds. Cache any userspace-configured threshold and 
+>> restore it
+>>  across system and runtime PM resume cycles.
+> 
+> In previous discussion you mentioned that it supported reporting up to
+> 3 humans being present.  How does that work with just the one channel?
+> 
+> 
 
-Hi Markus,
+Hi Jonathan,
 
-Thanks for checking.
+ > In previous discussion you mentioned that it supported reporting up 
+to
+ > 3 humans being present.  How does that work with just the one 
+channel?
 
- > +	pending->raw_data =3D kmemdup(ptr, sz, GFP_ATOMIC);
- >
- > How do you think about to check the return value for such a macro=20
-(or function) call?
+Multi-target reporting is out of scope for this series.
 
-The return value is already checked on the very next line:
-
-	pending->raw_size =3D pending->raw_data ? sz : 0;
-
-This patch is just moving the existing logic out of=20
-sensor_hub_raw_event()
-without functional changes.
+In the Shinetech 3277:0059 HID descriptor, the report exposes a 
+top-level
+summary presence field followed by three per-target logical collections
+(Ordinal 1, Ordinal 2, and Ordinal 3). This series intentionally only 
+wires
+up the primary presence channel (top-level / Ordinal 1 fallback) and its
+threshold events; Ordinal 2 and Ordinal 3 are left out for now and 
+could be
+added in a follow-up series.
 
 Regards,
 Adrian

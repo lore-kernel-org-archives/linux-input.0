@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798901110;
-	b=NmLlDmN1UzjPUfda4J/YTDnn1Svzk5n9pEiSWHbR1RD+G6epLA7GvIHI6mAPf/GzMU/0
-	 Asfv1R2DssFn3AAAEolkajbIfhc93jdXkPzwFJLVlt5N45IGVgiFrxhqZ3EBunDQNFcr7
-	 La90hECUkWF8nVZOXPf/wrucE2divLbr10Q3QXVlmy0SsLo3XRyBGbomTb2Lf4HXhhmq4
-	 WERmSYHgR93EiXZEWiOQ+z9+HQ57v4MH54MFzS4kK4jHG9U1gV7E/CzlhbaZP+aPhWGb8
-	 vq0wcre++1BQede6OLWN5y30dQi+UD19PXjSeyfK/3ScpP4NbwWZ1WHsAgN5bw4esdA==
+	t=1798901453;
+	b=pD7jWdPE9rskiHvra6yi2S5ONr4zm8rYiOGiyXlT4OGYOi7FOz1kEWqZOZw74hPxUUKq
+	 fIG/bUiwiDxWW/FueRnY50g7dxYw6LSh39OkH015clqcEqoelQSGD7yVbzYSL5B4tnRPC
+	 4R0kMHuzzyFhwF0aVLgZzqAykZZHbOPXAcC6XPHBlDAludEvITMqFT60DZzwWkQJ0pU/l
+	 HnczUCF7c4Xn56y5Es1GyzWB3kAyxEbMuJ6z5Kz4lR/YKpr6vxub2WMcxAfe4gFvAmVCI
+	 7UVEEl8wSbiFeUOSGm7KGaWrU0L6DNHs6yjOzJ/5g9zsA50ToCqS07w4s92I+3LaVjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798901110;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s5wnBxF8LwpnPdfUfBeV18DJfGTCUkPJLJz4kX6nErQ=;
-	b=PeTjWwaOrJRzZx+URvEFpdCH4bGIQCmI7CBrNT6lvhf3na3sgF/wApcNLWhcdvCJ4wzW
-	 Q2Yk8e+eWPJ5kD4RVKLXwGR3B04p5nZulaj2Rf/PibGfFupFpa8+gpoNR6xYCx3BYtMwx
-	 1IiC4cgobZiTZhIeFW6dUwRiIXpAuGyHsxtsrzLdshmZ0QqnWkXqDYr9UEaXIUx90d+hY
-	 7LcWt77ctFewab5eDuP3STtwGI5LdWo9eG1Fy24p5RMP7foIgBOSaagzr+pcvD4x+FQiu
-	 m6hcZVVLpY0jALH/jbJZXJuQL7ZbYfJ98yjhaf94XucReahYrm7ifcGiuuh3Sev1rEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798901453;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kB/arTSpVbd+2mm8OI0IaY2YgxAEzmdgqG2tCDX4yqU=;
+	b=eu3O4wqeFWiVL88XSk2JJS60aLelUWSQZpU6/LzKCw7WZ+1ZamDAmRgGsMK0ZleZI2qF
+	 ua9nLK9WKc/p9ZtQUxqXLZTVlBXXKzTAYhVohtWK16YE5iS8TUquMZ2vC0z6hou8FHg0t
+	 YzwVDg9BVE95Wc6DpnywyJvvmVtshqFdXdPXE/lbvtBcOheMm36cRAgej+SUobmUmcPah
+	 RmoRoVPDe2tQzRFWWJJ5Efmtz0ioW57f2v4THS3T9LS4TrJzg2EyrCjlgI1bQfS8gQZVD
+	 IWL7Qfe7ZNj5+qj3Rw9XLdIRD6zYNDnZlPEsYedN2Mv5uxX1eNwLZGRmWpxzUDF9orA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWJEpSh2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb1AVSvV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C274606A31F
-	for <linux-input@vger.kernel.org>; Sat,  2 Jan 2027 14:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BEE606A31F;
+	Sat,  2 Jan 2027 14:50:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWJEpSh2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC8FB1F000CA;
-	Sat,  2 Jan 2027 14:45:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb1AVSvV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689761F000C4;
+	Sat,  2 Jan 2027 14:50:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798901109;
-	bh=s5wnBxF8LwpnPdfUfBeV18DJfGTCUkPJLJz4kX6nErQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GWJEpSh22ufvh0hjH8jQ2chVmjH+cHKB0VgSRY4MOGCvE9FpdjU0+2jn5OC3RvOux
-	 v8eqVOiE9fSzOlTOFVXsMIkfCDs9ZIjh9SdyG7K3EyBrm0jKQJ6KKVn8oPE9G/Rfoe
-	 kVz7skyZhPkady+H2+AV0SqXT/jq2/DkRTrU2/ADACrDVFBaYpx+4nWVJU38kE+Gn3
-	 P3tv9BRs+86swnwVvrrdwz8qTsTDec2wCimmcJ8T0QmR9iGEg6eaysGUwiDadPbG0m
-	 rtaxYhxB52EKeM05pU1aqb1qZSeUK048F9dHjPQgpn7WbVgoBEjR2Yyv4NpaeVjzDH
-	 yBWRoF0k1VRIA==
-Message-ID: <sashiko-outbox-295545@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] HID: add Lenovo Legion M600s battery driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brahmajit Das" <listout@listout.xyz>
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20270102143513.169686-1-listout@listout.xyz>
-References: <20270102143513.169686-1-listout@listout.xyz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798901453;
+	bh=kB/arTSpVbd+2mm8OI0IaY2YgxAEzmdgqG2tCDX4yqU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Xb1AVSvV+d9ZnIUG5M59zmJUTxpV1t1FrO4pFWdgy8v/XT6o0LsxuNkEuQ4vzvwzJ
+	 hqgasyukHDSglhsyyOpyhKXUXsXfilbr7NbibsgSF8rAFxZxYRh8PJo4Dc75SjRy8W
+	 0JCSFy6sqnh5TARWVVYub9tdTSwlj3ViuLCKi8lcDouWGtNAbKeLVuisH5XyJA6Fjw
+	 3eofH5OM3US3oX3FZJb+hMMH8M13dhTxs275jxQ/9onE00EQiyOmkauMefoTJhKRpk
+	 go+Vp0zZzKeDzov2sCMC0PHsg9rpEC3nEk9zdf9iZE/QEOq9wl08r4VICbeKWs/YNu
+	 kgQnx5sjfr6kw==
+Date: Sat, 2 Jan 2027 14:50:44 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Adrian Arjoca <ardox@axos-project.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/5] HID: hid-sensor-hub: Refactor
+ sensor_hub_raw_event() for readability
+Message-ID: <20270102145044.0118afb1@jic23-hlaptop>
+In-Reply-To: <20270101141939.61434-2-ardox@axos-project.com>
+References: <20270101141939.61434-1-ardox@axos-project.com>
+	<20270101141939.61434-2-ardox@axos-project.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-input@vger.kernel.org
 List-Id: <linux-input.vger.kernel.org>
 List-Post: <mailto:linux-input@vger.kernel.org>
@@ -59,82 +63,203 @@ List-Unsubscribe: <mailto:linux-input+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-input+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 14:45:09 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] HID: legion_mouse_remove() blocks raw_event() and stalls 500 ms
-  on query
---
+On Fri,  1 Jan 2027 15:19:35 +0100
+Adrian Arjoca <ardox@axos-project.com> wrote:
 
-commit e71a6fb46054369383f9d658901e86056345c06c
-Author: Brahmajit Das <listout@listout.xyz>
-
-HID: add Lenovo Legion M600s battery driver
-
-This commit adds a HID driver for the Lenovo Legion M600s wireless gaming
-mouse 2.4 GHz receiver that exposes battery capacity, voltage, and charging
-status through the power supply subsystem.
-
-Link: https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/issues/45=
-48
-
-> diff --git a/drivers/hid/hid-lenovo-legion-mouse.c b/drivers/hid/hid-leno=
-vo-legion-mouse.c
-> new file mode 100644
-> index 0000000000000..c1508fc1c493d
-> --- /dev/null
-> +++ b/drivers/hid/hid-lenovo-legion-mouse.c
-
-[ ... ]
-
-> +static void legion_mouse_remove(struct hid_device *hdev)
+> Factor pending field handling out of sensor_hub_raw_event() into small
+> helpers, introduce a local field pointer, move the report buffer pointer
+> advance into the loop increment, and invert the capture_sample check to
+> reduce indentation.
+> 
+> No functional changes intended.
+> 
+> Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
+> ---
+>  drivers/hid/hid-sensor-hub.c | 126 +++++++++++++++++++----------------
+>  1 file changed, 69 insertions(+), 57 deletions(-)
+> 
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+> index 6470a290e..9ef69c7be 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -519,6 +519,54 @@ static int sensor_hub_reset_resume(struct hid_device *hdev)
+>  	return 0;
+>  }
+>  
+> +static void sensor_hub_append_pending_chunk(struct hid_sensor_hub_device *hsdev,
+> +					    const u8 *ptr, int sz)
 > +{
-> +	struct legion_mouse *lm =3D hid_get_drvdata(hdev);
+> +	struct sensor_hub_pending *pending = &hsdev->pending;
+> +	u32 avail, copy_size;
 > +
-> +	if (lm) {
-> +		/* no more property reads, hence no more device commands */
-> +		power_supply_unregister(lm->battery);
-> +		hid_hw_close(hdev);
+> +	if (pending->index >= pending->max_raw_size)
+
+Is there a path to > ?  If so that sounds like a problem
+that needs fixing. If not == 
+
+> +		return;
+> +
+> +	avail = pending->max_raw_size - pending->index;
+> +	copy_size = clamp(sz, 0U, avail);
+> +
+> +	memcpy(pending->raw_data + pending->index, ptr, copy_size);
+> +	pending->index += copy_size;
+> +	if (pending->index >= pending->max_raw_size) {
+
+We should not be able to get to index > max_raw_size, so good to make
+this == to act of documentation of that.
+
+Note it has been years since I looked at this code in that much detail
+so I may well be missing something fuzzy about 'max' here.
+
+
+ 
+> +		pending->raw_size = pending->index;
+> +		complete(&pending->ready);
 > +	}
-> +
-> +	hid_hw_stop(hdev);
 > +}
+> +
+> +static void sensor_hub_store_pending_value(struct hid_sensor_hub_device *hsdev,
+> +					   const u8 *ptr, int sz)
+> +{
+> +	struct sensor_hub_pending *pending = &hsdev->pending;
+> +
+> +	pending->raw_data = kmemdup(ptr, sz, GFP_ATOMIC);
+> +	pending->raw_size = pending->raw_data ? sz : 0;
+> +	complete(&pending->ready);
+> +}
+> +
+> +static void sensor_hub_process_pending_field(struct hid_device *hdev,
+> +					     struct hid_sensor_hub_device *hsdev,
+> +					     const struct hid_field *field,
+> +					     const u8 *ptr, int sz)
+> +{
+> +	struct sensor_hub_pending *pending = &hsdev->pending;
+> +
+> +	if (pending->attr_usage_id != field->usage->hid &&
+> +	    pending->attr_usage_id != field->logical)
+> +		return;
+> +
+> +	hid_dbg(hdev, "data was pending ...\n");
+> +	if (pending->max_raw_size)
+> +		sensor_hub_append_pending_chunk(hsdev, ptr, sz);
+> +	else
+> +		sensor_hub_store_pending_value(hsdev, ptr, sz);
+> +}
+> +
+>  /*
+>   * Handle raw report as sent by device
+>   */
+> @@ -534,8 +582,6 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+>  	struct hid_collection *collection = NULL;
+>  	void *priv = NULL;
+>  	struct hid_sensor_hub_device *hsdev = NULL;
+> -	u32 copy_size;
+> -	u32 avail;
+>  
+>  	hid_dbg(hdev, "sensor_hub_raw_event report id:0x%x size:%d type:%d\n",
+>  			 report->id, size, report->type);
+> @@ -549,66 +595,32 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+>  
+>  	spin_lock_irqsave(&pdata->lock, flags);
+>  
+> -	for (i = 0; i < report->maxfield; ++i) {
+> +	for (i = 0; i < report->maxfield; ++i, ptr += sz) {
+> +		struct hid_field *field = report->field[i];
+> +		u32 sample_id;
+> +
+> +		sz = (field->report_size * field->report_count) / 8;
+>  		hid_dbg(hdev, "%d collection_index:%x hid:%x sz:%x\n",
+> -				i, report->field[i]->usage->collection_index,
+> -				report->field[i]->usage->hid,
+> -				(report->field[i]->report_size *
+> -					report->field[i]->report_count)/8);
+> -		sz = (report->field[i]->report_size *
+> -					report->field[i]->report_count)/8;
+> -		collection = &hdev->collection[
+> -				report->field[i]->usage->collection_index];
+> -		hid_dbg(hdev, "collection->usage %x\n",
+> -					collection->usage);
+> +			i, field->usage->collection_index,
+> +			field->usage->hid, sz);
 
-[Severity: Low]
-Can legion_mouse_remove() stall for the full 500 ms command timeout when
-device removal overlaps with an in-flight battery query?
+Rewrap unless this wrapping happens to reduce churn in later patches.
+If it does ignore this comment.
 
-hid_device_remove() holds hdev->driver_input_lock across
-legion_mouse_remove(), while power_supply_get_property() holds a read lock
-on psy->epc_sem across legion_mouse_cmd():
+> +		collection = &hdev->collection[field->usage->collection_index];
+> +		hid_dbg(hdev, "collection->usage %x\n", collection->usage);
+>  
+>  		callback = sensor_hub_get_callback(hdev,
+> -				report->field[i]->physical ? report->field[i]->physical :
+> -							     report->field[i]->application,
+> -				report->field[i]->usage[0].collection_index,
+> +				field->physical ? field->physical : field->application,
 
-CPU0                              CPU1
-power_supply_get_property()
-  down_read(&psy->epc_sem)
-  legion_mouse_cmd()
-    wait_for_completion_timeout()
-                                  hid_device_remove()
-                                    down(&hdev->driver_input_lock)
-                                    legion_mouse_remove()
-                                      power_supply_unregister()
-                                        down_write(&psy->epc_sem)
-                                          <-- blocks on CPU0
-<irq>
-  __hid_input_report()
-    down_trylock(&hdev->driver_input_lock)
-      <-- -EBUSY, response dropped
+Elvis applies ?: 
 
-Because __hid_input_report() drops incoming reports while driver_input_lock
-is held, legion_mouse_raw_event() cannot run to complete lm->resp_done even
-if the mouse answers promptly.  Any removal that races with a battery read
-therefore waits out the full LEGION_CMD_TIMEOUT_MS delay.
+> +				field->usage[0].collection_index,
+>  				&hsdev, &priv);
+rewrap probably as above.
 
-Setting a removing flag under lm->rx_lock and calling
-complete_all(&lm->resp_done) before power_supply_unregister(), then
-checking that flag in legion_mouse_cmd(), would abort in-flight queries
-immediately on teardown.
+> -		if (!callback) {
+> -			ptr += sz;
+> +		if (!callback)
+>  			continue;
+> -		}
+> -		if (hsdev->pending.status && (hsdev->pending.attr_usage_id ==
+> -					      report->field[i]->usage->hid ||
+> -					      hsdev->pending.attr_usage_id ==
+> -					      report->field[i]->logical)) {
+> -			hid_dbg(hdev, "data was pending ...\n");
+> -			if (hsdev->pending.max_raw_size) {
+> -				if (hsdev->pending.index < hsdev->pending.max_raw_size) {
+> -					avail = hsdev->pending.max_raw_size - hsdev->pending.index;
+> -					copy_size = clamp(sz, 0U, avail);
+> -
+> -					memcpy(hsdev->pending.raw_data + hsdev->pending.index,
+> -					       ptr, copy_size);
+> -					hsdev->pending.index += copy_size;
+> -					if (hsdev->pending.index >= hsdev->pending.max_raw_size) {
+> -						hsdev->pending.raw_size = hsdev->pending.index;
+> -						complete(&hsdev->pending.ready);
+> -					}
+> -				}
+> -			} else {
+> -				hsdev->pending.raw_data = kmemdup(ptr, sz, GFP_ATOMIC);
+> -				if (hsdev->pending.raw_data)
+> -					hsdev->pending.raw_size = sz;
+> -				else
+> -					hsdev->pending.raw_size = 0;
+> -				complete(&hsdev->pending.ready);
+> -			}
+> -		}
+> -		if (callback->capture_sample) {
+> -			if (report->field[i]->logical)
+> -				callback->capture_sample(hsdev,
+> -					report->field[i]->logical, sz, ptr,
+> -					callback->pdev);
+> -			else
+> -				callback->capture_sample(hsdev,
+> -					report->field[i]->usage->hid, sz, ptr,
+> -					callback->pdev);
+> -		}
+> -		ptr += sz;
+> +
+> +		if (hsdev->pending.status)
+> +			sensor_hub_process_pending_field(hdev, hsdev, field, ptr, sz);
+> +
+> +		if (!callback->capture_sample)
+> +			continue;
+> +
+> +		sample_id = field->logical ? field->logical : field->usage->hid;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102143513.1696=
-86-1-listout@listout.xyz?part=3D1
+Another elvis. ?:
+
+> +		callback->capture_sample(hsdev, sample_id, sz, ptr, callback->pdev);
+>  	}
+>  	if (callback && collection && callback->send_event)
+>  		callback->send_event(hsdev, collection->usage,
+
